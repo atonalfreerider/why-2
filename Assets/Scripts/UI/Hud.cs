@@ -21,7 +21,7 @@ namespace Why.UI
     /// bottom edge (above the safe area) with the legend and readout stacked above it, and the help sheet stacks
     /// its columns.
     /// </summary>
-    [GraphScenes(GraphScene.Why, GraphScene.Economy)]
+    [GraphScenes(GraphScene.Why, GraphScene.Economy, GraphScene.Personal)]
     public sealed class Hud : GraphModule
     {
         /// <summary>Below the director's tour panel (50), so a tour card is never covered by a corner block.</summary>
@@ -127,7 +127,9 @@ namespace Why.UI
             // under its edge in the mammals view), measured as it grows and shrinks with the view's title
             LabelSystem.KeepClear(block);
 
-            string brandText = GraphScene.IsEconomy ? "WHY  \u00B7  ECONOMY" : "WHY";
+            string brandText = GraphScene.IsEconomy ? "WHY  \u00B7  ECONOMY"
+                : GraphScene.IsPersonal ? "WHY  \u00B7  PERSONAL"
+                : "WHY";
             TextMeshProUGUI brand = HudKit.Line(block, "Brand", brandText, HudKit.SizeSmall, GraphStyle.TextDim, FontStyles.Bold);
             brand.characterSpacing = 30;
             brandSize = HudKit.FitText(brand);
@@ -174,12 +176,13 @@ namespace Why.UI
             Button tour = TopButton(group, "TourButton", "Guided tour  " + faint + "(T)</color>", root.RequestTour);
             ((Image)tour.targetGraphic).color = new Color(1, 1, 1, 0.1f);
             tourRect = (RectTransform)tour.transform;
+            if (GraphScene.IsPersonal) tourRect.gameObject.SetActive(false);
             Button helpButton = TopButton(group, "HelpButton", "Help  " + faint + "(H)</color>", () => help.Toggle());
             helpRect = (RectTransform)helpButton.transform;
             PlaceTopButtons(HudKit.Margin, HudKit.Margin);
             // the graph's labels keep out from under the buttons, and so from the strip between them and the screen's edges
             // (the group fades out for the tour); the group itself fills the screen, so each button is a block
-            LabelSystem.KeepClear(tourRect);
+            if (!GraphScene.IsPersonal) LabelSystem.KeepClear(tourRect);
             LabelSystem.KeepClear(helpRect);
 
             topButtonsFade = new UiFade(group.gameObject, 1, 4f, true);
@@ -190,11 +193,12 @@ namespace Why.UI
         void PlaceTopButtons(float right, float top)
         {
             tourRect.anchoredPosition = new Vector2(-right, -top);
-            helpRect.anchoredPosition = new Vector2(-right - tourRect.sizeDelta.x - HudKit.Gap * 0.6f, -top);
+            float offset = tourRect.gameObject.activeSelf ? tourRect.sizeDelta.x + HudKit.Gap * 0.6f : 0f;
+            helpRect.anchoredPosition = new Vector2(-right - offset, -top);
         }
 
         /// <summary>Width of the tour and help buttons together.</summary>
-        float TopButtonsWidth => tourRect.sizeDelta.x + HudKit.Gap * 0.6f + helpRect.sizeDelta.x;
+        float TopButtonsWidth => (tourRect.gameObject.activeSelf ? tourRect.sizeDelta.x + HudKit.Gap * 0.6f : 0f) + helpRect.sizeDelta.x;
 
         static Button TopButton(RectTransform parent, string name, string label, System.Action onClick)
         {
@@ -274,7 +278,7 @@ namespace Why.UI
             // during the tour Esc belongs to the director (it would close the sheet and exit the tour at once)
             if (!tour && (kb.hKey.wasPressedThisFrame || kb.slashKey.wasPressedThisFrame)) help.Toggle();
             if (kb.f3Key.wasPressedThisFrame) stats.Toggle();
-            if (kb.gKey.wasPressedThisFrame && !GraphScene.IsEconomy) probing = !probing;
+            if (kb.gKey.wasPressedThisFrame && !GraphScene.IsEconomy && !GraphScene.IsPersonal) probing = !probing;
             if (kb.escapeKey.wasPressedThisFrame)
             {
                 if (help.Open) help.Show(false);
@@ -494,10 +498,16 @@ namespace Why.UI
             }
             else if (presetFade.Shown && presetBar.SceneHovered)
             {
-                tooltip.Show(presetBar, GraphScene.IsEconomy ? "Back to the universe" : "On to the economy", "TAB",
-                    GraphScene.IsEconomy
-                        ? "From the Big Bang to this moment: matter, life and people. The economy is the newest link of that chain."
-                        : "The newest link of the chain: one country's economy, the United States, where every dollar is someone's choice.");
+                string target = presetBar.HoveredSceneTarget;
+                if (target == GraphScene.Personal)
+                    tooltip.Show(presetBar, "Your Life Story & Predictive Intelligence", "TAB",
+                        "Map any individual's life timeline, economic mobility, candidate value rivers, and global fame-cloud position completely offline.");
+                else if (target == GraphScene.Why)
+                    tooltip.Show(presetBar, "Back to the universe", "TAB",
+                        "From the Big Bang to this moment: matter, life and people. The economy is the newest link of that chain.");
+                else
+                    tooltip.Show(presetBar, "On to the economy", "TAB",
+                        "The newest link of the chain: one country's economy, the United States, where every dollar is someone's choice.");
             }
             else if (!help.Open && !root.TourActive && TryHoveredAnchor(out LabelSpec label, out Anchor anchor))
             {

@@ -338,14 +338,19 @@ namespace Why
         static bool switching;
 
         /// <summary>
-        /// Tab (or the headset menu): switches between the universe and the economy. Both scenes are in the build; each
-        /// builds itself from scratch when it loads. The other scene loads in the background while this one fades to the
-        /// background color, and opens on its loading card of the same color, which fades into it: one move instead of a
-        /// hard cut. A headset has no screen-space canvas to fade and cuts as before.
+        /// Tab (or the headset menu): cycles between the universe, the economy, and the personal life-story scene.
+        /// Use <see cref="OpenScene(string)"/> to jump directly to a named scene.
         /// </summary>
         public static void OpenOtherScene()
         {
-            string next = GraphScene.IsEconomy ? "Why" : "Economy";
+            string next = GraphScene.IsEconomy ? "Personal" : GraphScene.IsPersonal ? "Why" : "Economy";
+            OpenScene(next);
+        }
+
+        /// <summary>Opens a named scene ("Why", "Economy", or "Personal") with a smooth fade on desktop.</summary>
+        public static void OpenScene(string next)
+        {
+            if (string.IsNullOrWhiteSpace(next)) return;
             if (Instance == null || Xr.XrSession.Active)
             {
                 UnityEngine.SceneManagement.SceneManager.LoadScene(next);

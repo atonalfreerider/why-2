@@ -119,6 +119,12 @@ __pycache__/
 
 # Commons and image-generation downloads (Tools/images/pictures.py, generate.py)
 /Tools/images/.cache/
+# Personal offline life-story profiles & caches (NEVER commit personal data to Git)
+/LocalPersonal/
+LocalPersonal/
+Tools/personal/.cache/
+*.personal.json
+
 .venv/
 venv/
 Builds/

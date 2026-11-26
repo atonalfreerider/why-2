@@ -1,0 +1,368 @@
+{
+ "schemaVersion": "1.0",
+ "generatedAt": "2026-11-25",
+ "isSample": true,
+ "privacyNote": "Fictional sample profile for demonstration. Place your own offline profile at ~/.why-personal/profile.json or LocalPersonal/profile.json (gitignored).",
+ "identity": {
+  "displayName": "Alex Mercer (Sample)",
+  "birthYear": 1991,
+  "birthMonth": 5,
+  "birthDay": 14,
+  "age": 35,
+  "location": "Austin, Texas",
+  "homeRegion": "us",
+  "bio": "Fictional software engineer and indie creator mapping a 15-year career across engineering, a bootstrapped SaaS product, and a niche technical YouTube/Instagram channel.",
+  "skills": [
+   "Systems Engineering",
+   "AI Workflows",
+   "Product Design",
+   "Technical Education"
+  ],
+  "networkAnchors": [
+   "University Alumni",
+   "Indie Founders",
+   "Tech Creators"
+  ],
+  "healthNotes": "Active runner; balancing screen fatigue with endurance training.",
+  "isSample": true
+ },
+ "financialState": {
+  "year": 2026,
+  "annualIncome": 115000,
+  "netWorth": 140000,
+  "liquidAssets": 55000,
+  "debt": 18000,
+  "monthlyTargetBurn": 5200,
+  "monthlySocialBudget": 800,
+  "livingSituation": "Renting apartment (saving for flexibility)",
+  "primaryIndustry": "software",
+  "secondaryIndustries": [
+   "internet",
+   "education"
+  ],
+  "incomePercentile": 0.68,
+  "wealthPercentile": 0.52,
+  "financialAutonomy": 0.42,
+  "runwayMonths": 10.5
+ },
+ "fameProfile": {
+  "handle": "alex.builds.demo",
+  "followers": 14200,
+  "following": 310,
+  "mutuals": 95,
+  "secondDegreeReach": 28400,
+  "communities": 12,
+  "dmThreads": 140,
+  "interactionEvents": 980,
+  "fameTierId": "domain_specialist",
+  "famePercentileInCloud": 0.015,
+  "cloudOverlapCount": 4,
+  "cloudBridges": [
+   {
+    "handle": "elonmusk",
+    "name": "Elon Musk",
+    "degree": 2,
+    "cloudFollowers": 220000000,
+    "sharedNetworkCount": 6,
+    "mutual": false,
+    "cloudIndex": 1
+   },
+   {
+    "handle": "mkbhd",
+    "name": "Marques Brownlee",
+    "degree": 2,
+    "cloudFollowers": 24000000,
+    "sharedNetworkCount": 4,
+    "mutual": false,
+    "cloudIndex": 42
+   }
+  ],
+  "topTies": [
+   {
+    "handle": "indie.peer",
+    "name": "Samira Chen",
+    "followers": 85000,
+    "tieStrength": 18.4,
+    "verified": true,
+    "dms": 64
+   }
+  ]
+ },
+ "motives": {
+  "fearShare": 0.42,
+  "desireShare": 0.58,
+  "reason": 0.76,
+  "agency": 0.64,
+  "cooperation": 0.74,
+  "autonomyDesire": 0.88,
+  "dominantFears": [
+   "career stagnation under AI automation",
+   "losing creative autonomy"
+  ],
+  "dominantDesires": [
+   "independent recurring product revenue",
+   "location freedom",
+   "respected domain mastery"
+  ],
+  "coreTension": "Transitioning from salaried engineering to independent software + education rivers without sacrificing financial cushion."
+ },
+ "timeline": [
+  {
+   "year": 2013,
+   "endYear": 2013,
+   "title": "Computer Science Degree",
+   "category": "education",
+   "economicLevel": 0.22,
+   "happiness": 0.68,
+   "agency": 0.4,
+   "fameSignal": 0.05,
+   "industryId": "education",
+   "location": "Boston",
+   "summary": "Completed B.S. in Computer Science with a focus on graphics and distributed systems.",
+   "causalEffects": [
+    "Unlocked high-margin software industry entry"
+   ],
+   "jevCausalRole": "foundation",
+   "jevRoleConfidence": 0.92,
+   "jevEconomicLeverage": 3.1,
+   "jevFulfillment": 3.0
+  },
+  {
+   "year": 2014,
+   "endYear": 2019,
+   "title": "Enterprise Software Engineer",
+   "category": "venture",
+   "economicLevel": 0.56,
+   "happiness": 0.58,
+   "agency": 0.48,
+   "fameSignal": 0.08,
+   "industryId": "software",
+   "location": "San Francisco",
+   "summary": "Built cloud tooling and saved initial investment capital while learning enterprise sales.",
+   "causalEffects": [
+    "Built $80K seed cushion and industry reputation"
+   ],
+   "jevCausalRole": "foundation",
+   "jevRoleConfidence": 0.85,
+   "jevEconomicLeverage": 2.9,
+   "jevFulfillment": 2.4
+  },
+  {
+   "year": 2020,
+   "endYear": 2022,
+   "title": "First Bootstrapped SaaS Attempt",
+   "category": "setback",
+   "economicLevel": 0.42,
+   "happiness": 0.46,
+   "agency": 0.62,
+   "fameSignal": 0.14,
+   "industryId": "software",
+   "location": "Austin",
+   "summary": "Left salary to build a developer analytics product; strong engineering but weak distribution.",
+   "causalEffects": [
+    "Learned distribution-first lesson",
+    "Sparked technical content channel"
+   ],
+   "jevCausalRole": "pivot",
+   "jevRoleConfidence": 0.81,
+   "jevEconomicLeverage": 1.8,
+   "jevFulfillment": 2.1
+  },
+  {
+   "year": 2023,
+   "endYear": 2026,
+   "title": "AI Workflow Consulting & Niche Audience",
+   "category": "breakthrough",
+   "economicLevel": 0.68,
+   "happiness": 0.78,
+   "agency": 0.72,
+   "fameSignal": 0.34,
+   "industryId": "software",
+   "location": "Austin",
+   "summary": "Combined agentic coding expertise with a 14K-follower technical channel generating consulting and course income.",
+   "causalEffects": [
+    "Positioned inside 2026 AI productivity river",
+    "Reached peak domain-specialist happiness zone"
+   ],
+   "jevCausalRole": "breakthrough",
+   "jevRoleConfidence": 0.88,
+   "jevEconomicLeverage": 3.4,
+   "jevFulfillment": 3.5
+  }
+ ],
+ "calendarActivity": [
+  {
+   "year": 2021,
+   "eventCount": 140,
+   "topThemes": [
+    "Venture & AI",
+    "Health & Fitness"
+   ],
+   "topLocations": [
+    "Austin"
+   ],
+   "travelIntensity": 0.25
+  },
+  {
+   "year": 2023,
+   "eventCount": 210,
+   "topThemes": [
+    "Venture & AI",
+    "Travel & Global"
+   ],
+   "topLocations": [
+    "Austin",
+    "San Francisco"
+   ],
+   "travelIntensity": 0.45
+  },
+  {
+   "year": 2026,
+   "eventCount": 245,
+   "topThemes": [
+    "Venture & AI",
+    "Dance & Social",
+    "Health & Fitness"
+   ],
+   "topLocations": [
+    "Austin",
+    "New York"
+   ],
+   "travelIntensity": 0.55
+  }
+ ],
+ "projectsAndRivers": [
+  {
+   "id": "ai_cohort",
+   "name": "B2B AI Agent Implementation Studio",
+   "industryId": "software",
+   "channelId": "operating_business",
+   "stage": "active",
+   "monthlyPotentialLow": 8000,
+   "monthlyPotentialHigh": 22000,
+   "timeToCashMonths": 2,
+   "capitalRequired": 2000,
+   "autonomyFit": 0.82,
+   "jevVerdict": "prioritize_now",
+   "jevConfidence": 0.86,
+   "jevCashViability": 3.7,
+   "jevParetoUpside": 3.1,
+   "jevAutonomyFit": 3.2,
+   "jevCompositeScore": 3.4,
+   "why": "Immediate enterprise willingness to pay in 2026 AI buildout with minimal capital barrier."
+  },
+  {
+   "id": "micro_saas",
+   "name": "Developer Workflow Micro-SaaS",
+   "industryId": "software",
+   "channelId": "innovation_ip",
+   "stage": "prototype",
+   "monthlyPotentialLow": 2000,
+   "monthlyPotentialHigh": 18000,
+   "timeToCashMonths": 6,
+   "capitalRequired": 3000,
+   "autonomyFit": 0.94,
+   "jevVerdict": "build_as_option",
+   "jevConfidence": 0.78,
+   "jevCashViability": 2.4,
+   "jevParetoUpside": 3.8,
+   "jevAutonomyFit": 3.8,
+   "jevCompositeScore": 3.17,
+   "why": "High Pareto software multiple fed directly by consulting client pain points."
+  }
+ ],
+ "strategicIntelligence2026_2027": {
+  "archetype": "river_builder",
+  "macroContext": {
+   "asOf": "2026-11-25",
+   "usNominalGdpSaarBillions": 33010.0,
+   "q3RealGdpGrowthPct": 4.3,
+   "fedFundsTargetRange": "3.75%-4.00%",
+   "mortgage30YrPct": 7.28,
+   "treasury10YrPct": 4.88,
+   "effectiveTariffPct": 8.83,
+   "politicalShift": "2026 midterms created divided government (Democratic House & Senate, Republican White House) entering 2027.",
+   "dominantFrontier": "Rapid US AI agent & hyperscaler capex boom ($449B-$805B/yr), high Gini wealth stratification, crowded generic AI content, strong premium for specialized distribution + real product utility."
+  },
+  "valueCaptureScore": 72,
+  "happinessScore": 79,
+  "prosperityScore": 75,
+  "autonomyScore": 74,
+  "fameVsHappinessNote": "At 14.2K followers (Domain Specialist tier), Jev scores peak happiness (2.98/4) and high autonomy (2.94/4): monetize niche trust rather than chasing mass celebrity.",
+  "decisions": [
+   {
+    "rank": 1,
+    "horizon": "Now (Q4 2026)",
+    "title": "Productize AI workflow consulting into $4K/mo retainers",
+    "action": "Convert 3 inbound leads from the technical channel into standardized implementation retainers.",
+    "riverSiphoned": "Enterprise AI capex wave",
+    "expectedMonthlyImpact": "$8K-$12K/mo",
+    "valueCaptureGain": 0.85,
+    "happinessGain": 0.72,
+    "autonomyGain": 0.8,
+    "jevPriorityScore": 3.8,
+    "jevPriorityConfidence": 0.88,
+    "jevHappinessAlignment": 3.4,
+    "tradeoff": "Requires disciplined scope boundaries.",
+    "avoidPitfall": "Avoid custom unrepeatable agency work."
+   },
+   {
+    "rank": 2,
+    "horizon": "H1 2027",
+    "title": "Convert recurring consulting patterns into micro-SaaS equity",
+    "action": "Ship the top recurring automation workflow from retainer clients as a $99/mo self-serve SaaS product while keeping runway above 12 months.",
+    "riverSiphoned": "Scalable AI software equity",
+    "expectedMonthlyImpact": "$3K-$12K/mo recurring equity",
+    "valueCaptureGain": 0.88,
+    "happinessGain": 0.82,
+    "autonomyGain": 0.90,
+    "jevPriorityScore": 3.5,
+    "jevPriorityConfidence": 0.84,
+    "jevHappinessAlignment": 3.6,
+    "tradeoff": "Requires protecting 15 hrs/week from client delivery.",
+    "avoidPitfall": "Do not build features without pre-paid pilot commitments."
+   }
+  ],
+  "scenarioPaths": [
+   {
+    "id": "sovereign_builder",
+    "name": "Sovereign River Builder (Recommended)",
+    "probability": 0.52,
+    "endEconomicLevel": 0.84,
+    "endHappiness": 0.86,
+    "endFame": 0.45,
+    "colorRole": "gold",
+    "summary": "Retainers fund runway while micro-SaaS compounds recurring equity and location freedom.",
+    "keyDriver": "High-margin B2B cashflow + scalable IP"
+   },
+   {
+    "id": "steady_salary",
+    "name": "Senior Salaried Track",
+    "probability": 0.33,
+    "endEconomicLevel": 0.74,
+    "endHappiness": 0.68,
+    "endFame": 0.25,
+    "colorRole": "blue",
+    "summary": "High cash certainty and index compounding with lower schedule autonomy.",
+    "keyDriver": "Stable tech wages + index equity"
+   },
+   {
+    "id": "audience_gamble",
+    "name": "Pure Content / Fame Chase",
+    "probability": 0.15,
+    "endEconomicLevel": 0.54,
+    "endHappiness": 0.52,
+    "endFame": 0.72,
+    "colorRole": "rose",
+    "summary": "Higher visibility but unstable ad revenue and rising platform fear pressure.",
+    "keyDriver": "Algorithmic attention volatility"
+   }
+  ]
+ },
+ "jevMeta": {
+  "used": false,
+  "model": "sample",
+  "tokens": 0,
+  "judgedAt": "2026-11-25"
+ }
+}

@@ -322,7 +322,9 @@ namespace Why
                 string scene = GraphScene.Current;
                 if (!catalogs.TryGetValue(scene, out List<ViewPreset> list))
                 {
-                    list = scene == GraphScene.Economy ? Economy.EconomyPresets.Build() : Build();
+                    list = scene == GraphScene.Economy ? Economy.EconomyPresets.Build()
+                         : scene == GraphScene.Personal ? Personal.PersonalPresets.Build()
+                         : Build();
                     catalogs[scene] = list;
                 }
 

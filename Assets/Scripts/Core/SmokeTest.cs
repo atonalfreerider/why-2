@@ -38,7 +38,7 @@ namespace Why
     /// (<see cref="ParkPointer"/>). <c>-smokeclip SECONDS</c> also records that many seconds of each view after its frame, as
     /// numbered frames at 30 a second on a fixed capture step (<see cref="Clip"/>), to show the motion a still cannot.
     /// </summary>
-    [GraphScenes(GraphScene.Why, GraphScene.Economy)]
+    [GraphScenes(GraphScene.Why, GraphScene.Economy, GraphScene.Personal)]
     public sealed class SmokeTest : GraphModule
     {
         const float ViewSeconds = 2.6f;
@@ -149,6 +149,8 @@ namespace Why
 
             if (GraphScene.IsEconomy)
                 foreach (string view in NeverStillViews) SmokeChecks.RegisterNeverStill(view);
+            if (GraphScene.IsPersonal)
+                SmokeChecks.RegisterNeverStill("overview");
 
             Debug.Log($"[Why] smoke: scene '{GraphScene.Current}' starting");
         }
@@ -381,11 +383,29 @@ namespace Why
             if (extras.Count > 0) yield return SmokeChecks.RunSequences(extras);
 
             Debug.Log($"[Why] smoke: scene '{scene}' done, {errors} errors so far");
-            string other = scene == GraphScene.Economy ? GraphScene.Why : GraphScene.Economy;
-            if (!visited.Contains(other))
+            string[] allScenes = { GraphScene.Why, GraphScene.Economy, GraphScene.Personal };
+            int siArg = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-smokescene");
+            string singleScene = siArg >= 0 && siArg + 1 < System.Environment.GetCommandLineArgs().Length
+                ? System.Environment.GetCommandLineArgs()[siArg + 1].Trim().ToLowerInvariant()
+                : null;
+            if (!string.IsNullOrEmpty(singleScene))
             {
-                GraphRoot.OpenOtherScene();
-                yield break;
+                if (!visited.Contains(singleScene))
+                {
+                    GraphRoot.OpenScene(singleScene);
+                    yield break;
+                }
+            }
+            else
+            {
+                foreach (string next in allScenes)
+                {
+                    if (!visited.Contains(next))
+                    {
+                        GraphRoot.OpenScene(next);
+                        yield break;
+                    }
+                }
             }
 
             // the end of the run: what only both scenes together can tell, then the facts

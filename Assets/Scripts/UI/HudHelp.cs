@@ -69,7 +69,9 @@ namespace Why.UI
                 Row("Scroll", "zoom toward the cursor"),
                 Row("W A S D   Q E", "move"),
                 Row("+   -", "zoom in / out"),
-                Row("Tab", GraphScene.IsEconomy ? "back to the universe (or ← Universe in the bar)" : "on to the economy (or Economy → in the bar)"),
+                Row("Tab", GraphScene.IsEconomy ? "on to your life story (or use the bottom bar)"
+                    : GraphScene.IsPersonal ? "back to the universe (or use the bottom bar)"
+                    : "on to the economy (or use the bottom bar)"),
             });
             if (GraphScene.IsEconomy)
             {
@@ -79,7 +81,7 @@ namespace Why.UI
                 viewsHeight = Column(viewsColumn, EconomyViewSections());
             }
             else leftHeight = Column(leftColumn, new[] { navigate, Section("Views", ViewRows()) });
-            rightHeight = Column(rightColumn, GraphScene.IsEconomy ? EconomySections() : new[]
+            rightHeight = Column(rightColumn, GraphScene.IsEconomy ? EconomySections() : GraphScene.IsPersonal ? PersonalSections() : new[]
             {
                 Section("Time lens", new[]
                 {
@@ -106,6 +108,28 @@ namespace Why.UI
 
             // created last: a hidden fade deactivates the sheet, and text must be measured while active
             fade = new UiFade(root.gameObject, 0, 7f, true);
+        }
+
+        /// <summary>The right column of the personal life-story scene.</summary>
+        static (string heading, (string key, string action)[] rows)[] PersonalSections()
+        {
+            return new[]
+            {
+                Section("Personal causality", new[]
+                {
+                    Row("P", "show / hide the Life Intelligence & Narrate drawer"),
+                    Row("1 – 4", "Overview, Life Timeline, 2026–27 Mobility & Rivers, Global Fame Cloud"),
+                    Row("Narrate tab", "paste unpunctuated transcripts to map live into 3D or load any local JSON profile"),
+                    Row("CLI analyzer", "python3 Tools/personal/analyze.py --input <folder> for full Jev + Calendar + IG analysis"),
+                }),
+                Section("Privacy & details", new[]
+                {
+                    Row("100% offline", "private profiles live in ~/.why-personal/profile.json (gitignored, never committed)"),
+                    Row("Jev", "TypeSafe AI judgments rank candidate economic rivers, decisions, and fame-vs-happiness"),
+                    Row("H   ?", "this help"),
+                    Row("F3", "frame rate and build stats"),
+                }),
+            };
         }
 
         /// <summary>The right column of the economy scene: the hills' own controls instead of the lens and the figures.</summary>

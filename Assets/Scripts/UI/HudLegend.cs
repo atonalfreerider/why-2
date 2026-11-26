@@ -58,6 +58,16 @@ namespace Why.UI
 
         static readonly (string, Color)[] Levels = { ("Matter", GraphStyle.Matter), ("Life", GraphStyle.Life), ("Humans", GraphStyle.Humans) };
 
+        static readonly (string, Color)[] PersonalSwatches =
+        {
+            ("Matter", GraphStyle.Matter), ("Life", GraphStyle.Life), ("Humans", GraphStyle.Humans),
+            ("Economic altitude & rivers", new Color(1f, .76f, .24f)), ("Happiness", new Color(.22f, .92f, .52f)),
+            ("Fame & bridges", new Color(.28f, .86f, 1f)), ("Fear", new Color(.48f, .82f, 1f)), ("Desire", new Color(1f, .28f, .52f)),
+        };
+
+        const string PersonalGrammar =
+            "Left to right: deep-time spine → your life chapters → 2026 frontier → 2027+ Jev-ranked predictive branches.\nVertical altitude: economic quintile (floor) & logarithmic Instagram follower cloud (above).\nAll personal data stays 100% offline (~/.why-personal/profile.json), never committed to Git.";
+
         /// <summary>The views of the Histomap's streams (the civilization lens and the two that look at its present end).</summary>
         static bool CivView(string id) => id == "civilizations" || id == "modern" || id == "present";
 
@@ -157,6 +167,12 @@ namespace Why.UI
                 Economy.HillPresets.ViewKey key = Economy.HillPresets.Key(id);
                 items = key != null ? key.Swatches : Economy.HillPresets.AttentionDrawn ? EconomySwatches : EconomySwatchesNoAttention;
                 reading = key != null ? key.Reading : EconomyGrammar;
+                gap = EconomyItemGap;
+            }
+            else if (GraphScene.IsPersonal)
+            {
+                items = PersonalSwatches;
+                reading = PersonalGrammar;
                 gap = EconomyItemGap;
             }
             else
@@ -339,7 +355,7 @@ namespace Why.UI
         /// </summary>
         void TickSpace()
         {
-            bool show = SpaceLod.Published && !GraphScene.IsEconomy && !GraphReveal.On;
+            bool show = SpaceLod.Published && !GraphScene.IsEconomy && !GraphScene.IsPersonal && !GraphReveal.On;
             SpaceLod.Reading r = SpaceLod.Current;
             (int, int, int) key = show ? SpaceKey(r) : NoSpace;
             if (key == shownSpace) return;

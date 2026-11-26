@@ -14,7 +14,7 @@ namespace Why.EditorTools
     {
         public const string LinuxPlayer = "Builds/Linux/why.x86_64";
 
-        static readonly string[] Scenes = { "Assets/Scenes/Why.unity", "Assets/Scenes/Economy.unity" };
+        static readonly string[] Scenes = { "Assets/Scenes/Why.unity", "Assets/Scenes/Economy.unity", "Assets/Scenes/Personal.unity" };
 
         [MenuItem("Why/Build Linux Player")]
         public static void BuildLinux() => Build(BuildTarget.StandaloneLinux64, LinuxPlayer);

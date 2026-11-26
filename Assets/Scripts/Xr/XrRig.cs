@@ -24,7 +24,7 @@ namespace Why.Xr
     /// Every canvas moves onto a HUD plane that lazily follows your gaze (<see cref="XrSession"/>). On the desktop this
     /// module removes itself.
     /// </summary>
-    [GraphScenes(GraphScene.Why, GraphScene.Economy)]
+    [GraphScenes(GraphScene.Why, GraphScene.Economy, GraphScene.Personal)]
     public sealed class XrRig : GraphModule, PointerInput.ISource
     {
         /// <summary>The HUD re-centres on the gaze when you look further away from it than this (degrees).</summary>

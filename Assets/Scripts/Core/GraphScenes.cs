@@ -26,10 +26,13 @@ namespace Why
     {
         public const string Why = "why";
         public const string Economy = "economy";
+        public const string Personal = "personal";
 
         public static string Current { get; private set; } = Why;
 
         public static bool IsEconomy => Current == Economy;
+
+        public static bool IsPersonal => Current == Personal;
 
         public static void Set(string id) => Current = string.IsNullOrWhiteSpace(id) ? Why : id.Trim();
 

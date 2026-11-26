@@ -61,8 +61,11 @@ namespace Why.UI
         /// <summary>The preset whose button is under the pointer, if any.</summary>
         public ViewPreset HoveredPreset { get; private set; }
 
-        /// <summary>True while the pointer is over the button to the other scene.</summary>
-        public bool SceneHovered { get; private set; }
+        /// <summary>True while the pointer is over a button to another scene.</summary>
+        public bool SceneHovered => HoveredSceneTarget != null;
+
+        /// <summary>The target scene id under the pointer, if hovering a scene button.</summary>
+        public string HoveredSceneTarget { get; private set; }
 
         /// <summary>Rows of the last layout (1 for <see cref="SingleRow"/>).</summary>
         public int Rows => rowCount;
@@ -72,14 +75,18 @@ namespace Why.UI
             Rect = HudKit.FramedPanel(parent, "PresetBar", 0.8f);
             string keyColor = UiFactory.Hex(GraphStyle.TextDim);
             bool economy = GraphScene.IsEconomy;
+            bool personal = GraphScene.IsPersonal;
 
             float x = Inset;
-            if (economy && onScene != null) x = AddScene("←  Universe", onScene, x);
+            if ((economy || personal) && onScene != null) x = AddScene("←  Universe", GraphScene.Why, () => GraphRoot.OpenScene(GraphScene.Why), x);
+            if (personal && onScene != null) x = AddScene("←  Economy", GraphScene.Economy, () => GraphRoot.OpenScene(GraphScene.Economy), x);
             foreach (ViewPreset preset in ViewPresets.All)
             {
                 ViewPreset p = preset;
                 string key = HudKit.KeyName(p.Key);
-                string caption = economy ? Economy.HillPresets.ShortTitle(p) : ShortTitles.TryGetValue(p.Id, out string shortTitle) ? shortTitle : p.Title;
+                string caption = economy ? Economy.HillPresets.ShortTitle(p)
+                    : personal ? Personal.PersonalPresets.ShortTitle(p)
+                    : ShortTitles.TryGetValue(p.Id, out string shortTitle) ? shortTitle : p.Title;
                 string text = key != null ? "<color=#" + keyColor + ">" + key + "</color>  " + caption : caption;
 
                 Button button = HudKit.Button(Rect, "Preset " + p.Id, text, FontSize, () => onClick(p));
@@ -92,7 +99,8 @@ namespace Why.UI
                 };
             }
 
-            if (!economy && onScene != null) x = AddScene("Economy  →", onScene, x);
+            if (!economy && !personal && onScene != null) x = AddScene("Economy  →", GraphScene.Economy, () => GraphRoot.OpenScene(GraphScene.Economy), x);
+            if (!personal && onScene != null) x = AddScene("Your Life  →", GraphScene.Personal, () => GraphRoot.OpenScene(GraphScene.Personal), x);
 
             rowOf = new int[entries.Count];
             Width = x - Spacing + Inset;
@@ -122,12 +130,16 @@ namespace Why.UI
             return x + entry.Width + Spacing;
         }
 
-        /// <summary>The button to the other scene (Tab does the same).</summary>
-        float AddScene(string text, Action onScene, float x)
+        /// <summary>A button to another scene (Tab cycles scenes).</summary>
+        float AddScene(string text, string targetScene, Action onScene, float x)
         {
-            Button button = HudKit.Button(Rect, "Other scene", text, FontSize, onScene);
+            Button button = HudKit.Button(Rect, "Scene " + targetScene, text, FontSize, onScene);
             HoverRelay relay = button.gameObject.AddComponent<HoverRelay>();
-            relay.Changed = over => SceneHovered = over;
+            relay.Changed = over =>
+            {
+                if (over) HoveredSceneTarget = targetScene;
+                else if (HoveredSceneTarget == targetScene) HoveredSceneTarget = null;
+            };
             return AddEntry(null, button, text, x);
         }
 

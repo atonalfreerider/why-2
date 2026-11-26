@@ -10,7 +10,7 @@ namespace Why.UI
     /// Full-screen title card shown while the graph builds: "WHY", a subtitle, a thin progress bar and the
     /// loader's status. When loading completes it shows the build time, fades out and disables itself.
     /// </summary>
-    [GraphScenes(GraphScene.Why, GraphScene.Economy)]
+    [GraphScenes(GraphScene.Why, GraphScene.Economy, GraphScene.Personal)]
     public sealed class LoadingOverlay : GraphModule
     {
         /// <summary>Above every other canvas (HUD, director).</summary>
@@ -82,7 +82,9 @@ namespace Why.UI
             title.rectTransform.Place(new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(CardWidth, 80));
 
             TextMeshProUGUI subtitle = UiFactory.Text(card, "Subtitle",
-                GraphScene.IsEconomy ? "The United States economy, 1946 to now" : "From the Big Bang to this moment", 17,
+                GraphScene.IsEconomy ? "The United States economy, 1946 to now"
+                    : GraphScene.IsPersonal ? "Your life story on the causality graph"
+                    : "From the Big Bang to this moment", 17,
                 GraphStyle.TextDim, TextAlignmentOptions.Center);
             subtitle.characterSpacing = 4;
             subtitle.rectTransform.Place(new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -86),

@@ -38,7 +38,7 @@ namespace Why.EditorTools
         const string SplashPath = "Assets/Branding/WhySplash.png";
         const string XrSettingsPath = XrFolder + "/XRGeneralSettingsPerBuildTarget.asset";
 
-        static readonly string[] Scenes = { "Assets/Scenes/Why.unity", "Assets/Scenes/Economy.unity" };
+        static readonly string[] Scenes = { "Assets/Scenes/Why.unity", "Assets/Scenes/Economy.unity", "Assets/Scenes/Personal.unity" };
 
         [MenuItem("Why/Quest/Configure XR")]
         public static void Configure()

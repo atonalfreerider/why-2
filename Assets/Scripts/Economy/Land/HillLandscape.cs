@@ -40,7 +40,7 @@ namespace Why.Economy.Land
     /// wake, and the front falls away into the future. Stable positions permit historical comparison: a year's
     /// cross-section is the same whichever crest is shown.</para>
     /// </summary>
-    public sealed class HillLandscape
+    public sealed partial class HillLandscape
     {
         public readonly LandSnapshot Source;
         public readonly IndustryHill[] Hills;
@@ -163,6 +163,7 @@ namespace Why.Economy.Land
                     People[i]=OnHill(Hills[h],a,RungRadius[rung]-.05f*wealth,.10f);
                 }
             }
+            BuildSnapshot(data);
         }
 
         static double RealValueAdded(Data.EconomyData data,int year)

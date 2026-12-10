@@ -1,10 +1,3 @@
-// DISABLED DRAFT. This layer was written against an older HillLandscape that exposed a "snapshot" block
-// (SnapCenter, SnapX0/X1, SnapZ0/Z1, SnapTop, SnapT0/SnapT1, SnapXc, SnapFootprint) and an "engine" block
-// (EngineName, EngineNote, EngineCore, EngineAffinity, ConsumerShare). The current HillLandscape has none of
-// those members (none appears in any commit), so compiling this file produced ~380 CS1061/CS0117/CS0030 errors.
-// It is kept, not deleted: add those members to HillLandscape, then define HILL_SNAPSHOT_DRAFT (Player Settings >
-// Scripting Define Symbols) or delete this guard to bring the layer back.
-#if HILL_SNAPSHOT_DRAFT
 using System;
 using System.Collections.Generic;
 using TMPro;
@@ -25,11 +18,16 @@ namespace Why.Economy.Layers
     /// column and how its supply chain feeds it, the axes, and the wave's front face breaking into the future. The
     /// hills, people, markets, firms, rivers and the government beneath stand on the same surface, drawn by their own
     /// layers.
+    /// <para>The block stands ahead of the crest (<see cref="HillLandscape.SnapGap"/> units past it), on its own ground
+    /// (<see cref="HillLandscape.SnapGround"/>), so it is drawn, and built, only in the views that look at it
+    /// (<see cref="ShownIn"/>): in the others it would stand between the camera and the wave.</para>
     /// </summary>
     [GraphScenes(EconomyLayouts.HillsScene)]
     public sealed class HillSnapshotLayer : GraphLayer
     {
         public override int Order => 60;
+        /// <summary>The views that show the snapshot (the others leave it unbuilt and hidden).</summary>
+        static readonly string[] ShownIn = { "landscape" };
         enum Part { Contours, Ribs, Strips, Footprints, Engine, Face, Count }
         static readonly Color Steel = new Color(.46f, .58f, .72f), Ice = new Color(.62f, .84f, 1), White = new Color(1, .97f, .92f),
             EngineGlow = new Color(.80f, .95f, 1f);
@@ -46,11 +44,12 @@ namespace Why.Economy.Layers
 
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
+            string view = LandView.PresetId; bool hidden = Array.IndexOf(ShownIn, view) < 0;
+            if (hidden) { if (content != null) content.SetActive(false); return; }
             if (HillLandscapeLayer.Current == null || LandService.Current == null) return;
             if (snapshot != LandService.Current || land != HillLandscapeLayer.Current) Build();
             if (content == null) return;
-            string view = LandView.PresetId; bool hidden = view == "mind" || view == "section";
-            content.SetActive(!hidden); if (hidden) return;
+            content.SetActive(true);
             float d = Vector3.Distance(rig.Cam.transform.position, frame.World(land.SnapCenter));
             int lod = d < 120 ? 2 : d < 320 ? 1 : 0;
             foreach (var e in renderers) if (e.renderer) GraphMaterials.SetAlpha(e.renderer.sharedMaterial, Emphasis(e.part, view, lod));
@@ -97,7 +96,7 @@ namespace Why.Economy.Layers
             float x0 = land.SnapX0 - 30, x1 = land.SnapX1 + 30, z0 = land.SnapZ0 - 10, z1 = land.SnapZ1 + 50, step = 2.5f, level = 6f;
             int nx = Mathf.CeilToInt((x1 - x0) / step) + 1, nz = Mathf.CeilToInt((z1 - z0) / step) + 1;
             var h = new float[nx, nz];
-            for (int i = 0; i < nx; i++) for (int k = 0; k < nz; k++) h[i, k] = land.Ground(x0 + i * step, z0 + k * step);
+            for (int i = 0; i < nx; i++) for (int k = 0; k < nz; k++) h[i, k] = land.SnapGround(x0 + i * step, z0 + k * step);
             for (int i = 0; i < nx - 1; i++) for (int k = 0; k < nz - 1; k++)
             {
                 float xa = x0 + i * step, za = z0 + k * step;
@@ -120,7 +119,7 @@ namespace Why.Economy.Layers
             for (float z = land.SnapZ0; z <= land.SnapZ1; z += 14)
             {
                 var pts = new List<Vector3>();
-                for (float x = x0; x <= x1; x += 2) pts.Add(new Vector3(x, land.Ground(x, z) + .05f, z));
+                for (float x = x0; x <= x1; x += 2) pts.Add(new Vector3(x, land.SnapGround(x, z) + .05f, z));
                 ribs.AddPolyline(pts, WithAlpha(Steel, .28f), .8f, 0, 0, 1.1f);
             }
             Lines(contours, Part.Contours, false); Lines(ribs, Part.Ribs, false);
@@ -135,16 +134,16 @@ namespace Why.Economy.Layers
                 foreach (float z in new[] { land.SnapT0[k], land.SnapT1[k] })
                 {
                     var pts = new List<Vector3>();
-                    for (float x = land.SnapX0 - 6; x <= land.SnapX1 + 6; x += 2) pts.Add(new Vector3(x, land.Strata(x, z) + .1f, z));
+                    for (float x = land.SnapX0 - 6; x <= land.SnapX1 + 6; x += 2) pts.Add(new Vector3(x, land.SnapGround(x, z) + .1f, z));
                     b.AddPolyline(pts, WithAlpha(Color.Lerp(tier[k], White, .3f), .6f), 1.2f, 0, 0, 1.5f);
                 }
                 float mid = .5f * (land.SnapT0[k] + land.SnapT1[k]), side = land.SnapX0 - 10;
-                Label("<b>" + TierNames[k] + "</b>", new Vector3(side, land.Strata(land.SnapX0 + 4, mid) + 4, mid), .9f, Color.Lerp(tier[k], White, .55f), 0);
+                Label("<b>" + TierNames[k] + "</b>", new Vector3(side, land.SnapGround(land.SnapX0 + 4, mid) + 4, mid), .9f, Color.Lerp(tier[k], White, .55f), 0);
             }
             // The axes, named once.
             float zl = land.SnapZ0 - 4;
-            Label("← CONSUMER-FACING · households buy it", new Vector3(land.SnapX0 + 30, land.Ground(land.SnapX0 + 30, zl) + 6, zl), .7f, new Color(1, .70f, .78f), 0);
-            Label("BUSINESS- & STATE-FACING →", new Vector3(land.SnapX1 - 30, land.Ground(land.SnapX1 - 30, zl) + 6, zl), .7f, new Color(.70f, .85f, 1), 0);
+            Label("← CONSUMER-FACING · households buy it", new Vector3(land.SnapX0 + 30, land.SnapGround(land.SnapX0 + 30, zl) + 6, zl), .7f, new Color(1, .70f, .78f), 0);
+            Label("BUSINESS- & STATE-FACING →", new Vector3(land.SnapX1 - 30, land.SnapGround(land.SnapX1 - 30, zl) + 6, zl), .7f, new Color(.70f, .85f, 1), 0);
             Label("BACK: what everything depends on  ·  FRONT: the leading edge →", new Vector3(land.SnapX1 + 14, land.SnapTop * .25f, .5f * (land.SnapZ0 + land.SnapZ1)), .7f, Ice, 1);
             Lines(b, Part.Strips, false);
         }
@@ -158,13 +157,13 @@ namespace Why.Economy.Layers
                 if (land.Hills[i].Tier == 0) continue;
                 Vector4 f = land.SnapFootprint(i); float x0 = f.x - f.y, x1 = f.x + f.y, z0 = f.z - f.w, z1 = f.z + f.w;
                 var pts = new List<Vector3>();
-                void Edge(float ax, float az, float bx, float bz) { for (int s = 0; s <= 12; s++) { float t = s / 12f; float x = Mathf.Lerp(ax, bx, t), z = Mathf.Lerp(az, bz, t); pts.Add(new Vector3(x, land.Strata(x, z) + .15f, z)); } }
+                void Edge(float ax, float az, float bx, float bz) { for (int s = 0; s <= 12; s++) { float t = s / 12f; float x = Mathf.Lerp(ax, bx, t), z = Mathf.Lerp(az, bz, t); pts.Add(new Vector3(x, land.SnapGround(x, z) + .15f, z)); } }
                 Edge(x0, z0, x1, z0); Edge(x1, z0, x1, z1); Edge(x1, z1, x0, z1); Edge(x0, z1, x0, z0);
                 Color c = land.EngineCore[i] ? EngineGlow : Color.Lerp(Steel, Ice, land.EngineAffinity[i]);
                 b.AddPolyline(pts, WithAlpha(c, .55f + .35f * land.EngineAffinity[i]), 1.1f, 0, 0, 1.2f + 1.6f * land.EngineAffinity[i]);
                 float share = (float)(snapshot.Land.Sectors[i].ValueAdded / Math.Max(1e-9, snapshot.Land.Gdp));
                 Label(data.Industries[i].Name + "\n" + LandFacts.Percent(share, 1) + " of GDP · households buy " + LandFacts.Percent(land.ConsumerShare[i]),
-                    new Vector3(f.x, land.Strata(f.x, z0) + 1.5f, z0 + 1), .32f, new Color(.80f, .86f, .94f), 2);
+                    new Vector3(f.x, land.SnapGround(f.x, z0) + 1.5f, z0 + 1), .32f, new Color(.80f, .86f, .94f), 2);
             }
             Lines(b, Part.Footprints, false);
         }
@@ -174,12 +173,12 @@ namespace Why.Economy.Layers
         void Engine()
         {
             var b = new LineMeshBuilder(); Vector3 summit = Vector3.zero; int core = 0;
-            for (int i = 0; i < land.Hills.Length; i++) if (land.EngineCore[i]) { summit += land.Hills[i].Summit; core++; }
+            for (int i = 0; i < land.Hills.Length; i++) if (land.EngineCore[i]) { summit += land.SnapSummit(i); core++; }
             if (core == 0) return;
             summit /= core; summit.y = Mathf.Max(summit.y, land.SnapTop - 4);
             var spine = new List<LinePoint>();
             for (float z = land.SnapZ0 - 6; z <= summit.z; z += 1.5f)
-                spine.Add(new LinePoint(new Vector3(HillLandscape.SnapXc, land.Ground(HillLandscape.SnapXc, z) + .4f, z), WithAlpha(EngineGlow, .9f), 2.6f, 0, 3.4f));
+                spine.Add(new LinePoint(new Vector3(summit.x, land.SnapGround(summit.x, z) + .4f, z), WithAlpha(EngineGlow, .9f), 2.6f, 0, 3.4f));
             b.AddFlowPath(spine, 0, .35f);
             Vector3 beamTop = summit + Vector3.up * 34;
             b.AddSegment(summit, beamTop, WithAlpha(EngineGlow, .85f), 3, 0, 0, 5);
@@ -187,7 +186,7 @@ namespace Why.Economy.Layers
             for (int i = 0; i < land.Hills.Length; i++)
             {
                 if (land.Hills[i].Tier == 0 || land.EngineAffinity[i] < .25f) continue;
-                Vector3 from = land.Hills[i].Summit + Vector3.up * 1.5f; var pts = new LinePoint[25];
+                Vector3 from = land.SnapSummit(i) + Vector3.up * 1.5f; var pts = new LinePoint[25];
                 for (int s = 0; s < pts.Length; s++)
                 {
                     float t = s / 24f; Vector3 p = Vector3.Lerp(from, summit, t) + Vector3.up * Mathf.Sin(t * Mathf.PI) * 8;
@@ -206,7 +205,7 @@ namespace Why.Economy.Layers
             var low = new List<Vector3>(); var high = new List<Vector3>(); var edge = new List<LinePoint>();
             for (float x = land.SnapX0 - 10; x <= land.SnapX1 + 10; x += 1.5f)
             {
-                float g = land.Ground(x, land.SnapZ1);
+                float g = land.SnapGround(x, land.SnapZ1);
                 low.Add(new Vector3(x, 0, z)); high.Add(new Vector3(x, g, z));
                 edge.Add(new LinePoint(new Vector3(x, g + .1f, land.SnapZ1), WithAlpha(White, .95f), 2.6f, 0, 3.4f));
             }
@@ -214,7 +213,7 @@ namespace Why.Economy.Layers
             b.AddPolyline(edge, 0);
             for (float x = land.SnapX0; x <= land.SnapX1; x += 5)
             {
-                float g = land.Ground(x, land.SnapZ1); if (g < 2) continue; var arc = new List<LinePoint>();
+                float g = land.SnapGround(x, land.SnapZ1); if (g < 2) continue; var arc = new List<LinePoint>();
                 for (int s = 0; s <= 16; s++)
                 {
                     float t = s / 16f;
@@ -270,4 +269,3 @@ namespace Why.Economy.Layers
         void OnDestroy() => Clear();
     }
 }
-#endif

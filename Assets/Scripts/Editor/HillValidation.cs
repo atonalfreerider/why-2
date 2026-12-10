@@ -83,9 +83,10 @@ namespace Why.EditorChecks
             Require(Math.Abs(past.SliceHeight(1960,90)-land.SliceHeight(1960,90))<1e-4f,"A year's cross-section must not depend on the crest shown");
             string companies=Companies(land);
             string models=NewModels(source);
+            string snapshot=Snapshot(land,past);
             string result="PASS: "+land.Hills.Length+" hills, "+land.People.Length+" players ("+valley+" government-paid on the valley floor), "+clouds+
                 " cloud groups; 30-year deterministic ledger; max residual "+largest.ToString("G4")+
-                " $B; mind sensitivity; corporate budget conservation; government foundation; scene isolation; "+geometry.LinkCount+" family links; immutable population; 1972 geometry; wave "+land.FirstYear+"-"+land.Year+" over "+(land.CrestZ-land.TailZ).ToString("F0")+" units; "+companies+"; "+capture+" "+social+" "+models;
+                " $B; mind sensitivity; corporate budget conservation; government foundation; scene isolation; "+geometry.LinkCount+" family links; immutable population; 1972 geometry; wave "+land.FirstYear+"-"+land.Year+" over "+(land.CrestZ-land.TailZ).ToString("F0")+" units; "+companies+"; "+capture+" "+social+" "+models+" "+snapshot;
             Debug.Log("[Why] "+result);return result;
         }
         /// <summary>The decade's mobility (the matrix holds every tracked adult once, rows sum to one), the viewer's reading
@@ -192,6 +193,59 @@ namespace Why.EditorChecks
                 if(l.Successor>=0)Require(lives.Lives[l.Successor].Founded<=l.Ended,"A buyer must exist when it buys: "+l.Name);
             }
             return lives.Lives.Length+" company lifelines ("+ended+" ended, "+lives.Reassigned+" on Jev's hill)";
+        }
+        /// <summary>The snapshot block (HillLandscape.Snapshot.cs): it stands ahead of the crest with its tiers' bands in order
+        /// from the back (raw) to the front (tech) on steps that rise, every industry's footprint lies in its tier's band and
+        /// the block, footprints run consumer-facing to business-facing along x with areas in proportion to value added, the
+        /// shares are shares, and the engine is the AI cluster from 2025 and none in an earlier year.</summary>
+        public static string Snapshot(HillLandscape land,HillLandscape past)
+        {
+            float x0=land.SnapX0,x1=land.SnapX1,xc=HillLandscape.SnapXc;int n=land.Hills.Length;var data=LandService.Model.Data;
+            Require(land.SnapZ0>land.CrestZ+20&&land.SnapZ1>land.SnapZ0+60,"The snapshot stands ahead of the crest and has depth");
+            Require(Mathf.Abs(.5f*(x0+x1)-xc)<1e-3f,"The snapshot is centered on its center line");
+            for(int k=1;k<=4;k++)
+            {
+                Require(land.SnapT1[k]>land.SnapT0[k],"Every tier has a band");
+                if(k==1)continue;
+                Require(land.SnapT0[k]>land.SnapT1[k-1],"Bands run back to front in tier order, a riser apart");
+                Require(land.SnapGround(xc,.5f*(land.SnapT0[k]+land.SnapT1[k]))>land.SnapGround(xc,.5f*(land.SnapT0[k-1]+land.SnapT1[k-1])),"Each tier must stand on the layers behind it");
+            }
+            Require(Mathf.Abs(land.SnapGround(xc,land.SnapZ1)-land.SnapTop)<.01f*land.SnapTop,"The block's front stands at its summit");
+            Require(land.SnapGround(xc,land.SnapZ1+3*HillLandscape.SnapFall)<.01f,"The block's front falls away into the future");
+            Require(land.SnapGround(x0-3*HillLandscape.SnapSide,land.SnapT1[3])<.01f&&land.SnapGround(x1+3*HillLandscape.SnapSide,land.SnapT1[3])<.01f&&land.SnapGround(xc,land.SnapZ0-3)<.01f,"The block falls away at its sides and back");
+            Require(land.ConsumerShare.Length==n&&land.EngineAffinity.Length==n&&land.EngineCore.Length==n,"Every industry needs a consumer share and an engine affinity");
+            double minArea=double.MaxValue,maxArea=0;
+            for(int k=1;k<=4;k++)
+            {
+                float lastX=float.MinValue,lastShare=1;var order=new System.Collections.Generic.List<int>();
+                for(int i=0;i<n;i++)if(land.Hills[i].Tier==k)order.Add(i);
+                order.Sort((a,b)=>land.SnapFootprint(a).x.CompareTo(land.SnapFootprint(b).x));
+                foreach(int i in order)
+                {
+                    string name=data.Industries[i].Name;Vector4 f=land.SnapFootprint(i);
+                    Require(Finite(f.x)&&Finite(f.y)&&Finite(f.z)&&Finite(f.w)&&f.y>0&&f.w>0,"A footprint is finite and has an area: "+name);
+                    Require(f.x-f.y>=x0-1e-3f&&f.x+f.y<=x1+1e-3f&&f.z-f.w>=land.SnapT0[k]-1e-3f&&f.z+f.w<=land.SnapT1[k]+1e-3f,"A footprint lies in its tier's band: "+name);
+                    Require(f.x-f.y>=lastX-1e-3f,"Footprints do not overlap along x: "+name);lastX=f.x+f.y;
+                    float share=land.ConsumerShare[i];
+                    Require(share>=0&&share<=1&&share<=lastShare+1e-6f,"Footprints run from consumer-facing to business-facing: "+name);lastShare=share;
+                    Require(land.EngineAffinity[i]>=0&&land.EngineAffinity[i]<=1,"Affinity is a share: "+name);
+                    double area=(2*f.y+.6)*(2*f.w+.6)/Math.Max(1e-6,land.IndustryBand(land.Year,i).y);
+                    minArea=Math.Min(minArea,area);maxArea=Math.Max(maxArea,area);
+                }
+            }
+            Require(maxArea<minArea*1.03,"A footprint's area must follow its industry's value added");
+            for(int i=0;i<n;i++)if(land.Hills[i].Tier==0)Require(land.SnapFootprint(i)==Vector4.zero,"Government has no footprint");
+            int core=0,near=0;
+            for(int i=0;i<n;i++)
+            {
+                if(land.EngineCore[i]){core++;Require(land.EngineAffinity[i]==1&&land.Hills[i].Tier==4,"The engine is made of tech industries");}
+                else if(land.EngineAffinity[i]>=.25f&&land.Hills[i].Tier>0)near++;
+            }
+            if(land.Year>=2025)Require(land.EngineName=="AI development"&&core==3&&near>=2&&land.EngineNote.Length>0,"From 2025 the engine is AI development: chips, software and cloud, with industries that trade closely with it");
+            else Require(land.EngineName=="none"&&core==0,"Before the AI build-out there is no engine");
+            Require(past.Year<2025&&past.EngineName=="none"&&Array.IndexOf(past.EngineCore,true)<0,"An earlier year has no engine");
+            Require(past.SnapTop<land.SnapTop&&Mathf.Abs(past.SnapZ0-past.CrestZ-HillLandscape.SnapGap)<1e-3f,"An earlier year's block is lower and stands ahead of its own crest");
+            return "snapshot "+land.Year+": "+(x1-x0).ToString("F0")+" x "+(land.SnapZ1-land.SnapZ0).ToString("F0")+" units, summit "+land.SnapTop.ToString("F0")+"; engine "+land.EngineName+" ("+core+" industries, "+near+" close).";
         }
         static bool Finite(float x)=>!float.IsNaN(x)&&!float.IsInfinity(x);
         static double Total(PlayerMindProgram p){double n=0;foreach(var s in p.Players)n+=s.Wealth;return n;}

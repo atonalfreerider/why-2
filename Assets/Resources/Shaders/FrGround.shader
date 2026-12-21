@@ -160,7 +160,8 @@ Shader "Why/FrGround"
                 float3 sun = normalize(float3(-0.62, 0.52, -0.38));
                 float lam = saturate(dot(n, sun));
                 float sky = 0.5 + 0.5 * n.y;
-                float3 c = FrTint(h) * (0.10 + 0.22 * sky + 1.75 * pow(lam, 1.35));
+                float crest = FrCrest(tile, i.m, 0.12, 1.9);
+                float3 c = FrTint(h) * (0.10 + 0.22 * sky + 1.75 * pow(lam, 1.35)) * crest;
 
                 // a contour for every ten times more money; the one at a million is where the high ground begins
                 float w = max(fwidth(h), 1e-5);
@@ -193,15 +194,18 @@ Shader "Why/FrGround"
                     if (beyond > 0)
                     {
                         float power = (0.30 + 0.34 * saturate(h / 2.6) + 1.0 * saturate((h - 2.7) * 0.6)) * (h < 0 ? 0.5 : 1);
-                        c += FrCrowd(i.m, h) * (power * beyond * _FrCrowd.z);
+                        c += FrCrowd(i.m, h) * (power * beyond * _FrCrowd.z * crest);
                     }
                 }
 
                 // the shore: the line where people own nothing and owe nothing, and a glow under the water round the land
-                float shore = 1 - smoothstep(0.8, 2.2 + 1.2 * _FrSea.y, abs(h - _FrSea.x) / w);
+                // from afar the coast is all inlets: a hair of light there, a band close up
+                float afar = smoothstep(1, 6, _FrView.z);
+                float shore = 1 - smoothstep(lerp(0.8, 0.35, afar), lerp(2.2 + 1.2 * _FrSea.y, 1.25, afar), abs(h - _FrSea.x) / w);
                 float under = FrUnder(h) * _FrSea.y;
+                c *= 1 + 0.45 * _FrSea.y * (1 - under);
                 c = lerp(c, dot(c, float3(0.3, 0.5, 0.2)) * float3(0.10, 0.23, 0.62) + float3(0.001, 0.003, 0.010), under * 0.86);
-                c += shore * float3(0.12, 0.30, 0.62) * lerp(0.55, 2.2, _FrSea.y) * step(0, coast);
+                c += shore * float3(0.12, 0.30, 0.62) * lerp(0.55, lerp(2.2, 1.2, afar), _FrSea.y) * step(0, coast);
                 // where the viewer wants to stand: a second shore, up on the land
                 float goal = (1 - smoothstep(1.0, 2.8, abs(h - _FrSea.w) / w)) * step(1e-3, _FrSea.w) * step(0, coast);
                 c = lerp(c, float3(1.5, 1.6, 1.9), goal);

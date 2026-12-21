@@ -204,51 +204,70 @@ def build(pop):
     return tiles
 
 
+def carve(up, land, sdf, cell, seed, steps=80, dt=.35):
+    """Mountains the way water makes them: the ground rises by <up> while rivers cut back into it from the coast (the stream-power law, solved
+    implicitly down the drainage tree). What stands between the rivers are ranges with crests and spurs, never cones."""
+    n = up.shape[0]
+    rng = np.random.default_rng(seed)
+    sea = ~land.ravel()
+    u = np.where(land, up, 0).ravel()
+    soft = (.65 + .7 * vnoise(*np.meshgrid(np.arange(n) / 23., np.arange(n) / 23.), seed + 91, 3)).ravel()     # some rock gives way sooner
+    h = np.where(land, .4 * np.clip(sdf, 0, None) + .004 * rng.random((n, n)), 0).ravel()   # at first all of it leans to the nearest coast, so no water is caught inland
+    me = np.arange(n * n)
+    ring = [(0, 1, 1.), (1, 0, 1.), (0, -1, 1.), (-1, 0, 1.), (1, 1, 2 ** .5), (1, -1, 2 ** .5), (-1, 1, 2 ** .5), (-1, -1, 2 ** .5)]
+    bias = [(.82 + .36 * rng.random(n * n)) / d for _, _, d in ring]        # an uneven ground: rivers do not follow the grid
+    row, col = me // n, me % n
+    to = []
+    for dy, dx, _ in ring:
+        y, x = np.clip(row + dy, 0, n - 1), np.clip(col + dx, 0, n - 1)
+        to.append(y * n + x)
+    for it in range(steps):
+        best, down = np.zeros(n * n), me.copy()
+        for k in range(8):
+            s = (h - h[to[k]]) * bias[k]
+            m = s > best
+            best[m] = s[m]
+            down[m] = to[k][m]
+        down[sea] = me[sea]
+        deep, p = (down != me).astype(int), down.copy()
+        while True:                                   # how many steps to the sea (or to a pit): pointer doubling
+            add = deep[p]
+            if not add.any():
+                break
+            deep += add
+            p = p[p]
+        order = np.argsort(deep, kind="stable")
+        ends = np.cumsum(np.bincount(deep))
+        flow = np.where(sea, 0., 1.)
+        for L in range(len(ends) - 1, 0, -1):
+            i = order[ends[L - 1]:ends[L]]
+            np.add.at(flow, down[i], flow[i])
+        cut = dt * soft * np.sqrt(flow * cell * cell) / cell
+        h += dt * u
+        h[sea] = 0
+        for L in range(1, len(ends)):
+            i = order[ends[L - 1]:ends[L]]
+            h[i] = (h[i] + cut[i] * h[down[i]]) / (1 + cut[i])
+    h = h.reshape(n, n)
+    return np.where(land, .45 * h + .55 * blur(h, .9), 0), flow.reshape(n, n)
+
+
 def fields(tiles):
-    """The rank field t of every zone, over all its tiles together: ranges that run from city to city, not cones."""
-    raw = {}
+    """The rank field t of every zone, over all its tiles together."""
+    from multiprocessing import Pool
+    with Pool() as pool:
+        raw = dict(pool.map(form, tiles))
+    ranks(tiles, raw)
+    # the richest hundredth stand on many crags, not on one horn: the high ground is broken once more, then ranked again
     for q in tiles:
-        U, V, cell, land = q["U"], q["V"], q["cell"], q["sdf"] > 0
-        s = q["seed"]
-        size = np.sqrt(q["people"] / 1000 * LAND_PER_MILLION)         # side of the land if it were a square
-        near = blur(q["light"], max(1.0, .010 / cell))
-        wide = blur(q["light"], max(1.0, .055 / cell))
-        nz = lambda a: (a - a[land].mean()) / max(a[land].std(), 1e-6)
-        X, Y = U + 17.3 * s, V + 9.1 * s
-        dx = vnoise(X * 2.2, Y * 2.2, s + 2, 5) - .5
-        dy = vnoise(X * 2.2 + 9, Y * 2.2 + 4, s + 3, 5) - .5
-        ridge = vnoise(X * 2.6 + .9 * dx, Y * 2.6 + .9 * dy, s + 1, 7, ridged=True)
-        spur = vnoise(X * 6.5 + 1.7 * dx, Y * 6.5 + 1.7 * dy, s + 6, 6, ridged=True)
-        big = vnoise(X * 1.4 + 2, Y * 1.4 + 8, s + 4, 2)
-        coast = np.clip(q["sdf"] / .10, 0, 1)
-        # distances bend with the ground, so a city's high ground has shoulders and spurs instead of being round
-        bu = U + .075 * dx + .030 * (vnoise(X * 9, Y * 9, s + 8, 3) - .5)
-        bv = V + .075 * dy + .030 * (vnoise(X * 9 + 5, Y * 9 + 3, s + 9, 3) - .5)
-        at = []
-        for zone, _, lon, lat, w in CITIES:
-            if zone != q["zone"]:
-                continue
-            x, y = forward(np.array([lon]), np.array([lat]), q["c"])
-            u, v = x[0] * q["scale"] - q["cx"], y[0] * q["scale"] - q["cy"]
-            if max(abs(u), abs(v)) <= q["half"]:
-                at.append((u, v, w))
-        high = np.zeros_like(U)
-        for i, (u, v, w) in enumerate(at):
-            r = np.hypot(bu - u, bv - v) / size
-            high = np.maximum(high, w * (.55 * np.exp(-(r / .050) ** 1.25) + .45 * np.exp(-(r / .15) ** 1.4)))
-            # a range to the two nearest cities, lower in the middle
-            for j in sorted((k for k in range(len(at)) if k != i), key=lambda k: np.hypot(at[k][0] - u, at[k][1] - v))[:2]:
-                a, b, w2 = at[j]
-                l2 = (a - u) ** 2 + (b - v) ** 2
-                f = np.clip(((bu - u) * (a - u) + (bv - v) * (b - v)) / l2, 0, 1)
-                d = np.hypot(bu - u - f * (a - u), bv - v - f * (b - v)) / size
-                l = np.sqrt(l2) / size
-                pas = (w + (w2 - w) * f) * (1 - .55 * np.sin(np.pi * f) * min(1, l / .45)) * np.exp(-max(0, l - .25) * 2.2)
-                high = np.maximum(high, .80 * pas * (.45 * np.exp(-(d / .030) ** 1.2) + .55 * np.exp(-(d / .085) ** 1.4)))
-        body = .26 * nz(near) + .36 * nz(wide) + .50 * nz(ridge) + .22 * nz(big) + 1.10 * coast ** .6 + .25 * coast
-        # a shore everywhere: the high ground of a coastal city begins a little inland
-        shore = 1 - np.clip(q["sdf"] / .040, 0, 1)
-        raw[q["id"]] = body + high * (1.7 + 2.3 * ridge + 2.6 * spur) * (1 - shore ** 1.5) - 1.6 * shore ** 2
+        l, s = max(.030, 7 * q["cell"]), q["seed"]
+        rough = vnoise((q["U"] + 31.7 * s) / l, (q["V"] + 12.9 * s) / l, s + 21, 3, ridged=True)
+        raw[q["id"]] = q["t"] + (rough - rough.mean()) * (.12 + 1.5 * np.clip((q["t"] - .9) / 1.5, 0, 1))
+    ranks(tiles, raw)
+
+
+def ranks(tiles, raw):
+    """Heights of any scale to t, the same share of a zone's people at every height whatever the form."""
     for zone in sorted({q["zone"] for q in tiles}):
         part = [q for q in tiles if q["zone"] == zone]
         # tiles of one zone differ in texel size: rank by area, not by count
@@ -260,6 +279,48 @@ def fields(tiles):
         for q in part:
             q["t"] = np.where(q["sdf"] > 0, np.interp(raw[q["id"]], xs, ts), 0).astype(np.float32)
             q["top"] = float(q["t"].max())
+
+
+def form(q):
+    """The form of one tile, before its heights become ranks."""
+    U, V, cell, land = q["U"], q["V"], q["cell"], q["sdf"] > 0
+    s = q["seed"]
+    size = np.sqrt(q["people"] / 1000 * LAND_PER_MILLION)         # side of the land if it were a square
+    near = blur(q["light"], max(1.0, .012 / cell))
+    wide = blur(q["light"], max(1.0, .055 / cell))
+    unit = lambda a: np.clip((a - np.percentile(a[land], 5)) / max(np.percentile(a[land], 97) - np.percentile(a[land], 5), 1e-6), 0, 1.3)
+    X, Y = U + 17.3 * s, V + 9.1 * s
+    dx = vnoise(X * 2.2, Y * 2.2, s + 2, 5) - .5
+    dy = vnoise(X * 2.2 + 9, Y * 2.2 + 4, s + 3, 5) - .5
+    ridge = vnoise(X * 3.1 + .9 * dx, Y * 3.1 + .9 * dy, s + 1, 5, ridged=True)
+    big = vnoise(X * 1.6 + 2, Y * 1.6 + 8, s + 4, 3)
+    # distances bend with the ground, so a city's high ground has shoulders and spurs instead of being round
+    bu = U + .11 * dx + .035 * (vnoise(X * 9, Y * 9, s + 8, 3) - .5)
+    bv = V + .11 * dy + .035 * (vnoise(X * 9 + 5, Y * 9 + 3, s + 9, 3) - .5)
+    at = []
+    for zone, _, lon, lat, w in CITIES:
+        if zone != q["zone"]:
+            continue
+        x, y = forward(np.array([lon]), np.array([lat]), q["c"])
+        u, v = x[0] * q["scale"] - q["cx"], y[0] * q["scale"] - q["cy"]
+        if max(abs(u), abs(v)) <= q["half"]:
+            at.append((u, v, w))
+    high = np.zeros_like(U)
+    for i, (u, v, w) in enumerate(at):
+        r = np.hypot(bu - u, bv - v) / size
+        high = np.maximum(high, w * (.45 * np.exp(-(r / .085) ** 2.6) + .55 * np.exp(-(r / .17) ** 1.6)))
+        # a range to the two nearest cities, lower in the middle
+        for j in sorted((k for k in range(len(at)) if k != i), key=lambda k: np.hypot(at[k][0] - u, at[k][1] - v))[:2]:
+            a, b, w2 = at[j]
+            l2 = (a - u) ** 2 + (b - v) ** 2
+            f = np.clip(((bu - u) * (a - u) + (bv - v) * (b - v)) / l2, 0, 1)
+            d = np.hypot(bu - u - f * (a - u), bv - v - f * (b - v)) / size
+            l = np.sqrt(l2) / size
+            pas = (w + (w2 - w) * f) * (1 - .55 * np.sin(np.pi * f) * min(1, l / .45)) * np.exp(-max(0, l - .25) * 2.2)
+            high = np.maximum(high, .80 * pas * (.45 * np.exp(-(d / .045) ** 1.6) + .55 * np.exp(-(d / .10) ** 1.5)))
+    up = (.30 + .30 * big + .45 * unit(wide) + .30 * unit(near) + 2.6 * high) * (.35 + 1.25 * ridge)
+    raw, _ = carve(up, land, q["sdf"], cell, s)
+    return q["id"], raw + 1e-4 * np.clip(q["sdf"], 0, 1)
 
 
 # ---------------------------------------------------------------- layout

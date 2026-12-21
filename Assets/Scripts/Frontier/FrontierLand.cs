@@ -123,6 +123,12 @@ namespace Why.Frontier
         /// <summary>Rank and coast distance (world units at the 2025 size, positive on land) of every texel, tile after tile.</summary>
         public Vector2[] Field { get; private set; }
 
+        /// <summary>
+        /// How far every texel stands above its surroundings, 0 in a hollow, 128 on even ground, 255 on a crest: where the light
+        /// falls. Tile after tile.
+        /// </summary>
+        public byte[] Crest { get; private set; }
+
         /// <summary>First and last year of the curves.</summary>
         public int FirstYear => years[0];
 
@@ -179,7 +185,73 @@ namespace Why.Frontier
 
             land.Field = Unpack(field, l.size, l.tiles.Count);
             land.Show(BaseYear);
+            land.Crest = land.Crests();
             return land;
+        }
+
+        /// <summary>The heights of 2025 against their own blur, near (a ridge) and wide (a range), each by what is usual in that land.</summary>
+        byte[] Crests()
+        {
+            int n = Size, cells = n * n;
+            byte[] crest = new byte[cells * tiles.Count];
+            System.Threading.Tasks.Parallel.For(0, tiles.Count, i =>
+            {
+                Tile t = tiles[i];
+                float texel = 2 * t.half / n;
+                float[] h = new float[cells], near = new float[cells], wide = new float[cells], swap = new float[cells];
+                for (int k = 0; k < cells; k++)
+                {
+                    Vector2 f = Field[i * cells + k];
+                    h[k] = f.y < 0 ? 0 : Mathf.Max(0, Steps(t.Zone, FrontierLaw.GroundRank(f.x)));
+                }
+
+                Blur(h, near, swap, n, Mathf.Max(1, Mathf.RoundToInt(0.014f / texel)));
+                Blur(h, wide, swap, n, Mathf.Max(2, Mathf.RoundToInt(0.055f / texel)));
+                double a = 0, b = 0;
+                int on = 1;
+                for (int k = 0; k < cells; k++)
+                {
+                    if (Field[i * cells + k].y <= 0) continue;
+                    a += (h[k] - near[k]) * (h[k] - near[k]);
+                    b += (h[k] - wide[k]) * (h[k] - wide[k]);
+                    on++;
+                }
+
+                float ridge = 0.85f / (float)Math.Max(1e-3, Math.Sqrt(a / on)), range = 0.65f / (float)Math.Max(1e-3, Math.Sqrt(b / on));
+                for (int k = 0; k < cells; k++)
+                {
+                    float c = ridge * (h[k] - near[k]) + range * (h[k] - wide[k]);
+                    crest[i * cells + k] = (byte)Mathf.Clamp(Mathf.RoundToInt(127.5f + 127.5f * c / Mathf.Sqrt(1 + c * c)), 0, 255);
+                }
+            });
+            return crest;
+        }
+
+        /// <summary>Three box blurs of a square field, close to a bell curve.</summary>
+        static void Blur(float[] from, float[] to, float[] swap, int n, int radius)
+        {
+            Array.Copy(from, to, from.Length);
+            for (int pass = 0; pass < 3; pass++)
+            {
+                Rows(to, swap, n, radius);      // each turns the square, so twice blurs both ways
+                Rows(swap, to, n, radius);
+            }
+        }
+
+        static void Rows(float[] from, float[] to, int n, int r)
+        {
+            float part = 1f / (2 * r + 1);
+            for (int y = 0; y < n; y++)
+            {
+                int row = y * n;
+                float sum = 0;
+                for (int x = -r; x <= r; x++) sum += from[row + Mathf.Clamp(x, 0, n - 1)];
+                for (int x = 0; x < n; x++)
+                {
+                    to[x * n + y] = sum * part;
+                    sum += from[row + Mathf.Min(x + r + 1, n - 1)] - from[row + Mathf.Max(x - r, 0)];
+                }
+            }
         }
 
         /// <summary>Two 16-bit fields a tile, stored as differences along each row and deflated.</summary>

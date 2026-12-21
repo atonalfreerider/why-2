@@ -129,12 +129,12 @@ Shader "Why/FrPeople"
                 col = lerp(col, float3(0.30, 0.34, 0.66), smoothstep(0.05, -0.4, steps));
                 float wake = 0.72 + 0.28 * sin(6.2832 * (j.y + t * (0.05 + 0.13 * j.x)));
                 float power = (0.30 + 0.34 * saturate(steps / 2.6) + 1.0 * saturate((steps - 2.7) * 0.6)) * wake;
-                power *= lerp(1, 2.0, saturate(own / 10));
+                power *= lerp(1, 2.0, saturate(own / 10)) * FrCrest(tile, m, 0.22, 2.6) * lerp(1, 1.3, smoothstep(2, 7, _FrView.z));
                 power *= steps < 0 ? 0.5 : 1;
                 // under a raised sea people are still there, faint through the water
                 float under = FrUnder(steps) * _FrSea.y;
                 col = lerp(col, float3(0.12, 0.25, 0.66), under * 0.85);
-                power *= 1 - 0.62 * under;
+                power *= lerp(1 + 0.5 * _FrSea.y, 0.30, under);
                 float haze = 1 - FrHaze(ws);
                 o.color = float4(col * power, fade * haze * _FrZone[tile].y * _FrShow.x * _FrShow.y);
                 o.uv = float3(v.corner, size);

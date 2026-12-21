@@ -13,6 +13,8 @@
 
 TEXTURE2D_ARRAY_FLOAT(_FrLand);   // r = rank t (-log10 of the share who own more), g = distance to the coast (2025 size)
 TEXTURE2D_FLOAT(_FrCurve);        // a row per zone: steps of money at rank t, for the year shown
+TEXTURE2D_ARRAY(_FrCrest);        // how far a place stands above its surroundings: 0 a hollow, .5 even ground, 1 a crest
+SAMPLER(sampler_FrCrest);
 float4 _FrTile[FR_TILES];         // centre x, centre z, half side (2025 size), growth against 2025
 float4 _FrZone[FR_TILES];         // zone row, brightness (a lens or a chosen land dims the others), chosen 0..1, -
 float4 _FrLaw;                    // height of a step, texels a side of a tile, texels of a curve, rank at the curve's end
@@ -87,6 +89,16 @@ float2 FrRank(int tile, float2 m, float fine)
     return r;
 }
 
+// How much light a place gets for standing above or below its surroundings: <low> in a hollow, 1 on even ground, <high> on a
+// crest. Among people there is no such thing any more: all have the same.
+float FrCrest(int tile, float2 m, float low, float high)
+{
+    float4 q = _FrTile[tile];
+    float c = SAMPLE_TEXTURE2D_ARRAY_LOD(_FrCrest, sampler_FrCrest, m / (q.z * q.w) * 0.5 + 0.5, tile, 0).r;
+    float k = c < 0.5 ? lerp(low, 1, c * 2) : lerp(1, high, c * 2 - 1);
+    return lerp(1, k, smoothstep(0.012, 0.12, _FrView.z));
+}
+
 // Steps of money (ten times more each) at a rank in a zone.
 float FrSteps(int zone, float rank)
 {
@@ -156,8 +168,8 @@ float3 FrTint(float h)
     c = lerp(c, float3(0.070, 0.062, 0.096), smoothstep(2.45, 2.95, h));
     c = lerp(c, float3(0.180, 0.112, 0.040), smoothstep(2.9, 3.5, h));
     c = lerp(c, float3(0.300, 0.190, 0.056), smoothstep(3.6, 5.0, h));
-    // among people the ground steps back further
-    return c * lerp(0.42, 1, smoothstep(0.01, 0.6, _FrView.z));
+    // among people the ground steps back further, and from afar the people draw it
+    return c * lerp(0.42, 1, smoothstep(0.01, 0.6, _FrView.z)) * lerp(1, 0.62, smoothstep(2, 7, _FrView.z));
 }
 
 // A place of a tile in frontier space at a height in steps.

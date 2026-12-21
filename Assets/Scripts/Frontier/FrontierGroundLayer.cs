@@ -39,12 +39,12 @@ namespace Why.Frontier
             TileId = Shader.PropertyToID("_FrTile"), ZoneId = Shader.PropertyToID("_FrZone"), LawId = Shader.PropertyToID("_FrLaw"),
             ViewId = Shader.PropertyToID("_FrView"), LookId = Shader.PropertyToID("_FrLook"), ShowId = Shader.PropertyToID("_FrShow"),
             SeaId = Shader.PropertyToID("_FrSea"), NearId = Shader.PropertyToID("_Near"), FocusId = Shader.PropertyToID("_Focus"), OtherId = Shader.PropertyToID("_Other"), PatchId = Shader.PropertyToID("_Patch"),
-            HoleId = Shader.PropertyToID("_Hole"), CrowdId = Shader.PropertyToID("_FrCrowd"), CloseId = Shader.PropertyToID("_FrClose");
+            HoleId = Shader.PropertyToID("_Hole"), CrestId = Shader.PropertyToID("_FrCrest"), CrowdId = Shader.PropertyToID("_FrCrowd"), CloseId = Shader.PropertyToID("_FrClose");
 
         FrontierLand land;
         Vector3[] farVertices;
         int[] farIndices;
-        Texture2DArray field;
+        Texture2DArray field, crest;
         Texture2D curve;
         float[] curveValues;
         Material far, near, across, sea;
@@ -157,6 +157,12 @@ namespace Why.Frontier
             }
 
             field.Apply(false, true);
+            crest = new Texture2DArray(n, n, land.Tiles.Count, TextureFormat.R8, false, true)
+            {
+                name = "FrontierCrests", filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp
+            };
+            for (int t = 0; t < land.Tiles.Count; t++) crest.SetPixelData(land.Crest, 0, t, t * n * n);
+            crest.Apply(false, true);
             curve = new Texture2D(CurveTexels, 32, TextureFormat.RFloat, false, true)
             {
                 name = "FrontierCurves", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp
@@ -253,6 +259,7 @@ namespace Why.Frontier
             Vector3 focus = FrontierRoot.Focus;
             Shader.SetGlobalTexture(LandId, field);
             Shader.SetGlobalTexture(CurveId, curve);
+            Shader.SetGlobalTexture(CrestId, crest);
             Shader.SetGlobalVectorArray(TileId, tiles);
             Shader.SetGlobalVectorArray(ZoneId, zones);
             Shader.SetGlobalVector(LawId, new Vector4(FrontierLaw.StepHeight, land.Size, CurveTexels, FrontierLand.RankEnd));

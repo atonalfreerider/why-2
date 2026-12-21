@@ -22,7 +22,13 @@ Which valley is which is assumed, and said. What is exact is how many stand at e
 carving, and the rank is turned into money by the land's own wealth curve.
 
 Crests are bright and hollows dark, each measured against its own surroundings, so a poor land's ranges draw themselves as
-clearly as a rich one's.
+clearly as a rich one's. A low evening sun from the south-west lights the slopes and lays the ranges' shadows over each other;
+both are baked once at load (`FrontierLand.Crest`). From the world's distance the land also gets brighter the more its people
+own; among them that light goes, and only the crests stay.
+
+What people owe lies below the shore. Close by it is as deep as the debt is, step by step; from afar it is drawn a tenth as
+deep, a dark shelf under each land and not a forest of roots (`FrontierLaw.DebtDepth`). How many people owe more than they
+own is modelled in most lands, not measured (see below).
 
 ### The first minute
 
@@ -111,12 +117,28 @@ on your patch. From there:
   nothing beneath.
 - Places inside a land go by rank, not by address, and the odds come from American records. Both are said where you land.
 
+## Coming and going
+
+Tab goes to the present and back to the view one was in (`GraphRoot.ToThePresentAndBack`). `FrontierRoot.Here` is the one
+answer to "does the frontier have the screen": the camera looks at its lands from near enough, or is on its way into its view.
+While it is true the clock's title, key, track, number keys and names step aside, and as the camera comes down to one land the
+clock's lines and surfaces go too (`FrontierRoot.Back`, the shader global `_WhyBack`). At the world's distance they stay: the
+lives of the past run into the lands. A guided tour keeps the screen for itself.
+
 ## How honest it is
 
 Every number is measured, judged or assumed, and the app says which. Measured values carry their source in
 `Tools/frontier/research/*.json`. What Jev judged is in `*-judged.json`. Simulated or assumed values carry "≈" on screen.
 The simulated people are nobody real. Living public figures appear with their public following, or their fortune from the
 Forbes list, over their company's seat, never at a residence.
+
+Weak spots worth knowing:
+
+- **Who owns how much** comes from the World Inequality Database. Wealth in Africa, South Asia, the Middle East, Brazil and
+  Taiwan is mostly inferred there from income, and the share of adults who owe more than they own is modelled in nearly every
+  land (surveys in the United States say 7.5 to 8.1%, the database about 10%).
+- **Other years** scale today's distribution with income per person; nobody measured who owned what in most lands in 1980.
+- **Where inside a land** the rich and the poor stand is assumed from night lights and cities.
 
 ## Engine
 
@@ -127,7 +149,7 @@ x west to east, y up, z south to north, world units; the lands span about x -5.9
 | --- | --- |
 | `FrontierLaw` | The law: steps, dollars, followers, where the ground ends, colours, `Money(…)` and `Short(…)` for text |
 | `FrontierLand` | The data: tiles, zones, cities, the richest, trade, blocs; rank and height at any place; `Find`, `Raycast`, `TileAt`. Mirrors `WhyFrontier.hlsl`: change both or neither |
-| `FrontierRoot` | Place, year, focus, distance; `TileSpace(i)`, `WorldAt`, `WorldGround`; `Version` changes whenever places on the ground move |
+| `FrontierRoot` | Place, year, focus, distance; `Here` and `Back` (who has the screen); `TileSpace(i)`, `WorldAt`, `WorldGround`; `Version` changes whenever places on the ground move |
 | `FrontierState` | The lens, what is picked, the year asked for, where the sea stands (`Sea`, in steps), the goal's second shore (`Goal`), `TrueHeight`, whether the viewer is placing themselves (`Placing`) and where they stand (`You`), with their events; `Ease`, `FlyTo` |
 | `FrontierGroundLayer`, `FrontierPeopleLayer` | Terrain, sea, the lights of people. `ZoneLight` dims lands, `Loose` turns the ground to grain |
 | `FrontierFlows` + `FrFlow.shader` | Packets and threads between two places; placed on the GPU |

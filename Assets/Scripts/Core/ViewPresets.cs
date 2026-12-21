@@ -139,6 +139,9 @@ namespace Why
         /// </summary>
         public Vector3? FixedTarget;
 
+        /// <summary>A <see cref="FixedTarget"/> view as wide as the screen: on a screen squarer than 16:9 it steps back until its width fits.</summary>
+        public bool FitWidth;
+
         /// <summary>Camera yaw of a <see cref="FixedTarget"/> view (degrees, 0 = looking along +z).</summary>
         public float FixedYaw;
 
@@ -181,6 +184,7 @@ namespace Why
             {
                 // a diagram beside the timeline: on a portrait screen step back until its width fits
                 if (portrait) distance = Mathf.Max(Distance, PortraitWidth / (2f * TanHalfFov * PortraitAspect));
+                else if (FitWidth) distance *= Mathf.Max(1, LandscapeAspect / Mathf.Max(1, ScreenLayout.Aspect));
                 return new CameraPose { Target = FixedTarget.Value, Yaw = FixedYaw, Pitch = Pitch, Distance = distance };
             }
 
@@ -483,8 +487,8 @@ namespace Why
                     // where every line arrives: the present opened up as land, seen from the south with the past behind it
                     Id = "frontier", Title = "The frontier: now",
                     Subtitle = "Everyone alive stands on what they own \u00B7 land is people, height is wealth, each step up is ten times more",
-                    Key = KeyCode.Alpha0, Polar = true, FixedTarget = new Vector3(5.85f, 0.1f, -11.85f), FixedYaw = 0,
-                    Pitch = 46, Distance = 10.4f, StrataEmphasis = 0.1f, MatterEmphasis = 0.7f, PortraitWidth = 6.5f
+                    Key = KeyCode.Alpha0, Polar = true, FixedTarget = new Vector3(5.45f, 0.1f, -11.7f), FixedYaw = 0,
+                    Pitch = 46, Distance = 11.1f, FitWidth = true, StrataEmphasis = 0.1f, MatterEmphasis = 0.7f, PortraitWidth = 13.4f
                 },
             };
         }

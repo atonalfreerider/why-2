@@ -61,6 +61,12 @@ namespace Why.Frontier
         /// <summary>The view the present opens into.</summary>
         public const string View = "frontier";
 
+        /// <summary>
+        /// <see cref="Distance"/> as a 16:9 screen would have it for the same width of land: a narrower screen stands further
+        /// back to show as much.
+        /// </summary>
+        static float Across => Distance * Mathf.Clamp(ScreenLayout.Aspect * 9f / 16f, 0.25f, 1);
+
         // it takes the screen from nearer than the first distance and gives it back past the second; in its own view past the third
         const float NearFrom = 13f, FarFrom = 15f, OwnFrom = 22f;
 
@@ -161,7 +167,7 @@ namespace Why.Frontier
             bool own = root.CurrentPreset != null && root.CurrentPreset.Id == View;
             if (own && rig.Flying) return true;
             return Mathf.Abs(Focus.x - 0.4f) < 9f && Mathf.Abs(Focus.z - 0.1f) < 6.5f &&
-                   Distance < (own ? OwnFrom : Here ? FarFrom : NearFrom);
+                   Across < (own ? OwnFrom : Here ? FarFrom : NearFrom);
         }
 
         /// <summary>One frame: the year glides, the focus follows the camera, the ground settles as the camera comes down.</summary>
@@ -198,7 +204,7 @@ namespace Why.Frontier
             PixelsAtOne = cam != null ? cam.pixelHeight / (2 * Mathf.Tan(cam.fieldOfView * Mathf.Deg2Rad * 0.5f)) : 1300;
             FocusTile = Land.NearestTile(new Vector2(Focus.x, Focus.z));
             Here = HasScreen(rig);
-            float back = Here ? BackMost * Mathf.SmoothStep(0, 1, Mathf.InverseLerp(BackFrom, BackTo, Distance)) : 0;
+            float back = Here ? BackMost * Mathf.SmoothStep(0, 1, Mathf.InverseLerp(BackFrom, BackTo, Across)) : 0;
             if (back != Back)
             {
                 Back = Mathf.MoveTowards(Back, back, dt * 1.6f);

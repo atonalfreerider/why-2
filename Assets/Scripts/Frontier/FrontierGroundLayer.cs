@@ -157,11 +157,11 @@ namespace Why.Frontier
             }
 
             field.Apply(false, true);
-            crest = new Texture2DArray(n, n, land.Tiles.Count, TextureFormat.R8, false, true)
+            crest = new Texture2DArray(n, n, land.Tiles.Count, TextureFormat.RG16, false, true)
             {
                 name = "FrontierCrests", filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp
             };
-            for (int t = 0; t < land.Tiles.Count; t++) crest.SetPixelData(land.Crest, 0, t, t * n * n);
+            for (int t = 0; t < land.Tiles.Count; t++) crest.SetPixelData(land.Crest, 0, t, 2 * t * n * n);
             crest.Apply(false, true);
             curve = new Texture2D(CurveTexels, 32, TextureFormat.RFloat, false, true)
             {
@@ -266,7 +266,7 @@ namespace Why.Frontier
             Shader.SetGlobalVector(ViewId, new Vector4(focus.x, focus.z, d, FrontierRoot.PixelsAtOne));
             // from afar the whole world is clear; among people the other lands stand back in the haze
             float far01 = Mathf.SmoothStep(0, 1, d / 2.2f);
-            Shader.SetGlobalVector(LookId, new Vector4(land.Lift, 1, Mathf.Max(Mathf.Lerp(0.5f, 14f, far01), 3f * d), Mathf.Max(Mathf.Lerp(6f, 34f, far01), 9f * d)));
+            Shader.SetGlobalVector(LookId, new Vector4(land.Lift, FrontierLaw.DebtDepth, Mathf.Max(Mathf.Lerp(0.5f, 14f, far01), 3f * d), Mathf.Max(Mathf.Lerp(6f, 34f, far01), 9f * d)));
             Shader.SetGlobalVector(ShowId, new Vector4(show, 1, Mathf.Clamp01(Loose), FlowClock.Wrapped));
             Shader.SetGlobalVector(SeaId, new Vector4(FrontierRoot.Sea, Mathf.SmoothStep(0, 1, FrontierRoot.Sea / 0.35f), FrontierRoot.True, FrontierRoot.Goal));
 

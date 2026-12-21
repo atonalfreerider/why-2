@@ -430,7 +430,7 @@ namespace Why.Director
         {
             continueTourInNextScene = true;
             ExitTour();
-            GraphRoot.OpenOtherScene();
+            GraphRoot.OpenScene(GraphScene.Economy);
         }
 
         void Restart()

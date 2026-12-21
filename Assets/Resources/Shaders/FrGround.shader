@@ -89,9 +89,9 @@ Shader "Why/FrGround"
                 float2 rz = FrRank(tile, m + float2(0, cell), fine);
                 float y = FrHeight(steps);
                 float dx = FrHeight(FrGroundSteps(zone, rx.x)) - y, dz = FrHeight(FrGroundSteps(zone, rz.x)) - y;
-                // off the coast the ground falls away under the water
+                // off the coast the ground runs out under shallow water
                 float off = min(0, r0.y);
-                p.y = y + off * 3 * _FrLook.x;
+                p.y = y + off * 0.8 * _FrLook.x;
                 o.normal = normalize(float3(-dx, cell, -dz));
                 o.posWS = TransformObjectToWorld(p);
                 o.posCS = TransformWorldToHClip(o.posWS);
@@ -160,8 +160,13 @@ Shader "Why/FrGround"
                 float3 sun = normalize(float3(-0.62, 0.52, -0.38));
                 float lam = saturate(dot(n, sun));
                 float sky = 0.5 + 0.5 * n.y;
-                float crest = FrCrest(tile, i.m, 0.12, 1.9);
-                float3 c = FrTint(h) * (0.10 + 0.22 * sky + 1.75 * pow(lam, 1.35)) * crest;
+                float2 light = FrLight(tile, i.m, 0.12, 1.9);
+                float afar = FrAfar(), crest = light.x * lerp(1, 0.25 + 0.75 * light.y, 0.5 + 0.5 * afar);
+                lam = lerp(lam, 0.52, 0.8 * afar);                      // from afar the mesh is too coarse to shade: the sun is in the map
+                float3 c = FrTint(h) * (0.10 + 0.22 * sky + 1.75 * pow(abs(lam), 1.35)) * crest;
+                // from afar most people are too small to draw one by one: the ground carries their light, and the richer the brighter
+                float rich = saturate(h / 2.6);
+                c += lerp(float3(0.22, 0.42, 1.0), float3(1.0, 0.62, 0.18), smoothstep(2.6, 3.3, h)) * ((0.035 + 0.20 * rich * rich + 0.22 * saturate((h - 2.7) * 0.6)) * crest * afar * step(0, coast));
 
                 // a contour for every ten times more money; the one at a million is where the high ground begins
                 float w = max(fwidth(h), 1e-5);
@@ -172,7 +177,7 @@ Shader "Why/FrGround"
                 float gold = step(2.5, level);
                 float3 lc = lerp(float3(0.16, 0.30, 0.80), float3(1.0, 0.66, 0.22), gold);
                 float strong = level == 3 ? 1.5 : 0.75;
-                c += on * room * lc * 0.36 * strong * _FrLook.y * step(0.5, level) * step(0, coast);
+                c += on * room * lc * 0.36 * strong * step(0.5, level) * step(0, coast);
 
                 // closer, finer lines come up between them: a tenth, a hundredth, a thousandth of a step
                 float part = 0.1;
@@ -183,7 +188,7 @@ Shader "Why/FrGround"
                     if (up > 0)
                     {
                         float d = abs(frac(h / part + 0.5) - 0.5) * gap;
-                        c += (1 - smoothstep(0.4, 1.3, d)) * up * lerp(float3(0.16, 0.30, 0.80), float3(1.0, 0.66, 0.22), smoothstep(2.6, 3.1, h)) * 0.075 * _FrLook.y * step(0, coast);
+                        c += (1 - smoothstep(0.4, 1.3, d)) * up * lerp(float3(0.16, 0.30, 0.80), float3(1.0, 0.66, 0.22), smoothstep(2.6, 3.1, h)) * 0.075 * step(0, coast);
                     }
                     part *= 0.1;
                 }
@@ -200,17 +205,16 @@ Shader "Why/FrGround"
 
                 // the shore: the line where people own nothing and owe nothing, and a glow under the water round the land
                 // from afar the coast is all inlets: a hair of light there, a band close up
-                float afar = smoothstep(1, 6, _FrView.z);
                 float shore = 1 - smoothstep(lerp(0.8, 0.35, afar), lerp(2.2 + 1.2 * _FrSea.y, 1.25, afar), abs(h - _FrSea.x) / w);
                 float under = FrUnder(h) * _FrSea.y;
-                c *= 1 + 0.45 * _FrSea.y * (1 - under);
-                c = lerp(c, dot(c, float3(0.3, 0.5, 0.2)) * float3(0.10, 0.23, 0.62) + float3(0.001, 0.003, 0.010), under * 0.86);
+                c *= 1 + 0.7 * _FrSea.y * (1 - under);
+                c = lerp(c, dot(c, float3(0.3, 0.5, 0.2)) * float3(0.05, 0.13, 0.40) + float3(0.001, 0.003, 0.010), under * 0.93);
                 c += shore * float3(0.12, 0.30, 0.62) * lerp(0.55, lerp(2.2, 1.2, afar), _FrSea.y) * step(0, coast);
                 // where the viewer wants to stand: a second shore, up on the land
                 float goal = (1 - smoothstep(1.0, 2.8, abs(h - _FrSea.w) / w)) * step(1e-3, _FrSea.w) * step(0, coast);
                 c = lerp(c, float3(1.5, 1.6, 1.9), goal);
                 float deep = step(TransformWorldToObject(i.posWS).y, FrHeight(_FrSea.x));
-                c += deep * step(coast, 0) * exp(coast * 26) * float3(0.020, 0.055, 0.130) * (1 - 0.6 * _FrSea.y);
+                c += deep * step(coast, 0) * exp(coast * 48) * float3(0.24, 0.62, 1.45) * (1 - 0.8 * _FrSea.y);
 
                 c *= _FrZone[tile].y;
                 c = lerp(c, float3(0.012, 0.013, 0.018), FrHaze(i.posWS));

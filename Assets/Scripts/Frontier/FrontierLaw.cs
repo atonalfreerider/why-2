@@ -40,6 +40,12 @@ namespace Why.Frontier
 
         public const float GroundEase = 1.1f;
 
+        /// <summary>
+        /// The share of the depth of debt that is drawn. Close up the ground of those who owe falls as deep under the shore as they owe;
+        /// from afar it is a shelf round the land, or every coast would hang into the sea.
+        /// </summary>
+        public static float DebtDepth { get; internal set; } = 1f;
+
         /// <summary>The rank the ground itself reaches where the people on it rank this high: the same, easing toward its end.</summary>
         public static float GroundRank(float rank)
         {
@@ -65,6 +71,7 @@ namespace Why.Frontier
         public static float Shown(float steps)
         {
             float t = FrontierRoot.True;
+            if (steps < 0) steps *= DebtDepth;
             return t <= 0 ? steps : Mathf.Lerp(steps, (float)(Dollars(steps) / 5e12 * Top), t);
         }
 

@@ -162,11 +162,11 @@ namespace Why.Xr
 
             y -= (chapters.Count + Columns - 1) / Columns * IconCell + 8;
 
-            // the other scene, the economy's replay, recenter
+            // the present and back, the economy's replay, recenter
             int cells = GraphScene.IsEconomy ? 3 : 2;
             float cell = (Width - 2 * Pad - 10 * (cells - 1)) / cells;
             IconButton(panel, "scene", GraphRoot.OpenOtherScene, new Vector2(Pad, y), new Vector2(cell, 56), Color.white,
-                GraphScene.IsEconomy ? "The universe" : "The economy", out _);
+                GraphScene.IsEconomy ? "The universe" : "The present", out _);
             if (GraphScene.IsEconomy)
             {
                 replayIcon = IconButton(panel, "replay", () => Economy.EconomyReplay.Toggle(), new Vector2(Pad + cell + 10, y),

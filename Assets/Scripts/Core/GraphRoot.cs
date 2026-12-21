@@ -354,13 +354,31 @@ namespace Why
         static bool switching;
 
         /// <summary>
-        /// Tab (or the headset menu): cycles between the universe, the economy, and the personal life-story scene.
-        /// Use <see cref="OpenScene(string)"/> to jump directly to a named scene.
+        /// Tab (or the headset menu): from anywhere in time to the present, <see cref="Frontier"/>, and back to where one was. From the
+        /// economy's archive and the life-story scene it returns to the universe. <see cref="OpenScene(string)"/> opens a scene by name.
         /// </summary>
         public static void OpenOtherScene()
         {
-            string next = GraphScene.IsEconomy ? "Personal" : GraphScene.IsPersonal ? "Why" : "Economy";
-            OpenScene(next);
+            if (GraphScene.IsEconomy || GraphScene.IsPersonal) OpenScene(GraphScene.Why);
+            else if (Instance != null) Instance.ToThePresentAndBack();
+        }
+
+        /// <summary>The view of the present, opened up as land.</summary>
+        public const string Frontier = "frontier";
+
+        /// <summary>The view one leaves for the present, so that the same key leads back.</summary>
+        string cameFrom = "overview";
+
+        void ToThePresentAndBack()
+        {
+            if (CurrentPreset != null && CurrentPreset.Id == Frontier)
+            {
+                Focus(cameFrom);
+                return;
+            }
+
+            if (CurrentPreset != null) cameFrom = CurrentPreset.Id;
+            Focus(Frontier);
         }
 
         /// <summary>Opens a named scene ("Why", "Economy", or "Personal") with a smooth fade on desktop.</summary>

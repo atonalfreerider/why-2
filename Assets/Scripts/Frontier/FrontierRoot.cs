@@ -164,12 +164,14 @@ namespace Why.Frontier
 
             // whole mountains at the world's distance, a third as steep among people: a slope must be walkable to the eye
             float close = Mathf.InverseLerp(Mathf.Log(0.3f), Mathf.Log(8f), Mathf.Log(Distance));
-            float lift = Mathf.Lerp(0.34f, 1f, Mathf.Pow(close, 2.2f));
+            float lift = Mathf.Lerp(0.34f, 1.3f, Mathf.Pow(close, 2.6f));
             float end = Mathf.Lerp(4.3f, 3.0f, Mathf.SmoothStep(0, 1, Mathf.InverseLerp(Mathf.Log(0.03f), Mathf.Log(0.6f), Mathf.Log(Distance))));
-            if (Mathf.Abs(lift - Land.Lift) > 1e-4f || Mathf.Abs(end - FrontierLaw.GroundEnd) > 1e-4f)
+            float debt = Mathf.Lerp(1f, 0.10f, Mathf.SmoothStep(0, 1, Mathf.InverseLerp(Mathf.Log(0.15f), Mathf.Log(1.5f), Mathf.Log(Distance))));
+            if (Mathf.Abs(lift - Land.Lift) > 1e-4f || Mathf.Abs(end - FrontierLaw.GroundEnd) > 1e-4f || Mathf.Abs(debt - FrontierLaw.DebtDepth) > 1e-4f)
             {
                 Land.Lift = lift;
                 FrontierLaw.GroundEnd = end;
+                FrontierLaw.DebtDepth = debt;
                 Version++;
             }
 

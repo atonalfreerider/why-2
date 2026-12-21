@@ -16,7 +16,13 @@ it on the ground that was already running. The review is in [frontier-review/REV
 | West to east | Who people live among, in the order the civilizations have along the branch. |
 | Toward the clock | The past. The clock stands on the northern horizon and its streams of lives pour into the lands. |
 
-What a place inside a land means: ranges rise where the night lights are bright and the big cities are. That is assumed, and said.
+What a place inside a land means: the land rises where the night lights are bright and the big cities are, and rivers cut it
+back from the coast, so there are ranges, spurs and valleys and not a cone per city (`carve` in `Tools/frontier/land.py`).
+Which valley is which is assumed, and said. What is exact is how many stand at each height: every place is ranked after the
+carving, and the rank is turned into money by the land's own wealth curve.
+
+Crests are bright and hollows dark, each measured against its own surroundings, so a poor land's ranges draw themselves as
+clearly as a rich one's.
 
 ### The first minute
 
@@ -51,7 +57,7 @@ Everything up to this year has a surface. Everything after it is loose grain, br
 | --- | --- | --- |
 | Below the shore | below 0 | People who owe more than they own |
 | Working ground | 0 to 3 | People who live on what they earn. Blue. |
-| High ground | 3 to about 5 | People who live on what they own. Gold. The ground gives out at about one in 4,000 |
+| High ground | 3 to about 5 | People who live on what they own. Gold. Seen from afar the ground gives out at about one owner in 1,000, among people at one in 20,000; whoever owns more floats free above the peaks |
 | The air | 6 and up | No land reaches it. Owners as gold sparks, companies as living bodies at the height of their value, the famous as white stars at the height of their following |
 
 ### Colours: one role each, never reused
@@ -76,7 +82,7 @@ Nothing switches off on the way down; the light you fly to splits into the light
 | 1 to 5 | A land: its ranges, cities, companies, its state | 4,000 to 16,000 |
 | 0.05 to 1 | A city, a company and the people under it | 16 to 1,000 |
 | 0.004 to 0.05 | A neighbourhood; tribes | 1 to 4 |
-| below 0.004 | One person: two rivers, a personality, the last exchanges | 1 |
+| below 0.004 | One person: two rivers, a personality, the last exchanges | 1, a standing figure |
 
 ## One question at a time: five lenses
 

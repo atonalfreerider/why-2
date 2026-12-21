@@ -43,8 +43,10 @@
      "source": "CIA World Factbook, last edition (public-domain copy)",
      "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/ca.json",
      "field": "Government / Government type",
-     "basis": "reference work"
-    }
+     "basis": "reference work",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "electoralDemocracyIndex": {
     "value": 0.84,
@@ -53,7 +55,8 @@
     "basis": "expert judgement",
     "source": "V-Dem v16 (2026), processed by Our World in Data",
     "url": "https://ourworldindata.org/grapher/electoral-democracy-index",
-    "field": "electdem_vdem__estimate_best, Canada, 2025"
+    "field": "electdem_vdem__estimate_best, Canada, 2025",
+    "checked": "2026-12-21"
    },
    "governmentSpending": {
     "value": 44.0,
@@ -70,7 +73,8 @@
      "basis": "official statistics and IMF estimates",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, CAN, 2024"
+     "field": "G_X_G01_GDP_PT, CAN, 2024",
+     "checked": "2026-12-21"
     },
     "projection": {
      "value": 44.6,
@@ -79,8 +83,10 @@
      "basis": "IMF projection",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, CAN, 2026"
-    }
+     "field": "G_X_G01_GDP_PT, CAN, 2026",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "militarySpending": {
     "value": 37.5,
@@ -97,8 +103,10 @@
      "basis": "estimate from official budgets",
      "source": "SIPRI Military Expenditure Database v1.2, April 2026",
      "url": "https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1949-2025_v1.2.xlsx",
-     "field": "sheet 'Current US$', Canada, 2024"
-    }
+     "field": "sheet 'Current US$', Canada, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "nuclearWarheads": {
     "value": 0,
@@ -107,7 +115,8 @@
     "basis": "estimate",
     "source": "SIPRI Yearbook 2026, chapter 8, table 8A.1",
     "url": "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf",
-    "field": "table 8A.1 lists nine states with warheads; none is in this zone"
+    "field": "table 8A.1 lists nine states with warheads; none is in this zone",
+    "checked": "2026-12-21"
    },
    "stateOwnedShare": {
     "value": 3,
@@ -116,7 +125,8 @@
     "basis": "OECD ownership records",
     "source": "OECD Corporate Governance Factbook 2025, table 1.2",
     "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/10/oecd-corporate-governance-factbook-2025_56febc0d/f4f43735-en.pdf",
-    "field": "Canada, PS, 2024"
+    "field": "Canada, PS, 2024",
+    "checked": "2026-12-21"
    },
    "blocs": [
     {
@@ -160,8 +170,10 @@
      "source": "CIA World Factbook, last edition (public-domain copy)",
      "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/us.json",
      "field": "Government / Government type",
-     "basis": "reference work"
-    }
+     "basis": "reference work",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "electoralDemocracyIndex": {
     "value": 0.735,
@@ -170,7 +182,8 @@
     "basis": "expert judgement",
     "source": "V-Dem v16 (2026), processed by Our World in Data",
     "url": "https://ourworldindata.org/grapher/electoral-democracy-index",
-    "field": "electdem_vdem__estimate_best, United States, 2025"
+    "field": "electdem_vdem__estimate_best, United States, 2025",
+    "checked": "2026-12-21"
    },
    "governmentSpending": {
     "value": 37.6,
@@ -187,7 +200,8 @@
      "basis": "official statistics and IMF estimates",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, USA, 2024"
+     "field": "G_X_G01_GDP_PT, USA, 2024",
+     "checked": "2026-12-21"
     },
     "projection": {
      "value": 38.2,
@@ -196,8 +210,10 @@
      "basis": "IMF projection",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, USA, 2026"
-    }
+     "field": "G_X_G01_GDP_PT, USA, 2026",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "militarySpending": {
     "value": 954.4,
@@ -214,9 +230,11 @@
      "basis": "estimate from official budgets",
      "source": "SIPRI Military Expenditure Database v1.2, April 2026",
      "url": "https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1949-2025_v1.2.xlsx",
-     "field": "sheet 'Current US$', United States, 2024"
+     "field": "sheet 'Current US$', United States, 2024",
+     "checked": "2026-12-21"
     },
-    "note": "Financial year, October to September. 2022 to 2024 include aid to Ukraine (footnote 44)."
+    "note": "Financial year, October to September. 2022 to 2024 include aid to Ukraine (footnote 44).",
+    "checked": "2026-12-21"
    },
    "nuclearWarheads": {
     "value": 3700,
@@ -234,7 +252,8 @@
      "basis": "estimate",
      "source": "SIPRI Yearbook 2026, chapter 8, table 8A.1",
      "url": "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf",
-     "field": "United States, total inventory 2026"
+     "field": "United States, total inventory 2026",
+     "checked": "2026-12-21"
     },
     "deployed": {
      "value": 1770,
@@ -243,8 +262,10 @@
      "basis": "estimate",
      "source": "SIPRI Yearbook 2026, chapter 8, table 8A.1",
      "url": "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf",
-     "field": "United States, deployed warheads 2026"
-    }
+     "field": "United States, deployed warheads 2026",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "stateOwnedShare": {
     "value": 3,
@@ -253,7 +274,8 @@
     "basis": "OECD ownership records",
     "source": "OECD Corporate Governance Factbook 2025, table 1.2",
     "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/10/oecd-corporate-governance-factbook-2025_56febc0d/f4f43735-en.pdf",
-    "field": "United States, PS, 2024"
+    "field": "United States, PS, 2024",
+    "checked": "2026-12-21"
    },
    "blocs": [
     {
@@ -302,8 +324,10 @@
      "source": "CIA World Factbook, last edition (public-domain copy)",
      "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/mx.json",
      "field": "Government / Government type",
-     "basis": "reference work"
-    }
+     "basis": "reference work",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "electoralDemocracyIndex": {
     "value": 0.469,
@@ -312,7 +336,8 @@
     "basis": "expert judgement",
     "source": "V-Dem v16 (2026), processed by Our World in Data",
     "url": "https://ourworldindata.org/grapher/electoral-democracy-index",
-    "field": "electdem_vdem__estimate_best, Mexico, 2025"
+    "field": "electdem_vdem__estimate_best, Mexico, 2025",
+    "checked": "2026-12-21"
    },
    "governmentSpending": {
     "value": 29.8,
@@ -329,7 +354,8 @@
      "basis": "official statistics and IMF estimates",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, MEX, 2024"
+     "field": "G_X_G01_GDP_PT, MEX, 2024",
+     "checked": "2026-12-21"
     },
     "projection": {
      "value": 29.1,
@@ -338,8 +364,10 @@
      "basis": "IMF projection",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, MEX, 2026"
-    }
+     "field": "G_X_G01_GDP_PT, MEX, 2026",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "militarySpending": {
     "value": 13.6,
@@ -356,8 +384,10 @@
      "basis": "estimate from official budgets",
      "source": "SIPRI Military Expenditure Database v1.2, April 2026",
      "url": "https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1949-2025_v1.2.xlsx",
-     "field": "sheet 'Current US$', Mexico, 2024"
-    }
+     "field": "sheet 'Current US$', Mexico, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "nuclearWarheads": {
     "value": 0,
@@ -366,7 +396,8 @@
     "basis": "estimate",
     "source": "SIPRI Yearbook 2026, chapter 8, table 8A.1",
     "url": "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf",
-    "field": "table 8A.1 lists nine states with warheads; none is in this zone"
+    "field": "table 8A.1 lists nine states with warheads; none is in this zone",
+    "checked": "2026-12-21"
    },
    "stateOwnedShare": {
     "value": 1,
@@ -375,7 +406,8 @@
     "basis": "OECD ownership records",
     "source": "OECD Corporate Governance Factbook 2025, table 1.2",
     "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/10/oecd-corporate-governance-factbook-2025_56febc0d/f4f43735-en.pdf",
-    "field": "Mexico, PS, 2024"
+    "field": "Mexico, PS, 2024",
+    "checked": "2026-12-21"
    },
    "blocs": [
     {
@@ -398,7 +430,7 @@
   "LAC": {
    "id": "LAC",
    "name": "Rest of Latin America and the Caribbean",
-   "countries": 45,
+   "countries": 44,
    "kindOfState": {
     "value": "many systems, mostly electoral democracies",
     "unit": "text, at most 6 words",
@@ -408,7 +440,8 @@
     "basis": "expert judgement",
     "source": "V-Dem v16 (2026), processed by Our World in Data",
     "url": "https://ourworldindata.org/grapher/political-regime",
-    "field": "regime_row_owid, 2025: electoral democracy 70%, electoral autocracy 13%, liberal democracy 9%, closed autocracy 7%"
+    "field": "regime_row_owid, 2025: electoral democracy 70%, electoral autocracy 13%, liberal democracy 9%, closed autocracy 7%",
+    "checked": "2026-12-21"
    },
    "regimeShares": {
     "value": {
@@ -424,7 +457,8 @@
     "basis": "expert judgement",
     "source": "V-Dem v16 (2026), processed by Our World in Data",
     "url": "https://ourworldindata.org/grapher/political-regime",
-    "field": "regime_row_owid, 2025"
+    "field": "regime_row_owid, 2025",
+    "checked": "2026-12-21"
    },
    "electoralDemocracyIndex": {
     "value": 0.583,
@@ -438,18 +472,21 @@
     "field": "electdem_vdem__estimate_best, 2025",
     "lowest": {
      "country": "Nicaragua",
-     "value": 0.151
+     "value": 0.151,
+     "checked": "2026-12-21"
     },
     "highest": {
      "country": "Costa Rica",
-     "value": 0.862
+     "value": 0.862,
+     "checked": "2026-12-21"
     },
     "countriesWithData": 23,
     "noData": [
      "BLZ",
      "BHS",
      "PRI"
-    ]
+    ],
+    "checked": "2026-12-21"
    },
    "governmentSpending": {
     "value": 26.8,
@@ -470,7 +507,8 @@
      "basis": "official statistics and IMF estimates",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, countries of the zone, 2024"
+     "field": "G_X_G01_GDP_PT, countries of the zone, 2024",
+     "checked": "2026-12-21"
     },
     "projection": {
      "value": 26.6,
@@ -481,8 +519,10 @@
      "basis": "IMF projection",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, countries of the zone, 2026"
-    }
+     "field": "G_X_G01_GDP_PT, countries of the zone, 2026",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "militarySpending": {
     "value": 35.8,
@@ -507,8 +547,10 @@
      "basis": "estimate from official budgets",
      "source": "SIPRI Military Expenditure Database v1.2, April 2026",
      "url": "https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1949-2025_v1.2.xlsx",
-     "field": "sheet 'Current US$', countries of the zone, 2024"
-    }
+     "field": "sheet 'Current US$', countries of the zone, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "nuclearWarheads": {
     "value": 0,
@@ -517,7 +559,8 @@
     "basis": "estimate",
     "source": "SIPRI Yearbook 2026, chapter 8, table 8A.1",
     "url": "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf",
-    "field": "table 8A.1 lists nine states with warheads; none is in this zone"
+    "field": "table 8A.1 lists nine states with warheads; none is in this zone",
+    "checked": "2026-12-21"
    },
    "stateOwnedShare": {
     "value": 12,
@@ -534,25 +577,37 @@
      "CHL": 1,
      "COL": 29,
      "PER": 8
-    }
+    },
+    "checked": "2026-12-21"
    },
    "blocs": [
     {
      "bloc": "CPTPP",
-     "share": "2 of 45",
+     "share": "2 of 44",
      "members": [
       "PER",
       "CHL"
-     ]
+     ],
+     "was": {
+      "share": "2 of 45"
+     },
+     "checked": "2026-12-21"
     },
     {
      "bloc": "OPEC+",
-     "share": "1 of 45",
+     "share": "1 of 44",
      "members": [
       "VEN"
-     ]
+     ],
+     "was": {
+      "share": "1 of 45"
+     },
+     "checked": "2026-12-21"
     }
-   ]
+   ],
+   "was": {
+    "countries": 45
+   }
   },
   "BRA": {
    "id": "BRA",
@@ -573,8 +628,10 @@
      "source": "CIA World Factbook, last edition (public-domain copy)",
      "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/br.json",
      "field": "Government / Government type",
-     "basis": "reference work"
-    }
+     "basis": "reference work",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "electoralDemocracyIndex": {
     "value": 0.784,
@@ -583,7 +640,8 @@
     "basis": "expert judgement",
     "source": "V-Dem v16 (2026), processed by Our World in Data",
     "url": "https://ourworldindata.org/grapher/electoral-democracy-index",
-    "field": "electdem_vdem__estimate_best, Brazil, 2025"
+    "field": "electdem_vdem__estimate_best, Brazil, 2025",
+    "checked": "2026-12-21"
    },
    "governmentSpending": {
     "value": 46.9,
@@ -600,7 +658,8 @@
      "basis": "official statistics and IMF estimates",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, BRA, 2024"
+     "field": "G_X_G01_GDP_PT, BRA, 2024",
+     "checked": "2026-12-21"
     },
     "projection": {
      "value": 48.7,
@@ -609,8 +668,10 @@
      "basis": "IMF projection",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, BRA, 2026"
-    }
+     "field": "G_X_G01_GDP_PT, BRA, 2026",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "militarySpending": {
     "value": 23.9,
@@ -627,8 +688,10 @@
      "basis": "estimate from official budgets",
      "source": "SIPRI Military Expenditure Database v1.2, April 2026",
      "url": "https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1949-2025_v1.2.xlsx",
-     "field": "sheet 'Current US$', Brazil, 2024"
-    }
+     "field": "sheet 'Current US$', Brazil, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "nuclearWarheads": {
     "value": 0,
@@ -637,7 +700,8 @@
     "basis": "estimate",
     "source": "SIPRI Yearbook 2026, chapter 8, table 8A.1",
     "url": "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf",
-    "field": "table 8A.1 lists nine states with warheads; none is in this zone"
+    "field": "table 8A.1 lists nine states with warheads; none is in this zone",
+    "checked": "2026-12-21"
    },
    "stateOwnedShare": {
     "value": 14,
@@ -646,7 +710,8 @@
     "basis": "OECD ownership records",
     "source": "OECD Corporate Governance Factbook 2025, table 1.2",
     "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/10/oecd-corporate-governance-factbook-2025_56febc0d/f4f43735-en.pdf",
-    "field": "Brazil, PS, 2024"
+    "field": "Brazil, PS, 2024",
+    "checked": "2026-12-21"
    },
    "blocs": [
     {
@@ -675,8 +740,10 @@
      "source": "CIA World Factbook, last edition (public-domain copy)",
      "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/uk.json",
      "field": "Government / Government type",
-     "basis": "reference work"
-    }
+     "basis": "reference work",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "electoralDemocracyIndex": {
     "value": 0.772,
@@ -685,7 +752,8 @@
     "basis": "expert judgement",
     "source": "V-Dem v16 (2026), processed by Our World in Data",
     "url": "https://ourworldindata.org/grapher/electoral-democracy-index",
-    "field": "electdem_vdem__estimate_best, United Kingdom, 2025"
+    "field": "electdem_vdem__estimate_best, United Kingdom, 2025",
+    "checked": "2026-12-21"
    },
    "governmentSpending": {
     "value": 43.5,
@@ -702,7 +770,8 @@
      "basis": "official statistics and IMF estimates",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, GBR, 2024"
+     "field": "G_X_G01_GDP_PT, GBR, 2024",
+     "checked": "2026-12-21"
     },
     "projection": {
      "value": 43.5,
@@ -711,8 +780,10 @@
      "basis": "IMF projection",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, GBR, 2026"
-    }
+     "field": "G_X_G01_GDP_PT, GBR, 2026",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "militarySpending": {
     "value": 89.0,
@@ -729,8 +800,10 @@
      "basis": "estimate from official budgets",
      "source": "SIPRI Military Expenditure Database v1.2, April 2026",
      "url": "https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1949-2025_v1.2.xlsx",
-     "field": "sheet 'Current US$', United Kingdom, 2024"
-    }
+     "field": "sheet 'Current US$', United Kingdom, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "nuclearWarheads": {
     "value": 225,
@@ -748,7 +821,8 @@
      "basis": "estimate",
      "source": "SIPRI Yearbook 2026, chapter 8, table 8A.1",
      "url": "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf",
-     "field": "United Kingdom, total inventory 2026"
+     "field": "United Kingdom, total inventory 2026",
+     "checked": "2026-12-21"
     },
     "deployed": {
      "value": 120,
@@ -757,8 +831,10 @@
      "basis": "estimate",
      "source": "SIPRI Yearbook 2026, chapter 8, table 8A.1",
      "url": "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf",
-     "field": "United Kingdom, deployed warheads 2026"
-    }
+     "field": "United Kingdom, deployed warheads 2026",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "stateOwnedShare": {
     "value": 6,
@@ -767,7 +843,8 @@
     "basis": "OECD ownership records",
     "source": "OECD Corporate Governance Factbook 2025, table 1.2",
     "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/10/oecd-corporate-governance-factbook-2025_56febc0d/f4f43735-en.pdf",
-    "field": "United Kingdom, PS, 2024"
+    "field": "United Kingdom, PS, 2024",
+    "checked": "2026-12-21"
    },
    "blocs": [
     {
@@ -813,8 +890,10 @@
      "source": "CIA World Factbook, last edition (public-domain copy)",
      "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/ee.json",
      "field": "Government / Government type",
-     "basis": "reference work"
-    }
+     "basis": "reference work",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "regimeShares": {
     "value": {
@@ -829,7 +908,8 @@
     "basis": "expert judgement",
     "source": "V-Dem v16 (2026), processed by Our World in Data",
     "url": "https://ourworldindata.org/grapher/political-regime",
-    "field": "regime_row_owid, 2025"
+    "field": "regime_row_owid, 2025",
+    "checked": "2026-12-21"
    },
    "electoralDemocracyIndex": {
     "value": 0.797,
@@ -843,13 +923,16 @@
     "field": "electdem_vdem__estimate_best, 2025",
     "lowest": {
      "country": "Hungary",
-     "value": 0.421
+     "value": 0.421,
+     "checked": "2026-12-21"
     },
     "highest": {
      "country": "Denmark",
-     "value": 0.913
+     "value": 0.913,
+     "checked": "2026-12-21"
     },
-    "countriesWithData": 27
+    "countriesWithData": 27,
+    "checked": "2026-12-21"
    },
    "governmentSpending": {
     "value": 49.4,
@@ -866,9 +949,11 @@
      "basis": "official statistics",
      "source": "Eurostat gov_10a_main",
      "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table",
-     "field": "geo EU27_2020, na_item TE, sector S13, unit PC_GDP, 2024"
+     "field": "geo EU27_2020, na_item TE, sector S13, unit PC_GDP, 2024",
+     "checked": "2026-12-21"
     },
-    "crossCheck": "the IMF Fiscal Monitor weighted by GDP gives 49.36 for 2025"
+    "crossCheck": "the IMF Fiscal Monitor weighted by GDP gives 49.36 for 2025",
+    "checked": "2026-12-21"
    },
    "militarySpending": {
     "value": 460.6,
@@ -889,9 +974,11 @@
      "basis": "estimate from official budgets",
      "source": "SIPRI Military Expenditure Database v1.2, April 2026",
      "url": "https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1949-2025_v1.2.xlsx",
-     "field": "sheet 'Current US$', countries of the zone, 2024"
+     "field": "sheet 'Current US$', countries of the zone, 2024",
+     "checked": "2026-12-21"
     },
-    "note": "Sum of the member states. SIPRI lists US$1.2bn spent by the EU itself apart; it is not added."
+    "note": "Sum of the member states. SIPRI lists US$1.2bn spent by the EU itself apart; it is not added.",
+    "checked": "2026-12-21"
    },
    "nuclearWarheads": {
     "value": 290,
@@ -909,7 +996,8 @@
      "basis": "estimate",
      "source": "SIPRI Yearbook 2026, chapter 8, table 8A.1",
      "url": "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf",
-     "field": "France, total inventory 2026"
+     "field": "France, total inventory 2026",
+     "checked": "2026-12-21"
     },
     "deployed": {
      "value": 280,
@@ -918,9 +1006,11 @@
      "basis": "estimate",
      "source": "SIPRI Yearbook 2026, chapter 8, table 8A.1",
      "url": "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf",
-     "field": "France, deployed warheads 2026"
+     "field": "France, deployed warheads 2026",
+     "checked": "2026-12-21"
     },
-    "hosted": "Belgium, Germany, Italy and the Netherlands host some of the 100-120 US B61-12 bombs kept in Europe; they stay in US custody."
+    "hosted": "Belgium, Germany, Italy and the Netherlands host some of the 100-120 US B61-12 bombs kept in Europe; they stay in US custody.",
+    "checked": "2026-12-21"
    },
    "stateOwnedShare": {
     "value": 7,
@@ -957,7 +1047,8 @@
      "SVN": 34,
      "ESP": 7,
      "SWE": 5
-    }
+    },
+    "checked": "2026-12-21"
    },
    "blocs": [
     {
@@ -1017,7 +1108,8 @@
     "basis": "expert judgement",
     "source": "V-Dem v16 (2026), processed by Our World in Data",
     "url": "https://ourworldindata.org/grapher/political-regime",
-    "field": "regime_row_owid, 2025: electoral autocracy 54%, electoral democracy 29%, closed autocracy 17%, liberal democracy 0%"
+    "field": "regime_row_owid, 2025: electoral autocracy 54%, electoral democracy 29%, closed autocracy 17%, liberal democracy 0%",
+    "checked": "2026-12-21"
    },
    "regimeShares": {
     "value": {
@@ -1033,7 +1125,8 @@
     "basis": "expert judgement",
     "source": "V-Dem v16 (2026), processed by Our World in Data",
     "url": "https://ourworldindata.org/grapher/political-regime",
-    "field": "regime_row_owid, 2025"
+    "field": "regime_row_owid, 2025",
+    "checked": "2026-12-21"
    },
    "electoralDemocracyIndex": {
     "value": 0.357,
@@ -1047,13 +1140,16 @@
     "field": "electdem_vdem__estimate_best, 2025",
     "lowest": {
      "country": "Eritrea",
-     "value": 0.069
+     "value": 0.069,
+     "checked": "2026-12-21"
     },
     "highest": {
      "country": "Seychelles",
-     "value": 0.76
+     "value": 0.76,
+     "checked": "2026-12-21"
     },
-    "countriesWithData": 54
+    "countriesWithData": 54,
+    "checked": "2026-12-21"
    },
    "governmentSpending": {
     "value": 25.0,
@@ -1074,7 +1170,8 @@
      "basis": "official statistics and IMF estimates",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, countries of the zone, 2024"
+     "field": "G_X_G01_GDP_PT, countries of the zone, 2024",
+     "checked": "2026-12-21"
     },
     "projection": {
      "value": 25.9,
@@ -1085,8 +1182,10 @@
      "basis": "IMF projection",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, countries of the zone, 2026"
-    }
+     "field": "G_X_G01_GDP_PT, countries of the zone, 2026",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "militarySpending": {
     "value": 59.0,
@@ -1115,9 +1214,11 @@
      "basis": "estimate from official budgets",
      "source": "SIPRI Military Expenditure Database v1.2, April 2026",
      "url": "https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1949-2025_v1.2.xlsx",
-     "field": "sheet 'Current US$', countries of the zone, 2024"
+     "field": "sheet 'Current US$', countries of the zone, 2024",
+     "checked": "2026-12-21"
     },
-    "note": "Includes Egypt, which SIPRI counts in the Middle East."
+    "note": "Includes Egypt, which SIPRI counts in the Middle East.",
+    "checked": "2026-12-21"
    },
    "nuclearWarheads": {
     "value": 0,
@@ -1126,7 +1227,8 @@
     "basis": "estimate",
     "source": "SIPRI Yearbook 2026, chapter 8, table 8A.1",
     "url": "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf",
-    "field": "table 8A.1 lists nine states with warheads; none is in this zone"
+    "field": "table 8A.1 lists nine states with warheads; none is in this zone",
+    "checked": "2026-12-21"
    },
    "stateOwnedShare": {
     "value": null,
@@ -1144,7 +1246,8 @@
      "source": "OECD Corporate Governance Factbook 2025, table 1.2",
      "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/10/oecd-corporate-governance-factbook-2025_56febc0d/f4f43735-en.pdf",
      "field": "South Africa, PS, 2024",
-     "iso3": "ZAF"
+     "iso3": "ZAF",
+     "checked": "2026-12-21"
     },
     "note": "One country does not stand for the zone."
    },
@@ -1187,7 +1290,8 @@
     "basis": "expert judgement",
     "source": "V-Dem v16 (2026), processed by Our World in Data",
     "url": "https://ourworldindata.org/grapher/political-regime",
-    "field": "regime_row_owid, 2025: electoral autocracy 85%, closed autocracy 6%, liberal democracy 6%, electoral democracy 4%"
+    "field": "regime_row_owid, 2025: electoral autocracy 85%, closed autocracy 6%, liberal democracy 6%, electoral democracy 4%",
+    "checked": "2026-12-21"
    },
    "regimeShares": {
     "value": {
@@ -1203,7 +1307,8 @@
     "basis": "expert judgement",
     "source": "V-Dem v16 (2026), processed by Our World in Data",
     "url": "https://ourworldindata.org/grapher/political-regime",
-    "field": "regime_row_owid, 2025"
+    "field": "regime_row_owid, 2025",
+    "checked": "2026-12-21"
    },
    "electoralDemocracyIndex": {
     "value": 0.325,
@@ -1217,13 +1322,16 @@
     "field": "electdem_vdem__estimate_best, 2025",
     "lowest": {
      "country": "Turkmenistan",
-     "value": 0.148
+     "value": 0.148,
+     "checked": "2026-12-21"
     },
     "highest": {
      "country": "Norway",
-     "value": 0.89
+     "value": 0.89,
+     "checked": "2026-12-21"
     },
-    "countriesWithData": 21
+    "countriesWithData": 21,
+    "checked": "2026-12-21"
    },
    "governmentSpending": {
     "value": 35.6,
@@ -1244,7 +1352,8 @@
      "basis": "official statistics and IMF estimates",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, countries of the zone, 2024"
+     "field": "G_X_G01_GDP_PT, countries of the zone, 2024",
+     "checked": "2026-12-21"
     },
     "projection": {
      "value": 35.6,
@@ -1255,8 +1364,10 @@
      "basis": "IMF projection",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, countries of the zone, 2026"
-    }
+     "field": "G_X_G01_GDP_PT, countries of the zone, 2026",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "militarySpending": {
     "value": 154.7,
@@ -1281,9 +1392,11 @@
      "basis": "estimate from official budgets",
      "source": "SIPRI Military Expenditure Database v1.2, April 2026",
      "url": "https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1949-2025_v1.2.xlsx",
-     "field": "sheet 'Current US$', countries of the zone, 2024"
+     "field": "sheet 'Current US$', countries of the zone, 2024",
+     "checked": "2026-12-21"
     },
-    "note": "Ukraine is 84.1 of this. Arms given to Ukraine are counted with the donors (footnote 84)."
+    "note": "Ukraine is 84.1 of this. Arms given to Ukraine are counted with the donors (footnote 84).",
+    "checked": "2026-12-21"
    },
    "nuclearWarheads": {
     "value": 0,
@@ -1293,7 +1406,8 @@
     "source": "SIPRI Yearbook 2026, chapter 8, table 8A.1",
     "url": "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf",
     "field": "table 8A.1 lists nine states with warheads; none is in this zone",
-    "hosted": "Türkiye hosts some of the 100-120 US B61-12 bombs kept in Europe; they stay in US custody."
+    "hosted": "Türkiye hosts some of the 100-120 US B61-12 bombs kept in Europe; they stay in US custody.",
+    "checked": "2026-12-21"
    },
    "stateOwnedShare": {
     "value": 12,
@@ -1310,7 +1424,8 @@
      "CHE": 7,
      "ISL": 8,
      "TUR": 18
-    }
+    },
+    "checked": "2026-12-21"
    },
    "blocs": [
     {
@@ -1359,7 +1474,8 @@
     "basis": "expert judgement",
     "source": "V-Dem v16 (2026), processed by Our World in Data",
     "url": "https://ourworldindata.org/grapher/political-regime",
-    "field": "regime_row_owid, 2025: electoral autocracy 56%, closed autocracy 40%, electoral democracy 4%"
+    "field": "regime_row_owid, 2025: electoral autocracy 56%, closed autocracy 40%, electoral democracy 4%",
+    "checked": "2026-12-21"
    },
    "regimeShares": {
     "value": {
@@ -1374,7 +1490,8 @@
     "basis": "expert judgement",
     "source": "V-Dem v16 (2026), processed by Our World in Data",
     "url": "https://ourworldindata.org/grapher/political-regime",
-    "field": "regime_row_owid, 2025"
+    "field": "regime_row_owid, 2025",
+    "checked": "2026-12-21"
    },
    "electoralDemocracyIndex": {
     "value": 0.217,
@@ -1388,16 +1505,19 @@
     "field": "electdem_vdem__estimate_best, 2025",
     "lowest": {
      "country": "Qatar",
-     "value": 0.034
+     "value": 0.034,
+     "checked": "2026-12-21"
     },
     "highest": {
      "country": "Israel",
-     "value": 0.694
+     "value": 0.694,
+     "checked": "2026-12-21"
     },
     "countriesWithData": 12,
     "noData": [
      "PSE"
-    ]
+    ],
+    "checked": "2026-12-21"
    },
    "governmentSpending": {
     "value": 31.0,
@@ -1418,7 +1538,8 @@
      "basis": "official statistics and IMF estimates",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, countries of the zone, 2024"
+     "field": "G_X_G01_GDP_PT, countries of the zone, 2024",
+     "checked": "2026-12-21"
     },
     "projection": {
      "value": 33.3,
@@ -1429,8 +1550,10 @@
      "basis": "IMF projection",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, countries of the zone, 2026"
-    }
+     "field": "G_X_G01_GDP_PT, countries of the zone, 2026",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "militarySpending": {
     "value": 81.1,
@@ -1458,9 +1581,11 @@
      "basis": "estimate from official budgets",
      "source": "SIPRI Military Expenditure Database v1.2, April 2026",
      "url": "https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1949-2025_v1.2.xlsx",
-     "field": "sheet 'Current US$', countries of the zone, 2024"
+     "field": "sheet 'Current US$', countries of the zone, 2024",
+     "checked": "2026-12-21"
     },
-    "note": "Understated: SIPRI has had no figure for the United Arab Emirates since 2014 (footnote 98)."
+    "note": "Understated: SIPRI has had no figure for the United Arab Emirates since 2014 (footnote 98).",
+    "checked": "2026-12-21"
    },
    "nuclearWarheads": {
     "value": 90,
@@ -1478,7 +1603,8 @@
      "basis": "estimate",
      "source": "SIPRI Yearbook 2026, chapter 8, table 8A.1",
      "url": "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf",
-     "field": "Israel, total inventory 2026"
+     "field": "Israel, total inventory 2026",
+     "checked": "2026-12-21"
     },
     "deployed": {
      "value": 0,
@@ -1487,8 +1613,10 @@
      "basis": "estimate",
      "source": "SIPRI Yearbook 2026, chapter 8, table 8A.1",
      "url": "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf",
-     "field": "Israel, deployed warheads 2026"
-    }
+     "field": "Israel, deployed warheads 2026",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "stateOwnedShare": {
     "value": null,
@@ -1506,7 +1634,8 @@
      "source": "OECD Corporate Governance Factbook 2025, table 1.2",
      "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/10/oecd-corporate-governance-factbook-2025_56febc0d/f4f43735-en.pdf",
      "field": "Israel, PS, 2024",
-     "iso3": "ISR"
+     "iso3": "ISR",
+     "checked": "2026-12-21"
     },
     "note": "One country does not stand for the zone; the state-controlled firms of the Gulf are not covered."
    },
@@ -1558,8 +1687,10 @@
      "source": "CIA World Factbook, last edition (public-domain copy)",
      "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/sa.json",
      "field": "Government / Government type",
-     "basis": "reference work"
-    }
+     "basis": "reference work",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "electoralDemocracyIndex": {
     "value": 0.016,
@@ -1568,7 +1699,8 @@
     "basis": "expert judgement",
     "source": "V-Dem v16 (2026), processed by Our World in Data",
     "url": "https://ourworldindata.org/grapher/electoral-democracy-index",
-    "field": "electdem_vdem__estimate_best, Saudi Arabia, 2025"
+    "field": "electdem_vdem__estimate_best, Saudi Arabia, 2025",
+    "checked": "2026-12-21"
    },
    "governmentSpending": {
     "value": 29.1,
@@ -1585,7 +1717,8 @@
      "basis": "official statistics and IMF estimates",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, SAU, 2024"
+     "field": "G_X_G01_GDP_PT, SAU, 2024",
+     "checked": "2026-12-21"
     },
     "projection": {
      "value": 28.3,
@@ -1594,8 +1727,10 @@
      "basis": "IMF projection",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, SAU, 2026"
-    }
+     "field": "G_X_G01_GDP_PT, SAU, 2026",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "militarySpending": {
     "value": 83.2,
@@ -1612,9 +1747,11 @@
      "basis": "estimate from official budgets",
      "source": "SIPRI Military Expenditure Database v1.2, April 2026",
      "url": "https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1949-2025_v1.2.xlsx",
-     "field": "sheet 'Current US$', Saudi Arabia, 2024"
+     "field": "sheet 'Current US$', Saudi Arabia, 2024",
+     "checked": "2026-12-21"
     },
-    "note": "Defence and security, with the Ministry of Interior (footnote 97)."
+    "note": "Defence and security, with the Ministry of Interior (footnote 97).",
+    "checked": "2026-12-21"
    },
    "nuclearWarheads": {
     "value": 0,
@@ -1623,7 +1760,8 @@
     "basis": "estimate",
     "source": "SIPRI Yearbook 2026, chapter 8, table 8A.1",
     "url": "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf",
-    "field": "table 8A.1 lists nine states with warheads; none is in this zone"
+    "field": "table 8A.1 lists nine states with warheads; none is in this zone",
+    "checked": "2026-12-21"
    },
    "stateOwnedShare": {
     "value": 79,
@@ -1632,7 +1770,8 @@
     "basis": "OECD ownership records",
     "source": "OECD Corporate Governance Factbook 2025, table 1.2",
     "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/10/oecd-corporate-governance-factbook-2025_56febc0d/f4f43735-en.pdf",
-    "field": "Saudi Arabia, PS, 2024"
+    "field": "Saudi Arabia, PS, 2024",
+    "checked": "2026-12-21"
    },
    "blocs": [
     {
@@ -1667,8 +1806,10 @@
      "source": "CIA World Factbook, last edition (public-domain copy)",
      "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/rs.json",
      "field": "Government / Government type",
-     "basis": "reference work"
-    }
+     "basis": "reference work",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "electoralDemocracyIndex": {
     "value": 0.17,
@@ -1677,7 +1818,8 @@
     "basis": "expert judgement",
     "source": "V-Dem v16 (2026), processed by Our World in Data",
     "url": "https://ourworldindata.org/grapher/electoral-democracy-index",
-    "field": "electdem_vdem__estimate_best, Russia, 2025"
+    "field": "electdem_vdem__estimate_best, Russia, 2025",
+    "checked": "2026-12-21"
    },
    "governmentSpending": {
     "value": 39.1,
@@ -1694,7 +1836,8 @@
      "basis": "official statistics and IMF estimates",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, RUS, 2024"
+     "field": "G_X_G01_GDP_PT, RUS, 2024",
+     "checked": "2026-12-21"
     },
     "projection": {
      "value": 39.2,
@@ -1703,8 +1846,10 @@
      "basis": "IMF projection",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, RUS, 2026"
-    }
+     "field": "G_X_G01_GDP_PT, RUS, 2026",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "militarySpending": {
     "value": 190.4,
@@ -1721,8 +1866,10 @@
      "basis": "estimate from official budgets",
      "source": "SIPRI Military Expenditure Database v1.2, April 2026",
      "url": "https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1949-2025_v1.2.xlsx",
-     "field": "sheet 'Current US$', Russia, 2024"
-    }
+     "field": "sheet 'Current US$', Russia, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "nuclearWarheads": {
     "value": 4400,
@@ -1740,7 +1887,8 @@
      "basis": "estimate",
      "source": "SIPRI Yearbook 2026, chapter 8, table 8A.1",
      "url": "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf",
-     "field": "Russia, total inventory 2026"
+     "field": "Russia, total inventory 2026",
+     "checked": "2026-12-21"
     },
     "deployed": {
      "value": 1796,
@@ -1749,8 +1897,10 @@
      "basis": "estimate",
      "source": "SIPRI Yearbook 2026, chapter 8, table 8A.1",
      "url": "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf",
-     "field": "Russia, deployed warheads 2026"
-    }
+     "field": "Russia, deployed warheads 2026",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "stateOwnedShare": {
     "value": 32,
@@ -1761,7 +1911,8 @@
     "url": "https://business.columbia.edu/sites/default/files-efs/imce-uploads/richman_center/pdf/Worlds-Listed-Companies-4.pdf",
     "field": "Russia, public sector, market capitalisation weighted average, end-2017",
     "old": true,
-    "note": "No newer figure found; nine years old."
+    "note": "No newer figure found; nine years old.",
+    "checked": "2026-12-21"
    },
    "blocs": [
     {
@@ -1800,8 +1951,10 @@
      "source": "CIA World Factbook, last edition (public-domain copy)",
      "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/in.json",
      "field": "Government / Government type",
-     "basis": "reference work"
-    }
+     "basis": "reference work",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "electoralDemocracyIndex": {
     "value": 0.377,
@@ -1810,7 +1963,8 @@
     "basis": "expert judgement",
     "source": "V-Dem v16 (2026), processed by Our World in Data",
     "url": "https://ourworldindata.org/grapher/electoral-democracy-index",
-    "field": "electdem_vdem__estimate_best, India, 2025"
+    "field": "electdem_vdem__estimate_best, India, 2025",
+    "checked": "2026-12-21"
    },
    "governmentSpending": {
     "value": 28.2,
@@ -1827,7 +1981,8 @@
      "basis": "official statistics and IMF estimates",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, IND, 2024"
+     "field": "G_X_G01_GDP_PT, IND, 2024",
+     "checked": "2026-12-21"
     },
     "projection": {
      "value": 28.5,
@@ -1836,8 +1991,10 @@
      "basis": "IMF projection",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, IND, 2026"
-    }
+     "field": "G_X_G01_GDP_PT, IND, 2026",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "militarySpending": {
     "value": 92.1,
@@ -1854,8 +2011,10 @@
      "basis": "estimate from official budgets",
      "source": "SIPRI Military Expenditure Database v1.2, April 2026",
      "url": "https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1949-2025_v1.2.xlsx",
-     "field": "sheet 'Current US$', India, 2024"
-    }
+     "field": "sheet 'Current US$', India, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "nuclearWarheads": {
     "value": 190,
@@ -1873,7 +2032,8 @@
      "basis": "estimate",
      "source": "SIPRI Yearbook 2026, chapter 8, table 8A.1",
      "url": "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf",
-     "field": "India, total inventory 2026"
+     "field": "India, total inventory 2026",
+     "checked": "2026-12-21"
     },
     "deployed": {
      "value": 12,
@@ -1882,8 +2042,10 @@
      "basis": "estimate",
      "source": "SIPRI Yearbook 2026, chapter 8, table 8A.1",
      "url": "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf",
-     "field": "India, deployed warheads 2026"
-    }
+     "field": "India, deployed warheads 2026",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "stateOwnedShare": {
     "value": 16,
@@ -1892,7 +2054,8 @@
     "basis": "OECD ownership records",
     "source": "OECD Corporate Governance Factbook 2025, table 1.2",
     "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/10/oecd-corporate-governance-factbook-2025_56febc0d/f4f43735-en.pdf",
-    "field": "India, PS, 2024"
+    "field": "India, PS, 2024",
+    "checked": "2026-12-21"
    },
    "blocs": [
     {
@@ -1925,7 +2088,8 @@
     "basis": "expert judgement",
     "source": "V-Dem v16 (2026), processed by Our World in Data",
     "url": "https://ourworldindata.org/grapher/political-regime",
-    "field": "regime_row_owid, 2025: electoral autocracy 48%, closed autocracy 42%, electoral democracy 10%"
+    "field": "regime_row_owid, 2025: electoral autocracy 48%, closed autocracy 42%, electoral democracy 10%",
+    "checked": "2026-12-21"
    },
    "regimeShares": {
     "value": {
@@ -1940,7 +2104,8 @@
     "basis": "expert judgement",
     "source": "V-Dem v16 (2026), processed by Our World in Data",
     "url": "https://ourworldindata.org/grapher/political-regime",
-    "field": "regime_row_owid, 2025"
+    "field": "regime_row_owid, 2025",
+    "checked": "2026-12-21"
    },
    "electoralDemocracyIndex": {
     "value": 0.287,
@@ -1954,13 +2119,16 @@
     "field": "electdem_vdem__estimate_best, 2025",
     "lowest": {
      "country": "Afghanistan",
-     "value": 0.069
+     "value": 0.069,
+     "checked": "2026-12-21"
     },
     "highest": {
      "country": "Sri Lanka",
-     "value": 0.783
+     "value": 0.783,
+     "checked": "2026-12-21"
     },
-    "countriesWithData": 7
+    "countriesWithData": 7,
+    "checked": "2026-12-21"
    },
    "governmentSpending": {
     "value": 16.7,
@@ -1981,7 +2149,8 @@
      "basis": "official statistics and IMF estimates",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, countries of the zone, 2024"
+     "field": "G_X_G01_GDP_PT, countries of the zone, 2024",
+     "checked": "2026-12-21"
     },
     "projection": {
      "value": 15.3,
@@ -1992,8 +2161,10 @@
      "basis": "IMF projection",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, countries of the zone, 2026"
-    }
+     "field": "G_X_G01_GDP_PT, countries of the zone, 2026",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "militarySpending": {
     "value": 17.5,
@@ -2019,8 +2190,10 @@
      "basis": "estimate from official budgets",
      "source": "SIPRI Military Expenditure Database v1.2, April 2026",
      "url": "https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1949-2025_v1.2.xlsx",
-     "field": "sheet 'Current US$', countries of the zone, 2024"
-    }
+     "field": "sheet 'Current US$', countries of the zone, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "nuclearWarheads": {
     "value": 170,
@@ -2038,7 +2211,8 @@
      "basis": "estimate",
      "source": "SIPRI Yearbook 2026, chapter 8, table 8A.1",
      "url": "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf",
-     "field": "Pakistan, total inventory 2026"
+     "field": "Pakistan, total inventory 2026",
+     "checked": "2026-12-21"
     },
     "deployed": {
      "value": 0,
@@ -2047,8 +2221,10 @@
      "basis": "estimate",
      "source": "SIPRI Yearbook 2026, chapter 8, table 8A.1",
      "url": "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf",
-     "field": "Pakistan, deployed warheads 2026"
-    }
+     "field": "Pakistan, deployed warheads 2026",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "stateOwnedShare": {
     "value": 13,
@@ -2064,7 +2240,8 @@
      "PAK": 14,
      "BGD": 13,
      "LKA": 8
-    }
+    },
+    "checked": "2026-12-21"
    },
    "blocs": [
     {
@@ -2095,8 +2272,10 @@
      "source": "CIA World Factbook, last edition (public-domain copy)",
      "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ch.json",
      "field": "Government / Government type",
-     "basis": "reference work"
-    }
+     "basis": "reference work",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "electoralDemocracyIndex": {
     "value": 0.072,
@@ -2110,13 +2289,16 @@
     "field": "electdem_vdem__estimate_best, 2025",
     "lowest": {
      "country": "China",
-     "value": 0.072
+     "value": 0.072,
+     "checked": "2026-12-21"
     },
     "highest": {
      "country": "Hong Kong",
-     "value": 0.151
+     "value": 0.151,
+     "checked": "2026-12-21"
     },
-    "countriesWithData": 2
+    "countriesWithData": 2,
+    "checked": "2026-12-21"
    },
    "governmentSpending": {
     "value": 32.7,
@@ -2137,7 +2319,8 @@
      "basis": "official statistics and IMF estimates",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, CHN, HKG, 2024"
+     "field": "G_X_G01_GDP_PT, CHN, HKG, 2024",
+     "checked": "2026-12-21"
     },
     "projection": {
      "value": 32.2,
@@ -2148,7 +2331,8 @@
      "basis": "IMF projection",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, CHN, HKG, 2026"
+     "field": "G_X_G01_GDP_PT, CHN, HKG, 2026",
+     "checked": "2026-12-21"
     },
     "mainlandOnly": {
      "value": 32.9,
@@ -2157,8 +2341,10 @@
      "basis": "official statistics and IMF estimates",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, CHN, 2025"
-    }
+     "field": "G_X_G01_GDP_PT, CHN, 2025",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "militarySpending": {
     "value": 335.5,
@@ -2175,9 +2361,11 @@
      "basis": "estimate from official budgets",
      "source": "SIPRI Military Expenditure Database v1.2, April 2026",
      "url": "https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1949-2025_v1.2.xlsx",
-     "field": "sheet 'Current US$', China, 2024"
+     "field": "sheet 'Current US$', China, 2024",
+     "checked": "2026-12-21"
     },
-    "note": "SIPRI's revised estimate of Chinese spending, not the official budget (footnote 55). Hong Kong has no separate figure."
+    "note": "SIPRI's revised estimate of Chinese spending, not the official budget (footnote 55). Hong Kong has no separate figure.",
+    "checked": "2026-12-21"
    },
    "nuclearWarheads": {
     "value": 620,
@@ -2195,7 +2383,8 @@
      "basis": "estimate",
      "source": "SIPRI Yearbook 2026, chapter 8, table 8A.1",
      "url": "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf",
-     "field": "China, total inventory 2026"
+     "field": "China, total inventory 2026",
+     "checked": "2026-12-21"
     },
     "deployed": {
      "value": 34,
@@ -2204,8 +2393,10 @@
      "basis": "estimate",
      "source": "SIPRI Yearbook 2026, chapter 8, table 8A.1",
      "url": "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf",
-     "field": "China, deployed warheads 2026"
-    }
+     "field": "China, deployed warheads 2026",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "stateOwnedShare": {
     "value": 29,
@@ -2242,7 +2433,8 @@
        "basis": "calculated from company reports",
        "source": "Peterson Institute (PIIE), 30 July 2026",
        "url": "https://www.piie.com/research/piie-charts/2026/chinas-private-sector-keeps-expanding-2026-while-more-tech-manufacturers",
-       "field": "same data, row 12/31/2025"
+       "field": "same data, row 12/31/2025",
+       "checked": "2026-12-21"
       },
       {
        "value": 78.13,
@@ -2251,9 +2443,11 @@
        "basis": "calculated from company reports",
        "source": "Peterson Institute (PIIE), 30 July 2026",
        "url": "https://www.piie.com/research/piie-charts/2026/chinas-private-sector-keeps-expanding-2026-while-more-tech-manufacturers",
-       "field": "same data, row 12/1/2010"
+       "field": "same data, row 12/1/2010",
+       "checked": "2026-12-21"
       }
-     ]
+     ],
+     "checked": "2026-12-21"
     },
     "fortuneGlobal500": {
      "value": 79,
@@ -2263,8 +2457,10 @@
      "url": "https://finance.eastmoney.com/a/202607313828648614.html",
      "quote": "合计79家国有企业上榜",
      "note": "The 122 include firms from Taiwan.",
-     "basis": "press report"
-    }
+     "basis": "press report",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "blocs": [
     {
@@ -2297,7 +2493,8 @@
     "basis": "expert judgement",
     "source": "V-Dem v16 (2026), processed by Our World in Data",
     "url": "https://ourworldindata.org/grapher/political-regime",
-    "field": "regime_row_owid, 2025: electoral autocracy 71%, closed autocracy 23%, electoral democracy 5%"
+    "field": "regime_row_owid, 2025: electoral autocracy 71%, closed autocracy 23%, electoral democracy 5%",
+    "checked": "2026-12-21"
    },
    "regimeShares": {
     "value": {
@@ -2312,7 +2509,8 @@
     "basis": "expert judgement",
     "source": "V-Dem v16 (2026), processed by Our World in Data",
     "url": "https://ourworldindata.org/grapher/political-regime",
-    "field": "regime_row_owid, 2025"
+    "field": "regime_row_owid, 2025",
+    "checked": "2026-12-21"
    },
    "electoralDemocracyIndex": {
     "value": 0.362,
@@ -2326,16 +2524,19 @@
     "field": "electdem_vdem__estimate_best, 2025",
     "lowest": {
      "country": "Myanmar",
-     "value": 0.08
+     "value": 0.08,
+     "checked": "2026-12-21"
     },
     "highest": {
      "country": "East Timor",
-     "value": 0.736
+     "value": 0.736,
+     "checked": "2026-12-21"
     },
     "countriesWithData": 10,
     "noData": [
      "BRN"
-    ]
+    ],
+    "checked": "2026-12-21"
    },
    "governmentSpending": {
     "value": 19.6,
@@ -2356,7 +2557,8 @@
      "basis": "official statistics and IMF estimates",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, countries of the zone, 2024"
+     "field": "G_X_G01_GDP_PT, countries of the zone, 2024",
+     "checked": "2026-12-21"
     },
     "projection": {
      "value": 20.1,
@@ -2367,8 +2569,10 @@
      "basis": "IMF projection",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, countries of the zone, 2026"
-    }
+     "field": "G_X_G01_GDP_PT, countries of the zone, 2026",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "militarySpending": {
     "value": 61.0,
@@ -2394,9 +2598,11 @@
      "basis": "estimate from official budgets",
      "source": "SIPRI Military Expenditure Database v1.2, April 2026",
      "url": "https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1949-2025_v1.2.xlsx",
-     "field": "sheet 'Current US$', countries of the zone, 2024"
+     "field": "sheet 'Current US$', countries of the zone, 2024",
+     "checked": "2026-12-21"
     },
-    "note": "SIPRI's own South East Asia total is 67.1 because it includes estimates for the missing countries."
+    "note": "SIPRI's own South East Asia total is 67.1 because it includes estimates for the missing countries.",
+    "checked": "2026-12-21"
    },
    "nuclearWarheads": {
     "value": 0,
@@ -2405,7 +2611,8 @@
     "basis": "estimate",
     "source": "SIPRI Yearbook 2026, chapter 8, table 8A.1",
     "url": "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf",
-    "field": "table 8A.1 lists nine states with warheads; none is in this zone"
+    "field": "table 8A.1 lists nine states with warheads; none is in this zone",
+    "checked": "2026-12-21"
    },
    "stateOwnedShare": {
     "value": 18,
@@ -2424,7 +2631,8 @@
      "THA": 15,
      "VNM": 26
     },
-    "note": "The Philippines is left out: the chart draws its public share but prints no number."
+    "note": "The Philippines is left out: the chart draws its public share but prints no number.",
+    "checked": "2026-12-21"
    },
    "blocs": [
     {
@@ -2488,8 +2696,10 @@
      "source": "CIA World Factbook, last edition (public-domain copy)",
      "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/tw.json",
      "field": "Government / Government type",
-     "basis": "reference work"
-    }
+     "basis": "reference work",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "electoralDemocracyIndex": {
     "value": 0.801,
@@ -2498,7 +2708,8 @@
     "basis": "expert judgement",
     "source": "V-Dem v16 (2026), processed by Our World in Data",
     "url": "https://ourworldindata.org/grapher/electoral-democracy-index",
-    "field": "electdem_vdem__estimate_best, Taiwan, 2025"
+    "field": "electdem_vdem__estimate_best, Taiwan, 2025",
+    "checked": "2026-12-21"
    },
    "governmentSpending": {
     "value": 14.5,
@@ -2515,7 +2726,8 @@
      "basis": "official statistics and IMF estimates",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, TWN, 2024"
+     "field": "G_X_G01_GDP_PT, TWN, 2024",
+     "checked": "2026-12-21"
     },
     "projection": {
      "value": 14.5,
@@ -2524,8 +2736,10 @@
      "basis": "IMF projection",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, TWN, 2026"
-    }
+     "field": "G_X_G01_GDP_PT, TWN, 2026",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "militarySpending": {
     "value": 18.2,
@@ -2542,8 +2756,10 @@
      "basis": "estimate from official budgets",
      "source": "SIPRI Military Expenditure Database v1.2, April 2026",
      "url": "https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1949-2025_v1.2.xlsx",
-     "field": "sheet 'Current US$', Taiwan, 2024"
-    }
+     "field": "sheet 'Current US$', Taiwan, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "nuclearWarheads": {
     "value": 0,
@@ -2552,7 +2768,8 @@
     "basis": "estimate",
     "source": "SIPRI Yearbook 2026, chapter 8, table 8A.1",
     "url": "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf",
-    "field": "table 8A.1 lists nine states with warheads; none is in this zone"
+    "field": "table 8A.1 lists nine states with warheads; none is in this zone",
+    "checked": "2026-12-21"
    },
    "stateOwnedShare": {
     "value": 7,
@@ -2561,7 +2778,8 @@
     "basis": "OECD ownership records",
     "source": "OECD Asia Capital Markets Report 2025, figure 2.26",
     "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/06/asia-capital-markets-report-2025_8c82611c/02172cdc-en.pdf",
-    "field": "Chinese Taipei, public sector, end of 2024 (chart label)"
+    "field": "Chinese Taipei, public sector, end of 2024 (chart label)",
+    "checked": "2026-12-21"
    },
    "blocs": []
   },
@@ -2584,8 +2802,10 @@
      "source": "CIA World Factbook, last edition (public-domain copy)",
      "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ks.json",
      "field": "Government / Government type",
-     "basis": "reference work"
-    }
+     "basis": "reference work",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "electoralDemocracyIndex": {
     "value": 0.819,
@@ -2594,7 +2814,8 @@
     "basis": "expert judgement",
     "source": "V-Dem v16 (2026), processed by Our World in Data",
     "url": "https://ourworldindata.org/grapher/electoral-democracy-index",
-    "field": "electdem_vdem__estimate_best, South Korea, 2025"
+    "field": "electdem_vdem__estimate_best, South Korea, 2025",
+    "checked": "2026-12-21"
    },
    "governmentSpending": {
     "value": 35.9,
@@ -2611,7 +2832,8 @@
      "basis": "official statistics and IMF estimates",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, KOR, 2024"
+     "field": "G_X_G01_GDP_PT, KOR, 2024",
+     "checked": "2026-12-21"
     },
     "projection": {
      "value": 35.5,
@@ -2620,8 +2842,10 @@
      "basis": "IMF projection",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, KOR, 2026"
-    }
+     "field": "G_X_G01_GDP_PT, KOR, 2026",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "militarySpending": {
     "value": 47.8,
@@ -2638,8 +2862,10 @@
      "basis": "estimate from official budgets",
      "source": "SIPRI Military Expenditure Database v1.2, April 2026",
      "url": "https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1949-2025_v1.2.xlsx",
-     "field": "sheet 'Current US$', South Korea, 2024"
-    }
+     "field": "sheet 'Current US$', South Korea, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "nuclearWarheads": {
     "value": 0,
@@ -2648,7 +2874,8 @@
     "basis": "estimate",
     "source": "SIPRI Yearbook 2026, chapter 8, table 8A.1",
     "url": "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf",
-    "field": "table 8A.1 lists nine states with warheads; none is in this zone"
+    "field": "table 8A.1 lists nine states with warheads; none is in this zone",
+    "checked": "2026-12-21"
    },
    "stateOwnedShare": {
     "value": 9,
@@ -2657,7 +2884,8 @@
     "basis": "OECD ownership records",
     "source": "OECD Corporate Governance Factbook 2025, table 1.2",
     "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/10/oecd-corporate-governance-factbook-2025_56febc0d/f4f43735-en.pdf",
-    "field": "South Korea, PS, 2024"
+    "field": "South Korea, PS, 2024",
+    "checked": "2026-12-21"
    },
    "blocs": [
     {
@@ -2680,7 +2908,8 @@
     "basis": "expert judgement",
     "source": "V-Dem v16 (2026), processed by Our World in Data",
     "url": "https://ourworldindata.org/grapher/political-regime",
-    "field": "regime_row_owid, 2025: liberal democracy 72%, electoral autocracy 23%, electoral democracy 5%"
+    "field": "regime_row_owid, 2025: liberal democracy 72%, electoral autocracy 23%, electoral democracy 5%",
+    "checked": "2026-12-21"
    },
    "regimeShares": {
     "value": {
@@ -2695,7 +2924,8 @@
     "basis": "expert judgement",
     "source": "V-Dem v16 (2026), processed by Our World in Data",
     "url": "https://ourworldindata.org/grapher/political-regime",
-    "field": "regime_row_owid, 2025"
+    "field": "regime_row_owid, 2025",
+    "checked": "2026-12-21"
    },
    "electoralDemocracyIndex": {
     "value": 0.746,
@@ -2709,13 +2939,16 @@
     "field": "electdem_vdem__estimate_best, 2025",
     "lowest": {
      "country": "Papua New Guinea",
-     "value": 0.467
+     "value": 0.467,
+     "checked": "2026-12-21"
     },
     "highest": {
      "country": "New Zealand",
-     "value": 0.849
+     "value": 0.849,
+     "checked": "2026-12-21"
     },
-    "countriesWithData": 6
+    "countriesWithData": 6,
+    "checked": "2026-12-21"
    },
    "governmentSpending": {
     "value": 39.5,
@@ -2736,7 +2969,8 @@
      "basis": "official statistics and IMF estimates",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, countries of the zone, 2024"
+     "field": "G_X_G01_GDP_PT, countries of the zone, 2024",
+     "checked": "2026-12-21"
     },
     "projection": {
      "value": 39.7,
@@ -2747,8 +2981,10 @@
      "basis": "IMF projection",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, countries of the zone, 2026"
-    }
+     "field": "G_X_G01_GDP_PT, countries of the zone, 2026",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "militarySpending": {
     "value": 38.4,
@@ -2769,8 +3005,10 @@
      "basis": "estimate from official budgets",
      "source": "SIPRI Military Expenditure Database v1.2, April 2026",
      "url": "https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1949-2025_v1.2.xlsx",
-     "field": "sheet 'Current US$', countries of the zone, 2024"
-    }
+     "field": "sheet 'Current US$', countries of the zone, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "nuclearWarheads": {
     "value": 0,
@@ -2779,7 +3017,8 @@
     "basis": "estimate",
     "source": "SIPRI Yearbook 2026, chapter 8, table 8A.1",
     "url": "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf",
-    "field": "table 8A.1 lists nine states with warheads; none is in this zone"
+    "field": "table 8A.1 lists nine states with warheads; none is in this zone",
+    "checked": "2026-12-21"
    },
    "stateOwnedShare": {
     "value": 3,
@@ -2794,7 +3033,8 @@
     "byCountry": {
      "AUS": 2,
      "NZL": 15
-    }
+    },
+    "checked": "2026-12-21"
    },
    "blocs": [
     {
@@ -2848,8 +3088,10 @@
      "source": "CIA World Factbook, last edition (public-domain copy)",
      "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ja.json",
      "field": "Government / Government type",
-     "basis": "reference work"
-    }
+     "basis": "reference work",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "electoralDemocracyIndex": {
     "value": 0.819,
@@ -2858,7 +3100,8 @@
     "basis": "expert judgement",
     "source": "V-Dem v16 (2026), processed by Our World in Data",
     "url": "https://ourworldindata.org/grapher/electoral-democracy-index",
-    "field": "electdem_vdem__estimate_best, Japan, 2025"
+    "field": "electdem_vdem__estimate_best, Japan, 2025",
+    "checked": "2026-12-21"
    },
    "governmentSpending": {
     "value": 37.0,
@@ -2875,7 +3118,8 @@
      "basis": "official statistics and IMF estimates",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, JPN, 2024"
+     "field": "G_X_G01_GDP_PT, JPN, 2024",
+     "checked": "2026-12-21"
     },
     "projection": {
      "value": 37.4,
@@ -2884,8 +3128,10 @@
      "basis": "IMF projection",
      "source": "IMF Fiscal Monitor, October 2026",
      "url": "https://www.imf.org/external/datamapper/G_X_G01_GDP_PT@FM/",
-     "field": "G_X_G01_GDP_PT, JPN, 2026"
-    }
+     "field": "G_X_G01_GDP_PT, JPN, 2026",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "militarySpending": {
     "value": 62.2,
@@ -2902,8 +3148,10 @@
      "basis": "estimate from official budgets",
      "source": "SIPRI Military Expenditure Database v1.2, April 2026",
      "url": "https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1949-2025_v1.2.xlsx",
-     "field": "sheet 'Current US$', Japan, 2024"
-    }
+     "field": "sheet 'Current US$', Japan, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "nuclearWarheads": {
     "value": 0,
@@ -2912,7 +3160,8 @@
     "basis": "estimate",
     "source": "SIPRI Yearbook 2026, chapter 8, table 8A.1",
     "url": "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf",
-    "field": "table 8A.1 lists nine states with warheads; none is in this zone"
+    "field": "table 8A.1 lists nine states with warheads; none is in this zone",
+    "checked": "2026-12-21"
    },
    "stateOwnedShare": {
     "value": 3,
@@ -2921,7 +3170,8 @@
     "basis": "OECD ownership records",
     "source": "OECD Corporate Governance Factbook 2025, table 1.2",
     "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/10/oecd-corporate-governance-factbook-2025_56febc0d/f4f43735-en.pdf",
-    "field": "Japan, PS, 2024"
+    "field": "Japan, PS, 2024",
+    "checked": "2026-12-21"
    },
    "blocs": [
     {
@@ -2959,7 +3209,8 @@
     "source": "NATO",
     "url": "https://www.nato.int/en/about-us/organization/nato-member-countries",
     "quote": "created by 12 countries from Europe and North America on 4 April 1949",
-    "basis": "official record"
+    "basis": "official record",
+    "checked": "2026-12-21"
    },
    "memberCount": {
     "value": 32,
@@ -2970,7 +3221,8 @@
     "quote": "At present, NATO has 32 member countries.",
     "field": "alphabetical list with year of accession",
     "pageUpdated": "2024-03-11",
-    "basis": "official record"
+    "basis": "official record",
+    "checked": "2026-12-21"
    },
    "members": [
     {
@@ -3205,7 +3457,8 @@
     "source": "European Union",
     "url": "https://european-union.europa.eu/principles-countries-history/eu-countries_en",
     "field": "EU Member State since 1958: Belgium, France, Germany, Italy, Luxembourg, Netherlands",
-    "basis": "official record"
+    "basis": "official record",
+    "checked": "2026-12-21"
    },
    "memberCount": {
     "value": 27,
@@ -3214,7 +3467,8 @@
     "source": "European Union",
     "url": "https://european-union.europa.eu/principles-countries-history/eu-countries_en",
     "field": "list of EU countries, 27 pages, each with the year of entry",
-    "basis": "official record"
+    "basis": "official record",
+    "checked": "2026-12-21"
    },
    "members": [
     {
@@ -3399,7 +3653,8 @@
     "source": "US Trade Representative",
     "url": "https://ustr.gov/trade-agreements/free-trade-agreements/united-states-mexico-canada-agreement",
     "quote": "entered into force on July 1, 2020",
-    "basis": "official record"
+    "basis": "official record",
+    "checked": "2026-12-21"
    },
    "memberCount": {
     "value": 3,
@@ -3408,7 +3663,8 @@
     "source": "US Trade Representative",
     "url": "https://ustr.gov/trade-agreements/free-trade-agreements/united-states-mexico-canada-agreement",
     "field": "parties: United States, Mexico, Canada",
-    "basis": "official record"
+    "basis": "official record",
+    "checked": "2026-12-21"
    },
    "members": [
     {
@@ -3455,7 +3711,8 @@
     "url": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/july/ambassador-greer-issues-statement-usmca-joint-review",
     "quote": "As a result, the USMCA is not renewed.",
     "quote2": "the Agreement remains in force pending resolution of these issues",
-    "basis": "official record"
+    "basis": "official record",
+    "checked": "2026-12-21"
    }
   },
   {
@@ -3469,7 +3726,8 @@
     "source": "Government of India, Press Information Bureau",
     "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/sep/doc_9840_20260910_12351901.pdf",
     "quote": "BRIC was formally established in 2006 as a political cooperation forum",
-    "basis": "official record"
+    "basis": "official record",
+    "checked": "2026-12-21"
    },
    "memberCount": {
     "value": 11,
@@ -3479,7 +3737,8 @@
     "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/sep/doc_9840_20260910_12351901.pdf",
     "quote": "BRICS comprises 11 countries",
     "field": "Brazil, China, Egypt, Ethiopia, India, Indonesia, Iran, Russia, Saudi Arabia, South Africa and the UAE",
-    "basis": "official record"
+    "basis": "official record",
+    "checked": "2026-12-21"
    },
    "members": [
     {
@@ -3600,7 +3859,8 @@
     "quote": "its own officials have repeatedly said it hasn't formally accepted",
     "quote2": "Saudi Arabia is taking part in the summit as an invited country.",
     "url2": "https://www.tribuneindia.com/news/world/saudi-foreign-minister-arrives-in-new-delhi-for-brics-summit/",
-    "basis": "press report"
+    "basis": "press report",
+    "checked": "2026-12-21"
    },
    "firstSummit": {
     "value": "2009",
@@ -3609,7 +3869,8 @@
     "source": "Government of India, Press Information Bureau",
     "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/sep/doc_9840_20260910_12351901.pdf",
     "quote": "first BRIC Summit in Yekaterinburg, Russia, in 2009",
-    "basis": "official record"
+    "basis": "official record",
+    "checked": "2026-12-21"
    },
    "partners": {
     "value": [
@@ -3629,7 +3890,8 @@
     "source": "Government of India, Press Information Bureau",
     "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/sep/doc_9840_20260910_12351901.pdf",
     "field": "Partner Country category, ten countries joined during 2025",
-    "basis": "official record"
+    "basis": "official record",
+    "checked": "2026-12-21"
    }
   },
   {
@@ -3643,7 +3905,8 @@
     "source": "SCO Secretariat",
     "url": "https://eng.sectsco.org/20170109/192193.html",
     "quote": "The SCO history began on 15 June 2001",
-    "basis": "official record"
+    "basis": "official record",
+    "checked": "2026-12-21"
    },
    "memberCount": {
     "value": 10,
@@ -3653,7 +3916,8 @@
     "url": "https://www.mfa.gov.tr/shanghai-cooperation-organization.en.mfa",
     "quote": "Member States (10)",
     "field": "also the ten leaders at the Bishkek summit of 1 September 2026: https://www.mfa.gov.cn/eng/gjhdq_665435/2675_665437/3185_664332/3187_664336/202609/t20260901_12014119.html",
-    "basis": "official record"
+    "basis": "official record",
+    "checked": "2026-12-21"
    },
    "members": [
     {
@@ -3756,7 +4020,8 @@
     "source": "Turkish Ministry of Foreign Affairs; Wikipedia for Iran",
     "url": "https://www.mfa.gov.tr/shanghai-cooperation-organization.en.mfa",
     "field": "history section; accession column at https://en.wikipedia.org/wiki/Member_states_of_the_Shanghai_Cooperation_Organisation",
-    "basis": "official record"
+    "basis": "official record",
+    "checked": "2026-12-21"
    }
   },
   {
@@ -3770,7 +4035,8 @@
     "source": "Australian Department of Foreign Affairs and Trade",
     "url": "https://www.dfat.gov.au/trade/agreements/in-force/rcep",
     "quote": "RCEP entered into force on 1 January 2022 for ten original parties",
-    "basis": "official record"
+    "basis": "official record",
+    "checked": "2026-12-21"
    },
    "memberCount": {
     "value": 14,
@@ -3779,7 +4045,8 @@
     "source": "Australian Department of Foreign Affairs and Trade",
     "url": "https://www.dfat.gov.au/trade/agreements/in-force/rcep",
     "field": "ten parties from 1 January 2022, then Korea 1 February 2022, Malaysia 18 March 2022, Indonesia 2 January 2023, Philippines 2 June 2023",
-    "basis": "official record"
+    "basis": "official record",
+    "checked": "2026-12-21"
    },
    "members": [
     {
@@ -3902,7 +4169,8 @@
     "source": "Australian Department of Foreign Affairs and Trade",
     "url": "https://www.dfat.gov.au/trade/agreements/in-force/rcep/news/fifth-rcep-ministers-meeting-21-september-2026",
     "quote": "agreed to establish an Ad Hoc Accession Working Group",
-    "basis": "official record"
+    "basis": "official record",
+    "checked": "2026-12-21"
    }
   },
   {
@@ -3916,7 +4184,8 @@
     "source": "Australian Department of Foreign Affairs and Trade",
     "url": "https://www.dfat.gov.au/trade/agreements/in-force/cptpp/comprehensive-and-progressive-agreement-for-trans-pacific-partnership",
     "quote": "30 December 2018 for Australia, Canada, Japan, Mexico, New Zealand, and Singapore",
-    "basis": "official record"
+    "basis": "official record",
+    "checked": "2026-12-21"
    },
    "memberCount": {
     "value": 12,
@@ -3926,7 +4195,8 @@
     "url": "https://www.dfat.gov.au/trade/agreements/in-force/cptpp/comprehensive-and-progressive-agreement-for-trans-pacific-partnership",
     "quote": "15 December 2024 for the UK",
     "field": "Australia, Brunei, Canada, Chile, Japan, Malaysia, Mexico, New Zealand, Peru, Singapore, United Kingdom, Vietnam",
-    "basis": "official record"
+    "basis": "official record",
+    "checked": "2026-12-21"
    },
    "members": [
     {
@@ -4008,7 +4278,11 @@
       "PER",
       "CHL"
      ],
-     "of": 45
+     "of": 44,
+     "was": {
+      "of": 45
+     },
+     "checked": "2026-12-21"
     },
     "GBR": {
      "members": [
@@ -4047,7 +4321,8 @@
     "source": "Australian Department of Foreign Affairs and Trade, statement of the 11th Commission",
     "url": "https://www.dfat.gov.au/trade/agreements/in-force/cptpp/news/joint-ministerial-statement-occasion-eleventh-commission-meeting-comprehensive-and-progressive-agreement-trans-pacific-partnership-cptpp",
     "quote": "Costa Rica's decision not to sign its Protocol of Accession at this meeting",
-    "basis": "official record"
+    "basis": "official record",
+    "checked": "2026-12-21"
    }
   },
   {
@@ -4061,7 +4336,8 @@
     "source": "UK Government",
     "url": "https://www.gov.uk/government/news/from-commitment-to-capability-aukus-progress-in-2026",
     "quote": "After first announcing the partnership in September 2021",
-    "basis": "official record"
+    "basis": "official record",
+    "checked": "2026-12-21"
    },
    "memberCount": {
     "value": 3,
@@ -4070,7 +4346,8 @@
     "source": "UK Government",
     "url": "https://www.gov.uk/government/news/from-commitment-to-capability-aukus-progress-in-2026",
     "field": "Australia, the United Kingdom, and the United States",
-    "basis": "official record"
+    "basis": "official record",
+    "checked": "2026-12-21"
    },
    "members": [
     {
@@ -4121,7 +4398,8 @@
     "source": "US Government Publishing Office, joint statement of the four leaders",
     "url": "https://www.govinfo.gov/content/pkg/DCPD-202100224/pdf/DCPD-202100224.pdf",
     "quote": "March 12, 2021, the first-ever leader-level summit of the Quad",
-    "basis": "official record"
+    "basis": "official record",
+    "checked": "2026-12-21"
    },
    "memberCount": {
     "value": 4,
@@ -4130,7 +4408,8 @@
     "source": "Prime Minister of Australia, joint press release",
     "url": "https://www.pm.gov.au/media/quad-leaders-summit-joint-press-release",
     "field": "United States, Australia, India, Japan",
-    "basis": "official record"
+    "basis": "official record",
+    "checked": "2026-12-21"
    },
    "members": [
     {
@@ -4187,7 +4466,8 @@
     "source": "Prime Minister of Australia, joint press release",
     "url": "https://www.pm.gov.au/media/quad-leaders-summit-joint-press-release",
     "quote": "met for a Quad Leaders’ Summit in Manila",
-    "basis": "official record"
+    "basis": "official record",
+    "checked": "2026-12-21"
    }
   },
   {
@@ -4201,7 +4481,8 @@
     "source": "OPEC",
     "url": "https://opec.org/pr-detail/2063628-29-november-2026.html",
     "quote": "signed on 10 December 2016",
-    "basis": "official record"
+    "basis": "official record",
+    "checked": "2026-12-21"
    },
    "memberCount": {
     "value": 21,
@@ -4212,7 +4493,8 @@
     "source": "OPEC Monthly Oil Market Report, November 2026, table 5-7; US Energy Information Administration",
     "url": "https://www.opec.org/assets/assetdb/momr-november-2026.pdf",
     "field": "11 OPEC members and 10 non-OPEC participants",
-    "basis": "official record"
+    "basis": "official record",
+    "checked": "2026-12-21"
    },
    "members": [
     {
@@ -4353,7 +4635,11 @@
      "members": [
       "VEN"
      ],
-     "of": 45
+     "of": 44,
+     "was": {
+      "of": 45
+     },
+     "checked": "2026-12-21"
     },
     "AFR": {
      "members": [
@@ -4413,7 +4699,8 @@
     "url": "https://opec.org/pr-detail/457-10-dec-2016.html",
     "quote": "The Meeting recognized the desire of Azerbaijan, Kingdom of Bahrain, Brunei Darussalam, Equatorial Guinea",
     "field": "the sentence goes on to name Kazakhstan, Malaysia, Mexico, Oman, Russia, Sudan and South Sudan; the others were the OPEC members of the day; Congo: \"Since 2018\" in the membership table at https://en.wikipedia.org/wiki/OPEC",
-    "basis": "official record"
+    "basis": "official record",
+    "checked": "2026-12-21"
    },
    "note": "Wikipedia also names Brazil. OPEC's own table of participants does not, so it is left out.",
    "left": {
@@ -4423,7 +4710,8 @@
     "source": "US Energy Information Administration",
     "url": "https://www.eia.gov/todayinenergy/detail.php?id=67804",
     "quote": "announced that it was leaving OPEC, effective on May 1",
-    "basis": "official record"
+    "basis": "official record",
+    "checked": "2026-12-21"
    },
    "shareOfCrude": {
     "value": 42,
@@ -4439,9 +4727,11 @@
      "source": "US Energy Information Administration",
      "url": "https://www.eia.gov/todayinenergy/detail.php?id=67804",
      "quote": "OPEC+ countries made up about 46% of global crude oil production in 2025",
-     "basis": "official record"
+     "basis": "official record",
+     "checked": "2026-12-21"
     },
-    "basis": "official record"
+    "basis": "official record",
+    "checked": "2026-12-21"
    }
   },
   {
@@ -4455,7 +4745,8 @@
     "source": "French Ministry for Europe and Foreign Affairs",
     "url": "https://www.diplomatie.gouv.fr/en/presse-et-ressources/decouvrir-et-informer/actualites/l-action-de-la-france-au-sein-du-g7",
     "quote": "The first Summit was held in 1975, in Rambouillet (France) with six countries",
-    "basis": "official record"
+    "basis": "official record",
+    "checked": "2026-12-21"
    },
    "memberCount": {
     "value": 7,
@@ -4464,7 +4755,8 @@
     "source": "French Ministry for Europe and Foreign Affairs",
     "url": "https://www.diplomatie.gouv.fr/en/presse-et-ressources/decouvrir-et-informer/actualites/l-action-de-la-france-au-sein-du-g7",
     "field": "France, the United States, Canada, Japan, the United Kingdom, Italy, Germany; the EU takes part",
-    "basis": "official record"
+    "basis": "official record",
+    "checked": "2026-12-21"
    },
    "members": [
     {
@@ -4544,7 +4836,8 @@
     "source": "French Ministry for Europe and Foreign Affairs",
     "url": "https://www.diplomatie.gouv.fr/en/presse-et-ressources/decouvrir-et-informer/actualites/l-action-de-la-france-au-sein-du-g7",
     "quote": "then was excluded when it invaded Crimea in 2014",
-    "basis": "official record"
+    "basis": "official record",
+    "checked": "2026-12-21"
    }
   }
  ],
@@ -4575,7 +4868,8 @@
      "basis": "central bank reports to the IMF",
      "source": "IMF COFER",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,COFER/G001....Q?startPeriod=2024-Q1",
-     "field": "G001.AFXRA.CI_USD.SHRO_PT.Q, 2025-Q3"
+     "field": "G001.AFXRA.CI_USD.SHRO_PT.Q, 2025-Q3",
+     "checked": "2026-12-21"
     },
     {
      "value": 58.41,
@@ -4584,9 +4878,11 @@
      "basis": "central bank reports to the IMF",
      "source": "IMF COFER",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,COFER/G001....Q?startPeriod=2024-Q1",
-     "field": "G001.AFXRA.CI_USD.SHRO_PT.Q, 2024-Q4"
+     "field": "G001.AFXRA.CI_USD.SHRO_PT.Q, 2024-Q4",
+     "checked": "2026-12-21"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   "payments": {
    "value": 51.3,
@@ -4646,7 +4942,8 @@
     "CNY": 8.5,
     "CHF": 6.4
    },
-   "note": "The page says the data are subject to revision. The survey runs every three years."
+   "note": "The page says the data are subject to revision. The survey runs every three years.",
+   "checked": "2026-12-21"
   },
   "fxTurnover": {
    "value": 9.6,
@@ -4655,7 +4952,8 @@
    "source": "BIS Triennial Central Bank Survey 2025",
    "url": "https://www.bis.org/publications/202509-commentary-otc-derivatives",
    "quote": "Trading in OTC FX markets reached $9.6 trillion per day in April 2025",
-   "basis": "survey of dealers"
+   "basis": "survey of dealers",
+   "checked": "2026-12-21"
   },
   "treasuries": {
    "totalForeign": {
@@ -4665,7 +4963,8 @@
     "source": "US Treasury, TIC table 5 (released 15 December 2026)",
     "url": "https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table5.txt",
     "field": "Grand Total, 2026-10",
-    "basis": "custody records"
+    "basis": "custody records",
+    "checked": "2026-12-21"
    },
    "largestHolders": [
     {
@@ -4677,7 +4976,8 @@
      "field": "Japan, 2026-10",
      "name": "Japan",
      "zone": "JPN",
-     "basis": "custody records"
+     "basis": "custody records",
+     "checked": "2026-12-21"
     },
     {
      "value": 944.9,
@@ -4688,7 +4988,8 @@
      "field": "United Kingdom, 2026-10",
      "name": "United Kingdom",
      "zone": "GBR",
-     "basis": "custody records"
+     "basis": "custody records",
+     "checked": "2026-12-21"
     },
     {
      "value": 558.7,
@@ -4699,7 +5000,8 @@
      "field": "China, mainland, 2026-10",
      "name": "China, mainland",
      "zone": "CHN",
-     "basis": "custody records"
+     "basis": "custody records",
+     "checked": "2026-12-21"
     },
     {
      "value": 503.4,
@@ -4710,7 +5012,8 @@
      "field": "Belgium, 2026-10",
      "name": "Belgium",
      "zone": "EU27",
-     "basis": "custody records"
+     "basis": "custody records",
+     "checked": "2026-12-21"
     },
     {
      "value": 490.4,
@@ -4721,7 +5024,8 @@
      "field": "Cayman Islands, 2026-10",
      "name": "Cayman Islands",
      "zone": "LAC",
-     "basis": "custody records"
+     "basis": "custody records",
+     "checked": "2026-12-21"
     },
     {
      "value": 460.7,
@@ -4732,7 +5036,8 @@
      "field": "Luxembourg, 2026-10",
      "name": "Luxembourg",
      "zone": "EU27",
-     "basis": "custody records"
+     "basis": "custody records",
+     "checked": "2026-12-21"
     },
     {
      "value": 429.9,
@@ -4743,7 +5048,8 @@
      "field": "Canada, 2026-10",
      "name": "Canada",
      "zone": "CAN",
-     "basis": "custody records"
+     "basis": "custody records",
+     "checked": "2026-12-21"
     },
     {
      "value": 367.5,
@@ -4754,7 +5060,8 @@
      "field": "Ireland, 2026-10",
      "name": "Ireland",
      "zone": "EU27",
-     "basis": "custody records"
+     "basis": "custody records",
+     "checked": "2026-12-21"
     },
     {
      "value": 363.3,
@@ -4765,7 +5072,8 @@
      "field": "France, 2026-10",
      "name": "France",
      "zone": "EU27",
-     "basis": "custody records"
+     "basis": "custody records",
+     "checked": "2026-12-21"
     },
     {
      "value": 297.7,
@@ -4776,7 +5084,8 @@
      "field": "Switzerland, 2026-10",
      "name": "Switzerland",
      "zone": "REU",
-     "basis": "custody records"
+     "basis": "custody records",
+     "checked": "2026-12-21"
     },
     {
      "value": 293.4,
@@ -4787,7 +5096,8 @@
      "field": "Taiwan, 2026-10",
      "name": "Taiwan",
      "zone": "TWN",
-     "basis": "custody records"
+     "basis": "custody records",
+     "checked": "2026-12-21"
     },
     {
      "value": 271.0,
@@ -4798,7 +5108,8 @@
      "field": "Singapore, 2026-10",
      "name": "Singapore",
      "zone": "SEA",
-     "basis": "custody records"
+     "basis": "custody records",
+     "checked": "2026-12-21"
     },
     {
      "value": 267.7,
@@ -4809,7 +5120,8 @@
      "field": "Hong Kong, 2026-10",
      "name": "Hong Kong",
      "zone": "CHN",
-     "basis": "custody records"
+     "basis": "custody records",
+     "checked": "2026-12-21"
     },
     {
      "value": 230.1,
@@ -4820,7 +5132,8 @@
      "field": "Norway, 2026-10",
      "name": "Norway",
      "zone": "REU",
-     "basis": "custody records"
+     "basis": "custody records",
+     "checked": "2026-12-21"
     },
     {
      "value": 222.6,
@@ -4831,7 +5144,8 @@
      "field": "India, 2026-10",
      "name": "India",
      "zone": "IND",
-     "basis": "custody records"
+     "basis": "custody records",
+     "checked": "2026-12-21"
     }
    ],
    "byZone": {
@@ -4842,7 +5156,8 @@
      "basis": "custody records",
      "source": "US Treasury, TIC table 3 (released 15 December 2026)",
      "url": "https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table3.txt",
-     "field": "Canada, holdings, 2026-10"
+     "field": "Canada, holdings, 2026-10",
+     "checked": "2026-12-21"
     },
     "MEX": {
      "value": 101.8,
@@ -4851,7 +5166,8 @@
      "basis": "custody records",
      "source": "US Treasury, TIC table 3 (released 15 December 2026)",
      "url": "https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table3.txt",
-     "field": "Mexico, holdings, 2026-10"
+     "field": "Mexico, holdings, 2026-10",
+     "checked": "2026-12-21"
     },
     "LAC": {
      "value": 1068.5,
@@ -4863,7 +5179,8 @@
      "source": "US Treasury, TIC table 3 (released 15 December 2026)",
      "url": "https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table3.txt",
      "field": "Total Latin America - Mexico - Brazil + Total Caribbean",
-     "note": "Cayman Islands 490.4, Bermuda 109.3 and British Virgin Islands 96.5 are fund centres, not savers."
+     "note": "Cayman Islands 490.4, Bermuda 109.3 and British Virgin Islands 96.5 are fund centres, not savers.",
+     "checked": "2026-12-21"
     },
     "BRA": {
      "value": 168.9,
@@ -4872,7 +5189,8 @@
      "basis": "custody records",
      "source": "US Treasury, TIC table 3 (released 15 December 2026)",
      "url": "https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table3.txt",
-     "field": "Brazil, holdings, 2026-10"
+     "field": "Brazil, holdings, 2026-10",
+     "checked": "2026-12-21"
     },
     "GBR": {
      "value": 944.9,
@@ -4881,7 +5199,8 @@
      "basis": "custody records",
      "source": "US Treasury, TIC table 3 (released 15 December 2026)",
      "url": "https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table3.txt",
-     "field": "United Kingdom, holdings, 2026-10"
+     "field": "United Kingdom, holdings, 2026-10",
+     "checked": "2026-12-21"
     },
     "EU27": {
      "value": 2201.1,
@@ -4891,7 +5210,8 @@
      "source": "US Treasury, TIC table 3 (released 15 December 2026)",
      "url": "https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table3.txt",
      "field": "Memo: European Union, holdings, 2026-10",
-     "note": "Belgium 503.4, Luxembourg 460.7, Ireland 367.5 and France 363.3 lead; the first three are custody and fund centres."
+     "note": "Belgium 503.4, Luxembourg 460.7, Ireland 367.5 and France 363.3 lead; the first three are custody and fund centres.",
+     "checked": "2026-12-21"
     },
     "AFR": {
      "value": 61.0,
@@ -4900,7 +5220,8 @@
      "basis": "custody records",
      "source": "US Treasury, TIC table 3 (released 15 December 2026)",
      "url": "https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table3.txt",
-     "field": "Total Africa, holdings, 2026-10"
+     "field": "Total Africa, holdings, 2026-10",
+     "checked": "2026-12-21"
     },
     "REU": {
      "value": 602.0,
@@ -4912,7 +5233,8 @@
      "source": "US Treasury, TIC table 3 (released 15 December 2026)",
      "url": "https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table3.txt",
      "field": "Total Europe - European Union - United Kingdom - Russia",
-     "note": "Switzerland 297.7, Norway 230.1."
+     "note": "Switzerland 297.7, Norway 230.1.",
+     "checked": "2026-12-21"
     },
     "MEA": {
      "value": 282.5,
@@ -4923,7 +5245,8 @@
      "basis": "custody records",
      "source": "US Treasury, TIC table 3 (released 15 December 2026)",
      "url": "https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table3.txt",
-     "field": "Israel, Kuwait, United Arab Emirates"
+     "field": "Israel, Kuwait, United Arab Emirates",
+     "checked": "2026-12-21"
     },
     "SAU": {
      "value": 122.0,
@@ -4932,7 +5255,8 @@
      "basis": "custody records",
      "source": "US Treasury, TIC table 3 (released 15 December 2026)",
      "url": "https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table3.txt",
-     "field": "Saudi Arabia, holdings, 2026-10"
+     "field": "Saudi Arabia, holdings, 2026-10",
+     "checked": "2026-12-21"
     },
     "RUS": {
      "value": 0.024,
@@ -4941,7 +5265,8 @@
      "basis": "custody records",
      "source": "US Treasury, TIC table 3 (released 15 December 2026)",
      "url": "https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table3.txt",
-     "field": "Russia, holdings, 2026-10"
+     "field": "Russia, holdings, 2026-10",
+     "checked": "2026-12-21"
     },
     "IND": {
      "value": 222.6,
@@ -4950,7 +5275,8 @@
      "basis": "custody records",
      "source": "US Treasury, TIC table 3 (released 15 December 2026)",
      "url": "https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table3.txt",
-     "field": "India, holdings, 2026-10"
+     "field": "India, holdings, 2026-10",
+     "checked": "2026-12-21"
     },
     "CHN": {
      "value": 826.4,
@@ -4961,7 +5287,8 @@
      "basis": "custody records",
      "source": "US Treasury, TIC table 3 (released 15 December 2026)",
      "url": "https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table3.txt",
-     "field": "China, Mainland 558.7 + Hong Kong 267.7"
+     "field": "China, Mainland 558.7 + Hong Kong 267.7",
+     "checked": "2026-12-21"
     },
     "SEA": {
      "value": 462.7,
@@ -4972,7 +5299,8 @@
      "basis": "custody records",
      "source": "US Treasury, TIC table 3 (released 15 December 2026)",
      "url": "https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table3.txt",
-     "field": "Indonesia, Malaysia, Philippines, Singapore, Thailand"
+     "field": "Indonesia, Malaysia, Philippines, Singapore, Thailand",
+     "checked": "2026-12-21"
     },
     "TWN": {
      "value": 293.4,
@@ -4981,7 +5309,8 @@
      "basis": "custody records",
      "source": "US Treasury, TIC table 3 (released 15 December 2026)",
      "url": "https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table3.txt",
-     "field": "Taiwan, holdings, 2026-10"
+     "field": "Taiwan, holdings, 2026-10",
+     "checked": "2026-12-21"
     },
     "KOR": {
      "value": 143.1,
@@ -4990,7 +5319,8 @@
      "basis": "custody records",
      "source": "US Treasury, TIC table 3 (released 15 December 2026)",
      "url": "https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table3.txt",
-     "field": "Korea, South, holdings, 2026-10"
+     "field": "Korea, South, holdings, 2026-10",
+     "checked": "2026-12-21"
     },
     "OCE": {
      "value": 100.6,
@@ -5001,7 +5331,8 @@
      "basis": "custody records",
      "source": "US Treasury, TIC table 3 (released 15 December 2026)",
      "url": "https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table3.txt",
-     "field": "Australia, New Zealand"
+     "field": "Australia, New Zealand",
+     "checked": "2026-12-21"
     },
     "JPN": {
      "value": 1094.0,
@@ -5010,7 +5341,8 @@
      "basis": "custody records",
      "source": "US Treasury, TIC table 3 (released 15 December 2026)",
      "url": "https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table3.txt",
-     "field": "Japan, holdings, 2026-10"
+     "field": "Japan, holdings, 2026-10",
+     "checked": "2026-12-21"
     }
    },
    "chinaAYearEarlier": {
@@ -5020,7 +5352,8 @@
     "source": "US Treasury, TIC table 5",
     "url": "https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table5.txt",
     "field": "China, Mainland, 2025-10",
-    "basis": "custody records"
+    "basis": "custody records",
+    "checked": "2026-12-21"
    },
    "foreignOfficial": {
     "value": 3700.7,
@@ -5029,7 +5362,8 @@
     "source": "US Treasury, TIC table 5 (released 15 December 2026)",
     "url": "https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table5.txt",
     "field": "Of Which: Foreign Official, 2026-10",
-    "basis": "custody records"
+    "basis": "custody records",
+    "checked": "2026-12-21"
    },
    "note": "The records follow the custodian, not the owner: Belgium, Luxembourg, Ireland, the Cayman Islands and the United Kingdom hold much for others. SAS has no row of its own."
   }
@@ -5053,15 +5387,18 @@
     "topPartners": [
      {
       "iso3": "EGY",
-      "value": 9.5
+      "value": 9.5,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "NGA",
-      "value": 6.8
+      "value": 6.8,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "ZAF",
-      "value": 6.4
+      "value": 6.4,
+      "checked": "2026-12-21"
      }
     ],
     "previous": {
@@ -5073,8 +5410,10 @@
      "basis": "customs records",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-     "field": "reporter USA, XG_FOB_USD, countries of AFR, 2024"
-    }
+     "field": "reporter USA, XG_FOB_USD, countries of AFR, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    {
     "from": "USA",
@@ -5091,15 +5430,18 @@
     "topPartners": [
      {
       "iso3": "COL",
-      "value": 19.4
+      "value": 19.4,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "CHL",
-      "value": 19.1
+      "value": 19.1,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "DOM",
-      "value": 12.9
+      "value": 12.9,
+      "checked": "2026-12-21"
      }
     ],
     "previous": {
@@ -5111,8 +5453,10 @@
      "basis": "customs records",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-     "field": "reporter USA, XG_FOB_USD, countries of LAC, 2024"
-    }
+     "field": "reporter USA, XG_FOB_USD, countries of LAC, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    {
     "from": "USA",
@@ -5129,15 +5473,18 @@
     "topPartners": [
      {
       "iso3": "ARE",
-      "value": 31.4
+      "value": 31.4,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "ISR",
-      "value": 13.8
+      "value": 13.8,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "QAT",
-      "value": 4.4
+      "value": 4.4,
+      "checked": "2026-12-21"
      }
     ],
     "previous": {
@@ -5149,8 +5496,10 @@
      "basis": "customs records",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-     "field": "reporter USA, XG_FOB_USD, countries of MEA, 2024"
-    }
+     "field": "reporter USA, XG_FOB_USD, countries of MEA, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    {
     "from": "USA",
@@ -5167,15 +5516,18 @@
     "topPartners": [
      {
       "iso3": "SGP",
-      "value": 41.7
+      "value": 41.7,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "MYS",
-      "value": 28.9
+      "value": 28.9,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "THA",
-      "value": 19.5
+      "value": 19.5,
+      "checked": "2026-12-21"
      }
     ],
     "previous": {
@@ -5187,8 +5539,10 @@
      "basis": "customs records",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-     "field": "reporter USA, XG_FOB_USD, countries of SEA, 2024"
-    }
+     "field": "reporter USA, XG_FOB_USD, countries of SEA, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    {
     "from": "USA",
@@ -5205,15 +5559,18 @@
     "topPartners": [
      {
       "iso3": "PAK",
-      "value": 3.3
+      "value": 3.3,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "BGD",
-      "value": 2.3
+      "value": 2.3,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "LKA",
-      "value": 0.4
+      "value": 0.4,
+      "checked": "2026-12-21"
      }
     ],
     "previous": {
@@ -5225,8 +5582,10 @@
      "basis": "customs records",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-     "field": "reporter USA, XG_FOB_USD, countries of SAS, 2024"
-    }
+     "field": "reporter USA, XG_FOB_USD, countries of SAS, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    {
     "from": "USA",
@@ -5243,15 +5602,18 @@
     "topPartners": [
      {
       "iso3": "AUS",
-      "value": 33.7
+      "value": 33.7,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "NZL",
-      "value": 4.1
+      "value": 4.1,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "MHL",
-      "value": 0.3
+      "value": 0.3,
+      "checked": "2026-12-21"
      }
     ],
     "previous": {
@@ -5263,8 +5625,10 @@
      "basis": "customs records",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-     "field": "reporter USA, XG_FOB_USD, countries of OCE, 2024"
-    }
+     "field": "reporter USA, XG_FOB_USD, countries of OCE, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    {
     "from": "USA",
@@ -5281,15 +5645,18 @@
     "topPartners": [
      {
       "iso3": "CHE",
-      "value": 71.7
+      "value": 71.7,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "TUR",
-      "value": 20.4
+      "value": 20.4,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "NOR",
-      "value": 4.6
+      "value": 4.6,
+      "checked": "2026-12-21"
      }
     ],
     "previous": {
@@ -5301,8 +5668,10 @@
      "basis": "customs records",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-     "field": "reporter USA, XG_FOB_USD, countries of REU, 2024"
-    }
+     "field": "reporter USA, XG_FOB_USD, countries of REU, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    {
     "from": "EU27",
@@ -5319,15 +5688,18 @@
     "topPartners": [
      {
       "iso3": "MAR",
-      "value": 41.6
+      "value": 41.6,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "ZAF",
-      "value": 26.9
+      "value": 26.9,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "EGY",
-      "value": 22.9
+      "value": 22.9,
+      "checked": "2026-12-21"
      }
     ],
     "previous": {
@@ -5339,8 +5711,10 @@
      "basis": "customs records",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-     "field": "reporter G998, XG_FOB_USD, countries of AFR, 2024"
-    }
+     "field": "reporter G998, XG_FOB_USD, countries of AFR, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    {
     "from": "EU27",
@@ -5357,15 +5731,18 @@
     "topPartners": [
      {
       "iso3": "CHL",
-      "value": 12.9
+      "value": 12.9,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "ARG",
-      "value": 10.6
+      "value": 10.6,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "COL",
-      "value": 9.6
+      "value": 9.6,
+      "checked": "2026-12-21"
      }
     ],
     "previous": {
@@ -5377,8 +5754,10 @@
      "basis": "customs records",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-     "field": "reporter G998, XG_FOB_USD, countries of LAC, 2024"
-    }
+     "field": "reporter G998, XG_FOB_USD, countries of LAC, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    {
     "from": "EU27",
@@ -5395,15 +5774,18 @@
     "topPartners": [
      {
       "iso3": "ARE",
-      "value": 58.8
+      "value": 58.8,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "ISR",
-      "value": 31.9
+      "value": 31.9,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "QAT",
-      "value": 9.4
+      "value": 9.4,
+      "checked": "2026-12-21"
      }
     ],
     "previous": {
@@ -5415,8 +5797,10 @@
      "basis": "customs records",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-     "field": "reporter G998, XG_FOB_USD, countries of MEA, 2024"
-    }
+     "field": "reporter G998, XG_FOB_USD, countries of MEA, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    {
     "from": "EU27",
@@ -5433,15 +5817,18 @@
     "topPartners": [
      {
       "iso3": "SGP",
-      "value": 34.2
+      "value": 34.2,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "MYS",
-      "value": 21.0
+      "value": 21.0,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "THA",
-      "value": 16.2
+      "value": 16.2,
+      "checked": "2026-12-21"
      }
     ],
     "previous": {
@@ -5453,8 +5840,10 @@
      "basis": "customs records",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-     "field": "reporter G998, XG_FOB_USD, countries of SEA, 2024"
-    }
+     "field": "reporter G998, XG_FOB_USD, countries of SEA, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    {
     "from": "EU27",
@@ -5471,15 +5860,18 @@
     "topPartners": [
      {
       "iso3": "PAK",
-      "value": 4.0
+      "value": 4.0,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "BGD",
-      "value": 2.4
+      "value": 2.4,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "LKA",
-      "value": 1.2
+      "value": 1.2,
+      "checked": "2026-12-21"
      }
     ],
     "previous": {
@@ -5491,8 +5883,10 @@
      "basis": "customs records",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-     "field": "reporter G998, XG_FOB_USD, countries of SAS, 2024"
-    }
+     "field": "reporter G998, XG_FOB_USD, countries of SAS, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    {
     "from": "EU27",
@@ -5509,15 +5903,18 @@
     "topPartners": [
      {
       "iso3": "AUS",
-      "value": 41.9
+      "value": 41.9,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "NZL",
-      "value": 5.7
+      "value": 5.7,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "MHL",
-      "value": 1.5
+      "value": 1.5,
+      "checked": "2026-12-21"
      }
     ],
     "previous": {
@@ -5529,8 +5926,10 @@
      "basis": "customs records",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-     "field": "reporter G998, XG_FOB_USD, countries of OCE, 2024"
-    }
+     "field": "reporter G998, XG_FOB_USD, countries of OCE, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    {
     "from": "EU27",
@@ -5547,15 +5946,18 @@
     "topPartners": [
      {
       "iso3": "CHE",
-      "value": 250.7
+      "value": 250.7,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "TUR",
-      "value": 128.9
+      "value": 128.9,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "NOR",
-      "value": 72.0
+      "value": 72.0,
+      "checked": "2026-12-21"
      }
     ],
     "previous": {
@@ -5567,8 +5969,10 @@
      "basis": "customs records",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-     "field": "reporter G998, XG_FOB_USD, countries of REU, 2024"
-    }
+     "field": "reporter G998, XG_FOB_USD, countries of REU, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    {
     "from": "CHN",
@@ -5585,15 +5989,18 @@
     "topPartners": [
      {
       "iso3": "NGA",
-      "value": 24.9
+      "value": 24.9,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "ZAF",
-      "value": 23.0
+      "value": 23.0,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "EGY",
-      "value": 20.0
+      "value": 20.0,
+      "checked": "2026-12-21"
      }
     ],
     "previous": {
@@ -5605,8 +6012,10 @@
      "basis": "customs records",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-     "field": "reporter CHN, XG_FOB_USD, countries of AFR, 2024"
-    }
+     "field": "reporter CHN, XG_FOB_USD, countries of AFR, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    {
     "from": "CHN",
@@ -5623,15 +6032,18 @@
     "topPartners": [
      {
       "iso3": "CHL",
-      "value": 25.1
+      "value": 25.1,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "COL",
-      "value": 18.1
+      "value": 18.1,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "PER",
-      "value": 16.3
+      "value": 16.3,
+      "checked": "2026-12-21"
      }
     ],
     "previous": {
@@ -5643,8 +6055,10 @@
      "basis": "customs records",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-     "field": "reporter CHN, XG_FOB_USD, countries of LAC, 2024"
-    }
+     "field": "reporter CHN, XG_FOB_USD, countries of LAC, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    {
     "from": "CHN",
@@ -5661,15 +6075,18 @@
     "topPartners": [
      {
       "iso3": "ARE",
-      "value": 72.9
+      "value": 72.9,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "IRQ",
-      "value": 17.2
+      "value": 17.2,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "ISR",
-      "value": 16.6
+      "value": 16.6,
+      "checked": "2026-12-21"
      }
     ],
     "previous": {
@@ -5681,8 +6098,10 @@
      "basis": "customs records",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-     "field": "reporter CHN, XG_FOB_USD, countries of MEA, 2024"
-    }
+     "field": "reporter CHN, XG_FOB_USD, countries of MEA, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    {
     "from": "CHN",
@@ -5699,15 +6118,18 @@
     "topPartners": [
      {
       "iso3": "VNM",
-      "value": 198.6
+      "value": 198.6,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "MYS",
-      "value": 103.8
+      "value": 103.8,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "THA",
-      "value": 103.7
+      "value": 103.7,
+      "checked": "2026-12-21"
      }
     ],
     "previous": {
@@ -5719,8 +6141,10 @@
      "basis": "customs records",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-     "field": "reporter CHN, XG_FOB_USD, countries of SEA, 2024"
-    }
+     "field": "reporter CHN, XG_FOB_USD, countries of SEA, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    {
     "from": "CHN",
@@ -5737,15 +6161,18 @@
     "topPartners": [
      {
       "iso3": "BGD",
-      "value": 22.8
+      "value": 22.8,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "PAK",
-      "value": 22.4
+      "value": 22.4,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "LKA",
-      "value": 5.8
+      "value": 5.8,
+      "checked": "2026-12-21"
      }
     ],
     "previous": {
@@ -5757,8 +6184,10 @@
      "basis": "customs records",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-     "field": "reporter CHN, XG_FOB_USD, countries of SAS, 2024"
-    }
+     "field": "reporter CHN, XG_FOB_USD, countries of SAS, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    {
     "from": "CHN",
@@ -5775,15 +6204,18 @@
     "topPartners": [
      {
       "iso3": "AUS",
-      "value": 76.5
+      "value": 76.5,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "NZL",
-      "value": 8.1
+      "value": 8.1,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "MHL",
-      "value": 5.7
+      "value": 5.7,
+      "checked": "2026-12-21"
      }
     ],
     "previous": {
@@ -5795,8 +6227,10 @@
      "basis": "customs records",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-     "field": "reporter CHN, XG_FOB_USD, countries of OCE, 2024"
-    }
+     "field": "reporter CHN, XG_FOB_USD, countries of OCE, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    {
     "from": "CHN",
@@ -5813,15 +6247,18 @@
     "topPartners": [
      {
       "iso3": "TUR",
-      "value": 40.1
+      "value": 40.1,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "KAZ",
-      "value": 29.7
+      "value": 29.7,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "KGZ",
-      "value": 22.0
+      "value": 22.0,
+      "checked": "2026-12-21"
      }
     ],
     "previous": {
@@ -5833,8 +6270,10 @@
      "basis": "customs records",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-     "field": "reporter CHN, XG_FOB_USD, countries of REU, 2024"
-    }
+     "field": "reporter CHN, XG_FOB_USD, countries of REU, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    {
     "from": "AFR",
@@ -5851,15 +6290,18 @@
     "topPartners": [
      {
       "iso3": "ZAF",
-      "value": 8.3
+      "value": 8.3,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "MAR",
-      "value": 2.9
+      "value": 2.9,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "NGA",
-      "value": 2.6
+      "value": 2.6,
+      "checked": "2026-12-21"
      }
     ],
     "mirror": {
@@ -5875,15 +6317,18 @@
      "topPartners": [
       {
        "iso3": "ZAF",
-       "value": 16.5
+       "value": 16.5,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "NGA",
-       "value": 5.0
+       "value": 5.0,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "EGY",
-       "value": 2.9
+       "value": 2.9,
+       "checked": "2026-12-21"
       }
      ],
      "previous": {
@@ -5895,8 +6340,10 @@
       "basis": "customs records",
       "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
       "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-      "field": "reporter USA, MG_CIF_USD, countries of AFR, 2024"
-     }
+      "field": "reporter USA, MG_CIF_USD, countries of AFR, 2024",
+      "checked": "2026-12-21"
+     },
+     "checked": "2026-12-21"
     },
     "mirrorGapPercent": 50,
     "previous": {
@@ -5908,9 +6355,11 @@
      "basis": "customs records and IMF estimates",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/.XG_FOB_USD.USA+CHN+HKG+G998+G001.A?startPeriod=2024&endPeriod=2025&detail=dataonly",
-     "field": "XG_FOB_USD of the countries of AFR to USA, 2024"
+     "field": "XG_FOB_USD of the countries of AFR to USA, 2024",
+     "checked": "2026-12-21"
     },
-    "mirrorDisagrees": true
+    "mirrorDisagrees": true,
+    "checked": "2026-12-21"
    },
    {
     "from": "LAC",
@@ -5927,15 +6376,18 @@
     "topPartners": [
      {
       "iso3": "CHL",
-      "value": 17.7
+      "value": 17.7,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "COL",
-      "value": 14.9
+      "value": 14.9,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "CRI",
-      "value": 10.8
+      "value": 10.8,
+      "checked": "2026-12-21"
      }
     ],
     "mirror": {
@@ -5951,15 +6403,18 @@
      "topPartners": [
       {
        "iso3": "CHL",
-       "value": 19.0
+       "value": 19.0,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "COL",
-       "value": 17.8
+       "value": 17.8,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "CRI",
-       "value": 13.9
+       "value": 13.9,
+       "checked": "2026-12-21"
       }
      ],
      "previous": {
@@ -5971,8 +6426,10 @@
       "basis": "customs records",
       "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
       "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-      "field": "reporter USA, MG_CIF_USD, countries of LAC, 2024"
-     }
+      "field": "reporter USA, MG_CIF_USD, countries of LAC, 2024",
+      "checked": "2026-12-21"
+     },
+     "checked": "2026-12-21"
     },
     "mirrorGapPercent": 19,
     "previous": {
@@ -5984,9 +6441,11 @@
      "basis": "customs records and IMF estimates",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/.XG_FOB_USD.USA+CHN+HKG+G998+G001.A?startPeriod=2024&endPeriod=2025&detail=dataonly",
-     "field": "XG_FOB_USD of the countries of LAC to USA, 2024"
+     "field": "XG_FOB_USD of the countries of LAC to USA, 2024",
+     "checked": "2026-12-21"
     },
-    "mirrorDisagrees": true
+    "mirrorDisagrees": true,
+    "checked": "2026-12-21"
    },
    {
     "from": "MEA",
@@ -6003,15 +6462,18 @@
     "topPartners": [
      {
       "iso3": "ISR",
-      "value": 16.2
+      "value": 16.2,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "ARE",
-      "value": 7.2
+      "value": 7.2,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "IRQ",
-      "value": 5.9
+      "value": 5.9,
+      "checked": "2026-12-21"
      }
     ],
     "mirror": {
@@ -6027,15 +6489,18 @@
      "topPartners": [
       {
        "iso3": "ISR",
-       "value": 20.6
+       "value": 20.6,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "ARE",
-       "value": 7.6
+       "value": 7.6,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "IRQ",
-       "value": 6.3
+       "value": 6.3,
+       "checked": "2026-12-21"
       }
      ],
      "previous": {
@@ -6047,8 +6512,10 @@
       "basis": "customs records",
       "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
       "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-      "field": "reporter USA, MG_CIF_USD, countries of MEA, 2024"
-     }
+      "field": "reporter USA, MG_CIF_USD, countries of MEA, 2024",
+      "checked": "2026-12-21"
+     },
+     "checked": "2026-12-21"
     },
     "mirrorGapPercent": 22,
     "previous": {
@@ -6060,9 +6527,11 @@
      "basis": "customs records and IMF estimates",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/.XG_FOB_USD.USA+CHN+HKG+G998+G001.A?startPeriod=2024&endPeriod=2025&detail=dataonly",
-     "field": "XG_FOB_USD of the countries of MEA to USA, 2024"
+     "field": "XG_FOB_USD of the countries of MEA to USA, 2024",
+     "checked": "2026-12-21"
     },
-    "mirrorDisagrees": true
+    "mirrorDisagrees": true,
+    "checked": "2026-12-21"
    },
    {
     "from": "SEA",
@@ -6079,15 +6548,18 @@
     "topPartners": [
      {
       "iso3": "VNM",
-      "value": 159.4
+      "value": 159.4,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "THA",
-      "value": 72.4
+      "value": 72.4,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "MYS",
-      "value": 60.8
+      "value": 60.8,
+      "checked": "2026-12-21"
      }
     ],
     "mirror": {
@@ -6103,15 +6575,18 @@
      "topPartners": [
       {
        "iso3": "VNM",
-       "value": 193.8
+       "value": 193.8,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "THA",
-       "value": 91.3
+       "value": 91.3,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "MYS",
-       "value": 59.7
+       "value": 59.7,
+       "checked": "2026-12-21"
       }
      ],
      "previous": {
@@ -6123,8 +6598,10 @@
       "basis": "customs records",
       "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
       "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-      "field": "reporter USA, MG_CIF_USD, countries of SEA, 2024"
-     }
+      "field": "reporter USA, MG_CIF_USD, countries of SEA, 2024",
+      "checked": "2026-12-21"
+     },
+     "checked": "2026-12-21"
     },
     "mirrorGapPercent": 12,
     "previous": {
@@ -6136,8 +6613,10 @@
      "basis": "customs records and IMF estimates",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/.XG_FOB_USD.USA+CHN+HKG+G998+G001.A?startPeriod=2024&endPeriod=2025&detail=dataonly",
-     "field": "XG_FOB_USD of the countries of SEA to USA, 2024"
-    }
+     "field": "XG_FOB_USD of the countries of SEA to USA, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    {
     "from": "SAS",
@@ -6154,15 +6633,18 @@
     "topPartners": [
      {
       "iso3": "BGD",
-      "value": 8.0
+      "value": 8.0,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "PAK",
-      "value": 5.9
+      "value": 5.9,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "LKA",
-      "value": 3.0
+      "value": 3.0,
+      "checked": "2026-12-21"
      }
     ],
     "mirror": {
@@ -6178,15 +6660,18 @@
      "topPartners": [
       {
        "iso3": "BGD",
-       "value": 9.5
+       "value": 9.5,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "PAK",
-       "value": 5.4
+       "value": 5.4,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "LKA",
-       "value": 3.1
+       "value": 3.1,
+       "checked": "2026-12-21"
       }
      ],
      "previous": {
@@ -6198,8 +6683,10 @@
       "basis": "customs records",
       "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
       "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-      "field": "reporter USA, MG_CIF_USD, countries of SAS, 2024"
-     }
+      "field": "reporter USA, MG_CIF_USD, countries of SAS, 2024",
+      "checked": "2026-12-21"
+     },
+     "checked": "2026-12-21"
     },
     "mirrorGapPercent": 6,
     "previous": {
@@ -6211,8 +6698,10 @@
      "basis": "customs records and IMF estimates",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/.XG_FOB_USD.USA+CHN+HKG+G998+G001.A?startPeriod=2024&endPeriod=2025&detail=dataonly",
-     "field": "XG_FOB_USD of the countries of SAS to USA, 2024"
-    }
+     "field": "XG_FOB_USD of the countries of SAS to USA, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    {
     "from": "OCE",
@@ -6229,15 +6718,18 @@
     "topPartners": [
      {
       "iso3": "AUS",
-      "value": 25.8
+      "value": 25.8,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "NZL",
-      "value": 9.4
+      "value": 9.4,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "FJI",
-      "value": 0.2
+      "value": 0.2,
+      "checked": "2026-12-21"
      }
     ],
     "mirror": {
@@ -6253,15 +6745,18 @@
      "topPartners": [
       {
        "iso3": "AUS",
-       "value": 29.1
+       "value": 29.1,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "NZL",
-       "value": 5.6
+       "value": 5.6,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "FJI",
-       "value": 0.2
+       "value": 0.2,
+       "checked": "2026-12-21"
       }
      ],
      "previous": {
@@ -6273,8 +6768,10 @@
       "basis": "customs records",
       "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
       "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-      "field": "reporter USA, MG_CIF_USD, countries of OCE, 2024"
-     }
+      "field": "reporter USA, MG_CIF_USD, countries of OCE, 2024",
+      "checked": "2026-12-21"
+     },
+     "checked": "2026-12-21"
     },
     "mirrorGapPercent": -1,
     "previous": {
@@ -6286,8 +6783,10 @@
      "basis": "customs records and IMF estimates",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/.XG_FOB_USD.USA+CHN+HKG+G998+G001.A?startPeriod=2024&endPeriod=2025&detail=dataonly",
-     "field": "XG_FOB_USD of the countries of OCE to USA, 2024"
-    }
+     "field": "XG_FOB_USD of the countries of OCE to USA, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    {
     "from": "REU",
@@ -6304,15 +6803,18 @@
     "topPartners": [
      {
       "iso3": "CHE",
-      "value": 122.7
+      "value": 122.7,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "TUR",
-      "value": 16.3
+      "value": 16.3,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "NOR",
-      "value": 6.6
+      "value": 6.6,
+      "checked": "2026-12-21"
      }
     ],
     "mirror": {
@@ -6328,15 +6830,18 @@
      "topPartners": [
       {
        "iso3": "CHE",
-       "value": 106.2
+       "value": 106.2,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "TUR",
-       "value": 16.4
+       "value": 16.4,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "NOR",
-       "value": 6.6
+       "value": 6.6,
+       "checked": "2026-12-21"
       }
      ],
      "previous": {
@@ -6348,8 +6853,10 @@
       "basis": "customs records",
       "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
       "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-      "field": "reporter USA, MG_CIF_USD, countries of REU, 2024"
-     }
+      "field": "reporter USA, MG_CIF_USD, countries of REU, 2024",
+      "checked": "2026-12-21"
+     },
+     "checked": "2026-12-21"
     },
     "mirrorGapPercent": -8,
     "previous": {
@@ -6361,8 +6868,10 @@
      "basis": "customs records and IMF estimates",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/.XG_FOB_USD.USA+CHN+HKG+G998+G001.A?startPeriod=2024&endPeriod=2025&detail=dataonly",
-     "field": "XG_FOB_USD of the countries of REU to USA, 2024"
-    }
+     "field": "XG_FOB_USD of the countries of REU to USA, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    {
     "from": "AFR",
@@ -6379,15 +6888,18 @@
     "topPartners": [
      {
       "iso3": "MAR",
-      "value": 47.5
+      "value": 47.5,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "DZA",
-      "value": 26.7
+      "value": 26.7,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "ZAF",
-      "value": 23.0
+      "value": 23.0,
+      "checked": "2026-12-21"
      }
     ],
     "mirror": {
@@ -6403,15 +6915,18 @@
      "topPartners": [
       {
        "iso3": "DZA",
-       "value": 30.2
+       "value": 30.2,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "MAR",
-       "value": 28.8
+       "value": 28.8,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "ZAF",
-       "value": 24.7
+       "value": 24.7,
+       "checked": "2026-12-21"
       }
      ],
      "previous": {
@@ -6423,8 +6938,10 @@
       "basis": "customs records",
       "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
       "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-      "field": "reporter G998, MG_CIF_USD, countries of AFR, 2024"
-     }
+      "field": "reporter G998, MG_CIF_USD, countries of AFR, 2024",
+      "checked": "2026-12-21"
+     },
+     "checked": "2026-12-21"
     },
     "mirrorGapPercent": 0,
     "previous": {
@@ -6436,8 +6953,10 @@
      "basis": "customs records and IMF estimates",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/.XG_FOB_USD.USA+CHN+HKG+G998+G001.A?startPeriod=2024&endPeriod=2025&detail=dataonly",
-     "field": "XG_FOB_USD of the countries of AFR to G998, 2024"
-    }
+     "field": "XG_FOB_USD of the countries of AFR to G998, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    {
     "from": "LAC",
@@ -6454,15 +6973,18 @@
     "topPartners": [
      {
       "iso3": "CHL",
-      "value": 10.7
+      "value": 10.7,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "PER",
-      "value": 10.2
+      "value": 10.2,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "ARG",
-      "value": 8.5
+      "value": 8.5,
+      "checked": "2026-12-21"
      }
     ],
     "mirror": {
@@ -6478,15 +7000,18 @@
      "topPartners": [
       {
        "iso3": "PER",
-       "value": 11.0
+       "value": 11.0,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "CHL",
-       "value": 10.8
+       "value": 10.8,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "GUY",
-       "value": 9.4
+       "value": 9.4,
+       "checked": "2026-12-21"
       }
      ],
      "previous": {
@@ -6498,8 +7023,10 @@
       "basis": "customs records",
       "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
       "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-      "field": "reporter G998, MG_CIF_USD, countries of LAC, 2024"
-     }
+      "field": "reporter G998, MG_CIF_USD, countries of LAC, 2024",
+      "checked": "2026-12-21"
+     },
+     "checked": "2026-12-21"
     },
     "mirrorGapPercent": 19,
     "previous": {
@@ -6511,9 +7038,11 @@
      "basis": "customs records and IMF estimates",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/.XG_FOB_USD.USA+CHN+HKG+G998+G001.A?startPeriod=2024&endPeriod=2025&detail=dataonly",
-     "field": "XG_FOB_USD of the countries of LAC to G998, 2024"
+     "field": "XG_FOB_USD of the countries of LAC to G998, 2024",
+     "checked": "2026-12-21"
     },
-    "mirrorDisagrees": true
+    "mirrorDisagrees": true,
+    "checked": "2026-12-21"
    },
    {
     "from": "MEA",
@@ -6530,15 +7059,18 @@
     "topPartners": [
      {
       "iso3": "ISR",
-      "value": 16.1
+      "value": 16.1,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "IRQ",
-      "value": 13.5
+      "value": 13.5,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "ARE",
-      "value": 9.9
+      "value": 9.9,
+      "checked": "2026-12-21"
      }
     ],
     "mirror": {
@@ -6554,15 +7086,18 @@
      "topPartners": [
       {
        "iso3": "ISR",
-       "value": 17.3
+       "value": 17.3,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "IRQ",
-       "value": 14.3
+       "value": 14.3,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "ARE",
-       "value": 10.5
+       "value": 10.5,
+       "checked": "2026-12-21"
       }
      ],
      "previous": {
@@ -6574,8 +7109,10 @@
       "basis": "customs records",
       "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
       "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-      "field": "reporter G998, MG_CIF_USD, countries of MEA, 2024"
-     }
+      "field": "reporter G998, MG_CIF_USD, countries of MEA, 2024",
+      "checked": "2026-12-21"
+     },
+     "checked": "2026-12-21"
     },
     "mirrorGapPercent": 28,
     "previous": {
@@ -6587,9 +7124,11 @@
      "basis": "customs records and IMF estimates",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/.XG_FOB_USD.USA+CHN+HKG+G998+G001.A?startPeriod=2024&endPeriod=2025&detail=dataonly",
-     "field": "XG_FOB_USD of the countries of MEA to G998, 2024"
+     "field": "XG_FOB_USD of the countries of MEA to G998, 2024",
+     "checked": "2026-12-21"
     },
-    "mirrorDisagrees": true
+    "mirrorDisagrees": true,
+    "checked": "2026-12-21"
    },
    {
     "from": "SEA",
@@ -6606,15 +7145,18 @@
     "topPartners": [
      {
       "iso3": "VNM",
-      "value": 58.1
+      "value": 58.1,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "SGP",
-      "value": 35.4
+      "value": 35.4,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "MYS",
-      "value": 34.2
+      "value": 34.2,
+      "checked": "2026-12-21"
      }
     ],
     "mirror": {
@@ -6630,15 +7172,18 @@
      "topPartners": [
       {
        "iso3": "VNM",
-       "value": 72.9
+       "value": 72.9,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "MYS",
-       "value": 34.4
+       "value": 34.4,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "THA",
-       "value": 33.6
+       "value": 33.6,
+       "checked": "2026-12-21"
       }
      ],
      "previous": {
@@ -6650,8 +7195,10 @@
       "basis": "customs records",
       "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
       "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-      "field": "reporter G998, MG_CIF_USD, countries of SEA, 2024"
-     }
+      "field": "reporter G998, MG_CIF_USD, countries of SEA, 2024",
+      "checked": "2026-12-21"
+     },
+     "checked": "2026-12-21"
     },
     "mirrorGapPercent": 7,
     "previous": {
@@ -6663,8 +7210,10 @@
      "basis": "customs records and IMF estimates",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/.XG_FOB_USD.USA+CHN+HKG+G998+G001.A?startPeriod=2024&endPeriod=2025&detail=dataonly",
-     "field": "XG_FOB_USD of the countries of SEA to G998, 2024"
-    }
+     "field": "XG_FOB_USD of the countries of SEA to G998, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    {
     "from": "SAS",
@@ -6681,15 +7230,18 @@
     "topPartners": [
      {
       "iso3": "BGD",
-      "value": 20.4
+      "value": 20.4,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "PAK",
-      "value": 9.0
+      "value": 9.0,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "LKA",
-      "value": 3.1
+      "value": 3.1,
+      "checked": "2026-12-21"
      }
     ],
     "mirror": {
@@ -6705,15 +7257,18 @@
      "topPartners": [
       {
        "iso3": "BGD",
-       "value": 23.9
+       "value": 23.9,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "PAK",
-       "value": 9.9
+       "value": 9.9,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "LKA",
-       "value": 3.3
+       "value": 3.3,
+       "checked": "2026-12-21"
       }
      ],
      "previous": {
@@ -6725,8 +7280,10 @@
       "basis": "customs records",
       "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
       "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-      "field": "reporter G998, MG_CIF_USD, countries of SAS, 2024"
-     }
+      "field": "reporter G998, MG_CIF_USD, countries of SAS, 2024",
+      "checked": "2026-12-21"
+     },
+     "checked": "2026-12-21"
     },
     "mirrorGapPercent": 14,
     "previous": {
@@ -6738,8 +7295,10 @@
      "basis": "customs records and IMF estimates",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/.XG_FOB_USD.USA+CHN+HKG+G998+G001.A?startPeriod=2024&endPeriod=2025&detail=dataonly",
-     "field": "XG_FOB_USD of the countries of SAS to G998, 2024"
-    }
+     "field": "XG_FOB_USD of the countries of SAS to G998, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    {
     "from": "OCE",
@@ -6756,15 +7315,18 @@
     "topPartners": [
      {
       "iso3": "AUS",
-      "value": 10.0
+      "value": 10.0,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "NZL",
-      "value": 5.5
+      "value": 5.5,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "PNG",
-      "value": 0.9
+      "value": 0.9,
+      "checked": "2026-12-21"
      }
     ],
     "mirror": {
@@ -6780,15 +7342,18 @@
      "topPartners": [
       {
        "iso3": "AUS",
-       "value": 11.7
+       "value": 11.7,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "NZL",
-       "value": 3.9
+       "value": 3.9,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "PNG",
-       "value": 1.1
+       "value": 1.1,
+       "checked": "2026-12-21"
       }
      ],
      "previous": {
@@ -6800,8 +7365,10 @@
       "basis": "customs records",
       "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
       "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-      "field": "reporter G998, MG_CIF_USD, countries of OCE, 2024"
-     }
+      "field": "reporter G998, MG_CIF_USD, countries of OCE, 2024",
+      "checked": "2026-12-21"
+     },
+     "checked": "2026-12-21"
     },
     "mirrorGapPercent": 2,
     "previous": {
@@ -6813,8 +7380,10 @@
      "basis": "customs records and IMF estimates",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/.XG_FOB_USD.USA+CHN+HKG+G998+G001.A?startPeriod=2024&endPeriod=2025&detail=dataonly",
-     "field": "XG_FOB_USD of the countries of OCE to G998, 2024"
-    }
+     "field": "XG_FOB_USD of the countries of OCE to G998, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    {
     "from": "REU",
@@ -6831,15 +7400,18 @@
     "topPartners": [
      {
       "iso3": "CHE",
-      "value": 214.7
+      "value": 214.7,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "TUR",
-      "value": 116.8
+      "value": 116.8,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "NOR",
-      "value": 113.0
+      "value": 113.0,
+      "checked": "2026-12-21"
      }
     ],
     "mirror": {
@@ -6855,15 +7427,18 @@
      "topPartners": [
       {
        "iso3": "CHE",
-       "value": 163.4
+       "value": 163.4,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "TUR",
-       "value": 117.0
+       "value": 117.0,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "NOR",
-       "value": 107.7
+       "value": 107.7,
+       "checked": "2026-12-21"
       }
      ],
      "previous": {
@@ -6875,8 +7450,10 @@
       "basis": "customs records",
       "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
       "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-      "field": "reporter G998, MG_CIF_USD, countries of REU, 2024"
-     }
+      "field": "reporter G998, MG_CIF_USD, countries of REU, 2024",
+      "checked": "2026-12-21"
+     },
+     "checked": "2026-12-21"
     },
     "mirrorGapPercent": -9,
     "previous": {
@@ -6888,8 +7465,10 @@
      "basis": "customs records and IMF estimates",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/.XG_FOB_USD.USA+CHN+HKG+G998+G001.A?startPeriod=2024&endPeriod=2025&detail=dataonly",
-     "field": "XG_FOB_USD of the countries of REU to G998, 2024"
-    }
+     "field": "XG_FOB_USD of the countries of REU to G998, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    {
     "from": "AFR",
@@ -6906,15 +7485,18 @@
     "topPartners": [
      {
       "iso3": "COD",
-      "value": 21.5
+      "value": 21.5,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "AGO",
-      "value": 14.5
+      "value": 14.5,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "ZAF",
-      "value": 12.4
+      "value": 12.4,
+      "checked": "2026-12-21"
      }
     ],
     "mirror": {
@@ -6930,15 +7512,18 @@
      "topPartners": [
       {
        "iso3": "ZAF",
-       "value": 30.6
+       "value": 30.6,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "COD",
-       "value": 21.5
+       "value": 21.5,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "AGO",
-       "value": 16.0
+       "value": 16.0,
+       "checked": "2026-12-21"
       }
      ],
      "previous": {
@@ -6950,8 +7535,10 @@
       "basis": "customs records",
       "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
       "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-      "field": "reporter CHN, MG_CIF_USD, countries of AFR, 2024"
-     }
+      "field": "reporter CHN, MG_CIF_USD, countries of AFR, 2024",
+      "checked": "2026-12-21"
+     },
+     "checked": "2026-12-21"
     },
     "mirrorGapPercent": 56,
     "previous": {
@@ -6963,9 +7550,11 @@
      "basis": "customs records and IMF estimates",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/.XG_FOB_USD.USA+CHN+HKG+G998+G001.A?startPeriod=2024&endPeriod=2025&detail=dataonly",
-     "field": "XG_FOB_USD of the countries of AFR to CHN, 2024"
+     "field": "XG_FOB_USD of the countries of AFR to CHN, 2024",
+     "checked": "2026-12-21"
     },
-    "mirrorDisagrees": true
+    "mirrorDisagrees": true,
+    "checked": "2026-12-21"
    },
    {
     "from": "LAC",
@@ -6982,15 +7571,18 @@
     "topPartners": [
      {
       "iso3": "CHL",
-      "value": 40.6
+      "value": 40.6,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "PER",
-      "value": 32.6
+      "value": 32.6,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "ARG",
-      "value": 9.7
+      "value": 9.7,
+      "checked": "2026-12-21"
      }
     ],
     "mirror": {
@@ -7006,15 +7598,18 @@
      "topPartners": [
       {
        "iso3": "CHL",
-       "value": 41.2
+       "value": 41.2,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "PER",
-       "value": 34.1
+       "value": 34.1,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "ECU",
-       "value": 9.5
+       "value": 9.5,
+       "checked": "2026-12-21"
       }
      ],
      "previous": {
@@ -7026,8 +7621,10 @@
       "basis": "customs records",
       "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
       "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-      "field": "reporter CHN, MG_CIF_USD, countries of LAC, 2024"
-     }
+      "field": "reporter CHN, MG_CIF_USD, countries of LAC, 2024",
+      "checked": "2026-12-21"
+     },
+     "checked": "2026-12-21"
     },
     "mirrorGapPercent": 16,
     "previous": {
@@ -7039,9 +7636,11 @@
      "basis": "customs records and IMF estimates",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/.XG_FOB_USD.USA+CHN+HKG+G998+G001.A?startPeriod=2024&endPeriod=2025&detail=dataonly",
-     "field": "XG_FOB_USD of the countries of LAC to CHN, 2024"
+     "field": "XG_FOB_USD of the countries of LAC to CHN, 2024",
+     "checked": "2026-12-21"
     },
-    "mirrorDisagrees": true
+    "mirrorDisagrees": true,
+    "checked": "2026-12-21"
    },
    {
     "from": "MEA",
@@ -7058,15 +7657,18 @@
     "topPartners": [
      {
       "iso3": "ARE",
-      "value": 33.0
+      "value": 33.0,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "IRQ",
-      "value": 32.0
+      "value": 32.0,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "QAT",
-      "value": 16.5
+      "value": 16.5,
+      "checked": "2026-12-21"
      }
     ],
     "mirror": {
@@ -7082,15 +7684,18 @@
      "topPartners": [
       {
        "iso3": "ARE",
-       "value": 35.0
+       "value": 35.0,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "IRQ",
-       "value": 33.9
+       "value": 33.9,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "OMN",
-       "value": 27.3
+       "value": 27.3,
+       "checked": "2026-12-21"
       }
      ],
      "previous": {
@@ -7102,8 +7707,10 @@
       "basis": "customs records",
       "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
       "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-      "field": "reporter CHN, MG_CIF_USD, countries of MEA, 2024"
-     }
+      "field": "reporter CHN, MG_CIF_USD, countries of MEA, 2024",
+      "checked": "2026-12-21"
+     },
+     "checked": "2026-12-21"
     },
     "mirrorGapPercent": 66,
     "previous": {
@@ -7115,9 +7722,11 @@
      "basis": "customs records and IMF estimates",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/.XG_FOB_USD.USA+CHN+HKG+G998+G001.A?startPeriod=2024&endPeriod=2025&detail=dataonly",
-     "field": "XG_FOB_USD of the countries of MEA to CHN, 2024"
+     "field": "XG_FOB_USD of the countries of MEA to CHN, 2024",
+     "checked": "2026-12-21"
     },
-    "mirrorDisagrees": true
+    "mirrorDisagrees": true,
+    "checked": "2026-12-21"
    },
    {
     "from": "SEA",
@@ -7134,15 +7743,18 @@
     "topPartners": [
      {
       "iso3": "VNM",
-      "value": 68.8
+      "value": 68.8,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "IDN",
-      "value": 67.0
+      "value": 67.0,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "SGP",
-      "value": 62.4
+      "value": 62.4,
+      "checked": "2026-12-21"
      }
     ],
     "mirror": {
@@ -7158,15 +7770,18 @@
      "topPartners": [
       {
        "iso3": "VNM",
-       "value": 98.0
+       "value": 98.0,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "MYS",
-       "value": 88.1
+       "value": 88.1,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "IDN",
-       "value": 82.3
+       "value": 82.3,
+       "checked": "2026-12-21"
       }
      ],
      "previous": {
@@ -7178,8 +7793,10 @@
       "basis": "customs records",
       "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
       "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-      "field": "reporter CHN, MG_CIF_USD, countries of SEA, 2024"
-     }
+      "field": "reporter CHN, MG_CIF_USD, countries of SEA, 2024",
+      "checked": "2026-12-21"
+     },
+     "checked": "2026-12-21"
     },
     "mirrorGapPercent": 25,
     "previous": {
@@ -7191,9 +7808,11 @@
      "basis": "customs records and IMF estimates",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/.XG_FOB_USD.USA+CHN+HKG+G998+G001.A?startPeriod=2024&endPeriod=2025&detail=dataonly",
-     "field": "XG_FOB_USD of the countries of SEA to CHN, 2024"
+     "field": "XG_FOB_USD of the countries of SEA to CHN, 2024",
+     "checked": "2026-12-21"
     },
-    "mirrorDisagrees": true
+    "mirrorDisagrees": true,
+    "checked": "2026-12-21"
    },
    {
     "from": "SAS",
@@ -7210,15 +7829,18 @@
     "topPartners": [
      {
       "iso3": "PAK",
-      "value": 2.3
+      "value": 2.3,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "BGD",
-      "value": 0.7
+      "value": 0.7,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "LKA",
-      "value": 0.3
+      "value": 0.3,
+      "checked": "2026-12-21"
      }
     ],
     "mirror": {
@@ -7234,15 +7856,18 @@
      "topPartners": [
       {
        "iso3": "PAK",
-       "value": 2.8
+       "value": 2.8,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "BGD",
-       "value": 1.3
+       "value": 1.3,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "LKA",
-       "value": 0.4
+       "value": 0.4,
+       "checked": "2026-12-21"
       }
      ],
      "previous": {
@@ -7254,8 +7879,10 @@
       "basis": "customs records",
       "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
       "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-      "field": "reporter CHN, MG_CIF_USD, countries of SAS, 2024"
-     }
+      "field": "reporter CHN, MG_CIF_USD, countries of SAS, 2024",
+      "checked": "2026-12-21"
+     },
+     "checked": "2026-12-21"
     },
     "mirrorGapPercent": 42,
     "previous": {
@@ -7267,9 +7894,11 @@
      "basis": "customs records and IMF estimates",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/.XG_FOB_USD.USA+CHN+HKG+G998+G001.A?startPeriod=2024&endPeriod=2025&detail=dataonly",
-     "field": "XG_FOB_USD of the countries of SAS to CHN, 2024"
+     "field": "XG_FOB_USD of the countries of SAS to CHN, 2024",
+     "checked": "2026-12-21"
     },
-    "mirrorDisagrees": true
+    "mirrorDisagrees": true,
+    "checked": "2026-12-21"
    },
    {
     "from": "OCE",
@@ -7286,15 +7915,18 @@
     "topPartners": [
      {
       "iso3": "AUS",
-      "value": 113.7
+      "value": 113.7,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "NZL",
-      "value": 20.1
+      "value": 20.1,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "PNG",
-      "value": 1.8
+      "value": 1.8,
+      "checked": "2026-12-21"
      }
     ],
     "mirror": {
@@ -7310,15 +7942,18 @@
      "topPartners": [
       {
        "iso3": "AUS",
-       "value": 130.1
+       "value": 130.1,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "NZL",
-       "value": 13.4
+       "value": 13.4,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "PNG",
-       "value": 2.6
+       "value": 2.6,
+       "checked": "2026-12-21"
       }
      ],
      "previous": {
@@ -7330,8 +7965,10 @@
       "basis": "customs records",
       "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
       "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-      "field": "reporter CHN, MG_CIF_USD, countries of OCE, 2024"
-     }
+      "field": "reporter CHN, MG_CIF_USD, countries of OCE, 2024",
+      "checked": "2026-12-21"
+     },
+     "checked": "2026-12-21"
     },
     "mirrorGapPercent": 8,
     "previous": {
@@ -7343,8 +7980,10 @@
      "basis": "customs records and IMF estimates",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/.XG_FOB_USD.USA+CHN+HKG+G998+G001.A?startPeriod=2024&endPeriod=2025&detail=dataonly",
-     "field": "XG_FOB_USD of the countries of OCE to CHN, 2024"
-    }
+     "field": "XG_FOB_USD of the countries of OCE to CHN, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    {
     "from": "REU",
@@ -7361,15 +8000,18 @@
     "topPartners": [
      {
       "iso3": "CHE",
-      "value": 36.4
+      "value": 36.4,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "KAZ",
-      "value": 15.2
+      "value": 15.2,
+      "checked": "2026-12-21"
      },
      {
       "iso3": "TKM",
-      "value": 8.0
+      "value": 8.0,
+      "checked": "2026-12-21"
      }
     ],
     "mirror": {
@@ -7385,15 +8027,18 @@
      "topPartners": [
       {
        "iso3": "CHE",
-       "value": 41.3
+       "value": 41.3,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "KAZ",
-       "value": 18.9
+       "value": 18.9,
+       "checked": "2026-12-21"
       },
       {
        "iso3": "TKM",
-       "value": 8.4
+       "value": 8.4,
+       "checked": "2026-12-21"
       }
      ],
      "previous": {
@@ -7405,8 +8050,10 @@
       "basis": "customs records",
       "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
       "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-      "field": "reporter CHN, MG_CIF_USD, countries of REU, 2024"
-     }
+      "field": "reporter CHN, MG_CIF_USD, countries of REU, 2024",
+      "checked": "2026-12-21"
+     },
+     "checked": "2026-12-21"
     },
     "mirrorGapPercent": 22,
     "previous": {
@@ -7418,9 +8065,11 @@
      "basis": "customs records and IMF estimates",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/.XG_FOB_USD.USA+CHN+HKG+G998+G001.A?startPeriod=2024&endPeriod=2025&detail=dataonly",
-     "field": "XG_FOB_USD of the countries of REU to CHN, 2024"
+     "field": "XG_FOB_USD of the countries of REU to CHN, 2024",
+     "checked": "2026-12-21"
     },
-    "mirrorDisagrees": true
+    "mirrorDisagrees": true,
+    "checked": "2026-12-21"
    }
   ],
   "hongKong": [
@@ -7445,8 +8094,10 @@
      "basis": "customs records",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-     "field": "reporter HKG, XG_FOB_USD, countries of AFR, 2024"
-    }
+     "field": "reporter HKG, XG_FOB_USD, countries of AFR, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    {
     "from": "HKG",
@@ -7469,8 +8120,10 @@
      "basis": "customs records",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-     "field": "reporter HKG, XG_FOB_USD, countries of LAC, 2024"
-    }
+     "field": "reporter HKG, XG_FOB_USD, countries of LAC, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    {
     "from": "HKG",
@@ -7493,8 +8146,10 @@
      "basis": "customs records",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-     "field": "reporter HKG, XG_FOB_USD, countries of MEA, 2024"
-    }
+     "field": "reporter HKG, XG_FOB_USD, countries of MEA, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    {
     "from": "HKG",
@@ -7517,8 +8172,10 @@
      "basis": "customs records",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-     "field": "reporter HKG, XG_FOB_USD, countries of SEA, 2024"
-    }
+     "field": "reporter HKG, XG_FOB_USD, countries of SEA, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    {
     "from": "HKG",
@@ -7541,8 +8198,10 @@
      "basis": "customs records",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-     "field": "reporter HKG, XG_FOB_USD, countries of SAS, 2024"
-    }
+     "field": "reporter HKG, XG_FOB_USD, countries of SAS, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    {
     "from": "HKG",
@@ -7565,8 +8224,10 @@
      "basis": "customs records",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-     "field": "reporter HKG, XG_FOB_USD, countries of OCE, 2024"
-    }
+     "field": "reporter HKG, XG_FOB_USD, countries of OCE, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    {
     "from": "HKG",
@@ -7589,8 +8250,10 @@
      "basis": "customs records",
      "source": "IMF International Trade in Goods (IMTS), read 2026-12-21",
      "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,IMTS/USA+CHN+HKG+G998.XG_FOB_USD+MG_CIF_USD+MG_FOB_USD..A?startPeriod=2023&endPeriod=2025&detail=dataonly",
-     "field": "reporter HKG, XG_FOB_USD, countries of REU, 2024"
-    }
+     "field": "reporter HKG, XG_FOB_USD, countries of REU, 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    }
   ],
   "gold": {
@@ -7603,7 +8266,8 @@
     "url": "https://ustr.gov/countries-regions/europe-middle-east/europe/switzerland",
     "quote": "U.S. goods exports to Switzerland in 2025 were $73.7 billion",
     "note": "Revised after the IMF took its copy, which says 71.7.",
-    "basis": "official record"
+    "basis": "official record",
+    "checked": "2026-12-21"
    },
    "goldPart": {
     "value": 56.6,
@@ -7612,7 +8276,8 @@
     "source": "USAFacts, from the US Bureau of Economic Analysis",
     "url": "https://usafacts.org/answers/what-is-the-value-of-us-trade/countries/switzerland/",
     "quote": "The largest export was nonmonetary gold, which accounted for a value of $56.6 billion.",
-    "basis": "secondary source of official statistics"
+    "basis": "secondary source of official statistics",
+    "checked": "2026-12-21"
    }
   }
  },
@@ -7633,7 +8298,8 @@
      "KOR": 31,
      "USA": 0
     },
-    "note": "The newest measured split by country that was found."
+    "note": "The newest measured split by country that was found.",
+    "checked": "2026-12-21"
    },
    "forecast2032": {
     "value": 47,
@@ -7646,7 +8312,8 @@
     "forecastFor": 2032,
     "others": {
      "USA": 28
-    }
+    },
+    "checked": "2026-12-21"
    },
    "forecast2026": {
     "value": 66,
@@ -7657,7 +8324,8 @@
     "url": "https://www.taipeitimes.com/News/biz/archives/2023/05/26/2003800439",
     "quote": "66 percent in 2026 from 80 percent now in the advanced chips area",
     "forecastFor": 2026,
-    "note": "A forecast three years old, not a measurement."
+    "note": "A forecast three years old, not a measurement.",
+    "checked": "2026-12-21"
    },
    "company": {
     "value": 74,
@@ -7671,7 +8339,8 @@
      "Samsung": 5.4,
      "SMIC": 5.1
     },
-    "note": "All chip generations, by revenue."
+    "note": "All chip generations, by revenue.",
+    "checked": "2026-12-21"
    }
   },
   {
@@ -7685,7 +8354,8 @@
     "basis": "tanker tracking",
     "source": "US Energy Information Administration, World Oil Transit Chokepoints (3 March 2026)",
     "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
-    "quote": "the equivalent of about 20% of global petroleum liquids consumption"
+    "quote": "the equivalent of about 20% of global petroleum liquids consumption",
+    "checked": "2026-12-21"
    },
    "seaborneOil": {
     "value": 25,
@@ -7694,7 +8364,8 @@
     "basis": "tanker tracking",
     "source": "US Energy Information Administration, World Oil Transit Chokepoints (3 March 2026)",
     "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
-    "quote": "one-quarter of total global maritime traded oil"
+    "quote": "one-quarter of total global maritime traded oil",
+    "checked": "2026-12-21"
    },
    "barrels": {
     "value": 20.9,
@@ -7703,7 +8374,8 @@
     "basis": "tanker tracking",
     "source": "US Energy Information Administration, World Oil Transit Chokepoints (3 March 2026)",
     "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
-    "quote": "total oil flows through the strait averaged 20.9 million b/d"
+    "quote": "total oil flows through the strait averaged 20.9 million b/d",
+    "checked": "2026-12-21"
    },
    "crude": {
     "value": 37,
@@ -7713,7 +8385,8 @@
     "source": "UNCTAD, Review of Maritime Transport 2026 (copy; the UN site refuses automated reading)",
     "url": "https://worldtradescanner.com/rmt2026_en.pdf",
     "quote": "An estimated 37 per cent of global maritime crude oil trade crosses the Strait",
-    "note": "Share in normal times, as published in 2026; the report does not give the year of the data."
+    "note": "Share in normal times, as published in 2026; the report does not give the year of the data.",
+    "checked": "2026-12-21"
    },
    "otherFuels": {
     "value": {
@@ -7728,7 +8401,8 @@
     "url": "https://worldtradescanner.com/rmt2026_en.pdf",
     "quote": "19 per cent of refined petroleum products, 28 per cent of LPG",
     "field": "the sentence ends with 19 per cent of LNG",
-    "note": "Share in normal times, as published in 2026; the report does not give the year of the data."
+    "note": "Share in normal times, as published in 2026; the report does not give the year of the data.",
+    "checked": "2026-12-21"
    },
    "trade": {
     "value": 7.9,
@@ -7749,8 +8423,10 @@
      "basis": "modelled",
      "source": "Verschuur, Lumma and Hall, Nature Communications 2025, dataset revised 20 April 2026",
      "url": "https://zenodo.org/records/19663059",
-     "field": "country_import_dependency.csv, canal \"Strait of Hormuz\", q_canal"
-    }
+     "field": "country_import_dependency.csv, canal \"Strait of Hormuz\", q_canal",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "now": {
     "value": 9.1,
@@ -7767,7 +8443,8 @@
      "basis": "tanker tracking",
      "source": "US Energy Information Administration, energy security supplement (16 November 2026)",
      "url": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php",
-     "field": "table 2, Strait of Hormuz, 4Q25"
+     "field": "table 2, Strait of Hormuz, 4Q25",
+     "checked": "2026-12-21"
     },
     "lowest2026": {
      "value": 5.1,
@@ -7776,8 +8453,10 @@
      "basis": "tanker tracking",
      "source": "US Energy Information Administration, energy security supplement (16 November 2026)",
      "url": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php",
-     "field": "table 2, Strait of Hormuz, 2Q26"
-    }
+     "field": "table 2, Strait of Hormuz, 2Q26",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "ships": {
     "value": -87,
@@ -7786,7 +8465,8 @@
     "source": "UNCTAD, Review of Maritime Transport 2026 (copy)",
     "url": "https://worldtradescanner.com/rmt2026_en.pdf",
     "quote": "stabilized at around 87 per cent below the 2024–2025 average",
-    "basis": "ship tracking"
+    "basis": "ship tracking",
+    "checked": "2026-12-21"
    },
    "since": {
     "value": "2026-02-28",
@@ -7795,7 +8475,8 @@
     "source": "UNCTAD, Review of Maritime Transport 2026 (copy)",
     "url": "https://worldtradescanner.com/rmt2026_en.pdf",
     "quote": "On 28 February, the conflict in the region escalated",
-    "basis": "ship tracking"
+    "basis": "ship tracking",
+    "checked": "2026-12-21"
    }
   },
   {
@@ -7809,7 +8490,8 @@
     "basis": "tanker tracking",
     "source": "US Energy Information Administration, World Oil Transit Chokepoints (3 March 2026)",
     "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
-    "quote": "equivalent to 29% of total maritime oil flows"
+    "quote": "equivalent to 29% of total maritime oil flows",
+    "checked": "2026-12-21"
    },
    "barrels": {
     "value": 23.2,
@@ -7818,7 +8500,8 @@
     "basis": "tanker tracking",
     "source": "US Energy Information Administration, World Oil Transit Chokepoints (3 March 2026)",
     "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
-    "quote": "23.2 million b/d of oil flow in 1H25"
+    "quote": "23.2 million b/d of oil flow in 1H25",
+    "checked": "2026-12-21"
    },
    "trade": {
     "value": 21.6,
@@ -7839,8 +8522,10 @@
      "basis": "modelled",
      "source": "Verschuur, Lumma and Hall, Nature Communications 2025, dataset revised 20 April 2026",
      "url": "https://zenodo.org/records/19663059",
-     "field": "country_import_dependency.csv, canal \"Malacca Strait\", q_canal"
-    }
+     "field": "country_import_dependency.csv, canal \"Malacca Strait\", q_canal",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "trade2024": {
     "value": 21,
@@ -7849,7 +8534,8 @@
     "basis": "modelled",
     "source": "CSIS, 1 July 2026",
     "url": "https://www.csis.org/analysis/south-china-sea-trade-chokepoints",
-    "quote": "roughly 21 percent of global maritime trade and 10 percent of all global trade"
+    "quote": "roughly 21 percent of global maritime trade and 10 percent of all global trade",
+    "checked": "2026-12-21"
    },
    "now": {
     "value": 19.4,
@@ -7866,7 +8552,8 @@
      "basis": "tanker tracking",
      "source": "US Energy Information Administration, energy security supplement (16 November 2026)",
      "url": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php",
-     "field": "table 2, Strait of Malacca, 4Q25"
+     "field": "table 2, Strait of Malacca, 4Q25",
+     "checked": "2026-12-21"
     },
     "lowest2026": {
      "value": 16.7,
@@ -7875,8 +8562,10 @@
      "basis": "tanker tracking",
      "source": "US Energy Information Administration, energy security supplement (16 November 2026)",
      "url": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php",
-     "field": "table 2, Strait of Malacca, 2Q26"
-    }
+     "field": "table 2, Strait of Malacca, 2Q26",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    }
   },
   {
@@ -7902,8 +8591,10 @@
      "basis": "modelled",
      "source": "Verschuur, Lumma and Hall, Nature Communications 2025, dataset revised 20 April 2026",
      "url": "https://zenodo.org/records/19663059",
-     "field": "country_import_dependency.csv, canal \"Suez canal\", q_canal"
-    }
+     "field": "country_import_dependency.csv, canal \"Suez canal\", q_canal",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "shareBabElMandeb": {
     "value": 16.5,
@@ -7924,8 +8615,10 @@
      "basis": "modelled",
      "source": "Verschuur, Lumma and Hall, Nature Communications 2025, dataset revised 20 April 2026",
      "url": "https://zenodo.org/records/19663059",
-     "field": "country_import_dependency.csv, canal \"Bab el-Mandeb Strait\", q_canal"
-    }
+     "field": "country_import_dependency.csv, canal \"Bab el-Mandeb Strait\", q_canal",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "oil": {
     "value": 6,
@@ -7934,7 +8627,8 @@
     "basis": "tanker tracking",
     "source": "US Energy Information Administration, World Oil Transit Chokepoints (3 March 2026)",
     "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
-    "quote": "accounted for about 6% of total seaborne-traded oil in 1H25"
+    "quote": "accounted for about 6% of total seaborne-traded oil in 1H25",
+    "checked": "2026-12-21"
    },
    "barrels": {
     "value": 4.9,
@@ -7943,7 +8637,8 @@
     "basis": "tanker tracking",
     "source": "US Energy Information Administration, World Oil Transit Chokepoints (3 March 2026)",
     "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
-    "quote": "About 4.9 million b/d of crude oil and petroleum products transited the Suez Canal"
+    "quote": "About 4.9 million b/d of crude oil and petroleum products transited the Suez Canal",
+    "checked": "2026-12-21"
    },
    "barrelsBabElMandeb": {
     "value": 4.2,
@@ -7952,7 +8647,8 @@
     "basis": "tanker tracking",
     "source": "US Energy Information Administration, World Oil Transit Chokepoints (3 March 2026)",
     "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
-    "quote": "an estimated 4.2 million b/d also transited the Bab el-Mandeb"
+    "quote": "an estimated 4.2 million b/d also transited the Bab el-Mandeb",
+    "checked": "2026-12-21"
    },
    "now": {
     "value": 7.1,
@@ -7969,8 +8665,10 @@
      "basis": "tanker tracking",
      "source": "US Energy Information Administration, energy security supplement (16 November 2026)",
      "url": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php",
-     "field": "table 2, Suez Canal and SUMED Pipeline, 4Q25"
-    }
+     "field": "table 2, Suez Canal and SUMED Pipeline, 4Q25",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "nowBabElMandeb": {
     "value": 6.3,
@@ -7987,8 +8685,10 @@
      "basis": "tanker tracking",
      "source": "US Energy Information Administration, energy security supplement (16 November 2026)",
      "url": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php",
-     "field": "table 2, Bab el-Mandeb, 4Q25"
-    }
+     "field": "table 2, Bab el-Mandeb, 4Q25",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "state": {
     "value": 27,
@@ -7997,7 +8697,8 @@
     "source": "UNCTAD, Review of Maritime Transport 2026 (copy)",
     "url": "https://worldtradescanner.com/rmt2026_en.pdf",
     "quote": "the total normalization of Red Sea routing stood at 27 per cent",
-    "basis": "ship tracking"
+    "basis": "ship tracking",
+    "checked": "2026-12-21"
    }
   },
   {
@@ -8023,8 +8724,10 @@
      "basis": "modelled",
      "source": "Verschuur, Lumma and Hall, Nature Communications 2025, dataset revised 20 April 2026",
      "url": "https://zenodo.org/records/19663059",
-     "field": "country_import_dependency.csv, canal \"Panama Canal\", q_canal"
-    }
+     "field": "country_import_dependency.csv, canal \"Panama Canal\", q_canal",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "oil": {
     "value": 3,
@@ -8034,7 +8737,8 @@
     "source": "US Energy Information Administration, World Oil Transit Chokepoints (3 March 2026)",
     "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
     "quote": "only 3% of total global maritime petroleum and petroleum product flows",
-    "note": "Fiscal year 2025."
+    "note": "Fiscal year 2025.",
+    "checked": "2026-12-21"
    },
    "now": {
     "value": 3.0,
@@ -8051,8 +8755,10 @@
      "basis": "tanker tracking",
      "source": "US Energy Information Administration, energy security supplement (16 November 2026)",
      "url": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php",
-     "field": "table 2, Panama Canal, 4Q25"
-    }
+     "field": "table 2, Panama Canal, 4Q25",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    }
   },
   {
@@ -8067,7 +8773,8 @@
     "source": "Bank of Finland (BOFIT) Weekly 32/2026, from the IEA Global Critical Minerals Outlook 2026",
     "url": "https://www.bofit.fi/en/monitoring/weekly/2026/vw202632_2/",
     "quote": "refining of the REEs used in permanent magnets (84 %)",
-    "note": "The issue of the year before gave 91.36% for 2024; that value is in global.json under \"ree_magnet_refining\"."
+    "note": "The issue of the year before gave 91.36% for 2024; that value is in global.json under \"ree_magnet_refining\".",
+    "checked": "2026-12-21"
    },
    "mining": {
     "value": 59,
@@ -8076,7 +8783,8 @@
     "basis": "IEA estimate",
     "source": "Bank of Finland (BOFIT) Weekly 32/2026, from the IEA Global Critical Minerals Outlook 2026",
     "url": "https://www.bofit.fi/en/monitoring/weekly/2026/vw202632_2/",
-    "quote": "mining of REEs generally (59 %) is heavily concentrated in China"
+    "quote": "mining of REEs generally (59 %) is heavily concentrated in China",
+    "checked": "2026-12-21"
    }
   },
   {
@@ -8092,7 +8800,8 @@
     "basis": "company statement",
     "source": "ASML",
     "url": "https://www.asml.com/en/products/euv-lithography-systems",
-    "quote": "The technology, which is unique to ASML"
+    "quote": "The technology, which is unique to ASML",
+    "checked": "2026-12-21"
    },
    "machines": {
     "value": 48,
@@ -8109,8 +8818,10 @@
      "basis": "company report",
      "source": "ASML Annual Report 2025",
      "url": "https://ourbrand.asml.com/m/8ab959d4926657b/original/asml-2025-annual-report-strategic-report-section.pdf",
-     "field": "EUV systems recognized (in units), 2024"
-    }
+     "field": "EUV systems recognized (in units), 2024",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    }
   },
   {
@@ -8137,8 +8848,10 @@
      "basis": "modelled",
      "source": "Verschuur, Lumma and Hall, Nature Communications 2025, dataset revised 20 April 2026",
      "url": "https://zenodo.org/records/19663059",
-     "field": "country_import_dependency.csv, canal \"Taiwan Strait\", q_canal"
-    }
+     "field": "country_import_dependency.csv, canal \"Taiwan Strait\", q_canal",
+     "checked": "2026-12-21"
+    },
+    "checked": "2026-12-21"
    },
    "trade2024": {
     "value": 21,
@@ -8147,7 +8860,8 @@
     "basis": "modelled",
     "source": "CSIS, 1 July 2026",
     "url": "https://www.csis.org/analysis/south-china-sea-trade-chokepoints",
-    "quote": "In 2024, over $2.4 trillion worth of goods transited each strait"
+    "quote": "In 2024, over $2.4 trillion worth of goods transited each strait",
+    "checked": "2026-12-21"
    }
   }
  ],
@@ -8161,7 +8875,8 @@
    "url": "https://www.usnews.com/news/world/articles/2026-12-17/china-and-us-will-work-to-extend-trade-truce-chinese-ministry-says",
    "quote": "expire on January 10",
    "quote2": "from rising above the 20% agreed rate",
-   "basis": "press report"
+   "basis": "press report",
+   "checked": "2026-12-21"
   },
   "timeline": [
    {
@@ -8173,7 +8888,8 @@
     "quote": "suspended them for one year after the October 30, 2025, Trump-Xi meeting",
     "quote2": "pushing the deadline back from 10 November 2026 to 10 January 2027",
     "url2": "https://www.china-briefing.com/news/us-china-relations-in-the-trump-2-0-implications/",
-    "basis": "press report"
+    "basis": "press report",
+    "checked": "2026-12-21"
    },
    {
     "value": "The US lowers its combined second-term tariffs to 20%, China drops its counter-tariffs and suspends its rare-earth controls of October 2025",
@@ -8183,7 +8899,8 @@
     "url": "https://www.china-briefing.com/news/us-china-relations-in-the-trump-2-0-implications/",
     "quote": "combined tariffs imposed since the start of Trump’s second term to 20 percent",
     "field": "entry of 23 September 2026, which describes the agreement",
-    "basis": "press report"
+    "basis": "press report",
+    "checked": "2026-12-21"
    },
    {
     "value": "Extended by two months, to 10 January 2027, as the Chinese leader arrives in Washington",
@@ -8192,7 +8909,8 @@
     "source": "China Briefing, timeline",
     "url": "https://www.china-briefing.com/news/us-china-relations-in-the-trump-2-0-implications/",
     "quote": "pushing the deadline back from 10 November 2026 to 10 January 2027",
-    "basis": "press report"
+    "basis": "press report",
+    "checked": "2026-12-21"
    },
    {
     "value": "China keeps its rare-earth and battery controls of October 2025 suspended to 10 January 2027",
@@ -8201,7 +8919,8 @@
     "source": "Shanghai Metals Market, text of Announcement No. 58 of 2026",
     "url": "https://news.metal.com/newscontent/CNTOCBN4QTSC2L3BEOVBYILPAZVOOIHVV6INVPY-china-extends-suspension-of-rare-earth-export-controls-until-january-2027",
     "quote": "from November 11, 2026 to January 10, 2027, MOFCOM and GACC Announcements",
-    "basis": "press report"
+    "basis": "press report",
+    "checked": "2026-12-21"
    },
    {
     "value": "China keeps its extra 24% tariff suspended for two months and its extra 10% in place",
@@ -8210,7 +8929,8 @@
     "source": "Xinhua via People's Daily",
     "url": "https://en.people.cn/n3/2026/1109/c90000-20517108.html",
     "quote": "for two months while keeping the 10 percent additional tariff rate in place",
-    "basis": "press report"
+    "basis": "press report",
+    "checked": "2026-12-21"
    },
    {
     "value": "The United States extends 178 tariff exclusions to 10 January 2027",
@@ -8219,7 +8939,8 @@
     "source": "Federal Register 2026-22925",
     "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-10/html/2026-22925.htm",
     "quote": "it is appropriate to further extend all 178 current exclusions until January 10, 2027",
-    "basis": "official record"
+    "basis": "official record",
+    "checked": "2026-12-21"
    },
    {
     "value": "Trump says the truce will be extended and gives no length",
@@ -8228,7 +8949,8 @@
     "source": "Al Jazeera, 10 December 2026",
     "url": "https://www.aljazeera.com/news/2026/12/10/trump-says-us-will-extend-trade-truce-with-china",
     "quote": "The United States will extend a key trade agreement with China",
-    "basis": "press report"
+    "basis": "press report",
+    "checked": "2026-12-21"
    },
    {
     "value": "The US trade envoy calls short extensions preferable",
@@ -8237,7 +8959,8 @@
     "source": "Bloomberg via Yahoo Finance, 15 December 2026",
     "url": "https://sg.finance.yahoo.com/news/us-china-trade-truce-headed-192559525.html",
     "quote": "prefer the shorter ones",
-    "basis": "press report"
+    "basis": "press report",
+    "checked": "2026-12-21"
    },
    {
     "value": "China's commerce ministry says both sides will work to extend it further",
@@ -8246,7 +8969,8 @@
     "source": "China Daily via ECNS, 18 December 2026",
     "url": "http://www.ecns.cn/business/2026-12-18/detail-ihfnzsym3215295.shtml",
     "quote": "will work to further extend their tariff truce",
-    "basis": "press report"
+    "basis": "press report",
+    "checked": "2026-12-21"
    }
   ],
   "averageTariffs": {
@@ -8257,7 +8981,8 @@
     "basis": "calculated from tariff schedules",
     "source": "Peterson Institute, workbook of Chad Bown",
     "url": "https://www.piie.com/sites/default/files/2023-04/us-china-trade-war-tariffs.xlsx",
-    "field": "sheet 'Panel a', row 2026-08-22, US tariffs on Chinese exports"
+    "field": "sheet 'Panel a', row 2026-08-22, US tariffs on Chinese exports",
+    "checked": "2026-12-21"
    },
    "chinaOnUs": {
     "value": 31.91,
@@ -8266,7 +8991,8 @@
     "basis": "calculated from tariff schedules",
     "source": "Peterson Institute, workbook of Chad Bown",
     "url": "https://www.piie.com/sites/default/files/2023-04/us-china-trade-war-tariffs.xlsx",
-    "field": "sheet 'Panel a', row 2026-08-22, Chinese tariffs on US exports"
+    "field": "sheet 'Panel a', row 2026-08-22, Chinese tariffs on US exports",
+    "checked": "2026-12-21"
    },
    "usOnOthers": {
     "value": 16.32,
@@ -8275,7 +9001,8 @@
     "basis": "calculated from tariff schedules",
     "source": "Peterson Institute, workbook of Chad Bown",
     "url": "https://www.piie.com/sites/default/files/2023-04/us-china-trade-war-tariffs.xlsx",
-    "field": "sheet 'Panel a', row 2026-08-22, US tariffs on ROW exports"
+    "field": "sheet 'Panel a', row 2026-08-22, US tariffs on ROW exports",
+    "checked": "2026-12-21"
    }
   },
   "stillDividing": [
@@ -8286,7 +9013,8 @@
     "source": "Federal Register 2026-23529",
     "url": "https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors",
     "field": "abstract: new restrictions on overseas data centers that supply compute to companies headquartered in Country Group D:5 or Macau",
-    "basis": "official record"
+    "basis": "official record",
+    "checked": "2026-12-21"
    },
    {
     "value": "China's ban on gallium, germanium and antimony for the United States is only suspended, to 27 January 2027",
@@ -8296,7 +9024,8 @@
     "url": "https://www.skillings.net/chinas-critical-minerals-export/",
     "quote": "from Nov. 28 to Jan. 27, 2027",
     "note": "Trade press; the ministry's own text was not reached.",
-    "basis": "press report"
+    "basis": "press report",
+    "checked": "2026-12-21"
    }
   ],
   "opening": {
@@ -8307,7 +9036,8 @@
    "url": "https://www.whitehouse.gov/fact-sheets/2026/09/fact-sheet-president-donald-j-trump-advances-a-fair-and-reciprocal-relationship-with-china-while-hosting-historic-state-visit/",
    "quote": "more favorable tariff treatment for $30 billion of non-sensitive goods in each direction",
    "note": "Agreed as a recommendation; no start date found.",
-   "basis": "official record"
+   "basis": "official record",
+   "checked": "2026-12-21"
   }
  },
  "world": {
@@ -8318,7 +9048,8 @@
    "basis": "estimate from official budgets",
    "source": "SIPRI Military Expenditure Database v1.2, April 2026",
    "url": "https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1949-2025_v1.2.xlsx",
-   "field": "sheet 'Regional totals', World, 2025 (current prices)"
+   "field": "sheet 'Regional totals', World, 2025 (current prices)",
+   "checked": "2026-12-21"
   },
   "militarySpendingInZones": {
    "value": 2855.9,
@@ -8329,7 +9060,8 @@
    "basis": "estimate from official budgets",
    "source": "SIPRI Military Expenditure Database v1.2, April 2026",
    "url": "https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1949-2025_v1.2.xlsx",
-   "field": "sheet 'Current US$', 2025"
+   "field": "sheet 'Current US$', 2025",
+   "checked": "2026-12-21"
   },
   "nuclearWarheads": {
    "value": 12187,
@@ -8338,7 +9070,8 @@
    "basis": "estimate",
    "source": "SIPRI Yearbook 2026, chapter 8, table 8A.1",
    "url": "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf",
-   "quote": "an estimated 12 187 nuclear warheads in January 2026"
+   "quote": "an estimated 12 187 nuclear warheads in January 2026",
+   "checked": "2026-12-21"
   },
   "nuclearWarheadsInStockpiles": {
    "value": 9745,
@@ -8347,7 +9080,8 @@
    "basis": "estimate",
    "source": "SIPRI Yearbook 2026, chapter 8, table 8A.1",
    "url": "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf",
-   "field": "Total, military stockpile 2026"
+   "field": "Total, military stockpile 2026",
+   "checked": "2026-12-21"
   },
   "nuclearWarheadsDeployed": {
    "value": 4012,
@@ -8356,7 +9090,8 @@
    "basis": "estimate",
    "source": "SIPRI Yearbook 2026, chapter 8, table 8A.1",
    "url": "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf",
-   "field": "Total, deployed warheads 2026"
+   "field": "Total, deployed warheads 2026",
+   "checked": "2026-12-21"
   },
   "northKorea": {
    "value": 60,
@@ -8366,7 +9101,8 @@
    "source": "SIPRI Yearbook 2026, chapter 8, table 8A.1",
    "url": "https://www.sipri.org/sites/default/files/YB26%2008%20World%20Nuclear%20Forces.pdf",
    "field": "North Korea, military stockpile 2026",
-   "note": "In none of the 20 zones."
+   "note": "In none of the 20 zones.",
+   "checked": "2026-12-21"
   }
  },
  "gaps": [

@@ -241,8 +241,8 @@
 {
 "to": "openai",
 "role": "partner",
-"what": "Microsoft holds about 27% of it",
-"share": "about 27%"
+"what": "Microsoft holds about 24% of it",
+"share": "about 24%"
 },
 {
 "to": "anthropic",
@@ -655,8 +655,8 @@
 {
 "to": "microsoft",
 "role": "owner",
-"what": "holds about 27% of it",
-"share": "about 27%"
+"what": "holds about 24% of it",
+"share": "about 24%"
 },
 {
 "to": "oracle",

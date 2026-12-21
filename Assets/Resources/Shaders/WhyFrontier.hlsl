@@ -13,13 +13,13 @@
 
 TEXTURE2D_ARRAY_FLOAT(_FrLand);   // r = rank t (-log10 of the share who own more), g = distance to the coast (2025 size)
 TEXTURE2D_FLOAT(_FrCurve);        // a row per zone: steps of money at rank t, for the year shown
-TEXTURE2D_ARRAY(_FrCrest);        // how far a place stands above its surroundings: 0 a hollow, .5 even ground, 1 a crest
+TEXTURE2D_ARRAY(_FrCrest);        // how far a place stands above its surroundings: 0 a hollow, .5 even ground, 1 a crest; the sun on it, .5 flat ground
 SAMPLER(sampler_FrCrest);
 float4 _FrTile[FR_TILES];         // centre x, centre z, half side (2025 size), growth against 2025
 float4 _FrZone[FR_TILES];         // zone row, brightness (a lens or a chosen land dims the others), chosen 0..1, -
 float4 _FrLaw;                    // height of a step, texels a side of a tile, texels of a curve, rank at the curve's end
 float4 _FrView;                   // focus x, focus z, distance of the camera from it, pixels per unit at distance 1
-float4 _FrLook;                   // vertical exaggeration, contour strength, haze start, haze end (camera distance)
+float4 _FrLook;                   // vertical exaggeration, share of the depth of debt that is drawn, haze start, haze end (camera distance)
 float4 _FrShow;                   // whole frontier's alpha, people, how loose the ground is 0..1 (a year that has not happened), seconds
 float4 _FrCrowd;                  // side of one person's patch, how far the close lights reach from the focus, strength of the painted crowd, -
 float4 _FrClose;                  // the close square of ground: half side (0: none), share of even spacing, cells a side; the rank where the ground gives out
@@ -90,14 +90,18 @@ float2 FrRank(int tile, float2 m, float fine)
 }
 
 // How much light a place gets for standing above or below its surroundings: <low> in a hollow, 1 on even ground, <high> on a
-// crest. Among people there is no such thing any more: all have the same.
-float FrCrest(int tile, float2 m, float low, float high)
+// crest (x); and from the sun, 1 on flat ground, about 2 on a slope that faces it, little in a range's shadow (y). Among
+// people there is no such thing any more: all have the same.
+float2 FrLight(int tile, float2 m, float low, float high)
 {
     float4 q = _FrTile[tile];
-    float c = SAMPLE_TEXTURE2D_ARRAY_LOD(_FrCrest, sampler_FrCrest, m / (q.z * q.w) * 0.5 + 0.5, tile, 0).r;
-    float k = c < 0.5 ? lerp(low, 1, c * 2) : lerp(1, high, c * 2 - 1);
-    return lerp(1, k, smoothstep(0.012, 0.12, _FrView.z));
+    float2 c = SAMPLE_TEXTURE2D_ARRAY_LOD(_FrCrest, sampler_FrCrest, m / (q.z * q.w) * 0.5 + 0.5, tile, 0).rg;
+    float k = c.x < 0.5 ? lerp(low, 1, c.x * 2) : lerp(1, high, c.x * 2 - 1);
+    return lerp(1, float2(k, c.y * 2), smoothstep(0.012, 0.12, _FrView.z));
 }
+
+// How far the camera is out: 0 inside a land, 1 where the whole world is in sight.
+float FrAfar() { return smoothstep(0.8, 6, _FrView.z); }
 
 // Steps of money (ten times more each) at a rank in a zone.
 float FrSteps(int zone, float rank)
@@ -123,6 +127,7 @@ float FrGroundSteps(int zone, float rank) { return FrSteps(zone, FrGroundRank(ra
 float FrShown(float steps)
 {
     float t = _FrSea.z;
+    steps *= steps < 0 ? _FrLook.y : 1;
     return t <= 0 ? steps : lerp(steps, sign(steps) * (pow(10, abs(steps)) - 1) * 2e-9, t);
 }
 

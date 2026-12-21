@@ -189,11 +189,16 @@ namespace Why.Frontier
             return land;
         }
 
-        /// <summary>The heights of 2025 against their own blur, near (a ridge) and wide (a range), each by what is usual in that land.</summary>
+        /// <summary>
+        /// Two bytes a place. First its height in 2025 against its own blur, near (a ridge) and wide (a range), each by what is usual in
+        /// that land. Then the light a low sun in the south-west throws on it, with the shadows of the ranges: half is flat ground.
+        /// </summary>
         byte[] Crests()
         {
             int n = Size, cells = n * n;
-            byte[] crest = new byte[cells * tiles.Count];
+            byte[] crest = new byte[2 * cells * tiles.Count];
+            Vector3 sun = new Vector3(-0.62f, 0.52f, -0.38f).normalized;
+            Vector2 toSun = new Vector2(sun.x, sun.z).normalized;
             System.Threading.Tasks.Parallel.For(0, tiles.Count, i =>
             {
                 Tile t = tiles[i];
@@ -221,7 +226,27 @@ namespace Why.Frontier
                 for (int k = 0; k < cells; k++)
                 {
                     float c = ridge * (h[k] - near[k]) + range * (h[k] - wide[k]);
-                    crest[i * cells + k] = (byte)Mathf.Clamp(Mathf.RoundToInt(127.5f + 127.5f * c / Mathf.Sqrt(1 + c * c)), 0, 255);
+                    crest[2 * (i * cells + k)] = (byte)Mathf.Clamp(Mathf.RoundToInt(127.5f + 127.5f * c / Mathf.Sqrt(1 + c * c)), 0, 255);
+                }
+
+                const float low = 0.42f, reach = 0.4f;                          // the tangent of the sun's height over the land, how far shadows reach
+                float up = FrontierLaw.StepHeight / texel;
+                for (int y = 0, k = 0; y < n; y++)
+                {
+                    for (int x = 0; x < n; x++, k++)
+                    {
+                        float dx = (h[y * n + Mathf.Min(x + 1, n - 1)] - h[y * n + Mathf.Max(x - 1, 0)]) * 0.5f * up;
+                        float dz = (h[Mathf.Min(y + 1, n - 1) * n + x] - h[Mathf.Max(y - 1, 0) * n + x]) * 0.5f * up;
+                        float lit = Mathf.Max(0, (sun.y - dx * sun.x - dz * sun.z) / Mathf.Sqrt(1 + dx * dx + dz * dz)) / sun.y, shade = 0;
+                        for (float s = 1.5f; s * texel < reach && shade < 1; s *= 1.16f)
+                        {
+                            int sx = Mathf.RoundToInt(x + toSun.x * s), sy = Mathf.RoundToInt(y + toSun.y * s);
+                            if (sx < 0 || sy < 0 || sx >= n || sy >= n) break;
+                            shade = Mathf.Max(shade, Mathf.InverseLerp(low, 1.7f * low, (h[sy * n + sx] - h[k]) * up / s));
+                        }
+
+                        crest[2 * (i * cells + k) + 1] = (byte)Mathf.Clamp(Mathf.RoundToInt(127.5f * lit * (1 - 0.8f * shade)), 0, 255);
+                    }
                 }
             });
             return crest;

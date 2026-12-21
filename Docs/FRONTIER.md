@@ -134,9 +134,10 @@ Forbes list, over their company's seat, never at a residence.
 
 Weak spots worth knowing:
 
-- **Who owns how much** comes from the World Inequality Database. Wealth in Africa, South Asia, the Middle East, Brazil and
-  Taiwan is mostly inferred there from income, and the share of adults who owe more than they own is modelled in nearly every
-  land (surveys in the United States say 7.5 to 8.1%, the database about 10%).
+- **Who owns how much** comes from the World Inequality Database. In South Asia, the Middle East, Brazil and Taiwan it
+  is inferred there from income, and so is most of Africa's and of the lands from Turkey to Central Asia. The share of
+  adults who owe more than they own is modelled in nearly every land (surveys in the United States say 7.5 to 8.1%, the
+  database about 10%).
 - **Other years** scale today's distribution with income per person; nobody measured who owned what in most lands in 1980.
 - **Where inside a land** the rich and the poor stand is assumed from night lights and cities.
 

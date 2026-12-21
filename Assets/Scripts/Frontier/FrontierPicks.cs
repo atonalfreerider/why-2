@@ -84,7 +84,8 @@ namespace Why.Frontier
 
     /// <summary>
     /// The pointer on the frontier: what it is over (<see cref="FrontierPicks.Hovered"/>), a click picks it
-    /// (<see cref="FrontierState.Picked"/>), a double click goes there, a click on the sea or Escape lets go.
+    /// (<see cref="FrontierState.Picked"/>), a double click goes there, a click on the sea or Escape lets go. Seen from the
+    /// clock the lands are a door: a click on them opens the present.
     /// </summary>
     public sealed class FrontierPointer : GraphModule
     {
@@ -120,7 +121,7 @@ namespace Why.Frontier
 
             Vector2 at = mouse.position.ReadValue();
             bool overUi = HudKit.PointerOverUi();
-            FrontierPicks.Hovered = overUi || mouse.rightButton.isPressed ? null : Under(at);
+            FrontierPicks.Hovered = !FrontierRoot.Here || overUi || mouse.rightButton.isPressed ? null : Under(at);
             if (mouse.leftButton.wasPressedThisFrame)
             {
                 down = !overUi;
@@ -130,6 +131,12 @@ namespace Why.Frontier
             if (!mouse.leftButton.wasReleasedThisFrame || !down) return;
             down = false;
             if (overUi || (at - pressed).magnitude > 6f * LabelSystem.UiScale || root.Labels.Hovered != null && root.Labels.Hovered.OnClick != null) return;
+            if (!FrontierRoot.Here)
+            {
+                if (root.Labels.Hovered == null && Under(at) != null) root.Focus(FrontierRoot.View);
+                return;
+            }
+
             Pick pick = FrontierPicks.Hovered;
             bool twice = Time.unscaledTime - lastClick < 0.4f && pick != null && lastPick != null && pick.Kind == lastPick.Kind;
             lastClick = Time.unscaledTime;

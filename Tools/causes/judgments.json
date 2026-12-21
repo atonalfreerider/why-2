@@ -1,0 +1,2652 @@
+{
+ "9e65fb5175b6": {
+  "from": "big_bang",
+  "to": "nuclei",
+  "need": {
+   "type": "noul",
+   "noul": 0.95
+  },
+  "law": {
+   "type": "choice",
+   "choice": "gravity_and_heat",
+   "confidence": 0.66,
+   "probabilities": {
+    "gravity_and_heat": 0.7,
+    "chemistry": 0.3,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "b6fcb592d6bf": {
+  "from": "big_bang",
+  "to": "atoms",
+  "need": {
+   "type": "noul",
+   "noul": 0.95
+  },
+  "law": {
+   "type": "choice",
+   "choice": "gravity_and_heat",
+   "confidence": 0.97,
+   "probabilities": {
+    "gravity_and_heat": 0.97,
+    "chemistry": 0.03,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "3c6d5dbea7ab": {
+  "from": "inflation",
+  "to": "milky_way",
+  "need": {
+   "type": "noul",
+   "noul": 0.87
+  },
+  "law": {
+   "type": "choice",
+   "choice": "gravity_and_heat",
+   "confidence": 1.0,
+   "probabilities": {
+    "gravity_and_heat": 1.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "6ce6cec9d15c": {
+  "from": "nuclei",
+  "to": "first_stars",
+  "need": {
+   "type": "noul",
+   "noul": 0.9
+  },
+  "law": {
+   "type": "choice",
+   "choice": "gravity_and_heat",
+   "confidence": 0.99,
+   "probabilities": {
+    "gravity_and_heat": 0.99,
+    "chemistry": 0.01,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "2dc3146c2ccf": {
+  "from": "atoms",
+  "to": "first_stars",
+  "need": {
+   "type": "noul",
+   "noul": 0.85
+  },
+  "law": {
+   "type": "choice",
+   "choice": "gravity_and_heat",
+   "confidence": 1.0,
+   "probabilities": {
+    "gravity_and_heat": 1.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "95dc34b9b951": {
+  "from": "first_stars",
+  "to": "heavy_elements",
+  "need": {
+   "type": "noul",
+   "noul": 0.92
+  },
+  "law": {
+   "type": "choice",
+   "choice": "gravity_and_heat",
+   "confidence": 0.85,
+   "probabilities": {
+    "gravity_and_heat": 0.87,
+    "chemistry": 0.13,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "0063bae8f04a": {
+  "from": "first_stars",
+  "to": "milky_way",
+  "need": {
+   "type": "noul",
+   "noul": 0.34
+  },
+  "law": {
+   "type": "choice",
+   "choice": "gravity_and_heat",
+   "confidence": 1.0,
+   "probabilities": {
+    "gravity_and_heat": 1.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "406df492e340": {
+  "from": "heavy_elements",
+  "to": "solar_system",
+  "need": {
+   "type": "noul",
+   "noul": 0.9
+  },
+  "law": {
+   "type": "choice",
+   "choice": "gravity_and_heat",
+   "confidence": 0.68,
+   "probabilities": {
+    "gravity_and_heat": 0.72,
+    "chemistry": 0.27,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.01,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "1d8db5a5c923": {
+  "from": "milky_way",
+  "to": "solar_system",
+  "need": {
+   "type": "noul",
+   "noul": 0.73
+  },
+  "law": {
+   "type": "choice",
+   "choice": "gravity_and_heat",
+   "confidence": 1.0,
+   "probabilities": {
+    "gravity_and_heat": 1.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "e1eabe41a740": {
+  "from": "solar_system",
+  "to": "earth",
+  "need": {
+   "type": "noul",
+   "noul": 0.93
+  },
+  "law": {
+   "type": "choice",
+   "choice": "gravity_and_heat",
+   "confidence": 1.0,
+   "probabilities": {
+    "gravity_and_heat": 1.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "3321f5f4a04d": {
+  "from": "earth",
+  "to": "moon",
+  "need": {
+   "type": "noul",
+   "noul": 0.55
+  },
+  "law": {
+   "type": "choice",
+   "choice": "gravity_and_heat",
+   "confidence": 0.92,
+   "probabilities": {
+    "gravity_and_heat": 0.93,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.07,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "2f01933a3590": {
+  "from": "earth",
+  "to": "oceans",
+  "need": {
+   "type": "noul",
+   "noul": 0.86
+  },
+  "law": {
+   "type": "choice",
+   "choice": "gravity_and_heat",
+   "confidence": 1.0,
+   "probabilities": {
+    "gravity_and_heat": 1.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "eed5698a0434": {
+  "from": "oceans",
+  "to": "life",
+  "need": {
+   "type": "noul",
+   "noul": 0.88
+  },
+  "law": {
+   "type": "choice",
+   "choice": "chemistry",
+   "confidence": 0.97,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.97,
+    "energy_capture": 0.0,
+    "natural_selection": 0.02,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.01,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "dbf9ff008ea2": {
+  "from": "moon",
+  "to": "life",
+  "need": {
+   "type": "noul",
+   "noul": 0.57
+  },
+  "law": {
+   "type": "choice",
+   "choice": "gravity_and_heat",
+   "confidence": 0.85,
+   "probabilities": {
+    "gravity_and_heat": 0.87,
+    "chemistry": 0.03,
+    "energy_capture": 0.0,
+    "natural_selection": 0.1,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "0d1203285704": {
+  "from": "life",
+  "to": "photosynthesis",
+  "need": {
+   "type": "noul",
+   "noul": 0.81
+  },
+  "law": {
+   "type": "choice",
+   "choice": "energy_capture",
+   "confidence": 0.93,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.01,
+    "energy_capture": 0.94,
+    "natural_selection": 0.05,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "dd310dc23419": {
+  "from": "photosynthesis",
+  "to": "oxygen",
+  "need": {
+   "type": "noul",
+   "noul": 0.95
+  },
+  "law": {
+   "type": "choice",
+   "choice": "chemistry",
+   "confidence": 0.72,
+   "probabilities": {
+    "gravity_and_heat": 0.11,
+    "chemistry": 0.75,
+    "energy_capture": 0.06,
+    "natural_selection": 0.05,
+    "chance_disaster": 0.02,
+    "cooperation_and_trade": 0.01,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "775fab3abfdd": {
+  "from": "oxygen",
+  "to": "complex_cells",
+  "need": {
+   "type": "noul",
+   "noul": 0.77
+  },
+  "law": {
+   "type": "choice",
+   "choice": "energy_capture",
+   "confidence": 0.76,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.13,
+    "energy_capture": 0.79,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.08,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "1d19d21861df": {
+  "from": "complex_cells",
+  "to": "bodies",
+  "need": {
+   "type": "noul",
+   "noul": 0.86
+  },
+  "law": {
+   "type": "choice",
+   "choice": "cooperation_and_trade",
+   "confidence": 0.94,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.03,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.95,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.02
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "9ce504e1257d": {
+  "from": "snowball",
+  "to": "animals",
+  "need": {
+   "type": "noul",
+   "noul": 0.72
+  },
+  "law": {
+   "type": "choice",
+   "choice": "chemistry",
+   "confidence": 0.46,
+   "probabilities": {
+    "gravity_and_heat": 0.14,
+    "chemistry": 0.52,
+    "energy_capture": 0.27,
+    "natural_selection": 0.02,
+    "chance_disaster": 0.05,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "e5388c7efa3a": {
+  "from": "bodies",
+  "to": "animals",
+  "need": {
+   "type": "noul",
+   "noul": 0.86
+  },
+  "law": {
+   "type": "choice",
+   "choice": "natural_selection",
+   "confidence": 0.67,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.71,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.29,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "8d88e5ced6c7": {
+  "from": "oxygen",
+  "to": "land_plants",
+  "need": {
+   "type": "noul",
+   "noul": 0.89
+  },
+  "law": {
+   "type": "choice",
+   "choice": "chemistry",
+   "confidence": 0.57,
+   "probabilities": {
+    "gravity_and_heat": 0.09,
+    "chemistry": 0.62,
+    "energy_capture": 0.02,
+    "natural_selection": 0.25,
+    "chance_disaster": 0.02,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "7a85426f1d90": {
+  "from": "animals",
+  "to": "four_legs",
+  "need": {
+   "type": "noul",
+   "noul": 0.64
+  },
+  "law": {
+   "type": "choice",
+   "choice": "natural_selection",
+   "confidence": 0.97,
+   "probabilities": {
+    "gravity_and_heat": 0.01,
+    "chemistry": 0.0,
+    "energy_capture": 0.02,
+    "natural_selection": 0.97,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "1c9bf8dde078": {
+  "from": "land_plants",
+  "to": "four_legs",
+  "need": {
+   "type": "noul",
+   "noul": 0.75
+  },
+  "law": {
+   "type": "choice",
+   "choice": "energy_capture",
+   "confidence": 0.46,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.01,
+    "energy_capture": 0.52,
+    "natural_selection": 0.44,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.03,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "209acdaef767": {
+  "from": "four_legs",
+  "to": "mammals",
+  "need": {
+   "type": "noul",
+   "noul": 0.87
+  },
+  "law": {
+   "type": "choice",
+   "choice": "natural_selection",
+   "confidence": 0.99,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.99,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.01,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "83d3697d27fe": {
+  "from": "great_dying",
+  "to": "mammals",
+  "need": {
+   "type": "noul",
+   "noul": 0.67
+  },
+  "law": {
+   "type": "choice",
+   "choice": "natural_selection",
+   "confidence": 0.91,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.01,
+    "natural_selection": 0.92,
+    "chance_disaster": 0.07,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "cf81bebdcd51": {
+  "from": "land_plants",
+  "to": "flowers",
+  "need": {
+   "type": "noul",
+   "noul": 0.84
+  },
+  "law": {
+   "type": "choice",
+   "choice": "cooperation_and_trade",
+   "confidence": 0.99,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.01,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.99,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "49ee4909a024": {
+  "from": "asteroid",
+  "to": "primates",
+  "need": {
+   "type": "noul",
+   "noul": 0.7
+  },
+  "law": {
+   "type": "choice",
+   "choice": "chance_disaster",
+   "confidence": 0.57,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.38,
+    "chance_disaster": 0.62,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "a2b4d440b481": {
+  "from": "mammals",
+  "to": "primates",
+  "need": {
+   "type": "noul",
+   "noul": 0.75
+  },
+  "law": {
+   "type": "choice",
+   "choice": "natural_selection",
+   "confidence": 0.93,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.05,
+    "natural_selection": 0.94,
+    "chance_disaster": 0.01,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "2d1a5049571a": {
+  "from": "flowers",
+  "to": "primates",
+  "need": {
+   "type": "noul",
+   "noul": 0.75
+  },
+  "law": {
+   "type": "choice",
+   "choice": "natural_selection",
+   "confidence": 0.89,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.9,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.1,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "619c5590b5be": {
+  "from": "grasslands",
+  "to": "upright",
+  "need": {
+   "type": "noul",
+   "noul": 0.81
+  },
+  "law": {
+   "type": "choice",
+   "choice": "natural_selection",
+   "confidence": 1.0,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 1.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "77070ac3a0be": {
+  "from": "primates",
+  "to": "upright",
+  "need": {
+   "type": "noul",
+   "noul": 0.77
+  },
+  "law": {
+   "type": "choice",
+   "choice": "natural_selection",
+   "confidence": 0.97,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.02,
+    "natural_selection": 0.97,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.01,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "ed3496ba98c7": {
+  "from": "upright",
+  "to": "tools",
+  "need": {
+   "type": "noul",
+   "noul": 0.85
+  },
+  "law": {
+   "type": "choice",
+   "choice": "natural_selection",
+   "confidence": 0.46,
+   "probabilities": {
+    "gravity_and_heat": 0.04,
+    "chemistry": 0.0,
+    "energy_capture": 0.41,
+    "natural_selection": 0.52,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.01,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.02,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "4cf994ceeb9e": {
+  "from": "tools",
+  "to": "fire",
+  "need": {
+   "type": "noul",
+   "noul": 0.69
+  },
+  "law": {
+   "type": "choice",
+   "choice": "energy_capture",
+   "confidence": 0.74,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.77,
+    "natural_selection": 0.23,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "01bb9c5f513e": {
+  "from": "fire",
+  "to": "sapiens",
+  "need": {
+   "type": "noul",
+   "noul": 0.77
+  },
+  "law": {
+   "type": "choice",
+   "choice": "energy_capture",
+   "confidence": 0.7,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.01,
+    "energy_capture": 0.73,
+    "natural_selection": 0.21,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.01,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.04,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "6bd5aa73d14f": {
+  "from": "ice_ages",
+  "to": "sapiens",
+  "need": {
+   "type": "noul",
+   "noul": 0.6
+  },
+  "law": {
+   "type": "choice",
+   "choice": "natural_selection",
+   "confidence": 0.82,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.84,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.16,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "f1f4a2c92106": {
+  "from": "sapiens",
+  "to": "out_of_africa",
+  "need": {
+   "type": "noul",
+   "noul": 0.88
+  },
+  "law": {
+   "type": "choice",
+   "choice": "cooperation_and_trade",
+   "confidence": 0.96,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.96,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.04,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "30feffd58ac2": {
+  "from": "out_of_africa",
+  "to": "farming",
+  "need": {
+   "type": "noul",
+   "noul": 0.48
+  },
+  "law": {
+   "type": "choice",
+   "choice": "natural_selection",
+   "confidence": 0.27,
+   "probabilities": {
+    "gravity_and_heat": 0.31,
+    "chemistry": 0.0,
+    "energy_capture": 0.21,
+    "natural_selection": 0.35,
+    "chance_disaster": 0.02,
+    "cooperation_and_trade": 0.08,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.03,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "d8aa41310cba": {
+  "from": "warm_climate",
+  "to": "farming",
+  "need": {
+   "type": "noul",
+   "noul": 0.88
+  },
+  "law": {
+   "type": "choice",
+   "choice": "energy_capture",
+   "confidence": 0.58,
+   "probabilities": {
+    "gravity_and_heat": 0.12,
+    "chemistry": 0.0,
+    "energy_capture": 0.63,
+    "natural_selection": 0.23,
+    "chance_disaster": 0.01,
+    "cooperation_and_trade": 0.01,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "704edea024bd": {
+  "from": "farming",
+  "to": "cities",
+  "need": {
+   "type": "noul",
+   "noul": 0.92
+  },
+  "law": {
+   "type": "choice",
+   "choice": "hierarchy_and_rule",
+   "confidence": 0.54,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.07,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.34,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.59
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "4017a35bb631": {
+  "from": "cities",
+  "to": "writing",
+  "need": {
+   "type": "noul",
+   "noul": 0.82
+  },
+  "law": {
+   "type": "choice",
+   "choice": "hierarchy_and_rule",
+   "confidence": 0.9,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.01,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.07,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.01,
+    "hierarchy_and_rule": 0.91
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "1bd20b769060": {
+  "from": "cities",
+  "to": "bronze",
+  "need": {
+   "type": "noul",
+   "noul": 0.87
+  },
+  "law": {
+   "type": "choice",
+   "choice": "hierarchy_and_rule",
+   "confidence": 0.46,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.48,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.52
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "713804ebe61e": {
+  "from": "writing",
+  "to": "written_law",
+  "need": {
+   "type": "noul",
+   "noul": 0.82
+  },
+  "law": {
+   "type": "choice",
+   "choice": "hierarchy_and_rule",
+   "confidence": 0.96,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.01,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.03,
+    "hierarchy_and_rule": 0.96
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "1aa47cf1286b": {
+  "from": "bronze",
+  "to": "iron",
+  "need": {
+   "type": "noul",
+   "noul": 0.51
+  },
+  "law": {
+   "type": "choice",
+   "choice": "chance_disaster",
+   "confidence": 0.81,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.01,
+    "energy_capture": 0.02,
+    "natural_selection": 0.04,
+    "chance_disaster": 0.83,
+    "cooperation_and_trade": 0.06,
+    "rivalry_and_war": 0.01,
+    "imitation_of_ideas": 0.03,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "4e9de6f66bbb": {
+  "from": "iron",
+  "to": "coins",
+  "need": {
+   "type": "noul",
+   "noul": 0.57
+  },
+  "law": {
+   "type": "choice",
+   "choice": "cooperation_and_trade",
+   "confidence": 0.75,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.07,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.78,
+    "rivalry_and_war": 0.07,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.08
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "0ea81e3374dd": {
+  "from": "coins",
+  "to": "ethics",
+  "need": {
+   "type": "noul",
+   "noul": 0.58
+  },
+  "law": {
+   "type": "choice",
+   "choice": "cooperation_and_trade",
+   "confidence": 0.97,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.97,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.03,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "f7e646500b2e": {
+  "from": "writing",
+  "to": "ethics",
+  "need": {
+   "type": "noul",
+   "noul": 0.74
+  },
+  "law": {
+   "type": "choice",
+   "choice": "imitation_of_ideas",
+   "confidence": 0.99,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.01,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.99,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "648573277103": {
+  "from": "iron",
+  "to": "rome",
+  "need": {
+   "type": "noul",
+   "noul": 0.79
+  },
+  "law": {
+   "type": "choice",
+   "choice": "rivalry_and_war",
+   "confidence": 0.49,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.03,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.02,
+    "rivalry_and_war": 0.55,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.4
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "c4918861dfda": {
+  "from": "written_law",
+  "to": "rome",
+  "need": {
+   "type": "noul",
+   "noul": 0.81
+  },
+  "law": {
+   "type": "choice",
+   "choice": "hierarchy_and_rule",
+   "confidence": 1.0,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 1.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "c7568696ab19": {
+  "from": "ethics",
+  "to": "church",
+  "need": {
+   "type": "noul",
+   "noul": 0.5
+  },
+  "law": {
+   "type": "choice",
+   "choice": "hierarchy_and_rule",
+   "confidence": 0.42,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.02,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.13,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.37,
+    "hierarchy_and_rule": 0.48
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "844ca44893ff": {
+  "from": "rome",
+  "to": "church",
+  "need": {
+   "type": "noul",
+   "noul": 0.77
+  },
+  "law": {
+   "type": "choice",
+   "choice": "cooperation_and_trade",
+   "confidence": 0.46,
+   "probabilities": {
+    "gravity_and_heat": 0.01,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.52,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.34,
+    "hierarchy_and_rule": 0.13
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "ad9c5d0878bf": {
+  "from": "church",
+  "to": "islam",
+  "need": {
+   "type": "noul",
+   "noul": 0.44
+  },
+  "law": {
+   "type": "choice",
+   "choice": "imitation_of_ideas",
+   "confidence": 0.99,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.01,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.99,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "9e1c32d2622d": {
+  "from": "islam",
+  "to": "algebra",
+  "need": {
+   "type": "noul",
+   "noul": 0.76
+  },
+  "law": {
+   "type": "choice",
+   "choice": "imitation_of_ideas",
+   "confidence": 0.6,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.34,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.64,
+    "hierarchy_and_rule": 0.02
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "a64dd11379a1": {
+  "from": "mongols",
+  "to": "plague",
+  "need": {
+   "type": "noul",
+   "noul": 0.75
+  },
+  "law": {
+   "type": "choice",
+   "choice": "cooperation_and_trade",
+   "confidence": 0.7,
+   "probabilities": {
+    "gravity_and_heat": 0.1,
+    "chemistry": 0.01,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.11,
+    "cooperation_and_trade": 0.73,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.05
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "ffbe5615308d": {
+  "from": "paper",
+  "to": "printing",
+  "need": {
+   "type": "noul",
+   "noul": 0.85
+  },
+  "law": {
+   "type": "choice",
+   "choice": "imitation_of_ideas",
+   "confidence": 0.62,
+   "probabilities": {
+    "gravity_and_heat": 0.03,
+    "chemistry": 0.03,
+    "energy_capture": 0.02,
+    "natural_selection": 0.03,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.21,
+    "rivalry_and_war": 0.01,
+    "imitation_of_ideas": 0.66,
+    "hierarchy_and_rule": 0.01
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "36d66507cfc8": {
+  "from": "plague",
+  "to": "printing",
+  "need": {
+   "type": "noul",
+   "noul": 0.53
+  },
+  "law": {
+   "type": "choice",
+   "choice": "natural_selection",
+   "confidence": 0.22,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.17,
+    "natural_selection": 0.31,
+    "chance_disaster": 0.23,
+    "cooperation_and_trade": 0.1,
+    "rivalry_and_war": 0.01,
+    "imitation_of_ideas": 0.18,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "c5a8ed6824a4": {
+  "from": "mongols",
+  "to": "americas",
+  "need": {
+   "type": "noul",
+   "noul": 0.64
+  },
+  "law": {
+   "type": "choice",
+   "choice": "imitation_of_ideas",
+   "confidence": 0.83,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.12,
+    "rivalry_and_war": 0.03,
+    "imitation_of_ideas": 0.85,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "7a27a8bdc510": {
+  "from": "printing",
+  "to": "reformation",
+  "need": {
+   "type": "noul",
+   "noul": 0.84
+  },
+  "law": {
+   "type": "choice",
+   "choice": "imitation_of_ideas",
+   "confidence": 0.97,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.01,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.02,
+    "imitation_of_ideas": 0.97,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "a20d7dd7cfc3": {
+  "from": "printing",
+  "to": "science",
+  "need": {
+   "type": "noul",
+   "noul": 0.79
+  },
+  "law": {
+   "type": "choice",
+   "choice": "imitation_of_ideas",
+   "confidence": 0.9,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.09,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.91,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "5b513c401baf": {
+  "from": "algebra",
+  "to": "science",
+  "need": {
+   "type": "noul",
+   "noul": 0.7
+  },
+  "law": {
+   "type": "choice",
+   "choice": "imitation_of_ideas",
+   "confidence": 0.94,
+   "probabilities": {
+    "gravity_and_heat": 0.04,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.01,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.95,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "5deba759ee24": {
+  "from": "americas",
+  "to": "company",
+  "need": {
+   "type": "noul",
+   "noul": 0.7
+  },
+  "law": {
+   "type": "choice",
+   "choice": "cooperation_and_trade",
+   "confidence": 0.98,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.98,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.02
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "d554dbc951d2": {
+  "from": "reformation",
+  "to": "consent",
+  "need": {
+   "type": "noul",
+   "noul": 0.61
+  },
+  "law": {
+   "type": "choice",
+   "choice": "rivalry_and_war",
+   "confidence": 0.56,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.61,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.39
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "ad666cb8a90c": {
+  "from": "science",
+  "to": "steam",
+  "need": {
+   "type": "noul",
+   "noul": 0.57
+  },
+  "law": {
+   "type": "choice",
+   "choice": "energy_capture",
+   "confidence": 0.7,
+   "probabilities": {
+    "gravity_and_heat": 0.15,
+    "chemistry": 0.0,
+    "energy_capture": 0.73,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.12,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "63378aac92d3": {
+  "from": "company",
+  "to": "steam",
+  "need": {
+   "type": "noul",
+   "noul": 0.47
+  },
+  "law": {
+   "type": "choice",
+   "choice": "cooperation_and_trade",
+   "confidence": 0.74,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.08,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.77,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.15
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "d9ffd2d8706e": {
+  "from": "americas",
+  "to": "steam",
+  "need": {
+   "type": "noul",
+   "noul": 0.65
+  },
+  "law": {
+   "type": "choice",
+   "choice": "cooperation_and_trade",
+   "confidence": 0.8,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.17,
+    "natural_selection": 0.01,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.82,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "b32619edf187": {
+  "from": "consent",
+  "to": "republic",
+  "need": {
+   "type": "noul",
+   "noul": 0.86
+  },
+  "law": {
+   "type": "choice",
+   "choice": "hierarchy_and_rule",
+   "confidence": 0.63,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.33,
+    "hierarchy_and_rule": 0.67
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "76e74102a6a6": {
+  "from": "americas",
+  "to": "republic",
+  "need": {
+   "type": "noul",
+   "noul": 0.87
+  },
+  "law": {
+   "type": "choice",
+   "choice": "hierarchy_and_rule",
+   "confidence": 0.68,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.02,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.15,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.11,
+    "hierarchy_and_rule": 0.72
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "0505bdffe04c": {
+  "from": "steam",
+  "to": "railways",
+  "need": {
+   "type": "noul",
+   "noul": 0.86
+  },
+  "law": {
+   "type": "choice",
+   "choice": "imitation_of_ideas",
+   "confidence": 0.46,
+   "probabilities": {
+    "gravity_and_heat": 0.02,
+    "chemistry": 0.0,
+    "energy_capture": 0.44,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.02,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.52,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "feb7e646605a": {
+  "from": "science",
+  "to": "electricity",
+  "need": {
+   "type": "noul",
+   "noul": 0.32
+  },
+  "law": {
+   "type": "choice",
+   "choice": "gravity_and_heat",
+   "confidence": 0.39,
+   "probabilities": {
+    "gravity_and_heat": 0.46,
+    "chemistry": 0.02,
+    "energy_capture": 0.31,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.21,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "c3621176bad3": {
+  "from": "science",
+  "to": "germs",
+  "need": {
+   "type": "noul",
+   "noul": 0.51
+  },
+  "law": {
+   "type": "choice",
+   "choice": "imitation_of_ideas",
+   "confidence": 0.82,
+   "probabilities": {
+    "gravity_and_heat": 0.04,
+    "chemistry": 0.11,
+    "energy_capture": 0.0,
+    "natural_selection": 0.01,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.84,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "3d6b83c77cb0": {
+  "from": "electricity",
+  "to": "mass_production",
+  "need": {
+   "type": "noul",
+   "noul": 0.83
+  },
+  "law": {
+   "type": "choice",
+   "choice": "energy_capture",
+   "confidence": 0.81,
+   "probabilities": {
+    "gravity_and_heat": 0.01,
+    "chemistry": 0.0,
+    "energy_capture": 0.83,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.04,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.1,
+    "hierarchy_and_rule": 0.02
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "150848eeee08": {
+  "from": "republic",
+  "to": "mass_production",
+  "need": {
+   "type": "noul",
+   "noul": 0.48
+  },
+  "law": {
+   "type": "choice",
+   "choice": "rivalry_and_war",
+   "confidence": 0.37,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.01,
+    "natural_selection": 0.25,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.26,
+    "rivalry_and_war": 0.44,
+    "imitation_of_ideas": 0.02,
+    "hierarchy_and_rule": 0.02
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "44561063bbc8": {
+  "from": "electricity",
+  "to": "fertilizer",
+  "need": {
+   "type": "noul",
+   "noul": 0.86
+  },
+  "law": {
+   "type": "choice",
+   "choice": "chemistry",
+   "confidence": 0.94,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.95,
+    "energy_capture": 0.05,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "b9ccbd1a71bd": {
+  "from": "railways",
+  "to": "great_war",
+  "need": {
+   "type": "noul",
+   "noul": 0.77
+  },
+  "law": {
+   "type": "choice",
+   "choice": "rivalry_and_war",
+   "confidence": 0.43,
+   "probabilities": {
+    "gravity_and_heat": 0.03,
+    "chemistry": 0.01,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.01,
+    "cooperation_and_trade": 0.01,
+    "rivalry_and_war": 0.49,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.45
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "3f2e3c605018": {
+  "from": "great_war",
+  "to": "communism",
+  "need": {
+   "type": "noul",
+   "noul": 0.73
+  },
+  "law": {
+   "type": "choice",
+   "choice": "chance_disaster",
+   "confidence": 0.51,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.56,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.23,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.21
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "3e6cda07413d": {
+  "from": "great_war",
+  "to": "world_war",
+  "need": {
+   "type": "noul",
+   "noul": 0.78
+  },
+  "law": {
+   "type": "choice",
+   "choice": "rivalry_and_war",
+   "confidence": 1.0,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 1.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "cafc59ec3f3f": {
+  "from": "mass_production",
+  "to": "world_war",
+  "need": {
+   "type": "noul",
+   "noul": 0.75
+  },
+  "law": {
+   "type": "choice",
+   "choice": "rivalry_and_war",
+   "confidence": 0.67,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.09,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.08,
+    "rivalry_and_war": 0.71,
+    "imitation_of_ideas": 0.04,
+    "hierarchy_and_rule": 0.08
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "fcb005240cae": {
+  "from": "world_war",
+  "to": "dollar",
+  "need": {
+   "type": "noul",
+   "noul": 0.83
+  },
+  "law": {
+   "type": "choice",
+   "choice": "rivalry_and_war",
+   "confidence": 0.66,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.01,
+    "chance_disaster": 0.11,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.7,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.18
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "e249dd6e528b": {
+  "from": "world_war",
+  "to": "bomb",
+  "need": {
+   "type": "noul",
+   "noul": 0.73
+  },
+  "law": {
+   "type": "choice",
+   "choice": "rivalry_and_war",
+   "confidence": 1.0,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 1.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "2ebbaac83290": {
+  "from": "science",
+  "to": "bomb",
+  "need": {
+   "type": "noul",
+   "noul": 0.42
+  },
+  "law": {
+   "type": "choice",
+   "choice": "energy_capture",
+   "confidence": 0.46,
+   "probabilities": {
+    "gravity_and_heat": 0.34,
+    "chemistry": 0.04,
+    "energy_capture": 0.52,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.08,
+    "imitation_of_ideas": 0.02,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "bf3b732b2bdd": {
+  "from": "world_war",
+  "to": "computer",
+  "need": {
+   "type": "noul",
+   "noul": 0.61
+  },
+  "law": {
+   "type": "choice",
+   "choice": "rivalry_and_war",
+   "confidence": 1.0,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 1.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "14d36513ec43": {
+  "from": "algebra",
+  "to": "computer",
+  "need": {
+   "type": "noul",
+   "noul": 0.48
+  },
+  "law": {
+   "type": "choice",
+   "choice": "imitation_of_ideas",
+   "confidence": 0.73,
+   "probabilities": {
+    "gravity_and_heat": 0.01,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.76,
+    "hierarchy_and_rule": 0.23
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "0514c14a1de8": {
+  "from": "electricity",
+  "to": "transistor",
+  "need": {
+   "type": "noul",
+   "noul": 0.59
+  },
+  "law": {
+   "type": "choice",
+   "choice": "imitation_of_ideas",
+   "confidence": 0.33,
+   "probabilities": {
+    "gravity_and_heat": 0.34,
+    "chemistry": 0.14,
+    "energy_capture": 0.12,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.0,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.4,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "29d362baec25": {
+  "from": "bomb",
+  "to": "transistor",
+  "need": {
+   "type": "noul",
+   "noul": 0.51
+  },
+  "law": {
+   "type": "choice",
+   "choice": "rivalry_and_war",
+   "confidence": 0.92,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.06,
+    "rivalry_and_war": 0.93,
+    "imitation_of_ideas": 0.01,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "064cb89ae636": {
+  "from": "germs",
+  "to": "billions",
+  "need": {
+   "type": "noul",
+   "noul": 0.89
+  },
+  "law": {
+   "type": "choice",
+   "choice": "imitation_of_ideas",
+   "confidence": 0.62,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.08,
+    "energy_capture": 0.04,
+    "natural_selection": 0.13,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.08,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.66,
+    "hierarchy_and_rule": 0.01
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "d797ed4589cb": {
+  "from": "fertilizer",
+  "to": "billions",
+  "need": {
+   "type": "noul",
+   "noul": 0.9
+  },
+  "law": {
+   "type": "choice",
+   "choice": "energy_capture",
+   "confidence": 0.58,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.22,
+    "energy_capture": 0.63,
+    "natural_selection": 0.09,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.02,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.04,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "b31a10036c41": {
+  "from": "germs",
+  "to": "pill",
+  "need": {
+   "type": "noul",
+   "noul": 0.61
+  },
+  "law": {
+   "type": "choice",
+   "choice": "natural_selection",
+   "confidence": 0.72,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.01,
+    "natural_selection": 0.75,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.02,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.21,
+    "hierarchy_and_rule": 0.01
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "82c2290cdf38": {
+  "from": "mass_production",
+  "to": "pill",
+  "need": {
+   "type": "noul",
+   "noul": 0.69
+  },
+  "law": {
+   "type": "choice",
+   "choice": "cooperation_and_trade",
+   "confidence": 0.43,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.29,
+    "natural_selection": 0.01,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.49,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.12,
+    "hierarchy_and_rule": 0.09
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "1e7284099520": {
+  "from": "communism",
+  "to": "china_opens",
+  "need": {
+   "type": "noul",
+   "noul": 0.74
+  },
+  "law": {
+   "type": "choice",
+   "choice": "hierarchy_and_rule",
+   "confidence": 0.35,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.01,
+    "natural_selection": 0.16,
+    "chance_disaster": 0.02,
+    "cooperation_and_trade": 0.16,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.23,
+    "hierarchy_and_rule": 0.42
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "9fa92b019d7a": {
+  "from": "dollar",
+  "to": "china_opens",
+  "need": {
+   "type": "noul",
+   "noul": 0.57
+  },
+  "law": {
+   "type": "choice",
+   "choice": "cooperation_and_trade",
+   "confidence": 1.0,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 1.0,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "086780e0a150": {
+  "from": "computer",
+  "to": "web",
+  "need": {
+   "type": "noul",
+   "noul": 0.77
+  },
+  "law": {
+   "type": "choice",
+   "choice": "cooperation_and_trade",
+   "confidence": 0.73,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.76,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.22,
+    "hierarchy_and_rule": 0.02
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "271dc644d1fb": {
+  "from": "bomb",
+  "to": "web",
+  "need": {
+   "type": "noul",
+   "noul": 0.51
+  },
+  "law": {
+   "type": "choice",
+   "choice": "rivalry_and_war",
+   "confidence": 0.97,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.01,
+    "rivalry_and_war": 0.97,
+    "imitation_of_ideas": 0.01,
+    "hierarchy_and_rule": 0.01
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "c1f1d59435b8": {
+  "from": "transistor",
+  "to": "smartphone",
+  "need": {
+   "type": "noul",
+   "noul": 0.9
+  },
+  "law": {
+   "type": "choice",
+   "choice": "imitation_of_ideas",
+   "confidence": 0.87,
+   "probabilities": {
+    "gravity_and_heat": 0.04,
+    "chemistry": 0.01,
+    "energy_capture": 0.01,
+    "natural_selection": 0.04,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.01,
+    "rivalry_and_war": 0.01,
+    "imitation_of_ideas": 0.88,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "74c9590c3302": {
+  "from": "web",
+  "to": "smartphone",
+  "need": {
+   "type": "noul",
+   "noul": 0.58
+  },
+  "law": {
+   "type": "choice",
+   "choice": "cooperation_and_trade",
+   "confidence": 0.48,
+   "probabilities": {
+    "gravity_and_heat": 0.01,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.03,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.54,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.42,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "948db9a9d473": {
+  "from": "china_opens",
+  "to": "smartphone",
+  "need": {
+   "type": "noul",
+   "noul": 0.74
+  },
+  "law": {
+   "type": "choice",
+   "choice": "cooperation_and_trade",
+   "confidence": 0.92,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.93,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.02,
+    "hierarchy_and_rule": 0.05
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "1a9cd457292a": {
+  "from": "smartphone",
+  "to": "feeds",
+  "need": {
+   "type": "noul",
+   "noul": 0.83
+  },
+  "law": {
+   "type": "choice",
+   "choice": "cooperation_and_trade",
+   "confidence": 0.33,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.04,
+    "natural_selection": 0.09,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.4,
+    "rivalry_and_war": 0.09,
+    "imitation_of_ideas": 0.36,
+    "hierarchy_and_rule": 0.02
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "9f1498166ad5": {
+  "from": "web",
+  "to": "feeds",
+  "need": {
+   "type": "noul",
+   "noul": 0.8
+  },
+  "law": {
+   "type": "choice",
+   "choice": "natural_selection",
+   "confidence": 0.35,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.01,
+    "natural_selection": 0.42,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.06,
+    "rivalry_and_war": 0.07,
+    "imitation_of_ideas": 0.09,
+    "hierarchy_and_rule": 0.35
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "e246bccf0b2a": {
+  "from": "transistor",
+  "to": "ai",
+  "need": {
+   "type": "noul",
+   "noul": 0.76
+  },
+  "law": {
+   "type": "choice",
+   "choice": "imitation_of_ideas",
+   "confidence": 0.85,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.06,
+    "chance_disaster": 0.01,
+    "cooperation_and_trade": 0.04,
+    "rivalry_and_war": 0.02,
+    "imitation_of_ideas": 0.87,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "86944318287c": {
+  "from": "web",
+  "to": "ai",
+  "need": {
+   "type": "noul",
+   "noul": 0.79
+  },
+  "law": {
+   "type": "choice",
+   "choice": "imitation_of_ideas",
+   "confidence": 0.81,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.01,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.16,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.83,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "0af838d3c10a": {
+  "from": "computer",
+  "to": "ai",
+  "need": {
+   "type": "noul",
+   "noul": 0.79
+  },
+  "law": {
+   "type": "choice",
+   "choice": "imitation_of_ideas",
+   "confidence": 0.96,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.01,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.01,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.96,
+    "hierarchy_and_rule": 0.02
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "50f15e4c1235": {
+  "from": "ai",
+  "to": "now",
+  "need": {
+   "type": "noul",
+   "noul": 0.41
+  },
+  "law": {
+   "type": "choice",
+   "choice": "cooperation_and_trade",
+   "confidence": 0.9,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.91,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.09,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "5e37b864df19": {
+  "from": "feeds",
+  "to": "now",
+  "need": {
+   "type": "noul",
+   "noul": 0.71
+  },
+  "law": {
+   "type": "choice",
+   "choice": "cooperation_and_trade",
+   "confidence": 0.48,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.02,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.54,
+    "rivalry_and_war": 0.02,
+    "imitation_of_ideas": 0.4,
+    "hierarchy_and_rule": 0.02
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "faf5b7cda13c": {
+  "from": "china_opens",
+  "to": "now",
+  "need": {
+   "type": "noul",
+   "noul": 0.74
+  },
+  "law": {
+   "type": "choice",
+   "choice": "cooperation_and_trade",
+   "confidence": 0.79,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.81,
+    "rivalry_and_war": 0.19,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.0
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "7d241f00a22f": {
+  "from": "dollar",
+  "to": "now",
+  "need": {
+   "type": "noul",
+   "noul": 0.72
+  },
+  "law": {
+   "type": "choice",
+   "choice": "hierarchy_and_rule",
+   "confidence": 0.58,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.32,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.05,
+    "hierarchy_and_rule": 0.63
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "a2856f3589b6": {
+  "from": "billions",
+  "to": "now",
+  "need": {
+   "type": "noul",
+   "noul": 0.9
+  },
+  "law": {
+   "type": "choice",
+   "choice": "cooperation_and_trade",
+   "confidence": 0.53,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.18,
+    "natural_selection": 0.03,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.58,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.2,
+    "hierarchy_and_rule": 0.01
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "680e4213a428": {
+  "from": "pill",
+  "to": "now",
+  "need": {
+   "type": "noul",
+   "noul": 0.66
+  },
+  "law": {
+   "type": "choice",
+   "choice": "cooperation_and_trade",
+   "confidence": 0.72,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.02,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.75,
+    "rivalry_and_war": 0.0,
+    "imitation_of_ideas": 0.18,
+    "hierarchy_and_rule": 0.05
+   }
+  },
+  "model": "jev-1.14.0"
+ },
+ "b9aa0eb1577e": {
+  "from": "bomb",
+  "to": "now",
+  "need": {
+   "type": "noul",
+   "noul": 0.52
+  },
+  "law": {
+   "type": "choice",
+   "choice": "cooperation_and_trade",
+   "confidence": 0.57,
+   "probabilities": {
+    "gravity_and_heat": 0.0,
+    "chemistry": 0.0,
+    "energy_capture": 0.0,
+    "natural_selection": 0.0,
+    "chance_disaster": 0.0,
+    "cooperation_and_trade": 0.62,
+    "rivalry_and_war": 0.37,
+    "imitation_of_ideas": 0.0,
+    "hierarchy_and_rule": 0.01
+   }
+  },
+  "model": "jev-1.14.0"
+ }
+}

@@ -29,6 +29,11 @@ namespace Why
             lock (gate) return texts.TryGetValue(resourcePath, out string t) ? t : null;
         }
 
+        public void SetBytes(string resourcePath, byte[] bytes) => Share("bytes:" + resourcePath, bytes);
+
+        /// <summary>Content of a binary Resources path requested through <see cref="GraphLayer.RequiredBytes"/>.</summary>
+        public byte[] Bytes(string resourcePath) => Shared<byte[]>("bytes:" + resourcePath);
+
         /// <summary>Publish data for other layers (e.g. world population) - thread safe.</summary>
         public void Share(string key, object value)
         {
@@ -55,6 +60,9 @@ namespace Why
 
         /// <summary>Resources paths (without extension) of TextAssets this layer needs.</summary>
         public virtual IEnumerable<string> RequiredTexts => System.Array.Empty<string>();
+
+        /// <summary>Resources paths (without extension) of binary assets (.bytes) this layer needs.</summary>
+        public virtual IEnumerable<string> RequiredBytes => System.Array.Empty<string>();
 
         /// <summary>Worker thread: parse, lay out, and fill mesh builders. Register anchors and labels.</summary>
         public abstract void Prepare(GraphContext ctx);

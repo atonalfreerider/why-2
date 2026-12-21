@@ -26,8 +26,25 @@ namespace Why.Humans.Bands
         static float Depth(float share) => Mathf.Min(.2f, .4f * Mathf.Sqrt(Mathf.Max(0, share)));
         const float Gap = .012f;
         const double StepYears = 5;
-        static readonly Color Social = new Color(.68f, .73f, .80f), Military = new Color(.38f, .41f, .46f), Other = new Color(.52f, .54f, .57f),
-            Thread = new Color(.62f, .66f, .72f), Actor = new Color(.86f, .89f, .94f);
+        // steel, and dark: as pale slabs the curtains hid the lives they govern (the market-value view was a white wall), so the state
+        // reads as the ground under a stream and the blue of its people as what stands on it
+        static readonly Color Social = new Color(.34f, .38f, .44f), Military = new Color(.17f, .19f, .23f), Other = new Color(.25f, .27f, .31f),
+            Thread = new Color(.42f, .46f, .53f), Actor = new Color(.86f, .89f, .94f);
+
+        /// <summary>How strongly the state shows in a view: present under the civilizations' streams, plainest where the subject is
+        /// what people take from the ground, and only a shadow where the subject is lives.</summary>
+        static float Presence(string view)
+        {
+            switch (view)
+            {
+                case "footprint": return .55f;
+                case "civilizations": case "modern": return .38f;
+                case "smv": return .10f;
+                default: return .24f;
+            }
+        }
+
+        float presence = .24f, wantPresence = .24f;
 
         /// <summary>
         /// The present edge's plate (BandAnnotations) behind the name of an actor in office now: their mark runs to the end
@@ -119,11 +136,11 @@ namespace Why.Humans.Bands
                     Color c = cols[k]; c.a = alpha; colors[k].Add(c);
                     y -= d;
                 }
-                edge.Add(new LinePoint(new Vector3(u, y, rho), new Color(.80f, .83f, .88f, judged ? .5f : .85f), 1.3f, 0, 1.5f));
+                edge.Add(new LinePoint(new Vector3(u, y, rho), new Color(.55f, .59f, .66f, judged ? .35f : .6f), 1.1f, 0, 1.2f));
                 float inset = .15f * (hi - lo), yTop = GraphStyle.HumansY - Gap;
                 topLo.Add(new Vector3(u, yTop, lo + inset)); topHi.Add(new Vector3(u, yTop, hi - inset));
                 botLo.Add(new Vector3(u, y, lo + inset)); botHi.Add(new Vector3(u, y, hi - inset));
-                faceColors.Add(new Color(.55f, .58f, .63f, alpha * .35f));
+                faceColors.Add(new Color(.28f, .31f, .36f, alpha * .35f));
                 // Taxes fall from the stream, programs rise to it: one thread each every few samples, more for bigger states.
                 if (n++ % Math.Max(1, (int)(6 - 10 * s.revenue)) == 0)
                 {
@@ -176,8 +193,26 @@ namespace Why.Humans.Bands
             curtain = null; lines = threads = null;
         }
 
+        public override void OnFocus(ViewPreset preset)
+        {
+            if (preset != null) wantPresence = Presence(preset.Id);
+        }
+
+        void Fade()
+        {
+            if (Mathf.Abs(presence - wantPresence) < .002f && lastPresence == presence) return;
+            presence = Mathf.MoveTowards(Mathf.Lerp(presence, wantPresence, 1 - Mathf.Exp(-4 * GraphTime.Delta)), wantPresence, .002f);
+            lastPresence = presence;
+            if (curtainRenderer != null) GraphMaterials.SetAlpha(curtainRenderer.sharedMaterial, presence);
+            if (lineRenderer != null) GraphMaterials.SetAlpha(lineRenderer.sharedMaterial, Mathf.Clamp01(.25f + 1.4f * presence));
+            if (threadRenderer != null) GraphMaterials.SetAlpha(threadRenderer.sharedMaterial, Mathf.Clamp01(1.5f * presence));
+        }
+
+        float lastPresence = -1;
+
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
+            Fade();
             if (history == null || rig == null || readouts.Count == 0) return;
             // The year under the camera: each state alive then reads out its shares at its stream.
             GraphWarp.Inverse(rig.Pose.Target, out float u, out float _);

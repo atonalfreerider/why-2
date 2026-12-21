@@ -51,6 +51,9 @@ namespace Why
 
         /// <summary>The runtime bloom (Genesis surges it for the Big Bang's flash).</summary>
         public Bloom Bloom { get; private set; }
+
+        /// <summary>Keeps the hue of light that piles up (null in the hills, which are drawn below what clips).</summary>
+        public HueGuard Hue { get; private set; }
         public LabelSystem Labels { get; private set; }
         public GraphContext Context { get; private set; }
         public IReadOnlyList<GraphLayer> Layers => layers;
@@ -168,6 +171,19 @@ namespace Why
                 }
 
                 Context.SetText(p, ta.text);
+                Resources.UnloadAsset(ta);
+            }
+
+            foreach (string p in layers.SelectMany(l => l.RequiredBytes).Distinct())
+            {
+                TextAsset ta = Resources.Load<TextAsset>(p);
+                if (ta == null)
+                {
+                    Debug.LogWarning($"[Why] missing binary resource '{p}'");
+                    continue;
+                }
+
+                Context.SetBytes(p, ta.bytes);
                 Resources.UnloadAsset(ta);
             }
 
@@ -471,6 +487,7 @@ namespace Why
             }
 
             volume.sharedProfile = profile;
+            if (!hills) Hue = HueGuard.Attach(Rig.GetComponent<Camera>());
         }
 
         static IEnumerable<Type> FindTypes<T>()

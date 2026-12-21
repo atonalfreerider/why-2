@@ -119,6 +119,8 @@ __pycache__/
 
 # Commons and image-generation downloads (Tools/images/pictures.py, generate.py)
 /Tools/images/.cache/
+# The frontier's intermediate fields (Tools/frontier/land.py makes them again)
+/Tools/frontier/*.npz
 # Personal offline life-story profiles & caches (NEVER commit personal data to Git)
 /LocalPersonal/
 LocalPersonal/

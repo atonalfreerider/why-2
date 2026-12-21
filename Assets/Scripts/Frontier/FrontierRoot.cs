@@ -1,0 +1,167 @@
+using UnityEngine;
+
+namespace Why.Frontier
+{
+    /// <summary>
+    /// The frontier's place and moment: where the human branch ends (Now, on the unrolled-by-nothing path) the present
+    /// opens as land. It lies south of Now, west to the left and north toward the clock, so a camera that looks north sees
+    /// the world the right way up with the whole past behind it; toward the viewer is the future.
+    ///
+    /// Main thread. The ground layer (first of the frontier's layers) drives it once a frame.
+    /// </summary>
+    public static class FrontierRoot
+    {
+        /// <summary>Root of everything on the frontier: its object space is frontier space.</summary>
+        public static Transform Transform { get; private set; }
+
+        public static FrontierLand Land { get; private set; }
+
+        public static bool Ready => Transform != null && Land != null;
+
+        /// <summary>The year the land shows (2026: today).</summary>
+        public static float Year { get; private set; } = FrontierLand.BaseYear;
+
+        /// <summary>The year asked for; <see cref="Year"/> glides there.</summary>
+        public static float WantYear { get; set; } = FrontierLand.BaseYear;
+
+        /// <summary>How present the frontier is: 1 on the clock's own path, 0 where a view unrolls time.</summary>
+        public static float Presence { get; private set; }
+
+        /// <summary>The camera's target in frontier space, its distance, and the pixels a unit covers at distance 1.</summary>
+        public static Vector3 Focus { get; private set; }
+
+        public static float Distance { get; private set; } = 10;
+        public static float PixelsAtOne { get; private set; } = 1300;
+
+        /// <summary>The tile under (or nearest) the focus.</summary>
+        public static int FocusTile { get; private set; } = -1;
+
+        /// <summary>Raised after the year changed what the land shows; places on the ground must be asked for again.</summary>
+        public static int Version { get; private set; }
+
+        // the lands' layout spans x -5.9..6.7 and z -2.9..3.2 (land.py): centred on the streams' fan, its north coast just south of Now
+        static readonly Vector3 Place = new Vector3(5.5f, 0f, -11.95f);
+
+        static Transform[] tileSpaces;
+
+        /// <summary>
+        /// The space of a tile: x and z are the files' u and v (world units at the 2025 size, from the tile's centre), y is
+        /// a height in steps. It moves, grows and eases with the land, so what is built in it stays in place in every year
+        /// and at every zoom.
+        /// </summary>
+        public static Transform TileSpace(int tile) => tileSpaces[tile];
+
+        /// <summary>A place of a tile (u, v at the 2025 size) at a height in steps, in world space.</summary>
+        public static Vector3 WorldAt(int tile, float u, float v, float steps) =>
+            ToWorld(Land.PointAt(tile, Land.Scaled(tile, u, v), steps));
+
+        /// <summary>The ground at a place of a tile (u, v at the 2025 size), in world space.</summary>
+        public static Vector3 WorldGround(int tile, float u, float v) => ToWorld(Land.Point(tile, Land.Scaled(tile, u, v)));
+
+        public static void Create(Transform graph, FrontierLand land)
+        {
+            GameObject go = new GameObject("Frontier");
+            go.transform.SetParent(graph, false);
+            go.transform.localPosition = Place;
+            Transform = go.transform;
+            Land = land;
+            Year = WantYear = FrontierLand.BaseYear;
+            Presence = 0;
+            FocusTile = -1;
+            tileSpaces = new Transform[land.Tiles.Count];
+            for (int i = 0; i < tileSpaces.Length; i++)
+            {
+                Transform t = new GameObject("Tile " + land.Tiles[i].id).transform;
+                t.SetParent(go.transform, false);
+                tileSpaces[i] = t;
+            }
+
+            PlaceTiles();
+        }
+
+        static void PlaceTiles()
+        {
+            for (int i = 0; i < tileSpaces.Length; i++)
+            {
+                Vector2 c = Land.Centre(i);
+                float g = Land.Grow(i);
+                tileSpaces[i].localPosition = new Vector3(c.x, 0, c.y);
+                tileSpaces[i].localScale = new Vector3(g, FrontierLaw.StepHeight * Land.Lift, g);
+            }
+        }
+
+        static readonly System.Func<Ray, Vector3?> hit = Hit;
+        static readonly System.Func<Vector3, float> floor = FloorAt;
+
+        /// <summary>Ground under a world ray while the frontier is there (<see cref="CameraRig.Ground"/>).</summary>
+        static Vector3? Hit(Ray world)
+        {
+            if (Presence < 0.5f) return null;
+            Ray r = new Ray(ToFrontier(world.origin), Transform.InverseTransformDirection(world.direction));
+            Vector3? hit = Land.Raycast(r);
+            // the sea beyond the lands is not a place to go
+            if (!hit.HasValue || Mathf.Abs(hit.Value.x - 0.4f) > 9f || Mathf.Abs(hit.Value.z - 0.1f) > 6f) return null;
+            return ToWorld(hit.Value);
+        }
+
+        /// <summary>Height of the ground under a world point, NaN away from the frontier (<see cref="CameraRig.Floor"/>).</summary>
+        static float FloorAt(Vector3 world)
+        {
+            if (Presence < 0.5f) return float.NaN;
+            Vector3 p = ToFrontier(world);
+            if (Mathf.Abs(p.x - 0.4f) > 9f || Mathf.Abs(p.z - 0.1f) > 6f) return float.NaN;
+            return ToWorld(new Vector3(p.x, Land.GroundAt(new Vector2(p.x, p.z)), p.z)).y;
+        }
+
+        public static Vector3 ToWorld(Vector3 frontier) => Transform.TransformPoint(frontier);
+        public static Vector3 ToFrontier(Vector3 world) => Transform.InverseTransformPoint(world);
+
+        /// <summary>One frame: the year glides, the focus follows the camera, the ground settles as the camera comes down.</summary>
+        public static void Tick(CameraRig rig)
+        {
+            float dt = GraphTime.Delta;
+            int before = Version;
+            bool here = GraphWarp.Current.Unroll < 0.02f;
+            Presence = Mathf.MoveTowards(Presence, here ? 1 : 0, dt * (here ? 1.2f : 3f));
+            if (Mathf.Abs(Year - WantYear) > 1e-3f)
+            {
+                float step = Mathf.Max(4f, 2.5f * Mathf.Abs(WantYear - Year)) * dt;
+                Year = Mathf.MoveTowards(Year, WantYear, step);
+                Version++;
+            }
+
+            Land.Show(Year);
+            rig.Ground = Presence > 0.5f ? hit : null;
+            rig.Floor = Presence > 0.5f ? floor : null;
+            Focus = ToFrontier(rig.Pose.Target);
+            Distance = Mathf.Max(1e-4f, rig.Pose.Distance);
+            Camera cam = rig.Cam;
+            PixelsAtOne = cam != null ? cam.pixelHeight / (2 * Mathf.Tan(cam.fieldOfView * Mathf.Deg2Rad * 0.5f)) : 1300;
+            FocusTile = Land.NearestTile(new Vector2(Focus.x, Focus.z));
+
+            // whole mountains at the world's distance, a third as steep among people: a slope must be walkable to the eye
+            float close = Mathf.InverseLerp(Mathf.Log(0.3f), Mathf.Log(8f), Mathf.Log(Distance));
+            float lift = Mathf.Lerp(0.34f, 1f, Mathf.Pow(close, 2.2f));
+            if (Mathf.Abs(lift - Land.Lift) > 1e-4f)
+            {
+                Land.Lift = lift;
+                Version++;
+            }
+
+            if (Version != before) PlaceTiles();
+        }
+
+        /// <summary>People one light stands for where the camera looks: the finest level whose lights stand apart there.</summary>
+        public static double PeoplePerLight
+        {
+            get
+            {
+                if (Land == null) return 0;
+                float side = Land.PersonSide * PixelsAtOne / Distance;
+                int level = 0;
+                while (level < 12 && side * (1 << level) < 3.2f) level++;
+                return System.Math.Pow(4, level);
+            }
+        }
+    }
+}

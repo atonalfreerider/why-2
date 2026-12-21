@@ -1,0 +1,1760 @@
+{
+ "note": "The chain of causes behind the present. Nodes are turning points; links are judgments: 'need' is Jev's probability that the effect would have been unlikely or very different without the cause, 'law' the process it judged the link to describe. 'ref' is the work that argues the link.",
+ "generated": "Tools/causes/build.py",
+ "laws": [
+  {
+   "id": "gravity_and_heat",
+   "text": "Matter falls together, heats, cools or spreads by the laws of physics"
+  },
+  {
+   "id": "chemistry",
+   "text": "Atoms and molecules combine or react"
+  },
+  {
+   "id": "energy_capture",
+   "text": "Someone or something finds a way to get or use more energy"
+  },
+  {
+   "id": "natural_selection",
+   "text": "Those better suited to conditions leave more descendants"
+  },
+  {
+   "id": "chance_disaster",
+   "text": "A disaster clears the way for others"
+  },
+  {
+   "id": "cooperation_and_trade",
+   "text": "People or cells gain by working together or exchanging"
+  },
+  {
+   "id": "rivalry_and_war",
+   "text": "Fear of rivals or a contest between groups drives it"
+  },
+  {
+   "id": "imitation_of_ideas",
+   "text": "Ideas, methods or beliefs are copied and improved from mind to mind"
+  },
+  {
+   "id": "hierarchy_and_rule",
+   "text": "Rulers, institutions or laws organise many people"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "big_bang",
+   "name": "Big Bang",
+   "yearsAgo": 13787000000.0,
+   "year": 0,
+   "anchor": "epoch:big_bang",
+   "near": "",
+   "tier": "matter",
+   "blurb": "Space, matter and energy begin expanding from an extremely hot, dense state."
+  },
+  {
+   "id": "inflation",
+   "name": "Inflation",
+   "yearsAgo": 13786990000.0,
+   "year": 0,
+   "anchor": "epoch:inflation",
+   "near": "",
+   "tier": "matter",
+   "blurb": "Space balloons in a split second and stretches tiny quantum ripples across the sky."
+  },
+  {
+   "id": "nuclei",
+   "name": "First nuclei",
+   "yearsAgo": 13786900000.0,
+   "year": 0,
+   "anchor": "epoch:bbn",
+   "near": "",
+   "tier": "matter",
+   "blurb": "In the first minutes protons and neutrons fuse into hydrogen and helium."
+  },
+  {
+   "id": "atoms",
+   "name": "First atoms",
+   "yearsAgo": 13786600000.0,
+   "year": 0,
+   "anchor": "epoch:recombination",
+   "near": "",
+   "tier": "matter",
+   "blurb": "The universe cools until electrons settle into atoms, and light runs free."
+  },
+  {
+   "id": "first_stars",
+   "name": "First stars",
+   "yearsAgo": 13687000000.0,
+   "year": 0,
+   "anchor": "epoch:first_stars",
+   "near": "",
+   "tier": "matter",
+   "blurb": "Gas falls together until it burns, and forges the first carbon, oxygen and iron."
+  },
+  {
+   "id": "milky_way",
+   "name": "Milky Way",
+   "yearsAgo": 13600000000.0,
+   "year": 0,
+   "anchor": "epoch:milky_way_forms",
+   "near": "",
+   "tier": "matter",
+   "blurb": "Small galaxies and gas merge into the galaxy the Sun would be born in."
+  },
+  {
+   "id": "heavy_elements",
+   "name": "Heavy elements",
+   "yearsAgo": 10300000000.0,
+   "year": 0,
+   "anchor": "epoch:cosmic_noon",
+   "near": "",
+   "tier": "matter",
+   "blurb": "Star formation peaks, and dying stars scatter the stuff of rock and flesh."
+  },
+  {
+   "id": "solar_system",
+   "name": "Sun and planets",
+   "yearsAgo": 4568000000.0,
+   "year": 0,
+   "anchor": "epoch:solar_system_forms",
+   "near": "",
+   "tier": "matter",
+   "blurb": "A cloud of gas and dust collapses into a star with a disk of grains."
+  },
+  {
+   "id": "earth",
+   "name": "Earth",
+   "yearsAgo": 4540000000.0,
+   "year": 0,
+   "anchor": "epoch:earth_accretion",
+   "near": "",
+   "tier": "matter",
+   "blurb": "Colliding bodies build a planet that melts into core and mantle."
+  },
+  {
+   "id": "moon",
+   "name": "Moon",
+   "yearsAgo": 4510000000.0,
+   "year": 0,
+   "anchor": "epoch:moon_impact",
+   "near": "",
+   "tier": "matter",
+   "blurb": "A Mars-sized body strikes the young Earth; the debris becomes the Moon."
+  },
+  {
+   "id": "oceans",
+   "name": "First oceans",
+   "yearsAgo": 4400000000.0,
+   "year": 0,
+   "anchor": "epoch:first_oceans",
+   "near": "",
+   "tier": "matter",
+   "blurb": "The crust cools enough to hold liquid water."
+  },
+  {
+   "id": "life",
+   "name": "Life",
+   "yearsAgo": 3700000000.0,
+   "year": 0,
+   "anchor": "lifeevent:earliest_life",
+   "near": "",
+   "tier": "life",
+   "blurb": "Chemistry that copies itself: microbes in the early sea."
+  },
+  {
+   "id": "photosynthesis",
+   "name": "Photosynthesis",
+   "yearsAgo": 3000000000.0,
+   "year": 0,
+   "anchor": "lifeevent:oxygenic_photosynthesis",
+   "near": "",
+   "tier": "life",
+   "blurb": "Microbes split water with sunlight and release oxygen as waste."
+  },
+  {
+   "id": "oxygen",
+   "name": "Oxygen fills the air",
+   "yearsAgo": 2400000000.0,
+   "year": 0,
+   "anchor": "lifeevent:great_oxidation",
+   "near": "",
+   "tier": "life",
+   "blurb": "Waste oxygen builds up, poisons many microbes and makes the ozone shield."
+  },
+  {
+   "id": "complex_cells",
+   "name": "Complex cells",
+   "yearsAgo": 1650000000.0,
+   "year": 0,
+   "anchor": "lifeevent:first_eukaryotes",
+   "near": "",
+   "tier": "life",
+   "blurb": "One cell swallows another and keeps it as its power plant."
+  },
+  {
+   "id": "bodies",
+   "name": "Many-celled bodies",
+   "yearsAgo": 1050000000.0,
+   "year": 0,
+   "anchor": "lifeevent:first_multicellular",
+   "near": "",
+   "tier": "life",
+   "blurb": "Cells divide the work and live, and die, for the whole body."
+  },
+  {
+   "id": "snowball",
+   "name": "Snowball Earth",
+   "yearsAgo": 717000000.0,
+   "year": 0,
+   "anchor": "lifeevent:snowball_earth",
+   "near": "",
+   "tier": "life",
+   "blurb": "Ice reaches the tropics, then melts into fertile seas."
+  },
+  {
+   "id": "animals",
+   "name": "Cambrian explosion",
+   "yearsAgo": 538800000.0,
+   "year": 0,
+   "anchor": "lifeevent:cambrian_explosion",
+   "near": "",
+   "tier": "life",
+   "blurb": "Eyes, shells and hunters: most animal body plans appear."
+  },
+  {
+   "id": "land_plants",
+   "name": "Plants on land",
+   "yearsAgo": 470000000.0,
+   "year": 0,
+   "anchor": "lifeevent:first_land_plants",
+   "near": "",
+   "tier": "life",
+   "blurb": "Plants leave the water and turn rock into soil."
+  },
+  {
+   "id": "four_legs",
+   "name": "Four legs on land",
+   "yearsAgo": 370000000.0,
+   "year": 0,
+   "anchor": "lifeevent:tetrapods_on_land",
+   "near": "",
+   "tier": "life",
+   "blurb": "Fish with limb-like fins walk ashore."
+  },
+  {
+   "id": "great_dying",
+   "name": "Great Dying",
+   "yearsAgo": 251900000.0,
+   "year": 0,
+   "anchor": "lifeevent:end_permian_extinction",
+   "near": "",
+   "tier": "life",
+   "blurb": "Siberian eruptions heat and acidify the planet; most species vanish."
+  },
+  {
+   "id": "mammals",
+   "name": "First mammals",
+   "yearsAgo": 225000000.0,
+   "year": 0,
+   "anchor": "lifeevent:first_mammals",
+   "near": "",
+   "tier": "life",
+   "blurb": "Small, warm-blooded and nocturnal, they live in the dinosaurs' shadow."
+  },
+  {
+   "id": "flowers",
+   "name": "Flowers and fruit",
+   "yearsAgo": 130000000.0,
+   "year": 0,
+   "anchor": "lifeevent:first_flowers",
+   "near": "",
+   "tier": "life",
+   "blurb": "Plants pay animals to carry their pollen and seeds."
+  },
+  {
+   "id": "asteroid",
+   "name": "Asteroid",
+   "yearsAgo": 66000000.0,
+   "year": 0,
+   "anchor": "epoch:chicxulub",
+   "near": "",
+   "tier": "matter",
+   "blurb": "A rock 10 km wide strikes the Yucatan and shuts off the sunlight."
+  },
+  {
+   "id": "primates",
+   "name": "Primates",
+   "yearsAgo": 57000000.0,
+   "year": 0,
+   "anchor": "clade:primates",
+   "near": "",
+   "tier": "life",
+   "blurb": "Grasping hands, forward eyes and long childhoods in the trees."
+  },
+  {
+   "id": "grasslands",
+   "name": "Grasslands",
+   "yearsAgo": 20000000.0,
+   "year": 0,
+   "anchor": "lifeevent:grasslands_spread",
+   "near": "",
+   "tier": "life",
+   "blurb": "The climate dries and forests open into savanna."
+  },
+  {
+   "id": "upright",
+   "name": "Walking upright",
+   "yearsAgo": 7000000.0,
+   "year": 0,
+   "anchor": "lifeevent:first_hominins",
+   "near": "",
+   "tier": "life",
+   "blurb": "An African ape stands up, and its hands are free."
+  },
+  {
+   "id": "tools",
+   "name": "Stone tools",
+   "yearsAgo": 3300000.0,
+   "year": 0,
+   "anchor": "lifeevent:first_stone_tools",
+   "near": "",
+   "tier": "life",
+   "blurb": "A sharp edge opens meat and marrow."
+  },
+  {
+   "id": "ice_ages",
+   "name": "Ice ages",
+   "yearsAgo": 2580000.0,
+   "year": 0,
+   "anchor": "epoch:ice_ages",
+   "near": "",
+   "tier": "matter",
+   "blurb": "Climate swings between cold and warm, again and again."
+  },
+  {
+   "id": "fire",
+   "name": "Fire",
+   "yearsAgo": 1000000.0,
+   "year": 0,
+   "anchor": "lifeevent:control_of_fire",
+   "near": "",
+   "tier": "life",
+   "blurb": "Cooking gives more energy for less gut, and evenings to talk."
+  },
+  {
+   "id": "sapiens",
+   "name": "Homo sapiens",
+   "yearsAgo": 300000.0,
+   "year": 0,
+   "anchor": "lifeevent:homo_sapiens",
+   "near": "",
+   "tier": "life",
+   "blurb": "Language and shared culture: knowledge builds faster than genes change."
+  },
+  {
+   "id": "out_of_africa",
+   "name": "Out of Africa",
+   "yearsAgo": 70000.0,
+   "year": 0,
+   "anchor": "lifeevent:out_of_africa",
+   "near": "",
+   "tier": "life",
+   "blurb": "Bands of strangers who cooperate settle every continent."
+  },
+  {
+   "id": "warm_climate",
+   "name": "A steady climate",
+   "yearsAgo": 11700.0,
+   "year": 0,
+   "anchor": "epoch:holocene",
+   "near": "",
+   "tier": "matter",
+   "blurb": "The last ice age ends and the weather settles down."
+  },
+  {
+   "id": "farming",
+   "name": "Farming",
+   "yearsAgo": 11500.0,
+   "year": 0,
+   "anchor": "lifeevent:agriculture",
+   "near": "",
+   "tier": "life",
+   "blurb": "People plant grain and herd animals, and stay."
+  },
+  {
+   "id": "cities",
+   "name": "Cities and kings",
+   "yearsAgo": 5526,
+   "year": -3500,
+   "anchor": "",
+   "near": "civ:amorites",
+   "tier": "humans",
+   "blurb": "Stored grain feeds priests, smiths, soldiers and rulers."
+  },
+  {
+   "id": "writing",
+   "name": "Writing",
+   "yearsAgo": 5326,
+   "year": -3300,
+   "anchor": "",
+   "near": "civ:amorites",
+   "tier": "humans",
+   "blurb": "Marks on clay count grain, debts and taxes, then keep laws and stories."
+  },
+  {
+   "id": "bronze",
+   "name": "Bronze",
+   "yearsAgo": 5026,
+   "year": -3000,
+   "anchor": "",
+   "near": "civ:aegeans",
+   "tier": "humans",
+   "blurb": "Copper and tin, traded over long distances, arm a small elite."
+  },
+  {
+   "id": "written_law",
+   "name": "Written law",
+   "yearsAgo": 3780,
+   "year": -1754,
+   "anchor": "figure:hammurabi",
+   "near": "",
+   "tier": "humans",
+   "blurb": "Rules that outlive the ruler and bind strangers."
+  },
+  {
+   "id": "iron",
+   "name": "Iron",
+   "yearsAgo": 3226,
+   "year": -1200,
+   "anchor": "",
+   "near": "civ:hittites",
+   "tier": "humans",
+   "blurb": "A metal found almost everywhere puts tools and weapons in many hands."
+  },
+  {
+   "id": "coins",
+   "name": "Coins",
+   "yearsAgo": 2586,
+   "year": -560,
+   "anchor": "figure:croesus",
+   "near": "",
+   "tier": "humans",
+   "blurb": "Stamped metal lets strangers trade without trust."
+  },
+  {
+   "id": "ethics",
+   "name": "Universal ethics",
+   "yearsAgo": 2506,
+   "year": -480,
+   "anchor": "figure:buddha",
+   "near": "",
+   "tier": "humans",
+   "blurb": "From Greece to China, teachers ask how to live with everyone, not only kin."
+  },
+  {
+   "id": "rome",
+   "name": "Roman peace",
+   "yearsAgo": 2053,
+   "year": -27,
+   "anchor": "figure:augustus",
+   "near": "",
+   "tier": "humans",
+   "blurb": "One law, one sea and paved roads from Britain to Syria."
+  },
+  {
+   "id": "paper",
+   "name": "Paper",
+   "yearsAgo": 1921,
+   "year": 105,
+   "anchor": "figure:cai_lun",
+   "near": "",
+   "tier": "humans",
+   "blurb": "A cheap sheet to write on."
+  },
+  {
+   "id": "church",
+   "name": "Christian empire",
+   "yearsAgo": 1713,
+   "year": 313,
+   "anchor": "figure:constantine_the_great",
+   "near": "",
+   "tier": "humans",
+   "blurb": "A faith open to anyone becomes the empire's own."
+  },
+  {
+   "id": "islam",
+   "name": "Islam",
+   "yearsAgo": 1404,
+   "year": 622,
+   "anchor": "figure:muhammad",
+   "near": "",
+   "tier": "humans",
+   "blurb": "One faith and one language from Spain to Central Asia."
+  },
+  {
+   "id": "algebra",
+   "name": "Algebra",
+   "yearsAgo": 1206,
+   "year": 820,
+   "anchor": "figure:al_khwarizmi",
+   "near": "",
+   "tier": "humans",
+   "blurb": "Indian numerals and general rules for solving for the unknown."
+  },
+  {
+   "id": "mongols",
+   "name": "Mongol peace",
+   "yearsAgo": 820,
+   "year": 1206,
+   "anchor": "figure:genghis_khan",
+   "near": "",
+   "tier": "humans",
+   "blurb": "One power from China to the Black Sea opens Eurasia end to end."
+  },
+  {
+   "id": "plague",
+   "name": "Black Death",
+   "yearsAgo": 679,
+   "year": 1347,
+   "anchor": "",
+   "near": "civ:papacy",
+   "tier": "humans",
+   "blurb": "Plague kills about a third of Europe, and labour becomes dear."
+  },
+  {
+   "id": "printing",
+   "name": "Printing press",
+   "yearsAgo": 576,
+   "year": 1450,
+   "anchor": "figure:gutenberg",
+   "near": "",
+   "tier": "humans",
+   "blurb": "Ideas are copied faster than they can be banned."
+  },
+  {
+   "id": "americas",
+   "name": "Atlantic crossed",
+   "yearsAgo": 534,
+   "year": 1492,
+   "anchor": "figure:columbus",
+   "near": "",
+   "tier": "humans",
+   "blurb": "Two halves of humanity meet; crops, silver, disease and slaves cross the sea."
+  },
+  {
+   "id": "reformation",
+   "name": "Reformation",
+   "yearsAgo": 509,
+   "year": 1517,
+   "anchor": "figure:martin_luther",
+   "near": "",
+   "tier": "humans",
+   "blurb": "One monk's argument splits the church."
+  },
+  {
+   "id": "company",
+   "name": "Shareholder company",
+   "yearsAgo": 424,
+   "year": 1602,
+   "anchor": "",
+   "near": "civ:britain",
+   "tier": "humans",
+   "blurb": "Thousands of owners pool risk in a body that does not die with them."
+  },
+  {
+   "id": "science",
+   "name": "Science",
+   "yearsAgo": 339,
+   "year": 1687,
+   "anchor": "figure:isaac_newton",
+   "near": "",
+   "tier": "humans",
+   "blurb": "One set of laws for falling apples and orbiting moons, tested in public."
+  },
+  {
+   "id": "consent",
+   "name": "Rule by consent",
+   "yearsAgo": 337,
+   "year": 1689,
+   "anchor": "figure:john_locke",
+   "near": "",
+   "tier": "humans",
+   "blurb": "Power is lent by the governed and can be taken back."
+  },
+  {
+   "id": "steam",
+   "name": "Steam engine",
+   "yearsAgo": 257,
+   "year": 1769,
+   "anchor": "figure:james_watt",
+   "near": "",
+   "tier": "humans",
+   "blurb": "Coal does the work of muscles."
+  },
+  {
+   "id": "republic",
+   "name": "American republic",
+   "yearsAgo": 250,
+   "year": 1776,
+   "anchor": "figure:george_washington",
+   "near": "",
+   "tier": "humans",
+   "blurb": "A large country without a king, under a written constitution."
+  },
+  {
+   "id": "electricity",
+   "name": "Electricity",
+   "yearsAgo": 195,
+   "year": 1831,
+   "anchor": "figure:michael_faraday",
+   "near": "",
+   "tier": "humans",
+   "blurb": "A moving magnet makes a current."
+  },
+  {
+   "id": "railways",
+   "name": "Railways",
+   "yearsAgo": 196,
+   "year": 1830,
+   "anchor": "extractionevent:steam_railways",
+   "near": "",
+   "tier": "humans",
+   "blurb": "Iron roads join markets and armies."
+  },
+  {
+   "id": "germs",
+   "name": "Germ theory",
+   "yearsAgo": 164,
+   "year": 1862,
+   "anchor": "figure:louis_pasteur",
+   "near": "",
+   "tier": "humans",
+   "blurb": "Disease has a cause that can be washed, boiled and vaccinated away."
+  },
+  {
+   "id": "mass_production",
+   "name": "Mass production",
+   "yearsAgo": 113,
+   "year": 1913,
+   "anchor": "figure:henry_ford",
+   "near": "",
+   "tier": "humans",
+   "blurb": "The moving line makes goods cheap and wages high."
+  },
+  {
+   "id": "fertilizer",
+   "name": "Nitrogen from air",
+   "yearsAgo": 113,
+   "year": 1913,
+   "anchor": "",
+   "near": "civ:holy_roman_empire",
+   "tier": "humans",
+   "blurb": "Factories fix nitrogen and feed about half of everyone alive."
+  },
+  {
+   "id": "great_war",
+   "name": "First World War",
+   "yearsAgo": 112,
+   "year": 1914,
+   "anchor": "",
+   "near": "civ:holy_roman_empire",
+   "tier": "humans",
+   "blurb": "Alliances and timetables turn one murder into a world war."
+  },
+  {
+   "id": "communism",
+   "name": "Party state",
+   "yearsAgo": 109,
+   "year": 1917,
+   "anchor": "figure:lenin",
+   "near": "",
+   "tier": "humans",
+   "blurb": "One party takes the whole state and the whole economy."
+  },
+  {
+   "id": "world_war",
+   "name": "Second World War",
+   "yearsAgo": 87,
+   "year": 1939,
+   "anchor": "",
+   "near": "civ:holy_roman_empire",
+   "tier": "humans",
+   "blurb": "The deadliest contest of states in history."
+  },
+  {
+   "id": "dollar",
+   "name": "Dollar order",
+   "yearsAgo": 82,
+   "year": 1944,
+   "anchor": "",
+   "near": "civ:united_states",
+   "tier": "humans",
+   "blurb": "The one undamaged industrial power writes the rules of trade and money."
+  },
+  {
+   "id": "bomb",
+   "name": "Nuclear weapons",
+   "yearsAgo": 81,
+   "year": 1945,
+   "anchor": "figure:j_robert_oppenheimer",
+   "near": "",
+   "tier": "humans",
+   "blurb": "Each side can destroy the other, so neither moves first."
+  },
+  {
+   "id": "computer",
+   "name": "Computer",
+   "yearsAgo": 81,
+   "year": 1945,
+   "anchor": "figure:alan_turing",
+   "near": "",
+   "tier": "humans",
+   "blurb": "One machine that can follow any rules you can write down."
+  },
+  {
+   "id": "transistor",
+   "name": "Transistor",
+   "yearsAgo": 79,
+   "year": 1947,
+   "anchor": "",
+   "near": "civ:united_states",
+   "tier": "humans",
+   "blurb": "A switch without moving parts that halves in size every few years."
+  },
+  {
+   "id": "billions",
+   "name": "Billions of people",
+   "yearsAgo": 76,
+   "year": 1950,
+   "anchor": "",
+   "near": "civ:indians",
+   "tier": "humans",
+   "blurb": "Children survive, harvests grow, and humanity triples in a lifetime."
+  },
+  {
+   "id": "pill",
+   "name": "Planned births",
+   "yearsAgo": 66,
+   "year": 1960,
+   "anchor": "figure:betty_friedan",
+   "near": "",
+   "tier": "humans",
+   "blurb": "Women can plan when to have children, and so plan careers."
+  },
+  {
+   "id": "china_opens",
+   "name": "China opens",
+   "yearsAgo": 48,
+   "year": 1978,
+   "anchor": "figure:deng_xiaoping",
+   "near": "",
+   "tier": "humans",
+   "blurb": "A fifth of humanity joins the world market."
+  },
+  {
+   "id": "web",
+   "name": "World Wide Web",
+   "yearsAgo": 37,
+   "year": 1989,
+   "anchor": "figure:tim_berners_lee",
+   "near": "",
+   "tier": "humans",
+   "blurb": "Every page can point to every other."
+  },
+  {
+   "id": "smartphone",
+   "name": "Smartphone",
+   "yearsAgo": 19,
+   "year": 2007,
+   "anchor": "figure:steve_jobs",
+   "near": "",
+   "tier": "humans",
+   "blurb": "A computer, a camera and a map in every pocket."
+  },
+  {
+   "id": "feeds",
+   "name": "Social feeds",
+   "yearsAgo": 17,
+   "year": 2009,
+   "anchor": "",
+   "near": "civ:united_states",
+   "tier": "humans",
+   "blurb": "Everyone can be seen by everyone, and attention becomes a currency."
+  },
+  {
+   "id": "ai",
+   "name": "Machine intelligence",
+   "yearsAgo": 4,
+   "year": 2022,
+   "anchor": "",
+   "near": "civ:united_states",
+   "tier": "humans",
+   "blurb": "Machines trained on what people wrote answer in plain language."
+  },
+  {
+   "id": "now",
+   "name": "Now",
+   "yearsAgo": 0,
+   "year": 2026,
+   "anchor": "now",
+   "near": "",
+   "tier": "humans",
+   "blurb": "Eight billion people, one economy, one network."
+  }
+ ],
+ "links": [
+  {
+   "from": "big_bang",
+   "to": "nuclei",
+   "how": "For a few minutes everything was hot enough to fuse.",
+   "ref": "Planck 2018; Weinberg 1977",
+   "need": 0.95,
+   "law": "gravity_and_heat",
+   "lawP": 0.7
+  },
+  {
+   "from": "big_bang",
+   "to": "atoms",
+   "how": "Expansion cooled the glow until electrons could settle down.",
+   "ref": "Planck 2018",
+   "need": 0.95,
+   "law": "gravity_and_heat",
+   "lawP": 0.97
+  },
+  {
+   "from": "inflation",
+   "to": "milky_way",
+   "how": "Stretched quantum ripples became the dense spots where galaxies gathered.",
+   "ref": "Planck 2018",
+   "need": 0.87,
+   "law": "gravity_and_heat",
+   "lawP": 1.0
+  },
+  {
+   "from": "nuclei",
+   "to": "first_stars",
+   "how": "Hydrogen was the fuel. Gravity squeezed it until it burned.",
+   "ref": "Bromm & Larson 2004",
+   "need": 0.9,
+   "law": "gravity_and_heat",
+   "lawP": 0.99
+  },
+  {
+   "from": "atoms",
+   "to": "first_stars",
+   "how": "Freed from the grip of light, gas could fall into clumps.",
+   "ref": "Bromm & Larson 2004",
+   "need": 0.85,
+   "law": "gravity_and_heat",
+   "lawP": 1.0
+  },
+  {
+   "from": "first_stars",
+   "to": "heavy_elements",
+   "how": "Stars forge carbon, oxygen and iron, then burst and scatter them.",
+   "ref": "Burbidge et al. 1957",
+   "need": 0.92,
+   "law": "gravity_and_heat",
+   "lawP": 0.87
+  },
+  {
+   "from": "first_stars",
+   "to": "milky_way",
+   "how": "Stars and gas gathered in dark-matter halos and merged.",
+   "ref": "Helmi 2020",
+   "need": 0.34,
+   "law": "gravity_and_heat",
+   "lawP": 1.0
+  },
+  {
+   "from": "heavy_elements",
+   "to": "solar_system",
+   "how": "Dead stars had salted the gas with rock and metal.",
+   "ref": "Burbidge et al. 1957",
+   "need": 0.9,
+   "law": "gravity_and_heat",
+   "lawP": 0.72
+  },
+  {
+   "from": "milky_way",
+   "to": "solar_system",
+   "how": "The galaxy's disk held the cold cloud the Sun fell out of.",
+   "ref": "Helmi 2020",
+   "need": 0.73,
+   "law": "gravity_and_heat",
+   "lawP": 1.0
+  },
+  {
+   "from": "solar_system",
+   "to": "earth",
+   "how": "Grains stuck, collided and grew into planets.",
+   "ref": "Chambers 2004",
+   "need": 0.93,
+   "law": "gravity_and_heat",
+   "lawP": 1.0
+  },
+  {
+   "from": "earth",
+   "to": "moon",
+   "how": "A crowded young system meant giant collisions.",
+   "ref": "Canup & Asphaug 2001",
+   "need": 0.55,
+   "law": "gravity_and_heat",
+   "lawP": 0.93
+  },
+  {
+   "from": "earth",
+   "to": "oceans",
+   "how": "Steam from the molten planet rained out as the crust cooled.",
+   "ref": "Wilde et al. 2001",
+   "need": 0.86,
+   "law": "gravity_and_heat",
+   "lawP": 1.0
+  },
+  {
+   "from": "oceans",
+   "to": "life",
+   "how": "Liquid water let chemistry run until it copied itself.",
+   "ref": "Lane 2015",
+   "need": 0.88,
+   "law": "chemistry",
+   "lawP": 0.97
+  },
+  {
+   "from": "moon",
+   "to": "life",
+   "how": "Tides and a steady tilt kept the shores rhythmic and the climate mild.",
+   "ref": "Lathe 2004 (debated)",
+   "need": 0.57,
+   "law": "gravity_and_heat",
+   "lawP": 0.87
+  },
+  {
+   "from": "life",
+   "to": "photosynthesis",
+   "how": "Cells that ate sunlight never ran out of food.",
+   "ref": "Lane 2002",
+   "need": 0.81,
+   "law": "energy_capture",
+   "lawP": 0.94
+  },
+  {
+   "from": "photosynthesis",
+   "to": "oxygen",
+   "how": "The waste of microbes filled the sky.",
+   "ref": "Lyons et al. 2014",
+   "need": 0.95,
+   "law": "chemistry",
+   "lawP": 0.75
+  },
+  {
+   "from": "oxygen",
+   "to": "complex_cells",
+   "how": "Burning food with oxygen yields far more energy.",
+   "ref": "Lane 2015",
+   "need": 0.77,
+   "law": "energy_capture",
+   "lawP": 0.79
+  },
+  {
+   "from": "complex_cells",
+   "to": "bodies",
+   "how": "Energy-rich cells could specialise and live as one.",
+   "ref": "Lane 2015",
+   "need": 0.86,
+   "law": "cooperation_and_trade",
+   "lawP": 0.95
+  },
+  {
+   "from": "snowball",
+   "to": "animals",
+   "how": "The thaw fertilised the seas, and oxygen rose.",
+   "ref": "Knoll 2003",
+   "need": 0.72,
+   "law": "chemistry",
+   "lawP": 0.52
+  },
+  {
+   "from": "bodies",
+   "to": "animals",
+   "how": "Once some bodies hunted, all the rest needed shells, eyes and speed.",
+   "ref": "Knoll 2003",
+   "need": 0.86,
+   "law": "natural_selection",
+   "lawP": 0.71
+  },
+  {
+   "from": "oxygen",
+   "to": "land_plants",
+   "how": "Oxygen made the ozone shield that let life leave the water.",
+   "ref": "Lane 2002",
+   "need": 0.89,
+   "law": "chemistry",
+   "lawP": 0.62
+  },
+  {
+   "from": "animals",
+   "to": "four_legs",
+   "how": "Backbones that began in the sea later carried bodies ashore.",
+   "ref": "Shubin 2008",
+   "need": 0.64,
+   "law": "natural_selection",
+   "lawP": 0.97
+  },
+  {
+   "from": "land_plants",
+   "to": "four_legs",
+   "how": "Plants built the soil, the shade and the food that animals followed.",
+   "ref": "Shubin 2008",
+   "need": 0.75,
+   "law": "energy_capture",
+   "lawP": 0.52
+  },
+  {
+   "from": "four_legs",
+   "to": "mammals",
+   "how": "The first walkers' heirs split into reptiles and our own line.",
+   "ref": "Brusatte 2022",
+   "need": 0.87,
+   "law": "natural_selection",
+   "lawP": 0.99
+  },
+  {
+   "from": "great_dying",
+   "to": "mammals",
+   "how": "The survivors were small, warm and awake at night.",
+   "ref": "Brusatte 2022",
+   "need": 0.67,
+   "law": "natural_selection",
+   "lawP": 0.92
+  },
+  {
+   "from": "land_plants",
+   "to": "flowers",
+   "how": "Plants on land learned to trade: nectar and fruit for transport.",
+   "ref": "Sussman 1991",
+   "need": 0.84,
+   "law": "cooperation_and_trade",
+   "lawP": 0.99
+  },
+  {
+   "from": "asteroid",
+   "to": "primates",
+   "how": "With the dinosaurs gone, small mammals grew into their places.",
+   "ref": "Alvarez et al. 1980; Brusatte 2022",
+   "need": 0.7,
+   "law": "chance_disaster",
+   "lawP": 0.62
+  },
+  {
+   "from": "mammals",
+   "to": "primates",
+   "how": "Warm blood, milk and a big brain were already there.",
+   "ref": "Brusatte 2022",
+   "need": 0.75,
+   "law": "natural_selection",
+   "lawP": 0.94
+  },
+  {
+   "from": "flowers",
+   "to": "primates",
+   "how": "Fruit and insects in the trees rewarded hands and colour vision.",
+   "ref": "Sussman 1991",
+   "need": 0.75,
+   "law": "natural_selection",
+   "lawP": 0.9
+  },
+  {
+   "from": "grasslands",
+   "to": "upright",
+   "how": "As forests thinned, apes that walked could cross open ground.",
+   "ref": "Potts 1998",
+   "need": 0.81,
+   "law": "natural_selection",
+   "lawP": 1.0
+  },
+  {
+   "from": "primates",
+   "to": "upright",
+   "how": "Hands made for branches could carry and make.",
+   "ref": "Shubin 2008",
+   "need": 0.77,
+   "law": "natural_selection",
+   "lawP": 0.97
+  },
+  {
+   "from": "upright",
+   "to": "tools",
+   "how": "Walking on two legs freed the hands.",
+   "ref": "Harmand et al. 2015",
+   "need": 0.85,
+   "law": "natural_selection",
+   "lawP": 0.52
+  },
+  {
+   "from": "tools",
+   "to": "fire",
+   "how": "Meat and marrow fed the larger brain that tamed fire.",
+   "ref": "Wrangham 2009",
+   "need": 0.69,
+   "law": "energy_capture",
+   "lawP": 0.77
+  },
+  {
+   "from": "fire",
+   "to": "sapiens",
+   "how": "Cooked food took over the gut's work, and brains took the energy.",
+   "ref": "Wrangham 2009",
+   "need": 0.77,
+   "law": "energy_capture",
+   "lawP": 0.73
+  },
+  {
+   "from": "ice_ages",
+   "to": "sapiens",
+   "how": "Swinging climates rewarded minds that could plan and adapt.",
+   "ref": "Potts 1998",
+   "need": 0.6,
+   "law": "natural_selection",
+   "lawP": 0.84
+  },
+  {
+   "from": "sapiens",
+   "to": "out_of_africa",
+   "how": "Language let strangers cooperate, so bands could go anywhere.",
+   "ref": "Boyd & Richerson 2005",
+   "need": 0.88,
+   "law": "cooperation_and_trade",
+   "lawP": 0.96
+  },
+  {
+   "from": "out_of_africa",
+   "to": "farming",
+   "how": "People were everywhere when the weather settled; farming began many times.",
+   "ref": "Diamond 1997",
+   "need": 0.48,
+   "law": "natural_selection",
+   "lawP": 0.35
+  },
+  {
+   "from": "warm_climate",
+   "to": "farming",
+   "how": "A steady climate made planting worth the wait.",
+   "ref": "Richerson, Boyd & Bettinger 2001",
+   "need": 0.88,
+   "law": "energy_capture",
+   "lawP": 0.63
+  },
+  {
+   "from": "farming",
+   "to": "cities",
+   "how": "Stored grain fed people who did not farm.",
+   "ref": "Diamond 1997",
+   "need": 0.92,
+   "law": "hierarchy_and_rule",
+   "lawP": 0.59
+  },
+  {
+   "from": "cities",
+   "to": "writing",
+   "how": "Temples had to count grain, debts and taxes.",
+   "ref": "Schmandt-Besserat 1992",
+   "need": 0.82,
+   "law": "hierarchy_and_rule",
+   "lawP": 0.91
+  },
+  {
+   "from": "cities",
+   "to": "bronze",
+   "how": "Rulers could pay for smiths and for tin from far away.",
+   "ref": "Diamond 1997",
+   "need": 0.87,
+   "law": "hierarchy_and_rule",
+   "lawP": 0.52
+  },
+  {
+   "from": "writing",
+   "to": "written_law",
+   "how": "A rule on stone outlives the ruler.",
+   "ref": "Roth 1997",
+   "need": 0.82,
+   "law": "hierarchy_and_rule",
+   "lawP": 0.96
+  },
+  {
+   "from": "bronze",
+   "to": "iron",
+   "how": "When the tin trade collapsed, smiths turned to the metal under their feet.",
+   "ref": "Cline 2014",
+   "need": 0.51,
+   "law": "chance_disaster",
+   "lawP": 0.83
+  },
+  {
+   "from": "iron",
+   "to": "coins",
+   "how": "More land under the plough and more soldiers to pay: markets grew.",
+   "ref": "Graeber 2011",
+   "need": 0.57,
+   "law": "cooperation_and_trade",
+   "lawP": 0.78
+  },
+  {
+   "from": "coins",
+   "to": "ethics",
+   "how": "Markets of strangers raised the question of how to treat strangers.",
+   "ref": "Graeber 2011; Bellah 2011",
+   "need": 0.58,
+   "law": "cooperation_and_trade",
+   "lawP": 0.97
+  },
+  {
+   "from": "writing",
+   "to": "ethics",
+   "how": "Written down, ideas could be argued with across generations.",
+   "ref": "Bellah 2011",
+   "need": 0.74,
+   "law": "imitation_of_ideas",
+   "lawP": 0.99
+  },
+  {
+   "from": "iron",
+   "to": "rome",
+   "how": "Iron armed citizen armies large enough to hold a sea.",
+   "ref": "Diamond 1997",
+   "need": 0.79,
+   "law": "rivalry_and_war",
+   "lawP": 0.55
+  },
+  {
+   "from": "written_law",
+   "to": "rome",
+   "how": "One written law could govern many peoples.",
+   "ref": "Bellah 2011",
+   "need": 0.81,
+   "law": "hierarchy_and_rule",
+   "lawP": 1.0
+  },
+  {
+   "from": "ethics",
+   "to": "church",
+   "how": "A message for everyone could bind an empire of strangers.",
+   "ref": "Stark 1996",
+   "need": 0.5,
+   "law": "hierarchy_and_rule",
+   "lawP": 0.48
+  },
+  {
+   "from": "rome",
+   "to": "church",
+   "how": "Roman roads and one sea carried it.",
+   "ref": "Stark 1996",
+   "need": 0.77,
+   "law": "cooperation_and_trade",
+   "lawP": 0.52
+  },
+  {
+   "from": "church",
+   "to": "islam",
+   "how": "One God for all peoples was already the idea of the age.",
+   "ref": "Bellah 2011",
+   "need": 0.44,
+   "law": "imitation_of_ideas",
+   "lawP": 0.99
+  },
+  {
+   "from": "islam",
+   "to": "algebra",
+   "how": "One language gathered Greek, Persian and Indian learning.",
+   "ref": "Gutas 1998",
+   "need": 0.76,
+   "law": "imitation_of_ideas",
+   "lawP": 0.64
+  },
+  {
+   "from": "mongols",
+   "to": "plague",
+   "how": "The peace that let caravans cross Asia let plague cross too.",
+   "ref": "McNeill 1976",
+   "need": 0.75,
+   "law": "cooperation_and_trade",
+   "lawP": 0.73
+  },
+  {
+   "from": "paper",
+   "to": "printing",
+   "how": "Without cheap paper there is nothing worth printing on.",
+   "ref": "Eisenstein 1979",
+   "need": 0.85,
+   "law": "imitation_of_ideas",
+   "lawP": 0.66
+  },
+  {
+   "from": "plague",
+   "to": "printing",
+   "how": "With labour scarce, machines that saved it began to pay.",
+   "ref": "Herlihy 1997",
+   "need": 0.53,
+   "law": "natural_selection",
+   "lawP": 0.31
+  },
+  {
+   "from": "mongols",
+   "to": "americas",
+   "how": "Tales of Asia's wealth sent Europeans looking for a way by sea.",
+   "ref": "McNeill 1976",
+   "need": 0.64,
+   "law": "imitation_of_ideas",
+   "lawP": 0.85
+  },
+  {
+   "from": "printing",
+   "to": "reformation",
+   "how": "Luther's arguments outran the bishops.",
+   "ref": "Eisenstein 1979",
+   "need": 0.84,
+   "law": "imitation_of_ideas",
+   "lawP": 0.97
+  },
+  {
+   "from": "printing",
+   "to": "science",
+   "how": "Scholars far apart could check the same page and correct it.",
+   "ref": "Eisenstein 1979",
+   "need": 0.79,
+   "law": "imitation_of_ideas",
+   "lawP": 0.91
+  },
+  {
+   "from": "algebra",
+   "to": "science",
+   "how": "Numerals and equations gave nature a language.",
+   "ref": "Gutas 1998",
+   "need": 0.7,
+   "law": "imitation_of_ideas",
+   "lawP": 0.95
+  },
+  {
+   "from": "americas",
+   "to": "company",
+   "how": "Ocean trade was too risky for one purse, so thousands bought shares.",
+   "ref": "Micklethwait & Wooldridge 2003",
+   "need": 0.7,
+   "law": "cooperation_and_trade",
+   "lawP": 0.98
+  },
+  {
+   "from": "reformation",
+   "to": "consent",
+   "how": "Wars over faith taught Europe to limit what rulers may command.",
+   "ref": "Skinner 1978",
+   "need": 0.61,
+   "law": "rivalry_and_war",
+   "lawP": 0.61
+  },
+  {
+   "from": "science",
+   "to": "steam",
+   "how": "Pressure, vacuum and measurement turned craft into engineering.",
+   "ref": "Mokyr 2016",
+   "need": 0.57,
+   "law": "energy_capture",
+   "lawP": 0.73
+  },
+  {
+   "from": "company",
+   "to": "steam",
+   "how": "Investors could back machines, not only voyages.",
+   "ref": "Allen 2009",
+   "need": 0.47,
+   "law": "cooperation_and_trade",
+   "lawP": 0.77
+  },
+  {
+   "from": "americas",
+   "to": "steam",
+   "how": "Atlantic trade raised wages in Britain, where coal was cheap.",
+   "ref": "Allen 2009",
+   "need": 0.65,
+   "law": "cooperation_and_trade",
+   "lawP": 0.82
+  },
+  {
+   "from": "consent",
+   "to": "republic",
+   "how": "The colonists built a state on the argument.",
+   "ref": "Bailyn 1967",
+   "need": 0.86,
+   "law": "hierarchy_and_rule",
+   "lawP": 0.67
+  },
+  {
+   "from": "americas",
+   "to": "republic",
+   "how": "Settlers an ocean away learned to govern themselves.",
+   "ref": "Bailyn 1967",
+   "need": 0.87,
+   "law": "hierarchy_and_rule",
+   "lawP": 0.72
+  },
+  {
+   "from": "steam",
+   "to": "railways",
+   "how": "Put the engine on wheels.",
+   "ref": "Allen 2009",
+   "need": 0.86,
+   "law": "imitation_of_ideas",
+   "lawP": 0.52
+  },
+  {
+   "from": "science",
+   "to": "electricity",
+   "how": "Experiment showed that magnets and currents are one thing.",
+   "ref": "Mokyr 2016",
+   "need": 0.32,
+   "law": "gravity_and_heat",
+   "lawP": 0.46
+  },
+  {
+   "from": "science",
+   "to": "germs",
+   "how": "The microscope and the controlled trial found the culprit.",
+   "ref": "Mokyr 2016",
+   "need": 0.51,
+   "law": "imitation_of_ideas",
+   "lawP": 0.84
+  },
+  {
+   "from": "electricity",
+   "to": "mass_production",
+   "how": "Electric motors let the line move and the worker stand still.",
+   "ref": "David 1990",
+   "need": 0.83,
+   "law": "energy_capture",
+   "lawP": 0.83
+  },
+  {
+   "from": "republic",
+   "to": "mass_production",
+   "how": "One vast free market rewarded whoever made things cheapest.",
+   "ref": "Chandler 1977",
+   "need": 0.48,
+   "law": "rivalry_and_war",
+   "lawP": 0.44
+  },
+  {
+   "from": "electricity",
+   "to": "fertilizer",
+   "how": "Cheap power and high-pressure chemistry fixed nitrogen from the air.",
+   "ref": "Smil 2001",
+   "need": 0.86,
+   "law": "chemistry",
+   "lawP": 0.95
+  },
+  {
+   "from": "railways",
+   "to": "great_war",
+   "how": "Mobilisation by timetable could not be stopped once begun.",
+   "ref": "Taylor 1969",
+   "need": 0.77,
+   "law": "rivalry_and_war",
+   "lawP": 0.49
+  },
+  {
+   "from": "great_war",
+   "to": "communism",
+   "how": "Defeat and hunger broke the Russian state.",
+   "ref": "Tooze 2014",
+   "need": 0.73,
+   "law": "chance_disaster",
+   "lawP": 0.56
+  },
+  {
+   "from": "great_war",
+   "to": "world_war",
+   "how": "An unfinished peace and a ruined economy brought revenge to power.",
+   "ref": "Tooze 2014",
+   "need": 0.78,
+   "law": "rivalry_and_war",
+   "lawP": 1.0
+  },
+  {
+   "from": "mass_production",
+   "to": "world_war",
+   "how": "Factories could now arm millions.",
+   "ref": "Tooze 2006",
+   "need": 0.75,
+   "law": "rivalry_and_war",
+   "lawP": 0.71
+  },
+  {
+   "from": "world_war",
+   "to": "dollar",
+   "how": "It left one industrial power standing and the rest in its debt.",
+   "ref": "Eichengreen 2011",
+   "need": 0.83,
+   "law": "rivalry_and_war",
+   "lawP": 0.7
+  },
+  {
+   "from": "world_war",
+   "to": "bomb",
+   "how": "Fear that the enemy would build it first paid for it.",
+   "ref": "Rhodes 1986",
+   "need": 0.73,
+   "law": "rivalry_and_war",
+   "lawP": 1.0
+  },
+  {
+   "from": "science",
+   "to": "bomb",
+   "how": "Physicists knew how much energy sits in mass.",
+   "ref": "Rhodes 1986",
+   "need": 0.42,
+   "law": "energy_capture",
+   "lawP": 0.52
+  },
+  {
+   "from": "world_war",
+   "to": "computer",
+   "how": "Codes and gunnery paid for the first electronic computers.",
+   "ref": "Dyson 2012",
+   "need": 0.61,
+   "law": "rivalry_and_war",
+   "lawP": 1.0
+  },
+  {
+   "from": "algebra",
+   "to": "computer",
+   "how": "A procedure anyone can follow is one a machine can follow.",
+   "ref": "Dyson 2012",
+   "need": 0.48,
+   "law": "imitation_of_ideas",
+   "lawP": 0.76
+  },
+  {
+   "from": "electricity",
+   "to": "transistor",
+   "how": "Switches made from electrons, with nothing that moves.",
+   "ref": "Miller 2022",
+   "need": 0.59,
+   "law": "imitation_of_ideas",
+   "lawP": 0.4
+  },
+  {
+   "from": "bomb",
+   "to": "transistor",
+   "how": "Missiles needed tiny electronics and bought the first chips.",
+   "ref": "Miller 2022",
+   "need": 0.51,
+   "law": "rivalry_and_war",
+   "lawP": 0.93
+  },
+  {
+   "from": "germs",
+   "to": "billions",
+   "how": "Clean water, vaccines and soap kept children alive.",
+   "ref": "Deaton 2013",
+   "need": 0.89,
+   "law": "imitation_of_ideas",
+   "lawP": 0.66
+  },
+  {
+   "from": "fertilizer",
+   "to": "billions",
+   "how": "Harvests grew faster than people.",
+   "ref": "Smil 2001",
+   "need": 0.9,
+   "law": "energy_capture",
+   "lawP": 0.63
+  },
+  {
+   "from": "germs",
+   "to": "pill",
+   "how": "When children survive, families choose to have fewer.",
+   "ref": "Deaton 2013",
+   "need": 0.61,
+   "law": "natural_selection",
+   "lawP": 0.75
+  },
+  {
+   "from": "mass_production",
+   "to": "pill",
+   "how": "Offices and machines paid women for work that did not need muscle.",
+   "ref": "Goldin & Katz 2002",
+   "need": 0.69,
+   "law": "cooperation_and_trade",
+   "lawP": 0.49
+  },
+  {
+   "from": "communism",
+   "to": "china_opens",
+   "how": "The plan failed so badly that the party tried markets.",
+   "ref": "Vogel 2011",
+   "need": 0.74,
+   "law": "hierarchy_and_rule",
+   "lawP": 0.42
+  },
+  {
+   "from": "dollar",
+   "to": "china_opens",
+   "how": "Open seas and open markets let a poor country grow by selling.",
+   "ref": "Vogel 2011",
+   "need": 0.57,
+   "law": "cooperation_and_trade",
+   "lawP": 1.0
+  },
+  {
+   "from": "computer",
+   "to": "web",
+   "how": "Machines that follow rules could be taught to talk to each other.",
+   "ref": "Abbate 1999",
+   "need": 0.77,
+   "law": "cooperation_and_trade",
+   "lawP": 0.76
+  },
+  {
+   "from": "bomb",
+   "to": "web",
+   "how": "The network was first built with Cold War research money.",
+   "ref": "Abbate 1999",
+   "need": 0.51,
+   "law": "rivalry_and_war",
+   "lawP": 0.97
+  },
+  {
+   "from": "transistor",
+   "to": "smartphone",
+   "how": "Sixty years of halving put a computer in a pocket.",
+   "ref": "Miller 2022",
+   "need": 0.9,
+   "law": "imitation_of_ideas",
+   "lawP": 0.88
+  },
+  {
+   "from": "web",
+   "to": "smartphone",
+   "how": "There was already a world to connect to.",
+   "ref": "Isaacson 2011",
+   "need": 0.58,
+   "law": "cooperation_and_trade",
+   "lawP": 0.54
+  },
+  {
+   "from": "china_opens",
+   "to": "smartphone",
+   "how": "Factories in China could make them by the hundred million.",
+   "ref": "Miller 2022",
+   "need": 0.74,
+   "law": "cooperation_and_trade",
+   "lawP": 0.93
+  },
+  {
+   "from": "smartphone",
+   "to": "feeds",
+   "how": "A camera and an audience in every pocket.",
+   "ref": "Haidt 2024",
+   "need": 0.83,
+   "law": "cooperation_and_trade",
+   "lawP": 0.4
+  },
+  {
+   "from": "web",
+   "to": "feeds",
+   "how": "Pages by everyone needed something to rank them.",
+   "ref": "Haidt 2024",
+   "need": 0.8,
+   "law": "natural_selection",
+   "lawP": 0.42
+  },
+  {
+   "from": "transistor",
+   "to": "ai",
+   "how": "Chips made for games turned out to be made for learning.",
+   "ref": "Miller 2022",
+   "need": 0.76,
+   "law": "imitation_of_ideas",
+   "lawP": 0.87
+  },
+  {
+   "from": "web",
+   "to": "ai",
+   "how": "Billions of pages became the textbook.",
+   "ref": "Kaplan et al. 2020",
+   "need": 0.79,
+   "law": "imitation_of_ideas",
+   "lawP": 0.83
+  },
+  {
+   "from": "computer",
+   "to": "ai",
+   "how": "Turing asked whether machines can think, and how we would know.",
+   "ref": "Turing 1950",
+   "need": 0.79,
+   "law": "imitation_of_ideas",
+   "lawP": 0.96
+  },
+  {
+   "from": "ai",
+   "to": "now",
+   "how": "Work that needed a mind can be bought by the word.",
+   "ref": "Eloundou et al. 2023",
+   "need": 0.41,
+   "law": "cooperation_and_trade",
+   "lawP": 0.91
+  },
+  {
+   "from": "feeds",
+   "to": "now",
+   "how": "Fame and money now move at the speed of a feed.",
+   "ref": "Haidt 2024",
+   "need": 0.71,
+   "law": "cooperation_and_trade",
+   "lawP": 0.54
+  },
+  {
+   "from": "china_opens",
+   "to": "now",
+   "how": "Two economic powers answer each other move for move.",
+   "ref": "Vogel 2011",
+   "need": 0.74,
+   "law": "cooperation_and_trade",
+   "lawP": 0.81
+  },
+  {
+   "from": "dollar",
+   "to": "now",
+   "how": "Most of the world still borrows, saves and trades in dollars.",
+   "ref": "Eichengreen 2011",
+   "need": 0.72,
+   "law": "hierarchy_and_rule",
+   "lawP": 0.63
+  },
+  {
+   "from": "billions",
+   "to": "now",
+   "how": "More people are alive than ever, and most of them are in Asia and Africa.",
+   "ref": "UN WPP 2024",
+   "need": 0.9,
+   "law": "cooperation_and_trade",
+   "lawP": 0.58
+  },
+  {
+   "from": "pill",
+   "to": "now",
+   "how": "Women earn, choose and lead, and families are small.",
+   "ref": "Goldin & Katz 2002",
+   "need": 0.66,
+   "law": "cooperation_and_trade",
+   "lawP": 0.75
+  },
+  {
+   "from": "bomb",
+   "to": "now",
+   "how": "Great powers compete with tariffs and chips, not with armies.",
+   "ref": "Schelling 1966",
+   "need": 0.52,
+   "law": "cooperation_and_trade",
+   "lawP": 0.62
+  }
+ ]
+}

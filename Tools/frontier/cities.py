@@ -1,0 +1,28 @@
+"""Cities whose lights carry the high ground: (zone, name, longitude, latitude, weight). The weights are rough (assumed): where a land's rich
+live. A weight of 1 is the land's highest range; the app names the peaks in this order."""
+CITIES = [
+    ("USA", "New York", -74.0, 40.8, 1.0), ("USA", "San Francisco Bay", -122.2, 37.6, .97), ("USA", "Los Angeles", -118.2, 34.1, .88), ("USA", "Chicago", -87.8, 41.9, .78), ("USA", "Houston", -95.5, 29.8, .74), ("USA", "Dallas", -96.9, 32.8, .72),
+    ("USA", "Seattle", -122.2, 47.6, .76), ("USA", "Boston", -71.2, 42.3, .74), ("USA", "Miami", -80.4, 25.9, .78), ("USA", "Washington", -77.1, 38.9, .72), ("USA", "Austin", -97.8, 30.3, .66), ("USA", "Atlanta", -84.4, 33.8, .60),
+    ("USA", "Denver", -105.0, 39.7, .60), ("USA", "Phoenix", -112.0, 33.5, .55), ("USA", "Las Vegas", -115.1, 36.2, .48), ("USA", "Minneapolis", -93.3, 45.0, .52), ("USA", "Omaha", -96.0, 41.3, .46), ("USA", "Bentonville", -94.2, 36.4, .46),
+    ("USA", "Detroit", -83.3, 42.4, .48), ("USA", "Nashville", -86.8, 36.2, .46),
+    ("CAN", "Toronto", -79.6, 43.8, 1.0), ("CAN", "Vancouver", -122.6, 49.4, .72), ("CAN", "Montreal", -73.7, 45.6, .7), ("CAN", "Calgary", -114.1, 51.1, .6),
+    ("MEX", "Mexico City", -99.1, 19.4, 1.0), ("MEX", "Monterrey", -100.3, 25.7, .72), ("MEX", "Guadalajara", -103.3, 20.7, .55),
+    ("LAC", "Buenos Aires", -58.8, -34.6, 1.0), ("LAC", "Santiago", -70.7, -33.4, .95), ("LAC", "Bogotá", -74.1, 4.7, .8), ("LAC", "Lima", -76.7, -12.0, .75), ("LAC", "Panama City", -79.6, 9.0, .62), ("LAC", "Santo Domingo", -70.0, 18.6, .55), ("LAC", "San Juan", -66.3, 18.3, .55),
+    ("BRA", "São Paulo", -46.7, -23.4, 1.0), ("BRA", "Rio de Janeiro", -43.4, -22.8, .72), ("BRA", "Brasília", -47.9, -15.8, .5),
+    ("GBR", "London", -.2, 51.5, 1.0), ("GBR", "Edinburgh", -3.4, 55.9, .42), ("GBR", "Manchester", -2.2, 53.5, .42),
+    ("EU27", "Paris", 2.4, 48.8, 1.0), ("EU27", "Munich", 11.5, 48.1, .82), ("EU27", "Milan", 9.2, 45.5, .84), ("EU27", "Frankfurt", 8.6, 50.1, .78), ("EU27", "Amsterdam", 4.9, 52.2, .74), ("EU27", "Madrid", -3.7, 40.4, .72), ("EU27", "Stockholm", 17.7, 59.3, .62),
+    ("EU27", "Berlin", 13.4, 52.5, .56), ("EU27", "Rome", 12.6, 41.9, .56), ("EU27", "Vienna", 16.3, 48.2, .52), ("EU27", "Barcelona", 2.0, 41.5, .55), ("EU27", "Copenhagen", 12.0, 55.6, .5), ("EU27", "Dublin", -6.5, 53.3, .48), ("EU27", "Warsaw", 21.0, 52.2, .45),
+    ("REU", "Istanbul", 28.7, 41.1, 1.0), ("REU", "Ankara", 32.8, 39.9, .5), ("REU", "Kyiv", 30.5, 50.4, .62), ("REU", "Almaty", 76.9, 43.4, .55), ("REU", "Baku", 49.6, 40.4, .5),
+    ("AFR", "Johannesburg", 28.0, -26.2, 1.0), ("AFR", "Cape Town", 18.7, -33.8, .82), ("AFR", "Cairo", 31.2, 30.0, .9), ("AFR", "Lagos", 3.5, 6.7, .86), ("AFR", "Casablanca", -7.4, 33.4, .66), ("AFR", "Nairobi", 36.8, -1.3, .62), ("AFR", "Accra", -.2, 5.8, .5), ("AFR", "Addis Ababa", 38.7, 9.0, .45), ("AFR", "Algiers", 3.1, 36.5, .5),
+    ("MEA", "Dubai", 55.3, 25.0, 1.0), ("MEA", "Tel Aviv", 34.95, 32.0, .95), ("MEA", "Doha", 51.4, 25.3, .8), ("MEA", "Tehran", 51.4, 35.7, .72), ("MEA", "Baghdad", 44.4, 33.3, .45),
+    ("SAU", "Riyadh", 46.7, 24.7, 1.0), ("SAU", "Jeddah", 39.4, 21.6, .74),
+    ("RUS", "Moscow", 37.6, 55.7, 1.0), ("RUS", "Saint Petersburg", 30.5, 59.8, .6), ("RUS", "Yekaterinburg", 60.6, 56.8, .42),
+    ("IND", "Mumbai", 73.0, 19.1, 1.0), ("IND", "Delhi", 77.2, 28.6, .92), ("IND", "Bengaluru", 77.6, 13.0, .8), ("IND", "Hyderabad", 78.5, 17.4, .7), ("IND", "Ahmedabad", 72.6, 23.0, .62), ("IND", "Chennai", 80.0, 13.1, .55), ("IND", "Kolkata", 88.2, 22.8, .55), ("IND", "Pune", 73.9, 18.5, .55),
+    ("SAS", "Karachi", 67.2, 25.0, 1.0), ("SAS", "Lahore", 74.2, 31.5, .85), ("SAS", "Dhaka", 90.4, 23.8, .92), ("SAS", "Colombo", 80.1, 6.95, .6),
+    ("CHN", "Shanghai", 121.2, 31.2, 1.0), ("CHN", "Beijing", 116.4, 39.9, .98), ("CHN", "Shenzhen", 113.9, 22.8, .96), ("CHN", "Hangzhou", 120.0, 30.2, .82), ("CHN", "Guangzhou", 113.2, 23.2, .74), ("CHN", "Chengdu", 104.1, 30.7, .56), ("CHN", "Chongqing", 106.5, 29.6, .46), ("CHN", "Wuhan", 114.3, 30.6, .46), ("CHN", "Tianjin", 117.2, 39.1, .5), ("CHN", "Xi'an", 108.9, 34.3, .4),
+    ("SEA", "Singapore", 103.6, 1.8, 1.0), ("SEA", "Jakarta", 106.8, -6.4, .86), ("SEA", "Bangkok", 100.6, 13.9, .78), ("SEA", "Kuala Lumpur", 101.7, 3.2, .68), ("SEA", "Manila", 121.0, 14.8, .7), ("SEA", "Ho Chi Minh City", 106.7, 11.0, .66),
+    ("TWN", "Taipei", 121.4, 24.95, 1.0), ("TWN", "Hsinchu", 120.9, 24.6, .8),
+    ("KOR", "Seoul", 127.0, 37.5, 1.0), ("KOR", "Busan", 128.9, 35.3, .55),
+    ("JPN", "Tokyo", 139.6, 35.8, 1.0), ("JPN", "Osaka", 135.5, 34.8, .7), ("JPN", "Nagoya", 136.9, 35.2, .56), ("JPN", "Fukuoka", 130.6, 33.5, .4), ("JPN", "Sapporo", 141.4, 43.1, .3),
+    ("OCE", "Sydney", 150.8, -33.8, 1.0), ("OCE", "Melbourne", 145.1, -37.7, .85), ("OCE", "Perth", 116.1, -31.9, .6), ("OCE", "Brisbane", 152.7, -27.5, .55),
+]

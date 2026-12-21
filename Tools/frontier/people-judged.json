@@ -1,0 +1,7520 @@
+{
+"selenagomez": {
+"name": "Selena Gomez",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.69
+},
+"therock": {
+"name": "Dwayne Johnson",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.93
+},
+"kyliejenner": {
+"name": "Kylie Jenner",
+"land": "USA",
+"landP": 1.0,
+"field": "business",
+"fieldP": 0.3
+},
+"arianagrande": {
+"name": "Ariana Grande",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"kimkardashian": {
+"name": "Kim Kardashian",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.48
+},
+"taylorswift": {
+"name": "Taylor Swift",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"beyonce": {
+"name": "Beyoncé",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"khloekardashian": {
+"name": "Khloé Kardashian",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.53
+},
+"kendalljenner": {
+"name": "Kendall Jenner",
+"land": "USA",
+"landP": 1.0,
+"field": "fashion_and_modelling",
+"fieldP": 0.97
+},
+"jlo": {
+"name": "Jennifer Lopez",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.69
+},
+"mrbeast": {
+"name": "MrBeast",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"charlidamelio": {
+"name": "Charli D'Amelio",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"justinbieber": {
+"name": "Justin Bieber",
+"land": "CAN",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"kingjames": {
+"name": "LeBron James",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"elonmusk": {
+"name": "Elon Musk",
+"land": "USA",
+"landP": 1.0,
+"field": "business",
+"fieldP": 1.0
+},
+"realdonaldtrump": {
+"name": "Donald Trump",
+"land": "USA",
+"landP": 1.0,
+"field": "politics",
+"fieldP": 0.99
+},
+"zendaya": {
+"name": "Zendaya",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.98
+},
+"iamcardib": {
+"name": "Cardi B",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"nickiminaj": {
+"name": "Nicki Minaj",
+"land": "LAC",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"badgalriri": {
+"name": "Rihanna",
+"land": "LAC",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.99
+},
+"kourtneykardash": {
+"name": "Kourtney Kardashian",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.75
+},
+"mileycyrus": {
+"name": "Miley Cyrus",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.87
+},
+"katyperry": {
+"name": "Katy Perry",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"kevinhart4real": {
+"name": "Kevin Hart",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"addisonre": {
+"name": "Addison Rae",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.87
+},
+"bellapoarch": {
+"name": "Bella Poarch",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.84
+},
+"zachking": {
+"name": "Zach King",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.97
+},
+"kaicenat": {
+"name": "Kai Cenat",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"joerogan": {
+"name": "Joe Rogan",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.51
+},
+"barackobama": {
+"name": "Barack Obama",
+"land": "USA",
+"landP": 1.0,
+"field": "politics",
+"fieldP": 1.0
+},
+"oprah": {
+"name": "Oprah Winfrey",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"patrickmahomes": {
+"name": "Patrick Mahomes",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"simonebiles": {
+"name": "Simone Biles",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"serenawilliams": {
+"name": "Serena Williams",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"chrishemsworth": {
+"name": "Chris Hemsworth",
+"land": "OCE",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"scarlettjohansson": {
+"name": "Scarlett Johansson",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"robertdowneyjr": {
+"name": "Robert Downey Jr.",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"leonardodicaprio": {
+"name": "Leonardo DiCaprio",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"zacefron": {
+"name": "Zac Efron",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"vindiesel": {
+"name": "Vin Diesel",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"ellendegeneres": {
+"name": "Ellen DeGeneres",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"snoopdogg": {
+"name": "Snoop Dogg",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"champagnepapi": {
+"name": "Drake",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"postmalone": {
+"name": "Post Malone",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"billieeilish": {
+"name": "Billie Eilish",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"oliviarodrigo": {
+"name": "Olivia Rodrigo",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.96
+},
+"sabrinacarpenter": {
+"name": "Sabrina Carpenter",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.83
+},
+"dojacat": {
+"name": "Doja Cat",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.99
+},
+"travisscott": {
+"name": "Travis Scott",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"theweeknd": {
+"name": "The Weeknd",
+"land": "CAN",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"ladygaga": {
+"name": "Lady Gaga",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"brunomars": {
+"name": "Bruno Mars",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"teddysphotos": {
+"name": "Ed Sheeran",
+"land": "GBR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"shawnmendes": {
+"name": "Shawn Mendes",
+"land": "CAN",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"camila_cabello": {
+"name": "Camila Cabello",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"dualipa": {
+"name": "Dua Lipa",
+"land": "GBR",
+"landP": 0.98,
+"field": "music",
+"fieldP": 1.0
+},
+"harrystyles": {
+"name": "Harry Styles",
+"land": "GBR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"krisjenner": {
+"name": "Kris Jenner",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.58
+},
+"stephencurry30": {
+"name": "Stephen Curry",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"caitlinclark22": {
+"name": "Caitlin Clark",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"tomholland2013": {
+"name": "Tom Holland",
+"land": "GBR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"jenniferaniston": {
+"name": "Jennifer Aniston",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"bradpitt": {
+"name": "Brad Pitt",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"angelinajolie": {
+"name": "Angelina Jolie",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"willsmith": {
+"name": "Will Smith",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.97
+},
+"jadapinkettsmith": {
+"name": "Jada Pinkett Smith",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"prattprattpratt": {
+"name": "Chris Pratt",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"chrisevans": {
+"name": "Chris Evans",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"markwahlberg": {
+"name": "Mark Wahlberg",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"johncena": {
+"name": "John Cena",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.54
+},
+"loganpaul": {
+"name": "Logan Paul",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"jakepaul": {
+"name": "Jake Paul",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.98
+},
+"ishowspeed": {
+"name": "IShowSpeed",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.98
+},
+"markiplier": {
+"name": "Markiplier",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"pewdiepie": {
+"name": "PewDiePie",
+"land": "EU27",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"emmachamberlain": {
+"name": "Emma Chamberlain",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"alixearle": {
+"name": "Alix Earle",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.99
+},
+"naraaziza": {
+"name": "Nara Smith",
+"land": "AFR",
+"landP": 0.78,
+"field": "fashion_and_modelling",
+"fieldP": 0.92
+},
+"livvy": {
+"name": "Olivia Dunne",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 0.69
+},
+"dixiedamelio": {
+"name": "Dixie D'Amelio",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.97
+},
+"khaby.lame": {
+"name": "Khaby Lame",
+"land": "EU27",
+"landP": 0.98,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"kamalaharris": {
+"name": "Kamala Harris",
+"land": "USA",
+"landP": 1.0,
+"field": "politics",
+"fieldP": 1.0
+},
+"aoc": {
+"name": "Alexandria Ocasio-Cortez",
+"land": "USA",
+"landP": 1.0,
+"field": "politics",
+"fieldP": 1.0
+},
+"berniesanders": {
+"name": "Bernie Sanders",
+"land": "USA",
+"landP": 1.0,
+"field": "politics",
+"fieldP": 1.0
+},
+"killatrav": {
+"name": "Travis Kelce",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"shoheiohtani": {
+"name": "Shohei Ohtani",
+"land": "JPN",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"emmawatson": {
+"name": "Emma Watson",
+"land": "GBR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"tomcruise": {
+"name": "Tom Cruise",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"jenniferlawrence": {
+"name": "Jennifer Lawrence",
+"land": "CAN",
+"landP": 0.43,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"annehathaway": {
+"name": "Anne Hathaway",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"vancityreynolds": {
+"name": "Ryan Reynolds",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"blakelively": {
+"name": "Blake Lively",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"pascalispunk": {
+"name": "Pedro Pascal",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"tchalamet": {
+"name": "Timothée Chalamet",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"sydney_sweeney": {
+"name": "Sydney Sweeney",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"glenpowell": {
+"name": "Glen Powell",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"jacobelordi": {
+"name": "Jacob Elordi",
+"land": "OCE",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"milliebobbybrown": {
+"name": "Millie Bobby Brown",
+"land": "GBR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"jennaortega": {
+"name": "Jenna Ortega",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"eminem": {
+"name": "Eminem",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"jayz": {
+"name": "Jay-Z",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.98
+},
+"zuck": {
+"name": "Mark Zuckerberg",
+"land": "USA",
+"landP": 1.0,
+"field": "business",
+"fieldP": 0.98
+},
+"jeffbezos": {
+"name": "Jeff Bezos",
+"land": "USA",
+"landP": 1.0,
+"field": "business",
+"fieldP": 1.0
+},
+"thisisbillgates": {
+"name": "Bill Gates",
+"land": "USA",
+"landP": 1.0,
+"field": "business",
+"fieldP": 1.0
+},
+"tim_cook": {
+"name": "Tim Cook",
+"land": "USA",
+"landP": 1.0,
+"field": "business",
+"fieldP": 1.0
+},
+"giannis_an34": {
+"name": "Giannis Antetokounmpo",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"thejudge44": {
+"name": "Aaron Judge",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"davechappelle": {
+"name": "Dave Chappelle",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"hasanminhaj": {
+"name": "Hasan Minhaj",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.91
+},
+"trevornoah": {
+"name": "Trevor Noah",
+"land": "AFR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.98
+},
+"stephenathome": {
+"name": "Stephen Colbert",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.92
+},
+"jimmykimmel": {
+"name": "Jimmy Kimmel",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"tuckercarlson": {
+"name": "Tucker Carlson",
+"land": "USA",
+"landP": 1.0,
+"field": "politics",
+"fieldP": 0.99
+},
+"maddow": {
+"name": "Rachel Maddow",
+"land": "USA",
+"landP": 1.0,
+"field": "politics",
+"fieldP": 0.93
+},
+"alexcooper": {
+"name": "Alex Cooper",
+"land": "GBR",
+"landP": 0.58,
+"field": "internet_creator",
+"fieldP": 0.81
+},
+"melrobbins": {
+"name": "Mel Robbins",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.66
+},
+"markrober": {
+"name": "Mark Rober",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.99
+},
+"mkbhd": {
+"name": "Marques Brownlee",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"dharmann": {
+"name": "Dhar Mann",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.86
+},
+"mythical": {
+"name": "Rhett and Link",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"pokimanelol": {
+"name": "Pokimane",
+"land": "CAN",
+"landP": 0.95,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"xqcow": {
+"name": "xQc",
+"land": "CAN",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"hudabeauty": {
+"name": "Huda Kattan",
+"land": "MEA",
+"landP": 0.88,
+"field": "internet_creator",
+"fieldP": 0.61
+},
+"chiaraferragni": {
+"name": "Chiara Ferragni",
+"land": "EU27",
+"landP": 1.0,
+"field": "fashion_and_modelling",
+"fieldP": 0.71
+},
+"jamescharles": {
+"name": "James Charles",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.98
+},
+"jeffreestar": {
+"name": "Jeffree Star",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.9
+},
+"nikkietutorials": {
+"name": "NikkieTutorials",
+"land": "EU27",
+"landP": 0.99,
+"field": "internet_creator",
+"fieldP": 0.99
+},
+"dudeperfect": {
+"name": "Dude Perfect",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.99
+},
+"daviddobrik": {
+"name": "David Dobrik",
+"land": "EU27",
+"landP": 0.88,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"lizakoshy": {
+"name": "Liza Koshy",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.99
+},
+"iisuperwomanii": {
+"name": "Lilly Singh",
+"land": "CAN",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"caseyneistat": {
+"name": "Casey Neistat",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.98
+},
+"petermckinnon": {
+"name": "Peter McKinnon",
+"land": "CAN",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"ijustine": {
+"name": "iJustine",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"badbunnypr": {
+"name": "Bad Bunny",
+"land": "LAC",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"karolg": {
+"name": "Karol G",
+"land": "LAC",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"shakira": {
+"name": "Shakira",
+"land": "LAC",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"jbalvin": {
+"name": "J Balvin",
+"land": "LAC",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"anitta": {
+"name": "Anitta",
+"land": "BRA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"jdvance": {
+"name": "JD Vance",
+"land": "USA",
+"landP": 1.0,
+"field": "politics",
+"fieldP": 0.99
+},
+"tedcruz": {
+"name": "Ted Cruz",
+"land": "USA",
+"landP": 1.0,
+"field": "politics",
+"fieldP": 1.0
+},
+"corybooker": {
+"name": "Cory Booker",
+"land": "USA",
+"landP": 1.0,
+"field": "politics",
+"fieldP": 1.0
+},
+"elizabethwarren": {
+"name": "Elizabeth Warren",
+"land": "USA",
+"landP": 1.0,
+"field": "politics",
+"fieldP": 1.0
+},
+"gavinnewsom": {
+"name": "Gavin Newsom",
+"land": "USA",
+"landP": 1.0,
+"field": "politics",
+"fieldP": 1.0
+},
+"tombrady": {
+"name": "Tom Brady",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"aaronrodgers12": {
+"name": "Aaron Rodgers",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"lj_era8": {
+"name": "Lamar Jackson",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"saquon": {
+"name": "Saquon Barkley",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"christianmccaffrey": {
+"name": "Christian McCaffrey",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"obj": {
+"name": "Odell Beckham Jr.",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"angelreese10": {
+"name": "Angel Reese",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"_ajawilson22": {
+"name": "A'ja Wilson",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"m_phelps00": {
+"name": "Michael Phelps",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"usainbolt": {
+"name": "Usain Bolt",
+"land": "LAC",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"leomessi": {
+"name": "Lionel Messi",
+"land": "LAC",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"cristiano": {
+"name": "Cristiano Ronaldo",
+"land": "EU27",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"neymarjr": {
+"name": "Neymar",
+"land": "BRA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"virat.kohli": {
+"name": "Virat Kohli",
+"land": "IND",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"easymoneysniper": {
+"name": "Kevin Durant",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"russwest44": {
+"name": "Russell Westbrook",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"stephenasmith": {
+"name": "Stephen A. Smith",
+"land": "USA",
+"landP": 1.0,
+"field": "ideas_and_letters",
+"fieldP": 0.54
+},
+"skipbayless": {
+"name": "Skip Bayless",
+"land": "USA",
+"landP": 1.0,
+"field": "ideas_and_letters",
+"fieldP": 0.7
+},
+"charlesbarkley": {
+"name": "Charles Barkley",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 0.99
+},
+"shaq": {
+"name": "Shaquille O'Neal",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"magicjohnson": {
+"name": "Magic Johnson",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 0.99
+},
+"dwyanewade": {
+"name": "Dwayne Wade",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"cp3": {
+"name": "Chris Paul",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"jharden13": {
+"name": "James Harden",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"kawhileonard": {
+"name": "Kawhi Leonard",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"ygtrece": {
+"name": "Paul George",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"antdavis23": {
+"name": "Anthony Davis",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"jaytatum0": {
+"name": "Jayson Tatum",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"gigihadid": {
+"name": "Gigi Hadid",
+"land": "USA",
+"landP": 1.0,
+"field": "fashion_and_modelling",
+"fieldP": 1.0
+},
+"bellahadid": {
+"name": "Bella Hadid",
+"land": "USA",
+"landP": 1.0,
+"field": "fashion_and_modelling",
+"fieldP": 1.0
+},
+"haileybieber": {
+"name": "Hailey Bieber",
+"land": "USA",
+"landP": 1.0,
+"field": "fashion_and_modelling",
+"fieldP": 0.99
+},
+"robkardashian": {
+"name": "Rob Kardashian",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.49
+},
+"travisbarker": {
+"name": "Travis Barker",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"machinegunkelly": {
+"name": "Machine Gun Kelly",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"meganfox": {
+"name": "Megan Fox",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.89
+},
+"petedavidson": {
+"name": "Pete Davidson",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"johnmulaney": {
+"name": "John Mulaney",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.98
+},
+"hasanabi": {
+"name": "Hasan Piker",
+"land": "USA",
+"landP": 1.0,
+"field": "politics",
+"fieldP": 0.69
+},
+"destiny": {
+"name": "Destiny",
+"land": "USA",
+"landP": 1.0,
+"field": "politics",
+"fieldP": 0.9
+},
+"vaushvig": {
+"name": "Vaush",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.78
+},
+"contrapoints": {
+"name": "ContraPoints",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.98
+},
+"philosophytube": {
+"name": "Philosophy Tube",
+"land": "GBR",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.86
+},
+"hbomberguy": {
+"name": "HBomberguy",
+"land": "GBR",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.98
+},
+"lindsayellis": {
+"name": "Lindsay Ellis",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.78
+},
+"sarahz": {
+"name": "Sarah Z",
+"land": "CAN",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.99
+},
+"jennynicholson": {
+"name": "Jenny Nicholson",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.98
+},
+"defunctland": {
+"name": "Defunctland",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.92
+},
+"jontronshow": {
+"name": "JonTron",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"idubbbztv": {
+"name": "Idubbbz",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"phillyd": {
+"name": "Philip DeFranco",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"benshapiro": {
+"name": "Ben Shapiro",
+"land": "USA",
+"landP": 1.0,
+"field": "politics",
+"fieldP": 0.99
+},
+"candaceowens": {
+"name": "Candace Owens",
+"land": "USA",
+"landP": 1.0,
+"field": "politics",
+"fieldP": 0.99
+},
+"jordan.b.peterson": {
+"name": "Jordan Peterson",
+"land": "CAN",
+"landP": 1.0,
+"field": "ideas_and_letters",
+"fieldP": 0.69
+},
+"cobratate": {
+"name": "Andrew Tate",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.88
+},
+"tristantateofficiall": {
+"name": "Tristan Tate",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.88
+},
+"whatever": {
+"name": "Whatever Podcast",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.59
+},
+"nelkboys": {
+"name": "Nelk Boys",
+"land": "CAN",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.96
+},
+"stevewilldoit": {
+"name": "SteveWillDoIt",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"ninja": {
+"name": "Ninja",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"tfue": {
+"name": "Tfue",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.97
+},
+"timthetatman": {
+"name": "TimTheTatman",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"drdisrespect": {
+"name": "DrDisrespect",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"shroud": {
+"name": "Shroud",
+"land": "CAN",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.99
+},
+"summit1g": {
+"name": "Summit1g",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"threearrowsyt": {
+"name": "Three Arrows",
+"land": "EU27",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.97
+},
+"shaun_vids": {
+"name": "Shaun",
+"land": "GBR",
+"landP": 0.84,
+"field": "internet_creator",
+"fieldP": 0.6
+},
+"noahsamsen": {
+"name": "Noah Samsen",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.97
+},
+"toddinshadows": {
+"name": "Todd in the Shadows",
+"land": "USA",
+"landP": 1.0,
+"field": "ideas_and_letters",
+"fieldP": 0.75
+},
+"thecriticaldrinker": {
+"name": "The Critical Drinker",
+"land": "GBR",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.97
+},
+"mauler": {
+"name": "MauLer",
+"land": "EU27",
+"landP": 0.5,
+"field": "sport",
+"fieldP": 0.28
+},
+"nostalgiacritic": {
+"name": "Nostalgia Critic",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.97
+},
+"dougwalkershow": {
+"name": "Doug Walker",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.94
+},
+"cinemassacre": {
+"name": "James Rolfe",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.91
+},
+"h3h3productions": {
+"name": "H3H3Productions",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"trishapaytas": {
+"name": "Trisha Paytas",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"shanedawson": {
+"name": "Shane Dawson",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"tati": {
+"name": "Tati Westbrook",
+"land": "BRA",
+"landP": 0.94,
+"field": "internet_creator",
+"fieldP": 0.68
+},
+"nikita": {
+"name": "Nikita Dragun",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.97
+},
+"mannymua733": {
+"name": "Manny MUA",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.98
+},
+"patrickstarrr": {
+"name": "Patrick Starrr",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.91
+},
+"jackieaina": {
+"name": "Jackie Aina",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.99
+},
+"lalalalisa_m": {
+"name": "LISA",
+"land": "KOR",
+"landP": 0.57,
+"field": "music",
+"fieldP": 0.99
+},
+"jennierubyjane": {
+"name": "Jennie",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.99
+},
+"abcdefghi__lmnopqrstuvwxyz": {
+"name": "Jungkook",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"khaby00": {
+"name": "Khaby Lame (@khaby00)",
+"land": "AFR",
+"landP": 0.57,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"sooyaaa__": {
+"name": "JISOO",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.96
+},
+"thv": {
+"name": "V",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.94
+},
+"roses_are_rosie": {
+"name": "ROSÉ",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"jin": {
+"name": "Jin of BTS",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"agustd": {
+"name": "Suga",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"instagram": {
+"name": "Instagram",
+"land": "MEA",
+"landP": 1.0,
+"field": "ideas_and_letters",
+"fieldP": 0.75
+},
+"zayn": {
+"name": "Zayn Malik",
+"land": "GBR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"rkive": {
+"name": "RM",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"uarmyhope": {
+"name": "jhope",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"katrinakaif": {
+"name": "Katrina Kaif",
+"land": "IND",
+"landP": 0.93,
+"field": "film_and_television",
+"fieldP": 0.98
+},
+"adele": {
+"name": "Adele",
+"land": "GBR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"k.mbappe": {
+"name": "Kylian Mbappé",
+"land": "EU27",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"anushkasharma": {
+"name": "AnushkaSharma1588",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"narendramodi": {
+"name": "Narendra Modi",
+"land": "IND",
+"landP": 1.0,
+"field": "politics",
+"fieldP": 1.0
+},
+"eunwo.o_c": {
+"name": "Cha Eun-woo",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.57
+},
+"ester_exposito": {
+"name": "Ester",
+"land": "EU27",
+"landP": 0.53,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"georginagio": {
+"name": "Georgina Rodríguez",
+"land": "EU27",
+"landP": 0.76,
+"field": "fashion_and_modelling",
+"fieldP": 0.92
+},
+"actorleeminho": {
+"name": "Lee Min-ho",
+"land": "KOR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.98
+},
+"gal_gadot": {
+"name": "Gal Gadot",
+"land": "MEA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.96
+},
+"akshaykumar": {
+"name": "Akshay Kumar",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"dlwlrma": {
+"name": "IU",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.95
+},
+"mosalah": {
+"name": "Mohamed Salah",
+"land": "AFR",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"rashmika_mandanna": {
+"name": "Rashmika Mandanna",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"lelepons": {
+"name": "Lele Pons",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"ursulolita": {
+"name": "Úrsula Corberó",
+"land": "EU27",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"priyankachopra": {
+"name": "Priyanka",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"lilireinhart": {
+"name": "Lili Reinhart",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"handemiyy": {
+"name": "Hande Erçel",
+"land": "REU",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.86
+},
+"ddlovato": {
+"name": "Demi Lovato",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.9
+},
+"blackpinkofficial": {
+"name": "BLΛƆKPIИK",
+"land": "KOR",
+"landP": 0.88,
+"field": "music",
+"fieldP": 0.62
+},
+"whinderssonnunes": {
+"name": "Whindersson Nunes",
+"land": "BRA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.99
+},
+"shraddhakapoor": {
+"name": "Shraddha",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.89
+},
+"bn_sj2013": {
+"name": "Park Seo-joon",
+"land": "KOR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"kimberly.loaiza": {
+"name": "KIM LOAIZA",
+"land": "MEX",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.82
+},
+"real__pcy": {
+"name": "EXO_CY",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"davidbeckham": {
+"name": "David Beckham",
+"land": "GBR",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 0.99
+},
+"paulpogba": {
+"name": "Paul Labile Pogba",
+"land": "EU27",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"aliaabhatt": {
+"name": "Gangubai",
+"land": "IND",
+"landP": 0.94,
+"field": "film_and_television",
+"fieldP": 0.98
+},
+"iamsrk": {
+"name": "Shah Rukh Khan",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"realmadrid": {
+"name": "Real Madrid C.F.",
+"land": "EU27",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"jongsuk0206": {
+"name": "Lee Jong-suk",
+"land": "KOR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.93
+},
+"miakhalifa": {
+"name": "Mia K.",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.84
+},
+"oohsehun": {
+"name": "SEHUN",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"niallhoran": {
+"name": "Niall Horan",
+"land": "EU27",
+"landP": 0.8,
+"field": "music",
+"fieldP": 1.0
+},
+"hoooooyeony": {
+"name": "Hoyeon",
+"land": "KOR",
+"landP": 1.0,
+"field": "fashion_and_modelling",
+"fieldP": 0.6
+},
+"addisonraee": {
+"name": "Addison Rae (@addisonraee)",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.89
+},
+"beingsalmankhan": {
+"name": "Salman Khan",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"twicetagram": {
+"name": "TWICE",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"madelame": {
+"name": "Madelaine Petsch",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.94
+},
+"virginia": {
+"name": "Virginia Fonseca Costa",
+"land": "BRA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.98
+},
+"iamhalsey": {
+"name": "halsey",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"paulodybala": {
+"name": "Paulo Dybala",
+"land": "LAC",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"dovecameron": {
+"name": "DOVE",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.51
+},
+"antonelaroccuzzo": {
+"name": "Antonela Roccuzzo",
+"land": "LAC",
+"landP": 1.0,
+"field": "royalty_or_family",
+"fieldP": 0.42
+},
+"camimendes": {
+"name": "camila mendes",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"norafatehi": {
+"name": "Nora Fatehi",
+"land": "IND",
+"landP": 0.96,
+"field": "film_and_television",
+"fieldP": 0.77
+},
+"iamzlatanibrahimovic": {
+"name": "Zlatan Ibrahimović",
+"land": "EU27",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"karimbenzema": {
+"name": "Karim Benzema",
+"land": "EU27",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"nehakakkar": {
+"name": "Neha Kakkar (Mrs. Singh)",
+"land": "IND",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.99
+},
+"skawngur": {
+"name": "Nam Joo-hyuk",
+"land": "KOR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.77
+},
+"chrisbrownofficial": {
+"name": "BREEZY",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"hi_high_hiy": {
+"name": "Hwang In-yeop",
+"land": "KOR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.98
+},
+"realstraykids": {
+"name": "Stray Kids",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"songkang_b": {
+"name": "Song Kang",
+"land": "KOR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"sergioramos": {
+"name": "Sergio Ramos",
+"land": "EU27",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"louist91": {
+"name": "Louis Tomlinson",
+"land": "GBR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"varundvn": {
+"name": "VarunDhawan",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"kjapa": {
+"name": "KJ Apa",
+"land": "OCE",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"dannapaola": {
+"name": "Danna Paola",
+"land": "MEX",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.59
+},
+"iansomerhalder": {
+"name": "iansomerhalder",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.96
+},
+"saraalikhan95": {
+"name": "Sara Ali Khan",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"jannatzubair29": {
+"name": "Jannat Zubair Rahmani",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.93
+},
+"deepikapadukone": {
+"name": "Deepika Padukone",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"juliette": {
+"name": "Juliette",
+"land": "BRA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.59
+},
+"alluarjunonline": {
+"name": "Allu Arjun",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"maluma": {
+"name": "MALUMA",
+"land": "LAC",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"hazardeden_10": {
+"name": "Eden Hazard",
+"land": "EU27",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"hrithikroshan": {
+"name": "Hrithik Roshan",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"luisitocomunica": {
+"name": "Luisillo El Pillo",
+"land": "MEX",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"jacksonwang852g7": {
+"name": "Jackson Wang",
+"land": "CHN",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"madisonbeer": {
+"name": "Madison Beer",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.99
+},
+"kunaguero": {
+"name": "Sergio Leonel Agüero",
+"land": "LAC",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"elrubiuswtf": {
+"name": "el rubius WTF",
+"land": "EU27",
+"landP": 0.74,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"rohitsharma45": {
+"name": "Rohit Sharma",
+"land": "IND",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"madelyncline": {
+"name": "Maddie",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.98
+},
+"_jeongjaehyun": {
+"name": "Jaehyun",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.98
+},
+"jamesrodriguez10": {
+"name": "James Rodríguez",
+"land": "LAC",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"phil.coutinho": {
+"name": "Philippe Coutinho",
+"land": "BRA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"noahschnapp": {
+"name": "Noah Schnapp",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"rosalia.vt": {
+"name": "LA ROSALÍA",
+"land": "EU27",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"lewishamilton": {
+"name": "Lewis Hamilton",
+"land": "GBR",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"anuel": {
+"name": "“REAL HASTA LA MUERTE”",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"riaricis1795": {
+"name": "RICIS",
+"land": "GBR",
+"landP": 0.21,
+"field": "music",
+"fieldP": 0.28
+},
+"thenotoriousmma": {
+"name": "Conor McGregor Official",
+"land": "EU27",
+"landP": 0.88,
+"field": "sport",
+"fieldP": 1.0
+},
+"kartikaaryan": {
+"name": "KARTIK AARYAN",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"brentrivera": {
+"name": "Brent Rivera",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.99
+},
+"kritisanon": {
+"name": "Kriti",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"shahidkapoor": {
+"name": "Shahid Kapoor",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"dishapatani": {
+"name": "disha patani (paatni)",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.94
+},
+"marcelotwelve": {
+"name": "Marcelo Vieira",
+"land": "BRA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"nina": {
+"name": "Nina Dobrev",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"manchesterunited": {
+"name": "Manchester United",
+"land": "GBR",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"cznburak": {
+"name": "Burak Özdemir",
+"land": "REU",
+"landP": 1.0,
+"field": "business",
+"fieldP": 0.68
+},
+"thedeverakonda": {
+"name": "Vijay Deverakonda",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"brunamarquezine": {
+"name": "Bruna Marquezine",
+"land": "BRA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"nusr_et": {
+"name": "Nusr_et#Saltbae",
+"land": "REU",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.73
+},
+"taehyung.bighitentertainment": {
+"name": "TAEHYUNG Updates",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"haileesteinfeld": {
+"name": "hailee steinfeld",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.98
+},
+"skuukzky": {
+"name": "Bae Suzy",
+"land": "KOR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.63
+},
+"garethbale11": {
+"name": "Gareth Bale",
+"land": "GBR",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"sadiesink_": {
+"name": "Sadie Sink",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"domelipa": {
+"name": "domelipa",
+"land": "MEX",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.6
+},
+"samantharuthprabhuoffl": {
+"name": "Samantha",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"feliciathegoat": {
+"name": "Tyler, The Creator",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"miguel.g.herran": {
+"name": "Miguel Herrán",
+"land": "EU27",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"carryminati": {
+"name": "Ajey Nagar",
+"land": "IND",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"johnnydepp": {
+"name": "Johnny Depp",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"phs1116": {
+"name": "Park Hyung-sik",
+"land": "KOR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.66
+},
+"xxxibgdrgn": {
+"name": "G-Dragon",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"theestallion": {
+"name": "Megan Thee Stallion",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"kiaraaliaadvani": {
+"name": "KIARA",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.98
+},
+"paulolondra": {
+"name": "Paulo londra",
+"land": "LAC",
+"landP": 0.68,
+"field": "music",
+"fieldP": 0.95
+},
+"evaluna": {
+"name": "Evaluna Montaner de Echeverry",
+"land": "LAC",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.97
+},
+"leedongwook_official": {
+"name": "Lee Dong-wook",
+"land": "KOR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"sommerray": {
+"name": "Sommer Ray",
+"land": "USA",
+"landP": 1.0,
+"field": "fashion_and_modelling",
+"fieldP": 0.9
+},
+"juandediospantoja": {
+"name": "JD PANTOJA",
+"land": "MEX",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"tyga": {
+"name": "T-Raww",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.99
+},
+"erling.haaland": {
+"name": "Erling Braut Haaland",
+"land": "REU",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"jacquelinef143": {
+"name": "Jacqueline Fernandez",
+"land": "SAS",
+"landP": 0.98,
+"field": "film_and_television",
+"fieldP": 0.98
+},
+"hardikpandya93": {
+"name": "Hardik Himanshu Pandya",
+"land": "IND",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"wi__wi__wi": {
+"name": "Wi Ha-jun",
+"land": "KOR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"henrycavill": {
+"name": "Henry Cavill",
+"land": "GBR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"lanarhoades": {
+"name": "Lana Rhoades",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.6
+},
+"gianlucavacchi": {
+"name": "Gianluca Vacchi",
+"land": "EU27",
+"landP": 1.0,
+"field": "business",
+"fieldP": 0.66
+},
+"joeyking": {
+"name": "Joey King",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"zkdlin": {
+"name": "KAI",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"holyhaein": {
+"name": "Jung Hae-in",
+"land": "KOR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"m10_official": {
+"name": "Mesut Özil",
+"land": "REU",
+"landP": 0.6,
+"field": "sport",
+"fieldP": 1.0
+},
+"samoylovaoxana": {
+"name": "Samoylova Oxana",
+"land": "RUS",
+"landP": 0.85,
+"field": "sport",
+"fieldP": 0.23
+},
+"carlinhosmaiaof": {
+"name": "Carlinhos Maia",
+"land": "BRA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.93
+},
+"gusein.gasanov": {
+"name": "ГУСЕЙН ГАСАНОВ",
+"land": "RUS",
+"landP": 0.99,
+"field": "internet_creator",
+"fieldP": 0.9
+},
+"do0_nct": {
+"name": "Doyoung",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"sunnyleone": {
+"name": "Sunny Leone",
+"land": "IND",
+"landP": 0.96,
+"field": "film_and_television",
+"fieldP": 0.7
+},
+"jimin_bighitentertainment": {
+"name": "JIMIN Updates",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"aron.piper": {
+"name": "ARON",
+"land": "EU27",
+"landP": 0.99,
+"field": "film_and_television",
+"fieldP": 0.66
+},
+"finnwolfhardofficial": {
+"name": "Finn Wolfhard",
+"land": "CAN",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.97
+},
+"iambeckyg": {
+"name": "Becky G",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.99
+},
+"bhuvan.bam22": {
+"name": "Bhuvan Bam",
+"land": "IND",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.99
+},
+"anushkasen0408": {
+"name": "Anushka Sen",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"_imyour_joy": {
+"name": "Joy",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.92
+},
+"taina": {
+"name": "Tainá Costa",
+"land": "BRA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.97
+},
+"tinistoessel": {
+"name": "tini",
+"land": "LAC",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.82
+},
+"natashawilona12": {
+"name": "Natasha Wilona",
+"land": "SEA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"emrata": {
+"name": "Emily Ratajkowski",
+"land": "USA",
+"landP": 1.0,
+"field": "fashion_and_modelling",
+"fieldP": 0.97
+},
+"somsomi0309": {
+"name": "ENNIK",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.99
+},
+"rohittt_09_": {
+"name": "Rohit Zinjurke ~ reactionboi",
+"land": "IND",
+"landP": 0.99,
+"field": "internet_creator",
+"fieldP": 0.88
+},
+"tatawerneck": {
+"name": "Tata Werneck",
+"land": "BRA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"heybiblee": {
+"name": "Lee Sung-kyoung",
+"land": "KOR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.94
+},
+"ashishchanchlani": {
+"name": "Ashish Chanchlani",
+"land": "IND",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"ssinz7": {
+"name": "Park Shin-hye",
+"land": "KOR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"3gerardpique": {
+"name": "Gerard Piqué",
+"land": "EU27",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"bbrightvc": {
+"name": "bright",
+"land": "SEA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.69
+},
+"lestykejora": {
+"name": "Lestikejora",
+"land": "GBR",
+"landP": 0.15,
+"field": "internet_creator",
+"fieldP": 0.22
+},
+"hegdepooja": {
+"name": "Pooja Hegde",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"onyourm__ark": {
+"name": "Mark",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.99
+},
+"simoneses": {
+"name": "Simone Mendes",
+"land": "BRA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.99
+},
+"itzy.all.in.us": {
+"name": "ITZY",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"vickykaushal09": {
+"name": "Vicky Kaushal",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"vinijr": {
+"name": "Vinicius Jr.",
+"land": "BRA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"lilbaby": {
+"name": "WHAM",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.98
+},
+"bellathorne": {
+"name": "BELLA",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.72
+},
+"jojotodynho": {
+"name": "JoJo",
+"land": "BRA",
+"landP": 0.97,
+"field": "music",
+"fieldP": 1.0
+},
+"luissuarez9": {
+"name": "Luis Suarez",
+"land": "LAC",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"hyunah_aa": {
+"name": "Hyun Ah",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.96
+},
+"kanyewest": {
+"name": "ye",
+"land": "USA",
+"landP": 1.0,
+"field": "politics",
+"fieldP": 0.27
+},
+"yuyacst": {
+"name": "Yuya",
+"land": "MEX",
+"landP": 0.99,
+"field": "internet_creator",
+"fieldP": 0.98
+},
+"tigerjackieshroff": {
+"name": "Tiger Shroff",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"soohyun_k216": {
+"name": "Kim Soo-hyun",
+"land": "KOR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"avneetkaur_13": {
+"name": "Avneet Kaur Official",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.98
+},
+"jin_bighitentertainment": {
+"name": "JIN",
+"land": "KOR",
+"landP": 0.55,
+"field": "music",
+"fieldP": 0.56
+},
+"gessicakayane": {
+"name": "GKAY",
+"land": "BRA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.96
+},
+"_rl9": {
+"name": "Robert Lewandowski",
+"land": "EU27",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"emilia_clarke": {
+"name": "@emilia_clarke",
+"land": "GBR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"bretmanrock": {
+"name": "Bretman (Da Baddest) Rock",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"shehnaazgill": {
+"name": "Shehnaaz Gill",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.9
+},
+"sidmalhotra": {
+"name": "Sidharth Malhotra",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"nicki.nicole": {
+"name": "@nicki.nicole",
+"land": "LAC",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"paulwesley": {
+"name": "Paul Wesley",
+"land": "GBR",
+"landP": 0.51,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"janhvikapoor": {
+"name": "Janhvi Kapoor",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"lilyjcollins": {
+"name": "Lily Collins",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"liampayne": {
+"name": "Liam Payne",
+"land": "GBR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"taeyeon_ss": {
+"name": "TaeYeon",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"rauwalejandro": {
+"name": "RA’ RAUW",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"danialves": {
+"name": "Dani Alves",
+"land": "BRA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"perrieedwards": {
+"name": "Perrie Edwards",
+"land": "GBR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"sophiet": {
+"name": "Sophie Turner",
+"land": "GBR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"larasilva": {
+"name": "Lara Silva",
+"land": "BRA",
+"landP": 0.84,
+"field": "internet_creator",
+"fieldP": 0.26
+},
+"marshmellomusic": {
+"name": "marshmello",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"fernanfloo": {
+"name": "Fernanfloo",
+"land": "LAC",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"fuji_an": {
+"name": "Fujianti Utami Putri",
+"land": "SEA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.98
+},
+"urvashirautela": {
+"name": "URVASHI RAUTELA",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.82
+},
+"taeoxo_nct": {
+"name": "Lee Tae-yong",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"kyo1122": {
+"name": "Hyekyo Song",
+"land": "KOR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"psg": {
+"name": "Paris Saint-Germain",
+"land": "EU27",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"kajalaggarwalofficial": {
+"name": "Kajal A Kitchlu",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"sachintendulkar": {
+"name": "Sachin Tendulkar",
+"land": "IND",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"greeicy": {
+"name": "Greeicy",
+"land": "LAC",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.76
+},
+"xeesoxee": {
+"name": "Han So-hee",
+"land": "KOR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"lukamodric10": {
+"name": "Luka Modric",
+"land": "EU27",
+"landP": 0.84,
+"field": "sport",
+"fieldP": 1.0
+},
+"thebursin": {
+"name": "Kerem Bürsin",
+"land": "REU",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"luisasonza": {
+"name": "LUÍSA SONZA",
+"land": "BRA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"nct127": {
+"name": "NCT 127 Official Instagram",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"jhope_bighitentertainment": {
+"name": "J-HOPE Updates",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"iamferv": {
+"name": "Fer 555",
+"land": "LAC",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.99
+},
+"nattinatasha": {
+"name": "NATTI NATASHA",
+"land": "LAC",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"marimaria": {
+"name": "Mari Maria",
+"land": "BRA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.98
+},
+"antogriezmann": {
+"name": "Antoine Griezmann",
+"land": "EU27",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"hi_sseulgi": {
+"name": "Kang Seul-gi",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.99
+},
+"kapilsharma": {
+"name": "Kapil Sharma",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"realbarbarapalvin": {
+"name": "Barbara Palvin",
+"land": "EU27",
+"landP": 0.99,
+"field": "fashion_and_modelling",
+"fieldP": 1.0
+},
+"zefelipecantor": {
+"name": "Zé",
+"land": "BRA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"neslihanatagul": {
+"name": "Neslihan Atagül Doğulu",
+"land": "REU",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.98
+},
+"johnnyjsuh": {
+"name": "Johnny Suh",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.99
+},
+"zidane": {
+"name": "zidane",
+"land": "EU27",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"fedez": {
+"name": "FEDEZ",
+"land": "EU27",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"nct": {
+"name": "NCT Official Instagram",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"tenlee_1001": {
+"name": "TEN_+•10",
+"land": "SEA",
+"landP": 0.99,
+"field": "music",
+"fieldP": 0.99
+},
+"enhypen": {
+"name": "ENHYPEN",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"m_kayoung": {
+"name": "MUN KA YOUNG",
+"land": "KOR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"mirella": {
+"name": "BAD MI MC MIRELLA",
+"land": "EU27",
+"landP": 0.22,
+"field": "music",
+"fieldP": 0.43
+},
+"louispartridge_": {
+"name": "Louis",
+"land": "GBR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.96
+},
+"bambam1a": {
+"name": "BamBam",
+"land": "SEA",
+"landP": 0.97,
+"field": "music",
+"fieldP": 1.0
+},
+"future": {
+"name": "Future PLUTO Hendrix",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.98
+},
+"ncentineo": {
+"name": "Noah",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"suga_bighitentertainment": {
+"name": "SUGA Updates",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"lizgillz": {
+"name": "Elizabeth Gillies",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.91
+},
+"davido": {
+"name": "Davido",
+"land": "AFR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"florencepugh": {
+"name": "Florence Pugh",
+"land": "GBR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"viihtube": {
+"name": "Viih Tube",
+"land": "BRA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.98
+},
+"marinaruybarbosa": {
+"name": "Marina Ruy Barbosa",
+"land": "BRA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"khabib_nurmagomedov": {
+"name": "Хабиб Нурмагомедов",
+"land": "RUS",
+"landP": 0.96,
+"field": "sport",
+"fieldP": 1.0
+},
+"iammichelemorroneofficial": {
+"name": "Michele Morrone",
+"land": "EU27",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.92
+},
+"wow_kimsohyun": {
+"name": "Kim So-hyun",
+"land": "KOR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"caradelevingne": {
+"name": "Cara Delevingne",
+"land": "GBR",
+"landP": 1.0,
+"field": "fashion_and_modelling",
+"fieldP": 0.95
+},
+"melissamelmaia": {
+"name": "MEL MAIA",
+"land": "BRA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.98
+},
+"_agentgirl_": {
+"name": "НАСТЯ ИВЛЕЕВА",
+"land": "RUS",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.89
+},
+"aespa_official": {
+"name": "aespa",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"asaprocky": {
+"name": "GRIM",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.99
+},
+"marktuan": {
+"name": "Mark Tuan",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"juanpazurita": {
+"name": "Juanpa Zurita",
+"land": "MEX",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.98
+},
+"riyaz.14": {
+"name": "Riyaz Aly",
+"land": "IND",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.9
+},
+"camilo": {
+"name": "CAMILO",
+"land": "LAC",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"jessicah_o": {
+"name": "Jessi",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.98
+},
+"offsetyrn": {
+"name": "OFFSET",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"avani": {
+"name": "avani",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.96
+},
+"serna_amini": {
+"name": "Serna Amini",
+"land": "MEA",
+"landP": 0.73,
+"field": "film_and_television",
+"fieldP": 0.19
+},
+"joaogomescantor": {
+"name": "João Gomes",
+"land": "BRA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"maddieziegler": {
+"name": "maddie (@maddieziegler)",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.94
+},
+"dntlrdl": {
+"name": "CHOIWOOSHIK",
+"land": "KOR",
+"landP": 0.97,
+"field": "film_and_television",
+"fieldP": 0.93
+},
+"nct_dream": {
+"name": "NCT DREAM OFFICIAL",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"gusttavolima": {
+"name": "Gusttavo Lima",
+"land": "BRA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"lildurk": {
+"name": "DURKIOOO",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.99
+},
+"golfarahani": {
+"name": "Golshifteh Farahani",
+"land": "MEA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.98
+},
+"rahulkl": {
+"name": "KL Rahul",
+"land": "IND",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"ler_chek": {
+"name": "Валерия Чекалина",
+"land": "RUS",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.92
+},
+"awez_darbar": {
+"name": "Awez Darbar",
+"land": "IND",
+"landP": 0.85,
+"field": "music",
+"fieldP": 0.64
+},
+"houseofhighlights": {
+"name": "House of Highlights",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.59
+},
+"amitabhbachchan": {
+"name": "Amitabh Bachchan",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"wwiinn_7": {
+"name": "WINWIN",
+"land": "CHN",
+"landP": 0.94,
+"field": "music",
+"fieldP": 0.98
+},
+"jailyneojeda": {
+"name": "Jailyne Ojeda Ochoa",
+"land": "USA",
+"landP": 1.0,
+"field": "fashion_and_modelling",
+"fieldP": 0.57
+},
+"demirose": {
+"name": "Demi Rose",
+"land": "GBR",
+"landP": 1.0,
+"field": "fashion_and_modelling",
+"fieldP": 0.99
+},
+"_mariahwasa": {
+"name": "HWASA",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"sanchooo10": {
+"name": "Jadon Sancho",
+"land": "GBR",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"alexandradaddario": {
+"name": "alexandra daddario",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"parineetichopra": {
+"name": "Parineeti Chopra",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"yellow_3to3": {
+"name": "REN JUN",
+"land": "CHN",
+"landP": 0.97,
+"field": "music",
+"fieldP": 0.97
+},
+"lucasranngel": {
+"name": "LUCAS RANGEL",
+"land": "BRA",
+"landP": 0.9,
+"field": "internet_creator",
+"fieldP": 0.29
+},
+"lexibrookerivera": {
+"name": "Lexi Rivera",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"bernardokath": {
+"name": "Kathryn Bernardo",
+"land": "SEA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"theellenshow": {
+"name": "Ellen DeGeneres (@theellenshow)",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"iynemliarasbulut": {
+"name": "Aras Bulut İynemli",
+"land": "REU",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"hichasestokes": {
+"name": "@hichasestokes",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.91
+},
+"ibaillanos": {
+"name": "Ibai",
+"land": "EU27",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"gisele": {
+"name": "Gisele Bündchen",
+"land": "BRA",
+"landP": 1.0,
+"field": "fashion_and_modelling",
+"fieldP": 1.0
+},
+"liverpoolfc": {
+"name": "Liverpool Football Club",
+"land": "GBR",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"charlieputh": {
+"name": "Charlie",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"jinyoung_0922jy": {
+"name": "jinyoung",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.95
+},
+"leaelui": {
+"name": "Lea Elui G",
+"land": "EU27",
+"landP": 0.99,
+"field": "internet_creator",
+"fieldP": 0.92
+},
+"bianca": {
+"name": "BOCA ROSA",
+"land": "BRA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.67
+},
+"yerimiese": {
+"name": "Yeri",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.97
+},
+"goar_avetisyan": {
+"name": "Goar Avetisyan",
+"land": "REU",
+"landP": 0.97,
+"field": "politics",
+"fieldP": 0.28
+},
+"ronaldinho": {
+"name": "Ronaldo de Assis Moreira",
+"land": "BRA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"davikah": {
+"name": "davikah",
+"land": "SEA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.98
+},
+"britneyspears": {
+"name": "Britney Spears",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"nianaguerrero": {
+"name": "Niana",
+"land": "SEA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.96
+},
+"andressasuita": {
+"name": "Andressa Suita",
+"land": "BRA",
+"landP": 1.0,
+"field": "fashion_and_modelling",
+"fieldP": 1.0
+},
+"demetozdemir": {
+"name": "Demet Özdemir",
+"land": "REU",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.8
+},
+"keniaos": {
+"name": "Kenia Os",
+"land": "MEX",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.84
+},
+"hunterschafer": {
+"name": "Hunter",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.61
+},
+"mr_faisu_07": {
+"name": "FAISAL SHAIKH",
+"land": "IND",
+"landP": 0.99,
+"field": "internet_creator",
+"fieldP": 0.99
+},
+"gildovigor": {
+"name": "GIL DO VIGOR",
+"land": "BRA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.57
+},
+"debbyryan": {
+"name": "Debby Ryan",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.81
+},
+"reesewitherspoon": {
+"name": "Reese Witherspoon",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"mattyperry4": {
+"name": "Matthew Perry",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"shaymitchell": {
+"name": "Shay Mitchell",
+"land": "CAN",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.97
+},
+"mathildtantot": {
+"name": "Mathilde",
+"land": "EU27",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.68
+},
+"weareone.exo": {
+"name": "EXO Official",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"anyataylorjoy": {
+"name": "Anya Taylor-Joy",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"kehlani": {
+"name": "Kehlani",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"aurelie.hermansyah": {
+"name": "Aurelie Hermansyah Atta",
+"land": "SEA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.74
+},
+"winmetawin": {
+"name": "Win Metawin O.",
+"land": "SEA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"anupamaparameswaran96": {
+"name": "Anupama Parameswaran",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"yoona__lim": {
+"name": "@yoona__lim",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.7
+},
+"raphaelvarane": {
+"name": "Raphael Varane",
+"land": "EU27",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"prillylatuconsina96": {
+"name": "Prilly Latuconsina",
+"land": "SEA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.98
+},
+"trippieredd": {
+"name": "Trippie Redd",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"imsebastianstan": {
+"name": "Sebastian Stan",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"marcusrashford": {
+"name": "Marcus Rashford MBE",
+"land": "GBR",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"manurios": {
+"name": "manu rios",
+"land": "EU27",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.68
+},
+"dqsalmaan": {
+"name": "Dulquer Salmaan",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"loren": {
+"name": "loren gray",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.85
+},
+"markruffalo": {
+"name": "Mark Ruffalo",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"syifahadjureal": {
+"name": "Syifa Hadju",
+"land": "SEA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"mont.pantoja": {
+"name": "MONT",
+"land": "MEX",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.96
+},
+"leeyoum262": {
+"name": "Lee You-mi",
+"land": "KOR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"victoriajustice": {
+"name": "Victoria Justice",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.96
+},
+"vanessabryant": {
+"name": "Vanessa Bryant",
+"land": "USA",
+"landP": 1.0,
+"field": "royalty_or_family",
+"fieldP": 0.84
+},
+"achrafhakimi": {
+"name": "Achraf Hakimi",
+"land": "AFR",
+"landP": 0.87,
+"field": "sport",
+"fieldP": 1.0
+},
+"elrodrigocontreras": {
+"name": "ROD",
+"land": "MEX",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"arishfakhan138": {
+"name": "Sayyed Arishfa Khan",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"burakozcivit": {
+"name": "Burak Özçivit",
+"land": "REU",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.87
+},
+"hassan_reyvandi": {
+"name": "hasan reyvandi",
+"land": "MEA",
+"landP": 0.9,
+"field": "politics",
+"fieldP": 0.31
+},
+"imouniroy": {
+"name": "mon",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"bhadbhabie": {
+"name": "Bhabie",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.92
+},
+"ozuna": {
+"name": "@ozutochi #TemporadaDelOzo",
+"land": "LAC",
+"landP": 0.99,
+"field": "music",
+"fieldP": 0.97
+},
+"maisa": {
+"name": "Maisa Silva",
+"land": "BRA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"mariapedraza_": {
+"name": "María Pedraza",
+"land": "EU27",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"salmahayek": {
+"name": "Salma Hayek Pinault",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"ms_puiyi": {
+"name": "Siew Pui Yi",
+"land": "SEA",
+"landP": 1.0,
+"field": "fashion_and_modelling",
+"fieldP": 1.0
+},
+"ranveersingh": {
+"name": "Ranveer Singh",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"djxiao_888": {
+"name": "XIAOJUN",
+"land": "CHN",
+"landP": 0.95,
+"field": "music",
+"fieldP": 0.99
+},
+"todayis_wendy": {
+"name": "Wendy",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.86
+},
+"e_milygarcia": {
+"name": "Emily Garcia",
+"land": "MEX",
+"landP": 0.48,
+"field": "internet_creator",
+"fieldP": 0.34
+},
+"sonu_sood": {
+"name": "Sonu Sood",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"ileana_official": {
+"name": "Ileana D'Cruz",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"i_m_hendery": {
+"name": "Hi im Hendery",
+"land": "CHN",
+"landP": 0.84,
+"field": "music",
+"fieldP": 1.0
+},
+"gioewbank": {
+"name": "Giovanna Ewbank",
+"land": "BRA",
+"landP": 0.99,
+"field": "film_and_television",
+"fieldP": 0.8
+},
+"vinniehacker": {
+"name": "Vinnie Hacker",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.99
+},
+"saweetie": {
+"name": "icy bae",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.97
+},
+"emmaroberts": {
+"name": "Emma Roberts",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.97
+},
+"faz3": {
+"name": "Fazza",
+"land": "MEA",
+"landP": 1.0,
+"field": "royalty_or_family",
+"fieldP": 0.89
+},
+"nickyjam": {
+"name": "NICKY JAM",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"loud_victor": {
+"name": "Victor Augusto",
+"land": "BRA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"hannahstocking": {
+"name": "Hannah Stocking",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.97
+},
+"chloegmoretz": {
+"name": "Chloë Grace Moretz",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"jokowi": {
+"name": "Joko Widodo",
+"land": "SEA",
+"landP": 1.0,
+"field": "politics",
+"fieldP": 1.0
+},
+"jadepicon": {
+"name": "JADE",
+"land": "BRA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.96
+},
+"keerthysureshofficial": {
+"name": "Keerthy Suresh",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"yasmine_sabri": {
+"name": "Yasmine Sabri",
+"land": "AFR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.81
+},
+"malutrevejo": {
+"name": "Malú 222",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.99
+},
+"ludmilla": {
+"name": "Ludmilla",
+"land": "BRA",
+"landP": 0.99,
+"field": "music",
+"fieldP": 1.0
+},
+"7_luhan_m": {
+"name": "Lu Han",
+"land": "CHN",
+"landP": 0.98,
+"field": "music",
+"fieldP": 0.93
+},
+"floydmayweather": {
+"name": "Floyd Mayweather",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"rachel_mypark": {
+"name": "Park Min-young",
+"land": "KOR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.93
+},
+"nancyajram": {
+"name": "Nancy Ajram",
+"land": "MEA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.99
+},
+"21savage": {
+"name": "@21savage",
+"land": "GBR",
+"landP": 0.99,
+"field": "music",
+"fieldP": 1.0
+},
+"gururandhawa": {
+"name": "Guru Randhawa",
+"land": "IND",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"dindahw": {
+"name": "Dinda Hauw",
+"land": "SEA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.98
+},
+"mariabecerra": {
+"name": "Maria Becerra",
+"land": "LAC",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.99
+},
+"alidaei": {
+"name": "Ali Daei",
+"land": "MEA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"realhinakhan": {
+"name": "HK",
+"land": "IND",
+"landP": 0.98,
+"field": "film_and_television",
+"fieldP": 0.98
+},
+"ananyapanday": {
+"name": "Ananya",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"aboflah": {
+"name": "AboFlah",
+"land": "MEA",
+"landP": 0.99,
+"field": "internet_creator",
+"fieldP": 0.98
+},
+"thenameisyash": {
+"name": "Yash",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"mejiwoo103": {
+"name": "mejiwoo103",
+"land": "KOR",
+"landP": 0.59,
+"field": "internet_creator",
+"fieldP": 0.53
+},
+"sandrinna_11": {
+"name": "Drinna",
+"land": "SEA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"simaria": {
+"name": "Simaria Mendes",
+"land": "BRA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"julesleblanc": {
+"name": "julianna",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.55
+},
+"donya": {
+"name": "Donya",
+"land": "SAU",
+"landP": 0.15,
+"field": "internet_creator",
+"fieldP": 0.98
+},
+"dababy": {
+"name": "BILLION DOLLAR BABY",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.96
+},
+"chrissyteigen": {
+"name": "chrissy teigen",
+"land": "USA",
+"landP": 1.0,
+"field": "fashion_and_modelling",
+"fieldP": 0.99
+},
+"madisonbaileybabe": {
+"name": "Maddie Baby",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.92
+},
+"ykaaar": {
+"name": "Damiano David/Måneskin",
+"land": "EU27",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"rakulpreet": {
+"name": "Rakul Singh",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"arigameplays": {
+"name": "ARIGAMEPLAYS",
+"land": "MEX",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"samsmith": {
+"name": "Sam Smith",
+"land": "GBR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"sthefanematos": {
+"name": "STHE",
+"land": "BRA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.98
+},
+"timatiofficial": {
+"name": "Timati",
+"land": "RUS",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.99
+},
+"nadin_serovski": {
+"name": "Nadin Serovski",
+"land": "REU",
+"landP": 0.6,
+"field": "internet_creator",
+"fieldP": 0.2
+},
+"conangray": {
+"name": "Conan Gray",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.98
+},
+"o.dembele7": {
+"name": "Believe",
+"land": "EU27",
+"landP": 0.99,
+"field": "sport",
+"fieldP": 1.0
+},
+"min9yu_k": {
+"name": "Kim Min-gyu",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"darshanravaldz": {
+"name": "Darshan Raval #JannatVe",
+"land": "IND",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"c.syresmith": {
+"name": "Jaden Smith",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.57
+},
+"mariaalice": {
+"name": "Maria Alice",
+"land": "BRA",
+"landP": 0.94,
+"field": "music",
+"fieldP": 0.34
+},
+"frenkiedejong": {
+"name": "Frenkie de Jong",
+"land": "EU27",
+"landP": 0.99,
+"field": "sport",
+"fieldP": 1.0
+},
+"lizzobeeating": {
+"name": "Lizzo",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"paollaoliveirareal": {
+"name": "Paolla Oliveira",
+"land": "BRA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"vousmevoyez": {
+"name": "KRYSTAL",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.95
+},
+"ldh_sky": {
+"name": "Lee Do-hyun",
+"land": "KOR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"jimmyfallon": {
+"name": "Jimmy Fallon",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"dukissj": {
+"name": "Ya Supiste",
+"land": "MEX",
+"landP": 0.37,
+"field": "internet_creator",
+"fieldP": 0.36
+},
+"darianrojasc": {
+"name": "DARIAN R. C R A W S T O N",
+"land": "CAN",
+"landP": 0.33,
+"field": "politics",
+"fieldP": 0.27
+},
+"iqbaal.e": {
+"name": "iqbaal ramadhan",
+"land": "SEA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.7
+},
+"kun11xd": {
+"name": "KUN",
+"land": "CHN",
+"landP": 0.94,
+"field": "music",
+"fieldP": 0.98
+},
+"alexisren": {
+"name": "Alexis Ren",
+"land": "USA",
+"landP": 1.0,
+"field": "fashion_and_modelling",
+"fieldP": 0.66
+},
+"polo.capalot": {
+"name": "Polo.G",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"ratantata": {
+"name": "Ratan Tata",
+"land": "IND",
+"landP": 1.0,
+"field": "business",
+"fieldP": 1.0
+},
+"michelleobama": {
+"name": "Michelle Obama",
+"land": "USA",
+"landP": 1.0,
+"field": "politics",
+"fieldP": 0.76
+},
+"michaelbjordan": {
+"name": "Michael B. Jordan",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"felicyangelista_": {
+"name": "Felicya Angelista",
+"land": "SEA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"peytonlist": {
+"name": "Peyton List",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"kenzie": {
+"name": "kenzie",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.85
+},
+"jimena.jimenezr": {
+"name": "Jimena",
+"land": "MEX",
+"landP": 0.31,
+"field": "film_and_television",
+"fieldP": 0.21
+},
+"yangyang_x2": {
+"name": "Liu Yangyang",
+"land": "TWN",
+"landP": 0.99,
+"field": "music",
+"fieldP": 0.99
+},
+"madhuridixitnene": {
+"name": "Madhuri Dixit",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"lanacondor": {
+"name": "@lanacondor",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.97
+},
+"ross_lynch": {
+"name": "Ross Lynch",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.74
+},
+"ciara": {
+"name": "Ciara",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"kingbach": {
+"name": "King Bach",
+"land": "CAN",
+"landP": 0.99,
+"field": "internet_creator",
+"fieldP": 0.98
+},
+"corinnakopf": {
+"name": "pouty girl",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.94
+},
+"rogerfederer": {
+"name": "Roger Federer",
+"land": "REU",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"jensenackles": {
+"name": "Jensen Ackles",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"pefabiodemelo": {
+"name": "Padre Fábio de Melo",
+"land": "BRA",
+"landP": 1.0,
+"field": "religion",
+"fieldP": 0.64
+},
+"liamhemsworth": {
+"name": "Liam Hemsworth",
+"land": "OCE",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"sav.labrant": {
+"name": "Savannah Rose LaBrant",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.95
+},
+"rafaelnadal": {
+"name": "Rafa Nadal",
+"land": "EU27",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"maneskinofficial": {
+"name": "Måneskin",
+"land": "EU27",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"rizkybillar": {
+"name": "Muhammad Rizky Billar",
+"land": "SEA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.98
+},
+"raisa6690": {
+"name": "@raisa6690",
+"land": "SEA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.97
+},
+"cocielo": {
+"name": "Júlio Cocielo Estaniecki",
+"land": "BRA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.99
+},
+"anguscloud": {
+"name": "Angus Cloud",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"coldplay": {
+"name": "Coldplay",
+"land": "GBR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"shreyaghoshal": {
+"name": "shreyaghoshal",
+"land": "IND",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.99
+},
+"angelrai07": {
+"name": "Angel Rai :)",
+"land": "IND",
+"landP": 0.78,
+"field": "internet_creator",
+"fieldP": 0.28
+},
+"celestebarber": {
+"name": "Celeste Barber",
+"land": "OCE",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.95
+},
+"vanessamorgan": {
+"name": "Vanessa Morgan",
+"land": "CAN",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.93
+},
+"channingtatum": {
+"name": "Channing Tatum",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"burcuozberk": {
+"name": "Burcu Özberk",
+"land": "REU",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"kevindebruyne": {
+"name": "Kevin De Bruyne",
+"land": "EU27",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"d_a___m_i": {
+"name": "KIM DA MI",
+"land": "KOR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"_shotaroo_": {
+"name": "Shotaro Osaki",
+"land": "JPN",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.99
+},
+"candiceking": {
+"name": "Candice King",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.98
+},
+"asabopp": {
+"name": "Asa Butterfield",
+"land": "GBR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"mo.on_air": {
+"name": "TAEIL",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"litkillah": {
+"name": "MAWZ",
+"land": "LAC",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"ansufati": {
+"name": "Ansu Fati",
+"land": "EU27",
+"landP": 0.59,
+"field": "sport",
+"fieldP": 1.0
+},
+"evcenf": {
+"name": "Fahriye Evcen Özçivit",
+"land": "REU",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"paulwalker": {
+"name": "Paul Walker",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"quavohuncho": {
+"name": "QuavoHuncho",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"jaimelorentelo": {
+"name": "El chaval",
+"land": "EU27",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.95
+},
+"iscoalarcon": {
+"name": "Isco Alarcon Suarez",
+"land": "EU27",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"cvillaloboss": {
+"name": "CARMEN VILLALOBOS",
+"land": "LAC",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"austinmcbroom": {
+"name": "Austin McBroom",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.98
+},
+"vegetta777": {
+"name": "Samuel De Luque",
+"land": "EU27",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"adamsandler": {
+"name": "Adam Sandler",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"araikgalstyanmoscowschool": {
+"name": "ARAIK GALSTYAN",
+"land": "REU",
+"landP": 0.81,
+"field": "politics",
+"fieldP": 0.4
+},
+"nobrutv": {
+"name": "Bruno Goes",
+"land": "BRA",
+"landP": 0.96,
+"field": "internet_creator",
+"fieldP": 0.3
+},
+"larissamanoela": {
+"name": "Larissa Manoela",
+"land": "BRA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.92
+},
+"k.kbeom": {
+"name": "Kim Bum",
+"land": "KOR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"nehasharmaofficial": {
+"name": "Neha Sharma",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"raffinagita1717": {
+"name": "Raffi Ahmad and Nagita Slavina",
+"land": "SEA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.9
+},
+"wizkhalifa": {
+"name": "Wiz Khalifa",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"alok": {
+"name": "Alok",
+"land": "BRA",
+"landP": 0.99,
+"field": "music",
+"fieldP": 0.99
+},
+"geewonii": {
+"name": "Kim Ji-won",
+"land": "KOR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"dylansprouse": {
+"name": "Dylan Sprouse",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"navidmohammadzadeh": {
+"name": "navid mohammadzadeh",
+"land": "MEA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"teyanataylor": {
+"name": "Jimmy Neutch- Shumpert",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.86
+},
+"fcbayern": {
+"name": "FC Bayern",
+"land": "EU27",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"yugyeom": {
+"name": "KYUM",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"lucyhale": {
+"name": "Lucy Hale",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.96
+},
+"lilhuddy": {
+"name": "Chase Hudson",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.97
+},
+"aleoliveiracm": {
+"name": "Alê Oliveira",
+"land": "BRA",
+"landP": 0.97,
+"field": "sport",
+"fieldP": 0.42
+},
+"nikitadragun": {
+"name": "Nikita",
+"land": "USA",
+"landP": 1.0,
+"field": "politics",
+"fieldP": 0.43
+},
+"aliiiiiiiikarimi8": {
+"name": "Ali Karimi",
+"land": "MEA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"tamannaahspeaks": {
+"name": "Tamannaah Bhatia",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"sadiomaneofficiel": {
+"name": "Sadio Mane",
+"land": "AFR",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"thenewclassic": {
+"name": "Iggy Azalea",
+"land": "OCE",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"wesleysafadao": {
+"name": "Wesley Safadão",
+"land": "BRA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.98
+},
+"nickjonas": {
+"name": "Nick Jonas",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.97
+},
+"saipallavi.senthamarai": {
+"name": "Sai Pallavi",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"alishalehmann7": {
+"name": "Alisha Lehmann",
+"land": "REU",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"wizkidayo": {
+"name": "BIG WIZ",
+"land": "AFR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"yaocabrera": {
+"name": "Yao Cabrera",
+"land": "LAC",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"amandacerny": {
+"name": "Amanda Cerny",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.98
+},
+"t22felton": {
+"name": "Tom Felton",
+"land": "GBR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"urstrulymahesh": {
+"name": "Mahesh Babu",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"sofiaalcastro": {
+"name": "sofia castro",
+"land": "LAC",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.97
+},
+"alvxaro": {
+"name": "ALVARO",
+"land": "EU27",
+"landP": 0.34,
+"field": "internet_creator",
+"fieldP": 0.99
+},
+"therealstanlee": {
+"name": "Stan Lee",
+"land": "USA",
+"landP": 1.0,
+"field": "ideas_and_letters",
+"fieldP": 0.81
+},
+"hadise": {
+"name": "Hadise",
+"land": "REU",
+"landP": 0.64,
+"field": "music",
+"fieldP": 1.0
+},
+"irinashayk": {
+"name": "irinashayk",
+"land": "RUS",
+"landP": 1.0,
+"field": "fashion_and_modelling",
+"fieldP": 0.89
+},
+"naileadevora": {
+"name": "nai",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.97
+},
+"jeremyrenner": {
+"name": "Jeremy Renner",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"aidanrgallagher": {
+"name": "Aidan R Gallagher",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.97
+},
+"barbieferreira": {
+"name": "barbie ferreira",
+"land": "USA",
+"landP": 1.0,
+"field": "fashion_and_modelling",
+"fieldP": 0.81
+},
+"cazzu": {
+"name": "nena ᴛʀᴀᴍᴘᴀ",
+"land": "LAC",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.97
+},
+"abdevilliers17": {
+"name": "AB de Villiers",
+"land": "AFR",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"rafaeluccman": {
+"name": "Rafael Uccman",
+"land": "MEX",
+"landP": 0.36,
+"field": "internet_creator",
+"fieldP": 0.92
+},
+"larray": {
+"name": "larri",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.99
+},
+"attahalilintar": {
+"name": "Atta Halilintar",
+"land": "SEA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.96
+},
+"melo": {
+"name": "LaMelo Ball",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"actorprabhas": {
+"name": "Prabhas",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"ashleybenson": {
+"name": "Ashley Benson",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"amadorat": {
+"name": "NICOLE AMADO",
+"land": "LAC",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.97
+},
+"auba": {
+"name": "Pierre-Emerick Aubameyang",
+"land": "EU27",
+"landP": 0.98,
+"field": "sport",
+"fieldP": 1.0
+},
+"tiffanyyoungofficial": {
+"name": "tiffany young",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.99
+},
+"geneliad": {
+"name": "Genelia Deshmukh",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"xsqueezie": {
+"name": "@xsqueezie",
+"land": "EU27",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"d_degeaofficial": {
+"name": "David De Gea",
+"land": "EU27",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"trueno": {
+"name": "TR1",
+"land": "LAC",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.99
+},
+"dean.schneider": {
+"name": "Dean Schneider",
+"land": "REU",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.92
+},
+"bypamella": {
+"name": "BY PAMELLA",
+"land": "GBR",
+"landP": 0.42,
+"field": "film_and_television",
+"fieldP": 0.19
+},
+"angeliqueboyer": {
+"name": "Angelique Boyer",
+"land": "MEX",
+"landP": 0.83,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"zoeisabellakravitz": {
+"name": "Zoë Kravitz",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.93
+},
+"loreimprota": {
+"name": "Lorena Improta",
+"land": "EU27",
+"landP": 0.38,
+"field": "internet_creator",
+"fieldP": 0.29
+},
+"riyadmahrez26.7": {
+"name": "RM26",
+"land": "AFR",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"redvelvet.smtown": {
+"name": "Red Velvet Official",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"noahbeck": {
+"name": "Noah Beck",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.95
+},
+"djsnake": {
+"name": "djsnake",
+"land": "EU27",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"sureshraina3": {
+"name": "Suresh Raina",
+"land": "IND",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"blythe": {
+"name": "Andrea Brillantes",
+"land": "SEA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"karinakross": {
+"name": "Карина Лазарьянц",
+"land": "RUS",
+"landP": 0.99,
+"field": "internet_creator",
+"fieldP": 0.87
+},
+"vanessahudgens": {
+"name": "Vanessa Hudgens",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.96
+},
+"ederbez": {
+"name": "Eugenio Derbez",
+"land": "MEX",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"hztttao": {
+"name": "Huang Zitao",
+"land": "CHN",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.98
+},
+"anjimaxuofficially": {
+"name": "Anjali Arora",
+"land": "IND",
+"landP": 0.99,
+"field": "internet_creator",
+"fieldP": 0.76
+},
+"elcinsangu": {
+"name": "Elçin Sangu",
+"land": "REU",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"avicii": {
+"name": "Avicii",
+"land": "EU27",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"bumkeyk": {
+"name": "SHINee KEY",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"angela_aguilar_": {
+"name": "Ángela Aguilar",
+"land": "MEX",
+"landP": 0.99,
+"field": "music",
+"fieldP": 1.0
+},
+"riteishd": {
+"name": "Riteish Deshmukh",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"jaybnow.hr": {
+"name": "LIM JAE BEOM",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.99
+},
+"leighannepinnock": {
+"name": "Leigh-Anne Pinnock",
+"land": "GBR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"arcangel": {
+"name": "HONOR,LEALTAD Y RESPETO.",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"bclsinclair": {
+"name": "Bunga Citra Lestari",
+"land": "SEA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.74
+},
+"jaspritb1": {
+"name": "jasprit bumrah",
+"land": "IND",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"briandadeyanara": {
+"name": "BRIANDA",
+"land": "MEX",
+"landP": 0.39,
+"field": "music",
+"fieldP": 0.24
+},
+"belindapop": {
+"name": "Beli",
+"land": "MEX",
+"landP": 0.8,
+"field": "music",
+"fieldP": 0.88
+},
+"davidwarner31": {
+"name": "David Warner",
+"land": "OCE",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 0.99
+},
+"lilyachty": {
+"name": "C.V T",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.99
+},
+"aliciakeys": {
+"name": "Alicia Keys",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"taylor_hill": {
+"name": "Taylor Hill",
+"land": "USA",
+"landP": 1.0,
+"field": "fashion_and_modelling",
+"fieldP": 1.0
+},
+"rubyrose": {
+"name": "Ruby Rose",
+"land": "OCE",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.84
+},
+"thiagosilva": {
+"name": "Thiago Silva",
+"land": "BRA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"toni.kr8s": {
+"name": "Toni Kroos",
+"land": "EU27",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"tiagoleifert": {
+"name": "Tiago Leifert",
+"land": "BRA",
+"landP": 1.0,
+"field": "ideas_and_letters",
+"fieldP": 0.65
+},
+"egorkreed": {
+"name": "Егор Крид | #HeartBreakKid",
+"land": "RUS",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"thehughjackman": {
+"name": "Hugh Jackman",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"andreavaldirisos": {
+"name": "ANDREA VALDIRI",
+"land": "EU27",
+"landP": 0.87,
+"field": "film_and_television",
+"fieldP": 0.26
+},
+"shikhardofficial": {
+"name": "Shikhar Dhawan",
+"land": "IND",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"xavi": {
+"name": "Xavi Hernández",
+"land": "EU27",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"kingryan": {
+"name": "Ryan Garcia",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 0.99
+},
+"wos.ds3": {
+"name": "Valentín Oliva",
+"land": "LAC",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.87
+},
+"camilaloures": {
+"name": "Camila Loures",
+"land": "BRA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.98
+},
+"albafloresoficial": {
+"name": "Alba Flores",
+"land": "EU27",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"tiwasavage": {
+"name": "Tiwa Savage",
+"land": "AFR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"dear.zia": {
+"name": "freezia",
+"land": "KOR",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.98
+},
+"supercarblondie": {
+"name": "Alex - that girl with the cars",
+"land": "OCE",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"roddyricch": {
+"name": "@roddyricch",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"memphisdepay": {
+"name": "Memphis Depay",
+"land": "EU27",
+"landP": 0.99,
+"field": "sport",
+"fieldP": 1.0
+},
+"staskaranikolaou": {
+"name": "Anastasia Karanikolaou",
+"land": "USA",
+"landP": 1.0,
+"field": "fashion_and_modelling",
+"fieldP": 0.96
+},
+"mahnaz_afshar": {
+"name": "Mahnaz Afshar",
+"land": "MEA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"therealjosephmorgan": {
+"name": "Joseph Morgan",
+"land": "GBR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"avrillavigne": {
+"name": "Avril Lavigne",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"amybethmcnulty": {
+"name": "Amybeth",
+"land": "GBR",
+"landP": 0.48,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"officialtomellis": {
+"name": "Tom Ellis",
+"land": "GBR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"iam_linyi": {
+"name": "Lin Yi",
+"land": "CHN",
+"landP": 0.99,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"narins_beauty": {
+"name": "Narins Beauty",
+"land": "IND",
+"landP": 0.13,
+"field": "fashion_and_modelling",
+"fieldP": 0.53
+},
+"sofiavergara": {
+"name": "Sofia Vergara",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.94
+},
+"kyrieirving": {
+"name": "K.A.I Hélà",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 0.87
+},
+"choi_seung_hyun_tttop": {
+"name": "T.O.P",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.73
+},
+"pedroalonsoochoro": {
+"name": "Pedro Alonso",
+"land": "EU27",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"rafakalimann": {
+"name": "RAFA KALIMANN",
+"land": "BRA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.49
+},
+"marcoasensio10": {
+"name": "Marco Asensio",
+"land": "EU27",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"ladivaza": {
+"name": "LA DIVAZA",
+"land": "LAC",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.96
+},
+"dylanminnette": {
+"name": "Dylan Minnette",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.98
+},
+"nidhhiagerwal": {
+"name": "Nidhhi Agerwal",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.59
+},
+"andresiniesta8": {
+"name": "Andres Iniesta",
+"land": "EU27",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"karna.val": {
+"name": "Valentina",
+"land": "RUS",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.98
+},
+"rupertgrint": {
+"name": "Rupert Grint",
+"land": "GBR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"mterstegen1": {
+"name": "Marc ter Stegen",
+"land": "EU27",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"jorgelopez_as": {
+"name": "Jorge Lopez",
+"land": "LAC",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"ggonekim": {
+"name": "@ggonekim",
+"land": "KOR",
+"landP": 0.77,
+"field": "internet_creator",
+"fieldP": 0.39
+},
+"courteneycoxofficial": {
+"name": "Courteney Cox",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"skaijackson": {
+"name": "SKAI",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.98
+},
+"diljitdosanjh": {
+"name": "DILJIT DOSANJH",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.64
+},
+"kiernanshipka": {
+"name": "Kiernan Shipka",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"loud_babi": {
+"name": "Bárbara Passos",
+"land": "BRA",
+"landP": 0.93,
+"field": "film_and_television",
+"fieldP": 0.35
+},
+"grefg_official": {
+"name": "TheGrefg",
+"land": "EU27",
+"landP": 0.99,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"angeldimariajm": {
+"name": "Ángel Di María",
+"land": "LAC",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"alvaromorte": {
+"name": "Álvaro Morte",
+"land": "EU27",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"yungmiami305": {
+"name": "Caresha",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.95
+},
+"karljacobs": {
+"name": "Karl Jacobs",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"francinyehlke": {
+"name": "FЯAN",
+"land": "EU27",
+"landP": 0.29,
+"field": "music",
+"fieldP": 0.32
+},
+"tamerhosny": {
+"name": "Tamer Hosny",
+"land": "AFR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.94
+},
+"theshilpashetty": {
+"name": "Shilpa Shetty Kundra",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"joshu_acoustic": {
+"name": "Joshua Hong",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.98
+},
+"martingarrix": {
+"name": "Martin Garrix",
+"land": "EU27",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"virgilvandijk": {
+"name": "Virgil van Dijk",
+"land": "EU27",
+"landP": 0.99,
+"field": "sport",
+"fieldP": 1.0
+},
+"wayvofficial": {
+"name": "WayV",
+"land": "CHN",
+"landP": 0.82,
+"field": "music",
+"fieldP": 1.0
+},
+"kikakim": {
+"name": "Kristina Kim",
+"land": "KOR",
+"landP": 0.62,
+"field": "fashion_and_modelling",
+"fieldP": 0.23
+},
+"sarwendah29": {
+"name": "Sarwendah29",
+"land": "SEA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.98
+},
+"emiliamernes": {
+"name": "ΣMILIΔ",
+"land": "LAC",
+"landP": 0.99,
+"field": "music",
+"fieldP": 0.97
+},
+"valeyellow46": {
+"name": "Valentino Rossi",
+"land": "EU27",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"fabriziorom": {
+"name": "Fabrizio Romano",
+"land": "EU27",
+"landP": 1.0,
+"field": "ideas_and_letters",
+"fieldP": 0.83
+},
+"dearra": {
+"name": "De'arra Taylor",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.52
+},
+"yasminabdelaziz_": {
+"name": "Yasmin Abdelaziz",
+"land": "AFR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"hm_son7": {
+"name": "Son Heung-min",
+"land": "KOR",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"nadine": {
+"name": "Nadine Lustre",
+"land": "SEA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.94
+},
+"joaoguilherme": {
+"name": "JOTINHA",
+"land": "BRA",
+"landP": 0.64,
+"field": "music",
+"fieldP": 0.34
+},
+"aishwaryaraibachchan_arb": {
+"name": "AishwaryaRaiBachchan",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.95
+},
+"mohamedramadanws": {
+"name": "Mohamed Ramadan",
+"land": "AFR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.9
+},
+"yooncy1": {
+"name": "Yoon Chan-yeong",
+"land": "KOR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.98
+},
+"maxverstappen1": {
+"name": "Max Verstappen",
+"land": "EU27",
+"landP": 0.99,
+"field": "sport",
+"fieldP": 1.0
+},
+"borodylia": {
+"name": "Ксения Бородина",
+"land": "RUS",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"deiveleonardo": {
+"name": "Deive Leonardo",
+"land": "EU27",
+"landP": 0.62,
+"field": "film_and_television",
+"fieldP": 0.73
+},
+"nodal": {
+"name": "Christian Nodal",
+"land": "MEX",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"kevinho": {
+"name": "KEVINHO",
+"land": "BRA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.84
+},
+"brianmaps": {
+"name": "Брайн Мапс (Макс Тарасенко)",
+"land": "RUS",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.99
+},
+"nita_shilimkar": {
+"name": "Nita Shilimkar",
+"land": "IND",
+"landP": 0.99,
+"field": "film_and_television",
+"fieldP": 0.5
+},
+"watanabenaomi703": {
+"name": "Naomi Watanabe",
+"land": "JPN",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.9
+},
+"ana_d_armas": {
+"name": "ANA DE ARMAS",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"bramastavrl": {
+"name": "Verrell Bramasta",
+"land": "SEA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"jessicajane99": {
+"name": "Jessica Jane",
+"land": "SEA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.97
+},
+"thegirljt": {
+"name": "JT",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"colleen": {
+"name": "Colleen Ballinger",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.97
+},
+"nadine.nassib.njeim": {
+"name": "Nadine Nassib Njeim",
+"land": "MEA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.82
+},
+"wdohwan": {
+"name": "Woo Do-hwan",
+"land": "KOR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"ashanty_ash": {
+"name": "Ashanty",
+"land": "SEA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.94
+},
+"pocah": {
+"name": "POCAH",
+"land": "BRA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.98
+},
+"zoesugg": {
+"name": "Zoë Sugg",
+"land": "GBR",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"dava_m": {
+"name": "Дава M Всё будет хорошо",
+"land": "RUS",
+"landP": 0.99,
+"field": "music",
+"fieldP": 0.98
+},
+"phoebejtonkin": {
+"name": "Phoebe Tonkin",
+"land": "OCE",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"danielricciardo": {
+"name": "Daniel Ricciardo",
+"land": "OCE",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"asalamaleh": {
+"name": "Asala Maleh",
+"land": "MEA",
+"landP": 0.53,
+"field": "politics",
+"fieldP": 0.25
+},
+"lomon991111": {
+"name": "Lomon 991111",
+"land": "KOR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"alexis_officia1": {
+"name": "Sanchez Alexis",
+"land": "LAC",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"kajol": {
+"name": "Kajol Devgan",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"jackharlow": {
+"name": "Jack Harlow",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"luisafernandaw": {
+"name": "Luisa Fernanda W",
+"land": "EU27",
+"landP": 0.4,
+"field": "royalty_or_family",
+"fieldP": 0.44
+},
+"charles_leclerc": {
+"name": "Charles Leclerc",
+"land": "REU",
+"landP": 0.83,
+"field": "sport",
+"fieldP": 1.0
+},
+"dudewithsign": {
+"name": "Seth",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.76
+},
+"roberto_firmino": {
+"name": "ROBERTO FIRMINO",
+"land": "BRA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"claireholt": {
+"name": "Claire Holt",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"sonamkapoor": {
+"name": "Sonam Kapoor Ahuja",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"yuvisofficial": {
+"name": "Yuvraj Singh",
+"land": "IND",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"kevinroldankr": {
+"name": "KR",
+"land": "LAC",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"jordynwoods": {
+"name": "HEIR JORDYN",
+"land": "USA",
+"landP": 1.0,
+"field": "fashion_and_modelling",
+"fieldP": 0.75
+},
+"buzova86": {
+"name": "Ольга Бузова",
+"land": "RUS",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.52
+},
+"aycaaysinturan": {
+"name": "Ayça Ayşin Turan",
+"land": "REU",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"klaythompson": {
+"name": "Klay Thompson",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"aislinnderbez": {
+"name": "AISLINN derbez",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"marcinho11": {
+"name": "Marco Reus",
+"land": "EU27",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"schwarzenegger": {
+"name": "Arnold Schwarzenegger",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.75
+},
+"miketyson": {
+"name": "Mike Tyson",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 0.99
+},
+"xuminghao_o": {
+"name": "Xu Minghao",
+"land": "CHN",
+"landP": 0.97,
+"field": "music",
+"fieldP": 1.0
+},
+"nastyaivleeva": {
+"name": "НАСТЯ ИВЛЕЕВА (@nastyaivleeva)",
+"land": "RUS",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.82
+},
+"ruben_onsu": {
+"name": "Ruben Onsu",
+"land": "SEA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"zhanabylov_e": {
+"name": "Ерболат Жанабылов",
+"land": "REU",
+"landP": 0.82,
+"field": "politics",
+"fieldP": 0.61
+},
+"francety": {
+"name": "Francia James",
+"land": "LAC",
+"landP": 1.0,
+"field": "fashion_and_modelling",
+"fieldP": 0.95
+},
+"yejinhand": {
+"name": "Son Ye-jin",
+"land": "KOR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"maudyayunda": {
+"name": "Maudy Ayunda",
+"land": "SEA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.89
+},
+"tarajiphenson": {
+"name": "taraji p henson",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"yamigautam": {
+"name": "Yami Gautam Dhar",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"amarantavp": {
+"name": "AMA",
+"land": "GBR",
+"landP": 0.37,
+"field": "internet_creator",
+"fieldP": 0.65
+},
+"morgen_shtern": {
+"name": "НЕ МОРГЕНШТЕРН",
+"land": "RUS",
+"landP": 0.51,
+"field": "music",
+"fieldP": 0.99
+},
+"hyeri_0609": {
+"name": "Lee Hye-ri",
+"land": "KOR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.67
+},
+"catriona_gray": {
+"name": "Catriona Gray",
+"land": "SEA",
+"landP": 1.0,
+"field": "fashion_and_modelling",
+"fieldP": 1.0
+},
+"vicdeangelis": {
+"name": "Victoria De Angelis/ Måneskin",
+"land": "EU27",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"for_everyoung10": {
+"name": "Jang Won-young",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"cbum": {
+"name": "Chris Bumstead",
+"land": "CAN",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 0.95
+},
+"tommyinnit": {
+"name": "TommyInnit",
+"land": "GBR",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"pooorblack": {
+"name": "Pooorblack",
+"land": "AFR",
+"landP": 0.27,
+"field": "music",
+"fieldP": 0.54
+},
+"amandamanopo": {
+"name": "@amandamanopo",
+"land": "SEA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.97
+},
+"romanreigns": {
+"name": "Joe Anoai aka “Roman Reigns”",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 0.9
+},
+"vivi": {
+"name": "Vivi Wanderley",
+"land": "BRA",
+"landP": 0.9,
+"field": "internet_creator",
+"fieldP": 0.22
+},
+"stevengerrard": {
+"name": "Steven Gerrard",
+"land": "GBR",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"bigsean": {
+"name": "BIGSEAN",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"hitocaesar": {
+"name": "Immanuel Caesar Hito",
+"land": "SEA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.97
+},
+"elliotpage": {
+"name": "@elliotpage",
+"land": "CAN",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"jesselingard": {
+"name": "JLingz",
+"land": "GBR",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 0.99
+},
+"jenniferwinget1": {
+"name": "Jennifer Winget",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"dbook": {
+"name": "Devin",
+"land": "USA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 0.97
+},
+"sofiacarson": {
+"name": "Sofia Carson",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.74
+},
+"mia_malkova": {
+"name": "Mia Malkova",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.89
+},
+"violets.tv": {
+"name": "Violet Summers",
+"land": "USA",
+"landP": 1.0,
+"field": "fashion_and_modelling",
+"fieldP": 0.82
+},
+"actor_jg": {
+"name": "Lee Joon-gi",
+"land": "KOR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.94
+},
+"rice": {
+"name": "RiceGum",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.96
+},
+"jheneaiko": {
+"name": "Jhené Aiko Efuru Chilombo",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"mirandacosgrove": {
+"name": "Miranda Cosgrove",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"sidhu_moosewala": {
+"name": "Sidhu Moose Wala",
+"land": "IND",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"ivankatrump": {
+"name": "Ivanka Trump",
+"land": "USA",
+"landP": 1.0,
+"field": "politics",
+"fieldP": 0.55
+},
+"cole.labrant": {
+"name": "Cole LaBrant",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.97
+},
+"kaylanicolejones": {
+"name": "@kaylanicolejones",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.8
+},
+"annemarie": {
+"name": "ANNE-MARIE",
+"land": "GBR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"wilbursoot": {
+"name": "Wilbur Soot",
+"land": "GBR",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.93
+},
+"sound_of_coups": {
+"name": "COUPS",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"anyageraldine": {
+"name": "anya geraldine",
+"land": "SEA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"davidalaba": {
+"name": "David Alaba",
+"land": "EU27",
+"landP": 0.99,
+"field": "sport",
+"fieldP": 1.0
+},
+"kkvsh": {
+"name": "kkvsh",
+"land": "KOR",
+"landP": 0.15,
+"field": "internet_creator",
+"fieldP": 0.32
+},
+"subo_m": {
+"name": "Subhan Mamedov",
+"land": "RUS",
+"landP": 0.54,
+"field": "sport",
+"fieldP": 0.61
+},
+"littlemix": {
+"name": "Little Mix",
+"land": "GBR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"gabigol": {
+"name": "Gabi Lil Gabi",
+"land": "BRA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 0.93
+},
+"willowsmith": {
+"name": "Willow Smith",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.92
+},
+"esbilgic": {
+"name": "Esra Bilgiç",
+"land": "REU",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"inanna": {
+"name": "Inanna",
+"land": "CAN",
+"landP": 0.99,
+"field": "film_and_television",
+"fieldP": 0.96
+},
+"canelo": {
+"name": "Saul Alvarez",
+"land": "MEX",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"soyneiva": {
+"name": "Neiva Mara",
+"land": "BRA",
+"landP": 0.85,
+"field": "politics",
+"fieldP": 0.28
+},
+"vanessalopesr_": {
+"name": "Vanessa Lopes",
+"land": "BRA",
+"landP": 0.96,
+"field": "internet_creator",
+"fieldP": 0.99
+},
+"kentooyamazaki": {
+"name": "Kento Yamazaki",
+"land": "JPN",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.94
+},
+"lacikaysomers": {
+"name": "Laci Kay Somers",
+"land": "USA",
+"landP": 1.0,
+"field": "fashion_and_modelling",
+"fieldP": 0.93
+},
+"thefatjewish": {
+"name": "thefatjewish",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.53
+},
+"jennifer.garner": {
+"name": "Jennifer Garner",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"katiavlogss": {
+"name": "SOY KATIA VLOGS",
+"land": "MEX",
+"landP": 0.24,
+"field": "internet_creator",
+"fieldP": 0.99
+},
+"rachelvennya": {
+"name": "Rachel Vennya Roland",
+"land": "SEA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.98
+},
+"brycehall": {
+"name": "Bryce Hall",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 1.0
+},
+"acunilicali": {
+"name": "Acun Ilıcalı",
+"land": "REU",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.92
+},
+"bibisbeautypalace": {
+"name": "! Bibi",
+"land": "EU27",
+"landP": 0.98,
+"field": "film_and_television",
+"fieldP": 0.93
+},
+"ewsbdi": {
+"name": "Ro Woon",
+"land": "KOR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.7
+},
+"joannagaines": {
+"name": "Joanna Stevens Gaines",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.59
+},
+"bts.jungkook": {
+"name": "JUNGKOOK (@bts.jungkook)",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"therealcalebmclaughlin": {
+"name": "Caleb McLaughlin",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"orianasabatini": {
+"name": "Oriana Sabatini",
+"land": "LAC",
+"landP": 1.0,
+"field": "fashion_and_modelling",
+"fieldP": 0.83
+},
+"gigigrigio": {
+"name": "Giovanna Grigio",
+"land": "BRA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"anggayunandareal16": {
+"name": "ANGGA ALDI YUNANDA",
+"land": "SEA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.65
+},
+"nicolegarcia": {
+"name": "NICOLE",
+"land": "EU27",
+"landP": 0.3,
+"field": "film_and_television",
+"fieldP": 0.43
+},
+"juansguarnizo": {
+"name": "Juan Sebastián Guarnizo",
+"land": "LAC",
+"landP": 0.89,
+"field": "music",
+"fieldP": 0.33
+},
+"victorigoh": {
+"name": "Victor Igoh",
+"land": "AFR",
+"landP": 0.9,
+"field": "sport",
+"fieldP": 0.58
+},
+"karrrambaby": {
+"name": "Карина KARRRAMBABY КАрМАн БэБИ",
+"land": "RUS",
+"landP": 0.68,
+"field": "internet_creator",
+"fieldP": 0.57
+},
+"staceysolomon": {
+"name": "Stacey Solomon",
+"land": "GBR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.66
+},
+"karolsevillaofc": {
+"name": "KAROL SEVILLA",
+"land": "MEX",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.55
+},
+"yefersoncossio": {
+"name": "Yef",
+"land": "LAC",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.96
+},
+"annecurtissmith": {
+"name": "Anne Curtis",
+"land": "SEA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"manugavassi": {
+"name": "Manu Gavassi",
+"land": "BRA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.89
+},
+"martinpdisalvo": {
+"name": "Coscu",
+"land": "LAC",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.99
+},
+"iza": {
+"name": "IZA",
+"land": "BRA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"maradona": {
+"name": "Diego Maradona",
+"land": "LAC",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"soydannyalfaro": {
+"name": "Danny Alfaro",
+"land": "MEX",
+"landP": 0.61,
+"field": "internet_creator",
+"fieldP": 0.25
+},
+"ricky_martin": {
+"name": "Ricky Martin",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"alvaromorata": {
+"name": "Álvaro Morata",
+"land": "EU27",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"ivanaalawi": {
+"name": "Ivana Alawi",
+"land": "SEA",
+"landP": 0.98,
+"field": "film_and_television",
+"fieldP": 0.67
+},
+"nabilla": {
+"name": "Nabilla Vergara",
+"land": "EU27",
+"landP": 0.7,
+"field": "fashion_and_modelling",
+"fieldP": 0.79
+},
+"galatasaray": {
+"name": "Galatasaray",
+"land": "REU",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"from_jjlee": {
+"name": "jung jae Lee",
+"land": "KOR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.96
+},
+"choquei": {
+"name": "CHOQUEI - BBB22",
+"land": "BRA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.74
+},
+"jashlem": {
+"name": "JeanCarloLeón",
+"land": "LAC",
+"landP": 0.58,
+"field": "music",
+"fieldP": 0.32
+},
+"miguel_bernardeau": {
+"name": "Miguel Bernardeau",
+"land": "EU27",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"agnezmo": {
+"name": "AGNEZ MO",
+"land": "SEA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.85
+},
+"beberexha": {
+"name": "Bebe Rexha",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"armaanmalik": {
+"name": "ARMAAN MALIK",
+"land": "IND",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.99
+},
+"shrutzhaasan": {
+"name": "Shruti Haasan",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"joshrichards": {
+"name": "Josh Richards",
+"land": "CAN",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.99
+},
+"gabunion": {
+"name": "Gabrielle Union-Wade",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.98
+},
+"sinavaliollah": {
+"name": "Sina Valiollah",
+"land": "MEA",
+"landP": 0.85,
+"field": "film_and_television",
+"fieldP": 0.98
+},
+"333cyj333": {
+"name": "Ars",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"itzan.escamilla": {
+"name": "lil π",
+"land": "EU27",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.92
+},
+"nastya_nass_": {
+"name": "Nastya Nass",
+"land": "RUS",
+"landP": 0.85,
+"field": "internet_creator",
+"fieldP": 0.97
+},
+"frenchmontana": {
+"name": "French Montana",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"amorimvivian": {
+"name": "Vivian Amorim",
+"land": "BRA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.83
+},
+"shivangijoshi18": {
+"name": "Shivangi Joshi",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"queennaija": {
+"name": "loading..",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.99
+},
+"ginaindelicada": {
+"name": "Gina Indelicada - BBB22",
+"land": "BRA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.54
+},
+"sebastianyatra": {
+"name": "Sebastian Yatra",
+"land": "LAC",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.99
+},
+"instasamka": {
+"name": "INSTASAMKA $$$$$$",
+"land": "RUS",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.97
+},
+"troyesivan": {
+"name": "troye sivan",
+"land": "OCE",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.95
+},
+"ayutingting92": {
+"name": "Ayu Tingting",
+"land": "SEA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.98
+},
+"its.michhh": {
+"name": "A La Mich",
+"land": "MEX",
+"landP": 0.99,
+"field": "internet_creator",
+"fieldP": 0.95
+},
+"pokrov90": {
+"name": "АНЯ ПОКРОВ - АНТИГРУСТИН",
+"land": "RUS",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.98
+},
+"trentarnold66": {
+"name": "Trent Alexander-Arnold",
+"land": "GBR",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"willevy": {
+"name": "William Levy / Actor Producer",
+"land": "LAC",
+"landP": 0.98,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"kaliuchis": {
+"name": "@kaliuchis",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.96
+},
+"becaa_barreto": {
+"name": "Rebeca",
+"land": "EU27",
+"landP": 0.23,
+"field": "music",
+"fieldP": 0.23
+},
+"laurenjauregui": {
+"name": "Lauren Jauregui",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"canyaman": {
+"name": "Can Yaman",
+"land": "REU",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.55
+},
+"noorstars": {
+"name": "Noor Stars",
+"land": "MEA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.99
+},
+"chaelincl": {
+"name": "CL",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"kaka": {
+"name": "Kaká",
+"land": "BRA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"i_nivethathomas": {
+"name": "Nivetha Thomas",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"actorsuriya": {
+"name": "Suriya Sivakumar",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"arminzareeiofficial": {
+"name": "Armin Zareei",
+"land": "MEA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"zaskiasungkar15": {
+"name": "Zaskia Sungkar",
+"land": "SEA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.88
+},
+"kingarturo23oficial": {
+"name": "Arturo Vidal",
+"land": "LAC",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"jaydacheaves": {
+"name": "JAYDA WAYDA",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.78
+},
+"jackblack": {
+"name": "Jack Black",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.8
+},
+"dukeandduchessofcambridge": {
+"name": "Duke and Duchess of Cambridge",
+"land": "GBR",
+"landP": 1.0,
+"field": "royalty_or_family",
+"fieldP": 1.0
+},
+"harrykane": {
+"name": "Harry Kane",
+"land": "GBR",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"sssniperwolf": {
+"name": "Lia",
+"land": "GBR",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.99
+},
+"edwestwick": {
+"name": "Ed Westwick",
+"land": "GBR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"bobbyindaeyo": {
+"name": "@bobbyindaeyo",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.99
+},
+"ateez_official_": {
+"name": "Ateez",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"dejesusoficial": {
+"name": "Gabriel Jesus",
+"land": "BRA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"nouraridaofficial": {
+"name": "Nour Arida",
+"land": "USA",
+"landP": 1.0,
+"field": "fashion_and_modelling",
+"fieldP": 0.98
+},
+"baifernbah": {
+"name": "baifernbah",
+"land": "SEA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.74
+},
+"olamide": {
+"name": "Olamidé",
+"land": "AFR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"la_segura": {
+"name": "LA SEGURA",
+"land": "EU27",
+"landP": 0.3,
+"field": "politics",
+"fieldP": 0.21
+},
+"rayssalealsk8": {
+"name": "Rayssa Leal",
+"land": "BRA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"divyankatripathidahiya": {
+"name": "Divyanka Tripathi Dahiya",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"you_r_love": {
+"name": "Kim You-jung",
+"land": "KOR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"kawtarbamo": {
+"name": "KAWTAR BA-MOHAMED",
+"land": "AFR",
+"landP": 0.48,
+"field": "politics",
+"fieldP": 0.29
+},
+"aykutelmas": {
+"name": "Aykut Elmas",
+"land": "REU",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.97
+},
+"sarahhyland": {
+"name": "Sarah Hyland",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"romelulukaku": {
+"name": "Romelu Lukaku",
+"land": "EU27",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"masijacoke850714": {
+"name": "Lee Kwang-soo",
+"land": "KOR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"soycarolinadiaz": {
+"name": "Carolina Díaz",
+"land": "EU27",
+"landP": 0.35,
+"field": "politics",
+"fieldP": 0.28
+},
+"veradijkmans": {
+"name": "DUTCH",
+"land": "EU27",
+"landP": 0.98,
+"field": "fashion_and_modelling",
+"fieldP": 0.95
+},
+"sophiedee": {
+"name": "Sophie Dee",
+"land": "GBR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.92
+},
+"hziyech": {
+"name": "Hakim Ziyech",
+"land": "AFR",
+"landP": 0.71,
+"field": "sport",
+"fieldP": 1.0
+},
+"g_eazy": {
+"name": "G-Eazy",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"michaelclifford": {
+"name": "michael clifford",
+"land": "OCE",
+"landP": 0.99,
+"field": "music",
+"fieldP": 0.97
+},
+"christian_fig": {
+"name": "Christian Figueiredo",
+"land": "BRA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.97
+},
+"chloebailey": {
+"name": "Chlöe",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.8
+},
+"ahmedhelmy": {
+"name": "Ahmed Helmy",
+"land": "AFR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"miyayeah": {
+"name": "SUNMI",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"pabllovittar": {
+"name": "Pabllo Vittar",
+"land": "BRA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.99
+},
+"caviarmagnat": {
+"name": "by Tregubov",
+"land": "RUS",
+"landP": 0.92,
+"field": "politics",
+"fieldP": 0.27
+},
+"jordialbaoficial": {
+"name": "Jordi Alba",
+"land": "EU27",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"valentinazenere": {
+"name": "Valentina Zenere",
+"land": "LAC",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.82
+},
+"nozeworld": {
+"name": "no:ze",
+"land": "KOR",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.89
+},
+"davidluiz23": {
+"name": "David Luiz",
+"land": "BRA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"brunofernandes.10": {
+"name": "Bruno Fernandes",
+"land": "EU27",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"loud_thurzin": {
+"name": "Arthur Fernandes",
+"land": "BRA",
+"landP": 0.88,
+"field": "sport",
+"fieldP": 0.2
+},
+"euxama": {
+"name": "XAMÃ",
+"land": "BRA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 0.89
+},
+"dagelan": {
+"name": "Dagelan",
+"land": "GBR",
+"landP": 0.16,
+"field": "internet_creator",
+"fieldP": 0.26
+},
+"youngdae0302": {
+"name": "Kim Young-dae",
+"land": "KOR",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"kto_takaya": {
+"name": "Liza Miller",
+"land": "GBR",
+"landP": 0.5,
+"field": "film_and_television",
+"fieldP": 0.41
+},
+"meekmill": {
+"name": "Meek Mill",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"viking.barbie": {
+"name": "Viking Barbie",
+"land": "USA",
+"landP": 1.0,
+"field": "internet_creator",
+"fieldP": 0.47
+},
+"lala": {
+"name": "La La Anthony",
+"land": "USA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.98
+},
+"casemiro": {
+"name": "Casemiro",
+"land": "BRA",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"elt6i": {
+"name": "Elmira Tolegenova",
+"land": "REU",
+"landP": 0.9,
+"field": "politics",
+"fieldP": 0.23
+},
+"natalee.007": {
+"name": "Natalie Lee",
+"land": "CHN",
+"landP": 0.26,
+"field": "fashion_and_modelling",
+"fieldP": 1.0
+},
+"rishabpant": {
+"name": "Rishabh Pant",
+"land": "IND",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"emiliovmartinez": {
+"name": "Emilio",
+"land": "EU27",
+"landP": 0.48,
+"field": "film_and_television",
+"fieldP": 0.31
+},
+"farruko": {
+"name": "Farruko",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"gemmastyles": {
+"name": "Gemma Styles",
+"land": "GBR",
+"landP": 1.0,
+"field": "royalty_or_family",
+"fieldP": 0.43
+},
+"manelyk_oficial": {
+"name": "Manelyk Gonzalez",
+"land": "MEX",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.9
+},
+"giovannaantonelli": {
+"name": "Giovanna Antonelli",
+"land": "BRA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 1.0
+},
+"lunay": {
+"name": "EL NIÑO",
+"land": "USA",
+"landP": 1.0,
+"field": "music",
+"fieldP": 1.0
+},
+"najwashihab": {
+"name": "Najwa Shihab",
+"land": "SEA",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.7
+},
+"senoritasaeva": {
+"name": "Dina Saeva",
+"land": "RUS",
+"landP": 1.0,
+"field": "fashion_and_modelling",
+"fieldP": 0.62
+},
+"manuelneuer": {
+"name": "Manuel Neuer",
+"land": "EU27",
+"landP": 1.0,
+"field": "sport",
+"fieldP": 1.0
+},
+"sahilkhan": {
+"name": "India’s Youth & Fitness IC N",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.91
+},
+"mohanshakti": {
+"name": "Shakti Mohan",
+"land": "IND",
+"landP": 1.0,
+"field": "film_and_television",
+"fieldP": 0.99
+},
+"eduincaz": {
+"name": "Eduin Caz",
+"land": "MEX",
+"landP": 0.66,
+"field": "music",
+"fieldP": 0.25
+}
+}

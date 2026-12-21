@@ -477,6 +477,14 @@ namespace Why
                     Key = KeyCode.Alpha8, YaOld = 150, YaNew = 0, LogOffset = 80, Length = 9, TargetRho = 2.2f, StrataEmphasis = 0.15f,
                     TargetY = GraphStyle.HumansY, Pitch = 40, Distance = 8f, TargetYear = 2015
                 },
+                new ViewPreset
+                {
+                    // where every line arrives: the present opened up as land, seen from the south with the past behind it
+                    Id = "frontier", Title = "The frontier: now",
+                    Subtitle = "Everyone alive stands on what they own \u00B7 land is people, height is wealth, each step up is ten times more",
+                    Key = KeyCode.Alpha0, Polar = true, FixedTarget = new Vector3(6.0f, 0.15f, -12.1f), FixedYaw = 0,
+                    Pitch = 33, Distance = 9.2f, StrataEmphasis = 0.1f, MatterEmphasis = 0.7f, PortraitWidth = 6.5f
+                },
             };
         }
     }

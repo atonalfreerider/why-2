@@ -59,6 +59,28 @@ namespace Why
         bool userActivePending;
         public bool Flying => flightT < 1;
 
+        /// <summary>
+        /// Solid ground under a ray (world space), or null where there is none: with it, zooming goes to the place under the
+        /// cursor and dragging holds it. Null: the target's height plane stands in (<see cref="Hit"/>).
+        /// </summary>
+        public System.Func<Ray, Vector3?> Ground { get; set; }
+
+        /// <summary>Height of the ground under a world point: the camera stays above it, and its target settles on it close up.</summary>
+        public System.Func<Vector3, float> Floor { get; set; }
+
+        /// <summary>How close the wheel may go where there is ground to stand on (<see cref="Ground"/>).</summary>
+        public float GroundMinDistance { get; set; } = 0.0016f;
+
+        float Closest => Ground != null ? GroundMinDistance : MinDistance;
+
+        // left drag: the ground point under the cursor when the button went down stays under it
+        Vector3 held;
+        bool holding, holdMoved;
+        Vector2 holdStart;
+
+        /// <summary>True when the left button now going up moved the ground (a drag, so not a click).</summary>
+        public bool DraggedGround { get; private set; }
+
         /// <summary>Incremented whenever the camera moves; label layout caches against it.</summary>
         public int Version { get; private set; }
 
@@ -181,7 +203,57 @@ namespace Why
                 pose.Distance = Mathf.Exp(Mathf.Lerp(Mathf.Log(flightFrom.Distance), Mathf.Log(flightTo.Distance), e)) * lift;
             }
 
+            Settle();
             Apply();
+        }
+
+        /// <summary>The world point under a screen point: the ground, else the target's height plane.</summary>
+        Vector3? Hit(Vector2 screen, float planeY)
+        {
+            Ray ray = Cam.ScreenPointToRay(screen);
+            Vector3? ground = Ground?.Invoke(ray);
+            if (ground.HasValue) return ground;
+            Plane plane = new Plane(Vector3.up, new Vector3(0, planeY, 0));
+            return plane.Raycast(ray, out float hit) && hit < pose.Distance * 50f ? ray.GetPoint(hit) : (Vector3?)null;
+        }
+
+        /// <summary>Plain left drag: hold the place under the cursor and pull the world along.</summary>
+        void HoldGround(Mouse mouse, bool overUi, bool shift)
+        {
+            Vector2 at = mouse.position.ReadValue();
+            if (mouse.leftButton.wasPressedThisFrame)
+            {
+                holdMoved = false;
+                Vector3? hit = overUi || shift ? null : Hit(at, pose.Target.y);
+                holding = hit.HasValue;
+                holdStart = at;
+                if (holding) held = hit.Value;
+            }
+
+            if (!holding) return;
+            if (!mouse.leftButton.isPressed)
+            {
+                DraggedGround = holdMoved;
+                holding = false;
+                return;
+            }
+
+            DraggedGround = false;
+            // a click may wobble a few pixels
+            if (!holdMoved && (at - holdStart).magnitude < 6) return;
+            if (!holdMoved)
+            {
+                holdMoved = true;
+                CancelFlight();
+            }
+
+            Ray ray = Cam.ScreenPointToRay(at);
+            Plane plane = new Plane(Vector3.up, held);
+            if (!plane.Raycast(ray, out float t) || t > pose.Distance * 30f) return;
+            Vector3 move = held - ray.GetPoint(t);
+            move.y = 0;
+            pose.Target += Vector3.ClampMagnitude(move, pose.Distance * 2f);
+            UserActive = true;
         }
 
         void HandleInput()
@@ -193,6 +265,7 @@ namespace Why
             bool overUi = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
             Vector2 delta = mouse.delta.ReadValue();
             bool shift = kb != null && kb.shiftKey.isPressed;
+            HoldGround(mouse, overUi, shift);
 
             if (mouse.rightButton.wasPressedThisFrame || mouse.middleButton.wasPressedThisFrame ||
                 (shift && mouse.leftButton.wasPressedThisFrame))
@@ -263,24 +336,46 @@ namespace Why
         {
             CancelFlight();
             // a view framed beyond the limit (the stack, a story's cross-section) zooms in from where it stands, not from the limit
-            pose.Distance = Mathf.Clamp(pose.Distance * factor, MinDistance, Mathf.Max(MaxDistance, pose.Distance));
+            pose.Distance = Mathf.Clamp(pose.Distance * factor, Closest, Mathf.Max(MaxDistance, pose.Distance));
             UserActive = true;
         }
 
-        /// <summary>Exponential zoom that keeps the point under the cursor fixed (on the target's height plane).</summary>
+        /// <summary>Exponential zoom that keeps the place under the cursor fixed: the ground, or a point of the target's plane.</summary>
         void ZoomTowardCursor(float factor, Vector2 screen)
         {
-            float newDistance = Mathf.Clamp(pose.Distance * factor, MinDistance, Mathf.Max(MaxDistance, pose.Distance));
+            float newDistance = Mathf.Clamp(pose.Distance * factor, Closest, Mathf.Max(MaxDistance, pose.Distance));
             factor = newDistance / pose.Distance;
-            Ray ray = Cam.ScreenPointToRay(screen);
-            Plane plane = new Plane(Vector3.up, new Vector3(0, pose.Target.y, 0));
-            if (plane.Raycast(ray, out float hit) && hit < pose.Distance * 50f)
+            Vector3? hit = Hit(screen, pose.Target.y);
+            if (hit.HasValue) pose.Target = hit.Value + (pose.Target - hit.Value) * factor;
+            pose.Distance = newDistance;
+        }
+
+        /// <summary>
+        /// Where there is ground, the target comes down to it as the camera nears (from afar it may hang over a valley) and
+        /// the eye never goes under it.
+        /// </summary>
+        void Settle()
+        {
+            if (Floor == null || Flying) return;
+            float ground = Floor(pose.Target);
+            if (float.IsNaN(ground)) return;
+            float above = pose.Target.y - ground;
+            float room = 0.35f * pose.Distance;
+            if (pose.Distance < 3f && Mathf.Abs(above) > 0)
             {
-                Vector3 p = ray.GetPoint(hit);
-                pose.Target = p + (pose.Target - p) * factor;
+                // close up the target sits on the ground, far out it may stay where the view put it
+                float k = Mathf.InverseLerp(3f, 0.6f, pose.Distance);
+                float want = ground + Mathf.Clamp(above, -room * (1 - k), room * (1 - k));
+                pose.Target.y = Mathf.MoveTowards(pose.Target.y, want, Mathf.Max(Mathf.Abs(pose.Target.y - want) * 10f, 0.02f * pose.Distance) * GraphTime.Delta);
             }
 
-            pose.Distance = newDistance;
+            Vector3 eye = pose.Target - Quaternion.Euler(pose.Pitch, pose.Yaw, 0) * Vector3.forward * pose.Distance;
+            float under = Floor(eye) + 0.12f * pose.Distance - eye.y;
+            if (under > 0)
+            {
+                float sin = Mathf.Clamp((eye.y + under - pose.Target.y) / pose.Distance, -1, 0.9999f);
+                pose.Pitch = Mathf.Clamp(Mathf.Max(pose.Pitch, Mathf.Asin(sin) * Mathf.Rad2Deg), 5, 89.5f);
+            }
         }
 
         void CancelFlight() => flightT = 1;
@@ -301,7 +396,7 @@ namespace Why
                 Version++;
             }
 
-            Cam.nearClipPlane = Mathf.Max(0.0005f, pose.Distance * 0.01f);
+            Cam.nearClipPlane = Mathf.Max(Ground != null ? 0.00004f : 0.0005f, pose.Distance * (Ground != null && pose.Distance < 0.05f ? 0.03f : 0.01f));
             Cam.farClipPlane = Mathf.Max(100f, pose.Distance * 400f);
         }
 

@@ -339,6 +339,14 @@ namespace Why.Figures
         /// <summary>Which moment of the human era is under the camera, and who was alive then.</summary>
         void SampleTime()
         {
+            // the frontier lies beyond the branch's end: the people there are on the ground, not in this list
+            if (root.CurrentPreset != null && root.CurrentPreset.Id == "frontier" || root.Rig.Ground != null && Frontier.FrontierRoot.Ready &&
+                Frontier.FrontierRoot.ToFrontier(root.Rig.Pose.Target).z < 3.6f)
+            {
+                yearUnderCamera = double.NaN;
+                return;
+            }
+
             GraphWarp.Inverse(root.Rig.Pose.Target, out float u, out float _);
             double ya = DeepTime.YearsAgo(u);
             double year = DeepTime.NowYear - ya;

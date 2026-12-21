@@ -1,0 +1,260 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace Why.Frontier
+{
+    /// <summary>
+    /// The land and the sea of the frontier: one mesh over every land for the world's distance and a finer square round the
+    /// camera's focus close up, both raised in the vertex shader from the stored ranks and the zone's wealth curve for the
+    /// year shown (WhyFrontier.hlsl), so a change of year is two small uploads. First of the frontier's layers: it creates
+    /// the root and hands the shaders the frame's view.
+    /// </summary>
+    public sealed class FrontierGroundLayer : GraphLayer
+    {
+        public override int Order => 40;
+
+        public override IEnumerable<string> RequiredTexts => new[] { FrontierLand.LandPath, FrontierLand.WorldPath };
+        public override IEnumerable<string> RequiredBytes => new[] { FrontierLand.FieldPath };
+
+        const int CurveTexels = 512;
+
+        /// <summary>World units between the vertices of the far mesh.</summary>
+        const float FarCell = 0.0115f;
+
+        /// <summary>The close square: cells a side, half its side against the camera's distance, and from which distance it helps.</summary>
+        const int NearCells = 420;
+
+        const float NearReach = 3.0f, NearFrom = 4.5f, NearEven = 0.26f;
+
+        static readonly int LandId = Shader.PropertyToID("_FrLand"), CurveId = Shader.PropertyToID("_FrCurve"),
+            TileId = Shader.PropertyToID("_FrTile"), ZoneId = Shader.PropertyToID("_FrZone"), LawId = Shader.PropertyToID("_FrLaw"),
+            ViewId = Shader.PropertyToID("_FrView"), LookId = Shader.PropertyToID("_FrLook"), ShowId = Shader.PropertyToID("_FrShow"),
+            NearId = Shader.PropertyToID("_Near"), FocusId = Shader.PropertyToID("_Focus"), PatchId = Shader.PropertyToID("_Patch");
+
+        FrontierLand land;
+        Vector3[] farVertices;
+        int[] farIndices;
+        Texture2DArray field;
+        Texture2D curve;
+        float[] curveValues;
+        Material far, near, sea;
+        MeshRenderer farRenderer, nearRenderer, seaRenderer;
+        readonly Vector4[] tiles = new Vector4[32], zones = new Vector4[32];
+        float curveYear = float.NaN;
+
+        /// <summary>How bright each zone is (a lens or a chosen land dims the others): written by the frontier's views.</summary>
+        public static readonly float[] ZoneLight = new float[32];
+
+        public override void Prepare(GraphContext ctx)
+        {
+            land = FrontierLand.Load(ctx.Text(FrontierLand.LandPath), ctx.Text(FrontierLand.WorldPath), ctx.Bytes(FrontierLand.FieldPath));
+            ctx.Share(FrontierLand.SharedKey, land);
+            BuildFar();
+        }
+
+        void BuildFar()
+        {
+            List<Vector3> v = new List<Vector3>(260_000);
+            List<int> ix = new List<int>(1_500_000);
+            int n = land.Size;
+            foreach (FrontierLand.Tile t in land.Tiles)
+            {
+                int cells = Mathf.Clamp(Mathf.RoundToInt(2 * t.half / FarCell), 60, n);
+                int[] at = new int[(cells + 1) * (cells + 1)];
+                bool[] keep = new bool[at.Length];
+                for (int j = 0; j <= cells; j++)
+                {
+                    for (int i = 0; i <= cells; i++)
+                    {
+                        int x = Mathf.Min(n - 1, i * n / cells), y = Mathf.Min(n - 1, j * n / cells);
+                        keep[j * (cells + 1) + i] = land.Field[t.Index * n * n + y * n + x].y > -0.055f;
+                        at[j * (cells + 1) + i] = -1;
+                    }
+                }
+
+                int Vertex(int i, int j)
+                {
+                    int k = j * (cells + 1) + i;
+                    if (at[k] >= 0) return at[k];
+                    at[k] = v.Count;
+                    v.Add(new Vector3(2f * i / cells - 1, 2f * j / cells - 1, t.Index));
+                    return at[k];
+                }
+
+                for (int j = 0; j < cells; j++)
+                {
+                    for (int i = 0; i < cells; i++)
+                    {
+                        int k = j * (cells + 1) + i;
+                        if (!keep[k] && !keep[k + 1] && !keep[k + cells + 1] && !keep[k + cells + 2]) continue;
+                        int a = Vertex(i, j), b = Vertex(i + 1, j), c = Vertex(i, j + 1), d = Vertex(i + 1, j + 1);
+                        // the diagonal alternates, so ridges do not comb one way
+                        if ((i + j & 1) == 0)
+                        {
+                            ix.Add(a); ix.Add(c); ix.Add(d);
+                            ix.Add(a); ix.Add(d); ix.Add(b);
+                        }
+                        else
+                        {
+                            ix.Add(a); ix.Add(c); ix.Add(b);
+                            ix.Add(b); ix.Add(c); ix.Add(d);
+                        }
+                    }
+                }
+            }
+
+            farVertices = v.ToArray();
+            farIndices = ix.ToArray();
+        }
+
+        public override void Upload(GraphContext ctx)
+        {
+            if (land == null) return;
+            FrontierState.Reset();
+            FrontierLabels.Reset();
+            FrontierRoot.Create(ctx.Root, land);
+            transform.SetParent(FrontierRoot.Transform, false);
+            for (int i = 0; i < ZoneLight.Length; i++) ZoneLight[i] = 1;
+
+            int n = land.Size;
+            bool full = SystemInfo.SupportsTextureFormat(TextureFormat.RGFloat);
+            field = new Texture2DArray(n, n, land.Tiles.Count, full ? TextureFormat.RGFloat : TextureFormat.RGHalf, false, true)
+            {
+                name = "FrontierField", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp
+            };
+            for (int t = 0; t < land.Tiles.Count; t++)
+            {
+                if (full) field.SetPixelData(land.Field, 0, t, t * n * n);
+                else
+                {
+                    ushort[] half = new ushort[2 * n * n];
+                    for (int k = 0; k < n * n; k++)
+                    {
+                        half[2 * k] = Mathf.FloatToHalf(land.Field[t * n * n + k].x);
+                        half[2 * k + 1] = Mathf.FloatToHalf(land.Field[t * n * n + k].y);
+                    }
+
+                    field.SetPixelData(half, 0, t);
+                }
+            }
+
+            field.Apply(false, true);
+            curve = new Texture2D(CurveTexels, 32, TextureFormat.RFloat, false, true)
+            {
+                name = "FrontierCurves", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp
+            };
+            curveValues = new float[CurveTexels * 32];
+
+            Shader ground = Shader.Find("Why/FrGround");
+            far = new Material(ground) { name = "FrontierGroundFar" };
+            near = new Material(ground) { name = "FrontierGroundNear" };
+            near.SetFloat(NearId, 1);
+            sea = new Material(Shader.Find("Why/FrSea")) { name = "FrontierSea" };
+
+            Bounds everywhere = new Bounds(new Vector3(0.4f, 0.6f, 0.1f), new Vector3(16, 6, 9));
+            Mesh m = new Mesh { name = "FrontierLand", indexFormat = IndexFormat.UInt32 };
+            m.SetVertices(farVertices);
+            m.SetIndices(farIndices, MeshTopology.Triangles, 0, false);
+            m.bounds = everywhere;
+            farRenderer = AddMesh("Land", m, far);
+            Mesh square = Square(NearCells, NearCells);
+            square.bounds = everywhere;
+            nearRenderer = AddMesh("LandClose", square, near);
+            nearRenderer.enabled = false;
+
+            Mesh plane = new Mesh { name = "FrontierSea" };
+            const float w = 9.5f, d = 4.3f;
+            Vector3 c = new Vector3(0.4f, 0, 0.1f);
+            plane.SetVertices(new[] { c + new Vector3(-w, 0, -d), c + new Vector3(w, 0, -d), c + new Vector3(-w, 0, d), c + new Vector3(w, 0, d) });
+            plane.SetUVs(0, new[] { new Vector2(0, 0), new Vector2(1, 0), new Vector2(0, 1), new Vector2(1, 1) });
+            plane.SetIndices(new[] { 0, 2, 1, 1, 2, 3 }, MeshTopology.Triangles, 0);
+            seaRenderer = AddMesh("Sea", plane, sea);
+            Debug.Log($"[Why] FrontierGroundLayer: {land.Tiles.Count} tiles of {land.Zones.Count} zones, {farVertices.Length} ground points, one patch {land.PersonSide * 1e6f:0.0} millionths wide");
+            farVertices = null;
+            farIndices = null;
+        }
+
+        static Mesh Square(int cells, int count)
+        {
+            Vector3[] v = new Vector3[(cells + 1) * (cells + 1)];
+            int[] ix = new int[cells * cells * 6];
+            for (int j = 0, k = 0; j <= cells; j++)
+            {
+                for (int i = 0; i <= cells; i++, k++) v[k] = new Vector3(2f * i / cells - 1, 2f * j / cells - 1, 0);
+            }
+
+            for (int j = 0, k = 0; j < cells; j++)
+            {
+                for (int i = 0; i < cells; i++)
+                {
+                    int a = j * (cells + 1) + i, b = a + 1, c = a + cells + 1, d = c + 1;
+                    bool even = (i + j & 1) == 0;
+                    ix[k++] = a; ix[k++] = c; ix[k++] = even ? d : b;
+                    ix[k++] = even ? a : b; ix[k++] = even ? d : c; ix[k++] = even ? b : d;
+                }
+            }
+
+            Mesh m = new Mesh { name = "FrontierClose", indexFormat = IndexFormat.UInt32 };
+            m.SetVertices(v);
+            m.SetIndices(ix, MeshTopology.Triangles, 0, false);
+            return m;
+        }
+
+        public override void Tick(GraphContext ctx, CameraRig rig)
+        {
+            if (far == null) return;
+            FrontierRoot.Tick(rig);
+            float show = Mathf.SmoothStep(0, 1, FrontierRoot.Presence);
+            bool on = show > 0.002f;
+            FrontierLabels.Tick(ctx.Labels, FrontierRoot.Presence > 0.6f);
+            if (FrontierRoot.Transform.gameObject.activeSelf != on) FrontierRoot.Transform.gameObject.SetActive(on);
+            if (!on) return;
+
+            if (curveYear != land.Year) UploadCurves();
+            for (int i = 0; i < land.Tiles.Count; i++)
+            {
+                FrontierLand.Tile t = land.Tiles[i];
+                Vector2 c = land.Centre(i);
+                tiles[i] = new Vector4(c.x, c.y, t.half, land.Grow(i));
+                zones[i] = new Vector4(t.Zone, ZoneLight[t.Zone], 0, 0);
+            }
+
+            float d = FrontierRoot.Distance;
+            Vector3 focus = FrontierRoot.Focus;
+            Shader.SetGlobalTexture(LandId, field);
+            Shader.SetGlobalTexture(CurveId, curve);
+            Shader.SetGlobalVectorArray(TileId, tiles);
+            Shader.SetGlobalVectorArray(ZoneId, zones);
+            Shader.SetGlobalVector(LawId, new Vector4(FrontierLaw.StepHeight, land.Size, CurveTexels, FrontierLand.RankEnd));
+            Shader.SetGlobalVector(ViewId, new Vector4(focus.x, focus.z, d, FrontierRoot.PixelsAtOne));
+            Shader.SetGlobalVector(LookId, new Vector4(land.Lift, 1, Mathf.Max(14f, 3f * d), Mathf.Max(34f, 9f * d)));
+            Shader.SetGlobalVector(ShowId, new Vector4(show, 1, 0, FlowClock.Wrapped));
+
+            // the finer square round the focus, on the land the camera looks at
+            bool close = d < NearFrom;
+            nearRenderer.enabled = close;
+            int tile = close ? FrontierRoot.FocusTile : -1;
+            far.SetFloat(FocusId, tile);
+            near.SetFloat(FocusId, tile);
+            Vector4 patch = new Vector4(NearReach * d, NearEven, NearCells, 0);
+            far.SetVector(PatchId, patch);
+            near.SetVector(PatchId, patch);
+        }
+
+        void UploadCurves()
+        {
+            curveYear = land.Year;
+            for (int z = 0; z < land.Zones.Count; z++)
+            {
+                for (int i = 0; i < CurveTexels; i++)
+                {
+                    curveValues[z * CurveTexels + i] = land.Steps(z, FrontierLand.RankEnd * i / (CurveTexels - 1));
+                }
+            }
+
+            curve.SetPixelData(curveValues, 0);
+            curve.Apply(false, false);
+        }
+    }
+}

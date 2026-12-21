@@ -233,8 +233,13 @@ why.x86_64 -smoketest -screenshots DIR -smokeonly none -smokescene why -smokeext
 
 A line is a name and settings: `usa x=-4.6 z=0.6 y=0.1 yaw=0 pitch=40 dist=2.2 year=2040 wait=1.5`, `city=New_York`,
 `zone=IND rank=0.3` (the place where people of that rank stand), `view=overview`, `lens=money`, `sea=10000` and `goal=1000000`
-(dollars), `true=1`, `loose=.7`, `pick=.5,.5` (a click there, in shares of the screen). A layer adds settings of its own with `FrontierShots.Setting("key", …)`.
-The log says what a frame costs at each stop.
+(dollars), `true=1`, `loose=.7`, `pick=.5,.5` (what a click there would pick, in shares of the screen). A layer adds settings of
+its own with `FrontierShots.Setting("key", …)`. The log says what a frame costs at each stop.
+
+The list also has hands, which go through the input system and so meet the same panels, labels and lands as a viewer's:
+`press=.45,.94` clicks, `press=.05,.75,.05,.55` drags, `twice=`, `scroll=.5,.5,6`, `mouse=`, `key=Tab,Digit2`, `type=New_York`.
+A line that names no place leaves the camera where the last click sent it, `then=2` waits, `say=1` logs what the app now
+thinks, and `film=8,.25` takes eight frames a quarter of a second apart.
 
 ### Data
 

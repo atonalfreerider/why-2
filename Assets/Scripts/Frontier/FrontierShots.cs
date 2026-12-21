@@ -12,6 +12,11 @@ namespace Why.Frontier
     /// A line is a name and settings, <c>name x=1.2 z=-.4 y=.1 yaw=0 pitch=40 dist=3 year=2040 wait=1.5</c>; x, y, z are in
     /// frontier space. <c>lens=money</c>, <c>sea=10000</c> (dollars) and <c>pick=.5,.5</c> (what a click there would pick) ask
     /// the frontier's state; other packages add settings of their own (<see cref="Setting"/>).
+    ///
+    /// A line that names no place leaves the camera alone, so lines can follow each other like a viewer's hands do:
+    /// <c>mouse= press= twice= scroll= key= type=</c> (<see cref="FrontierHands"/>) act in the order they are written, once the
+    /// view has settled; <c>then=2</c> waits after them (1.2 s), <c>say=1</c> logs what the app now thinks, <c>film=8,.25</c>
+    /// takes that many frames that far apart instead of one, <c>cost=0</c> does not measure the frame's cost.
     /// </summary>
     public sealed class FrontierShots : GraphModule
     {
@@ -27,8 +32,12 @@ namespace Why.Frontier
             string[] args = Environment.GetCommandLineArgs();
             int i = Array.IndexOf(args, "-frshots");
             if (i < 0 || i + 1 >= args.Length || !File.Exists(args[i + 1])) return;
+            FrontierHands.Wake();
             SmokeChecks.RegisterSequence("frontier-shots", Run(root, File.ReadAllLines(args[i + 1])));
         }
+
+        /// <summary>Settings that place the camera; a line with none of them leaves it where it is, or on its way.</summary>
+        static readonly string[] places = { "view", "x", "y", "z", "city", "rank", "yaw", "pitch", "dist", "ground" };
 
         static float Number(string s) => float.Parse(s, NumberStyles.Float, CultureInfo.InvariantCulture);
 
@@ -43,15 +52,28 @@ namespace Why.Frontier
                 CameraPose pose = root.Rig.Pose;
                 Vector3 at = FrontierRoot.ToFrontier(pose.Target);
                 float wait = 0.9f;
-                bool ground = false;
-                string zone = null, pick = null;
+                bool ground = false, placed = false, say = false, cost = true;
+                string zone = null, pick = null, film = null;
+                float then = -1;
+                List<(string What, string Value)> hands = new List<(string, string)>();
                 foreach (string p in parts)
                 {
                     int e = p.IndexOf('=');
                     if (e < 0) continue;
                     string key = p.Substring(0, e), v = p.Substring(e + 1);
+                    placed |= Array.IndexOf(places, key) >= 0;
                     switch (key)
                     {
+                        case "mouse":
+                        case "press":
+                        case "twice":
+                        case "scroll":
+                        case "key":
+                        case "type": hands.Add((key, v)); break;
+                        case "then": then = Number(v); break;
+                        case "say": say = Number(v) > 0; break;
+                        case "cost": cost = Number(v) > 0; break;
+                        case "film": film = v; break;
                         case "view":
                             root.Focus(v, 0);
                             pose = root.Rig.Pose;
@@ -105,7 +127,7 @@ namespace Why.Frontier
 
                 if (ground) at.y = FrontierRoot.Land.GroundAt(new Vector2(at.x, at.z));
                 pose.Target = FrontierRoot.ToWorld(at);
-                root.Rig.SetPose(pose);
+                if (placed) root.Rig.SetPose(pose);
                 yield return new WaitForSecondsRealtime(wait);
                 if (ground)
                 {
@@ -123,6 +145,36 @@ namespace Why.Frontier
                     if (pointer != null) FrontierState.Picked = pointer.Under(new Vector2(Number(at2[0]) * Screen.width, (1 - Number(at2[1])) * Screen.height));
                     Debug.Log($"[Why] frontier shots: '{parts[0]}' picked {FrontierState.Picked?.Kind ?? "nothing"} {FrontierState.Picked?.Name}");
                     yield return new WaitForSecondsRealtime(0.8f);
+                }
+
+                foreach ((string what, string value) in hands) yield return FrontierHands.Do(what, value);
+                if (hands.Count > 0 || then > 0) yield return new WaitForSecondsRealtime(then >= 0 ? then : 1.2f);
+                if (say)
+                {
+                    Pick on = FrontierState.Picked;
+                    Debug.Log($"[Why] frontier shots: '{parts[0]}' lens {FrontierState.Lens}, picked {on?.Kind ?? "nothing"} {on?.Name}, over {FrontierPicks.Hovered?.Kind ?? "nothing"} " +
+                              $"{FrontierPicks.Hovered?.Name}, placing {FrontierState.Placing}, you {(FrontierState.You != null ? "placed" : "not placed")}, year {FrontierState.Year:0.#}, " +
+                              $"sea {FrontierLaw.Money(FrontierLaw.Dollars(FrontierState.Sea), 3)}, goal {FrontierLaw.Money(FrontierLaw.Dollars(FrontierState.Goal), 3)}, true height {FrontierState.TrueHeight}, " +
+                              $"view {root.CurrentPreset?.Id}, distance {FrontierRoot.Distance:0.####}, has the screen {FrontierRoot.Here}, scene {GraphScene.Current}, tour {root.TourActive}");
+                }
+
+                if (film != null)
+                {
+                    string[] f = film.Split(',');
+                    int n = (int)Number(f[0]);
+                    for (int i = 0; i < n; i++)
+                    {
+                        yield return SmokeChecks.Shot($"fr-{parts[0]}-{i:00}");
+                        yield return new WaitForSecondsRealtime(Number(f[1]));
+                    }
+
+                    continue;
+                }
+
+                if (!cost)
+                {
+                    yield return SmokeChecks.Shot("fr-" + parts[0]);
+                    continue;
                 }
 
                 // what a frame costs here, measured over half a second without waiting for the display

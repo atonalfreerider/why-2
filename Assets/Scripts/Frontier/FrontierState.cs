@@ -77,6 +77,9 @@ namespace Why.Frontier
                 if (ReferenceEquals(picked, value)) return;
                 picked = value;
                 PickedChanged?.Invoke(value);
+                // picked from the clock, by a land or its name: that opens the present, where what is picked is told
+                GraphRoot root = GraphRoot.Instance;
+                if (value != null && !FrontierRoot.Here && root != null && !root.TourActive) root.Focus(FrontierRoot.View);
             }
         }
 

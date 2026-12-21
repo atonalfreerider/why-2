@@ -133,7 +133,7 @@ namespace Why.Frontier
             if (overUi || (at - pressed).magnitude > 6f * LabelSystem.UiScale || root.Labels.Hovered != null && root.Labels.Hovered.OnClick != null) return;
             if (!FrontierRoot.Here)
             {
-                if (root.Labels.Hovered == null && Under(at) != null) root.Focus(FrontierRoot.View);
+                if (root.Labels.Hovered == null && Under(at) is Pick land) FrontierState.Picked = land;
                 return;
             }
 

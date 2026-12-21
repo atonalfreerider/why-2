@@ -32,10 +32,13 @@ namespace Why.Frontier
         public const float Top = 10f;
 
         /// <summary>
-        /// The rank where the ground gives out: about one in 4,000. Those who own still more own companies, not land, and
-        /// float above the peaks at the height of what they have.
+        /// The rank where the ground gives out. Those who own still more own companies, not land, and float above the peaks at
+        /// the height of what they have. From afar it ends at about one in 1,000, so no land runs out in a horn; among people
+        /// at one in 20,000, so that nearly everyone has ground under their feet.
         /// </summary>
-        public const float GroundEnd = 3.6f, GroundEase = 1.1f;
+        public static float GroundEnd { get; internal set; } = 3.6f;
+
+        public const float GroundEase = 1.1f;
 
         /// <summary>The rank the ground itself reaches where the people on it rank this high: the same, easing toward its end.</summary>
         public static float GroundRank(float rank)

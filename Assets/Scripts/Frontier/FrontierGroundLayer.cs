@@ -286,7 +286,7 @@ namespace Why.Frontier
             Vector4 patch = new Vector4(half, Mathf.Lerp(LowEven, NearEven, high), NearCells, 0);
             near.SetVector(PatchId, patch);
             across.SetVector(PatchId, patch);
-            Shader.SetGlobalVector(CloseId, new Vector4(close ? half : 0, patch.y, NearCells, 0));
+            Shader.SetGlobalVector(CloseId, new Vector4(close ? half : 0, patch.y, NearCells, FrontierLaw.GroundEnd));
             float covered = close ? half : 0;
             for (int k = 0; k < Rings; k++)
             {

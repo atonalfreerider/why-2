@@ -51,7 +51,7 @@ Shader "Why/FrPeople"
             {
                 float4 posCS : SV_POSITION;
                 float4 color : COLOR;
-                float3 uv : TEXCOORD0;   // corner, size in px
+                float4 uv : TEXCOORD0;   // corner, size in px, how much a light has become a standing figure
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -108,14 +108,20 @@ Shader "Why/FrPeople"
                 float steps = FrSteps(zone, r.x);
 
                 float own = _Side / px;                                  // one person's patch in pixels
-                float size = max(1.0 + 0.45 * saturate(steps - 2.8), own * 0.40);
+                float figure = saturate((own - 8) / 6);
+                float tall = 0.84 + 0.26 * FrHash(c.x, c.y, 10u);
+                float size = max(1.0 + 0.45 * saturate(steps - 2.8), own * lerp(0.40, 0.66 * tall, figure));
                 float3 p = float3(xz.x, FrHeight(steps), xz.y);
+                // whoever owns more than the ground reaches drifts free of it, the further the higher: a cloud over the peaks
+                float free = p.y - FrHeight(FrGroundSteps(zone, r.x));
+                float way = 6.2832 * FrHash(c.x, c.y, 11u);
+                p.xz += max(0, free) * (0.15 + 0.75 * FrHash(c.x, c.y, 12u)) * float2(cos(way), sin(way));
                 float3 ws = TransformObjectToWorld(p);
                 // stand clear of the ground's facets: a step of about one patch toward the eye
                 ws += normalize(_WorldSpaceCameraPos - ws) * _Side * 1.2;
                 float4 cs = TransformWorldToHClip(ws);
                 float2 off = v.corner * size;
-                off.y += own > 7 ? size * 0.9 : 0;                        // a figure stands on its feet
+                off.y += size * 0.94 * figure;                            // a figure stands on its feet
                 cs.xy += off * 2 / _ScreenParams.xy * float2(1, _ProjectionParams.x < 0 ? -1 : 1) * cs.w;
                 #if UNITY_REVERSED_Z
                 cs.z += 2e-4 * cs.w;
@@ -137,7 +143,7 @@ Shader "Why/FrPeople"
                 power *= lerp(1 + 0.5 * _FrSea.y, 0.30, under);
                 float haze = 1 - FrHaze(ws);
                 o.color = float4(col * power, fade * haze * _FrZone[tile].y * _FrShow.x * _FrShow.y);
-                o.uv = float3(v.corner, size);
+                o.uv = float4(v.corner, size, figure);
                 return o;
             }
 
@@ -146,13 +152,16 @@ Shader "Why/FrPeople"
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
                 float2 p = i.uv.xy;
                 float dotMark = saturate(1.35 - 1.35 * length(p) * length(p));
-                // close up a light is a person: a head over a body
-                float head = length(p - float2(0, 0.52)) - 0.23;
-                float2 b = p - float2(0, clamp(p.y, -0.72, 0.02));
-                float body = length(b * float2(1, 0.9)) - lerp(0.20, 0.33, saturate((p.y + 0.75) / 0.8));
-                float edge = 1.5 / max(i.uv.z, 1);
-                float person = 1 - smoothstep(-edge, edge, min(head, body));
-                float a = lerp(dotMark, person, saturate((i.uv.z - 6) / 6));
+                // close up a light is a person: a head over shoulders, narrower to the feet, lit from above
+                float edge = 1.4 / max(i.uv.z, 1);
+                float head = length((p - float2(0, 0.66)) * float2(1, 0.88)) - 0.165;
+                float along = saturate((p.y + 0.96) / 1.32);
+                float half_ = lerp(0.115, 0.275, smoothstep(0.0, 0.80, along));
+                float2 b = float2(p.x, p.y - clamp(p.y, -0.96 + half_ * 0.4, 0.36 - half_ * 0.72));
+                float body = length(b) - half_;
+                float person = max(1 - smoothstep(-edge, edge, head), (1 - smoothstep(-edge, edge, body)) * lerp(0.42, 0.95, along));
+                float glow = 0.16 * saturate(1 - length(p * float2(1.25, 0.95)));
+                float a = lerp(dotMark, person + glow, i.uv.w);
                 clip(a - 0.004);
                 return float4(i.color.rgb, i.color.a * a);
             }

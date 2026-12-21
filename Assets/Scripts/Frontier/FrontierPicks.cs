@@ -178,7 +178,7 @@ namespace Why.Frontier
                 for (int x = cx - 3; x <= cx + 3; x++)
                 {
                     Vector2 q = FrontierPerson.Place(land, tile, x, y);
-                    Vector3 s = cam.WorldToScreenPoint(FrontierRoot.ToWorld(land.PersonAt(tile, q)));
+                    Vector3 s = cam.WorldToScreenPoint(FrontierRoot.ToWorld(land.PersonAt(tile, q, x, y)));
                     if (s.z <= 0) continue;
                     float d = ((Vector2)s - screen).magnitude;
                     if (d >= best) continue;
@@ -196,9 +196,12 @@ namespace Why.Frontier
         public static Pick Of(FrontierPerson p)
         {
             FrontierLand land = FrontierRoot.Land;
+            float g = land.Grow(p.Tile);
+            Vector3 at = land.PersonAt(p.Tile, new Vector2(p.U, p.V) * g, p.X, p.Y);
+            Vector2 c = land.Centre(p.Tile);
             return new Pick
             {
-                Kind = "person", Name = p.Who, Zone = p.Zone, Tile = p.Tile, U = p.U, V = p.V, Data = p,
+                Kind = "person", Name = p.Who, Zone = p.Zone, Tile = p.Tile, U = (at.x - c.x) / g, V = (at.z - c.y) / g, Data = p,
                 Steps = land.Steps(p.Zone, p.Rank)
             };
         }

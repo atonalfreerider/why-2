@@ -60,14 +60,16 @@ namespace Why.Frontier
                         case "x": at.x = Number(v); break;
                         case "y": at.y = Number(v); break;
                         case "z": at.z = Number(v); break;
-                        case "city":
+                        case "city":                                                                   // spaces as underscores: New_York
+                            bool known = false;
                             foreach (FrontierLand.City c in FrontierRoot.Land.Cities)
                             {
                                 if (c.name.Replace(" ", "_") != v) continue;
                                 at = FrontierRoot.Land.Point(c.tile, FrontierRoot.Land.Scaled(c.tile, c.u, c.v));
-                                ground = true;
+                                ground = known = true;
                             }
 
+                            if (!known) Debug.LogError($"[Why] frontier shots: '{parts[0]}' asks for a city nobody knows, '{v}'");
                             break;
                         case "zone": zone = v; break;
                         case "rank":

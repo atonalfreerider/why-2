@@ -59,6 +59,15 @@ def climb(q, u, v, reach):
     return float(q["U"][k]), float(q["V"][k])
 
 
+def street(q, u, v, reach=.10):
+    """A gentle slope beside a city's summit where about one in eleven owns more: where a visitor lands among its people."""
+    d = np.hypot(q["U"] - u, q["V"] - v)
+    gy, gx = np.gradient(q["t"], q["cell"])
+    near = (d < reach) & (q["sdf"] > .5 * q["cell"])
+    k = np.unravel_index(np.argmin(np.where(near, 1.6 * np.abs(q["t"] - 1.05) + .9 * d / reach + .018 * np.hypot(gx, gy), 1e9)), d.shape)
+    return float(q["U"][k]), float(q["V"][k])
+
+
 def curve(knots, adults, richest):
     """What the person owns of whom one in 10^t adults owns more, t = 0 .. 9: WID's curve to one in 100,000, then straight to the richest."""
     t = np.arange(0, 5.01, .1)
@@ -125,6 +134,7 @@ def main():
         d, i, u, v = land.place(T, lon, lat, z)
         u, v = climb(T[i], u, v, .07 + .05 * w)
         byname[name] = (i, u, v)
+        u, v = street(T[i], u, v)
         cities.append({"name": name, "zone": z, "tile": i, "u": round(u, 4), "v": round(v, 4), "weight": w})
     # the richest stand over the seat of what made them rich, not where they live
     SEAT = {"Elon Musk": "Austin", "Larry Page": "San Francisco Bay", "Sergey Brin": "San Francisco Bay", "Jeff Bezos": "Seattle", "Mark Zuckerberg": "San Francisco Bay", "Larry Ellison": "Austin", "Bernard Arnault & family": "Paris",

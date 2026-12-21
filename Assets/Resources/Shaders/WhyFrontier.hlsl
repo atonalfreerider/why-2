@@ -22,7 +22,7 @@ float4 _FrView;                   // focus x, focus z, distance of the camera fr
 float4 _FrLook;                   // vertical exaggeration, contour strength, haze start, haze end (camera distance)
 float4 _FrShow;                   // whole frontier's alpha, people, how loose the ground is 0..1 (a year that has not happened), seconds
 float4 _FrCrowd;                  // side of one person's patch, how far the close lights reach from the focus, strength of the painted crowd, -
-float4 _FrClose;                  // the close square of ground: half side (0: none), share of even spacing, cells a side, -
+float4 _FrClose;                  // the close square of ground: half side (0: none), share of even spacing, cells a side; the rank where the ground gives out
 float4 _FrSea;                    // where the sea stands in steps, how far it is raised 0..1, true height 0..1, the goal in steps (0: none)
 
 uint FrBits(int x, int y, uint seed)
@@ -109,11 +109,11 @@ float FrSteps(int zone, float rank)
     return lerp(a, b, x - i);
 }
 
-// The rank the ground itself reaches: it gives out at about one in 4,000; people who own more float above it.
+// The rank the ground itself reaches; people who own more float above it (FrontierLaw.GroundRank).
 float FrGroundRank(float rank)
 {
-    float over = rank - 2.5;
-    return over <= 0 ? rank : 3.6 - 1.1 * exp(-over / 1.1);
+    float over = rank - _FrClose.w + 1.1;
+    return over <= 0 ? rank : _FrClose.w - 1.1 * exp(-over / 1.1);
 }
 
 float FrGroundSteps(int zone, float rank) { return FrSteps(zone, FrGroundRank(rank)); }
@@ -169,7 +169,7 @@ float3 FrTint(float h)
     c = lerp(c, float3(0.180, 0.112, 0.040), smoothstep(2.9, 3.5, h));
     c = lerp(c, float3(0.300, 0.190, 0.056), smoothstep(3.6, 5.0, h));
     // among people the ground steps back further, and from afar the people draw it
-    return c * lerp(0.42, 1, smoothstep(0.01, 0.6, _FrView.z)) * lerp(1, 0.62, smoothstep(2, 7, _FrView.z));
+    return c * lerp(0.26, 1, smoothstep(0.008, 0.6, _FrView.z)) * lerp(1, 0.62, smoothstep(2, 7, _FrView.z));
 }
 
 // A place of a tile in frontier space at a height in steps.

@@ -460,8 +460,16 @@ namespace Why.Frontier
             return FrontierLaw.Shown(Steps(tiles[tile].Zone, FrontierLaw.GroundRank(r.x))) * FrontierLaw.StepHeight * Lift;
         }
 
-        /// <summary>Where the person of this place is: on the ground, or above it where they own more than the ground reaches.</summary>
-        public Vector3 PersonAt(int tile, Vector2 m) => PointAt(tile, m, Steps(tiles[tile].Zone, Rank(tile, m).x));
+        /// <summary>
+        /// Where the person of a patch is (<paramref name="m"/> their place in the tile): on the ground, or, where they own more
+        /// than the ground reaches, above it and drifted free (FrPeople.shader).
+        /// </summary>
+        public Vector3 PersonAt(int tile, Vector2 m, int x, int y)
+        {
+            Vector3 p = PointAt(tile, m, Steps(tiles[tile].Zone, Rank(tile, m).x));
+            float free = Mathf.Max(0, p.y - Height(tile, m)) * (0.15f + 0.75f * Hash(x, y, 12u)), way = 2 * Mathf.PI * Hash(x, y, 11u);
+            return p + free * new Vector3(Mathf.Cos(way), 0, Mathf.Sin(way));
+        }
 
         /// <summary>A place of a tile on the ground, in frontier space.</summary>
         public Vector3 Point(int tile, Vector2 m)

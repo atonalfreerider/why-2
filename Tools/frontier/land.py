@@ -258,11 +258,14 @@ def fields(tiles):
     with Pool() as pool:
         raw = dict(pool.map(form, tiles))
     ranks(tiles, raw)
-    # the richest hundredth stand on many crags, not on one horn: the high ground is broken once more, then ranked again
+    # the richest hundredth stand along ridgelines, not on one horn: the high ground is levelled, broken once more and ranked again
     for q in tiles:
-        l, s = max(.030, 7 * q["cell"]), q["seed"]
-        rough = vnoise((q["U"] + 31.7 * s) / l, (q["V"] + 12.9 * s) / l, s + 21, 3, ridged=True)
-        raw[q["id"]] = q["t"] + (rough - rough.mean()) * (.12 + 1.5 * np.clip((q["t"] - .9) / 1.5, 0, 1))
+        l, s, t = max(.042, 7 * q["cell"]), q["seed"], q["t"]
+        X, Y = q["U"] + 31.7 * s, q["V"] + 12.9 * s
+        bend = .5 * (vnoise(X / l * .8, Y / l * .8, s + 24, 2) - .5)
+        rough = vnoise(X / l + bend, Y / l - bend, s + 21, 3, ridged=True)
+        flat = np.where(t > 1.7, 1.7 + .28 * (t - 1.7), t)
+        raw[q["id"]] = flat + (rough - rough.mean()) * (.12 + 1.9 * np.clip((t - .8) / 1.2, 0, 1))
     ranks(tiles, raw)
 
 

@@ -40,6 +40,7 @@ namespace Why.Frontier
         {
             groups.Clear();
             Hovered = null;
+            FrontierSearchables.Reset();
         }
 
         /// <summary>The spot nearest a point of the screen, within its radius, or null.</summary>
@@ -63,6 +64,22 @@ namespace Why.Frontier
 
             return found;
         }
+    }
+
+    /// <summary>
+    /// What can be looked up by name. A part registers a list of its own, under the word a viewer would use for it
+    /// ("company", "owner", "famous", "city"); the search box asks for the lists when it opens.
+    /// </summary>
+    public static class FrontierSearchables
+    {
+        static readonly Dictionary<string, Func<IEnumerable<Pick>>> lists = new Dictionary<string, Func<IEnumerable<Pick>>>();
+
+        public static IReadOnlyDictionary<string, Func<IEnumerable<Pick>>> Lists => lists;
+
+        /// <summary>Call from Upload. The most important things come first in a list.</summary>
+        public static void Register(string kind, Func<IEnumerable<Pick>> all) => lists[kind] = all;
+
+        internal static void Reset() => lists.Clear();
     }
 
     /// <summary>

@@ -153,6 +153,12 @@ namespace Why.Frontier
 
         public static event Action<float> GoalChanged;
 
+        /// <summary>
+        /// Who reaches the goal, in one line ("≈9 of 100 like you, by 2036"), or null: written by the part that runs the
+        /// lives, printed by the ruler beside its ring.
+        /// </summary>
+        public static string GoalLine { get; set; }
+
         /// <summary>Heights as they are, every dollar as high as the next, instead of ten times more a step (<see cref="FrontierLaw.Shown"/>).</summary>
         public static bool TrueHeight { get; set; }
 
@@ -176,6 +182,7 @@ namespace Why.Frontier
             picked = null;
             sea = 0;
             goal = 0;
+            GoalLine = null;
             TrueHeight = false;
             GoalChanged = null;
             placing = false;

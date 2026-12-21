@@ -1,0 +1,73 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Why.Frontier
+{
+    /// <summary>One line of a card: a label, a value, and a bar when the value is a share.</summary>
+    public sealed class CardRow
+    {
+        public string Label, Value;
+
+        /// <summary>0..1 draws a bar of that length; NaN none.</summary>
+        public float Share = float.NaN;
+
+        public Color Color = FrontierLaw.People;
+    }
+
+    /// <summary>What the panel says about a picked thing: a title, one plain sentence, a few rows, and what can be done.</summary>
+    public sealed class Card
+    {
+        public string Title, Subtitle;
+
+        /// <summary>One or two short sentences.</summary>
+        public string Text;
+
+        public readonly List<CardRow> Rows = new List<CardRow>();
+
+        /// <summary>Where the numbers come from, and which are assumed.</summary>
+        public string Source;
+
+        public readonly List<(string label, Action act)> Buttons = new List<(string, Action)>();
+
+        public Color Accent = FrontierLaw.People;
+
+        public Card Row(string label, string value, float share = float.NaN, Color? color = null)
+        {
+            Rows.Add(new CardRow { Label = label, Value = value, Share = share, Color = color ?? FrontierLaw.People });
+            return this;
+        }
+
+        public Card Button(string label, Action act)
+        {
+            Buttons.Add((label, act));
+            return this;
+        }
+    }
+
+    /// <summary>
+    /// Who writes the cards: each layer registers a writer for the kinds of things it makes. The panel asks again whenever
+    /// the pick or the year changes, so a writer reads the year from <see cref="FrontierRoot.Year"/>.
+    /// </summary>
+    public static class FrontierCards
+    {
+        static readonly Dictionary<string, Func<Pick, Card>> writers = new Dictionary<string, Func<Pick, Card>>(StringComparer.Ordinal);
+
+        /// <summary>The writer for a kind of thing.</summary>
+        public static void Register(string kind, Func<Pick, Card> write) => writers[kind] = write;
+
+        /// <summary>The writer for a kind of thing under one lens: a land's card tells of its state under Power, of its future under Future.</summary>
+        public static void Register(string kind, Lens lens, Func<Pick, Card> write) => writers[kind + "|" + lens] = write;
+
+        /// <summary>The card of a pick under the lens in use, or null when nobody writes one.</summary>
+        public static Card For(Pick pick)
+        {
+            if (pick == null) return null;
+            string kind = pick.Kind ?? "";
+            Card card = writers.TryGetValue(kind + "|" + FrontierState.Lens, out Func<Pick, Card> own) ? own(pick) : null;
+            return card ?? (writers.TryGetValue(kind, out Func<Pick, Card> write) ? write(pick) : null);
+        }
+
+        internal static void Reset() => writers.Clear();
+    }
+}

@@ -27,10 +27,13 @@ namespace Why.Frontier
 
         const float NearReach = 3.0f, NearFrom = 4.5f, NearEven = 0.26f;
 
+        /// <summary>The same among people, where the eye is low and sees far along the ground.</summary>
+        const float LowReach = 6.6f, LowEven = 0.13f;
+
         static readonly int LandId = Shader.PropertyToID("_FrLand"), CurveId = Shader.PropertyToID("_FrCurve"),
             TileId = Shader.PropertyToID("_FrTile"), ZoneId = Shader.PropertyToID("_FrZone"), LawId = Shader.PropertyToID("_FrLaw"),
             ViewId = Shader.PropertyToID("_FrView"), LookId = Shader.PropertyToID("_FrLook"), ShowId = Shader.PropertyToID("_FrShow"),
-            NearId = Shader.PropertyToID("_Near"), FocusId = Shader.PropertyToID("_Focus"), PatchId = Shader.PropertyToID("_Patch");
+            SeaId = Shader.PropertyToID("_FrSea"), NearId = Shader.PropertyToID("_Near"), FocusId = Shader.PropertyToID("_Focus"), OtherId = Shader.PropertyToID("_Other"), PatchId = Shader.PropertyToID("_Patch");
 
         FrontierLand land;
         Vector3[] farVertices;
@@ -38,8 +41,8 @@ namespace Why.Frontier
         Texture2DArray field;
         Texture2D curve;
         float[] curveValues;
-        Material far, near, sea;
-        MeshRenderer farRenderer, nearRenderer, seaRenderer;
+        Material far, near, across, sea;
+        MeshRenderer farRenderer, nearRenderer, acrossRenderer, seaRenderer;
         readonly Vector4[] tiles = new Vector4[32], zones = new Vector4[32];
         float curveYear = float.NaN;
 
@@ -113,6 +116,8 @@ namespace Why.Frontier
             if (land == null) return;
             FrontierState.Reset();
             FrontierLabels.Reset();
+            FrontierPicks.Reset();
+            FrontierCards.Reset();
             FrontierRoot.Create(ctx.Root, land);
             transform.SetParent(FrontierRoot.Transform, false);
             for (int i = 0; i < ZoneLight.Length; i++) ZoneLight[i] = 1;
@@ -150,6 +155,7 @@ namespace Why.Frontier
             far = new Material(ground) { name = "FrontierGroundFar" };
             near = new Material(ground) { name = "FrontierGroundNear" };
             near.SetFloat(NearId, 1);
+            across = new Material(near) { name = "FrontierGroundAcross" };
             sea = new Material(Shader.Find("Why/FrSea")) { name = "FrontierSea" };
 
             Bounds everywhere = new Bounds(new Vector3(0.4f, 0.6f, 0.1f), new Vector3(16, 6, 9));
@@ -162,6 +168,8 @@ namespace Why.Frontier
             square.bounds = everywhere;
             nearRenderer = AddMesh("LandClose", square, near);
             nearRenderer.enabled = false;
+            acrossRenderer = AddMesh("LandAcross", square, across);
+            acrossRenderer.enabled = false;
 
             Mesh plane = new Mesh { name = "FrontierSea" };
             const float w = 9.5f, d = 4.3f;
@@ -228,18 +236,28 @@ namespace Why.Frontier
             Shader.SetGlobalVectorArray(ZoneId, zones);
             Shader.SetGlobalVector(LawId, new Vector4(FrontierLaw.StepHeight, land.Size, CurveTexels, FrontierLand.RankEnd));
             Shader.SetGlobalVector(ViewId, new Vector4(focus.x, focus.z, d, FrontierRoot.PixelsAtOne));
-            Shader.SetGlobalVector(LookId, new Vector4(land.Lift, 1, Mathf.Max(14f, 3f * d), Mathf.Max(34f, 9f * d)));
+            // from afar the whole world is clear; among people the other lands stand back in the haze
+            float far01 = Mathf.SmoothStep(0, 1, d / 2.2f);
+            Shader.SetGlobalVector(LookId, new Vector4(land.Lift, 1, Mathf.Max(Mathf.Lerp(0.5f, 14f, far01), 3f * d), Mathf.Max(Mathf.Lerp(6f, 34f, far01), 9f * d)));
             Shader.SetGlobalVector(ShowId, new Vector4(show, 1, 0, FlowClock.Wrapped));
+            Shader.SetGlobalVector(SeaId, new Vector4(FrontierRoot.Sea, Mathf.SmoothStep(0, 1, FrontierRoot.Sea / 0.35f), 0, 0));
 
             // the finer square round the focus, on the land the camera looks at
             bool close = d < NearFrom;
             nearRenderer.enabled = close;
             int tile = close ? FrontierRoot.FocusTile : -1;
+            // and on the land across the water, when its coast comes into the square
+            int other = close ? land.NeighbourTile(new Vector2(focus.x, focus.z), tile, 0.8f * LowReach * d) : -1;
+            acrossRenderer.enabled = other >= 0;
             far.SetFloat(FocusId, tile);
+            far.SetFloat(OtherId, other);
             near.SetFloat(FocusId, tile);
-            Vector4 patch = new Vector4(NearReach * d, NearEven, NearCells, 0);
+            across.SetFloat(FocusId, other);
+            float high = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.4f, 2f, d));
+            Vector4 patch = new Vector4(Mathf.Lerp(LowReach, NearReach, high) * d, Mathf.Lerp(LowEven, NearEven, high), NearCells, 0);
             far.SetVector(PatchId, patch);
             near.SetVector(PatchId, patch);
+            across.SetVector(PatchId, patch);
         }
 
         void UploadCurves()

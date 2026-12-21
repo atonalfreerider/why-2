@@ -1,4 +1,5 @@
-// The frontier's sea: level zero, where people own nothing. What lies under it is debt.
+// The frontier's sea. It rests at level zero, where people own nothing (under it lies debt); raised to an amount of money it
+// leaves dry only those who own more.
 Shader "Why/FrSea"
 {
     SubShader
@@ -30,7 +31,7 @@ Shader "Why/FrSea"
                 Varyings o = (Varyings)0;
                 UNITY_SETUP_INSTANCE_ID(v);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
-                o.posWS = TransformObjectToWorld(v.pos);
+                o.posWS = TransformObjectToWorld(float3(v.pos.x, FrHeight(_FrSea.x), v.pos.z));
                 o.posCS = TransformWorldToHClip(o.posWS);
                 o.p = v.pos.xz;
                 o.uv = v.uv;
@@ -48,8 +49,10 @@ Shader "Why/FrSea"
                 float b = FrNoise(i.p * 13.0 + float2(-t * 0.05, t * 0.04), 6) * saturate(0.024 / max(px, 1e-6) - 1);
                 float swell = saturate(0.5 + 0.8 * a + 0.5 * b);
                 float3 c = lerp(float3(0.0035, 0.0065, 0.0165), float3(0.0085, 0.0165, 0.0400), swell * swell);
-                float edge = saturate(1.0 - pow(saturate(length((i.uv - 0.5) * 2)), 5.0));
-                return float4(c, 0.90 * edge * _FrShow.x);
+                // the water has no rim: it thins out into the dark on every side
+                float edge = 1 - smoothstep(0.60, 1.0, length((i.uv - 0.5) * 2));
+                // raised, the water is clear enough to see who stands under it
+                return float4(c, lerp(0.90, 0.55, _FrSea.y) * edge * _FrShow.x);
             }
             ENDHLSL
         }

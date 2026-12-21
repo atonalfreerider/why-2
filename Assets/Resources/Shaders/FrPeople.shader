@@ -92,7 +92,7 @@ Shader "Why/FrPeople"
                 float t = _FrShow.w;
                 float2 j = float2(FrHash(c.x, c.y, 7u), FrHash(c.x, c.y, 8u));
                 float turn = 6.2832 * j.x + t * (0.12 + 0.25 * j.y);
-                float2 m = (c + 0.5 + (j - 0.5) * 0.45 + 0.16 * float2(cos(turn), sin(turn))) * _Side;
+                float2 m = (c + 0.5 + (j - 0.5) * 0.86 + 0.12 * float2(cos(turn), sin(turn))) * _Side;
 
                 float4 q = _FrTile[tile];
                 float2 xz = q.xy + m;
@@ -111,6 +111,8 @@ Shader "Why/FrPeople"
                 float size = max(1.0 + 0.45 * saturate(steps - 2.8), own * 0.40);
                 float3 p = float3(xz.x, FrHeight(steps), xz.y);
                 float3 ws = TransformObjectToWorld(p);
+                // stand clear of the ground's facets: a step of about one patch toward the eye
+                ws += normalize(_WorldSpaceCameraPos - ws) * _Side * 1.2;
                 float4 cs = TransformWorldToHClip(ws);
                 float2 off = v.corner * size;
                 off.y += own > 7 ? size * 0.9 : 0;                        // a figure stands on its feet
@@ -129,6 +131,10 @@ Shader "Why/FrPeople"
                 float power = (0.30 + 0.34 * saturate(steps / 2.6) + 1.0 * saturate((steps - 2.7) * 0.6)) * wake;
                 power *= lerp(1, 2.0, saturate(own / 10));
                 power *= steps < 0 ? 0.5 : 1;
+                // under a raised sea people are still there, faint through the water
+                float under = FrUnder(steps) * _FrSea.y;
+                col = lerp(col, float3(0.10, 0.34, 0.62), under * 0.85);
+                power *= 1 - 0.62 * under;
                 float haze = 1 - FrHaze(ws);
                 o.color = float4(col * power, fade * haze * _FrZone[tile].y * _FrShow.x * _FrShow.y);
                 o.uv = float3(v.corner, size);

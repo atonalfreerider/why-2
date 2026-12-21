@@ -186,13 +186,14 @@ namespace Why
 
             if (Polar && PolarArc < 0)
             {
-                // the whole graph (clock + human branch), seen from the south so the clock reads like a clock face;
-                // on a portrait screen the branch hangs down toward the viewer, so only the width needs room
+                // the whole graph (clock, human branch and the present it opens into), seen from the south so the clock
+                // reads like a clock face; on a portrait screen the branch hangs down toward the viewer, so only the
+                // width needs room
                 return new CameraPose
                 {
-                    Target = new Vector3(1.6f, targetY, -2.4f),
+                    Target = portrait ? new Vector3(1.6f, targetY, -2.4f) : new Vector3(3.9f, 0.35f, -6.2f),
                     Yaw = 0 + YawOffset,
-                    Pitch = Pitch,
+                    Pitch = portrait && PortraitPitch > 0 ? PortraitPitch : Pitch,
                     Distance = portrait ? PolarPortraitDistance() : distance
                 };
             }
@@ -360,8 +361,8 @@ namespace Why
                 new ViewPreset
                 {
                     Id = "overview", Title = "Everything", Subtitle = "From the Big Bang to this moment",
-                    Key = KeyCode.Alpha1, Polar = true, Pitch = 62, Distance = 22f, TargetY = GraphStyle.LifeY, StrataEmphasis = 0.6f,
-                    PortraitWidth = 13.5f
+                    Key = KeyCode.Alpha1, Polar = true, Pitch = 43, Distance = 24f, TargetY = GraphStyle.LifeY, StrataEmphasis = 0.6f,
+                    PortraitWidth = 13.5f, PortraitPitch = 62
                 },
                 new ViewPreset
                 {
@@ -482,8 +483,8 @@ namespace Why
                     // where every line arrives: the present opened up as land, seen from the south with the past behind it
                     Id = "frontier", Title = "The frontier: now",
                     Subtitle = "Everyone alive stands on what they own \u00B7 land is people, height is wealth, each step up is ten times more",
-                    Key = KeyCode.Alpha0, Polar = true, FixedTarget = new Vector3(6.0f, 0.15f, -12.1f), FixedYaw = 0,
-                    Pitch = 33, Distance = 9.2f, StrataEmphasis = 0.1f, MatterEmphasis = 0.7f, PortraitWidth = 6.5f
+                    Key = KeyCode.Alpha0, Polar = true, FixedTarget = new Vector3(5.85f, 0.1f, -11.75f), FixedYaw = 0,
+                    Pitch = 50, Distance = 10.4f, StrataEmphasis = 0.1f, MatterEmphasis = 0.7f, PortraitWidth = 6.5f
                 },
             };
         }

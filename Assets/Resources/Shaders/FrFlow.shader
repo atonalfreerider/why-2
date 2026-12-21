@@ -65,7 +65,7 @@ Shader "Why/FrFlow"
                 float steps = e.w;
                 if (steps < -50)
                 {
-                    float2 r = FrRank(tile, m, 0.002);
+                    float2 r = FrRank(tile, m, FrPixelNear(_FrTile[tile].xy + m));
                     steps = FrGroundSteps((int)round(_FrZone[tile].x), r.x);
                 }
                 return FrPlace(tile, m, steps);
@@ -83,7 +83,7 @@ Shader "Why/FrFlow"
                 if (rise > 0)
                 {
                     int tile = (int)round(v.a.x);
-                    float2 r = FrRank(tile, p.xz - _FrTile[tile].xy, 0.004);
+                    float2 r = FrRank(tile, p.xz - _FrTile[tile].xy, FrPixelNear(p.xz));
                     float ground = max(0, FrHeight(FrGroundSteps((int)round(_FrZone[tile].x), r.x)));
                     float w = rise == 1 ? smoothstep(0.45, 1.0, s) : rise == 2 ? 1 - smoothstep(0.0, 0.55, s) : 0;
                     float high = rise == 1 ? b.y : a.y;

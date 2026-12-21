@@ -78,6 +78,11 @@ def curve(knots, adults, richest):
     return out
 
 
+def ages(groups):
+    v = [g["value"] for g in groups]
+    return [round(x / sum(v), 4) for x in v]
+
+
 def main():
     people, summit, states, wealth = (load("research/" + n) for n in ("people.json", "summit.json", "states.json", "wealth.json"))
     curves = load("wealth-curves.json")
@@ -102,6 +107,7 @@ def main():
         sv = lambda k: value(s.get(k))
         zones.append({
             "id": z, "name": NAMES[z], "adults": w["adults"], "population": [round(pop[y]) for y in YEARS], "income": [sig(income[y] / base) for y in YEARS], "gdpPerPerson": round(base),
+            "ages": ages(P[z]["ages"]["2025"]), "ages2050": ages(P[z]["ages"]["2050"]),
             "curve": curve(w["w"], w["adults"], max(rich[z], .8) * 1e9), "mean": round(value(wealth["zones"][z]["wid2025"]["mean_wealth_usd"])), "median": round(value(wealth["zones"][z]["wid2025"]["median_wealth_usd"])),
             "top1": value(wealth["zones"][z]["wid2025"]["top1_share_pct"]), "billionaires": value(summit["zones"][z]["billionaires"]), "billionaireWealth": value(summit["zones"][z]["billionaireWealth"]), "richest": rich[z],
             "state": {"kind": sv("kindOfState"), "democracy": sv("electoralDemocracyIndex"), "spending": sv("governmentSpending"), "military": sv("militarySpending"), "warheads": sv("nuclearWarheads"), "owned": sv("stateOwnedShare"),

@@ -97,6 +97,45 @@ namespace Why.Frontier
 
         public static event Action<float> YearChanged;
 
+        static bool placing;
+
+        /// <summary>The viewer is placing themselves: the panel for it is open and stands where the cards stand.</summary>
+        public static bool Placing
+        {
+            get => placing;
+            set
+            {
+                if (placing == value) return;
+                placing = value;
+                PlacingChanged?.Invoke(value);
+            }
+        }
+
+        public static event Action<bool> PlacingChanged;
+
+        /// <summary>The viewer's own place once they gave it (Kind "you", Data a <see cref="FrontierPerson"/>), or null.</summary>
+        public static Pick You { get; set; }
+
+        static float sea;
+
+        /// <summary>
+        /// Where the sea stands, in steps of money: everyone still on dry land owns more. 0 is where it rests; the water
+        /// glides there (<see cref="FrontierRoot.Sea"/> is where it is now).
+        /// </summary>
+        public static float Sea
+        {
+            get => sea;
+            set
+            {
+                float s = Mathf.Clamp(value, 0, FrontierLaw.Top);
+                if (Mathf.Abs(sea - s) < 1e-4f) return;
+                sea = s;
+                SeaChanged?.Invoke(s);
+            }
+        }
+
+        public static event Action<float> SeaChanged;
+
         /// <summary>The last year that is measured; later years are projections and say so.</summary>
         public const float Today = 2026f;
 
@@ -115,6 +154,11 @@ namespace Why.Frontier
         {
             lens = Lens.People;
             picked = null;
+            sea = 0;
+            placing = false;
+            You = null;
+            SeaChanged = null;
+            PlacingChanged = null;
             LensChanged = null;
             PickedChanged = null;
             YearChanged = null;

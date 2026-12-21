@@ -5,6 +5,7 @@ Shader "Why/FrGround"
     {
         _Near ("Close patch (1) or whole lands (0)", Float) = 0
         _Focus ("Tile of the close patch", Float) = -1
+        _Other ("Tile of the other close patch, across the water", Float) = -1
         _Patch ("Close patch: half side, share of even spacing, cells a side", Vector) = (0, 0, 0, 0)
     }
 
@@ -31,6 +32,7 @@ Shader "Why/FrGround"
             CBUFFER_START(UnityPerMaterial)
                 float _Near;
                 float _Focus;
+                float _Other;
                 float4 _Patch;
             CBUFFER_END
 
@@ -87,7 +89,7 @@ Shader "Why/FrGround"
                 float dx = FrHeight(FrGroundSteps(zone, rx.x)) - y, dz = FrHeight(FrGroundSteps(zone, rz.x)) - y;
                 // off the coast the ground falls away under the water
                 float off = min(0, r0.y);
-                p.y = y + off * 3;
+                p.y = y + off * 3 * _FrLook.x;
                 o.normal = normalize(float3(-dx, cell, -dz));
                 o.posWS = TransformObjectToWorld(p);
                 o.posCS = TransformWorldToHClip(o.posWS);
@@ -100,7 +102,9 @@ Shader "Why/FrGround"
             {
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
                 int tile = (int)round(i.h.z);
-                if (_Near < 0.5 && tile == (int)round(_Focus))
+                // the seabed ends a little off the coast
+                clip(i.h.y + 0.055);
+                if (_Near < 0.5 && (tile == (int)round(_Focus) || tile == (int)round(_Other)))
                 {
                     // the close patch covers this square in finer steps
                     float2 d = abs(i.m + _FrTile[tile].xy - _FrView.xy);
@@ -140,9 +144,12 @@ Shader "Why/FrGround"
                 }
 
                 // the shore: the line where people own nothing and owe nothing, and a glow under the water round the land
-                float shore = 1 - smoothstep(0.8, 2.2, abs(h) / w);
-                c += shore * float3(0.12, 0.30, 0.62) * 0.55 * step(0, coast);
-                c += step(coast, 0) * exp(coast * 26) * float3(0.020, 0.055, 0.130);
+                float shore = 1 - smoothstep(0.8, 2.2 + 1.2 * _FrSea.y, abs(h - _FrSea.x) / w);
+                float under = FrUnder(h) * _FrSea.y;
+                c = lerp(c, dot(c, float3(0.3, 0.5, 0.2)) * float3(0.10, 0.34, 0.62) + float3(0.001, 0.004, 0.010), under * 0.86);
+                c += shore * float3(0.12, 0.30, 0.62) * lerp(0.55, 2.2, _FrSea.y) * step(0, coast);
+                float deep = step(TransformWorldToObject(i.posWS).y, FrHeight(_FrSea.x));
+                c += deep * step(coast, 0) * exp(coast * 26) * float3(0.020, 0.055, 0.130) * (1 - 0.6 * _FrSea.y);
 
                 c *= _FrZone[tile].y;
                 c = lerp(c, float3(0.012, 0.013, 0.018), FrHaze(i.posWS));

@@ -38,6 +38,7 @@ namespace Why.Frontier
         {
             spec.Fixed = true;
             spec.Hidden = true;
+            spec.OnTop = true;   // a name half behind a mountain cannot be read
             if (!groups.TryGetValue(owner, out List<Pin> pins)) groups[owner] = pins = new List<Pin>();
             pins.Add(new Pin { Spec = spec, Tile = tile, U = u, V = v, Steps = steps, Above = above, From = from, To = to, When = when });
             version = -1;

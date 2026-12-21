@@ -24,6 +24,9 @@ namespace Why.Frontier
         /// <summary>The year asked for; <see cref="Year"/> glides there.</summary>
         public static float WantYear { get; set; } = FrontierLand.BaseYear;
 
+        /// <summary>Where the sea stands now, in steps (0: at nothing owned); it glides to <see cref="FrontierState.Sea"/>.</summary>
+        public static float Sea { get; private set; }
+
         /// <summary>How present the frontier is: 1 on the clock's own path, 0 where a view unrolls time.</summary>
         public static float Presence { get; private set; }
 
@@ -67,6 +70,7 @@ namespace Why.Frontier
             Land = land;
             Year = WantYear = FrontierLand.BaseYear;
             Presence = 0;
+            Sea = 0;
             FocusTile = -1;
             tileSpaces = new Transform[land.Tiles.Count];
             for (int i = 0; i < tileSpaces.Length; i++)
@@ -130,6 +134,7 @@ namespace Why.Frontier
                 Version++;
             }
 
+            Sea = Mathf.Abs(FrontierState.Sea - Sea) < 1e-3f ? FrontierState.Sea : Mathf.Lerp(Sea, FrontierState.Sea, 1 - Mathf.Exp(-9f * dt));
             Land.Show(Year);
             rig.Ground = Presence > 0.5f ? hit : null;
             rig.Floor = Presence > 0.5f ? floor : null;

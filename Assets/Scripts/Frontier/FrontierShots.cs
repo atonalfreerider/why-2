@@ -10,7 +10,8 @@ namespace Why.Frontier
     /// <summary>
     /// Smoke-test frames of the frontier from a list: <c>-smokeonly none -smokescene why -smokeextra frontier-shots -frshots FILE</c>.
     /// A line is a name and settings, <c>name x=1.2 z=-.4 y=.1 yaw=0 pitch=40 dist=3 year=2040 wait=1.5</c>; x, y, z are in
-    /// frontier space. Other packages add settings of their own (<see cref="Setting"/>): a lens, a chosen land, a person.
+    /// frontier space. <c>lens=money</c>, <c>sea=10000</c> (dollars) and <c>pick=.5,.5</c> (what a click there would pick) ask
+    /// the frontier's state; other packages add settings of their own (<see cref="Setting"/>).
     /// </summary>
     public sealed class FrontierShots : GraphModule
     {
@@ -43,7 +44,7 @@ namespace Why.Frontier
                 Vector3 at = FrontierRoot.ToFrontier(pose.Target);
                 float wait = 0.9f;
                 bool ground = false;
-                string zone = null;
+                string zone = null, pick = null;
                 foreach (string p in parts)
                 {
                     int e = p.IndexOf('=');
@@ -84,6 +85,9 @@ namespace Why.Frontier
                         case "ground": ground = true; break;
                         case "year": FrontierRoot.WantYear = Number(v); break;
                         case "wait": wait = Number(v); break;
+                        case "lens": FrontierState.Lens = (Lens)Enum.Parse(typeof(Lens), v, true); break;
+                        case "sea": FrontierState.Sea = FrontierLaw.Money((double)Number(v)); break;   // dollars
+                        case "pick": pick = v; break;                                                  // across,down in shares of the screen
                         default:
                             if (settings.TryGetValue(key, out Action<string> apply)) apply(v);
                             else Debug.LogError($"[Why] frontier shots: '{parts[0]}' has a setting nobody knows, '{key}'");
@@ -104,6 +108,31 @@ namespace Why.Frontier
                     yield return new WaitForSecondsRealtime(0.3f);
                 }
 
+                if (pick != null)
+                {
+                    string[] at2 = pick.Split(',');
+                    FrontierPointer pointer = UnityEngine.Object.FindAnyObjectByType<FrontierPointer>();
+                    if (pointer != null) FrontierState.Picked = pointer.Under(new Vector2(Number(at2[0]) * Screen.width, (1 - Number(at2[1])) * Screen.height));
+                    Debug.Log($"[Why] frontier shots: '{parts[0]}' picked {FrontierState.Picked?.Kind ?? "nothing"} {FrontierState.Picked?.Name}");
+                    yield return new WaitForSecondsRealtime(0.8f);
+                }
+
+                // what a frame costs here, measured over half a second without waiting for the display
+                int sync = QualitySettings.vSyncCount, rate = Application.targetFrameRate;
+                QualitySettings.vSyncCount = 0;
+                Application.targetFrameRate = -1;
+                yield return null;
+                float from = Time.realtimeSinceStartup;
+                int frames = 0;
+                while (Time.realtimeSinceStartup - from < 0.5f)
+                {
+                    frames++;
+                    yield return null;
+                }
+
+                Debug.Log($"[Why] frontier shots: '{parts[0]}' {(Time.realtimeSinceStartup - from) * 1000 / Mathf.Max(1, frames):0.0} ms a frame at distance {FrontierRoot.Distance:0.####}");
+                QualitySettings.vSyncCount = sync;
+                Application.targetFrameRate = rate;
                 yield return SmokeChecks.Shot("fr-" + parts[0]);
             }
         }

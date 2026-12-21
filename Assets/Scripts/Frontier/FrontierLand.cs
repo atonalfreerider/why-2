@@ -46,6 +46,9 @@ namespace Why.Frontier
             public string id, name;
             public double adults, mean, median, gdpPerPerson;
             public double[] population, income, curve;
+
+            /// <summary>Shares of the people aged 0-14, 15-24, 25-39, 40-64 and 65 or more, 2025.</summary>
+            public float[] ages;
             public float top1, richest;
             public double billionaires, billionaireWealth;
             public StateFacts state;
@@ -488,6 +491,26 @@ namespace Why.Frontier
                 float gap = new Vector2(Mathf.Max(0, Mathf.Abs(d.x) - h * 0.8f), Mathf.Max(0, Mathf.Abs(d.y) - h * 0.8f)).magnitude + 0.1f * d.magnitude;
                 if (gap >= best) continue;
                 best = gap;
+                at = i;
+            }
+
+            return at;
+        }
+
+        /// <summary>The land across the water: the tile other than <paramref name="tile"/> whose coast is nearest a point, -1 beyond <paramref name="reach"/>.</summary>
+        public int NeighbourTile(Vector2 p, int tile, float reach)
+        {
+            int at = -1;
+            float best = -reach;
+            for (int i = 0; i < tiles.Count; i++)
+            {
+                if (i == tile) continue;
+                Vector2 d = p - centre[i];
+                float h = tiles[i].half * grow[i];
+                float out0 = Mathf.Max(Mathf.Abs(d.x), Mathf.Abs(d.y)) - h;
+                float coast = out0 > 0 ? -out0 : Rank(i, d).y * grow[i];
+                if (coast <= best) continue;
+                best = coast;
                 at = i;
             }
 

@@ -1,0 +1,189 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using Why.UI;
+
+namespace Why.Frontier
+{
+    /// <summary>
+    /// The things on the frontier that can be pointed at. A layer adds a spot for each; the pointer finds the nearest one
+    /// under it, else the person on the ground close up, else the land.
+    /// </summary>
+    public static class FrontierPicks
+    {
+        internal sealed class Spot
+        {
+            public Pick Pick;
+            public float RadiusPx, From, To;
+            public Func<bool> When;
+        }
+
+        static readonly Dictionary<object, List<Spot>> groups = new Dictionary<object, List<Spot>>();
+
+        /// <summary>What the pointer is over, or null.</summary>
+        public static Pick Hovered { get; internal set; }
+
+        /// <summary>
+        /// Adds something to point at: it reacts within <paramref name="radiusPx"/> pixels while the camera's distance is
+        /// between <paramref name="from"/> and <paramref name="to"/> and <paramref name="when"/> (if given) holds.
+        /// </summary>
+        public static void Add(object owner, Pick pick, float radiusPx = 14, float from = 0, float to = float.PositiveInfinity, Func<bool> when = null)
+        {
+            if (!groups.TryGetValue(owner, out List<Spot> spots)) groups[owner] = spots = new List<Spot>();
+            spots.Add(new Spot { Pick = pick, RadiusPx = radiusPx, From = from, To = to, When = when });
+        }
+
+        public static void Clear(object owner) => groups.Remove(owner);
+
+        internal static void Reset()
+        {
+            groups.Clear();
+            Hovered = null;
+        }
+
+        /// <summary>The spot nearest a point of the screen, within its radius, or null.</summary>
+        internal static Pick Near(Camera cam, Vector2 screen)
+        {
+            float d = FrontierRoot.Distance, best = 1;
+            Pick found = null;
+            foreach (List<Spot> spots in groups.Values)
+            {
+                foreach (Spot s in spots)
+                {
+                    if (d < s.From || d >= s.To || s.When != null && !s.When()) continue;
+                    Vector3 p = cam.WorldToScreenPoint(s.Pick.World);
+                    if (p.z <= 0) continue;
+                    float off = ((Vector2)p - screen).magnitude / (s.RadiusPx * LabelSystem.UiScale);
+                    if (off >= best) continue;
+                    best = off;
+                    found = s.Pick;
+                }
+            }
+
+            return found;
+        }
+    }
+
+    /// <summary>
+    /// The pointer on the frontier: what it is over (<see cref="FrontierPicks.Hovered"/>), a click picks it
+    /// (<see cref="FrontierState.Picked"/>), a double click goes there, a click on the sea or Escape lets go.
+    /// </summary>
+    public sealed class FrontierPointer : GraphModule
+    {
+        public override int Order => 70;
+
+        /// <summary>Closer than this (camera distance) single people can be picked.</summary>
+        public const float PeopleFrom = 0.012f;
+
+        GraphRoot root;
+        float lastClick = -1;
+        Pick lastPick;
+        Vector2 pressed;
+        bool down;
+
+        public override void Init(GraphRoot graphRoot) => root = graphRoot;
+
+        void Update()
+        {
+            if (root == null || !root.IsLoaded || !FrontierRoot.Ready || FrontierRoot.Presence < 0.6f || root.TourActive)
+            {
+                FrontierPicks.Hovered = null;
+                return;
+            }
+
+            Keyboard kb = Keyboard.current;
+            if (kb != null && kb.escapeKey.wasPressedThisFrame && !HudKit.TypingInField()) FrontierState.Picked = null;
+            Mouse mouse = Mouse.current;
+            if (mouse == null || CameraRig.InputLocked)
+            {
+                FrontierPicks.Hovered = null;
+                return;
+            }
+
+            Vector2 at = mouse.position.ReadValue();
+            bool overUi = HudKit.PointerOverUi();
+            FrontierPicks.Hovered = overUi || mouse.rightButton.isPressed ? null : Under(at);
+            if (mouse.leftButton.wasPressedThisFrame)
+            {
+                down = !overUi;
+                pressed = at;
+            }
+
+            if (!mouse.leftButton.wasReleasedThisFrame || !down) return;
+            down = false;
+            if (overUi || (at - pressed).magnitude > 6f * LabelSystem.UiScale || root.Labels.Hovered != null && root.Labels.Hovered.OnClick != null) return;
+            Pick pick = FrontierPicks.Hovered;
+            bool twice = Time.unscaledTime - lastClick < 0.4f && pick != null && lastPick != null && pick.Kind == lastPick.Kind;
+            lastClick = Time.unscaledTime;
+            lastPick = pick;
+            FrontierState.Picked = pick;
+            if (twice) FrontierState.FlyTo(pick.World, Mathf.Max(rigClosest, FrontierRoot.Distance * 0.3f));
+        }
+
+        const float rigClosest = 0.0022f;
+
+        /// <summary>What a point of the screen shows: a spot, a person, a land, or nothing (the sea).</summary>
+        public Pick Under(Vector2 screen)
+        {
+            Camera cam = root.Rig.Cam;
+            Pick near = FrontierPicks.Near(cam, screen);
+            if (near != null) return near;
+            Ray ray = cam.ScreenPointToRay(screen);
+            Vector3? hit = root.Rig.Ground?.Invoke(ray);
+            if (!hit.HasValue) return null;
+            Vector3 p = FrontierRoot.ToFrontier(hit.Value);
+            FrontierLand land = FrontierRoot.Land;
+            int tile = land.TileAt(new Vector2(p.x, p.z), out Vector2 m, out _);
+            if (tile < 0) return null;
+            if (FrontierRoot.Distance < PeopleFrom) return Person(cam, screen, tile, m) ?? Zone(tile, m);
+            return Zone(tile, m);
+        }
+
+        static Pick Zone(int tile, Vector2 m)
+        {
+            FrontierLand land = FrontierRoot.Land;
+            FrontierLand.ZoneFacts z = land.Zones[land.Tiles[tile].Zone];
+            float g = land.Grow(tile);
+            return new Pick { Kind = "zone", Name = z.name, Zone = z.Index, Tile = tile, U = m.x / g, V = m.y / g, Data = z };
+        }
+
+        /// <summary>The person whose light is nearest on the screen, among the patches around a place.</summary>
+        static Pick Person(Camera cam, Vector2 screen, int tile, Vector2 m)
+        {
+            FrontierLand land = FrontierRoot.Land;
+            FrontierPerson.Cell(land, m, out int cx, out int cy);
+            float best = 40f * LabelSystem.UiScale;
+            int bx = 0, by = 0;
+            bool found = false;
+            for (int y = cy - 3; y <= cy + 3; y++)
+            {
+                for (int x = cx - 3; x <= cx + 3; x++)
+                {
+                    Vector2 q = FrontierPerson.Place(land, tile, x, y);
+                    Vector3 s = cam.WorldToScreenPoint(FrontierRoot.ToWorld(land.PersonAt(tile, q)));
+                    if (s.z <= 0) continue;
+                    float d = ((Vector2)s - screen).magnitude;
+                    if (d >= best) continue;
+                    best = d;
+                    bx = x;
+                    by = y;
+                    found = true;
+                }
+            }
+
+            return found ? Of(FrontierPerson.At(land, tile, bx, by)) : null;
+        }
+
+        /// <summary>The pick of a person on the ground.</summary>
+        public static Pick Of(FrontierPerson p)
+        {
+            FrontierLand land = FrontierRoot.Land;
+            return new Pick
+            {
+                Kind = "person", Name = p.Who, Zone = p.Zone, Tile = p.Tile, U = p.U, V = p.V, Data = p,
+                Steps = land.Steps(p.Zone, p.Rank)
+            };
+        }
+    }
+}

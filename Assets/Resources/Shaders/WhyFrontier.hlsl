@@ -19,6 +19,7 @@ float4 _FrLaw;                    // height of a step, texels a side of a tile, 
 float4 _FrView;                   // focus x, focus z, distance of the camera from it, pixels per unit at distance 1
 float4 _FrLook;                   // vertical exaggeration, contour strength, haze start, haze end (camera distance)
 float4 _FrShow;                   // whole frontier's alpha, people, -, seconds
+float4 _FrSea;                    // where the sea stands in steps, how far it is raised 0..1, -, -
 
 uint FrBits(int x, int y, uint seed)
 {
@@ -137,6 +138,9 @@ float3 FrPlace(int tile, float2 m, float steps)
 {
     return float3(_FrTile[tile].x + m.x, FrHeight(steps), _FrTile[tile].y + m.y);
 }
+
+// 0 on dry land, 1 a third of a step under the sea.
+float FrUnder(float steps) { return saturate((_FrSea.x - steps) * 3 + 0.02); }
 
 float FrHaze(float3 ws)
 {

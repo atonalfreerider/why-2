@@ -1,0 +1,1266 @@
+{
+"company:abbvie": {
+"ahead": 0.577,
+"aheadP": 0.5,
+"bold": 0.273,
+"boldP": 0.18,
+"guard": 0.303,
+"guardP": 0.37
+},
+"company:adani": {
+"ahead": 0.757,
+"aheadP": 0.67,
+"bold": 0.52,
+"boldP": 0.54,
+"guard": 0.26,
+"guardP": 0.47
+},
+"company:aia": {
+"ahead": 0.723,
+"aheadP": 0.15,
+"bold": 0.207,
+"boldP": 0.36,
+"guard": 0.19,
+"guardP": 0.43
+},
+"company:airbus": {
+"ahead": 0.81,
+"aheadP": 0.51,
+"bold": 0.303,
+"boldP": 0.36,
+"guard": 0.323,
+"guardP": 0.46
+},
+"company:al-rajhi": {
+"ahead": 0.487,
+"aheadP": 0.38,
+"bold": 0.13,
+"boldP": 0.59,
+"guard": 0.18,
+"guardP": 0.45
+},
+"company:alibaba": {
+"ahead": 0.663,
+"aheadP": 0.5,
+"bold": 0.37,
+"boldP": 0.44,
+"guard": 0.303,
+"guardP": 0.46
+},
+"company:alphabet": {
+"ahead": 0.817,
+"aheadP": 0.46,
+"bold": 0.477,
+"boldP": 0.51,
+"guard": 0.487,
+"guardP": 0.4
+},
+"company:amazon": {
+"ahead": 0.783,
+"aheadP": 0.35,
+"bold": 0.4,
+"boldP": 0.47,
+"guard": 0.423,
+"guardP": 0.46
+},
+"company:amd": {
+"ahead": 0.503,
+"aheadP": 0.44,
+"bold": 0.383,
+"boldP": 0.4,
+"guard": 0.313,
+"guardP": 0.42
+},
+"company:america-movil": {
+"ahead": 0.47,
+"aheadP": 0.47,
+"bold": 0.133,
+"boldP": 0.6,
+"guard": 0.23,
+"guardP": 0.3
+},
+"company:anthropic": {
+"ahead": 0.673,
+"aheadP": 0.29,
+"bold": 0.873,
+"boldP": 0.64,
+"guard": 0.267,
+"guardP": 0.46
+},
+"company:apple": {
+"ahead": 0.567,
+"aheadP": 0.24,
+"bold": 0.273,
+"boldP": 0.58,
+"guard": 0.483,
+"guardP": 0.32
+},
+"company:arista": {
+"ahead": 0.413,
+"aheadP": 0.7,
+"bold": 0.35,
+"boldP": 0.0,
+"guard": 0.267,
+"guardP": 0.52
+},
+"company:arm": {
+"ahead": 0.593,
+"aheadP": 0.47,
+"bold": 0.283,
+"boldP": 0.17,
+"guard": 0.483,
+"guardP": 0.37
+},
+"company:aselsan": {
+"ahead": 0.687,
+"aheadP": 0.62,
+"bold": 0.27,
+"boldP": 0.18,
+"guard": 0.727,
+"guardP": 0.2
+},
+"company:asml": {
+"ahead": 0.653,
+"aheadP": 0.57,
+"bold": 0.567,
+"boldP": 0.0,
+"guard": 0.513,
+"guardP": 0.25
+},
+"company:astrazeneca": {
+"ahead": 0.737,
+"aheadP": 0.64,
+"bold": 0.463,
+"boldP": 0.37,
+"guard": 0.27,
+"guardP": 0.2
+},
+"company:attijariwafa": {
+"ahead": 0.47,
+"aheadP": 0.49,
+"bold": 0.103,
+"boldP": 0.69,
+"guard": 0.177,
+"guardP": 0.46
+},
+"company:bca": {
+"ahead": 0.427,
+"aheadP": 0.54,
+"bold": 0.123,
+"boldP": 0.63,
+"guard": 0.21,
+"guardP": 0.51
+},
+"company:berkshire": {
+"ahead": 0.943,
+"aheadP": 0.83,
+"bold": 0.253,
+"boldP": 0.25,
+"guard": 0.347,
+"guardP": 0.6
+},
+"company:bharti-airtel": {
+"ahead": 0.497,
+"aheadP": 0.42,
+"bold": 0.253,
+"boldP": 0.24,
+"guard": 0.21,
+"guardP": 0.38
+},
+"company:bhp": {
+"ahead": 0.687,
+"aheadP": 0.68,
+"bold": 0.167,
+"boldP": 0.51,
+"guard": 0.22,
+"guardP": 0.36
+},
+"company:bofa": {
+"ahead": 0.42,
+"aheadP": 0.56,
+"bold": 0.09,
+"boldP": 0.72,
+"guard": 0.307,
+"guardP": 0.57
+},
+"company:broadcom": {
+"ahead": 0.457,
+"aheadP": 0.55,
+"bold": 0.277,
+"boldP": 0.53,
+"guard": 0.44,
+"guardP": 0.46
+},
+"company:byd": {
+"ahead": 0.673,
+"aheadP": 0.41,
+"bold": 0.407,
+"boldP": 0.27,
+"guard": 0.35,
+"guardP": 0.49
+},
+"company:bytedance": {
+"ahead": 0.513,
+"aheadP": 0.4,
+"bold": 0.447,
+"boldP": 0.59,
+"guard": 0.267,
+"guardP": 0.19
+},
+"company:caterpillar": {
+"ahead": 0.633,
+"aheadP": 0.57,
+"bold": 0.233,
+"boldP": 0.29,
+"guard": 0.293,
+"guardP": 0.56
+},
+"company:catl": {
+"ahead": 0.647,
+"aheadP": 0.49,
+"bold": 0.357,
+"boldP": 0.0,
+"guard": 0.24,
+"guardP": 0.28
+},
+"company:ccb": {
+"ahead": 0.623,
+"aheadP": 0.02,
+"bold": 0.09,
+"boldP": 0.74,
+"guard": 0.19,
+"guardP": 0.43
+},
+"company:chevron": {
+"ahead": 0.653,
+"aheadP": 0.63,
+"bold": 0.33,
+"boldP": 0.02,
+"guard": 0.3,
+"guardP": 0.52
+},
+"company:cisco": {
+"ahead": 0.483,
+"aheadP": 0.48,
+"bold": 0.203,
+"boldP": 0.47,
+"guard": 0.483,
+"guardP": 0.44
+},
+"company:coca_cola": {
+"ahead": 0.627,
+"aheadP": 0.01,
+"bold": 0.167,
+"boldP": 0.51,
+"guard": 0.447,
+"guardP": 0.39
+},
+"company:commonwealth-bank": {
+"ahead": 0.453,
+"aheadP": 0.44,
+"bold": 0.097,
+"boldP": 0.71,
+"guard": 0.233,
+"guardP": 0.52
+},
+"company:costco": {
+"ahead": 0.517,
+"aheadP": 0.35,
+"bold": 0.147,
+"boldP": 0.55,
+"guard": 0.387,
+"guardP": 0.5
+},
+"company:crowdstrike": {
+"ahead": 0.37,
+"aheadP": 0.69,
+"bold": 0.527,
+"boldP": 0.0,
+"guard": 0.783,
+"guardP": 0.35
+},
+"company:cxmt": {
+"ahead": 0.617,
+"aheadP": 0.74,
+"bold": 0.803,
+"boldP": 0.42,
+"guard": 0.217,
+"guardP": 0.36
+},
+"company:dangote-cement": {
+"ahead": 0.653,
+"aheadP": 0.66,
+"bold": 0.49,
+"boldP": 0.0,
+"guard": 0.293,
+"guardP": 0.58
+},
+"company:dangote-refinery": {
+"ahead": 0.65,
+"aheadP": 0.69,
+"bold": 0.753,
+"boldP": 0.26,
+"guard": 0.213,
+"guardP": 0.36
+},
+"company:databricks": {
+"ahead": 0.513,
+"aheadP": 0.42,
+"bold": 0.527,
+"boldP": 0.0,
+"guard": 0.29,
+"guardP": 0.54
+},
+"company:dbs": {
+"ahead": 0.52,
+"aheadP": 0.41,
+"bold": 0.107,
+"boldP": 0.66,
+"guard": 0.2,
+"guardP": 0.4
+},
+"company:deepseek": {
+"ahead": 0.37,
+"aheadP": 0.59,
+"bold": 0.863,
+"boldP": 0.61,
+"guard": 0.217,
+"guardP": 0.34
+},
+"company:ecopetrol": {
+"ahead": 0.673,
+"aheadP": 0.61,
+"bold": 0.35,
+"boldP": 0.0,
+"guard": 0.257,
+"guardP": 0.52
+},
+"company:enbridge": {
+"ahead": 0.767,
+"aheadP": 0.64,
+"bold": 0.307,
+"boldP": 0.67,
+"guard": 0.433,
+"guardP": 0.52
+},
+"company:equinor": {
+"ahead": 0.743,
+"aheadP": 0.57,
+"bold": 0.387,
+"boldP": 0.76,
+"guard": 0.293,
+"guardP": 0.59
+},
+"company:exxon": {
+"ahead": 0.673,
+"aheadP": 0.64,
+"bold": 0.29,
+"boldP": 0.13,
+"guard": 0.38,
+"guardP": 0.54
+},
+"company:fisher-paykel-healthcare": {
+"ahead": 0.473,
+"aheadP": 0.53,
+"bold": 0.233,
+"boldP": 0.31,
+"guard": 0.22,
+"guardP": 0.51
+},
+"company:foxconn": {
+"ahead": 0.463,
+"aheadP": 0.45,
+"bold": 0.197,
+"boldP": 0.43,
+"guard": 0.287,
+"guardP": 0.5
+},
+"company:gazprom": {
+"ahead": 0.75,
+"aheadP": 0.61,
+"bold": 0.403,
+"boldP": 0.0,
+"guard": 0.413,
+"guardP": 0.36
+},
+"company:ge": {
+"ahead": 0.757,
+"aheadP": 0.62,
+"bold": 0.343,
+"boldP": 0.0,
+"guard": 0.353,
+"guardP": 0.44
+},
+"company:grameenphone": {
+"ahead": 0.437,
+"aheadP": 0.54,
+"bold": 0.32,
+"boldP": 0.06,
+"guard": 0.2,
+"guardP": 0.4
+},
+"company:grupo-mexico": {
+"ahead": 0.703,
+"aheadP": 0.68,
+"bold": 0.157,
+"boldP": 0.52,
+"guard": 0.307,
+"guardP": 0.51
+},
+"company:hdfc-bank": {
+"ahead": 0.46,
+"aheadP": 0.46,
+"bold": 0.09,
+"boldP": 0.74,
+"guard": 0.21,
+"guardP": 0.37
+},
+"company:homedepot": {
+"ahead": 0.413,
+"aheadP": 0.54,
+"bold": 0.157,
+"boldP": 0.53,
+"guard": 0.227,
+"guardP": 0.46
+},
+"company:hsbc": {
+"ahead": 0.457,
+"aheadP": 0.49,
+"bold": 0.067,
+"boldP": 0.78,
+"guard": 0.25,
+"guardP": 0.54
+},
+"company:huawei": {
+"ahead": 0.777,
+"aheadP": 0.43,
+"bold": 0.483,
+"boldP": 0.44,
+"guard": 0.473,
+"guardP": 0.36
+},
+"company:hyundai": {
+"ahead": 0.64,
+"aheadP": 0.45,
+"bold": 0.313,
+"boldP": 0.56,
+"guard": 0.2,
+"guardP": 0.4
+},
+"company:ibm": {
+"ahead": 0.583,
+"aheadP": 0.4,
+"bold": 0.343,
+"boldP": 0.67,
+"guard": 0.387,
+"guardP": 0.55
+},
+"company:icbc": {
+"ahead": 0.56,
+"aheadP": 0.15,
+"bold": 0.127,
+"boldP": 0.62,
+"guard": 0.21,
+"guardP": 0.47
+},
+"company:ihc": {
+"ahead": 0.713,
+"aheadP": 0.61,
+"bold": 0.233,
+"boldP": 0.31,
+"guard": 0.167,
+"guardP": 0.5
+},
+"company:inditex": {
+"ahead": 0.36,
+"aheadP": 0.68,
+"bold": 0.303,
+"boldP": 0.1,
+"guard": 0.267,
+"guardP": 0.44
+},
+"company:intel": {
+"ahead": 0.583,
+"aheadP": 0.55,
+"bold": 0.473,
+"boldP": 0.18,
+"guard": 0.407,
+"guardP": 0.54
+},
+"company:itau": {
+"ahead": 0.463,
+"aheadP": 0.45,
+"bold": 0.113,
+"boldP": 0.66,
+"guard": 0.25,
+"guardP": 0.5
+},
+"company:jnj": {
+"ahead": 0.727,
+"aheadP": 0.54,
+"bold": 0.3,
+"boldP": 0.51,
+"guard": 0.34,
+"guardP": 0.5
+},
+"company:jpmorgan": {
+"ahead": 0.51,
+"aheadP": 0.29,
+"bold": 0.133,
+"boldP": 0.6,
+"guard": 0.293,
+"guardP": 0.52
+},
+"company:kazatomprom": {
+"ahead": 0.713,
+"aheadP": 0.58,
+"bold": 0.593,
+"boldP": 0.0,
+"guard": 0.293,
+"guardP": 0.47
+},
+"company:kyivstar": {
+"ahead": 0.38,
+"aheadP": 0.7,
+"bold": 0.18,
+"boldP": 0.47,
+"guard": 0.223,
+"guardP": 0.52
+},
+"company:lilly": {
+"ahead": 0.71,
+"aheadP": 0.61,
+"bold": 0.38,
+"boldP": 0.37,
+"guard": 0.27,
+"guardP": 0.18
+},
+"company:loreal": {
+"ahead": 0.63,
+"aheadP": 0.36,
+"bold": 0.233,
+"boldP": 0.46,
+"guard": 0.307,
+"guardP": 0.41
+},
+"company:lvmh": {
+"ahead": 0.777,
+"aheadP": 0.32,
+"bold": 0.11,
+"boldP": 0.67,
+"guard": 0.353,
+"guardP": 0.34
+},
+"company:mastercard": {
+"ahead": 0.527,
+"aheadP": 0.37,
+"bold": 0.23,
+"boldP": 0.31,
+"guard": 0.5,
+"guardP": 0.33
+},
+"company:mediatek": {
+"ahead": 0.48,
+"aheadP": 0.5,
+"bold": 0.35,
+"boldP": 0.41,
+"guard": 0.193,
+"guardP": 0.43
+},
+"company:mercadolibre": {
+"ahead": 0.563,
+"aheadP": 0.48,
+"bold": 0.293,
+"boldP": 0.48,
+"guard": 0.317,
+"guardP": 0.36
+},
+"company:merck": {
+"ahead": 0.713,
+"aheadP": 0.65,
+"bold": 0.433,
+"boldP": 0.41,
+"guard": 0.343,
+"guardP": 0.4
+},
+"company:meta": {
+"ahead": 0.643,
+"aheadP": 0.38,
+"bold": 0.503,
+"boldP": 0.44,
+"guard": 0.423,
+"guardP": 0.37
+},
+"company:micron": {
+"ahead": 0.567,
+"aheadP": 0.54,
+"bold": 0.407,
+"boldP": 0.0,
+"guard": 0.297,
+"guardP": 0.46
+},
+"company:microsoft": {
+"ahead": 0.687,
+"aheadP": 0.42,
+"bold": 0.29,
+"boldP": 0.6,
+"guard": 0.413,
+"guardP": 0.41
+},
+"company:mistral": {
+"ahead": 0.38,
+"aheadP": 0.69,
+"bold": 0.86,
+"boldP": 0.59,
+"guard": 0.29,
+"guardP": 0.55
+},
+"company:morgan_stanley": {
+"ahead": 0.36,
+"aheadP": 0.61,
+"bold": 0.13,
+"boldP": 0.62,
+"guard": 0.217,
+"guardP": 0.47
+},
+"company:moutai": {
+"ahead": 0.557,
+"aheadP": 0.23,
+"bold": 0.643,
+"boldP": 0.0,
+"guard": 0.267,
+"guardP": 0.19
+},
+"company:mtn": {
+"ahead": 0.497,
+"aheadP": 0.42,
+"bold": 0.207,
+"boldP": 0.46,
+"guard": 0.23,
+"guardP": 0.47
+},
+"company:mufg": {
+"ahead": 0.51,
+"aheadP": 0.33,
+"bold": 0.08,
+"boldP": 0.75,
+"guard": 0.197,
+"guardP": 0.42
+},
+"company:naspers": {
+"ahead": 0.777,
+"aheadP": 0.32,
+"bold": 0.593,
+"boldP": 0.72,
+"guard": 0.29,
+"guardP": 0.52
+},
+"company:nestle": {
+"ahead": 0.71,
+"aheadP": 0.12,
+"bold": 0.127,
+"boldP": 0.63,
+"guard": 0.313,
+"guardP": 0.45
+},
+"company:netflix": {
+"ahead": 0.44,
+"aheadP": 0.61,
+"bold": 0.55,
+"boldP": 0.33,
+"guard": 0.383,
+"guardP": 0.1
+},
+"company:novartis": {
+"ahead": 0.687,
+"aheadP": 0.64,
+"bold": 0.407,
+"boldP": 0.18,
+"guard": 0.483,
+"guardP": 0.27
+},
+"company:novo-nordisk": {
+"ahead": 0.693,
+"aheadP": 0.53,
+"bold": 0.31,
+"boldP": 0.06,
+"guard": 0.303,
+"guardP": 0.4
+},
+"company:nubank": {
+"ahead": 0.427,
+"aheadP": 0.64,
+"bold": 0.28,
+"boldP": 0.32,
+"guard": 0.26,
+"guardP": 0.52
+},
+"company:nvidia": {
+"ahead": 0.543,
+"aheadP": 0.29,
+"bold": 0.343,
+"boldP": 0.0,
+"guard": 0.347,
+"guardP": 0.4
+},
+"company:ogdc": {
+"ahead": 0.623,
+"aheadP": 0.62,
+"bold": 0.36,
+"boldP": 0.0,
+"guard": 0.22,
+"guardP": 0.46
+},
+"company:openai": {
+"ahead": 0.79,
+"aheadP": 0.39,
+"bold": 0.757,
+"boldP": 0.58,
+"guard": 0.243,
+"guardP": 0.26
+},
+"company:oracle": {
+"ahead": 0.5,
+"aheadP": 0.45,
+"bold": 0.3,
+"boldP": 0.61,
+"guard": 0.43,
+"guardP": 0.5
+},
+"company:palantir": {
+"ahead": 0.543,
+"aheadP": 0.25,
+"bold": 0.473,
+"boldP": 0.0,
+"guard": 0.397,
+"guardP": 0.47
+},
+"company:palo-alto-networks": {
+"ahead": 0.44,
+"aheadP": 0.6,
+"bold": 0.303,
+"boldP": 0.39,
+"guard": 0.88,
+"guardP": 0.64
+},
+"company:petrobras": {
+"ahead": 0.687,
+"aheadP": 0.72,
+"bold": 0.36,
+"boldP": 0.0,
+"guard": 0.263,
+"guardP": 0.47
+},
+"company:petrochina": {
+"ahead": 0.73,
+"aheadP": 0.61,
+"bold": 0.277,
+"boldP": 0.19,
+"guard": 0.3,
+"guardP": 0.48
+},
+"company:pg": {
+"ahead": 0.61,
+"aheadP": 0.1,
+"bold": 0.12,
+"boldP": 0.66,
+"guard": 0.31,
+"guardP": 0.42
+},
+"company:philip_morris_intl": {
+"ahead": 0.52,
+"aheadP": 0.33,
+"bold": 0.417,
+"boldP": 0.54,
+"guard": 0.427,
+"guardP": 0.34
+},
+"company:prosus": {
+"ahead": 0.593,
+"aheadP": 0.44,
+"bold": 0.52,
+"boldP": 0.37,
+"guard": 0.24,
+"guardP": 0.28
+},
+"company:qnb": {
+"ahead": 0.51,
+"aheadP": 0.37,
+"bold": 0.107,
+"boldP": 0.68,
+"guard": 0.213,
+"guardP": 0.48
+},
+"company:reliance": {
+"ahead": 0.773,
+"aheadP": 0.45,
+"bold": 0.307,
+"boldP": 0.44,
+"guard": 0.317,
+"guardP": 0.45
+},
+"company:revolut": {
+"ahead": 0.397,
+"aheadP": 0.74,
+"bold": 0.32,
+"boldP": 0.56,
+"guard": 0.25,
+"guardP": 0.45
+},
+"company:roche": {
+"ahead": 0.733,
+"aheadP": 0.59,
+"bold": 0.407,
+"boldP": 0.4,
+"guard": 0.333,
+"guardP": 0.37
+},
+"company:rosneft": {
+"ahead": 0.647,
+"aheadP": 0.59,
+"bold": 0.387,
+"boldP": 0.0,
+"guard": 0.283,
+"guardP": 0.45
+},
+"company:royal-bank-of-canada": {
+"ahead": 0.5,
+"aheadP": 0.37,
+"bold": 0.1,
+"boldP": 0.68,
+"guard": 0.27,
+"guardP": 0.54
+},
+"company:rtx": {
+"ahead": 0.773,
+"aheadP": 0.56,
+"bold": 0.18,
+"boldP": 0.44,
+"guard": 0.607,
+"guardP": 0.28
+},
+"company:safaricom": {
+"ahead": 0.47,
+"aheadP": 0.5,
+"bold": 0.26,
+"boldP": 0.2,
+"guard": 0.277,
+"guardP": 0.55
+},
+"company:samsung": {
+"ahead": 0.63,
+"aheadP": 0.41,
+"bold": 0.317,
+"boldP": 0.36,
+"guard": 0.34,
+"guardP": 0.51
+},
+"company:sap": {
+"ahead": 0.51,
+"aheadP": 0.42,
+"bold": 0.317,
+"boldP": 0.44,
+"guard": 0.27,
+"guardP": 0.51
+},
+"company:saudi-aramco": {
+"ahead": 0.833,
+"aheadP": 0.49,
+"bold": 0.557,
+"boldP": 0.0,
+"guard": 0.327,
+"guardP": 0.48
+},
+"company:sberbank": {
+"ahead": 0.527,
+"aheadP": 0.35,
+"bold": 0.33,
+"boldP": 0.89,
+"guard": 0.263,
+"guardP": 0.53
+},
+"company:sea": {
+"ahead": 0.44,
+"aheadP": 0.57,
+"bold": 0.37,
+"boldP": 0.54,
+"guard": 0.257,
+"guardP": 0.43
+},
+"company:shell": {
+"ahead": 0.753,
+"aheadP": 0.51,
+"bold": 0.27,
+"boldP": 0.18,
+"guard": 0.323,
+"guardP": 0.52
+},
+"company:shopify": {
+"ahead": 0.453,
+"aheadP": 0.6,
+"bold": 0.333,
+"boldP": 0.49,
+"guard": 0.28,
+"guardP": 0.48
+},
+"company:siemens": {
+"ahead": 0.75,
+"aheadP": 0.46,
+"bold": 0.227,
+"boldP": 0.52,
+"guard": 0.243,
+"guardP": 0.48
+},
+"company:sk-hynix": {
+"ahead": 0.51,
+"aheadP": 0.4,
+"bold": 0.363,
+"boldP": 0.0,
+"guard": 0.25,
+"guardP": 0.27
+},
+"company:smic": {
+"ahead": 0.63,
+"aheadP": 0.61,
+"bold": 0.397,
+"boldP": 0.0,
+"guard": 0.353,
+"guardP": 0.61
+},
+"company:softbank": {
+"ahead": 0.837,
+"aheadP": 0.52,
+"bold": 0.663,
+"boldP": 0.93,
+"guard": 0.22,
+"guardP": 0.32
+},
+"company:sony": {
+"ahead": 0.49,
+"aheadP": 0.28,
+"bold": 0.31,
+"boldP": 0.42,
+"guard": 0.3,
+"guardP": 0.48
+},
+"company:spacex": {
+"ahead": 0.907,
+"aheadP": 0.73,
+"bold": 0.637,
+"boldP": 0.82,
+"guard": 0.48,
+"guardP": 0.39
+},
+"company:sqm": {
+"ahead": 0.617,
+"aheadP": 0.64,
+"bold": 0.227,
+"boldP": 0.34,
+"guard": 0.297,
+"guardP": 0.43
+},
+"company:stripe": {
+"ahead": 0.577,
+"aheadP": 0.39,
+"bold": 0.347,
+"boldP": 0.31,
+"guard": 0.457,
+"guardP": 0.54
+},
+"company:tcs": {
+"ahead": 0.47,
+"aheadP": 0.51,
+"bold": 0.17,
+"boldP": 0.49,
+"guard": 0.2,
+"guardP": 0.38
+},
+"company:tencent": {
+"ahead": 0.597,
+"aheadP": 0.38,
+"bold": 0.37,
+"boldP": 0.64,
+"guard": 0.397,
+"guardP": 0.42
+},
+"company:tesla": {
+"ahead": 0.837,
+"aheadP": 0.5,
+"bold": 0.577,
+"boldP": 0.56,
+"guard": 0.423,
+"guardP": 0.46
+},
+"company:teva": {
+"ahead": 0.42,
+"aheadP": 0.55,
+"bold": 0.15,
+"boldP": 0.56,
+"guard": 0.33,
+"guardP": 0.52
+},
+"company:texas_instruments": {
+"ahead": 0.533,
+"aheadP": 0.34,
+"bold": 0.17,
+"boldP": 0.49,
+"guard": 0.283,
+"guardP": 0.41
+},
+"company:thermo-fisher": {
+"ahead": 0.533,
+"aheadP": 0.36,
+"bold": 0.193,
+"boldP": 0.4,
+"guard": 0.303,
+"guardP": 0.56
+},
+"company:tokyo-electron": {
+"ahead": 0.547,
+"aheadP": 0.44,
+"bold": 0.283,
+"boldP": 0.15,
+"guard": 0.257,
+"guardP": 0.46
+},
+"company:toyota": {
+"ahead": 0.75,
+"aheadP": 0.26,
+"bold": 0.243,
+"boldP": 0.29,
+"guard": 0.197,
+"guardP": 0.41
+},
+"company:tsmc": {
+"ahead": 0.627,
+"aheadP": 0.57,
+"bold": 0.31,
+"boldP": 0.08,
+"guard": 0.437,
+"guardP": 0.34
+},
+"company:unilever": {
+"ahead": 0.673,
+"aheadP": 0.03,
+"bold": 0.083,
+"boldP": 0.76,
+"guard": 0.207,
+"guardP": 0.37
+},
+"company:unitedhealth": {
+"ahead": 0.447,
+"aheadP": 0.43,
+"bold": 0.163,
+"boldP": 0.52,
+"guard": 0.26,
+"guardP": 0.5
+},
+"company:vale": {
+"ahead": 0.65,
+"aheadP": 0.62,
+"bold": 0.33,
+"boldP": 0.01,
+"guard": 0.233,
+"guardP": 0.46
+},
+"company:vingroup": {
+"ahead": 0.78,
+"aheadP": 0.53,
+"bold": 0.623,
+"boldP": 0.83,
+"guard": 0.217,
+"guardP": 0.35
+},
+"company:visa": {
+"ahead": 0.553,
+"aheadP": 0.28,
+"bold": 0.217,
+"boldP": 0.34,
+"guard": 0.513,
+"guardP": 0.35
+},
+"company:volkswagen": {
+"ahead": 0.683,
+"aheadP": 0.53,
+"bold": 0.19,
+"boldP": 0.42,
+"guard": 0.223,
+"guardP": 0.34
+},
+"company:walmart": {
+"ahead": 0.47,
+"aheadP": 0.4,
+"bold": 0.2,
+"boldP": 0.38,
+"guard": 0.33,
+"guardP": 0.51
+},
+"company:xiaomi": {
+"ahead": 0.503,
+"aheadP": 0.47,
+"bold": 0.543,
+"boldP": 0.62,
+"guard": 0.24,
+"guardP": 0.27
+},
+"state:AFR": {
+"ahead": 0.243,
+"aheadP": 0.45,
+"bold": 0.34,
+"boldP": 0.0,
+"guard": 0.47,
+"guardP": 0.54
+},
+"state:BRA": {
+"ahead": 0.507,
+"aheadP": 0.41,
+"bold": 0.203,
+"boldP": 0.37,
+"guard": 0.377,
+"guardP": 0.82
+},
+"state:CAN": {
+"ahead": 0.683,
+"aheadP": 0.54,
+"bold": 0.143,
+"boldP": 0.57,
+"guard": 0.31,
+"guardP": 0.87
+},
+"state:CHN": {
+"ahead": 0.95,
+"aheadP": 0.85,
+"bold": 0.74,
+"boldP": 0.21,
+"guard": 0.737,
+"guardP": 0.67
+},
+"state:EU27": {
+"ahead": 0.77,
+"aheadP": 0.48,
+"bold": 0.257,
+"boldP": 0.24,
+"guard": 0.49,
+"guardP": 0.51
+},
+"state:GBR": {
+"ahead": 0.627,
+"aheadP": 0.49,
+"bold": 0.2,
+"boldP": 0.4,
+"guard": 0.517,
+"guardP": 0.51
+},
+"state:IND": {
+"ahead": 0.473,
+"aheadP": 0.37,
+"bold": 0.367,
+"boldP": 0.0,
+"guard": 0.673,
+"guardP": 0.8
+},
+"state:JPN": {
+"ahead": 0.73,
+"aheadP": 0.47,
+"bold": 0.15,
+"boldP": 0.53,
+"guard": 0.357,
+"guardP": 0.84
+},
+"state:KOR": {
+"ahead": 0.667,
+"aheadP": 0.54,
+"bold": 0.193,
+"boldP": 0.41,
+"guard": 0.53,
+"guardP": 0.55
+},
+"state:LAC": {
+"ahead": 0.363,
+"aheadP": 0.59,
+"bold": 0.257,
+"boldP": 0.23,
+"guard": 0.353,
+"guardP": 0.87
+},
+"state:MEA": {
+"ahead": 0.437,
+"aheadP": 0.12,
+"bold": 0.53,
+"boldP": 0.0,
+"guard": 0.88,
+"guardP": 0.64
+},
+"state:MEX": {
+"ahead": 0.36,
+"aheadP": 0.62,
+"bold": 0.293,
+"boldP": 0.11,
+"guard": 0.467,
+"guardP": 0.58
+},
+"state:OCE": {
+"ahead": 0.633,
+"aheadP": 0.6,
+"bold": 0.19,
+"boldP": 0.43,
+"guard": 0.38,
+"guardP": 0.8
+},
+"state:REU": {
+"ahead": 0.44,
+"aheadP": 0.33,
+"bold": 0.397,
+"boldP": 0.02,
+"guard": 0.657,
+"guardP": 0.74
+},
+"state:RUS": {
+"ahead": 0.59,
+"aheadP": 0.0,
+"bold": 0.51,
+"boldP": 0.0,
+"guard": 0.89,
+"guardP": 0.66
+},
+"state:SAS": {
+"ahead": 0.367,
+"aheadP": 0.28,
+"bold": 0.37,
+"boldP": 0.0,
+"guard": 0.767,
+"guardP": 0.65
+},
+"state:SAU": {
+"ahead": 0.82,
+"aheadP": 0.48,
+"bold": 0.64,
+"boldP": 0.0,
+"guard": 0.637,
+"guardP": 0.6
+},
+"state:SEA": {
+"ahead": 0.46,
+"aheadP": 0.39,
+"bold": 0.253,
+"boldP": 0.23,
+"guard": 0.57,
+"guardP": 0.61
+},
+"state:TWN": {
+"ahead": 0.603,
+"aheadP": 0.47,
+"bold": 0.367,
+"boldP": 0.0,
+"guard": 0.627,
+"guardP": 0.73
+},
+"state:USA": {
+"ahead": 0.507,
+"aheadP": 0.27,
+"bold": 0.247,
+"boldP": 0.26,
+"guard": 0.677,
+"guardP": 0.78
+}
+}

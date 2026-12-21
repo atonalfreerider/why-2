@@ -31,7 +31,8 @@ Shader "Why/FrSea"
                 Varyings o = (Varyings)0;
                 UNITY_SETUP_INSTANCE_ID(v);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
-                o.posWS = TransformObjectToWorld(float3(v.pos.x, FrHeight(_FrSea.x), v.pos.z));
+                // at true height the lands lie flat on the water: it gives way a little
+                o.posWS = TransformObjectToWorld(float3(v.pos.x, FrHeight(_FrSea.x) - 0.014 * _FrSea.z, v.pos.z));
                 o.posCS = TransformWorldToHClip(o.posWS);
                 o.p = v.pos.xz;
                 o.uv = v.uv;

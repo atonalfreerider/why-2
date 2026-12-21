@@ -82,9 +82,9 @@ namespace Why.Frontier
 
                     if (!show && !move) continue;
                     Vector2 m = FrontierRoot.Land.Scaled(p.Tile, p.U, p.V);
-                    float steps = float.IsNaN(p.Steps)
-                        ? FrontierRoot.Land.Height(p.Tile, m) / (FrontierLaw.StepHeight * FrontierRoot.Land.Lift) : p.Steps;
-                    Vector3 at = FrontierRoot.ToWorld(FrontierRoot.Land.PointAt(p.Tile, m, Mathf.Max(0, steps) + p.Above));
+                    Vector3 at = float.IsNaN(p.Steps) ? FrontierRoot.Land.Point(p.Tile, m) : FrontierRoot.Land.PointAt(p.Tile, m, p.Steps);
+                    at.y = Mathf.Max(0, at.y) + p.Above * FrontierLaw.StepHeight * FrontierRoot.Land.Lift;
+                    at = FrontierRoot.ToWorld(at);
                     if ((at - p.Spec.Data).sqrMagnitude < 1e-12f) continue;
                     p.Spec.Data = at;
                     changed = true;

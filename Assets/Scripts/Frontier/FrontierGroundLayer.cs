@@ -30,10 +30,16 @@ namespace Why.Frontier
         /// <summary>The same among people, where the eye is low and sees far along the ground.</summary>
         const float LowReach = 6.6f, LowEven = 0.13f;
 
+        /// <summary>Rings of ground round the close square, each this much wider than the one inside: hills behind a crowd stay hills.</summary>
+        const int Rings = 2, RingCells = 360;
+
+        const float RingWider = 5f, RingEven = 0.2f, RingFrom = 0.16f, RingEnd = 2.2f;
+
         static readonly int LandId = Shader.PropertyToID("_FrLand"), CurveId = Shader.PropertyToID("_FrCurve"),
             TileId = Shader.PropertyToID("_FrTile"), ZoneId = Shader.PropertyToID("_FrZone"), LawId = Shader.PropertyToID("_FrLaw"),
             ViewId = Shader.PropertyToID("_FrView"), LookId = Shader.PropertyToID("_FrLook"), ShowId = Shader.PropertyToID("_FrShow"),
-            SeaId = Shader.PropertyToID("_FrSea"), NearId = Shader.PropertyToID("_Near"), FocusId = Shader.PropertyToID("_Focus"), OtherId = Shader.PropertyToID("_Other"), PatchId = Shader.PropertyToID("_Patch");
+            SeaId = Shader.PropertyToID("_FrSea"), NearId = Shader.PropertyToID("_Near"), FocusId = Shader.PropertyToID("_Focus"), OtherId = Shader.PropertyToID("_Other"), PatchId = Shader.PropertyToID("_Patch"),
+            HoleId = Shader.PropertyToID("_Hole"), CrowdId = Shader.PropertyToID("_FrCrowd"), CloseId = Shader.PropertyToID("_FrClose");
 
         FrontierLand land;
         Vector3[] farVertices;
@@ -43,11 +49,16 @@ namespace Why.Frontier
         float[] curveValues;
         Material far, near, across, sea;
         MeshRenderer farRenderer, nearRenderer, acrossRenderer, seaRenderer;
+        readonly Material[] ring = new Material[Rings];
+        readonly MeshRenderer[] ringRenderers = new MeshRenderer[Rings];
         readonly Vector4[] tiles = new Vector4[32], zones = new Vector4[32];
         float curveYear = float.NaN;
 
         /// <summary>How bright each zone is (a lens or a chosen land dims the others): written by the frontier's views.</summary>
         public static readonly float[] ZoneLight = new float[32];
+
+        /// <summary>How loose the ground is, 0 solid to 1 a haze of grains: written by the future's layer for years that have not happened.</summary>
+        public static float Loose { get; set; }
 
         public override void Prepare(GraphContext ctx)
         {
@@ -121,6 +132,7 @@ namespace Why.Frontier
             FrontierRoot.Create(ctx.Root, land);
             transform.SetParent(FrontierRoot.Transform, false);
             for (int i = 0; i < ZoneLight.Length; i++) ZoneLight[i] = 1;
+            Loose = 0;
 
             int n = land.Size;
             bool full = SystemInfo.SupportsTextureFormat(TextureFormat.RGFloat);
@@ -170,6 +182,15 @@ namespace Why.Frontier
             nearRenderer.enabled = false;
             acrossRenderer = AddMesh("LandAcross", square, across);
             acrossRenderer.enabled = false;
+            int ringCells = SystemInfo.deviceType == DeviceType.Handheld ? RingCells / 2 : RingCells;
+            Mesh wide = Square(ringCells, ringCells);
+            wide.bounds = everywhere;
+            for (int k = 0; k < Rings; k++)
+            {
+                ring[k] = new Material(near) { name = "FrontierGroundRing" + k };
+                ringRenderers[k] = AddMesh("LandRing" + k, wide, ring[k]);
+                ringRenderers[k].enabled = false;
+            }
 
             Mesh plane = new Mesh { name = "FrontierSea" };
             const float w = 9.5f, d = 4.3f;
@@ -239,8 +260,8 @@ namespace Why.Frontier
             // from afar the whole world is clear; among people the other lands stand back in the haze
             float far01 = Mathf.SmoothStep(0, 1, d / 2.2f);
             Shader.SetGlobalVector(LookId, new Vector4(land.Lift, 1, Mathf.Max(Mathf.Lerp(0.5f, 14f, far01), 3f * d), Mathf.Max(Mathf.Lerp(6f, 34f, far01), 9f * d)));
-            Shader.SetGlobalVector(ShowId, new Vector4(show, 1, 0, FlowClock.Wrapped));
-            Shader.SetGlobalVector(SeaId, new Vector4(FrontierRoot.Sea, Mathf.SmoothStep(0, 1, FrontierRoot.Sea / 0.35f), 0, 0));
+            Shader.SetGlobalVector(ShowId, new Vector4(show, 1, Mathf.Clamp01(Loose), FlowClock.Wrapped));
+            Shader.SetGlobalVector(SeaId, new Vector4(FrontierRoot.Sea, Mathf.SmoothStep(0, 1, FrontierRoot.Sea / 0.35f), FrontierRoot.True, FrontierRoot.Goal));
 
             // the finer square round the focus, on the land the camera looks at
             bool close = d < NearFrom;
@@ -254,10 +275,28 @@ namespace Why.Frontier
             near.SetFloat(FocusId, tile);
             across.SetFloat(FocusId, other);
             float high = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.4f, 2f, d));
-            Vector4 patch = new Vector4(Mathf.Lerp(LowReach, NearReach, high) * d, Mathf.Lerp(LowEven, NearEven, high), NearCells, 0);
-            far.SetVector(PatchId, patch);
+            float half = Mathf.Lerp(LowReach, NearReach, high) * d;
+            Vector4 patch = new Vector4(half, Mathf.Lerp(LowEven, NearEven, high), NearCells, 0);
             near.SetVector(PatchId, patch);
             across.SetVector(PatchId, patch);
+            Shader.SetGlobalVector(CloseId, new Vector4(close ? half : 0, patch.y, NearCells, 0));
+            float covered = close ? half : 0;
+            for (int k = 0; k < Rings; k++)
+            {
+                float reach = covered * RingWider;
+                bool use = close && d < RingFrom && reach < RingEnd;
+                ringRenderers[k].enabled = use;
+                if (!use) continue;
+                ring[k].SetFloat(FocusId, tile);
+                ring[k].SetVector(PatchId, new Vector4(reach, RingEven, RingCells, 0));
+                ring[k].SetVector(HoleId, new Vector4(covered, 0, 0, 0));
+                covered = reach;
+            }
+
+            far.SetVector(HoleId, new Vector4(covered, close ? half : 0, 0, 0));
+            // people beyond the reach of the close lights are painted on the ground, on the other lands from their coasts on
+            float lights = 0.62f * Mathf.Max(rig.Cam.pixelWidth, rig.Cam.pixelHeight) * d / FrontierRoot.PixelsAtOne;
+            Shader.SetGlobalVector(CrowdId, new Vector4(land.PersonSide, lights, 1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(1.2f, 3.5f, d)), FrontierRoot.FocusTile));
         }
 
         void UploadCurves()

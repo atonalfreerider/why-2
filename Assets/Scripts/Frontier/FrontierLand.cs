@@ -39,6 +39,9 @@ namespace Why.Frontier
             public string kind;
             public float? democracy, spending, military, warheads, owned;
             public string[] blocs;
+
+            /// <summary>How far it looks ahead, how much it stakes, how much it guards, 0 to 1 (judged by Jev): <see cref="Temper.From"/>.</summary>
+            public float[] temper;
         }
 
         public sealed class ZoneFacts
@@ -382,7 +385,7 @@ namespace Why.Frontier
         public float Height(int tile, Vector2 m)
         {
             Vector2 r = Rank(tile, m);
-            return Steps(tiles[tile].Zone, FrontierLaw.GroundRank(r.x)) * FrontierLaw.StepHeight * Lift;
+            return FrontierLaw.Shown(Steps(tiles[tile].Zone, FrontierLaw.GroundRank(r.x))) * FrontierLaw.StepHeight * Lift;
         }
 
         /// <summary>Where the person of this place is: on the ground, or above it where they own more than the ground reaches.</summary>
@@ -399,7 +402,7 @@ namespace Why.Frontier
         public Vector3 PointAt(int tile, Vector2 m, float steps)
         {
             Vector2 c = centre[tile];
-            return new Vector3(c.x + m.x, steps * FrontierLaw.StepHeight * Lift, c.y + m.y);
+            return new Vector3(c.x + m.x, FrontierLaw.Shown(steps) * FrontierLaw.StepHeight * Lift, c.y + m.y);
         }
 
         /// <summary>A place given at the 2025 size (the files' u, v) in the year shown.</summary>

@@ -1,8 +1,9 @@
 # The frontier: the present as land
 
 The human branch used to end in black space, and the economy lived in another scene with 26 separate views. Now the branch
-ends in a world. This page is the design and the contract for `Assets/Scripts/Frontier`. How the design was chosen, and the
-five others it was chosen from, is in [frontier-review/REVIEW.md](frontier-review/REVIEW.md).
+ends in a world. This page is the design and the contract for `Assets/Scripts/Frontier`. Six designs were drawn and three
+judges scored them independently; all three put the same one first, a sea you drag to your own money, and all three wanted
+it on the ground that was already running. The review is in [frontier-review/REVIEW.md](frontier-review/REVIEW.md).
 
 ## One law
 
@@ -17,11 +18,38 @@ five others it was chosen from, is in [frontier-review/REVIEW.md](frontier-revie
 
 What a place inside a land means: ranges rise where the night lights are bright and the big cities are. That is assumed, and said.
 
+### The first minute
+
+1. Every land is dry. Twelve words: *Land is people. Height is money. Stars are fame. Drag the sea.*
+2. **Where do you stand?** A ring waits on the ruler at the left. Dragging it raises the sea to an amount of money. The
+   amount stands on the waterline, and under each land's name the share of its adults who own more. Drag it to your own
+   money and the map has answered.
+3. Say where you live and how old you are, and a white light rises on your patch.
+4. **Where do you want to stand?** Pull the ring a second time. The sea stays at your feet and a second shore climbs to the
+   goal. Pull the year ahead and a hundred of you walk to where they end up; those above the goal stay lit.
+
+### The sea is a ruler and nothing else
+
+It is never danger, debt or ruin, and only the viewer moves it. In a crisis the land sinks, because people own less; the
+sea stays where the viewer left it. People below the line go on living on dimmer ground. Text says "own more" and "own
+less", never "drowned" or "under water".
+
+### Steps of ten, and true height
+
+Steps of ten let one picture hold a farmer and a trillionaire, and they flatter the top. So one switch on the ruler shows
+**true height**, where every dollar is as high as the next: everyone you know lies flat on the water, and a few owners and
+companies stand out of the plain like needles (`FrontierState.TrueHeight`, `FrontierLaw.Shown`).
+
+### Solid has happened, loose could happen
+
+Everything up to this year has a surface. Everything after it is loose grain, brighter where it is likelier: the land of
+2040, a company's sizes in ten years, the hundred lives you might live. When the date arrives, the grain packs into a body.
+
 ### Strata, bottom to top
 
 | Stratum | Steps | Who |
 | --- | --- | --- |
-| Under water | below 0 | People who owe more than they own |
+| Below the shore | below 0 | People who owe more than they own |
 | Working ground | 0 to 3 | People who live on what they earn. Blue. |
 | High ground | 3 to about 5 | People who live on what they own. Gold. The ground gives out at about one in 4,000 |
 | The air | 6 and up | No land reaches it. Owners as gold sparks, companies as living bodies at the height of their value, the famous as white stars at the height of their following |
@@ -29,7 +57,14 @@ What a place inside a land means: ranges rise where the night lights are bright 
 ### Colours: one role each, never reused
 
 People and work are blue, owners and capital gold, money spent toward a desire rose, money spent against a fear ice, the state
-steel, attention white, goods crossing the sea red (they are matter). `FrontierLaw` holds them.
+steel, attention white (and so is the viewer's own light), goods crossing the sea red (they are matter). Kin are blue like
+everyone, inside one shared outline: green belongs to life. `FrontierLaw` holds the colours.
+
+### Temper: the same three settings for every actor
+
+People, companies and states each have a temper (`Temper`): how far they look ahead, how much they stake on what may fail,
+how much of what they do guards against others. A person's comes from the five traits (40 to 47% of the differences are
+inherited, the rest is set by life). A company's and a state's were judged by Jev. It shows in how they move, not in a chart.
 
 ## One zoom
 
@@ -49,11 +84,13 @@ A lens changes the light, never the places.
 
 | Lens | Question | What comes up |
 | --- | --- | --- |
-| People | Where does everyone stand? | The ground, its people, the cities, **the sea**: drag it to an amount of money and everyone still dry has more |
-| Money | Where does each dollar go? | Two rivers from people to companies (rose toward desire, ice away from fear), wages coming down in blue, ownership going up in gold. Only what stays lifts you |
-| Power | Who answers to whom? | States as steel walls with their soldiers, alliances, goods crossing the sea, choke points, and the last moves between states: given or withheld, answered or not (tit for tat) |
-| Attention | Who is watched? | The stars and the attention that rises to them |
-| Future | What can happen next? | Solid is known, loose is possible, brighter is likelier |
+| People | Where does everyone stand? | The ground, its people, the cities, the sea |
+| Money | Where does each dollar go? | Two rivers from people to companies (rose toward desire, ice away from fear), wages coming down in blue. Inside a company the rose turns gold and rises to its owners. Only what stays lifts you |
+| Power | Who answers to whom? | States as steel walls, as high on the ruler as what they spend per person a year, with their soldiers; goods squeezing through straits; and the moves between states as stepping stones: a favour returned lays a stone, one withheld leaves a gap |
+| Attention | Who is watched? | The stars, each made of its followers, one speck a million, and the attention that rises to them |
+| Future | What can happen next? | The ground comes loose. What could happen stands in it as events with odds |
+
+There is one time control, the year. Pulled ahead, the land grows and loosens, and if you have placed yourself, your hundred walk.
 
 ## Finding yourself
 
@@ -63,8 +100,10 @@ on your patch. From there:
 - **Two rivers.** Of each dollar, so many cents flee a fear, so many chase a desire, the rest stays. Only what stays lifts you.
 - **A hundred of you.** The simulation runs a hundred lives from where you stand and puts them where they end up: so many slip,
   so many hold, so many climb.
-- **Routes, named by their price.** Saving costs time. Building costs risk. Being seen costs privacy. Each route is a way over
-  the ground, with its odds.
+- **Three ways up, named by their price and shaped by it.** Saving costs time: a long gentle trail, one print a year. Building
+  costs risk: a steep one that breaks off for about half within five years. Being seen costs privacy: straight up, with
+  nothing beneath.
+- Places inside a land go by rank, not by address, and the odds come from American records. Both are said where you land.
 
 ## How honest it is
 
@@ -83,13 +122,14 @@ x west to east, y up, z south to north, world units; the lands span about x -5.9
 | `FrontierLaw` | The law: steps, dollars, followers, where the ground ends, colours, `Money(…)` and `Short(…)` for text |
 | `FrontierLand` | The data: tiles, zones, cities, the richest, trade, blocs; rank and height at any place; `Find`, `Raycast`, `TileAt`. Mirrors `WhyFrontier.hlsl`: change both or neither |
 | `FrontierRoot` | Place, year, focus, distance; `TileSpace(i)`, `WorldAt`, `WorldGround`; `Version` changes whenever places on the ground move |
-| `FrontierState` | The lens, what is picked, the year asked for, where the sea stands (`Sea`, in steps), whether the viewer is placing themselves (`Placing`) and where they stand (`You`), with their events; `Ease`, `FlyTo` |
-| `FrontierGroundLayer`, `FrontierPeopleLayer` | Terrain, sea, the lights of people |
+| `FrontierState` | The lens, what is picked, the year asked for, where the sea stands (`Sea`, in steps), the goal's second shore (`Goal`), `TrueHeight`, whether the viewer is placing themselves (`Placing`) and where they stand (`You`), with their events; `Ease`, `FlyTo` |
+| `FrontierGroundLayer`, `FrontierPeopleLayer` | Terrain, sea, the lights of people. `ZoneLight` dims lands, `Loose` turns the ground to grain |
 | `FrontierFlows` + `FrFlow.shader` | Packets and threads between two places; placed on the GPU |
 | `FrontierLabels` | Names pinned to a place of a tile |
 | `FrontierPicks`, `FrontierPointer` | What can be pointed at; hover, click, double click |
 | `FrontierCards` | What the panel says about a picked thing: a writer per kind, or per kind and lens |
 | `FrontierPerson` | The simulated person on a patch |
+| `Temper` | How far an actor looks ahead, how much it stakes, how much it guards |
 | `FrontierShots` | Frames from a list, for tests |
 
 ### Places
@@ -102,7 +142,8 @@ flatten a little as the camera comes down, so never store a world position. Eith
 - ask `FrontierRoot.WorldAt(tile, u, v, steps)` / `WorldGround(tile, u, v)` again whenever `FrontierRoot.Version` changes.
 
 Heights: something that floats has a height in steps from the law (`FrontierLaw.Money(dollars)`, `FrontierLaw.Followers(n)`).
-Something on the ground follows it.
+Something on the ground follows it. `WorldAt`, `PointAt` and `FrHeight` follow true height by themselves; what is built in a
+tile's space does not, so it fades as `FrontierRoot.True` rises or its shader turns its heights with `FrShown`.
 
 ### A layer
 
@@ -137,7 +178,7 @@ A canvas of 1920 by 1080 (`UiFactory.CreateCanvas`). Each piece has its place, s
 | --- | --- |
 | Top left, 430 wide | The view's name and one sentence: what the lens asks and how to read it |
 | Top centre, 420 wide | Search |
-| Left edge, x 24 to 170, y 200 to 860 | The ruler: money and followers by height, the sea's handle |
+| Left edge, x 24 to 170, y 200 to 860 | The ruler: money and followers by height, the ring that moves the sea and the goal |
 | Right edge, 380 wide, y 90 to 940 | The card of what is picked, or the panel that places you (`FrontierState.Placing`): one or the other |
 | Bottom centre, 900 wide, 96 high | The five lenses and the year |
 | Bottom left, 330 wide | What one light is, and what the colours mean under this lens |
@@ -162,8 +203,8 @@ why.x86_64 -smoketest -screenshots DIR -smokeonly none -smokescene why -smokeext
 ```
 
 A line is a name and settings: `usa x=-4.6 z=0.6 y=0.1 yaw=0 pitch=40 dist=2.2 year=2040 wait=1.5`, `city=New_York`,
-`zone=IND rank=0.3` (the place where people of that rank stand), `view=overview`, `lens=money`, `sea=10000` (dollars),
-`pick=.5,.5` (a click there, in shares of the screen). A layer adds settings of its own with `FrontierShots.Setting("key", …)`.
+`zone=IND rank=0.3` (the place where people of that rank stand), `view=overview`, `lens=money`, `sea=10000` and `goal=1000000`
+(dollars), `true=1`, `loose=.7`, `pick=.5,.5` (a click there, in shares of the screen). A layer adds settings of its own with `FrontierShots.Setting("key", …)`.
 The log says what a frame costs at each stop.
 
 ### Data
@@ -171,5 +212,5 @@ The log says what a frame costs at each stop.
 `Tools/frontier/land.py` cuts the lands out of NASA's night picture (public domain), sizes them by population and writes
 `ground.bytes` and `land.json`; `--fields` remakes only the ranks. `Tools/frontier/build.py` assembles `world.json` from
 `research/*.json` (each value with source, date and link), `wealth-curves.json` (World Inequality Database) and what Jev judged.
-`Tools/frontier/build_companies.py` places the companies (`companies.json`). `judge_people.py`, `judge_moves.py` and
-`judge_companies.py` ask Jev for the judgments; the decisions that follow from them are in code.
+`Tools/frontier/build_companies.py` places the companies (`companies.json`). `judge_people.py`, `judge_moves.py`,
+`judge_companies.py` and `judge_tempers.py` ask Jev for the judgments; the decisions that follow from them are in code.

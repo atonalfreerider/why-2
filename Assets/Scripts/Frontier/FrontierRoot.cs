@@ -27,6 +27,12 @@ namespace Why.Frontier
         /// <summary>Where the sea stands now, in steps (0: at nothing owned); it glides to <see cref="FrontierState.Sea"/>.</summary>
         public static float Sea { get; private set; }
 
+        /// <summary>Where the goal's shore stands now, in steps (0: none); it glides to <see cref="FrontierState.Goal"/>.</summary>
+        public static float Goal { get; private set; }
+
+        /// <summary>How far heights have turned from steps of ten (0) to true height (1).</summary>
+        public static float True { get; private set; }
+
         /// <summary>How present the frontier is: 1 on the clock's own path, 0 where a view unrolls time.</summary>
         public static float Presence { get; private set; }
 
@@ -46,11 +52,13 @@ namespace Why.Frontier
         static readonly Vector3 Place = new Vector3(5.5f, 0f, -11.95f);
 
         static Transform[] tileSpaces;
+        static float turned;
 
         /// <summary>
         /// The space of a tile: x and z are the files' u and v (world units at the 2025 size, from the tile's centre), y is
         /// a height in steps. It moves, grows and eases with the land, so what is built in it stays in place in every year
-        /// and at every zoom.
+        /// and at every zoom. It knows nothing of true height: what is built in it fades as <see cref="True"/> rises, or its
+        /// shader turns its heights (FrShown).
         /// </summary>
         public static Transform TileSpace(int tile) => tileSpaces[tile];
 
@@ -70,7 +78,7 @@ namespace Why.Frontier
             Land = land;
             Year = WantYear = FrontierLand.BaseYear;
             Presence = 0;
-            Sea = 0;
+            Sea = Goal = True = turned = 0;
             FocusTile = -1;
             tileSpaces = new Transform[land.Tiles.Count];
             for (int i = 0; i < tileSpaces.Length; i++)
@@ -134,7 +142,17 @@ namespace Why.Frontier
                 Version++;
             }
 
-            Sea = Mathf.Abs(FrontierState.Sea - Sea) < 1e-3f ? FrontierState.Sea : Mathf.Lerp(Sea, FrontierState.Sea, 1 - Mathf.Exp(-9f * dt));
+            float glide = 1 - Mathf.Exp(-9f * dt);
+            Sea = Mathf.Abs(FrontierState.Sea - Sea) < 1e-3f ? FrontierState.Sea : Mathf.Lerp(Sea, FrontierState.Sea, glide);
+            Goal = FrontierState.Goal <= 0 ? 0 : Mathf.Lerp(Goal <= 0 ? FrontierState.Goal : Goal, FrontierState.Goal, glide);
+            float turn = Mathf.MoveTowards(turned, FrontierState.TrueHeight ? 1 : 0, dt * 0.6f);
+            if (turn != turned)
+            {
+                turned = turn;
+                True = Mathf.SmoothStep(0, 1, turn);
+                Version++;
+            }
+
             Land.Show(Year);
             rig.Ground = Presence > 0.5f ? hit : null;
             rig.Floor = Presence > 0.5f ? floor : null;

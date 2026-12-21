@@ -49,6 +49,11 @@ namespace Why.Frontier
 
         public bool Child => Age < 18;
 
+        /// <summary>The same three settings companies and states have.</summary>
+        public Temper Temper => new Temper(Share(Traits[1]), 0.5f * (Share(Traits[0]) + Share(Traits[2])), Share(Traits[4]));
+
+        static float Share(float z) => 1f / (1f + Mathf.Exp(-1.6f * z));
+
         /// <summary>"a woman of 34", "a boy of 7".</summary>
         public string Who => (Woman ? Age < 18 ? "a girl of " : "a woman of " : Age < 18 ? "a boy of " : "a man of ") + Age;
 

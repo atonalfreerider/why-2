@@ -54,6 +54,17 @@ namespace Why.Frontier
         /// <summary>The amount owned at a height in steps.</summary>
         public static double Dollars(double steps) => Math.Sign(steps) * (Math.Pow(10, Math.Abs(steps)) - 1) * Unit;
 
+        /// <summary>
+        /// A height in steps as it is drawn. Steps of ten flatter the top; at true height (<see cref="FrontierState.TrueHeight"/>)
+        /// every dollar is as high as the next and five trillion of them reach the tenth step, so the lands lie flat and only a few
+        /// owners and companies stand out. Mirrors FrShown in WhyFrontier.hlsl.
+        /// </summary>
+        public static float Shown(float steps)
+        {
+            float t = FrontierRoot.True;
+            return t <= 0 ? steps : Mathf.Lerp(steps, (float)(Dollars(steps) / 5e12 * Top), t);
+        }
+
         /// <summary>"$940", "$1.2M", "-$17k", "$839B".</summary>
         public static string Money(double dollars, int digits)
         {

@@ -51,6 +51,7 @@ def main():
     T = build.tiles()
     items = build.load("research/companies.json")["items"]
     judged = build.load("companies-judged.json")
+    tempers = build.load("tempers-judged.json")
     names = {}
     for c in items:
         c["short"] = SHORT.get(c["name"], c["name"])
@@ -77,7 +78,7 @@ def main():
                     "value": w, "valueKind": c["marketValue"].get("kind") or "", "value2025": get("marketValueEnd2025") or 0, "revenue": get("revenue") or 0, "income": get("netIncome") if get("netIncome") is not None else "null",
                     "employees": get("employees") or 0, "ceo": get("ceo") or "", "ceoRole": (c.get("ceo") or {}).get("role") or "", "founded": get("founded") or 0, "city": c["hq"]["city"], "industry": c["industry"]["value"], "group": c["industry"]["group"],
                     "sells": c["sells"]["value"] if isinstance(c.get("sells"), dict) else "", "listed": bool(c["listed"]),
-                    "desire": j["desire"], "want": j["want"], "fear": j["fear"], "pays": j["pays"], "ties": ties})
+                    "desire": j["desire"], "want": j["want"], "fear": j["fear"], "pays": j["pays"], "temper": build.temper(tempers, "company:" + c["id"]), "ties": ties})
         if out[-1]["income"] == "null": del out[-1]["income"]
     home, r = np.array(home), np.array(r)
     P = relax(home + np.random.default_rng(3).normal(0, 1e-3, home.shape), home, r)
@@ -85,7 +86,7 @@ def main():
         x, z = T[o["tile"]]["at"][build.YEARS.index(2025)]
         o["bu"], o["bv"] = round(float(p[0] - x), 4), round(float(p[1] - z), 4)
     d = np.hypot(*(P[:, None] - P[None]).transpose(2, 0, 1)) + np.eye(len(P)) * 9
-    json.dump({"note": "Companies of the frontier. Sources: Tools/frontier/research/companies.json. Money in billions of US dollars, values of 21 December 2026 (private companies: last price paid). desire, want, fear, pays: judged by Jev. bu, bv: where the body floats, pushed off its neighbours.",
+    json.dump({"note": "Companies of the frontier. Sources: Tools/frontier/research/companies.json. Money in billions of US dollars, values of 21 December 2026 (private companies: last price paid). desire, want, fear, pays, temper (looks ahead, stakes, guards): judged by Jev. bu, bv: where the body floats, pushed off its neighbours.",
                "asOf": "2026-12-21", "companies": out}, open(os.path.join(build.OUT, "companies.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     print(len(out), "companies,", sum(len(o["ties"]) for o in out), "ties; tightest gap", round(float((d - r[:, None] - r[None]).min()), 4), "; farthest from its seat", round(float(np.hypot(*(P - home).T).max()), 3))
 

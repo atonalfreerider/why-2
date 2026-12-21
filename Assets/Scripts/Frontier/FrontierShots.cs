@@ -87,6 +87,9 @@ namespace Why.Frontier
                         case "wait": wait = Number(v); break;
                         case "lens": FrontierState.Lens = (Lens)Enum.Parse(typeof(Lens), v, true); break;
                         case "sea": FrontierState.Sea = FrontierLaw.Money((double)Number(v)); break;   // dollars
+                        case "goal": FrontierState.Goal = FrontierLaw.Money((double)Number(v)); break; // dollars
+                        case "true": FrontierState.TrueHeight = Number(v) > 0; break;
+                        case "loose": FrontierGroundLayer.Loose = Number(v); break;
                         case "pick": pick = v; break;                                                  // across,down in shares of the screen
                         default:
                             if (settings.TryGetValue(key, out Action<string> apply)) apply(v);

@@ -7,6 +7,7 @@ Shader "Why/FrGround"
         _Focus ("Tile of the close patch", Float) = -1
         _Other ("Tile of the other close patch, across the water", Float) = -1
         _Patch ("Close patch: half side, share of even spacing, cells a side", Vector) = (0, 0, 0, 0)
+        _Hole ("Half side of the square left to a finer patch: on its tile, on the other tile", Vector) = (0, 0, 0, 0)
     }
 
     SubShader
@@ -34,6 +35,7 @@ Shader "Why/FrGround"
                 float _Focus;
                 float _Other;
                 float4 _Patch;
+                float4 _Hole;
             CBUFFER_END
 
             struct Attributes
@@ -98,18 +100,60 @@ Shader "Why/FrGround"
                 return o;
             }
 
+            #if defined(SHADER_API_MOBILE)
+            #define FR_CROWD_LEVELS 1
+            #else
+            #define FR_CROWD_LEVELS 2
+            #endif
+
+            // The people beyond the close lights, painted on the ground: the light of the levels that stand a few pixels apart there.
+            // Their distance is taken on the screen, so they stay round however the ground leans.
+            float3 FrCrowd(float2 m, float h)
+            {
+                float2 gx = ddx(m), gy = ddy(m);
+                float det = gx.x * gy.y - gx.y * gy.x;
+                det = abs(det) < 1e-16 ? 1e-16 : det;
+                float px = sqrt(abs(det)), one = _FrCrowd.x;
+                float3 lit = 0, worker = lerp(float3(0.30, 0.50, 1.0), float3(0.30, 0.34, 0.66), smoothstep(0.05, -0.4, h));
+                int top = (int)ceil(log2(3.4 * px / one));
+                for (int k = 0; k < FR_CROWD_LEVELS; k++)
+                {
+                    int level = max(top - k, 0);
+                    float side = one * exp2(level);
+                    float up = smoothstep(1.7, 3.4, side / px);
+                    int2 c = (int2)floor(m / side - 0.5);
+                    for (int n = 0; n < 4; n++)
+                    {
+                        int2 q = c + int2(n & 1, n >> 1);
+                        float2 j = float2(FrHash(q.x, q.y, (uint)level + 201u), FrHash(q.x, q.y, (uint)level + 231u));
+                        float2 d = (q + 0.5 + (j - 0.5) * 0.86) * side - m;
+                        float2 s = float2(d.x * gy.y - d.y * gy.x, gx.x * d.y - gx.y * d.x) / det;
+                        float wake = 0.72 + 0.28 * sin(6.2832 * (j.y + _FrShow.w * (0.05 + 0.13 * j.x)));
+                        float3 own = FrOwner(h, FrHash(q.x, q.y, (uint)level + 261u)) > 0.5 ? float3(1.0, 0.68, 0.22) : worker;
+                        lit += own * (up * wake * saturate(1.35 - 1.1 * dot(s, s)));
+                    }
+                }
+                return lit;
+            }
+
             float4 frag(Varyings i) : SV_Target
             {
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
                 int tile = (int)round(i.h.z);
                 // the seabed ends a little off the coast
                 clip(i.h.y + 0.055);
-                if (_Near < 0.5 && (tile == (int)round(_Focus) || tile == (int)round(_Other)))
+                if (_FrShow.z > 0)
                 {
-                    // the close patch covers this square in finer steps
-                    float2 d = abs(i.m + _FrTile[tile].xy - _FrView.xy);
-                    clip(max(d.x, d.y) - _Patch.x * 0.985);
+                    // what has not happened yet is loose: the ground comes apart into grains, about the same size on the screen at every zoom
+                    float l = log2(max(length(fwidth(i.m)), 1e-8) * 1.7);
+                    int2 fine = (int2)floor(i.m * exp2(-floor(l))), wide = (int2)floor(i.m * exp2(-floor(l) - 1));
+                    clip(lerp(FrHash(fine.x, fine.y, 41u), FrHash(wide.x, wide.y, 42u), frac(l)) - 0.78 * _FrShow.z);
                 }
+                float2 away = abs(i.m + _FrTile[tile].xy - _FrView.xy);
+                float square = max(away.x, away.y);
+                // a finer patch covers the square inside
+                float hole = tile == (int)round(_Focus) ? _Hole.x : tile == (int)round(_Other) ? _Hole.y : 0;
+                if (hole > 0) clip(square - hole * 0.985);
 
                 float h = i.h.x, coast = i.h.y;
                 float3 n = normalize(i.normal);
@@ -143,11 +187,24 @@ Shader "Why/FrGround"
                     part *= 0.1;
                 }
 
+                if (_FrCrowd.z > 0 && coast > 0)
+                {
+                    float beyond = tile == (int)round(_FrCrowd.w) ? smoothstep(0.72, 1.0, square / max(_FrCrowd.y, 1e-6)) : 1;
+                    if (beyond > 0)
+                    {
+                        float power = (0.30 + 0.34 * saturate(h / 2.6) + 1.0 * saturate((h - 2.7) * 0.6)) * (h < 0 ? 0.5 : 1);
+                        c += FrCrowd(i.m, h) * (power * beyond * _FrCrowd.z);
+                    }
+                }
+
                 // the shore: the line where people own nothing and owe nothing, and a glow under the water round the land
                 float shore = 1 - smoothstep(0.8, 2.2 + 1.2 * _FrSea.y, abs(h - _FrSea.x) / w);
                 float under = FrUnder(h) * _FrSea.y;
-                c = lerp(c, dot(c, float3(0.3, 0.5, 0.2)) * float3(0.10, 0.34, 0.62) + float3(0.001, 0.004, 0.010), under * 0.86);
+                c = lerp(c, dot(c, float3(0.3, 0.5, 0.2)) * float3(0.10, 0.23, 0.62) + float3(0.001, 0.003, 0.010), under * 0.86);
                 c += shore * float3(0.12, 0.30, 0.62) * lerp(0.55, 2.2, _FrSea.y) * step(0, coast);
+                // where the viewer wants to stand: a second shore, up on the land
+                float goal = (1 - smoothstep(1.0, 2.8, abs(h - _FrSea.w) / w)) * step(1e-3, _FrSea.w) * step(0, coast);
+                c = lerp(c, float3(1.5, 1.6, 1.9), goal);
                 float deep = step(TransformWorldToObject(i.posWS).y, FrHeight(_FrSea.x));
                 c += deep * step(coast, 0) * exp(coast * 26) * float3(0.020, 0.055, 0.130) * (1 - 0.6 * _FrSea.y);
 

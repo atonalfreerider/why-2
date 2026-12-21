@@ -18,8 +18,10 @@ float4 _FrZone[FR_TILES];         // zone row, brightness (a lens or a chosen la
 float4 _FrLaw;                    // height of a step, texels a side of a tile, texels of a curve, rank at the curve's end
 float4 _FrView;                   // focus x, focus z, distance of the camera from it, pixels per unit at distance 1
 float4 _FrLook;                   // vertical exaggeration, contour strength, haze start, haze end (camera distance)
-float4 _FrShow;                   // whole frontier's alpha, people, -, seconds
-float4 _FrSea;                    // where the sea stands in steps, how far it is raised 0..1, -, -
+float4 _FrShow;                   // whole frontier's alpha, people, how loose the ground is 0..1 (a year that has not happened), seconds
+float4 _FrCrowd;                  // side of one person's patch, how far the close lights reach from the focus, strength of the painted crowd, -
+float4 _FrClose;                  // the close square of ground: half side (0: none), share of even spacing, cells a side, -
+float4 _FrSea;                    // where the sea stands in steps, how far it is raised 0..1, true height 0..1, the goal in steps (0: none)
 
 uint FrBits(int x, int y, uint seed)
 {
@@ -104,7 +106,15 @@ float FrGroundRank(float rank)
 
 float FrGroundSteps(int zone, float rank) { return FrSteps(zone, FrGroundRank(rank)); }
 
-float FrHeight(float steps) { return steps * _FrLaw.x * _FrLook.x; }
+// A height in steps as it is drawn. Steps of ten flatter the top; at true height every dollar is as high as the next, and five
+// trillion of them reach the tenth step (FrontierLaw.Shown).
+float FrShown(float steps)
+{
+    float t = _FrSea.z;
+    return t <= 0 ? steps : lerp(steps, sign(steps) * (pow(10, abs(steps)) - 1) * 2e-9, t);
+}
+
+float FrHeight(float steps) { return FrShown(steps) * _FrLaw.x * _FrLook.x; }
 
 // World units a pixel covers at a point of frontier space.
 float FrPixel(float3 p)
@@ -120,6 +130,22 @@ float FrPixelNear(float2 xz)
     return sqrt(dot(d, d) + _FrView.z * _FrView.z) / _FrView.w;
 }
 
+// The finest wave the close square of ground can carry at a place: what stands on it must leave out the same ones, or it sinks in.
+float FrFine(float2 xz)
+{
+    float px = FrPixelNear(xz);
+    if (_FrClose.x <= 0) return px;
+    float2 r = saturate(abs(xz - _FrView.xy) / _FrClose.x), e = pow(r, 0.4);
+    for (int k = 0; k < 3; k++)
+        e -= (_FrClose.y * e + (1 - _FrClose.y) * e * e * e - r) / (_FrClose.y + 3 * (1 - _FrClose.y) * e * e);
+    float2 wide = _FrClose.y + 3 * (1 - _FrClose.y) * e * e;
+    return max(px, 0.35 * _FrClose.x / _FrClose.z * max(wide.x, wide.y));
+}
+
+// Whether the light of a place belongs to someone who lives on what they own: more of them the higher it is, all of them from
+// two million dollars. Blue and gold mix on the slope between; no light is half of each.
+float FrOwner(float steps, float chance) { return step(chance, smoothstep(2.55, 3.3, steps)); }
+
 // The ground's colour by height: deep blue where people live on what they earn, pale toward the third step, gold above it.
 // It stays dark: the people on it are the picture, the ground is the body that hides what lies behind it.
 float3 FrTint(float h)
@@ -127,10 +153,11 @@ float3 FrTint(float h)
     float3 c = lerp(float3(0.004, 0.008, 0.020), float3(0.006, 0.015, 0.050), smoothstep(-0.2, 0.7, h));
     c = lerp(c, float3(0.011, 0.030, 0.105), smoothstep(0.6, 1.7, h));
     c = lerp(c, float3(0.030, 0.056, 0.150), smoothstep(1.7, 2.5, h));
-    c = lerp(c, float3(0.105, 0.092, 0.100), smoothstep(2.45, 2.95, h));
-    c = lerp(c, float3(0.200, 0.126, 0.044), smoothstep(2.9, 3.5, h));
+    c = lerp(c, float3(0.070, 0.062, 0.096), smoothstep(2.45, 2.95, h));
+    c = lerp(c, float3(0.180, 0.112, 0.040), smoothstep(2.9, 3.5, h));
     c = lerp(c, float3(0.300, 0.190, 0.056), smoothstep(3.6, 5.0, h));
-    return c;
+    // among people the ground steps back further
+    return c * lerp(0.42, 1, smoothstep(0.01, 0.6, _FrView.z));
 }
 
 // A place of a tile in frontier space at a height in steps.

@@ -1,5 +1,5 @@
 {
-"note": "Companies of the frontier. Sources: Tools/frontier/research/companies.json. Money in billions of US dollars, values of 21 December 2026 (private companies: last price paid). desire, want, fear, pays: judged by Jev. bu, bv: where the body floats, pushed off its neighbours.",
+"note": "Companies of the frontier. Sources: Tools/frontier/research/companies.json. Money in billions of US dollars, values of 21 December 2026 (private companies: last price paid). desire, want, fear, pays, temper (looks ahead, stakes, guards): judged by Jev. bu, bv: where the body floats, pushed off its neighbours.",
 "asOf": "2026-12-21",
 "companies": [
 {
@@ -30,6 +30,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "households",
+"temper": [
+0.5,
+0.1,
+0.27
+],
 "ties": []
 },
 {
@@ -60,6 +65,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.45,
+0.33,
+0.28
+],
 "ties": [
 {
 "to": "stripe",
@@ -97,6 +107,11 @@
 "want": "a_good_home",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.77,
+0.31,
+0.43
+],
 "ties": []
 },
 {
@@ -127,6 +142,11 @@
 "want": "order_and_mastery",
 "fear": "being_alone",
 "pays": "households",
+"temper": [
+0.57,
+0.27,
+0.48
+],
 "ties": [
 {
 "to": "tsmc",
@@ -164,6 +184,11 @@
 "want": "order_and_mastery",
 "fear": "being_alone",
 "pays": "companies",
+"temper": [
+0.82,
+0.48,
+0.49
+],
 "ties": [
 {
 "to": "anthropic",
@@ -201,6 +226,11 @@
 "want": "order_and_mastery",
 "fear": "being_alone",
 "pays": "companies",
+"temper": [
+0.69,
+0.29,
+0.41
+],
 "ties": [
 {
 "to": "openai",
@@ -250,6 +280,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.54,
+0.34,
+0.35
+],
 "ties": [
 {
 "to": "alphabet",
@@ -329,6 +364,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "households",
+"temper": [
+0.78,
+0.4,
+0.42
+],
 "ties": [
 {
 "to": "openai",
@@ -372,6 +412,11 @@
 "want": "order_and_mastery",
 "fear": "being_alone",
 "pays": "governments",
+"temper": [
+0.91,
+0.64,
+0.48
+],
 "ties": [
 {
 "to": "anthropic",
@@ -409,6 +454,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.67,
+0.87,
+0.27
+],
 "ties": [
 {
 "to": "alphabet",
@@ -464,6 +514,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.46,
+0.28,
+0.44
+],
 "ties": [
 {
 "to": "tsmc",
@@ -501,6 +556,11 @@
 "want": "belonging",
 "fear": "being_alone",
 "pays": "companies",
+"temper": [
+0.64,
+0.5,
+0.42
+],
 "ties": [
 {
 "to": "amd",
@@ -538,6 +598,11 @@
 "want": "a_good_home",
 "fear": "going_without",
 "pays": "households",
+"temper": [
+0.84,
+0.58,
+0.42
+],
 "ties": [
 {
 "to": "catl",
@@ -575,6 +640,11 @@
 "want": "order_and_mastery",
 "fear": "being_alone",
 "pays": "companies",
+"temper": [
+0.79,
+0.76,
+0.24
+],
 "ties": [
 {
 "to": "microsoft",
@@ -624,6 +694,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "households",
+"temper": [
+0.94,
+0.25,
+0.35
+],
 "ties": []
 },
 {
@@ -654,6 +729,11 @@
 "want": "love_and_family",
 "fear": "illness_and_cold",
 "pays": "households",
+"temper": [
+0.71,
+0.38,
+0.27
+],
 "ties": []
 },
 {
@@ -684,6 +764,11 @@
 "want": "a_good_home",
 "fear": "going_without",
 "pays": "households",
+"temper": [
+0.47,
+0.2,
+0.33
+],
 "ties": [
 {
 "to": "pg",
@@ -721,6 +806,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.57,
+0.41,
+0.3
+],
 "ties": []
 },
 {
@@ -751,6 +841,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.5,
+0.38,
+0.31
+],
 "ties": [
 {
 "to": "tsmc",
@@ -800,6 +895,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "households",
+"temper": [
+0.51,
+0.13,
+0.29
+],
 "ties": []
 },
 {
@@ -830,6 +930,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.55,
+0.22,
+0.51
+],
 "ties": []
 },
 {
@@ -860,6 +965,11 @@
 "want": "a_good_home",
 "fear": "going_without",
 "pays": "households",
+"temper": [
+0.67,
+0.29,
+0.38
+],
 "ties": []
 },
 {
@@ -890,6 +1000,11 @@
 "want": "order_and_mastery",
 "fear": "illness_and_cold",
 "pays": "governments",
+"temper": [
+0.73,
+0.3,
+0.34
+],
 "ties": []
 },
 {
@@ -920,6 +1035,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.53,
+0.23,
+0.5
+],
 "ties": []
 },
 {
@@ -950,6 +1070,11 @@
 "want": "order_and_mastery",
 "fear": "harm",
 "pays": "companies",
+"temper": [
+0.48,
+0.2,
+0.48
+],
 "ties": []
 },
 {
@@ -980,6 +1105,11 @@
 "want": "love_and_family",
 "fear": "illness_and_cold",
 "pays": "households",
+"temper": [
+0.58,
+0.27,
+0.3
+],
 "ties": []
 },
 {
@@ -1010,6 +1140,11 @@
 "want": "order_and_mastery",
 "fear": "harm",
 "pays": "governments",
+"temper": [
+0.54,
+0.47,
+0.4
+],
 "ties": []
 },
 {
@@ -1040,6 +1175,11 @@
 "want": "food_and_drink",
 "fear": "going_without",
 "pays": "households",
+"temper": [
+0.52,
+0.15,
+0.39
+],
 "ties": []
 },
 {
@@ -1070,6 +1210,11 @@
 "want": "order_and_mastery",
 "fear": "harm",
 "pays": "companies",
+"temper": [
+0.44,
+0.3,
+0.88
+],
 "ties": []
 },
 {
@@ -1100,6 +1245,11 @@
 "want": "a_good_home",
 "fear": "illness_and_cold",
 "pays": "households",
+"temper": [
+0.61,
+0.12,
+0.31
+],
 "ties": [
 {
 "to": "walmart",
@@ -1137,6 +1287,11 @@
 "want": "food_and_drink",
 "fear": "going_without",
 "pays": "households",
+"temper": [
+0.63,
+0.17,
+0.45
+],
 "ties": []
 },
 {
@@ -1167,6 +1322,11 @@
 "want": "a_good_home",
 "fear": "going_without",
 "pays": "households",
+"temper": [
+0.65,
+0.33,
+0.3
+],
 "ties": []
 },
 {
@@ -1197,6 +1357,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.5,
+0.3,
+0.43
+],
 "ties": [
 {
 "to": "openai",
@@ -1234,6 +1399,11 @@
 "want": "order_and_mastery",
 "fear": "harm",
 "pays": "companies",
+"temper": [
+0.76,
+0.34,
+0.35
+],
 "ties": []
 },
 {
@@ -1264,6 +1434,11 @@
 "want": "order_and_mastery",
 "fear": "illness_and_cold",
 "pays": "households",
+"temper": [
+0.71,
+0.43,
+0.34
+],
 "ties": []
 },
 {
@@ -1294,6 +1469,11 @@
 "want": "a_good_home",
 "fear": "going_without",
 "pays": "households",
+"temper": [
+0.41,
+0.16,
+0.23
+],
 "ties": []
 },
 {
@@ -1324,6 +1504,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "households",
+"temper": [
+0.42,
+0.09,
+0.31
+],
 "ties": []
 },
 {
@@ -1354,6 +1539,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.58,
+0.47,
+0.41
+],
 "ties": [
 {
 "to": "nvidia",
@@ -1391,6 +1581,11 @@
 "want": "order_and_mastery",
 "fear": "illness_and_cold",
 "pays": "companies",
+"temper": [
+0.45,
+0.16,
+0.26
+],
 "ties": []
 },
 {
@@ -1421,6 +1616,11 @@
 "want": "order_and_mastery",
 "fear": "being_alone",
 "pays": "companies",
+"temper": [
+0.41,
+0.35,
+0.27
+],
 "ties": []
 },
 {
@@ -1451,6 +1651,11 @@
 "want": "food_and_drink",
 "fear": "illness_and_cold",
 "pays": "households",
+"temper": [
+0.52,
+0.42,
+0.43
+],
 "ties": []
 },
 {
@@ -1481,6 +1686,11 @@
 "want": "order_and_mastery",
 "fear": "harm",
 "pays": "governments",
+"temper": [
+0.77,
+0.18,
+0.61
+],
 "ties": [
 {
 "to": "airbus",
@@ -1518,6 +1728,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.53,
+0.17,
+0.28
+],
 "ties": []
 },
 {
@@ -1548,6 +1763,11 @@
 "want": "order_and_mastery",
 "fear": "illness_and_cold",
 "pays": "companies",
+"temper": [
+0.53,
+0.19,
+0.3
+],
 "ties": []
 },
 {
@@ -1578,6 +1798,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.63,
+0.23,
+0.29
+],
 "ties": []
 },
 {
@@ -1608,6 +1833,11 @@
 "want": "order_and_mastery",
 "fear": "harm",
 "pays": "companies",
+"temper": [
+0.58,
+0.34,
+0.39
+],
 "ties": []
 },
 {
@@ -1638,6 +1868,11 @@
 "want": "order_and_mastery",
 "fear": "harm",
 "pays": "companies",
+"temper": [
+0.37,
+0.53,
+0.78
+],
 "ties": []
 },
 {
@@ -1668,6 +1903,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.36,
+0.13,
+0.22
+],
 "ties": []
 },
 {
@@ -1698,6 +1938,11 @@
 "want": "belonging",
 "fear": "being_alone",
 "pays": "households",
+"temper": [
+0.44,
+0.55,
+0.38
+],
 "ties": []
 },
 {
@@ -1727,6 +1972,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.51,
+0.53,
+0.29
+],
 "ties": []
 },
 {
@@ -1756,6 +2006,11 @@
 "want": "order_and_mastery",
 "fear": "harm",
 "pays": "companies",
+"temper": [
+0.58,
+0.35,
+0.46
+],
 "ties": [
 {
 "to": "shopify",
@@ -1793,6 +2048,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.7,
+0.16,
+0.31
+],
 "ties": []
 },
 {
@@ -1823,6 +2083,11 @@
 "want": "belonging",
 "fear": "being_alone",
 "pays": "households",
+"temper": [
+0.47,
+0.13,
+0.23
+],
 "ties": []
 },
 {
@@ -1853,6 +2118,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "households",
+"temper": [
+0.56,
+0.29,
+0.32
+],
 "ties": []
 },
 {
@@ -1883,6 +2153,11 @@
 "want": "a_good_home",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.67,
+0.35,
+0.26
+],
 "ties": []
 },
 {
@@ -1913,6 +2188,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.62,
+0.23,
+0.3
+],
 "ties": []
 },
 {
@@ -1943,6 +2223,11 @@
 "want": "a_good_home",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.69,
+0.36,
+0.26
+],
 "ties": []
 },
 {
@@ -1973,6 +2258,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "households",
+"temper": [
+0.46,
+0.11,
+0.25
+],
 "ties": []
 },
 {
@@ -2003,6 +2293,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "households",
+"temper": [
+0.43,
+0.28,
+0.26
+],
 "ties": []
 },
 {
@@ -2033,6 +2328,11 @@
 "want": "a_good_home",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.65,
+0.33,
+0.23
+],
 "ties": []
 },
 {
@@ -2063,6 +2363,11 @@
 "want": "order_and_mastery",
 "fear": "illness_and_cold",
 "pays": "governments",
+"temper": [
+0.74,
+0.46,
+0.27
+],
 "ties": []
 },
 {
@@ -2093,6 +2398,11 @@
 "want": "a_good_home",
 "fear": "going_without",
 "pays": "households",
+"temper": [
+0.75,
+0.27,
+0.32
+],
 "ties": []
 },
 {
@@ -2123,6 +2433,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "households",
+"temper": [
+0.46,
+0.07,
+0.25
+],
 "ties": []
 },
 {
@@ -2153,6 +2468,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.59,
+0.28,
+0.48
+],
 "ties": []
 },
 {
@@ -2183,6 +2503,11 @@
 "want": "a_good_home",
 "fear": "illness_and_cold",
 "pays": "households",
+"temper": [
+0.67,
+0.08,
+0.21
+],
 "ties": []
 },
 {
@@ -2213,6 +2538,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "households",
+"temper": [
+0.4,
+0.32,
+0.25
+],
 "ties": []
 },
 {
@@ -2243,6 +2573,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.65,
+0.57,
+0.51
+],
 "ties": []
 },
 {
@@ -2273,6 +2608,11 @@
 "want": "love_and_family",
 "fear": "being_alone",
 "pays": "households",
+"temper": [
+0.63,
+0.23,
+0.31
+],
 "ties": [
 {
 "to": "nestle",
@@ -2310,6 +2650,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.51,
+0.32,
+0.27
+],
 "ties": []
 },
 {
@@ -2340,6 +2685,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.75,
+0.23,
+0.24
+],
 "ties": []
 },
 {
@@ -2370,6 +2720,11 @@
 "want": "belonging",
 "fear": "being_alone",
 "pays": "households",
+"temper": [
+0.36,
+0.3,
+0.27
+],
 "ties": []
 },
 {
@@ -2400,6 +2755,11 @@
 "want": "belonging",
 "fear": "being_alone",
 "pays": "households",
+"temper": [
+0.78,
+0.11,
+0.35
+],
 "ties": []
 },
 {
@@ -2430,6 +2790,11 @@
 "want": "order_and_mastery",
 "fear": "harm",
 "pays": "companies",
+"temper": [
+0.81,
+0.3,
+0.32
+],
 "ties": []
 },
 {
@@ -2460,6 +2825,11 @@
 "want": "love_and_family",
 "fear": "illness_and_cold",
 "pays": "governments",
+"temper": [
+0.69,
+0.31,
+0.3
+],
 "ties": []
 },
 {
@@ -2490,6 +2860,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "households",
+"temper": [
+0.59,
+0.52,
+0.24
+],
 "ties": [
 {
 "to": "tencent",
@@ -2527,6 +2902,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "households",
+"temper": [
+0.68,
+0.19,
+0.22
+],
 "ties": []
 },
 {
@@ -2556,6 +2936,11 @@
 "want": "order_and_mastery",
 "fear": "being_alone",
 "pays": "companies",
+"temper": [
+0.38,
+0.86,
+0.29
+],
 "ties": [
 {
 "to": "asml",
@@ -2593,6 +2978,11 @@
 "want": "a_good_home",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.65,
+0.75,
+0.21
+],
 "ties": []
 },
 {
@@ -2623,6 +3013,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "households",
+"temper": [
+0.78,
+0.59,
+0.29
+],
 "ties": [
 {
 "to": "prosus",
@@ -2660,6 +3055,11 @@
 "want": "belonging",
 "fear": "being_alone",
 "pays": "households",
+"temper": [
+0.5,
+0.21,
+0.23
+],
 "ties": []
 },
 {
@@ -2690,6 +3090,11 @@
 "want": "a_good_home",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.65,
+0.49,
+0.29
+],
 "ties": []
 },
 {
@@ -2720,6 +3125,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "households",
+"temper": [
+0.47,
+0.1,
+0.18
+],
 "ties": []
 },
 {
@@ -2750,6 +3160,11 @@
 "want": "belonging",
 "fear": "being_alone",
 "pays": "households",
+"temper": [
+0.47,
+0.26,
+0.28
+],
 "ties": []
 },
 {
@@ -2780,6 +3195,11 @@
 "want": "order_and_mastery",
 "fear": "illness_and_cold",
 "pays": "governments",
+"temper": [
+0.73,
+0.41,
+0.33
+],
 "ties": []
 },
 {
@@ -2810,6 +3230,11 @@
 "want": "order_and_mastery",
 "fear": "illness_and_cold",
 "pays": "governments",
+"temper": [
+0.69,
+0.41,
+0.48
+],
 "ties": []
 },
 {
@@ -2840,6 +3265,11 @@
 "want": "food_and_drink",
 "fear": "going_without",
 "pays": "households",
+"temper": [
+0.71,
+0.13,
+0.31
+],
 "ties": [
 {
 "to": "loreal",
@@ -2877,6 +3307,11 @@
 "want": "a_good_home",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.74,
+0.39,
+0.29
+],
 "ties": []
 },
 {
@@ -2907,6 +3342,11 @@
 "want": "order_and_mastery",
 "fear": "harm",
 "pays": "governments",
+"temper": [
+0.69,
+0.27,
+0.73
+],
 "ties": []
 },
 {
@@ -2937,6 +3377,11 @@
 "want": "a_good_home",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.71,
+0.59,
+0.29
+],
 "ties": []
 },
 {
@@ -2967,6 +3412,11 @@
 "want": "belonging",
 "fear": "being_alone",
 "pays": "households",
+"temper": [
+0.38,
+0.18,
+0.22
+],
 "ties": []
 },
 {
@@ -2997,6 +3447,11 @@
 "want": "a_good_home",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.71,
+0.23,
+0.17
+],
 "ties": []
 },
 {
@@ -3027,6 +3482,11 @@
 "want": "order_and_mastery",
 "fear": "illness_and_cold",
 "pays": "governments",
+"temper": [
+0.42,
+0.15,
+0.33
+],
 "ties": []
 },
 {
@@ -3057,6 +3517,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "households",
+"temper": [
+0.51,
+0.11,
+0.21
+],
 "ties": []
 },
 {
@@ -3087,6 +3552,11 @@
 "want": "a_good_home",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.83,
+0.56,
+0.33
+],
 "ties": []
 },
 {
@@ -3117,6 +3587,11 @@
 "want": "a_good_home",
 "fear": "going_without",
 "pays": "households",
+"temper": [
+0.49,
+0.13,
+0.18
+],
 "ties": []
 },
 {
@@ -3147,6 +3622,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "households",
+"temper": [
+0.53,
+0.33,
+0.26
+],
 "ties": []
 },
 {
@@ -3177,6 +3657,11 @@
 "want": "a_good_home",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.65,
+0.39,
+0.28
+],
 "ties": [
 {
 "to": "reliance",
@@ -3214,6 +3699,11 @@
 "want": "a_good_home",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.75,
+0.4,
+0.41
+],
 "ties": []
 },
 {
@@ -3244,6 +3734,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "households",
+"temper": [
+0.77,
+0.31,
+0.32
+],
 "ties": [
 {
 "to": "rosneft",
@@ -3281,6 +3776,11 @@
 "want": "a_good_home",
 "fear": "going_without",
 "pays": "households",
+"temper": [
+0.46,
+0.09,
+0.21
+],
 "ties": []
 },
 {
@@ -3311,6 +3811,11 @@
 "want": "belonging",
 "fear": "being_alone",
 "pays": "households",
+"temper": [
+0.5,
+0.25,
+0.21
+],
 "ties": []
 },
 {
@@ -3341,6 +3846,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.47,
+0.17,
+0.2
+],
 "ties": []
 },
 {
@@ -3371,6 +3881,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "governments",
+"temper": [
+0.76,
+0.52,
+0.26
+],
 "ties": []
 },
 {
@@ -3401,6 +3916,11 @@
 "want": "a_good_home",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.62,
+0.36,
+0.22
+],
 "ties": []
 },
 {
@@ -3431,6 +3951,11 @@
 "want": "belonging",
 "fear": "being_alone",
 "pays": "households",
+"temper": [
+0.44,
+0.32,
+0.2
+],
 "ties": []
 },
 {
@@ -3461,6 +3986,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.56,
+0.13,
+0.21
+],
 "ties": []
 },
 {
@@ -3491,6 +4021,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.62,
+0.8,
+0.22
+],
 "ties": [
 {
 "to": "bytedance",
@@ -3534,6 +4069,11 @@
 "want": "belonging",
 "fear": "being_alone",
 "pays": "households",
+"temper": [
+0.6,
+0.37,
+0.4
+],
 "ties": [
 {
 "to": "prosus",
@@ -3570,6 +4110,11 @@
 "want": "belonging",
 "fear": "being_alone",
 "pays": "companies",
+"temper": [
+0.51,
+0.45,
+0.27
+],
 "ties": [
 {
 "to": "nvidia",
@@ -3607,6 +4152,11 @@
 "want": "a_good_home",
 "fear": "going_without",
 "pays": "households",
+"temper": [
+0.62,
+0.09,
+0.19
+],
 "ties": []
 },
 {
@@ -3637,6 +4187,11 @@
 "want": "a_good_home",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.73,
+0.28,
+0.3
+],
 "ties": []
 },
 {
@@ -3667,6 +4222,11 @@
 "want": "food_and_drink",
 "fear": "being_alone",
 "pays": "households",
+"temper": [
+0.56,
+0.64,
+0.27
+],
 "ties": []
 },
 {
@@ -3697,6 +4257,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "households",
+"temper": [
+0.66,
+0.37,
+0.3
+],
 "ties": []
 },
 {
@@ -3727,6 +4292,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.65,
+0.36,
+0.24
+],
 "ties": [
 {
 "to": "tesla",
@@ -3764,6 +4334,11 @@
 "want": "order_and_mastery",
 "fear": "being_alone",
 "pays": "companies",
+"temper": [
+0.78,
+0.48,
+0.47
+],
 "ties": [
 {
 "to": "smic",
@@ -3801,6 +4376,11 @@
 "want": "order_and_mastery",
 "fear": "illness_and_cold",
 "pays": "households",
+"temper": [
+0.72,
+0.21,
+0.19
+],
 "ties": []
 },
 {
@@ -3830,6 +4410,11 @@
 "want": "order_and_mastery",
 "fear": "being_alone",
 "pays": "companies",
+"temper": [
+0.37,
+0.86,
+0.22
+],
 "ties": [
 {
 "to": "tencent",
@@ -3873,6 +4458,11 @@
 "want": "a_good_home",
 "fear": "going_without",
 "pays": "households",
+"temper": [
+0.67,
+0.41,
+0.35
+],
 "ties": []
 },
 {
@@ -3903,6 +4493,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.63,
+0.4,
+0.35
+],
 "ties": [
 {
 "to": "huawei",
@@ -3940,6 +4535,11 @@
 "want": "a_good_home",
 "fear": "being_alone",
 "pays": "households",
+"temper": [
+0.5,
+0.54,
+0.24
+],
 "ties": []
 },
 {
@@ -3970,6 +4570,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "households",
+"temper": [
+0.52,
+0.11,
+0.2
+],
 "ties": []
 },
 {
@@ -4000,6 +4605,11 @@
 "want": "a_good_home",
 "fear": "illness_and_cold",
 "pays": "households",
+"temper": [
+0.78,
+0.62,
+0.22
+],
 "ties": []
 },
 {
@@ -4030,6 +4640,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "households",
+"temper": [
+0.44,
+0.37,
+0.26
+],
 "ties": [
 {
 "to": "tencent",
@@ -4067,6 +4682,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.43,
+0.12,
+0.21
+],
 "ties": []
 },
 {
@@ -4097,6 +4717,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.63,
+0.31,
+0.44
+],
 "ties": [
 {
 "to": "nvidia",
@@ -4146,6 +4771,11 @@
 "want": "order_and_mastery",
 "fear": "being_alone",
 "pays": "companies",
+"temper": [
+0.48,
+0.35,
+0.19
+],
 "ties": [
 {
 "to": "alphabet",
@@ -4183,6 +4813,11 @@
 "want": "order_and_mastery",
 "fear": "being_alone",
 "pays": "companies",
+"temper": [
+0.46,
+0.2,
+0.29
+],
 "ties": [
 {
 "to": "apple",
@@ -4220,6 +4855,11 @@
 "want": "order_and_mastery",
 "fear": "being_alone",
 "pays": "households",
+"temper": [
+0.63,
+0.32,
+0.34
+],
 "ties": [
 {
 "to": "apple",
@@ -4269,6 +4909,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.51,
+0.36,
+0.25
+],
 "ties": [
 {
 "to": "nvidia",
@@ -4306,6 +4951,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "households",
+"temper": [
+0.64,
+0.31,
+0.2
+],
 "ties": []
 },
 {
@@ -4336,6 +4986,11 @@
 "want": "a_good_home",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.69,
+0.17,
+0.22
+],
 "ties": []
 },
 {
@@ -4366,6 +5021,11 @@
 "want": "a_good_home",
 "fear": "going_without",
 "pays": "households",
+"temper": [
+0.45,
+0.1,
+0.23
+],
 "ties": []
 },
 {
@@ -4396,6 +5056,11 @@
 "want": "a_good_home",
 "fear": "illness_and_cold",
 "pays": "companies",
+"temper": [
+0.47,
+0.23,
+0.22
+],
 "ties": []
 },
 {
@@ -4426,6 +5091,11 @@
 "want": "a_good_home",
 "fear": "going_without",
 "pays": "households",
+"temper": [
+0.75,
+0.24,
+0.2
+],
 "ties": []
 },
 {
@@ -4456,6 +5126,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.51,
+0.08,
+0.2
+],
 "ties": [
 {
 "to": "morgan_stanley",
@@ -4493,6 +5168,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.84,
+0.66,
+0.22
+],
 "ties": [
 {
 "to": "openai",
@@ -4536,6 +5216,11 @@
 "want": "order_and_mastery",
 "fear": "being_alone",
 "pays": "households",
+"temper": [
+0.49,
+0.31,
+0.3
+],
 "ties": []
 },
 {
@@ -4566,6 +5251,11 @@
 "want": "order_and_mastery",
 "fear": "going_without",
 "pays": "companies",
+"temper": [
+0.55,
+0.28,
+0.26
+],
 "ties": []
 }
 ]

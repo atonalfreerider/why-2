@@ -78,6 +78,12 @@ def curve(knots, adults, richest):
     return out
 
 
+def temper(judged, key):
+    """How far an actor looks ahead, how much it stakes, how much it guards, 0 to 1 (judge_tempers.py)."""
+    j = judged[key]
+    return [round(j[k], 2) for k in ("ahead", "bold", "guard")]
+
+
 def ages(groups):
     v = [g["value"] for g in groups]
     return [round(x / sum(v), 4) for x in v]
@@ -86,6 +92,7 @@ def ages(groups):
 def main():
     people, summit, states, wealth = (load("research/" + n) for n in ("people.json", "summit.json", "states.json", "wealth.json"))
     curves = load("wealth-curves.json")
+    tempers = load("tempers-judged.json")
     P = {z["id"]: z for z in people["zones"]}
     T = tiles()
     rich = {z: max([value(r["netWorth"]) for r in summit["zones"][z]["richest"]] or [0]) for z in IDS}
@@ -111,7 +118,7 @@ def main():
             "curve": curve(w["w"], w["adults"], max(rich[z], .8) * 1e9), "mean": round(value(wealth["zones"][z]["wid2025"]["mean_wealth_usd"])), "median": round(value(wealth["zones"][z]["wid2025"]["median_wealth_usd"])),
             "top1": value(wealth["zones"][z]["wid2025"]["top1_share_pct"]), "billionaires": value(summit["zones"][z]["billionaires"]), "billionaireWealth": value(summit["zones"][z]["billionaireWealth"]), "richest": rich[z],
             "state": {"kind": sv("kindOfState"), "democracy": sv("electoralDemocracyIndex"), "spending": sv("governmentSpending"), "military": sv("militarySpending"), "warheads": sv("nuclearWarheads"), "owned": sv("stateOwnedShare"),
-                      "blocs": [b["bloc"] for b in s.get("blocs", [])]}})
+                      "blocs": [b["bloc"] for b in s.get("blocs", [])], "temper": temper(tempers, "state:" + z)}})
     byname = {}
     cities = []
     for z, name, lon, lat, w in CITIES:

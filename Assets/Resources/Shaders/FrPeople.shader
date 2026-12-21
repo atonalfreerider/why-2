@@ -102,7 +102,7 @@ Shader "Why/FrPeople"
                 float fade = smoothstep(1.7, 3.4, apart);
                 if (_Near > 0.5) fade *= saturate(5 - 5 * max(abs(v.pos.x), abs(v.pos.y)) / _Origin.z);
                 if (fade <= 0) return Nothing(o);
-                float2 r = FrRank(tile, m, px);
+                float2 r = FrRank(tile, m, _Near > 0.5 ? FrFine(xz) : px);
                 if (r.y < 0) return Nothing(o);
                 int zone = (int)round(_FrZone[tile].x);
                 float steps = FrSteps(zone, r.x);
@@ -124,16 +124,16 @@ Shader "Why/FrPeople"
                 #endif
                 o.posCS = cs;
 
-                float high = smoothstep(2.6, 3.3, steps);
+                float high = FrOwner(steps, FrHash(c.x, c.y, 9u));
                 float3 col = lerp(float3(0.30, 0.50, 1.0), float3(1.0, 0.68, 0.22), high);
-                col = lerp(col, float3(0.40, 0.66, 0.86), smoothstep(0.05, -0.4, steps));
+                col = lerp(col, float3(0.30, 0.34, 0.66), smoothstep(0.05, -0.4, steps));
                 float wake = 0.72 + 0.28 * sin(6.2832 * (j.y + t * (0.05 + 0.13 * j.x)));
                 float power = (0.30 + 0.34 * saturate(steps / 2.6) + 1.0 * saturate((steps - 2.7) * 0.6)) * wake;
                 power *= lerp(1, 2.0, saturate(own / 10));
                 power *= steps < 0 ? 0.5 : 1;
                 // under a raised sea people are still there, faint through the water
                 float under = FrUnder(steps) * _FrSea.y;
-                col = lerp(col, float3(0.10, 0.34, 0.62), under * 0.85);
+                col = lerp(col, float3(0.12, 0.25, 0.66), under * 0.85);
                 power *= 1 - 0.62 * under;
                 float haze = 1 - FrHaze(ws);
                 o.color = float4(col * power, fade * haze * _FrZone[tile].y * _FrShow.x * _FrShow.y);

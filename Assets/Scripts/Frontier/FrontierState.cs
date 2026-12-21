@@ -136,6 +136,26 @@ namespace Why.Frontier
 
         public static event Action<float> SeaChanged;
 
+        static float goal;
+
+        /// <summary>Where the viewer wants to stand, in steps of money: a second shore up on the land. 0: no goal.</summary>
+        public static float Goal
+        {
+            get => goal;
+            set
+            {
+                float s = Mathf.Clamp(value, 0, FrontierLaw.Top);
+                if (Mathf.Abs(goal - s) < 1e-4f) return;
+                goal = s;
+                GoalChanged?.Invoke(s);
+            }
+        }
+
+        public static event Action<float> GoalChanged;
+
+        /// <summary>Heights as they are, every dollar as high as the next, instead of ten times more a step (<see cref="FrontierLaw.Shown"/>).</summary>
+        public static bool TrueHeight { get; set; }
+
         /// <summary>The last year that is measured; later years are projections and say so.</summary>
         public const float Today = 2026f;
 
@@ -155,6 +175,9 @@ namespace Why.Frontier
             lens = Lens.People;
             picked = null;
             sea = 0;
+            goal = 0;
+            TrueHeight = false;
+            GoalChanged = null;
             placing = false;
             You = null;
             SeaChanged = null;

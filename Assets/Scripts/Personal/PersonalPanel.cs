@@ -40,7 +40,7 @@ namespace Why.Personal
             root = graphRoot;
             Canvas canvas = UiFactory.CreateCanvas("PersonalPanel", SortingOrder, transform);
 
-            chip = (RectTransform)UiFactory.Button(canvas.transform, "OpenPersonal", "Life Intelligence ◄ (P)", 12, () => SetExpanded(true)).transform;
+            chip = (RectTransform)UiFactory.Button(canvas.transform, "OpenPersonal", "Your life ◄ (P)", 12, () => SetExpanded(true)).transform;
             chip.anchorMin = chip.anchorMax = chip.pivot = new Vector2(1, 1);
             chip.anchoredPosition = new Vector2(-18, -72);
             chip.sizeDelta = new Vector2(180, 30);
@@ -50,7 +50,7 @@ namespace Why.Personal
             panel.anchoredPosition = new Vector2(-18, -72);
             panel.sizeDelta = new Vector2(PanelWidth, PanelHeight);
 
-            headerText = Text(panel, "Header", "<b>PERSONAL CAUSALITY &amp; 2026–27 INTELLIGENCE</b>", 13.5f, 14, 10, 355, 22);
+            headerText = Text(panel, "Header", "<b>Your life: its causes, and what may come next</b>", 13.5f, 14, 10, PanelWidth - 100, 22);
             var hide = UiFactory.Button(panel, "Hide", "Hide ►", 11, () => SetExpanded(false));
             Place((RectTransform)hide.transform, PanelWidth - 74, 8, 60, 22);
 

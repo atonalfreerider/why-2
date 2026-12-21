@@ -71,7 +71,10 @@ namespace Why.Frontier
 
                             if (!known) Debug.LogError($"[Why] frontier shots: '{parts[0]}' asks for a city nobody knows, '{v}'");
                             break;
-                        case "zone": zone = v; break;
+                        case "zone":
+                            zone = v;
+                            if (FrontierRoot.Land.ZoneOf(v) < 0) Debug.LogError($"[Why] frontier shots: '{parts[0]}' asks for a zone nobody knows, '{v}'");
+                            break;
                         case "rank":
                             // the middle of the land where people of this rank stand
                             if (FrontierRoot.Land.Find(FrontierRoot.Land.ZoneOf(zone), Number(v), -1, default, out int tile, out Vector2 uv))

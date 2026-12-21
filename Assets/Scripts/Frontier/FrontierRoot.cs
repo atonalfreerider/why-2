@@ -45,6 +45,30 @@ namespace Why.Frontier
         /// <summary>The tile under (or nearest) the focus.</summary>
         public static int FocusTile { get; private set; } = -1;
 
+        /// <summary>
+        /// The frontier has the screen: the camera looks at its lands, or is on its way into its view. The clock's title, key,
+        /// track, number keys and names step aside while it is true, and its lines and surfaces step back
+        /// (<see cref="Back"/>). A tour keeps the screen for itself.
+        /// </summary>
+        public static bool Here { get; private set; }
+
+        /// <summary>
+        /// How far the clock has stepped back, 0 to 1: nothing at the world's distance, where the lives of the past run into
+        /// the lands, nearly all of it over one land, where its lines would only cross the mountains.
+        /// </summary>
+        public static float Back { get; private set; }
+
+        /// <summary>The view the present opens into.</summary>
+        public const string View = "frontier";
+
+        // it takes the screen from nearer than the first distance and gives it back past the second; in its own view past the third
+        const float NearFrom = 13f, FarFrom = 15f, OwnFrom = 22f;
+
+        // the clock starts to step back here and has gone there; a trace of it stays
+        const float BackFrom = 9f, BackTo = 4.5f, BackMost = 0.93f;
+
+        static readonly int BackId = Shader.PropertyToID("_WhyBack");
+
         /// <summary>Raised after the year changed what the land shows; places on the ground must be asked for again.</summary>
         public static int Version { get; private set; }
 
@@ -78,7 +102,9 @@ namespace Why.Frontier
             Land = land;
             Year = WantYear = FrontierLand.BaseYear;
             Presence = 0;
-            Sea = Goal = True = turned = 0;
+            Sea = Goal = True = turned = Back = 0;
+            Here = false;
+            Shader.SetGlobalFloat(BackId, 0);
             FocusTile = -1;
             tileSpaces = new Transform[land.Tiles.Count];
             for (int i = 0; i < tileSpaces.Length; i++)
@@ -128,6 +154,16 @@ namespace Why.Frontier
         public static Vector3 ToWorld(Vector3 frontier) => Transform.TransformPoint(frontier);
         public static Vector3 ToFrontier(Vector3 world) => Transform.InverseTransformPoint(world);
 
+        static bool HasScreen(CameraRig rig)
+        {
+            GraphRoot root = GraphRoot.Instance;
+            if (root == null || root.TourActive || Presence < 0.5f) return false;
+            bool own = root.CurrentPreset != null && root.CurrentPreset.Id == View;
+            if (own && rig.Flying) return true;
+            return Mathf.Abs(Focus.x - 0.4f) < 9f && Mathf.Abs(Focus.z - 0.1f) < 6.5f &&
+                   Distance < (own ? OwnFrom : Here ? FarFrom : NearFrom);
+        }
+
         /// <summary>One frame: the year glides, the focus follows the camera, the ground settles as the camera comes down.</summary>
         public static void Tick(CameraRig rig)
         {
@@ -161,6 +197,13 @@ namespace Why.Frontier
             Camera cam = rig.Cam;
             PixelsAtOne = cam != null ? cam.pixelHeight / (2 * Mathf.Tan(cam.fieldOfView * Mathf.Deg2Rad * 0.5f)) : 1300;
             FocusTile = Land.NearestTile(new Vector2(Focus.x, Focus.z));
+            Here = HasScreen(rig);
+            float back = Here ? BackMost * Mathf.SmoothStep(0, 1, Mathf.InverseLerp(BackFrom, BackTo, Distance)) : 0;
+            if (back != Back)
+            {
+                Back = Mathf.MoveTowards(Back, back, dt * 1.6f);
+                Shader.SetGlobalFloat(BackId, Back);
+            }
 
             // whole mountains at the world's distance, a third as steep among people: a slope must be walkable to the eye
             float close = Mathf.InverseLerp(Mathf.Log(0.3f), Mathf.Log(8f), Mathf.Log(Distance));

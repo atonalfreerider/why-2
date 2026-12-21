@@ -36,6 +36,9 @@ float4 _WhyReveal;
 // branches sprout one after another), z = length of the glowing trail behind each growing tip.
 float4 _WhyReveal2;
 
+// How far the clock steps back while the camera is down among the frontier's lands (FrontierRoot.Back; 0: not at all).
+float _WhyBack;
+
 #define WHY_TWO_PI 6.28318530718
 
 float WhyYearsAgo(float u)
@@ -138,11 +141,12 @@ float WhyHandoffFade(float u)
 // Genesis: alpha for what the growth front has reached (1 behind it, fading to 0 just ahead of it) and a glow that
 // trails each growing tip, so the graph sprouts from the Big Bang along time - our own lineage on the inner track first,
 // the branches that split off outward one after another (delayed by radius and by a spread per branch id).
-// Raw (object-space) geometry is never hidden.
+// Raw (object-space) geometry is never hidden. The rest also steps back at the frontier's lands (_WhyBack).
 float WhyReveal(float u, float rho, float id, float raw, out float glow)
 {
     glow = 1.0;
-    if (_WhyReveal.w < 0.5 || raw > 0.5) return 1.0;
+    if (raw > 0.5) return 1.0;
+    if (_WhyReveal.w < 0.5) return 1.0 - _WhyBack;
     float uu = max(u, 1e-4);
     float branch = frac(fmod(max(id, 0.0), 1024.0) * 0.6180339887);  // golden-ratio spread, exact for integer ids
     float lag = _WhyReveal2.x * max(rho, 0.0) + _WhyReveal2.y * (id > 0.5 ? branch : 0.0);

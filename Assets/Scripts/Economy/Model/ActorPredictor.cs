@@ -549,7 +549,7 @@ namespace Why.Economy.Model
               .Append(PersonLife.Pct(f.PrimaryActionProb)).Append(") · tit-for-tat cooperation ")
               .Append(PersonLife.Pct(f.PredictedCooperation)).Append("\n\n");
 
-            sb.Append("<b>ECONOMIC RIVER SIPHONING (top paths for resources &amp; connections)</b>\n");
+            sb.Append("<b>ECONOMIC RIVER SIPHONING (top paths for resources and connections)</b>\n");
             for (int i = 0; i < Math.Min(3, f.RankedRivers.Count); i++)
             {
                 ChannelFit cf = f.RankedRivers[i];

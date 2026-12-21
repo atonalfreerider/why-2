@@ -53,6 +53,7 @@ namespace Why.Frontier
         readonly MeshRenderer[] ringRenderers = new MeshRenderer[Rings];
         readonly Vector4[] tiles = new Vector4[32], zones = new Vector4[32];
         float curveYear = float.NaN;
+        bool here;
 
         /// <summary>How bright each zone is (a lens or a chosen land dims the others): written by the frontier's views.</summary>
         public static readonly float[] ZoneLight = new float[32];
@@ -243,6 +244,12 @@ namespace Why.Frontier
             float show = Mathf.SmoothStep(0, 1, FrontierRoot.Presence);
             bool on = show > 0.002f;
             FrontierLabels.Tick(ctx.Labels, FrontierRoot.Presence > 0.6f);
+            if (FrontierRoot.Here != here)
+            {
+                here = FrontierRoot.Here;
+                ctx.Labels.DataLabelsHidden = here; // the clock's names, which would stand over the lands
+            }
+
             if (FrontierRoot.Transform.gameObject.activeSelf != on) FrontierRoot.Transform.gameObject.SetActive(on);
             if (!on) return;
 

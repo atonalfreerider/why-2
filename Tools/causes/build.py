@@ -34,7 +34,7 @@ N = [
     ("milky_way", "Milky Way", 13600e6, "epoch:milky_way_forms", "matter", "Small galaxies and gas merge into the galaxy the Sun would be born in."),
     ("heavy_elements", "Heavy elements", 10300e6, "epoch:cosmic_noon", "matter", "Star formation peaks, and dying stars scatter the stuff of rock and flesh."),
     ("solar_system", "Sun and planets", 4568e6, "epoch:solar_system_forms", "matter", "A cloud of gas and dust collapses into a star with a disk of grains."),
-    ("earth", "Earth", 4540e6, "epoch:earth_accretion", "matter", "Colliding bodies build a planet that melts into core and mantle."),
+    ("earth", "The Earth forms", 4540e6, "epoch:earth_accretion", "matter", "Colliding bodies build a planet that melts into core and mantle."),
     ("moon", "Moon", 4510e6, "epoch:moon_impact", "matter", "A Mars-sized body strikes the young Earth; the debris becomes the Moon."),
     ("oceans", "First oceans", 4400e6, "epoch:first_oceans", "matter", "The crust cools enough to hold liquid water."),
     ("life", "Life", 3700e6, "lifeevent:earliest_life", "life", "Chemistry that copies itself: microbes in the early sea."),

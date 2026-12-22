@@ -5,6 +5,7 @@
     python3 Tools/look/look.py build [--out Builds/Look]      builds the Linux app in a mirror; the Editor may stay open on this project
     python3 Tools/look/look.py shots LIST [--out DIR]         runs the built app through a list of pictures, on a display nobody sees
     python3 Tools/look/look.py test [--out DIR]               the app tests itself: every view and every stop of both tours, about five minutes
+    python3 Tools/look/look.py race                          finds layers that read what is not ready yet while the app loads (Tools/look/race)
     python3 Tools/look/look.py display stop                   ends that display (it starts by itself)
 
 The mirror is a second copy of the project with a Library of its own: ~/.cache/why2-look/mirror, or $WHY_MIRROR. The very first
@@ -23,6 +24,7 @@ them logs an error. "--personal" adds the scene of one's own life; it reads the 
 What this cannot see: how it moves (add "film=8,.25" to a line for eight frames), how a hand feels, and the headset itself.
 """
 import argparse
+import fcntl
 import glob
 import os
 import re
@@ -53,14 +55,26 @@ def check(args):
     return subprocess.call(command)
 
 
+def race(args):
+    return subprocess.call([sys.executable, os.path.join(ROOT, "Tools", "look", "race", "race.py"), "--project", args.project])
+
+
 def build(args):
     project = os.path.abspath(args.project)
     unity = editor(project)
     os.makedirs(MIRROR, exist_ok=True)
     os.makedirs(os.path.join(CACHE, "logs"), exist_ok=True)
+    turn = open(os.path.join(CACHE, "mirror.lock"), "w")          # sessions in several worktrees share the mirror: one builds at a time
+    fcntl.flock(turn, fcntl.LOCK_EX)
+    keep = []
+    if not os.path.isdir(os.path.join(project, "Assets", "TextMesh Pro")):
+        # Git leaves the font out, so a fresh worktree or clone has none, and without it no text shows; the mirror keeps the one it has
+        if not os.path.isdir(os.path.join(MIRROR, "Assets", "TextMesh Pro")):
+            sys.exit("Assets/TextMesh Pro is missing here and in the mirror: copy it from the main checkout, or import the TMP essentials in the Editor")
+        keep = ["--exclude", "/TextMesh Pro/", "--exclude", "/TextMesh Pro.meta"]
     for part in ("Assets", "Packages", "ProjectSettings"):
         # the social graph (Assets/StreamingAssets) is large, private to this machine and only the Economy scene reads it
-        subprocess.check_call(["rsync", "-a", "--delete", "--exclude", "StreamingAssets/", f"{project}/{part}/", f"{MIRROR}/{part}/"])
+        subprocess.check_call(["rsync", "-a", "--delete", "--exclude", "StreamingAssets/", *keep, f"{project}/{part}/", f"{MIRROR}/{part}/"])
     log = os.path.join(CACHE, "logs", "build.log")
     print(f"building {project} in {MIRROR} (log: {log}) ...", flush=True)
     began = time.time()
@@ -77,8 +91,24 @@ def build(args):
     # Builds/Linux in the project is the owner's own; this only ever writes where it is told to
     os.makedirs(out, exist_ok=True)
     subprocess.check_call(["rsync", "-a", "--delete", f"{MIRROR}/Builds/Linux/", out + "/"])
+    metas(project)
     print(f"built in {time.time() - began:.0f} s: {os.path.join(out, 'why.x86_64')}")
     return 0
+
+
+def metas(project):
+    """Unity gives every new asset a .meta file, in the mirror. They belong into the project and into the same commit as the asset."""
+    new = []
+    for folder, folders, files in os.walk(os.path.join(project, "Assets")):
+        folders[:] = [d for d in folders if not d.startswith(".") and not d.endswith("~") and d not in ("TextMesh Pro", "StreamingAssets")]
+        for name in folders + files:
+            meta = os.path.join(folder, name + ".meta")
+            made = os.path.join(MIRROR, os.path.relpath(meta, project))
+            if not name.endswith(".meta") and not name.startswith(".") and not os.path.exists(meta) and os.path.exists(made):
+                shutil.copy(made, meta)
+                new.append(os.path.relpath(meta, project))
+    if new:
+        print(f"{len(new)} new .meta files copied into the project; commit them with their assets:\n  " + "\n  ".join(new[:20]))
 
 
 def display(stop=False):
@@ -88,14 +118,16 @@ def display(stop=False):
     def alive():
         try:
             pid = int(open(pid_file).read())
-            return pid if b"gnome-shell" in open(f"/proc/{pid}/cmdline", "rb").read() else None
+            return pid if b"wayland-why-look" in open(f"/proc/{pid}/cmdline", "rb").read() else None          # ours, never the desktop somebody works on
         except (OSError, ValueError):
             return None
 
     if stop:
-        if alive():
-            subprocess.call(["pkill", "-TERM", "-P", str(alive())])
-            os.kill(alive() or 0, 15) if alive() else None
+        pid = alive()
+        if pid:
+            subprocess.call(["pkill", "-TERM", "-P", str(pid)])
+            if alive() == pid:
+                os.kill(pid, 15)
         shutil.rmtree(RUN, ignore_errors=True)
         return None
     if not alive() or not os.path.exists(env_file):
@@ -237,7 +269,7 @@ def sheet(pictures, path, wide, columns):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     what = parser.add_subparsers(dest="what", required=True)
-    for name in ("check", "build"):
+    for name in ("check", "race", "build"):
         one = what.add_parser(name)
         one.add_argument("--project", default=ROOT)
         if name == "build":
@@ -262,7 +294,7 @@ def main():
     if args.what == "display":
         display(args.do == "stop")
         return 0
-    return {"check": check, "build": build, "shots": shots, "test": test}[args.what](args)
+    return {"check": check, "race": race, "build": build, "shots": shots, "test": test}[args.what](args)
 
 
 if __name__ == "__main__":

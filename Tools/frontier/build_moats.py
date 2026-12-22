@@ -11,7 +11,8 @@ into years, and the depth is their middle on the scale of doublings (their geome
   2. how far a rich newcomer would get, as Jev reads the same evidence without the gatherer's verdict;
   3. what buyers would do if it alone asked a tenth more. A trade may be hard to enter and yet full of firms that are all alike.
 For a person at work the first is how long a newcomer needs to learn it, the second how few others could do it (web-judged.json).
-From five years on a moat is called deep, below that shallow. Under one year, or where nothing at all is found that keeps others out, there is none.
+From five years on a moat is called deep, below that shallow. Under one year (for a person's work under half a year), or where nothing at all is
+found that keeps others out, there is none.
 """
 import glob, json, math, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))

@@ -40,7 +40,7 @@ SHORT = {"Taiwan Semiconductor Manufacturing Company": "TSMC", "Meta Platforms":
 
 # The part of a company a state owns: share, whose, where the repo says so. A share of None: the state holds the majority or the control, which is common
 # knowledge, but no file of the repo has the figure; it is drawn as half and marked assumed. A fourth entry is said after the figure: what it is a part of, if not of the shares.
-# "control": research/chain/control.json, where every stake has its source and its day; the numbers below and in CHIEF and RING are checked against it (see checked()).
+# "control": research/chain/control.json, where every stake has its source and its day; the figures said in CHIEF are checked against it (see checked()); the shares in STATE and RING are not, look them up there by hand.
 STATE = {
     "saudi-aramco": (.9748, "the Saudi state", "control: 81.48% directly, 16% through its fund"),
     "petrochina": (.825, "the Chinese state", "control: 82.5% through CNPC"),

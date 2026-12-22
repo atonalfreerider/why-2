@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Assembles the frontier's data for the app: Assets/Resources/Data/frontier/world.json.
 
-Reads the gathered research (research/*.json, every value with its source and url), the wealth curves (wealth.py), the lands (land.py) and what Jev judged
-(people-judged.json, companies-judged.json, moves-judged.json). Measured values stay apart from assumed ones: a key that ends in "~" was assumed here.
+Reads the gathered research (research/*.json, every value with its source and url), the wealth curves (wealth.py), the lands (land.py) and the tempers Jev judged
+(tempers-judged.json). The `note` in the file it writes says what is measured and what is assumed.
 
     python3 Tools/frontier/build.py
 """

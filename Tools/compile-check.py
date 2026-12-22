@@ -17,6 +17,7 @@ import argparse
 import glob
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -33,16 +34,24 @@ def find_editor():
     sys.exit("Unity Editor not found under ~/Unity/Hub/Editor")
 
 
+def main_checkout():
+    """The checkout a worktree belongs to: only that one has a Library and the project files Unity writes."""
+    p = subprocess.run(["git", "-C", HERE, "rev-parse", "--path-format=absolute", "--git-common-dir"], capture_output=True, text=True)
+    return os.path.dirname(p.stdout.strip()) if p.returncode == 0 and p.stdout.strip() else HERE
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--editor", action="store_true")
     ap.add_argument("--project", default=HERE)
     ap.add_argument("--refs-from", help="also reference the package assemblies in another checkout's Library "
                                         "(e.g. a build copy that already resolved newly added packages); its own go first")
+    ap.add_argument("--write-rsp", help="only write the compiler's arguments to this file, for tools that read the code themselves "
+                                        "(Tools/look/race, Tools/frontier/check_stop.py)")
     args = ap.parse_args()
     project = os.path.abspath(args.project)
 
-    ref_root = project if os.path.isdir(os.path.join(project, "Library", "ScriptAssemblies")) else HERE
+    ref_root = next((d for d in (project, HERE, main_checkout()) if os.path.isdir(os.path.join(d, "Library", "ScriptAssemblies"))), HERE)
     csproj = os.path.join(ref_root, "Assembly-CSharp-Editor.csproj" if args.editor else "Assembly-CSharp.csproj")
     if not os.path.exists(csproj):
         sys.exit(f"Missing {csproj}: open the project in Unity once so it generates project files.")
@@ -128,6 +137,9 @@ def main():
                 f.write(f'-r:"{r}"\n')
             for s in sources:
                 f.write(f'"{s}"\n')
+        if args.write_rsp:
+            shutil.copy(rsp, args.write_rsp)
+            return
         p = subprocess.run([dotnet, csc, "@" + rsp], capture_output=True, text=True)
     out = (p.stdout + p.stderr).splitlines()
     errors = sorted({l.replace(project + os.sep, "") for l in out if ": error " in l})

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One year ahead</title>
+<meta name="claude:search" content="Report on forecasts one year ahead for lines of matter, life and mind: energy, prices, births, output, shares, computing. A reader picks a line and sees every forecast made a year earlier beside what came, then the forecast for 2027 with its range, a scoreboard of methods, a comparison with professional forecasters, and a table of all forecasts. Dark page with red, green and blue.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#07080c);--panel:light-dark(#f1f1f4,#10131b);--ink:light-dark(#14151a,#f1f2f6);--soft:light-dark(#555a66,#a3a9b8);--rule:light-dark(#d5d7de,#262b38);
+--matter:light-dark(#d3231f,#ff4b3e);--life:light-dark(#14862f,#35c75a);--mind:light-dark(#2457d6,#5b93ff);--gold:light-dark(#9a6a00,#e2b24a);--hush:light-dark(#b9bdc9,#434a5b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:28px 18px 80px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 12px;max-width:20ch;font-weight:600;letter-spacing:-.02em}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:64px 0 8px;font-weight:600;max-width:32ch}
+p{max-width:68ch;margin:0 0 14px}
+.lead{font-size:19px;color:var(--soft);max-width:62ch}
+.soft{color:var(--soft)}small,.small{font-size:14px;color:var(--soft)}
+a{color:inherit}
+.pick{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 6px;align-items:center}
+select,button,input{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:8px;min-height:44px;padding:8px 12px}
+button{cursor:pointer}button[aria-pressed=true]{border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--mind);outline-offset:2px}
+svg{display:block;width:100%}svg text{fill:var(--soft);font:13px "Space Grotesk",system-ui,sans-serif}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin:6px 0 0}
+.key i{display:inline-block;width:18px;height:10px;margin-right:7px;vertical-align:middle}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px 34px;margin:22px 0}
+.big b{display:block;font-size:40px;line-height:1.05;font-weight:600;letter-spacing:-.02em}
+.rows{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr) auto;gap:7px 14px;align-items:center;margin:16px 0;font-size:15px}
+.rows .bar{height:14px;background:var(--hush);border-radius:0 4px 4px 0}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px}
+.three h3{margin:0 0 4px;font-size:20px;border-top:3px solid;padding-top:10px}
+.card{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:12px 0}
+.card strong{display:block;font-weight:600}.card span{font-size:14px;color:var(--soft)}
+.range{position:relative;height:26px;margin:4px 0 0}
+.range i{position:absolute;top:11px;height:4px;border-radius:2px;opacity:.45}.range b{position:absolute;top:7px;height:12px;border-radius:3px}.range u{position:absolute;top:3px;width:2px;height:20px;background:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:right;padding:7px 10px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}th{font-weight:600;color:var(--soft);position:sticky;top:0;background:var(--bg)}
+.scroll{overflow-x:auto;max-height:560px;overflow-y:auto;border:1px solid var(--rule);border-radius:8px}
+.grid9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:7px 10px;border-radius:7px;max-width:260px;display:none;z-index:5}
+@media(max-width:820px){.three,.grid9{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 7px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap">
+</head>
+<body>
+<main>
+<h1 id="title"></h1>
+<p class="lead" id="lead"></p>
+<div class="pick"><label for="line" class="small">A line</label><select id="line"></select><span id="examples"></span></div>
+<svg id="fan" height="430" role="img" aria-label="Forecasts made a year earlier beside what came"></svg>
+<div class="key"><span><i style="background:var(--ink);height:3px"></i>what came</span><span><i id="keydot"></i>forecast made a year before, with the range that should hold 8 of 10</span><span id="lineNote"></span></div>
+<div class="big" id="big"></div>
+
+<h2 id="h-rivals">Is it better than a simple guess?</h2>
+<p id="p-rivals"></p>
+<div class="rows" id="rivals"></div>
+<p class="small">The mean miss, in steps of the line's own usual change from one year to the next. One would mean: off by as much as the line moves in a usual year. Every line counts once.</p>
+<div class="three" id="tiers"></div>
+
+<h2 id="h-pros">Beside the professionals</h2>
+<p id="p-pros"></p>
+<div class="scroll" style="max-height:none"><table id="pros"></table></div>
+
+<h2 id="h-2027">What 2027 looks like from here</h2>
+<p id="p-2027"></p>
+<div class="three" id="cards"></div>
+
+<h2 id="h-arrows">Which way do the causes point?</h2>
+<p id="p-arrows"></p>
+<div class="grid9" id="arrows"></div>
+
+<h2>Every forecast</h2>
+<div class="pick"><input id="find" placeholder="Find a line" aria-label="Find a line"><button id="b-all" aria-pressed="true">All</button><button id="b-matter">Matter</button><button id="b-life">Life</button><button id="b-mind">Mind</button></div>
+<div class="scroll"><table id="all"></table></div>
+
+<h2>What this does not show</h2>
+<div id="limits"></div>
+<p class="small" id="sources"></p>
+</main>
+<div id="tip"></div>
+<script src="data.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

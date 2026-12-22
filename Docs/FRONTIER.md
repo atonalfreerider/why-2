@@ -415,6 +415,12 @@ The list also has hands, which go through the input system and so meet the same 
 `press=.45,.94` clicks, `press=.05,.75,.05,.55` drags, `twice=`, `scroll=.5,.5,6`, `mouse=`, `key=Tab,Digit2`, `type=New_York`.
 A line that names no place leaves the camera where the last click sent it, `then=2` waits, `say=1` logs what the app now
 thinks, and `film=8,.25` takes eight frames a quarter of a second apart.
+In a film things can happen while it runs: `cue=2.5:year=2035` at its second 2.5, any word a list knows, `cue=0.1:view=earth,6` (a flight of six seconds
+to a view of the clock) or `cue=1:fly=5,closer:0.8,turn:12` (to a place: `x: y: z: yaw: pitch: dist:`, or by a share `closer:` and degrees `turn:`).
+
+`python3 Tools/look/film.py Tools/look/films/one-life.txt` makes a silent MP4 of such a list, with the captions that stand in it (`#| from to words`). In these
+lists `film=` is a number of seconds. Ready ones: `space` (how big everything is), `one-life` (a nurse, the river through the mind, the roads ahead),
+`who-keeps` (where money stays) and `years` (the same Tree from 1900 on). A film of 40 seconds takes two to three minutes to make.
 Keys have the names of Unity's `Key` (`key=L`, `Digit5`, `Slash`, `Enter`, `Escape`, `RightArrow`), and in `type=` an underscore is a blank.
 
 The Tree has words of its own: `mode=why` or `next`, `node=nvidia` (`none` lets go), `moat=tsmc`, `law=erode lawtime=.75`, `push=ai-work pushtime=4`,

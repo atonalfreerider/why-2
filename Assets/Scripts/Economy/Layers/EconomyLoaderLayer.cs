@@ -46,6 +46,16 @@ namespace Why.Economy.Layers
             EconomyState.Reset();
             if (model == null) return;
             EconomyState.SetYearRange(model.Data.LastYear);
+            GraphRoot.Instance.Loaded += Report;
+        }
+
+        /// <summary>
+        /// What the model and the lives have to tell. The lives are simulated by a higher tier (the population's), which is still at
+        /// work while this layer uploads, so it is told once every layer stands.
+        /// </summary>
+        void Report()
+        {
+            GraphRoot.Instance.Loaded -= Report;
             if (model.Lives.Ready && model.Lives.Log.Length > 0) Debug.Log("[Why] economic lives: " + model.Lives.Log);
             else if (model.Lives.Log.Length > 0) Debug.LogWarning("[Why] economic lives not simulated: " + model.Lives.Log);
             if (model.Log.Length > 0) Debug.Log("[Why] economy model: " + model.Log);

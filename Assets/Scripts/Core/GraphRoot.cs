@@ -191,13 +191,21 @@ namespace Why
             yield return null;
 
             // 2. prepare layers concurrently on worker threads in dependency tiers: everything below Order 30
-            // (axis, matter, life, the human world model) is independent; above that, each ten is a tier
+            // (axis, matter, life, the human world model) is independent; above that, each ten is a tier. A tier that stands
+            // ready goes to the graphics card while the next one prepares, a few milliseconds a frame
+            int uploaded = 0, ready = 0;
             foreach (IGrouping<int, GraphLayer> group in layers.GroupBy(l => l.Order < 30 ? 0 : l.Order / 10).OrderBy(g => g.Key))
             {
                 LoadStatus = "Building " + string.Join(", ", group.Select(l => l.GetType().Name));
                 List<(GraphLayer layer, Task task)> tasks = group
                     .Select(l => (l, Task.Run(() => l.Prepare(Context)))).ToList();
-                while (tasks.Any(t => !t.task.IsCompleted)) yield return null;
+                while (tasks.Any(t => !t.task.IsCompleted))
+                {
+                    uploaded = UploadSome(uploaded, ready);
+                    yield return null;
+                }
+
+                ready += tasks.Count;
 
                 foreach ((GraphLayer layer, Task task) in tasks)
                 {
@@ -210,21 +218,12 @@ namespace Why
                 LoadProgress = Mathf.Min(0.85f, LoadProgress + 0.7f / Mathf.Max(1, layers.Count));
             }
 
-            // 3. upload (main thread)
-            foreach (GraphLayer layer in layers)
+            // 3. upload what is left (main thread)
+            while (uploaded < layers.Count)
             {
-                LoadStatus = "Uploading " + layer.GetType().Name;
-                Stopwatch lw = Stopwatch.StartNew();
-                try
-                {
-                    layer.Upload(Context);
-                }
-                catch (Exception e)
-                {
-                    Debug.LogError($"[Why] {layer.GetType().Name}.Upload failed: {e}");
-                }
-
-                if (lw.ElapsedMilliseconds > 50) Debug.Log($"[Why] {layer.GetType().Name}.Upload {lw.ElapsedMilliseconds} ms");
+                LoadStatus = "Uploading " + layers[uploaded].GetType().Name;
+                uploaded = UploadSome(uploaded, layers.Count);
+                yield return null;
             }
 
             LoadSeconds = sw.Elapsed.TotalSeconds;
@@ -250,6 +249,36 @@ namespace Why
             Loaded?.Invoke();
             // the first view was chosen before the layers stood: tell them now
             if (CurrentPreset != null) foreach (GraphLayer layer in layers) layer.OnFocus(CurrentPreset);
+        }
+
+        /// <summary>Main-thread time a frame of the loading gives to uploads (ms); a layer that takes longer has a frame of its own.</summary>
+        const double UploadMs = 8;
+
+        /// <summary>
+        /// Uploads prepared layers in their order, from <paramref name="next"/> up to <paramref name="end"/>, for one frame's share of
+        /// time, and returns the first one still to come. A layer's Upload may read what its own and lower tiers prepared.
+        /// </summary>
+        int UploadSome(int next, int end)
+        {
+            Stopwatch frame = Stopwatch.StartNew();
+            while (next < end && frame.Elapsed.TotalMilliseconds < UploadMs)
+            {
+                GraphLayer layer = layers[next++];
+                double from = frame.Elapsed.TotalMilliseconds;
+                try
+                {
+                    layer.Upload(Context);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogError($"[Why] {layer.GetType().Name}.Upload failed: {e}");
+                }
+
+                double ms = frame.Elapsed.TotalMilliseconds - from;
+                if (ms > 50) Debug.Log($"[Why] {layer.GetType().Name}.Upload {ms:0} ms");
+            }
+
+            return next;
         }
 
         void Update()
@@ -516,6 +545,9 @@ namespace Why
             // a headset renders two eyes at 72-90 Hz on a phone GPU: cheaper bloom, no vignette (it would sit on the eyes)
             bool xr = Xr.XrSession.Active;
             bloom.highQualityFiltering.Override(!xr);
+            // a glow that dies away in the dark falls through a few dozen shades only: a fine noise hides their edges, which show
+            // as rings around every light. The hills' colours are measured to the last step, so they stay as drawn
+            Rig.GetComponent<Camera>().GetUniversalAdditionalCameraData().dithering = !hills && !xr;
 
             // The hills carry their meaning in hue, drawn LDR (intensity 1 at most) in the palette's sRGB targets
             // (EconomyStyle.Roles, spec 3.2), so their frame is left as drawn: a tonemapper compresses light colours (Neutral

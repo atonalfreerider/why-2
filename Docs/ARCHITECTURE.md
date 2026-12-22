@@ -24,7 +24,7 @@ Every vertex is stored in **data space** `(u, y, rho)`:
 * `y` - height (`GraphStyle.MatterY`, `LifeY`, `HumansY` + offsets).
 * `rho` - offset outward from the base path (`>= 0` for content, negative for axis labels).
 
-The vertex shader (`Assets/Resources/Shaders/WhyCommon.hlsl`, mirrored exactly by `GraphWarp.ToWorld` in C#)
+The vertex shader (`Assets/Resources/Shaders/WhyCommon.hlsl`, mirrored exactly by `GraphWarp.ToWorld` in C#, compiled by Burst: `Core/WarpMath.cs`)
 maps data space to world space through the **warp**.
 
 **Base path** (`GraphWarp.BasePath`): arc length `sigma(u)` from the Big Bang -
@@ -63,7 +63,9 @@ years ago and the handoff. Labels opt in with `LabelSpec.HandoffFade`.
 ## Rendering
 
 * URP (`Assets/Settings/WhyURP.asset`), HDR, MSAA 4x, post-processing volume created at runtime
-  (bloom, neutral tonemapping, vignette).
+  (bloom, neutral tonemapping, vignette, and the mirror on the sea of the present). A build leaves out every effect that no
+  volume profile in the project uses, and it cannot see the one made at runtime: `Assets/Settings/WhyPost.asset` (desktop) and
+  `WhyPostXr.asset` (headset) stand for it. An effect added in `GraphRoot.SetupPostProcessing` has to be added there too.
 * `Why/Line` - screen-space expanded polylines with miter joins and analytic anti-aliasing; width is
   `widthPx + widthWorld * pixelsPerUnit`, so lines never vanish at huge scale and thicken close up.
   Additive blending, HDR color -> bloom.
@@ -171,12 +173,17 @@ resolve them through `GraphWarp.ToWorld`.
 
 Each layer derives from `GraphLayer` and builds in two steps so loading never blocks:
 
-1. `PrepareAsync(GraphContext)` - runs on a worker thread: parse data, lay out, fill builders.
+1. `Prepare(GraphContext)` - runs on a worker thread: parse data, lay out, fill builders.
    No Unity object APIs here (math structs are fine).
 2. `Upload(GraphContext)` - main thread: create meshes/renderers from the builders, register labels.
 
-`GraphRoot` loads text assets on the main thread, runs all layers' `PrepareAsync` concurrently, then
-uploads. Target: interactive in well under two seconds.
+`GraphRoot` loads text assets on the main thread and prepares the layers on worker threads, tier by tier: everything
+below `Order` 30 together, above that each ten is a tier. While one tier prepares, the one before it is uploaded, a few
+milliseconds a frame, so the picture never stands still for long. Two rules follow:
+
+* A layer's `Prepare` may read what lower tiers have shared (`GraphContext.Shared`), never what its own tier shares.
+* Its `Upload` may read what its own and lower tiers have prepared. What a higher tier fills is there when
+  `GraphRoot.Loaded` is raised.
 
 ## View presets
 

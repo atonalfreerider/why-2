@@ -87,7 +87,6 @@ namespace Why
             r.receiveShadows = false;
             r.lightProbeUsage = LightProbeUsage.Off;
             r.reflectionProbeUsage = ReflectionProbeUsage.Off;
-            r.allowOcclusionWhenDynamic = false;
             return r;
         }
     }

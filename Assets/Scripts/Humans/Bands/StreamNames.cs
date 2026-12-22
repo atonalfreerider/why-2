@@ -59,6 +59,9 @@ namespace Why.Humans.Bands
             public bool Extant;
             public float Size;        // the names' height where they have room for it (px at 1080p)
             public int[] At;          // the samples looked at, oldest first
+            public Vector3[] Lo, Hi;  // the band's two edges at them, in the world as it was bent
+            public bool[] Near;       // and whether the view's focus holds them
+            public int Warp = -1;     // under this version of the bend
         }
 
         readonly HumanWorld world;
@@ -125,6 +128,9 @@ namespace Why.Humans.Bands
                 int n = Mathf.Min(Samples, s.U.Length);
                 e.At = new int[n];
                 for (int i = 0; i < n; i++) e.At[i] = Mathf.RoundToInt(i * (s.U.Length - 1f) / (n - 1f));
+                e.Lo = new Vector3[n];
+                e.Hi = new Vector3[n];
+                e.Near = new bool[n];
                 entries.Add(e);
                 labels.Add(e.First);
                 if (e.Last != null) labels.Add(e.Last);
@@ -278,27 +284,41 @@ namespace Why.Humans.Bands
             if (e.Last != null) e.Last.Hidden = true;
         }
 
+        /// <summary>Finds where a band's edges lie in the world: they stay there as long as the clock is bent the same way.</summary>
+        static void Lay(Entry e)
+        {
+            if (e.Warp == GraphWarp.Version) return;
+            e.Warp = GraphWarp.Version;
+            StreamInfo s = e.Info;
+            WarpState state = GraphWarp.Current;
+            for (int i = 0; i < e.At.Length; i++)
+            {
+                int k = e.At[i];
+
+                // the band's cross-section is a straight line in the world, so two points give every place on it
+                Vector3 west = GraphWarp.ToWorld(s.U[k], GraphStyle.HumansY, 0), across = GraphWarp.ToWorld(s.U[k], GraphStyle.HumansY, 1) - west;
+                e.Lo[i] = west + across * s.Lo[k];
+                e.Hi[i] = west + across * s.Hi[k];
+                e.Near[i] = GraphWarp.FocusFade(s.U[k], state) > 0.45f;
+            }
+        }
+
         /// <summary>Looks for the two places of a stream's names. True if a label changed.</summary>
         bool Place(Entry e, Camera cam, LabelSystem labels)
         {
             StreamInfo s = e.Info;
             int n = e.At.Length;
             Matrix4x4 view = cam.projectionMatrix * cam.worldToCameraMatrix;
-            WarpState state = GraphWarp.Current;
             float w = Screen.width, h = Screen.height;
             int first = -1, last = -1;
+            Lay(e);
             for (int i = 0; i < n; i++)
             {
-                int k = e.At[i];
-
-                // the band's cross-section is a straight line in the world, so two points give every place on it
-                Vector3 west = GraphWarp.ToWorld(s.U[k], GraphStyle.HumansY, 0), across = GraphWarp.ToWorld(s.U[k], GraphStyle.HumansY, 1) - west;
-                bool front = Project(view, west + across * s.Lo[k], w, h, out Vector2 a) & Project(view, west + across * s.Hi[k], w, h, out Vector2 b);
+                bool front = Project(view, e.Lo[i], w, h, out Vector2 a) & Project(view, e.Hi[i], w, h, out Vector2 b);
                 mid[i] = 0.5f * (a + b);
                 top[i] = Mathf.Max(a.y, b.y);
                 bottom[i] = Mathf.Min(a.y, b.y);
-                seen[i] = front && mid[i].x > w * SideMargin && mid[i].x < w * (1 - SideMargin) && mid[i].y > 0 && mid[i].y < h &&
-                          GraphWarp.FocusFade(s.U[k], state) > 0.45f;
+                seen[i] = front && mid[i].x > w * SideMargin && mid[i].x < w * (1 - SideMargin) && mid[i].y > 0 && mid[i].y < h && e.Near[i];
                 if (!seen[i]) continue;
                 if (first < 0) first = i;
                 last = i;
@@ -431,11 +451,14 @@ namespace Why.Humans.Bands
             return true;
         }
 
-        static bool Project(Matrix4x4 m, Vector3 p, float w, float h, out Vector2 screen)
+        static bool Project(in Matrix4x4 m, Vector3 p, float w, float h, out Vector2 screen)
         {
-            Vector4 c = m * new Vector4(p.x, p.y, p.z, 1);
-            screen = c.w > 1e-4f ? new Vector2((c.x / c.w * 0.5f + 0.5f) * w, (c.y / c.w * 0.5f + 0.5f) * h) : default;
-            return c.w > 1e-4f;
+            float depth = m.m30 * p.x + m.m31 * p.y + m.m32 * p.z + m.m33;
+            screen = default;
+            if (!(depth > 1e-4f)) return false;
+            screen = new Vector2(((m.m00 * p.x + m.m01 * p.y + m.m02 * p.z + m.m03) / depth * 0.5f + 0.5f) * w,
+                ((m.m10 * p.x + m.m11 * p.y + m.m12 * p.z + m.m13) / depth * 0.5f + 0.5f) * h);
+            return true;
         }
     }
 }

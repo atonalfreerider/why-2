@@ -72,6 +72,10 @@ namespace Why
         internal bool Removed;            // its group was replaced or cleared
         internal int PartIndex = -1;      // its part's row in the label system's part table
         internal float Order;             // placement priority: Priority, and a role label's subject bonus
+        internal int WarpSeen = -1;       // the warp (GraphWarp.Version) and place for which World and Fade hold, see LabelSystem.Stand
+        internal Vector3 DataSeen, World;
+        internal bool HandoffSeen;
+        internal float Fade;
     }
 
     /// <summary>
@@ -315,7 +319,14 @@ namespace Why
         readonly List<LabelSpec> pending = new List<LabelSpec>();
         readonly object gate = new object();
         readonly List<Slot> slots = new List<Slot>();
-        readonly List<Rect> placedRects = new List<Rect>();
+
+        /// <summary>
+        /// The padded boxes of the labels placed so far: left, right, bottom and top, four numbers a label. A flat array, as every
+        /// label in view is held against all of them, at each of its places.
+        /// </summary>
+        float[] taken = new float[4 * 160];
+
+        int takenCount;
 
         /// <summary>The labels placed by the last layout.</summary>
         readonly List<Placed> placed = new List<Placed>();
@@ -1035,11 +1046,13 @@ namespace Why
         {
             Camera cam = rig.Cam;
             placed.Clear();
-            placedRects.Clear();
+            takenCount = 0;
             leaders.Clear();
             roleCulled = roleHidden = 0;
             WarpState warp = GraphWarp.Current;
-            float w = cam.pixelWidth, h = cam.pixelHeight;
+            int version = GraphWarp.Version;
+            ScreenMap map = new ScreenMap(cam);
+            float w = cam.pixelWidth, h = cam.pixelHeight, near = cam.nearClipPlane;
             bool xr = Xr.XrSession.Active;
             int budget = xr ? RoleBudgetXr : RoleBudget, legacy = 0, roles = 0;
             Vector3 eye = cam.transform.position;
@@ -1057,8 +1070,15 @@ namespace Why
 
                 if (s.Hidden || (dataLabelsHidden && !s.Fixed)) continue;
                 if (s.Fixed && s.FixedRange > 0 && (rig.Pose.Target - s.Data).sqrMagnitude > s.FixedRange * s.FixedRange) continue;
-                float fade = s.Fixed ? 1f : GraphWarp.FocusFade(s.Data.x, warp);
-                if (s.HandoffFade && !s.Fixed) fade *= GraphStyle.HandoffFade(s.Data.x);
+                Vector3 world = s.Data;
+                float fade = 1f;
+                if (!s.Fixed)
+                {
+                    if (s.WarpSeen != version || !s.DataSeen.Equals(world) || s.HandoffSeen != s.HandoffFade) Stand(s, version, warp);
+                    world = s.World;
+                    fade = s.Fade;
+                }
+
                 if (fade < 0.35f) continue;
                 if (s.PartIndex >= 0 && !partShown[s.PartIndex])
                 {
@@ -1066,15 +1086,15 @@ namespace Why
                     continue;
                 }
 
-                Vector3 world = s.Fixed ? s.Data : GraphWarp.ToWorld(s.Data.x, s.Data.y, s.Data.z, warp);
-                Vector3 sp = cam.WorldToScreenPoint(world);
-                if (sp.z <= cam.nearClipPlane) continue;
+                Vector3 sp = map.Point(world);
+                if (sp.z <= near) continue;
                 if (role && roles >= budget)
                 {
                     roleCulled++;
                     continue;
                 }
 
+                if (!role && Beyond(s, sp, w, h)) continue;
                 if (Place(s, role, world, sp, fade, w, h, xr, eye))
                 {
                     if (role) roles++;
@@ -1085,6 +1105,33 @@ namespace Why
                     roleCulled++;
                 }
             }
+        }
+
+        /// <summary>
+        /// Whether a label's point lies so far outside the frame that none of its places could bring its text wholly in (twice its
+        /// width allowed for, whatever the estimate): in most views the greater part of the graph's labels.
+        /// </summary>
+        static bool Beyond(LabelSpec s, Vector3 sp, float w, float h)
+        {
+            float past = Mathf.Max(Mathf.Max(-sp.x, sp.x - w), Mathf.Max(-sp.y, sp.y - h));
+            if (past <= 0) return false;
+            float reach = s.PixelOffset.magnitude;
+            for (int i = 0; s.Fallbacks != null && i < s.Fallbacks.Length; i++) reach = Mathf.Max(reach, s.Fallbacks[i].magnitude);
+            return past > (reach + 2 * s.Width + (CandidateEm + 2) * s.SizePx) * UiScale;
+        }
+
+        /// <summary>
+        /// Works out where a label stands in the world and how far it has faded. Both hang on the warp and its own place alone, so
+        /// they are kept: a camera that moves (nearly every layout) only projects them again.
+        /// </summary>
+        static void Stand(LabelSpec s, int version, in WarpState warp)
+        {
+            s.WarpSeen = version;
+            s.DataSeen = s.Data;
+            s.HandoffSeen = s.HandoffFade;
+            s.Fade = GraphWarp.FocusFade(s.Data.x, warp);
+            if (s.HandoffFade) s.Fade *= GraphStyle.HandoffFade(s.Data.x);
+            s.World = GraphWarp.ToWorld(s.Data);
         }
 
         /// <summary>
@@ -1210,7 +1257,12 @@ namespace Why
             bool leader, Vector2 from, Vector2 to, Vector2 point)
         {
             Rect r = new Rect(line.x - Padding, line.y - Padding, line.width + Padding * 2, line.height + Padding * 2);
-            placedRects.Add(r);
+            if (4 * takenCount == taken.Length) Array.Resize(ref taken, 2 * taken.Length);
+            int t = 4 * takenCount++;
+            taken[t] = r.xMin;
+            taken[t + 1] = r.xMax;
+            taken[t + 2] = r.yMin;
+            taken[t + 3] = r.yMax;
             if (leader) leaders.Add((from, to));
             placed.Add(new Placed
             {
@@ -1226,9 +1278,11 @@ namespace Why
         /// <summary>True when a rect overlaps a label already placed, or a leader crosses it.</summary>
         bool Taken(Rect r)
         {
-            for (int j = 0; j < placedRects.Count; j++)
+            float x0 = r.xMin, x1 = r.xMax, y0 = r.yMin, y1 = r.yMax;
+            float[] t = taken;
+            for (int j = 4 * takenCount - 4; j >= 0; j -= 4)
             {
-                if (placedRects[j].Overlaps(r)) return true;
+                if (t[j] < x1 && t[j + 1] > x0 && t[j + 2] < y1 && t[j + 3] > y0) return true;
             }
 
             for (int j = 0; j < leaders.Count; j++)

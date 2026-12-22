@@ -64,7 +64,6 @@ namespace Why.Economy.UI
             renderer.receiveShadows = false;
             renderer.lightProbeUsage = LightProbeUsage.Off;
             renderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
-            renderer.allowOcclusionWhenDynamic = false;
             renderer.enabled = false;
         }
 

@@ -196,6 +196,17 @@ namespace Why.Frontier
                    Across < (own ? OwnFrom : Here ? FarFrom : NearFrom);
         }
 
+        static readonly Plane[] frame = new Plane[6];
+
+        /// <summary>Whether any of the water can be in the frame: its mirror costs the card near a millisecond wherever it is on.</summary>
+        static bool WaterInSight(Camera cam)
+        {
+            if (cam == null) return false;
+            GeometryUtility.CalculateFrustumPlanes(cam, frame);
+            // the sea's plane (FrontierGroundLayer), with room for the money it may stand at
+            return GeometryUtility.TestPlanesAABB(frame, new Bounds(Place + new Vector3(0.4f, 0.6f, 0.1f), new Vector3(19, 1.6f, 8.6f)));
+        }
+
         /// <summary>One frame: the year glides, the focus follows the camera, the ground settles as the camera comes down.</summary>
         public static void Tick(CameraRig rig)
         {
@@ -232,7 +243,7 @@ namespace Why.Frontier
             PixelsAtOne = cam != null ? cam.pixelHeight / (2 * Mathf.Tan(cam.fieldOfView * Mathf.Deg2Rad * 0.5f)) : 1300;
             FocusTile = Land.NearestTile(new Vector2(Focus.x, Focus.z));
             Here = HasScreen(rig);
-            GraphRoot.Instance.Mirror = Presence > 0.02f && True < 0.98f && (Here || Across < 2 * FarFrom);
+            GraphRoot.Instance.Mirror = Presence > 0.02f && True < 0.98f && (Here || Across < 2 * FarFrom) && WaterInSight(cam);
             float near = BackMost * Mathf.SmoothStep(0, 1, Mathf.InverseLerp(BackFrom, BackTo, Across));
             float back = Here ? Mathf.Lerp(near, 1, FrontierMode.Shown(Mode.Next)) : 0;
             if (Here) back = Mathf.Lerp(back, Mathf.Max(BackWhy, near), FrontierMode.Shown(Mode.Why));

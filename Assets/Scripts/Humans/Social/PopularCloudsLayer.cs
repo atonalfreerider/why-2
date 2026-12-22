@@ -55,6 +55,7 @@ namespace Why.Humans.Social
             public MeshRenderer Glow, Stars, Ties, Tethers;
             public Vector3 Data;            // cloud center, data space
             public float Radius = 1;        // world radius of the unit layout
+            public int Threaded = -1;       // the warp its tethers were last drawn for
             public LabelSpec Title;
             public readonly List<(SocialPeople.Person p, LabelSpec label)> Names = new List<(SocialPeople.Person, LabelSpec)>();
         }
@@ -185,13 +186,15 @@ namespace Why.Humans.Social
             {
                 float s = shown[c.Region];
                 if (c.Root.activeSelf != s > .002f) c.Root.SetActive(s > .002f);
-                c.Tethers.enabled = s > .002f;
                 Vector3 center = c.Root.transform.position;
                 float d = Vector3.Distance(cam, center) / Mathf.Max(1e-4f, c.Radius);
                 // from afar the bundle says it all: its stars, and the threads to them, come as the camera comes closer
                 float mid = Smooth(14, 5, d), near = Smooth(5, 2.2f, d);
                 float own = s > .002f ? Mathf.Lerp(s, 1, near) : 0;
-                GraphMaterials.SetAlpha(c.Tethers.sharedMaterial, .5f * mid * s);
+                float thread = .5f * mid * s;
+                c.Tethers.enabled = thread > .002f;
+                if (c.Tethers.enabled && c.Threaded != warpVersion) { c.Threaded = warpVersion; Thread(c); }
+                GraphMaterials.SetAlpha(c.Tethers.sharedMaterial, thread);
                 GraphMaterials.SetAlpha(c.Glow.sharedMaterial, .65f * mid * s);
                 GraphMaterials.SetAlpha(c.Stars.sharedMaterial, mid * own);
                 c.Stars.sharedMaterial.SetFloat(PxId, LabelSystem.UiScale);
@@ -228,28 +231,34 @@ namespace Why.Humans.Social
             }
         }
 
-        /// <summary>Re-places every cloud (and its labels and tethers) for the current warp.</summary>
+        /// <summary>Re-places every cloud and its labels for the current warp.</summary>
         void Place()
         {
-            double now = DeepTime.NowYear;
             foreach (var c in clouds)
             {
-                tethers.Clear();
                 Vector3 band = lines.RegionNow[c.Region];
                 Vector3 w0 = GraphWarp.ToWorld(c.Data), w1 = GraphWarp.ToWorld(c.Data + new Vector3(0, 0, Mathf.Max(.01f, band.z)));
                 c.Radius = Mathf.Clamp(Vector3.Distance(w0, w1) * .9f, .02f, Vector3.Distance(w0, GraphWarp.ToWorld(c.Data + new Vector3(0, GraphStyle.SmvHeight, 0))) * .8f);
                 c.Root.transform.position = w0; c.Root.transform.localScale = Vector3.one * c.Radius;
                 foreach (var n in c.Names) n.label.Data = w0 + Spread(n.p.Layout) * c.Radius;
                 c.Title.Data = w0 + Vector3.up * (1.15f * c.Radius);
-                foreach (var p in people.ByRegion[c.Region])
-                {
-                    if (!p.Alive(now) || !lines.Ends.TryGetValue(p.Index, out Vector3 end)) continue;
-                    Color col = Tie; col.a = .10f + .30f * p.Fame;
-                    tethers.AddSegment(GraphWarp.ToWorld(end), w0 + Spread(p.Layout) * c.Radius, col, .6f, 0, 0, 1.2f);
-                }
-                Replace(c.Tethers, tethers);
             }
             labelSystem?.MarkDirty();
+        }
+
+        /// <summary>Draws a cloud's tethers anew, from each lifeline's end up to its star: a mesh of its own for every warp, so only while they can be seen.</summary>
+        void Thread(RegionCloud c)
+        {
+            double now = DeepTime.NowYear;
+            Vector3 w0 = c.Root.transform.position;
+            tethers.Clear();
+            foreach (var p in people.ByRegion[c.Region])
+            {
+                if (!p.Alive(now) || !lines.Ends.TryGetValue(p.Index, out Vector3 end)) continue;
+                Color col = Tie; col.a = .10f + .30f * p.Fame;
+                tethers.AddSegment(GraphWarp.ToWorld(end), w0 + Spread(p.Layout) * c.Radius, col, .6f, 0, 0, 1.2f);
+            }
+            Replace(c.Tethers, tethers);
         }
 
         /// <summary>The force-directed layout crowds its hubs at the center; a radial power spreads the core so stars stay apart.</summary>

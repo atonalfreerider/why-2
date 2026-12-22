@@ -67,10 +67,16 @@ namespace Why.Humans.Lives
         readonly float[] spacingSamples = new float[Samples];
         int lastCam = -1, lastWarp = -1;
 
+        /// <summary>Where each probe's centre stands in the world, under the warp of <see cref="centresWarp"/>.</summary>
+        readonly Vector3[] centres;
+
+        int centresWarp = -1;
+
         /// <param name="probes">cross-sections of every stream (see <see cref="LifelineMeshes.Probes"/>)</param>
         public LifelineLod(LodProbe[] probes)
         {
             this.probes = probes;
+            centres = new Vector3[probes.Length];
         }
 
         /// <summary><see cref="Civ.Index"/> of the stream nearest the camera target, -1 if none.</summary>
@@ -159,10 +165,17 @@ namespace Why.Humans.Lives
         /// <summary>Fills <see cref="nearest"/> with the probes nearest to a world point, closest first.</summary>
         int FindNearest(Vector3 target)
         {
+            // the centres stand where the warp puts them: a camera that moves only measures its distance to them again
+            if (centresWarp != GraphWarp.Version)
+            {
+                for (int i = 0; i < probes.Length; i++) centres[i] = GraphWarp.ToWorld(probes[i].Center);
+                centresWarp = GraphWarp.Version;
+            }
+
             int found = 0;
             for (int i = 0; i < probes.Length; i++)
             {
-                float d = (GraphWarp.ToWorld(probes[i].Center) - target).sqrMagnitude;
+                float d = (centres[i] - target).sqrMagnitude;
                 if (float.IsNaN(d) || (found == Samples && d >= nearestDistance[Samples - 1])) continue;
                 int j = found < Samples ? found++ : Samples - 1;
                 while (j > 0 && nearestDistance[j - 1] > d)

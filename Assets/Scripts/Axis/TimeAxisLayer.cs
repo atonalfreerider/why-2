@@ -108,6 +108,7 @@ namespace Why.Axis
         int[] gridSegment;       // tick -> vertical grid segment, or -1
         LabelSpec[] labels;      // tick -> label, or null
         bool[] nudge;            // tick -> label shifted toward the present (the Big Bang tick, beside its post)
+        Vector3[] world;         // tick -> where its base stands, per warp
         Vector3[] screen;        // tick -> screen position of its base, per view
 
         int lastCam = -1, lastWarp = -1, lastWidth, lastHeight;
@@ -343,19 +344,22 @@ namespace Why.Axis
                 return;
             }
 
+            // the ticks stand where the warp puts them: a camera that moves only projects them again
+            if (world == null || GraphWarp.Version != lastWarp)
+            {
+                world ??= new Vector3[ticks.Length];
+                for (int i = 0; i < ticks.Length; i++) world[i] = GraphWarp.ToWorld(ticks[i].U, AxisY, TickRho);
+            }
+
             lastCam = rig.Version;
             lastWarp = GraphWarp.Version;
             lastWidth = width;
             lastHeight = height;
 
-            // GraphWarp.ToWorld without a state uses the current warp with its derived frame cached, so this
-            // loop does not re-derive the junction frame for every tick
             Camera cam = rig.Cam;
             float ui = LabelSystem.UiScale;
-            for (int i = 0; i < ticks.Length; i++)
-            {
-                screen[i] = cam.WorldToScreenPoint(GraphWarp.ToWorld(ticks[i].U, AxisY, TickRho));
-            }
+            ScreenMap map = new ScreenMap(cam);
+            for (int i = 0; i < ticks.Length; i++) screen[i] = map.Point(world[i]);
 
             float margin = 200 * ui;
             for (int i = 0; i < ticks.Length; i++)

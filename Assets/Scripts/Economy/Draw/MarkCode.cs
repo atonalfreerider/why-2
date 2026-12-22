@@ -118,7 +118,6 @@ namespace Why.Economy.Draw
             r.receiveShadows = false;
             r.lightProbeUsage = LightProbeUsage.Off;
             r.reflectionProbeUsage = ReflectionProbeUsage.Off;
-            r.allowOcclusionWhenDynamic = false;
             renderers.Add(r);
         }
     }

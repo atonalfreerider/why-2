@@ -1118,14 +1118,13 @@ namespace Why.UI
         }
 
         /// <summary>
-        /// The image in its 16:9 frame by the image's own shape (an imported texture keeps its size, Editor/PictureImport.cs):
+        /// The image in its frame by the image's true shape (<see cref="FrameAspect"/>, whatever the size of its texture):
         /// cropped about its centre to fill the frame ("cover"), or whole, centred, with the frame's dark bars around it
         /// ("contain").
         /// </summary>
         static void FitPicture(Card c, float width, float height)
         {
-            Texture2D t = c.Texture;
-            float aspect = t != null && t.width > 0 && t.height > 0 ? t.width / (float)t.height : FrameAspect;
+            const float aspect = FrameAspect; // every picture is cut to it; the texture is squeezed into a power of two (Editor/PictureImport.cs)
             float frame = width / Mathf.Max(height, 1f);
             RectTransform r = c.Picture.rectTransform;
             if (c.Entry != null && c.Entry.Contain)

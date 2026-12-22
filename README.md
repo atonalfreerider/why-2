@@ -155,7 +155,7 @@ starts only on Android.
 * Build: `Tools/build-quest.sh` (add `--copy` while the Editor has the project open, `--install` to sideload over USB
   with developer mode on), or **Why > Quest > Build APK** in the Editor. Output: `Builds/Quest/why.apk`
   (`io.primitive.why`); on the headset it is under Library > Unknown Sources. **Why > Quest > Configure XR** (also run
-  by every build) sets OpenXR with the Meta Quest feature, hand tracking (XR Hands 1.9) and Meta hand aim, and no
+  by every build) sets OpenXR with the Meta Quest feature, hand tracking (XR Hands 1.10) and Meta hand aim, and no
   controller profiles.
 * In the headset every view is a diorama: the view's subject sits at arm's length and the world is scaled to it, so
   the Big Bang, a clade or one lifeline can each be walked around - and the world can be grabbed and resized at will.
@@ -295,6 +295,7 @@ runtime in about two seconds (the original took about 30 s).
 * `Docs/ARCHITECTURE.md` - the rendering core: data space, the GPU warp (clock + branch + lens),
   line/surface shaders, highlight ids, anchors, layers and modules.
 * `Docs/DATA.md` - every data file, its schema and its sources.
+* `Docs/unity-6000.7.md` - what the new Unity version offers this project, what was tried and measured, what was taken.
 * `Tools/compile-check.py` (`.ps1` on Windows) - compiles the scripts against Unity's assemblies outside the Editor.
 * `Tools/jev.py` - calls Jev for typed judgments (key from the environment or `~/Desktop/jev-key.txt`).
 

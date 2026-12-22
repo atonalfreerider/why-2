@@ -294,26 +294,51 @@ namespace Why
             return d;
         }
 
-        static Derived current;
-        static int currentVersion = -1;
-
-        static Derived CurrentDerived()
+        /// <summary>
+        /// A warp worked out: what the shader receives, and what the mapping needs of it. Never changed once made, so a layer's
+        /// worker thread reads a whole one while the main thread moves on to the next.
+        /// </summary>
+        sealed class Solved
         {
-            if (currentVersion != Version)
-            {
-                current = Derive(Current);
-                currentVersion = Version;
-            }
+            public readonly WarpState State;
+            public readonly Derived D;
+            public readonly WarpMath.Map Map;
 
-            return current;
+            public Solved(WarpState s)
+            {
+                State = s;
+                D = Derive(s);
+                Map = new WarpMath.Map
+                {
+                    SigmaF = D.SigmaF, SH = D.SH, BendRadius = D.BendRadius, LensC = D.LensC, LensLnYaF = D.LensLnYaF,
+                    Remap = Mathf.Clamp01(D.Remap), PJ = D.PJ, TJ = D.TJ, KLin = s.KLin, RhoScale = s.RhoScale, YScale = s.YScale,
+                    FadeHalfLength = s.FadeHalfLength, FadeSoftness = Mathf.Max(s.FadeSoftness, 1e-4f), FadeAmount = s.FadeAmount,
+                    LnAge = (float)DeepTime.LnAgeU, HandoffArc = BasePath.HandoffArc, SigmaHandoff = BasePath.SigmaHandoff,
+                    SigmaPerArc = BasePath.SigmaPerArc, SigmaPerLn = BasePath.SigmaPerLn, LnHandoffC = BasePath.LnHandoffC,
+                    BranchLogOffset = (float)BasePath.BranchLogOffset
+                };
+            }
         }
+
+        static volatile Solved solved = new Solved(WarpState.Polar);
+
+        /// <summary>The warp worked out: the current one as it is kept, any other anew.</summary>
+        static Solved Solve(in WarpState s)
+        {
+            Solved now = solved;
+            return Same(s, now.State) ? now : new Solved(s);
+        }
+
+        static bool Same(in WarpState a, in WarpState b) =>
+            a.FocusArc == b.FocusArc && a.Unroll == b.Unroll && a.LogOffset == b.LogOffset && a.FocusYearsAgo == b.FocusYearsAgo &&
+            a.KLin == b.KLin && a.RhoScale == b.RhoScale && a.YScale == b.YScale && a.FadeHalfLength == b.FadeHalfLength &&
+            a.FadeSoftness == b.FadeSoftness && a.FadeAmount == b.FadeAmount;
 
         public static void Push()
         {
             WarpState s = Current;
-            Derived d = Derive(s);
-            current = d;
-            currentVersion = Version;
+            solved = new Solved(s);
+            Derived d = solved.D;
             Shader.SetGlobalVector(WarpA, new Vector4(d.SigmaF, GraphStyle.R0, d.Remap, s.YScale));
             Shader.SetGlobalVector(WarpB, new Vector4(d.LensC, d.LensLnYaF, s.KLin, s.RhoScale));
             Shader.SetGlobalVector(WarpC, new Vector4(s.FadeHalfLength, Mathf.Max(s.FadeSoftness, 1e-4f), s.FadeAmount, d.SH));
@@ -341,61 +366,36 @@ namespace Why
             return s.KLin * (lnYaF - Mathf.Log(ShaderYearsAgo(u) + c));
         }
 
-        public static Vector3 ToWorld(float u, float y, float rho) => ToWorld(u, y, rho, CurrentDerived(), Current);
-
-        public static Vector3 ToWorld(Vector3 data) => ToWorld(data.x, data.y, data.z, CurrentDerived(), Current);
-
-        /// <summary>Exact mirror of WhyToWorld in WhyCommon.hlsl.</summary>
-        public static Vector3 ToWorld(float u, float y, float rho, WarpState s) => ToWorld(u, y, rho, Derive(s), s);
-
-        static Vector3 ToWorld(float u, float y, float rho, Derived d, WarpState s)
+        /// <summary>Where a point stands in the world under the current warp: the exact mirror of WhyToWorld in WhyCommon.hlsl.</summary>
+        public static Vector3 ToWorld(Vector3 data)
         {
-            u = Mathf.Max(u, 1e-4f);
-            float ya = ShaderYearsAgo(u);
-            float sLin = s.KLin * (d.LensLnYaF - Mathf.Log(ya + d.LensC));
-            float arc = Mathf.Lerp(BasePath.Sigma(u, ya) - d.SigmaF, sLin, d.Remap);
-            Vector2 nj = new Vector2(-d.TJ.y, d.TJ.x);
-            float rhoW = rho * s.RhoScale;
+            WarpMath.ToWorld(solved.Map, data, out Vector3 world);
+            return world;
+        }
 
-            Vector2 p;
-            if (arc >= d.SH)
-            {
-                p = d.PJ + d.TJ * (arc - d.SH) + nj * rhoW;
-            }
-            else
-            {
-                float R = d.BendRadius;
-                float phi = (arc - d.SH) / R;
-                float sh = Mathf.Sin(phi * 0.5f);
-                Vector2 c = d.PJ + d.TJ * (R * Mathf.Sin(phi)) - nj * (2f * R * sh * sh);
-                Vector2 n = nj * Mathf.Cos(phi) + d.TJ * Mathf.Sin(phi);
-                p = c + n * rhoW;
-            }
+        public static Vector3 ToWorld(float u, float y, float rho) => ToWorld(new Vector3(u, y, rho));
 
-            return new Vector3(p.x, y * s.YScale, p.y);
+        /// <summary>The same under any warp (the current one costs no more than without it).</summary>
+        public static Vector3 ToWorld(float u, float y, float rho, WarpState s)
+        {
+            WarpMath.ToWorld(Solve(s).Map, new Vector3(u, y, rho), out Vector3 world);
+            return world;
         }
 
         /// <summary>Fade factor for out-of-focus time, mirroring the shader.</summary>
-        public static float FocusFade(float u, WarpState s)
-        {
-            if (s.FadeAmount <= 0) return 1;
-            float d = Mathf.Abs(UnrolledS(u, s));
-            float k = Mathf.Clamp01((d - s.FadeHalfLength) / Mathf.Max(s.FadeSoftness, 1e-4f));
-            k = k * k * (3 - 2 * k);
-            return 1 - s.FadeAmount * k;
-        }
+        public static float FocusFade(float u, WarpState s) => s.FadeAmount <= 0 ? 1 : WarpMath.FocusFade(Solve(s).Map, u);
 
         /// <summary>Outward normal of the path (world xz) at the focus.</summary>
         public static Vector3 FocusNormal(WarpState s)
         {
-            Derived d = Derive(s);
+            Derived d = Solve(s).D;
             return new Vector3(d.NF.x, 0, d.NF.y);
         }
 
         /// <summary>Tangent of the path (world xz) at the focus, pointing into the past.</summary>
         public static Vector3 FocusTangent(WarpState s)
         {
-            Derived d = Derive(s);
+            Derived d = Solve(s).D;
             return new Vector3(-d.TF.x, 0, -d.TF.y);
         }
 
@@ -409,43 +409,73 @@ namespace Why
             return n.sqrMagnitude > 1e-12f ? n.normalized : FocusNormal(s);
         }
 
+        /// <summary>The path at even steps of the arc (world xz) under the warp it was last asked for: <see cref="Inverse"/> searches it.</summary>
+        static readonly Vector2[] path = new Vector2[801];
+
+        static Solved pathOf, askedOf;
+        static Vector3 askedAt;
+        static float askedU, askedRho;
+
         /// <summary>
-        /// Approximate inverse of the current warp: the arc and relevance under a world position (xz),
-        /// found by searching along the path. Used for picking and the lens.
+        /// Main thread: approximate inverse of the current warp: the arc and relevance under a world position (xz), found by
+        /// searching along the path. Used for picking and the lens, by several layers for the same point: the last answer and
+        /// the path's own places are kept while the warp stands.
         /// </summary>
         public static void Inverse(Vector3 world, out float u, out float rho)
         {
-            WarpState s = Current;
-            Derived d = CurrentDerived();
-            Vector2 q = new Vector2(world.x, world.z);
-            float best = float.MaxValue, bestU = 0.5f;
-            const int n = 800;
-            for (int i = 0; i <= n; i++)
+            Solved now = solved;
+            if (askedOf == now && askedAt.Equals(world))
             {
-                float ui = Mathf.Lerp(DeepTime.NowArc, 1f, i / (float)n);
-                Vector3 p = ToWorld(ui, 0, 0, d, s);
-                float dd = (new Vector2(p.x, p.z) - q).sqrMagnitude;
-                if (dd < best)
-                {
-                    best = dd;
-                    bestU = ui;
-                }
+                u = askedU;
+                rho = askedRho;
+                return;
             }
 
-            // refine with a ternary search around the best sample
-            float lo = Mathf.Max(DeepTime.NowArc, bestU - 1f / n), hi = Mathf.Min(1f, bestU + 1f / n);
-            for (int it = 0; it < 40; it++)
+            int n = path.Length - 1;
+            if (pathOf != now)
             {
-                float m1 = lo + (hi - lo) / 3f, m2 = hi - (hi - lo) / 3f;
-                Vector3 p1 = ToWorld(m1, 0, 0, d, s), p2 = ToWorld(m2, 0, 0, d, s);
-                if ((new Vector2(p1.x, p1.z) - q).sqrMagnitude < (new Vector2(p2.x, p2.z) - q).sqrMagnitude) hi = m2;
-                else lo = m1;
+                for (int i = 0; i <= n; i++) path[i] = OnPath(now, Mathf.Lerp(DeepTime.NowArc, 1f, i / (float)n));
+                pathOf = now;
+            }
+
+            Vector2 q = new Vector2(world.x, world.z);
+            float best = float.MaxValue;
+            int at = 0;
+            for (int i = 0; i <= n; i++)
+            {
+                float x = path[i].x - q.x, z = path[i].y - q.y, d = x * x + z * z;
+                if (d >= best) continue;
+                best = d;
+                at = i;
+            }
+
+            // refine between its neighbours: the path is nearest where the line to the point stands square on it. (The distance
+            // itself hardly changes there: as floats go, its least value tells the place only to a thousandth of the distance.)
+            float near = Mathf.Lerp(DeepTime.NowArc, 1f, at / (float)n);
+            float lo = Mathf.Max(DeepTime.NowArc, near - 1f / n), hi = Mathf.Min(1f, near + 1f / n);
+            for (int it = 0; it < 18; it++)
+            {
+                float mid = 0.5f * (lo + hi);
+                Vector2 away = q - OnPath(now, mid);
+                Vector3 side = NormalAt(mid, now.State);
+                if (away.x * side.z - away.y * side.x > 0) hi = mid; // the point lies further on, toward the present
+                else lo = mid;
             }
 
             u = 0.5f * (lo + hi);
-            Vector3 b = ToWorld(u, 0, 0, d, s);
-            Vector3 nrm = NormalAt(u, s);
-            rho = Vector3.Dot(world - b, nrm) / Mathf.Max(s.RhoScale, 1e-4f);
+            Vector2 b = OnPath(now, u);
+            Vector3 nrm = NormalAt(u, now.State);
+            rho = Vector3.Dot(world - new Vector3(b.x, 0, b.y), nrm) / Mathf.Max(now.State.RhoScale, 1e-4f);
+            askedOf = now;
+            askedAt = world;
+            askedU = u;
+            askedRho = rho;
+        }
+
+        static Vector2 OnPath(Solved s, float u)
+        {
+            WarpMath.ToWorld(s.Map, new Vector3(u, 0, 0), out Vector3 p);
+            return new Vector2(p.x, p.z);
         }
     }
 }

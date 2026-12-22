@@ -260,5 +260,37 @@
    "range": "0.3 to 2%",
    "why": "2026: under 0.5%, on one large payment network. Machines find goods long before people hand them the purse."
   }
- ]
+ ],
+ "events": {
+  "1980": [
+   "Oil had doubled in price within a year, then came a recession",
+   "Federal Reserve History; NBER",
+   "https://www.federalreservehistory.org/essays/oil-shock-of-1978-79"
+  ],
+  "2009": [
+   "The banks' crisis became the longest recession since the war",
+   "Federal Reserve History",
+   "https://www.federalreservehistory.org/essays/great-recession-of-200709"
+  ],
+  "2015": [
+   "More oil than anybody burnt: its price halved",
+   "US Energy Information Administration",
+   "https://www.eia.gov/todayinenergy/detail.php?id=24432"
+  ],
+  "2020": [
+   "A new virus",
+   "World Health Organization",
+   "https://www.who.int/news/item/24-05-2024-covid-19-eliminated-a-decade-of-progress-in-global-level-of-life-expectancy"
+  ],
+  "2021": [
+   "The virus went on, and prices rose as not since 1981",
+   "World Health Organization; US Bureau of Labor Statistics",
+   "https://www.bls.gov/opub/ted/2022/consumer-price-index-2021-in-review.htm"
+  ],
+  "2022": [
+   "Russia invaded Ukraine, and prices rose as not for 40 years",
+   "US Energy Information Administration; US Bureau of Labor Statistics",
+   "https://www.eia.gov/todayinenergy/detail.php?id=55079"
+  ]
+ }
 }

@@ -179,7 +179,7 @@ namespace Why.Life
             backdrop.SetPositionAndRotation(eye.position + eye.forward * far * 1.5f, eye.rotation);
             backdrop.localScale = new Vector3(width, height, 1);
             int count = specimens.Count - 1, columns = all ? 6 : 1, rows = (count + columns - 1) / columns;
-            float cellW = width / columns, cellH = height / Mathf.Max(1, rows), radius = all ? Mathf.Min(cellW, cellH) * 0.40f : height * 0.30f;
+            float cellW = width / columns, cellH = height / Mathf.Max(1, rows), radius = all ? Mathf.Min(cellW, cellH) * 0.36f : height * 0.30f;
             for (int k = 0; k < count; k++)
             {
                 Vector3 at = eye.right * ((k % columns + 0.5f) * cellW - width / 2) + eye.up * (height / 2 - (k / columns + 0.5f) * cellH);

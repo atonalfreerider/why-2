@@ -76,6 +76,7 @@ namespace Why
             Vector3 n = Vector3.Cross(b - a, c - a).normalized;
             f.Ridge = Vector3.one * rim;
             Triangle(a, b, c, f, n, n, n);
+            Triangle(a, c, b, f, -n, -n, -n);
         }
 
         /// <summary>
@@ -120,17 +121,21 @@ namespace Why
         static long Key(int a, int b) => a < b ? ((long)a << 32) | (uint)b : ((long)b << 32) | (uint)a;
 
         /// <summary>A small cut stone of eight facets, all its sides lit: an eye, an ember, a world far off.</summary>
-        public void Stone(Vector3 at, float radius, Face f, float squash = 1)
+        public void Stone(Vector3 at, float radius, Face f, float squash = 1, Vector4 swing = default) =>
+            Stone(at, new Vector3(radius, 0, 0), new Vector3(0, radius * squash, 0), new Vector3(0, 0, radius), f, swing);
+
+        /// <summary>A stone of eight facets with these three half axes.</summary>
+        public void Stone(Vector3 at, Vector3 x, Vector3 y, Vector3 z, Face f, Vector4 swing = default)
         {
-            Vector3 x = new Vector3(radius, 0, 0), y = new Vector3(0, radius * squash, 0), z = new Vector3(0, 0, radius);
             for (int k = 0; k < 8; k++)
             {
                 Vector3 a = at + ((k & 1) == 0 ? x : -x), b = at + ((k & 2) == 0 ? y : -y), c = at + ((k & 4) == 0 ? z : -z);
                 Vector3 n = Vector3.Cross(b - a, c - a);
                 if (Vector3.Dot(n, (a + b + c) / 3 - at) < 0) (b, c) = (c, b);
-                Vector3 outward = ((a + b + c) / 3 - at).normalized;
+                Vector3 outward = Vector3.Cross(b - a, c - a).normalized;
                 f.Ridge = Vector3.one;
-                Triangle(a, b, c, f, outward, outward, outward);
+                f.Own = Chance(k, VertexCount);
+                Triangle(a, b, c, f, outward, outward, outward, swing, swing, swing);
             }
         }
 

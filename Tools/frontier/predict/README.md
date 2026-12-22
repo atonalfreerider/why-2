@@ -11,6 +11,10 @@ Turn the year back, use only what was known then, forecast 1 to 25 years ahead, 
 | `combine/` | round three: is the plain average of four simple forecasters better? No. Writes the file for the app | `combine/COMBINE.md`, its plan `COMBINE-PLAN.md` |
 | `data/`, `laws/data/` | the numbers, and where they come from; among them the yearly accounts of 15,974 firms | `data/README-series.md`, `data/README-shocks.md`, `data/CORRECTIONS.md`, `laws/data/README-firms.md` |
 | `laws/trials/` | what each law did when it was tried (`laws/trials*.py`, `laws/ten.py`; run by hand, not needed again) | |
+| `pace/` | how long does a pace last? One fading time for each kind is no law (22 December 2026) | `pace/PACE.md`, its plan `PLAN.md` |
+| `stops/` | the rule "what if it stops" on 22 real stops, with thrift and with a price: neither helps | `stops/STOPS.md`, `PLAN.md` |
+| `small/` | four small tests: market and moats, peak and floor, wider ranges, the length of the chain | `small/SMALL.md`, `PLAN.md` |
+| `register/` | what we said about the future, locked, to be settled from 2027 on | `register/README.md` |
 | `app/` | the app's side: names, colours and short words for the picture | |
 
 ## Run
@@ -34,6 +38,8 @@ python3 app/dress.py combine/predict.json ../../../Assets/Resources/Data/frontie
 ```
 
 `dress.py` changes no forecast. It adds what the picture needs (`tests.py` and `finish.py` belong to it).
+
+The four newer folders are not part of `run_all.py`. Each runs by itself in seconds to minutes; the first line of each script says how. Their `PLAN.md` were fixed before the first score (`sha256sum -c PLAN.sha256`).
 
 ## What is not here
 

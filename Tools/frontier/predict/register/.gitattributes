@@ -1,0 +1,3 @@
+# the fingerprint is taken over the bytes: no change of line ends
+*.json -text
+*.sha256 -text

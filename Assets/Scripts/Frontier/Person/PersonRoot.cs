@@ -401,7 +401,7 @@ namespace Why.Frontier
             return graph.InverseTransformPoint(ChainRoot.Still(Hung()));
         }
 
-        /// <summary>The nearer one comes the more this is 1: the body gives way to one's own hands. Whoever stands dry has none in the water.</summary>
+        /// <summary>The nearer one comes the more this is 1: the body gives way to one's own hands. Of an owner the body stays: what they own does the catching.</summary>
         public static float Hands => PersonState.Self != null && PersonState.Self.Owns ? 0 : Mathf.SmoothStep(0, 1, Mathf.InverseLerp(1.10f, 1.65f, Near)) * (1 - Two);
 
         /// <summary>The middle of the sky of those who are seen, metres to the right, and half of the breadth that is seen of it from the ground.</summary>
@@ -826,7 +826,7 @@ namespace Why.Frontier
             for (int i = 0; i < 5; i++) doors[i] = Mathf.MoveTowards(doors[i], i == (int)shows ? 1 : 0, dt / 0.9f);
             float sum = doors[0] + doors[1] + doors[2] + doors[3] + doors[4];
             for (int i = 0; i < 5; i++) doors[i] /= sum;
-            // whoever stands dry has no hands in the water to look into
+            // no nearer than this person allows: of an owner there is no closer view of the hands
             nearTo = Mathf.Min(nearTo, Nearest);
             Near = Mathf.Abs(nearTo - Near) < 0.001f ? nearTo : Mathf.Lerp(Near, nearTo, near);
             Two = Mathf.MoveTowards(Two, PersonState.Beside != null ? 1 : 0, dt / 1.2f);

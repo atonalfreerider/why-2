@@ -573,7 +573,7 @@ namespace Why.Frontier
             }
 
             if (f.Wet || parts < 2) return;
-            // whoever stands on dry ground has light round the legs too
+            // everybody stands on the ground, with light round the legs too
             Vector3 foot = 0.5f * (f.At(PersonJoint.LeftFoot) + f.At(PersonJoint.RightFoot)), hip = f.At(PersonJoint.Hip);
             float legs = f.Net == PersonBodies.Child ? 0.72f : f.Size;
             if (f.Net != PersonBodies.Middle || f.Pose[0] != (int)PersonPose.Asleep) Light(PersonGlow.Shine, Vector3.Lerp(foot, hip, 0.38f), 0.34f * legs, GraphStyle.Matter, 0.10f * on);

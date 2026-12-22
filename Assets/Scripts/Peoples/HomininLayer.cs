@@ -1,0 +1,435 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using TMPro;
+using UnityEngine;
+
+namespace Why
+{
+    /// <summary>
+    /// The human family, the last nine million years: our line leaves the apes' and climbs as its brain grows, from the height of
+    /// life to the height of humans, turning from green to blue where our species begins. The other upright apes split off it,
+    /// each living as long as its fossils say and ending in an ember; at a few of them the body itself walks, in its true height.
+    /// </summary>
+    public sealed class HomininLayer : GraphLayer
+    {
+        /// <summary>World units a metre of body takes.</summary>
+        const float MetresToWorld = 0.80f;
+
+        /// <summary>A tall screen's bodies stand closer together, and are drawn this much smaller.</summary>
+        const float TallScale = 0.66f;
+
+        /// <summary>The view's log offset: points spread evenly in ln(years + this) are even on screen.</summary>
+        const double Lens = 2e5;
+
+        const double SplitYearsAgo = 7.4e6, WindowOld = 6e7;
+
+        /// <summary>The names of the lesser known species join in from this close.</summary>
+        const float CloseDistance = 5.2f;
+
+        /// <summary>Events of our own line.</summary>
+        static readonly string[] OnOurLine = { "first_hominins", "first_stone_tools", "homo_erectus", "control_of_fire", "homo_sapiens" };
+
+        /// <summary>The second place of a line's name, under the line's end.</summary>
+        static readonly Vector2[] Below = { new Vector2(3, -13) };
+
+        static readonly Color GreenText = new Color(0.82f, 0.97f, 0.84f), OurText = new Color(0.94f, 0.97f, 1f), DimGreenText = new Color(0.62f, 0.80f, 0.65f);
+
+        readonly Undimming undimming = new Undimming();
+        readonly ViewOpening opening = new ViewOpening("hominins");
+        readonly LineMeshBuilder lines = new LineMeshBuilder(4096), soft = new LineMeshBuilder(1024);
+        readonly LightMesh embers = new LightMesh();
+        readonly List<LabelSpec> labels = new List<LabelSpec>(), lineNames = new List<LabelSpec>(), closeLabels = new List<LabelSpec>();
+        readonly List<Walker> walkers = new List<Walker>();
+
+        /// <summary>Names that stand elsewhere on a tall screen: there, and here.</summary>
+        readonly List<(LabelSpec name, Vector2 tall, TextAlignmentOptions tallAlign, Vector2 wide, TextAlignmentOptions wideAlign)> tallPlaces =
+            new List<(LabelSpec, Vector2, TextAlignmentOptions, Vector2, TextAlignmentOptions)>();
+        readonly ObjectMarks things = new ObjectMarks();
+        readonly EventPlaces events = new EventPlaces();
+        PeoplesData data;
+        Material lineMat, softMat;
+        FigureMaterials skin;
+        FigureMaterials ourSkin;
+        MeshRenderer lineRenderer, softRenderer;
+        Rect[] stands;
+
+        /// <summary>Points along the splinters' lines and whether a line joins each to the one before it: in the data, in the world and on screen.</summary>
+        readonly List<(Vector3 at, bool joined)> way = new List<(Vector3, bool)>(512);
+        Vector3[] wayWorld;
+        Vector2[] wayScreen;
+        int seen, warped = -1;
+        bool shown, wordsShown, closeShown, linesNamed, phone, tall;
+
+        /// <summary>A body on its line.</summary>
+        sealed class Walker
+        {
+            public string Species;
+            public bool Ours, Small;
+            public HomininFigure Figure;
+            public Vector3 Data;
+            public float Phase;
+            public LabelSpec Name, Volume;
+        }
+
+        public override int Order => 42;
+        public override IEnumerable<string> RequiredTexts => new[] { PeoplesData.Resource };
+
+        void Awake() => phone = SystemInfo.deviceType == DeviceType.Handheld;
+
+        // ------------------------------------------------------------------ laying out
+
+        public override void Prepare(GraphContext ctx)
+        {
+            data = PeoplesData.Parse(ctx.Text(PeoplesData.Resource));
+            if (data == null) return;
+            Trunk();
+            for (int i = 0; i < data.species.Length; i++) Add(data.species[i], PeoplesData.IdBase + 1 + i);
+            for (int i = 0; i < data.marks.Length; i++)
+            {
+                PeoplesData.Mark m = data.marks[i];
+                if (m.on != "trunk") continue;
+                if (m.id == "hearth") embers.Add(At(m.at, data.TrunkHeight(m.at) + 0.03f, 0), PeoplesData.Green, 9, 0.4f, 11);
+                LabelSpec name = things.Add(m, data.ShapeOf(m.id), At(m.at, data.TrunkHeight(m.at), 0), (m.id == "hearth" ? 0.42f : 0.25f) * MetresToWorld, PeoplesData.Green, PeoplesData.MarkIdBase + i);
+                labels.Add(name);
+                // where bodies stand close, it goes beside the thing: under our line, or clear of the body before it
+                tallPlaces.Add((name, m.id == "hearth" ? new Vector2(27, -74) : new Vector2(-3, 17), TextAlignmentOptions.Left, name.PixelOffset, name.Align));
+            }
+
+            foreach (LabelSpec l in labels) ctx.Labels.Add(l);
+            foreach (LabelSpec l in lineNames) ctx.Labels.Add(l);
+            foreach (LabelSpec l in closeLabels) ctx.Labels.Add(l);
+        }
+
+        /// <summary>Our line, and the level one it leaves: the apes that stayed apes.</summary>
+        void Trunk()
+        {
+            var level = new List<LinePoint>();
+            foreach (double ya in Steps(SplitYearsAgo, 0, 60)) level.Add(new LinePoint(At(ya, GraphStyle.LifeY, 0), Fade(PeoplesData.Green, 0.42f), 1.8f, 0, 0.7f));
+            lines.AddPolyline(level, PeoplesData.IdBase, 1);
+            labels.Add(Text("Chimpanzees and bonobos", At(8.6e5, GraphStyle.LifeY, 0), new Vector2(0, 11), TextAlignmentOptions.Left, 14, 5, DimGreenText));
+
+            var core = new List<LinePoint>();
+            foreach (double ya in Steps(WindowOld, 0, 320))
+            {
+                Vector3 p = At(ya, data.TrunkHeight(ya), 0);
+                Color c = PeoplesData.TierColor(ya);
+                core.Add(new LinePoint(p, Fade(Color.Lerp(c, Color.white, 0.10f), 1), 4.6f, 0, 1.3f));
+            }
+
+            lines.AddPolyline(core, PeoplesData.IdBase, 1);
+            foreach ((float px, float alpha) in Halo.Bands(38, 0.30f, phone ? 5 : 11))
+            {
+                var ring = new List<LinePoint>(core.Count);
+                foreach (LinePoint p in core) ring.Add(new LinePoint(p.Data, Fade(PeoplesData.TierColor(DeepTime.YearsAgo(p.Data.x)), alpha), px, 0, 0.9f));
+                soft.AddPolyline(ring, PeoplesData.IdBase);
+            }
+        }
+
+        void Add(PeoplesData.Species s, int id)
+        {
+            bool ours = s.id == "sapiens";
+            Vector3 end = ours ? At(0, data.TrunkHeight(0), 0) : Splinter(s, id);
+            Anchors.Register(new Anchor
+            {
+                Key = "hominin:" + s.id, Label = s.latin, Blurb = string.IsNullOrEmpty(s.debated) ? s.blurb : s.blurb + " " + s.debated,
+                Level = ours ? GraphLevel.Humans : GraphLevel.Life, YearsAgo = s.start, EndYearsAgo = s.end, Y = end.y, Rho = end.z, Ids = IdRange.Single(id), Tier = 2
+            });
+
+            if (s.HasBody)
+            {
+                Vector3 at = s.on > 0 ? At(s.stands, data.TrunkHeight(s.stands), 0) : At(s.stands, end.y, end.z);
+                var figure = new HomininFigure(HomininBody.Sculpt(s, ours ? PeoplesData.Blue : PeoplesData.Green, id, phone ? 0.034f : 0.0190f), MetresToWorld);
+                // the name over the head, the brain's size beside the brain
+                bool beside = s.label == "left";
+                LabelSpec name = Text(s.name, at, beside ? new Vector2(-30, -8) : new Vector2(0, 17), beside ? TextAlignmentOptions.Right : TextAlignmentOptions.Center, ours ? 18.5f : 16.5f, 9,
+                        ours ? OurText : GreenText),
+                    volume = Text(Litres(s, ours), at, beside ? new Vector2(-30, -35) : new Vector2(-24, -12), TextAlignmentOptions.Right, 14.5f, 8, GraphStyle.TextDim);
+                name.Fixed = volume.Fixed = true;
+                Sign(name, s, id, labels);
+                Sign(volume, s, id, labels);
+                // on a tall screen the last two stand side by side at the frame's edge, and lines end over the first of Homo
+                float right = ours ? 34 : s.id == "neanderthal" ? 22 : s.id == "habilis" ? 10 : 0;
+                if (right > 0) tallPlaces.Add((name, new Vector2(right, 17), TextAlignmentOptions.Right, name.PixelOffset, name.Align));
+                walkers.Add(new Walker { Species = s.name, Ours = ours, Small = s.small > 0, Data = at, Figure = figure, Name = name, Volume = volume, Phase = Mathf.Repeat(walkers.Count * 0.37f, 1) });
+            }
+            else
+            {
+                // on its line's end, or beside its ember where that is taken
+                LabelSpec name = Text(s.name, end, new Vector2(3, 13), TextAlignmentOptions.Right, 14.5f, 6, DimGreenText);
+                name.Fallbacks = Below;
+                if (s.label == "right")
+                {
+                    name.Align = TextAlignmentOptions.Left;
+                    name.PixelOffset = new Vector2(11, 0);
+                }
+                else if (s.label == "above")
+                {
+                    name.Align = TextAlignmentOptions.Center;
+                    name.PixelOffset = new Vector2(6, 16);
+                }
+
+                Sign(name, s, id, s.small > 0 ? closeLabels : lineNames);
+            }
+        }
+
+        /// <summary>A brain's size as people say it: the first and the last say what is measured.</summary>
+        static string Litres(PeoplesData.Species s, bool ours) =>
+            (ours || s.id == "sahelanthropus" ? "brain " : "") + (s.brain / 1000f).ToString("0.0", CultureInfo.InvariantCulture) + " litres";
+
+        static void Sign(LabelSpec name, PeoplesData.Species s, int id, List<LabelSpec> among)
+        {
+            name.AnchorKey = "hominin:" + s.id;
+            name.Ids = IdRange.Single(id);
+            among.Add(name);
+        }
+
+        static LabelSpec Text(string text, Vector3 at, Vector2 offset, TextAlignmentOptions align, float px, float priority, Color color) => new LabelSpec
+        {
+            Text = text, Data = at, PixelOffset = offset, Align = align, SizePx = px, Priority = PeoplesBackdrop.First + priority, Color = color, Ids = IdRange.Single(PeoplesData.IdBase),
+            Undimmed = true, OnTop = true, Hidden = true
+        };
+
+        /// <summary>
+        /// A species' line: faint where it is inferred (from its parent to its first fossil), bright while it lived, an ember
+        /// where its fossils end. Returns that end.
+        /// </summary>
+        Vector3 Splinter(PeoplesData.Species s, int id)
+        {
+            float y = data.HeightOf(s.brain);
+            double part = s.part > 0 ? s.part : s.start * 1.07;
+            PeoplesData.Species parent = string.IsNullOrEmpty(s.parent) ? null : Array.Find(data.species, p => p.id == s.parent);
+            Vector2 from = parent == null ? new Vector2(data.TrunkHeight(part), 0) : new Vector2(data.HeightOf(parent.brain), parent.lane);
+
+            // it turns off quickly, then keeps its level: ours is the line that goes on rising
+            double x0 = Math.Log(part + Lens), x1 = Math.Log(s.end + Lens), bend = Math.Min(0.22, x0 - x1);
+            var link = new List<LinePoint>(64);
+            var life = new List<LinePoint>(64);
+            const int n = 96;
+            for (int i = 0; i <= n; i++)
+            {
+                double x = x0 + (x1 - x0) * i / n, ya = Math.Max(Math.Exp(x) - Lens, 0);
+                float t = Mathf.Clamp01((float)((x0 - x) / bend)), e = t * t * (3 - 2 * t);
+                Vector3 p = At(ya, Mathf.Lerp(from.x, y, e), Mathf.Lerp(from.y, s.lane, e));
+                bool known = ya <= s.start;
+                var faint = new LinePoint(p, Fade(PeoplesData.Green, 0.34f), 1.5f, 0, 0.8f);
+                if (i % 4 == 0) way.Add((p, i > 0));
+                if (!known || life.Count == 0) link.Add(faint);
+                if (known) life.Add(new LinePoint(p, Fade(PeoplesData.Green, 0.85f), 2.4f, 0, 0.95f));
+            }
+
+            if (link.Count > 1) lines.AddPolyline(link, id, 1);
+            if (life.Count > 1) lines.AddPolyline(life, id, 1);
+            Vector3 end = At(s.end, y, s.lane);
+            embers.Add(end, PeoplesData.Green, 6.5f, id * 0.381f);
+            return end;
+        }
+
+        static Vector3 At(double yearsAgo, float y, float rho) => new Vector3(DeepTime.Arc(yearsAgo), y, rho);
+
+        static IEnumerable<double> Steps(double from, double to, int n)
+        {
+            double a = Math.Log(from + Lens), b = Math.Log(to + Lens);
+            for (int i = 0; i <= n; i++) yield return Math.Max(Math.Exp(a + (b - a) * i / n) - Lens, 0);
+        }
+
+        static Color32 Fade(Color c, float alpha)
+        {
+            c.a = alpha;
+            return c;
+        }
+
+        // ------------------------------------------------------------------ drawing
+
+        public override void Upload(GraphContext ctx)
+        {
+            if (data == null) return;
+            softMat = GraphMaterials.Line(Color.white, 1, GraphMaterials.QueueHumans + 3);
+            lineMat = GraphMaterials.Line(Color.white, 1, GraphMaterials.QueueHumans + 4, true, 0, 1);
+            lineMat.SetFloat("_FlowFreq", 90);
+            lineMat.SetFloat("_FlowSpeed", 0.22f);
+            softRenderer = AddMesh("Family glow", soft.ToMesh("Family glow"), softMat);
+            lineRenderer = AddMesh("Family", lines.ToMesh("Family"), lineMat);
+            softRenderer.enabled = lineRenderer.enabled = false;
+            embers.Upload("Family embers", transform, GraphMaterials.QueueHumans + 5);
+            things.Upload(transform, GraphMaterials.QueueHumans + 24);
+
+            skin = new FigureMaterials(GraphMaterials.QueueHumans + 20);
+            ourSkin = new FigureMaterials(GraphMaterials.QueueHumans + 20, 1.5f, 1.8f, 2.2f);   // blue gives the eye less light than green
+            int vertices = 0;
+            foreach (Walker w in walkers)
+            {
+                w.Figure.Raise(w.Species, transform, w.Ours ? ourSkin : skin);
+                vertices += w.Figure.VertexCount;
+            }
+
+            stands = new Rect[walkers.Count];
+            wayWorld = new Vector3[way.Count];
+            wayScreen = new Vector2[way.Count];
+            foreach (string e in OnOurLine) events.Add(e, ya => new Vector2(data.TrunkHeight(ya), 0));
+            Debug.Log($"[Why] HomininLayer: {data.species.Length} species, {walkers.Count} bodies ({vertices} vertices), {lines.VertexCount + soft.VertexCount} line vertices");
+        }
+
+        public override void OnFocus(ViewPreset preset) => events.Move(preset.Id == "hominins");
+
+        public override void Tick(GraphContext ctx, CameraRig rig)
+        {
+            if (data == null) return;
+            opening.Step();
+            float a = opening.Value;
+            bool turned = tall != ScreenLayout.IsPortrait;
+            tall = ScreenLayout.IsPortrait;
+            Words(ctx, a > 0.35f, rig.Pose.Distance < CloseDistance, turned);
+            float undim = undimming.Step();
+            embers.Tick(rig, a, undim);
+            bool moved = things.Tick(rig, a, undim);
+            if (shown != opening.Shown || turned)
+            {
+                shown = opening.Shown;
+                lineRenderer.enabled = softRenderer.enabled = shown;
+                foreach (Walker w in walkers) w.Figure.Shown = shown && !(tall && w.Small);
+            }
+
+            if (!shown) return;
+            GraphMaterials.SetAlpha(lineMat, a);
+            GraphMaterials.SetAlpha(softMat, a);
+            Undimming.Set(lineMat, undim);
+            Undimming.Set(softMat, undim);
+            skin.SetAlpha(a, undim);
+            ourSkin.SetAlpha(a, undim);
+            Vector3 eye = rig.transform.position, up = Upright.For(rig);
+            foreach (Walker w in walkers)
+                if (w.Figure.Shown) moved |= Walk(w, eye, up, tall ? TallScale : 1);
+            moved |= NameLines(rig);
+            if (moved) ctx.Labels.MarkDirty();
+        }
+
+        /// <summary>One moment of a body's walk; true when its name has to move with it.</summary>
+        static bool Walk(Walker w, Vector3 eye, Vector3 up, float grow)
+        {
+            Vector3 top = w.Figure.Stand(GraphWarp.ToWorld(w.Data), (float)((FlowClock.Seconds * w.Figure.Pace + w.Phase) % 1), eye, up, grow);
+            if ((w.Name.Data - top).sqrMagnitude < 1e-7f) return false;
+            w.Name.Data = w.Volume.Data = top;
+            return true;
+        }
+
+        /// <summary>
+        /// Shows the names of lines, but none across a body that stands before it, and the brains' sizes, but none that a line
+        /// strikes through: their places on screen change with the camera only. True when one came or went.
+        /// </summary>
+        bool NameLines(CameraRig rig)
+        {
+            int view = unchecked(rig.Version * 397 + GraphWarp.Version);
+            if (view == seen) return false;
+            seen = view;
+            Camera cam = rig.Cam;
+            for (int i = 0; i < stands.Length; i++)
+            {
+                Walker w = walkers[i];
+                Vector3 foot = cam.WorldToScreenPoint(GraphWarp.ToWorld(w.Data)), head = cam.WorldToScreenPoint(w.Name.Data);
+                float tallness = w.Figure.Shown ? head.y - foot.y : 0;
+                stands[i] = new Rect(foot.x - 0.24f * tallness, foot.y, 0.48f * tallness, tallness);
+            }
+
+            LayWay(cam);
+            bool changed = false;
+            foreach (LabelSpec l in lineNames) changed |= Name(l, linesNamed);
+            foreach (LabelSpec l in closeLabels) changed |= Name(l, closeShown);
+            foreach (Walker w in walkers) changed |= Show(w.Volume, wordsShown && !(tall && w.Small) && !Struck(Letters(w.Volume, w.Volume.PixelOffset)));
+            return changed;
+
+            bool Name(LabelSpec l, bool wanted)
+            {
+                Rect second = Letters(l, Below[0]);
+                Vector2[] others = wanted && !Covered(second) && !Struck(second) ? Below : null;
+                bool other = l.Fallbacks != others;
+                l.Fallbacks = others;
+                return Show(l, wanted && !Covered(Letters(l, l.PixelOffset))) || other;
+            }
+
+            bool Show(LabelSpec l, bool on)
+            {
+                if (l.Hidden != on) return false;
+                l.Hidden = !on;
+                return true;
+            }
+
+            // about where a name's letters stand at an offset from its point
+            Rect Letters(LabelSpec l, Vector2 offset)
+            {
+                float unit = LabelSystem.UiScale, width = 0.42f * l.SizePx * l.Text.Length * unit, height = 0.7f * l.SizePx * unit;
+                Vector2 at = (Vector2)cam.WorldToScreenPoint(l.Fixed ? l.Data : GraphWarp.ToWorld(l.Data)) + offset * unit;
+                float left = l.Align == TextAlignmentOptions.Left ? at.x : l.Align == TextAlignmentOptions.Right ? at.x - width : at.x - 0.5f * width;
+                return new Rect(left, at.y - 0.5f * height, width, height);
+            }
+        }
+
+        /// <summary>Where the splinters' lines run on screen.</summary>
+        void LayWay(Camera cam)
+        {
+            if (warped != GraphWarp.Version)
+            {
+                warped = GraphWarp.Version;
+                for (int i = 0; i < wayWorld.Length; i++) wayWorld[i] = GraphWarp.ToWorld(way[i].at);
+            }
+
+            Matrix4x4 m = cam.projectionMatrix * cam.worldToCameraMatrix;
+            float w = 0.5f * cam.pixelWidth, h = 0.5f * cam.pixelHeight;
+            for (int i = 0; i < wayWorld.Length; i++)
+            {
+                Vector3 v = m.MultiplyPoint(wayWorld[i]);
+                wayScreen[i] = new Vector2((v.x + 1) * w, (v.y + 1) * h);
+            }
+        }
+
+        /// <summary>Whether a line runs through letters.</summary>
+        bool Struck(Rect letters)
+        {
+            for (int i = 1; i < wayScreen.Length; i++)
+                if (way[i].joined && Meet(wayScreen[i - 1], wayScreen[i], letters)) return true;
+            return false;
+        }
+
+        /// <summary>Whether a straight piece of line runs through a box: their extents overlap, and the box has corners on both sides of it.</summary>
+        static bool Meet(Vector2 a, Vector2 b, Rect r)
+        {
+            if (Mathf.Max(a.x, b.x) < r.xMin || Mathf.Min(a.x, b.x) > r.xMax || Mathf.Max(a.y, b.y) < r.yMin || Mathf.Min(a.y, b.y) > r.yMax) return false;
+            float p = Side(r.xMin, r.yMin), q = Side(r.xMax, r.yMin), s = Side(r.xMin, r.yMax), t = Side(r.xMax, r.yMax);
+            return Mathf.Min(Mathf.Min(p, q), Mathf.Min(s, t)) <= 0 && Mathf.Max(Mathf.Max(p, q), Mathf.Max(s, t)) >= 0;
+
+            float Side(float x, float y) => (b.x - a.x) * (y - a.y) - (b.y - a.y) * (x - a.x);
+        }
+
+        /// <summary>Whether a body stands where letters would be written.</summary>
+        bool Covered(Rect letters)
+        {
+            foreach (Rect body in stands)
+                if (body.height > 0 && body.Overlaps(letters)) return true;
+            return false;
+        }
+
+        /// <summary>A tall screen names the bodies only, and leaves two of them out.</summary>
+        void Words(GraphContext ctx, bool on, bool close, bool turned)
+        {
+            close &= on;
+            if (on == wordsShown && close == closeShown && !turned) return;
+            wordsShown = on;
+            closeShown = close;
+            foreach (LabelSpec l in labels) l.Hidden = !on;
+            foreach (LabelSpec l in lineNames) l.Hidden = true;   // NameLines shows them
+            foreach (LabelSpec l in closeLabels) l.Hidden = true;
+            linesNamed = on && (!tall || close);
+            seen = 0;
+            if (tall)
+                foreach (Walker w in walkers)
+                    if (w.Small) w.Name.Hidden = w.Volume.Hidden = true;
+            foreach (var p in tallPlaces)
+            {
+                p.name.PixelOffset = tall ? p.tall : p.wide;
+                p.name.Align = tall ? p.tallAlign : p.wideAlign;
+            }
+
+            ctx.Labels.MarkDirty();
+        }
+    }
+}

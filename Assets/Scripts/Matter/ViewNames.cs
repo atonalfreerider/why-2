@@ -1,0 +1,211 @@
+using System;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+
+namespace Why
+{
+    /// <summary>
+    /// Which names a layer shows: a view's own few (<see cref="Own"/>), and finer ones while the tour or a hover points at them or the
+    /// camera has come close (<see cref="Fine"/>). A name is a label like any other; this hides and shows it, and lays a soft shade
+    /// under it where it stands among strands (<see cref="ShadeWith"/>), so that it reads without a box.
+    /// </summary>
+    public sealed class ViewNames
+    {
+        /// <summary>The names a view shows of its own accord: read first.</summary>
+        public static readonly Color Bright = new Color(0.98f, 0.98f, 1f);
+
+        /// <summary>Closer than this share of the view's own distance, the finer names appear.</summary>
+        const float Close = 0.6f;
+
+        /// <summary>The same for names there are hundreds of: only once a few of them fill the screen.</summary>
+        public const float VeryClose = 0.14f;
+
+        /// <summary>The placed names are asked for every so many frames: a name that found no room casts no shade.</summary>
+        const int LookEvery = 6;
+
+        sealed class Entry
+        {
+            public LabelSpec Label;
+
+            /// <summary>A view's own name shows in these; a finer one stays away from them (<see cref="Not"/>) or shows in one only.</summary>
+            public string[] Views, Not;
+            public string Only;
+            public float Near = Close;
+            public bool Here, Barred, Shaded, Watched, Bare, Wide;
+        }
+
+        static readonly int SizeScaleId = Shader.PropertyToID("_SizeScale");
+        static readonly List<(LabelSpec spec, Rect letters, float em)> Placed = new List<(LabelSpec, Rect, float)>(160);
+        static int placedAt = -1;
+
+        readonly List<Entry> entries = new List<Entry>();
+        float distance = float.MaxValue;
+        ViewWatch watch;
+        readonly MoteMeshBuilder shading = new MoteMeshBuilder(32);
+        Mesh shades;
+        MeshRenderer shadesRenderer;
+        Color32 shade;
+        int looked;
+        bool redraw;
+
+        /// <summary>A name of <paramref name="views"/>: there it stands whatever is pointed at, and nowhere else.</summary>
+        public LabelSpec Own(GraphContext ctx, LabelSpec label, params string[] views) => Add(ctx, new Entry { Label = label, Views = views });
+
+        /// <summary>A name that comes up while a highlight begins with its ids (pointing at the birds names the birds, not every
+        /// family of them) and closer than a share of the view's distance; not in the views where another name says it, or in one
+        /// view only.</summary>
+        public LabelSpec Fine(GraphContext ctx, LabelSpec label, string[] not = null, string only = null, float near = Close) =>
+            Add(ctx, new Entry { Label = label, Not = not, Only = only, Near = near });
+
+        LabelSpec Add(GraphContext ctx, Entry entry)
+        {
+            entry.Label.Hidden = true;
+            entries.Add(entry);
+            ctx.Labels.Add(entry.Label);
+            return entry.Label;
+        }
+
+        /// <summary>Adds a label whose layer shows and hides it itself: it only gets its shade here.</summary>
+        public void Watch(GraphContext ctx, LabelSpec label)
+        {
+            entries.Add(new Entry { Label = label, Watched = true });
+            ctx.Labels.Add(label);
+        }
+
+        /// <summary>A name that stands on black ground: no shade under it.</summary>
+        public void Bare(LabelSpec label)
+        {
+            foreach (Entry e in entries) e.Bare |= e.Label == label;
+        }
+
+        /// <summary>A name a narrow screen has no room for.</summary>
+        public void Wide(LabelSpec label)
+        {
+            foreach (Entry e in entries) e.Wide |= e.Label == label;
+        }
+
+        /// <summary>The view a preset is treated as: its own, or for a stretch of time the user unrolled the one that covers most of it.</summary>
+        public static string Like(ViewPreset preset)
+        {
+            if (preset.Id != "lens") return preset.Id;
+            float from = DeepTime.Arc(preset.YaNew), to = DeepTime.Arc(preset.YaOld), most = 0.2f;
+            string like = "";
+            foreach (ViewPreset p in ViewPresets.All)
+            {
+                if (p.Polar) continue;
+                float a = DeepTime.Arc(p.YaNew), b = DeepTime.Arc(p.YaOld), share = (Mathf.Min(b, to) - Mathf.Max(a, from)) / (Mathf.Max(b, to) - Mathf.Min(a, from));
+                if (share <= most) continue;
+                most = share;
+                like = p.Id;
+            }
+
+            return like;
+        }
+
+        /// <summary>Gives the names a soft shade in the colour of the ground they stand on (from the layer's Upload).</summary>
+        public void ShadeWith(Func<string, Mesh, Material, MeshRenderer> add, string name, int queue, Color32 ground)
+        {
+            Material material = MoteMaterials.Motes(queue);
+            if (material == null) return;
+            shade = ground;
+            shades = new Mesh { name = name };
+            shades.MarkDynamic();
+            shadesRenderer = add(name, shades, material);
+            shadesRenderer.enabled = false;
+        }
+
+        public void OnFocus(ViewPreset preset)
+        {
+            if (preset == null) return;
+            redraw = true;
+            distance = preset.Pose().Distance;
+            string view = Like(preset);
+            foreach (Entry e in entries)
+            {
+                e.Here = e.Views != null && Array.IndexOf(e.Views, view) >= 0 && !(e.Wide && ScreenLayout.IsPortrait);
+                e.Barred = e.Views != null || (e.Not != null && Array.IndexOf(e.Not, view) >= 0) || (e.Only != null && e.Only != view);
+            }
+        }
+
+        /// <summary>A name's place beside its point has changed.</summary>
+        public void Moved(GraphContext ctx)
+        {
+            redraw = true;
+            ctx.Labels.MarkDirty();
+        }
+
+        public void Tick(GraphContext ctx, CameraRig rig)
+        {
+            if (watch.Again() is ViewPreset view) OnFocus(view);
+            float away = rig != null ? rig.Pose.Distance / distance : 1;
+            bool any = Highlighter.HasHighlight, changed = false;
+            for (int i = 0; i < entries.Count; i++)
+            {
+                Entry e = entries[i];
+                if (e.Watched) continue;
+                bool show = e.Here || (!e.Barred && (away < e.Near || (any && PointedAt(e.Label.Ids))));
+                if (e.Label.Hidden != show) continue;
+                e.Label.Hidden = !show;
+                changed = true;
+            }
+
+            if (changed) Moved(ctx);
+            if (shades == null) return;
+            if (++looked >= LookEvery) LookForRoom(ctx);
+            if (redraw) DrawShades();
+        }
+
+        /// <summary>Which names the last layout found room for.</summary>
+        void LookForRoom(GraphContext ctx)
+        {
+            looked = 0;
+            if (placedAt != Time.frameCount)
+            {
+                placedAt = Time.frameCount;
+                Placed.Clear();
+                ctx.Labels.Shown(Placed);
+            }
+
+            for (int i = 0; i < entries.Count; i++)
+            {
+                Entry e = entries[i];
+                bool shaded = !e.Bare && !e.Label.Hidden && IsPlaced(e.Label);
+                redraw |= shaded != e.Shaded;
+                e.Shaded = shaded;
+            }
+        }
+
+        /// <summary>Lays the shades where the names stand now: these keep moving with their bodies between two layouts.</summary>
+        void DrawShades()
+        {
+            redraw = false;
+            shading.Clear();
+            foreach (Entry e in entries)
+            {
+                if (!e.Shaded || e.Label.Hidden) continue;
+                LabelSpec l = e.Label;
+                float half = 0.5f * l.Width;
+                Vector2 centre = l.PixelOffset;
+                if (l.Align == TextAlignmentOptions.Left) centre.x += half;
+                else if (l.Align == TextAlignmentOptions.Right) centre.x -= half;
+                shading.Shade(l.Data, centre, new Vector2(half + 0.8f * l.SizePx, 1.25f * l.SizePx), shade);
+            }
+
+            shadesRenderer.enabled = shading.Count > 0;
+            if (shading.Count == 0) return;
+            shading.Into(shades);
+            shadesRenderer.sharedMaterial.SetFloat(SizeScaleId, LabelSystem.UiScale * 1080f / Mathf.Max(Screen.height, 1));
+        }
+
+        static bool IsPlaced(LabelSpec label)
+        {
+            for (int i = 0; i < Placed.Count; i++)
+                if (ReferenceEquals(Placed[i].spec, label)) return true;
+            return false;
+        }
+
+        static bool PointedAt(IdRange ids) =>
+            !ids.IsEmpty && Highlighter.IsHighlighted(IdRange.Single(ids.Min)) && !Highlighter.IsHighlighted(IdRange.Single(ids.Min - 1));
+    }
+}

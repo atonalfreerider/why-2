@@ -7,13 +7,12 @@ using UnityEngine.UI;
 namespace Why.UI
 {
     /// <summary>
-    /// One button per view preset, in the catalog's (chronological) order, with the number key where the
-    /// preset has one, and a button to the other scene where time's order puts it (the universe before the
-    /// economy's first view, the economy after the universe's last). Every caption is short and in full text
-    /// color: a view without a key can only be reached here or in the tour, so it must read as well as the
-    /// numbered ones. The active preset is lit. Landscape shows one row where it fits (else
-    /// <see cref="Flow"/> rows); a portrait screen gets the same buttons in balanced, full-width rows, since a
-    /// recorded video cannot be scrolled.
+    /// The bar of the economy and of the personal scene (the universe has the time track, <see cref="HudTimeTrack"/>): one
+    /// button per view preset, in the catalog's order, with the number key where the preset has one, and buttons to the other
+    /// scenes where the story puts them. Every caption is short and in full text color: a view without a key can only be
+    /// reached here or in the tour, so it must read as well as the numbered ones. The active preset is lit. Landscape shows
+    /// one row where it fits (else <see cref="Flow"/> rows); a portrait screen gets the same buttons in balanced, full-width
+    /// rows, since a recorded video cannot be scrolled.
     /// </summary>
     public sealed class HudPresetBar
     {
@@ -25,14 +24,6 @@ namespace Why.UI
         const float Spacing = 3f;
         const float Inset = 4f;
         const float FontSize = HudKit.SizeSmall;
-
-        /// <summary>Captions for the universe's presets whose titles are too long for the bar (the tooltip shows the full
-        /// title); the economy's are <see cref="Economy.HillPresets.ShortTitle"/>.</summary>
-        static readonly Dictionary<string, string> ShortTitles = new Dictionary<string, string>
-        {
-            { "smv", "United States" },
-            { "present", "Present" },
-        };
 
         sealed class Entry
         {
@@ -70,23 +61,19 @@ namespace Why.UI
         /// <summary>Rows of the last layout (1 for <see cref="SingleRow"/>).</summary>
         public int Rows => rowCount;
 
-        public HudPresetBar(Transform parent, Action<ViewPreset> onClick, Action onScene = null)
+        public HudPresetBar(Transform parent, Action<ViewPreset> onClick)
         {
             Rect = HudKit.FramedPanel(parent, "PresetBar", 0.8f);
             string keyColor = UiFactory.Hex(GraphStyle.TextDim);
-            bool economy = GraphScene.IsEconomy;
             bool personal = GraphScene.IsPersonal;
 
-            float x = Inset;
-            if ((economy || personal) && onScene != null) x = AddScene("←  Universe", GraphScene.Why, () => GraphRoot.OpenScene(GraphScene.Why), x);
-            if (personal && onScene != null) x = AddScene("←  Economy", GraphScene.Economy, () => GraphRoot.OpenScene(GraphScene.Economy), x);
+            float x = AddScene("←  Universe", GraphScene.Why, Inset);
+            if (personal) x = AddScene("←  Economy", GraphScene.Economy, x);
             foreach (ViewPreset preset in ViewPresets.All)
             {
                 ViewPreset p = preset;
                 string key = HudKit.KeyName(p.Key);
-                string caption = economy ? Economy.HillPresets.ShortTitle(p)
-                    : personal ? Personal.PersonalPresets.ShortTitle(p)
-                    : ShortTitles.TryGetValue(p.Id, out string shortTitle) ? shortTitle : p.Title;
+                string caption = personal ? Personal.PersonalPresets.ShortTitle(p) : Economy.HillPresets.ShortTitle(p);
                 string text = key != null ? "<color=#" + keyColor + ">" + key + "</color>  " + caption : caption;
 
                 Button button = HudKit.Button(Rect, "Preset " + p.Id, text, FontSize, () => onClick(p));
@@ -99,8 +86,7 @@ namespace Why.UI
                 };
             }
 
-            if (!economy && !personal && onScene != null) x = AddScene("Economy  →", GraphScene.Economy, () => GraphRoot.OpenScene(GraphScene.Economy), x);
-            if (!personal && onScene != null) x = AddScene("Your Life  →", GraphScene.Personal, () => GraphRoot.OpenScene(GraphScene.Personal), x);
+            if (!personal) x = AddScene("Your Life  →", GraphScene.Personal, x);
 
             rowOf = new int[entries.Count];
             Width = x - Spacing + Inset;
@@ -130,10 +116,10 @@ namespace Why.UI
             return x + entry.Width + Spacing;
         }
 
-        /// <summary>A button to another scene (Tab cycles scenes).</summary>
-        float AddScene(string text, string targetScene, Action onScene, float x)
+        /// <summary>A button to another scene (Tab, too, leads back to the universe).</summary>
+        float AddScene(string text, string targetScene, float x)
         {
-            Button button = HudKit.Button(Rect, "Scene " + targetScene, text, FontSize, onScene);
+            Button button = HudKit.Button(Rect, "Scene " + targetScene, text, FontSize, () => GraphRoot.OpenScene(targetScene));
             HoverRelay relay = button.gameObject.AddComponent<HoverRelay>();
             relay.Changed = over =>
             {

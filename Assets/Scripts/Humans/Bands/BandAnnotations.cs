@@ -13,8 +13,8 @@ namespace Why.Humans.Bands
     /// are named first, small streams and wars appear as the view makes room.
     /// <para>The views of the streams' widths (<see cref="CivBandsLayer.WidthViews"/>) also name the axis across them and
     /// the states alive now, at the present edge on dark plates, and mark where the Histomap's widths hand over to shares
-    /// of world GDP: seen at an angle, the layer's west-to-east width otherwise reads as a rise in rank. A mark at the
-    /// United States' end leads on to its economy in every view that has room for it below the band's end.</para>
+    /// of world GDP: seen at an angle, the layer's west-to-east width otherwise reads as a rise in rank. Where the time axis
+    /// ends a mark leads on into the present (<see cref="PresentDoor"/>).</para>
     /// </summary>
     public static class BandAnnotations
     {
@@ -22,19 +22,16 @@ namespace Why.Humans.Bands
         const float AxisPriority = 92f;
         const float StatePriority = 72f;
         const float SeamPriority = 64f;
-        const float EconomyPriority = 58f;
+        const float DoorPriority = 91f;
+
+        /// <summary>The way on: brighter than the names around it, in the light that marks now on the time track.</summary>
+        static readonly Color DoorColor = new Color(0.80f, 0.89f, 1f);
 
         /// <summary>
         /// Near opaque: the plates stand over the brightest marks (the stream mass, the Now post's white line), and at 0.75
         /// a third of those additive lines still crossed the letters.
         /// </summary>
         static readonly Color PlateColor = new Color(0.02f, 0.027f, 0.047f, 0.92f);
-
-        /// <summary>
-        /// Line spacing of the United States' name and its economy mark (px at 1080p): just over what the label system's
-        /// padding needs between them (at 16 the mark could never show with the name).
-        /// </summary>
-        const float UsLine = 23f;
 
         /// <summary>
         /// The United States' name stands right of its band's end like every state's, or below the Now label, which stands
@@ -46,14 +43,23 @@ namespace Why.Humans.Bands
         static readonly Vector2[] UsNameFallbacks = { UsNameLower };
 
         /// <summary>
-        /// The economy mark's places: a line under the name's first place, then a line under its lower one; outside the width
-        /// views, which do not name the states, the first that is free. Never over the name: the people whose lines end at
-        /// this band are named there and rank below the mark, so it would take their place. Where Now stands right below
-        /// the name (the present and civilizations views), the mark is left out and the preset bar's Economy button leads on.
+        /// The places of the way on into the present: where the time axis ends, on its line, as if time went on there; a line
+        /// lower where WEST stands beside that end (the civilizations view).
         /// </summary>
-        static readonly Vector2 EconomyMark = new Vector2(10, -UsLine);
+        static readonly Vector2 DoorMark = new Vector2(18, 0);
 
-        static readonly Vector2[] EconomyMarkFallbacks = { new Vector2(10, UsNameLower.y - UsLine) };
+        static readonly Vector2[] DoorFallbacks = { new Vector2(18, -26), new Vector2(18, -52) };
+
+        /// <summary>
+        /// More places where WEST shows, on its right: on a portrait screen the readout stands right under the axis's end (the
+        /// civilizations view) or over it (the modern era). Two for each, as WEST stands under that end or beside it. The last
+        /// three are for a picture in which time ends at the screen's right edge: over the axis, before its end.
+        /// </summary>
+        static readonly Vector2[] DoorFallbacksByWest =
+        {
+            DoorFallbacks[0], DoorFallbacks[1], new Vector2(28, -9), new Vector2(72, -9), new Vector2(20, 40), new Vector2(56, 40),
+            new Vector2(-110, 24), new Vector2(-138, 20), new Vector2(-152, 42)
+        };
 
         /// <summary>Last year the Histomap (Sparks 1931) gives widths; the extension's shares of world GDP start in 1949.</summary>
         const double HistomapLastYear = 1924, GdpFirstYear = 1949;
@@ -149,10 +155,27 @@ namespace Why.Humans.Bands
             return widthLabels;
         }
 
+        /// <summary>The way on where the branch ends: the marker that opens the frontier (the HUD hides it there).</summary>
+        public static LabelSpec PresentDoor { get; private set; }
+
+        /// <summary>
+        /// Gives the way on its places by WEST in the views that name the axis across the streams; in others the last of them
+        /// would put it on the branch itself. True when they changed.
+        /// </summary>
+        public static bool PlaceDoor()
+        {
+            string view = GraphRoot.Instance != null ? GraphRoot.Instance.CurrentPreset?.Id : null;
+            if (PresentDoor == null || view == null) return false;
+            Vector2[] places = view == "civilizations" || view == "modern" || view == "present" ? DoorFallbacksByWest : DoorFallbacks;
+            if (PresentDoor.Fallbacks == places) return false;
+            PresentDoor.Fallbacks = places;
+            return true;
+        }
+
         /// <summary>
         /// The present edge of the layer: WEST at its inner side and EAST at its outer one, each state alive now at its
-        /// band (by today's name), the seam where the Histomap hands over to shares of world GDP, and the way on from the
-        /// United States to its economy (Tab, as on the keyboard everywhere).
+        /// band (by today's name), the seam where the Histomap hands over to shares of world GDP, and the way on into the
+        /// present (<see cref="PresentDoor"/>).
         /// </summary>
         static void RegisterPresentEdge(GraphContext ctx, HumanWorld world, List<LabelSpec> widthLabels)
         {
@@ -187,18 +210,18 @@ namespace Why.Humans.Bands
                 }, true);
                 if (us)
                 {
-                    Add(new LabelSpec
+                    Add(PresentDoor = new LabelSpec
                     {
-                        Text = "Economy (Tab) \u2192",
+                        Text = "The present \u25B8",
                         Plate = PlateColor,
-                        Data = new Vector3(u, GraphStyle.HumansY, 0.5f * (lo + hi)),
-                        Priority = EconomyPriority,
-                        SizePx = 11.5f,
-                        Color = Color.Lerp(GraphStyle.Text, GraphStyle.Humans, 0.35f),
+                        Data = new Vector3(0, Axis.TimeAxisLayer.AxisY, Axis.TimeAxisLayer.RingRho),
+                        Priority = DoorPriority,
+                        SizePx = 17f,
+                        Color = DoorColor,
                         Align = TextAlignmentOptions.Left,
-                        PixelOffset = EconomyMark,
-                        Fallbacks = EconomyMarkFallbacks,
-                        AnchorKey = "civ:" + c.Id
+                        PixelOffset = DoorMark,
+                        Fallbacks = DoorFallbacks,
+                        OnClick = () => GraphRoot.Instance.Focus("frontier")
                     }, false);
                 }
             }

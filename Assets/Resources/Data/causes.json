@@ -4,39 +4,57 @@
  "laws": [
   {
    "id": "gravity_and_heat",
-   "text": "Matter falls together, heats, cools or spreads by the laws of physics"
+   "text": "Matter falls together, heats, cools or spreads by the laws of physics",
+   "tier": "matter",
+   "say": "matter falls together, heats and cools"
   },
   {
    "id": "chemistry",
-   "text": "Atoms and molecules combine or react"
+   "text": "Atoms and molecules combine or react",
+   "tier": "matter",
+   "say": "atoms join and come apart"
   },
   {
    "id": "energy_capture",
-   "text": "Someone or something finds a way to get or use more energy"
+   "text": "Someone or something finds a way to get or use more energy",
+   "tier": "",
+   "say": "whoever finds more energy can do more"
   },
   {
    "id": "natural_selection",
-   "text": "Those better suited to conditions leave more descendants"
+   "text": "Those better suited to conditions leave more descendants",
+   "tier": "life",
+   "say": "the better suited leave more descendants"
   },
   {
    "id": "chance_disaster",
-   "text": "A disaster clears the way for others"
+   "text": "A disaster clears the way for others",
+   "tier": "",
+   "say": "when some fall, others take their place"
   },
   {
    "id": "cooperation_and_trade",
-   "text": "People or cells gain by working together or exchanging"
+   "text": "People or cells gain by working together or exchanging",
+   "tier": "",
+   "say": "working together pays"
   },
   {
    "id": "rivalry_and_war",
-   "text": "Fear of rivals or a contest between groups drives it"
+   "text": "Fear of rivals or a contest between groups drives it",
+   "tier": "humans",
+   "say": "fear of rivals drives people on"
   },
   {
    "id": "imitation_of_ideas",
-   "text": "Ideas, methods or beliefs are copied and improved from mind to mind"
+   "text": "Ideas, methods or beliefs are copied and improved from mind to mind",
+   "tier": "humans",
+   "say": "ideas are copied and improved"
   },
   {
    "id": "hierarchy_and_rule",
-   "text": "Rulers, institutions or laws organise many people"
+   "text": "Rulers, institutions or laws organise many people",
+   "tier": "humans",
+   "say": "rules and ranks let many act as one"
   }
  ],
  "nodes": [

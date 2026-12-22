@@ -69,25 +69,24 @@ namespace Why.Matter
         static readonly double HorizonLog10 = Math.Log10(MatterLayout.ObservableRadiusM);
 
         // --- look ---
-        /// <summary>The lines: a neutral warm grey-white, faint and additive, so the scale reads as space rather than more matter.</summary>
-        static readonly Color GridColor = new Color(0.80f, 0.74f, 0.66f);
+        /// <summary>The lines: matter's own red, deep and faint, so the scale reads as the ground the bodies stand on.</summary>
+        static readonly Color GridColor = new Color(1f, 0.05f, 0.03f);
 
-        const float GridAlpha = 0.3f, GridIntensity = 0.75f;
+        const float GridAlpha = 0.08f, GridIntensity = 0.6f;
 
-        /// <summary>The crests, 10^k m today: an amber of the matter family, stronger than the finer lines, so each tenfold wave
-        /// leads the ten inside it (the concept art's bright arcs over finer cells); below the bloom threshold except in the swell.</summary>
-        static readonly Color CrestColor = new Color(1f, 0.62f, 0.32f);
+        /// <summary>The crests, 10^k m today: the same red, a little stronger than the finer lines between them; they light up
+        /// only as the swell passes.</summary>
+        static readonly Color CrestColor = new Color(0.85f, 0.045f, 0.028f);
 
-        const float CrestOpacity = 0.55f;
+        const float CrestOpacity = 0.19f;
 
         /// <summary>
-        /// The nodes, where a line opens (its gap outward passes the open spacing as the comb widens): the gold-orange of the
-        /// concept art, a warm member of the matter family. A node is <see cref="NodeGlow"/> times this colour at a crest (less
-        /// on the finer levels), above the bloom threshold of 0.9.
+        /// The nodes, where a line opens (its gap outward passes the open spacing as the comb widens): a glint of the same red,
+        /// <see cref="NodeGlow"/> times this colour at a crest and less on the finer levels.
         /// </summary>
-        static readonly Color NodeColor = new Color(1f, 0.42f, 0.10f);
+        static readonly Color NodeColor = new Color(1f, 0.09f, 0.04f);
 
-        const float NodeGlow = 3f;
+        const float NodeGlow = 0.35f;
 
         /// <summary>
         /// A node is a glint about this many pixels either side of the point where its line opens, however slowly the spacing
@@ -106,7 +105,7 @@ namespace Why.Matter
         /// The swell that runs outward through the decades: how much brighter its crest makes the waves (0: none), how fast it
         /// runs (decades a second), its half width (decades), how far below the trunk it starts, and the pause before the next.
         /// </summary>
-        public const float PulseStrength = 0.4f;
+        public const float PulseStrength = 1.4f;
 
         const float PulseSpeed = 2f, PulseWidth = 0.8f, PulseLead = 1.5f, PulsePause = 4f;
 
@@ -146,7 +145,7 @@ namespace Why.Matter
 
         // --- labels ---
         static readonly int[] LabelDecades = { 6, 9, 12, 15, 18, 21, 24, 26 };
-        const float LabelPriority = 2.5f, LabelSize = 11f;
+        const float LabelPriority = 2.5f, LabelSize = 14f;
 
         const string Blurb =
             "The scale of space, drawn as waves. Each wave is a shell of matter between two round distances from our own " +
@@ -257,6 +256,9 @@ namespace Why.Matter
 
         public override int Order => 6;
         public override IEnumerable<string> RequiredTexts => new[] { MatterLayer.DataPath };
+
+        /// <summary>The distances, for a camera that has come close and while the tour points at the scale.</summary>
+        readonly ViewNames names = new ViewNames();
 
         FanBuilder fan;
         Material material;
@@ -638,9 +640,9 @@ namespace Why.Matter
             return Smooth(above / InnerDecades) * horizon * Smooth((float)(Math.Min(free, FreeCap) / BoundDecades));
         }
 
-        static void AddLabel(GraphContext ctx, string text, Vector3 data)
+        void AddLabel(GraphContext ctx, string text, Vector3 data)
         {
-            ctx.Labels.Add(new LabelSpec
+            names.Fine(ctx, new LabelSpec
             {
                 Text = text,
                 Data = data,
@@ -700,6 +702,8 @@ namespace Why.Matter
             SmokeChecks.Register(SmokeCheck, Check);
         }
 
+        public override void OnFocus(ViewPreset preset) => names.OnFocus(preset);
+
         /// <summary>
         /// The matter emphasis of the view (as <see cref="MatterLayer"/>: life views dim the red layer unless the director points
         /// at matter), the swell's clock, and the readout of the centre of the screen.
@@ -707,6 +711,7 @@ namespace Why.Matter
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
             if (material == null) return;
+            names.Tick(ctx, rig);
 
             float target = 1f;
             GraphRoot root = GraphRoot.Instance;
@@ -908,6 +913,27 @@ namespace Why.Matter
         }
 
         // ------------------------------------------------------------------ for the tests
+
+        /// <summary>Where shells of matter lie at any moment, for one that asks often (<see cref="MatterDustLayer"/>); one thread at a time.</summary>
+        public sealed class Shells
+        {
+            readonly MatterLayout layout;
+            readonly List<MatterBand> bound;
+            readonly Sample sample = new Sample { U = -1 };
+
+            public Shells(MatterLayout layout)
+            {
+                this.layout = layout;
+                bound = BoundBodies(layout);
+            }
+
+            /// <summary>rho at arc u of the matter 10^<paramref name="log10Today"/> m from us today.</summary>
+            public float Rho(float u, double log10Today)
+            {
+                if (sample.U != u) Take(layout, bound, u, sample);
+                return sample.RhoOf(sample.Place(log10Today, out _));
+            }
+        }
 
         /// <summary>rho of the crest of the matter 10^<paramref name="log10Today"/> m from us today at arc u, as the grid draws it.</summary>
         public static float CrestRho(MatterLayout layout, float u, double log10Today)

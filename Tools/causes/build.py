@@ -3,7 +3,7 @@
 
 Every node is a turning point the graph already draws (an anchor: epoch, life event, figure, war...) or a dated moment placed beside one.
 Every link says in one line HOW the cause led to the effect, with the book or paper that makes the case. Jev (TypeSafe) judges each link:
-  need    Would the effect have been unlikely without the cause? (0..1; the link's brightness)
+  need    Would the effect have been unlikely without the cause? (0..1; picks the main chain, and the card says it in words)
   law     Which law of its tier carried it (a Choice; the link's card says it)
 Jev's answers are cached in judgments.json, so a rebuild without a key gives the same file. The links are judgments, not measurements,
 and the app says so.
@@ -233,6 +233,20 @@ LAWS = {
     "hierarchy_and_rule": "Rulers, institutions or laws organise many people",
 }
 
+# the same laws as the card says them, each with the tier it rules (None: that of the effect); LAWS stays as Jev was asked: another
+# wording would be another question
+SAY = {
+    "gravity_and_heat": ("matter", "matter falls together, heats and cools"),
+    "chemistry": ("matter", "atoms join and come apart"),
+    "energy_capture": (None, "whoever finds more energy can do more"),
+    "natural_selection": ("life", "the better suited leave more descendants"),
+    "chance_disaster": (None, "when some fall, others take their place"),
+    "cooperation_and_trade": (None, "working together pays"),
+    "rivalry_and_war": ("humans", "fear of rivals drives people on"),
+    "imitation_of_ideas": ("humans", "ideas are copied and improved"),
+    "hierarchy_and_rule": ("humans", "rules and ranks let many act as one"),
+}
+
 
 def key(e):
     return hashlib.sha1("|".join(e).encode()).hexdigest()[:12]
@@ -260,6 +274,7 @@ def judge(edges, names, blurbs):
 
 
 def main():
+    assert SAY.keys() == LAWS.keys(), "every law needs its plain words"
     ids = [n[0] for n in N]; assert len(ids) == len(set(ids)), "duplicate node"
     names = {n[0]: n[1] for n in N}; blurbs = {n[0]: n[5] for n in N}
     ya = {n[0]: (NOW - n[2][1] if isinstance(n[2], tuple) else n[2]) for n in N}
@@ -270,7 +285,7 @@ def main():
         assert n == "now" or any(e[0] == n for e in E), f"{n} leads nowhere"
     cache = judge(E, names, blurbs)
     out = {"note": "The chain of causes behind the present. Nodes are turning points; links are judgments: 'need' is Jev's probability that the effect would have been unlikely or very different without the cause, 'law' the process it judged the link to describe. 'ref' is the work that argues the link.",
-           "generated": "Tools/causes/build.py", "laws": [{"id": k, "text": v} for k, v in LAWS.items()],
+           "generated": "Tools/causes/build.py", "laws": [{"id": k, "text": v, "tier": SAY[k][0] or "", "say": SAY[k][1]} for k, v in LAWS.items()],
            "nodes": [{"id": n[0], "name": n[1], "yearsAgo": ya[n[0]], "year": n[2][1] if isinstance(n[2], tuple) else 0, "anchor": n[3] or "", "near": NEAR.get(n[0], ""), "tier": n[4], "blurb": n[5]} for n in N], "links": []}
     for e in E:
         c = cache.get(key(e)); need = law = sure = None

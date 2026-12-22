@@ -25,9 +25,18 @@ namespace Why.Matter
         public const string DataPath = "Data/matter";
 
         // lineage (our path along the inner edge)
-        const float LineageWidthPx = 2.2f;
+        const float LineageWidthPx = 2.8f;
         const float LineageWidthWorld = 0.003f;
-        const float LineageIntensity = 2.2f;
+        const float LineageIntensity = 1.5f;
+
+        // the strands: the few that lead to a body we know are lit, the rest only hold their place
+        const float StrandWidthPx = 2f, StrandIntensity = 1.15f, QuietWidthPx = 1.1f, QuietAlpha = 0.4f;
+
+        /// <summary>The tier's red a shade deeper than its name: laid over black it stays red instead of turning to salmon.</summary>
+        static readonly Color Strand = new Color(1f, 0.048f, 0.028f), Ground = new Color(1f, 0.035f, 0.022f);
+
+        /// <summary>How much of a body's fill is laid down: the fan is a dark ground for what stands on it.</summary>
+        const float FillShare = 0.5f, EnvelopeShare = 0.8f;
 
         // Big Bang burst
         const int BurstRays = 36;
@@ -44,25 +53,8 @@ namespace Why.Matter
         /// <summary>Epochs closer than this arc share one spot on the clock; their labels are stacked.</summary>
         const float EpochClusterArc = 0.0015f;
 
-        /// <summary>Vertical spacing (px at 1080p) of stacked epoch labels.</summary>
-        const float EpochLabelSpacing = 32f;
-
-        /// <summary>
-        /// The plate behind the epochs stacked at the Big Bang that the faint post the time axis raises there runs
-        /// up through in an unrolled view of the early universe, as the Now post does through the labels at the
-        /// present (the present edge's plates, BandAnnotations): see <see cref="BigBangPlateTopPx"/>.
-        /// </summary>
-        static readonly Color BigBangPlate = new Color(0.02f, 0.027f, 0.047f, 0.92f);
-
-        /// <summary>
-        /// The highest offset (px at 1080p) of a label on <see cref="BigBangPlate"/>. The post rises through the
-        /// second and third labels from the bottom of the Big Bang's stack, and its top ends on "47,000" in the
-        /// third, Matter-radiation equality (the cosmos view, the tour's stops at the Big Bang). The lowest, the
-        /// Dark Ages, stands beside the post's foot, where the axis's own labels crowd it out. The six above stand
-        /// clear of the post; in the overview two of them show over the red matter and across the clock ring,
-        /// where a plate, which keeps its dark when a highlight dims the text, cut a box out of the ring.
-        /// </summary>
-        const float BigBangPlateTopPx = 2 * EpochLabelSpacing;
+        /// <summary>Vertical spacing (px at 1080p) of stacked epoch labels, and their height.</summary>
+        const float EpochLabelSpacing = 27f, EpochPx = 15f;
 
         /// <summary>First highlight id index of the epoch ticks (after the bands).</summary>
         const int EpochIdBase = 100;
@@ -71,23 +63,45 @@ namespace Why.Matter
         const int MaxMatterIndex = 998;
 
         // item labels: the universe and the cosmic web are labeled out in the envelope, this far along
-        const float UniverseLabelArc = 0.22f;
         const float EnvelopeItemLabelArc = 0.04f;
 
         /// <summary>A band is labeled at least this far (arc) after it starts to form.</summary>
         const float BandLabelArc = 0.0012f;
 
-        // our home bodies are labeled again out in the fan, where they have grown and dimmed (years ago, by
-        // depth along our lineage: Laniakea, Virgo, Local Group, Milky Way, solar nebula, Sun, Earth). The
-        // outer bodies are labeled in the upper-left quadrant (9 to 11 o'clock), where the young universe has
-        // already fanned out; the Sun and Earth once their branch has opened (12 to 1 o'clock)
+        // our home bodies are labeled again out in the fan with how thinly their matter is spread, for a camera that has come
+        // close (years ago, by depth along our lineage: Laniakea, Virgo, Local Group, Milky Way, solar nebula, Sun, Earth)
         static readonly double[] FanLabelYearsAgo = { 9e9, 6e9, 4e9, 2.5e9, 0, 3.5e8, 1.5e8 };
 
-        // icon-only markers along each of our home bodies' contours (years ago), their minimum arc from the
-        // fan label, and their label priority (below every named label)
-        static readonly double[] IconMarkYearsAgo = { 1.1e10, 1e9, 2e7 };
-        const float IconMarkMinGap = 0.025f;
-        const float IconMarkPriority = 5f;
+        /// <summary>What the epochs are called on screen, in plain words, where their own name takes an explanation.</summary>
+        static readonly Dictionary<string, string> PlainNames = new Dictionary<string, string>
+        {
+            ["planck_epoch"] = "Planck epoch", ["inflation"] = "Space bursts open", ["quark_epoch"] = "Quarks",
+            ["hadron_epoch"] = "Protons and neutrons", ["bbn"] = "First atomic nuclei", ["matter_radiation_equality"] = "Matter outweighs light",
+            ["recombination"] = "First light", ["dark_ages"] = "Dark ages", ["cosmic_noon"] = "Most stars are born",
+            ["dark_energy"] = "Expansion speeds up", ["solar_nebula_collapse"] = "The cloud falls in", ["solar_system_forms"] = "The Sun lights up",
+            ["moon_impact"] = "A world strikes, the Moon forms", ["oldest_rocks"] = "Oldest rocks", ["first_oceans"] = "First oceans"
+        };
+
+        /// <summary>The epochs each view names along its axis; the rest speak when the tour or a closer look asks for them.</summary>
+        static readonly Dictionary<string, string[]> EpochViews = new Dictionary<string, string[]>
+        {
+            ["big_bang"] = new[] { "cosmos" }, ["planck_epoch"] = new[] { "cosmos" }, ["inflation"] = new[] { "cosmos" },
+            ["quark_epoch"] = new[] { "cosmos" }, ["hadron_epoch"] = new[] { "cosmos" }, ["bbn"] = new[] { "cosmos" },
+            ["matter_radiation_equality"] = new[] { "cosmos" }, ["recombination"] = new[] { "cosmos" }, ["first_stars"] = new[] { "cosmos" },
+            ["cosmic_noon"] = new[] { "cosmos" }, ["dark_energy"] = new[] { "cosmos" }, ["solar_nebula_collapse"] = new[] { "stars" },
+            ["solar_system_forms"] = new[] { "stars" }, ["earth_accretion"] = new[] { "stars" }, ["moon_impact"] = new[] { "earth" },
+            ["first_oceans"] = new[] { "earth" }, ["oldest_rocks"] = new[] { "earth" }, ["ice_ages"] = new[] { "hominins" },
+            ["holocene"] = new[] { "prehistory" }
+        };
+
+        static readonly HashSet<string> UnderTheAxis = new HashSet<string> { "ice_ages", "holocene" };
+
+        /// <summary>What the green layer names as well, and the views in which it does.</summary>
+        static readonly Dictionary<string, string[]> SaidByLife = new Dictionary<string, string[]>
+        {
+            ["great_oxidation"] = new[] { "life" }, ["great_dying"] = new[] { "life", "complex_life", "permian_triassic", "mammals" },
+            ["chicxulub"] = new[] { "life", "complex_life", "mammals", "kpg" }
+        };
 
         /// <summary>A band narrower than this (data units) counts as absent when shading its neighbours.</summary>
         const float MinFillWidth = 1e-4f;
@@ -113,6 +127,7 @@ namespace Why.Matter
         LineMeshBuilder lines;
         Material fillMat, envelopeMat, lineMat;
         float envelopeLod = -1, emphasis = -1;
+        readonly ViewNames names = new ViewNames();
 
         /// <summary>How fast (per second) the red layer eases to a view's matter emphasis.</summary>
         const float EmphasisSpeed = 1.6f;
@@ -232,26 +247,26 @@ namespace Why.Matter
 
             // a band splits out of the region outside it and, if it ends, hands its region back: its brightness
             // blends from that neighbour's over its formation and decay, so nothing steps when it appears or goes
-            float[][] raw = new float[n][];
-            for (int b = 0; b < n; b++) raw[b] = (float[])own[b].Clone();
-            for (int b = 0; b < n; b++)
+            // (outermost first: each blends with a neighbour that has already blended)
+            for (int b = n - 1; b >= 0; b--)
             {
                 MatterBand band = layout.Bands[b];
                 for (int j = 0; j < m; j++)
                 {
-                    if (raw[b][j] < 0) continue;
+                    if (own[b][j] < 0) continue;
                     // and a region keeps part of its neighbour's brightness for good: the regions are decades wide,
                     // and a diffuse one (the solar nebula, the planets) must not drop out against the dense ones
-                    float r = band.Ramp(s.U[j]) * (band.InPath ? 0.5f : 0.1f);
+                    // it comes slowly, over the same arc the group opens: a body's birth is a point, not the edge of a panel
+                    float r = band.Ramp(s.U[j]) * band.Branch(s.U[j]) * (band.InPath ? 0.42f : 0.1f);
                     float outside = EnvelopeInnerBrightness(s, j);
                     for (int k = b + 1; k < n; k++)
                     {
-                        if (raw[k][j] < 0) continue;
-                        outside = raw[k][j];
+                        if (own[k][j] < 0) continue;
+                        outside = own[k][j];
                         break;
                     }
 
-                    own[b][j] = Mathf.Lerp(outside, raw[b][j], r);
+                    own[b][j] = Mathf.Lerp(outside, own[b][j], r);
                 }
             }
 
@@ -270,9 +285,12 @@ namespace Why.Matter
                 for (int j = 0; j < m; j++)
                 {
                     float u = s.U[j];
-                    if (!band.AliveAt(u)) continue;
+                    // one sample more at either end, where the band has no width yet: the wedge between its first moment and
+                    // the last one before it belongs to it, and was a black gap
+                    int lit = band.AliveAt(u) ? j : j + 1 < m && band.AliveAt(s.U[j + 1]) ? j + 1 : j > 0 && band.AliveAt(s.U[j - 1]) ? j - 1 : -1;
+                    if (lit < 0) continue;
                     float ri = s.Inner[b][j], ro = s.Outer[b][j];
-                    float a = Mathf.Max(0, own[b][j]);
+                    float a = Mathf.Max(0, own[b][lit]);
 
                     // neighbours: the nearest band inside / outside with width here; beyond the stack, the envelope
                     float aIn = a, aOut = EnvelopeInnerBrightness(s, j);
@@ -353,28 +371,43 @@ namespace Why.Matter
             envelope.AddBand(inner, outer, colsIn, colsOut, id, EnvelopeIntensity, MatterLayout.StripNoise(k));
         }
 
-        /// <summary>Thin red edge lines between the bands (brighter for our lineage).</summary>
+        /// <summary>A strand that leads to a body of ours.</summary>
+        static bool IsLit(MatterBand band) => band.InPath && band.Item.Bound && band.Item.Id != "local_group" || band.Item.Id == "laniakea";
+
+        /// <summary>
+        /// The strands: each body's outer edge, how far from us its matter reaches, from its birth to the present. Those that lead
+        /// to a body of ours are lit, the first of them last, over the others; each leaves the one it was born out of and falls to its
+        /// own size, so that galaxy, cloud, Sun and Earth hang on one line.
+        /// </summary>
         void BuildEdges(MatterLayout layout, Sampled s)
         {
             float y = GraphStyle.MatterY;
             List<LinePoint> pts = new List<LinePoint>(s.U.Count);
-            foreach (MatterBand band in layout.Bands)
+            for (int pass = 0; pass < 2; pass++)
             {
-                pts.Clear();
-                for (int j = 0; j < s.U.Count; j++)
+                foreach (MatterBand band in layout.Bands)
                 {
-                    float u = s.U[j];
-                    if (!band.AliveAt(u)) continue;
-                    float inner = s.Inner[band.Index][j], outer = s.Outer[band.Index][j];
-                    // the edge fades in with the body's formation and out with its end
-                    float presence = band.Ramp(u) * Mathf.Clamp01((outer - inner) / MinFillWidth);
-                    float alpha = band.LineAlpha * presence * MatterLayout.HandoffBias(u, band.HandoffExponent) *
-                                  layout.ExpansionDim(band, u);
-                    pts.Add(new LinePoint(new Vector3(u, y, outer), Tint(alpha), band.LineWidthPx, 0,
-                        band.LineIntensity));
-                }
+                    bool lit = IsLit(band);
+                    if (band.IsRootHome || lit != (pass == 1)) continue;
+                    MatterBand source = lit && band.PathDepth > 0 ? layout.BandOf(layout.Path[band.PathDepth - 1]) : null;
+                    if (source != null && (source.IsRootHome || !IsLit(source))) source = null;
+                    pts.Clear();
+                    for (int j = 0; j < s.U.Count; j++)
+                    {
+                        float u = s.U[j];
+                        if (!band.AliveAt(u)) continue;
+                        float inner = s.Inner[band.Index][j], outer = s.Outer[band.Index][j];
+                        // the edge fades in with the body's formation and out with its end; one that leads to us is lit from the first
+                        float presence = lit && (source != null || u <= band.UFull) ? 1 : band.Ramp(u) * Mathf.Clamp01((outer - inner) / MinFillWidth);
+                        float alpha = (lit ? 1 : QuietAlpha) * presence * MatterLayout.HandoffBias(u, band.HandoffExponent);
+                        if (source != null && pts.Count == 0)
+                            pts.Add(new LinePoint(new Vector3(u, y, s.Outer[source.Index][j]), Tint(alpha), StrandWidthPx, 0, StrandIntensity));
+                        pts.Add(new LinePoint(new Vector3(u, y, outer), Tint(alpha), lit ? StrandWidthPx : QuietWidthPx, 0,
+                            lit ? StrandIntensity : 0.8f));
+                    }
 
-                lines.AddPolyline(pts, band.Id);
+                    lines.AddPolyline(pts, band.Id, lit ? 0.8f : 0);
+                }
             }
         }
 
@@ -507,7 +540,7 @@ namespace Why.Matter
             }
         }
 
-        static void RegisterItems(GraphContext ctx, MatterLayout layout)
+        void RegisterItems(GraphContext ctx, MatterLayout layout)
         {
             float[] inner = new float[layout.Bands.Count], outer = new float[layout.Bands.Count];
             float y = GraphStyle.MatterY;
@@ -521,17 +554,13 @@ namespace Why.Matter
                 Ids = layout.AllIds, Tier = 1
             };
             Anchors.Register(universe);
-            float uUniverse = layout.BigBangArc - UniverseLabelArc;
-            layout.Evaluate(uUniverse, inner, outer, out float so, out float env);
-            AddItemLabel(ctx, universe, new Vector3(uUniverse, y, so + 0.4f * (env - so)),
-                new IdRange(layout.BurstId, layout.RootHome.Id), 36, 14, GraphStyle.Text, root.Icon);
 
             // the envelope item (intergalactic gas): the envelope once it forms. Anchored where it takes over
             // the envelope, labeled a little later where the envelope has widened
             MatterItem gas = layout.EnvelopeItem;
             if (gas != null)
             {
-                layout.Evaluate(layout.EnvelopeItemArc, inner, outer, out so, out env);
+                layout.Evaluate(layout.EnvelopeItemArc, inner, outer, out float so, out float env);
                 Anchor a = new Anchor
                 {
                     Key = "matter:" + gas.Id, Label = gas.DisplayName, Blurb = gas.Blurb, Level = GraphLevel.Matter,
@@ -541,8 +570,7 @@ namespace Why.Matter
                 Anchors.Register(a);
                 float uGas = layout.EnvelopeItemArc - EnvelopeItemLabelArc;
                 layout.Evaluate(uGas, inner, outer, out so, out env);
-                AddItemLabel(ctx, a, new Vector3(uGas, y, so + 0.3f * (env - so)), a.Ids, 16, 12, GraphStyle.TextDim,
-                    gas.Icon);
+                AddItemLabel(ctx, a, new Vector3(uGas, y, so + 0.3f * (env - so)), a.Ids, 16, false, null);
             }
 
             // stacked bands: labeled where they have formed, anchored at their start
@@ -565,8 +593,7 @@ namespace Why.Matter
                 };
                 Anchors.Register(a);
                 float priority = band.IsHomeNow ? 46 : band.InPath ? 36 : 16;
-                AddItemLabel(ctx, a, new Vector3(u, y, rho), IdRange.Single(band.Id), priority, band.InPath ? 14 : 12,
-                    band.InPath ? GraphStyle.Text : GraphStyle.TextDim, item.Icon);
+                AddItemLabel(ctx, a, new Vector3(u, y, rho), IdRange.Single(band.Id), priority, band.InPath, null, MatterBodiesLayer.StandsIn(item.Id));
 
                 // our home bodies again, out in the fan where they have grown and thinned, with the density of
                 // their own region so the gaps between the contours read as orders of magnitude
@@ -578,23 +605,9 @@ namespace Why.Matter
                 if (uFan <= GraphStyle.HandoffFadeStartArc || uFan >= band.UFull) continue;
                 layout.Evaluate(uFan, inner, outer, out _, out _);
                 string richDensity = MatterLayout.DensityText(band.OwnDensity, true);
-                string fanText = richDensity == null ? a.Label
-                    : a.Label + "  <size=80%><alpha=#AA>" + richDensity + "</size>";
+                string fanText = richDensity == null ? a.Label : a.Label + "  <alpha=#99>" + richDensity;
                 AddItemLabel(ctx, a, new Vector3(uFan, y, 0.5f * (inner[band.Index] + outer[band.Index])),
-                    IdRange.Single(band.Id), priority - 4, 13, GraphStyle.TextDim, item.Icon, fanText);
-
-                // icon-only markers further along the fan (low priority: they appear as space allows), so every
-                // contour can be told apart wherever the eye lands
-                foreach (double markYa in IconMarkYearsAgo)
-                {
-                    float uMark = DeepTime.Arc(markYa);
-                    if (uMark <= GraphStyle.HandoffFadeStartArc || Mathf.Abs(uMark - uFan) < IconMarkMinGap) continue;
-                    // only where the band has opened up enough to hold an icon
-                    if (uMark > band.UBranch - 0.6f * band.BranchLength || uMark >= band.UFull) continue;
-                    layout.Evaluate(uMark, inner, outer, out _, out _);
-                    AddItemLabel(ctx, a, new Vector3(uMark, y, 0.5f * (inner[band.Index] + outer[band.Index])),
-                        IdRange.Single(band.Id), IconMarkPriority, 12, GraphStyle.TextDim, item.Icon, "");
-                }
+                    IdRange.Empty, priority - 4, false, fanText);
             }
 
             // the whole lineage, for the director
@@ -610,31 +623,30 @@ namespace Why.Matter
         }
 
         /// <summary>
-        /// Item label with the item's icon; it brightens only when the item's own geometry is highlighted.
-        /// <paramref name="text"/> overrides the anchor's name ("" = icon only).
+        /// A body's or a region's name on the fan: while it is pointed at and up close, not in the views where the body itself stands
+        /// (<see cref="MatterBodiesLayer"/> names it). <paramref name="text"/> overrides the anchor's name.
         /// </summary>
-        static void AddItemLabel(GraphContext ctx, Anchor a, Vector3 data, IdRange ownIds, float priority, float size,
-            Color color, string icon, string text = null)
+        void AddItemLabel(GraphContext ctx, Anchor a, Vector3 data, IdRange ids, float priority, bool main, string text, string[] not = null)
         {
-            // an icon-only marker sits right on its strand and uses the brighter text colour (no words beside it)
-            bool iconOnly = text != null && text.Length == 0;
-            ctx.Labels.Add(new LabelSpec
+            names.Fine(ctx, new LabelSpec
             {
                 Text = text ?? a.Label,
-                Icon = string.IsNullOrEmpty(icon) ? null : icon,
                 Data = data,
                 Priority = priority,
-                SizePx = size,
-                Color = iconOnly ? GraphStyle.Text : color,
-                Align = iconOnly ? TextAlignmentOptions.Center : TextAlignmentOptions.Left,
-                PixelOffset = iconOnly ? Vector2.zero : new Vector2(6, 8),
+                SizePx = main ? 15 : 14,
+                Color = main ? GraphStyle.Text : Quiet,
+                Align = TextAlignmentOptions.Left,
+                PixelOffset = new Vector2(6, 8),
                 AnchorKey = a.Key,
                 HandoffFade = true,
-                Ids = ownIds
-            });
+                Ids = ids
+            }, not);
         }
 
-        static void RegisterEpochs(GraphContext ctx, List<EpochMark> marks)
+        /// <summary>Text a step back from the names, still easy to read over the fan.</summary>
+        static readonly Color Quiet = new Color(0.82f, 0.82f, 0.85f);
+
+        void RegisterEpochs(GraphContext ctx, List<EpochMark> marks)
         {
             foreach (EpochMark mark in marks)
             {
@@ -650,23 +662,44 @@ namespace Why.Matter
 
                 // moments the clock cannot resolve say how long after the Big Bang they happened
                 double after = e.AfterBigBangYears ?? 0;
-                string text = mark.AtBigBang && after > 0 ? a.Label + ", " + SinceBigBang(after) : a.Label;
-                bool plated = mark.AtBigBang && mark.LabelOffsetY > 0 && mark.LabelOffsetY <= BigBangPlateTopPx;
-                ctx.Labels.Add(new LabelSpec
+                string name = PlainNames.TryGetValue(e.Id, out string plain) ? plain : a.Label;
+                bool ladder = mark.AtBigBang;
+                if (ladder && after > 0) name += "  <color=#CF8570>" + SinceBigBang(after) + "</color>";
+                bool first = e.Id == "big_bang";
+                if (first)
                 {
-                    Text = text,
-                    Data = new Vector3(mark.U, GraphStyle.MatterY, EpochRho),
-                    Priority = tier == 1 ? 28 : tier == 2 ? 12 : 5,
-                    SizePx = tier == 1 ? 13 : tier == 2 ? 12 : 11,
-                    Color = GraphStyle.TextDim,
-                    Align = TextAlignmentOptions.Right,
-                    PixelOffset = new Vector2(-6, mark.LabelOffsetY),
-                    Plate = plated ? BigBangPlate : default,
-                    AnchorKey = a.Key,
-                    Ids = a.Ids
-                });
+                    names.Own(ctx, new LabelSpec
+                    {
+                        Text = name, Data = new Vector3(mark.U, GraphStyle.MatterY, 0), Priority = 58, SizePx = EpochPx + 1, Color = GraphStyle.Text,
+                        Align = TextAlignmentOptions.Center, PixelOffset = new Vector2(4, -26), AnchorKey = a.Key, Ids = a.Ids
+                    }, "overview");
+                }
+
+                // the first moments stand in a ladder beside the Big Bang; every later one over its tick on the axis, or under it
+                // in the views where life's and our own line run close above
+                bool under = UnderTheAxis.Contains(e.Id);
+                LabelSpec Label() => new LabelSpec
+                {
+                    Text = name, Data = new Vector3(mark.U, GraphStyle.MatterY, ladder || under ? EpochRho : TickOuter),
+                    Priority = first ? 58 : tier == 1 ? 34 : tier == 2 ? 26 : 20, SizePx = first ? EpochPx + 2 : under ? 14 : EpochPx,
+                    Color = first ? GraphStyle.Text : Quiet, Align = ladder || under ? TextAlignmentOptions.Right : TextAlignmentOptions.Left,
+                    PixelOffset = ladder ? new Vector2(-10, mark.LabelOffsetY + LadderFoot) : under ? new Vector2(-6, 0) : new Vector2(-2, 17),
+                    AnchorKey = a.Key, Ids = a.Ids
+                };
+                bool shown = EpochViews.TryGetValue(e.Id, out string[] views);
+                LabelSpec label = shown ? names.Own(ctx, Label(), views) : null;
+                if (ladder)
+                {
+                    label ??= names.Fine(ctx, Label(), null, "cosmos");
+                    names.Bare(label);
+                }
+                else if (!SaidByLife.TryGetValue(e.Id, out string[] life)) names.Fine(ctx, Label(), views);
+                else names.Fine(ctx, Label(), life);
             }
         }
+
+        /// <summary>The ladder begins this far over the axis (px), clear of the axis's own first mark.</summary>
+        const float LadderFoot = 42;
 
         /// <summary>Time after the Big Bang for a label, e.g. "10^-36 s", "3 min", "380,000 years".</summary>
         static string SinceBigBang(double years)
@@ -685,8 +718,9 @@ namespace Why.Matter
         public override void Upload(GraphContext ctx)
         {
             if (lines == null) return;
+            names.ShadeWith(AddMesh, "NamesOfMatter", GraphMaterials.QueueMatter + 2, MatterBodies.NameShade);
 
-            envelopeMat = GraphMaterials.Surface(GraphStyle.Matter, 1f, GraphMaterials.QueueMatter, false,
+            envelopeMat = GraphMaterials.Surface(Ground, 1f, GraphMaterials.QueueMatter, false,
                 EnvelopeRhoFade, EnvelopeNoiseScale);
             envelopeMat.SetFloat("_EdgeSoft", 0f);
             envelopeMat.SetFloat("_NoiseContrast", 2f);
@@ -694,15 +728,20 @@ namespace Why.Matter
             GraphMaterials.FadeBeforeHumanBranch(envelopeMat);
             AddMesh("MatterEnvelope", envelope.ToMesh("MatterEnvelope"), envelopeMat);
 
-            fillMat = GraphMaterials.Surface(GraphStyle.Matter, 1f, GraphMaterials.QueueMatter, false, 0f, 3f);
+            fillMat = GraphMaterials.Surface(Ground, 1f, GraphMaterials.QueueMatter, false, 0f, 3f);
             // no edge softening: the density profile is continuous across the halves and the bands already
             fillMat.SetFloat("_EdgeSoft", 0f);
             GraphMaterials.FadeBeforeHumanBranch(fillMat);
             AddMesh("MatterBands", fills.ToMesh("MatterBands"), fillMat);
 
-            lineMat = GraphMaterials.Line(GraphStyle.Matter, 1f, GraphMaterials.QueueMatter + 1, true, 0f, 1f);
-            GraphMaterials.FadeBeforeHumanBranch(lineMat);
-            AddMesh("MatterLines", lines.ToMesh("MatterLines"), lineMat);
+            lineMat = MoteMaterials.Strands(GraphMaterials.QueueMatter + 1);
+            if (lineMat != null)
+            {
+                lineMat.SetColor("_Color", Strand);
+                lineMat.SetFloat("_Flow", 1.1f);
+                GraphMaterials.FadeBeforeHumanBranch(lineMat);
+                AddMesh("MatterLines", lines.ToMesh("MatterLines"), lineMat);
+            }
 
             Highlighter.SetPersistent("matter", new[] { (Layout.PathIds, LineageGlow) });
 
@@ -711,10 +750,13 @@ namespace Why.Matter
             lines = null;
         }
 
+        public override void OnFocus(ViewPreset preset) => names.OnFocus(preset);
+
         /// <summary>Level of detail: the wide envelope recedes when the camera comes close.</summary>
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
             if (envelopeMat == null || rig == null) return;
+            names.Tick(ctx, rig);
 
             // emphasis: life-focused views dim the red layer, unless the director points at matter
             float target = 1f;
@@ -728,10 +770,10 @@ namespace Why.Matter
             if (Mathf.Abs(lod - envelopeLod) < 0.01f && Mathf.Abs(next - emphasis) < 1e-3f) return;
             envelopeLod = lod;
             emphasis = next;
-            GraphMaterials.SetAlpha(envelopeMat, lod * emphasis);
-            GraphMaterials.SetAlpha(fillMat, emphasis);
+            GraphMaterials.SetAlpha(envelopeMat, lod * emphasis * EnvelopeShare);
+            GraphMaterials.SetAlpha(fillMat, emphasis * FillShare);
             // our lineage and the contours dim less: the strands stay readable
-            GraphMaterials.SetAlpha(lineMat, Mathf.Lerp(LineEmphasisFloor, 1f, emphasis));
+            if (lineMat != null) GraphMaterials.SetAlpha(lineMat, Mathf.Lerp(LineEmphasisFloor, 1f, emphasis));
         }
 
         static Color32 Tint(float alpha) => new Color32(255, 255, 255, (byte)Mathf.Clamp(alpha * 255f, 0, 255));

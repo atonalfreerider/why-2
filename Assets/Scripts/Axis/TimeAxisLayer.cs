@@ -278,25 +278,25 @@ namespace Why.Axis
                     return new TickStyle
                     {
                         Length = 0.07f, WidthPx = 1.4f, Alpha = 0.85f, Intensity = 1.2f, Color = GraphStyle.Axis,
-                        LabelSize = 12.5f, LabelColor = GraphStyle.Text
+                        LabelSize = 16f, LabelColor = GraphStyle.Text
                     };
                 case TickClass.Medium:
                     return new TickStyle
                     {
                         Length = 0.045f, WidthPx = 1.1f, Alpha = 0.6f, Intensity = 1f, Color = GraphStyle.Axis,
-                        LabelSize = 11f, LabelColor = GraphStyle.TextDim
+                        LabelSize = 14f, LabelColor = GraphStyle.Text
                     };
                 case TickClass.Minor:
                     return new TickStyle
                     {
                         Length = 0.03f, WidthPx = 1f, Alpha = 0.45f, Intensity = 1f, Color = GraphStyle.Axis,
-                        LabelSize = 10.5f, LabelColor = GraphStyle.TextDim
+                        LabelSize = 14f, LabelColor = GraphStyle.TextDim
                     };
                 default:
                     return new TickStyle
                     {
                         Length = 0.02f, WidthPx = 1f, Alpha = 0.6f, Intensity = 1f, Color = GraphStyle.AxisDim,
-                        LabelSize = 10f,
+                        LabelSize = 14f,
                         LabelColor = new Color(GraphStyle.TextDim.r, GraphStyle.TextDim.g, GraphStyle.TextDim.b, 0.75f)
                     };
             }

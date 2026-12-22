@@ -29,6 +29,8 @@ namespace Why.Humans.Social
         const float ShowSpeed = 1.5f;
         const string UsRegion = "us";
 
+        readonly LineMeshBuilder tethers = new LineMeshBuilder(); // one for all clouds: they are placed anew on every frame of a flight
+
         sealed class RegionCloud
         {
             public int Region;
@@ -206,7 +208,7 @@ namespace Why.Humans.Social
             double now = DeepTime.NowYear;
             foreach (var c in clouds)
             {
-                var tb = new LineMeshBuilder();
+                tethers.Clear();
                 Vector3 band = lines.RegionNow[c.Region];
                 Vector3 w0 = GraphWarp.ToWorld(c.Data), w1 = GraphWarp.ToWorld(c.Data + new Vector3(0, 0, Mathf.Max(.01f, band.z)));
                 c.Radius = Mathf.Clamp(Vector3.Distance(w0, w1) * .9f, .02f, Vector3.Distance(w0, GraphWarp.ToWorld(c.Data + new Vector3(0, GraphStyle.SmvHeight, 0))) * .8f);
@@ -222,9 +224,9 @@ namespace Why.Humans.Social
                 {
                     if (!p.Alive(now) || !lines.Ends.TryGetValue(p.Index, out Vector3 end)) continue;
                     Color col = SocialPeople.White; col.a = .08f + .25f * p.Fame;
-                    tb.AddSegment(GraphWarp.ToWorld(end), w0 + Spread(p.Layout) * c.Radius, col, .6f, 0, 0, 1.2f);
+                    tethers.AddSegment(GraphWarp.ToWorld(end), w0 + Spread(p.Layout) * c.Radius, col, .6f, 0, 0, 1.2f);
                 }
-                Replace(c.Tethers, tb);
+                Replace(c.Tethers, tethers);
             }
             labelSystem?.MarkDirty();
         }

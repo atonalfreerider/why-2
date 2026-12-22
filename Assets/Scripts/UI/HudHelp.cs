@@ -9,8 +9,8 @@ namespace Why.UI
     /// The controls sheet (H or ?): a centered panel of columns over a dimmed backdrop (two in the universe,
     /// three in the economy, whose third lists its views); on a portrait screen the columns stack into one.
     /// Views are listed from the preset catalog, so new presets appear automatically: the universe's numbered
-    /// ones, and every one of the economy's, by chapter (most have no key, so the sheet is where a viewer
-    /// learns they exist). Closes with H, ?, Esc or a click outside.
+    /// ones (its time track names them all), and every one of the economy's, by chapter (most have no key, so the
+    /// sheet is where a viewer learns they exist). Closes with H, ?, Esc or a click outside.
     /// </summary>
     public sealed class HudHelp
     {
@@ -27,6 +27,9 @@ namespace Why.UI
         readonly TextMeshProUGUI hint;
         readonly Vector2 hintSize;
         readonly float columnsTop, leftHeight, rightHeight, viewsHeight;
+
+        /// <summary>The least letters of the sheet: its headings and the way out.</summary>
+        static float Small => GraphScene.IsEconomy || GraphScene.IsPersonal ? HudKit.SizeSmall : HudKit.SizeBody;
 
         /// <summary>True while the sheet is open (or opening).</summary>
         public bool Open => fade.Shown;
@@ -47,14 +50,15 @@ namespace Why.UI
                 Show(false);
             });
 
-            panel = HudKit.FramedPanel(root, "Panel", 0.94f, true);
+            // over the universe's bright lines and names less would let them through the sheet's own words
+            panel = HudKit.FramedPanel(root, "Panel", GraphScene.IsEconomy || GraphScene.IsPersonal ? 0.94f : 1f, true);
 
             TextMeshProUGUI title = HudKit.Line(panel, "Title", "Exploring the graph", HudKit.SizeTitle,
                 GraphStyle.Text, FontStyles.Bold);
             Vector2 titleSize = HudKit.FitText(title);
             HudKit.PlaceTopLeft(title.rectTransform, PanelPad, PanelPad - 4, titleSize);
 
-            hint = HudKit.Line(panel, "Hint", "H, ? or Esc to close", HudKit.SizeSmall, HudKit.TextFaint,
+            hint = HudKit.Line(panel, "Hint", "H, ? or Esc to close", Small, HudKit.TextFaint,
                 FontStyles.Normal, TextAlignmentOptions.TopRight);
             hintSize = HudKit.FitText(hint);
 
@@ -69,9 +73,8 @@ namespace Why.UI
                 Row("Scroll", "zoom toward the cursor"),
                 Row("W A S D   Q E", "move"),
                 Row("+   -", "zoom in / out"),
-                Row("Tab", GraphScene.IsEconomy ? "on to your life story (or use the bottom bar)"
-                    : GraphScene.IsPersonal ? "back to the universe (or use the bottom bar)"
-                    : "on to the economy (or use the bottom bar)"),
+                Row("Tab", GraphScene.IsEconomy || GraphScene.IsPersonal ? "back to the universe (or use the bottom bar)"
+                    : "to the present, and back to where you were"),
             });
             if (GraphScene.IsEconomy)
             {
@@ -101,6 +104,17 @@ namespace Why.UI
                     Row("H   ?", "this help"),
                     Row("G", "scale probe: point at the red layer to read metres from us and metres per unit"),
                     Row("F3", "frame rate and build stats"),
+                }),
+                Section("In the present", new[]
+                {
+                    Row("Space", "the next of its three questions: where, why, what next"),
+                    Row("T", "show me around, in ten short stops"),
+                    Row("1 – 5", "one subject each: people, money, power, attention, future"),
+                    Row("Drag the ring", "the sea rises to an amount of money: whoever is still dry owns more"),
+                    Row("Place me", "where you stand; then pull the ring to where you want to stand"),
+                    Row("Click", "who or what it is; click twice to go there"),
+                    Row("/", "find a land, a city, a company, a name"),
+                    Row("0", "all the lands"),
                 }),
             });
 
@@ -293,7 +307,8 @@ namespace Why.UI
 
             List<(string, string)> rows = new List<(string, string)>();
             foreach ((int order, int index, string key, string title) in numbered) rows.Add((key, title));
-            rows.Add(("Bottom bar", "every view, including the unnumbered ones"));
+            rows.Add(("Time track", "every view: click a name, a mark or a moment on the line, or drag along it"));
+            rows.Add(("At the frontier", "1 to 5 are its own; the other numbers still lead back"));
             return rows.ToArray();
         }
 
@@ -303,7 +318,7 @@ namespace Why.UI
             float y = 0;
             foreach ((string heading, (string key, string action)[] rows) in sections)
             {
-                TextMeshProUGUI h = HudKit.Line(column, heading, heading.ToUpperInvariant(), HudKit.SizeSmall - 1,
+                TextMeshProUGUI h = HudKit.Line(column, heading, heading.ToUpperInvariant(), Small == HudKit.SizeBody ? Small : Small - 1,
                     HudKit.TextFaint, FontStyles.Bold);
                 h.characterSpacing = 12;
                 Vector2 hs = HudKit.FitText(h);

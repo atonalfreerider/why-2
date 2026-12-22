@@ -1,36 +1,28 @@
-using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
+using TMPro;
 using UnityEngine;
 using Debug = UnityEngine.Debug;
 
 namespace Why.Life
 {
     /// <summary>
-    /// GREEN overlay on the tree of life: calories flowing up the food chain. The tree orders its branches by
-    /// food chain (top predators inside, our own lineage innermost); this layer draws the relationship that
-    /// ordering stands for - every level of the chain lives on the calories of the level beneath it, and only
-    /// roughly 10% of them pass each step up (Lindeman's ecological efficiency; the rest is spent as heat and
-    /// waste).
+    /// The food chain, standing on the tree of life at three moments of its history: a pyramid of living points for each
+    /// (<see cref="FoodPyramid"/>), plants below, plant eaters on them, hunters on top, each step a tenth of the one it lives on,
+    /// because only about 10% of the energy passes a step up (Lindeman's ecological efficiency; the rest leaves as heat).
     ///
-    /// At a few moments of the history of life (<see cref="Slices"/>) a chain of representative lineages is
-    /// picked - producers, herbivores, predators, top predators - and an arc of energy is drawn from each level
-    /// to the next, between the actual branches of the tree at that time. Arcs rise above the life plane as
-    /// bridges, shrink about tenfold in width and dim with every step, and carry the causal flow pulse from
-    /// prey to predator, so the pulses travel inward, toward the inner track and our lineage.
+    /// Trophic levels come from life_traits.json: a family's level is its role and trophic level t (see <see cref="LevelOf"/>), and a
+    /// lineage at a moment takes the dominant level of the families descending from it. The families that stand for each step
+    /// (<see cref="Slices"/>) are hand-picked textbook food chains of each age; each is checked against the data when the layer
+    /// builds (dominant level, levels rising along the chain) and skipped if it fails.
     ///
-    /// Trophic levels come from life_traits.json: a family's level is its role and trophic level t (see
-    /// <see cref="LevelOf"/>), and a lineage at a moment takes the dominant level of the families descending
-    /// from it. The representatives are hand-picked textbook food chains of each age; each is checked against
-    /// the data when the layer builds (dominant level, levels rising along the chain) and skipped if it fails.
-    ///
-    /// Shown in the life views (life, complex life, mammals, or the lens unrolled over one of the slices) and
-    /// faded out elsewhere, unless the director points at it.
+    /// A view shows the pyramids it has room for (<see cref="Spots"/>); while the tour points at them their steps carry the names of
+    /// those families instead of plants, plant eaters and hunters.
     /// </summary>
     public sealed class TrophicFlowLayer : GraphLayer
     {
-        /// <summary>Highlight ids of the calorie arcs: 16 per slice from here (unused by the other layers of the graph).</summary>
+        /// <summary>Highlight ids of the food chains: 16 per slice from here (unused by the other layers of the graph).</summary>
         public const int IdBase = 50_000;
 
         const int IdsPerSlice = 16;
@@ -38,15 +30,8 @@ namespace Why.Life
         // trophic levels (Lindeman): producers, primary consumers, secondary consumers, top predators
         const int Producers = 0, Herbivores = 1, Predators = 2, TopPredators = 3, LevelCount = 4;
 
-        static readonly string[] LevelNames = { "producers", "herbivores & filter feeders", "predators", "top predators" };
-        static readonly string[] LevelShort = { "producers", "herbivores", "predators", "top predators" };
-
         /// <summary>Consumers below this trophic level (carnivorous plants, mixotrophs) are not a clean level.</summary>
         const float ConsumerMinT = 2f;
-
-        /// <summary>The plate behind each slice's title (the universe's label plate, as BandAnnotations' and TimeAxisLayer's):
-        /// the calorie arcs' hooks crossed "Calories flow upward".</summary>
-        static readonly Color TitlePlate = new Color(0.02f, 0.027f, 0.047f, 0.92f);
 
         /// <summary>Consumers below this trophic level are primary consumers (herbivores, filter feeders).</summary>
         const float HerbivoreMaxT = 2.5f;
@@ -63,23 +48,42 @@ namespace Why.Life
         /// <summary>Share of the energy passed from one trophic level to the next (roughly 10%).</summary>
         const float Efficiency = 0.1f;
 
-        // geometry: arcs are bridges above the life plane, higher for longer spans (but below the human layer)
-        const int ArcSamples = 48;
-        const float ArcLift = 0.08f, ArcLiftPerRho = 0.22f, ArcLiftMax = 0.33f;
+        /// <summary>How far the eye looks down on a pyramid (degrees), and its names.</summary>
+        const float Above = 27, NamePx = 15, NameGapPx = 27, NameRowPx = 27;
 
-        // width of the first arc (the producers' energy); every further step is about ten times thinner, with a
-        // hairline floor so the last step stays visible from afar (close up the world width dominates)
-        const float ArcWidthWorld = 0.04f, ArcWidthPx = 7f, HairlinePx = 1f;
-        const float ArcAlpha = 0.85f;
+        static readonly string[] StepNames = { "Plants", "Plant eaters", "Hunters" };
 
-        // flow pulses along the arcs: pulses per data unit, speed, and at least this many on a short arc
-        const float FlowFreq = 4f, FlowSpeed = 0.9f, MinPulses = 2f;
+        /// <summary>A pyramid in a view: it stands on the tree's edge at its time, its radius and its shift from there in pixels, on a
+        /// narrow screen and on a wide one, and whether its steps are named (the others only while the tour points at them).</summary>
+        readonly struct Spot
+        {
+            public readonly string View, Slice;
+            public readonly float Px;
+            public readonly Vector2 Wide, Narrow;
+            public readonly bool Named;
 
-        const float EmphasisSpeed = 1.6f;
-        const float LabelsBelow = 0.35f;
+            public Vector2 Shift => ScreenLayout.IsPortrait ? Narrow : Wide;
 
-        /// <summary>The views the calorie flow belongs to (besides a lens unrolled over one of the slices).</summary>
-        static readonly string[] Views = { "life", "complex_life", "mammals" };
+            public Spot(string view, string slice, float px, float x, float y, bool named, float? narrowY = null)
+            {
+                View = view;
+                Slice = slice;
+                Px = px;
+                Wide = new Vector2(x, y);
+                Narrow = new Vector2(x, narrowY ?? y);
+                Named = named;
+            }
+        }
+
+        static readonly Spot[] Spots =
+        {
+            new Spot("life", "devonian", 72, -100, 42, true, 78),
+            new Spot("complex_life", "devonian", 92, -34, 50, true),
+            new Spot("complex_life", "jurassic", 60, -14, 34, false, -16),
+            new Spot("complex_life", "miocene", 54, 0, 30, false),
+            new Spot("mammals", "jurassic", 96, -46, 56, true, 26),
+            new Spot("mammals", "miocene", 68, 0, 36, false)
+        };
 
         /// <summary>One link of a food chain: a leaf family whose lineage at the slice stands for its level.</summary>
         readonly struct Rep
@@ -142,13 +146,19 @@ namespace Why.Life
 
         public override int Order => 31; // the first build tier after LifeLayer's (everything below 30 builds at once)
 
-        LineMeshBuilder lines;
-        Material lineMat;
-        MeshRenderer lineRenderer;
-        readonly List<LabelSpec> labels = new List<LabelSpec>();
-        float emphasis = -1;
+        sealed class Pyramid
+        {
+            public string Slice;
+            public IdRange Ids;
+            public Vector3 At;
+            public MoteMeshBuilder Points;
+            public Standing Standing;
+            public Spot? Now;
+            public readonly LabelSpec[] Plain = new LabelSpec[FoodPyramid.Steps], Own = new LabelSpec[FoodPyramid.Steps];
+        }
 
-        static IdRange AllIds => new IdRange(IdBase, IdBase + Slices.Length * IdsPerSlice - 1);
+        readonly List<Pyramid> pyramids = new List<Pyramid>();
+        ViewWatch watch;
 
         static IdRange SliceIds(int s) => new IdRange(IdBase + s * IdsPerSlice, IdBase + (s + 1) * IdsPerSlice - 1);
 
@@ -187,9 +197,7 @@ namespace Why.Life
             }
 
             // --- one food chain per slice ---
-            lines = new LineMeshBuilder(Slices.Length * LevelCount * (ArcSamples + 2));
             List<Endpoint> chain = new List<Endpoint>(LevelCount);
-            List<LinePoint> pts = new List<LinePoint>(ArcSamples + 1);
             for (int s = 0; s < Slices.Length; s++)
             {
                 Slice slice = Slices[s];
@@ -200,8 +208,7 @@ namespace Why.Life
                     continue;
                 }
 
-                // a food chain at the depth of a mass extinction would stand on a collapsed tree (its arcs still follow the
-                // narrowed branches): keep the slices outside the dips
+                // a food chain at the depth of a mass extinction would stand on a collapsed tree: keep the slices outside the dips
                 float standing = life.Extinctions.B(u);
                 if (standing < 0.99f)
                 {
@@ -212,14 +219,6 @@ namespace Why.Life
                 ResolveChain(tree, life, counts, slice, u, chain);
                 if (chain.Count < 2) continue;
 
-                IdRange ids = SliceIds(s);
-                float lowest = float.MaxValue, highest = float.MinValue, topLift = 0;
-                foreach (Endpoint e in chain)
-                {
-                    lowest = Mathf.Min(lowest, e.Rho);
-                    highest = Mathf.Max(highest, e.Rho);
-                }
-
                 Anchor anchor = new Anchor
                 {
                     Key = "trophic:" + slice.Id,
@@ -229,47 +228,38 @@ namespace Why.Life
                     YearsAgo = slice.YearsAgo,
                     EndYearsAgo = slice.YearsAgo,
                     Y = GraphStyle.LifeY,
-                    Rho = 0.5f * (lowest + highest),
-                    Ids = ids,
+                    Rho = life.EdgeRho(u),
+                    Ids = SliceIds(s),
                     Tier = 2
                 };
                 Anchors.Register(anchor);
 
-                // arcs: from each level to the next, the energy that reaches the upper level
-                for (int k = 0; k + 1 < chain.Count; k++)
+                Pyramid p = new Pyramid { Slice = slice.Id, Ids = anchor.Ids, At = anchor.Data, Points = new MoteMeshBuilder(6000) };
+                FoodPyramid.Build(p.Points, anchor.Ids.Min, 40 + s);
+                for (int step = 0; step < FoodPyramid.Steps; step++)
                 {
-                    Endpoint a = chain[k], b = chain[k + 1];
-                    float energy = Mathf.Pow(Efficiency, b.Level - chain[0].Level - 1); // 1 for the first step
-                    float lift = Mathf.Min(ArcLiftMax, ArcLift + ArcLiftPerRho * Mathf.Abs(a.Rho - b.Rho));
-                    topLift = Mathf.Max(topLift, lift);
-                    float length = AddArc(pts, u, a.Rho, b.Rho, lift, energy);
-                    // at least a couple of pulses on every arc, however short
-                    float phasePerUnit = Mathf.Max(1f, MinPulses / (FlowFreq * Mathf.Max(length, 1e-3f)));
-                    lines.AddFlowPath(pts, ids.Min + k, phasePerUnit, 0.37f * s + 0.23f * k);
-
-                    labels.Add(Label(ctx, StepText(chain, k), new Vector3(u, GraphStyle.LifeY + lift, 0.5f * (a.Rho + b.Rho)),
-                        k == 0 ? 15 : 14, 11.5f, GraphStyle.TextDim, new Vector2(0, 8), TMPro.TextAlignmentOptions.Center,
-                        anchor));
+                    p.Plain[step] = Name(ctx, StepNames[step], anchor);
+                    if (step < chain.Count) p.Own[step] = Name(ctx, Sentence(chain[step].Name), anchor);
                 }
 
-                // the representatives: a bright dot on their branch, named with their level
-                for (int k = 0; k < chain.Count; k++)
-                {
-                    Endpoint e = chain[k];
-                    float energy = Mathf.Pow(Efficiency, e.Level - chain[0].Level); // the energy held at this level
-                    Vector3 at = new Vector3(u, GraphStyle.LifeY, e.Rho);
-                    lines.AddSegment(at, at + new Vector3(0, 0.01f, 0), Tint(1f), 5f, 0f, ids.Max,
-                        1.2f + 1.8f * Mathf.Sqrt(energy));
-                    labels.Add(Label(ctx, $"{LevelNames[e.Level]}: {e.Name}", at, 18, 12, GraphStyle.Text,
-                        new Vector2(6, -12), TMPro.TextAlignmentOptions.Left, anchor));
-                }
-
-                labels.Add(Label(ctx, anchor.Label, new Vector3(u, GraphStyle.LifeY + topLift + 0.05f, anchor.Rho), 26, 13,
-                    GraphStyle.Text, new Vector2(0, 10), TMPro.TextAlignmentOptions.Center, anchor, TitlePlate));
+                pyramids.Add(p);
             }
 
-            Debug.Log($"[Why] TrophicFlowLayer.Prepare {sw.ElapsedMilliseconds} ms ({lines.PolylineCount} lines)");
+            Debug.Log($"[Why] TrophicFlowLayer.Prepare {sw.ElapsedMilliseconds} ms ({pyramids.Count} food chains)");
         }
+
+        static LabelSpec Name(GraphContext ctx, string text, Anchor anchor)
+        {
+            LabelSpec label = new LabelSpec
+            {
+                Text = text, Data = anchor.Data, Priority = 58, SizePx = NamePx, Color = ViewNames.Bright, Align = TextAlignmentOptions.Right, AnchorKey = anchor.Key, Ids = anchor.Ids, HandoffFade = true,
+                Hidden = true
+            };
+            ctx.Labels.Add(label);
+            return label;
+        }
+
+        static string Sentence(string s) => string.IsNullOrEmpty(s) ? s : char.ToUpperInvariant(s[0]) + s.Substring(1);
 
         /// <summary>
         /// Trophic level of a family (-1 = not on the grazing chain). Producers by role; consumers by their
@@ -339,43 +329,6 @@ namespace Why.Life
             }
         }
 
-        /// <summary>
-        /// Fills pts with one arc at arc u from radius rhoA up over the life plane to rhoB; brighter and wider
-        /// for more energy. Returns its length in data units.
-        /// </summary>
-        static float AddArc(List<LinePoint> pts, float u, float rhoA, float rhoB, float lift, float energy)
-        {
-            pts.Clear();
-            float widthPx = HairlinePx + ArcWidthPx * energy;
-            float widthWorld = ArcWidthWorld * energy;
-            float intensity = 1.2f + 1.8f * Mathf.Sqrt(energy);
-            float length = 0;
-            Vector3 prev = Vector3.zero;
-            for (int i = 0; i <= ArcSamples; i++)
-            {
-                float t = i / (float)ArcSamples;
-                float bridge = Mathf.Sin(Mathf.PI * t);
-                Vector3 p = new Vector3(u, GraphStyle.LifeY + lift * bridge, Mathf.Lerp(rhoA, rhoB, t));
-                if (i > 0) length += Vector3.Distance(prev, p);
-                prev = p;
-                // the arc emerges from the branches and is brightest in flight
-                pts.Add(new LinePoint(p, Tint(ArcAlpha * (0.55f + 0.45f * bridge)), widthPx, widthWorld, intensity));
-            }
-
-            return length;
-        }
-
-        /// <summary>"producers → herbivores: ~10% of the energy", then "~10% again, ~1% of the producers' energy".</summary>
-        static string StepText(List<Endpoint> chain, int k)
-        {
-            Endpoint a = chain[k], b = chain[k + 1];
-            string step = Percent(Mathf.Pow(Efficiency, b.Level - a.Level));
-            string head = $"{LevelShort[a.Level]} → {LevelShort[b.Level]}: ~{step}";
-            if (k == 0) return head + " of the energy";
-            string total = Percent(Mathf.Pow(Efficiency, b.Level - chain[0].Level));
-            return $"{head} again, ~{total} of the {LevelShort[chain[0].Level]}' energy";
-        }
-
         static string Blurb(Slice slice, List<Endpoint> chain)
         {
             string lowest = chain[0].Name, top = chain[chain.Count - 1].Name;
@@ -391,80 +344,80 @@ namespace Why.Life
 
         static string Percent(float share) => (share * 100f).ToString("0.###", CultureInfo.InvariantCulture) + "%";
 
-        static LabelSpec Label(GraphContext ctx, string text, Vector3 data, float priority, float sizePx, Color color,
-            Vector2 offset, TMPro.TextAlignmentOptions align, Anchor anchor, Color plate = default)
-        {
-            LabelSpec spec = new LabelSpec
-            {
-                Text = text,
-                Data = data,
-                Priority = priority,
-                SizePx = sizePx,
-                Color = color,
-                PixelOffset = offset,
-                Align = align,
-                AnchorKey = anchor.Key,
-                Ids = anchor.Ids,
-                HandoffFade = true,
-                Plate = plate,
-                Hidden = true // the graph opens on the overview; Tick shows them in the life views
-            };
-            ctx.Labels.Add(spec);
-            return spec;
-        }
-
         public override void Upload(GraphContext ctx)
         {
-            if (lines == null) return;
-            if (lines.PolylineCount > 0)
+            foreach (Pyramid p in pyramids)
             {
-                lineMat = GraphMaterials.Line(GraphStyle.Life, 1f, GraphMaterials.QueueLife + 2, true, 0f, 1f);
-                lineMat.SetFloat("_FlowFreq", FlowFreq);
-                lineMat.SetFloat("_FlowSpeed", FlowSpeed);
-                GraphMaterials.FadeBeforeHumanBranch(lineMat);
-                GraphMaterials.SetAlpha(lineMat, 0f);
-                lineRenderer = AddMesh("TrophicFlow", lines.ToMesh("TrophicFlow"), lineMat);
-                lineRenderer.enabled = false;
+                Material material = MoteMaterials.Motes(GraphMaterials.QueueLife + 4);
+                if (material == null) return;
+                p.Standing = new Standing(AddMesh("Food chain " + p.Slice, p.Points.ToMesh("Food chain " + p.Slice, new Bounds(Vector3.zero, Vector3.one * 6)), material), material);
+                p.Points = null;
             }
-
-            lines = null;
         }
 
-        /// <summary>Emphasis: full in the life views (or while the director points at it), faded out elsewhere.</summary>
+        public override void OnFocus(ViewPreset preset)
+        {
+            if (preset == null) return;
+            WarpState warp = preset.Warp();
+            string view = ViewNames.Like(preset);
+            foreach (Pyramid p in pyramids)
+            {
+                p.Now = null;
+                foreach (Spot spot in Spots)
+                    if (spot.View == view && spot.Slice == p.Slice) p.Now = spot;
+                if (p.Now.HasValue) p.Standing?.Stand(preset, warp, p.At, p.Now.Value.Px, p.Now.Value.Shift, Above);
+                else p.Standing?.Leave();
+            }
+        }
+
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
-            if (lineMat == null) return;
-            GraphRoot root = GraphRoot.Instance;
-            float target = root != null && InView(root.CurrentPreset) ? 1f : 0f;
-            if (Highlighter.IsHighlighted(AllIds)) target = 1f;
-            float next = emphasis < 0 ? target : Mathf.MoveTowards(emphasis, target, GraphTime.Delta * EmphasisSpeed);
-            if (Mathf.Abs(next - emphasis) < 1e-4f) return;
-
-            bool wasShown = emphasis >= LabelsBelow;
-            emphasis = next;
-            GraphMaterials.SetAlpha(lineMat, emphasis);
-            lineRenderer.enabled = emphasis > 1e-3f;
-
-            bool shown = emphasis >= LabelsBelow;
-            if (shown == wasShown) return;
-            foreach (LabelSpec l in labels) l.Hidden = !shown;
-            root?.Labels.MarkDirty();
-        }
-
-        /// <summary>The life views, or the lens unrolled over a stretch of time that holds one of the slices.</summary>
-        static bool InView(ViewPreset preset)
-        {
-            if (preset == null) return false;
-            if (Array.IndexOf(Views, preset.Id) >= 0) return true;
-            if (preset.Id != "lens" || preset.Polar) return false;
-            foreach (Slice s in Slices)
+            if (rig == null) return;
+            if (watch.Again() is ViewPreset view) OnFocus(view);
+            bool moved = false;
+            foreach (Pyramid p in pyramids)
             {
-                if (s.YearsAgo <= preset.YaOld && s.YearsAgo >= preset.YaNew) return true;
+                Standing s = p.Standing;
+                if (s == null) continue;
+                bool shown = s.Tick(rig) && p.Now.HasValue;
+                if (shown)
+                {
+                    // it stands as the view set it and turns its outline to the eye
+                    Vector3 place = s.Place, pole = s.Turn * Vector3.up, sight = Vector3.ProjectOnPlane(place - rig.Cam.transform.position, pole);
+                    s.Renderer.transform.SetPositionAndRotation(place, sight.sqrMagnitude > 1e-9f ? Quaternion.LookRotation(sight, pole) : s.Turn);
+                }
+
+                bool own = shown && Highlighter.HasHighlight && Highlighter.IsHighlighted(p.Ids);
+                for (int step = 0; step < FoodPyramid.Steps; step++)
+                {
+                    moved |= Show(p.Own[step], own);
+                    moved |= Show(p.Plain[step], shown && !own && p.Now.Value.Named);
+                    if (!shown) continue;
+                    moved |= Place(p.Own[step], p, step, rig);
+                    moved |= Place(p.Plain[step], p, step, rig);
+                }
             }
 
-            return false;
+            if (moved) ctx.Labels.MarkDirty();
         }
 
-        static Color32 Tint(float alpha) => new Color32(255, 255, 255, (byte)Mathf.Clamp(alpha * 255f, 0, 255));
+        static bool Show(LabelSpec label, bool shown)
+        {
+            if (label == null || label.Hidden != shown) return false;
+            label.Hidden = !shown;
+            return true;
+        }
+
+        /// <summary>The steps' names keep in a column beside the widest, each at the height of its own, left of it or on a narrow screen
+        /// right of it, where there is room; true when one had to follow.</summary>
+        static bool Place(LabelSpec label, Pyramid p, int step, CameraRig rig)
+        {
+            if (label == null || label.Hidden) return false;
+            float r = p.Standing.OnScreen(rig, out Vector2 at), high = float.MinValue;
+            for (int i = 0; i <= step; i++)
+                high = Mathf.Max(high + NameRowPx, 0.5f * (FoodPyramid.FloorOf(i) + FoodPyramid.TopOf(i)) * Mathf.Cos(Above * Mathf.Deg2Rad) * r);
+            bool right = ScreenLayout.IsPortrait;
+            return Standing.Beside(label, right ? 1 : 2, at + new Vector2(right ? r + NameGapPx : -r - NameGapPx, high));
+        }
     }
 }

@@ -1,25 +1,27 @@
 using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using Why.Frontier;
 using Why.Matter;
 
 namespace Why.UI
 {
     /// <summary>
-    /// The on-screen UI around the graph (everything except the guided tour's own panel): the current
-    /// view's title, the preset bar, the level legend with the lifeline readout, the tour and help
-    /// buttons, label tooltips and click-to-focus, the controls sheet and F3 stats. All neutral grey and
-    /// white; the legend swatches are the only hue. While the tour runs, the title, preset bar and the
-    /// tour / help buttons step aside for the director (its panel has its own controls, and a help sheet
-    /// would sit over the narration while autoplay moves on beneath it), and labels show no tooltips and
-    /// take no clicks.
+    /// The on-screen UI around the graph (everything except the guided tour's own panel): the current view's name and what one
+    /// sees in it, the way to the other views (the universe's time track, <see cref="HudTimeTrack"/>; the other scenes' preset
+    /// bar), the key with the lifeline readout, the tour and help buttons, label tooltips and click-to-focus, the controls
+    /// sheet and F3 stats. All neutral grey and white; the tiers and swatches are the only hue. While the tour runs, the title,
+    /// the track or bar and the tour / help buttons step aside for the director (its panel has its own controls, and a help
+    /// sheet would sit over the narration while autoplay moves on beneath it), and labels show no tooltips and take no clicks.
+    /// The frontier has an interface of its own: there everything but the two buttons steps aside.
     ///
     /// On a portrait screen (500x889 canvas units at 9:16, so the text reads on a phone) the same blocks re-flow
-    /// in place: the title wraps beside the buttons at the top, the preset bar becomes full-width rows along the
-    /// bottom edge (above the safe area) with the legend and readout stacked above it, and the help sheet stacks
-    /// its columns.
+    /// in place: the title stands beside the buttons at the top (the universe's sentence runs on under them), the track or bar
+    /// runs along the bottom edge (above the safe area) with the legend and readouts stacked above it, and the help sheet
+    /// stacks its columns.
     /// </summary>
     [GraphScenes(GraphScene.Why, GraphScene.Economy, GraphScene.Personal)]
     public sealed class Hud : GraphModule
@@ -44,6 +46,34 @@ namespace Why.UI
         /// </summary>
         const float TitleFill = 0.9f, TitlePad = 10f, TitleRowY = 19f, SubtitleRowY = 45f;
 
+        // the universe's title: the view's name large, one sentence under it, no brand line and no panel but a soft plate
+        const float NameSize = 25f, SentenceSize = 16f, PortraitNameSize = 21f, PortraitSentenceSize = 14.5f, SentenceWidth = 640f;
+
+        /// <summary>
+        /// What one sees in each view, in one sentence: the universe's titles say it here (and one view's name in plainer words);
+        /// the presets' own texts are the tours'. Views without one (a followed life, the lens) show their preset's.
+        /// </summary>
+        static readonly Dictionary<string, (string name, string sentence)> Sentences = new Dictionary<string, (string, string)>
+        {
+            { "overview", (null, "One path from the Big Bang to you: matter, then life, then us.") },
+            { "cosmos", (null, "Space stretches, and gravity gathers matter into galaxies.") },
+            { "stars", (null, "A cloud of gas falls in on itself and lights up: the Sun.") },
+            { "earth", (null, "Rock gathers into a planet, a collision makes the Moon, life begins.") },
+            { "life", (null, "Every branch is a kind of living thing, and all of them grew from one.") },
+            { "complex_life", (null, "Cells join into bodies, and the tree spreads into plants and animals.") },
+            { "permian_triassic", (null, "Most species die out, and the few that are left fill the world again.") },
+            { "mammals", (null, "Small in the dinosaurs' shadow, everywhere once they are gone.") },
+            { "kpg", (null, "A rock from beyond Jupiter ends the age of dinosaurs.") },
+            { "hominins", (null, "One branch of apes stands up, picks up stones, and becomes us.") },
+            { "prehistory", (null, "Our species walks out of Africa and, near the end, begins to farm.") },
+            { "civilizations", (null, "Each stream is a people. The wider it runs, the more power it holds.") },
+            { "modern", (null, "With machines, people and wealth multiply, and the streams widen.") },
+            { "footprint", (null, "People above the life they farm, above the matter they dig.") },
+            { "smv", ("United States", "Each line is a life. It rises while others seek that person out.") },
+            { "present", (null, "Every line that has not ended arrives here.") },
+            { "frontier", (null, "Everyone alive, standing on what they own.") },
+        };
+
         /// <summary>A left click that moves further than this (1080p pixels) is a drag, not a click.</summary>
         const float ClickSlopPx = 6f;
 
@@ -59,21 +89,31 @@ namespace Why.UI
         UiFade hudFade, titleFade, presetFade, topButtonsFade;
         TextMeshProUGUI presetTitle, presetSubtitle;
         HudPresetBar presetBar;
+        HudTimeTrack track;
         HudLegend legend;
         HudTooltip tooltip;
         HudHelp help;
         HudStats stats;
 
         Vector2 laidOutSize, brandSize;
+        string titleName = "", titleSentence = "", titleWhen;
         int laidOutVersion = -1;
-        float titleWidth = TitleWidth, subtitleTwoLines, subtitleThreeLines;
+        float titleWidth = TitleWidth, sentenceWidth = TitleWidth, titleRow = TitleRowY, titleHeight = 24, subtitleRow = SubtitleRowY, subtitleTwoLines, subtitleThreeLines;
         float legendBottomWithBar = HudKit.Margin, legendBottomAlone = HudKit.Margin;
-        bool loaded, tourWasActive, ownsHighlight, pressValid, probing;
+        bool loaded, tourWasActive, ownsHighlight, pressValid, probing, wandered;
         readonly object probeKey = new object();
         IdRange focusIds = IdRange.Empty;
         Vector2 pressPosition;
         LabelSpec resolvedLabel;
         Anchor resolvedAnchor;
+
+        /// <summary>
+        /// The frontier is on screen: its own interface takes the place of the title, the key, the readouts and the track, and
+        /// the number keys 1 to 5 are its lenses'.
+        /// </summary>
+        public static bool FrontierShown { get; private set; }
+
+        static bool Universe => !GraphScene.IsEconomy && !GraphScene.IsPersonal;
 
         public override void Init(GraphRoot graphRoot)
         {
@@ -82,20 +122,24 @@ namespace Why.UI
             canvasRect = (RectTransform)hudCanvas.transform;
             RectTransform content = UiFactory.Rect(canvasRect, "Content").Fill();
 
-            // built while active so every text can be measured; the fades are created afterwards
+            // built while active so every text can be measured; the fades are created afterwards. The track first: its shade
+            // lies under the other words
+            FrontierShown = false;
+            if (Universe) track = new HudTimeTrack(content, root.Focus, GraphRoot.OpenScene);
             BuildTitle(content);
             float stackTop = BuildTopButtons(content);
             legend = new HudLegend(content);
-            presetBar = new HudPresetBar(content, p => root.Focus(p), GraphRoot.OpenOtherScene);
-            // the graph's labels keep out from under the preset bar while it shows (it fades out for the tour)
-            LabelSystem.KeepClear(presetBar.Rect);
+            if (track == null) presetBar = new HudPresetBar(content, p => root.Focus(p));
+            // the graph's labels keep out from under the track or bar while it shows (it fades out for the tour)
+            RectTransform way = track != null ? track.Rect : presetBar.Rect;
+            LabelSystem.KeepClear(way);
             stats = new HudStats(content, stackTop);
 
             overlay = UiFactory.CreateCanvas("HudOverlay", OverlaySortingOrder, transform);
             help = new HudHelp(overlay.transform);
             tooltip = new HudTooltip(overlay.transform);
 
-            presetFade = new UiFade(presetBar.Rect.gameObject, 1, 4f, true);
+            presetFade = new UiFade(way.gameObject, 1, 4f, true);
             hudFade = new UiFade(content.gameObject, 0, 1.6f, true);
 
             root.FocusChanged += OnFocusChanged;
@@ -121,64 +165,118 @@ namespace Why.UI
         /// </summary>
         void BuildTitle(RectTransform parent)
         {
-            RectTransform block = titleBlock = HudKit.FramedPanel(parent, "Title", TitleFill);
+            RectTransform block = titleBlock = Universe ? HudSoft.Corner(parent, "Title") : HudKit.FramedPanel(parent, "Title", TitleFill);
             block.Place(new Vector2(0, 1), new Vector2(0, 1), new Vector2(HudKit.Margin, -HudKit.Margin), new Vector2(TitleWidth, TitleHeight));
             // the graph's labels keep out from under the title while it shows (it fades out for the tour; the Sun's icon ran
             // under its edge in the mammals view), measured as it grows and shrinks with the view's title
             LabelSystem.KeepClear(block);
 
-            string brandText = GraphScene.IsEconomy ? "WHY  \u00B7  ECONOMY"
-                : GraphScene.IsPersonal ? "WHY  \u00B7  PERSONAL"
-                : "WHY";
-            TextMeshProUGUI brand = HudKit.Line(block, "Brand", brandText, HudKit.SizeSmall, GraphStyle.TextDim, FontStyles.Bold);
-            brand.characterSpacing = 30;
-            brandSize = HudKit.FitText(brand);
-            HudKit.PlaceTopLeft(brand.rectTransform, TitlePad, TitlePad - 2, brandSize);
+            if (!Universe)
+            {
+                string brandText = GraphScene.IsEconomy ? "WHY  \u00B7  ECONOMY" : "WHY  \u00B7  PERSONAL";
+                TextMeshProUGUI brand = HudKit.Line(block, "Brand", brandText, HudKit.SizeSmall, GraphStyle.TextDim, FontStyles.Bold);
+                brand.characterSpacing = 30;
+                brandSize = HudKit.FitText(brand);
+                HudKit.PlaceTopLeft(brand.rectTransform, TitlePad, TitlePad - 2, brandSize);
+            }
 
             presetTitle = HudKit.Line(block, "Preset", "", HudKit.SizeTitle, GraphStyle.Text);
             presetTitle.overflowMode = TextOverflowModes.Ellipsis;
 
             presetSubtitle = UiFactory.Text(block, "Subtitle", "", HudKit.SizeBody, GraphStyle.Text);
             presetSubtitle.overflowMode = TextOverflowModes.Ellipsis;
-            subtitleTwoLines = HudKit.Measure(presetSubtitle, "Ag\nAg").y;
-            subtitleThreeLines = HudKit.Measure(presetSubtitle, "Ag\nAg\nAg").y;
+            SizeTitle();
             LayoutTitle();
 
             titleFade = new UiFade(block.gameObject, 0, 2.5f, false);
         }
 
+        /// <summary>The title's letters and rows on this screen, and what two and three lines under it take.</summary>
+        void SizeTitle()
+        {
+            titleRow = TitleRowY;
+            subtitleRow = SubtitleRowY;
+            titleHeight = 24;
+            if (Universe)
+            {
+                bool tall = ScreenLayout.IsPortrait;
+                presetTitle.fontSize = tall ? PortraitNameSize : NameSize;
+                presetSubtitle.fontSize = tall ? PortraitSentenceSize : SentenceSize;
+                titleRow = 0;
+                titleHeight = tall ? 27 : 32;
+                subtitleRow = titleHeight + 3;
+            }
+
+            subtitleTwoLines = HudKit.Measure(presetSubtitle, "Ag\nAg").y;
+            subtitleThreeLines = HudKit.Measure(presetSubtitle, "Ag\nAg\nAg").y;
+        }
+
         /// <summary>
-        /// Sizes the title's panel to its texts at the current wrapping width: the title on one line (an ellipsis past the
-        /// width), the subtitle wrapped to two lines at most (three in the narrow portrait column, which the portrait
-        /// framings leave room for), an ellipsis past them.
+        /// Sizes the title's panel to its texts at the current wrapping widths: the title on one line (an ellipsis past the
+        /// width), the subtitle wrapped to two lines at most (three on a portrait screen, which the portrait framings leave
+        /// room for), an ellipsis past them.
         /// </summary>
         void LayoutTitle()
         {
-            float inner = Mathf.Max(40f, titleWidth - 2 * TitlePad);
+            float inner = Mathf.Max(40f, titleWidth - 2 * TitlePad), wide = Mathf.Max(inner, sentenceWidth - 2 * TitlePad);
+            if (Universe) WriteTitle(inner);
             float title = Mathf.Min(HudKit.Measure(presetTitle, presetTitle.text).x, inner);
-            HudKit.PlaceTopLeft(presetTitle.rectTransform, TitlePad, TitlePad + TitleRowY, new Vector2(Mathf.Max(title, 1), 24));
+            HudKit.PlaceTopLeft(presetTitle.rectTransform, TitlePad, TitlePad + titleRow, new Vector2(Mathf.Max(title, 1), titleHeight));
 
             bool subtitled = presetSubtitle.text.Length > 0;
-            Vector2 sub = subtitled ? HudKit.Measure(presetSubtitle, presetSubtitle.text, inner) : Vector2.zero;
+            float row = subtitleRow - (Universe && titleWhen != null && presetTitle.text == titleName ? WhenRise : 0);
+            Vector2 sub = subtitled ? HudKit.Measure(presetSubtitle, presetSubtitle.text, wide) : Vector2.zero;
             sub.y = Mathf.Min(sub.y, ScreenLayout.IsPortrait ? subtitleThreeLines : subtitleTwoLines);
-            HudKit.PlaceTopLeft(presetSubtitle.rectTransform, TitlePad, TitlePad + SubtitleRowY, new Vector2(Mathf.Max(sub.x, 1), Mathf.Max(sub.y, 1)));
+            HudKit.PlaceTopLeft(presetSubtitle.rectTransform, TitlePad, TitlePad + row, new Vector2(Mathf.Max(sub.x, 1), Mathf.Max(sub.y, 1)));
 
             float width = Mathf.Max(brandSize.x, Mathf.Max(title, sub.x)) + 2 * TitlePad;
-            float height = TitlePad + (subtitled ? SubtitleRowY + sub.y : TitleRowY + 24) + TitlePad;
-            titleBlock.sizeDelta = new Vector2(Mathf.Ceil(Mathf.Min(width, titleWidth)), Mathf.Ceil(height));
+            float height = TitlePad + (subtitled ? row + sub.y : titleRow + titleHeight) + TitlePad;
+            titleBlock.sizeDelta = new Vector2(Mathf.Ceil(Mathf.Min(width, wide + 2 * TitlePad)), Mathf.Ceil(height));
+        }
+
+        /// <summary>A line of its own for the view's time stands this much closer to the name, and this far over the sentence.</summary>
+        const int WhenRise = 3, WhenRow = 21;
+
+        /// <summary>
+        /// The universe's title: the view's time in dimmer letters after its name, or where the buttons leave no room for both
+        /// on a line of its own over the sentence.
+        /// </summary>
+        void WriteTitle(float room)
+        {
+            presetTitle.text = titleName;
+            presetSubtitle.text = titleSentence;
+            if (titleWhen == null) return;
+            string when = "<color=#" + UiFactory.Hex(Color.Lerp(GraphStyle.TextDim, GraphStyle.Text, 0.3f)) + ">" + titleWhen + "</color>";
+            string both = titleName + "<space=14><size=" + presetSubtitle.fontSize.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + ">" + when + "</size>";
+            if (!ScreenLayout.IsPortrait && HudKit.Measure(presetTitle, both).x <= room) presetTitle.text = both;
+            else presetSubtitle.text = "<line-height=" + WhenRow + ">" + when + "\n</line-height>" + titleSentence;
+        }
+
+        /// <summary>A view's name and the sentence under it: the universe's own, else the preset's.</summary>
+        static (string name, string sentence) Words(ViewPreset preset)
+        {
+            (string name, string sentence) own = default;
+            if (Universe && preset.Id != null) Sentences.TryGetValue(preset.Id, out own);
+            return (own.name ?? preset.Title ?? "", own.sentence ?? preset.Subtitle ?? "");
         }
 
         /// <summary>Tour and help buttons, top-right. Returns the y below them (for the stats panel).</summary>
         float BuildTopButtons(RectTransform parent)
         {
             RectTransform group = UiFactory.Rect(parent, "TopButtons").Fill();
-            string faint = "<color=#" + UiFactory.Hex(GraphStyle.TextDim) + ">";
-            Button tour = TopButton(group, "TourButton", "Guided tour  " + faint + "(T)</color>", root.RequestTour);
+            Button tour = TopButton(group, "TourButton", ButtonName("Guided tour", "T", true), root.RequestTour);
             ((Image)tour.targetGraphic).color = new Color(1, 1, 1, 0.1f);
             tourRect = (RectTransform)tour.transform;
             if (GraphScene.IsPersonal) tourRect.gameObject.SetActive(false);
-            Button helpButton = TopButton(group, "HelpButton", "Help  " + faint + "(H)</color>", () => help.Toggle());
+            Button helpButton = TopButton(group, "HelpButton", ButtonName("Help", "H", true), () => help.Toggle());
             helpRect = (RectTransform)helpButton.transform;
+            if (Universe)
+            {
+                // dark glass, as the rest of the universe's words stand on: a light one lost its letters over the lines behind it
+                ((Image)tour.targetGraphic).color = new Color(0.085f, 0.1f, 0.15f, 0.45f);
+                ((Image)helpButton.targetGraphic).color = new Color(0.05f, 0.058f, 0.085f, 0.42f);
+            }
+
             PlaceTopButtons(HudKit.Margin, HudKit.Margin);
             // the graph's labels keep out from under the buttons, and so from the strip between them and the screen's edges
             // (the group fades out for the tour); the group itself fills the screen, so each button is a block
@@ -195,7 +293,11 @@ namespace Why.UI
             tourRect.anchoredPosition = new Vector2(-right, -top);
             float offset = tourRect.gameObject.activeSelf ? tourRect.sizeDelta.x + HudKit.Gap * 0.6f : 0f;
             helpRect.anchoredPosition = new Vector2(-right - offset, -top);
+            ButtonsReach = right + TopButtonsWidth;
         }
+
+        /// <summary>How far in from the right edge the help and tour buttons reach (canvas units): what stands beside them begins there.</summary>
+        public static float ButtonsReach { get; private set; }
 
         /// <summary>Width of the tour and help buttons together.</summary>
         float TopButtonsWidth => (tourRect.gameObject.activeSelf ? tourRect.sizeDelta.x + HudKit.Gap * 0.6f : 0f) + helpRect.sizeDelta.x;
@@ -203,10 +305,29 @@ namespace Why.UI
         static Button TopButton(RectTransform parent, string name, string label, System.Action onClick)
         {
             Button b = HudKit.Button(parent, name, label, HudKit.SizeBody, onClick);
-            TextMeshProUGUI text = b.GetComponentInChildren<TextMeshProUGUI>();
-            float width = HudKit.Measure(text, label).x + 30;
-            ((RectTransform)b.transform).Place(Vector2.one, Vector2.one, Vector2.zero, new Vector2(width, TopButtonHeight));
+            ((RectTransform)b.transform).Place(Vector2.one, Vector2.one, Vector2.zero, new Vector2(0, TopButtonHeight));
+            NameButton((RectTransform)b.transform, label);
             return b;
+        }
+
+        static string ButtonName(string name, string key, bool keyed) => !keyed ? name : name + "  <color=#" +
+            UiFactory.Hex(Universe ? Color.Lerp(GraphStyle.TextDim, GraphStyle.Text, 0.35f) : GraphStyle.TextDim) + ">(" + key + ")</color>";
+
+        /// <summary>Gives a top button its label and the width it takes.</summary>
+        static void NameButton(RectTransform button, string label)
+        {
+            TextMeshProUGUI text = button.GetComponentInChildren<TextMeshProUGUI>(true);
+            text.text = label;
+            button.sizeDelta = new Vector2(HudKit.Measure(text, label).x + 30, TopButtonHeight);
+        }
+
+        /// <summary>The universe's top buttons name their keys except on a portrait screen: a phone's, or a phone video's.</summary>
+        void NameTopButtons()
+        {
+            if (!Universe) return;
+            bool keyed = !ScreenLayout.IsPortrait;
+            NameButton(tourRect, ButtonName(!FrontierShown ? "Guided tour" : keyed ? "Show me around" : "Show me", "T", keyed));
+            NameButton(helpRect, ButtonName("Help", "H", keyed));
         }
 
         // ------------------------------------------------------------------ per frame
@@ -226,14 +347,92 @@ namespace Why.UI
                     help.Show(false);
                 }
 
-                titleFade.Show(!tour);
-                presetFade.Show(!tour);
                 topButtonsFade.Show(!tour);
-                legend.SetBottom(LegendBottom, false);
+                StepAside();
             }
 
+            if (track != null) FollowFrontier(tour);
             HandleKeys(tour);
             HandleClicks(tour);
+        }
+
+        /// <summary>
+        /// The title and the way to the other views show while neither the tour nor the frontier has the screen; the title
+        /// goes as soon as the frontier is on the way (its own words open it).
+        /// </summary>
+        void StepAside()
+        {
+            bool show = !root.TourActive && !FrontierShown;
+            titleFade.Show(show && !(track != null && root.CurrentPreset?.Id == GraphRoot.Frontier && Underway));
+            presetFade.Show(show);
+            legend.Show(root.TourActive || !FrontierShown);
+            legend.SetBottom(LegendBottom, false);
+        }
+
+        /// <summary>The picture moves by itself: the camera flies, or time unrolls or rolls back.</summary>
+        bool Underway => root.Rig.Flying || GraphWarp.Animating;
+
+        /// <summary>
+        /// Steps the universe's interface aside at the frontier. Its lenses then have the keys 1 to 5; the other number keys
+        /// still open their views.
+        /// </summary>
+        void FollowFrontier(bool tour)
+        {
+            bool shown = FrontierRoot.Here;
+            if (shown != FrontierShown)
+            {
+                FrontierShown = shown;
+                laidOutVersion = -1; // the tour's button changes its name
+                if (!shown && root.CurrentPreset != null) SetTitle(root.CurrentPreset); // hidden, it kept the last view's
+                StepAside();
+            }
+
+            // the way in: not where one already is, nor in the tour, where a label takes no clicks
+            LabelSpec door = Humans.Bands.BandAnnotations.PresentDoor;
+            if (door != null && door.Hidden != (shown || tour))
+            {
+                door.Hidden = shown || tour;
+                root.Labels.MarkDirty();
+            }
+
+            if (Humans.Bands.BandAnnotations.PlaceDoor()) root.Labels.MarkDirty();
+
+            if (tour) return; // the director holds the keys
+            root.AllowPresetKeys = !shown;
+            Keyboard kb = Keyboard.current;
+            if (!shown || kb == null || !kb.anyKey.wasPressedThisFrame || HudKit.TypingInField()) return;
+            foreach (ViewPreset p in ViewPresets.All)
+            {
+                if (LateKey(kb, p.Key)) root.Focus(p);
+            }
+        }
+
+        static bool LateKey(Keyboard kb, KeyCode key)
+        {
+            switch (key)
+            {
+                case KeyCode.Alpha6: return kb.digit6Key.wasPressedThisFrame;
+                case KeyCode.Alpha7: return kb.digit7Key.wasPressedThisFrame;
+                case KeyCode.Alpha8: return kb.digit8Key.wasPressedThisFrame;
+                case KeyCode.Alpha9: return kb.digit9Key.wasPressedThisFrame;
+                case KeyCode.Alpha0: return kb.digit0Key.wasPressedThisFrame;
+                default: return false;
+            }
+        }
+
+        /// <summary>Seconds of the way into the frontier: the camera's, and in them the path's back onto its own clock.</summary>
+        const float FrontierSeconds = 3f, RollBackSeconds = 1.3f;
+
+        /// <summary>
+        /// The way from a view that unrolls time into the frontier, as one move: the lands stand only once time lies on its own
+        /// path again, so the path rolls back first and they rise while the camera still turns down toward them. (At the pace
+        /// of any other flight it would arrive over an empty sea.)
+        /// </summary>
+        void EaseIntoFrontier(ViewPreset preset)
+        {
+            if (track == null || preset.Id != GraphRoot.Frontier || root.TourActive || GraphWarp.Current.Unroll < 0.02f) return;
+            GraphWarp.AnimateTo(preset.Warp(), RollBackSeconds);
+            root.Rig.FlyTo(preset.Pose(), FrontierSeconds);
         }
 
         void LateUpdate()
@@ -261,13 +460,30 @@ namespace Why.UI
                 if (root.CurrentPreset != null) legend.SetView(root.CurrentPreset);
             }
 
+            if (track != null)
+            {
+                track.Tick(root, dt);
+                FollowTier();
+            }
+
             titleFade.Tick(dt);
             presetFade.Tick(dt);
             topButtonsFade.Tick(dt);
-            legend.Tick(dt);
+            legend.Tick(dt, root.Rig);
             help.Tick(dt);
             stats.Tick(dt, root);
             UpdateTooltip(size, dt);
+        }
+
+        /// <summary>
+        /// The key's tier: the open view's, until the viewer steers; from then on that of the moment in the middle of the
+        /// screen (all three while most of time is on it).
+        /// </summary>
+        void FollowTier()
+        {
+            if (root.Rig.UserActive) wandered = true;
+            int tier = wandered || !track.ViewTier(out int own) ? track.Covered > 0.9f ? -1 : HudTimeTrack.TierAt(track.Centre) : own;
+            legend.SetTier(tier);
         }
 
         void HandleKeys(bool tour)
@@ -275,8 +491,9 @@ namespace Why.UI
             Keyboard kb = Keyboard.current;
             if (kb == null || HudKit.TypingInField()) return;
 
-            // during the tour Esc belongs to the director (it would close the sheet and exit the tour at once)
-            if (!tour && (kb.hKey.wasPressedThisFrame || kb.slashKey.wasPressedThisFrame)) help.Toggle();
+            // during the tour Esc belongs to the director (it would close the sheet and exit the tour at once); at the
+            // frontier "/" is its search
+            if (!tour && (kb.hKey.wasPressedThisFrame || (kb.slashKey.wasPressedThisFrame && !FrontierShown))) help.Toggle();
             if (kb.f3Key.wasPressedThisFrame) stats.Toggle();
             if (kb.gKey.wasPressedThisFrame && !GraphScene.IsEconomy && !GraphScene.IsPersonal) probing = !probing;
             if (kb.escapeKey.wasPressedThisFrame)
@@ -352,16 +569,33 @@ namespace Why.UI
         void OnFocusChanged(ViewPreset preset)
         {
             if (!loaded || preset == null) return;
-            presetBar.SetActive(preset);
+            EaseIntoFrontier(preset);
+            presetBar?.SetActive(preset);
+            track?.SetActive(preset);
+            wandered = false;
             legend.SetView(preset);
 
+            if (track != null && preset.Id == GraphRoot.Frontier && !root.TourActive)
+            {
+                StepAside(); // the last view's title goes as it is
+                return;
+            }
+
             // a new view fades its title in; re-scaling the same lens only updates the subtitle
-            string title = preset.Title ?? "";
-            bool newTitle = title != presetTitle.text;
-            presetTitle.text = title;
-            presetSubtitle.text = preset.Subtitle ?? "";
+            bool newTitle = Words(preset).name != titleName;
+            SetTitle(preset);
+            if (root.TourActive || FrontierShown) return;
+            if (newTitle) titleFade.Replay();
+            titleFade.Show(true); // back from a flight to the frontier that never landed
+        }
+
+        void SetTitle(ViewPreset preset)
+        {
+            (titleName, titleSentence) = Words(preset);
+            titleWhen = Universe ? HudTimeTrack.When(preset) : null;
+            presetTitle.text = titleName;
+            presetSubtitle.text = titleSentence;
             LayoutTitle();
-            if (newTitle && !root.TourActive) titleFade.Replay();
         }
 
         /// <summary>
@@ -374,7 +608,7 @@ namespace Why.UI
             if (preset == null) return;
             string title = preset.Title ?? "", subtitle = preset.Subtitle ?? "";
             if (title == presetTitle.text && subtitle == presetSubtitle.text) return;
-            presetTitle.text = title;
+            presetTitle.text = titleName = title;
             presetSubtitle.text = subtitle;
             LayoutTitle();
         }
@@ -382,6 +616,8 @@ namespace Why.UI
         void Relayout(Vector2 size)
         {
             bool portrait = ScreenLayout.IsPortrait;
+            SizeTitle();
+            NameTopButtons();
             if (portrait) RelayoutPortrait(size);
             else RelayoutLandscape(size);
             help.Layout(size, portrait);
@@ -397,13 +633,21 @@ namespace Why.UI
         void RelayoutLandscape(Vector2 size)
         {
             // the corner blocks at their authored places (they move in portrait)
-            PlaceTitle(HudKit.Margin, HudKit.Margin, TitleWidth);
+            float titleRoom = Universe ? SentenceWidth : TitleWidth;
+            PlaceTitle(HudKit.Margin, HudKit.Margin, titleRoom, titleRoom);
             PlaceTopButtons(HudKit.Margin, HudKit.Margin);
             stats.Place(HudKit.Margin, HudKit.Margin + TopButtonHeight + HudKit.Gap);
             legend.SetLeft(HudKit.Margin);
             legend.SetMaxWidth(HudLegend.MaxWidth, 0);
+            legend.SetReadoutsBeside(track != null);
             legendBottomAlone = HudKit.Margin;
             legendBottomWithBar = HudKit.Margin;
+            if (track != null)
+            {
+                legendBottomWithBar = track.Layout(size, false, 0);
+                return;
+            }
+
             presetBar.SingleRow();
 
             float barWidth = presetBar.Width;
@@ -437,33 +681,43 @@ namespace Why.UI
             const float m = HudKit.PortraitMargin;
             HudKit.SafeInsets(UiFactory.CanvasScale, out float safeBottom, out float safeTop);
             float top = m + safeTop;
-            PlaceTitle(m, top, Mathf.Max(160f, size.x - 2 * m - TopButtonsWidth - HudKit.Gap * 2));
+            // the universe's sentence starts lower than the buttons end: it has the whole width
+            float beside = Mathf.Max(160f, size.x - 2 * m - TopButtonsWidth - HudKit.Gap * 2);
+            PlaceTitle(m, top, beside, Universe ? size.x - 2 * m : beside);
             PlaceTopButtons(m, top);
             stats.Place(m, top + TopButtonHeight + HudKit.Gap);
             legend.SetLeft(m);
             // the bottom band above the bar is short on a phone: the key keeps its swatches and the start of its reading
             legend.SetMaxWidth(size.x - 2 * m, 2);
+            legend.SetReadoutsBeside(false);
 
             float bottom = m + safeBottom;
+            legendBottomAlone = bottom;
+            if (track != null)
+            {
+                legendBottomWithBar = track.Layout(size, true, safeBottom);
+                return;
+            }
+
             float barHeight = presetBar.Flow(size.x - 2 * m);
             presetBar.Place(m, bottom, 1);
             legendBottomWithBar = bottom + barHeight + HudKit.Gap;
-            legendBottomAlone = bottom;
         }
 
         /// <summary>
-        /// The title block's top-left corner (canvas units from the top-left) and wrapping width. Beside the
-        /// portrait buttons a long title (a followed figure's name) ends in an ellipsis instead of running under them.
+        /// The title block's top-left corner (canvas units from the top-left) and the widths of its title and subtitle. Beside
+        /// the portrait buttons a long title (a followed figure's name) ends in an ellipsis instead of running under them.
         /// </summary>
-        void PlaceTitle(float left, float top, float width)
+        void PlaceTitle(float left, float top, float width, float below)
         {
             titleWidth = width;
+            sentenceWidth = below;
             titleBlock.anchoredPosition = new Vector2(left, -top);
             LayoutTitle();
         }
 
         /// <summary>The legend only makes room for the preset bar while the bar is shown (not during the tour).</summary>
-        float LegendBottom => presetFade.Shown ? legendBottomWithBar : legendBottomAlone;
+        float LegendBottom => root.TourActive ? legendBottomAlone : legendBottomWithBar;
 
         /// <summary>
         /// The bottom of the view title's block, canvas units down from the top of the screen, at the tallest it grows to on this
@@ -474,12 +728,13 @@ namespace Why.UI
         public float TitleBottom => titleBlock == null
             ? HudKit.Margin + TitleHeight
             : -titleBlock.anchoredPosition.y + Mathf.Max(titleBlock.sizeDelta.y,
-                TitlePad + SubtitleRowY + (ScreenLayout.IsPortrait ? subtitleThreeLines : subtitleTwoLines) + TitlePad);
+                TitlePad + subtitleRow + (ScreenLayout.IsPortrait ? subtitleThreeLines : subtitleTwoLines) + TitlePad);
 
         /// <summary>
         /// Preset buttons explain their view; labels with an anchor explain what they mark, except while the tour runs: as
         /// with clicks, the director owns the screen then, and a label drifting under a resting pointer put its tooltip over
-        /// the tour's card (the overlay sits above it).
+        /// the tour's card (the overlay sits above it). Nor, in the universe, on the way to a view: after a click on the way
+        /// into the present one note after another opened along the flight.
         /// </summary>
         void UpdateTooltip(Vector2 canvasSize, float dt)
         {
@@ -491,25 +746,25 @@ namespace Why.UI
                     canvasSize.y / Mathf.Max(root.Rig.Cam.pixelHeight, 1)))
                 : screen / Mathf.Max(overlay.scaleFactor, 1e-4f);
 
-            ViewPreset preset = presetFade.Shown ? presetBar.HoveredPreset : null;
+            ViewPreset preset = presetBar != null && presetFade.Shown ? presetBar.HoveredPreset : null;
             if (preset != null)
             {
                 tooltip.Show(preset, preset.Title, null, preset.Subtitle);
             }
-            else if (presetFade.Shown && presetBar.SceneHovered)
+            else if (presetBar != null && presetFade.Shown && presetBar.SceneHovered)
             {
                 string target = presetBar.HoveredSceneTarget;
                 if (target == GraphScene.Personal)
-                    tooltip.Show(presetBar, "Your Life Story & Predictive Intelligence", "TAB",
+                    tooltip.Show(presetBar, "Your Life Story & Predictive Intelligence", null,
                         "Map any individual's life timeline, economic mobility, candidate value rivers, and global fame-cloud position completely offline.");
                 else if (target == GraphScene.Why)
                     tooltip.Show(presetBar, "Back to the universe", "TAB",
                         "From the Big Bang to this moment: matter, life and people. The economy is the newest link of that chain.");
                 else
-                    tooltip.Show(presetBar, "On to the economy", "TAB",
+                    tooltip.Show(presetBar, "On to the economy", null,
                         "The newest link of the chain: one country's economy, the United States, where every dollar is someone's choice.");
             }
-            else if (!help.Open && !root.TourActive && TryHoveredAnchor(out LabelSpec label, out Anchor anchor))
+            else if (!help.Open && !root.TourActive && !(Universe && Underway) && TryHoveredAnchor(out LabelSpec label, out Anchor anchor))
             {
                 tooltip.ShowAnchor(label, anchor, label.Text);
             }

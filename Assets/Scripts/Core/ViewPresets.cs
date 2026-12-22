@@ -370,37 +370,41 @@ namespace Why
                 },
                 new ViewPreset
                 {
-                    // a flat screen stands far enough back that the epochs stacked at the Big Bang end (the longest,
-                    // "Recombination (CMB released), 380,000 years", about 280 px) stand wholly in frame, and the 4.5 Ga
-                    // end comes in too; a headset, with no frame edge to clear, keeps the authored world size
+                    // the whole fan from the axis in the lower third to the horizon at the top: half the usual opening, so that
+                    // every strand runs in frame from the Big Bang to the body it ends in. A flat screen stands far enough back
+                    // that the first moments stacked at the Big Bang's end stand in frame and the Earth's end comes in too; a
+                    // headset, with no frame edge to clear, keeps the authored world size
                     Id = "cosmos", Title = "Cosmos", Subtitle = "Big Bang to the Sun",
-                    Key = KeyCode.Alpha2, YaOld = 13.8e9, YaNew = 4.5e9, LogOffset = 2e8, Length = 12,
-                    TargetRho = 1.2f, TargetY = GraphStyle.MatterY, Pitch = 55, Distance = 10, ScreenDistance = 13
+                    Key = KeyCode.Alpha2, YaOld = 13.8e9, YaNew = 4.5e9, LogOffset = 2e8, Length = 12, RhoScale = 0.5f,
+                    TargetRho = 5.2f, TargetY = GraphStyle.MatterY, Pitch = 55, Distance = 10, ScreenDistance = 13
                 },
                 new ViewPreset
                 {
+                    // from the galaxy at the top through the cloud that fell in to the Sun and the Earth over the axis
                     Id = "stars", Title = "Stars", Subtitle = "Galaxy, solar nebula, Sun",
-                    YaOld = 5.2e9, YaNew = 4.4e9, LogOffset = 1e7, Length = 10,
-                    TargetRho = 0.8f, TargetY = GraphStyle.MatterY, Pitch = 55, Distance = 8
+                    YaOld = 4.70e9, YaNew = 4.38e9, LogOffset = 1e7, Length = 10, RhoScale = 0.42f,
+                    TargetRho = 4.1f, TargetY = GraphStyle.MatterY, Pitch = 50, Distance = 8
                 },
                 new ViewPreset
                 {
+                    // the young Earth in the middle, the Sun's strand above it, the axis with the first life below
                     Id = "earth", Title = "Early Earth", Subtitle = "4.6 to 3.5 billion years ago",
-                    YaOld = 4.65e9, YaNew = 3.4e9, LogOffset = 1e7, Length = 10,
-                    TargetRho = 0.5f, TargetY = GraphStyle.MatterY, Pitch = 55, Distance = 7
+                    YaOld = 4.62e9, YaNew = 3.6e9, LogOffset = 1e7, Length = 10, RhoScale = 0.7f,
+                    TargetRho = 2.05f, TargetY = GraphStyle.MatterY, Pitch = 55, Distance = 7
                 },
                 new ViewPreset
                 {
                     Id = "life", Title = "Life", Subtitle = "4.2 billion years of evolution",
-                    Key = KeyCode.Alpha3, Polar = true, PolarArc = 0.47f, TargetRho = 1.2f,
-                    TargetY = GraphStyle.LifeY, Pitch = 55, Distance = 7.5f, MatterEmphasis = LifeMatterEmphasis,
-                    PortraitPitch = 70, PortraitRho = new Vector2(-1.5f, 4.5f)
+                    Key = KeyCode.Alpha3, Polar = true, PolarArc = 0.49f, TargetRho = 0.42f, RhoScale = 1.6f,
+                    TargetY = GraphStyle.LifeY, Pitch = 55, Distance = 8.1f, MatterEmphasis = LifeMatterEmphasis,
+                    PortraitPitch = 70, PortraitRho = new Vector2(-1.2f, 3f)
                 },
                 new ViewPreset
                 {
                     Id = "complex_life", Title = "Complex life", Subtitle = "The last billion years",
-                    YaOld = 1.0e9, YaNew = 2e3, LogOffset = 3e6, Length = 14,
-                    TargetRho = 1.2f, TargetY = GraphStyle.LifeY, Pitch = 58, Distance = 11, MatterEmphasis = LifeMatterEmphasis
+                    // it ends where life dissolves before the human branch
+                    YaOld = 1.0e9, YaNew = 5e6, LogOffset = 2e6, Length = 14.7f, RhoScale = 2.3f,
+                    TargetRho = 0.87f, TargetY = GraphStyle.LifeY, Pitch = 56, Distance = 10.5f, MatterEmphasis = LifeMatterEmphasis
                 },
                 new ViewPreset
                 {
@@ -408,14 +412,14 @@ namespace Why
                     // life lens that whole rebound spans about a twentieth of the screen, here about half of it
                     Id = "permian_triassic", Title = "The Great Dying",
                     Subtitle = "300 to 170 million years ago · the tree narrows with the species lost, then regrows",
-                    YaOld = 3.0e8, YaNew = 1.7e8, LogOffset = 1e6, Length = 14,
-                    TargetRho = 0.8f, TargetY = GraphStyle.LifeY, Pitch = 58, Distance = 11, MatterEmphasis = LifeMatterEmphasis
+                    YaOld = 3.0e8, YaNew = 1.7e8, LogOffset = 1e6, Length = 14, RhoScale = 3.4f,
+                    TargetRho = 0.59f, TargetY = GraphStyle.LifeY, Pitch = 56, Distance = 10.5f, MatterEmphasis = LifeMatterEmphasis
                 },
                 new ViewPreset
                 {
                     Id = "mammals", Title = "Mammals", Subtitle = "The last 250 million years",
-                    YaOld = 2.5e8, YaNew = 2e3, LogOffset = 1e6, Length = 14,
-                    TargetRho = 0.8f, TargetY = GraphStyle.LifeY, Pitch = 58, Distance = 10, MatterEmphasis = LifeMatterEmphasis
+                    YaOld = 2.5e8, YaNew = 4e6, LogOffset = 1e6, Length = 14, RhoScale = 2.3f,
+                    TargetRho = 0.87f, TargetY = GraphStyle.LifeY, Pitch = 56, Distance = 10.5f, MatterEmphasis = LifeMatterEmphasis
                 },
                 new ViewPreset
                 {
@@ -423,20 +427,24 @@ namespace Why
                     // this one's
                     Id = "kpg", Title = "The asteroid",
                     Subtitle = "100 to 30 million years ago · the tree narrows with the species lost, then regrows",
-                    YaOld = 1.0e8, YaNew = 3.0e7, LogOffset = 1e6, Length = 14,
-                    TargetRho = 1.0f, TargetY = GraphStyle.LifeY, Pitch = 58, Distance = 10, MatterEmphasis = LifeMatterEmphasis
+                    YaOld = 1.0e8, YaNew = 3.0e7, LogOffset = 1e6, Length = 14, RhoScale = 2.7f,
+                    TargetRho = 0.74f, TargetY = GraphStyle.LifeY, Pitch = 56, Distance = 10.5f, MatterEmphasis = LifeMatterEmphasis
                 },
                 new ViewPreset
                 {
-                    Id = "hominins", Title = "Hominins", Subtitle = "The last 10 million years",
-                    Key = KeyCode.Alpha4, YaOld = 1.0e7, YaNew = 1e3, LogOffset = 5e4, Length = 12,
-                    TargetRho = 0.3f, TargetY = GraphStyle.LifeY, Pitch = 55, Distance = 7, MatterEmphasis = LifeMatterEmphasis
+                    // the family (HomininLayer): height is brain size, so it is seen from low and stretched upward; portrait keeps
+                    // the orientation, since height is the message, and stands back, so that heads and years clear its taller bars
+                    Id = "hominins", Title = "Hominins", Subtitle = "The last 9 million years",
+                    Key = KeyCode.Alpha4, YaOld = 9e6, YaNew = 4e3, LogOffset = 2e5, Length = 10, YScale = 3.5f,
+                    TargetRho = 0, TargetY = 0.342f, ScreenTargetY = 0.455f, Pitch = 22, Distance = 7.7f, ScreenDistance = 7, MatterEmphasis = 0.15f, StrataEmphasis = 0,
+                    Portrait = PortraitFraming.Narrow
                 },
                 new ViewPreset
                 {
+                    // the peoples (MigrationLayer): a fan that opens from our one line, seen from above, west nearest
                     Id = "prehistory", Title = "Prehistory", Subtitle = "300,000 years of Homo sapiens",
-                    YaOld = 3.2e5, YaNew = Ya(-2000), LogOffset = 8e3, Length = 12,
-                    TargetRho = 0.3f, TargetY = GraphStyle.HumansY, Pitch = 55, Distance = 7
+                    YaOld = 3.1e5, YaNew = 2e3, LogOffset = 4e3, Length = 8.6f, StrataEmphasis = 0,
+                    TargetRho = 1.38f, TargetY = 0.33f, ScreenTargetY = 0.45f, Pitch = 54, Distance = 7
                 },
                 new ViewPreset
                 {

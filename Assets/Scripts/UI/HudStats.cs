@@ -20,9 +20,10 @@ namespace Why.UI
 
         public HudStats(Transform parent, float top)
         {
+            bool universe = !GraphScene.IsEconomy && !GraphScene.IsPersonal; // its least letters are 14 px
             panel = HudKit.FramedPanel(parent, "Stats", 0.8f);
-            panel.Place(Vector2.one, Vector2.one, new Vector2(-HudKit.Margin, -top), new Vector2(170, 72));
-            text = UiFactory.Text(panel, "Text", "", HudKit.SizeSmall, GraphStyle.TextDim);
+            panel.Place(Vector2.one, Vector2.one, new Vector2(-HudKit.Margin, -top), new Vector2(170, universe ? 76 : 72));
+            text = UiFactory.Text(panel, "Text", "", universe ? HudKit.SizeBody : HudKit.SizeSmall, GraphStyle.TextDim);
             text.rectTransform.Fill(HudKit.Pad, 6, HudKit.Pad, 8);
             text.lineSpacing = 6;
             fade = new UiFade(panel.gameObject, 0, 8f, false);

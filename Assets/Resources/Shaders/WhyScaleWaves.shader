@@ -89,6 +89,7 @@ Shader "Why/ScaleWaves"
                 float4 wave : TEXCOORD0;
                 float4 misc : TEXCOORD1;  // the strip's base decade, px per world unit, alpha, glow
                 float decade : TEXCOORD2; // ln of the px a decade spans outward on screen (the nodes' measure)
+                float4 place : TEXCOORD3; // world position, distance out from the path (world units)
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -126,6 +127,7 @@ Shader "Why/ScaleWaves"
                 OUT.wave = IN.wave;
                 OUT.misc = float4(IN.strip.x, pxPerUnit, a, glow * revealGlow);
                 OUT.decade = log(max(decadePx, 1e-6));
+                OUT.place = float4(w, IN.pos.z * _WhyWarpB.w);
                 return OUT;
             }
 
@@ -198,6 +200,11 @@ Shader "Why/ScaleWaves"
                         * WaveSmooth(IN.wave.y / _Fades.x)
                         * (1.0 - WaveSmooth((IN.wave.z - _Fades.y) / max(1.0 - _Fades.y, 1e-4)))
                         * WaveSmooth(IN.wave.w / _Fades.z);
+                // where matter falls together the lines drop steeply: they step back there, or a collapse shows as a staircase
+                float2 along = float2(-dv.y, dv.x) / g;
+                float4 step4 = ddx(IN.place) * along.x + ddy(IN.place) * along.y;
+                float steep = saturate(step4.w * step4.w / max(dot(step4.xyz, step4.xyz), 1e-16));
+                a *= lerp(1.0, 0.16, smoothstep(0.55, 0.9, steep));
                 // nothing reads where even the decades are crowded under the emerge spacing
                 if (a <= 1e-4 || 1.0 / g < _Open.x) return half4(0, 0, 0, 0);
 

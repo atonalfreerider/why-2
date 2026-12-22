@@ -312,7 +312,7 @@ namespace Why.Figures
             }
 
             bool enabled = portraitLayout ? portraitPanelEnabled : panelEnabled;
-            bool showPanel = enabled && following == null && !root.TourActive && !double.IsNaN(yearUnderCamera) &&
+            bool showPanel = enabled && following == null && !root.TourActive && !GraphReveal.On && !double.IsNaN(yearUnderCamera) &&
                              HasRows();
             Fade(panelGroup, showPanel);
             Fade(cardGroup, following != null && !root.TourActive);

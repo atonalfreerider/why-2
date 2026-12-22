@@ -9,25 +9,27 @@ using Why.Matter;
 namespace Why.UI
 {
     /// <summary>
-    /// Bottom-left key to the graph: the current view's swatches (the only hue in the UI) and how to read its marks, and
-    /// above it two readouts: the scale of space at the centre of the screen ("Space here: 1 px² ≈ 10^6.2 m² · waves 10^5.0 m
-    /// apart - 7.91 billion years ago") while the centre lies on the red layer's waves (<see cref="SpaceLod"/>), and above
-    /// that the lifeline readout ("1 line = 100,000 people at this zoom - United States 1950 - now") while lifelines are
-    /// visible; both stay through the tour with the key. The universe keys its three levels with the clock's grammar (the
-    /// civilization views with their own:
-    /// the streams run west to east there). The economy keys each view by its own key (<see cref="Economy.HillPresets.Key"/>)
+    /// Bottom-left key to the graph with two readouts, above it or, in the universe on a wide screen, on its row. In the
+    /// universe the key is one line: a dot and a name for each of the three tiers, the one the view is in bright and with the
+    /// laws that hold there; the whole clock also says once how its space is read. The readouts: in the tier of matter how far
+    /// a finger's width reaches into space where one points, and how many people one line stands for while lifelines are
+    /// visible, which stays through the tour with the key. The economy keys each view by its own key (<see cref="Economy.HillPresets.Key"/>)
     /// or, for the views of the whole wave, the hills' hues and grammar, so the key stays true in every view and at every
     /// tour stop (it is the one key the tour keeps on screen), and in every year (the attention cloud's swatch only where the
     /// cloud is drawn).
     /// </summary>
     public sealed class HudLegend
     {
-        const string Grammar = "around: time (log clock)  |  up: hierarchy  |  inward: relevance to us";
+        /// <summary>The tiers and the laws that hold in each.</summary>
+        static readonly (string name, Color color, string laws)[] Tiers =
+        {
+            ("Matter", GraphStyle.Matter, "gravity gathers it, heat spreads it"),
+            ("Life", GraphStyle.Life, "survive, reproduce, give way, eat"),
+            ("Humans", GraphStyle.Humans, "return favours, copy your tribe, climb"),
+        };
 
-        /// <summary>The civilization views draw the Histomap's streams side by side: across the road runs west to east, not
-        /// relevance, and their rise after 1800 is width (a share of power), not rank.</summary>
-        const string CivGrammar = "Each band is a civilization, the western ones nearest you. Its width is its share of world power; " +
-                                  "the whole layer widens as world population grows. Lifeline height: status, as the model rates it.";
+        /// <summary>How space is read, where all of it is on screen.</summary>
+        const string SpaceWords = "Around: time.  Up: rank.  Outward: further from us.";
 
         /// <summary>
         /// The hills' grammar (the views of the whole wave): time and the year shown, what is measured (ridge widths) and what
@@ -56,8 +58,6 @@ namespace Why.UI
         /// <see cref="Economy.HillPresets.AttentionDrawn"/>): no swatch for a mark that is not on screen.</summary>
         internal static readonly (string, Color)[] EconomySwatchesNoAttention = System.Array.FindAll(EconomySwatches, s => s.Item1 != Attention);
 
-        static readonly (string, Color)[] Levels = { ("Matter", GraphStyle.Matter), ("Life", GraphStyle.Life), ("Humans", GraphStyle.Humans) };
-
         static readonly (string, Color)[] PersonalSwatches =
         {
             ("Matter", GraphStyle.Matter), ("Life", GraphStyle.Life), ("Humans", GraphStyle.Humans),
@@ -68,15 +68,20 @@ namespace Why.UI
         const string PersonalGrammar =
             "Left to right: deep-time spine → your life chapters → 2026 frontier → 2027+ Jev-ranked predictive branches.\nVertical altitude: economic quintile (floor) & logarithmic Instagram follower cloud (above).\nAll personal data stays 100% offline (~/.why-personal/profile.json), never committed to Git.";
 
-        /// <summary>The views of the Histomap's streams (the civilization lens and the two that look at its present end).</summary>
-        static bool CivView(string id) => id == "civilizations" || id == "modern" || id == "present";
-
         /// <summary>Space between swatches (tighter in the economy, which has more of them).</summary>
         const float EconomyItemGap = 13f;
         const float SwatchSize = 10f;
         const float SwatchGap = 7f;
-        const float ItemGap = 22f;
         const float RowGap = 6f;
+
+        /// <summary>Space over and under a readout's words.</summary>
+        const float ReadoutPad = 7f;
+
+        // the universe's one line: a dot for each tier (larger for the tier the view is in), its name, and room to the next
+        const float TierDot = 8f, TierDotHere = 11f, TierDotGap = 8f, TierGap = 24f, TierSize = 15f, TierRow = 20f;
+
+        /// <summary>A finger's width: two centimetres where the screen knows its size, else as many pixels of a desk's screen.</summary>
+        const float FingerInches = 0.79f, FingerPx = 72f;
 
         /// <summary>The widest a key's swatch rows and reading run before they wrap (reference pixels).</summary>
         const float MaxTextWidth = 580f;
@@ -100,14 +105,28 @@ namespace Why.UI
         readonly TextMeshProUGUI spaceText;
         readonly UiFade spaceFade;
 
-        /// <summary>What the space readout shows, to the precision it shows it: tenths of a decade of area and of the waves'
-        /// spacing, and the moment (none: hidden). Its text is built again only when this changes.</summary>
-        (int area, int waves, int when) shownSpace = NoSpace;
+        /// <summary>The metres the space readout shows, rounded as it shows them (0: hidden).</summary>
+        double shownSpace;
 
         /// <summary>Whether the readouts were last laid out with the space readout in its slot (<see cref="SpaceHeld"/>).</summary>
         bool spaceLaidOut;
 
-        static readonly (int, int, int) NoSpace = (int.MinValue, 0, 0);
+        /// <summary>The readouts stand on the key's row, right of it, instead of above it.</summary>
+        bool beside;
+
+        // where the scale of space was last read: the pointer, the camera and the warp then, and whether the pointer was on it
+        Vector2 readAt;
+        int readCam = -1, readWarp = -1;
+        bool underPointer;
+        SpaceLod.Reading pointed;
+
+        // the universe's key: a dot and a name for each tier; the tier shown (-1: all three), none yet
+        readonly Image[] tierDots;
+        readonly TextMeshProUGUI[] tierNames;
+        int shownTier = int.MinValue;
+        readonly UiFade legendFade;
+        bool shown = true;
+
         (string, Color)[] shownItems;
         string shownReading;
         float shownGap, maxTextWidth = MaxTextWidth, firstLine, lineAdvance;
@@ -125,30 +144,127 @@ namespace Why.UI
 
         public HudLegend(Transform parent)
         {
-            legend = HudKit.FramedPanel(parent, "Legend", Fill);
+            bool why = !GraphScene.IsEconomy && !GraphScene.IsPersonal;
+            float small = why ? HudKit.SizeBody : HudKit.SizeSmall;
+            legend = Panel(parent, "Legend", why);
             legend.Place(Vector2.zero, Vector2.zero, new Vector2(HudKit.Margin, HudKit.Margin), Vector2.one);
-            grammar = UiFactory.Text(legend, "Grammar", "", HudKit.SizeSmall - 0.5f, Color.Lerp(GraphStyle.TextDim, GraphStyle.Text, 0.4f));
+            grammar = UiFactory.Text(legend, "Grammar", "", why ? small : small - 0.5f, Color.Lerp(GraphStyle.TextDim, GraphStyle.Text, why ? 0.6f : 0.4f));
             grammar.overflowMode = TextOverflowModes.Ellipsis;
             firstLine = HudKit.Measure(grammar, "Ag").y;
             lineAdvance = HudKit.Measure(grammar, "Ag\nAg").y - firstLine;
-            SetView(null);
+            if (why)
+            {
+                tierDots = new Image[Tiers.Length];
+                tierNames = new TextMeshProUGUI[Tiers.Length];
+                for (int i = 0; i < Tiers.Length; i++)
+                {
+                    tierDots[i] = UiFactory.Panel(legend, "Dot " + Tiers[i].name, Tiers[i].color, false);
+                    tierNames[i] = HudKit.Line(legend, "Tier " + Tiers[i].name, "", TierSize, GraphStyle.Text);
+                }
 
-            readout = HudKit.FramedPanel(parent, "LifelineReadout", Fill);
+                SetTier(-1);
+            }
+            else
+            {
+                SetView(null);
+            }
+
+            readout = Panel(parent, "LifelineReadout", why);
             readout.Place(Vector2.zero, Vector2.zero, Vector2.zero, readout.sizeDelta);
-            readoutText = HudKit.Line(readout, "Text", "", HudKit.SizeSmall, GraphStyle.Text);
+            readoutText = HudKit.Line(readout, "Text", "", small, GraphStyle.Text);
             readoutFade = new UiFade(readout.gameObject, 0, 4f, false);
 
             // the scale of space wraps to the key's width (a portrait screen is narrower than its one line)
-            space = HudKit.FramedPanel(parent, "SpaceReadout", Fill);
+            space = Panel(parent, "SpaceReadout", why);
             space.Place(Vector2.zero, Vector2.zero, Vector2.zero, space.sizeDelta);
-            spaceText = UiFactory.Text(space, "Text", "", HudKit.SizeSmall, GraphStyle.Text);
+            spaceText = UiFactory.Text(space, "Text", "", small, GraphStyle.Text);
             spaceFade = new UiFade(space.gameObject, 0, 4f, false);
+            legendFade = new UiFade(legend.gameObject, 1, 4f, false);
             SetBottom(HudKit.Margin, true);
 
             // the graph's labels keep out from under the key and the readouts (a label there showed through the panel)
-            LabelSystem.KeepClear(legend);
-            LabelSystem.KeepClear(readout);
-            LabelSystem.KeepClear(space);
+            LabelSystem.KeepClear(why ? HudSoft.Words(legend, HudKit.Pad, HudKit.Pad) : legend);
+            LabelSystem.KeepClear(why ? HudSoft.Words(readout, HudKit.Pad, ReadoutPad) : readout);
+            LabelSystem.KeepClear(why ? HudSoft.Words(space, HudKit.Pad, ReadoutPad) : space);
+        }
+
+        /// <summary>The universe's words stand on the picture itself, over a soft plate; the other scenes' in framed panels.</summary>
+        static RectTransform Panel(Transform parent, string name, bool soft) =>
+            soft ? HudSoft.Plate(parent, name) : HudKit.FramedPanel(parent, name, Fill);
+
+        /// <summary>Steps the key and the readouts aside, or brings them back (the frontier has its own).</summary>
+        public void Show(bool show)
+        {
+            if (show == shown) return;
+            shown = show;
+            legendFade.Show(show);
+            if (show && tierNames != null) LayoutTiers(); // words are measured while active: the tier may have changed meanwhile
+        }
+
+        /// <summary>The universe's key: the tier whose laws hold on screen (0 matter, 1 life, 2 humans, -1 all three).</summary>
+        public bool SetTier(int tier)
+        {
+            if (tierNames == null || tier == shownTier) return false;
+            shownTier = tier;
+            return shown && LayoutTiers();
+        }
+
+        /// <summary>The tiers in one line, the laws beside the one that holds; on a screen too narrow for that, under them.</summary>
+        bool LayoutTiers()
+        {
+            bool all = shownTier < 0, below = false;
+            float width = 0;
+            for (int pass = 0; pass < 2; pass++)
+            {
+                float x = HudKit.Pad;
+                for (int i = 0; i < Tiers.Length; i++)
+                {
+                    bool here = i == shownTier;
+                    float dot = here || all ? TierDotHere : TierDot;
+                    tierNames[i].text = here && !below ? "<b>" + Tiers[i].name + "</b>:  " + Tiers[i].laws
+                        : here ? "<b>" + Tiers[i].name + "</b>" : Tiers[i].name;
+                    tierNames[i].color = here || all ? GraphStyle.Text : GraphStyle.TextDim;
+                    Color c = Tiers[i].color;
+                    c.a = here || all ? 1 : 0.6f;
+                    tierDots[i].color = c;
+                    // the factory sprite's 14 px corners shrunk to half the dot: a disc
+                    tierDots[i].pixelsPerUnitMultiplier = 14f / (dot * 0.5f);
+                    Vector2 size = HudKit.FitText(tierNames[i]);
+                    HudKit.PlaceTopLeft(tierDots[i].rectTransform, x + (TierDotHere - dot) * 0.5f, HudKit.Pad + (TierRow - dot) * 0.5f, new Vector2(dot, dot));
+                    HudKit.PlaceTopLeft(tierNames[i].rectTransform, x + TierDotHere + TierDotGap, HudKit.Pad + (TierRow - size.y) * 0.5f, size);
+                    x += TierDotHere + TierDotGap + size.x;
+                    width = x;
+                    x += TierGap;
+                }
+
+                if (all || below || width <= HudKit.Pad + maxTextWidth) break;
+                below = true;
+            }
+
+            string laws = below ? Tiers[shownTier].laws : "";
+            string reading = all ? SpaceWords : laws.Length > 0 ? char.ToUpperInvariant(laws[0]) + laws.Substring(1) : "";
+            grammar.gameObject.SetActive(reading.Length > 0);
+            float y = HudKit.Pad + TierRow;
+            if (reading.Length > 0)
+            {
+                grammar.text = reading;
+                Vector2 g = HudKit.Measure(grammar, reading, maxTextWidth);
+                HudKit.PlaceTopLeft(grammar.rectTransform, HudKit.Pad, y + RowGap - 1, g);
+                width = Mathf.Max(width, HudKit.Pad + g.x);
+                y += RowGap - 1 + g.y;
+            }
+
+            return Resize(Mathf.Ceil(width + HudKit.Pad), Mathf.Ceil(y + HudKit.Pad));
+        }
+
+        bool Resize(float width, float height)
+        {
+            bool resized = width != Width || height != Height;
+            Width = width;
+            Height = height;
+            legend.sizeDelta = new Vector2(Width, Height);
+            if (readout != null && space != null) ApplyBottom();
+            return resized;
         }
 
         /// <summary>
@@ -177,9 +293,7 @@ namespace Why.UI
             }
             else
             {
-                items = Levels;
-                reading = CivView(id) ? CivGrammar : Grammar;
-                gap = ItemGap;
+                return false; // the universe's key goes by tier (SetTier)
             }
 
             if (ReferenceEquals(items, shownItems) && reading == shownReading) return false;
@@ -198,8 +312,9 @@ namespace Why.UI
             maxTextWidth = width;
             maxLines = lines;
             if (shownItems != null) Layout();
+            if (tierNames != null) LayoutTiers();
             // the space readout wraps again to the new width on the next tick
-            if (shownSpace != NoSpace) shownSpace = (int.MinValue + 1, 0, 0);
+            if (shownSpace > 0) shownSpace = -1;
         }
 
         /// <summary>Lays the shown key out: the swatches in rows, then the reading, wrapped to the legend's width. True when
@@ -248,13 +363,7 @@ namespace Why.UI
             if (maxLines > 0) g.y = Mathf.Min(g.y, Mathf.Ceil(firstLine + (maxLines - 1) * lineAdvance));
             HudKit.PlaceTopLeft(grammar.rectTransform, HudKit.Pad, y, g);
 
-            float width = Mathf.Ceil(Mathf.Max(right, HudKit.Pad + g.x) + HudKit.Pad), height = Mathf.Ceil(y + g.y + HudKit.Pad - 2);
-            bool resized = width != Width || height != Height;
-            Width = width;
-            Height = height;
-            legend.sizeDelta = new Vector2(Width, Height);
-            if (readout != null && space != null) ApplyBottom();
-            return resized;
+            return Resize(Mathf.Ceil(Mathf.Max(right, HudKit.Pad + g.x) + HudKit.Pad), Mathf.Ceil(y + g.y + HudKit.Pad - 2));
         }
 
         (Image, TextMeshProUGUI) MakeSwatch()
@@ -287,15 +396,35 @@ namespace Why.UI
             ApplyBottom();
         }
 
-        /// <summary>The legend at the bottom, the scale of space just above it while it holds its slot, the lifelines above that.</summary>
+        /// <summary>Whether the readouts stand beside the key (a wide screen of the universe) or above it.</summary>
+        public void SetReadoutsBeside(bool value)
+        {
+            if (value == beside) return;
+            beside = value;
+            ApplyBottom();
+        }
+
+        /// <summary>The legend at the bottom, the scale of space just above it while it holds its slot, the lifelines above that;
+        /// or both to its right, their one line level with its first.</summary>
         void ApplyBottom()
         {
             float y = Mathf.Round(bottom);
             legend.anchoredPosition = new Vector2(left, y);
-            float top = y + Height + HudKit.Gap;
+            if (beside)
+            {
+                float x = left + Width + HudKit.Gap, row = y + Height - HudKit.Pad - TierRow * 0.5f;
+                space.anchoredPosition = new Vector2(x, row - space.sizeDelta.y * 0.5f);
+                spaceLaidOut = SpaceHeld;
+                if (spaceLaidOut) x += space.sizeDelta.x + HudKit.Gap;
+                readout.anchoredPosition = new Vector2(x, row - readout.sizeDelta.y * 0.5f);
+                ReportTop();
+                return;
+            }
+
+            float top = y + Height + Between;
             space.anchoredPosition = new Vector2(left, top);
             spaceLaidOut = SpaceHeld;
-            if (spaceLaidOut) top += space.sizeDelta.y + HudKit.Gap;
+            if (spaceLaidOut) top += space.sizeDelta.y + Between;
             readout.anchoredPosition = new Vector2(left, top);
             ReportTop();
         }
@@ -310,17 +439,19 @@ namespace Why.UI
         /// <summary>Tells the tour's panel placement where the legend block ends (canvas units above the bottom edge): the
         /// legend and, while they show (the space readout while it holds its slot), the readouts above it; bottom-left cards
         /// and the portrait sheet dock above it.</summary>
-        void ReportTop() => Director.PanelPlacement.LegendTop =
-            bottomTarget + Height +
-            (SpaceHeld ? HudKit.Gap + space.sizeDelta.y : 0) +
-            (readoutFade != null && readoutFade.Shown ? HudKit.Gap + readout.sizeDelta.y : 0);
+        void ReportTop() => Director.PanelPlacement.LegendTop = beside ? bottomTarget + Height : bottomTarget + Height +
+            (SpaceHeld ? Between + space.sizeDelta.y : 0) +
+            (readoutFade != null && readoutFade.Shown ? Between + readout.sizeDelta.y : 0);
+
+        /// <summary>Room between blocks that stand over each other: none for the universe's, which have no frames but the same rims.</summary>
+        float Between => tierNames != null ? 0 : HudKit.Gap;
 
         /// <summary>
         /// Follow <see cref="HumansLod"/>: show what one lifeline stands for, hide when none are drawn. While the graph grows
         /// from the Big Bang (<see cref="GraphReveal"/>) it stays hidden: the lines are not drawn yet, though the camera close
         /// to the flash makes the nearest stream's lines readable by zoom alone.
         /// </summary>
-        public void Tick(float dt)
+        public void Tick(float dt, CameraRig rig)
         {
             if (bottom != bottomTarget)
             {
@@ -330,7 +461,7 @@ namespace Why.UI
             }
 
             double people = HumansLod.PeoplePerLine;
-            if (double.IsNaN(people) || double.IsInfinity(people) || GraphReveal.On) people = 0;
+            if (double.IsNaN(people) || double.IsInfinity(people) || GraphReveal.On || !shown) people = 0;
             string context = HumansLod.Context ?? "";
             if (people != shownPeople || context != shownContext)
             {
@@ -338,10 +469,12 @@ namespace Why.UI
                 shownContext = context;
                 readoutFade.Show(people > 0); // activates the panel before its text is measured
                 if (people > 0) SetReadout(people, context);
-                ReportTop();
+                if (beside) ApplyBottom();
+                else ReportTop();
             }
 
-            TickSpace();
+            TickSpace(rig);
+            legendFade.Tick(dt);
             readoutFade.Tick(dt);
             spaceFade.Tick(dt);
             // the space readout has faded out: only now the lifeline readout moves down into its slot above the key
@@ -349,45 +482,67 @@ namespace Why.UI
         }
 
         /// <summary>
-        /// Follow <see cref="SpaceLod"/>: the scale of space at the centre of the screen while the grid publishes it (the red
-        /// layer's waves under the centre; never in a headset, while the graph grows from the Big Bang, or in the economy).
-        /// The text is built again only when what it shows changes.
+        /// How far outward a finger's width reaches in the tier of matter, where the pointer is while it lies on the red layer's
+        /// waves: "here" is what one points at, so nothing is said on a phone, in a headset, during the tour or while the graph
+        /// grows from the Big Bang. The text is built again only when what it shows changes.
         /// </summary>
-        void TickSpace()
+        void TickSpace(CameraRig rig)
         {
-            bool show = SpaceLod.Published && !GraphScene.IsEconomy && !GraphScene.IsPersonal && !GraphReveal.On;
-            SpaceLod.Reading r = SpaceLod.Current;
-            (int, int, int) key = show ? SpaceKey(r) : NoSpace;
-            if (key == shownSpace) return;
-            bool moved = spaceFade.Shown != show || shownSpace == NoSpace;
-            shownSpace = key;
+            bool asked = shown && shownTier == 0 && !GraphReveal.On && !GraphRoot.Instance.TourActive;
+            double metres = asked && UnderPointer(rig) ? FingersWidth(pointed) : 0;
+            if (metres == shownSpace) return;
+            bool show = metres > 0, moved = spaceFade.Shown != show;
+            shownSpace = metres;
             spaceFade.Show(show); // activates the panel before its text is measured
-            if (show) SetSpace(r);
+            if (show) SetSpace(metres);
             if (show || moved) ApplyBottom();
         }
 
-        /// <summary>The reading to the precision the readout shows it.</summary>
-        static (int, int, int) SpaceKey(SpaceLod.Reading r)
+        /// <summary>The scale of space under the pointer (<see cref="pointed"/>), read again when it, the camera or the warp moved.</summary>
+        bool UnderPointer(CameraRig rig)
         {
-            bool waves = r.FinestLevel >= 0 && !double.IsNaN(r.Log10WaveSpacing) && !double.IsInfinity(r.Log10WaveSpacing);
-            return ((int)Math.Round(r.Log10AreaPerPixel * 10), waves ? (int)Math.Round(r.Log10WaveSpacing * 10) : int.MaxValue,
-                (int)Math.Round(Math.Log10(Math.Max(r.YearsAgo, 1)) * 2000));
+            ExpansionGridLayer grid = ExpansionGridLayer.Current;
+            if (grid == null || !grid.Readable || !PointerInput.Available || SystemInfo.deviceType == DeviceType.Handheld) return false;
+            Vector2 at = PointerInput.Position;
+            if (at == readAt && readCam == rig.Version && readWarp == GraphWarp.Version) return underPointer;
+            readAt = at;
+            readCam = rig.Version;
+            readWarp = GraphWarp.Version;
+            Rect screen = new Rect(0, 0, rig.Cam.pixelWidth, rig.Cam.pixelHeight);
+            underPointer = screen.Contains(at) && !HudKit.PointerOverUi() && grid.Read(rig.Cam, at, out pointed) && grid.Shows(pointed);
+            return underPointer;
         }
 
         /// <summary>
-        /// "Space here: 1 px² ≈ 10^6.2 m² · waves 10^5.0 m apart - 7.91 billion years ago": the area one pixel covers at the
-        /// centre of the screen and the spacing of the finest waves fully open there (physical metres at that moment), and the
-        /// moment, which names the point.
+        /// Metres outward across a finger laid on the screen, to two digits: physical, at that moment. The waves
+        /// are a log scale, so over a finger's width the distance grows a little faster than it does over one pixel.
         /// </summary>
-        void SetSpace(SpaceLod.Reading r)
+        static double FingersWidth(SpaceLod.Reading r)
         {
-            string text = "Space here: " + SpaceLod.Describe(r, true) +
-                          "<color=#" + UiFactory.Hex(GraphStyle.TextDim) + ">  -  " +
-                          DeepTime.FormatYearsAgo(r.YearsAgo, DeepTime.NowYear) + "</color>";
+            float dpi = Screen.dpi;
+            double px = dpi > 60 && dpi < 800 ? FingerInches * dpi : FingerPx * ScreenLayout.UiScale;
+            double half = 0.5 * Math.Log(10) * r.DecadesPerPixel * px, bend = half > 1e-3 && half < 20 ? Math.Sinh(half) / half : 1;
+            double metres = Math.Pow(10, r.Log10MetresPerPixel) * px * bend;
+            if (!(metres > 0) || double.IsInfinity(metres)) return 0;
+            double digit = Math.Pow(10, Math.Floor(Math.Log10(metres)) - 1);
+            return Math.Round(metres / digit) * digit;
+        }
+
+        void SetSpace(double metres)
+        {
+            string text = "One finger's width outward here: <b>" + Distance(metres) + "</b>";
             spaceText.text = text;
             Vector2 size = HudKit.Measure(spaceText, text, maxTextWidth);
-            HudKit.PlaceTopLeft(spaceText.rectTransform, HudKit.Pad, 7, size);
-            space.sizeDelta = new Vector2(Mathf.Ceil(size.x + 2 * HudKit.Pad), Mathf.Ceil(size.y + 14));
+            HudKit.PlaceTopLeft(spaceText.rectTransform, HudKit.Pad, ReadoutPad, size);
+            space.sizeDelta = new Vector2(Mathf.Ceil(size.x + 2 * HudKit.Pad), Mathf.Ceil(size.y + 2 * ReadoutPad));
+        }
+
+        /// <summary>"40 m", "900 km", "3 million km", "2 light years", "3 million light years".</summary>
+        static string Distance(double metres)
+        {
+            const double lightYear = 9.4607e15;
+            if (metres >= 0.1 * lightYear) return HudKit.FormatCount(metres / lightYear) + " light years";
+            return metres >= 1000 ? HudKit.FormatCount(metres / 1000) + " km" : HudKit.FormatCount(metres) + " m";
         }
 
         /// <summary>
@@ -396,18 +551,23 @@ namespace Why.UI
         /// </summary>
         void SetReadout(double people, string context)
         {
+            // the universe names the stream alone ("United States", not "United States 1950 - now"): its years stand on the axis
+            int years = tierNames != null ? context.IndexOfAny(Digits) : -1;
+            if (years > 0) context = context.Substring(0, years).TrimEnd();
             string noun = people > 0.5 && people < 1.5 ? " person" : " people";
             string text = (GraphScene.IsEconomy ? "Road: " : "") + "1 line = <b>" + HudKit.FormatCount(people) + "</b>" + noun + " at this zoom";
             if (context.Length > 0)
             {
-                text += "<color=#" + UiFactory.Hex(GraphStyle.TextDim) + ">  -  " + Escape(context) + "</color>";
+                text += "<color=#" + UiFactory.Hex(GraphStyle.TextDim) + ">  " + (tierNames != null ? "\u00B7" : "-") + "  " + Escape(context) + "</color>";
             }
 
             readoutText.text = text;
             Vector2 size = HudKit.FitText(readoutText);
-            HudKit.PlaceTopLeft(readoutText.rectTransform, HudKit.Pad, 7, size);
-            readout.sizeDelta = new Vector2(Mathf.Ceil(size.x + 2 * HudKit.Pad), Mathf.Ceil(size.y + 14));
+            HudKit.PlaceTopLeft(readoutText.rectTransform, HudKit.Pad, ReadoutPad, size);
+            readout.sizeDelta = new Vector2(Mathf.Ceil(size.x + 2 * HudKit.Pad), Mathf.Ceil(size.y + 2 * ReadoutPad));
         }
+
+        static readonly char[] Digits = "0123456789".ToCharArray();
 
         /// <summary>Context strings are data: keep them from opening rich-text tags.</summary>
         static string Escape(string s) => s.Replace("<", "<noparse><</noparse>");

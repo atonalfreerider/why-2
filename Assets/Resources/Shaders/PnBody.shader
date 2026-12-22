@@ -136,11 +136,11 @@ Shader "Why/PnBody"
                     float3 axis = normalize(cross(n, float3(chance - 0.5, chance2 - 0.5, chance * chance2 - 0.25)) + 1e-5);
                     // the head's are small and near: they are the brow still
                     bool head = (what & 3) == 2 && v.about.z < 0.01;
-                    float turn = (chance2 < 0.5 ? -1 : 1) * (0.45 + 0.35 * chance2) * (head ? 0.6 : 1) + 0.10 * sin(6.2831853 * (PnRun(0.13) + chance)), cs = cos(turn), sn = sin(turn);
+                    float turn = (chance2 < 0.5 ? -1 : 1) * (0.45 + 0.35 * chance2) * (head ? 0.25 : 1) + 0.10 * sin(6.2831853 * (PnRun(0.13) + chance)), cs = cos(turn), sn = sin(turn);
                     c = c * cs + cross(axis, c) * sn + axis * dot(axis, c) * (1 - cs);
                     c *= head ? 0.66 : 0.82;
                     float near = hand ? 0.5 : 1;      // one's own arm is near the eye
-                    off = head ? 0.012 + 0.004 * sin(6.2831853 * (PnRun(0.19) + chance2)) : 0.022 + 0.012 * chance + 0.006 * sin(6.2831853 * (PnRun(0.19) + chance2));
+                    off = head ? 0.010 + 0.003 * sin(6.2831853 * (PnRun(0.19) + chance2)) : 0.022 + 0.012 * chance + 0.006 * sin(6.2831853 * (PnRun(0.19) + chance2));
                     off *= near;
                     turns = max(turns * 0.3, 0.55);
                 }
@@ -197,7 +197,7 @@ Shader "Why/PnBody"
                     float glance = pow(saturate(dot(n, normalize(normalize(WHY_FACET_LAMP) + normalize(eye - i.at)))), 6);
                     float3 c = WhyFacetLight(hue, tone * 0.14, edge * 1.35, 0) + (hue + 0.25) * glance * 0.16;
                     // the brow, the nose and the jaw are drawn harder, or a face of glass has no front
-                    c += (hue + 0.2) * WhyFacetEdge(i.corner, i.named, 2.1, 0) * 0.55 * _Look.y;
+                    c += (hue + 0.2) * WhyFacetEdge(i.corner, i.named, 2.1, 0) * 0.72 * _Look.y;
                     float there = saturate(_Here.x);
                     return half4(c * show, 0.66 * there);
                 }

@@ -118,7 +118,7 @@ namespace Why.Frontier
             {
                 // somebody who only could stand there: the facets a little apart
                 waiting[i] = Someone("Waiting", 40 + i, PersonPose.Stand);
-                waiting[i].Apart = 0.09f;
+                waiting[i].Apart = 0.05f;
             }
 
             int most = PersonRoot.Phone ? 14 : Working, n = 0;

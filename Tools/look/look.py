@@ -243,7 +243,7 @@ def shots(args):
         bad += len(wrong) + (code != 0)
     pictures = sorted(glob.glob(os.path.join(out, "fr-*.png")), key=os.path.getmtime)
     print(f"{len(pictures)} pictures in {out}")
-    if pictures:
+    if pictures and args.wide:
         sheet(pictures, os.path.join(out, "sheet.jpg"), args.wide, args.columns)
     return 1 if bad else 0
 
@@ -280,7 +280,7 @@ def main():
     one.add_argument("--build", default="Builds/Look", help="the folder of the built app")
     one.add_argument("--player", help="another built app, by its path")
     one.add_argument("--limit", type=float, default=240, help="seconds until runs that hang are ended")
-    one.add_argument("--wide", type=int, default=640, help="how wide each picture is on the sheet")
+    one.add_argument("--wide", type=int, default=640, help="how wide each picture is on the sheet (0: no sheet)")
     one.add_argument("--columns", type=int, default=3)
     one = what.add_parser("test")
     one.add_argument("--out")

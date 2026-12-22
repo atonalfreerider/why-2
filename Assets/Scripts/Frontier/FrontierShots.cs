@@ -16,7 +16,8 @@ namespace Why.Frontier
     /// A line that names no place leaves the camera alone, so lines can follow each other like a viewer's hands do:
     /// <c>mouse= press= twice= scroll= key= type=</c> (<see cref="FrontierHands"/>) act in the order they are written, once the
     /// view has settled; <c>then=2</c> waits after them (1.2 s), <c>say=1</c> logs what the app now thinks, <c>film=8,.25</c>
-    /// takes that many frames that far apart instead of one, <c>cost=0</c> does not measure the frame's cost, <c>bare=1</c> takes
+    /// takes that many frames that far apart instead of one, <c>cue=2.5:year=2035</c> does a thing at that second of the film (any
+    /// setting, any act of the hands, <c>view=earth,5</c>: a flight of five seconds to a view, <c>fly=4,yaw:30,dist:2</c>: one to a place), <c>cost=0</c> does not measure the frame's cost, <c>bare=1</c> takes
     /// the picture without a word on it (the pictures of <see cref="UI.HudViews"/>).
     /// </summary>
     public sealed class FrontierShots : GraphModule
@@ -79,6 +80,71 @@ namespace Why.Frontier
 
         static float Number(string s) => float.Parse(s, NumberStyles.Float, CultureInfo.InvariantCulture);
 
+        /// <summary>A setting that needs no place: the state's own, or one a part has added.</summary>
+        static void Set(string line, string key, string v)
+        {
+            switch (key)
+            {
+                case "year": FrontierState.Year = Number(v); break;
+                case "lens": FrontierState.Lens = (Lens)Enum.Parse(typeof(Lens), v, true); break;
+                case "sea": FrontierState.Sea = FrontierLaw.Money((double)Number(v)); break;   // dollars
+                case "goal": FrontierState.Goal = FrontierLaw.Money((double)Number(v)); break; // dollars
+                case "true": FrontierState.TrueHeight = Number(v) > 0; break;
+                case "loose": FrontierGroundLayer.Loose = Number(v); break;
+                default:
+                    if (settings.TryGetValue(key, out Action<string> apply)) apply(v);
+                    else Debug.LogError($"[Why] frontier shots: '{line}' has a setting nobody knows, '{key}'");
+                    break;
+            }
+        }
+
+        /// <summary>One thing that happens while a film runs, the way a viewer would make it happen.</summary>
+        static void Cue(GraphRoot root, string line, string what, string v)
+        {
+            string[] p = v.Split(',');
+            switch (what)
+            {
+                case "view":
+                    root.Focus(p[0], p.Length > 1 ? Number(p[1]) : 2);
+                    break;
+                case "fly":
+                    CameraPose pose = root.Rig.Pose;
+                    Vector3 at = FrontierRoot.ToFrontier(pose.Target);
+                    for (int i = 1; i < p.Length; i++)
+                    {
+                        string[] kv = p[i].Split(':');
+                        float n = Number(kv[1]);
+                        switch (kv[0])
+                        {
+                            case "x": at.x = n; break;
+                            case "y": at.y = n; break;
+                            case "z": at.z = n; break;
+                            case "yaw": pose.Yaw = n; break;
+                            case "pitch": pose.Pitch = n; break;
+                            case "dist": pose.Distance = n; break;
+                            case "closer": pose.Distance *= n; break;
+                            case "turn": pose.Yaw += n; break;
+                            default: Debug.LogError($"[Why] frontier shots: '{line}' flies by a word nobody knows, '{kv[0]}'"); break;
+                        }
+                    }
+
+                    pose.Target = FrontierRoot.ToWorld(at);
+                    FrontierRoot.Fly(root.Rig, pose, Number(p[0]));
+                    break;
+                case "mouse":
+                case "press":
+                case "twice":
+                case "scroll":
+                case "key":
+                case "type":
+                    root.StartCoroutine(FrontierHands.Do(what, v));
+                    break;
+                default:
+                    Set(line, what, v);
+                    break;
+            }
+        }
+
         static IEnumerator Run(GraphRoot root, string[] lines)
         {
             root.Focus("frontier", 0);
@@ -95,6 +161,7 @@ namespace Why.Frontier
                 FrontierLand.City home = null;
                 bool ground = false, placed = false, whole = false, say = false, cost = true;
                 string zone = null, pick = null, film = null;
+                List<(float At, string What, string Value)> cues = new List<(float, string, string)>();
                 float then = -1;
                 List<(string What, string Value)> hands = new List<(string, string)>();
                 foreach (string p in parts)
@@ -120,6 +187,10 @@ namespace Why.Frontier
                         case "say": say = Number(v) > 0; break;
                         case "cost": cost = Number(v) > 0; break;
                         case "film": film = v; break;
+                        case "cue":
+                            int colon = v.IndexOf(':'), equals = v.IndexOf('=');
+                            cues.Add((Number(v.Substring(0, colon)), v.Substring(colon + 1, equals - colon - 1), v.Substring(equals + 1)));
+                            break;
                         case "bare": Bare(root, Number(v) > 0); break;
                         case "view":
                             root.Focus(v, 0);
@@ -159,17 +230,10 @@ namespace Why.Frontier
                         case "pitch": pose.Pitch = Number(v); break;
                         case "dist": pose.Distance = Number(v); break;
                         case "ground": ground = true; break;
-                        case "year": FrontierState.Year = Number(v); break;
                         case "wait": wait = Number(v); break;
-                        case "lens": FrontierState.Lens = (Lens)Enum.Parse(typeof(Lens), v, true); break;
-                        case "sea": FrontierState.Sea = FrontierLaw.Money((double)Number(v)); break;   // dollars
-                        case "goal": FrontierState.Goal = FrontierLaw.Money((double)Number(v)); break; // dollars
-                        case "true": FrontierState.TrueHeight = Number(v) > 0; break;
-                        case "loose": FrontierGroundLayer.Loose = Number(v); break;
                         case "pick": pick = v; break;                                                  // across,down in shares of the screen
                         default:
-                            if (settings.TryGetValue(key, out Action<string> apply)) apply(v);
-                            else Debug.LogError($"[Why] frontier shots: '{parts[0]}' has a setting nobody knows, '{key}'");
+                            Set(parts[0], key, v);
                             break;
                     }
                 }
@@ -216,8 +280,10 @@ namespace Why.Frontier
                 {
                     string[] f = film.Split(',');
                     int n = (int)Number(f[0]), every = Mathf.RoundToInt(Number(f[1]) / Time.captureDeltaTime);
-                    for (int i = 0; i < n; i++)
+                    cues.Sort((a, b) => a.At.CompareTo(b.At));
+                    for (int i = 0, next = 0; i < n; i++)
                     {
+                        for (; next < cues.Count && cues[next].At <= i * every * Time.captureDeltaTime; next++) Cue(root, parts[0], cues[next].What, cues[next].Value);
                         yield return SmokeChecks.Shot($"fr-{parts[0]}-{i:00}"); // two frames long
                         for (int k = 2; k < every; k++) yield return null;
                     }

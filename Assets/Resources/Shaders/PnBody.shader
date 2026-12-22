@@ -1,143 +1,184 @@
-// Somebody: a net that is dark, so that it hides what is behind it, with an edge of light and fine specks on cloth and skin: matter at the
-// feet, life in the middle, knowledge on top. What stays with them lights it from within. No face, nobody seen from the front. The places
-// of all poses lie in one table; a vertex knows only its number, and the body glides between four poses.
+// Somebody, cut from facets (Docs/handoff/forms.md): a closed body of flat faces, dark, each in the one colour of its tier (matter in legs and
+// feet, life in the trunk, mind in head, arms and hands), with light on the edges where the form turns. The head is dark glass, so that the mind
+// is seen in it. Light runs from facet to facet down the arms where something stays. Who only could be there stands with the facets apart.
+// The places of all poses lie in one table; a corner knows the three points of its facet and those across its sides.
 Shader "Why/PnBody"
 {
     Properties
     {
         _Rows ("First row of four poses", Vector) = (0, 0, 0, 0)
         _Mix ("How much of each", Vector) = (1, 0, 0, 0)
-        _Rest ("First row of the pose the specks sit in; 1: a hand, that has no colours of its own; mirrored", Vector) = (0, 0, 0, 0)
-        _Look ("Light, edge, radius of what stays, how much of it shines from within", Vector) = (1, 1, 0.098, 1)
-        _Heart ("The heart, metres from the ground; size of a cell", Vector) = (0, 1.22, 0.06, 0.0078)
-        _From ("Where light comes from; 1: stands in water, a quarter: goes dark toward the ground", Vector) = (0.35, 0.45, 1, 1)
-        _Here ("How much is there, seed, height of the water, breath", Vector) = (1, 0, 0.93, 0)
+        _Look ("Light, edge, radius of what stays, how much of it shines", Vector) = (1, 1, 0.098, 1)
+        _Heart ("The heart, metres from the ground; 1: goes dark toward the ground, 2: a hand", Vector) = (0, 1.22, 0.06, 0)
+        _Here ("How much is there, seed, how far the facets stand apart, breath", Vector) = (1, 0, 0, 0)
+        _Src ("Blend", Float) = 1
+        _Dst ("Blend", Float) = 0
+        _Depth ("Writes depth", Float) = 1
+        _Cull ("Cull", Float) = 2
+        _Glass ("0 solid, 1 the near side of glass, 2 the far side", Float) = 0
     }
 
     SubShader
     {
         Tags { "RenderPipeline" = "UniversalPipeline" "Queue" = "Geometry+10" "RenderType" = "Opaque" "IgnoreProjector" = "True" }
 
-        HLSLINCLUDE
-        #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
-        #include "WhyPerson.hlsl"
-
-        CBUFFER_START(UnityPerMaterial)
-            float4 _Rows, _Mix, _Rest, _Look, _Heart, _From, _Here;
-        CBUFFER_END
-
-        TEXTURE2D_FLOAT(_PnShape); // every pose of every net: place in metres from the ground, and the way the skin faces
-
-        struct Attributes
-        {
-            float3 pos : POSITION; // number of the point, height value (feet 0, head 1; on a hand how far along the arm), part (on a hand how deep in a fold)
-            UNITY_VERTEX_INPUT_INSTANCE_ID
-        };
-
-        struct Varyings
-        {
-            float4 positionCS : SV_POSITION;
-            float3 at : TEXCOORD0;
-            float3 rest : TEXCOORD1;
-            float3 normal : TEXCOORD2;
-            float2 tier : TEXCOORD3;
-            float3 eye : TEXCOORD4;
-            UNITY_VERTEX_OUTPUT_STEREO
-        };
-
-        void Fetch(int i, float row, float much, inout float3 at, inout float3 n)
-        {
-            if (much < 0.001) return;
-            float4 t = LOAD_TEXTURE2D_LOD(_PnShape, int2(i & 1023, (int)(row + 0.5) + (i >> 10)), 0);
-            float c = t.w, x = floor(c / 65536), y = floor((c - x * 65536) / 256), z = c - x * 65536 - y * 256;
-            at += t.xyz * much;
-            n += (float3(x, y, z) - 128) * much;
-        }
-
-        Varyings Body(Attributes v)
-        {
-            Varyings o = (Varyings)0;
-            UNITY_SETUP_INSTANCE_ID(v);
-            UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
-            int i = (int)(v.pos.x + 0.5);
-            float3 at = 0, n = 0, rest = 0, none = 0;
-            Fetch(i, _Rows.x, _Mix.x, at, n);
-            Fetch(i, _Rows.y, _Mix.y, at, n);
-            Fetch(i, _Rows.z, _Mix.z, at, n);
-            Fetch(i, _Rows.w, _Mix.w, at, n);
-            Fetch(i, _Rest.x, 1, rest, none);
-            n = normalize(n);
-            float d = distance(at, _Heart.xyz);
-            at += n * _Here.w * exp(-d * d * 24);
-            if (_Rest.z > 0.5) { at.x = -at.x; n.x = -n.x; }
-            o.at = at;
-            o.rest = rest;
-            o.normal = n;
-            o.tier = v.pos.yz;
-            o.eye = TransformWorldToObject(_WorldSpaceCameraPos);
-            o.positionCS = TransformObjectToHClip(at);
-            return o;
-        }
-
-        float3 Hue(float t) { return _Rest.y > 0.5 ? t < 0.36 ? PN_LIFE : PN_MIND : t < 0.30 ? PN_MATTER : t < 0.81 ? PN_LIFE : PN_MIND; }
-
-        // the same without a step from one to the next, for the skin between the specks
-        float3 Skin(float t)
-        {
-            if (_Rest.y > 0.5) return lerp(PN_LIFE, PN_MIND, smoothstep(0.34, 0.38, t));
-            return t < 0.55 ? lerp(PN_MATTER, PN_LIFE, smoothstep(0.285, 0.315, t)) : lerp(PN_LIFE, PN_MIND, smoothstep(0.79, 0.83, t));
-        }
-        ENDHLSL
-
         Pass
         {
             Tags { "LightMode" = "UniversalForward" }
-            ZWrite On
+            Blend [_Src] [_Dst]
+            ZWrite [_Depth]
             ZTest LEqual
-            Cull Off
+            Cull [_Cull]
 
             HLSLPROGRAM
             #pragma vertex Vert
             #pragma fragment Frag
             #pragma target 3.5
-            #pragma multi_compile_instancing
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "WhyPerson.hlsl"
+            #include "WhyFacet.hlsl"
 
-            Varyings Vert(Attributes v) { return Body(v); }
+            CBUFFER_START(UnityPerMaterial)
+                float4 _Rows, _Mix, _Look, _Heart, _Here;
+                float _Src, _Dst, _Depth, _Cull, _Glass;
+            CBUFFER_END
+
+            TEXTURE2D_FLOAT(_PnShape); // every pose of every net: places in metres from the ground
+
+            struct Attributes
+            {
+                float3 points : POSITION;  // the three points of the facet
+                float4 about : TEXCOORD0;  // which of them this corner is; what the facet is; how far down from head to fingers (1: not); its number
+                float3 across : TEXCOORD1; // the point across the side opposite each corner, -1: none
+                float3 ridges : TEXCOORD2;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+            };
+
+            struct Varyings
+            {
+                float4 positionCS : SV_POSITION;
+                float3 at : TEXCOORD0;
+                float3 corner : TEXCOORD1;
+                nointerpolation float3 turns : TEXCOORD2;
+                nointerpolation float4 look : TEXCOORD3; // tier, chance, light that runs, how much of its light it keeps
+                UNITY_VERTEX_OUTPUT_STEREO
+            };
+
+            float3 Point(float i)
+            {
+                uint k = (uint)(i + 0.5);
+                float3 p = 0;
+                [unroll] for (int j = 0; j < 4; j++)
+                {
+                    if (_Mix[j] > 0.001) p += _Mix[j] * LOAD_TEXTURE2D_LOD(_PnShape, int2(k & 511, (int)(_Rows[j] + 0.5) + (k >> 9)), 0).xyz;
+                }
+
+                // breathing: the breast comes out a little
+                float3 d = p - _Heart.xyz;
+                p.xz += float2(d.x, d.z) / max(length(d.xz), 0.03) * _Here.w * exp(-dot(d, d) * 24);
+                return p;
+            }
+
+            // whether the form turns at the side from a to b: it is the outline there, or a fold to the facet that goes on to the point across
+            float Turns(float across, float3 a, float3 b, float3 n, float front, float3 eye)
+            {
+                if (across < -0.5) return 1;
+                float3 m = normalize(cross(a - b, Point(across) - b) + 1e-9);
+                return (front > 0) != (dot(m, eye - b) > 0) ? 1 : 0.34 * smoothstep(0.72, 0.30, dot(n, m));
+            }
+
+            Varyings Vert(Attributes v)
+            {
+                Varyings o = (Varyings)0;
+                UNITY_SETUP_INSTANCE_ID(v);
+                UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
+                float3 p[3] = { Point(v.points.x), Point(v.points.y), Point(v.points.z) };
+                int k = (int)(v.about.x + 0.5), what = (int)(v.about.y + 0.5);
+                float3 middle = (p[0] + p[1] + p[2]) / 3;
+                float3 n = normalize(cross(p[1] - p[0], p[2] - p[0]) + 1e-9);
+                float3 eye = TransformWorldToObject(_WorldSpaceCameraPos);
+                float front = dot(n, eye - middle);
+
+                // where the form turns: at the outline, at a fold, and on the ridges that are named
+                float3 turns = max(v.ridges, float3(Turns(v.across.x, p[1], p[2], n, front, eye), Turns(v.across.y, p[2], p[0], n, front, eye), Turns(v.across.z, p[0], p[1], n, front, eye)));
+
+                float chance = PnHash(float2(v.about.w, _Here.y * 7.31 + 0.5)), chance2 = PnHash(float2(_Here.y * 3.7 + 0.5, v.about.w));
+                // who comes or goes: the facets one after another; who only could be there: all of them apart
+                float there = saturate(_Here.x * 1.45 - chance * 0.45), apart = _Here.z, light = 1;
+                bool hand = _Heart.w > 1.5;
+                if (hand)
+                {
+                    // one's own arm comes apart toward the elbow: its facets drift off, ever smaller, and are gone
+                    float gives = smoothstep(0.62, 0.22, v.about.z - 0.16 * chance);
+                    apart = max(apart, 0.6 * gives);
+                    there *= 1 - smoothstep(0.45, 1.0, gives);
+                }
+
+                float gone = 1 - smoothstep(0, 1, there), loose = max(apart, gone);
+                float3 c = (k == 0 ? p[0] : k == 1 ? p[1] : p[2]) - middle;
+                c *= (1 - 0.42 * apart) * smoothstep(0, 0.7, there);
+                if (loose > 0.001)
+                {
+                    // tilted, each its own way
+                    float3 axis = normalize(float3(chance, chance2, frac(chance * 7 + chance2 * 3)) - 0.5);
+                    float turn = (chance2 - 0.5) * (0.55 * apart + 1.5 * gone), cs = cos(turn), sn = sin(turn);
+                    c = c * cs + cross(axis, c) * sn + axis * dot(axis, c) * (1 - cs);
+                }
+
+                float3 at = middle + c + n * (0.020 * apart * (0.4 + chance) + 0.060 * gone);
+                o.at = TransformObjectToWorld(at);
+                o.positionCS = TransformWorldToHClip(o.at);
+                o.corner = float3(k == 0, k == 1, k == 2);
+                o.turns = max(turns, 0.22 * apart);
+
+                // what stays: light runs down from the head into the fingers, one facet as the last goes out
+                float lit = 0;
+                if (v.about.z < 0.999 && !hand && _Look.z > 0.001 && (what & 4) == 0)
+                {
+                    float run = PnRun(0.30) * 1.5 - 0.2 - v.about.z;
+                    lit = _Look.w * exp(-run * run * 110) * 1.3;
+                }
+
+                if (hand)
+                {
+                    // and in one's own hand it lights the facets that it reaches
+                    float d = length(middle - float3(0, 0.004, 0)) / (0.030 + 0.55 * _Look.z);
+                    lit = _Look.w * exp(-d * d) * 0.9;
+                }
+
+                if (abs(_Heart.w - 1) < 0.5) light *= lerp(0.20, 1, smoothstep(0.03, 0.75, middle.y));
+                o.look = float4(what & 3, chance, lit, light);
+                return o;
+            }
 
             half4 Frag(Varyings i) : SV_Target
             {
-                float3 n = normalize(i.normal), v = normalize(i.at - i.eye);
-                float s = _Heart.w, face = saturate(-dot(n, v));
-                float3 key = normalize(_From.xyz);
-                float lamp = saturate(dot(n, key)), up = saturate(n.y);
-                float3 cell = floor(i.rest / s), chance = PnHash3(cell + _Here.y);
-                float hand = _Rest.y, open_ = hand > 0.5 ? 1 - 0.72 * i.tier.y : 1;
-                clip(_Here.x * 1.02 - 0.01 - chance.z);
-                // one's own arm goes dark toward the elbow and is gone there, grain by grain
-                float arm = hand > 0.5 ? smoothstep(0.06, 0.34, i.tier.x) : 1;
-                if (hand > 0.5) clip(smoothstep(0.03, 0.17, i.tier.x) - PnHash(floor(i.positionCS.xy)) * 0.98 - 0.01);
-
-                float3 hue = Hue(i.tier.x + (chance.x - 0.5) * 0.05);
-                float seam = hand > 0.5 ? 1 : 0.12 + 0.88 * smoothstep(0.004, 0.055, abs(i.tier.x - 0.30));
-                float deep = 1, wet = 0;
-                if (_From.w > 0.5)
+                float3 eye = _WorldSpaceCameraPos, n = WhyFacetNormal(i.at, eye);
+                int tier = (int)(i.look.x + 0.5);
+                float ground = tier == 3;
+                float3 hue = tier == 0 ? PN_MATTER : tier == 1 ? PN_LIFE : tier == 2 ? PN_MIND : float3(0.30, 0.40, 0.62);
+                float tone = WhyFacetTone(n, i.at, eye, i.look.y, 0.45);
+                float show = _Look.x * _PnShow.x * i.look.w;
+                if (_Glass > 1.5)
                 {
-                    float over = i.at.y - _Here.z, line_ = max(0.0022, fwidth(i.at.y) * 0.9);
-                    deep = over < 0 ? 0.42 * exp(over * 3.2) : 1;
-                    wet = exp(-(over * over) / (line_ * line_)) * 0.42;
+                    float far = WhyFacetEdge(i.corner, i.turns, 1.1, 0.35);
+                    return half4(hue * far * 0.16 * show, 0);
                 }
-                else if (_From.w > 0.1) deep = lerp(0.24, 1, smoothstep(0.03, 0.42, i.at.y));
 
-                float edge = pow(1 - face, 3.2), lit = pow(lamp, 1.2);
-                float3 c = Skin(i.tier.x) * (0.012 + (0.034 + 0.16 * hand) * lit + (0.040 + 0.05 * hand) * up + edge * _Look.y * (0.30 + 0.84 * lit)) * seam * open_;
+                float edge = WhyFacetEdge(i.corner, i.turns, 1.35, 0.055) * _Look.y;
+                if (_Glass > 0.5)
+                {
+                    // dark glass: about a third of what is behind shows
+                    // and the lamp glances off the panes that face it, so that one sees glass before the stone
+                    float glance = pow(saturate(dot(n, normalize(normalize(WHY_FACET_LAMP) + normalize(eye - i.at)))), 6);
+                    float3 c = WhyFacetLight(hue, tone * 0.14, edge * 1.35, 0) + (hue + 0.25) * glance * 0.16;
+                    float there = saturate(_Here.x);
+                    return half4(c * show, 0.66 * there);
+                }
 
-                float weight = (0.065 + 0.62 * pow(lamp, 1.3) + 0.20 * up + 0.66 * pow(1 - face, 2.5)) * (0.10 + 0.90 * seam) * open_ * (1 - 0.35 * hand);
-                c += (hue * 0.92 + 0.05) * PnSpecks(i.rest, s) * weight;
-
-                float far = distance(i.at, _Heart.xyz) / (0.115 + 1.15 * _Look.z);
-                c += PN_MIND * (0.34 * _Look.w * exp(-far * far) * min(1.3, pow(max(_Look.z, 1e-4) / 0.098, 0.8)) * (0.55 + 0.45 * face));
-                c = c * deep + (PN_LIFE * 0.45 + PN_MIND * 0.55) * wet;
-                return half4(c * _Look.x * _PnShow.x * arm, 1);
+                // solid faces out of the dark, the turned-away side still there; light on the edges only where the form turns
+                float3 c = WhyFacetLight(hue, ground > 0.5 ? 0.03 + tone * 0.14 : 0.11 + tone * 0.62, edge * (ground > 0.5 ? 0.6 : 0.72), i.look.z * 1.6);
+                return half4(c * show, 1);
             }
             ENDHLSL
         }

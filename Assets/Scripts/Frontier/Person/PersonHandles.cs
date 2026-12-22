@@ -223,7 +223,7 @@ namespace Why.Frontier
                 return true;
             }
 
-            if (door == Lens.People && Off(screen, cast.Two[0].Body.At(PersonJoint.Heart), 46) < 1)
+            if (door == Lens.People && Off(screen, cast.Two[0].Body.At(PersonJoint.Head), 46) < 1)
             {
                 if (act) FrontierState.Lens = Lens.Money;
                 return true;

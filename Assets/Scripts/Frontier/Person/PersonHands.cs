@@ -33,9 +33,7 @@ namespace Why.Frontier
             {
                 hand[h] = bodies.Add(h == 0 ? "HandLeft" : "HandRight", PersonRoot.Phone ? PersonBodies.HandCoarse : PersonBodies.Hand, stage);
                 hand[h].Left = h == 0;
-                hand[h].Speck = 0.0030f;
                 hand[h].Seed = 20 + h;
-                hand[h].Wet = false;
                 hand[h].Pose[0] = 0;
                 hand[h].Pose[1] = 1;
                 hand[h].Pose[2] = 2;
@@ -96,7 +94,6 @@ namespace Why.Frontier
                 f.Light = 1.0f;
                 f.Pool = 0.36f * PersonLaw.Pool(System.Math.Min(o.Keeps, PersonLaw.BodyHolds) / 2);
                 f.Inner = 0.8f * (1 - limp);
-                f.From = new Vector3(-0.10f * to, 0.95f, 0.45f);
                 f.Write(0);
             }
         }

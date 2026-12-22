@@ -9,10 +9,11 @@ using Why.UI;
 namespace Why.Frontier
 {
     /// <summary>
-    /// What may come, as roads (<see cref="PersonRoads"/>, PnRoad.shader): they leave from a plate between the hands, which hold it with struts of
-    /// light, and fork into the years ahead. Their ways are the lives of <see cref="PersonLives"/>, run again by a worker whenever a handle is
+    /// What may come, as roads (<see cref="PersonRoads"/>, PnRoad.shader): they leave from a plate between the hands, which hold it with two beams
+    /// of light, and part at places to choose. Their ways are the lives of <see cref="PersonLives"/>, run again by a worker whenever a handle is
     /// pulled or something else is put out; the old roads glide into the new ones within a second. Of two who stand beside each other each has
-    /// their own, once one asks what may come. One road at a time is walked by a small figure of the same person, as often as it is likely.
+    /// their own, once one asks what may come. A small figure of the same person walks one road after the other, as often as it is likely: it
+    /// stops where the road parts, looks, and goes one way. Now and then a shard leaves the brow and lies down as a plate ahead of it.
     /// </summary>
     public sealed class PersonFieldLayer : GraphLayer
     {
@@ -29,7 +30,6 @@ namespace Why.Frontier
             public PersonSelf Of, Asks;
             public Texture2D Now, Was;
             public Material Solid, Glow;
-            public Mesh Plates;
             public GameObject Go;
             public readonly PersonRoads Roads = new PersonRoads();
             public Task Run;
@@ -37,9 +37,13 @@ namespace Why.Frontier
             public float Blend = 1, Night;
 
             // the walk: how many have been walked, seconds of the one now, the life, how far it leads, what it comes to, where the walker is
-            public int Walks = 1, Life = -1, Comes = -1;
-            public float Clock, Far, Trail;
+            public int Walks = 1, Life = -1, Comes = -1, Road = -1;
+            public float Clock, Far, Trail, Going, Head, Yaw;
             public Vector3 Origin;
+
+            // the shard that flies from the brow: to which plate, how far it has come, how bright the plate where it landed, seconds since it left
+            public int Target = -1;
+            public float Fly, Landed, Since;
         }
 
         readonly Field[] fields = { new Field(), new Field() };
@@ -66,10 +70,13 @@ namespace Why.Frontier
         int litOf = -1;
         string[] ids;
 
-        /// <summary>Seconds a walk of all twenty years takes, the rest at its end, and the pause before the next.</summary>
-        const float Walk = 4.2f, Stays = 1.0f, Gap = 0.5f;
+        /// <summary>Seconds a walk of all twenty years takes, without the stops to choose; each stop; the rest at its end; the pause before the next.</summary>
+        const float Walk = 4.2f, Pause = 0.55f, Stays = 1.1f, Gap = 0.5f;
 
-        /// <summary>The words at the roads' tenth year: more, about as much, less.</summary>
+        /// <summary>Seconds from one shard to the next, its flight, and the walker's height.</summary>
+        const float Shards = 1.5f, Flight = 0.75f, Figure = 0.32f;
+
+        /// <summary>The words at the far ends of the roads: more, about as much, less, and what the steep one is.</summary>
         LabelSpec[] words;
 
         readonly List<LabelSpec> specs = new List<LabelSpec>();
@@ -80,8 +87,12 @@ namespace Why.Frontier
 
         static readonly int OriginId = Shader.PropertyToID("_Origin"), ShownId = Shader.PropertyToID("_Shown"), TouchId = Shader.PropertyToID("_Touch"),
             WalkerId = Shader.PropertyToID("_Walker"), StepId = Shader.PropertyToID("_Step"), TrailId = Shader.PropertyToID("_Trail"), RightId = Shader.PropertyToID("_HandR"),
-            LeftId = Shader.PropertyToID("_HandL"), MindId = Shader.PropertyToID("_Mind"), BeamId = Shader.PropertyToID("_Beam"), PathId = Shader.PropertyToID("_PnPath"),
-            BarsId = Shader.PropertyToID("_PnBars"), StartId = Shader.PropertyToID("_Step2"), RoadId = Shader.PropertyToID("_PnRoad"), WasId = Shader.PropertyToID("_PnRoadWas");
+            LeftId = Shader.PropertyToID("_HandL"), BrowId = Shader.PropertyToID("_Brow"), FlyId = Shader.PropertyToID("_Fly"), HoldId = Shader.PropertyToID("_Hold"),
+            OnId = Shader.PropertyToID("_PnOn"), BarsId = Shader.PropertyToID("_PnBars"), GoId = Shader.PropertyToID("_Step2"), RoadId = Shader.PropertyToID("_PnRoad"),
+            WasId = Shader.PropertyToID("_PnRoadWas"), OverId = Shader.PropertyToID("_PnRoadOver");
+
+        /// <summary>For pictures: every walk takes this road (PersonRoads.Up, Steep, Sinks, Main), or -1: the one the life takes.</summary>
+        int forced = -1;
 
         public override void Prepare(GraphContext ctx)
         {
@@ -96,6 +107,7 @@ namespace Why.Frontier
             specs.Clear();
             sizes.Clear();
             larger = 1;
+            Shader.SetGlobalFloat(OverId, 0);
             if (PersonRoot.Stage == null || rates == null) return;
             scales = new PersonLives(rates);
             solid = PersonRoads.Solid(PersonRoot.Phone);
@@ -120,21 +132,20 @@ namespace Why.Frontier
                 {
                     m.SetTexture(RoadId, f.Now);
                     m.SetTexture(WasId, f.Was);
-                    m.SetFloatArray(PathId, f.Roads.Path);
+                    m.SetVectorArray(OnId, f.Roads.Walked);
                     m.SetVectorArray(BarsId, f.Roads.Bars);
                 }
 
-                f.Plates = i == 0 ? solid : Instantiate(solid);
                 f.Go = new GameObject(i == 0 ? "Roads" : "Roads beside");
                 f.Go.transform.SetParent(PersonRoot.Stage, false);
-                Drawn(f.Go, "Plates", f.Plates, f.Solid);
+                Drawn(f.Go, "Plates", solid, f.Solid);
                 Drawn(f.Go, "Light", light, f.Glow);
                 f.Go.SetActive(false);
             }
 
             labels = ctx.Labels;
-            words = new LabelSpec[3];
-            for (int i = 0; i < 3; i++)
+            words = new LabelSpec[4];
+            for (int i = 0; i < 4; i++)
             {
                 // they are what the roads say: before a year or a place, they keep their room
                 words[i] = new LabelSpec { Text = " ", Fixed = true, Hidden = true, OnTop = true, Candidates = false, SizePx = 14, Priority = 8, Align = TextAlignmentOptions.Left, Color = Faint };
@@ -146,6 +157,8 @@ namespace Why.Frontier
             hidden = false;
             // for pictures and for measuring what they cost: roads=0 leaves them out
             FrontierShots.Setting("roads", v => hidden = v == "0");
+            forced = -1;
+            FrontierShots.Setting("walk", v => forced = v == "up" ? PersonRoads.Up : v == "steep" ? PersonRoads.Steep : v == "down" ? PersonRoads.Sinks : v == "on" ? PersonRoads.Main : -1);
             Now = this;
         }
 
@@ -173,8 +186,9 @@ namespace Why.Frontier
         {
             Field f = fields[which];
             Vector4 bar = f.Roads.Bars[i];
-            float ahead = PersonLaw.Ahead(i == 0 ? 5 : i == 1 ? 10 : 20) - PersonLaw.Ahead(0);
-            return f.Origin + new Vector3(bar.w > 0 ? bar.y : 0.4f, -0.026f, ahead);
+            bool there = bar.y > bar.x;
+            float ahead = there ? bar.z : PersonLaw.Ahead(i == 0 ? 5 : i == 1 ? 10 : 20) - PersonLaw.Ahead(0);
+            return f.Origin + new Vector3(there ? bar.y : 0.4f, there ? bar.w : -0.03f, ahead);
         }
 
         readonly PersonNet.Centre[] draws = new PersonNet.Centre[3];
@@ -268,7 +282,7 @@ namespace Why.Frontier
         }
 
         static Texture2D Table(string name) =>
-            new Texture2D(PersonRoads.Slots, PersonRoads.Rows, TextureFormat.RGBAFloat, false, true) { name = name, filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+            new Texture2D(PersonRoads.Columns, PersonRoads.Rows, TextureFormat.RGBAFloat, false, true) { name = name, filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
 
         /// <summary>What their lives start from.</summary>
         public static PersonAsk Ask(PersonNet net, PersonSelf s)
@@ -317,6 +331,8 @@ namespace Why.Frontier
             }
 
             Words(on && Calm, dt);
+            // over the roads the river gives only a third of its light (PnRiver.shader): nothing competes with them
+            Shader.SetGlobalFloat(OverId, on && fields[0].Version > 0 && !hidden ? Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.3f, 0.8f, PersonRoot.Door(Lens.Future))) : 0);
             if (on) Weigh(s, dt);
         }
 
@@ -361,7 +377,7 @@ namespace Why.Frontier
             f.Origin = new Vector3(o.Up.Place.x, 0, o.Up.Place.z) + PersonRoads.Start;
             // of two each has them only where one asks what may come: anywhere else it would be a crowd
             float two = Mathf.SmoothStep(0, 1, PersonRoot.Two), ahead = PersonRoot.Door(Lens.Future), soft = PersonState.Choosing ? 0.1f : 1, there = which == 0 ? 1 : o.There;
-            float much = Mathf.Lerp(PersonRoot.At(0.55f, 0.22f, 0.24f, 0.06f, 1.0f), ahead, two) * there * soft, open = PersonRoot.Came(3.1f, 5.2f) * 1.08f;
+            float much = Mathf.Lerp(PersonRoot.At(0.55f, 0.22f, 0.24f, 0.06f, 1.0f), ahead, two) * there * soft, open = PersonRoot.Came(3.1f, 5.2f) * 1.16f;
             float lean = 0;
             if (which == 0)
             {
@@ -372,15 +388,16 @@ namespace Why.Frontier
             float touched = litOf >= 0 && litOf < PersonLives.Outputs ? f.Lives.Share[litOf] * Mathf.SmoothStep(0, 1, lit) : 0;
             // the walk goes on while the roads are to be seen
             bool walks = much > 0.3f && open >= 1.05f && f.Blend >= 1 && f.Night < 0.5f;
-            Vector3 at = default, beam = default;
-            float broad = 0, yaw = 0, gone = 0, stride = 0, size = 0;
+            Vector3 at = default;
+            float gone = 0, size = 0;
             if (!walks)
             {
                 f.Life = -1;
                 f.Trail = Mathf.MoveTowards(f.Trail, 0, dt / 0.4f);
-                for (int k = 0; k < PersonRoads.Intervals; k++) f.Roads.Path[k] = -1;
-                f.Comes = -1;
-                f.Clock = 0;
+                if (f.Trail <= 0) Array.Clear(f.Roads.Walked, 0, f.Roads.Walked.Length);
+                f.Comes = f.Road = -1;
+                f.Clock = f.Going = f.Head = f.Landed = f.Fly = 0;
+                f.Target = -1;
             }
             else
             {
@@ -388,51 +405,124 @@ namespace Why.Frontier
                 {
                     // one of the 800, each as likely: every next one the golden part of the way further along
                     f.Life = (int)(f.Walks * 0.6180339887498949 % 1.0 * PersonLives.Lives);
-                    f.Far = f.Roads.Follow(f.Life);
-                    f.Comes = f.Far > 0 ? f.Roads.Class(f.Life) : -1;
-                    f.Clock = 0;
+                    f.Far = f.Roads.Follow(f.Life, forced);
+                    f.Road = f.Roads.Ends;
+                    f.Comes = PersonRoads.Word(f.Road);
+                    f.Clock = f.Since = 0;
+                    f.Head = 0;
                 }
 
                 f.Clock += dt;
-                float whole = Walk * f.Far / PersonRoads.Far, t = f.Clock;
-                if (f.Far <= 0 || t > whole + Stays + Gap)
+                float whole = Where(f, f.Clock, out gone, out int stop, out float phase);
+                if (f.Clock > whole + Stays + Gap)
                 {
                     f.Walks++;
                     f.Life = -1;
                 }
-                else
+
+                Vector3 next = f.Roads.On(Mathf.Min(PersonRoads.Far, gone + 0.06f), lean, out _), back = f.Roads.On(Mathf.Max(0, gone - 0.06f), lean, out _), way = next - back;
+                float turn = Mathf.Atan2(way.x, Mathf.Max(1e-4f, way.z)), look = 0;
+                if (stop >= 0)
                 {
-                    // it comes to rest on the last plate, not past it
-                    gone = Mathf.Max(0, f.Far - 0.05f) * Mathf.Clamp01(t / Mathf.Max(0.01f, whole));
-                    at = f.Roads.On(gone, lean, out broad);
-                    Vector3 next = f.Roads.On(Mathf.Min(f.Far, gone + 0.05f), lean, out _), back = f.Roads.On(Mathf.Max(0, gone - 0.05f), lean, out _), way = next - back;
-                    yaw = Mathf.Atan2(way.x, Mathf.Max(1e-4f, way.z));
-                    stride = gone / 0.15f * Mathf.PI * 2;
-                    float fade = Mathf.Clamp01(t / 0.25f) * (1 - Mathf.Clamp01((t - whole - Stays) / 0.35f));
-                    f.Trail = fade;
-                    size = 0.20f * Mathf.SmoothStep(0, 1, fade);
-                    beam = f.Roads.On(Mathf.Min(f.Far, gone + 0.13f), lean, out _);
-                    at += f.Origin;
-                    beam += f.Origin;
+                    // it looks where the other road goes, then where this one does, then the way it will go
+                    float side = f.Roads.Sides[stop], chosen = f.Roads.Goes[stop];
+                    look = 0.95f * (phase < 0.45f ? side : phase < 0.70f ? (chosen == 0 ? 0 : -0.4f * side) : chosen);
+                }
+
+                bool moves = stop < 0 && f.Clock > 0.35f && gone < f.Far - 0.005f;
+                f.Going = Mathf.MoveTowards(f.Going, moves ? 1 : 0, dt / 0.18f);
+                f.Head = Mathf.MoveTowards(f.Head, look, dt * 6.5f);
+                f.Yaw = f.Clock <= dt * 1.5f ? turn : Mathf.LerpAngle(f.Yaw * Mathf.Rad2Deg, turn * Mathf.Rad2Deg, 1 - Mathf.Exp(-8 * dt)) * Mathf.Deg2Rad;
+                float fade = Mathf.Clamp01(f.Clock / 0.3f) * (1 - Mathf.Clamp01((f.Clock - whole - Stays) / 0.35f));
+                f.Trail = fade;
+                size = Figure * Mathf.SmoothStep(0, 1, fade);
+                at = f.Roads.On(gone, lean, out _) + f.Origin;
+
+                // the road comes from the mind: every second and a half a shard flies ahead and lies down as a plate
+                f.Since += dt;
+                f.Landed = Mathf.MoveTowards(f.Landed, 0, dt / 0.6f);
+                if (f.Target >= 0 && f.Fly < 1)
+                {
+                    f.Fly += dt / Flight;
+                    if (f.Fly >= 1) f.Landed = 1;
+                }
+
+                if (f.Since >= Shards && f.Clock < whole)
+                {
+                    f.Since = 0;
+                    f.Target = f.Roads.PlateAt(Mathf.Min(f.Far, gone + 0.42f));
+                    f.Fly = 0.001f;
+                    f.Landed = 0;
+                }
+                else if (f.Clock < 0.1f && f.Target < 0)
+                {
+                    f.Target = f.Roads.PlateAt(Mathf.Min(f.Far, gone + 0.32f));
+                    f.Fly = 0.001f;
                 }
             }
 
+            Vector3 brow = o.Body.At(PersonJoint.Head) + Quaternion.Euler(0, o.Body.Yaw, 0) * new Vector3(0, 0.04f, 0.10f);
             foreach (Material m in Mats(f))
             {
                 m.SetVector(OriginId, new Vector4(f.Origin.x, f.Origin.y, f.Origin.z, f.Blend));
                 m.SetVector(ShownId, new Vector4(much, open, f.Night, 0));
                 m.SetVector(TouchId, new Vector4(touched, 0, 0, 0));
-                m.SetVector(WalkerId, new Vector4(at.x, at.y, at.z, yaw));
-                m.SetVector(StepId, new Vector4(stride, size, gone, lean));
-                m.SetVector(TrailId, new Vector4(f.Trail, f.Trail * (size > 0 ? 1 : 0), 0, 0));
-                m.SetVector(StartId, new Vector4(f.Lives.Count[2] > 0 ? f.Lives.Gilt[2] / (float)f.Lives.Count[2] : 0, 0, 0, 0));
+                m.SetVector(WalkerId, new Vector4(at.x, at.y, at.z, f.Yaw));
+                m.SetVector(StepId, new Vector4(gone / 0.21f * Mathf.PI * 2, size, gone, lean));
+                m.SetVector(GoId, new Vector4(f.Going, f.Head, 0, 0));
+                m.SetVector(TrailId, new Vector4(f.Trail, 0, 0, 0));
                 m.SetVector(RightId, right);
                 m.SetVector(LeftId, left);
-                m.SetVector(MindId, head);
-                m.SetVector(BeamId, new Vector4(beam.x, beam.y, beam.z, Mathf.Clamp(0.5f * broad, 0.035f, 0.16f)));
-                m.SetFloatArray(PathId, f.Roads.Path);
+                m.SetVector(HoldId, f.Roads.Hold);
+                m.SetVector(BrowId, brow);
+                m.SetVector(FlyId, new Vector4(f.Target, f.Fly, f.Landed, 0));
+                m.SetVectorArray(OnId, f.Roads.Walked);
                 m.SetVectorArray(BarsId, f.Roads.Bars);
             }
+        }
+
+        /// <summary>
+        /// Where the walker is so many seconds into a walk: how far ahead, at which place to choose it stands (-1: it walks) and how long of that
+        /// stop is over (0 to 1). Gives the seconds the whole walk takes.
+        /// </summary>
+        static float Where(Field f, float clock, out float gone, out int stop, out float phase)
+        {
+            const float begin = 0.02f;
+            float speed = PersonRoads.Far / Walk, t = Mathf.Max(0, clock - 0.35f), from = begin, whole = 0.35f;
+            gone = begin;
+            stop = -1;
+            phase = 0;
+            bool found = false;
+            for (int i = 0; i <= f.Roads.StopCount; i++)
+            {
+                float to = i < f.Roads.StopCount ? f.Roads.Stops[i] : Mathf.Max(begin, f.Far), takes = Mathf.Max(0, to - from) / speed;
+                whole += takes + (i < f.Roads.StopCount ? Pause : 0);
+                if (!found)
+                {
+                    if (t < takes)
+                    {
+                        float x = t / takes;
+                        gone = Mathf.Lerp(from, to, x - 0.25f * Mathf.Sin(2 * Mathf.PI * x) / (2 * Mathf.PI));
+                        found = true;
+                    }
+                    else
+                    {
+                        t -= takes;
+                        gone = to;
+                        if (i < f.Roads.StopCount && t < Pause)
+                        {
+                            stop = i;
+                            phase = t / Pause;
+                            found = true;
+                        }
+                        else t -= Pause;
+                    }
+                }
+
+                from = to;
+            }
+
+            return whole;
         }
 
         readonly Material[] mats = new Material[2];
@@ -464,12 +554,15 @@ namespace Why.Frontier
                 said[1] = l.Same > 0 ? $"\u2248{l.Same} of 100: about as much" : null;
                 said[2] = l.Less > 0 ? $"\u2248{l.Less} of 100: less" : null;
                 if (l.Gone > 0) said[2] = (said[2] == null ? "" : said[2] + "\n") + $"\u2248{l.Gone} of 100: no longer alive";
+                said[3] = "five times and more";
+                // where the screen stands upright they are parted in two lines, to stand above or under their road
+                for (int i = 0; i < 4; i++) narrow[i] = said[i]?.Replace(": ", ":\n").Replace("five times and", "five times\nand").Replace("twice as much and", "twice as much\nand");
             }
 
             bool dirty = false;
             float lean = 0;
             for (int k = 0; k < 3; k++) lean += pulls[k].x * pulls[k].w;
-            for (int i = 0; i < 3; i++)
+            for (int i = 0; i < 4; i++)
             {
                 LabelSpec s = words[i];
                 Vector3 at = default;
@@ -481,12 +574,25 @@ namespace Why.Frontier
                 }
 
                 if (!here) continue;
-                if (s.Text != said[i]) labels.SetText(s, said[i]);
-                bool walked = f.Trail > 0.5f && (f.Comes == i || f.Comes == 3 && i == 2);
+                bool tall = PersonRoot.Upright;
+                TextAlignmentOptions align = tall ? TextAlignmentOptions.Center : TextAlignmentOptions.Left;
+                if (s.Align != align)
+                {
+                    s.Align = align;
+                    labels.SetText(s, " ");
+                }
+
+                string text = tall ? narrow[i] : said[i];
+                if (s.Text != text) labels.SetText(s, text);
+                // each time the walker reaches an end, the words there brighten
+                bool walked = f.Trail > 0.5f && (i == 3 ? f.Road == PersonRoads.Steep : f.Comes == i);
                 s.Color = walked ? Bright : Faint;
-                Vector3 world = PersonRoot.Stage.TransformPoint(f.Origin + at);
-                // more stands over its road, about as much beyond the end of the broad one, less under its own
-                Vector2 off = i == 0 ? new Vector2(10, 26) : i == 1 ? new Vector2(72, 26) : new Vector2(12, -26);
+                Vector3 stands = f.Origin + at;
+                if (tall) stands = PersonRoot.Within(stands, 165, 0.5f);
+                Vector3 world = PersonRoot.Stage.TransformPoint(stands);
+                // at the far end of their road, beside the last plate
+                // (over the broad road they clear the walker who stands at its end)
+                Vector2 off = tall ? new Vector2(0, i == 0 ? 30 : i == 1 ? 88 : i == 2 ? -34 : 24) : i == 0 ? new Vector2(14, 4) : i == 1 ? new Vector2(34, 8) : i == 2 ? new Vector2(16, -6) : new Vector2(14, 4);
                 if ((s.Data - world).sqrMagnitude > 1e-12f || s.PixelOffset != off)
                 {
                     s.Data = world;
@@ -498,7 +604,7 @@ namespace Why.Frontier
             if (dirty) labels.MarkDirty();
         }
 
-        readonly string[] said = new string[3];
+        readonly string[] said = new string[4], narrow = new string[4];
         int saidFor = -1;
 
         /// <summary>When nothing has been touched for a moment a worker looks which of the things they do not put out would change most for them.</summary>
@@ -537,7 +643,6 @@ namespace Why.Frontier
             bool first = f.Version == 0;
             if (!first) Graphics.CopyTexture(f.Now, f.Was);
             f.Roads.Lay(f.Lives);
-            f.Roads.Trim(f.Plates);
             f.Now.SetPixelData(f.Roads.Table, 0);
             f.Now.Apply(false, false);
             if (first) Graphics.CopyTexture(f.Now, f.Was);

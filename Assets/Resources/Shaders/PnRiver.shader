@@ -62,6 +62,7 @@ Shader "Why/PnRiver"
             #define PN_PIECE 0.36       // metres of one straight piece of a strand
             #define PN_BACK 1.68        // the first place behind the head; places lie a third of a piece apart
 
+            float _PnRoadOver;    // 1 while the roads ahead are looked at
             TEXTURE2D_FLOAT(_PnThread); // a column a way: 0 to 3 its four places, 4 colour and light, 5 thickness, kind (0 a cause, 1 money), chance, how far it has come
 
             float3 Bend(float3 a, float3 b, float3 c, float3 d, float t)
@@ -250,6 +251,8 @@ Shader "Why/PnRiver"
                 // drawn together a hundred lie over one another: each gives less light there; what will stay shines a little stronger as it comes
                 float stronger = 1 + a.w * (0.5 + 0.9 * smoothstep(2.8, 0.5, p));
                 float light = fade * _Fade.w * _Calm[(int)(a.y + 0.5)] * lerp(0.75, 1.2, c.y) * _PnShow.x * left * lerp(1, 0.30, cord) * stronger * PnUnder(clip, 0.55);
+                // over the roads ahead it gives a third (PersonFieldLayer): nothing competes with them
+                light *= lerp(1, 0.33, _PnRoadOver * smoothstep(0.15, 0.55, p) * (1 - smoothstep(3.6, 5.2, p)));
                 // where it goes through the head it is seen through it
                 float u_ = p / 0.2;
                 clip.z = PnNearer(clip, q, max(bed.near, 0.16 * exp(-u_ * u_)));

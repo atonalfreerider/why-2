@@ -6,425 +6,478 @@ using UnityEngine.Rendering;
 namespace Why.Frontier
 {
     /// <summary>
-    /// The years ahead of one person as roads: every lane of their lives (<see cref="PersonLives.Lane"/>) is a road from year to year, every
-    /// change of lane with at least 2 of 100 lives a narrower one that crosses. A road is as broad as the share of the lives that go there; up is
-    /// money (one metre: ten times as much, level with the start: as much as today); ahead lie the years; to the side is only room, the higher
-    /// lanes toward the left. The plates themselves are made once and placed by PnRoad.shader from the small table written here. One road at a
-    /// time is walked, chosen as often as it is likely. All places are metres from the start plate between the hands.
+    /// The years ahead of one person as roads: paths they could take. The lanes of their lives (<see cref="PersonLives.Lane"/>) are gathered into
+    /// at most four roads that a viewer can read: the broad one (about as much as today), one up (twice as much and more), a steep one up (five
+    /// times and more, if there are enough of them) and one that sinks (less, or lost the work, or no longer alive). Nobody is left out: the rarest
+    /// are joined to their neighbour. A road is as broad as the share of the lives that go there, up is money (one metre: ten times as much),
+    /// ahead lie the years; to the side is only room. Where one road leaves another lies a larger plate, a place to choose. Every plate is laid
+    /// out here (ends, breadths, how it is turned) and written into a small table; PnRoad.shader only puts the slabs where they are told. All places
+    /// are metres from the start plate between the hands.
     /// </summary>
     public sealed class PersonRoads
     {
-        public const int Intervals = PersonLives.Knots - 1, From = PersonLives.Lanes - 1, Slots = Intervals * From * PersonLives.Lanes, Rows = 3;
+        public const int Main = 0, Up = 1, Steep = 2, Sinks = 3, Ways = 4;
 
-        /// <summary>All lives together, the narrowest road, and how thick a plate is.</summary>
-        public const float Breadth = 0.62f, Narrowest = 0.025f, Thick = 0.016f;
+        /// <summary>Plates of each road; after them one choice plate for every road (the broad one's is the first plate, between the hands).</summary>
+        public const int Per = 32, Choices = Ways * Per, Columns = Choices + Ways, Rows = 5;
 
-        /// <summary>How steeply a crossing road climbs or falls at most, metres a metre, where there is room.</summary>
-        const float Steepest = 0.75f;
-
-        /// <summary>Lives a road needs to be drawn: a lane, and a change of lane.</summary>
-        const int LeastStay = 4, LeastCross = 16;
+        /// <summary>All lives together, the narrowest road (a third of the figure that walks it), and how thick a plate of the broad one and of the others is.</summary>
+        public const float Breadth = 0.56f, Narrowest = 0.115f, Thick = 0.024f, Thin = 0.014f;
 
         /// <summary>Where the start plate lies, metres from where they stand.</summary>
         public static readonly Vector3 Start = new Vector3(0, 0.02f, 0.55f);
 
-        /// <summary>Lanes spread like a hand of cards: to the right of the start at each lane, and how far the fan has opened at each knot.</summary>
-        static readonly float[] Side = { 0.44f, 0.30f, 0.04f, -0.12f, -0.22f, -0.32f }, Fan = { 0, 0.55f, 0.78f, 0.90f, 1.0f, 1.07f, 1.13f, 1.21f, 1.30f };
+        /// <summary>Lives a road needs to be drawn of its own; and the steep one, more: else it is joined to the one up.</summary>
+        const int Least = 8, LeastSteep = 24;
 
-        /// <summary>
-        /// Where a road may fork: after the first year, between the third and fifth, and between the tenth and fourteenth.
-        /// Whoever changes lane in a year between goes over at the next fork: a ramp for every year would stand as close as the strings of a harp.
-        /// </summary>
-        static readonly bool[] Forks = { true, false, false, true, false, false, true, false };
+        /// <summary>From which road each leaves, how far ahead, and how far to the side of it its far end lies (+x is the near side of the picture).</summary>
+        static readonly int[] parent = { -1, Main, Main, Main };
 
-        /// <summary>Lives that cross from a lane to another in each interval, gathered at the forks.</summary>
-        readonly int[] goes = new int[Intervals * From * From];
-
-        public static int Slot(int k, int a, int b) => (k * From + a) * PersonLives.Lanes + b;
+        static readonly float[] fork = { 0, 0.82f, 0.82f, 0.40f }, aside = { 0, -0.38f, -0.70f, 0.66f };
 
         /// <summary>Metres ahead of the start at which a knot lies.</summary>
         public static float Ahead(int k) => PersonLaw.Ahead(PersonLives.KnotYear[k]) - PersonLaw.Ahead(0);
 
         /// <summary>The last knot: the twentieth year.</summary>
-        public static float Far => Ahead(Intervals);
+        public static float Far => Ahead(PersonLives.Knots - 1);
 
-        /// <summary>The table the shader reads, a column for each slot: from and to (x, y); breadth, kind (1 stays, 2 crosses, 3 ends), gold at both ends; widely known at both ends, ahead at both ends.</summary>
-        public readonly Vector4[] Table = new Vector4[Slots * Rows];
+        /// <summary>
+        /// The table the shader reads, a column for each plate: its near end and half breadth; its far end and half breadth; the way across at the
+        /// near end and its thickness; the way across at the far end and what it is (0 nothing, 1 the broad road, 2 another, 3 a place to
+        /// choose); gold, widely known, its road, how far ahead its middle lies.
+        /// </summary>
+        public readonly Vector4[] Table = new Vector4[Columns * Rows];
 
-        /// <summary>The road that is walked now, one slot for each interval, -1 beyond its end.</summary>
-        public readonly float[] Path = new float[Intervals];
-
-        readonly Vector3[] node = new Vector3[PersonLives.Knots * PersonLives.Lanes];
-        readonly float[] wide = new float[Slots], total = new float[PersonLives.Knots * PersonLives.Lanes];
-        readonly bool[] drawn = new bool[Slots];
-        PersonLives lives;
-
-        /// <summary>The cut bars across the roads at 5, 10 and 20 years: from where to where across, and how far ahead.</summary>
+        /// <summary>The cut bars across the broad road at 5, 10 and 20 years: from where to where across, how far ahead, how high.</summary>
         public readonly Vector4[] Bars = new Vector4[3];
 
         static readonly int[] barKnot = { 4, TenthYear, 8 };
 
-        /// <summary>The knot of the tenth year, at whose plates the words stand.</summary>
+        /// <summary>The knot of the tenth year, at which the words count.</summary>
         const int TenthYear = 6;
 
-        /// <summary>The slots that had a road before these: they are drawn until the new ones have taken over.</summary>
-        readonly bool[] was = new bool[Slots];
+        readonly float[][] share = New(), high = New(), gilt = New(), famous = New();
+
+        readonly float[] top = new float[Ways];
+        readonly bool[] there = new bool[Ways];
+        PersonLives lives;
+
+        static float[][] New()
+        {
+            float[][] a = new float[Ways][];
+            for (int w = 0; w < Ways; w++) a[w] = new float[PersonLives.Knots];
+            return a;
+        }
+
+        /// <summary>The road a lane belongs to.</summary>
+        int WayOf(int lane)
+        {
+            if (lane == 3) return there[Up] ? Up : Main;
+            if (lane == 4 || lane == 5) return there[Steep] ? Steep : there[Up] ? Up : Main;
+            if (lane == 2) return Main;
+            return there[Sinks] ? Sinks : Main;
+        }
 
         /// <summary>Lays the roads of these lives into the table.</summary>
         public void Lay(PersonLives of)
         {
-            for (int s = 0; s < Slots; s++) was[s] = wide[s] > 0;
             lives = of;
-            const int lanes = PersonLives.Lanes;
-            for (int k = 0; k < PersonLives.Knots; k++)
-            {
-                for (int a = 0; a < From; a++)
-                {
-                    int at = k * lanes + a;
-                    // where nobody is, the lane lies where it parts from the next: only an edge of a road passes there
-                    float high = of.Count[at] > 0 ? of.Mid[at] : a == 0 ? -0.7f : a == 1 ? -0.3f : a == 2 ? 0 : a == 3 ? 0.45f : a == 4 ? 0.95f : 1.6f;
-                    node[at] = new Vector3(Fan[k] * Side[a], Mathf.Clamp(high, -0.85f, 1.75f), Ahead(k));
-                }
-            }
+            const int lanes = PersonLives.Lanes, knots = PersonLives.Knots;
+            int End(int lane) => of.Count[(knots - 1) * lanes + lane];
+            there[Main] = true;
+            there[Up] = End(3) + End(4) + End(5) >= Least;
+            there[Steep] = there[Up] && End(4) + End(5) >= LeastSteep && End(3) >= Least;
+            there[Sinks] = End(0) + End(1) + End(PersonLives.Ended) >= Least;
 
-            // the middle of a few lives jumps from year to year: a road runs through it evenly
-            for (int a = 0; a < From; a++)
+            for (int w = 0; w < Ways; w++)
             {
-                float before = node[a].y;
-                for (int k = 1; k < PersonLives.Knots; k++)
+                float lastHigh = 0, endSum = 0, endCount = 0;
+                for (int k = 0; k < knots; k++)
                 {
-                    float here = node[k * lanes + a].y, next = node[Mathf.Min(k + 1, Intervals) * lanes + a].y;
-                    node[k * lanes + a].y = 0.25f * before + 0.5f * here + 0.25f * next;
-                    before = here;
-                }
-            }
-
-            Array.Clear(goes, 0, goes.Length);
-            for (int a = 0; a < From; a++)
-            {
-                for (int b = 0; b < From; b++)
-                {
-                    for (int k = 0, held = 0; k < Intervals; k++)
+                    int n = 0, g = 0, f = 0, m = 0;
+                    float sum = 0;
+                    for (int lane = 0; lane < lanes; lane++)
                     {
-                        held += of.Flow[(k * lanes + a) * lanes + b];
-                        if (!Forks[k]) continue;
-                        goes[(k * From + a) * From + b] = held;
-                        held = 0;
-                    }
-                }
-            }
-
-            Array.Clear(drawn, 0, Slots);
-            for (int k = 0; k < Intervals; k++)
-            {
-                for (int a = 0; a < From; a++)
-                {
-                    for (int b = 0; b < From; b++) drawn[Slot(k, a, b)] = a == b ? of.Flow[(k * lanes + a) * lanes + b] >= LeastStay : goes[(k * From + a) * From + b] >= LeastCross;
-                    drawn[Slot(k, a, PersonLives.Ended)] = of.Flow[(k * lanes + a) * lanes + PersonLives.Ended] >= LeastCross;
-                }
-            }
-
-            // no road begins in the air: whoever leads on, or many are at, has a way there; from the far end back, so that a whole chain is made
-            for (int k = Intervals; k >= 1; k--)
-            {
-                for (int b = 0; b < From; b++)
-                {
-                    bool wants = of.Count[k * lanes + b] >= LeastCross;
-                    if (k < Intervals)
-                    {
-                        for (int c = 0; c < lanes; c++) wants |= drawn[Slot(k, b, c)];
+                        if (WayOf(lane) != w) continue;
+                        int at = k * lanes + lane;
+                        n += of.Count[at];
+                        g += of.Gilt[at];
+                        f += of.Famous[at];
+                        if (lane == PersonLives.Ended || of.Count[at] == 0) continue;
+                        sum += of.Mid[at] * of.Count[at];
+                        m += of.Count[at];
                     }
 
-                    if (!wants) continue;
-                    bool comes = false;
-                    int best = -1, most = 0;
-                    for (int a = 0; a < From; a++)
-                    {
-                        comes |= drawn[Slot(k - 1, a, b)];
-                        int n = of.Flow[((k - 1) * lanes + a) * lanes + b];
-                        if (n > most) (best, most) = (a, n);
-                    }
-
-                    if (!comes && best >= 0) drawn[Slot(k - 1, best, b)] = true;
+                    share[w][k] = (float)n / PersonLives.Lives;
+                    gilt[w][k] = n > 0 ? (float)g / n : 0;
+                    famous[w][k] = n > 0 ? (float)f / n : 0;
+                    if (m > 0) lastHigh = sum / m;
+                    high[w][k] = lastHigh;
+                    if (k < TenthYear || m == 0) continue;
+                    endSum += sum;
+                    endCount += m;
                 }
+
+                top[w] = Mathf.Clamp(endCount > 0 ? endSum / endCount : lastHigh, -0.6f, 0.9f);
+                Smooth(share[w]);
+                Smooth(high[w]);
+                Smooth(gilt[w]);
+                Smooth(famous[w]);
             }
+
+            // a road that leads up or down is seen to do so
+            float level = Value(high[Main], Far);
+            top[Up] = Mathf.Clamp(top[Up], level + 0.38f, level + 0.46f);
+            top[Steep] = Mathf.Clamp(top[Steep], level + 0.74f, level + 0.82f);
+            top[Sinks] = Mathf.Min(top[Sinks], level - 0.48f);
 
             Array.Clear(Table, 0, Table.Length);
-            Array.Clear(wide, 0, Slots);
-            Array.Clear(total, 0, total.Length);
-            for (int k = 0; k < Intervals; k++)
+            for (int w = 0; w < Ways; w++)
             {
-                for (int a = 0; a < From; a++)
-                {
-                    for (int b = 0; b < lanes; b++)
-                    {
-                        int s = Slot(k, a, b);
-                        if (!drawn[s]) continue;
-                        int n = a != b && b != PersonLives.Ended ? Mathf.Max(goes[(k * From + a) * From + b], of.Flow[(k * lanes + a) * lanes + b]) : of.Flow[(k * lanes + a) * lanes + b];
-                        wide[s] = Mathf.Max(Narrowest, Breadth * n / PersonLives.Lives);
-                    }
-                }
+                if (there[w]) Plates(w);
             }
 
-            for (int k = 0; k < Intervals; k++)
+            for (int w = 1; w < Ways; w++)
             {
-                // those who leave a lane stand side by side on it, the ones who go up on the left; and so they arrive
-                for (int a = 0; a < From; a++)
-                {
-                    float all = 0;
-                    for (int b = 0; b < From; b++) all += wide[Slot(k, a, b)];
-                    total[k * lanes + a] = all;
-                    float x = -all / 2;
-                    for (int b = From - 1; b >= 0; b--)
-                    {
-                        int s = Slot(k, a, b);
-                        if (wide[s] <= 0) continue;
-                        Table[s] = new Vector4(node[k * lanes + a].x + x + wide[s] / 2, node[k * lanes + a].y, 0, 0);
-                        x += wide[s];
-                    }
-
-                    // whoever is gone steps off at the outer edge, down, and stops
-                    int e = Slot(k, a, PersonLives.Ended);
-                    if (wide[e] > 0)
-                    {
-                        float from = node[k * lanes + a].x + all / 2;
-                        Table[e] = new Vector4(from - wide[e] / 2, node[k * lanes + a].y, from + 0.05f, node[k * lanes + a].y - 0.20f);
-                    }
-                }
-
-                for (int b = 0; b < From; b++)
-                {
-                    float all = 0;
-                    for (int a = 0; a < From; a++) all += wide[Slot(k, a, b)];
-                    if (k == Intervals - 1) total[(k + 1) * lanes + b] = all;
-                    float x = -all / 2;
-                    for (int a = From - 1; a >= 0; a--)
-                    {
-                        int s = Slot(k, a, b);
-                        if (wide[s] <= 0) continue;
-                        Table[s].z = node[(k + 1) * lanes + b].x + x + wide[s] / 2;
-                        Table[s].w = node[(k + 1) * lanes + b].y;
-                        x += wide[s];
-                    }
-                }
-
-                for (int a = 0; a < From; a++)
-                {
-                    for (int b = 0; b < lanes; b++)
-                    {
-                        int s = Slot(k, a, b), from = k * lanes + a, to = b == PersonLives.Ended ? from : (k + 1) * lanes + b;
-                        if (wide[s] <= 0) continue;
-                        float z0 = Ahead(k), z1 = Ahead(k + 1);
-                        if (b == PersonLives.Ended) z1 = z0 + Mathf.Max(0.12f, 0.8f * (z1 - z0));
-                        Table[Slots + s] = new Vector4(wide[s], b == PersonLives.Ended ? 3 : a == b ? 1 : 2, Part(of.Gilt, of.Count, from), Part(of.Gilt, of.Count, to));
-                        Table[2 * Slots + s] = new Vector4(Part(of.Famous, of.Count, from), Part(of.Famous, of.Count, to), z0, z1);
-                    }
-                }
+                // both roads up leave at one place
+                if (there[w] && !(w == Steep && there[Up])) Choice(w);
             }
 
-            // a road that crosses would stand like a wall where the years lie close: it leaves its lane earlier and arrives in the other later
-            for (int k = 0; k < Intervals; k++)
-            {
-                for (int a = 0; a < From; a++)
-                {
-                    for (int b = 0; b < From; b++)
-                    {
-                        int s = Slot(k, a, b);
-                        if (a == b || wide[s] <= 0) continue;
-                        Vector4 way = Table[s];
-                        float z0 = Ahead(k), z1 = Ahead(k + 1), more = Mathf.Abs(way.w - way.y) / Steepest - (z1 - z0);
-                        if (more <= 0) continue;
-                        // half to each side, but never further than the lane leads there
-                        float early = Mathf.Min(0.6f * more, z0 - Leads(a, k, -1)), late = Mathf.Min(more - early, Leads(b, k + 1, 1) - z1);
-                        if (early > 0)
-                        {
-                            Vector2 on = LaneAt(a, z0 - early), end = LaneAt(a, z0);
-                            way.x += on.x - end.x;
-                            way.y += on.y - end.y;
-                        }
-
-                        if (late > 0)
-                        {
-                            Vector2 on = LaneAt(b, z1 + late), begin = LaneAt(b, z1);
-                            way.z += on.x - begin.x;
-                            way.w += on.y - begin.y;
-                        }
-
-                        Table[s] = way;
-                        Table[2 * Slots + s].z = z0 - Mathf.Max(0, early);
-                        Table[2 * Slots + s].w = z1 + Mathf.Max(0, late);
-                    }
-                }
-            }
+            // the first plate, between the hands: everybody begins on it
+            At(Main, 0, out _, out float first);
+            At(Main, 0.02f, out Vector3 near, out _);
+            Put(Choices, new Vector3(0, near.y + 0.004f, -0.09f), new Vector3(0, near.y + 0.004f, 0.095f), first + 0.035f, first + 0.02f, Vector3.right, Vector3.right, Thick * 1.3f, 3, Main, 0);
 
             for (int i = 0; i < 3; i++)
             {
-                int k = barKnot[i];
-                float low = 0, high = 0;
-                for (int a = 0; a < From; a++)
-                {
-                    float half = total[k * lanes + a] / 2;
-                    if (half <= 0) continue;
-                    low = Mathf.Min(low, node[k * lanes + a].x - half);
-                    high = Mathf.Max(high, node[k * lanes + a].x + half);
-                }
-
-                Bars[i] = new Vector4(low - 0.02f, high + 0.15f, Ahead(k), 1);
+                float z = Ahead(barKnot[i]) - (i == 2 ? 0.02f : 0);
+                At(Main, z, out Vector3 p, out float half);
+                Bars[i] = new Vector4(p.x - half - 0.02f, p.x + half + 0.085f, z, p.y - 0.040f);
             }
         }
 
-        /// <summary>The place of a road so far ahead, to the side and up.</summary>
-        Vector2 Along(int s, float ahead)
+        static void Smooth(float[] a)
         {
-            Vector4 way = Table[s];
-            float z0 = Table[2 * Slots + s].z, z1 = Table[2 * Slots + s].w, t = Mathf.Clamp01((ahead - z0) / Mathf.Max(1e-4f, z1 - z0)), e = t * t * (3 - 2 * t);
-            return new Vector2(Mathf.Lerp(way.x, way.z, e), Mathf.Lerp(way.y, way.w, e));
-        }
-
-        /// <summary>How far a lane's own road leads from a knot, back (-1) or on (1), at most two intervals and not quite to the end of the last.</summary>
-        float Leads(int a, int knot, int way)
-        {
-            float to = Ahead(knot);
-            for (int i = 0; i < 2; i++)
+            float before = a[0];
+            for (int k = 1; k < a.Length; k++)
             {
-                int k = way < 0 ? knot - 1 - i : knot + i;
-                if (k < 0 || k >= Intervals || wide[Slot(k, a, a)] <= 0) break;
-                to = Mathf.Lerp(to, Ahead(way < 0 ? k : k + 1), i == 0 ? 0.95f : 0.7f);
+                float here = a[k], next = a[Mathf.Min(k + 1, a.Length - 1)];
+                a[k] = 0.25f * before + 0.5f * here + 0.25f * next;
+                before = here;
             }
-
-            return to;
         }
 
-        /// <summary>The place of a lane's own road so far ahead.</summary>
-        Vector2 LaneAt(int a, float ahead)
+        static float Value(float[] a, float z)
         {
             int k = 0;
-            while (k < Intervals - 1 && ahead > Ahead(k + 1)) k++;
-            // at a knot the road on either side will do
-            if (wide[Slot(k, a, a)] <= 0 && k < Intervals - 1) k++;
-            if (wide[Slot(k, a, a)] <= 0 && k > 1) k -= 2;
-            return wide[Slot(k, a, a)] > 0 ? Along(Slot(k, a, a), ahead) : Vector2.zero;
+            while (k < PersonLives.Knots - 2 && z > Ahead(k + 1)) k++;
+            return Mathf.Lerp(a[k], a[k + 1], Mathf.InverseLerp(Ahead(k), Ahead(k + 1), z));
         }
 
-        static float Part(int[] some, int[] of, int at) => of[at] > 0 ? (float)some[at] / of[at] : 0;
+        /// <summary>A climb that begins round and then goes on evenly: a road that keeps climbing.</summary>
+        static float Ramp(float t)
+        {
+            const float a = 0.35f;
+            t = Mathf.Clamp01(t);
+            return (t < a ? t * t / (2 * a) : t - a / 2) / (1 - a / 2);
+        }
+
+        /// <summary>The middle of a road so far ahead, on top of its plates, and half its breadth.</summary>
+        public void At(int w, float z, out Vector3 at, out float half)
+        {
+            half = 0.5f * Mathf.Max(Narrowest, Breadth * Value(share[w], Mathf.Max(z, Ahead(1) * 0.5f)));
+            if (w == Main)
+            {
+                at = new Vector3(0, Value(high[Main], z), z);
+                return;
+            }
+
+            int p = parent[w];
+            At(p, z, out Vector3 on, out float broad);
+            At(p, Far, out Vector3 end, out _);
+            float t = Mathf.Clamp01((z - fork[w]) / (Far - fork[w])), side = Mathf.Sign(aside[w]);
+            // it leaves from inside the edge of the one it comes from and goes out from there, without a corner
+            float inside = side * Mathf.Max(0, broad - half), e = Mathf.SmoothStep(0, 1, t / 0.85f);
+            at = new Vector3(on.x + Mathf.Lerp(inside, aside[w], e), on.y + (top[w] - end.y) * Ramp(t), z);
+        }
+
+        /// <summary>The way a road goes so far ahead.</summary>
+        Vector3 Toward(int w, float z)
+        {
+            At(w, z - 0.015f, out Vector3 a, out _);
+            At(w, z + 0.015f, out Vector3 b, out _);
+            return (b - a).normalized;
+        }
+
+        static Vector3 Across(Vector3 way) => Vector3.Cross(Vector3.up, way).normalized;
+
+        /// <summary>The plates of one road, one behind the other: on the broad one a finger apart at first and further and looser the further ahead; on the others whole.</summary>
+        void Plates(int w)
+        {
+            float z = w == Main ? 0.105f : fork[w] + 0.06f;
+            bool broad = w == Main;
+            for (int n = 0; n < Per && z < Far - 0.01f; n++)
+            {
+                float far = z / Far, long_ = broad ? Mathf.Lerp(0.21f, 0.17f, far) : Mathf.Lerp(0.14f, 0.11f, far);
+                // as long along the road itself, however steep it is
+                float stretch = 1f / Mathf.Max(0.2f, Toward(w, z + 0.05f).z), z1 = z + long_ / stretch;
+                if (Far - z1 < 0.5f * long_ / stretch) z1 = Far;
+                z1 = Mathf.Min(z1, Far);
+                // the places to choose on it keep their room
+                bool skip = false;
+                for (int c = 1; c < Ways; c++)
+                {
+                    if (!there[c] || parent[c] != w) continue;
+                    float a = fork[c] - 0.145f, b = fork[c] + 0.145f;
+                    if (z >= b || z1 <= a) continue;
+                    if (z < a - 0.035f) z1 = a;
+                    else
+                    {
+                        z = b;
+                        skip = true;
+                    }
+                }
+
+                if (skip)
+                {
+                    n--;
+                    continue;
+                }
+
+                float loose = broad ? Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.30f, 1.0f, far)) : 0;
+                float gap = broad ? Mathf.Lerp(0.014f, 0.052f, Mathf.SmoothStep(0, 1, far)) : 0.0016f;
+                float g = 0.5f * gap / stretch;
+                At(w, z + g, out Vector3 p0, out float h0);
+                At(w, z1 - g, out Vector3 p1, out float h1);
+                Vector3 s0 = Across(Toward(w, z + g)), s1 = Across(Toward(w, z1 - g));
+                int col = w * Per + n;
+                if (loose > 0)
+                {
+                    float roll = (PersonLaw.Chance(col, 41) - 0.5f) * 24 * loose, nod = (PersonLaw.Chance(col, 42) - 0.5f) * 0.05f * loose;
+                    Vector3 off = new Vector3((PersonLaw.Chance(col, 43) - 0.5f) * 0.05f * loose, (PersonLaw.Chance(col, 44) - 0.5f) * 0.045f * loose, 0);
+                    Quaternion q = Quaternion.AngleAxis(roll, (p1 - p0).normalized);
+                    s0 = q * s0;
+                    s1 = q * s1;
+                    p0 += off + Vector3.down * nod;
+                    p1 += off + Vector3.up * nod;
+                    float less = 0.14f * loose;
+                    h0 *= 1 - less;
+                    h1 *= 1 - less;
+                }
+
+                Put(col, p0, p1, h0, h1, s0, s1, broad ? Thick : Thin, broad ? 1 : 2, w, 0.5f * (z + z1));
+                z = z1;
+            }
+        }
+
+        /// <summary>The place to choose where one road leaves another: a larger plate on the one, turned a little toward both.</summary>
+        void Choice(int w)
+        {
+            int p = parent[w];
+            float z = fork[w];
+            At(p, z, out Vector3 on, out float half);
+            Vector3 a = Toward(p, z);
+            // toward both: it is turned to the side the new road goes, and reaches over to it
+            Vector3 way = (a + Across(a) * (Mathf.Sign(aside[w]) * 0.22f)).normalized;
+            way.y = a.y * 0.5f;
+            way.Normalize();
+            Vector3 middle = on + Across(a) * (Mathf.Sign(aside[w]) * 0.045f) + Vector3.up * 0.016f;
+            float broad = Mathf.Max(0.14f, half + 0.035f);
+            Vector3 side = Across(way);
+            Put(Choices + w, middle - way * 0.155f, middle + way * 0.155f, broad, broad, side, side, Thick * 1.8f, 3, p, z);
+        }
+
+        void Put(int col, Vector3 p0, Vector3 p1, float h0, float h1, Vector3 s0, Vector3 s1, float thick, int kind, int way, float mid)
+        {
+            Table[col] = new Vector4(p0.x, p0.y, p0.z, h0);
+            Table[Columns + col] = new Vector4(p1.x, p1.y, p1.z, h1);
+            Table[2 * Columns + col] = new Vector4(s0.x, s0.y, s0.z, thick);
+            Table[3 * Columns + col] = new Vector4(s1.x, s1.y, s1.z, kind);
+            // beyond the line where nine of ten earn less, so many of its plates as there are of its lives; widely known ones have white edges
+            // the broad road has so many gold plates as there is unusual wealth on it; a road at its side is of one stuff, gold where most on it have it
+            float gold = (kind == 2 ? 0.5f : PersonLaw.Chance(col, 45)) < Value(gilt[way], kind == 2 ? Ahead(TenthYear) : mid) ? 1 : 0, known = PersonLaw.Chance(col, 46) < Value(famous[way], mid) ? 1 : 0;
+            Table[4 * Columns + col] = new Vector4(gold, known, way, mid);
+        }
 
         // ---------------------------------------------------------------- walking them
 
         /// <summary>How far a road to a side leans toward the places that grow, metres at this far ahead and this high.</summary>
         public static float Leans(float lean, float ahead, float high) => lean * ahead * Mathf.SmoothStep(0, 1, (high - 0.15f) / 0.5f);
 
-        /// <summary>The road of one life: from lane to lane as it goes, on the roads that are drawn. Gives how far ahead it leads.</summary>
-        public float Follow(int life)
+        /// <summary>The roads the walked life takes, the first being the broad one.</summary>
+        readonly int[] taken = new int[Ways];
+
+        int takes;
+
+        /// <summary>Of each road from how far to how far ahead it is walked (y not beyond x: not at all).</summary>
+        public readonly Vector4[] Walked = new Vector4[Ways];
+
+        /// <summary>Where on its way the walker stops to choose, how far ahead; and which way it then goes (-1 to the left, 1 to the right, 0 straight on).</summary>
+        public readonly float[] Stops = new float[Ways];
+
+        public readonly float[] Goes = new float[Ways];
+
+        /// <summary>To which side the other road leaves at each stop.</summary>
+        public readonly float[] Sides = new float[Ways];
+
+        public int StopCount { get; private set; }
+
+        /// <summary>The road the walked life ends on.</summary>
+        public int Ends { get; private set; }
+
+        /// <summary>The road a life ends up on by its tenth year.</summary>
+        public int RoadOf(int life)
         {
-            const int lanes = PersonLives.Lanes;
-            for (int k = 0; k < Intervals; k++) Path[k] = -1;
-            float far = 0;
-            int a = lives.Lane[life * PersonLives.Knots];
-            for (int k = 0; k < Intervals && a != PersonLives.Ended; k++)
+            int lane = lives.Lane[life * PersonLives.Knots + TenthYear];
+            if (lane == PersonLives.Ended) return there[Sinks] ? Sinks : Main;
+            return WayOf(lane);
+        }
+
+        /// <summary>Takes the way of one life: to the road it ends on, past the places to choose. Gives how far ahead it leads.</summary>
+        public float Follow(int life, int forced = -1)
+        {
+            int end = forced >= 0 && there[forced] ? forced : RoadOf(life);
+            takes = 0;
+            Ends = end;
+            for (int w = end; w >= 0; w = parent[w]) taken[takes++] = w;
+            Array.Reverse(taken, 0, takes);
+            float far = Far - 0.05f;
+            // whoever does not live so long stops where the life does
+            for (int y = 1; y < PersonLives.Years && forced < 0; y++)
             {
-                // whoever changed lane between two forks goes over at this one
-                int b = lives.Lane[life * PersonLives.Knots + k + 1];
-                if (wide[Slot(k, a, b)] <= 0) b = a;
-                if (wide[Slot(k, a, b)] <= 0)
+                if (!lives.Dead(life, y)) continue;
+                far = Mathf.Clamp(PersonLaw.Ahead(y) - PersonLaw.Ahead(0), 0.2f, far);
+                break;
+            }
+
+            for (int w = 0; w < Ways; w++) Walked[w] = default;
+            for (int i = 0; i < takes; i++)
+            {
+                int w = taken[i];
+                Walked[w] = new Vector4(i == 0 ? -1 : fork[w], i + 1 < takes ? fork[taken[i + 1]] : far, 0, 0);
+            }
+
+            StopCount = 0;
+            for (int i = 0; i < takes; i++)
+            {
+                for (int c = 1; c < Ways; c++)
                 {
-                    float most = 0;
-                    for (int c = 0; c < lanes; c++)
+                    bool away = i + 1 < takes && taken[i + 1] == c;
+                    if (!there[c] || parent[c] != taken[i] || fork[c] > far - 0.05f) continue;
+                    // it can choose only while it is still on this road
+                    if (i + 1 < takes && !away && fork[c] > fork[taken[i + 1]]) continue;
+                    // one place, three ways: it stops there once
+                    if (StopCount > 0 && Mathf.Approximately(Stops[StopCount - 1], fork[c]))
                     {
-                        if (wide[Slot(k, a, c)] > most) (b, most) = (c, wide[Slot(k, a, c)]);
+                        if (away) (Sides[StopCount - 1], Goes[StopCount - 1]) = (Mathf.Sign(aside[c]), Mathf.Sign(aside[c]));
+                        continue;
                     }
 
-                    if (most <= 0) break;
-                }
+                    int at = StopCount++;
+                    while (at > 0 && Stops[at - 1] > fork[c])
+                    {
+                        Stops[at] = Stops[at - 1];
+                        Goes[at] = Goes[at - 1];
+                        Sides[at] = Sides[at - 1];
+                        at--;
+                    }
 
-                int s = Slot(k, a, b);
-                Path[k] = s;
-                far = Table[2 * Slots + s].w;
-                a = b;
+                    Stops[at] = fork[c];
+                    Sides[at] = Mathf.Sign(aside[c]);
+                    Goes[at] = away ? Sides[at] : 0;
+                }
             }
 
             return far;
         }
 
-        /// <summary>The place on the road that is walked, so far ahead: on top of its plates. The way from one road onto the next is rounded off.</summary>
-        public Vector3 On(float ahead, float lean, out float broad)
+        /// <summary>The place on the walked way so far ahead, on top of its plates; and half the breadth of the road there.</summary>
+        public Vector3 On(float ahead, float lean, out float half)
         {
-            Vector2 sum = Vector2.zero;
-            for (int i = -2; i <= 2; i++) sum += Walked(Mathf.Max(0, ahead + 0.045f * i), out _);
-            sum /= 5;
-            Walked(ahead, out broad);
-            return new Vector3(sum.x + Leans(lean, ahead, sum.y), sum.y + 0.006f, ahead);
-        }
-
-        /// <summary>The walked road so far ahead, to the side and up: a crossing where one leads there, the last one that began; else the lane.</summary>
-        Vector2 Walked(float ahead, out float broad)
-        {
-            int k = 0;
-            while (k < Intervals - 1 && Path[k + 1] >= 0 && ahead >= Ahead(k + 1)) k++;
-            int s = (int)Path[k];
-            broad = 0;
-            if (s < 0) return Vector2.zero;
-            // between two crossings the lane is the one the first leads to, whatever the knot says
-            for (int j = 0; j < Intervals; j++)
+            At(Main, ahead, out Vector3 at, out half);
+            for (int i = 1; i < takes; i++)
             {
-                int c = (int)Path[j];
-                if (c >= 0 && Crosses(c) && ahead >= Table[2 * Slots + c].z && ahead < Table[2 * Slots + c].w) s = c;
+                int w = taken[i];
+                if (ahead <= fork[w]) break;
+                At(w, ahead, out Vector3 to, out float broad);
+                float t = Mathf.SmoothStep(0, 1, (ahead - fork[w]) / 0.28f);
+                at = Vector3.Lerp(at, to, t);
+                half = Mathf.Lerp(half, broad, t);
             }
 
-            broad = Table[Slots + s].x;
-            return Along(s, ahead);
+            return new Vector3(at.x + Leans(lean, ahead, at.y), at.y + 0.008f, at.z);
         }
 
-        bool Crosses(int s) => Table[Slots + s].y == 2;
-
-        /// <summary>Which of the words a life's road leads to in its tenth year: 0 more, 1 about as much, 2 less, 3 no longer alive.</summary>
-        public int Class(int life)
+        /// <summary>The road walked so far ahead.</summary>
+        int Under(float ahead)
         {
-            int a = lives.Lane[life * PersonLives.Knots + TenthYear];
-            if (a == PersonLives.Ended) return lives.Gone > 0 && lives.Dead(life, 10) ? 3 : 2;
-            return a >= 3 ? 0 : a == 2 ? 1 : 2;
+            int w = Main;
+            for (int i = 1; i < takes; i++)
+            {
+                if (ahead > fork[taken[i]] + 0.06f) w = taken[i];
+            }
+
+            return w;
         }
 
-        /// <summary>Where the broadest road of a class is in the tenth year; false when there is none.</summary>
+        /// <summary>The plate of the walked road that lies so far ahead, or -1.</summary>
+        public int PlateAt(float ahead)
+        {
+            int w = Under(ahead), best = -1;
+            float near = 9;
+            for (int n = 0; n < Per; n++)
+            {
+                int col = w * Per + n;
+                if (Table[3 * Columns + col].w < 0.5f) continue;
+                float d = Mathf.Abs(Table[4 * Columns + col].w - ahead);
+                if (d < near) (best, near) = (col, d);
+            }
+
+            return best;
+        }
+
+        /// <summary>Which of the words a road leads to: 0 more, 1 about as much, 2 less.</summary>
+        public static int Word(int road) => road == Up || road == Steep ? 0 : road == Sinks ? 2 : 1;
+
+        /// <summary>The far end of the road that words stand beside: 0 the one up, 1 the broad one, 2 the one that sinks, 3 the steep one; false when there is no such road.</summary>
         public bool Place(int what, float lean, out Vector3 at)
         {
             at = default;
-            int lo = what == 0 ? 3 : what == 1 ? 2 : 0, hi = what == 0 ? 5 : what == 1 ? 2 : 1, best = -1;
-            if (lives == null || what > 2) return false;
-            for (int a = lo; a <= hi; a++)
-            {
-                int i = TenthYear * PersonLives.Lanes + a;
-                if (total[i] > 0 && (best < 0 || lives.Count[i] > lives.Count[best])) best = i;
-            }
-
-            if (best < 0) return false;
-            at = node[best];
+            int w = what == 0 ? Up : what == 1 ? Main : what == 2 ? Sinks : Steep;
+            if (lives == null || !there[w]) return false;
+            At(w, Far, out at, out _);
             at.x += Leans(lean, at.z, at.y);
             return true;
         }
 
-        // ---------------------------------------------------------------- the plates, made once
+        /// <summary>Half the breadth, height and near end of the first plate: the beams from the hands hold it.</summary>
+        public Vector4 Hold => new Vector4(Table[Choices].w, Table[Choices].y, Table[Choices].z, 0);
 
-        /// <summary>What a vertex belongs to (PnRoad.shader): plates of a road; the bars across; the start plate; struts from the hands; the beam from the mind; the light under the walker; from 10 on the parts of the walker.</summary>
-        const int Plate = 0, Bar = 1, First = 2, Strut = 3, Beam = 4, Halo = 5, Walker = 10;
+        // ---------------------------------------------------------------- the slabs, made once
+
+        /// <summary>What a vertex belongs to (PnRoad.shader): a plate of a road; a bar across; a beam from a hand; the light under the walker; the shard that flies from the brow; from 10 on the parts of the walker.</summary>
+        const int Plate = 0, Bar = 1, Strut = 3, Trail = 4, Halo = 5, Shard = 6, Walker = 10;
 
         sealed class Cut
         {
-            public readonly List<Vector3> at = new List<Vector3>();
-            public readonly List<Vector4> what = new List<Vector4>();
-            public readonly List<Vector3> corner = new List<Vector3>(), turns = new List<Vector3>();
+            public readonly List<Vector3> at = new List<Vector3>(), corner = new List<Vector3>(), turns = new List<Vector3>();
+            public readonly List<Vector4> what = new List<Vector4>(), shift = new List<Vector4>();
             public readonly List<int> index = new List<int>();
 
-            /// <summary>One facet; turns: the sides (opposite to each corner) where the form turns.</summary>
-            public void Tri(Vector4 w, Vector3 a, Vector3 b, Vector3 c, float ta, float tb, float tc)
+            /// <summary>One facet; turn: the sides (opposite to each corner) where the form turns. shift: how it is cut at its corners and set in at its bevel.</summary>
+            public void Tri(Vector4 w, Vector3 a, Vector3 b, Vector3 c, Vector3 turn, Vector4 sa = default, Vector4 sb = default, Vector4 sc = default)
             {
                 int n = at.Count;
                 at.Add(a);
                 at.Add(b);
                 at.Add(c);
+                shift.Add(sa);
+                shift.Add(sb);
+                shift.Add(sc);
                 for (int i = 0; i < 3; i++)
                 {
                     what.Add(w);
-                    turns.Add(new Vector3(ta, tb, tc));
+                    turns.Add(turn);
                     index.Add(n + i);
                 }
 
@@ -433,161 +486,162 @@ namespace Why.Frontier
                 corner.Add(new Vector3(0, 0, 1));
             }
 
-            /// <summary>Four corners in a row, two triangles; turns: the sides ab, bc, cd, da.</summary>
-            public void Quad(Vector4 w, Vector3 a, Vector3 b, Vector3 c, Vector3 d, float ab, float bc, float cd, float da)
+            public void Quad(Vector4 w, Vector3 a, Vector3 b, Vector3 c, Vector3 d, float ab, float bc, float cd, float da, Vector4 sa = default, Vector4 sb = default, Vector4 sc = default, Vector4 sd = default)
             {
-                Tri(w, a, b, c, bc, 0, ab);
-                Tri(w, a, c, d, cd, da, 0);
+                Tri(w, a, b, c, new Vector3(bc, 0, ab), sa, sb, sc);
+                Tri(w, a, c, d, new Vector3(cd, da, 0), sa, sc, sd);
             }
 
-            public Mesh Mesh(string name, bool trimmed)
+            public Mesh Mesh(string name)
             {
                 Mesh m = new Mesh { name = name, indexFormat = IndexFormat.UInt32 };
                 m.SetVertices(at);
                 m.SetUVs(0, what);
                 m.SetUVs(1, corner);
                 m.SetUVs(2, turns);
+                m.SetUVs(3, shift);
                 m.SetTriangles(index, 0, false);
                 m.bounds = new Bounds(new Vector3(0, 0.5f, 1.5f), new Vector3(12, 12, 12));
-                // what is trimmed again and again stays readable
-                m.UploadMeshData(!trimmed);
+                m.UploadMeshData(true);
                 return m;
             }
         }
 
         /// <summary>
-        /// A closed cut slab pointed toward the years, with a notch behind: x across and z along as parts of the half breadth and length, y 0 on
-        /// top, 1 on the ridge, -1 below. A long side is where a road turns, so it is lit; the ends only faintly.
+        /// A slab: a level top of three large faces, its edges cut down at a slant, a thin body underneath. A vertex: x across (-1, 1), y along (0
+        /// near, 1 far), z the level (0 top, 1 the outer edge below the slant, 2 the underside); and in shift how far it is cut off at a corner
+        /// (across, along) and set in from the edge (across, along), each in the shader's own lengths.
         /// </summary>
-        static void Slab(Cut cut, Vector4 w, bool whole)
+        static void Slab(Cut cut, Vector4 w, bool under)
         {
-            Vector3 a = new Vector3(-1, 0, -1), b = new Vector3(0, 1, -0.50f), c = new Vector3(1, 0, -1), d = new Vector3(1, 0, 0.50f), e = new Vector3(0, 1, 1), f = new Vector3(-1, 0, 0.50f);
-            const float end = 0.45f, side = 1;
-            // four facets on top, two to each side of the ridge
-            // the quarter tells the shader which side of the ridge a facet lies on
-            Vector4 left = w + new Vector4(0, 0, 0, 0.25f), right = w - new Vector4(0, 0, 0, 0.25f);
-            cut.Tri(left, a, b, f, 0.1f, side, end);
-            cut.Tri(left, b, e, f, end, 0.1f, 0.1f);
-            cut.Tri(right, b, c, d, side, 0.1f, end);
-            cut.Tri(right, b, d, e, end, 0.1f, 0.1f);
-            Vector3[] round = { a, b, c, d, e, f };
-            float[] lit = { end, end, side, end, end, side };
-            for (int i = 0; i < 6; i++)
+            // eight corners round, the corners of a rectangle cut off
+            float[] u = { -1, 1, 1, 1, 1, -1, -1, -1 }, v = { 0, 0, 0, 1, 1, 1, 1, 0 };
+            float[] cu = { 1, -1, 0, 0, -1, 1, 0, 0 }, cv = { 0, 0, 1, -1, 0, 0, -1, 1 };
+            Vector3 P(int i, int level) => new Vector3(u[i], v[i], level);
+            Vector4 S(int i, float inset) => new Vector4(cu[i], cv[i], -u[i] * inset, (v[i] < 0.5f ? 1 : -1) * inset);
+
+            // the long sides turn and are lit; the ends less, the lines on the top barely
+            const float side = 1, end = 0.42f, line = 0;
+            void Top(float own, int a, int b, int c, float ta, float tb, float tc) =>
+                cut.Tri(new Vector4(w.x, w.y, own, w.w), P(a, 0), P(b, 0), P(c, 0), new Vector3(ta, tb, tc), S(a, 1), S(b, 1), S(c, 1));
+            // two large faces, parted by one slanting line
+            Top(0.22f, 7, 0, 1, end, line, side);
+            Top(0.22f, 7, 1, 2, side, line, line);
+            Top(0.22f, 7, 2, 3, side, 0.06f, line);
+            Top(0.82f, 7, 3, 4, end, line, 0.06f);
+            Top(0.82f, 7, 4, 5, end, line, line);
+            Top(0.82f, 7, 5, 6, side, side, line);
+            float[] lit = { end, side, side, side, end, side, side, side };
+            for (int i = 0; i < 8; i++)
             {
-                Vector3 p = round[i], q = round[(i + 1) % 6], under = new Vector3(p.x, -1, p.z), next = new Vector3(q.x, -1, q.z);
-                cut.Quad(w, p, q, next, under, lit[i] * 0.55f, 0, 0, 0);
+                int j = (i + 1) % 8;
+                float e = lit[i];
+                // the slanted edge, and below it the thin body, drawn in toward the middle
+                cut.Quad(new Vector4(w.x, w.y, 0.5f, w.w), P(i, 0), P(j, 0), P(j, 1), P(i, 1), e * 0.8f, 0, e * 0.55f, 0, S(i, 1), S(j, 1), S(j, 0), S(i, 0));
+                cut.Quad(new Vector4(w.x, w.y, 0.1f, w.w), P(i, 1), P(j, 1), P(j, 2), P(i, 2), 0, 0, e * 0.25f, 0, S(i, 0), S(j, 0), S(j, 1.6f), S(i, 1.6f));
             }
 
-            if (!whole) return;
-            Vector3 Low(Vector3 p) => new Vector3(p.x, -1, p.z);
-            cut.Tri(w, Low(a), Low(f), Low(b), 0, 0, 0);
-            cut.Tri(w, Low(b), Low(f), Low(e), 0, 0, 0);
-            cut.Tri(w, Low(b), Low(d), Low(c), 0, 0, 0);
-            cut.Tri(w, Low(b), Low(e), Low(d), 0, 0, 0);
+            if (!under) return;
+            for (int i = 1; i < 7; i++) cut.Tri(new Vector4(w.x, w.y, 0.1f, w.w), P(0, 2), P(i, 2), P(i + 1, 2), Vector3.zero, S(0, 1.6f), S(i, 1.6f), S(i + 1, 1.6f));
         }
 
-        // where in all the triangles those of each slot lie, and from where those begin that are always drawn
-        static int[] all, drawnOf;
-        static readonly int[] begins = new int[Slots], ends = new int[Slots];
-        static int always;
-
-        /// <summary>Draws of all the plates only those of the roads that are there now or were a moment ago: a tenth of them.</summary>
-        public void Trim(Mesh m)
-        {
-            int n = 0;
-            for (int s = 0; s < Slots; s++)
-            {
-                if (wide[s] <= 0 && !was[s]) continue;
-                Array.Copy(all, begins[s], drawnOf, n, ends[s] - begins[s]);
-                n += ends[s] - begins[s];
-            }
-
-            Array.Copy(all, always, drawnOf, n, all.Length - always);
-            n += all.Length - always;
-            m.SetIndices(drawnOf, 0, n, MeshTopology.Triangles, 0, false);
-        }
-
-        /// <summary>Everything solid: the plates of every road there could be, the start plate, the bars across and the figure that walks.</summary>
+        /// <summary>Everything solid: the plates of every road there could be, the shard, the bars across and the figure that walks.</summary>
         public static Mesh Solid(bool phone)
         {
             Cut cut = new Cut();
-            Array.Clear(begins, 0, Slots);
-            Array.Clear(ends, 0, Slots);
-            for (int k = 0; k < Intervals; k++)
+            for (int col = 0; col < Columns; col++) Slab(cut, new Vector4(col, 0, 0, Plate), !phone);
+            Slab(cut, new Vector4(0, 0, 0, Shard), !phone);
+            for (int i = 0; i < 3; i++) Slab(cut, new Vector4(i, 0, 0, Bar), false);
+            Figure(cut);
+            return cut.Mesh("PersonRoads");
+        }
+
+        /// <summary>One ring of a body: its height, half breadth and half depth, and how far forward its middle lies; metres of a figure one metre high.</summary>
+        readonly struct Ring
+        {
+            public readonly float Y, X, Z, Forward;
+
+            public Ring(float y, float x, float z, float forward = 0)
             {
-                for (int a = 0; a < From; a++)
+                Y = y;
+                X = x;
+                Z = z;
+                Forward = forward;
+            }
+        }
+
+        /// <summary>A closed body of flat faces through rings, closed by a point at each end; each facet of a colour by its height (0 matter, 1 life, 2 mind), by lot where two meet.</summary>
+        static void Loft(Cut cut, int part, int sides, float across, params Ring[] rings)
+        {
+            Vector3 Point(int ring, int i)
+            {
+                Ring r = rings[ring];
+                float a = (i + 0.5f + 0.35f * (ring % 2)) * Mathf.PI * 2 / sides;
+                return new Vector3(across + Mathf.Sin(a) * r.X, r.Y, r.Forward + Mathf.Cos(a) * r.Z);
+            }
+
+            int facet = 0;
+            void Face(Vector3 a, Vector3 b, Vector3 c, Vector3 turn)
+            {
+                float y = (a.y + b.y + c.y) / 3, lot = PersonLaw.Chance(part * 97 + facet++, 47);
+                // no line, no belt: each facet takes one of the two by lot, the chance changing with the height
+                int tier = part == 1 || part >= 6 ? 2 : part >= 2 ? (y > 0.47f + (lot - 0.5f) * 0.10f ? 1 : 0)
+                    : y > 0.825f + (lot - 0.5f) * 0.07f ? 2 : y < 0.53f + (lot - 0.5f) * 0.12f ? 0 : 1;
+                cut.Tri(new Vector4(tier, 0, PersonLaw.Chance(part * 53 + facet, 48), Walker + part), a, b, c, turn);
+            }
+
+            for (int k = 0; k + 1 < rings.Length; k++)
+            {
+                for (int i = 0; i < sides; i++)
                 {
-                    // everybody begins in one lane
-                    if (k == 0 && a != 2) continue;
-                    for (int b = 0; b < PersonLives.Lanes; b++)
-                    {
-                        int most = b == PersonLives.Ended ? 3 : k == 0 ? (phone ? 8 : 12) : a == b ? 3 : Mathf.Min(phone ? 10 : 18, 6 + 4 * Mathf.Abs(a - b));
-                        begins[Slot(k, a, b)] = cut.index.Count;
-                        for (int i = 0; i < most; i++) Slab(cut, new Vector4(Slot(k, a, b), i, most, Plate), !phone);
-                        ends[Slot(k, a, b)] = cut.index.Count;
-                    }
+                    Vector3 a = Point(k, i), b = Point(k, i + 1), c = Point(k + 1, i + 1), d = Point(k + 1, i);
+                    Face(a, b, c, new Vector3(0.45f, 0.06f, 0.2f));
+                    Face(a, c, d, new Vector3(0.2f, 0.45f, 0.06f));
                 }
             }
 
-            always = cut.index.Count;
-            Slab(cut, new Vector4(0, 0, 1, First), !phone);
-            for (int i = 0; i < 3; i++) Slab(cut, new Vector4(i, 0, 1, Bar), !phone);
-            Figure(cut);
-            all = cut.index.ToArray();
-            drawnOf = new int[all.Length];
-            return cut.Mesh("PersonRoads", true);
-        }
-
-        /// <summary>A prism of a few flat sides between two rings, closed at both ends.</summary>
-        static void Prism(Cut cut, int part, int sides, float turned, float y0, Vector2 r0, float y1, Vector2 r1)
-        {
-            Vector4 w = new Vector4(0, 0, 1, Walker + part);
+            Ring low = rings[0], last = rings[rings.Length - 1];
             for (int i = 0; i < sides; i++)
             {
-                float a = (i + turned) * Mathf.PI * 2 / sides, b = (i + 1 + turned) * Mathf.PI * 2 / sides;
-                Vector3 p = new Vector3(Mathf.Sin(a) * r0.x, y0, Mathf.Cos(a) * r0.y), q = new Vector3(Mathf.Sin(b) * r0.x, y0, Mathf.Cos(b) * r0.y);
-                Vector3 s = new Vector3(Mathf.Sin(b) * r1.x, y1, Mathf.Cos(b) * r1.y), t = new Vector3(Mathf.Sin(a) * r1.x, y1, Mathf.Cos(a) * r1.y);
-                cut.Quad(w, p, q, s, t, 0.4f, 0.1f, 0.6f, 0.1f);
-                cut.Tri(w, new Vector3(0, y0, 0), q, p, 0, 0, 0);
-                cut.Tri(w, new Vector3(0, y1, 0), t, s, 0, 0, 0);
+                Face(new Vector3(across, low.Y - 0.012f, low.Forward), Point(0, i + 1), Point(0, i), new Vector3(0.2f, 0, 0));
+                Face(new Vector3(across, last.Y + 0.012f, last.Forward), Point(rings.Length - 1, i), Point(rings.Length - 1, i + 1), new Vector3(0.2f, 0, 0));
             }
         }
 
-        /// <summary>The same person small: legs of matter, a body of life, a head of mind. Metres at a height of one; each part turns about its own joint.</summary>
+        /// <summary>
+        /// The same person small, cut as they are: hips, waist, shoulders, a head of few faces, legs and arms that bend. Parts: 0 trunk, 1 head,
+        /// 2 and 3 thighs, 4 and 5 shins with feet, 6 and 7 upper arms, 8 and 9 forearms with hands.
+        /// </summary>
         static void Figure(Cut cut)
         {
-            // 0 body, 1 head, 2 and 3 the legs, 4 and 5 the arms
-            Prism(cut, 0, 6, 0, 0.46f, new Vector2(0.085f, 0.060f), 0.60f, new Vector2(0.075f, 0.052f));
-            Prism(cut, 0, 6, 0, 0.60f, new Vector2(0.075f, 0.052f), 0.81f, new Vector2(0.130f, 0.072f));
-            Prism(cut, 1, 6, 0.5f, 0.825f, new Vector2(0.042f, 0.042f), 0.895f, new Vector2(0.078f, 0.084f));
-            Prism(cut, 1, 6, 0.5f, 0.895f, new Vector2(0.078f, 0.084f), 1.0f, new Vector2(0.030f, 0.036f));
+            Loft(cut, 0, 7, 0, new Ring(0.475f, 0.078f, 0.052f), new Ring(0.535f, 0.092f, 0.058f), new Ring(0.615f, 0.064f, 0.045f), new Ring(0.74f, 0.112f, 0.070f),
+                new Ring(0.805f, 0.128f, 0.058f), new Ring(0.845f, 0.050f, 0.040f));
+            Loft(cut, 1, 7, 0, new Ring(0.858f, 0.026f, 0.028f, 0.004f), new Ring(0.892f, 0.056f, 0.062f, 0.012f), new Ring(0.950f, 0.064f, 0.072f, 0.004f), new Ring(0.992f, 0.040f, 0.048f, -0.006f));
             for (int side = 0; side < 2; side++)
             {
-                Prism(cut, 2 + side, 5, 0.5f, -0.47f, new Vector2(0.026f, 0.032f), -0.23f, new Vector2(0.040f, 0.042f));
-                Prism(cut, 2 + side, 5, 0.5f, -0.23f, new Vector2(0.040f, 0.042f), 0.02f, new Vector2(0.056f, 0.058f));
-                Prism(cut, 4 + side, 4, 0.5f, -0.34f, new Vector2(0.022f, 0.022f), 0.01f, new Vector2(0.038f, 0.038f));
+                float x = side == 0 ? -0.052f : 0.052f, a = side == 0 ? -0.146f : 0.146f;
+                Loft(cut, 2 + side, 5, x, new Ring(0.28f, 0.031f, 0.034f), new Ring(0.40f, 0.042f, 0.044f), new Ring(0.505f, 0.047f, 0.050f));
+                Loft(cut, 4 + side, 5, x, new Ring(0.010f, 0.026f, 0.062f, 0.028f), new Ring(0.050f, 0.022f, 0.028f), new Ring(0.19f, 0.034f, 0.038f), new Ring(0.268f, 0.028f, 0.031f));
+                Loft(cut, 6 + side, 5, a, new Ring(0.645f, 0.024f, 0.025f), new Ring(0.715f, 0.030f, 0.031f), new Ring(0.800f, 0.036f, 0.038f));
+                Loft(cut, 8 + side, 5, a, new Ring(0.448f, 0.012f, 0.022f, 0.004f), new Ring(0.495f, 0.017f, 0.027f), new Ring(0.56f, 0.027f, 0.028f), new Ring(0.638f, 0.022f, 0.023f));
             }
         }
 
-        /// <summary>Everything that is only light: the struts from the palms to the start plate, the beam from the mind, the light under the walker.</summary>
+        /// <summary>Everything that is only light: the two beams from the open hands that hold the first plate, the way the shard has come, and the light under the walker.</summary>
         public static Mesh Light()
         {
             Cut cut = new Cut();
-            const int pieces = 7;
-            for (int strut = 0; strut < 6; strut++)
+            for (int hand = 0; hand < 2; hand++) cut.Quad(new Vector4(hand, 0, 0, Strut), new Vector3(-1, 0, 0), new Vector3(1, 0, 0), new Vector3(1, 1, 0), new Vector3(-1, 1, 0), 0, 0, 0, 0);
+            // the way the shard has come, a fading line of light from the brow
+            const int pieces = 6;
+            for (int i = 0; i < pieces; i++)
             {
-                for (int i = 0; i < pieces; i++)
-                {
-                    float a = i / (float)pieces, b = (i + 0.86f) / pieces;
-                    cut.Quad(new Vector4(strut, i, pieces, Strut), new Vector3(-1, a, 0), new Vector3(1, a, 0), new Vector3(1, b, 0), new Vector3(-1, b, 0), 0, 0, 0, 0);
-                }
+                float a = i / (float)pieces, b = (i + 1f) / pieces;
+                cut.Quad(new Vector4(0, 0, 0, Trail), new Vector3(-1, a, 0), new Vector3(1, a, 0), new Vector3(1, b, 0), new Vector3(-1, b, 0), 0, 0, 0, 0);
             }
 
-            // four faces from the head (y 1) to the corners of a stretch of road (y 0)
-            Vector3[] round = { new Vector3(-1, 0, -1), new Vector3(1, 0, -1), new Vector3(1, 0, 1), new Vector3(-1, 0, 1) };
-            for (int i = 0; i < 4; i++) cut.Tri(new Vector4(i, 0, 1, Beam), new Vector3(0, 1, 0), round[i], round[(i + 1) % 4], 0, 1, 1);
-            cut.Quad(new Vector4(0, 0, 1, Halo), round[0], round[1], round[2], round[3], 0, 0, 0, 0);
-            return cut.Mesh("PersonRoadLight", false);
+            cut.Quad(new Vector4(0, 0, 0, Halo), new Vector3(-1, 0, -1), new Vector3(1, 0, -1), new Vector3(1, 0, 1), new Vector3(-1, 0, 1), 0, 0, 0, 0);
+            return cut.Mesh("PersonRoadLight");
         }
     }
 }

@@ -1,0 +1,4869 @@
+{
+ "asOf": "2026-12-21",
+ "rows": [
+  {
+   "id": "shops",
+   "share": 0.182,
+   "draw": 0.182,
+   "how": "World trade keeps 12,672bn, grown to 2026; shops and car dealers are 46 in 100 of it (36 lands).",
+   "of": "sales to the public at shop prices, 2026, online and food shops in it",
+   "basis": "derived",
+   "source": "OECD, STAN industry accounts, 36 lands; TiVA for the world",
+   "url": "https://sdmx.oecd.org/public/rest/data/OECD.STI.PIE,DSD_STAN@DF_STAN_2025,1.0/A.._T+G+K+Q+G45+G46+G47+K64+K65+K66+Q86+C13+C14+C15.B1G+P1.V.XDC?startPeriod=2021&dimensionAtObservation=AllDimensions",
+   "year": 2023
+  },
+  {
+   "id": "builders",
+   "share": 0.375,
+   "draw": 0.375,
+   "how": "World table: building keeps 0.375 of its output; the rest buys steel, wood, machines and other trades' work.",
+   "of": "building part of the world's investment, at full price, 2025",
+   "basis": "measured",
+   "source": "OECD, trade in value added (TiVA), world by industry, 2024",
+   "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/PROD+VALU.W..W.USD.A?startPeriod=2024&dimensionAtObservation=AllDimensions",
+   "year": 2024
+  },
+  {
+   "id": "supermarkets",
+   "share": 0.1711,
+   "draw": 0.1711,
+   "how": "As all shops, times 0.94: how US food shops compare with all US shops (0.23 against 0.244).",
+   "of": "grocery sales at shop prices, 2025, without Walmart's part",
+   "basis": "derived",
+   "source": "OECD, STAN industry accounts, 36 lands; TiVA for the world",
+   "url": "https://sdmx.oecd.org/public/rest/data/OECD.STI.PIE,DSD_STAN@DF_STAN_2025,1.0/A.._T+G+K+Q+G45+G46+G47+K64+K65+K66+Q86+C13+C14+C15.B1G+P1.V.XDC?startPeriod=2021&dimensionAtObservation=AllDimensions",
+   "year": 2023
+  },
+  {
+   "id": "insurers",
+   "share": 0.1622,
+   "draw": 0.1622,
+   "how": "World finance keeps 7,090bn; insurers are 19 in 100 of it (26 lands) = 1,375 of 8,479.",
+   "of": "premiums paid, 2025; most of it goes back as claims",
+   "basis": "derived",
+   "source": "OECD, STAN industry accounts, 36 lands; TiVA for the world",
+   "url": "https://sdmx.oecd.org/public/rest/data/OECD.STI.PIE,DSD_STAN@DF_STAN_2025,1.0/A.._T+G+K+Q+G45+G46+G47+K64+K65+K66+Q86+C13+C14+C15.B1G+P1.V.XDC?startPeriod=2021&dimensionAtObservation=AllDimensions",
+   "year": 2023
+  },
+  {
+   "id": "banks",
+   "share": 0.7178,
+   "draw": 0.7178,
+   "how": "World finance keeps 7,090bn; banks are 65 in 100 of it (26 lands) = 4,594 of 6,400.",
+   "of": "income after interest paid, before losses on loans, 2025",
+   "basis": "derived",
+   "source": "OECD, STAN industry accounts, 36 lands; TiVA for the world",
+   "url": "https://sdmx.oecd.org/public/rest/data/OECD.STI.PIE,DSD_STAN@DF_STAN_2025,1.0/A.._T+G+K+Q+G45+G46+G47+K64+K65+K66+Q86+C13+C14+C15.B1G+P1.V.XDC?startPeriod=2021&dimensionAtObservation=AllDimensions",
+   "year": 2023
+  },
+  {
+   "id": "farmers",
+   "share": 1.0,
+   "draw": 1.0,
+   "how": "The money given is already what stays: sales less what farms buy in.",
+   "of": "value added, 2025",
+   "basis": "measured",
+   "source": "World Bank, value added of farming, forestry and fishing, world",
+   "url": "https://api.worldbank.org/v2/country/WLD/indicator/NV.AGR.TOTL.CD?format=json&per_page=30",
+   "year": 2025
+  },
+  {
+   "id": "hospitals",
+   "share": 0.5484,
+   "draw": 0.5484,
+   "how": "Doctors, clinics and hospitals keep 0.611 (35 lands, 2023); US hospitals keep 0.90 as much as US health care.",
+   "of": "what is spent in hospitals, 2025",
+   "basis": "derived",
+   "source": "OECD, STAN industry accounts, 36 lands; TiVA for the world",
+   "url": "https://sdmx.oecd.org/public/rest/data/OECD.STI.PIE,DSD_STAN@DF_STAN_2025,1.0/A.._T+G+K+Q+G45+G46+G47+K64+K65+K66+Q86+C13+C14+C15.B1G+P1.V.XDC?startPeriod=2021&dimensionAtObservation=AllDimensions",
+   "year": 2023
+  },
+  {
+   "id": "schools",
+   "share": 0.7754,
+   "draw": 0.7754,
+   "how": "World table, education: 0.775; nearly all of it is teachers' pay.",
+   "of": "what states and homes spend on schools, 2025",
+   "basis": "measured",
+   "source": "OECD, trade in value added (TiVA), world by industry, 2024",
+   "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/PROD+VALU.W..W.USD.A?startPeriod=2024&dimensionAtObservation=AllDimensions",
+   "year": 2024
+  },
+  {
+   "id": "restaurants",
+   "share": 0.4826,
+   "draw": 0.4826,
+   "how": "World table, hotels and restaurants: 0.483; the rest is food, drink, rent and power.",
+   "of": "spending of the public in restaurants and hotels, 2025",
+   "basis": "derived",
+   "source": "OECD, trade in value added (TiVA), world by industry, 2024",
+   "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/PROD+VALU.W..W.USD.A?startPeriod=2024&dimensionAtObservation=AllDimensions",
+   "year": 2024
+  },
+  {
+   "id": "electricity",
+   "share": 0.4443,
+   "draw": 0.4443,
+   "how": "World power, gas and steam supply keeps 1,994bn; electricity is 85 in 100 of it (US, 2017): 1,701 of 3,830.",
+   "of": "electricity sold at meter prices, 2025; the coal and gas burnt are bought in",
+   "basis": "derived",
+   "source": "OECD, trade in value added (TiVA), world by industry, 2024",
+   "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/PROD+VALU.W..W.USD.A?startPeriod=2024&dimensionAtObservation=AllDimensions",
+   "year": 2024
+  },
+  {
+   "id": "meat-dairy",
+   "share": 0.14,
+   "draw": 0.14,
+   "how": "Two ways: factories keep 0.18 of the 0.60 they get (0.11); or a quarter of all food making (0.17).",
+   "of": "spending of the public at shop prices, eaten at home, 2025; the farm's part stands with the farmers",
+   "basis": "derived",
+   "source": "US Bureau of Economic Analysis, what makers, carriers and shops get of each price, 2017",
+   "url": "https://apps.bea.gov/industry/xls/underlying-estimates/PCEBridge_2017_DET.xlsx",
+   "year": 2017
+  },
+  {
+   "id": "carmakers",
+   "share": 0.2584,
+   "draw": 0.2584,
+   "how": "World table, cars and parts: 0.258. Toyota kept 0.25 in the year to March 2025.",
+   "of": "sales of the 22 biggest makers, 2026",
+   "basis": "derived",
+   "source": "OECD, trade in value added (TiVA), world by industry, 2024",
+   "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/PROD+VALU.W..W.USD.A?startPeriod=2024&dimensionAtObservation=AllDimensions",
+   "year": 2024
+  },
+  {
+   "id": "clothes",
+   "share": 0.3081,
+   "draw": 0.3081,
+   "how": "World cloth, clothes and leather keep 1,132bn; about 70 in 100 of it goes into clothes and shoes.",
+   "of": "spending of the public at shop prices, 2025",
+   "basis": "derived",
+   "source": "OECD, STAN industry accounts, 36 lands; TiVA for the world",
+   "url": "https://sdmx.oecd.org/public/rest/data/OECD.STI.PIE,DSD_STAN@DF_STAN_2025,1.0/A.._T+G+K+Q+G45+G46+G47+K64+K65+K66+Q86+C13+C14+C15.B1G+P1.V.XDC?startPeriod=2021&dimensionAtObservation=AllDimensions",
+   "year": 2023
+  },
+  {
+   "id": "fuel",
+   "share": 0.2347,
+   "draw": 0.2347,
+   "how": "World table, refineries: 0.235; the rest is crude oil. US refineries kept 0.18 in 2017.",
+   "of": "fuel at the refinery gate, before tax, 2025",
+   "basis": "measured",
+   "source": "OECD, trade in value added (TiVA), world by industry, 2024",
+   "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/PROD+VALU.W..W.USD.A?startPeriod=2024&dimensionAtObservation=AllDimensions",
+   "year": 2024
+  },
+  {
+   "id": "landlords",
+   "share": 0.8613,
+   "draw": 0.8613,
+   "how": "Homes in 34 lands kept 0.861 of their rent in 2022; the rest is repairs, agents, insurance.",
+   "of": "rent paid by tenants, 2025",
+   "basis": "derived",
+   "source": "OECD, STAN industry accounts, homes people live in, 34 lands",
+   "url": "https://sdmx.oecd.org/public/rest/data/OECD.STI.PIE,DSD_STAN@DF_STAN_2025,1.0/A.._T+L+L68A+L68.B1G+P1.V.XDC?startPeriod=2021&dimensionAtObservation=AllDimensions",
+   "year": 2022
+  },
+  {
+   "id": "oil",
+   "share": 0.6646,
+   "draw": 0.6646,
+   "how": "World table, oil and gas wells: 0.665.",
+   "of": "crude at the market price, 2025, without Saudi Aramco",
+   "basis": "derived",
+   "source": "OECD, trade in value added (TiVA), world by industry, 2024",
+   "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/PROD+VALU.W..W.USD.A?startPeriod=2024&dimensionAtObservation=AllDimensions",
+   "year": 2024
+  },
+  {
+   "id": "health-insurers",
+   "share": 0.0552,
+   "draw": 0.0552,
+   "how": "US insurers spend 9.4 of 100 dollars of premium on themselves; 0.59 of that stays, the rest buys services.",
+   "of": "premiums for private health insurance, 2025; the rest pays doctors and medicines",
+   "basis": "derived",
+   "source": "US health agency CMS, national health accounts 2025, table 4",
+   "url": "https://www.cms.gov/files/zip/nhe-tables.zip",
+   "year": 2025
+  },
+  {
+   "id": "medicines",
+   "share": 0.512,
+   "draw": 0.512,
+   "how": "World drug factories keep 972bn of the 1,898 spent; AstraZeneca, GSK and Novartis keep about 0.6.",
+   "of": "medicines at makers' list prices, 2025, without Lilly",
+   "basis": "derived",
+   "source": "OECD, trade in value added (TiVA), world by industry, 2024",
+   "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/PROD+VALU.W..W.USD.A?startPeriod=2024&dimensionAtObservation=AllDimensions",
+   "year": 2024
+  },
+  {
+   "id": "universities",
+   "share": 0.7661,
+   "draw": 0.7661,
+   "how": "World table, education 0.775, times US universities against US schools (0.759 to 0.768, 2017).",
+   "of": "what is spent on universities, 2025",
+   "basis": "derived",
+   "source": "OECD, trade in value added (TiVA), world by industry, 2024",
+   "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/PROD+VALU.W..W.USD.A?startPeriod=2024&dimensionAtObservation=AllDimensions",
+   "year": 2024
+  },
+  {
+   "id": "electronics",
+   "share": 0.2056,
+   "draw": 0.2056,
+   "how": "Apple's things keep about 134bn; other makers get half the shop price and keep 0.31 of it: 154bn.",
+   "of": "sales to buyers at shop prices, 2026, phones and computers in it",
+   "basis": "derived",
+   "source": "US Bureau of Economic Analysis, what makers, carriers and shops get of each price, 2017",
+   "url": "https://apps.bea.gov/industry/xls/underlying-estimates/PCEBridge_2017_DET.xlsx",
+   "year": 2017
+  },
+  {
+   "id": "airlines",
+   "share": 0.373,
+   "draw": 0.373,
+   "how": "World table, flying: 0.373; fuel and planes' upkeep take most of the rest.",
+   "of": "what airlines take in, 2026",
+   "basis": "measured",
+   "source": "OECD, trade in value added (TiVA), world by industry, 2024",
+   "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/PROD+VALU.W..W.USD.A?startPeriod=2024&dimensionAtObservation=AllDimensions",
+   "year": 2024
+  },
+  {
+   "id": "steel",
+   "share": 0.239,
+   "draw": 0.239,
+   "how": "World table, iron and steel: 0.239. ArcelorMittal kept 0.22 in 2025.",
+   "of": "finished steel at about $700 a tonne, 2025",
+   "basis": "measured",
+   "source": "OECD, trade in value added (TiVA), world by industry, 2024",
+   "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/PROD+VALU.W..W.USD.A?startPeriod=2024&dimensionAtObservation=AllDimensions",
+   "year": 2024
+  },
+  {
+   "id": "telecoms",
+   "share": 0.5181,
+   "draw": 0.5181,
+   "how": "World table, phone and data networks: 0.518.",
+   "of": "what mobile networks take in, 2025",
+   "basis": "derived",
+   "source": "OECD, trade in value added (TiVA), world by industry, 2024",
+   "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/PROD+VALU.W..W.USD.A?startPeriod=2024&dimensionAtObservation=AllDimensions",
+   "year": 2024
+  },
+  {
+   "id": "furniture",
+   "share": 0.1698,
+   "draw": 0.1698,
+   "how": "Makers get 0.46 of the shop price (US) and keep about 0.37 of that (US 0.42, world less).",
+   "of": "spending of the public at shop prices, 2025",
+   "basis": "derived",
+   "source": "US Bureau of Economic Analysis, what makers, carriers and shops get of each price, 2017",
+   "url": "https://apps.bea.gov/industry/xls/underlying-estimates/PCEBridge_2017_DET.xlsx",
+   "year": 2017
+  },
+  {
+   "id": "drug-distributors",
+   "share": 0.0279,
+   "draw": 0.0279,
+   "how": "McKesson, Cencora, Cardinal: of 995bn, profit 12.8, wear 2.7, pay about 12.3.",
+   "of": "sales of the three firms, year 2026; the medicines are bought in",
+   "basis": "derived",
+   "source": "McKesson, Cencora and Cardinal accounts at sec.gov",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000927653.json",
+   "year": 2026
+  },
+  {
+   "id": "amazon",
+   "share": 0.3375,
+   "draw": 0.3375,
+   "how": "Of 797.5bn: profit 104.4, wear 54.8, pay about 110: the middle worker earns far less than the average one.",
+   "of": "sales, 12 months to September 2026; the goods sold were bought in",
+   "basis": "judged",
+   "source": "Company accounts at sec.gov (yearly and quarterly reports)",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001018724.json",
+   "year": 2026,
+   "parts": {
+    "sales": 797.455,
+    "profit": 104.366,
+    "wear": 54.775,
+    "pay": 110.0
+   },
+   "also": [
+    {
+     "source": "Yearly letter to shareholders: middle pay",
+     "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926041026/tm261382-1_def14a.htm"
+    }
+   ]
+  },
+  {
+   "id": "grain",
+   "share": 0.5217,
+   "draw": 0.5217,
+   "how": "World table, crops and herds: 0.522. It is already inside the farmers.",
+   "of": "the harvest at world prices, 2025",
+   "basis": "derived",
+   "source": "OECD, trade in value added (TiVA), world by industry, 2024",
+   "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/PROD+VALU.W..W.USD.A?startPeriod=2024&dimensionAtObservation=AllDimensions",
+   "year": 2024
+  },
+  {
+   "id": "natural-gas",
+   "share": 0.6646,
+   "draw": 0.6646,
+   "how": "World table, oil and gas wells: 0.665.",
+   "of": "gas at the well or port, 2025",
+   "basis": "derived",
+   "source": "OECD, trade in value added (TiVA), world by industry, 2024",
+   "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/PROD+VALU.W..W.USD.A?startPeriod=2024&dimensionAtObservation=AllDimensions",
+   "year": 2024
+  },
+  {
+   "id": "walmart",
+   "share": 0.1697,
+   "draw": 0.1697,
+   "how": "Of 713.2bn: profit 29.8, wear 14.2, pay about 77: the middle worker earns less than the average one.",
+   "of": "sales, year to January 2026; the goods sold were bought in",
+   "basis": "judged",
+   "source": "Company accounts at sec.gov (yearly and quarterly reports)",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000104169.json",
+   "year": 2026,
+   "parts": {
+    "sales": 713.163,
+    "profit": 29.825,
+    "wear": 14.203,
+    "pay": 77.0
+   },
+   "also": [
+    {
+     "source": "Yearly letter to shareholders: middle pay",
+     "url": "https://www.sec.gov/Archives/edgar/data/104169/000119312526173673/wmt-20260423.htm"
+    }
+   ]
+  },
+  {
+   "id": "arms-makers",
+   "share": 0.42,
+   "draw": 0.42,
+   "how": "US ships, planes and missiles keep 0.45 (2025), Lockheed 0.34, Boeing 0.26, BAE about 0.45.",
+   "of": "arms sales of the 100 biggest firms, 2025, without Lockheed",
+   "basis": "judged",
+   "source": "US Bureau of Economic Analysis, value added and gross output by industry",
+   "url": "https://apps.bea.gov/industry/Release/XLS/GDPxInd/ValueAdded.xlsx",
+   "year": 2025
+  },
+  {
+   "id": "coal",
+   "share": 0.5121,
+   "draw": 0.5121,
+   "how": "World table, coal mines: 0.512.",
+   "of": "coal at the market price, 2025",
+   "basis": "measured",
+   "source": "OECD, trade in value added (TiVA), world by industry, 2024",
+   "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/PROD+VALU.W..W.USD.A?startPeriod=2024&dimensionAtObservation=AllDimensions",
+   "year": 2024
+  },
+  {
+   "id": "medical-devices",
+   "share": 0.53,
+   "draw": 0.53,
+   "how": "Medtronic keeps 0.47 of sales, Philips 0.52; US makers kept 0.60 in 2017.",
+   "of": "sales of the makers, 2025",
+   "basis": "derived",
+   "source": "Medtronic and Philips accounts at sec.gov",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001613103.json",
+   "year": 2026
+  },
+  {
+   "id": "sun-and-wind",
+   "share": 0.375,
+   "draw": 0.375,
+   "how": "Taken as building work (world table 0.375): the panels and turbines are bought.",
+   "of": "building work only, 2025",
+   "basis": "derived",
+   "source": "OECD, trade in value added (TiVA), world by industry, 2024",
+   "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/PROD+VALU.W..W.USD.A?startPeriod=2024&dimensionAtObservation=AllDimensions",
+   "year": 2024
+  },
+  {
+   "id": "television",
+   "share": 0.5074,
+   "draw": 0.5074,
+   "how": "US broadcasters and channels, 2017: 0.51; films and sport are bought in.",
+   "of": "subscriptions and adverts, 2025",
+   "basis": "derived",
+   "source": "US Bureau of Economic Analysis, input-output table of 402 industries, 2017",
+   "url": "https://apps.bea.gov/industry/xls/underlying-estimates/IOUse_After_Redefinitions_PRO_2017_Detail.xlsx",
+   "year": 2017
+  },
+  {
+   "id": "grid",
+   "share": 0.375,
+   "draw": 0.375,
+   "how": "Taken as building work (world table 0.375): cables and transformers are bought.",
+   "of": "building work only, 2026",
+   "basis": "derived",
+   "source": "OECD, trade in value added (TiVA), world by industry, 2024",
+   "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/PROD+VALU.W..W.USD.A?startPeriod=2024&dimensionAtObservation=AllDimensions",
+   "year": 2024
+  },
+  {
+   "id": "timber",
+   "share": 0.3635,
+   "draw": 0.3635,
+   "how": "World table: forests, saw mills and paper together 0.36.",
+   "of": "wood and paper sold across borders, 2024",
+   "basis": "derived",
+   "source": "OECD, trade in value added (TiVA), world by industry, 2024",
+   "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/PROD+VALU.W..W.USD.A?startPeriod=2024&dimensionAtObservation=AllDimensions",
+   "year": 2024
+  },
+  {
+   "id": "servers",
+   "share": 0.1,
+   "draw": 0.1,
+   "how": "Quanta 0.06 and Wistron 0.07 (measured), Supermicro 0.11, HP Enterprise 0.29; profit alone is 0.055 (given).",
+   "of": "sales of servers, 2026, without Dell and Foxconn; the chips are bought in",
+   "basis": "derived",
+   "source": "Quanta and Wistron, accounts for the third quarter 2026 (Taiwan Stock Exchange)",
+   "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2382&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+   "year": 2026
+  },
+  {
+   "id": "apple",
+   "share": 0.4356,
+   "draw": 0.4356,
+   "how": "Of 478.8bn: profit 158.1, wear 13.4, pay 37.1 (people times middle pay, plus shares).",
+   "of": "sales",
+   "basis": "derived",
+   "source": "Company accounts at sec.gov (yearly and quarterly reports)",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+   "year": 2026,
+   "parts": {
+    "sales": 478.834,
+    "profit": 158.063,
+    "wear": 13.423,
+    "pay": 37.083
+   },
+   "also": [
+    {
+     "source": "Yearly letter to shareholders: middle pay",
+     "url": "https://www.sec.gov/Archives/edgar/data/320193/000130817926000008/aapl014016-def14a.htm"
+    }
+   ]
+  },
+  {
+   "id": "samsung",
+   "share": 0.7212,
+   "draw": 0.7212,
+   "how": "Of 695.9tn won: profit 361.6, wear 50.9, pay 89.4; nine months measured, the last quarter taken like the third.",
+   "of": "sales",
+   "basis": "derived",
+   "source": "Samsung Electronics, report for the third quarter 2026, note on costs by kind",
+   "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_3Q_Interim_Report.pdf",
+   "year": 2026,
+   "parts": {
+    "sales": 695.9,
+    "profit": 361.6,
+    "wear": 50.9,
+    "pay": 89.4
+   }
+  },
+  {
+   "id": "gold",
+   "share": 0.7055,
+   "draw": 0.7055,
+   "how": "Newmont, nine months of 2026: of 19.8bn, profit before tax 10.8, wear 1.9, pay about 1.3.",
+   "of": "gold from mines at the average price of 2026",
+   "basis": "derived",
+   "source": "Newmont accounts at sec.gov; middle pay from its yearly letter",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001164727.json",
+   "year": 2026
+  },
+  {
+   "id": "google",
+   "share": 0.5837,
+   "draw": 0.5837,
+   "how": "Of 471.1bn: profit 157.0, wear 28.0, pay about 90, of which it publishes 74.",
+   "of": "sales",
+   "basis": "derived",
+   "source": "Alphabet, report for the third quarter 2026 at sec.gov, note on segment costs",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/R90.htm",
+   "year": 2026,
+   "parts": {
+    "sales": 471.098,
+    "profit": 156.976,
+    "wear": 27.995,
+    "pay": 90.0
+   }
+  },
+  {
+   "id": "saudi-aramco",
+   "share": 0.6312,
+   "draw": 0.6312,
+   "how": "Of 1,671bn riyals: profit 707, write-offs 32, wear 93, dues to the state 151, pay 71.",
+   "of": "sales",
+   "basis": "measured",
+   "source": "Saudi Aramco, financial statements 2025, note 26 and income statement",
+   "url": "https://www.aramco.com/-/media/publications/corporate-reports/reports-and-presentations/2025/fy/saudi-aramco-fy-2025-full-financials-english.pdf",
+   "year": 2025,
+   "parts": {
+    "sales": 1671.2,
+    "profit": 706.8,
+    "wear": 125.5,
+    "dues": 151.4,
+    "pay": 71.1
+   }
+  },
+  {
+   "id": "copper",
+   "share": 0.5457,
+   "draw": 0.5457,
+   "how": "World table, metal mines: 0.546. Before pay, Southern Copper and Freeport kept 0.49 in 2026.",
+   "of": "refined copper at the market price, 2026",
+   "basis": "derived",
+   "source": "OECD, trade in value added (TiVA), world by industry, 2024",
+   "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/PROD+VALU.W..W.USD.A?startPeriod=2024&dimensionAtObservation=AllDimensions",
+   "year": 2024
+  },
+  {
+   "id": "cement",
+   "share": 0.444,
+   "draw": 0.444,
+   "how": "US cement works kept 0.54 (2017), all stone, clay and glass works of the world 0.35; the middle.",
+   "of": "cement at about $100 a tonne, 2025",
+   "basis": "derived",
+   "source": "US Bureau of Economic Analysis, input-output table of 402 industries, 2017",
+   "url": "https://apps.bea.gov/industry/xls/underlying-estimates/IOUse_After_Redefinitions_PRO_2017_Detail.xlsx",
+   "year": 2017
+  },
+  {
+   "id": "nvidia",
+   "share": 0.7264,
+   "draw": 0.7264,
+   "how": "Of 361.8bn: profit 239.1, wear 4.2, pay 19.5 (people times middle pay, plus shares).",
+   "of": "sales",
+   "basis": "derived",
+   "source": "Company accounts at sec.gov (yearly and quarterly reports)",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json",
+   "year": 2026,
+   "parts": {
+    "sales": 361.808,
+    "profit": 239.09,
+    "wear": 4.19,
+    "pay": 19.521
+   },
+   "also": [
+    {
+     "source": "Yearly letter to shareholders: middle pay",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000036/nvda-20260512.htm"
+    }
+   ]
+  },
+  {
+   "id": "microsoft",
+   "share": 0.7684,
+   "draw": 0.7684,
+   "how": "Of 346.4bn: profit 163.2, wear 42.5, pay 60.5 (people times middle pay, plus shares).",
+   "of": "sales",
+   "basis": "derived",
+   "source": "Company accounts at sec.gov (yearly and quarterly reports)",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+   "year": 2026,
+   "parts": {
+    "sales": 346.445,
+    "profit": 163.191,
+    "wear": 42.5,
+    "pay": 60.514
+   },
+   "also": [
+    {
+     "source": "Yearly letter to shareholders: middle pay",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526427849/d61756ddef14a.htm"
+    }
+   ]
+  },
+  {
+   "id": "foxconn",
+   "share": 0.0871,
+   "draw": 0.0871,
+   "how": "Of 10,267bn Taiwan dollars: profit 371, wear 109, pay 413, all from its own accounts to September 2026.",
+   "of": "sales",
+   "basis": "measured",
+   "source": "Hon Hai (Foxconn), accounts for the third quarter 2026 (Taiwan Stock Exchange)",
+   "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2317&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+   "year": 2026,
+   "parts": {
+    "sales": 10267.4,
+    "profit": 371.4,
+    "wear": 109.2,
+    "pay": 413.3
+   }
+  },
+  {
+   "id": "chips-ordinary",
+   "share": 0.58,
+   "draw": 0.58,
+   "how": "Texas Instruments about 0.70, Analog Devices 0.72, Qualcomm 0.47: together about 0.58.",
+   "of": "sales of the makers, 2026",
+   "basis": "derived",
+   "source": "Analog Devices, yearly report 2026 at sec.gov; Texas Instruments and Qualcomm accounts",
+   "url": "https://www.sec.gov/Archives/edgar/data/6281/000000628126000089/R66.htm",
+   "year": 2026
+  },
+  {
+   "id": "phones-and-pcs",
+   "share": 0.125,
+   "draw": 0.125,
+   "how": "Lenovo keeps about 0.11 of sales, Xiaomi about 0.13; parts are bought in.",
+   "of": "sales of the makers, 2026, without Apple and Samsung",
+   "basis": "derived",
+   "source": "Lenovo and Xiaomi accounts, through StockAnalysis",
+   "url": "https://stockanalysis.com/quote/hkg/0992/financials/",
+   "year": 2026
+  },
+  {
+   "id": "data-centres",
+   "share": 0.4327,
+   "draw": 0.4327,
+   "how": "Building work 200bn at 0.375; rent 67bn at 0.60, as Equinix and Digital Realty.",
+   "of": "building work of 2026 plus rent",
+   "basis": "derived",
+   "source": "Equinix and Digital Realty accounts at sec.gov",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001101239.json",
+   "year": 2026
+  },
+  {
+   "id": "grain-traders",
+   "share": 0.075,
+   "draw": 0.075,
+   "how": "ADM and Bunge kept 0.072 of 150.6bn in 2025: profit 2.8, wear 1.9, pay 6.1.",
+   "of": "sales of the three biggest, 2025; the grain is bought in",
+   "basis": "derived",
+   "source": "ADM and Bunge accounts at sec.gov",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000007084.json",
+   "year": 2025
+  },
+  {
+   "id": "aluminium",
+   "share": 0.2473,
+   "draw": 0.2473,
+   "how": "World table, metals other than iron: 0.247; ore and above all power are bought in.",
+   "of": "raw aluminium at the market price, 2026",
+   "basis": "derived",
+   "source": "OECD, trade in value added (TiVA), world by industry, 2024",
+   "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/PROD+VALU.W..W.USD.A?startPeriod=2024&dimensionAtObservation=AllDimensions",
+   "year": 2024
+  },
+  {
+   "id": "meta",
+   "share": 0.6785,
+   "draw": 0.6785,
+   "how": "Of 241.6bn: profit 79.4, wear 24.9, pay 59.6.",
+   "of": "sales",
+   "basis": "measured",
+   "source": "Company accounts at sec.gov (yearly and quarterly reports)",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json",
+   "year": 2026,
+   "parts": {
+    "sales": 241.605,
+    "profit": 79.38,
+    "wear": 24.92,
+    "pay": 59.621
+   },
+   "also": [
+    {
+     "source": "Yearly letter to shareholders: middle pay",
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026025532/meta-20260416.htm"
+    }
+   ]
+  },
+  {
+   "id": "sk-hynix",
+   "share": 0.9267,
+   "draw": 0.9267,
+   "how": "Of 341.1tn won: profit 264.8, wear 16.4, pay with bonuses 34.9; the last quarter taken like the third.",
+   "of": "sales",
+   "basis": "derived",
+   "source": "SK hynix, report for the third quarter 2026, note 23 (costs by kind)",
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001715",
+   "year": 2026,
+   "parts": {
+    "sales": 341.1,
+    "profit": 264.8,
+    "wear": 16.4,
+    "pay": 34.9
+   }
+  },
+  {
+   "id": "fertiliser",
+   "share": 0.3779,
+   "draw": 0.3779,
+   "how": "Nutrien, CF and Mosaic kept 0.34 of 45bn in 2025; US makers 0.42 in 2017; the middle.",
+   "of": "sales of the makers, 2024",
+   "basis": "derived",
+   "source": "CF, Mosaic and Nutrien accounts at sec.gov",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001324404.json",
+   "year": 2025
+  },
+  {
+   "id": "social-media",
+   "share": 0.5942,
+   "draw": 0.5942,
+   "how": "US firms that run websites and computers for hire: 0.594.",
+   "of": "adverts on social media, 2026, without Meta",
+   "basis": "derived",
+   "source": "US Bureau of Economic Analysis, value added and gross output by industry",
+   "url": "https://apps.bea.gov/industry/Release/XLS/GDPxInd/ValueAdded.xlsx",
+   "year": 2025
+  },
+  {
+   "id": "games",
+   "share": 0.396,
+   "draw": 0.396,
+   "how": "Shops for apps take up to 30 in 100; makers keep about 0.55 of the rest (Electronic Arts 0.51).",
+   "of": "what players spend, 2025",
+   "basis": "judged",
+   "source": "Electronic Arts accounts at sec.gov",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000712515.json",
+   "year": 2026
+  },
+  {
+   "id": "bytedance",
+   "share": 0.4,
+   "draw": 0.4,
+   "how": "Makes no accounts public; taken between Alibaba (0.2) and Google (0.6).",
+   "of": "estimated sales, 2025",
+   "basis": "assumed",
+   "source": "Company accounts at sec.gov (Google), StockAnalysis (Alibaba)",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+   "year": 2026
+  },
+  {
+   "id": "micron",
+   "share": 0.8943,
+   "draw": 0.8943,
+   "how": "Of 183.2bn: profit 146.0, wear 9.9, pay 7.9 (people times middle pay, plus shares).",
+   "of": "sales",
+   "basis": "derived",
+   "source": "Company accounts at sec.gov (yearly and quarterly reports)",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000723125.json",
+   "year": 2026,
+   "parts": {
+    "sales": 183.158,
+    "profit": 145.967,
+    "wear": 9.886,
+    "pay": 7.938
+   },
+   "also": [
+    {
+     "source": "Yearly letter to shareholders: middle pay",
+     "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000034/mu-20261124.htm"
+    }
+   ]
+  },
+  {
+   "id": "dell",
+   "share": 0.1732,
+   "draw": 0.1732,
+   "how": "Of 179.1bn: profit 19.6, wear 3.1, pay 8.4 (people times middle pay, plus shares).",
+   "of": "sales",
+   "basis": "derived",
+   "source": "Company accounts at sec.gov (yearly and quarterly reports)",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001571996.json",
+   "year": 2026,
+   "parts": {
+    "sales": 179.129,
+    "profit": 19.575,
+    "wear": 3.061,
+    "pay": 8.389
+   },
+   "also": [
+    {
+     "source": "Yearly letter to shareholders: middle pay",
+     "url": "https://www.sec.gov/Archives/edgar/data/1571996/000119312526226734/d132444ddef14a.htm"
+    }
+   ]
+  },
+  {
+   "id": "soy",
+   "share": 0.4624,
+   "draw": 0.4624,
+   "how": "US soybean farms, 2017: 0.46; seed, sprays and rented land take the rest. Already inside the farmers.",
+   "of": "the harvest at world prices, 2025",
+   "basis": "derived",
+   "source": "US Bureau of Economic Analysis, input-output table of 402 industries, 2017",
+   "url": "https://apps.bea.gov/industry/xls/underlying-estimates/IOUse_After_Redefinitions_PRO_2017_Detail.xlsx",
+   "year": 2017
+  },
+  {
+   "id": "tractors",
+   "share": 0.3795,
+   "draw": 0.3795,
+   "how": "US makers of farm machines, 2017: 0.38; Deere kept about 0.38 in 2026.",
+   "of": "sales of the makers, 2024",
+   "basis": "derived",
+   "source": "US Bureau of Economic Analysis, input-output table of 402 industries, 2017",
+   "url": "https://apps.bea.gov/industry/xls/underlying-estimates/IOUse_After_Redefinitions_PRO_2017_Detail.xlsx",
+   "year": 2017
+  },
+  {
+   "id": "clouds",
+   "share": 0.5942,
+   "draw": 0.5942,
+   "how": "US firms that run websites and computers for hire: 0.594. CoreWeave keeps 0.63.",
+   "of": "rented computers, yearly pace of summer 2026, without the big names",
+   "basis": "derived",
+   "source": "US Bureau of Economic Analysis, value added and gross output by industry",
+   "url": "https://apps.bea.gov/industry/Release/XLS/GDPxInd/ValueAdded.xlsx",
+   "year": 2025
+  },
+  {
+   "id": "cargill",
+   "share": 0.085,
+   "draw": 0.085,
+   "how": "Makes no profit public; taken a little above ADM and Bunge (0.072), as it also kills and packs meat.",
+   "of": "sales, year to May 2026",
+   "basis": "assumed",
+   "source": "ADM accounts at sec.gov",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000007084.json",
+   "year": 2025
+  },
+  {
+   "id": "memory",
+   "share": 0.8,
+   "draw": 0.8,
+   "how": "Kioxia keeps about 0.77 and Sandisk 0.76 of sales; the rest of this trade earned 0.73 as profit alone.",
+   "of": "sales of the makers, 2026, without the four big ones",
+   "basis": "derived",
+   "source": "Sandisk accounts at sec.gov; Kioxia through StockAnalysis",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002023554.json",
+   "year": 2026
+  },
+  {
+   "id": "tsmc",
+   "share": 0.8316,
+   "draw": 0.8316,
+   "how": "Of 4,945bn Taiwan dollars: profit 2,867, wear 746, pay 499, all from its own accounts to September 2026.",
+   "of": "sales",
+   "basis": "measured",
+   "source": "TSMC, accounts for the third quarter 2026 (Taiwan Stock Exchange)",
+   "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2330&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+   "year": 2026,
+   "parts": {
+    "sales": 4944.8,
+    "profit": 2866.9,
+    "wear": 746.3,
+    "pay": 499.0
+   }
+  },
+  {
+   "id": "alibaba",
+   "share": 0.1904,
+   "draw": 0.1904,
+   "how": "Of 1,069bn yuan: profit 71, wear 57, pay about 75 (480,000 yuan each, plus shares).",
+   "of": "sales",
+   "basis": "judged",
+   "source": "Company accounts, through StockAnalysis",
+   "url": "https://stockanalysis.com/stocks/baba/financials/",
+   "year": 2026,
+   "parts": {
+    "sales": 1068.7,
+    "profit": 71.4,
+    "wear": 57.0,
+    "pay": 75.055
+   }
+  },
+  {
+   "id": "seeds-pesticides",
+   "share": 0.33,
+   "draw": 0.33,
+   "how": "Corteva kept 0.27 of its sales in 2025, US makers of sprays 0.38 in 2017; the middle.",
+   "of": "sales of the makers, 2024",
+   "basis": "derived",
+   "source": "Corteva accounts at sec.gov",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001755672.json",
+   "year": 2025
+  },
+  {
+   "id": "huawei",
+   "share": 0.3595,
+   "draw": 0.3595,
+   "how": "Of 881bn yuan: profit 80 (17 more came from an old sale), wear 36, pay 200.",
+   "of": "sales",
+   "basis": "measured",
+   "source": "Huawei, yearly report 2025, notes 10, 14 and 15",
+   "url": "https://www-file.huawei.com/dam/asset/view/dec782afd1544f558c32fc76e3141334.pdf",
+   "year": 2025,
+   "parts": {
+    "sales": 880.941,
+    "profit": 80.04,
+    "wear": 36.466,
+    "pay": 200.228
+   }
+  },
+  {
+   "id": "broadcom",
+   "share": 0.728,
+   "draw": 0.728,
+   "how": "Of 106.5bn: profit 54.7, wear 8.6, pay about 14; research and office costs are only 15.9 in all.",
+   "of": "sales",
+   "basis": "judged",
+   "source": "Company accounts at sec.gov (yearly and quarterly reports)",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001730168.json",
+   "year": 2026,
+   "parts": {
+    "sales": 106.531,
+    "profit": 54.742,
+    "wear": 8.617,
+    "pay": 14.2
+   }
+  },
+  {
+   "id": "boeing",
+   "share": 0.2572,
+   "draw": 0.2572,
+   "how": "Of 89.5bn: loss 5.2 (without 9.7 from a business sold), wear 2.0, pay 26.3 (people times middle pay, plus shares).",
+   "of": "sales",
+   "basis": "derived",
+   "source": "Company accounts at sec.gov (yearly and quarterly reports)",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000012927.json",
+   "year": 2025,
+   "parts": {
+    "sales": 89.463,
+    "profit": -5.2,
+    "wear": 1.953,
+    "pay": 26.258
+   },
+   "also": [
+    {
+     "source": "Yearly letter to shareholders: middle pay",
+     "url": "https://www.sec.gov/Archives/edgar/data/12927/000119312526096787/d39411ddef14a.htm"
+    }
+   ]
+  },
+  {
+   "id": "airbus",
+   "share": 0.3659,
+   "draw": 0.3659,
+   "how": "Of 73.4bn euros: profit 5.0 (without 0.7 won in a settlement), wear 3.1, pay 18.7.",
+   "of": "sales",
+   "basis": "measured",
+   "source": "Airbus, financial statements 2025, income statement and notes 11, 14 and 29",
+   "url": "https://www.airbus.com/sites/default/files/2026-02/airbus_fy_2025_financial_statements_1.pdf",
+   "year": 2025,
+   "parts": {
+    "sales": 73.42,
+    "profit": 4.989,
+    "wear": 3.133,
+    "pay": 18.739
+   }
+  },
+  {
+   "id": "anthropic",
+   "share": 0.1831,
+   "draw": 0.1831,
+   "how": "Third quarter 2026, of 17.0bn: loss 0.6, pay 1.7, gifts matched in shares 2.0; wear not told.",
+   "of": "yearly pace of sales, end of October 2026",
+   "basis": "derived",
+   "source": "PPC Land, on the third quarter in the amended prospectus of Anthropic",
+   "url": "https://ppc.land/anthropic-swings-to-567m-q3-operating-loss-on-5bn-of-short-term-compute/",
+   "year": 2026
+  },
+  {
+   "id": "oracle",
+   "share": 0.733,
+   "draw": 0.733,
+   "how": "Of 77.8bn: profit 25.8, wear 13.1, pay 18.2 (people times middle pay, plus shares).",
+   "of": "sales",
+   "basis": "derived",
+   "source": "Company accounts at sec.gov (yearly and quarterly reports)",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001341439.json",
+   "year": 2026,
+   "parts": {
+    "sales": 77.808,
+    "profit": 25.756,
+    "wear": 13.119,
+    "pay": 18.156
+   },
+   "also": [
+    {
+     "source": "Yearly letter to shareholders: middle pay",
+     "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526402816/orcl-20260925.htm"
+    }
+   ]
+  },
+  {
+   "id": "lockheed-martin",
+   "share": 0.3436,
+   "draw": 0.3436,
+   "how": "Of 75.0bn: profit 7.7, wear 1.7, pay 16.4 (people times middle pay, plus shares).",
+   "of": "sales",
+   "basis": "derived",
+   "source": "Company accounts at sec.gov (yearly and quarterly reports)",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000936468.json",
+   "year": 2025,
+   "parts": {
+    "sales": 75.048,
+    "profit": 7.731,
+    "wear": 1.687,
+    "pay": 16.37
+   },
+   "also": [
+    {
+     "source": "Yearly letter to shareholders: middle pay",
+     "url": "https://www.sec.gov/Archives/edgar/data/936468/000093646826000004/lmt-20260326.htm"
+    }
+   ]
+  },
+  {
+   "id": "batteries",
+   "share": 0.29,
+   "draw": 0.29,
+   "how": "CATL keeps about 0.31, LG Energy Solution about 0.30 of sales; BYD's are for its own cars.",
+   "of": "car batteries at the yearly price, 2025, without CATL",
+   "basis": "judged",
+   "source": "CATL and LG accounts, through StockAnalysis",
+   "url": "https://stockanalysis.com/quote/she/300750/financials/",
+   "year": 2025
+  },
+  {
+   "id": "cooling-and-power-gear",
+   "share": 0.38,
+   "draw": 0.38,
+   "how": "Profit 0.20 (given), wear 0.03, pay about 0.15; Vertiv keeps 0.35.",
+   "of": "sales of the makers for data centres, 2026",
+   "basis": "derived",
+   "source": "Vertiv accounts at sec.gov",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001674101.json",
+   "year": 2026
+  },
+  {
+   "id": "chip-tools",
+   "share": 0.47,
+   "draw": 0.47,
+   "how": "Profit 0.34 (given), wear about 0.03, pay about 0.10; Applied Materials 0.47, Lam 0.48.",
+   "of": "sales of the makers, 2026, without the big five",
+   "basis": "derived",
+   "source": "Applied Materials accounts at sec.gov",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000006951.json",
+   "year": 2026
+  },
+  {
+   "id": "vaccines",
+   "share": 0.5876,
+   "draw": 0.5876,
+   "how": "US makers of vaccines and other biological medicines, 2017: 0.59.",
+   "of": "vaccines at makers' prices, 2024",
+   "basis": "derived",
+   "source": "US Bureau of Economic Analysis, input-output table of 402 industries, 2017",
+   "url": "https://apps.bea.gov/industry/xls/underlying-estimates/IOUse_After_Redefinitions_PRO_2017_Detail.xlsx",
+   "year": 2017
+  },
+  {
+   "id": "eli-lilly",
+   "share": 0.5919,
+   "draw": 0.5919,
+   "how": "Of 65.2bn: profit 29.7, wear 2.0, pay 6.9 (people times middle pay, plus shares).",
+   "of": "sales",
+   "basis": "derived",
+   "source": "Company accounts at sec.gov (yearly and quarterly reports)",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000059478.json",
+   "year": 2025,
+   "parts": {
+    "sales": 65.179,
+    "profit": 29.7,
+    "wear": 1.997,
+    "pay": 6.881
+   },
+   "also": [
+    {
+     "source": "Yearly letter to shareholders: middle pay",
+     "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000029/lly-20260317.htm"
+    }
+   ]
+  },
+  {
+   "id": "intel",
+   "share": 0.5014,
+   "draw": 0.5014,
+   "how": "Of 59.9bn: profit 1.8 after a write-off of 3.9, wear 12.6, pay 11.8 (people times middle pay, plus shares).",
+   "of": "sales",
+   "basis": "derived",
+   "source": "Company accounts at sec.gov (yearly and quarterly reports)",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000050863.json",
+   "year": 2026,
+   "parts": {
+    "sales": 59.892,
+    "profit": 1.762,
+    "wear": 16.519,
+    "pay": 11.75
+   },
+   "also": [
+    {
+     "source": "Yearly letter to shareholders: middle pay",
+     "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000061/proxy2026.htm"
+    }
+   ]
+  },
+  {
+   "id": "catl",
+   "share": 0.3205,
+   "draw": 0.3205,
+   "how": "Of 423.7bn yuan: profit 76.1, wear 26.9, pay 32.8 as paid out.",
+   "of": "sales",
+   "basis": "derived",
+   "source": "CATL accounts for Shenzhen, through Sina Finance",
+   "url": "https://money.finance.sina.com.cn/corp/go.php/vFD_CashFlow/stockid/300750/ctrl/2025/displaytype/4.phtml",
+   "year": 2025,
+   "parts": {
+    "sales": 423.7,
+    "profit": 76.1,
+    "wear": 26.9,
+    "pay": 32.8
+   }
+  },
+  {
+   "id": "ai-models",
+   "share": 0.038,
+   "draw": 0.038,
+   "how": "Loss of 12.4bn on 58.7 (given); pay and wear taken at a quarter of sales.",
+   "of": "yearly pace, September 2026, without the big makers",
+   "basis": "assumed",
+   "source": "Anthropic prospectus at sec.gov",
+   "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+   "year": 2026
+  },
+  {
+   "id": "cxmt",
+   "share": 0.9532,
+   "draw": 0.9532,
+   "how": "Of 298.7bn yuan: profit 237.4, wear about 30, pay as paid out with shares 17.4.",
+   "of": "sales",
+   "basis": "derived",
+   "source": "CXMT accounts for Shanghai, through Sina Finance",
+   "url": "https://money.finance.sina.com.cn/corp/go.php/vFD_CashFlow/stockid/688825/ctrl/2026/displaytype/4.phtml",
+   "year": 2026,
+   "parts": {
+    "sales": 298.74,
+    "profit": 237.35,
+    "wear": 30.0,
+    "pay": 17.4
+   }
+  },
+  {
+   "id": "openai",
+   "share": -0.955,
+   "draw": 0.02,
+   "how": "Of 50bn: loss 54.5, pay 6.8 (4,500 people at $1.5m). It buys far more than it sells.",
+   "of": "yearly pace of sales, autumn 2026",
+   "basis": "judged",
+   "source": "Unite.AI, on the Wall Street Journal's report of the third quarter",
+   "url": "https://unite.ai/openai-quarterly-revenue-rises-about-50-as-operating-loss-widens",
+   "year": 2026
+  },
+  {
+   "id": "optical-links",
+   "share": 0.42,
+   "draw": 0.42,
+   "how": "Innolight keeps about 0.43, Lumentum about 0.38 of sales.",
+   "of": "sales of the makers for AI, 2026",
+   "basis": "derived",
+   "source": "Innolight accounts, through StockAnalysis",
+   "url": "https://stockanalysis.com/quote/she/300308/financials/",
+   "year": 2026
+  },
+  {
+   "id": "cards",
+   "share": 0.8323,
+   "draw": 0.8323,
+   "how": "Mastercard 2025: of 32.8bn, profit 18.9, wear 1.1, pay 7.3, which it publishes.",
+   "of": "fees of the card networks, 2025, without Visa's part",
+   "basis": "derived",
+   "source": "Mastercard, yearly report 2025 at sec.gov, note on segment costs",
+   "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/R118.htm",
+   "year": 2025
+  },
+  {
+   "id": "xai",
+   "share": 0.6537,
+   "draw": 0.6537,
+   "how": "Third quarter: of 7.56bn, profit 0.4, wear 2.5, pay in shares 2.0; pay in cash is not told.",
+   "of": "yearly pace from December 2026; two thirds of it is rent for computers",
+   "basis": "derived",
+   "source": "SpaceX quarterly report, third quarter 2026, note 18",
+   "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm",
+   "year": 2026,
+   "parts": {
+    "sales": 7.56,
+    "profit": 0.431,
+    "wear": 2.473,
+    "pay": 2.038
+   }
+  },
+  {
+   "id": "visa",
+   "share": 0.8158,
+   "draw": 0.8158,
+   "how": "Of 45.9bn: profit 28.1, wear 1.4, pay 7.9.",
+   "of": "sales",
+   "basis": "measured",
+   "source": "Company accounts at sec.gov (yearly and quarterly reports)",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001403161.json",
+   "year": 2026,
+   "parts": {
+    "sales": 45.903,
+    "profit": 28.11,
+    "wear": 1.403,
+    "pay": 7.934
+   },
+   "also": [
+    {
+     "source": "Yearly letter to shareholders: middle pay",
+     "url": "https://www.sec.gov/Archives/edgar/data/1403161/000130817926000453/v-20261209.htm"
+    }
+   ]
+  },
+  {
+   "id": "amd",
+   "share": 0.3996,
+   "draw": 0.3996,
+   "how": "Of 45.4bn: profit 8.1, wear 3.1, pay 7.0 (people times middle pay, plus shares).",
+   "of": "sales",
+   "basis": "derived",
+   "source": "Company accounts at sec.gov (yearly and quarterly reports)",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000002488.json",
+   "year": 2026,
+   "parts": {
+    "sales": 45.436,
+    "profit": 8.05,
+    "wear": 3.092,
+    "pay": 7.014
+   },
+   "also": [
+    {
+     "source": "Yearly letter to shareholders: middle pay",
+     "url": "https://www.sec.gov/Archives/edgar/data/2488/000119312526129057/d85856ddef14a.htm"
+    }
+   ]
+  },
+  {
+   "id": "asml",
+   "share": 0.5798,
+   "draw": 0.5798,
+   "how": "Of 32.7bn euros in 2025: profit 11.3, wear 1.0, pay 6.6.",
+   "of": "sales",
+   "basis": "measured",
+   "source": "ASML yearly report 2025 (20-F)",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000937966.json",
+   "year": 2025,
+   "parts": {
+    "sales": 32.667,
+    "profit": 11.301,
+    "wear": 1.026,
+    "pay": 6.613
+   }
+  },
+  {
+   "id": "chip-packing",
+   "share": 0.35,
+   "draw": 0.35,
+   "how": "ASE keeps 0.36, Amkor 0.26, JCET about 0.30 of sales.",
+   "of": "sales of the ten biggest",
+   "basis": "derived",
+   "source": "ASE yearly report 2025 at sec.gov",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001122411.json",
+   "year": 2025
+  },
+  {
+   "id": "phosphate",
+   "share": 0.5218,
+   "draw": 0.5218,
+   "how": "World table, other mines and quarries: 0.522.",
+   "of": "the rock at Morocco's export price, 2025",
+   "basis": "derived",
+   "source": "OECD, trade in value added (TiVA), world by industry, 2024",
+   "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/PROD+VALU.W..W.USD.A?startPeriod=2024&dimensionAtObservation=AllDimensions",
+   "year": 2024
+  },
+  {
+   "id": "applied-materials",
+   "share": 0.4674,
+   "draw": 0.4674,
+   "how": "Of 34.4bn: profit 11.1, wear 0.6, pay 4.4 (people times middle pay, plus shares).",
+   "of": "sales",
+   "basis": "derived",
+   "source": "Company accounts at sec.gov (yearly and quarterly reports)",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000006951.json",
+   "year": 2026,
+   "parts": {
+    "sales": 34.446,
+    "profit": 11.087,
+    "wear": 0.571,
+    "pay": 4.443
+   }
+  },
+  {
+   "id": "fabs",
+   "share": 0.58,
+   "draw": 0.58,
+   "how": "UMC keeps about 0.60 and GlobalFoundries 0.65 of sales, Hua Hong less.",
+   "of": "sales of the makers, without TSMC and SMIC",
+   "basis": "derived",
+   "source": "GlobalFoundries yearly report 2025 at sec.gov",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001709048.json",
+   "year": 2025
+  },
+  {
+   "id": "gas-turbines",
+   "share": 0.36,
+   "draw": 0.36,
+   "how": "Profit 0.16 (given), wear about 0.03, pay about 0.17; US turbine makers kept 0.41 in 2017.",
+   "of": "sales and service of two makers",
+   "basis": "judged",
+   "source": "US Bureau of Economic Analysis, input-output table of 402 industries, 2017",
+   "url": "https://apps.bea.gov/industry/xls/underlying-estimates/IOUse_After_Redefinitions_PRO_2017_Detail.xlsx",
+   "year": 2017
+  },
+  {
+   "id": "search",
+   "share": 0.5942,
+   "draw": 0.5942,
+   "how": "US firms that run websites and computers for hire: 0.594.",
+   "of": "adverts beside search, 2026, without Google",
+   "basis": "derived",
+   "source": "US Bureau of Economic Analysis, value added and gross output by industry",
+   "url": "https://apps.bea.gov/industry/Release/XLS/GDPxInd/ValueAdded.xlsx",
+   "year": 2025
+  },
+  {
+   "id": "transformers",
+   "share": 0.42,
+   "draw": 0.42,
+   "how": "US makers kept 0.40 in 2012 and 0.54 in 2017.",
+   "of": "sales of the makers, big ones only, 2026",
+   "basis": "derived",
+   "source": "US Bureau of Economic Analysis, input-output table of 402 industries, 2017",
+   "url": "https://apps.bea.gov/industry/xls/underlying-estimates/IOUse_After_Redefinitions_PRO_2017_Detail.xlsx",
+   "year": 2017
+  },
+  {
+   "id": "lam-research",
+   "share": 0.4777,
+   "draw": 0.4777,
+   "how": "Of 26.1bn: profit 9.7, wear 0.5, pay 2.4 (people times middle pay, plus shares).",
+   "of": "sales",
+   "basis": "derived",
+   "source": "Company accounts at sec.gov (yearly and quarterly reports)",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000707549.json",
+   "year": 2026,
+   "parts": {
+    "sales": 26.128,
+    "profit": 9.654,
+    "wear": 0.462,
+    "pay": 2.367
+   }
+  },
+  {
+   "id": "chip-substrates",
+   "share": 0.47,
+   "draw": 0.47,
+   "how": "Ibiden keeps about 0.50, Unimicron about 0.45 of sales.",
+   "of": "sales of the makers, 2026",
+   "basis": "judged",
+   "source": "Ibiden accounts, through StockAnalysis",
+   "url": "https://stockanalysis.com/quote/tyo/4062/financials/",
+   "year": 2026
+  },
+  {
+   "id": "tokyo-electron",
+   "share": 0.4038,
+   "draw": 0.4038,
+   "how": "Of 2,931bn yen: profit 829, wear 92, pay about 263 (13 million yen each).",
+   "of": "sales",
+   "basis": "judged",
+   "source": "Company accounts, through StockAnalysis",
+   "url": "https://stockanalysis.com/quote/tyo/8035/financials/",
+   "year": 2026,
+   "parts": {
+    "sales": 2931.3,
+    "profit": 828.6,
+    "wear": 91.9,
+    "pay": 263.068
+   }
+  },
+  {
+   "id": "design-software",
+   "share": 0.8,
+   "draw": 0.8,
+   "how": "Cadence 0.81 of sales, with the pay it publishes; Synopsys about 0.79 at the same pay a head.",
+   "of": "sales of the makers, 2026, without Arm",
+   "basis": "derived",
+   "source": "Cadence, yearly report 2025 at sec.gov, note on segment costs",
+   "url": "https://www.sec.gov/Archives/edgar/data/813672/000081367226000016/R114.htm",
+   "year": 2025
+  },
+  {
+   "id": "kla",
+   "share": 0.5846,
+   "draw": 0.5846,
+   "how": "Of 14.5bn: profit 6.0, wear 0.4, pay 2.0 (people times middle pay, plus shares).",
+   "of": "sales",
+   "basis": "derived",
+   "source": "Company accounts at sec.gov (yearly and quarterly reports)",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000319201.json",
+   "year": 2026,
+   "parts": {
+    "sales": 14.506,
+    "profit": 6.048,
+    "wear": 0.394,
+    "pay": 2.039
+   }
+  },
+  {
+   "id": "lithium",
+   "share": 0.4,
+   "draw": 0.4,
+   "how": "World table, other mines: 0.52; at the low price of 2025 Albemarle kept only 0.17.",
+   "of": "lithium carbonate at about $9,000 a tonne, 2025",
+   "basis": "judged",
+   "source": "Albemarle accounts at sec.gov",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000915913.json",
+   "year": 2025
+  },
+  {
+   "id": "silicon-metal",
+   "share": 0.2473,
+   "draw": 0.2473,
+   "how": "World table, metals other than iron: 0.247; power is the big cost.",
+   "of": "silicon at the American price, 2025",
+   "basis": "derived",
+   "source": "OECD, trade in value added (TiVA), world by industry, 2024",
+   "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/PROD+VALU.W..W.USD.A?startPeriod=2024&dimensionAtObservation=AllDimensions",
+   "year": 2024
+  },
+  {
+   "id": "uranium",
+   "share": 0.5,
+   "draw": 0.5,
+   "how": "Cameco kept 0.45 of its sales in 2025; all metal mines 0.55.",
+   "of": "uranium at the 2025 market price",
+   "basis": "judged",
+   "source": "Cameco yearly report 2025 at sec.gov",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001009001.json",
+   "year": 2025
+  },
+  {
+   "id": "silicon-wafers",
+   "share": 0.42,
+   "draw": 0.42,
+   "how": "Sumco keeps about 0.37, Siltronic about 0.50 of sales.",
+   "of": "sales of the makers, 2025",
+   "basis": "judged",
+   "source": "Siltronic accounts, through StockAnalysis",
+   "url": "https://stockanalysis.com/quote/etr/WAF/financials/",
+   "year": 2025
+  },
+  {
+   "id": "smic",
+   "share": 0.6135,
+   "draw": 0.6135,
+   "how": "Of 78.4bn yuan in twelve months: profit 8.6, wear 30.8, pay 8.7 as paid out.",
+   "of": "sales",
+   "basis": "derived",
+   "source": "SMIC accounts for Shanghai, through Sina Finance",
+   "url": "https://money.finance.sina.com.cn/corp/go.php/vFD_CashFlow/stockid/688981/ctrl/2026/displaytype/4.phtml",
+   "year": 2026,
+   "parts": {
+    "sales": 78.4,
+    "profit": 8.6,
+    "wear": 30.8,
+    "pay": 8.7
+   }
+  },
+  {
+   "id": "coreweave",
+   "share": 0.6319,
+   "draw": 0.6319,
+   "how": "Of 9.9bn: profit -0.1, wear 5.3, pay about 1.1 (shares 0.6; the rest taken at $200,000 each).",
+   "of": "sales",
+   "basis": "judged",
+   "source": "Company accounts at sec.gov (yearly and quarterly reports)",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001769628.json",
+   "year": 2026,
+   "parts": {
+    "sales": 9.886,
+    "profit": -0.076,
+    "wear": 5.25,
+    "pay": 1.073
+   },
+   "also": [
+    {
+     "source": "Yearly letter to shareholders: middle pay",
+     "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000191/crwv-20260422.htm"
+    }
+   ]
+  },
+  {
+   "id": "zeiss-smt",
+   "share": 0.4801,
+   "draw": 0.4801,
+   "how": "Of 6.1bn euros: profit about 1.7 of the group's 2.1, pay about 0.9 (9,429 people), wear about 0.35.",
+   "of": "sales, year to September 2026",
+   "basis": "judged",
+   "source": "ZEISS, yearly results 2025/26",
+   "url": "https://www.zeiss.com/corporate/en/about-zeiss/present/newsroom/press-releases/2026/end-of-year.html",
+   "year": 2026
+  },
+  {
+   "id": "chip-gases",
+   "share": 0.45,
+   "draw": 0.45,
+   "how": "Linde keeps about 0.45 of sales.",
+   "of": "sales of the makers, 2026",
+   "basis": "derived",
+   "source": "Linde accounts at sec.gov",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001707925.json",
+   "year": 2025
+  },
+  {
+   "id": "naura",
+   "share": 0.3785,
+   "draw": 0.3785,
+   "how": "Of 43.5bn yuan: profit 6.3, wear 1.8, pay 8.4 as paid out.",
+   "of": "sales",
+   "basis": "derived",
+   "source": "Naura accounts for Shenzhen, through Sina Finance",
+   "url": "https://money.finance.sina.com.cn/corp/go.php/vFD_CashFlow/stockid/002371/ctrl/2026/displaytype/4.phtml",
+   "year": 2026,
+   "parts": {
+    "sales": 43.519,
+    "profit": 6.273,
+    "wear": 1.8,
+    "pay": 8.4
+   }
+  },
+  {
+   "id": "photomasks",
+   "share": 0.42,
+   "draw": 0.42,
+   "how": "Photronics: of 0.87bn, profit 0.19, wear 0.08, pay about 0.09.",
+   "of": "sales of the makers, 2026",
+   "basis": "derived",
+   "source": "Photronics accounts at sec.gov",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000810136.json",
+   "year": 2026
+  },
+  {
+   "id": "photoresist",
+   "share": 0.36,
+   "draw": 0.36,
+   "how": "Tokyo Ohka: of 237bn yen, profit 47, wear 8, pay about 30.",
+   "of": "sales of the makers, 2025",
+   "basis": "judged",
+   "source": "Tokyo Ohka accounts, through StockAnalysis",
+   "url": "https://stockanalysis.com/quote/tyo/4186/financials/",
+   "year": 2025
+  },
+  {
+   "id": "trumpf",
+   "share": 0.4484,
+   "draw": 0.4484,
+   "how": "Of 4.3bn euros: profit 0.5, pay about 1.3 (16,960 people), wear about 0.2.",
+   "of": "sales, year to June 2026; chip lasers are only a part",
+   "basis": "judged",
+   "source": "Trumpf yearly figures 2025/26 (sales, profit and people as in the project)",
+   "url": "https://www.trumpf.com/en_GB/newsroom/fiscal-year-figures-2025-26/",
+   "year": 2026
+  },
+  {
+   "id": "arm",
+   "share": 0.8203,
+   "draw": 0.8203,
+   "how": "Of 4.92bn: profit 0.90, wear 0.25, pay 2.89, which it publishes by kind.",
+   "of": "sales",
+   "basis": "measured",
+   "source": "Arm, yearly report to March 2026 at sec.gov, note on segment costs",
+   "url": "https://www.sec.gov/Archives/edgar/data/1973239/000197323926000097/R112.htm",
+   "year": 2026,
+   "parts": {
+    "sales": 4.92,
+    "profit": 0.9,
+    "wear": 0.25,
+    "pay": 2.886
+   }
+  },
+  {
+   "id": "tungsten",
+   "share": 0.5457,
+   "draw": 0.5457,
+   "how": "World table, metal mines: 0.546.",
+   "of": "tungsten at the Rotterdam price, 2025",
+   "basis": "derived",
+   "source": "OECD, trade in value added (TiVA), world by industry, 2024",
+   "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/PROD+VALU.W..W.USD.A?startPeriod=2024&dimensionAtObservation=AllDimensions",
+   "year": 2024
+  },
+  {
+   "id": "helium",
+   "share": 0.6646,
+   "draw": 0.6646,
+   "how": "Comes up with natural gas: world table, oil and gas wells 0.665.",
+   "of": "helium at about $12 a cubic metre, 2025",
+   "basis": "derived",
+   "source": "OECD, trade in value added (TiVA), world by industry, 2024",
+   "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/PROD+VALU.W..W.USD.A?startPeriod=2024&dimensionAtObservation=AllDimensions",
+   "year": 2024
+  },
+  {
+   "id": "rare-earths",
+   "share": 0.5457,
+   "draw": 0.5457,
+   "how": "World table, metal mines: 0.546.",
+   "of": "the ore at the mine, 2025",
+   "basis": "derived",
+   "source": "OECD, trade in value added (TiVA), world by industry, 2024",
+   "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/PROD+VALU.W..W.USD.A?startPeriod=2024&dimensionAtObservation=AllDimensions",
+   "year": 2024
+  },
+  {
+   "id": "deepseek",
+   "share": 0.18,
+   "draw": 0.18,
+   "how": "No accounts are public; taken as Anthropic in the third quarter of 2026.",
+   "of": "yearly pace, 2026",
+   "basis": "assumed",
+   "source": "PPC Land, on the third quarter in the amended prospectus of Anthropic",
+   "url": "https://ppc.land/anthropic-swings-to-567m-q3-operating-loss-on-5bn-of-short-term-compute/",
+   "year": 2026
+  },
+  {
+   "id": "tantalum",
+   "share": 0.5457,
+   "draw": 0.5457,
+   "how": "World table, metal mines: 0.546.",
+   "of": "tantalum at the market price, 2025",
+   "basis": "derived",
+   "source": "OECD, trade in value added (TiVA), world by industry, 2024",
+   "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/PROD+VALU.W..W.USD.A?startPeriod=2024&dimensionAtObservation=AllDimensions",
+   "year": 2024
+  },
+  {
+   "id": "gallium",
+   "share": 0.2473,
+   "draw": 0.2473,
+   "how": "World table, metals other than iron: 0.247.",
+   "of": "gallium at the price Americans paid, 2025",
+   "basis": "derived",
+   "source": "OECD, trade in value added (TiVA), world by industry, 2024",
+   "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/PROD+VALU.W..W.USD.A?startPeriod=2024&dimensionAtObservation=AllDimensions",
+   "year": 2024
+  },
+  {
+   "id": "mistral",
+   "share": 0.18,
+   "draw": 0.18,
+   "how": "No accounts are public; taken as Anthropic in the third quarter of 2026.",
+   "of": "yearly pace, 2026",
+   "basis": "assumed",
+   "source": "PPC Land, on the third quarter in the amended prospectus of Anthropic",
+   "url": "https://ppc.land/anthropic-swings-to-567m-q3-operating-loss-on-5bn-of-short-term-compute/",
+   "year": 2026
+  },
+  {
+   "id": "high-purity-quartz",
+   "share": null,
+   "draw": null,
+   "how": "No sum is known for it, so no leaf can be drawn.",
+   "of": "nothing: no yearly sum in the list",
+   "basis": "judged",
+   "source": "US Geological Survey",
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-quartz.pdf",
+   "year": 2025
+  },
+  {
+   "id": "neon",
+   "share": null,
+   "draw": null,
+   "how": "No sum is known for it, so no leaf can be drawn.",
+   "of": "nothing: no yearly sum in the list",
+   "basis": "judged",
+   "source": "US Geological Survey",
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-helium.pdf",
+   "year": 2025
+  },
+  {
+   "id": "germanium",
+   "share": null,
+   "draw": null,
+   "how": "No sum is known for it, so no leaf can be drawn.",
+   "of": "nothing: no yearly sum in the list",
+   "basis": "judged",
+   "source": "US Geological Survey; Benchmark Minerals",
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-germanium.pdf",
+   "year": 2025
+  },
+  {
+   "id": "water",
+   "share": null,
+   "draw": null,
+   "how": "No world sum is known; farms mostly take water without paying for it.",
+   "of": "nothing: no yearly sum in the list",
+   "basis": "judged",
+   "source": "Rystad Energy (Down To Earth)",
+   "url": "https://www.downtoearth.org.in/science-technology/data-centre-water-consumption-could-triple-to-644-billion-litres-by-2030",
+   "year": 2025
+  },
+  {
+   "id": "ai-researchers",
+   "share": null,
+   "draw": null,
+   "how": "People, not a trade: their pay stands in the firms that employ them.",
+   "of": "nothing: no yearly sum in the list",
+   "basis": "judged",
+   "source": "Interface, \"Talent in, talent out\", from Revelio Labs data",
+   "url": "https://www.interface-eu.org/publications/talent-in-talent-out",
+   "year": 2025
+  },
+  {
+   "id": "writing-and-pictures",
+   "share": null,
+   "draw": null,
+   "how": "Has no price: mostly made and given for nothing.",
+   "of": "nothing: no yearly sum in the list",
+   "basis": "judged",
+   "source": "International Telecommunication Union, people online",
+   "url": "https://www.itu.int/itu-d/reports/statistics/2025/10/15/ff25-internet-use/",
+   "year": 2025
+  },
+  {
+   "id": "code",
+   "share": null,
+   "draw": null,
+   "how": "Has no price here: open code is given for nothing.",
+   "of": "nothing: no yearly sum in the list",
+   "basis": "judged",
+   "source": "GitHub Octoverse 2026",
+   "url": "https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/",
+   "year": 2025
+  },
+  {
+   "id": "food-makers",
+   "share": null,
+   "draw": null,
+   "how": "No world sum is given; part of what they keep stands in meat-dairy and shops.",
+   "of": "nothing: no yearly sum in the list",
+   "basis": "judged",
+   "source": "Nestlé annual results, via StockAnalysis",
+   "url": "https://stockanalysis.com/quote/swx/NESN/financials/income-statement/",
+   "year": 2025
+  },
+  {
+   "id": "farmland",
+   "share": null,
+   "draw": null,
+   "how": "A thing owned, not a yearly sale; its rent is inside the farmers.",
+   "of": "nothing: no yearly sum in the list",
+   "basis": "judged",
+   "source": "Savills, how much is the world's property worth, 2025",
+   "url": "https://impacts.savills.com/market-trends/how-much-is-global-real-estate-worth.html",
+   "year": 2025
+  },
+  {
+   "id": "doctors-nurses",
+   "share": null,
+   "draw": null,
+   "how": "People: their pay stands in the hospitals.",
+   "of": "nothing: no yearly sum in the list",
+   "basis": "judged",
+   "source": "WHO, Nursing and midwifery",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/nursing-and-midwifery",
+   "year": 2025
+  },
+  {
+   "id": "active-ingredients",
+   "share": null,
+   "draw": null,
+   "how": "No sum is given; it is inside the medicines.",
+   "of": "nothing: no yearly sum in the list",
+   "basis": "judged",
+   "source": "ITIF, dependence on Chinese active pharmaceutical ingredients",
+   "url": "https://itif.org/publications/2026/08/31/how-america-reduce-dependence-chinese-active-pharmaceutical-ingredients-apis/",
+   "year": 2025
+  },
+  {
+   "id": "mortgages",
+   "share": null,
+   "draw": null,
+   "how": "A debt, not a yearly sale; what banks earn on it stands in the banks.",
+   "of": "nothing: no yearly sum in the list",
+   "basis": "judged",
+   "source": "BIS, credit to households, all reporting countries",
+   "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_TC/2.0/Q.5A.H.A.M.USD.A?format=csv&startPeriod=2024",
+   "year": 2025
+  },
+  {
+   "id": "glass",
+   "share": null,
+   "draw": null,
+   "how": "No sum is given.",
+   "of": "nothing: no yearly sum in the list",
+   "basis": "judged",
+   "source": "Wikipedia, glass production",
+   "url": "https://en.wikipedia.org/wiki/Glass_production",
+   "year": 2025
+  },
+  {
+   "id": "shipping",
+   "share": null,
+   "draw": null,
+   "how": "No world sum was found.",
+   "of": "nothing: no yearly sum in the list",
+   "basis": "judged",
+   "source": "UNCTAD Review of Maritime Transport 2026",
+   "url": "https://worldtradescanner.com/rmt2026_en.pdf",
+   "year": 2025
+  },
+  {
+   "id": "shipyards",
+   "share": null,
+   "draw": null,
+   "how": "No world sum was found.",
+   "of": "nothing: no yearly sum in the list",
+   "basis": "judged",
+   "source": "UNCTAD Review of Maritime Transport 2026",
+   "url": "https://worldtradescanner.com/rmt2026_en.pdf",
+   "year": 2025
+  },
+  {
+   "id": "ports",
+   "share": null,
+   "draw": null,
+   "how": "No world sum was found.",
+   "of": "nothing: no yearly sum in the list",
+   "basis": "judged",
+   "source": "Drewry via PortNews, container terminal operators",
+   "url": "https://en.portnews.ru/news/394348/",
+   "year": 2025
+  },
+  {
+   "id": "roads",
+   "share": null,
+   "draw": null,
+   "how": "Not sold; building them stands in the builders.",
+   "of": "nothing: no yearly sum in the list",
+   "basis": "judged",
+   "source": "Wikipedia, road networks (US CIA World Factbook data)",
+   "url": "https://en.wikipedia.org/wiki/List_of_countries_by_road_network_size",
+   "year": 2025
+  },
+  {
+   "id": "delivery",
+   "share": null,
+   "draw": null,
+   "how": "No reliable world sum was found.",
+   "of": "nothing: no yearly sum in the list",
+   "basis": "judged",
+   "source": "DHL Group annual results, via StockAnalysis",
+   "url": "https://stockanalysis.com/quote/etr/DHL/financials/income-statement/",
+   "year": 2025
+  },
+  {
+   "id": "missiles",
+   "share": null,
+   "draw": null,
+   "how": "No sum of its own; it stands in the arms makers.",
+   "of": "nothing: no yearly sum in the list",
+   "basis": "judged",
+   "source": "Lockheed Martin, results for 2025",
+   "url": "https://news.lockheedmartin.com/2026-01-29-Lockheed-Martin-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results",
+   "year": 2025
+  },
+  {
+   "id": "drones",
+   "share": null,
+   "draw": null,
+   "how": "No sum of its own was found.",
+   "of": "nothing: no yearly sum in the list",
+   "basis": "judged",
+   "source": "Wikipedia, DJI",
+   "url": "https://en.wikipedia.org/wiki/DJI",
+   "year": 2025
+  },
+  {
+   "id": "asset-managers",
+   "share": null,
+   "draw": null,
+   "how": "What they look after is known, not what they charge.",
+   "of": "nothing: no yearly sum in the list",
+   "basis": "judged",
+   "source": "Thinking Ahead Institute, largest 500 asset managers",
+   "url": "https://www.thinkingaheadinstitute.org/research-papers/the-worlds-largest-asset-managers-2026/",
+   "year": 2025
+  },
+  {
+   "id": "plastics",
+   "share": null,
+   "draw": null,
+   "how": "No world sum was found.",
+   "of": "nothing: no yearly sum in the list",
+   "basis": "judged",
+   "source": "Plastics Europe, Plastics the Fast Facts 2025",
+   "url": "https://plasticseurope.org/knowledge-hub/plastics-the-fast-facts-2025/",
+   "year": 2025
+  },
+  {
+   "id": "strait-of-hormuz",
+   "share": null,
+   "draw": null,
+   "how": "A place: ships pay nothing to pass.",
+   "of": "nothing: no yearly sum in the list",
+   "basis": "judged",
+   "source": "US Energy Information Administration, World Oil Transit Chokepoints",
+   "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+   "year": 2025
+  },
+  {
+   "id": "strait-of-malacca",
+   "share": null,
+   "draw": null,
+   "how": "A place: ships pay nothing to pass.",
+   "of": "nothing: no yearly sum in the list",
+   "basis": "judged",
+   "source": "US Energy Information Administration, World Oil Transit Chokepoints",
+   "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+   "year": 2025
+  },
+  {
+   "id": "suez-canal",
+   "share": null,
+   "draw": null,
+   "how": "A place; its tolls are not given here.",
+   "of": "nothing: no yearly sum in the list",
+   "basis": "judged",
+   "source": "Verschuur, Lumma and Hall, sea trade through straits (dataset, revised 2026)",
+   "url": "https://zenodo.org/records/19663059",
+   "year": 2025
+  },
+  {
+   "id": "teachers",
+   "share": null,
+   "draw": null,
+   "how": "People: their pay stands in the schools and universities.",
+   "of": "nothing: no yearly sum in the list",
+   "basis": "judged",
+   "source": "World Bank and UNESCO, school teachers, world",
+   "url": "https://api.worldbank.org/v2/country/WLD/indicator/SE.SEC.TCHR?format=json&per_page=30",
+   "year": 2025
+  },
+  {
+   "id": "taiwan-strait",
+   "share": null,
+   "draw": null,
+   "how": "A place: ships pay nothing to pass.",
+   "of": "nothing: no yearly sum in the list",
+   "basis": "judged",
+   "source": "CSIS, sea trade through the straits of the South China Sea",
+   "url": "https://www.csis.org/analysis/south-china-sea-trade-chokepoints",
+   "year": 2025
+  },
+  {
+   "id": "sea-cables",
+   "share": null,
+   "draw": null,
+   "how": "No sum is given; they stand in the telecoms.",
+   "of": "nothing: no yearly sum in the list",
+   "basis": "judged",
+   "source": "International Telecommunication Union, submarine cable resilience",
+   "url": "https://www.itu.int/en/mediacentre/backgrounders/Pages/submarine-cable-resilience.aspx",
+   "year": 2025
+  },
+  {
+   "id": "railways",
+   "share": null,
+   "draw": null,
+   "how": "No world sum was found.",
+   "of": "nothing: no yearly sum in the list",
+   "basis": "judged",
+   "source": "International Union of Railways, Global Rail Sustainability Report 2024",
+   "url": "https://uic.org/media-files/com/media/2024_global_rail_sustainability_report_v3.pdf",
+   "year": 2025
+  }
+ ],
+ "past": {
+  "1900": [
+   {
+    "id": "railways",
+    "share": 0.7115,
+    "draw": 0.7115,
+    "how": "Pay 577m and what was kept 481m, of 1,487m taken in; taxes are not in it.",
+    "basis": "derived",
+    "source": "Historical Statistics of the United States, series Q 356-378 and Q 398-409 (railways)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p2-chQ.pdf",
+    "year": 1900
+   },
+   {
+    "id": "pennsylvania-railroad",
+    "share": 0.7009,
+    "draw": 0.7009,
+    "how": "What it kept, 0.31 of its takings, plus pay at the share of all railways, 0.39.",
+    "basis": "derived",
+    "source": "Historical Statistics of the United States, series Q 356-378 and Q 398-409 (railways)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p2-chQ.pdf",
+    "year": 1900
+   },
+   {
+    "id": "locomotive-makers",
+    "share": 0.556,
+    "draw": 0.556,
+    "how": "All machine works and foundries: products 645.0m less materials 286.4m.",
+    "basis": "derived",
+    "source": "Twelfth Census of the United States, 1900, volume VII, Manufactures, general tables",
+    "url": "https://www2.census.gov/library/publications/decennial/1900/volume-7/volume-7-p7.pdf",
+    "year": 1900
+   },
+   {
+    "id": "steel",
+    "share": 0.3502,
+    "draw": 0.3502,
+    "how": "Products 804.0m less ore, coal and other materials 522.4m.",
+    "basis": "measured",
+    "source": "Twelfth Census of the United States, 1900, volume VII, Manufactures, general tables",
+    "url": "https://www2.census.gov/library/publications/decennial/1900/volume-7/volume-7-p7.pdf",
+    "year": 1900
+   },
+   {
+    "id": "carnegie-steel",
+    "share": null,
+    "draw": null,
+    "how": "No sales are given for this year.",
+    "basis": "judged",
+    "source": "Wikipedia, Carnegie Steel Company",
+    "url": "https://en.wikipedia.org/wiki/Carnegie_Steel_Company",
+    "year": 1900
+   },
+   {
+    "id": "iron-ore",
+    "share": 0.7778,
+    "draw": 0.7778,
+    "how": "All metal mines, 1902: 168m of the 216m they sold stayed.",
+    "basis": "assumed",
+    "source": "Historical Statistics of the United States, series M 1-12 (mines)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p1-chM.pdf",
+    "year": 1902
+   },
+   {
+    "id": "coal",
+    "share": 0.8937,
+    "draw": 0.8937,
+    "how": "All coal mines, 1902: 328m of the 367m they sold stayed.",
+    "basis": "assumed",
+    "source": "Historical Statistics of the United States, series M 1-12 (mines)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p1-chM.pdf",
+    "year": 1902
+   },
+   {
+    "id": "oil",
+    "share": 0.5784,
+    "draw": 0.5784,
+    "how": "All oil and gas wells, 1902: 59m of the 102m they sold stayed.",
+    "basis": "assumed",
+    "source": "Historical Statistics of the United States, series M 1-12 (mines)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p1-chM.pdf",
+    "year": 1902
+   },
+   {
+    "id": "standard-oil",
+    "share": 0.5554,
+    "draw": 0.5554,
+    "how": "Profit 55m plus pay about 8m, of 113m; profit from pipes and wells is in it, their sales are not.",
+    "basis": "judged",
+    "source": "Twelfth Census of the United States, 1900, volume VII, Manufactures, general tables",
+    "url": "https://www2.census.gov/library/publications/decennial/1900/volume-7/volume-7-p7.pdf",
+    "year": 1900
+   },
+   {
+    "id": "copper",
+    "share": 0.7778,
+    "draw": 0.7778,
+    "how": "All metal mines, 1902: 168m of the 216m they sold stayed.",
+    "basis": "assumed",
+    "source": "Historical Statistics of the United States, series M 1-12 (mines)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p1-chM.pdf",
+    "year": 1902
+   },
+   {
+    "id": "electricity",
+    "share": 0.5936,
+    "draw": 0.5936,
+    "how": "Pay 20.6m, interest 12.6m and 17.6m left over, of 85.7m, in 1902.",
+    "basis": "measured",
+    "source": "Scientific American Reference Book, census of power stations 1902",
+    "url": "https://chestofbooks.com/crafts/scientific-american/Scientific-American-Reference-Book/Central-Electric-Light-And-Power-Stations-United-States-19.html",
+    "year": 1902
+   },
+   {
+    "id": "general-electric",
+    "share": 0.4931,
+    "draw": 0.4931,
+    "how": "Profit 0.22 of sales, plus pay at the share of its trade, 0.27.",
+    "basis": "derived",
+    "source": "Twelfth Census of the United States, 1900, volume VII, Manufactures, general tables",
+    "url": "https://www2.census.gov/library/publications/decennial/1900/volume-7/volume-7-p7.pdf",
+    "year": 1900
+   },
+   {
+    "id": "att",
+    "share": 0.7471,
+    "draw": 0.7471,
+    "how": "Kept 15.5m, pay about 19m (37,067 people at the $512 of 1902), of 46.1m.",
+    "basis": "derived",
+    "source": "Historical Statistics of the United States, series R 17-30 (Bell telephone companies)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p2-chR.pdf",
+    "year": 1900
+   },
+   {
+    "id": "western-union",
+    "share": 0.64,
+    "draw": 0.64,
+    "how": "Kept 0.26 of takings; pay about 0.38, at $544 a head in 1902.",
+    "basis": "judged",
+    "source": "Historical Statistics of the United States, series D 779-793 (yearly pay by trade)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p1-chD.pdf",
+    "year": 1902
+   },
+   {
+    "id": "grain",
+    "share": 0.7911,
+    "draw": 0.7911,
+    "how": "As all farming: 3.40bn stayed in 1899, of 4.30bn sold or eaten at home. Inside the farmers.",
+    "basis": "derived",
+    "source": "Historical Statistics of the United States, series F 238-249 (value added 1839 to 1899)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p1-chF.pdf",
+    "year": 1899
+   },
+   {
+    "id": "farmland",
+    "share": null,
+    "draw": null,
+    "how": "Land: its rent stands with the farmers.",
+    "basis": "judged",
+    "source": "Historical Statistics of the United States, Colonial Times to 1970, series K 1-16 (U.S. Census Bureau)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p1-chK.pdf",
+    "year": 1900
+   },
+   {
+    "id": "jp-morgan",
+    "share": null,
+    "draw": null,
+    "how": "A person: owns, sells nothing.",
+    "basis": "judged",
+    "source": "Wikipedia, J. P. Morgan",
+    "url": "https://en.wikipedia.org/wiki/J._P._Morgan",
+    "year": 1900
+   },
+   {
+    "id": "rockefeller",
+    "share": null,
+    "draw": null,
+    "how": "A person: owns, sells nothing.",
+    "basis": "judged",
+    "source": "Wikipedia, John D. Rockefeller",
+    "url": "https://en.wikipedia.org/wiki/John_D._Rockefeller",
+    "year": 1900
+   },
+   {
+    "id": "carnegie",
+    "share": null,
+    "draw": null,
+    "how": "A person: owns, sells nothing.",
+    "basis": "judged",
+    "source": "Wikipedia, Carnegie Steel Company",
+    "url": "https://en.wikipedia.org/wiki/Carnegie_Steel_Company",
+    "year": 1900
+   },
+   {
+    "id": "railway-owners",
+    "share": null,
+    "draw": null,
+    "how": "People, not a trade: their pay stands in the trades.",
+    "basis": "judged",
+    "source": "Historical Statistics of the United States, Colonial Times to 1970, series Q 367-377 (U.S. Census Bureau)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p2-chQ.pdf",
+    "year": 1900
+   },
+   {
+    "id": "abroad",
+    "share": null,
+    "draw": null,
+    "how": "People, not a trade: their pay stands in the trades.",
+    "basis": "judged",
+    "source": "Historical Statistics of the United States, Colonial Times to 1970, series U 26-40 (U.S. Census Bureau)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p2-chU.pdf",
+    "year": 1900
+   },
+   {
+    "id": "us-government",
+    "share": null,
+    "draw": null,
+    "how": "A state: taxes, not sales.",
+    "basis": "judged",
+    "source": "FRED, federal receipts by fiscal year (series FYFR, Office of Management and Budget)",
+    "url": "https://fred.stlouisfed.org/data/FYFR",
+    "year": 1900
+   },
+   {
+    "id": "rail-workers",
+    "share": null,
+    "draw": null,
+    "how": "People, not a trade: their pay stands in the trades.",
+    "basis": "judged",
+    "source": "Historical Statistics of the United States, Colonial Times to 1970, series Q 398-409 (U.S. Census Bureau)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p2-chQ.pdf",
+    "year": 1900
+   },
+   {
+    "id": "households",
+    "share": null,
+    "draw": null,
+    "how": "People, not a trade: their pay stands in the trades.",
+    "basis": "judged",
+    "source": "Historical Statistics of the United States, Colonial Times to 1970, series A 1-5 (U.S. Census Bureau)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p1-chA.pdf",
+    "year": 1900
+   },
+   {
+    "id": "fuel",
+    "share": 0.17,
+    "draw": 0.17,
+    "how": "Products 123.9m less crude oil and other materials 102.9m.",
+    "basis": "measured",
+    "source": "Twelfth Census of the United States, 1900, volume VII, Manufactures, general tables",
+    "url": "https://www2.census.gov/library/publications/decennial/1900/volume-7/volume-7-p7.pdf",
+    "year": 1900
+   },
+   {
+    "id": "telecoms",
+    "share": 0.7471,
+    "draw": 0.7471,
+    "how": "As the Bell companies, three quarters of this trade.",
+    "basis": "derived",
+    "source": "Historical Statistics of the United States, series R 17-30 (Bell telephone companies)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p2-chR.pdf",
+    "year": 1900
+   },
+   {
+    "id": "telegraph",
+    "share": 0.64,
+    "draw": 0.64,
+    "how": "Kept 0.26 of takings; pay about 0.38, at $544 a head in 1902.",
+    "basis": "judged",
+    "source": "Historical Statistics of the United States, series D 779-793 (yearly pay by trade)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p1-chD.pdf",
+    "year": 1902
+   },
+   {
+    "id": "electrical-machines",
+    "share": 0.4645,
+    "draw": 0.4645,
+    "how": "Products 91.3m less materials 48.9m.",
+    "basis": "measured",
+    "source": "Twelfth Census of the United States, 1900, volume VII, Manufactures, general tables",
+    "url": "https://www2.census.gov/library/publications/decennial/1900/volume-7/volume-7-p7.pdf",
+    "year": 1900
+   },
+   {
+    "id": "exchanges",
+    "share": null,
+    "draw": null,
+    "how": "No sales are given for this year.",
+    "basis": "judged",
+    "source": "Twelfth Census of the United States, 1900, volume VII, Manufactures (U.S. Census Office)",
+    "url": "https://www2.census.gov/library/publications/decennial/1900/volume-7/volume-7-p7.pdf",
+    "year": 1900
+   },
+   {
+    "id": "machine-tools",
+    "share": 0.556,
+    "draw": 0.556,
+    "how": "All machine works and foundries: products 645.0m less materials 286.4m.",
+    "basis": "derived",
+    "source": "Twelfth Census of the United States, 1900, volume VII, Manufactures, general tables",
+    "url": "https://www2.census.gov/library/publications/decennial/1900/volume-7/volume-7-p7.pdf",
+    "year": 1900
+   },
+   {
+    "id": "steam-engines",
+    "share": 0.556,
+    "draw": 0.556,
+    "how": "All machine works and foundries: products 645.0m less materials 286.4m.",
+    "basis": "derived",
+    "source": "Twelfth Census of the United States, 1900, volume VII, Manufactures, general tables",
+    "url": "https://www2.census.gov/library/publications/decennial/1900/volume-7/volume-7-p7.pdf",
+    "year": 1900
+   },
+   {
+    "id": "trams",
+    "share": 0.7524,
+    "draw": 0.7524,
+    "how": "Kept 105m, pay about 81m (140,769 people at $576), of 248m, in 1902.",
+    "basis": "derived",
+    "source": "Historical Statistics of the United States, series D 779-793 (yearly pay by trade)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p1-chD.pdf",
+    "year": 1902
+   },
+   {
+    "id": "farmers",
+    "share": 0.7911,
+    "draw": 0.7911,
+    "how": "Farming added 3.40bn in 1899; farms sold or ate 4.30bn in 1900.",
+    "basis": "derived",
+    "source": "Historical Statistics of the United States, series F 238-249 (value added 1839 to 1899)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p1-chF.pdf",
+    "year": 1899
+   },
+   {
+    "id": "tractors",
+    "share": 0.5658,
+    "draw": 0.5658,
+    "how": "Farm tools and machines: products 101.2m less materials 43.9m.",
+    "basis": "measured",
+    "source": "Twelfth Census of the United States, 1900, volume VII, Manufactures, general tables",
+    "url": "https://www2.census.gov/library/publications/decennial/1900/volume-7/volume-7-p7.pdf",
+    "year": 1900
+   },
+   {
+    "id": "food-makers",
+    "share": 0.1925,
+    "draw": 0.1925,
+    "how": "Products 2,278m less grain, animals and other materials 1,839m.",
+    "basis": "measured",
+    "source": "Twelfth Census of the United States, 1900, volume VII, Manufactures, general tables",
+    "url": "https://www2.census.gov/library/publications/decennial/1900/volume-7/volume-7-p7.pdf",
+    "year": 1900
+   },
+   {
+    "id": "shops",
+    "share": 0.175,
+    "draw": 0.175,
+    "how": "Pay and profit in shops, 1.34bn in 1899, over sales of 7.7bn; wear and taxes are not in it.",
+    "basis": "derived",
+    "source": "Historical Statistics of the United States, series T 1-14 (income earned in trade)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p2-chT.pdf",
+    "year": 1899
+   },
+   {
+    "id": "clothes",
+    "share": 0.4528,
+    "draw": 0.4528,
+    "how": "Cloth and clothes works: products 1,637.5m less cotton, wool and other materials 896.0m.",
+    "basis": "measured",
+    "source": "Twelfth Census of the United States, 1900, volume VII, Manufactures, general tables",
+    "url": "https://www2.census.gov/library/publications/decennial/1900/volume-7/volume-7-p7.pdf",
+    "year": 1900
+   },
+   {
+    "id": "cotton",
+    "share": 0.7911,
+    "draw": 0.7911,
+    "how": "As all farming: 3.40bn stayed in 1899, of 4.30bn sold or eaten at home. Inside the farmers.",
+    "basis": "derived",
+    "source": "Historical Statistics of the United States, series F 238-249 (value added 1839 to 1899)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p1-chF.pdf",
+    "year": 1899
+   },
+   {
+    "id": "builders",
+    "share": 0.5221,
+    "draw": 0.5221,
+    "how": "Building added 1.29bn in 1899; the work put up in 1900 was worth 2.47bn.",
+    "basis": "derived",
+    "source": "Historical Statistics of the United States, series F 238-249 (value added 1839 to 1899)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p1-chF.pdf",
+    "year": 1899
+   },
+   {
+    "id": "timber",
+    "share": 0.4391,
+    "draw": 0.4391,
+    "how": "Products 566.8m less logs and other materials 317.9m.",
+    "basis": "measured",
+    "source": "Twelfth Census of the United States, 1900, volume VII, Manufactures, general tables",
+    "url": "https://www2.census.gov/library/publications/decennial/1900/volume-7/volume-7-p7.pdf",
+    "year": 1900
+   },
+   {
+    "id": "paper",
+    "share": 0.4461,
+    "draw": 0.4461,
+    "how": "Products 127.3m less wood, rags and other materials 70.5m.",
+    "basis": "measured",
+    "source": "Twelfth Census of the United States, 1900, volume VII, Manufactures, general tables",
+    "url": "https://www2.census.gov/library/publications/decennial/1900/volume-7/volume-7-p7.pdf",
+    "year": 1900
+   },
+   {
+    "id": "newspapers",
+    "share": 0.7748,
+    "draw": 0.7748,
+    "how": "Newspapers and magazines: products 223.0m less paper and other materials 50.2m.",
+    "basis": "measured",
+    "source": "Twelfth Census of the United States, 1900, volume VII, Manufactures, general tables",
+    "url": "https://www2.census.gov/library/publications/decennial/1900/volume-7/volume-7-p7.pdf",
+    "year": 1900
+   },
+   {
+    "id": "typesetting",
+    "share": null,
+    "draw": null,
+    "how": "No sales are given for this year.",
+    "basis": "judged",
+    "source": "Wikipedia, Linotype machine",
+    "url": "https://en.wikipedia.org/wiki/Linotype_machine",
+    "year": 1900
+   },
+   {
+    "id": "delivery",
+    "share": null,
+    "draw": null,
+    "how": "No sales are given for this year.",
+    "basis": "judged",
+    "source": "Historical Statistics of the United States, Colonial Times to 1970, series D 233-682 (U.S. Census Bureau)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p1-chD.pdf",
+    "year": 1900
+   }
+  ],
+  "1929": [
+   {
+    "id": "carmakers",
+    "share": 0.3549,
+    "draw": 0.3549,
+    "how": "Car works: 1,322m of products worth 3,724m stayed.",
+    "basis": "measured",
+    "source": "Statistical Abstract of the United States 1931, tables 813 and 814 (census of manufactures 1929)",
+    "url": "https://www2.census.gov/library/publications/1931/compendia/statab/53ed/1931-14.pdf",
+    "year": 1929
+   },
+   {
+    "id": "gm",
+    "share": 0.4299,
+    "draw": 0.4299,
+    "how": "Profit 0.18 of sales, plus 233,286 people at about $1,650, the pay in car works.",
+    "basis": "judged",
+    "source": "Statistical Abstract of the United States 1931, tables 813 and 814 (census of manufactures 1929)",
+    "url": "https://www2.census.gov/library/publications/1931/compendia/statab/53ed/1931-14.pdf",
+    "year": 1929
+   },
+   {
+    "id": "ford",
+    "share": 0.3549,
+    "draw": 0.3549,
+    "how": "As all car works.",
+    "basis": "assumed",
+    "source": "Statistical Abstract of the United States 1931, tables 813 and 814 (census of manufactures 1929)",
+    "url": "https://www2.census.gov/library/publications/1931/compendia/statab/53ed/1931-14.pdf",
+    "year": 1929
+   },
+   {
+    "id": "electronics",
+    "share": 0.5747,
+    "draw": 0.5747,
+    "how": "All electrical goods, radio and telephones in it: 1,322m of 2,301m stayed.",
+    "basis": "derived",
+    "source": "Statistical Abstract of the United States 1931, tables 813 and 814 (census of manufactures 1929)",
+    "url": "https://www2.census.gov/library/publications/1931/compendia/statab/53ed/1931-14.pdf",
+    "year": 1929
+   },
+   {
+    "id": "rca",
+    "share": 0.5747,
+    "draw": 0.5747,
+    "how": "As all makers of electrical goods.",
+    "basis": "assumed",
+    "source": "Statistical Abstract of the United States 1931, tables 813 and 814 (census of manufactures 1929)",
+    "url": "https://www2.census.gov/library/publications/1931/compendia/statab/53ed/1931-14.pdf",
+    "year": 1929
+   },
+   {
+    "id": "att",
+    "share": 0.7355,
+    "draw": 0.7355,
+    "how": "Kept 256m and pay 527m, of 1,064m; wear and taxes are not in it.",
+    "basis": "derived",
+    "source": "Historical Statistics of the United States, series R 17-30 (Bell telephone companies)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p2-chR.pdf",
+    "year": 1929
+   },
+   {
+    "id": "electricity",
+    "share": 0.5762,
+    "draw": 0.5762,
+    "how": "As in 1947, the first table: power, gas and water firms.",
+    "basis": "assumed",
+    "source": "US Bureau of Economic Analysis, input-output tables 1947 to 1962",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1947-1962_Summary.xlsx",
+    "year": 1947
+   },
+   {
+    "id": "general-electric",
+    "share": 0.5747,
+    "draw": 0.5747,
+    "how": "As all makers of electrical goods.",
+    "basis": "assumed",
+    "source": "Statistical Abstract of the United States 1931, tables 813 and 814 (census of manufactures 1929)",
+    "url": "https://www2.census.gov/library/publications/1931/compendia/statab/53ed/1931-14.pdf",
+    "year": 1929
+   },
+   {
+    "id": "railways",
+    "share": 0.6794,
+    "draw": 0.6794,
+    "how": "Pay 2,940m and what was kept 1,390m, of 6,373m; taxes are not in it.",
+    "basis": "derived",
+    "source": "Historical Statistics of the United States, series Q 356-378 and Q 398-409 (railways)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p2-chQ.pdf",
+    "year": 1929
+   },
+   {
+    "id": "tyres",
+    "share": 0.4422,
+    "draw": 0.4422,
+    "how": "Tyre works: 341m of products worth 770m stayed.",
+    "basis": "measured",
+    "source": "Statistical Abstract of the United States 1931, tables 813 and 814 (census of manufactures 1929)",
+    "url": "https://www2.census.gov/library/publications/1931/compendia/statab/53ed/1931-14.pdf",
+    "year": 1929
+   },
+   {
+    "id": "goodyear",
+    "share": 0.4422,
+    "draw": 0.4422,
+    "how": "As all tyre works.",
+    "basis": "assumed",
+    "source": "Statistical Abstract of the United States 1931, tables 813 and 814 (census of manufactures 1929)",
+    "url": "https://www2.census.gov/library/publications/1931/compendia/statab/53ed/1931-14.pdf",
+    "year": 1929
+   },
+   {
+    "id": "steel",
+    "share": 0.4342,
+    "draw": 0.4342,
+    "how": "Steel works: 1,461m of products worth 3,366m stayed.",
+    "basis": "measured",
+    "source": "Statistical Abstract of the United States 1931, tables 813 and 814 (census of manufactures 1929)",
+    "url": "https://www2.census.gov/library/publications/1931/compendia/statab/53ed/1931-14.pdf",
+    "year": 1929
+   },
+   {
+    "id": "us-steel",
+    "share": 0.6443,
+    "draw": 0.6443,
+    "how": "Of 1,118m from outside at most: profit 195, wear 63, taxes 55, pay 407.",
+    "basis": "derived",
+    "source": "U.S. Steel, yearly report for 1929, in the Commercial and Financial Chronicle, 22 March 1930 (FRASER)",
+    "url": "https://fraser.stlouisfed.org/files/docs/publications/cfc/cfc_19300322.pdf",
+    "year": 1929
+   },
+   {
+    "id": "oil",
+    "share": 0.7482,
+    "draw": 0.7482,
+    "how": "As in 1939, the nearest census of wells: 1,242m of 1,660m.",
+    "basis": "assumed",
+    "source": "Historical Statistics of the United States, series M 1-12 (mines)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p1-chM.pdf",
+    "year": 1939
+   },
+   {
+    "id": "standard-oil-nj",
+    "share": 0.24,
+    "draw": 0.24,
+    "how": "Profit, wear and taxes 0.16 of sales; pay about 0.08.",
+    "basis": "judged",
+    "source": "Statistical Abstract of the United States 1931, tables 813 and 814 (census of manufactures 1929)",
+    "url": "https://www2.census.gov/library/publications/1931/compendia/statab/53ed/1931-14.pdf",
+    "year": 1929
+   },
+   {
+    "id": "coal",
+    "share": 0.8439,
+    "draw": 0.8439,
+    "how": "Coal mines: 1,141m of the 1,352m they sold stayed.",
+    "basis": "measured",
+    "source": "Historical Statistics of the United States, series M 1-12 (mines)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p1-chM.pdf",
+    "year": 1929
+   },
+   {
+    "id": "rubber",
+    "share": 0.692,
+    "draw": 0.692,
+    "how": "Grown abroad; taken as an American farm of the time. Nothing of it stays in America.",
+    "basis": "assumed",
+    "source": "US Bureau of Economic Analysis, national accounts table 7.3.5 (farm output and value added)",
+    "url": "https://apps.bea.gov/national/Release/TXT/NipaDataA.txt",
+    "year": 1929
+   },
+   {
+    "id": "alcoa",
+    "share": null,
+    "draw": null,
+    "how": "No sales are given for this year.",
+    "basis": "judged",
+    "source": "Commercial and Financial Chronicle, 19 April 1930 (FRASER, St. Louis Fed)",
+    "url": "https://fraser.stlouisfed.org/files/docs/publications/cfc/cfc_19300419.pdf",
+    "year": 1929
+   },
+   {
+    "id": "aluminium",
+    "share": 0.3872,
+    "draw": 0.3872,
+    "how": "Aluminium works: 59m of products worth 153m stayed.",
+    "basis": "derived",
+    "source": "Statistical Abstract of the United States 1931, tables 813 and 814 (census of manufactures 1929)",
+    "url": "https://www2.census.gov/library/publications/1931/compendia/statab/53ed/1931-14.pdf",
+    "year": 1929
+   },
+   {
+    "id": "copper",
+    "share": 0.7823,
+    "draw": 0.7823,
+    "how": "All metal mines: 496m of the 634m they sold stayed.",
+    "basis": "derived",
+    "source": "Historical Statistics of the United States, series M 1-12 (mines)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p1-chM.pdf",
+    "year": 1929
+   },
+   {
+    "id": "iron-ore",
+    "share": 0.7823,
+    "draw": 0.7823,
+    "how": "All metal mines: 496m of the 634m they sold stayed.",
+    "basis": "derived",
+    "source": "Historical Statistics of the United States, series M 1-12 (mines)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p1-chM.pdf",
+    "year": 1929
+   },
+   {
+    "id": "du-pont",
+    "share": null,
+    "draw": null,
+    "how": "No sales are given for this year.",
+    "basis": "judged",
+    "source": "Commercial and Financial Chronicle, 25 January 1930 (FRASER, St. Louis Fed)",
+    "url": "https://fraser.stlouisfed.org/files/docs/publications/cfc/cfc_19300125.pdf",
+    "year": 1929
+   },
+   {
+    "id": "jp-morgan-jr",
+    "share": null,
+    "draw": null,
+    "how": "A person: owns, sells nothing.",
+    "basis": "judged",
+    "source": "Commercial and Financial Chronicle, 22 March 1930 (FRASER, St. Louis Fed)",
+    "url": "https://fraser.stlouisfed.org/files/docs/publications/cfc/cfc_19300322.pdf",
+    "year": 1929
+   },
+   {
+    "id": "henry-ford",
+    "share": null,
+    "draw": null,
+    "how": "A person: owns, sells nothing.",
+    "basis": "judged",
+    "source": "Wikipedia, History of the Ford Motor Company",
+    "url": "https://en.wikipedia.org/wiki/History_of_the_Ford_Motor_Company",
+    "year": 1929
+   },
+   {
+    "id": "state-governments",
+    "share": null,
+    "draw": null,
+    "how": "A state: taxes, not sales.",
+    "basis": "judged",
+    "source": "Historical Statistics of the United States, Colonial Times to 1970, series Q 82-96 (U.S. Census Bureau)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p2-chQ.pdf",
+    "year": 1929
+   },
+   {
+    "id": "households",
+    "share": null,
+    "draw": null,
+    "how": "People, not a trade: their pay stands in the trades.",
+    "basis": "judged",
+    "source": "Historical Statistics of the United States, Colonial Times to 1970, series A 6-8 (U.S. Census Bureau)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p1-chA.pdf",
+    "year": 1929
+   },
+   {
+    "id": "fuel",
+    "share": 0.2305,
+    "draw": 0.2305,
+    "how": "Refineries: 608m of products worth 2,640m stayed.",
+    "basis": "measured",
+    "source": "Statistical Abstract of the United States 1931, tables 813 and 814 (census of manufactures 1929)",
+    "url": "https://www2.census.gov/library/publications/1931/compendia/statab/53ed/1931-14.pdf",
+    "year": 1929
+   },
+   {
+    "id": "telecoms",
+    "share": 0.7355,
+    "draw": 0.7355,
+    "how": "As the Bell companies, nine tenths of this trade; wear and taxes are not in it.",
+    "basis": "derived",
+    "source": "Historical Statistics of the United States, series R 17-30 (Bell telephone companies)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p2-chR.pdf",
+    "year": 1929
+   },
+   {
+    "id": "electrical-machines",
+    "share": 0.5747,
+    "draw": 0.5747,
+    "how": "All electrical goods: 1,322m of products worth 2,301m stayed.",
+    "basis": "measured",
+    "source": "Statistical Abstract of the United States 1931, tables 813 and 814 (census of manufactures 1929)",
+    "url": "https://www2.census.gov/library/publications/1931/compendia/statab/53ed/1931-14.pdf",
+    "year": 1929
+   },
+   {
+    "id": "plastics",
+    "share": 0.4758,
+    "draw": 0.4758,
+    "how": "All chemical works: 1,789m of products worth 3,759m stayed.",
+    "basis": "measured",
+    "source": "Statistical Abstract of the United States 1931, tables 813 and 814 (census of manufactures 1929)",
+    "url": "https://www2.census.gov/library/publications/1931/compendia/statab/53ed/1931-14.pdf",
+    "year": 1929
+   },
+   {
+    "id": "vacuum-tubes",
+    "share": null,
+    "draw": null,
+    "how": "No sales are given for this year.",
+    "basis": "judged",
+    "source": "Statistical Abstract of the United States 1931, tables 813 to 831 (U.S. Census Bureau)",
+    "url": "https://www2.census.gov/library/publications/1931/compendia/statab/53ed/1931-14.pdf",
+    "year": 1929
+   },
+   {
+    "id": "television",
+    "share": 0.726,
+    "draw": 0.726,
+    "how": "As telephone and broadcasting in 1963, the first table that shows them.",
+    "basis": "assumed",
+    "source": "US Bureau of Economic Analysis, input-output tables 1963 to 1996",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1963-1996_Summary.xlsx",
+    "year": 1963
+   },
+   {
+    "id": "delivery",
+    "share": null,
+    "draw": null,
+    "how": "No sales are given for this year.",
+    "basis": "judged",
+    "source": "Historical Statistics of the United States, Colonial Times to 1970, series D 233-682 (U.S. Census Bureau)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p1-chD.pdf",
+    "year": 1929
+   },
+   {
+    "id": "clothes",
+    "share": 0.451,
+    "draw": 0.451,
+    "how": "Cloth and clothes works: 4,169m of products worth 9,243m stayed.",
+    "basis": "measured",
+    "source": "Statistical Abstract of the United States 1931, tables 813 and 814 (census of manufactures 1929)",
+    "url": "https://www2.census.gov/library/publications/1931/compendia/statab/53ed/1931-14.pdf",
+    "year": 1929
+   },
+   {
+    "id": "cotton",
+    "share": 0.6925,
+    "draw": 0.6925,
+    "how": "As all farming. Inside the farmers.",
+    "basis": "derived",
+    "source": "US Bureau of Economic Analysis, national accounts table 7.3.5 (farm output and value added)",
+    "url": "https://apps.bea.gov/national/Release/TXT/NipaDataA.txt",
+    "year": 1929
+   },
+   {
+    "id": "farmers",
+    "share": 0.6925,
+    "draw": 0.6925,
+    "how": "Farms made 12.9bn and bought in 4.0bn (rent to landlords in it).",
+    "basis": "measured",
+    "source": "US Bureau of Economic Analysis, national accounts table 7.3.5 (farm output and value added)",
+    "url": "https://apps.bea.gov/national/Release/TXT/NipaDataA.txt",
+    "year": 1929
+   },
+   {
+    "id": "farmland",
+    "share": null,
+    "draw": null,
+    "how": "Land: its rent stands with the farmers.",
+    "basis": "judged",
+    "source": "Historical Statistics of the United States, Colonial Times to 1970, series K 1-16 (U.S. Census Bureau)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p1-chK.pdf",
+    "year": 1929
+   },
+   {
+    "id": "shops",
+    "share": 0.1909,
+    "draw": 0.1909,
+    "how": "Pay and profit in shops 9.25bn, over sales of 48.46bn; wear and taxes are not in it.",
+    "basis": "measured",
+    "source": "Historical Statistics of the United States, series T 1-14 (income earned in trade)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p2-chT.pdf",
+    "year": 1929
+   },
+   {
+    "id": "machine-tools",
+    "share": 0.7372,
+    "draw": 0.7372,
+    "how": "Machine tool works: 180m of products worth 245m stayed.",
+    "basis": "measured",
+    "source": "Statistical Abstract of the United States 1931, tables 813 and 814 (census of manufactures 1929)",
+    "url": "https://www2.census.gov/library/publications/1931/compendia/statab/53ed/1931-14.pdf",
+    "year": 1929
+   },
+   {
+    "id": "exchanges",
+    "share": 0.5747,
+    "draw": 0.5747,
+    "how": "All electrical goods, radio and telephones in it: 1,322m of 2,301m stayed.",
+    "basis": "derived",
+    "source": "Statistical Abstract of the United States 1931, tables 813 and 814 (census of manufactures 1929)",
+    "url": "https://www2.census.gov/library/publications/1931/compendia/statab/53ed/1931-14.pdf",
+    "year": 1929
+   }
+  ],
+  "1955": [
+   {
+    "id": "carmakers",
+    "share": 0.3453,
+    "draw": 0.3453,
+    "how": "Table of 1955, cars and parts.",
+    "basis": "measured",
+    "source": "US Bureau of Economic Analysis, input-output tables 1947 to 1962",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1947-1962_Summary.xlsx",
+    "year": 1955
+   },
+   {
+    "id": "gm",
+    "share": 0.4808,
+    "draw": 0.4808,
+    "how": "Profit 0.20 of sales, wear about 0.02, pay about 0.26 (639,000 people at some $5,000).",
+    "basis": "judged",
+    "source": "US Bureau of Economic Analysis, input-output tables 1947 to 1962",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1947-1962_Summary.xlsx",
+    "year": 1955
+   },
+   {
+    "id": "ford",
+    "share": 0.3453,
+    "draw": 0.3453,
+    "how": "As the whole trade.",
+    "basis": "assumed",
+    "source": "US Bureau of Economic Analysis, input-output tables 1947 to 1962",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1947-1962_Summary.xlsx",
+    "year": 1955
+   },
+   {
+    "id": "television",
+    "share": 0.726,
+    "draw": 0.726,
+    "how": "Telephone and broadcasting in 1963, the first table that shows them.",
+    "basis": "assumed",
+    "source": "US Bureau of Economic Analysis, input-output tables 1963 to 1996",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1963-1996_Summary.xlsx",
+    "year": 1963
+   },
+   {
+    "id": "rca",
+    "share": 0.5485,
+    "draw": 0.5485,
+    "how": "As all makers of electronic goods: the middle of the tables of 1955 and 1963.",
+    "basis": "assumed",
+    "source": "US Bureau of Economic Analysis, input-output tables 1947 to 1962",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1947-1962_Summary.xlsx",
+    "year": 1955
+   },
+   {
+    "id": "att",
+    "share": 0.7404,
+    "draw": 0.7404,
+    "how": "Kept 1,385m and pay 2,631m, of 5,424m; wear and taxes are not in it.",
+    "basis": "derived",
+    "source": "Historical Statistics of the United States, series R 17-30 (Bell telephone companies)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p2-chR.pdf",
+    "year": 1955
+   },
+   {
+    "id": "ibm",
+    "share": 0.5718,
+    "draw": 0.5718,
+    "how": "Profit 0.17 of sales, pay about 0.40 (56,297 people at some $5,000); wear is not in it.",
+    "basis": "judged",
+    "source": "Historical Statistics of the United States, series D 779-793 (yearly pay by trade)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p1-chD.pdf",
+    "year": 1955
+   },
+   {
+    "id": "general-electric",
+    "share": 0.5431,
+    "draw": 0.5431,
+    "how": "As all makers of electrical goods.",
+    "basis": "assumed",
+    "source": "US Bureau of Economic Analysis, input-output tables 1947 to 1962",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1947-1962_Summary.xlsx",
+    "year": 1955
+   },
+   {
+    "id": "electricity",
+    "share": 0.5748,
+    "draw": 0.5748,
+    "how": "Table of 1955, power, gas and water firms.",
+    "basis": "derived",
+    "source": "US Bureau of Economic Analysis, input-output tables 1947 to 1962",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1947-1962_Summary.xlsx",
+    "year": 1955
+   },
+   {
+    "id": "railways",
+    "share": 0.6304,
+    "draw": 0.6304,
+    "how": "Pay 5,045m and what was kept 1,404m, of 10,230m; taxes are not in it.",
+    "basis": "derived",
+    "source": "Historical Statistics of the United States, series Q 356-378 and Q 398-409 (railways)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p2-chQ.pdf",
+    "year": 1955
+   },
+   {
+    "id": "steel",
+    "share": 0.3794,
+    "draw": 0.3794,
+    "how": "Table of 1955, steel and other metals.",
+    "basis": "derived",
+    "source": "US Bureau of Economic Analysis, input-output tables 1947 to 1962",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1947-1962_Summary.xlsx",
+    "year": 1955
+   },
+   {
+    "id": "us-steel",
+    "share": 0.669,
+    "draw": 0.669,
+    "how": "Of each sales dollar: pay 0.394, wear 0.070, profit 0.180, other 0.025; materials and services bought were 0.331.",
+    "basis": "measured",
+    "source": "US Congress, hearing on the Economic Report, January 1957, table 13, from the reports of U.S. Steel (FRASER)",
+    "url": "https://fraser.stlouisfed.org/title/january-1957-economic-report-president-1212/fulltext",
+    "year": 1955
+   },
+   {
+    "id": "oil",
+    "share": 0.6821,
+    "draw": 0.6821,
+    "how": "Table of 1955, oil and gas wells.",
+    "basis": "measured",
+    "source": "US Bureau of Economic Analysis, input-output tables 1947 to 1962",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1947-1962_Summary.xlsx",
+    "year": 1955
+   },
+   {
+    "id": "standard-oil-nj",
+    "share": 0.3,
+    "draw": 0.3,
+    "how": "Profit 0.11 of sales after tax; wear, pay and taxes about 0.19 more. It had its own wells.",
+    "basis": "judged",
+    "source": "US Bureau of Economic Analysis, input-output tables 1947 to 1962",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1947-1962_Summary.xlsx",
+    "year": 1955
+   },
+   {
+    "id": "saudi-aramco",
+    "share": 0.9,
+    "draw": 0.9,
+    "how": "Of 1.93 dollars a barrel 1.53 was kept; of the 40 cents it cost most was wear and pay.",
+    "basis": "judged",
+    "source": "Wikipedia, Saudi Aramco (figures of the row itself)",
+    "url": "https://en.wikipedia.org/wiki/Saudi_Aramco",
+    "year": 1955
+   },
+   {
+    "id": "coal",
+    "share": 0.4653,
+    "draw": 0.4653,
+    "how": "Table of 1955, mines without oil and gas.",
+    "basis": "derived",
+    "source": "US Bureau of Economic Analysis, input-output tables 1947 to 1962",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1947-1962_Summary.xlsx",
+    "year": 1955
+   },
+   {
+    "id": "iron-ore",
+    "share": 0.4653,
+    "draw": 0.4653,
+    "how": "Table of 1955, mines without oil and gas.",
+    "basis": "derived",
+    "source": "US Bureau of Economic Analysis, input-output tables 1947 to 1962",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1947-1962_Summary.xlsx",
+    "year": 1955
+   },
+   {
+    "id": "copper",
+    "share": 0.4653,
+    "draw": 0.4653,
+    "how": "Table of 1955, mines without oil and gas.",
+    "basis": "derived",
+    "source": "US Bureau of Economic Analysis, input-output tables 1947 to 1962",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1947-1962_Summary.xlsx",
+    "year": 1955
+   },
+   {
+    "id": "aluminium",
+    "share": 0.3794,
+    "draw": 0.3794,
+    "how": "Table of 1955, steel and other metals.",
+    "basis": "derived",
+    "source": "US Bureau of Economic Analysis, input-output tables 1947 to 1962",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1947-1962_Summary.xlsx",
+    "year": 1955
+   },
+   {
+    "id": "rubber",
+    "share": 0.5463,
+    "draw": 0.5463,
+    "how": "Grown abroad or made in chemical works; taken as an American farm.",
+    "basis": "assumed",
+    "source": "US Bureau of Economic Analysis, input-output tables 1947 to 1962",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1947-1962_Summary.xlsx",
+    "year": 1955
+   },
+   {
+    "id": "du-pont",
+    "share": 0.65,
+    "draw": 0.65,
+    "how": "Profit 0.34 of sales before tax; pay about 0.25 and wear about 0.06.",
+    "basis": "judged",
+    "source": "US Bureau of Economic Analysis, input-output tables 1947 to 1962",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1947-1962_Summary.xlsx",
+    "year": 1955
+   },
+   {
+    "id": "ford-foundation",
+    "share": null,
+    "draw": null,
+    "how": "A fund: owns shares, sells nothing.",
+    "basis": "judged",
+    "source": "Commercial and Financial Chronicle, 23 January 1956 (FRASER, St. Louis Fed)",
+    "url": "https://fraser.stlouisfed.org/files/docs/publications/cfc/cfc_19560123.pdf",
+    "year": 1955
+   },
+   {
+    "id": "state-governments",
+    "share": null,
+    "draw": null,
+    "how": "A state: taxes, not sales.",
+    "basis": "judged",
+    "source": "Historical Statistics of the United States, Colonial Times to 1970, series Q 82-96 (U.S. Census Bureau)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p2-chQ.pdf",
+    "year": 1955
+   },
+   {
+    "id": "us-government",
+    "share": null,
+    "draw": null,
+    "how": "A state: taxes, not sales.",
+    "basis": "judged",
+    "source": "FRED, federal receipts by fiscal year (series FYFR, Office of Management and Budget)",
+    "url": "https://fred.stlouisfed.org/data/FYFR",
+    "year": 1955
+   },
+   {
+    "id": "uaw",
+    "share": null,
+    "draw": null,
+    "how": "People, not a trade: their pay stands in the trades.",
+    "basis": "judged",
+    "source": "Wikipedia, United Auto Workers",
+    "url": "https://en.wikipedia.org/wiki/United_Auto_Workers",
+    "year": 1955
+   },
+   {
+    "id": "households",
+    "share": null,
+    "draw": null,
+    "how": "People, not a trade: their pay stands in the trades.",
+    "basis": "judged",
+    "source": "Historical Statistics of the United States, Colonial Times to 1970, series A 6-8 (U.S. Census Bureau)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p1-chA.pdf",
+    "year": 1955
+   },
+   {
+    "id": "fuel",
+    "share": 0.1888,
+    "draw": 0.1888,
+    "how": "Table of 1955, refineries.",
+    "basis": "measured",
+    "source": "US Bureau of Economic Analysis, input-output tables 1947 to 1962",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1947-1962_Summary.xlsx",
+    "year": 1955
+   },
+   {
+    "id": "telecoms",
+    "share": 0.7405,
+    "draw": 0.7405,
+    "how": "Kept 1,534m and pay 2,855m, of 5,927m; wear and taxes are not in it.",
+    "basis": "derived",
+    "source": "Historical Statistics of the United States, series R 17-30 (Bell telephone companies)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p2-chR.pdf",
+    "year": 1955
+   },
+   {
+    "id": "electronics",
+    "share": 0.5485,
+    "draw": 0.5485,
+    "how": "Computers and electronic goods: table of 1955 says 0.68, table of 1963 0.42; the middle.",
+    "basis": "judged",
+    "source": "US Bureau of Economic Analysis, input-output tables 1947 to 1962",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1947-1962_Summary.xlsx",
+    "year": 1955
+   },
+   {
+    "id": "vacuum-tubes",
+    "share": 0.5485,
+    "draw": 0.5485,
+    "how": "Computers and electronic goods: table of 1955 says 0.68, table of 1963 0.42; the middle.",
+    "basis": "judged",
+    "source": "US Bureau of Economic Analysis, input-output tables 1947 to 1962",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1947-1962_Summary.xlsx",
+    "year": 1955
+   },
+   {
+    "id": "tyres",
+    "share": 0.528,
+    "draw": 0.528,
+    "how": "Rubber and plastic goods in the table of 1963; the table of 1955 (0.66) looks too high.",
+    "basis": "assumed",
+    "source": "US Bureau of Economic Analysis, input-output tables 1963 to 1996",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1963-1996_Summary.xlsx",
+    "year": 1963
+   },
+   {
+    "id": "plastics",
+    "share": 0.4836,
+    "draw": 0.4836,
+    "how": "Table of 1955, chemical works.",
+    "basis": "measured",
+    "source": "US Bureau of Economic Analysis, input-output tables 1947 to 1962",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1947-1962_Summary.xlsx",
+    "year": 1955
+   },
+   {
+    "id": "electrical-machines",
+    "share": 0.5431,
+    "draw": 0.5431,
+    "how": "Table of 1955, electrical goods.",
+    "basis": "measured",
+    "source": "US Bureau of Economic Analysis, input-output tables 1947 to 1962",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1947-1962_Summary.xlsx",
+    "year": 1955
+   },
+   {
+    "id": "office-machines",
+    "share": 0.5485,
+    "draw": 0.5485,
+    "how": "Computers and electronic goods: table of 1955 says 0.68, table of 1963 0.42; the middle.",
+    "basis": "judged",
+    "source": "US Bureau of Economic Analysis, input-output tables 1947 to 1962",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1947-1962_Summary.xlsx",
+    "year": 1955
+   },
+   {
+    "id": "delivery",
+    "share": 0.6186,
+    "draw": 0.6186,
+    "how": "Table of 1955, all carriers.",
+    "basis": "derived",
+    "source": "US Bureau of Economic Analysis, input-output tables 1947 to 1962",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1947-1962_Summary.xlsx",
+    "year": 1955
+   },
+   {
+    "id": "farmers",
+    "share": 0.5463,
+    "draw": 0.5463,
+    "how": "Table of 1955, farms.",
+    "basis": "measured",
+    "source": "US Bureau of Economic Analysis, input-output tables 1947 to 1962",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1947-1962_Summary.xlsx",
+    "year": 1955
+   },
+   {
+    "id": "farmland",
+    "share": null,
+    "draw": null,
+    "how": "Land: its rent stands with the farmers.",
+    "basis": "judged",
+    "source": "Historical Statistics of the United States, Colonial Times to 1970, series K 1-16 (U.S. Census Bureau)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p1-chK.pdf",
+    "year": 1955
+   },
+   {
+    "id": "grain",
+    "share": 0.5463,
+    "draw": 0.5463,
+    "how": "As all farming. Inside the farmers.",
+    "basis": "derived",
+    "source": "US Bureau of Economic Analysis, input-output tables 1947 to 1962",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1947-1962_Summary.xlsx",
+    "year": 1955
+   },
+   {
+    "id": "food-makers",
+    "share": 0.2872,
+    "draw": 0.2872,
+    "how": "Table of 1955, food, drink and tobacco works.",
+    "basis": "measured",
+    "source": "US Bureau of Economic Analysis, input-output tables 1947 to 1962",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1947-1962_Summary.xlsx",
+    "year": 1955
+   },
+   {
+    "id": "supermarkets",
+    "share": 0.1404,
+    "draw": 0.1404,
+    "how": "All shops earned 0.19 of sales; food shops sell cheaper, about three quarters of that.",
+    "basis": "judged",
+    "source": "Historical Statistics of the United States, series T 1-14 (income earned in trade)",
+    "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p2-chT.pdf",
+    "year": 1955
+   },
+   {
+    "id": "machine-tools",
+    "share": 0.5711,
+    "draw": 0.5711,
+    "how": "Table of 1955, machine works.",
+    "basis": "derived",
+    "source": "US Bureau of Economic Analysis, input-output tables 1947 to 1962",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1947-1962_Summary.xlsx",
+    "year": 1955
+   }
+  ],
+  "1980": [
+   {
+    "id": "oil",
+    "share": 0.76,
+    "draw": 0.76,
+    "how": "American wells 0.62 by the table; half the money went to wells abroad, which kept about 0.9.",
+    "basis": "judged",
+    "source": "US Bureau of Economic Analysis, input-output tables 1963 to 1996",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1963-1996_Summary.xlsx",
+    "year": 1980
+   },
+   {
+    "id": "opec",
+    "share": null,
+    "draw": null,
+    "how": "A state: taxes, not sales.",
+    "basis": "judged",
+    "source": "Wikipedia, OPEC",
+    "url": "https://en.wikipedia.org/wiki/OPEC",
+    "year": 1980
+   },
+   {
+    "id": "saudi-arabia",
+    "share": 0.95,
+    "draw": 0.95,
+    "how": "A barrel cost under a dollar to lift and sold for thirty.",
+    "basis": "judged",
+    "source": "US Bureau of Economic Analysis, input-output tables 1963 to 1996",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1963-1996_Summary.xlsx",
+    "year": 1980
+   },
+   {
+    "id": "exxon",
+    "share": 0.1783,
+    "draw": 0.1783,
+    "how": "Profit 0.12 of sales; pay and wear about 0.06.",
+    "basis": "judged",
+    "source": "US Bureau of Economic Analysis, input-output tables 1963 to 1996",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1963-1996_Summary.xlsx",
+    "year": 1980
+   },
+   {
+    "id": "fuel",
+    "share": 0.0997,
+    "draw": 0.0997,
+    "how": "Table of 1980, refineries; oil was very dear.",
+    "basis": "measured",
+    "source": "US Bureau of Economic Analysis, input-output tables 1963 to 1996",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1963-1996_Summary.xlsx",
+    "year": 1980
+   },
+   {
+    "id": "carmakers",
+    "share": 0.251,
+    "draw": 0.251,
+    "how": "Table of 1980, cars and parts.",
+    "basis": "measured",
+    "source": "US Bureau of Economic Analysis, input-output tables 1963 to 1996",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1963-1996_Summary.xlsx",
+    "year": 1980
+   },
+   {
+    "id": "gm",
+    "share": 0.35,
+    "draw": 0.35,
+    "how": "As in 1955 a firm with its own parts works keeps 1.4 times what its trade's table says.",
+    "basis": "judged",
+    "source": "US Bureau of Economic Analysis, input-output tables 1963 to 1996",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1963-1996_Summary.xlsx",
+    "year": 1980
+   },
+   {
+    "id": "servers",
+    "share": 0.4025,
+    "draw": 0.4025,
+    "how": "Table of 1980, computers and electronic goods.",
+    "basis": "derived",
+    "source": "US Bureau of Economic Analysis, input-output tables 1963 to 1996",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1963-1996_Summary.xlsx",
+    "year": 1980
+   },
+   {
+    "id": "ibm",
+    "share": 0.6387,
+    "draw": 0.6387,
+    "how": "Profit 0.21 of sales, wear about 0.10, pay about 0.33 (341,279 people at some $25,000).",
+    "basis": "judged",
+    "source": "US Bureau of Economic Analysis, input-output tables 1963 to 1996",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1963-1996_Summary.xlsx",
+    "year": 1980
+   },
+   {
+    "id": "chips-ordinary",
+    "share": 0.4025,
+    "draw": 0.4025,
+    "how": "Table of 1980, computers and electronic goods.",
+    "basis": "derived",
+    "source": "US Bureau of Economic Analysis, input-output tables 1963 to 1996",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1963-1996_Summary.xlsx",
+    "year": 1980
+   },
+   {
+    "id": "memory",
+    "share": 0.4025,
+    "draw": 0.4025,
+    "how": "As all computers and electronic goods, table of 1980.",
+    "basis": "derived",
+    "source": "US Bureau of Economic Analysis, input-output tables 1963 to 1996",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1963-1996_Summary.xlsx",
+    "year": 1980
+   },
+   {
+    "id": "intel",
+    "share": 0.55,
+    "draw": 0.55,
+    "how": "Profit 0.18 of sales; pay and wear about 0.37.",
+    "basis": "judged",
+    "source": "US Bureau of Economic Analysis, input-output tables 1963 to 1996",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1963-1996_Summary.xlsx",
+    "year": 1980
+   },
+   {
+    "id": "plastics",
+    "share": 0.3425,
+    "draw": 0.3425,
+    "how": "Table of 1980, chemical works.",
+    "basis": "measured",
+    "source": "US Bureau of Economic Analysis, input-output tables 1963 to 1996",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1963-1996_Summary.xlsx",
+    "year": 1980
+   },
+   {
+    "id": "du-pont",
+    "share": 0.3425,
+    "draw": 0.3425,
+    "how": "As the whole trade.",
+    "basis": "assumed",
+    "source": "US Bureau of Economic Analysis, input-output tables 1963 to 1996",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1963-1996_Summary.xlsx",
+    "year": 1980
+   },
+   {
+    "id": "dow",
+    "share": 0.3425,
+    "draw": 0.3425,
+    "how": "As the whole trade.",
+    "basis": "assumed",
+    "source": "US Bureau of Economic Analysis, input-output tables 1963 to 1996",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1963-1996_Summary.xlsx",
+    "year": 1980
+   },
+   {
+    "id": "att",
+    "share": 0.742,
+    "draw": 0.742,
+    "how": "As the whole trade, of which it was nine tenths.",
+    "basis": "derived",
+    "source": "US Bureau of Economic Analysis, input-output tables 1963 to 1996",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1963-1996_Summary.xlsx",
+    "year": 1980
+   },
+   {
+    "id": "electricity",
+    "share": 0.4792,
+    "draw": 0.4792,
+    "how": "Table of 1980, power, gas and water firms.",
+    "basis": "derived",
+    "source": "US Bureau of Economic Analysis, input-output tables 1963 to 1996",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1963-1996_Summary.xlsx",
+    "year": 1980
+   },
+   {
+    "id": "general-electric",
+    "share": 0.4636,
+    "draw": 0.4636,
+    "how": "As the whole trade.",
+    "basis": "assumed",
+    "source": "US Bureau of Economic Analysis, input-output tables 1963 to 1996",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1963-1996_Summary.xlsx",
+    "year": 1980
+   },
+   {
+    "id": "steel",
+    "share": 0.3254,
+    "draw": 0.3254,
+    "how": "Table of 1980, steel and other metals.",
+    "basis": "derived",
+    "source": "US Bureau of Economic Analysis, input-output tables 1963 to 1996",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1963-1996_Summary.xlsx",
+    "year": 1980
+   },
+   {
+    "id": "us-steel",
+    "share": 0.52,
+    "draw": 0.52,
+    "how": "In eight years between 1939 and 1955, 0.58 to 0.67 stayed; in 1980 less, with thin profit and dear energy.",
+    "basis": "judged",
+    "source": "US Congress, hearing on the Economic Report, January 1957, table 13, from the reports of U.S. Steel (FRASER)",
+    "url": "https://fraser.stlouisfed.org/title/january-1957-economic-report-president-1212/fulltext",
+    "year": 1955
+   },
+   {
+    "id": "copper",
+    "share": 0.433,
+    "draw": 0.433,
+    "how": "Table of 1980, mines without oil and gas.",
+    "basis": "derived",
+    "source": "US Bureau of Economic Analysis, input-output tables 1963 to 1996",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1963-1996_Summary.xlsx",
+    "year": 1980
+   },
+   {
+    "id": "coal",
+    "share": 0.433,
+    "draw": 0.433,
+    "how": "Table of 1980, mines without oil and gas.",
+    "basis": "derived",
+    "source": "US Bureau of Economic Analysis, input-output tables 1963 to 1996",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1963-1996_Summary.xlsx",
+    "year": 1980
+   },
+   {
+    "id": "us-government",
+    "share": null,
+    "draw": null,
+    "how": "A state: taxes, not sales.",
+    "basis": "judged",
+    "source": "FRED, federal receipts by fiscal year (series FYFR, Office of Management and Budget)",
+    "url": "https://fred.stlouisfed.org/data/FYFR",
+    "year": 1980
+   },
+   {
+    "id": "pension-funds",
+    "share": null,
+    "draw": null,
+    "how": "A fund: owns shares, sells nothing.",
+    "basis": "judged",
+    "source": "Statistical Abstract of the United States 1995, table 834 (U.S. Census Bureau)",
+    "url": "https://www2.census.gov/library/publications/1995/compendia/statab/115ed/tables/finance.pdf",
+    "year": 1980
+   },
+   {
+    "id": "firms",
+    "share": null,
+    "draw": null,
+    "how": "People, not a trade: their pay stands in the trades.",
+    "basis": "judged",
+    "source": "US Bureau of Economic Analysis, national accounts: pay is counted by trade (table 6.2)",
+    "url": "https://apps.bea.gov/national/Release/TXT/NipaDataA.txt",
+    "year": 1980
+   },
+   {
+    "id": "households",
+    "share": null,
+    "draw": null,
+    "how": "People, not a trade: their pay stands in the trades.",
+    "basis": "judged",
+    "source": "US Bureau of Economic Analysis, national accounts: pay is counted by trade (table 6.2)",
+    "url": "https://apps.bea.gov/national/Release/TXT/NipaDataA.txt",
+    "year": 1980
+   },
+   {
+    "id": "telecoms",
+    "share": 0.742,
+    "draw": 0.742,
+    "how": "Table of 1980, telephone and broadcasting.",
+    "basis": "derived",
+    "source": "US Bureau of Economic Analysis, input-output tables 1963 to 1996",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1963-1996_Summary.xlsx",
+    "year": 1980
+   },
+   {
+    "id": "electrical-machines",
+    "share": 0.4636,
+    "draw": 0.4636,
+    "how": "Table of 1980, electrical goods.",
+    "basis": "measured",
+    "source": "US Bureau of Economic Analysis, input-output tables 1963 to 1996",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1963-1996_Summary.xlsx",
+    "year": 1980
+   },
+   {
+    "id": "silicon-wafers",
+    "share": null,
+    "draw": null,
+    "how": "No sales are given for this year.",
+    "basis": "judged",
+    "source": "Wikipedia, Wafer (electronics)",
+    "url": "https://en.wikipedia.org/wiki/Wafer_(electronics)",
+    "year": 1980
+   },
+   {
+    "id": "silicon-metal",
+    "share": null,
+    "draw": null,
+    "how": "No sales are given for this year.",
+    "basis": "judged",
+    "source": "Wikipedia, Polycrystalline silicon",
+    "url": "https://en.wikipedia.org/wiki/Polycrystalline_silicon",
+    "year": 1980
+   },
+   {
+    "id": "high-purity-quartz",
+    "share": null,
+    "draw": null,
+    "how": "No sales are given for this year.",
+    "basis": "judged",
+    "source": "Wikipedia, Fused quartz",
+    "url": "https://en.wikipedia.org/wiki/Fused_quartz",
+    "year": 1980
+   },
+   {
+    "id": "photomasks",
+    "share": null,
+    "draw": null,
+    "how": "No sales are given for this year.",
+    "basis": "judged",
+    "source": "Wikipedia, Photomask",
+    "url": "https://en.wikipedia.org/wiki/Photomask",
+    "year": 1980
+   },
+   {
+    "id": "chip-tools",
+    "share": null,
+    "draw": null,
+    "how": "No sales are given for this year.",
+    "basis": "judged",
+    "source": "Wikipedia, Semiconductor device fabrication",
+    "url": "https://en.wikipedia.org/wiki/Semiconductor_device_fabrication",
+    "year": 1980
+   },
+   {
+    "id": "clouds",
+    "share": 0.5154,
+    "draw": 0.5154,
+    "how": "Table of 1980, firms that work on others' data.",
+    "basis": "measured",
+    "source": "US Bureau of Economic Analysis, input-output tables 1963 to 1996",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1963-1996_Summary.xlsx",
+    "year": 1980
+   },
+   {
+    "id": "tyres",
+    "share": null,
+    "draw": null,
+    "how": "No sales are given for this year.",
+    "basis": "judged",
+    "source": "Statistical Abstract of the United States 1995, tables 1008 to 1052 (U.S. Census Bureau)",
+    "url": "https://www2.census.gov/library/publications/1995/compendia/statab/115ed/tables/translnd.pdf",
+    "year": 1980
+   },
+   {
+    "id": "delivery",
+    "share": 0.5577,
+    "draw": 0.5577,
+    "how": "Table of 1980, trucks.",
+    "basis": "measured",
+    "source": "US Bureau of Economic Analysis, input-output tables 1963 to 1996",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1963-1996_Summary.xlsx",
+    "year": 1980
+   },
+   {
+    "id": "farmers",
+    "share": 0.3728,
+    "draw": 0.3728,
+    "how": "Table of 1980, farms.",
+    "basis": "measured",
+    "source": "US Bureau of Economic Analysis, input-output tables 1963 to 1996",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1963-1996_Summary.xlsx",
+    "year": 1980
+   },
+   {
+    "id": "farmland",
+    "share": null,
+    "draw": null,
+    "how": "Land: its rent stands with the farmers.",
+    "basis": "judged",
+    "source": "Statistical Abstract of the United States 1995, tables 1110 and 1120 (U.S. Census Bureau)",
+    "url": "https://www2.census.gov/library/publications/1995/compendia/statab/115ed/tables/agricult.pdf",
+    "year": 1980
+   },
+   {
+    "id": "railways",
+    "share": 0.618,
+    "draw": 0.618,
+    "how": "Table of 1980, railways.",
+    "basis": "measured",
+    "source": "US Bureau of Economic Analysis, input-output tables 1963 to 1996",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1963-1996_Summary.xlsx",
+    "year": 1980
+   },
+   {
+    "id": "food-makers",
+    "share": 0.2337,
+    "draw": 0.2337,
+    "how": "Table of 1980, food, drink and tobacco works.",
+    "basis": "measured",
+    "source": "US Bureau of Economic Analysis, input-output tables 1963 to 1996",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1963-1996_Summary.xlsx",
+    "year": 1980
+   },
+   {
+    "id": "supermarkets",
+    "share": 0.156,
+    "draw": 0.156,
+    "how": "All shops kept 0.21 of sales; food shops about three quarters of that.",
+    "basis": "judged",
+    "source": "US Bureau of Economic Analysis, input-output tables 1963 to 1996",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1963-1996_Summary.xlsx",
+    "year": 1980
+   },
+   {
+    "id": "television",
+    "share": 0.742,
+    "draw": 0.742,
+    "how": "Table of 1980, telephone and broadcasting.",
+    "basis": "derived",
+    "source": "US Bureau of Economic Analysis, input-output tables 1963 to 1996",
+    "url": "https://apps.bea.gov/industry/xls/io-annual/IOUse_Before_Redefinitions_PRO_1963-1996_Summary.xlsx",
+    "year": 1980
+   }
+  ],
+  "2000": [
+   {
+    "id": "internet",
+    "share": 0.3887,
+    "draw": 0.3887,
+    "how": "Firms that run websites and computers for hire, 2000.",
+    "basis": "derived",
+    "source": "US Bureau of Economic Analysis, value added and gross output by industry, 1997 on",
+    "url": "https://apps.bea.gov/industry/Release/XLS/GDPxInd/ValueAdded.xlsx",
+    "year": 2000
+   },
+   {
+    "id": "aol",
+    "share": 0.421,
+    "draw": 0.421,
+    "how": "Profit 0.20 of sales, wear 0.05, plus 15,000 people at the $75,900 of its trade.",
+    "basis": "derived",
+    "source": "AOL, yearly report to June 2000 at sec.gov; pay by trade from BEA table 6.2D",
+    "url": "https://www.sec.gov/Archives/edgar/data/883780/0000883780-00-000098.txt",
+    "year": 2000
+   },
+   {
+    "id": "amazon",
+    "share": -0.0301,
+    "draw": 0.02,
+    "how": "Lost 0.31 of sales; wear and write-offs give back 0.15, pay 0.14. Just below nothing.",
+    "basis": "judged",
+    "source": "Amazon, yearly report 2000 at sec.gov",
+    "url": "https://www.sec.gov/Archives/edgar/data/1018724/0001032210-01-500087.txt",
+    "year": 2000
+   },
+   {
+    "id": "microsoft",
+    "share": 0.6422,
+    "draw": 0.6422,
+    "how": "Profit 0.48 of sales, wear 0.03, plus 39,100 people at the $76,400 of its trade.",
+    "basis": "derived",
+    "source": "Microsoft, yearly report to June 2000 at sec.gov; pay by trade from BEA table 6.2D",
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/0001032210-00-001961.txt",
+    "year": 2000
+   },
+   {
+    "id": "dell",
+    "share": 0.1613,
+    "draw": 0.1613,
+    "how": "Profit 0.08 of sales, wear 0.01, plus 40,000 people at about $56,000.",
+    "basis": "derived",
+    "source": "Dell, yearly report to February 2001 at sec.gov; pay by trade from BEA table 6.2D",
+    "url": "https://www.sec.gov/Archives/edgar/data/826083/0000950134-01-501052.txt",
+    "year": 2000
+   },
+   {
+    "id": "telecoms",
+    "share": 0.4918,
+    "draw": 0.4918,
+    "how": "Telephone and broadcasting, 2000.",
+    "basis": "derived",
+    "source": "US Bureau of Economic Analysis, value added and gross output by industry, 1997 on",
+    "url": "https://apps.bea.gov/industry/Release/XLS/GDPxInd/ValueAdded.xlsx",
+    "year": 2000
+   },
+   {
+    "id": "worldcom",
+    "share": 0.4955,
+    "draw": 0.4955,
+    "how": "Profit 0.21 of sales (partly false), wear 0.12, pay about 0.16 (98,300 people; 59,000 was one part).",
+    "basis": "derived",
+    "source": "WorldCom, yearly report 2000 at sec.gov; pay by trade from BEA table 6.2D",
+    "url": "https://www.sec.gov/Archives/edgar/data/723527/0000912057-01-505916.txt",
+    "year": 2000
+   },
+   {
+    "id": "verizon",
+    "share": 0.6685,
+    "draw": 0.6685,
+    "how": "Profit 0.20 of sales without gains from businesses sold, wear 0.19, plus 260,000 people at $69,300.",
+    "basis": "derived",
+    "source": "Verizon, yearly report 2000 at sec.gov; pay by trade from BEA table 6.2D",
+    "url": "https://www.sec.gov/Archives/edgar/data/732712/0000950109-01-000760.txt",
+    "year": 2000
+   },
+   {
+    "id": "nokia",
+    "share": 0.3184,
+    "draw": 0.3184,
+    "how": "Of 30.4bn euros: profit 5.8, wear 1.0, pay 2.9.",
+    "basis": "measured",
+    "source": "Nokia, yearly report 2001 with the figures of 2000, at sec.gov",
+    "url": "https://www.sec.gov/Archives/edgar/data/924613/000091205702021486/a2079317z20-f.htm",
+    "year": 2000
+   },
+   {
+    "id": "cisco",
+    "share": 0.4401,
+    "draw": 0.4401,
+    "how": "Profit 0.17 of sales, wear 0.05, bought research written off 0.07, plus 34,000 people at $84,100.",
+    "basis": "derived",
+    "source": "Cisco, yearly report to July 2000 at sec.gov; pay by trade from BEA table 6.2D",
+    "url": "https://www.sec.gov/Archives/edgar/data/858877/0001095811-00-003692.txt",
+    "year": 2000
+   },
+   {
+    "id": "lucent",
+    "share": 0.5,
+    "draw": 0.5,
+    "how": "Profit 0.09 of sales, wear 0.07, bought research written off 0.03, plus 126,000 people at $84,100.",
+    "basis": "derived",
+    "source": "Lucent, yearly report to September 2000 at sec.gov; pay by trade from BEA table 6.2D",
+    "url": "https://www.sec.gov/Archives/edgar/data/1006240/0000950123-00-011855.txt",
+    "year": 2000
+   },
+   {
+    "id": "corning",
+    "share": 0.5192,
+    "draw": 0.5192,
+    "how": "Profit 0.10 of sales, bought research written off 0.06, wear 0.11; pay about 0.25.",
+    "basis": "judged",
+    "source": "Corning, yearly report 2000 at sec.gov",
+    "url": "https://www.sec.gov/Archives/edgar/data/24741/000091205701503245/a2040111z10-k405.htm",
+    "year": 2000
+   },
+   {
+    "id": "chips-ordinary",
+    "share": 0.5893,
+    "draw": 0.5893,
+    "how": "American chip works in 2007, the nearest table that shows them: 0.59.",
+    "basis": "assumed",
+    "source": "US Bureau of Economic Analysis, input-output tables of 402 industries, 2007, 2012 and 2017",
+    "url": "https://apps.bea.gov/industry/xls/underlying-estimates/IOUse_After_Redefinitions_PRO_2017_Detail.xlsx",
+    "year": 2007
+   },
+   {
+    "id": "intel",
+    "share": 0.6653,
+    "draw": 0.6653,
+    "how": "Profit 0.31 of sales, wear about 0.14, plus 86,100 people at the $84,100 of its trade.",
+    "basis": "judged",
+    "source": "US Bureau of Economic Analysis, national accounts tables 6.2D and 6.5D (pay by trade); profit from the row itself",
+    "url": "https://apps.bea.gov/national/Release/TXT/NipaDataA.txt",
+    "year": 2000
+   },
+   {
+    "id": "tsmc",
+    "share": 0.6645,
+    "draw": 0.6645,
+    "how": "Of 166bn Taiwan dollars: profit 61, wear 41, pay about 8 (wages in its works reckoned as at UMC).",
+    "basis": "derived",
+    "source": "TSMC, yearly accounts 2000 (Taiwan Stock Exchange)",
+    "url": "https://doc.twse.com.tw/server-java/t57sb01?step=1&colorchg=1&co_id=2330&year=89&seamon=4&mtype=A",
+    "year": 2000
+   },
+   {
+    "id": "applied-materials",
+    "share": 0.4941,
+    "draw": 0.4941,
+    "how": "Profit 0.29 of sales, wear 0.04, plus 19,220 people at the $84,100 of its trade.",
+    "basis": "derived",
+    "source": "Applied Materials, yearly report to October 2000 at sec.gov; pay by trade from BEA table 6.2D",
+    "url": "https://www.sec.gov/Archives/edgar/data/6951/0000006951-01-500003.txt",
+    "year": 2000
+   },
+   {
+    "id": "silicon-metal",
+    "share": null,
+    "draw": null,
+    "how": "No sales are given for this year.",
+    "basis": "judged",
+    "source": "Statistical Abstract of the United States 2002, table 855 (U.S. Census Bureau)",
+    "url": "https://www2.census.gov/library/publications/2002/compendia/statab/122ed/tables/natresor.pdf",
+    "year": 2000
+   },
+   {
+    "id": "copper",
+    "share": 0.5214,
+    "draw": 0.5214,
+    "how": "Mines without oil and gas, 2000.",
+    "basis": "derived",
+    "source": "US Bureau of Economic Analysis, value added and gross output by industry, 1997 on",
+    "url": "https://apps.bea.gov/industry/Release/XLS/GDPxInd/ValueAdded.xlsx",
+    "year": 2000
+   },
+   {
+    "id": "electricity",
+    "share": 0.4824,
+    "draw": 0.4824,
+    "how": "Power, gas and water firms, 2000.",
+    "basis": "derived",
+    "source": "US Bureau of Economic Analysis, value added and gross output by industry, 1997 on",
+    "url": "https://apps.bea.gov/industry/Release/XLS/GDPxInd/ValueAdded.xlsx",
+    "year": 2000
+   },
+   {
+    "id": "coal",
+    "share": 0.5214,
+    "draw": 0.5214,
+    "how": "Mines without oil and gas, 2000.",
+    "basis": "derived",
+    "source": "US Bureau of Economic Analysis, value added and gross output by industry, 1997 on",
+    "url": "https://apps.bea.gov/industry/Release/XLS/GDPxInd/ValueAdded.xlsx",
+    "year": 2000
+   },
+   {
+    "id": "venture-capital",
+    "share": null,
+    "draw": null,
+    "how": "A fund: owns shares, sells nothing.",
+    "basis": "judged",
+    "source": "Statistical Abstract of the United States 2002, table 729 (U.S. Census Bureau)",
+    "url": "https://www2.census.gov/library/publications/2002/compendia/statab/122ed/tables/business.pdf",
+    "year": 2000
+   },
+   {
+    "id": "pension-funds",
+    "share": null,
+    "draw": null,
+    "how": "A fund: owns shares, sells nothing.",
+    "basis": "judged",
+    "source": "Statistical Abstract of the United States 2002, table 1194 (U.S. Census Bureau)",
+    "url": "https://www2.census.gov/library/publications/2002/compendia/statab/122ed/tables/banking.pdf",
+    "year": 2000
+   },
+   {
+    "id": "bill-gates",
+    "share": null,
+    "draw": null,
+    "how": "A person: owns, sells nothing.",
+    "basis": "judged",
+    "source": "Microsoft letter to shareholders on the vote of 2000 (DEF 14A)",
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000095010900500097/ddef14a.htm",
+    "year": 2000
+   },
+   {
+    "id": "us-government",
+    "share": null,
+    "draw": null,
+    "how": "A state: taxes, not sales.",
+    "basis": "judged",
+    "source": "FRED, federal receipts by fiscal year (series FYFR, Office of Management and Budget)",
+    "url": "https://fred.stlouisfed.org/data/FYFR",
+    "year": 2000
+   },
+   {
+    "id": "firms",
+    "share": null,
+    "draw": null,
+    "how": "People, not a trade: their pay stands in the trades.",
+    "basis": "judged",
+    "source": "US Bureau of Economic Analysis, national accounts: pay is counted by trade (table 6.2)",
+    "url": "https://apps.bea.gov/national/Release/TXT/NipaDataA.txt",
+    "year": 2000
+   },
+   {
+    "id": "households",
+    "share": null,
+    "draw": null,
+    "how": "People, not a trade: their pay stands in the trades.",
+    "basis": "judged",
+    "source": "US Bureau of Economic Analysis, national accounts: pay is counted by trade (table 6.2)",
+    "url": "https://apps.bea.gov/national/Release/TXT/NipaDataA.txt",
+    "year": 2000
+   },
+   {
+    "id": "servers",
+    "share": 0.3993,
+    "draw": 0.3993,
+    "how": "American computer works in 2007, the nearest table that shows them: 0.40.",
+    "basis": "assumed",
+    "source": "US Bureau of Economic Analysis, input-output tables of 402 industries, 2007, 2012 and 2017",
+    "url": "https://apps.bea.gov/industry/xls/underlying-estimates/IOUse_After_Redefinitions_PRO_2017_Detail.xlsx",
+    "year": 2007
+   },
+   {
+    "id": "phones-and-pcs",
+    "share": 0.3993,
+    "draw": 0.3993,
+    "how": "American computer works in 2007, the nearest table that shows them: 0.40.",
+    "basis": "assumed",
+    "source": "US Bureau of Economic Analysis, input-output tables of 402 industries, 2007, 2012 and 2017",
+    "url": "https://apps.bea.gov/industry/xls/underlying-estimates/IOUse_After_Redefinitions_PRO_2017_Detail.xlsx",
+    "year": 2007
+   },
+   {
+    "id": "chips-advanced",
+    "share": 0.5893,
+    "draw": 0.5893,
+    "how": "American chip works in 2007, the nearest table that shows them: 0.59.",
+    "basis": "assumed",
+    "source": "US Bureau of Economic Analysis, input-output tables of 402 industries, 2007, 2012 and 2017",
+    "url": "https://apps.bea.gov/industry/xls/underlying-estimates/IOUse_After_Redefinitions_PRO_2017_Detail.xlsx",
+    "year": 2007
+   },
+   {
+    "id": "memory",
+    "share": 0.5893,
+    "draw": 0.5893,
+    "how": "American chip works in 2007, the nearest table that shows them: 0.59.",
+    "basis": "assumed",
+    "source": "US Bureau of Economic Analysis, input-output tables of 402 industries, 2007, 2012 and 2017",
+    "url": "https://apps.bea.gov/industry/xls/underlying-estimates/IOUse_After_Redefinitions_PRO_2017_Detail.xlsx",
+    "year": 2007
+   },
+   {
+    "id": "photomasks",
+    "share": 0.5314,
+    "draw": 0.5314,
+    "how": "American makers of electronic parts in 2007, the nearest table.",
+    "basis": "assumed",
+    "source": "US Bureau of Economic Analysis, input-output tables of 402 industries, 2007, 2012 and 2017",
+    "url": "https://apps.bea.gov/industry/xls/underlying-estimates/IOUse_After_Redefinitions_PRO_2017_Detail.xlsx",
+    "year": 2007
+   },
+   {
+    "id": "chip-tools",
+    "share": 0.3063,
+    "draw": 0.3063,
+    "how": "American makers of chip machines in 2007, the nearest table: 0.31.",
+    "basis": "assumed",
+    "source": "US Bureau of Economic Analysis, input-output tables of 402 industries, 2007, 2012 and 2017",
+    "url": "https://apps.bea.gov/industry/xls/underlying-estimates/IOUse_After_Redefinitions_PRO_2017_Detail.xlsx",
+    "year": 2007
+   },
+   {
+    "id": "silicon-wafers",
+    "share": 0.5314,
+    "draw": 0.5314,
+    "how": "American makers of electronic parts in 2007, the nearest table.",
+    "basis": "assumed",
+    "source": "US Bureau of Economic Analysis, input-output tables of 402 industries, 2007, 2012 and 2017",
+    "url": "https://apps.bea.gov/industry/xls/underlying-estimates/IOUse_After_Redefinitions_PRO_2017_Detail.xlsx",
+    "year": 2007
+   },
+   {
+    "id": "optical-links",
+    "share": null,
+    "draw": null,
+    "how": "No sales are given for this year.",
+    "basis": "judged",
+    "source": "Wikipedia, Optical fiber",
+    "url": "https://en.wikipedia.org/wiki/Optical_fiber",
+    "year": 2000
+   },
+   {
+    "id": "design-software",
+    "share": 0.6235,
+    "draw": 0.6235,
+    "how": "American software firms in 2007, the nearest table.",
+    "basis": "assumed",
+    "source": "US Bureau of Economic Analysis, input-output tables of 402 industries, 2007, 2012 and 2017",
+    "url": "https://apps.bea.gov/industry/xls/underlying-estimates/IOUse_After_Redefinitions_PRO_2017_Detail.xlsx",
+    "year": 2007
+   },
+   {
+    "id": "high-purity-quartz",
+    "share": null,
+    "draw": null,
+    "how": "No sales are given for this year.",
+    "basis": "judged",
+    "source": "Wikipedia, Fused quartz",
+    "url": "https://en.wikipedia.org/wiki/Fused_quartz",
+    "year": 2000
+   },
+   {
+    "id": "fabs",
+    "share": 0.6997,
+    "draw": 0.6997,
+    "how": "UMC, most of the makers besides TSMC: profit 0.41 of sales, wear 0.22, pay about 0.07.",
+    "basis": "derived",
+    "source": "UMC, yearly accounts 2000 (Taiwan Stock Exchange)",
+    "url": "https://doc.twse.com.tw/server-java/t57sb01?step=1&colorchg=1&co_id=2303&year=89&seamon=4&mtype=A",
+    "year": 2000
+   },
+   {
+    "id": "data-centres",
+    "share": null,
+    "draw": null,
+    "how": "No sales are given for this year.",
+    "basis": "judged",
+    "source": "Wikipedia, Data center",
+    "url": "https://en.wikipedia.org/wiki/Data_center",
+    "year": 2000
+   },
+   {
+    "id": "exchanges",
+    "share": 0.4107,
+    "draw": 0.4107,
+    "how": "Computers and electronic goods, 2000.",
+    "basis": "derived",
+    "source": "US Bureau of Economic Analysis, value added and gross output by industry, 1997 on",
+    "url": "https://apps.bea.gov/industry/Release/XLS/GDPxInd/ValueAdded.xlsx",
+    "year": 2000
+   },
+   {
+    "id": "oil",
+    "share": 0.4771,
+    "draw": 0.4771,
+    "how": "Oil and gas wells, 2000.",
+    "basis": "measured",
+    "source": "US Bureau of Economic Analysis, value added and gross output by industry, 1997 on",
+    "url": "https://apps.bea.gov/industry/Release/XLS/GDPxInd/ValueAdded.xlsx",
+    "year": 2000
+   },
+   {
+    "id": "fuel",
+    "share": 0.2261,
+    "draw": 0.2261,
+    "how": "Refineries, 2000.",
+    "basis": "measured",
+    "source": "US Bureau of Economic Analysis, value added and gross output by industry, 1997 on",
+    "url": "https://apps.bea.gov/industry/Release/XLS/GDPxInd/ValueAdded.xlsx",
+    "year": 2000
+   },
+   {
+    "id": "plastics",
+    "share": 0.4131,
+    "draw": 0.4131,
+    "how": "Chemical works, 2000.",
+    "basis": "measured",
+    "source": "US Bureau of Economic Analysis, value added and gross output by industry, 1997 on",
+    "url": "https://apps.bea.gov/industry/Release/XLS/GDPxInd/ValueAdded.xlsx",
+    "year": 2000
+   }
+  ],
+  "2015": [
+   {
+    "id": "phones-and-pcs",
+    "share": 0.0983,
+    "draw": 0.0983,
+    "how": "The makers besides Apple and Samsung: as Lenovo today, about 0.10 of sales; the parts are bought in.",
+    "basis": "assumed",
+    "source": "Lenovo accounts, through StockAnalysis",
+    "url": "https://stockanalysis.com/quote/hkg/0992/financials/",
+    "year": 2026
+   },
+   {
+    "id": "apple",
+    "share": 0.3965,
+    "draw": 0.3965,
+    "how": "Profit 71.2bn, wear 11.3bn, pay about 10bn, of 233.7bn.",
+    "basis": "derived",
+    "source": "Company accounts at sec.gov, 2015; pay by trade from BEA table 6.2D",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+    "year": 2015
+   },
+   {
+    "id": "samsung",
+    "share": 0.3529,
+    "draw": 0.3529,
+    "how": "Of 200.7tn won: profit 26.4, wear 20.9, pay 23.5.",
+    "basis": "measured",
+    "source": "Samsung Electronics, yearly accounts 2015, note 25 (costs by kind)",
+    "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2015_con_quarter04_note.pdf",
+    "year": 2015
+   },
+   {
+    "id": "google",
+    "share": 0.5281,
+    "draw": 0.5281,
+    "how": "Profit 19.4bn, wear 5.1bn, pay about 15bn, of 75.0bn.",
+    "basis": "derived",
+    "source": "Company accounts at sec.gov, 2015; pay by trade from BEA table 6.2D",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+    "year": 2015
+   },
+   {
+    "id": "meta",
+    "share": 0.7351,
+    "draw": 0.7351,
+    "how": "Profit 6.2bn, wear 1.9bn, pay about 5bn, of 17.9bn.",
+    "basis": "derived",
+    "source": "Company accounts at sec.gov, 2015; pay by trade from BEA table 6.2D",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json",
+    "year": 2015
+   },
+   {
+    "id": "tencent",
+    "share": 0.639,
+    "draw": 0.639,
+    "how": "Of 102.9bn yuan: profit 40.6, wear 6.6, pay 18.5.",
+    "basis": "measured",
+    "source": "Tencent, results for 2015, note on costs by kind (Hong Kong Stock Exchange)",
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2016/0317/ltn20160317315.pdf",
+    "year": 2015
+   },
+   {
+    "id": "amazon",
+    "share": 0.1904,
+    "draw": 0.1904,
+    "how": "Profit 2.2bn, wear 6.3bn, pay about 12bn, of 107.0bn.",
+    "basis": "derived",
+    "source": "Company accounts at sec.gov, 2015; pay by trade from BEA table 6.2D",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001018724.json",
+    "year": 2015
+   },
+   {
+    "id": "microsoft",
+    "share": 0.533,
+    "draw": 0.533,
+    "how": "Profit 18.2bn after a write-off of 7.5bn, wear 5.4bn, pay about 19bn, of 93.6bn.",
+    "basis": "derived",
+    "source": "Company accounts at sec.gov, 2015; pay by trade from BEA table 6.2D",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+    "year": 2015
+   },
+   {
+    "id": "att",
+    "share": 0.4913,
+    "draw": 0.4913,
+    "how": "Profit 20.4bn, wear 22.0bn, pay about 30bn, of 146.8bn.",
+    "basis": "derived",
+    "source": "Company accounts at sec.gov, 2015; pay by trade from BEA table 6.2D",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000732717.json",
+    "year": 2015
+   },
+   {
+    "id": "foxconn",
+    "share": 0.1275,
+    "draw": 0.1275,
+    "how": "Of 4,482bn Taiwan dollars: profit 164, wear 71, pay 336.",
+    "basis": "measured",
+    "source": "Hon Hai (Foxconn), yearly accounts 2015, note 33 (Taiwan Stock Exchange)",
+    "url": "https://doc.twse.com.tw/server-java/t57sb01?step=1&colorchg=1&co_id=2317&year=104&seamon=4&mtype=A",
+    "year": 2015
+   },
+   {
+    "id": "tsmc",
+    "share": 0.7514,
+    "draw": 0.7514,
+    "how": "Of 843bn Taiwan dollars: profit 320, wear 223, pay 91.",
+    "basis": "measured",
+    "source": "TSMC, yearly accounts 2015, note 32 (Taiwan Stock Exchange)",
+    "url": "https://doc.twse.com.tw/server-java/t57sb01?step=1&colorchg=1&co_id=2330&year=104&seamon=4&mtype=A",
+    "year": 2015
+   },
+   {
+    "id": "qualcomm",
+    "share": 0.4541,
+    "draw": 0.4541,
+    "how": "Profit 5.8bn, wear 1.2bn, pay about 4.5bn, of 25.3bn.",
+    "basis": "derived",
+    "source": "Company accounts at sec.gov, 2015; pay by trade from BEA table 6.2D",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000804328.json",
+    "year": 2015
+   },
+   {
+    "id": "arm",
+    "share": 0.8455,
+    "draw": 0.8455,
+    "how": "Of 968m pounds: profit 406, wear 42, pay 371.",
+    "basis": "measured",
+    "source": "ARM, Governance and Financial Report 2015, note 4",
+    "url": "https://www.arm.com/-/media/arm-com/company/Legacy%20Financial%20PDFs/ARMGFReport2015",
+    "year": 2015
+   },
+   {
+    "id": "asml",
+    "share": 0.5183,
+    "draw": 0.5183,
+    "how": "Of 6.29bn euros: profit 1.57, wear 0.30, pay 1.40.",
+    "basis": "measured",
+    "source": "ASML accounts at sec.gov",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000937966.json",
+    "year": 2015
+   },
+   {
+    "id": "electricity",
+    "share": 0.6103,
+    "draw": 0.6103,
+    "how": "Power, gas and water firms, 2015.",
+    "basis": "derived",
+    "source": "US Bureau of Economic Analysis, value added and gross output by industry, 1997 on",
+    "url": "https://apps.bea.gov/industry/Release/XLS/GDPxInd/ValueAdded.xlsx",
+    "year": 2015
+   },
+   {
+    "id": "cobalt",
+    "share": 0.4582,
+    "draw": 0.4582,
+    "how": "Mines without oil and gas, 2015.",
+    "basis": "derived",
+    "source": "US Bureau of Economic Analysis, value added and gross output by industry, 1997 on",
+    "url": "https://apps.bea.gov/industry/Release/XLS/GDPxInd/ValueAdded.xlsx",
+    "year": 2015
+   },
+   {
+    "id": "lithium",
+    "share": 0.4582,
+    "draw": 0.4582,
+    "how": "Mines without oil and gas, 2015.",
+    "basis": "derived",
+    "source": "US Bureau of Economic Analysis, value added and gross output by industry, 1997 on",
+    "url": "https://apps.bea.gov/industry/Release/XLS/GDPxInd/ValueAdded.xlsx",
+    "year": 2015
+   },
+   {
+    "id": "rare-earths",
+    "share": null,
+    "draw": null,
+    "how": "No sales are given for this year.",
+    "basis": "judged",
+    "source": "U.S. Geological Survey, Mineral Commodity Summaries 2016",
+    "url": "https://apps.usgs.gov/minerals-information-archives/mcs/mcs2016.pdf",
+    "year": 2015
+   },
+   {
+    "id": "copper",
+    "share": 0.4582,
+    "draw": 0.4582,
+    "how": "Mines without oil and gas, 2015.",
+    "basis": "derived",
+    "source": "US Bureau of Economic Analysis, value added and gross output by industry, 1997 on",
+    "url": "https://apps.bea.gov/industry/Release/XLS/GDPxInd/ValueAdded.xlsx",
+    "year": 2015
+   },
+   {
+    "id": "vanguard",
+    "share": null,
+    "draw": null,
+    "how": "A fund: owns shares, sells nothing.",
+    "basis": "judged",
+    "source": "Apple letter to shareholders on the vote of 2016 (DEF 14A)",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000119312516422528/d79474ddef14a.htm",
+    "year": 2015
+   },
+   {
+    "id": "blackrock",
+    "share": 0.7862,
+    "draw": 0.7862,
+    "how": "Profit 4.7bn, wear 0.3bn, pay 4.0bn, of 11.4bn.",
+    "basis": "measured",
+    "source": "BlackRock accounts at sec.gov",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001364742.json",
+    "year": 2015
+   },
+   {
+    "id": "mark-zuckerberg",
+    "share": null,
+    "draw": null,
+    "how": "A person: owns, sells nothing.",
+    "basis": "judged",
+    "source": "Facebook letter to shareholders on the vote of 2016 (DEF 14A)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680116000074/facebook2016definitiveprox.htm",
+    "year": 2015
+   },
+   {
+    "id": "larry-page",
+    "share": null,
+    "draw": null,
+    "how": "A person: owns, sells nothing.",
+    "basis": "judged",
+    "source": "Alphabet letter to shareholders on the vote of 2016 (DEF 14A)",
+    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817916000384/lgoog_def14a.htm",
+    "year": 2015
+   },
+   {
+    "id": "china",
+    "share": null,
+    "draw": null,
+    "how": "A state: taxes, not sales.",
+    "basis": "judged",
+    "source": "U.S. Geological Survey, Mineral Commodity Summaries 2016",
+    "url": "https://apps.usgs.gov/minerals-information-archives/mcs/mcs2016.pdf",
+    "year": 2015
+   },
+   {
+    "id": "firms",
+    "share": null,
+    "draw": null,
+    "how": "People, not a trade: their pay stands in the trades.",
+    "basis": "judged",
+    "source": "US Bureau of Economic Analysis, national accounts: pay is counted by trade (table 6.2)",
+    "url": "https://apps.bea.gov/national/Release/TXT/NipaDataA.txt",
+    "year": 2015
+   },
+   {
+    "id": "households",
+    "share": null,
+    "draw": null,
+    "how": "People, not a trade: their pay stands in the trades.",
+    "basis": "judged",
+    "source": "Our World in Data, number of internet users",
+    "url": "https://ourworldindata.org/grapher/number-of-internet-users.csv",
+    "year": 2015
+   },
+   {
+    "id": "clouds",
+    "share": 0.6139,
+    "draw": 0.6139,
+    "how": "Firms that run websites and computers for hire, 2015.",
+    "basis": "derived",
+    "source": "US Bureau of Economic Analysis, value added and gross output by industry, 1997 on",
+    "url": "https://apps.bea.gov/industry/Release/XLS/GDPxInd/ValueAdded.xlsx",
+    "year": 2015
+   },
+   {
+    "id": "social-media",
+    "share": 0.6139,
+    "draw": 0.6139,
+    "how": "Firms that run websites and computers for hire, 2015.",
+    "basis": "derived",
+    "source": "US Bureau of Economic Analysis, value added and gross output by industry, 1997 on",
+    "url": "https://apps.bea.gov/industry/Release/XLS/GDPxInd/ValueAdded.xlsx",
+    "year": 2015
+   },
+   {
+    "id": "servers",
+    "share": 0.2,
+    "draw": 0.2,
+    "how": "HP Enterprise, a quarter of the trade, kept about 0.34; plain builders about 0.08 to 0.10.",
+    "basis": "judged",
+    "source": "HP Enterprise accounts at sec.gov",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001645590.json",
+    "year": 2015
+   },
+   {
+    "id": "telecoms",
+    "share": 0.5172,
+    "draw": 0.5172,
+    "how": "World table, phone and data networks, 2018, the first year read.",
+    "basis": "assumed",
+    "source": "OECD, trade in value added (TiVA), world by industry, 2024",
+    "url": "https://sdmx.oecd.org/sti-public/rest/data/OECD.STI.PIE,DSD_TIVA_MAINLV@DF_MAINLV,1.2/PROD+VALU.W..W.USD.A?startPeriod=2024&dimensionAtObservation=AllDimensions",
+    "year": 2018
+   },
+   {
+    "id": "chips-advanced",
+    "share": 0.6767,
+    "draw": 0.6767,
+    "how": "American chip works, 2012: 0.68.",
+    "basis": "assumed",
+    "source": "US Bureau of Economic Analysis, input-output tables of 402 industries, 2007, 2012 and 2017",
+    "url": "https://apps.bea.gov/industry/xls/underlying-estimates/IOUse_After_Redefinitions_PRO_2017_Detail.xlsx",
+    "year": 2012
+   },
+   {
+    "id": "memory",
+    "share": 0.6767,
+    "draw": 0.6767,
+    "how": "American chip works, 2012: 0.68.",
+    "basis": "assumed",
+    "source": "US Bureau of Economic Analysis, input-output tables of 402 industries, 2007, 2012 and 2017",
+    "url": "https://apps.bea.gov/industry/xls/underlying-estimates/IOUse_After_Redefinitions_PRO_2017_Detail.xlsx",
+    "year": 2012
+   },
+   {
+    "id": "fabs",
+    "share": 0.552,
+    "draw": 0.552,
+    "how": "UMC, a fifth of the makers besides TSMC: profit 0.07 of sales, wear 0.31, pay 0.16.",
+    "basis": "derived",
+    "source": "UMC, yearly accounts 2015, note 18 (Taiwan Stock Exchange)",
+    "url": "https://doc.twse.com.tw/server-java/t57sb01?step=1&colorchg=1&co_id=2303&year=104&seamon=4&mtype=A",
+    "year": 2015
+   },
+   {
+    "id": "photomasks",
+    "share": 0.4791,
+    "draw": 0.4791,
+    "how": "American makers of electronic parts, 2012: 0.48.",
+    "basis": "assumed",
+    "source": "US Bureau of Economic Analysis, input-output tables of 402 industries, 2007, 2012 and 2017",
+    "url": "https://apps.bea.gov/industry/xls/underlying-estimates/IOUse_After_Redefinitions_PRO_2017_Detail.xlsx",
+    "year": 2012
+   },
+   {
+    "id": "chip-tools",
+    "share": 0.4302,
+    "draw": 0.4302,
+    "how": "American makers of chip machines, 2012: 0.43.",
+    "basis": "assumed",
+    "source": "US Bureau of Economic Analysis, input-output tables of 402 industries, 2007, 2012 and 2017",
+    "url": "https://apps.bea.gov/industry/xls/underlying-estimates/IOUse_After_Redefinitions_PRO_2017_Detail.xlsx",
+    "year": 2012
+   },
+   {
+    "id": "chips-ordinary",
+    "share": 0.6767,
+    "draw": 0.6767,
+    "how": "American chip works, 2012: 0.68.",
+    "basis": "assumed",
+    "source": "US Bureau of Economic Analysis, input-output tables of 402 industries, 2007, 2012 and 2017",
+    "url": "https://apps.bea.gov/industry/xls/underlying-estimates/IOUse_After_Redefinitions_PRO_2017_Detail.xlsx",
+    "year": 2012
+   },
+   {
+    "id": "silicon-wafers",
+    "share": 0.4791,
+    "draw": 0.4791,
+    "how": "American makers of electronic parts, 2012: 0.48.",
+    "basis": "assumed",
+    "source": "US Bureau of Economic Analysis, input-output tables of 402 industries, 2007, 2012 and 2017",
+    "url": "https://apps.bea.gov/industry/xls/underlying-estimates/IOUse_After_Redefinitions_PRO_2017_Detail.xlsx",
+    "year": 2012
+   },
+   {
+    "id": "silicon-metal",
+    "share": 0.265,
+    "draw": 0.265,
+    "how": "Steel and other metals, 2015.",
+    "basis": "derived",
+    "source": "US Bureau of Economic Analysis, value added and gross output by industry, 1997 on",
+    "url": "https://apps.bea.gov/industry/Release/XLS/GDPxInd/ValueAdded.xlsx",
+    "year": 2015
+   },
+   {
+    "id": "coal",
+    "share": 0.4582,
+    "draw": 0.4582,
+    "how": "Mines without oil and gas, 2015.",
+    "basis": "derived",
+    "source": "US Bureau of Economic Analysis, value added and gross output by industry, 1997 on",
+    "url": "https://apps.bea.gov/industry/Release/XLS/GDPxInd/ValueAdded.xlsx",
+    "year": 2015
+   },
+   {
+    "id": "natural-gas",
+    "share": 0.6278,
+    "draw": 0.6278,
+    "how": "Oil and gas wells, 2015.",
+    "basis": "measured",
+    "source": "US Bureau of Economic Analysis, value added and gross output by industry, 1997 on",
+    "url": "https://apps.bea.gov/industry/Release/XLS/GDPxInd/ValueAdded.xlsx",
+    "year": 2015
+   },
+   {
+    "id": "data-centres",
+    "share": 0.506,
+    "draw": 0.506,
+    "how": "American halls and computers for hire, 2012: 0.51.",
+    "basis": "assumed",
+    "source": "US Bureau of Economic Analysis, input-output tables of 402 industries, 2007, 2012 and 2017",
+    "url": "https://apps.bea.gov/industry/xls/underlying-estimates/IOUse_After_Redefinitions_PRO_2017_Detail.xlsx",
+    "year": 2012
+   },
+   {
+    "id": "design-software",
+    "share": 0.676,
+    "draw": 0.676,
+    "how": "American software firms, 2012: 0.68.",
+    "basis": "assumed",
+    "source": "US Bureau of Economic Analysis, input-output tables of 402 industries, 2007, 2012 and 2017",
+    "url": "https://apps.bea.gov/industry/xls/underlying-estimates/IOUse_After_Redefinitions_PRO_2017_Detail.xlsx",
+    "year": 2012
+   },
+   {
+    "id": "high-purity-quartz",
+    "share": null,
+    "draw": null,
+    "how": "No sales are given for this year.",
+    "basis": "judged",
+    "source": "Wikipedia, Spruce Pine Mining District",
+    "url": "https://en.wikipedia.org/wiki/Spruce_Pine_Mining_District",
+    "year": 2015
+   }
+  ]
+ },
+ "inside": [
+  {
+   "id": "supermarkets",
+   "in": "shops",
+   "share": 0.2722,
+   "part": 1.0,
+   "leaves": 1658.0,
+   "note": "food shops are in the sales of all shops",
+   "basis": "derived"
+  },
+  {
+   "id": "walmart",
+   "in": "shops",
+   "share": 0.0199,
+   "part": 1.0,
+   "leaves": 121.0,
+   "note": "its sales are in the sales of all shops",
+   "basis": "derived"
+  },
+  {
+   "id": "amazon",
+   "in": "shops",
+   "share": 0.0243,
+   "part": 0.55,
+   "leaves": 148.0,
+   "note": "its shop; its computers for hire are not",
+   "basis": "judged"
+  },
+  {
+   "id": "alibaba",
+   "in": "shops",
+   "share": 0.0029,
+   "part": 0.6,
+   "leaves": 17.7,
+   "note": "its shops; its computers for hire are not",
+   "basis": "judged"
+  },
+  {
+   "id": "health-insurers",
+   "in": "insurers",
+   "share": 0.0903,
+   "part": 1.0,
+   "leaves": 124.2,
+   "note": "health premiums are in all premiums",
+   "basis": "derived"
+  },
+  {
+   "id": "grain",
+   "in": "farmers",
+   "share": 0.0836,
+   "part": 1.0,
+   "leaves": 402.8,
+   "note": "the harvest is what farmers sell",
+   "basis": "derived"
+  },
+  {
+   "id": "soy",
+   "in": "farmers",
+   "share": 0.0171,
+   "part": 1.0,
+   "leaves": 82.3,
+   "note": "the harvest is what farmers sell",
+   "basis": "derived"
+  },
+  {
+   "id": "timber",
+   "in": "farmers",
+   "share": 0.0091,
+   "part": 0.249,
+   "leaves": 44.0,
+   "note": "the forest; saw mills and paper works are not",
+   "basis": "derived"
+  },
+  {
+   "id": "vaccines",
+   "in": "medicines",
+   "share": 0.0415,
+   "part": 1.0,
+   "leaves": 39.1,
+   "note": "vaccines are in all medicines",
+   "basis": "derived"
+  },
+  {
+   "id": "eli-lilly",
+   "in": "medicines",
+   "share": 0.0052,
+   "part": 0.126,
+   "leaves": 4.9,
+   "note": "the list takes out 57 of its 65; the rest stands in both",
+   "basis": "derived"
+  },
+  {
+   "id": "lockheed-martin",
+   "in": "arms-makers",
+   "share": 0.007,
+   "part": 0.08,
+   "leaves": 2.1,
+   "note": "the list takes out 69 of its 75; the rest stands in both",
+   "basis": "derived"
+  },
+  {
+   "id": "boeing",
+   "in": "arms-makers",
+   "share": 0.0259,
+   "part": 0.33,
+   "leaves": 7.6,
+   "note": "its planes and rockets for war",
+   "basis": "judged"
+  },
+  {
+   "id": "airbus",
+   "in": "arms-makers",
+   "share": 0.0176,
+   "part": 0.17,
+   "leaves": 5.2,
+   "note": "its planes for war",
+   "basis": "judged"
+  },
+  {
+   "id": "cargill",
+   "in": "grain-traders",
+   "share": 0.4548,
+   "part": 0.616,
+   "leaves": 8.6,
+   "note": "the list takes out 63 of its 164; the rest stands in both",
+   "basis": "derived"
+  },
+  {
+   "id": "visa",
+   "in": "cards",
+   "share": 0.2989,
+   "part": 0.314,
+   "leaves": 11.7,
+   "note": "the list takes out 31.5 of its 45.9; the rest stands in both",
+   "basis": "derived"
+  },
+  {
+   "id": "bytedance",
+   "in": "social-media",
+   "share": 0.3868,
+   "part": 0.65,
+   "leaves": 48.4,
+   "note": "its adverts are in the total; the total without Meta only",
+   "basis": "judged"
+  },
+  {
+   "id": "sun-and-wind",
+   "in": "builders",
+   "share": 0.0378,
+   "part": 1.0,
+   "leaves": 225.0,
+   "note": "building work is in all building",
+   "basis": "derived"
+  },
+  {
+   "id": "grid",
+   "in": "builders",
+   "share": 0.0346,
+   "part": 1.0,
+   "leaves": 206.2,
+   "note": "building work is in all building",
+   "basis": "derived"
+  },
+  {
+   "id": "data-centres",
+   "in": "builders",
+   "share": 0.0126,
+   "part": 0.649,
+   "leaves": 75.0,
+   "note": "the building work; the rent is not",
+   "basis": "derived"
+  },
+  {
+   "id": "phones-and-pcs",
+   "in": "electronics",
+   "share": 0.1286,
+   "part": 1.0,
+   "leaves": 37.0,
+   "note": "phones and computers are in all electronics",
+   "basis": "derived"
+  },
+  {
+   "id": "apple",
+   "in": "electronics",
+   "share": 0.4647,
+   "part": 0.641,
+   "leaves": 133.8,
+   "note": "its things; its services and shops are not",
+   "basis": "judged"
+  },
+  {
+   "id": "samsung",
+   "in": "electronics",
+   "share": 0.072,
+   "part": 0.06,
+   "leaves": 20.7,
+   "note": "its phones and televisions; its chips are not",
+   "basis": "judged"
+  },
+  {
+   "id": "dell",
+   "in": "electronics",
+   "share": 0.0323,
+   "part": 0.3,
+   "leaves": 9.3,
+   "note": "its computers for desks; its servers are not",
+   "basis": "judged"
+  },
+  {
+   "id": "saudi-aramco",
+   "in": "fuel",
+   "share": 0.0279,
+   "part": 0.06,
+   "leaves": 16.9,
+   "note": "its refineries; its wells are not",
+   "basis": "judged"
+  },
+  {
+   "id": "microsoft",
+   "in": "search",
+   "share": 0.5,
+   "part": 0.033,
+   "leaves": 8.7,
+   "note": "its adverts beside search, 15.2 of the 29.4 left without Google, a little of it beside news",
+   "basis": "judged"
+  },
+  {
+   "id": "microsoft",
+   "in": "games",
+   "share": 0.1,
+   "part": 0.03,
+   "leaves": 8.0,
+   "note": "its games without consoles, about 20 of the 201.6",
+   "basis": "judged"
+  },
+  {
+   "id": "huawei",
+   "in": "electronics",
+   "share": 0.0472,
+   "part": 0.3,
+   "leaves": 13.6,
+   "note": "its phones and computers; its networks and chips are not",
+   "basis": "judged"
+  }
+ ],
+ "pastInside": {
+  "1900": [
+   {
+    "id": "grain",
+    "in": "farmers",
+    "share": 0.3674
+   },
+   {
+    "id": "cotton",
+    "in": "farmers",
+    "share": 0.1031
+   }
+  ],
+  "1929": [
+   {
+    "id": "cotton",
+    "in": "farmers",
+    "share": 0.0853
+   }
+  ],
+  "1955": [
+   {
+    "id": "grain",
+    "in": "farmers",
+    "share": 0.2253
+   }
+  ],
+  "1980": [
+   {
+    "id": "intel",
+    "in": "chips-ordinary",
+    "share": 0.1236
+   },
+   {
+    "id": "memory",
+    "in": "chips-ordinary",
+    "share": 0.0531,
+    "note": "the memory chips of American makers are in the sum of ordinary chips"
+   }
+  ],
+  "2000": [],
+  "2015": []
+ },
+ "check": "All: the leaves of today add to 53,164bn. Without what stands twice (list inside) 49,684bn, 41.9 in 100 of the 118,619bn the world makes in a year. It cannot be more, and it is not: passed. Not in the list and so not in the sum: wholesale (about 5,854bn), states and armies (7,330bn), homes people own and offices (the rest of 10,389bn), lorries, ships and trains, lawyers, software and other services. Shops keep 6,090bn, 5.1 in 100 of the world; with wholesale 10.1. World table for all trade, cars in it: 11.2. Expected about a tenth: passed. Builders keep 5,958bn, 5.0 in 100. World table: 5.8. Expected 6 to 7: a little low, because the money given is what is invested in building; small repairs are not in it. Banks and insurers keep 5,969bn, 5.0 in 100; with brokers and funds, not in the list, 6.0. World table 6.3. Expected 6 to 7: passed. Farmers 4.1 in 100, world table 4.4. Expected 4: passed. Mines and wells 3,206bn, 2.7 in 100, world table 3.6. Expected 3 to 5: a little low, because stone, sand and salt pits and the drilling firms (596bn) are not in the list. Oil and gas 2,277 against 2,407 in the table, metal mines 556 against 595, coal 348 against 417. Makers in the list 7,776bn, 6.6 in 100, of the 17.0 that all making has in the world table (expected about 16); most food, chemicals, plastics, metal goods, machines and paper are not in the list. Line by line against the table of 2024, grown to today, one trade stands far above its line: electronics and chips, 2,065 against 1,727. That is the chip boom: Nvidia, SK hynix, Samsung, Micron, TSMC and Broadcom earned about 180bn from their work in 2024 and earn about 961bn now. Shops stand 4 to 5 in 100 above their line of 2025, because their sales are of 2026. Schools and universities 4.0 in 100, world table 4.5. Hospitals 2.2, of 5.6 for all health and care. Restaurants and hotels 1.6, what the public spends there; world table 2.5, with what firms spend. Power 1.4, world table 1.8 with gas. Flying 453bn, world table 467. Pay: where a firm publishes it, that is used. Elsewhere people times middle pay plus shares; tried on seven firms that publish: Meta 53 against 60bn, Visa 6.2 against 7.9, Mastercard 5.0 against 7.3, Arm 2.5 against 2.9, Cadence 1.8 against 2.6, but Alphabet 94 against about 90 and Broadcom 20 against about 14. So the share of an American firm whose pay is still reckoned is good to 1 to 6 points, mostly too low. Firms against trades: Toyota 0.25, world cars 0.26; ArcelorMittal 0.22, world steel 0.24; Lockheed 0.34 and Airbus 0.37, American planes and rockets 0.45. No share of today is below what the list says was kept as profit. Past years, counted on the network as it is built (each named firm taken out of its trade), without what stands twice, against what America made: 1900: 10.1 of 18.7bn, 54 in 100; 1929: 39.6 of 103.1bn, 38 in 100; 1955: 103.3 of 425.5bn, 24 in 100; 1980: 622.5 of 2,857.3bn, 22 in 100; 2000: 739.0 of 10,251.0bn, 7 in 100; 2015: 914.8 of 18,295.0bn, 5 in 100. In it stand whole firms that sold to all the world, and in 1980 the oil bought abroad, so the part of America is smaller. One row of the past keeps less than its profit there: refineries in 1980, because that profit (22.6bn) is of whole oil firms, wells included.",
+ "notes": [
+  "share = what stays / usd. A leaf is 1bn a year of it. The share of a trade is meant for what is left of it when the network has taken its named firms out.",
+  "World table: OECD TiVA, value added over output, 2024. American tables show how a trade splits into finer ones.",
+  "Pay: published by Samsung, SK hynix, TSMC, Foxconn, Huawei, Arm, Meta, Visa, Mastercard, ASML, Airbus, Aramco and in part Alphabet. SMIC, CXMT, Naura and CATL tell what was paid out in the year. For the other American firms people times middle pay (yearly letter to shareholders) plus pay in shares.",
+  "What a firm writes off at one blow (goodwill, bought research) is no payment to a supplier: it is added back (Intel, Aramco; AOL to Lucent in 2000, Microsoft in 2015). What it won by selling a business is taken out (Boeing, Huawei; Verizon in 2000).",
+  "inside and pastInside name only what the network still counts twice after build_chain.py has taken each named firm out of its trade (peak.json and eras.json: inside, ofWhole, ofIndustry, alsoIn). A firm named here as well would lose its leaves twice.",
+  "In 1900 and 1929 the census takes off only materials, fuel and power, not services bought in, so its shares are a little high against later years.",
+  "Railways, telephones, trams: pay plus what was kept; taxes and wear are not in it, so they may be a tenth too low.",
+  "A firm taken as its whole trade is mostly too low, because a table counts what one works sells to the next: U.S. Steel kept 0.67 in 1955, its trade 0.38. Still so taken: Ford, General Electric, RCA and Goodyear, and Du Pont and Dow in 1980."
+ ],
+ "thin": [
+  "tokyo-electron",
+  "batteries",
+  "alibaba",
+  "bytedance",
+  "cargill",
+  "deepseek",
+  "mistral",
+  "ai-models",
+  "openai",
+  "xai",
+  "coreweave",
+  "zeiss-smt",
+  "trumpf",
+  "lithium",
+  "uranium",
+  "tungsten",
+  "rare-earths",
+  "tantalum",
+  "gallium",
+  "helium",
+  "phosphate",
+  "silicon-metal",
+  "gold",
+  "cement",
+  "games",
+  "arms-makers",
+  "chip-substrates",
+  "silicon-wafers",
+  "photoresist",
+  "gas-turbines",
+  "anthropic",
+  "amazon",
+  "walmart",
+  "broadcom",
+  "insurers",
+  "landlords",
+  "restaurants",
+  "search"
+ ]
+}

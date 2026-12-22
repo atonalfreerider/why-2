@@ -1,0 +1,4884 @@
+{
+"abbvie": {
+"asked": "01c6bee5938092d4",
+"kinds": {
+"know-how": 0.54,
+"scale": 0.58,
+"crowd": 0.04,
+"leaving": 0.62,
+"place": 0.13,
+"licence": 0.76,
+"name": 0.26,
+"learning": 0.3,
+"money": 0.42
+},
+"depth": 1.9,
+"price": 1.75,
+"wear": 2.52,
+"by": "rules"
+},
+"active-ingredients": {
+"asked": "8605bdec6603d1ec",
+"kinds": {
+"know-how": 0.64,
+"scale": 0.57,
+"crowd": 0.07,
+"leaving": 0.9,
+"place": 0.12,
+"licence": 0.18,
+"name": 0.09,
+"learning": 0.32,
+"money": 0.54
+},
+"depth": 3.05,
+"price": 1.89,
+"wear": 1.52,
+"by": "rules"
+},
+"adani": {
+"asked": "70a0f0b2ee6563d9",
+"kinds": {
+"know-how": 0.43,
+"scale": 0.6,
+"crowd": 0.13,
+"leaving": 0.75,
+"place": 0.86,
+"licence": 0.87,
+"name": 0.18,
+"learning": 0.45,
+"money": 0.51
+},
+"depth": 2.35,
+"price": 2.01,
+"wear": 1.71,
+"by": "rules"
+},
+"ai-models": {
+"asked": "91e130fa822ef941",
+"kinds": {
+"know-how": 0.19,
+"scale": 0.18,
+"crowd": 0.05,
+"leaving": 0.14,
+"place": 0.03,
+"licence": 0.03,
+"name": 0.1,
+"learning": 0.1,
+"money": 0.57
+},
+"depth": 0.94,
+"price": 0.35,
+"wear": 2.9,
+"by": "rivals"
+},
+"ai-researchers": {
+"asked": "b487f306079b1848",
+"kinds": {
+"know-how": 0.74,
+"scale": 0.48,
+"crowd": 0.22,
+"leaving": 0.79,
+"place": 0.07,
+"licence": 0.14,
+"name": 0.33,
+"learning": 0.62,
+"money": 0.73
+},
+"depth": 1.13,
+"price": 0.77,
+"wear": 2.75,
+"by": "technology"
+},
+"aia": {
+"asked": "afdd2405a4ae65a4",
+"kinds": {
+"know-how": 0.5,
+"scale": 0.69,
+"crowd": 0.09,
+"leaving": 0.73,
+"place": 0.2,
+"licence": 0.64,
+"name": 0.57,
+"learning": 0.42,
+"money": 0.4
+},
+"depth": 2.38,
+"price": 1.56,
+"wear": 1.67,
+"by": "rules"
+},
+"airbus": {
+"asked": "b33ef715083c253d",
+"kinds": {
+"know-how": 0.84,
+"scale": 0.8,
+"crowd": 0.13,
+"leaving": 0.81,
+"place": 0.15,
+"licence": 0.21,
+"name": 0.51,
+"learning": 0.55,
+"money": 0.61
+},
+"depth": 2.85,
+"price": 1.91,
+"wear": 1.22,
+"by": "rivals"
+},
+"airlines": {
+"asked": "2e9f1ea0424012af",
+"kinds": {
+"know-how": 0.14,
+"scale": 0.29,
+"crowd": 0.13,
+"leaving": 0.27,
+"place": 0.13,
+"licence": 0.36,
+"name": 0.22,
+"learning": 0.18,
+"money": 0.15
+},
+"depth": 1.44,
+"price": 0.48,
+"wear": 1.53,
+"by": "environment"
+},
+"al-rajhi": {
+"asked": "d07909c2927a882c",
+"kinds": {
+"know-how": 0.47,
+"scale": 0.62,
+"crowd": 0.21,
+"leaving": 0.26,
+"place": 0.1,
+"licence": 0.67,
+"name": 0.59,
+"learning": 0.36,
+"money": 0.24
+},
+"depth": 2.07,
+"price": 1.3,
+"wear": 1.96,
+"by": "rivals"
+},
+"alibaba": {
+"asked": "9a6d16cdc4d6cdff",
+"kinds": {
+"know-how": 0.76,
+"scale": 0.57,
+"crowd": 0.95,
+"leaving": 0.63,
+"place": 0.36,
+"licence": 0.08,
+"name": 0.43,
+"learning": 0.67,
+"money": 0.69
+},
+"depth": 1.4,
+"price": 0.74,
+"wear": 2.82,
+"by": "rivals"
+},
+"aluminium": {
+"asked": "ea711bfddf0474f6",
+"kinds": {
+"know-how": 0.27,
+"scale": 0.59,
+"crowd": 0.06,
+"leaving": 0.76,
+"place": 0.37,
+"licence": 0.27,
+"name": 0.06,
+"learning": 0.16,
+"money": 0.54
+},
+"depth": 2.82,
+"price": 1.06,
+"wear": 1.63,
+"by": "rules"
+},
+"amazon": {
+"asked": "befdd5d93574986c",
+"kinds": {
+"know-how": 0.76,
+"scale": 0.83,
+"crowd": 0.45,
+"leaving": 0.91,
+"place": 0.31,
+"licence": 0.07,
+"name": 0.57,
+"learning": 0.61,
+"money": 0.83
+},
+"depth": 2.06,
+"price": 1.28,
+"wear": 2.02,
+"by": "rivals"
+},
+"amd": {
+"asked": "9f8dc8e9780f5747",
+"kinds": {
+"know-how": 0.61,
+"scale": 0.59,
+"crowd": 0.14,
+"leaving": 0.66,
+"place": 0.11,
+"licence": 0.61,
+"name": 0.53,
+"learning": 0.34,
+"money": 0.54
+},
+"depth": 1.85,
+"price": 1.04,
+"wear": 2.21,
+"by": "rivals"
+},
+"america-movil": {
+"asked": "f080c3e4944bd5f2",
+"kinds": {
+"know-how": 0.74,
+"scale": 0.74,
+"crowd": 0.29,
+"leaving": 0.52,
+"place": 0.75,
+"licence": 0.36,
+"name": 0.36,
+"learning": 0.56,
+"money": 0.64
+},
+"depth": 3.0,
+"price": 2.2,
+"wear": 1.56,
+"by": "rules"
+},
+"anthropic": {
+"asked": "37775c4dabf827a6",
+"kinds": {
+"know-how": 0.29,
+"scale": 0.34,
+"crowd": 0.08,
+"leaving": 0.35,
+"place": 0.04,
+"licence": 0.05,
+"name": 0.59,
+"learning": 0.19,
+"money": 0.44
+},
+"depth": 0.34,
+"price": 0.95,
+"wear": 2.78,
+"by": "rivals"
+},
+"apple": {
+"asked": "19559cfd5a1ee7e2",
+"kinds": {
+"know-how": 0.82,
+"scale": 0.48,
+"crowd": 0.7,
+"leaving": 0.89,
+"place": 0.22,
+"licence": 0.31,
+"name": 0.88,
+"learning": 0.57,
+"money": 0.74
+},
+"depth": 2.81,
+"price": 1.8,
+"wear": 1.59,
+"by": "rules"
+},
+"applied-materials": {
+"asked": "0404bd2a2e3e30a6",
+"kinds": {
+"know-how": 0.75,
+"scale": 0.55,
+"crowd": 0.07,
+"leaving": 0.91,
+"place": 0.04,
+"licence": 0.39,
+"name": 0.58,
+"learning": 0.62,
+"money": 0.54
+},
+"depth": 2.34,
+"price": 1.25,
+"wear": 2.02,
+"by": "rules"
+},
+"arista": {
+"asked": "65db18a02b54a807",
+"kinds": {
+"know-how": 0.62,
+"scale": 0.5,
+"crowd": 0.15,
+"leaving": 0.8,
+"place": 0.06,
+"licence": 0.09,
+"name": 0.5,
+"learning": 0.38,
+"money": 0.32
+},
+"depth": 1.48,
+"price": 1.13,
+"wear": 2.56,
+"by": "rivals"
+},
+"arm": {
+"asked": "b8c135b43354476c",
+"kinds": {
+"know-how": 0.58,
+"scale": 0.75,
+"crowd": 0.9,
+"leaving": 0.95,
+"place": 0.07,
+"licence": 0.63,
+"name": 0.29,
+"learning": 0.46,
+"money": 0.68
+},
+"depth": 2.67,
+"price": 2.19,
+"wear": 1.87,
+"by": "rivals"
+},
+"arms-makers": {
+"asked": "a888a10c2d96d6c5",
+"kinds": {
+"know-how": 0.6,
+"scale": 0.4,
+"crowd": 0.08,
+"leaving": 0.9,
+"place": 0.14,
+"licence": 0.91,
+"name": 0.3,
+"learning": 0.34,
+"money": 0.66
+},
+"depth": 2.46,
+"price": 1.26,
+"wear": 2.32,
+"by": "technology"
+},
+"aselsan": {
+"asked": "71fe65818a93d11d",
+"kinds": {
+"know-how": 0.44,
+"scale": 0.33,
+"crowd": 0.05,
+"leaving": 0.87,
+"place": 0.21,
+"licence": 0.45,
+"name": 0.31,
+"learning": 0.59,
+"money": 0.28
+},
+"depth": 2.42,
+"price": 2.0,
+"wear": 1.02,
+"by": "environment"
+},
+"asml": {
+"asked": "a4d4faffb9c39492",
+"kinds": {
+"know-how": 0.93,
+"scale": 0.44,
+"crowd": 0.07,
+"leaving": 0.95,
+"place": 0.1,
+"licence": 0.34,
+"name": 0.56,
+"learning": 0.71,
+"money": 0.81
+},
+"depth": 3.52,
+"price": 2.99,
+"wear": 0.28,
+"by": "rules"
+},
+"asset-managers": {
+"asked": "3c01801488af7013",
+"kinds": {
+"know-how": 0.21,
+"scale": 0.69,
+"crowd": 0.14,
+"leaving": 0.36,
+"place": 0.08,
+"licence": 0.29,
+"name": 0.24,
+"learning": 0.24,
+"money": 0.49
+},
+"depth": 1.94,
+"price": 0.42,
+"wear": 2.48,
+"by": "rivals"
+},
+"astrazeneca": {
+"asked": "7a8c1c52567d3c0c",
+"kinds": {
+"know-how": 0.46,
+"scale": 0.68,
+"crowd": 0.04,
+"leaving": 0.62,
+"place": 0.14,
+"licence": 0.9,
+"name": 0.28,
+"learning": 0.36,
+"money": 0.41
+},
+"depth": 2.23,
+"price": 1.52,
+"wear": 2.26,
+"by": "rules"
+},
+"attijariwafa": {
+"asked": "a14205f638b48307",
+"kinds": {
+"know-how": 0.59,
+"scale": 0.7,
+"crowd": 0.24,
+"leaving": 0.61,
+"place": 0.14,
+"licence": 0.53,
+"name": 0.57,
+"learning": 0.47,
+"money": 0.4
+},
+"depth": 1.49,
+"price": 1.59,
+"wear": 1.39,
+"by": "technology"
+},
+"banks": {
+"asked": "a1dd0834f7a33e46",
+"kinds": {
+"know-how": 0.63,
+"scale": 0.57,
+"crowd": 0.42,
+"leaving": 0.73,
+"place": 0.43,
+"licence": 0.89,
+"name": 0.22,
+"learning": 0.36,
+"money": 0.58
+},
+"depth": 2.53,
+"price": 1.78,
+"wear": 1.94,
+"by": "rivals"
+},
+"batteries": {
+"asked": "5ca0f71acc3f5100",
+"kinds": {
+"know-how": 0.63,
+"scale": 0.61,
+"crowd": 0.11,
+"leaving": 0.7,
+"place": 0.13,
+"licence": 0.17,
+"name": 0.16,
+"learning": 0.33,
+"money": 0.38
+},
+"depth": 2.78,
+"price": 0.65,
+"wear": 1.86,
+"by": "rivals"
+},
+"bca": {
+"asked": "c8dba395540a5c6e",
+"kinds": {
+"know-how": 0.54,
+"scale": 0.78,
+"crowd": 0.66,
+"leaving": 0.6,
+"place": 0.26,
+"licence": 0.86,
+"name": 0.65,
+"learning": 0.46,
+"money": 0.44
+},
+"depth": 2.35,
+"price": 1.55,
+"wear": 1.73,
+"by": "rules"
+},
+"berkshire": {
+"asked": "82a0f28bd943dd0d",
+"kinds": {
+"know-how": 0.68,
+"scale": 0.72,
+"crowd": 0.14,
+"leaving": 0.65,
+"place": 0.57,
+"licence": 0.44,
+"name": 0.42,
+"learning": 0.51,
+"money": 0.68
+},
+"depth": 3.15,
+"price": 1.67,
+"wear": 1.18,
+"by": "rivals"
+},
+"bharti-airtel": {
+"asked": "71ff0fc45b14ae88",
+"kinds": {
+"know-how": 0.68,
+"scale": 0.74,
+"crowd": 0.49,
+"leaving": 0.33,
+"place": 0.74,
+"licence": 0.88,
+"name": 0.64,
+"learning": 0.46,
+"money": 0.54
+},
+"depth": 2.47,
+"price": 1.36,
+"wear": 1.97,
+"by": "rivals"
+},
+"bhp": {
+"asked": "35e56d8b93871e97",
+"kinds": {
+"know-how": 0.26,
+"scale": 0.57,
+"crowd": 0.1,
+"leaving": 0.55,
+"place": 0.85,
+"licence": 0.39,
+"name": 0.16,
+"learning": 0.3,
+"money": 0.49
+},
+"depth": 2.38,
+"price": 0.78,
+"wear": 2.09,
+"by": "rivals"
+},
+"boeing": {
+"asked": "82c07f8ba18aadc5",
+"kinds": {
+"know-how": 0.87,
+"scale": 0.67,
+"crowd": 0.17,
+"leaving": 0.9,
+"place": 0.15,
+"licence": 0.26,
+"name": 0.61,
+"learning": 0.55,
+"money": 0.83
+},
+"depth": 2.67,
+"price": 1.29,
+"wear": 2.12,
+"by": "rivals"
+},
+"bofa": {
+"asked": "bc338e5a922f097c",
+"kinds": {
+"know-how": 0.6,
+"scale": 0.71,
+"crowd": 0.45,
+"leaving": 0.64,
+"place": 0.22,
+"licence": 0.7,
+"name": 0.6,
+"learning": 0.45,
+"money": 0.62
+},
+"depth": 2.51,
+"price": 1.53,
+"wear": 1.53,
+"by": "technology"
+},
+"broadcom": {
+"asked": "71189ca9b1bd3b14",
+"kinds": {
+"know-how": 0.83,
+"scale": 0.49,
+"crowd": 0.07,
+"leaving": 0.86,
+"place": 0.06,
+"licence": 0.11,
+"name": 0.59,
+"learning": 0.59,
+"money": 0.54
+},
+"depth": 1.63,
+"price": 1.42,
+"wear": 1.57,
+"by": "rivals"
+},
+"builders": {
+"asked": "b518f837797e0516",
+"kinds": {
+"know-how": 0.46,
+"scale": 0.33,
+"crowd": 0.07,
+"leaving": 0.44,
+"place": 0.05,
+"licence": 0.24,
+"name": 0.1,
+"learning": 0.2,
+"money": 0.28
+},
+"depth": 1.53,
+"price": 0.21,
+"wear": 1.55,
+"by": "rivals"
+},
+"byd": {
+"asked": "d37e334c3b86b169",
+"kinds": {
+"know-how": 0.55,
+"scale": 0.65,
+"crowd": 0.06,
+"leaving": 0.61,
+"place": 0.07,
+"licence": 0.25,
+"name": 0.34,
+"learning": 0.37,
+"money": 0.38
+},
+"depth": 1.36,
+"price": 0.61,
+"wear": 1.96,
+"by": "rivals"
+},
+"bytedance": {
+"asked": "e62efecaf6f93ee6",
+"kinds": {
+"know-how": 0.77,
+"scale": 0.71,
+"crowd": 0.4,
+"leaving": 0.4,
+"place": 0.26,
+"licence": 0.19,
+"name": 0.22,
+"learning": 0.87,
+"money": 0.62
+},
+"depth": 2.11,
+"price": 1.56,
+"wear": 2.14,
+"by": "rules"
+},
+"cards": {
+"asked": "499712233516693f",
+"kinds": {
+"know-how": 0.39,
+"scale": 0.59,
+"crowd": 0.93,
+"leaving": 0.58,
+"place": 0.58,
+"licence": 0.37,
+"name": 0.22,
+"learning": 0.29,
+"money": 0.72
+},
+"depth": 3.56,
+"price": 0.75,
+"wear": 2.73,
+"by": "rules"
+},
+"cargill": {
+"asked": "afc859fdf543f8dc",
+"kinds": {
+"know-how": 0.62,
+"scale": 0.81,
+"crowd": 0.11,
+"leaving": 0.84,
+"place": 0.52,
+"licence": 0.13,
+"name": 0.18,
+"learning": 0.47,
+"money": 0.74
+},
+"depth": 2.49,
+"price": 0.68,
+"wear": 1.88,
+"by": "rivals"
+},
+"carmakers": {
+"asked": "d961936c70ebae80",
+"kinds": {
+"know-how": 0.56,
+"scale": 0.5,
+"crowd": 0.08,
+"leaving": 0.86,
+"place": 0.06,
+"licence": 0.42,
+"name": 0.43,
+"learning": 0.39,
+"money": 0.49
+},
+"depth": 2.72,
+"price": 0.76,
+"wear": 2.01,
+"by": "technology"
+},
+"caterpillar": {
+"asked": "962bcb64eba0ccef",
+"kinds": {
+"know-how": 0.78,
+"scale": 0.71,
+"crowd": 0.1,
+"leaving": 0.88,
+"place": 0.05,
+"licence": 0.09,
+"name": 0.86,
+"learning": 0.5,
+"money": 0.57
+},
+"depth": 2.13,
+"price": 1.07,
+"wear": 1.61,
+"by": "rivals"
+},
+"catl": {
+"asked": "1ed3e3b05951c850",
+"kinds": {
+"know-how": 0.75,
+"scale": 0.84,
+"crowd": 0.09,
+"leaving": 0.73,
+"place": 0.13,
+"licence": 0.13,
+"name": 0.32,
+"learning": 0.6,
+"money": 0.5
+},
+"depth": 2.46,
+"price": 1.55,
+"wear": 1.7,
+"by": "rules"
+},
+"ccb": {
+"asked": "2530b46277255702",
+"kinds": {
+"know-how": 0.47,
+"scale": 0.76,
+"crowd": 0.3,
+"leaving": 0.52,
+"place": 0.33,
+"licence": 0.87,
+"name": 0.5,
+"learning": 0.28,
+"money": 0.77
+},
+"depth": 3.06,
+"price": 1.49,
+"wear": 1.45,
+"by": "environment"
+},
+"cement": {
+"asked": "9bd8b1c5abdc383d",
+"kinds": {
+"know-how": 0.07,
+"scale": 0.23,
+"crowd": 0.03,
+"leaving": 0.54,
+"place": 0.71,
+"licence": 0.1,
+"name": 0.06,
+"learning": 0.12,
+"money": 0.17
+},
+"depth": 2.47,
+"price": 1.18,
+"wear": 1.13,
+"by": "rules"
+},
+"chevron": {
+"asked": "c6743d50c9ac2673",
+"kinds": {
+"know-how": 0.33,
+"scale": 0.57,
+"crowd": 0.1,
+"leaving": 0.43,
+"place": 0.78,
+"licence": 0.73,
+"name": 0.25,
+"learning": 0.33,
+"money": 0.74
+},
+"depth": 2.55,
+"price": 0.51,
+"wear": 1.79,
+"by": "technology"
+},
+"chip-gases": {
+"asked": "aca8b03bf617a073",
+"kinds": {
+"know-how": 0.54,
+"scale": 0.56,
+"crowd": 0.08,
+"leaving": 0.81,
+"place": 0.19,
+"licence": 0.29,
+"name": 0.24,
+"learning": 0.44,
+"money": 0.34
+},
+"depth": 2.84,
+"price": 0.95,
+"wear": 2.09,
+"by": "rivals"
+},
+"chip-packing": {
+"asked": "321edd9a6103ca42",
+"kinds": {
+"know-how": 0.18,
+"scale": 0.36,
+"crowd": 0.09,
+"leaving": 0.51,
+"place": 0.05,
+"licence": 0.05,
+"name": 0.19,
+"learning": 0.2,
+"money": 0.12
+},
+"depth": 2.59,
+"price": 0.8,
+"wear": 1.9,
+"by": "rivals"
+},
+"chip-substrates": {
+"asked": "c546f7351062c7cb",
+"kinds": {
+"know-how": 0.66,
+"scale": 0.64,
+"crowd": 0.1,
+"leaving": 0.84,
+"place": 0.1,
+"licence": 0.12,
+"name": 0.26,
+"learning": 0.27,
+"money": 0.46
+},
+"depth": 2.9,
+"price": 1.79,
+"wear": 1.31,
+"by": "technology"
+},
+"chip-tools": {
+"asked": "825412a59cc482d9",
+"kinds": {
+"know-how": 0.84,
+"scale": 0.45,
+"crowd": 0.09,
+"leaving": 0.92,
+"place": 0.07,
+"licence": 0.62,
+"name": 0.29,
+"learning": 0.7,
+"money": 0.63
+},
+"depth": 3.03,
+"price": 1.34,
+"wear": 1.7,
+"by": "rules"
+},
+"chips-ordinary": {
+"asked": "b2c5a7fe1a0fa079",
+"kinds": {
+"know-how": 0.38,
+"scale": 0.56,
+"crowd": 0.08,
+"leaving": 0.87,
+"place": 0.12,
+"licence": 0.29,
+"name": 0.16,
+"learning": 0.25,
+"money": 0.58
+},
+"depth": 2.44,
+"price": 0.68,
+"wear": 2.0,
+"by": "rules"
+},
+"cisco": {
+"asked": "1b3a32aaab4d48f7",
+"kinds": {
+"know-how": 0.61,
+"scale": 0.6,
+"crowd": 0.44,
+"leaving": 0.87,
+"place": 0.1,
+"licence": 0.12,
+"name": 0.79,
+"learning": 0.41,
+"money": 0.42
+},
+"depth": 1.79,
+"price": 1.09,
+"wear": 2.33,
+"by": "rivals"
+},
+"clothes": {
+"asked": "cae4cf9845156589",
+"kinds": {
+"know-how": 0.17,
+"scale": 0.56,
+"crowd": 0.06,
+"leaving": 0.49,
+"place": 0.04,
+"licence": 0.07,
+"name": 0.72,
+"learning": 0.23,
+"money": 0.31
+},
+"depth": 1.81,
+"price": 0.35,
+"wear": 2.7,
+"by": "rivals"
+},
+"clouds": {
+"asked": "067362bb29da35f3",
+"kinds": {
+"know-how": 0.21,
+"scale": 0.44,
+"crowd": 0.1,
+"leaving": 0.36,
+"place": 0.06,
+"licence": 0.06,
+"name": 0.13,
+"learning": 0.17,
+"money": 0.42
+},
+"depth": 1.45,
+"price": 0.47,
+"wear": 2.73,
+"by": "rivals"
+},
+"coal": {
+"asked": "2196a3b477188abf",
+"kinds": {
+"know-how": 0.08,
+"scale": 0.17,
+"crowd": 0.06,
+"leaving": 0.65,
+"place": 0.56,
+"licence": 0.1,
+"name": 0.03,
+"learning": 0.05,
+"money": 0.37
+},
+"depth": 2.86,
+"price": 0.62,
+"wear": 2.66,
+"by": "technology"
+},
+"coca_cola": {
+"asked": "906d2abbde2dd566",
+"kinds": {
+"know-how": 0.39,
+"scale": 0.81,
+"crowd": 0.15,
+"leaving": 0.78,
+"place": 0.36,
+"licence": 0.13,
+"name": 0.88,
+"learning": 0.52,
+"money": 0.66
+},
+"depth": 3.02,
+"price": 1.32,
+"wear": 1.51,
+"by": "technology"
+},
+"code": {
+"asked": "c02b3019bcc6f85e",
+"kinds": {
+"know-how": 0.33,
+"scale": 0.32,
+"crowd": 0.49,
+"leaving": 0.47,
+"place": 0.09,
+"licence": 0.08,
+"name": 0.09,
+"learning": 0.39,
+"money": 0.53
+},
+"depth": 1.62,
+"price": 0.26,
+"wear": 2.9,
+"by": "technology"
+},
+"commonwealth-bank": {
+"asked": "3c661b29996bb820",
+"kinds": {
+"know-how": 0.6,
+"scale": 0.76,
+"crowd": 0.28,
+"leaving": 0.52,
+"place": 0.15,
+"licence": 0.57,
+"name": 0.6,
+"learning": 0.39,
+"money": 0.36
+},
+"depth": 2.89,
+"price": 1.42,
+"wear": 1.46,
+"by": "rivals"
+},
+"cooling-and-power-gear": {
+"asked": "4cfc8d06382cd4c0",
+"kinds": {
+"know-how": 0.27,
+"scale": 0.57,
+"crowd": 0.08,
+"leaving": 0.78,
+"place": 0.1,
+"licence": 0.09,
+"name": 0.26,
+"learning": 0.33,
+"money": 0.21
+},
+"depth": 2.48,
+"price": 0.99,
+"wear": 1.42,
+"by": "rivals"
+},
+"copper": {
+"asked": "56779b5aa149b8ad",
+"kinds": {
+"know-how": 0.32,
+"scale": 0.43,
+"crowd": 0.11,
+"leaving": 0.86,
+"place": 0.77,
+"licence": 0.63,
+"name": 0.09,
+"learning": 0.17,
+"money": 0.44
+},
+"depth": 3.01,
+"price": 0.59,
+"wear": 1.72,
+"by": "environment"
+},
+"coreweave": {
+"asked": "2f67fc36ae0848ab",
+"kinds": {
+"know-how": 0.25,
+"scale": 0.29,
+"crowd": 0.05,
+"leaving": 0.48,
+"place": 0.06,
+"licence": 0.1,
+"name": 0.14,
+"learning": 0.1,
+"money": 0.32
+},
+"depth": 0.58,
+"price": 0.5,
+"wear": 2.76,
+"by": "rivals"
+},
+"costco": {
+"asked": "9531fcf8e782c256",
+"kinds": {
+"know-how": 0.63,
+"scale": 0.83,
+"crowd": 0.12,
+"leaving": 0.32,
+"place": 0.11,
+"licence": 0.04,
+"name": 0.51,
+"learning": 0.34,
+"money": 0.4
+},
+"depth": 2.82,
+"price": 1.8,
+"wear": 0.88,
+"by": "rivals"
+},
+"crowdstrike": {
+"asked": "3846260f8e0eddcd",
+"kinds": {
+"know-how": 0.57,
+"scale": 0.48,
+"crowd": 0.16,
+"leaving": 0.86,
+"place": 0.19,
+"licence": 0.13,
+"name": 0.59,
+"learning": 0.83,
+"money": 0.25
+},
+"depth": 1.71,
+"price": 1.88,
+"wear": 1.44,
+"by": "rivals"
+},
+"cxmt": {
+"asked": "4ca078eb9b1aa98e",
+"kinds": {
+"know-how": 0.4,
+"scale": 0.56,
+"crowd": 0.07,
+"leaving": 0.62,
+"place": 0.11,
+"licence": 0.28,
+"name": 0.14,
+"learning": 0.35,
+"money": 0.78
+},
+"depth": 2.07,
+"price": 0.75,
+"wear": 1.25,
+"by": "rules"
+},
+"dangote-cement": {
+"asked": "766fb5e76773ac99",
+"kinds": {
+"know-how": 0.33,
+"scale": 0.84,
+"crowd": 0.05,
+"leaving": 0.62,
+"place": 0.83,
+"licence": 0.19,
+"name": 0.32,
+"learning": 0.38,
+"money": 0.43
+},
+"depth": 2.48,
+"price": 1.71,
+"wear": 1.67,
+"by": "rivals"
+},
+"dangote-refinery": {
+"asked": "8b665fba517ec4e1",
+"kinds": {
+"know-how": 0.43,
+"scale": 0.82,
+"crowd": 0.06,
+"leaving": 0.69,
+"place": 0.6,
+"licence": 0.62,
+"name": 0.19,
+"learning": 0.33,
+"money": 0.74
+},
+"depth": 1.94,
+"price": 1.37,
+"wear": 2.26,
+"by": "rules"
+},
+"data-centres": {
+"asked": "3e18fe9cdea5e9da",
+"kinds": {
+"know-how": 0.29,
+"scale": 0.61,
+"crowd": 0.22,
+"leaving": 0.8,
+"place": 0.56,
+"licence": 0.11,
+"name": 0.24,
+"learning": 0.18,
+"money": 0.3
+},
+"depth": 2.56,
+"price": 1.13,
+"wear": 2.14,
+"by": "rivals"
+},
+"databricks": {
+"asked": "28099e68f51eda0d",
+"kinds": {
+"know-how": 0.59,
+"scale": 0.64,
+"crowd": 0.48,
+"leaving": 0.91,
+"place": 0.26,
+"licence": 0.06,
+"name": 0.58,
+"learning": 0.51,
+"money": 0.59
+},
+"depth": 0.94,
+"price": 1.18,
+"wear": 1.77,
+"by": "rivals"
+},
+"dbs": {
+"asked": "863835d1a2f8af92",
+"kinds": {
+"know-how": 0.64,
+"scale": 0.82,
+"crowd": 0.38,
+"leaving": 0.5,
+"place": 0.35,
+"licence": 0.74,
+"name": 0.77,
+"learning": 0.4,
+"money": 0.51
+},
+"depth": 2.66,
+"price": 1.77,
+"wear": 1.21,
+"by": "technology"
+},
+"deepseek": {
+"asked": "6c041d5df7cb96b6",
+"kinds": {
+"know-how": 0.6,
+"scale": 0.25,
+"crowd": 0.13,
+"leaving": 0.34,
+"place": 0.06,
+"licence": 0.11,
+"name": 0.17,
+"learning": 0.32,
+"money": 0.49
+},
+"depth": 0.38,
+"price": 0.21,
+"wear": 2.72,
+"by": "rivals"
+},
+"delivery": {
+"asked": "127cf5102be4bbdb",
+"kinds": {
+"know-how": 0.18,
+"scale": 0.85,
+"crowd": 0.17,
+"leaving": 0.38,
+"place": 0.45,
+"licence": 0.17,
+"name": 0.16,
+"learning": 0.29,
+"money": 0.66
+},
+"depth": 2.81,
+"price": 0.87,
+"wear": 2.6,
+"by": "rivals"
+},
+"dell": {
+"asked": "0cf11d0ba7fd488f",
+"kinds": {
+"know-how": 0.21,
+"scale": 0.63,
+"crowd": 0.08,
+"leaving": 0.31,
+"place": 0.06,
+"licence": 0.07,
+"name": 0.38,
+"learning": 0.23,
+"money": 0.25
+},
+"depth": 1.03,
+"price": 0.68,
+"wear": 2.84,
+"by": "rivals"
+},
+"design-software": {
+"asked": "7ff057f270eee59c",
+"kinds": {
+"know-how": 0.84,
+"scale": 0.79,
+"crowd": 0.47,
+"leaving": 0.92,
+"place": 0.11,
+"licence": 0.34,
+"name": 0.58,
+"learning": 0.61,
+"money": 0.7
+},
+"depth": 3.15,
+"price": 2.07,
+"wear": 1.9,
+"by": "technology"
+},
+"doctors-nurses": {
+"asked": "b88f4b58b1c20679",
+"kinds": {
+"know-how": 0.55,
+"scale": 0.33,
+"crowd": 0.08,
+"leaving": 0.86,
+"place": 0.13,
+"licence": 0.95,
+"name": 0.47,
+"learning": 0.72,
+"money": 0.31
+},
+"depth": 2.71,
+"price": 1.94,
+"wear": 1.99,
+"by": "technology"
+},
+"drones": {
+"asked": "f82fcc1ed7b8d0d1",
+"kinds": {
+"know-how": 0.29,
+"scale": 0.68,
+"crowd": 0.12,
+"leaving": 0.45,
+"place": 0.09,
+"licence": 0.09,
+"name": 0.73,
+"learning": 0.19,
+"money": 0.21
+},
+"depth": 0.86,
+"price": 1.59,
+"wear": 2.33,
+"by": "rules"
+},
+"drug-distributors": {
+"asked": "fb82bb821804f26d",
+"kinds": {
+"know-how": 0.31,
+"scale": 0.7,
+"crowd": 0.11,
+"leaving": 0.56,
+"place": 0.59,
+"licence": 0.19,
+"name": 0.05,
+"learning": 0.26,
+"money": 0.69
+},
+"depth": 3.59,
+"price": 1.25,
+"wear": 1.88,
+"by": "rules"
+},
+"ecopetrol": {
+"asked": "307bed012ee3f2c0",
+"kinds": {
+"know-how": 0.56,
+"scale": 0.73,
+"crowd": 0.1,
+"leaving": 0.78,
+"place": 0.95,
+"licence": 0.93,
+"name": 0.18,
+"learning": 0.51,
+"money": 0.53
+},
+"depth": 3.28,
+"price": 2.42,
+"wear": 1.32,
+"by": "environment"
+},
+"electricity": {
+"asked": "ca23d27c2992ca41",
+"kinds": {
+"know-how": 0.16,
+"scale": 0.29,
+"crowd": 0.2,
+"leaving": 0.39,
+"place": 0.39,
+"licence": 0.43,
+"name": 0.06,
+"learning": 0.15,
+"money": 0.54
+},
+"depth": 2.08,
+"price": 0.42,
+"wear": 2.26,
+"by": "rivals"
+},
+"electronics": {
+"asked": "e2c7176804f4789d",
+"kinds": {
+"know-how": 0.21,
+"scale": 0.82,
+"crowd": 0.06,
+"leaving": 0.39,
+"place": 0.08,
+"licence": 0.1,
+"name": 0.22,
+"learning": 0.24,
+"money": 0.3
+},
+"depth": 2.93,
+"price": 0.54,
+"wear": 1.87,
+"by": "rivals"
+},
+"eli-lilly": {
+"asked": "90c8280ffb04ece6",
+"kinds": {
+"know-how": 0.78,
+"scale": 0.57,
+"crowd": 0.05,
+"leaving": 0.54,
+"place": 0.23,
+"licence": 0.83,
+"name": 0.32,
+"learning": 0.29,
+"money": 0.3
+},
+"depth": 1.8,
+"price": 1.41,
+"wear": 2.41,
+"by": "rules"
+},
+"enbridge": {
+"asked": "3f423349b0f94fe7",
+"kinds": {
+"know-how": 0.53,
+"scale": 0.81,
+"crowd": 0.29,
+"leaving": 0.89,
+"place": 0.95,
+"licence": 0.9,
+"name": 0.19,
+"learning": 0.36,
+"money": 0.51
+},
+"depth": 3.03,
+"price": 2.51,
+"wear": 0.71,
+"by": "environment"
+},
+"equinor": {
+"asked": "7101cf0a6b5b674b",
+"kinds": {
+"know-how": 0.59,
+"scale": 0.57,
+"crowd": 0.09,
+"leaving": 0.77,
+"place": 0.93,
+"licence": 0.78,
+"name": 0.2,
+"learning": 0.38,
+"money": 0.62
+},
+"depth": 2.13,
+"price": 1.23,
+"wear": 1.7,
+"by": "environment"
+},
+"exxon": {
+"asked": "431025e4e9c7cc3e",
+"kinds": {
+"know-how": 0.26,
+"scale": 0.3,
+"crowd": 0.07,
+"leaving": 0.49,
+"place": 0.74,
+"licence": 0.62,
+"name": 0.18,
+"learning": 0.26,
+"money": 0.61
+},
+"depth": 2.77,
+"price": 0.45,
+"wear": 1.82,
+"by": "technology"
+},
+"fabs": {
+"asked": "8b6a6f0ef5cc6209",
+"kinds": {
+"know-how": 0.58,
+"scale": 0.58,
+"crowd": 0.12,
+"leaving": 0.74,
+"place": 0.25,
+"licence": 0.23,
+"name": 0.23,
+"learning": 0.34,
+"money": 0.73
+},
+"depth": 2.58,
+"price": 1.23,
+"wear": 1.93,
+"by": "rivals"
+},
+"farmers": {
+"asked": "cae50c2b1e8dbe7e",
+"kinds": {
+"know-how": 0.59,
+"scale": 0.21,
+"crowd": 0.07,
+"leaving": 0.28,
+"place": 0.16,
+"licence": 0.12,
+"name": 0.06,
+"learning": 0.18,
+"money": 0.26
+},
+"depth": 1.55,
+"price": 0.14,
+"wear": 1.35,
+"by": "environment"
+},
+"farmland": {
+"asked": "3b63f7c0c9b95331",
+"kinds": {
+"know-how": 0.57,
+"scale": 0.49,
+"crowd": 0.07,
+"leaving": 0.84,
+"place": 0.72,
+"licence": 0.28,
+"name": 0.09,
+"learning": 0.26,
+"money": 0.3
+},
+"depth": 2.52,
+"price": 1.96,
+"wear": 1.53,
+"by": "environment"
+},
+"fertiliser": {
+"asked": "3ee5a546612f8883",
+"kinds": {
+"know-how": 0.3,
+"scale": 0.57,
+"crowd": 0.06,
+"leaving": 0.39,
+"place": 0.85,
+"licence": 0.54,
+"name": 0.1,
+"learning": 0.17,
+"money": 0.46
+},
+"depth": 3.0,
+"price": 0.71,
+"wear": 1.67,
+"by": "environment"
+},
+"fisher-paykel-healthcare": {
+"asked": "85cb8c9109d40947",
+"kinds": {
+"know-how": 0.73,
+"scale": 0.65,
+"crowd": 0.16,
+"leaving": 0.74,
+"place": 0.17,
+"licence": 0.22,
+"name": 0.5,
+"learning": 0.45,
+"money": 0.21
+},
+"depth": 1.61,
+"price": 1.2,
+"wear": 1.88,
+"by": "rivals"
+},
+"food-makers": {
+"asked": "53391e816e383350",
+"kinds": {
+"know-how": 0.13,
+"scale": 0.82,
+"crowd": 0.1,
+"leaving": 0.63,
+"place": 0.06,
+"licence": 0.09,
+"name": 0.9,
+"learning": 0.43,
+"money": 0.61
+},
+"depth": 2.75,
+"price": 1.32,
+"wear": 1.88,
+"by": "rivals"
+},
+"foxconn": {
+"asked": "25542f38d8b7464d",
+"kinds": {
+"know-how": 0.49,
+"scale": 0.63,
+"crowd": 0.06,
+"leaving": 0.6,
+"place": 0.05,
+"licence": 0.06,
+"name": 0.1,
+"learning": 0.25,
+"money": 0.46
+},
+"depth": 1.57,
+"price": 1.07,
+"wear": 2.17,
+"by": "rivals"
+},
+"fuel": {
+"asked": "cc965ea40c2eb818",
+"kinds": {
+"know-how": 0.19,
+"scale": 0.66,
+"crowd": 0.12,
+"leaving": 0.54,
+"place": 0.26,
+"licence": 0.4,
+"name": 0.11,
+"learning": 0.21,
+"money": 0.62
+},
+"depth": 3.0,
+"price": 0.65,
+"wear": 1.96,
+"by": "technology"
+},
+"furniture": {
+"asked": "4a2bf0931ea4ea77",
+"kinds": {
+"know-how": 0.33,
+"scale": 0.42,
+"crowd": 0.06,
+"leaving": 0.39,
+"place": 0.05,
+"licence": 0.06,
+"name": 0.21,
+"learning": 0.18,
+"money": 0.06
+},
+"depth": 1.35,
+"price": 0.29,
+"wear": 2.2,
+"by": "rivals"
+},
+"gallium": {
+"asked": "2ce8b2340806b5e9",
+"kinds": {
+"know-how": 0.25,
+"scale": 0.87,
+"crowd": 0.08,
+"leaving": 0.84,
+"place": 0.67,
+"licence": 0.13,
+"name": 0.1,
+"learning": 0.13,
+"money": 0.37
+},
+"depth": 2.95,
+"price": 2.81,
+"wear": 1.46,
+"by": "rules"
+},
+"games": {
+"asked": "749a34e60084ea4e",
+"kinds": {
+"know-how": 0.55,
+"scale": 0.44,
+"crowd": 0.3,
+"leaving": 0.43,
+"place": 0.12,
+"licence": 0.3,
+"name": 0.29,
+"learning": 0.24,
+"money": 0.37
+},
+"depth": 0.94,
+"price": 0.4,
+"wear": 2.3,
+"by": "technology"
+},
+"gas-turbines": {
+"asked": "3749c22d86daf408",
+"kinds": {
+"know-how": 0.74,
+"scale": 0.74,
+"crowd": 0.06,
+"leaving": 0.94,
+"place": 0.04,
+"licence": 0.39,
+"name": 0.38,
+"learning": 0.49,
+"money": 0.56
+},
+"depth": 3.07,
+"price": 1.76,
+"wear": 1.03,
+"by": "technology"
+},
+"gazprom": {
+"asked": "d5d49a206b98bc7a",
+"kinds": {
+"know-how": 0.45,
+"scale": 0.54,
+"crowd": 0.11,
+"leaving": 0.78,
+"place": 0.91,
+"licence": 0.49,
+"name": 0.16,
+"learning": 0.34,
+"money": 0.68
+},
+"depth": 1.79,
+"price": 1.04,
+"wear": 2.89,
+"by": "rules"
+},
+"ge": {
+"asked": "97791b9814899fc1",
+"kinds": {
+"know-how": 0.77,
+"scale": 0.6,
+"crowd": 0.06,
+"leaving": 0.94,
+"place": 0.08,
+"licence": 0.6,
+"name": 0.77,
+"learning": 0.74,
+"money": 0.8
+},
+"depth": 3.19,
+"price": 2.07,
+"wear": 0.85,
+"by": "rivals"
+},
+"germanium": {
+"asked": "ca3649e7703e3fe9",
+"kinds": {
+"know-how": 0.51,
+"scale": 0.4,
+"crowd": 0.11,
+"leaving": 0.78,
+"place": 0.75,
+"licence": 0.51,
+"name": 0.17,
+"learning": 0.21,
+"money": 0.38
+},
+"depth": 2.32,
+"price": 1.46,
+"wear": 2.01,
+"by": "rivals"
+},
+"glass": {
+"asked": "61bc39a2fd3fba8a",
+"kinds": {
+"know-how": 0.23,
+"scale": 0.62,
+"crowd": 0.06,
+"leaving": 0.7,
+"place": 0.27,
+"licence": 0.21,
+"name": 0.16,
+"learning": 0.23,
+"money": 0.4
+},
+"depth": 2.64,
+"price": 0.79,
+"wear": 2.03,
+"by": "rivals"
+},
+"gold": {
+"asked": "312d95b73fb2d48f",
+"kinds": {
+"know-how": 0.65,
+"scale": 0.47,
+"crowd": 0.44,
+"leaving": 0.66,
+"place": 0.74,
+"licence": 0.4,
+"name": 0.51,
+"learning": 0.23,
+"money": 0.79
+},
+"depth": 2.99,
+"price": 1.47,
+"wear": 1.36,
+"by": "rivals"
+},
+"google": {
+"asked": "dbc39b70b6217b95",
+"kinds": {
+"know-how": 0.84,
+"scale": 0.86,
+"crowd": 0.12,
+"leaving": 0.52,
+"place": 0.52,
+"licence": 0.09,
+"name": 0.56,
+"learning": 0.94,
+"money": 0.86
+},
+"depth": 2.91,
+"price": 2.43,
+"wear": 1.61,
+"by": "technology"
+},
+"grain": {
+"asked": "f979e61c03e9a41a",
+"kinds": {
+"know-how": 0.13,
+"scale": 0.23,
+"crowd": 0.09,
+"leaving": 0.14,
+"place": 0.27,
+"licence": 0.09,
+"name": 0.04,
+"learning": 0.08,
+"money": 0.26
+},
+"depth": 1.46,
+"price": 0.04,
+"wear": 1.88,
+"by": "environment"
+},
+"grain-traders": {
+"asked": "f8353db3d6dcb387",
+"kinds": {
+"know-how": 0.56,
+"scale": 0.67,
+"crowd": 0.26,
+"leaving": 0.66,
+"place": 0.81,
+"licence": 0.15,
+"name": 0.11,
+"learning": 0.39,
+"money": 0.67
+},
+"depth": 3.23,
+"price": 0.64,
+"wear": 1.97,
+"by": "rivals"
+},
+"grameenphone": {
+"asked": "ee285a2ba29e4cad",
+"kinds": {
+"know-how": 0.44,
+"scale": 0.65,
+"crowd": 0.34,
+"leaving": 0.3,
+"place": 0.66,
+"licence": 0.67,
+"name": 0.57,
+"learning": 0.4,
+"money": 0.37
+},
+"depth": 2.37,
+"price": 1.28,
+"wear": 1.85,
+"by": "rules"
+},
+"grid": {
+"asked": "cd4a0213807334c8",
+"kinds": {
+"know-how": 0.14,
+"scale": 0.57,
+"crowd": 0.37,
+"leaving": 0.92,
+"place": 0.95,
+"licence": 0.97,
+"name": 0.05,
+"learning": 0.24,
+"money": 0.87
+},
+"depth": 3.87,
+"price": 2.97,
+"wear": 1.62,
+"by": "technology"
+},
+"grupo-mexico": {
+"asked": "b55030f76f807cc5",
+"kinds": {
+"know-how": 0.74,
+"scale": 0.8,
+"crowd": 0.06,
+"leaving": 0.75,
+"place": 0.95,
+"licence": 0.62,
+"name": 0.09,
+"learning": 0.59,
+"money": 0.42
+},
+"depth": 2.92,
+"price": 0.59,
+"wear": 1.42,
+"by": "environment"
+},
+"hdfc-bank": {
+"asked": "cb46161f83953f3b",
+"kinds": {
+"know-how": 0.31,
+"scale": 0.62,
+"crowd": 0.32,
+"leaving": 0.41,
+"place": 0.29,
+"licence": 0.94,
+"name": 0.72,
+"learning": 0.4,
+"money": 0.45
+},
+"depth": 2.66,
+"price": 1.19,
+"wear": 1.75,
+"by": "rivals"
+},
+"health-insurers": {
+"asked": "c7cf06d7b53572c7",
+"kinds": {
+"know-how": 0.49,
+"scale": 0.79,
+"crowd": 0.08,
+"leaving": 0.47,
+"place": 0.15,
+"licence": 0.63,
+"name": 0.16,
+"learning": 0.32,
+"money": 0.37
+},
+"depth": 2.86,
+"price": 1.28,
+"wear": 2.28,
+"by": "rules"
+},
+"helium": {
+"asked": "1ef69053b5a8f57d",
+"kinds": {
+"know-how": 0.28,
+"scale": 0.64,
+"crowd": 0.05,
+"leaving": 0.68,
+"place": 0.93,
+"licence": 0.26,
+"name": 0.09,
+"learning": 0.13,
+"money": 0.72
+},
+"depth": 2.77,
+"price": 1.46,
+"wear": 1.36,
+"by": "environment"
+},
+"high-purity-quartz": {
+"asked": "f23d8e47639d56ab",
+"kinds": {
+"know-how": 0.63,
+"scale": 0.62,
+"crowd": 0.05,
+"leaving": 0.83,
+"place": 0.97,
+"licence": 0.11,
+"name": 0.22,
+"learning": 0.23,
+"money": 0.48
+},
+"depth": 3.02,
+"price": 2.04,
+"wear": 2.14,
+"by": "technology"
+},
+"homedepot": {
+"asked": "d80c1378cd3d7695",
+"kinds": {
+"know-how": 0.69,
+"scale": 0.84,
+"crowd": 0.08,
+"leaving": 0.39,
+"place": 0.13,
+"licence": 0.05,
+"name": 0.56,
+"learning": 0.46,
+"money": 0.43
+},
+"depth": 2.62,
+"price": 1.18,
+"wear": 1.2,
+"by": "rules"
+},
+"hospitals": {
+"asked": "333461c01625a0aa",
+"kinds": {
+"know-how": 0.52,
+"scale": 0.25,
+"crowd": 0.05,
+"leaving": 0.61,
+"place": 0.61,
+"licence": 0.64,
+"name": 0.06,
+"learning": 0.49,
+"money": 0.48
+},
+"depth": 3.01,
+"price": 2.65,
+"wear": 1.69,
+"by": "technology"
+},
+"hsbc": {
+"asked": "46b60545f56b8e3b",
+"kinds": {
+"know-how": 0.5,
+"scale": 0.77,
+"crowd": 0.37,
+"leaving": 0.52,
+"place": 0.3,
+"licence": 0.78,
+"name": 0.72,
+"learning": 0.4,
+"money": 0.58
+},
+"depth": 2.85,
+"price": 1.85,
+"wear": 0.73,
+"by": "rules"
+},
+"huawei": {
+"asked": "111c18cb9b3c97df",
+"kinds": {
+"know-how": 0.69,
+"scale": 0.67,
+"crowd": 0.1,
+"leaving": 0.8,
+"place": 0.09,
+"licence": 0.61,
+"name": 0.5,
+"learning": 0.5,
+"money": 0.5
+},
+"depth": 2.4,
+"price": 1.51,
+"wear": 1.51,
+"by": "rules"
+},
+"hyundai": {
+"asked": "6f6228dd13695798",
+"kinds": {
+"know-how": 0.43,
+"scale": 0.84,
+"crowd": 0.07,
+"leaving": 0.5,
+"place": 0.12,
+"licence": 0.22,
+"name": 0.51,
+"learning": 0.46,
+"money": 0.39
+},
+"depth": 2.34,
+"price": 0.93,
+"wear": 1.78,
+"by": "rules"
+},
+"ibm": {
+"asked": "d99c2f58aed44911",
+"kinds": {
+"know-how": 0.7,
+"scale": 0.53,
+"crowd": 0.31,
+"leaving": 0.93,
+"place": 0.35,
+"licence": 0.15,
+"name": 0.67,
+"learning": 0.44,
+"money": 0.67
+},
+"depth": 1.48,
+"price": 1.58,
+"wear": 2.44,
+"by": "technology"
+},
+"icbc": {
+"asked": "9513cc08ed016e7e",
+"kinds": {
+"know-how": 0.34,
+"scale": 0.61,
+"crowd": 0.27,
+"leaving": 0.53,
+"place": 0.28,
+"licence": 0.94,
+"name": 0.44,
+"learning": 0.27,
+"money": 0.8
+},
+"depth": 3.13,
+"price": 1.46,
+"wear": 1.44,
+"by": "rules"
+},
+"ihc": {
+"asked": "66580cf00d1a089a",
+"kinds": {
+"know-how": 0.35,
+"scale": 0.55,
+"crowd": 0.06,
+"leaving": 0.68,
+"place": 0.43,
+"licence": 0.31,
+"name": 0.17,
+"learning": 0.4,
+"money": 0.59
+},
+"depth": 3.18,
+"price": 1.87,
+"wear": 1.27,
+"by": "rules"
+},
+"inditex": {
+"asked": "9d40bd4eb4280d53",
+"kinds": {
+"know-how": 0.74,
+"scale": 0.55,
+"crowd": 0.09,
+"leaving": 0.46,
+"place": 0.11,
+"licence": 0.06,
+"name": 0.43,
+"learning": 0.71,
+"money": 0.37
+},
+"depth": 2.24,
+"price": 1.17,
+"wear": 1.14,
+"by": "rivals"
+},
+"insurers": {
+"asked": "e84e3b0403c95428",
+"kinds": {
+"know-how": 0.7,
+"scale": 0.36,
+"crowd": 0.11,
+"leaving": 0.66,
+"place": 0.06,
+"licence": 0.94,
+"name": 0.26,
+"learning": 0.57,
+"money": 0.62
+},
+"depth": 2.73,
+"price": 0.86,
+"wear": 1.46,
+"by": "environment"
+},
+"intel": {
+"asked": "1108ba1dad12f96e",
+"kinds": {
+"know-how": 0.47,
+"scale": 0.65,
+"crowd": 0.57,
+"leaving": 0.86,
+"place": 0.13,
+"licence": 0.46,
+"name": 0.55,
+"learning": 0.34,
+"money": 0.59
+},
+"depth": 1.62,
+"price": 1.31,
+"wear": 2.46,
+"by": "rivals"
+},
+"itau": {
+"asked": "1831daad35f6167b",
+"kinds": {
+"know-how": 0.41,
+"scale": 0.43,
+"crowd": 0.22,
+"leaving": 0.51,
+"place": 0.11,
+"licence": 0.87,
+"name": 0.85,
+"learning": 0.35,
+"money": 0.44
+},
+"depth": 2.43,
+"price": 1.63,
+"wear": 1.94,
+"by": "rivals"
+},
+"jnj": {
+"asked": "d0257bf7ffcf5388",
+"kinds": {
+"know-how": 0.48,
+"scale": 0.69,
+"crowd": 0.07,
+"leaving": 0.62,
+"place": 0.07,
+"licence": 0.73,
+"name": 0.5,
+"learning": 0.41,
+"money": 0.46
+},
+"depth": 1.89,
+"price": 1.44,
+"wear": 2.51,
+"by": "rules"
+},
+"jpmorgan": {
+"asked": "2abb5cfe664bf841",
+"kinds": {
+"know-how": 0.76,
+"scale": 0.77,
+"crowd": 0.4,
+"leaving": 0.45,
+"place": 0.18,
+"licence": 0.68,
+"name": 0.66,
+"learning": 0.51,
+"money": 0.7
+},
+"depth": 2.85,
+"price": 1.66,
+"wear": 0.59,
+"by": "technology"
+},
+"kazatomprom": {
+"asked": "daf1f557222ea82d",
+"kinds": {
+"know-how": 0.68,
+"scale": 0.79,
+"crowd": 0.06,
+"leaving": 0.74,
+"place": 0.88,
+"licence": 0.63,
+"name": 0.11,
+"learning": 0.32,
+"money": 0.34
+},
+"depth": 2.98,
+"price": 1.7,
+"wear": 0.9,
+"by": "environment"
+},
+"kla": {
+"asked": "47f8b7c70178163d",
+"kinds": {
+"know-how": 0.92,
+"scale": 0.71,
+"crowd": 0.08,
+"leaving": 0.9,
+"place": 0.05,
+"licence": 0.34,
+"name": 0.74,
+"learning": 0.55,
+"money": 0.52
+},
+"depth": 2.81,
+"price": 2.36,
+"wear": 0.58,
+"by": "rules"
+},
+"kyivstar": {
+"asked": "444812e065a08dc2",
+"kinds": {
+"know-how": 0.44,
+"scale": 0.66,
+"crowd": 0.38,
+"leaving": 0.47,
+"place": 0.63,
+"licence": 0.68,
+"name": 0.67,
+"learning": 0.48,
+"money": 0.4
+},
+"depth": 2.45,
+"price": 1.61,
+"wear": 1.19,
+"by": "environment"
+},
+"lam-research": {
+"asked": "5de05877ed79a548",
+"kinds": {
+"know-how": 0.78,
+"scale": 0.53,
+"crowd": 0.07,
+"leaving": 0.85,
+"place": 0.05,
+"licence": 0.37,
+"name": 0.61,
+"learning": 0.52,
+"money": 0.44
+},
+"depth": 2.65,
+"price": 1.59,
+"wear": 1.94,
+"by": "rules"
+},
+"landlords": {
+"asked": "ac42f1dc5fa885a4",
+"kinds": {
+"know-how": 0.21,
+"scale": 0.38,
+"crowd": 0.11,
+"leaving": 0.64,
+"place": 0.77,
+"licence": 0.36,
+"name": 0.1,
+"learning": 0.17,
+"money": 0.16
+},
+"depth": 1.22,
+"price": 0.9,
+"wear": 2.15,
+"by": "rules"
+},
+"lithium": {
+"asked": "1fce4867e9ff1c57",
+"kinds": {
+"know-how": 0.1,
+"scale": 0.18,
+"crowd": 0.05,
+"leaving": 0.65,
+"place": 0.38,
+"licence": 0.09,
+"name": 0.05,
+"learning": 0.06,
+"money": 0.23
+},
+"depth": 2.3,
+"price": 0.31,
+"wear": 2.45,
+"by": "technology"
+},
+"lockheed-martin": {
+"asked": "b4111f98e5ae9e0c",
+"kinds": {
+"know-how": 0.88,
+"scale": 0.64,
+"crowd": 0.07,
+"leaving": 0.94,
+"place": 0.12,
+"licence": 0.74,
+"name": 0.26,
+"learning": 0.68,
+"money": 0.89
+},
+"depth": 2.83,
+"price": 2.03,
+"wear": 1.75,
+"by": "technology"
+},
+"loreal": {
+"asked": "cb457f75bd0d39f8",
+"kinds": {
+"know-how": 0.7,
+"scale": 0.79,
+"crowd": 0.07,
+"leaving": 0.69,
+"place": 0.05,
+"licence": 0.08,
+"name": 0.79,
+"learning": 0.55,
+"money": 0.65
+},
+"depth": 2.52,
+"price": 1.33,
+"wear": 1.76,
+"by": "technology"
+},
+"lvmh": {
+"asked": "4306990ce81b3b63",
+"kinds": {
+"know-how": 0.7,
+"scale": 0.52,
+"crowd": 0.11,
+"leaving": 0.8,
+"place": 0.13,
+"licence": 0.2,
+"name": 0.92,
+"learning": 0.61,
+"money": 0.75
+},
+"depth": 2.61,
+"price": 1.17,
+"wear": 1.75,
+"by": "rivals"
+},
+"mastercard": {
+"asked": "933b707b69550f50",
+"kinds": {
+"know-how": 0.73,
+"scale": 0.76,
+"crowd": 0.97,
+"leaving": 0.35,
+"place": 0.59,
+"licence": 0.35,
+"name": 0.4,
+"learning": 0.38,
+"money": 0.86
+},
+"depth": 2.85,
+"price": 1.24,
+"wear": 1.93,
+"by": "rules"
+},
+"meat-dairy": {
+"asked": "d3cba60c766cc347",
+"kinds": {
+"know-how": 0.27,
+"scale": 0.59,
+"crowd": 0.12,
+"leaving": 0.65,
+"place": 0.25,
+"licence": 0.25,
+"name": 0.11,
+"learning": 0.29,
+"money": 0.64
+},
+"depth": 3.37,
+"price": 1.72,
+"wear": 1.26,
+"by": "environment"
+},
+"mediatek": {
+"asked": "b31b5756b28bb00b",
+"kinds": {
+"know-how": 0.62,
+"scale": 0.65,
+"crowd": 0.08,
+"leaving": 0.72,
+"place": 0.07,
+"licence": 0.31,
+"name": 0.17,
+"learning": 0.21,
+"money": 0.46
+},
+"depth": 2.13,
+"price": 0.93,
+"wear": 2.31,
+"by": "rivals"
+},
+"medical-devices": {
+"asked": "686d3777724dd5c6",
+"kinds": {
+"know-how": 0.73,
+"scale": 0.69,
+"crowd": 0.25,
+"leaving": 0.94,
+"place": 0.08,
+"licence": 0.64,
+"name": 0.53,
+"learning": 0.46,
+"money": 0.31
+},
+"depth": 3.12,
+"price": 1.13,
+"wear": 1.93,
+"by": "rivals"
+},
+"medicines": {
+"asked": "5a10e6f1fcc063d7",
+"kinds": {
+"know-how": 0.45,
+"scale": 0.27,
+"crowd": 0.04,
+"leaving": 0.4,
+"place": 0.08,
+"licence": 0.92,
+"name": 0.28,
+"learning": 0.16,
+"money": 0.28
+},
+"depth": 3.0,
+"price": 1.04,
+"wear": 2.02,
+"by": "rules"
+},
+"memory": {
+"asked": "1940f60f9a6da92b",
+"kinds": {
+"know-how": 0.56,
+"scale": 0.52,
+"crowd": 0.06,
+"leaving": 0.46,
+"place": 0.13,
+"licence": 0.66,
+"name": 0.11,
+"learning": 0.22,
+"money": 0.56
+},
+"depth": 2.78,
+"price": 0.52,
+"wear": 2.43,
+"by": "rules"
+},
+"mercadolibre": {
+"asked": "35fd0e3f20a4cf99",
+"kinds": {
+"know-how": 0.82,
+"scale": 0.79,
+"crowd": 0.95,
+"leaving": 0.61,
+"place": 0.45,
+"licence": 0.07,
+"name": 0.62,
+"learning": 0.73,
+"money": 0.31
+},
+"depth": 2.45,
+"price": 1.58,
+"wear": 1.74,
+"by": "rivals"
+},
+"merck": {
+"asked": "304986eaf31f9a01",
+"kinds": {
+"know-how": 0.67,
+"scale": 0.58,
+"crowd": 0.05,
+"leaving": 0.65,
+"place": 0.16,
+"licence": 0.88,
+"name": 0.43,
+"learning": 0.26,
+"money": 0.5
+},
+"depth": 2.1,
+"price": 2.01,
+"wear": 1.96,
+"by": "rules"
+},
+"meta": {
+"asked": "133d9df0d260db0a",
+"kinds": {
+"know-how": 0.73,
+"scale": 0.78,
+"crowd": 0.96,
+"leaving": 0.72,
+"place": 0.68,
+"licence": 0.15,
+"name": 0.43,
+"learning": 0.75,
+"money": 0.68
+},
+"depth": 2.31,
+"price": 1.79,
+"wear": 2.17,
+"by": "rivals"
+},
+"micron": {
+"asked": "972b73e7966f1fa8",
+"kinds": {
+"know-how": 0.7,
+"scale": 0.73,
+"crowd": 0.1,
+"leaving": 0.75,
+"place": 0.17,
+"licence": 0.24,
+"name": 0.29,
+"learning": 0.45,
+"money": 0.77
+},
+"depth": 2.11,
+"price": 1.31,
+"wear": 1.83,
+"by": "rules"
+},
+"microsoft": {
+"asked": "84bd89f7a25c567d",
+"kinds": {
+"know-how": 0.47,
+"scale": 0.77,
+"crowd": 0.76,
+"leaving": 0.92,
+"place": 0.08,
+"licence": 0.45,
+"name": 0.65,
+"learning": 0.4,
+"money": 0.65
+},
+"depth": 2.4,
+"price": 2.15,
+"wear": 1.29,
+"by": "technology"
+},
+"missiles": {
+"asked": "ec2be87233cbbbf2",
+"kinds": {
+"know-how": 0.79,
+"scale": 0.41,
+"crowd": 0.04,
+"leaving": 0.93,
+"place": 0.07,
+"licence": 0.72,
+"name": 0.36,
+"learning": 0.49,
+"money": 0.77
+},
+"depth": 3.17,
+"price": 1.31,
+"wear": 1.79,
+"by": "technology"
+},
+"mistral": {
+"asked": "819029ff72f06e33",
+"kinds": {
+"know-how": 0.52,
+"scale": 0.41,
+"crowd": 0.14,
+"leaving": 0.43,
+"place": 0.05,
+"licence": 0.08,
+"name": 0.47,
+"learning": 0.34,
+"money": 0.56
+},
+"depth": 0.58,
+"price": 0.38,
+"wear": 2.36,
+"by": "rivals"
+},
+"morgan_stanley": {
+"asked": "573ae4ffff1fa969",
+"kinds": {
+"know-how": 0.37,
+"scale": 0.5,
+"crowd": 0.1,
+"leaving": 0.76,
+"place": 0.12,
+"licence": 0.39,
+"name": 0.73,
+"learning": 0.7,
+"money": 0.39
+},
+"depth": 1.3,
+"price": 1.16,
+"wear": 2.1,
+"by": "technology"
+},
+"mortgages": {
+"asked": "02556b18b54315d9",
+"kinds": {
+"know-how": 0.36,
+"scale": 0.26,
+"crowd": 0.06,
+"leaving": 0.26,
+"place": 0.05,
+"licence": 0.55,
+"name": 0.1,
+"learning": 0.13,
+"money": 0.2
+},
+"depth": 2.31,
+"price": 0.4,
+"wear": 2.21,
+"by": "environment"
+},
+"moutai": {
+"asked": "114609fda27db433",
+"kinds": {
+"know-how": 0.82,
+"scale": 0.44,
+"crowd": 0.3,
+"leaving": 0.64,
+"place": 0.88,
+"licence": 0.64,
+"name": 0.93,
+"learning": 0.47,
+"money": 0.47
+},
+"depth": 3.48,
+"price": 2.0,
+"wear": 1.45,
+"by": "environment"
+},
+"mtn": {
+"asked": "fa0355f6bb58556a",
+"kinds": {
+"know-how": 0.78,
+"scale": 0.77,
+"crowd": 0.58,
+"leaving": 0.48,
+"place": 0.77,
+"licence": 0.56,
+"name": 0.52,
+"learning": 0.57,
+"money": 0.57
+},
+"depth": 2.47,
+"price": 1.84,
+"wear": 1.04,
+"by": "rules"
+},
+"mufg": {
+"asked": "d32bad5211acf47d",
+"kinds": {
+"know-how": 0.7,
+"scale": 0.63,
+"crowd": 0.35,
+"leaving": 0.77,
+"place": 0.19,
+"licence": 0.71,
+"name": 0.75,
+"learning": 0.49,
+"money": 0.6
+},
+"depth": 2.34,
+"price": 1.4,
+"wear": 1.8,
+"by": "rivals"
+},
+"naspers": {
+"asked": "91f1d602bfd1127e",
+"kinds": {
+"know-how": 0.83,
+"scale": 0.63,
+"crowd": 0.79,
+"leaving": 0.33,
+"place": 0.32,
+"licence": 0.08,
+"name": 0.29,
+"learning": 0.43,
+"money": 0.65
+},
+"depth": 2.12,
+"price": 1.57,
+"wear": 1.58,
+"by": "rivals"
+},
+"natural-gas": {
+"asked": "a010b391f7793be1",
+"kinds": {
+"know-how": 0.12,
+"scale": 0.55,
+"crowd": 0.13,
+"leaving": 0.85,
+"place": 0.88,
+"licence": 0.48,
+"name": 0.06,
+"learning": 0.14,
+"money": 0.59
+},
+"depth": 2.58,
+"price": 0.62,
+"wear": 2.38,
+"by": "technology"
+},
+"naura": {
+"asked": "5c76623bb7a3484c",
+"kinds": {
+"know-how": 0.72,
+"scale": 0.43,
+"crowd": 0.09,
+"leaving": 0.86,
+"place": 0.07,
+"licence": 0.71,
+"name": 0.2,
+"learning": 0.62,
+"money": 0.47
+},
+"depth": 1.91,
+"price": 1.72,
+"wear": 1.16,
+"by": "rules"
+},
+"neon": {
+"asked": "b5b83e52531e6a43",
+"kinds": {
+"know-how": 0.06,
+"scale": 0.25,
+"crowd": 0.07,
+"leaving": 0.38,
+"place": 0.07,
+"licence": 0.05,
+"name": 0.05,
+"learning": 0.08,
+"money": 0.09
+},
+"depth": 1.25,
+"price": 0.83,
+"wear": 2.87,
+"by": "rivals"
+},
+"nestle": {
+"asked": "1260e72189814543",
+"kinds": {
+"know-how": 0.42,
+"scale": 0.68,
+"crowd": 0.1,
+"leaving": 0.39,
+"place": 0.1,
+"licence": 0.22,
+"name": 0.77,
+"learning": 0.24,
+"money": 0.5
+},
+"depth": 1.44,
+"price": 1.1,
+"wear": 2.2,
+"by": "rivals"
+},
+"netflix": {
+"asked": "a31c6e3cbcf25133",
+"kinds": {
+"know-how": 0.62,
+"scale": 0.85,
+"crowd": 0.09,
+"leaving": 0.19,
+"place": 0.1,
+"licence": 0.14,
+"name": 0.67,
+"learning": 0.5,
+"money": 0.63
+},
+"depth": 2.09,
+"price": 1.29,
+"wear": 1.77,
+"by": "rivals"
+},
+"novartis": {
+"asked": "826716edfe9ed954",
+"kinds": {
+"know-how": 0.49,
+"scale": 0.53,
+"crowd": 0.04,
+"leaving": 0.55,
+"place": 0.11,
+"licence": 0.81,
+"name": 0.51,
+"learning": 0.28,
+"money": 0.57
+},
+"depth": 1.67,
+"price": 1.65,
+"wear": 2.45,
+"by": "rules"
+},
+"novo-nordisk": {
+"asked": "207b83112bc57064",
+"kinds": {
+"know-how": 0.35,
+"scale": 0.46,
+"crowd": 0.05,
+"leaving": 0.6,
+"place": 0.12,
+"licence": 0.72,
+"name": 0.69,
+"learning": 0.39,
+"money": 0.48
+},
+"depth": 1.8,
+"price": 1.58,
+"wear": 2.32,
+"by": "rules"
+},
+"nubank": {
+"asked": "479784715029c977",
+"kinds": {
+"know-how": 0.7,
+"scale": 0.74,
+"crowd": 0.33,
+"leaving": 0.38,
+"place": 0.06,
+"licence": 0.76,
+"name": 0.37,
+"learning": 0.48,
+"money": 0.28
+},
+"depth": 1.35,
+"price": 1.41,
+"wear": 2.02,
+"by": "rivals"
+},
+"nvidia": {
+"asked": "fd2b353ee78c9468",
+"kinds": {
+"know-how": 0.85,
+"scale": 0.75,
+"crowd": 0.8,
+"leaving": 0.94,
+"place": 0.07,
+"licence": 0.09,
+"name": 0.69,
+"learning": 0.74,
+"money": 0.72
+},
+"depth": 2.61,
+"price": 1.93,
+"wear": 1.5,
+"by": "rivals"
+},
+"ogdc": {
+"asked": "b35ba537b6c7e498",
+"kinds": {
+"know-how": 0.39,
+"scale": 0.59,
+"crowd": 0.06,
+"leaving": 0.83,
+"place": 0.94,
+"licence": 0.83,
+"name": 0.13,
+"learning": 0.56,
+"money": 0.52
+},
+"depth": 3.29,
+"price": 2.29,
+"wear": 1.66,
+"by": "technology"
+},
+"oil": {
+"asked": "397fbdc4f5a2089f",
+"kinds": {
+"know-how": 0.17,
+"scale": 0.53,
+"crowd": 0.06,
+"leaving": 0.71,
+"place": 0.92,
+"licence": 0.57,
+"name": 0.05,
+"learning": 0.16,
+"money": 0.52
+},
+"depth": 2.77,
+"price": 0.54,
+"wear": 2.1,
+"by": "technology"
+},
+"openai": {
+"asked": "f78b656fbe371d26",
+"kinds": {
+"know-how": 0.5,
+"scale": 0.53,
+"crowd": 0.16,
+"leaving": 0.16,
+"place": 0.05,
+"licence": 0.08,
+"name": 0.6,
+"learning": 0.37,
+"money": 0.47
+},
+"depth": 1.33,
+"price": 1.24,
+"wear": 2.32,
+"by": "rivals"
+},
+"optical-links": {
+"asked": "73ca50a9b2bade00",
+"kinds": {
+"know-how": 0.88,
+"scale": 0.74,
+"crowd": 0.1,
+"leaving": 0.87,
+"place": 0.07,
+"licence": 0.15,
+"name": 0.18,
+"learning": 0.51,
+"money": 0.2
+},
+"depth": 2.42,
+"price": 2.02,
+"wear": 1.12,
+"by": "technology"
+},
+"oracle": {
+"asked": "6ccaae14bd38e11d",
+"kinds": {
+"know-how": 0.64,
+"scale": 0.5,
+"crowd": 0.24,
+"leaving": 0.95,
+"place": 0.16,
+"licence": 0.19,
+"name": 0.7,
+"learning": 0.38,
+"money": 0.38
+},
+"depth": 2.2,
+"price": 1.75,
+"wear": 1.93,
+"by": "rivals"
+},
+"palantir": {
+"asked": "a80234befeb85375",
+"kinds": {
+"know-how": 0.74,
+"scale": 0.41,
+"crowd": 0.17,
+"leaving": 0.89,
+"place": 0.3,
+"licence": 0.2,
+"name": 0.4,
+"learning": 0.5,
+"money": 0.58
+},
+"depth": 1.73,
+"price": 1.86,
+"wear": 1.93,
+"by": "technology"
+},
+"palo-alto-networks": {
+"asked": "6a4a1ae4c079fff1",
+"kinds": {
+"know-how": 0.5,
+"scale": 0.49,
+"crowd": 0.12,
+"leaving": 0.85,
+"place": 0.09,
+"licence": 0.1,
+"name": 0.71,
+"learning": 0.45,
+"money": 0.34
+},
+"depth": 1.94,
+"price": 1.67,
+"wear": 1.86,
+"by": "technology"
+},
+"petrobras": {
+"asked": "e777bb10a9ad35cb",
+"kinds": {
+"know-how": 0.86,
+"scale": 0.69,
+"crowd": 0.06,
+"leaving": 0.71,
+"place": 0.92,
+"licence": 0.73,
+"name": 0.24,
+"learning": 0.67,
+"money": 0.74
+},
+"depth": 2.93,
+"price": 1.17,
+"wear": 1.36,
+"by": "rules"
+},
+"petrochina": {
+"asked": "19f4bbf0c201a6b5",
+"kinds": {
+"know-how": 0.8,
+"scale": 0.53,
+"crowd": 0.09,
+"leaving": 0.75,
+"place": 0.93,
+"licence": 0.97,
+"name": 0.19,
+"learning": 0.56,
+"money": 0.58
+},
+"depth": 3.53,
+"price": 2.09,
+"wear": 1.44,
+"by": "technology"
+},
+"pg": {
+"asked": "b16fa3befcc6163e",
+"kinds": {
+"know-how": 0.42,
+"scale": 0.72,
+"crowd": 0.08,
+"leaving": 0.25,
+"place": 0.06,
+"licence": 0.26,
+"name": 0.87,
+"learning": 0.38,
+"money": 0.54
+},
+"depth": 2.11,
+"price": 1.49,
+"wear": 1.97,
+"by": "rivals"
+},
+"philip_morris_intl": {
+"asked": "d2c9ebaba0c1a2bc",
+"kinds": {
+"know-how": 0.57,
+"scale": 0.77,
+"crowd": 0.08,
+"leaving": 0.47,
+"place": 0.2,
+"licence": 0.7,
+"name": 0.84,
+"learning": 0.48,
+"money": 0.63
+},
+"depth": 3.03,
+"price": 1.75,
+"wear": 0.94,
+"by": "rules"
+},
+"phones-and-pcs": {
+"asked": "a7547c6b41a2a83b",
+"kinds": {
+"know-how": 0.26,
+"scale": 0.45,
+"crowd": 0.11,
+"leaving": 0.26,
+"place": 0.04,
+"licence": 0.07,
+"name": 0.18,
+"learning": 0.14,
+"money": 0.32
+},
+"depth": 2.79,
+"price": 0.57,
+"wear": 2.07,
+"by": "technology"
+},
+"phosphate": {
+"asked": "fba33dfaa96186d8",
+"kinds": {
+"know-how": 0.23,
+"scale": 0.69,
+"crowd": 0.06,
+"leaving": 0.82,
+"place": 0.97,
+"licence": 0.3,
+"name": 0.07,
+"learning": 0.14,
+"money": 0.55
+},
+"depth": 3.2,
+"price": 2.23,
+"wear": 1.22,
+"by": "environment"
+},
+"photomasks": {
+"asked": "ed8c7b30fe6fe783",
+"kinds": {
+"know-how": 0.53,
+"scale": 0.45,
+"crowd": 0.06,
+"leaving": 0.81,
+"place": 0.07,
+"licence": 0.16,
+"name": 0.41,
+"learning": 0.49,
+"money": 0.2
+},
+"depth": 2.86,
+"price": 0.82,
+"wear": 1.83,
+"by": "rivals"
+},
+"photoresist": {
+"asked": "8ac12a332ead8eed",
+"kinds": {
+"know-how": 0.93,
+"scale": 0.78,
+"crowd": 0.08,
+"leaving": 0.92,
+"place": 0.1,
+"licence": 0.41,
+"name": 0.6,
+"learning": 0.65,
+"money": 0.5
+},
+"depth": 3.21,
+"price": 2.41,
+"wear": 1.67,
+"by": "rivals"
+},
+"plastics": {
+"asked": "7ca3024436fb57b3",
+"kinds": {
+"know-how": 0.08,
+"scale": 0.56,
+"crowd": 0.08,
+"leaving": 0.71,
+"place": 0.11,
+"licence": 0.12,
+"name": 0.13,
+"learning": 0.11,
+"money": 0.52
+},
+"depth": 2.85,
+"price": 0.38,
+"wear": 2.63,
+"by": "rivals"
+},
+"ports": {
+"asked": "8fa7ffa9f13f52cb",
+"kinds": {
+"know-how": 0.14,
+"scale": 0.66,
+"crowd": 0.47,
+"leaving": 0.71,
+"place": 0.9,
+"licence": 0.43,
+"name": 0.16,
+"learning": 0.35,
+"money": 0.36
+},
+"depth": 2.37,
+"price": 1.21,
+"wear": 1.39,
+"by": "rules"
+},
+"prosus": {
+"asked": "7e965552c3453e77",
+"kinds": {
+"know-how": 0.66,
+"scale": 0.57,
+"crowd": 0.75,
+"leaving": 0.5,
+"place": 0.44,
+"licence": 0.08,
+"name": 0.15,
+"learning": 0.34,
+"money": 0.44
+},
+"depth": 1.49,
+"price": 1.78,
+"wear": 2.24,
+"by": "rivals"
+},
+"qnb": {
+"asked": "799b3ae7331f7471",
+"kinds": {
+"know-how": 0.51,
+"scale": 0.75,
+"crowd": 0.23,
+"leaving": 0.6,
+"place": 0.15,
+"licence": 0.7,
+"name": 0.5,
+"learning": 0.37,
+"money": 0.5
+},
+"depth": 2.49,
+"price": 2.05,
+"wear": 1.36,
+"by": "environment"
+},
+"railways": {
+"asked": "547705eb9e1e2f52",
+"kinds": {
+"know-how": 0.23,
+"scale": 0.54,
+"crowd": 0.26,
+"leaving": 0.86,
+"place": 0.94,
+"licence": 0.44,
+"name": 0.09,
+"learning": 0.34,
+"money": 0.8
+},
+"depth": 3.21,
+"price": 1.82,
+"wear": 1.6,
+"by": "technology"
+},
+"rare-earths": {
+"asked": "4f4db5d6f9420f1c",
+"kinds": {
+"know-how": 0.84,
+"scale": 0.65,
+"crowd": 0.11,
+"leaving": 0.88,
+"place": 0.33,
+"licence": 0.44,
+"name": 0.1,
+"learning": 0.56,
+"money": 0.52
+},
+"depth": 2.62,
+"price": 2.1,
+"wear": 1.91,
+"by": "rules"
+},
+"reliance": {
+"asked": "220056f3fe034a8c",
+"kinds": {
+"know-how": 0.53,
+"scale": 0.91,
+"crowd": 0.4,
+"leaving": 0.43,
+"place": 0.37,
+"licence": 0.44,
+"name": 0.48,
+"learning": 0.45,
+"money": 0.72
+},
+"depth": 2.44,
+"price": 1.11,
+"wear": 2.15,
+"by": "rivals"
+},
+"restaurants": {
+"asked": "4a2faeba3967a86d",
+"kinds": {
+"know-how": 0.22,
+"scale": 0.25,
+"crowd": 0.07,
+"leaving": 0.63,
+"place": 0.06,
+"licence": 0.16,
+"name": 0.27,
+"learning": 0.28,
+"money": 0.04
+},
+"depth": 0.42,
+"price": 0.35,
+"wear": 1.9,
+"by": "technology"
+},
+"revolut": {
+"asked": "adb95c9061b4e99e",
+"kinds": {
+"know-how": 0.14,
+"scale": 0.24,
+"crowd": 0.2,
+"leaving": 0.24,
+"place": 0.06,
+"licence": 0.79,
+"name": 0.18,
+"learning": 0.21,
+"money": 0.16
+},
+"depth": 1.03,
+"price": 1.16,
+"wear": 1.88,
+"by": "rivals"
+},
+"roads": {
+"asked": "11c5e760e662f3d3",
+"kinds": {
+"know-how": 0.3,
+"scale": 0.49,
+"crowd": 0.59,
+"leaving": 0.78,
+"place": 0.87,
+"licence": 0.9,
+"name": 0.07,
+"learning": 0.17,
+"money": 0.79
+},
+"depth": 3.31,
+"price": 2.96,
+"wear": 0.84,
+"by": "rivals"
+},
+"roche": {
+"asked": "1116a4ba8c2693f7",
+"kinds": {
+"know-how": 0.67,
+"scale": 0.54,
+"crowd": 0.06,
+"leaving": 0.8,
+"place": 0.11,
+"licence": 0.79,
+"name": 0.48,
+"learning": 0.5,
+"money": 0.58
+},
+"depth": 2.42,
+"price": 1.54,
+"wear": 2.44,
+"by": "rules"
+},
+"rosneft": {
+"asked": "115fc7f9be6150c0",
+"kinds": {
+"know-how": 0.42,
+"scale": 0.72,
+"crowd": 0.07,
+"leaving": 0.68,
+"place": 0.94,
+"licence": 0.87,
+"name": 0.19,
+"learning": 0.34,
+"money": 0.82
+},
+"depth": 2.36,
+"price": 0.93,
+"wear": 1.85,
+"by": "rules"
+},
+"royal-bank-of-canada": {
+"asked": "0a956f94660c0235",
+"kinds": {
+"know-how": 0.71,
+"scale": 0.67,
+"crowd": 0.29,
+"leaving": 0.54,
+"place": 0.33,
+"licence": 0.85,
+"name": 0.53,
+"learning": 0.31,
+"money": 0.67
+},
+"depth": 3.0,
+"price": 1.68,
+"wear": 1.87,
+"by": "technology"
+},
+"rtx": {
+"asked": "21192cc26c9a14cc",
+"kinds": {
+"know-how": 0.87,
+"scale": 0.61,
+"crowd": 0.06,
+"leaving": 0.93,
+"place": 0.13,
+"licence": 0.71,
+"name": 0.76,
+"learning": 0.69,
+"money": 0.8
+},
+"depth": 3.16,
+"price": 2.28,
+"wear": 1.08,
+"by": "technology"
+},
+"safaricom": {
+"asked": "11252b47567dd1e1",
+"kinds": {
+"know-how": 0.64,
+"scale": 0.72,
+"crowd": 0.95,
+"leaving": 0.74,
+"place": 0.61,
+"licence": 0.34,
+"name": 0.58,
+"learning": 0.44,
+"money": 0.51
+},
+"depth": 2.25,
+"price": 2.01,
+"wear": 2.13,
+"by": "rivals"
+},
+"samsung": {
+"asked": "61fd16bb07ddc5a4",
+"kinds": {
+"know-how": 0.75,
+"scale": 0.84,
+"crowd": 0.1,
+"leaving": 0.7,
+"place": 0.15,
+"licence": 0.15,
+"name": 0.56,
+"learning": 0.4,
+"money": 0.79
+},
+"depth": 2.31,
+"price": 1.21,
+"wear": 1.83,
+"by": "rivals"
+},
+"sap": {
+"asked": "77691d5fbdd3a743",
+"kinds": {
+"know-how": 0.5,
+"scale": 0.47,
+"crowd": 0.24,
+"leaving": 0.95,
+"place": 0.13,
+"licence": 0.2,
+"name": 0.55,
+"learning": 0.27,
+"money": 0.49
+},
+"depth": 2.53,
+"price": 1.68,
+"wear": 2.2,
+"by": "technology"
+},
+"saudi-aramco": {
+"asked": "c6075906464d6279",
+"kinds": {
+"know-how": 0.41,
+"scale": 0.71,
+"crowd": 0.08,
+"leaving": 0.69,
+"place": 0.98,
+"licence": 0.96,
+"name": 0.13,
+"learning": 0.35,
+"money": 0.59
+},
+"depth": 2.75,
+"price": 1.44,
+"wear": 1.85,
+"by": "environment"
+},
+"sberbank": {
+"asked": "ec19cbc22eec01fa",
+"kinds": {
+"know-how": 0.73,
+"scale": 0.72,
+"crowd": 0.42,
+"leaving": 0.6,
+"place": 0.2,
+"licence": 0.42,
+"name": 0.68,
+"learning": 0.59,
+"money": 0.56
+},
+"depth": 2.55,
+"price": 1.97,
+"wear": 1.25,
+"by": "environment"
+},
+"schools": {
+"asked": "1a3ab727a81b27f6",
+"kinds": {
+"know-how": 0.6,
+"scale": 0.66,
+"crowd": 0.12,
+"leaving": 0.63,
+"place": 0.14,
+"licence": 0.63,
+"name": 0.12,
+"learning": 0.36,
+"money": 0.43
+},
+"depth": 2.38,
+"price": 1.28,
+"wear": 2.13,
+"by": "environment"
+},
+"sea": {
+"asked": "5f0e3fa7767d71c5",
+"kinds": {
+"know-how": 0.81,
+"scale": 0.85,
+"crowd": 0.92,
+"leaving": 0.51,
+"place": 0.56,
+"licence": 0.08,
+"name": 0.41,
+"learning": 0.58,
+"money": 0.58
+},
+"depth": 1.7,
+"price": 1.49,
+"wear": 1.56,
+"by": "rivals"
+},
+"sea-cables": {
+"asked": "b30f7c3395fdc9c4",
+"kinds": {
+"know-how": 0.53,
+"scale": 0.52,
+"crowd": 0.26,
+"leaving": 0.76,
+"place": 0.35,
+"licence": 0.3,
+"name": 0.18,
+"learning": 0.29,
+"money": 0.54
+},
+"depth": 3.23,
+"price": 1.11,
+"wear": 0.98,
+"by": "rules"
+},
+"search": {
+"asked": "43fb81d39247a4c3",
+"kinds": {
+"know-how": 0.73,
+"scale": 0.44,
+"crowd": 0.12,
+"leaving": 0.19,
+"place": 0.46,
+"licence": 0.36,
+"name": 0.17,
+"learning": 0.28,
+"money": 0.72
+},
+"depth": 3.26,
+"price": 0.43,
+"wear": 2.08,
+"by": "technology"
+},
+"seeds-pesticides": {
+"asked": "5eb84a7a7f422952",
+"kinds": {
+"know-how": 0.23,
+"scale": 0.67,
+"crowd": 0.06,
+"leaving": 0.55,
+"place": 0.07,
+"licence": 0.74,
+"name": 0.26,
+"learning": 0.3,
+"money": 0.49
+},
+"depth": 2.19,
+"price": 0.69,
+"wear": 2.31,
+"by": "rivals"
+},
+"servers": {
+"asked": "66749cc0a63b6845",
+"kinds": {
+"know-how": 0.19,
+"scale": 0.3,
+"crowd": 0.08,
+"leaving": 0.33,
+"place": 0.05,
+"licence": 0.08,
+"name": 0.12,
+"learning": 0.13,
+"money": 0.23
+},
+"depth": 1.45,
+"price": 0.27,
+"wear": 2.85,
+"by": "rivals"
+},
+"shell": {
+"asked": "e0428b689c5a1659",
+"kinds": {
+"know-how": 0.77,
+"scale": 0.79,
+"crowd": 0.12,
+"leaving": 0.56,
+"place": 0.7,
+"licence": 0.33,
+"name": 0.48,
+"learning": 0.47,
+"money": 0.82
+},
+"depth": 2.16,
+"price": 0.88,
+"wear": 2.1,
+"by": "rivals"
+},
+"shipping": {
+"asked": "b3f875a1891fdb0c",
+"kinds": {
+"know-how": 0.1,
+"scale": 0.28,
+"crowd": 0.12,
+"leaving": 0.26,
+"place": 0.06,
+"licence": 0.06,
+"name": 0.06,
+"learning": 0.07,
+"money": 0.22
+},
+"depth": 1.43,
+"price": 0.62,
+"wear": 2.12,
+"by": "rivals"
+},
+"shipyards": {
+"asked": "2de1a0eabbf41351",
+"kinds": {
+"know-how": 0.48,
+"scale": 0.53,
+"crowd": 0.09,
+"leaving": 0.87,
+"place": 0.24,
+"licence": 0.45,
+"name": 0.1,
+"learning": 0.3,
+"money": 0.63
+},
+"depth": 3.16,
+"price": 0.96,
+"wear": 1.77,
+"by": "rivals"
+},
+"shopify": {
+"asked": "6c3915d83a281af2",
+"kinds": {
+"know-how": 0.72,
+"scale": 0.58,
+"crowd": 0.53,
+"leaving": 0.9,
+"place": 0.28,
+"licence": 0.06,
+"name": 0.55,
+"learning": 0.58,
+"money": 0.57
+},
+"depth": 1.87,
+"price": 1.61,
+"wear": 1.62,
+"by": "technology"
+},
+"shops": {
+"asked": "7127020c8c86f438",
+"kinds": {
+"know-how": 0.21,
+"scale": 0.85,
+"crowd": 0.2,
+"leaving": 0.31,
+"place": 0.09,
+"licence": 0.06,
+"name": 0.16,
+"learning": 0.27,
+"money": 0.69
+},
+"depth": 2.76,
+"price": 0.34,
+"wear": 2.03,
+"by": "technology"
+},
+"siemens": {
+"asked": "a59d1f19bdba9c7e",
+"kinds": {
+"know-how": 0.78,
+"scale": 0.66,
+"crowd": 0.18,
+"leaving": 0.91,
+"place": 0.1,
+"licence": 0.21,
+"name": 0.76,
+"learning": 0.57,
+"money": 0.45
+},
+"depth": 1.97,
+"price": 1.36,
+"wear": 1.84,
+"by": "rivals"
+},
+"silicon-metal": {
+"asked": "30186087b528bb28",
+"kinds": {
+"know-how": 0.41,
+"scale": 0.74,
+"crowd": 0.08,
+"leaving": 0.61,
+"place": 0.29,
+"licence": 0.13,
+"name": 0.06,
+"learning": 0.12,
+"money": 0.34
+},
+"depth": 2.45,
+"price": 0.95,
+"wear": 1.92,
+"by": "rivals"
+},
+"silicon-wafers": {
+"asked": "b6947b9ebf7c6941",
+"kinds": {
+"know-how": 0.62,
+"scale": 0.54,
+"crowd": 0.11,
+"leaving": 0.84,
+"place": 0.1,
+"licence": 0.14,
+"name": 0.3,
+"learning": 0.5,
+"money": 0.49
+},
+"depth": 2.2,
+"price": 0.6,
+"wear": 2.7,
+"by": "rivals"
+},
+"sk-hynix": {
+"asked": "6ef27bf7e6b784a2",
+"kinds": {
+"know-how": 0.51,
+"scale": 0.59,
+"crowd": 0.08,
+"leaving": 0.68,
+"place": 0.1,
+"licence": 0.14,
+"name": 0.39,
+"learning": 0.23,
+"money": 0.64
+},
+"depth": 1.13,
+"price": 1.07,
+"wear": 2.76,
+"by": "rivals"
+},
+"smic": {
+"asked": "36aee79f590866fe",
+"kinds": {
+"know-how": 0.64,
+"scale": 0.53,
+"crowd": 0.12,
+"leaving": 0.84,
+"place": 0.26,
+"licence": 0.49,
+"name": 0.19,
+"learning": 0.59,
+"money": 0.71
+},
+"depth": 2.38,
+"price": 1.19,
+"wear": 0.95,
+"by": "rules"
+},
+"social-media": {
+"asked": "eadd4f0bc65df930",
+"kinds": {
+"know-how": 0.72,
+"scale": 0.42,
+"crowd": 0.82,
+"leaving": 0.37,
+"place": 0.43,
+"licence": 0.05,
+"name": 0.09,
+"learning": 0.29,
+"money": 0.5
+},
+"depth": 2.48,
+"price": 0.58,
+"wear": 1.74,
+"by": "rules"
+},
+"softbank": {
+"asked": "1f6fa76327d06d0e",
+"kinds": {
+"know-how": 0.37,
+"scale": 0.3,
+"crowd": 0.1,
+"leaving": 0.41,
+"place": 0.26,
+"licence": 0.22,
+"name": 0.26,
+"learning": 0.28,
+"money": 0.74
+},
+"depth": 2.28,
+"price": 1.4,
+"wear": 2.17,
+"by": "rivals"
+},
+"sony": {
+"asked": "f26acdc9ce69720c",
+"kinds": {
+"know-how": 0.82,
+"scale": 0.74,
+"crowd": 0.13,
+"leaving": 0.71,
+"place": 0.11,
+"licence": 0.19,
+"name": 0.7,
+"learning": 0.48,
+"money": 0.62
+},
+"depth": 2.66,
+"price": 1.78,
+"wear": 1.47,
+"by": "rivals"
+},
+"soy": {
+"asked": "d680f419a6f90a79",
+"kinds": {
+"know-how": 0.16,
+"scale": 0.54,
+"crowd": 0.1,
+"leaving": 0.55,
+"place": 0.2,
+"licence": 0.06,
+"name": 0.08,
+"learning": 0.1,
+"money": 0.25
+},
+"depth": 3.05,
+"price": 0.61,
+"wear": 2.58,
+"by": "rules"
+},
+"spacex": {
+"asked": "b5c007886aafd32f",
+"kinds": {
+"know-how": 0.87,
+"scale": 0.83,
+"crowd": 0.25,
+"leaving": 0.77,
+"place": 0.19,
+"licence": 0.24,
+"name": 0.65,
+"learning": 0.68,
+"money": 0.66
+},
+"depth": 2.14,
+"price": 2.13,
+"wear": 1.59,
+"by": "technology"
+},
+"sqm": {
+"asked": "0c169d6eadbb0f90",
+"kinds": {
+"know-how": 0.63,
+"scale": 0.63,
+"crowd": 0.04,
+"leaving": 0.72,
+"place": 0.97,
+"licence": 0.92,
+"name": 0.19,
+"learning": 0.32,
+"money": 0.81
+},
+"depth": 3.0,
+"price": 1.01,
+"wear": 1.68,
+"by": "rules"
+},
+"steel": {
+"asked": "0b0b770f342d9fd5",
+"kinds": {
+"know-how": 0.12,
+"scale": 0.19,
+"crowd": 0.07,
+"leaving": 0.7,
+"place": 0.1,
+"licence": 0.05,
+"name": 0.07,
+"learning": 0.11,
+"money": 0.53
+},
+"depth": 2.84,
+"price": 0.3,
+"wear": 2.45,
+"by": "rules"
+},
+"strait-of-hormuz": {
+"asked": "885d36ddcc0a2ad2",
+"kinds": {
+"know-how": 0.61,
+"scale": 0.63,
+"crowd": 0.08,
+"leaving": 0.85,
+"place": 0.96,
+"licence": 0.1,
+"name": 0.08,
+"learning": 0.08,
+"money": 0.69
+},
+"depth": 3.57,
+"price": 2.67,
+"wear": 2.35,
+"by": "environment"
+},
+"strait-of-malacca": {
+"asked": "de9b878b73847152",
+"kinds": {
+"know-how": 0.4,
+"scale": 0.34,
+"crowd": 0.08,
+"leaving": 0.18,
+"place": 0.77,
+"licence": 0.04,
+"name": 0.08,
+"learning": 0.1,
+"money": 0.66
+},
+"depth": 3.17,
+"price": 1.56,
+"wear": 1.98,
+"by": "rivals"
+},
+"stripe": {
+"asked": "f11662b15bab9f09",
+"kinds": {
+"know-how": 0.51,
+"scale": 0.64,
+"crowd": 0.41,
+"leaving": 0.75,
+"place": 0.23,
+"licence": 0.3,
+"name": 0.55,
+"learning": 0.63,
+"money": 0.68
+},
+"depth": 1.71,
+"price": 1.28,
+"wear": 1.79,
+"by": "rivals"
+},
+"suez-canal": {
+"asked": "a45446ac84629659",
+"kinds": {
+"know-how": 0.42,
+"scale": 0.63,
+"crowd": 0.07,
+"leaving": 0.44,
+"place": 0.97,
+"licence": 0.24,
+"name": 0.23,
+"learning": 0.15,
+"money": 0.71
+},
+"depth": 3.59,
+"price": 1.79,
+"wear": 2.5,
+"by": "environment"
+},
+"sun-and-wind": {
+"asked": "a77e1e3aa95fed18",
+"kinds": {
+"know-how": 0.43,
+"scale": 0.68,
+"crowd": 0.08,
+"leaving": 0.66,
+"place": 0.1,
+"licence": 0.12,
+"name": 0.09,
+"learning": 0.18,
+"money": 0.49
+},
+"depth": 2.81,
+"price": 0.16,
+"wear": 2.03,
+"by": "rivals"
+},
+"supermarkets": {
+"asked": "513e25155e63714c",
+"kinds": {
+"know-how": 0.48,
+"scale": 0.69,
+"crowd": 0.06,
+"leaving": 0.22,
+"place": 0.15,
+"licence": 0.06,
+"name": 0.09,
+"learning": 0.23,
+"money": 0.39
+},
+"depth": 2.74,
+"price": 0.47,
+"wear": 1.94,
+"by": "rivals"
+},
+"taiwan-strait": {
+"asked": "8adba080d4cea5ea",
+"kinds": {
+"know-how": 0.3,
+"scale": 0.56,
+"crowd": 0.17,
+"leaving": 0.42,
+"place": 0.79,
+"licence": 0.18,
+"name": 0.11,
+"learning": 0.13,
+"money": 0.3
+},
+"depth": 3.55,
+"price": 1.74,
+"wear": 1.38,
+"by": "environment"
+},
+"tantalum": {
+"asked": "4894809271cbe7c3",
+"kinds": {
+"know-how": 0.61,
+"scale": 0.32,
+"crowd": 0.08,
+"leaving": 0.77,
+"place": 0.78,
+"licence": 0.3,
+"name": 0.1,
+"learning": 0.17,
+"money": 0.31
+},
+"depth": 2.42,
+"price": 1.41,
+"wear": 1.87,
+"by": "environment"
+},
+"tcs": {
+"asked": "422514ed50c8bee8",
+"kinds": {
+"know-how": 0.56,
+"scale": 0.69,
+"crowd": 0.12,
+"leaving": 0.79,
+"place": 0.06,
+"licence": 0.05,
+"name": 0.68,
+"learning": 0.49,
+"money": 0.38
+},
+"depth": 2.13,
+"price": 1.18,
+"wear": 1.9,
+"by": "technology"
+},
+"teachers": {
+"asked": "79a6f2ca41173462",
+"kinds": {
+"know-how": 0.68,
+"scale": 0.26,
+"crowd": 0.14,
+"leaving": 0.79,
+"place": 0.1,
+"licence": 0.48,
+"name": 0.25,
+"learning": 0.56,
+"money": 0.5
+},
+"depth": 2.65,
+"price": 1.93,
+"wear": 1.56,
+"by": "environment"
+},
+"telecoms": {
+"asked": "8a6b37f39ea6350e",
+"kinds": {
+"know-how": 0.36,
+"scale": 0.63,
+"crowd": 0.52,
+"leaving": 0.45,
+"place": 0.79,
+"licence": 0.96,
+"name": 0.3,
+"learning": 0.25,
+"money": 0.68
+},
+"depth": 2.1,
+"price": 1.19,
+"wear": 2.22,
+"by": "technology"
+},
+"television": {
+"asked": "9ccb1fbad65a1c51",
+"kinds": {
+"know-how": 0.61,
+"scale": 0.61,
+"crowd": 0.11,
+"leaving": 0.34,
+"place": 0.4,
+"licence": 0.73,
+"name": 0.34,
+"learning": 0.31,
+"money": 0.75
+},
+"depth": 2.47,
+"price": 1.07,
+"wear": 2.06,
+"by": "rivals"
+},
+"tencent": {
+"asked": "04828959387299b0",
+"kinds": {
+"know-how": 0.77,
+"scale": 0.77,
+"crowd": 0.93,
+"leaving": 0.88,
+"place": 0.64,
+"licence": 0.16,
+"name": 0.51,
+"learning": 0.66,
+"money": 0.71
+},
+"depth": 2.69,
+"price": 2.3,
+"wear": 1.07,
+"by": "rules"
+},
+"tesla": {
+"asked": "88e5f833e6e226c0",
+"kinds": {
+"know-how": 0.48,
+"scale": 0.48,
+"crowd": 0.13,
+"leaving": 0.58,
+"place": 0.06,
+"licence": 0.17,
+"name": 0.68,
+"learning": 0.44,
+"money": 0.36
+},
+"depth": 1.39,
+"price": 0.95,
+"wear": 2.65,
+"by": "rivals"
+},
+"teva": {
+"asked": "29f0e89d059890e5",
+"kinds": {
+"know-how": 0.16,
+"scale": 0.14,
+"crowd": 0.04,
+"leaving": 0.25,
+"place": 0.05,
+"licence": 0.19,
+"name": 0.16,
+"learning": 0.1,
+"money": 0.57
+},
+"depth": 0.52,
+"price": 0.35,
+"wear": 2.41,
+"by": "rivals"
+},
+"texas_instruments": {
+"asked": "3515cab3dadef5ac",
+"kinds": {
+"know-how": 0.6,
+"scale": 0.64,
+"crowd": 0.12,
+"leaving": 0.9,
+"place": 0.1,
+"licence": 0.28,
+"name": 0.65,
+"learning": 0.51,
+"money": 0.58
+},
+"depth": 2.09,
+"price": 1.18,
+"wear": 2.4,
+"by": "rivals"
+},
+"thermo-fisher": {
+"asked": "43dcbe93893d3182",
+"kinds": {
+"know-how": 0.6,
+"scale": 0.71,
+"crowd": 0.33,
+"leaving": 0.89,
+"place": 0.1,
+"licence": 0.15,
+"name": 0.67,
+"learning": 0.44,
+"money": 0.45
+},
+"depth": 2.51,
+"price": 1.57,
+"wear": 1.6,
+"by": "rules"
+},
+"timber": {
+"asked": "81ab226ce6ee2a02",
+"kinds": {
+"know-how": 0.23,
+"scale": 0.49,
+"crowd": 0.08,
+"leaving": 0.73,
+"place": 0.29,
+"licence": 0.17,
+"name": 0.14,
+"learning": 0.26,
+"money": 0.34
+},
+"depth": 2.73,
+"price": 0.51,
+"wear": 2.13,
+"by": "environment"
+},
+"tokyo-electron": {
+"asked": "e13a2cd719cc5e8f",
+"kinds": {
+"know-how": 0.89,
+"scale": 0.84,
+"crowd": 0.13,
+"leaving": 0.91,
+"place": 0.12,
+"licence": 0.19,
+"name": 0.66,
+"learning": 0.66,
+"money": 0.58
+},
+"depth": 2.81,
+"price": 2.79,
+"wear": 1.0,
+"by": "rules"
+},
+"toyota": {
+"asked": "ce428960b7f3480d",
+"kinds": {
+"know-how": 0.87,
+"scale": 0.83,
+"crowd": 0.07,
+"leaving": 0.67,
+"place": 0.06,
+"licence": 0.13,
+"name": 0.71,
+"learning": 0.39,
+"money": 0.44
+},
+"depth": 2.59,
+"price": 1.11,
+"wear": 1.96,
+"by": "technology"
+},
+"tractors": {
+"asked": "ac535395ce462dd1",
+"kinds": {
+"know-how": 0.33,
+"scale": 0.76,
+"crowd": 0.05,
+"leaving": 0.66,
+"place": 0.06,
+"licence": 0.62,
+"name": 0.58,
+"learning": 0.3,
+"money": 0.23
+},
+"depth": 3.15,
+"price": 1.06,
+"wear": 2.05,
+"by": "rules"
+},
+"transformers": {
+"asked": "065a380ec0ede8c1",
+"kinds": {
+"know-how": 0.14,
+"scale": 0.33,
+"crowd": 0.04,
+"leaving": 0.89,
+"place": 0.05,
+"licence": 0.07,
+"name": 0.19,
+"learning": 0.16,
+"money": 0.14
+},
+"depth": 1.92,
+"price": 1.59,
+"wear": 1.56,
+"by": "rivals"
+},
+"trumpf": {
+"asked": "36848055749c1aeb",
+"kinds": {
+"know-how": 0.9,
+"scale": 0.71,
+"crowd": 0.08,
+"leaving": 0.95,
+"place": 0.09,
+"licence": 0.29,
+"name": 0.56,
+"learning": 0.71,
+"money": 0.7
+},
+"depth": 2.97,
+"price": 2.94,
+"wear": 1.17,
+"by": "technology"
+},
+"tsmc": {
+"asked": "ccaf5d7561e87602",
+"kinds": {
+"know-how": 0.88,
+"scale": 0.78,
+"crowd": 0.21,
+"leaving": 0.94,
+"place": 0.24,
+"licence": 0.17,
+"name": 0.67,
+"learning": 0.75,
+"money": 0.67
+},
+"depth": 2.76,
+"price": 2.6,
+"wear": 0.96,
+"by": "rules"
+},
+"tungsten": {
+"asked": "ac1d8f41ef4a3af8",
+"kinds": {
+"know-how": 0.48,
+"scale": 0.76,
+"crowd": 0.06,
+"leaving": 0.81,
+"place": 0.79,
+"licence": 0.44,
+"name": 0.11,
+"learning": 0.24,
+"money": 0.27
+},
+"depth": 2.64,
+"price": 1.97,
+"wear": 1.92,
+"by": "rules"
+},
+"unilever": {
+"asked": "6a43b78beb1d88ec",
+"kinds": {
+"know-how": 0.55,
+"scale": 0.73,
+"crowd": 0.07,
+"leaving": 0.29,
+"place": 0.17,
+"licence": 0.15,
+"name": 0.61,
+"learning": 0.43,
+"money": 0.43
+},
+"depth": 2.29,
+"price": 1.06,
+"wear": 1.3,
+"by": "rivals"
+},
+"unitedhealth": {
+"asked": "3e1176f4429a79d6",
+"kinds": {
+"know-how": 0.81,
+"scale": 0.67,
+"crowd": 0.16,
+"leaving": 0.65,
+"place": 0.24,
+"licence": 0.43,
+"name": 0.31,
+"learning": 0.7,
+"money": 0.62
+},
+"depth": 2.71,
+"price": 1.71,
+"wear": 1.55,
+"by": "rules"
+},
+"universities": {
+"asked": "acb74fa556e083d0",
+"kinds": {
+"know-how": 0.44,
+"scale": 0.48,
+"crowd": 0.21,
+"leaving": 0.79,
+"place": 0.23,
+"licence": 0.63,
+"name": 0.65,
+"learning": 0.52,
+"money": 0.65
+},
+"depth": 2.34,
+"price": 1.38,
+"wear": 1.97,
+"by": "technology"
+},
+"uranium": {
+"asked": "84019cb16c0519e3",
+"kinds": {
+"know-how": 0.46,
+"scale": 0.54,
+"crowd": 0.04,
+"leaving": 0.67,
+"place": 0.83,
+"licence": 0.55,
+"name": 0.08,
+"learning": 0.14,
+"money": 0.43
+},
+"depth": 3.11,
+"price": 0.77,
+"wear": 1.7,
+"by": "environment"
+},
+"vaccines": {
+"asked": "aaccd8f6ef4b5daf",
+"kinds": {
+"know-how": 0.67,
+"scale": 0.7,
+"crowd": 0.07,
+"leaving": 0.79,
+"place": 0.13,
+"licence": 0.87,
+"name": 0.28,
+"learning": 0.42,
+"money": 0.67
+},
+"depth": 3.02,
+"price": 1.11,
+"wear": 2.5,
+"by": "rules"
+},
+"vale": {
+"asked": "6b4ec142c46e9789",
+"kinds": {
+"know-how": 0.59,
+"scale": 0.72,
+"crowd": 0.07,
+"leaving": 0.67,
+"place": 0.94,
+"licence": 0.66,
+"name": 0.28,
+"learning": 0.33,
+"money": 0.73
+},
+"depth": 2.42,
+"price": 0.97,
+"wear": 2.17,
+"by": "rivals"
+},
+"vingroup": {
+"asked": "f302bfa6626903e8",
+"kinds": {
+"know-how": 0.64,
+"scale": 0.49,
+"crowd": 0.1,
+"leaving": 0.56,
+"place": 0.33,
+"licence": 0.11,
+"name": 0.33,
+"learning": 0.27,
+"money": 0.53
+},
+"depth": 1.21,
+"price": 1.07,
+"wear": 1.76,
+"by": "rivals"
+},
+"visa": {
+"asked": "5ee6d69811fec365",
+"kinds": {
+"know-how": 0.52,
+"scale": 0.68,
+"crowd": 0.95,
+"leaving": 0.6,
+"place": 0.52,
+"licence": 0.33,
+"name": 0.45,
+"learning": 0.48,
+"money": 0.69
+},
+"depth": 2.77,
+"price": 1.49,
+"wear": 1.9,
+"by": "rules"
+},
+"volkswagen": {
+"asked": "b4fcb0ae46f91228",
+"kinds": {
+"know-how": 0.52,
+"scale": 0.29,
+"crowd": 0.09,
+"leaving": 0.58,
+"place": 0.08,
+"licence": 0.33,
+"name": 0.77,
+"learning": 0.28,
+"money": 0.45
+},
+"depth": 1.93,
+"price": 0.99,
+"wear": 2.5,
+"by": "rivals"
+},
+"walmart": {
+"asked": "134d7f66d58cc65e",
+"kinds": {
+"know-how": 0.59,
+"scale": 0.91,
+"crowd": 0.09,
+"leaving": 0.34,
+"place": 0.11,
+"licence": 0.06,
+"name": 0.21,
+"learning": 0.45,
+"money": 0.55
+},
+"depth": 2.11,
+"price": 0.84,
+"wear": 2.11,
+"by": "rivals"
+},
+"water": {
+"asked": "d5b45aa3262da8d1",
+"kinds": {
+"know-how": 0.13,
+"scale": 0.36,
+"crowd": 0.06,
+"leaving": 0.94,
+"place": 0.92,
+"licence": 0.95,
+"name": 0.06,
+"learning": 0.21,
+"money": 0.83
+},
+"depth": 3.94,
+"price": 2.99,
+"wear": 1.02,
+"by": "environment"
+},
+"work/ai-lab-worker": {
+"asked": "967bc9678698a0eb",
+"price": 2.12
+},
+"work/airline-pilot": {
+"asked": "e3bd40fa2cd60661",
+"price": 2.38
+},
+"work/amazon-shop": {
+"asked": "39d159c1189bbe7e",
+"price": 2.27
+},
+"work/app-maker": {
+"asked": "663a7cfe8f8531dc",
+"price": 0.47
+},
+"work/app-store": {
+"asked": "cd2e3c96a08837ea",
+"price": 2.58
+},
+"work/asml": {
+"asked": "9bec59283195442e",
+"price": 2.96
+},
+"work/author": {
+"asked": "75e0892f085d7d34",
+"price": 1.27
+},
+"work/basketball-player": {
+"asked": "68e13d761c806686",
+"price": 2.59
+},
+"work/big-bank": {
+"asked": "8ce891ad71b7ff87",
+"price": 1.86
+},
+"work/big-firm-boss": {
+"asked": "9324e8b21220ce92",
+"price": 1.91
+},
+"work/big-firm-lawyer": {
+"asked": "f6d132f9f88706f1",
+"price": 2.09
+},
+"work/blackrock": {
+"asked": "95a0c26ede90a72c",
+"price": 1.72
+},
+"work/booking": {
+"asked": "3bb9b16d8cbf9dee",
+"price": 1.87
+},
+"work/buyout-firm": {
+"asked": "6d5a7829fc0a2b13",
+"price": 1.92
+},
+"work/call-centre-agent": {
+"asked": "98c31b7d50aa8904",
+"price": 0.43
+},
+"work/cashier": {
+"asked": "b50c2ba8c851a331",
+"price": 1.23
+},
+"work/childcare-worker": {
+"asked": "e65d6db65cb5a59b",
+"price": 2.06
+},
+"work/cocoa-farmer": {
+"asked": "4eaceb1eaed8474e",
+"price": 0.38
+},
+"work/craft-seller": {
+"asked": "82ad810154d6e332",
+"price": 0.61
+},
+"work/credit-rater": {
+"asked": "8a5013d873664cc7",
+"price": 2.9
+},
+"work/dot-com": {
+"asked": "acb22f6d6d8e0f29",
+"price": 2.93
+},
+"work/farmer-india": {
+"asked": "290497488eaf0a39",
+"price": 2.09
+},
+"work/fast-food-worker": {
+"asked": "f79e48e6f0c0e14f",
+"price": 1.6
+},
+"work/financial-adviser": {
+"asked": "31e21d414c69df2e",
+"price": 1.5
+},
+"work/franchise-owner": {
+"asked": "4bf23e53f41671af",
+"price": 1.93
+},
+"work/garment-worker": {
+"asked": "b2f9f9ca4e944510",
+"price": 1.62
+},
+"work/giant-founder": {
+"asked": "911d256777a89687",
+"price": 2.63
+},
+"work/google-search": {
+"asked": "6c25a5417a1fdf56",
+"price": 2.59
+},
+"work/hairdresser": {
+"asked": "067b91d3f66df863",
+"price": 1.6
+},
+"work/health-insurer": {
+"asked": "1d52b81eb23ef8a0",
+"price": 2.4
+},
+"work/home-carer": {
+"asked": "51845c395a9504b5",
+"price": 2.07
+},
+"work/hormuz": {
+"asked": "83d5b35bf583eb1a",
+"price": 2.93
+},
+"work/hospital-nurse": {
+"asked": "741efbc82ce09924",
+"price": 2.42
+},
+"work/house-agent": {
+"asked": "bf57ca850aa88e0b",
+"price": 1.33
+},
+"work/income-tax": {
+"asked": "91b3e2cc1a9ef448",
+"price": 2.32
+},
+"work/index-fund-worker": {
+"asked": "2f69999074f94820",
+"price": 1.72
+},
+"work/it-worker-india": {
+"asked": "fcfdcd9fd7844bc2",
+"price": 0.94
+},
+"work/landlord": {
+"asked": "57f89a0f730abaf6",
+"price": 2.18
+},
+"work/lilly-slimming-drug": {
+"asked": "7422a0d48f4f26c9",
+"price": 2.83
+},
+"work/meal-courier": {
+"asked": "2692b58fc740edab",
+"price": 0.79
+},
+"work/member-of-congress": {
+"asked": "2900323dcfe65295",
+"price": 2.46
+},
+"work/mobile-money-agent": {
+"asked": "2dcacc8641027bab",
+"price": 1.94
+},
+"work/musician": {
+"asked": "dfdf54e6efb3d959",
+"price": 0.69
+},
+"work/nvidia": {
+"asked": "7b54f8b3ba83f05d",
+"price": 2.48
+},
+"work/panama-canal": {
+"asked": "ffc6b3e686631405",
+"price": 2.39
+},
+"work/pharmacist": {
+"asked": "8085ecd237bb31b1",
+"price": 2.38
+},
+"work/phone-assembler": {
+"asked": "2bebae35b465ddfb",
+"price": 0.7
+},
+"work/ride-driver": {
+"asked": "73b2dc7b7e0de432",
+"price": 1.24
+},
+"work/saudi-oil": {
+"asked": "ff6981718bd68902",
+"price": 2.41
+},
+"work/school-teacher": {
+"asked": "caea22df1041ef70",
+"price": 2.42
+},
+"work/share-saver": {
+"asked": "f4fe3af327eba70b",
+"price": 1.85
+},
+"work/software-engineer": {
+"asked": "f8b64aaecafdf741",
+"price": 2.6
+},
+"work/sole-trader": {
+"asked": "f4a85bd994e9096c",
+"price": 1.53
+},
+"work/store-manager": {
+"asked": "4acecc8b74e1a3b4",
+"price": 1.64
+},
+"work/suez-canal": {
+"asked": "250a0d45a5e389ec",
+"price": 2.39
+},
+"work/surgeon": {
+"asked": "11c1532552e3719c",
+"price": 1.99
+},
+"work/truck-driver": {
+"asked": "e8f1e54bbc990959",
+"price": 1.78
+},
+"work/tsmc": {
+"asked": "fcdefc4913bbda1e",
+"price": 2.8
+},
+"work/us-farmer": {
+"asked": "c7f86dc615d99eba",
+"price": 2.43
+},
+"work/us-tariff": {
+"asked": "84a51950f1f30c74",
+"price": 2.74
+},
+"work/video-maker-100k": {
+"asked": "a53fbadd24ee77c3",
+"price": 1.4
+},
+"work/visa": {
+"asked": "1ec2ffae3cf6318f",
+"price": 2.38
+},
+"work/waiter": {
+"asked": "afa93125bb6a026f",
+"price": 1.17
+},
+"work/youtube": {
+"asked": "726e06cf417c16be",
+"price": 2.71
+},
+"writing-and-pictures": {
+"asked": "17bc48a0a772d22d",
+"kinds": {
+"know-how": 0.3,
+"scale": 0.57,
+"crowd": 0.27,
+"leaving": 0.57,
+"place": 0.12,
+"licence": 0.28,
+"name": 0.14,
+"learning": 0.33,
+"money": 0.49
+},
+"depth": 2.07,
+"price": 0.34,
+"wear": 2.9,
+"by": "technology"
+},
+"xai": {
+"asked": "052245020215c79e",
+"kinds": {
+"know-how": 0.53,
+"scale": 0.52,
+"crowd": 0.11,
+"leaving": 0.48,
+"place": 0.14,
+"licence": 0.1,
+"name": 0.27,
+"learning": 0.27,
+"money": 0.67
+},
+"depth": 0.44,
+"price": 0.64,
+"wear": 2.71,
+"by": "rivals"
+},
+"xiaomi": {
+"asked": "131ee9a64733eb25",
+"kinds": {
+"know-how": 0.38,
+"scale": 0.61,
+"crowd": 0.06,
+"leaving": 0.26,
+"place": 0.06,
+"licence": 0.11,
+"name": 0.17,
+"learning": 0.23,
+"money": 0.26
+},
+"depth": 1.22,
+"price": 0.68,
+"wear": 1.95,
+"by": "rivals"
+},
+"zeiss-smt": {
+"asked": "e2b33500f9d0ddbf",
+"kinds": {
+"know-how": 0.94,
+"scale": 0.57,
+"crowd": 0.05,
+"leaving": 0.96,
+"place": 0.09,
+"licence": 0.17,
+"name": 0.75,
+"learning": 0.78,
+"money": 0.82
+},
+"depth": 3.32,
+"price": 2.98,
+"wear": 1.06,
+"by": "rules"
+}
+}

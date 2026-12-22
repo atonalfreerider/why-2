@@ -1,0 +1,4329 @@
+{
+ "about": {
+  "what": "What keeps others out of the stream of money of 59 firms and trades that make thinking machines. Written 21 December 2026.",
+  "basis": "\"basis\" speaks of the numbers in a row (share, margin, what was tried). The kinds, the years and the trend are always judged from that evidence: on the screen they carry the sign for judged. Every number has its own line in \"also\", with its own basis.",
+  "margin": "Share of each dollar of sales that is kept. \"operating\" = from the work itself, before interest and tax; \"before tax\" = with interest and one-time gains in it; \"net\" = after everything; the words after it say whose. Do not compare two rows of different kinds without saying so. A point of 2026 is the year of the firm that ended in 2026, or the last twelve months to the autumn of 2026; for OpenAI and xAI it is one quarter, for Anthropic and CoreWeave January to September, for the airlines of the world the estimate of their own union.",
+  "years": "Judged: how long a rival with enough money would need for a real part of the stream, from how long the tries named in \"tried\" and others like them have taken. Not measured by anyone.",
+  "share": "Read \"share of shareOf\". For a trade it is often the part of its biggest firm or land. rivals.shareBasis says how the share alone is known: measured, derived (own division) or judged (a forecast or an estimate).",
+  "ordinary": {
+   "operating": 0.128,
+   "net": 0.097,
+   "year": 2025,
+   "of": "all 5,994 firms listed in America, for comparison",
+   "operating2015": 0.107,
+   "net2015": 0.064,
+   "source": "A. Damodaran, New York University, January 2026",
+   "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/margin.html"
+  },
+  "checked": "21 December 2026, see CHECK-moats.md"
+ },
+ "rows": [
+  {
+   "id": "amazon",
+   "kinds": [
+    "scale",
+    "leaving",
+    "crowd"
+   ],
+   "says": "the biggest rented computers; moving out is slow and dear",
+   "rivals": {
+    "n": 3,
+    "who": "Microsoft, Google; Walmart in the shop",
+    "share": 0.26,
+    "shareOf": "rented computers (cloud), third quarter 2026",
+    "shareBasis": "measured"
+   },
+   "years": 8,
+   "tried": "HP opened a cloud against it and closed it in 2016; Google went from 13% to 16% in a year",
+   "margin": [
+    [
+     2005,
+     0.051
+    ],
+    [
+     2015,
+     0.021
+    ],
+    [
+     2025,
+     0.112
+    ],
+    [
+     2026,
+     0.131
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rivals",
+    "what": "Google and new renters of AI computers grow faster; its share fell from 31%"
+   },
+   "trend": -1,
+   "basis": "measured",
+   "source": "Synergy Research, clouds in the third quarter of 2026",
+   "url": "https://srgresearch.com/articles/cloud-market-growth-rate-surges-to-well-over-50-per-year-q3-revenues-reach-168-billion",
+   "year": 2026,
+   "also": [
+    {
+     "what": "tried: HP closed its public cloud on 31 January 2016",
+     "source": "Wikipedia, HPE Helion",
+     "url": "https://en.wikipedia.org/wiki/HPE_Helion",
+     "basis": "measured"
+    },
+    {
+     "what": "years: Google needed well over ten to reach a sixth; renters of AI computers came in within three; eight lies between",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: operating income over sales, worked out from the company reports (12 months to September 2026: 0.131)",
+     "source": "US SEC, company facts",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001018724/us-gaap/OperatingIncomeLoss.json",
+     "basis": "derived"
+    },
+    {
+     "what": "margin of the oldest year, from the annual report of that time",
+     "source": "US SEC, annual report",
+     "url": "https://www.sec.gov/Archives/edgar/data/1018724/000119312506034166/d10k.htm",
+     "basis": "derived"
+    },
+    {
+     "what": "trend: 31% at the end of 2023",
+     "source": "Synergy Research, clouds at the end of 2023",
+     "url": "https://www.srgresearch.com/articles/cloud-market-gets-its-mojo-back-q4-increase-in-cloud-spending-reaches-new-highs",
+     "basis": "measured"
+    },
+    {
+     "what": "trend: 29% in the third quarter of 2025, Google 13%",
+     "source": "Synergy Research, Nov 2025",
+     "url": "https://www.srgresearch.com/articles/cloud-market-share-trends-big-three-together-hold-63-while-oracle-and-the-neoclouds-inch-higher",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "servers",
+   "kinds": [
+    "none"
+   ],
+   "says": "the same chips in everyone's box, so pennies are kept",
+   "rivals": {
+    "n": 5,
+    "who": "Supermicro, Lenovo, HPE, Quanta, Wiwynn",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 1.5,
+   "tried": "Supermicro doubled its share to 7.9% in the year to September 2026, and kept seven cents of each dollar",
+   "margin": [
+    [
+     2010,
+     0.056
+    ],
+    [
+     2015,
+     0.067
+    ],
+    [
+     2025,
+     0.057
+    ],
+    [
+     2026,
+     0.071
+    ]
+   ],
+   "marginIs": "operating, of Supermicro",
+   "wears": {
+    "by": "rivals",
+    "what": "shares double or shrink within a year; buyers hop to whoever delivers"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "IDC, servers in the third quarter of 2026",
+   "url": "https://www.idc.com/resource-center/press-releases/worldwide-server-market-revenue-nearly-doubles-to-a-record-227-6-billion-in-q3-2026-as-ai-infrastructure-investment-accelerates-according-to-idc/",
+   "year": 2026,
+   "also": [
+    {
+     "what": "margin: operating income over sales, worked out from the company reports (Supermicro; year to June 2026: 0.071)",
+     "source": "US SEC, company facts",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001375365/us-gaap/OperatingIncomeLoss.json",
+     "basis": "derived"
+    },
+    {
+     "what": "years: Supermicro went from 3.9% to 7.9% within a year",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "tried: Supermicro 3.9% a year before, Dell from 8.1% to 14.0%; builders who sell direct fell from 60.5% to 52.4%",
+     "source": "IDC, servers in the third quarter of 2026",
+     "url": "https://www.idc.com/resource-center/press-releases/worldwide-server-market-revenue-nearly-doubles-to-a-record-227-6-billion-in-q3-2026-as-ai-infrastructure-investment-accelerates-according-to-idc/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "apple",
+   "kinds": [
+    "leaving",
+    "name",
+    "crowd"
+   ],
+   "says": "leaving the iPhone means leaving your apps, photos and friends",
+   "rivals": {
+    "n": 4,
+    "who": "Samsung, Huawei, Xiaomi, Google's Android",
+    "share": 0.5,
+    "shareOf": "the world's money for phones, third quarter 2026",
+    "shareBasis": "measured"
+   },
+   "years": 15,
+   "tried": "Microsoft and Nokia tried with Windows phones; Microsoft wrote off $7.6bn in 2015 and gave up",
+   "margin": [
+    [
+     2005,
+     0.118
+    ],
+    [
+     2015,
+     0.305
+    ],
+    [
+     2025,
+     0.32
+    ],
+    [
+     2026,
+     0.33
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rules",
+    "what": "a US court let apps send buyers around its shop without paying Apple"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "Counterpoint, in SamMobile, 5 Nov 2026",
+   "url": "https://www.sammobile.com/news/samsung-tops-global-smartphone-shipments-revenue-q3-2026",
+   "year": 2026,
+   "also": [
+    {
+     "what": "years: Microsoft, with all its money, failed after about five years",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: operating income over sales, worked out from the company reports (year to September 2026: 0.330)",
+     "source": "US SEC, company facts",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000320193/us-gaap/OperatingIncomeLoss.json",
+     "basis": "derived"
+    },
+    {
+     "what": "margin of the oldest year, from the annual report of that time",
+     "source": "US SEC, annual report",
+     "url": "https://www.sec.gov/Archives/edgar/data/320193/000110465905058421/a05-20674_110k.htm",
+     "basis": "derived"
+    },
+    {
+     "what": "share: 22% of the phones, but 50% of the money",
+     "source": "Counterpoint, in SamMobile, 5 Nov 2026",
+     "url": "https://www.sammobile.com/news/samsung-tops-global-smartphone-shipments-revenue-q3-2026",
+     "basis": "measured"
+    },
+    {
+     "what": "wears: ruling of April 2025; the Supreme Court has taken up the case",
+     "source": "Wikipedia, Epic Games v. Apple",
+     "url": "https://en.wikipedia.org/wiki/Epic_Games_v._Apple",
+     "basis": "measured"
+    },
+    {
+     "what": "tried: 7.6bn dollars written off in July 2015",
+     "source": "Wikipedia, Microsoft Mobile",
+     "url": "https://en.wikipedia.org/wiki/Microsoft_Mobile",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "samsung",
+   "kinds": [
+    "scale",
+    "money",
+    "know-how"
+   ],
+   "says": "makes the most memory; few others can afford the factories",
+   "rivals": {
+    "n": 3,
+    "who": "SK hynix, Micron, CXMT",
+    "share": 0.378,
+    "shareOf": "main memory, third quarter 2026",
+    "shareBasis": "measured"
+   },
+   "years": 10,
+   "tried": "Qimonda of Germany went broke in 2009, Elpida of Japan in 2012, owing $5.5bn",
+   "margin": [
+    [
+     2005,
+     0.101
+    ],
+    [
+     2015,
+     0.129
+    ],
+    [
+     2025,
+     0.148
+    ],
+    [
+     2026,
+     0.461
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rivals",
+    "what": "China's CXMT rose from nothing to a tenth of the market"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "TrendForce, main memory (DRAM) in the third quarter of 2026",
+   "url": "https://www.trendforce.com/presscenter/news/20261201-13333.html",
+   "year": 2026,
+   "also": [
+    {
+     "what": "tried: Elpida, bankrupt 27 February 2012",
+     "source": "Wikipedia, Elpida Memory",
+     "url": "https://en.wikipedia.org/wiki/Elpida_Memory",
+     "basis": "measured"
+    },
+    {
+     "what": "tried: Qimonda, bankrupt 2009",
+     "source": "Wikipedia, Qimonda",
+     "url": "https://en.wikipedia.org/wiki/Qimonda",
+     "basis": "measured"
+    },
+    {
+     "what": "wears: CXMT 9.5% in the second quarter of 2026",
+     "source": "Korea Herald Business, main memory in the second quarter of 2026",
+     "url": "https://biz.heraldcorp.com/article/10866656",
+     "basis": "measured"
+    },
+    {
+     "what": "years: CXMT, with state money, needed about ten years to reach a tenth",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: earnings before tax over sales (last 12 months: 0.461)",
+     "source": "companiesmarketcap.com",
+     "url": "https://companiesmarketcap.com/samsung/operating-margin/",
+     "basis": "measured"
+    },
+    {
+     "what": "of its operating profit in 2026 about 70% comes from ordinary memory and 7% from the stacked memory for AI chips (forecast of brokers)",
+     "source": "TrendForce, 22 Dec 2026, quoting Yonhap",
+     "url": "https://www.trendforce.com/news/2026/12/22/news-hbm-profit-share-at-samsung-and-sk-hynix-reportedly-to-fall-below-10-in-2026-will-2027-mark-a-turning-point/",
+     "basis": "judged"
+    }
+   ]
+  },
+  {
+   "id": "google",
+   "kinds": [
+    "learning",
+    "scale",
+    "name"
+   ],
+   "says": "nine of ten searches; each one teaches it the next",
+   "rivals": {
+    "n": 4,
+    "who": "OpenAI, Microsoft (Bing), Meta, Amazon",
+    "share": 0.911,
+    "shareOf": "web searches, November 2026",
+    "shareBasis": "measured"
+   },
+   "years": 12,
+   "tried": "Microsoft has run Bing since 2009 and still gets under 5% of searches",
+   "margin": [
+    [
+     2005,
+     0.329
+    ],
+    [
+     2015,
+     0.258
+    ],
+    [
+     2025,
+     0.32
+    ],
+    [
+     2026,
+     0.333
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "technology",
+    "what": "people ask AI helpers instead of searching"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "StatCounter, search engines, Nov 2026",
+   "url": "https://gs.statcounter.com/search-engine-market-share",
+   "year": 2026,
+   "also": [
+    {
+     "what": "years: Bing, with Microsoft's money, stands below 5% after 17 years",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: operating income over sales, worked out from the company reports (12 months to September 2026: 0.333)",
+     "source": "US SEC, company facts",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001652044/us-gaap/OperatingIncomeLoss.json",
+     "basis": "derived"
+    },
+    {
+     "what": "margin of the oldest year, from the annual report of that time",
+     "source": "US SEC, annual report",
+     "url": "https://www.sec.gov/Archives/edgar/data/1288776/000119312506056598/d10k.htm",
+     "basis": "derived"
+    },
+    {
+     "what": "tried: Bing opened on 3 June 2009",
+     "source": "Wikipedia, Bing",
+     "url": "https://en.wikipedia.org/wiki/Bing_(search_engine)",
+     "basis": "measured"
+    },
+    {
+     "what": "rules: in September 2025 a US court forbade contracts that keep rivals out and made it share some data; it keeps Chrome and Android",
+     "source": "Wikipedia, United States v. Google",
+     "url": "https://en.wikipedia.org/wiki/United_States_v._Google_LLC_(2020)",
+     "basis": "measured"
+    },
+    {
+     "what": "its share of rented computers rose from 11% to 16% in three years",
+     "source": "Synergy Research, clouds at the end of 2023",
+     "url": "https://www.srgresearch.com/articles/cloud-market-gets-its-mojo-back-q4-increase-in-cloud-spending-reaches-new-highs",
+     "basis": "measured"
+    },
+    {
+     "what": "record AI models of this lab since January 2024: 2 matched by a rival, after 0.7 months on average, 0.8 at most; its models came 1.5 months behind the best on average since mid 2025",
+     "source": "Epoch AI, Capabilities Index, 289 models up to 21 Dec 2026; months worked out by the author of this file",
+     "url": "https://epoch.ai/data/eci_scores.csv",
+     "basis": "derived"
+    },
+    {
+     "what": "its newest top model of November 2026 stood 0.3 months behind; with the error of the scores 0 to 2.5",
+     "source": "Epoch AI, Capabilities Index, 289 models up to 21 Dec 2026; months worked out by the author of this file",
+     "url": "https://epoch.ai/data/eci_scores.csv",
+     "basis": "derived"
+    }
+   ]
+  },
+  {
+   "id": "nvidia",
+   "kinds": [
+    "leaving",
+    "know-how",
+    "money"
+   ],
+   "says": "six million programmers write for its chips; leaving means rewriting",
+   "rivals": {
+    "n": 4,
+    "who": "Google, Amazon, AMD, Huawei",
+    "share": 0.63,
+    "shareOf": "AI computing power shipped, second quarter 2026",
+    "shareBasis": "measured"
+   },
+   "years": 8,
+   "tried": "Intel dropped its AI chip in 2025; Google's own, after ten years, make up a quarter of AI computing",
+   "margin": [
+    [
+     2005,
+     0.143
+    ],
+    [
+     2015,
+     0.149
+    ],
+    [
+     2025,
+     0.604
+    ],
+    [
+     2026,
+     0.661
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rivals",
+    "what": "its biggest buyers, Google and Amazon, make their own chips"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "Epoch AI, share of AI computing power shipped, by designer",
+   "url": "https://epoch.ai/graphs/ai-chip-market-share-by-designer",
+   "year": 2026,
+   "also": [
+    {
+     "what": "tried: Intel gave up Falcon Shores on 30 January 2025",
+     "source": "The Register",
+     "url": "https://www.theregister.com/2025/02/01/intel_ai_datacenter/",
+     "basis": "measured"
+    },
+    {
+     "what": "years: Google used its chip inside from 2015, let others use it from 2018, and had a quarter of the computing power in 2026; AMD has 4%",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: operating income over sales, worked out from the company reports (its years end in January and are named after the year before; 12 months to October 2026: 0.661)",
+     "source": "US SEC, company facts",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001045810/us-gaap/OperatingIncomeLoss.json",
+     "basis": "derived"
+    },
+    {
+     "what": "margin of the oldest year, from the annual report of that time",
+     "source": "US SEC, annual report",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581006000014/fy2006annualreportonform10-k.htm",
+     "basis": "derived"
+    },
+    {
+     "what": "says: 6 million programmers use its software, March 2026",
+     "source": "NVIDIA developer forum",
+     "url": "https://forums.developer.nvidia.com/t/20-years-of-cuda-honoring-the-architects-of-the-accelerated-age/364654.json",
+     "basis": "measured"
+    },
+    {
+     "what": "leaving: Nebius, a cloud, says about 99% of its customers still ask for NVIDIA's chips and hardly any for Google's (NVIDIA owns a part of Nebius)",
+     "source": "TrendForce, 6 May 2026, quoting The Information",
+     "url": "https://www.trendforce.com/news/2026/05/06/news-google-tpu-push-reportedly-meets-cautious-early-adoption-from-ai-infrastructure-providers/",
+     "basis": "judged"
+    },
+    {
+     "what": "money: it has promised its suppliers 390bn dollars for memory and factory time, so rivals find less of both",
+     "source": "US SEC, quarterly report of NVIDIA to 25 October 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+     "basis": "measured"
+    },
+    {
+     "what": "tried: Google used its own chip inside from 2015 and let others use it from 2018",
+     "source": "Wikipedia, Tensor Processing Unit",
+     "url": "https://en.wikipedia.org/wiki/Tensor_Processing_Unit",
+     "basis": "measured"
+    },
+    {
+     "what": "share of the money for AI chips instead of the computing power: 0.79 in early 2024, 0.81 in the second quarter of 2026; Google's own chips are counted at cost, which makes NVIDIA's part look bigger",
+     "source": "Epoch AI, AI chip sales; worked out from its table",
+     "url": "https://epoch.ai/data/ai_chip_sales_timelines_by_chip.csv",
+     "basis": "derived"
+    },
+    {
+     "what": "trend: of the computing power it held 0.70 in early 2024 and 0.63 in the second quarter of 2026; of the money it held its ground, so on the whole the same",
+     "source": "Epoch AI, AI chip sales; worked out from its table",
+     "url": "https://epoch.ai/data/ai_chip_sales_timelines_by_chip.csv",
+     "basis": "derived"
+    },
+    {
+     "what": "rules: a law to bar its best chips from China passed Congress on 21 December 2026 and awaits a signature",
+     "source": "TrendForce, 22 Dec 2026, quoting Reuters",
+     "url": "https://www.trendforce.com/news/2026/12/22/news-u-s-house-passes-chip-export-bill-taiwans-asic-ai-server-and-foundry-orders-face-potential-shifts/",
+     "basis": "measured"
+    },
+    {
+     "what": "rules: its share in China fell to zero, said its chief of that time in May 2026",
+     "source": "Tom's Hardware, 5 May 2026",
+     "url": "https://www.tomshardware.com/tech-industry/huawei-expects-12-billion-in-ai-chip-revenue-this-year-as-nvidias-china-market-share-hits-zero",
+     "basis": "measured"
+    },
+    {
+     "what": "its founder, chief since the start, left in November 2026; no large orders had been cut by then, and its plans for new chips are laid out for years",
+     "source": "TrendForce, 13 Nov 2026, quoting Reuters",
+     "url": "https://www.trendforce.com/news/2026/11/13/news-nvidia-without-huang-new-tests-ahead-as-amd-eyes-gains-tsmc-finds-a-cushion-and-memory-giants-weigh-risks/",
+     "basis": "measured"
+    },
+    {
+     "what": "wears: in 2027 AMD may reach about 10% of AI servers, and chips the buyers design themselves about 30% (forecast)",
+     "source": "TrendForce, 13 Nov 2026",
+     "url": "https://www.trendforce.com/news/2026/11/13/news-nvidia-without-huang-new-tests-ahead-as-amd-eyes-gains-tsmc-finds-a-cushion-and-memory-giants-weigh-risks/",
+     "basis": "judged"
+    }
+   ]
+  },
+  {
+   "id": "microsoft",
+   "kinds": [
+    "leaving",
+    "scale",
+    "crowd"
+   ],
+   "says": "whole offices run on Word, Excel and Teams; few leave",
+   "rivals": {
+    "n": 3,
+    "who": "Google, Amazon, Apple",
+    "share": 0.76,
+    "shareOf": "desktop computers that run Windows, November 2026",
+    "shareBasis": "measured"
+   },
+   "years": 12,
+   "tried": "Munich's city hall moved 15,000 computers off Windows from 2004, then voted in 2017 to go back",
+   "margin": [
+    [
+     2005,
+     0.366
+    ],
+    [
+     2015,
+     0.194
+    ],
+    [
+     2025,
+     0.456
+    ],
+    [
+     2026,
+     0.468
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "technology",
+    "what": "AI agents could do office work without Office"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "StatCounter, desktop computers, Nov 2026",
+   "url": "https://gs.statcounter.com/os-market-share/desktop/worldwide",
+   "year": 2026,
+   "also": [
+    {
+     "what": "tried: LiMux, over 15,000 computers by 2013, vote to return in November 2017",
+     "source": "Wikipedia, LiMux",
+     "url": "https://en.wikipedia.org/wiki/LiMux",
+     "basis": "measured"
+    },
+    {
+     "what": "years: a whole city needed nine years to leave, and came back",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: operating income over sales, worked out from the company reports (2015 holds the $7.6bn lost on Nokia's phones; 2016 was 0.286, year to June 2026: 0.468)",
+     "source": "US SEC, company facts",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000789019/us-gaap/OperatingIncomeLoss.json",
+     "basis": "derived"
+    },
+    {
+     "what": "margin of the oldest year, from the annual report of that time",
+     "source": "US SEC, annual report",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312505174825/d10k.htm",
+     "basis": "derived"
+    },
+    {
+     "what": "its share of rented computers: 19% in the third quarter of 2026",
+     "source": "Synergy Research, clouds in the third quarter of 2026",
+     "url": "https://srgresearch.com/articles/cloud-market-growth-rate-surges-to-well-over-50-per-year-q3-revenues-reach-168-billion",
+     "basis": "measured"
+    },
+    {
+     "what": "it was 24% at the end of 2023",
+     "source": "Synergy Research, clouds at the end of 2023",
+     "url": "https://www.srgresearch.com/articles/cloud-market-gets-its-mojo-back-q4-increase-in-cloud-spending-reaches-new-highs",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "foxconn",
+   "kinds": [
+    "scale"
+   ],
+   "says": "builds for Apple and NVIDIA, who can go elsewhere",
+   "rivals": {
+    "n": 4,
+    "who": "Quanta, Wistron, Luxshare, Tata",
+    "share": 0.39,
+    "shareOf": "the dearest AI computer racks, 2026 forecast",
+    "shareBasis": "judged"
+   },
+   "years": 3,
+   "tried": "Luxshare of China bought two iPhone factories in 2020 and became an iPhone builder beside it",
+   "margin": [
+    [
+     2005,
+     0.057
+    ],
+    [
+     2015,
+     0.044
+    ],
+    [
+     2025,
+     0.036
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rivals",
+    "what": "Apple and NVIDIA want more than one builder and spread their orders"
+   },
+   "trend": -1,
+   "basis": "judged",
+   "source": "Morgan Stanley, in The Next Web, 12 Aug 2026",
+   "url": "https://thenextweb.com/news/foxconn-q2-2026-ai-servers-half-revenue-hon-hai",
+   "year": 2026,
+   "also": [
+    {
+     "what": "years: others already build the same things for the same buyers",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: earnings before tax over sales",
+     "source": "companiesmarketcap.com",
+     "url": "https://companiesmarketcap.com/foxconn/operating-margin/",
+     "basis": "measured"
+    },
+    {
+     "what": "tried: Luxshare of China bought its way into building iPhones in 2020",
+     "source": "Wikipedia, Luxshare",
+     "url": "https://en.wikipedia.org/wiki/Luxshare",
+     "basis": "measured"
+    }
+   ],
+   "note": "Its share of the dearest AI racks is a bank's forecast for 2026: 51% falling to 39%."
+  },
+  {
+   "id": "chips-ordinary",
+   "kinds": [
+    "leaving",
+    "scale"
+   ],
+   "says": "cheap parts nobody swaps once a car is tested",
+   "rivals": {
+    "n": 8,
+    "who": "Infineon, NXP, STMicro, Texas Instruments, Renesas, Chinese makers",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 6,
+   "tried": "China says American firms cut some chip prices there by 52% from 2022 to 2024, against its new makers",
+   "margin": [
+    [
+     2005,
+     0.031
+    ],
+    [
+     2015,
+     0.167
+    ],
+    [
+     2025,
+     0.155
+    ]
+   ],
+   "marginIs": "before tax, middle one of four big makers (three in 2005)",
+   "wears": {
+    "by": "rivals",
+    "what": "China's state pays for new factories for ordinary chips"
+   },
+   "trend": -1,
+   "basis": "measured",
+   "source": "TrendForce, 15 Sep 2025, on China's Ministry of Commerce",
+   "url": "https://www.trendforce.com/news/2025/09/15/news-china-opens-analog-chip-dumping-probe-against-ti-broadcom-and-others-over-300-margin/",
+   "year": 2025,
+   "also": [
+    {
+     "what": "years: a car maker tests a part for years before it is built in",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: the middle one of Texas Instruments, NXP, Infineon and STMicro; they keep between 3 and 34 cents of a dollar (2025), earnings before tax",
+     "source": "companiesmarketcap.com, four pages",
+     "url": "https://companiesmarketcap.com/infineon/operating-margin/",
+     "basis": "derived"
+    },
+    {
+     "what": "tried: the same chips came in 37% greater numbers, and American makers held 41% of China's market; China opened a case for selling below cost in September 2025",
+     "source": "TrendForce, 15 Sep 2025, on China's Ministry of Commerce",
+     "url": "https://www.trendforce.com/news/2025/09/15/news-china-opens-analog-chip-dumping-probe-against-ti-broadcom-and-others-over-300-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "data-centres",
+   "kinds": [
+    "place",
+    "money"
+   ],
+   "says": "whoever has land, power and a grid connection wins",
+   "rivals": {
+    "n": 4,
+    "who": "Equinix, Digital Realty, NTT, and the clouds' own halls",
+    "share": 0.12,
+    "shareOf": "rented halls, held by the biggest, Equinix, third quarter 2026",
+    "shareBasis": "measured"
+   },
+   "years": 3,
+   "tried": "Verizon sold 29 halls in 2016, CenturyLink its own in 2017; the firm that bought those went broke in 2023",
+   "margin": [
+    [
+     2008,
+     0.104
+    ],
+    [
+     2015,
+     0.208
+    ],
+    [
+     2025,
+     0.2
+    ]
+   ],
+   "marginIs": "operating, of Equinix",
+   "wears": {
+    "by": "rivals",
+    "what": "the clouds build their own; they should run two thirds by 2031"
+   },
+   "trend": 1,
+   "basis": "measured",
+   "source": "Synergy Research, 8 Dec 2026",
+   "url": "https://www.srgresearch.com/articles/hyperscale-demand-pushes-quarterly-colocation-revenues-past-20-billion",
+   "year": 2026,
+   "also": [
+    {
+     "what": "trend: only 1% of the halls in North America stood empty in the middle of 2026, for the third year running, though more is built than ever",
+     "source": "JLL, 11 Aug 2026",
+     "url": "https://www.jll.com/en-us/insights/market-dynamics/north-america-data-centers",
+     "basis": "measured"
+    },
+    {
+     "what": "wears: big clouds ran 48% of all halls at the end of 2025 and should run 67% by 2031",
+     "source": "Synergy Research, 7 Apr 2026",
+     "url": "https://srgresearch.com/articles/hyperscale-operators-to-account-for-67-of-all-data-center-capacity-by-2031",
+     "basis": "measured"
+    },
+    {
+     "what": "tried: Verizon's 29 halls went to Equinix for 3.6bn dollars",
+     "source": "Wikipedia, Equinix",
+     "url": "https://en.wikipedia.org/wiki/Equinix",
+     "basis": "measured"
+    },
+    {
+     "what": "tried: CenturyLink sold its halls in 2017",
+     "source": "Wikipedia, Lumen Technologies",
+     "url": "https://en.wikipedia.org/wiki/Lumen_Technologies",
+     "basis": "measured"
+    },
+    {
+     "what": "tried: Cyxtera, which bought them, asked for protection from its lenders on 4 June 2023",
+     "source": "US SEC, report of Cyxtera, 19 Jan 2024",
+     "url": "https://www.sec.gov/Archives/edgar/data/1794905/000179490524000008/cyxt-20240119.htm",
+     "basis": "measured"
+    },
+    {
+     "what": "years: a hall is built in two years; the power line takes longer",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: operating income over sales, worked out from the company reports (Equinix; Digital Realty fell from 0.228 in 2015 to 0.108 in 2025)",
+     "source": "US SEC, company facts",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001101239/us-gaap/OperatingIncomeLoss.json",
+     "basis": "derived"
+    }
+   ]
+  },
+  {
+   "id": "meta",
+   "kinds": [
+    "crowd",
+    "learning"
+   ],
+   "says": "3.64 billion people come daily, because the others are there",
+   "rivals": {
+    "n": 3,
+    "who": "TikTok, YouTube, Snap",
+    "share": 0.268,
+    "shareOf": "the world's online ads, 2026 forecast",
+    "shareBasis": "judged"
+   },
+   "years": 8,
+   "tried": "Google opened Google+ against it in 2011 and closed it in 2019",
+   "margin": [
+    [
+     2010,
+     0.523
+    ],
+    [
+     2015,
+     0.347
+    ],
+    [
+     2025,
+     0.414
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rivals",
+    "what": "TikTok showed that videos hold people better than friends"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "Meta, results for the third quarter of 2026",
+   "url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx",
+   "year": 2026,
+   "also": [
+    {
+     "what": "share: forecast of Emarketer for 2026",
+     "source": "The Next Web",
+     "url": "https://thenextweb.com/news/meta-surpass-google-digital-ad-revenue-emarketer-2026",
+     "basis": "judged"
+    },
+    {
+     "what": "years: Google failed in eight; TikTok did it in about five",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: operating income over sales, worked out from the company reports",
+     "source": "US SEC, company facts",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001326801/us-gaap/OperatingIncomeLoss.json",
+     "basis": "derived"
+    },
+    {
+     "what": "rivals: a US court ruled on 18 November 2025 that no monopoly of today was shown, because of TikTok and YouTube",
+     "source": "Wikipedia, FTC v. Meta",
+     "url": "https://en.wikipedia.org/wiki/FTC_v._Meta",
+     "basis": "measured"
+    },
+    {
+     "what": "tried: Google+ from 2011 to 2019",
+     "source": "Wikipedia, Google+",
+     "url": "https://en.wikipedia.org/wiki/Google%2B",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "sk-hynix",
+   "kinds": [
+    "know-how",
+    "scale"
+   ],
+   "says": "stacked memory next to AI chips; Samsung is catching up",
+   "rivals": {
+    "n": 2,
+    "who": "Samsung, Micron",
+    "share": 0.44,
+    "shareOf": "stacked memory for AI chips, third quarter 2026",
+    "shareBasis": "measured"
+   },
+   "years": 10,
+   "tried": "In the year to September 2026 Samsung went from 23% to 35% of stacked memory, SK hynix fell to 44%",
+   "margin": [
+    [
+     2015,
+     0.28
+    ],
+    [
+     2023,
+     -0.356
+    ],
+    [
+     2025,
+     0.52
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rivals",
+    "what": "Samsung and Micron now pass NVIDIA's tests too"
+   },
+   "trend": -1,
+   "basis": "measured",
+   "source": "Counterpoint, in The Korea Times, 13 Dec 2026",
+   "url": "https://www.koreatimes.co.kr/business/tech-science/20261213/gap-between-sk-samsung-in-hbm-market-share-narrows-to-single-digits",
+   "year": 2026,
+   "also": [
+    {
+     "what": "years: the wall is that of Samsung and Micron: China's CXMT, with state money, needed about ten years for a tenth. Among the three the lead is thin: Samsung won 12 points within one year",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: earnings before tax over sales (last 12 months: 0.903, with gains outside the trade)",
+     "source": "companiesmarketcap.com",
+     "url": "https://companiesmarketcap.com/sk-hynix/operating-margin/",
+     "basis": "measured"
+    },
+    {
+     "what": "surprise: the stacked memory it is famous for gives only 8.4% of its operating profit in 2026, after 37.3% in 2025; ordinary memory grew so dear (forecast of a broker)",
+     "source": "TrendForce, 22 Dec 2026, quoting Yonhap",
+     "url": "https://www.trendforce.com/news/2026/12/22/news-hbm-profit-share-at-samsung-and-sk-hynix-reportedly-to-fall-below-10-in-2026-will-2027-mark-a-turning-point/",
+     "basis": "judged"
+    },
+    {
+     "what": "know-how: of 100 pieces of the stacked kind about 70 come out good here; at China's CXMT 20 to 30 in early November 2026",
+     "source": "TrendForce, 3 Nov 2026, quoting The Information and Reuters",
+     "url": "https://www.trendforce.com/news/2026/11/03/news-china-reportedly-obtains-smuggled-hbm-via-server-packages-huawei-960dt-faces-domestic-hbm-shortage/",
+     "basis": "measured"
+    }
+   ],
+   "note": "Against newcomers as deep as its two rivals. Against those two its lead is thin: twelve points went within a year."
+  },
+  {
+   "id": "bytedance",
+   "kinds": [
+    "learning",
+    "crowd"
+   ],
+   "says": "learns what you like from every second you watch",
+   "rivals": {
+    "n": 3,
+    "who": "Meta, YouTube, Tencent",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 4,
+   "tried": "Instagram copied it in 2020; a year later TikTok had a billion users, faster than Facebook or YouTube",
+   "margin": [
+    [
+     2024,
+     0.21
+    ],
+    [
+     2025,
+     0.05
+    ]
+   ],
+   "marginIs": "net, estimated by Sacra; another report gives 23 cents for 2025",
+   "wears": {
+    "by": "rules",
+    "what": "America split off its US business in January 2026; India bans it"
+   },
+   "trend": 0,
+   "basis": "judged",
+   "source": "Sacra, estimate for ByteDance",
+   "url": "https://sacra.com/c/bytedance/",
+   "year": 2025,
+   "also": [
+    {
+     "what": "tried: a billion users in September 2021, reached faster than by the others",
+     "source": "Wikipedia, TikTok",
+     "url": "https://en.wikipedia.org/wiki/TikTok",
+     "basis": "measured"
+    },
+    {
+     "what": "tried: Instagram's copy opened in India in July 2020, once TikTok was banned there, then in 50 countries",
+     "source": "Wikipedia, Instagram",
+     "url": "https://en.wikipedia.org/wiki/Instagram",
+     "basis": "measured"
+    },
+    {
+     "what": "margin: 33 of 155bn dollars in 2024; in 2025 the net profit fell by more than 70% on 186bn, because of its spending on AI",
+     "source": "Sacra",
+     "url": "https://sacra.com/c/bytedance/",
+     "basis": "derived"
+    },
+    {
+     "what": "its AI helper Doubao: 382 of 499 million monthly users of AI apps in China, May 2026",
+     "source": "QuestMobile, in TechNode",
+     "url": "https://technode.com/2026/07/14/questmobile-chinas-ai-native-apps-reach-499-million-monthly-active-users/",
+     "basis": "measured"
+    },
+    {
+     "what": "years: Meta built a copy within months, yet did not push it out",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: $42bn of net profit on $186bn in 2025",
+     "source": "Wikipedia, ByteDance, after The Information, 15 Sep 2026",
+     "url": "https://en.wikipedia.org/wiki/ByteDance",
+     "basis": "assumed",
+     "year": 2026,
+     "why": "second-hand, the report itself is closed"
+    }
+   ],
+   "note": "Its profit is not published. For 2025 one count says about $9bn, another $42bn; paper losses on its own shares seem to make the difference."
+  },
+  {
+   "id": "micron",
+   "kinds": [
+    "know-how",
+    "scale"
+   ],
+   "says": "one of three who can make the newest memory cheaply",
+   "rivals": {
+    "n": 3,
+    "who": "Samsung, SK hynix, CXMT",
+    "share": 0.206,
+    "shareOf": "main memory, third quarter 2026",
+    "shareBasis": "measured"
+   },
+   "years": 10,
+   "tried": "Elpida of Japan went broke in 2012 owing $5.5bn; Micron bought what was left",
+   "margin": [
+    [
+     2005,
+     0.045
+    ],
+    [
+     2015,
+     0.185
+    ],
+    [
+     2023,
+     -0.37
+    ],
+    [
+     2026,
+     0.746
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rivals",
+    "what": "CXMT, paid by China's state, already makes a tenth"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "TrendForce, main memory (DRAM) in the third quarter of 2026",
+   "url": "https://www.trendforce.com/presscenter/news/20261201-13333.html",
+   "year": 2026,
+   "also": [
+    {
+     "what": "tried: Elpida",
+     "source": "Wikipedia, Elpida Memory",
+     "url": "https://en.wikipedia.org/wiki/Elpida_Memory",
+     "basis": "measured"
+    },
+    {
+     "what": "wears: CXMT 9.5% in the second quarter of 2026",
+     "source": "Korea Herald Business, main memory in the second quarter of 2026",
+     "url": "https://biz.heraldcorp.com/article/10866656",
+     "basis": "measured"
+    },
+    {
+     "what": "years: CXMT, with state money, needed about ten years to reach a tenth",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: operating income over sales, worked out from the company reports (its years end in August; 2025: 0.261)",
+     "source": "US SEC, company facts",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000723125/us-gaap/OperatingIncomeLoss.json",
+     "basis": "derived"
+    },
+    {
+     "what": "margin of the oldest year, from the annual report of that time",
+     "source": "US SEC, annual report",
+     "url": "https://www.sec.gov/Archives/edgar/data/723125/000110465905052716/a05-19263_110k.htm",
+     "basis": "derived"
+    }
+   ]
+  },
+  {
+   "id": "dell",
+   "kinds": [
+    "scale"
+   ],
+   "says": "puts others' chips into boxes, fast and in great numbers",
+   "rivals": {
+    "n": 4,
+    "who": "Supermicro, HPE, Lenovo, the builders in Taiwan",
+    "share": 0.14,
+    "shareOf": "servers sold, third quarter 2026",
+    "shareBasis": "measured"
+   },
+   "years": 2,
+   "tried": "Supermicro's sales of servers grew by 302% in the year to September 2026, its own by 244%: places change fast",
+   "margin": [
+    [
+     2005,
+     0.078
+    ],
+    [
+     2015,
+     -0.01
+    ],
+    [
+     2025,
+     0.072
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rivals",
+    "what": "half of all servers still come straight from builders, most of them in Taiwan"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "IDC, servers in the third quarter of 2026",
+   "url": "https://www.idc.com/resource-center/press-releases/worldwide-server-market-revenue-nearly-doubles-to-a-record-227-6-billion-in-q3-2026-as-ai-infrastructure-investment-accelerates-according-to-idc/",
+   "year": 2026,
+   "also": [
+    {
+     "what": "years: Supermicro doubled within one year",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: operating income over sales, worked out from the company reports (its years end in January and are named after the year before)",
+     "source": "US SEC, company facts",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001571996/us-gaap/OperatingIncomeLoss.json",
+     "basis": "derived"
+    },
+    {
+     "what": "margin of the oldest year, from the annual report of that time",
+     "source": "US SEC, annual report",
+     "url": "https://www.sec.gov/Archives/edgar/data/826083/000095013406005149/d33857e10vk.htm",
+     "basis": "derived"
+    },
+    {
+     "what": "trend: 14.0% against 8.1% a year before; the direct builders fell from 60.5% to 52.4%. It wins share, yet keeps no more of each dollar",
+     "source": "IDC, servers in the third quarter of 2026",
+     "url": "https://www.idc.com/resource-center/press-releases/worldwide-server-market-revenue-nearly-doubles-to-a-record-227-6-billion-in-q3-2026-as-ai-infrastructure-investment-accelerates-according-to-idc/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "clouds",
+   "kinds": [
+    "money",
+    "leaving"
+   ],
+   "says": "anyone with borrowed billions can buy chips and rent them",
+   "rivals": {
+    "n": 8,
+    "who": "Oracle, Alibaba, CoreWeave, SpaceX, Nebius",
+    "share": 0.39,
+    "shareOf": "rented computers outside the big three, third quarter 2026",
+    "shareBasis": "derived"
+   },
+   "years": 2,
+   "tried": "Rackspace, once Amazon's rival, was bought for $4.3bn in 2016 and lost $863m in 2024",
+   "margin": [
+    [
+     2012,
+     0.132
+    ],
+    [
+     2015,
+     0.1
+    ],
+    [
+     2025,
+     -0.037
+    ]
+   ],
+   "marginIs": "operating, of Rackspace",
+   "wears": {
+    "by": "rivals",
+    "what": "newcomers with the same chips grow faster than the old ones"
+   },
+   "trend": -1,
+   "basis": "measured",
+   "source": "Synergy Research, clouds in the third quarter of 2026",
+   "url": "https://srgresearch.com/articles/cloud-market-growth-rate-surges-to-well-over-50-per-year-q3-revenues-reach-168-billion",
+   "year": 2026,
+   "also": [
+    {
+     "what": "tried",
+     "source": "Wikipedia, Rackspace Technology",
+     "url": "https://en.wikipedia.org/wiki/Rackspace_Technology",
+     "basis": "measured"
+    },
+    {
+     "what": "trend: SpaceX is in the top ten within its first year; the share of many older clouds shrinks",
+     "source": "Synergy Research, clouds in the third quarter of 2026",
+     "url": "https://srgresearch.com/articles/cloud-market-growth-rate-surges-to-well-over-50-per-year-q3-revenues-reach-168-billion",
+     "basis": "measured"
+    },
+    {
+     "what": "margin of the small clouds together in 2026: about 0.22, an estimate from the project's own table (36.8 of 164.7bn dollars)",
+     "source": "own project, chain/peak.json",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "years: SpaceX needed less than one",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: operating income over sales, worked out from the company reports (Rackspace; from 2018 under CIK 1810019; 2024: -0.332)",
+     "source": "US SEC, company facts",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001107694/us-gaap/OperatingIncomeLoss.json",
+     "basis": "derived"
+    }
+   ]
+  },
+  {
+   "id": "memory",
+   "kinds": [
+    "scale",
+    "know-how"
+   ],
+   "says": "factories cost billions, and prices crash every few years",
+   "rivals": {
+    "n": 5,
+    "who": "Kioxia, SanDisk, CXMT, YMTC, Nanya",
+    "share": 0.129,
+    "shareOf": "main memory made outside the big three, third quarter 2026",
+    "shareBasis": "derived"
+   },
+   "years": 10,
+   "tried": "CXMT lost nearly two dollars per dollar sold in 2023, now makes a tenth; Samsung licenses patents from China's YMTC",
+   "margin": [
+    [
+     2005,
+     0.266
+    ],
+    [
+     2015,
+     0.095
+    ],
+    [
+     2025,
+     -0.201
+    ],
+    [
+     2026,
+     0.768
+    ]
+   ],
+   "marginIs": "before tax, of SanDisk",
+   "wears": {
+    "by": "rivals",
+    "what": "China's makers build new factories with state money"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "TrendForce, main memory (DRAM) in the third quarter of 2026",
+   "url": "https://www.trendforce.com/presscenter/news/20261201-13333.html",
+   "year": 2026,
+   "also": [
+    {
+     "what": "tried: CXMT's results year by year",
+     "source": "stockanalysis.com, CXMT",
+     "url": "https://stockanalysis.com/quote/sha/688825/financials/",
+     "basis": "measured"
+    },
+    {
+     "what": "years: CXMT needed about ten years and the state's money",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "wears: CXMT builds ten factories in two years; a veteran of the trade warns of a glut",
+     "source": "TrendForce, 11 Nov 2026",
+     "url": "https://www.trendforce.com/news/2026/11/11/news-dram-godfather-kau-rejects-tsmc-dram-rumors-warns-of-supply-glut-as-cxmts-10-fabs-ramp-up-within-2-years/",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: earnings before tax over sales (2026 is the last 12 months)",
+     "source": "companiesmarketcap.com",
+     "url": "https://companiesmarketcap.com/sandisk/operating-margin/",
+     "basis": "measured"
+    },
+    {
+     "what": "tried: Samsung and SK hynix both signed for patents of YMTC, a Chinese maker of storage chips; the next kind can hardly be built without them, Nikkei says",
+     "source": "TrendForce, 25 Nov 2026, quoting Nikkei",
+     "url": "https://www.trendforce.com/news/2026/11/25/news-sk-hynix-reportedly-joins-samsung-in-licensing-ymtcs-xtacking-technology-as-nand-race-heats-up/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "tsmc",
+   "kinds": [
+    "know-how",
+    "scale",
+    "leaving"
+   ],
+   "says": "the only ones printing the finest chips in great numbers",
+   "rivals": {
+    "n": 2,
+    "who": "Samsung, Intel",
+    "share": 0.74,
+    "shareOf": "chips made to order, third quarter 2026",
+    "shareBasis": "measured"
+   },
+   "years": 10,
+   "tried": "Intel put $118bn into factories since 2021; its factory arm still lost $6.4bn from January to September 2026",
+   "margin": [
+    [
+     2005,
+     0.341
+    ],
+    [
+     2015,
+     0.379
+    ],
+    [
+     2025,
+     0.508
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rules",
+    "what": "America, China and Europe pay to have chips made at home"
+   },
+   "trend": 1,
+   "basis": "measured",
+   "source": "TrendForce, chips made to order in the third quarter of 2026",
+   "url": "https://www.trendforce.com/presscenter/news/20261210-13349.html",
+   "year": 2026,
+   "also": [
+    {
+     "what": "tried: Intel spent 107.9bn from 2021 to 2025 and 10.2bn from January to September 2026 on factories and machines",
+     "source": "US SEC, company facts of Intel",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000050863/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json",
+     "basis": "derived"
+    },
+    {
+     "what": "years: Intel, five years in, still trails",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: operating income over sales, worked out from the company reports",
+     "source": "US SEC, company facts",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001046179/ifrs-full/ProfitLossFromOperatingActivities.json",
+     "basis": "derived"
+    },
+    {
+     "what": "margin of the oldest year, from the annual report of that time",
+     "source": "US SEC, annual report",
+     "url": "https://www.sec.gov/Archives/edgar/data/1046179/000114554906000500/h00455e20vf.htm",
+     "basis": "derived"
+    },
+    {
+     "what": "tried: Intel's factory arm lost 1.853bn dollars on 6.7bn of sales in the third quarter of 2026, and 6.3 of the 6.7bn were sales to Intel itself",
+     "source": "US SEC, quarterly report of Intel to 26 September 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000191/intc-20260926.htm",
+     "basis": "derived"
+    },
+    {
+     "what": "tried: most chips of Intel's next PC family are said to be printed by TSMC; not confirmed",
+     "source": "TrendForce, 16 Dec 2026",
+     "url": "https://www.trendforce.com/news/2026/12/16/news-intels-nova-lake-reportedly-relies-more-on-tsmcs-n2p-than-expected-raising-questions-over-18a-p/",
+     "basis": "judged"
+    },
+    {
+     "what": "margin 2025: 1,936.1 of 3,809.1bn Taiwan dollars",
+     "source": "US SEC, annual report of TSMC for 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+     "basis": "derived"
+    },
+    {
+     "what": "trend: of the sales of the ten biggest makers to order it had 0.61 in the third quarter of 2023 and 0.77 in the third quarter of 2026 (46.7 of 60.9bn dollars)",
+     "source": "Wikipedia, Foundry model (2023); TrendForce (2026)",
+     "url": "https://en.wikipedia.org/wiki/Foundry_model",
+     "basis": "derived"
+    }
+   ]
+  },
+  {
+   "id": "alibaba",
+   "kinds": [
+    "crowd",
+    "scale"
+   ],
+   "says": "buyers come for the sellers, sellers come for the buyers",
+   "rivals": {
+    "n": 4,
+    "who": "Pinduoduo, JD, Douyin, Meituan",
+    "share": 0.38,
+    "shareOf": "online shopping in China, 2026 forecast",
+    "shareBasis": "judged"
+   },
+   "years": 5,
+   "tried": "Pinduoduo, started in 2015, had more buyers than Alibaba by 2020 and holds a sixth today",
+   "margin": [
+    [
+     2014,
+     0.475
+    ],
+    [
+     2025,
+     0.141
+    ],
+    [
+     2026,
+     0.049
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rivals",
+    "what": "cheaper shops and video shops take its buyers"
+   },
+   "trend": -1,
+   "basis": "measured",
+   "source": "US SEC, company facts of Alibaba",
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001577552/us-gaap/OperatingIncomeLoss.json",
+   "year": 2026,
+   "also": [
+    {
+     "what": "years: Pinduoduo did it in about five",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "share: more than 38%, Pinduoduo 16.7%, JD 16.1% (forecast for 2026)",
+     "source": "Statista, in Merca2.0, 14 May 2026",
+     "url": "https://www.merca20.com/who-dominates-e-commerce-in-china-alibaba-pinduoduo-or-jd-com/",
+     "basis": "judged"
+    },
+    {
+     "what": "tried: 788.4 million yearly buyers against 779 million in 2020",
+     "source": "Wikipedia, Pinduoduo",
+     "url": "https://en.wikipedia.org/wiki/Pinduoduo",
+     "basis": "measured"
+    },
+    {
+     "what": "margin: its years end in March and carry the year in which they end",
+     "source": "US SEC, company facts of Alibaba",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001577552/us-gaap/OperatingIncomeLoss.json",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "huawei",
+   "kinds": [
+    "licence",
+    "know-how"
+   ],
+   "says": "bans on NVIDIA leave China's buyers to Huawei",
+   "rivals": {
+    "n": 4,
+    "who": "Ericsson, Nokia, ZTE, NVIDIA",
+    "share": 0.41,
+    "shareOf": "phone-network gear outside North America, 2025",
+    "shareBasis": "measured"
+   },
+   "years": 8,
+   "tried": "America cut it off from chips in 2020; its sales fell by 29% in 2021, then it built its own",
+   "margin": [
+    [
+     2010,
+     0.122
+    ],
+    [
+     2019,
+     0.073
+    ],
+    [
+     2025,
+     0.077
+    ]
+   ],
+   "marginIs": "net",
+   "wears": {
+    "by": "rules",
+    "what": "without American machines its chips stay years behind"
+   },
+   "trend": 1,
+   "basis": "measured",
+   "source": "Dell'Oro, telecom gear in 2025",
+   "url": "https://www.delloro.com/cloud-providers-boost-total-telecom-in-2025/",
+   "year": 2025,
+   "also": [
+    {
+     "what": "years: Ericsson and Nokia have not caught it in ten",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin 2025: 68 of 880.9bn yuan",
+     "source": "Huawei, annual report 2025",
+     "url": "https://www.huawei.com/en/news/2026/3/annual-report-2025",
+     "basis": "derived"
+    },
+    {
+     "what": "margin 2019: 62.7 of 858.8bn yuan",
+     "source": "Huawei, annual report 2019",
+     "url": "https://www.huawei.com/en/news/2020/3/huawei-2019-annual-report",
+     "basis": "derived"
+    },
+    {
+     "what": "margin 2010: 2.67 of 21.8bn dollars; tried: sales of 891bn yuan in 2020 and 636bn in 2021, so 29% less (32% less in the third quarter alone)",
+     "source": "Wikipedia, Huawei",
+     "url": "https://en.wikipedia.org/wiki/Huawei",
+     "basis": "derived"
+    },
+    {
+     "what": "licence: its AI chips sold for 7.5bn dollars in 2025 and 12bn expected in 2026, while NVIDIA's share in China fell to zero",
+     "source": "Tom's Hardware, 5 May 2026",
+     "url": "https://www.tomshardware.com/tech-industry/huawei-expects-12-billion-in-ai-chip-revenue-this-year-as-nvidias-china-market-share-hits-zero",
+     "basis": "measured"
+    },
+    {
+     "what": "its AI chips pass one million pieces in 2026",
+     "source": "TrendForce, 14 Dec 2026",
+     "url": "https://www.trendforce.com/news/2026/12/14/news-huawei-sees-ascend-shipments-growing-10x-in-five-years-chinas-ai-models-reaching-10t-parameters-in-2027/",
+     "basis": "measured"
+    },
+    {
+     "what": "its next AI chip needs stacked memory from Samsung and SK hynix, which America forbids; it asked customers to find the memory themselves",
+     "source": "TrendForce, 3 Nov 2026, quoting The Information and Reuters",
+     "url": "https://www.trendforce.com/news/2026/11/03/news-china-reportedly-obtains-smuggled-hbm-via-server-packages-huawei-960dt-faces-domestic-hbm-shortage/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "broadcom",
+   "kinds": [
+    "know-how",
+    "leaving"
+   ],
+   "says": "turns a customer's idea into a working AI chip",
+   "rivals": {
+    "n": 3,
+    "who": "Marvell, MediaTek, the buyers' own teams",
+    "share": 0.6,
+    "shareOf": "AI chips designed to order, 2027 forecast",
+    "shareBasis": "judged"
+   },
+   "years": 5,
+   "tried": "Marvell, the second, is expected to slip to 8% of this work in 2027",
+   "margin": [
+    [
+     2015,
+     0.239
+    ],
+    [
+     2020,
+     0.168
+    ],
+    [
+     2025,
+     0.399
+    ],
+    [
+     2026,
+     0.514
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rivals",
+    "what": "buyers hire MediaTek or design their chips themselves"
+   },
+   "trend": 1,
+   "basis": "judged",
+   "source": "Counterpoint, in Finviz",
+   "url": "https://finviz.com/news/288744/broadcom-set-to-dominate-custom-ai-chip-market-with-60-share-by-2027-counterpoint-says",
+   "year": 2026,
+   "also": [
+    {
+     "what": "years: a chip takes two to three years; trust takes longer",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: operating income over sales, worked out from the company reports (2015 from the older company, CIK 1649338; year to October 2026: 0.514)",
+     "source": "US SEC, company facts",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001730168/us-gaap/OperatingIncomeLoss.json",
+     "basis": "derived"
+    }
+   ]
+  },
+  {
+   "id": "anthropic",
+   "kinds": [
+    "name"
+   ],
+   "says": "firms pay it most, yet rivals match it within months",
+   "rivals": {
+    "n": 3,
+    "who": "OpenAI, Google, xAI",
+    "share": 0.55,
+    "shareOf": "what firms pay for AI models, 2026, as counted by one of its investors",
+    "shareBasis": "judged"
+   },
+   "years": 1,
+   "tried": "All seven of its record models since 2024 were matched by a rival within three months",
+   "margin": [
+    [
+     2024,
+     -7.72
+    ],
+    [
+     2025,
+     -1.76
+    ],
+    [
+     2026,
+     -0.038
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rivals",
+    "what": "rivals reach the same skill within weeks or months"
+   },
+   "trend": 0,
+   "basis": "derived",
+   "source": "Epoch AI, Capabilities Index, 289 models up to 21 Dec 2026; months worked out by the author of this file",
+   "url": "https://epoch.ai/data/eci_scores.csv",
+   "year": 2026,
+   "also": [
+    {
+     "what": "share",
+     "source": "Menlo Ventures, spending of firms on AI models, Nov 2026 (Menlo is an investor in Anthropic)",
+     "url": "https://menlovc.com/wp-content/uploads/2026/11/menlo_ventures_enterprise_ai_report-2026-110326.pdf",
+     "basis": "measured"
+    },
+    {
+     "what": "margin: operating loss over sales, from the prospectus; 2026 is January to September",
+     "source": "US SEC, prospectus of Anthropic",
+     "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+     "basis": "derived"
+    },
+    {
+     "what": "years: months to match the model; firms change more slowly",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "record AI models of this lab since January 2024: 7 matched by a rival, after 1.5 months on average, 2.8 at most",
+     "source": "Epoch AI, Capabilities Index, 289 models up to 21 Dec 2026; months worked out by the author of this file",
+     "url": "https://epoch.ai/data/eci_scores.csv",
+     "basis": "derived"
+    },
+    {
+     "what": "trend: its share of what firms pay rose from 40% to 55% in one year, but its lead in skill did not grow longer",
+     "source": "Menlo Ventures, spending of firms on AI models, Nov 2026 (Menlo is an investor in Anthropic)",
+     "url": "https://menlovc.com/wp-content/uploads/2026/11/menlo_ventures_enterprise_ai_report-2026-110326.pdf",
+     "basis": "measured"
+    },
+    {
+     "what": "it says itself: the pace is measured in months rather than years, and customers may switch",
+     "source": "US SEC, prospectus of Anthropic, Nov 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "oracle",
+   "kinds": [
+    "leaving"
+   ],
+   "says": "moving a firm's records out of its database takes years",
+   "rivals": {
+    "n": 4,
+    "who": "Microsoft, Amazon, Google, free PostgreSQL",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 10,
+   "tried": "Amazon, with its own engineers, needed several years to move 7,500 databases off Oracle, done 2019",
+   "margin": [
+    [
+     2005,
+     0.341
+    ],
+    [
+     2015,
+     0.363
+    ],
+    [
+     2025,
+     0.308
+    ],
+    [
+     2026,
+     0.306
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "technology",
+    "what": "free and rented databases take the new work"
+   },
+   "trend": -1,
+   "basis": "measured",
+   "source": "Amazon Web Services, 2019",
+   "url": "https://aws.amazon.com/blogs/aws/migration-complete-amazons-consumer-business-just-turned-off-its-final-oracle-database/",
+   "year": 2019,
+   "also": [
+    {
+     "what": "years: even Amazon needed years to leave",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: operating income over sales, worked out from the company reports (its years end in May; 2026: 0.306)",
+     "source": "US SEC, company facts",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001341439/us-gaap/OperatingIncomeLoss.json",
+     "basis": "derived"
+    },
+    {
+     "what": "margin of the oldest year, from the annual report of that time",
+     "source": "US SEC, annual report",
+     "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312506151154/d10k.htm",
+     "basis": "derived"
+    },
+    {
+     "what": "its other trade, renting out AI computers: 638bn dollars ordered and not yet delivered in May 2026, 138bn a year before; there many can do the same",
+     "source": "US SEC, annual report of Oracle to May 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "cooling-and-power-gear",
+   "kinds": [
+    "scale",
+    "know-how"
+   ],
+   "says": "sold out for now, because every hall needs it",
+   "rivals": {
+    "n": 5,
+    "who": "Vertiv, Schneider, Eaton, Delta, Siemens",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 4,
+   "tried": "Vertiv kept five cents of each dollar in 2019 and twenty in 2026: the rush did it",
+   "margin": [
+    [
+     2019,
+     0.047
+    ],
+    [
+     2025,
+     0.179
+    ],
+    [
+     2026,
+     0.201
+    ]
+   ],
+   "marginIs": "operating, of Vertiv",
+   "wears": {
+    "by": "rivals",
+    "what": "makers from China and India may push in with lower prices"
+   },
+   "trend": 0,
+   "basis": "derived",
+   "source": "US SEC, company facts of Vertiv",
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001674101/us-gaap/OperatingIncomeLoss.json",
+   "year": 2026,
+   "also": [
+    {
+     "what": "years: large transformers and coolers need tested factories",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "the trade grew by 39% within a year and its order books are fuller than ever",
+     "source": "Dell'Oro, 17 Dec 2026",
+     "url": "https://www.delloro.com/newsroom/data-center-physical-infrastructure-market-3q-2026/",
+     "basis": "measured"
+    },
+    {
+     "what": "wears: Vertiv itself names makers in countries with lower costs, such as China and India",
+     "source": "US SEC, annual report of Vertiv for 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/1674101/000167410126000008/vrt-20251231.htm",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "chip-tools",
+   "kinds": [
+    "know-how",
+    "leaving"
+   ],
+   "says": "each took decades to learn; factories rarely swap them",
+   "rivals": {
+    "n": 5,
+    "who": "Advantest, ASM, SCREEN, NAURA, AMEC",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 10,
+   "tried": "After years of state money, China's makers supplied 21% to 35% of the machines China bought in 2025; counts differ",
+   "margin": [
+    [
+     2005,
+     0.078
+    ],
+    [
+     2015,
+     0.103
+    ],
+    [
+     2025,
+     0.292
+    ]
+   ],
+   "marginIs": "before tax, middle of three makers",
+   "wears": {
+    "by": "rules",
+    "what": "bans make China build its own machines"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "TrendForce, 12 Jan 2026, on the China Semiconductor Industry Association",
+   "url": "https://www.trendforce.com/news/2026/01/12/news-chinas-domestic-chip-equipment-adoption-beats-2025-target-at-35-led-by-naura-amec/",
+   "year": 2026,
+   "also": [
+    {
+     "what": "years: China has tried for twenty years and makes a third of what it buys",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: earnings before tax over sales (Advantest, ASM International and SCREEN; the middle one of the three)",
+     "source": "companiesmarketcap.com",
+     "url": "https://companiesmarketcap.com/advantest/operating-margin/",
+     "basis": "measured"
+    },
+    {
+     "what": "tried: another count: 4% in 2017, 16% in 2024, 21% in 2025",
+     "source": "TrendForce, 25 Nov 2026",
+     "url": "https://www.trendforce.com/news/2026/11/25/news-chinese-chip-tools-reportedly-match-80-90-of-korean-performance-30-cheaper-memory-fabs-fuel-growth/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "intel",
+   "kinds": [
+    "leaving",
+    "licence"
+   ],
+   "says": "offices and servers still run programs written for its chips",
+   "rivals": {
+    "n": 3,
+    "who": "AMD, Arm's family, NVIDIA",
+    "share": 0.645,
+    "shareOf": "server chips of Intel's kind, third quarter 2026",
+    "shareBasis": "measured"
+   },
+   "years": 5,
+   "tried": "AMD came back in 2017 with a new server chip and holds 35.5% of that market today",
+   "margin": [
+    [
+     2005,
+     0.311
+    ],
+    [
+     2015,
+     0.253
+    ],
+    [
+     2025,
+     -0.042
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "technology",
+    "what": "nearly half the money for servers goes to machines without its kind of chip"
+   },
+   "trend": -1,
+   "basis": "measured",
+   "source": "Mercury Research, in TechSpot, third quarter of 2026",
+   "url": "https://www.techspot.com/news/114552-intel-stages-surprise-desktop-cpu-comeback-amd-market.html",
+   "year": 2026,
+   "also": [
+    {
+     "what": "years: AMD needed about eight to take a quarter; the clouds went round both, faster, with chips of their own",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: operating income over sales, worked out from the company reports (2024: -0.220)",
+     "source": "US SEC, company facts",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000050863/us-gaap/OperatingIncomeLoss.json",
+     "basis": "derived"
+    },
+    {
+     "what": "margin of the oldest year, from the annual report of that time",
+     "source": "US SEC, annual report",
+     "url": "https://www.sec.gov/Archives/edgar/data/50863/000089161806000089/f12963e10vk.htm",
+     "basis": "derived"
+    },
+    {
+     "what": "trend: 72.2% a year before",
+     "source": "Mercury Research, in TechSpot, third quarter of 2026",
+     "url": "https://www.techspot.com/news/114552-intel-stages-surprise-desktop-cpu-comeback-amd-market.html",
+     "basis": "measured"
+    },
+    {
+     "what": "tried: AMD's new server chip came in June 2017",
+     "source": "Wikipedia, Epyc",
+     "url": "https://en.wikipedia.org/wiki/Epyc",
+     "basis": "measured"
+    },
+    {
+     "what": "wears: 48.7% of the money for servers went to machines without Intel's kind of chip, 33.5% a year before",
+     "source": "IDC, servers in the third quarter of 2026",
+     "url": "https://www.idc.com/resource-center/press-releases/worldwide-server-market-revenue-nearly-doubles-to-a-record-227-6-billion-in-q3-2026-as-ai-infrastructure-investment-accelerates-according-to-idc/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "ai-models",
+   "kinds": [
+    "none"
+   ],
+   "says": "each new best model is matched after about two months",
+   "rivals": {
+    "n": 8,
+    "who": "DeepSeek, Alibaba, Moonshot, Meta, Mistral, Z.ai",
+    "share": 0.05,
+    "shareOf": "what firms pay for AI models, 2026, as counted by an investor in Anthropic",
+    "shareBasis": "judged"
+   },
+   "years": 0.5,
+   "tried": "24 new best models since 2024: 22 were matched by another lab, after 2.3 months on average",
+   "margin": [
+    [
+     2026,
+     -0.21
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rivals",
+    "what": "free models follow the best by months and cost almost nothing"
+   },
+   "trend": -1,
+   "basis": "derived",
+   "source": "Epoch AI, Capabilities Index, 289 models up to 21 Dec 2026; months worked out by the author of this file",
+   "url": "https://epoch.ai/data/eci_scores.csv",
+   "year": 2026,
+   "also": [
+    {
+     "what": "share: free models 4% of the money but 19% of the use; with xAI just under 5%",
+     "source": "Menlo Ventures, spending of firms on AI models, Nov 2026 (Menlo is an investor in Anthropic)",
+     "url": "https://menlovc.com/wp-content/uploads/2026/11/menlo_ventures_enterprise_ai_report-2026-110326.pdf",
+     "basis": "measured"
+    },
+    {
+     "what": "years: months, not years, in every case since 2024",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "the middle value is 1.9 months, the longest lead 5.5; the two not yet matched are ten days old or less; in 2026 the mean was 1.7 months. Before 2024 GPT-4 stayed alone for 11.6 months",
+     "source": "Epoch AI, Capabilities Index, 289 models up to 21 Dec 2026; months worked out by the author of this file",
+     "url": "https://epoch.ai/data/eci_scores.csv",
+     "basis": "derived"
+    },
+    {
+     "what": "months behind the best at their newest top model: Moonshot 6.0, Tencent 6.4, Meta 5.7, DeepSeek 7.4, Alibaba 8.4, Z.ai 8.6, Amazon 8.9, Mistral 9.4 to 10.6",
+     "source": "Epoch AI, Capabilities Index, 289 models up to 21 Dec 2026; months worked out by the author of this file",
+     "url": "https://epoch.ai/data/eci_scores.csv",
+     "basis": "derived"
+    },
+    {
+     "what": "margin: the project's own estimate for the smaller labs together (minus 12.4 of 58.7bn dollars)",
+     "source": "own project, chain/peak.json",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "error: each score has an error of about four points either way, which is two to three months at today's pace; with it the months run from 3 to 7 for Meta, 5 to 8 for Moonshot, 6 to 8 for Tencent, 6 to 10 for DeepSeek, 7 to 8 for Alibaba, 9 to 11 for Z.ai",
+     "source": "Epoch AI, Capabilities Index, 289 models up to 21 Dec 2026; months worked out by the author of this file",
+     "url": "https://epoch.ai/data/eci_scores.csv",
+     "basis": "derived"
+    }
+   ]
+  },
+  {
+   "id": "cxmt",
+   "kinds": [
+    "licence",
+    "scale"
+   ],
+   "says": "China's state paid for years of losses until it worked",
+   "rivals": {
+    "n": 3,
+    "who": "Samsung, SK hynix, Micron",
+    "share": 0.095,
+    "shareOf": "main memory, second quarter 2026",
+    "shareBasis": "measured"
+   },
+   "years": 5,
+   "tried": "It lost nearly two dollars for each dollar sold in 2023, and kept 79 cents three years later",
+   "margin": [
+    [
+     2023,
+     -1.883
+    ],
+    [
+     2024,
+     -0.253
+    ],
+    [
+     2025,
+     0.172
+    ],
+    [
+     2026,
+     0.794
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rules",
+    "what": "America's bans keep the finest machines away from it"
+   },
+   "trend": 1,
+   "basis": "measured",
+   "source": "stockanalysis.com, CXMT",
+   "url": "https://stockanalysis.com/quote/sha/688825/financials/",
+   "year": 2026,
+   "also": [
+    {
+     "what": "share",
+     "source": "Korea Herald Business, main memory in the second quarter of 2026",
+     "url": "https://biz.heraldcorp.com/article/10866656",
+     "basis": "measured"
+    },
+    {
+     "what": "years: CXMT itself needed about ten",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: 2026 is the 12 months to September",
+     "source": "stockanalysis.com, CXMT",
+     "url": "https://stockanalysis.com/quote/sha/688825/financials/",
+     "basis": "measured"
+    },
+    {
+     "what": "it builds ten factories to open within two years",
+     "source": "TrendForce, 11 Nov 2026",
+     "url": "https://www.trendforce.com/news/2026/11/11/news-dram-godfather-kau-rejects-tsmc-dram-rumors-warns-of-supply-glut-as-cxmts-10-fabs-ramp-up-within-2-years/",
+     "basis": "judged"
+    },
+    {
+     "what": "stacked memory for AI chips: made in numbers since November 2026, about 40 of 100 pieces are good",
+     "source": "TrendForce, 21 Dec 2026, quoting Reuters",
+     "url": "https://www.trendforce.com/news/2026/12/21/news-chinas-hbm-push-faces-new-hurdles-as-u-s-senate-backs-match-act-targeting-tc-and-hybrid-bonders/",
+     "basis": "measured"
+    },
+    {
+     "what": "SK hynix gets about 70 of 100 good; China is so short of stacked memory that smugglers hide Korean pieces inside server parts",
+     "source": "TrendForce, 3 Nov 2026, quoting The Information and Reuters",
+     "url": "https://www.trendforce.com/news/2026/11/03/news-china-reportedly-obtains-smuggled-hbm-via-server-packages-huawei-960dt-faces-domestic-hbm-shortage/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "openai",
+   "kinds": [
+    "name"
+   ],
+   "says": "everyone knows its name, but rivals are one click away",
+   "rivals": {
+    "n": 4,
+    "who": "Google, Anthropic, Meta, xAI",
+    "share": 0.556,
+    "shareOf": "visits to AI chat sites, November 2026",
+    "shareBasis": "measured"
+   },
+   "years": 1,
+   "tried": "Google's Gemini went from under 9% of visits to over a quarter in the year to May 2026",
+   "margin": [
+    [
+     2024,
+     -2.37
+    ],
+    [
+     2025,
+     -1.6
+    ],
+    [
+     2026,
+     -1.09
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rivals",
+    "what": "Google puts its helper into phones and into search"
+   },
+   "trend": -1,
+   "basis": "measured",
+   "source": "Crypto Briefing on Similarweb, Nov 2026",
+   "url": "https://cryptobriefing.com/chatgpt-generative-ai-web-traffic-share-56/",
+   "year": 2026,
+   "also": [
+    {
+     "what": "tried: 76% for ChatGPT in June 2025, 53% in May 2026; Gemini under 9% to 27%",
+     "source": "Similarweb",
+     "url": "https://aisearch.similarweb.com/blog/gen-ai-stats/",
+     "basis": "measured"
+    },
+    {
+     "what": "margin: 2024: costs of 12.48bn on sales of 3.7bn; 2025: operating loss of 20.92bn on 13.07bn",
+     "source": "Quartz on leaked audited accounts",
+     "url": "https://qz.com/openai-leaked-financials-losses-revenue-ipo-061626",
+     "basis": "derived"
+    },
+    {
+     "what": "margin: 2026 is the third quarter alone, 10.0bn of sales, 10.9bn of operating loss",
+     "source": "Unite.AI, 10 Nov 2026",
+     "url": "https://unite.ai/openai-quarterly-revenue-rises-about-50-as-operating-loss-widens",
+     "basis": "derived"
+    },
+    {
+     "what": "record AI models of this lab since January 2024: 13 matched by a rival, after 3.0 months on average, 5.5 at most; its two newest, of December 2026, are not yet matched",
+     "source": "Epoch AI, Capabilities Index, 289 models up to 21 Dec 2026; months worked out by the author of this file",
+     "url": "https://epoch.ai/data/eci_scores.csv",
+     "basis": "derived"
+    },
+    {
+     "what": "trend: 66% of visits in December 2025, 55.6% in November 2026",
+     "source": "Crypto Briefing on Similarweb",
+     "url": "https://cryptobriefing.com/chatgpt-generative-ai-web-traffic-share-56/",
+     "basis": "measured"
+    },
+    {
+     "what": "years: Gemini took a quarter of the visits within one year",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    }
+   ]
+  },
+  {
+   "id": "optical-links",
+   "kinds": [
+    "know-how",
+    "scale"
+   ],
+   "says": "few can line up laser and glass fine enough, cheaply",
+   "rivals": {
+    "n": 4,
+    "who": "Innolight, Eoptolink, Coherent, Lumentum",
+    "share": 0.6,
+    "shareOf": "sales of such parts, by Chinese makers, 2025",
+    "shareBasis": "measured"
+   },
+   "years": 3,
+   "tried": "Western makers could not replace the Chinese ones within one to two years, says Counterpoint (2026)",
+   "margin": [
+    [
+     2015,
+     0.053
+    ],
+    [
+     2025,
+     0.356
+    ],
+    [
+     2026,
+     0.392
+    ]
+   ],
+   "marginIs": "before tax, of Innolight",
+   "wears": {
+    "by": "technology",
+    "what": "the light parts move into the chip's own package"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "Counterpoint, 2026",
+   "url": "https://counterpointresearch.com/en/insights/fcc-china-ban-ai-component",
+   "year": 2026,
+   "also": [
+    {
+     "what": "years: Innolight rose within ten",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: earnings before tax over sales",
+     "source": "companiesmarketcap.com",
+     "url": "https://companiesmarketcap.com/zhongji-innolight/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "xai",
+   "kinds": [
+    "money"
+   ],
+   "says": "giant computers, built fast; its model trails by five months",
+   "rivals": {
+    "n": 4,
+    "who": "OpenAI, Anthropic, Google, Meta",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 1,
+   "tried": "Its best model of August 2026 matched what others had shown five months before",
+   "margin": [
+    [
+     2026,
+     0.057
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rivals",
+    "what": "others learn faster; it now rents its computers to one of them"
+   },
+   "trend": -1,
+   "basis": "derived",
+   "source": "Epoch AI, Capabilities Index, 289 models up to 21 Dec 2026; months worked out by the author of this file",
+   "url": "https://epoch.ai/data/eci_scores.csv",
+   "year": 2026,
+   "also": [
+    {
+     "what": "margin: third quarter of 2026, 0.431 of 7.560bn; about 5bn of it is rent from Anthropic",
+     "source": "US SEC, SpaceX quarterly report",
+     "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm",
+     "basis": "derived"
+    },
+    {
+     "what": "years: several labs passed it within months",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "trend: 2.8 months behind in July 2025, 6.9 in July 2026, 5.3 in August 2026",
+     "source": "Epoch AI, Capabilities Index, 289 models up to 21 Dec 2026; months worked out by the author of this file",
+     "url": "https://epoch.ai/data/eci_scores.csv",
+     "basis": "derived"
+    },
+    {
+     "what": "5.3 months; each score has an error of about four points either way, which is two to three months at today's pace; with it the months run from 5 to 8",
+     "source": "Epoch AI, Capabilities Index, 289 models up to 21 Dec 2026; months worked out by the author of this file",
+     "url": "https://epoch.ai/data/eci_scores.csv",
+     "basis": "derived"
+    }
+   ]
+  },
+  {
+   "id": "amd",
+   "kinds": [
+    "know-how",
+    "licence"
+   ],
+   "says": "one of few allowed to make Intel's kind of chip",
+   "rivals": {
+    "n": 3,
+    "who": "NVIDIA, Intel, Arm's family",
+    "share": 0.355,
+    "shareOf": "server chips of Intel's kind, third quarter 2026",
+    "shareBasis": "measured"
+   },
+   "years": 5,
+   "tried": "In AI chips it is itself the one who tries: 4% of the computing power in mid-2026",
+   "margin": [
+    [
+     2005,
+     0.04
+    ],
+    [
+     2015,
+     -0.121
+    ],
+    [
+     2025,
+     0.107
+    ],
+    [
+     2026,
+     0.177
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "technology",
+    "what": "clouds design their own Arm chips"
+   },
+   "trend": 1,
+   "basis": "measured",
+   "source": "Mercury Research, in TechSpot, third quarter of 2026",
+   "url": "https://www.techspot.com/news/114552-intel-stages-surprise-desktop-cpu-comeback-amd-market.html",
+   "year": 2026,
+   "also": [
+    {
+     "what": "tried: 4% of AI computing power in the second quarter of 2026",
+     "source": "Epoch AI, share of AI computing power shipped, by designer",
+     "url": "https://epoch.ai/graphs/ai-chip-market-share-by-designer",
+     "basis": "measured"
+    },
+    {
+     "what": "years: AMD itself needed about eight to win a quarter from Intel; the clouds went round both with chips of their own",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: operating income over sales, worked out from the company reports (12 months to September 2026: 0.177)",
+     "source": "US SEC, company facts",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000002488/us-gaap/OperatingIncomeLoss.json",
+     "basis": "derived"
+    },
+    {
+     "what": "margin of the oldest year, from the annual report of that time",
+     "source": "US SEC, annual report",
+     "url": "https://www.sec.gov/Archives/edgar/data/2488/000119312506040130/d10k.htm",
+     "basis": "derived"
+    },
+    {
+     "what": "trend: up 7.7 points within a year",
+     "source": "Mercury Research, in TechSpot, third quarter of 2026",
+     "url": "https://www.techspot.com/news/114552-intel-stages-surprise-desktop-cpu-comeback-amd-market.html",
+     "basis": "measured"
+    },
+    {
+     "what": "licence: AMD and Intel have let each other use their patents since 1976",
+     "source": "Wikipedia, Advanced Micro Devices",
+     "url": "https://en.wikipedia.org/wiki/Advanced_Micro_Devices",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "asml",
+   "kinds": [
+    "know-how",
+    "leaving"
+   ],
+   "says": "the only maker of machines that print the finest chips",
+   "rivals": {
+    "n": 0,
+    "who": "nobody; China has one test machine",
+    "share": 1.0,
+    "shareOf": "machines that print with extreme light, 2026",
+    "shareBasis": "measured"
+   },
+   "years": 15,
+   "tried": "Nikon gave up in 2008; China has a test machine, yet UBS expects none ready within ten years",
+   "margin": [
+    [
+     2005,
+     0.178
+    ],
+    [
+     2015,
+     0.249
+    ],
+    [
+     2025,
+     0.346
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rules",
+    "what": "a ban on more sales to China passed Congress and awaits a signature"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "TrendForce, 2 Sep 2026, quoting UBS and Reuters",
+   "url": "https://www.trendforce.com/news/2026/09/02/news-chinas-duv-could-reach-high-volume-production-in-2-5-years-euv-reportedly-unlikely-within-a-decade/",
+   "year": 2026,
+   "also": [
+    {
+     "what": "tried: Nikon walked away in 2008",
+     "source": "Tom's Hardware",
+     "url": "https://www.tomshardware.com/tech-industry/nikon-plans-to-undercut-asml-on-price-to-win-back-chipmaking-lithography-customers",
+     "basis": "measured"
+    },
+    {
+     "what": "years: ASML itself needed 18, from the first test machine in 2001 to chips for sale in 2019",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: operating income over sales, worked out from the company reports",
+     "source": "US SEC, company facts",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000937966/us-gaap/OperatingIncomeLoss.json",
+     "basis": "derived"
+    },
+    {
+     "what": "margin of the oldest year, from the annual report of that time",
+     "source": "US SEC, annual report",
+     "url": "https://www.sec.gov/Archives/edgar/data/937966/000115697306000117/u49738e20vf.htm",
+     "basis": "derived"
+    },
+    {
+     "what": "tried: China's test machine makes the light but had printed no chip by December 2025; its own goal is 2028",
+     "source": "Reuters, Dec 2025, in Prothom Alo",
+     "url": "https://en.prothomalo.com/international/china/w4eoqaw684",
+     "basis": "measured"
+    },
+    {
+     "what": "tried: UBS sees China where ASML stood in 2004, about 15 years before ASML's finest machines went into use",
+     "source": "TrendForce, 2 Sep 2026, quoting UBS and Reuters",
+     "url": "https://www.trendforce.com/news/2026/09/02/news-chinas-duv-could-reach-high-volume-production-in-2-5-years-euv-reportedly-unlikely-within-a-decade/",
+     "basis": "judged"
+    },
+    {
+     "what": "older machines: China began to build its own of the simpler kind in 2026, about five this year and twenty next",
+     "source": "TrendForce, 28 Jul 2026",
+     "url": "https://www.trendforce.com/news/2026/07/28/news-china-reportedly-starts-mass-producing-immersion-duv-tools-smic-hua-hong-cxmt-deliveries-expected-this-year/",
+     "basis": "measured"
+    },
+    {
+     "what": "it depends itself: only Carl Zeiss SMT makes its mirrors and limits how many machines it can build; ASML owns 24.9% of it",
+     "source": "US SEC, annual report of ASML for 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/937966/000162828026011378/asml-20251231.htm",
+     "basis": "measured"
+    },
+    {
+     "what": "it cannot build enough: even with 30% more each year, orders for 2027 and 2028 are larger than what it can make",
+     "source": "TrendForce, 14 Oct 2026, quoting Reuters",
+     "url": "https://www.trendforce.com/news/2026/10/14/news-asml-warns-of-2027-28-supply-shortfall-despite-planned-30-annual-capacity-hikes-pricing-impact-starts-in-2027/",
+     "basis": "measured"
+    },
+    {
+     "what": "wears: the House of Representatives voted 331 to 0 on 21 December 2026, the Senate before it; the president has not said whether to sign, and unsigned it may lapse on 3 January",
+     "source": "TrendForce, 22 Dec 2026, quoting Reuters",
+     "url": "https://www.trendforce.com/news/2026/12/22/news-u-s-house-passes-chip-export-bill-taiwans-asic-ai-server-and-foundry-orders-face-potential-shifts/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "chip-packing",
+   "kinds": [
+    "scale"
+   ],
+   "says": "every chip needs it, yet many can do it",
+   "rivals": {
+    "n": 5,
+    "who": "ASE, Amkor, JCET, Tongfu, TSMC itself",
+    "share": 0.45,
+    "shareOf": "sales of the ten biggest packers, held by ASE, 2024",
+    "shareBasis": "derived"
+   },
+   "years": 3,
+   "tried": "China's HT-Tech grew by 26% in 2024 while the leader, ASE, stood still",
+   "margin": [
+    [
+     2005,
+     0.069
+    ],
+    [
+     2015,
+     0.087
+    ],
+    [
+     2025,
+     0.078
+    ]
+   ],
+   "marginIs": "operating, of ASE",
+   "wears": {
+    "by": "technology",
+    "what": "TSMC packs the dearest AI chips itself"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "TrendForce, 13 May 2025",
+   "url": "https://www.trendforce.com/presscenter/news/20250513-12577.html",
+   "year": 2025,
+   "also": [
+    {
+     "what": "years: Chinese makers rose to third place within ten",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: operating income over sales, worked out from the company reports",
+     "source": "US SEC, company facts",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001122411/ifrs-full/ProfitLossFromOperatingActivities.json",
+     "basis": "derived"
+    },
+    {
+     "what": "margin of the oldest year, from the annual report of that time",
+     "source": "US SEC, annual report",
+     "url": "https://www.sec.gov/Archives/edgar/data/1122411/000095010306001533/dp02625_20f.htm",
+     "basis": "derived"
+    },
+    {
+     "what": "share: 18.54 of 41.56bn dollars",
+     "source": "TrendForce, 13 May 2025",
+     "url": "https://www.trendforce.com/presscenter/news/20250513-12577.html",
+     "basis": "derived"
+    },
+    {
+     "what": "in 2026 all are full and ASE raised its prices by more than 20%: a shortage, not a wall",
+     "source": "TrendForce, 1 Jul 2026",
+     "url": "https://www.trendforce.com/news/2026/07/01/news-ase-reportedly-raises-advanced-packaging-quotes-by-more-than-20-in-latest-ai-driven-price-hike/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "applied-materials",
+   "kinds": [
+    "know-how",
+    "leaving"
+   ],
+   "says": "its machines lay down layers only atoms thick",
+   "rivals": {
+    "n": 4,
+    "who": "Lam Research, Tokyo Electron, NAURA, Piotech",
+    "share": 0.14,
+    "shareOf": "all machines that make chips, 2026",
+    "shareBasis": "judged"
+   },
+   "years": 8,
+   "tried": "In 2025 China's makers supplied over 40% of China's own coating and carving machines",
+   "margin": [
+    [
+     2007,
+     0.244
+    ],
+    [
+     2015,
+     0.175
+    ],
+    [
+     2025,
+     0.292
+    ],
+    [
+     2026,
+     0.322
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rules",
+    "what": "bans make China buy from its own makers"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "TrendForce, 12 Jan 2026, on the China Semiconductor Industry Association",
+   "url": "https://www.trendforce.com/news/2026/01/12/news-chinas-domestic-chip-equipment-adoption-beats-2025-target-at-35-led-by-naura-amec/",
+   "year": 2026,
+   "also": [
+    {
+     "what": "years: China's makers needed twenty years to get this far",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: operating income over sales, worked out from the company reports (its years end in October; 2026: 0.322)",
+     "source": "US SEC, company facts",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000006951/us-gaap/OperatingIncomeLoss.json",
+     "basis": "derived"
+    },
+    {
+     "what": "two giants tried to become one: Applied and Tokyo Electron planned to merge in 2013; America's objections ended it in 2015",
+     "source": "Wikipedia, Applied Materials",
+     "url": "https://en.wikipedia.org/wiki/Applied_Materials",
+     "basis": "measured"
+    },
+    {
+     "what": "share: 26.1bn dollars of machines in the year to October 2026; the 182bn for the world are a forecast of SEMI, taken from the project's research",
+     "source": "US SEC, annual report of Applied Materials",
+     "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/amat-20261025.htm",
+     "basis": "derived"
+    }
+   ]
+  },
+  {
+   "id": "fabs",
+   "kinds": [
+    "scale"
+   ],
+   "says": "many can print older chips; the finest went to TSMC",
+   "rivals": {
+    "n": 6,
+    "who": "Samsung, SMIC, UMC, GlobalFoundries, Hua Hong",
+    "share": 0.26,
+    "shareOf": "chips made to order by all but TSMC, third quarter 2026",
+    "shareBasis": "derived"
+   },
+   "years": 4,
+   "tried": "GlobalFoundries gave up the race for finer chips in 2018; it had become too dear",
+   "margin": [
+    [
+     2005,
+     -0.081
+    ],
+    [
+     2015,
+     0.075
+    ],
+    [
+     2024,
+     0.222
+    ],
+    [
+     2025,
+     0.185
+    ],
+    [
+     2026,
+     0.215
+    ]
+   ],
+   "marginIs": "operating, of UMC",
+   "wears": {
+    "by": "rivals",
+    "what": "China builds many new factories for older chips"
+   },
+   "trend": -1,
+   "basis": "measured",
+   "source": "TrendForce, chips made to order in the third quarter of 2026",
+   "url": "https://www.trendforce.com/presscenter/news/20261210-13349.html",
+   "year": 2026,
+   "also": [
+    {
+     "what": "tried",
+     "source": "Wikipedia, GlobalFoundries",
+     "url": "https://en.wikipedia.org/wiki/GlobalFoundries",
+     "basis": "measured"
+    },
+    {
+     "what": "years: a factory for older chips stands in three and needs customers",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: operating income over sales, worked out from the company reports",
+     "source": "US SEC, company facts",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001033767/ifrs-full/ProfitLossFromOperatingActivities.json",
+     "basis": "derived"
+    },
+    {
+     "what": "margin of the oldest year, from the annual report of that time",
+     "source": "US SEC, annual report",
+     "url": "https://www.sec.gov/Archives/edgar/data/1033767/000119312506135432/d20f.htm",
+     "basis": "derived"
+    },
+    {
+     "what": "margin 2025 and 2026 (last twelve months to September): 43.85 of 237.55 and 57.03 of 265.82bn Taiwan dollars",
+     "source": "StockAnalysis, yearly accounts of UMC",
+     "url": "https://stockanalysis.com/stocks/umc/financials/",
+     "basis": "derived",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "lam-research",
+   "kinds": [
+    "know-how",
+    "leaving"
+   ],
+   "says": "carves holes far deeper than they are wide",
+   "rivals": {
+    "n": 4,
+    "who": "Tokyo Electron, Applied Materials, AMEC, Hitachi",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 8,
+   "tried": "China's AMEC, founded in 2004, has sold SMIC at least 800 machines and supplies TSMC too",
+   "margin": [
+    [
+     2005,
+     0.26
+    ],
+    [
+     2015,
+     0.15
+    ],
+    [
+     2025,
+     0.32
+    ],
+    [
+     2026,
+     0.353
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rules",
+    "what": "bans make China buy from its own makers"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "TrendForce, 19 May 2026",
+   "url": "https://www.trendforce.com/news/2026/05/19/news-chinas-amec-reportedly-produces-some-of-the-most-advanced-etching-tools-smic-purchased-800-machines/",
+   "year": 2026,
+   "also": [
+    {
+     "what": "margin: operating income over sales, worked out from the company reports (its years end in June; 2026: 0.353)",
+     "source": "US SEC, company facts",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000707549/us-gaap/OperatingIncomeLoss.json",
+     "basis": "derived"
+    },
+    {
+     "what": "margin of the oldest year, from the annual report of that time",
+     "source": "US SEC, annual report",
+     "url": "https://www.sec.gov/Archives/edgar/data/707549/000089161805000627/f11836e10vk.htm",
+     "basis": "derived"
+    },
+    {
+     "what": "tried: China's makers supply over 40% of the carving and coating machines China buys",
+     "source": "TrendForce, 12 Jan 2026, on the China Semiconductor Industry Association",
+     "url": "https://www.trendforce.com/news/2026/01/12/news-chinas-domestic-chip-equipment-adoption-beats-2025-target-at-35-led-by-naura-amec/",
+     "basis": "measured"
+    },
+    {
+     "what": "34% of its machines went to China in the year to June 2026",
+     "source": "US SEC, annual report of Lam Research",
+     "url": "https://www.sec.gov/Archives/edgar/data/707549/000070754926000037/lrcx-20260628.htm",
+     "basis": "measured"
+    },
+    {
+     "what": "years: AMEC needed about twenty to reach the halls of SMIC and TSMC",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    }
+   ]
+  },
+  {
+   "id": "chip-substrates",
+   "kinds": [
+    "know-how",
+    "scale"
+   ],
+   "says": "many press the boards; one food company makes the film",
+   "rivals": {
+    "n": 5,
+    "who": "Unimicron, Ibiden, Nan Ya, Shinko, Kinsus",
+    "share": 0.75,
+    "shareOf": "boards for big chips, held by three makers, 2026",
+    "shareBasis": "judged"
+   },
+   "years": 5,
+   "tried": "Sekisui tried to make the film too; it holds a few percent, the food company Ajinomoto about 95% (2026)",
+   "margin": [
+    [
+     2005,
+     0.081
+    ],
+    [
+     2015,
+     0.094
+    ],
+    [
+     2025,
+     0.142
+    ],
+    [
+     2026,
+     0.247
+    ]
+   ],
+   "marginIs": "before tax, of Ibiden",
+   "wears": {
+    "by": "technology",
+    "what": "glass boards could replace the film-covered ones"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "Tom's Hardware, 2026",
+   "url": "https://www.tomshardware.com/tech-industry/semiconductors/the-state-of-abf-substrates-in-data-center-silicon-in-2026-solving-the-supply-crunch-and-material-wall-beneath-every-ai-accelerator",
+   "year": 2026,
+   "also": [
+    {
+     "what": "says: the special glass cloth is about 90% from one firm too, Nittobo",
+     "source": "heise online, 2026",
+     "url": "https://www.heise.de/en/news/Chip-carrier-shortage-Shortage-of-processors-and-graphics-cards-looms-11174896.html",
+     "basis": "measured"
+    },
+    {
+     "what": "years: a board factory takes three, a new film far longer",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: earnings before tax over sales (last 12 months: 0.247)",
+     "source": "companiesmarketcap.com",
+     "url": "https://companiesmarketcap.com/ibiden/operating-margin/",
+     "basis": "measured"
+    },
+    {
+     "what": "share: Unimicron, Ibiden and Shinko, by most estimates; the film maker Ajinomoto raised its price by about 30% in summer 2026",
+     "source": "Tom's Hardware, 2026",
+     "url": "https://www.tomshardware.com/tech-industry/semiconductors/the-state-of-abf-substrates-in-data-center-silicon-in-2026-solving-the-supply-crunch-and-material-wall-beneath-every-ai-accelerator",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "tokyo-electron",
+   "kinds": [
+    "know-how",
+    "leaving"
+   ],
+   "says": "coats nearly every disc that ASML's machines print",
+   "rivals": {
+    "n": 4,
+    "who": "Applied Materials, Lam Research, SCREEN, NAURA",
+    "share": 1.0,
+    "shareOf": "coating machines beside the finest printing machines, by its own estimate, 2026",
+    "shareBasis": "measured"
+   },
+   "years": 8,
+   "tried": "Nearly all coating machines beside ASML's finest are its own; China's Kingsemi tries, and lost money in summer 2026",
+   "margin": [
+    [
+     2005,
+     0.088
+    ],
+    [
+     2015,
+     0.142
+    ],
+    [
+     2025,
+     0.29
+    ],
+    [
+     2026,
+     0.322
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rules",
+    "what": "bans make China buy from its own makers"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "Tokyo Electron, Integrated Report 2026",
+   "url": "https://www.tel.com/ir/library/ar/g4alje00000000pq-att/ir2026_all_en.pdf",
+   "year": 2026,
+   "also": [
+    {
+     "what": "years: nobody has shaken it there in twenty",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: earnings before tax over sales (last 12 months: 0.322)",
+     "source": "companiesmarketcap.com",
+     "url": "https://companiesmarketcap.com/tokyo-electron/operating-margin/",
+     "basis": "measured"
+    },
+    {
+     "what": "tried: Kingsemi of China lost 63 million yuan in the third quarter of 2026",
+     "source": "TrendForce, 4 Nov 2026",
+     "url": "https://www.trendforce.com/news/2026/11/04/news-chinas-chip-tool-3q26-earnings-diverge-naura-sales-up-just-1-acm-profit-sinks-86-whats-behind-the-divide/",
+     "basis": "measured"
+    },
+    {
+     "what": "share: this is only one of its machines; in others it is first to third",
+     "source": "Tokyo Electron, Integrated Report 2026",
+     "url": "https://www.tel.com/ir/library/ar/g4alje00000000pq-att/ir2026_all_en.pdf",
+     "basis": "measured"
+    },
+    {
+     "what": "a second source says nearly 100%",
+     "source": "TrendForce, 28 June 2024",
+     "url": "https://www.trendforce.com/news/2024/06/28/news-japanese-equipment-giant-tel-emerges-as-major-winner-as-euv-orders-surge/",
+     "basis": "measured"
+    },
+    {
+     "what": "rules: the law that passed Congress on 21 December 2026 asks America's allies to limit such sales to China too; it awaits a signature",
+     "source": "TrendForce, 22 Dec 2026, quoting Reuters",
+     "url": "https://www.trendforce.com/news/2026/12/22/news-u-s-house-passes-chip-export-bill-taiwans-asic-ai-server-and-foundry-orders-face-potential-shifts/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "design-software",
+   "kinds": [
+    "know-how",
+    "leaving",
+    "learning"
+   ],
+   "says": "hardly a chip is drawn without one of three firms",
+   "rivals": {
+    "n": 3,
+    "who": "Synopsys, Cadence, Siemens; Empyrean in China",
+    "share": 0.85,
+    "shareOf": "software for drawing chips, held by three firms, 2025",
+    "shareBasis": "measured"
+   },
+   "years": 12,
+   "tried": "China's Empyrean, begun in 2009 with state money, held 6% of China's own market in 2024",
+   "margin": [
+    [
+     2005,
+     0.089
+    ],
+    [
+     2015,
+     0.168
+    ],
+    [
+     2025,
+     0.282
+    ]
+   ],
+   "marginIs": "operating, of Cadence",
+   "wears": {
+    "by": "technology",
+    "what": "AI starts to draw chips; China writes its own software"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "SemiAnalysis, May 2026",
+   "url": "https://newsletter.semianalysis.com/p/eda-market-primer",
+   "year": 2026,
+   "also": [
+    {
+     "what": "tried: founded 2009, paid by state funds; 6% of China's market in April 2024, fourth there",
+     "source": "Wikipedia, Empyrean Technology",
+     "url": "https://en.wikipedia.org/wiki/Empyrean_Technology",
+     "basis": "measured",
+     "year": 2024
+    },
+    {
+     "what": "ground: America's ban of May 2025, lifted in July 2025 in exchange for rare earths",
+     "source": "Tom's Hardware",
+     "url": "https://www.tomshardware.com/tech-industry/semiconductors/white-house-lifts-chip-design-export-ban-on-china-in-exchange-for-rare-earth-materials-compromise-export-licences-for-eda-software-sales-no-longer-required",
+     "basis": "measured"
+    },
+    {
+     "what": "years: China's makers have tried for fifteen",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: operating income over sales, worked out from the company reports",
+     "source": "US SEC, company facts",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000813672/us-gaap/OperatingIncomeLoss.json",
+     "basis": "derived"
+    },
+    {
+     "what": "margin of the oldest year, from the annual report of that time",
+     "source": "US SEC, annual report",
+     "url": "https://www.sec.gov/Archives/edgar/data/813672/000095013406004749/f13503e10vk.htm",
+     "basis": "derived"
+    },
+    {
+     "what": "leaving: over 95% of customers stay each year, 99% for the last checking programs",
+     "source": "SemiAnalysis, 21 May 2026",
+     "url": "https://newsletter.semianalysis.com/p/eda-market-primer",
+     "basis": "measured"
+    },
+    {
+     "what": "share: another count makes it 74% (31, 30 and 13) in 2024, before Synopsys bought Ansys",
+     "source": "TrendForce, June 2025",
+     "url": "https://www.trendforce.com/news/2025/06/02/news-china-revenue-at-risk-as-u-s-curbs-slam-eda-giants-impact-on-synopsys-cadence-and-more/",
+     "basis": "measured",
+     "year": 2024
+    }
+   ]
+  },
+  {
+   "id": "kla",
+   "kinds": [
+    "know-how",
+    "learning"
+   ],
+   "says": "finds flaws far too small for the eye",
+   "rivals": {
+    "n": 4,
+    "who": "Applied Materials, Hitachi, Onto, Lasertec",
+    "share": 0.738,
+    "shareOf": "machines that check chips, 2025",
+    "shareBasis": "measured"
+   },
+   "years": 10,
+   "tried": "Its next rival, Applied Materials, holds 9.8%; China made only a quarter of its own checking machines in 2025",
+   "margin": [
+    [
+     2005,
+     0.262
+    ],
+    [
+     2015,
+     0.235
+    ],
+    [
+     2025,
+     0.394
+    ],
+    [
+     2026,
+     0.417
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rules",
+    "what": "bans make China build its own checking machines"
+   },
+   "trend": 1,
+   "basis": "measured",
+   "source": "24/7 Wall St, 4 May 2026",
+   "url": "https://247wallst.com/technology-3/2026/05/04/kla-is-gaining-share-as-ai-chip-complexity-drives-up-yield-costs/",
+   "year": 2026,
+   "also": [
+    {
+     "what": "years: checking machines are where China trails most, after printing",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: operating income over sales, worked out from the company reports (its years end in June; 2026: 0.417)",
+     "source": "US SEC, company facts",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000319201/us-gaap/OperatingIncomeLoss.json",
+     "basis": "derived"
+    },
+    {
+     "what": "margin of the oldest year, from the annual report of that time",
+     "source": "US SEC, annual report",
+     "url": "https://www.sec.gov/Archives/edgar/data/319201/000119312507014655/d10k.htm",
+     "basis": "derived"
+    },
+    {
+     "what": "trend: 72.6% in 2024",
+     "source": "24/7 Wall St",
+     "url": "https://247wallst.com/technology-3/2026/05/04/kla-is-gaining-share-as-ai-chip-complexity-drives-up-yield-costs/",
+     "basis": "measured"
+    },
+    {
+     "what": "tried: China's own machines are 25% for checking, 18% for printing, over 40% for carving",
+     "source": "TrendForce, 12 Jan 2026, on the China Semiconductor Industry Association",
+     "url": "https://www.trendforce.com/news/2026/01/12/news-chinas-domestic-chip-equipment-adoption-beats-2025-target-at-35-led-by-naura-amec/",
+     "basis": "measured"
+    },
+    {
+     "what": "it says itself: 3.6 points more since 2021 and about seven times the next rival",
+     "source": "KLA, call of 29 Apr 2026, in The Motley Fool",
+     "url": "https://www.fool.com/earnings/call-transcripts/2026/04/29/kla-klac-q3-2026-earnings-call-transcript/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "silicon-wafers",
+   "kinds": [
+    "know-how",
+    "scale"
+   ],
+   "says": "flawless discs take decades to learn; China is learning fast",
+   "rivals": {
+    "n": 6,
+    "who": "Shin-Etsu, SUMCO, GlobalWafers, Siltronic, SK Siltron; Eswin in China",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 5,
+   "tried": "China's makers went from 3% of the world's capacity in 2020 to about 28% in 2025",
+   "margin": [
+    [
+     2015,
+     0.004
+    ],
+    [
+     2022,
+     0.279
+    ],
+    [
+     2025,
+     -0.008
+    ],
+    [
+     2026,
+     -0.122
+    ]
+   ],
+   "marginIs": "before tax, of Siltronic",
+   "wears": {
+    "by": "rivals",
+    "what": "China's makers build new factories for discs faster than anyone else"
+   },
+   "trend": -1,
+   "basis": "measured",
+   "source": "Bernstein, in Nikkei Asia and KrASIA, 9 May 2026",
+   "url": "https://kr-asia.com/china-targets-70-advanced-domestic-silicon-wafer-use-by-2026",
+   "year": 2026,
+   "also": [
+    {
+     "what": "capacity for the large discs; how much of it is used and how good the discs are is another matter, says Bernstein",
+     "source": "KrASIA",
+     "url": "https://kr-asia.com/china-targets-70-advanced-domestic-silicon-wafer-use-by-2026",
+     "basis": "measured"
+    },
+    {
+     "what": "tried: SUMCO, the second biggest, lost 4.4bn yen from January to September 2026 and expects a loss for the year",
+     "source": "Quartr on SUMCO, Nov 2026",
+     "url": "https://quartr.com/events/sumco-corporation-3436-q3-2026_F9MgabgZ",
+     "basis": "measured"
+    },
+    {
+     "what": "SUMCO put off two new factories in April 2026",
+     "source": "TrendForce, 6 Apr 2026",
+     "url": "https://www.trendforce.com/news/2026/04/06/news-sumco-delays-construction-of-two-silicon-wafer-fabs-amid-market-shift/",
+     "basis": "measured"
+    },
+    {
+     "what": "years: China's makers needed about five to hold a quarter of the capacity",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: earnings before tax over sales (last 12 months: -0.122)",
+     "source": "companiesmarketcap.com",
+     "url": "https://companiesmarketcap.com/siltronic/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "smic",
+   "kinds": [
+    "licence"
+   ],
+   "says": "China's state wants China's chips made at home",
+   "rivals": {
+    "n": 4,
+    "who": "TSMC, Samsung, UMC, Hua Hong",
+    "share": 0.051,
+    "shareOf": "chips made to order, third quarter 2026",
+    "shareBasis": "measured"
+   },
+   "years": 5,
+   "tried": "Barred from ASML's finest machine, it still trails TSMC by years and throws away far more chips",
+   "margin": [
+    [
+     2005,
+     -0.072
+    ],
+    [
+     2015,
+     0.099
+    ],
+    [
+     2025,
+     0.155
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rules",
+    "what": "bans keep ASML's finest machines away from it"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "TrendForce, chips made to order in the third quarter of 2026",
+   "url": "https://www.trendforce.com/presscenter/news/20261210-13349.html",
+   "year": 2026,
+   "also": [
+    {
+     "what": "years: others in China are building the same",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: operating income over sales, worked out from the company reports",
+     "source": "US SEC, company facts",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001267482/ifrs-full/ProfitLossFromOperatingActivities.json",
+     "basis": "derived"
+    },
+    {
+     "what": "margin of the oldest year, from the annual report of that time",
+     "source": "US SEC, annual report",
+     "url": "https://www.sec.gov/Archives/edgar/data/1267482/000119312506138713/d20f.htm",
+     "basis": "derived"
+    },
+    {
+     "what": "tried: its order of 2018 was blocked; it has made 7-nanometre chips since 2021 without that machine and came close to the next kind in November 2025",
+     "source": "Wikipedia, SMIC",
+     "url": "https://en.wikipedia.org/wiki/Semiconductor_Manufacturing_International_Corporation",
+     "basis": "measured"
+    },
+    {
+     "what": "tried: far fewer good chips from each disc than TSMC",
+     "source": "Tom's Hardware, 5 May 2026",
+     "url": "https://www.tomshardware.com/tech-industry/huawei-expects-12-billion-in-ai-chip-revenue-this-year-as-nvidias-china-market-share-hits-zero",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "coreweave",
+   "kinds": [
+    "none"
+   ],
+   "says": "rents out NVIDIA's chips, bought with borrowed billions",
+   "rivals": {
+    "n": 8,
+    "who": "Nebius, SpaceX, Oracle, Lambda, the big three clouds",
+    "share": 0.022,
+    "shareOf": "rented computers (cloud), third quarter 2026",
+    "shareBasis": "derived"
+   },
+   "years": 1.5,
+   "tried": "SpaceX joined the ten biggest within a year; lenders get four times what CoreWeave's work earns (summer 2026)",
+   "margin": [
+    [
+     2023,
+     -0.061
+    ],
+    [
+     2024,
+     0.169
+    ],
+    [
+     2025,
+     -0.009
+    ],
+    [
+     2026,
+     0.002
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rivals",
+    "what": "everyone with money can buy the same chips"
+   },
+   "trend": -1,
+   "basis": "measured",
+   "source": "Synergy Research, clouds in the third quarter of 2026",
+   "url": "https://srgresearch.com/articles/cloud-market-growth-rate-surges-to-well-over-50-per-year-q3-revenues-reach-168-billion",
+   "year": 2026,
+   "also": [
+    {
+     "what": "years: SpaceX needed less than one",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: operating income over sales, worked out from the company reports",
+     "source": "US SEC, company facts",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001769628/us-gaap/OperatingIncomeLoss.json",
+     "basis": "derived"
+    },
+    {
+     "what": "tried: interest of 0.846bn dollars against 0.207bn earned from its work, on sales of 3.661bn, third quarter of 2026; margin 2026: January to September; share: 3.661 of 167.7bn",
+     "source": "US SEC, quarterly report of CoreWeave",
+     "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+     "basis": "derived"
+    }
+   ]
+  },
+  {
+   "id": "zeiss-smt",
+   "kinds": [
+    "know-how",
+    "learning"
+   ],
+   "says": "mirrors so smooth that ASML can buy them only here",
+   "rivals": {
+    "n": 0,
+    "who": "nobody; an institute in Changchun tries",
+    "share": 1.0,
+    "shareOf": "mirrors for machines with extreme light, 2026",
+    "shareBasis": "measured"
+   },
+   "years": 18,
+   "tried": "China's test machine of 2025 lags mostly because nobody there can make such mirrors",
+   "margin": [
+    [
+     2025,
+     0.13
+    ],
+    [
+     2026,
+     0.159
+    ]
+   ],
+   "marginIs": "before interest and tax, of the whole Zeiss group, years to September",
+   "wears": {
+    "by": "rules",
+    "what": "bans push China to learn to polish such mirrors"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "Reuters, Dec 2025, in Prothom Alo",
+   "url": "https://en.prothomalo.com/international/china/w4eoqaw684",
+   "year": 2025,
+   "also": [
+    {
+     "what": "years: ASML and Zeiss together needed about twenty",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: 1.552 of 11.896bn euros and 2.076 of 13.067bn; the mirror arm alone sold for 6.144bn, 22% more than the year before",
+     "source": "Zeiss, results 2025/26",
+     "url": "https://www.zeiss.com/corporate/en/about-zeiss/present/newsroom/press-releases/2026/end-of-year.html",
+     "basis": "derived"
+    },
+    {
+     "what": "it is ASML's only maker of mirrors and limits how many machines ASML can build",
+     "source": "US SEC, annual report of ASML for 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/937966/000162828026011378/asml-20251231.htm",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "chip-gases",
+   "kinds": [
+    "know-how",
+    "scale"
+   ],
+   "says": "must be purer than almost anything else on Earth",
+   "rivals": {
+    "n": 5,
+    "who": "Linde, Air Liquide, Air Products, Merck, Resonac",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 3,
+   "tried": "War closed the makers of half the world's neon in 2022; chip factories had already begun buying in China",
+   "margin": [
+    [
+     2005,
+     0.121
+    ],
+    [
+     2015,
+     0.156
+    ],
+    [
+     2025,
+     0.181
+    ]
+   ],
+   "marginIs": "before tax, of Air Liquide",
+   "wears": {
+    "by": "rivals",
+    "what": "China, which has the tungsten, makes ever more of the gases itself"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "Wikipedia, Neon",
+   "url": "https://en.wikipedia.org/wiki/Neon",
+   "year": 2022,
+   "also": [
+    {
+     "what": "tried: after neon became six times as dear in 2014, buyers turned to China",
+     "source": "Wikipedia, Neon",
+     "url": "https://en.wikipedia.org/wiki/Neon",
+     "basis": "measured"
+    },
+    {
+     "what": "wears: two Japanese makers with a quarter of the tungsten gas stop in 2026; the price in China tripled within a year; Chinese makers grow",
+     "source": "TrendForce, 12 Jun 2026",
+     "url": "https://www.trendforce.com/news/2026/06/12/news-key-semiconductor-gas-wf%e2%82%86-prices-reportedly-surge-over-200-in-china-as-supply-tightens-ahead-of-japan-output-cuts/",
+     "basis": "measured"
+    },
+    {
+     "what": "ground: war in the Gulf made helium more than 50% dearer in March 2026; a third of it comes from Qatar",
+     "source": "TrendForce, 27 Mar 2026",
+     "url": "https://www.trendforce.com/news/2026/03/27/news-iran-conflict-reportedly-drives-50-helium-spot-price-surge-samsung-sk-hynix-on-high-alert/",
+     "basis": "measured"
+    },
+    {
+     "what": "years: the project counts about ten makers and judges that a change takes a year and a half",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "tried: Ukraine made about half of the world's neon",
+     "source": "US International Trade Commission, 2022",
+     "url": "https://www.usitc.gov/publications/332/executive_briefings/ebot_decarlo_goodman_ukraine_neon_and_semiconductors.pdf",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "naura",
+   "kinds": [
+    "licence"
+   ],
+   "says": "America's bans and China's state send it buyers",
+   "rivals": {
+    "n": 5,
+    "who": "Applied Materials, Lam, Tokyo Electron, AMEC, Piotech",
+    "share": 0.6,
+    "shareOf": "heat furnaces on SMIC's lines for 28-nanometre chips, 2025",
+    "shareBasis": "measured"
+   },
+   "years": 5,
+   "tried": "China's own machines went from 25% to 35% of its purchases in 2025; another count says 21%",
+   "margin": [
+    [
+     2005,
+     0.107
+    ],
+    [
+     2015,
+     0.111
+    ],
+    [
+     2025,
+     0.149
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rules",
+    "what": "if the bans fell, American machines would come back"
+   },
+   "trend": 1,
+   "basis": "measured",
+   "source": "TrendForce, 12 Jan 2026, on the China Semiconductor Industry Association",
+   "url": "https://www.trendforce.com/news/2026/01/12/news-chinas-domestic-chip-equipment-adoption-beats-2025-target-at-35-led-by-naura-amec/",
+   "year": 2026,
+   "also": [
+    {
+     "what": "years: AMEC and Piotech stand beside it already",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: earnings before tax over sales",
+     "source": "companiesmarketcap.com",
+     "url": "https://companiesmarketcap.com/naura-technology-group/operating-margin/",
+     "basis": "measured"
+    },
+    {
+     "what": "tried: the other count: 16% in 2024, 21% in 2025",
+     "source": "TrendForce, 25 Nov 2026",
+     "url": "https://www.trendforce.com/news/2026/11/25/news-chinese-chip-tools-reportedly-match-80-90-of-korean-performance-30-cheaper-memory-fabs-fuel-growth/",
+     "basis": "measured"
+    },
+    {
+     "what": "its sales grew by only 1% in the third quarter of 2026, because foreign parts were missing",
+     "source": "TrendForce, 4 Nov 2026",
+     "url": "https://www.trendforce.com/news/2026/11/04/news-chinas-chip-tool-3q26-earnings-diverge-naura-sales-up-just-1-acm-profit-sinks-86-whats-behind-the-divide/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "photomasks",
+   "kinds": [
+    "know-how",
+    "scale"
+   ],
+   "says": "one wrong dot spoils every chip printed through it",
+   "rivals": {
+    "n": 3,
+    "who": "Tekscend, Dai Nippon Printing, Photronics",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 5,
+   "tried": "Tekscend alone holds 37.8% of the masks sold by independent makers (2024)",
+   "margin": [
+    [
+     2005,
+     0.133
+    ],
+    [
+     2015,
+     0.138
+    ],
+    [
+     2025,
+     0.245
+    ],
+    [
+     2026,
+     0.216
+    ]
+   ],
+   "marginIs": "operating, of Photronics",
+   "wears": {
+    "by": "rivals",
+    "what": "chip makers make more than half of all masks themselves"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "envalith.com on SEMI's study for 2024",
+   "url": "https://envalith.com/en/companies/429A/segments",
+   "year": 2024,
+   "also": [
+    {
+     "what": "years: the machines that write masks cost much and need skill",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: operating income over sales, worked out from the company reports (its years end in October)",
+     "source": "US SEC, company facts",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000810136/us-gaap/OperatingIncomeLoss.json",
+     "basis": "derived"
+    },
+    {
+     "what": "margin of the oldest year, from the annual report of that time",
+     "source": "US SEC, annual report",
+     "url": "https://www.sec.gov/Archives/edgar/data/810136/000081013606000009/plab_10k-2005.htm",
+     "basis": "derived"
+    },
+    {
+     "what": "wears: most of the money for masks is again earned by the chip makers' own shops; that has been stable of late",
+     "source": "US SEC, annual report of Photronics, 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/810136/000114036126048501/ef20083462_10k.htm",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "photoresist",
+   "kinds": [
+    "know-how",
+    "leaving"
+   ],
+   "says": "three Japanese firms make nine tenths of the finest",
+   "rivals": {
+    "n": 3,
+    "who": "JSR, Tokyo Ohka, Shin-Etsu; Dongjin in Korea",
+    "share": 0.9,
+    "shareOf": "light-sensitive paint for the finest chips, 2025",
+    "shareBasis": "measured"
+   },
+   "years": 8,
+   "tried": "Korea began after Japan's limits of 2019, and still buys the finest from Japan",
+   "margin": [
+    [
+     2005,
+     0.091
+    ],
+    [
+     2015,
+     0.151
+    ],
+    [
+     2025,
+     0.213
+    ]
+   ],
+   "marginIs": "before tax, of Tokyo Ohka",
+   "wears": {
+    "by": "rivals",
+    "what": "Korea and China pay to make their own"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "Digital Today, Korea, on QYResearch",
+   "url": "https://www.digitaltoday.co.kr/en/view/34628/japans-materials-grip-strengthens-in-2-nanometre-era",
+   "year": 2026,
+   "also": [
+    {
+     "what": "years: Korea started in 2019 and is not there",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: earnings before tax over sales",
+     "source": "companiesmarketcap.com",
+     "url": "https://companiesmarketcap.com/tokyo-ohka-kogyo/operating-margin/",
+     "basis": "measured"
+    },
+    {
+     "what": "the three raised their prices by 15% in October 2026, and buyers wait four months at JSR",
+     "source": "TrendForce, 1 Dec 2026",
+     "url": "https://www.trendforce.com/news/2026/12/01/breaking-photoresist-supply-squeeze-threatens-chinas-advanced-node-push-as-jsr-lead-times-reportedly-hit-4-months/",
+     "basis": "measured"
+    },
+    {
+     "what": "leaving: when one raw material in it changes, Samsung and SK hynix test the paint anew for about a year",
+     "source": "TrendForce, 24 Apr 2026, quoting The Elec",
+     "url": "https://www.trendforce.com/news/2026/04/24/news-japan-photoresist-suppliers-flag-shortage-amid-40-middle-east-naphtha-reliance-risks-for-chipmakers/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "trumpf",
+   "kinds": [
+    "know-how"
+   ],
+   "says": "its laser hits 50,000 drops of tin every second",
+   "rivals": {
+    "n": 0,
+    "who": "nobody in use; start-ups in America and China try",
+    "share": 1.0,
+    "shareOf": "lasers inside machines with extreme light, 2026",
+    "shareBasis": "measured"
+   },
+   "years": 10,
+   "tried": "It took from 2005 to 2018 to reach factory strength; a Chinese start-up shows 15 watts of the 250 needed",
+   "margin": [
+    [
+     2018,
+     0.15
+    ],
+    [
+     2022,
+     0.111
+    ],
+    [
+     2025,
+     0.014
+    ],
+    [
+     2026,
+     0.111
+    ]
+   ],
+   "marginIs": "before interest and tax, whole firm, years to June",
+   "wears": {
+    "by": "technology",
+    "what": "start-ups try other ways to make the light"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "Innovation Origins (ioplus)",
+   "url": "https://ioplus.nl/en/posts/without-trumpfs-lasers-there-would-be-no-asml-euv-machines",
+   "year": 2026,
+   "also": [
+    {
+     "what": "years: Trumpf itself needed about thirteen, from 2005 to 2018",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "tried: Langdao Silex showed 15 watts in October 2026 and says it is three to five years from factory use; factories have used 250 watts since 2018",
+     "source": "TrendForce, 15 Oct 2026",
+     "url": "https://www.trendforce.com/news/2026/10/15/news-china-unveils-90-domestic-euv-light-source-prototype-mass-production-reportedly-3-5-years-away/",
+     "basis": "measured"
+    },
+    {
+     "what": "wears: xLight, Substrate and Tau Systems try other ways to make the light",
+     "source": "Bits&Chips",
+     "url": "https://bits-chips.com/article/another-contender-emerges-to-challenge-asmls-euv-source-tech/",
+     "basis": "measured"
+    },
+    {
+     "what": "margin: 534.7 of 3,565.6m euros, 468.4 of 4,222.8, 59.0 of 4,329.0, 479.6 of 4,339.3; most of its sales are machines that cut metal, where many compete",
+     "source": "Wikipedia, Trumpf, from its annual reports",
+     "url": "https://en.wikipedia.org/wiki/Trumpf",
+     "basis": "derived"
+    }
+   ]
+  },
+  {
+   "id": "arm",
+   "kinds": [
+    "crowd",
+    "leaving"
+   ],
+   "says": "nearly every phone speaks its language, and so do apps",
+   "rivals": {
+    "n": 2,
+    "who": "Intel's kind of chip, the free RISC-V",
+    "share": 0.99,
+    "shareOf": "main chips in smartphones, by its own report, 2026",
+    "shareBasis": "measured"
+   },
+   "years": 12,
+   "tried": "Intel tried phone chips for about ten years, lost $4.2bn in 2014 alone, and gave up in 2016",
+   "margin": [
+    [
+     2005,
+     0.206
+    ],
+    [
+     2015,
+     0.419
+    ],
+    [
+     2025,
+     0.183
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "technology",
+    "what": "RISC-V, a free language for chips, is backed by many of its own customers"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "US SEC, annual report of Arm to March 2026",
+   "url": "https://www.sec.gov/Archives/edgar/data/1973239/000197323926000097/arm-20260331.htm",
+   "year": 2026,
+   "also": [
+    {
+     "what": "margin: operating income over sales, worked out from the company reports (its years end in March and are named after the year before)",
+     "source": "US SEC, company facts",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001973239/us-gaap/OperatingIncomeLoss.json",
+     "basis": "derived"
+    },
+    {
+     "what": "margin of the oldest year, from the annual report of that time",
+     "source": "US SEC, annual report",
+     "url": "https://www.sec.gov/Archives/edgar/data/1057997/000095010306001360/dp02607_20f.htm",
+     "basis": "derived"
+    },
+    {
+     "what": "tried: close to ten years",
+     "source": "PCWorld, 2016",
+     "url": "https://www.pcworld.com/article/414727/how-intel-knocked-itself-out-of-the-smartphone-chip-market.html",
+     "basis": "measured"
+    },
+    {
+     "what": "margin 2015: 406.1 of 968.3m pounds",
+     "source": "US SEC, annual report of Arm for 2015",
+     "url": "https://www.sec.gov/Archives/edgar/data/1057997/000095010316011224/dp63412_20f.htm",
+     "basis": "derived"
+    },
+    {
+     "what": "years: Intel, with all its money, failed after about ten",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "tried: Intel's phone chips lost 4.2bn dollars in 2014",
+     "source": "Android Authority, 2 May 2016",
+     "url": "https://www.androidauthority.com/intel-and-the-mobile-market-689064/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "deepseek",
+   "kinds": [
+    "none"
+   ],
+   "says": "gives its models away; seven months behind the best",
+   "rivals": {
+    "n": 6,
+    "who": "Alibaba, Moonshot, Z.ai, ByteDance, Tencent, Meta",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 0.5,
+   "tried": "One month behind the best in January 2025, seven by October 2026; three Chinese labs have passed it",
+   "margin": [],
+   "marginIs": null,
+   "wears": {
+    "by": "rivals",
+    "what": "other free models are as good or better"
+   },
+   "trend": -1,
+   "basis": "derived",
+   "source": "Epoch AI, Capabilities Index, 289 models up to 21 Dec 2026; months worked out by the author of this file",
+   "url": "https://epoch.ai/data/eci_scores.csv",
+   "year": 2026,
+   "also": [
+    {
+     "what": "years: others passed it within months",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "points: Moonshot 161.1, Tencent 160.3, Alibaba 159.6, DeepSeek 158.8, the best 177.4",
+     "source": "Epoch AI, Capabilities Index, 289 models up to 21 Dec 2026; months worked out by the author of this file",
+     "url": "https://epoch.ai/data/eci_scores.csv",
+     "basis": "measured"
+    },
+    {
+     "what": "7.4 months; each score has an error of about four points either way, which is two to three months at today's pace; with it the months run from 6 to 10",
+     "source": "Epoch AI, Capabilities Index, 289 models up to 21 Dec 2026; months worked out by the author of this file",
+     "url": "https://epoch.ai/data/eci_scores.csv",
+     "basis": "derived"
+    }
+   ]
+  },
+  {
+   "id": "mistral",
+   "kinds": [
+    "name"
+   ],
+   "says": "Europe wants one of its own; nine months behind",
+   "rivals": {
+    "n": 6,
+    "who": "OpenAI, Google, Anthropic, DeepSeek, Alibaba, Meta",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 1,
+   "tried": "Its best models match what the leaders had shown nine to eleven months before (December 2026)",
+   "margin": [],
+   "marginIs": null,
+   "wears": {
+    "by": "rivals",
+    "what": "free Chinese models are better than its own"
+   },
+   "trend": 0,
+   "basis": "derived",
+   "source": "Epoch AI, Capabilities Index, 289 models up to 21 Dec 2026; months worked out by the author of this file",
+   "url": "https://epoch.ai/data/eci_scores.csv",
+   "year": 2026,
+   "also": [
+    {
+     "what": "years: what it can do others gave away months before",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "Europe: it raised 3bn euros in September 2026 at a value of 21bn, to run AI on European soil; it now also offers Chinese models",
+     "source": "TechCrunch, 8 Sep 2026",
+     "url": "https://techcrunch.com/2026/09/08/mistral-raises-e3b-as-sovereign-ai-becomes-big-business/",
+     "basis": "measured"
+    },
+    {
+     "what": "its newest, of 17 December 2026 and made together with NVIDIA, stands 9.4 months behind; each score has an error of about four points either way, which is two to three months at today's pace; with it the months run from 6 to 9",
+     "source": "Epoch AI, Capabilities Index, 289 models up to 21 Dec 2026; months worked out by the author of this file",
+     "url": "https://epoch.ai/data/eci_scores.csv",
+     "basis": "derived"
+    }
+   ]
+  },
+  {
+   "id": "cisco",
+   "kinds": [
+    "leaving",
+    "name"
+   ],
+   "says": "engineers everywhere are trained on its boxes",
+   "rivals": {
+    "n": 4,
+    "who": "Arista, NVIDIA, Huawei, HPE with Juniper",
+    "share": 0.276,
+    "shareOf": "network switches, third quarter 2026",
+    "shareBasis": "measured"
+   },
+   "years": 6,
+   "tried": "Arista, started in 2004, has passed it in the halls of computers: 18.5% to 17.6%",
+   "margin": [
+    [
+     2008,
+     0.239
+    ],
+    [
+     2015,
+     0.219
+    ],
+    [
+     2025,
+     0.208
+    ],
+    [
+     2026,
+     0.243
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rivals",
+    "what": "AI halls are wired with NVIDIA and Arista instead"
+   },
+   "trend": -1,
+   "basis": "measured",
+   "source": "IDC, network switches in the third quarter of 2026",
+   "url": "https://www.idc.com/resource-center/blog/ethernet-switch-market-surges-51-4-to-22-3b-in-3q26-as-ai-infrastructure-demand-drives-record-datacenter-spending/",
+   "year": 2026,
+   "also": [
+    {
+     "what": "years: Arista needed about fifteen, NVIDIA, far richer, about three; six lies between",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: operating income over sales, worked out from the company reports (its years end in July; 2026: 0.243)",
+     "source": "US SEC, company facts",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000858877/us-gaap/OperatingIncomeLoss.json",
+     "basis": "derived"
+    },
+    {
+     "what": "says: it runs its own school and exams for network engineers",
+     "source": "Wikipedia, Cisco certifications",
+     "url": "https://en.wikipedia.org/wiki/Cisco_certifications",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "arista",
+   "kinds": [
+    "know-how",
+    "name"
+   ],
+   "says": "one program runs all its boxes, from desk to cloud",
+   "rivals": {
+    "n": 4,
+    "who": "NVIDIA, Cisco, Celestica, unbranded boxes",
+    "share": 0.185,
+    "shareOf": "switches for halls of computers, third quarter 2026",
+    "shareBasis": "measured"
+   },
+   "years": 3,
+   "tried": "NVIDIA tripled its sales of network boxes in one year and passed it in 2026, 20.3% to 18.5%",
+   "margin": [
+    [
+     2012,
+     0.206
+    ],
+    [
+     2015,
+     0.178
+    ],
+    [
+     2025,
+     0.428
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rivals",
+    "what": "NVIDIA sells the network together with its chips"
+   },
+   "trend": -1,
+   "basis": "measured",
+   "source": "IDC, network switches in the third quarter of 2026",
+   "url": "https://www.idc.com/resource-center/blog/ethernet-switch-market-surges-51-4-to-22-3b-in-3q26-as-ai-infrastructure-demand-drives-record-datacenter-spending/",
+   "year": 2026,
+   "also": [
+    {
+     "what": "years: NVIDIA needed about three",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: operating income over sales, worked out from the company reports",
+     "source": "US SEC, company facts",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001596532/us-gaap/OperatingIncomeLoss.json",
+     "basis": "derived"
+    },
+    {
+     "what": "says and note: a single operating system for the whole house; two customers were 26% and 16% of sales in 2025",
+     "source": "US SEC, yearly report (10-K) of Arista for 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/anet-20251231.htm",
+     "basis": "measured",
+     "year": 2025
+    }
+   ],
+   "note": "Two buyers alone bring 42 of every 100 dollars it sells for (2025)."
+  },
+  {
+   "id": "texas_instruments",
+   "kinds": [
+    "scale",
+    "leaving"
+   ],
+   "says": "80,000 small cheap parts that are hard to swap out",
+   "rivals": {
+    "n": 5,
+    "who": "Analog Devices, Infineon, STMicro, NXP, Chinese makers",
+    "share": 0.18,
+    "shareOf": "chips that sense and steer (analogue), 2020",
+    "shareBasis": "derived"
+   },
+   "years": 8,
+   "tried": "China says prices of such American chips fell 52% there from 2022 to 2024, as its own makers grew",
+   "margin": [
+    [
+     2007,
+     0.253
+    ],
+    [
+     2015,
+     0.332
+    ],
+    [
+     2022,
+     0.506
+    ],
+    [
+     2025,
+     0.341
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rivals",
+    "what": "Chinese makers sell the simple parts cheaper"
+   },
+   "trend": -1,
+   "basis": "measured",
+   "source": "TrendForce, 15 Sep 2025, on China's Ministry of Commerce",
+   "url": "https://www.trendforce.com/news/2025/09/15/news-china-opens-analog-chip-dumping-probe-against-ti-broadcom-and-others-over-300-margin/",
+   "year": 2025,
+   "also": [
+    {
+     "what": "years: a catalogue of tens of thousands of parts took decades",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "says: more than 80,000 products",
+     "source": "US SEC, annual report of Texas Instruments for 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000059/txn-20251231.htm",
+     "basis": "measured"
+    },
+    {
+     "what": "share: over 10 of 57bn dollars in 2020",
+     "source": "Wikipedia, Texas Instruments",
+     "url": "https://en.wikipedia.org/wiki/Texas_Instruments",
+     "basis": "derived"
+    },
+    {
+     "what": "tried: the same chips came in 37% greater numbers, and American makers held 41% of China's market; China opened a case for selling below cost in September 2025",
+     "source": "TrendForce, 15 Sep 2025, on China's Ministry of Commerce",
+     "url": "https://www.trendforce.com/news/2025/09/15/news-china-opens-analog-chip-dumping-probe-against-ti-broadcom-and-others-over-300-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "xiaomi",
+   "kinds": [
+    "scale"
+   ],
+   "says": "good phones at thin prices; buyers hop away easily",
+   "rivals": {
+    "n": 5,
+    "who": "Samsung, Apple, OPPO, vivo, Transsion",
+    "share": 0.12,
+    "shareOf": "phones sold, third quarter 2026",
+    "shareBasis": "measured"
+   },
+   "years": 3,
+   "tried": "When memory grew dear in 2026, it sold 29% fewer phones than the year before",
+   "margin": [
+    [
+     2015,
+     -0.112
+    ],
+    [
+     2020,
+     0.088
+    ],
+    [
+     2025,
+     0.109
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rivals",
+    "what": "AI firms outbid it for the memory its phones need"
+   },
+   "trend": -1,
+   "basis": "measured",
+   "source": "Omdia, in I-Connect007, 2 Nov 2026",
+   "url": "https://iconnect007.com/article/152227/omdia-global-smartphone-shipments-fall-20-in-q3-2026/152224/smt",
+   "year": 2026,
+   "also": [
+    {
+     "what": "years: OPPO, vivo and Transsion rose as fast",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: earnings before tax over sales",
+     "source": "companiesmarketcap.com",
+     "url": "https://companiesmarketcap.com/xiaomi/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "mediatek",
+   "kinds": [
+    "scale",
+    "know-how"
+   ],
+   "says": "the brain in more than a quarter of all phones",
+   "rivals": {
+    "n": 4,
+    "who": "Qualcomm, Apple, UNISOC, Samsung",
+    "share": 0.28,
+    "shareOf": "main chips in phones, by number, third quarter 2026",
+    "shareBasis": "measured"
+   },
+   "years": 5,
+   "tried": "Since early 2024 it fell from 41% to 28% of phones, while China's UNISOC rose from 9% to 12%",
+   "margin": [
+    [
+     2006,
+     0.443
+    ],
+    [
+     2015,
+     0.14
+    ],
+    [
+     2025,
+     0.211
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rivals",
+    "what": "phone makers design their own chips"
+   },
+   "trend": -1,
+   "basis": "measured",
+   "source": "Counterpoint, phone chips",
+   "url": "https://www.counterpointresearch.com/en/insights/global-smartphone-apsoc-market-share-quarterly",
+   "year": 2026,
+   "also": [
+    {
+     "what": "years: Qualcomm and UNISOC are already there",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: earnings before tax over sales",
+     "source": "companiesmarketcap.com",
+     "url": "https://companiesmarketcap.com/mediatek/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "sony",
+   "kinds": [
+    "know-how",
+    "crowd"
+   ],
+   "says": "makes more than half of the world's camera chips",
+   "rivals": {
+    "n": 3,
+    "who": "OmniVision, Samsung; Nintendo in games",
+    "share": 0.536,
+    "shareOf": "camera chips by sales, 2025",
+    "shareBasis": "measured"
+   },
+   "years": 8,
+   "tried": "Samsung, with all its money, holds 13.2%, less than China's OmniVision; Sony gained again in 2025",
+   "margin": [
+    [
+     2005,
+     0.026
+    ],
+    [
+     2015,
+     0.036
+    ],
+    [
+     2025,
+     0.116
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rivals",
+    "what": "OmniVision and other Chinese makers move up"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "PetaPixel, Aug 2026",
+   "url": "https://petapixel.com/2026/08/24/sony-is-utterly-dominating-the-global-image-sensor-market/",
+   "year": 2026,
+   "also": [
+    {
+     "what": "years: Samsung has chased it for many years",
+     "source": "own reading of the evidence in this row",
+     "url": "",
+     "basis": "judged"
+    },
+    {
+     "what": "margin: operating income over sales, worked out from the company reports (its years end in March and are named after the year before)",
+     "source": "US SEC, company facts",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000313838/ifrs-full/ProfitLossFromOperatingActivities.json",
+     "basis": "derived"
+    },
+    {
+     "what": "margin of the oldest year, from the annual report of that time",
+     "source": "US SEC, annual report",
+     "url": "https://www.sec.gov/Archives/edgar/data/313838/000114554906001253/k01183e20vf.htm",
+     "basis": "derived"
+    },
+    {
+     "what": "margin of the newest year: 1,447.5 of 12,479.6bn yen; the camera chips alone 0.166, games 0.099, music 0.211",
+     "source": "US SEC, annual report of Sony to March 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/313838/000119312526274893/d28719d20f.htm",
+     "basis": "derived"
+    }
+   ]
+  }
+ ]
+}

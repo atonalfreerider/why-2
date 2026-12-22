@@ -1,0 +1,4563 @@
+{
+ "about": {
+  "what": "What keeps others out of the stream of 80 firms, trades, ores and places of energy, matter, movement and defence. Written 21 December 2026.",
+  "basis": "\"basis\" speaks of the numbers in a row (share, margin, what was tried). The kinds, the years and the trend are always judged from that evidence: on the screen they carry the sign for judged. Every number has its own line in \"also\", with its own basis.",
+  "margin": "Share of each dollar of sales that is kept. \"operating\" = from the work itself, before interest and tax; \"before tax\" = with interest and one-time gains in it; \"net\" = after everything; the words after it say whose. Do not compare two rows of different kinds without saying so. A point of 2026 is the year of the firm that ended in 2026, or the last twelve months to the autumn of 2026; for OpenAI and xAI it is one quarter, for Anthropic and CoreWeave January to September, for the airlines of the world the estimate of their own union.",
+  "years": "Judged: how long a rival with enough money would need for a real part of the stream, from how long the tries named in \"tried\" and others like them have taken. Not measured by anyone.",
+  "share": "Read \"share of shareOf\". For a trade it is often the part of its biggest firm or land. rivals.shareBasis says how the share alone is known: measured, derived (own division) or judged (a forecast or an estimate).",
+  "ordinary": {
+   "operating": 0.128,
+   "net": 0.097,
+   "year": 2025,
+   "of": "all 5,994 firms listed in America, for comparison",
+   "operating2015": 0.107,
+   "net2015": 0.064,
+   "source": "A. Damodaran, New York University, January 2026",
+   "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/margin.html"
+  },
+  "checked": "21 December 2026, see CHECK-moats.md"
+ },
+ "rows": [
+  {
+   "id": "shops",
+   "kinds": [
+    "scale"
+   ],
+   "says": "who buys more can sell cheaper",
+   "rivals": {
+    "n": 5,
+    "who": "Walmart, Amazon, Costco, Schwarz (Lidl), Aldi",
+    "share": 0.021,
+    "shareOf": "all shop sales in the world: Walmart, the biggest, 2025",
+    "shareBasis": "derived"
+   },
+   "years": 10,
+   "tried": "Amazon opened in 1995 and passed Walmart's yearly sales only in 2025, with its cloud counted in",
+   "margin": [
+    [
+     2005,
+     0.072
+    ],
+    [
+     2015,
+     0.051
+    ],
+    [
+     2025,
+     0.068
+    ]
+   ],
+   "marginIs": "operating, US general stores",
+   "wears": {
+    "by": "technology",
+    "what": "a fifth of all shopping is online, where comparing takes a second"
+   },
+   "trend": 1,
+   "basis": "derived",
+   "source": "CompaniesMarketCap, yearly sales of Walmart",
+   "url": "https://companiesmarketcap.com/walmart/revenue/",
+   "year": 2025,
+   "note": "Share: $713bn of $33,462bn. Margin is US general stores, where the giants sit. US food shops kept 4.8 cents of a dollar in 2005 and 2.3 in 2025.",
+   "also": [
+    {
+     "what": "all shop sales, part online",
+     "source": "Shopify, world shop sales and the online part",
+     "url": "https://www.shopify.com/blog/global-ecommerce-sales",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "Damodaran (NYU Stern), margins by trade, US listed firms",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/margin.html",
+     "basis": "measured"
+    },
+    {
+     "what": "tried",
+     "source": "CompaniesMarketCap, yearly sales of Amazon",
+     "url": "https://companiesmarketcap.com/amazon/revenue/",
+     "basis": "measured"
+    },
+    {
+     "what": "tried, first day",
+     "source": "Wikipedia, Amazon (company)",
+     "url": "https://en.wikipedia.org/wiki/Amazon_(company)",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "electricity",
+   "kinds": [
+    "none"
+   ],
+   "says": "no plug can tell who made the power",
+   "rivals": {
+    "n": 50,
+    "who": "every power plant, wind park and roof",
+    "share": 0.173,
+    "shareOf": "the world's electricity from sun and wind, 2025",
+    "shareBasis": "measured"
+   },
+   "years": 2,
+   "tried": "Sun and wind rose from half a unit in 100 in 2005 to 17 in 2025",
+   "margin": [
+    [
+     2005,
+     0.221
+    ],
+    [
+     2015,
+     0.184
+    ],
+    [
+     2025,
+     0.215
+    ]
+   ],
+   "marginIs": "operating, US power firms, many of which own the wires too",
+   "wears": {
+    "by": "technology",
+    "what": "Germany's power price was below zero for 573 hours in 2025"
+   },
+   "trend": -1,
+   "basis": "measured",
+   "source": "Our World in Data, electricity by source",
+   "url": "https://ourworldindata.org/grapher/share-elec-by-source",
+   "year": 2025,
+   "note": "Margin is US power firms. Many of them also own the wires, and there the law sets the profit. Who only makes power takes the price of the hour.",
+   "also": [
+    {
+     "what": "margin",
+     "source": "Damodaran (NYU Stern), margins by trade, US listed firms",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/margin.html",
+     "basis": "measured"
+    },
+    {
+     "what": "wears",
+     "source": "Bundesnetzagentur, power market of 2025",
+     "url": "https://bundesnetzagentur.de/SharedDocs/Pressemitteilungen/EN/2026/20260104_SMARD.html",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "carmakers",
+   "kinds": [
+    "scale"
+   ],
+   "says": "huge factories, and still five cents on a dollar",
+   "rivals": {
+    "n": 22,
+    "who": "Toyota, Volkswagen, Hyundai, BYD and eighteen more",
+    "share": 0.13,
+    "shareOf": "the world's new cars: Toyota, the biggest, 2025, about",
+    "shareBasis": "derived"
+   },
+   "years": 5,
+   "tried": "Apple gave up in 2024 after ten years; Xiaomi, another phone maker, sold cars after three",
+   "margin": [
+    [
+     2005,
+     0.07
+    ],
+    [
+     2015,
+     0.064
+    ],
+    [
+     2025,
+     0.049
+    ]
+   ],
+   "marginIs": "before tax, the middle one of 14 to 17 big carmakers",
+   "wears": {
+    "by": "technology",
+    "what": "electric cars have fewer parts, and China builds them cheaper"
+   },
+   "trend": -1,
+   "basis": "derived",
+   "source": "Wikipedia, Apple car project",
+   "url": "https://en.wikipedia.org/wiki/Apple_car_project",
+   "year": 2025,
+   "note": "Margin is the middle one of 14 (2005) and 17 (2015, 2025) big carmakers. Share: 11.3m of about 85m.",
+   "also": [
+    {
+     "what": "tried",
+     "source": "Wikipedia, Xiaomi SU7",
+     "url": "https://en.wikipedia.org/wiki/Xiaomi_SU7",
+     "basis": "measured"
+    },
+    {
+     "what": "share",
+     "source": "WhichCar, the biggest carmakers of 2025",
+     "url": "https://www.whichcar.com.au/news/toyota-leads-global-sales-race-byd-cracks-top-five-2025",
+     "basis": "measured"
+    },
+    {
+     "what": "all cars sold, worked out from 21.2m electric ones being 25 of 100",
+     "source": "Our World in Data, electric cars (IEA)",
+     "url": "https://ourworldindata.org/grapher/electric-car-sales-share",
+     "basis": "derived"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of Toyota (TM)",
+     "url": "https://companiesmarketcap.com/toyota/operating-margin/",
+     "basis": "measured"
+    },
+    {
+     "what": "22 makers",
+     "source": "EY half-year count of the 22 biggest carmakers, in New Straits Times",
+     "url": "https://www.nst.com.my/amp/business/corporate/2026/09/1536904/volkswagen-mercedes-and-bmw-lose-ground-against-global-rivals",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "clothes",
+   "kinds": [
+    "name"
+   ],
+   "says": "anyone can sew; it is the name that earns",
+   "rivals": {
+    "n": 50,
+    "who": "Inditex (Zara), Nike, Shein, H&M, Fast Retailing",
+    "share": 0.018,
+    "shareOf": "all clothes and shoes sold: Inditex, the biggest chain, 2025",
+    "shareBasis": "derived"
+   },
+   "years": 3,
+   "tried": "Shein grew from $10bn to $32bn of sales in three years, to 2023",
+   "margin": [
+    [
+     2005,
+     0.118
+    ],
+    [
+     2015,
+     0.118
+    ],
+    [
+     2025,
+     0.091
+    ]
+   ],
+   "marginIs": "operating, US makers of clothes",
+   "wears": {
+    "by": "rivals",
+    "what": "Shein and Temu ship straight from the factory"
+   },
+   "trend": -1,
+   "basis": "derived",
+   "source": "Wikipedia, Shein",
+   "url": "https://en.wikipedia.org/wiki/Shein",
+   "year": 2025,
+   "note": "Share: $47bn of about $2,592bn (the project's figure). The name makes the difference: Hermes keeps 42 cents of a dollar, H&M 8.",
+   "also": [
+    {
+     "what": "share",
+     "source": "CompaniesMarketCap, yearly sales of Inditex",
+     "url": "https://companiesmarketcap.com/inditex/revenue/",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "Damodaran (NYU Stern), margins by trade, US listed firms",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/margin.html",
+     "basis": "measured"
+    },
+    {
+     "what": "note",
+     "source": "CompaniesMarketCap, operating margin of Hermès (RMS.PA)",
+     "url": "https://companiesmarketcap.com/hermes-international/operating-margin/",
+     "basis": "measured"
+    },
+    {
+     "what": "note",
+     "source": "CompaniesMarketCap, operating margin of H&M (HM-B.ST)",
+     "url": "https://companiesmarketcap.com/h-m/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "fuel",
+   "kinds": [
+    "scale",
+    "place"
+   ],
+   "says": "a new refinery costs billions and takes ten years",
+   "rivals": {
+    "n": 20,
+    "who": "Sinopec, Exxon, Reliance, Valero, Marathon",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 11,
+   "tried": "Nigeria's Dangote refinery: planned in 2013, running in 2024, for $19bn",
+   "margin": [
+    [
+     2005,
+     0.077
+    ],
+    [
+     2015,
+     0.065
+    ],
+    [
+     2025,
+     0.041
+    ]
+   ],
+   "marginIs": "before tax, the middle one of 3 to 5 big refiners",
+   "wears": {
+    "by": "technology",
+    "what": "everything electric on wheels already saves 1.7 million barrels a day"
+   },
+   "trend": -1,
+   "basis": "derived",
+   "source": "Wikipedia, Dangote Refinery",
+   "url": "https://en.wikipedia.org/wiki/Dangote_Refinery",
+   "year": 2025,
+   "note": "Margin is the middle one of 3 (2005) to 5 big refiners. The oil shock of 2026 lifted Valero's to about 12 of 100.",
+   "also": [
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of Valero Energy (VLO)",
+     "url": "https://companiesmarketcap.com/valero/operating-margin/",
+     "basis": "measured"
+    },
+    {
+     "what": "wears",
+     "source": "ThisDay, electric cars and oil (IEA)",
+     "url": "https://www.thisdaylive.com/2026/06/01/report-electric-vehicles-cut-global-oil-demand-by-1-7m-bpd-as-sales-top-20m",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "oil",
+   "kinds": [
+    "place",
+    "money"
+   ],
+   "says": "it lies where it lies, cheapest under the Gulf",
+   "rivals": {
+    "n": 3,
+    "who": "United States, Saudi Arabia, Russia",
+    "share": 0.189,
+    "shareOf": "the world's oil: the United States, the biggest, 2025",
+    "shareBasis": "derived"
+   },
+   "years": 10,
+   "tried": "America pumps 2.7 times as much as in 2010; its drillers lost money in 2015 and 2020",
+   "margin": [
+    [
+     2005,
+     0.482
+    ],
+    [
+     2015,
+     -0.129
+    ],
+    [
+     2025,
+     0.254
+    ]
+   ],
+   "marginIs": "operating, US drillers",
+   "wears": {
+    "by": "technology",
+    "what": "electric cars, and pipes that go round the closed strait"
+   },
+   "trend": -1,
+   "basis": "derived",
+   "source": "Our World in Data, oil by country",
+   "url": "https://ourworldindata.org/grapher/oil-production-by-country",
+   "year": 2025,
+   "note": "Margin is US drillers; in 2020 it was -21 of 100. The club OPEC pumped 35 of 100 in 2025 and lost the Emirates in May 2026.",
+   "also": [
+    {
+     "what": "margin",
+     "source": "Damodaran (NYU Stern), margins by trade, US listed firms",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/margin.html",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "electronics",
+   "kinds": [
+    "scale"
+   ],
+   "says": "the biggest factory is the cheapest, and prices keep falling",
+   "rivals": {
+    "n": 6,
+    "who": "Midea, Haier, Gree, LG, Whirlpool, Electrolux",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 8,
+   "tried": "China's Haier, a nearly bankrupt fridge factory in 1984, has sold the most home machines for 17 years",
+   "margin": [
+    [
+     2005,
+     0.028
+    ],
+    [
+     2015,
+     0.049
+    ],
+    [
+     2025,
+     0.058
+    ]
+   ],
+   "marginIs": "before tax, the middle one of seven makers of home machines",
+   "wears": {
+    "by": "rivals",
+    "what": "China's makers sell the same machine for less"
+   },
+   "trend": 0,
+   "basis": "derived",
+   "source": "Haier, about the firm",
+   "url": "https://www.haier.com/global/about-haier/",
+   "year": 2025,
+   "note": "Margin is the middle one of Midea, Gree, Haier, LG, Panasonic, Whirlpool and Electrolux. China's Gree keeps 20 cents of a dollar, Whirlpool 3, Electrolux 1.",
+   "also": [
+    {
+     "what": "tried",
+     "source": "Wikipedia, Haier",
+     "url": "https://en.wikipedia.org/wiki/Haier",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of Midea (000333.SZ)",
+     "url": "https://companiesmarketcap.com/midea/operating-margin/",
+     "basis": "measured"
+    },
+    {
+     "what": "note",
+     "source": "CompaniesMarketCap, operating margin of Gree Electric Appliances (000651.SZ)",
+     "url": "https://companiesmarketcap.com/gree-electric-appliances/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "airlines",
+   "kinds": [
+    "none"
+   ],
+   "says": "anyone can lease a plane and sell seats",
+   "rivals": {
+    "n": 300,
+    "who": "Delta, United, Ryanair, Emirates and hundreds more",
+    "share": 0.059,
+    "shareOf": "the world's airline sales: Delta, the biggest, 2025",
+    "shareBasis": "derived"
+   },
+   "years": 1.5,
+   "tried": "India's Akasa Air was planned in March 2021 and flew in August 2022",
+   "margin": [
+    [
+     2020,
+     -0.288
+    ],
+    [
+     2023,
+     0.071
+    ],
+    [
+     2025,
+     0.07
+    ],
+    [
+     2026,
+     0.039
+    ]
+   ],
+   "marginIs": "operating, all airlines of the world",
+   "wears": {
+    "by": "environment",
+    "what": "jet fuel grew dear when war shut Hormuz"
+   },
+   "trend": -1,
+   "basis": "measured",
+   "source": "IATA, industry statistics, December 2026",
+   "url": "https://www.iata.org/en/iata-repository/pressroom/fact-sheets/industry-statistics/",
+   "year": 2026,
+   "note": "No moat, so little is kept: $4.30 on each passenger in 2026, and 4 cents a year on each dollar put in, which costs about 9.",
+   "also": [
+    {
+     "what": "tried",
+     "source": "Wikipedia, Akasa Air",
+     "url": "https://en.wikipedia.org/wiki/Akasa_Air",
+     "basis": "measured"
+    },
+    {
+     "what": "share",
+     "source": "CompaniesMarketCap, yearly sales of Delta",
+     "url": "https://companiesmarketcap.com/delta-air-lines/revenue/",
+     "basis": "measured"
+    },
+    {
+     "what": "note",
+     "source": "IATA, outlook of 8 December 2026",
+     "url": "https://www.iata.org/en/pressroom/2026-releases/12-08-airline-margins-will-be-squeezed-in-2027",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "furniture",
+   "kinds": [
+    "none"
+   ],
+   "says": "a saw, some boards and a truck are enough",
+   "rivals": {
+    "n": 100,
+    "who": "IKEA, Ashley, Wayfair and thousands of workshops",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 1,
+   "tried": "Wayfair has sold furniture online since 2002 and lost money again in 2025",
+   "margin": [
+    [
+     2005,
+     0.105
+    ],
+    [
+     2015,
+     0.08
+    ],
+    [
+     2025,
+     0.066
+    ]
+   ],
+   "marginIs": "operating, US makers of furniture",
+   "wears": {
+    "by": "rivals",
+    "what": "cheap makers in Asia, and shops online"
+   },
+   "trend": -1,
+   "basis": "measured",
+   "source": "Damodaran (NYU Stern), margins by trade, US listed firms",
+   "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/margin.html",
+   "year": 2025,
+   "note": "Margin is US makers of furniture.",
+   "also": [
+    {
+     "what": "tried",
+     "source": "CompaniesMarketCap, operating margin of Wayfair (W)",
+     "url": "https://companiesmarketcap.com/wayfair/operating-margin/",
+     "basis": "measured"
+    },
+    {
+     "what": "tried, since 2002",
+     "source": "Wikipedia, Wayfair",
+     "url": "https://en.wikipedia.org/wiki/Wayfair",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "natural-gas",
+   "kinds": [
+    "place",
+    "leaving"
+   ],
+   "says": "pipes tie buyer and seller together for decades",
+   "rivals": {
+    "n": 4,
+    "who": "United States, Russia, Iran, Qatar",
+    "share": 0.256,
+    "shareOf": "the world's gas: the United States, the biggest, 2025",
+    "shareBasis": "derived"
+   },
+   "years": 5,
+   "tried": "Europe cut Russia's share of its gas from 45 of 100 in 2021 to 13 in 2026",
+   "margin": [
+    [
+     2005,
+     0.328
+    ],
+    [
+     2015,
+     0.218
+    ],
+    [
+     2025,
+     0.357
+    ]
+   ],
+   "marginIs": "before tax, EQT, the biggest US gas driller",
+   "wears": {
+    "by": "technology",
+    "what": "ships with frozen gas reach any harbour; sun takes the noon"
+   },
+   "trend": -1,
+   "basis": "measured",
+   "source": "Wikipedia, Russia in the European energy sector",
+   "url": "https://en.wikipedia.org/wiki/Russia_in_the_European_energy_sector",
+   "year": 2026,
+   "note": "Margin is EQT, the biggest US gas driller; it was 5 of 100 in 2024. The 13 is the project's figure for 2026.",
+   "also": [
+    {
+     "what": "share",
+     "source": "Our World in Data, gas by country",
+     "url": "https://ourworldindata.org/grapher/gas-production-by-country",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of EQT Corporation (EQT)",
+     "url": "https://companiesmarketcap.com/eqt-corporation/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "arms-makers",
+   "kinds": [
+    "licence",
+    "know-how",
+    "leaving"
+   ],
+   "says": "states buy from few, from friends, and for forty years",
+   "rivals": {
+    "n": 100,
+    "who": "Lockheed, RTX, Northrop, BAE, China's Avic",
+    "share": 0.46,
+    "shareOf": "the top hundred's arms sales by US firms, 2025",
+    "shareBasis": "measured"
+   },
+   "years": 10,
+   "tried": "Anduril, founded in 2017, more than doubled its arms sales in 2025",
+   "margin": [
+    [
+     2005,
+     0.094
+    ],
+    [
+     2015,
+     0.122
+    ],
+    [
+     2025,
+     0.087
+    ]
+   ],
+   "marginIs": "operating, US makers of planes and arms",
+   "wears": {
+    "by": "technology",
+    "what": "cheap drones do the work of dear missiles"
+   },
+   "trend": -1,
+   "basis": "measured",
+   "source": "SIPRI, the 100 biggest arms makers in 2025",
+   "url": "https://www.sipri.org/news/press-release/2026/global-arms-industry-revenues-reach-record-high-85-top-100-arms-companies-report-growth",
+   "year": 2025,
+   "note": "Record orders, but no fatter margin: 12 of 100 in 2015, 9 in 2025. The US share was 51 of 100 in 2020.",
+   "also": [
+    {
+     "what": "share",
+     "source": "SIPRI, fact sheet on the 100 biggest arms makers in 2025",
+     "url": "https://www.sipri.org/sites/default/files/2026-12/fs_2612_top_100_2025.pdf",
+     "basis": "measured"
+    },
+    {
+     "what": "tried",
+     "source": "Wikipedia, Anduril Industries",
+     "url": "https://en.wikipedia.org/wiki/Anduril_Industries",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "Damodaran (NYU Stern), margins by trade, US listed firms",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/margin.html",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "coal",
+   "kinds": [
+    "none"
+   ],
+   "says": "dug in dozens of lands; one lump is like another",
+   "rivals": {
+    "n": 10,
+    "who": "China, India, Indonesia, Australia, United States",
+    "share": 0.33,
+    "shareOf": "the world's electricity still made from coal, 2025",
+    "shareBasis": "measured"
+   },
+   "years": 3,
+   "tried": "Britain made 39 of 100 units from coal in 2012, and none since 2024",
+   "margin": [
+    [
+     2005,
+     0.178
+    ],
+    [
+     2015,
+     0.005
+    ],
+    [
+     2025,
+     -0.04
+    ]
+   ],
+   "marginIs": "operating, US coal firms",
+   "wears": {
+    "by": "technology",
+    "what": "sun, wind and gas make the same power for less"
+   },
+   "trend": -1,
+   "basis": "measured",
+   "source": "Our World in Data, electricity by source",
+   "url": "https://ourworldindata.org/grapher/share-elec-by-source",
+   "year": 2025,
+   "note": "In 2025 sun, wind, water and the like passed coal for the first time in a hundred years. Margin is US coal firms.",
+   "also": [
+    {
+     "what": "tried",
+     "source": "Wikipedia, Coal in the United Kingdom",
+     "url": "https://en.wikipedia.org/wiki/Coal_in_the_United_Kingdom",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "Damodaran (NYU Stern), margins by trade, US listed firms",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/margin.html",
+     "basis": "measured"
+    },
+    {
+     "what": "note",
+     "source": "Ember, Global Electricity Review 2026",
+     "url": "https://ember-energy.org/latest-insights/global-electricity-review-2026/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "sun-and-wind",
+   "kinds": [
+    "scale"
+   ],
+   "says": "China builds it cheapest, and earns little or nothing",
+   "rivals": {
+    "n": 10,
+    "who": "LONGi, Jinko, Trina, Goldwind, First Solar, Vestas",
+    "share": 0.8,
+    "shareOf": "the world's solar panel factories stand in China, 2024, over",
+    "shareBasis": "measured"
+   },
+   "years": 4,
+   "tried": "Europe's Meyer Burger went bankrupt in June 2025; over 90% of China's big makers lose money too",
+   "margin": [
+    [
+     2010,
+     0.312
+    ],
+    [
+     2015,
+     0.1
+    ],
+    [
+     2025,
+     -0.108
+    ]
+   ],
+   "marginIs": "before tax, LONGi, a big Chinese maker of solar panels",
+   "wears": {
+    "by": "rivals",
+    "what": "factories for far more panels than the world buys"
+   },
+   "trend": -1,
+   "basis": "measured",
+   "source": "pv magazine (IEA), China's solar makers lose money",
+   "url": "https://www.pv-magazine.com/2026/11/11/over-90-of-chinas-solar-supply-chain-is-reporting-losses-says-iea/",
+   "year": 2026,
+   "note": "Margin is LONGi, one of the biggest makers of solar panels.",
+   "also": [
+    {
+     "what": "tried",
+     "source": "Wikipedia, Meyer Burger",
+     "url": "https://en.wikipedia.org/wiki/Meyer_Burger",
+     "basis": "measured"
+    },
+    {
+     "what": "share",
+     "source": "IEA, World Energy Outlook 2025",
+     "url": "https://www.fie.undef.edu.ar/ceptm/wp-content/uploads/2025/11/WorldEnergyOutlook2025.pdf",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of LONGi Green Energy Technology (601012.SS)",
+     "url": "https://companiesmarketcap.com/longi-green-energy-tech/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "grid",
+   "kinds": [
+    "licence",
+    "place"
+   ],
+   "says": "one wire to each house, by law",
+   "rivals": {
+    "n": 0,
+    "who": "nobody: each area has one grid",
+    "share": 1.0,
+    "shareOf": "the homes in its own area, by law",
+    "shareBasis": "measured"
+   },
+   "years": 30,
+   "tried": "Pakistanis bought 17 gigawatts of sun panels in 2024; the grid sold 3% less",
+   "margin": [
+    [
+     2005,
+     0.217
+    ],
+    [
+     2015,
+     0.247
+    ],
+    [
+     2025,
+     0.297
+    ],
+    [
+     2026,
+     0.33
+    ]
+   ],
+   "marginIs": "before tax, Britain's National Grid",
+   "wears": {
+    "by": "technology",
+    "what": "roof panels and batteries let homes make their own power"
+   },
+   "trend": 1,
+   "basis": "measured",
+   "source": "Wikipedia, Solar power in Pakistan",
+   "url": "https://en.wikipedia.org/wiki/Solar_power_in_Pakistan",
+   "year": 2025,
+   "note": "Nobody lays a second wire; only the roof goes round it. Margin is Britain's National Grid.",
+   "also": [
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of National Grid (NGG)",
+     "url": "https://companiesmarketcap.com/national-grid/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "gold",
+   "kinds": [
+    "name",
+    "place"
+   ],
+   "says": "people have trusted it for thousands of years",
+   "rivals": {
+    "n": 2,
+    "who": "the dollar, bitcoin",
+    "share": 0.27,
+    "shareOf": "all that states keep in reserve, end of 2025; the euro is 15",
+    "shareBasis": "measured"
+   },
+   "years": 30,
+   "tried": "Bitcoin, born in 2009, is worth $0.9 trillion; all gold is worth $25 trillion",
+   "margin": [
+    [
+     2005,
+     0.194
+    ],
+    [
+     2015,
+     0.042
+    ],
+    [
+     2025,
+     0.519
+    ]
+   ],
+   "marginIs": "before tax, the middle one of three big miners",
+   "wears": {
+    "by": "rivals",
+    "what": "bitcoin, and digital dollars that pay interest"
+   },
+   "trend": 1,
+   "basis": "measured",
+   "source": "CompaniesMarketCap, the biggest assets of the world",
+   "url": "https://companiesmarketcap.com/assets-by-market-cap/",
+   "year": 2026,
+   "note": "Margin is the middle one of the miners Newmont, Barrick and Agnico Eagle. In 2025 gold passed even US state bonds (22) in the reserves of states.",
+   "also": [
+    {
+     "what": "share",
+     "source": "European Central Bank, the euro in the world, June 2026",
+     "url": "https://www.ecb.europa.eu/press/other-publications/ire/html/ecb.ire202606.en.html",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of Newmont (NEM)",
+     "url": "https://companiesmarketcap.com/newmont/operating-margin/",
+     "basis": "measured"
+    },
+    {
+     "what": "tried, since 2009",
+     "source": "Wikipedia, Bitcoin",
+     "url": "https://en.wikipedia.org/wiki/Bitcoin",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "saudi-aramco",
+   "kinds": [
+    "place",
+    "licence"
+   ],
+   "says": "easy oil in giant fields, and nobody else may drill",
+   "rivals": {
+    "n": 3,
+    "who": "US shale, Russia, Iraq",
+    "share": 0.114,
+    "shareOf": "the world's oil: Saudi Arabia, where only it pumps, 2025",
+    "shareBasis": "derived"
+   },
+   "years": 30,
+   "tried": "America's shale drillers pump more now, but need $66 a barrel for a new well (2026)",
+   "margin": [
+    [
+     2016,
+     0.604
+    ],
+    [
+     2020,
+     0.432
+    ],
+    [
+     2025,
+     0.421
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "environment",
+    "what": "war can shut the strait that its oil leaves by"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "Our World in Data, oil by country",
+   "url": "https://ourworldindata.org/grapher/oil-production-by-country",
+   "year": 2025,
+   "note": "Its own cost of a barrel could not be opened, so it is not given.",
+   "also": [
+    {
+     "what": "tried",
+     "source": "Dallas Fed, energy survey of March 2026",
+     "url": "https://www.dallasfed.org/research/surveys/des/2026/2601",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of Saudi Aramco (2222.SR)",
+     "url": "https://companiesmarketcap.com/saudi-aramco/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "copper",
+   "kinds": [
+    "place",
+    "money"
+   ],
+   "says": "rich ore is rare, and a mine takes ten years",
+   "rivals": {
+    "n": 3,
+    "who": "Chile, Congo, Peru",
+    "share": 0.23,
+    "shareOf": "the world's mined copper: Chile, the biggest, 2025",
+    "shareBasis": "derived"
+   },
+   "years": 15,
+   "tried": "Resolution Copper in Arizona: over $2bn spent by 2023, and not one tonne sold",
+   "margin": [
+    [
+     2005,
+     0.472
+    ],
+    [
+     2015,
+     -0.187
+    ],
+    [
+     2025,
+     0.246
+    ]
+   ],
+   "marginIs": "before tax, the middle one of four big miners",
+   "wears": {
+    "by": "environment",
+    "what": "ores get poorer, so each tonne needs more digging and water"
+   },
+   "trend": 1,
+   "basis": "measured",
+   "source": "Wikipedia, Resolution Copper",
+   "url": "https://en.wikipedia.org/wiki/Resolution_Copper",
+   "year": 2025,
+   "note": "Margin is the middle one of Southern Copper, Freeport, Teck and Zijin.",
+   "also": [
+    {
+     "what": "share",
+     "source": "US Geological Survey, Mineral Commodity Summaries 2026, copper",
+     "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-copper.pdf",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of Southern Copper (SCCO)",
+     "url": "https://companiesmarketcap.com/southern-copper/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "phones-and-pcs",
+   "kinds": [
+    "none"
+   ],
+   "says": "the parts are for sale to anyone",
+   "rivals": {
+    "n": 8,
+    "who": "Samsung, Xiaomi, Oppo, Vivo, Lenovo, HP, Dell, Asus",
+    "share": 0.224,
+    "shareOf": "the world's phones: Samsung, the biggest, July to September 2026",
+    "shareBasis": "measured"
+   },
+   "years": 2,
+   "tried": "LG lost $4.4bn on phones and stopped making them in April 2021",
+   "margin": [
+    [
+     2015,
+     0.013
+    ],
+    [
+     2020,
+     0.08
+    ],
+    [
+     2025,
+     0.053
+    ]
+   ],
+   "marginIs": "before tax, the middle one of five makers without Apple",
+   "wears": {
+    "by": "technology",
+    "what": "AI eats the memory chips; makers of cheap phones sold a third fewer"
+   },
+   "trend": -1,
+   "basis": "measured",
+   "source": "Wikipedia, LG Electronics",
+   "url": "https://en.wikipedia.org/wiki/LG_Electronics",
+   "year": 2026,
+   "note": "Apple is not counted: it has a moat of its own (22 of 100 phones). In autumn 2026 Samsung and Apple gained while Xiaomi, Oppo and Vivo lost 29 to 36 of 100. Margin is the middle one of Xiaomi, Transsion, HP, Dell and Asus.",
+   "also": [
+    {
+     "what": "share, wears",
+     "source": "IDC, phones sold in July to September 2026",
+     "url": "https://www.idc.com/promo/smartphone-market-share/",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of Xiaomi (XIACF)",
+     "url": "https://companiesmarketcap.com/xiaomi/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "aluminium",
+   "kinds": [
+    "scale"
+   ],
+   "says": "frozen electricity: the cheapest power wins",
+   "rivals": {
+    "n": 5,
+    "who": "China, India, Russia, Canada, the Emirates",
+    "share": 0.61,
+    "shareOf": "the world's aluminium: China, the biggest, 2025",
+    "shareBasis": "derived"
+   },
+   "years": 6,
+   "tried": "America put 50% on imports, and its own output still fell in 2025",
+   "margin": [
+    [
+     2005,
+     0.259
+    ],
+    [
+     2015,
+     0.001
+    ],
+    [
+     2025,
+     0.107
+    ]
+   ],
+   "marginIs": "before tax, China's Chalco",
+   "wears": {
+    "by": "rules",
+    "what": "import taxes: America's 50%, and each land helps its own"
+   },
+   "trend": 0,
+   "basis": "derived",
+   "source": "US Geological Survey, Mineral Commodity Summaries 2026, aluminium",
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf",
+   "year": 2025,
+   "note": "Share: 45 of 74 million tonnes. China's smelters are full. Margin is China's Chalco.",
+   "also": [
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of Aluminum Corporation of China (601600.SS)",
+     "url": "https://companiesmarketcap.com/aluminum-corporation-of-china/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "boeing",
+   "kinds": [
+    "know-how",
+    "leaving",
+    "licence"
+   ],
+   "says": "two make nearly all big planes; airlines cannot wait",
+   "rivals": {
+    "n": 2,
+    "who": "Airbus, and China's Comac far behind",
+    "share": 0.43,
+    "shareOf": "the big jets the two delivered, 2025",
+    "shareBasis": "derived"
+   },
+   "years": 20,
+   "tried": "China's Comac began in 2008; in 2025 it delivered 16 jets, Boeing 600",
+   "margin": [
+    [
+     2005,
+     0.053
+    ],
+    [
+     2015,
+     0.074
+    ],
+    [
+     2025,
+     0.03
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rivals",
+    "what": "Airbus has delivered more planes every year since 2019"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "Wikipedia, Comac C919",
+   "url": "https://en.wikipedia.org/wiki/Comac_C919",
+   "year": 2025,
+   "note": "A moat so deep that years of loss and broken trust hardly let a third maker in. The 3 cents of 2025 are one sale of $9.6bn; its work alone lost 6 cents of each dollar.",
+   "also": [
+    {
+     "what": "600 delivered, one-time gain",
+     "source": "Boeing, results for 2025",
+     "url": "https://boeing.mediaroom.com/2026-01-27-Boeing-Reports-Fourth-Quarter-Results",
+     "basis": "measured"
+    },
+    {
+     "what": "Airbus 793 (read by the project)",
+     "source": "Wikipedia, Competition between Airbus and Boeing",
+     "url": "https://en.wikipedia.org/wiki/Competition_between_Airbus_and_Boeing",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of Boeing (BA)",
+     "url": "https://companiesmarketcap.com/boeing/operating-margin/",
+     "basis": "measured"
+    },
+    {
+     "what": "from the work alone: -5.8% in 2025; before tax +2.9%",
+     "source": "StockAnalysis, yearly accounts of Boeing",
+     "url": "https://stockanalysis.com/stocks/ba/financials/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "airbus",
+   "kinds": [
+    "know-how",
+    "leaving",
+    "licence"
+   ],
+   "says": "two make nearly all big planes; this is the steadier",
+   "rivals": {
+    "n": 2,
+    "who": "Boeing, and China's Comac far behind",
+    "share": 0.57,
+    "shareOf": "the big jets the two delivered, 2025",
+    "shareBasis": "derived"
+   },
+   "years": 20,
+   "tried": "Bombardier spent $5.4bn on a rival jet; in 2017 Airbus got half of it for one dollar",
+   "margin": [
+    [
+     2005,
+     0.074
+    ],
+    [
+     2015,
+     0.052
+    ],
+    [
+     2025,
+     0.087
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rivals",
+    "what": "China's Comac, once it has engines of its own"
+   },
+   "trend": 1,
+   "basis": "measured",
+   "source": "Wikipedia, Airbus A220",
+   "url": "https://en.wikipedia.org/wiki/Airbus_A220",
+   "year": 2025,
+   "also": [
+    {
+     "what": "share (read by the project)",
+     "source": "Wikipedia, Competition between Airbus and Boeing",
+     "url": "https://en.wikipedia.org/wiki/Competition_between_Airbus_and_Boeing",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of Airbus (AIR.PA)",
+     "url": "https://companiesmarketcap.com/airbus/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "lockheed-martin",
+   "kinds": [
+    "licence",
+    "know-how",
+    "leaving"
+   ],
+   "says": "the F-35 is its own; nobody else has the plans",
+   "rivals": {
+    "n": 4,
+    "who": "RTX, Northrop, Boeing, China's Avic",
+    "share": 0.089,
+    "shareOf": "the top hundred's arms sales, 2025: the biggest",
+    "shareBasis": "derived"
+   },
+   "years": 15,
+   "tried": "Germany and France began a rival jet in 2017 and gave up in June 2026",
+   "margin": [
+    [
+     2005,
+     0.07
+    ],
+    [
+     2015,
+     0.106
+    ],
+    [
+     2025,
+     0.079
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "technology",
+    "what": "swarms of cheap drones, and a new fighter built by Boeing"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "Wikipedia, Future Combat Air System",
+   "url": "https://en.wikipedia.org/wiki/Future_Combat_Air_System",
+   "year": 2025,
+   "note": "$68bn of $766bn. Its main buyer sets the price: the margin is not fat.",
+   "also": [
+    {
+     "what": "share",
+     "source": "SIPRI, fact sheet on the 100 biggest arms makers in 2025",
+     "url": "https://www.sipri.org/sites/default/files/2026-12/fs_2612_top_100_2025.pdf",
+     "basis": "measured"
+    },
+    {
+     "what": "wears",
+     "source": "Wikipedia, Boeing F-47",
+     "url": "https://en.wikipedia.org/wiki/Boeing_F-47",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of Lockheed Martin (LMT)",
+     "url": "https://companiesmarketcap.com/lockheed-martin/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "batteries",
+   "kinds": [
+    "scale"
+   ],
+   "says": "only the biggest earn well; the rest keep almost nothing",
+   "rivals": {
+    "n": 7,
+    "who": "CATL, BYD, LG, CALB, Gotion, SK, Panasonic",
+    "share": 0.736,
+    "shareOf": "electric car batteries: China's seven big makers, January to October 2026",
+    "shareBasis": "measured"
+   },
+   "years": 7,
+   "tried": "Europe's Northvolt went bankrupt in 2024, owing $5.8bn",
+   "margin": [
+    [
+     2015,
+     0.087
+    ],
+    [
+     2020,
+     0.025
+    ],
+    [
+     2025,
+     0.018
+    ]
+   ],
+   "marginIs": "before tax, the middle one of five makers without the giant CATL",
+   "wears": {
+    "by": "rivals",
+    "what": "China's giants, whose prices fall every year"
+   },
+   "trend": -1,
+   "basis": "measured",
+   "source": "Battery-Tech (SNE Research), January to October 2026",
+   "url": "https://battery-tech.net/battery-markets-news/global-ev-batteries-usage-2026/",
+   "year": 2026,
+   "note": "Margin is the middle one of LG, Samsung SDI, SK, Gotion and Eve: all but the giant CATL, which keeps 21 cents of a dollar.",
+   "also": [
+    {
+     "what": "tried",
+     "source": "Wikipedia, Northvolt",
+     "url": "https://en.wikipedia.org/wiki/Northvolt",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of LG Energy Solution (373220.KS)",
+     "url": "https://companiesmarketcap.com/lg-energy-solution/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "catl",
+   "kinds": [
+    "scale",
+    "know-how",
+    "money"
+   ],
+   "says": "so big that it earns where others hardly do",
+   "rivals": {
+    "n": 3,
+    "who": "BYD, LG, CALB",
+    "share": 0.384,
+    "shareOf": "the world's electric car batteries, January to October 2026",
+    "shareBasis": "measured"
+   },
+   "years": 8,
+   "tried": "Korea's three makers together fell from 16 to 12 of 100 in the year to October 2026",
+   "margin": [
+    [
+     2015,
+     0.193
+    ],
+    [
+     2020,
+     0.139
+    ],
+    [
+     2025,
+     0.211
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rules",
+    "what": "America shuts it out, and carmakers build their own"
+   },
+   "trend": 1,
+   "basis": "measured",
+   "source": "Battery-Tech (SNE Research), January to October 2026",
+   "url": "https://battery-tech.net/battery-markets-news/global-ev-batteries-usage-2026/",
+   "year": 2026,
+   "note": "It keeps 21 cents of a dollar; the middle one of its rivals keeps 2.",
+   "also": [
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of CATL (300750.SZ)",
+     "url": "https://companiesmarketcap.com/catl/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "gas-turbines",
+   "kinds": [
+    "know-how",
+    "leaving"
+   ],
+   "says": "blades that survive heat above their own melting point",
+   "rivals": {
+    "n": 3,
+    "who": "GE Vernova, Siemens Energy, Mitsubishi Heavy",
+    "share": 0.66,
+    "shareOf": "the world's factories for them: these three, 2026",
+    "shareBasis": "measured"
+   },
+   "years": 12,
+   "tried": "Korea's Doosan began in 2013; its first big one ran for money in 2023",
+   "margin": [
+    [
+     2023,
+     0.099
+    ],
+    [
+     2024,
+     0.125
+    ],
+    [
+     2025,
+     0.147
+    ]
+   ],
+   "marginIs": "before interest, tax and wear, GE Vernova's power branch",
+   "wears": {
+    "by": "technology",
+    "what": "sun with batteries; and the last boom ended in a bust"
+   },
+   "trend": 1,
+   "basis": "measured",
+   "source": "BloombergNEF, gas turbine factories to 2030",
+   "url": "https://about.bnef.com/?p=26947",
+   "year": 2026,
+   "note": "Orders of 110 gigawatts a year meet factories for 60 to 70; the price rises by 195% from 2019 to the end of 2027. Margin is GE Vernova's power branch.",
+   "also": [
+    {
+     "what": "margin",
+     "source": "GE Vernova, yearly report 2025 (SEC)",
+     "url": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000015/gev-20251231.htm",
+     "basis": "measured"
+    },
+    {
+     "what": "tried",
+     "source": "Wikipedia, Doosan Enerbility",
+     "url": "https://en.wikipedia.org/wiki/Doosan_Enerbility",
+     "basis": "measured"
+    },
+    {
+     "what": "note",
+     "source": "Wood Mackenzie, prices of gas turbines",
+     "url": "https://www.woodmac.com/press-releases/gas-turbine-prices-soar-195-as-market-faces-supply-demand-crisis",
+     "basis": "measured"
+    },
+    {
+     "what": "tried: earning money at the Gimpo power station since 28 July 2023",
+     "source": "POWER magazine, 1 September 2023",
+     "url": "https://www.powermag.com/south-koreas-first-k-gas-turbine-begins-commercial-operation/",
+     "basis": "measured",
+     "year": 2023
+    }
+   ]
+  },
+  {
+   "id": "transformers",
+   "kinds": [
+    "know-how"
+   ],
+   "says": "a waiting list of over two years, not a wall",
+   "rivals": {
+    "n": 8,
+    "who": "Hitachi, Siemens Energy, Hyundai, Hyosung, TBEA",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 4,
+   "tried": "All makers are adding factories, yet in mid-2025 the wait was still 128 weeks",
+   "margin": [
+    [
+     2020,
+     -0.03
+    ],
+    [
+     2023,
+     0.115
+    ],
+    [
+     2025,
+     0.234
+    ]
+   ],
+   "marginIs": "before tax, Korea's HD Hyundai Electric",
+   "wears": {
+    "by": "rivals",
+    "what": "new factories everywhere; in 2020 the same makers lost money"
+   },
+   "trend": 1,
+   "basis": "measured",
+   "source": "CompaniesMarketCap, operating margin of HD Hyundai Electric (267260.KS)",
+   "url": "https://companiesmarketcap.com/hd-hyundai-electric/operating-margin/",
+   "year": 2025,
+   "note": "Margin is HD Hyundai Electric of Korea.",
+   "also": [
+    {
+     "what": "tried",
+     "source": "Power Magazine, 2026",
+     "url": "https://powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "lithium",
+   "kinds": [
+    "none"
+   ],
+   "says": "a common metal: high prices bring new mines at once",
+   "rivals": {
+    "n": 6,
+    "who": "Australia, Chile, China, Argentina, Zimbabwe",
+    "share": 0.72,
+    "shareOf": "the world's lithium from the top three lands, 2025",
+    "shareBasis": "derived"
+   },
+   "years": 4,
+   "tried": "Price fell 86% in three years, to 2025, as new mines opened everywhere",
+   "margin": [
+    [
+     2010,
+     0.167
+    ],
+    [
+     2022,
+     0.554
+    ],
+    [
+     2025,
+     0.115
+    ]
+   ],
+   "marginIs": "before tax, the middle one of five makers",
+   "wears": {
+    "by": "technology",
+    "what": "batteries of salt (sodium) need none"
+   },
+   "trend": 0,
+   "basis": "derived",
+   "source": "US Geological Survey, Mineral Commodity Summaries 2026, lithium",
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lithium.pdf",
+   "year": 2025,
+   "note": "From $63,700 a tonne (2022) to $9,000 (2025). Margin is the middle one of Albemarle, Ganfeng, Tianqi, Pilbara and SQM.",
+   "also": [
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of Albemarle (ALB)",
+     "url": "https://companiesmarketcap.com/albemarle/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "silicon-metal",
+   "kinds": [
+    "scale"
+   ],
+   "says": "China melts nearly nine in ten tonnes, now for nothing",
+   "rivals": {
+    "n": 4,
+    "who": "Hoshine, Ferroglobe, Elkem, Tongwei",
+    "share": 0.87,
+    "shareOf": "the world's silicon metal: China, 2025",
+    "shareBasis": "derived"
+   },
+   "years": 4,
+   "tried": "Ferroglobe, the biggest maker outside China, lost 12 cents a dollar in 2025",
+   "margin": [
+    [
+     2021,
+     0.467
+    ],
+    [
+     2023,
+     0.134
+    ],
+    [
+     2025,
+     -0.006
+    ]
+   ],
+   "marginIs": "operating, China's Hoshine",
+   "wears": {
+    "by": "rivals",
+    "what": "far more furnaces than anyone needs"
+   },
+   "trend": 0,
+   "basis": "derived",
+   "source": "US Geological Survey, Mineral Commodity Summaries 2026, silicon",
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-silicon.pdf",
+   "year": 2025,
+   "note": "Share: 4.0 of 4.6 million tonnes. Margin is China's Hoshine, a big maker: 47 cents of a dollar in 2021, nothing in 2025.",
+   "also": [
+    {
+     "what": "margin",
+     "source": "StockAnalysis, yearly accounts of Hoshine Silicon",
+     "url": "https://stockanalysis.com/quote/sha/603260/financials/",
+     "basis": "measured"
+    },
+    {
+     "what": "tried",
+     "source": "CompaniesMarketCap, operating margin of Ferroglobe (GSM)",
+     "url": "https://companiesmarketcap.com/ferroglobe/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "uranium",
+   "kinds": [
+    "place",
+    "licence"
+   ],
+   "says": "Kazakhstan washes it out of sand, cheapest of all",
+   "rivals": {
+    "n": 3,
+    "who": "Kazakhstan, Canada, Namibia",
+    "share": 0.39,
+    "shareOf": "the world's uranium: Kazakhstan, 2025",
+    "shareBasis": "derived"
+   },
+   "years": 15,
+   "tried": "Canada's Cigar Lake: found in 1981, flooded twice, first ore in 2014",
+   "margin": [
+    [
+     2005,
+     0.163
+    ],
+    [
+     2015,
+     0.006
+    ],
+    [
+     2025,
+     0.251
+    ]
+   ],
+   "marginIs": "before tax, Canada's Cameco",
+   "wears": {
+    "by": "nothing",
+    "what": "old mines sell out while new reactors are ordered"
+   },
+   "trend": 1,
+   "basis": "measured",
+   "source": "Wikipedia, Cigar Lake Mine",
+   "url": "https://en.wikipedia.org/wiki/Cigar_Lake_Mine",
+   "year": 2025,
+   "note": "Margin is Canada's Cameco.",
+   "also": [
+    {
+     "what": "share",
+     "source": "World Nuclear Association numbers in MeltValue, uranium 2025",
+     "url": "https://meltvalue.com/uranium-statistics.md",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of Cameco (CCJ)",
+     "url": "https://companiesmarketcap.com/cameco/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "tungsten",
+   "kinds": [
+    "place",
+    "scale"
+   ],
+   "says": "China kept its mines when most others closed",
+   "rivals": {
+    "n": 3,
+    "who": "China, Vietnam, Russia",
+    "share": 0.79,
+    "shareOf": "the world's tungsten: China, 2025",
+    "shareBasis": "derived"
+   },
+   "years": 10,
+   "tried": "Korea's Sangdong mine: shut in 1994, bought in 2015, digging again in 2026",
+   "margin": [
+    [
+     2005,
+     0.003
+    ],
+    [
+     2015,
+     -0.091
+    ],
+    [
+     2025,
+     0.092
+    ]
+   ],
+   "marginIs": "before tax, China Tungsten and Hightech",
+   "wears": {
+    "by": "rules",
+    "what": "China rations it; the price has more than tripled, so others dig"
+   },
+   "trend": 1,
+   "basis": "measured",
+   "source": "US Geological Survey, Mineral Commodity Summaries 2026, tungsten",
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-tungsten.pdf",
+   "year": 2025,
+   "note": "Price $770 to $2,765 in the year to December 2026.",
+   "also": [
+    {
+     "what": "tried",
+     "source": "Wikipedia, Sangdong mine",
+     "url": "https://en.wikipedia.org/wiki/Sangdong_mine",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of China Tungsten And Hightech Materials (000657.SZ)",
+     "url": "https://companiesmarketcap.com/china-tungsten-and-hightech-materials/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "helium",
+   "kinds": [
+    "place"
+   ],
+   "says": "comes out of a few gas fields and nowhere else",
+   "rivals": {
+    "n": 3,
+    "who": "United States, Qatar, Russia",
+    "share": 0.43,
+    "shareOf": "the world's helium: the United States, 2025",
+    "shareBasis": "derived"
+   },
+   "years": 8,
+   "tried": "New plants opened in Canada and South Africa; together they gave 3 of 100 units in 2025",
+   "margin": [
+    [
+     2005,
+     0.128
+    ],
+    [
+     2015,
+     0.162
+    ],
+    [
+     2025,
+     0.181
+    ]
+   ],
+   "marginIs": "before tax, the middle one of three sellers of gases",
+   "wears": {
+    "by": "environment",
+    "what": "war stopped Qatar's plant in March 2026, a third of all helium"
+   },
+   "trend": 1,
+   "basis": "derived",
+   "source": "US Geological Survey, Mineral Commodity Summaries 2026, helium",
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-helium.pdf",
+   "year": 2025,
+   "note": "Shares worked out from 190 million cubic metres in all. Margin is the middle one of the gas sellers Linde, Air Liquide and Air Products; helium is a small part of it.",
+   "also": [
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of Linde (LIN)",
+     "url": "https://companiesmarketcap.com/linde/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "rare-earths",
+   "kinds": [
+    "know-how",
+    "scale",
+    "licence"
+   ],
+   "says": "others have the ore; China knows how to split it",
+   "rivals": {
+    "n": 3,
+    "who": "China, Lynas in Australia, MP in America",
+    "share": 0.84,
+    "shareOf": "the world's magnet rare earths refined in China, 2025",
+    "shareBasis": "measured"
+   },
+   "years": 10,
+   "tried": "America's Molycorp reopened its mine and went bankrupt in June 2015, with $1.4bn of bonds unpaid",
+   "margin": [
+    [
+     2010,
+     0.35
+    ],
+    [
+     2015,
+     0.056
+    ],
+    [
+     2025,
+     0.08
+    ]
+   ],
+   "marginIs": "before tax, China Northern Rare Earth",
+   "wears": {
+    "by": "rules",
+    "what": "America promises $110 a kilo, so others dare to build"
+   },
+   "trend": -1,
+   "basis": "measured",
+   "source": "BOFIT, weekly review 32/2026",
+   "url": "https://www.bofit.fi/en/monitoring/weekly/2026/vw202632_2/",
+   "year": 2025,
+   "note": "It was 91 of 100 in 2024. Its power is the export stop, not the profit: the biggest maker keeps 8 cents of a dollar.",
+   "also": [
+    {
+     "what": "tried",
+     "source": "Wikipedia, Mountain Pass Rare Earth Mine",
+     "url": "https://en.wikipedia.org/wiki/Mountain_Pass_Rare_Earth_Mine",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of China Northern Rare Earth (CNREHT) (600111.SS)",
+     "url": "https://companiesmarketcap.com/china-northern-rare-earth/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "tantalum",
+   "kinds": [
+    "none"
+   ],
+   "says": "dug by hand in lands at war",
+   "rivals": {
+    "n": 3,
+    "who": "Congo, Nigeria, Rwanda",
+    "share": 0.52,
+    "shareOf": "the world's tantalum: Congo, 2025",
+    "shareBasis": "derived"
+   },
+   "years": 2,
+   "tried": "Australia's Wodgina mine reopened in 2011 and shut again within a year",
+   "margin": [],
+   "marginIs": null,
+   "wears": {
+    "by": "environment",
+    "what": "war and landslides at the mines of Rubaya"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "US Geological Survey, Mineral Commodity Summaries 2026, tantalum",
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-tantalum.pdf",
+   "year": 2025,
+   "note": "No firm that lives from it publishes accounts. Diggers at Rubaya earn about a dollar for 14 hours.",
+   "also": [
+    {
+     "what": "tried",
+     "source": "Wikipedia, Wodgina mine",
+     "url": "https://en.wikipedia.org/wiki/Wodgina_mine",
+     "basis": "measured"
+    },
+    {
+     "what": "wears",
+     "source": "Wikipedia, Rubaya mines",
+     "url": "https://en.wikipedia.org/wiki/Rubaya_mines",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "gallium",
+   "kinds": [
+    "scale",
+    "licence"
+   ],
+   "says": "others stopped because China sold it cheaper",
+   "rivals": {
+    "n": 1,
+    "who": "China; Japan, Korea, Russia make a little",
+    "share": 0.99,
+    "shareOf": "the world's raw gallium: China, 2025",
+    "shareBasis": "measured"
+   },
+   "years": 3,
+   "tried": "Germany, Hungary and Kazakhstan stopped by 2016; Kazakhstan starts again, 15 tonnes a year",
+   "margin": [],
+   "marginIs": null,
+   "wears": {
+    "by": "rules",
+    "what": "China's export stop made it five times dearer elsewhere"
+   },
+   "trend": 1,
+   "basis": "measured",
+   "source": "US Geological Survey, Mineral Commodity Summaries 2026, gallium",
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-gallium.pdf",
+   "year": 2026,
+   "note": "No secret in it: a leftover of aluminium. $580 a kilo in 2025, $1,850 in April and $3,150 in November 2026 outside China.",
+   "also": [
+    {
+     "what": "tried",
+     "source": "Mining.com, ERG and Mitsubishi",
+     "url": "https://www.mining.com/web/erg-signs-a-long-term-gallium-supply-deal-with-mitsubishi/",
+     "basis": "measured"
+    },
+    {
+     "what": "price",
+     "source": "CSIS, the gallium problem",
+     "url": "https://www.csis.org/analysis/us-china-trade-truce-has-not-solved-gallium-problem",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "high-purity-quartz",
+   "kinds": [
+    "place"
+   ],
+   "says": "one small town in America has the purest sand",
+   "rivals": {
+    "n": 2,
+    "who": "Sibelco, The Quartz Corp (both in Spruce Pine)",
+    "share": 0.8,
+    "shareOf": "the world's purest quartz from one town, 70 to 90 of 100",
+    "shareBasis": "judged"
+   },
+   "years": 10,
+   "tried": "China's own find of 2025 reaches 99.998%; the best from Spruce Pine is above 99.999%",
+   "margin": [
+    [
+     2021,
+     0.292
+    ],
+    [
+     2023,
+     0.818
+    ],
+    [
+     2025,
+     0.097
+    ]
+   ],
+   "marginIs": "operating, Pacific Quartz, a Chinese rival",
+   "wears": {
+    "by": "technology",
+    "what": "makers learn to wash other sand, or to grow quartz by art"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "US Geological Survey, Mineral Commodity Summaries 2026, quartz",
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-quartz.pdf",
+   "year": 2025,
+   "note": "Without it no pot for melting silicon, so no chip. Margin is a Chinese rival, in and after the solar boom; the two in the town publish none for it.",
+   "also": [
+    {
+     "what": "share",
+     "source": "Wikipedia, Spruce Pine Mining District",
+     "url": "https://en.wikipedia.org/wiki/Spruce_Pine_Mining_District",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "StockAnalysis, yearly accounts of Jiangsu Pacific Quartz",
+     "url": "https://stockanalysis.com/quote/sha/603688/financials/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "neon",
+   "kinds": [
+    "none"
+   ],
+   "says": "any big steelworks can catch it from the air",
+   "rivals": {
+    "n": 5,
+    "who": "China, Ukraine, Russia, Korea, Japan",
+    "share": 0.5,
+    "shareOf": "the neon for chips came from Ukraine before the war, about",
+    "shareBasis": "judged"
+   },
+   "years": 1.5,
+   "tried": "War shut half the supply in 2022; within eight months Korea made 40% of SK hynix's neon itself",
+   "margin": [],
+   "marginIs": null,
+   "wears": {
+    "by": "rivals",
+    "what": "Korea and China now catch their own, and chip plants reuse it"
+   },
+   "trend": -1,
+   "basis": "measured",
+   "source": "SK hynix, neon made at home",
+   "url": "https://news.skhynix.com/en/sk-hynix-sources-neon-gas-locally/",
+   "year": 2022,
+   "note": "Many feared for this one. It was replaced in about a year.",
+   "also": [
+    {
+     "what": "share",
+     "source": "US International Trade Commission, Ukraine and neon",
+     "url": "https://www.usitc.gov/publications/332/executive_briefings/ebot_decarlo_goodman_ukraine_neon_and_semiconductors.pdf",
+     "basis": "measured"
+    },
+    {
+     "what": "wears",
+     "source": "Wikipedia, Neon",
+     "url": "https://en.wikipedia.org/wiki/Neon",
+     "basis": "measured"
+    },
+    {
+     "what": "wears: SK hynix gets 72.7% of its used neon back since 2024",
+     "source": "SK hynix, 1 April 2024",
+     "url": "https://news.skhynix.com/en/sk-hynix-teams-up-with-local-partners-to-develop-pioneering-neon-gas-recycling-tech/",
+     "basis": "measured",
+     "year": 2024
+    }
+   ]
+  },
+  {
+   "id": "germanium",
+   "kinds": [
+    "scale",
+    "licence"
+   ],
+   "says": "a leftover of zinc and coal that China kept",
+   "rivals": {
+    "n": 4,
+    "who": "China, Canada's Teck, Belgium's Umicore, Congo",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 4,
+   "tried": "China's exports fell from 37 to 8 tonnes (nine months of 2023 and of 2025); nobody filled the gap",
+   "margin": [
+    [
+     2021,
+     0.001
+    ],
+    [
+     2022,
+     -0.16
+    ],
+    [
+     2025,
+     0.043
+    ]
+   ],
+   "marginIs": "operating, China's Yunnan Germanium",
+   "wears": {
+    "by": "rules",
+    "what": "five times dearer outside China, so old heaps are dug again"
+   },
+   "trend": 1,
+   "basis": "measured",
+   "source": "US Geological Survey, Mineral Commodity Summaries 2026, germanium",
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-germanium.pdf",
+   "year": 2025,
+   "note": "$3,150 a kilo before, $15,500 in November 2026. Margin is China's Yunnan Germanium.",
+   "also": [
+    {
+     "what": "margin",
+     "source": "StockAnalysis, yearly accounts of Yunnan Germanium",
+     "url": "https://stockanalysis.com/quote/she/002428/financials/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "water",
+   "kinds": [
+    "place",
+    "licence"
+   ],
+   "says": "one pipe to each house, and nobody else's",
+   "rivals": {
+    "n": 0,
+    "who": "nobody: each area has one waterworks",
+    "share": 1.0,
+    "shareOf": "the homes in its own area, by law",
+    "shareBasis": "measured"
+   },
+   "years": 30,
+   "tried": "Thames Water has had no rival since 1989, and still nearly went bankrupt under £20bn of debt",
+   "margin": [
+    [
+     2005,
+     0.461
+    ],
+    [
+     2015,
+     0.313
+    ],
+    [
+     2025,
+     0.337
+    ]
+   ],
+   "marginIs": "operating, US waterworks",
+   "wears": {
+    "by": "environment",
+    "what": "droughts, and old pipes that leak"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "Wikipedia, Thames Water",
+   "url": "https://en.wikipedia.org/wiki/Thames_Water",
+   "year": 2025,
+   "note": "The deepest wall of all does not save you from your own debt. Margin is US waterworks.",
+   "also": [
+    {
+     "what": "margin",
+     "source": "Damodaran (NYU Stern), margins by trade, US listed firms",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/margin.html",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "shipping",
+   "kinds": [
+    "scale"
+   ],
+   "says": "the biggest ships are cheapest, and all can buy them",
+   "rivals": {
+    "n": 10,
+    "who": "MSC, Maersk, CMA CGM, Cosco, Hapag-Lloyd",
+    "share": 0.718,
+    "shareOf": "the container room on offer in the world: ten lines, spring 2026",
+    "shareBasis": "measured"
+   },
+   "years": 6,
+   "tried": "MSC began with one ship in 1970, bought old ships, and is now the biggest",
+   "margin": [
+    [
+     2015,
+     0.016
+    ],
+    [
+     2022,
+     0.49
+    ],
+    [
+     2025,
+     0.143
+    ]
+   ],
+   "marginIs": "before tax, the middle one of four big lines",
+   "wears": {
+    "by": "rivals",
+    "what": "too many new ships; the gold of 2022 was gone in two years"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "Wikipedia, Mediterranean Shipping Company",
+   "url": "https://en.wikipedia.org/wiki/Mediterranean_Shipping_Company",
+   "year": 2026,
+   "note": "The ten had 70 of 100 in 2024. Size is easy to buy, so it lasts only until the next ships arrive. Margin is the middle one of Hapag-Lloyd, Evergreen, Zim and Cosco.",
+   "also": [
+    {
+     "what": "share",
+     "source": "UNCTAD, Review of Maritime Transport 2026",
+     "url": "https://worldtradescanner.com/rmt2026_en.pdf",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of Hapag-Lloyd (HLAG.DE)",
+     "url": "https://companiesmarketcap.com/hapag-lloyd/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "shipyards",
+   "kinds": [
+    "scale",
+    "money"
+   ],
+   "says": "China builds over half the ships, helped by its state",
+   "rivals": {
+    "n": 3,
+    "who": "China, Korea, Japan",
+    "share": 0.534,
+    "shareOf": "the world's new ships by size: China, 2025",
+    "shareBasis": "measured"
+   },
+   "years": 12,
+   "tried": "America wants yards again; yet all lands beyond China, Korea and Japan built 6.5 of 100 in 2025",
+   "margin": [
+    [
+     2010,
+     0.105
+    ],
+    [
+     2015,
+     -0.093
+    ],
+    [
+     2025,
+     0.081
+    ]
+   ],
+   "marginIs": "before tax, the middle one of 4 to 5 big yards",
+   "wears": {
+    "by": "rivals",
+    "what": "Korea and Japan still build 40 of 100"
+   },
+   "trend": 1,
+   "basis": "measured",
+   "source": "UNCTAD, Review of Maritime Transport 2026",
+   "url": "https://worldtradescanner.com/rmt2026_en.pdf",
+   "year": 2025,
+   "note": "Margin is the middle one of 4 to 5 big yards in Korea and China; for years they lost money.",
+   "also": [
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of HD Hyundai Heavy Industries (329180.KS)",
+     "url": "https://companiesmarketcap.com/hd-hyundai-heavy-industries/operating-margin/",
+     "basis": "measured"
+    },
+    {
+     "what": "help from the state",
+     "source": "CSIS, China's shipbuilding",
+     "url": "https://www.csis.org/analysis/ship-wars-confronting-chinas-dual-use-shipbuilding-empire",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "ports",
+   "kinds": [
+    "place"
+   ],
+   "says": "a deep harbour beside a big city is rare",
+   "rivals": {
+    "n": 5,
+    "who": "PSA, China Merchants, Cosco, DP World, APM",
+    "share": 0.07,
+    "shareOf": "the world's boxes: PSA, the biggest, 2025",
+    "shareBasis": "derived"
+   },
+   "years": 7,
+   "tried": "Peru's Chancay: agreed with China in 2019, opened in November 2024, $3.5bn in all",
+   "margin": [
+    [
+     2005,
+     0.339
+    ],
+    [
+     2015,
+     0.398
+    ],
+    [
+     2025,
+     0.515
+    ]
+   ],
+   "marginIs": "before tax, the middle one of four harbour firms",
+   "wears": {
+    "by": "rules",
+    "what": "Panama took two ports back from Hong Kong's Hutchison in January 2026"
+   },
+   "trend": 1,
+   "basis": "measured",
+   "source": "Wikipedia, Port of Chancay",
+   "url": "https://en.wikipedia.org/wiki/Port_of_Chancay",
+   "year": 2025,
+   "note": "Share: 69.9 of 994 million boxes. Half of each dollar is kept. Margin is the middle one of Shanghai, ICTSI, Adani and China Merchants.",
+   "also": [
+    {
+     "what": "share",
+     "source": "Drewry in PortNews, the biggest port firms",
+     "url": "https://en.portnews.ru/news/394348/",
+     "basis": "measured"
+    },
+    {
+     "what": "wears",
+     "source": "Wikipedia, CK Hutchison Holdings",
+     "url": "https://en.wikipedia.org/wiki/CK_Hutchison_Holdings",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of Shanghai International Port Group (SIPG) (600018.SS)",
+     "url": "https://companiesmarketcap.com/shanghai-international-port-group/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "roads",
+   "kinds": [
+    "place",
+    "licence"
+   ],
+   "says": "one road to each door, built by the state",
+   "rivals": {
+    "n": 0,
+    "who": "nobody: a second road is rarely built",
+    "share": 0.94,
+    "shareOf": "the world's travel on land goes by road, 2023, about",
+    "shareBasis": "derived"
+   },
+   "years": 20,
+   "tried": "Britain's toll motorway of 2003 drew 50,000 cars a day, not the 74,000 it hoped for",
+   "margin": [
+    [
+     2010,
+     0.106
+    ],
+    [
+     2015,
+     0.097
+    ],
+    [
+     2025,
+     0.125
+    ]
+   ],
+   "marginIs": "before tax, Vinci of France, which builds roads and runs toll roads",
+   "wears": {
+    "by": "nothing",
+    "what": "cars and trucks have no other way to a door"
+   },
+   "trend": 0,
+   "basis": "derived",
+   "source": "Wikipedia, M6 Toll",
+   "url": "https://en.wikipedia.org/wiki/M6_Toll",
+   "year": 2025,
+   "note": "Share: all but the 6 of 100 that go by rail. Margin is Vinci, which builds roads and runs toll roads.",
+   "also": [
+    {
+     "what": "share",
+     "source": "International Union of Railways, Global Rail Sustainability Report 2024",
+     "url": "https://uic.org/media-files/com/media/2024_global_rail_sustainability_report_v3.pdf",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of Vinci (DG.PA)",
+     "url": "https://companiesmarketcap.com/vinci/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "delivery",
+   "kinds": [
+    "scale"
+   ],
+   "says": "the more parcels per street, the cheaper each",
+   "rivals": {
+    "n": 4,
+    "who": "Amazon, US Post, UPS, FedEx",
+    "share": 0.31,
+    "shareOf": "the parcels of America's four big carriers: Amazon, 2025",
+    "shareBasis": "derived"
+   },
+   "years": 8,
+   "tried": "Amazon built its own vans and in 2025 carried more US parcels than anyone",
+   "margin": [
+    [
+     2005,
+     0.144
+    ],
+    [
+     2015,
+     0.132
+    ],
+    [
+     2025,
+     0.092
+    ]
+   ],
+   "marginIs": "before tax, UPS",
+   "wears": {
+    "by": "rivals",
+    "what": "the biggest customer, Amazon, now drives its own vans"
+   },
+   "trend": -1,
+   "basis": "derived",
+   "source": "Yahoo Finance (ShipMatrix), US parcels of 2025",
+   "url": "https://finance.yahoo.com/news/amazon-overtakes-usps-top-delivery-114900764.html",
+   "year": 2025,
+   "note": "Billions of parcels in 2025: Amazon 6.7, the Post 6.6, UPS 4.4, FedEx 3.6. Margin is UPS.",
+   "also": [
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of United Parcel Service (UPS)",
+     "url": "https://companiesmarketcap.com/ups/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "missiles",
+   "kinds": [
+    "know-how",
+    "licence"
+   ],
+   "says": "to hit a bullet with a bullet takes decades",
+   "rivals": {
+    "n": 6,
+    "who": "RTX, Lockheed, MBDA, Almaz-Antey, Rafael, LIG Nex1",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 15,
+   "tried": "Korea worked from 2001 to 2017 on its own Patriot, and now sells it abroad",
+   "margin": [
+    [
+     2015,
+     0.055
+    ],
+    [
+     2020,
+     0.024
+    ],
+    [
+     2025,
+     0.065
+    ]
+   ],
+   "marginIs": "before tax, Korea's LIG Nex1",
+   "wears": {
+    "by": "technology",
+    "what": "a $35,000 drone must be stopped by a missile of over $3 million"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "Wikipedia, KM-SAM",
+   "url": "https://en.wikipedia.org/wiki/KM-SAM",
+   "year": 2025,
+   "note": "Margin is LIG Nex1, which makes Korea's Patriot. Hard to make, but only states buy, and they look at the bill.",
+   "also": [
+    {
+     "what": "wears",
+     "source": "CSIS, the price of drone strikes",
+     "url": "https://www.csis.org/analysis/calculating-cost-effectiveness-russias-drone-strikes",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of LIG Defense & Aerospace (079550.KS)",
+     "url": "https://companiesmarketcap.com/lig-nex1/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "drones",
+   "kinds": [
+    "none"
+   ],
+   "says": "anyone can build one; most hobby drones are DJI's",
+   "rivals": {
+    "n": 50,
+    "who": "DJI, Baykar, AeroVironment and hundreds in Ukraine",
+    "share": 0.9,
+    "shareOf": "the world's hobby drones: DJI, 2024",
+    "shareBasis": "measured"
+   },
+   "years": 1,
+   "tried": "Ukraine had ten drone makers in 2022 and over 500 in 2025; only DJI's hobby drones stay unmatched",
+   "margin": [
+    [
+     2005,
+     0.192
+    ],
+    [
+     2015,
+     0.007
+    ],
+    [
+     2025,
+     0.048
+    ],
+    [
+     2026,
+     -0.155
+    ]
+   ],
+   "marginIs": "before tax, AeroVironment, a US maker of army drones",
+   "wears": {
+    "by": "rules",
+    "what": "America lets no new foreign models in since December 2025"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "Wikipedia, DJI",
+   "url": "https://en.wikipedia.org/wiki/DJI",
+   "year": 2024,
+   "note": "Margin is AeroVironment, a US maker of army drones: it lost 15 cents on each dollar in the year to April 2026. DJI shows no accounts.",
+   "also": [
+    {
+     "what": "tried: from 10 makers in 2022 to more than 500 in 2025, says the defence minister",
+     "source": "Kyiv Post, 2026",
+     "url": "https://www.kyivpost.com/post/80328",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "against DJI: gave up on hobby drones",
+     "source": "Wikipedia, 3D Robotics",
+     "url": "https://en.wikipedia.org/wiki/3D_Robotics",
+     "basis": "measured"
+    },
+    {
+     "what": "against DJI: gave up on hobby drones",
+     "source": "Wikipedia, Skydio",
+     "url": "https://en.wikipedia.org/wiki/Skydio",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of AeroVironment (AVAV)",
+     "url": "https://companiesmarketcap.com/aerovironment/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "plastics",
+   "kinds": [
+    "scale"
+   ],
+   "says": "cheap gas or sheer size, nothing else",
+   "rivals": {
+    "n": 10,
+    "who": "Sinopec, BASF, Dow, Sabic, LyondellBasell",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 5,
+   "tried": "China and the Gulf built plants; Europe's share fell from 22 of 100 in 2006 to 12 in 2024",
+   "margin": [
+    [
+     2010,
+     0.22
+    ],
+    [
+     2015,
+     0.134
+    ],
+    [
+     2025,
+     -0.024
+    ]
+   ],
+   "marginIs": "before tax, the middle one of 3 to 5 makers",
+   "wears": {
+    "by": "rivals",
+    "what": "China built more plants than the world needs"
+   },
+   "trend": -1,
+   "basis": "measured",
+   "source": "Plastics Europe, the fast facts 2025",
+   "url": "https://plasticseurope.org/knowledge-hub/plastics-the-fast-facts-2025/",
+   "year": 2025,
+   "note": "2006 to 2024. Margin is the middle one of BASF, Dow, LyondellBasell, Sabic and Covestro (three of them in 2010).",
+   "also": [
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of LyondellBasell (LYB)",
+     "url": "https://companiesmarketcap.com/lyondellbasell/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "strait-of-hormuz",
+   "kinds": [
+    "place"
+   ],
+   "says": "the only gate from the Gulf to the sea",
+   "rivals": {
+    "n": 2,
+    "who": "the Saudi pipe to the Red Sea, the Emirati pipe",
+    "share": 0.2,
+    "shareOf": "the world's oil went through before the war, 2025",
+    "shareBasis": "measured"
+   },
+   "years": 8,
+   "tried": "Saudi and Emirati pipes go round it, with room for only about 5 of its 20 million barrels",
+   "margin": [],
+   "marginIs": null,
+   "wears": {
+    "by": "environment",
+    "what": "war cut its oil from 21.6 to 5.1 million barrels a day"
+   },
+   "trend": -1,
+   "basis": "measured",
+   "source": "US Energy Information Administration, energy security report",
+   "url": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php",
+   "year": 2026,
+   "note": "Spring 2026; 9.1 million in summer. Gas has no way round at all. It earns no toll, so there is no margin.",
+   "also": [
+    {
+     "what": "tried: 4.7 million barrels a day could go round",
+     "source": "US Energy Information Administration, World Oil Transit Chokepoints, March 2026",
+     "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "tried",
+     "source": "Wikipedia, Strait of Hormuz",
+     "url": "https://en.wikipedia.org/wiki/Strait_of_Hormuz",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "strait-of-malacca",
+   "kinds": [
+    "place"
+   ],
+   "says": "the short way; the long way costs only days",
+   "rivals": {
+    "n": 2,
+    "who": "the straits of Lombok and Sunda",
+    "share": 0.29,
+    "shareOf": "the oil that goes by sea, 2025",
+    "shareBasis": "measured"
+   },
+   "years": 3,
+   "tried": "Thailand has talked of a canal since 1677 and never dug it",
+   "margin": [],
+   "marginIs": null,
+   "wears": {
+    "by": "rivals",
+    "what": "the biggest ships already go round by Lombok"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "US Energy Information Administration, energy security report",
+   "url": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php",
+   "year": 2026,
+   "note": "Many fear for it, but a closed Malacca costs days, not the cargo. By value 21 of 100 of all sea trade (2024). No toll, no margin.",
+   "also": [
+    {
+     "what": "tried",
+     "source": "Wikipedia, Thai Canal",
+     "url": "https://en.wikipedia.org/wiki/Thai_Canal",
+     "basis": "measured"
+    },
+    {
+     "what": "by value",
+     "source": "CSIS, sea trade through the straits",
+     "url": "https://www.csis.org/analysis/south-china-sea-trade-chokepoints",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "suez-canal",
+   "kinds": [
+    "place"
+   ],
+   "says": "saves ships ten days round Africa",
+   "rivals": {
+    "n": 1,
+    "who": "the way round the Cape",
+    "share": 0.164,
+    "shareOf": "sea trade by value in a normal year, 2022",
+    "shareBasis": "measured"
+   },
+   "years": 8,
+   "tried": "Rockets sent ships round Africa in 2024; the canal's income fell to $3.9bn from over $9bn",
+   "margin": [],
+   "marginIs": null,
+   "wears": {
+    "by": "environment",
+    "what": "Houthi rockets; ships return only slowly"
+   },
+   "trend": -1,
+   "basis": "measured",
+   "source": "Egyptian Streets, income of the canal",
+   "url": "https://egyptianstreets.com/2026/06/30/suez-canal-revenue-rises-23-percent-in-the-2025-2026-fiscal-year-as-regional-tensions-ease/",
+   "year": 2026,
+   "note": "There is no second one, yet nobody must use it: $4.67bn in the year to June 2026.",
+   "also": [
+    {
+     "what": "share (read by the project)",
+     "source": "Verschuur, Lumma and Hall, sea trade through straits",
+     "url": "https://zenodo.org/records/19663059",
+     "basis": "measured"
+    },
+    {
+     "what": "tried",
+     "source": "Wikipedia, Red Sea crisis",
+     "url": "https://en.wikipedia.org/wiki/Red_Sea_crisis",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "taiwan-strait",
+   "kinds": [
+    "none"
+   ],
+   "says": "a short cut, not a gate",
+   "rivals": {
+    "n": 1,
+    "who": "the open sea east of Taiwan",
+    "share": 0.21,
+    "shareOf": "the world's sea trade by value, 2024",
+    "shareBasis": "measured"
+   },
+   "years": 0.5,
+   "tried": "In August 2022 ships went round the east side, up to three days longer",
+   "margin": [],
+   "marginIs": null,
+   "wears": {
+    "by": "environment",
+    "what": "China's drills scare ships away for days"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "CSIS, sea trade through the straits",
+   "url": "https://www.csis.org/analysis/south-china-sea-trade-chokepoints",
+   "year": 2024,
+   "note": "The strait can be passed by. What cannot be passed by is Taiwan's ports and the chips made behind them.",
+   "also": [
+    {
+     "what": "the way round adds little",
+     "source": "CSIS ChinaPower, trade through the Taiwan Strait",
+     "url": "https://features.csis.org/chinapower/china-taiwan-strait-trade",
+     "basis": "measured"
+    },
+    {
+     "what": "tried",
+     "source": "Taipei Times, 5 August 2022",
+     "url": "https://www.taipeitimes.com/News/biz/archives/2022/08/05/2003782973",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "railways",
+   "kinds": [
+    "place",
+    "scale"
+   ],
+   "says": "nobody lays a second track beside the first",
+   "rivals": {
+    "n": 2,
+    "who": "in each region one or two",
+    "share": 0.38,
+    "shareOf": "the world's freight on land, 2023",
+    "shareBasis": "measured"
+   },
+   "years": 30,
+   "tried": "California voted for a fast railway in 2008; no train runs yet",
+   "margin": [
+    [
+     2005,
+     0.192
+    ],
+    [
+     2015,
+     0.289
+    ],
+    [
+     2025,
+     0.363
+    ]
+   ],
+   "marginIs": "before tax, the middle one of six big railways",
+   "wears": {
+    "by": "technology",
+    "what": "trucks that will drive themselves"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "Wikipedia, California High-Speed Rail",
+   "url": "https://en.wikipedia.org/wiki/California_High-Speed_Rail",
+   "year": 2025,
+   "note": "Rail carries less (44 of 100 in 2009, 38 in 2023) and keeps more: the margin almost doubled in twenty years. Middle one of six big railways.",
+   "also": [
+    {
+     "what": "share",
+     "source": "International Union of Railways, Global Rail Sustainability Report 2024",
+     "url": "https://uic.org/media-files/com/media/2024_global_rail_sustainability_report_v3.pdf",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of Union Pacific Corporation (UNP)",
+     "url": "https://companiesmarketcap.com/union-pacific-corporation/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "enbridge",
+   "kinds": [
+    "place",
+    "licence"
+   ],
+   "says": "its pipes are laid; new ones are stopped",
+   "rivals": {
+    "n": 3,
+    "who": "TC Energy, Kinder Morgan, Trans Mountain",
+    "share": 0.3,
+    "shareOf": "North America's crude oil runs through its pipes, 2025",
+    "shareBasis": "measured"
+   },
+   "years": 14,
+   "tried": "Keystone XL lost its permit in 2021; Trans Mountain's cost grew fourfold",
+   "margin": [
+    [
+     2005,
+     0.093
+    ],
+    [
+     2015,
+     0.0
+    ],
+    [
+     2025,
+     0.15
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "nothing",
+    "what": "oil and gas still need its pipes"
+   },
+   "trend": 1,
+   "basis": "measured",
+   "source": "Wikipedia, Keystone Pipeline",
+   "url": "https://en.wikipedia.org/wiki/Keystone_Pipeline",
+   "year": 2025,
+   "note": "Who stops new pipes makes the old ones worth more. In 2015 it kept nothing.",
+   "also": [
+    {
+     "what": "share",
+     "source": "Enbridge, about the firm",
+     "url": "https://www.enbridge.com/about-us/our-company",
+     "basis": "measured"
+    },
+    {
+     "what": "tried",
+     "source": "Wikipedia, Trans Mountain pipeline",
+     "url": "https://en.wikipedia.org/wiki/Trans_Mountain_pipeline",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of Enbridge (ENB)",
+     "url": "https://companiesmarketcap.com/enbridge/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "spacex",
+   "kinds": [
+    "know-how",
+    "scale",
+    "money"
+   ],
+   "says": "rockets that land and fly again, more than all others",
+   "rivals": {
+    "n": 2,
+    "who": "China's state rockets, Blue Origin",
+    "share": 0.8,
+    "shareOf": "all mass put into orbit, 2025, over",
+    "shareBasis": "measured"
+   },
+   "years": 10,
+   "tried": "Blue Origin, two years older and with $1bn a year, reached orbit in 2025",
+   "margin": [
+    [
+     2023,
+     0.049
+    ],
+    [
+     2024,
+     0.053
+    ],
+    [
+     2025,
+     -0.111
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rivals",
+    "what": "its profit now goes into AI, where it lost $6.4bn in 2025"
+   },
+   "trend": 1,
+   "basis": "measured",
+   "source": "SpaceX, share prospectus 2026 (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+   "year": 2025,
+   "note": "In 2025 its Starlink earned $4.4bn, the rockets themselves lost $0.7bn and AI lost $6.4bn: the rocket moat pays through what it carries.",
+   "also": [
+    {
+     "what": "tried",
+     "source": "Wikipedia, Blue Origin",
+     "url": "https://en.wikipedia.org/wiki/Blue_Origin",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "StockAnalysis, yearly accounts of SpaceX",
+     "url": "https://stockanalysis.com/stocks/spcx/financials/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "tesla",
+   "kinds": [
+    "name"
+   ],
+   "says": "first to make electric cars wanted; now one of many",
+   "rivals": {
+    "n": 10,
+    "who": "BYD, Geely, Volkswagen, Xiaomi, Hyundai",
+    "share": 0.077,
+    "shareOf": "the world's cars with a plug, 2025",
+    "shareBasis": "derived"
+   },
+   "years": 4,
+   "tried": "BYD sold 2.25 million pure electric cars in 2025, Tesla 1.64 million",
+   "margin": [
+    [
+     2015,
+     -0.177
+    ],
+    [
+     2022,
+     0.168
+    ],
+    [
+     2025,
+     0.046
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rivals",
+    "what": "China's makers sell as good a car for less"
+   },
+   "trend": -1,
+   "basis": "derived",
+   "source": "Electrek, BYD and Tesla in 2025",
+   "url": "https://electrek.co/2026/01/02/byd-cr",
+   "year": 2025,
+   "note": "Many speak of its moat; in three years its margin fell from 17 cents of a dollar to 5, like any carmaker's.",
+   "also": [
+    {
+     "what": "all cars with a plug: 21.2m",
+     "source": "Our World in Data, electric cars (IEA)",
+     "url": "https://ourworldindata.org/grapher/electric-car-sales-share",
+     "basis": "measured"
+    },
+    {
+     "what": "margin (its own accounts)",
+     "source": "US Securities and Exchange Commission, accounts of Tesla",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001318605/us-gaap/OperatingIncomeLoss.json",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "exxon",
+   "kinds": [
+    "place",
+    "money",
+    "scale"
+   ],
+   "says": "rich fields in Guyana and Texas, and deep pockets",
+   "rivals": {
+    "n": 5,
+    "who": "Aramco, Chevron, Shell, PetroChina, TotalEnergies",
+    "share": 0.033,
+    "shareOf": "the world's oil, 2025",
+    "shareBasis": "derived"
+   },
+   "years": 12,
+   "tried": "Chevron had to pay $48bn for Hess in 2025 to get into Guyana beside it",
+   "margin": [
+    [
+     2005,
+     0.16
+    ],
+    [
+     2015,
+     0.092
+    ],
+    [
+     2025,
+     0.127
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "technology",
+    "what": "electric cars, and prices it does not set"
+   },
+   "trend": 0,
+   "basis": "derived",
+   "source": "Exxon Mobil, yearly report to the US authority (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm",
+   "year": 2025,
+   "note": "3.33 of 100.6 million barrels a day: even the biggest private oil firm is small, and takes the price it gets.",
+   "also": [
+    {
+     "what": "tried",
+     "source": "Chevron, yearly report to the US authority (SEC)",
+     "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.htm",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of Exxon Mobil (XOM)",
+     "url": "https://companiesmarketcap.com/exxon-mobil/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "chevron",
+   "kinds": [
+    "place",
+    "money"
+   ],
+   "says": "good rock in Texas, Kazakhstan and now Guyana",
+   "rivals": {
+    "n": 5,
+    "who": "Exxon, Shell, TotalEnergies, BP",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 12,
+   "tried": "It paid $48bn for Hess in 2025 to get a share of Guyana's oil",
+   "margin": [
+    [
+     2005,
+     0.127
+    ],
+    [
+     2015,
+     0.037
+    ],
+    [
+     2025,
+     0.107
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "technology",
+    "what": "electric cars, and prices it does not set"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "Chevron, yearly report to the US authority (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.htm",
+   "year": 2025,
+   "note": "Even with its money it could not find such a field itself; it had to buy one.",
+   "also": [
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of Chevron (CVX)",
+     "url": "https://companiesmarketcap.com/chevron/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "ge",
+   "kinds": [
+    "know-how",
+    "leaving"
+   ],
+   "says": "sells the engine once, then its care for thirty years",
+   "rivals": {
+    "n": 2,
+    "who": "Pratt & Whitney (RTX), Rolls-Royce",
+    "share": 0.53,
+    "shareOf": "the world's airliner engines, with its French partner, 2020",
+    "shareBasis": "derived"
+   },
+   "years": 20,
+   "tried": "China showed its own engine in 2011; it still has no certificate",
+   "margin": [
+    [
+     2005,
+     0.155
+    ],
+    [
+     2015,
+     0.071
+    ],
+    [
+     2025,
+     0.218
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "technology",
+    "what": "China's own engine, not before 2030"
+   },
+   "trend": 1,
+   "basis": "measured",
+   "source": "Wikipedia, GE Aerospace",
+   "url": "https://en.wikipedia.org/wiki/GE_Aerospace",
+   "year": 2025,
+   "note": "Share: 39 with its French partner and 14 alone. Before 2024 the firm also made turbines, scanners and loans; since then it is engines only, and the margin shows it.",
+   "also": [
+    {
+     "what": "tried",
+     "source": "Wikipedia, ACAE CJ-1000A",
+     "url": "https://en.wikipedia.org/wiki/ACAE_CJ-1000A",
+     "basis": "measured"
+    },
+    {
+     "what": "care of engines",
+     "source": "GE Aerospace, yearly report 2025 (SEC)",
+     "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054526000008/ge-20251231.htm",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of General Electric (GE)",
+     "url": "https://companiesmarketcap.com/general-electric/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "rtx",
+   "kinds": [
+    "know-how",
+    "leaving",
+    "licence"
+   ],
+   "says": "makes Patriots, and engines for the small Airbus",
+   "rivals": {
+    "n": 3,
+    "who": "GE and Safran, Rolls-Royce, Lockheed",
+    "share": 0.06,
+    "shareOf": "the top hundred's arms sales, 2025: the second",
+    "shareBasis": "derived"
+   },
+   "years": 20,
+   "tried": "China has worked on its own airliner engine since 2011, without a certificate",
+   "margin": [
+    [
+     2005,
+     0.11
+    ],
+    [
+     2015,
+     0.115
+    ],
+    [
+     2025,
+     0.099
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "technology",
+    "what": "bad metal in its engines: all 3,000 called back, for $6 to $7 billion"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "RTX, yearly report to the US authority (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm",
+   "year": 2025,
+   "note": "A test of depth: two years after the recall its orders grew from $218bn to $268bn, for few others can deliver.",
+   "also": [
+    {
+     "what": "share",
+     "source": "SIPRI, fact sheet on the 100 biggest arms makers in 2025",
+     "url": "https://www.sipri.org/sites/default/files/2026-12/fs_2612_top_100_2025.pdf",
+     "basis": "measured"
+    },
+    {
+     "what": "wears",
+     "source": "Wikipedia, Pratt & Whitney PW1000G",
+     "url": "https://en.wikipedia.org/wiki/Pratt_%26_Whitney_PW1000G",
+     "basis": "measured"
+    },
+    {
+     "what": "tried",
+     "source": "Wikipedia, ACAE CJ-1000A",
+     "url": "https://en.wikipedia.org/wiki/ACAE_CJ-1000A",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of RTX (RTX)",
+     "url": "https://companiesmarketcap.com/raytheon-technologies/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "caterpillar",
+   "kinds": [
+    "name",
+    "leaving"
+   ],
+   "says": "a dealer with spare parts in 190 countries",
+   "rivals": {
+    "n": 5,
+    "who": "Komatsu, XCMG, Deere, Liebherr, Sany",
+    "share": 0.157,
+    "shareOf": "the sales of the fifty biggest makers, 2025",
+    "shareBasis": "measured"
+   },
+   "years": 15,
+   "tried": "Japan's Komatsu came to America in 1967 to encircle it, and is still second",
+   "margin": [
+    [
+     2005,
+     0.107
+    ],
+    [
+     2015,
+     0.073
+    ],
+    [
+     2025,
+     0.171
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rivals",
+    "what": "Sany and XCMG sell for less everywhere"
+   },
+   "trend": 1,
+   "basis": "measured",
+   "source": "Yellow Table 2026 (KHL), in Sina Finance",
+   "url": "https://finance.sina.cn/2026-05-07/detail-inhxatff4718017.d.html",
+   "year": 2025,
+   "note": "The moat is not the machine but the part that arrives before the mine stands still.",
+   "also": [
+    {
+     "what": "dealers",
+     "source": "Caterpillar, yearly report to the US authority (SEC)",
+     "url": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm",
+     "basis": "measured"
+    },
+    {
+     "what": "tried",
+     "source": "Wikipedia, Komatsu Limited",
+     "url": "https://en.wikipedia.org/wiki/Komatsu_Limited",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of Caterpillar (CAT)",
+     "url": "https://companiesmarketcap.com/caterpillar/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "grupo-mexico",
+   "kinds": [
+    "place"
+   ],
+   "says": "digs copper for 58 cents a pound, sells for $4.50",
+   "rivals": {
+    "n": 4,
+    "who": "Codelco, Freeport, BHP, Glencore",
+    "share": 0.04,
+    "shareOf": "the world's mined copper, its Southern Copper, 2026 plan",
+    "shareBasis": "judged"
+   },
+   "years": 15,
+   "tried": "Resolution Copper, next door in Arizona, had spent $2bn by 2023 without a tonne",
+   "margin": [
+    [
+     2005,
+     0.477
+    ],
+    [
+     2015,
+     0.29
+    ],
+    [
+     2025,
+     0.467
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "environment",
+    "what": "too little water, and neighbours who say no"
+   },
+   "trend": 1,
+   "basis": "derived",
+   "source": "Southern Copper, yearly report to the US authority (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1001838/000110465926021492/scco-20251231x10k.htm",
+   "year": 2025,
+   "note": "The 58 cents are after what the silver, zinc and molybdenum in the same rock bring in; without them it is $2.17.",
+   "also": [
+    {
+     "what": "all copper: 23m tonnes",
+     "source": "US Geological Survey, Mineral Commodity Summaries 2026, copper",
+     "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-copper.pdf",
+     "basis": "measured"
+    },
+    {
+     "what": "tried",
+     "source": "Wikipedia, Resolution Copper",
+     "url": "https://en.wikipedia.org/wiki/Resolution_Copper",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of Grupo México (GMBXF)",
+     "url": "https://companiesmarketcap.com/grupo-mexico/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "ecopetrol",
+   "kinds": [
+    "licence",
+    "place"
+   ],
+   "says": "the state's own firm on Colombia's fields",
+   "rivals": {
+    "n": 3,
+    "who": "Frontera, GeoPark, Occidental, Parex",
+    "share": 0.66,
+    "shareOf": "Colombia's crude oil, 2025",
+    "shareBasis": "derived"
+   },
+   "years": 8,
+   "tried": "Colombia's oil fell by a quarter since 2015, and no newcomer found more",
+   "margin": [
+    [
+     2005,
+     0.29
+    ],
+    [
+     2015,
+     -0.061
+    ],
+    [
+     2025,
+     0.243
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "environment",
+    "what": "its old fields give less each year"
+   },
+   "trend": -1,
+   "basis": "derived",
+   "source": "Ecopetrol, yearly report to the US authority (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1444406/000110465926053172/ec-20251231x20f.htm",
+   "year": 2025,
+   "note": "616 to 459 terawatt hours of oil from 2015 to 2025.",
+   "also": [
+    {
+     "what": "tried",
+     "source": "Our World in Data, oil by country",
+     "url": "https://ourworldindata.org/grapher/oil-production-by-country",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of Ecopetrol (EC)",
+     "url": "https://companiesmarketcap.com/ecopetrol/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "sqm",
+   "kinds": [
+    "place",
+    "licence"
+   ],
+   "says": "the richest, sunniest lithium lake on Earth",
+   "rivals": {
+    "n": 5,
+    "who": "Albemarle, Ganfeng, Tianqi, Pilbara, Rio Tinto",
+    "share": 0.14,
+    "shareOf": "the world's lithium for batteries, 2025, its own count",
+    "shareBasis": "measured"
+   },
+   "years": 10,
+   "tried": "Nobody got in beside it; the state itself took half in December 2025",
+   "margin": [
+    [
+     2005,
+     0.164
+    ],
+    [
+     2015,
+     0.178
+    ],
+    [
+     2025,
+     0.21
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rules",
+    "what": "Chile's state firm now holds half of the lake"
+   },
+   "trend": -1,
+   "basis": "measured",
+   "source": "Wikipedia, Nova Andino Litio",
+   "url": "https://en.wikipedia.org/wiki/Nova_Andino_Litio",
+   "year": 2025,
+   "note": "Half of all it sells comes from this one lake. From 2031 the state's Codelco runs it.",
+   "also": [
+    {
+     "what": "share",
+     "source": "SQM, yearly report to the US authority (SEC)",
+     "url": "https://www.sec.gov/Archives/edgar/data/909037/000090903726000023/sqm-20251231.htm",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of Sociedad Química y Minera (SQM)",
+     "url": "https://companiesmarketcap.com/sqm/operating-margin/",
+     "basis": "measured"
+    },
+    {
+     "what": "says: the purest working source of lithium, and the fastest drying",
+     "source": "Wikipedia, Salar de Atacama",
+     "url": "https://en.wikipedia.org/wiki/Salar_de_Atacama",
+     "basis": "measured",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "petrobras",
+   "kinds": [
+    "know-how",
+    "place"
+   ],
+   "says": "masters oil under two kilometres of sea and salt",
+   "rivals": {
+    "n": 4,
+    "who": "Shell, TotalEnergies, Equinor, Exxon",
+    "share": 0.024,
+    "shareOf": "the world's oil, 2025, about",
+    "shareBasis": "derived"
+   },
+   "years": 12,
+   "tried": "Its Tupi field, found in 2006 under salt, gave 794,000 barrels a day in 2025",
+   "margin": [
+    [
+     2005,
+     0.259
+    ],
+    [
+     2015,
+     -0.1
+    ],
+    [
+     2025,
+     0.3
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rules",
+    "what": "each government tells it what to charge and build"
+   },
+   "trend": 0,
+   "basis": "derived",
+   "source": "Wikipedia, Tupi oil field",
+   "url": "https://en.wikipedia.org/wiki/Tupi_oil_field",
+   "year": 2025,
+   "note": "About 2.4 of 100.6 million barrels a day; it lifts a barrel for $6.40, before taxes and the rent of ships.",
+   "also": [
+    {
+     "what": "share and cost",
+     "source": "Petrobras, yearly report to the US authority (SEC)",
+     "url": "https://www.sec.gov/Archives/edgar/data/1119639/000129281426002168/0001292814-26-002168.txt",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of Petrobras (PBR)",
+     "url": "https://companiesmarketcap.com/petrobras/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "vale",
+   "kinds": [
+    "place"
+   ],
+   "says": "some of the richest iron ore, by the shipload",
+   "rivals": {
+    "n": 3,
+    "who": "Rio Tinto, BHP, Fortescue",
+    "share": 0.13,
+    "shareOf": "the world's iron ore, 2025, about",
+    "shareBasis": "derived"
+   },
+   "years": 15,
+   "tried": "Rivals opened Simandou in 2025, twenty-eight years after its first licence",
+   "margin": [
+    [
+     2005,
+     0.424
+    ],
+    [
+     2015,
+     -0.756
+    ],
+    [
+     2025,
+     0.121
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rivals",
+    "what": "Guinea's Simandou digs ore just as rich"
+   },
+   "trend": -1,
+   "basis": "derived",
+   "source": "Wikipedia, Simandou mine",
+   "url": "https://en.wikipedia.org/wiki/Simandou_mine",
+   "year": 2025,
+   "note": "336m tonnes in 2025, 31m of them bought from others. In 2015 the price of ore crashed and it wrote off old mines.",
+   "also": [
+    {
+     "what": "share",
+     "source": "Vale, yearly report to the US authority (SEC)",
+     "url": "https://www.sec.gov/Archives/edgar/data/917851/000129281426001844/0001292814-26-001844.txt",
+     "basis": "measured"
+    },
+    {
+     "what": "all iron ore: 2,600m tonnes",
+     "source": "US Geological Survey, Mineral Commodity Summaries 2026, iron ore",
+     "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-iron-ore.pdf",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of Vale (VALE)",
+     "url": "https://companiesmarketcap.com/vale/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "shell",
+   "kinds": [
+    "scale",
+    "place"
+   ],
+   "says": "sells more frozen gas than any other private firm",
+   "rivals": {
+    "n": 5,
+    "who": "TotalEnergies, Qatar, Exxon, BP, Cheniere",
+    "share": 0.2,
+    "shareOf": "the world's frozen gas, nearly, 2025, its own count",
+    "shareBasis": "measured"
+   },
+   "years": 12,
+   "tried": "Cheniere lost money in every year from 2001 to 2016 before its frozen gas paid",
+   "margin": [
+    [
+     2005,
+     0.145
+    ],
+    [
+     2015,
+     0.008
+    ],
+    [
+     2025,
+     0.112
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rivals",
+    "what": "a wave of new frozen-gas plants in America"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "Shell, yearly report to the US authority (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1306965/000162828026017024/shel-20251231.htm",
+   "year": 2025,
+   "also": [
+    {
+     "what": "tried",
+     "source": "CompaniesMarketCap, operating margin of Cheniere Energy (LNG)",
+     "url": "https://companiesmarketcap.com/cheniere-energy/operating-margin/",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of Shell (SHEL)",
+     "url": "https://companiesmarketcap.com/shell/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "siemens",
+   "kinds": [
+    "leaving",
+    "know-how"
+   ],
+   "says": "its controllers run factories that nobody dares to stop",
+   "rivals": {
+    "n": 4,
+    "who": "Rockwell, Schneider, Mitsubishi, Inovance",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 12,
+   "tried": "GE spent $7bn on Predix, software for factories, and dropped the name in 2022",
+   "margin": [
+    [
+     2005,
+     0.056
+    ],
+    [
+     2015,
+     0.106
+    ],
+    [
+     2026,
+     0.169
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rivals",
+    "what": "China's Inovance sells the same for less"
+   },
+   "trend": 1,
+   "basis": "measured",
+   "source": "Wikipedia, Predix (software)",
+   "url": "https://en.wikipedia.org/wiki/Predix_(software)",
+   "year": 2026,
+   "note": "A moat that few talk about, and it deepens: 6 cents of a dollar in 2005, 17 in 2026.",
+   "also": [
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of Siemens (SIE.DE)",
+     "url": "https://companiesmarketcap.com/siemens/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "volkswagen",
+   "kinds": [
+    "scale",
+    "name"
+   ],
+   "says": "very big, but no longer cheap",
+   "rivals": {
+    "n": 21,
+    "who": "Toyota, Hyundai, BYD, GM, Stellantis",
+    "share": 0.105,
+    "shareOf": "the world's new cars, 2025, about",
+    "shareBasis": "derived"
+   },
+   "years": 6,
+   "tried": "China's BYD passed it there in 2022; its part of China fell from 19 to 14.5 of 100",
+   "margin": [
+    [
+     2005,
+     0.034
+    ],
+    [
+     2015,
+     0.004
+    ],
+    [
+     2025,
+     0.039
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rivals",
+    "what": "China's carmakers, at home and now in Europe"
+   },
+   "trend": -1,
+   "basis": "derived",
+   "source": "Wikipedia, Volkswagen Group China",
+   "url": "https://en.wikipedia.org/wiki/Volkswagen_Group_China",
+   "year": 2025,
+   "note": "Part of China: 2019 to 2024. 2015 was the year of the cheating with exhaust gas.",
+   "also": [
+    {
+     "what": "share",
+     "source": "WhichCar, the biggest carmakers of 2025",
+     "url": "https://www.whichcar.com.au/news/toyota-leads-global-sales-race-byd-cracks-top-five-2025",
+     "basis": "measured"
+    },
+    {
+     "what": "all cars sold, worked out from 21.2m electric ones being 25 of 100",
+     "source": "Our World in Data, electric cars (IEA)",
+     "url": "https://ourworldindata.org/grapher/electric-car-sales-share",
+     "basis": "derived"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of Volkswagen (VOW3.DE)",
+     "url": "https://companiesmarketcap.com/volkswagen/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "dangote-refinery",
+   "kinds": [
+    "scale",
+    "money"
+   ],
+   "says": "a $19bn plant where the state's own stand still",
+   "rivals": {
+    "n": 2,
+    "who": "fuel importers, the state's idle refineries",
+    "share": 0.68,
+    "shareOf": "Nigeria's petrol, October 2026; it was 81 from January to May",
+    "shareBasis": "derived"
+   },
+   "years": 11,
+   "tried": "It was planned in 2013 and ran in 2024; the state's four plants stand still",
+   "margin": [
+    [
+     2024,
+     -0.104
+    ],
+    [
+     2025,
+     0.006
+    ],
+    [
+     2026,
+     0.204
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rules",
+    "what": "the state lets importers in: they sold 47% more in October"
+   },
+   "trend": 1,
+   "basis": "measured",
+   "source": "Nairametrics, petrol in October 2026",
+   "url": "https://nairametrics.com/2026/11/20/dangote-supplies-31-89-million-litres-of-petrol-daily-in-october-as-imports-rise-47/",
+   "year": 2026,
+   "note": "The 2026 margin is the last twelve months, with the oil shock in it.",
+   "also": [
+    {
+     "what": "share until May",
+     "source": "ThisDay, petrol supply January to May 2026 (NMDPRA)",
+     "url": "https://www.thisdaylive.com/2026/06/23/at-81-local-supply-dangote-sells-5-84bn-litres-of-pms-to-nigerians-amid-import-dispute/",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "StockAnalysis, yearly accounts of Dangote Refinery",
+     "url": "https://stockanalysis.com/quote/ngx/DANGREF/financials/",
+     "basis": "measured"
+    },
+    {
+     "what": "tried",
+     "source": "Wikipedia, Dangote Refinery",
+     "url": "https://en.wikipedia.org/wiki/Dangote_Refinery",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "dangote-cement",
+   "kinds": [
+    "place",
+    "scale"
+   ],
+   "says": "Africa's biggest cement plant below the Sahara, beside its limestone",
+   "rivals": {
+    "n": 3,
+    "who": "BUA, Lafarge Africa",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 6,
+   "tried": "In 2004 Lafarge's firm was Nigeria's biggest; Dangote put $6.5bn into plants from 2007 and passed it",
+   "margin": [
+    [
+     2021,
+     0.421
+    ],
+    [
+     2023,
+     0.331
+    ],
+    [
+     2025,
+     0.408
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rivals",
+    "what": "BUA has built a second big maker beside it"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "Wikipedia, Dangote Cement",
+   "url": "https://en.wikipedia.org/wiki/Dangote_Cement",
+   "year": 2025,
+   "note": "55 million tonnes a year in ten countries. It keeps 41 cents of a dollar on the world's plainest good: cement is too heavy to come from far.",
+   "also": [
+    {
+     "what": "tried",
+     "source": "Wikipedia, Lafarge Africa",
+     "url": "https://en.wikipedia.org/wiki/Lafarge_Africa",
+     "basis": "measured"
+    },
+    {
+     "what": "wears",
+     "source": "Wikipedia, BUA Cement",
+     "url": "https://en.wikipedia.org/wiki/BUA_Cement",
+     "basis": "measured"
+    },
+    {
+     "what": "size",
+     "source": "Dangote Cement, about the firm",
+     "url": "https://www.dangotecement.com/",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "StockAnalysis, yearly accounts of Dangote Cement",
+     "url": "https://stockanalysis.com/quote/ngx/DANGCEM/financials/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "equinor",
+   "kinds": [
+    "licence",
+    "place"
+   ],
+   "says": "Norway's own field hand, piped straight to Europe",
+   "rivals": {
+    "n": 4,
+    "who": "Aker BP, Shell, TotalEnergies, gas by ship",
+    "share": 0.2,
+    "shareOf": "Europe's gas, with the Norwegian state's part, 2025",
+    "shareBasis": "measured"
+   },
+   "years": 15,
+   "tried": "Britain's own gas fell by half since 2010; Norway's grew by 15 of 100",
+   "margin": [
+    [
+     2005,
+     0.236
+    ],
+    [
+     2015,
+     0.001
+    ],
+    [
+     2025,
+     0.237
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "environment",
+    "what": "its North Sea fields are growing old"
+   },
+   "trend": 0,
+   "basis": "measured",
+   "source": "Equinor, natural gas",
+   "url": "https://www.equinor.com/energy/natural-gas",
+   "year": 2025,
+   "note": "Same sea, other luck: 579 to 299 terawatt hours against 1,046 to 1,206.",
+   "also": [
+    {
+     "what": "tried",
+     "source": "Our World in Data, gas by country",
+     "url": "https://ourworldindata.org/grapher/gas-production-by-country",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of Equinor (EQNR)",
+     "url": "https://companiesmarketcap.com/equinor/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "aselsan",
+   "kinds": [
+    "licence",
+    "know-how"
+   ],
+   "says": "Turkey's army buys at home",
+   "rivals": {
+    "n": 5,
+    "who": "Thales, Leonardo, Elbit, Hensoldt, Hanwha",
+    "share": 0.006,
+    "shareOf": "the top hundred's arms sales, 2025",
+    "shareBasis": "derived"
+   },
+   "years": 8,
+   "tried": "America shut Turkey out of the F-35 in 2019, so it builds its own",
+   "margin": [
+    [
+     2021,
+     0.258
+    ],
+    [
+     2023,
+     0.169
+    ],
+    [
+     2025,
+     0.229
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "nothing",
+    "what": "wars nearby keep the orders coming"
+   },
+   "trend": 1,
+   "basis": "measured",
+   "source": "SIPRI, fact sheet on the 100 biggest arms makers in 2025",
+   "url": "https://www.sipri.org/sites/default/files/2026-12/fs_2612_top_100_2025.pdf",
+   "year": 2025,
+   "note": "Small in the world ($4.3bn), yet it keeps more than twice as much of a dollar as Lockheed: its own state cannot go elsewhere.",
+   "also": [
+    {
+     "what": "tried",
+     "source": "Wikipedia, Lockheed Martin F-35 Lightning II",
+     "url": "https://en.wikipedia.org/wiki/Lockheed_Martin_F-35_Lightning_II",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "StockAnalysis, yearly accounts of Aselsan",
+     "url": "https://stockanalysis.com/quote/ist/ASELS/financials/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "kazatomprom",
+   "kinds": [
+    "place",
+    "licence"
+   ],
+   "says": "the cheapest uranium, washed out of sand",
+   "rivals": {
+    "n": 3,
+    "who": "Cameco, Orano, China's CGN",
+    "share": 0.2,
+    "shareOf": "the world's uranium, its own part, 2025",
+    "shareBasis": "derived"
+   },
+   "years": 15,
+   "tried": "Canada's Cigar Lake needed 33 years from the find (1981) to the first ore (2014)",
+   "margin": [
+    [
+     2021,
+     0.322
+    ],
+    [
+     2023,
+     0.432
+    ],
+    [
+     2025,
+     0.421
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "nothing",
+    "what": "new reactors are ordered, and few new mines come"
+   },
+   "trend": 0,
+   "basis": "derived",
+   "source": "StockAnalysis, yearly accounts of Kazatomprom",
+   "url": "https://stockanalysis.com/quote/kase/KZAP/financials/",
+   "year": 2025,
+   "note": "It keeps 42 cents of a dollar, Canada's Cameco 25.",
+   "also": [
+    {
+     "what": "share: 13,519 of 66,908 tonnes",
+     "source": "World Nuclear Association numbers in MeltValue, uranium 2025",
+     "url": "https://meltvalue.com/uranium-statistics.md",
+     "basis": "measured"
+    },
+    {
+     "what": "tried",
+     "source": "Wikipedia, Cigar Lake Mine",
+     "url": "https://en.wikipedia.org/wiki/Cigar_Lake_Mine",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "rosneft",
+   "kinds": [
+    "place",
+    "licence"
+   ],
+   "says": "Russia's biggest fields, given by its state",
+   "rivals": {
+    "n": 3,
+    "who": "Lukoil, Gazprom Neft, Aramco",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 20,
+   "tried": "BP held a fifth of it and walked out in February 2022",
+   "margin": [
+    [
+     2005,
+     0.293
+    ],
+    [
+     2015,
+     0.152
+    ],
+    [
+     2025,
+     0.099
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rules",
+    "what": "American and European sanctions: its profit fell 73% in 2025"
+   },
+   "trend": -1,
+   "basis": "measured",
+   "source": "Wikipedia, Rosneft",
+   "url": "https://en.wikipedia.org/wiki/Rosneft",
+   "year": 2025,
+   "note": "Only its own state could take the fields away, but the buyers can leave: a moat that holds rivals out does not hold customers in.",
+   "also": [
+    {
+     "what": "margin 2005 and 2015",
+     "source": "CompaniesMarketCap, operating margin of Rosneft (ROSN.ME)",
+     "url": "https://companiesmarketcap.com/rosneft/operating-margin/",
+     "basis": "measured"
+    },
+    {
+     "what": "margin 2025: 9.9% before tax (13.2% from the work alone)",
+     "source": "StockAnalysis, yearly accounts of Rosneft",
+     "url": "https://stockanalysis.com/quote/moex/ROSN/financials/",
+     "basis": "measured"
+    },
+    {
+     "what": "wears: 293bn roubles in 2025, 1,084bn in 2024",
+     "source": "TASS, 1 April 2026",
+     "url": "https://tass.com/economy/2109931",
+     "basis": "measured",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "gazprom",
+   "kinds": [
+    "place",
+    "leaving"
+   ],
+   "says": "pipes to Europe that now lie empty",
+   "rivals": {
+    "n": 4,
+    "who": "Norway, US gas by ship, Qatar, Algeria",
+    "share": 0.13,
+    "shareOf": "Europe's gas from Russia, 2026; it was 45 in 2021",
+    "shareBasis": "judged"
+   },
+   "years": 5,
+   "tried": "Europe left it in five years, 2021 to 2026, after fifty years of buying",
+   "margin": [
+    [
+     2005,
+     0.325
+    ],
+    [
+     2015,
+     0.152
+    ],
+    [
+     2025,
+     0.206
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rules",
+    "what": "Europe's law ends the last Russian gas by 2027"
+   },
+   "trend": -1,
+   "basis": "measured",
+   "source": "Wikipedia, Russia in the European energy sector",
+   "url": "https://en.wikipedia.org/wiki/Russia_in_the_European_energy_sector",
+   "year": 2026,
+   "note": "It shows that even pipes of fifty years can be left, at a price. The 13 is the project's figure.",
+   "also": [
+    {
+     "what": "margin 2005 and 2015",
+     "source": "CompaniesMarketCap, operating margin of Gazprom (GAZP.ME)",
+     "url": "https://companiesmarketcap.com/gazprom/operating-margin/",
+     "basis": "measured"
+    },
+    {
+     "what": "margin 2025: 20.6% before tax (16.3% from the work alone)",
+     "source": "StockAnalysis, yearly accounts of Gazprom",
+     "url": "https://stockanalysis.com/quote/moex/GAZP/financials/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "ogdc",
+   "kinds": [
+    "licence",
+    "place"
+   ],
+   "says": "old gas fields that its own state gave it",
+   "rivals": {
+    "n": 3,
+    "who": "Pakistan Petroleum, Mari, gas by ship",
+    "share": 0.28,
+    "shareOf": "Pakistan's gas, 2026, by its own count; of its oil 55 of 100",
+    "shareBasis": "derived"
+   },
+   "years": 8,
+   "tried": "Pakistan's gas fell by 29% since 2010, and no newcomer found more",
+   "margin": [
+    [
+     2022,
+     0.542
+    ],
+    [
+     2024,
+     0.516
+    ],
+    [
+     2026,
+     0.42
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "technology",
+    "what": "Pakistan gets 19% of its power from the sun; it was 2% in 2019"
+   },
+   "trend": -1,
+   "basis": "derived",
+   "source": "Our World in Data, gas by country",
+   "url": "https://ourworldindata.org/grapher/gas-production-by-country",
+   "year": 2026,
+   "note": "353 to 249 terawatt hours. No rival digs beside it; the roof is the rival.",
+   "also": [
+    {
+     "what": "founded, owned by the state; the old count of its oil (57 of 100 in 2016) is no longer there",
+     "source": "Wikipedia, Oil and Gas Development Company",
+     "url": "https://en.wikipedia.org/wiki/Oil_and_Gas_Development_Company",
+     "basis": "assumed",
+     "why": "not found on the page"
+    },
+    {
+     "what": "wears",
+     "source": "Our World in Data, electricity by source",
+     "url": "https://ourworldindata.org/grapher/share-elec-by-source",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "StockAnalysis, yearly accounts of OGDC",
+     "url": "https://stockanalysis.com/quote/psx/OGDC/financials/",
+     "basis": "measured"
+    },
+    {
+     "what": "share: 28% of the gas, 55% of the oil",
+     "source": "ARY News, October 2026, from papers of the firm",
+     "url": "https://arynews.tv/en/ogdcl-targets-68pc-rise-in-oil-output-by-fy31",
+     "basis": "measured",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "petrochina",
+   "kinds": [
+    "licence"
+   ],
+   "says": "one of three firms the state lets pump",
+   "rivals": {
+    "n": 2,
+    "who": "Sinopec, CNOOC",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 25,
+   "tried": "Shell, Exxon, ConocoPhillips, Eni and BP drilled for China's shale gas; all had given up by 2019",
+   "margin": [
+    [
+     2021,
+     0.063
+    ],
+    [
+     2023,
+     0.083
+    ],
+    [
+     2025,
+     0.08
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "technology",
+    "what": "over half of China's new cars have a plug (2025)"
+   },
+   "trend": -1,
+   "basis": "measured",
+   "source": "Our World in Data, electric cars (IEA)",
+   "url": "https://ourworldindata.org/grapher/electric-car-sales-share",
+   "year": 2025,
+   "note": "They left because their wells gave little, not because they were sent away; still, the state decides who may drill. A deep wall and only 8 cents of a dollar, for the state also sets the prices.",
+   "also": [
+    {
+     "what": "tried",
+     "source": "Reuters, 11 April 2019, in Oil & Gas 360",
+     "url": "https://www.oilandgas360.com/bp-latest-oil-major-to-exit-chinas-shale-gas-after-poor-drilling-results/",
+     "basis": "measured",
+     "year": 2019
+    },
+    {
+     "what": "margin",
+     "source": "StockAnalysis, yearly accounts of PetroChina",
+     "url": "https://stockanalysis.com/quote/hkg/0857/financials/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "byd",
+   "kinds": [
+    "scale",
+    "know-how"
+   ],
+   "says": "makes its own batteries, chips and motors",
+   "rivals": {
+    "n": 10,
+    "who": "Geely, Tesla, Leapmotor, Xiaomi, Volkswagen",
+    "share": 0.22,
+    "shareOf": "the world's cars with a plug, 2025: the biggest",
+    "shareBasis": "derived"
+   },
+   "years": 5,
+   "tried": "Leapmotor lost 92 cents a dollar in 2021 and earned in 2025",
+   "margin": [
+    [
+     2005,
+     0.07
+    ],
+    [
+     2015,
+     0.047
+    ],
+    [
+     2025,
+     0.049
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rivals",
+    "what": "a price war at home: anyone there can build as well"
+   },
+   "trend": -1,
+   "basis": "derived",
+   "source": "CnEVPost, sales of BYD month by month",
+   "url": "https://cnevpost.com/byd/",
+   "year": 2025,
+   "note": "4.60m of 21.2m. From January to November 2026 it sold 1% fewer than the year before. It keeps no more of a dollar than the rest.",
+   "also": [
+    {
+     "what": "all cars with a plug: 21.2m",
+     "source": "Our World in Data, electric cars (IEA)",
+     "url": "https://ourworldindata.org/grapher/electric-car-sales-share",
+     "basis": "measured"
+    },
+    {
+     "what": "tried",
+     "source": "StockAnalysis, yearly accounts of Leapmotor",
+     "url": "https://stockanalysis.com/quote/hkg/9863/financials/",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of BYD (002594.SZ)",
+     "url": "https://companiesmarketcap.com/byd/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "hyundai",
+   "kinds": [
+    "scale",
+    "name"
+   ],
+   "says": "good cars for less, from its own steel",
+   "rivals": {
+    "n": 21,
+    "who": "Toyota, Volkswagen, GM, BYD",
+    "share": 0.085,
+    "shareOf": "the world's new cars, with Kia, 2025, about",
+    "shareBasis": "derived"
+   },
+   "years": 8,
+   "tried": "It crossed itself: first own car in 1975, third biggest maker by 2024",
+   "margin": [
+    [
+     2005,
+     0.058
+    ],
+    [
+     2015,
+     0.092
+    ],
+    [
+     2025,
+     0.074
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rules",
+    "what": "America's import tax, and China's cheaper cars"
+   },
+   "trend": 0,
+   "basis": "derived",
+   "source": "Wikipedia, Hyundai Motor Company",
+   "url": "https://en.wikipedia.org/wiki/Hyundai_Motor_Company",
+   "year": 2025,
+   "note": "7.24m of about 85m.",
+   "also": [
+    {
+     "what": "share",
+     "source": "WhichCar, the biggest carmakers of 2025",
+     "url": "https://www.whichcar.com.au/news/toyota-leads-global-sales-race-byd-cracks-top-five-2025",
+     "basis": "measured"
+    },
+    {
+     "what": "all cars sold, worked out from 21.2m electric ones being 25 of 100",
+     "source": "Our World in Data, electric cars (IEA)",
+     "url": "https://ourworldindata.org/grapher/electric-car-sales-share",
+     "basis": "derived"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of Hyundai (005380.KS)",
+     "url": "https://companiesmarketcap.com/hyundai/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "bhp",
+   "kinds": [
+    "place"
+   ],
+   "says": "digs iron ore for $20 a tonne, sells for $85",
+   "rivals": {
+    "n": 3,
+    "who": "Vale, Rio Tinto, Fortescue",
+    "share": 0.1,
+    "shareOf": "the world's iron ore, 2025, about",
+    "shareBasis": "derived"
+   },
+   "years": 12,
+   "tried": "Fortescue came from nothing: first ore in 2008, 90 million tonnes a year by 2013",
+   "margin": [
+    [
+     2005,
+     0.355
+    ],
+    [
+     2015,
+     0.196
+    ],
+    [
+     2026,
+     0.417
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rivals",
+    "what": "Guinea's Simandou, and a China that builds less"
+   },
+   "trend": 0,
+   "basis": "derived",
+   "source": "BHP, yearly report to the US authority (SEC)",
+   "url": "https://www.sec.gov/Archives/edgar/data/811809/000119312526354647/bhp-20260630.htm",
+   "year": 2026,
+   "note": "Year to June 2026: 265m tonnes. The ore is not rare; ore so cheap to dig and so near a harbour is.",
+   "also": [
+    {
+     "what": "all iron ore: 2,600m tonnes",
+     "source": "US Geological Survey, Mineral Commodity Summaries 2026, iron ore",
+     "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-iron-ore.pdf",
+     "basis": "measured"
+    },
+    {
+     "what": "tried",
+     "source": "Wikipedia, Fortescue Metals Group",
+     "url": "https://en.wikipedia.org/wiki/Fortescue_Metals_Group",
+     "basis": "measured"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of BHP Group (BHP)",
+     "url": "https://companiesmarketcap.com/bhp-group/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  },
+  {
+   "id": "toyota",
+   "kinds": [
+    "know-how",
+    "name",
+    "scale"
+   ],
+   "says": "sells the most cars, and wastes little making them",
+   "rivals": {
+    "n": 21,
+    "who": "Volkswagen, Hyundai, BYD, GM",
+    "share": 0.13,
+    "shareOf": "the world's new cars, 2025, about",
+    "shareBasis": "derived"
+   },
+   "years": 12,
+   "tried": "GM studied its ways in a shared factory from 1984, and still went bankrupt in 2009",
+   "margin": [
+    [
+     2005,
+     0.095
+    ],
+    [
+     2015,
+     0.106
+    ],
+    [
+     2026,
+     0.102
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "technology",
+    "what": "electric cars need less of what it does best"
+   },
+   "trend": 0,
+   "basis": "derived",
+   "source": "Wikipedia, NUMMI",
+   "url": "https://en.wikipedia.org/wiki/NUMMI",
+   "year": 2026,
+   "note": "11.3m of about 85m. Its way of working was open to all, and few could copy it: a deep moat that nobody hides.",
+   "also": [
+    {
+     "what": "share",
+     "source": "WhichCar, the biggest carmakers of 2025",
+     "url": "https://www.whichcar.com.au/news/toyota-leads-global-sales-race-byd-cracks-top-five-2025",
+     "basis": "measured"
+    },
+    {
+     "what": "all cars sold, worked out from 21.2m electric ones being 25 of 100",
+     "source": "Our World in Data, electric cars (IEA)",
+     "url": "https://ourworldindata.org/grapher/electric-car-sales-share",
+     "basis": "derived"
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, operating margin of Toyota (TM)",
+     "url": "https://companiesmarketcap.com/toyota/operating-margin/",
+     "basis": "measured"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,6573 @@
+{
+ "made": "2026-12-21",
+ "what": "What moves the field: what pushed the tree from one year to the next, how prices of great technologies fell, how fast the money through each thing grows, and what is moving now.",
+ "howToRead": {
+  "basis": "measured: read off the source; derived: worked out from measured numbers, see how; judged: an opinion from what is known; assumed: a guess",
+  "between.size": "the money a year that was at stake or moved, as a share of all output then; sizeOf says which money and whose output (the United States or the world); null where no count was found",
+  "between.lifted, between.sank": "who gained and who lost: judged from the pages in source; basis speaks of the number and the size",
+  "growth.now": "growth over the last year in US dollars of the day, 0.12 is 12% more; firms and trades of listed makers: the last twelve months against the twelve before, as of 21 December 2026",
+  "growth.five": "growth per year over the last five years; fiveYears gives the span where it is another; null where the thing is too young",
+  "growth, inMoney false": "no money changes hands, so people or pieces are counted",
+  "underWay.gains, underWay.loses": "judged, like lifted and sank",
+  "whole": "the growth of all output in the world, to hold each thing against",
+  "growth, the dollar": "growth is in US dollars of the day. Over the last year the dollar fell by 5% against the euro and the yuan, by 7% against the Swiss franc and by 3% against the pound, and rose by 3 to 5% against the won and the yen. So trades whose makers sit in Europe or China look up to 5 points faster than they are; where it matters, note gives the growth with exchange rates held still.",
+  "growth, trades built from a few firms": "derived where the listed makers cover at least a tenth of the trade; judged where they cover less, or where whole firms much bigger than the trade stand in for it."
+ },
+ "between": [
+  {
+   "from": 1900,
+   "to": 1929,
+   "kind": "technology",
+   "name": "The assembly line",
+   "when": [
+    1913,
+    1925
+   ],
+   "did": "One car took 93 minutes to build instead of twelve and a half hours; workers could buy it.",
+   "number": "a car fell from $850 to $290",
+   "lifted": [
+    "carmakers",
+    "steel",
+    "oil",
+    "fuel",
+    "glass",
+    "roads"
+   ],
+   "sank": [],
+   "size": 0.033,
+   "sizeOf": "cars and trucks sold by US makers in 1929, of US output",
+   "basis": "measured",
+   "source": "Wikipedia, Ford Model T; size: Historical Statistics of the United States, Colonial Times to 1970 (US Census Bureau)",
+   "url": "https://en.wikipedia.org/wiki/Ford_Model_T",
+   "sankNames": [
+    "horses, wagons and stables",
+    "coach builders"
+   ],
+   "how": "$3.412bn of $103.1bn; the price is that of the touring car, 1909 and 1925; the cheapest body fell from $825 to $260"
+  },
+  {
+   "from": 1900,
+   "to": 1929,
+   "kind": "technology",
+   "name": "Electric power",
+   "when": [
+    1900,
+    1929
+   ],
+   "did": "Wires reached homes and works: 12 of 100 American homes had electric power in 1910, 68 in 1929.",
+   "number": "12 to 68 of 100 homes in 19 years",
+   "lifted": [
+    "electricity",
+    "copper",
+    "electronics",
+    "grid",
+    "coal"
+   ],
+   "sank": [],
+   "size": null,
+   "sizeOf": null,
+   "basis": "measured",
+   "source": "Comin and Hobijn (2004) and others, homes with electric power, through Our World in Data",
+   "url": "https://ourworldindata.org/grapher/technology-adoption-by-households-in-the-united-states",
+   "sankNames": [
+    "gas lamps",
+    "steam engines in factories",
+    "ice sellers"
+   ]
+  },
+  {
+   "from": 1900,
+   "to": 1929,
+   "kind": "environment",
+   "name": "Oil spouts at Spindletop",
+   "when": [
+    1901,
+    1902
+   ],
+   "did": "One well near Beaumont, Texas, blew out about 100,000 barrels of oil a day, for nine days.",
+   "number": "about 100,000 barrels a day from one well",
+   "lifted": [
+    "oil",
+    "fuel",
+    "shipping"
+   ],
+   "sank": [
+    "coal"
+   ],
+   "size": 0.012,
+   "sizeOf": "crude oil sold in the United States in 1929, of US output",
+   "basis": "measured",
+   "source": "Wikipedia, Spindletop; size: Historical Statistics of the United States, Colonial Times to 1970 (US Census Bureau)",
+   "url": "https://en.wikipedia.org/wiki/Spindletop",
+   "how": "$1.28bn of $103.1bn; the field gave 17.4m barrels in 1902 and half of that in 1903"
+  },
+  {
+   "from": 1900,
+   "to": 1929,
+   "kind": "environment",
+   "name": "War in Europe",
+   "when": [
+    1914,
+    1918
+   ],
+   "did": "With Europe's fields at war, American farms fed it; their income rose by over 230% in five years.",
+   "number": "farm income up over 230%, 1914 to 1919",
+   "lifted": [
+    "farmers",
+    "grain",
+    "steel",
+    "copper",
+    "shipyards",
+    "arms-makers"
+   ],
+   "sank": [],
+   "size": 0.3,
+   "sizeOf": "how much more of all British output the state took in 1918 (38%) than in 1913 (8%)",
+   "basis": "derived",
+   "source": "Wikipedia, United States home front during World War I; Economic history of World War I",
+   "url": "https://en.wikipedia.org/wiki/United_States_home_front_during_World_War_I",
+   "sankNames": [
+    "Europe's savings abroad",
+    "German dye and chemical patents"
+   ],
+   "how": "output shrank: that of Germany by 27%, that of Austria-Hungary, Russia and France by 30 to 40%"
+  },
+  {
+   "from": 1900,
+   "to": 1929,
+   "kind": "environment",
+   "name": "The beetle in the cotton",
+   "when": [
+    1900,
+    1922
+   ],
+   "did": "The boll weevil came from Mexico and by 1922 ate 8% of all American cotton each year.",
+   "number": "8 of every 100 bales lost",
+   "lifted": [
+    "carmakers",
+    "steel"
+   ],
+   "sank": [
+    "farmers",
+    "clothes"
+   ],
+   "size": null,
+   "sizeOf": null,
+   "basis": "measured",
+   "source": "Wikipedia, Boll weevil",
+   "url": "https://en.wikipedia.org/wiki/Boll_weevil",
+   "liftedNames": [
+    "peanuts",
+    "northern factories that hired those who left"
+   ],
+   "sankNames": [
+    "cotton farms of the American South"
+   ]
+  },
+  {
+   "from": 1900,
+   "to": 1929,
+   "kind": "environment",
+   "name": "The great flu",
+   "when": [
+    1918,
+    1920
+   ],
+   "did": "The flu of 1918 cut output per person by 6% in a typical country; America lost only 1.5%.",
+   "number": "6% of output lost in a typical country",
+   "lifted": [],
+   "sank": [
+    "shops",
+    "restaurants",
+    "builders"
+   ],
+   "size": 0.06,
+   "sizeOf": "output per person lost in a typical country",
+   "basis": "derived",
+   "source": "National Bureau of Economic Research, digest of May 2020",
+   "url": "https://www.nber.org/digest/may20/social-and-economic-impacts-1918-influenza-epidemic",
+   "how": "a study of more than 40 countries, which takes out the effect of the war"
+  },
+  {
+   "from": 1900,
+   "to": 1929,
+   "kind": "rules",
+   "name": "Standard Oil broken up",
+   "when": [
+    1911,
+    1911
+   ],
+   "did": "America's highest court cut Standard Oil into 34 firms; its share had already slipped from 91% to 64%.",
+   "number": "one firm became 34",
+   "lifted": [
+    "oil",
+    "fuel"
+   ],
+   "sank": [],
+   "size": null,
+   "sizeOf": null,
+   "basis": "measured",
+   "source": "Wikipedia, Standard Oil; Successors of Standard Oil",
+   "url": "https://en.wikipedia.org/wiki/Standard_Oil",
+   "sankNames": [
+    "Standard Oil as one firm"
+   ],
+   "how": "its share of refining: 91% in 1904, 70% in 1906, 64% in 1911; Gulf and Texaco came first, then the judges; 33 firms were cut loose and the parent stayed; Wikipedia's page on the firm says 39, its list of the heirs counts 34",
+   "url2": "https://en.wikipedia.org/wiki/Successors_of_Standard_Oil"
+  },
+  {
+   "from": 1929,
+   "to": 1955,
+   "kind": "rules",
+   "name": "A wall of tariffs",
+   "when": [
+    1930,
+    1934
+   ],
+   "did": "America raised its tariffs, others hit back; its imports fell from $4.4bn in 1929 to $1.5bn in 1933.",
+   "number": "imports down by two thirds in four years",
+   "lifted": [],
+   "sank": [
+    "grain",
+    "farmers",
+    "shipping",
+    "ports"
+   ],
+   "size": 0.028,
+   "sizeOf": "imports lost between 1929 and 1933, of US output in 1929",
+   "basis": "measured",
+   "source": "Wikipedia, Smoot-Hawley Tariff Act; Irwin, The Smoot-Hawley Tariff: A Quantitative Assessment (abstract)",
+   "url": "https://en.wikipedia.org/wiki/Smoot%E2%80%93Hawley_Tariff_Act",
+   "how": "$2.9bn of $103.1bn; most of the fall came from the slump, not from the tariff; a study gives the tariff, made heavier by falling prices, nearly a quarter of the fall of the first two years (Irwin, 1998)",
+   "url2": "https://ideas.repec.org/p/nbr/nberwo/5509.html"
+  },
+  {
+   "from": 1929,
+   "to": 1955,
+   "kind": "environment",
+   "name": "The Dust Bowl",
+   "when": [
+    1930,
+    1940
+   ],
+   "did": "Drought and ploughing blew the soil off 100m acres; the worst counties' land lost 30% of its price.",
+   "number": "100 million acres of blown soil",
+   "lifted": [],
+   "sank": [
+    "farmland",
+    "farmers",
+    "grain",
+    "banks"
+   ],
+   "size": null,
+   "sizeOf": null,
+   "basis": "measured",
+   "source": "Wikipedia, Dust Bowl",
+   "url": "https://en.wikipedia.org/wiki/Dust_Bowl",
+   "sankNames": [
+    "family farms of the southern plains"
+   ],
+   "how": "the 30% is measured by 1940 (Hornbeck, American Economic Review, 2012) against counties that lost little soil; about 3.5m people left the plains, 1930 to 1940"
+  },
+  {
+   "from": 1929,
+   "to": 1955,
+   "kind": "environment",
+   "name": "World War II",
+   "when": [
+    1939,
+    1945
+   ],
+   "did": "In 1944 the war ate more than 40 of every 100 dollars America made; car factories built tanks.",
+   "number": "over 40% of US output in 1944",
+   "lifted": [
+    "arms-makers",
+    "boeing",
+    "shipyards",
+    "aluminium",
+    "oil",
+    "steel",
+    "medicines"
+   ],
+   "sank": [
+    "furniture"
+   ],
+   "size": 0.4,
+   "sizeOf": "what the US state spent on the war in 1944, of US output",
+   "basis": "measured",
+   "source": "Wikipedia, United States home front during World War II; War Production Board",
+   "url": "https://en.wikipedia.org/wiki/United_States_home_front_during_World_War_II",
+   "sankNames": [
+    "new cars for homes",
+    "homes and factories of Europe and Japan"
+   ],
+   "how": "America made 6,000 warplanes in 1940 and 85,000 in 1943"
+  },
+  {
+   "from": 1929,
+   "to": 1955,
+   "kind": "environment",
+   "name": "Rubber cut off",
+   "when": [
+    1942,
+    1945
+   ],
+   "did": "Japan took the rubber lands of Asia; America had one million tons left and made rubber from oil.",
+   "number": "one million tons left, 600,000 used each year by the army alone",
+   "lifted": [
+    "plastics",
+    "oil"
+   ],
+   "sank": [],
+   "size": 0.0023,
+   "sizeOf": "what America paid for natural rubber in 1929, of US output",
+   "basis": "measured",
+   "source": "Wikipedia, U.S. Synthetic Rubber Program; size: Historical Statistics of the United States, Colonial Times to 1970 (US Census Bureau)",
+   "url": "https://en.wikipedia.org/wiki/U.S._Synthetic_Rubber_Program",
+   "sankNames": [
+    "rubber growers of Asia"
+   ],
+   "how": "$0.241bn of $103.1bn"
+  },
+  {
+   "from": 1929,
+   "to": 1955,
+   "kind": "environment",
+   "name": "Oil under Saudi sand",
+   "when": [
+    1948,
+    1951
+   ],
+   "did": "The biggest oil field ever found lies under Saudi sand; it can still give 3.8m barrels a day.",
+   "number": "3.8 million barrels a day from one field",
+   "lifted": [
+    "saudi-aramco",
+    "oil",
+    "fuel",
+    "strait-of-hormuz",
+    "shipping",
+    "carmakers"
+   ],
+   "sank": [
+    "coal"
+   ],
+   "size": 0.0015,
+   "sizeOf": "the worth of Aramco's oil in 1955 at the posted price, set against US output for scale",
+   "basis": "derived",
+   "source": "Wikipedia, Ghawar Field; size: Wikipedia, Saudi Aramco",
+   "url": "https://en.wikipedia.org/wiki/Ghawar_Field",
+   "sankNames": [
+    "Texas as the one who sets the price"
+   ],
+   "how": "$0.65bn of $425.5bn; 339 million barrels at $1.93"
+  },
+  {
+   "from": 1929,
+   "to": 1955,
+   "kind": "technology",
+   "name": "The electric home",
+   "when": [
+    1929,
+    1955
+   ],
+   "did": "Fridges went from 17 to 93 of 100 American homes, 1933 to 1955; television from none to 64.",
+   "number": "64 of 100 homes with television within nine years",
+   "lifted": [
+    "electricity",
+    "television",
+    "electronics",
+    "grid",
+    "supermarkets",
+    "aluminium"
+   ],
+   "sank": [],
+   "size": 0.0196,
+   "sizeOf": "electric power sold in the United States in 1955, of US output",
+   "basis": "measured",
+   "source": "US Census Bureau and others, homes with fridges and television, through Our World in Data",
+   "url": "https://ourworldindata.org/grapher/technology-adoption-by-households-in-the-united-states",
+   "sankNames": [
+    "ice sellers",
+    "cinemas",
+    "radio plays"
+   ],
+   "how": "$8.36bn of $425.5bn; farms got wires too: 3 of 100 in the early 1930s, 90 in 1959; television: 64.5 of 100 homes in 1955 (US Census Bureau, table HS-42, through the project); another count of fridges gives 25 and 94",
+   "url2": "https://www2.census.gov/library/publications/2004/compendia/statab/123ed/hist/hs-42.pdf"
+  },
+  {
+   "from": 1929,
+   "to": 1955,
+   "kind": "technology",
+   "name": "Diesel beats steam",
+   "when": [
+    1935,
+    1955
+   ],
+   "did": "Diesel engines took the rails: by the mid-1950s North America's railways had scrapped 90% of their steam engines.",
+   "number": "90 of 100 steam engines gone in twenty years",
+   "lifted": [
+    "fuel",
+    "oil"
+   ],
+   "sank": [
+    "coal"
+   ],
+   "size": 0.024,
+   "sizeOf": "what US railways took in in 1955, of US output",
+   "basis": "measured",
+   "source": "Wikipedia, Dieselisation; size: Historical Statistics of the United States, Colonial Times to 1970 (US Census Bureau)",
+   "url": "https://en.wikipedia.org/wiki/Dieselisation",
+   "sankNames": [
+    "steam engine works",
+    "firemen on trains"
+   ],
+   "how": "$10.23bn of $425.5bn"
+  },
+  {
+   "from": 1955,
+   "to": 1980,
+   "kind": "technology",
+   "name": "The steel box",
+   "when": [
+    1956,
+    1980
+   ],
+   "did": "Loading a ship by hand cost $5.86 a ton in 1956, with containers 16 cents.",
+   "number": "$5.86 to $0.16 a ton",
+   "lifted": [
+    "shipping",
+    "ports",
+    "shops",
+    "electronics",
+    "clothes",
+    "delivery"
+   ],
+   "sank": [],
+   "size": null,
+   "sizeOf": null,
+   "basis": "measured",
+   "source": "Wikipedia, Malcom McLean; container ports: Comin and Hobijn (2004) and others, put together by Our World in Data",
+   "url": "https://en.wikipedia.org/wiki/Malcom_McLean",
+   "sankNames": [
+    "dockers",
+    "old harbours in the middle of towns"
+   ],
+   "how": "one country in a hundred had a container port in 1964, 92 in a hundred in 1986",
+   "url2": "https://ourworldindata.org/grapher/technology-adoption-by-households-in-the-united-states"
+  },
+  {
+   "from": 1955,
+   "to": 1980,
+   "kind": "rules",
+   "name": "Fast roads for all",
+   "when": [
+    1956,
+    1980
+   ],
+   "did": "The state paid 90 of every 100 dollars for fast roads; in all they cost $114bn.",
+   "number": "$25bn planned, $114bn spent",
+   "lifted": [
+    "roads",
+    "carmakers",
+    "fuel",
+    "delivery",
+    "restaurants",
+    "cement",
+    "supermarkets"
+   ],
+   "sank": [
+    "railways"
+   ],
+   "size": 0.005,
+   "sizeOf": "the yearly cost as first planned, of US output in 1955",
+   "basis": "measured",
+   "source": "Wikipedia, Interstate Highway System",
+   "url": "https://en.wikipedia.org/wiki/Interstate_Highway_System",
+   "how": "$25bn over 12 years = $2.1bn a year of $425.5bn"
+  },
+  {
+   "from": 1955,
+   "to": 1980,
+   "kind": "technology",
+   "name": "The chip",
+   "when": [
+    1958,
+    1980
+   ],
+   "did": "One switch on a chip fell from $4.68 in 1968 to a third of a cent in 1980.",
+   "number": "1,600 times cheaper in twelve years",
+   "lifted": [
+    "chips-ordinary",
+    "intel",
+    "electronics",
+    "silicon-wafers",
+    "arms-makers"
+   ],
+   "sank": [],
+   "size": 0.0033,
+   "sizeOf": "chips sold by US makers in 1980, of US output",
+   "basis": "measured",
+   "source": "Moore (2006), through the Performance Curve Database, record 23",
+   "url": "https://pcdb.santafe.edu/graph.php?curve=23",
+   "sankNames": [
+    "makers of vacuum tubes",
+    "watchmakers with springs"
+   ],
+   "how": "$9.455bn of $2,857bn; prices in dollars of 2005"
+  },
+  {
+   "from": 1955,
+   "to": 1980,
+   "kind": "technology",
+   "name": "The green revolution",
+   "when": [
+    1961,
+    1980
+   ],
+   "did": "Short new wheat, water and fertiliser: a field gave 1.09 tonnes in 1961 and 1.86 in 1980.",
+   "number": "70% more wheat from the same field",
+   "lifted": [
+    "grain",
+    "fertiliser",
+    "seeds-pesticides",
+    "tractors",
+    "phosphate"
+   ],
+   "sank": [],
+   "size": 0.0027,
+   "sizeOf": "the extra wheat of 1980 at the world price, of world output",
+   "basis": "derived",
+   "source": "Food and Agriculture Organization, through Our World in Data; size: World Bank Commodity Price Data",
+   "url": "https://ourworldindata.org/grapher/key-crop-yields",
+   "sankNames": [
+    "old seeds kept by the farmers themselves"
+   ],
+   "how": "tonnes per hectare, world; of the 440m tonnes of 1980, 182m came from the better yield, at $173 a tonne = $31bn, of $11,473bn"
+  },
+  {
+   "from": 1955,
+   "to": 1980,
+   "kind": "environment",
+   "name": "America's oil peaks",
+   "when": [
+    1970,
+    1973
+   ],
+   "did": "America's wells gave 9.6m barrels a day in 1970, then less; imports rose 52% in three years.",
+   "number": "9.6 million barrels a day in 1970, a top not passed until 2018",
+   "lifted": [
+    "saudi-aramco",
+    "strait-of-hormuz",
+    "shipping"
+   ],
+   "sank": [],
+   "size": 0.0098,
+   "sizeOf": "American crude oil of 1970 at $3 a barrel, of US output",
+   "basis": "derived",
+   "source": "US Energy Information Administration, crude oil by year; Wikipedia, Hubbert peak theory; 1973 oil crisis; size: World Bank",
+   "url": "https://en.wikipedia.org/wiki/Hubbert_peak_theory",
+   "sankNames": [
+    "oil fields of Texas"
+   ],
+   "how": "9.64m barrels a day at $3 = $10.6bn, of $1,073bn; imports: 1969 to 1972; 5.0m a day at the lowest in 2008, 11.0m in 2018, 13.7m in 2025",
+   "url2": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=MCRFPUS2&f=A"
+  },
+  {
+   "from": 1955,
+   "to": 1980,
+   "kind": "environment",
+   "name": "Oil cut off, twice",
+   "when": [
+    1973,
+    1980
+   ],
+   "did": "War and revolution held back oil twice; a barrel went from $3 in 1973 to $39.50 in 1980.",
+   "number": "$3 a barrel in 1973, $39.50 in 1980",
+   "lifted": [
+    "oil",
+    "saudi-aramco",
+    "coal",
+    "natural-gas"
+   ],
+   "sank": [
+    "carmakers",
+    "airlines",
+    "steel",
+    "plastics"
+   ],
+   "size": 0.07,
+   "sizeOf": "all crude oil sold in the world in 1980, of world output",
+   "basis": "measured",
+   "source": "Wikipedia, 1973 oil crisis and 1979 oil crisis; size: Statistical Abstract of the United States 1995, World Bank",
+   "url": "https://en.wikipedia.org/wiki/1973_oil_crisis",
+   "how": "$803bn of $11,473bn; in 1979 the oil of the world fell by only about 4%, fear did the rest"
+  },
+  {
+   "from": 1955,
+   "to": 1980,
+   "kind": "environment",
+   "name": "Suez shut by war",
+   "when": [
+    1967,
+    1975
+   ],
+   "did": "War shut the Suez Canal for eight years; ships went round Africa, and ever bigger ones were built.",
+   "number": "eight years shut; the biggest tankers went from 47,500 tons in 1955 to 500,000 in the 1970s",
+   "lifted": [
+    "shipyards",
+    "shipping"
+   ],
+   "sank": [
+    "suez-canal"
+   ],
+   "size": null,
+   "sizeOf": null,
+   "basis": "measured",
+   "source": "Wikipedia, Closure of the Suez Canal; Oil tanker",
+   "url": "https://en.wikipedia.org/wiki/Closure_of_the_Suez_Canal_(1967%E2%80%931975)",
+   "liftedNames": [
+    "supertankers"
+   ],
+   "how": "the first closing, in 1956, had already shown that a bigger ship carries oil cheaper round Africa"
+  },
+  {
+   "from": 1980,
+   "to": 2000,
+   "kind": "technology",
+   "name": "A computer at home",
+   "when": [
+    1984,
+    2000
+   ],
+   "did": "8 of 100 American homes had a computer in 1984, 51 in 2000.",
+   "number": "8 to 51 of 100 homes in 16 years",
+   "lifted": [
+    "microsoft",
+    "intel",
+    "dell",
+    "phones-and-pcs",
+    "chips-ordinary",
+    "memory",
+    "applied-materials"
+   ],
+   "sank": [],
+   "size": 0.0075,
+   "sizeOf": "chips sold by US makers in 2000, of US output",
+   "basis": "measured",
+   "source": "US Census Bureau, homes with a computer, through Our World in Data; size: Statistical Abstract of the United States 2002",
+   "url": "https://ourworldindata.org/grapher/technology-adoption-by-households-in-the-united-states",
+   "sankNames": [
+    "typewriters",
+    "big computers in cellars"
+   ],
+   "how": "$76.5bn of $10,251bn"
+  },
+  {
+   "from": 1980,
+   "to": 2000,
+   "kind": "technology",
+   "name": "The internet",
+   "when": [
+    1990,
+    2000
+   ],
+   "did": "Fewer than one American in 100 was online in 1990, 43 in 2000.",
+   "number": "0.8 to 43 of 100 people in ten years",
+   "lifted": [
+    "telecoms",
+    "amazon",
+    "sea-cables",
+    "optical-links",
+    "google",
+    "microsoft"
+   ],
+   "sank": [],
+   "size": 0.0027,
+   "sizeOf": "what internet firms took in in the United States in 2000, of US output",
+   "basis": "measured",
+   "source": "World Bank and International Telecommunication Union, people online, through the project; size: Statistical Abstract of the United States 2002",
+   "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS?locations=US",
+   "sankNames": [
+    "letters",
+    "printed adverts"
+   ],
+   "how": "$27.7bn of $10,251bn; the phone and data networks it ran on took $353bn"
+  },
+  {
+   "from": 1980,
+   "to": 2000,
+   "kind": "rules",
+   "name": "China opens its doors",
+   "when": [
+    1980,
+    2000
+   ],
+   "did": "China let foreigners build and trade; what it sells abroad went from 10% to 21% of its output.",
+   "number": "10% to 21% of a fast growing output",
+   "lifted": [
+    "clothes",
+    "shops",
+    "walmart",
+    "shipping",
+    "ports",
+    "electronics",
+    "foxconn"
+   ],
+   "sank": [],
+   "size": 0.0075,
+   "sizeOf": "China's exports in 2000, of world output",
+   "basis": "derived",
+   "source": "World Bank, exports of goods and services, China",
+   "url": "https://api.worldbank.org/v2/country/CHN/indicator/NE.EXP.GNFS.ZS?format=json&per_page=80",
+   "sankNames": [
+    "spinning mills in Europe and America"
+   ],
+   "how": "20.7% of $1,224bn = $253bn, of $33,954bn"
+  },
+  {
+   "from": 1980,
+   "to": 2000,
+   "kind": "rules",
+   "name": "The phone giant is split",
+   "when": [
+    1984,
+    1984
+   ],
+   "did": "A lawsuit cut the Bell System, a million workers strong, into eight; long calls got cheaper, local dearer.",
+   "number": "one firm of over 1,000,000 people became eight",
+   "lifted": [
+    "telecoms",
+    "optical-links",
+    "electronics"
+   ],
+   "sank": [],
+   "size": null,
+   "sizeOf": null,
+   "basis": "measured",
+   "source": "Wikipedia, Breakup of the Bell System; Bell System",
+   "url": "https://en.wikipedia.org/wiki/Breakup_of_the_Bell_System",
+   "sankNames": [
+    "AT&T, which lost 70% of its book value"
+   ]
+  },
+  {
+   "from": 1980,
+   "to": 2000,
+   "kind": "environment",
+   "name": "Too much oil",
+   "when": [
+    1980,
+    1986
+   ],
+   "did": "New oil from Alaska, Siberia and the North Sea: $35 a barrel in 1980, under $10 in 1986.",
+   "number": "over $35 to below $10 a barrel",
+   "lifted": [
+    "airlines",
+    "carmakers",
+    "delivery",
+    "plastics"
+   ],
+   "sank": [
+    "oil",
+    "saudi-aramco",
+    "coal"
+   ],
+   "size": 0.031,
+   "sizeOf": "what crude oil sold for less in 1986 than in 1980, of world output in 1986",
+   "basis": "derived",
+   "source": "Wikipedia, 1980s oil glut; size: Statistical Abstract of the United States 1995, Energy Institute, World Bank",
+   "url": "https://en.wikipedia.org/wiki/1980s_oil_glut",
+   "sankNames": [
+    "the Soviet Union, which lived on oil"
+   ],
+   "how": "$803bn in 1980; 1986: about 60m barrels a day at $14.5, or $320bn; the difference of $480bn, of $15,394bn"
+  },
+  {
+   "from": 1980,
+   "to": 2000,
+   "kind": "environment",
+   "name": "The great drought",
+   "when": [
+    1988,
+    1990
+   ],
+   "did": "Drought lay over 45% of America and cost $20bn then, $55bn in the money of 2024.",
+   "number": "$20bn of damage, $55bn in the money of 2024",
+   "lifted": [],
+   "sank": [
+    "farmers",
+    "grain",
+    "soy",
+    "meat-dairy",
+    "insurers"
+   ],
+   "size": 0.0038,
+   "sizeOf": "the damage, of US output in 1988",
+   "basis": "measured",
+   "source": "US National Centers for Environmental Information, disasters over a billion dollars, 1980 to 2024; Wikipedia, 1988-1990 North American drought; National Drought Mitigation Center; size: World Bank",
+   "url": "https://en.wikipedia.org/wiki/1988%E2%80%931990_North_American_drought",
+   "how": "$20.0bn of $5,236bn, both in the money of 1988",
+   "url2": "https://www.ncei.noaa.gov/access/billions/events-US-1980-2024.csv"
+  },
+  {
+   "from": 1980,
+   "to": 2000,
+   "kind": "environment",
+   "name": "The last cod",
+   "when": [
+    1992,
+    1992
+   ],
+   "did": "Fishers took so many cod off Newfoundland that 1% were left; over 35,000 people lost their work.",
+   "number": "99 of 100 cod gone",
+   "lifted": [],
+   "sank": [
+    "farmers",
+    "food-makers"
+   ],
+   "size": null,
+   "sizeOf": null,
+   "basis": "measured",
+   "source": "Wikipedia, Collapse of the Atlantic northwest cod fishery",
+   "url": "https://en.wikipedia.org/wiki/Collapse_of_the_Atlantic_northwest_cod_fishery",
+   "liftedNames": [
+    "crab and shrimp fishers"
+   ],
+   "sankNames": [
+    "400 fishing villages"
+   ]
+  },
+  {
+   "from": 2000,
+   "to": 2015,
+   "kind": "rules",
+   "name": "China joins world trade",
+   "when": [
+    2001,
+    2005
+   ],
+   "did": "By 2005 China's sales abroad equalled a third of its output; America lost at least 550,000 factory jobs.",
+   "number": "sales abroad rose from 21% to 33% of its output in five years",
+   "lifted": [
+    "shipping",
+    "ports",
+    "foxconn",
+    "walmart",
+    "copper",
+    "steel",
+    "coal",
+    "cement",
+    "electronics"
+   ],
+   "sank": [
+    "furniture"
+   ],
+   "size": 0.016,
+   "sizeOf": "China's exports in 2005, of world output",
+   "basis": "derived",
+   "source": "World Bank, exports, China; Wikipedia, China shock",
+   "url": "https://en.wikipedia.org/wiki/China_shock",
+   "sankNames": [
+    "factory towns in America and Europe"
+   ],
+   "how": "33.4% of $2,318bn = $774bn, of $47,921bn; counts of jobs lost differ, 550,000 is the lowest"
+  },
+  {
+   "from": 2000,
+   "to": 2015,
+   "kind": "technology",
+   "name": "The smartphone",
+   "when": [
+    2007,
+    2015
+   ],
+   "did": "In 2015 people bought 1.31bn smartphones for $399bn, eight years after the first iPhone.",
+   "number": "0 to 1.31 billion a year in eight years",
+   "lifted": [
+    "apple",
+    "google",
+    "samsung",
+    "meta",
+    "tsmc",
+    "arm",
+    "foxconn",
+    "telecoms",
+    "lithium"
+   ],
+   "sank": [],
+   "size": 0.0053,
+   "sizeOf": "smartphones sold in the world in 2015, of world output",
+   "basis": "measured",
+   "source": "GfK, smartphone sales 2015, through the project; Wikipedia, iPhone (1st generation)",
+   "url": "https://en.wikipedia.org/wiki/IPhone_(1st_generation)",
+   "sankNames": [
+    "cameras",
+    "paper maps",
+    "Nokia"
+   ],
+   "how": "$399.2bn of $75,852bn"
+  },
+  {
+   "from": 2000,
+   "to": 2015,
+   "kind": "technology",
+   "name": "Breaking rock for gas",
+   "when": [
+    2005,
+    2015
+   ],
+   "did": "Water pressed into rock freed gas: from 4% of American gas in 2005 to 24% in 2012.",
+   "number": "4% to 24% of US gas in seven years",
+   "lifted": [
+    "natural-gas",
+    "oil",
+    "plastics",
+    "fertiliser"
+   ],
+   "sank": [
+    "coal",
+    "saudi-aramco"
+   ],
+   "size": 0.0009,
+   "sizeOf": "gas from rock in 2015 at the price of that year, of US output",
+   "basis": "derived",
+   "source": "Wikipedia, Fracking in the United States; size: Energy Institute 2026, World Bank Commodity Price Data",
+   "url": "https://en.wikipedia.org/wiki/Fracking_in_the_United_States",
+   "sankNames": [
+    "nuclear plants that cost more than gas"
+   ],
+   "how": "size: 24% (the share of 2012, so rather too little) of 25.3bn units of American gas at $2.61 = $16bn, of $18,295bn; the oil from rock is not in it"
+  },
+  {
+   "from": 2000,
+   "to": 2015,
+   "kind": "technology",
+   "name": "Computers for rent",
+   "when": [
+    2006,
+    2015
+   ],
+   "did": "From 2006 a firm could rent computers by the hour; Amazon sold $8bn in 2015, $129bn in 2025.",
+   "number": "$0 to $7.9bn a year by 2015, $129bn in 2025, for one seller",
+   "lifted": [
+    "amazon",
+    "microsoft",
+    "google",
+    "clouds",
+    "data-centres"
+   ],
+   "sank": [
+    "dell",
+    "servers"
+   ],
+   "size": 0.0001,
+   "sizeOf": "what Amazon alone sold of it in 2015, of world output",
+   "basis": "measured",
+   "source": "Amazon, results of 2015 (28 January 2016); Wikipedia, Amazon Web Services; size: World Bank",
+   "url": "https://en.wikipedia.org/wiki/Amazon_Web_Services",
+   "sankNames": [
+    "computer rooms in every firm"
+   ],
+   "how": "$7.9bn of $75,852bn, small then; in 2025 it was $129bn of $118,619bn, ten times that share",
+   "url2": "https://ir.aboutamazon.com/news-release/news-release-details/2016/Amazoncom-Announces-Fourth-Quarter-Sales-up-22-to-357-Billion/default.aspx"
+  },
+  {
+   "from": 2000,
+   "to": 2015,
+   "kind": "environment",
+   "name": "Wave and meltdown in Japan",
+   "when": [
+    2011,
+    2015
+   ],
+   "did": "A wave broke a nuclear plant; nuclear power fell from a third of Japan's electricity to almost nothing.",
+   "number": "a third to almost nothing",
+   "lifted": [
+    "natural-gas",
+    "coal",
+    "sun-and-wind"
+   ],
+   "sank": [
+    "uranium",
+    "electricity",
+    "carmakers"
+   ],
+   "size": null,
+   "sizeOf": null,
+   "basis": "measured",
+   "source": "Wikipedia, Fukushima nuclear accident; Nuclear power in Japan; cars: Japan's trade ministry and the Japan Automobile Manufacturers Association",
+   "url": "https://en.wikipedia.org/wiki/Nuclear_power_in_Japan",
+   "how": "cars made in Japan fell 59% from February to April 2011 (Japan's trade ministry, White Paper 2011, through the project); against a year before, cars and lorries fell 60% in April (Japan Automobile Manufacturers Association); nuclear was back to 9% in 2025"
+  },
+  {
+   "from": 2000,
+   "to": 2015,
+   "kind": "rules",
+   "name": "Corn into petrol",
+   "when": [
+    2005,
+    2015
+   ],
+   "did": "America told refiners to mix in corn spirit; its share of the harvest rose from 7% to 38%.",
+   "number": "7% to 38% of the corn, 2001 to 2018",
+   "lifted": [
+    "grain",
+    "farmland",
+    "farmers",
+    "seeds-pesticides",
+    "fertiliser",
+    "tractors"
+   ],
+   "sank": [
+    "meat-dairy",
+    "fuel"
+   ],
+   "size": 0.0012,
+   "sizeOf": "corn turned to fuel in 2015 at the world price, of US output",
+   "basis": "derived",
+   "source": "Wikipedia, Ethanol fuel in the United States; Corn ethanol; World Bank for the price",
+   "url": "https://en.wikipedia.org/wiki/Ethanol_fuel_in_the_United_States",
+   "how": "0.71 of 9.50bn bushels in 2001, 5.60 of 14.62bn in 2018; size: 14.8bn gallons in 2015 took about 5.2bn bushels, at $4.31 (World Bank, maize at the port) $22bn, of $18,295bn"
+  },
+  {
+   "from": 2000,
+   "to": 2015,
+   "kind": "environment",
+   "name": "The dry summer of 2012",
+   "when": [
+    2012,
+    2013
+   ],
+   "did": "Drought lay over 64% of America and cost $30bn; the world's fields gave 6% less corn.",
+   "number": "64% of the land in drought, $30bn lost",
+   "lifted": [
+    "farmland"
+   ],
+   "sank": [
+    "farmers",
+    "grain",
+    "meat-dairy",
+    "soy",
+    "insurers"
+   ],
+   "size": 0.0018,
+   "sizeOf": "the damage, of US output in 2012",
+   "basis": "measured",
+   "source": "US National Centers for Environmental Information, disasters over a billion dollars, 1980 to 2024; Wikipedia, 2012-2013 North American drought; Food and Agriculture Organization, through Our World in Data",
+   "url": "https://en.wikipedia.org/wiki/2012%E2%80%932013_North_American_drought",
+   "how": "$30.0bn of $16,254bn, both in the money of 2012 ($41.7bn in that of 2024); world maize 5.14 tonnes a hectare in 2011, 4.85 in 2012",
+   "url2": "https://www.ncei.noaa.gov/access/billions/events-US-1980-2024.csv"
+  },
+  {
+   "from": 2015,
+   "to": 2026,
+   "kind": "technology",
+   "name": "Machines that answer",
+   "when": [
+    2022,
+    2026
+   ],
+   "did": "Nine firms spend $957bn in 2026 on halls full of chips for AI, twice as much as before.",
+   "number": "$957bn in one year, up 106%",
+   "lifted": [
+    "nvidia",
+    "tsmc",
+    "sk-hynix",
+    "micron",
+    "memory",
+    "broadcom",
+    "asml",
+    "data-centres",
+    "cooling-and-power-gear",
+    "gas-turbines",
+    "transformers",
+    "electricity",
+    "optical-links",
+    "anthropic",
+    "openai",
+    "clouds"
+   ],
+   "sank": [
+    "phones-and-pcs",
+    "games"
+   ],
+   "size": 0.0076,
+   "sizeOf": "what nine cloud giants spend on building in 2026, of world output",
+   "basis": "derived",
+   "source": "TrendForce, 14 October 2026",
+   "url": "https://www.trendforce.com/presscenter/news/20261014-13269.html",
+   "sankNames": [
+    "beginners in offices and in writing code"
+   ],
+   "how": "$957bn of about $125tn (World Bank 2025, grown by 5.5%)"
+  },
+  {
+   "from": 2015,
+   "to": 2026,
+   "kind": "environment",
+   "name": "Covid",
+   "when": [
+    2020,
+    2021
+   ],
+   "did": "A virus closed borders: 4.5bn people flew in 2019, 1.8bn in 2020; the money went to screens.",
+   "number": "six of ten air passengers gone in a year",
+   "lifted": [
+    "amazon",
+    "microsoft",
+    "vaccines",
+    "phones-and-pcs",
+    "games",
+    "television"
+   ],
+   "sank": [
+    "airlines",
+    "restaurants",
+    "boeing",
+    "fuel",
+    "oil"
+   ],
+   "size": 0.027,
+   "sizeOf": "world output lost between 2019 and 2020",
+   "basis": "measured",
+   "source": "World Bank, air passengers and output, world",
+   "url": "https://api.worldbank.org/v2/country/WLD/indicator/IS.AIR.PSGR?format=json&per_page=30",
+   "how": "$88,859bn to $86,458bn, in money of the day"
+  },
+  {
+   "from": 2015,
+   "to": 2026,
+   "kind": "environment",
+   "name": "Russia shuts the gas pipes",
+   "when": [
+    2022,
+    2023
+   ],
+   "did": "War took 31% of the EU's gas away; the price there rose from $3 in 2020 to $40.",
+   "number": "$3.24 to $40.34 for the same heat",
+   "lifted": [
+    "natural-gas",
+    "coal",
+    "sun-and-wind",
+    "arms-makers",
+    "shipping"
+   ],
+   "sank": [
+    "plastics",
+    "fertiliser",
+    "glass",
+    "steel",
+    "aluminium"
+   ],
+   "size": 0.0028,
+   "sizeOf": "what Europe's gas cost more in 2022 than in 2021, of world output",
+   "basis": "derived",
+   "source": "World Bank Commodity Price Data; project, shocks",
+   "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+   "how": "price per million British thermal units; size: 12.1bn units at $24.2 more = $293bn, if all of it had cost the daily price, of $102,946bn"
+  },
+  {
+   "from": 2015,
+   "to": 2026,
+   "kind": "rules",
+   "name": "Chips kept from China",
+   "when": [
+    2019,
+    2026
+   ],
+   "did": "America kept the best chips from China; Huawei's sales fell 29% in 2021, and China built its own.",
+   "number": "Huawei's sales down 29% in a year",
+   "lifted": [
+    "naura",
+    "smic",
+    "cxmt"
+   ],
+   "sank": [
+    "huawei",
+    "nvidia"
+   ],
+   "size": 0.0004,
+   "sizeOf": "what Huawei sold less in 2021 than in 2020, of world output",
+   "basis": "measured",
+   "source": "Huawei annual report 2021, through the project; Wikipedia, US export controls on chips",
+   "url": "https://en.wikipedia.org/wiki/United_States_New_Export_Controls_on_Advanced_Computing_and_Semiconductors_to_China",
+   "how": "about 255bn yuan or $39bn less, of $98,867bn, part of it because Huawei sold its phone brand Honor; China bought 9.5% of what NVIDIA sold in the quarter to October 2026; CXMT, China's memory maker, sold five times as much in the year to September 2026 as in 2025"
+  },
+  {
+   "from": 2015,
+   "to": 2026,
+   "kind": "rules",
+   "name": "Tariffs come back",
+   "when": [
+    2018,
+    2026
+   ],
+   "did": "America's average tariff went from 2.5% to 27% in four months of 2025; now it is 11%.",
+   "number": "2.5% to 27% to 11%",
+   "lifted": [
+    "steel"
+   ],
+   "sank": [
+    "carmakers",
+    "soy",
+    "shops",
+    "clothes",
+    "furniture",
+    "ports"
+   ],
+   "size": 0.0054,
+   "sizeOf": "tariffs taken and then ordered to be paid back, of US output in 2025",
+   "basis": "measured",
+   "source": "Wikipedia, Tariffs in the second Trump administration",
+   "url": "https://en.wikipedia.org/wiki/Tariffs_in_the_second_Trump_administration",
+   "how": "$166bn of $30,770bn; the highest court struck them down on 20 February 2026"
+  },
+  {
+   "from": 2015,
+   "to": 2026,
+   "kind": "environment",
+   "name": "The Strait of Hormuz closes",
+   "when": [
+    2026,
+    2026
+   ],
+   "did": "War cut the oil through the strait from 21.6m barrels a day to 5.1m; oil touched $138.",
+   "number": "21.6m to 5.1m barrels a day",
+   "lifted": [
+    "oil",
+    "coal",
+    "gold"
+   ],
+   "sank": [
+    "strait-of-hormuz",
+    "airlines",
+    "helium",
+    "fertiliser",
+    "plastics"
+   ],
+   "size": 0.0054,
+   "sizeOf": "how much more the world pays for oil in 2026 than in 2025, of world output",
+   "basis": "derived",
+   "source": "US Energy Information Administration, energy security supplement, 8 December 2026, and daily price of Brent oil; Wikipedia, 2026 Strait of Hormuz crisis; size: International Energy Agency, December 2026, through Oil & Gas Journal, and World Bank Commodity Price Data",
+   "url": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php",
+   "how": "world oil at the mean price of three kinds: 106.3m barrels a day at $67.4 in 2025, 101.3m at $89.0 in 2026, so about $675bn more, of about $125tn; 11.8m barrels a day went through the strait in November; the strait by quarter: 21.6m barrels a day at the end of 2025, then 15.0m, 5.1m and 9.1m",
+   "url2": "https://fred.stlouisfed.org/data/DCOILBRENTEU"
+  },
+  {
+   "from": 2015,
+   "to": 2026,
+   "kind": "technology",
+   "name": "Sun and batteries",
+   "when": [
+    2015,
+    2026
+   ],
+   "did": "A watt of solar panel fell from 74 cents to 12; the sun made 8.7% of 2025's power.",
+   "number": "$0.74 to $0.12 a watt in ten years",
+   "lifted": [
+    "sun-and-wind",
+    "batteries",
+    "catl",
+    "lithium",
+    "copper",
+    "grid"
+   ],
+   "sank": [
+    "coal"
+   ],
+   "size": 0.0045,
+   "sizeOf": "what the world spends on sun and wind power in 2026, of world output",
+   "basis": "derived",
+   "source": "Nemet, Farmer and Lafond, IRENA, through Our World in Data; Energy Institute 2026; size: International Energy Agency, World Energy Investment 2026, through Mercom and TaiyangNews",
+   "url": "https://ourworldindata.org/grapher/solar-pv-prices",
+   "sankNames": [
+    "petrol cars in China"
+   ],
+   "how": "$365bn for sun and $200bn for wind, of about $125tn; the International Energy Agency's own report would not open",
+   "url2": "https://mercomindia.com/global-energy-investment-hits-3-4-trillion-as-security-concerns-reshape-spending"
+  }
+ ],
+ "prices": [
+  {
+   "id": "light",
+   "name": "Light",
+   "unit": "British pounds of 2000 for a million lumen-hours, about a month of one bright lamp",
+   "points": [
+    [
+     1800,
+     8497.0
+    ],
+    [
+     1803,
+     8174.0
+    ],
+    [
+     1806,
+     8313.0
+    ],
+    [
+     1810,
+     8301.0
+    ],
+    [
+     1813,
+     7617.0
+    ],
+    [
+     1816,
+     6462.0
+    ],
+    [
+     1819,
+     5569.0
+    ],
+    [
+     1823,
+     4161.0
+    ],
+    [
+     1826,
+     3439.0
+    ],
+    [
+     1829,
+     3215.0
+    ],
+    [
+     1832,
+     3321.0
+    ],
+    [
+     1836,
+     3385.0
+    ],
+    [
+     1839,
+     3004.0
+    ],
+    [
+     1842,
+     2581.0
+    ],
+    [
+     1845,
+     2529.0
+    ],
+    [
+     1848,
+     2346.0
+    ],
+    [
+     1852,
+     2415.0
+    ],
+    [
+     1855,
+     1886.0
+    ],
+    [
+     1858,
+     1358.0
+    ],
+    [
+     1861,
+     1335.0
+    ],
+    [
+     1865,
+     969.8
+    ],
+    [
+     1868,
+     880.0
+    ],
+    [
+     1871,
+     827.3
+    ],
+    [
+     1874,
+     750.2
+    ],
+    [
+     1878,
+     635.7
+    ],
+    [
+     1881,
+     535.8
+    ],
+    [
+     1884,
+     450.7
+    ],
+    [
+     1887,
+     350.4
+    ],
+    [
+     1890,
+     275.7
+    ],
+    [
+     1894,
+     256.5
+    ],
+    [
+     1897,
+     243.6
+    ],
+    [
+     1900,
+     222.6
+    ],
+    [
+     1903,
+     236.6
+    ],
+    [
+     1907,
+     226.1
+    ],
+    [
+     1910,
+     233.2
+    ],
+    [
+     1913,
+     220.1
+    ],
+    [
+     1916,
+     184.1
+    ],
+    [
+     1920,
+     156.5
+    ],
+    [
+     1923,
+     129.6
+    ],
+    [
+     1926,
+     84.93
+    ],
+    [
+     1929,
+     73.11
+    ],
+    [
+     1933,
+     63.95
+    ],
+    [
+     1936,
+     60.08
+    ],
+    [
+     1939,
+     53.89
+    ],
+    [
+     1942,
+     30.96
+    ],
+    [
+     1945,
+     15.94
+    ],
+    [
+     1949,
+     12.74
+    ],
+    [
+     1952,
+     10.35
+    ],
+    [
+     1955,
+     8.462
+    ],
+    [
+     1958,
+     6.928
+    ],
+    [
+     1962,
+     4.745
+    ],
+    [
+     1965,
+     3.76
+    ],
+    [
+     1968,
+     3.66
+    ],
+    [
+     1971,
+     3.411
+    ],
+    [
+     1975,
+     3.11
+    ],
+    [
+     1978,
+     3.437
+    ],
+    [
+     1981,
+     3.744
+    ],
+    [
+     1984,
+     4.025
+    ],
+    [
+     1987,
+     3.807
+    ],
+    [
+     1991,
+     3.526
+    ],
+    [
+     1994,
+     3.436
+    ],
+    [
+     1997,
+     3.114
+    ],
+    [
+     2000,
+     2.522
+    ],
+    [
+     2004,
+     2.036
+    ],
+    [
+     2007,
+     2.283
+    ],
+    [
+     2010,
+     2.503
+    ],
+    [
+     2013,
+     2.063
+    ],
+    [
+     2017,
+     1.803
+    ],
+    [
+     2020,
+     1.882
+    ],
+    [
+     2023,
+     2.148
+    ]
+   ],
+   "source": "Fouquet and Pearson (2006) and Fouquet (2026), through Our World in Data",
+   "url": "https://ourworldindata.org/grapher/the-price-for-lighting-per-million-lumen-hours-in-the-uk-in-british-pound",
+   "basis": "measured",
+   "says": "Candles, whale oil, gas, bulbs, LEDs: the same light costs about four thousand times less than in 1800.",
+   "perYear": -0.0365,
+   "times": 3960.0,
+   "lifted": [
+    "electricity"
+   ]
+  },
+  {
+   "id": "cars",
+   "name": "The Ford Model T",
+   "unit": "US dollars of 2025 for one two-seater",
+   "points": [
+    [
+     1909,
+     29560.0
+    ],
+    [
+     1910,
+     31100.0
+    ],
+    [
+     1911,
+     23500.0
+    ],
+    [
+     1912,
+     19680.0
+    ],
+    [
+     1913,
+     17100.0
+    ],
+    [
+     1914,
+     14140.0
+    ],
+    [
+     1915,
+     12410.0
+    ],
+    [
+     1916,
+     10210.0
+    ],
+    [
+     1917,
+     12560.0
+    ],
+    [
+     1918,
+     10700.0
+    ],
+    [
+     1919,
+     9285.0
+    ],
+    [
+     1920,
+     6348.0
+    ],
+    [
+     1921,
+     5866.0
+    ],
+    [
+     1922,
+     6136.0
+    ],
+    [
+     1923,
+     6878.0
+    ],
+    [
+     1924,
+     4978.0
+    ],
+    [
+     1925,
+     4773.0
+    ],
+    [
+     1926,
+     6547.0
+    ],
+    [
+     1927,
+     6672.0
+    ]
+   ],
+   "source": "Wikipedia, Ford Model T",
+   "url": "https://en.wikipedia.org/wiki/Ford_Model_T",
+   "basis": "measured",
+   "says": "Six times cheaper in sixteen years; then cars got better rather than cheaper.",
+   "perYear": -0.0794,
+   "times": 4.43,
+   "then": {
+    "name": "New cars since 1947, after inflation, better quality counted as cheaper",
+    "unit": "1947 = 100",
+    "points": [
+     [
+      1947,
+      100.0
+     ],
+     [
+      1948,
+      101.1
+     ],
+     [
+      1949,
+      111.2
+     ],
+     [
+      1950,
+      110.6
+     ],
+     [
+      1952,
+      114.2
+     ],
+     [
+      1953,
+      114.0
+     ],
+     [
+      1954,
+      111.8
+     ],
+     [
+      1955,
+      108.2
+     ],
+     [
+      1956,
+      109.6
+     ],
+     [
+      1957,
+      111.6
+     ],
+     [
+      1958,
+      112.1
+     ],
+     [
+      1960,
+      112.6
+     ],
+     [
+      1961,
+      111.4
+     ],
+     [
+      1962,
+      109.6
+     ],
+     [
+      1963,
+      107.6
+     ],
+     [
+      1964,
+      106.0
+     ],
+     [
+      1965,
+      102.0
+     ],
+     [
+      1966,
+      97.25
+     ],
+     [
+      1968,
+      94.09
+     ],
+     [
+      1969,
+      90.67
+     ],
+     [
+      1970,
+      88.35
+     ],
+     [
+      1971,
+      88.13
+     ],
+     [
+      1972,
+      84.59
+     ],
+     [
+      1973,
+      79.69
+     ],
+     [
+      1974,
+      75.92
+     ],
+     [
+      1976,
+      75.97
+     ],
+     [
+      1977,
+      75.12
+     ],
+     [
+      1978,
+      75.12
+     ],
+     [
+      1979,
+      72.88
+     ],
+     [
+      1980,
+      69.31
+     ],
+     [
+      1981,
+      66.65
+     ],
+     [
+      1982,
+      65.21
+     ],
+     [
+      1984,
+      63.78
+     ],
+     [
+      1985,
+      63.65
+     ],
+     [
+      1986,
+      65.14
+     ],
+     [
+      1987,
+      64.99
+     ],
+     [
+      1988,
+      63.61
+     ],
+     [
+      1989,
+      62.06
+     ],
+     [
+      1991,
+      59.72
+     ],
+     [
+      1992,
+      59.45
+     ],
+     [
+      1993,
+      59.32
+     ],
+     [
+      1994,
+      59.93
+     ],
+     [
+      1995,
+      59.72
+     ],
+     [
+      1996,
+      59.13
+     ],
+     [
+      1997,
+      58.02
+     ],
+     [
+      1999,
+      55.37
+     ],
+     [
+      2000,
+      53.52
+     ],
+     [
+      2001,
+      51.81
+     ],
+     [
+      2002,
+      50.25
+     ],
+     [
+      2003,
+      48.38
+     ],
+     [
+      2004,
+      46.85
+     ],
+     [
+      2005,
+      45.59
+     ],
+     [
+      2007,
+      42.43
+     ],
+     [
+      2008,
+      40.24
+     ],
+     [
+      2009,
+      40.81
+     ],
+     [
+      2010,
+      40.86
+     ],
+     [
+      2011,
+      40.72
+     ],
+     [
+      2012,
+      40.56
+     ],
+     [
+      2013,
+      40.4
+     ],
+     [
+      2015,
+      40.08
+     ],
+     [
+      2016,
+      39.64
+     ],
+     [
+      2017,
+      38.72
+     ],
+     [
+      2018,
+      37.61
+     ],
+     [
+      2019,
+      37.08
+     ],
+     [
+      2020,
+      36.82
+     ],
+     [
+      2021,
+      37.23
+     ],
+     [
+      2023,
+      37.91
+     ],
+     [
+      2024,
+      36.61
+     ],
+     [
+      2025,
+      35.79
+     ],
+     [
+      2026,
+      34.77
+     ]
+    ],
+    "source": "US Bureau of Labor Statistics, new vehicles against all consumer prices",
+    "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/CUUR0000SETA01",
+    "basis": "derived"
+   },
+   "how": "times and perYear run from 1909 to 1927; to 1925, the cheapest year, it was 6.2 times in sixteen years, 11% less each year"
+  },
+  {
+   "id": "computing",
+   "name": "Computing",
+   "unit": "US dollars of 2004 for a million sums a second",
+   "points": [
+    [
+     1891,
+     66670000000000.0
+    ],
+    [
+     1900,
+     17920000000000.0
+    ],
+    [
+     1908,
+     17920000000000.0
+    ],
+    [
+     1910,
+     17920000000000.0
+    ],
+    [
+     1911,
+     17920000000000.0
+    ],
+    [
+     1919,
+     4149000000000.0
+    ],
+    [
+     1920,
+     4149000000000.0
+    ],
+    [
+     1928,
+     1859000000000.0
+    ],
+    [
+     1929,
+     1852000000000.0
+    ],
+    [
+     1938,
+     1852000000000.0
+    ],
+    [
+     1939,
+     265300000000.0
+    ],
+    [
+     1941,
+     255800000000.0
+    ],
+    [
+     1943,
+     4098000000.0
+    ],
+    [
+     1944,
+     4098000000.0
+    ],
+    [
+     1945,
+     4098000000.0
+    ],
+    [
+     1946,
+     1618000000.0
+    ],
+    [
+     1947,
+     1618000000.0
+    ],
+    [
+     1948,
+     1618000000.0
+    ],
+    [
+     1949,
+     261800000.0
+    ],
+    [
+     1950,
+     261800000.0
+    ],
+    [
+     1951,
+     261800000.0
+    ],
+    [
+     1952,
+     261800000.0
+    ],
+    [
+     1953,
+     261800000.0
+    ],
+    [
+     1954,
+     261800000.0
+    ],
+    [
+     1955,
+     16780000.0
+    ],
+    [
+     1956,
+     16780000.0
+    ],
+    [
+     1959,
+     16780000.0
+    ],
+    [
+     1960,
+     6289000.0
+    ],
+    [
+     1961,
+     6289000.0
+    ],
+    [
+     1962,
+     6289000.0
+    ],
+    [
+     1963,
+     6289000.0
+    ],
+    [
+     1964,
+     2817000.0
+    ],
+    [
+     1965,
+     1613000.0
+    ],
+    [
+     1966,
+     1613000.0
+    ],
+    [
+     1967,
+     1613000.0
+    ],
+    [
+     1968,
+     1613000.0
+    ],
+    [
+     1969,
+     269500.0
+    ],
+    [
+     1970,
+     269500.0
+    ],
+    [
+     1971,
+     269500.0
+    ],
+    [
+     1972,
+     269500.0
+    ],
+    [
+     1973,
+     80650.0
+    ],
+    [
+     1974,
+     80650.0
+    ],
+    [
+     1975,
+     80650.0
+    ],
+    [
+     1976,
+     80650.0
+    ],
+    [
+     1977,
+     63690.0
+    ],
+    [
+     1978,
+     63690.0
+    ],
+    [
+     1979,
+     63690.0
+    ],
+    [
+     1980,
+     60610.0
+    ],
+    [
+     1981,
+     12870.0
+    ],
+    [
+     1982,
+     4348.0
+    ],
+    [
+     1983,
+     4348.0
+    ],
+    [
+     1984,
+     4348.0
+    ],
+    [
+     1985,
+     4348.0
+    ],
+    [
+     1986,
+     1435.0
+    ],
+    [
+     1987,
+     1435.0
+    ],
+    [
+     1989,
+     1435.0
+    ],
+    [
+     1990,
+     353.4
+    ],
+    [
+     1991,
+     310.6
+    ],
+    [
+     1994,
+     83.33
+    ],
+    [
+     1996,
+     12.77
+    ],
+    [
+     1998,
+     4.0
+    ],
+    [
+     1999,
+     3.401
+    ],
+    [
+     2000,
+     2.545
+    ],
+    [
+     2002,
+     1.675
+    ]
+   ],
+   "source": "Koh and Magee (2006), through the Performance Curve Database, record 216",
+   "url": "https://pcdb.santafe.edu/graph.php?curve=216",
+   "basis": "derived",
+   "says": "About forty million million times cheaper between 1891 and 2002.",
+   "perYear": -0.2458,
+   "times": 39800000000000.0,
+   "how": "one divided by sums per second for a dollar",
+   "then": {
+    "name": "Chips for AI",
+    "unit": "US dollars for a million million sums a second, best so far",
+    "points": [
+     [
+      2008,
+      1043.0
+     ],
+     [
+      2010,
+      315.6
+     ],
+     [
+      2012,
+      315.6
+     ],
+     [
+      2013,
+      156.2
+     ],
+     [
+      2014,
+      110.2
+     ],
+     [
+      2015,
+      110.2
+     ],
+     [
+      2016,
+      67.51
+     ],
+     [
+      2017,
+      61.64
+     ],
+     [
+      2018,
+      61.64
+     ],
+     [
+      2020,
+      23.48
+     ],
+     [
+      2021,
+      23.48
+     ],
+     [
+      2022,
+      16.27
+     ],
+     [
+      2023,
+      16.27
+     ],
+     [
+      2024,
+      16.27
+     ],
+     [
+      2025,
+      16.27
+     ]
+    ],
+    "source": "Epoch AI, machine learning hardware",
+    "url": "https://epoch.ai/data/ml_hardware.csv",
+    "basis": "derived"
+   }
+  },
+  {
+   "id": "storing",
+   "name": "Storing",
+   "unit": "US dollars of 2020 for a million million letters on a disk",
+   "points": [
+    [
+     1956,
+     87540000000.0
+    ],
+    [
+     1959,
+     67590000000.0
+    ],
+    [
+     1960,
+     31480000000.0
+    ],
+    [
+     1964,
+     29380000000.0
+    ],
+    [
+     1966,
+     8366000000.0
+    ],
+    [
+     1970,
+     1732000000.0
+    ],
+    [
+     1973,
+     1514000000.0
+    ],
+    [
+     1974,
+     971200000.0
+    ],
+    [
+     1975,
+     890000000.0
+    ],
+    [
+     1979,
+     659500000.0
+    ],
+    [
+     1980,
+     581100000.0
+    ],
+    [
+     1981,
+     526700000.0
+    ],
+    [
+     1982,
+     496200000.0
+    ],
+    [
+     1983,
+     311600000.0
+    ],
+    [
+     1984,
+     93410000.0
+    ],
+    [
+     1985,
+     75510000.0
+    ],
+    [
+     1986,
+     43570000.0
+    ],
+    [
+     1987,
+     34100000.0
+    ],
+    [
+     1988,
+     21800000.0
+    ],
+    [
+     1989,
+     15620000.0
+    ],
+    [
+     1990,
+     6474000.0
+    ],
+    [
+     1991,
+     5305000.0
+    ],
+    [
+     1992,
+     2582000.0
+    ],
+    [
+     1993,
+     1286000.0
+    ],
+    [
+     1994,
+     756600.0
+    ],
+    [
+     1995,
+     363200.0
+    ],
+    [
+     1996,
+     210500.0
+    ],
+    [
+     1997,
+     78030.0
+    ],
+    [
+     1998,
+     39450.0
+    ],
+    [
+     1999,
+     13730.0
+    ],
+    [
+     2000,
+     6120.0
+    ],
+    [
+     2001,
+     3785.0
+    ],
+    [
+     2002,
+     1750.0
+    ],
+    [
+     2003,
+     1055.0
+    ],
+    [
+     2004,
+     834.9
+    ],
+    [
+     2005,
+     538.4
+    ],
+    [
+     2006,
+     280.8
+    ],
+    [
+     2007,
+     249.6
+    ],
+    [
+     2008,
+     120.2
+    ],
+    [
+     2009,
+     84.43
+    ],
+    [
+     2010,
+     53.41
+    ],
+    [
+     2011,
+     42.18
+    ],
+    [
+     2012,
+     41.33
+    ],
+    [
+     2013,
+     40.73
+    ],
+    [
+     2014,
+     38.26
+    ],
+    [
+     2015,
+     30.93
+    ],
+    [
+     2016,
+     29.87
+    ],
+    [
+     2017,
+     26.4
+    ],
+    [
+     2018,
+     24.09
+    ],
+    [
+     2019,
+     18.98
+    ],
+    [
+     2020,
+     16.25
+    ],
+    [
+     2021,
+     15.52
+    ],
+    [
+     2022,
+     12.64
+    ],
+    [
+     2023,
+     10.62
+    ]
+   ],
+   "source": "John C. McCallum, with US price data, through Our World in Data",
+   "url": "https://ourworldindata.org/grapher/historical-cost-of-computer-memory-and-storage",
+   "basis": "measured",
+   "says": "About eight billion times cheaper since 1956: from a room full of metal to a thing in a pocket.",
+   "perYear": -0.2888,
+   "times": 8240000000.0,
+   "then": {
+    "name": "Memory chips",
+    "unit": "US dollars of 2020 for a million million letters",
+    "points": [
+     [
+      1957,
+      3786000000000000.0
+     ],
+     [
+      1959,
+      604300000000000.0
+     ],
+     [
+      1960,
+      45840000000000.0
+     ],
+     [
+      1965,
+      21710000000000.0
+     ],
+     [
+      1970,
+      4896000000000.0
+     ],
+     [
+      1973,
+      2328000000000.0
+     ],
+     [
+      1974,
+      1651000000000.0
+     ],
+     [
+      1975,
+      240100000000.0
+     ],
+     [
+      1976,
+      104800000000.0
+     ],
+     [
+      1977,
+      98400000000.0
+     ],
+     [
+      1978,
+      60340000000.0
+     ],
+     [
+      1979,
+      23900000000.0
+     ],
+     [
+      1980,
+      20350000000.0
+     ],
+     [
+      1981,
+      12750000000.0
+     ],
+     [
+      1982,
+      5310000000.0
+     ],
+     [
+      1983,
+      5145000000.0
+     ],
+     [
+      1984,
+      3315000000.0
+     ],
+     [
+      1985,
+      720400000.0
+     ],
+     [
+      1986,
+      447500000.0
+     ],
+     [
+      1987,
+      303000000.0
+     ],
+     [
+      1988,
+      291000000.0
+     ],
+     [
+      1989,
+      236100000.0
+     ],
+     [
+      1990,
+      90100000.0
+     ],
+     [
+      1991,
+      75530000.0
+     ],
+     [
+      1992,
+      48420000.0
+     ],
+     [
+      1993,
+      47020000.0
+     ],
+     [
+      1994,
+      45840000.0
+     ],
+     [
+      1995,
+      44580000.0
+     ],
+     [
+      1996,
+      8660000.0
+     ],
+     [
+      1997,
+      3477000.0
+     ],
+     [
+      1998,
+      1340000.0
+     ],
+     [
+      1999,
+      1214000.0
+     ],
+     [
+      2000,
+      1045000.0
+     ],
+     [
+      2001,
+      215700.0
+     ],
+     [
+      2002,
+      192100.0
+     ],
+     [
+      2003,
+      107100.0
+     ],
+     [
+      2004,
+      104400.0
+     ],
+     [
+      2005,
+      100900.0
+     ],
+     [
+      2006,
+      93390.0
+     ],
+     [
+      2007,
+      30440.0
+     ],
+     [
+      2008,
+      11740.0
+     ],
+     [
+      2009,
+      11780.0
+     ],
+     [
+      2010,
+      11590.0
+     ],
+     [
+      2011,
+      5898.0
+     ],
+     [
+      2012,
+      4127.0
+     ],
+     [
+      2013,
+      4067.0
+     ],
+     [
+      2014,
+      4002.0
+     ],
+     [
+      2015,
+      3998.0
+     ],
+     [
+      2016,
+      2961.0
+     ],
+     [
+      2017,
+      2899.0
+     ],
+     [
+      2018,
+      2830.0
+     ],
+     [
+      2019,
+      2780.0
+     ],
+     [
+      2020,
+      2746.0
+     ],
+     [
+      2021,
+      2477.0
+     ],
+     [
+      2022,
+      1862.0
+     ],
+     [
+      2023,
+      1088.0
+     ]
+    ],
+    "source": "John C. McCallum, with US price data, through Our World in Data",
+    "url": "https://ourworldindata.org/grapher/historical-cost-of-computer-memory-and-storage",
+    "basis": "measured",
+    "note": "In 2026 memory chips became several times dearer within a year, against the trend of seventy years."
+   }
+  },
+  {
+   "id": "sending",
+   "name": "Sending a bit through a cable",
+   "unit": "price of carrying a bit over a distance, after inflation, 2002 = 1",
+   "points": [
+    [
+     1858,
+     70390000000000.0
+    ],
+    [
+     1866,
+     3860000000000.0
+    ],
+    [
+     1880,
+     834100000.0
+    ],
+    [
+     1951,
+     14510000.0
+    ],
+    [
+     1959,
+     6344000.0
+    ],
+    [
+     1963,
+     3118000.0
+    ],
+    [
+     1965,
+     3117000.0
+    ],
+    [
+     1970,
+     660100.0
+    ],
+    [
+     1976,
+     220200.0
+    ],
+    [
+     1983,
+     5434.0
+    ],
+    [
+     1988,
+     4523.0
+    ],
+    [
+     1989,
+     1672.0
+    ],
+    [
+     1992,
+     1516.0
+    ],
+    [
+     1993,
+     946.4
+    ],
+    [
+     1994,
+     410.8
+    ],
+    [
+     1995,
+     241.3
+    ],
+    [
+     1996,
+     222.5
+    ],
+    [
+     1998,
+     16.71
+    ],
+    [
+     2000,
+     3.851
+    ],
+    [
+     2001,
+     1.212
+    ],
+    [
+     2002,
+     1.0
+    ]
+   ],
+   "source": "Koh and Magee (2006), through the Performance Curve Database, record 214",
+   "url": "https://pcdb.santafe.edu/graph.php?curve=214",
+   "basis": "derived",
+   "says": "From the telegraph cables of 1858 to the glass fibres of 2002: seventy million million times cheaper.",
+   "perYear": -0.1986,
+   "times": 70400000000000.0,
+   "how": "one divided by the bits a second that a dollar of cable carries, best so far; the source gives an unclear unit, so only the ratio is used",
+   "then": {
+    "name": "A call to another country",
+    "unit": "after inflation, 1930 = 100",
+    "points": [
+     [
+      1930,
+      100.0
+     ],
+     [
+      1931,
+      97.71
+     ],
+     [
+      1932,
+      95.41
+     ],
+     [
+      1933,
+      93.12
+     ],
+     [
+      1934,
+      90.82
+     ],
+     [
+      1935,
+      88.53
+     ],
+     [
+      1936,
+      86.23
+     ],
+     [
+      1938,
+      81.64
+     ],
+     [
+      1939,
+      79.35
+     ],
+     [
+      1940,
+      77.05
+     ],
+     [
+      1941,
+      71.52
+     ],
+     [
+      1942,
+      65.99
+     ],
+     [
+      1943,
+      60.46
+     ],
+     [
+      1944,
+      54.93
+     ],
+     [
+      1945,
+      49.4
+     ],
+     [
+      1946,
+      43.87
+     ],
+     [
+      1947,
+      38.34
+     ],
+     [
+      1948,
+      32.81
+     ],
+     [
+      1949,
+      27.28
+     ],
+     [
+      1950,
+      21.75
+     ],
+     [
+      1951,
+      21.45
+     ],
+     [
+      1953,
+      20.85
+     ],
+     [
+      1954,
+      20.55
+     ],
+     [
+      1955,
+      20.25
+     ],
+     [
+      1956,
+      19.95
+     ],
+     [
+      1957,
+      19.65
+     ],
+     [
+      1958,
+      19.35
+     ],
+     [
+      1959,
+      19.05
+     ],
+     [
+      1960,
+      18.75
+     ],
+     [
+      1961,
+      18.16
+     ],
+     [
+      1962,
+      17.58
+     ],
+     [
+      1963,
+      16.99
+     ],
+     [
+      1964,
+      16.41
+     ],
+     [
+      1965,
+      15.83
+     ],
+     [
+      1966,
+      15.24
+     ],
+     [
+      1968,
+      14.08
+     ],
+     [
+      1969,
+      13.49
+     ],
+     [
+      1970,
+      12.91
+     ],
+     [
+      1971,
+      11.81
+     ],
+     [
+      1972,
+      10.72
+     ],
+     [
+      1973,
+      9.62
+     ],
+     [
+      1974,
+      8.53
+     ],
+     [
+      1975,
+      7.44
+     ],
+     [
+      1976,
+      6.34
+     ],
+     [
+      1977,
+      5.25
+     ],
+     [
+      1978,
+      4.15
+     ],
+     [
+      1979,
+      3.06
+     ],
+     [
+      1980,
+      1.96
+     ],
+     [
+      1981,
+      1.9
+     ],
+     [
+      1983,
+      1.78
+     ],
+     [
+      1984,
+      1.72
+     ],
+     [
+      1985,
+      1.66
+     ],
+     [
+      1986,
+      1.6
+     ],
+     [
+      1987,
+      1.54
+     ],
+     [
+      1988,
+      1.48
+     ],
+     [
+      1989,
+      1.42
+     ],
+     [
+      1990,
+      1.36
+     ],
+     [
+      1991,
+      1.23
+     ],
+     [
+      1992,
+      1.11
+     ],
+     [
+      1993,
+      0.98
+     ],
+     [
+      1994,
+      0.85
+     ],
+     [
+      1995,
+      0.73
+     ],
+     [
+      1996,
+      0.6
+     ],
+     [
+      1998,
+      0.35
+     ],
+     [
+      1999,
+      0.23
+     ],
+     [
+      2000,
+      0.1
+     ],
+     [
+      2001,
+      0.07
+     ],
+     [
+      2002,
+      0.07
+     ],
+     [
+      2003,
+      0.07
+     ],
+     [
+      2004,
+      0.03
+     ]
+    ],
+    "source": "OECD Economic Outlook 2007, through Our World in Data",
+    "url": "https://ourworldindata.org/grapher/real-transport-and-communication-costs",
+    "basis": "measured",
+    "note": "More than three thousand times cheaper between 1930 and 2004. Between the decades the source draws straight lines."
+   },
+   "also": {
+    "name": "Sending goods by sea",
+    "unit": "after inflation, 1930 = 100",
+    "points": [
+     [
+      1930,
+      100.0
+     ],
+     [
+      1931,
+      100.5
+     ],
+     [
+      1932,
+      101.0
+     ],
+     [
+      1933,
+      101.5
+     ],
+     [
+      1934,
+      102.0
+     ],
+     [
+      1935,
+      102.5
+     ],
+     [
+      1936,
+      103.0
+     ],
+     [
+      1937,
+      103.5
+     ],
+     [
+      1938,
+      104.0
+     ],
+     [
+      1940,
+      105.0
+     ],
+     [
+      1941,
+      100.2
+     ],
+     [
+      1942,
+      95.33
+     ],
+     [
+      1943,
+      90.5
+     ],
+     [
+      1944,
+      85.67
+     ],
+     [
+      1945,
+      80.83
+     ],
+     [
+      1946,
+      76.0
+     ],
+     [
+      1947,
+      71.17
+     ],
+     [
+      1948,
+      66.33
+     ],
+     [
+      1949,
+      61.5
+     ],
+     [
+      1950,
+      56.67
+     ],
+     [
+      1951,
+      55.5
+     ],
+     [
+      1952,
+      54.33
+     ],
+     [
+      1953,
+      53.17
+     ],
+     [
+      1954,
+      52.0
+     ],
+     [
+      1955,
+      50.83
+     ],
+     [
+      1956,
+      49.67
+     ],
+     [
+      1958,
+      47.33
+     ],
+     [
+      1959,
+      46.17
+     ],
+     [
+      1960,
+      45.0
+     ],
+     [
+      1961,
+      44.96
+     ],
+     [
+      1962,
+      44.92
+     ],
+     [
+      1963,
+      44.88
+     ],
+     [
+      1964,
+      44.83
+     ],
+     [
+      1965,
+      44.79
+     ],
+     [
+      1966,
+      44.75
+     ],
+     [
+      1967,
+      44.71
+     ],
+     [
+      1968,
+      44.67
+     ],
+     [
+      1969,
+      44.63
+     ],
+     [
+      1970,
+      44.59
+     ],
+     [
+      1971,
+      44.19
+     ],
+     [
+      1972,
+      43.8
+     ],
+     [
+      1973,
+      43.41
+     ],
+     [
+      1974,
+      43.01
+     ],
+     [
+      1975,
+      42.62
+     ],
+     [
+      1977,
+      41.83
+     ],
+     [
+      1978,
+      41.44
+     ],
+     [
+      1979,
+      41.05
+     ],
+     [
+      1980,
+      40.66
+     ],
+     [
+      1981,
+      39.09
+     ],
+     [
+      1982,
+      37.53
+     ],
+     [
+      1983,
+      35.97
+     ],
+     [
+      1984,
+      34.41
+     ],
+     [
+      1985,
+      32.84
+     ],
+     [
+      1986,
+      31.28
+     ],
+     [
+      1987,
+      29.72
+     ],
+     [
+      1988,
+      28.16
+     ],
+     [
+      1989,
+      26.59
+     ],
+     [
+      1990,
+      25.03
+     ],
+     [
+      1991,
+      24.58
+     ],
+     [
+      1992,
+      24.13
+     ],
+     [
+      1993,
+      23.68
+     ],
+     [
+      1995,
+      22.78
+     ],
+     [
+      1996,
+      22.33
+     ],
+     [
+      1997,
+      21.88
+     ],
+     [
+      1998,
+      21.43
+     ],
+     [
+      1999,
+      20.98
+     ],
+     [
+      2000,
+      20.53
+     ],
+     [
+      2001,
+      19.95
+     ],
+     [
+      2002,
+      20.14
+     ],
+     [
+      2003,
+      22.32
+     ]
+    ],
+    "source": "OECD Economic Outlook 2007, through Our World in Data",
+    "url": "https://ourworldindata.org/grapher/real-transport-and-communication-costs",
+    "basis": "measured",
+    "note": "Between the decades the source draws straight lines."
+   }
+  },
+  {
+   "id": "solar",
+   "name": "Power from the sun",
+   "unit": "US dollars of 2025 per watt of panel",
+   "points": [
+    [
+     1975,
+     132.4
+    ],
+    [
+     1976,
+     99.6
+    ],
+    [
+     1977,
+     72.66
+    ],
+    [
+     1978,
+     51.41
+    ],
+    [
+     1979,
+     43.2
+    ],
+    [
+     1980,
+     36.6
+    ],
+    [
+     1981,
+     29.27
+    ],
+    [
+     1982,
+     26.3
+    ],
+    [
+     1983,
+     21.23
+    ],
+    [
+     1984,
+     19.73
+    ],
+    [
+     1985,
+     17.22
+    ],
+    [
+     1986,
+     14.24
+    ],
+    [
+     1987,
+     12.11
+    ],
+    [
+     1988,
+     11.31
+    ],
+    [
+     1989,
+     11.69
+    ],
+    [
+     1990,
+     12.09
+    ],
+    [
+     1991,
+     11.2
+    ],
+    [
+     1992,
+     10.44
+    ],
+    [
+     1993,
+     9.759
+    ],
+    [
+     1994,
+     9.232
+    ],
+    [
+     1995,
+     8.536
+    ],
+    [
+     1996,
+     7.98
+    ],
+    [
+     1997,
+     7.952
+    ],
+    [
+     1998,
+     7.166
+    ],
+    [
+     1999,
+     6.619
+    ],
+    [
+     2000,
+     6.496
+    ],
+    [
+     2001,
+     6.284
+    ],
+    [
+     2002,
+     5.747
+    ],
+    [
+     2003,
+     5.464
+    ],
+    [
+     2004,
+     4.696
+    ],
+    [
+     2005,
+     4.746
+    ],
+    [
+     2006,
+     5.173
+    ],
+    [
+     2007,
+     5.211
+    ],
+    [
+     2008,
+     4.749
+    ],
+    [
+     2009,
+     3.174
+    ],
+    [
+     2010,
+     2.512
+    ],
+    [
+     2011,
+     2.061
+    ],
+    [
+     2012,
+     1.111
+    ],
+    [
+     2013,
+     0.8566
+    ],
+    [
+     2014,
+     0.7905
+    ],
+    [
+     2015,
+     0.7357
+    ],
+    [
+     2016,
+     0.6803
+    ],
+    [
+     2017,
+     0.5714
+    ],
+    [
+     2018,
+     0.5091
+    ],
+    [
+     2019,
+     0.4669
+    ],
+    [
+     2020,
+     0.3249
+    ],
+    [
+     2021,
+     0.3446
+    ],
+    [
+     2022,
+     0.3669
+    ],
+    [
+     2023,
+     0.2735
+    ],
+    [
+     2024,
+     0.1331
+    ],
+    [
+     2025,
+     0.1202
+    ]
+   ],
+   "source": "Nemet (2009), Farmer and Lafond (2016) and IRENA, through Our World in Data",
+   "url": "https://ourworldindata.org/grapher/solar-pv-prices",
+   "basis": "measured",
+   "says": "A thousand times cheaper in fifty years.",
+   "perYear": -0.1307,
+   "times": 1100.0
+  },
+  {
+   "id": "batteries",
+   "name": "Batteries",
+   "unit": "US dollars of 2024 per kilowatt-hour of cell",
+   "points": [
+    [
+     1991,
+     9210.0
+    ],
+    [
+     1992,
+     7388.0
+    ],
+    [
+     1993,
+     5882.0
+    ],
+    [
+     1994,
+     6714.0
+    ],
+    [
+     1995,
+     6302.0
+    ],
+    [
+     1996,
+     5308.0
+    ],
+    [
+     1997,
+     4545.0
+    ],
+    [
+     1998,
+     3657.0
+    ],
+    [
+     1999,
+     2770.0
+    ],
+    [
+     2000,
+     2691.0
+    ],
+    [
+     2001,
+     1878.0
+    ],
+    [
+     2002,
+     1346.0
+    ],
+    [
+     2003,
+     1040.0
+    ],
+    [
+     2004,
+     930.9
+    ],
+    [
+     2005,
+     802.5
+    ],
+    [
+     2006,
+     687.3
+    ],
+    [
+     2007,
+     655.8
+    ],
+    [
+     2008,
+     687.7
+    ],
+    [
+     2009,
+     612.6
+    ],
+    [
+     2010,
+     550.7
+    ],
+    [
+     2011,
+     524.6
+    ],
+    [
+     2012,
+     539.7
+    ],
+    [
+     2013,
+     490.9
+    ],
+    [
+     2014,
+     434.3
+    ],
+    [
+     2015,
+     331.9
+    ],
+    [
+     2016,
+     259.0
+    ],
+    [
+     2017,
+     187.0
+    ],
+    [
+     2018,
+     157.0
+    ],
+    [
+     2019,
+     132.0
+    ],
+    [
+     2020,
+     123.0
+    ],
+    [
+     2021,
+     119.0
+    ],
+    [
+     2022,
+     132.0
+    ],
+    [
+     2023,
+     111.0
+    ],
+    [
+     2024,
+     78.0
+    ]
+   ],
+   "source": "Way (2026), from Ziegler and Trancik (2021), BloombergNEF and Avicenne Energy, through Our World in Data",
+   "url": "https://ourworldindata.org/grapher/price-of-lithium-ion-battery-cells",
+   "basis": "measured",
+   "says": "More than a hundred times cheaper since the first ones in 1991.",
+   "perYear": -0.1346,
+   "times": 118.0,
+   "then": {
+    "name": "Whole battery packs",
+    "unit": "US dollars per kilowatt-hour",
+    "points": [
+     [
+      2024,
+      115
+     ],
+     [
+      2025,
+      108
+     ]
+    ],
+    "source": "BloombergNEF, 9 December 2025",
+    "url": "https://about.bnef.com/insights/clean-transport/lithium-ion-battery-pack-prices-fall-to-108-per-kilowatt-hour-despite-rising-metal-prices-bloombergnef/",
+    "basis": "measured",
+    "note": "the 115 of 2024 is in the money of 2024; in that of 2025 it is about 117, so the fall is 8%, not 6%"
+   }
+  },
+  {
+   "id": "wind",
+   "name": "Power from the wind",
+   "unit": "US dollars of 2025 per kilowatt-hour, on land",
+   "points": [
+    [
+     1984,
+     0.369
+    ],
+    [
+     1985,
+     0.3426
+    ],
+    [
+     1986,
+     0.3041
+    ],
+    [
+     1987,
+     0.295
+    ],
+    [
+     1988,
+     0.2433
+    ],
+    [
+     1989,
+     0.225
+    ],
+    [
+     1990,
+     0.2392
+    ],
+    [
+     1991,
+     0.2295
+    ],
+    [
+     1992,
+     0.2299
+    ],
+    [
+     1993,
+     0.2419
+    ],
+    [
+     1994,
+     0.2278
+    ],
+    [
+     1995,
+     0.2382
+    ],
+    [
+     1996,
+     0.2127
+    ],
+    [
+     1997,
+     0.1861
+    ],
+    [
+     1998,
+     0.1745
+    ],
+    [
+     1999,
+     0.1718
+    ],
+    [
+     2000,
+     0.1839
+    ],
+    [
+     2001,
+     0.1614
+    ],
+    [
+     2002,
+     0.1492
+    ],
+    [
+     2003,
+     0.1307
+    ],
+    [
+     2004,
+     0.1329
+    ],
+    [
+     2005,
+     0.1245
+    ],
+    [
+     2006,
+     0.1281
+    ],
+    [
+     2007,
+     0.1166
+    ],
+    [
+     2008,
+     0.1228
+    ],
+    [
+     2009,
+     0.1204
+    ],
+    [
+     2010,
+     0.1136
+    ],
+    [
+     2011,
+     0.1077
+    ],
+    [
+     2012,
+     0.09884
+    ],
+    [
+     2013,
+     0.09905
+    ],
+    [
+     2014,
+     0.08761
+    ],
+    [
+     2015,
+     0.07601
+    ],
+    [
+     2016,
+     0.06979
+    ],
+    [
+     2017,
+     0.06479
+    ],
+    [
+     2018,
+     0.05563
+    ],
+    [
+     2019,
+     0.04926
+    ],
+    [
+     2020,
+     0.04093
+    ],
+    [
+     2021,
+     0.03608
+    ],
+    [
+     2022,
+     0.03402
+    ],
+    [
+     2023,
+     0.03314
+    ],
+    [
+     2024,
+     0.03428
+    ],
+    [
+     2025,
+     0.03295
+    ]
+   ],
+   "source": "IRENA, through Our World in Data",
+   "url": "https://ourworldindata.org/grapher/levelized-cost-of-energy",
+   "basis": "measured",
+   "says": "Eleven times cheaper in forty years: a far slower fall than the sun.",
+   "perYear": -0.0572,
+   "times": 11.2
+  },
+  {
+   "id": "genome",
+   "name": "Reading a genome",
+   "unit": "US dollars of 2025 for one person",
+   "points": [
+    [
+     2001,
+     173200000.0
+    ],
+    [
+     2002,
+     110000000.0
+    ],
+    [
+     2003,
+     70280000.0
+    ],
+    [
+     2004,
+     31570000.0
+    ],
+    [
+     2005,
+     22750000.0
+    ],
+    [
+     2006,
+     16730000.0
+    ],
+    [
+     2007,
+     11100000.0
+    ],
+    [
+     2008,
+     512100.0
+    ],
+    [
+     2009,
+     105500.0
+    ],
+    [
+     2010,
+     42950.0
+    ],
+    [
+     2011,
+     11080.0
+    ],
+    [
+     2012,
+     8275.0
+    ],
+    [
+     2013,
+     7043.0
+    ],
+    [
+     2014,
+     5451.0
+    ],
+    [
+     2015,
+     1691.0
+    ],
+    [
+     2016,
+     1577.0
+    ],
+    [
+     2017,
+     1334.0
+    ],
+    [
+     2018,
+     1580.0
+    ],
+    [
+     2019,
+     763.5
+    ],
+    [
+     2020,
+     636.9
+    ],
+    [
+     2021,
+     539.5
+    ],
+    [
+     2022,
+     577.1
+    ]
+   ],
+   "source": "US National Human Genome Research Institute, through Our World in Data",
+   "url": "https://ourworldindata.org/grapher/cost-of-sequencing-a-full-human-genome",
+   "basis": "derived",
+   "says": "From $173 million to $577, the price of a good phone: 300,000 times cheaper in little more than twenty years.",
+   "perYear": -0.4515,
+   "times": 300000.0,
+   "how": "dollars of the day, turned into dollars of 2025 with US consumer prices"
+  },
+  {
+   "id": "ai-answer",
+   "name": "An AI answer of the same quality",
+   "unit": "US dollars for a million pieces of words, from a model at least as good at hard science questions as GPT-4 in March 2023",
+   "points": [
+    [
+     2023.2,
+     37.5
+    ],
+    [
+     2023.85,
+     15.0
+    ],
+    [
+     2024.15,
+     6.0
+    ],
+    [
+     2024.17,
+     0.5
+    ],
+    [
+     2024.36,
+     0.13
+    ],
+    [
+     2024.95,
+     0.12
+    ]
+   ],
+   "source": "Epoch AI, price of answers of the same quality",
+   "url": "https://epoch.ai/data-insights/ai-inference-price-trends",
+   "basis": "measured",
+   "says": "The fastest fall in this list: about half the price every three months.",
+   "perYear": -0.9625,
+   "times": 312.0,
+   "then": {
+    "name": "A question at the level of a doctor of science, three of four right",
+    "unit": "US dollars for one question",
+    "points": [
+     [
+      2025.08,
+      0.3
+     ],
+     [
+      2026.55,
+      0.0004
+     ]
+    ],
+    "source": "Epoch AI, The plunging price of thought, 2026",
+    "url": "https://epoch.ai/publications/the-plunging-price-of-thought",
+    "basis": "measured",
+    "note": "All in all 47% cheaper every quarter, 13 times a year; two years after a level is first reached it slows to about 5 times a year."
+   }
+  },
+  {
+   "id": "steel",
+   "name": "Steel",
+   "unit": "after inflation, 1900 = 100",
+   "points": [
+    [
+     1850,
+     58.31
+    ],
+    [
+     1852,
+     62.09
+    ],
+    [
+     1855,
+     44.28
+    ],
+    [
+     1857,
+     42.27
+    ],
+    [
+     1860,
+     44.37
+    ],
+    [
+     1862,
+     43.07
+    ],
+    [
+     1865,
+     45.86
+    ],
+    [
+     1867,
+     56.12
+    ],
+    [
+     1870,
+     50.28
+    ],
+    [
+     1872,
+     48.3
+    ],
+    [
+     1875,
+     53.75
+    ],
+    [
+     1877,
+     56.35
+    ],
+    [
+     1880,
+     50.05
+    ],
+    [
+     1882,
+     50.5
+    ],
+    [
+     1884,
+     52.63
+    ],
+    [
+     1887,
+     59.62
+    ],
+    [
+     1889,
+     66.13
+    ],
+    [
+     1892,
+     62.81
+    ],
+    [
+     1894,
+     66.42
+    ],
+    [
+     1897,
+     62.26
+    ],
+    [
+     1899,
+     122.6
+    ],
+    [
+     1902,
+     95.78
+    ],
+    [
+     1904,
+     77.92
+    ],
+    [
+     1907,
+     88.8
+    ],
+    [
+     1909,
+     75.09
+    ],
+    [
+     1912,
+     67.23
+    ],
+    [
+     1914,
+     60.0
+    ],
+    [
+     1917,
+     137.6
+    ],
+    [
+     1919,
+     71.02
+    ],
+    [
+     1921,
+     53.38
+    ],
+    [
+     1924,
+     65.05
+    ],
+    [
+     1926,
+     56.84
+    ],
+    [
+     1929,
+     56.67
+    ],
+    [
+     1931,
+     54.11
+    ],
+    [
+     1934,
+     68.34
+    ],
+    [
+     1936,
+     70.04
+    ],
+    [
+     1939,
+     79.72
+    ],
+    [
+     1941,
+     73.8
+    ],
+    [
+     1944,
+     61.76
+    ],
+    [
+     1946,
+     63.91
+    ],
+    [
+     1949,
+     71.02
+    ],
+    [
+     1951,
+     72.0
+    ],
+    [
+     1953,
+     76.55
+    ],
+    [
+     1956,
+     89.47
+    ],
+    [
+     1958,
+     93.53
+    ],
+    [
+     1961,
+     95.98
+    ],
+    [
+     1963,
+     94.78
+    ],
+    [
+     1966,
+     91.74
+    ],
+    [
+     1968,
+     89.2
+    ],
+    [
+     1971,
+     98.47
+    ],
+    [
+     1973,
+     95.32
+    ],
+    [
+     1976,
+     100.5
+    ],
+    [
+     1978,
+     108.6
+    ],
+    [
+     1981,
+     94.25
+    ],
+    [
+     1983,
+     102.8
+    ],
+    [
+     1986,
+     111.2
+    ],
+    [
+     1988,
+     73.72
+    ],
+    [
+     1990,
+     79.03
+    ],
+    [
+     1993,
+     64.52
+    ],
+    [
+     1995,
+     62.87
+    ],
+    [
+     1998,
+     58.16
+    ],
+    [
+     2000,
+     58.34
+    ],
+    [
+     2003,
+     59.09
+    ],
+    [
+     2005,
+     110.1
+    ],
+    [
+     2008,
+     139.3
+    ],
+    [
+     2010,
+     111.4
+    ],
+    [
+     2013,
+     103.4
+    ],
+    [
+     2015,
+     94.15
+    ],
+    [
+     2018,
+     98.75
+    ],
+    [
+     2020,
+     87.1
+    ]
+   ],
+   "source": "Jacks (2020), through Our World in Data",
+   "url": "https://ourworldindata.org/grapher/real-commodity-price-index-metals",
+   "basis": "measured",
+   "says": "Steel never got steadily cheaper: after inflation it cost about as much in 2020 as in 1900.",
+   "perYear": 0.0024,
+   "times": 0.669
+  },
+  {
+   "id": "nitrogen",
+   "name": "Nitrogen fertiliser",
+   "unit": "US dollars of 2025 per tonne of urea",
+   "points": [
+    [
+     1960,
+     460.5
+    ],
+    [
+     1961,
+     455.6
+    ],
+    [
+     1962,
+     450.2
+    ],
+    [
+     1963,
+     444.7
+    ],
+    [
+     1964,
+     627.9
+    ],
+    [
+     1965,
+     672.3
+    ],
+    [
+     1966,
+     588.1
+    ],
+    [
+     1967,
+     475.8
+    ],
+    [
+     1968,
+     328.6
+    ],
+    [
+     1969,
+     233.5
+    ],
+    [
+     1970,
+     151.8
+    ],
+    [
+     1971,
+     127.2
+    ],
+    [
+     1972,
+     225.6
+    ],
+    [
+     1973,
+     469.9
+    ],
+    [
+     1974,
+     1866.0
+    ],
+    [
+     1975,
+     1005.0
+    ],
+    [
+     1976,
+     463.9
+    ],
+    [
+     1977,
+     641.4
+    ],
+    [
+     1978,
+     671.4
+    ],
+    [
+     1979,
+     678.7
+    ],
+    [
+     1980,
+     783.5
+    ],
+    [
+     1981,
+     646.2
+    ],
+    [
+     1982,
+     413.5
+    ],
+    [
+     1983,
+     370.2
+    ],
+    [
+     1984,
+     465.4
+    ],
+    [
+     1985,
+     334.1
+    ],
+    [
+     1986,
+     207.8
+    ],
+    [
+     1987,
+     233.8
+    ],
+    [
+     1988,
+     309.1
+    ],
+    [
+     1989,
+     267.4
+    ],
+    [
+     1990,
+     285.0
+    ],
+    [
+     1991,
+     327.2
+    ],
+    [
+     1992,
+     269.8
+    ],
+    [
+     1993,
+     190.6
+    ],
+    [
+     1994,
+     203.9
+    ],
+    [
+     1995,
+     268.0
+    ],
+    [
+     1996,
+     315.5
+    ],
+    [
+     1997,
+     235.6
+    ],
+    [
+     1998,
+     164.4
+    ],
+    [
+     1999,
+     127.5
+    ],
+    [
+     2000,
+     188.7
+    ],
+    [
+     2001,
+     175.4
+    ],
+    [
+     2002,
+     169.0
+    ],
+    [
+     2003,
+     241.8
+    ],
+    [
+     2004,
+     298.2
+    ],
+    [
+     2005,
+     358.3
+    ],
+    [
+     2006,
+     354.8
+    ],
+    [
+     2007,
+     476.9
+    ],
+    [
+     2008,
+     770.1
+    ],
+    [
+     2009,
+     376.8
+    ],
+    [
+     2010,
+     426.6
+    ],
+    [
+     2011,
+     571.0
+    ],
+    [
+     2012,
+     558.9
+    ],
+    [
+     2013,
+     469.3
+    ],
+    [
+     2014,
+     419.4
+    ],
+    [
+     2015,
+     377.5
+    ],
+    [
+     2016,
+     260.4
+    ],
+    [
+     2017,
+     280.9
+    ],
+    [
+     2018,
+     319.8
+    ],
+    [
+     2019,
+     308.9
+    ],
+    [
+     2020,
+     285.0
+    ],
+    [
+     2021,
+     574.1
+    ],
+    [
+     2022,
+     770.1
+    ],
+    [
+     2023,
+     378.3
+    ],
+    [
+     2024,
+     347.2
+    ],
+    [
+     2025,
+     422.7
+    ],
+    [
+     2026,
+     503.1
+    ]
+   ],
+   "source": "World Bank Commodity Price Data (Pink Sheet), December 2026; US consumer prices",
+   "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+   "basis": "derived",
+   "says": "No steady fall: it is made with natural gas, so its price jumps when that of gas does.",
+   "perYear": 0.0013,
+   "times": 0.915,
+   "note": "The price jumps.",
+   "how": "mean of the months of each year, turned into dollars of 2025"
+  }
+ ],
+ "whole": {
+  "name": "Everything the world makes",
+  "now": 0.06,
+  "five": 0.065,
+  "basis": "measured",
+  "source": "World Bank, output of the world in US dollars of the day",
+  "url": "https://api.worldbank.org/v2/country/WLD/indicator/NY.GDP.MKTP.CD?format=json&per_page=80",
+  "how": "2025 against 2024, and per year since 2020; 2026 is not counted yet",
+  "says": "What grows more slowly than this loses ground, even when its money grows."
+ },
+ "growth": [
+  {
+   "id": "shops",
+   "now": 0.038,
+   "five": 0.073,
+   "basis": "judged",
+   "source": "Emarketer, through Shopify; World Bank for five years",
+   "url": "https://www.shopify.com/blog/global-ecommerce-sales",
+   "how": "online sales forecast for 2027 ($7.43tn, 21.4% of all) against 2026 ($6.96tn, 20.8%) gives 3.8% for all shops; five: what homes spend, 2020 to 2024",
+   "note": "Online shops grow 7.6% in 2026, about twice as fast as all shops. The five years start from the low year 2020 and count all that homes spend."
+  },
+  {
+   "id": "builders",
+   "now": 0.041,
+   "five": 0.058,
+   "basis": "derived",
+   "source": "World Bank, world development data, money invested, world",
+   "url": "https://api.worldbank.org/v2/country/WLD/indicator/NE.GDI.FTOT.CD?format=json&per_page=30",
+   "how": "all money invested in 2025 against 2024; building is about half of it"
+  },
+  {
+   "id": "supermarkets",
+   "now": 0.043,
+   "five": 0.018,
+   "basis": "judged",
+   "source": "IGD, forecast for food shops of the world to 2030; for five years StockAnalysis, sales of three chains",
+   "url": "https://www.igd.com/articles/plan-for-2030-new-global-regional-forecasts/71978",
+   "how": "IGD expects $2.4tn more in five years, $12.6tn in 2030: 4.3% a year; five: summed sales of Kroger, Tesco and Carrefour, 4 of 100 of the trade",
+   "note": "The three chains sold 6.4% more in dollars in the last year, 3.6% with exchange rates held still."
+  },
+  {
+   "id": "insurers",
+   "now": 0.058,
+   "five": 0.062,
+   "basis": "derived",
+   "source": "Swiss Re Institute, sigma 7/2026",
+   "url": "https://www.swissre.com/dam/jcr:409c0f6b-ae4a-4de3-aec1-9864abb3fa62/2026-07-sri-world-insurance-sigma.pdf",
+   "how": "2026: life premiums 7.0% up, the others from $4.8tn to $5tn; five: from $6.29tn in 2020 (sigma 3/2021) to $8.5tn in 2025"
+  },
+  {
+   "id": "banks",
+   "now": 0.049,
+   "five": 0.05,
+   "basis": "derived",
+   "source": "McKinsey Global Banking Annual Review 2026, through the project; JPMorgan accounts as a check",
+   "url": "https://www.mckinsey.com/~/media/mckinsey/industries/financial%20services/our%20insights/global%20banking%20annual%20review/global-banking-annual-review-2026-precision-with-speed_final.pdf",
+   "how": "2025 against 2024; five years are judged from the same pace",
+   "note": "JPMorgan alone took in 14% more in the year to September 2026."
+  },
+  {
+   "id": "farmers",
+   "now": 0.05,
+   "five": 0.049,
+   "basis": "measured",
+   "source": "World Bank, world development data, farming, forestry and fishing, world",
+   "url": "https://api.worldbank.org/v2/country/WLD/indicator/NV.AGR.TOTL.CD?format=json&per_page=30",
+   "how": "2025 against 2024, and per year since 2020"
+  },
+  {
+   "id": "hospitals",
+   "now": 0.06,
+   "five": 0.052,
+   "basis": "assumed",
+   "source": "World Bank, world development data, health spending and output, world",
+   "url": "https://api.worldbank.org/v2/country/WLD/indicator/SH.XPD.CHEX.GD.ZS?format=json&per_page=30",
+   "how": "five: health share of output times output, 2020 to 2023; now: as fast as output in 2025, since no newer count exists",
+   "note": "HCA, the biggest American hospital chain, grew 5.8% in the year to September 2026.",
+   "why": "uncounted"
+  },
+  {
+   "id": "schools",
+   "now": 0.03,
+   "five": 0.021,
+   "basis": "judged",
+   "source": "World Bank, world development data, state spending on schools and universities times output, world",
+   "url": "https://api.worldbank.org/v2/country/WLD/indicator/SE.XPD.TOTL.GD.ZS?format=json&per_page=30",
+   "how": "five: 2020 to 2024; now is judged between that and output",
+   "note": "States gave 4.3% of output to education in 2020 and 3.6% in 2024."
+  },
+  {
+   "id": "restaurants",
+   "now": 0.069,
+   "five": 0.123,
+   "basis": "judged",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/mar/financials/?p=trailing",
+   "how": "summed sales of listed makers: Marriott, McDonald's, Darden, Hilton, Booking",
+   "note": "Five years ago Covid kept rooms and tables empty, so \"five\" looks high. The firms counted cover 3 of 100 of the trade."
+  },
+  {
+   "id": "electricity",
+   "now": 0.059,
+   "five": 0.076,
+   "basis": "derived",
+   "source": "Energy Institute, Statistical Review of World Energy 2026; US home price of power as a guide for price",
+   "url": "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf",
+   "how": "power made: 3.0% more in 2025, 3.5% a year since 2020; price: six tenths of the American rise (4.7% and 6.6% a year), as many states hold prices down"
+  },
+  {
+   "id": "meat-dairy",
+   "now": 0.02,
+   "five": 0.04,
+   "basis": "assumed",
+   "source": "FAO food price index, December 2026; US Bureau of Labor Statistics",
+   "url": "https://www.fao.org/worldfoodsituation/foodpricesindex/en/",
+   "how": "meat 3.6% dearer in 2026, milk goods 19% cheaper at the farm; in American shops meat and eggs 1.2% dearer; about 1.4% more eaten each year (assumed)",
+   "note": "Milk prices jump: 19% down in 2026 after 13% up in 2025. In shops the money grows a little; at the farm it shrank in 2026.",
+   "why": "uncounted"
+  },
+  {
+   "id": "carmakers",
+   "now": 0.025,
+   "five": 0.063,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/tm/financials/?p=trailing",
+   "how": "summed sales of listed makers: Toyota, Volkswagen, Stellantis, General Motors, Ford, Tesla, Hyundai, BYD"
+  },
+  {
+   "id": "clothes",
+   "now": 0.055,
+   "five": 0.039,
+   "basis": "judged",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/quote/bme/ITX/financials/?p=trailing",
+   "how": "summed sales of listed makers: Inditex (Zara), H&M, Fast Retailing (Uniqlo), TJX, Nike",
+   "note": "The firms counted cover 8 of 100 of the trade."
+  },
+  {
+   "id": "fuel",
+   "now": 0.208,
+   "five": 0.078,
+   "basis": "derived",
+   "source": "US Bureau of Labor Statistics, petrol and diesel at the pump; IEA on use",
+   "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/APU000074714",
+   "how": "American petrol 23% and diesel 45% dearer in 2026; seven tenths of that for the world, where taxes are higher; 2.6% less burnt in 2026 (IEA); refinery runs up 2.1% a year since 2020",
+   "note": "The price jumps. Dearer, though less is burnt."
+  },
+  {
+   "id": "landlords",
+   "now": 0.038,
+   "five": 0.061,
+   "basis": "judged",
+   "source": "US Bureau of Labor Statistics, consumer prices, mean of January to November 2026 against 2025 and 2021, rent of homes",
+   "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/CUUR0000SEHA",
+   "how": "American rents, plus 1% more homes a year (assumed); other lands may differ"
+  },
+  {
+   "id": "oil",
+   "now": 0.258,
+   "five": 0.065,
+   "basis": "derived",
+   "source": "World Bank Commodity Price Data (Pink Sheet), December 2026; mean of January to November 2026 against the mean of 2025 and of 2021",
+   "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+   "how": "price of oil 32% up (mean of three kinds), 5m barrels a day fewer of about 106m (International Energy Agency, December 2026, through Oil & Gas Journal); five: 1.2% more barrels a year, 90.3m a day in 2021 (Energy Institute)",
+   "note": "The price jumps: $67 a barrel in 2025, $89 in 2026, $138 for a day in April. Fewer barrels, far more money."
+  },
+  {
+   "id": "health-insurers",
+   "now": 0.045,
+   "five": 0.099,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/unh/financials/?p=trailing",
+   "how": "summed sales of listed makers: UnitedHealth, Elevance, Cigna",
+   "note": "Swiss Re: private health premiums grew 5.6% in 2025."
+  },
+  {
+   "id": "medicines",
+   "now": 0.112,
+   "five": 0.07,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/lly/financials/?p=trailing",
+   "how": "summed sales of listed makers: Eli Lilly, Pfizer, Johnson & Johnson, AbbVie, Sanofi, GSK, Novartis, Merck, AstraZeneca, Novo Nordisk",
+   "note": "IQVIA expects 5 to 8% a year to 2030. Slimming drugs give most of the rise."
+  },
+  {
+   "id": "universities",
+   "now": 0.03,
+   "five": 0.021,
+   "basis": "judged",
+   "source": "World Bank, world development data, state spending on schools and universities times output, world",
+   "url": "https://api.worldbank.org/v2/country/WLD/indicator/SE.XPD.TOTL.GD.ZS?format=json&per_page=30",
+   "how": "five: 2020 to 2024; now is judged between that and output",
+   "note": "American college fees rose 2.6% in 2026 (US Bureau of Labor Statistics)."
+  },
+  {
+   "id": "electronics",
+   "now": 0.051,
+   "five": 0.02,
+   "basis": "judged",
+   "source": "NielsenIQ, Consumer Tech Trends 2027; accounts of Sony, Midea, Haier, Panasonic and Best Buy",
+   "url": "https://nielseniq.com/wp-content/uploads/sites/4/2026/08/Consumer-Tech-Trends-2027.pdf",
+   "how": "2026 forecast; five: five listed makers and sellers, from -0.006 a year in dollars, rounded up for new brands (judged)",
+   "note": "In dollars. In the first quarter of 2026 it was 9% in dollars but 3% in the buyers' own money (NielsenIQ)."
+  },
+  {
+   "id": "airlines",
+   "now": 0.13,
+   "five": 0.188,
+   "basis": "derived",
+   "source": "IATA, airline industry statistics, December 2026",
+   "url": "https://www.iata.org/en/iata-repository/pressroom/fact-sheets/industry-statistics/",
+   "how": "sales of $513bn in 2021, $1,074bn in 2025 and $1,214bn expected for 2026",
+   "note": "Tickets 21% dearer in America, because jet fuel is; five years ago Covid kept planes empty."
+  },
+  {
+   "id": "steel",
+   "now": 0.074,
+   "five": -0.033,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/nue/financials/?p=trailing",
+   "how": "summed sales of listed makers: Nucor, Baosteel, POSCO, Tata Steel, ArcelorMittal (without Nippon Steel, which bought US Steel in June 2025; with it 10%)",
+   "note": "The price jumps. World output fell from 1,883m to 1,849m tonnes, 2020 to 2025 (worldsteel)."
+  },
+  {
+   "id": "telecoms",
+   "now": 0.04,
+   "five": 0.014,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/vz/financials/?p=trailing",
+   "how": "summed sales of listed makers: Verizon, AT&T, T-Mobile US, China Mobile",
+   "note": "GSMA: mobile operators take $1.19tn in 2025 and $1.36tn in 2030, 2.7% more a year."
+  },
+  {
+   "id": "furniture",
+   "now": 0.029,
+   "five": -0.013,
+   "basis": "judged",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/wsm/financials/?p=trailing",
+   "how": "summed sales of listed makers: Williams-Sonoma, Wayfair, Nitori, RH, La-Z-Boy, Kuka Home",
+   "note": "Six chains in America, Japan and China stand in for the world; IKEA is not listed. The firms counted cover 4 of 100 of the trade."
+  },
+  {
+   "id": "drug-distributors",
+   "now": 0.076,
+   "five": 0.098,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/mck/financials/?p=trailing",
+   "how": "summed sales of listed makers: McKesson, Cencora, Cardinal Health"
+  },
+  {
+   "id": "amazon",
+   "now": 0.154,
+   "five": 0.118,
+   "basis": "measured",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/amzn/financials/?p=trailing",
+   "how": "sales in the year to Sep 2026 against the year to Sep 2025; five: per year since the year to Dec 2021"
+  },
+  {
+   "id": "grain",
+   "now": 0.107,
+   "five": -0.005,
+   "basis": "derived",
+   "source": "World Bank Commodity Price Data (Pink Sheet), December 2026; mean of January to November 2026 against the mean of 2025 and of 2021, grain index",
+   "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+   "how": "the grain price index rose 10.7% in 2026; about as much grain; five: price 2.0% a year down, 1.5% a year more grain (assumed)",
+   "note": "The price jumps with weather and war."
+  },
+  {
+   "id": "natural-gas",
+   "now": 0.18,
+   "five": 0.026,
+   "basis": "derived",
+   "source": "World Bank Commodity Price Data (Pink Sheet), December 2026; mean of January to November 2026 against the mean of 2025 and of 2021; Energy Institute, Statistical Review of World Energy 2026",
+   "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+   "how": "summed by region: Europe paid 59% more, Japan 15% more, America 3% less, states with fixed prices about 3 to 5% more (assumed); about 1.5% less gas",
+   "note": "The price jumps: Europe paid $3.2 in 2020, $40.3 in 2022, $12.0 in 2025 and $19.0 in 2026."
+  },
+  {
+   "id": "walmart",
+   "now": 0.06,
+   "five": 0.057,
+   "basis": "measured",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/wmt/financials/?p=trailing",
+   "how": "sales in the year to Oct 2026 against the year to Oct 2025; five: per year since the year to Jan 2022"
+  },
+  {
+   "id": "arms-makers",
+   "now": 0.12,
+   "five": 0.077,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/lmt/financials/?p=trailing",
+   "how": "summed sales of listed makers: Lockheed Martin, RTX, Northrop, General Dynamics, Rheinmetall, Hanwha Aerospace",
+   "note": "SIPRI: the 100 biggest sold 7.7% more in 2025 after inflation."
+  },
+  {
+   "id": "coal",
+   "now": 0.15,
+   "five": 0.03,
+   "basis": "derived",
+   "source": "World Bank Commodity Price Data (Pink Sheet), December 2026; mean of January to November 2026 against the mean of 2025 and of 2021; Energy Institute, Statistical Review of World Energy 2026",
+   "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+   "how": "coal sold by ship cost 25% more in 2026; most coal is burnt where it is dug, where prices move less, so six tenths of the rise is taken; as many tonnes as before; five: tonnes 3.4% a year, price about the same",
+   "note": "The price jumps: $161 a tonne in December 2026, the highest in three years."
+  },
+  {
+   "id": "medical-devices",
+   "now": 0.089,
+   "five": 0.05,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/mdt/financials/?p=trailing",
+   "how": "summed sales of listed makers: Medtronic, Stryker, Abbott, Danaher, Boston Scientific, Intuitive, Siemens Healthineers",
+   "note": "EY counts 11% growth in 2025 and 7.1% in the first half of 2026."
+  },
+  {
+   "id": "sun-and-wind",
+   "now": -0.058,
+   "five": 0.1,
+   "basis": "derived",
+   "source": "IEA World Energy Investment 2026, through SolarQuarter and Down To Earth",
+   "url": "https://solarquarter.com/2026/05/28/iea-report-solar-investment-to-hit-365-billion-in-2026-as-renewables-capture-majority-of-global-power-spending/",
+   "how": "$365bn for sun and about $200bn for wind in 2026, against $600bn for both in 2025; five: judged, sun went from $170bn in 2015 to $400bn in 2025, 9% a year",
+   "note": "More panels for less money: LONGi, Jinko and Sungrow all sold for 12 to 20% less in the last year."
+  },
+  {
+   "id": "television",
+   "now": 0.053,
+   "five": 0.049,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/nflx/financials/?p=trailing",
+   "how": "summed sales of listed makers: Netflix, Disney, Comcast",
+   "note": "Streaming grows, cable shrinks."
+  },
+  {
+   "id": "grid",
+   "now": 0.2,
+   "five": 0.12,
+   "basis": "derived",
+   "source": "IEA World Energy Investment 2026, through GreentechLead; accounts of Prysmian and Nexans for five years",
+   "url": "https://greentechlead.com/renewable-energy/global-electrification-investment-to-hit-2-trillion-in-2026-as-renewable-energy-grids-and-storage-drive-new-power-era-55516",
+   "how": "about $550bn in 2026, nearly 20% more than in 2025; five: cable maker Prysmian grew 11.9% a year"
+  },
+  {
+   "id": "timber",
+   "now": 0.01,
+   "five": -0.01,
+   "basis": "derived",
+   "source": "World Bank Commodity Price Data (Pink Sheet), December 2026; mean of January to November 2026 against the mean of 2025 and of 2021, timber index; FAO for trade",
+   "url": "https://www.fao.org/newsroom/detail/global-forest-products-trade-and-production-show-signs-of-recovery-in-2024",
+   "how": "timber prices 0.4% up in 2026 and 1.9% a year down since 2021; about 1% a year more wood"
+  },
+  {
+   "id": "servers",
+   "now": 0.669,
+   "five": 0.234,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/smci/financials/?p=trailing",
+   "how": "summed sales of listed makers: Supermicro, Quanta, Wiwynn, Arista, Cisco",
+   "note": "Dear memory chips are inside these prices too."
+  },
+  {
+   "id": "apple",
+   "now": 0.151,
+   "five": 0.051,
+   "basis": "measured",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/aapl/financials/?p=trailing",
+   "how": "sales in the year to Sep 2026 against the year to Sep 2025; five: per year since the year to Dec 2021"
+  },
+  {
+   "id": "samsung",
+   "now": 0.821,
+   "five": 0.114,
+   "basis": "measured",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/quote/krx/005930/financials/?p=trailing",
+   "how": "sales in the year to Sep 2026 against the year to Sep 2025; five: per year since the year to Dec 2021",
+   "note": "Mostly memory prices, which jump."
+  },
+  {
+   "id": "gold",
+   "now": 0.304,
+   "five": 0.21,
+   "basis": "derived",
+   "source": "World Bank Commodity Price Data (Pink Sheet), December 2026; mean of January to November 2026 against the mean of 2025 and of 2021",
+   "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+   "how": "price of gold; mines dig about 1% more a year",
+   "note": "The price jumps: it nearly doubled in two years, from $2,388 in 2024 to $4,445 in 2026, but fell from $5,020 in February to $3,821 in November."
+  },
+  {
+   "id": "google",
+   "now": 0.222,
+   "five": 0.135,
+   "basis": "measured",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/googl/financials/?p=trailing",
+   "how": "sales in the year to Sep 2026 against the year to Sep 2025; five: per year since the year to Dec 2021"
+  },
+  {
+   "id": "saudi-aramco",
+   "now": 0.148,
+   "five": 0.054,
+   "basis": "measured",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/quote/tadawul/2222/financials/?p=trailing",
+   "how": "sales in the year to Sep 2026 against the year to Sep 2025; five: per year since the year to Dec 2021",
+   "note": "Oil price up, barrels down after Hormuz closed."
+  },
+  {
+   "id": "copper",
+   "now": 0.358,
+   "five": 0.102,
+   "basis": "derived",
+   "source": "World Bank Commodity Price Data (Pink Sheet), December 2026; mean of January to November 2026 against the mean of 2025 and of 2021",
+   "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+   "how": "price of copper; mined 23.0m tonnes in 2025, 0.1% more, and 2.3% a year more since 2020 (Energy Institute)",
+   "note": "The price jumps: 36% up in 2026, to $13,500 a tonne, for wires, chips halls and cars."
+  },
+  {
+   "id": "cement",
+   "now": 0.0,
+   "five": -0.01,
+   "basis": "judged",
+   "source": "US Geological Survey, Mineral Commodity Summaries 2026, cement; accounts of Cemex and Heidelberg",
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-cement.pdf",
+   "how": "3.8bn tonnes in 2025, as in 2024 and less than before; Cemex took in 10% more, but China, half of the world, builds less"
+  },
+  {
+   "id": "nvidia",
+   "now": 0.933,
+   "five": 0.728,
+   "basis": "measured",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/nvda/financials/?p=trailing",
+   "how": "sales in the year to Oct 2026 against the year to Oct 2025; five: per year since the year to Jan 2022"
+  },
+  {
+   "id": "microsoft",
+   "now": 0.179,
+   "five": 0.141,
+   "basis": "measured",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/msft/financials/?p=trailing",
+   "how": "sales in the year to Sep 2026 against the year to Sep 2025; five: per year since the year to Dec 2021"
+  },
+  {
+   "id": "foxconn",
+   "now": 0.341,
+   "five": 0.092,
+   "basis": "measured",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/quote/tpe/2317/financials/?p=trailing",
+   "how": "sales in the year to Sep 2026 against the year to Sep 2025; five: per year since the year to Dec 2021"
+  },
+  {
+   "id": "chips-ordinary",
+   "now": 0.24,
+   "five": 0.06,
+   "basis": "derived",
+   "source": "WSTS autumn forecast 2026, through AnySilicon; accounts of eight chip makers",
+   "url": "https://anysilicon.com/news/global-semiconductor-market-more-than-doubles-to-usd-1-8-trillion-in-2026-projected",
+   "how": "WSTS for 2026: chips that count 27% up, chips for power and sound 20%, single switches 16%, light 11%, sensors 1%; five: eight makers grew 0.043 a year, Intel shrank"
+  },
+  {
+   "id": "phones-and-pcs",
+   "now": 0.192,
+   "five": 0.065,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/quote/hkg/1810/financials/?p=trailing",
+   "how": "summed sales of listed makers: Xiaomi, Lenovo",
+   "note": "IDC: 14% fewer phones and PCs in 2026, but dearer, because memory chips cost far more; the money still rises about 11%. With exchange rates held still: 17.1% more."
+  },
+  {
+   "id": "data-centres",
+   "now": 0.155,
+   "five": 0.104,
+   "basis": "judged",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/eqix/financials/?p=trailing",
+   "how": "summed sales of listed makers: Equinix, Digital Realty",
+   "note": "The rents. Spending on building and filling halls rose 95% in the third quarter of 2026 (Dell'Oro). The firms counted cover 6 of 100 of the trade."
+  },
+  {
+   "id": "grain-traders",
+   "now": 0.05,
+   "five": -0.003,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/adm/financials/?p=trailing",
+   "how": "summed sales of listed makers: ADM, Wilmar",
+   "note": "Cargill has its own leaf; Bunge is left out, as it grew 56% by buying Viterra. \"five\" is ADM alone."
+  },
+  {
+   "id": "aluminium",
+   "now": 0.248,
+   "five": 0.08,
+   "basis": "derived",
+   "source": "World Bank Commodity Price Data (Pink Sheet), December 2026; mean of January to November 2026 against the mean of 2025 and of 2021",
+   "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+   "how": "price of aluminium; no more tonnes, as Gulf smelters could not ship (assumed)",
+   "note": "The price jumps: power is most of its cost, and the Gulf makes much of it."
+  },
+  {
+   "id": "meta",
+   "now": 0.275,
+   "five": 0.163,
+   "basis": "measured",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/meta/financials/?p=trailing",
+   "how": "sales in the year to Sep 2026 against the year to Sep 2025; five: per year since the year to Dec 2021"
+  },
+  {
+   "id": "sk-hynix",
+   "now": 2.096,
+   "five": 0.398,
+   "basis": "measured",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/quote/krx/000660/financials/?p=trailing",
+   "how": "sales in the year to Sep 2026 against the year to Sep 2025; five: per year since the year to Dec 2021",
+   "note": "Memory prices jumped in 2026; sales may fall back as fast when they do."
+  },
+  {
+   "id": "fertiliser",
+   "now": 0.079,
+   "five": 0.006,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/quote/osl/YAR/financials/?p=trailing",
+   "how": "summed sales of listed makers: Yara, Mosaic, CF Industries, Nutrien",
+   "note": "The price jumps: urea cost 23% more in 2026 than in 2025, as Gulf plants could not ship."
+  },
+  {
+   "id": "social-media",
+   "now": 0.145,
+   "five": 0.077,
+   "basis": "judged",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/pins/financials/?p=trailing",
+   "how": "summed sales of listed makers: Pinterest, Snap, Reddit, Kuaishou, Tencent",
+   "note": "WPP Media: advertising on social media grew 21.5% in 2026. Tencent, which also sells games and payments, is three quarters of the sum. With exchange rates held still: 9.8% more."
+  },
+  {
+   "id": "games",
+   "now": 0.098,
+   "five": 0.027,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/quote/tyo/7974/financials/?p=trailing",
+   "how": "summed sales of listed makers: Nintendo, NetEase, Roblox, Tencent, Sony",
+   "note": "Newzoo: games sold for 9.1% more in 2025. Tencent and Sony sell other things too."
+  },
+  {
+   "id": "bytedance",
+   "now": 0.2,
+   "five": 0.4,
+   "basis": "derived",
+   "source": "Sacra, ByteDance",
+   "url": "https://sacra.com/c/bytedance/",
+   "how": "$186bn in 2025 against $155bn in 2024; five: from $34.3bn in 2020 (CNBC) to 2025"
+  },
+  {
+   "id": "micron",
+   "now": 3.329,
+   "five": 0.452,
+   "basis": "measured",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/mu/financials/?p=trailing",
+   "how": "sales in the year to Dec 2026 against the year to Nov 2025; five: per year since the year to Mar 2022",
+   "note": "Memory prices jumped in 2026; sales may fall back as fast when they do."
+  },
+  {
+   "id": "dell",
+   "now": 0.721,
+   "five": 0.128,
+   "basis": "measured",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/dell/financials/?p=trailing",
+   "how": "sales in the year to Oct 2026 against the year to Oct 2025; five: per year since the year to Jan 2022"
+  },
+  {
+   "id": "soy",
+   "now": 0.161,
+   "five": -0.015,
+   "basis": "derived",
+   "source": "World Bank Commodity Price Data (Pink Sheet), December 2026; mean of January to November 2026 against the mean of 2025 and of 2021",
+   "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+   "how": "price of soybeans, and about as many beans; five: 2.5% a year more beans (assumed)",
+   "note": "The price jumps with weather, tariffs and what China buys."
+  },
+  {
+   "id": "tractors",
+   "now": 0.033,
+   "five": 0.002,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/de/financials/?p=trailing",
+   "how": "summed sales of listed makers: Deere, AGCO, CNH",
+   "note": "Farmers buy fewer machines when grain is cheap."
+  },
+  {
+   "id": "clouds",
+   "now": 0.55,
+   "five": 0.272,
+   "basis": "derived",
+   "source": "Synergy Research Group, 29 October 2026 and February 2022",
+   "url": "https://www.srgresearch.com/articles/cloud-market-growth-rate-surges-to-well-over-50-per-year-q3-revenues-reach-168-billion",
+   "how": "\"well over 50%\" in the third quarter of 2026; five: all clouds sold $178bn in 2021 and $558bn in the year to September 2026",
+   "note": "All clouds, the three giants included. It doubled in two years."
+  },
+  {
+   "id": "cargill",
+   "now": 0.065,
+   "five": 0.041,
+   "basis": "derived",
+   "source": "Cargill annual report 2026, through World Grain",
+   "url": "https://www.world-grain.com/articles/23071-cargill-revenue-grows-amid-shifting-food-field",
+   "how": "$164bn against $154bn; five: from $134.4bn in the year to May 2021 (Reuters)"
+  },
+  {
+   "id": "memory",
+   "now": 2.649,
+   "five": 0.237,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/quote/tyo/285A/financials/?p=trailing",
+   "how": "summed sales of listed makers: Kioxia, SanDisk, Nanya, Winbond",
+   "note": "The price jumped, not the number of chips. WSTS: all memory chips 345% more money in 2026. With exchange rates held still: 274.3% more."
+  },
+  {
+   "id": "tsmc",
+   "now": 0.357,
+   "five": 0.238,
+   "basis": "measured",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/quote/tpe/2330/financials/?p=trailing",
+   "how": "sales in the year to Sep 2026 against the year to Sep 2025; five: per year since the year to Dec 2021"
+  },
+  {
+   "id": "alibaba",
+   "now": 0.106,
+   "five": 0.039,
+   "basis": "measured",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/baba/financials/?p=trailing",
+   "how": "sales in the year to Sep 2026 against the year to Sep 2025; five: per year since the year to Dec 2021"
+  },
+  {
+   "id": "seeds-pesticides",
+   "now": 0.043,
+   "five": 0.004,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/quote/etr/BAYN/financials/?p=trailing",
+   "how": "summed sales of listed makers: Bayer, Corteva",
+   "note": "Bayer sells medicines too. With exchange rates held still: 0.2% less."
+  },
+  {
+   "id": "huawei",
+   "now": 0.03,
+   "five": -0.005,
+   "basis": "derived",
+   "source": "Huawei annual report 2025",
+   "url": "https://www.huawei.com/en/news/2026/3/annual-report-2025",
+   "how": "880.9bn yuan in 2025, about 2% more than in 2024; sales in 2025 were still 1% below 2020 (project, shocks)",
+   "note": "Cut off from the best chips in 2020: sales fell 29% in 2021."
+  },
+  {
+   "id": "broadcom",
+   "now": 0.667,
+   "five": 0.314,
+   "basis": "measured",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/avgo/financials/?p=trailing",
+   "how": "sales in the year to Nov 2026 against the year to Nov 2025; five: per year since the year to Jan 2022"
+  },
+  {
+   "id": "boeing",
+   "now": 0.175,
+   "five": 0.093,
+   "basis": "measured",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/ba/financials/?p=trailing",
+   "how": "sales in the year to Sep 2026 against the year to Sep 2025; five: per year since the year to Dec 2021",
+   "note": "Deliveries came back after the stop of 2024."
+  },
+  {
+   "id": "airbus",
+   "now": 0.117,
+   "five": 0.08,
+   "basis": "measured",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/quote/epa/AIR/financials/?p=trailing",
+   "how": "sales in the year to Sep 2026 against the year to Sep 2025; five: per year since the year to Dec 2021"
+  },
+  {
+   "id": "anthropic",
+   "now": 12.06,
+   "five": null,
+   "basis": "measured",
+   "source": "Sacra, Anthropic, from its stock market papers",
+   "url": "https://sacra.com/c/anthropic/",
+   "how": "$33.2bn in the first nine months of 2026 against $2.5bn a year before",
+   "note": "No sales before 2023, so there is no five-year pace. From $9bn a year at the end of 2025 to $80bn a year in October 2026."
+  },
+  {
+   "id": "oracle",
+   "now": 0.275,
+   "five": 0.14,
+   "basis": "measured",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/orcl/financials/?p=trailing",
+   "how": "sales in the year to Nov 2026 against the year to Nov 2025; five: per year since the year to Feb 2022"
+  },
+  {
+   "id": "lockheed-martin",
+   "now": 0.079,
+   "five": 0.035,
+   "basis": "measured",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/lmt/financials/?p=trailing",
+   "how": "sales in the year to Sep 2026 against the year to Sep 2025; five: per year since the year to Dec 2021"
+  },
+  {
+   "id": "batteries",
+   "now": 0.302,
+   "five": 0.112,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/quote/krx/373220/financials/?p=trailing",
+   "how": "summed sales of listed makers: LG Energy, Samsung SDI, EVE, Gotion",
+   "note": "Listed makers other than CATL and BYD; car batteries used rose 31.7% in 2025 (SNE), while prices fell 8% (BloombergNEF)."
+  },
+  {
+   "id": "cooling-and-power-gear",
+   "now": 0.353,
+   "five": 0.225,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/vrt/financials/?p=trailing",
+   "how": "sales of one listed maker, which stands in for the trade: Vertiv",
+   "note": "Dell'Oro: the whole trade grew 39% to $17.5bn in the third quarter of 2026."
+  },
+  {
+   "id": "chip-tools",
+   "now": 0.351,
+   "five": 0.121,
+   "basis": "measured",
+   "source": "SEMI, 9 December 2026 and April 2022",
+   "url": "https://technode.global/prnasia/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-279-billion-in-2028-semi-reports/",
+   "how": "$182bn expected for 2026 against $134.7bn in 2025; five: from $102.6bn in 2021",
+   "note": "All chip-making machines, the big four makers included."
+  },
+  {
+   "id": "vaccines",
+   "now": 0.03,
+   "five": -0.17,
+   "basis": "judged",
+   "source": "WHO Global Vaccine Market Report 2025; accounts of Moderna and GSK",
+   "url": "https://cdn.who.int/media/docs/default-source/immunization/mi4a/2025-who-global-vaccine-market-report.pdf?sfvrsn=ae038b7a_3",
+   "how": "2024: 13% less than in 2023 (WHO); Moderna fell 34% a year since 2021 and rose 13% in the last year",
+   "note": "The fall is the end of the Covid vaccines."
+  },
+  {
+   "id": "eli-lilly",
+   "now": 0.455,
+   "five": 0.265,
+   "basis": "measured",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/lly/financials/?p=trailing",
+   "how": "sales in the year to Sep 2026 against the year to Sep 2025; five: per year since the year to Dec 2021"
+  },
+  {
+   "id": "intel",
+   "now": 0.121,
+   "five": -0.057,
+   "basis": "measured",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/intc/financials/?p=trailing",
+   "how": "sales in the year to Sep 2026 against the year to Sep 2025; five: per year since the year to Dec 2021"
+  },
+  {
+   "id": "catl",
+   "now": 0.581,
+   "five": 0.359,
+   "basis": "measured",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/quote/she/300750/financials/?p=trailing",
+   "how": "sales in the year to Sep 2026 against the year to Sep 2025; five: per year since the year to Jan 2022"
+  },
+  {
+   "id": "ai-models",
+   "now": 4.364,
+   "five": null,
+   "basis": "measured",
+   "source": "Menlo Ventures, November 2026",
+   "url": "https://menlovc.com/wp-content/uploads/2026/11/menlo_ventures_enterprise_ai_report-2026-110326.pdf",
+   "how": "what firms spend on AI: $33bn in 2025, $177bn in 2026",
+   "note": "Hardly any sales before 2023, so there is no five-year pace."
+  },
+  {
+   "id": "cxmt",
+   "now": 4.045,
+   "five": 1.584,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/quote/sha/688825/financials/?p=trailing",
+   "how": "sales in the year to Sep 2026 against the year to Dec 2025; five: per year since the year to Dec 2022",
+   "fiveYears": 3.75,
+   "note": "Memory prices jumped and its plants grew. \"now\" is against the year to December 2025, nine months back, as no count exists for September 2025; a full year would show more. \"five\" counts from the first year with public accounts."
+  },
+  {
+   "id": "openai",
+   "now": 2.393,
+   "five": 3.251,
+   "basis": "judged",
+   "source": "Sacra, OpenAI",
+   "url": "https://sacra.com/c/openai/",
+   "how": "yearly pace of $20bn at the end of 2025 and $50bn in September 2026, stretched to twelve months; five: from $0.036bn in 2021",
+   "note": "Started from almost nothing."
+  },
+  {
+   "id": "optical-links",
+   "now": 0.931,
+   "five": 0.335,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/quote/she/300308/financials/?p=trailing",
+   "how": "summed sales of listed makers: Innolight, Lumentum, Coherent",
+   "note": "TrendForce expects 76% more in 2027. Demand hangs on building for AI. With exchange rates held still: 88.6% more."
+  },
+  {
+   "id": "cards",
+   "now": 0.128,
+   "five": 0.124,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/ma/financials/?p=trailing",
+   "how": "summed sales of listed makers: Mastercard, American Express",
+   "note": "828bn card purchases in 2025, 7.1% more than in 2024 (Nilson Report)."
+  },
+  {
+   "id": "xai",
+   "now": 2.73,
+   "five": null,
+   "basis": "judged",
+   "source": "SpaceX quarterly report, third quarter 2026, through the project; Sacra, xAI",
+   "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm",
+   "how": "the AI arm sold $7.56bn in the third quarter of 2026, of which about $5bn was rent paid by Anthropic; the rest is a yearly pace of $10.2bn, against $3.8bn at the end of 2025, stretched to twelve months",
+   "note": "X, the social network, is inside. With the rent the pace is $30bn a year. Too young for a five-year pace."
+  },
+  {
+   "id": "visa",
+   "now": 0.148,
+   "five": 0.132,
+   "basis": "measured",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/v/financials/?p=trailing",
+   "how": "sales in the year to Sep 2026 against the year to Sep 2025; five: per year since the year to Dec 2021"
+  },
+  {
+   "id": "amd",
+   "now": 0.419,
+   "five": 0.239,
+   "basis": "measured",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/amd/financials/?p=trailing",
+   "how": "sales in the year to Sep 2026 against the year to Sep 2025; five: per year since the year to Dec 2021"
+  },
+  {
+   "id": "asml",
+   "now": 0.288,
+   "five": 0.167,
+   "basis": "measured",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/asml/financials/?p=trailing",
+   "how": "sales in the year to Sep 2026 against the year to Sep 2025; five: per year since the year to Dec 2021"
+  },
+  {
+   "id": "chip-packing",
+   "now": 0.223,
+   "five": 0.043,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/quote/tpe/3711/financials/?p=trailing",
+   "how": "summed sales of listed makers: ASE, Amkor"
+  },
+  {
+   "id": "phosphate",
+   "now": 0.052,
+   "five": 0.071,
+   "basis": "derived",
+   "source": "World Bank Commodity Price Data (Pink Sheet), December 2026; mean of January to November 2026 against the mean of 2025 and of 2021",
+   "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+   "how": "price of phosphate rock; about 2% more tonnes a year (5% more in 2025, US Geological Survey)",
+   "note": "The price jumps."
+  },
+  {
+   "id": "applied-materials",
+   "now": 0.214,
+   "five": 0.077,
+   "basis": "measured",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/amat/financials/?p=trailing",
+   "how": "sales in the year to Oct 2026 against the year to Oct 2025; five: per year since the year to Jan 2022"
+  },
+  {
+   "id": "fabs",
+   "now": 0.089,
+   "five": 0.019,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/gfs/financials/?p=trailing",
+   "how": "summed sales of listed makers: GlobalFoundries, UMC",
+   "note": "The ten biggest sold 13.9% more in the third quarter of 2026 than in the second (TrendForce)."
+  },
+  {
+   "id": "gas-turbines",
+   "now": 0.18,
+   "five": 0.081,
+   "basis": "judged",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/gev/financials/?p=trailing",
+   "how": "summed sales of listed makers: GE Vernova, Siemens Energy",
+   "note": "Whole firms, grids and wind included; turbines are sold out for years. The two firms are three times as big as the trade in turbines. With exchange rates held still: 14.9% more."
+  },
+  {
+   "id": "search",
+   "now": 0.043,
+   "five": 0.018,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/bidu/financials/?p=trailing",
+   "how": "summed sales of listed makers: Baidu, Naver",
+   "note": "Outside Google. All search advertising grew 10.8% in 2026 (WPP Media)."
+  },
+  {
+   "id": "transformers",
+   "now": 0.174,
+   "five": 0.132,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/quote/krx/267260/financials/?p=trailing",
+   "how": "summed sales of listed makers: HD Hyundai Electric, Hyosung Heavy, LS Electric",
+   "note": "Buyers wait for years; prices and orders rise. With exchange rates held still: 21.5% more."
+  },
+  {
+   "id": "lam-research",
+   "now": 0.334,
+   "five": 0.101,
+   "basis": "measured",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/lrcx/financials/?p=trailing",
+   "how": "sales in the year to Sep 2026 against the year to Sep 2025; five: per year since the year to Dec 2021"
+  },
+  {
+   "id": "chip-substrates",
+   "now": 0.275,
+   "five": 0.029,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/quote/tyo/4062/financials/?p=trailing",
+   "how": "summed sales of listed makers: Ibiden, Unimicron",
+   "note": "With exchange rates held still: 30.4% more."
+  },
+  {
+   "id": "tokyo-electron",
+   "now": 0.116,
+   "five": 0.018,
+   "basis": "measured",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/quote/tyo/8035/financials/?p=trailing",
+   "how": "sales in the year to Sep 2026 against the year to Sep 2025; five: per year since the year to Dec 2021"
+  },
+  {
+   "id": "design-software",
+   "now": 0.176,
+   "five": 0.167,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/cdns/financials/?p=trailing",
+   "how": "sales of one listed maker, which stands in for the trade: Cadence",
+   "note": "All chip design software: 11.2% more in the last four quarters (SEMI)."
+  },
+  {
+   "id": "kla",
+   "now": 0.158,
+   "five": 0.129,
+   "basis": "measured",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/klac/financials/?p=trailing",
+   "how": "sales in the year to Sep 2026 against the year to Sep 2025; five: per year since the year to Dec 2021"
+  },
+  {
+   "id": "lithium",
+   "now": 0.741,
+   "five": 0.222,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/alb/financials/?p=trailing",
+   "how": "summed sales of listed makers: Albemarle, SQM, Ganfeng, Tianqi",
+   "note": "The price jumps: it fell by four fifths after 2022 and rose again from late 2025. With exchange rates held still: 70.8% more."
+  },
+  {
+   "id": "silicon-metal",
+   "now": -0.006,
+   "five": -0.034,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/quote/sha/603260/financials/?p=trailing",
+   "how": "summed sales of listed makers: Hoshine, Ferroglobe",
+   "note": "Too many ovens in China keep the price low. With exchange rates held still: 3.6% less."
+  },
+  {
+   "id": "uranium",
+   "now": 0.237,
+   "five": 0.249,
+   "basis": "derived",
+   "source": "Cameco, month-end price of uranium",
+   "url": "https://www.cameco.com/invest/markets/uranium-price",
+   "how": "$88.3 a pound in 2026, $73.5 in 2025, $35.3 in 2021; about 3 to 4% more dug a year (assumed)",
+   "note": "The price jumps; most is sold in long contracts, so the money follows more slowly."
+  },
+  {
+   "id": "silicon-wafers",
+   "now": -0.012,
+   "five": 0.004,
+   "basis": "derived",
+   "source": "SEMI, silicon wafers sold in the world, 10 February 2026",
+   "url": "https://www.semi.org/en/semi-press-release/semi-reports-2025-annual-worldwide-silicon-wafer-shipments-and-revenue-results",
+   "how": "2025 against 2024; five: $11.2bn in 2020 to $11.4bn in 2025",
+   "note": "5.8% more wafers were sold in 2025, for 1.2% less money."
+  },
+  {
+   "id": "smic",
+   "now": 0.183,
+   "five": 0.157,
+   "basis": "measured",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/quote/hkg/0981/financials/?p=trailing",
+   "how": "sales in the year to Sep 2026 against the year to Sep 2025; five: per year since the year to Dec 2021"
+  },
+  {
+   "id": "coreweave",
+   "now": 1.296,
+   "five": 4.565,
+   "basis": "measured",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/crwv/financials/?p=trailing",
+   "how": "sales in the year to Sep 2026 against the year to Sep 2025; five: per year since the year to Dec 2022",
+   "fiveYears": 3.75,
+   "note": "Began from almost nothing; \"five\" counts from the first year with public accounts."
+  },
+  {
+   "id": "zeiss-smt",
+   "now": 0.22,
+   "five": 0.217,
+   "basis": "derived",
+   "source": "Zeiss annual results 2025/26",
+   "url": "https://www.zeiss.com/corporate/en/about-zeiss/present/newsroom/press-releases/2026/end-of-year.html",
+   "how": "6.14bn euros in the year to September 2026; five: from 2.298bn euros in the year to September 2021"
+  },
+  {
+   "id": "chip-gases",
+   "now": 0.071,
+   "five": 0.035,
+   "basis": "judged",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/lin/financials/?p=trailing",
+   "how": "summed sales of listed makers: Linde, Air Liquide",
+   "note": "Whole firms; TechInsights expects 5.5% more for chip gases in 2026. The two firms are ten times as big as the trade in chip gases. With exchange rates held still: 3.7% more."
+  },
+  {
+   "id": "naura",
+   "now": 0.237,
+   "five": 0.36,
+   "basis": "measured",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/quote/she/002371/financials/?p=trailing",
+   "how": "sales in the year to Sep 2026 against the year to Sep 2025; five: per year since the year to Jan 2022"
+  },
+  {
+   "id": "photomasks",
+   "now": 0.082,
+   "five": 0.081,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/plab/financials/?p=trailing",
+   "how": "summed sales of listed makers: Photronics, Tekscend, Qingyi, Newway",
+   "note": "The makers that sell to all; big chip makers cut their own. Mordor expects 4.4% for the trade."
+  },
+  {
+   "id": "photoresist",
+   "now": 0.154,
+   "five": 0.037,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/quote/tyo/4186/financials/?p=trailing",
+   "how": "summed sales of listed makers: Tokyo Ohka, Dongjin Semichem",
+   "note": "Two of the big makers; TECHCET expects 7% for the trade. With exchange rates held still: 21.0% more."
+  },
+  {
+   "id": "trumpf",
+   "now": 0.002,
+   "five": 0.044,
+   "basis": "derived",
+   "source": "Trumpf annual figures 2025/26",
+   "url": "https://www.trumpf.com/en_GB/newsroom/fiscal-year-figures-2025-26/",
+   "how": "4.34bn euros in the year to June 2026; five: from 3.505bn euros in the year to June 2021"
+  },
+  {
+   "id": "arm",
+   "now": 0.238,
+   "five": 0.169,
+   "basis": "measured",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/arm/financials/?p=trailing",
+   "how": "sales in the year to Sep 2026 against the year to Sep 2025; five: per year since the year to Mar 2022"
+  },
+  {
+   "id": "tungsten",
+   "now": 2.591,
+   "five": 1.895,
+   "basis": "judged",
+   "source": "Fastmarkets, tungsten in Rotterdam",
+   "url": "https://www.fastmarkets.com/insights/tungsten-markets-navigate-challenging-times-as-2026-ends-headwinds-tailwinds-on-the-horizon-2027-preview/",
+   "how": "price $2,600 to 2,930 in December 2026, $740 to 800 a year before; \"five\" is per year since December 2024 ($325 to 338), as before that it hardly moved; the same tonnes assumed",
+   "note": "The price jumps, as China digs four fifths of it and holds it back; Almonty, a miner outside China, sold four times as much.",
+   "fiveYears": 2.0
+  },
+  {
+   "id": "helium",
+   "now": 0.15,
+   "five": 0.05,
+   "basis": "judged",
+   "source": "US Geological Survey, helium 2026; news of March 2026 on the halt in Qatar",
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-helium.pdf",
+   "how": "price $12 a cubic metre in 2025; Qatar, a third of the world, stopped in March 2026; the small free market doubled, long contracts rose 20 to 40%, less was sold",
+   "note": "The price jumps; hardly anyone publishes it."
+  },
+  {
+   "id": "rare-earths",
+   "now": 0.407,
+   "five": 0.11,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/quote/sha/600111/financials/?p=trailing",
+   "how": "summed sales of listed makers: Northern Rare Earth, MP Materials, Lynas",
+   "note": "States pay for mines outside China; prices jump. With exchange rates held still: 34.7% more."
+  },
+  {
+   "id": "deepseek",
+   "now": 1.5,
+   "five": null,
+   "basis": "judged",
+   "source": "StockAnalysis, quoting The Information",
+   "url": "https://stockanalysis.com/private/deepseek/",
+   "how": "a yearly pace of $1bn, \"more than double a few months ago\""
+  },
+  {
+   "id": "tantalum",
+   "now": 0.05,
+   "five": 0.03,
+   "basis": "judged",
+   "source": "US Geological Survey, tantalum 2026",
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-tantalum.pdf",
+   "how": "$158 a kilogram of oxide in 2021, $167 in 2024, $180 in 2025"
+  },
+  {
+   "id": "gallium",
+   "now": 0.07,
+   "five": 0.17,
+   "basis": "derived",
+   "source": "Trading Economics, gallium in China; US Geological Survey for 2021 to 2025",
+   "url": "https://tradingeconomics.com/commodity/gallium",
+   "how": "6.7% dearer in China than a year ago; American buyers paid $277 a kilogram in 2021 and $580 in 2025, with a little more made",
+   "note": "The price jumps: China makes nearly all and asks for a licence."
+  },
+  {
+   "id": "mistral",
+   "now": 2.2,
+   "five": null,
+   "basis": "assumed",
+   "source": "Sacra, Mistral",
+   "url": "https://sacra.com/c/mistral/",
+   "how": "a yearly pace of $0.31bn in December 2025, and the firm aims at over $1bn in 2026",
+   "note": "In the year to January 2026 it grew twentyfold, from $20m to $400m a year. Too young for a five-year pace.",
+   "why": "hoped"
+  },
+  {
+   "id": "high-purity-quartz",
+   "now": 0.1,
+   "five": 0.05,
+   "basis": "assumed",
+   "source": "US Geological Survey, quartz 2026",
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-quartz.pdf",
+   "how": "no one publishes the sales; it follows chips and solar panels",
+   "why": "unpublished"
+  },
+  {
+   "id": "neon",
+   "now": 0.05,
+   "five": 0.0,
+   "basis": "assumed",
+   "source": "US Geological Survey, helium and rare gases 2026",
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-helium.pdf",
+   "how": "no one publishes the sales; the price fell back after the jump of 2022",
+   "why": "unpublished"
+  },
+  {
+   "id": "germanium",
+   "now": 1.353,
+   "five": 0.3,
+   "basis": "judged",
+   "source": "Trading Economics, germanium in China; US Geological Survey for 2025",
+   "url": "https://tradingeconomics.com/commodity/germanium",
+   "how": "135% dearer in China than a year ago; the same tonnes assumed; five years are judged",
+   "note": "The price jumps: China stopped selling it abroad freely."
+  },
+  {
+   "id": "water",
+   "now": 0.048,
+   "five": 0.047,
+   "basis": "derived",
+   "source": "US Bureau of Labor Statistics, consumer prices, mean of January to November 2026 against 2025 and 2021, water and sewers",
+   "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/CUUR0000SEHG01",
+   "how": "what American homes pay for water; Veolia, the biggest water firm, grew 7.1% in the last year"
+  },
+  {
+   "id": "ai-researchers",
+   "now": 0.3,
+   "five": 0.25,
+   "basis": "assumed",
+   "source": "no count of their pay exists; judged by the money of the firms that hire them",
+   "url": "https://www.interface-eu.org/publications/talent-in-talent-out",
+   "how": "AI labs grew far faster than this, but most of their money goes to chips",
+   "why": "uncounted"
+  },
+  {
+   "id": "writing-and-pictures",
+   "now": 0.033,
+   "five": 0.05,
+   "basis": "derived",
+   "source": "International Telecommunication Union, people online",
+   "url": "https://www.itu.int/itu-d/reports/statistics/2025/10/15/ff25-internet-use/",
+   "how": "no money changes hands, so it is counted in people online: 5.8bn in 2024, 6.0bn in 2025",
+   "note": "Counted in people, not in money: almost nobody is paid.",
+   "inMoney": false
+  },
+  {
+   "id": "code",
+   "now": 1.23,
+   "five": 0.35,
+   "basis": "derived",
+   "source": "GitHub, Octoverse 2026",
+   "url": "https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/",
+   "how": "no money changes hands, so it is counted in work given to open projects: 1.12bn pieces in 2025, 2.5bn in 2026; five years are judged",
+   "note": "Counted in pieces of work, not in money. Machines now start 40% of the changes.",
+   "inMoney": false
+  },
+  {
+   "id": "food-makers",
+   "now": 0.059,
+   "five": 0.042,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/quote/swx/NESN/financials/?p=trailing",
+   "how": "summed sales of listed makers: Nestlé, PepsiCo, Mondelez, Kraft Heinz, Danone",
+   "note": "With exchange rates held still: 1.9% more."
+  },
+  {
+   "id": "farmland",
+   "now": 0.034,
+   "five": 0.061,
+   "basis": "derived",
+   "source": "US Department of Agriculture, Economic Research Service, farmland value, 2026",
+   "url": "https://www.ers.usda.gov/topics/farm-economy/land-use-land-value-tenure/farmland-value",
+   "how": "value of American farmland: 3.4% up in 2026, 6.8% a year from 2020 to 2025",
+   "note": "America stands in for the world. Rent for fields hardly rose in 2026, as grain is cheap; Savills: farmland of the world 7.9% dearer in 2024."
+  },
+  {
+   "id": "doctors-nurses",
+   "now": 0.06,
+   "five": 0.052,
+   "basis": "judged",
+   "source": "World Bank, world development data, health spending and output, world",
+   "url": "https://api.worldbank.org/v2/country/WLD/indicator/SH.XPD.CHEX.GD.ZS?format=json&per_page=30",
+   "how": "pay follows what the world spends on health"
+  },
+  {
+   "id": "active-ingredients",
+   "now": 0.338,
+   "five": 0.164,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/quote/nse/DIVISLAB/financials/?p=trailing",
+   "how": "summed sales of listed makers: Divi's, Lonza, Huahai, WuXi AppTec, Samsung Biologics, Siegfried, Bachem",
+   "note": "Makers for other firms, in Switzerland, China, Korea and India; the stronger franc and yuan add 5 to 9 points to theirs. Many small makers in India and China are not counted. With exchange rates held still: 27.9% more."
+  },
+  {
+   "id": "mortgages",
+   "now": 0.029,
+   "five": 0.03,
+   "basis": "measured",
+   "source": "Bank for International Settlements, credit to households, all reporting countries",
+   "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_TC/2.0/Q.5A.H.A.M.USD.A?format=csv&startPeriod=2019",
+   "how": "all loans to homes, in the middle of the year: $55.7tn in 2021, $62.8tn in 2025, $64.6tn in 2026; most of it is home loans"
+  },
+  {
+   "id": "glass",
+   "now": 0.068,
+   "five": 0.012,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/quote/epa/SGO/financials/?p=trailing",
+   "how": "summed sales of listed makers: Saint-Gobain, AGC, Corning, O-I Glass",
+   "note": "With exchange rates held still: 3.5% more."
+  },
+  {
+   "id": "shipping",
+   "now": 0.095,
+   "five": -0.037,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/quote/cph/MAERSK.B/financials/?p=trailing",
+   "how": "summed sales of listed makers: Maersk, Cosco",
+   "note": "Freight prices jump: the record was 2021 and 2022, so five years look like a fall."
+  },
+  {
+   "id": "shipyards",
+   "now": 0.204,
+   "five": 0.135,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/quote/krx/329180/financials/?p=trailing",
+   "how": "summed sales of listed makers: HD Hyundai Heavy, Samsung Heavy, Hanwha Ocean, Huntington Ingalls",
+   "note": "Prices of new ships and warship orders; tonnes finished rose 7.7% in 2025 (UNCTAD). With exchange rates held still: 23.4% more."
+  },
+  {
+   "id": "ports",
+   "now": 0.065,
+   "five": 0.04,
+   "basis": "derived",
+   "source": "Drewry, through PortNews; World Bank for five years",
+   "url": "https://en.portnews.ru/news/394348/",
+   "how": "994m containers in 2025, 6.5% more; five: containers grew 3.7% a year from 2020 to 2024",
+   "note": "Counted in containers."
+  },
+  {
+   "id": "roads",
+   "now": 0.045,
+   "five": 0.055,
+   "basis": "judged",
+   "source": "accounts of Vinci; World Bank, money invested",
+   "url": "https://api.worldbank.org/v2/country/WLD/indicator/NE.GDI.FTOT.CD?format=json&per_page=30",
+   "how": "roads are built with public money, which grows about as fast as all building; Vinci grew 10.7% in dollars"
+  },
+  {
+   "id": "delivery",
+   "now": 0.067,
+   "five": 0.007,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/quote/etr/DHL/financials/?p=trailing",
+   "how": "summed sales of listed makers: DHL, UPS, FedEx, Old Dominion, XPO"
+  },
+  {
+   "id": "missiles",
+   "now": 0.099,
+   "five": 0.064,
+   "basis": "judged",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/rtx/financials/?p=trailing",
+   "how": "summed sales of listed makers: RTX, Lockheed Martin, LIG, Bharat Dynamics",
+   "note": "Whole firms; no world total is published. They stand in for the trade."
+  },
+  {
+   "id": "drones",
+   "now": 0.404,
+   "five": 0.256,
+   "basis": "judged",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/avav/financials/?p=trailing",
+   "how": "summed sales of listed makers: AeroVironment, Kratos",
+   "note": "Two American makers, one grew by buying another; Ukraine built about 3m in 2025. The two makers stand in for the world."
+  },
+  {
+   "id": "asset-managers",
+   "now": 0.194,
+   "five": 0.072,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/blk/financials/?p=trailing",
+   "how": "summed sales of listed makers: BlackRock, T. Rowe Price, Schwab",
+   "note": "BlackRock bought other firms; share prices drive the fees."
+  },
+  {
+   "id": "plastics",
+   "now": 0.071,
+   "five": -0.055,
+   "basis": "derived",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/quote/etr/BAS/financials/?p=trailing",
+   "how": "summed sales of listed makers: BASF, Dow, LyondellBasell",
+   "note": "Prices follow oil. Tonnes grew 4.1% in 2024 (Plastics Europe). With exchange rates held still: 4.5% more."
+  },
+  {
+   "id": "strait-of-hormuz",
+   "now": -0.32,
+   "five": -0.058,
+   "basis": "derived",
+   "source": "US Energy Information Administration, energy security supplement, 8 December 2026; International Energy Agency, December 2026, through Oil & Gas Journal; World Bank for the price",
+   "url": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php",
+   "how": "oil through the strait times its price: 15.0m, 5.1m and 9.1m barrels a day in the first three quarters of 2026 and about 12.5m since, mean 10.2m, against 21.2m in 2025; five: from about 19m barrels in 2021 (assumed)",
+   "note": "Barrels down by half, price up by two fifths."
+  },
+  {
+   "id": "strait-of-malacca",
+   "now": 0.04,
+   "five": 0.04,
+   "basis": "judged",
+   "source": "US Energy Information Administration, World Oil Transit Chokepoints",
+   "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+   "how": "less oil from the Gulf, more chips and goods from Asia; no count for 2026 yet"
+  },
+  {
+   "id": "suez-canal",
+   "now": 0.1,
+   "five": -0.06,
+   "basis": "judged",
+   "source": "Wikipedia, Suez Canal Authority and Red Sea crisis; UNCTAD, Review of Maritime Transport 2026",
+   "url": "https://en.wikipedia.org/wiki/Suez_Canal_Authority",
+   "how": "income was $6.3bn in 2021 and $9.4bn in the year to June 2023; ships a month fell from 2,068 to 877 by October 2024, so about $4bn; container ships were 27% of the way back in September 2026, so about $4.6bn now"
+  },
+  {
+   "id": "teachers",
+   "now": 0.03,
+   "five": 0.021,
+   "basis": "judged",
+   "source": "World Bank, world development data, state spending on schools and universities times output, world",
+   "url": "https://api.worldbank.org/v2/country/WLD/indicator/SE.XPD.TOTL.GD.ZS?format=json&per_page=30",
+   "how": "pay follows what states spend; teachers of older pupils grew from 38.3m to 41.1m, 2020 to 2025",
+   "note": "The number of children falls, so the number of teachers will too."
+  },
+  {
+   "id": "taiwan-strait",
+   "now": 0.25,
+   "five": 0.09,
+   "basis": "judged",
+   "source": "Trading Economics, exports of Taiwan",
+   "url": "https://tradingeconomics.com/taiwan/exports-yoy",
+   "how": "what Taiwan sells abroad was 44.8% higher in November 2026 than a year before; about half of that taken for all trade through the strait"
+  },
+  {
+   "id": "sea-cables",
+   "now": 0.1,
+   "five": 0.08,
+   "basis": "judged",
+   "source": "International Telecommunication Union, submarine cable resilience",
+   "url": "https://www.itu.int/en/mediacentre/backgrounders/Pages/submarine-cable-resilience.aspx",
+   "how": "over 600 cables in use or planned; AI firms now lay their own; no sales total is published"
+  },
+  {
+   "id": "railways",
+   "now": 0.076,
+   "five": 0.042,
+   "basis": "judged",
+   "source": "StockAnalysis, sales of the last twelve months, turned into US dollars at the average rate of those months (European Central Bank, Federal Reserve)",
+   "url": "https://stockanalysis.com/stocks/unp/financials/?p=trailing",
+   "how": "summed sales of listed makers: Union Pacific, Canadian National, Beijing-Shanghai railway",
+   "note": "Three railways stand in for the world."
+  }
+ ],
+ "underWay": [
+  {
+   "id": "ai-work",
+   "name": "Machines do the work",
+   "kind": "technology",
+   "says": "Firms hand writing, code and answers to machines.",
+   "speed": "what firms spend on AI: $33bn in 2025, $177bn in 2026; machines begin 40 of 100 changes in code, 17 in March",
+   "value": 4.36,
+   "unit": "growth in one year",
+   "since": 2022,
+   "gains": [
+    "anthropic",
+    "openai",
+    "ai-models",
+    "nvidia",
+    "clouds",
+    "data-centres",
+    "electricity",
+    "ai-researchers"
+   ],
+   "loses": [
+    "writing-and-pictures",
+    "code",
+    "search"
+   ],
+   "basis": "measured",
+   "source": "Menlo Ventures, November 2026; GitHub, Octoverse 2026",
+   "url": "https://menlovc.com/wp-content/uploads/2026/11/menlo_ventures_enterprise_ai_report-2026-110326.pdf",
+   "loseNames": [
+    "beginners in offices",
+    "call centres"
+   ],
+   "how": "177 / 33 - 1"
+  },
+  {
+   "id": "ai-money",
+   "name": "Private money pours into AI",
+   "kind": "technology",
+   "says": "Nine firms spend a third as much on halls for AI as all states spend on their armies.",
+   "speed": "nine firms build for $957bn in 2026, up 106%, and over $1.5tn is expected for 2027; two labs alone raised $187bn between March and May",
+   "value": 1.06,
+   "unit": "growth in one year",
+   "since": 2023,
+   "gains": [
+    "nvidia",
+    "tsmc",
+    "sk-hynix",
+    "micron",
+    "memory",
+    "broadcom",
+    "asml",
+    "optical-links",
+    "cooling-and-power-gear",
+    "gas-turbines",
+    "transformers",
+    "copper",
+    "coreweave",
+    "oracle"
+   ],
+   "loses": [
+    "phones-and-pcs",
+    "games",
+    "landlords"
+   ],
+   "basis": "measured",
+   "source": "TrendForce, 14 October 2026; Sacra",
+   "url": "https://www.trendforce.com/presscenter/news/20261014-13269.html",
+   "loseNames": [
+    "savers, if the answers do not pay for the halls"
+   ],
+   "how": "$65bn for Anthropic in May, $122bn for OpenAI in March; armies: $2,887bn in 2025 (SIPRI)"
+  },
+  {
+   "id": "chips-cut",
+   "name": "Chips cut off by states",
+   "kind": "rules",
+   "says": "America keeps the best chips from China, and China builds its own.",
+   "speed": "China buys 9.5 of every 100 dollars NVIDIA sells; its memory maker CXMT sold five times as much in the year to September 2026 as in 2025",
+   "value": 4.05,
+   "unit": "growth of CXMT's sales, year to September 2026 against 2025",
+   "since": 2022,
+   "gains": [
+    "naura",
+    "smic",
+    "cxmt",
+    "huawei"
+   ],
+   "loses": [
+    "nvidia",
+    "lam-research",
+    "applied-materials",
+    "tokyo-electron"
+   ],
+   "basis": "derived",
+   "source": "NVIDIA quarterly report to October 2026, through the project; accounts of CXMT",
+   "url": "https://stockanalysis.com/quote/sha/688825/financials/?p=trailing",
+   "note": "Dear memory chips gave most of the jump of CXMT, not the ban alone. Huawei first lost (29% less in 2021) and now sells chips of its own."
+  },
+  {
+   "id": "tariffs",
+   "name": "Tariffs",
+   "kind": "rules",
+   "says": "Trade has walls again, though lower ones than in the spring of 2025.",
+   "speed": "America's average tariff: 2.5% in January 2025, 27% in April 2025, 11% in December 2026",
+   "value": 0.11,
+   "unit": "share of the value of what America buys abroad",
+   "since": 2025,
+   "gains": [
+    "steel"
+   ],
+   "loses": [
+    "shops",
+    "carmakers",
+    "soy",
+    "clothes",
+    "furniture",
+    "ports"
+   ],
+   "basis": "measured",
+   "source": "Wikipedia, Tariffs in the second Trump administration",
+   "url": "https://en.wikipedia.org/wiki/Tariffs_in_the_second_Trump_administration",
+   "loseNames": [
+    "American buyers",
+    "makers abroad who sell to America"
+   ]
+  },
+  {
+   "id": "weapons",
+   "name": "Weapons",
+   "kind": "environment",
+   "says": "States have spent more on arms eleven years running; the biggest jump came in 2024.",
+   "speed": "military spending $2,887bn in 2025, 2.9% more after rising prices, 9.7% more the year before; the 100 biggest makers sold $766bn",
+   "value": 0.029,
+   "unit": "growth in one year, after rising prices",
+   "since": 2015,
+   "gains": [
+    "arms-makers",
+    "missiles",
+    "drones",
+    "lockheed-martin",
+    "shipyards",
+    "tungsten",
+    "rare-earths"
+   ],
+   "loses": [
+    "teachers",
+    "hospitals",
+    "schools"
+   ],
+   "basis": "measured",
+   "source": "SIPRI, Trends in World Military Expenditure, 2025 (April 2026); SIPRI Top 100, December 2026",
+   "url": "https://www.sipri.org/publications/2026/sipri-fact-sheets/trends-world-military-expenditure-2025",
+   "note": "That schools and hospitals pay for it is judged: the money comes from the same states."
+  },
+  {
+   "id": "older",
+   "name": "More old people",
+   "kind": "environment",
+   "says": "The world has more people past 65 each year, and fewer who work for each of them.",
+   "speed": "over 65: 9.3% of all people in 2020, 10.4% in 2025",
+   "value": 0.0107,
+   "unit": "share of all people added in five years",
+   "since": 1970,
+   "gains": [
+    "medicines",
+    "hospitals",
+    "doctors-nurses",
+    "medical-devices",
+    "health-insurers",
+    "asset-managers"
+   ],
+   "loses": [
+    "schools",
+    "teachers",
+    "builders",
+    "furniture"
+   ],
+   "basis": "measured",
+   "source": "World Bank, people aged 65 and above, world",
+   "url": "https://api.worldbank.org/v2/country/WLD/indicator/SP.POP.65UP.TO.ZS?format=json&per_page=30"
+  },
+  {
+   "id": "births",
+   "name": "Fewer births",
+   "kind": "environment",
+   "says": "Each woman has fewer children; soon too few for the number of people to hold.",
+   "speed": "2.28 children a woman in 2020, 2.19 in 2024; about 2.1 keep a people as large as it is",
+   "value": -0.01,
+   "unit": "change each year",
+   "since": 1965,
+   "gains": [],
+   "loses": [
+    "schools",
+    "teachers",
+    "universities",
+    "builders",
+    "shops"
+   ],
+   "basis": "measured",
+   "source": "World Bank, births per woman, world",
+   "url": "https://api.worldbank.org/v2/country/WLD/indicator/SP.DYN.TFRT.IN?format=json&per_page=30",
+   "gainNames": [
+    "robots"
+   ],
+   "note": "What gains and loses is judged; schools feel it first, builders twenty years later."
+  },
+  {
+   "id": "slimming",
+   "name": "Slimming drugs",
+   "kind": "technology",
+   "says": "A weekly prick takes away hunger; one in eight American adults has used one to lose weight.",
+   "speed": "12.4% of American adults took them to lose weight in 2025, 5.8% in early 2024; Eli Lilly sold 45% more in the last year",
+   "value": 0.455,
+   "unit": "growth in one year of Eli Lilly's sales",
+   "since": 2021,
+   "gains": [
+    "eli-lilly",
+    "medicines",
+    "active-ingredients",
+    "drug-distributors"
+   ],
+   "loses": [
+    "food-makers",
+    "restaurants",
+    "supermarkets",
+    "medical-devices"
+   ],
+   "basis": "measured",
+   "source": "Gallup, October 2025; accounts of Eli Lilly",
+   "url": "https://news.gallup.com/poll/696599/obesity-rate-declining.aspx",
+   "how": "obesity in America fell from 39.9% in 2022 to 37.0% in 2025",
+   "note": "That food makers lose is judged; their sales still grew 6% in dollars."
+  },
+  {
+   "id": "sun",
+   "name": "Sun and batteries",
+   "kind": "technology",
+   "says": "Power from the sun grows by almost a third in a year, and batteries carry it into the night.",
+   "speed": "30% more sun power in 2025; panels stand for about 2,400 gigawatts, 721 five years before; a battery pack costs $108 a kilowatt-hour, 8% less",
+   "value": 0.301,
+   "unit": "growth in one year of power from the sun",
+   "since": 2010,
+   "gains": [
+    "batteries",
+    "catl",
+    "copper",
+    "lithium",
+    "grid",
+    "electricity",
+    "sun-and-wind"
+   ],
+   "loses": [
+    "coal",
+    "natural-gas"
+   ],
+   "basis": "measured",
+   "source": "Energy Institute, Statistical Review of World Energy 2026; BloombergNEF, December 2025",
+   "url": "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf",
+   "note": "The big makers of panels sold 12 to 20% less in the last year: too many factories. More sun, less gold."
+  },
+  {
+   "id": "electric-cars",
+   "name": "Electric cars",
+   "kind": "technology",
+   "says": "One of four new cars in the world has a plug.",
+   "speed": "new cars with a plug: 4.4 of 100 in 2020, 25 in 2025; sales grew only 7.6% in the third quarter of 2026",
+   "value": 0.25,
+   "unit": "share of new cars in 2025",
+   "since": 2015,
+   "gains": [
+    "catl",
+    "batteries",
+    "lithium",
+    "copper",
+    "rare-earths",
+    "electricity"
+   ],
+   "loses": [
+    "fuel",
+    "oil",
+    "carmakers"
+   ],
+   "basis": "measured",
+   "source": "International Energy Agency, through Our World in Data; TrendForce",
+   "url": "https://ourworldindata.org/grapher/electric-car-sales-share",
+   "loseNames": [
+    "makers of engines and gearboxes"
+   ]
+  },
+  {
+   "id": "heat",
+   "name": "Water and heat",
+   "kind": "environment",
+   "says": "Fields, towns and halls full of computers want the same water, and each year is among the warmest.",
+   "speed": "all eleven warmest years since 1850 fall between 2015 and 2025; droughts that come with heat grow 13.1% with each degree, before the 2000s 1.6%; American homes pay 4.8% more for water in 2026",
+   "value": 0.048,
+   "unit": "growth in one year of the price of water in American homes",
+   "since": 1980,
+   "gains": [
+    "water",
+    "grain"
+   ],
+   "loses": [
+    "farmers",
+    "farmland",
+    "meat-dairy",
+    "insurers"
+   ],
+   "basis": "measured",
+   "source": "Wikipedia, 2026 in climate change and Global surface temperature; US Bureau of Labor Statistics",
+   "url": "https://en.wikipedia.org/wiki/2026_in_climate_change",
+   "note": "Grain gains only for those whose fields stay wet: a bad harvest makes it dear."
+  },
+  {
+   "id": "hormuz",
+   "name": "The Strait of Hormuz is half shut",
+   "kind": "environment",
+   "says": "The narrow road of a fifth of the world's oil is a war zone.",
+   "speed": "21.6m barrels a day before the war, 5.1m in spring, 11.8m in November; the world made 5m barrels a day less in 2026",
+   "value": -0.45,
+   "unit": "change in the oil passing, November 2026 against the last quarter of 2025",
+   "since": 2026,
+   "gains": [
+    "oil",
+    "coal",
+    "gold",
+    "natural-gas"
+   ],
+   "loses": [
+    "strait-of-hormuz",
+    "airlines",
+    "helium",
+    "fertiliser",
+    "plastics",
+    "shipping"
+   ],
+   "basis": "measured",
+   "source": "International Energy Agency, December 2026, through Oil & Gas Journal; US Energy Information Administration, energy security supplement, 8 December 2026",
+   "url": "https://www.ogj.com/general-interest/economics-markets/news/55424614/iea-cuts-2027-oil-supply-forecast-as-disruptions-intensify",
+   "how": "11.8 / 21.6 - 1",
+   "url2": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php"
+  }
+ ]
+}

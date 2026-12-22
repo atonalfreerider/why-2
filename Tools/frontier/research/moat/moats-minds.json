@@ -1,0 +1,4298 @@
+{
+ "about": {
+  "what": "What keeps others out of the stream of money of 59 trades, companies and kinds of work that live by attention, money, learning and software. Written 21 December 2026.",
+  "basis": "\"basis\" speaks of the numbers in a row (share, margin, what was tried). The kinds, the years and the trend are always judged from that evidence: on the screen they carry the sign for judged. Every number has its own line in \"also\", with its own basis.",
+  "margin": "Share of each dollar of sales that is kept. \"operating\" = from the work itself, before interest and tax; \"before tax\" = with interest and one-time gains in it; \"net\" = after everything; the words after it say whose. Do not compare two rows of different kinds without saying so. A point of 2026 is the year of the firm that ended in 2026, or the last twelve months to the autumn of 2026; for OpenAI and xAI it is one quarter, for Anthropic and CoreWeave January to September, for the airlines of the world the estimate of their own union.",
+  "ordinary": {
+   "operating": 0.128,
+   "net": 0.097,
+   "year": 2025,
+   "of": "all 5,994 firms listed in America, for comparison",
+   "operating2015": 0.107,
+   "net2015": 0.064,
+   "source": "A. Damodaran, New York University, January 2026",
+   "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/margin.html"
+  },
+  "marginOf": "For a trade: whose margin stands there, since no trade as a whole publishes one.",
+  "years": "Judged: how long a rival with enough money would need for a real part of the stream, from how long the tries named in \"tried\" and others like them have taken. Not measured by anyone.",
+  "threeBiggest": "For banks only: how much of all that the banks of the land own lies with its three biggest (World Bank, 2021).",
+  "share": "Read \"share of shareOf\". For a trade it is often the part of its biggest firm or land. rivals.shareBasis says how the share alone is known: measured, derived (own division) or judged (a forecast or an estimate).",
+  "checked": "21 December 2026, see CHECK-moats.md"
+ },
+ "rows": [
+  {
+   "id": "insurers",
+   "kinds": [
+    "licence",
+    "scale"
+   ],
+   "says": "needs a licence, deep reserves and years of loss records",
+   "rivals": {
+    "n": 3,
+    "who": "states that insure people themselves, big firms that carry their own risk, investors who take on storm risk",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 10,
+   "tried": "Lemonade, an insurer in an app, has lost $1.6bn since 2015 and holds a crumb of the trade",
+   "margin": [
+    [
+     2015,
+     0.146
+    ],
+    [
+     2019,
+     0.107
+    ],
+    [
+     2025,
+     0.153
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "environment",
+    "what": "storms, floods and fires cost more; some places can no longer be insured"
+   },
+   "trend": 0,
+   "trendWhy": "earned 14 cents on each dollar it owned in 2025, twice its usual 7; less is expected in 2026",
+   "basis": "measured",
+   "source": "Lemonade, report for the third quarter 2026",
+   "url": "https://www.lemonade.com/investor-relations-bo/wp-content/uploads/2026/11/LMND-Q3-2026-Form-10-Q-Final.pdf",
+   "year": 2026,
+   "note": "Inside the trade nobody rules: UnitedHealth, the biggest, takes one dollar in 24 of all premiums. Amazon, Berkshire and JPMorgan tried from 2018 to make doctors cheaper for their own people, and gave up in 2021.",
+   "marginOf": "house and car insurers listed in America",
+   "also": [
+    {
+     "what": "tried: loss so far $1,543.5m on 30 June 2026, $1,587.2m on 30 September; $1.55bn of premiums a year, against $8,479bn in the world",
+     "source": "Lemonade, report for the second quarter 2026",
+     "url": "https://www.lemonade.com/investor-relations-bo/wp-content/uploads/2026/07/LMND-Q2-2026-Form-10-Q-Final.pdf",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "note: all premiums of the world in 2025, health included: $8,479bn",
+     "source": "Swiss Re, sigma 2/2026",
+     "url": "https://www.swissre.com/dam/jcr:409c0f6b-ae4a-4de3-aec1-9864abb3fa62/2026-07-sri-world-insurance-sigma.pdf",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "trend",
+     "source": "Swiss Re, sigma 2/2026",
+     "url": "https://www.swissre.com/dam/jcr:409c0f6b-ae4a-4de3-aec1-9864abb3fa62/2026-07-sri-world-insurance-sigma.pdf",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "margin 2025 (house and car insurers, listed in America)",
+     "source": "A. Damodaran, New York University, margins by trade, January 2026",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/margin.html",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "margin 2019",
+     "source": "A. Damodaran, margins by trade, January 2020, kept by the Internet Archive",
+     "url": "https://web.archive.org/web/20210301000000/http://people.stern.nyu.edu/adamodar/New_Home_Page/datafile/margin.html",
+     "basis": "measured",
+     "year": 2020
+    },
+    {
+     "what": "margin 2015",
+     "source": "A. Damodaran, margins by trade, January 2016, kept by the Internet Archive",
+     "url": "https://web.archive.org/web/20160301000000/http://people.stern.nyu.edu/adamodar/New_Home_Page/datafile/margin.html",
+     "basis": "measured",
+     "year": 2016
+    },
+    {
+     "what": "note: Haven",
+     "source": "Wikipedia, Haven Healthcare",
+     "url": "https://en.wikipedia.org/wiki/Haven_Healthcare",
+     "basis": "measured",
+     "year": 2021
+    },
+    {
+     "what": "note: UnitedHealth took $352.2bn of premiums in 2025, 4.2% of the world's, one in 24",
+     "source": "US SEC, company facts of UnitedHealth; own division",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000731766/us-gaap/PremiumsEarnedNet.json",
+     "basis": "derived",
+     "year": 2025
+    },
+    {
+     "what": "note: first in the world by premiums",
+     "source": "Reinsurance News, after AM Best, premiums of 2024",
+     "url": "https://www.reinsurancene.ws/health-carriers-continue-to-dominate-list-of-worlds-top-insurers-by-2024-npw-am-best/",
+     "basis": "measured",
+     "year": 2024
+    }
+   ]
+  },
+  {
+   "id": "banks",
+   "kinds": [
+    "licence",
+    "leaving"
+   ],
+   "says": "only licensed banks may hold savings, and few people move",
+   "rivals": {
+    "n": 4,
+    "who": "app banks, payment firms, private lenders, digital dollars",
+    "share": 0.91,
+    "shareOf": "the world's money business, still done by banks, 2025",
+    "shareBasis": "derived"
+   },
+   "years": 10,
+   "tried": "Goldman Sachs lost $3bn from 2020 to 2022 trying to be a bank for everyone",
+   "margin": [
+    [
+     2015,
+     0.245
+    ],
+    [
+     2019,
+     0.306
+    ],
+    [
+     2025,
+     0.289
+    ]
+   ],
+   "marginIs": "net",
+   "wears": {
+    "by": "technology",
+    "what": "app banks, payment firms and digital dollars pick off the best customers"
+   },
+   "trend": -1,
+   "trendWhy": "new kinds of money firms took in $650bn in 2025, and more of them now make a profit",
+   "basis": "measured",
+   "source": "McKinsey, Global Banking Annual Review 2026",
+   "url": "https://www.mckinsey.com/~/media/mckinsey/industries/financial%20services/our%20insights/global%20banking%20annual%20review/global-banking-annual-review-2026-precision-with-speed_final.pdf",
+   "year": 2026,
+   "note": "Deep but hardly golden: investors pay less for each dollar a bank owns than in any other trade.",
+   "marginOf": "the biggest banks listed in America",
+   "also": [
+    {
+     "what": "share (650 of 7,300 billion dollars go to new firms) and trend",
+     "source": "McKinsey, Global Banking Annual Review 2026",
+     "url": "https://www.mckinsey.com/~/media/mckinsey/industries/financial%20services/our%20insights/global%20banking%20annual%20review/global-banking-annual-review-2026-precision-with-speed_final.pdf",
+     "basis": "derived",
+     "year": 2026
+    },
+    {
+     "what": "tried",
+     "source": "The Irish Times, 13 January 2023",
+     "url": "https://www.irishtimes.com/business/2023/01/13/goldman-sachs-says-new-fintech-unit-incurred-3bn-in-losses-since-2020",
+     "basis": "measured",
+     "year": 2023
+    },
+    {
+     "what": "margin 2025 (biggest banks, listed in America)",
+     "source": "A. Damodaran, New York University, margins by trade, January 2026",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/margin.html",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "margin 2019",
+     "source": "A. Damodaran, margins by trade, January 2020, kept by the Internet Archive",
+     "url": "https://web.archive.org/web/20210301000000/http://people.stern.nyu.edu/adamodar/New_Home_Page/datafile/margin.html",
+     "basis": "measured",
+     "year": 2020
+    },
+    {
+     "what": "margin 2015",
+     "source": "A. Damodaran, margins by trade, January 2016, kept by the Internet Archive",
+     "url": "https://web.archive.org/web/20160301000000/http://people.stern.nyu.edu/adamodar/New_Home_Page/datafile/margin.html",
+     "basis": "measured",
+     "year": 2016
+    }
+   ]
+  },
+  {
+   "id": "schools",
+   "kinds": [
+    "licence"
+   ],
+   "says": "the state pays, and children must go",
+   "rivals": {
+    "n": 2,
+    "who": "private schools, lessons at home",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 20,
+   "tried": "AltSchool, begun in 2013 with $133m, ran no school after 2019 and closed in 2025",
+   "margin": [],
+   "marginIs": "none: paid by the state",
+   "wears": {
+    "by": "environment",
+    "what": "fewer children are born, so classrooms empty"
+   },
+   "trend": 0,
+   "trendWhy": "nothing has come near it: online schools teach worse",
+   "basis": "measured",
+   "source": "Wikipedia, AltSchool",
+   "url": "https://en.wikipedia.org/wiki/AltSchool",
+   "year": 2025,
+   "note": "Pupils of America's full-time online schools fell 124 school days behind in maths each year (Stanford, 2023).",
+   "also": [
+    {
+     "what": "tried",
+     "source": "Wikipedia, AltSchool: $33m in 2014 and $100m in 2015",
+     "url": "https://en.wikipedia.org/wiki/AltSchool",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "note",
+     "source": "Education Week on the 2023 Stanford study",
+     "url": "https://www.edweek.org/policy-politics/charter-schools-now-outperform-traditional-public-schools-sweeping-study-finds/2023/06",
+     "basis": "measured",
+     "year": 2023
+    }
+   ]
+  },
+  {
+   "id": "universities",
+   "kinds": [
+    "licence",
+    "name"
+   ],
+   "says": "only they may give the degrees good jobs ask for",
+   "rivals": {
+    "n": 3,
+    "who": "online courses, firms that train their own, short certificates",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 20,
+   "tried": "Free online courses were to replace them; in 2018 only 3 of 100 who joined one finished it",
+   "margin": [
+    [
+     2015,
+     0.078
+    ],
+    [
+     2019,
+     0.088
+    ],
+    [
+     2025,
+     0.14
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "technology",
+    "what": "machines explain anything for free, and some firms stop asking for degrees"
+   },
+   "trend": 0,
+   "trendWhy": "shaken by AI and fewer young people, but the degree still opens the door",
+   "basis": "measured",
+   "source": "Inside Higher Ed on six years of Harvard and MIT online courses",
+   "url": "https://insidehighered.com/digital-learning/article/2019/01/16/study-offers-data-show-moocs-didnt-achieve-their-goals",
+   "year": 2019,
+   "marginOf": "schools and colleges run for profit, listed in America",
+   "also": [
+    {
+     "what": "tried",
+     "source": "Inside Higher Ed, 16 January 2019 (3.13% finished in 2017/18)",
+     "url": "https://insidehighered.com/digital-learning/article/2019/01/16/study-offers-data-show-moocs-didnt-achieve-their-goals",
+     "basis": "measured",
+     "year": 2019
+    },
+    {
+     "what": "margin 2025 (schools and colleges run for profit, listed in America)",
+     "source": "A. Damodaran, New York University, margins by trade, January 2026",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/margin.html",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "margin 2019",
+     "source": "A. Damodaran, margins by trade, January 2020, kept by the Internet Archive",
+     "url": "https://web.archive.org/web/20210301000000/http://people.stern.nyu.edu/adamodar/New_Home_Page/datafile/margin.html",
+     "basis": "measured",
+     "year": 2020
+    },
+    {
+     "what": "margin 2015",
+     "source": "A. Damodaran, margins by trade, January 2016, kept by the Internet Archive",
+     "url": "https://web.archive.org/web/20160301000000/http://people.stern.nyu.edu/adamodar/New_Home_Page/datafile/margin.html",
+     "basis": "measured",
+     "year": 2016
+    }
+   ]
+  },
+  {
+   "id": "telecoms",
+   "kinds": [
+    "licence",
+    "scale"
+   ],
+   "says": "airwaves are licensed; masts cost billions before one call",
+   "rivals": {
+    "n": 2,
+    "who": "satellites that speak to ordinary phones, calls over the internet",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 8,
+   "tried": "Dish's new network reached 80% of Americans; it was switched off in 2025, part of its airwaves sold for $23bn",
+   "margin": [
+    [
+     2015,
+     0.135
+    ],
+    [
+     2019,
+     0.183
+    ],
+    [
+     2025,
+     0.205
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "technology",
+    "what": "satellites begin to speak to ordinary phones without any mast"
+   },
+   "trend": 0,
+   "trendWhy": "fewer rivals in America, Mexico and India, but satellites have begun",
+   "basis": "measured",
+   "source": "Light Reading, July 2026",
+   "url": "https://www.lightreading.com/5g/echostar-closes-at-t-spectrum-deal-but-wrinkles-remain",
+   "year": 2026,
+   "note": "It can be crossed with enough money: India's Jio opened in 2016 and is the biggest there today.",
+   "marginOf": "phone companies listed in America",
+   "also": [
+    {
+     "what": "tried",
+     "source": "Light Reading, July 2026",
+     "url": "https://www.lightreading.com/5g/echostar-closes-at-t-spectrum-deal-but-wrinkles-remain",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "tried: reach and end",
+     "source": "Wikipedia, Boost Mobile (United States)",
+     "url": "https://en.wikipedia.org/wiki/Boost_Mobile_(United_States)",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "margin 2025 (phone companies, listed in America)",
+     "source": "A. Damodaran, New York University, margins by trade, January 2026",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/margin.html",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "margin 2019",
+     "source": "A. Damodaran, margins by trade, January 2020, kept by the Internet Archive",
+     "url": "https://web.archive.org/web/20210301000000/http://people.stern.nyu.edu/adamodar/New_Home_Page/datafile/margin.html",
+     "basis": "measured",
+     "year": 2020
+    },
+    {
+     "what": "margin 2015",
+     "source": "A. Damodaran, margins by trade, January 2016, kept by the Internet Archive",
+     "url": "https://web.archive.org/web/20160301000000/http://people.stern.nyu.edu/adamodar/New_Home_Page/datafile/margin.html",
+     "basis": "measured",
+     "year": 2016
+    }
+   ]
+  },
+  {
+   "id": "television",
+   "kinds": [
+    "licence",
+    "name"
+   ],
+   "says": "holds the rights to sport and to loved stories",
+   "rivals": {
+    "n": 4,
+    "who": "YouTube, TikTok, games, podcasts",
+    "share": 0.842,
+    "shareOf": "the time Americans spend at the TV set, all but YouTube, August 2026",
+    "shareBasis": "derived"
+   },
+   "years": 4,
+   "tried": "Disney lost over $11bn on streaming from 2019 to 2024 before its first small profit",
+   "margin": [
+    [
+     2015,
+     0.224
+    ],
+    [
+     2019,
+     0.22
+    ],
+    [
+     2025,
+     0.123
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "technology",
+    "what": "films by anyone, free on YouTube, fill the same evening"
+   },
+   "trend": -1,
+   "trendWhy": "stations keep about half as much of each dollar as in 2015",
+   "basis": "measured",
+   "source": "Tubefilter on Nielsen, October 2026",
+   "url": "https://www.tubefilter.com/2026/10/22/nielsen-the-gauge-youtube-record-watch-time-share-us-tv/",
+   "year": 2026,
+   "marginOf": "television and radio stations listed in America",
+   "also": [
+    {
+     "what": "share (100 less 15.8 for YouTube)",
+     "source": "Tubefilter on Nielsen, October 2026",
+     "url": "https://www.tubefilter.com/2026/10/22/nielsen-the-gauge-youtube-record-watch-time-share-us-tv/",
+     "basis": "derived",
+     "year": 2026
+    },
+    {
+     "what": "tried",
+     "source": "Asia Business Daily, 8 August 2024",
+     "url": "https://view.asiae.co.kr/en/article/2024080801541186321",
+     "basis": "measured",
+     "year": 2024
+    },
+    {
+     "what": "margin 2025 (television and radio stations, listed in America)",
+     "source": "A. Damodaran, New York University, margins by trade, January 2026",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/margin.html",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "margin 2019",
+     "source": "A. Damodaran, margins by trade, January 2020, kept by the Internet Archive",
+     "url": "https://web.archive.org/web/20210301000000/http://people.stern.nyu.edu/adamodar/New_Home_Page/datafile/margin.html",
+     "basis": "measured",
+     "year": 2020
+    },
+    {
+     "what": "margin 2015",
+     "source": "A. Damodaran, margins by trade, January 2016, kept by the Internet Archive",
+     "url": "https://web.archive.org/web/20160301000000/http://people.stern.nyu.edu/adamodar/New_Home_Page/datafile/margin.html",
+     "basis": "measured",
+     "year": 2016
+    }
+   ]
+  },
+  {
+   "id": "social-media",
+   "kinds": [
+    "crowd",
+    "learning"
+   ],
+   "says": "people stay where their friends and favourite faces are",
+   "rivals": {
+    "n": 3,
+    "who": "Facebook and Instagram, YouTube, AI chat",
+    "share": 0.46,
+    "shareOf": "social media advertising, outside Meta, 2026, about",
+    "shareBasis": "derived"
+   },
+   "years": 4,
+   "tried": "Google+ had 90 million users in 2012, for 3 minutes a month each; it shut in 2019",
+   "margin": [
+    [
+     2018,
+     -1.062
+    ],
+    [
+     2021,
+     -0.115
+    ],
+    [
+     2025,
+     -0.076
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rules",
+    "what": "states force sales, set age limits and ban whole apps"
+   },
+   "trend": 0,
+   "trendWhy": "TikTok went from nothing to a billion users in four years, so the next one can too",
+   "basis": "derived",
+   "source": "Wikipedia, Google+",
+   "url": "https://en.wikipedia.org/wiki/Google%2B",
+   "year": 2026,
+   "note": "A crowd is not yet gold: Snapchat lost money in every year from 2015 to 2025.",
+   "marginOf": "Snapchat alone",
+   "also": [
+    {
+     "what": "tried",
+     "source": "Wikipedia, Google+",
+     "url": "https://en.wikipedia.org/wiki/Google%2B",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "margin (Snapchat only)",
+     "source": "CompaniesMarketCap, profit before tax against sales of Snap",
+     "url": "https://companiesmarketcap.com/snap/operating-margin/",
+     "basis": "derived",
+     "year": 2025
+    },
+    {
+     "what": "trend",
+     "source": "Wikipedia, TikTok",
+     "url": "https://en.wikipedia.org/wiki/TikTok",
+     "basis": "measured",
+     "year": 2021
+    },
+    {
+     "what": "share: $210.4bn beside Meta, from the project's table; with the total of WARC, $403.5bn, and Meta's 241.6 of the last four quarters it would be about 41 of 100",
+     "source": "own division from the project's table; WARC in Advanced Television, 14 December 2026",
+     "url": "https://www.advanced-television.com/2026/12/14/forecast-global-ad-spend-up-12-5-in-2026/",
+     "basis": "derived",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "games",
+   "kinds": [
+    "crowd",
+    "name"
+   ],
+   "says": "old favourites keep their players; new games rarely win them",
+   "rivals": {
+    "n": 3,
+    "who": "short films, social media, streaming",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 3,
+   "tried": "On Steam all new games of 2025 got 14 of 100 hours; Sony's Concord died in two weeks",
+   "margin": [
+    [
+     2005,
+     0.232
+    ],
+    [
+     2015,
+     0.205
+    ],
+    [
+     2025,
+     0.215
+    ],
+    [
+     2026,
+     0.157
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "technology",
+    "what": "machines draw and program games, so many more are made"
+   },
+   "trend": 0,
+   "trendWhy": "the old ones hold; new games get only 14 of 100 hours",
+   "basis": "measured",
+   "source": "PCGamesN, 2026",
+   "url": "https://www.pcgamesn.com/roblox/2026-pc-growth",
+   "year": 2026,
+   "note": "On the Steam store 41 of 100 hours in 2025 went to games eight or more years old.",
+   "marginOf": "Electronic Arts alone",
+   "also": [
+    {
+     "what": "tried: hours, note and trend",
+     "source": "PCGamesN, 2026",
+     "url": "https://www.pcgamesn.com/roblox/2026-pc-growth",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "tried",
+     "source": "Wikipedia, Concord (video game)",
+     "url": "https://en.wikipedia.org/wiki/Concord_(video_game)",
+     "basis": "measured",
+     "year": 2024
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, profit before tax against sales of Electronic Arts, one of the biggest makers",
+     "url": "https://companiesmarketcap.com/electronic-arts/operating-margin/",
+     "basis": "derived",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "cards",
+   "kinds": [
+    "crowd",
+    "licence"
+   ],
+   "says": "shops take them because buyers carry them, and the reverse",
+   "rivals": {
+    "n": 3,
+    "who": "Visa, payment systems run by states (Pix, UPI), wallets on phones",
+    "share": 0.592,
+    "shareOf": "purchases on the six worldwide card networks, outside Visa, 2025",
+    "shareBasis": "derived"
+   },
+   "years": 8,
+   "tried": "Brazil's central bank opened free Pix in 2020; by 2023 it was used more than cards",
+   "margin": [
+    [
+     2010,
+     0.497
+    ],
+    [
+     2015,
+     0.525
+    ],
+    [
+     2025,
+     0.576
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rules",
+    "what": "states build free payment systems and cap what cards may charge"
+   },
+   "trend": -1,
+   "trendWhy": "state payment systems already beat cards in Brazil and India",
+   "basis": "derived",
+   "source": "Wikipedia, Pix (payment system)",
+   "url": "https://en.wikipedia.org/wiki/Pix_(payment_system)",
+   "year": 2026,
+   "note": "Firms have failed at it for forty years; a state did it in three.",
+   "marginOf": "Mastercard alone",
+   "also": [
+    {
+     "what": "tried",
+     "source": "Wikipedia, Pix (payment system)",
+     "url": "https://en.wikipedia.org/wiki/Pix_(payment_system)",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "share",
+     "source": "Nilson Report: Visa has 40.76%, the rest is counted here",
+     "url": "https://nilsonreport.com/articles/global-network-card-results-worldwide-2025/",
+     "basis": "derived",
+     "year": 2026
+    },
+    {
+     "what": "margin",
+     "source": "SEC, yearly reports of Mastercard, the biggest of them in money kept (profit divided by sales)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001141391/us-gaap/OperatingIncomeLoss.json",
+     "basis": "derived",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "visa",
+   "kinds": [
+    "crowd",
+    "scale"
+   ],
+   "says": "shops take it because buyers carry it, and round again",
+   "rivals": {
+    "n": 4,
+    "who": "Mastercard, UnionPay, American Express, state systems such as Pix",
+    "share": 0.408,
+    "shareOf": "purchases on the six worldwide card networks, 2025",
+    "shareBasis": "measured"
+   },
+   "years": 15,
+   "tried": "America's biggest shops built their own payment app, CurrentC; it died in 2016 before opening everywhere",
+   "margin": [
+    [
+     2009,
+     0.512
+    ],
+    [
+     2015,
+     0.653
+    ],
+    [
+     2026,
+     0.612
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rules",
+    "what": "states sue over its fees and build free ways to pay"
+   },
+   "trend": 0,
+   "trendWhy": "sales up 15% in a year, while America sues it and Brazil, India and Europe build around it",
+   "basis": "measured",
+   "source": "Nilson Report, June 2026",
+   "url": "https://nilsonreport.com/articles/global-network-card-results-worldwide-2025/",
+   "year": 2026,
+   "note": "Needs almost no staff, no shops and no loans: 61 cents of each dollar stay.",
+   "also": [
+    {
+     "what": "share",
+     "source": "Nilson Report, June 2026",
+     "url": "https://nilsonreport.com/articles/global-network-card-results-worldwide-2025/",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "tried",
+     "source": "Wikipedia, Merchant Customer Exchange",
+     "url": "https://en.wikipedia.org/wiki/Merchant_Customer_Exchange",
+     "basis": "measured",
+     "year": 2016
+    },
+    {
+     "what": "margin",
+     "source": "SEC, yearly reports of Visa (profit divided by sales)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001403161/us-gaap/OperatingIncomeLoss.json",
+     "basis": "derived",
+     "year": 2026
+    },
+    {
+     "what": "wears",
+     "source": "The Daily Record, 24 September 2024: the state says Visa carries 60% of American debit payments",
+     "url": "https://thedailyrecord.com/2024/09/24/justice-department-sues-visa-alleges-it-monopolizes-debit-card-markets/",
+     "basis": "measured",
+     "year": 2024
+    }
+   ]
+  },
+  {
+   "id": "search",
+   "kinds": [
+    "licence"
+   ],
+   "says": "lives where Google is blocked, or comes preset on computers",
+   "rivals": {
+    "n": 3,
+    "who": "Google, ChatGPT and other AI assistants",
+    "share": 0.105,
+    "shareOf": "search advertising, outside Google, 2026, about",
+    "shareBasis": "derived"
+   },
+   "years": 3,
+   "tried": "In China people now search inside chat and video apps; Baidu earned 18% less from ads in summer 2025",
+   "margin": [
+    [
+     2010,
+     0.513
+    ],
+    [
+     2018,
+     0.267
+    ],
+    [
+     2024,
+     0.215
+    ],
+    [
+     2025,
+     0.052
+    ],
+    [
+     2026,
+     0.091
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "technology",
+    "what": "people ask an AI and never see a page of links"
+   },
+   "trend": -1,
+   "trendWhy": "Baidu, China's Google, kept half of each dollar in 2010, a fifth in 2024 and a twentieth in 2025",
+   "basis": "measured",
+   "source": "Futu, 2026, from Baidu's reports",
+   "url": "https://q.futunn.com/en/feed/116147954450436",
+   "year": 2025,
+   "marginOf": "Baidu alone",
+   "also": [
+    {
+     "what": "tried: 15.3 against 18.8bn yuan in the third quarter; people search inside Douyin, WeChat and Xiaohongshu",
+     "source": "Futu, 2026, from Baidu's reports",
+     "url": "https://q.futunn.com/en/feed/116147954450436",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "note: money",
+     "source": "US District Court, United States v. Google, opinion of August 2024",
+     "url": "https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1033.0_5.pdf",
+     "basis": "measured",
+     "year": 2024
+    },
+    {
+     "what": "note: share",
+     "source": "StatCounter, November 2026: Google 91.08%, Bing 4.68%",
+     "url": "https://gs.statcounter.com/search-engine-market-share",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, profit before tax against sales of Baidu",
+     "url": "https://companiesmarketcap.com/baidu/operating-margin/",
+     "basis": "derived",
+     "year": 2025
+    },
+    {
+     "what": "share: 29.4 of $279.5bn, all search adverts of 2026 as the project counts them, less Google's 250.1 of the last four quarters; with the total of WARC, $295.7bn, it would be 15 of 100",
+     "source": "own division from the project's table; Alphabet, third quarter 2026; WARC in Advanced Television, 8 October 2026",
+     "url": "https://www.advanced-television.com/2026/10/08/forecast-global-ad-spend-surges-11-9-to-1-3tn-in-2026/",
+     "basis": "derived",
+     "year": 2026
+    }
+   ],
+   "note": "Microsoft put nearly $100bn into search in twenty years, and its Bing answers 5 of 100 searches: that is Google's wall, not this trade's."
+  },
+  {
+   "id": "ai-researchers",
+   "kinds": [
+    "know-how"
+   ],
+   "says": "few people have ever trained a giant model themselves",
+   "rivals": {
+    "n": 2,
+    "who": "new graduates, and the models themselves",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 5,
+   "tried": "In 2025 Meta offered up to $300m each to win them; some left again within months",
+   "margin": [],
+   "marginIs": "none: a person",
+   "wears": {
+    "by": "technology",
+    "what": "the models write more and more of the code themselves"
+   },
+   "trend": 0,
+   "trendWhy": "pay exploded in 2025, while machines learn part of the work",
+   "basis": "measured",
+   "source": "DeepLearning.AI, The Batch",
+   "url": "https://www.deeplearning.ai/the-batch/metas-hiring-spree-raised-compensation-for-top-ai-engineers-and-executives",
+   "year": 2025,
+   "also": [
+    {
+     "what": "tried: pay",
+     "source": "DeepLearning.AI, The Batch",
+     "url": "https://www.deeplearning.ai/the-batch/metas-hiring-spree-raised-compensation-for-top-ai-engineers-and-executives",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "tried: leaving",
+     "source": "Digit, 2025",
+     "url": "https://www.digit.in/features/general/mark-zuckerbergs-meta-ai-dream-team-is-breaking-with-exits-from-superintelligence-lab.html",
+     "basis": "measured",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "writing-and-pictures",
+   "kinds": [
+    "none"
+   ],
+   "says": "machines have read it, and almost nobody was paid",
+   "rivals": {
+    "n": 1,
+    "who": "the machines that learned from it",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 0.5,
+   "tried": "Writers sued Anthropic: in 2025 a judge allowed learning from bought books; pirated copies cost it $1.5bn",
+   "margin": [],
+   "marginIs": "none: given away",
+   "wears": {
+    "by": "technology",
+    "what": "machines now write and draw it themselves, in seconds"
+   },
+   "trend": -1,
+   "trendWhy": "some big owners get paid now; single writers and painters hardly",
+   "basis": "measured",
+   "source": "NPR, June and September 2025",
+   "url": "https://www.npr.org/2025/06/25/nx-s1-5445242/federal-rules-in-ai-companys-favor-in-landmark-copyright-infringement-lawsuit-authors-bartz-graeber-wallace-johnson-anthropic",
+   "year": 2025,
+   "note": "Needed by every AI, and yet without any moat: what is on the open net can be read by all.",
+   "also": [
+    {
+     "what": "tried: ruling",
+     "source": "NPR, 25 June 2025",
+     "url": "https://www.npr.org/2025/06/25/nx-s1-5445242/federal-rules-in-ai-companys-favor-in-landmark-copyright-infringement-lawsuit-authors-bartz-graeber-wallace-johnson-anthropic",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "tried: $1.5bn",
+     "source": "NPR, 5 September 2025",
+     "url": "https://www.npr.org/2025/09/05/nx-s1-5529404/anthropic-settlement-authors-copyright-ai",
+     "basis": "measured",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "code",
+   "kinds": [
+    "none"
+   ],
+   "says": "given away freely, so hardly anyone can charge for it",
+   "rivals": {
+    "n": 1,
+    "who": "the machines that learned from it",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 0.5,
+   "tried": "Programmers asked Stack Overflow over 200,000 questions a month in 2014, only 3,862 in December 2025",
+   "margin": [],
+   "marginIs": "none: given away",
+   "wears": {
+    "by": "technology",
+    "what": "machines write it, trained on what was given away"
+   },
+   "trend": -1,
+   "trendWhy": "who asks a machine no longer shares the answer with others",
+   "basis": "measured",
+   "source": "DevClass, 5 January 2026",
+   "url": "https://devclass.com/ai-ml/2026/01/05/dramatic-drop-in-stack-overflow-questions-as-devs-look-elsewhere-for-help/4079575",
+   "year": 2025,
+   "note": "Free code still has worth for who builds on it, not for who wrote it.",
+   "also": [
+    {
+     "what": "second-hand: 1,304 questions in July 2026",
+     "source": "KuCoin News after MachineHeart, August 2026",
+     "url": "https://www.kucoin.com/news/flash/stack-overflow-s-monthly-questions-drop-to-1-304-in-july-2026-down-99-from-2014",
+     "basis": "assumed",
+     "year": 2026,
+     "why": "a crypto news site quoting a blog"
+    },
+    {
+     "what": "tried",
+     "source": "DevClass, 5 January 2026: 3,862 questions in December 2025",
+     "url": "https://devclass.com/ai-ml/2026/01/05/dramatic-drop-in-stack-overflow-questions-as-devs-look-elsewhere-for-help/4079575",
+     "basis": "measured",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "asset-managers",
+   "kinds": [
+    "scale",
+    "name"
+   ],
+   "says": "the biggest copies the whole market for almost nothing",
+   "rivals": {
+    "n": 4,
+    "who": "BlackRock, Vanguard, Fidelity, State Street",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 8,
+   "tried": "Fidelity gave index funds away for nothing from 2018; its biggest free one holds just $41bn",
+   "margin": [
+    [
+     2015,
+     0.2
+    ],
+    [
+     2019,
+     0.175
+    ],
+    [
+     2025,
+     0.255
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rivals",
+    "what": "each lowers its price below the other, and savers move to the cheapest"
+   },
+   "trend": -1,
+   "trendWhy": "yearly fees fall again and again: 0.34% in 2024, 0.32% in 2025",
+   "basis": "measured",
+   "source": "Morningstar, US Fund Fee Study 2025",
+   "url": "https://www.morningstar.com/content/cs-assets/v3/assets/blt9415ea4cc4157833/bltceffe0d68d048b0a/6a076fcbc9bda1fb11c9f0a6/US_Fund_Fee_Study_2026.pdf",
+   "year": 2026,
+   "note": "The 20 biggest look after 47 of every 100 dollars of the 500 biggest (2025). Nearly half of all that money simply copies the market. Fees on American funds fell from $8 a year on each $1,000 in 2006 to $3.20 in 2025.",
+   "marginOf": "money managers listed in America",
+   "also": [
+    {
+     "what": "tried: no fee at all, from August 2018",
+     "source": "Wikipedia, Fidelity Investments",
+     "url": "https://en.wikipedia.org/wiki/Fidelity_Investments",
+     "basis": "measured",
+     "year": 2018
+    },
+    {
+     "what": "note and trend: fees",
+     "source": "Morningstar, US Fund Fee Study 2025",
+     "url": "https://www.morningstar.com/content/cs-assets/v3/assets/blt9415ea4cc4157833/bltceffe0d68d048b0a/6a076fcbc9bda1fb11c9f0a6/US_Fund_Fee_Study_2026.pdf",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "note",
+     "source": "Thinking Ahead Institute, 2026",
+     "url": "https://www.thinkingaheadinstitute.org/research-papers/the-worlds-largest-asset-managers-2026/",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "margin 2025 (money managers, listed in America)",
+     "source": "A. Damodaran, New York University, margins by trade, January 2026",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/margin.html",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "margin 2019",
+     "source": "A. Damodaran, margins by trade, January 2020, kept by the Internet Archive",
+     "url": "https://web.archive.org/web/20210301000000/http://people.stern.nyu.edu/adamodar/New_Home_Page/datafile/margin.html",
+     "basis": "measured",
+     "year": 2020
+    },
+    {
+     "what": "margin 2015",
+     "source": "A. Damodaran, margins by trade, January 2016, kept by the Internet Archive",
+     "url": "https://web.archive.org/web/20160301000000/http://people.stern.nyu.edu/adamodar/New_Home_Page/datafile/margin.html",
+     "basis": "measured",
+     "year": 2016
+    },
+    {
+     "what": "note",
+     "source": "Thinking Ahead Institute, the world's largest asset managers, 2026",
+     "url": "https://www.thinkingaheadinstitute.org/research-papers/the-worlds-largest-asset-managers-2026/",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "tried: $40.8bn in the biggest of the four free funds, December 2026",
+     "source": "American Association of Individual Investors, FZROX",
+     "url": "https://www.aaii.com/fund/ticker/FZROX",
+     "basis": "measured",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "teachers",
+   "kinds": [
+    "licence",
+    "know-how"
+   ],
+   "says": "a class needs one trained grown-up in the room",
+   "rivals": {
+    "n": 2,
+    "who": "lessons on screens, AI tutors",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 15,
+   "tried": "Pupils of America's full-time online schools fell 124 school days behind in maths each year (study of 2023)",
+   "margin": [],
+   "marginIs": "none: a person",
+   "wears": {
+    "by": "environment",
+    "what": "fewer children are born, so fewer classes need one"
+   },
+   "trend": 0,
+   "trendWhy": "screens and AI came into the room, but no class runs without one",
+   "basis": "measured",
+   "source": "Education Week on the 2023 Stanford study",
+   "url": "https://www.edweek.org/policy-politics/charter-schools-now-outperform-traditional-public-schools-sweeping-study-finds/2023/06",
+   "year": 2023,
+   "note": "The moat keeps the job, not the pay. A new teacher is trained in four or five years; machines have not replaced one class in decades.",
+   "also": [
+    {
+     "what": "tried",
+     "source": "Education Week on the 2023 Stanford study",
+     "url": "https://www.edweek.org/policy-politics/charter-schools-now-outperform-traditional-public-schools-sweeping-study-finds/2023/06",
+     "basis": "measured",
+     "year": 2023
+    }
+   ]
+  },
+  {
+   "id": "sea-cables",
+   "kinds": [
+    "know-how",
+    "scale"
+   ],
+   "says": "four firms make and lay nearly all of them",
+   "rivals": {
+    "n": 1,
+    "who": "satellites; among makers SubCom, ASN, NEC and HMN Tech",
+    "share": 0.95,
+    "shareOf": "the data that travels between countries, 2024",
+    "shareBasis": "measured"
+   },
+   "years": 12,
+   "tried": "France bought 80% of Europe's cable maker ASN in 2024 to keep it at home, valued at only €350m",
+   "margin": [
+    [
+     2020,
+     -0.129
+    ]
+   ],
+   "marginIs": "net",
+   "wears": {
+    "by": "rules",
+    "what": "states decide who may lay them, and where"
+   },
+   "trend": 1,
+   "trendWhy": "Google, Meta and states need ever more of them, and ships are few",
+   "basis": "measured",
+   "source": "ISEAS, Singapore, December 2024",
+   "url": "https://www.iseas.edu.sg/articles-commentaries/iseas-perspective/2025-21-the-struggle-for-subsea-cable-supremacy-in-southeast-asia-asean-relying-on-diverse-suppliers-by-cha-hae-won/",
+   "year": 2024,
+   "note": "Four firms make about 98% of all undersea cables, and ASN still lost €89m on €692m of sales in 2020. Deep water, little gold.",
+   "marginOf": "ASN alone, the French maker",
+   "also": [
+    {
+     "what": "share",
+     "source": "ISEAS, Singapore",
+     "url": "https://www.iseas.edu.sg/articles-commentaries/iseas-perspective/2025-21-the-struggle-for-subsea-cable-supremacy-in-southeast-asia-asean-relying-on-diverse-suppliers-by-cha-hae-won/",
+     "basis": "measured",
+     "year": 2024
+    },
+    {
+     "what": "tried",
+     "source": "Wikipedia, Alcatel Submarine Networks",
+     "url": "https://en.wikipedia.org/wiki/Alcatel_Submarine_Networks",
+     "basis": "measured",
+     "year": 2024
+    },
+    {
+     "what": "margin (ASN only)",
+     "source": "Wikipedia, Alcatel Submarine Networks: loss of €89.1m on sales of €692m",
+     "url": "https://en.wikipedia.org/wiki/Alcatel_Submarine_Networks",
+     "basis": "derived",
+     "year": 2020
+    },
+    {
+     "what": "share: rest goes by satellite",
+     "source": "ISEAS, Singapore: over 95% of data by cable",
+     "url": "https://www.iseas.edu.sg/articles-commentaries/iseas-perspective/2025-21-the-struggle-for-subsea-cable-supremacy-in-southeast-asia-asean-relying-on-diverse-suppliers-by-cha-hae-won/",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "tried: the whole firm valued at €350m; Nokia keeps 20%",
+     "source": "Nokia, 27 June 2024",
+     "url": "https://www.nokia.com/newsroom/nokia-enters-into-an-agreement-with-the-french-state-regarding-the-sale-of-leading-submarine-networks-business-asn/",
+     "basis": "measured",
+     "year": 2024
+    }
+   ]
+  },
+  {
+   "id": "royal-bank-of-canada",
+   "kinds": [
+    "licence",
+    "leaving"
+   ],
+   "says": "six big banks share Canada, and few people ever move",
+   "rivals": {
+    "n": 5,
+    "who": "TD, Scotiabank, Bank of Montreal, CIBC, National Bank",
+    "share": 0.25,
+    "shareOf": "all that Canada's banks own, October 2026",
+    "shareBasis": "derived"
+   },
+   "years": 25,
+   "tried": "HSBC tried for 43 years, then sold its Canadian bank to Royal Bank in 2024",
+   "margin": [
+    [
+     2005,
+     0.245
+    ],
+    [
+     2015,
+     0.36
+    ],
+    [
+     2025,
+     0.386
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rules",
+    "what": "open banking lets apps read accounts, so moving gets easier"
+   },
+   "trend": 1,
+   "trendWhy": "one rival fewer since 2024",
+   "basis": "derived",
+   "source": "Wikipedia, HSBC Bank Canada",
+   "url": "https://en.wikipedia.org/wiki/HSBC_Bank_Canada",
+   "year": 2024,
+   "note": "The six biggest hold 93% of all that Canadian banks own. Hardly anyone looks here, and it is one of the deepest.",
+   "threeBiggest": {
+    "share": 0.607,
+    "shareOf": "all that the banks of Canada own, held by the three biggest, 2021"
+   },
+   "also": [
+    {
+     "what": "tried",
+     "source": "Wikipedia, HSBC Bank Canada",
+     "url": "https://en.wikipedia.org/wiki/HSBC_Bank_Canada",
+     "basis": "measured",
+     "year": 2024
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, profit before tax against sales of Royal Bank of Canada",
+     "url": "https://companiesmarketcap.com/royal-bank-of-canada/operating-margin/",
+     "basis": "derived",
+     "year": 2025
+    },
+    {
+     "what": "note",
+     "source": "Wikipedia, Banking in Canada (year not given)",
+     "url": "https://en.wikipedia.org/wiki/Banking_in_Canada",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "says: first in all its trades at home",
+     "source": "Royal Bank of Canada, annual report 2026",
+     "url": "https://www.rbc.com/investor-relations/_assets-custom/pdf/ar_2026_e.pdf",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "threeBiggest",
+     "source": "World Bank, Global Financial Development, 2021",
+     "url": "https://api.worldbank.org/v2/country/all/indicator/GFDD.OI.01?format=json&date=2017:2022&per_page=2000&source=32",
+     "basis": "measured",
+     "year": 2021
+    },
+    {
+     "what": "share",
+     "source": "StockAnalysis and CompaniesMarketCap: C$2,583bn of C$9,618bn held by the six biggest, times their 93%",
+     "url": "https://stockanalysis.com/stocks/ry/financials/balance-sheet/",
+     "basis": "derived",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "shopify",
+   "kinds": [
+    "leaving",
+    "crowd"
+   ],
+   "says": "whole shops run on it, with thousands of added apps",
+   "rivals": {
+    "n": 4,
+    "who": "Amazon, WooCommerce, Wix, Salesforce",
+    "share": 0.14,
+    "shareOf": "online shopping in America, 2025",
+    "shareBasis": "measured"
+   },
+   "years": 6,
+   "tried": "Amazon ran its own shop builder, closed it in 2015 and sent the shops to Shopify",
+   "margin": [
+    [
+     2017,
+     -0.073
+    ],
+    [
+     2022,
+     -0.147
+    ],
+    [
+     2025,
+     0.127
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "technology",
+    "what": "AI can build a shop, or buy for people without visiting one"
+   },
+   "trend": 1,
+   "trendWhy": "from 12 to 14 of every 100 dollars spent online in America within a year",
+   "basis": "measured",
+   "source": "Marketplace Pulse, 2026",
+   "url": "https://www.marketplacepulse.com/articles/amazon-and-shopify-are-now-half-of-us-e-commerce",
+   "year": 2026,
+   "also": [
+    {
+     "what": "share and trend",
+     "source": "Marketplace Pulse, 2026",
+     "url": "https://www.marketplacepulse.com/articles/amazon-and-shopify-are-now-half-of-us-e-commerce",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "tried",
+     "source": "Wikipedia, Shopify",
+     "url": "https://en.wikipedia.org/wiki/Shopify",
+     "basis": "measured",
+     "year": 2015
+    },
+    {
+     "what": "margin",
+     "source": "SEC, yearly reports of Shopify (profit divided by sales)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001594805/us-gaap/OperatingIncomeLoss.json",
+     "basis": "derived",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "jpmorgan",
+   "kinds": [
+    "scale",
+    "name",
+    "licence"
+   ],
+   "says": "America's biggest bank: a ninth of ordinary people's savings",
+   "rivals": {
+    "n": 3,
+    "who": "Bank of America, Wells Fargo, Citigroup",
+    "share": 0.111,
+    "shareOf": "savings kept in American banks by ordinary people, 2025",
+    "shareBasis": "measured"
+   },
+   "years": 20,
+   "tried": "Goldman Sachs lost $3bn trying to be such a bank; from 2026 JPMorgan takes over its Apple card",
+   "margin": [
+    [
+     2007,
+     0.215
+    ],
+    [
+     2015,
+     0.261
+    ],
+    [
+     2025,
+     0.313
+    ]
+   ],
+   "marginIs": "net",
+   "wears": {
+    "by": "technology",
+    "what": "digital dollars and apps may pull savings out of banks"
+   },
+   "trend": 1,
+   "trendWhy": "two more points of ordinary people's savings than in 2019",
+   "basis": "measured",
+   "source": "JPMorgan, letter on consumer banking, 2025",
+   "url": "https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/consumer-and-community-banking-letter-2025.pdf",
+   "year": 2026,
+   "threeBiggest": {
+    "share": 0.384,
+    "shareOf": "all that the banks of America own, held by the three biggest, 2021"
+   },
+   "also": [
+    {
+     "what": "share and trend",
+     "source": "JPMorgan, letter on consumer banking, 2025",
+     "url": "https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/consumer-and-community-banking-letter-2025.pdf",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "tried: loss",
+     "source": "The Irish Times, 13 January 2023",
+     "url": "https://www.irishtimes.com/business/2023/01/13/goldman-sachs-says-new-fintech-unit-incurred-3bn-in-losses-since-2020",
+     "basis": "measured",
+     "year": 2023
+    },
+    {
+     "what": "tried: card",
+     "source": "9to5Mac, 14 January 2026",
+     "url": "https://9to5mac.com/2026/01/14/apple-card-is-already-hurting-jpmorgan-chases-bottom-line/",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "margin",
+     "source": "SEC, yearly reports of JPMorgan (profit divided by sales)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000019617/us-gaap/NetIncomeLoss.json",
+     "basis": "derived",
+     "year": 2025
+    },
+    {
+     "what": "threeBiggest",
+     "source": "World Bank, Global Financial Development, 2021",
+     "url": "https://api.worldbank.org/v2/country/all/indicator/GFDD.OI.01?format=json&date=2017:2022&per_page=2000&source=32",
+     "basis": "measured",
+     "year": 2021
+    }
+   ]
+  },
+  {
+   "id": "mastercard",
+   "kinds": [
+    "crowd",
+    "scale"
+   ],
+   "says": "one of two cards that the whole world accepts",
+   "rivals": {
+    "n": 4,
+    "who": "Visa, UnionPay, American Express, state systems such as Pix",
+    "share": 0.254,
+    "shareOf": "purchases on the six worldwide card networks, 2025",
+    "shareBasis": "derived"
+   },
+   "years": 15,
+   "tried": "The shop chain Sears began the Discover card in 1985; it still has only 8% of American cards",
+   "margin": [
+    [
+     2007,
+     0.272
+    ],
+    [
+     2015,
+     0.525
+    ],
+    [
+     2025,
+     0.576
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rules",
+    "what": "states build free payment systems and cap what cards may charge"
+   },
+   "trend": 0,
+   "trendWhy": "keeps more of each dollar than ever",
+   "basis": "measured",
+   "source": "SEC, yearly reports of Mastercard",
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001141391/us-gaap/OperatingIncomeLoss.json",
+   "year": 2025,
+   "also": [
+    {
+     "what": "margin",
+     "source": "SEC, yearly reports of Mastercard (profit divided by sales)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001141391/us-gaap/OperatingIncomeLoss.json",
+     "basis": "derived",
+     "year": 2025
+    },
+    {
+     "what": "tried",
+     "source": "Wikipedia, Discover Card",
+     "url": "https://en.wikipedia.org/wiki/Discover_Card",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "share",
+     "source": "Mastercard, results for 2025: 210.1bn purchases, of 828.1bn counted by the Nilson Report",
+     "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000003/ma12312025-exx991xearnings.htm",
+     "basis": "derived",
+     "year": 2026
+    },
+    {
+     "what": "share: all networks",
+     "source": "Nilson Report, June 2026",
+     "url": "https://nilsonreport.com/articles/global-network-card-results-worldwide-2025/",
+     "basis": "measured",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "palantir",
+   "kinds": [
+    "leaving",
+    "know-how"
+   ],
+   "says": "joins an army's scattered data; hard to rip out",
+   "rivals": {
+    "n": 4,
+    "who": "Microsoft, Databricks, Snowflake, Anduril",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 6,
+   "tried": "The US Army spent billions on its own system, lost in court in 2016, then bought Palantir's in 2019",
+   "margin": [
+    [
+     2020,
+     -1.074
+    ],
+    [
+     2023,
+     0.054
+    ],
+    [
+     2025,
+     0.316
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "technology",
+    "what": "AI makes such programs quicker and cheaper for others to build"
+   },
+   "trend": 1,
+   "trendWhy": "old customers spent 65% more in a year",
+   "basis": "measured",
+   "source": "Defense News, 29 March 2019",
+   "url": "https://www.defensenews.com/land/2019/03/29/palantir-who-successfully-sued-the-army-just-won-a-major-army-contract/",
+   "year": 2019,
+   "also": [
+    {
+     "what": "tried",
+     "source": "Defense News, 29 March 2019",
+     "url": "https://www.defensenews.com/land/2019/03/29/palantir-who-successfully-sued-the-army-just-won-a-major-army-contract/",
+     "basis": "measured",
+     "year": 2019
+    },
+    {
+     "what": "trend",
+     "source": "Futurum on the third quarter 2026",
+     "url": "https://futurumgroup.com/insights/palantir-q3-fy-2026-earnings-us-commercial-revenue-overtakes-us-government/",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "margin",
+     "source": "SEC, yearly reports of Palantir (profit divided by sales)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001321655/us-gaap/OperatingIncomeLoss.json",
+     "basis": "derived",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "palo-alto-networks",
+   "kinds": [
+    "leaving",
+    "scale"
+   ],
+   "says": "one guard for everything; changing guards leaves a door open",
+   "rivals": {
+    "n": 4,
+    "who": "Fortinet, Cisco, Microsoft, CrowdStrike",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 6,
+   "tried": "The trade is crowded: it lost money from its work in 11 of 12 years to 2022",
+   "margin": [
+    [
+     2015,
+     -0.108
+    ],
+    [
+     2020,
+     -0.053
+    ],
+    [
+     2026,
+     0.061
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "technology",
+    "what": "AI finds holes faster than any guard can close them"
+   },
+   "trend": 0,
+   "trendWhy": "grows by buying others; profit still thin",
+   "basis": "derived",
+   "source": "SEC, yearly reports of Palo Alto Networks",
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001327567/us-gaap/OperatingIncomeLoss.json",
+   "year": 2026,
+   "note": "It keeps its place by buying others: CyberArk for $25bn in February 2026, and several more since.",
+   "also": [
+    {
+     "what": "margin",
+     "source": "SEC, yearly reports of Palo Alto Networks (profit divided by sales)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001327567/us-gaap/OperatingIncomeLoss.json",
+     "basis": "derived",
+     "year": 2026
+    },
+    {
+     "what": "tried",
+     "source": "SEC, yearly reports of Palo Alto Networks, 2011 to 2022",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001327567/us-gaap/OperatingIncomeLoss.json",
+     "basis": "derived",
+     "year": 2026
+    },
+    {
+     "what": "note and trend",
+     "source": "Wikipedia, Palo Alto Networks",
+     "url": "https://en.wikipedia.org/wiki/Palo_Alto_Networks",
+     "basis": "measured",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "bofa",
+   "kinds": [
+    "scale",
+    "leaving"
+   ],
+   "says": "a tenth of America's savings, and few customers ever move",
+   "rivals": {
+    "n": 3,
+    "who": "JPMorgan, Wells Fargo, Citigroup",
+    "share": 0.104,
+    "shareOf": "savings kept in American banks, June 2026",
+    "shareBasis": "derived"
+   },
+   "years": 20,
+   "tried": "HSBC, a giant itself, gave up its ordinary American bank in 2021",
+   "margin": [
+    [
+     2007,
+     0.224
+    ],
+    [
+     2015,
+     0.192
+    ],
+    [
+     2025,
+     0.27
+    ]
+   ],
+   "marginIs": "net",
+   "wears": {
+    "by": "technology",
+    "what": "digital dollars and apps may pull savings out of banks"
+   },
+   "trend": 0,
+   "trendWhy": "keeps its place, but JPMorgan next door grows faster",
+   "basis": "derived",
+   "source": "Axis Intelligence on FDIC reports, June 2026",
+   "url": "https://axis-intelligence.com/us-banking-statistics/",
+   "year": 2026,
+   "threeBiggest": {
+    "share": 0.384,
+    "shareOf": "all that the banks of America own, held by the three biggest, 2021"
+   },
+   "also": [
+    {
+     "what": "share",
+     "source": "Axis Intelligence on FDIC reports: $1,983.5bn; JPMorgan $2,226.8bn is 11.7%",
+     "url": "https://axis-intelligence.com/us-banking-statistics/",
+     "basis": "derived",
+     "year": 2026
+    },
+    {
+     "what": "tried",
+     "source": "Wikipedia, HSBC Bank USA",
+     "url": "https://en.wikipedia.org/wiki/HSBC_Bank_USA",
+     "basis": "measured",
+     "year": 2021
+    },
+    {
+     "what": "margin",
+     "source": "SEC, yearly reports of Bank of America (profit divided by sales)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000070858/us-gaap/NetIncomeLoss.json",
+     "basis": "derived",
+     "year": 2025
+    },
+    {
+     "what": "threeBiggest",
+     "source": "World Bank, Global Financial Development, 2021",
+     "url": "https://api.worldbank.org/v2/country/all/indicator/GFDD.OI.01?format=json&date=2017:2022&per_page=2000&source=32",
+     "basis": "measured",
+     "year": 2021
+    }
+   ]
+  },
+  {
+   "id": "ibm",
+   "kinds": [
+    "leaving"
+   ],
+   "says": "most big banks' oldest programs run on its machines",
+   "rivals": {
+    "n": 4,
+    "who": "Amazon, Microsoft, Google, Accenture",
+    "share": 0.88,
+    "shareOf": "the world's 50 biggest banks that use such machines, as IBM itself counts, 2026",
+    "shareBasis": "derived"
+   },
+   "years": 12,
+   "tried": "An AI firm said it can rewrite old bank programs: IBM fell 13% in one day of 2026",
+   "margin": [
+    [
+     2007,
+     0.147
+    ],
+    [
+     2015,
+     0.195
+    ],
+    [
+     2025,
+     0.153
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "technology",
+    "what": "AI learns to translate the old programs, so leaving gets cheap"
+   },
+   "trend": -1,
+   "trendWhy": "the wall was that few could still read the old programs; now machines can",
+   "basis": "measured",
+   "source": "The Star, 24 February 2026",
+   "url": "https://www.thestar.com.my/tech/tech-news/2026/02/24/ibm-posts-steepest-daily-drop-since-2000-after-anthropic-says-ai-can-modernize-cobol",
+   "year": 2026,
+   "also": [
+    {
+     "what": "tried",
+     "source": "The Star, 24 February 2026",
+     "url": "https://www.thestar.com.my/tech/tech-news/2026/02/24/ibm-posts-steepest-daily-drop-since-2000-after-anthropic-says-ai-can-modernize-cobol",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "margin",
+     "source": "SEC, yearly reports of IBM (profit divided by sales)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000051143/us-gaap/IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest.json",
+     "basis": "derived",
+     "year": 2025
+    },
+    {
+     "what": "share",
+     "source": "IBM, 4 June 2026: 44 of the top 50 banks",
+     "url": "https://www.ibm.com/think/news/world-runs-on-mainframes",
+     "basis": "derived",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "crowdstrike",
+   "kinds": [
+    "leaving",
+    "learning"
+   ],
+   "says": "learns from attacks on millions of computers at once",
+   "rivals": {
+    "n": 4,
+    "who": "Microsoft, Palo Alto Networks, SentinelOne, Trend Micro",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 5,
+   "tried": "Its faulty update stopped 8.5 million computers in 2024; customers still renewed 97 of every 100 dollars",
+   "margin": [
+    [
+     2020,
+     -0.303
+    ],
+    [
+     2024,
+     -0.006
+    ],
+    [
+     2026,
+     -0.061
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rivals",
+    "what": "Microsoft gives a similar guard along with its other programs"
+   },
+   "trend": 0,
+   "trendWhy": "customers stayed, but Microsoft sells more and grows as fast",
+   "basis": "measured",
+   "source": "CrowdStrike, fourth quarter 2026, The Motley Fool",
+   "url": "https://www.fool.com/earnings/call-transcripts/2026/03/03/crowdstrike-crwd-q4-2026-earnings-transcript/",
+   "year": 2026,
+   "note": "Leaving is hard, the gold is not there: its work has cost more than it brought in every year since 2018.",
+   "also": [
+    {
+     "what": "tried: renewed",
+     "source": "CrowdStrike, fourth quarter 2026, The Motley Fool",
+     "url": "https://www.fool.com/earnings/call-transcripts/2026/03/03/crowdstrike-crwd-q4-2026-earnings-transcript/",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "tried: computers",
+     "source": "Wikipedia, 2024 CrowdStrike-related IT outages",
+     "url": "https://en.wikipedia.org/wiki/2024_CrowdStrike-related_IT_outages",
+     "basis": "measured",
+     "year": 2024
+    },
+    {
+     "what": "trend",
+     "source": "Microsoft on IDC figures, August 2025",
+     "url": "https://www.microsoft.com/en-us/security/blog/?p=141891",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "margin",
+     "source": "SEC, yearly reports of CrowdStrike (profit divided by sales)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001535527/us-gaap/OperatingIncomeLoss.json",
+     "basis": "derived",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "morgan_stanley",
+   "kinds": [
+    "name",
+    "leaving"
+   ],
+   "says": "rich families rarely leave the adviser who knows them",
+   "rivals": {
+    "n": 4,
+    "who": "Merrill, UBS, JPMorgan, Goldman Sachs",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 15,
+   "tried": "Goldman Sachs opened a cheap machine adviser for everyone, then sold it to Betterment in 2024",
+   "margin": [
+    [
+     2007,
+     0.121
+    ],
+    [
+     2015,
+     0.174
+    ],
+    [
+     2025,
+     0.239
+    ]
+   ],
+   "marginIs": "net",
+   "wears": {
+    "by": "technology",
+    "what": "AI advisers do much of the same work for almost nothing"
+   },
+   "trend": 1,
+   "trendWhy": "clients brought $232bn of new money in the summer of 2026, half of it from newly listed firms",
+   "basis": "measured",
+   "source": "Financial Planning, 15 April 2026",
+   "url": "https://www.financial-planning.com/news/morgan-stanley-wealth-rides-118b-in-new-assets-to-revenue-record",
+   "year": 2026,
+   "also": [
+    {
+     "what": "trend",
+     "source": "Financial Planning, 15 April 2026",
+     "url": "https://www.financial-planning.com/news/morgan-stanley-wealth-rides-118b-in-new-assets-to-revenue-record",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "tried",
+     "source": "Wikipedia, Betterment",
+     "url": "https://en.wikipedia.org/wiki/Betterment_(company)",
+     "basis": "measured",
+     "year": 2024
+    },
+    {
+     "what": "margin",
+     "source": "SEC, yearly reports of Morgan Stanley (profit divided by sales)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000895421/us-gaap/NetIncomeLoss.json",
+     "basis": "derived",
+     "year": 2025
+    },
+    {
+     "what": "trend",
+     "source": "Morgan Stanley, results for the third quarter of 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/0000895421/000089542126000288/a3q26msearningsrelease.htm",
+     "basis": "measured",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "netflix",
+   "kinds": [
+    "scale",
+    "learning"
+   ],
+   "says": "spreads each show's cost over the most paying viewers",
+   "rivals": {
+    "n": 4,
+    "who": "YouTube, Disney, Amazon, Paramount",
+    "share": 0.077,
+    "shareOf": "the time Americans spend at the TV set, August 2026",
+    "shareBasis": "measured"
+   },
+   "years": 5,
+   "tried": "Disney lost over $11bn on streaming from 2019 to 2024 before its first small profit",
+   "margin": [
+    [
+     2007,
+     0.076
+    ],
+    [
+     2015,
+     0.045
+    ],
+    [
+     2025,
+     0.295
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rivals",
+    "what": "YouTube pays nothing up front for films and takes twice the time"
+   },
+   "trend": 1,
+   "trendWhy": "keeps 29 cents of each dollar, up from 21 in 2023",
+   "basis": "measured",
+   "source": "Tubefilter on Nielsen, October 2026",
+   "url": "https://www.tubefilter.com/2026/10/22/nielsen-the-gauge-youtube-record-watch-time-share-us-tv/",
+   "year": 2026,
+   "also": [
+    {
+     "what": "share",
+     "source": "Tubefilter on Nielsen, October 2026",
+     "url": "https://www.tubefilter.com/2026/10/22/nielsen-the-gauge-youtube-record-watch-time-share-us-tv/",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "tried",
+     "source": "Asia Business Daily, 8 August 2024",
+     "url": "https://view.asiae.co.kr/en/article/2024080801541186321",
+     "basis": "measured",
+     "year": 2024
+    },
+    {
+     "what": "margin",
+     "source": "SEC, yearly reports of Netflix (profit divided by sales)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001065280/us-gaap/OperatingIncomeLoss.json",
+     "basis": "derived",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "databricks",
+   "kinds": [
+    "leaving",
+    "know-how"
+   ],
+   "says": "firms pour all their data in; moving it out hurts",
+   "rivals": {
+    "n": 4,
+    "who": "Snowflake, Microsoft, Google, Amazon",
+    "share": 0.55,
+    "shareOf": "what it and Snowflake, the two leaders, sell together, summer 2026",
+    "shareBasis": "derived"
+   },
+   "years": 4,
+   "tried": "Snowflake led this trade; Databricks overtook it in the autumn of 2025",
+   "margin": [],
+   "marginIs": "not published",
+   "wears": {
+    "by": "rivals",
+    "what": "Snowflake and the three cloud giants sell the same thing"
+   },
+   "trend": 1,
+   "trendWhy": "sales grow by 80% a year",
+   "basis": "measured",
+   "source": "SaaStr, 2026",
+   "url": "https://www.saastr.com/databricks-just-crossed-7b-arr-growing-80-a-30-point-acceleration-a-190b-valuation-and-the-margin-bill-for-agents/",
+   "year": 2026,
+   "also": [
+    {
+     "what": "tried and trend",
+     "source": "SaaStr, 2026",
+     "url": "https://www.saastr.com/databricks-just-crossed-7b-arr-growing-80-a-30-point-acceleration-a-190b-valuation-and-the-margin-bill-for-agents/",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "share",
+     "source": "SaaStr: over $7bn a year by its own count, Snowflake about $5.7bn (1.42bn in a quarter, times four)",
+     "url": "https://www.saastr.com/databricks-just-crossed-7b-arr-growing-80-a-30-point-acceleration-a-190b-valuation-and-the-margin-bill-for-agents/",
+     "basis": "derived",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "stripe",
+   "kinds": [
+    "leaving",
+    "scale"
+   ],
+   "says": "a few lines of code, then built into everything",
+   "rivals": {
+    "n": 4,
+    "who": "Adyen, PayPal, Block, Checkout.com",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 6,
+   "tried": "PayPal started eleven years earlier; in 2026 Stripe offered $53bn to buy it",
+   "margin": [
+    [
+     2024,
+     0.41
+    ],
+    [
+     2025,
+     0.47
+    ]
+   ],
+   "marginIs": "cash",
+   "wears": {
+    "by": "rivals",
+    "what": "Adyen and the shop builders offer the same"
+   },
+   "trend": 1,
+   "trendWhy": "carried $1.9tn in 2025, a third more than in 2024",
+   "basis": "measured",
+   "source": "FXC Intelligence, Stripe annual letter 2025",
+   "url": "https://www.fxcintel.com/research/analysis/stripe-annual-letter-2025",
+   "year": 2026,
+   "note": "The margin is the cash left over; it does not publish its profit. The sum it carries is as big as 1.6% of all the world earns.",
+   "also": [
+    {
+     "what": "trend",
+     "source": "FXC Intelligence, Stripe annual letter 2025",
+     "url": "https://www.fxcintel.com/research/analysis/stripe-annual-letter-2025",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "tried and margin (free cash, not profit)",
+     "source": "SaaStr after The Information, 2026",
+     "url": "https://saastr.com/5-interesting-learnings-from-stripe-at-6-8-billion-in-revenue-33-growth-47-free-cash-flow-margins-and-a-53b-bid-for-paypal",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "note: size",
+     "source": "World Bank: the world earned $118.6tn in 2025",
+     "url": "https://api.worldbank.org/v2/country/WLD;USA;CHN;JPN/indicator/NY.GDP.MKTP.CD?format=json&date=2023:2025&per_page=50",
+     "basis": "derived",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "america-movil",
+   "kinds": [
+    "scale",
+    "licence"
+   ],
+   "says": "six in ten Mexican phone lines hang on its masts",
+   "rivals": {
+    "n": 2,
+    "who": "Bait (Walmart), the new owners of AT&T Mexico and Movistar",
+    "share": 0.591,
+    "shareOf": "mobile phone lines in Mexico, March 2026",
+    "shareBasis": "measured"
+   },
+   "years": 15,
+   "tried": "AT&T paid $4.4bn for two Mexican networks in 2015 and sells them in 2026 for $2bn",
+   "margin": [
+    [
+     2005,
+     0.17
+    ],
+    [
+     2015,
+     0.063
+    ],
+    [
+     2025,
+     0.151
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rules",
+    "what": "the state may force it to share its masts for less"
+   },
+   "trend": 1,
+   "trendWhy": "from 55% to 59% of all lines in fifteen months, and two rivals leave",
+   "basis": "measured",
+   "source": "Expansión, 18 November 2026",
+   "url": "https://expansion.mx/empresas/2026/11/18/telcel-60-del-mercado-movil-mexicano-salida-competidores",
+   "year": 2026,
+   "note": "Few talk of it, and two of the world's biggest phone companies could not cross it.",
+   "also": [
+    {
+     "what": "share and trend",
+     "source": "Expansión, 18 November 2026",
+     "url": "https://expansion.mx/empresas/2026/11/18/telcel-60-del-mercado-movil-mexicano-salida-competidores",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "tried: sale",
+     "source": "AT&T, 13 October 2026",
+     "url": "https://about.att.com/story/2026/att-to-sell-att-mexico.html",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "tried: price paid",
+     "source": "Wikipedia, AT&T Mexico: $2.5bn and $1.875bn",
+     "url": "https://en.wikipedia.org/wiki/AT%26T_Mexico",
+     "basis": "derived",
+     "year": 2015
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, profit before tax against sales of América Móvil",
+     "url": "https://companiesmarketcap.com/america-movil/operating-margin/",
+     "basis": "derived",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "mercadolibre",
+   "kinds": [
+    "scale",
+    "crowd"
+   ],
+   "says": "own lorries and planes reach towns where others are slow",
+   "rivals": {
+    "n": 4,
+    "who": "Shopee, Amazon, Temu, Magazine Luiza",
+    "share": 0.545,
+    "shareOf": "what Brazil's four biggest online shops sold, 2025",
+    "shareBasis": "derived"
+   },
+   "years": 6,
+   "tried": "Amazon put R$75bn into Brazil in 15 years and sold about a fifth as much in 2025",
+   "margin": [
+    [
+     2016,
+     0.214
+    ],
+    [
+     2020,
+     0.032
+    ],
+    [
+     2025,
+     0.111
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rivals",
+    "what": "Shopee and Temu bring cheap goods straight from the maker"
+   },
+   "trend": -1,
+   "trendWhy": "keeps less of each dollar since 2023; spends 50% more in Brazil to hold its place",
+   "basis": "measured",
+   "source": "Folha de Pernambuco, 26 November 2026",
+   "url": "https://www.folhape.com.br/economia/amazon-que-investiu-r-75-bi-no-brasil-ve-o-pais-com-potencial/526444/",
+   "year": 2026,
+   "also": [
+    {
+     "what": "tried",
+     "source": "Folha de Pernambuco, 26 November 2026: R$40bn against R$185bn in 2025",
+     "url": "https://www.folhape.com.br/economia/amazon-que-investiu-r-75-bi-no-brasil-ve-o-pais-com-potencial/526444/",
+     "basis": "derived",
+     "year": 2026
+    },
+    {
+     "what": "trend",
+     "source": "InvestNews, 24 March 2026",
+     "url": "https://investnews.com.br/negocios/shopee-amazon-mercado-livre-investimento/",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "margin",
+     "source": "SEC, yearly reports of MercadoLibre (profit divided by sales)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001099590/us-gaap/OperatingIncomeLoss.json",
+     "basis": "derived",
+     "year": 2025
+    },
+    {
+     "what": "share",
+     "source": "Folha de Pernambuco: R$185bn of R$339bn (Shopee 70, Magazine Luiza 44, Amazon 40)",
+     "url": "https://www.folhape.com.br/economia/amazon-que-investiu-r-75-bi-no-brasil-ve-o-pais-com-potencial/526444/",
+     "basis": "derived",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "itau",
+   "kinds": [
+    "name",
+    "licence"
+   ],
+   "says": "the bank Brazil's better-off families and firms trust",
+   "rivals": {
+    "n": 4,
+    "who": "Caixa, Banco do Brasil, Bradesco, Nubank",
+    "share": 0.112,
+    "shareOf": "all lending in Brazil, 2025",
+    "shareBasis": "measured"
+   },
+   "years": 12,
+   "tried": "Nubank won 143 million customers in twelve years; Itaú still earned three times as much in 2025",
+   "margin": [
+    [
+     2005,
+     0.301
+    ],
+    [
+     2015,
+     0.209
+    ],
+    [
+     2025,
+     0.304
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rivals",
+    "what": "Nubank and lending clubs take the young and the poor first"
+   },
+   "trend": 0,
+   "trendWhy": "Brazil's five big banks fell from 86% to 78% of lending; Itaú held on",
+   "basis": "derived",
+   "source": "Banco Central do Brasil, Financial Stability Report, May 2026",
+   "url": "https://www.bcb.gov.br/content/publications/financialstabilityreport/202605/fsrFullRep.pdf",
+   "year": 2026,
+   "threeBiggest": {
+    "share": 0.704,
+    "shareOf": "all that the banks of Brazil own, held by the three biggest, 2021"
+   },
+   "also": [
+    {
+     "what": "share",
+     "source": "Banco Central do Brasil, Financial Stability Report, May 2026",
+     "url": "https://www.bcb.gov.br/content/publications/financialstabilityreport/202605/fsrFullRep.pdf",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "tried: customers",
+     "source": "Nubank, third quarter 2026",
+     "url": "https://www.morningstar.com/news/business-wire/20261112222106/nu-holdings-ltd-reports-third-quarter-2026-financial-results",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "trend",
+     "source": "Diario Financiero, 2026",
+     "url": "https://www.df.cl/america/los-nuevos-duenos-del-credito-en-brasil-las-fintech-y-cooperativas",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, profit before tax against sales of Itaú",
+     "url": "https://companiesmarketcap.com/itau-unibanco/operating-margin/",
+     "basis": "derived",
+     "year": 2025
+    },
+    {
+     "what": "tried: profits",
+     "source": "CompaniesMarketCap, 2025: $8.37bn against $2.87bn",
+     "url": "https://companiesmarketcap.com/itau-unibanco/earnings/",
+     "basis": "derived",
+     "year": 2025
+    },
+    {
+     "what": "threeBiggest",
+     "source": "World Bank, Global Financial Development, 2021",
+     "url": "https://api.worldbank.org/v2/country/all/indicator/GFDD.OI.01?format=json&date=2017:2022&per_page=2000&source=32",
+     "basis": "measured",
+     "year": 2021
+    }
+   ]
+  },
+  {
+   "id": "nubank",
+   "kinds": [
+    "scale",
+    "learning"
+   ],
+   "says": "serves a customer for under a dollar a month",
+   "rivals": {
+    "n": 4,
+    "who": "Itaú, Mercado Pago, PicPay, Inter",
+    "share": 0.65,
+    "shareOf": "grown-up Brazilians who are its customers, 2026",
+    "shareBasis": "measured"
+   },
+   "years": 8,
+   "tried": "N26, Germany's app bank, opened in Brazil in May 2023 and gave up that November",
+   "margin": [
+    [
+     2020,
+     -0.537
+    ],
+    [
+     2023,
+     0.273
+    ],
+    [
+     2025,
+     0.364
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rivals",
+    "what": "Mercado Pago and the old banks copy the app and lend too"
+   },
+   "trend": 1,
+   "trendWhy": "costs fell to 19 cents for each dollar earned",
+   "basis": "measured",
+   "source": "Nubank, third quarter 2026",
+   "url": "https://www.morningstar.com/news/business-wire/20261112222106/nu-holdings-ltd-reports-third-quarter-2026-financial-results",
+   "year": 2026,
+   "threeBiggest": {
+    "share": 0.704,
+    "shareOf": "all that the banks of Brazil own, held by the three biggest, 2021"
+   },
+   "also": [
+    {
+     "what": "share and trend",
+     "source": "Nubank, third quarter 2026",
+     "url": "https://www.morningstar.com/news/business-wire/20261112222106/nu-holdings-ltd-reports-third-quarter-2026-financial-results",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "says",
+     "source": "Nubank, third quarter 2025: $0.90 a month",
+     "url": "https://international.nubank.com.br/newsroom/company/nu-holdings-ltd-reports-third-quarter-2025-financial-results",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "tried",
+     "source": "Wikipedia, N26",
+     "url": "https://en.wikipedia.org/wiki/N26",
+     "basis": "measured",
+     "year": 2023
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, profit before tax against sales of Nubank",
+     "url": "https://companiesmarketcap.com/nu-holdings/operating-margin/",
+     "basis": "derived",
+     "year": 2025
+    },
+    {
+     "what": "threeBiggest",
+     "source": "World Bank, Global Financial Development, 2021",
+     "url": "https://api.worldbank.org/v2/country/all/indicator/GFDD.OI.01?format=json&date=2017:2022&per_page=2000&source=32",
+     "basis": "measured",
+     "year": 2021
+    }
+   ]
+  },
+  {
+   "id": "hsbc",
+   "kinds": [
+    "name",
+    "licence",
+    "leaving"
+   ],
+   "says": "holds a quarter of Hong Kong's savings, prints its banknotes",
+   "rivals": {
+    "n": 3,
+    "who": "Bank of China (Hong Kong), Standard Chartered, Citibank",
+    "share": 0.25,
+    "shareOf": "the savings in Hong Kong banks, 2025",
+    "shareBasis": "measured"
+   },
+   "years": 20,
+   "tried": "Eight app-only banks opened there from 2020; three years later they held 0.3% of savings",
+   "margin": [
+    [
+     2005,
+     0.344
+    ],
+    [
+     2015,
+     0.26
+    ],
+    [
+     2025,
+     0.421
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rules",
+    "what": "it must please Beijing and London at once"
+   },
+   "trend": 0,
+   "trendWhy": "after six years only two of the eight app banks earn anything",
+   "basis": "measured",
+   "source": "Hong Kong Monetary Authority, August 2024",
+   "url": "https://www.hkma.gov.hk/media/eng/doc/key-information/press-release/2024/20240806e3a1.pdf",
+   "year": 2024,
+   "threeBiggest": {
+    "share": 0.625,
+    "shareOf": "all that the banks of Hong Kong own, held by the three biggest, 2021"
+   },
+   "also": [
+    {
+     "what": "tried",
+     "source": "Hong Kong Monetary Authority, August 2024",
+     "url": "https://www.hkma.gov.hk/media/eng/doc/key-information/press-release/2024/20240806e3a1.pdf",
+     "basis": "measured",
+     "year": 2024
+    },
+    {
+     "what": "share",
+     "source": "HSBC Holdings, annual report 2025 (Form 20-F)",
+     "url": "https://www.sec.gov/Archives/edgar/data/1089113/000108911326000010/hsbc-20251231.htm",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, profit before tax against sales of HSBC",
+     "url": "https://companiesmarketcap.com/hsbc/operating-margin/",
+     "basis": "derived",
+     "year": 2025
+    },
+    {
+     "what": "threeBiggest",
+     "source": "World Bank, Global Financial Development, 2021",
+     "url": "https://api.worldbank.org/v2/country/all/indicator/GFDD.OI.01?format=json&date=2017:2022&per_page=2000&source=32",
+     "basis": "measured",
+     "year": 2021
+    },
+    {
+     "what": "trend",
+     "source": "The Asian Banker, 2026",
+     "url": "https://www.theasianbanker.com/updates-and-articles/hong-kong-digital-banks-losses-narrowed-to-192-million-in-2025",
+     "basis": "measured",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "revolut",
+   "kinds": [
+    "scale"
+   ],
+   "says": "one cheap app for money; others offer the same",
+   "rivals": {
+    "n": 4,
+    "who": "Monzo, Wise, N26, Nubank",
+    "share": 0.225,
+    "shareOf": "Britons over fourteen who have an account there, March 2026",
+    "shareBasis": "derived"
+   },
+   "years": 5,
+   "tried": "It asked Britain for a bank licence in 2021 and got the full one only in March 2026",
+   "margin": [
+    [
+     2024,
+     0.25
+    ],
+    [
+     2025,
+     0.283
+    ]
+   ],
+   "marginIs": "net",
+   "wears": {
+    "by": "rivals",
+    "what": "any bank can build such an app, and many have"
+   },
+   "trend": 1,
+   "trendWhy": "its licence of 2026 is a wall behind it now, no longer before it",
+   "basis": "derived",
+   "source": "RTÉ, 11 March 2026",
+   "url": "https://www.rte.ie/news/business/2026/0311/1562869-revolut-gets-uk-banking-licence",
+   "year": 2026,
+   "also": [
+    {
+     "what": "tried",
+     "source": "RTÉ, 11 March 2026",
+     "url": "https://www.rte.ie/news/business/2026/0311/1562869-revolut-gets-uk-banking-licence",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "tried: asked in 2021",
+     "source": "Wikipedia, Revolut",
+     "url": "https://en.wikipedia.org/wiki/Revolut",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "margin",
+     "source": "Wikipedia, Revolut: profit $1.0bn of $4bn in 2024, $1.7bn of $6bn in 2025",
+     "url": "https://en.wikipedia.org/wiki/Revolut",
+     "basis": "derived",
+     "year": 2025
+    },
+    {
+     "what": "share",
+     "source": "RTE, 11 March 2026: 13 million in Britain, of 57.7 million people over fourteen",
+     "url": "https://www.rte.ie/news/business/2026/0311/1562869-revolut-gets-uk-banking-licence",
+     "basis": "derived",
+     "year": 2026
+    },
+    {
+     "what": "share: people",
+     "source": "World Bank, people of 15 to 64 and older in Britain, 2025",
+     "url": "https://api.worldbank.org/v2/country/GBR/indicator/SP.POP.1564.TO?format=json&date=2023:2025",
+     "basis": "measured",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "sap",
+   "kinds": [
+    "leaving"
+   ],
+   "says": "holds big firms' books; tearing it out takes years",
+   "rivals": {
+    "n": 3,
+    "who": "Oracle, Microsoft, Workday",
+    "share": 0.066,
+    "shareOf": "what firms pay for programs that run their business, 2024",
+    "shareBasis": "judged"
+   },
+   "years": 15,
+   "tried": "Birmingham left SAP for Oracle: planned at £19m, £144m by 2026, and still not working",
+   "margin": [
+    [
+     2005,
+     0.273
+    ],
+    [
+     2015,
+     0.192
+    ],
+    [
+     2025,
+     0.279
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "technology",
+    "what": "AI helpers may do the work without its screens"
+   },
+   "trend": 0,
+   "trendWhy": "even its own move to the new version drags: 34 of 100 customers are done",
+   "basis": "measured",
+   "source": "The Register, 29 January 2026",
+   "url": "https://www.theregister.com/2026/01/29/birmingham_oracle_latest/",
+   "year": 2026,
+   "note": "A giant with a small slice: Oracle passed it by a hair in 2024, 6.63% against 6.57% of the trade. The moat is not size, it is the pain of leaving.",
+   "also": [
+    {
+     "what": "tried",
+     "source": "The Register, 29 January 2026",
+     "url": "https://www.theregister.com/2026/01/29/birmingham_oracle_latest/",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "trend",
+     "source": "SAPinsider, 2026",
+     "url": "https://sapinsider.org/map/2026-sap-s4hana-migration-cloud-ai-bottleneck/",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, profit before tax against sales of SAP",
+     "url": "https://companiesmarketcap.com/sap/operating-margin/",
+     "basis": "derived",
+     "year": 2025
+    },
+    {
+     "what": "share and note",
+     "source": "Apps Run The World, 2025, its own estimate of all makers",
+     "url": "https://www.appsruntheworld.com/oracle-surpasses-sap-to-become-no-1-erp-apps-provider",
+     "basis": "judged",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "prosus",
+   "kinds": [
+    "crowd"
+   ],
+   "says": "lives on a slice of Tencent bought cheaply in 2001",
+   "rivals": {
+    "n": 4,
+    "who": "Uber, Meituan, DoorDash, Rappi",
+    "share": 0.8,
+    "shareOf": "meals ordered by app in Brazil, by its iFood, before Meituan came in October 2025",
+    "shareBasis": "measured"
+   },
+   "years": 3,
+   "tried": "Its own firms kept 3 cents of each dollar in 2026; its Tencent slice brought more than all their sales",
+   "margin": [
+    [
+     2022,
+     -0.143
+    ],
+    [
+     2024,
+     -0.031
+    ],
+    [
+     2026,
+     0.033
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rivals",
+    "what": "China's Meituan brings billions to Brazil to take its food orders"
+   },
+   "trend": 0,
+   "trendWhy": "its own firms earned 3 cents of each dollar, then slipped below zero again by September 2026",
+   "basis": "derived",
+   "source": "StockAnalysis, yearly accounts of Prosus",
+   "url": "https://stockanalysis.com/quote/ams/PRX/financials/",
+   "year": 2026,
+   "also": [
+    {
+     "what": "margin",
+     "source": "StockAnalysis, yearly accounts of Prosus (profit divided by sales)",
+     "url": "https://stockanalysis.com/quote/ams/PRX/financials/",
+     "basis": "derived",
+     "year": 2026
+    },
+    {
+     "what": "share",
+     "source": "Wikipedia, iFood",
+     "url": "https://en.wikipedia.org/wiki/IFood",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "wears",
+     "source": "Wikipedia, Meituan",
+     "url": "https://en.wikipedia.org/wiki/Meituan",
+     "basis": "measured",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "naspers",
+   "kinds": [
+    "none"
+   ],
+   "says": "owns Prosus, which owns a slice of Tencent",
+   "rivals": {
+    "n": 3,
+    "who": "Amazon, Shein, Temu",
+    "share": 0.353,
+    "shareOf": "South Africa's online shoppers who use its Takealot, 2026",
+    "shareBasis": "measured"
+   },
+   "years": 3,
+   "tried": "Amazon opened in South Africa in 2024; its Takealot still has nearly three times Amazon's shoppers",
+   "margin": [
+    [
+     2022,
+     -0.125
+    ],
+    [
+     2024,
+     -0.028
+    ],
+    [
+     2026,
+     0.027
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rivals",
+    "what": "Amazon, Shein and Temu come for its South African shops"
+   },
+   "trend": 0,
+   "trendWhy": "Takealot grew 16% while Amazon opened next door, but hardly earns",
+   "basis": "measured",
+   "source": "WeeTracker, 26 November 2026",
+   "url": "https://weetracker.com/2026/11/26/takealot-fends-off-rivals-naspers-155-million-loss/",
+   "year": 2026,
+   "note": "What it earns comes from one purchase in May 2001: 46.5% of Tencent. Nobody can repeat that, and it is no moat.",
+   "also": [
+    {
+     "what": "share and tried",
+     "source": "WeeTracker, 26 November 2026",
+     "url": "https://weetracker.com/2026/11/26/takealot-fends-off-rivals-naspers-155-million-loss/",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "trend",
+     "source": "TechCentral, 25 November 2026",
+     "url": "https://techcentral.co.za/takealot-holds-ground-amazon-prime/288678/",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "margin",
+     "source": "StockAnalysis, yearly accounts of Naspers (profit divided by sales)",
+     "url": "https://stockanalysis.com/quote/jse/NPN/financials/",
+     "basis": "derived",
+     "year": 2026
+    },
+    {
+     "what": "note",
+     "source": "Wikipedia, Naspers",
+     "url": "https://en.wikipedia.org/wiki/Naspers",
+     "basis": "measured",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "mtn",
+   "kinds": [
+    "licence",
+    "scale"
+   ],
+   "says": "half of all Nigerian phone lines hang on its masts",
+   "rivals": {
+    "n": 2,
+    "who": "Airtel, Globacom",
+    "share": 0.518,
+    "shareOf": "mobile phone lines in Nigeria, July 2026",
+    "shareBasis": "measured"
+   },
+   "years": 12,
+   "tried": "Etisalat of the Gulf left Nigeria in 2017 with $1.2bn of debt; its network keeps under 2%",
+   "margin": [
+    [
+     2021,
+     0.284
+    ],
+    [
+     2023,
+     0.258
+    ],
+    [
+     2025,
+     0.314
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rules",
+    "what": "a falling naira and fines by the state"
+   },
+   "trend": 1,
+   "trendWhy": "keeps 31 cents of each dollar again, after 23 in 2024",
+   "basis": "measured",
+   "source": "Arise News, 2026",
+   "url": "https://www.arise.tv/mtn-crosses-100-million-subscribers-as-nigerias-telecoms-base-hits-195-million/",
+   "year": 2026,
+   "also": [
+    {
+     "what": "share and tried",
+     "source": "Arise News, 2026",
+     "url": "https://www.arise.tv/mtn-crosses-100-million-subscribers-as-nigerias-telecoms-base-hits-195-million/",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "tried: Etisalat",
+     "source": "Wikipedia, e&",
+     "url": "https://en.wikipedia.org/wiki/Etisalat_Nigeria",
+     "basis": "measured",
+     "year": 2017
+    },
+    {
+     "what": "margin",
+     "source": "StockAnalysis, yearly accounts of MTN (profit divided by sales)",
+     "url": "https://stockanalysis.com/quote/jse/MTN/financials/",
+     "basis": "derived",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "attijariwafa",
+   "kinds": [
+    "licence",
+    "name"
+   ],
+   "says": "Morocco's biggest bank, as the French banks go home",
+   "rivals": {
+    "n": 3,
+    "who": "Banque Populaire, Bank of Africa, CIH",
+    "share": 0.273,
+    "shareOf": "loans in Morocco, 2025",
+    "shareBasis": "measured"
+   },
+   "years": 20,
+   "tried": "Crédit Agricole, Société Générale and BNP Paribas have sold, or agreed to sell, their Moroccan banks since 2022",
+   "margin": [
+    [
+     2021,
+     0.248
+    ],
+    [
+     2023,
+     0.289
+    ],
+    [
+     2025,
+     0.34
+    ]
+   ],
+   "marginIs": "net",
+   "wears": {
+    "by": "technology",
+    "what": "paying by phone could loosen the hold on free savings"
+   },
+   "trend": 1,
+   "trendWhy": "the French rivals sold out and left",
+   "basis": "measured",
+   "source": "Attijariwafa bank, results 2025",
+   "url": "https://ir.attijariwafabank.com/static-files/77d57ec7-c2c9-4aa1-b3ff-f9e0aa08a1a7",
+   "year": 2026,
+   "threeBiggest": {
+    "share": 0.665,
+    "shareOf": "all that the banks of Morocco own, held by the three biggest, 2021"
+   },
+   "also": [
+    {
+     "what": "share",
+     "source": "Attijariwafa bank, results 2025",
+     "url": "https://ir.attijariwafabank.com/static-files/77d57ec7-c2c9-4aa1-b3ff-f9e0aa08a1a7",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "tried",
+     "source": "Bladi.net",
+     "url": "https://en.bladi.net/french-banking-giants-exit-morocco-reshaping-financial-landscape,113584.html",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "tried: BNP",
+     "source": "Morocco World News, April 2026",
+     "url": "https://www.moroccoworldnews.com/2026/04/289352/bnp-paribas-exits-moroccos-bmci-sells-67-stake-to-holmarcom/",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "margin",
+     "source": "StockAnalysis, yearly accounts of Attijariwafa bank (profit divided by sales)",
+     "url": "https://stockanalysis.com/quote/cbse/ATW/financials/",
+     "basis": "derived",
+     "year": 2025
+    },
+    {
+     "what": "threeBiggest",
+     "source": "World Bank, Global Financial Development, 2021",
+     "url": "https://api.worldbank.org/v2/country/all/indicator/GFDD.OI.01?format=json&date=2017:2022&per_page=2000&source=32",
+     "basis": "measured",
+     "year": 2021
+    }
+   ]
+  },
+  {
+   "id": "safaricom",
+   "kinds": [
+    "crowd",
+    "leaving"
+   ],
+   "says": "nearly all Kenya pays by M-PESA, so everyone needs it",
+   "rivals": {
+    "n": 1,
+    "who": "Airtel",
+    "share": 0.883,
+    "shareOf": "Kenya's money accounts on phones, September 2026",
+    "shareBasis": "measured"
+   },
+   "years": 10,
+   "tried": "From 2023 to 2026 Airtel's rival money service grew from 3 to 12 of 100 accounts",
+   "margin": [
+    [
+     2022,
+     0.37
+    ],
+    [
+     2024,
+     0.23
+    ],
+    [
+     2026,
+     0.378
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rivals",
+    "what": "Airtel Money grows, and new rules may tie the two together"
+   },
+   "trend": -1,
+   "trendWhy": "from 97 to 88 of every 100 money accounts since 2023",
+   "basis": "measured",
+   "source": "TechTrends KE, 19 December 2026",
+   "url": "https://techtrendske.co.ke/2026/12/19/mobile-money-subscriptions-kenya/",
+   "year": 2026,
+   "note": "Its share of phone lines still grows (69.8% in June 2026); it is the money that slips away.",
+   "also": [
+    {
+     "what": "share, tried and trend",
+     "source": "TechTrends KE, 19 December 2026",
+     "url": "https://techtrendske.co.ke/2026/12/19/mobile-money-subscriptions-kenya/",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "margin",
+     "source": "StockAnalysis, yearly accounts of Safaricom (profit divided by sales)",
+     "url": "https://stockanalysis.com/quote/nase/SCOM/financials/",
+     "basis": "derived",
+     "year": 2026
+    },
+    {
+     "what": "note",
+     "source": "Business Daily, 20 September 2026",
+     "url": "https://www.businessdailyafrica.com/bd/corporate/companies/safaricom-widens-mobile-market-lead-over-airtel-11144866",
+     "basis": "measured",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "kyivstar",
+   "kinds": [
+    "licence",
+    "scale"
+   ],
+   "says": "Ukraine's biggest phone network, kept alive through a war",
+   "rivals": {
+    "n": 2,
+    "who": "Vodafone Ukraine, lifecell",
+    "share": 0.47,
+    "shareOf": "mobile phone lines in Ukraine, June 2025",
+    "shareBasis": "measured"
+   },
+   "years": 10,
+   "tried": "Russian hackers wrecked its network in December 2023; it came back and still leads",
+   "margin": [
+    [
+     2023,
+     0.396
+    ],
+    [
+     2024,
+     0.383
+    ],
+    [
+     2025,
+     0.385
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "environment",
+    "what": "war: masts destroyed, power cut, millions of people gone abroad"
+   },
+   "trend": 0,
+   "trendWhy": "fewer lines (21.8 million) but 29% more sales in the first half of 2026",
+   "basis": "measured",
+   "source": "Wikipedia, Kyivstar",
+   "url": "https://en.wikipedia.org/wiki/Kyivstar",
+   "year": 2026,
+   "also": [
+    {
+     "what": "tried",
+     "source": "Wikipedia, Kyivstar",
+     "url": "https://en.wikipedia.org/wiki/Kyivstar",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "trend",
+     "source": "The New Voice of Ukraine, 31 July 2026",
+     "url": "https://english.nv.ua/business/kyivstar-boosts-first-half-net-profit-36-1-to-uah-7-1-billion-50628716.html",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "margin",
+     "source": "StockAnalysis, yearly accounts of Kyivstar (profit divided by sales)",
+     "url": "https://stockanalysis.com/stocks/kyiv/financials/",
+     "basis": "derived",
+     "year": 2025
+    },
+    {
+     "what": "share",
+     "source": "TeleGeography, 2025",
+     "url": "https://resources.telegeography.com/ukraines-telecom-market-explained",
+     "basis": "measured",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "qnb",
+   "kinds": [
+    "licence"
+   ],
+   "says": "the state owns half of it and banks with it",
+   "rivals": {
+    "n": 2,
+    "who": "Qatar Islamic Bank, Commercial Bank of Qatar",
+    "share": 0.55,
+    "shareOf": "bank loans in Qatar, March 2025",
+    "shareBasis": "measured"
+   },
+   "years": 20,
+   "tried": "No other bank there comes near it: more than half of all loans are its own",
+   "margin": [
+    [
+     2006,
+     0.564
+    ],
+    [
+     2015,
+     0.763
+    ],
+    [
+     2025,
+     0.5
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "environment",
+    "what": "war with Iran shook the gas trade that fills its vaults"
+   },
+   "trend": 0,
+   "trendWhy": "the state stands behind it as before",
+   "basis": "measured",
+   "source": "Oxford Business Group, Qatar 2026",
+   "url": "https://oxfordbusinessgroup.com/reports/qatar/2026-report/banking/growth-drivers-regulatory-strength-and-digital-transformation-efforts-support-diversification-and-long-term-expansion-overview/",
+   "year": 2026,
+   "threeBiggest": {
+    "share": 0.966,
+    "shareOf": "all that the banks of Qatar own, held by the three biggest, 2021"
+   },
+   "also": [
+    {
+     "what": "share",
+     "source": "Oxford Business Group, Qatar 2026",
+     "url": "https://oxfordbusinessgroup.com/reports/qatar/2026-report/banking/growth-drivers-regulatory-strength-and-digital-transformation-efforts-support-diversification-and-long-term-expansion-overview/",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, profit before tax against sales of QNB",
+     "url": "https://companiesmarketcap.com/qnb-qatar-national-bank/operating-margin/",
+     "basis": "derived",
+     "year": 2025
+    },
+    {
+     "what": "wears",
+     "source": "Oxford Business Group, Qatar 2026",
+     "url": "https://oxfordbusinessgroup.com/reports/qatar/2026-report/banking/growth-drivers-regulatory-strength-and-digital-transformation-efforts-support-diversification-and-long-term-expansion-overview/",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "threeBiggest",
+     "source": "World Bank, Global Financial Development, 2021",
+     "url": "https://api.worldbank.org/v2/country/all/indicator/GFDD.OI.01?format=json&date=2017:2022&per_page=2000&source=32",
+     "basis": "measured",
+     "year": 2021
+    }
+   ]
+  },
+  {
+   "id": "al-rajhi",
+   "kinds": [
+    "name",
+    "licence"
+   ],
+   "says": "millions leave savings here and ask for no interest",
+   "rivals": {
+    "n": 3,
+    "who": "Saudi National Bank, Alinma, Riyad Bank",
+    "share": 0.228,
+    "shareOf": "bank loans in Saudi Arabia, end of 2025",
+    "shareBasis": "measured"
+   },
+   "years": 12,
+   "tried": "65 of 100 riyals saved here cost it almost nothing (2026); at its rival Saudi Fransi under 43",
+   "margin": [
+    [
+     2006,
+     0.768
+    ],
+    [
+     2015,
+     0.519
+    ],
+    [
+     2025,
+     0.71
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rivals",
+    "what": "savers now ask for a return, and move money to paid accounts"
+   },
+   "trend": -1,
+   "trendWhy": "its almost free savings fell from 70 to 65 of every 100 riyals within a year",
+   "basis": "measured",
+   "source": "First Abu Dhabi Bank research, 2026",
+   "url": "https://fabsresearch.bankfab.com/ResearchPortal/Download/Index/1426",
+   "year": 2026,
+   "note": "Faith is the moat: many savers here want no interest, so the bank gets its raw material almost free. Saudi National Bank does even better: 73 of 100.",
+   "threeBiggest": {
+    "share": 0.731,
+    "shareOf": "all that the banks of Saudi Arabia own, held by the three biggest, 2021"
+   },
+   "also": [
+    {
+     "what": "share and tried",
+     "source": "First Abu Dhabi Bank research, 2026",
+     "url": "https://fabsresearch.bankfab.com/ResearchPortal/Download/Index/1426",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "trend",
+     "source": "Argaam, 2026",
+     "url": "https://www.argaam.com/en/article/articledetail/id/1955163",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, profit before tax against sales of Al Rajhi Bank",
+     "url": "https://companiesmarketcap.com/al-rajhi-bank/operating-margin/",
+     "basis": "derived",
+     "year": 2025
+    },
+    {
+     "what": "threeBiggest",
+     "source": "World Bank, Global Financial Development, 2021",
+     "url": "https://api.worldbank.org/v2/country/all/indicator/GFDD.OI.01?format=json&date=2017:2022&per_page=2000&source=32",
+     "basis": "measured",
+     "year": 2021
+    },
+    {
+     "what": "trend",
+     "source": "Al Rajhi Bank, annual report: 70.4 of 100 on 1 January 2025; FAB Securities: about 65 a year later",
+     "url": "https://www.alrajhibank.com.sa/ir25/context/value_creation_model.html",
+     "basis": "derived",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "sberbank",
+   "kinds": [
+    "licence",
+    "name"
+   ],
+   "says": "the state's own bank: half of all loans to families",
+   "rivals": {
+    "n": 3,
+    "who": "VTB, Alfa-Bank, T-Bank",
+    "share": 0.5,
+    "shareOf": "bank loans to Russian households, 2026",
+    "shareBasis": "measured"
+   },
+   "years": 20,
+   "tried": "T-Bank, begun in 2006 without branches, has 55 million customers; Sber still gives half of all family loans",
+   "margin": [
+    [
+     2021,
+     0.508
+    ],
+    [
+     2022,
+     0.174
+    ],
+    [
+     2025,
+     0.443
+    ]
+   ],
+   "marginIs": "net",
+   "wears": {
+    "by": "rules",
+    "what": "war, sanctions and a state that needs money"
+   },
+   "trend": 0,
+   "trendWhy": "Western rivals left; the state asks for more in return",
+   "basis": "measured",
+   "source": "Sberbank, first quarter 2026, Quartr",
+   "url": "https://quartr.com/events/sberbank-of-russia-sber-q1-2026_F6WnBO0D",
+   "year": 2026,
+   "threeBiggest": {
+    "share": 0.504,
+    "shareOf": "all that the banks of Russia own, held by the three biggest, 2021"
+   },
+   "also": [
+    {
+     "what": "tried: 55.4 million customers of the whole T group at the end of May 2026",
+     "source": "T-Technologies, monthly report, in Smart-Lab",
+     "url": "https://smart-lab.ru/banki/tinkoff",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "share",
+     "source": "Sberbank, first quarter 2026, Quartr",
+     "url": "https://quartr.com/events/sberbank-of-russia-sber-q1-2026_F6WnBO0D",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "note: record profit",
+     "source": "StockAnalysis, yearly accounts of Sberbank",
+     "url": "https://stockanalysis.com/quote/moex/SBER/financials/",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "margin",
+     "source": "StockAnalysis, yearly accounts of Sberbank (profit divided by sales)",
+     "url": "https://stockanalysis.com/quote/moex/SBER/financials/",
+     "basis": "derived",
+     "year": 2025
+    },
+    {
+     "what": "threeBiggest",
+     "source": "World Bank, Global Financial Development, 2021",
+     "url": "https://api.worldbank.org/v2/country/all/indicator/GFDD.OI.01?format=json&date=2017:2022&per_page=2000&source=32",
+     "basis": "measured",
+     "year": 2021
+    },
+    {
+     "what": "tried: founded in 2006; no branches until 2024",
+     "source": "Wikipedia, T-Bank",
+     "url": "https://en.wikipedia.org/wiki/T-Bank",
+     "basis": "measured",
+     "year": 2026
+    }
+   ],
+   "note": "Shut out of the West in 2022, it earned a record 1.66 trillion roubles in 2025."
+  },
+  {
+   "id": "hdfc-bank",
+   "kinds": [
+    "scale",
+    "name",
+    "licence"
+   ],
+   "says": "a ninth of India's savings in a twentieth of branches",
+   "rivals": {
+    "n": 3,
+    "who": "State Bank of India, ICICI Bank, Axis Bank",
+    "share": 0.11,
+    "shareOf": "bank savings in India, 2025",
+    "shareBasis": "measured"
+   },
+   "years": 15,
+   "tried": "Paytm, India's payment app, opened a bank in 2017; the central bank took its licence in 2026",
+   "margin": [
+    [
+     2005,
+     0.402
+    ],
+    [
+     2015,
+     0.487
+    ],
+    [
+     2026,
+     0.376
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rivals",
+    "what": "savers move their money into shares and funds"
+   },
+   "trend": 0,
+   "trendWhy": "its share of savings grew, its margin shrank after a great merger",
+   "basis": "measured",
+   "source": "Business Standard, 14 July 2025",
+   "url": "https://www.business-standard.com/finance/news/hdfc-bank-lower-cd-ratio-strong-deposit-growth-jagdishan-125071400793_1.html",
+   "year": 2025,
+   "threeBiggest": {
+    "share": 0.409,
+    "shareOf": "all that the banks of India own, held by the three biggest, 2021"
+   },
+   "also": [
+    {
+     "what": "share",
+     "source": "Business Standard, 14 July 2025",
+     "url": "https://www.business-standard.com/finance/news/hdfc-bank-lower-cd-ratio-strong-deposit-growth-jagdishan-125071400793_1.html",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "tried",
+     "source": "Wikipedia, Paytm Payments Bank",
+     "url": "https://en.wikipedia.org/wiki/Paytm_Payments_Bank",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, profit before tax against sales of HDFC Bank",
+     "url": "https://companiesmarketcap.com/hdfc-bank/operating-margin/",
+     "basis": "derived",
+     "year": 2026
+    },
+    {
+     "what": "threeBiggest",
+     "source": "World Bank, Global Financial Development, 2021",
+     "url": "https://api.worldbank.org/v2/country/all/indicator/GFDD.OI.01?format=json&date=2017:2022&per_page=2000&source=32",
+     "basis": "measured",
+     "year": 2021
+    }
+   ]
+  },
+  {
+   "id": "bharti-airtel",
+   "kinds": [
+    "licence",
+    "scale"
+   ],
+   "says": "one of only two healthy phone networks in India",
+   "rivals": {
+    "n": 3,
+    "who": "Jio, Vodafone Idea, BSNL",
+    "share": 0.381,
+    "shareOf": "mobile phone lines in India, October 2026",
+    "shareBasis": "measured"
+   },
+   "years": 8,
+   "tried": "Jio gave calls away from 2016: rivals went broke or merged, Airtel nearly bled out but lived",
+   "margin": [
+    [
+     2005,
+     0.195
+    ],
+    [
+     2020,
+     -0.545
+    ],
+    [
+     2026,
+     0.214
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "technology",
+    "what": "satellites and Jio both want its best customers"
+   },
+   "trend": 1,
+   "trendWhy": "four in ten lines and rising prices, since only two firms there can still invest",
+   "basis": "measured",
+   "source": "TelecomTalk on TRAI, 2 December 2026",
+   "url": "https://telecomtalk.info/jio-airtel-vi-bsnl-users-oct2026-trai/1014648/",
+   "year": 2026,
+   "also": [
+    {
+     "what": "share",
+     "source": "TelecomTalk on TRAI, 2 December 2026",
+     "url": "https://telecomtalk.info/jio-airtel-vi-bsnl-users-oct2026-trai/1014648/",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "tried",
+     "source": "Wikipedia, Jio",
+     "url": "https://en.wikipedia.org/wiki/Jio",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, profit before tax against sales of Bharti Airtel",
+     "url": "https://companiesmarketcap.com/bharti-airtel/operating-margin/",
+     "basis": "derived",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "tcs",
+   "kinds": [
+    "scale",
+    "know-how"
+   ],
+   "says": "over half a million trained people at Indian wages",
+   "rivals": {
+    "n": 4,
+    "who": "Infosys, HCLTech, Accenture, Cognizant",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 6,
+   "tried": "Many copied it, and it still keeps a quarter of each dollar after twenty years",
+   "margin": [
+    [
+     2005,
+     0.27
+    ],
+    [
+     2015,
+     0.278
+    ],
+    [
+     2026,
+     0.245
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "technology",
+    "what": "AI writes the plain code that its armies were paid for"
+   },
+   "trend": -1,
+   "trendWhy": "sales shrank 2.4% in the year to March 2026",
+   "basis": "measured",
+   "source": "Business Today, 9 April 2026",
+   "url": "https://www.businesstoday.in/markets/stocks/story/tcs-q4-results-2026-key-takeaways-quarterly-earnings-highlights-524896-2026-04-09",
+   "year": 2026,
+   "also": [
+    {
+     "what": "says and trend",
+     "source": "Business Today, 9 April 2026",
+     "url": "https://www.businesstoday.in/markets/stocks/story/tcs-q4-results-2026-key-takeaways-quarterly-earnings-highlights-524896-2026-04-09",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, profit before tax against sales of TCS",
+     "url": "https://companiesmarketcap.com/tata-consultancy-services/operating-margin/",
+     "basis": "derived",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "grameenphone",
+   "kinds": [
+    "scale",
+    "licence"
+   ],
+   "says": "nearly half of Bangladesh's phone lines hang on its masts",
+   "rivals": {
+    "n": 2,
+    "who": "Robi, Banglalink",
+    "share": 0.454,
+    "shareOf": "mobile phone lines in Bangladesh, October 2026",
+    "shareBasis": "derived"
+   },
+   "years": 10,
+   "tried": "Citycell, the country's first phone company, went bankrupt and was switched off in 2016",
+   "margin": [
+    [
+     2021,
+     0.461
+    ],
+    [
+     2023,
+     0.409
+    ],
+    [
+     2025,
+     0.356
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rules",
+    "what": "stricter rules, and people keep fewer second phone lines"
+   },
+   "trend": -1,
+   "trendWhy": "keeps ten cents less of each dollar than in 2021",
+   "basis": "derived",
+   "source": "AMTOB on the regulator, October 2026",
+   "url": "https://www.amtob.org.bd/home/industrystatics",
+   "year": 2026,
+   "also": [
+    {
+     "what": "share",
+     "source": "AMTOB on the regulator: 87.22 of 191.95 million",
+     "url": "https://www.amtob.org.bd/home/industrystatics",
+     "basis": "derived",
+     "year": 2026
+    },
+    {
+     "what": "tried",
+     "source": "Wikipedia, Citycell",
+     "url": "https://en.wikipedia.org/wiki/Citycell",
+     "basis": "measured",
+     "year": 2016
+    },
+    {
+     "what": "margin",
+     "source": "StockAnalysis, yearly accounts of Grameenphone (profit divided by sales)",
+     "url": "https://stockanalysis.com/quote/dse/GP/financials/",
+     "basis": "derived",
+     "year": 2025
+    },
+    {
+     "what": "wears",
+     "source": "The Financial Express, 2026",
+     "url": "https://thefinancialexpress.com.bd/trade/both-mobile-internet-subscriber-bases-rebound-in-march",
+     "basis": "measured",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "icbc",
+   "kinds": [
+    "licence",
+    "scale"
+   ],
+   "says": "the state owns it, and picks who may compete",
+   "rivals": {
+    "n": 4,
+    "who": "China Construction Bank, Agricultural Bank, Bank of China, Ant",
+    "share": 0.116,
+    "shareOf": "all that China's banks own, autumn 2026",
+    "shareBasis": "derived"
+   },
+   "years": 20,
+   "tried": "Ant, maker of Alipay, was stopped two days before its $34.5bn share sale in 2020",
+   "margin": [
+    [
+     2021,
+     0.515
+    ],
+    [
+     2023,
+     0.531
+    ],
+    [
+     2025,
+     0.534
+    ]
+   ],
+   "marginIs": "net",
+   "wears": {
+    "by": "rules",
+    "what": "the state orders cheap loans: the gain on lending is at a record low"
+   },
+   "trend": -1,
+   "trendWhy": "the gain on lending fell to 1.4% in March 2026, the lowest on record",
+   "basis": "measured",
+   "source": "Caixin, 18 May 2026",
+   "url": "https://www.caixinglobal.com/2026-05-18/chinese-banks-net-interest-margin-hits-record-low-102444983.html",
+   "year": 2026,
+   "note": "Deep, but the owner of the moat is the state, and it drinks from it.",
+   "threeBiggest": {
+    "share": 0.383,
+    "shareOf": "all that the banks of China own, held by the three biggest, 2021"
+   },
+   "also": [
+    {
+     "what": "trend and wears",
+     "source": "Caixin, 18 May 2026",
+     "url": "https://www.caixinglobal.com/2026-05-18/chinese-banks-net-interest-margin-hits-record-low-102444983.html",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "tried",
+     "source": "Wikipedia, Ant Group",
+     "url": "https://en.wikipedia.org/wiki/Ant_Group",
+     "basis": "measured",
+     "year": 2020
+    },
+    {
+     "what": "margin",
+     "source": "StockAnalysis, yearly accounts of ICBC (profit divided by sales)",
+     "url": "https://stockanalysis.com/quote/hkg/1398/financials/",
+     "basis": "derived",
+     "year": 2025
+    },
+    {
+     "what": "threeBiggest",
+     "source": "World Bank, Global Financial Development, 2021",
+     "url": "https://api.worldbank.org/v2/country/all/indicator/GFDD.OI.01?format=json&date=2017:2022&per_page=2000&source=32",
+     "basis": "measured",
+     "year": 2021
+    },
+    {
+     "what": "share",
+     "source": "CompaniesMarketCap: $8.624tn at the end of September 2026, at 6.70 yuan",
+     "url": "https://companiesmarketcap.com/icbc/total-assets/",
+     "basis": "derived",
+     "year": 2026
+    },
+    {
+     "what": "share: all banks",
+     "source": "Trading Economics on the People's Bank of China: 498tn yuan in October 2026",
+     "url": "https://tradingeconomics.com/china/banks-balance-sheet",
+     "basis": "measured",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "tencent",
+   "kinds": [
+    "crowd",
+    "leaving"
+   ],
+   "says": "nearly all China chats, pays and plays in one app",
+   "rivals": {
+    "n": 3,
+    "who": "ByteDance, Alibaba, NetEase",
+    "share": 0.468,
+    "shareOf": "all money spent on video games in China, 2025",
+    "shareBasis": "derived"
+   },
+   "years": 20,
+   "tried": "ByteDance, TikTok's owner, launched a chat app in 2019 and had to take it down",
+   "margin": [
+    [
+     2005,
+     0.306
+    ],
+    [
+     2015,
+     0.352
+    ],
+    [
+     2025,
+     0.369
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rules",
+    "what": "the state limits play hours and can stop new games"
+   },
+   "trend": 0,
+   "trendWhy": "short films take time from it, but few leave the chat",
+   "basis": "measured",
+   "source": "South China Morning Post, 2021",
+   "url": "https://www.scmp.com/tech/big-tech/article/3159501/tiktok-owner-bytedance-kills-chat-app-feiliao-sign-business",
+   "year": 2021,
+   "also": [
+    {
+     "what": "tried",
+     "source": "South China Morning Post, 2021",
+     "url": "https://www.scmp.com/tech/big-tech/article/3159501/tiktok-owner-bytedance-kills-chat-app-feiliao-sign-business",
+     "basis": "measured",
+     "year": 2021
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, profit before tax against sales of Tencent",
+     "url": "https://companiesmarketcap.com/tencent/operating-margin/",
+     "basis": "derived",
+     "year": 2025
+    },
+    {
+     "what": "share",
+     "source": "KrASIA on Tencent: 164.2bn yuan of games sold at home, of 350.8bn",
+     "url": "https://kr-asia.com/tencent-says-ai-will-reshape-games-but-evergreen-titles-still-drive-the-business",
+     "basis": "derived",
+     "year": 2026
+    },
+    {
+     "what": "share: all games in China",
+     "source": "China Daily, 19 December 2025: 350.79bn yuan",
+     "url": "https://www.chinadaily.com.cn/a/202512/19/WS69454c69a310d6866eb2f917.html",
+     "basis": "measured",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "ccb",
+   "kinds": [
+    "licence",
+    "scale"
+   ],
+   "says": "one of four state giants that hold China's savings",
+   "rivals": {
+    "n": 3,
+    "who": "ICBC, Agricultural Bank, Bank of China",
+    "share": 0.095,
+    "shareOf": "all that China's banks own, 2026",
+    "shareBasis": "derived"
+   },
+   "years": 20,
+   "tried": "Bank of America bought 9% of it for $3bn in 2005 and had sold everything by 2013",
+   "margin": [
+    [
+     2005,
+     0.435
+    ],
+    [
+     2015,
+     0.493
+    ],
+    [
+     2025,
+     0.5
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "environment",
+    "what": "homes lose value, and home loans were its great business"
+   },
+   "trend": -1,
+   "trendWhy": "the gain on lending in China fell to 1.4% in March 2026, the lowest on record",
+   "basis": "measured",
+   "source": "Wikipedia, China Construction Bank",
+   "url": "https://en.wikipedia.org/wiki/China_Construction_Bank",
+   "year": 2013,
+   "threeBiggest": {
+    "share": 0.383,
+    "shareOf": "all that the banks of China own, held by the three biggest, 2021"
+   },
+   "also": [
+    {
+     "what": "trend",
+     "source": "Caixin, 18 May 2026",
+     "url": "https://www.caixinglobal.com/2026-05-18/chinese-banks-net-interest-margin-hits-record-low-102444983.html",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "tried",
+     "source": "Wikipedia, China Construction Bank",
+     "url": "https://en.wikipedia.org/wiki/China_Construction_Bank",
+     "basis": "measured",
+     "year": 2013
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, profit before tax against sales of China Construction Bank",
+     "url": "https://companiesmarketcap.com/china-construction-bank/operating-margin/",
+     "basis": "derived",
+     "year": 2025
+    },
+    {
+     "what": "threeBiggest",
+     "source": "World Bank, Global Financial Development, 2021",
+     "url": "https://api.worldbank.org/v2/country/all/indicator/GFDD.OI.01?format=json&date=2017:2022&per_page=2000&source=32",
+     "basis": "measured",
+     "year": 2021
+    },
+    {
+     "what": "share",
+     "source": "CompaniesMarketCap: $6.966tn at the end of June 2026, at 6.79 yuan",
+     "url": "https://companiesmarketcap.com/china-construction-bank/total-assets/",
+     "basis": "derived",
+     "year": 2026
+    },
+    {
+     "what": "share: all banks",
+     "source": "Trading Economics on the People's Bank of China: 498tn yuan in October 2026",
+     "url": "https://tradingeconomics.com/china/banks-balance-sheet",
+     "basis": "measured",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "aia",
+   "kinds": [
+    "name",
+    "leaving",
+    "licence"
+   ],
+   "says": "families keep paying for cover its agents sold years ago",
+   "rivals": {
+    "n": 4,
+    "who": "Prudential, Manulife, Ping An, FWD",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 15,
+   "tried": "FWD, backed by a Hong Kong fortune, began in 2013 and made its first yearly profit in 2024",
+   "margin": [
+    [
+     2023,
+     0.191
+    ],
+    [
+     2024,
+     0.304
+    ],
+    [
+     2025,
+     0.238
+    ]
+   ],
+   "marginIs": "net",
+   "wears": {
+    "by": "rules",
+    "what": "China limits what visitors may buy in Hong Kong"
+   },
+   "trend": 0,
+   "trendWhy": "sales up by a third from 2023 to 2025, at about the same gain",
+   "basis": "derived",
+   "source": "StockAnalysis, yearly accounts of AIA",
+   "url": "https://stockanalysis.com/quote/hkg/1299/financials/",
+   "year": 2025,
+   "also": [
+    {
+     "what": "margin",
+     "source": "StockAnalysis, yearly accounts of AIA (profit divided by sales)",
+     "url": "https://stockanalysis.com/quote/hkg/1299/financials/",
+     "basis": "derived",
+     "year": 2025
+    },
+    {
+     "what": "tried",
+     "source": "Insurance Business, 13 March 2025",
+     "url": "https://www.insurancebusinessmag.com/asia/news/life-insurance/fwd-group-achieves-first-ifrs-17-net-profit-528330.aspx",
+     "basis": "measured",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "dbs",
+   "kinds": [
+    "name",
+    "licence"
+   ],
+   "says": "Singapore's old state bank, where nearly everyone saves",
+   "rivals": {
+    "n": 4,
+    "who": "OCBC, UOB, GXS, Trust Bank",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 20,
+   "tried": "Four of five app-only banks lost S$291m in 2025; Trust, the biggest, holds S$4bn, DBS S$610bn",
+   "margin": [
+    [
+     2005,
+     0.288
+    ],
+    [
+     2015,
+     0.488
+    ],
+    [
+     2025,
+     0.568
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "technology",
+    "what": "digital money and apps could split savings from the bank"
+   },
+   "trend": 0,
+   "trendWhy": "new banks grow but still lose money",
+   "basis": "derived",
+   "source": "Fintech News Singapore, 2026",
+   "url": "https://fintechnews.sg/136072/digital-banking-news-singapore/singapore-digital-bank-profit-fy2025/",
+   "year": 2026,
+   "threeBiggest": {
+    "share": 0.808,
+    "shareOf": "all that the banks of Singapore own, held by the three biggest, 2021"
+   },
+   "note": "First in Singapore's savings by its own words; it gives no number.",
+   "also": [
+    {
+     "what": "tried: app banks",
+     "source": "Fintech News Singapore: S$132m, S$55.6m, S$53.5m and S$49.8m added up",
+     "url": "https://fintechnews.sg/136072/digital-banking-news-singapore/singapore-digital-bank-profit-fy2025/",
+     "basis": "derived",
+     "year": 2026
+    },
+    {
+     "what": "tried: DBS",
+     "source": "DBS, annual report 2025",
+     "url": "https://www.dbs.com/annualreports/2025/i/pdf/dbs-ar-2025.pdf",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, profit before tax against sales of DBS",
+     "url": "https://companiesmarketcap.com/dbs/operating-margin/",
+     "basis": "derived",
+     "year": 2025
+    },
+    {
+     "what": "threeBiggest",
+     "source": "World Bank, Global Financial Development, 2021",
+     "url": "https://api.worldbank.org/v2/country/all/indicator/GFDD.OI.01?format=json&date=2017:2022&per_page=2000&source=32",
+     "basis": "measured",
+     "year": 2021
+    },
+    {
+     "what": "note",
+     "source": "DBS, annual report 2025, page 40",
+     "url": "https://www.dbs.com/annualreports/2025/i/pdf/dbs-ar-2025.pdf",
+     "basis": "measured",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "sea",
+   "kinds": [
+    "scale",
+    "crowd"
+   ],
+   "says": "half of South-East Asia's online shopping, and its own vans",
+   "rivals": {
+    "n": 2,
+    "who": "TikTok Shop, Lazada",
+    "share": 0.53,
+    "shareOf": "online shopping on platforms in South-East Asia, 2025",
+    "shareBasis": "measured"
+   },
+   "years": 4,
+   "tried": "TikTok Shop, with the Tokopedia it bought, sold two thirds as much in 2025",
+   "margin": [
+    [
+     2015,
+     -0.299
+    ],
+    [
+     2020,
+     -0.311
+    ],
+    [
+     2025,
+     0.101
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rivals",
+    "what": "TikTok Shop turns watching into buying"
+   },
+   "trend": -1,
+   "trendWhy": "in Vietnam from 61% to 56% in two years, while TikTok Shop went from 24% to 41%",
+   "basis": "measured",
+   "source": "Momentum Works, 2026",
+   "url": "https://thelowdown.momentum.asia/new-report-southeast-asias-platform-ecommerce-reaches-us157-6b-in-2025-with-top-platforms-expanding-share-to-98-8/",
+   "year": 2026,
+   "also": [
+    {
+     "what": "share and tried",
+     "source": "Momentum Works, 2026",
+     "url": "https://thelowdown.momentum.asia/new-report-southeast-asias-platform-ecommerce-reaches-us157-6b-in-2025-with-top-platforms-expanding-share-to-98-8/",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "trend",
+     "source": "KrASIA, 2026",
+     "url": "https://kr-asia.com/tiktok-shop-narrows-the-gap-with-shopee-in-southeast-asias-e-commerce-market",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, profit before tax against sales of Sea",
+     "url": "https://companiesmarketcap.com/sea/operating-margin/",
+     "basis": "derived",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "bca",
+   "kinds": [
+    "leaving",
+    "name"
+   ],
+   "says": "millions park wages and shop money here for almost nothing",
+   "rivals": {
+    "n": 4,
+    "who": "Mandiri, BRI, BNI, SeaBank",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 15,
+   "tried": "SeaBank, Indonesia's biggest app bank, holds Rp42tn of savings; BCA holds Rp1,246tn (2026)",
+   "margin": [
+    [
+     2006,
+     0.518
+    ],
+    [
+     2015,
+     0.465
+    ],
+    [
+     2025,
+     0.623
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "technology",
+    "what": "a state code lets any wallet pay in any shop"
+   },
+   "trend": 1,
+   "trendWhy": "85 of 100 rupiah saved here cost it almost nothing, up from 83 a year before",
+   "basis": "measured",
+   "source": "Kontan, 2026",
+   "url": "https://keuangan.kontan.co.id/news/porsi-casa-bca-melejit-tembus-8497-dpk-per-april-2026",
+   "year": 2026,
+   "threeBiggest": {
+    "share": 0.433,
+    "shareOf": "all that the banks of Indonesia own, held by the three biggest, 2021"
+   },
+   "also": [
+    {
+     "what": "tried and trend",
+     "source": "Kontan, 2026",
+     "url": "https://keuangan.kontan.co.id/news/porsi-casa-bca-melejit-tembus-8497-dpk-per-april-2026",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "tried: SeaBank",
+     "source": "Katadata, 2026",
+     "url": "https://katadata.co.id/infografik/6a8fe8e301a6a/adu-kinerja-bank-digital-siapa-paling-sehat",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, profit before tax against sales of BCA",
+     "url": "https://companiesmarketcap.com/bank-central-asia/operating-margin/",
+     "basis": "derived",
+     "year": 2025
+    },
+    {
+     "what": "threeBiggest",
+     "source": "World Bank, Global Financial Development, 2021",
+     "url": "https://api.worldbank.org/v2/country/all/indicator/GFDD.OI.01?format=json&date=2017:2022&per_page=2000&source=32",
+     "basis": "measured",
+     "year": 2021
+    }
+   ]
+  },
+  {
+   "id": "commonwealth-bank",
+   "kinds": [
+    "scale",
+    "licence",
+    "leaving"
+   ],
+   "says": "a quarter of Australia's home loans, and wages paid in",
+   "rivals": {
+    "n": 4,
+    "who": "Westpac, NAB, ANZ, Macquarie",
+    "share": 0.254,
+    "shareOf": "home loans in Australia, December 2025",
+    "shareBasis": "measured"
+   },
+   "years": 10,
+   "tried": "Two new banks gave up within four years; Macquarie, with more money, took 7% of home loans in ten",
+   "margin": [
+    [
+     2005,
+     0.47
+    ],
+    [
+     2015,
+     0.539
+    ],
+    [
+     2026,
+     0.521
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rivals",
+    "what": "Macquarie, without branches, takes home loans through brokers"
+   },
+   "trend": -1,
+   "trendWhy": "Macquarie won a full point of the home loans in one year",
+   "basis": "measured",
+   "source": "MPA Australia, 2026",
+   "url": "https://www.mpamag.com/au/news/general/cba-stays-the-course-on-home-loan-growth/564920",
+   "year": 2026,
+   "threeBiggest": {
+    "share": 0.691,
+    "shareOf": "all that the banks of Australia own, held by the three biggest, 2021"
+   },
+   "also": [
+    {
+     "what": "share",
+     "source": "MPA Australia, 2026",
+     "url": "https://www.mpamag.com/au/news/general/cba-stays-the-course-on-home-loan-growth/564920",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "trend",
+     "source": "MPA Australia, 2026",
+     "url": "https://www.mpamag.com/au/news/general/does-macquarie-bank-enjoy-an-unfair-advantage-in-mortgage-finance/590814",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "tried",
+     "source": "Wikipedia, Volt Bank",
+     "url": "https://en.wikipedia.org/wiki/Volt_Bank",
+     "basis": "measured",
+     "year": 2022
+    },
+    {
+     "what": "margin",
+     "source": "CompaniesMarketCap, profit before tax against sales of Commonwealth Bank",
+     "url": "https://companiesmarketcap.com/commonwealth-bank/operating-margin/",
+     "basis": "derived",
+     "year": 2026
+    },
+    {
+     "what": "threeBiggest",
+     "source": "World Bank, Global Financial Development, 2021",
+     "url": "https://api.worldbank.org/v2/country/all/indicator/GFDD.OI.01?format=json&date=2017:2022&per_page=2000&source=32",
+     "basis": "measured",
+     "year": 2021
+    },
+    {
+     "what": "tried and years: Macquarie holds more than 7% after a decade of trying",
+     "source": "MPA Australia, 2026",
+     "url": "https://www.mpamag.com/au/news/general/does-macquarie-bank-enjoy-an-unfair-advantage-in-mortgage-finance/590814",
+     "basis": "measured",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "mufg",
+   "kinds": [
+    "scale",
+    "leaving"
+   ],
+   "says": "Japan's biggest bank; its firms stay for generations",
+   "rivals": {
+    "n": 4,
+    "who": "Sumitomo Mitsui, Mizuho, Japan Post Bank, Rakuten Bank",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 20,
+   "tried": "Rakuten Bank, online for 25 years, holds ¥13tn of savings; MUFG held ¥227tn in 2024",
+   "margin": [
+    [
+     2010,
+     0.166
+    ],
+    [
+     2020,
+     0.053
+    ],
+    [
+     2026,
+     0.146
+    ]
+   ],
+   "marginIs": "net",
+   "wears": {
+    "by": "rivals",
+    "what": "app banks such as Rakuten pay savers more"
+   },
+   "trend": 1,
+   "trendWhy": "interest is back in Japan, so old savings are worth something again",
+   "basis": "measured",
+   "source": "Wikipedia, Mitsubishi UFJ Financial Group",
+   "url": "https://en.wikipedia.org/wiki/Mitsubishi_UFJ_Financial_Group",
+   "year": 2024,
+   "threeBiggest": {
+    "share": 0.463,
+    "shareOf": "all that the banks of Japan own, held by the three biggest, 2021"
+   },
+   "also": [
+    {
+     "what": "tried: 13 trillion yen of savings, 18 million accounts, 25 years old",
+     "source": "Rakuten Group, 5 January and 16 July 2026",
+     "url": "https://global.rakuten.com/corp/innovation/rnn/2026/2607_001/",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "margin",
+     "source": "SEC, yearly reports of MUFG (profit divided by sales)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000067088/us-gaap/NetIncomeLoss.json",
+     "basis": "derived",
+     "year": 2026
+    },
+    {
+     "what": "tried",
+     "source": "Wikipedia, Mitsubishi UFJ Financial Group",
+     "url": "https://en.wikipedia.org/wiki/Mitsubishi_UFJ_Financial_Group",
+     "basis": "measured",
+     "year": 2024
+    },
+    {
+     "what": "threeBiggest",
+     "source": "World Bank, Global Financial Development, 2021",
+     "url": "https://api.worldbank.org/v2/country/all/indicator/GFDD.OI.01?format=json&date=2017:2022&per_page=2000&source=32",
+     "basis": "measured",
+     "year": 2021
+    },
+    {
+     "what": "savings paid under 1% in every year from 1995 to 2017",
+     "source": "World Bank, interest paid on savings in Japan",
+     "url": "https://api.worldbank.org/v2/country/JPN/indicator/FR.INR.DPST?format=json&per_page=100",
+     "basis": "measured",
+     "year": 2017
+    }
+   ]
+  }
+ ]
+}

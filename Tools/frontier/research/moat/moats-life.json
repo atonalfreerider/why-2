@@ -1,0 +1,4485 @@
+{
+ "about": {
+  "what": "What keeps others out of the stream of 59 firms and trades of food, health, homes and daily things. Written 21 December 2026.",
+  "basis": "\"basis\" speaks of the numbers in a row (share, margin, what was tried). The kinds, the years and the trend are always judged from that evidence: on the screen they carry the sign for judged. Every number has its own line in \"also\", with its own basis.",
+  "margin": "Share of each dollar of sales that is kept. \"operating\" = from the work itself, before interest and tax; \"before tax\" = with interest and one-time gains in it; \"net\" = after everything; the words after it say whose. Do not compare two rows of different kinds without saying so. A point of 2026 is the year of the firm that ended in 2026, or the last twelve months to the autumn of 2026; for OpenAI and xAI it is one quarter, for Anthropic and CoreWeave January to September, for the airlines of the world the estimate of their own union.",
+  "years": "Judged: how long a rival with enough money would need for a real part of the stream, from how long the tries named in \"tried\" and others like them have taken. Not measured by anyone.",
+  "share": "Read \"share of shareOf\". For a trade it is often the part of its biggest firm or land. rivals.shareBasis says how the share alone is known: measured, derived (own division) or judged (a forecast or an estimate).",
+  "ordinary": {
+   "operating": 0.128,
+   "net": 0.097,
+   "year": 2025,
+   "of": "all 5,994 firms listed in America, for comparison",
+   "operating2015": 0.107,
+   "net2015": 0.064,
+   "source": "A. Damodaran, New York University, January 2026",
+   "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/margin.html"
+  },
+  "checked": "21 December 2026, see CHECK-moats.md"
+ },
+ "rows": [
+  {
+   "id": "builders",
+   "kinds": [
+    "none"
+   ],
+   "says": "anyone with a crew and a van can start",
+   "rivals": {
+    "n": 1000,
+    "who": "millions of small firms; the largest is China State Construction",
+    "share": 0.018,
+    "shareOf": "the largest builder of all, part of all building work, 2025",
+    "shareBasis": "derived",
+    "countless": true,
+    "nHow": "more than anyone can count; 1000 only stands in for that"
+   },
+   "years": 1,
+   "tried": "Katerra took about $2bn to build homes in factories and went bankrupt in 2021",
+   "margin": [
+    [
+     2014,
+     0.045
+    ],
+    [
+     2019,
+     0.053
+    ],
+    [
+     2025,
+     0.051
+    ]
+   ],
+   "marginIs": "operating, listed builders worldwide",
+   "wears": {
+    "by": "rivals",
+    "what": "the lowest bid wins, so each job eats the gain"
+   },
+   "trend": 0,
+   "trendWhy": "as easy to begin as ever; homes from factories are still the exception",
+   "basis": "measured",
+   "source": "Wikipedia, Katerra",
+   "url": "https://en.wikipedia.org/wiki/Katerra",
+   "year": 2021,
+   "yearsHow": "a small firm starts within weeks; big jobs come after a few years of good work",
+   "note": "After the shops the biggest trade here, about $15.9 trillion a year, and almost no moat: the largest builder on earth holds under two hundredths of it.",
+   "also": [
+    {
+     "what": "Bankrupt in June 2021 after more than $2bn from SoftBank's fund",
+     "source": "Wikipedia, Katerra",
+     "url": "https://en.wikipedia.org/wiki/Katerra",
+     "basis": "measured",
+     "year": 2021
+    },
+    {
+     "what": "Builders worldwide kept 4.5 / 5.3 / 5.1 cents of a dollar, 2014",
+     "source": "NYU Stern (Damodaran), margins by industry",
+     "url": "https://pages.stern.nyu.edu/~adamodar/pc/archives/marginGlobal14.xls",
+     "basis": "measured",
+     "year": 2014
+    },
+    {
+     "what": "Builders worldwide kept 4.5 / 5.3 / 5.1 cents of a dollar, 2019",
+     "source": "NYU Stern (Damodaran), margins by industry",
+     "url": "https://pages.stern.nyu.edu/~adamodar/pc/archives/marginGlobal19.xls",
+     "basis": "measured",
+     "year": 2019
+    },
+    {
+     "what": "Builders worldwide kept 4.5 / 5.3 / 5.1 cents of a dollar, 2025",
+     "source": "NYU Stern (Damodaran), margins by industry",
+     "url": "https://pages.stern.nyu.edu/~adamodar/pc/archives/marginGlobal25.xls",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "China State Construction $289.9bn of $15,889bn (both already in the project)",
+     "source": "own division; world total from the World Bank price comparison",
+     "url": "https://api.worldbank.org/v2/sources/90/Country/WLD/Classification/CD/Series/all/Time/YR2021/data?format=json&per_page=500",
+     "basis": "derived",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "supermarkets",
+   "kinds": [
+    "scale",
+    "place"
+   ],
+   "says": "the shop around the corner that buys the cheapest wins",
+   "rivals": {
+    "n": 5,
+    "who": "Walmart, Costco, Kroger, Albertsons, Aldi",
+    "share": 0.199,
+    "shareOf": "the largest chain's (Walmart's) part of US grocery sales, year to March 2026",
+    "shareBasis": "measured"
+   },
+   "years": 10,
+   "tried": "Amazon ran its own food shops for ten years, then closed all 72 in January 2026",
+   "margin": [
+    [
+     2014,
+     0.038
+    ],
+    [
+     2019,
+     0.037
+    ],
+    [
+     2025,
+     0.038
+    ]
+   ],
+   "marginIs": "operating, listed grocers worldwide",
+   "wears": {
+    "by": "rivals",
+    "what": "hard discounters and members-only warehouses sell the same for less"
+   },
+   "trend": 0,
+   "trendWhy": "kept the same four cents of a dollar in 2014, 2019 and 2025",
+   "basis": "measured",
+   "source": "Entrepreneur, January 2026",
+   "url": "https://www.entrepreneur.com/business-news/amazon-is-closing-every-amazon-go-and-amazon-fresh-store/502248",
+   "year": 2026,
+   "yearsHow": "Amazon spent ten years and gave up",
+   "note": "The moat keeps rivals out and gives no gold: customers get nearly all of it.",
+   "also": [
+    {
+     "what": "All 72 shops closed (57 Fresh, 15 Go), after about ten years",
+     "source": "Entrepreneur, January 2026",
+     "url": "https://www.entrepreneur.com/business-news/amazon-is-closing-every-amazon-go-and-amazon-fresh-store/502248",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "Walmart 19.9% of US grocery sales (20.0 and 20.4% in the two years before), Kroger 8.3, Costco 8.2, Albertsons 4.5",
+     "source": "Food Trade News (from Numerator), April 2026",
+     "url": "https://foodtradenews.com/2026/04/29/walmart-is-losing-share-but-it-still-runs-the-table/",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "Grocers worldwide kept 3.8 / 3.7 / 3.8 cents of a dollar, 2014",
+     "source": "NYU Stern (Damodaran), margins by industry",
+     "url": "https://pages.stern.nyu.edu/~adamodar/pc/archives/marginGlobal14.xls",
+     "basis": "measured",
+     "year": 2014
+    },
+    {
+     "what": "Grocers worldwide kept 3.8 / 3.7 / 3.8 cents of a dollar, 2019",
+     "source": "NYU Stern (Damodaran), margins by industry",
+     "url": "https://pages.stern.nyu.edu/~adamodar/pc/archives/marginGlobal19.xls",
+     "basis": "measured",
+     "year": 2019
+    },
+    {
+     "what": "Grocers worldwide kept 3.8 / 3.7 / 3.8 cents of a dollar, 2025",
+     "source": "NYU Stern (Damodaran), margins by industry",
+     "url": "https://pages.stern.nyu.edu/~adamodar/pc/archives/marginGlobal25.xls",
+     "basis": "measured",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "farmers",
+   "kinds": [
+    "none"
+   ],
+   "says": "needed by everyone, yet one farm is like the next",
+   "rivals": {
+    "n": 1000,
+    "who": "every other farm on earth",
+    "share": null,
+    "shareOf": null,
+    "countless": true,
+    "nHow": "more than anyone can count; 1000 only stands in for that"
+   },
+   "years": 2,
+   "tried": "Two indoor farms raised $1.7bn to replace fields; Bowery closed in 2024, Plenty went bankrupt in 2025",
+   "margin": [
+    [
+     2014,
+     0.06
+    ],
+    [
+     2019,
+     0.047
+    ],
+    [
+     2025,
+     0.064
+    ]
+   ],
+   "marginIs": "operating, listed farm companies worldwide",
+   "wears": {
+    "by": "environment",
+    "what": "drought, heat and flood take harvests; land rent and fertiliser take the rest"
+   },
+   "trend": 0,
+   "trendWhy": "still no way around farms, still no farm that sets a price",
+   "basis": "measured",
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2025/03/24/vertical-farming-company-plenty-files-for-bankruptcy-after-raising-nearly-1b",
+   "year": 2025,
+   "yearsHow": "a field can be rented in spring and harvested in autumn; a good herd or orchard takes longer",
+   "note": "The trade cannot be replaced, but each farmer can. So the first need of all pays its workers last.",
+   "also": [
+    {
+     "what": "Plenty bankrupt in March 2025 after raising nearly $1bn; Bowery shut down in November 2024 after more than $700m",
+     "source": "TechCrunch",
+     "url": "https://techcrunch.com/2025/03/24/vertical-farming-company-plenty-files-for-bankruptcy-after-raising-nearly-1b",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Closed in November 2024 after raising hundreds of millions",
+     "source": "Wikipedia, Bowery Farming",
+     "url": "https://en.wikipedia.org/wiki/Bowery_Farming",
+     "basis": "measured",
+     "year": 2024
+    },
+    {
+     "what": "Farm companies worldwide kept 6.0 / 4.7 / 6.4 cents of a dollar, 2014",
+     "source": "NYU Stern (Damodaran), margins by industry",
+     "url": "https://pages.stern.nyu.edu/~adamodar/pc/archives/marginGlobal14.xls",
+     "basis": "measured",
+     "year": 2014
+    },
+    {
+     "what": "Farm companies worldwide kept 6.0 / 4.7 / 6.4 cents of a dollar, 2019",
+     "source": "NYU Stern (Damodaran), margins by industry",
+     "url": "https://pages.stern.nyu.edu/~adamodar/pc/archives/marginGlobal19.xls",
+     "basis": "measured",
+     "year": 2019
+    },
+    {
+     "what": "Farm companies worldwide kept 6.0 / 4.7 / 6.4 cents of a dollar, 2025",
+     "source": "NYU Stern (Damodaran), margins by industry",
+     "url": "https://pages.stern.nyu.edu/~adamodar/pc/archives/marginGlobal25.xls",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "US maize 2025: $782 an acre comes in, $901 goes out, counting land and own hours",
+     "source": "US Department of Agriculture, costs and returns, maize and wheat",
+     "url": "https://www.ers.usda.gov/data-products/commodity-costs-and-returns",
+     "basis": "derived",
+     "year": 2025
+    },
+    {
+     "what": "US farm income $143.6bn in 2026, down 11.8%",
+     "source": "DTN, from the US Department of Agriculture, December 2026",
+     "url": "https://www.dtnpf.com/agriculture/web/ag/crops/article/2026/12/02/net-farm-income-projected-fall-15",
+     "basis": "measured",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "hospitals",
+   "kinds": [
+    "place",
+    "licence"
+   ],
+   "says": "in an emergency you go to the nearest one",
+   "rivals": {
+    "n": 2,
+    "who": "often only one other group in town",
+    "share": 0.47,
+    "shareOf": "US city areas where one or two groups hold all hospital care, 2024; mostly small ones, 12% of city people",
+    "shareBasis": "measured"
+   },
+   "years": 15,
+   "tried": "Walmart opened health centres from 2019 and shut all 51 in 2024: no way to earn",
+   "margin": [
+    [
+     2014,
+     0.127
+    ],
+    [
+     2019,
+     0.103
+    ],
+    [
+     2025,
+     0.123
+    ]
+   ],
+   "marginIs": "operating, listed hospital groups worldwide",
+   "wears": {
+    "by": "technology",
+    "what": "more operations in day clinics, more care at home"
+   },
+   "trend": 1,
+   "trendWhy": "hospitals keep merging: two of three US city areas have less choice than in 2015",
+   "basis": "measured",
+   "source": "KFF",
+   "url": "https://www.kff.org/health-costs/one-or-two-health-systems-controlled-the-entire-market-for-inpatient-hospital-care-in-nearly-half-of-metropolitan-areas/",
+   "year": 2024,
+   "yearsHow": "permit, building, doctors, trust: ten to twenty years for a second big house",
+   "note": "Hardly anyone lists it among the great moats, yet in 83 of 100 US city areas one or two groups hold over three quarters of hospital care. Only in the very big cities is there a choice.",
+   "also": [
+    {
+     "what": "One or two groups hold all inpatient care in 47% of city areas (12% of city people) and over three quarters of it in 83%; 54 of the 55 largest have four groups or more; two thirds became more concentrated from 2015 to 2024",
+     "source": "KFF",
+     "url": "https://www.kff.org/health-costs/one-or-two-health-systems-controlled-the-entire-market-for-inpatient-hospital-care-in-nearly-half-of-metropolitan-areas/",
+     "basis": "measured",
+     "year": 2024
+    },
+    {
+     "what": "All 51 health centres close",
+     "source": "Walmart, April 2024",
+     "url": "https://corporate.walmart.com/news/2024/04/30/walmart-health-is-closing",
+     "basis": "measured",
+     "year": 2024
+    },
+    {
+     "what": "35 US states demand a permit before a hospital is built",
+     "source": "Wikipedia, Certificate of need",
+     "url": "https://en.wikipedia.org/wiki/Certificate_of_need",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "Hospital groups worldwide kept 12.7 / 10.3 / 12.3 cents of a dollar, 2014",
+     "source": "NYU Stern (Damodaran), margins by industry",
+     "url": "https://pages.stern.nyu.edu/~adamodar/pc/archives/marginGlobal14.xls",
+     "basis": "measured",
+     "year": 2014
+    },
+    {
+     "what": "Hospital groups worldwide kept 12.7 / 10.3 / 12.3 cents of a dollar, 2019",
+     "source": "NYU Stern (Damodaran), margins by industry",
+     "url": "https://pages.stern.nyu.edu/~adamodar/pc/archives/marginGlobal19.xls",
+     "basis": "measured",
+     "year": 2019
+    },
+    {
+     "what": "Hospital groups worldwide kept 12.7 / 10.3 / 12.3 cents of a dollar, 2025",
+     "source": "NYU Stern (Damodaran), margins by industry",
+     "url": "https://pages.stern.nyu.edu/~adamodar/pc/archives/marginGlobal25.xls",
+     "basis": "measured",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "restaurants",
+   "kinds": [
+    "none"
+   ],
+   "says": "anyone who can cook may open one next door",
+   "rivals": {
+    "n": 1000,
+    "who": "millions of kitchens",
+    "share": null,
+    "shareOf": null,
+    "countless": true,
+    "nHow": "more than anyone can count; 1000 only stands in for that"
+   },
+   "years": 0.5,
+   "tried": "Of 100 new independent ones 17 close within a year; half live 4.5 years or less (study of 2014)",
+   "margin": [
+    [
+     2014,
+     0.108
+    ],
+    [
+     2019,
+     0.11
+    ],
+    [
+     2025,
+     0.095
+    ]
+   ],
+   "marginIs": "operating, listed chains worldwide",
+   "wears": {
+    "by": "rivals",
+    "what": "delivery apps take a cut of each meal and show ten others"
+   },
+   "trend": 0,
+   "trendWhy": "as easy to open as ever",
+   "basis": "measured",
+   "source": "Luo and Stark, all restaurants in the western USA over 20 years",
+   "url": "https://arxiv.org/pdf/1410.8603",
+   "year": 2014,
+   "yearsHow": "a rented room, a stove and a licence: months",
+   "note": "Not as deadly as the saying goes: \"nine of ten fail in the first year\" is wrong, 17 of 100 do.",
+   "also": [
+    {
+     "what": "17% of independent restaurants fail in the first year; half live 4.5 years or less",
+     "source": "Luo and Stark, all restaurants in the western USA over 20 years",
+     "url": "https://arxiv.org/pdf/1410.8603",
+     "basis": "measured",
+     "year": 2014
+    },
+    {
+     "what": "Restaurant chains worldwide kept 10.8 / 11.0 / 9.5 cents of a dollar, 2014",
+     "source": "NYU Stern (Damodaran), margins by industry",
+     "url": "https://pages.stern.nyu.edu/~adamodar/pc/archives/marginGlobal14.xls",
+     "basis": "measured",
+     "year": 2014
+    },
+    {
+     "what": "Restaurant chains worldwide kept 10.8 / 11.0 / 9.5 cents of a dollar, 2019",
+     "source": "NYU Stern (Damodaran), margins by industry",
+     "url": "https://pages.stern.nyu.edu/~adamodar/pc/archives/marginGlobal19.xls",
+     "basis": "measured",
+     "year": 2019
+    },
+    {
+     "what": "Restaurant chains worldwide kept 10.8 / 11.0 / 9.5 cents of a dollar, 2025",
+     "source": "NYU Stern (Damodaran), margins by industry",
+     "url": "https://pages.stern.nyu.edu/~adamodar/pc/archives/marginGlobal25.xls",
+     "basis": "measured",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "meat-dairy",
+   "kinds": [
+    "scale"
+   ],
+   "says": "four firms pack 85% of US beef, for thin gains",
+   "rivals": {
+    "n": 4,
+    "who": "JBS, Tyson, Cargill, National Beef",
+    "share": 0.85,
+    "shareOf": "four packers, part of all US steers and heifers bought",
+    "shareBasis": "measured"
+   },
+   "years": 10,
+   "tried": "Meatless meat tried: Beyond Meat's sales fell 15.6% to $275.5m in 2025",
+   "margin": [
+    [
+     2008,
+     0.012
+    ],
+    [
+     2015,
+     0.052
+    ],
+    [
+     2025,
+     0.02
+    ],
+    [
+     2026,
+     0.019
+    ]
+   ],
+   "marginIs": "operating, Tyson Foods",
+   "wears": {
+    "by": "environment",
+    "what": "drought shrank the US herd to its smallest since 1951"
+   },
+   "trend": 0,
+   "trendWhy": "the same four firms, and meat from plants is shrinking, not growing",
+   "basis": "measured",
+   "source": "US Department of Agriculture, Economic Research Service, 2024",
+   "url": "https://www.ers.usda.gov/amber-waves/2024/january/concentration-in-u-s-meatpacking-industry-and-how-it-affects-competition-and-cattle-prices",
+   "year": 2024,
+   "yearsHow": "a plant takes years to build and must fill itself with thousands of cattle a day",
+   "note": "Few owners and yet hardly any gain: when cattle are scarce, the four must outbid each other.",
+   "also": [
+    {
+     "what": "Four firms buy 85% of steers and heifers; 36% in 1980",
+     "source": "US Department of Agriculture, Economic Research Service, 2024",
+     "url": "https://www.ers.usda.gov/amber-waves/2024/january/concentration-in-u-s-meatpacking-industry-and-how-it-affects-competition-and-cattle-prices",
+     "basis": "measured",
+     "year": 2024
+    },
+    {
+     "what": "Beyond Meat 2025: sales $275.5m, down 15.6%",
+     "source": "FoodNavigator",
+     "url": "https://www.foodnavigator.com/Article/2026/04/01/beyond-meat-2025-full-year-results/",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Tyson: operating margin 1.2 / 5.2 / 2.0 / 1.9 %",
+     "source": "US company reports (SEC data)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000100493/us-gaap/OperatingIncomeLoss.json",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "86.2m cattle on 1 January 2026, the fewest since 1951",
+     "source": "NPR",
+     "url": "https://www.npr.org/2026/05/29/nx-s1-5719511/beef-cattle-herd-food-prices",
+     "basis": "measured",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "landlords",
+   "kinds": [
+    "place",
+    "licence"
+   ],
+   "says": "a home near work cannot be moved or copied",
+   "rivals": {
+    "n": 1000,
+    "who": "mostly people with a few homes",
+    "share": 0.03,
+    "shareOf": "big investors, part of US rental houses, 2026",
+    "shareBasis": "judged",
+    "countless": true,
+    "nHow": "more than anyone can count; 1000 only stands in for that"
+   },
+   "years": 4,
+   "tried": "Austin added 97,000 flats from 2020, and rents fell by a fifth",
+   "margin": [
+    [
+     2014,
+     0.326
+    ],
+    [
+     2019,
+     0.36
+    ],
+    [
+     2025,
+     0.319
+    ]
+   ],
+   "marginIs": "operating, listed landlords worldwide",
+   "wears": {
+    "by": "rules",
+    "what": "rent caps, and towns that let people build again"
+   },
+   "trend": 0,
+   "trendWhy": "deep where building is forbidden, shallow where it is allowed",
+   "basis": "measured",
+   "source": "RealPage, July 2026",
+   "url": "https://www.realpage.com/analytics/austin-2nd-quarter-rent-growth/",
+   "year": 2026,
+   "yearsHow": "from Austin's building boom to falling rents: about three years",
+   "note": "The moat is the building permit. Where a town allows homes, it runs dry in three years.",
+   "also": [
+    {
+     "what": "Nearly 97,000 market-rate flats added since 2020",
+     "source": "RealPage, July 2026",
+     "url": "https://www.realpage.com/analytics/austin-2nd-quarter-rent-growth/",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "Rents in Austin 22% below their peak of August 2023",
+     "source": "Bloomberg, February 2025",
+     "url": "https://www.yahoo.com/news/austin-rents-tumble-22-peak-130017907.html",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Large investors own about 3% of rental houses",
+     "source": "Fortune, March 2026",
+     "url": "https://fortune.com/2026/03/15/institutional-investors-ban-single-family-home-sales-affordability-trump-senate-low-income-rent/",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "In six cities studied they hold 4 to 22% of rental houses",
+     "source": "US Government Accountability Office, 2026",
+     "url": "https://www.gao.gov/products/gao-26-108675",
+     "basis": "measured",
+     "year": 2024
+    },
+    {
+     "what": "Listed landlords worldwide kept 32.6 / 36.0 / 31.9 cents of a dollar, 2014",
+     "source": "NYU Stern (Damodaran), margins by industry",
+     "url": "https://pages.stern.nyu.edu/~adamodar/pc/archives/marginGlobal14.xls",
+     "basis": "measured",
+     "year": 2014
+    },
+    {
+     "what": "Listed landlords worldwide kept 32.6 / 36.0 / 31.9 cents of a dollar, 2019",
+     "source": "NYU Stern (Damodaran), margins by industry",
+     "url": "https://pages.stern.nyu.edu/~adamodar/pc/archives/marginGlobal19.xls",
+     "basis": "measured",
+     "year": 2019
+    },
+    {
+     "what": "Listed landlords worldwide kept 32.6 / 36.0 / 31.9 cents of a dollar, 2025",
+     "source": "NYU Stern (Damodaran), margins by industry",
+     "url": "https://pages.stern.nyu.edu/~adamodar/pc/archives/marginGlobal25.xls",
+     "basis": "measured",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "health-insurers",
+   "kinds": [
+    "scale",
+    "licence"
+   ],
+   "says": "the biggest gets the lowest prices from doctors",
+   "rivals": {
+    "n": 4,
+    "who": "UnitedHealth, CVS, Elevance, Cigna",
+    "share": 0.47,
+    "shareOf": "the four largest, part of private US health insurance, 2025",
+    "shareBasis": "derived"
+   },
+   "years": 12,
+   "tried": "UnitedHealth's former insurance chief raised over $1bn for a rival; by 2023 it was selling out",
+   "margin": [
+    [
+     2008,
+     0.071
+    ],
+    [
+     2015,
+     0.06
+    ],
+    [
+     2025,
+     0.036
+    ]
+   ],
+   "marginIs": "operating, Elevance",
+   "wears": {
+    "by": "rules",
+    "what": "the state pays less for the old, who fall ill more often"
+   },
+   "trend": -1,
+   "trendWhy": "Elevance keeps half of what it kept in 2008; UnitedHealth halved in two years",
+   "basis": "measured",
+   "source": "American Medical Association, November 2026",
+   "url": "https://www.ama-assn.org/press-center/ama-press-releases/ama-one-insurer-holds-least-half-market-47-metros",
+   "year": 2025,
+   "yearsHow": "Bright Health had money and the best-placed founder and failed within seven years",
+   "also": [
+    {
+     "what": "UnitedHealth 15%, CVS 12%, Elevance 12%, Cigna 8%; one insurer has half or more in 47% of city areas",
+     "source": "American Medical Association, November 2026",
+     "url": "https://www.ama-assn.org/press-center/ama-press-releases/ama-one-insurer-holds-least-half-market-47-metros",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Bright Health: begun by a former head of UnitedHealthcare; founded 2016, over $1bn raised, plans closed state by state in 2022, the rest put up for sale in 2023",
+     "source": "Wikipedia, Bright Health",
+     "url": "https://en.wikipedia.org/wiki/Bright_Health",
+     "basis": "measured",
+     "year": 2023
+    },
+    {
+     "what": "Elevance: operating margin 7.1 / 6.0 / 3.6 %",
+     "source": "US company reports (SEC data)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001156039/us-gaap/OperatingIncomeLoss.json",
+     "basis": "measured",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "medicines",
+   "kinds": [
+    "licence",
+    "know-how"
+   ],
+   "says": "a patent forbids copies for years; then they flood in",
+   "rivals": {
+    "n": 20,
+    "who": "Lilly, J&J, AbbVie, Merck, Roche, Pfizer and others",
+    "share": 0.884,
+    "shareOf": "brands, part of US money for medicines, 2025 (from 11% of prescriptions)",
+    "shareBasis": "derived"
+   },
+   "years": 12,
+   "tried": "Each new medicine cost the large makers $2.7bn on average in 2025, failures included",
+   "margin": [
+    [
+     2005,
+     0.242
+    ],
+    [
+     2015,
+     0.238
+    ],
+    [
+     2025,
+     0.295
+    ]
+   ],
+   "marginIs": "operating, listed US drug makers",
+   "wears": {
+    "by": "rules",
+    "what": "patents run out, and states now bargain over the price"
+   },
+   "trend": 0,
+   "trendWhy": "every wall falls on a known date, and new ones are built behind it",
+   "basis": "measured",
+   "source": "Association for Accessible Medicines, 2026",
+   "url": "https://accessiblemeds.org/?p=5117",
+   "year": 2025,
+   "yearsHow": "ten to twelve years from first idea to sale",
+   "note": "The wall stands round one medicine at a time, not round the firm: even Lilly, with $65bn of sales, has only about 3.4% of the world trade.",
+   "also": [
+    {
+     "what": "Copies fill 89% of US prescriptions for 11.6% of the money",
+     "source": "Association for Accessible Medicines, 2026",
+     "url": "https://accessiblemeds.org/?p=5117",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "$2,671m from idea to pharmacy in 2025, $2,229m in 2024",
+     "source": "Deloitte, Measuring the return from pharmaceutical innovation 2026",
+     "url": "https://www.deloitte.com/content/dam/assets-shared/docs/industries/life-sciences-health-care/2026/measuring-the-return-from-pharmaceutical-innovation.pdf",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "US drug makers kept 24.2 / 23.8 / 29.5 cents of a dollar, 2005",
+     "source": "NYU Stern (Damodaran), margins by industry",
+     "url": "https://pages.stern.nyu.edu/~adamodar/pc/archives/margin05.xls",
+     "basis": "measured",
+     "year": 2005
+    },
+    {
+     "what": "US drug makers kept 24.2 / 23.8 / 29.5 cents of a dollar, 2015",
+     "source": "NYU Stern (Damodaran), margins by industry",
+     "url": "https://pages.stern.nyu.edu/~adamodar/pc/archives/margin15.xls",
+     "basis": "measured",
+     "year": 2015
+    },
+    {
+     "what": "US drug makers kept 24.2 / 23.8 / 29.5 cents of a dollar, 2025",
+     "source": "NYU Stern (Damodaran), margins by industry",
+     "url": "https://pages.stern.nyu.edu/~adamodar/pc/archives/margin25.xls",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "All its sales, $65.2bn, of about $1,898bn = 3.4%. The world total is this project's own estimate (IQVIA expects over $2,600bn in 2030; taken back five years at 6.5% a year), not a count",
+     "source": "own division; world total estimated in the project (research/chain/life.json) from IQVIA",
+     "url": "https://www.iqvia.com/en-gb/insights/the-iqvia-institute/reports-and-publications/reports/global-medicine-use-trends-2026",
+     "basis": "judged",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "steel",
+   "kinds": [
+    "none"
+   ],
+   "says": "too many mills; the price falls to the cost",
+   "rivals": {
+    "n": 1000,
+    "who": "China's mills, and those of every land",
+    "share": 0.52,
+    "shareOf": "China's part of the world's steel, 2025",
+    "shareBasis": "derived",
+    "countless": true,
+    "nHow": "more than anyone can count; 1000 only stands in for that"
+   },
+   "years": 4,
+   "tried": "China went from 15% of the world's steel in 2000 to 52% in 2025, and earns little",
+   "margin": [
+    [
+     2014,
+     0.048
+    ],
+    [
+     2019,
+     0.074
+    ],
+    [
+     2025,
+     0.049
+    ]
+   ],
+   "marginIs": "operating, listed steel makers worldwide",
+   "wears": {
+    "by": "rivals",
+    "what": "far more mills than anyone needs, kept alive by states"
+   },
+   "trend": -1,
+   "trendWhy": "the world made less steel in 2025 than in 2020; China still makes half of it",
+   "basis": "measured",
+   "source": "Wikipedia, List of countries by steel production",
+   "url": "https://en.wikipedia.org/wiki/List_of_countries_by_steel_production",
+   "year": 2025,
+   "yearsHow": "a mill is built in about three years, faster with a state behind it",
+   "note": "Heavy, costly to enter, and still no moat, because states pay to stand in the stream.",
+   "also": [
+    {
+     "what": "China 128.5 of 850.1m tonnes in 2000, 960.8 of 1,849.4m in 2025",
+     "source": "Wikipedia, List of countries by steel production",
+     "url": "https://en.wikipedia.org/wiki/List_of_countries_by_steel_production",
+     "basis": "derived",
+     "year": 2025
+    },
+    {
+     "what": "Steel makers worldwide kept 4.8 / 7.4 / 4.9 cents of a dollar, 2014",
+     "source": "NYU Stern (Damodaran), margins by industry",
+     "url": "https://pages.stern.nyu.edu/~adamodar/pc/archives/marginGlobal14.xls",
+     "basis": "measured",
+     "year": 2014
+    },
+    {
+     "what": "Steel makers worldwide kept 4.8 / 7.4 / 4.9 cents of a dollar, 2019",
+     "source": "NYU Stern (Damodaran), margins by industry",
+     "url": "https://pages.stern.nyu.edu/~adamodar/pc/archives/marginGlobal19.xls",
+     "basis": "measured",
+     "year": 2019
+    },
+    {
+     "what": "Steel makers worldwide kept 4.8 / 7.4 / 4.9 cents of a dollar, 2025",
+     "source": "NYU Stern (Damodaran), margins by industry",
+     "url": "https://pages.stern.nyu.edu/~adamodar/pc/archives/marginGlobal25.xls",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "640m tonnes more capacity than use in 2025, 745m by 2028",
+     "source": "OECD, Steel Outlook 2026",
+     "url": "https://www.oecd.org/en/about/news/press-releases/2026/06/steel-excess-capacity-continues-to-weigh-on-global-markets-with-subsidies-increasingly-undermining-fair-competition.html",
+     "basis": "assumed",
+     "year": 2026,
+     "why": "page would not open; seen only in a search summary"
+    }
+   ]
+  },
+  {
+   "id": "drug-distributors",
+   "kinds": [
+    "scale",
+    "licence"
+   ],
+   "says": "three firms carry nine of ten American medicines",
+   "rivals": {
+    "n": 3,
+    "who": "McKesson, Cencora, Cardinal",
+    "share": 0.9,
+    "shareOf": "the three together, medicines sold wholesale in the USA (over 90%), 2025",
+    "shareBasis": "measured"
+   },
+   "years": 15,
+   "tried": "Amazon looked into supplying hospitals in 2017 and dropped the plan in 2018",
+   "margin": [
+    [
+     2008,
+     0.015
+    ],
+    [
+     2015,
+     0.017
+    ],
+    [
+     2026,
+     0.015
+    ]
+   ],
+   "marginIs": "operating, McKesson",
+   "wears": {
+    "by": "rules",
+    "what": "the state bargains prices down; makers begin to sell straight to patients"
+   },
+   "trend": 0,
+   "trendWhy": "the same three, about nine tenths, for more than ten years",
+   "basis": "measured",
+   "source": "IntuitionLabs, from Morningstar and filings",
+   "url": "https://intuitionlabs.ai/articles/drug-wholesalers-how-mckesson-cencora-cardinal-control-90-of-distribution",
+   "year": 2025,
+   "yearsHow": "cold stores and licences in fifty states for a cent and a half on the dollar: no one wants to try",
+   "note": "Deep because it is so thin: at one and a half cents of a dollar nobody rich enough to cross it bothers.",
+   "also": [
+    {
+     "what": "Over 90% now, 95% in 2018, 87% in 2013",
+     "source": "IntuitionLabs, from Morningstar and filings",
+     "url": "https://intuitionlabs.ai/articles/drug-wholesalers-how-mckesson-cencora-cardinal-control-90-of-distribution",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Amazon stops its plan: hospitals did not change their way of buying",
+     "source": "Center for Biosimilars, April 2018",
+     "url": "https://centerforbiosimilars.com/view/amazon-pauses-plan-to-distribute-drugs-to-hospitals",
+     "basis": "measured",
+     "year": 2018
+    },
+    {
+     "what": "McKesson: operating margin 1.5 / 1.7 / 1.5 %",
+     "source": "US company reports (SEC data)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000927653/us-gaap/OperatingIncomeLoss.json",
+     "basis": "measured",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "grain",
+   "kinds": [
+    "none"
+   ],
+   "says": "one sack of wheat is as good as the next",
+   "rivals": {
+    "n": 1000,
+    "who": "every land with a plain and rain",
+    "share": null,
+    "shareOf": null,
+    "countless": true,
+    "nHow": "more than anyone can count; 1000 only stands in for that"
+   },
+   "years": 2,
+   "tried": "Russia bought grain from 1963 to 1991; by 2016 it sold more wheat than anyone",
+   "margin": [
+    [
+     2005,
+     -0.486
+    ],
+    [
+     2015,
+     -0.102
+    ],
+    [
+     2025,
+     -0.151
+    ]
+   ],
+   "marginIs": "US maize after all costs, counting land rent and the farmer's own hours",
+   "wears": {
+    "by": "environment",
+    "what": "heat, drought and war move the harvest from land to land"
+   },
+   "trend": 0,
+   "trendWhy": "maize paid its full cost in 2021 to 2023 and not since",
+   "basis": "derived",
+   "source": "US Department of Agriculture, costs and returns, maize and wheat",
+   "url": "https://www.ers.usda.gov/data-products/commodity-costs-and-returns",
+   "year": 2025,
+   "yearsHow": "a farmer changes crops in one spring; a country needs ten to twenty-five years",
+   "note": "The clearest law of the tree: where all can do the same, the price falls to the cost and below. What is left goes to whoever owns the land.",
+   "also": [
+    {
+     "what": "Kept of each dollar of US maize after all costs: -48.6 / -10.2 / -15.1 cents; wheat covered them in 2 of 28 years (2008, 2012), maize in 11 of 30",
+     "source": "US Department of Agriculture, costs and returns, maize and wheat",
+     "url": "https://www.ers.usda.gov/data-products/commodity-costs-and-returns",
+     "basis": "derived",
+     "year": 2025
+    },
+    {
+     "what": "A net buyer of grain from 1963 until the Soviet Union ended; a net seller again by the early 2000s",
+     "source": "Wikipedia, Russian grain exports",
+     "url": "https://en.wikipedia.org/wiki/Russian_grain_exports",
+     "basis": "measured",
+     "year": 2024
+    },
+    {
+     "what": "In 2016 the largest exporter of wheat",
+     "source": "Wikipedia, Agriculture in Russia",
+     "url": "https://en.wikipedia.org/wiki/Agriculture_in_Russia",
+     "basis": "measured",
+     "year": 2016
+    }
+   ]
+  },
+  {
+   "id": "walmart",
+   "kinds": [
+    "scale",
+    "place"
+   ],
+   "says": "buys more than any other shop, so it pays less",
+   "rivals": {
+    "n": 4,
+    "who": "Costco, Kroger, Amazon, Aldi",
+    "share": 0.199,
+    "shareOf": "US grocery sales, year to March 2026",
+    "shareBasis": "measured"
+   },
+   "years": 15,
+   "tried": "Amazon paid $13.7bn for Whole Foods in 2017, yet closed its own food shops in 2026",
+   "margin": [
+    [
+     2007,
+     0.058
+    ],
+    [
+     2015,
+     0.05
+    ],
+    [
+     2025,
+     0.042
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rivals",
+    "what": "Costco and Aldi grow faster; its part of US food slips each year"
+   },
+   "trend": 0,
+   "trendWhy": "19.9% of US food in 2026, 20.4% two years before",
+   "basis": "measured",
+   "source": "Food Trade News (from Numerator), April 2026",
+   "url": "https://foodtradenews.com/2026/04/29/walmart-is-losing-share-but-it-still-runs-the-table/",
+   "year": 2026,
+   "yearsHow": "ten years of Amazon were not enough; 4,611 stores must be built or bought",
+   "note": "The moat ends at the border: in Germany, where Aldi was the big one, Walmart gave up after nine years.",
+   "also": [
+    {
+     "what": "Walmart 19.9% of US grocery sales (20.0 and 20.4% in the two years before), Kroger 8.3, Costco 8.2, Albertsons 4.5",
+     "source": "Food Trade News (from Numerator), April 2026",
+     "url": "https://foodtradenews.com/2026/04/29/walmart-is-losing-share-but-it-still-runs-the-table/",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "Operating margin 5.8 / 5.0 / 4.2 %",
+     "source": "US company reports (SEC data)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000104169/us-gaap/OperatingIncomeLoss.json",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "All 72 shops closed (57 Fresh, 15 Go), after about ten years",
+     "source": "Entrepreneur, January 2026",
+     "url": "https://www.entrepreneur.com/business-news/amazon-is-closing-every-amazon-go-and-amazon-fresh-store/502248",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "Bought by Amazon for $13.7bn in 2017",
+     "source": "Wikipedia, Whole Foods Market",
+     "url": "https://en.wikipedia.org/wiki/Whole_Foods_Market",
+     "basis": "measured",
+     "year": 2017
+    },
+    {
+     "what": "Left Germany in 2006 after nine years, with 2% of the food market against 19% for Aldi",
+     "source": "Wikipedia, Walmart",
+     "url": "https://en.wikipedia.org/wiki/Walmart",
+     "basis": "measured",
+     "year": 2006
+    },
+    {
+     "what": "4,611 stores in the USA, $483bn of sales there",
+     "source": "Walmart, yearly report (10-K), January 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm",
+     "basis": "measured",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "medical-devices",
+   "kinds": [
+    "know-how",
+    "leaving",
+    "licence"
+   ],
+   "says": "surgeons train for years on one machine and stay",
+   "rivals": {
+    "n": 8,
+    "who": "Medtronic, J&J, Abbott, Siemens Healthineers, GE, Philips, Stryker, Intuitive",
+    "share": 0.056,
+    "shareOf": "the largest maker's (Medtronic's) part of the trade, 2025/26",
+    "shareBasis": "derived"
+   },
+   "years": 10,
+   "tried": "J&J's surgery robot was allowed in the USA in 2026, 26 years after Intuitive's",
+   "margin": [
+    [
+     2014,
+     0.157
+    ],
+    [
+     2019,
+     0.149
+    ],
+    [
+     2025,
+     0.143
+    ]
+   ],
+   "marginIs": "operating, listed makers worldwide",
+   "wears": {
+    "by": "rivals",
+    "what": "Chinese makers win at home and sell abroad for less"
+   },
+   "trend": 0,
+   "trendWhy": "robots get rivals at last; pumps, implants and scanners as before",
+   "basis": "measured",
+   "source": "Wikipedia, Johnson & Johnson",
+   "url": "https://en.wikipedia.org/wiki/Johnson_%26_Johnson",
+   "year": 2026,
+   "yearsHow": "tests on patients, permits and trained hands: about ten years",
+   "also": [
+    {
+     "what": "J&J's Ottava allowed in July 2026",
+     "source": "Wikipedia, Johnson & Johnson",
+     "url": "https://en.wikipedia.org/wiki/Johnson_%26_Johnson",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "Da Vinci allowed for general surgery in 2000; five Chinese rivals named",
+     "source": "Intuitive, yearly report (10-K), 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000010/isrg-20251231.htm",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Medtronic $36.4bn (year to April 2026) of a trade of about $650bn (EY, already in the project)",
+     "source": "own division; US company reports (SEC data)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001613103/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json",
+     "basis": "derived",
+     "year": 2026
+    },
+    {
+     "what": "Medtronic's Hugo: wider use from November 2026",
+     "source": "MedTech Dive",
+     "url": "https://www.medtechdive.com/news/top-surgical-robotics-news-in-the-second-half-of-2026/876506/",
+     "basis": "assumed",
+     "year": 2026,
+     "why": "page closed"
+    },
+    {
+     "what": "Intuitive: operating margin 34.4% (2007), 31.0% (2015), 29.3% (2025)",
+     "source": "US company reports (SEC data)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001035267/us-gaap/OperatingIncomeLoss.json",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Makers of medical goods worldwide kept 15.7 / 14.9 / 14.3 cents of a dollar, 2014",
+     "source": "NYU Stern (Damodaran), margins by industry",
+     "url": "https://pages.stern.nyu.edu/~adamodar/pc/archives/marginGlobal14.xls",
+     "basis": "measured",
+     "year": 2014
+    },
+    {
+     "what": "Makers of medical goods worldwide kept 15.7 / 14.9 / 14.3 cents of a dollar, 2019",
+     "source": "NYU Stern (Damodaran), margins by industry",
+     "url": "https://pages.stern.nyu.edu/~adamodar/pc/archives/marginGlobal19.xls",
+     "basis": "measured",
+     "year": 2019
+    },
+    {
+     "what": "Makers of medical goods worldwide kept 15.7 / 14.9 / 14.3 cents of a dollar, 2025",
+     "source": "NYU Stern (Damodaran), margins by industry",
+     "url": "https://pages.stern.nyu.edu/~adamodar/pc/archives/marginGlobal25.xls",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Medtronic's Hugo allowed in the USA for the first operations on 3 December 2025",
+     "source": "Medtronic, 3 December 2025",
+     "url": "https://news.medtronic.com/2025-12-03-Medtronic-announces-FDA-clearance-of-Hugo-TM-robotic-assisted-surgery-system-for-urologic-surgical-procedures",
+     "basis": "measured",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "timber",
+   "kinds": [
+    "place"
+   ],
+   "says": "a tree needs 25 to 50 years before the saw",
+   "rivals": {
+    "n": 1000,
+    "who": "forest owners from Canada to Brazil",
+    "share": null,
+    "shareOf": null,
+    "countless": true,
+    "nHow": "more than anyone can count; 1000 only stands in for that"
+   },
+   "years": 8,
+   "tried": "Brazil cuts planted eucalyptus after five years or so, not after twenty-five",
+   "margin": [
+    [
+     2014,
+     0.063
+    ],
+    [
+     2019,
+     0.077
+    ],
+    [
+     2025,
+     0.043
+    ]
+   ],
+   "marginIs": "operating, listed paper and forest firms worldwide",
+   "wears": {
+    "by": "environment",
+    "what": "beetles, fire and drought; fast trees in the south; tariffs"
+   },
+   "trend": -1,
+   "trendWhy": "kept 7.7 cents of a dollar in 2019 and 4.3 in 2025",
+   "basis": "measured",
+   "source": "Weyerhaeuser, forestry",
+   "url": "https://www.weyerhaeuser.com/timberlands/forestry/",
+   "year": 2026,
+   "yearsHow": "buy land in the south and plant: five to nine years",
+   "note": "It looks like the slowest moat of all, but a faster tree crossed it.",
+   "also": [
+    {
+     "what": "\"25 to 50 years might pass before a commercial harvest\"",
+     "source": "Weyerhaeuser, forestry",
+     "url": "https://www.weyerhaeuser.com/timberlands/forestry/",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "Eucalyptus is cut after about five years in Brazil, after nine in Uruguay",
+     "source": "Wikipedia, Eucalyptus",
+     "url": "https://en.wikipedia.org/wiki/Eucalyptus",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "Paper and forest firms worldwide kept 6.3 / 7.7 / 4.3 cents of a dollar, 2014",
+     "source": "NYU Stern (Damodaran), margins by industry",
+     "url": "https://pages.stern.nyu.edu/~adamodar/pc/archives/marginGlobal14.xls",
+     "basis": "measured",
+     "year": 2014
+    },
+    {
+     "what": "Paper and forest firms worldwide kept 6.3 / 7.7 / 4.3 cents of a dollar, 2019",
+     "source": "NYU Stern (Damodaran), margins by industry",
+     "url": "https://pages.stern.nyu.edu/~adamodar/pc/archives/marginGlobal19.xls",
+     "basis": "measured",
+     "year": 2019
+    },
+    {
+     "what": "Paper and forest firms worldwide kept 6.3 / 7.7 / 4.3 cents of a dollar, 2025",
+     "source": "NYU Stern (Damodaran), margins by industry",
+     "url": "https://pages.stern.nyu.edu/~adamodar/pc/archives/marginGlobal25.xls",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Weyerhaeuser, large US owner of forest: 3.8% before tax in 2025",
+     "source": "CompaniesMarketCap, from company reports (profit before tax)",
+     "url": "https://companiesmarketcap.com/weyerhaeuser/operating-margin/",
+     "basis": "measured",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "cement",
+   "kinds": [
+    "place",
+    "licence"
+   ],
+   "says": "too heavy to truck far, so the nearest plant wins",
+   "rivals": {
+    "n": 3,
+    "who": "whoever else has a plant within 150 to 250 km",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 10,
+   "tried": "Far cement stays out: Europe's watchdog drew each market as a ring of 150 to 250 km (2017)",
+   "margin": [
+    [
+     2005,
+     0.099
+    ],
+    [
+     2015,
+     0.098
+    ],
+    [
+     2025,
+     0.136
+    ]
+   ],
+   "marginIs": "before tax, Heidelberg Materials",
+   "wears": {
+    "by": "rules",
+    "what": "Europe now charges for the carbon dioxide in every tonne"
+   },
+   "trend": 1,
+   "trendWhy": "Heidelberg kept 11.4 cents of a dollar in 2021 and 14.3 in 2025",
+   "basis": "measured",
+   "source": "European Commission, case M.7878",
+   "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m7878_3994_7.pdf",
+   "year": 2017,
+   "yearsHow": "limestone, a permit against the neighbours, a kiln: five to ten years for one ring",
+   "note": "A dull grey powder with a deep moat: weight keeps the far rival out, neighbours keep the new one out.",
+   "also": [
+    {
+     "what": "Markets drawn as circles of 150 and 250 km round the plants",
+     "source": "European Commission, case M.7878",
+     "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m7878_3994_7.pdf",
+     "basis": "measured",
+     "year": 2017
+    },
+    {
+     "what": "Sold within about 300 miles of the plant; twenty separate markets in the USA",
+     "source": "US Environmental Protection Agency, 1996",
+     "url": "https://19january2021snapshot.epa.gov/sites/static/files/2020-07/documents/portland-cement_eia_neshap_proposal_07-1996.pdf",
+     "basis": "measured",
+     "year": 1996
+    },
+    {
+     "what": "Heidelberg: 9.9 / 9.8 / 13.6 % before tax",
+     "source": "CompaniesMarketCap, from company reports (profit before tax)",
+     "url": "https://companiesmarketcap.com/heidelbergcement/operating-margin/",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Heidelberg: operating margin 11.4% in 2021, 14.3% in 2025",
+     "source": "StockAnalysis, from company reports",
+     "url": "https://stockanalysis.com/quote/etr/HEI/financials/",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Vulcan, crushed stone, even heavier for its price: operating margin 21.5 / 16.1 / 20.4 %",
+     "source": "US company reports (SEC data)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001396009/us-gaap/OperatingIncomeLoss.json",
+     "basis": "measured",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "grain-traders",
+   "kinds": [
+    "place",
+    "scale"
+   ],
+   "says": "own the silos and ports that grain must pass",
+   "rivals": {
+    "n": 5,
+    "who": "ADM, Bunge, Cargill, Louis Dreyfus, COFCO",
+    "share": 0.55,
+    "shareOf": "the four old houses, part of world trade in grain and oilseeds (estimates say 50 to 60%)",
+    "shareBasis": "judged"
+   },
+   "years": 10,
+   "tried": "China's COFCO paid over $3bn for two traders and by 2018 had found holes of $350m in one",
+   "margin": [
+    [
+     2005,
+     0.02
+    ],
+    [
+     2015,
+     0.024
+    ],
+    [
+     2025,
+     0.016
+    ]
+   ],
+   "marginIs": "before tax, Bunge",
+   "wears": {
+    "by": "rivals",
+    "what": "China, Brazil and big farmers buy silos and ports of their own"
+   },
+   "trend": -1,
+   "trendWhy": "Bunge kept 5.1 cents of a dollar in 2023 and 1.6 in 2025",
+   "basis": "judged",
+   "source": "Reuters, in the Manitoba Co-operator, January 2018",
+   "url": "https://www.manitobacooperator.ca/?p=93860",
+   "year": 2018,
+   "yearsHow": "COFCO began buying in 2014 and needed about ten years to stand beside the four",
+   "note": "Feared as masters of hunger, they keep two cents of a dollar: they own the narrow gate, not the price.",
+   "also": [
+    {
+     "what": "Over $3bn for Nidera and Noble; a hole of $150m and $200m of unauthorised trading losses at Nidera; \"overpaid\", says an analyst",
+     "source": "Reuters, in the Manitoba Co-operator, January 2018",
+     "url": "https://www.manitobacooperator.ca/?p=93860",
+     "basis": "measured",
+     "year": 2018
+    },
+    {
+     "what": "The four: 70 to 90% of grain trade, about 50 to 60% of cereals, oilseeds and protein crops; exact share unclear",
+     "source": "European Parliament, study 747277",
+     "url": "https://www.europarl.europa.eu/RegData/etudes/ATAG/2024/747277/IPOL_ATA(2024)747277_EN.pdf",
+     "basis": "judged",
+     "year": 2024
+    },
+    {
+     "what": "Bunge: 2.0 / 2.4 / 1.6 % before tax",
+     "source": "CompaniesMarketCap, from company reports (profit before tax)",
+     "url": "https://companiesmarketcap.com/bunge/operating-margin/",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "ADM: net 2.5% (2008), 2.7% (2015), 1.3% (2025)",
+     "source": "US company reports (SEC data)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000007084/us-gaap/NetIncomeLoss.json",
+     "basis": "measured",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "fertiliser",
+   "kinds": [
+    "place",
+    "scale"
+   ],
+   "says": "the gas, potash and phosphate lie in few lands",
+   "rivals": {
+    "n": 12,
+    "who": "Nutrien, Mosaic, Yara, OCP, and state firms in Russia, Belarus, China",
+    "share": 0.19,
+    "shareOf": "the four largest makers, part of world sales, 2024",
+    "shareBasis": "measured"
+   },
+   "years": 12,
+   "tried": "BHP's potash mine: over ten years in the making, first tonnes mid-2027, cost up from $5.7bn to $7bn",
+   "margin": [
+    [
+     2005,
+     0.211
+    ],
+    [
+     2015,
+     0.249
+    ],
+    [
+     2025,
+     0.113
+    ]
+   ],
+   "marginIs": "before tax, Nutrien (PotashCorp before 2018)",
+   "wears": {
+    "by": "environment",
+    "what": "war and a blocked strait decide who gets gas and who can ship"
+   },
+   "trend": 0,
+   "trendWhy": "nitrogen can be made anywhere with gas; potash stays with six firms",
+   "basis": "measured",
+   "source": "Mining Technology, July 2025",
+   "url": "https://finance.yahoo.com/news/bhp-faces-1-7bn-blowout-091157346.html",
+   "year": 2025,
+   "yearsHow": "more than ten years and $14bn for one tenth of the world's potash",
+   "note": "Shallow for nitrogen, deep for potash. Prices swing so hard that the same company kept 48 cents of a dollar in 2008 and nothing in 2017.",
+   "also": [
+    {
+     "what": "Stage one: $7.0 to 7.4bn instead of $5.7bn, first tonnes mid-2027 instead of 2026, after more than a decade of work",
+     "source": "Mining Technology, July 2025",
+     "url": "https://finance.yahoo.com/news/bhp-faces-1-7bn-blowout-091157346.html",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Stage two: $6.9bn instead of $4.9bn; both together about 10% of world potash",
+     "source": "BHP, notice to the Australian exchange, June 2026",
+     "url": "https://announcements.asx.com.au/asxpdf/20260618/pdf/070s217y15pd80.pdf",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "Four largest 19% of all fertiliser; six firms 65% of potash",
+     "source": "ETC Group, Top 10 agribusiness giants 2026",
+     "url": "https://www.etcgroup.org/sites/www.etcgroup.org/files/files/top_10_2026_en.pdf",
+     "basis": "measured",
+     "year": 2024
+    },
+    {
+     "what": "21.1 / 24.9 / 11.3 % before tax",
+     "source": "CompaniesMarketCap, from company reports (profit before tax)",
+     "url": "https://companiesmarketcap.com/nutrien/operating-margin/",
+     "basis": "measured",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "soy",
+   "kinds": [
+    "none"
+   ],
+   "says": "any warm, wet plain can grow it",
+   "rivals": {
+    "n": 3,
+    "who": "Brazil, USA, Argentina",
+    "share": 0.592,
+    "shareOf": "Brazil's part of world soybean exports, 2025/26",
+    "shareBasis": "measured"
+   },
+   "years": 3,
+   "tried": "From 2016 to 2026 Brazil went from 39% to 59% of exports, America fell from 40% to 23%",
+   "margin": [
+    [
+     2005,
+     0.001
+    ],
+    [
+     2015,
+     -0.076
+    ],
+    [
+     2025,
+     -0.175
+    ]
+   ],
+   "marginIs": "US soybeans after all costs, counting land rent and the farmer's own hours",
+   "wears": {
+    "by": "rules",
+    "what": "tariffs send the largest buyer, China, from one seller to the other"
+   },
+   "trend": 0,
+   "trendWhy": "the seller changes, the thin gain does not",
+   "basis": "measured",
+   "source": "S&P Global, in Hellenic Shipping News",
+   "url": "https://www.hellenicshippingnews.com/brazil-sets-new-records-as-global-soybean-leader-amid-us-china-trade-tensions/",
+   "year": 2026,
+   "yearsHow": "Brazil took the lead within ten years; a farmer needs one season",
+   "note": "America thought the soybean trade was its own. Ten years were enough to lose it.",
+   "also": [
+    {
+     "what": "Brazil 59.2% of soybean exports in 2025/26, 38.8% ten years before; USA 22.6%, was 39.8%",
+     "source": "S&P Global, in Hellenic Shipping News",
+     "url": "https://www.hellenicshippingnews.com/brazil-sets-new-records-as-global-soybean-leader-amid-us-china-trade-tensions/",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "Kept of each dollar of US soybeans after all costs: 0.1 / -7.6 / -17.5 cents",
+     "source": "US Department of Agriculture, costs and returns, soybeans",
+     "url": "https://www.ers.usda.gov/data-products/commodity-costs-and-returns",
+     "basis": "derived",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "tractors",
+   "kinds": [
+    "leaving",
+    "scale",
+    "name"
+   ],
+   "says": "until now only the makers' dealers could fix the computers",
+   "rivals": {
+    "n": 4,
+    "who": "Deere, Kubota, CNH, AGCO",
+    "share": 0.44,
+    "shareOf": "the four largest makers, part of world sales, 2024",
+    "shareBasis": "derived"
+   },
+   "years": 12,
+   "tried": "American farmers went to court: in 2026 Deere paid $99m and must open its repair tools",
+   "margin": [
+    [
+     2008,
+     0.11
+    ],
+    [
+     2015,
+     0.096
+    ],
+    [
+     2023,
+     0.213
+    ],
+    [
+     2026,
+     0.134
+    ]
+   ],
+   "marginIs": "before tax, Deere",
+   "wears": {
+    "by": "rules",
+    "what": "the right to repair; cheaper machines from India and China"
+   },
+   "trend": -1,
+   "trendWhy": "from 2026 any workshop may repair a green tractor",
+   "basis": "measured",
+   "source": "Wikipedia, John Deere",
+   "url": "https://en.wikipedia.org/wiki/John_Deere",
+   "year": 2026,
+   "yearsHow": "dealers in every county and a trusted name take ten years and more",
+   "also": [
+    {
+     "what": "April 2026: $99m to settle with farmers; July 2026: settlement with the state, repair must be open to owners and independent shops",
+     "source": "Wikipedia, John Deere",
+     "url": "https://en.wikipedia.org/wiki/John_Deere",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "Deere 19%, Kubota 10%, CNH 8%, AGCO 7%",
+     "source": "ETC Group, Top 10 agribusiness giants 2026",
+     "url": "https://www.etcgroup.org/sites/www.etcgroup.org/files/files/top_10_2026_en.pdf",
+     "basis": "measured",
+     "year": 2024
+    },
+    {
+     "what": "Deere: before tax 11.0 / 9.6 / 21.3 / 13.4 %",
+     "source": "US company reports (SEC data)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000315189/us-gaap/IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments.json",
+     "basis": "measured",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "cargill",
+   "kinds": [
+    "scale",
+    "place"
+   ],
+   "says": "silos, ships, feed mills, meat plants: too much to copy",
+   "rivals": {
+    "n": 4,
+    "who": "ADM, Bunge, Louis Dreyfus, COFCO",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 10,
+   "tried": "China's state built COFCO for the same job; its first purchases brought losses",
+   "margin": [
+    [
+     1997,
+     0.015
+    ],
+    [
+     1999,
+     0.005
+    ],
+    [
+     2018,
+     0.026
+    ]
+   ],
+   "marginIs": "net (a family firm; these are the last figures found)",
+   "wears": {
+    "by": "rivals",
+    "what": "state-owned COFCO, and farmers who sell straight to the buyer"
+   },
+   "trend": 0,
+   "trendWhy": "the world's first since 1972; sales still grow, $164bn in the year to May 2026",
+   "basis": "judged",
+   "source": "Wikipedia, Cargill",
+   "url": "https://en.wikipedia.org/wiki/Cargill",
+   "year": 2025,
+   "yearsHow": "161 years of silos and plants; COFCO with state money needed ten for a part",
+   "also": [
+    {
+     "what": "Largest farm trader in the world by 1972; net income $814m of $55.7bn (1997), $220m of $45.7bn (1999), $3,103m (2018)",
+     "source": "Wikipedia, Cargill",
+     "url": "https://en.wikipedia.org/wiki/Cargill",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Sales $107.2bn in 2016 and $134.4bn in 2021; so 2018 lay between, and $3.1bn was 2.3 to 2.9% of it",
+     "source": "own division; German and French Wikipedia, Cargill",
+     "url": "https://de.wikipedia.org/wiki/Cargill",
+     "basis": "derived",
+     "year": 2018
+    },
+    {
+     "what": "Sales $164bn in the year to May 2026, $154bn and $160bn before",
+     "source": "World Grain, August 2026",
+     "url": "https://www.world-grain.com/articles/23071-cargill-revenue-grows-amid-shifting-food-field",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "COFCO: over $3bn paid, $350m of holes found",
+     "source": "Reuters, in the Manitoba Co-operator, January 2018",
+     "url": "https://www.manitobacooperator.ca/?p=93860",
+     "basis": "measured",
+     "year": 2018
+    }
+   ]
+  },
+  {
+   "id": "seeds-pesticides",
+   "kinds": [
+    "licence",
+    "know-how"
+   ],
+   "says": "patents on genes; seed and spray sold as a pair",
+   "rivals": {
+    "n": 4,
+    "who": "Bayer, Corteva, Syngenta, BASF",
+    "share": 0.5,
+    "shareOf": "the four largest makers, part of world seed sales, 2024",
+    "shareBasis": "derived"
+   },
+   "years": 12,
+   "tried": "Roundup's US patent ended in 2000; since then anyone may make the same spray",
+   "margin": [
+    [
+     2019,
+     -0.023
+    ],
+    [
+     2021,
+     0.15
+    ],
+    [
+     2025,
+     0.097
+    ]
+   ],
+   "marginIs": "before tax, Corteva",
+   "wears": {
+    "by": "rivals",
+    "what": "patents end, and Chinese makers sell the same sprays for less"
+   },
+   "trend": -1,
+   "trendWhy": "FMC, which only makes sprays, kept 17 cents of a dollar in 2022 and lost 54 in 2025",
+   "basis": "measured",
+   "source": "ETC Group, Top 10 agribusiness giants 2026",
+   "url": "https://www.etcgroup.org/sites/www.etcgroup.org/files/files/top_10_2026_en.pdf",
+   "year": 2024,
+   "yearsHow": "a new gene in a seed needs ten years or more to be found and allowed",
+   "also": [
+    {
+     "what": "Seeds: Bayer 20%, Corteva 17%, Syngenta 9%, BASF 4%; sprays: the same four 56%",
+     "source": "ETC Group, Top 10 agribusiness giants 2026",
+     "url": "https://www.etcgroup.org/sites/www.etcgroup.org/files/files/top_10_2026_en.pdf",
+     "basis": "measured",
+     "year": 2024
+    },
+    {
+     "what": "Last important US patent ended in 2000",
+     "source": "Wikipedia, Glyphosate",
+     "url": "https://en.wikipedia.org/wiki/Glyphosate",
+     "basis": "measured",
+     "year": 2000
+    },
+    {
+     "what": "Corteva: before tax -2.3 / 15.0 / 9.7 %",
+     "source": "US company reports (SEC data)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001755672/us-gaap/IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest.json",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Bayer's price has fallen since 2023; it asked for duties against Chinese makers in July 2026",
+     "source": "Farm Progress",
+     "url": "https://www.farmprogress.com/tv-and-radio/bayer-seeks-tariffs-on-chinese-glyphosate-imports",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "It gave that request up within weeks, after farmers protested",
+     "source": "DTN, July 2026",
+     "url": "https://www.dtnpf.com/agriculture/web/ag/crops/article/2026/07/17/monsanto-withdraws-china-glyphosate",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "FMC, a spray maker: 17.0% before tax in 2022, -54.4% in 2025",
+     "source": "CompaniesMarketCap, from company reports (profit before tax)",
+     "url": "https://companiesmarketcap.com/fmc/operating-margin/",
+     "basis": "measured",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "vaccines",
+   "kinds": [
+    "know-how",
+    "licence",
+    "scale"
+   ],
+   "says": "few can grow them safely, by the billion",
+   "rivals": {
+    "n": 10,
+    "who": "Merck, GSK, Sanofi, Pfizer, Serum Institute and five more",
+    "share": 0.84,
+    "shareOf": "ten makers, part of all money spent on vaccines, 2024",
+    "shareBasis": "measured"
+   },
+   "years": 10,
+   "tried": "Moderna kept 72 cents of a dollar in 2021 and has lost money since 2023",
+   "margin": [
+    [
+     2021,
+     0.72
+    ],
+    [
+     2023,
+     -0.619
+    ],
+    [
+     2025,
+     -1.581
+    ]
+   ],
+   "marginIs": "operating, Moderna alone, the newcomer; the ten big makers do not show theirs",
+   "wears": {
+    "by": "rules",
+    "what": "the US state has begun to advise fewer of them"
+   },
+   "trend": -1,
+   "trendWhy": "sales of the whole trade fell 13% in 2024, and those of Moderna by nine tenths since 2022",
+   "basis": "measured",
+   "source": "World Health Organization, Global vaccine market report 2025",
+   "url": "https://cdn.who.int/media/docs/default-source/immunization/mi4a/2025-who-global-vaccine-market-report.pdf?sfvrsn=ae038b7a_3",
+   "year": 2024,
+   "yearsHow": "about ten years in ordinary times; in the plague year one was enough",
+   "note": "Speed opened the wall for a moment: Moderna's sales fell from $19.3bn (2022) to $1.9bn (2025).",
+   "also": [
+    {
+     "what": "Ten makers: 78% of doses, 84% of money; all money $66.5bn in 2024, 13% less than in 2023",
+     "source": "World Health Organization, Global vaccine market report 2025",
+     "url": "https://cdn.who.int/media/docs/default-source/immunization/mi4a/2025-who-global-vaccine-market-report.pdf?sfvrsn=ae038b7a_3",
+     "basis": "measured",
+     "year": 2024
+    },
+    {
+     "what": "Moderna: operating margin 72.0 / -61.9 / -158.1 %; sales $19.3bn in 2022, $1.9bn in 2025",
+     "source": "US company reports (SEC data)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001682852/us-gaap/OperatingIncomeLoss.json",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "June 2025: all 17 advisers dismissed; since then fewer vaccines are advised for children",
+     "source": "Wikipedia, Advisory Committee on Immunization Practices",
+     "url": "https://en.wikipedia.org/wiki/Advisory_Committee_on_Immunization_Practices",
+     "basis": "measured",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "eli-lilly",
+   "kinds": [
+    "know-how",
+    "licence"
+   ],
+   "says": "a stronger slimming injection than the one that came first",
+   "rivals": {
+    "n": 2,
+    "who": "Novo Nordisk; Pfizer, Amgen and Roche still testing",
+    "share": 0.6,
+    "shareOf": "US prescriptions against obesity, autumn 2026",
+    "shareBasis": "measured"
+   },
+   "years": 8,
+   "tried": "Pfizer gave up its own slimming pill in 2025, then agreed to pay up to $10bn for another firm",
+   "margin": [
+    [
+     2007,
+     0.208
+    ],
+    [
+     2015,
+     0.14
+    ],
+    [
+     2025,
+     0.395
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rules",
+    "what": "states push the price down; the patent ends in 2036"
+   },
+   "trend": 1,
+   "trendWhy": "from second to first: 6 of 10 US prescriptions, and growing abroad",
+   "basis": "measured",
+   "source": "Eli Lilly, call on the third quarter of 2026, The Motley Fool",
+   "url": "https://www.fool.com/earnings/call-transcripts/2026/10/29/eli-lilly-lly-q3-2026-earnings-call-transcript/",
+   "year": 2026,
+   "yearsHow": "Pfizer, with $101bn of sales in 2022, still has none to sell; Lilly itself came five years after Novo",
+   "note": "Deep, but dated: the patent ends in 2036. And not safe before: Novo says its Wegovy, now also a pill, wins more than half of the new US patients.",
+   "also": [
+    {
+     "what": "6 of 10 US prescriptions against obesity; over 60% in type 2 diabetes; 58% of the market abroad",
+     "source": "Eli Lilly, call on the third quarter of 2026, The Motley Fool",
+     "url": "https://www.fool.com/earnings/call-transcripts/2026/10/29/eli-lilly-lly-q3-2026-earnings-call-transcript/",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "Development ended in April 2025: harm to the liver",
+     "source": "Wikipedia, Danuglipron",
+     "url": "https://en.wikipedia.org/wiki/Danuglipron",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Metsera bought in November 2025, up to more than $10bn",
+     "source": "Wikipedia, Pfizer",
+     "url": "https://en.wikipedia.org/wiki/Pfizer",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Patent on tirzepatide: USA 2036, Europe 2037, Japan 2040",
+     "source": "Eli Lilly, yearly report (10-K), 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000013/lly-20251231.htm",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Wegovy has more than half of new US patients, thanks to its pill",
+     "source": "Novo Nordisk, third quarter 2026 (SEC filing)",
+     "url": "https://www.sec.gov/Archives/edgar/data/0000353278/000162828026069805/caq32026.htm",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "Before tax 20.8 / 14.0 / 39.5 %",
+     "source": "US company reports (SEC data)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000059478/us-gaap/IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest.json",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Better than semaglutide at reducing weight over a year",
+     "source": "Wikipedia, Tirzepatide",
+     "url": "https://en.wikipedia.org/wiki/Tirzepatide",
+     "basis": "measured",
+     "year": 2021
+    }
+   ]
+  },
+  {
+   "id": "phosphate",
+   "kinds": [
+    "place"
+   ],
+   "says": "two thirds of what is left lies in one country",
+   "rivals": {
+    "n": 4,
+    "who": "China, USA, Russia, Saudi Arabia",
+    "share": 0.685,
+    "shareOf": "Morocco's part of all known rock, 2025",
+    "shareBasis": "derived"
+   },
+   "years": 30,
+   "tried": "Large finds in Norway (2023) are not yet counted as workable; Morocco has 50 of 73bn tonnes",
+   "margin": [
+    [
+     2015,
+     0.168
+    ],
+    [
+     2024,
+     0.211
+    ],
+    [
+     2025,
+     0.155
+    ]
+   ],
+   "marginIs": "net, Morocco's OCP",
+   "wears": {
+    "by": "nothing",
+    "what": "others dig their small stores empty first; Morocco has the rest"
+   },
+   "trend": 0,
+   "trendWhy": "the rock does not move; only the price of digging does",
+   "basis": "derived",
+   "source": "US Geological Survey, Mineral Commodity Summaries 2026",
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-phosphate.pdf",
+   "year": 2025,
+   "yearsHow": "a mine takes ten years; the store of rock cannot be built at all",
+   "note": "A deep moat few speak of. America's Mosaic, without such rock, kept 23 cents before interest and tax in 2009 and 7 in 2025. It does not make Morocco safe: when sulphur tripled in price in 2026, it earned less too. And some experts call its 50 billion tonnes too high.",
+   "also": [
+    {
+     "what": "margin 2015: 8,011 of 47,747m dirhams, after everything",
+     "source": "OCP, results for 2015",
+     "url": "https://s3.amazonaws.com/rgi-documents/75c49ae921bfa8fa6f01189415ad6afce4cf7806.pdf",
+     "basis": "derived",
+     "year": 2016
+    },
+    {
+     "what": "Known stores: Morocco 50 of 73 billion tonnes. Dug in 2025: China 110 of 250m tonnes, Morocco 36",
+     "source": "US Geological Survey, Mineral Commodity Summaries 2026",
+     "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-phosphate.pdf",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Mosaic: operating margin 23.3 / 14.4 / 6.8 %",
+     "source": "US company reports (SEC data)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001285785/us-gaap/OperatingIncomeLoss.json",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Finds in Norway in 2023; a review of 2014 calls the Moroccan store an inflated number",
+     "source": "Wikipedia, Peak phosphorus",
+     "url": "https://en.wikipedia.org/wiki/Peak_phosphorus",
+     "basis": "measured",
+     "year": 2023
+    },
+    {
+     "what": "Morocco's OCP kept 28% before interest, tax and wear in the first half of 2026, 36% a year before",
+     "source": "Morocco World News, September 2026",
+     "url": "https://www.moroccoworldnews.com/2026/09/340166/ocp-holds-ebitda-margin-at-28-despite-global-phosphate-market-shock/",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "margin 2024 and 2025: 20.46 of 96.9 and 17.65 of 113.94bn dirhams",
+     "source": "7News Morocco, 2026",
+     "url": "https://en.7news.ma/ocp-group-sees-revenue-rise-to-113-94bn-mad-in-2025-despite-profit-drop/?amp=1",
+     "basis": "derived",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "food-makers",
+   "kinds": [
+    "name",
+    "scale"
+   ],
+   "says": "people reach for the name they know, for now",
+   "rivals": {
+    "n": 8,
+    "who": "Nestlé, PepsiCo, Unilever, Danone, Mondelez, Mars, Kraft Heinz, and shops' own brands",
+    "share": 0.787,
+    "shareOf": "known brands, part of US grocery dollars, 2025 (all but shops' own)",
+    "shareBasis": "derived"
+   },
+   "years": 6,
+   "tried": "Shops' own brands rose from 19.1% of US sales in 2021 to 21.3% in 2025",
+   "margin": [
+    [
+     2005,
+     0.084
+    ],
+    [
+     2015,
+     0.114
+    ],
+    [
+     2025,
+     0.106
+    ]
+   ],
+   "marginIs": "operating, listed US food makers",
+   "wears": {
+    "by": "rivals",
+    "what": "shops' own brands, and smaller appetites from slimming medicines"
+   },
+   "trend": -1,
+   "trendWhy": "own brands gained half a point of the market every year",
+   "basis": "measured",
+   "source": "Private Label Manufacturers Association, 2026",
+   "url": "https://plma.com/sites/default/files/files/2026-01/plma-2026-report.pdf",
+   "year": 2025,
+   "yearsHow": "a shop copies a product within a year or two; a loved name takes far longer",
+   "also": [
+    {
+     "what": "Shops' own brands: 21.3% of dollars in 2025, 19.1% in 2021",
+     "source": "Private Label Manufacturers Association, 2026",
+     "url": "https://plma.com/sites/default/files/files/2026-01/plma-2026-report.pdf",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "US food makers kept 8.4 / 11.4 / 10.6 cents of a dollar, 2005",
+     "source": "NYU Stern (Damodaran), margins by industry",
+     "url": "https://pages.stern.nyu.edu/~adamodar/pc/archives/margin05.xls",
+     "basis": "measured",
+     "year": 2005
+    },
+    {
+     "what": "US food makers kept 8.4 / 11.4 / 10.6 cents of a dollar, 2015",
+     "source": "NYU Stern (Damodaran), margins by industry",
+     "url": "https://pages.stern.nyu.edu/~adamodar/pc/archives/margin15.xls",
+     "basis": "measured",
+     "year": 2015
+    },
+    {
+     "what": "US food makers kept 8.4 / 11.4 / 10.6 cents of a dollar, 2025",
+     "source": "NYU Stern (Damodaran), margins by industry",
+     "url": "https://pages.stern.nyu.edu/~adamodar/pc/archives/margin25.xls",
+     "basis": "measured",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "farmland",
+   "kinds": [
+    "place"
+   ],
+   "says": "nobody makes more of it, and everyone must eat",
+   "rivals": {
+    "n": 1,
+    "who": "indoor farms and lab-grown food, both tiny",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 30,
+   "tried": "Plenty raised nearly $1bn to farm without fields and went bankrupt in 2025",
+   "margin": [
+    [
+     2005,
+     0.358
+    ],
+    [
+     2015,
+     0.292
+    ],
+    [
+     2025,
+     0.243
+    ]
+   ],
+   "marginIs": "part of each dollar of US maize that goes to the land as rent",
+   "wears": {
+    "by": "environment",
+    "what": "soil washes away, wells run dry, heat moves the good belts"
+   },
+   "trend": 1,
+   "trendWhy": "the price of US farm land rose 44% since 2020, in good years and bad",
+   "basis": "measured",
+   "source": "American Farm Bureau, from the US Department of Agriculture, August 2026",
+   "url": "https://www.fb.org/intel/markets/farmland-values-climb-to-new-highs-as-cash-rents-hold-near-records",
+   "year": 2026,
+   "yearsHow": "no one has yet fed a city without it",
+   "note": "In 2025 the US maize farmer lost 15 cents on each dollar, counting everything. The land still got its 24.",
+   "also": [
+    {
+     "what": "US cropland $6,020 an acre in 2026, a record, up 3.3%; rent $160 an acre; farm land up nearly 44% since 2020",
+     "source": "American Farm Bureau, from the US Department of Agriculture, August 2026",
+     "url": "https://www.fb.org/intel/markets/farmland-values-climb-to-new-highs-as-cash-rents-hold-near-records",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "Plenty bankrupt in March 2025 after raising nearly $1bn; Bowery shut down in November 2024 after more than $700m",
+     "source": "TechCrunch",
+     "url": "https://techcrunch.com/2025/03/24/vertical-farming-company-plenty-files-for-bankruptcy-after-raising-nearly-1b",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Land took $93 of $260 an acre in 2005, $179 of $613 in 2015, $190 of $782 in 2025",
+     "source": "US Department of Agriculture, costs and returns, maize",
+     "url": "https://www.ers.usda.gov/data-products/commodity-costs-and-returns",
+     "basis": "derived",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "doctors-nurses",
+   "kinds": [
+    "licence",
+    "know-how"
+   ],
+   "says": "years of study, and a licence no one else has",
+   "rivals": {
+    "n": 2,
+    "who": "machines that read, write and advise; assistants with less training",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 11,
+   "tried": "In Utah a machine may renew prescriptions since 2026; in nine months it finished under 600",
+   "margin": [],
+   "marginIs": null,
+   "wears": {
+    "by": "technology",
+    "what": "machines read scans, write the notes and renew prescriptions"
+   },
+   "trend": 0,
+   "trendWhy": "too few of them everywhere, and the law has moved only a finger wide",
+   "basis": "judged",
+   "source": "KUER, October 2026",
+   "url": "https://www.kuer.org/health/2026-10-22/utah-ai-prescription-pilot-doctronics",
+   "year": 2026,
+   "yearsHow": "US doctor: four years of college, four of medicine, three or more in hospital; a nurse two to four",
+   "note": "The knowledge is no longer the wall, a machine has it too. The wall is the licence and the hand on the patient.",
+   "also": [
+    {
+     "what": "2,317 requests from January to September 2026, under 600 finished by the machine",
+     "source": "KUER, October 2026",
+     "url": "https://www.kuer.org/health/2026-10-22/utah-ai-prescription-pilot-doctronics",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "USA: four years of medical school after college, then three to seven years in hospital",
+     "source": "Wikipedia, Medical education in the United States",
+     "url": "https://en.wikipedia.org/wiki/Medical_education_in_the_United_States",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "29.8m nurses and about 14.9m doctors (already in the project)",
+     "source": "World Health Organization",
+     "url": "https://www.who.int/news-room/fact-sheets/detail/nursing-and-midwifery",
+     "basis": "measured",
+     "year": 2023
+    }
+   ]
+  },
+  {
+   "id": "active-ingredients",
+   "kinds": [
+    "scale",
+    "know-how"
+   ],
+   "says": "China and India make them cheapest, after decades of practice",
+   "rivals": {
+    "n": 2,
+    "who": "China, India",
+    "share": 0.88,
+    "shareOf": "China and India, part of new files for US medicines, 2024",
+    "shareBasis": "derived"
+   },
+   "years": 7,
+   "tried": "India paid its makers to catch up; China's part of its imports still rose, 68% (2020) to 74% (2025)",
+   "margin": [
+    [
+     2015,
+     0.344
+    ],
+    [
+     2026,
+     0.323
+    ]
+   ],
+   "marginIs": "before tax, Divi's Laboratories (India; one of the best)",
+   "wears": {
+    "by": "rules",
+    "what": "states pay to bring the making home, so far with little effect"
+   },
+   "trend": 1,
+   "trendWhy": "even India, which makes pills for the world, leans more on China than before",
+   "basis": "measured",
+   "source": "Policy Circle, 2026",
+   "url": "https://www.policycircle.org/industry/bulk-drug-manufacturing-scheme/",
+   "year": 2025,
+   "yearsHow": "a plant takes three to five years; the whole chain of chemicals before it takes longer",
+   "note": "The pill in the West rests on a chemical from the East, and paying to change it has not worked yet.",
+   "also": [
+    {
+     "what": "China's part of India's imports, by value: 73.7% in 2024/25",
+     "source": "Policy Circle, 2026",
+     "url": "https://www.policycircle.org/industry/bulk-drug-manufacturing-scheme/",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "68% in 2019/20, nearly 72% in 2023/24",
+     "source": "Business Today, July 2025",
+     "url": "https://www.businesstoday.in/industry/story/domestic-api-production-has-begun-but-imports-still-high-govt-tells-house-486671-2025-07-28",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "New files at the US drug office in 2024: China 45%, India 43%",
+     "source": "ITIF, August 2026 (already in the project)",
+     "url": "https://itif.org/publications/2026/08/31/how-america-reduce-dependence-chinese-active-pharmaceutical-ingredients-apis/",
+     "basis": "measured",
+     "year": 2024
+    },
+    {
+     "what": "Divi's: 34.4 / 32.3 % before tax",
+     "source": "CompaniesMarketCap, from company reports (profit before tax)",
+     "url": "https://companiesmarketcap.com/divis-laboratories/operating-margin/",
+     "basis": "measured",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "mortgages",
+   "kinds": [
+    "none"
+   ],
+   "says": "everyone offers the same loan; the lowest rate wins",
+   "rivals": {
+    "n": 1000,
+    "who": "thousands of banks and lenders",
+    "share": 0.43,
+    "shareOf": "the ten largest lenders together, US home loans, January to September 2025",
+    "shareBasis": "measured",
+    "countless": true,
+    "nHow": "more than anyone can count; 1000 only stands in for that"
+   },
+   "years": 1,
+   "tried": "Rocket kept 62 cents of a dollar in 2020 and lost money by 2023",
+   "margin": [
+    [
+     2017,
+     0.19
+    ],
+    [
+     2020,
+     0.616
+    ],
+    [
+     2023,
+     -0.111
+    ],
+    [
+     2025,
+     -0.034
+    ]
+   ],
+   "marginIs": "before tax, Rocket",
+   "wears": {
+    "by": "environment",
+    "what": "when interest rises nobody changes their loan, and the work dries up"
+   },
+   "trend": 0,
+   "trendWhy": "the ten largest grow, yet none of them can ask more than the others",
+   "basis": "measured",
+   "source": "CompaniesMarketCap, from company reports (profit before tax)",
+   "url": "https://companiesmarketcap.com/rocket-companies/operating-margin/",
+   "year": 2025,
+   "yearsHow": "money, a licence and a website: within a year",
+   "note": "The gold of 2020 was gone in three years: interest had fallen, all refinanced at once, then it rose.",
+   "also": [
+    {
+     "what": "Rocket: 19.0 / 61.6 / -11.1 / -3.4 % before tax",
+     "source": "CompaniesMarketCap, from company reports (profit before tax)",
+     "url": "https://companiesmarketcap.com/rocket-companies/operating-margin/",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Ten largest 43% of new loans, 41% in 2024, 38.5% in 2023",
+     "source": "HousingWire, from Fitch and Inside Mortgage Finance, December 2025",
+     "url": "https://www.housingwire.com/articles/mortgage-companies-market-share-2025/",
+     "basis": "measured",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "glass",
+   "kinds": [
+    "scale",
+    "place"
+   ],
+   "says": "a furnace burns ten years non-stop, or not at all",
+   "rivals": {
+    "n": 6,
+    "who": "Saint-Gobain, AGC, NSG, Guardian, Fuyao, Xinyi",
+    "share": 0.8,
+    "shareOf": "four makers' part of Europe's flat glass, 2007",
+    "shareBasis": "measured"
+   },
+   "years": 6,
+   "tried": "Four makers with 80% of Europe's flat glass fixed prices; fined €487m in 2007",
+   "margin": [
+    [
+     2005,
+     0.054
+    ],
+    [
+     2015,
+     0.064
+    ],
+    [
+     2025,
+     0.061
+    ]
+   ],
+   "marginIs": "before tax, AGC",
+   "wears": {
+    "by": "rivals",
+    "what": "Chinese makers light more furnaces than their builders need"
+   },
+   "trend": -1,
+   "trendWhy": "AGC kept 12 cents of a dollar in 2021 and 6 in 2025",
+   "basis": "measured",
+   "source": "European Commission, IP/07/1781",
+   "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_07_1781",
+   "year": 2007,
+   "yearsHow": "two to three years for a plant, more for the customers",
+   "note": "A moat that tempted its owners: they did not trust it and fixed prices in secret.",
+   "also": [
+    {
+     "what": "€486.9m for Asahi, Guardian, Pilkington and Saint-Gobain, at least 80% of the market",
+     "source": "European Commission, IP/07/1781",
+     "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_07_1781",
+     "basis": "measured",
+     "year": 2007
+    },
+    {
+     "what": "A float plant works non-stop for 10 to 15 years, about 6,000 km of glass a year",
+     "source": "Pilkington, the float process",
+     "url": "https://www.pilkington.com/en/global/knowledge-base/glass-technology/the-float-process/the-float-process",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "AGC: 5.4 / 6.4 / 6.1 % before tax",
+     "source": "CompaniesMarketCap, from company reports (profit before tax)",
+     "url": "https://companiesmarketcap.com/agc/operating-margin/",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "AGC: operating margin 12.0% in 2021, 6.3% in 2025",
+     "source": "StockAnalysis, from company reports",
+     "url": "https://stockanalysis.com/quote/tyo/5201/financials/",
+     "basis": "measured",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "berkshire",
+   "kinds": [
+    "money",
+    "name"
+   ],
+   "says": "premiums come first, claims later: $176bn to invest meanwhile",
+   "rivals": {
+    "n": 4,
+    "who": "State Farm, Progressive, Union Pacific, Blackstone",
+    "share": 0.116,
+    "shareOf": "US car insurance (its insurer GEICO, third largest), 2024",
+    "shareBasis": "measured"
+   },
+   "years": 25,
+   "tried": "Greenlight founded an insurer in 2004 to do the same; by 2025 it held about $1bn, not $176bn",
+   "margin": [
+    [
+     2007,
+     0.171
+    ],
+    [
+     2015,
+     0.166
+    ],
+    [
+     2025,
+     0.222
+    ]
+   ],
+   "marginIs": "before tax (swings with share prices)",
+   "wears": {
+    "by": "rivals",
+    "what": "so large that few purchases still move it; its famous chief is gone"
+   },
+   "trend": -1,
+   "trendWhy": "the money is still there; the person people trusted with it is not",
+   "basis": "measured",
+   "source": "Berkshire Hathaway, yearly report (10-K), 2025",
+   "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm",
+   "year": 2025,
+   "yearsHow": "sixty years of profits kept inside; money alone does not buy that trust",
+   "also": [
+    {
+     "what": "$176bn of premiums held at the end of 2025; GEICO third with 11.6%",
+     "source": "Berkshire Hathaway, yearly report (10-K), 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "GEICO stands behind State Farm and Progressive",
+     "source": "Wikipedia, GEICO",
+     "url": "https://en.wikipedia.org/wiki/GEICO",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "A new chief since the beginning of 2026",
+     "source": "Wikipedia, Berkshire Hathaway",
+     "url": "https://en.wikipedia.org/wiki/Berkshire_Hathaway",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "Greenlight, a fund, founded its insurer in 2004",
+     "source": "Wikipedia, Greenlight Capital",
+     "url": "https://en.wikipedia.org/wiki/Greenlight_Capital",
+     "basis": "measured",
+     "year": 2004
+    },
+    {
+     "what": "Greenlight Re: $968m set aside for claims at the end of 2025",
+     "source": "US company reports (SEC data)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001385613/us-gaap/LiabilityForClaimsAndClaimsAdjustmentExpense.json",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Before tax 17.1 / 16.6 / 22.2 %",
+     "source": "US company reports (SEC data)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001067983/us-gaap/IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest.json",
+     "basis": "measured",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "jnj",
+   "kinds": [
+    "licence",
+    "scale"
+   ],
+   "says": "so many medicines that losing one hardly shows",
+   "rivals": {
+    "n": 5,
+    "who": "Pfizer, Roche, AbbVie, Merck, Medtronic",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 12,
+   "tried": "Copies took 41% of Stelara's sales in 2025, yet the firm grew 6%",
+   "margin": [
+    [
+     2009,
+     0.268
+    ],
+    [
+     2014,
+     0.29
+    ],
+    [
+     2025,
+     0.28
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rules",
+    "what": "patents end one after another; the state bargains over prices"
+   },
+   "trend": 0,
+   "trendWhy": "lost its second best seller and kept the same 28 cents of a dollar",
+   "basis": "measured",
+   "source": "Johnson & Johnson, yearly report (10-K), 2025",
+   "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/jnj-20251228.htm",
+   "year": 2025,
+   "yearsHow": "single medicines ten years; twenty of them at once, a lifetime",
+   "also": [
+    {
+     "what": "Stelara $10,361m (2024), $6,078m (2025), down 41.3%; all sales $94.2bn, up 6.0%",
+     "source": "Johnson & Johnson, yearly report (10-K), 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/jnj-20251228.htm",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Operating margin 26.8% (2009), 29.0% (2014)",
+     "source": "US company reports (SEC data)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000200406/us-gaap/OperatingIncomeLoss.json",
+     "basis": "measured",
+     "year": 2014
+    },
+    {
+     "what": "Operating margin 28.0% in 2025",
+     "source": "StockAnalysis, from company reports",
+     "url": "https://stockanalysis.com/stocks/jnj/financials/",
+     "basis": "measured",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "abbvie",
+   "kinds": [
+    "licence",
+    "know-how"
+   ],
+   "says": "lost its best seller and had two heirs ready",
+   "rivals": {
+    "n": 5,
+    "who": "J&J, Sanofi, Novartis, Lilly, Amgen",
+    "share": 0.032,
+    "shareOf": "all medicines sold in the world, 2025 (world total estimated)",
+    "shareBasis": "judged"
+   },
+   "years": 12,
+   "tried": "Copies cut Humira from $14.4bn in 2023 to $4.5bn in 2025; two heirs brought $25.9bn",
+   "margin": [
+    [
+     2011,
+     0.208
+    ],
+    [
+     2015,
+     0.33
+    ],
+    [
+     2025,
+     0.246
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rules",
+    "what": "the patents on its two heirs end between 2033 and 2037"
+   },
+   "trend": 0,
+   "trendWhy": "the old wall fell in 2023; the two behind it are as high",
+   "basis": "measured",
+   "source": "AbbVie, yearly report (10-K), 2025",
+   "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/abbv-20251231.htm",
+   "year": 2025,
+   "yearsHow": "a rival medicine for the same illness: ten years or more",
+   "note": "In 2022 Humira brought over $21bn. The end was known years ahead, and the firm used the time.",
+   "also": [
+    {
+     "what": "Humira $14,404m (2023), $8,993m (2024), $4,540m (2025); Skyrizi $17,562m and Rinvoq $8,304m in 2025; patents to 2033, no copies of Rinvoq before April 2037",
+     "source": "AbbVie, yearly report (10-K), 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/abbv-20251231.htm",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Keytruda $31.6bn in 2025, $25.0bn in 2023; Opdivo $9.0bn in 2023; Humira $21.6bn in 2022; Mounjaro $23.0bn and Ozempic $19.2bn in 2025, in 2024 Ozempic was ahead",
+     "source": "Wikipedia, List of largest selling pharmaceutical products",
+     "url": "https://en.wikipedia.org/wiki/List_of_largest_selling_pharmaceutical_products",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Operating margin 20.8 / 33.0 / 24.6 %",
+     "source": "US company reports (SEC data)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001551152/us-gaap/OperatingIncomeLoss.json",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "All its sales, $61.2bn, of about $1,898bn = 3.2%. The world total is this project's own estimate (IQVIA expects over $2,600bn in 2030; taken back five years at 6.5% a year), not a count",
+     "source": "own division; world total estimated in the project (research/chain/life.json) from IQVIA",
+     "url": "https://www.iqvia.com/en-gb/insights/the-iqvia-institute/reports-and-publications/reports/global-medicine-use-trends-2026",
+     "basis": "judged",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "costco",
+   "kinds": [
+    "scale",
+    "name",
+    "leaving"
+   ],
+   "says": "members pay to shop there, and nine of ten renew",
+   "rivals": {
+    "n": 2,
+    "who": "Sam's Club, BJ's",
+    "share": 0.082,
+    "shareOf": "US grocery sales, year to March 2026",
+    "shareBasis": "measured"
+   },
+   "years": 20,
+   "tried": "Walmart's copy, Sam's Club, began the same year, 1983, and sells about a third as much",
+   "margin": [
+    [
+     2008,
+     0.027
+    ],
+    [
+     2015,
+     0.031
+    ],
+    [
+     2026,
+     0.039
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "nothing",
+    "what": "little so far: it earns on the card, so few can undercut it"
+   },
+   "trend": 1,
+   "trendWhy": "its part of US food rose while Walmart, Kroger and Albertsons slipped",
+   "basis": "measured",
+   "source": "Costco, yearly report (10-K), August 2026",
+   "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
+   "year": 2026,
+   "yearsHow": "Sam's Club has had 43 years and Walmart's money",
+   "note": "Half of all it keeps ($5.9bn of $11.7bn) is the membership fee. The thin margin is the moat, not a weakness.",
+   "also": [
+    {
+     "what": "92.3% of members in the USA and Canada renew, 89.8% worldwide; fees $5.9bn, operating income $11.7bn, sales $297bn",
+     "source": "Costco, yearly report (10-K), August 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "Operating margin 2.7 / 3.1 / 3.9 %",
+     "source": "US company reports (SEC data)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000909832/us-gaap/OperatingIncomeLoss.json",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "Sam's Club sold $93.0bn in the year to January 2026",
+     "source": "Walmart, yearly report (10-K)",
+     "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "Sam's Club founded in April 1983",
+     "source": "Wikipedia, Sam's Club",
+     "url": "https://en.wikipedia.org/wiki/Sam%27s_Club",
+     "basis": "measured",
+     "year": 1983
+    },
+    {
+     "what": "Walmart 19.9% of US grocery sales (20.0 and 20.4% in the two years before), Kroger 8.3, Costco 8.2, Albertsons 4.5",
+     "source": "Food Trade News (from Numerator), April 2026",
+     "url": "https://foodtradenews.com/2026/04/29/walmart-is-losing-share-but-it-still-runs-the-table/",
+     "basis": "measured",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "pg",
+   "kinds": [
+    "name",
+    "scale"
+   ],
+   "says": "names most homes know, and money to advertise them",
+   "rivals": {
+    "n": 4,
+    "who": "Unilever, Kimberly-Clark, Colgate, shops' own brands",
+    "share": 0.528,
+    "shareOf": "Gillette's part of men's razors in the USA, 2018",
+    "shareBasis": "measured"
+   },
+   "years": 10,
+   "tried": "Razors by mail cut Gillette's US part from 70% in 2010 to 53% in 2018",
+   "margin": [
+    [
+     2008,
+     0.202
+    ],
+    [
+     2015,
+     0.156
+    ],
+    [
+     2026,
+     0.227
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rivals",
+    "what": "shops' own brands, and newcomers who sell online"
+   },
+   "trend": 0,
+   "trendWhy": "24.3 cents kept in 2025, 22.7 in 2026: about the same",
+   "basis": "measured",
+   "source": "The Motley Fool, June 2017",
+   "url": "https://www.fool.com/investing/2017/06/12/has-pg-lost-its-edge.aspx",
+   "year": 2016,
+   "yearsHow": "one product fell in eight years; the other names stand",
+   "note": "One famous wall broke in eight years, and yet the whole house keeps more of each dollar than before.",
+   "also": [
+    {
+     "what": "Gillette: 70% (2010), 59% (2015), 54% (2016) of US razors",
+     "source": "The Motley Fool, June 2017",
+     "url": "https://www.fool.com/investing/2017/06/12/has-pg-lost-its-edge.aspx",
+     "basis": "measured",
+     "year": 2016
+    },
+    {
+     "what": "52.8% of men's razors in 2018; $8.0bn written off",
+     "source": "CNBC, from Euromonitor, July 2019",
+     "url": "https://www.cnbc.com/2019/07/30/procter-gamble-writes-down-gillette-business-but-remains-confident-in-its-future.html",
+     "basis": "measured",
+     "year": 2019
+    },
+    {
+     "what": "Operating margin 20.2 / 15.6 / 22.7 %",
+     "source": "US company reports (SEC data)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000080424/us-gaap/OperatingIncomeLoss.json",
+     "basis": "measured",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "coca_cola",
+   "kinds": [
+    "name",
+    "scale"
+   ],
+   "says": "known everywhere, and its bottlers reach every shop",
+   "rivals": {
+    "n": 3,
+    "who": "PepsiCo, Dr Pepper, Red Bull",
+    "share": 0.185,
+    "shareOf": "one drink, classic Coke, of all US fizzy drinks sold in 2025",
+    "shareBasis": "measured"
+   },
+   "years": 25,
+   "tried": "Virgin Cola began in 1994 with a famous name, reached America in 1998 and left in 2001",
+   "margin": [
+    [
+     2007,
+     0.251
+    ],
+    [
+     2015,
+     0.197
+    ],
+    [
+     2025,
+     0.287
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "environment",
+    "what": "people want less sugar; slimming medicines shrink the thirst for sweet things"
+   },
+   "trend": 0,
+   "trendWhy": "still first in 2025, with twice the share of the next drink",
+   "basis": "measured",
+   "source": "Atlanta Journal-Constitution, from Beverage Digest, April 2026",
+   "url": "https://www.ajc.com/business/2026/04/coke-rival-pepsi-climbs-up-among-top-us-soda-brands-besting-sprite",
+   "year": 2025,
+   "yearsHow": "a hundred years of the same name in every fridge; money alone cannot buy that",
+   "note": "Anyone can make cola. What cannot be copied is the place in the head and in the fridge.",
+   "also": [
+    {
+     "what": "Classic Coke 18.5% of US fizzy drinks in 2025, Dr Pepper 8.8%",
+     "source": "Atlanta Journal-Constitution, from Beverage Digest, April 2026",
+     "url": "https://www.ajc.com/business/2026/04/coke-rival-pepsi-climbs-up-among-top-us-soda-brands-besting-sprite",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Launched 1994, left the USA in 2001, ended in 2014",
+     "source": "Wikipedia, Virgin Cola",
+     "url": "https://en.wikipedia.org/wiki/Virgin_Cola",
+     "basis": "measured",
+     "year": 2014
+    },
+    {
+     "what": "Operating margin 25.1 / 19.7 / 28.7 %",
+     "source": "US company reports (SEC data)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000021344/us-gaap/OperatingIncomeLoss.json",
+     "basis": "measured",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "merck",
+   "kinds": [
+    "licence",
+    "know-how"
+   ],
+   "says": "one cancer medicine brings half of its sales",
+   "rivals": {
+    "n": 4,
+    "who": "Bristol Myers Squibb, Roche, AstraZeneca, Akeso",
+    "share": 0.034,
+    "shareOf": "all medicines sold in the world, 2025 (world total estimated)",
+    "shareBasis": "judged"
+   },
+   "years": 4,
+   "tried": "Bristol's rival medicine was allowed the same year, 2014; in 2023 it sold about a third as much",
+   "margin": [
+    [
+     2015,
+     0.137
+    ],
+    [
+     2020,
+     0.141
+    ],
+    [
+     2025,
+     0.324
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rules",
+    "what": "the patent on Keytruda ends in 2028, and copies wait"
+   },
+   "trend": -1,
+   "trendWhy": "about two years left on the wall that guards half the house",
+   "basis": "measured",
+   "source": "Merck, yearly report (10-K), 2025",
+   "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm",
+   "year": 2025,
+   "yearsHow": "half its sales begin to open in 2028, in America and China first; copies took two thirds of Humira within two years",
+   "note": "Until 2025 the best-selling medicine on earth; in 2026 Lilly's Mounjaro passed it. A moat with a date on it.",
+   "also": [
+    {
+     "what": "Keytruda $31,680m of $65,011m in 2025, or 48.7%; the vaccine Gardasil fell from $8.6bn to $5.2bn",
+     "source": "Merck, yearly report (10-K), 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Keytruda $31.6bn in 2025, $25.0bn in 2023; Opdivo $9.0bn in 2023; Humira $21.6bn in 2022; Mounjaro $23.0bn and Ozempic $19.2bn in 2025, in 2024 Ozempic was ahead",
+     "source": "Wikipedia, List of largest selling pharmaceutical products",
+     "url": "https://en.wikipedia.org/wiki/List_of_largest_selling_pharmaceutical_products",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Allowed in the USA in December 2014",
+     "source": "Wikipedia, Nivolumab",
+     "url": "https://en.wikipedia.org/wiki/Nivolumab",
+     "basis": "measured",
+     "year": 2014
+    },
+    {
+     "what": "Before tax 13.7 / 14.1 / 32.4 %",
+     "source": "US company reports (SEC data)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000310158/us-gaap/IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest.json",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "All its sales, $65.0bn, of about $1,898bn = 3.4%. The world total is this project's own estimate (IQVIA expects over $2,600bn in 2030; taken back five years at 6.5% a year), not a count",
+     "source": "own division; world total estimated in the project (research/chain/life.json) from IQVIA",
+     "url": "https://www.iqvia.com/en-gb/insights/the-iqvia-institute/reports-and-publications/reports/global-medicine-use-trends-2026",
+     "basis": "judged",
+     "year": 2025
+    },
+    {
+     "what": "Keytruda: the patent ends in 2028 in America and China, 2031 in Europe, 2032 to 2033 in Japan",
+     "source": "Merck, yearly report (10-K), 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "note: $7.9bn in the first quarter of 2026, passed by Mounjaro",
+     "source": "Asia Business Daily, 8 May 2026",
+     "url": "https://view.asiae.co.kr/en/article/2026050808335599037",
+     "basis": "measured",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "homedepot",
+   "kinds": [
+    "scale",
+    "place"
+   ],
+   "says": "a big shed near every builder, nearly everything in stock",
+   "rivals": {
+    "n": 2,
+    "who": "Lowe's, Amazon",
+    "share": 0.28,
+    "shareOf": "US spending on home improvement, average of 2025",
+    "shareBasis": "measured"
+   },
+   "years": 15,
+   "tried": "Australia's Masters copied the idea, lost A$3.2bn in seven years and closed in 2016",
+   "margin": [
+    [
+     2007,
+     0.094
+    ],
+    [
+     2015,
+     0.133
+    ],
+    [
+     2025,
+     0.127
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "environment",
+    "what": "high interest: people do not move, so they do not rebuild"
+   },
+   "trend": 0,
+   "trendWhy": "15.3 cents kept in 2022, 12.7 in 2025: fewer moves, not more rivals",
+   "basis": "measured",
+   "source": "Retail Customer Experience, from Numerator, March 2026",
+   "url": "https://www.retailcustomerexperience.com/news/home-depot-beats-lowes-in-q4-2025-consumer-spend-pricing-a-factor/",
+   "year": 2025,
+   "yearsHow": "Lowe's helped found Masters and could not repeat its own idea in seven years",
+   "also": [
+    {
+     "what": "Home Depot 28% and Lowe's 17% on average in 2025",
+     "source": "Retail Customer Experience, from Numerator, March 2026",
+     "url": "https://www.retailcustomerexperience.com/news/home-depot-beats-lowes-in-q4-2025-consumer-spend-pricing-a-factor/",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Masters lost over A$3.2bn in seven years; all shops closed in December 2016",
+     "source": "Wikipedia, Masters Home Improvement",
+     "url": "https://en.wikipedia.org/wiki/Masters_Home_Improvement",
+     "basis": "measured",
+     "year": 2016
+    },
+    {
+     "what": "Operating margin 9.4 / 13.3 / 12.7 %",
+     "source": "US company reports (SEC data)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000354950/us-gaap/OperatingIncomeLoss.json",
+     "basis": "measured",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "unitedhealth",
+   "kinds": [
+    "scale",
+    "leaving"
+   ],
+   "says": "insurer, doctors, pharmacy and data under one roof",
+   "rivals": {
+    "n": 4,
+    "who": "CVS, Elevance, Cigna, Humana",
+    "share": 0.15,
+    "shareOf": "private US health insurance, 2025",
+    "shareBasis": "measured"
+   },
+   "years": 15,
+   "tried": "Amazon, Berkshire and JPMorgan tried to do it cheaper with Haven from 2018 and gave up in 2021",
+   "margin": [
+    [
+     2007,
+     0.104
+    ],
+    [
+     2015,
+     0.07
+    ],
+    [
+     2023,
+     0.087
+    ],
+    [
+     2025,
+     0.042
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rules",
+    "what": "the state pays less for the old, and their care costs more"
+   },
+   "trend": -1,
+   "trendWhy": "kept 8.7 cents of a dollar in 2023 and 4.2 in 2025",
+   "basis": "measured",
+   "source": "American Medical Association, November 2026",
+   "url": "https://www.ama-assn.org/press-center/ama-press-releases/ama-one-insurer-holds-least-half-market-47-metros",
+   "year": 2025,
+   "yearsHow": "three of the richest firms on earth stopped after three years",
+   "note": "Nobody took its place, and still its margin halved in two years: a moat holds rivals out, not costs.",
+   "also": [
+    {
+     "what": "UnitedHealth 15%, CVS 12%, Elevance 12%, Cigna 8%; one insurer has half or more in 47% of city areas",
+     "source": "American Medical Association, November 2026",
+     "url": "https://www.ama-assn.org/press-center/ama-press-releases/ama-one-insurer-holds-least-half-market-47-metros",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Haven: January 2018 to February 2021",
+     "source": "Wikipedia, Haven (healthcare)",
+     "url": "https://en.wikipedia.org/wiki/Haven_(healthcare)",
+     "basis": "measured",
+     "year": 2021
+    },
+    {
+     "what": "Operating margin 10.4 / 7.0 / 8.7 / 4.2 %",
+     "source": "US company reports (SEC data)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000731766/us-gaap/OperatingIncomeLoss.json",
+     "basis": "measured",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "philip_morris_intl",
+   "kinds": [
+    "name",
+    "licence",
+    "leaving"
+   ],
+   "says": "smokers stay, and the law bans newcomers' advertising",
+   "rivals": {
+    "n": 3,
+    "who": "British American Tobacco, Japan Tobacco, Imperial",
+    "share": 0.292,
+    "shareOf": "cigarettes and heated sticks sold outside the USA and China, 2025",
+    "shareBasis": "measured"
+   },
+   "years": 15,
+   "tried": "British American and Japan Tobacco copied its heated stick; it still sells three of four (2026)",
+   "margin": [
+    [
+     2005,
+     0.382
+    ],
+    [
+     2015,
+     0.359
+    ],
+    [
+     2025,
+     0.341
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rules",
+    "what": "bans, taxes and fewer smokers each year"
+   },
+   "trend": 1,
+   "trendWhy": "its part of the market rose from 28.6% to 29.2% in two years",
+   "basis": "measured",
+   "source": "Philip Morris International, yearly report (10-K), 2025",
+   "url": "https://www.sec.gov/Archives/edgar/data/1413329/000162828026005939/pm-20251231.htm",
+   "year": 2025,
+   "yearsHow": "two rivals of its own size have sold heated sticks for years and have not caught up",
+   "note": "Laws made to shrink smoking also keep every new brand unknown: the ban on adverts guards the old names.",
+   "also": [
+    {
+     "what": "29.2% of the market in 2025, 28.6% in 2023",
+     "source": "Philip Morris International, yearly report (10-K), 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/1413329/000162828026005939/pm-20251231.htm",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "About three quarters of all heated sticks",
+     "source": "TobaccoInsider, third quarter 2026",
+     "url": "https://tobaccoinsider.com/philip-morris-international-pmi-q3-2026-results/",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "38.2 / 35.9 / 34.1 % before tax",
+     "source": "CompaniesMarketCap, from company reports (profit before tax)",
+     "url": "https://companiesmarketcap.com/philip-morris/operating-margin/",
+     "basis": "measured",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "thermo-fisher",
+   "kinds": [
+    "scale",
+    "leaving"
+   ],
+   "says": "one catalogue for the whole lab; changing means testing again",
+   "rivals": {
+    "n": 5,
+    "who": "Danaher, Merck KGaA, Agilent, Sartorius, Waters",
+    "share": 0.175,
+    "shareOf": "the $255bn trade it serves, 2025",
+    "shareBasis": "derived"
+   },
+   "years": 12,
+   "tried": "Danaher, the next in size, sold little more than half as much in 2025",
+   "margin": [
+    [
+     2007,
+     0.1
+    ],
+    [
+     2015,
+     0.138
+    ],
+    [
+     2021,
+     0.256
+    ],
+    [
+     2025,
+     0.174
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rules",
+    "what": "less state money for research; China tells its labs to buy at home"
+   },
+   "trend": 0,
+   "trendWhy": "the plague made it rich in 2021; now it keeps 17 cents of a dollar, more than in 2015",
+   "basis": "derived",
+   "source": "Thermo Fisher, Investor Day, May 2026, in BioSpace",
+   "url": "https://www.biospace.com/press-releases/thermo-fisher-scientific-highlights-industry-leadership-growth-outlook-and-long-term-value-creation-at-2026-investor-day",
+   "year": 2026,
+   "yearsHow": "decades of buying smaller makers; each lab would have to prove its tests anew",
+   "also": [
+    {
+     "what": "Serves a trade of $255bn",
+     "source": "Thermo Fisher, Investor Day, May 2026, in BioSpace",
+     "url": "https://www.biospace.com/press-releases/thermo-fisher-scientific-highlights-industry-leadership-growth-outlook-and-long-term-value-creation-at-2026-investor-day",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "Sales $44,556m in 2025; sales in China fell; Chinese rules ask for local suppliers",
+     "source": "Thermo Fisher, yearly report (10-K), 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/97745/000009774526000018/tmo-20251231.htm",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Danaher sold $24.6bn in 2025",
+     "source": "US company reports (SEC data)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000313616/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Operating margin 10.0 / 13.8 / 25.6 / 17.4 %",
+     "source": "US company reports (SEC data)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000097745/us-gaap/OperatingIncomeLoss.json",
+     "basis": "measured",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "astrazeneca",
+   "kinds": [
+    "licence",
+    "know-how"
+   ],
+   "says": "several cancer medicines under patent at the same time",
+   "rivals": {
+    "n": 6,
+    "who": "Roche, Merck, Novartis, Pfizer, Bristol Myers Squibb, Daiichi Sankyo",
+    "share": 0.031,
+    "shareOf": "all medicines sold in the world, 2025 (world total estimated)",
+    "shareBasis": "judged"
+   },
+   "years": 12,
+   "tried": "Copies of Farxiga cut its US sales by 36% in 2026; the firm still grew 7%",
+   "margin": [
+    [
+     2005,
+     0.278
+    ],
+    [
+     2015,
+     0.124
+    ],
+    [
+     2025,
+     0.211
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rules",
+    "what": "patents end one after another, and states bargain over the price"
+   },
+   "trend": 0,
+   "trendWhy": "one patent is gone, while its cancer medicines grew 17%",
+   "basis": "measured",
+   "source": "AskTraders, from the company, October 2026",
+   "url": "https://www.asktraders.com/analysis/astrazeneca-holds-guidance-despite-generics-hit/",
+   "year": 2026,
+   "yearsHow": "ten to twelve years for each medicine",
+   "note": "It kept 37 cents of a dollar in 2011 and 5 in 2014, as old patents ended: so looks a moat that has run dry.",
+   "also": [
+    {
+     "what": "US Farxiga -36% to $795m in nine months of 2026; all sales +7%; cancer medicines +17%",
+     "source": "AskTraders, from the company, October 2026",
+     "url": "https://www.asktraders.com/analysis/astrazeneca-holds-guidance-despite-generics-hit/",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "27.8 / 12.4 / 21.1 % before tax",
+     "source": "CompaniesMarketCap, from company reports (profit before tax)",
+     "url": "https://companiesmarketcap.com/astrazeneca/operating-margin/",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "All its sales, $58.7bn, of about $1,898bn = 3.1%. The world total is this project's own estimate (IQVIA expects over $2,600bn in 2030; taken back five years at 6.5% a year), not a count",
+     "source": "own division; world total estimated in the project (research/chain/life.json) from IQVIA",
+     "url": "https://www.iqvia.com/en-gb/insights/the-iqvia-institute/reports-and-publications/reports/global-medicine-use-trends-2026",
+     "basis": "judged",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "unilever",
+   "kinds": [
+    "name",
+    "scale"
+   ],
+   "says": "cheap daily brands carried to small shops everywhere",
+   "rivals": {
+    "n": 5,
+    "who": "P&G, L'Oréal, Colgate, Reckitt, local and shop brands",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 8,
+   "tried": "It bought the challenger Dollar Shave Club for $1bn in 2016 and sold most of it in 2023",
+   "margin": [
+    [
+     2005,
+     0.118
+    ],
+    [
+     2015,
+     0.136
+    ],
+    [
+     2025,
+     0.172
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rivals",
+    "what": "local brands in India, shops' own brands in Europe"
+   },
+   "trend": 0,
+   "trendWhy": "kept 18.4 cents of a dollar in 2021 and 20.1 in 2025, but gives up ice cream and most food",
+   "basis": "measured",
+   "source": "Wikipedia, Dollar Shave Club",
+   "url": "https://en.wikipedia.org/wiki/Dollar_Shave_Club",
+   "year": 2023,
+   "yearsHow": "a soap is copied in a year; millions of small shops are not reached in five",
+   "also": [
+    {
+     "what": "Bought for a reported $1bn in 2016; 65% sold in October 2023",
+     "source": "Wikipedia, Dollar Shave Club",
+     "url": "https://en.wikipedia.org/wiki/Dollar_Shave_Club",
+     "basis": "measured",
+     "year": 2023
+    },
+    {
+     "what": "11.8 / 13.6 / 17.2 % before tax",
+     "source": "CompaniesMarketCap, from company reports (profit before tax)",
+     "url": "https://companiesmarketcap.com/unilever/operating-margin/",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Operating margin 18.4% in 2021, 20.1% in 2025",
+     "source": "StockAnalysis, from company reports",
+     "url": "https://stockanalysis.com/stocks/ul/financials/",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Ice cream split off in November 2025; most of the food goes to McCormick, agreed in March 2026",
+     "source": "Wikipedia, Unilever",
+     "url": "https://en.wikipedia.org/wiki/Unilever",
+     "basis": "measured",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "loreal",
+   "kinds": [
+    "name",
+    "money"
+   ],
+   "says": "the most beauty names, and most money to show them",
+   "rivals": {
+    "n": 5,
+    "who": "Estée Lauder, Unilever, P&G, Shiseido, Beiersdorf",
+    "share": 0.147,
+    "shareOf": "world beauty market, 2025 (€44bn of about €300bn)",
+    "shareBasis": "derived"
+   },
+   "years": 12,
+   "tried": "Coty took over 41 beauty names from P&G in 2016 and lost $3.7bn in one year, 2019",
+   "margin": [
+    [
+     2005,
+     0.164
+    ],
+    [
+     2015,
+     0.184
+    ],
+    [
+     2025,
+     0.193
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "technology",
+    "what": "small brands reach millions by video, without its advertising money"
+   },
+   "trend": 1,
+   "trendWhy": "Estée Lauder has shrunk by 15% since 2022",
+   "basis": "derived",
+   "source": "L'Oréal, Universal Registration Document 2025, article 22",
+   "url": "https://www.loreal-finance.com/eng/2025-universal-registration-document/en/article/22/",
+   "year": 2025,
+   "yearsHow": "a single brand can rise in two years; a whole family of great names takes decades",
+   "also": [
+    {
+     "what": "tried: 41 names in 2016",
+     "source": "Wikipedia, Coty",
+     "url": "https://en.wikipedia.org/wiki/Coty",
+     "basis": "measured",
+     "year": 2016
+    },
+    {
+     "what": "World beauty market about €300bn in 2025",
+     "source": "L'Oréal, Universal Registration Document 2025, article 22",
+     "url": "https://www.loreal-finance.com/eng/2025-universal-registration-document/en/article/22/",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Estée Lauder: sales $17.74bn (year to June 2022), $15.05bn (2026)",
+     "source": "US company reports (SEC data)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001001250/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "16.4 / 18.4 / 19.3 % before tax",
+     "source": "CompaniesMarketCap, from company reports (profit before tax)",
+     "url": "https://companiesmarketcap.com/l-oreal/operating-margin/",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Own sales €44.05bn in 2025",
+     "source": "StockAnalysis, from company reports",
+     "url": "https://stockanalysis.com/quote/epa/OR/financials/",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "tried: loss from its work $3,688m in the year to June 2019; sales $7.65bn in 2017, $5.81bn in 2026 (some names sold)",
+     "source": "US company reports (SEC data)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001024305/us-gaap/OperatingIncomeLoss.json",
+     "basis": "measured",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "inditex",
+   "kinds": [
+    "know-how",
+    "scale"
+   ],
+   "says": "new clothes in the shop within weeks, few left over",
+   "rivals": {
+    "n": 4,
+    "who": "H&M, Shein, Uniqlo, Primark",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 10,
+   "tried": "Shein sold $38bn in 2024 and kept about 3 cents of a dollar, against 20",
+   "margin": [
+    [
+     2005,
+     0.166
+    ],
+    [
+     2015,
+     0.176
+    ],
+    [
+     2025,
+     0.205
+    ],
+    [
+     2026,
+     0.211
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rivals",
+    "what": "Shein and Temu sell cheaper and copy faster"
+   },
+   "trend": 1,
+   "trendWhy": "kept 15.4 cents of a dollar in 2021 and 20.2 in 2025",
+   "basis": "measured",
+   "source": "Wikipedia, Shein",
+   "url": "https://en.wikipedia.org/wiki/Shein",
+   "year": 2024,
+   "yearsHow": "H&M, with the same shops and streets, has not caught up in twenty years",
+   "note": "In 2005 H&M kept more than Zara, 22 cents against 17. Now it is 8 against 21. Anyone can sew; few can be quick.",
+   "also": [
+    {
+     "what": "Shein 2024: revenue $38bn, operating income $1bn",
+     "source": "Wikipedia, Shein",
+     "url": "https://en.wikipedia.org/wiki/Shein",
+     "basis": "measured",
+     "year": 2024
+    },
+    {
+     "what": "16.6 / 17.6 / 20.5 / 21.1 % before tax",
+     "source": "CompaniesMarketCap, from company reports (profit before tax)",
+     "url": "https://companiesmarketcap.com/inditex/operating-margin/",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "H&M: 22.1% before tax in 2005, 15.1% in 2015, 8.3% in 2025",
+     "source": "CompaniesMarketCap, from company reports (profit before tax)",
+     "url": "https://companiesmarketcap.com/h-m/operating-margin/",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Operating margin 15.4% (year to January 2022), 20.2% (2026)",
+     "source": "StockAnalysis, from company reports",
+     "url": "https://stockanalysis.com/quote/bme/ITX/financials/",
+     "basis": "measured",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "lvmh",
+   "kinds": [
+    "name"
+   ],
+   "says": "a name since 1854 that money cannot make anew",
+   "rivals": {
+    "n": 4,
+    "who": "Hermès, Chanel, Kering, Richemont",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 25,
+   "tried": "Even LVMH could not make a new name: its Fenty fashion house opened in 2019 and stopped in 2021",
+   "margin": [
+    [
+     2005,
+     0.171
+    ],
+    [
+     2015,
+     0.167
+    ],
+    [
+     2025,
+     0.207
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rivals",
+    "what": "prices rose faster than the bags got better, and shoppers left"
+   },
+   "trend": -1,
+   "trendWhy": "kept 26.7 cents of a dollar in 2021 and 21.9 in 2025",
+   "basis": "measured",
+   "source": "Wikipedia, Fenty (fashion house)",
+   "url": "https://en.wikipedia.org/wiki/Fenty_(fashion_house)",
+   "year": 2021,
+   "yearsHow": "age cannot be bought: Hermès is from 1837, Vuitton from 1854, Chanel from 1910",
+   "note": "A name is deep but not safe: Gucci sold 22% less in 2025, and its owner went from 28 cents kept (2019) to 7 (2025).",
+   "also": [
+    {
+     "what": "Gucci: sales €5.99bn in 2025, down 22%",
+     "source": "Retail Insight Network, February 2026",
+     "url": "https://www.retail-insight-network.com/news/kering-revenue-falls-2025-recovery-targeted/",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "17.1 / 16.7 / 20.7 % before tax",
+     "source": "CompaniesMarketCap, from company reports (profit before tax)",
+     "url": "https://companiesmarketcap.com/lvmh/operating-margin/",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Operating margin 26.7% (2021), 26.4% (2023), 21.9% (2025); Hermès 41.8% in 2025",
+     "source": "StockAnalysis, from company reports",
+     "url": "https://stockanalysis.com/quote/epa/MC/financials/",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Gucci's owner Kering: 28.2% before tax in 2019, 7.3% in 2025",
+     "source": "CompaniesMarketCap, from company reports (profit before tax)",
+     "url": "https://companiesmarketcap.com/kering/operating-margin/",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Louis Vuitton founded in 1854 (Hermès 1837, Chanel 1910, on their own pages)",
+     "source": "Wikipedia, Louis Vuitton",
+     "url": "https://en.wikipedia.org/wiki/Louis_Vuitton",
+     "basis": "measured",
+     "year": 1854
+    },
+    {
+     "what": "Its first new fashion house in 32 years",
+     "source": "Wikipedia, LVMH",
+     "url": "https://en.wikipedia.org/wiki/LVMH",
+     "basis": "measured",
+     "year": 2019
+    }
+   ]
+  },
+  {
+   "id": "novo-nordisk",
+   "kinds": [
+    "licence",
+    "know-how"
+   ],
+   "says": "made the first weekly slimming injection; copies have started",
+   "rivals": {
+    "n": 2,
+    "who": "Eli Lilly, and some fifty copies in India",
+    "share": 0.026,
+    "shareOf": "all medicines sold in the world, 2025 (world total estimated)",
+    "shareBasis": "judged"
+   },
+   "years": 7,
+   "tried": "In India the patent ended in March 2026: some 50 brands, up to 80% cheaper",
+   "margin": [
+    [
+     2005,
+     0.244
+    ],
+    [
+     2015,
+     0.403
+    ],
+    [
+     2025,
+     0.422
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rules",
+    "what": "patents end land by land, and Lilly has the stronger medicine"
+   },
+   "trend": -1,
+   "trendWhy": "in 2025 Lilly's medicine outsold Ozempic for the first time; Novo's own sales stand still",
+   "basis": "measured",
+   "source": "Outlook Business",
+   "url": "https://www.outlookbusiness.com/corporate/one-goal-50-brands-inside-the-scramble-for-indias-post-patent-semaglutide-market",
+   "year": 2026,
+   "yearsHow": "Ozempic was allowed in 2017, Lilly's medicine in 2022, and by 2025 it sold more",
+   "note": "In early 2024 the most valuable firm in Europe. It still keeps 42 cents of a dollar and its new pill leads, but the moat was one medicine, and a stronger one came.",
+   "also": [
+    {
+     "what": "Patent ended on 20 March 2026; over 50 brands expected, up to 80% cheaper",
+     "source": "Outlook Business",
+     "url": "https://www.outlookbusiness.com/corporate/one-goal-50-brands-inside-the-scramble-for-indias-post-patent-semaglutide-market",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "Protection ended in Canada (January 2026) and Brazil (March 2026); USA not before December 2031",
+     "source": "Wikipedia, Semaglutide",
+     "url": "https://en.wikipedia.org/wiki/Semaglutide",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "2026: sales -2 to +2%; the Wegovy pill has about 80% of new pill users in the USA",
+     "source": "Novo Nordisk, third quarter 2026 (SEC filing)",
+     "url": "https://www.sec.gov/Archives/edgar/data/0000353278/000162828026069805/caq32026.htm",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "24.4 / 40.3 / 42.2 % before tax",
+     "source": "CompaniesMarketCap, from company reports (profit before tax)",
+     "url": "https://companiesmarketcap.com/novo-nordisk/operating-margin/",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Keytruda $31.6bn in 2025, $25.0bn in 2023; Opdivo $9.0bn in 2023; Humira $21.6bn in 2022; Mounjaro $23.0bn and Ozempic $19.2bn in 2025, in 2024 Ozempic was ahead",
+     "source": "Wikipedia, List of largest selling pharmaceutical products",
+     "url": "https://en.wikipedia.org/wiki/List_of_largest_selling_pharmaceutical_products",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "The most valuable firm in Europe in 2023 and early 2024",
+     "source": "Wikipedia, Novo Nordisk",
+     "url": "https://en.wikipedia.org/wiki/Novo_Nordisk",
+     "basis": "measured",
+     "year": 2024
+    },
+    {
+     "what": "All its sales, $48.6bn, of about $1,898bn = 2.6%. The world total is this project's own estimate (IQVIA expects over $2,600bn in 2030; taken back five years at 6.5% a year), not a count",
+     "source": "own division; world total estimated in the project (research/chain/life.json) from IQVIA",
+     "url": "https://www.iqvia.com/en-gb/insights/the-iqvia-institute/reports-and-publications/reports/global-medicine-use-trends-2026",
+     "basis": "judged",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "roche",
+   "kinds": [
+    "know-how",
+    "licence"
+   ],
+   "says": "the medicine, and the test that finds who needs it",
+   "rivals": {
+    "n": 6,
+    "who": "Merck, AstraZeneca, Novartis, J&J, AbbVie; Abbott in tests",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 12,
+   "tried": "Copies shrank three old cancer medicines from 20.6bn francs in 2018 to 2.5bn in nine months of 2025",
+   "margin": [
+    [
+     2005,
+     0.258
+    ],
+    [
+     2015,
+     0.249
+    ],
+    [
+     2025,
+     0.268
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rules",
+    "what": "patents end, and America wants the low prices of other lands"
+   },
+   "trend": 0,
+   "trendWhy": "the same 25 to 27 cents of a dollar for twenty years, with other medicines",
+   "basis": "measured",
+   "source": "Roche, results 2018",
+   "url": "https://www.roche.com/media/releases/med-cor-2019-01-31",
+   "year": 2018,
+   "yearsHow": "ten to twelve years for each medicine",
+   "note": "Lost medicines worth a third of all it sold and still keeps the same: the moat is finding the next one.",
+   "also": [
+    {
+     "what": "2018: Herceptin CHF 6,982m, Avastin 6,849m, MabThera 6,752m, together 36% of all sales (CHF 56,846m)",
+     "source": "Roche, results 2018",
+     "url": "https://www.roche.com/media/releases/med-cor-2019-01-31",
+     "basis": "measured",
+     "year": 2018
+    },
+    {
+     "what": "Nine months of 2025: MabThera CHF 933m, Herceptin 817m, Avastin 763m",
+     "source": "Roche, October 2025",
+     "url": "https://www.roche.com/media/releases/med-cor-2025-10-23",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "25.8 / 24.9 / 26.8 % before tax",
+     "source": "CompaniesMarketCap, from company reports (profit before tax)",
+     "url": "https://companiesmarketcap.com/roche/operating-margin/",
+     "basis": "measured",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "novartis",
+   "kinds": [
+    "licence",
+    "know-how"
+   ],
+   "says": "split off its copies business, kept only patented medicines",
+   "rivals": {
+    "n": 6,
+    "who": "Roche, AstraZeneca, Pfizer, Lilly, Merck, Bristol Myers Squibb",
+    "share": 0.029,
+    "shareOf": "all medicines sold in the world, 2025 (world total estimated)",
+    "shareBasis": "judged"
+   },
+   "years": 12,
+   "tried": "Copies of its best heart medicine cut that by 38% within a year (2026); the firm still grew 4%",
+   "margin": [
+    [
+     2005,
+     0.231
+    ],
+    [
+     2015,
+     0.161
+    ],
+    [
+     2025,
+     0.289
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rules",
+    "what": "patents end, and America wants the low prices of other lands"
+   },
+   "trend": 0,
+   "trendWhy": "one wall fell in 2025, and the newer medicines carried the firm",
+   "basis": "measured",
+   "source": "Indian Pharma Post, October 2026",
+   "url": "https://www.indianpharmapost.com/news/lite/novartis-raises-2026-profit-outlook-as-q3-sales-rise-4-22263",
+   "year": 2026,
+   "yearsHow": "ten to twelve years for each medicine",
+   "note": "Copies earn little, so it split them off in 2023: it kept 17 cents of a dollar in 2022 and 29 in 2025.",
+   "also": [
+    {
+     "what": "Entresto -38% to $1.17bn in the third quarter of 2026; all sales +4%",
+     "source": "Indian Pharma Post, October 2026",
+     "url": "https://www.indianpharmapost.com/news/lite/novartis-raises-2026-profit-outlook-as-q3-sales-rise-4-22263",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "23.1 / 16.1 / 28.9 % before tax",
+     "source": "CompaniesMarketCap, from company reports (profit before tax)",
+     "url": "https://companiesmarketcap.com/novartis/operating-margin/",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "All its sales, $54.5bn, of about $1,898bn = 2.9%. The world total is this project's own estimate (IQVIA expects over $2,600bn in 2030; taken back five years at 6.5% a year), not a count",
+     "source": "own division; world total estimated in the project (research/chain/life.json) from IQVIA",
+     "url": "https://www.iqvia.com/en-gb/insights/the-iqvia-institute/reports-and-publications/reports/global-medicine-use-trends-2026",
+     "basis": "judged",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "nestle",
+   "kinds": [
+    "name",
+    "scale"
+   ],
+   "says": "in nearly every kitchen, while shop brands come closer",
+   "rivals": {
+    "n": 6,
+    "who": "Danone, Unilever, Mondelez, Mars, JDE Peet's, shops' own brands",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 8,
+   "tried": "Shops' own brands already held 38.7% of what 17 European countries bought in 2025",
+   "margin": [
+    [
+     2005,
+     0.114
+    ],
+    [
+     2015,
+     0.132
+    ],
+    [
+     2025,
+     0.12
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rivals",
+    "what": "shops' own brands copy its coffee, water and chocolate"
+   },
+   "trend": -1,
+   "trendWhy": "kept 16.7 cents of a dollar in 2021 and 15.5 in 2025",
+   "basis": "measured",
+   "source": "PLMA International, from NielsenIQ",
+   "url": "https://www.plmainternational.com/article/private-label-sales-and-shares-surge-across-europe",
+   "year": 2025,
+   "yearsHow": "each product is copied quickly; names known in every land are not",
+   "also": [
+    {
+     "what": "Shops' own brands 38.7% of sales in 17 countries, year to October 2025",
+     "source": "PLMA International, from NielsenIQ",
+     "url": "https://www.plmainternational.com/article/private-label-sales-and-shares-surge-across-europe",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "11.4 / 13.2 / 12.0 % before tax",
+     "source": "CompaniesMarketCap, from company reports (profit before tax)",
+     "url": "https://companiesmarketcap.com/nestle/operating-margin/",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "Operating margin 16.7% in 2021, 15.5% in 2025",
+     "source": "StockAnalysis, from company reports",
+     "url": "https://stockanalysis.com/quote/swx/NESN/financials/",
+     "basis": "measured",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "ihc",
+   "kinds": [
+    "licence",
+    "money"
+   ],
+   "says": "the ruling family's own company, so doors open",
+   "rivals": {
+    "n": 2,
+    "who": "ADQ, Mubadala",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 20,
+   "tried": "No outsider can try: the ruling family owns 61% of it (2024)",
+   "margin": [
+    [
+     2021,
+     0.275
+    ],
+    [
+     2023,
+     0.108
+    ],
+    [
+     2025,
+     0.152
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "nothing",
+    "what": "it stands as long as the ruling family does"
+   },
+   "trend": 0,
+   "trendWhy": "the owner is the ruling family, and that has not changed",
+   "basis": "judged",
+   "source": "Wikipedia, International Holding Company",
+   "url": "https://en.wikipedia.org/wiki/International_Holding_Company",
+   "year": 2024,
+   "yearsHow": "a judgement: nobody can earn this place, it is given",
+   "note": "The purest kind of moat by power: not better, not cheaper, but closer to the throne.",
+   "also": [
+    {
+     "what": "Royal Group, owned by Abu Dhabi's ruling family, holds 61%; it moved 40 companies in, and the share price grew 420-fold from 2019 to 2024",
+     "source": "Wikipedia, International Holding Company",
+     "url": "https://en.wikipedia.org/wiki/International_Holding_Company",
+     "basis": "measured",
+     "year": 2024
+    },
+    {
+     "what": "Nine months of 2026: sales 100.3bn dirhams, up 33%; profit 32.3bn, up 87%",
+     "source": "Khaleej Times",
+     "url": "https://www.khaleejtimes.com/business/ihcs-profit-jumps-87-to-dh323-billion-as-international-revenues-more-than-double",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "Operating margin 27.5 / 10.8 / 15.2 %",
+     "source": "StockAnalysis, from company reports",
+     "url": "https://stockanalysis.com/quote/adx/IHC/financials/",
+     "basis": "measured",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "teva",
+   "kinds": [
+    "scale"
+   ],
+   "says": "copies others' medicines, as anyone else may",
+   "rivals": {
+    "n": 6,
+    "who": "Sandoz, Viatris, Sun, Dr Reddy's, Cipla, Hikma",
+    "share": 0.009,
+    "shareOf": "all medicines sold in the world, 2025 (world total estimated)",
+    "shareBasis": "judged"
+   },
+   "years": 4,
+   "tried": "Paid $40.5bn for a rival's copies; in 2017 it lost 78 cents on each dollar sold",
+   "margin": [
+    [
+     2007,
+     0.255
+    ],
+    [
+     2015,
+     0.171
+    ],
+    [
+     2017,
+     -0.781
+    ],
+    [
+     2025,
+     0.125
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rivals",
+    "what": "Indian makers sell the same pills for less each year"
+   },
+   "trend": 0,
+   "trendWhy": "kept 12.5 cents of a dollar in 2025, half of what it kept in 2007",
+   "basis": "measured",
+   "source": "Wikipedia, Teva Pharmaceutical Industries",
+   "url": "https://en.wikipedia.org/wiki/Teva_Pharmaceutical_Industries",
+   "year": 2016,
+   "yearsHow": "a copy needs three to five years and a permit",
+   "note": "Being the biggest did not help: when all may copy, size buys no gold.",
+   "also": [
+    {
+     "what": "Actavis Generics bought for $40.5bn, agreed in July 2015",
+     "source": "Wikipedia, Teva Pharmaceutical Industries",
+     "url": "https://en.wikipedia.org/wiki/Teva_Pharmaceutical_Industries",
+     "basis": "measured",
+     "year": 2016
+    },
+    {
+     "what": "Operating margin 25.5 / 17.1 / -78.1 / 12.5 %",
+     "source": "US company reports (SEC data)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000818686/us-gaap/OperatingIncomeLoss.json",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "All its sales, $17.3bn, of about $1,898bn = 0.9%. The world total is this project's own estimate (IQVIA expects over $2,600bn in 2030; taken back five years at 6.5% a year), not a count",
+     "source": "own division; world total estimated in the project (research/chain/life.json) from IQVIA",
+     "url": "https://www.iqvia.com/en-gb/insights/the-iqvia-institute/reports-and-publications/reports/global-medicine-use-trends-2026",
+     "basis": "judged",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "reliance",
+   "kinds": [
+    "money",
+    "scale",
+    "licence"
+   ],
+   "says": "oil money paid for a phone network that drowned rivals",
+   "rivals": {
+    "n": 2,
+    "who": "Bharti Airtel, Vodafone Idea",
+    "share": 0.393,
+    "shareOf": "mobile phone users in India (Jio), October 2026",
+    "shareBasis": "measured"
+   },
+   "years": 10,
+   "tried": "Jio gave data away from 2016; within three years seven other networks closed or merged",
+   "margin": [
+    [
+     2005,
+     0.153
+    ],
+    [
+     2015,
+     0.09
+    ],
+    [
+     2026,
+     0.139
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rivals",
+    "what": "Airtel has almost caught up: 38% of all users against 39%"
+   },
+   "trend": 0,
+   "trendWhy": "two giants and a weak third are left; neither giant can push the other out",
+   "basis": "measured",
+   "source": "TelecomTalk, from the Indian regulator",
+   "url": "https://telecomtalk.info/jio-airtel-vi-bsnl-users-oct2026-trai/1014648/",
+   "year": 2026,
+   "yearsHow": "Jio needed about three years and the money of an oil firm; a third such try finds no room",
+   "note": "A moat dug with money: first lose billions until the others drown, then raise the price.",
+   "also": [
+    {
+     "what": "Jio 39.34% of users, Airtel 38.05%, October 2026",
+     "source": "TelecomTalk, from the Indian regulator",
+     "url": "https://telecomtalk.info/jio-airtel-vi-bsnl-users-oct2026-trai/1014648/",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "Closed or merged from 2017 to 2019: MTS, Aircel, Telenor, Idea, Vodafone India, Tata Docomo, Reliance Communications",
+     "source": "Wikipedia, Telecommunications in India",
+     "url": "https://en.wikipedia.org/wiki/Telecommunications_in_India",
+     "basis": "measured",
+     "year": 2019
+    },
+    {
+     "what": "Free data and calls from 5 September 2016 until March 2017",
+     "source": "Wikipedia, Jio",
+     "url": "https://en.wikipedia.org/wiki/Jio",
+     "basis": "measured",
+     "year": 2017
+    },
+    {
+     "what": "15.3 / 9.0 / 13.9 % before tax",
+     "source": "CompaniesMarketCap, from company reports (profit before tax)",
+     "url": "https://companiesmarketcap.com/reliance-industries/operating-margin/",
+     "basis": "measured",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "adani",
+   "kinds": [
+    "licence",
+    "money"
+   ],
+   "says": "runs airports on fifty-year contracts with the state",
+   "rivals": {
+    "n": 2,
+    "who": "GMR, and the state's own airports",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 12,
+   "tried": "It won all six airports sold in 2018, sometimes bidding double; now the state plans a cap",
+   "margin": [
+    [
+     2005,
+     0.01
+    ],
+    [
+     2015,
+     0.041
+    ],
+    [
+     2026,
+     0.135
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "rules",
+    "what": "the state that gave the contracts may limit how many it gets"
+   },
+   "trend": 0,
+   "trendWhy": "more airports than any other private firm, and a state that begins to hesitate",
+   "basis": "measured",
+   "source": "Business Today, April 2026",
+   "url": "https://www.businesstoday.in/latest/corporate/story/bt-explainer-plans-on-to-cap-airport-bidding-by-one-player-what-happens-to-adanis-airport-expansion-plans-528005-2026-04-29",
+   "year": 2026,
+   "yearsHow": "the contracts run for decades; only the state can open the gate",
+   "note": "Most airports, but not most passengers: GMR, with three, carries more.",
+   "also": [
+    {
+     "what": "Six airports won in 2018, at times double the next bid; eight airports now; 94.4m passengers in 2024/25 against 120.6m for GMR; a cap on bids is planned",
+     "source": "Business Today, April 2026",
+     "url": "https://www.businesstoday.in/latest/corporate/story/bt-explainer-plans-on-to-cap-airport-bidding-by-one-player-what-happens-to-adanis-airport-expansion-plans-528005-2026-04-29",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "Fifty-year lease on six airports; a majority of both Mumbai airports from 2020",
+     "source": "Wikipedia, Adani Group",
+     "url": "https://en.wikipedia.org/wiki/Adani_Group",
+     "basis": "measured",
+     "year": 2020
+    },
+    {
+     "what": "Plan: at most two groups of airports for one bidder",
+     "source": "Angel One, April 2026",
+     "url": "https://www.angelone.in/news/economy/india-considers-bid-cap-in-airport-privatisation-to-avoid-market-concentration",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "1.0 / 4.1 / 13.5 % before tax",
+     "source": "CompaniesMarketCap, from company reports (profit before tax)",
+     "url": "https://companiesmarketcap.com/adani-enterprises/operating-margin/",
+     "basis": "measured",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "moutai",
+   "kinds": [
+    "name",
+    "place"
+   ],
+   "says": "made in one town, poured where it must impress",
+   "rivals": {
+    "n": 3,
+    "who": "Wuliangye, Luzhou Laojiao, Fenjiu",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 30,
+   "tried": "Its own workers built a second distillery 100 km away in 1974; that went bankrupt in 2008",
+   "margin": [
+    [
+     2005,
+     0.489
+    ],
+    [
+     2015,
+     0.658
+    ],
+    [
+     2025,
+     0.667
+    ]
+   ],
+   "marginIs": "before tax",
+   "wears": {
+    "by": "environment",
+    "what": "China drinks less of such spirits, and the dealers' stores are full"
+   },
+   "trend": -1,
+   "trendWhy": "sales stand nearly still after twenty years of growth",
+   "basis": "measured",
+   "source": "Chinese Wikipedia, 珍酒",
+   "url": "https://zh.wikipedia.org/wiki/%E7%8F%8D%E9%85%92",
+   "year": 2008,
+   "yearsHow": "the state, with the same workers and grain, did not manage it in ten years",
+   "note": "Keeps 67 cents of each dollar before tax (2025), among the most on this list, from sorghum, wheat and water.",
+   "also": [
+    {
+     "what": "A copy of Moutai near Zunyi, about 100 km away: finished 1974, renamed Zhenjiu in 1986, bankrupt in 2008, bought in 2009",
+     "source": "Chinese Wikipedia, 珍酒",
+     "url": "https://zh.wikipedia.org/wiki/%E7%8F%8D%E9%85%92",
+     "basis": "measured",
+     "year": 2008
+    },
+    {
+     "what": "48.9 / 65.8 / 66.7 % before tax",
+     "source": "CompaniesMarketCap, from company reports (profit before tax)",
+     "url": "https://companiesmarketcap.com/kweichow-moutai/operating-margin/",
+     "basis": "measured",
+     "year": 2025
+    },
+    {
+     "what": "First nine months of 2026: sales +2.0%, profit -0.3%; weak demand and full stores in the whole trade",
+     "source": "Vinetur, October 2026",
+     "url": "https://www.vinetur.com/en/20261031110144/kweichow-moutai-returned-to-quarterly-growth-with-third-quarter-revenue-up-308.html",
+     "basis": "measured",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "vingroup",
+   "kinds": [
+    "licence",
+    "money"
+   ],
+   "says": "Vietnam's giant builder; its homes pay for its cars",
+   "rivals": {
+    "n": 4,
+    "who": "Toyota, Hyundai, BYD, Sun Group",
+    "share": 0.367,
+    "shareOf": "cars sold in Vietnam (VinFast), January to November 2026",
+    "shareBasis": "derived"
+   },
+   "years": 8,
+   "tried": "At home it outsold Toyota three to one in 2026, yet lost $1.07bn in one quarter",
+   "margin": [
+    [
+     2021,
+     0.025
+    ],
+    [
+     2022,
+     -0.104
+    ],
+    [
+     2025,
+     0.011
+    ]
+   ],
+   "marginIs": "operating",
+   "wears": {
+    "by": "rivals",
+    "what": "each car sold still costs more than it brings"
+   },
+   "trend": 1,
+   "trendWhy": "more than a third of the cars sold at home, and sales of the whole house up 76% in 2025",
+   "basis": "derived",
+   "source": "TNGlobal, December 2026",
+   "url": "https://technode.global/2026/12/14/vinfast-leads-vietnam-car-sales-in-jan-nov-with-220028-evs-delivered/",
+   "year": 2026,
+   "yearsHow": "foreign makers have factories and names; what they lack is the nation behind them",
+   "note": "It wins the market by paying for it: making the cars costs $1.51 for each dollar they bring in. (Share computed: 220,028 of 600,286 cars.)",
+   "also": [
+    {
+     "what": "January to November 2026: VinFast 220,028, Toyota 65,178, Hyundai 42,671; members of the makers' union 337,587",
+     "source": "TNGlobal, December 2026",
+     "url": "https://technode.global/2026/12/14/vinfast-leads-vietnam-car-sales-in-jan-nov-with-220028-evs-delivered/",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "VinFast, third quarter of 2026: sales $1.25bn, loss $1.07bn; making the cars cost $1.51 for each dollar they brought in",
+     "source": "The EV Report, December 2026",
+     "url": "https://theevreport.com/vinfast-q3-2026-results-revenue-net-loss",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "Operating margin 2.5 / -10.4 / 1.1 %; sales +75.5% in 2025",
+     "source": "StockAnalysis, from company reports",
+     "url": "https://stockanalysis.com/quote/hose/VIC/financials/",
+     "basis": "measured",
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "id": "fisher-paykel-healthcare",
+   "kinds": [
+    "know-how",
+    "leaving"
+   ],
+   "says": "hospitals with its breathing machines keep buying its tubes",
+   "rivals": {
+    "n": 4,
+    "who": "Vapotherm, ResMed, Hamilton, Teleflex",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 8,
+   "tried": "Vapotherm, the American rival, lost $58m on $69m of sales in 2023",
+   "margin": [
+    [
+     2022,
+     0.301
+    ],
+    [
+     2024,
+     0.203
+    ],
+    [
+     2026,
+     0.276
+    ]
+   ],
+   "marginIs": "operating, years to March",
+   "wears": {
+    "by": "rivals",
+    "what": "larger makers of hospital goods sell the same treatment"
+   },
+   "trend": 0,
+   "trendWhy": "rich in the plague year, a dip, and back at 28 cents of a dollar",
+   "basis": "measured",
+   "source": "US company reports (SEC data)",
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001253176/us-gaap/NetIncomeLoss.json",
+   "year": 2023,
+   "yearsHow": "studies on patients and trained nurses: about eight years",
+   "also": [
+    {
+     "what": "Vapotherm: sales $125.7m (2020), $68.7m (2023); loss $58.2m in 2023, a loss every year since 2018",
+     "source": "US company reports (SEC data)",
+     "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001253176/us-gaap/NetIncomeLoss.json",
+     "basis": "measured",
+     "year": 2023
+    },
+    {
+     "what": "Operating margin 30.1 / 20.3 / 27.6 %",
+     "source": "StockAnalysis, from company reports",
+     "url": "https://stockanalysis.com/quote/nze/FPH/financials/",
+     "basis": "measured",
+     "year": 2026
+    }
+   ]
+  },
+  {
+   "id": "softbank",
+   "kinds": [
+    "none"
+   ],
+   "says": "anyone rich can buy shares; its moat is Arm's",
+   "rivals": {
+    "n": 5,
+    "who": "sovereign funds, Sequoia, Andreessen Horowitz, Microsoft, Nvidia",
+    "share": null,
+    "shareOf": null
+   },
+   "years": 2,
+   "tried": "Without OpenAI, its second fund had lost a third of what it put in by September 2026",
+   "margin": [
+    [
+     2005,
+     -0.011
+    ],
+    [
+     2015,
+     0.143
+    ],
+    [
+     2025,
+     0.235
+    ],
+    [
+     2026,
+     0.787
+    ]
+   ],
+   "marginIs": "before tax, nearly all of it paper gain on one bet, OpenAI",
+   "wears": {
+    "by": "rivals",
+    "what": "everyone with money bids for the same few AI firms"
+   },
+   "trend": 0,
+   "trendWhy": "richer than ever on paper, protected by nothing of its own",
+   "basis": "derived",
+   "source": "Open Magazine, from SoftBank, November 2026",
+   "url": "https://openthemagazine.com/business/softbank-says-vision-fund-2-is-218-billion-ahead-one-company-is-doing-all-the-work",
+   "year": 2026,
+   "yearsHow": "only money is needed, and many have it; the choice of the one good bet cannot be owned",
+   "note": "Hundreds of bets, one that counts: in its second fund OpenAI is worth more than twice all the others together.",
+   "also": [
+    {
+     "what": "Second fund, September 2026: $144.4bn for $122.6bn put in; OpenAI alone $99.6bn for $54.6bn, so all else $44.8bn for $68.0bn",
+     "source": "Open Magazine, from SoftBank, November 2026",
+     "url": "https://openthemagazine.com/business/softbank-says-vision-fund-2-is-218-billion-ahead-one-company-is-doing-all-the-work",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "Owns about 87% of Arm",
+     "source": "Wikipedia, SoftBank Group",
+     "url": "https://en.wikipedia.org/wiki/SoftBank_Group",
+     "basis": "measured",
+     "year": 2026
+    },
+    {
+     "what": "-1.1 / 14.3 / 23.5 / 78.7 % before tax",
+     "source": "CompaniesMarketCap, from company reports (profit before tax)",
+     "url": "https://companiesmarketcap.com/softbank/operating-margin/",
+     "basis": "measured",
+     "year": 2026
+    }
+   ]
+  }
+ ]
+}

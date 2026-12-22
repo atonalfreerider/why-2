@@ -71,6 +71,9 @@ Shader "Why/NxPlate"
 
             float Sway(float chance) { return sin(6.2831853 * (_NxShow.w * floor(200 + 260 * chance) / 4096.0 + chance * 7.0)); }
 
+            // a plate is shown or left out whole: one corner left out alone would draw the others toward it, as a wire
+            bool Unshown(float3 a, float3 b) { float x = 0.5 * (a.x + b.x); return x > _NxShow.x || x < _NxShow.y; }
+
             // a cut plate from one place to another: half its breadth, how far its ridge stands out, and its arrow point toward the end
             float3 Plate(float3 a, float3 b, float wide, float ridge, float thick, float roll, float3 pos)
             {
@@ -266,7 +269,7 @@ Shader "Why/NxPlate"
                 if (small < 0.03 || wide < 0.001) return false;
                 float thick = 0.030;
                 o.p = Plate(a, b, 0.5 * wide * small, lerp(0.75, 0.55, loose), thick, (h.x - 0.5) * 1.5 * loose * (1.0 - 0.5 * untold), v.pos);
-                if (o.p.x > _NxShow.x || o.p.x < _NxShow.y) return false;
+                if (Unshown(a, b)) return false;
                 o.tier = NxTier(k, Share(floor((i + road) / 3.0), s));
                 o.own = frac(h.z * 3.1 + (v.pos.y > 0 ? 0.31 : 0));
                 o.lit = Runs(on * 1.6 + 0.37 * s) * (middle ? 0.9 : 0.5) + 0.40 * tried;
@@ -299,7 +302,7 @@ Shader "Why/NxPlate"
                 float wide = lerp(1.0, 0.34, asked) * r1.z + 0.09 * asked;
                 float burn = NxBurn(k, h), head = exp(-(front - tm) * _NxTime.w * _NxTime.y * 4.0) * saturate(min(_NxTime.w, k.known) - _NxRun.x);
                 o.p = Plate(a, b, wide * stays * lerp(0.35, 1.0, ending), 0.7, 0.05, 0, v.pos);
-                if (o.p.x > _NxShow.x || o.p.x < _NxShow.y) return false;
+                if (Unshown(a, b)) return false;
                 o.tier = NxTier(k, Share(floor(i / 5.0), s));
                 o.own = NxHash(float2(s + 0.5, i + (v.pos.y > 0 ? 0.5 : 0)));
                 o.lit = Runs(tm * 1.8 + NxHash(float2(s, 9.1))) * 0.8 + 1.6 * head + 0.35;
@@ -322,7 +325,7 @@ Shader "Why/NxPlate"
                 a.z += 0.14;
                 b.z += 0.14;
                 o.p = Plate(a, b, 0.008 * asked, 0.4, 0.004, 0, v.pos);
-                if (o.p.x > _NxShow.x || o.p.x < _NxShow.y) return false;
+                if (Unshown(a, b)) return false;
                 o.tier = float3(0.42, 0.50, 0.66);
                 o.own = 0.5;
                 o.lit = Runs(t0 * 1.6) * 0.6;
@@ -368,9 +371,11 @@ Shader "Why/NxPlate"
                 if (falls)
                 {
                     float3 strew = float3(h.x - 0.5, h.y - 0.5, h.z - 0.5) * rm * 1.6;
+                    // wholly in front of the body it breaks from: a shard sunk in it shows only its rim, a wire
+                    strew.z -= 1.4 * rm + 0.05;
                     a += strew;
                     b += strew;
-                    wide = rm * (0.22 + 0.34 * h.y) * grows;
+                    wide = rm * (0.18 + 0.26 * h.y) * grows;
                 }
                 if (rows == 3)
                 {
@@ -389,9 +394,17 @@ Shader "Why/NxPlate"
                     b += drift;
                     wide *= 1.0 - 0.25 * apart;
                 }
+                if (falls)
+                {
+                    // a shard is longer than it is broad, however short its share of the way: else only its bent end shows, as a wire
+                    if (grows < 0.4) return false;
+                    float3 middle = 0.5 * (a + b);
+                    a = middle - along * (1.1 * wide);
+                    b = middle + along * (1.1 * wide);
+                }
                 // what runs out to the east goes with the river
-                o.p = Plate(a, b, wide * saturate(4.0 * light), 0.65, min(0.035, wide), thread ? 0 : (h.x - 0.5) * (falls ? 2.8 : 1.5 * apart), v.pos);
-                if (o.p.x > _NxShow.x || o.p.x < _NxShow.y) return false;
+                o.p = Plate(a, b, wide * saturate(4.0 * light), 0.65, min(0.035, wide), thread ? 0 : (h.x - 0.5) * (falls ? 1.8 : 1.5 * apart), v.pos);
+                if (Unshown(a, b)) return false;
                 float share = Share(floor(i / 5.0) + 7.0 * row, s);
                 float3 tier = share < tiers.x ? NX_MATTER : share < tiers.y ? NX_LIFE : share < tiers.z ? NX_MIND : NX_GOLD;
                 if (tiers.z <= 0) tier = float3(0.30, 0.41, 0.58);
@@ -443,9 +456,9 @@ Shader "Why/NxPlate"
                 else if (kind == 4) there = Level(v, c);
                 else if (kind == 5) there = Stream(v, c);
                 else there = Stone(v, c);
-                if (!there) return o;
+                if (!there || c.bright <= 0.004) return o;
+                // under the words it goes dark, but no corner of a plate is left out
                 c.bright *= NxUnder(NxUp(c.p));
-                if (c.bright <= 0.004) return o;
                 float3 world = TransformObjectToWorld(c.p), view = TransformWorldToView(world);
                 o.positionCS = TransformWorldToHClip(world);
                 o.at = float3(view.x, view.y, -view.z);

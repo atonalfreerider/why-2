@@ -77,3 +77,10 @@ reads this page first; whoever refutes another one adds it here.
 - "Agents already do x of 100 of the shopping" from figures that say "influenced by". Completed by an agent: under one order in a hundred in the West.
 - "AI lifts the poor", "AI takes the first rung away": trials and payrolls disagree; say who counted and where.
 - The small world of who climbs ([LADDER.md](../../Tools/frontier/predict/ladder/LADDER.md)) without the word "simulated".
+
+## What a picture must not claim (22 December 2026, from three strangers who saw the films without captions)
+
+- Two Trees of different years side by side without the work that is not drawn: 54 of 100 dollars are drawn in 1900, 5 in 2015, 42 (of the world) today. All three concluded "the economy shrank until 2015 and then exploded".
+- Gold on the unlikely roads brighter than the broad road: "it tempts me to the wrong reading".
+- A number that changed without the thing that changed it: "I did not see what she had done".
+- Helpers that seem to make somebody richer: nobody has followed a life with them.

@@ -343,7 +343,7 @@ Shader "Why/NxPlate"
                 if (light <= 0.003 || colour == 2) return false;
                 bool loose = Way(s, 3).w > 0.5, thread = colour == 3 || r < 0.05, falls = colour == 4;
                 // a broad one has three rows of plates, a narrow one has one row of half as many
-                int rows = r > 0.3 && !falls ? 3 : 1, row = (int)((uint)i % (uint)rows), columns = rows == 3 ? (int)((uint)most / 3u) : (int)((uint)most / (r < 0.16 ? 4u : 2u));
+                int rows = r > 0.3 && !falls ? 3 : 1, row = (int)((uint)i % (uint)rows), columns = rows == 3 ? (int)((uint)most / 3u) : (int)((uint)most / (colour == 1 ? 6u : r < 0.16 ? 4u : 2u));
                 i = (int)((uint)i / (uint)rows);
                 if (i >= columns) return false;
                 float u0 = (float)i / columns, u1 = (float)(i + 1) / columns;

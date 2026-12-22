@@ -734,7 +734,7 @@ namespace Why.Frontier
                 // nobody measured what became of it
                 if (ran && !alone && after == 0 && k != hovered) continue;
                 if (after > 0 && c.Missed(after)) weight += 1 + 0.4f * Mathf.Min(3, Mathf.Abs(c.Real[after] - c.Mid[after]));
-                if (k == NextState.Picked) weight += 9;
+                if (k == NextState.Picked || k == gpu.Open) weight += 9;
                 ranked.Add((s, weight));
             }
 

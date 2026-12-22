@@ -306,8 +306,10 @@ namespace Why.UI
             pathFade.Show(!FrontierWalk.Running && pathFits);
             pathFade.Tick(dt);
             // on a phone a card, or the panel for placing, lies over them
-            footFade.Show(!(portrait && (cardOpen || FrontierState.Placing || ChainScene.Now == Scene.Push)));
+            // (the next year has no keys: an empty block would still take a name's place on a phone)
+            footFade.Show(!(portrait && (cardOpen || FrontierState.Placing || ChainScene.Now == Scene.Push || FrontierMode.Now == Mode.Next && NextState.Yearly)));
             footFade.Tick(dt);
+            shade.enabled = !(FrontierMode.Now == Mode.Next && NextState.Yearly); // nothing lies under the words there, and the top lane runs through the corner
             back.Tick(dt);
             sentence.Tick(dt);
             foreach (FrontierWord c in crumbs) c.Tick(dt);

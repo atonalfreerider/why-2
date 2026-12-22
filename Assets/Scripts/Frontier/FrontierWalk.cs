@@ -260,7 +260,7 @@ namespace Why.Frontier
             new Stop
             {
                 Mode = Mode.Next, Lens = Lens.People, Go = FrontierMode.Open,
-                Says = () => Say("What comes next is no line but a field of chances.", "Turn the light back and test it on the past.")
+                Says = () => Say("Nobody knows next year yet, so the gates stand open.", "Turn the year back and see what came.")
             },
             new Stop
             {

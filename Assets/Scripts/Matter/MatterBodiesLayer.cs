@@ -272,7 +272,7 @@ namespace Why.Matter
                     if (spot.Look != look || name.Length == 0 || spot.Px < NamelessPx) continue;
                     LabelSpec label = new LabelSpec
                     {
-                        Text = name, Data = new Vector3(DeepTime.Arc(spot.Ya), GraphStyle.MatterY, 0), Priority = 60, SizePx = NamePx, Color = ViewNames.Bright,
+                        Text = SpaceNames.Titled(spot.View, look == Look.Moon ? "moon" : band.Item.Id, name, SpaceLod.Length(band.Size)), Data = new Vector3(DeepTime.Arc(spot.Ya), GraphStyle.MatterY, 0), Priority = 60, SizePx = NamePx, Color = ViewNames.Bright,
                         AnchorKey = KeyOf(body), Ids = IdRange.Single((int)id), Hidden = true
                     };
                     names.Watch(ctx, label);
@@ -463,7 +463,7 @@ namespace Why.Matter
                 body.Alpha = alpha;
                 bool shown = alpha > 0;
                 if (body.Renderer.enabled != shown) body.Renderer.enabled = shown;
-                if (body.Name != null && body.Name.Hidden == (here && alpha > 0.5f && names.There && !(moonHid && body == moon) && !Said(body)))
+                if (body.Name != null && body.Name.Hidden == (here && alpha > 0.5f && names.There && !(moonHid && body == moon) && !Said(body) && !(body != moon && SpaceNames.AtTip(body.Band.Item.Id))))
                 {
                     body.Name.Hidden = !body.Name.Hidden;
                     moved = true;

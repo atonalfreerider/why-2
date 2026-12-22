@@ -1,5 +1,5 @@
-// Drawn once the shells of space stand (WhySpaceShell): they hide one another, but nothing that is drawn after them. Where a shell
-// is, the depth goes back to the far end, so that bodies, strands, names and the lands lie over the shells they stand on.
+// Drawn once the blades of space stand (WhySpaceBlade): they hide one another, but nothing that is drawn after them. Where a blade
+// is, the depth goes back to the far end, so that bodies, strands, names and the lands lie over the blades they stand on.
 Shader "Why/SpaceDepth"
 {
     SubShader

@@ -165,6 +165,9 @@ namespace Why.Matter
         /// <summary>Line opacity at zero emphasis (lines keep this much while the shells dim fully).</summary>
         const float LineEmphasisFloor = 0.5f;
 
+        /// <summary>The strands on the rims end where their blades do.</summary>
+        static readonly int TipSwingId = Shader.PropertyToID("_TipSwing");
+
         /// <summary>The strands show above this emphasis.</summary>
         const float StrandsFrom = 0.5f;
 
@@ -693,6 +696,7 @@ namespace Why.Matter
         {
             if (lineMat == null || rig == null) return;
             SpaceLaw.Tick();
+            strandMat.SetFloat(TipSwingId, ExpansionGridLayer.StrandTip);
             if (watch.Again() is ViewPreset view) OnFocus(view);
             if (law != SpaceLaw.Version)
             {

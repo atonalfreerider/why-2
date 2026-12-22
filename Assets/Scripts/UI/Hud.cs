@@ -802,9 +802,9 @@ namespace Why.UI
 
         /// <summary>
         /// The scale probe (G): the point of the matter plane under the cursor, read off the physical map the
-        /// grid is drawn from (<see cref="MatterScale"/>): metres from our lineage, metres and years per world unit; and,
-        /// as the grid draws its waves there (<see cref="ExpansionGridLayer.Read"/>) where they show, the area one pixel
-        /// covers with the finest waves open, the wave under the cursor and its nearest crest.
+        /// scale is read from (<see cref="MatterScale"/>): metres from our lineage, metres and years per world unit; and,
+        /// where a blade of space is under the cursor (<see cref="ExpansionGridLayer.Read"/>), the area one pixel
+        /// covers on it, the length of one of its facets and which blade it is.
         /// </summary>
         bool TryProbe(Vector2 screen, out string heading, out string metaText, out string body)
         {
@@ -838,21 +838,19 @@ namespace Why.UI
             body = "1 unit of the graph outward = " + Power(log10Scale) + " m\n" +
                    "1 unit along the clock = " + Power(log10Years) + " years";
 
-            // the waves under the cursor as the grid draws them (the matter's collapse into our lineage's bodies included): the
-            // area a pixel covers with the finest waves open there, as the legend's readout says it of the centre of the screen,
-            // and the wave the cursor is in with its nearest crest, so a line on screen can be checked against its number. By
-            // the readout's rule: never in a headset or while the graph grows from the Big Bang (Readable), and only where the
-            // waves under the cursor show (Shows: the view, the lens and the grid's own fades there)
-            ExpansionGridLayer grid = ExpansionGridLayer.Current;
-            if (grid != null && grid.Readable && grid.Read(root.Rig.Cam, screen, out SpaceLod.Reading waves) && grid.Shows(waves))
+            // the blade under the cursor as it is drawn (the matter's collapse into our lineage's bodies included): the area a
+            // pixel covers of it and how long its facets are there, as the legend says it. By the readout's rule: never in a
+            // headset or while the graph grows from the Big Bang (Readable), and only where the blade under the cursor shows
+            // (Shows: the view, the lens and the blades' own fades there)
+            ExpansionGridLayer blades = ExpansionGridLayer.Current;
+            if (blades != null && blades.Readable && blades.Read(root.Rig.Cam, screen, out SpaceLod.Reading here) && blades.Shows(here))
             {
-                body += "\n" + SpaceLod.Describe(waves, false, true) +
-                        "\nmatter here lies " + Power(waves.ComovingLog10) + " m from us today; nearest shell 10^" + waves.CrestDecade + " m, " +
-                        (waves.CrestRho - waves.Rho).ToString("+0.00;-0.00", System.Globalization.CultureInfo.InvariantCulture) + " units from here";
+                body += "\n" + SpaceLod.Describe(here, false, true) +
+                        "\nmatter here lies " + Power(here.ComovingLog10) + " m from us today, on the blade of 10^" + here.CrestDecade + " m";
             }
             else if (beyond)
             {
-                body += "\nno shells: beyond the observable universe";
+                body += "\nno blades: beyond the observable universe";
             }
 
             return true;

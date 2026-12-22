@@ -36,7 +36,7 @@ namespace Why.Matter
 
         public void Build(Transform parent) => card = new HudTooltip(UiFactory.CreateCanvas("SpaceCard", CanvasOrder, parent).transform);
 
-        /// <summary>Follows the pointer. Returns the shell to light and how much, as Why/SpaceShell's _Hover takes it.</summary>
+        /// <summary>Follows the pointer. Returns the blade to light and how much, as Why/SpaceBlade's _Hover takes it.</summary>
         public Vector4 Tick(CameraRig rig, SpaceSight sight, IReadOnlyList<SpaceShell> shells, SpaceNames names, bool may)
         {
             float dt = GraphTime.Delta;

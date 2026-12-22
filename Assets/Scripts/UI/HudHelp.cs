@@ -130,7 +130,8 @@ namespace Why.UI
                 }),
                 Section("Space inside space (red)", new[]
                 {
-                    Row("A shell", "space up to one size; each new one opens inside a larger one, from all we can see down to you"),
+                    Row("A blade", "space up to a size we know; each new one opens inside a larger one, from all we can see down to you"),
+                    Row("A fin", "between two blades, one for each zero of how many times wider the outer one is"),
                     Row("Swings out", "our own zooming in: tenfold every 7 degrees of the clock until the Earth forms, then every 17"),
                     Row("Grows", "space itself: 1,100 times since the first light, now a tenth more every 1.4 billion years"),
                 }),

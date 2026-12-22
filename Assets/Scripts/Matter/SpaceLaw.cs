@@ -303,6 +303,11 @@ namespace Why.Matter
 
         public double TableGrowth(double step) => tableFrom + tableStep * step;
 
+        /// <summary>The growth at the first and at the last arc the picture shows.</summary>
+        public double TableFrom => tableFrom;
+
+        public double TableTo => tableFrom + tableStep * (Arcs - 1);
+
         static ViewPreset headedFor;
         static WarpState aheadWarp, fromWarp, lastWarp;
         static Parts had;

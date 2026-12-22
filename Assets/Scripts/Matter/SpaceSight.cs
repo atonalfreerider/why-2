@@ -5,48 +5,41 @@ using UnityEngine;
 namespace Why.Matter
 {
     /// <summary>
-    /// Which shell of space a look into the picture falls on, and where. The shells exist only on the graphics card (Why/SpaceShell places them), so
-    /// the look goes along its ray and asks the law which of them passes there; what hides what is then the same as on the screen. The path is taken
-    /// from the shaders' own numbers (<see cref="GraphWarp.Push"/>). Main thread; allocates nothing.
+    /// Which blade of space a look into the picture falls on, and where. The blades exist only on the graphics card (Why/SpaceBlade places them), so
+    /// the look goes along its ray and asks the law which of their shells passes there, and whether the blade reaches that far; what hides what is
+    /// then the same as on the screen. The path is taken from the shaders' own numbers (<see cref="GraphWarp.Push"/>). Main thread; allocates nothing.
     /// </summary>
     public sealed class SpaceSight
     {
-        /// <summary>A shell a look can meet: its size, bright or one between, and the light its material gives it.</summary>
+        /// <summary>A blade a look can meet: its size.</summary>
         public struct Wall
         {
             public double Size;
-            public bool Bright;
         }
 
-        /// <summary>Where a look met a shell.</summary>
+        /// <summary>Where a look met a blade.</summary>
         public struct Hit
         {
-            /// <summary>Which of the shells, and where on it: clock arc, distance from our line (data units), units of the path from the focus, angle
+            /// <summary>Which of the blades, and where on it: clock arc, distance from our line (data units), units of the path from the focus, angle
             /// down from the rim (radians), e-folds since it left our line.</summary>
             public int Shell;
 
             public float U, Rho, Path, Angle, Swing;
             public Vector3 World;
 
-            /// <summary>How much of the wall is there: 1 all, 0 it has faded.</summary>
+            /// <summary>How much of the blade is there: 1 all, 0 it has faded.</summary>
             public float There;
 
-            /// <summary>Room on screen (px at 1080p) of a cell that has not split.</summary>
-            public float CellPx;
+            /// <summary>Room on screen (px at 1080p) down one facet.</summary>
+            public float FacetPx;
         }
 
-        // the shader's own numbers (Why/SpaceShell takes them from here)
+        // the shader's own numbers (Why/SpaceBlade takes them from here)
         /// <summary>E-folds after which a shell grows dim, is gone; dimming an e-fold.</summary>
         public static readonly Vector3 Ends = new Vector3(4.6f, 5.6f, 0.06f);
 
         /// <summary>The fade before the human branch: world units, more a unit further out.</summary>
         public static readonly Vector2 Fade = new Vector2(0.35f, 0.6f);
-
-        /// <summary>The wall goes dark from here to there (radians down from the rim).</summary>
-        public const float DarkFrom = 0.45f, DarkTo = 1.05f;
-
-        /// <summary>Room (px at 1080p) at which a shell between two bright ones begins to show, and is all there.</summary>
-        public const float GapFrom = 50, GapTo = 150;
 
         /// <summary>While the graph grows the farther out a shell has swung, the later: units of the path a data unit (WHY_SPACE_LATE).</summary>
         public const float Late = 0.3f;
@@ -60,6 +53,7 @@ namespace Why.Matter
             BaseB = Shader.PropertyToID("_WhyBaseB"), BackId = Shader.PropertyToID("_WhyBack");
 
         readonly Wall[] walls;
+        readonly float[] open;
         readonly double[] bornBefore, bornHere;
         readonly float[] paths = new float[SpaceLaw.Arcs];
         readonly double[] expansions = new double[SpaceLaw.Arcs];
@@ -68,8 +62,8 @@ namespace Why.Matter
         Vector2d pivot, tangent, normal;
         Vector2 branch, branchOut;
 
-        /// <summary>Lines running out and shells between are left away (Why/SpaceShell's _Quiet).</summary>
-        public float Quiet;
+        /// <summary>E-folds after which a blade ends now (the shader's _Ends).</summary>
+        public float Reaching = BladeForm.EndsOnClock;
 
         struct Vector2d
         {
@@ -82,10 +76,13 @@ namespace Why.Matter
             }
         }
 
-        public SpaceSight(IReadOnlyList<Wall> shells)
+        /// <param name="blades">From the smallest to the largest.</param>
+        /// <param name="peeled">How far each has peeled off our line (0 to 1); the layer keeps it up to date.</param>
+        public SpaceSight(IReadOnlyList<Wall> blades, float[] peeled)
         {
-            walls = new Wall[shells.Count];
-            for (int i = 0; i < walls.Length; i++) walls[i] = shells[i];
+            walls = new Wall[blades.Count];
+            for (int i = 0; i < walls.Length; i++) walls[i] = blades[i];
+            open = peeled;
             bornBefore = new double[walls.Length];
             bornHere = new double[walls.Length];
         }
@@ -183,7 +180,7 @@ namespace Why.Matter
             ? bornHere[wall]
             : SpaceLaw.Now.Born(SpaceLaw.Grown(walls[wall].Size, expansions[step] + (expansions[step + 1] - expansions[step]) * part));
 
-        /// <summary>The first shell a look falls on, as the screen shows it. <paramref name="cam"/> tells how much room a cell has there.</summary>
+        /// <summary>The first blade a look falls on, as the screen shows it. <paramref name="cam"/> tells how much room a facet has there.</summary>
         public bool Look(Camera cam, Vector2 screen, out Hit hit)
         {
             hit = default;
@@ -216,8 +213,8 @@ namespace Why.Matter
                         if (walls[k].Size > SpaceLaw.Bound) bornBefore[k] = bornHere[k];
                 }
 
-                // past the foot of every wall there is nothing more to meet
-                if (has && Math.Atan2(-at.y, outwardNext) > DarkTo + 0.35 && way.y < 0) return false;
+                // past the foot of every blade there is nothing more to meet
+                if (has && Math.Atan2(-at.y, outwardNext) > BladeForm.RootAngle + 0.15 && way.y < 0) return false;
                 had = has;
                 level = levelNext;
                 rho = has ? rhoNext : rho * 1.02 + 0.02;
@@ -227,7 +224,7 @@ namespace Why.Matter
             return false;
         }
 
-        /// <summary>The nearest shell that passes between two points of a look and can be seen there.</summary>
+        /// <summary>The nearest blade that passes between two points of a look and can be seen there.</summary>
         bool Between(Camera cam, Ray ray, float a, float b, double levelA, double levelB, out Hit hit)
         {
             hit = default;
@@ -270,15 +267,22 @@ namespace Why.Matter
             hit.Shell = wall;
             hit.World = at;
             hit.Angle = (float)Math.Atan2(-at.y, outward);
-            if (hit.Angle > DarkTo - 0.1f) return false; // as good as black
             hit.U = Mathf.Lerp(SpaceLaw.Now.TableArc(step), SpaceLaw.Now.TableArc(step + 1), (float)part);
             hit.Path = Mathf.Lerp(paths[step], paths[step + 1], (float)part);
             hit.Rho = (float)(rho / Math.Max(GraphWarp.Current.RhoScale, 1e-6f));
             hit.Swing = (float)Math.Log(1 + rho / reach);
+
+            // is the blade there: between its rim and its foot, and not beyond where it has peeled to
+            float down = BladeForm.Reaches(hit.Swing) * open[wall];
+            if (open[wall] <= 0.001f || hit.Angle < -0.005f || hit.Angle > down) return false;
+            float row = hit.Angle / Mathf.Max(down, 1e-3f);
+            BladeForm.Stretch(SpaceLaw.Now, walls[wall].Size, Reaching, out double from, out double full);
+            double grown = SpaceLaw.Now.TableGrowth(step + part), to = from + Math.Max(full - from, 0) * open[wall];
+            if (grown < from || grown > Math.Max(to - BladeForm.RakeAtTip * BladeForm.Rake * row, from)) return false;
+
             hit.There = There(cam, hit);
-            if (!walls[wall].Bright) hit.There *= Room(cam, hit.U, walls[wall].Size);
             if (hit.There < 0.2f) return false;
-            hit.CellPx = Cell(cam, hit);
+            hit.FacetPx = Facet(cam, hit, down);
             return true;
         }
 
@@ -299,37 +303,22 @@ namespace Why.Matter
             return Mathf.Lerp(1, Soft(0, Fade.x + Fade.y * Mathf.Max(outward, 0), before), Soft(-2.2f, -1.2f, outward));
         }
 
-        /// <summary>How far a shell between two bright ones has opened: by its room on screen to the next power of ten.</summary>
-        float Room(Camera cam, float u, double size)
+        /// <summary>The room down one facet at a point of a blade: how far apart two of its rows stand on the screen, as the shader takes it.</summary>
+        float Facet(Camera cam, in Hit h, float down)
         {
-            Vector2 rim = Screen(cam, GraphWarp.ToWorld(u, 0, SpaceLaw.Now.Rho(u, size))), next = Screen(cam, GraphWarp.ToWorld(u, 0, SpaceLaw.Now.Rho(u, size + 1)));
-            return Soft(GapFrom, GapTo, (next - rim).magnitude / Px(cam)) * (1 - Quiet);
-        }
-
-        /// <summary>The room a cell has at a point of a shell: the mean of its two widths, as the shader takes it.</summary>
-        float Cell(Camera cam, in Hit h)
-        {
-            double size = walls[h.Shell].Size, cell = 0.5 * Math.PI / SpaceLod.CellsPerQuarter;
+            double size = walls[h.Shell].Size;
             float nudge = h.Path < 0.5f * (paths[0] + paths[SpaceLaw.Arcs - 1]) ? 0.02f : -0.02f;
             if (!Find(h.Path + nudge, out int step, out double part)) return 0;
             float u = Mathf.Lerp(SpaceLaw.Now.TableArc(step), SpaceLaw.Now.TableArc(step + 1), (float)part);
-            Vector2 here = Screen(cam, h.World), along = Screen(cam, OnWall(u, size, h.Angle)), round = Screen(cam, OnWall(h.U, size, h.Angle + 0.01f));
-            double run = Math.Abs(Along(SpaceLaw.Now.Swing(u, size)) - Along(h.Swing));
-            if (run < 1e-9) return 0;
-            // a cell that leans on the screen is as narrow as its sides are apart, not as they are long
-            Vector2 one = along - here, other = round - here;
-            double a = one.magnitude, b = other.magnitude, area = Math.Abs(one.x * other.y - one.y * other.x);
-            return (float)(area / Math.Sqrt(Math.Max(a * b, 1e-12)) * cell / Math.Sqrt(run * 0.01) / Px(cam));
+            float row = h.Angle / Mathf.Max(down, 1e-3f), downThere = BladeForm.Reaches((float)SpaceLaw.Now.Swing(u, size)) * open[h.Shell];
+            Vector2 here = Screen(cam, h.World), along = Screen(cam, OnWall(u, size, downThere * row)) - here, under = Screen(cam, OnWall(h.U, size, h.Angle + 0.01f)) - here;
+            // a facet that leans on the screen is as narrow as its rows are apart, not as its sides are long
+            float length = along.magnitude;
+            if (length < 1e-4f) return 0;
+            return Mathf.Abs(along.x * under.y - along.y * under.x) / length * (down / BladeForm.Rows / 0.01f) / Px(cam);
         }
 
-        /// <summary>Along a shell, counted so that cells even in it and in the angle are square (the shader's q).</summary>
-        double Along(double swing)
-        {
-            double e = Math.Exp(swing), rate = SpaceLaw.Now.Rate, first = Math.Max(reach * rate, 1e-4);
-            return Math.Log(Math.Max(e - 1, 1e-6)) + Math.Log(Math.Max(1 - 1 / e, 1e-6)) / first + swing / (rate * bend);
-        }
-
-        /// <summary>A point of a shell's wall in the world.</summary>
+        /// <summary>A point of a blade in the world.</summary>
         public static Vector3 OnWall(float u, double size, float angle)
         {
             float rho = SpaceLaw.Now.Rho(u, size);

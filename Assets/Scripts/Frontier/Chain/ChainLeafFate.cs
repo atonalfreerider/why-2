@@ -36,6 +36,9 @@ namespace Why.Frontier
         /// </summary>
         const float Passes = 2.4f, Opens = 0.45f, Draws = 0.3f;
 
+        /// <summary>Seconds until the leaves that fall with a year have lain on the ground and are no more (ChLeaves in WhyLeaf.hlsl).</summary>
+        const float Ends = 2.1f;
+
         /// <summary>How far a crown that lives on has to be on its way before the new leaves of it open.</summary>
         const float Arrives = 0.6f;
 
@@ -179,7 +182,7 @@ namespace Why.Frontier
                 for (int k = 0; k < 2; k++)
                 {
                     int at = (Falls + k) * n + i;
-                    if (rows[at].w >= 0) wait = Mathf.Max(wait, Ends(i, k) - rows[at].w);
+                    if (rows[at].w >= 0) wait = Mathf.Max(wait, Ends - rows[at].w);
                 }
 
                 for (int k = 0; k < 2 && seen && want < front[i] - 0.01f; k++)
@@ -204,13 +207,6 @@ namespace Why.Frontier
             Turning = seen;
             if (!seen) Rest();
             dirty = true;
-        }
-
-        /// <summary>Seconds until the last of the leaves that fall with a year lies on the ground and is no more (ChLeaves in WhyLeaf.hlsl).</summary>
-        float Ends(int i, int k)
-        {
-            float deep = rows[(Gone + k) * n + i].y + rows[(Falls + k) * n + i].x - ChainForm.Now.Ground;
-            return 0.34f + 1.15f * Mathf.Clamp(0.40f + 0.34f * Mathf.Sqrt(Mathf.Max(0, deep)), 0.5f, 1.15f) + 0.45f;
         }
 
         /// <summary>Nobody looks: every leaf is where it belongs.</summary>
@@ -251,7 +247,7 @@ namespace Why.Frontier
                     float all = rows[at].z - rows[at].y;
                     falling += all * (1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0, 0.8f, rows[at].w)));
                     fallen += all;
-                    if (rows[at].w > Ends(i, k)) rows[at].w = -1;
+                    if (rows[at].w > Ends) rows[at].w = -1;
                     any = true;
                 }
 

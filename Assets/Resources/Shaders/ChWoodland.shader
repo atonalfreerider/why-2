@@ -28,14 +28,15 @@ Shader "Why/ChWoodland"
             float4 _WdAt[16];   // the middle of each crown, half its breadth
             float4 _WdUp[16];   // half its height, half the breadth of its stem at the ground, how far the stem has grown, how far the crown has opened
             float4 _WdBase[16]; // where its stem stands; how far behind the Tree it is
-            float4 _WdShow;     // how bright the wood is
+            float4 _WdShow;     // how bright the wood is; 1: the screen is upright
+            float _WdFork[16];  // where the stem forks, as a part of the way from the ground to the middle of the crown
 
             struct Attributes
             {
-                float3 at : POSITION;       // a crown: a place in it, within 1 of its middle. A stem: round it, and which place of its way (0 to 3)
+                float3 at : POSITION;       // a crown: a place in it, within 1 of its middle. A stem: round it, and which place of its way (0 to 2)
                 float4 of : TEXCOORD0;      // which crown, 0 a crown or 1 a stem, a chance of the face, its corner
                 float4 side0 : TEXCOORD1;   // a crown: where the face beyond the side opposite each corner looks; .w of the first: its tier.
-                float4 side1 : TEXCOORD2;   // A stem: the middle of the lobe it goes into, its tier
+                float4 side1 : TEXCOORD2;   // A stem: where in the crown its limb ends, its tier
                 float4 side2 : TEXCOORD3;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
@@ -48,14 +49,9 @@ Shader "Why/ChWoodland"
                 float fade : TEXCOORD2;
                 nointerpolation float3 turns : TEXCOORD3;
                 nointerpolation float4 face : TEXCOORD4;    // its tier, its chance, the light that runs over it, 1: a stem
+                float3 place : TEXCOORD5;                   // where it is in the stage, to hide what stands below the ground
                 UNITY_VERTEX_OUTPUT_STEREO
             };
-
-            // a place on the way of a stem, 0 at the ground to 3 in the lobe
-            float3 Way(float3 foot, float3 knee, float3 fork, float3 tip, float s)
-            {
-                return s < 1 ? lerp(foot, knee, s) : s < 2 ? lerp(knee, fork, s - 1) : lerp(fork, tip, s - 2);
-            }
 
             Varyings Vert(Attributes v)
             {
@@ -81,21 +77,19 @@ Shader "Why/ChWoodland"
                 else
                 {
                     if (u.z <= 0.01) return o;
-                    float key = frac(c * 0.618);
                     float3 foot = base.xyz, middle = a.xyz;
-                    float3 fork = lerp(foot, middle, 0.66);
-                    fork.y = min(fork.y, middle.y - 1.25 * u.x);
-                    fork.x += (key - 0.5) * 0.35 * a.w;
-                    float3 knee = lerp(foot, fork, 0.38 + 0.30 * frac(key * 3.1));
-                    knee.x += (frac(key * 7.3) - 0.5) * 0.9 * a.w;
-                    float3 tip = middle + v.side0.xyz * float3(a.w, u.x, a.w) * u.w - float3(0, 0.12 * u.x, 0);
+                    float3 fork = lerp(foot, middle, _WdFork[c]);
+                    fork.y = min(fork.y, middle.y - 1.15 * u.x);
+                    // the limbs end inside the crown, and open with it
+                    float3 tip = lerp(fork, middle + float3(v.side0.x * a.w, v.side0.y * u.x, 0), saturate(2.5 * u.w));
                     // it grows from the ground up
-                    float grown = u.z * 3.0, s = min(v.at.y, grown);
-                    float3 p = Way(foot, knee, fork, tip, s), dir = normalize(Way(foot, knee, fork, tip, min(floor(min(v.at.y, 2.999)) + 1, 3)) - Way(foot, knee, fork, tip, floor(min(v.at.y, 2.999))) + float3(0, 1e-4, 0));
+                    float grown = u.z * 2.0, s = min(v.at.y, grown);
+                    float3 p = s < 1 ? lerp(foot, fork, s) : lerp(fork, tip, s - 1);
+                    float3 dir = normalize((v.at.y < 1.5 && s <= 1 ? fork - foot : tip - fork) + float3(0, 1e-4, 0));
                     float3 side = normalize(cross(dir, float3(0, 0, 1))), back = cross(side, dir);
                     at = p + (side * v.at.x + back * v.at.z) * u.y;
                     // only the long edges show
-                    o.turns = corner == 0 ? float3(0.0, 0.35, 0.0) : float3(0.35, 0.0, 0.0);
+                    o.turns = corner == 0 ? float3(0.0, 0.45, 0.0) : float3(0.45, 0.0, 0.0);
                 }
 
                 o.positionCS = TransformObjectToHClip(at);
@@ -104,17 +98,24 @@ Shader "Why/ChWoodland"
                 // it sinks into the dark towards the sides and at its feet; farther back it is darker
                 float aside = abs(o.positionCS.x / max(o.positionCS.w, 1e-3));
                 float fade = (1 - 0.82 * smoothstep(0.55, 1.02, aside)) * (1 - 0.07 * max(0, base.w - 3.5));
-                if (stem) fade *= 0.15 + 0.85 * smoothstep(base.y, base.y + 1.6, at.y);
+                // feet are lost in the dusk; more so upright, where many side by side would be a row of poles
+                float feet = _WdShow.y > 0.5 ? 0.15 : 0.55;
+                if (stem) fade *= feet + (1 - feet) * smoothstep(_ChLeaf.x + 0.1, _ChLeaf.x + 2.4, at.y);
+                o.place = at;
                 o.fade = fade * _WdShow.x * _ChShow.x * (1 - _ChAway);
                 // a light that goes through it from one face to the next: each lights as the last goes out
                 float way = frac((at.x * 0.9 + at.y * 0.4 - _ChShow.w * 0.9 + own * 1.4) / 14);
-                o.face = float4(stem ? v.side0.w : v.side0.w, own, smoothstep(0.00, 0.07, way) * (1 - smoothstep(0.07, 0.22, way)), stem ? 1 : 0);
+                o.face = float4(v.side0.w, own, smoothstep(0.00, 0.07, way) * (1 - smoothstep(0.07, 0.22, way)), stem ? 1 : 0);
                 return o;
             }
 
             half4 Frag(Varyings i) : SV_Target
             {
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
+                // the ground hides the feet: what the eye would see below the ground line of the Tree is not there
+                float3 eye = TransformWorldToObject(_WorldSpaceCameraPos);
+                float ahead = i.place.z - eye.z;
+                if (ahead > 0.01 && eye.z < 0) clip(eye.y - (i.place.y - eye.y) * eye.z / ahead - _ChLeaf.x + 0.015);
                 float3 normal = WhyFacetNormal(i.world, _WorldSpaceCameraPos);
                 float tone = WhyFacetTone(normal, i.world, _WorldSpaceCameraPos, i.face.y, 0.7);
                 float edge = WhyFacetEdge(i.bary, i.turns, 0.9, 0.0);

@@ -137,6 +137,7 @@ struct ChFate
     float loose;    // more than 0: it has left its twig, 1: it lies on the ground
     float fresh;    // it has just opened
     float3 bed;     // where the ground looks on which it lies
+    float year;     // 1: it falls, or lies, because the year turned
 };
 
 // Down through the air from its twig: slowly at first, to and fro, turning; s from 0 to 1.
@@ -198,11 +199,14 @@ bool ChStop(inout ChFate f, int i, float turn, float3 luck, float leaf, bool roo
     return true;
 }
 
-// The year turned and there are fewer: this one falls from where its crown was, at once and straight down, lies for a moment on the ground
-// and is no more. Within two seconds none is left in the air.
+// The year turned and there are fewer: this one falls from where its crown was, lies on the ground and is no more. They let go one
+// after the other and each comes down at its own speed, so that at any moment some are just leaving, a column of them is in the air and
+// a litter grows below: a still of it reads as falling. Within two seconds all have gone. None ever rises.
 void ChLeaves(inout ChFate f, float since, float high, float3 luck, float leaf, bool root)
 {
-    float wait = 0.06 * (0.5 - 0.5 * high) + 0.28 * luck.y * luck.y, deep = max(0, f.at.y - _ChLeaf.x), lasts = root ? 0.6 : clamp(0.40 + 0.34 * sqrt(deep), 0.5, 1.15) * (0.85 + 0.30 * luck.x), s = (since - wait) / lasts;
+    float wait = 0.04 * (0.5 - 0.5 * high) + 0.34 * frac(luck.y * 5.3 + luck.x), deep = max(0, f.at.y - _ChLeaf.x);
+    float lasts = root ? 0.6 : clamp(0.42 + 0.30 * sqrt(deep), 0.5, 1.1) * (0.40 + 0.95 * frac(luck.x * 7.7 + luck.z)), s = (since - wait) / lasts;
+    f.year = 1;
     if (s <= 0) return;
     f.loose = max(0.01, saturate(s));
     if (root)
@@ -214,13 +218,15 @@ void ChLeaves(inout ChFate f, float since, float high, float3 luck, float leaf, 
 
     // nearly below its crown, a few a little aside: a crown does not come down as a block
     float2 aside = float2(luck.z + frac(7.3 * luck.x), frac(5.7 * luck.y) + frac(3.1 * luck.z)) - 1;
-    float3 to = float3(f.at.x + 0.14 * deep * aside.x, _ChLeaf.x + leaf * (0.4 + 1.6 * luck.z), f.at.z + 0.10 * deep * aside.y);
+    float3 to = float3(f.at.x + 0.12 * deep * aside.x, min(f.at.y, _ChLeaf.x + leaf * (0.5 + 3.5 * luck.z * luck.z)), f.at.z + 0.08 * deep * aside.y);
     float t = saturate(s);
-    // it is under way at once, and faster the further it has come
-    float3 p = lerp(f.at, to, float2(t, t * (0.35 + 0.65 * t)).xyx);
-    p.x += 0.05 * smoothstep(0, 0.2, t) * (1 - t) * sin(6.2832 * (luck.y + (1.2 + luck.z) * t));
+    // under way at once, a little faster the further it has come; to and fro as a leaf goes
+    float3 p = lerp(f.at, to, float2(t, t * (0.62 + 0.38 * t)).xyx);
+    p.x += 0.085 * smoothstep(0, 0.25, t) * (1 - t) * sin(6.2832 * (luck.y + (1.2 + luck.z) * t));
     f.at = p;
-    f.whole *= 1 - smoothstep(0.02, 0.36, since - wait - lasts);
+    // it lies turned a little toward whoever looks, else a litter seen from its own height would be nothing but edges
+    f.bed = float3(1.6 * (luck.x - 0.5), 0.55, -1);
+    f.whole *= 1 - smoothstep(1.55, 2.05, since);
 }
 
 // The thing lives on and its crown goes to another place: each of its leaves flies there in its own time, in an arc, so that the leaves
@@ -298,6 +304,7 @@ ChFate ChFateOf(int i, ChNode n, float before, float4 at, float3 way, float chan
     f.fresh = saturate(hang.y - 1) * (1 - f.whole);
     f.loose = 0;
     f.bed = float3(0, 1, 0);
+    f.year = 0;
     // a leaf that falls with a year belongs to one of two such years
     bool gone = false;
     float since = 0;

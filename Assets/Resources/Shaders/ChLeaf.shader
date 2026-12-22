@@ -102,8 +102,20 @@ Shader "Why/ChLeaf"
 
                 float3 flatA = normalize(a - eye * dot(a, eye)), flatB = cross(eye, flatA);
                 float grain = max(size * 1.20, 1.05 / px * min(1, f.whole * 2)), blade = size * 1.62;
+                // a leaf that falls with a year is drawn out along its way, as the eye sees what moves: each tilted its own way
+                float dropping = f.loose > 0 ? f.year * (1 - smoothstep(0.82, 1, down)) * smoothstep(0, 0.1, down) : 0;
+                if (dropping > 0)
+                {
+                    float3 fall = float3(1.7 * (luck.x - 0.5), -1, 0);
+                    fall = normalize(fall - eye * dot(fall, eye));
+                    float wide = blade * lerp(1, 0.55 + 0.25 * tumble, dropping);
+                    a = normalize(lerp(a, fall, dropping));
+                    b = normalize(cross(eye, a)) * (wide / blade);
+                    blade *= 1 + 1.1 * dropping * (0.4 + 1.2 * luck.z);
+                }
+
                 float2 at = corner == 0 ? lerp(float2(2, 0), float2(2.1, 0), near) : lerp(float2(-1, 1.7321), float2(-1.05, 0.76), near) * float2(1, corner == 1 ? 1 : -1);
-                float3 along = lerp(flatA * grain * 1.20, a * blade, near), across = lerp(flatB * grain * 0.86, b * blade, near);
+                float3 along = lerp(flatA * grain * 1.20, a * blade, near), across = lerp(flatB * grain * 0.86, b * (dropping > 0 ? size * 1.62 : blade), near);
                 if (f.loose <= 0) c += (a * turn + b * ChSway(luck.z, floor(3 + 4 * luck.x)) * wind) * size * 0.55;
                 o.positionCS = TransformObjectToHClip(c + along * at.x + across * at.y);
                 o.at = float4(at, near, blade * px);
@@ -139,8 +151,9 @@ Shader "Why/ChLeaf"
                     // on its way down it still has its colour; on the ground it is pale, and lit as the heap is
                     float lies = smoothstep(0.90, 1, down);
                     light = lerp(1, reached, _ChLeaf.y);
-                    strength = lerp(0.56 * tumble, (0.20 + 0.20 * own) * (0.55 + 0.75 * saturate(dot(normalize(f.bed), CH_LAMP))), lies) * (root ? 0.5 : 1) * lerp(0.35, 1, _ChCrown.y);
-                    col = lerp(col, dot(col, float3(0.30, 0.45, 0.25)) * float3(1.0, 0.86, 0.72) * 1.2, 0.50 * lies);
+                    // what fell with a year lies there only a moment, and keeps enough of its light to be seen
+                    strength = lerp(0.56 * tumble + 0.10 * f.year, (0.20 + 0.20 * own) * (0.55 + 0.75 * saturate(dot(normalize(f.bed), CH_LAMP))) * (1 + 0.8 * f.year), lies) * (root ? 0.5 : 1) * lerp(0.35, 1, _ChCrown.y);
+                    col = lerp(col, dot(col, float3(0.30, 0.45, 0.25)) * float3(1.0, 0.86, 0.72) * 1.2, (0.50 - 0.30 * f.year) * lies);
                 }
 
                 col = ChFaded(col, ChHue(light, reached));

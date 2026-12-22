@@ -8,10 +8,11 @@ namespace Why.Frontier
 {
     /// <summary>
     /// The work that is not drawn. In every year the Tree shows only the trades somebody counted, and one leaf stands for the same part
-    /// of all that was made; so the rest of that year's work stands behind it as a wood in the dusk: 8 to 16 dark cut crowns on dark
-    /// stems, without names, that together have as many leaves as are missing, by the same law of size as the crowns of the Tree
-    /// (<see cref="ChainTreeLaw.Pad"/>). One name in it says how much that is. In 1900 it is a small wood, in 2015 a large one, and
-    /// the Tree never looks as if the economy had shrunk. One mesh, drawn by Why/ChWoodland. Main thread after <see cref="Prepare"/>.
+    /// of all that was made; so the rest of that year's work stands behind it as a wood in the dusk: 8 to 16 dark cut crowns, flat,
+    /// round or narrow and tall, each on one thick stem that forks once, without names, that together have as many leaves as are
+    /// missing, by the same law of size as the crowns of the Tree (<see cref="ChainTreeLaw.Pad"/>). One name in it says how much that
+    /// is. In 1900 it is a small wood, in 2015 a large one, and the Tree never looks as if the economy had shrunk. One mesh, drawn by
+    /// Why/ChWoodland. Main thread after <see cref="Prepare"/>.
     /// </summary>
     public sealed class ChainWoodlandLayer : GraphLayer
     {
@@ -22,11 +23,20 @@ namespace Why.Frontier
 
         const float Each = 7000;
 
+        /// <summary>How broad a crown of so many leaves may be at most (as the Tree crowds the leaves of a giant).</summary>
+        const float Largest = 1.3f;
+
         /// <summary>
-        /// How high and broad a crown is at most (as the Tree crowds the leaves of a giant), and how flat: flatter than the Tree's, so that
-        /// it does not reach up into the ring.
+        /// The three kinds of tree: flat, round, and narrow and tall. Half their breadth and height for a crown of the same leaves,
+        /// whose product is about the same for all three; and where their stem forks, as a part of the way from the ground to the crown.
         /// </summary>
-        const float Largest = 1.3f, Flat = 1.9f;
+        static readonly float[] Broader = { 1.60f, 1.08f, 0.66f }, Higher = { 0.66f, 1.00f, 1.55f }, Forks = { 0.50f, 0.40f, 0.28f };
+
+        /// <summary>
+        /// Which kind each place has. It follows from the place alone, so that a tree is the same tree in every year; the first eight
+        /// places, which stand in every year, have all three.
+        /// </summary>
+        static readonly int[] Kind = { 0, 2, 1, 0, 2, 1, 1, 0, 0, 1, 0, 2, 1, 2, 1, 1 };
 
         /// <summary>Seconds a change of year takes, as that of the Tree does.</summary>
         const float Turns = 1.8f;
@@ -46,17 +56,21 @@ namespace Why.Frontier
             new Vector3(7.4f, 2.3f, 5.5f), new Vector3(2.6f, 2.1f, 7.5f), new Vector3(-0.4f, 1.9f, 8.5f), new Vector3(5.6f, 5.6f, 9.0f)
         };
 
+        /// <summary>Upright they stand low and close before one another, so that the crowns in front hide the stems of those behind.</summary>
         static readonly Vector3[] Tall =
         {
-            new Vector3(-2.7f, 4.1f, 4.0f), new Vector3(2.7f, 3.8f, 4.5f), new Vector3(-1.4f, 5.8f, 6.0f), new Vector3(1.6f, 5.6f, 6.0f),
-            new Vector3(-0.3f, 3.4f, 7.0f), new Vector3(2.9f, 6.2f, 5.5f), new Vector3(-2.9f, 6.1f, 7.0f), new Vector3(0.2f, 6.4f, 7.0f),
-            new Vector3(-2.9f, 2.6f, 5.0f), new Vector3(2.8f, 2.3f, 3.6f), new Vector3(-0.9f, 4.6f, 8.0f), new Vector3(0.9f, 2.2f, 8.0f),
-            new Vector3(3.2f, 4.9f, 7.5f), new Vector3(-3.2f, 5.1f, 8.0f), new Vector3(1.4f, 4.4f, 9.0f), new Vector3(-1.7f, 2.9f, 9.0f)
+            new Vector3(-2.7f, 3.5f, 4.0f), new Vector3(2.7f, 3.1f, 4.5f), new Vector3(-1.7f, 4.9f, 6.0f), new Vector3(1.8f, 4.6f, 6.0f),
+            new Vector3(-0.8f, 2.7f, 5.0f), new Vector3(3.0f, 5.3f, 5.5f), new Vector3(-3.0f, 5.4f, 7.0f), new Vector3(0.2f, 5.6f, 7.0f),
+            new Vector3(-2.6f, 1.7f, 3.6f), new Vector3(2.3f, 1.6f, 3.6f), new Vector3(-1.3f, 3.8f, 8.0f), new Vector3(0.8f, 1.9f, 4.2f),
+            new Vector3(3.2f, 3.9f, 7.5f), new Vector3(-3.2f, 4.1f, 8.0f), new Vector3(1.1f, 3.4f, 9.0f), new Vector3(-1.6f, 2.0f, 4.4f)
         };
 
-        static readonly int AtId = Shader.PropertyToID("_WdAt"), UpId = Shader.PropertyToID("_WdUp"), BaseId = Shader.PropertyToID("_WdBase"), ShowId = Shader.PropertyToID("_WdShow");
+        static readonly int AtId = Shader.PropertyToID("_WdAt"), UpId = Shader.PropertyToID("_WdUp"), BaseId = Shader.PropertyToID("_WdBase"), ShowId = Shader.PropertyToID("_WdShow"), ForkId = Shader.PropertyToID("_WdFork");
+
+        static readonly Color Quiet = new Color(0.66f, 0.71f, 0.80f), Lit = new Color(1, 1, 1);
 
         ChainNet net;
+        bool hooked;
 
         // of each year: how many leaves each crown has, what part of all work is missing, and of what the drawn work is made
         float[][] leaves;
@@ -67,6 +81,7 @@ namespace Why.Frontier
         Material paint;
         MeshRenderer wood;
         readonly Vector4[] at = new Vector4[Crowns], up = new Vector4[Crowns], foot = new Vector4[Crowns];
+        readonly float[] fork = new float[Crowns];
         readonly float[] from = new float[Crowns], to = new float[Crowns], shown = new float[Crowns];
         readonly Vector3[] place = new Vector3[Crowns];
         float since = Turns, dim, gone;
@@ -119,23 +134,32 @@ namespace Why.Frontier
             mesh = Cut();
             paint = new Material(Shader.Find("Why/ChWoodland")) { name = "Chain woodland" };
             wood = AddMesh("Woodland", mesh, paint);
+            for (int k = 0; k < Crowns; k++) fork[k] = Forks[Kind[k]];
+            paint.SetFloatArray(ForkId, fork);
             wood.enabled = false;
 
             labels = ctx.Labels;
             label = new LabelSpec
             {
                 Text = "All other work", Fixed = true, Hidden = true, OnTop = true, Undimmed = true, Candidates = false, SizePx = 15.5f, Priority = 140,
-                Color = new Color(0.66f, 0.71f, 0.80f), Align = TextAlignmentOptions.Center
+                Color = Quiet, Align = TextAlignmentOptions.Center
             };
             labels.Replace(this, new List<LabelSpec> { label });
 
             for (int k = 0; k < Crowns; k++) from[k] = to[k] = shown[k] = leaves[net.Now][k];
             ChainState.Turned += Turn;
-            if (FrontierMode.Words[(int)Mode.Why] is ModeWords words)
-            {
-                Func<string> light = words.Light;
-                words.Light = () => Pointed ? "The dark wood: the trades not drawn here, leaf for leaf as large as on the Tree" : light?.Invoke();
-            }
+        }
+
+        /// <summary>
+        /// The line at the foot says what the wood is while its name is pointed at. Hooked at the first frame, after every layer has had
+        /// its say, so that no other line of the foot hides it. The line is short: a longer one runs into the year beside it.
+        /// </summary>
+        void Hook()
+        {
+            if (hooked || !(FrontierMode.Words[(int)Mode.Why] is ModeWords words)) return;
+            hooked = true;
+            Func<string> light = words.Light;
+            words.Light = () => Pointed ? "The dark wood: the trades not drawn here, leaf for leaf" : light?.Invoke();
         }
 
         /// <summary>Another year: each crown goes from where it is this moment to what it has then.</summary>
@@ -155,6 +179,7 @@ namespace Why.Frontier
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
             if (wood == null || ChainTree.Whole == null) return;
+            Hook();
             float open = ChainRoot.Shown, dt = GraphTime.Delta;
             if (open <= 0.002f)
             {
@@ -206,25 +231,31 @@ namespace Why.Frontier
                 Vector3 spot = (upright ? Tall : Wide)[k];
                 // the farther back it stands the larger it is made, so that on the screen it keeps the size its leaves ask for
                 float far = (spot.z - eye.z) / -eye.z;
-                ChainTreeLaw.Pad(leaf, n, Largest, Flat, out float broad, out float tall);
-                float shaped = 0.86f + 0.28f * (k * 0.618f % 1);
-                broad *= shaped;
-                tall /= shaped;
-                Vector3 centre = eye + far * (new Vector3(spot.x, spot.y, 0) - eye);
+                // as large as the law says; its kind decides how that is shared between breadth and height
+                ChainTreeLaw.Pad(leaf, n, Largest, 0, out float wide, out float high);
+                float r = Mathf.Sqrt(wide * high), shaped = 0.93f + 0.14f * (k * 0.618f % 1);
+                int kind = Kind[k];
+                float broad = r * Broader[kind] * shaped, tall = r * Higher[kind] / shaped;
+                // a crown never sits on the ground: it stands clear of it on a piece of stem, whatever it has
+                float over = Mathf.Max(spot.y, ground + (upright ? 0.80f : 0.42f) + tall);
+                Vector3 centre = eye + far * (new Vector3(spot.x, over, 0) - eye);
                 centre.y = Mathf.Lerp(centre.y, ground + 0.15f, drop * drop);
                 place[k] = centre;
                 at[k] = new Vector4(centre.x, centre.y, centre.z, broad * far);
-                // the stem is as thick as the wood of the Tree would be that carries so many leaves
-                up[k] = new Vector4(tall * far, leaf * 0.15f * Mathf.Sqrt(n) * far * 1.25f, stem, crown);
-                // it stands where the eye sees the ground of the Tree, however far behind it is, so that one wood stands in one land
-                foot[k] = new Vector4(centre.x + (k % 3 - 1) * 0.22f * broad * far, eye.y + far * (ground - 0.1f - eye.y), centre.z, spot.z);
+                // the stem is thicker than the wood of the Tree would be that carries so many leaves: there is only one, and it must read
+                float thick = Mathf.Min(leaf * 0.34f * Mathf.Sqrt(n), 0.19f * r + 0.03f) * far;
+                up[k] = new Vector4(tall * far, thick, stem, crown);
+                // it stands where the eye sees the ground of the Tree, however far behind it is, so that one wood stands in one land;
+                // upright, where stems side by side would stand as a row of poles, they rise from behind the Tree and lean out
+                float lean = ((k * 0.381966f % 1) - 0.5f) * 1.1f * r, rooted = (upright ? 0.86f * centre.x : centre.x) + lean * far;
+                foot[k] = new Vector4(rooted, eye.y + far * (ground - 0.15f - eye.y), centre.z, spot.z);
             }
 
             wood.enabled = light > 0.01f;
             paint.SetVectorArray(AtId, at);
             paint.SetVectorArray(UpId, up);
             paint.SetVectorArray(BaseId, foot);
-            paint.SetVector(ShowId, new Vector4(light, 0, 0, 0));
+            paint.SetVector(ShowId, new Vector4(light, upright ? 1 : 0, 0, 0));
             Name(rig, eye, u, open, ground);
         }
 
@@ -262,6 +293,7 @@ namespace Why.Frontier
                 labels.MarkDirty();
             }
 
+            label.Color = Pointed ? Lit : Quiet;
             Vector3 spot = ChainRoot.Upright ? new Vector3(-2.15f, ground + 0.62f, 2) : new Vector3(-6.4f, ground + 1.15f, 3);
             float far = (spot.z - eye.z) / -eye.z;
             Vector3 world = ChainRoot.ToWorld(eye + far * (new Vector3(spot.x, spot.y, 0) - eye));
@@ -273,24 +305,55 @@ namespace Why.Frontier
             }
         }
 
-        // ---- the mesh: every crown a few cut domes on a stem that forks under them, each vertex told which crown it is of
+        // ---- the mesh: every crown a few cut bodies on one stem that forks once, each vertex told which crown it is of
 
         /// <summary>
-        /// The lobes of one crown, their middles and half breadths, in a crown that reaches about 1 to every side and up: one large and
-        /// one to three beside it, so that no two crowns are alike.
+        /// One body of a crown: how many sides it has; its rings from the top down, each how high and how wide in parts of its half
+        /// height and breadth; how high its point stands below. Few and large faces.
         /// </summary>
-        static (Vector3 middle, Vector3 half)[] Lobes(int crown, Func<float> chance)
+        struct Body
         {
-            var lobes = new (Vector3, Vector3)[2 + (crown * 7 + 1) % 3];
-            float side = chance() < 0.5f ? -1 : 1;
-            lobes[0] = (new Vector3(side * -0.08f, 0.10f, 0), new Vector3(0.58f + 0.16f * chance(), 0.90f + 0.20f * chance(), 0.64f));
-            for (int i = 1; i < lobes.Length; i++)
+            public Vector3 Middle, Half;
+            public int Sides;
+            public Vector2[] Rings;
+            public float Under;
+        }
+
+        /// <summary>
+        /// The bodies of a crown of one kind, in a crown that reaches about 1 to every side and up: a flat one is a broad shallow cap with
+        /// a smaller one below its side, a round one a ball of few faces, a tall one a spindle.
+        /// </summary>
+        static Body[] Bodies(int kind, float side)
+        {
+            if (kind == 0)
             {
-                float at = i == 3 ? 0.25f * (chance() - 0.5f) : (i == 1 ? side : -side) * (0.48f + 0.14f * chance()), wide = 0.34f + 0.18f * chance();
-                lobes[i] = (new Vector3(at, i == 3 ? 0.62f : -0.30f + 0.34f * chance(), (chance() - 0.5f) * 0.4f), new Vector3(wide, wide * (1.3f + 0.4f * chance()), wide));
+                Vector2[] cap = { new Vector2(0.62f, 0.62f), new Vector2(-0.22f, 1.00f) };
+                return new[]
+                {
+                    new Body { Middle = new Vector3(side * -0.04f, 0.14f, 0), Half = new Vector3(0.96f, 0.90f, 0.86f), Sides = 7, Rings = cap, Under = -0.62f },
+                    new Body { Middle = new Vector3(side * 0.50f, -0.52f, -0.20f), Half = new Vector3(0.52f, 0.58f, 0.50f), Sides = 6, Rings = cap, Under = -0.56f }
+                };
             }
 
-            return lobes;
+            if (kind == 1)
+            {
+                Vector2[] ball = { new Vector2(0.64f, 0.72f), new Vector2(0.00f, 1.00f), new Vector2(-0.62f, 0.72f) };
+                return new[]
+                {
+                    new Body { Middle = new Vector3(side * -0.12f, 0.12f, 0), Half = new Vector3(0.88f, 0.88f, 0.80f), Sides = 7, Rings = ball, Under = -0.94f },
+                    new Body { Middle = new Vector3(side * 0.66f, -0.38f, -0.24f), Half = new Vector3(0.52f, 0.54f, 0.48f), Sides = 6, Rings = ball, Under = -0.94f }
+                };
+            }
+
+            // as a cypress: broadest low down, drawn out to a point at the top
+            return new[]
+            {
+                new Body
+                {
+                    Middle = new Vector3(0, 0, 0), Half = new Vector3(1.0f, 1.0f, 0.9f), Sides = 6, Under = -1.0f,
+                    Rings = new[] { new Vector2(0.46f, 0.46f), new Vector2(-0.10f, 0.86f), new Vector2(-0.58f, 1.00f), new Vector2(-0.88f, 0.66f) }
+                }
+            };
         }
 
         Mesh Cut()
@@ -315,43 +378,44 @@ namespace Why.Frontier
             for (int crown = 0; crown < Crowns; crown++)
             {
                 float turned = U();
-                (Vector3 middle, Vector3 half)[] lobes = Lobes(crown, U);
-                foreach ((Vector3 middle, Vector3 half) in lobes)
+                float aside = crown % 2 == 0 ? -1 : 1;
+                foreach (Body body in Bodies(Kind[crown], aside))
                 {
-                    // a dome: a point on top, three rings, flat below
-                    const int Round = 8;
-                    float[] high = { 0.66f, 0.12f, -0.30f }, wide = { 0.66f, 1.00f, 0.74f };
-                    List<Vector3> v = new List<Vector3> { middle + new Vector3((U() - 0.5f) * 0.3f * half.x, half.y, 0) };
-                    for (int r = 0; r < 3; r++)
+                    // a point on top, the rings, a point below
+                    int round = body.Sides, rings = body.Rings.Length;
+                    Vector3 middle = body.Middle, half = body.Half;
+                    List<Vector3> v = new List<Vector3> { middle + new Vector3((U() - 0.5f) * 0.24f * half.x, half.y, 0) };
+                    for (int r = 0; r < rings; r++)
                     {
-                        for (int i = 0; i < Round; i++)
+                        for (int i = 0; i < round; i++)
                         {
-                            float a = 2 * Mathf.PI * (i + 0.5f * (r % 2) + turned + 0.3f * (U() - 0.5f)) / Round, jag = 0.88f + 0.24f * U();
-                            v.Add(middle + new Vector3(half.x * wide[r] * jag * Mathf.Cos(a), half.y * (high[r] + 0.16f * (U() - 0.5f)), half.z * wide[r] * jag * Mathf.Sin(a)));
+                            float a = 2 * Mathf.PI * (i + 0.5f * (r % 2) + turned + 0.22f * (U() - 0.5f)) / round, jag = 0.90f + 0.20f * U();
+                            float wide = body.Rings[r].y * jag;
+                            v.Add(middle + new Vector3(half.x * wide * Mathf.Cos(a), half.y * (body.Rings[r].x + 0.12f * (U() - 0.5f)), half.z * wide * Mathf.Sin(a)));
                         }
                     }
 
-                    v.Add(middle + new Vector3(0, -0.34f * half.y, 0));
+                    v.Add(middle + new Vector3(0, body.Under * half.y, 0));
                     List<int> face = new List<int>();
-                    int Ring(int r, int i) => 1 + r * Round + (i % Round + Round) % Round;
-                    for (int i = 0; i < Round; i++)
+                    int Ring(int r, int i) => 1 + r * round + (i % round + round) % round;
+                    for (int i = 0; i < round; i++)
                     {
                         face.AddRange(new[] { 0, Ring(0, i + 1), Ring(0, i) });
-                        for (int r = 0; r < 2; r++)
+                        for (int r = 0; r < rings - 1; r++)
                         {
-                            // the lower ring of the two is turned by half a step against the upper, one way or the other
+                            // every second ring is turned by half a step, one way or the other
                             int shift = r % 2 == 0 ? 0 : 1;
                             face.AddRange(new[] { Ring(r, i), Ring(r, i + 1), Ring(r + 1, i + shift) });
                             face.AddRange(new[] { Ring(r, i + 1 - shift), Ring(r + 1, i + 1), Ring(r + 1, i) });
                         }
 
-                        face.AddRange(new[] { v.Count - 1, Ring(2, i), Ring(2, i + 1) });
+                        face.AddRange(new[] { v.Count - 1, Ring(rings - 1, i), Ring(rings - 1, i + 1) });
                     }
 
                     // each face looks out, and knows where the one beyond each side looks
                     int faces = face.Count / 3;
                     Vector3[] looks = new Vector3[faces];
-                    Vector3 heart = middle + new Vector3(0, 0.15f * half.y, 0);
+                    Vector3 heart = middle + new Vector3(0, 0.05f * half.y, 0);
                     Dictionary<(int, int), (int one, int two)> meet = new Dictionary<(int, int), (int, int)>();
                     (int, int) Side(int f, int k)
                     {
@@ -382,9 +446,9 @@ namespace Why.Frontier
                     }
                 }
 
-                // the stem: from the ground over a knee to a fork, and from there into each lobe. A vertex says which place of that way it is
-                // (0 to 3), and where round the stem it stands; the shader puts it there
-                void Piece(int lobe, int lower, int sides, float thin0, float thin1)
+                // the stem: one trunk from the ground to a fork, and there two limbs into the crown. A vertex says which place of that way
+                // it is (0 the foot, 1 the fork, 2 the end of a limb), and where round the stem it stands; the shader puts it there
+                void Piece(Vector2 into, int lower, int sides, float thin0, float thin1)
                 {
                     float twist = U();
                     for (int i = 0; i < sides; i++)
@@ -392,7 +456,7 @@ namespace Why.Frontier
                         float a = 2 * Mathf.PI * (i + twist) / sides, b = 2 * Mathf.PI * (i + 1 + twist) / sides, own = U(), tier = Tier();
                         Vector3 p = new Vector3(Mathf.Cos(a) * thin0, lower, Mathf.Sin(a) * thin0), q = new Vector3(Mathf.Cos(b) * thin0, lower, Mathf.Sin(b) * thin0);
                         Vector3 r = new Vector3(Mathf.Cos(a) * thin1, lower + 1, Mathf.Sin(a) * thin1), s = new Vector3(Mathf.Cos(b) * thin1, lower + 1, Mathf.Sin(b) * thin1);
-                        Vector4 rest = new Vector4(lobes[lobe].middle.x, lobes[lobe].middle.y, lobes[lobe].middle.z, tier);
+                        Vector4 rest = new Vector4(into.x, into.y, 0, tier);
                         // only the long edges are lit, softly: where a face begins and ends along the stem
                         Corner(p, crown, 1, own, 0, rest, default, default);
                         Corner(q, crown, 1, own, 1, rest, default, default);
@@ -403,9 +467,13 @@ namespace Why.Frontier
                     }
                 }
 
-                Piece(0, 0, 5, 1.00f, 0.80f);
-                Piece(0, 1, 5, 0.80f, 0.64f);
-                for (int lobe = 0; lobe < lobes.Length; lobe++) Piece(lobe, 2, 4, lobe == 0 ? 0.55f : 0.42f, 0.16f);
+                // where the two limbs end in the crown, in parts of its half breadth and height: the second goes into the body at the side
+                (Vector2 up0, Vector2 out0) = Kind[crown] == 0 ? (new Vector2(-0.46f * aside, 0.06f), new Vector2(0.56f * aside, -0.50f))
+                    : Kind[crown] == 1 ? (new Vector2(-0.40f * aside, 0.14f), new Vector2(0.68f * aside, -0.40f))
+                    : (new Vector2(-0.30f, -0.46f), new Vector2(0.22f, 0.02f));
+                Piece(Vector2.zero, 0, 5, 1.00f, 0.74f);
+                Piece(up0, 1, 5, 0.64f, 0.24f);
+                Piece(out0, 1, 5, 0.58f, 0.22f);
             }
 
             Mesh cut = new Mesh { name = "Chain woodland", indexFormat = IndexFormat.UInt32 };

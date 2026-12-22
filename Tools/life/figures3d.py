@@ -582,7 +582,7 @@ def dragonfly():
 
 
 def butterfly():
-    f = Figure("butterfly", yaw=18, pitch=12, roll=-12, beats=0.55, order="r")
+    f = Figure("butterfly", yaw=-4, pitch=10, roll=-14, beats=0.55, order="r")
 
     def z_of(x, y):
         return -0.42 * abs(x) + 0.0

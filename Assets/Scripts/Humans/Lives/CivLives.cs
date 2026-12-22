@@ -64,8 +64,8 @@ namespace Why.Humans.Lives
     /// </summary>
     public sealed class CivLives
     {
-        /// <summary>Children stay close to the band center: their offset is this share of the envelope at 18.</summary>
-        public const float ChildSpread = 0.05f;
+        /// <summary>How far a life leaves its lane for the place of its rank at the moment (0 = never, 1 = always at its rank).</summary>
+        const float RankDrift = 0.25f;
 
         /// <summary>Lines of the fine tier per line of the coarse tier.</summary>
         public const int FineFactor = 4;
@@ -88,9 +88,8 @@ namespace Why.Humans.Lives
         const double CdfCellYears = 4;
         const int MaxCdfCells = 1000;
 
-        // how the prehistoric hand-over and the United States hand-over fade out (years)
-        const double HandOverFadeBefore = 2 * HumanWorld.EmergeYears;
-        const double UsHandOverYears = 8;
+        // how prehistory's hand-over to the first civilizations fades out (years)
+        const double HandOverFadeYears = 90;
 
         // social market value parameters (the smv storyline: most women have a first child young, some men)
         const float WealthSkew = 1.6f;
@@ -124,9 +123,6 @@ namespace Why.Humans.Lives
 
         /// <summary>People a coarse line stands for (a fine line stands for this / <see cref="FineFactor"/>).</summary>
         public double PeoplePerLine { get; private set; }
-
-        /// <summary>Largest population per unit of band width over the stream's span (the envelope's reference, see <see cref="CivEnvelope"/>).</summary>
-        public double PeakDensity { get; private set; }
 
         /// <summary>Births simulated over the stream's span (people).</summary>
         public double TotalBirths { get; private set; }
@@ -184,7 +180,7 @@ namespace Why.Humans.Lives
 
         /// <summary>Envelope of this stream at any year it exists (figures use it outside the grid).</summary>
         public bool Sample(double year, out float center, out float envWomen, out float envMen) =>
-            CivEnvelope.Sample(world, Civ, Wars, PeakDensity, year, out center, out envWomen, out envMen);
+            CivEnvelope.Sample(world, Civ, Wars, year, out center, out envWomen, out envMen);
 
         /// <summary>
         /// Alpha multiplier where the stream's lines end: its dissolution, or prehistory's hand-over to the first
@@ -195,13 +191,6 @@ namespace Why.Humans.Lives
         /// <summary>Coarse lifelines alive at a calendar year, in expectation (population / people per line).</summary>
         public double LinesAlive(double year) =>
             PeoplePerLine > 0 ? world.Population(Civ, year) / PeoplePerLine : 0;
-
-        /// <summary>
-        /// Alpha multiplier of the population curve: like <see cref="EndFade"/>, and for the United States also
-        /// handing over to the smv layer's detailed population at <see cref="UsCutoffYear"/>.
-        /// </summary>
-        public float CurveFade(double year) =>
-            EndFade(year) * (isUs ? FadeOut(year, UsCutoffYear - UsHandOverYears, UsCutoffYear) : 1f);
 
         static float FadeOut(double year, double from, double to)
         {
@@ -219,11 +208,9 @@ namespace Why.Humans.Lives
             spanStart = start;
             if (Prehistoric)
             {
-                // prehistoric humanity hands over to the first civilizations (its band dissolves after that)
-                birthEnd = world.HistomapStartYear;
-                LineEnd = world.HistomapStartYear + HumanWorld.EmergeYears;
-                fadeFrom = world.HistomapStartYear - HandOverFadeBefore;
-                fadeTo = LineEnd;
+                // prehistoric humanity hands over to the first civilizations, which open out of its band
+                birthEnd = LineEnd = fadeTo = world.HistomapStartYear;
+                fadeFrom = fadeTo - HandOverFadeYears;
             }
             else if (Civ.Extant)
             {
@@ -233,9 +220,9 @@ namespace Why.Humans.Lives
             }
             else
             {
-                // the band dissolves over its last EmergeYears; the lines fade with it
+                // the band dissolves over its last years; the lines fade with it
                 birthEnd = LineEnd = end;
-                fadeFrom = end - HumanWorld.EmergeYears;
+                fadeFrom = end - HumanWorld.DissolveYears;
                 fadeTo = end;
             }
 
@@ -251,28 +238,19 @@ namespace Why.Humans.Lives
             int cells = Mathf.Clamp((int)Math.Ceiling((birthEnd - spanStart) / CdfCellYears), 1, MaxCdfCells);
             cdfStep = (birthEnd - spanStart) / cells;
             cdf = new double[cells + 1];
-            double peak = 0;
             for (int i = 0; i < cells; i++)
             {
                 double year = spanStart + (i + 0.5) * cdfStep;
-                peak = Math.Max(peak, CivEnvelope.Density(world, year));
                 cdf[i + 1] = cdf[i] + world.Population(Civ, year) * world.BirthRatePer1000(year) / 1000.0 * cdfStep;
             }
 
-            // the envelope's reference also covers what is drawn after the last birth (US figures after 1950)
-            for (double year = birthEnd; year <= end; year += CdfCellYears)
-            {
-                peak = Math.Max(peak, CivEnvelope.Density(world, year));
-            }
-
-            PeakDensity = Math.Max(peak, 1);
             TotalBirths = cdf[cells];
             if (TotalBirths <= 0) return false;
 
             PeoplePerLine = RoundPeoplePerLine(TotalBirths / MaxCoarseLines);
             int coarse = Math.Max(1, (int)Math.Round(TotalBirths / PeoplePerLine));
             People = new Person[coarse * FineFactor];
-            Grid = new CivEnvelope(world, Civ, Wars, PeakDensity, spanStart, LineEnd);
+            Grid = new CivEnvelope(world, Civ, Wars, spanStart, LineEnd);
             return true;
         }
 
@@ -570,9 +548,11 @@ namespace Why.Humans.Lives
                 float side = p.Male ? 1f : -1f;
                 int at = p.FirstPoint;
 
-                // birth: the center of the band, on the floor of the layer
-                Grid.Between(p.FirstCell - 1, p.Birth, out float u, out float center, out float _, out float _);
-                Put(ref at, new Vector3(u, SmvModel.Height(0f, 0f), center), EndFade(p.Birth), false);
+                // a life keeps to its own lane, near the center for the people most sought after, so lives run side by side
+                // with their stream; within the lane it drifts a little as its rank changes
+                float lane = Lane(i, adultFrom: p.Birth + SmvModel.AdultAge);
+                Grid.Between(p.FirstCell - 1, p.Birth, out float u, out float center, out float envW, out float envM);
+                Put(ref at, new Vector3(u, SmvModel.Height(0f, 0f), center + side * lane * (p.Male ? envM : envW)), EndFade(p.Birth), false);
 
                 float lastRank = float.NaN;
                 double lastTime = p.Birth;
@@ -590,16 +570,8 @@ namespace Why.Humans.Lives
 
                     float age = (float)(t - p.Birth);
                     float env = Grid.Envelope(k, p.Male);
-                    float offset;
-                    if (adult)
-                    {
-                        lastRank = slotRank[slot];
-                        offset = RankOffset(lastRank) * env;
-                    }
-                    else
-                    {
-                        offset = ChildSpread * age / SmvModel.AdultAge * env;
-                    }
+                    if (adult) lastRank = slotRank[slot];
+                    float offset = (adult ? Mathf.Lerp(lane, RankOffset(lastRank), RankDrift) : lane) * env;
 
                     lastTime = t;
                     Put(ref at, new Vector3(Grid.U(k), SmvModel.Height(slotValue[slot], age), Grid.Center(k) + side * offset),
@@ -609,27 +581,34 @@ namespace Why.Humans.Lives
                 // end: keeps the last rank (or the rank in the stream's history if never ranked)
                 float endAge = (float)(p.End - p.Birth);
                 float endValue = Value(p, endAge);
-                Grid.Between(p.FirstCell + p.Interior - 1, p.End, out u, out center, out float envW, out float envM);
+                Grid.Between(p.FirstCell + p.Interior - 1, p.End, out u, out center, out envW, out envM);
                 float envEnd = p.Male ? envM : envW;
                 bool adultEnd = endAge >= SmvModel.AdultAge;
-                float endOffset;
-                if (adultEnd)
-                {
-                    float[] above = p.Male ? aboveMen : aboveWomen;
-                    float rank = float.IsNaN(lastRank)
-                        ? (0.5f + PhantomRanks * above[Bin(endValue)]) / (1 + PhantomRanks)
-                        : lastRank;
-                    endOffset = RankOffset(rank) * envEnd;
-                }
-                else
-                {
-                    endOffset = ChildSpread * endAge / SmvModel.AdultAge * envEnd;
-                }
+                float endOffset = (float.IsNaN(lastRank) ? lane : Mathf.Lerp(lane, RankOffset(lastRank), RankDrift)) * envEnd;
 
                 Put(ref at, new Vector3(u, SmvModel.Height(endValue, endAge), center + side * endOffset), EndFade(p.End),
                     adultEnd);
                 p.PointCount = at - p.FirstPoint;
             }
+        }
+
+        /// <summary>
+        /// The lane of a life (share of the envelope): the place of its mean rank among the adults it lived with. Who died
+        /// before adulthood was never ranked and keeps a lane of their own.
+        /// </summary>
+        float Lane(int person, double adultFrom)
+        {
+            ref Person p = ref People[person];
+            float sum = 0;
+            int ranked = 0;
+            for (int j = 0; j < p.Interior; j++)
+            {
+                if (Grid.Time(p.FirstCell + j) < adultFrom) continue;
+                sum += slotRank[p.FirstPoint + 1 + j];
+                ranked++;
+            }
+
+            return RankOffset(ranked > 0 ? sum / ranked : p.Tie);
         }
 
         void Put(ref int at, Vector3 data, float fade, bool adult)

@@ -219,7 +219,8 @@ is keyed off `ScreenLayout.IsPortrait`, so landscape poses and layouts are untou
     pitched 50-60 degrees; distance and target are solved so the stretch the landscape view shows fits between
     the HUD bars (normalized device y -0.48 .. 0.76), then the view slides outward until its nearest row starts
     0.4 units inside the base path. Relevance (rho) runs across the screen, outward to the right.
-  * `Narrow` (`smv`, `footprint`: views whose message is height): the landscape orientation stays, the time window
+  * `Narrow` (the human family, `civilizations`, `modern`, `present`, `smv`, `footprint`: views that run from west to east
+    up the screen, or whose message is height): the landscape orientation stays, the time window
     is squeezed to the portrait width, the camera steps back 1.25x and heights get 1.5x.
   * Polar: the whole clock (`overview`) steps back until `PortraitWidth` (13.5 units) fits across; one arc of the
     clock (`life`) looks down more steeply (`PortraitPitch`) with its band of relevance (`PortraitRho`) fitted

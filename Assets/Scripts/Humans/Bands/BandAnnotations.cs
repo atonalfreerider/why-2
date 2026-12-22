@@ -9,9 +9,8 @@ namespace Why.Humans.Bands
     /// <summary>
     /// Anchors and labels of the civilization streams (worker thread): "civ:&lt;id&gt;" for every stream,
     /// "civ:humanity" for prehistoric Homo sapiens, "civ:_lineage" for our path along the inner edge, and
-    /// "war:&lt;id&gt;" for every war. Label priorities are the level of detail: the most powerful streams
-    /// are named first, small streams and wars appear as the view makes room.
-    /// <para>The views of the streams' widths (<see cref="CivBandsLayer.WidthViews"/>) also name the axis across them and
+    /// "war:&lt;id&gt;" for every war. The streams' names inside their bands are <see cref="StreamNames"/>.
+    /// <para>The views of the streams across the layer (<see cref="StreamViews.Named"/>) also name the axis across them and
     /// the states alive now, at the present edge on dark plates, and mark where the Histomap's widths hand over to shares
     /// of world GDP: seen at an angle, the layer's west-to-east width otherwise reads as a rise in rank. Where the time axis
     /// ends a mark leads on into the present (<see cref="PresentDoor"/>).</para>
@@ -131,28 +130,60 @@ namespace Why.Humans.Bands
 
             periods = map;
         }
-        // streams: priority = base + scale * largest power share; text size grows with importance
-        const float StreamPriorityBase = 8f;
-        const float StreamPriorityScale = 60f;
-        const float HumanityPriority = 45f;
-        const float StreamSizeMin = 12f;
-        const float StreamSizeRange = 4f;
+
+        /// <summary>The labels that only some views show, hidden until then.</summary>
+        public sealed class ViewLabels
+        {
+            /// <summary>WEST and EAST, in the views of the streams: the ends of the axis across them.</summary>
+            public readonly List<LabelSpec> Axis = new List<LabelSpec>();
+
+            /// <summary>The states alive now, in the same views: beside the present edge, and for a tall screen, which ends there, before it.</summary>
+            public readonly List<LabelSpec> Edge = new List<LabelSpec>(), TallEdge = new List<LabelSpec>();
+
+            /// <summary>How many people lived, in the view of all civilizations.</summary>
+            public readonly List<LabelSpec> People = new List<LabelSpec>();
+
+            /// <summary>What the widths are measured by, where that changes in the view.</summary>
+            public readonly List<LabelSpec> Measure = new List<LabelSpec>();
+
+            /// <summary>The wars, from close by or when one is pointed at.</summary>
+            public readonly List<LabelSpec> Wars = new List<LabelSpec>();
+
+            /// <summary>Stands WEST beside its end of the axis, or under it on a tall screen, which ends there.</summary>
+            public void PlaceWest(bool tall) => Axis[0].PixelOffset = tall ? UnderWestEnd : ByWestEnd;
+        }
+
+        /// <summary>WEST's places at its end of the axis (px at 1080p): clear of the time axis, which ends right there.</summary>
+        static readonly Vector2 ByWestEnd = new Vector2(47, -10), UnderWestEnd = new Vector2(-20, -40);
+
         const double Tier1Share = 0.12;
+
+        /// <summary>Calendar years at which the outer edge says how many people lived.</summary>
+        static readonly double[] PeopleYears = { 1, 1000, 1500, 1800, 1950 };
+
+        const float PeoplePriority = 58f;
+
+        /// <summary>How far over the time axis the measure of the widths stands (px at 1080p): between the axis and the streams.</summary>
+        const float MeasureOverAxis = 17f;
 
         // wars: priority around 6, a little higher for deadlier wars
         const float WarPriorityBase = 4f;
         const float WarPriorityPerDecade = 0.4f;
-        const float WarLabelSize = 11f;
+        const float WarLabelSize = 14f;
+        static readonly Color WarPlate = new Color(0.008f, 0.016f, 0.05f, 0.6f);
 
-        /// <summary>Registers every anchor and label; returns the labels only the width views show (hidden until then).</summary>
-        public static List<LabelSpec> Register(GraphContext ctx, HumanWorld world, BandGeometry geometry)
+        /// <summary>Registers every anchor and label; returns the labels only some views show.</summary>
+        public static ViewLabels Register(GraphContext ctx, HumanWorld world, BandGeometry geometry)
         {
-            foreach (StreamInfo s in geometry.Streams) RegisterStream(ctx, world, s);
+            foreach (StreamInfo s in geometry.Streams) RegisterStream(world, s);
             RegisterLineage();
-            foreach (WarInfo w in geometry.Wars) RegisterWar(ctx, world, w);
-            List<LabelSpec> widthLabels = new List<LabelSpec>();
-            RegisterPresentEdge(ctx, world, widthLabels);
-            return widthLabels;
+            ViewLabels labels = new ViewLabels();
+            foreach (WarInfo w in geometry.Wars) labels.Wars.Add(RegisterWar(ctx, world, w));
+            RegisterPresentEdge(ctx, world, labels.Edge, labels.Measure);
+            TakeAxis(world, labels);
+            foreach (LabelSpec wide in labels.Edge) labels.TallEdge.Add(Tall(ctx, wide));
+            RegisterPeople(ctx, world, labels.People);
+            return labels;
         }
 
         /// <summary>The way on where the branch ends: the marker that opens the frontier (the HUD hides it there).</summary>
@@ -166,7 +197,7 @@ namespace Why.Humans.Bands
         {
             string view = GraphRoot.Instance != null ? GraphRoot.Instance.CurrentPreset?.Id : null;
             if (PresentDoor == null || view == null) return false;
-            Vector2[] places = view == "civilizations" || view == "modern" || view == "present" ? DoorFallbacksByWest : DoorFallbacks;
+            Vector2[] places = view == "civilizations" || view == "modern" || view == "present" || view == "smv" ? DoorFallbacksByWest : DoorFallbacks;
             if (PresentDoor.Fallbacks == places) return false;
             PresentDoor.Fallbacks = places;
             return true;
@@ -177,7 +208,7 @@ namespace Why.Humans.Bands
         /// band (by today's name), the seam where the Histomap hands over to shares of world GDP, and the way on into the
         /// present (<see cref="PresentDoor"/>).
         /// </summary>
-        static void RegisterPresentEdge(GraphContext ctx, HumanWorld world, List<LabelSpec> widthLabels)
+        static void RegisterPresentEdge(GraphContext ctx, HumanWorld world, List<LabelSpec> widthLabels, List<LabelSpec> measure)
         {
             double year = world.NowYear - 0.5;
             float u = DeepTime.Arc(world.NowYear - year), outer = HumanWorld.HumanRho0 + world.LayerWidth(year);
@@ -201,7 +232,7 @@ namespace Why.Humans.Bands
                     Plate = PlateColor,
                     Data = new Vector3(u, GraphStyle.HumansY, 0.5f * (lo + hi)),
                     Priority = StatePriority + 10f * Mathf.Clamp01((hi - lo) / Mathf.Max(outer, 1e-3f)),
-                    SizePx = 12.5f,
+                    SizePx = 16f,
                     Color = GraphStyle.Text,
                     Align = TextAlignmentOptions.Left,
                     PixelOffset = us ? UsName : new Vector2(10, 0),
@@ -226,36 +257,96 @@ namespace Why.Humans.Bands
                 }
             }
 
-            // the seam hangs under the layer's inner edge, where no lifelines rise: over the stream mass even a plate lost
-            // the note to the lines' bloom. In the closer views the mass's halo still reaches it, and the bloom is added over
-            // its plate, so the tour does not dim it (dimmed, it read at 1.7:1 under the mass), and it hangs 40 px down, out
-            // of the brightest halo, at 12 px (14 px down at 11 px, it read at 2.3:1 in the modern era). Not lower: where 1924
-            // is close to now on screen (the civilizations view and its stops) it gives way to WEST beside it, as it does
-            // today; from about 50 px down it would clear WEST and, ranked above the axis's years, take the places of those
-            // just under it (1800 to 2000)
-            float seamU = DeepTime.Arc(world.NowYear - HistomapLastYear);
-            Add(new LabelSpec
+            // the seam: each measure is named up to its year, and from its year, just over the time axis
+            void Measure(string text, double at, TextAlignmentOptions align)
             {
-                Text = "widths: the Histomap to " + HistomapLastYear.ToString("0") + " \u00B7 shares of world GDP from " +
-                       GdpFirstYear.ToString("0"),
-                Plate = PlateColor,
-                Data = new Vector3(seamU, GraphStyle.HumansY, HumanWorld.HumanRho0),
-                Priority = SeamPriority,
-                SizePx = 12f,
-                Color = GraphStyle.Text,
-                Align = TextAlignmentOptions.Center,
-                PixelOffset = new Vector2(0, -40),
-                Undimmed = true
-            }, true);
+                LabelSpec spec = new LabelSpec
+                {
+                    Text = text,
+                    Data = new Vector3(DeepTime.Arc(world.NowYear - at), Axis.TimeAxisLayer.AxisY, Axis.TimeAxisLayer.RingRho),
+                    Priority = SeamPriority,
+                    SizePx = 14f,
+                    Color = GraphStyle.TextDim,
+                    Align = align,
+                    PixelOffset = new Vector2(0, MeasureOverAxis),
+                    Undimmed = true,
+                    Hidden = true
+                };
+                ctx.Labels.Add(spec);
+                measure.Add(spec);
+            }
+
+            Measure("width: the Histomap of 1931", HistomapLastYear, TextAlignmentOptions.Right);
+            Measure("width: share of world GDP", GdpFirstYear, TextAlignmentOptions.Left);
+        }
+
+        /// <summary>How many people lived, along the layer's outer edge: the whole layer widens with them.</summary>
+        static void RegisterPeople(GraphContext ctx, HumanWorld world, List<LabelSpec> peopleLabels)
+        {
+            foreach (double year in PeopleYears)
+            {
+                LabelSpec label = new LabelSpec
+                {
+                    Text = Domination.Stratum.InWords(world.WorldPopulation(year)) + " people on Earth",
+                    Data = new Vector3(DeepTime.Arc(world.NowYear - year), GraphStyle.HumansY, HumanWorld.HumanRho0 + world.LayerWidth(year)),
+                    Priority = PeoplePriority,
+                    SizePx = 14f,
+                    Color = Color.Lerp(GraphStyle.TextDim, GraphStyle.Text, 0.4f),
+                    Align = TextAlignmentOptions.Right,
+                    PixelOffset = new Vector2(0, 14),
+                    Hidden = true
+                };
+                ctx.Labels.Add(label);
+                peopleLabels.Add(label);
+            }
+        }
+
+        /// <summary>How far the axis across the streams runs past them at the present edge (rho).</summary>
+        public const float AxisOverhang = 0.12f;
+
+        /// <summary>The axis across the streams at the present edge: its western and its eastern end (data space).</summary>
+        public static Vector3[] AxisEnds(HumanWorld world)
+        {
+            float u = DeepTime.Arc(0.5);
+            return new[]
+            {
+                new Vector3(u, GraphStyle.HumansY, HumanWorld.HumanRho0 - AxisOverhang),
+                new Vector3(u, GraphStyle.HumansY, HumanWorld.HumanRho0 + world.LayerWidth(world.NowYear) + AxisOverhang)
+            };
+        }
+
+        /// <summary>WEST and EAST, the first two names of the present edge, move to the ends of the axis that is drawn there.</summary>
+        static void TakeAxis(HumanWorld world, ViewLabels labels)
+        {
+            Vector3[] ends = AxisEnds(world);
+            for (int i = 0; i < ends.Length; i++)
+            {
+                labels.Edge[i].Data = ends[i];
+                labels.Axis.Add(labels.Edge[i]);
+            }
+
+            labels.Edge.RemoveRange(0, ends.Length);
+            labels.PlaceWest(false);
+        }
+
+        /// <summary>A state's name for a tall screen: on the end of its band.</summary>
+        static LabelSpec Tall(GraphContext ctx, LabelSpec wide)
+        {
+            LabelSpec tall = new LabelSpec
+            {
+                Text = wide.Text, Data = wide.Data, Priority = wide.Priority, SizePx = wide.SizePx, Color = wide.Color, Plate = wide.Plate,
+                AnchorKey = wide.AnchorKey, Hidden = true, Align = TextAlignmentOptions.Right, PixelOffset = new Vector2(-8, 0)
+            };
+            ctx.Labels.Add(tall);
+            return tall;
         }
 
         static LabelSpec Edge(string text, Vector3 data, Vector2 offset) => new LabelSpec
         {
             Text = text,
-            Plate = PlateColor,
             Data = data,
             Priority = AxisPriority,
-            SizePx = 13f,
+            SizePx = 20f,
             Color = GraphStyle.Text,
             Align = TextAlignmentOptions.Center,
             PixelOffset = offset
@@ -266,7 +357,7 @@ namespace Why.Humans.Bands
         /// director's arrow lands on the stream; it spans the stream's own data years (emergence and
         /// dissolution are drawing, not history).
         /// </summary>
-        static void RegisterStream(GraphContext ctx, HumanWorld world, StreamInfo s)
+        static void RegisterStream(HumanWorld world, StreamInfo s)
         {
             Civ c = s.Civ;
             bool humanity = c == world.Humanity;
@@ -287,20 +378,6 @@ namespace Why.Humans.Bands
                 Tier = humanity || s.MaxShare > Tier1Share ? 1 : 2
             };
             Anchors.Register(anchor);
-            if (!s.HasLabel) return;
-
-            float importance = Mathf.Clamp01((float)s.MaxShare / 0.5f);
-            ctx.Labels.Add(new LabelSpec
-            {
-                Text = c.Name,
-                Data = new Vector3(s.LabelU, GraphStyle.HumansY, s.LabelRho),
-                Priority = humanity ? HumanityPriority : StreamPriorityBase + StreamPriorityScale * (float)s.MaxShare,
-                SizePx = humanity ? StreamSizeMin + StreamSizeRange : StreamSizeMin + StreamSizeRange * importance,
-                Color = GraphStyle.Text,
-                Align = TextAlignmentOptions.Center,
-                AnchorKey = anchor.Key,
-                Ids = anchor.Ids
-            });
         }
 
         static void RegisterLineage()
@@ -322,7 +399,7 @@ namespace Why.Humans.Bands
             });
         }
 
-        static void RegisterWar(GraphContext ctx, HumanWorld world, WarInfo w)
+        static LabelSpec RegisterWar(GraphContext ctx, HumanWorld world, WarInfo w)
         {
             War war = w.War;
             Anchor anchor = new Anchor
@@ -341,7 +418,7 @@ namespace Why.Humans.Bands
             Anchors.Register(anchor);
 
             float decades = (float)Math.Log10(Math.Max(war.deaths, 1e4));
-            ctx.Labels.Add(new LabelSpec
+            LabelSpec label = new LabelSpec
             {
                 Text = anchor.Label,
                 Data = anchor.Data,
@@ -350,9 +427,13 @@ namespace Why.Humans.Bands
                 Color = GraphStyle.TextDim,
                 Align = TextAlignmentOptions.Center,
                 PixelOffset = new Vector2(0, 10),
+                Plate = WarPlate,
                 AnchorKey = anchor.Key,
-                Ids = anchor.Ids
-            });
+                Ids = anchor.Ids,
+                Hidden = true
+            };
+            ctx.Labels.Add(label);
+            return label;
         }
     }
 }

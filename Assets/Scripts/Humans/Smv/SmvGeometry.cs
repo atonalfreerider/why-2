@@ -294,7 +294,8 @@ namespace Why.Humans.Smv
         {
             readonly SmvGeometry owner;
             readonly SmvSimulation sim;
-            readonly Color32 men = Tint(GraphStyle.HumansMale, 1), women = Tint(GraphStyle.HumansFemale, 1);
+            readonly Color32 men = Tint(GraphScene.IsEconomy ? GraphStyle.HumansMale : Bands.StreamViews.Men, 1),
+                women = Tint(GraphScene.IsEconomy ? GraphStyle.HumansFemale : Bands.StreamViews.Women, 1);
             readonly List<LinePoint> finePts = new List<LinePoint>(512);
             readonly List<LinePoint> coarsePts = new List<LinePoint>(512);
             double[] bt = new double[512];

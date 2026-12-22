@@ -58,22 +58,5 @@ namespace Why.Domination
             foreach (double v in values) m = Math.Max(m, v);
             return m;
         }
-
-        /// <summary>Sample years for geometry: every data point plus a regular grid, from start to end.</summary>
-        public static List<double> SampleYears(double start, double end, IEnumerable<Series> series, double step)
-        {
-            SortedSet<double> set = new SortedSet<double>();
-            for (double y = start; y < end; y += step) set.Add(y);
-            set.Add(end);
-            foreach (Series s in series)
-            {
-                foreach (double y in s.years)
-                {
-                    if (y >= start && y <= end) set.Add(y);
-                }
-            }
-
-            return new List<double>(set);
-        }
     }
 }

@@ -887,10 +887,6 @@ namespace Why.Frontier
 
         // ---------------------------------------------------------------- drawing
 
-        /// <summary>How steep the heights are drawn once the camera has come to a distance: the rule of FrontierRoot.Tick, the two have to agree.</summary>
-        static float LiftAt(float distance) =>
-            Mathf.Lerp(0.34f, 1.3f, Mathf.Pow(Mathf.InverseLerp(Mathf.Log(0.3f), Mathf.Log(8f), Mathf.Log(distance)), 2.6f));
-
         /// <summary>Goes to a light, or to a swarm of them.</summary>
         public static void GoTo(Pick p)
         {
@@ -933,7 +929,7 @@ namespace Why.Frontier
                     to.y = land.GroundAt(new Vector2(to.x, to.z));
                     for (int n = 0; n < 10; n++)
                     {
-                        k = LiftAt(d) / land.Lift;
+                        k = FrontierRoot.LiftAt(d) / land.Lift;
                         d = Mathf.Clamp((k * (light.y - to.y) * (cos + high * sin) - behind * (sin - high * cos)) / high, real ? 1.2f : 0.25f, 6);
                     }
 

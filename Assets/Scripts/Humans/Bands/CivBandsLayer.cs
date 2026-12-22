@@ -1,27 +1,24 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using UnityEngine;
+using Why.Director;
 using Debug = UnityEngine.Debug;
 
 namespace Why.Humans.Bands
 {
     /// <summary>
-    /// BLUE layer, civilization streams. Every civilization is a stream at <see cref="GraphStyle.HumansY"/>
-    /// whose width is its relative power (Histomap, Sparks 1931, extended to the present), West inside to
-    /// East outside; the whole layer widens with (log) world population. Streams emerge from their parents
-    /// and dissolve into their neighbors; thin lineage links carry the other causes forward.
+    /// BLUE layer, civilization streams. Every civilization is a stream at <see cref="GraphStyle.HumansY"/> whose width is its
+    /// share of power (Histomap, Sparks 1931, extended to the present), West inside to East outside, each in its own room with
+    /// calm gaps between (<see cref="StreamLayout"/>). Streams slide out of their parents and dissolve into their neighbors;
+    /// thin lineage links carry the other causes forward.
     ///
-    /// Homo sapiens rises out of the life layer's inner track 300,000 years ago (the level jump) as one
-    /// prehistoric stream that hands over to the first civilizations. Our path follows the inner edge of
-    /// the layer from that jump to the present moment. Wars scar the streams that fought them.
+    /// Homo sapiens rises out of the life layer's inner track 300,000 years ago (the level jump) as one prehistoric stream that
+    /// opens into the first civilizations. Our path follows the inner edge of the layer from that jump to the present moment.
+    /// Wars scar the streams that fought them.
     ///
-    /// Geometry comes from the shared <see cref="HumanWorld"/> model (built at Order 20), so the population
-    /// curves and lifelines of the other human layers fit exactly inside these bands. Three meshes: band
-    /// fills (alpha blended), lines (additive, bloom when highlighted) and the green half of the jump.
-    ///
-    /// Streams fade toward the east, as less relevant to us. In the views of the streams' widths
-    /// (<see cref="WidthViews"/>) west to east is geography instead, so there the fade lifts (two more meshes hold
-    /// what it took) and the present edge names the axis and the states (<see cref="BandAnnotations"/>).
+    /// Geometry comes from the shared <see cref="HumanWorld"/> model (built at Order 20), so the lives of the other human layers
+    /// fit exactly inside these bands. In the views about the streams (<see cref="StreamViews.Named"/>) their names, the axis
+    /// from WEST to EAST and the lineage links are drawn as well.
     /// </summary>
     public sealed class CivBandsLayer : GraphLayer
     {
@@ -38,41 +35,45 @@ namespace Why.Humans.Bands
         /// <summary>Anchor key of our path through the human layer.</summary>
         public const string LineageAnchor = "civ:_lineage";
 
-        // band fill level of detail: the fill steps back in the presets where the lifelines drawn inside the
-        // bands are the subject (the same presets in which the lifelines layer shows people)
-        const float CivilizationsFillAlpha = 0.6f;
-        const float ModernFillAlpha = 0.45f;
-        const float SmvFillAlpha = 0.3f;
-        const float CloseFillAlpha = 0.4f;
-        const float CloseDistance = 0.8f;
-        const float FarDistance = 3f;
-        const float FillAlphaSpeed = 1.5f;
+        /// <summary>Graph context key of the drawn streams (a list of <see cref="StreamInfo"/>).</summary>
+        public const string StreamsKey = "humans.streams";
 
-        // relevance: content fades with distance from the inner track
-        const float FillRhoFade = 3.5f;
-        const float LineRhoFade = 5f;
-        const float FillEdgeSoft = 0.3f;
+        const float LinkAlpha = 0.08f, AxisAlpha = 0.8f;
 
-        /// <summary>How fast the width views lift the eastern fade (per second, 0..1).</summary>
-        const float EvenSpeed = 1.5f;
+        /// <summary>The wars show from this close (pixels per world unit at the camera's target, from .. full), or when the tour points at one.</summary>
+        const float WarsFromPx = 330f, WarsFullPx = 520f, WarAlpha = 0.6f;
+        const float FadeSpeed = 1.5f;
 
         /// <summary>Highlight id of war <paramref name="warIndex"/> (index into HumanWorld.Wars).</summary>
         public static int WarId(int warIndex) => WarIdBase + warIndex;
 
-        /// <summary>
-        /// The views whose subject is the streams' widths across the layer (power, west to east): there the eastern
-        /// streams keep their strength and the present edge is labeled.
-        /// </summary>
-        public static bool WidthViews(string presetId) => presetId == "civilizations" || presetId == "modern" || presetId == "present";
-
         public override int Order => 30;
 
+        /// <summary>A mesh whose alpha follows the view.</summary>
+        sealed class Part
+        {
+            public Material Material;
+            public MeshRenderer Renderer;
+            float alpha = -1, applied = -1;
+
+            public void Move(float target, float step)
+            {
+                alpha = alpha < 0 ? target : Mathf.MoveTowards(alpha, target, step);
+                if (alpha == applied || (Mathf.Abs(alpha - applied) < 0.004f && alpha != target)) return;
+                applied = alpha;
+                GraphMaterials.SetAlpha(Material, alpha);
+                Renderer.enabled = alpha > 0.002f;
+            }
+        }
+
         BandGeometry geometry;
-        Material fillMat, lineMat, restoreFillMat, restoreLineMat;
-        MeshRenderer restoreFill, restoreLines;
-        float fillAlpha = 1f, appliedAlpha = -1f, even, appliedEven = -1f;
-        List<LabelSpec> widthLabels = new List<LabelSpec>();
-        bool widthLabelsShown;
+        LineMeshBuilder axis;
+        Part streams, path, lifePath, links, wars, axisLine;
+        StreamNames names;
+        IdRange warIds;
+        BandAnnotations.ViewLabels labels = new BandAnnotations.ViewLabels();
+        string labelledFor;
+        bool labelledTall;
 
         public override void Prepare(GraphContext ctx)
         {
@@ -86,100 +87,100 @@ namespace Why.Humans.Bands
 
             BandGeometry g = new BandGeometry(world);
             g.Build();
+            ctx.Share(StreamsKey, g.Streams);
             BandAnnotations.ReadNames(ctx.Text(HumanWorld.CivPath));
-            widthLabels = BandAnnotations.Register(ctx, world, g);
+            labels = BandAnnotations.Register(ctx, world, g);
+            names = new StreamNames(world, g.Streams, ctx.Labels);
+            ctx.Share(StreamNames.SharedKey, names);
+            warIds = new IdRange(WarIdBase, WarIdBase + Mathf.Max(world.Wars.Count - 1, 0));
+
+            // the axis across the streams, at the present edge
+            axis = new LineMeshBuilder(2);
+            Vector3[] ends = BandAnnotations.AxisEnds(world);
+            axis.AddSegment(ends[0], ends[1], new Color32(255, 255, 255, 255), 1.3f, 0, GraphIds.None);
             geometry = g;
             Debug.Log($"[Why] CivBandsLayer.Prepare {sw.ElapsedMilliseconds} ms ({g.Streams.Count} streams, " +
-                      $"{g.Wars.Count} wars, {g.Fill.VertexCount} fill vertices, {g.Lines.VertexCount / 2} line points)");
+                      $"{g.Wars.Count} wars, {g.Fill.VertexCount} fill vertices, {g.Links.PolylineCount} links)");
         }
 
         public override void Upload(GraphContext ctx)
         {
             if (geometry == null) return;
-
-            fillMat = GraphMaterials.Surface(GraphStyle.Humans, 1f, GraphMaterials.QueueHumans, false, FillRhoFade);
-            fillMat.SetFloat("_EdgeSoft", FillEdgeSoft);
-            AddMesh("CivBands", geometry.Fill.ToMesh("CivBands"), fillMat);
-
-            lineMat = GraphMaterials.Line(GraphStyle.Humans, 1f, GraphMaterials.QueueHumans + 1, true,
-                LineRhoFade, 1f);
-            AddMesh("CivEdges", geometry.Lines.ToMesh("CivEdges"), lineMat);
-
-            // what the eastern fade took, drawn only while a width view lifts it
-            restoreFillMat = GraphMaterials.Surface(GraphStyle.Humans, 1f, GraphMaterials.QueueHumans, false);
-            restoreFillMat.SetFloat("_EdgeSoft", FillEdgeSoft);
-            GraphMaterials.SetAlpha(restoreFillMat, 0);
-            restoreFill = AddMesh("CivBandsRestore", geometry.RestoreFill.ToMesh("CivBandsRestore"), restoreFillMat);
-            restoreFill.enabled = false;
-            restoreLineMat = GraphMaterials.Line(GraphStyle.Humans, 1f, GraphMaterials.QueueHumans + 1, true, 0f, 1f);
-            GraphMaterials.SetAlpha(restoreLineMat, 0);
-            restoreLines = AddMesh("CivEdgesRestore", geometry.RestoreLines.ToMesh("CivEdgesRestore"), restoreLineMat);
-            restoreLines.enabled = false;
+            streams = Add("Streams", geometry.Fill.ToMesh("Streams"),
+                new Material(Shader.Find("Why/Stream")) { renderQueue = GraphMaterials.QueueHumans });
+            path = Add("OurPath", geometry.Path.ToMesh("OurPath"), Line(GraphStyle.Humans, 1f, 1f));
 
             // the lower half of the level jump still belongs to the life lineage it rises out of
-            Material lifeMat = GraphMaterials.Line(GraphStyle.Life, 1f, GraphMaterials.QueueHumans + 1, true, 0f, 1f);
-            AddMesh("HumansJump", geometry.LifeLines.ToMesh("HumansJump"), lifeMat);
-
+            lifePath = Add("HumansJump", geometry.LifePath.ToMesh("HumansJump"), Line(GraphStyle.Life, 1f, 1f));
+            Material link = Line(GraphStyle.Humans, 1.1f, 1.2f);
+            link.SetFloat("_FlowFreq", 1.5f);
+            link.SetFloat("_FlowSpeed", 0.25f);
+            links = Add("LineageLinks", geometry.Links.ToMesh("LineageLinks"), link);
+            wars = Add("Wars", geometry.WarMarks.ToMesh("Wars"), Line(GraphStyle.Humans, 1f, 0f));
+            axisLine = Add("WestToEast", axis.ToMesh("WestToEast"), Line(GraphStyle.Axis, 1f, 0f));
             geometry = null;
+            axis = null;
         }
 
+        static Material Line(Color color, float intensity, float flow) =>
+            GraphMaterials.Line(color, intensity, GraphMaterials.QueueHumans + 2, true, 0f, flow);
+
+        Part Add(string meshName, Mesh mesh, Material material) =>
+            new Part { Material = material, Renderer = AddMesh(meshName, mesh, material) };
+
         /// <summary>
-        /// Level of detail: in the human presets (prehistory, civilizations, modern, present, smv), and
-        /// whenever the camera is close, the band fills fade back so the population curves and lifelines
-        /// inside them stay readable. Edges, links and our path keep their strength.
+        /// Shows the parts of the current view: the streams wherever the branch is seen, their names, axis and links in the
+        /// views about them, and the wars from close by or when the tour points at one.
         /// </summary>
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
-            if (fillMat == null || rig == null) return;
-            GraphRoot root = GraphRoot.Instance;
-            bool widthView = root != null && root.CurrentPreset != null && WidthViews(root.CurrentPreset.Id);
-            if (widthView != widthLabelsShown)
+            if (streams == null || rig == null) return;
+            ViewPreset preset = GraphRoot.Instance != null ? GraphRoot.Instance.CurrentPreset : null;
+            string view = preset != null ? preset.Id : "";
+            bool named = StreamViews.Named(view), tall = ScreenLayout.IsPortrait;
+            if (view != labelledFor || tall != labelledTall)
             {
-                widthLabelsShown = widthView;
-                foreach (LabelSpec label in widthLabels) label.Hidden = !widthView;
+                labelledFor = view;
+                labelledTall = tall;
+                labels.PlaceWest(tall);
+                Show(labels.Axis, named);
+                Show(labels.Edge, named && !tall);
+                Show(labels.TallEdge, named && tall);
+                Show(labels.People, StreamViews.Peopled(view));
+                Show(labels.Measure, StreamViews.Measured(view));
                 ctx.Labels?.MarkDirty();
             }
 
-            fillAlpha = Mathf.MoveTowards(fillAlpha, TargetFillAlpha(rig), GraphTime.Delta * FillAlphaSpeed);
-            even = Mathf.MoveTowards(even, widthView ? 1f : 0f, GraphTime.Delta * EvenSpeed);
-            if (Mathf.Abs(fillAlpha - appliedAlpha) < 0.002f && Mathf.Abs(even - appliedEven) < 0.002f) return;
-            GraphMaterials.SetAlpha(fillMat, fillAlpha);
-            appliedAlpha = fillAlpha;
-            ApplyEven();
+            float step = GraphTime.Delta * FadeSpeed, presence = StreamViews.Presence(view);
+            streams.Move(presence, step);
+            path.Move(presence, step);
+            lifePath.Move(1f, step);
+            links.Move(named ? LinkAlpha : 0f, step);
+            axisLine.Move(named ? AxisAlpha : 0f, step);
+            float close = presence * Mathf.InverseLerp(WarsFromPx, WarsFullPx, rig.PixelsPerUnit(rig.Pose.Target) / LabelSystem.UiScale);
+            wars.Move(Highlighter.IsHighlighted(warIds) ? presence : WarAlpha * close, step);
+            NameWars(ctx, close > 0.5f);
+            names.Tick(rig, ctx.Labels, presence > 0.5f);
         }
 
-        /// <summary>
-        /// Lifts the eastern fade by <see cref="even"/>: the materials' fade with distance stretches out to nothing, and
-        /// the restore meshes add back what the per-stream fade took.
-        /// </summary>
-        void ApplyEven()
+        static void Show(List<LabelSpec> group, bool on)
         {
-            appliedEven = even;
-            fillMat.SetFloat("_RhoFade", even >= 0.999f ? 0f : FillRhoFade / (1f - even));
-            lineMat.SetFloat("_RhoFade", even >= 0.999f ? 0f : LineRhoFade / (1f - even));
-            GraphMaterials.SetAlpha(restoreFillMat, fillAlpha * even);
-            GraphMaterials.SetAlpha(restoreLineMat, even);
-            restoreFill.enabled = restoreLines.enabled = even > 0.002f;
+            foreach (LabelSpec label in group) label.Hidden = !on;
         }
 
-        static float TargetFillAlpha(CameraRig rig)
+        /// <summary>Names the wars from close by, and from anywhere those that are lit; not the one the tour's arrow names itself.</summary>
+        void NameWars(GraphContext ctx, bool close)
         {
-            GraphRoot root = GraphRoot.Instance;
-            string preset = root != null && root.CurrentPreset != null ? root.CurrentPreset.Id : null;
-            float byPreset;
-            switch (preset)
+            bool changed = false;
+            string told = DirectorMode.Current?.AttentionTarget?.Key;
+            foreach (LabelSpec label in labels.Wars)
             {
-                case "prehistory":
-                case "civilizations": byPreset = CivilizationsFillAlpha; break;
-                case "modern":
-                case "present": byPreset = ModernFillAlpha; break;
-                case "smv": byPreset = SmvFillAlpha; break;
-                default: byPreset = 1f; break;
+                bool hidden = label.AnchorKey == told || !close && !Highlighter.IsHighlighted(label.Ids);
+                changed |= hidden != label.Hidden;
+                label.Hidden = hidden;
             }
 
-            float far = Mathf.InverseLerp(CloseDistance, FarDistance, rig.Pose.Distance);
-            float byDistance = Mathf.Lerp(CloseFillAlpha, 1f, far * far * (3f - 2f * far));
-            return Mathf.Min(byPreset, byDistance);
+            if (changed) ctx.Labels?.MarkDirty();
         }
     }
 }

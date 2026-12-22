@@ -11,9 +11,9 @@ namespace Why.Humans.Social
     /// side and men on the outer. A person lives in their region's band: the United States stream (the same envelope
     /// the population's lifelines follow), India for South Asia, China and Japan together for East Asia, the European
     /// streams together for Europe, and for the rest of the world a band just outside the outermost stream. Fame
-    /// (followers) sets their base status and brightness; the lines are white, so popularity reads apart from the
-    /// civilizations' blue and from capital's gold. People who are also historical figures are drawn there instead.
-    /// <para>Each region's lines and names are kept apart (<see cref="ByRegion"/>, <see cref="Labels"/>) so a view can
+    /// (followers) sets their base status and brightness; the lines are the light blue of human lives. People who are
+    /// also historical figures are drawn there instead.
+    /// <para>Each region's lines are kept apart (<see cref="ByRegion"/>) so a view can
     /// leave regions out: stacked by region at the present edge, the celebrities' tufts read as a ranking of power where
     /// the streams' widths are the subject (<see cref="PopularCloudsLayer"/> draws them).</para>
     /// </summary>
@@ -24,13 +24,12 @@ namespace Why.Humans.Social
         const float WidthPx = 1.1f, WidthWorld = 0.0005f;
         const float OffsetNear = 0.06f, OffsetFar = 0.42f;
 
-        public static readonly Color32 Tint = new Color32(230, 244, 255, 235);
+        /// <summary>Light blue on the screen (vertex colours are read as linear light).</summary>
+        public static readonly Color32 Tint = new Color32(30, 84, 255, 235);
 
         /// <summary>Each region's lifelines (index of <see cref="SocialPeople.regions"/>).</summary>
         public readonly LineMeshBuilder[] ByRegion;
 
-        /// <summary>The names at the lifelines' ends, by region.</summary>
-        public readonly List<(int region, LabelSpec label)> Labels = new List<(int, LabelSpec)>();
         /// <summary>Each drawn person's last point (data space): the present for the living, where the clouds take over.</summary>
         public readonly Dictionary<int, Vector3> Ends = new Dictionary<int, Vector3>();
         /// <summary>Each region's band at the present: (u, center rho, half width).</summary>
@@ -61,7 +60,7 @@ namespace Why.Humans.Social
         public static int Id(SocialPeople.Person p) => IdBase + p.Index;
 
         /// <summary>Samples the streams' grids, which are not thread safe: run it on the thread that builds the figures.</summary>
-        public void Build(Action<LabelSpec> addLabel)
+        public void Build()
         {
             double now = world.NowYear;
             for (int r = 0; r < RegionNow.Length; r++)
@@ -69,11 +68,11 @@ namespace Why.Humans.Social
             foreach (var p in people.people)
             {
                 if (!string.IsNullOrEmpty(p.fig) || !p.born.HasValue) continue;
-                if (Draw(p, now, addLabel)) Drawn++;
+                if (Draw(p, now)) Drawn++;
             }
         }
 
-        bool Draw(SocialPeople.Person p, double now, Action<LabelSpec> addLabel)
+        bool Draw(SocialPeople.Person p, double now)
         {
             double born = p.born.Value, end = p.died ?? now;
             if (end <= born || end - born > 125) return false;
@@ -95,8 +94,7 @@ namespace Why.Humans.Social
                     float age = (float)(t - born), center = .5f * (lo + hi), env = .5f * (hi - lo);
                     bool adult = age >= SmvModel.AdultAge;
                     float value = p.Group ? baseValue : SmvModel.Value(male, baseValue, age, false, 0, wealth);
-                    float offset = adult || p.Group ? share * env : CivLives.ChildSpread * age / SmvModel.AdultAge * env;
-                    var data = new Vector3(u, SmvModel.Height(value, p.Group ? 30 : age), center + side * offset);
+                    var data = new Vector3(u, SmvModel.Height(value, p.Group ? 30 : age), center + side * share * env);
                     Color32 tint = Tint; tint.a = (byte)((adult ? alphaAdult : alphaAdult * .5f) * 255);
                     pts.Add(new LinePoint(data, tint, adult ? WidthPx : WidthPx * .7f, WidthWorld, adult ? intensity : intensity * .5f));
                     last = data; any = true;
@@ -108,12 +106,6 @@ namespace Why.Humans.Social
             pts.Clear();
             if (!any) return false;
             Ends[p.Index] = last;
-            if (fame > .55f)
-            {
-                var label = new LabelSpec { Text = p.name, Data = last, Priority = 4 + 10 * fame, Rank = fame * 10, SizePx = 10.5f,
-                    Color = new Color(.85f, .93f, 1f), PixelOffset = new Vector2(5, 6), Ids = IdRange.Single(id), Hidden = false };
-                addLabel(label); Labels.Add((p.RegionIndex, label));
-            }
             return true;
         }
 

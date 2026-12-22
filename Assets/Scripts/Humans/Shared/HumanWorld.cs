@@ -51,11 +51,12 @@ namespace Why.Humans
     /// <summary>
     /// Shared model of the BLUE layer, built once and published through the graph context as
     /// "humans.world". Civilization bands come from the Histomap (Sparks 1931, powerByYearsAgo.json)
-    /// plus civilizations.json's modern extension; widths are relative power. The whole human layer is
-    /// scaled radially by world population (log), so the stream of humanity widens as it grows.
+    /// plus civilizations.json's modern extension; widths are relative power. The whole human layer
+    /// widens with world population, so the stream of humanity grows.
     ///
-    /// Radial coordinate: rho = HumanRho0 + histomapPosition * RhoPerUnit(year). West (position 0) is
-    /// innermost.
+    /// Radial coordinate: rho = HumanRho0 + position * RhoPerUnit(year). West (position 0) is innermost.
+    /// In the causality graph the positions come from <see cref="Layout"/>, which keeps the streams apart;
+    /// the economy keeps the Histomap's own.
     /// </summary>
     public sealed class HumanWorld
     {
@@ -70,8 +71,13 @@ namespace Why.Humans
         /// <summary>Homo sapiens emerges from the Hominidae lineage (years ago).</summary>
         public const double SapiensYearsAgo = 300_000;
 
-        /// <summary>Years over which a stream emerges from (or dissolves into) its neighbors.</summary>
-        public const double EmergeYears = 30;
+        /// <summary>
+        /// Years over which a stream emerges from its neighbors before its first slice, and dissolves after its last. In the
+        /// causality graph long enough to be seen as a branch (the slices themselves are 50 years apart).
+        /// </summary>
+        public static double EmergeYears => GraphScene.IsEconomy ? 30 : 140;
+
+        public static double DissolveYears => GraphScene.IsEconomy ? 30 : 70;
 
         public readonly List<Civ> Civs = new List<Civ>();
         public readonly Dictionary<string, Civ> ById = new Dictionary<string, Civ>();
@@ -89,6 +95,9 @@ namespace Why.Humans
 
         /// <summary>First calendar year covered by the Histomap.</summary>
         public double HistomapStartYear { get; private set; }
+
+        /// <summary>Where the streams are drawn across the layer; null in the economy, which keeps the Histomap's positions.</summary>
+        public StreamLayout Layout { get; private set; }
 
         readonly List<(double year, double pop)> worldPop = new List<(double, double)>();
         readonly List<(double year, double rate)> birthRate = new List<(double, double)>();
@@ -108,7 +117,6 @@ namespace Why.Humans
         sealed class CivFile
         {
             public double epochYear = 2024;
-            public float totalWidth = 1699;
             public List<CivDto> civs = new List<CivDto>();
             public Dictionary<string, Dictionary<string, Slot>> extension = new Dictionary<string, Dictionary<string, Slot>>();
         }
@@ -197,6 +205,7 @@ namespace Why.Humans
                 }
 
                 if (civ.Samples.Count == 0) continue;
+                DropMisreadSlices(civ.Samples);
                 civ.StartYear = civ.Samples[0].Year;
                 double last = civ.Samples[civ.Samples.Count - 1].Year;
                 // streams present in the newest slice continue to the present moment
@@ -246,7 +255,21 @@ namespace Why.Humans
             if (demo.wars != null) w.Wars.AddRange(demo.wars.Where(x => x != null));
             if (demo.usGenerations != null) w.UsGenerations.AddRange(demo.usGenerations.Where(x => x != null));
             if (demo.sexRatioAtBirth > 0.5) w.SexRatioAtBirth = demo.sexRatioAtBirth;
+            if (!GraphScene.IsEconomy) w.Layout = new StreamLayout(w);
             return w;
+        }
+
+        /// <summary>
+        /// Takes out a slice in which a stream shrinks to under a twentieth of its width in the slices before and after:
+        /// a reading error of the digitized chart (one case, Rome in 26 BCE: 1 unit between 1035 and 1035, its place left
+        /// empty), bridged like any slice that is missing.
+        /// </summary>
+        static void DropMisreadSlices(List<Civ.Sample> s)
+        {
+            for (int i = s.Count - 2; i > 0; i--)
+            {
+                if (s[i].Width < 0.05f * Mathf.Min(s[i - 1].Width, s[i + 1].Width)) s.RemoveAt(i);
+            }
         }
 
         static double FirstYear(Dictionary<double, Dictionary<string, Slot>> slices, string key) =>
@@ -308,18 +331,31 @@ namespace Why.Humans
         /// <summary>Width of the human layer today (world units at rhoScale 1).</summary>
         public const float WidthNow = 5f;
 
-        /// <summary>Exponent of the width/population relation (1 = proportional).</summary>
+        /// <summary>Exponent of the width/population relation in the economy (1 = proportional).</summary>
         public const double WidthExponent = 0.8;
 
         /// <summary>
-        /// Total radial width of the human layer at a year. It follows world population almost linearly,
-        /// so the stream of humanity starts as a thread and explodes outward with population growth.
+        /// The same exponent in the causality graph since the first cities, and before them. A layer nearly proportional to
+        /// population leaves the first four thousand years of streams a line on the screen: here it still widens whenever
+        /// humanity grows, but every age has room for its streams, and prehistory tapers to a thread.
+        /// </summary>
+        const double HistoryExponent = 0.15, PrehistoryExponent = 0.45, FirstCitiesYear = -3000;
+
+        /// <summary>How sharply one exponent hands over to the other around the first cities.</summary>
+        const double HandOverSharpness = 3;
+
+        /// <summary>
+        /// Total radial width of the human layer at a year. It grows with world population: almost linearly in the economy,
+        /// compressed in the causality graph (<see cref="HistoryExponent"/>).
         /// </summary>
         public float LayerWidth(double year)
         {
             double pop = Math.Max(WorldPopulation(year), 1e4);
             double now = Math.Max(WorldPopulation(NowYear), 1e9);
-            return (float)(0.004 + WidthNow * Math.Pow(pop / now, WidthExponent));
+            if (Layout == null) return (float)(0.004 + WidthNow * Math.Pow(pop / now, WidthExponent));
+            double before = Math.Pow(WorldPopulation(FirstCitiesYear) / pop, HandOverSharpness);
+            return (float)(WidthNow * Math.Pow(pop / now, HistoryExponent) *
+                           Math.Pow(1 + before, (HistoryExponent - PrehistoryExponent) / HandOverSharpness));
         }
 
         public float RhoPerUnit(double year) => LayerWidth(year) / TotalUnits;
@@ -339,8 +375,15 @@ namespace Why.Humans
             if (s.Count == 0) return false;
 
             double first = s[0].Year, last = s[s.Count - 1].Year;
-            double end = c.Extant ? double.PositiveInfinity : last + EmergeYears;
+            double end = c.Extant ? double.PositiveInfinity : last + DissolveYears;
             double start = c == Humanity ? c.StartYear : first - EmergeYears;
+            if (Layout != null)
+            {
+                // the one stream of humanity opens into the first civilizations: neither overlaps the other
+                if (c == Humanity) end = last;
+                else if (first <= HistomapStartYear) start = first;
+            }
+
             if (year < start || year > end) return false;
 
             if (c == Humanity)
@@ -382,7 +425,7 @@ namespace Why.Humans
                     return true;
                 }
 
-                float f = 1 - (float)((year - last) / EmergeYears);
+                float f = 1 - (float)((year - last) / DissolveYears);
                 f = f * f * (3 - 2 * f);
                 float center = s[s.Count - 1].Lo + s[s.Count - 1].Width * 0.5f;
                 width = s[s.Count - 1].Width * f;
@@ -443,6 +486,13 @@ namespace Why.Humans
             rhoLo = rhoHi = 0;
             if (!TryUnits(c, year, out float lo, out float width)) return false;
             float k = RhoPerUnit(year);
+            if (Layout != null && c != Humanity)
+            {
+                Layout.At(c, year, out float mid, out float half);
+                lo = mid - half;
+                width = 2 * half;
+            }
+
             rhoLo = HumanRho0 + lo * k;
             rhoHi = HumanRho0 + (lo + width) * k;
             return true;
@@ -453,8 +503,9 @@ namespace Why.Humans
         {
             if (c == Humanity) return (c.StartYear, c.EndYear);
             if (c.Samples.Count == 0) return (0, 0);
-            double end = c.Extant ? NowYear : c.Samples[c.Samples.Count - 1].Year + EmergeYears;
-            return (c.Samples[0].Year - EmergeYears, end);
+            double end = c.Extant ? NowYear : c.Samples[c.Samples.Count - 1].Year + DissolveYears;
+            bool first = Layout != null && c.Samples[0].Year <= HistomapStartYear;
+            return (c.Samples[0].Year - (first ? 0 : EmergeYears), end);
         }
 
         // ---------------------------------------------------------------- utils

@@ -3,90 +3,75 @@ using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using Why.Humans;
+using Why.Humans.Bands;
+using Why.Humans.Lives;
 using Why.UI;
 
 namespace Why.Figures
 {
     /// <summary>
-    /// Tracks famous historical figures through time. A panel lists the people alive at the moment under
-    /// the camera; choosing one follows their life: the lens opens on their lifetime, the camera travels
-    /// along their lifeline from birth to death, and their influences glow as threads of cause and effect
-    /// (who shaped them, whom they shaped) - each of which can be followed in turn.
-    ///
-    /// F toggles the panel, Esc stops following. In landscape both panels sit at the right edge; on a
-    /// portrait screen they become a compact full-width sheet under the HUD title (the people in two columns,
-    /// the card's links side by side), clear of the preset bar at the bottom. There the people panel starts
-    /// hidden (it would cover the old end of the turned views; F shows it), and so it does in the landscape views
-    /// that lead up to the present, where it would cover Now. Both step aside for the tour. A person's state is
-    /// named as it was in the year shown (Germany in 1914, the Soviet Union in 1971): in the rows the year under the
-    /// camera; on the card the year it opened on, then the moment the glide has reached, so it changes as the glide
-    /// passes from birth to death (Stalin's Russia, then his Soviet Union), and once the viewer steers the year under the
-    /// camera within the life. Where a stream does not name the state a person lived in, their own stands in
-    /// (<see cref="OwnStates"/>: Freud in Austria-Hungary in 1914, not Germany).
+    /// Follows famous people through their lives. A click on a famous name, or on a row of the panel of the people alive at the
+    /// moment under the camera (F), opens the lens on that life: all of it stands in the part of the screen the card leaves free,
+    /// a light lives it from birth to death (<see cref="FollowedLife"/>), and threads run to those who shaped them and whom they
+    /// shaped (<see cref="FigureLinksLayer"/>), each of whom can be followed in turn. Esc or the card's button leads back; another
+    /// view, or the tour, lets go.
+    /// <para>In landscape both panels stand at the right edge; on a portrait screen they are a sheet under the title. The panel
+    /// starts hidden there and in the views that lead up to the present, where it would cover Now. A person's state is named as
+    /// it was in the year shown: in the rows the year under the camera, on the card the year the light has reached (Stalin's
+    /// Russia, then his Soviet Union). Where a stream does not name the state a person lived in, their own stands in
+    /// (<see cref="OwnStates"/>: Freud in Austria-Hungary in 1914, not Germany).</para>
     /// </summary>
     public sealed class FigureTracker : GraphModule
     {
-        const int MaxRows = 9;
-        const float PanelWidth = 340;
-        const float TravelSeconds = 7f;
+        const int MaxRows = 8, PortraitRows = 6;
+        const float PanelWidth = 330, CardWidth = 380, EdgeMargin = 24, Pad = 18;
 
         /// <summary>Beyond this camera distance names are too small to be worth listing (as the landscape view frames it).</summary>
         const float MaxListDistance = 16f;
 
         /// <summary>
-        /// Portrait: the glide keeps the current moment of the life between these screen heights (normalized device
-        /// y): this far under the card at the top, down to just above the legend and the lifeline readout (-0.42).
+        /// Portrait: top of the sheet, below the HUD's title block (16 + up to about 100 with a three-line subtitle) and the F3
+        /// stats panel (to 128), and the height (normalized device y) above which a followed life stays clear of the legend.
         /// </summary>
-        const float GlideCardClearance = 0.05f, GlideBottom = -0.38f;
+        const float PortraitTop = 132f, PortraitFoot = -0.38f;
 
-        // portrait sheet (canvas units of the 500-wide portrait canvas, shared with the HUD)
-        const int PortraitRows = 6;
-        const float PortraitMargin = HudKit.PortraitMargin;
+        // canvas units
+        const float PortraitMargin = HudKit.PortraitMargin, HeaderHeight = 46f, RowHeight = 44f, RowPitch = 46f, LinkHeight = 28f, LinkHeader = 26f;
+        const float ButtonWidth = 92f, ButtonHeight = 26f, MarkSize = 15f;
+        const float TextSize = 14f, SentenceSize = 15f, NameSize = 24f;
+
+        /// <summary>The time around a followed life that the lens shows on each side: a share of the life, and at least so many years.</summary>
+        const double AroundShare = 0.32, AroundYears = 14;
 
         /// <summary>
-        /// Portrait: top of the sheet, below the HUD title block (16 + up to ~100 with a three-line subtitle) and
-        /// the F3 stats panel (to 128).
+        /// The offset of the lens on a life: large enough that its years stand evenly, small enough that single precision still
+        /// tells the days apart.
         /// </summary>
-        const float PortraitTop = 132f;
-        const float PortraitHeader = 40f;
-        const float RowPitch = 34f;
-        const float RowHeight = 30f;
+        const double LensYears = 3000;
 
-        /// <summary>Card links: row and header heights and the gap between rows.</summary>
-        const float LinkRowHeight = 24f, LinkHeaderHeight = 18f, LinkGap = 2f;
+        /// <summary>The length of the lens (world units), and room beside the followed life for its years and those linked to it (canvas units).</summary>
+        const float WideLength = 10f, TallLength = 5f, WideBefore = 330f, WideAfter = 116f, TallBeside = 62f;
 
-        GraphRoot root;
-        List<Figure> figures = new List<Figure>();
-        HumanWorld world;
-
-        Canvas canvas;
-        CanvasGroup panelGroup, cardGroup;
-        RectTransform panelRect, cardRect;
-        TextMeshProUGUI panelTitle, panelYear;
-        readonly List<Button> rows = new List<Button>();
-        readonly List<TextMeshProUGUI> rowLabels = new List<TextMeshProUGUI>();
-        readonly List<Figure> rowFigures = new List<Figure>();
-        TextMeshProUGUI cardName, cardMeta, cardBlurb;
-        /// <summary>The state the card names now (it follows <see cref="CardYear"/> while the life is followed).</summary>
-        string cardState;
-        RectTransform cardLinks;
-        readonly List<Button> linkButtons = new List<Button>();
+        static readonly Color Dim = new Color(0.66f, 0.69f, 0.76f), RowColor = new Color(1, 1, 1, 0.008f);
 
         /// <summary>Landscape views that open without the people panel: it sits over the present edge they lead up to.</summary>
-        static readonly HashSet<string> QuietViews = new HashSet<string> { "modern", "present", "smv" };
+        static readonly HashSet<string> QuietViews = new HashSet<string> { "civilizations", "modern", "present", "smv", "footprint" };
 
         /// <summary>
         /// Figures whose stream does not name the state they lived in: the Holy Roman Empire / Germany stream also carries
         /// the Habsburg lands, where Vienna and Brno would otherwise read "German states" or "Germany". The states they
         /// lived in by period, each from the year it begins (a null name hands back to the stream's, as for Hitler in
         /// Munich from 1913); the stream's own names cover the years before the first. Freud's Austria ended with the
-        /// annexation of 1938, the year he left for London; Meitner left Berlin for Stockholm the same year.
+        /// annexation of 1938, the year he left for London; Meitner left Berlin for Stockholm the same year. Augustine's
+        /// Hippo lay in the western half of the empire, which the Romans' stream does not call Byzantium.
         /// </summary>
         static readonly Dictionary<string, (double start, string name)[]> OwnStates = new Dictionary<string, (double, string)[]>
         {
+            ["augustine_of_hippo"] = new[] { (354.0, "Romans") },
             ["maria_theresa"] = new[] { (1717.0, "Habsburg Austria") },
             ["beethoven"] = new[] { (1806.0, "Austrian Empire") },
             ["gregor_mendel"] = new[] { (1822.0, "Austrian Empire"), (1867.0, "Austria-Hungary") },
@@ -95,111 +80,125 @@ namespace Why.Figures
             ["adolf_hitler"] = new[] { (1889.0, "Austria-Hungary"), (1913.0, (string)null) },
         };
 
+        /// <summary>A person on a panel: the shape of their role, their name, and what a click on it does.</summary>
+        sealed class Row
+        {
+            public Button Button;
+            public TextMeshProUGUI Label;
+            public RoleMark Mark;
+            public Figure Figure;
+        }
+
+        /// <summary>Tells while the pointer is on a row.</summary>
+        sealed class Pointed : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+        {
+            public Action<bool> Changed;
+
+            public void OnPointerEnter(PointerEventData _) => Changed?.Invoke(true);
+
+            public void OnPointerExit(PointerEventData _) => Changed?.Invoke(false);
+        }
+
+        GraphRoot root;
+        List<Figure> figures = new List<Figure>();
+        HumanWorld world;
+        Dictionary<string, FamousLife> lives = new Dictionary<string, FamousLife>();
+        FollowedLife followed;
+
+        Canvas canvas;
+        CanvasGroup panelGroup, cardGroup;
+        RectTransform panelRect, cardRect;
+        TextMeshProUGUI panelTitle, cardName, cardMeta, cardSentence;
+        RoleMark cardMark;
+        Button panelClose, cardClose;
+        readonly List<Row> rows = new List<Row>(), links = new List<Row>();
+        readonly List<GameObject> linkHeaders = new List<GameObject>();
+
+        /// <summary>The state the card names now, and the one sentence on it: about the person, or about the link under the pointer.</summary>
+        string cardState, sentence;
+
         // F toggles the people panel of the current orientation; portrait starts without it, and so do the quiet views
-        bool panelEnabled = true, portraitPanelEnabled;
+        bool panelEnabled = true, portraitPanelEnabled, portraitLayout;
         string panelView;
         float nextSample;
         double yearUnderCamera = double.NaN;
+        int layoutVersion = -1;
         Figure following;
         ViewPreset returnPreset, followPreset;
-        float travelStart = -1, travelHold;
-        int layoutVersion = -1;
-        bool portraitLayout;
 
-        // portrait glide (see FrameGlide): where the camera target starts, the share of the lifeline it travels, the
-        // year the lens is centered on, and the screen shape they are for
-        Vector3 glideOrigin;
-        float glideShare = 1;
-        double glideFocusYearsAgo;
-        int glideOrientation;
-
-        /// <summary>
-        /// The year the card is for while the follow drives the camera: the year it opened on, then the moment the glide
-        /// has reached (in portrait the camera travels only part of the way, so the year under it is not the moment's:
-        /// <see cref="FrameGlide"/>). NaN when not following and once the user steers: the year under the camera then.
-        /// </summary>
-        double followYear = double.NaN;
+        /// <summary>The figure whose life is followed; null while none is.</summary>
+        public Figure Following => following;
 
         public override int Order => 20;
 
         public override void Init(GraphRoot graphRoot)
         {
             root = graphRoot;
+            root.FocusChanged += OnFocusChanged;
             root.OrientationChanged += OnOrientationChanged;
             BuildUi();
-            panelGroup.alpha = 0;
-            cardGroup.alpha = 0;
         }
 
         void OnDestroy()
         {
-            if (root != null) root.OrientationChanged -= OnOrientationChanged;
-        }
-
-        /// <summary>
-        /// The screen flipped and GraphRoot is re-framing the view (<see cref="GraphRoot.ReframeSeconds"/>): a
-        /// pending or running glide waits for that flight and then goes on where it was, around the new framing.
-        /// </summary>
-        void OnOrientationChanged()
-        {
-            glideOrientation = ScreenLayout.OrientationVersion;
-            if (following == null || travelStart < 0) return;
-            travelStart += GraphRoot.ReframeSeconds;
-            travelHold = GraphTime.Now + GraphRoot.ReframeSeconds;
-            // the card was re-laid out for the new shape in Update (Layout), before this LateUpdate event
-            if (followPreset != null && Anchors.TryGet(following.AnchorKey, out Anchor a)) FrameGlide(a);
+            if (root == null) return;
+            root.FocusChanged -= OnFocusChanged;
+            root.OrientationChanged -= OnOrientationChanged;
         }
 
         public override void OnLoaded(GraphRoot graphRoot)
         {
-            figures = graphRoot.Context.Shared<List<Figure>>(FigureLinksLayer.SharedKey) ?? new List<Figure>();
-            world = graphRoot.Context.Shared<HumanWorld>(HumanWorld.SharedKey);
-            // only figures the lifeline layer actually placed can be followed
-            figures = figures.Where(f => Anchors.TryGet(f.AnchorKey, out Anchor _)).ToList();
+            GraphContext ctx = graphRoot.Context;
+            world = ctx.Shared<HumanWorld>(HumanWorld.SharedKey);
+            FamousLives drawn = ctx.Shared<FamousLives>(FamousLives.DrawnKey);
+            List<FamousLife> famous = ctx.Shared<List<FamousLife>>(FamousLives.SharedKey);
+            if (drawn == null || famous == null || graphRoot.Labels == null) return;
+            foreach (FamousLife life in famous) lives[life.Id] = life;
+            followed = new FollowedLife(canvas.transform, graphRoot.Labels, drawn);
+            // only the people whose lives are drawn can be followed
+            figures = (ctx.Shared<List<Figure>>(FigureLinksLayer.SharedKey) ?? new List<Figure>()).Where(f => lives.ContainsKey(f.id)).ToList();
         }
 
         void BuildUi()
         {
             canvas = UiFactory.CreateCanvas("FigureTracker", 30, transform);
 
-            // people of this time
-            Image panel = UiFactory.Panel(canvas.transform, "PeoplePanel");
-            panelRect = panel.rectTransform;
-            panelGroup = panel.gameObject.AddComponent<CanvasGroup>();
-            panelTitle = UiFactory.Text(panel.transform, "Title", "PEOPLE OF THIS TIME", 13, GraphStyle.TextDim,
-                TextAlignmentOptions.TopLeft, FontStyles.Bold);
-            panelTitle.characterSpacing = 6;
-            panelTitle.rectTransform.Fill(16, 0, 16, 14);
-            panelYear = UiFactory.Text(panel.transform, "Year", "", 22, GraphStyle.Text, TextAlignmentOptions.TopLeft);
-            for (int i = 0; i < MaxRows; i++)
-            {
-                int index = i;
-                Button b = UiFactory.Button(panel.transform, "Row" + i, "", 14, () => Follow(rowFigures[index]));
-                TextMeshProUGUI label = b.GetComponentInChildren<TextMeshProUGUI>();
-                label.alignment = TextAlignmentOptions.MidlineLeft;
-                label.richText = true;
-                rows.Add(b);
-                rowLabels.Add(label);
-                rowFigures.Add(null);
-            }
+            panelRect = Block("PeoplePanel", out panelGroup);
+            panelTitle = HudKit.Line(panelRect, "Title", "", HudKit.SizeTitle, GraphStyle.Text, FontStyles.Bold);
+            panelClose = HudKit.Button(panelRect, "Hide", "Hide  <color=#" + UiFactory.Hex(Dim) + ">(F)</color>", TextSize, TogglePanel);
+            for (int i = 0; i < MaxRows; i++) rows.Add(AddRow(panelRect));
 
-            // the followed figure
-            Image card = UiFactory.Panel(canvas.transform, "FigureCard");
-            cardRect = card.rectTransform;
-            cardGroup = card.gameObject.AddComponent<CanvasGroup>();
-            TextMeshProUGUI kicker = UiFactory.Text(card.transform, "Kicker", "FOLLOWING  -  Esc to return", 12,
-                GraphStyle.TextDim, TextAlignmentOptions.TopLeft, FontStyles.Bold);
-            kicker.characterSpacing = 4;
-            kicker.rectTransform.Fill(18, 0, 18, 14);
-            cardName = UiFactory.Text(card.transform, "Name", "", 24, GraphStyle.Text, TextAlignmentOptions.TopLeft,
-                FontStyles.Bold);
-            cardName.rectTransform.Fill(18, 0, 18, 34);
-            cardMeta = UiFactory.Text(card.transform, "Meta", "", 14, GraphStyle.TextDim, TextAlignmentOptions.TopLeft);
-            cardMeta.rectTransform.Fill(18, 0, 18, 68);
-            cardBlurb = UiFactory.Text(card.transform, "Blurb", "", 15, GraphStyle.Text, TextAlignmentOptions.TopLeft);
-            cardBlurb.rectTransform.Fill(18, 0, 18, 96);
-            cardLinks = UiFactory.Rect(card.transform, "Links");
+            cardRect = Block("FigureCard", out cardGroup);
+            cardClose = HudKit.Button(cardRect, "Back", "Back  <color=#" + UiFactory.Hex(Dim) + ">(Esc)</color>", TextSize, StopFollowing);
+            cardMark = RoleMark.Create(cardRect);
+            cardName = HudKit.Line(cardRect, "Name", "", NameSize, Color.white, FontStyles.Bold);
+            cardMeta = HudKit.Line(cardRect, "Meta", "", TextSize, Dim);
+            cardSentence = UiFactory.Text(cardRect, "Sentence", "", SentenceSize, GraphStyle.Text);
+            LabelSystem.KeepClear(panelRect);
+            LabelSystem.KeepClear(cardRect);
             Layout();
+        }
+
+        RectTransform Block(string name, out CanvasGroup group)
+        {
+            RectTransform panel = HudKit.FramedPanel(canvas.transform, name, 0.99f, true);
+            group = panel.gameObject.AddComponent<CanvasGroup>();
+            group.alpha = 0;
+            panel.gameObject.SetActive(false);
+            return panel;
+        }
+
+        Row AddRow(Transform parent)
+        {
+            Row row = new Row();
+            row.Button = HudKit.Button(parent, "Row", "", SentenceSize, () => Follow(row.Figure));
+            ((Image)row.Button.targetGraphic).color = RowColor;
+            row.Label = row.Button.GetComponentInChildren<TextMeshProUGUI>();
+            row.Label.alignment = TextAlignmentOptions.MidlineLeft;
+            row.Label.overflowMode = TextOverflowModes.Ellipsis;
+            row.Label.rectTransform.Fill(34, 0, 6, 0);
+            row.Mark = RoleMark.Create(row.Button.transform);
+            return row;
         }
 
         /// <summary>Places both panels for the current orientation (see the class summary).</summary>
@@ -207,75 +206,45 @@ namespace Why.Figures
         {
             layoutVersion = ScreenLayout.OrientationVersion;
             portraitLayout = ScreenLayout.IsPortrait;
-            if (portraitLayout)
+            for (int i = 0; i < rows.Count; i++)
             {
-                // a full-width sheet under the HUD title: the year beside the heading, the people in two columns
-                TopSheet(panelRect, PortraitHeader + RowPitch * (PortraitRows / 2) + 8);
-                panelYear.alignment = TextAlignmentOptions.TopRight;
-                panelYear.rectTransform.Fill(16, 0, 16, 6);
-                for (int i = 0; i < rows.Count; i++)
-                {
-                    int column = i % 2;
-                    PlaceRow((RectTransform)rows[i].transform, column * 0.5f, column * 0.5f + 0.5f,
-                        column == 0 ? 10 : 4, column == 0 ? 4 : 10, PortraitHeader + (i / 2) * RowPitch);
-                }
-
-                // the same place; FillCard sizes it to its content
-                TopSheet(cardRect, 300);
-            }
-            else
-            {
-                panelRect.Place(new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-24, 30),
-                    new Vector2(PanelWidth, 76 + MaxRows * RowPitch));
-                panelYear.alignment = TextAlignmentOptions.TopLeft;
-                panelYear.rectTransform.Fill(16, 0, 16, 32);
-                for (int i = 0; i < rows.Count; i++)
-                {
-                    PlaceRow((RectTransform)rows[i].transform, 0, 1, 10, 10, 70 + i * RowPitch);
-                }
-
-                cardRect.Place(new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-24, 30),
-                    new Vector2(PanelWidth + 40, 420));
-                cardLinks.anchorMin = new Vector2(0, 0);
-                cardLinks.anchorMax = new Vector2(1, 0);
-                cardLinks.pivot = new Vector2(0.5f, 0);
-                cardLinks.offsetMin = new Vector2(12, 12);
-                cardLinks.offsetMax = new Vector2(-12, 212);
+                if (portraitLayout) Place(rows[i].Button, i % 2 * 0.5f, 0.5f, HeaderHeight + i / 2 * RowPitch, RowHeight);
+                else Place(rows[i].Button, 0, 1, HeaderHeight + i * RowPitch, RowHeight);
+                rows[i].Mark.rectTransform.Place(new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(18, -14), Vector2.one * MarkSize);
             }
 
-            // the portrait columns are narrow: a long name and civilization end in an ellipsis
-            TextOverflowModes overflow = portraitLayout ? TextOverflowModes.Ellipsis : TextOverflowModes.Overflow;
-            for (int i = 0; i < rowLabels.Count; i++) rowLabels[i].overflowMode = overflow;
+            panelTitle.rectTransform.Fill(Pad, 0, Pad, 12);
+            ToCorner(panelClose);
+            ToCorner(cardClose);
+            if (following != null)
+            {
+                FillCard();
+                Frame(followPreset, lives[following.id]);
+            }
 
-            // the card's height and links depend on its content in portrait
-            if (following != null && Anchors.TryGet(following.AnchorKey, out Anchor a)) FillCard(following, a);
-            nextSample = 0; // re-list with the number of rows this layout shows
+            nextSample = 0; // lists the people again, as many as this layout shows
         }
 
-        /// <summary>Portrait: a rect as a full-width sheet of this height under the HUD title.</summary>
-        static void TopSheet(RectTransform rt, float height)
+        static void ToCorner(Button b) =>
+            ((RectTransform)b.transform).Place(Vector2.one, Vector2.one, new Vector2(-10, -10), new Vector2(ButtonWidth, ButtonHeight));
+
+        /// <summary>A block of this height at the right edge, or in portrait as a full-width sheet under the HUD's title.</summary>
+        void PlaceBlock(RectTransform rt, float width, float height)
         {
-            rt.anchorMin = new Vector2(0, 1);
-            rt.anchorMax = new Vector2(1, 1);
-            rt.pivot = new Vector2(0.5f, 1);
-            rt.sizeDelta = new Vector2(-2 * PortraitMargin, height);
-            rt.anchoredPosition = new Vector2(0, -PortraitTop);
+            if (portraitLayout) rt.Place(new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -PortraitTop), new Vector2(UiFactory.CanvasSize.x - 2 * PortraitMargin, height));
+            else rt.Place(new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-EdgeMargin, 0), new Vector2(width, height));
         }
 
-        /// <summary>A row button spanning [x0, x1] of the panel's width (inset left / right), yFromTop down.</summary>
-        static void PlaceRow(RectTransform rt, float x0, float x1, float left, float right, float yFromTop)
+        /// <summary>A row across a share of its panel's width, this far under its top.</summary>
+        static void Place(Button b, float from, float share, float down, float height)
         {
-            rt.anchorMin = new Vector2(x0, 1);
-            rt.anchorMax = new Vector2(x1, 1);
+            RectTransform rt = (RectTransform)b.transform;
+            rt.anchorMin = new Vector2(from, 1);
+            rt.anchorMax = new Vector2(from + share, 1);
             rt.pivot = new Vector2(0.5f, 1);
-            rt.offsetMin = new Vector2(left, 0);
-            rt.offsetMax = new Vector2(-right, 0);
-            rt.anchoredPosition = new Vector2((left - right) * 0.5f, -yFromTop);
-            rt.sizeDelta = new Vector2(-(left + right), RowHeight);
+            rt.anchoredPosition = new Vector2(0, -down);
+            rt.sizeDelta = new Vector2(-12, height);
         }
-
-        /// <summary>Rows the current layout shows.</summary>
-        int VisibleRows => portraitLayout ? PortraitRows : MaxRows;
 
         void Update()
         {
@@ -284,56 +253,45 @@ namespace Why.Figures
             if (!root.IsLoaded) return;
             // each view opens with its own default; F then toggles it until the view changes
             string view = root.CurrentPreset != null ? root.CurrentPreset.Id : null;
-            if (view != panelView && view != FollowView)
+            if (view != panelView && view != StreamViews.Follow)
             {
                 panelView = view;
                 panelEnabled = view == null || !QuietViews.Contains(view);
             }
 
             Keyboard kb = Keyboard.current;
-            if (kb != null)
+            if (kb != null && !HudKit.TypingInField())
             {
-                if (kb.fKey.wasPressedThisFrame)
-                {
-                    if (portraitLayout) portraitPanelEnabled = !portraitPanelEnabled;
-                    else panelEnabled = !panelEnabled;
-                }
-
+                if (kb.fKey.wasPressedThisFrame) TogglePanel();
                 if (kb.escapeKey.wasPressedThisFrame && following != null) StopFollowing();
             }
 
-            if (root.TourActive && following != null) StopFollowing();
-
+            if (root.TourActive) LetGo();
+            followed?.Tick(root.Rig);
             if (GraphTime.Now >= nextSample)
             {
                 nextSample = GraphTime.Now + 0.25f;
                 if (following == null) SampleTime();
-                else FollowCardState();
+                else FollowState();
             }
 
-            bool enabled = portraitLayout ? portraitPanelEnabled : panelEnabled;
-            bool showPanel = enabled && following == null && !root.TourActive && !GraphReveal.On && !double.IsNaN(yearUnderCamera) &&
-                             HasRows();
-            Fade(panelGroup, showPanel);
-            Fade(cardGroup, following != null && !root.TourActive);
-            Travel();
+            bool wanted = portraitLayout ? portraitPanelEnabled : panelEnabled;
+            Fade(panelGroup, wanted && following == null && !root.TourActive && !GraphReveal.On && !double.IsNaN(yearUnderCamera) && rows[0].Figure != null);
+            Fade(cardGroup, following != null);
         }
 
-        /// <summary>True when anyone is listed (a loop: this runs every frame and must not allocate).</summary>
-        bool HasRows()
+        void TogglePanel()
         {
-            for (int i = 0; i < rowFigures.Count; i++)
-            {
-                if (rowFigures[i] != null) return true;
-            }
-
-            return false;
+            if (portraitLayout) portraitPanelEnabled = !portraitPanelEnabled;
+            else panelEnabled = !panelEnabled;
         }
 
         static void Fade(CanvasGroup g, bool on)
         {
+            if (!on && g.alpha <= 0) return;
             g.alpha = Mathf.MoveTowards(g.alpha, on ? 1 : 0, GraphTime.Delta * 4);
             g.interactable = g.blocksRaycasts = g.alpha > 0.5f;
+            if (g.gameObject.activeSelf != g.alpha > 0) g.gameObject.SetActive(g.alpha > 0);
         }
 
         /// <summary>Which moment of the human era is under the camera, and who was alive then.</summary>
@@ -367,124 +325,93 @@ namespace Why.Figures
 
             yearUnderCamera = year;
             double now = DeepTime.NowYear;
-            int shown = VisibleRows;
-            List<Figure> alive = figures.Where(f => f.AliveIn(year, now))
-                .OrderByDescending(f => f.prominence).Take(shown).ToList();
-            panelYear.text = FormatYear(year);
-            for (int i = 0; i < MaxRows; i++)
+            List<Figure> alive = figures.Where(f => f.AliveIn(year, now)).OrderByDescending(f => f.prominence).Take(portraitLayout ? PortraitRows : MaxRows).ToList();
+            panelTitle.text = "Alive in " + FormatYear(year);
+            for (int i = 0; i < rows.Count; i++)
             {
-                Figure f = i < alive.Count ? alive[i] : null;
-                rowFigures[i] = f;
-                rows[i].gameObject.SetActive(f != null);
-                if (f == null) continue;
-                string civ = StateAt(f, year);
-                int age = (int)(year - f.born);
-                rowLabels[i].text =
-                    $"<b>{f.name}</b>  <color=#{UiFactory.Hex(GraphStyle.TextDim)}><size=85%>{civ}, age {age}</size></color>";
+                Row row = rows[i];
+                row.Figure = i < alive.Count ? alive[i] : null;
+                row.Button.gameObject.SetActive(row.Figure != null);
+                if (row.Figure == null) continue;
+                Figure f = row.Figure;
+                row.Mark.Show(f.role);
+                string age = portraitLayout ? "" : ", age " + (int)(year - f.born); // two people side by side leave no room for it
+                row.Label.text = $"{f.name}\n<size={TextSize}><color=#{UiFactory.Hex(Dim)}>{Roles.Word(f.role, f.id)}, {StateAt(f, year)}{age}</color></size>";
             }
+
+            PlaceBlock(panelRect, PanelWidth, HeaderHeight + (portraitLayout ? (alive.Count + 1) / 2 : alive.Count) * RowPitch + 6);
         }
 
-        /// <summary>Open the lens on a figure's lifetime and travel along it.</summary>
+        /// <summary>The bright lines round the followed life, in straight pieces (world space), and the names of the lives linked to it: all names keep clear of them.</summary>
+        public void KeepClearOf(List<(Vector3 a, Vector3 b)> pieces, List<(LabelSpec name, int life, float along)> names) => followed?.KeepClearOf(pieces, names, cardRect);
+
+        /// <summary>Opens the lens on a person's lifetime.</summary>
         public void Follow(Figure f)
         {
-            if (f == null || !Anchors.TryGet(f.AnchorKey, out Anchor a)) return;
+            if (f == null || followed == null || !lives.TryGetValue(f.id, out FamousLife life)) return;
             if (following == null) returnPreset = root.CurrentPreset;
-            // the card opens on the year shown (the moment a followed life had reached, or the year under the camera) and
-            // keeps it through the flight, until the glide starts at the birth
-            followYear = CardYear(f);
             following = f;
-
-            double now = DeepTime.NowYear;
-            double born = f.born, end = f.End(now);
-            double pad = Math.Max(12, (end - born) * 0.3);
-            ViewPreset p = new ViewPreset
+            double now = DeepTime.NowYear, around = Math.Max(AroundYears, (life.End - life.Born) * AroundShare);
+            followPreset = new ViewPreset
             {
-                Id = FollowView,
-                Title = f.name,
-                Subtitle = f.Years + (string.IsNullOrEmpty(f.role) ? "" : "  -  " + f.role),
-                YaOld = now - (born - pad),
-                YaNew = Math.Max(0, now - (end + pad)),
-                LogOffset = 1e5,
-                Length = 10,
-                RhoScale = 1.5f,
-                YScale = 2f,
-                StrataEmphasis = 0.12f,
-                TargetRho = a.Rho,
-                TargetY = a.Y,
-                Pitch = 42,
-                Distance = 5.5f
+                Id = StreamViews.Follow, Title = f.name, Subtitle = Roles.Word(f.role, f.id) + ", " + f.Years, YaOld = now - (life.Born - around),
+                YaNew = Math.Max(0, now - (life.End + around)), LogOffset = LensYears, RhoScale = 1.5f, YScale = 2.4f, StrataEmphasis = 0.12f, Pitch = 42
             };
-            root.Focus(p, 2.2f);
-            travelStart = GraphTime.Now + 2.3f;
-            followPreset = p;
-            glideFocusYearsAgo = p.Warp().FocusYearsAgo;
-            glideOrientation = ScreenLayout.OrientationVersion;
+            followed.Begin(life, !f.died.HasValue);
+            cardRect.gameObject.SetActive(true); // its texts can be measured only then
+            FillCard(); // before the framing, which keeps clear of it
+            Frame(followPreset, life);
+            root.Focus(followPreset, 2.2f);
 
-            List<IdRange> ids = new List<IdRange> { a.Ids };
+            List<IdRange> ids = new List<IdRange> { IdRange.Single(life.HighlightId) };
             foreach (Figure other in f.Influencers.Concat(f.Influenced))
             {
-                if (Anchors.TryGet(other.AnchorKey, out Anchor oa)) ids.Add(oa.Ids);
+                if (lives.TryGetValue(other.id, out FamousLife linked)) ids.Add(IdRange.Single(linked.HighlightId));
             }
 
             Highlighter.Set(ids.Take(8), GraphStyle.HighlightGlow, 0.65f);
-            FillCard(f, a);
-            FrameGlide(a); // after the card: in portrait the glide keeps clear of it
         }
 
         /// <summary>
-        /// Where the glide along the followed life runs. Landscape: the camera target follows the lifeline (see
-        /// <see cref="Travel"/>). Portrait: the turned view shows the life down the screen, the card covers the top,
-        /// so the current moment moves down the free part instead - from just under the card (birth) to just above
-        /// the legend (death) - and the camera travels only the share of the lifeline that does not fit there
-        /// (none when the whole life fits: it is then centered and the camera stays). Exact for the lifeline's
-        /// points, which lie on the target's height plane along the view.
+        /// Frames a life from its birth to its end across the part of the screen that the card leaves free, in the middle of that
+        /// part's height: exact at the height and place of the life's middle.
         /// </summary>
-        void FrameGlide(Anchor a)
+        void Frame(ViewPreset p, FamousLife life)
         {
-            CameraPose pose = followPreset.Pose();
-            glideOrigin = pose.Target;
-            glideShare = 1;
-            if (!ScreenLayout.IsPortrait) return;
+            Vector2 size = UiFactory.CanvasSize;
+            float left, right, y;
+            if (portraitLayout)
+            {
+                left = right = PortraitMargin + TallBeside;
+                y = 0.5f * (1 - 2 * (PortraitTop + cardRect.sizeDelta.y) / size.y + PortraitFoot);
+            }
+            else
+            {
+                left = Mathf.Min(WideBefore, 0.2f * size.x);
+                right = EdgeMargin + CardWidth + WideAfter;
+                y = 0;
+            }
 
-            // positions along the view (world units ahead of the framed target) under the preset's final warp
-            WarpState w = followPreset.Warp();
-            double now = DeepTime.NowYear;
-            Vector3 ahead = Quaternion.Euler(0, pose.Yaw, 0) * Vector3.forward;
-            float birth = AheadOf(pose.Target, ahead, a, now - following.born, w);
-            float death = AheadOf(pose.Target, ahead, a, now - following.End(now), w);
-            float focus = AheadOf(pose.Target, ahead, a, glideFocusYearsAgo, w);
+            p.Length = portraitLayout ? TallLength : WideLength;
+            p.FixedTarget = null;
+            WarpState w = p.Warp();
+            Vector3 outward = GraphWarp.NormalAt(DeepTime.Arc(w.FocusYearsAgo), w); // past on the left on a tall screen too
+            float yaw = Mathf.Atan2(outward.x, outward.z) * Mathf.Rad2Deg;
+            Vector3 a = life.Points[0], b = life.Points[life.Points.Length - 1];
+            a = GraphWarp.ToWorld(a.x, a.y, a.z, w);
+            b = GraphWarp.ToWorld(b.x, b.y, b.z, w);
+            Quaternion turn = Quaternion.Euler(0, yaw, 0);
+            Vector3 across = turn * Vector3.right, ahead = turn * Vector3.forward;
 
-            // the free band as distances ahead of the camera target (a point r ahead shows at
-            // y = r sin / ((distance + r cos) tan), solved for r)
-            float tan = Mathf.Tan(CameraRig.FieldOfView * 0.5f * Mathf.Deg2Rad);
-            float cardBottom = 1 - 2 * (PortraitTop + cardRect.sizeDelta.y) / Mathf.Max(UiFactory.CanvasSize.y, 1);
-            float top = AheadAtScreenY(Mathf.Max(cardBottom - GlideCardClearance, GlideBottom + 0.1f), pose, tan);
-            float bottom = AheadAtScreenY(GlideBottom, pose, tan);
-
-            // with the target at origin + drop + share (lifeline(year) - lifeline(focus)), the current moment shows
-            // (1 - share) ahead(year) + share focus - drop ahead of it: the birth at the top when the glide starts,
-            // the death at the bottom when it ends
-            float life = Mathf.Max(birth - death, 1e-4f);
-            glideShare = Mathf.Clamp01(1 - (top - bottom) / life);
-            float drop = glideShare > 0
-                ? (1 - glideShare) * birth + glideShare * focus - top
-                : (birth + death - top - bottom) * 0.5f;
-            glideOrigin += ahead * drop;
+            // a point r to the right and q ahead of the target shows at x = r / (depth tan aspect), y = q sin / (depth tan), its depth being distance + q cos
+            float tan = Mathf.Tan(CameraRig.FieldOfView * 0.5f * Mathf.Deg2Rad), wide = tan * size.x / size.y;
+            float sin = Mathf.Sin(p.Pitch * Mathf.Deg2Rad), cos = Mathf.Cos(p.Pitch * Mathf.Deg2Rad), q = y * tan / (sin - y * tan * cos);
+            float depth = Vector3.Dot(b - a, across) * size.x / (2 * (size.x - left - right) * wide);
+            p.Distance = depth / (1 + q * cos);
+            p.FixedTarget = 0.5f * (a + b) - across * ((left - right) / size.x * wide * depth) - ahead * (q * p.Distance);
+            p.FixedYaw = yaw;
+            p.PortraitWidth = 0;
         }
-
-        /// <summary>World units ahead (along the view) of the target at which a point of the followed lifeline lies.</summary>
-        static float AheadOf(Vector3 target, Vector3 ahead, Anchor a, double yearsAgo, WarpState w) =>
-            Vector3.Dot(GraphWarp.ToWorld(DeepTime.Arc(Math.Max(yearsAgo, 1e-6)), a.Y, a.Rho, w) - target, ahead);
-
-        /// <summary>How far ahead of a pose's target (on its height plane) a point shows at normalized device y.</summary>
-        static float AheadAtScreenY(float y, CameraPose pose, float tan)
-        {
-            float sin = Mathf.Sin(pose.Pitch * Mathf.Deg2Rad), cos = Mathf.Cos(pose.Pitch * Mathf.Deg2Rad);
-            return y * tan * pose.Distance / (sin - y * tan * cos);
-        }
-
-        /// <summary>The lens that follows a life (not a view of its own: the panel keeps the view's default under it).</summary>
-        const string FollowView = "figure";
 
         /// <summary>
         /// The state a figure lived in in a year: their own where their stream does not name it (<see cref="OwnStates"/>),
@@ -502,168 +429,108 @@ namespace Why.Figures
             }
 
             if (own != null) return own;
-            return world != null && world.ById.TryGetValue(f.civ, out Civ c) ? Humans.Bands.BandAnnotations.NameAt(c, year) : f.civ;
+            return world != null && world.ById.TryGetValue(f.civ, out Civ c) ? StreamNames.NameIn(c, year, DeepTime.NowYear) : f.civ;
         }
 
-        /// <summary>
-        /// The year the card is for, kept within the followed life: while the follow drives the camera,
-        /// <see cref="followYear"/> (a row chosen in 1914 opens the card on 1914, and the glide then carries it from birth
-        /// to death, in portrait too, where the year under the camera trails the moment: Freud's would end on 1914's
-        /// Austria-Hungary, not Britain); otherwise the year under the camera.
-        /// </summary>
-        double CardYear(Figure f)
+        /// <summary>The card's line under the name: the years, the role and the state of the year the light has reached.</summary>
+        string Meta() => following.Years + "  ·  " + Roles.Word(following.role, following.id) + "  ·  " + cardState;
+
+        void FollowState()
         {
-            double now = DeepTime.NowYear, year = followYear;
-            if (double.IsNaN(year))
-            {
-                GraphWarp.Inverse(root.Rig.Pose.Target, out float u, out float _);
-                year = now - DeepTime.YearsAgo(u);
-            }
-
-            if (double.IsNaN(year)) year = f.End(now);
-            return Math.Max(f.born, Math.Min(f.End(now), year));
-        }
-
-        /// <summary>The card's line under the name: the years, the state of the year shown and the role.</summary>
-        static string CardMeta(Figure f, string state) =>
-            f.Years + "  |  " + state + (string.IsNullOrEmpty(f.role) ? "" : "  |  " + f.role);
-
-        /// <summary>While a life is followed, the card's state follows the year it is for (<see cref="CardYear"/>).</summary>
-        void FollowCardState()
-        {
-            string state = StateAt(following, CardYear(following));
+            string state = StateAt(following, followed.Moment);
             if (state == cardState) return;
             cardState = state;
-            cardMeta.text = CardMeta(following, state);
+            cardMeta.text = Meta();
         }
 
-        void FillCard(Figure f, Anchor a)
+        /// <summary>Fills the card and sizes it to what it holds: who they are, one sentence, and the people they are linked to.</summary>
+        void FillCard()
         {
-            // the state of the year the card is for, as the rows name it (Stalin's Russia in 1914, his Soviet Union in
-            // 1940); FollowCardState keeps it current as the glide moves along the life
-            cardState = StateAt(f, CardYear(f));
+            Figure f = following;
+            cardState = StateAt(f, followed.Moment);
+            cardMark.Show(f.role);
             cardName.text = f.name;
-            cardMeta.text = CardMeta(f, cardState);
-            cardBlurb.text = f.blurb ?? a.Blurb ?? "";
+            cardMeta.text = Meta();
+            sentence = f.blurb ?? "";
+            cardSentence.text = sentence;
 
-            foreach (Button b in linkButtons) Destroy(b.gameObject);
-            linkButtons.Clear();
+            float width = portraitLayout ? UiFactory.CanvasSize.x - 2 * PortraitMargin : CardWidth, inner = width - 2 * Pad, y = 14;
+            float nameWidth = HudKit.Measure(cardName, f.name).x;
+            if (nameWidth + 26 + ButtonWidth > inner + 6) y += ButtonHeight + 4; // the button stands over a long name
+            HudKit.PlaceTopLeft(cardMark.rectTransform, Pad, y + 6, Vector2.one * (MarkSize + 3));
+            HudKit.PlaceTopLeft(cardName.rectTransform, Pad + 27, y, new Vector2(nameWidth, 30));
+            y += 36;
+            HudKit.PlaceTopLeft(cardMeta.rectTransform, Pad, y, new Vector2(inner, 20));
+            y += 28;
 
-            if (!portraitLayout)
+            // while the pointer is on a linked person, the sentence says what one gave the other: room for the longest of them
+            float height = HudKit.Measure(cardSentence, sentence, inner).y;
+            foreach (Figure other in f.Influencers) height = Mathf.Max(height, HudKit.Measure(cardSentence, f.Note(other) ?? "", inner).y);
+            foreach (Figure other in f.Influenced) height = Mathf.Max(height, HudKit.Measure(cardSentence, other.Note(f) ?? "", inner).y);
+            HudKit.PlaceTopLeft(cardSentence.rectTransform, Pad, y, new Vector2(inner, height));
+            y += height + 12;
+
+            foreach (Row link in links) Destroy(link.Button.gameObject);
+            foreach (GameObject header in linkHeaders) Destroy(header);
+            links.Clear();
+            linkHeaders.Clear();
+            float by = AddLinks("Shaped by", f.Influencers, other => f.Note(other), 0, y);
+            float of = AddLinks("Shaped", f.Influenced, other => other.Note(f), portraitLayout && f.Influencers.Count > 0 ? 0.5f : 0, portraitLayout || f.Influencers.Count == 0 ? y : by + 6);
+            PlaceBlock(cardRect, CardWidth, Mathf.Max(by, of) + 10);
+        }
+
+        /// <summary>The people on one side of the links, under each other (in portrait in one half of the card); returns where they end.</summary>
+        float AddLinks(string header, List<Figure> people, Func<Figure, string> note, float from, float y)
+        {
+            if (people.Count == 0) return y;
+            float width = portraitLayout ? UiFactory.CanvasSize.x - 2 * PortraitMargin : CardWidth, share = portraitLayout ? 0.5f : 1;
+            TextMeshProUGUI title = HudKit.Line(cardRect, "Header", header, TextSize, Dim);
+            HudKit.PlaceTopLeft(title.rectTransform, from * width + Pad, y, new Vector2(share * width, LinkHeader));
+            linkHeaders.Add(title.gameObject);
+            y += LinkHeader - 4;
+            foreach (Figure other in people)
             {
-                // one column filling the bottom of the card from the top of its links area down
-                float y = 0;
-                AddLinkHeader("SHAPED BY", 0, 1, ref y, f.Influencers.Count);
-                foreach (Figure other in f.Influencers.Take(4)) AddLink(other, f.Note(other), 0, 1, ref y);
-                AddLinkHeader("SHAPED", 0, 1, ref y, f.Influenced.Count);
-                foreach (Figure other in f.Influenced.Take(4)) AddLink(other, other.Note(f), 0, 1, ref y);
-                return;
+                Row link = AddRow(cardRect);
+                link.Figure = other;
+                link.Label.text = other.name;
+                link.Mark.Show(other.role);
+                link.Mark.rectTransform.Place(new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(18, 0), Vector2.one * MarkSize);
+                Place(link.Button, from, share, y, LinkHeight);
+                string said = note(other);
+                if (!string.IsNullOrEmpty(said)) link.Button.gameObject.AddComponent<Pointed>().Changed = on => cardSentence.text = on ? said : sentence;
+                links.Add(link);
+                y += LinkHeight + 2;
             }
 
-            // portrait: as tall as its content, the two link lists side by side under the blurb
-            const float inset = 18f, pad = 12f;
-            float inner = UiFactory.CanvasSize.x - 2 * PortraitMargin - 2 * inset;
-            float blurbHeight = cardBlurb.text.Length > 0 ? cardBlurb.GetPreferredValues(cardBlurb.text, inner, 0).y : 0;
-            float linksTop = 96 + blurbHeight + 10;
-            float left = 0, right = 0;
-            AddLinkHeader("SHAPED BY", 0, 0.5f, ref left, f.Influencers.Count);
-            foreach (Figure other in f.Influencers.Take(4)) AddLink(other, f.Note(other), 0, 0.5f, ref left);
-            AddLinkHeader("SHAPED", 0.5f, 1, ref right, f.Influenced.Count);
-            foreach (Figure other in f.Influenced.Take(4)) AddLink(other, other.Note(f), 0.5f, 1, ref right);
-            float linksHeight = Mathf.Max(left, right);
-
-            TopSheet(cardRect, Mathf.Ceil(linksTop + linksHeight + pad));
-            cardLinks.anchorMin = new Vector2(0, 1);
-            cardLinks.anchorMax = new Vector2(1, 1);
-            cardLinks.pivot = new Vector2(0.5f, 1);
-            cardLinks.offsetMin = new Vector2(pad, 0);
-            cardLinks.offsetMax = new Vector2(-pad, 0);
-            cardLinks.anchoredPosition = new Vector2(0, -linksTop);
-            cardLinks.sizeDelta = new Vector2(-2 * pad, linksHeight);
+            return y;
         }
 
-        void AddLinkHeader(string text, float x0, float x1, ref float y, int count)
+        /// <summary>The screen flipped and the root has framed the view as it was: the life is framed again for the new shape.</summary>
+        void OnOrientationChanged()
         {
-            if (count == 0) return;
-            Button header = UiFactory.Button(cardLinks, "Header", text, 11, null);
-            header.interactable = false;
-            header.GetComponent<Image>().color = Color.clear;
-            PlaceLink(header, x0, x1, ref y, LinkHeaderHeight);
-            TextMeshProUGUI t = header.GetComponentInChildren<TextMeshProUGUI>();
-            t.alignment = TextAlignmentOptions.MidlineLeft;
-            t.color = GraphStyle.TextDim;
-            t.characterSpacing = 4;
+            if (following == null) return;
+            Layout();
+            GraphWarp.AnimateTo(followPreset.Warp(), GraphRoot.ReframeSeconds);
+            root.Rig.FlyTo(followPreset.Pose(), GraphRoot.ReframeSeconds);
         }
 
-        void AddLink(Figure other, string note, float x0, float x1, ref float y)
+        /// <summary>Another view was chosen: the life is let go where it is.</summary>
+        void OnFocusChanged(ViewPreset preset)
         {
-            Button b = UiFactory.Button(cardLinks, "Link", "", 13, () => Follow(other));
-            TextMeshProUGUI t = b.GetComponentInChildren<TextMeshProUGUI>();
-            t.alignment = TextAlignmentOptions.MidlineLeft;
-            t.richText = true;
-            t.text = $"<b>{other.name}</b>" + (string.IsNullOrEmpty(note)
-                ? ""
-                : $"  <color=#{UiFactory.Hex(GraphStyle.TextDim)}><size=85%>{note}</size></color>");
-            t.overflowMode = TextOverflowModes.Ellipsis;
-            PlaceLink(b, x0, x1, ref y, LinkRowHeight);
+            if (following != null && preset != followPreset) LetGo();
         }
 
-        /// <summary>A link row spanning [x0, x1] of the links area's width, yFromTop down from its top edge.</summary>
-        void PlaceLink(Button b, float x0, float x1, ref float yFromTop, float height)
+        void LetGo()
         {
-            RectTransform rt = (RectTransform)b.transform;
-            rt.anchorMin = new Vector2(x0, 1);
-            rt.anchorMax = new Vector2(x1, 1);
-            rt.pivot = new Vector2(0.5f, 1);
-            rt.anchoredPosition = new Vector2(0, -yFromTop);
-            rt.sizeDelta = new Vector2(x1 - x0 < 1 ? -LinkGap * 2 : 0, height);
-            yFromTop += height + LinkGap;
-            linkButtons.Add(b);
+            if (following == null) return;
+            following = null;
+            followed.End();
+            Highlighter.Clear();
         }
-
-        /// <summary>After the lens opens, glide the camera along the life from birth to death.</summary>
-        void Travel()
-        {
-            // once the user steers, the card names the year under the camera (CardYear), during the glide or after it
-            if (root.Rig.UserActive) followYear = double.NaN;
-            if (following == null || travelStart < 0 || GraphTime.Now < travelStart) return;
-            if (root.Rig.UserActive)
-            {
-                travelStart = -1; // the user took the wheel
-                return;
-            }
-
-            // the view is about to re-frame, or re-framing, for a new screen shape (see OnOrientationChanged)
-            if (GraphTime.Now < travelHold || glideOrientation != ScreenLayout.OrientationVersion) return;
-
-            if (!Anchors.TryGet(following.AnchorKey, out Anchor a)) return;
-            float t = Mathf.Clamp01((GraphTime.Now - travelStart) / TravelSeconds);
-            float e = t * t * (3 - 2 * t);
-            double now = DeepTime.NowYear;
-            double year = following.born + (following.End(now) - following.born) * e;
-            followYear = year; // the moment the card names: in portrait the target below is not on it
-            Vector3 target = LifelineAt(a, now - year);
-            if (ScreenLayout.IsPortrait)
-            {
-                // the turned view shows the life down the screen: glide part of the way, clear of the card (FrameGlide)
-                target = glideOrigin + (target - LifelineAt(a, glideFocusYearsAgo)) * glideShare;
-            }
-
-            CameraPose pose = root.Rig.Pose;
-            pose.Target = Vector3.Lerp(pose.Target, target, 0.08f);
-            root.Rig.SetPose(pose);
-            if (t >= 1) travelStart = -1;
-        }
-
-        /// <summary>A point of the followed lifeline (its anchor's height and relevance) under the current warp.</summary>
-        static Vector3 LifelineAt(Anchor a, double yearsAgo) => GraphWarp.ToWorld(DeepTime.Arc(Math.Max(yearsAgo, 1e-6)), a.Y, a.Rho);
 
         void StopFollowing()
         {
-            following = null;
-            followYear = double.NaN;
-            travelStart = -1;
-            Highlighter.Clear();
+            LetGo();
             if (returnPreset != null) root.Focus(returnPreset, 2f);
         }
 

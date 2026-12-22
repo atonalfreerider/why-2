@@ -2,39 +2,61 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using Newtonsoft.Json;
+using TMPro;
 using UnityEngine;
 
 namespace Why.Humans.Lives
 {
+    /// <summary>One famous life as it is drawn: from the bright point of its birth along its own lane to the ember of its end.</summary>
+    public sealed class FamousLife
+    {
+        public string Id, Name, Role, Years, Blurb;
+        public int HighlightId, Row, Tier;
+        public bool Woman, Ended;
+        public float Prominence;
+        public double Born, End;
+
+        /// <summary>The life in even steps of time (<see cref="FigureLines.Steps"/> points, data space), and the years ago of each.</summary>
+        public Vector3[] Points;
+
+        public float[] YearsAgo;
+
+        /// <summary>The life's name; null for one that is followed without a name.</summary>
+        public LabelSpec Label;
+
+        /// <summary>Always stands out, as the example the others are read by.</summary>
+        public bool Followed;
+
+        /// <summary>False when the drawing begins later than the life: no point of birth, and no name beside it.</summary>
+        public bool BornHere = true;
+
+        /// <summary>Further bright points along the life (0 its beginning .. 1 its end); may be null.</summary>
+        public float[] Marks;
+
+        /// <summary>How strong the line is at each of <see cref="Points"/> (0..1); null: the same all along.</summary>
+        public float[] Strength;
+    }
+
     /// <summary>
-    /// Famous historical figures (figures.json) as highlighted lifelines inside their civilization's band
-    /// (worker thread). Each is drawn from birth to death (or to the present) the way the statistical lives
-    /// are, but bright enough to bloom: a status curve from <see cref="SmvModel"/> with a base and wealth
-    /// that grow with prominence, kept near the top of the ranking (close to the band center) so it stays
-    /// visible among the crowd. Before its stream appears (Franklin before the United States, Murasaki
-    /// Shikibu before Japan is a stream of its own) a figure lives in the stream's first parent.
+    /// The famous lives (figures.json) inside their streams (worker thread). Each runs from birth to death, or to the present,
+    /// on a lane of its own: women west of the stream's middle, men east of it, the most prominent nearest the middle, and no
+    /// two that lived at the same time on one lane. Its height is <see cref="SmvModel"/>'s curve with a base and wealth that
+    /// grow with prominence. Before its stream appears (Franklin before the United States, Murasaki Shikibu before Japan is a
+    /// stream of its own) a life runs in the stream's first parent.
     ///
-    /// Registers "figure:&lt;id&gt;" anchors and a name label at each figure's peak, and records every drawn
-    /// lifeline in <see cref="Paths"/>.
+    /// Registers "figure:&lt;id&gt;" anchors, a label "Name, role" at each birth, and records every drawn life in
+    /// <see cref="Paths"/>. The points of the lives (birth, role, end) are drawn by <see cref="FamousLives"/>.
     /// </summary>
     public sealed class FigureLines
     {
-        const double StepYears = 1;
+        /// <summary>Points kept of each life for its moving points and the pointer.</summary>
+        public const int Steps = 96;
 
         /// <summary>Longer lives are data errors (a missing death year read as 0, say) and are skipped.</summary>
         const double MaxLifeYears = 125;
 
         /// <summary>Figure ids of a civ end where its lifeline ids begin (<see cref="GraphIds"/>).</summary>
         const int MaxFiguresPerCiv = GraphIds.CivLifelineBase - GraphIds.CivFigureBase;
-
-        // look: bright, wide, blooming
-        const float WidthPx = 2f;
-        const float ChildWidthPx = 1.4f;
-        const float WidthWorld = 0.0012f;
-        const float Intensity = 3.5f;
-        const float ChildIntensity = 1.8f;
-        const float Alpha = 0.95f;
-        const float ChildAlpha = 0.6f;
 
         // status: base = min(10, 6 + 0.4 x prominence), wealth = prominence / 10
         const float BaseValue = 6f;
@@ -43,29 +65,48 @@ namespace Why.Humans.Lives
         const float DefaultProminence = 5f;
         const int DefaultTier = 2;
 
-        // near the top of the ranking: the most prominent closest to the center
-        const float OffsetNear = 0.1f;
-        const float OffsetFar = 0.3f;
-        const float OffsetJitter = 0.04f;
+        /// <summary>The lanes on each side (shares of the envelope), and the years two lives on one lane stay apart.</summary>
+        const int Lanes = 6;
 
-        static readonly float[] TierPriority = { 36f, 18f, 6f };
-        static readonly float[] TierSize = { 13f, 12f, 11f };
+        const float FirstLane = 0.14f, LanePitch = 0.155f;
+        const double LaneApartYears = 8;
 
-        public readonly LineMeshBuilder Lines = new LineMeshBuilder(24_000);
+        /// <summary>
+        /// A name stands under its life, which rises away from it: the role's shape under the point of birth, the name beside
+        /// that (px at 1080p).
+        /// </summary>
+        public static readonly Vector2 RoleOffset = new Vector2(0, -17), NameOffset = new Vector2(14, -17);
+
+        /// <summary>The model's steps (a birth, the start of adult life) are drawn as slopes this many years wide on each side.</summary>
+        const double SmoothYears = 6;
+
+        /// <summary>Looks to each side for that: enough that the jump into adulthood is a curve, not a flight of stairs.</summary>
+        const int SmoothLooks = 12;
+
+        const float NamePriority = 36f;
+        static readonly float[] TierSize = { 15f, 14f, 14f };
+
+        /// <summary>The names' plates: thin enough to see the stream through, dark enough to read on it.</summary>
+        static readonly Color Plate = new Color(0.008f, 0.016f, 0.05f, 0.55f);
+
+        /// <summary>Every drawn life, by the row of <see cref="FamousLife.Row"/>.</summary>
+        public readonly List<FamousLife> Lives = new List<FamousLife>();
 
         /// <summary>Every drawn figure's lifeline by year, for modules that follow or connect figures.</summary>
         public readonly FigurePaths Paths = new FigurePaths();
 
         /// <summary>Figures drawn / skipped (unknown stream, no band during their life, or implausible dates).</summary>
-        public int Drawn { get; private set; }
+        public int Drawn => Lives.Count;
 
         public int Skipped { get; private set; }
 
         readonly HumanWorld world;
         readonly CivLives[] streams;
-        readonly List<LinePoint> pts = new List<LinePoint>(128);
         readonly List<double> pathYears = new List<double>(128);
         readonly List<Vector3> pathPoints = new List<Vector3>(128);
+
+        /// <summary>The lives already placed on each stream's side and lane.</summary>
+        readonly Dictionary<int, List<(double from, double to)>> lanes = new Dictionary<int, List<(double, double)>>();
 
         sealed class FigureDto
         {
@@ -74,6 +115,9 @@ namespace Why.Humans.Lives
             public double? born, died;
             public float? prominence;
             public int? tier;
+
+            [JsonIgnore] public Civ Civ;
+            [JsonIgnore] public int Index;
         }
 
         sealed class FigureFile
@@ -110,84 +154,133 @@ namespace Why.Humans.Lives
 
             if (file?.figures == null) return;
             Dictionary<string, int> perCiv = new Dictionary<string, int>();
+            List<FigureDto> order = new List<FigureDto>();
             foreach (FigureDto f in file.figures)
             {
                 if (f == null || string.IsNullOrEmpty(f.id) || string.IsNullOrEmpty(f.civ)) continue;
+
                 // the k-th figure of a stream keeps its id whether or not earlier ones could be drawn
-                perCiv.TryGetValue(f.civ, out int k);
-                perCiv[f.civ] = k + 1;
-                if (f.born.HasValue && k < MaxFiguresPerCiv && world.ById.TryGetValue(f.civ, out Civ civ) &&
-                    Draw(f, f.born.Value, civ, k, addLabel))
-                {
-                    Drawn++;
-                }
-                else
-                {
-                    Skipped++;
-                }
+                perCiv.TryGetValue(f.civ, out f.Index);
+                perCiv[f.civ] = f.Index + 1;
+                if (f.born.HasValue && f.Index < MaxFiguresPerCiv && world.ById.TryGetValue(f.civ, out f.Civ)) order.Add(f);
+                else Skipped++;
+            }
+
+            // the most prominent choose their lanes first
+            order.Sort((a, b) =>
+            {
+                int c = (b.prominence ?? DefaultProminence).CompareTo(a.prominence ?? DefaultProminence);
+                return c != 0 ? c : string.CompareOrdinal(a.id, b.id);
+            });
+            foreach (FigureDto f in order)
+            {
+                if (!Draw(f, addLabel)) Skipped++;
             }
         }
 
-        bool Draw(FigureDto f, double born, Civ civ, int k, Action<LabelSpec> addLabel)
+        bool Draw(FigureDto f, Action<LabelSpec> addLabel)
         {
-            double now = world.NowYear;
+            double now = world.NowYear, born = f.born.Value;
             double end = f.died ?? now; // the living run into the present moment
             if (end <= born || end - born > MaxLifeYears) return false;
 
             bool male = string.Equals(f.gender, "m", StringComparison.OrdinalIgnoreCase);
-            float side = male ? 1f : -1f;
             float prominence = Mathf.Clamp(f.prominence ?? DefaultProminence, 1f, MaxProminence);
-            float baseValue = Mathf.Min(10f, BaseValue + BasePerProminence * prominence);
-            float wealth = prominence / MaxProminence;
-            float jitter = ((k * 0.618034f) % 1f - 0.5f) * OffsetJitter;
-            float share = Mathf.Lerp(OffsetNear, OffsetFar, 1f - (prominence - 1f) / (MaxProminence - 1f)) + jitter;
-            int id = GraphIds.Figure(civ.Index, k);
-
-            float peakValue = -1f;
-            Vector3 peak = Vector3.zero;
-            pts.Clear();
-            pathYears.Clear();
-            pathPoints.Clear();
-            int steps = Math.Max(1, (int)Math.Ceiling((end - born) / StepYears));
-            for (int i = 0; i <= steps; i++)
+            float baseValue = Mathf.Min(10f, BaseValue + BasePerProminence * prominence), wealth = prominence / MaxProminence;
+            float offset = (male ? 1f : -1f) * (FirstLane + LanePitch * Lane(f.Civ, male, born, end));
+            int tier = Mathf.Clamp(f.tier ?? DefaultTier, 1, 3);
+            FamousLife life = new FamousLife
             {
-                double t = Math.Min(end, born + i * StepYears);
-                if (!Locate(civ, t, out float u, out float center, out float envWomen, out float envMen))
+                Id = f.id, Name = ShortName(string.IsNullOrEmpty(f.name) ? f.id : f.name), Role = f.role,
+                Years = Years(born, f.died), Blurb = f.blurb, HighlightId = GraphIds.Figure(f.Civ.Index, f.Index),
+                Row = Lives.Count, Tier = tier, Woman = !male, Ended = f.died.HasValue, Prominence = prominence,
+                Born = born, End = end, Points = new Vector3[Steps], YearsAgo = new float[Steps]
+            };
+
+            bool At(double year, out Vector3 data)
+            {
+                data = default;
+                if (!Locate(f.Civ, year, out float u, out float center, out float envWomen, out float envMen)) return false;
+                data = new Vector3(u, 0, center + offset * (male ? envMen : envWomen));
+                float height = 0, weight = 0;
+                for (int k = -SmoothLooks; k <= SmoothLooks; k++)
                 {
-                    Flush(id); // outside every band: a gap, if the figure outlived its stream or came early
-                    continue;
+                    double t = year + k * SmoothYears / SmoothLooks;
+                    if (t < born || t > end) continue;
+                    float age = (float)(t - born), w = SmoothLooks + 1 - Math.Abs(k);
+                    height += w * SmvModel.Height(SmvModel.Value(male, baseValue, age, false, 0, wealth), age);
+                    weight += w;
                 }
 
-                float age = (float)(t - born);
-                bool adult = age >= SmvModel.AdultAge;
-                float value = SmvModel.Value(male, baseValue, age, false, 0, wealth);
-                float env = male ? envMen : envWomen;
-                float offset = adult ? share * env : CivLives.ChildSpread * age / SmvModel.AdultAge * env;
-                Vector3 data = new Vector3(u, SmvModel.Height(value, age), center + side * offset);
-                Color32 tint = male ? LifelineMeshes.MenTint : LifelineMeshes.WomenTint;
-                tint.a = (byte)((adult ? Alpha : ChildAlpha) * 255f);
-                pts.Add(new LinePoint(data, tint, adult ? WidthPx : ChildWidthPx, WidthWorld,
-                    adult ? Intensity : ChildIntensity));
-                pathYears.Add(t);
-                pathPoints.Add(data);
-                if (value > peakValue)
-                {
-                    peakValue = value;
-                    peak = data;
-                }
+                data.y = height / Mathf.Max(weight, 1e-3f);
+                return true;
             }
 
-            Flush(id);
-            if (peakValue < 0) return false;
+            pathYears.Clear();
+            pathPoints.Clear();
+            int steps = Math.Max(2, (int)Math.Ceiling(end - born));
+            for (int i = 0; i <= steps; i++)
+            {
+                double year = Math.Min(end, born + i);
+                if (!At(year, out Vector3 data)) continue; // outside every band: the figure outlived its stream or came early
+                pathYears.Add(year);
+                pathPoints.Add(data);
+            }
+
+            if (pathPoints.Count < 2) return false;
             Paths.Add(f.id, pathYears, pathPoints);
-            Register(f, born, id, peak, addLabel);
+
+            // even steps through the part of the life that is drawn
+            double from = pathYears[0], to = pathYears[pathYears.Count - 1];
+            for (int i = 0; i < Steps; i++)
+            {
+                double year = from + (to - from) * i / (Steps - 1);
+                Paths.TryGetPoint(f.id, year, out life.Points[i]);
+                life.YearsAgo[i] = (float)Math.Max(now - year, 1e-3);
+            }
+
+            Vector3 peak = pathPoints[0];
+            foreach (Vector3 p in pathPoints)
+            {
+                if (p.y > peak.y) peak = p;
+            }
+
+            Lives.Add(life);
+            Register(life, f, peak, addLabel);
             return true;
         }
 
-        void Flush(int id)
+        /// <summary>
+        /// The free lane nearest the middle of the stream for a life of these years, or the one where it shares the fewest
+        /// years with others when all are taken.
+        /// </summary>
+        int Lane(Civ civ, bool male, double born, double end)
         {
-            if (pts.Count >= 2) Lines.AddPolyline(pts, id);
-            pts.Clear();
+            int best = 0;
+            double least = double.MaxValue;
+            for (int lane = 0; lane < Lanes; lane++)
+            {
+                double shared = 0;
+                foreach ((double from, double to) in Placed(civ, male, lane))
+                {
+                    shared += Math.Max(0, Math.Min(end, to) - Math.Max(born, from) + LaneApartYears);
+                }
+
+                if (shared >= least) continue;
+                least = shared;
+                best = lane;
+                if (shared <= 0) break;
+            }
+
+            Placed(civ, male, best).Add((born, end));
+            return best;
+        }
+
+        List<(double from, double to)> Placed(Civ civ, bool male, int lane)
+        {
+            int key = (civ.Index * 2 + (male ? 1 : 0)) * Lanes + lane;
+            if (!lanes.TryGetValue(key, out List<(double, double)> list)) lanes[key] = list = new List<(double, double)>();
+            return list;
         }
 
         /// <summary>Clock arc, band center and envelope of the figure's stream at a moment, or of the first parent alive then.</summary>
@@ -225,50 +318,74 @@ namespace Why.Humans.Lives
         /// <summary>The simulated stream of a civ (null if it has none).</summary>
         CivLives Stream(Civ civ) => civ.Index >= 0 && civ.Index < streams.Length ? streams[civ.Index] : null;
 
-        void Register(FigureDto f, double born, int id, Vector3 peak, Action<LabelSpec> addLabel)
+        void Register(FamousLife life, FigureDto f, Vector3 peak, Action<LabelSpec> addLabel)
         {
-            int tier = Mathf.Clamp(f.tier ?? DefaultTier, 1, 3);
-            string name = string.IsNullOrEmpty(f.name) ? f.id : f.name;
             Anchor anchor = new Anchor
             {
                 Key = "figure:" + f.id,
-                Label = name + " (" + Years(born, f.died) + ")",
+                Label = (string.IsNullOrEmpty(f.name) ? f.id : f.name) + " (" + life.Years + ")",
                 Blurb = f.blurb,
                 Level = GraphLevel.Humans,
-                YearsAgo = world.NowYear - born,
-                EndYearsAgo = f.died.HasValue ? Math.Max(0, world.NowYear - f.died.Value) : 0,
+                YearsAgo = YearsAgo(life.Born),
+                EndYearsAgo = f.died.HasValue ? Math.Max(0, YearsAgo(f.died.Value)) : 0,
                 Y = peak.y,
                 Rho = peak.z,
-                Ids = IdRange.Single(id),
-                Tier = tier
+                Ids = IdRange.Single(life.HighlightId),
+                Tier = life.Tier
             };
             Anchors.Register(anchor);
 
-            addLabel(new LabelSpec
+            life.Label = new LabelSpec
             {
-                Text = name,
-                Data = peak,
-                Priority = TierPriority[tier - 1],
-                Rank = Mathf.Clamp(f.prominence ?? DefaultProminence, 1f, MaxProminence),
-                SizePx = TierSize[tier - 1],
-                Color = GraphStyle.Text,
-                PixelOffset = new Vector2(5, 8),
+                Text = Title(life),
+                Data = life.Points[0],
+                Priority = NamePriority,
+                Rank = life.Prominence,
+                SizePx = TierSize[life.Tier - 1],
+                Color = Color.white,
+                Align = TextAlignmentOptions.Left,
+                PixelOffset = NameOffset,
+                Plate = Plate,
                 AnchorKey = anchor.Key,
                 Ids = anchor.Ids,
-                Candidates = tier == 1 // the most prominent names try the four candidate places, with a leader, before they hide
-            });
+                Hidden = true
+            };
+            addLabel(life.Label);
         }
 
-        /// <summary>"1809-1865", "100-44 BCE", "63 BCE-14 CE", "b. 1961" (negative years are BCE).</summary>
+        /// <summary>Years ago of a year as figures.json counts it, straight from 1 BCE (-1) to 1 CE; the clock counts a year 0 between.</summary>
+        double YearsAgo(double year) => world.NowYear - (year < 0 ? year + 1 : year);
+
+        /// <summary>"Marie Curie, scientist", the role quieter than the name.</summary>
+        static string Title(FamousLife life)
+        {
+            string word = Roles.Word(life.Role, life.Id);
+            return word.Length == 0 ? life.Name : life.Name + "<color=#A9BEF2>, " + word + "</color>";
+        }
+
+        /// <summary>
+        /// A name as short as it is known: without what figures.json adds in brackets, or the added name itself where it is the
+        /// better known one ("the Buddha"). Cleopatra needs no number.
+        /// </summary>
+        static string ShortName(string name)
+        {
+            if (name == "Cleopatra VII") return "Cleopatra";
+            int open = name.IndexOf(" (", StringComparison.Ordinal), close = name.IndexOf(')');
+            if (open <= 0 || close < open) return name;
+            string added = name.Substring(open + 2, close - open - 2);
+            return added.StartsWith("the ", StringComparison.Ordinal) ? "The " + added.Substring(4) : name.Substring(0, open);
+        }
+
+        /// <summary>"1809 to 1865", "100 to 44 BCE", "63 BCE to 14 CE", "born 1961" (negative years are BCE).</summary>
         public static string Years(double born, double? died)
         {
             CultureInfo c = CultureInfo.InvariantCulture;
             string Year(double y) => Math.Abs(Math.Round(y)).ToString("0", c);
-            if (!died.HasValue) return "b. " + Year(born) + (born < 0 ? " BCE" : "");
+            if (!died.HasValue) return "born " + Year(born) + (born < 0 ? " BCE" : "");
             double d = died.Value;
-            if (born < 0 && d < 0) return Year(born) + "-" + Year(d) + " BCE";
-            if (born < 0) return Year(born) + " BCE-" + Year(d) + " CE";
-            return Year(born) + "-" + Year(d);
+            if (born < 0 && d < 0) return Year(born) + " to " + Year(d) + " BCE";
+            if (born < 0) return Year(born) + " BCE to " + Year(d) + " CE";
+            return Year(born) + " to " + Year(d);
         }
     }
 }

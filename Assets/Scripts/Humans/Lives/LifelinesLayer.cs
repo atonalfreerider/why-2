@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Threading.Tasks;
 using UnityEngine;
+using Why.Humans.Bands;
 using Debug = UnityEngine.Debug;
 
 namespace Why.Humans.Lives
@@ -10,45 +11,47 @@ namespace Why.Humans.Lives
     /// BLUE layer, the people inside the civilization streams. Every stream (prehistoric humanity included)
     /// carries a statistical population drawn as lifelines: born in proportion to the stream's births, living
     /// a lifespan from the era's life table (men also die in the stream's wars), rising and falling with
-    /// modeled social market value, women on the inner side of the band and men on the outer side. The
-    /// outline of the lines is the gender-separated population curve, drawn as a faint line per sex.
-    /// Famous historical figures are bright lifelines among them. (The United States from 1950 is simulated
-    /// in detail by the smv layer; this layer draws only US lives that end before 1950.)
+    /// modeled social market value, women on the inner side of the band and men on the outer side.
+    /// The famous are white lives among them (<see cref="FigureLines"/>, <see cref="FamousLives"/>). (The United States from
+    /// 1950 is simulated in detail by the smv layer; this layer draws only US lives that end before 1950.)
     ///
     /// Level of detail: lifelines would be noise at overview scale, so the coarse tier (each line N people)
     /// fades in for the human-scale presets or once lifelines are readable on screen (<see cref="LifelineLod"/>),
     /// and the half and quarter tiers (N / 2, N / 4 people per line) add the lines between as soon as those
     /// would stand apart. Lines are additive, so every tier dims a little as denser ones join and the crowd keeps
     /// its brightness instead of blooming into a blob. The two denser meshes are built in the background after
-    /// Prepare and uploaded when first needed or once the view is idle, so they never cost load time. Figures are
-    /// always drawn, brighter where humans are the subject.
+    /// Prepare and uploaded when first needed or once the view is idle, so they never cost load time. The famous are
+    /// always drawn, brighter where humans are the subject; the views of the two bands and of the footprint draw their own
+    /// people (<see cref="StreamViews.Presence"/>).
     /// </summary>
     public sealed class LifelinesLayer : GraphLayer
     {
         public const string FiguresPath = "Data/figures";
 
-        const string SmvPresetId = "smv";
-
-        /// <summary>The smv preset belongs to the United States detail: other lifelines stay in the background.</summary>
-        const float SmvPresetCap = 0.5f;
+        const string SmvPresetId = "smv", OverviewPresetId = "overview";
 
         /// <summary>
         /// A human-scale preset shows the coarse tier at least this strongly, even where lifetimes are still short
         /// ticks on screen and would pile up; full strength once they are readable.
         /// </summary>
-        const float PresetAlpha = 0.5f;
+        const float PresetAlpha = 0.3f;
 
         /// <summary>A human-scale preset keeps its lifelines until the camera pulls back this far (x its distance).</summary>
         const float PresetHoldFrom = 1.6f, PresetHoldTo = 3f;
 
-        const float FiguresOverviewAlpha = 0.6f;
         const float FadeSpeed = 1.5f;
 
         /// <summary>A tier counts as shown (the HUD's "1 line = N people", the side labels) above this alpha.</summary>
-        const float ShownAlpha = 0.3f;
+        const float ShownAlpha = 0.2f;
+
+        /// <summary>"Women" and "Men" stand in a stream once it is this wide on the screen (px at 1080p).</summary>
+        const float SidesFromPx = 170f;
+
+        /// <summary>Where they stand between the middle of the stream (0) and its edge (1).</summary>
+        const float SidePlace = 0.72f;
 
         // materials
-        const float LineIntensity = 0.8f;
+        const float LineIntensity = 0.75f;
         const float RhoFade = 5f;
         const float PreloadIdleSeconds = 1.5f;
 
@@ -62,8 +65,12 @@ namespace Why.Humans.Lives
         double[] peoplePerLine;
         string[] names;
 
+        /// <summary>The axis from west to east, which the famous lives' names keep clear of where it is drawn.</summary>
+        Vector3[] axis;
+
         readonly Tier[] tiers = new Tier[LifelineMeshes.TierCount];
-        Tier curves, figures;
+        FamousLives famous;
+        MeshRenderer famousLives;
         LabelSpec womenLabel, menLabel;
         float uploadedAt;
         int labeledProbe = -1;
@@ -117,15 +124,19 @@ namespace Why.Humans.Lives
             ctx.Share(FigurePaths.SharedKey, b.Figures.Paths);
 
             // which side is which, placed at the stream nearest the camera while lifelines are shown
-            womenLabel = SideLabel("women");
-            menLabel = SideLabel("men");
+            womenLabel = SideLabel("Women");
+            menLabel = SideLabel("Men");
             labels?.Add(womenLabel);
             labels?.Add(menLabel);
+            famous = new FamousLives(b.Figures.Lives, labels);
+            axis = BandAnnotations.AxisEnds(world);
+            ctx.Share(FamousLives.SharedKey, b.Figures.Lives);
+            ctx.Share(FamousLives.DrawnKey, famous);
 
             build = b;
             LifelineMeshes m = b.Meshes;
             Debug.Log($"[Why] LifelinesLayer.Prepare {sw.ElapsedMilliseconds} ms ({b.Streams} streams; coarse " +
-                      $"{m.TierLines[0]} lines / {m.TierPoints[0]} points; curves {m.Curves.VertexCount / 2} points; " +
+                      $"{m.TierLines[0]} lines / {m.TierPoints[0]} points; " +
                       $"{b.Figures.Drawn} figures, {b.Figures.Skipped} skipped; {b.Popular?.Drawn ?? 0} popular people)");
 
             // the denser tiers are only needed close up: build them while the rest of the graph loads
@@ -142,9 +153,9 @@ namespace Why.Humans.Lives
         {
             Text = text,
             Priority = 10,
-            SizePx = 11,
-            Color = GraphStyle.TextDim,
-            PixelOffset = new Vector2(4, -8),
+            SizePx = 14,
+            Color = GraphStyle.Text,
+            Align = TMPro.TextAlignmentOptions.Center,
             Hidden = true
         };
 
@@ -152,9 +163,8 @@ namespace Why.Humans.Lives
         {
             if (build == null) return;
             LifelineMeshes m = build.Meshes;
-            curves = CreateTier("PopulationCurves", m.Curves, GraphMaterials.QueueHumans + 1, RhoFade, 0f, true);
-            figures = CreateTier("FamousFigures", build.Figures.Lines, GraphMaterials.QueueHumans + 2, 0f,
-                FiguresOverviewAlpha, true);
+            Mesh lives = famous.Upload();
+            if (lives != null) famousLives = AddMesh("FamousLives", lives, famous.Material);
             for (int t = 0; t < tiers.Length; t++)
             {
                 // the coarse tier loads with the graph; the denser ones when first needed
@@ -206,8 +216,7 @@ namespace Why.Humans.Lives
             float presetDistance = current != null ? Mathf.Max(current.Distance, 0.1f) : 1f;
             float preset = PresetWeight(presetId) *
                            (1f - SmoothStep(PresetHoldFrom * presetDistance, PresetHoldTo * presetDistance, rig.Pose.Distance));
-            bool smv = presetId == SmvPresetId;
-            float cap = smv ? SmvPresetCap : 1f;
+            float presence = StreamViews.Presence(presetId), ordinary = StreamViews.Ordinary(presetId);
             float step = GraphTime.Delta * FadeSpeed;
             bool idle = Time.realtimeSinceStartup - uploadedAt > PreloadIdleSeconds && !rig.Flying &&
                         !GraphWarp.Animating && !rig.UserActive;
@@ -218,7 +227,7 @@ namespace Why.Humans.Lives
             {
                 Tier tier = tiers[t];
                 float readable = lod.Readable(t);
-                float target = Mathf.Min(cap, t == 0 ? Mathf.Max(preset * PresetAlpha, readable) : readable);
+                float target = ordinary * (t == 0 ? Mathf.Max(preset * PresetAlpha, readable) : readable);
                 bool built = t == 0 || denseReady;
                 if (tier.Pending != null && built && (target > 0f || (idle && !uploaded)))
                 {
@@ -240,10 +249,13 @@ namespace Why.Humans.Lives
             foreach (Tier tier in tiers) tier.Apply(density);
 
             float near = Mathf.Max(preset, lod.Near);
-            Animate(curves, Mathf.Min(cap, near), step);
-            Animate(figures, Mathf.Lerp(FiguresOverviewAlpha, 1f, near), step);
-            PlaceSideLabels(ctx, smv);
-            PublishLod(smv);
+            famous.StreamNames ??= ctx.Shared<StreamNames>(StreamNames.SharedKey);
+            famous.Bar = StreamViews.Named(presetId) ? axis : null;
+            // from the whole graph the streams are the subject: the lives in them come with nearness
+            famous.Tick(rig, ctx.Labels, StreamViews.Lives(presetId) * near, presetId != OverviewPresetId);
+            if (famousLives != null) famousLives.enabled = famous.Visible;
+            PlaceSideLabels(ctx, rig, presence > 0.5f && presetId != OverviewPresetId);
+            PublishLod(presetId);
         }
 
         /// <summary>True once the background build of the half and quarter tiers has finished (drops them if it failed).</summary>
@@ -261,26 +273,26 @@ namespace Why.Humans.Lives
             return true;
         }
 
-        static void Animate(Tier tier, float target, float step)
-        {
-            tier.Alpha = Mathf.MoveTowards(tier.Alpha, target, step);
-            tier.Apply(1f);
-        }
-
         /// <summary>
-        /// "women" and "men" at the two edges of the population nearest the camera, while the lifelines are shown
-        /// (the smv preset has its own for the United States).
+        /// "Women" and "Men" in the two halves of the stream nearest the camera, once it is wide enough on the screen to hold
+        /// them (<see cref="SidesFromPx"/>).
         /// </summary>
-        void PlaceSideLabels(GraphContext ctx, bool smvPreset)
+        void PlaceSideLabels(GraphContext ctx, CameraRig rig, bool allowed)
         {
-            bool show = tiers[0].Alpha >= ShownAlpha && lod.NearestIndex >= 0 && !smvPreset;
+            bool show = false;
+            if (allowed && tiers[0].Alpha >= ShownAlpha && lod.NearestIndex >= 0)
+            {
+                Vector3 a = rig.Cam.WorldToScreenPoint(GraphWarp.ToWorld(lod.Nearest.Inner)), b = rig.Cam.WorldToScreenPoint(GraphWarp.ToWorld(lod.Nearest.Outer));
+                show = a.z > 0 && b.z > 0 && Vector2.Distance(a, b) > SidesFromPx * LabelSystem.UiScale;
+            }
+
             if (show == !womenLabel.Hidden && (!show || lod.NearestIndex == labeledProbe)) return;
             womenLabel.Hidden = menLabel.Hidden = !show;
             if (show)
             {
                 labeledProbe = lod.NearestIndex;
-                womenLabel.Data = lod.Nearest.Inner;
-                menLabel.Data = lod.Nearest.Outer;
+                womenLabel.Data = Vector3.Lerp(lod.Nearest.Center, lod.Nearest.Inner, SidePlace);
+                menLabel.Data = Vector3.Lerp(lod.Nearest.Center, lod.Nearest.Outer, SidePlace);
             }
 
             ctx.Labels?.MarkDirty();
@@ -289,15 +301,15 @@ namespace Why.Humans.Lives
         /// <summary>
         /// Tells the HUD how many people a line of the densest shown tier stands for in the stream nearest the
         /// camera target, while this layer's lifelines are shown (not in the smv preset, whose lines the United
-        /// States layer owns). While they are hidden it clears the readout every frame, so no value outlives the
+        /// States layer owns). While they are hidden, or one life is followed, it clears the readout every frame, so no value outlives the
         /// lines it described; the United States layer ticks after this one and restates its own value while its
         /// lines show.
         /// </summary>
-        void PublishLod(bool smvPreset)
+        void PublishLod(string view)
         {
-            if (smvPreset) return;
+            if (view == SmvPresetId) return;
             int stream = lod.Stream;
-            if (tiers[0].Alpha < ShownAlpha || stream < 0 || peoplePerLine[stream] <= 0)
+            if (view == StreamViews.Follow || tiers[0].Alpha < ShownAlpha || stream < 0 || peoplePerLine[stream] <= 0)
             {
                 if (HumansLod.PeoplePerLine != 0) HumansLod.Publish(0, "");
                 return;
@@ -317,10 +329,10 @@ namespace Why.Humans.Lives
         {
             switch (id)
             {
-                case "prehistory":
                 case "civilizations":
                 case "modern":
                 case "present":
+                case StreamViews.Follow:
                 case SmvPresetId:
                     return 1f;
                 default:

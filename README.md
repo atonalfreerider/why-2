@@ -52,24 +52,23 @@ beetles, amphibians, crocodilians; grasses, moths, swallows, falcons). Only roug
 each step, so every arc is about ten times thinner and dimmer than the one before, and its pulses run from
 prey to predator, inward toward our lineage.
 
-**Beneath the humans - domination.** Directly under the civilizations lies the life people control -
-livestock and crops, in green, on the same mass scale as humans (livestock now outweighs us) - and
-beneath that the matter people extract - fuels, ores and minerals, in red. Every domestication is marked
-where the species enters the farm layer; each material rises out of Earth's matter band.
+**Beneath the humans - domination.** Under the people lies the life they control - livestock and crops, in
+green, by the land it takes - and beneath that the matter they dig up - fuels, ores and minerals, in red, by the
+tonnes of a year. Each of the three bodies is drawn against its own size today, so the picture compares how they
+grew, not how much there is of each. Food rises from the green one to people, metal and stone from the red one.
 
 **Blue - humans.** Civilization streams from the *Histomap* (Sparks 1931) whose widths are relative
 power, continued to today with GDP shares. Inside each stream a gender-separated population curve holds
 individual lifelines (women inside, men outside) that rise and fall with social market value; each line
-stands for N people (shown on screen). The whole human layer starts as a thread and explodes outward with population. Famous figures glow,
-threads show who influenced whom, and the people panel (F) lists who was alive at any moment. The United States 1950 - now is simulated
-in detail from UN age pyramids with marriage, divorce, births and partner counts (the former `smv`
-project); children's lines start from their parents. Today's most followed people (the social graph behind Unity-FDG)
-live as faint white lifelines in their region's streams - the United States, East Asia (China and Japan), South Asia
-(India), Europe, and a band for the rest of the world - and gather at the present in one white cloud per region, laid out
-by who follows whom. Beneath every civilization hangs its state: a grey block as deep as the share of output its
-government took (published data for modern states, calibrated Jev judgments before), in strata of social programs,
-the military and the rest, with taxes falling into it, programs rising out of it, and its rulers, generals and
-reformers marked along its top for their years in office.
+stands for N people (shown on screen). West is at the foot of the branch and east at its top, and the ten states alive now stand at
+their ends. The whole human layer starts as a thread and explodes outward with population. Famous lives begin with a bright point
+and end in an ember, each named with its role and marked with the role's own shape of points; pointing at one shows its dates and
+lights who shaped whom, and a click follows that life from birth to death. The people panel (F) lists who was alive at any moment.
+The United States 1950 - now is simulated in detail from UN age pyramids with marriage, divorce, births and partner counts (the
+former `smv` project), and drawn as two bands, men and women, with one typical life in each marked at its peak. Today's most
+followed people (the social graph behind Unity-FDG) live as faint blue lines in their region's streams - the United States, East
+Asia (China and Japan), South Asia (India), Europe, and a band for the rest of the world - and arrive at the present in one bundle
+per region; from close by each opens into a cloud laid out by who follows whom.
 
 ## In pictures
 
@@ -78,7 +77,7 @@ reformers marked along its top for their years in office.
 | ![The cosmic fan](Docs/images/cosmos.jpg) | ![The tree of life](Docs/images/life.jpg) |
 | **The cosmic fan.** Our home bodies expand with the universe, each strand marked with an icon and its density; beneath them the scale grid, one line per order of magnitude of distance from us. | **Life.** The roots of the tree of life, our direct ancestors glowing on the inside track. |
 | ![Civilizations](Docs/images/civilizations.jpg) | ![Human footprint](Docs/images/footprint.jpg) |
-| **Civilizations.** Streams sized by relative power, starting as a thread and exploding with population; famous figures glow. | **Human footprint.** Humans on top, the livestock and crops they raise beneath, the minerals they mine beneath that. |
+| **Civilizations.** Each stream is a people, from west at the foot to east at the top; the wider it runs, the more power it holds. | **Human footprint.** People above the life they farm, above the matter they dig, each against its size today. |
 | ![United States](Docs/images/smv.jpg) | ![Following Isaac Newton](Docs/images/figure.jpg) |
 | **United States 1950 - now.** Gender-separated lifelines rising and falling with social market value, with the people of the moment. | **Following a figure.** Isaac Newton's life among his contemporaries, with who shaped him and whom he shaped. |
 | ![Guided tour](Docs/images/tour.jpg) | ![Vertical mode](Docs/images/vertical.jpg) |

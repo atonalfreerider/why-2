@@ -7,7 +7,7 @@ namespace Why.Humans.Lives
 {
     /// <summary>
     /// Everything the lifelines layer prepares off the main thread: every stream's simulated lives, the coarse
-    /// lifeline mesh, the population curves and the famous figures (the denser lifeline tiers follow in the
+    /// lifeline mesh and the famous figures (the denser lifeline tiers follow in the
     /// background, see <see cref="LifelineMeshes.EmitDenseTiers"/>). Pure managed code; streams are simulated
     /// in parallel with fixed per-stream seeds, so the result never depends on thread timing.
     /// </summary>
@@ -69,7 +69,7 @@ namespace Why.Humans.Lives
                 build.Streams++;
             }
 
-            // the coarse tier on one thread; curves and figures share another (both sample the stream grids).
+            // the coarse tier on one thread; probes and figures share another (both sample the stream grids).
             // The denser tiers are only needed close up: the layer fills them in the background later
             // (LifelineMeshes.EmitDenseTiers).
             LifelineMeshes meshes = build.Meshes;
@@ -77,9 +77,9 @@ namespace Why.Humans.Lives
                 () => meshes.EmitTier(0),
                 () =>
                 {
-                    meshes.EmitCurves(world.NowYear);
+                    meshes.EmitProbes(world.NowYear);
                     build.Figures.Build(figuresJson, addLabel);
-                    build.Popular?.Build(addLabel);
+                    build.Popular?.Build();
                 });
             return build;
         }

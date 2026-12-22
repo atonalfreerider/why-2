@@ -54,7 +54,7 @@ namespace Why.UI
             // "time:" and "now" anchors are moments on the axis, not things of a level
             bool moment = anchor.Key == "now" || anchor.Key.StartsWith("time:", StringComparison.Ordinal);
             string level = moment ? null : HudKit.LevelName(anchor.Level);
-            string time = TimeSpan(anchor);
+            string time = anchor.Key.StartsWith("figure:", StringComparison.Ordinal) ? "" : TimeSpan(anchor); // a person's title has the years
             if (string.Equals(time, label, StringComparison.OrdinalIgnoreCase)) time = "";
             string metaText = level == null ? time : time.Length == 0 ? level.ToUpperInvariant()
                 : level.ToUpperInvariant() + "    " + time;

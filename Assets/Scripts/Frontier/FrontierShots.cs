@@ -40,9 +40,13 @@ namespace Why.Frontier
         /// <summary>Settings that place the camera; a line with none of them leaves it where it is, or on its way.</summary>
         static readonly string[] places = { "view", "x", "y", "z", "city", "rank", "yaw", "pitch", "dist", "ground" };
 
+        /// <summary>Nothing is written on the screen: a part that switches its own words on and off leaves them off.</summary>
+        public static bool Bared { get; private set; }
+
         /// <summary>Everything written on the screen goes, or comes back.</summary>
         static void Bare(GraphRoot root, bool bare)
         {
+            Bared = bare;
             foreach (Canvas c in UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include))
             {
                 if (c.isRootCanvas) c.enabled = !bare;

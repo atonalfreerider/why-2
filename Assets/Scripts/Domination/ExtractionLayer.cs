@@ -3,25 +3,20 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using Newtonsoft.Json.Linq;
 using UnityEngine;
-using Why.Humans;
 using Debug = UnityEngine.Debug;
 
 namespace Why.Domination
 {
     /// <summary>
-    /// Mineral resource extraction - matter under human control - drawn beneath the livestock and farm layer
-    /// (red: it is still matter), completing the hierarchy of human domination: humans, then the life they
-    /// farm, then the matter they dig up. Fossil fuels, metal ores and non-metallic minerals are stacked from
-    /// the inner track; the stack's width follows annual extraction on the same power law as the human layer,
-    /// exploding after 1800, and fades to black at the outside. Each material rises out of Earth's matter
-    /// band when people first extracted it.
+    /// Mineral extraction - matter under human control, the stratum beneath the farm (red: it is still matter), completing the
+    /// hierarchy: humans, then the life they farm, then the matter they dig up. Its body (<see cref="Stratum"/>, drawn by
+    /// <see cref="FootprintLayer"/>) grows with the tonnes dug up in a year: fossil fuels, metal ores, and sand, stone and other
+    /// minerals. This layer reads the data and registers the anchors: the stratum, its kinds, every material where people first
+    /// used it, and the events of its history.
     /// </summary>
     public sealed class ExtractionLayer : GraphLayer
     {
         public const string DataPath = "Data/extraction";
-
-        /// <summary>Width of the stack today, relative to the human layer's.</summary>
-        const float WidthNow = HumanWorld.WidthNow * 0.9f;
 
         static readonly (string key, string name)[] Categories =
         {
@@ -31,13 +26,11 @@ namespace Why.Domination
         public override int Order => 41;
         public override IEnumerable<string> RequiredTexts => new[] { DataPath };
 
-        const float FillAlpha = 0.4f;
-
-        SurfaceMeshBuilder fills;
-        LineMeshBuilder lines;
-        Material fillMat, lineMat;
         readonly List<LabelSpec> labels = new List<LabelSpec>();
         readonly StrataEmphasis emphasis = new StrataEmphasis(new IdRange(GraphIds.ExtractionBase, GraphIds.ExtractionBase + 9999));
+
+        /// <summary>How strongly the stratum is shown.</summary>
+        public float Shown => Mathf.Max(emphasis.Current, 0);
 
         void AddLabel(GraphContext ctx, LabelSpec spec)
         {
@@ -80,140 +73,86 @@ namespace Why.Domination
             }
 
             JObject series = root["series"] as JObject;
-            List<Stream> streams = new List<Stream>();
+            Stratum minerals = new Stratum { Name = "Minerals", Y = GraphStyle.ExtractionY, Start = -8000 };
             foreach ((string key, string name) in Categories)
             {
-                Series s = ReadSeries(series?[key]);
-                if (!s.Empty) streams.Add(new Stream { Id = key, Name = name, Values = s });
+                Series tonnes = ReadSeries(series?[key]);
+                if (!tonnes.Empty) minerals.Kinds.Add(new StratumKind { Id = key, Name = name, Values = tonnes, HighlightId = GraphIds.ExtractionBase + minerals.Kinds.Count });
             }
 
-            if (streams.Count == 0) return;
-            List<Material_> materials = root["materials"]?.ToObject<List<Material_>>() ?? new List<Material_>();
-            List<Event_> events = root["events"]?.ToObject<List<Event_>>() ?? new List<Event_>();
-
+            if (minerals.Kinds.Count == 0) return;
             double now = ctx.NowYear;
-            double totalNow = 0;
-            foreach (Stream s in streams) totalNow += s.Values.At(now);
-            Func<double, float> width = year =>
+            double Megatonnes(double year)
             {
                 double t = 0;
-                foreach (Stream s in streams) t += s.Values.At(year);
-                return StackedStreams.Width(t, Math.Max(totalNow, 1), WidthNow);
-            };
-
-            fills = new SurfaceMeshBuilder();
-            lines = new LineMeshBuilder(8192);
-            float y = GraphStyle.ExtractionY;
-            StackedStreams.Built stack = StackedStreams.Build(streams, width, -9000, now, y, GraphIds.ExtractionBase,
-                HumanWorld.WidthNow * 1.1f, fills, lines);
-
-            foreach ((Stream stream, Vector3 label, IdRange ids, double year) in stack.Streams)
-            {
-                Anchor a = new Anchor
-                {
-                    Key = "extraction:" + stream.Id, Label = stream.Name, Level = GraphLevel.Matter,
-                    Blurb = stream.Name + ": megatonnes extracted per year (UN IRP / Krausmann et al.; rough before 1900).",
-                    YearsAgo = DeepTime.YearsAgo(label.x), EndYearsAgo = 0, Y = y, Rho = label.z, Ids = ids, Tier = 2
-                };
-                Anchors.Register(a);
-                AddLabel(ctx, new LabelSpec
-                {
-                    Text = stream.Name, Data = label, Priority = 16, SizePx = 12.5f, Color = GraphStyle.Text,
-                    AnchorKey = a.Key, Ids = ids,
-                    // a stream's name the tour's caption stands over moves to a candidate place, and so does one it then
-                    // displaces: the explosion stop names fuels, ores and sand, and lost the ores to the moved fuels
-                    Candidates = true
-                });
+                foreach (StratumKind kind in minerals.Kinds) t += kind.Values.At(year);
+                return t;
             }
 
+            minerals.Quantity = year => 1e6 * Megatonnes(year);
+            minerals.Reference = minerals.Quantity(now);
+            minerals.Share = (kind, year) => minerals.Kinds[kind].Values.At(year) / Math.Max(Megatonnes(year), 1e-12);
+            ctx.Share(Stratum.MineralsKey, minerals);
+
+            List<Material_> materials = root["materials"]?.ToObject<List<Material_>>() ?? new List<Material_>();
+            List<Event_> events = root["events"]?.ToObject<List<Event_>>() ?? new List<Event_>();
+            Vector3 at = minerals.Center(1850, now);
             Anchors.Register(new Anchor
             {
                 Key = "extraction:all", Label = "Mineral extraction", Level = GraphLevel.Matter,
-                Blurb = "Matter under human control: about 100 billion tonnes of fuels, ores and minerals are dug up " +
-                        "every year, most of it since 1950.",
-                YearsAgo = now - 1850, EndYearsAgo = 0, Y = y, Rho = stack.OuterAt(1900) * 0.5f,
+                Blurb = $"Matter under human control: about {Stratum.InWords(minerals.Quantity(now))} tonnes of fuels, ores and minerals are dug up " +
+                        "every year. Four fifths of all that was ever dug up came out after 1950.",
+                YearsAgo = now - 1850, EndYearsAgo = 0, Y = at.y, Rho = at.z,
                 Ids = new IdRange(GraphIds.ExtractionBase, GraphIds.ExtractionBase + 99), Tier = 1
             });
-            AddLabel(ctx, new LabelSpec
+            at = minerals.Center(1950, now);
+            foreach (StratumKind kind in minerals.Kinds)
             {
-                Text = "MINERAL EXTRACTION", Data = new Vector3(DeepTime.Arc(now - 1750), y, stack.OuterAt(1750) + 0.05f),
-                Priority = 32, SizePx = 12, Color = GraphStyle.TextDim, AnchorKey = "extraction:all",
-                Ids = new IdRange(GraphIds.ExtractionBase, GraphIds.ExtractionBase + 99)
-            });
+                Anchors.Register(new Anchor
+                {
+                    Key = "extraction:" + kind.Id, Label = kind.Name, Level = GraphLevel.Matter,
+                    Blurb = kind.Name + ": megatonnes extracted per year (UN IRP / Krausmann et al.; rough before 1900).",
+                    YearsAgo = now - 1950, EndYearsAgo = 0, Y = at.y, Rho = at.z, Ids = IdRange.Single(kind.HighlightId), Tier = 2
+                });
+            }
 
-            DrawMaterials(ctx, materials, stack, streams, now);
-            RegisterEvents(ctx, events);
-            Debug.Log($"[Why] ExtractionLayer.Prepare {sw.ElapsedMilliseconds} ms ({streams.Count} categories, " +
+            foreach (Material_ mat in materials)
+            {
+                if (mat == null || string.IsNullOrEmpty(mat.id) || mat.firstYearsAgo <= 0) continue;
+                StratumKind kind = minerals.Kinds.Find(k => k.Id == mat.category);
+                at = minerals.Center(now - mat.firstYearsAgo, now);
+                Anchors.Register(new Anchor
+                {
+                    Key = "resource:" + mat.id, Label = mat.name, Level = GraphLevel.Matter, Blurb = mat.blurb,
+                    YearsAgo = mat.firstYearsAgo, EndYearsAgo = 0, Y = at.y, Rho = at.z,
+                    Ids = kind != null ? IdRange.Single(kind.HighlightId) : IdRange.Empty, Tier = 2
+                });
+            }
+
+            RegisterEvents(ctx, events, minerals, now);
+            Debug.Log($"[Why] ExtractionLayer.Prepare {sw.ElapsedMilliseconds} ms ({minerals.Kinds.Count} categories, " +
                       $"{materials.Count} materials, {events.Count} events)");
         }
 
-        /// <summary>A glowing thread rises from Earth's matter into the extraction layer at first use.</summary>
-        void DrawMaterials(GraphContext ctx, List<Material_> materials, StackedStreams.Built stack, List<Stream> streams,
-            double now)
-        {
-            List<LinePoint> pts = new List<LinePoint>(32);
-            for (int m = 0; m < materials.Count; m++)
-            {
-                Material_ mat = materials[m];
-                if (mat == null || string.IsNullOrEmpty(mat.id) || mat.firstYearsAgo <= 0) continue;
-                double year = now - mat.firstYearsAgo;
-                float u0 = DeepTime.Arc(mat.firstYearsAgo);
-                int si = streams.FindIndex(s => s.Id == mat.category);
-                double landYear = Math.Min(now, year + Math.Max(150, mat.firstYearsAgo * 0.06));
-                float rhoTo = 0;
-                if (si >= 0)
-                {
-                    (float lo, float hi) = stack.BandAt(si, landYear);
-                    rhoTo = 0.5f * (lo + hi);
-                }
-
-                float u1 = DeepTime.Arc(Math.Max(now - landYear, 1e-6));
-                pts.Clear();
-                const int steps = 24;
-                for (int k = 0; k <= steps; k++)
-                {
-                    float t = k / (float)steps;
-                    float e = t * t * (3 - 2 * t);
-                    float yy = Mathf.Lerp(GraphStyle.MatterY, GraphStyle.ExtractionY, Mathf.Sin(t * Mathf.PI * 0.5f));
-                    byte a = (byte)(255 * (0.25f + 0.65f * t));
-                    pts.Add(new LinePoint(new Vector3(Mathf.Lerp(u0, u1, e), yy, Mathf.Lerp(0.01f, rhoTo, e)),
-                        new Color32(255, 255, 255, a), 1.4f, 0, 2.2f));
-                }
-
-                int id = GraphIds.ExtractionBase + 100 + m;
-                lines.AddPolyline(pts, id, 1f);
-                Anchor anchor = new Anchor
-                {
-                    Key = "resource:" + mat.id, Label = mat.name, Level = GraphLevel.Matter, Blurb = mat.blurb,
-                    YearsAgo = mat.firstYearsAgo, EndYearsAgo = 0, Y = GraphStyle.ExtractionY, Rho = rhoTo,
-                    Ids = IdRange.Single(id), Tier = 2
-                };
-                Anchors.Register(anchor);
-                AddLabel(ctx, new LabelSpec
-                {
-                    Text = mat.name, Data = new Vector3(u1, GraphStyle.ExtractionY, rhoTo), Priority = 7, SizePx = 11,
-                    Color = GraphStyle.TextDim, PixelOffset = new Vector2(4, -8), AnchorKey = anchor.Key, Ids = anchor.Ids
-                });
-            }
-        }
-
-        void RegisterEvents(GraphContext ctx, List<Event_> events)
+        void RegisterEvents(GraphContext ctx, List<Event_> events, Stratum minerals, double now)
         {
             foreach (Event_ e in events)
             {
                 if (e == null || string.IsNullOrEmpty(e.id) || e.yearsAgo <= 0) continue;
+                Vector3 at = minerals.Center(now - e.yearsAgo, now);
                 Anchor a = new Anchor
                 {
                     Key = "extractionevent:" + e.id, Label = e.name, Level = GraphLevel.Matter, Blurb = e.blurb,
-                    YearsAgo = e.yearsAgo, EndYearsAgo = e.yearsAgo, Y = GraphStyle.ExtractionY, Rho = -0.06f,
+                    YearsAgo = e.yearsAgo, EndYearsAgo = e.yearsAgo, Y = at.y, Rho = at.z,
                     Tier = e.tier
                 };
                 Anchors.Register(a);
+                if (e.tier > 1) continue;
                 AddLabel(ctx, new LabelSpec
                 {
-                    Text = e.name, Data = a.Data, Priority = e.tier == 1 ? 14 : e.tier == 2 ? 6 : 2, SizePx = 11,
-                    Color = GraphStyle.TextDim, Align = TMPro.TextAlignmentOptions.Right, PixelOffset = new Vector2(-6, 0),
-                    AnchorKey = a.Key
+                    // under the body, wherever its outline is by then
+                    Text = e.name, Data = at + Vector3.down * minerals.Radius(now - e.yearsAgo), Priority = 14, SizePx = 14,
+                    Color = new Color(1f, 0.78f, 0.72f), Align = TMPro.TextAlignmentOptions.Right, PixelOffset = new Vector2(4, -15), AnchorKey = a.Key
                 });
             }
         }
@@ -233,18 +172,6 @@ namespace Why.Domination
 
         public override void Upload(GraphContext ctx)
         {
-            if (fills == null) return;
-            fillMat = GraphMaterials.Surface(GraphStyle.Matter, 1f, GraphMaterials.QueueHumans - 40, false, 0f, 4f);
-            fillMat.SetFloat("_EdgeSoft", 0.25f);
-            fillMat.SetFloat("_Alpha", FillAlpha);
-            AddMesh("ExtractionStreams", fills.ToMesh("ExtractionStreams"), fillMat);
-            lineMat = GraphMaterials.Line(GraphStyle.Matter, 1f, GraphMaterials.QueueHumans - 39, true, 0f, 1f);
-            AddMesh("ExtractionLines", lines.ToMesh("ExtractionLines"), lineMat);
-            fills = null;
-            lines = null;
-
-            emphasis.Add(fillMat, FillAlpha);
-            emphasis.Add(lineMat, 1f);
             lock (labels) labels.ForEach(emphasis.Add);
         }
 

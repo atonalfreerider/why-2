@@ -97,7 +97,7 @@ namespace Why.UI
             { "footprint", ("Human footprint", 1300, "the last 5,000 years") },
             { "modern", ("Modern era", 250, "the last 250 years") },
             { "smv", ("United States", 76, "since 1950") },
-            { "present", ("The present moment", 0, "the last 70 years") },
+            { "present", ("Lives today", 0, "the last 70 years") },
             { "frontier", ("The frontier", 0, "everyone alive today") },
         };
 

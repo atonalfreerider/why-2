@@ -402,7 +402,7 @@ namespace Why.Frontier
             float x = slot.Line;
             Put(scrim.rectTransform, 0, slot.Top - 110, x + 200, slot.Bottom - slot.Top + 190);
             // a tall screen has no words on the thread's right
-            Put(column, 20, slot.Top - 40, tall ? x - 10 : x + 84, slot.Bottom - slot.Top + 40);
+            Put(column, 20, slot.Top - 40, tall ? x - 10 : x + 104, slot.Bottom - slot.Top + 40);
             Put(hot, 20, slot.Top, x + 6, slot.Bottom - slot.Top + 12);
             float w = HudKit.Measure(tens, tens.text).x;
             Put((RectTransform)tens.transform.parent, 24, slot.Top - 40, w + 6, 26);
@@ -819,7 +819,7 @@ namespace Why.Frontier
             float d = FrontierRoot.Distance, dt = GraphTime.Delta;
             float want = !FrontierRoot.Here ? 0 : FrontierRoot.Presence * (1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(FadeFrom, FadeTo, Across)));
             alpha = Mathf.MoveTowards(alpha, want, 3 * dt);
-            bool on = alpha > 0.002f;
+            bool on = alpha > 0.002f && !FrontierShots.Bared;
             if (canvas.enabled != on)
             {
                 canvas.enabled = on;

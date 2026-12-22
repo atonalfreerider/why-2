@@ -6,8 +6,8 @@ using UnityEngine;
 namespace Why.Humans.Lives
 {
     /// <summary>
-    /// Turns the laid-out streams into line meshes (worker threads): three lifeline tiers and the
-    /// gender-separated population curves (the envelope edges: women inside, men outside).
+    /// Turns the laid-out streams into line meshes (worker threads): three lifeline tiers, women west of the stream's middle
+    /// and men east of it.
     ///
     /// The tiers nest: tier 0 (coarse) holds every 4th birth of a stream (N people per line), tier 1 (half)
     /// adds the births between them (every 2nd birth: N / 2 people per line with both drawn) and tier 2
@@ -33,31 +33,19 @@ namespace Why.Humans.Lives
         /// <summary>A war death ends in a brief spark: men's lines ending in a war read as a war.</summary>
         const float WarDeathIntensity = 2.5f;
 
-        // population curves
-        const float CurveLift = 0.0015f;
-        const float CurveAlpha = 0.45f;
-        const float CurveWidthPx = 1f;
-        const float CurveWidthWorld = 0.0006f;
-        const float CurveIntensity = 1.2f;
-        const double CurveMinStep = 1.5;
-        const double CurveMaxStep = 8;
-        const double CurveMaxStepPrehistory = 400;
-        const double CurveLnStep = 0.005;
-        const double CurveLnOffset = 300;
-
+        const double ProbeLnOffset = 300;
         const int ProbesPerStream = 32;
 
         /// <summary>Vertex tints of the two sexes (the hue stays inside the blue of the human level).</summary>
-        public static readonly Color32 WomenTint = Tint(GraphStyle.HumansFemale);
+        public static readonly Color32 WomenTint = new Color32(74, 128, 255, 255);
 
-        public static readonly Color32 MenTint = Tint(GraphStyle.HumansMale);
+        public static readonly Color32 MenTint = new Color32(34, 74, 236, 255);
 
         /// <summary>Lifeline tiers: 0 coarse, 1 half, 2 quarter (see the class summary).</summary>
         public readonly LineMeshBuilder[] Tiers = new LineMeshBuilder[TierCount];
 
         public readonly int[] TierLines = new int[TierCount];
         public readonly int[] TierPoints = new int[TierCount];
-        public readonly LineMeshBuilder Curves = new LineMeshBuilder(24_000);
         public readonly List<LodProbe> Probes = new List<LodProbe>();
 
         readonly IReadOnlyList<CivLives> streams;
@@ -125,66 +113,15 @@ namespace Why.Humans.Lives
         }
 
         /// <summary>
-        /// The population curves and camera probes of every stream. Uses the streams' grids, which are not
-        /// thread safe: run this on one thread, and nothing else that samples the grids at the same time.
+        /// The camera probes of every stream. Uses the streams' grids, which are not thread safe: run this on one thread, and
+        /// nothing else that samples the grids at the same time.
         /// </summary>
-        public void EmitCurves(double nowYear)
+        public void EmitProbes(double nowYear)
         {
-            List<LinePoint> women = new List<LinePoint>(1024), men = new List<LinePoint>(1024);
-            List<double> times = new List<double>(1024);
             foreach (CivLives s in streams)
             {
-                if (s == null || s.People.Length == 0) continue;
-                AddCurves(s, nowYear, times, women, men);
-                AddProbes(s, nowYear);
+                if (s != null && s.People.Length > 0) AddProbes(s, nowYear);
             }
-        }
-
-        /// <summary>
-        /// The population curve of one stream, one line per sex along the edge of the lifelines' envelope:
-        /// it widens with the population and the men's side dents where wars killed men.
-        /// </summary>
-        void AddCurves(CivLives s, double nowYear, List<double> times, List<LinePoint> women, List<LinePoint> men)
-        {
-            CivEnvelope grid = s.Grid;
-            double maxStep = s.Prehistoric ? CurveMaxStepPrehistory : CurveMaxStep;
-            CurveTimes(grid.Time(0), s.LineEnd, nowYear, maxStep, times);
-            women.Clear();
-            men.Clear();
-            float y = GraphStyle.HumansY + CurveLift;
-            foreach (double t in times)
-            {
-                grid.At(t, out float u, out float center, out float envWomen, out float envMen);
-                float alpha = CurveAlpha * s.CurveFade(t);
-                women.Add(new LinePoint(new Vector3(u, y, center - envWomen), WithAlpha(WomenTint, alpha), CurveWidthPx,
-                    CurveWidthWorld, CurveIntensity));
-                men.Add(new LinePoint(new Vector3(u, y, center + envMen), WithAlpha(MenTint, alpha), CurveWidthPx,
-                    CurveWidthWorld, CurveIntensity));
-            }
-
-            int id = GraphIds.Civ(s.Civ.Index);
-            Curves.AddPolyline(women, id);
-            Curves.AddPolyline(men, id);
-        }
-
-        /// <summary>
-        /// Sample times of a curve: dense in unrolled (log) time and while the band emerges or dissolves,
-        /// at most <paramref name="maxStep"/> years apart.
-        /// </summary>
-        static void CurveTimes(double start, double end, double nowYear, double maxStep, List<double> output)
-        {
-            output.Clear();
-            double t = start;
-            while (t < end)
-            {
-                output.Add(t);
-                double ya = Math.Max(nowYear - t, 0);
-                double step = Math.Min(maxStep, Math.Max(CurveMinStep, CurveLnStep * (ya + CurveLnOffset)));
-                if (t - start < HumanWorld.EmergeYears || end - t < HumanWorld.EmergeYears) step = CurveMinStep;
-                t += step;
-            }
-
-            output.Add(end);
         }
 
         /// <summary>
@@ -195,13 +132,13 @@ namespace Why.Humans.Lives
         {
             CivEnvelope grid = s.Grid;
             double start = grid.Time(0), end = s.LineEnd;
-            double lnA = Math.Log(Math.Max(nowYear - start, 0) + CurveLnOffset);
-            double lnB = Math.Log(Math.Max(nowYear - end, 0) + CurveLnOffset);
+            double lnA = Math.Log(Math.Max(nowYear - start, 0) + ProbeLnOffset);
+            double lnB = Math.Log(Math.Max(nowYear - end, 0) + ProbeLnOffset);
             float y = GraphStyle.HumansY;
             for (int i = 0; i < ProbesPerStream; i++)
             {
                 double f = (i + 0.5) / ProbesPerStream;
-                double year = nowYear - (Math.Exp(lnA + (lnB - lnA) * f) - CurveLnOffset);
+                double year = nowYear - (Math.Exp(lnA + (lnB - lnA) * f) - ProbeLnOffset);
                 grid.At(year, out float u, out float center, out float envWomen, out float envMen);
 
                 // one lifetime on, or back where the stream's lines end sooner
@@ -221,10 +158,6 @@ namespace Why.Humans.Lives
                 });
             }
         }
-
-        static Color32 Tint(Color c) =>
-            new Color32((byte)(Mathf.Clamp01(c.r) * 255f + 0.5f), (byte)(Mathf.Clamp01(c.g) * 255f + 0.5f),
-                (byte)(Mathf.Clamp01(c.b) * 255f + 0.5f), 255);
 
         static Color32 WithAlpha(Color32 c, float alpha)
         {

@@ -103,6 +103,9 @@ namespace Why
         public float ScreenDistance;
         public float ScreenTargetY = float.NaN;
 
+        /// <summary>The target's height (data units) of a <see cref="PortraitFraming.Narrow"/> view on a portrait screen, whose key stands higher (NaN: <see cref="TargetY"/>).</summary>
+        public float NarrowTargetY = float.NaN;
+
         /// <summary>For polar presets: the arc the camera looks at (0.5 = 12 o'clock); &lt;0 = whole clock.</summary>
         public float PolarArc = -1;
 
@@ -182,7 +185,8 @@ namespace Why
             bool portrait = ScreenLayout.IsPortrait;
             bool flat = !portrait && !Xr.XrSession.Active; // a flat landscape screen (see ScreenDistance)
             float distance = flat && ScreenDistance > 0 ? ScreenDistance : Distance;
-            float targetY = flat && !float.IsNaN(ScreenTargetY) ? ScreenTargetY : TargetY;
+            float targetY = flat && !float.IsNaN(ScreenTargetY) ? ScreenTargetY
+                : portrait && Portrait == PortraitFraming.Narrow && !float.IsNaN(NarrowTargetY) ? NarrowTargetY : TargetY;
             if (FixedTarget.HasValue)
             {
                 // a diagram beside the timeline: on a portrait screen step back until its width fits
@@ -454,44 +458,43 @@ namespace Why
                     // the human branch time mapping (near linear), as a lens so the rest of the clock straightens away
                     Id = "civilizations", Title = "Civilizations",
                     Subtitle = "3000 BCE to now \u00B7 a stream's width is its share of power \u00B7 streams run west to east",
-                    Key = KeyCode.Alpha5, YaOld = Ya(-3100), YaNew = 0, LogOffset = 400, Length = 13, StrataEmphasis = 0.15f,
-                    TargetRho = 1.3f, TargetY = GraphStyle.HumansY, Pitch = 60, Distance = 11
+                    Key = KeyCode.Alpha5, YaOld = Ya(-3000), YaNew = 0, LogOffset = 400, Length = 10.1f, YScale = 0.35f, StrataEmphasis = 0f,
+                    TargetRho = 1.85f, TargetY = GraphStyle.HumansY, Pitch = 64, Distance = 8.15f, TargetYear = 1095,
+                    Portrait = PortraitFraming.Narrow
                 },
                 new ViewPreset
                 {
                     Id = "modern", Title = "Modern era",
                     Subtitle = "1776 to now \u00B7 width: share of power (of world GDP from 1949) \u00B7 streams run west to east",
-                    Key = KeyCode.Alpha6, YaOld = Ya(1770), YaNew = 0, LogOffset = 400, Length = 14, YScale = 2f, StrataEmphasis = 0.15f,
-                    TargetRho = 2.4f, TargetY = GraphStyle.HumansY, Pitch = 50, Distance = 12
+                    Key = KeyCode.Alpha6, YaOld = Ya(1770), YaNew = 0, LogOffset = 400, Length = 8.9f, YScale = 0.6f, StrataEmphasis = 0f,
+                    TargetRho = 1.72f, TargetY = GraphStyle.HumansY, Pitch = 56, Distance = 7.3f, TargetYear = 1924,
+                    Portrait = PortraitFraming.Narrow
                 },
                 new ViewPreset
                 {
-                    // the strata of domination seen edge-on: humans above the life they farm above the matter they dig
+                    // three bodies seen from the side: people above the life they farm above the matter they dig (FootprintLayer)
                     Id = "footprint", Title = "Human footprint",
-                    Subtitle = "Humans above the livestock and crops they raise, above the minerals they extract",
-                    Key = KeyCode.Alpha9, YaOld = Ya(-3100), YaNew = 0, LogOffset = 400, Length = 14, YScale = 6f,
-                    TargetRho = 2.0f, TargetY = GraphStyle.FarmY, Pitch = 16, Distance = 11, YawOffset = -18,
+                    Subtitle = "People above the life they farm, above the matter they dig \u00B7 each against its size today",
+                    Key = KeyCode.Alpha9, YaOld = Ya(-3100), YaNew = 0, LogOffset = 160, Length = 12f, YScale = 6f,
+                    TargetRho = 0.25f, TargetY = 0.36f, NarrowTargetY = 0.31f, Pitch = 4, Distance = 9.6f, YawOffset = -15, TargetYear = 1590,
                     Portrait = PortraitFraming.Narrow
                 },
                 new ViewPreset
                 {
-                    // a flat screen looks at the floor of the lifelines from a little further back: the year axis then runs
-                    // above the HUD's readout and preset bar (from 8 and the lifelines' middle it ran along the frame's bottom
-                    // edge). Portrait, whose taller bars cover the axis either way, and the headset keep the closer view:
-                    // the lifelines' height is this view's message
+                    // two bands of lives, women near and men far, that lean back to face this very camera (SmvStage)
                     Id = "smv", Title = "United States 1950 - now",
-                    Subtitle = "Gender-separated lifelines rising and falling with social market value",
-                    Key = KeyCode.Alpha7, YaOld = Ya(1948), YaNew = 0, LogOffset = 600, Length = 14, PopulationDetail = true,
-                    RhoScale = 2.5f, YScale = 3f, StrataEmphasis = 0.1f,
-                    TargetRho = 0.7f, TargetY = GraphStyle.HumansY + 0.12f, Pitch = 30, Distance = 8f,
-                    ScreenDistance = 10f, ScreenTargetY = GraphStyle.HumansY,
+                    Subtitle = "Women and men \u00B7 each line is a life, rising and falling with its social market value",
+                    Key = KeyCode.Alpha7, YaOld = Ya(1938), YaNew = 0, LogOffset = 600, Length = 10.735f, PopulationDetail = true,
+                    RhoScale = 4f, YScale = 0.5f, StrataEmphasis = 0f,
+                    TargetRho = 0.475f, TargetY = GraphStyle.HumansY, Pitch = 60, Distance = 8.6f, TargetYear = 1986,
                     Portrait = PortraitFraming.Narrow
                 },
                 new ViewPreset
                 {
-                    Id = "present", Title = "The present moment", Subtitle = "Where every line arrives",
-                    Key = KeyCode.Alpha8, YaOld = 150, YaNew = 0, LogOffset = 80, Length = 9, TargetRho = 2.2f, StrataEmphasis = 0.15f,
-                    TargetY = GraphStyle.HumansY, Pitch = 40, Distance = 8f, TargetYear = 2015
+                    Id = "present", Title = "Lives today", Subtitle = "Where every line arrives",
+                    Key = KeyCode.Alpha8, YaOld = Ya(1900), YaNew = 0, LogOffset = 80, Length = 6.8f, YScale = 0.8f, StrataEmphasis = 0f,
+                    TargetRho = 1.4f, TargetY = GraphStyle.HumansY, Pitch = 48, Distance = 6.4f, TargetYear = 1991,
+                    Portrait = PortraitFraming.Narrow
                 },
                 new ViewPreset
                 {

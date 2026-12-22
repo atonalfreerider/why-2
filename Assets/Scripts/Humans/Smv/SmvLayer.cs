@@ -19,6 +19,9 @@ namespace Why.Humans.Smv
     ///
     /// The simulation and all geometry run on a worker thread in a few hundred milliseconds (the original
     /// took minutes: one GameObject per segment, LINQ over the population every step).
+    ///
+    /// In the causality graph this layer draws the lives where they lie in their stream; the view of them alone, on two
+    /// bands with their names and measures, is <see cref="SmvStage"/>'s, and the lines here step back for it.
     /// </summary>
     [GraphScenes(GraphScene.Why, GraphScene.Economy)]
     public sealed class SmvLayer : GraphLayer
@@ -80,6 +83,12 @@ namespace Why.Humans.Smv
 
         const float CrowdExponent = 0.75f;
         const float CrowdMin = 0.3f;
+
+        /// <summary>
+        /// How strong the lives are inside their stream in the causality graph: as quiet as the lives of the other streams,
+        /// where in the economy they are the subject.
+        /// </summary>
+        const float InStream = 0.4f;
 
         /// <summary>
         /// When the director highlights the whole population (the smv:us or civ:united_states anchors), the
@@ -208,11 +217,15 @@ namespace Why.Humans.Smv
                 RegisterWaveAnchor(ctx);
             }
             double firstMid = data.FirstYear + 0.5;
-            geo.BuildPopulationCurves(firstMid - 4, GraphIds.Civ(civIndex));
+            bool economy = GraphScene.IsEconomy;
+            if (economy) geo.BuildPopulationCurves(firstMid - 4, GraphIds.Civ(civIndex));
 
             IReadOnlyList<Generation> generations =
                 world != null && world.UsGenerations.Count > 0 ? world.UsGenerations : FallbackGenerations;
-            foreach (Generation g in generations) geo.BuildGenerationPlane(g.from);
+            foreach (Generation g in generations)
+            {
+                if (economy) geo.BuildGenerationPlane(g.from);
+            }
 
             lineIds = new IdRange(GraphIds.Lifeline(civIndex, 0), GraphIds.Lifeline(civIndex, sim.People.Count - 1));
             ctx.Share(SmvPopulation.SharedKey, new SmvPopulation { Sim = sim, CivIndex = civIndex, LineIds = lineIds });
@@ -359,8 +372,10 @@ namespace Why.Humans.Smv
             }
         }
 
+        /// <summary>Names stand on the population in the economy; in the causality graph the stream has its own.</summary>
         void AddLabel(GraphContext ctx, LabelSpec spec)
         {
+            if (!GraphScene.IsEconomy) return;
             labels.Add(spec);
             ctx.Labels.Add(spec);
         }
@@ -546,10 +561,13 @@ namespace Why.Humans.Smv
             bool families = marriageMark != null && root != null && root.CurrentPreset != null && root.CurrentPreset.Id == FamiliesView;
             bool preset = root != null && root.CurrentPreset != null &&
                           (root.CurrentPreset.Id == PresetId || root.CurrentPreset.PopulationDetail || families);
+            // the two bands and the strata draw their own people
+            bool elsewhere = !GraphScene.IsEconomy && root != null && root.CurrentPreset != null && Bands.StreamViews.Presence(root.CurrentPreset.Id) <= 0;
             // the tour's stop on the families view is the bridge into the economy: its card stands where the marks would
             PlaceFamilyMarks(ctx, root != null ? root.CurrentPreset : null, families && !root.TourActive);
             if (waveAnchor != null && Economy.EconomyState.Year != waveYear) MoveWaveAnchor(ctx, Economy.EconomyState.Year);
             float visible = SmoothStep(CoarseFromPx, CoarseFullPx, eraPx);
+            if (elsewhere) visible = 0;
             float close = Mathf.Max(SmoothStep(FineFromSpreadPx, FineFullSpreadPx, spreadPx),
                 SmoothStep(FineFromEraPx, FineFullEraPx, eraPx));
             float fineTarget = visible * (preset ? 1f : close);
@@ -567,7 +585,7 @@ namespace Why.Humans.Smv
                 : 1f;
             crowd = Mathf.Lerp(crowd, crowdTarget, 1f - Mathf.Exp(-6f * dt));
 
-            float scene = SceneAlpha;
+            float scene = SceneAlpha * (GraphScene.IsEconomy ? 1 : InStream);
             Apply(fineMat, fineRenderers, fineAlpha * crowd * scene);
             Apply(coarseMat, coarseRenderer, coarseAlpha * crowd * scene);
             Apply(markerMat, markerRenderer, any * scene);

@@ -762,7 +762,7 @@ namespace Why.Life
         static float OurFade(float u, float uSapiens, float uHandoff)
         {
             float t = Mathf.Clamp01((u - uHandoff) / Mathf.Max(uSapiens - uHandoff, 1e-5f));
-            return 0.25f + 0.75f * t * t * (3 - 2 * t);
+            return (0.25f + 0.75f * t * t * (3 - 2 * t)) * Mathf.Clamp01(20f * t);
         }
 
         public override void Upload(GraphContext ctx)

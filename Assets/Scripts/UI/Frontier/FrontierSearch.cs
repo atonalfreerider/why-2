@@ -32,6 +32,12 @@ namespace Why.UI
             /// <summary>What could happen or once did: it comes after the places and people of the same name.</summary>
             public bool Late;
             public float Lon = float.NaN, Lat;
+
+            /// <summary>
+            /// How large it is, in steps of ten as everything here: people of a land or a city, thousands of dollars of an owner or a
+            /// company, followers of a star. Among names that fit as well the largest comes first.
+            /// </summary>
+            public float Size;
         }
 
         sealed class Hit
@@ -47,6 +53,7 @@ namespace Why.UI
         readonly Hit[] hits = new Hit[MaxHits];
         readonly List<Entry> entries = new List<Entry>();
         readonly Entry[] found = new Entry[MaxHits];
+        readonly float[] fits = new float[MaxHits];
         readonly UiFade listFade;
         int count, chosen, openedFrame;
         float closed;
@@ -297,8 +304,9 @@ namespace Why.UI
             if (land == null) return;
             for (int z = 0; z < land.Zones.Count; z++)
             {
-                Add(land.Zones[z].name, "land", land: z);
-                foreach (string other in Also(land.Zones[z].id)) Add(other, land.Zones[z].name, land: z);
+                float size = 1 + Mathf.Log10(1000 * (float)land.Population(z, land.Year)); // a step more: whoever types it means the land
+                Add(land.Zones[z].name, "land", land: z).Size = size;
+                foreach (string other in Also(land.Zones[z].id)) Add(other, land.Zones[z].name, land: z).Size = size;
             }
 
             // the country someone lives in may be a part of a land here
@@ -309,17 +317,24 @@ namespace Why.UI
                 {
                     int lat = country.LastIndexOf(' '), lon = country.LastIndexOf(' ', lat - 1);
                     Entry e = Add(country.Substring(0, lon), "in " + land.Zones[zone].name, land: zone);
+                    e.Size = 7.3f; // some ten millions, as most of them
                     e.Lon = float.Parse(country.Substring(lon + 1, lat - lon - 1), CultureInfo.InvariantCulture);
                     e.Lat = float.Parse(country.Substring(lat + 1), CultureInfo.InvariantCulture);
                 }
             }
 
-            for (int c = 0; c < land.Cities.Count; c++) Add(land.Cities[c].name, "city, " + land.Zones[land.Tiles[land.Cities[c].tile].Zone].name, city: c);
+            for (int c = 0; c < land.Cities.Count; c++)
+                Add(land.Cities[c].name, "city, " + land.Zones[land.Tiles[land.Cities[c].tile].Zone].name, city: c).Size = 6 + land.Cities[c].weight;
             foreach (KeyValuePair<string, Func<IEnumerable<Pick>>> list in FrontierSearchables.Lists)
             {
                 if (list.Key == "city" || list.Key == "zone") continue;
                 foreach (Pick p in list.Value() ?? Array.Empty<Pick>())
-                    if (!string.IsNullOrEmpty(p?.Name)) Add(p.Name, Said(list.Key), p).Late = list.Key == "event" || list.Key == "path";
+                {
+                    if (string.IsNullOrEmpty(p?.Name)) continue;
+                    Entry e = Add(p.Name, Said(list.Key), p);
+                    e.Late = list.Key == "event" || list.Key == "path";
+                    e.Size = float.IsNaN(p.Steps) ? 0 : p.Steps;
+                }
             }
         }
 
@@ -381,7 +396,20 @@ namespace Why.UI
             return b.ToString();
         }
 
-        /// <summary>Fills the hits: names that begin with the letters, then names with a word that does, then names that hold them; late ones two ways later.</summary>
+        /// <summary>
+        /// How well a name fits the letters (NaN: not at all). A family name is as good as a first name: what counts is that a word
+        /// begins with them, and then how large the thing is. The very beginning is worth one step, letters inside a word come after
+        /// all of these, and what could happen after the things and people.
+        /// </summary>
+        static float Fit(Entry e, string q)
+        {
+            int at = e.Folded.IndexOf(q, StringComparison.Ordinal);
+            if (at < 0) return float.NaN;
+            bool word = at == 0 || e.Folded[at - 1] == ' ' || e.Folded[at - 1] == '-' || e.Folded.IndexOf(" " + q, StringComparison.Ordinal) >= 0;
+            return e.Size + (at == 0 ? 1 : 0) - (word ? 0 : 20) - (e.Late ? 20 : 0);
+        }
+
+        /// <summary>Fills the hits with the names that fit best; of two that fit as well, the one gathered first.</summary>
         void Find()
         {
             count = 0;
@@ -389,17 +417,14 @@ namespace Why.UI
             string q = Fold(field.text.Trim());
             if (q.Length >= 2)
             {
-                for (int way = 0; way < 5 && count < MaxHits; way++)
+                foreach (Entry e in entries)
                 {
-                    foreach (Entry e in entries)
-                    {
-                        int at = e.Folded.IndexOf(q, StringComparison.Ordinal);
-                        if (at < 0) continue;
-                        bool word = at > 0 && (e.Folded[at - 1] == ' ' || e.Folded[at - 1] == '-') || at > 0 && e.Folded.IndexOf(" " + q, StringComparison.Ordinal) >= 0;
-                        if ((at == 0 ? 0 : word ? 1 : 2) + (e.Late ? 2 : 0) != way) continue;
-                        found[count++] = e;
-                        if (count == MaxHits) break;
-                    }
+                    float fit = Fit(e, q);
+                    if (float.IsNaN(fit) || count == MaxHits && fit <= fits[MaxHits - 1]) continue;
+                    int at = Mathf.Min(count, MaxHits - 1);
+                    for (; at > 0 && fits[at - 1] < fit; at--) (fits[at], found[at]) = (fits[at - 1], found[at - 1]);
+                    (fits[at], found[at]) = (fit, e);
+                    count = Mathf.Min(count + 1, MaxHits);
                 }
             }
 
@@ -409,6 +434,8 @@ namespace Why.UI
                 if (i >= count) continue;
                 hits[i].Name.text = found[i].Name;
                 hits[i].Note.text = found[i].Note;
+                // the name takes all the room its note leaves
+                hits[i].Name.rectTransform.sizeDelta = new Vector2(hits[i].Rect.sizeDelta.x - 36 - HudKit.Measure(hits[i].Note, found[i].Note).x, 24);
             }
 
             nothing.gameObject.SetActive(count == 0);

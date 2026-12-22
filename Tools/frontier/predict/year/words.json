@@ -4,7 +4,7 @@
   "lead": "195 lines of the physical world, of life and of people. A rule that saw only what was known at the time forecast them one year ahead, for every year from 1980 to 2025. Here is how far off it was, and what it says for 2027.",
   "p-rivals": "Yes, by eight of a hundred: our rule was off by 0.93, the best simple guess by 1.02. Someone who knew only the written plan built the test again and found the same. But the win is plainer than we thought. One number does as well: next year goes on at four fifths of the usual pace, the mean of the last five and the last thirty years. What the last year brought adds nothing.",
   "p-pros": "On eight American lines professionals are asked every autumn. They read the news, and were better on output, unemployment and prices. Our rule was better on ten-year interest and on profits. The mean of both beat the professionals on five of the eight. The IMF's forecasts of growth for 155 countries were no better than the usual pace: both are off by 2.2 points in the typical case, the mean of both by 2.1.",
-  "p-2027": "What the rule says. The pale bar holds 8 of 10 cases, the solid part 5 of 10, the thin mark is the newest value. Touch one to see its past.",
+  "p-2027": "What the rule says. The pale bar holds 8 of 10 cases, the solid part 5 of 10, the thin mark is the last year known. Touch one to see its past.",
   "p-arrows": "Matter and life today help to say what a country's mind will make in ten years (the forecast gets 6.8 of 100 better); the reverse does not help. But once a country's output is known as well, nothing of this is left. It may only be that rich and poor countries differ in everything.",
   "sources": "Every line has its source in SOURCES.md beside the scripts, all made or fetched on 22 December 2026. For lines marked * the publisher names no open licence, so only our forecast is shown.",
   "p-inside": "Of 100 values, 80 should fall inside the range. In calm years more do. In 2009, 2020 and 2021 only about half did. A pace tells what goes on; it never sees a break coming.",
@@ -17,7 +17,7 @@
   "All numbers are today's, revised ones. What was known at the time was rougher.",
   "The causes we wrote down beforehand (long and short interest, oil, permits and so on) did not help enough to count.",
   "The ranges were mended after the first scores: they now follow each line's own past misses. They fit the past better, but only 2027 can test them.",
-  "Each line is forecast by itself, so they need not fit together. Building for thinking machines grows by half here, American spending on computers by a seventh: both cannot be right.",
+  "Each line is forecast by itself, so they need not fit together. Building for thinking machines grows by nearly half here, American spending on computers by a seventh: both cannot be right.",
   "Lines marked old end in 2023 or before, so their 2027 is four years ahead or more. Lines marked as missed to one side five years running are ones the rule does not understand."
  ],
  "tierWords": {
@@ -33,7 +33,7 @@
   },
   {
    "id": "matter.us.electricity.sun",
-   "say": "An eighth more electricity from the sun in the US"
+   "say": "A fifth more electricity from the sun in the US"
   },
   {
    "id": "matter.us.electricity.coal",
@@ -106,7 +106,7 @@
   [
    "matter.us.electricity.sun",
    "Power from the sun, US",
-   "an eighth more"
+   "a fifth more"
   ],
   [
    "matter.us.electricity.coal",
@@ -116,7 +116,7 @@
   [
    "matter.price.oil",
    "Oil",
-   "about $91, 67 to 144"
+   "about $91, 60 to 152"
   ],
   [
    "life.world.people",
@@ -168,5 +168,97 @@
    "Spent on computers, US",
    "a seventh more"
   ]
+ ],
+ "judged": [
+  {
+   "name": "Oil, $ a barrel",
+   "tier": "matter",
+   "pace": "91",
+   "pros": "85 (US energy office), 79 (World Bank), both for Brent, which costs a little more",
+   "mine": "81",
+   "range": "60 to 125",
+   "why": "Both offices, and the IEA, count more oil coming out in 2027 than is burnt. But the way through the strait of Hormuz is not free yet."
+  },
+  {
+   "name": "Warmth, °C above 1951 to 1980",
+   "tier": "matter",
+   "pace": "1.53",
+   "pros": "1.43 (Met Office, brought to this scale)",
+   "mine": "1.47",
+   "range": "1.35 to 1.62",
+   "why": "A very strong El Niño is at its height. The years after the last three strong ones, 1998, 2016 and 2024, each set the record."
+  },
+  {
+   "name": "Electricity from the sun, world, TWh",
+   "tier": "matter",
+   "pace": "4,160",
+   "pros": "about 4,000 (IEA: 600 more than 2026)",
+   "mine": "4,030",
+   "range": "3,880 to 4,200",
+   "why": "What will shine in 2027 mostly stands already, and fewer panels went up in 2026 than in 2025: 556 gigawatts against 655."
+  },
+  {
+   "name": "Wheat, $ a tonne",
+   "tier": "life",
+   "pace": "281",
+   "pros": "353 (World Bank)",
+   "mine": "310",
+   "range": "245 to 400",
+   "why": "Dear fertiliser, war round the Black Sea and El Niño speak for dearer wheat. Stores fuller than ever speak against it."
+  },
+  {
+   "name": "Output, US, growth",
+   "tier": "mind",
+   "pace": "2.0%",
+   "pros": "2.2 to 2.5% (five sources)",
+   "mine": "2.3%",
+   "range": "0.6 to 3.6%",
+   "why": "On this line people who read the news did better than any pace for 44 years. So I follow them."
+  },
+  {
+   "name": "Interest set by the Fed, mean of the year",
+   "tier": "mind",
+   "pace": "3.9%",
+   "pros": "4.5% by the middle (CBO), 4.6% at the end (Fed)",
+   "mine": "4.35%",
+   "range": "3.8 to 4.8%",
+   "why": "It was raised on 9 December 2026, to between 4 and 4.25. The pace has not heard of it."
+  },
+  {
+   "name": "Five builders of machines that think: what they build for, $ billion",
+   "tier": "mind",
+   "pace": "1,320",
+   "pros": "about 1,200 (analysts, second hand)",
+   "mine": "1,150",
+   "range": "930 to 1,450",
+   "why": "If nothing grew from here it would be 930. Chips and memory are ordered. Power lines and transformers take two years and more."
+  },
+  {
+   "name": "Data centres under construction, US, $ billion",
+   "tier": "mind",
+   "pace": "114",
+   "pros": "none found",
+   "mine": "130",
+   "range": "95 to 165",
+   "why": "In October building already ran at 105 a year, nearly twice as much as a year before."
+  },
+  {
+   "name": "US firms using AI, November 2027",
+   "tier": "mind",
+   "pace": "32% (last year's step again; too short to test)",
+   "pros": "28.5% by spring (the firms themselves)",
+   "mine": "33%",
+   "range": "29 to 37%",
+   "why": "In May firms expected 23% by November. It became 25."
+  },
+  {
+   "name": "Orders completed by agents, Black Friday to Cyber Monday",
+   "tier": "mind",
+   "pace": "no past",
+   "pros": "none found",
+   "mine": "0.7%",
+   "range": "0.3 to 2%",
+   "why": "2026: under 0.5%, on one large payment network. Machines find goods long before people hand them the purse."
+  }
  ]
 }

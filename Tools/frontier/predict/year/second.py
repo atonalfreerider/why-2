@@ -15,12 +15,35 @@ Tried and left out, for it did not help on the past: correcting a line by its ow
 """
 import json, os
 import numpy as np
-from engine import HERE, STAND, CUT, back, features, forecast, load, locked, rows, scored, Line
-from report import nowcast
+from engine import HERE, STAND, CUT, back, f, features, forecast, load, locked, rows, scored, Line
 
 PULL_OWN, NARROW, WIDE = 10, 0.25, 3
 LATER = [("matter.electricity.%s" % k, "matter.electricity.month.%s" % k) for k in ("all", "sun", "wind", "coal", "nuclear")] + [("life.us.deaths", "life.us.deaths.month"), ("life.us.people", "life.us.people.month")]
 FIRST = dict(prices="picked", nature="picked", parts="picked")   # where the picked guess won, as the plan says
+
+
+def thisyear(l, T, L):
+    """The year T as one reckons it at its end: the months known, the others at the level now with the usual season of that month put back.
+    (nowcast in report.py leaves the season out: a year of electricity whose summer is known came out 1 to 5 of 100 too high.)"""
+    x, n = l.cut(T), l.n
+    a, e = T * n - l.k0, len(l.cut(T)) - 1
+    raw = []
+    for i in range(n):
+        if a + i <= e and np.isfinite(x[a + i]):
+            raw.append(back(l.kind, x[a + i]))
+            continue
+        off = []
+        for j in range(1, 6):
+            c = a + i - j * n
+            lo, hi = c - n // 2, c + n // 2
+            if lo < 0 or hi > e or l.sum != "sum" or n < 4:          # rates and yearly rates are freed of the season by their offices
+                continue
+            q, g = x[lo:hi + 1], np.ones(n + 1)
+            g[0] = g[-1] = 0.5
+            if np.isfinite(q).all():
+                off.append(x[c] - (q * g).sum() / g.sum())
+        raw.append(back(l.kind, L + (float(np.mean(off)) if len(off) >= 2 else 0.0)))
+    return float(f(l.kind, np.mean(raw)))
 
 
 def fine():
@@ -122,7 +145,7 @@ def run():
         full = {y: v for y, v in full.items() if np.isfinite(v)}
         newest = src.newest // src.n
         if src.n > 1 and newest == STAND:
-            before, year = nowcast(src, STAND, r["L"]) if src.sum != "last" else r["L"], STAND
+            before, year = thisyear(src, STAND, r["L"]) if src.sum != "last" else r["L"], STAND
         else:
             year = max(full) if full else newest
             before = full.get(year, r["L"])

@@ -110,3 +110,42 @@ And those who are ahead use it more: 58 of 100 with a higher degree, 32 without 
 5. **Give a range that has been checked on the past**, and say how often things fell outside it.
 6. **Set it beside the simplest guesses and the professionals.** If it does not beat them, use them.
 7. **Come back when the year is over**, and tell the misses first.
+
+## 6. What the two tests said
+
+*Written after the scores; parts 1 to 5 stand as they were. The plan, the causes, the groups and the program were locked in Git before any score was seen. Two others then went over it: one built the test anew from the plan alone, one tried to break it. The whole report, misses first: [YEAR.md](YEAR.md). To look at: [year/index.html](year/index.html).*
+
+**What it did to the rules of part 3**
+
+| Rule | Settled today | What it really shows |
+| --- | --- | --- |
+| **C2**, a pace is part lasting, part luck (chance given: 60) | **stands** | 185 lines, 46 years: off by 0.93 of a usual year's change, the best simple guess by 1.02. Built anew by somebody else: 0.94 against 1.04. But one number does as well as our forty-four |
+| **C1**, the lower helps to foresee the upper (chance given: 40) | **stands by its own measure, and we do not lean on it** | At ten years energy, warmth, births and health help to foresee output and knowledge, not the reverse. Once a country's wealth is known, nothing of it is left |
+
+**Three things learned.**
+
+1. **What lasts is slow.** The last year's pace tells nothing about the next one once the pace of five and of thirty years is known. A forecast in one sentence: *it goes on from where it stands, at four fifths of its usual pace*. News is mostly luck. The exceptions are things that move by counting bodies, such as people and age.
+2. **A pace knows nothing of breaks.** In calm years 85 to 90 of 100 values fell where they should. In 2009, 2020 and 2021 it was about half. So a forecast needs two parts: how things go on, and what could break them (rule R2 of [THEORY-2](THEORY-2.md) says who then falls, never when). The second part has no test yet that deserves the name.
+3. **Our reasons have not yet earned their place.** 26 arrows, each written down beforehand with its sign, made the forecasts of 16 lines 2 of 100 better, which chance alone could do. They helped where the American business cycle is concerned (unemployment 14 of 100, output 13, jobs in building 25) and did harm for consumer prices, whose miss grew by two thirds. Picked out afterwards, that is a hint for the next test and no result. It is a hard finding for a page about causes. It does not say that causes are not there. It says that at one year's distance most of them are already in the pace, or in the price, or that we do not know them well enough.
+
+**What follows for how a forecast is made.** Point 2 of part 5 becomes simpler (one number, not a table), point 4 stays empty for now, and point 6 gets more weight: the mean of a plain pace and of people who read the news beat those people on five of eight lines, and for growth in 155 countries as well.
+
+## 7. What machines that think may do to the future
+
+*Written by a model of Anthropic, a firm that gains if the second or third road comes. The odds are my judgement, not a calculation.*
+
+**Where it stands at the end of 2026.** What the best machines can do grows fast: the length of a task they manage half of the time doubles about every 3.6 months (with a huge range of error), and the price of a given ability falls about 13 times a year. What people *do* with them grows more slowly. In America 39 of 100 workers used one in the past week, but it touched 6 of 100 working hours and saved 2.
+In the European Union 32.5 of 100 firms use one, 20 a year before. Output for each hour of work grows about 2.4% a year, no faster than its mean since 2019. The brakes are matter: a transformer takes two to three years to arrive, a gas turbine about five, a line to the grid five to ten.
+
+| Road to 2035 | What is said about it | What one would see in 2027 | My odds |
+| --- | --- | --- | --- |
+| **Held back.** The part that did not get faster decides (C5) | output 1 to 2 of 100 higher in ten years (Acemoglu; Penn Wharton) | machines touch under 10 of 100 working hours; output per hour grows less than 2% | 35 |
+| **Like electricity or the computer.** Slow at first, then for ten years half a point to one and a half more growth a year | 0.4 to 1.3 points a year in America (authors at the OECD); the web's boom gave 1 to 1.5 | 10 to 25 of 100 hours; output per hour 2 to 4% | 55 |
+| **Runs away.** Machines make the machines that think | growth above 30% a year needs half to two thirds of all tasks done by machines (Epoch AI) | more than 25 of 100 hours; output per hour above 5%; power and chips no longer the brake | 10 |
+
+The earlier ones took their time: electricity about forty years from the first power station until factories got faster, the computer about 24.
+
+**What stays scarce when thinking gets cheap?** If C5 is right, that is where value goes: power and lines to the grid; chips and memory; the trust of others and their attention, which has 24 hours a day; permission (laws, licences); hands that care for people and build; the right to decide and to own. This is a guess with a test: C5 names three makers of chips and the day.
+
+**What it does to a person.** Three things are known a little: the tool lifts those behind in a set task (C8); it lifts those who are already ahead where one must choose the task; the first rung gets narrower for the young. What nobody knows is where they end after ten years. A small world worked out in numbers ([LADDER.md](../../Tools/frontier/predict/ladder/LADDER.md), simulated) says what to watch: at the bottom the five changes nearly cancel;
+at the top and in being seen they do not, because when everybody's agent compares many offers, everybody finds the same few. What would decide it: whether set work remains, whether good agents are free, whether agents choose by name or by fit, and who owns the machines.

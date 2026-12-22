@@ -1,7 +1,7 @@
 # Track 1: theory, prediction, and the design as a whole
 
 *For the deep session (Opus 5.6, effort xhigh; max for a single hard question). It thinks, tests and decides; it writes no app code, no narration and gathers no data itself. What it needs from
-the others it orders (see "Orders" in [README.md](README.md)). State of 22 December 2026, evening: the first session of this track is done. What it did and what comes next: [part 8](#8-where-to-start).*
+the others it orders (see "Orders" in [README.md](README.md)). State of 22 December 2026, night: two sessions of this track are done. What it did and what comes next: [part 8](#8-where-to-start).*
 
 What this track is for: **turn a picture that explains the present into a theory that can be wrong.** The app now shows a hierarchy of causes, moats, laws, a
 shifting field and fields of chances. Only a part of that has been tested, and the tests were humbling. The next step is not more pictures. It is to find which
@@ -43,6 +43,8 @@ values (experiment 5), and firms and species must die by the same rule (experime
 
 The theory in one page, eight rules and what each forbids: [THEORY-2.md](../theory/THEORY-2.md). We wrote down seven things it promised, and how sure we were. **None of the seven came true.**
 
+**Why things change**, across all three tiers, with seven rules that can lose and the day on which each is settled: [THEORY-3.md](../theory/THEORY-3.md). What the test one year ahead said, and 2027: [YEAR.md](../theory/YEAR.md).
+
 The older theory of the economy scene is in [THEORY.md](../hills-design/THEORY.md): every actor runs one program (money in → a mind weighs desire against fear →
 money out → the next balance sheet). Two things in it are not yet in the new present: **the two rivers of desire and fear for every actor**, and **temper**
 (how far one looks ahead, how much one stakes, how much one guards), which today only moves the bodies on the map.
@@ -61,6 +63,8 @@ Tested means: against what really happened, by a rule fixed before the scores. T
 | Big stays big: 93 of 100 firms twice as large as number ten are still among the ten after ten years, of the others 40 | counted |
 | The machines on top stand on shallow moats, those who feed them on deep ones | judged, by one rule for all |
 | The chain of work got longer: some 5 to 8 steps in 1900, some 10 to 14 today | safe against doubt about the needs; the order of the years in between is not |
+| Next year = where it stands + four fifths of its usual pace (the mean of five and of thirty years): off by 0.93 of a usual year's change, the best simple guess 1.02; 185 lines, 46 years; built anew by a second reader ([YEAR.md](../theory/YEAR.md)) | proven, but small: twenty lines carry nearly all of it, none of it shows on lines never revised |
+| The mean of a plain pace and of professionals beats the professionals | on five of eight American lines, and for growth in 155 countries |
 | The rule of the stop tells *whether* something falls: right in 18 of 21 real stops | counted, but it hangs on where one says that harm begins |
 
 | Fell | What the past said |
@@ -78,6 +82,9 @@ Tested means: against what really happened, by a rule fixed before the scores. T
 | What others build on keeps less | not proven, and not even the direction is safe: 29 pairs of 15 things |
 | The ranges can be widened until they hold in bad decades | no: a bad decade comes before anybody can have learned from it |
 | Today's chain of work is the longest | in 72 of 100 throws of the judged needs. Longer than in 1900: in 99 |
+| What moved fast last year moves fast next year | says nothing once the pace of five and thirty years is known |
+| 26 causes written down beforehand (interest, oil, permits, profits …) make next year's forecast better | 2 of 100, not proven; for consumer prices they did harm |
+| Matter and life foretell mind at ten years, not the reverse | true by its own measure (+6.8 against −0.9 of 100), and gone once a country's output is known |
 | Gap to the richest, investment, schooling, trade explain a land's growth | fine stories; without them the forecast was no worse |
 
 Sentences that must not come back to the screen are collected in [must-not-say.md](must-not-say.md).
@@ -115,7 +122,11 @@ The weak points:
 | | state on 22 December 2026 | what is next |
 | --- | --- | --- |
 | 1 The register | **locked and public** | "What we said" in the app ([order](orders/C-what-we-said.md)); second edition in March 2027 |
-| 2 How long a pace lasts | **done: no law** | **2b**: a lasting pace plus the luck of the window, or "back toward the usual": a new plan, learned on lines nobody has looked at yet |
+| 2 How long a pace lasts | **done: no law** | done as 2b |
+| 2b Lasting part and luck | **done, one year ahead: yes**, but one number does as well as our forty-four | the same for five and ten years, with one number, on lines nobody has looked at |
+| 15 The arrows between the tiers | **done: yes by its own measure, gone when output is known** | nothing, before somebody has a better question |
+| 16 Who climbs when everybody has a machine that thinks | **simulated**, [LADDER.md](../../Tools/frontier/predict/ladder/LADDER.md) | feed it with counted numbers as they come |
+| 17 The year 2027 | **written down on 22 December 2026**, by the pace, by one number, by professionals, by judgement | `year/` read again in January and in December 2028 |
 | 3 The stop rule | **done: thrift no, price no, level with the money rule** | **3b**: do orders fall more, the fuller the shelves? (orders R13, R1) |
 | 5a Market and moats | **done: no** | 5b, as soon as each firm has its trade (order R3) |
 | 7 Peak and floor | **done: not proven** | once more when the missing margins are there (order R11) |
@@ -307,12 +318,14 @@ Judge it by the five questions in `design/why.md`, against the three modes as th
 **Done in the first session (22 December 2026):** the theory in one page; the register locked; experiments 2, 3, 5a, 7, 11 and 12, each with a plan that was fingerprinted and pushed before the first score, and each attacked afterwards by readers who had not seen our reasons (they found a sign read the wrong way round, three firms
 with the accounts of others, and a wrong conclusion about the chain; all mended, all named in the reports); twelve orders; the sketch of one world, judged and turned down.
 
+**Done in the second session (22 December 2026):** why things change ([THEORY-3.md](../theory/THEORY-3.md), 122 findings each opened twice, 50 objections worked in); 200 lines of public data fetched and checked; the forecast one year ahead on 46 years, locked first, then built anew by one reader and attacked by another; 2027; a small world of who climbs; the language of facets for all forms ([forms.md](forms.md)) with ten orders built by helpers; silent films.
+
 **Next session, in this order:**
 
-1. Read this page, then [THEORY-2.md](../theory/THEORY-2.md), part 5.
-2. **Experiment 2b**, the best lead: is a pace a lasting part plus the luck of its window? Write the plan first. Beware: the 13 groups have been looked at; the test needs lines nobody has used (order them if there are none), or the years kept out.
+1. Read this page, then [THEORY-3.md](../theory/THEORY-3.md), parts 3 and 6.
+2. **Breaks.** A pace holds in calm years and fails in 2009, 2020, 2021. The next question is not when a break comes, but what then falls and how far: rule R2 on the breaks since 1970, with the plan written first.
 3. **Experiment 6**, who is not here yet. It needs nothing new, and "one bud without a name" may be the most honest thing we could draw.
-4. Look at what research has brought in [orders/](orders/): R3 opens 5b, R12 the chain, R11 the peak, R13 the shelves. Each needs a new plan before the numbers are read in.
-5. **Experiment 4**, the thousand Trees, as soon as 2b has said what a pace is.
-6. The design: part 6, "what the sketch showed".
+4. **The hint about causes**: they helped for unemployment, output and jobs in building, and were picked out afterwards. A new plan, other countries' data, the same signs.
+5. Look at what research has brought in [orders/](orders/): R3 opens 5b, R12 the chain, R11 the peak, R13 the shelves.
+6. **Experiment 4**, the thousand Trees: a pace is now four fifths of the usual one.
 7. Every quarter a new edition of the register (the next in March 2027), and `python3 Tools/frontier/predict/register/score.py 2026-12 due`.

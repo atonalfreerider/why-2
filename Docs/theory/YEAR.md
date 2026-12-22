@@ -48,3 +48,39 @@ By the plan's measure the claim **stands**: up helps more than down at ten years
 
 Two checkers went over the first cut and named forecasts for 2027 that nobody who knows the subject would sign: 8.1 to 8.6 billion people, a range far too wide; Alphabet's building, from the year 2025 although nine months of 2026 are known. [second.py](../../Tools/frontier/predict/year/second.py) mends four things and says so: each line's range now follows its own past misses (lines with far too narrow a range: 8 instead of 21; far too wide: 13 instead of 27); newer quarters are used where they exist; old lines are marked; so are lines missed to the same side five years running. A fifth idea, to correct a line by its own steady error, did not help on the past and was left out. The middle values are those of the locked rule, but for the ten firm lines with newer quarters.
 
+A fifth mend came later the same day: the value shown for 2026 filled the months still missing without their season, so electricity stood 1 to 5 of 100 too high. It touched only the number shown beside the forecast, not the forecast and not a score.
+
+## 2027
+
+**What the rule says** (8 of 10 between the numbers in brackets; all 195 lines in [year/index.html](year/index.html)):
+
+| | 2026 | 2027 |
+| --- | --- | --- |
+| Carbon in the air, parts per million | 429.3 | 431.9 (431.0 to 433.5) |
+| Warmth against 1951 to 1980, °C | 1.32 | 1.53 (1.44 to 1.71) |
+| Electricity from the sun, world, terawatt-hours | 3,390 | 4,160 (3,190 to 6,150) |
+| Oil, dollars a barrel | 89 | 91 (60 to 152) |
+| People, billion | 8.22 in 2025 | 8.36 (8.28 to 8.44) |
+| Output, US | | +2.0% (-0.4 to +4.5) |
+| Prices, US | | +2.6% (+1.3 to +4.4) |
+| Unemployment, US | 4.2 | 4.3 (3.0 to 5.5) |
+| Spent on data centres under construction, US, $ billion | 78 | 114 (82 to 158) |
+
+**Where causes say something else.** These ten are my judgements, not the rule's. No test has shown yet that such reasons beat a pace. Both numbers stand here, and early 2028 decides (the last row: December 2027).
+
+| 2027 | The pace | Professionals | Judged | 8 of 10 between | Why |
+| --- | --- | --- | --- | --- | --- |
+| Oil, $ a barrel, mean of three kinds | 91 | [85](https://www.eia.gov/outlooks/steo/archives/dec26.pdf), [79](https://www.worldbank.org/en/news/press-release/2026/10/28/commodity-markets-outlook-october-2026), both for Brent, 7 of 100 dearer | **≈81** | 60 to 125 | [more comes out than is burnt](https://www.ogj.com/general-interest/economics-markets/news/55424614/iea-cuts-2027-oil-supply-forecast-as-disruptions-intensify), by 2.5 to 3.8 million barrels a day; Hormuz is not free yet |
+| Warmth, °C | 1.53 | [1.70 above 1850 to 1900](https://www.metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2026/2027-heading-for-a-global-temperature-record), 1.43 here | **≈1.47** | 1.35 to 1.62 | [a very strong El Niño](https://cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml) at its height; warmest year measured: 90 of 100 |
+| Electricity from the sun, world, TWh | 4,160 | [600 more a year](https://electrek.co/2026/07/22/iea-global-power-demand-is-surging-and-renewables-are-passing-coal/) (IEA, second hand) | **≈4,030** | 3,880 to 4,200 | [556 gigawatts put up in 2026, 655 in 2025](https://taiyangnews.info/markets/rystad-energy-662-gw-solar-159-gw-storage-in-2027), at about 1.07 TWh each |
+| Wheat, $ a tonne | 281 | [353](https://millermagazine.com/blog/world-bank-forecasts-sharp-rise-in-grain-prices-through-2027-7100) (World Bank, second hand) | **≈310** | 245 to 400 | dear fertiliser, war round the Black Sea, El Niño; against it [the fullest stores ever](https://www.fao.org/worldfoodsituation/csdb/en/) |
+| Output, US | +2.0% | [2.2](https://fortune.com/2026/12/18/cbo-economic-forecast-2027-inflation-fed-rate-hikes-labor-force/) to [2.5%](https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm) | **≈2.3%** | 0.6 to 3.6% | professionals were better than any pace here for 44 years |
+| Interest set by the Fed, mean of the year | 3.9% | 4.5% by the middle, 4.6% at the end | **≈4.35%** | 3.8 to 4.8% | [raised on 9 December](https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf) to 4 to 4.25 |
+| Building by Microsoft, Alphabet, Amazon, Meta, Oracle, $ billion | 1,320 | about 1,200 (Goldman Sachs, seen only in search results) | **≈1,150** | 930 to 1,450 | the newest quarter four times over is 930; [transformers two to three years, turbines five](https://iea.blob.core.windows.net/assets/3179f7f8-01f6-4dd6-bffa-c9f7b73f1dc9/KeyQuestionsonEnergyandAI.pdf) |
+| Data centres under construction, US, $ billion | 114 | none found | **≈130** | 95 to 165 | October 2026 ran at 105 a year, October 2025 at 54 |
+| US firms using AI, November 2027 | 32%, last year's step again | firms themselves: 28.5% by spring | **≈33%** | 29 to 37% | in May they expected 23% by November; it became 25 |
+| Orders completed by agents, Black Friday to Cyber Monday | no past | none found | **≈0.7%** | 0.3 to 2% | [under 0.5% in 2026](https://www.adyen.com/knowledge-hub/retail-trends-bfcm-2026) on one payment network; rule C7 of [THEORY-3](THEORY-3.md) |
+
+These are forecasts about the world, no advice on what to buy or sell.
+
+**What could break it** and is in none of these numbers: the strait of Hormuz shut again, a sudden stop of money for data centres, a war between those who make chips and those who need them, a new sickness. In a year like 2009 or 2020 half of the lines leave their range.

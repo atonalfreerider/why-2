@@ -66,3 +66,14 @@ reads this page first; whoever refutes another one adds it here.
 - Mistral's 220%, xAI's 273% and OpenAI's 239% as facts: an aim, and paces stretched to a year.
 - Tungsten's and germanium's growth as money counted: only the price is known.
 - "The tariffs of 1930 cut America's imports by two thirds." Most of it was the slump; a study gives the tariff, made heavier by falling prices, nearly a quarter of the fall of the first two years.
+
+## Forecasts, causes, thinking machines (22 December 2026)
+
+- "Our rule beats the professionals", or "beats all simple guesses" without: by eight of a hundred, mostly in twenty lines, and one number does as well.
+- "80 of 100 fall inside the range" as if every year were alike: 55 in 2009, 53 in 2020, 51 in 2021.
+- "Matter and life carry the mind: tested." The test saw which tier helps to *forecast* which, and nothing is left of it once a country's wealth is known.
+- "Causes make our forecasts better." 26 of them did not, beyond what chance could do.
+- "The IMF's forecasts were too high by 1,113 points": a mean spoiled by a few countries whose money collapsed.
+- "Agents already do x of 100 of the shopping" from figures that say "influenced by". Completed by an agent: under one order in a hundred in the West.
+- "AI lifts the poor", "AI takes the first rung away": trials and payrolls disagree; say who counted and where.
+- The small world of who climbs ([LADDER.md](../../Tools/frontier/predict/ladder/LADDER.md)) without the word "simulated".

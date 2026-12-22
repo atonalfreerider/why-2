@@ -4289,7 +4289,7 @@
 }
 },
 "matter.electricity.month.all": {
-"before": 32164.2,
+"before": 32123.6,
 "before_year": 2026,
 "middle": 33192.1,
 "fifty": [
@@ -4311,7 +4311,7 @@
 }
 },
 "matter.electricity.month.sun": {
-"before": 3534.98,
+"before": 3393.21,
 "before_year": 2026,
 "middle": 4160.79,
 "fifty": [
@@ -4333,7 +4333,7 @@
 }
 },
 "matter.electricity.month.wind": {
-"before": 2837.42,
+"before": 2904.34,
 "before_year": 2026,
 "middle": 3275.57,
 "fifty": [
@@ -4355,7 +4355,7 @@
 }
 },
 "matter.electricity.month.coal": {
-"before": 10314.1,
+"before": 10373.2,
 "before_year": 2026,
 "middle": 10485.5,
 "fifty": [
@@ -4377,7 +4377,7 @@
 }
 },
 "matter.electricity.month.nuclear": {
-"before": 2742.18,
+"before": 2763.56,
 "before_year": 2026,
 "middle": 2775.26,
 "fifty": [
@@ -4399,7 +4399,7 @@
 }
 },
 "matter.us.electricity.all": {
-"before": 4612.58,
+"before": 4549.61,
 "before_year": 2026,
 "middle": 4636.42,
 "fifty": [
@@ -4651,7 +4651,7 @@
 }
 },
 "matter.us.electricity.coal": {
-"before": 695.035,
+"before": 685.155,
 "before_year": 2026,
 "middle": 666.533,
 "fifty": [
@@ -4903,7 +4903,7 @@
 }
 },
 "matter.us.electricity.gas": {
-"before": 1899.89,
+"before": 1873.94,
 "before_year": 2026,
 "middle": 1943.95,
 "fifty": [
@@ -5155,7 +5155,7 @@
 }
 },
 "matter.us.electricity.nuclear": {
-"before": 792.652,
+"before": 790.805,
 "before_year": 2026,
 "middle": 790.641,
 "fifty": [
@@ -5407,7 +5407,7 @@
 }
 },
 "matter.us.electricity.water": {
-"before": 252.254,
+"before": 245.04,
 "before_year": 2026,
 "middle": 222.561,
 "fifty": [
@@ -5659,7 +5659,7 @@
 }
 },
 "matter.us.electricity.wind": {
-"before": 493.865,
+"before": 501.819,
 "before_year": 2026,
 "middle": 554.429,
 "fifty": [
@@ -5861,7 +5861,7 @@
 }
 },
 "matter.us.electricity.sun": {
-"before": 377.98,
+"before": 356.898,
 "before_year": 2026,
 "middle": 427.839,
 "fifty": [
@@ -11879,7 +11879,7 @@
 }
 },
 "life.us.deaths.month": {
-"before": 3080710.0,
+"before": 3099760.0,
 "before_year": 2026,
 "middle": 3056860.0,
 "fifty": [
@@ -24051,7 +24051,7 @@
 }
 },
 "mind.us.retail": {
-"before": 8780050.0,
+"before": 8776330.0,
 "before_year": 2026,
 "middle": 9158360.0,
 "fifty": [
@@ -24330,7 +24330,7 @@
 }
 },
 "mind.us.firm_applications": {
-"before": 6254640.0,
+"before": 6256400.0,
 "before_year": 2026,
 "middle": 6289460.0,
 "fifty": [
@@ -24427,7 +24427,7 @@
 }
 },
 "mind.us.firm_applications_employer": {
-"before": 1761650.0,
+"before": 1760380.0,
 "before_year": 2026,
 "middle": 1739910.0,
 "fifty": [
@@ -36554,7 +36554,7 @@
 }
 },
 "mind.firm.nvidia.revenue_y": {
-"before": 409.144,
+"before": 407.555,
 "before_year": 2026,
 "middle": 697.499,
 "fifty": [
@@ -36681,7 +36681,7 @@
 }
 },
 "mind.firm.microsoft.revenue_y": {
-"before": 359.388,
+"before": 361.45,
 "before_year": 2026,
 "middle": 422.494,
 "fifty": [
@@ -36765,7 +36765,7 @@
 }
 },
 "mind.firm.microsoft.capex_y": {
-"before": 145.636,
+"before": 145.723,
 "before_year": 2026,
 "middle": 216.22,
 "fifty": [
@@ -36849,7 +36849,7 @@
 }
 },
 "mind.firm.alphabet.revenue_y": {
-"before": 486.366,
+"before": 495.098,
 "before_year": 2026,
 "middle": 602.034,
 "fifty": [
@@ -36933,7 +36933,7 @@
 }
 },
 "mind.firm.alphabet.capex_y": {
-"before": 184.427,
+"before": 183.754,
 "before_year": 2026,
 "middle": 297.657,
 "fifty": [
@@ -37017,7 +37017,7 @@
 }
 },
 "mind.firm.amazon.revenue_y": {
-"before": 790.449,
+"before": 818.604,
 "before_year": 2026,
 "middle": 963.106,
 "fifty": [
@@ -37101,7 +37101,7 @@
 }
 },
 "mind.firm.amazon.capex_y": {
-"before": 252.112,
+"before": 258.545,
 "before_year": 2026,
 "middle": 421.418,
 "fifty": [
@@ -37185,7 +37185,7 @@
 }
 },
 "mind.firm.meta.revenue_y": {
-"before": 247.837,
+"before": 254.589,
 "before_year": 2026,
 "middle": 326.471,
 "fifty": [
@@ -37254,7 +37254,7 @@
 }
 },
 "mind.firm.meta.capex_y": {
-"before": 117.436,
+"before": 121.135,
 "before_year": 2026,
 "middle": 191.584,
 "fifty": [
@@ -37536,7 +37536,7 @@
 }
 },
 "mind.world.arxiv": {
-"before": 394585.0,
+"before": 393375.0,
 "before_year": 2026,
 "middle": 512765.0,
 "fifty": [
@@ -37698,7 +37698,7 @@
 }
 },
 "mind.world.arxiv_cs": {
-"before": 204504.0,
+"before": 202402.0,
 "before_year": 2026,
 "middle": 271536.0,
 "fifty": [
@@ -37815,7 +37815,7 @@
 }
 },
 "mind.world.wikipedia_new": {
-"before": 201285.0,
+"before": 201437.0,
 "before_year": 2026,
 "middle": 200007.0,
 "fifty": [
@@ -38163,7 +38163,7 @@
 }
 },
 "mind.world.ai_models": {
-"before": 127.367,
+"before": 130.075,
 "before_year": 2026,
 "middle": 124.845,
 "fifty": [

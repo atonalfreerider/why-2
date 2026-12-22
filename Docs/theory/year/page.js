@@ -81,18 +81,19 @@ for (const t in T) {
 
 if (D.judged.length) {
   head($('judged'), ['2027', 'The pace says', 'Professionals say', 'With causes, judged', '8 of 10 between', 'Why']);
-  $('judged').append(el('tbody', {}, ...D.judged.map(j => el('tr', {}, el('td', { style: `border-left:3px solid var(--${j.tier})` }, j.name), ...[j.pace, j.pros, j.mine, j.range, j.why].map((c, i) => el('td', i === 4 ? { class: 'why' } : i === 2 ? { style: 'font-weight:600' } : {}, c))))));
+  $('judged').append(el('tbody', {}, ...D.judged.map(j => el('tr', {}, el('td', { style: `border-left:3px solid var(--${j.tier})` }, j.name), ...[j.pace, j.pros, j.mine, j.range, j.why].map((c, i) => el('td', { class: i === 4 ? 'why' : i === 2 ? 'mine' : '', 'data-of': ['The pace', 'Professionals', 'Judged', '8 of 10 between', ''][i] }, c))))));
 } else $('judgedBox').remove();
 
+const one = v => v.toFixed(1).replace(/^-(0\.0)$/, '$1').replace('-', '−');
 if (D.arrows) for (const h of [1, 5, 10]) {
   const box = el('div', {}, el('h3', { style: 'margin:0 0 6px;font-size:20px' }, h === 1 ? 'One year ahead' : `${h} years ahead`)), r = el('div', { class: 'rows', style: 'grid-template-columns:minmax(0,1fr) auto;font-size:15px' });
-  D.arrows.filter(a => a.h === h).forEach(a => r.append(el('span', {}, `${T[a.source]} → ${T[a.target].toLowerCase()}`), el('span', { style: `font-variant-numeric:tabular-nums;${a.answer === 'yes' ? 'font-weight:600' : 'color:var(--soft)'}` }, `${a.value > 0 ? '+' : ''}${a.value.toFixed(1)} (${a.low.toFixed(1)} to ${a.high.toFixed(1)})`)));
+  D.arrows.filter(a => a.h === h).forEach(a => r.append(el('span', {}, `${T[a.source]} → ${T[a.target].toLowerCase()}`), el('span', { style: `font-variant-numeric:tabular-nums;${a.answer === 'yes' ? 'font-weight:600' : 'color:var(--soft)'}` }, `${a.value >= .05 ? '+' : ''}${one(a.value)} (${one(a.low)} to ${one(a.high)})`)));
   box.append(r); $('arrows').append(box);
 }
 
 const table = $('all'), body = el('tbody'); head(table, ['Line', 'Unit', 'Last', 'Year', '2027', '8 of 10 between', 'Mean miss', 'Note']); table.append(body);
 let tier = 'all';
-const rows = () => { const q = $('find').value.toLowerCase(); body.replaceChildren(...D.lines.filter(l => (tier === 'all' || l.tier === tier) && (l.name + l.unit).toLowerCase().includes(q)).map(l => el('tr', {}, el('td', { style: `border-left:3px solid var(--${l.tier})` }, l.years.length ? el('a', { href: '#fan', on: { click: e => { e.preventDefault(); choose(l.id); scrollTo({ top: 0, behavior: 'smooth' }); } } }, l.name) : l.name + ' *'), ...[l.unit, num(l.before), l.beforeYear, num(l.middle), `${num(l.eighty[0])} to ${num(l.eighty[1])}`, l.miss == null ? 'too short' : l.miss.toFixed(2), l.note].map(c => el('td', {}, String(c)))))); };
+const rows = () => { const q = $('find').value.toLowerCase(); body.replaceChildren(...D.lines.filter(l => (tier === 'all' || l.tier === tier) && (l.name + l.unit).toLowerCase().includes(q)).map(l => el('tr', {}, el('td', { style: `border-left:3px solid var(--${l.tier})` }, l.years.length ? el('a', { href: '#fan', on: { click: e => { e.preventDefault(); choose(l.id); scrollTo({ top: 0, behavior: 'smooth' }); } } }, l.name) : l.name + ' *'), ...[l.unit, l.before == null ? '' : num(l.before), l.beforeYear, num(l.middle), `${num(l.eighty[0])} to ${num(l.eighty[1])}`, l.miss == null ? 'too short' : l.miss.toFixed(2), l.note].map(c => el('td', {}, String(c)))))); };
 for (const t of ['all', 'matter', 'life', 'mind']) $('b-' + t).addEventListener('click', () => { tier = t; for (const k of ['all', 'matter', 'life', 'mind']) $('b-' + k).setAttribute('aria-pressed', k === t); rows(); });
 $('find').addEventListener('input', rows); rows();
 new ResizeObserver(fan).observe($('fan')); choose(now);

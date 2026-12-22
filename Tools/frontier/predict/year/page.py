@@ -29,7 +29,7 @@ def main(here=HERE, out=OUT, app=APP, full=False):
         shut = {l["id"] for n in ("matter", "life", "us", "world") for l in json.load(open(os.path.join(here, "data", n + ".json")))["series"] if not open_to_all(l)}
         for l in lines:
             if l["id"] in shut:
-                l.update(years=[], past=[], shut=True)
+                l.update(years=[], past=[], before=None, shut=True)
     lines.sort(key=lambda l: ({"matter": 0, "life": 1, "mind": 2}[l["tier"]], l["name"]))
     names = dict(luck="Ours: part luck", picked="Best simple guess so far", stay="Nothing changes", usual="Usual pace goes on", half="Half the last pace", last="Last pace goes on")
     miss = {k: [[names[m], v["miss"][m], m == "luck"] for m in names] for k, v in (("all", s["all"]), *s["tiers"].items())}

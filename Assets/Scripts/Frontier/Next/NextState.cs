@@ -21,6 +21,34 @@ namespace Why.Frontier
 
         public static NextBook Book { get; private set; }
 
+        /// <summary>The tab "Next year" (<see cref="NextYear"/>) is open: it is the first, and the river waits behind it.</summary>
+        public static bool Yearly { get; private set; }
+
+        public static void OpenYear()
+        {
+            if (Yearly || Group == null) return;
+            End();
+            FrontierState.Picked = null;
+            Picked = Lost = null;
+            Example = null;
+            Happened = Unknown = false;
+            Ran = Solid = 0;
+            Yearly = true;
+            Changed();
+        }
+
+        /// <summary>A river is asked for: the tab of the next year gives way, and the river comes in anew.</summary>
+        static bool LeaveYear()
+        {
+            if (!Yearly) return false;
+            Yearly = false;
+            coming = null;
+            Gone = Come = 0;
+            lastWant = float.NaN;
+            Changed();
+            return true;
+        }
+
         /// <summary>The river shown, and the one asked for (another only while the old one runs out).</summary>
         public static NextBook.Group Group { get; private set; }
 
@@ -105,6 +133,7 @@ namespace Why.Frontier
             Ran = Solid = Gone = Aside = 0;
             Come = 1;
             Missing = 0;
+            Yearly = false;
             if (book != null && book.Groups.Count > 0) Take(book.Groups[0], float.PositiveInfinity);
         }
 
@@ -140,6 +169,7 @@ namespace Why.Frontier
             if (group == null) return;
             End();
             Lost = null;
+            bool fromYear = LeaveYear();
             if (group == Chosen)
             {
                 if (!float.IsNaN(year)) FrontierState.Year = year;
@@ -152,7 +182,7 @@ namespace Why.Frontier
             if (Picked != null && Picked.Group != group) FrontierState.Picked = null;
             Unknown = false;
             float to = float.IsNaN(year) ? FrontierState.Year : year;
-            if (NextStage.Shown < 0.3f) Take(group, to);
+            if (NextStage.Shown < 0.3f || fromYear) Take(group, to);
             else
             {
                 coming = group;
@@ -236,6 +266,7 @@ namespace Why.Frontier
             else
             {
                 FrontierState.Picked = null;
+                LeaveYear();
                 Example = null;
                 Lost = null;
                 if (Stop == null) before = FrontierState.Year;
@@ -298,7 +329,7 @@ namespace Why.Frontier
                 End();
                 Lost = null;
                 float year = Tells(strand, FrontierState.Year);
-                if (strand.Group != Chosen || year != FrontierState.Year) Choose(strand.Group, year);
+                if (Yearly || strand.Group != Chosen || year != FrontierState.Year) Choose(strand.Group, year);
             }
 
             Changed();

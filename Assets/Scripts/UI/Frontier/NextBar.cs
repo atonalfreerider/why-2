@@ -48,7 +48,7 @@ namespace Why.UI
         TextMeshProUGUI year, known, possible, pillText;
         Image left, right, lineImage, pillFill, shade, behind;
         TextLine small;
-        FrontierWord hide, tests, stops, more;
+        FrontierWord hide, tests, stops, more, yearly;
         FrontierWord[] rivers = Array.Empty<FrontierWord>();
         readonly FrontierWord[] rows = new FrontierWord[Many];
         readonly TextMeshProUGUI[] rowYears = new TextMeshProUGUI[Many];
@@ -171,6 +171,8 @@ namespace Why.UI
         public override void OnLoaded(GraphRoot graphRoot)
         {
             foreach (FrontierWord w in rivers) Destroy(w.Rect.gameObject);
+            if (yearly != null) Destroy(yearly.Rect.gameObject);
+            yearly = null;
             rivers = Array.Empty<FrontierWord>();
             version = shownYear = layoutVersion = -1;
             listed = null;
@@ -178,6 +180,8 @@ namespace Why.UI
             shownExample = null;
             if (NextState.Group == null) return;
             fade.Snap(1);
+            // the next year is the first of them
+            if (NextYear.Ready) yearly = new FrontierWord(row, "Next year", "Next year", WordSize, FrontierUi.Quiet, NextState.OpenYear);
             List<NextBook.Group> groups = NextState.Book.Row;
             rivers = new FrontierWord[groups.Count];
             for (int i = 0; i < rivers.Length; i++)
@@ -324,7 +328,7 @@ namespace Why.UI
         {
             Keyboard kb = Keyboard.current;
             if (!Here || kb == null || HudKit.TypingInField()) return;
-            if (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame) Press();
+            if (!NextState.Yearly && (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame)) Press();
             // the pointer lets go of a pick by itself; with no card open the same key ends what is told
             if (kb.escapeKey.wasPressedThisFrame && !carded)
             {
@@ -332,9 +336,12 @@ namespace Why.UI
                 else if (NextState.Example != null) NextState.Show(null);
             }
 
-            for (int i = 0; i < rivers.Length && i < 9; i++)
+            // the next year comes first, the rivers after it
+            int skip = yearly != null ? 1 : 0;
+            if (skip > 0 && kb.digit1Key.wasPressedThisFrame) NextState.OpenYear();
+            for (int i = 0; i < rivers.Length && i + skip < 9; i++)
             {
-                if (kb[Key.Digit1 + i].wasPressedThisFrame) Choose(i);
+                if (kb[Key.Digit1 + i + skip].wasPressedThisFrame) Choose(i);
             }
         }
 
@@ -351,7 +358,7 @@ namespace Why.UI
             fade.Show(here && waited > 0.4f);
             fade.Tick(dt);
             Figure(here || FrontierMode.Now == Mode.Why && NextStage.Shown > 0.002f);
-            Marks(here && NextState.Stop == null);
+            Marks(here && NextState.Stop == null && !NextState.Yearly);
             if (!here && grabbing) grabbing = NextState.Held = false;
             if (fade.Alpha <= 0 && !fade.Shown)
             {
@@ -422,20 +429,22 @@ namespace Why.UI
             bool portrait = ScreenLayout.IsPortrait;
             HudKit.SafeInsets(UiFactory.CanvasScale, out float bottom, out float _);
             float gap = Gap, letters = 0;
-            foreach (FrontierWord w in rivers)
+            List<FrontierWord> words = new List<FrontierWord>(rivers);
+            if (yearly != null) words.Insert(0, yearly);
+            foreach (FrontierWord w in words)
             {
-                w.Text.fontSize = portrait ? 16 : WordSize;
+                w.Text.fontSize = portrait ? words.Count > rivers.Length ? 14 : 16 : WordSize;
                 w.Reach = portrait ? 9 : 4;
                 letters += w.Fit();
             }
 
-            row.gameObject.SetActive(rivers.Length > 1);
-            if (portrait) gap = Mathf.Clamp((size.x - 2 * HudKit.PortraitMargin - letters) / Mathf.Max(1, rivers.Length - 1), 6, Gap);
-            float width = rivers.Length > 1 ? letters + gap * (rivers.Length - 1) : 0, foot = portrait ? bottom + 56 : 48;
+            row.gameObject.SetActive(words.Count > 1);
+            if (portrait) gap = Mathf.Clamp((size.x - 2 * HudKit.PortraitMargin - letters) / Mathf.Max(1, words.Count - 1), 6, Gap);
+            float width = words.Count > 1 ? letters + gap * (words.Count - 1) : 0, foot = portrait ? bottom + 56 : 48;
             const float height = 66;
             row.Place(new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, foot), new Vector2(width, height));
             float x = 0;
-            foreach (FrontierWord w in rivers) x = w.Place(x, 46) + gap;
+            foreach (FrontierWord w in words) x = w.Place(x, 46) + gap;
             shade.rectTransform.Place(new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(size.x, portrait ? 260 : 170));
             lineW = 0;
             Pill();
@@ -466,7 +475,7 @@ namespace Why.UI
         /// <summary>The year over the curtain, and the grip along it.</summary>
         void Curtain(float dt)
         {
-            if (!Here) NextStage.Footed = false;
+            if (!Here || NextState.Yearly) NextStage.Footed = false;
             NextGpu gpu = NextLayer.Gpu;
             Camera cam = root.Rig.Cam;
             NextBook.Stop stop = NextState.Stop;
@@ -479,7 +488,7 @@ namespace Why.UI
             // where its head would lie over the words at the top left the year stands at the curtain's foot
             bool under = !portrait && top.x < Column + 120;
             headFade.Speed = Here ? 4 : 9;
-            headFade.Show(Here && NextStage.Shown > 0.6f && under == atFoot && (stop != null || NextState.Come > 0.75f && NextState.Gone <= 0));
+            headFade.Show(Here && !NextState.Yearly && NextStage.Shown > 0.6f && under == atFoot && (stop != null || NextState.Come > 0.75f && NextState.Gone <= 0));
             headFade.Tick(dt);
             if (headFade.Alpha <= 0)
             {
@@ -533,11 +542,19 @@ namespace Why.UI
         void Foot(float dt)
         {
             int chosen = Chosen();
+            bool year = NextState.Yearly && yearly != null;
+            if (pill.gameObject.activeSelf == year) pill.gameObject.SetActive(!year);
+            if (yearly != null)
+            {
+                yearly.Rest = year ? FrontierUi.Bright : FrontierUi.Quiet;
+                yearly.Tick(dt);
+            }
+
             // a stop is none of the rivers
-            bool among = NextState.Stop == null && chosen >= 0;
+            bool among = year || NextState.Stop == null && chosen >= 0;
             for (int i = 0; i < rivers.Length; i++)
             {
-                rivers[i].Rest = among && i == chosen ? FrontierUi.Bright : FrontierUi.Quiet;
+                rivers[i].Rest = among && !year && i == chosen ? FrontierUi.Bright : FrontierUi.Quiet;
                 rivers[i].Tick(dt);
             }
 
@@ -546,7 +563,7 @@ namespace Why.UI
                 Color c = FrontierUi.Bright;
                 c.a = Mathf.MoveTowards(lineImage.color.a, among ? c.a : 0, dt * 4);
                 if (lineImage.color != c) lineImage.color = c;
-                RectTransform under = rivers[Mathf.Max(0, chosen)].Rect;
+                RectTransform under = year ? yearly.Rect : rivers[Mathf.Max(0, chosen)].Rect;
                 float x = under.anchoredPosition.x + 6, w = under.sizeDelta.x - 12, k = 1 - Mathf.Exp(-14 * dt);
                 bool there = lineW <= 0 || Mathf.Abs(x - lineX) + Mathf.Abs(w - lineW) < 0.2f;
                 lineX = there ? x : Mathf.Lerp(lineX, x, k);
@@ -564,7 +581,7 @@ namespace Why.UI
                 Pill();
             }
 
-            hide.Show(NextState.Stop != null || NextState.Happened && !NextState.Running && !NextState.Open);
+            hide.Show(!year && (NextState.Stop != null || NextState.Happened && !NextState.Running && !NextState.Open));
             hide.Tick(dt);
             lit = Mathf.MoveTowards(lit, step == Step.Running ? 0 : pillHovered ? 1 : 0.86f, dt * 5);
             pillFill.color = Color.Lerp(new Color(1, 1, 1, 0.14f), Color.white, lit);
@@ -578,7 +595,7 @@ namespace Why.UI
             bool alone = NextStage.Alone;
             noteFade.Show(alone || !ScreenLayout.IsPortrait);
             noteFade.Tick(dt);
-            trayFade.Show(alone);
+            trayFade.Show(alone && !NextState.Yearly);
             trayFade.Tick(dt);
             string says = NextWords.Note(), off = NextWords.Honest();
             if (says != note || off != honest)

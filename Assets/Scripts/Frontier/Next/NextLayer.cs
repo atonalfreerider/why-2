@@ -110,7 +110,8 @@ namespace Why.Frontier
             MeshRenderer solid = AddMesh("Plates", cut, plate), veil = AddMesh("Curtain", sheet.Make(), curtain);
             streams = new NextStreams();
             flows = AddMesh("Streams", small.Make(), plate);
-            foreach (MeshRenderer r in new[] { solid, veil, flows }) r.transform.SetParent(NextStage.Transform, false);
+            river = new[] { solid, veil, flows };
+            foreach (MeshRenderer r in river) r.transform.SetParent(NextStage.Transform, false);
             plates = sheet = small = null;
             // whoever asks where an arm runs before the first frame gets a place
             gpu.Write(0, null);
@@ -175,7 +176,7 @@ namespace Why.Frontier
                     };
                     picks[s] = Of(s.Word);
                     if (g.Ways[0] == g) (g.aside ? last : sought).Add(Of(often.TryGetValue(s.name, out int many) && many > 1 || g.aside ? s.name + ": " + (g.of ?? g.Word.ToLowerInvariant()) : s.name));
-                    FrontierPicks.Add(this, spots[s] = Of(s.Word, true), Touch, 0, float.PositiveInfinity, () => NextState.Of(strand) != null && NextState.Stop == null && NextState.Come > 0.8f && !NextState.Held, Mode.Next);
+                    FrontierPicks.Add(this, spots[s] = Of(s.Word, true), Touch, 0, float.PositiveInfinity, () => !NextState.Yearly && NextState.Of(strand) != null && NextState.Stop == null && NextState.Come > 0.8f && !NextState.Held, Mode.Next);
                 }
             }
 
@@ -200,7 +201,8 @@ namespace Why.Frontier
             FrontierMode.Words[(int)Mode.Next] = new ModeWords
             {
                 Sentence = NextWords.Sentence, Questions = null, Key = NextWords.Key, Light = NextWords.Light, Find = Find,
-                Years = () => (NextState.Group.Casts[0], Latest(NextState.Group))
+                Years = () => NextState.Yearly ? NextYear.Span : (NextState.Group.Casts[0], Latest(NextState.Group)),
+                Pace = () => NextState.Yearly ? 1 : 0
             };
 
             FrontierShots.Setting("cast", v => Go(float.Parse(v, NumberStyles.Float, CultureInfo.InvariantCulture)));
@@ -273,6 +275,7 @@ namespace Why.Frontier
             before = current;
             current = p;
             changedAt = Time.frameCount;
+            if (p?.Kind == NextYear.Kind) return; // a road of the next year: that tab tells of it
             if (FrontierMode.Now != Mode.Next)
             {
                 // a forecast that was looked up by name on the map or on the chain
@@ -479,11 +482,32 @@ namespace Why.Frontier
 
         // ------------------------------------------------------------------ a frame
 
+        MeshRenderer[] river;
+        bool waits;
+
+        /// <summary>While the next year is shown the river, its words and its names are not there.</summary>
+        bool Waits()
+        {
+            if (waits == NextState.Yearly) return waits;
+            waits = NextState.Yearly;
+            foreach (MeshRenderer r in river) r.forceRenderingOff = waits;
+            if (!waits) namedVersion = -1;
+            else
+            {
+                foreach (LabelSpec l in specs) l.Hidden = true;
+                labels.MarkDirty();
+                came = false;
+            }
+
+            return waits;
+        }
+
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
             if (gpu == null || !NextStage.Ready) return;
             NextStage.Tick(rig);
             Tufts(NextStage.Shown > 0.5f);
+            if (Waits()) return;
             if (NextStage.Shown <= 0.002f)
             {
                 if (!came) return;
@@ -875,7 +899,7 @@ namespace Why.Frontier
         const float Margin = 12 + 6;
 
         /// <summary>How wide words are, in em, the longest of their lines: what the labels reckon with is a tenth off where many are wide or narrow.</summary>
-        static float Em(string text)
+        internal static float Em(string text)
         {
             TMP_FontAsset font = TMP_Settings.defaultFontAsset;
             float wide = 0, most = 0, size = 1, bold = 0;

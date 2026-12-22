@@ -1,16 +1,18 @@
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
+using Why.UI;
 
 namespace Why.Frontier
 {
     /// <summary>
-    /// The field of what may come: a body of loose grain that begins at the hands and the chest and widens into the years ahead
-    /// (PnField.shader). Its ways are the lives of <see cref="PersonLives"/>, run again by a worker whenever a handle is pulled or something
-    /// else is put out; the old ones give way to the new ones within a second. Of two who stand beside each other each has their own, once
-    /// one asks what may come.
+    /// What may come, as roads (<see cref="PersonRoads"/>, PnRoad.shader): they leave from a plate between the hands, which hold it with struts of
+    /// light, and fork into the years ahead. Their ways are the lives of <see cref="PersonLives"/>, run again by a worker whenever a handle is
+    /// pulled or something else is put out; the old roads glide into the new ones within a second. Of two who stand beside each other each has
+    /// their own, once one asks what may come. One road at a time is walked by a small figure of the same person, as often as it is likely.
     /// </summary>
     public sealed class PersonFieldLayer : GraphLayer
     {
@@ -20,18 +22,24 @@ namespace Why.Frontier
 
         public static PersonFieldLayer Now { get; private set; }
 
-        /// <summary>The lives of one of those who stand here: the ones that are drawn, the ones a worker is running, and what draws them.</summary>
+        /// <summary>The lives of one of those who stand here: the ones that are drawn, the ones a worker is running, their roads and what draws them.</summary>
         sealed class Field
         {
             public PersonLives Lives, Next;
             public PersonSelf Of, Asks;
-            public Texture2D Now, Was, Fates;
-            public Material Look;
-            public MeshRenderer Drawn;
+            public Texture2D Now, Was;
+            public Material Solid, Glow;
+            public Mesh Plates;
+            public GameObject Go;
+            public readonly PersonRoads Roads = new PersonRoads();
             public Task Run;
             public int Asked = -1, Version;
             public float Blend = 1, Night;
-            public readonly float[] Shares = new float[16], Before = new float[16];
+
+            // the walk: how many have been walked, seconds of the one now, the life, how far it leads, what it comes to, where the walker is
+            public int Walks = 1, Life = -1, Comes = -1;
+            public float Clock, Far, Trail;
+            public Vector3 Origin;
         }
 
         readonly Field[] fields = { new Field(), new Field() };
@@ -45,115 +53,128 @@ namespace Why.Frontier
         /// <summary>One of the three things that would change most for this person.</summary>
         public bool Moves(int output) => moves[0] == output || moves[1] == output || moves[2] == output;
 
-        const int GrainsWide = 40000, GrainsPhone = 13500, Soft = 900, Across = 48;
-
         LifeRates rates;
         PersonLives scales;
-        Vector3[] grains;
-        Vector4[] more;
-        int[] triangles;
-        readonly Vector4[] kinds = new Vector4[16], pulls = new Vector4[3];
+        Mesh solid, light;
+        readonly Vector4[] pulls = new Vector4[3];
         Task weighing;
         int weighed = -1, stillFor = -1;
         float still;
         PersonAsk last;
         readonly int[] moves = { -1, -1, -1 };
         float lit;
-        int litOf = -1, posts;
+        int litOf = -1;
         string[] ids;
 
-        static readonly int FromId = Shader.PropertyToID("_From"), FieldId = Shader.PropertyToID("_Field"), LitId = Shader.PropertyToID("_Lit"), HueId = Shader.PropertyToID("_Hue"),
-            RightId = Shader.PropertyToID("_HandR"), LeftId = Shader.PropertyToID("_HandL"), SharesId = Shader.PropertyToID("_PnShares"),
-            SharesWasId = Shader.PropertyToID("_PnSharesWas"), KindsId = Shader.PropertyToID("_PnKinds"), PullsId = Shader.PropertyToID("_PnPulls"), NowId = Shader.PropertyToID("_PnLives"),
-            WasId = Shader.PropertyToID("_PnLivesWas"), FatesId = Shader.PropertyToID("_PnFates"), MarksId = Shader.PropertyToID("_Marks"), SleepId = Shader.PropertyToID("_Sleep");
+        /// <summary>Seconds a walk of all twenty years takes, the rest at its end, and the pause before the next.</summary>
+        const float Walk = 4.2f, Stays = 1.0f, Gap = 0.5f;
+
+        /// <summary>The words at the roads' tenth year: more, about as much, less.</summary>
+        LabelSpec[] words;
+
+        readonly List<LabelSpec> specs = new List<LabelSpec>();
+        readonly List<float> sizes = new List<float>();
+        LabelSystem labels;
+        float larger = 1;
+        static readonly Color Bright = new Color(0.95f, 0.96f, 1f), Faint = new Color(0.70f, 0.74f, 0.84f, 0.85f);
+
+        static readonly int OriginId = Shader.PropertyToID("_Origin"), ShownId = Shader.PropertyToID("_Shown"), TouchId = Shader.PropertyToID("_Touch"),
+            WalkerId = Shader.PropertyToID("_Walker"), StepId = Shader.PropertyToID("_Step"), TrailId = Shader.PropertyToID("_Trail"), RightId = Shader.PropertyToID("_HandR"),
+            LeftId = Shader.PropertyToID("_HandL"), MindId = Shader.PropertyToID("_Mind"), BeamId = Shader.PropertyToID("_Beam"), PathId = Shader.PropertyToID("_PnPath"),
+            BarsId = Shader.PropertyToID("_PnBars"), StartId = Shader.PropertyToID("_Step2"), RoadId = Shader.PropertyToID("_PnRoad"), WasId = Shader.PropertyToID("_PnRoadWas");
 
         public override void Prepare(GraphContext ctx)
         {
             string text = ctx.Text(LifeRates.Path);
-            if (text == null) return;
-            rates = LifeRates.Load(text);
-            // first the few that are always there: the points across at 5, 10 and 20 years and the large soft grains that give the field its body
-            const int first = 3 * Across + Soft, all = first + GrainsWide;
-            grains = new Vector3[all * 3];
-            more = new Vector4[all * 3];
-            triangles = new int[all * 3];
-            for (int i = 0; i < first; i++)
-            {
-                bool soft = i >= 3 * Across;
-                Vector4 m = new Vector4(PersonLaw.Chance(i, 55), PersonLaw.Bell(PersonLaw.Chance(i, 51)), PersonLaw.Bell(PersonLaw.Chance(i, 52)), 0.5f + PersonLaw.Chance(i, 53));
-                for (int c = 0; c < 3; c++)
-                {
-                    grains[3 * i + c] = soft ? new Vector3((i * 7) % PersonLives.Lives, PersonLaw.Chance(i, 54), 10 + c) : new Vector3(900 + i / Across, (i % Across + 0.5f) / Across, c);
-                    more[3 * i + c] = m;
-                    triangles[3 * i + c] = 3 * i + c;
-                }
-            }
-
-            for (int i = first; i < all; i++)
-            {
-                int life = i % PersonLives.Lives;
-                float a = PersonLaw.Bell(PersonLaw.Chance(i, 51)), b = PersonLaw.Bell(PersonLaw.Chance(i, 52)), light = 0.55f + 0.9f * PersonLaw.Chance(i, 53);
-                for (int c = 0; c < 3; c++)
-                {
-                    grains[3 * i + c] = new Vector3(life, PersonLaw.Chance(i, 54), c);
-                    more[3 * i + c] = new Vector4(PersonLaw.Chance(i, 55), a, b, light);
-                    triangles[3 * i + c] = 3 * i + c;
-                }
-            }
+            if (text != null) rates = LifeRates.Load(text);
         }
 
         public override void Upload(GraphContext ctx)
         {
             Now = null;
+            words = null;
+            specs.Clear();
+            sizes.Clear();
+            larger = 1;
             if (PersonRoot.Stage == null || rates == null) return;
             scales = new PersonLives(rates);
-            Mesh m = new Mesh { name = "PersonField", indexFormat = IndexFormat.UInt32 };
-            m.SetVertices(grains);
-            m.SetUVs(0, more);
-            m.SetTriangles(triangles, 0, 3 * (3 * Across + Soft + (PersonRoot.Phone ? GrainsPhone : GrainsWide)), 0, false);
-            m.bounds = new Bounds(new Vector3(0, 0.5f, 1.5f), new Vector3(12, 12, 12));
-            m.UploadMeshData(true);
-            grains = null;
-            more = null;
-            triangles = null;
+            solid = PersonRoads.Solid(PersonRoot.Phone);
+            light = PersonRoads.Light();
             PersonNet net = PersonState.Net;
             ids = new string[net.Outputs.Count];
-            for (int i = 0; i < ids.Length; i++)
-            {
-                PersonNet.Output o = net.Outputs[i];
-                ids[i] = o.id;
-                int from = o.id == "business" || o.id == "hours" ? 1 : o.id == "craft" ? 2 : 0;
-                int fate = o.id == "business" ? 1 : o.id == "content" ? 2 : o.id == "made-once" ? 3 : o.id == "founder-share" ? 4 : 0;
-                kinds[i] = new Vector4(from, o.asleep ? 1 : 0, fate, 0);
-            }
-
-            posts = Array.IndexOf(ids, "content");
+            for (int i = 0; i < ids.Length; i++) ids[i] = net.Outputs[i].id;
+            Shader shader = Shader.Find("Why/PnRoad");
             for (int i = 0; i < 2; i++)
             {
                 Field f = fields[i];
                 f.Lives = new PersonLives(rates);
                 f.Next = new PersonLives(rates);
-                f.Now = Table("PersonLives", PersonLives.Lives, PersonLives.Row);
-                f.Was = Table("PersonLivesBefore", PersonLives.Lives, PersonLives.Row);
-                f.Fates = Table("PersonFates", PersonLives.Lives, 1);
-                f.Look = new Material(Shader.Find("Why/PnField"));
-                f.Look.SetTexture(NowId, f.Now);
-                f.Look.SetTexture(WasId, f.Was);
-                f.Look.SetTexture(FatesId, f.Fates);
-                f.Look.SetVectorArray(KindsId, kinds);
-                f.Look.SetVectorArray(PullsId, pulls);
-                GameObject go = new GameObject(i == 0 ? "Field" : "Field beside");
-                go.transform.SetParent(PersonRoot.Stage, false);
-                go.AddComponent<MeshFilter>().sharedMesh = m;
-                f.Drawn = go.AddComponent<MeshRenderer>();
-                f.Drawn.sharedMaterial = f.Look;
-                f.Drawn.shadowCastingMode = ShadowCastingMode.Off;
-                f.Drawn.receiveShadows = false;
-                PersonRoot.Alone(f.Drawn);
-                go.SetActive(false);
+                f.Now = Table("PersonRoads");
+                f.Was = Table("PersonRoadsBefore");
+                f.Solid = new Material(shader) { name = "PersonRoads" };
+                f.Glow = new Material(shader) { name = "PersonRoadsLight", renderQueue = (int)RenderQueue.Transparent + 10 };
+                f.Glow.SetFloat("_SrcBlend", (float)BlendMode.One);
+                f.Glow.SetFloat("_DstBlend", (float)BlendMode.One);
+                f.Glow.SetFloat("_ZWrite", 0);
+                foreach (Material m in new[] { f.Solid, f.Glow })
+                {
+                    m.SetTexture(RoadId, f.Now);
+                    m.SetTexture(WasId, f.Was);
+                    m.SetFloatArray(PathId, f.Roads.Path);
+                    m.SetVectorArray(BarsId, f.Roads.Bars);
+                }
+
+                f.Plates = i == 0 ? solid : Instantiate(solid);
+                f.Go = new GameObject(i == 0 ? "Roads" : "Roads beside");
+                f.Go.transform.SetParent(PersonRoot.Stage, false);
+                Drawn(f.Go, "Plates", f.Plates, f.Solid);
+                Drawn(f.Go, "Light", light, f.Glow);
+                f.Go.SetActive(false);
             }
 
+            labels = ctx.Labels;
+            words = new LabelSpec[3];
+            for (int i = 0; i < 3; i++)
+            {
+                // they are what the roads say: before a year or a place, they keep their room
+                words[i] = new LabelSpec { Text = " ", Fixed = true, Hidden = true, OnTop = true, Candidates = false, SizePx = 14, Priority = 8, Align = TextAlignmentOptions.Left, Color = Faint };
+                specs.Add(words[i]);
+                sizes.Add(14);
+            }
+
+            labels.Replace(this, specs);
+            hidden = false;
+            // for pictures and for measuring what they cost: roads=0 leaves them out
+            FrontierShots.Setting("roads", v => hidden = v == "0");
             Now = this;
+        }
+
+        bool hidden;
+
+        static void Drawn(GameObject under, string name, Mesh mesh, Material material)
+        {
+            GameObject go = new GameObject(name);
+            go.transform.SetParent(under.transform, false);
+            go.AddComponent<MeshFilter>().sharedMesh = mesh;
+            MeshRenderer r = go.AddComponent<MeshRenderer>();
+            r.sharedMaterial = material;
+            r.shadowCastingMode = ShadowCastingMode.Off;
+            r.receiveShadows = false;
+            r.lightProbeUsage = LightProbeUsage.Off;
+            r.reflectionProbeUsage = ReflectionProbeUsage.Off;
+            PersonRoot.Alone(r);
+        }
+
+        /// <summary>Whether this is one of the words that stand on the roads: what lies behind them gives less light.</summary>
+        internal static bool Says(LabelSpec s) => Now != null && Now.specs.Contains(s);
+
+        /// <summary>The camera side end of the cut bar at 5, 10 or 20 years (0 to 2), where its year is written; of the one (0) or of the one beside them (1).</summary>
+        public Vector3 YearEnd(int which, int i)
+        {
+            Field f = fields[which];
+            Vector4 bar = f.Roads.Bars[i];
+            float ahead = PersonLaw.Ahead(i == 0 ? 5 : i == 1 ? 10 : 20) - PersonLaw.Ahead(0);
+            return f.Origin + new Vector3(bar.w > 0 ? bar.y : 0.4f, -0.026f, ahead);
         }
 
         readonly PersonNet.Centre[] draws = new PersonNet.Centre[3];
@@ -246,13 +267,12 @@ namespace Why.Frontier
             }
         }
 
-        static Texture2D Table(string name, int w, int h) =>
-            new Texture2D(w, h, TextureFormat.RGBAFloat, false, true) { name = name, filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+        static Texture2D Table(string name) =>
+            new Texture2D(PersonRoads.Slots, PersonRoads.Rows, TextureFormat.RGBAFloat, false, true) { name = name, filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
 
         /// <summary>What their lives start from.</summary>
-        static PersonAsk Ask(PersonSelf s)
+        public static PersonAsk Ask(PersonNet net, PersonSelf s)
         {
-            PersonNet net = PersonState.Net;
             double land = 1;
             if (s.Work.zone != null && net.Lands.TryGetValue(s.Work.zone, out double here) && net.Lands.TryGetValue("USA", out double usa)) land = here / usa;
             // what pay does where a kind of work grows or shrinks: a quarter of what its jobs do
@@ -283,19 +303,25 @@ namespace Why.Frontier
             {
                 Field f = fields[i];
                 bool here = on && (i == 0 || cast.Two[1].Self != null && PersonRoot.Door(Lens.Future) > 0);
-                if (f.Drawn.gameObject.activeSelf != here) f.Drawn.gameObject.SetActive(here);
                 if (!here)
                 {
+                    if (f.Go.activeSelf) f.Go.SetActive(false);
                     f.Asked = -1;
                     continue;
                 }
 
                 Run(f, i == 0 ? s : PersonState.Beside);
-                Show(f, cast, i, dt);
+                // until the first lives have come there is no road, and no start of one
+                if (f.Go.activeSelf != (f.Version > 0 && !hidden)) f.Go.SetActive(f.Version > 0 && !hidden);
+                if (f.Version > 0) Show(f, cast, i, dt);
             }
 
+            Words(on && Calm, dt);
             if (on) Weigh(s, dt);
         }
+
+        /// <summary>One person alone, and nothing being chosen: the roads have their words.</summary>
+        static bool Calm => !PersonState.Choosing && PersonState.Beside == null;
 
         /// <summary>The lives a worker has run are drawn; when something about them has changed since, it runs them again.</summary>
         void Run(Field f, PersonSelf s)
@@ -311,24 +337,20 @@ namespace Why.Frontier
             {
                 f.Asked = PersonState.Version;
                 f.Asks = s;
-                PersonAsk ask = Ask(s);
+                PersonAsk ask = Ask(PersonState.Net, s);
                 if (f == fields[0]) last = ask;
                 PersonLives into = f.Next;
                 f.Run = Task.Run(() => into.Run(ask, ids));
             }
         }
 
-        /// <summary>Where the years are written, metres to the right: the near bank, or the dry ground beside whoever owns on the right of their river.</summary>
-        internal static float Bank(PersonCast.One o) =>
-            o.Self.Owns && o.Bank > 0 ? o.Up.At(PersonJoint.Front).x + 0.8f : o.Shift.x + PersonLaw.Breadth(o.Self.Flows) / 2 + PersonWords.Past;
-
-        /// <summary>One of the two fields, where they stand now.</summary>
+        /// <summary>One of the two sets of roads, where its person stands now, and the walk on it.</summary>
         void Show(Field f, PersonCast cast, int which, float dt)
         {
             PersonCast.One o = cast.Two[which];
-            f.Blend = Mathf.MoveTowards(f.Blend, 1, dt / 1.1f);
+            f.Blend = Mathf.MoveTowards(f.Blend, 1, dt / 1.0f);
             f.Night = Mathf.MoveTowards(f.Night, o.Self.Asleep ? 1 : 0, dt / 1.6f);
-            Vector3 front = o.Up.At(PersonJoint.Front), right = o.Up.At(PersonJoint.RightPalm), left = o.Up.At(PersonJoint.LeftPalm);
+            Vector3 right = o.Up.At(PersonJoint.RightPalm), left = o.Up.At(PersonJoint.LeftPalm), head = o.Body.At(PersonJoint.Head);
             if (which == 0 && cast.Mine.On > 0)
             {
                 // seen from close by it sets out from one's own hands
@@ -336,24 +358,148 @@ namespace Why.Frontier
                 left = Vector3.Lerp(left, cast.Mine.Palm(0), cast.Mine.On);
             }
 
-            // of two each has it only where one asks what may come: anywhere else it would be a crowd
+            f.Origin = new Vector3(o.Up.Place.x, 0, o.Up.Place.z) + PersonRoads.Start;
+            // of two each has them only where one asks what may come: anywhere else it would be a crowd
             float two = Mathf.SmoothStep(0, 1, PersonRoot.Two), ahead = PersonRoot.Door(Lens.Future), soft = PersonState.Choosing ? 0.1f : 1, there = which == 0 ? 1 : o.There;
-            float light = Mathf.Lerp(PersonRoot.At(0.52f, 0.22f, 0.24f, 0.06f, 1.10f), ahead, two) * there;
-            f.Look.SetVector(FromId, new Vector4(front.x, front.y, front.z, f.Blend));
-            f.Look.SetVector(FieldId, new Vector4(light * soft, 0.0021f, PersonRoot.Came(3.1f, 5.2f) * 1.05f, f.Night));
-            f.Look.SetVector(LitId, new Vector4(which == 0 ? litOf : -1, which == 0 ? Mathf.SmoothStep(0, 1, lit) : 0, 0.042f, posts));
-            Color hue = litOf >= 0 ? Hue(PersonState.Net.Outputs[litOf]) : Color.white;
-            f.Look.SetVector(HueId, new Vector4(hue.r, hue.g, hue.b, 0));
-            f.Look.SetVector(RightId, new Vector4(right.x, right.y + 0.03f, right.z, 1.25f));
-            f.Look.SetVector(LeftId, new Vector4(left.x, left.y + 0.03f, left.z, 1));
-            // at night what works alone sets out from the one who sleeps
-            Vector3 lies = o.Down.At(PersonJoint.Heart);
-            f.Look.SetVector(SleepId, new Vector4(lies.x, lies.y + 0.06f, lies.z, o.Asleep));
-            f.Look.SetVector(MarksId, new Vector4(ahead * 0.60f * soft * there, 0.020f, 0.050f, Bank(o) - front.x));
-            if (which > 0) return;
-            Lean(front, 1 - two);
-            f.Look.SetVectorArray(PullsId, pulls);
+            float much = Mathf.Lerp(PersonRoot.At(0.55f, 0.22f, 0.24f, 0.06f, 1.0f), ahead, two) * there * soft, open = PersonRoot.Came(3.1f, 5.2f) * 1.08f;
+            float lean = 0;
+            if (which == 0)
+            {
+                Lean(o.Up.At(PersonJoint.Front), 1 - two);
+                for (int k = 0; k < 3; k++) lean += pulls[k].x * pulls[k].w;
+            }
+
+            float touched = litOf >= 0 && litOf < PersonLives.Outputs ? f.Lives.Share[litOf] * Mathf.SmoothStep(0, 1, lit) : 0;
+            // the walk goes on while the roads are to be seen
+            bool walks = much > 0.3f && open >= 1.05f && f.Blend >= 1 && f.Night < 0.5f;
+            Vector3 at = default, beam = default;
+            float broad = 0, yaw = 0, gone = 0, stride = 0, size = 0;
+            if (!walks)
+            {
+                f.Life = -1;
+                f.Trail = Mathf.MoveTowards(f.Trail, 0, dt / 0.4f);
+                for (int k = 0; k < PersonRoads.Intervals; k++) f.Roads.Path[k] = -1;
+                f.Comes = -1;
+                f.Clock = 0;
+            }
+            else
+            {
+                if (f.Life < 0)
+                {
+                    // one of the 800, each as likely: every next one the golden part of the way further along
+                    f.Life = (int)(f.Walks * 0.6180339887498949 % 1.0 * PersonLives.Lives);
+                    f.Far = f.Roads.Follow(f.Life);
+                    f.Comes = f.Far > 0 ? f.Roads.Class(f.Life) : -1;
+                    f.Clock = 0;
+                }
+
+                f.Clock += dt;
+                float whole = Walk * f.Far / PersonRoads.Far, t = f.Clock;
+                if (f.Far <= 0 || t > whole + Stays + Gap)
+                {
+                    f.Walks++;
+                    f.Life = -1;
+                }
+                else
+                {
+                    // it comes to rest on the last plate, not past it
+                    gone = Mathf.Max(0, f.Far - 0.05f) * Mathf.Clamp01(t / Mathf.Max(0.01f, whole));
+                    at = f.Roads.On(gone, lean, out broad);
+                    Vector3 next = f.Roads.On(Mathf.Min(f.Far, gone + 0.05f), lean, out _), back = f.Roads.On(Mathf.Max(0, gone - 0.05f), lean, out _), way = next - back;
+                    yaw = Mathf.Atan2(way.x, Mathf.Max(1e-4f, way.z));
+                    stride = gone / 0.15f * Mathf.PI * 2;
+                    float fade = Mathf.Clamp01(t / 0.25f) * (1 - Mathf.Clamp01((t - whole - Stays) / 0.35f));
+                    f.Trail = fade;
+                    size = 0.20f * Mathf.SmoothStep(0, 1, fade);
+                    beam = f.Roads.On(Mathf.Min(f.Far, gone + 0.13f), lean, out _);
+                    at += f.Origin;
+                    beam += f.Origin;
+                }
+            }
+
+            foreach (Material m in Mats(f))
+            {
+                m.SetVector(OriginId, new Vector4(f.Origin.x, f.Origin.y, f.Origin.z, f.Blend));
+                m.SetVector(ShownId, new Vector4(much, open, f.Night, 0));
+                m.SetVector(TouchId, new Vector4(touched, 0, 0, 0));
+                m.SetVector(WalkerId, new Vector4(at.x, at.y, at.z, yaw));
+                m.SetVector(StepId, new Vector4(stride, size, gone, lean));
+                m.SetVector(TrailId, new Vector4(f.Trail, f.Trail * (size > 0 ? 1 : 0), 0, 0));
+                m.SetVector(StartId, new Vector4(f.Lives.Count[2] > 0 ? f.Lives.Gilt[2] / (float)f.Lives.Count[2] : 0, 0, 0, 0));
+                m.SetVector(RightId, right);
+                m.SetVector(LeftId, left);
+                m.SetVector(MindId, head);
+                m.SetVector(BeamId, new Vector4(beam.x, beam.y, beam.z, Mathf.Clamp(0.5f * broad, 0.035f, 0.16f)));
+                m.SetFloatArray(PathId, f.Roads.Path);
+                m.SetVectorArray(BarsId, f.Roads.Bars);
+            }
         }
+
+        readonly Material[] mats = new Material[2];
+
+        Material[] Mats(Field f)
+        {
+            mats[0] = f.Solid;
+            mats[1] = f.Glow;
+            return mats;
+        }
+
+        /// <summary>The words on the roads at their tenth year, the one that is walked bright.</summary>
+        void Words(bool on, float dt)
+        {
+            if (words == null) return;
+            if (larger != PersonRoot.Larger)
+            {
+                larger = PersonRoot.Larger;
+                PersonRoot.Size(labels, specs, sizes);
+            }
+
+            Field f = fields[0];
+            on &= f.Version > 0 && f.Of == PersonState.Self && FrontierState.Lens == Lens.Future && PersonRoot.Since > 4.6f && PersonRoot.Door(Lens.Future) > 0.6f;
+            if (saidFor != f.Version && f.Version > 0)
+            {
+                saidFor = f.Version;
+                PersonLives l = f.Lives;
+                said[0] = l.More > 0 ? $"\u2248{l.More} of 100: twice as much and more" : null;
+                said[1] = l.Same > 0 ? $"\u2248{l.Same} of 100: about as much" : null;
+                said[2] = l.Less > 0 ? $"\u2248{l.Less} of 100: less" : null;
+                if (l.Gone > 0) said[2] = (said[2] == null ? "" : said[2] + "\n") + $"\u2248{l.Gone} of 100: no longer alive";
+            }
+
+            bool dirty = false;
+            float lean = 0;
+            for (int k = 0; k < 3; k++) lean += pulls[k].x * pulls[k].w;
+            for (int i = 0; i < 3; i++)
+            {
+                LabelSpec s = words[i];
+                Vector3 at = default;
+                bool here = on && said[i] != null && f.Roads.Place(i, lean, out at);
+                if (s.Hidden == here)
+                {
+                    s.Hidden = !here;
+                    dirty = true;
+                }
+
+                if (!here) continue;
+                if (s.Text != said[i]) labels.SetText(s, said[i]);
+                bool walked = f.Trail > 0.5f && (f.Comes == i || f.Comes == 3 && i == 2);
+                s.Color = walked ? Bright : Faint;
+                Vector3 world = PersonRoot.Stage.TransformPoint(f.Origin + at);
+                // more stands over its road, about as much beyond the end of the broad one, less under its own
+                Vector2 off = i == 0 ? new Vector2(10, 26) : i == 1 ? new Vector2(72, 26) : new Vector2(12, -26);
+                if ((s.Data - world).sqrMagnitude > 1e-12f || s.PixelOffset != off)
+                {
+                    s.Data = world;
+                    s.PixelOffset = off;
+                    dirty = true;
+                }
+            }
+
+            if (dirty) labels.MarkDirty();
+        }
+
+        readonly string[] said = new string[3];
+        int saidFor = -1;
 
         /// <summary>When nothing has been touched for a moment a worker looks which of the things they do not put out would change most for them.</summary>
         void Weigh(PersonSelf s, float dt)
@@ -383,34 +529,20 @@ namespace Why.Frontier
             return Color.Lerp(c, main, 0.6f);
         }
 
-        /// <summary>New lives have come from the worker: what is drawn now becomes what was.</summary>
+        /// <summary>New lives have come from the worker: their roads are laid, and what was drawn becomes what was.</summary>
         static void Take(Field f)
         {
             (f.Lives, f.Next) = (f.Next, f.Lives);
             f.Of = f.Asks;
             bool first = f.Version == 0;
-            if (!first)
-            {
-                Graphics.CopyTexture(f.Now, f.Was);
-                Array.Copy(f.Shares, f.Before, 16);
-            }
-
-            f.Now.SetPixelData(f.Lives.Way, 0);
+            if (!first) Graphics.CopyTexture(f.Now, f.Was);
+            f.Roads.Lay(f.Lives);
+            f.Roads.Trim(f.Plates);
+            f.Now.SetPixelData(f.Roads.Table, 0);
             f.Now.Apply(false, false);
-            f.Fates.SetPixelData(f.Lives.Fate, 0);
-            f.Fates.Apply(false, false);
-            float sum = 0;
-            for (int i = 0; i < 16; i++) f.Shares[i] = sum += i < PersonLives.Outputs ? f.Lives.Share[i] : 0;
-            for (int i = PersonLives.Outputs - 1; i < 16; i++) f.Shares[i] = 1.01f;
-            if (first)
-            {
-                Graphics.CopyTexture(f.Now, f.Was);
-                Array.Copy(f.Shares, f.Before, 16);
-            }
-
-            f.Look.SetFloatArray(SharesId, f.Shares);
-            f.Look.SetFloatArray(SharesWasId, f.Before);
-            f.Blend = 0;
+            if (first) Graphics.CopyTexture(f.Now, f.Was);
+            f.Blend = first ? 1 : 0;
+            f.Life = -1;
             f.Version++;
         }
 

@@ -201,7 +201,7 @@ namespace Why.Frontier
         {
             Say("Money runs through every mind.", "The harder to replace,\nthe more stays."), Say("What a mind holds, stays.", "The rest runs on and pays everyone else."),
             Say("Pull the bank, the fingers or the night.", "See what stays."), Say("Each step up, ten times the followers.", "Who stops, sinks."),
-            Say("Each grain is a way their life could go.", "Where they are many, it is likely.")
+            Say("Each road is a way their life could go.", "The broader it is, the likelier.")
         };
 
         // on a tall screen both halves of the first sentence have room in one line
@@ -209,7 +209,7 @@ namespace Why.Frontier
 
         static string First => PersonRoot.Upright ? Broadly : Lines[0];
 
-        static readonly string Mine = Say("Each grain is a way your life could go.", "Where they are many, it is likely."), Either = Say("Each grain is a way a life could go.", "Where they are many, it is likely."), Night = Say("Asleep, the mind holds nothing.", "Only what they own goes on."), Dry = Say("What is owned catches by itself.", "It pays while they sleep."), Choose = Say("Up: more money runs past.", "To the right: harder to replace."), Whom = Say("Beside whom?", "To the right: harder to replace."),
+        static readonly string Mine = Say("Each road is a way your life could go.", "The broader it is, the likelier."), Either = Say("Each road is a way a life could go.", "The broader it is, the likelier."), Night = Say("Asleep, the mind holds nothing.", "Only what they own goes on."), Dry = Say("What is owned catches by itself.", "It pays while they sleep."), Choose = Say("Up: more money runs past.", "To the right: harder to replace."), Whom = Say("Beside whom?", "To the right: harder to replace."),
             Firm = Say("Everyone here works with one mind.", "One owns a slice of what they all do."), Beside = Say("The same day, two rivers.", "What each mind holds, stays."), Slice = Say("One works with one mind.", "One owns a slice of what others do.");
 
         static readonly string[] Much = { "Who stands here?", "What stays in the mind?", "Why does so much stay?", "Who sees them?", "What may come?" },
@@ -404,7 +404,7 @@ namespace Why.Frontier
             return new Vector3(s != null && s.Owns ? -0.5f * (0.5f * PersonLaw.Breadth(s.Flows) + 0.5f) : 0, 0.27f, 0.16f) + 1.9f * new Vector3(Mathf.Sin(d.x) * Mathf.Sin(d.y), Mathf.Sin(d.x) * Mathf.Cos(d.y), Mathf.Cos(d.x));
         }
 
-        string stayText, runText, crownText, crownName, mayText, whoText, wearText, compareText, pastText, payerText, queueText;
+        string stayText, runText, crownText, crownName, mayText, roadsText, whoText, wearText, compareText, pastText, payerText, queueText;
         float stayWide, stayHigh, crownWide, crownHigh, wearWide, compareWide, compareHigh, runWide, pastHigh, wearHigh, mayWide, mayHigh;
         readonly string[] twoText = new string[2], twoMay = new string[2], pointText = new string[2];
 
@@ -441,6 +441,7 @@ namespace Why.Frontier
             pastHigh = High(pastText, 18 * size);
             PersonLives lives = PersonFieldLayer.Now?.Of(s);
             mayText = lives == null ? null : "What may come" + Small + Counted(lives, tall);
+            roadsText = lives == null ? null : "What may come" + Small + "\u2248 in ten years, on " + PersonLives.Lives.ToString("#,0", System.Globalization.CultureInfo.InvariantCulture) + " lives worked out";
             mayWide = mayText != null ? Broad(mayText, 16 * size) : 0;
             mayHigh = mayText != null ? High(mayText, 16 * size) : 0;
             for (int i = 0; i < net.Outputs.Count; i++)
@@ -760,12 +761,13 @@ namespace Why.Frontier
             else
             {
                 // over the lives themselves, and beside every light that stands there
-                Vector2 p = PersonRoot.Seen(ahead ? new Vector3(dry, 1.86f, 2.95f) : new Vector3(0.75f + dry, 1.75f, 2.4f));
+                Vector2 p = PersonRoot.Seen(ahead ? new Vector3(dry, 1.62f, 2.95f) : new Vector3(0.75f + dry, 1.75f, 2.4f));
                 float y = p.y - (far ? 34 : 0);
                 over = PersonRoot.Spot(Clear(s, p.x - mayWide / 2, y, mayWide, mayHigh, ahead) + mayWide / 2, y);
             }
 
-            Put(may, say, mayText, over, Vector2.zero);
+            // where the roads are walked, their own words count them: here stands only what is counted
+            Put(may, say, ahead ? roadsText : mayText, over, Vector2.zero);
             // the one the river rises from, and those who could stand here as well
             bool asked = words && power && alone && cast != null && !aside;
             // upright the path stands right over them: beside the head there is room
@@ -786,10 +788,9 @@ namespace Why.Frontier
             PersonCast.One near = !alone && calm && words && door == Lens.Future && cast?.Two[1].Self != null && cast.Two[1].There > 0.6f ? cast.Two[1] : null;
             for (int i = 0; i < 3; i++)
             {
-                // each year stands where its line of points ends, on the near bank
-                float a = PersonLaw.Ahead(i == 0 ? 5 : i == 1 ? 10 : 20);
+                // each year stands at the near end of its bar across the roads
                 Side(years[i], tall ? TextAlignmentOptions.Center : TextAlignmentOptions.Left);
-                Vector3 ends = near == null ? new Vector3(bankAt + Past, 0.02f, 0.16f + a) : new Vector3(PersonFieldLayer.Bank(near), 0.02f, near.Up.At(PersonJoint.Front).z + a);
+                Vector3 ends = field == null ? default : field.YearEnd(near == null ? 0 : 1, i);
                 if (tall) ends = Year(i, ends);
                 Put(years[i], ahead && words || near != null && i == 1, YearText[i], ends, tall ? Vector2.zero : new Vector2(2, -4));
                 // a place that grows has its name beside its crown, on the side away from the trunk; low on the near side the river stands before it
@@ -850,7 +851,7 @@ namespace Why.Frontier
             for (int i = 0; i < Hushed; i++) hush[i] = Mathf.Max(0, hush[i] - dt / 0.4f);
             foreach ((LabelSpec spec, Rect r, float _) in standing)
             {
-                if (r.width < 4 || !all.Contains(spec) && !PersonSeen.Says(spec)) continue;
+                if (r.width < 4 || !all.Contains(spec) && !PersonSeen.Says(spec) && !PersonFieldLayer.Says(spec)) continue;
                 int at = Array.IndexOf(over, spec);
                 for (int i = 0; at < 0 && i < Hushed; i++)
                 {

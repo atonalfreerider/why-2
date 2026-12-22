@@ -158,6 +158,9 @@ namespace Why.Matter
         readonly List<(LabelSpec spec, Rect letters, float em)> shown = new List<(LabelSpec, Rect, float)>(256);
         readonly List<Rect> before = new List<Rect>(128), after = new List<Rect>(128);
 
+        /// <summary>Our own line as it lies on the screen now, a place every little way along it (not a number: behind the eye).</summary>
+        readonly Vector2[] ours = new Vector2[97];
+
         // what the places of the counts hang on, as it was when they were last looked for: the wedges' lie, and the bodies and words about them
         readonly List<float> lie = new List<float>(256), lay = new List<float>(256), about = new List<float>(1024), stood = new List<float>(1024);
         float again;
@@ -514,6 +517,18 @@ namespace Why.Matter
             }
         }
 
+        /// <summary>Where our own line runs on the screen: no count lies across it.</summary>
+        void Ours()
+        {
+            SpaceLaw law = SpaceLaw.Now;
+            for (int i = 0; i < ours.Length; i++)
+            {
+                float u = (float)law.ArcAt(law.TableFrom + (law.TableTo - law.TableFrom) * i / (ours.Length - 1.0));
+                Vector2 at = Screen(GraphWarp.ToWorld(u, GraphStyle.MatterY, 0), out float depth);
+                ours[i] = depth > 0 ? at : new Vector2(float.NaN, float.NaN);
+            }
+        }
+
         /// <summary>True where a list of places has moved by more than two pixels from the one kept, which it then replaces.</summary>
         static bool Moved(List<float> now, List<float> kept)
         {
@@ -539,6 +554,7 @@ namespace Why.Matter
         bool Say(GraphContext ctx, End[] ends, Func<Vector2, float> glare)
         {
             Discs(ends);
+            Ours();
             shown.Clear();
             ctx.Labels.Shown(shown);
             before.Clear();
@@ -716,10 +732,13 @@ namespace Why.Matter
                 if (x * x + y * y < 1) return false;
             }
 
-            // farther from a word on the same line, or the two read as one
-            Rect line = Rect.MinMaxRect(wide.xMin - gap, wide.yMin, wide.xMax + gap, wide.yMax);
+            // twice as far from a word, beside it or over it, or the two read as one: a count over a name says it of that body
+            Rect roomy = Rect.MinMaxRect(wide.xMin - gap, wide.yMin - gap, wide.xMax + gap, wide.yMax + gap);
             foreach (Rect word in before)
-                if (word.Overlaps(line)) return false;
+                if (word.Overlaps(roomy)) return false;
+
+            for (int i = 1; i < ours.Length; i++)
+                if (!float.IsNaN(ours[i - 1].x) && !float.IsNaN(ours[i].x) && Meets(ours[i - 1], ours[i], wide)) return false;
 
             Vector2 centre = box.center;
             foreach (Wedge other in wedges)

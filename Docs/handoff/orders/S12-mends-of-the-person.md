@@ -39,3 +39,9 @@ sleeper (`PersonRoads.cs`, `PnRoad.shader`, `person_bodies.py`, `person-bodies.b
 
 **Good enough:** a stranger who sees the picture "Future" says "ways this person's life could go", and at "With agents" says "little
 helpers sent out by this person", without reading a word.
+
+## Answer
+
+Built on 22 December 2026 (A `a6862ef`, B `556ccb7`), merged the same day. Sentences look for a free dark place; the finder leaves shards behind and no wire; the thing made is one growing stone; the crowns keep one look; at most fourteen names. The broad road is one road, the steep one a ramp, the sinking one has a body; the walker is the person in small; the ways behind the head are smooth, the sleeper's plates flat.
+
+Left over: the light from the brow looks like a torch; the near hand's slabs are a stack; helpers in a still picture belong to nobody. In [S16](S16-one-thing-at-a-time.md).

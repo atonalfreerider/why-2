@@ -40,3 +40,9 @@ still say what one sees; keys, hovering, pressing a name; idle allocation; 1280 
 
 **Good enough:** somebody who sees the picture for 2009 for ten seconds can say which lines the forecast missed, and for 2027 that
 nobody knows yet.
+
+## Answer
+
+Built on 22 December 2026 (`7ded94d`), merged the same day. Fifteen lanes, an edge, a gate for each line; what missed lies outside on a tie, dark with a white rim. The headset's menu has the tab too, and the stop of the tour says what one sees.
+
+Left over: past years have no inner part "half the time" (`year.json` has no such range for them); the head is a lump; the gates could be larger on a wide screen; "come" stands too short while the years play. In [S17](S17-passages.md), 6 to 10.

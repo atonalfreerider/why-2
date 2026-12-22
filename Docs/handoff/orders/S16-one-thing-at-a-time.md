@@ -33,6 +33,13 @@ all ("a treasure, well guarded, and the others try and fail").
 10. **Helpers**: "I did not know which one to follow." One errand at a time: one splinter flies, twice as large as now, its goal lights up, the rest of the picture goes down to a third; the others sit round the head like birds until it is their turn. When it bargains the other's splinter comes from another
     **head** at the edge of the picture (a dim cut head, nobody's name): two minds, two helpers. When it comes home one sees what it brought: the strand it found gets a little brighter, or the thing in the hand gets one more facet. Afterwards the picture returns.
 
+11. **The light from the brow** (S12, B6) reads as a torch or a laser that ends in mid-air. At "People" there is none. At "Future" it is a wide faint fan that falls on the first slabs and nowhere ends in the air; it moves with the look from road to road.
+12. **The near hand's slabs** look like a small stack under the first one. They swing out to the side on their way up, so that one sees a road begin in each hand.
+13. **Helpers belong to somebody** also in a still picture: from each one that is out a short trail of three or four shards points back to the brow.
+
+**Who builds what:** builder **A** has 1, 3, 4, 5, 8, 11, 12 (`PersonMoat.cs`, `PersonRoads.cs`, `PersonFieldLayer.cs`, `PersonRiver*.cs`, `PersonMind.cs`, bodies and their shaders); builder **B** has 2, 6, 7, 9, 10, 13 (`PersonWheel.cs`,
+`PersonCast.cs`, `PersonAgents.cs`, `PersonWords.cs`, `PersonSky*.cs`, `PersonSeen.cs`, `PersonHandles.cs`, the thing made).
+
 **Truth:** rows, slice, breadths, numbers from the data only; the errands show no gain in money, for nobody has measured one over a life.
 
 **Yours:** `Assets/Scripts/Frontier/Person/*`, their shaders, `person_bodies.py`, `person_hand.py`.

@@ -752,7 +752,7 @@ namespace Why.Frontier
             Stay(s, words && (first || power || inside), first, power, far, tall, s.Asleep, bankAt, power ? PersonRoot.Spot(under, top + stayHigh / 2) : inside && !tall && cast != null ? Hand(cast, owns) : default);
             // where it is said how much of the firm is theirs, the ring says it: beside its gold slice stands the count
             bool sliced = s.Work.Parts > 0;
-            Put(thing, words && (first || inside && sliced) && owns && !aside && cast?.Two[0].Self != null, sliced ? sliceText : s.You ? "What you own" : "What they own", cast?.Two[0].Self == null ? default : sliced ? Over(cast.Two[0].Ring, 1.25f * cast.Two[0].RingRadius, 180) : s.Asleep ? Below(cast.Two[0].Ring, -cast.Two[0].RingRadius - 0.14f, 118) : Below(cast.Two[0].Ring, cast.Two[0].RingRadius + 0.06f, 118), Vector2.zero);
+            Put(thing, words && (first || inside && sliced) && owns && !aside && cast?.Two[0].Self != null, sliced ? sliceText : s.You ? "What you own" : "What they own", cast?.Two[0].Self == null ? default : sliced ? PersonRoot.Upright ? Beside_(cast.Two[0].Ring, cast.Two[0].RingRadius, 190, -1) : inside ? Beside_(cast.Two[0].Ring, 1.15f * cast.Two[0].RingRadius, 190, 1) : Over(cast.Two[0].Ring, 1.25f * cast.Two[0].RingRadius, 180) : s.Asleep ? Below(cast.Two[0].Ring, -cast.Two[0].RingRadius - 0.14f, 118) : Below(cast.Two[0].Ring, cast.Two[0].RingRadius + 0.06f, 118), Vector2.zero);
             // what runs on stands where the river comes out behind the head
             Put(two[0].Run, words && first && !tall && !owns, runText, PersonRoot.Within(new Vector3(-(0.3f * wide + 0.42f), (cast?.Two[0].Self != null ? cast.Two[0].Head.y : 0.69f) - 0.33f, -0.75f), runWide, 0.5f), Vector2.zero);
             Vector3 crown = PersonRoot.Crown() != null && ChainGpu.Now != null ? PersonRoot.OnStage(ChainGpu.Now.At[PersonRoot.Crown().Index]) : PersonRiverLayer.Dark;
@@ -855,6 +855,13 @@ namespace Why.Frontier
             }
 
             for (int i = 0; i < 2; i++) Pair(i, cast, !alone && calm && words, tall, door);
+            // while a helper is on its errand the words of the stage step back with the rest of the picture
+            float back = PersonAgents.Dims;
+            foreach (LabelSpec l in all)
+            {
+                if (l.Color.a != back) l.Color = new Color(l.Color.r, l.Color.g, l.Color.b, back);
+            }
+
             if (dirty) labels.MarkDirty();
             Hush(GraphTime.Delta);
         }
@@ -960,6 +967,13 @@ namespace Why.Frontier
         {
             Vector2 p = PersonRoot.Seen(at);
             return PersonRoot.Spot(Mathf.Clamp(p.x, wide / 2 + 24, PersonRoot.Width - wide / 2 - 24), p.y + radius * PersonRoot.PixelsPerMetre(at) / LabelSystem.UiScale + 14);
+        }
+
+        /// <summary>Words beside a round thing, to its left (-1) or right (1): on a tall screen the ring of their fortune hangs over it, and from near by there is no room over it.</summary>
+        static Vector3 Beside_(Vector3 at, float radius, float wide, int side)
+        {
+            Vector2 p = PersonRoot.Seen(at);
+            return PersonRoot.Spot(Mathf.Clamp(p.x + side * (radius * PersonRoot.PixelsPerMetre(at) / LabelSystem.UiScale + wide / 2 + 8), wide / 2 + 24, PersonRoot.Width - wide / 2 - 24), p.y + (side < 0 ? 16 : -16));
         }
 
         /// <summary>Words in two lines over a round thing, clear of its top.</summary>

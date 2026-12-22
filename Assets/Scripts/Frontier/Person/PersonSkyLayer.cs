@@ -204,7 +204,7 @@ namespace Why.Frontier
                     if (which == 0) GoldAt = p.At;
                     float each = n < 60 ? 0.0075f : Mathf.Min(0.030f, Mathf.Sqrt(0.45f * 2 * Mathf.PI * radius * 0.075f / (n * Mathf.PI)));
                     // a ring of fire is thin and half as bright: it stands behind what is said of them
-                    p.Look = new Vector4(each, (n < 60 ? 0.95f : 0.58f) * o.There * near * door * (PersonState.Choosing ? 0.1f : 1), PersonRoot.Came(2.8f, 4.4f) * Mathf.SmoothStep(0, 1, shown[which]) * 1.01f, first);
+                    p.Look = new Vector4(each, (n < 60 ? 0.95f : 0.2f) * o.There * near * door * (PersonState.Choosing ? 0.1f : 1), PersonRoot.Came(2.8f, 4.4f) * Mathf.SmoothStep(0, 1, shown[which]) * 1.01f, first);
                     p.More = new Vector4(right.x, right.y, o.Self.Owns ? 0 : o.Asleep, 0);
                 }
 

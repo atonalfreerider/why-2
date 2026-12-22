@@ -839,7 +839,7 @@ namespace Why.Frontier
             Near = Mathf.Abs(nearTo - Near) < 0.001f ? nearTo : Mathf.Lerp(Near, nearTo, near);
             Two = Mathf.MoveTowards(Two, PersonState.Beside != null ? 1 : 0, dt / 1.2f);
             climb = Mathf.MoveTowards(climb, door == Lens.Attention ? climbTo : 0, dt / 0.9f);
-            Show = new Vector4((Leaving ? 1 - Mathf.SmoothStep(0, 1, Since / 1.1f) : 1) * Mathf.Lerp(1, 0.02f, Mathf.SmoothStep(0, 1, PersonChooser.Shown)), FirstMetre, Length, Phone ? 1 : 0);
+            Show = new Vector4((Leaving ? 1 - Mathf.SmoothStep(0, 1, Since / 1.1f) : 1) * Mathf.Lerp(1, 0.02f, Mathf.SmoothStep(0, 1, PersonChooser.Shown)) * PersonAgents.Dims, FirstMetre, Length, Phone ? 1 : 0);
             Shader.SetGlobalVector(ShowId, Show);
 
             if (open && Since < 0)

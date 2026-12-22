@@ -1971,6 +1971,20 @@ namespace Why
             for (int i = 0; i < placed.Count; i++) into.Add((placed[i].Spec, placed[i].Letters, placed[i].EmPx));
         }
 
+        /// <summary>
+        /// Main thread: each label the last layout placed, and where beside its point it stands now (px at 1080p, like
+        /// <see cref="LabelSpec.PixelOffset"/>): its own offset, or the one of its other places that had room.
+        /// </summary>
+        public void Places(List<(LabelSpec spec, Vector2 offset)> into)
+        {
+            for (int i = 0; i < placed.Count; i++)
+            {
+                Placed p = placed[i];
+                int own = 1 + (p.Spec.Fallbacks?.Length ?? 0);
+                into.Add((p.Spec, p.Place < own ? Offset(p.Spec, p.Place) : Offset(p.Spec, 0) + p.Shift / p.Unit));
+            }
+        }
+
         /// <summary>Owners compare by reference (a destroyed layer is still its own group; nothing native is asked off the main thread).</summary>
         sealed class ReferenceComparer : IEqualityComparer<object>
         {

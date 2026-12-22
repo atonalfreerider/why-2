@@ -33,10 +33,13 @@ namespace Why
             public string Only;
             public float Near = Close;
             public bool Here, Barred, Shaded, Watched, Bare, Wide;
+
+            /// <summary>Where beside its point the last layout put it.</summary>
+            public Vector2 At;
         }
 
         static readonly int SizeScaleId = Shader.PropertyToID("_SizeScale");
-        static readonly List<(LabelSpec spec, Rect letters, float em)> Placed = new List<(LabelSpec, Rect, float)>(160);
+        static readonly List<(LabelSpec spec, Vector2 offset)> Placed = new List<(LabelSpec, Vector2)>(160);
         static int placedAt = -1;
 
         readonly List<Entry> entries = new List<Entry>();
@@ -164,15 +167,17 @@ namespace Why
             {
                 placedAt = Time.frameCount;
                 Placed.Clear();
-                ctx.Labels.Shown(Placed);
+                ctx.Labels.Places(Placed);
             }
 
             for (int i = 0; i < entries.Count; i++)
             {
                 Entry e = entries[i];
-                bool shaded = !e.Bare && !e.Label.Hidden && IsPlaced(e.Label);
-                redraw |= shaded != e.Shaded;
+                Vector2 at = e.At;
+                bool shaded = !e.Bare && !e.Label.Hidden && IsPlaced(e.Label, out at);
+                redraw |= shaded != e.Shaded || shaded && at != e.At;
                 e.Shaded = shaded;
+                e.At = at;
             }
         }
 
@@ -186,7 +191,7 @@ namespace Why
                 if (!e.Shaded || e.Label.Hidden) continue;
                 LabelSpec l = e.Label;
                 float half = 0.5f * l.Width;
-                Vector2 centre = l.PixelOffset;
+                Vector2 centre = e.At;
                 if (l.Align == TextAlignmentOptions.Left) centre.x += half;
                 else if (l.Align == TextAlignmentOptions.Right) centre.x -= half;
                 shading.Shade(l.Data, centre, new Vector2(half + 0.8f * l.SizePx, 1.25f * l.SizePx), shade);
@@ -198,10 +203,16 @@ namespace Why
             shadesRenderer.sharedMaterial.SetFloat(SizeScaleId, LabelSystem.UiScale * 1080f / Mathf.Max(Screen.height, 1));
         }
 
-        static bool IsPlaced(LabelSpec label)
+        static bool IsPlaced(LabelSpec label, out Vector2 at)
         {
+            at = label.PixelOffset;
             for (int i = 0; i < Placed.Count; i++)
-                if (ReferenceEquals(Placed[i].spec, label)) return true;
+            {
+                if (!ReferenceEquals(Placed[i].spec, label)) continue;
+                at = Placed[i].offset;
+                return true;
+            }
+
             return false;
         }
 

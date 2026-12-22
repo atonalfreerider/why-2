@@ -182,7 +182,8 @@ Shader "Why/Motes"
                 if (kind == SHADE)
                 {
                     float2 half2 = float2(v.hop.z, v.p.x);
-                    cs.xy += (v.hop.xy + corner * half2) * res * _SizeScale * 2.0 / _ScreenParams.xy * cs.w;
+                    // up is up whichever way the picture is stored
+                    cs.xy += (v.hop.xy * float2(1, sign(UNITY_MATRIX_P[1][1])) + corner * half2) * res * _SizeScale * 2.0 / _ScreenParams.xy * cs.w;
                     o.uv = float4(corner * half2 / v.p.x, half2.x / v.p.x - 1.0, 0);
                 }
                 else if (shape)

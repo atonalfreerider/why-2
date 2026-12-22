@@ -254,7 +254,7 @@ Weak spots worth knowing:
   database about 10%).
 - **The fortunes of billionaires** are Forbes' list of March 2026; those without a name are a curve through each land's count and total, so any single one of them is "≈".
 - **Followers** are summed over four networks (2025). The same person following on all four counts four times.
-- **Who owns and who steers a company** comes from filings, each stake with its source and day (`Tools/frontier/research/chain/control.json`); `build_companies.py` checks every figure it says against that file.
+- **Who owns and who steers a company** comes from filings, each stake with its source and day (`Tools/frontier/research/chain/control.json`); `build_companies.py` checks the figures it says about who steers against that file; the shares it draws (`STATE`, `RING`) are still compared by hand.
 - **Other years** scale today's distribution with income per person; nobody measured who owned what in most lands in 1980.
 - **Where inside a land** the rich and the poor stand is assumed from night lights and cities.
 - **Your hundred lives** are American: pay, losses, illness and markets come from records of the United States, and are only scaled to other lands.
@@ -391,9 +391,11 @@ may stay open on the project:
 
 ```
 python3 Tools/look/look.py check                               all scripts compile (seconds)
+python3 Tools/look/look.py race                                do two parts touch the same thing while the app loads? (under a minute)
 python3 Tools/look/look.py build                               the Linux app into Builds/Look; also finds shaders that do not compile
 python3 Tools/look/look.py shots Tools/look/lists/tree.txt     pictures from a list, all on one sheet
 python3 Tools/look/look.py test                                every view and every stop of both tours (five minutes)
+python3 Tools/frontier/check_stop.py                           does the app's rule for "What if it stops?" agree with the numbers the tools wrote? (seconds)
 ```
 
 Ready lists lie in `Tools/look/lists`: `tree` (all ways to look at the Tree), `present` (everything the present can show, desktop and phone), `ways-out`

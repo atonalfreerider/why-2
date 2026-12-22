@@ -1,5 +1,7 @@
 # Handoff: objects first, holistic views and images of the actors
 
+> **Overtaken.** This is the state of November 2026, kept for its reasons. What holds now: [`Docs/handoff/README.md`](../handoff/README.md).
+
 Written 5 Nov 2026 so that this session, or a new one, can carry the work on after a usage limit. Read it with
 `MODALITIES.md` (the spec), `MODALITIES-PLAN.md` (39 work packages, decisions 1-36, the section "Carried into the
 packages") and `AGENTS.md`.

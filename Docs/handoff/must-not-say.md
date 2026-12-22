@@ -1,0 +1,63 @@
+# What must not be said
+
+Sentences that were checked and fell. They must not come back: not on the screen, not in a narration, not in a document. Every line was refuted either by our own tests
+([PREDICTION.md](../frontier-review/PREDICTION.md)) or by two readers who looked for the sources again on 21 and 22 December 2026. Whoever writes a new sentence with a number in it
+reads this page first; whoever refutes another one adds it here.
+
+## The large ones
+
+| Not this | Because | Say instead |
+| --- | --- | --- |
+| "Where it narrows, money turns gold." | Only 22 of 100 golden dollars lie where a thing is hard to replace. Builders, farmers and schools are hard to do without and keep no gold. | "What stays beyond the usual is gold." · "Eight firms hold 70 of 100 golden dollars." |
+| "Big grows on big." | Giants grow no faster than others (middle growth 0.1 of 100 a year, small firms 3.6), and the lead of the largest shrinks by about 2% a year. | "Big stays big." They swing less and live longer. |
+| "The chain of work grew from 5 steps to 12", or that it climbed steadily | 5 steps in 1900, 7 in 1929, 6 in 1955, 9 in 1980, 9 in 2000, 10 in 2015, 11 today, read in one and the same way. The past is the United States, today is the whole world. | "The longest chain of work is about twice as long as in 1900." |
+| The laws of competition, or averaging several guesses, make forecasts better. | Tested by rules fixed beforehand. One law helps by a hair; averaging passed in none of 13 groups. | "The laws tell why. They do not make the forecast better." |
+| Our forecasts beat every simple guess. | Only for the number of people. "Nothing changes" is beaten in 10 of 13 groups, the best simple guess is not. | "As good as the best simple guess, with honest ranges." |
+| A rival's rise makes forecasts better in other countries. | A made-up rival did about as well. | nothing |
+| "Down" or "a rival takes over" beside a forecast that stands higher ten years on | The picture contradicts the word. | Name the strongest cause first: "Up, but more slowly than usual". |
+
+## Moats
+
+- Any depth or number of years without the sign for judged. Nobody measures it. Say "about ten years, judged from who tried".
+- "Keeps N of each $100" for two firms side by side without "before tax", "from its work" or "net" (`marginIs`).
+- An old margin as today's: Cargill's last is from 2018, the sea cable makers' from 2020.
+- A trade's margin as the trade's own where it is one firm: vaccines −158% is Moderna alone; electricity 21.5% is US power firms that often own the wires; search is Baidu; games is Electronic Arts; sea cables is ASN.
+- SoftBank's 78.7% as earned: nearly all of it is a paper gain on OpenAI.
+- Boeing's +3% without the one-time sale of $9.6bn; its work alone lost 6 cents of each dollar.
+- Anthropic 55% (and 5% for the other AI models) without "as counted by an investor in Anthropic".
+- Forecasts as facts: Meta 26.8% and Alibaba 38% for 2026, Broadcom 60%, soy 2025/26, the airlines' year 2026.
+- Search 10.5% outside Google and social media 46% outside Meta as exact: other counters give 15% and 41%.
+- "The three makers of chip-drawing software hold 85%" as the only count: TrendForce says 74% for 2024.
+- "Stack Overflow had 1,304 questions in July 2026" (a crypto site quoting a blog). Say 3,862 in December 2025.
+- "The wait for transformers is 128 weeks" without "in mid-2025".
+- "ByteDance kept 5 cents of a dollar in 2025" without the other count (23 cents); it publishes no accounts.
+- "AI models are matched after 2.3 months": the scores have an error of 1.5 to 3.5 months. Say "about two months".
+- The US export law on chip machines as law: it passed the House on 21 December 2026 and is not signed.
+- Any reason why the founder of a listed firm left.
+- Firms' own counts as independent ones: Tokyo Electron 100%, Arm 99%, IBM 44 of 50 banks, SQM 14%, Shell a fifth, OGDC.
+- "640m tonnes of spare steel capacity", and Medtronic's robot sold widely from November 2026, without the sign for assumed: both pages stayed closed.
+- Old lines that may live on in copies: "only two make big planes", "nobody else built a refinery in Nigeria", "China kept its mines when all others closed", "every shop takes Visa", "only it builds the F-35",
+  "nobody can take Rosneft's fields away", "Keytruda, the best-selling medicine", "Allianz, the biggest", "steel, the heaviest industry", Hormuz pipes "for 9 of 20 million barrels".
+
+## Laws, shifts, the power of lands
+
+- "Japan was mightier than Moscow" in 1980, 1985 or 1990 (8.3/8.0, 11.5/8.1, 14.3/6.3 with six levers), unless it is said beside it that atom bombs, soldiers and allies were not counted. With bombs as the seventh lever Moscow is second in 1985.
+- "Moscow lost five sixths of its power in five years" without saying that two thirds of the fall is army money, and that another table (Correlates of War) makes it three fifths.
+- The European Union of 1980 to 1990 as if it were one power: Poland, Hungary, Czechoslovakia, Bulgaria, Romania and East Germany stood in Moscow's alliance.
+- "Saudi Arabia stood above China in 1980": true for money, not for power.
+- "Measured power": the mean of the levers is our own sum of measured shares.
+- "China has stood still since 2020" without "counted in dollars".
+- "7.5% of the world's oil was missing for five months in 1973." It was that much at the worst, in November.
+- "Standard Oil was cut into 39 firms." It was 34.
+- "America's oil peaked at 10.2m barrels a day and then fell for 35 years." It was 9.6m in 1970, passed again in 2018.
+- "The drought of 1988 cost $60bn, more than any storm before." · "Drought lay over 81% of America in 2012." · "Amazon sold $5bn of rented computing in 2015." · "A third of what China made in 2005 went abroad."
+- "Arms spending grew by 7.1% in 2025." After rising prices it was 2.9%, less than in 2024 (9.7%).
+- "Oil touched $126 in 2026." For delivery at once it was $138, on 7 April.
+- "24 of 25 things got cheaper with every doubling"; also any single learning share marked short (sugar, gas and electric cookers, petrol, paint chemicals).
+- "Solar falls by a quarter with every doubling" as if it were steady: a fifth until 2010, 38 of 100 since.
+- "The first in cars, phones or computers is still first after 5, 10, 15 years in 56, 32, 5 of 100 cases." It is 59, 34, 8, and hangs on a tie.
+- The growth of restaurants, furniture, supermarkets, data centres, clothes, chip gases, turbines, missiles, drones, railways or social media as measured: a few firms stand in for the whole trade.
+- Growth in dollars as if it were growth in things: seeds and pesticides grew 4.3% only because the dollar fell.
+- Mistral's 220%, xAI's 273% and OpenAI's 239% as facts: an aim, and paces stretched to a year.
+- Tungsten's and germanium's growth as money counted: only the price is known.
+- "The tariffs of 1930 cut America's imports by two thirds." Most of it was the slump; a study gives the tariff, made heavier by falling prices, nearly a quarter of the fall of the first two years.

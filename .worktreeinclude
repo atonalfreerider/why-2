@@ -1,0 +1,10 @@
+# What Git ignores but a worktree needs. Claude Code copies files that match a line here into every new worktree
+# (Docs/handoff/README.md). The font: without it no text shows. The narration: without it the tours are silent.
+# The project files Unity writes: the compile check reads them.
+Assets/TextMesh*Pro/
+/Assets/Resources/Audio/
+/Assets/Resources/Audio.meta
+/Assembly-CSharp.csproj
+/Assembly-CSharp-Editor.csproj
+# The three helpers on the smaller model (.claude/agents), if they are there.
+/.claude/agents/

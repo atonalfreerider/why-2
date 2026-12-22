@@ -329,12 +329,16 @@ The narrated economy tour is part of the walkthrough (see Narration); generated 
 Unity 6000.7.1f1, URP 17.7, OpenXR 1.19. Open `Assets/Scenes/Why.unity` (or `Assets/Scenes/Economy.unity`) and press Play; everything is built at
 runtime, in five to eight seconds on a desktop of 2020 (one screen after the other: the clock is there first, the present follows).
 
+A fresh clone shows no text until the font is there: once, in the Editor, `Window > TextMeshPro > Import TMP Essential Resources`. The narration's sound files are not in Git either; without them the tours are silent.
+
+* **`Docs/handoff/README.md` - start here to work on it**: how things stand, what is still wrong, and what comes next, for each kind of work.
 * `Docs/ARCHITECTURE.md` - the rendering core: data space, the GPU warp (clock + branch + lens),
   line/surface shaders, highlight ids, anchors, layers and modules.
 * `Docs/DATA.md` - every data file, its schema and its sources.
 * `Docs/FRONTIER.md`, `Docs/CHAIN.md` - the present as a map and as a tree: what each mark means, and what is measured,
   judged or assumed. `Docs/frontier-review/` - how these forms were found, and how the forecasts were tested.
 * `Docs/unity-6000.7.md` - what the new Unity version offers this project, what was tried and measured, what was taken.
+* `Tools/look/look.py` - compiles, builds and photographs the app without opening the Editor or a window, and runs its self-test (Linux).
 * `Tools/compile-check.py` (`.ps1` on Windows) - compiles the scripts against Unity's assemblies outside the Editor.
 * `Tools/jev.py` - calls Jev for typed judgments (key from the environment, or from a file that `Tools/jev.py` names; never in the repository).
 

@@ -1,0 +1,268 @@
+# Track 1: theory, prediction, and the design as a whole
+
+*For the deep session (Opus 5.6, effort xhigh; max for a single hard question). It thinks, tests and decides; it writes no app code, no narration and gathers no data itself. What it needs from
+the others it orders (see "Orders" in [README.md](README.md)). State of 22 December 2026.*
+
+What this track is for: **turn a picture that explains the present into a theory that can be wrong.** The app now shows a hierarchy of causes, moats, laws, a
+shifting field and fields of chances. Only a part of that has been tested, and the tests were humbling. The next step is not more pictures. It is to find which
+of our sentences survive a test, to say them in one theory, and to let the design follow from it.
+
+Contents: [1 the theory as it stands](#1-the-theory-as-it-stands) · [2 what holds, what fell](#2-what-holds-what-fell) ·
+[3 the weak points](#3-the-weak-points-in-order-of-how-much-hangs-on-them) · [4 the experiments](#4-the-experiments) · [5 rules of testing](#5-rules-of-testing) ·
+[6 the design as a whole](#6-the-design-as-a-whole) · [7 decisions that are the owner's](#7-decisions-that-are-the-owners) · [8 where to start](#8-where-to-start)
+
+---
+
+## 1. The theory as it stands
+
+**In one sentence:** things stand on what they cannot do without; what catches a flow that others need, and is hard to go round, keeps part of it and lasts.
+
+Three tiers, one direction of cause: matter carries life, life carries mind. Every picture in the app is one of these statements made visible.
+
+| Statement | As a rule | Where it lives |
+| --- | --- | --- |
+| **Height** | level = 1 + the highest level among the things it cannot do without (need ≥ ½) | `build_chain.py`, [CHAIN.md](../CHAIN.md) |
+| **Weight** | what a thing carries = what stays with it + everything that grows out of it | the wood of the Tree |
+| **Fall** | when something stops, whoever needs it falls by the scarcest input, after its stock is gone, and less where a second source exists | `ChainShock.cs`, class `Shock` in `build_chain.py` |
+| **Gold** | what is kept beyond ten of each hundred dollars of sales | `kept`, `gold` in `chain.json` |
+| **Moat** | the years a rich newcomer would need; geometric mean of three answers; deep from 5 years | `build_moats.py` |
+| **One person** | log₁₀ keeps = −2.45 + 0.36·log₁₀ flows past + 0.51·rare + 0.94·log₁₀ land; 42 kinds of work, R² .86, typical miss ×3.9 | `build_web.py` |
+| **Nine laws** | survive, compete, erode, big, learn, replace, ground, return, run | `laws-play.json`, `field.json` |
+| **Power of a land** | the plain mean of seven measured shares | `build_hegemony.py` |
+| **What may come** | a field: what became of things of the same kind, size, pace and moat | `build_field.py`, `predict/` |
+
+**A conjecture worth working out: one law for all three tiers.**
+
+> what stands = the flow it catches × the part it keeps × the time it can hold it
+
+In life this is almost an identity (living weight = food turned over × how long it stays; about a tenth of the calories pass each step). For a firm it says: value =
+sales × what is kept × the years the moat holds. For a person: the river past them × the share that stays × the years they can stand there. The three handles of
+the person's law, the three answers of the moat rule and the price of a share are then one thing. If that is true, moats judged in years must show in market
+values (experiment 5), and firms and species must die by the same rule (experiment 10). If it is not, we should stop drawing them alike.
+
+The older theory of the economy scene is in [THEORY.md](../hills-design/THEORY.md): every actor runs one program (money in → a mind weighs desire against fear →
+money out → the next balance sheet). Two things in it are not yet in the new present: **the two rivers of desire and fear for every actor**, and **temper**
+(how far one looks ahead, how much one stakes, how much one guards), which today only moves the bodies on the map.
+
+## 2. What holds, what fell
+
+Tested means: against what really happened, by a rule fixed before the scores. The full reports: [PREDICTION.md](../frontier-review/PREDICTION.md),
+[METHOD.md](../../Tools/frontier/predict/METHOD.md), [LAWS.md](../../Tools/frontier/predict/laws/LAWS.md), [COMBINE.md](../../Tools/frontier/predict/combine/COMBINE.md).
+
+| Holds | How sure |
+| --- | --- |
+| Causes forecast the number of people better than any simple guess: +22% (states), +29% (lands), ten years ahead | proven |
+| "Nothing changes" is a bad forecast: beaten in 10 of 13 groups | proven |
+| Our wide ranges hold 75 to 92 of 100 truths where 80 are promised | proven, except in the worst decades (as few as 58) |
+| A deep moat halves the chance to vanish: 15 of 100 in ten years against 29 | counted, but small: 51 firms that a rating house called deep *before* the outcome, against look-alikes of the same size and profit. Whether *our* judged years do the same is open (experiment 5) |
+| Big stays big: 93 of 100 firms twice as large as number ten are still among the ten after ten years, of the others 40 | counted |
+| The machines on top stand on shallow moats, those who feed them on deep ones | judged, by one rule for all |
+| The chain of work got longer: 5 steps in 1900, 11 today | the climb from 1900 to 2015 is sure; the order of neighbouring years is not |
+| What was the peak becomes the floor if others work with it; the floor keeps less of each dollar (power: 27 cents in 1927, 14 in 1955, about 9 in 1999) | a handful of cases, not a test |
+
+| Fell | What the past said |
+| --- | --- |
+| The laws of competition make forecasts better | one helps by a hair (*replace*, homes, 0.7%); *big* was in from the start; seven fail or cannot be told |
+| The average of several guesses beats the engine | passed in none of 13 groups; three of the four voices are one opinion |
+| Big grows on big | the lead of the largest shrinks by 2.2% a year |
+| The very fast fall back faster | they fell back *less* than the rule for all others thought |
+| High profit foretells growth or decline of a trade | it says nothing |
+| Where it narrows, money turns gold | only 22 of 100 golden dollars lie where a thing is hard to replace |
+| Give and take between states is strong | weak: after a blow the next answer is a blow 69 times in 100, after a kindness still 50; old habits tell as much, and Washington moved no more often after China's blows than before them |
+| Gap to the richest, investment, schooling, trade explain a land's growth | fine stories; without them the forecast was no worse |
+
+Sentences that must not come back to the screen are collected in [must-not-say.md](must-not-say.md).
+
+## 3. The weak points, in order of how much hangs on them
+
+1. **Everything judged by a language model has seen the end of history.** Needs, months, moats, gates and the stop rule cannot be tested on the past: whoever judged them
+   knows how it went. Only the future is free of that. So the clock for a fair test starts on the day we write our forecasts down and lock them. Every week without a
+   register is lost.
+2. **The engine cannot see a turn.** Every voice looks at the last years and draws them on. Of 38 falling things, 20 stood higher ten years later; we cannot say which.
+3. **It cannot see a newcomer.** It forecasts only what already exists. The crown of 2036 may be something that has no name today.
+4. **What travels along a need?** The stop rule knows quantities only: what is missing, how long the stock lasts, who steps in. In 22 real disruptions a small engine of the same kind told harm from no harm 19 times, but only 12 times once every guess made by
+   somebody who knew the ending was taken out. It missed 1973 and 1979 altogether (price, fear and dear loans did the harm, not the missing oil) and said far too much for planes in 2020 and magnets in 2025 (thrift, old orders, larger stocks). The Tree's own rule was never put to that test.
+   Until it is, every number under "What if it stops?" is a worst case and must say so.
+5. **Futures do not know of one another.** Each firm, trade and land is thrown on its own. They do not add up, and a fall of one does not pull the others.
+6. **The person's law is a pattern over 42 kinds of work**, never tried on others or over time. The ways that lead up are judged, not counted.
+7. **Tribes, tempers and give and take are told, not modelled.** They were central to the first idea (genetic and mimetic tribes, personality, tit for tat → hierarchies) and are
+   the least worked out.
+8. **The odds are American everywhere**, for want of data on other countries' firms.
+9. **The seven levers of power count alike by our choice.**
+
+## 4. The experiments
+
+Each has a question, a design, the guess it must beat, what would show on the screen, and what it needs. "Deep" is work of this track, "order" goes to another one.
+Order of the list: what is learned, divided by what it costs.
+
+### 1. The register: forecasts from today, locked
+
+*The only honest test of everything judged.* Write 60 to 100 questions whose answer will be known between March 2027 and the end of 2036. From every part of the app: the engine's
+lines, moats ("on 31 December 2029 nobody else makes the finest light machines"), odds of firms (OpenAI gone or bought within ten years: ≈1 in 4), the ten largest (we say 6 of ten
+stay), levers of power (USA 22 to 46 of 100 in 2050, with a first check in 2030), the pushes, prices (a watt of solar panel), answers between states.
+
+- Each with a chance or a range (5, 25, 50, 75, 95 of 100), **the best simple guess beside it**, the day it closes, the source that settles it, and which rule said it.
+- One file per edition, `Tools/frontier/predict/register/2026-12.json`, its fingerprint in the commit; a small `score.py` (Brier score, log score, hits in the ranges). Never edited, only
+  added to. A new edition every quarter.
+- On the screen: "What next" gets a third button beside turning back and running on: *what we said*.
+- Needs: a day of this track. Order to research: check each settling source exists and will go on existing.
+
+### 2. How long does a pace last?
+
+*Why does "half the last pace" beat most of our work?* In five of 13 groups half of the last pace is the best simple guess, in five others the whole pace. So paces fade, and each
+kind at its own speed. One number per group says it: `x(T+h) = x(T) + pace · τ · (1 − e^(−h/τ))`, on the scale the group already has.
+
+- Learn τ for each group and start year only from forecasts that had ended by then. Compare with the engine, nothing, the whole and half the pace, by the five questions of
+  [COMBINE-PLAN.md](../../Tools/frontier/predict/COMBINE-PLAN.md), written down anew before the first run.
+- If it wins it is the tenth law and the simplest one: *every lead has a half-life.* People: decades. Things at home, energy, technologies: perhaps ten years.
+- If it loses: the best simple guess is luck of the period, and we say that.
+- Needs nothing new: `predict/data/series.json`. Half a day.
+
+### 3. The stop rule against 22 real disruptions
+
+*What travels along a need: things, prices, fear?* The data are here: `predict/data/shocks.json` holds 22 disruptions from 1973 to 2026, each with five inputs (what was lost, for how long, stock, others who step in, need) and what was measured afterwards
+([README-shocks.md](../../Tools/frontier/predict/data/README-shocks.md)). They were used for a small chain engine ([METHOD.md](../../Tools/frontier/predict/METHOD.md), section 8 and table I: middle miss 4.6 points; 9.9 without the guesses; "nothing happens" 6.8). The rule the Tree shows has not been tried on them.
+
+- Four rivals: (a) the money rule: the loss is the missing thing's share of cost; (b) our rule as it is; (c) our rule with one more number, how much of a missing need thrift makes up for after one, three, six and twelve months; (d) our rule with a second channel: a small gap in something
+  everybody needs raises its price for all, and all have less left for the rest. Learn the numbers of (c) and (d) without the event they are judged on.
+- Scores as before: size of the miss, harm or no harm, order. Run it twice: with the inputs as given, and with plain values for the 34 of 110 that were guessed.
+- Beware: these are famous events. Cuts nobody noticed are missing, so they make cuts look worse than they are.
+- On the screen: the stop runs as today, but as a field: the solid leaves fall for sure, the loose ones only if nobody finds a way round; and a second wave, slower and wider, for the price.
+- Needs nothing for the first run (half a day). After it a research order: published values from *before* each cut for the 34 guesses, and a dozen cuts nobody talks about, chosen by a rule ([4-research.md](4-research.md), R1). Then a small order to coding (`ChainShock.cs`; `Tools/frontier/check_stop.py` keeps the app and the tools alike).
+
+### 4. The Tree of 2036: futures that know of one another
+
+*Today every leaf is thrown alone.* Throw the whole network instead: a year at a time, a thousand Trees. What one buyer spends more, its suppliers earn; shares add up; a push moves all it
+touches; a moat slows the loss of gold; now and then something stops (experiment 3) or somebody new comes (experiment 6).
+
+- Start simple: growth of each thing = the whole's pace + its own fading pace (experiment 2) + the pushes it shares + a draw that is common to its trade.
+- Test: start from the Trees of 1980, 2000 and 2015 (`chain-past.json`) and ask whether the next Tree lies among the thousand: who is on top, how long the longest chain is, how much of the gold the first
+  eight hold. Only three tests, so say little; but many nodes in each. To beat: each thing thrown alone.
+- On the screen this is the largest gain of all: under "What may come?" the whole Tree becomes a cloud in which one sees which crowns rise *together*.
+
+### 5. Does the market see the same moats?
+
+*The first outside check of our own moats.* (The moats of a rating house have had theirs: half as many of those firms vanish, and what they keep sits about two cents of a dollar higher after ten years. Little, but there.)
+(a) For the listed firms with a judged moat: does the price per dollar of profit rise with the years of the moat, growth held equal? (b) Over all listed firms: how many years does an unusual margin take to halve in each trade, and does that order agree with the
+judged moats of trades?
+
+- To beat: no relation. A clear relation makes "≈ 11 years" more than an opinion; none means that we must call it one.
+- Data are here for (a): `companies.json`, `moats.json`. For (b) the yearly accounts are here too, 15,974 firms from 2007 to 2025 ([README-firms.md](../../Tools/frontier/predict/laws/data/README-firms.md)); only the trade of each firm is missing (order R3, small).
+
+### 6. Who is not here yet
+
+*An arm without a name.* Count newcomers: trades that went from almost nothing to one hundredth of the economy, things that reached a tenth of all homes, firms among the ten largest that did not exist twenty years before.
+Is their number per decade steady? Then their share ten and twenty years ahead can be forecast, though not who they are.
+
+- Test at every start since 1950 against "as many as so far". Tell how much of 2036 belongs to things with no name.
+- On the screen: in "What next" an arm of loose grain without a label; on the Tree one bud above the crown. This may be the most honest thing we could draw.
+
+### 7. When the peak turns into the floor
+
+*How long may machines that think keep gold?* For every thing in the seven Trees: what did it keep of each dollar, did others come to stand on it, and what did it keep 25 years later? Our sentence says that what others build on
+keeps less. Count it over all things that have measured margins in two moments (some forty), those built on against those not built on, each against its own start.
+
+- To beat: "unusual margins fade alike for all". If the sentence holds, it gives a range of years for today's crown, with railways, steel, power, oil, cars, computers as the cases.
+
+### 8. From tempers to hierarchies
+
+*The first idea of this project, finally made to run.* A small world of a few thousand people. Each has a temper (how far ahead, how much at stake, how much on guard; about 40 of 100 inherited), kin, and beliefs that spread
+by copying. They meet, give and take by memory, trust those who are like them, stand in flows, found firms, dig moats, are left or followed. Five rules, no more.
+
+- Question: can one set of rules bring forth, at once, facts that we have already counted? Fit to the first five, then look at the others:
+  strangers cooperate in 38 to 49 of 100 meetings, 53 when they will likely meet again, 17 when not · the richest hundredth owns 42 of 100 · of small firms 55 of 100 are gone after ten years, of giants 7 · of the ten largest
+  about five are left after ten years · of the poorest fifth 55 to 58 of 100 stay there for ten years, of the richest 61 to 66 · after a blow the next answer is a blow 69 times in 100, after a kindness 50 ·
+  the lead of the largest shrinks by 2.2% a year.
+- Then the questions nobody can ask of data: how much of a rise is temper, how much is place, how much is luck? What do tribes add?
+- On the screen it could be a tenth play beside the nine laws: equals at the start, a tree of power at the end, grown before one's eyes. It would also tie the clock's blue tier to the Tree.
+- The largest piece of work here, and the one closest to the owner's words. Two to four sessions.
+
+### 9. Quarrel or answer
+
+*Is there tit for tat between states, or only bursts of quarrel?* Let each move raise the chance of one's own next move (habit) and of the other's (answer), both fading. Fit until 2015, test on 2016 to 2026. If the "answer" part adds
+nothing on unseen years, the law "Give back what you get" must be told as "Quarrels come in bursts".
+We have 1,419 dated moves, of which 681 answers could be scored; that may be too few. Open event tables would help (order: which exist, what do their licences allow).
+
+### 10. Do firms die like species?
+
+*The same law in two tiers.* Half the answer is in our own data already: of 26,561 listed firms the risk to end was the same at every age, half of them gone after ten and a half years (Daepp and others, 2015, in `laws.json`). Van Valen said the very same of
+lines of living things in 1973 (from memory: check). So old age protects neither. What is left: does *size* protect both? Of small firms 55 of 100 are gone after ten years, of giants 7. Is it so for lines with many species or a wide range? A yes would let the
+nine laws be shown once in green and once in blue, which is what the three tiers are for. Firms are here (see 5), species are an order.
+
+### Smaller ones
+
+11. **Ranges that hold in bad decades**: widen them until even the worst past decade holds 70 of 100; what does it cost in good ones? (Half a day.)
+12. **The length of the chain under doubt**: throw all judged needs by as much as two judges differ, a thousand times; say how often 2026 is longer than 2015, 1955 shorter than 1929. (An hour.)
+13. **The person's law on a hundred more kinds of work**, and over twenty years; then the ways up from counted job changes instead of judged ones. (Order first.)
+14. **Weights for the seven levers** from what they foretold: who got their way in disputes. (Order first; may well show that no weights can be told.)
+
+## 5. Rules of testing
+
+They cost three rounds to learn. The next tests keep them.
+
+- **The plan first.** Question, data, scores, the rival to beat and the rule for "better" are written and fingerprinted before the first score is seen. What is thought of later is called "for information".
+- **No peeking.** A forecast from 1990 may use only files that end in 1990, and the weights too are learned only from forecasts that had ended by then. A check rebuilds everything from cut files.
+- **The rival is the best simple guess**, not "nothing changes".
+- **Few separate stretches of time.** Since 1950 there are four or five decades, however many thousand forecasts. Ranges come from whole stretches, never from single forecasts.
+- **What a language model judged is not evidence about the past.** It is evidence from the day it is locked.
+- **Say the misses first.** The app shows hits and misses alike; so does every report.
+- A result that hangs on one series, one war or one country is not a result. Leave it out once and see.
+- "Not proven" is not "wrong". Say which one it is.
+
+How to run what is there: [Tools/frontier/predict/README.md](../../Tools/frontier/predict/README.md) (`run_all.py`, about nine minutes). Rounds one to three are closed: their plans and reports are never edited. New rounds get folders
+of their own beside `laws/` and `combine/`.
+
+## 6. The design as a whole
+
+### What stands and should stay
+
+- **One hue for each tier**: matter red, life green, mind blue, never mixed. Gold only for unusual wealth, white only for being seen, steel for states. **Height is hierarchy.** Solid has happened, loose may come.
+- **The form follows the law.** Position, size and colour are computed; nobody places a thing by hand to look good.
+- **Objects first.** Point clouds with outlines and real occlusion; no wireframes, cones, boxes, nets. At most a dozen streams at first glance; the rest when something is picked.
+- **Never a frozen moment**, and strong light only at the few places that matter.
+- **Few words.** Point, do not explain. One number per label. Plain words.
+- **The zoom has meaning** and nothing switches off on the way down.
+- "Compressible to a timeline and also explodable to an instantaneous cross-section."
+
+The full notes: [design/why.md](design/why.md) (the law of the Tree and the five questions every form must answer), [design/moats-laws-futures.md](design/moats-laws-futures.md), [design/one-person.md](design/one-person.md),
+[design/what-next.md](design/what-next.md), [design/space.md](design/space.md). What was asked for, in the words it was asked: [direction.md](direction.md).
+
+### The large open question: one world instead of three
+
+The present is seen in three ways that one switches between: Where (a map), Why (the Tree), What next (a river that opens into a delta). Each is good alone. But a switch is a cut, and a cut costs the viewer the thread. All three have parts of one world:
+
+- the **branch** of the clock is time, from west to east;
+- the **Tree** is the cut through the branch at one moment. It has the same three layers as the clock: red roots, green, blue crown;
+- the **land** is the ground a tree would stand on;
+- the **field of chances** is what lies beyond now.
+
+**Sketch to try first: an avenue.** The branch runs toward the viewer through seven Trees, 1900 to today, each taller than the last. Turning the year is walking along it. Beyond today's Tree the avenue goes on as loose leaves, a thousand Trees thrown over one another
+(experiment 4). Roots go down into the map: pick TSMC, and its limb lights up down to the ground, where Taiwan glows. Then where, why and what next are three heights of one picture and need no switch.
+Judge it by the five questions in `design/why.md`, against the three modes as they are. If it does not win clearly, keep the modes.
+
+### Other questions, with a first opinion
+
+1. **Desire and fear.** The first idea gave every actor two rivers. The present shows them only under Money on the map. First opinion: they belong to *why something is bought*, so they are the two sides of the sap in every stem: what is bought
+   to get something, what is bought to be safe. Try it on one firm and one person before the whole Tree.
+2. **One sky.** The golden ring (who owns and steers) hangs over the Tree. The white of being seen is mist on the Tree, stars on the map, vapour over a person, lines at the end of the clock. First opinion: one white cloud, the same in all pictures, beside the one ring.
+3. **From the world to one person without a cut.** Today one flies six seconds from a crown to a person. The person should be *in* the leaf: a leaf opens into the people at work in it.
+4. **The older economy scene** (26 views). Much of it lives on in better form. What has no heir: how a household moves up or down, other states' foundations, who holds power in Washington, the stories of revolutions and of AI. Decide view by view: move, keep, or retire.
+5. **The first minute.** What does a stranger do after the opening film? Nobody has watched one yet. Five people, five questions, no help: this beats every review by a machine (see [README.md](README.md), "Five strangers").
+6. **The headset.** All of this was drawn for a screen. The Tree at arm's length, to walk around, may be the best form of all; it has never been tried.
+
+## 7. Decisions that are the owner's
+
+- Which experiments, in which order. The list above is a proposal.
+- Whether the register may be public (the repository is).
+- What becomes of the older economy scene.
+- Whether real people beyond Elon Musk, Donald Trump and Oprah Winfrey may be told as lives. Today others appear only with public figures' public data: the richest, the most followed, heads and owners of firms.
+- When narration may be recorded again (not approved at present).
+
+## 8. Where to start
+
+1. Read this page, then [PREDICTION.md](../frontier-review/PREDICTION.md) and part 4 of [LAWS.md](../../Tools/frontier/predict/laws/LAWS.md). Look at the build for ten minutes. Do not read the code.
+2. **Write the theory down in one page** (`Docs/theory/THEORY-2.md`): the terms, the rules, what each forbids. Whatever forbids nothing goes out.
+3. **Lock the register** (experiment 1). It is the only one that loses value by waiting.
+4. Then what needs no new data: experiments 2 and 3 (half a day each), 12 and 11 (hours), 5a, 7.
+5. Write the orders that follow from them, first of all for research (it takes longest).
+6. Sketch the avenue while the others work.

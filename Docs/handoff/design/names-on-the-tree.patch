@@ -1,0 +1,216 @@
+--- a/Assets/Scripts/Frontier/Chain/ChainNamesLayer.cs	2026-12-22 08:55:00.628259329 -0800
++++ b/Assets/Scripts/Frontier/Chain/ChainNamesLayer.cs	2026-12-22 08:55:00.631259311 -0800
+@@ -79,8 +79,8 @@
+         /// <summary>A name is there once its thing has come so far to where it will stand, 0 to 1, and has so much of its light: the lowest first, as they grow.</summary>
+         const float Arrived = 0.9f, Bright = 0.33f;
+ 
+-        /// <summary>So often they look for places while all is on its way: what will be does not change while it comes.</summary>
+-        const int Rounds = 7;
++        /// <summary>So often they look for places while all is on its way: what will be does not change while it comes. The first few times at once, before one sees them.</summary>
++        const int Rounds = 7, Firm = 3;
+ 
+         /// <summary>A name keeps its place unless another is better by so much: while the picture moves, and when it has come to rest.</summary>
+         const float Keep = 0.35f, Settle = 0.07f;
+@@ -94,13 +94,16 @@
+             (0, 0, 1, 0, 3, 1, 0), (0, -0.4f, 0.92f, 0, 3, 1, 0.04f), (0, 0.4f, 0.92f, 0, 3, 1, 0.04f), (1, 0.05f, 1, 0, 3, 1, 0.08f), (-1, -0.05f, 1, 0, 3, 1, 0.08f),
+             (1, 1, 0, 10, 0, 0, 0.16f), (-1, -1, 0, -10, 0, 0, 0.16f), (1, 0.8f, 0.6f, 11, 0, 1, 0.14f), (-1, -0.8f, 0.6f, -11, 0, 1, 0.14f), (1, 0.8f, -0.6f, 11, 0, -1, 0.22f), (-1, -0.8f, -0.6f, -11, 0, -1, 0.22f),
+             (0, 0, 1, 0, 13, 1, 0.14f), (0, 0, -1, 0, -3, -1, 0.30f), (1, 1, 0, 20, 0, 0, 0.30f), (-1, -1, 0, -20, 0, 0, 0.30f), (1, 1, 0, 14, 12, 0, 0.30f), (-1, -1, 0, -14, 12, 0, 0.30f),
+-            (1, 0.05f, 1, 4, 13, 1, 0.20f), (-1, -0.05f, 1, -4, 13, 1, 0.20f)
++            (1, 0.05f, 1, 4, 13, 1, 0.20f), (-1, -0.05f, 1, -4, 13, 1, 0.20f), (0, 0.9f, 0.9f, 0, 3, 1, 0.07f), (0, -0.9f, 0.9f, 0, 3, 1, 0.07f),
++            (0, 0.1f, 1, 0, 3, 1, 0.01f), (0, -0.1f, 1, 0, 3, 1, 0.01f), (0, 0.2f, 0.98f, 0, 3, 1, 0.02f), (0, -0.2f, 0.98f, 0, 3, 1, 0.02f), (0, 0.6f, 0.8f, 0, 3, 1, 0.06f), (0, -0.6f, 0.8f, 0, 3, 1, 0.06f),
++            // a crown leans away from its foot: under it, on the outer side, it is dark
++            (1, 0, -1, 0, -4, -1, 0.27f), (-1, 0, -1, 0, -4, -1, 0.27f)
+         };
+ 
+         const int Under = 12, Away = 100;
+ 
+-        /// <summary>From here on a place is no good, and from here on, among what is lit, not good enough to let others choose before.</summary>
+-        const float Poor = 0.72f, Bad = 0.55f;
++        /// <summary>From here on a place is no good; for the large trades it still does till here; and from here on, among what is lit, it is not good enough to let others choose before.</summary>
++        const float Poor = 0.72f, Fair = 1.6f, Bad = 0.55f;
+ 
+         /// <summary>The names over this rank tell the story: at rest too they may stand a little way off, with a line, where it is crowded; and the very first are never left out.</summary>
+         const float First = 986.5f, Story = 994.5f;
+@@ -117,6 +120,9 @@
+         /// <summary>Px kept clear over and under a name, a little more than the label system itself asks for, and at its ends: two in a row are not one.</summary>
+         const float Air = 4.3f, Ends = 9;
+ 
++        /// <summary>So long is a short name, px: a longer one is asked piece by piece what lies behind it.</summary>
++        const float Stretch = 56;
++
+         /// <summary>So far a name glides to another place, px.</summary>
+         const float Leap = 70;
+ 
+@@ -234,7 +240,7 @@
+ 
+                 if (!node.Here) continue;
+                 ChainForm.Body body = ChainForm.Now.Of(node);
+-                n.Root = body.At.y - body.Tall < ChainForm.Now.Ground;
++                n.Root = body.At.y - body.Tall < ChainForm.Now.Ground + 0.1f;
+             }
+         }
+ 
+@@ -318,9 +324,9 @@
+             Fade(rig.Cam);
+             if (look <= 0 && late > 0 && !(ChainForm.Now.Busy && stands))
+             {
+-                look = stops ? 2 * Every : Every;
+                 Aim(rig, comes);
+-                Look(rig.Cam, shown > 0.85f && ChainState.Settled01 > 0.6f && !ChainScene.Before, lit || stops);
++                Look(rig.Cam, shown > 0.85f && ChainState.Settled01 > 0.6f, lit || stops);
++                look = stops ? 2 * Every : comes && rounds < Firm ? 0 : Every;
+                 changed = true;
+             }
+ 
+@@ -454,6 +460,8 @@
+                 bool want = settled && n.Place >= 0 && ChainGpu.Now.Glided[n.Of] >= Arrived && (!lit || ChainState.Shock != null || ChainState.Glow[n.Of] > Bright);
+                 // to a place far from the one it had it does not glide through the picture: it goes here and comes there
+                 if (want && n.Want && (n.At - n.Goal).sqrMagnitude > Leap * Leap * unit * unit) want = false;
++                // and none comes before those that found only a bad place have chosen before the others
++                if (want && !n.Want && ahead && rounds < Firm) want = false;
+                 if (want && !n.Want) n.At = n.Goal;
+                 n.Want = want;
+                 n.Spec.Hidden = !want;
+@@ -583,8 +591,9 @@
+ 
+                 for (float y = -half.y; y < half.y; y += cell)
+                 {
+-                    float v = Mathf.Min(1, (y + 0.5f * cell) / Mathf.Max(half.y, 1e-3f)), open = half.x * Mathf.Sqrt(Mathf.Max(0, 1 - v * v));
+-                    Fill(s.x - open, s.y + y, s.x + open, s.y + y + cell, light);
++                    float row = Mathf.Min(y + 0.5f * cell, half.y), v = row / Mathf.Max(half.y, 1e-3f), open = half.x * Mathf.Sqrt(Mathf.Max(0, 1 - v * v));
++                    // one row of cells each time: its own name stands close over it
++                    Fill(s.x - open, s.y + row, s.x + open, s.y + row, light);
+                 }
+             }
+ 
+@@ -601,7 +610,7 @@
+                     Vector3 s = On(Way(l, k));
+                     float own = thick * s.z, r = Mathf.Max(0.45f * cell, own);
+                     // a thread is thinner than a cell of this picture: so much less light
+-                    if (s.z > 0) Fill(s.x - r, s.y - r, s.x + r, s.y + r, light * Mathf.Clamp(own / (0.4f * cell), 0.3f, 1));
++                    if (s.z > 0) Fill(s.x - r, s.y - r, s.x + r, s.y + r, light * Mathf.Clamp(own / (0.4f * cell), 0.5f, 1));
+                 }
+             }
+ 
+@@ -622,7 +631,7 @@
+             for (float x = -6.6f; x < 6.6f; x += 0.06f)
+             {
+                 Vector3 s = On(new Vector3(x, form.Ground, 0));
+-                if (s.z > 0) Fill(s.x - 0.03f * s.z, s.y - 0.06f * s.z, s.x + 0.03f * s.z, s.y + 0.05f * s.z, 0.45f);
++                if (s.z > 0) Fill(s.x - 0.03f * s.z, s.y - 0.1f * s.z, s.x + 0.03f * s.z, s.y + 0.09f * s.z, 0.45f);
+             }
+ 
+             int wide = across + 1;
+@@ -661,10 +670,11 @@
+             return (float)((sums[j1 * wide + i1] - sums[j0 * wide + i1] - sums[j1 * wide + i0] + sums[j0 * wide + i0]) / ((i1 - i0) * (j1 - j0)));
+         }
+ 
+-        /// <summary>The same as a price: a little wood across the letters is bad already.</summary>
++        /// <summary>The same as a price: a little wood across the letters is bad already, and across a long name as bad as across a short one.</summary>
+         float Covered(Rect q)
+         {
+-            float part = Busy(q);
++            float part = Busy(q), wide = Stretch * unit;
++            for (float x = q.xMin; q.width > wide && x < q.xMax - 0.5f * wide; x += 0.5f * wide) part = Mathf.Max(part, Busy(new Rect(Mathf.Min(x, q.xMax - wide), q.y, wide, q.height)));
+             return part + Mathf.Min(0.05f, 1.6f * part);
+         }
+ 
+@@ -675,7 +685,7 @@
+             (int _, float w, float h, float x, float y, int over, float _) = Places[place];
+             Vector2 at = new Vector2(w * n.Half.x + x * unit, h * n.Half.y + (y + Mathf.Sign(over) * (over == 0 ? 0 : 1)) * unit + 0.5f * over * tall);
+             // under what stands in the ground: under the line of the ground too
+-            if (n.Root && over < 0) at.y = Mathf.Min(at.y, n.Soil - 13 * unit - 0.5f * tall);
++            if (n.Root && over < 0) at.y = Mathf.Min(at.y, n.Soil - 17 * unit - 0.5f * tall);
+             return at;
+         }
+ 
+@@ -719,7 +729,7 @@
+         {
+             // from far out a line would be longer than what it leads to
+             bool off = lit || always || n.Rank > First && distance < 1.2f * ChainRoot.Far;
+-            float size = n.Spec.SizePx * unit, best = float.PositiveInfinity, most = !off ? Poor : always ? 9 : n.Rank > Story ? lit ? 9 : 4 : lit ? 2.4f : 2.2f;
++            float size = n.Spec.SizePx * unit, best = float.PositiveInfinity, most = !off ? Poor : always ? 9 : n.Rank > Story ? lit ? 9 : 5 : lit ? 2.4f : 2.2f;
+             int place = -1, rows = 0;
+             Rect found = default;
+             Vector2 at = default;
+@@ -731,7 +741,7 @@
+                 float cost = Places[j].cost + r * Second - (k < 0 ? keep : 0), w = n.Em[r] * size, h = n.High[r] * size;
+                 // the wood of a root goes up from it
+                 if (n.Root && Places[j].up > 0) cost += 0.25f;
+-                else if (n.Root && j == Under) cost -= 0.25f;
++                else if (n.Root && j >= Under && Places[j].up < 0) cost -= 0.25f;
+                 if (cost >= best) continue;
+                 Vector2 spot = Spot(n, j, h);
+                 Rect q = At(n.Middle + spot, Places[j].side, w, h);
+@@ -741,29 +751,39 @@
+             }
+ 
+             // no clear place beside its thing: a dark one a little way off, and a line; the very first names and those that are lit stay beside it if that is worse
+-            if (best > Poor && !lit && !always && n.Rank <= Story) (best, place) = (float.PositiveInfinity, -1);
+-            float clear = Poor - (n.Place == Away ? keep : 0);
++            if (best > (n.Rank > First ? Fair : Poor) && !lit && !always && n.Rank <= Story) (best, place) = (float.PositiveInfinity, -1);
++            float clear = Poor - (n.Place == Away ? keep : 0), reach = Mathf.Max(n.Half.x, n.Half.y), far = 80 * unit;
+             for (int r = 0; r < 2 && best > clear && off; r++)
+             {
+                 if (n.Says[r] == null) continue;
+-                float w = n.Em[r] * size, h = n.High[r] * size, least = 0.35f + r * Second, reach = Mathf.Max(n.Half.x, n.Half.y), far = 80 * unit;
+                 // the place it has comes first
+-                for (int k = n.Place == Away && r == n.Rows ? -1 : 0; k < round.Length; k++)
+-                {
+-                    Vector2 to = k < 0 ? n.Goal : round[k] * unit;
+-                    // they lie in order: all that follow cost more
+-                    if (k >= 0 && least + (to.magnitude - reach) / far >= Mathf.Min(best, most)) break;
+-                    if (Mathf.Abs(to.x) < n.Half.x + 12 * unit && Mathf.Abs(to.y) < n.Half.y + h) continue;
+-                    Vector2 shore = Shore(n, to), from = n.Middle + to, end = n.Middle + shore;
+-                    // and at another height one would think that it stands there
+-                    float cost = least + ((to - shore).magnitude + 0.25f * Mathf.Abs(to.y)) / far - (k < 0 ? keep : 0);
+-                    if (cost >= best || cost >= most) continue;
+-                    Rect q = At(from, to.x < 0 ? -1 : 1, w, h);
+-                    if ((cost += 6 * Covered(q)) >= best || !Room(Wider(q))) continue;
+-                    if ((cost += Crossed(q) + 0.9f * Along(from, end)) >= best) continue;
+-                    if ((cost += Astray(n.Of, q, lit)) >= best || (cost += Struck(n.Of, from, end, lit)) >= best) continue;
+-                    (best, place, rows, found, at) = (cost, Away, r, q, to);
+-                }
++                if (n.Place == Away && r == n.Rows) Off(n.Goal, r, keep);
++                // they lie in order: all that follow cost more
++                for (int k = 0; k < round.Length && Least(r) + (round[k].magnitude * unit - reach) / far < Mathf.Min(best, most); k++) Off(round[k] * unit, r, 0);
++            }
++
++            // and from the best one half a step to each side
++            if (place == Away)
++            {
++                (Vector2 there, int r) = (at, rows);
++                for (int k = 0; k < 9; k++) Off(there + 7 * unit * new Vector2(k % 3 - 1, k / 3 - 1), r, 0);
++            }
++
++            float Least(int r) => 0.35f + r * Second;
++
++            void Off(Vector2 to, int r, float has)
++            {
++                float w = n.Em[r] * size, h = n.High[r] * size;
++                if (Mathf.Abs(to.x) < n.Half.x + 12 * unit && Mathf.Abs(to.y) < n.Half.y + h) return;
++                Vector2 shore = Shore(n, to), from = n.Middle + to, end = n.Middle + shore;
++                // and at another height one would think that it stands there
++                float cost = Least(r) + ((to - shore).magnitude + 0.25f * Mathf.Abs(to.y)) / far - has;
++                if (cost >= best || cost >= most) return;
++                Rect q = At(from, to.x < 0 ? -1 : 1, w, h);
++                if ((cost += 6 * Covered(q)) >= best || !Room(Wider(q))) return;
++                if ((cost += Crossed(q) + 0.9f * Along(from, end)) >= best) return;
++                if ((cost += Astray(n.Of, q, lit)) >= best || (cost += Struck(n.Of, from, end, lit)) >= best) return;
++                (best, place, rows, found, at) = (cost, Away, r, q, to);
+             }
+ 
+             if (lit && keep < Keep && best > Bad) n.Hard = true;
+@@ -833,8 +853,10 @@
+             {
+                 (int i, Rect at, float part) = crowns[k];
+                 Vector2 to = at.center, half = 0.5f * at.size;
+-                if (i == of || most * part <= cost || Mathf.Abs(to.x - middle.x) > half.x + 0.5f * q.width + wide || Mathf.Abs(to.y - middle.y) > half.y + 0.5f * q.height + wide) continue;
+-                cost = Mathf.Max(cost, most * part * (1 - Gap(q, to, half) / wide));
++                if (i == of || 1.6f * most * part <= cost || Mathf.Abs(to.x - middle.x) > half.x + 0.5f * q.width + wide || Mathf.Abs(to.y - middle.y) > half.y + 0.5f * q.height + wide) continue;
++                // right over its leaves it is surely read so, and there may be the only place for its own name
++                bool over = middle.y > to.y && Mathf.Abs(to.x - middle.x) < half.x + 0.2f * q.width, own = over && !lit && names[i].Rank > First;
++                cost = Mathf.Max(cost, (own ? 1.6f : over ? 1.2f : 1) * most * part * (1 - (own ? 0.5f : over ? 0.7f : 1) * Gap(q, to, half) / wide));
+             }
+ 
+             return cost;

@@ -15,6 +15,8 @@ namespace Why
         {
             float gain = 0.5f * (outline + points);
             Skin = new[] { Make(queue + 1, gain) };
+            // a body drawn very solid (the small travellers on the map) has no facet near black, or it is lost in the dark
+            Skin[0]?.SetVector("_Edge", new Vector4(1.4f, 0.08f, 0.35f, Mathf.Lerp(0.10f, 0.36f, Mathf.InverseLerp(5, 7, solid))));
             Brain = Make(queue + 3, gain);
             if (Brain != null) Brain.SetVector("_Edge", new Vector4(1.0f, 0.3f, 0.9f, 0.16f));   // a cut stone: its facets differ
         }

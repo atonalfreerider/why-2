@@ -91,8 +91,8 @@ Shader "Why/PnMind"
                     float q = length(i.own.xy), wedge = PnHash(float2(i.about.x, 3.1));
                     // inside the hexagon of the outline the light is flat, with a rim that says how large it is
                     float rim = exp(-pow((1 - i.corner.x - 0.965) / 0.03, 2));
-                    float3 c = PN_MIND * (0.035 + 0.045 * wedge) + warm * 0.30 * rim;
-                    c = lerp(c, gold * (0.10 + 0.08 * wedge), step(q * _Shine.x, _Shine.y));
+                    float3 c = PN_MIND * (0.015 + 0.110 * wedge * wedge) + warm * 0.09 * rim;
+                    c = lerp(c, gold * (0.04 + 0.22 * wedge * wedge), step(q * _Shine.x, _Shine.y));
                     return half4(c * _Shine.z * show, 0);
                 }
 

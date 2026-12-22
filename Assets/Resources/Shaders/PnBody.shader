@@ -114,6 +114,7 @@ Shader "Why/PnBody"
                     there *= 1 - smoothstep(0.45, 1.0, gives);
                 }
 
+                if (!hand) light *= 1 - 1.4 * saturate(_Here.z);      // who only could be there is fainter than who is
                 float gone = 1 - smoothstep(0, 1, there), loose = max(apart, gone);
                 float3 c = (k == 0 ? p[0] : k == 1 ? p[1] : p[2]) - middle;
                 c *= (1 - 0.42 * apart) * smoothstep(0, 0.7, there);

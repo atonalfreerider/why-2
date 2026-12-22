@@ -78,6 +78,23 @@ People, companies and states each have a temper (`Temper`): how far they look ah
 how much of what they do guards against others. A person's comes from the five traits (40 to 47% of the differences are
 inherited, the rest is set by life). A company's and a state's were judged by Jev. It shows in how they move, not in a chart.
 
+## Three ways to see the same moment
+
+The land answers *where*. It cannot answer *why* things are as they are, or *what comes next*. So the present has three ways to
+be seen, switched by three words at the top of the screen or with the space key. The actors, what is picked and the year stay the
+same; each way keeps the place its camera was left in, and what is picked in one is found again in the others.
+
+| Way | Question | Where things stand |
+| --- | --- | --- |
+| **Where** | Who stands where, how high, how many? | On the land, as high as what they own. This page |
+| **Why** | What stands on what, and who gets the money? | On what they need, under what needs them |
+| **What next** | What comes, how sure can one be, and would it have worked before? | A river that opens into a delta at the year one stands in |
+
+A way of seeing exists only while a part draws it: `FrontierMode.Opening[mode]` set in `Upload` puts its word on the screen, and
+`FrontierMode.Words[mode]` (`ModeWords`) gives the interface its sentence, its five questions (or none), what one grain is, its
+colours, its years and where a pick made elsewhere stands in it. `FrontierMode.Shown(mode)` runs from 0 to 1 while one gives way to
+another. Picks belong to a way (`FrontierPicks.Add(…, mode: …)`); picks with the same `Id` are twins.
+
 ## One zoom
 
 Nothing switches off on the way down; the light you fly to splits into the lights it stood for.
@@ -102,6 +119,12 @@ A lens changes the light, never the places.
 | Attention | Who is watched? | The stars, each made of its followers, one speck a million, and the attention that rises to them |
 | Future | What can happen next? | The ground comes loose. What could happen stands in it as events with odds |
 
+**Money** is one circulation for each land (`FrontierMoneyLayer`): from everyone the two rivers gather, rose and ice, rise from the
+summit city to the companies, turn gold where owners keep it, and come back as wages, a blue rain on the working ground. A grain is
+the same amount of money a day in every land, so a rich land's rivers are thick because they are. **Power** shows a state the same
+way (`FrontierTreasuryLayer`): taxes run to the capital and leave in two, against fears round the wall, toward desires to the cities.
+Between states the moves lie as stepping stones, one round after the other (`FrontierMoves`): tit for tat, to be walked.
+
 There is one time control, the year. Pulled ahead, the land grows and loosens, and if you have placed yourself, your hundred walk.
 
 ## Finding yourself
@@ -119,10 +142,14 @@ on your patch. From there:
 
 ## Coming and going
 
+The human branch ends in the lands. Each living civilization's stream leaves it where its lane ends and comes ashore where its
+people live now (`FrontierEstuaryLayer`). "Show me around" (T) is a walk of ten stops that the viewer sets the pace of
+(`FrontierWalk`); it is not one of the clock's narrated tours.
+
 Tab goes to the present and back to the view one was in (`GraphRoot.ToThePresentAndBack`). `FrontierRoot.Here` is the one
 answer to "does the frontier have the screen": the camera looks at its lands from near enough, or is on its way into its view.
 While it is true the clock's title, key, track, number keys and names step aside, and as the camera comes down to one land the
-clock's lines and surfaces go too (`FrontierRoot.Back`, the shader global `_WhyBack`). At the world's distance they stay: the
+clock's lines and surfaces go too (`FrontierRoot.Back`, the shader global `_WhyBack`). At the world's distance they stay, dimmed: the
 lives of the past run into the lands. A guided tour keeps the screen for itself.
 
 ## How honest it is
@@ -140,26 +167,45 @@ Weak spots worth knowing:
   database about 10%).
 - **Other years** scale today's distribution with income per person; nobody measured who owned what in most lands in 1980.
 - **Where inside a land** the rich and the poor stand is assumed from night lights and cities.
+- **Your hundred lives** are American: pay, losses, illness and markets come from records of the United States, and are only scaled to other lands.
+- **What states spend on what** is official for nine lands, mapped from other counts for Taiwan and Russia, an average of a few members for the groups of lands, and an estimate for Mexico, Saudi Arabia and South Asia.
+- **Fear and desire** in what households and states buy are judged, purpose by purpose.
 
 ## Engine
 
 All of it is in the Why scene, under one root south of Now (`FrontierRoot`). **Frontier space** is that root's object space:
 x west to east, y up, z south to north, world units; the lands span about x -5.9 to 6.7 and z -2.9 to 3.2.
 
+**What everything stands on**
+
 | File | What |
 | --- | --- |
 | `FrontierLaw` | The law: steps, dollars, followers, where the ground ends, colours, `Money(…)` and `Short(…)` for text |
 | `FrontierLand` | The data: tiles, zones, cities, the richest, trade, blocs; rank and height at any place; `Find`, `Raycast`, `TileAt`. Mirrors `WhyFrontier.hlsl`: change both or neither |
-| `FrontierRoot` | Place, year, focus, distance; `Here` and `Back` (who has the screen); `TileSpace(i)`, `WorldAt`, `WorldGround`; `Version` changes whenever places on the ground move |
+| `FrontierRoot` | Place, year, focus, distance; `Here` and `Back` (who has the screen); `TileSpace(i)`, `WorldAt`, `WorldGround`; `Version` changes whenever places on the ground move; `Perch` and `Touch` let the camera rest on what stands in the air |
+| `FrontierMode` | The three ways to see, what each writes on the screen, how far one has given way to another |
 | `FrontierState` | The lens, what is picked, the year asked for, where the sea stands (`Sea`, in steps), the goal's second shore (`Goal`), `TrueHeight`, whether the viewer is placing themselves (`Placing`) and where they stand (`You`), with their events; `Ease`, `FlyTo` |
-| `FrontierGroundLayer`, `FrontierPeopleLayer` | Terrain, sea, the lights of people. `ZoneLight` dims lands, `Loose` turns the ground to grain |
-| `FrontierFlows` + `FrFlow.shader` | Packets and threads between two places; placed on the GPU |
-| `FrontierLabels` | Names pinned to a place of a tile |
-| `FrontierPicks`, `FrontierPointer` | What can be pointed at; hover, click, double click |
+| `FrontierPicks`, `FrontierPointer`, `FrontierSearchables` | What can be pointed at and what can be looked up; hover, click, double click |
 | `FrontierCards` | What the panel says about a picked thing: a writer per kind, or per kind and lens |
-| `FrontierPerson` | The simulated person on a patch |
+| `FrontierLabels` | Names pinned to a place of a tile |
+| `FrontierFlows` + `FrFlow.shader`, `FrontierMoneyMesh` | Packets and threads between two places; ribbons and grains that bend, widen and change colour. Both placed on the GPU |
 | `Temper` | How far an actor looks ahead, how much it stakes, how much it guards |
-| `FrontierShots` | Frames from a list, for tests |
+| `FrontierShots`, `FrontierHands` | Frames from a list, and the hands of a viewer, for tests |
+
+**What is seen**
+
+| File | What |
+| --- | --- |
+| `FrontierGroundLayer`, `FrontierPeopleLayer` | Terrain, sea, the lights of people. `Dim(who, zone, light)` dims lands (each part asks for itself, and what they ask multiplies); `Loose` turns the ground to grain |
+| `FrontierNamesLayer`, `FrontierRuler`, `FrontierEstuaryLayer` | Names and the amounts on the contour lines; the ruler with its one ring; the streams that come ashore from the clock |
+| `FrontierPerson` | The simulated person on a patch |
+| `FrontierCompaniesLayer`, `FrontierCompanyBody` | Companies as living bodies over their headquarters, at the height of their value |
+| `FrontierMoney*` | The Money lens: a land's circulation, its rivers from near, a room and its signs |
+| `FrontierPowerLayer`, `FrontierTreasuryLayer`, `FrontierTradeLayer`, `FrontierMoves` | The Power lens: walls, soldiers, a state's purse, goods through straits, moves between states |
+| `FrontierFutureLayer`, `FrontierFutures` | The Future lens: 200 possible worlds, and events as knots of light |
+| `FrontierYouLayer`, `FrontierYouPanel`, `FrontierLife` | The viewer, a hundred of them, the ways up, and the simulation behind it |
+| `FrontierWalk` | "Show me around" |
+| `UI/Frontier/*` | The interface: sentence and path, three ways, five words, year, search, card |
 
 ### Places
 
@@ -169,6 +215,9 @@ flatten a little as the camera comes down, so never store a world position. Eith
 - build a mesh in **tile space** and parent it to `FrontierRoot.TileSpace(tile)` (x = u, z = v, y = height in steps), or
 - use `FrontierFlows`, whose shader finds both ends each frame, or
 - ask `FrontierRoot.WorldAt(tile, u, v, steps)` / `WorldGround(tile, u, v)` again whenever `FrontierRoot.Version` changes.
+
+`FrontierRoot.Focus` and `Distance` are those of the last frame. What is worked out once for each change of the camera
+(`Rig.Version`) must read `Rig.Pose`, or it stays wrong until the camera moves again.
 
 Heights: something that floats has a height in steps from the law (`FrontierLaw.Money(dollars)`, `FrontierLaw.Followers(n)`).
 Something on the ground follows it. `WorldAt`, `PointAt` and `FrHeight` follow true height by themselves; what is built in a
@@ -199,19 +248,32 @@ public sealed class FrontierThingLayer : GraphLayer        // found by reflectio
 
 Get the land with `ctx.Shared<FrontierLand>(FrontierLand.SharedKey)`.
 
+**Order.** `Prepare` runs on worker threads in tiers: everything below 30 together, and above that each ten is one tier (30 to 39, 40
+to 49, …). A layer that reads what another shares must stand in a later ten. What two layers of the same ten both touch needs a lock.
+A layer whose `RequiredTexts` are missing is simply not there, and the rest works without it.
+
+**The sea is a dark mirror** of what is on the screen (`GraphRoot.Mirror`, URP's screen-space reflections, on `Why/FrSea`). It costs a
+desktop's card about a millisecond, so it is on only while that sea is in sight, and never on a phone or a headset. Nothing may
+depend on it.
+
 ### The screen
 
 A canvas of 1920 by 1080 (`UiFactory.CreateCanvas`). Each piece has its place, so parts made apart do not collide:
 
 | Place | What |
 | --- | --- |
-| Top left, 430 wide | The view's name and one sentence: what the lens asks and how to read it |
-| Top centre, 420 wide | Search |
+| Top left, 430 wide | Back to the clock; one sentence: what one is looking at; the path from everyone alive down to here; a few places to jump to |
+| Top centre | The three ways to see |
+| Top right | Search, left of the clock's own buttons (`Hud.ButtonsReach` says how far those reach) |
 | Left edge, x 24 to 170, y 200 to 860 | The ruler: money and followers by height, the ring that moves the sea and the goal |
 | Right edge, 380 wide, y 90 to 940 | The card of what is picked, or the panel that places you (`FrontierState.Placing`): one or the other |
-| Bottom centre, 900 wide, 96 high | The five lenses and the year |
+| Bottom centre, 900 wide, 96 high | The five lenses, the one white button, the year. Another way of seeing puts its own row here |
 | Bottom left, 330 wide | What one light is, and what the colours mean under this lens |
 | Everything else | The world. Keep labels out from under the panels with `LabelSystem.KeepClear` |
+
+On a phone held upright search and buttons take the first row and the three ways the second, the sentence begins under them, the
+ruler stands left of the lands (the view's own `PortraitTarget`), a card slides up from below over the five words, and the year stands
+at the very foot. Nothing is smaller than 14 points.
 
 ### Rules
 
@@ -232,7 +294,7 @@ why.x86_64 -smoketest -screenshots DIR -smokeonly none -smokescene why -smokeext
 ```
 
 A line is a name and settings: `usa x=-4.6 z=0.6 y=0.1 yaw=0 pitch=40 dist=2.2 year=2040 wait=1.5`, `city=New_York`,
-`zone=IND rank=0.3` (the place where people of that rank stand), `view=overview`, `lens=money`, `sea=10000` and `goal=1000000`
+`zone=IND rank=0.3` (the place where people of that rank stand; `zone=` needs its `rank=`), `view=overview`, `lens=money`, `sea=10000` and `goal=1000000`
 (dollars), `true=1`, `loose=.7`, `pick=.5,.5` (what a click there would pick, in shares of the screen). A layer adds settings of
 its own with `FrontierShots.Setting("key", …)`. The log says what a frame costs at each stop.
 
@@ -246,5 +308,7 @@ thinks, and `film=8,.25` takes eight frames a quarter of a second apart.
 `Tools/frontier/land.py` cuts the lands out of NASA's night picture (public domain), sizes them by population and writes
 `ground.bytes` and `land.json`; `--fields` remakes only the ranks. `Tools/frontier/build.py` assembles `world.json` from
 `research/*.json` (each value with source, date and link), `wealth-curves.json` (World Inequality Database) and what Jev judged.
-`Tools/frontier/build_companies.py` places the companies (`companies.json`). `judge_people.py`, `judge_moves.py`,
-`judge_companies.py` and `judge_tempers.py` ask Jev for the judgments; the decisions that follow from them are in code.
+Each other file of `Assets/Resources/Data/frontier` has the script of its name: `build_companies.py`, `build_money.py`,
+`build_power.py`, `build_rivers.py` (what states spend), `build_future.py`, `build_you.py` (the records behind the hundred lives).
+The `judge_*.py` scripts ask Jev, one plain question at a time, and keep the answers in `*-judged.json`; the decisions that
+follow from them are in code. A name stands among the richest only while its owner is alive (`since` in `research/summit.json`).

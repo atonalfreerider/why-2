@@ -1,5 +1,6 @@
-// The curtain of "What next": a beam of thin light where the river is cut, at the year one turned to, with a ring round the cut. What
-// one could know then lies west of it. Dust sinks along it; it brightens when it is held. Short strokes on the ground mark where it can
+// The curtain of "What next": the edge where knowing ends, at the year one turned to. It is a tall blade cut from a few facets, faint,
+// one surface on which the river breaks: west of it what one could know then, east of it loose plates. Its outline is lit, its faces
+// hardly; a ring marks where the river is cut. Dust sinks along it; it brightens when it is held. Short strokes on the ground mark where it can
 // stand: the years in which a forecast was made. Beside its foot a small measure: as high as "twice as much" is in this river.
 Shader "Why/NxCurtain"
 {
@@ -36,7 +37,7 @@ Shader "Why/NxCurtain"
             struct Attributes
             {
                 float3 none : POSITION;
-                float4 at : TEXCOORD0;      // corner and three chances; the second below 0: a piece of the sheet (-1), the ring (-2), the beam (-3), a mark on the ground (-4, its number), a stroke of the measure (-5, which)
+                float4 at : TEXCOORD0;      // corner and three chances; the second below 0: a facet of the blade (-1, its number), the ring (-2), a mark on the ground (-4, its number), a stroke of the measure (-5, which)
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -45,10 +46,20 @@ Shader "Why/NxCurtain"
                 float4 positionCS : SV_POSITION;
                 float4 p : TEXCOORD0;       // place across and along, which piece, how high on the screen
                 half3 light : TEXCOORD1;
+                float3 corner : TEXCOORD2;                  // of a facet of the blade
+                nointerpolation float4 lit : TEXCOORD3;     // which of its sides are the blade's outline, and its tone
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
             static const float3 PALE = float3(0.62, 0.78, 1);
+
+            // the outline of the blade, from its tip round, and two points of the ridge down its middle: height from the foot (below 0:
+            // from the tip), and how far to the front or back, of half its depth
+            static const float2 POINT[8] = { float2(-0.01, 0.30), float2(-1.00, 1.0), float2(0.60, 1.0), float2(0.01, -0.20), float2(1.00, -1.0), float2(-0.55, -1.0), float2(-2.30, 0.05), float2(2.00, -0.05) };
+            static const int3 FACET[8] = { int3(0, 1, 6), int3(6, 1, 2), int3(6, 2, 7), int3(7, 2, 3), int3(3, 4, 7), int3(7, 4, 6), int3(6, 4, 5), int3(6, 5, 0) };
+            // the side that faces corner x, y, z is the outline; how much light the facet takes
+            static const float4 SIDE[8] = { float4(0, 0, 1, 0.55), float4(1, 0, 0, 0.42), float4(0, 0, 0, 0.48), float4(1, 0, 0, 0.36),
+                                            float4(0, 0, 1, 0.92), float4(0, 0, 0, 0.82), float4(1, 0, 0, 1.05), float4(1, 0, 0, 1.00) };
 
             float4 _NxStand[32];        // where the light can stand: x, how brightly it is marked
             float4 _NxMark;             // the measure: x, its foot, its top, how much of it is there
@@ -61,26 +72,31 @@ Shader "Why/NxCurtain"
                 float x = _NxVeil.x, high = _High.y - _High.x, pixels;
                 float2 bed = NxBed(x);
                 float open = _NxVeil.y * saturate((_NxShow.x - x) / 1.2) * saturate((x - _NxShow.y) / 1.2 + step(_NxShow.y, -900));
+                if (v.at.y < 0 && v.at.y > -1.5)
+                {
+                    int facet = (int)(v.at.z + 0.5), k = (int)(v.at.x + 0.5);
+                    float2 q = POINT[FACET[facet][k]];
+                    // the ridge stands a little to the west: a cut surface, not a pane
+                    float3 at = float3(x - 0.02 - (FACET[facet][k] > 5 ? 0.10 : 0.0), q.x < 0 ? _High.y + q.x : _High.x + q.x, bed.y + q.y * _High.z);
+                    o.positionCS = TransformObjectToHClip(at);
+                    o.p = float4(0, 0, 1, NxUp(at));
+                    o.corner = float3(k == 0, k == 1, k == 2);
+                    o.lit = SIDE[facet];
+                    o.light = PALE * open * (1 + 0.9 * _Held);
+                    return o;
+                }
                 if (v.at.y < 0)
                 {
                     float2 c = float2(fmod(v.at.x, 2) * 2 - 1, floor(v.at.x / 2));
-                    if (v.at.y > -1.5)
-                    {
-                        // a hair behind the face of the cut, which lies in the same plane
-                        float3 at = float3(x - 0.02, _High.x + c.y * high, bed.y + c.x * _High.z);
-                        o.positionCS = TransformObjectToHClip(at);
-                        o.p = float4(c, 1, NxUp(at));
-                        o.light = PALE * open * (0.012 + 0.03 * _Held);
-                    }
-                    else if (v.at.y > -2.5)
+                    if (v.at.y > -2.5)
                     {
                         float r = NxPastAt(NX_STRANDS, _NxKnown.z).x + 0.075 * v.at.x;
                         float3 at = float3(x + 0.006, _NxEnds.z + bed.x + r * sin(v.at.z), bed.y - r * cos(v.at.z));
                         o.positionCS = TransformObjectToHClip(at);
                         o.p = float4(v.at.x, 0, 2, NxUp(at));
-                        o.light = PALE * open * _NxVeil.z * (0.55 + 0.75 * _Held) * (1 - _NxKnown.w * smoothstep(-0.15, 0.35, -cos(v.at.z)));
+                        o.light = PALE * open * _NxVeil.z * (0.22 + 0.6 * _Held) * (1 - _NxKnown.w * smoothstep(-0.15, 0.35, -cos(v.at.z)));
                     }
-                    else if (v.at.y < -3.5)
+                    else
                     {
                         bool measure = v.at.y < -4.5;
                         int i = (int)(v.at.z + 0.5);
@@ -96,15 +112,6 @@ Shader "Why/NxCurtain"
                         o.p = float4(measure && i > 0 ? (c.y * 2 - 1) * 2.4 : c.x * 2.4, 0.5, 4, NxUp(at));
                         o.light = PALE * light;
                     }
-                    else
-                    {
-                        float3 at = float3(x + 0.006, _High.x + c.y * high, bed.y);
-                        float4 clip = NxClip(at, pixels);
-                        clip.x += c.x * 9 * NxDots() * 2 / _ScreenParams.x * clip.w;
-                        o.positionCS = clip;
-                        o.p = float4(c.x * 9, c.y, 3, NxUp(at));
-                        o.light = PALE * open * (0.42 + 0.7 * _Held);
-                    }
                     return o;
                 }
 
@@ -118,7 +125,7 @@ Shader "Why/NxCurtain"
                 float edge = (1 - side * side) * smoothstep(0, 0.16, fall) * smoothstep(1, 0.80, fall);
                 o.positionCS = open * edge > 0.003 ? clip : float4(2, 2, 2, 1);
                 o.p = float4(corner, 0, NxUp(p));
-                o.light = PALE * open * edge * 0.34 * (0.4 + v.at.w) * (1 + 1.3 * _Held);
+                o.light = PALE * open * edge * 0.22 * (0.4 + v.at.w) * (1 + 1.3 * _Held);
                 return o;
             }
 
@@ -126,20 +133,20 @@ Shader "Why/NxCurtain"
             {
                 int piece = (int)round(i.p.z);
                 float a;
-                if (piece == 1) a = exp(-9 * i.p.x * i.p.x) * (1 - i.p.x * i.p.x);
-                else if (piece == 2) a = exp(-26 * i.p.x * i.p.x) + 0.14 * exp(-4 * i.p.x * i.p.x) * (1 - i.p.x * i.p.x);
-                else if (piece == 3)
+                if (piece == 1)
                 {
-                    float d = i.p.x / NxDots();
-                    a = exp(-1.1 * d * d) + 0.10 * exp(-0.07 * d * d);
+                    // flat faces, each of one tone; a line of light where the blade ends, and a faint one where it is cut
+                    float3 away = i.corner / max(fwidth(i.corner), 1e-6) / NxDots(), at = exp(-away * away / 1.6);
+                    float3 rim = at * i.lit.xyz, cut = at * (1 - i.lit.xyz);
+                    a = 0.026 * i.lit.w + 0.14 * max(rim.x, max(rim.y, rim.z)) + 0.014 * max(cut.x, max(cut.y, cut.z));
                 }
+                else if (piece == 2) a = exp(-26 * i.p.x * i.p.x) + 0.14 * exp(-4 * i.p.x * i.p.x) * (1 - i.p.x * i.p.x);
                 else if (piece == 4) a = exp(-1.3 * i.p.x * i.p.x);
                 else
                 {
                     a = exp(-3.2 * dot(i.p.xy, i.p.xy)) - 0.04;
                     clip(a);
                 }
-                if (piece == 1 || piece == 3) a *= smoothstep(0, 0.20, i.p.y) * smoothstep(1, 0.86, i.p.y);
                 return half4(i.light * a * NxUnder(i.p.w), 0);
             }
             ENDHLSL

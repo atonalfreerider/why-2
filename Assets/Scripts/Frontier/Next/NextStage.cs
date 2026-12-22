@@ -276,8 +276,8 @@ namespace Why.Frontier
 
         // ------------------------------------------------------------------ the bed
 
-        /// <summary>The river's bed: how far it winds up and down and to the back at a place (WhyNext.hlsl has the same).</summary>
-        public static Vector2 Bed(float x) => new Vector2(0.07f * Mathf.Sin(0.9f * x + 1.1f), 0.42f * Mathf.Sin(0.5f * x + 0.9f) - 0.1f);
+        /// <summary>The river's bed: how high and how far back it lies at a place. It runs straight: nothing winds that is not in the numbers (WhyNext.hlsl has the same).</summary>
+        public static Vector2 Bed(float x) => new Vector2(0, -0.1f);
 
         /// <summary>How far the arms have parted, 0 at the curtain to 1, a share of the way ahead (WhyNext.hlsl has the same).</summary>
         public static float Part(float ahead01) => 1 - Mathf.Exp(-Mathf.Pow(Mathf.Max(0, ahead01) * 4.6f, 1.55f));

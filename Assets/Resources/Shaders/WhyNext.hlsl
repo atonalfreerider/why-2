@@ -25,6 +25,7 @@ float4 _NxEnds;               // the far west, the far east, the river's height,
 float4 _NxVeil;               // where the curtain hangs, how much of it is there, and of the ring round the cut; how high on the screen words begin
 
 #define NX_STRANDS 72
+#define NX_WEST 30    // loose plates of the river west of the first measured year (NextGpu.cs)
 #define NX_STEPS 64
 #define NX_YEARS 256
 
@@ -44,7 +45,8 @@ float NxHash(float2 p)
     return frac((q.x + q.y) * q.z);
 }
 
-float2 NxBed(float x) { return float2(0.07 * sin(0.9 * x + 1.1), 0.42 * sin(0.5 * x + 0.9) - 0.1); }
+// the river runs straight in its bed: nothing swells or winds that is not in the numbers
+float2 NxBed(float x) { return float2(0.0, -0.1); }
 
 float NxPart(float ahead) { return 1 - exp(-pow(max(0, ahead) * 4.6, 1.55)); }
 
@@ -59,13 +61,6 @@ float NxPlace(float year)
 {
     float d = year - _NxBack.y;
     return _NxBack.x + _NxBack.z * (d >= 0 ? d : -_NxBack.w * log(1 - d / _NxBack.w));
-}
-
-// the river's surface turns a little on its way, so its layers wind; it lies flat at the curtain, where the arms begin
-float NxTwist(float x)
-{
-    float d = max(0, _NxTime.x - x);
-    return (0.13 * sin(0.8 * x + 0.4) + 0.05 * sin(1.9 * x + 2.0 - 6.2831853 * frac(_NxShow.w * 32 / 4096))) * smoothstep(0, 1.8, d);
 }
 
 float2 NxPastAt(int row, float year)
@@ -161,13 +156,16 @@ float NxBurn(NxStrand k, float h)
 // where not even the range is known the light goes out little by little, the grains one after the other
 float NxKnowing(NxStrand k, float ahead) { return k.lost ? exp(-5.5 * max(0, ahead - k.sure)) : 1; }
 
-// what held steps back once reality has run its way
-float NxHeld(NxStrand k) { return k.fate < 0 ? _NxRun.y * smoothstep(0.86, 1, _NxRun.x / max(0.01, min(k.known, _NxTime.w))) : 0; }
+// what held steps back as reality arrives (fate -1; -2: a phone leaves it out altogether)
+float NxHeld(NxStrand k) { return k.fate < 0 ? _NxRun.y * smoothstep(0.55, 1, _NxRun.x / max(0.01, min(k.known, _NxTime.w))) : 0; }
 
-// a grain has the colour of one of the tiers its strand works in, never a mixture
-float3 NxTier(NxStrand k, float chance)
+// Every strand is three bands lying on each other along its whole length: matter below, life in the middle, mind above (wealth
+// on top of all), each as high as its share. to: up to where the first three reach (NextGpu.Upto); up: 0 the foot, 1 the top.
+// One pixel where two meet is shared between them, so that a thin strand does not crawl; nowhere is there a blend.
+float3 NxBand(float3 to, float up)
 {
-    return chance < k.works.x ? NX_MATTER : chance < k.works.y ? NX_LIFE : chance < k.works.z ? NX_MIND : NX_GOLD;
+    float3 s = saturate((up - to) / max(fwidth(up), 1e-4) + 0.5);
+    return NX_MATTER * (1 - s.x) + NX_LIFE * (s.x - s.y) + NX_MIND * (s.y - s.z) + NX_GOLD * s.z;
 }
 
 // a small stream, a part of its way along: its middle, where it heads, how thick it is

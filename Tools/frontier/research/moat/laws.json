@@ -534,7 +534,7 @@
    "id": "learn",
    "says": "Every doubling makes it cheaper.",
    "more": "Each time the number ever made doubles, the price falls by about the same share.",
-   "number": "solar panels: a quarter cheaper with every doubling, from $132 a watt in 1975 to 12 cents",
+   "number": "a watt of solar panel: $132 in 1975, 12 cents in 2025",
    "value": 0.243,
    "years": 50,
    "example": {
@@ -602,7 +602,7 @@
    "seenIn": [
     {
      "id": "sun-and-wind",
-     "why": "a quarter cheaper with each doubling of panels"
+     "why": "a fifth cheaper with each doubling until 2010, faster since"
     },
     {
      "id": "batteries",

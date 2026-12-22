@@ -1,0 +1,334 @@
+{
+ "notes": "Written by hand on 22 December 2026, not researched: what nearly every trade needs and nobody wrote down (power, water, a phone line, a bank), and plain needs of single trades. Found with judge_needs.py, which asked Jev about every pair of trades without a link: a null in \"to\" means that the need is as large as Jev judged it (needs-judged.json), a number that it was set by hand. All of it is judged. These needs make no step of the hierarchy and no limb of the tree; they say who else stands still when such a thing stops.",
+ "needs": [
+  {
+   "from": "electricity",
+   "what": "light, tills, machines and computers",
+   "why": "Whatever has a plug stands still without it.",
+   "others": "generators, for some days",
+   "months": 12,
+   "stock": 0.1,
+   "since": 1955,
+   "to": {
+    "shops": null,
+    "banks": null,
+    "restaurants": null,
+    "builders": 0.5,
+    "insurers": null,
+    "health-insurers": null,
+    "asset-managers": null,
+    "airlines": null,
+    "carmakers": null,
+    "medical-devices": null,
+    "medicines": null,
+    "clothes": null,
+    "television": null,
+    "arms-makers": null,
+    "timber": null,
+    "furniture": null,
+    "electronics": null,
+    "games": null,
+    "social-media": null,
+    "search": null,
+    "phones-and-pcs": null,
+    "drug-distributors": null,
+    "cards": null,
+    "servers": null,
+    "clouds": null,
+    "chips-ordinary": null,
+    "chip-packing": null,
+    "chip-tools": null,
+    "design-software": null,
+    "silicon-wafers": null,
+    "photomasks": null,
+    "cooling-and-power-gear": null,
+    "transformers": null,
+    "batteries": null,
+    "optical-links": null,
+    "grain-traders": null,
+    "food-makers": null,
+    "plastics": null,
+    "shipyards": null,
+    "delivery": null,
+    "drones": null,
+    "missiles": null,
+    "copper": null,
+    "coal": null,
+    "tungsten": null,
+    "gallium": null,
+    "rare-earths": null
+   }
+  },
+  {
+   "from": "electricity",
+   "what": "light, heating and screens",
+   "why": "One can teach by daylight, but not in every season.",
+   "others": "windows, books and a stove",
+   "months": 12,
+   "stock": 0.2,
+   "since": 1955,
+   "to": {
+    "schools": 0.2
+   }
+  },
+  {
+   "from": "electricity",
+   "what": "pumps, cooled milk and light in the stable",
+   "why": "Fields grow without a plug, but water does not climb and milk does not keep.",
+   "others": "diesel pumps, for some of it",
+   "months": 24,
+   "stock": 0.2,
+   "since": 1955,
+   "to": {
+    "farmers": 0.3
+   }
+  },
+  {
+   "from": "water",
+   "what": "clean water to wash, cook, cool and mix",
+   "why": "Kitchens, wards and most factories close within a day when the taps run dry.",
+   "others": "tank lorries, for a few",
+   "months": 60,
+   "stock": 0.05,
+   "since": 1900,
+   "to": {
+    "restaurants": null,
+    "hospitals": null,
+    "food-makers": null,
+    "carmakers": null,
+    "medicines": null,
+    "plastics": null,
+    "builders": null,
+    "silicon-wafers": null
+   }
+  },
+  {
+   "from": "telecoms",
+   "what": "the lines on which orders, bookings and payments run",
+   "why": "Whoever cannot be reached cannot be paid or booked.",
+   "others": "paper and couriers, slowly",
+   "months": 24,
+   "stock": 0,
+   "since": 1980,
+   "to": {
+    "shops": null,
+    "supermarkets": null,
+    "insurers": null,
+    "health-insurers": null,
+    "asset-managers": null,
+    "airlines": null,
+    "drug-distributors": null,
+    "grain-traders": null,
+    "clouds": null,
+    "games": null
+   }
+  },
+  {
+   "from": "banks",
+   "what": "payments every day, and loans until the goods are sold",
+   "why": "Wages, rent and suppliers have to be paid before the customers pay.",
+   "others": "notes and coins, for small sums",
+   "months": 36,
+   "stock": 0.5,
+   "since": 1929,
+   "to": {
+    "shops": null,
+    "supermarkets": null,
+    "restaurants": null,
+    "builders": null,
+    "carmakers": null,
+    "airlines": null,
+    "drug-distributors": null,
+    "grain-traders": null
+   }
+  },
+  {
+   "from": "banks",
+   "what": "the loan on the house, and the account the rent goes to",
+   "why": "Few houses are paid for on the day they are bought.",
+   "others": "savings of the owner",
+   "months": 36,
+   "stock": 1,
+   "since": 1929,
+   "to": {
+    "landlords": 0.3
+   }
+  },
+  {
+   "from": "banks",
+   "what": "loans for seed and machines until the harvest is sold",
+   "why": "A farmer spends in spring what comes back in autumn.",
+   "others": "savings, and traders who pay ahead",
+   "months": 36,
+   "stock": 3,
+   "since": 1929,
+   "to": {
+    "farmers": 0.3
+   }
+  },
+  {
+   "from": "fuel",
+   "what": "diesel for cranes, saws and lifting gear",
+   "why": "Most heavy machines on a site have an engine, not a plug.",
+   "others": "electric machines, bit by bit",
+   "months": 60,
+   "stock": 0.5,
+   "since": 1955,
+   "to": {
+    "builders": null,
+    "timber": null,
+    "ports": null
+   }
+  },
+  {
+   "from": "cards",
+   "what": "the network behind the card at the till",
+   "why": "Most shoppers carry little cash.",
+   "others": "notes and coins, and other cards",
+   "months": 6,
+   "stock": 0,
+   "to": {
+    "supermarkets": 0.2,
+    "restaurants": 0.2
+   }
+  },
+  {
+   "from": "visa",
+   "what": "the network behind the card at the till",
+   "why": "Most shoppers carry little cash.",
+   "others": "notes and coins, and other cards",
+   "months": 6,
+   "stock": 0,
+   "to": {
+    "supermarkets": 0.14,
+    "restaurants": 0.14
+   }
+  },
+  {
+   "from": "drug-distributors",
+   "what": "medicines for every ward",
+   "why": "Without medicines doctors can look, but hardly heal.",
+   "others": "makers who deliver by themselves",
+   "months": 24,
+   "stock": 1,
+   "since": 1955,
+   "to": {
+    "hospitals": 0.7
+   }
+  },
+  {
+   "from": "glass",
+   "what": "windscreens and windows",
+   "why": "No car is sold without its windows.",
+   "others": "few plants near the car factories",
+   "months": 24,
+   "stock": 0.5,
+   "since": 1955,
+   "to": {
+    "carmakers": 0.9
+   }
+  },
+  {
+   "from": "plastics",
+   "what": "bumpers, seats, tubes and wrapping",
+   "why": "Light parts and tight packs are made of it.",
+   "others": "metal, wood and paper, for some of it",
+   "months": 24,
+   "stock": 1,
+   "since": 1980,
+   "to": {
+    "carmakers": 0.8,
+    "food-makers": 0.5,
+    "medical-devices": 0.8,
+    "electronics": 0.8
+   }
+  },
+  {
+   "from": "aluminium",
+   "what": "engines, wheels and bodies",
+   "why": "Light metal saves fuel.",
+   "others": "steel, for much of it",
+   "months": 36,
+   "stock": 1.5,
+   "since": 1980,
+   "to": {
+    "carmakers": 0.5
+   }
+  },
+  {
+   "from": "copper",
+   "what": "wire, coils and motors",
+   "why": "Nothing carries power as well for the price.",
+   "others": "aluminium, for thick lines",
+   "months": 36,
+   "stock": 1.5,
+   "since": 1929,
+   "to": {
+    "carmakers": 0.8,
+    "electronics": 0.8,
+    "transformers": 0.9,
+    "sun-and-wind": 0.7,
+    "builders": 0.4,
+    "batteries": 0.8
+   }
+  },
+  {
+   "from": "railways",
+   "what": "trains from the mine and the field",
+   "why": "Coal, ore and grain are too heavy for trucks over long ways.",
+   "others": "ships and barges where there is water, trucks for a little",
+   "months": 60,
+   "stock": 1,
+   "since": 1900,
+   "to": {
+    "coal": 0.5,
+    "steel": 0.4,
+    "grain-traders": 0.4
+   }
+  },
+  {
+   "from": "shipping",
+   "what": "ships from where it is made or dug",
+   "why": "Most of it is made, dug or grown on another continent.",
+   "others": "trains over land, planes for the lightest",
+   "months": 36,
+   "stock": 1.5,
+   "since": 1980,
+   "to": {
+    "clothes": 0.6,
+    "electronics": 0.6,
+    "furniture": 0.4,
+    "phones-and-pcs": 0.5,
+    "carmakers": 0.5,
+    "steel": 0.5,
+    "oil": 0.5,
+    "soy": 0.6,
+    "copper": 0.4,
+    "natural-gas": 0.13
+   }
+  },
+  {
+   "from": "farmers",
+   "what": "fresh food every morning",
+   "why": "Kitchens cook what was picked and milked a day or two ago.",
+   "others": "packed and frozen food",
+   "months": 12,
+   "stock": 0.1,
+   "to": {
+    "restaurants": 0.5
+   }
+  },
+  {
+   "from": "servers",
+   "what": "the computers that keep every account",
+   "why": "A bank is a very long list, and it is kept in computers.",
+   "others": "the machines it has, which run for five years and more",
+   "months": 24,
+   "stock": 60,
+   "since": 1980,
+   "to": {
+    "banks": 0.7
+   }
+  }
+ ]
+}

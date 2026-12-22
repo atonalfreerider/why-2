@@ -16,7 +16,9 @@ Assets/Resources/Data/frontier/chain.json, which ChainNet.cs reads. What is comp
   rain, rise        money that is no payment for goods: what is invested in a node, and what it pays out to its owners.
   need              of one supplier among several of the same kind: the need of the kind, times this supplier's part of it.
   gate              how much a node's buyers need it, and how long it would take to go round it.
-  loss              if this node stops, how much of everything all nodes make is missing a year later (the same rule as
+  everyday          what nearly every trade needs and no source wrote down (research/chain/everyday.json): power, water, a phone line,
+                    a bank. Kept apart from the links: it makes no step and no limb, but who lives on it stands still without it.
+  loss              if this node stops, how many of all leaves are down in the worst month of the next three years (the same rule as
                     ChainShock.cs: of things of one kind the gaps add up, between kinds the scarcest decides).
 
 The same rule draws six years of the past (research/chain/eras.json: 1900, 1929, 1955, 1980, 2000, 2015, the United States) into
@@ -50,7 +52,8 @@ SAME = {"phones": "phones-and-pcs", "advertising": "advertisers"}   # two resear
 KINDS = {"company", "industry", "good", "place", "class", "person"}   # a class or a person here is people at work (nurses, those who make AI) or owners at work (landlords)
 WORLD = 118619.0         # all that the world made in 2025, billions of dollars (World Bank, NY.GDP.MKTP.CD): what the sizes are measured against
 ORDINARY = 0.10          # what an ordinary business keeps of what comes in; above it, it is a spike
-MONTHS, PER = 36, 2      # the reach and the step of ChainShock
+MONTHS = 36              # how far a stop is followed
+NEED = [0, 0.15, 0.5, 0.8, 1.0]     # how much of the work stops at each of Jev's five answers (judge_needs.py)
 
 
 def say(*a): print(*a, file=sys.stderr)
@@ -145,7 +148,7 @@ def flatten(nodes, links, notes):
     The industry's node becomes everyone else in it; what holds for the industry holds for each of its parts. An industry's link is shared
     out over the firms at both ends by their part of the industry, after what is known of single firms has been taken out of it: a firm's row
     says inside which link its money already is ("within"), and which rung the goods pass on the way ("through"). So what leaves a rung is
-    what the rung sells, however many firms are named.
+    what the rung sells, however many firms are named. Firms that do that work themselves buy none of it ("notTo").
     """
     parts = collections.defaultdict(dict)                   # industry -> its firms and the part of it each one is
     for n in nodes.values():
@@ -207,8 +210,8 @@ def flatten(nodes, links, notes):
         own = collections.defaultdict(set)                  # a buyer with rows of its own for this kind of supplier buys from those only
         for s, b, _, k in known:
             if s in sell and b in buy: own[b].add(s)
-        S, B = list(sell), list(buy)
-        open_ = np.array([[1.0 if s != b and (b not in own or (s in own[b] and number(row[s, b].get("usd")) <= 0)) else 0.0 for b in B] for s in S])
+        S, B, shut = list(sell), list(buy), set(l.get("notTo") or ())
+        open_ = np.array([[1.0 if s != b and b not in shut and (b not in own or (s in own[b] and number(row[s, b].get("usd")) <= 0)) else 0.0 for b in B] for s in S])
         gone_s = {s: sum(u for a, _, u, _ in known if a == s) for s in S}
         gone_b = {b: sum(u for _, t, u, _ in known if t == b) for b in B}
         left = max(0.0, usd - sum(u for _, _, u, _ in known))
@@ -305,31 +308,97 @@ def walk(via, i):
         i = via[i]
 
 
-class Shock:
-    """The rule of ChainShock.cs, for all nodes at once."""
+def everyday(ids, nodes, links, groups, year=None):
+    """
+    What nearly every trade needs and no researcher wrote down (research/chain/everyday.json): power, water, a phone line, a bank. How large a
+    need is was judged by Jev (needs-judged.json), or set by hand where a number stands. A firm has the needs of its trade. In the past only
+    from the year on that the row names; without a year, today only. They are kept apart from the links: they make no step and no limb.
+    """
+    source, judged = os.path.join(SOURCE, "everyday.json"), os.path.join(HERE, "needs-judged.json")
+    if not os.path.exists(source): return []
+    heard = json.load(open(judged, encoding="utf-8")) if os.path.exists(judged) else {}
+    at, there = {k: i for i, k in enumerate(ids)}, {(nodes[ids[l["from"]]]["kindOf"], l["to"]) for l in links}
+    out, first = [], 1 + max((l["bundle"] for l in links), default=-1)
+    for n, r in enumerate(json.load(open(source, encoding="utf-8"))["needs"], first):
+        s = r["from"]
+        if s not in at or year is not None and (r.get("since") is None or year < r["since"]): continue
+        for b in ids:
+            trade = b if b in r["to"] else nodes[b]["kindOf"]
+            if trade not in r["to"] or b == s or (nodes[s]["kindOf"], at[b]) in there: continue
+            need = r["to"][trade]
+            if need is None:
+                stops = (heard.get(f"{s}>{trade}") or [0, 0])[1]          # 0 nothing stops .. 4 all of it
+                need = float(np.interp(stops, range(5), NEED))
+            if need < 0.03: continue
+            out.append(dict([(k, r[k]) for k in ("what", "why", "others")], **{"from": at[s], "to": at[b], "need": round(need, 3), "months": float(r["months"]), "stock": float(r["stock"]),
+                       "group": groups.setdefault((b, nodes[s]["kindOf"]), len(groups)),
+                       "basis": "judged", "source": "", "usd": 0, "ofSeller": 0, "ofBuyer": 0, "bundle": n}))
+    return out
 
-    def __init__(s, n, links):
-        s.n, s.a = n, np.array([l["from"] for l in links], int); s.b = np.array([l["to"] for l in links], int)
-        s.need, s.months, s.stock = (np.array([l[k] for l in links], float) for k in ("need", "months", "stock"))
+
+class Shock:
+    """
+    What happens when something stops: the rule of ChainShock.cs in the app, in its rough steps, for one thing at a time. What needs it cannot be
+    made (of one kind of thing the gaps add up, between kinds the scarcest decides), who sold to those is not paid; a buyer lives on its stock
+    first, and half of what others can make up for comes within the link's months. All of it is judged.
+    """
+    DAYS, PER = 12, 2                       # steps in the first month, and in each one after it
+    FALLS, RISES, FEELS, SPREAD, BUILT, WORN, SEEKS, FINDS, HALLS, SHOWS = 4, 0.1, 0.03, 0.5, 120, 60, 24, 0.5, 10, 0.93
+    BUILDS = set("steel cement copper aluminium glass timber transformers gas-turbines cooling-and-power-gear".split())
+    STANDS = set("data-centres grid electricity telecoms water ports roads railways sun-and-wind".split())
+    COMPUTERS = set("nvidia amd broadcom huawei intel tsmc samsung sk-hynix micron cxmt memory servers dell foxconn".split())
+
+    def __init__(s, rows, links):
+        """rows: every thing with id, kind, level, usd; links: from, to, need, months, stock, group, ofSeller; those of every day have "daily"."""
+        ids, s.n = [r["id"] for r in rows], len(rows)
+        s.a, s.b = (np.array([l[k] for l in links], int) for k in ("from", "to"))
+        level = np.array([r["level"] for r in rows])
+        halls = {l["to"] for l in links if not l.get("daily") and ids[l["from"]] == "data-centres" and l["need"] >= 0.9}
+        carried = [1.0 if r["kind"] in ("company", "place") else 0.9 - 0.7 * min(1, max(0, math.log10(max(1, r["usd"] if r["usd"] > 0 else 1000)) / 3.5)) for r in rows]
+        s.need, s.lasts, s.wears = np.zeros(len(links)), np.zeros(len(links)), np.zeros(len(links), bool)
+        s.apart = np.zeros(len(links), bool)
+        for i, l in enumerate(links):
+            f, t = ids[l["from"]], ids[l["to"]]
+            rivals = level[l["from"]] >= s.HALLS and l["from"] in halls and l["to"] in halls
+            s.apart[i] = f == "foxconn" and t == "apple"        # it puts these phones together on lines of their own
+            s.need[i] = 0 if rivals else l["need"]
+            if f in s.COMPUTERS and level[l["to"]] >= s.HALLS: s.lasts[i], s.wears[i] = s.WORN, True
+            else: s.lasts[i] = max(s.BUILT, l["stock"]) if f in s.BUILDS and t in s.STANDS else max(0, l["stock"])
+        s.months = np.maximum(0.5, np.array([l["months"] for l in links], float))
+        s.most = np.array([carried[i] for i in s.a]) if len(links) else np.zeros(0)
         s.group = np.array([l["group"] for l in links], int); s.groups = int(s.group.max()) + 1 if len(links) else 0
         s.of = np.zeros(s.groups, int); s.of[s.group] = s.b
+        s.share = np.array([0 if l.get("daily") else max(0, l["ofSeller"]) for l in links], float)
+        s.known = np.bincount(s.a, weights=s.share, minlength=s.n)
+        s.when = [i / s.DAYS for i in range(s.DAYS + 1)] + [1 + i / s.PER for i in range(1, (MONTHS - 1) * s.PER + 1)]
 
-    def run(s, stopped, months=MONTHS):
-        dt, steps = 1 / PER, months * PER + 1
-        made = np.ones((steps, s.n)); stock = s.stock.copy(); since = np.full(len(s.a), np.nan)
-        for t in range(steps):
-            was = made[max(0, t - 1)]
-            gap = 1 - was[s.a]; feels = gap >= 0.03
-            since = np.where(feels & np.isnan(since), t * dt, since)
-            living = feels & (stock > 0)
-            stock = np.where(living, stock - gap * dt, stock)
-            hurt = feels & ~living
-            left = np.where(hurt, s.need * gap * 0.5 ** ((t * dt - np.where(np.isnan(since), 0, since)) / np.maximum(0.5, s.months)), 0)
-            by = np.bincount(s.group, weights=left, minlength=s.groups)
-            can = np.ones(s.n); np.minimum.at(can, s.of, 1 - np.minimum(1, by))
-            can[list(stopped)] = 0
-            made[t] = can if t == 0 else np.where(can < was, np.maximum(can, was - 0.5), np.minimum(can, was + 0.1 * dt))
-        return made
+    def run(s, stopped):
+        """How much of its work and of its income is left to everyone at every step (s.when: months)."""
+        steps, n, m = len(s.when), s.n, len(s.a)
+        made, paid = np.ones((steps, n)), np.ones((steps, n))
+        gone = np.zeros(n); gone[list(stopped)] = 1
+        need = np.where(s.apart & (gone[s.a] <= 0), 0, s.need)
+        used, since, fell = np.zeros(m), np.full(m, np.nan), np.full(n, np.nan)
+        for k, t in enumerate(s.when):
+            dt, was = t - s.when[max(0, k - 1)], made[max(0, k - 1)]
+            gap = 1 - was[s.a] if k else gone[s.a]
+            feels = (gap >= s.FEELS) & (need > 0)
+            since = np.where(feels & np.isnan(since), t, since)
+            used += np.where(feels, gap * dt, 0)
+            whole = np.where(s.lasts > 0, s.lasts, 1)
+            felt = np.where(s.lasts <= 0, 1, np.where(s.wears, used / whole, (used / whole - 1) / s.SPREAD))
+            carried = s.most * (1 - 0.5 ** ((t - np.where(np.isnan(since), t, since)) / s.months))
+            lack = np.where(feels, need * gap * np.clip(felt, 0, 1) * (1 - carried), 0)
+            can = np.ones(n); np.minimum.at(can, s.of, 1 - np.minimum(1, np.bincount(s.group, weights=lack, minlength=s.groups)))
+            can = np.minimum(can, 1 - gone)
+            if k: can = np.where(can < was, np.maximum(can, was - s.FALLS * dt), np.minimum(can, was + s.RISES * dt))
+            made[k] = can
+            fell = np.where((can < s.SHOWS) & np.isnan(fell), t, fell)
+            bad = 1 - can[s.b]
+            other = np.where(np.isnan(fell[s.b]), 1, 1 - s.FINDS * (1 - 0.5 ** ((t - np.where(np.isnan(fell[s.b]), t, fell[s.b])) / s.SEEKS)))
+            lost = np.bincount(s.a, weights=s.share * np.maximum(0, bad) * other, minlength=n)
+            paid[k] = np.minimum(can, 1 - np.where(s.known > 1, lost / np.maximum(1e-9, s.known), lost))
+        return made, paid
 
 
 def words(s, n=400): return re.sub(r"\s+", " ", str(s or "")).strip()[:n]
@@ -485,16 +554,17 @@ def build(files, ask, year=None, part=None):
         here, path = i, []
         for k in under[ids[i]][1:]:
             best = max((l for l in feeds_[here] if nodes[ids[l["from"]]]["kindOf"] == k), key=lambda l: (l["need"], l["usd"]), default=None)
-            if best is None: break
+            if best is None: continue                       # it does this step itself, or nobody wrote down who does it for it
             here = best["from"]; path.append(here)
         r["under"] = path
-    shock = Shock(len(ids), out)
-    all_usd = np.array([r["usd"] for r in rows])
+    every_day = everyday(ids, nodes, out, groups, year)
+    shock = Shock(rows, out + [dict(l, daily=True) for l in every_day])
+    leaf = np.array([max(0.0, r["stays"] if r["stays"] >= 0 else 0.4 * r["usd"]) if r["usd"] > 0 else 0.0 for r in rows])
     for i, r in enumerate(rows):
         feeds = [l for l in out if l["from"] == i]
         r["gate"] = round(max([l["need"] * min(1, l["months"] / 36) for l in feeds], default=0), 3)
-        made = shock.run([i], 12)
-        r["loss"] = round(float(((1 - made[-1]) * all_usd).sum() - all_usd[i]) / float(all_usd.sum()), 5)
+        made, paid = shock.run([i])
+        r["loss"] = round(float(((1 - np.minimum(made, paid)) @ leaf).max() / max(1.0, leaf.sum())), 5)     # of all leaves of the tree, in its worst month
         r["fromAll"] = round(max(0.0, r["usd"] - sum(l["usd"] for l in feeds)), 3)
 
     gates = []
@@ -516,7 +586,9 @@ def build(files, ask, year=None, part=None):
         who = str(h["who"]); q = people.get(who, {})
         o = holders.setdefault(who, dict(id=who, name=called(who) if who in known else words(who.replace("-", " ").title(), 60), kind=q.get("kind", "fund"), role=words(q.get("does"), 120), why="", source=words(h.get("source"), 160), usd=0.0, say=0.0, holds=[]))
         worth = number(nodes[h["of"]].get("value")); own, vote = number(h.get("owns")), number(h.get("votes"), number(h.get("owns")))
-        o["holds"].append(dict(node=at[h["of"]], owns=round(own, 4), votes=round(vote, 4), usd=round(own * worth, 2), how=words(h.get("how"), 160)))
+        o["holds"].append(dict(node=at[h["of"]], owns=round(own, 4), votes=round(vote, 4), usd=round(own * worth, 2), how=words(h.get("how"), 240)))
+        # nobody counted it: an estimate, or a part that the research says it judged
+        if h.get("basis") == "estimate" or {"owns", "votes"} & set(h.get("judged") or []): o["holds"][-1]["judged"] = True
         o["usd"] = round(o["usd"] + own * worth, 2)
         o["say"] = round(max(o["say"], min(1.0, vote / 0.5)), 3)
     # what they decide, in words. Someone may steer without owning a share (a central bank, a board), and someone may steer an owner.
@@ -537,15 +609,18 @@ def build(files, ask, year=None, part=None):
                     ofPeople=number(c.get("ofPeople")), ofWealth=number(c.get("wealth")), ofShares=number(c.get("shares"))) for c in files.get("control", {}).get("classes", [])]
     dollar = [dict(node=at[d["node"]], keeps=number(d.get("keeps")), pays=number(d.get("pays")), passes=number(d.get("passes")), how=words(d.get("how"), 240)) for d in files.get("peak", {}).get("dollar", []) if d.get("node") in at]
     # money that is no payment for goods: what is put into a node to make it grow, and what its owners and its state take out. A row that is a
-    # part of a larger one ("within") takes its amount out of that one, so nothing is counted twice.
+    # part of a larger one ("within") takes its amount out of that one ("withinUsd" where only so much of it is), so nothing is counted twice;
+    # a payment that two files tell of is one payment.
     ends = lambda i: at.get(i, next((at[k] for k in ids if nodes[k]["kindOf"] == i), -1))
-    parts_of = collections.defaultdict(float)
+    def hands(l): return (l["moneyFrom"], l["moneyTo"]) if l.get("moneyFrom") and l.get("moneyTo") else (l["from"], l["to"]) if l["flow"] == "capital" else (l["to"], l["from"])
+    parts_of, told = collections.defaultdict(float), set()
     for l in other:
-        if l.get("within"): parts_of[l["within"]] += number(l.get("usd"))
+        if not l.get("within") or (l["within"], *hands(l), l["flow"]) in told: continue
+        told.add((l["within"], *hands(l), l["flow"]))
+        parts_of[l["within"]] += number(l.get("withinUsd"), number(l.get("usd")))
     flows, same = collections.defaultdict(list), set()
     for l in other:
-        giver, taker = l.get("moneyFrom"), l.get("moneyTo")
-        if not giver or not taker: giver, taker = (l["from"], l["to"]) if l["flow"] == "capital" else (l["to"], l["from"])
+        giver, taker = hands(l)
         usd = number(l.get("usd")) - parts_of.get(f"{l['from']}>{l['to']}", 0.0)
         if usd <= 0.05 or (giver, taker, l["flow"]) in same: continue
         same.add((giver, taker, l["flow"]))
@@ -554,7 +629,7 @@ def build(files, ask, year=None, part=None):
             flows["rain"].append(dict(row, to=ends(taker), taker=called(taker), by=giver, name=called(giver), node=at.get(giver, -1), whole=taker in wholes))
         else:
             flows["rise"].append(dict(row, **{"from": ends(giver)}, giver=called(giver), by=taker, name=called(taker), node=at.get(taker, -1), kind=l["flow"], whole=giver in wholes))
-    return dict(asOf=words(files["peak"].get("asOf")), gdp=WORLD, chains=chains, steps=steps, nodes=rows, links=out, gates=gates, holders=holders, classes=classes, dollar=dollar,
+    return dict(asOf=words(files["peak"].get("asOf")), gdp=WORLD, chains=chains, steps=steps, nodes=rows, links=out, everyday=every_day, gates=gates, holders=holders, classes=classes, dollar=dollar,
                 rain=sorted(flows["rain"], key=lambda f: -f["usd"]), rise=sorted(flows["rise"], key=lambda f: -f["usd"])), notes
 
 
@@ -576,7 +651,7 @@ def past(ask, checking, path):
         for n in rows: n["chain"], n["step"] = order[ids[n["chain"]]], -1
         top = max(n["level"] for n in rows)
         moments.append(dict(year=e["year"], land=e.get("land", "USA"), gdp=number(e.get("gdp")), peak=words(e["peak"]), line=words(e.get("line")), why=words(e.get("why")), peaks=[at[k] for k in e.get("peakIds", []) if k in at],
-                            nodes=rows, links=net["links"], holders=net["holders"], classes=net["classes"]))
+                            nodes=rows, links=net["links"], everyday=net["everyday"], holders=net["holders"], classes=net["classes"]))
         first = max(range(len(rows)), key=lambda i: (rows[i]["level"], rows[i]["usd"]))
         say(f"{e['year']}: {len(rows)} trades, {len(net['links'])} links, {top:.0f} steps: " + " < ".join([rows[first]["name"]] + [rows[k]["name"] for k in rows[first]["under"]]))
         if checking: check(rows, net["links"], notes)
@@ -599,7 +674,7 @@ def check(rows, links, notes):
     print("top by level:", ", ".join(f"{r['name']} {r['level']:.2f}" for r in sorted(rows, key=lambda r: -r["level"])[:24]))
     print("leaves:", f"{sum(r['stays'] for r in rows if r['stays'] > 0):.0f}bn stay in all;", ", ".join(f"{r['name']} {r['stays']:.0f}" for r in sorted(rows, key=lambda r: -r["stays"])[:16]))
     print("gold:", ", ".join(f"{r['name']} {r['gold']:.0f}" for r in sorted(rows, key=lambda r: -r["gold"])[:20]))
-    print("loss if it stops, after a year:", ", ".join(f"{r['name']} {100 * r['loss']:.1f}%" for r in sorted(rows, key=lambda r: -r["loss"])[:24]))
+    print("leaves down if it stops, in the worst month:", ", ".join(f"{r['name']} {100 * r['loss']:.1f}%" for r in sorted(rows, key=lambda r: -r["loss"])[:24]))
 
 
 def main():

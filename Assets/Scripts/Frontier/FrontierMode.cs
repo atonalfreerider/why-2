@@ -40,6 +40,9 @@ namespace Why.Frontier
         /// <summary>The only years there are, in order, when it knows no others: the year line becomes a row of them. Null: every year.</summary>
         public int[] Stops;
 
+        /// <summary>The year line makes room for a row of the part's own at the foot, for as long as this says so.</summary>
+        public Func<bool> Aside;
+
         /// <summary>What stands under the year when it is not today: where that was. Null: that it is a projection, when it lies ahead.</summary>
         public Func<string> YearNote;
 

@@ -9,7 +9,7 @@ namespace Why.Frontier
     /// What the chain says about a picked thing, always in the same order: why it is here, what it stands on, what stands on it,
     /// who gets the money. And what the shock does, in the order it arrives.
     /// </summary>
-    public static class ChainWords
+    public static partial class ChainWords
     {
         /// <summary>How many of what a thing stands on, and of what stands on it: as many as a card has room for.</summary>
         static int Rows => ChainRoot.Upright ? 1 : 2;
@@ -36,32 +36,26 @@ namespace Why.Frontier
 
         const string First = "Money falls like water.\n<b><color=#FFFFFF>Where few can do the work, gold gathers.</color></b>";
 
+        /// <summary>
+        /// Another part's line in place of the usual one: the first that says something counts, null leaves it to the others. Asked
+        /// every frame; hand back the same string as long as it says the same.
+        /// </summary>
+        public static readonly List<Func<string>> Before = new List<Func<string>>();
+
         static ChainNet.Node saidOf;
-        static int saidLand = -1, saidMonth = -1, saidYear = -1, pastOf = -1;
+        static int saidLand = -1, saidYear = -1, pastOf = -1;
         static string past;
-        static ChainShock saidShock;
         static string line;
 
         /// <summary>The one sentence of this moment. A new string only when it says something new.</summary>
         internal static string Sentence()
         {
-            ChainShock shock = ChainState.Shock;
-            if (shock != null)
+            for (int i = 0; i < Before.Count; i++)
             {
-                int month = Mathf.FloorToInt(ChainState.Month);
-                if (shock != saidShock || month != saidMonth || line == null)
-                {
-                    saidShock = shock;
-                    saidMonth = month;
-                    line = month < 1 ? $"{Upper(shock.Title)} has stopped.\nEveryone still has some stock."
-                        : $"Month {month} without {shock.Title}.\nWhat has no stock and no second source fails first.";
-                }
-
-                return line;
+                if (Before[i]() is string said) return said;
             }
 
-            saidMonth = -1;
-            saidShock = null;
+            if (ChainState.Shock != null) return Stopped();
             if (ChainState.Net.Now != saidYear) line = null;
             saidYear = ChainState.Net.Now;
             if (ChainState.Picked != null || ChainState.Land >= 0)
@@ -105,8 +99,8 @@ namespace Why.Frontier
             asked = false;
             line = null;
             saidOf = null;
-            saidShock = null;
-            saidLand = saidMonth = saidYear = pastOf = -1;
+            saidLand = saidYear = pastOf = -1;
+            Before.Clear();
             ChainState.PickedChanged += () => asked |= ChainState.Picked != null;
         }
 
@@ -195,29 +189,6 @@ namespace Why.Frontier
             double kept = n.kept / n.usd, wages = n.people > 0 && n.pay > 0 ? n.people * n.pay / 1e9 / n.usd : 0;
             if (n.kept != 0) c.Row("Of each $100, kept", "$" + Math.Round(100 * kept).ToString("0", CultureInfo.InvariantCulture), Mathf.Clamp01((float)kept), n.gold > 0 ? FrontierLaw.Capital : FrontierLaw.State);
             else if (wages > 0 && wages < 1) c.Row("Paid to its people", "$" + Math.Round(100 * wages).ToString("0", CultureInfo.InvariantCulture), (float)wages, FrontierLaw.People);
-        }
-
-        /// <summary>The first things a shock reaches, in order: "month 3: NVIDIA, 60% less".</summary>
-        public static Card Shock(ChainShock s, ChainNet net, float month)
-        {
-            Card c = new Card { Title = "If " + s.Title + " stops", Accent = FrontierLaw.State, Source = "Simulated from who needs what, how long stocks last and how long another source takes; need and time are judged" };
-            double lost = s.Lost(month);
-            c.Text = month < 0.5f ? "Nothing is felt yet: everyone still has stock." : $"After {Mathf.RoundToInt(month)} months \u2248{Billions(lost)} a year of work cannot be done.";
-            List<ChainNet.Node> hit = new List<ChainNet.Node>();
-            foreach (ChainNet.Node n in net.Nodes)
-            {
-                if (n.Here && !float.IsNaN(s.Hit[n.Index]) && s.Hit[n.Index] <= month && !s.Stopped.Contains(n)) hit.Add(n);
-            }
-
-            hit.Sort((a, b) => ((1 - s.Made(b.Index, month)) * b.usd).CompareTo((1 - s.Made(a.Index, month)) * a.usd));
-            for (int i = 0; i < hit.Count && i < 6; i++)
-            {
-                float loses = 1 - s.Made(hit[i].Index, month);
-                c.Row(hit[i].name, $"\u2248{Mathf.RoundToInt(100 * loses)}% less, from month {Mathf.RoundToInt(s.Hit[hit[i].Index])}", loses, hit[i].Tint);
-            }
-
-            c.Button("Let it run again", ChainState.EndShock);
-            return c;
         }
     }
 }

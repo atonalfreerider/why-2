@@ -212,7 +212,8 @@ namespace Why.UI
         bool Fits()
         {
             (int first, int last) = FrontierMode.Span;
-            barFade.Show(first < last);
+            bool aside = FrontierMode.Words[(int)FrontierMode.Now]?.Aside?.Invoke() ?? false;
+            barFade.Show(first < last && !aside);
             if (first < last && (first != First || last != Last || stops != FrontierMode.Stops))
             {
                 stops = FrontierMode.Stops;

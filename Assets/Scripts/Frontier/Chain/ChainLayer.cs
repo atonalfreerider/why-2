@@ -96,7 +96,7 @@ namespace Why.Frontier
         {
             ChainNet.Node n = NodeOf(p);
             if (n != null && !n.Here) return null;
-            if (n != null) return (ChainRoot.ToWorld(stand[n.Index]), Mathf.Clamp(9 * ChainForm.Now.Reach(n), 1.2f, 0.7f * ChainRoot.Far));
+            if (n != null) return (ChainRoot.Still(stand[n.Index]), Mathf.Clamp(9 * ChainForm.Now.Reach(n), 1.2f, 0.7f * ChainRoot.Far));
             if (p.Kind != "zone") return null;
             CameraPose all = ChainRoot.Opening();
             return (all.Target, all.Distance);

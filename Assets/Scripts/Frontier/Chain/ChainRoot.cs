@@ -58,6 +58,23 @@ namespace Why.Frontier
         public static Vector3 ToWorld(Vector3 chain) => Transform.TransformPoint(chain);
         public static Vector3 ToChain(Vector3 world) => Transform.InverseTransformPoint(world);
 
+        /// <summary>Where a place of the chain is in the world when the stage does not turn: what a flight aims at.</summary>
+        public static Vector3 Still(Vector3 chain) => Transform.parent.TransformPoint(Place + chain);
+
+        /// <summary>Degrees the stage has turned about its upright axis: a slow look round while nobody touches it.</summary>
+        public static float Turned
+        {
+            get => turned;
+            set
+            {
+                if (value == turned || Transform == null) return;
+                turned = value;
+                Transform.localRotation = Quaternion.Euler(0, value, 0);
+            }
+        }
+
+        static float turned;
+
         internal static void Create(Transform graph)
         {
             GameObject go = new GameObject("Chain");
@@ -65,7 +82,7 @@ namespace Why.Frontier
             go.transform.localPosition = Place;
             go.SetActive(false);
             Transform = go.transform;
-            Shown = 0;
+            Shown = turned = 0;
             FrontierMode.Opening[(int)Mode.Why] = Opening;
             Shape();
         }
@@ -75,13 +92,13 @@ namespace Why.Frontier
             float aspect = ScreenLayout.Aspect;
             if (Mathf.Abs(aspect - shape) < 0.01f) return false;
             shape = aspect;
-            bool upright = aspect < 0.95f, turned = upright != Upright;
+            bool upright = aspect < 0.95f, other = upright != Upright;
             Upright = upright;
             float free = Free.height / (Free.width * Mathf.Max(0.2f, aspect));
             float high = upright ? Mathf.Round(5 * Mathf.Clamp((7.2f * free - 4.4f) / 0.94f, HighWide, 7.6f)) / 5 : HighWide;
-            turned |= high != High;
+            other |= high != High;
             High = high;
-            if (turned) Version++;
+            if (other) Version++;
             return true;
         }
 
@@ -135,22 +152,22 @@ namespace Why.Frontier
                 if (Mathf.Abs(grow - 1) < 0.002f && off.sqrMagnitude < 1e-6f) break;
             }
 
-            return new CameraPose { Target = ToWorld(target), Yaw = yaw, Pitch = pitch, Distance = distance };
+            return new CameraPose { Target = Still(target), Yaw = yaw, Pitch = pitch, Distance = distance };
         }
 
-        /// <summary>Where the eye is in a pose, in chain space.</summary>
-        public static Vector3 EyeOf(CameraPose pose) => ToChain(pose.Target - Quaternion.Euler(pose.Pitch, pose.Yaw, 0) * Vector3.forward * pose.Distance);
+        /// <summary>Where the eye is in a pose, in chain space, when the stage does not turn.</summary>
+        public static Vector3 EyeOf(CameraPose pose) => pose.Target - Quaternion.Euler(pose.Pitch, pose.Yaw, 0) * Vector3.forward * pose.Distance - Still(Vector3.zero);
 
         /// <summary>Where a place on the stage lies on the screen from a pose, in heights of the screen from its middle.</summary>
         public static Vector2 OnScreen(Vector3 chain, CameraPose pose)
         {
-            Vector3 q = Quaternion.Inverse(Quaternion.Euler(pose.Pitch, pose.Yaw, 0)) * (ToWorld(chain) - pose.Target);
+            Vector3 q = Quaternion.Inverse(Quaternion.Euler(pose.Pitch, pose.Yaw, 0)) * (Still(chain) - pose.Target);
             return new Vector2(q.x, q.y) / (Mathf.Max(0.05f, q.z + pose.Distance) * 2 * Mathf.Tan(CameraRig.FieldOfView * Mathf.Deg2Rad * 0.5f));
         }
 
         /// <summary>Flies the camera to a place on the stage.</summary>
         public static void FlyTo(Vector3 chain, float distance, float seconds = 1.6f, float pitch = Pitch, float yaw = 0) =>
-            FrontierState.FlyTo(ToWorld(chain), distance, seconds, pitch, yaw);
+            FrontierState.FlyTo(Still(chain), distance, seconds, pitch, yaw);
 
         internal static void Tick(CameraRig rig)
         {
@@ -186,9 +203,6 @@ namespace Why.Frontier
 
         /// <summary>How far it reaches from there, in chain units: what a pointer hits and what a name stands clear of.</summary>
         public abstract float Reach(ChainNet.Node node);
-
-        /// <summary>Where someone in the halo stands (<see cref="ChainNet.Holders"/>).</summary>
-        public virtual Vector3 StandHolder(ChainNet.Holder holder) => new Vector3(0, ChainRoot.Height, 0);
 
         /// <summary>
         /// The way a stream takes from who pays (0) to who is paid (1), in chain space; null draws none. The default is a fall:

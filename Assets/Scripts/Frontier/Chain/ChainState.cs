@@ -6,9 +6,9 @@ namespace Why.Frontier
 {
     /// <summary>
     /// What the chain is asked to show: which node is picked, what made it possible and what it makes possible, and the shock
-    /// that runs. The forms read it each frame. Main thread.
+    /// that runs (ChainStateStop.cs). The forms read it each frame. Main thread.
     /// </summary>
-    public static class ChainState
+    public static partial class ChainState
     {
         /// <summary>How many of its causes light up with a thing, how many a step further down, and the same above it: more is a net nobody can read.</summary>
         const int Below = 5, Deeper = 2, Above = 3, Higher = 2;
@@ -19,8 +19,8 @@ namespace Why.Frontier
         /// <summary>How many links over a land's border light up, each way.</summary>
         const int Crossing = 6;
 
-        /// <summary>How bright a body is: what belongs to the picked thing, what does not, what a stop reaches, and what it does not reach.</summary>
-        const float Lit = 0.92f, Unlit = 0.085f, Hurt = 0.70f, Unhurt = 0.10f;
+        /// <summary>How bright a body is: what belongs to the picked thing, and what does not.</summary>
+        const float Lit = 0.92f, Unlit = 0.085f;
 
         /// <summary>Seconds from one link to the next while the chain of a thing lights up.</summary>
         const float LightsAfter = 0.35f;
@@ -55,17 +55,6 @@ namespace Why.Frontier
 
         public static float[] LinkGlow { get; private set; } = Array.Empty<float>();
 
-        /// <summary>The shock that runs, or null, and the month it has reached.</summary>
-        public static ChainShock Shock { get; private set; }
-
-        public static float Month { get; set; }
-
-        /// <summary>The month runs on by itself.</summary>
-        public static bool Running { get; set; }
-
-        /// <summary>Months that pass in a second while it runs.</summary>
-        public const float Pace = 1.5f;
-
         /// <summary>How much the streams run, 0 to 1: they dry up while everything moves to where it stood in another year.</summary>
         public static float Running01 { get; internal set; } = 1;
 
@@ -83,22 +72,17 @@ namespace Why.Frontier
         /// <summary>Raised when another year is shown (<see cref="ChainNet.Now"/>); everything glides there by itself.</summary>
         public static event Action Turned;
 
-        public static event Action PickedChanged, ShockChanged;
-
-        static ChainShock shock;
+        public static event Action PickedChanged;
 
         internal static void Reset(ChainNet net)
         {
             Net = net;
             Picked = Main = null;
             Land = -1;
-            Shock = null;
             BodyLight.Clear();
             StreamLight.Clear();
-            PickedChanged = ShockChanged = Turned = null;
+            PickedChanged = Turned = null;
             Running01 = Settled01 = 1;
-            Month = 0;
-            Running = false;
             int n = net?.Nodes.Count ?? 0, l = net?.Links.Count ?? 0;
             Cause = new float[n];
             Effect = new float[n];
@@ -109,7 +93,7 @@ namespace Why.Frontier
             LinkGlow = new float[l];
             Array.Fill(Glow, 1f);
             Array.Fill(LinkGlow, 1f);
-            shock = net != null ? new ChainShock(net) : null;
+            ResetStop();
         }
 
         /// <summary>Shows another year. What is picked stays picked if it was there then; its causes are those of that year.</summary>
@@ -302,78 +286,11 @@ namespace Why.Frontier
             return best;
         }
 
-        /// <summary>What if these stop? Runs the shock from month 0.</summary>
-        public static void Stop(string title, IEnumerable<ChainNet.Node> nodes, float lasts = ChainShock.Months, float part = 1)
-        {
-            shock.Run(title, nodes, lasts, part);
-            Shock = shock;
-            Month = 0;
-            Running = true;
-            if (Picked == null || !shock.Stopped.Contains(Picked))
-            {
-                Dark();
-                Spread(Hardest(shock.Stopped));
-            }
-
-            ShockChanged?.Invoke();
-        }
-
-        public static void Stop(ChainNet.Node node) => Stop(node.name, new[] { node });
-
-        /// <summary>All that is made in one land stops.</summary>
-        public static void Stop(int zone, string name)
-        {
-            List<ChainNet.Node> of = new List<ChainNet.Node>();
-            foreach (ChainNet.Node n in Net.Nodes)
-            {
-                if (n.Here && n.Zone == zone && n.kind != "state" && n.kind != "person" && n.kind != "class") of.Add(n);
-            }
-
-            Stop(name, of);
-        }
-
-        public static void EndShock()
-        {
-            if (Shock == null) return;
-            Shock = null;
-            Running = false;
-            Month = 0;
-            if (Main != Picked)
-            {
-                ChainNet.Node picked = Picked;
-                int land = Land;
-                Dark();
-                Picked = null;
-                Land = -1;
-                if (picked != null) Pick(picked);
-                else if (land >= 0) PickLand(land);
-            }
-
-            ShockChanged?.Invoke();
-        }
-
-        /// <summary>How much of its work a node still does (1 without a shock), and of its income.</summary>
-        public static float Made(int node) => Shock?.Made(node, Month) ?? 1;
-
-        public static float Paid(int node) => Shock?.Paid(node, Month) ?? 1;
-
-        /// <summary>The smaller of the two: how much of it still runs.</summary>
-        public static float Left(int node) => Mathf.Min(Made(node), Paid(node));
-
         internal static void Tick()
         {
             float dt = GraphTime.Delta;
             Since += dt;
-            if (Shock != null && Running)
-            {
-                Month += Pace * dt;
-                if (Month >= ChainShock.Months)
-                {
-                    Month = ChainShock.Months;
-                    Running = false;
-                }
-            }
-
+            TickStop(dt);
             float step = 2.2f * dt;
             bool any = Main != null || Land >= 0, stops = Shock != null;
             for (int i = 0; i < Glow.Length; i++)
@@ -383,12 +300,7 @@ namespace Why.Frontier
                 if (n.Here)
                 {
                     bool lit = strong > 0 && Since >= LightsAfter * Away[i];
-                    if (stops)
-                    {
-                        float left = Left(i);
-                        want = lit ? strong : Shock.Least(i) < 0.93f ? Hurt : Unhurt;
-                        if (left < 0.985f) want *= 0.04f + 0.96f * Mathf.Pow(left, 2.5f);
-                    }
+                    if (stops) want = Struck(i, lit ? strong : 0);
                     else want = any ? lit ? strong : Unlit : Said(BodyLight, n) ?? ChainForm.Now.Quiet(n);
                 }
 

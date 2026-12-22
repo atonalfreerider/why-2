@@ -76,8 +76,8 @@ namespace Why.Frontier
         // the clock starts to step back here and has gone there; a trace of it stays
         const float BackFrom = 9f, BackTo = 4.5f, BackMost = 0.93f;
 
-        // behind the mountain of causes it stands as a faint sign of where all this comes from
-        const float BackWhy = 0.95f;
+        // behind the mountain of causes there is only the trace of it: the mountain draws its own sign of where all this comes from
+        const float BackWhy = 0.985f;
 
         static readonly int BackId = Shader.PropertyToID("_WhyBack");
 

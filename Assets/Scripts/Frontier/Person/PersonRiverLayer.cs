@@ -189,6 +189,7 @@ namespace Why.Frontier
                 r.Shift = o.Head;
                 r.Mind = o.Body.Mind;
                 r.Asleep = o.Self.Asleep && !o.Self.Owns;
+                r.Armoured = PersonCast.Now.Moat.Stands(i) && o.Asleep < 0.5f;
                 r.Rest = Mathf.Lerp(PersonRoot.At(0.72f, 0.50f, 0.56f, 0.40f, 0.50f), i == 0 ? 0.62f : 0.54f, PersonRoot.Two) * Mathf.Lerp(1, 0.72f, o.Self.Owns ? 0 : o.Asleep) * Mathf.Lerp(1, 0.75f, PersonRoot.Near - 1) * PersonRoot.Ground;
                 bool tall = PersonRoot.Upright;
                 r.Broad = PersonRoot.At(1.35f, 1.35f, 2.0f, 1.35f, 1.35f);
@@ -199,8 +200,6 @@ namespace Why.Frontier
                 r.Spring = i == 0 && PersonState.Beside == null && o.Self.Work.Person ? PersonRoot.Door(Lens.Power) : 0;
                 r.Rocks = o.Self.Work.id == "giant-founder" ? PersonCast.Now.Rocks : null;
                 r.Rise = o.Self.Owns ? o.Up.At(PersonJoint.Head).y - r.Shift.y : 0;
-                // whoever is awake looks somewhere: light falls ahead of the brow
-                if (r.Mind != null) r.Mind.Looks = (1 - Mathf.Clamp01(o.Asleep * 1.5f)) * r.Arrived;
                 r.Tick(o.Body, mine, dt, first);
                 Aim(r.Breadth, i, r.Shift.y, r.Rise);
                 r.Lay(tall ? 0.3f : 1);

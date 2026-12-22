@@ -21,6 +21,9 @@ namespace Why.UI
             /// <summary>Its picture is Resources/UI/views/&lt;Id&gt;.</summary>
             public string Id, Name, Asks;
 
+            /// <summary>Its name where the tiles are too narrow for the whole of it; null: it has only the one.</summary>
+            public string Brief;
+
             public Action Go;
 
             /// <summary>It can be opened; and it is what one sees now.</summary>
@@ -49,7 +52,10 @@ namespace Why.UI
         }
 
         const string Folder = "UI/views/";
-        const float Side = 88, TallSide = HudKit.PortraitMargin, Between = 18, Apart = 72, HeadHeight = 36, NameHeight = 25, AsksHeight = 38, GroupGap = 26;
+        const float Side = 88, TallSide = HudKit.PortraitMargin, Between = 18, Apart = 72, HeadHeight = 36, NameHeight = 25, AskLine = 18.5f, GroupGap = 26;
+
+        /// <summary>The least widths of a picture, tried one after the other until the whole sheet is on the screen at once.</summary>
+        static readonly float[] Least = { 190, 156, 128 };
 
         /// <summary>The widest a picture gets: it holds 512 pixels.</summary>
         const float Widest = 256;
@@ -104,7 +110,7 @@ namespace Why.UI
         {
             Add("How it came to be", Clock("overview", "Everything", "How did it get from the Big Bang to us?"), Clock("cosmos", "Cosmos", "Where does matter come from?"),
                 Clock("life", "Life", "Who grew out of whom?"), Clock("hominins", "Hominins", "Which ape became us?"), Clock("prehistory", "Peoples", "How did we fill the Earth?"),
-                Clock("civilizations", "Civilizations", "Who held power, from west to east?"), Clock("smv", "Lives of women and men", "Who was sought after, and when?"),
+                Clock("civilizations", "Civilizations", "Who held power, from west to east?"), Clock("smv", "Lives of women and men", "Who was sought after, and when?", "Women and men"),
                 Clock("footprint", "Human footprint", "What do we take from life and matter?"));
             Add("How it is now", Present("where", "The lands", "Who stands where, and how high?", Mode.Where, Subject.People), Present("why", "The causes", "What stands on what, and who is paid?", Mode.Why, Subject.People),
                 Present("money", "The two rivers", "Where does each dollar go?", Mode.Where, Subject.Money), Present("power", "Power", "Who answers to whom?", Mode.Where, Subject.Power),
@@ -115,9 +121,9 @@ namespace Why.UI
             groups[groups.Count - 1].Beside = true;
         }
 
-        View Clock(string preset, string name, string asks) => new View
+        View Clock(string preset, string name, string asks, string brief = null) => new View
         {
-            Id = preset, Name = name, Asks = asks, There = () => ViewPresets.Get(preset) != null, Here = () => !Hud.FrontierShown && root.CurrentPreset?.Id == preset, Go = () => root.Focus(preset)
+            Id = preset, Name = name, Brief = brief, Asks = asks, There = () => ViewPresets.Get(preset) != null, Here = () => !Hud.FrontierShown && root.CurrentPreset?.Id == preset, Go = () => root.Focus(preset)
         };
 
         View Scene(string id, string name, string asks, string scene) => new View { Id = id, Name = name, Asks = asks, There = () => true, Here = () => false, Go = () => GraphRoot.OpenScene(scene) };
@@ -225,15 +231,32 @@ namespace Why.UI
             hint.rectTransform.Place(Vector2.one, Vector2.one, new Vector2(-side, -top - 10), HudKit.FitText(hint));
             scroll.viewport.Fill(0, below, 0, top + (tall ? 44 : 62));
 
+            float y = 0, room = size.y - below - top - 62;
+            for (int i = 0; i < Least.Length; i++)
+            {
+                y = Lay(side, inner, Least[i]);
+                if (tall || y - GroupGap <= room) break;
+            }
+
+            content.anchorMin = new Vector2(0, 1);
+            content.anchorMax = new Vector2(1, 1);
+            content.pivot = new Vector2(0.5f, 1);
+            content.sizeDelta = new Vector2(0, y);
+            content.anchoredPosition = Vector2.zero;
+        }
+
+        /// <summary>Lays the groups out with pictures no narrower than this; how high that is.</summary>
+        float Lay(float side, float inner, float least)
+        {
             float y = 0;
             for (int g = 0; g < groups.Count;)
             {
                 // the groups that share this row, and how wide a picture then is
                 int last = g + 1, tiles = groups[g].Tiles.Count;
-                while (!tall && last < groups.Count && groups[last].Beside && tiles + groups[last].Tiles.Count <= Fit(inner, last - g)) tiles += groups[last++].Tiles.Count;
+                while (!tall && last < groups.Count && groups[last].Beside && tiles + groups[last].Tiles.Count <= Fit(inner, last - g, least)) tiles += groups[last++].Tiles.Count;
                 float gaps = (last - g - 1) * (Apart - Between);
-                int columns = tall ? 2 : Mathf.Max(1, Mathf.Min(tiles, Fit(inner, last - g - 1)));
-                float width = Mathf.Min((inner - gaps + Between) / columns - Between, Widest), high = width * 9 / 16, step = high + NameHeight + AsksHeight + 12, x = side;
+                int columns = tall ? 2 : Mathf.Max(1, Mathf.Min(tiles, Fit(inner, last - g - 1, least)));
+                float width = Mathf.Min((inner - gaps + Between) / columns - Between, Widest), high = width * 9 / 16, asks = AskLine * (width < 170 ? 3 : 2) + 1, step = high + NameHeight + asks + 12, x = side;
                 int at = 0;
                 for (; g < last; g++)
                 {
@@ -249,7 +272,7 @@ namespace Why.UI
                             y += step;
                         }
 
-                        Place(t, x, y + HeadHeight, width, high);
+                        Place(t, x, y + HeadHeight, width, high, asks);
                         x += width + Between;
                         at++;
                     }
@@ -260,23 +283,20 @@ namespace Why.UI
                 y += HeadHeight + step + GroupGap;
             }
 
-            content.anchorMin = new Vector2(0, 1);
-            content.anchorMax = new Vector2(1, 1);
-            content.pivot = new Vector2(0.5f, 1);
-            content.sizeDelta = new Vector2(0, y);
-            content.anchoredPosition = Vector2.zero;
+            return y;
         }
 
         /// <summary>How many pictures a row holds that is parted this many times into groups.</summary>
-        static int Fit(float inner, int parted) => Mathf.FloorToInt((inner - parted * (Apart - Between) + Between) / (190 + Between));
+        static int Fit(float inner, int parted, float least) => Mathf.FloorToInt((inner - parted * (Apart - Between) + Between) / (least + Between));
 
-        static void Place(Tile t, float x, float y, float width, float high)
+        static void Place(Tile t, float x, float y, float width, float high, float asks)
         {
-            HudKit.PlaceTopLeft(t.Rect, x, y, new Vector2(width, high + NameHeight + AsksHeight));
+            HudKit.PlaceTopLeft(t.Rect, x, y, new Vector2(width, high + NameHeight + asks));
             HudKit.PlaceTopLeft(t.Rim.rectTransform, -2, -2, new Vector2(width + 4, high + 4));
             HudKit.PlaceTopLeft((RectTransform)t.Picture.transform.parent, 0, 0, new Vector2(width, high));
+            t.Name.text = width < 170 ? t.View.Brief ?? t.View.Name : t.View.Name;
             HudKit.PlaceTopLeft(t.Name.rectTransform, 1, high + 7, new Vector2(width, NameHeight));
-            HudKit.PlaceTopLeft(t.Asks.rectTransform, 1, high + 7 + NameHeight, new Vector2(width - 6, AsksHeight));
+            HudKit.PlaceTopLeft(t.Asks.rectTransform, 1, high + 7 + NameHeight, new Vector2(width - 6, asks));
         }
 
         /// <summary>Its keys. True: it took one.</summary>

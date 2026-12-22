@@ -515,6 +515,25 @@ namespace Why.Frontier
             return true;
         }
 
+        /// <summary>Where the mind looks when it looks along a road: the two edges of it a little way past where it parts from the broad one.</summary>
+        public void Looks(int w, float lean, out Vector3 left, out Vector3 right)
+        {
+            float ahead = w == Main || !there[w] ? 0.62f : fork[w] + 0.42f;
+            // it falls along the first slabs, from the near one to as far as the road that is looked along has left the rest, and never
+            // narrow: it is a fan that lies on them, not a beam that points
+            At(Main, -0.05f, out Vector3 near, out float first);
+            At(there[w] ? w : Main, ahead, out Vector3 far, out float half);
+            near.x += Leans(lean, near.z, near.y);
+            far.x += Leans(lean, far.z, far.y);
+            left = near + new Vector3(-Mathf.Max(0.12f, 0.8f * first), 0.012f, 0);
+            right = far + new Vector3(Mathf.Max(0.12f, 0.8f * half), 0.012f, 0);
+        }
+
+        /// <summary>So far ahead a road lies to the side of nothing: for whoever points at it.</summary>
+        public bool There(int w) => there[w];
+
+        public static float Leaves(int w) => fork[w];
+
         /// <summary>Half the breadth, height and near end of the first plate: the small plates from the hands grow into it.</summary>
         public Vector4 Hold => new Vector4(Table[Choices].w, Table[Choices].y, Table[Choices].z, 0);
 

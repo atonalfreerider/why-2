@@ -1,7 +1,8 @@
 // The mind in a head: a cut stone of twenty-eight shards, pointed to where they look (PersonMind.cs). Dark blue by itself, with a quiet play from shard to shard; a shard takes
 // the colour of what runs through it; what stays lights a round of it whose area is the money, gold in the middle beyond what pay brings. Where
-// that round is larger than the stone, it goes on behind it as a flat light of twelve wedges. Ahead of the brow of the one who is looked at
-// lie slivers of light, so that one sees from behind which way the head looks.
+// that round is larger than the stone, it goes on behind it as a flat light of twelve wedges. Where one asks what may come, a wide faint fan
+// of light falls from the brow of the one who is looked at onto the first slabs of the road the mind looks along; it ends there and nowhere in
+// the air.
 Shader "Why/PnMind"
 {
     Properties
@@ -34,7 +35,7 @@ Shader "Why/PnMind"
             #include "WhyFacet.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
-                float4 _Shine;
+                float4 _Shine, _Brow, _FallL, _FallR;
                 float _Dst, _Depth, _Halo, _Looks;
             CBUFFER_END
 
@@ -43,8 +44,7 @@ Shader "Why/PnMind"
             struct Attributes
             {
                 float3 pos : POSITION;    // parts of the stone's radius
-                float4 about : TEXCOORD0; // shard, corner, 0 its face, 1 a wall of it, 2 the light behind; ahead of the brow: sliver, across, how far, side
-                float3 way : TEXCOORD1;   // ahead of the brow: the way its row runs
+                float4 about : TEXCOORD0; // shard, corner, 0 its face, 1 a wall of it, 2 the light behind; the fan: across, from the brow to where it lands
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -65,12 +65,11 @@ Shader "Why/PnMind"
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
                 if (_Halo > 1.5)
                 {
-                    // a ray that turns its flat to the eye
-                    float3 at = TransformObjectToWorld(v.pos), to = TransformObjectToWorldDir(v.way);
-                    float3 side = normalize(cross(to, _WorldSpaceCameraPos - at) + 1e-6);
-                    at += side * v.about.y * length(UNITY_MATRIX_M._m00_m10_m20);
-                    o.positionCS = TransformWorldToHClip(at);
-                    o.own = float3(v.about.w, v.about.z, v.about.x);
+                    // from a narrow brow to the whole breadth of the line it falls on
+                    float3 from = _Brow.xyz, to = lerp(_FallL.xyz, _FallR.xyz, 0.5 + 0.5 * v.about.x);
+                    from += normalize(_FallR.xyz - _FallL.xyz + 1e-6) * v.about.x * 0.012;
+                    o.positionCS = TransformObjectToHClip(lerp(from, to, v.about.y));
+                    o.own = float3(v.about.x, v.about.y, 0);
                     if (_Looks <= 0.01) o.positionCS = float4(2, 2, 2, 1);
                     return o;
                 }
@@ -103,15 +102,14 @@ Shader "Why/PnMind"
                 float show = _Shine.w * _PnShow.x;
                 if (_Halo > 1.5)
                 {
-                    // soft at its sides, fainter the further off; a light goes out along it from the brow, and toward its end it comes apart
-                    float far = i.own.y, ray = i.own.z;
-                    float run = frac(PnRun(0.55) - far * 0.9 + ray * 0.31);
-                    float pulse = smoothstep(0.0, 0.16, run) * exp(-run * 5.0);
-                    float soft = saturate(1 - i.own.x * i.own.x);
-                    float apart = lerp(1.0, 0.35 + 0.65 * smoothstep(0.2, 0.8, abs(frac(far * 4.0 - PnRun(0.55) * 4.0 + ray * 0.37) - 0.5) * 2.0), smoothstep(0.45, 0.75, far));
-                    float3 c = lerp(PN_MIND, float3(0.85, 0.92, 1.0), 0.55) * (0.34 + 0.55 * pulse);
-                    float fade = smoothstep(0.0, 0.06, far) * (1 - smoothstep(0.35, 1.0, far));
-                    return half4(c * soft * soft * fade * apart * _Looks * _PnShow.x, 0);
+                    // soft at its sides, faint all over; a light goes out along it from the brow and lies down on the slabs
+                    float far = i.own.y, across = i.own.x;
+                    float run = frac(PnRun(0.45) - far * 0.8);
+                    float pulse = smoothstep(0.0, 0.18, run) * exp(-run * 4.0);
+                    float soft = saturate(1 - across * across);
+                    float3 c = lerp(PN_MIND, float3(0.85, 0.92, 1.0), 0.50) * (0.105 + 0.11 * pulse);
+                    float fade = smoothstep(0.0, 0.10, far) * (1 - 0.6 * smoothstep(0.90, 1.0, far)) * (1.0 + 0.5 * smoothstep(0.7, 0.96, far));
+                    return half4(c * soft * fade * _Looks * _PnShow.x, 0);
                 }
 
                 if (_Halo > 0.5)

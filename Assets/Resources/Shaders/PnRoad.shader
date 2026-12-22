@@ -21,6 +21,9 @@ Shader "Why/PnRoad"
         _Hold ("Half the breadth, height and near end of the first plate", Vector) = (0.3, 0, -0.09, 0)
         _Brow ("The brow, metres", Vector) = (0, 0.7, 0.1, 0)
         _Fly ("The plate the shard flies to, how far it has come, how bright where it has landed", Vector) = (-1, 0, 0, 0)
+        _Unfold ("How far into the years the roads may open, how far they have unfolded from the hands", Vector) = (1.2, 1, 0, 0)
+        _Point ("The road at the side the pointer is on, how much", Vector) = (1, 0, 0, 0)
+        _Fall ("Where the light from the brow falls, metres, how much of it", Vector) = (0, 0, 0, 0)
         [HideInInspector] _SrcBlend ("", Float) = 1
         [HideInInspector] _DstBlend ("", Float) = 0
         [HideInInspector] _ZWrite ("", Float) = 1
@@ -47,7 +50,7 @@ Shader "Why/PnRoad"
             #include "WhyFacet.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
-                float4 _Origin, _Shown, _Touch, _Walker, _Step, _Step2, _Trail, _HandR, _HandL, _Hold, _Brow, _Fly;
+                float4 _Origin, _Shown, _Touch, _Walker, _Step, _Step2, _Trail, _HandR, _HandL, _Hold, _Brow, _Fly, _Unfold, _Point, _Fall;
             CBUFFER_END
 
             TEXTURE2D_FLOAT(_PnRoad);
@@ -175,8 +178,8 @@ Shader "Why/PnRoad"
                     if (l.kind < 0.5) return o;
 
                     float3 h = PnDice((uint)col, 7u);
-                    // the plates open toward the years, one after the other
-                    float open = saturate((_Shown.y - l.mid / PN_FAR) * 7) * present;
+                    // the plates open toward the years, one after the other: all of them only where one asks what may come
+                    float open = saturate((min(_Shown.y, _Unfold.x) - l.mid / PN_FAR) * 7) * present;
                     if (open < 0.01) return o;
                     float wide = sqrt(open);
                     l.h0 *= wide;
@@ -194,6 +197,13 @@ Shader "Why/PnRoad"
                     l.p1.x += _Step.w * l.p1.z * smoothstep(0.15, 0.65, l.p1.y);
 
                     float3 up;
+                    if (l.kind > 1.5 && l.kind < 2.5 && l.gold > 0.5)
+                    {
+                        float4 on_ = _PnOn[(int)(l.road + 0.5)];
+                        float woken = max(l.mid > on_.x - 0.02 && l.mid < on_.y + 0.02 ? _Trail.x : 0.0, abs(l.road - _Point.x) < 0.5 ? _Point.y : 0.0);
+                        l.thick *= lerp(0.45, 1.0, woken);
+                    }
+
                     float3 p = OnSlab(l, v.pos, v.shift, up);
                     if (shard)
                     {
@@ -219,8 +229,8 @@ Shader "Why/PnRoad"
                     lit = 0.08 + 0.55 * Runs(l.mid, l.road * 0.13);
                     // a place to choose shines a little and is edged, so that it is found
                     if (choose) { lit += 0.45; white = max(white, 0.75); }
-                    // the others lie back: dimmer and thinner in body
-                    bright = other ? 0.72 : choose ? 1.12 : lerp(1.0, 0.82, far);
+                    // the others lie back: dimmer and thinner in body. The broad road is the brightest thing there is
+                    bright = other ? 0.72 : choose ? 1.12 : lerp(1.18, 1.0, far);
                     if (sinks) bright *= lerp(1.05, 0.80, smoothstep(0.3, 1.0, far));
                     // the one that sinks may stay darker, but it has its joints and its sides like a road
                     if (other && !sinks)
@@ -234,6 +244,10 @@ Shader "Why/PnRoad"
 
                     // what is touched: so many of the plates light up as its part is of all they put out
                     if (h.y < _Touch.x) lit += 1.3;
+
+                    // the light from the brow lies on the slabs it falls on
+                    float3 lies = _Origin.xyz + 0.5 * (l.p0 + l.p1) - _Fall.xyz;
+                    lit += 0.45 * _Fall.w * exp(-dot(lies.xz, lies.xz) / 0.055);
 
                     float4 on = _PnOn[(int)(l.road + 0.5)];
                     bool walked = l.mid > on.x - 0.02 && l.mid < on.y + 0.02;
@@ -249,6 +263,15 @@ Shader "Why/PnRoad"
                     }
                     else bright *= 1 - 0.16 * _Trail.x;
 
+                    // a golden ramp is the least likely of all: thin and at half the light until the walker goes there or the pointer is on it
+                    if (other && l.gold > 0.5)
+                    {
+                        float woken = max(walked ? _Trail.x : 0.0, abs(l.road - _Point.x) < 0.5 ? _Point.y : 0.0);
+                        bright *= lerp(0.48, 1.0, woken);
+                        lit *= lerp(0.3, 1.0, woken);
+                        white *= lerp(0.35, 1.0, woken);
+                    }
+
                     // where the shard has landed the plate flashes
                     if (!shard && abs(_Fly.x - col) < 0.5 && _Fly.z > 0) { lit += 2.2 * _Fly.z; white = max(white, _Fly.z); bright = 1.15; }
                     if (shard) { lit = 1.4; white = 0.6; bright = 1.1; }
@@ -257,7 +280,7 @@ Shader "Why/PnRoad"
                 {
                     // the years: cut bars under the broad road, standing out at its sides
                     float4 bar = _PnBars[col];
-                    float open = saturate((_Shown.y - bar.z / PN_FAR) * 7) * present;
+                    float open = saturate((min(_Shown.y, _Unfold.x) - bar.z / PN_FAR) * 7) * present;
                     if (bar.y <= bar.x || open <= 0.01) return o;
                     float mid = 0.5 * (bar.x + bar.y), half = 0.5 * (bar.y - bar.x) * open;
                     float in_ = v.pos.z > 0.5 ? 0.0 : 0.006;
@@ -272,20 +295,26 @@ Shader "Why/PnRoad"
                 {
                     // the road begins in the open palms: three small plates from each, larger and larger, the last one against the first plate
                     int hand = col >= 3 ? 1 : 0, k = col - 3 * hand;
-                    float open = saturate(_Shown.y * 6 - 0.6 * k) * present;
+                    // who sleeps holds nothing: no road begins in their hands
+                    float open = saturate(_Shown.y * 6 - 0.6 * k) * present * (1.0 - _Shown.z);
                     if (open < 0.01) return o;
                     float sx = hand == 0 ? 1.0 : -1.0;
-                    float3 from = (hand == 0 ? _HandR.xyz : _HandL.xyz) + float3(0, 0.012, 0.010);
-                    float3 to = _Origin.xyz + float3(sx * _Hold.x * 0.82, _Hold.y - 0.006, _Hold.z + 0.040);
-                    // where each begins and ends on the way from the palm: a finger between them, each longer than the one before
+                    float3 from = (hand == 0 ? _HandR.xyz : _HandL.xyz) + float3(0, 0.030, 0.012);
+                    // as a hint they lie just over the palm, small, and go nowhere yet; asked what may come, they reach for the first plate
+                    float joined = smoothstep(0.0, 1.0, saturate(_Unfold.y * 1.6));
+                    float3 to = lerp(from + float3(sx * 0.050, 0.085, 0.095), _Origin.xyz + float3(sx * _Hold.x * 0.82, _Hold.y - 0.006, _Hold.z + (hand == 0 ? 0.230 : 0.040)), joined);
+                    // where each begins and ends on the way from the palm: a finger between them, each longer than the one before. On their way they
+                    // swing out to the side, so that a road is seen to begin in each hand and none lies under the first plate
                     float s0 = k == 0 ? 0.0 : k == 1 ? 0.235 : 0.575, s1 = k == 0 ? 0.205 : k == 1 ? 0.545 : 0.97, s = 0.5 * (s0 + s1);
                     float3 bob = float3(0, 0.003 * sin(6.2832 * (PnRun(0.21) + 0.37 * col)), 0);
-                    float3 a = lerp(from, to, s0) + float3(0, 0.035 * sin(3.14159 * s0), 0) + bob, b = lerp(from, to, s1) + float3(0, 0.035 * sin(3.14159 * s1), 0) + bob;
+                    // (the cameras that ask look from the right hand's side: its road meets the first plates further ahead, the left one's swings out)
+                    float3 out_ = (hand == 0 ? float3(0.03, 0.0, 0.04) : float3(sx * clamp(0.62 - abs(from.x), 0.05, 0.27), 0.085, -0.015)) * joined;
+                    float3 a = lerp(from, to, s0) + out_ * sin(3.14159 * s0) + bob, b = lerp(from, to, s1) + out_ * sin(3.14159 * s1) + bob;
                     float3 way = normalize(b - a);
                     Laid l = (Laid)0;
                     l.p0 = a - _Origin.xyz;
                     l.p1 = lerp(a, b, open) - _Origin.xyz;
-                    float broad = max(0.072, _Hold.x * 0.32);
+                    float broad = max(0.072, _Hold.x * 0.32) * lerp(0.62, 1.0, joined);
                     l.h0 = lerp(0.026, broad, s0) * open;
                     l.h1 = lerp(0.026, broad, s1) * open;
                     l.s0 = l.s1 = normalize(cross(float3(0, 1, 0), way));
@@ -294,9 +323,12 @@ Shader "Why/PnRoad"
                     float3 up;
                     q = _Origin.xyz + OnSlab(l, v.pos, v.shift, up);
                     float d = frac(PnRun(0.5) - 0.55 * s + 0.5 * hand);
-                    lit = 0.14 + 0.9 * smoothstep(0.0, 0.14, d) * exp(-d * 6.0);
+                    lit = (0.14 + 0.9 * smoothstep(0.0, 0.14, d) * exp(-d * 6.0)) * lerp(0.6, 1.0, joined);
+                    // a hint: dark, but not so dark that it is not seen
+                    much *= lerp(1.45, 1.0, joined);
                     // of the same stuff as the plate they grow into
-                    tier = Lies(PN_FIRST).gold > 0.5 ? PN_GOLD : PN_MIND;
+                    // no gold in a hint: it would be the first thing looked at
+                    tier = Lies(PN_FIRST).gold > 0.5 && joined > 0.5 ? PN_GOLD : PN_MIND;
                     own = saturate(v.what.z + 0.2 * (s - 0.5));
                     bright = 1.02;
                 }
@@ -357,8 +389,9 @@ Shader "Why/PnRoad"
 
                 float3 world = TransformObjectToWorld(q), view = TransformWorldToView(world);
                 o.positionCS = TransformWorldToHClip(world);
-                // standing back, they are drawn as if far behind where they are: the river, which runs over them, passes in front
-                if (_Shown.w > 0.001) o.positionCS.z = PnNearer(o.positionCS, q, -3.5 * _Shown.w);
+                // standing back, they are drawn as if far behind where they are: the river, which runs over them, passes in front; what
+                // lies in the hands stays there
+                if (_Shown.w > 0.001 && kind != 7) o.positionCS.z = PnNearer(o.positionCS, q, -3.5 * _Shown.w);
                 o.at = float3(view.x, view.y, -view.z);
                 o.tier = float4(tier, own);
                 float under = PnUnder(o.positionCS, kind >= 10 ? 0.0 : 0.55);

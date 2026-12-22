@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 using Why.UI;
 
@@ -42,6 +43,12 @@ namespace Why.Frontier
             public Task Run;
             public int Asked = -1, Version;
             public float Blend = 1, Night;
+
+            // how far the roads have unfolded from the hands, 0 a hint and no more, 1 as one asks what may come; where the mind looks on them;
+            // which road at the side the pointer is on, and how much it is woken by it
+            public float Unfold, Point;
+            public int Pointed = PersonRoads.Up;
+            public Vector3 Left, Right;
 
             // the walk: how many have been walked, seconds of the one now, the life, how far it leads, what it comes to, where the walker is
             public int Walks = 1, Life = -1, Comes = -1, Road = -1;
@@ -99,10 +106,14 @@ namespace Why.Frontier
             WalkerId = Shader.PropertyToID("_Walker"), StepId = Shader.PropertyToID("_Step"), TrailId = Shader.PropertyToID("_Trail"), RightId = Shader.PropertyToID("_HandR"),
             LeftId = Shader.PropertyToID("_HandL"), BrowId = Shader.PropertyToID("_Brow"), FlyId = Shader.PropertyToID("_Fly"), HoldId = Shader.PropertyToID("_Hold"),
             OnId = Shader.PropertyToID("_PnOn"), BarsId = Shader.PropertyToID("_PnBars"), GoId = Shader.PropertyToID("_Step2"), RoadId = Shader.PropertyToID("_PnRoad"),
+            UnfoldId = Shader.PropertyToID("_Unfold"), PointId = Shader.PropertyToID("_Point"), FallId = Shader.PropertyToID("_Fall"),
             WasId = Shader.PropertyToID("_PnRoadWas"), OverId = Shader.PropertyToID("_PnRoadOver");
 
         /// <summary>For pictures: every walk takes this road (PersonRoads.Up, Steep, Sinks, Main), or -1: the one the life takes.</summary>
         int forced = -1;
+
+        /// <summary>For pictures: the pointer is on this road at the side, or -1.</summary>
+        int points = -1;
 
         public override void Prepare(GraphContext ctx)
         {
@@ -171,6 +182,8 @@ namespace Why.Frontier
             FrontierShots.Setting("roads", v => hidden = v == "0");
             forced = -1;
             FrontierShots.Setting("takes", v => forced = v == "up" ? PersonRoads.Up : v == "steep" ? PersonRoads.Steep : v == "down" ? PersonRoads.Sinks : v == "on" ? PersonRoads.Main : -1);
+            points = -1;
+            FrontierShots.Setting("points", v => points = v == "up" ? PersonRoads.Up : v == "steep" ? PersonRoads.Steep : -1);
             Now = this;
         }
 
@@ -345,6 +358,8 @@ namespace Why.Frontier
                 {
                     if (f.Go.activeSelf) f.Go.SetActive(false);
                     f.Asked = -1;
+                    f.Unfold = 0;
+                    if (cast != null) Looks(cast.Two[i], null, 0);
                     continue;
                 }
 
@@ -399,9 +414,14 @@ namespace Why.Frontier
             }
 
             f.Origin = new Vector3(o.Up.Place.x, 0, o.Up.Place.z) + PersonRoads.Start;
+            // anywhere but where one asks what may come they are a hint: three slabs in each hand, dark. They unfold from there, plate after
+            // plate, when one asks: that is the passage from the one view to the other
+            f.Unfold = Mathf.MoveTowards(f.Unfold, PersonRoot.Door(Lens.Future) > 0.35f ? 1 : 0, dt / 1.9f);
             // of two each has them only where one asks what may come: anywhere else it would be a crowd
             float two = Mathf.SmoothStep(0, 1, PersonRoot.Two), ahead = PersonRoot.Door(Lens.Future), soft = PersonState.Choosing ? 0.1f : 1, there = which == 0 ? 1 : o.There;
             float much = Mathf.Lerp(PersonRoot.At(0.55f, 0.22f, 0.24f, 0.06f, 1.0f), ahead, two) * there * soft, open = PersonRoot.Came(3.1f, 5.2f) * 1.16f;
+            // of whoever owns the firm there are none before one asks: there is enough to look at
+            if (o.Self.Work.id == "giant-founder") much *= f.Unfold;
             float lean = 0;
             if (which == 0)
             {
@@ -411,7 +431,7 @@ namespace Why.Frontier
 
             float touched = litOf >= 0 && litOf < PersonLives.Outputs ? f.Lives.Share[litOf] * Mathf.SmoothStep(0, 1, lit) : 0;
             // the walk goes on while the roads are to be seen
-            bool walks = much > 0.3f && open >= 1.05f && f.Blend >= 1 && f.Night < 0.5f;
+            bool walks = much > 0.3f && open >= 1.05f && f.Blend >= 1 && f.Night < 0.5f && f.Unfold >= 1;
             Vector3 at = default;
             float gone = 0, size = 0;
             if (!walks)
@@ -486,6 +506,18 @@ namespace Why.Frontier
             }
 
             Vector3 brow = o.Body.Brow;
+            // the mind looks along the road that is walked, and its light falls on the first slabs of it
+            f.Roads.Looks(f.Road >= 0 ? f.Road : PersonRoads.Main, lean, out Vector3 to_, out Vector3 and_);
+            float turns = 1 - Mathf.Exp(-5 * dt);
+            (f.Left, f.Right) = f.Left == f.Right ? (to_ + f.Origin, and_ + f.Origin) : (Vector3.Lerp(f.Left, to_ + f.Origin, turns), Vector3.Lerp(f.Right, and_ + f.Origin, turns));
+            float falls = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.45f, 1, f.Unfold)) * ahead * (1 - f.Night) * there * (soft < 1 ? 0 : 1);
+            Looks(o, f, falls);
+
+            // a road up is quiet until the walker goes there or the pointer is on it
+            int on_ = points >= 0 ? points : ahead > 0.6f && which == 0 ? Under(f, lean) : -1;
+            if (on_ >= 0) f.Pointed = on_;
+            f.Point = Mathf.MoveTowards(f.Point, on_ >= 0 ? 1 : 0, dt / 0.25f);
+
             // only where one asks what may come are they the main thing
             float standback = 1 - ahead;
             foreach (Material m in Mats(f))
@@ -502,9 +534,59 @@ namespace Why.Frontier
                 m.SetVector(HoldId, f.Roads.Hold);
                 m.SetVector(BrowId, brow);
                 m.SetVector(FlyId, new Vector4(f.Target, f.Fly, f.Landed, 0));
+                m.SetVector(UnfoldId, new Vector4(f.Unfold * 1.2f - 0.02f, f.Unfold, 0, 0));
+                m.SetVector(PointId, new Vector4(f.Pointed, f.Point, 0, 0));
+                Vector3 fall = 0.5f * (f.Left + f.Right);
+                m.SetVector(FallId, new Vector4(fall.x, fall.y, fall.z, falls));
                 m.SetVectorArray(OnId, f.Roads.Walked);
                 m.SetVectorArray(BarsId, f.Roads.Bars);
             }
+        }
+
+        /// <summary>Light falls ahead of the brow of whoever stands or lies there, on these roads; with none, none does.</summary>
+        static void Looks(PersonCast.One o, Field f, float much)
+        {
+            Look(o.Up?.Mind, f, o.Body == o.Up ? much : 0);
+            Look(o.Down?.Mind, f, o.Body == o.Down ? much : 0);
+        }
+
+        static void Look(PersonMind m, Field f, float much)
+        {
+            if (m == null) return;
+            m.Looks = much;
+            if (f != null) (m.FallLeft, m.FallRight) = (f.Left, f.Right);
+        }
+
+        /// <summary>The road at the side the pointer is on, or -1.</summary>
+        static int Under(Field f, float lean)
+        {
+            Mouse mouse = Mouse.current;
+            if (mouse == null || HudKit.PointerOverUi()) return -1;
+            Camera cam = GraphRoot.Instance.Rig.Cam;
+            Vector2 p = mouse.position.ReadValue();
+            for (int w = PersonRoads.Up; w <= PersonRoads.Steep; w++)
+            {
+                if (!f.Roads.There(w)) continue;
+                Vector2 before = default;
+                for (int i = 0; i <= 10; i++)
+                {
+                    float z = Mathf.Lerp(PersonRoads.Leaves(w) + 0.12f, PersonRoads.Far, i / 10f);
+                    f.Roads.At(w, z, out Vector3 at, out float half);
+                    at.x += PersonRoads.Leans(lean, z, at.y);
+                    at += f.Origin;
+                    Vector3 s = cam.WorldToScreenPoint(PersonRoot.Stage.TransformPoint(at));
+                    if (i > 0 && s.z > 0)
+                    {
+                        Vector2 run = (Vector2)s - before;
+                        float t = Mathf.Clamp01(Vector2.Dot(p - before, run) / Mathf.Max(1, run.sqrMagnitude));
+                        if ((p - before - run * t).magnitude < Mathf.Max(14, half * PersonRoot.PixelsPerMetre(at))) return w;
+                    }
+
+                    before = s;
+                }
+            }
+
+            return -1;
         }
 
         /// <summary>
@@ -611,7 +693,7 @@ namespace Why.Frontier
                 string text = tall ? narrow[i] : said[i];
                 if (s.Text != text) labels.SetText(s, text);
                 // each time the walker reaches an end, the words there brighten
-                bool walked = f.Trail > 0.5f && (i == 3 ? f.Road == PersonRoads.Steep : f.Comes == i);
+                bool walked = f.Trail > 0.5f && (i == 3 ? f.Road == PersonRoads.Steep : f.Comes == i) || f.Point > 0.5f && (i == 3 && f.Pointed == PersonRoads.Steep || i == 0 && f.Pointed == PersonRoads.Up);
                 s.Color = walked ? Bright : Faint;
                 Vector3 stands = f.Origin + at;
                 if (tall) stands = PersonRoot.Within(stands, 165, 0.5f);

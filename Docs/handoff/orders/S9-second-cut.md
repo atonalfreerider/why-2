@@ -12,7 +12,9 @@ From track 1, 22 December 2026 · for track 2 · open. Common rules: [S-common.m
 5. **The cups at the wrists** look like grey knobs and hide the forearms. What is kept from others (the moat) becomes a flat ring of upright blades round the wrist, three to nine of them for its depth, open towards the hand.
 6. The sleeper lies with bent legs that make a red frame: lay them flat, one knee up.
 7. For those farther off, 250 to 400 facets are enough.
+8. **The river shines through the chest.** Seen from the front (`door=money`, `hands=1`) the strands that run on behind the person glow through the trunk, as if value ran through the belly. The owner: "We should always be showing the river of value flowing through the person's mind, not through their middle of their torso." Trunk and legs hide what is behind them, wholly, from every side; only the glass of the head, the arms and the hands let light through. Let the strands leave the back of the head level and only sink beyond the shoulders, so that from the front they are seen beside the neck, not below it.
+9. **Sharp knees.** Where the river comes down to the head (the wide fan above) its outer strands break in one hard corner. Spread that turn over three or four pieces.
 
-**Yours:** `Tools/frontier/person_bodies.py`, `person_hand.py`, `person-bodies.bytes`, `PersonBodies.cs`, `PersonMind.cs`, `PnBody.shader`, `PnMind.shader`, `PersonCast.cs`; `PersonMoat.cs` and its shader.
-**Pictures:** nurse, founder, truck driver, asleep, `door=power`, hands near, `door=future`, phone, a film of ten seconds from behind and one from the front.
+**Yours:** `Tools/frontier/person_bodies.py`, `person_hand.py`, `person-bodies.bytes`, `PersonBodies.cs`, `PersonMind.cs`, `PnBody.shader`, `PnMind.shader`, `PersonCast.cs`; `PersonMoat.cs` and its shader; `PersonRiver.cs`, `PersonRiverLayer.cs` and the shader of the strands (for 8 and 9).
+**Pictures:** nurse, founder, truck driver, asleep, `door=money` from the front, `door=power`, hands near, `door=future`, phone, a film of ten seconds from behind and one from the front.
 **Good enough:** nobody says "vest" or "robot"; asked "what does this person do?", a stranger says "they look ahead and lay a path".

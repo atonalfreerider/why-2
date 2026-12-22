@@ -154,7 +154,9 @@ def world():
              ('nuclear', 'nuclear', 'nuclear_twh', 1965), ('water', 'water', 'hydro_twh', 1890),
              ('wind', 'wind', 'wind_twh', 1989), ('sun', 'sun', 'solar_twh', 1989),
              ('biofuel', 'biofuels', 'biofuels_twh', 1965)]
-    note = ('Primary energy, substitution count of the source (nuclear as heat). One point every ten years before 1965. '
+    note = ('Total energy supply as the source counts it now: nuclear as the heat of the reactor (about three times its '
+            'electricity), water, wind and sun as electricity made. Not the older substitution count, despite the file name. '
+            'One point every ten years before 1965. '
             'Wind and sun from 1989: before that the source leaves the US out.')
     for key, word, col, first in kinds:
         add('matter.energy.' + key, 'World energy from ' + word, 'terawatt-hours a year', 'amount', 'year', 'sum',
@@ -164,7 +166,7 @@ def world():
     add('matter.energy.all', 'World energy, all sources but traditional biomass', 'terawatt-hours a year', 'amount',
         'year', 'sum', 'more used',
         [(float(r['year']), sum(num(r[c]) or 0 for c in cols)) for r in w if int(r['year']) >= 1965], *src,
-        'Our sum of the source columns. Traditional biomass left out: the source repeats one figure since 1990.')
+        'Our sum of the source columns. Traditional biomass left out: the source assumes it constant after 2015.')
 
     w = [r for r in rows('matter_owid_elec.csv') if r['entity'] == 'World']
     gen = [c for c in w[0] if c.endswith('_twh')]
@@ -186,7 +188,7 @@ def world():
             if v:
                 pts.append((float(r['year']), v))
         add('matter.electricity.' + key, 'World electricity ' + word, 'terawatt-hours a year', 'amount', 'year', 'sum',
-            'more made', pts, *src)
+            'more made', pts, *src, 'Break in source: Ember from 2000, Energy Institute and others before.')
 
     e = rows('matter_ember_month.csv')
     for key, word, label in [('all', 'in all', 'Total generation'), ('sun', 'from sun', 'Solar'),
@@ -196,7 +198,8 @@ def world():
                for r in e if r['Area'] == 'World' and r['Electricity source'] == label]
         add('matter.electricity.month.' + key, 'World electricity ' + word + ', by month', 'terawatt-hours', 'amount',
             'month', 'sum', 'more made', pts, 'Ember, monthly electricity data, global', url('matter_ember_month.csv'),
-            'CC BY 4.0', 'Not season adjusted. Short line: the world figure starts in 2019. Newest months are estimates in part.')
+            'CC BY 4.0', 'Not season adjusted. Short line: the world figure starts in 2019. Newest months are estimates in part. Twelve months add to about '
+            '2 to 3 percent less than the yearly line (2025: 31096 against 31772 TWh in all): do not join them.')
 
 
 def us():
@@ -213,7 +216,8 @@ def us():
         add('matter.us.electricity.' + key, 'US electricity made ' + word, 'terawatt-hours', 'amount', 'month', 'sum',
             'more made', pts, 'US Energy Information Administration, Monthly Energy Review, table 7.2a, ' + msn,
             url('matter_eia_mer_7_2a.csv'), 'public domain',
-            'Net generation, all sectors, not season adjusted. Small rooftop solar is not counted.')
+            'Net generation, all sectors, not season adjusted. Small rooftop solar is not counted. Early wind and sun months of '
+            'nought or less are left out, so those early years do not add up to a full year.')
     r = [x.split(',') for x in text('matter_indpro.csv').split()[1:]]
     add('matter.us.industry', 'US industrial production', '2017 is 100', 'amount', 'month', 'mean', 'more made',
         [(t(int(d[:4]), int(d[5:7])), num(v)) for d, v in r], 'Federal Reserve Board through FRED, INDPRO',
@@ -264,7 +268,12 @@ def pink():
                 pts.append((t(int(m[1]), int(m[2])), num(row.get(col))))
         add('matter.price.' + key, 'Price of ' + word, unit, 'amount', 'month', 'mean', 'dearer', pts,
             'World Bank, Commodity Price Data (Pink Sheet), "%s"' % head, url('matter_pink_monthly.xlsx'),
-            'CC BY 4.0 (World Bank)', 'Money of the day, not adjusted for prices or season.')
+            'CC BY 4.0 (World Bank)', 'Money of the day, not adjusted for prices or season.' + {
+            'iron': ' Break: yearly contract prices from Brazil before 2006, then spot prices (62% Fe to China from December 2008).',
+            'gas.europe': ' Breaks in what is priced: June 2000, April 2010, April 2015 (Dutch TTF from then).',
+            'coal': ' Breaks in grade or contract: 2015 and February 2022.',
+            'aluminium': ' Cash price before 2005, settlement price from then.',
+            'gold': ' London afternoon fixing until May 2025, average of daily rates from June 2025.'}.get(key, ''))
 
 
 def tech():
@@ -273,7 +282,7 @@ def tech():
                 if r['entity'] == 'World' and int(r['year']) >= first]
     add('matter.tech.solar', 'Price of solar modules', '2025 dollars a watt', 'amount', 'year', 'mean', 'dearer modules',
         world_col('matter_owid_solar.csv', 'cost'), 'IRENA and others through Our World in Data',
-        url('matter_owid_solar.csv'), 'CC BY 4.0', 'Newest full year published is 2025.')
+        url('matter_owid_solar.csv'), 'CC BY 4.0', 'Newest full year published is 2025. Break in 2010: world estimates before, European market prices from then on.')
     add('matter.tech.battery', 'Price of lithium-ion battery cells', '2024 dollars a kilowatt-hour', 'amount', 'year',
         'mean', 'dearer cells', world_col('matter_owid_battery.csv', 'price'),
         'Ziegler and Trancik, BloombergNEF, Avicenne; R. Way through Our World in Data', url('matter_owid_battery.csv'),
@@ -312,10 +321,11 @@ def tech():
         if v and p and len(d) >= 4:
             best = max(best, v / p / 1e9)
             by[int(d[:4])] = best
-    add('matter.tech.perdollar', 'Computing speed bought with a dollar, best AI chip so far',
+    add('matter.tech.perdollar', 'Computing speed bought with a dollar, best chip in the list so far',
         'billion calculations a second per dollar (FP32)', 'amount', 'year', 'last', 'cheaper computing',
         [(float(y), v) for y, v in by.items()], 'Epoch AI, Machine Learning Hardware', url('matter_epoch_hardware.csv'),
-        'CC BY 4.0', 'Our figure: FP32 speed over release price in money of the day, running maximum. Short line, few chips early.')
+        'CC BY 4.0', 'Our figure: FP32 speed over release price in money of the day, running maximum. Short line, few chips early. '
+        'The list holds graphics cards for buyers too; since 2022 the best is such a card (AMD RX 7900 XTX), so the line is flat.')
 
 
 def main():

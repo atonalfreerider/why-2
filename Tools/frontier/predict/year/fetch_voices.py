@@ -22,9 +22,9 @@ SPF_VARS = {
     'rgdp': ('mind.us.output', 'growth', 'real output'),
     'unemp': ('mind.us.unemployment', 'level', 'percent of the labour force'),
     'cpi': ('mind.us.prices', 'rate', 'consumer prices'),
-    'tbill': ('mind.us.rate3m', 'level', 'percent a year'),
-    'tbond': ('mind.us.rate10y', 'level', 'percent a year'),
-    'housing': ('mind.us.homes', 'level', 'million homes started, yearly rate'),
+    'tbill': ('mind.us.rate_3m', 'level', 'percent a year'),
+    'tbond': ('mind.us.rate_10y', 'level', 'percent a year'),
+    'housing': ('mind.us.new_homes', 'level', 'million homes started, yearly rate'),     # the line is in thousands
     'indprod': ('matter.us.industry', 'growth', 'industrial production'),
     'cprof': ('mind.us.profits', 'growth', 'nominal corporate profits after tax'),
 }
@@ -241,7 +241,7 @@ def fed():
                    'Unemployment rate': ('mind.us.unemployment', 'q4', 'percent, mean of the fourth quarter'),
                    'PCE inflation': ('mind.us.prices.pce', 'q4', 'percent, fourth quarter on fourth quarter'),
                    'Core PCE inflation': ('mind.us.prices.pcecore', 'q4', 'percent, fourth quarter on fourth quarter'),
-                   'Federal funds rate': ('mind.us.fedrate', 'end', 'percent at the end of the year')}
+                   'Federal funds rate': ('mind.us.fed_rate', 'end', 'percent at the end of the year')}
     said = {k: [] for k in rows_wanted}
     for d in FED_DAYS:
         if f'voices_fed_{d}.htm' in LOST:
@@ -318,7 +318,7 @@ def steo():
              ('GDPQXUS', 'mind.us.output', '', 'growth', 'percent growth of real output'),
              ('XRUNR', 'mind.us.unemployment', '', 'level', 'percent of the labour force'),
              ('CICPIUS', 'mind.us.prices', '', 'growth', 'percent change of consumer prices'),
-             ('HSTCXUS', 'mind.us.homes', '', 'level', 'million homes started, yearly rate'),
+             ('HSTCXUS', 'mind.us.new_homes', '', 'level', 'million homes started, yearly rate'),
              ('ZOTOIUS', 'matter.us.industry', '', 'growth', 'percent growth of industrial production')]
     said = {c[0]: [] for c in codes}
     for y2 in EIA_YEARS:

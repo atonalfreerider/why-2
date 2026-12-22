@@ -269,6 +269,11 @@ def mid(a, b):
     return a + (b - a) / 2
 
 
+# Amazon's yearly report filed on this day gives the quarters of 2011 and 2012 under each other's dates
+# (its quarters of "2011" are the filed quarters of 2012 and do not add up to 2011). Its quarters are not used.
+MISDATED = {(1018724, "2013-01-30")}
+
+
 def sec():
     for key, name, ciks, capex in FIRMS:
         facts = {}
@@ -278,6 +283,8 @@ def sec():
             for tax, tags in d.items():
                 for tag, body in tags.items():
                     for unit, fs in body["units"].items():
+                        fs = [f for f in fs if not ((cik, f["filed"]) in MISDATED and "start" in f and (
+                            datetime.date.fromisoformat(f["end"]) - datetime.date.fromisoformat(f["start"])).days <= 100)]
                         facts.setdefault(tax, {}).setdefault(tag, {"units": {}})["units"].setdefault(unit, []).extend(fs)
         url = "https://data.sec.gov/api/xbrl/companyfacts/CIK%010d.json" % ciks[0]
         wanted = ([] if key in NO_REVENUE else [("revenue", "Revenue", REVENUE)]) + ([("capex", "Capital spending", CAPEX)] if capex else [])
@@ -330,13 +337,13 @@ def census():
     def line(rows, qid):
         head = rows[0]
         row = next(r for r in rows[1:] if r.get("A") == qid and r.get("D") == "Yes")
-        pts = []
+        rounds = collections.defaultdict(list)
         for c, code in head.items():
             v = row.get(c, "")
             if code.isdigit() and v.endswith("%"):
                 d = start[code]
-                pts.append((round(d.year + (d.timetuple().tm_yday - 1) / 366, 4), float(v[:-1])))
-        return pts, row["B"]
+                rounds[month(d.year, d.month)].append(float(v[:-1]))
+        return [(t, sum(v) / len(v)) for t, v in rounds.items()], row["B"]
 
     for book_, qid, id, name, url, extra in [
             (old["National Estimates"], "7", "mind.us.ai_firms_old", "Firms using AI to make goods or services, US (first wording)",
@@ -348,7 +355,7 @@ def census():
         pts, question = line(book_, qid)
         add(id, name, "percent of firms", "share", "month", "mean", "more firms use it", pts,
             "US Census Bureau, Business Trends and Outlook Survey", url, "public domain",
-            "A round every two weeks, placed at its first day. %s Question: %s" % (extra, question[:200]))
+            "A round every two weeks; a month is the mean of the rounds that began in it. %s Question: %s" % (extra, question[:200]))
 
 
 PEW = "https://www.pewresearch.org/internet/2026/06/17/americans-and-ai-2026-chatbots-smart-devices-and-views-on-impact/"
@@ -415,10 +422,11 @@ def wikipedia():
     t = get("wiki_size.txt", url).decode()
     pts = []
     for y, v in re.findall(r"^\| (\d{4})-01-01 \|\| ([\d,]+) \|\|", t, re.M):
-        pts.append((int(y), int(v.replace(",", ""))))
+        pts.append((int(y) - 1, int(v.replace(",", ""))))  # counted on 1 January: the end of the year before
     pts = sorted(dict(reversed(pts)).items())  # the first table on the page is the article count
-    add("mind.world.wikipedia", "Articles in the English Wikipedia on 1 January", "articles", "amount", "year", "last",
-        "it grows", pts, "Wikipedia:Size of Wikipedia", url, "CC BY-SA 4.0")
+    add("mind.world.wikipedia", "Articles in the English Wikipedia at the end of the year", "articles", "amount", "year", "last",
+        "it grows", pts, "Wikipedia:Size of Wikipedia", url, "CC BY-SA 4.0",
+        "The count of 1 January, placed in the year that ended the day before.")
 
 
 def billionaires():
@@ -438,9 +446,9 @@ def models():
     n = collections.Counter(r["Publication date"][:7] for r in rows if re.match(r"\d{4}-\d\d", r["Publication date"]))
     pts = [(month(y, m), n.get("%d-%02d" % (y, m), 0)) for y in range(2000, 2027) for m in range(1, 13)
            if (y, m) <= (2026, 11)]
-    add("mind.world.ai_models", "Notable new AI models a month", "models", "amount", "month", "sum", "more appear", pts,
+    add("mind.world.ai_models", "Notable new AI models a month", "models", "plain", "month", "sum", "more appear", pts,
         "Epoch AI, notable AI models", url, "CC BY 4.0",
-        "From 2000. A month with none is a true nought (so take logs of year sums, not of months). "
+        "From 2000. A month with none is a true nought, so the kind is plain (an amount cannot be nought). "
         "The list runs behind: recent months will still grow.")
 
 

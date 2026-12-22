@@ -1032,12 +1032,17 @@ namespace Why.Causes
             }
             else if (!clock && inside.y < -0.7f)
             {
-                // under the axis, on the first row that has room; at the screen's edge it leans away from it
+                // under the axis, on the first row that has room, a little aside before one row lower; at the screen's edge it
+                // leans away from it
                 int edge = Edge(p);
                 float x = edge == 1 ? -9 : edge == 2 ? 9 : 0;
                 if (edge > 0) label.Align = edge == 1 ? TextAlignmentOptions.Left : TextAlignmentOptions.Right;
                 label.PixelOffset = new Vector2(x, -52);
-                label.Fallbacks = new[] { new Vector2(x, -74), new Vector2(x, -96), new Vector2(x, -118) };
+                label.Fallbacks = new[]
+                {
+                    new Vector2(x - 22, -52), new Vector2(x + 22, -52), new Vector2(x, -74), new Vector2(x - 22, -74), new Vector2(x + 22, -74),
+                    new Vector2(x, -96), new Vector2(x, -118)
+                };
             }
             else
             {

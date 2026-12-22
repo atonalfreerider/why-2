@@ -106,6 +106,9 @@ namespace Why
         /// <summary>The target's height (data units) of a <see cref="PortraitFraming.Narrow"/> view on a portrait screen, whose key stands higher (NaN: <see cref="TargetY"/>).</summary>
         public float NarrowTargetY = float.NaN;
 
+        /// <summary>The scale of heights of a <see cref="PortraitFraming.Narrow"/> view on a portrait screen, whose title takes more room (0: <see cref="YScale"/>).</summary>
+        public float NarrowYScale;
+
         /// <summary>For polar presets: the arc the camera looks at (0.5 = 12 o'clock); &lt;0 = whole clock.</summary>
         public float PolarArc = -1;
 
@@ -172,7 +175,7 @@ namespace Why
             {
                 // the stretch of time the landscape view shows, squeezed into the portrait width
                 float narrow = Length * Mathf.Min(1f, NarrowExtent() / LandscapeExtent());
-                return WarpState.Window(YaOld, YaNew, LogOffset, narrow, 1, RhoScale, YScale * NarrowHeight);
+                return WarpState.Window(YaOld, YaNew, LogOffset, narrow, 1, RhoScale, (NarrowYScale > 0 ? NarrowYScale : YScale) * NarrowHeight);
             }
 
             return WarpState.Window(YaOld, YaNew, LogOffset, Length, 1, RhoScale, YScale);
@@ -476,7 +479,7 @@ namespace Why
                     Id = "footprint", Title = "Human footprint",
                     Subtitle = "People above the life they farm, above the matter they dig \u00B7 each against its size today",
                     Key = KeyCode.Alpha9, YaOld = Ya(-3100), YaNew = 0, LogOffset = 160, Length = 12f, YScale = 6f,
-                    TargetRho = 0.25f, TargetY = 0.36f, NarrowTargetY = 0.31f, Pitch = 4, Distance = 9.6f, YawOffset = -15, TargetYear = 1590,
+                    TargetRho = 0.25f, TargetY = 0.36f, NarrowTargetY = 0.344f, NarrowYScale = 5.4f, Pitch = 4, Distance = 9.6f, YawOffset = -15, TargetYear = 1590,
                     Portrait = PortraitFraming.Narrow
                 },
                 new ViewPreset

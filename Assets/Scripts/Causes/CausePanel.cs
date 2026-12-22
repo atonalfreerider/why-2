@@ -57,6 +57,7 @@ namespace Why.Causes
         TextMeshProUGUI title, date, blurb, why, then, nobody, judged, backTo, onTo, backLabel;
         HoldRelay back, on;
         TextMeshProUGUI captionText, startText, startWay;
+        Vector2 middleRow;
         Image startRim;
         UiFade cardFade, walkFade, startFade, captionFade;
         TurningPoint captionOf;
@@ -581,19 +582,23 @@ namespace Why.Causes
                 captionText.text = OnClock(p) ? CausesLayer.Wrap(p.Name, 12) : p.Name;
                 if (captionDated && p.YearsAgo > 0) captionText.text += "\n<size=14><color=#" + UiFactory.Hex(GraphStyle.TextDim) + ">" + p.When + "</color></size>";
                 captionText.color = Color.Lerp(Color.white, GraphStyle.Level(p.Level), 0.25f);
-                caption.sizeDelta = HudKit.Measure(captionText, captionText.text) + new Vector2(14, 6);
+                captionText.fontSize = OnClock(p) ? 14 : 16; // on the clock it stands between dates
+                caption.sizeDelta = HudKit.Measure(captionText, captionText.text) + (OnClock(p) ? new Vector2(6, 4) : new Vector2(14, 6));
             }
 
             captionFade.Show(show);
             captionFade.Tick(dt);
 
-            // under the pointer the labels around make room for it; for the light that passes they stay where they are
-            bool room = show && captionDated;
-            if (captionRoom.gameObject.activeSelf != room) captionRoom.gameObject.SetActive(room);
+            // under the pointer the labels around make room for it; for the light that passes they stay where they are, but on an
+            // upright screen, where a name is as wide as the clock's face, no date ever stands in the row across its middle
+            Vector2 middle = (Vector2)root.Rig.Cam.WorldToScreenPoint(Vector3.zero) / UiFactory.CanvasScale;
+            bool face = middle.y > MiddleFoot, asked = show && captionDated;
+            bool row = !asked && face && ScreenLayout.IsPortrait && here && !Open && GraphWarp.Current.Unroll < 0.02f && !root.Rig.Flying;
+            if (captionRoom.gameObject.activeSelf != (asked || row)) captionRoom.gameObject.SetActive(asked || row);
+            if (row) captionRoom.Place(Vector2.zero, new Vector2(0.5f, 0.5f), middle, MiddleRow());
             if (captionFade.Alpha <= 0 || captionOf == null) return;
             caption.anchorMin = caption.anchorMax = Vector2.zero;
-            Vector2 middle = (Vector2)root.Rig.Cam.WorldToScreenPoint(Vector3.zero) / UiFactory.CanvasScale;
-            if (OnClock(captionOf) && middle.y > MiddleFoot)
+            if (OnClock(captionOf) && face)
             {
                 caption.pivot = new Vector2(0.5f, 0.5f);
                 caption.anchoredPosition = middle;
@@ -613,7 +618,23 @@ namespace Why.Causes
                 caption.anchoredPosition = layer.ScreenOf(captionOf) / UiFactory.CanvasScale + new Vector2(-54, 0);
             }
 
-            captionRoom.Place(Vector2.zero, caption.pivot, caption.anchoredPosition, caption.sizeDelta);
+            if (asked) captionRoom.Place(Vector2.zero, caption.pivot, caption.anchoredPosition, caption.sizeDelta);
+        }
+
+        /// <summary>One line as wide as the widest name the light can reach on the clock.</summary>
+        Vector2 MiddleRow()
+        {
+            if (middleRow.x > 0) return middleRow;
+            float size = captionText.fontSize;
+            captionText.fontSize = 14;
+            foreach (TurningPoint p in layer.Web.Points)
+            {
+                if (OnClock(p)) middleRow = Vector2.Max(middleRow, new Vector2(HudKit.Measure(captionText, CausesLayer.Wrap(p.Name, 12)).x, 0));
+            }
+
+            middleRow = new Vector2(middleRow.x + 4, HudKit.Measure(captionText, "Fire").y);
+            captionText.fontSize = size;
+            return middleRow;
         }
 
         static bool OnClock(TurningPoint p) => p.YearsAgo > GraphWarp.BasePath.HandoffYearsAgo;

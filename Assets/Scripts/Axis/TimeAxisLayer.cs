@@ -74,6 +74,12 @@ namespace Why.Axis
         const float BeaconPulse = 0.2f;
 
         /// <summary>
+        /// The beacon's upper part is a line of its own, from just over the people of the human footprint: that view stretches
+        /// heights sixfold, and there the line would run on through the buttons at the top of the screen.
+        /// </summary>
+        const float BeaconSplit = GraphStyle.HumansY + 0.13f;
+
+        /// <summary>
         /// The plate behind the beacon's "Now" (the present edge's plates, BandAnnotations): the label stands at the bright end
         /// of the human stream, whose lines and bloom otherwise swallow its first letter.
         /// </summary>
@@ -92,7 +98,8 @@ namespace Why.Axis
 
         public override int Order => 1;
 
-        LineMeshBuilder lines;
+        LineMeshBuilder lines, high;
+        MeshRenderer highView;
         DynamicLineMesh tickMesh;
         Material material;
 
@@ -118,6 +125,7 @@ namespace Why.Axis
             Stopwatch sw = Stopwatch.StartNew();
 
             lines = new LineMeshBuilder(2048);
+            high = new LineMeshBuilder(16);
             BuildRing();
             BuildSeam();
             BuildBeacon(ctx);
@@ -172,16 +180,18 @@ namespace Why.Axis
         void BuildBeacon(GraphContext ctx)
         {
             float u = DeepTime.NowArc;
-            float[] ys = { AxisY, GraphStyle.LifeY, GraphStyle.HumansY, GraphStyle.HumansY + GraphStyle.SmvHeight, BeaconTop };
-            float[] alphas = { 0.45f, 0.65f, 0.8f, 1f, 1f };
-            List<LinePoint> pts = new List<LinePoint>(ys.Length);
+            float[] ys = { AxisY, GraphStyle.LifeY, GraphStyle.HumansY, BeaconSplit, GraphStyle.HumansY + GraphStyle.SmvHeight, BeaconTop };
+            float[] alphas = { 0.45f, 0.65f, 0.8f, 0.9f, 1f, 1f };
+            List<LinePoint> pts = new List<LinePoint>(ys.Length), top = new List<LinePoint>(ys.Length);
             for (int i = 0; i < ys.Length; i++)
             {
-                pts.Add(new LinePoint(new Vector3(u, ys[i], 0), Tint(Color.white, alphas[i]), 1.6f, 0.002f,
-                    BeaconIntensity));
+                LinePoint p = new LinePoint(new Vector3(u, ys[i], 0), Tint(Color.white, alphas[i]), 1.6f, 0.002f, BeaconIntensity);
+                if (ys[i] <= BeaconSplit) pts.Add(p);
+                if (ys[i] >= BeaconSplit) top.Add(p);
             }
 
             lines.AddPolyline(pts, GraphIds.None, BeaconPulse);
+            high.AddPolyline(top, GraphIds.None, BeaconPulse);
 
             Color32 notch = Tint(Color.white, 0.8f);
             foreach (float y in new[] { GraphStyle.MatterY, GraphStyle.LifeY, GraphStyle.HumansY })
@@ -307,8 +317,9 @@ namespace Why.Axis
             if (lines == null || tickMesh == null) return;
             material = GraphMaterials.Line(Color.white, 1f, GraphMaterials.QueueOverlay - 10, true, 0f, 1f);
             AddMesh("TimeAxis", lines.ToMesh("TimeAxis"), material);
+            highView = AddMesh("NowHigh", high.ToMesh("NowHigh"), material);
             AddMesh("TimeTicks", tickMesh.CreateMesh("TimeTicks"), material);
-            lines = null;
+            lines = high = null;
         }
 
         // --- per view ---------------------------------------------------------------------------------
@@ -322,6 +333,9 @@ namespace Why.Axis
                 appliedAlpha = SceneAlpha;
                 GraphMaterials.SetAlpha(material, appliedAlpha);
             }
+
+            bool stretched = GraphWarp.Current.YScale > 4;
+            if (highView != null && highView.enabled == stretched) highView.enabled = !stretched;
 
             int width = Screen.width, height = Screen.height;
             if (rig.Version == lastCam && GraphWarp.Version == lastWarp && width == lastWidth && height == lastHeight)

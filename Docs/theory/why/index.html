@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why things change</title>
+<meta name="claude:search" content="An illustrated explainer of a theory of change across matter, life and mind: four kinds of cause, rules that can lose with the chance given to each, agents that trade with agents, who climbs, three roads to 2035 for machines that think, and how a forecast is made. Three stacked red, green and blue slabs on a dark or white page.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#07080c);--panel:light-dark(#f1f1f4,#10131b);--ink:light-dark(#14151a,#f1f2f6);--soft:light-dark(#555a66,#a3a9b8);--rule:light-dark(#d5d7de,#262b38);
+--matter:light-dark(#d3231f,#ff4b3e);--life:light-dark(#14862f,#35c75a);--mind:light-dark(#2457d6,#5b93ff);--hush:light-dark(#b9bdc9,#434a5b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1180px;margin:auto;padding:30px 18px 90px}
+h1{font-size:clamp(34px,5.4vw,54px);line-height:1.05;margin:0 0 12px;font-weight:600;letter-spacing:-.02em}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:72px 0 10px;font-weight:600;max-width:30ch}
+h3{font-size:19px;line-height:1.25;margin:0 0 6px;font-weight:600}
+p{max-width:66ch;margin:0 0 14px}.lead{font-size:20px;color:var(--soft);max-width:60ch}small,.small{font-size:14px;color:var(--soft)}
+a{color:inherit}svg{display:block;width:100%;height:auto}svg text{font:15px "Space Grotesk",system-ui,sans-serif;fill:var(--ink)}svg .s{fill:var(--soft);font-size:13.5px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 44px}.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 30px;margin:18px 0}
+.four>div,.two>div{border-top:2px solid var(--rule);padding-top:12px}
+button{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:8px;min-height:44px;padding:8px 14px;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--ink)}:focus-visible{outline:2px solid var(--mind);outline-offset:2px}
+.pick{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 4px}
+.rule{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:4px 30px;border-bottom:1px solid var(--rule);padding:16px 0}
+.rule details{grid-column:1/-1;font-size:15px;color:var(--soft)}.rule summary{cursor:pointer;min-height:28px}
+.bar{height:12px;background:var(--panel);position:relative;margin:7px 0 5px}.bar i{position:absolute;inset:0 auto 0 0;background:var(--mind)}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 34px;margin:22px 0 26px}.big b{display:block;font-size:42px;line-height:1.05;font-weight:600;letter-spacing:-.02em}
+ol{padding-left:22px;max-width:70ch}li{margin:0 0 8px}
+table{border-collapse:collapse;width:100%;font-size:15px;max-width:900px}th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}th{font-weight:600;color:var(--soft)}tr:last-child td{font-weight:600}
+.narrow{display:none}
+@media(max-width:700px){.narrow{display:grid;gap:12px;margin:10px 0 16px}.narrow b{display:block;font-size:18px}svg text{font-size:27px}svg .s{font-size:24px}svg .wide{display:none}}
+@media(max-width:820px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.big{grid-template-columns:minmax(0,1fr)}.rule{grid-template-columns:minmax(0,1fr)}table{font-size:13.5px}th,td{padding:8px 5px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap">
+</head>
+<body>
+<main>
+<h1>Why things change</h1>
+<p class="lead">What lies below limits how much is possible. What lies above chooses among the possible things. And when one thing becomes cheap, value often moves to something beside it that is still scarce.</p>
+<svg id="tiers" viewBox="0 0 1140 560" role="img" aria-label="Three slabs, one on another: matter below, life in the middle, mind above. Limits go up, choices go down, pushes come from the side."></svg>
+<div class="narrow" id="tiersWords"></div>
+<p class="small">A guess, not a finding. The table of tiers and all sources stand in THEORY-3.md of the project.</p>
+
+<h2>Four kinds of cause</h2>
+<p>An answer with only one of them explains less than it seems to. Try it on two cases.</p>
+<div class="pick" id="cases"></div>
+<div class="four" id="causes"></div>
+
+<h2>Rules that can lose</h2>
+<p>Each has somebody who counts and a day on which it is settled. The bar is the chance I gave it beforehand, on 22 December 2026.</p>
+<div id="rules"></div>
+
+<h2>What the first two rules showed</h2>
+<div class="two"><div><h3>What lasts is slow</h3><p>Next year goes on from where it stands, at four fifths of its usual pace. What the last year brought adds nothing. What was special about it was mostly luck.</p></div>
+<div><h3>A pace never sees a break</h3><p>In calm years 85 to 90 of 100 values fell where they should. In 2009, 2020 and 2021 about half did.</p></div>
+<div><h3>Reasons have not earned their place yet</h3><p>26 causes, written down beforehand, made forecasts 2 of 100 better. Chance alone could do that. At one year's distance most of them are already in the pace or in the price.</p></div>
+<div><h3>Matter and life told mainly how rich a country is</h3><p>They helped to foresee a country's mind ten years on, not the reverse. Once its output is known, nothing of that is left.</p></div></div>
+<p style="margin-top:18px">All 195 lines and their forecasts for 2027 are on the page <a href="https://claude.ai/artifact/36mo7duEjMKH52MsebmYb2">One year ahead</a>.</p>
+
+<h2>Agents who trade with agents</h2>
+<div class="big"><div><b>under 0.5%</b><small>of orders completed by an agent, Black Friday to Cyber Monday 2026, on one large payment network (Adyen)</small></div><div><b>+91%</b><small>visits sent by AI to American shops on Cyber Monday 2026 (Adobe)</small></div><div><b>$2.68</b><small>more for the seller with the stronger agent, where the middle price was $12: one trial, 69 people of one firm (Anthropic), not repeated by others</small></div></div>
+<p>There are firms because asking, comparing, bargaining and signing cost something. Agents may cheapen all four. Then:</p>
+<ol><li><strong>The first answer wins.</strong> In one simulator 60 to 100 times of 100. Speed counted for far more than quality.</li><li><strong>Signs lose worth.</strong> When good letters cost nothing, they open fewer doors.</li><li><strong>Prices drift up</strong> where few sell and all let software set them: at German petrol stations margins rose by 15 of 100, by 38 where both of two used it.</li><li><strong>Whoever's agent knows what they want, gains.</strong> In a trial with books, 85 of 100 of what was lost was lost because the agent did not know its owner's wishes.</li><li><strong>Whether firms shrink or grow is open.</strong> Dealing with outsiders gets cheaper, and so does running things inside.</li></ol>
+
+<h2>Who climbs</h2>
+<div class="two"><div><h3>What could lift</h3><p>With the tool in hand the gap in a set task closes; much of it opens again without the tool. One person can run what took a firm: 32 million American firms had no staff in 2024, up 5 of 100. How much of that is AI's nobody knows.</p></div>
+<div><h3>What could push down</h3><p>The young in exposed work are hired less: 19 of 100 behind others of their age in one count, no trace in another, nothing above 2 of 100 in Denmark. And the spread grows among those who dare.</p></div></div>
+<p style="margin-top:20px"><strong>Simulated:</strong> 4,000 people, ten years, with and without the tools. No forecast and no evidence; it shows what would decide the matter.</p>
+<table><thead><tr><th>Change, points of 100</th><th>Poorest who climb</th><th>Top's income</th><th>Top's share of being seen</th></tr></thead><tbody id="ladder"></tbody></table>
+<p style="margin-top:16px">At the bottom the five nearly cancel. At the top they do not: when everybody's agent compares many offers, everybody finds the same few. So watch four things: how much set work remains, whether good agents are free, whether agents choose by name or by fit, and who owns the machines.</p>
+
+<h2>Three roads to 2035 for machines that think</h2>
+<svg id="roads" viewBox="0 0 1140 470" role="img" aria-label="Three roads of planks leave today: held back 35 of 100, like electricity 55, runs away 10. The broader, the likelier."></svg>
+<div class="narrow" id="roadsWords"></div>
+<p class="small">The broader the road, the likelier. The odds are my judgement, not a calculation. Written by a model of Anthropic, a firm that gains if the second or third road comes.</p>
+<div class="two"><div><h3>What to look for in 2027</h3><p>How many working hours a machine touches: 6 of 100 today. Under 10 speaks for the first road, 10 to 25 for the second, more for the third. And output per hour: under 2 of 100 more, 2 to 4, above 5.</p></div>
+<div><h3>What stays scarce when thinking gets cheap</h3><p>Power and lines to the grid; chips and memory; trust and attention, which has 24 hours a day; permission; hands that care and build; the right to decide and to own.</p></div></div>
+
+<h2>How a forecast is made</h2>
+<ol><li><strong>Count what is already there.</strong> Most workers of 2045 are born. This is the surest part.</li><li><strong>Weigh the pace:</strong> four fifths of the usual one.</li><li><strong>Name the limit</strong> that may be met first, as a reason and not as a number.</li><li><strong>Add only causes that helped on the past.</strong> So far that is none.</li><li><strong>Give a range that was checked on the past,</strong> and say how often things fell outside.</li><li><strong>Set it beside the simplest guess and the professionals.</strong> The mean of pace and people did better than those people on five of eight lines.</li><li><strong>Come back when the year is over,</strong> and tell the misses first.</li></ol>
+</main>
+<script>
+{
+const $ = i => document.getElementById(i), N = 'http://www.w3.org/2000/svg';
+const S = (p, t, a, x) => { const e = document.createElementNS(N, t); for (const k in a) e.setAttribute(k, a[k]); if (x != null) e.textContent = x; p.append(e); return e; };
+const H = (p, t, x, c) => { const e = document.createElement(t); if (x != null) e.textContent = x; if (c) e.className = c; p.append(e); return e; };
+const P = a => a.map(q => q.join(',')).join(' ');
+
+// three slabs, cut from facets
+const T = [['mind', 'Mind', 'attention, money, ideas', 'copies ideas and programs: at once', 'learns by trying in the head first'], ['life', 'Life', 'food, young', 'copies genes: a generation', 'learns by dying: what fits is left'], ['matter', 'Matter', 'energy, stuff', 'copies nothing', 'mines, dams, lines: 40 years and more']];
+const s = $('tiers');
+T.forEach(([k, name, flow, a, b], i) => {
+  const y = 120 + i * 160, w = 250 + i * 70, x = 460, c = `var(--${k})`, top = [[x - w, y], [x - w * .45, y - 46], [x + w * .5, y - 52], [x + w, y - 6], [x + w * .42, y + 40], [x - w * .5, y + 44]], m = [x - w * .08, y - 8];
+  top.forEach((q, j) => S(s, 'polygon', { points: P([q, top[(j + 1) % 6], m]), fill: c, opacity: [.62, .5, .7, .86, 1, .78][j] }));
+  const low = [top[0], top[5], top[4], top[3]];
+  low.slice(0, 3).forEach((q, j) => S(s, 'polygon', { points: P([q, low[j + 1], [low[j + 1][0], low[j + 1][1] + 26], [q[0], q[1] + 26]]), fill: c, opacity: [.34, .42, .28][j] }));
+  S(s, 'text', { x: 885, y: y - 26, class: 'wide', style: `font-size:24px;font-weight:600;fill:${c}` }, name);
+  S(s, 'text', { x: 885, y: y - 3, class: 'wide' }, flow); S(s, 'text', { x: 885, y: y + 18, class: 's wide' }, a); S(s, 'text', { x: 885, y: y + 37, class: 's wide' }, b);
+  const d = H($('tiersWords'), 'div'), h = H(d, 'b', name); h.style.color = c; H(d, 'span', `${flow}; ${a}; ${b}`);
+});
+const arrow = (x, y1, y2, up) => { S(s, 'path', { d: `M${x} ${y1}V${y2}`, stroke: 'var(--ink)', 'stroke-width': 3, fill: 'none' }); S(s, 'polygon', { points: P([[x - 9, y2], [x + 9, y2], [x, y2 + (up ? -16 : 16)]]), fill: 'var(--ink)' }); };
+arrow(60, 480, 110, true); S(s, 'text', { x: 24, y: 80, style: 'font-weight:600' }, 'Limits go up'); 
+arrow(690, 54, 150 - 8, false); S(s, 'text', { x: 600, y: 40, style: 'font-weight:600' }, 'Choices go down');
+S(s, 'polygon', { points: P([[20, 545], [150, 520], [128, 508], [215, 488], [160, 530], [180, 538]]), fill: 'var(--soft)' }); S(s, 'text', { x: 226, y: 540 }, 'A push breaks in from outside');
+
+const K = [['Limit', 'How much is possible. Slow; well foreseen, if one counts what is built or born.'], ['Pace', 'Goes on because it went on. Years to decades; the lasting part can be foreseen.'], ['Choice', 'What the possible is used for. Fast; better foreseen in the mass than one by one.'], ['Push', 'Breaks in from outside. At once; hardly when, better what then falls.']];
+const C = { 'Why did solar power take off?': ['Sun, sand and land enough.', 'Its price had fallen steeply over forty years, as more was made.', 'Germany paid for early roofs, China built the factories.', 'The gas shock of 2022 made buyers hurry.'],
+  'Why machines that think, and why now?': ['A power line takes five to ten years, a gas turbine about five. Here it may be held back.', 'The price of a given ability falls about 13 times a year.', 'Five firms spend some $800 billion in 2026 on building for it.', 'None so far. A closed strait between chip makers and buyers would be one.'] };
+const show = q => { $('causes').replaceChildren(); K.forEach(([n, d], i) => { const b = H($('causes'), 'div'); H(b, 'h3', n); H(b, 'p', C[q][i]); H(b, 'small', d); }); [...$('cases').children].forEach(b => b.setAttribute('aria-pressed', b.textContent === q)); };
+Object.keys(C).forEach(q => H($('cases'), 'button', q).addEventListener('click', () => show(q))); show(Object.keys(C)[0]);
+
+const R = [
+['The lower helps to foresee the upper, and more so the further one looks', 40, 'Settled: stands by the letter', 'Energy, warmth, births and health helped to foresee output and knowledge ten years on, not the reverse. With a country\'s output known, nothing is left. So we do not lean on it.'],
+['A pace is part lasting, part luck', 60, 'Settled: stands', 'Off by 0.93 of a usual year\'s change on 185 lines and 46 years, the best simple guess by 1.02. One number does as well as our forty-four.'],
+['What is made in great numbers gets cheaper, at a pace of its own', 65, 'December 2027 and 2028', 'Loses if solar modules or battery packs cost more in 2027 than in 2025, after inflation. Against it now: packs rose 5 of 100 in 2026.'],
+['The part that did not get faster holds the whole back, and value moves to it', 75, 'Early 2028', 'Loses if in 2027 the price of a fixed ability of thinking machines falls threefold and yet SK Hynix, TSMC and NVIDIA all keep less of each dollar than the year before.'],
+['Finding goes before paying: machines take over the search long before people hand them the purse', 70, 'December 2027', 'Loses if more than 1 of 100 orders between Black Friday and Cyber Monday 2027 are completed by an agent, by Adyen\'s own count.'],
+['A tool lifts those behind where the task is set, and those ahead where one must choose the task', 60, 'End of 2027', 'Loses if among the trials of 2027 that report both ends, most set tasks widen the gap, or most open ones narrow it. At best a tendency.'],
+['A sign that anybody can make tells less', 80, 'End of 2027', 'Loses if a study of 2027 finds letters written with help tied to answers as closely as before 2023.']];
+R.forEach(([t, c, d, w]) => { const r = H($('rules'), 'div', null, 'rule'); H(r, 'h3', t); const b = H(r, 'div'), g = H(b, 'div', null, 'bar'); H(g, 'i').style.width = c + '%'; H(b, 'small', `${c} of 100 · ${d}`); const e = H(r, 'details'); H(e, 'summary', d.startsWith('Settled') ? 'What came out' : 'When it loses'); H(e, 'p', w); });
+
+[['The tool closes a third of the gap in set work', '+2.5', '−0.2', '0'], ['The same, but those higher up use it more', '+1.8', '−0.2', '0'], ['Agents look at 20 offers, not 3', '+0.5', '+13', '+53'], ['The stronger agent gets the better price, and money buys it', '−1.7', '+0.5', '0'], ['Owners of the machines get 3 points more', '−0.9', '+0.2', '0'], ['All five', '+0.1', '+13', '+54']].forEach(q => { const r = H($('ladder'), 'tr'); q.forEach(c => H(r, 'td', c)); });
+
+// three roads of planks; breadth is the chance, planks come apart with the years
+const r = $('roads'), roads = [[10, -150, 'Runs away', '10 of 100. Machines make the machines that think.', 'Growth above 30% needs most tasks done by machines.'], [55, 10, 'Like electricity or the computer', '55 of 100. Slow at first, then half a point to', 'one and a half more growth a year, for ten years.'], [35, 170, 'Held back', '35 of 100. The part that did not get faster decides.', 'Output 1 to 2 of 100 higher after ten years.']];
+S(r, 'polygon', { points: P([[30, 190], [78, 165], [104, 212], [84, 268], [34, 262], [14, 226]]), fill: 'var(--mind)' }); S(r, 'polygon', { points: P([[78, 165], [104, 212], [60, 218]]), fill: 'var(--bg)', opacity: .3 }); S(r, 'polygon', { points: P([[14, 226], [60, 218], [34, 262]]), fill: 'var(--bg)', opacity: .18 });
+roads.forEach(([p, dy, name, a, b]) => {
+  const n = 13, at = u => [130 + 560 * u, 218 + dy * (u * u * (3 - 2 * u))];
+  for (let i = 0; i < n; i++) { const u = i / n, g = .10 + .5 * u, [x1, y1] = at(u), [x2, y2] = at(u + (1 - g) / n), h = (p * 1.35 + 5) / 2 * (i ? 1 : .8), k = (i % 2 ? 1 : -1) * 5 * u;
+    S(r, 'polygon', { points: P([[x1 + 4, y1 - h + k], [x2 + 4, y2 - h - k], [x2 - 4, y2 + h - k], [x1 - 4, y1 + h + k]]), fill: 'var(--mind)', opacity: (1 - .6 * u) * (i % 3 === 1 ? .8 : 1) }); }
+  const y = 218 + dy; S(r, 'text', { x: 730, y: y - 18, class: 'wide', style: 'font-size:19px;font-weight:600' }, name); S(r, 'text', { x: 730, y: y + 6, class: 'wide' }, a); S(r, 'text', { x: 730, y: y + 26, class: 's wide' }, b);
+  const d = H($('roadsWords'), 'div'); H(d, 'b', name); H(d, 'span', a + ' ' + b);
+});
+S(r, 'text', { x: 22, y: 300, class: 's' }, 'today'); S(r, 'text', { x: 640, y: 455, class: 's' }, '2035');
+const m = matchMedia('(max-width:700px)'), fit = () => { s.setAttribute('viewBox', m.matches ? '0 0 870 560' : '0 0 1140 560'); r.setAttribute('viewBox', m.matches ? '0 0 720 470' : '0 0 1140 470'); }; m.addEventListener('change', fit); fit();
+}
+</script>
+</body>
+</html>

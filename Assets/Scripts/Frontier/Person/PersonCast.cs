@@ -573,6 +573,16 @@ namespace Why.Frontier
         /// <summary>Somebody waits for their place; and for whose of two.</summary>
         public bool Queue => waits[0] > 0.01f;
 
+        /// <summary>For words that must not lie on them: everyone else who stands by, where and how large; false if the i-th is not here just now.</summary>
+        internal const int Bystanders = Payers + Waiting + Working;
+
+        internal bool By(int i, out Vector3 at, out float size)
+        {
+            PersonFigure f = i < Payers ? payers[i] : i < Payers + Waiting ? waiting[i - Payers] : working[i - Payers - Waiting];
+            (at, size) = f == null ? (default, 0f) : (f.Place, f.Size);
+            return f != null && f.Shown;
+        }
+
         public int Line { get; private set; }
 
         /// <summary>The head of each who waits; false for one who does not stand there.</summary>

@@ -43,7 +43,7 @@ namespace Why.Frontier
         const string Small = "\n<size=84%>" + Soft, Soft = "<alpha=#CC>";
 
         /// <summary>On a screen held upright: where the dark begins under the words at its head, and where it ends over those at its foot, units from the top and (below 0) from the bottom.</summary>
-        const float Head = 282, Foot = -320;
+        internal const float Head = 282, Foot = -320;
 
         /// <summary>Metres beyond the near bank at which the line of a year ends and the year is written.</summary>
         internal const float Past = 0.06f;
@@ -119,7 +119,7 @@ namespace Why.Frontier
         }
 
         /// <summary>About how many units of the interface the longest line of a text is broad.</summary>
-        static float Broad(string text, float size)
+        internal static float Broad(string text, float size)
         {
             float most = 0, now = 0, scale = 1;
             for (int i = 0; i < text.Length; i++)
@@ -401,16 +401,6 @@ namespace Why.Frontier
             left = l != null && l.Align == TextAlignmentOptions.Right;
             return l != null && !l.Hidden;
         }
-
-        /// <summary>Where the words about what may come are written, and half of their height in units of the interface; false while they are not.</summary>
-        internal bool May(out Vector3 world, out float half)
-        {
-            world = may.Data;
-            half = mayHigh / 2;
-            return !may.Hidden;
-        }
-
-        internal TextAlignmentOptions MayAlign => may.Align;
 
         /// <summary>Where the light of an output stands: over the water, in the direction that is its own.</summary>
         public static Vector3 Light(int output)
@@ -730,7 +720,10 @@ namespace Why.Frontier
             if (power && !tall)
             {
                 Vector2 p = PersonRoot.Seen(new Vector3(column, 0, 1.9f));
-                under = Mathf.Max(p.x, 24 + Mathf.Max(stayWide, Mathf.Max(wears ? wearWide : 0, alike ? compareWide : 0)));
+                float widest = Mathf.Max(stayWide, Mathf.Max(wears ? wearWide : 0, alike ? compareWide : 0));
+                // those who wait for the place stand beside the river too: these words end well before the first of them
+                Rect line0 = Those(cast);
+                under = Mathf.Max(line0.width > 0 ? Mathf.Min(p.x, line0.xMin - 34) : p.x, 24 + widest);
                 top = Mathf.Max(150, p.y - stayHigh / 2);
                 float all = stayHigh + (wears ? wearHigh + 14 : 0) + (alike ? compareHigh + 14 : 0);
                 // beside the owner of a giant all is full: there they stand at the other edge; over any other owner they end before the ring round the head
@@ -777,7 +770,9 @@ namespace Why.Frontier
             // upright they come in at the left edge: their name stands over them there
             Put(causes, words && first && s.Work.Person && !owns && !asleep && !aside, tall ? s.You ? "What made\nyou" : "What made\nthem" : s.You ? CausesMine : Causes, tall ? PersonRoot.Spot(24, PersonRoot.Seen(new Vector3(-1.19f, 0.53f, 1.05f)).y - 80) : new Vector3(-2.43f, 0.22f, 0.92f), Vector2.zero);
             Side(may, aside ? TextAlignmentOptions.Right : tall ? TextAlignmentOptions.Left : TextAlignmentOptions.Center);
-            bool say = later && (first || ahead) && mayText != null;
+            // where helpers speak, what is counted of the ten years ahead steps back, and so do the small names in the sky
+            bool helpers = PersonAgents.Speaks;
+            bool say = later && (first || ahead) && mayText != null && !helpers;
             Vector3 over = default;
             if (!say) this.beside = 0;
             else if (tall) over = aside ? PersonRoot.Spot(-24, 612) : ahead ? PersonRoot.Spot(300, Foot - mayHigh / 2) : PersonRoot.Spot(Clear(s, asleep ? 24 : 210, Head + 48, mayWide, mayHigh, false), Head + 48);
@@ -797,12 +792,16 @@ namespace Why.Frontier
             // upright the path stands right over them: beside the head there is room
             Side(payer, tall ? TextAlignmentOptions.Left : TextAlignmentOptions.Center);
             Put(payer, asked && (!tall || s.River <= 0.45f), payerText, new Vector3(tall ? 0.16f : 0, tall ? 0.74f : s.River > 0.45f ? 0.98f : 0.90f, PersonRiver.Source), new Vector2(0, tall ? 0 : 12));
-            // they stand one behind the other, so there is dark only beside the first; upright that is the edge of the picture
-            Side(queue, tall ? TextAlignmentOptions.Center : TextAlignmentOptions.Right);
+            Side(queue, TextAlignmentOptions.Center);
             bool waits = asked && cast.Queue && !s.Pulled && !asleep && !owns;
+            // where they stand on the picture: what is said of them, and what stands beside the river, keeps clear of every one of them
+            Rect line = Those(cast);
             // upright a broad river fills the picture: those who wait beside it stand outside, and nothing is said of them
-            if (tall && waits) waits = PersonRoot.Seen(cast.Last).x > 24;
-            Put(queue, waits, queueText, !waits ? default : tall ? PersonRoot.Within(cast.Last, Broad(queueText ?? "", 15 * larger), 0.5f) : cast.Next + new Vector3(-0.16f, 0, 0), new Vector2(tall ? 0 : -6, tall ? 14 : 0));
+            if (tall && waits) waits = line.center.x > 24;
+            float says = Broad(queueText ?? "", 15 * larger);
+            // over all their heads, with dark between
+            Vector3 overThem = waits && line.width > 0 ? PersonRoot.Spot(Mathf.Clamp(line.center.x, says / 2 + 24, Mathf.Max(says / 2 + 24, PersonRoot.Width - says / 2 - 24)), line.yMin - 30 * larger) : default;
+            Put(queue, waits && line.width > 0, queueText, overThem, Vector2.zero);
             Side(wear, tall && owns ? TextAlignmentOptions.Left : TextAlignmentOptions.Right);
             Put(wear, wears, wearText, wears ? PersonRoot.Spot(under, top + stayHigh + 14 + wearHigh / 2) : default, Vector2.zero);
             Side(compare, !alone ? TextAlignmentOptions.Center : tall && owns ? TextAlignmentOptions.Left : TextAlignmentOptions.Right);
@@ -894,6 +893,22 @@ namespace Why.Frontier
 
         const string ChildText = "A child" + Small + "never paid,\nreaches furthest", Causes = "What made them" + Small + "luck, schooling, genes,\nparents, birthplace", CausesMine = "What made you" + Small + "luck, schooling, genes,\nparents, birthplace";
 
+        /// <summary>The part of the picture that those who wait for the place take up, units from the left and the top; empty where nobody does.</summary>
+        static Rect Those(PersonCast cast)
+        {
+            Rect all = default;
+            for (int k = 0; cast != null && cast.Queue && k < PersonCast.Waiting; k++)
+            {
+                if (!cast.Waits(k, out Vector3 top)) continue;
+                Vector2 a = PersonRoot.Seen(top);
+                float half = 0.36f * PersonRoot.PixelsPerMetre(top) / LabelSystem.UiScale;
+                Rect one = Rect.MinMaxRect(a.x - half, a.y, a.x + half, PersonRoot.Seen(new Vector3(top.x, -PersonLaw.Belt, top.z)).y);
+                all = all.width <= 0 ? one : Rect.MinMaxRect(Mathf.Min(all.xMin, one.xMin), Mathf.Min(all.yMin, one.yMin), Mathf.Max(all.xMax, one.xMax), Mathf.Max(all.yMax, one.yMax));
+            }
+
+            return all;
+        }
+
         /// <summary>Who they are: beside the head, where the dark is.</summary>
         void Who(PersonSelf s, PersonCast cast, bool on, float high)
         {
@@ -950,6 +965,8 @@ namespace Why.Frontier
             {
                 string id = PersonState.Net.Outputs[i].id;
                 bool kin = id == "kin-care", does = s.Does[i], near = i == PersonHandles.Over || i == PersonState.Touched, shown = ahead && (near || field != null && field.Moves(i) || id == s.Work.First) || first && does && !kin && Lit(id, s);
+                // while helpers speak only the name one reaches for comes forward; a child's words stand beside the child and stay
+                if (PersonAgents.Speaks && !near && !(kin && does)) shown = false;
                 LabelSpec l = outs[i];
                 l.Color = does || near ? Name : Quiet;
                 l.Priority = near ? 9 : does ? 6 : 4;

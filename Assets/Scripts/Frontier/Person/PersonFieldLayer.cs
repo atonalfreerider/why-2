@@ -182,6 +182,18 @@ namespace Why.Frontier
         internal static bool Says(LabelSpec s) => Now != null && Now.specs.Contains(s);
 
         /// <summary>The camera side end of the cut bar at 5, 10 or 20 years (0 to 2), where its year is written; of the one (0) or of the one beside them (1).</summary>
+        /// <summary>For words that must not lie on a road: a place on one of the roads of what may come, so far ahead, and half its breadth; false where that road is not there.</summary>
+        internal bool Road(int w, float ahead, out Vector3 at, out float half)
+        {
+            Field f = fields[0];
+            at = default;
+            half = 0;
+            if (f.Version == 0 || hidden || f.Roads.Table[w * PersonRoads.Per] == Vector4.zero) return false;
+            f.Roads.At(w, ahead, out at, out half);
+            at += f.Origin;
+            return true;
+        }
+
         public Vector3 YearEnd(int which, int i)
         {
             Field f = fields[which];

@@ -96,6 +96,8 @@ Shader "Why/PnAgent"
                 float3 eye = _WorldSpaceCameraPos, n = WhyFacetNormal(i.at, eye);
                 float tone = WhyFacetTone(n, i.at, eye, i.second.w, 0.7);
                 float edge = WhyFacetEdge(i.first.xyz, i.second.xyz, 1.6, 0.12);
+                // the thing they make is a body like any other: lit on its faces, its edges quiet
+                if (i.first.w > 0.2) return half4(WhyFacetLight(i.colour.rgb, 0.30 + 1.15 * tone, edge * 0.8, 0.12) * i.colour.a, 1);
                 // a splinter carries its own light, so that it is seen small: the face at least, and the lit edge white at its heart
                 float3 c = WhyFacetLight(i.colour.rgb, 0.42 + 1.35 * tone, edge * 1.4, 0.35) + float3(0.75, 0.86, 1.0) * (edge * edge);
                 return half4(c * i.colour.a, 1);

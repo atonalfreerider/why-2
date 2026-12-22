@@ -160,6 +160,8 @@ namespace Why.Frontier
                 return;
             }
 
+            // beside a person the crowns keep one look, whatever was asked there or before: the lights of people at work belong to the Tree alone
+            if (PersonState.Self != null && PersonRoot.Stage != null && PersonRoot.Stage.gameObject.activeSelf && !PersonRoot.Leaving) Asked = false;
             bool alone = ChainState.Main == null && ChainState.Land < 0 && ChainState.Shock == null && ChainScene.Now == Scene.None && !FrontierWalk.Running;
             Forward = Mathf.MoveTowards(Forward, Asked && alone && FrontierState.Lens == Lens.People ? 1 : 0, 1.2f * GraphTime.Delta);
             Shader.SetGlobalVector(FolkId, new Vector4((float)Each, Mathf.SmoothStep(0, 1, Forward), 0, 0));

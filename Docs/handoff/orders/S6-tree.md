@@ -1,6 +1,6 @@
 # S6: the Tree, cut like a crystal
 
-From track 1, 22 December 2026 · for track 2 · open. Common rules: [S-common.md](S-common.md), [../forms.md](../forms.md).
+From track 1, 22 December 2026 · for track 2 · done. Common rules: [S-common.md](S-common.md), [../forms.md](../forms.md).
 
 **What is there.** `Frontier/Chain/`: limbs are tubes (`ChWood.shader`, bark strands `ChSap.hlsl`), leaves small discs and blades (`ChLeaf.shader`, `WhyLeaf.hlsl`), pads have a dark hull (`ChHollow.shader`, `ChainLeavesLayer.Hollows`), roots, ground line, the golden ring, moats. The owner likes the Tree and made it the default picture; now it is to look "more digital, simple aesthetic and more accented polygonal". Its shape, its data and all names stay.
 
@@ -16,3 +16,8 @@ From track 1, 22 December 2026 · for track 2 · open. Common rules: [S-common.m
 **Yours:** `Assets/Scripts/Frontier/Chain/`, `Ch*.shader`, `ChSap.hlsl`, `WhyLeaf.hlsl`, `WhyChain.hlsl`.
 **Pictures:** `Tools/look/lists/tree.txt`, `mode=why`, `node=nvidia`, `node=hospitals`, `stop=TWN`, `year=1929`, `mode=next`, a person with the Tree behind; crops at 100 percent; a film of the opening and of a flight into NVIDIA.
 **Good enough:** side by side with the old one, a stranger still says "a tree", and calls the new one sharper and calmer, not busier.
+
+## Answer
+
+Done on 22 December 2026 (`dd4c27b`, `b7eddab`, `9e3329f`, `53b8689`). Limbs of flat faces in the true shares of their work, shard leaves on cut domes, a ground of strata, a ring of straight pieces; the trees of what may come likewise.
+Thin: flame, gold of the ring and the motes are still soft; the scales of a moat keep thin stripes; far pads read as grain; payments fall while goods climb, as before.

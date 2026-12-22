@@ -1,6 +1,6 @@
 # S1: finish the compressor of space
 
-From track 1, 22 December 2026 · for track 2 · open. Common rules: [S-common.md](S-common.md), [../forms.md](../forms.md).
+From track 1, 22 December 2026 · for track 2 · done. Common rules: [S-common.md](S-common.md), [../forms.md](../forms.md).
 
 **What is there.** `Why/SpaceBlade` (`Assets/Resources/Shaders/WhySpaceBlade.shader`) with its mesh in `Assets/Scripts/Matter/ExpansionGridLayer.cs`: named sizes are blades that peel off our line and end in a tip, fins stand between them, facets run outward. The owner's words: "draw it and render it and three-dimensionally sculpt it more like a radial compressor with fan blades that peel off and scale. And then between each layer, there is however many orders of magnitude of space change. And this will be useful to appreciate the scale of the universe". The form is liked by track 1; keep it.
 
@@ -17,3 +17,8 @@ From track 1, 22 December 2026 · for track 2 · open. Common rules: [S-common.m
 **Yours:** `Assets/Scripts/Matter/{Expansion,Space}*.cs`, `WhySpace*.shader`, `WhySpace.hlsl`, `MatterScaleTests.cs`, the lines about shells in `Hud.cs`, `HudLegend.cs`, and the strands' ends in `MatterLayer.cs`.
 **Pictures:** views `overview`, `cosmos`, `stars`, `earth`, `life`, `hominins`, wide and `@1080x2160`; films: `view=overview then view=cosmos`, cosmos at rest for six seconds.
 **Good enough:** a stranger who sees "stars" says: these are layers of size, each so many times larger than the next.
+
+## Answer
+
+Done on 22 December 2026 (`d9b05cd`, `36e3b67`). Eleven blades, cut from facets, from a village to everything we can see; each peels off our own line, carries its width at the tip, and between two of them stand the fins, one for every ten times wider, with the count in words ("1,000 times wider"). Pointing at a blade reads the facet that is drawn.
+Thin: on the opening picture the fins are small; upright, on a phone, two widths are lost; in the cosmos view one of the counts is hidden; behind the view of life the blades stand as large dark walls. Film: `Tools/look/films/space.txt`.

@@ -1,6 +1,6 @@
 # S3: the person, cut from facets
 
-From track 1, 22 December 2026 · for track 2 · open. Common rules: [S-common.md](S-common.md), [../forms.md](../forms.md).
+From track 1, 22 December 2026 · for track 2 · done. Common rules: [S-common.md](S-common.md), [../forms.md](../forms.md).
 
 **What is there.** `Frontier/Person/PersonBodies.cs` draws eleven poses of one grown body, a child and hands from nets in `person-bodies.bytes` (made by `Tools/frontier/person_bodies.py`, `person_hand.py`), with `PnBody.shader`: smooth skin, specks, colour by height (red legs, green trunk, blue head and arms).
 
@@ -16,3 +16,7 @@ From track 1, 22 December 2026 · for track 2 · open. Common rules: [S-common.m
 **Yours:** `PersonBodies.cs`, `PersonHands.cs`, `PnBody.shader`, new `PersonMind.cs` and its shader, `Tools/frontier/person_bodies.py`, `person_hand.py`, `person-bodies.bytes`. In `PersonCast.cs` only the light in the chest and `Wet` (S4 works in the same file: keep it small).
 **Pictures:** `mode=why person=hospital-nurse`, `person=giant-founder`, the lists in `Tools/look/lists` that have persons, `door=future`, asleep, beside someone, the child, close to the hands; a crop of the front one 1,000 pixels high.
 **Good enough:** beautiful enough to be the picture on the box. The river still runs at the waist in your branch; that is S4's.
+
+## Answer
+
+Done on 22 December 2026 (`7168edc`, `cfbfea6`); cut a second time by S9. A person is a statue of few facets on a dark slab, with a turning cut stone in the head.

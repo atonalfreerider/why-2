@@ -1,6 +1,6 @@
 # S5: the years ahead as roads
 
-From track 1, 22 December 2026 · for track 2 · open. Common rules: [S-common.md](S-common.md), [../forms.md](../forms.md), part "The roads ahead".
+From track 1, 22 December 2026 · for track 2 · done. Common rules: [S-common.md](S-common.md), [../forms.md](../forms.md), part "The roads ahead".
 
 **The owner's words:** "Same thing with the hands projecting the webs into the future. This should be more abstract and polygonal and literal at the same time. I want the pathways into the future to be literal paths that the human mind is pursuing in projecting into the future."
 
@@ -22,3 +22,7 @@ From track 1, 22 December 2026 · for track 2 · open. Common rules: [S-common.m
 The river is moved up to the head by S4 in another branch: leave the room between hands and head free, roads start at the height of the hands.
 **Pictures:** nurse, giant-founder, teacher, farmer with `door=people` and `door=future`, `mode=why person=…`, `lens=people you=USA,35,40000,800 way=build`, phone; a film of six seconds with a walk.
 **Good enough:** asked "what is this?", a stranger says "the different ways their life could go, and the wide one is the likely one".
+
+## Answer
+
+Done on 22 December 2026 (`0b28904`, `195b155`); laid anew by S10. The 800 worked-out lives are sorted into lanes, each as broad as its share; a small figure walks one life at a time. The grains are gone.

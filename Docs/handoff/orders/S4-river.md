@@ -1,6 +1,6 @@
 # S4: the river of value runs through the mind
 
-From track 1, 22 December 2026 · for track 2 · open. Common rules: [S-common.md](S-common.md), [../forms.md](../forms.md), part "The mind in the river".
+From track 1, 22 December 2026 · for track 2 · done. Common rules: [S-common.md](S-common.md), [../forms.md](../forms.md), part "The mind in the river".
 
 **The owner's words:** "We should always be showing the river of value flowing through the person's mind, not through their middle of their torso."
 
@@ -20,3 +20,7 @@ From track 1, 22 December 2026 · for track 2 · open. Common rules: [S-common.m
 **Yours:** `PersonRiver.cs`, `PersonRiverLayer.cs`, `PnRiver.shader`, `WhyPerson.hlsl`, `PersonLaw.cs` (the river's part), `PersonCast.cs`, `PersonWheel.cs`, `PersonThreads.cs`, `PersonWords.cs`, `PersonRoot.cs`.
 **Pictures:** nurse, giant-founder, share-saver, a farmer, a teacher, someone asleep, two beside each other, with `door=future`, from close by, on a phone; a film of the flight from the Tree to the person.
 **Good enough:** asked "what does the light do?", a stranger says "it goes through the head and comes out of the hands".
+
+## Answer
+
+Done on 22 December 2026 (`a2d9373`, `43c34ee`); cut a second time by S9. The river comes at the height of the head, draws into a cord that goes through it, and what stays runs down into the hands. No river runs through a chest any more, not in the first glance, not under an owner, not for those who sleep.

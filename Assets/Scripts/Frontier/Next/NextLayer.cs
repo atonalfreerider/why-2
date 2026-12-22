@@ -559,7 +559,7 @@ namespace Why.Frontier
             home = false;
             Again();
             NextBook.Strand hovered = FrontierPicks.Hovered?.Data as NextBook.Strand ?? Named(labels.Hovered);
-            gpu.Write(dt, hovered);
+            gpu.Write(Passage.Jumps ? 9 : dt, hovered);
             Frame(rig);
             streams.Write(gpu, dt);
             if (flows.enabled != streams.Any) flows.enabled = streams.Any;

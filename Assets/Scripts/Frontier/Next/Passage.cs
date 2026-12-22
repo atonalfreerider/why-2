@@ -246,11 +246,16 @@ namespace Why.Frontier
             if (root == null || !FrontierRoot.Here) return;
             NextStage.NoSwing();
             if (mode == Mode.Next && NextState.Group != null) NextState.There(null);
-            // the flight there is asked for after this: it is ended in the next frame
-            now.landNext = 2;
+            now.landNext = Settles;
         }
 
+        /// <summary>Frames after a cut in which whatever asks for a flight or an easing is brought to its end at once.</summary>
+        const int Settles = 4;
+
         int landNext;
+
+        /// <summary>A cut has just been made: nothing eases.</summary>
+        internal static bool Jumps => now != null && now.landNext > 0;
 
         /// <summary>Called by NextLayer before it does its own frame: a tab that was changed is seen at once.</summary>
         internal static void Watch()
@@ -265,13 +270,8 @@ namespace Why.Frontier
             if (Still)
             {
                 NextYear.Settle();
-                if (year) NextYear.Pose(true);
-                else
-                {
-                    NextState.There(null);
-                    GraphRoot.Instance.Rig.SetPose(NextStage.Opening());
-                }
-
+                if (!year) NextState.There(null);
+                now.landNext = Settles;
                 return;
             }
 
@@ -356,7 +356,11 @@ namespace Why.Frontier
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
             if (this != now) return;
-            if (landNext > 0 && --landNext == 0 && rig.Flying) rig.SetPose(rig.Goal);
+            if (landNext > 0)
+            {
+                landNext--;
+                if (rig.Flying) rig.SetPose(rig.Goal);
+            }
             // the river one came to by the passage keeps the crowns' names until another one is chosen
             if (came && kind == Kind.None && (NextState.Yearly || NextState.Chosen?.id != Work))
             {
@@ -1140,12 +1144,6 @@ namespace Why.Frontier
             blade = room.Blade;
             tier = l.Tier;
             return Shows(l);
-        }
-
-        /// <summary>The first view of the tab, at once.</summary>
-        internal static void Pose(bool at)
-        {
-            if (at && now != null) GraphRoot.Instance.Rig.SetPose(Pose());
         }
 
         internal static void Settle()

@@ -1,15 +1,14 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 namespace Why.Frontier
 {
     /// <summary>
-    /// The small streams (_NxWay, drawn by NxStream.shader and NxBody.shader): the causes of a forecast, those that lift it running
+    /// The small streams (_NxWay, cut into plates by NxPlate.shader): the causes of a forecast, those that lift it running
     /// into the middle of its cloud from above, those that hold it down leaving it as ash below, both as thick as their share.
     /// What came is not theirs: where it left the cloud a white spark marks the place. What somebody said is a loose white thread
     /// from the curtain to a star. A stop of the past is two rivers side by side, what was foretold and what happened, each thinner
-    /// past the stop by what was lost, which falls away there. A dotted line keeps the height they had.
+    /// past the stop by what was lost, which falls away there as shards. A dotted line keeps the height they had.
     /// </summary>
     public sealed class NextStreams
     {
@@ -33,11 +32,8 @@ namespace Why.Frontier
         /// <summary>Where what lifts an arm runs into it, a share of the way ahead.</summary>
         internal const float Joins = 0.24f;
 
-        /// <summary>Soft lights along one, so many of its grains (NxStream.shader has the same).</summary>
-        const int Glow = 24;
-
-        /// <summary>Of each river of a stop: as it was known, as it went on, what falls, the height it had, more of what is loose.</summary>
-        const int Parts = 5;
+        /// <summary>Of each river of a stop: as it was known, as it went on, what falls, the height it had.</summary>
+        const int Parts = 4;
 
         /// <summary>Seconds a river of the past runs before it is cut, and until all that is lost has fallen.</summary>
         const float Before = 1.3f, Falls = 1.5f;
@@ -357,8 +353,6 @@ namespace Why.Frontier
                 Vector3 a = new Vector3(west, from, 1.8f), b = new Vector3(Cut, y, Z), c = new Vector3(East, y, Z - 0.3f), way = b - a;
                 Run(i, a, new Vector3(west + 0.4f * way.x, Mathf.Lerp(from, y, 0.2f), 0.9f), new Vector3(Cut - 0.35f * way.x, y, Z), b, 0.8f * r, r, false, s.Works, 1 / 36f, 0.80f, 0, 1, 1);
                 Run(i + 1, b, Vector3.Lerp(b, c, 0.33f), Vector3.Lerp(b, c, 0.67f), c, r, r, loose, s.Works, 1 / 17f, 0, loose ? 0.12f : 0.20f, 1, 1);
-                // what is only predicted is loose light, twice as much of it as one stream has
-                if (loose) Run(i + 4, b, Vector3.Lerp(b, c, 0.33f), Vector3.Lerp(b, c, 0.67f), c, r, r, true, s.Works, 1 / 21f, 0, 0.12f, 1, 1);
                 Vector3 high = new Vector3(0, r + 0.02f, 0);
                 if (Seen(Change(s, body)) < 0)
                     Run(i + 3, b + high, Vector3.Lerp(b, c, 0.33f) + high, Vector3.Lerp(b, c, 0.67f) + high, c + high, 0.006f, 0.006f, true, Vector4.zero, 1 / 21f, 0, 0.12f, 0.07f, 0, 1);
@@ -395,14 +389,11 @@ namespace Why.Frontier
             {
                 float change = Seen(Change(s, body)), r = Thick, left = r * Mathf.Max(0, 1 + change * t);
                 int i = Parts * body;
-                for (int part = 1; part < Parts; part += 3)
+                int k = (i + 1) * Wide;
+                if (bright[i + 1] > 0)
                 {
-                    int k = (i + part) * Wide;
-                    if (bright[i + part] <= 0) continue;
                     rows[k + 1].w = left;
-                    // fewer grains in what is left, or it would burn like a wire
-                    rows[k + 5].z = Mathf.Clamp(left / r, 0.22f, 1);
-                    // thinner at once past the stop, on the same bed; the threads that are left run on
+                    // thinner at once past the stop, on the same bed
                     rows[k + 6] = new Vector4(0, 0.13f, 1, i);
                 }
 
@@ -410,9 +401,9 @@ namespace Why.Frontier
                 float lost = r * Mathf.Sqrt(Mathf.Abs(change)) * 0.62f * t, many = 0.35f + 0.65f * Mathf.Abs(change);
                 Vector3 at = new Vector3(Cut + 0.04f, Lane(body) + r - 0.9f * lost, Z - 0.6f * r);
                 if (change < 0)
-                    Run(i + 2, at, at + new Vector3(0.50f, 0.12f, -0.50f), at + new Vector3(0.82f, -0.55f, -0.80f), at + new Vector3(0.95f, -2f * r - 0.70f, -0.85f), lost, lost * 1.6f, true, s.Works, 1 / 4.5f, 0, 0.55f, many, 2.1f * t);
+                    Run(i + 2, at, at + new Vector3(0.50f, 0.12f, -0.50f), at + new Vector3(0.82f, -0.55f, -0.80f), at + new Vector3(0.95f, -2f * r - 0.70f, -0.85f), lost, lost * 1.6f, true, s.Works, 1 / 4.5f, 0, 0.55f, many, 2.1f * t, 4);
                 else if (change > 0)
-                    Run(i + 2, at + new Vector3(0.42f, 1.10f, -0.30f), at + new Vector3(0.40f, 0.70f, -0.42f), at + new Vector3(0.42f, 0.25f, -0.36f), at + new Vector3(0.90f, -0.05f, -0.05f), lost * 1.2f, lost, true, s.Works, 1 / 4.5f, 0.45f, 0.02f, many, 2.1f * t);
+                    Run(i + 2, at + new Vector3(0.42f, 1.10f, -0.30f), at + new Vector3(0.40f, 0.70f, -0.42f), at + new Vector3(0.42f, 0.25f, -0.36f), at + new Vector3(0.90f, -0.05f, -0.05f), lost * 1.2f, lost, true, s.Works, 1 / 4.5f, 0.45f, 0.02f, many, 2.1f * t, 4);
             }
 
             bool now = NextState.StopTime > Before + 0.6f * Falls;
@@ -440,32 +431,17 @@ namespace Why.Frontier
 
         // ------------------------------------------------------------------ the mesh
 
-        internal static NextGpu.Form Grains(int each)
+        internal static NextGpu.Form Facets(bool phone)
         {
-            NextGpu.Grain[] all = new NextGpu.Grain[3 * each * Most];
-            int[] index = new int[all.Length];
-            int n = 0;
-            uint seed = 97;
-            float Next()
-            {
-                seed = seed * 1664525u + 1013904223u;
-                return (seed >> 8) * (1f / 16777216f);
-            }
-
+            int pieces = (int)NextGpu.Counts(phone).w;
+            NextGpu.Cutter cut = new NextGpu.Cutter();
             for (int s = 0; s < Most; s++)
             {
-                for (int i = 0; i < each; i++)
-                {
-                    Vector4 c = new Vector4(Next(), Next(), Next(), Next());
-                    for (int k = 0; k < 3; k++, n++)
-                    {
-                        index[n] = n;
-                        all[n] = new NextGpu.Grain(new Vector3(s, k, i < Glow ? -(i + 0.5f) / Glow : (i + 0.5f) / each), c, Vector4.zero);
-                    }
-                }
+                for (int i = 0; i < pieces; i++) cut.Plate(new Vector4(s, 0, i, NextGpu.OfStream), !phone);
+                cut.Stone(new Vector4(s, 0, 0, NextGpu.OfStone));
             }
 
-            return new NextGpu.Form<NextGpu.Grain> { Name = "Next streams", At = all, Parts = NextGpu.Grain.Parts, Index = index };
+            return cut.Mesh("Next streams");
         }
     }
 }

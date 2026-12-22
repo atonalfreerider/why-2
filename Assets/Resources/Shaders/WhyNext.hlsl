@@ -9,12 +9,11 @@ TEXTURE2D_FLOAT(_NxPast);     // a row per strand, a column per year: the angles
 TEXTURE2D_FLOAT(_NxArm);      // two rows per strand, from the curtain to the year that is told, as heights over its lane (below 0: under it): the ends of the
                               // ranges (80 low, 50 low, 50 high, 80 high); what came, the arm's radius as expected (0: no forecast) and as it came, the middle
 TEXTURE2D_FLOAT(_NxStrand);   // a column per strand: where it leaves the river (up from its middle, half height, half depth), how much it is there;
-                              // its lane, how far back, its light, years reality is known; its grains' tiers, threads round its arm;
+                              // its lane, how far back, its light, years reality is known; its tiers, and the threads its arm had;
                               // threads side by side in its layer, how it ends (1 it leaves its cloud, -1 it held, 0 neither is told), the year it
                               // leaves its cloud, how far its middle can be told (a share of the way; 0: not at all; below 0: nor its range from there on)
-TEXTURE2D_FLOAT(_NxWho);      // which strand a grain belongs to, and that strand's share of all grains: solid, loose
 TEXTURE2D_FLOAT(_NxWay);      // a row per small stream: four points its way bends by, with the radius at its beginning and end, its light, whether it
-                              // is loose; its tiers and ways a second; how softly it begins and ends, which part of its grains it has, its
+                              // is loose; its tiers and ways a second; how softly it begins and ends, its share, its
                               // colour (0 its tiers, 1 its tiers going out to ash, 2 white); where on its way the radius begins to change, over which part of it, whether
                               // it keeps its foot, the stream whose threads run on in it
 float4 _NxTime;               // x of the curtain, room of a year ahead, how far the light goes on (1: to the year that is told), years that are told
@@ -28,7 +27,6 @@ float4 _NxVeil;               // where the curtain hangs, how much of it is ther
 #define NX_STRANDS 72
 #define NX_STEPS 64
 #define NX_YEARS 256
-#define NX_WHO 4096
 
 // the clock's three tiers and wealth, as light
 static const float3 NX_MATTER = float3(1, 0.045, 0.025);
@@ -44,14 +42,6 @@ float NxHash(float2 p)
     float3 q = frac(float3(p.xyx) * 0.1031);
     q += dot(q, q.yzx + 33.33);
     return frac((q.x + q.y) * q.z);
-}
-
-// smooth noise along a line, -1 to 1
-float NxWander(float x, float seed)
-{
-    float i = floor(x), f = x - i;
-    f = f * f * (3 - 2 * f);
-    return lerp(NxHash(float2(i, seed)), NxHash(float2(i + 1, seed)), f) * 2 - 1;
 }
 
 float2 NxBed(float x) { return float2(0.07 * sin(0.9 * x + 1.1), 0.42 * sin(0.5 * x + 0.9) - 0.1); }
@@ -146,13 +136,6 @@ float3 NxLaneAt(NxStrand k, float ahead, out float part)
     return float3(_NxTime.x + ahead * _NxTime.w * _NxTime.y, lerp(_NxEnds.z + bed.x + k.y, k.lane, part), lerp(bed.y, k.back, part));
 }
 
-// half the height and half the depth of an arm: a layer of the river is broad to the back; it draws together at once, before it has parted
-float2 NxCut(NxStrand k, float r, float part)
-{
-    float i = 1 - part;
-    return float2(lerp(k.high, r, part), lerp(k.deep, r, 1 - i * i * i * i));
-}
-
 // years up to which reality is drawn for a strand
 float NxFront(NxStrand k) { return min(_NxRun.x, k.known) * step(0.001, _NxRun.y); }
 
@@ -181,31 +164,10 @@ float NxKnowing(NxStrand k, float ahead) { return k.lost ? exp(-5.5 * max(0, ahe
 // what held steps back once reality has run its way
 float NxHeld(NxStrand k) { return k.fate < 0 ? _NxRun.y * smoothstep(0.86, 1, _NxRun.x / max(0.01, min(k.known, _NxTime.w))) : 0; }
 
-// the share of its strand's tiers a possible way takes its colour from: neighbours differ, all together have the shares
-float NxShare(int s, float way) { return frac(way * 0.6180340 + NxHash(float2(s, 5.7))); }
-
-// an arm is wound like a rope: how often it has turned
-float NxWound(float x, int s) { return x * (0.055 + 0.03 * ((uint)s % 3u)) + 0.37 * ((uint)s % 5u); }
-
 // a grain has the colour of one of the tiers its strand works in, never a mixture
 float3 NxTier(NxStrand k, float chance)
 {
     return chance < k.works.x ? NX_MATTER : chance < k.works.y ? NX_LIFE : chance < k.works.z ? NX_MIND : NX_GOLD;
-}
-
-// the tier it works in most: the colour of its body (no wealth: its last limit lies past every chance)
-float3 NxMost(float3 works)
-{
-    float z = min(1, works.z);
-    float4 w = float4(works.x, works.y - works.x, z - works.y, 1 - z);
-    return w.w >= max(w.x, max(w.y, w.z)) ? NX_GOLD : w.x >= max(w.y, w.z) ? NX_MATTER : w.y >= w.z ? NX_LIFE : NX_MIND;
-}
-
-// the light on a round body: a key from above, on the viewer's left, and a rim where the skin turns away
-float NxLit(float3 n, float3 eye)
-{
-    float key = saturate(dot(n, normalize(float3(-0.30, 0.78, -0.55)))), rim = 1 - abs(dot(n, eye));
-    return 0.17 + 0.95 * key * key * key + 0.70 * rim * rim * rim;
 }
 
 // a small stream, a part of its way along: its middle, where it heads, how thick it is
@@ -220,62 +182,8 @@ float3 NxStreamAt(int s, float t, out float3 along, out float r)
     return i * i * i * a.xyz + 3 * i * i * t * b.xyz + 3 * i * t * t * c.xyz + t * t * t * d.xyz - float3(0, e.z * (a.w - r), 0);
 }
 
-// threads round a small stream: a thick one has more of them, and they wind and run more slowly
-bool NxThick(int s) { return LOAD_TEXTURE2D_LOD(_NxWay, int2(0, s), 0).w > 0.35; }
-float NxFibres(int s) { return NxThick(s) ? 72 : 26; }
-float NxTurned(int s, float x) { return x * (NxThick(s) ? 0.045 : 0.22); }
-float NxRuns(int s, float x) { return x * (NxThick(s) ? 1.2 : 3) - 0.6 * _NxShow.w; }
-
 // how far it has come out of the dark, a part of its way along
 float NxComes(float over, float t) { return over > 0 ? smoothstep(0, over, t) : 1; }
-
-// a direction round it, an angle in turns; the same for its body and its grains
-float3 NxRound(float3 along, float turn)
-{
-    float3 side = normalize(cross(along, float3(0.05, 0.1, 1))), up = cross(side, along);
-    return cos(6.2831853 * turn) * side - sin(6.2831853 * turn) * up;
-}
-
-// where in its room a thread runs, and how bright it is by itself: the grains on it and the skin under them agree
-float NxThreadAt(float thread, float seed) { return thread + 0.5 + 0.4 * (NxHash(float2(thread + 0.7, seed + 0.1)) - 0.5); }
-
-// threads of light on the skin of a round body, so many side by side: turns round it with its winding taken off, place along with
-// the current in it, how many turns a pixel covers. Every thread has the colour of one of the tiers, some are bright, most are fine.
-float3 NxSilk(float turn, float many, float along, float wide, float seed, int s, float3 works)
-{
-    float u = frac(turn) * many, mid = floor(u), soft = wide * many;
-    float3 all = 0;
-    for (int a = -1; a <= 1; a++)
-    {
-        float thread = fmod(mid + a + many, many), own = NxHash(float2(seed, thread));
-        float d = u - (mid + a) - (NxThreadAt(thread, seed) - thread), fine = lerp(0.16, 0.34, own), drawn = max(fine, 0.75 * soft);
-        float run = 0.5 + 0.5 * NxWander(along, 31 * seed + thread), share = NxShare(s, thread);
-        all += (share < works.x ? NX_MATTER : share < works.y ? NX_LIFE : share < works.z ? NX_MIND : NX_GOLD) * (exp(-d * d / (drawn * drawn)) * fine / drawn * (0.10 + 1.3 * own * own * own) * (0.25 + 1.5 * run * run));
-    }
-    return all;
-}
-
-// where a thread of the river runs in its layer, in threads from the layer's foot: it wanders among its neighbours
-float NxDrift(float thread, float x, int s) { return thread + 0.5 + 0.65 * NxWander(0.6 * x, 31 * s + thread); }
-
-// the same light on the river's skin: how far up in its layer, how much of it a pixel covers
-float3 NxWater(float up, float wide, float x, int s, NxStrand k)
-{
-    float u = up * k.layer, mid = floor(u), soft = wide * k.layer;
-    float3 all = 0;
-    for (int a = -1; a <= 1; a++)
-    {
-        float thread = mid + a;
-        if (thread < 0 || thread >= k.layer) continue;
-        float seed = 31 * s + thread, own = NxHash(float2(seed, 3.1)), d = u - NxDrift(thread, x, s), fine = lerp(0.18, 0.36, own), drawn = max(fine, 0.75 * soft), share = NxShare(s, thread);
-        all += (share < k.works.x ? NX_MATTER : share < k.works.y ? NX_LIFE : share < k.works.z ? NX_MIND : NX_GOLD) *
-            (exp(-d * d / (drawn * drawn)) * fine / drawn * (0.10 + 1.3 * own * own * own) * (0.80 + 0.75 * NxWander(1.1 * x - 0.31 * _NxShow.w, seed)));
-    }
-    return all;
-}
-
-// what lies nearer to the viewer is brighter
-float NxNear(float z) { return lerp(1.25, 0.62, saturate((z + 1.6) / 2.6)); }
 
 float4 NxClip(float3 p, out float pixels)
 {
@@ -283,15 +191,6 @@ float4 NxClip(float3 p, out float pixels)
     pixels = _NxShow.z / max(clip.w, 1e-4);
     return clip;
 }
-
-// which way on the screen it is from one place to the next
-float2 NxAlong(float4 clip, float4 next)
-{
-    float2 dir = (next.xy / next.w - clip.xy / clip.w) * _ScreenParams.xy * 0.5;
-    return dir / max(sqrt(dot(dir, dir)), 1e-4);
-}
-
-float3 NxEye() { return TransformWorldToObject(GetCameraPositionWS()); }
 
 // how high on the screen a place stands: -1 the foot, 1 the top
 float NxUp(float3 p)

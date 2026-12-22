@@ -18,38 +18,33 @@ namespace Why.Frontier
         /// <summary>Places stored along each arm, from the curtain to the end of the forecast.</summary>
         public const int Steps = 64;
 
-        const int Most = NextBook.MostStrands, StrandRows = 4, Who = 4096;
-
-        /// <summary>Soft lights along an arm, and along a layer of the river (NxGrain.shader has the same); dust on the lane of an arm.</summary>
-        const int ArmGlow = 40, LayerGlow = 54, LaneDust = 70;
+        const int Most = NextBook.MostStrands, StrandRows = 4;
 
         /// <summary>Forecasts whose place is marked on the ground, at most (NxCurtain.shader has the same).</summary>
         const int Stands = 32;
 
         static readonly int PastId = Shader.PropertyToID("_NxPast"), ArmId = Shader.PropertyToID("_NxArm"), StrandId = Shader.PropertyToID("_NxStrand"),
-            WhoId = Shader.PropertyToID("_NxWho"), TimeId = Shader.PropertyToID("_NxTime"), KnownId = Shader.PropertyToID("_NxKnown"), ShowId = Shader.PropertyToID("_NxShow"),
+            TimeId = Shader.PropertyToID("_NxTime"), KnownId = Shader.PropertyToID("_NxKnown"), ShowId = Shader.PropertyToID("_NxShow"),
             RunId = Shader.PropertyToID("_NxRun"), EndsId = Shader.PropertyToID("_NxEnds"), VeilId = Shader.PropertyToID("_NxVeil"),
-            BackId = Shader.PropertyToID("_NxBack"), StandId = Shader.PropertyToID("_NxStand"), MarkId = Shader.PropertyToID("_NxMark");
+            BackId = Shader.PropertyToID("_NxBack"), TryingId = Shader.PropertyToID("_NxTrying"), StandId = Shader.PropertyToID("_NxStand"), MarkId = Shader.PropertyToID("_NxMark");
 
-        readonly Texture2D past = Make("Next past", NextBook.MostYears, Most + 1), arm = Make("Next arms", Steps, 2 * Most), strand = Make("Next strands", Most, StrandRows),
-            who = Make("Next grains", Who, 2);
+        readonly Texture2D past = Make("Next past", NextBook.MostYears, Most + 1), arm = Make("Next arms", Steps, 2 * Most), strand = Make("Next strands", Most, StrandRows);
 
         readonly Vector4[] pastRow = new Vector4[NextBook.MostYears * (Most + 1)], armRow = new Vector4[Steps * 2 * Most], strandRow = new Vector4[Most * StrandRows];
 
         /// <summary>How the arms of one forecast lie side by side, made when the curtain first comes near it.</summary>
         sealed class Fan
         {
-            /// <summary>The height an arm keeps to if nothing changes, how far back it runs, the room over and under it, the threads of light round it.</summary>
-            public readonly float[] Lane = new float[Most], Back = new float[Most], Over = new float[Most], Under = new float[Most], Threads = new float[Most];
+            /// <summary>The height an arm keeps to if nothing changes, how far back it runs, the room over and under it.</summary>
+            public readonly float[] Lane = new float[Most], Back = new float[Most], Over = new float[Most], Under = new float[Most];
 
-            /// <summary>The arms as they are drawn, two rows each, for so many years told; and which strand every grain belongs to.</summary>
-            public Vector4[] Rows, Whose;
+            /// <summary>The arms as they are drawn, two rows each, for so many years told.</summary>
+            public Vector4[] Rows;
 
             public float Span = -1;
         }
 
         Fan[] fans = Array.Empty<Fan>();
-        Vector4[] whose;
 
         /// <summary>The same where the curtain stands now, between two forecasts.</summary>
         readonly float[] lane = new float[Most], back = new float[Most], over = new float[Most], under = new float[Most], step = new float[Most];
@@ -63,7 +58,6 @@ namespace Why.Frontier
         readonly List<NextBook.Strand> asks = new List<NextBook.Strand>();
         int askedFor = -1;
         bool easing;
-        float gathered = -1;
 
         /// <summary>What is asked about has its place on the stage, and the years told are the ones asked for.</summary>
         public bool Settled => !easing && ahead == NextState.Told && askedFor == NextState.Version;
@@ -76,12 +70,6 @@ namespace Why.Frontier
 
         /// <summary>How bright each strand is, eased; 1 as it is, less while another is asked about.</summary>
         public readonly float[] Glow = new float[Most];
-
-        /// <summary>Threads of light that lie side by side on a unit of an arm's skin.</summary>
-        const float ThreadsAUnit = 26;
-
-        /// <summary>Threads of the water from the river's foot to its top, in all its layers.</summary>
-        const float RiverThreads = 150;
 
         /// <summary>Where the curtain stands, and the room of a year ahead.</summary>
         public float Curtain { get; private set; }
@@ -107,7 +95,7 @@ namespace Why.Frontier
 
         float measured, woke;
 
-        readonly Mesh tubes;
+        readonly Mesh plates;
         NextBook.Group laid;
         int shape = -1;
         float turned = float.NaN, filled;
@@ -115,7 +103,7 @@ namespace Why.Frontier
         readonly int[] places = new int[Steps];
         float ahead = -1;
 
-        public NextGpu(Mesh tubes) => this.tubes = tubes;
+        public NextGpu(Mesh plates) => this.plates = plates;
 
         static Texture2D Make(string name, int w, int h) =>
             new Texture2D(w, h, TextureFormat.RGBAFloat, false, true) { name = name, filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
@@ -152,10 +140,7 @@ namespace Why.Frontier
                 }
 
                 wide[s] = 2 * radius * Mathf.Sqrt(Mathf.Max(c.Amount[0], c.Amount[c.Ahead]) / g.Most);
-                // threads of the water in every layer: by the most room it ever has
-                float room = 0;
-                for (int i = 0; i < years; i++) room = Mathf.Max(room, (k.To[i] - k.From[i]) / Mathf.PI);
-                strandRow[3 * Most + s] = new Vector4(Mathf.Max(2, Mathf.Round(RiverThreads * room)), 0, 0, 0);
+                strandRow[3 * Most + s] = Vector4.zero;
             }
 
             // one step for a doubling and one thickness for an amount, the same in every year of this river: three of four forecasts stay on
@@ -199,11 +184,8 @@ namespace Why.Frontier
                 float v = n > 1 ? (y - NextStage.River) / (0.5f * wide01) : 0, weave = (i * 2 % 5 - 2) * 0.5f;
                 f.Back[s] = (NextStage.Upright ? 0.75f : 1f) * (0.25f - 1.35f * (1 - v * v) + 0.42f * weave);
                 Room(y, f.Back[s], out f.Over[s], out f.Under[s]);
-                // threads round an arm: as many as its skin has room for
-                f.Threads[s] = Mathf.Clamp(Mathf.Round(ThreadsAUnit * Mathf.PI * slim * wide[s]), 9, 44);
             }
 
-            f.Whose = Shared(g, cast) ?? Fill(g, cast, n);
             return f;
         }
 
@@ -212,106 +194,6 @@ namespace Why.Frontier
         {
             above = Mathf.Clamp(NextStage.Ceiling(NextStage.Gate, z) - 0.10f - y, 0.3f, 5f);
             below = Mathf.Clamp(y - 0.085f * NextStage.Height, 0.3f, 5f);
-        }
-
-        /// <summary>The grains of another forecast that knows the same things.</summary>
-        Vector4[] Shared(NextBook.Group g, int cast)
-        {
-            for (int c = 0; c < fans.Length; c++)
-            {
-                if (fans[c] == null) continue;
-                bool same = true;
-                foreach (NextBook.Strand s in g.Strands) same &= s.At[c] == null == (s.At[cast] == null);
-                if (same) return fans[c].Whose;
-            }
-
-            return null;
-        }
-
-        /// <summary>How much every grain likes every strand: the logarithm of a chance of its own.</summary>
-        static float[] likes;
-
-        /// <summary>What takes a moment is made on the worker thread, once.</summary>
-        internal static void Ready()
-        {
-            if (likes != null) return;
-            float[] all = new float[Who * Most];
-            for (int i = 0; i < all.Length; i++)
-            {
-                uint h = (uint)(i / Most * 8191 + i % Most) * 2654435761u;
-                h = (h ^ h >> 15) * 2246822519u;
-                h ^= h >> 13;
-                all[i] = Mathf.Log((h >> 8) * (1f / 16777216f) + 1e-7f);
-            }
-
-            likes = all;
-        }
-
-        /// <summary>
-        /// Which strand every grain belongs to: the solid ones by how much of the river's skin a strand has, the loose ones nearly alike
-        /// among the arms there are. Each grain has its own order of liking them, so that where one arm joins only its own grains move.
-        /// </summary>
-        Vector4[] Fill(NextBook.Group g, int cast, int arms)
-        {
-            int n = g.Strands.Count, from = g.Casts[cast];
-            float river = 0, delta = 0; // by how thick each would be
-            foreach (NextBook.Strand s in g.Strands)
-            {
-                river += wide[s.Index];
-                if (s.At[cast] != null) delta += wide[s.Index];
-            }
-
-            river = Mathf.Max(1e-6f, river);
-            delta = Mathf.Max(1e-6f, delta);
-            Vector4[] all = new Vector4[2 * Who];
-            float[] share = new float[n], per = new float[n];
-            int[] some = new int[n];
-            for (int row = 0; row < 2; row++)
-            {
-                float sum = 0;
-                int there = 0;
-                foreach (NextBook.Strand s in g.Strands)
-                {
-                    bool arm = s.At[cast] != null, known = arm || s.First <= from;
-                    share[s.Index] = row == 1 ? arm ? 0.62f / arms + 0.38f * wide[s.Index] / delta : 0
-                        : known ? (0.25f / n + 0.75f * wide[s.Index] / river) * (arm ? 1 : 0.3f) : 0;
-                    sum += share[s.Index];
-                    if (share[s.Index] <= 0) continue;
-                    per[there] = 1 / share[s.Index];
-                    some[there++] = s.Index;
-                }
-
-                if (there == n)
-                {
-                    // all of them: every place exactly once, spread by a step that meets each; one after the other would make stripes
-                    int s = 0;
-                    float edge = share[0] / sum;
-                    for (int i = 0; i < Who; i++)
-                    {
-                        while ((i + 0.5f) / Who > edge && s < n - 1) edge += share[++s] / sum;
-                        all[row * Who + i * 1549 % Who] = new Vector4(s, share[s] / sum, 0, 0);
-                    }
-
-                    continue;
-                }
-
-                for (int i = 0; i < Who; i++)
-                {
-                    int best = 0;
-                    float most = float.MinValue;
-                    for (int k = 0; k < there; k++)
-                    {
-                        float like = likes[i * Most + some[k]] * per[k];
-                        if (like <= most) continue;
-                        most = like;
-                        best = some[k];
-                    }
-
-                    all[row * Who + i] = new Vector4(best, share[best] / Mathf.Max(1e-9f, sum), 0, 0);
-                }
-            }
-
-            return all;
         }
 
         // ------------------------------------------------------------------ the arms
@@ -361,7 +243,7 @@ namespace Why.Frontier
             float past = Mathf.Clamp(year - g.First, 0, g.Last - g.First);
             int i0 = (int)past, i1 = Mathf.Min(i0 + 1, g.Last - g.First);
             float f = past - i0, radius = Mathf.Max(0.10f, NextStage.Radius * Mathf.Lerp(g.Thick[i0], g.Thick[i1], f));
-            Fan first = Of(g, a), second = t > 0 ? Of(g, b) : first, near = t < 0.5f ? first : second;
+            Fan first = Of(g, a), second = t > 0 ? Of(g, b) : first;
             for (int s = 0; s < g.Strands.Count; s++)
             {
                 NextBook.Strand k = g.Strands[s];
@@ -398,15 +280,6 @@ namespace Why.Frontier
                 strandRow[Most + s] = new Vector4(lane[s], back[s], Glow[s], Mathf.Clamp(k.Last - year, 0, NextState.Span));
                 // of several that are asked about each has one colour, so that one can tell whose light it is
                 strandRow[2 * Most + s] = Upto(asked[s] > 0 && asks.Count > 1 ? Vector4.Lerp(k.Works, Mostly(k.Works), Mathf.SmoothStep(0, 1, asked[s])) : k.Works);
-                strandRow[2 * Most + s].w = ina && (near == first || !inb) ? first.Threads[s] : second.Threads[s];
-            }
-
-            if (whose != near.Whose || easing || gathered != Gathers())
-            {
-                whose = near.Whose;
-                gathered = Gathers();
-                who.SetPixelData(Gather(g), 0);
-                who.Apply(false, false);
             }
 
             for (int s = g.Strands.Count; s < Most; s++) strandRow[s] = Vector4.zero;
@@ -629,40 +502,6 @@ namespace Why.Frontier
             askUnder[i] = Mathf.Max(0.3f, askLane[i] - foot + 0.20f);
         }
 
-        /// <summary>How many of the loose grains come to what is asked about: more of them for a cloud that has the stage for itself.</summary>
-        float Gathers()
-        {
-            float all = 0;
-            for (int s = 0; s < Most; s++) all += asked[s];
-            return Mathf.Min(1, all) * (all > 1 ? 0.46f : 0.34f);
-        }
-
-        readonly Vector4[] gather = new Vector4[2 * Who];
-
-        Vector4[] Gather(NextBook.Group g)
-        {
-            float part = Gathers(), all = 0;
-            if (part <= 0) return whose;
-            for (int s = 0; s < g.Strands.Count; s++) all += asked[s];
-            Array.Copy(whose, gather, gather.Length);
-            for (int i = 0; i < Who; i++)
-            {
-                // each at its own moment
-                float chance = (i * 2531 % Who + 0.5f) / Who;
-                if (chance >= part) continue;
-                float at = i * 1171 % Who / (float)Who * all;
-                for (int s = 0; s < g.Strands.Count; s++)
-                {
-                    at -= asked[s];
-                    if (at > 0 || asked[s] <= 0) continue;
-                    gather[Who + i].x = s;
-                    break;
-                }
-            }
-
-            return gather;
-        }
-
         // ------------------------------------------------------------------ a frame
 
         /// <summary>What a height means: "twice as much" where that is neither too small nor too large to be seen, else the nearest step one can say.</summary>
@@ -673,7 +512,7 @@ namespace Why.Frontier
         public void Write(float dt, NextBook.Strand hovered)
         {
             NextBook.Group g = NextState.Group;
-            if (g != laid && tubes != null) Count(tubes, g.Strands.Count);
+            if (g != laid && plates != null) Count(plates, g.Strands.Count);
             if (g != laid || shape != NextStage.Version) Lay(g);
             Curtain = NextStage.Curtain(g, NextState.Turned);
             PerYear = NextStage.PerYear(Curtain, NextState.Span);
@@ -706,12 +545,12 @@ namespace Why.Frontier
                 for (int s = 0; s < g.Strands.Count; s++) strandRow[Most + s].z = Glow[s];
             }
 
+            Try(dt, g);
             strand.SetPixelData(strandRow, 0);
             strand.Apply(false, false);
             Shader.SetGlobalTexture(PastId, past);
             Shader.SetGlobalTexture(ArmId, arm);
             Shader.SetGlobalTexture(StrandId, strand);
-            Shader.SetGlobalTexture(WhoId, who);
 
             // it comes in from the screen's edge on, runs out from there too, and is gone before the stage is
             float west = NextStage.West, east = NextStage.East, edge = Mathf.Max(west, -1.6f * NextStage.HalfWidth);
@@ -736,6 +575,64 @@ namespace Why.Frontier
                 stand[i].y = Mathf.Lerp(i == NextState.Cast ? 0.55f : g.Casts[i] < NextState.Turned ? 0.34f : 0, 0.85f, woke) * (1 - aside);
             Shader.SetGlobalVectorArray(StandId, stand);
             Mark(dt, there);
+        }
+
+        /// <summary>Seconds the roads of one strand stay open while nothing is asked.</summary>
+        const float Trying = 4.5f;
+
+        float tried;
+        int trying;
+
+        /// <summary>
+        /// The mind tries the roads: while nothing is asked, the ways of one strand after the other open into their roads, the
+        /// widest first and then as they lie. Once reality runs, or something is asked about, they rest.
+        /// </summary>
+        void Try(float dt, NextBook.Group g)
+        {
+            bool still = NextState.Picked == null && NextState.Example == null && NextState.Stop == null && !NextState.Held && NextState.Solid <= 0 && NextState.Come >= 1;
+            if (still) tried += dt;
+            else tried = 0;
+            int cast = NextState.Cast, n = g.Strands.Count, turn = (int)(tried / Trying);
+            if (!still || turn != trying || Open == null || Open.Group != g)
+            {
+                trying = turn;
+                Open = still ? Widest(g, cast, turn) : null;
+            }
+
+            int open = Open != null ? Open.Index : -1;
+            float part = tried / Trying - turn, want01 = still ? Mathf.SmoothStep(0, 1, Mathf.Clamp01(5 * part)) * Mathf.SmoothStep(0, 1, Mathf.Clamp01(5 * (1 - part))) : 0;
+            float most = 0;
+            for (int s = 0; s < n; s++)
+            {
+                int i = 3 * Most + s;
+                strandRow[i].x = Mathf.MoveTowards(strandRow[i].x, s == open ? want01 : 0, dt * 2);
+                most = Mathf.Max(most, strandRow[i].x);
+            }
+
+            Shader.SetGlobalFloat(TryingId, most);
+        }
+
+        /// <summary>The strand whose roads are open while nothing is asked, or null: its name lights with them.</summary>
+        public NextBook.Strand Open { get; private set; }
+
+        /// <summary>So many of the widest come round: broad enough to be read, and each with its name.</summary>
+        const int Round = 8;
+
+        readonly List<NextBook.Strand> widest = new List<NextBook.Strand>();
+        System.Comparison<NextBook.Strand> byWidth;
+
+        NextBook.Strand Widest(NextBook.Group g, int cast, int turn)
+        {
+            widest.Clear();
+            foreach (NextBook.Strand s in g.Strands)
+            {
+                if (s.At[cast] != null) widest.Add(s);
+            }
+
+            widest.Sort(byWidth ??= (a, b) => wide[b.Index] != wide[a.Index] ? wide[b.Index].CompareTo(wide[a.Index]) : a.Index.CompareTo(b.Index));
+            int n = Mathf.Min(Round, widest.Count);
+            // neighbours in size do not follow each other
+            return n > 0 ? widest[turn * (n > 3 && n % 3 != 0 ? 3 : 1) % n] : null;
         }
 
         /// <summary>The measure stands beside the foot of the light, as high as an amount one can say in words is in this river.</summary>
@@ -859,37 +756,7 @@ namespace Why.Frontier
             }
         }
 
-        /// <summary>A corner of a grain, packed: three numbers, four shares from 0 to 1, four small numbers.</summary>
-        [StructLayout(LayoutKind.Sequential)]
-        internal struct Grain
-        {
-            public Vector3 Who;
-            public ushort A, B, C, D, E, F, G, H;
-
-            public static readonly VertexAttributeDescriptor[] Parts =
-            {
-                new VertexAttributeDescriptor(VertexAttribute.Position, VertexAttributeFormat.Float32, 3),
-                new VertexAttributeDescriptor(VertexAttribute.TexCoord0, VertexAttributeFormat.UNorm16, 4),
-                new VertexAttributeDescriptor(VertexAttribute.TexCoord1, VertexAttributeFormat.Float16, 4)
-            };
-
-            public Grain(Vector3 who, Vector4 shares, Vector4 small)
-            {
-                Who = who;
-                A = Share(shares.x);
-                B = Share(shares.y);
-                C = Share(shares.z);
-                D = Share(shares.w);
-                E = Mathf.FloatToHalf(small.x);
-                F = Mathf.FloatToHalf(small.y);
-                G = Mathf.FloatToHalf(small.z);
-                H = Mathf.FloatToHalf(small.w);
-            }
-
-            static ushort Share(float v) => (ushort)(Mathf.Clamp01(v) * 65535 + 0.5f);
-        }
-
-        /// <summary>A corner of a body or of the curtain: four numbers; the shaders place it by them.</summary>
+        /// <summary>A corner of the curtain: four numbers; the shader places it by them.</summary>
         [StructLayout(LayoutKind.Sequential)]
         internal struct Corner
         {
@@ -918,137 +785,124 @@ namespace Why.Frontier
             return (seed >> 8) * (1f / 16777216f);
         }
 
-        static float Bell()
+        /// <summary>A corner of a plate (NxPlate.shader): its place in the plate, what it belongs to, its place in its facet, which sides are lit.</summary>
+        [StructLayout(LayoutKind.Sequential)]
+        internal struct Facet
         {
-            float r = Mathf.Sqrt(-2 * Mathf.Log(Mathf.Max(1e-6f, Chance())));
-            return Mathf.Clamp(r * Mathf.Cos(6.2831853f * Chance()), -3.2f, 3.2f);
+            public Vector3 At;
+            public Vector4 What;
+            public Vector3 Corner, Turns;
+
+            public static readonly VertexAttributeDescriptor[] Parts =
+            {
+                new VertexAttributeDescriptor(VertexAttribute.Position, VertexAttributeFormat.Float32, 3),
+                new VertexAttributeDescriptor(VertexAttribute.TexCoord0, VertexAttributeFormat.Float32, 4),
+                new VertexAttributeDescriptor(VertexAttribute.TexCoord1, VertexAttributeFormat.Float32, 3),
+                new VertexAttributeDescriptor(VertexAttribute.TexCoord2, VertexAttributeFormat.Float32, 3)
+            };
+        }
+
+        /// <summary>What a plate belongs to.</summary>
+        internal const int OfRiver = 0, OfCut = 1, OfRoad = 2, OfCame = 3, OfLevel = 4, OfStream = 5, OfStone = 6;
+
+        /// <summary>Plates are cut into facets here, each with corners of its own, so that each has one tone.</summary>
+        internal sealed class Cutter
+        {
+            readonly List<Facet> all = new List<Facet>();
+
+            public int Count => all.Count;
+
+            void Tri(Vector4 what, Vector3 a, Vector3 b, Vector3 c, float ta, float tb, float tc)
+            {
+                Vector3 turns = new Vector3(ta, tb, tc);
+                all.Add(new Facet { At = a, What = what, Corner = new Vector3(1, 0, 0), Turns = turns });
+                all.Add(new Facet { At = b, What = what, Corner = new Vector3(0, 1, 0), Turns = turns });
+                all.Add(new Facet { At = c, What = what, Corner = new Vector3(0, 0, 1), Turns = turns });
+            }
+
+            /// <summary>Four corners in a row, two facets; how strongly the sides ab, bc, cd and da are lit.</summary>
+            public void Quad(Vector4 what, Vector3 a, Vector3 b, Vector3 c, Vector3 d, float ab, float bc, float cd, float da)
+            {
+                Tri(what, a, b, c, bc, 0, ab);
+                Tri(what, a, c, d, cd, da, 0);
+            }
+
+            /// <summary>A plate with a ridge along its middle; its long sides are lit, its ends half, and it may have a rim.</summary>
+            public void Plate(Vector4 what, bool rim)
+            {
+                for (int side = -1; side <= 1; side += 2)
+                {
+                    Quad(what, new Vector3(0, 0, 0), new Vector3(1, 0, 0), new Vector3(1, side, 0), new Vector3(0, side, 0), 0, 0.5f, 1, 0.5f);
+                    if (rim) Quad(what, new Vector3(0, side, 0), new Vector3(1, side, 0), new Vector3(1, side, 1), new Vector3(0, side, 1), 0.7f, 0, 0, 0);
+                }
+            }
+
+            /// <summary>Eight faces round a middle.</summary>
+            public void Stone(Vector4 what)
+            {
+                Vector3[] round = { Vector3.right, Vector3.forward, Vector3.left, Vector3.back };
+                for (int i = 0; i < 8; i++)
+                {
+                    Vector4 w = what;
+                    w.y = i;
+                    Tri(w, i < 4 ? Vector3.up : Vector3.down, round[i % 4], round[(i + 1) % 4], 0.7f, 1, 1);
+                }
+            }
+
+            public Form Mesh(string name)
+            {
+                int[] index = new int[all.Count];
+                for (int i = 0; i < index.Length; i++) index[i] = i;
+                return new Form<Facet> { Name = name, At = all.ToArray(), Parts = Facet.Parts, Index = index, Changes = true };
+            }
         }
 
         /// <summary>
-        /// All grains of the river and the delta. Solid ones are the water: they run on the river's skin, and on through the arms
-        /// as far as reality has run. Loose ones stand for what could happen: a quarter runs close to the middle, most of the others keep
-        /// to one of fifteen possible ways, equally likely each, the rest fall anywhere the range allows. The last are large and faint,
-        /// the same way apart along every arm and every layer, together a glow; and dust on the lane of every arm.
+        /// How finely it is cut, a phone more coarsely: plates of a road and pieces of what came in every strand, the length of a
+        /// plate of the river, pieces of a small stream (NxPlate.shader reads the same).
         /// </summary>
-        internal static Form Grains(int solid, int loose)
-        {
-            const int ways = 15;
-            seed = 29;
-            float rate = FlowClock.SeamlessRate(1 / 64f), slow = FlowClock.SeamlessRate(1 / 27f);
-            int glow = Most * (ArmGlow + LayerGlow), dust = Most * LaneDust, n = solid + loose + glow + dust;
-            Grain[] all = new Grain[3 * n];
-            int[] index = new int[3 * n];
-            int next = 0;
-            void Put(float number, float kind, Vector4 at, Vector4 its)
-            {
-                for (int k = 0; k < 3; k++, next++)
-                {
-                    index[next] = next;
-                    all[next] = new Grain(new Vector3(number, k, kind), at, its);
-                }
-            }
+        internal static Vector4 Counts(bool phone) => phone ? new Vector4(15, 28, 0.38f, 54) : new Vector4(22, 40, 0.26f, 72);
 
-            for (int i = 0; i < solid + loose; i++)
-            {
-                bool hard = i < solid;
-                int number = hard ? i : i - solid;
-                float z = Bell(), line = 0;
-                float kind = Chance();
-                if (!hard && kind < Spine) line = 51 + (int)(Chance() * 3);
-                else if (!hard && kind < 0.85f)
-                {
-                    int j = (int)(Chance() * ways);
-                    z = Quantile((j + 0.5f) / ways);
-                    line = j + 1;
-                }
+        /// <summary>Enough plates of the river for the widest screen; those past the curtain are not drawn.</summary>
+        const float RiverReach = 25;
 
-                Put(number, hard ? 0 : 1, new Vector4(Chance(), hard ? rate : slow, Chance(), Chance()), new Vector4(z, line, Chance(), Bell()));
-            }
-
-            for (int i = 0; i < glow; i++)
-            {
-                int s = i / (ArmGlow + LayerGlow), k = i % (ArmGlow + LayerGlow);
-                bool arm = k < ArmGlow;
-                Put(s, arm ? 2 : 3, new Vector4(arm ? (k + 0.5f) / ArmGlow : (k - ArmGlow + 0.5f) / LayerGlow, arm ? slow : rate, Chance(), Chance()), Vector4.zero);
-            }
-
-            for (int i = 0; i < dust; i++) Put(i / LaneDust, 4, new Vector4((i % LaneDust + Chance()) / LaneDust, 0, Chance(), Chance()), new Vector4(Bell(), 0, Chance(), Bell()));
-
-            return new Form<Grain> { Name = "Next grains", At = all, Parts = Grain.Parts, Index = index };
-        }
-
-        /// <summary>The share of an arm's loose grains that keep close to its middle (NxGrain.shader reckons with a quarter).</summary>
-        const float Spine = 0.25f;
-
-        /// <summary>How many spreads from the middle a share of all cases lies.</summary>
-        static float Quantile(float p)
-        {
-            float lo = -4, hi = 4;
-            for (int i = 0; i < 30; i++)
-            {
-                float mid = 0.5f * (lo + hi), k = 1 / (1 + 0.2316419f * Mathf.Abs(mid));
-                float tail = 0.3989423f * Mathf.Exp(-0.5f * mid * mid) * k * (0.3193815f + k * (-0.3565638f + k * (1.781478f + k * (-1.821256f + k * 1.330274f))));
-                if ((mid > 0 ? 1 - tail : tail) < p) lo = mid;
-                else hi = mid;
-            }
-
-            return 0.5f * (lo + hi);
-        }
+        /// <summary>Strokes where an arm would run if nothing changed (NxPlate.shader has the same), and plates past the year that is told.</summary>
+        const int Strokes = 28, Past = 3;
 
         /// <summary>
-        /// The dark bodies the grains run on, so that what lies behind is hidden: the river with the cut the curtain makes, and a
-        /// round arm for every strand and every small stream. Vertex: strand (-1: the river, 100 on: a stream), place along, turns
-        /// round, 0 the skin or how far in on the cut.
+        /// The river, the roads, what came and the strokes of every strand, one strand after the other: a river that has fewer of them
+        /// draws only so many.
         /// </summary>
-        internal static Form Bodies()
+        internal static Form Plates(bool phone)
         {
-            List<Vector4> at = new List<Vector4>();
-            List<int> index = new List<int>();
-            void Tube(int strand, int along, int round, bool cut)
+            Vector4 counts = Counts(phone);
+            int river = Mathf.CeilToInt(RiverReach / counts.z), road = (int)counts.x, came = (int)counts.y;
+            Cutter cut = new Cutter();
+            for (int s = 0; s < Most; s++)
             {
-                int first = at.Count, rings = along + (cut ? 7 : 1);
-                for (int i = 0; i < rings; i++)
+                for (int i = 0; i < river; i++) cut.Plate(new Vector4(s, 0, i, OfRiver), false);
+                cut.Quad(new Vector4(s, 0, 0, OfCut), new Vector3(0, 0, 0), new Vector3(1, 0, 0), new Vector3(1, 1, 0), new Vector3(0, 1, 0), 1, 0.3f, 0, 0.3f);
+                for (int lane = 0; lane < 5; lane++)
                 {
-                    float u = Mathf.Min(1, i / (float)along);
-                    // a small stream has a third of its rings in its head
-                    if (strand >= 100) u = u < 0.67f ? u / 0.67f * 0.88f : 0.88f + 0.12f * Mathf.Sin(0.5f * Mathf.PI * (u - 0.67f) / 0.33f);
-                    float into = i > along ? (i - along - 1) / 5f : 0;
-                    for (int j = 0; j <= round; j++) at.Add(new Vector4(strand, u, j / (float)round, i > along ? 1 + into : 0));
+                    for (int i = 0; i < road + (lane == 2 ? Past : 0); i++) cut.Plate(new Vector4(s, lane, i, OfRoad), !phone);
                 }
 
-                for (int i = 0; i + 1 < rings; i++)
-                {
-                    for (int j = 0; j < round; j++)
-                    {
-                        int a = first + i * (round + 1) + j, b = a + round + 1;
-                        index.Add(a);
-                        index.Add(a + 1);
-                        index.Add(b);
-                        index.Add(b);
-                        index.Add(a + 1);
-                        index.Add(b + 1);
-                    }
-                }
+                for (int i = 0; i < came; i++) cut.Plate(new Vector4(s, 0, i, OfCame), !phone);
+                for (int i = 0; i < Strokes; i++) cut.Plate(new Vector4(s, 0, i, OfLevel), false);
+                if (s == 0) eachStrand = cut.Count;
             }
 
-            Tube(-1, 150, 36, true);
-            for (int s = 0; s < NextStreams.Most; s++) Tube(100 + s, 48, 20, true);
-            arms = index.Count;
-            // the arms last: a river that has fewer of them draws only so many
-            for (int s = 0; s < Most; s++) Tube(s, ArmRings, ArmRound, false);
-            return Corner.Mesh("Next bodies", at, index, true);
+            return cut.Mesh("Next plates");
         }
 
-        const int ArmRings = 76, ArmRound = 14;
+        /// <summary>Corners of one strand in the mesh.</summary>
+        static int eachStrand;
 
-        /// <summary>Where in the mesh the arms begin.</summary>
-        static int arms;
-
-        /// <summary>Bodies for as many arms as this river has.</summary>
-        void Count(Mesh tubes, int strands)
+        /// <summary>Plates for as many strands as this river has.</summary>
+        void Count(Mesh mesh, int strands)
         {
-            tubes.SetSubMesh(0, new SubMeshDescriptor(0, arms + 6 * ArmRings * ArmRound * strands), MeshUpdateFlags.DontRecalculateBounds);
-            tubes.bounds = Stage;
+            mesh.SetSubMesh(0, new SubMeshDescriptor(0, eachStrand * strands), MeshUpdateFlags.DontRecalculateBounds);
+            mesh.bounds = Stage;
         }
 
         /// <summary>The curtain: a faint sheet, a ring round the cut, the beam, and dust that sinks along it.</summary>

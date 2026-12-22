@@ -545,7 +545,7 @@ namespace Why.Frontier
             laid = -1;
             bool steps = on == Pushing.Step, ends = push == ChainShift.Outcome;
             (int from, int to) years = ChainShift.Between;
-            Say(called, !steps ? "" : push == null ? ChainShiftWords.Widens(years.from) : ends ? ChainShiftWords.Outcome() : ChainShiftWords.Dated(push));
+            Say(called, !steps ? "" : push == null ? ChainShiftWords.Widens(Before(net.Moments.Count - 1)) : ends ? ChainShiftWords.Outcome() : ChainShiftWords.Dated(push));
             Say(side, steps ? "" : ChainShiftWords.Side(push));
             sideMark.gameObject.SetActive(side.text.Length > 0);
             if (!steps) Dress(sideMark, ChainShift.Group(push));

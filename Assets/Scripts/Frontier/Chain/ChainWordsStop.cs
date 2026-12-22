@@ -106,7 +106,7 @@ namespace Why.Frontier
         const float Soil = 1.3f;
 
         /// <summary>With less than this left it shows; and with less than this it almost stands still.</summary>
-        const float Shows = ChainShock.Shows, Still = 0.2f;
+        const float Shows = ChainShock.Shows, Still = 0.2f, Little = 0.85f;
 
         /// <summary>Whoever has as many leaves is seen, named or not: nothing is said of all that is not true of it.</summary>
         const double Seen = 20;
@@ -684,19 +684,25 @@ namespace Why.Frontier
             bool back = all.TrueForAll(n => shock.LeftAfter(n.Index, ChainShock.Months) > 0.97f);
             float left = shock.LeftAfter(low.Index, ChainShock.Months);
             Spoken.Add(low);
-            Add(34, back ? "Everyone above stands again." : left >= Shows || left > 0.85f && end < 0.6 * worst ? "Nearly all of it is back." : $"Even now {ChainWords.Call(low)} {(ChainWords.Many(low) ? "run" : "runs")} short.");
+            Add(34, back ? "Everyone above stands again." : left >= Shows || left > 0.85f && end < 0.6 * worst ? "Nearly all of it is back." : $"Even now {ChainWords.Call(low)} {(ChainWords.Many(low) ? "run" : "runs")} {(left > Little ? "a little " : "")}short.");
         }
 
         /// <summary>How many leaves of it are down.</summary>
         double Down(ChainNet.Node n, float since) => ChainTreeLaw.Leaves(n) * (1 - shock.LeftAfter(n.Index, since));
 
-        /// <summary>One or two of them, and how they fare by a month: their stock is used up, they run short, or they almost stand still.</summary>
+        /// <summary>
+        /// One or two of them, and how they fare by a month: their stock is used up, they run short (or only a little), or they almost stand
+        /// still. Where a way is closed nothing was in stock but what the way brings: it only begins to run short, for part of it goes round.
+        /// </summary>
         string Runs(List<ChainNet.Node> of, float by, string too)
         {
             (string names, bool many) = ChainWords.Both(of);
-            if (too.Length == 0 && of.TrueForAll(n => shock.Because[n.Index] is ChainNet.Link l && shock.Stops(l.from) && l.stock > 0.4f && Kept(l.From))) return $"{names} {(many ? "have" : "has")} used up {(many ? "their" : "its")} stock.";
+            if (too.Length == 0 && Through == null && of.TrueForAll(n => shock.Because[n.Index] is ChainNet.Link l && shock.Stops(l.from) && l.stock > 0.4f && Kept(l.From))) return $"{names} {(many ? "have" : "has")} used up {(many ? "their" : "its")} stock.";
             bool still = of.TrueForAll(n => shock.MadeAfter(n.Index, by) < Still);
-            return still ? $"{names} almost {(many ? "stand" : "stands")} still{too}." : $"{names} {(many ? "run" : "runs")} short{too}.";
+            if (still) return $"{names} almost {(many ? "stand" : "stands")} still{too}.";
+            if (Through != null && too.Length == 0 && of.TrueForAll(n => shock.MadeAfter(n.Index, Hit(n)) > Shows)) return $"{names} {(many ? "begin" : "begins")} to run short.";
+            string little = of.TrueForAll(n => shock.MadeAfter(n.Index, by) > Little) ? "a little " : "";
+            return $"{names} {(many ? "run" : "runs")} {little}short{too}.";
         }
 
         /// <summary>It is a thing one can put on a shelf: people, lessons, plans and services are not.</summary>

@@ -64,6 +64,14 @@ namespace Why
             dimTarget = 0;
         }
 
+        /// <summary>A new scene begins: nothing is lit, and no light that some part of the last one kept is left over.</summary>
+        public static void Reset()
+        {
+            Clear();
+            persistent.Clear();
+            dimCurrent = 0;
+        }
+
         public static bool HasHighlight => active.Count > 0;
 
         /// <summary>True if the range overlaps an active (attention) highlight.</summary>

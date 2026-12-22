@@ -377,7 +377,7 @@ namespace Why
                 UserActive = true;
             }
 
-            if (kb != null && !overUi)
+            if (kb != null && !overUi && !UI.HudKit.TypingInField())
             {
                 Vector3 move = Vector3.zero;
                 Vector3 fwd = Body != null ? transform.up : Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized;

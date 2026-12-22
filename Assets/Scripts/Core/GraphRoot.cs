@@ -96,6 +96,7 @@ namespace Why
             switching = false;
             GraphScene.Set(scene);
             Anchors.Clear();
+            Highlighter.Reset();
             GraphWarp.Set(WarpState.Polar);
             QualitySettings.vSyncCount = 1;
             Application.targetFrameRate = -1;
@@ -306,7 +307,7 @@ namespace Why
 
             LayerClock.EndFrame();
 
-            Keyboard kb = Keyboard.current;
+            Keyboard kb = UI.HudKit.TypingInField() ? null : Keyboard.current;          // what is typed into a field is meant for the field
             if (kb != null && kb.vKey.wasPressedThisFrame) ScreenLayout.ToggleVertical();
             if (kb != null && kb.tabKey.wasPressedThisFrame && IsLoaded) OpenOtherScene();
             if (kb != null && AllowPresetKeys && IsLoaded)
@@ -399,17 +400,18 @@ namespace Why
         public const string Frontier = "frontier";
 
         /// <summary>The view one leaves for the present, so that the same key leads back.</summary>
-        string cameFrom = "overview";
+        ViewPreset cameFrom;
 
         void ToThePresentAndBack()
         {
             if (CurrentPreset != null && CurrentPreset.Id == Frontier)
             {
-                Focus(cameFrom);
+                Focus(cameFrom ?? ViewPresets.Initial);
                 return;
             }
 
-            if (CurrentPreset != null) cameFrom = CurrentPreset.Id;
+            // a tour keeps the screen for itself: the present would open without its interface, and the film of the beginning would pull the camera back
+            if (TourActive) Director.DirectorMode.Current?.ExitTour();
             Focus(Frontier);
         }
 
@@ -457,6 +459,7 @@ namespace Why
         public void Focus(ViewPreset preset, float seconds = 2.2f)
         {
             if (preset == null) return;
+            if (preset.Id == Frontier && CurrentPreset != null && CurrentPreset.Id != Frontier) cameFrom = CurrentPreset;
             CurrentPreset = preset;
             GraphWarp.AnimateTo(preset.Warp(), seconds);
             Rig.Leaving = false;

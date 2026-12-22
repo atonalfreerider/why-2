@@ -114,7 +114,7 @@ namespace Why.UI
             // the number keys ask the five questions here; a tour keeps them for itself
             if (!root.TourActive) root.AllowPresetKeys = !here;
             Keyboard kb = Keyboard.current;
-            if (!here || kb == null || search.Open) return;
+            if (!here || kb == null || search.Open || HudKit.TypingInField()) return;
             lenses.Keys(kb);
             modes.Keys(kb);
             if (kb.digit0Key.wasPressedThisFrame) FrontierReadout.World();

@@ -55,7 +55,7 @@ namespace Why.Frontier
             /// <summary>Its rank by money within its step, 0 first.</summary>
             public int rank;
 
-            /// <summary>If it stops: the part of everything all others make that is missing a year later (the rule of <see cref="ChainShock"/>).</summary>
+            /// <summary>If it stops: the part of everything all others make that is missing in the worst month of the next three years (the rule of <see cref="ChainShock"/>).</summary>
             public float loss;
 
             /// <summary>Billions a year that come straight from people, states and firms outside the chain, not from another node.</summary>

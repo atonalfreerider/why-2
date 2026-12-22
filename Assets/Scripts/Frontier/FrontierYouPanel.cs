@@ -552,7 +552,7 @@ namespace Why.Frontier
             input.onEndEdit.AddListener(s =>
             {
                 if (Parse(s, out double v)) typed(v);
-                Instance.drawnVersion = -1;
+                if (Instance != null) Instance.drawnVersion = -1;          // the app may be closing while the cursor still stands here
             });
             return input;
         }

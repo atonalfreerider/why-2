@@ -116,7 +116,7 @@ namespace Why.Director
         IEnumerator Run(float seconds, ViewPreset end, bool skippable)
         {
             Playing = true;
-            labelsWereHidden = root.Labels.DataLabelsHidden;
+            labelsWereHidden = root.Labels.DataLabelsHidden && !Frontier.FrontierRoot.Here;          // the present hides them only while it has the screen
             root.Labels.DataLabelsHidden = true;
             GraphReveal.Set(Before, FirstWidth, FrontGlow, LagPerRho, LagSpread, Trail);
             GraphLayer popular = root.Layers.FirstOrDefault(l => l.GetType().Name == WaitsForPeople);
@@ -135,7 +135,7 @@ namespace Why.Director
 
             // at startup, darkness until the loading card has gone, however long the first frames take
             UI.LoadingOverlay card = root.Modules.OfType<UI.LoadingOverlay>().FirstOrDefault();
-            while (card != null && card.enabled) yield return null;
+            while (card != null && card.enabled && !(skippable && root.CurrentPreset != end)) yield return null;
             BuildFlash(bang, from.Distance);
             if (root.Bloom != null) bloomBase = root.Bloom.intensity.value;
 
@@ -144,7 +144,7 @@ namespace Why.Director
             {
                 float step = Mathf.Min(GraphTime.Delta, MaxStep);
                 t += step;
-                if (skippable && t > 0.3f && SkipPressed()) break;
+                if (skippable && (root.CurrentPreset != end || t > 0.3f && SkipPressed())) break;          // another view asked for has the camera at once
 
                 // the point: it lights up faster and faster, bursts and dies away
                 float rise = Mathf.Clamp01(t / FlashSeconds), light = rise * rise * rise * Mathf.Exp(-Mathf.Max(0, t - FlashSeconds) / (FlashFades * 0.4f));
@@ -231,7 +231,7 @@ namespace Why.Director
             Arrived();
             GraphReveal.Off();
             Axis.TimeAxisLayer.SceneAlpha = 1;
-            root.Labels.DataLabelsHidden = labelsWereHidden;
+            root.Labels.DataLabelsHidden = labelsWereHidden || Frontier.FrontierRoot.Here;
             if (root.Bloom != null && bloomBase > 0) root.Bloom.intensity.Override(bloomBase);
             if (flare != null) Destroy(flare.gameObject);
             if (flareMat != null) Destroy(flareMat);

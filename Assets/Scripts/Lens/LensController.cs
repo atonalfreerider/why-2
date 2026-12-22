@@ -42,7 +42,7 @@ namespace Why.Lens
         {
             if (root == null || !root.IsLoaded || root.TourActive) return;
             Keyboard kb = Keyboard.current;
-            if (kb == null) return;
+            if (kb == null || UI.HudKit.TypingInField()) return;
 
             if (kb.uKey.wasPressedThisFrame)
             {

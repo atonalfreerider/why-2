@@ -97,18 +97,32 @@ per region; from close by each opens into a cloud laid out by who follows whom.
 | Middle drag / Shift + left drag | pan |
 | Scroll | zoom toward the cursor |
 | W A S D / Q E | move |
-| 1 - 9 | views: everything, cosmos, life, hominins, civilizations, modern era, US population, the present, human footprint |
+| 1 - 9, 0 | views: everything, cosmos, life, hominins, civilizations, modern era, US population, lives today, human footprint, and 0 for the present |
+| C | all the ways to see, a picture each; click one to go there |
 | U | unroll the timeline around what you are looking at (again to roll back up) |
 | [ / ] | widen / narrow the unrolled time window |
 | L | cycle log / mixed / linear time in the unrolled window |
 | T | guided tour (director mode): Space / Right next, Left back, P pause, M mute the narration, Esc exit; it ends by continuing into the economy |
-| Tab | switch between the universe and the economy |
+| Tab | down into the present and back up to the clock |
 | R | in the economy: replay the wave - the crest advances a year at a time from 1950 to the latest year with what changed in each (again to pause, Shift + R from the start; also the play button on the year chip) |
 | F | people of this time: famous figures alive at the moment you are looking at; click one to follow their life |
 | G | scale probe: point at the red layer to read the distance from us in metres, and how many metres (and years) one unit of the graph stands for there |
 | V | vertical mode: a 9:16 layout for recording phone videos (again to go back) |
 | H | help |
 | Hover / click a label | details / focus and highlight it |
+
+In the present (0 or Tab):
+
+| Input | Action |
+| --- | --- |
+| Space | the next of its ways to see |
+| 1 - 5 | one subject each: people, money, power, attention, the future |
+| 0 | back to all the lands |
+| Drag the ring at the left | raise the sea to an amount of money: whoever is still dry owns more |
+| Drag the year | from 1980 to 2050 |
+| Click | who or what it is, with its causes; click twice to go there |
+| / | find a land, a city, a company, a name |
+| T | show me around, in ten short stops |
 
 ## Narration
 

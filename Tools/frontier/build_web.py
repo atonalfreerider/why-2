@@ -15,6 +15,19 @@ OUT = os.path.join(ROOT, "Assets", "Resources", "Data", "frontier", "web.json")
 FIRMS = "visa amazon-shop blackrock big-bank buyout-firm youtube google-search app-store nvidia tsmc asml saudi-oil dot-com lilly-slimming-drug health-insurer booking credit-rater".split()
 STATES = "us-tariff income-tax suez-canal panama-canal hormuz".split()
 RARE = ["anyone, after a few days", "many, after months of training", "few: years of study, or a licence", "a few thousand in the world", "nobody else today"]
+# the pool of the mountain (chain.json) each river comes from, and where each centre of value lies in it: a plain lookup, made by hand
+WORK_AT = dict(p.split(":") for p in """cashier:supermarkets pharmacist:drug-distributors house-agent:landlords surgeon:hospitals hospital-nurse:hospitals home-carer:doctors-nurses landlord:landlords
+truck-driver:delivery ride-driver:roads meal-courier:restaurants garment-worker:clothes franchise-owner:restaurants visa:visa us-tariff:ports amazon-shop:amazon craft-seller:shops
+financial-adviser:asset-managers airline-pilot:airlines blackrock:asset-managers big-bank:banks buyout-firm:asset-managers waiter:restaurants fast-food-worker:restaurants hairdresser:shops
+childcare-worker:schools school-teacher:schools software-engineer:meta ai-lab-worker:anthropic it-worker-india:clouds phone-assembler:foxconn call-centre-agent:telecoms mobile-money-agent:telecoms
+us-farmer:farmers cocoa-farmer:farmers author:writing-and-pictures musician:television video-maker-100k:google app-maker:apple sole-trader:shops big-firm-lawyer:banks basketball-player:television
+store-manager:walmart giant-founder:amazon big-firm-boss:shops share-saver:asset-managers youtube:google google-search:google app-store:apple nvidia:nvidia tsmc:tsmc asml:asml
+suez-canal:suez-canal hormuz:strait-of-hormuz saudi-oil:saudi-aramco dot-com:telecoms lilly-slimming-drug:eli-lilly health-insurer:health-insurers booking:restaurants credit-rater:banks
+panama-canal:shipping farmer-india:farmers index-fund-worker:asset-managers""".split())  # a tax on income and a member of a parliament stand in no pool
+CENTRE_AT = dict(p.split(":") for p in """ai-tools:ai-models cloud:clouds data-centres:data-centres electricians:grid chips:nvidia elder-care:doctors-nurses slimming-drugs:eli-lilly medicines:medicines
+hospitals-nursing:hospitals mind-care:doctors-nurses pets:shops defence:arms-makers clean-power:sun-and-wind online-video:social-media online-adverts:google software:microsoft
+cyber-security:clouds money-care:asset-managers online-shops:amazon eating-out:restaurants beauty:shops live-shows:television games:games betting:games home-repair:builders rent:landlords
+tourism:airlines weddings:restaurants lessons:schools child-care:schools cashiers:supermarkets call-centres:telecoms bank-counters:banks print:writing-and-pictures cable-tv:television""".split())
 # what goes on paying while its maker sleeps (judged): nobody has to be there
 ASLEEP = "made-once capital money-lent business content rented-home".split()
 
@@ -58,7 +71,7 @@ def main():
     work = []
     for g in d["gates"]:
         j = judged["work/" + g["id"]]; kind = "firm" if g["id"] in FIRMS else "state" if g["id"] in STATES else "person"
-        work.append({"id": g["id"], "who": g["who"], "kind": kind, "zone": g["zone"], "chain": g["chain"], "flows": near(g["flows"], 4), "flowIs": g["flowIs"], "keeps": near(g["keeps"], 4),
+        work.append({"id": g["id"], "who": g["who"], "kind": kind, "zone": g["zone"], "chain": g["chain"], "at": WORK_AT.get(g["id"]), "flows": near(g["flows"], 4), "flowIs": g["flowIs"], "keeps": near(g["keeps"], 4),
                      "share": None if not g.get("keeps") else near(g["keeps"] / g["flows"]), "gate": g["gate"], "rare": round(j["others"], 2), "machine": round(j["machine"], 2), "known": round(j["known"], 2),
                      "hours": g.get("hours"), "scale": g["scale"], "people": near(g.get("people")), "growth": g.get("growth"), "tiers": shares(j), "stock": bool(g.get("stock")), "source": g["source"], "url": g["url"], "basis": g["basis"]})
     people = [w for w in work if w["kind"] == "person" and w["flows"] and w["keeps"]]; land = lands(); l = law(people, land)
@@ -69,7 +82,7 @@ def main():
         outputs.append({k: o.get(k) for k in ("id", "name", "needs", "until", "untilIs", "fails", "failsIs", "grows", "growsHow", "reaches", "source", "url", "basis")} |
                        {"low": p["low"], "middle": p["middle"], "high": p["high"], "per": p["per"], "paysWhat": p["what"], "worth": o.get("worth"), "asleep": o["id"] in ASLEEP, "known": round(j["known"], 2), "tiers": shares(j)})
     centres = [{k: c.get(k) for k in ("id", "name", "chain", "zone", "trend", "usd", "usdIs", "growth", "growthIs", "pay", "payIs", "workers", "workersAre", "room", "roomIs", "nextShare", "next", "why", "source", "url")} |
-               {"tiers": shares(judged["centre/" + c["id"]])} for c in d["centres"]]
+               {"at": CENTRE_AT.get(c["id"]), "tiers": shares(judged["centre/" + c["id"]])} for c in d["centres"]]
     behind = [{k: b.get(k) for k in ("id", "cause", "explains", "share", "effect", "unit", "of", "source", "url")} | {"tiers": shares(judged["behind/" + b["id"]])} for b in d["behind"]]
     seen = {s["id"]: s for s in d["seen"]}; by = lambda i: [[x["name"], x["value"]] for x in seen[i]["by"]]
     fame = {"accounts": [[n, seen[i]["value"]] for n, i in ((1e3, "over-1k"), (1e4, "over-10k"), (1e5, "over-100k"), (1e6, "over-1m"), (1e7, "over-10m"))],

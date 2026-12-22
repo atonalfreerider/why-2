@@ -62,16 +62,20 @@ namespace Why.UI
         public void Layout(Vector2 size, bool portrait, float safeTop)
         {
             float x = 0, gap = portrait ? 26 : Gap;
+            int ways = 0;
             for (int i = 0; i < words.Length; i++)
             {
                 bool there = FrontierMode.Has((Mode)i);
                 words[i].Show(there);
                 if (!there) continue;
+                ways++;
                 words[i].Text.fontSize = portrait ? TallSize : WordSize;
                 words[i].Fit();
                 x = words[i].Place(x, Height * 0.5f) + gap;
             }
 
+            // one word alone is no choice
+            bar.gameObject.SetActive(ways > 1);
             float width = Mathf.Max(0, x - gap);
             // on a phone it stands under the search box, over the sentence
             if (portrait) HudKit.PlaceTopLeft(bar, HudKit.PortraitMargin, HudKit.PortraitMargin + safeTop + 38, new Vector2(width, Height));

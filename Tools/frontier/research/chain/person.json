@@ -1455,7 +1455,7 @@
   },
   {
    "id": "big-firm-lawyer",
-   "who": "a lawyer in her fourth year at a top firm",
+   "who": "a lawyer in the fourth year at a top firm",
    "flows": 1388630,
    "flowIs": "fees paid to the firm, per lawyer",
    "keeps": 415000,

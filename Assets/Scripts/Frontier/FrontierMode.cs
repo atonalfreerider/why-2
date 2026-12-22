@@ -165,6 +165,12 @@ namespace Why.Frontier
             else if (mode == Mode.Where) root.Focus(FrontierRoot.View, seconds);
         }
 
+        /// <summary>The change that was asked for is over at once: a cut, for whoever has switched motion off (<see cref="Passage"/>).</summary>
+        internal static void Snap()
+        {
+            for (int i = 0; i < 3; i++) shown[i] = turned[i] = i == (int)now ? 1 : 0;
+        }
+
         /// <summary>Lets go of the place a mode was left in: it opens in its first view again.</summary>
         public static void Forget(Mode mode) => left[(int)mode] = null;
 

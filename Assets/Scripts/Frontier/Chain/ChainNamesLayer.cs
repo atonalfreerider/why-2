@@ -262,7 +262,7 @@ namespace Why.Frontier
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
             if (names == null || ChainForm.Now == null || ChainGpu.Now == null) return;
-            if (ChainRoot.Shown <= 0.002f)
+            if (ChainRoot.Shown <= 0.002f || Passage.HoldsTree)
             {
                 if (shown <= 0) return;
                 shown = stood = 0;

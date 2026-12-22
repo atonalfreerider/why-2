@@ -30,6 +30,28 @@ namespace Why.Frontier
         /// <summary>Pixels from an arm within which it is meant: nearly all of the light between two arms belongs to one of them.</summary>
         const float Touch = 26;
 
+        static NextLayer now;
+
+        /// <summary>The curtain, the edge between the known and the possible: a passage moves it.</summary>
+        internal static Transform Edge => now != null && now.river != null ? now.river[1].transform : null;
+
+        /// <summary>Names and whatever stands on them are placed again.</summary>
+        internal static void Relay()
+        {
+            if (now != null) now.namedVersion = -1;
+        }
+
+        /// <summary>Where the name of a strand stands at the end of its road, if it has one there: where a name that flies has to go.</summary>
+        internal static bool Spot(NextBook.Strand s, out Vector3 world, out Vector2 offset)
+        {
+            world = default;
+            offset = default;
+            if (now == null || s.Group != NextState.Group || now.places[s.Index].width <= 0) return false;
+            world = now.names[s.Index].Data;
+            offset = now.names[s.Index].PixelOffset;
+            return true;
+        }
+
         NextBook book;
         NextGpu gpu;
         NextStreams streams;
@@ -103,6 +125,7 @@ namespace Why.Frontier
             labels = ctx.Labels;
             NextStage.Create(ctx.Root);
             Mesh cut = plates.Make();
+            now = this;
             Gpu = gpu = new NextGpu(cut);
             plate = new Material(Shader.Find("Why/NxPlate")) { name = "Next plates", renderQueue = 2100 };
             plate.SetVector("_Counts", NextGpu.Counts(part > 1));
@@ -488,9 +511,13 @@ namespace Why.Frontier
         /// <summary>While the next year is shown the river, its words and its names are not there.</summary>
         bool Waits()
         {
-            if (waits == NextState.Yearly) return waits;
-            waits = NextState.Yearly;
-            foreach (MeshRenderer r in river) r.forceRenderingOff = waits;
+            // plates of a passage stand in for the river and its streams; the curtain stays with them
+            bool stands = Passage.HidesRiver, yearly = NextState.Yearly && !Passage.Retracting && !Passage.Carries;
+            river[0].forceRenderingOff = river[2].forceRenderingOff = stands || yearly || NextState.Yearly && !Passage.Retracting;
+            river[1].forceRenderingOff = NextState.Yearly && !Passage.Retracting && !Passage.Carries;
+            bool wait = NextState.Yearly && !Passage.Retracting;
+            if (waits == wait) return waits;
+            waits = wait;
             if (!waits) namedVersion = -1;
             else
             {
@@ -505,6 +532,7 @@ namespace Why.Frontier
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
             if (gpu == null || !NextStage.Ready) return;
+            Passage.Watch();
             NextStage.Tick(rig);
             Tufts(NextStage.Shown > 0.5f);
             if (Waits()) return;
@@ -560,7 +588,7 @@ namespace Why.Frontier
             // the names are the last to come and the first to go; beside the clock there are none
             float shown = FrontierMode.Now == Mode.Next && FrontierRoot.Here ? Mathf.Min(NextStage.Shown, NextState.Come) * (1 - NextState.Gone) : 0;
             bool moves = !gpu.Settled;
-            bool changed = Under() || moves || moved || NextState.Version != namedVersion || rig.Version != cameraVersion || NextStage.Version != stageVersion || namedYear != NextState.Turned || namedRan != NextState.Ran * NextState.Solid ||
+            bool changed = Under() || moves || moved || Passage.HidesNames || NextState.Version != namedVersion || rig.Version != cameraVersion || NextStage.Version != stageVersion || namedYear != NextState.Turned || namedRan != NextState.Ran * NextState.Solid ||
                            hovered != hoveredBefore || Mathf.Abs(shown - shownBefore) > 1e-3f || taggedVersion != streams.Version || tagged != streams.Named || asideBefore != NextState.Aside || footed != NextStage.Footed;
             if (!changed) return;
             moved = moves;
@@ -582,6 +610,12 @@ namespace Why.Frontier
             Arms(rig, g, there, hovered);
             Years(rig.Cam, g, there);
             Title(rig.Cam, g, NextState.Stop != null ? clear && NextState.Aside >= 1 : there && NextState.Picked == null && NextState.Aside <= 0);
+            // while plates fly their names fly with them; the places are worked out all the same
+            if (Passage.HidesNames)
+            {
+                foreach (LabelSpec l in specs) l.Hidden = true;
+            }
+
             labels.MarkDirty();
         }
 
@@ -758,11 +792,11 @@ namespace Why.Frontier
                 // nobody measured what became of it, or a phone leaves it out
                 if (ran && !alone && (after == 0 || gpu.LeftOut(s)) && k != hovered) continue;
                 if (after > 0 && c.Missed(after)) weight += 1 + 0.4f * Mathf.Min(3, Mathf.Abs(c.Real[after] - c.Mid[after])) + (gpu.Surprised(s) ? 3 : 0);
-                if (k == NextState.Picked || k == gpu.Open) weight += 9;
+                if (k == NextState.Picked || k == gpu.Open || Passage.Named(k)) weight += 9;
                 ranked.Add((s, weight));
             }
 
-            Spread(NextStage.Upright ? MostNamesUpright : MostNames);
+            Spread((NextStage.Upright ? MostNamesUpright : MostNames) + Passage.MoreNames);
             // a card at the right has that part of the screen; one column, right of the last arm; what is asked about alone has its name at its end
             float right = cam.pixelWidth - (FrontierState.Picked != null && !NextStage.Upright ? CardWide * unit : 0), line = 0, step = 1.1f * Line;
             foreach ((int s, float _) in ranked) line = Mathf.Max(line, alone ? 0 : ends[s].x);
@@ -791,7 +825,16 @@ namespace Why.Frontier
 
                 Phrase put = phrases[5 * s + way];
                 bool left = put.Left;
-                labels.SetText(l, put.Text);
+                // come from the Tree, a strand keeps the name of its crown beside its own
+                string said = put.Text, with = Passage.With(k);
+                if (with != null)
+                {
+                    // the crown's name first: it is the word that flew here
+                    said = with + " · " + said;
+                    put.Wide = Em(said);
+                }
+
+                labels.SetText(l, said);
                 Size(l, NameSize);
                 l.Color = left && (alone || gpu.Surprised(s)) || pointed ? Color.white : ran ? new Color(0.68f, 0.70f, 0.75f) : GraphStyle.Text;
                 l.Priority = 200 + (left ? 40 : 0) + (pointed ? 80 : 0) - 0.01f * s;

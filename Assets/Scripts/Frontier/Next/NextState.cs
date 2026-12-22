@@ -192,6 +192,29 @@ namespace Why.Frontier
             Changed();
         }
 
+        /// <summary>For a passage: this river (null: the one asked for) is there at once, whole.</summary>
+        internal static void There(NextBook.Group group)
+        {
+            End();
+            bool year = Yearly && group != null;
+            if (year) Yearly = false;
+            group ??= Chosen;
+            if (group != null && (group != Group || year)) Take(group, FrontierState.Year);
+            coming = null;
+            Gone = 0;
+            Come = 1;
+            Changed();
+        }
+
+        /// <summary>For a passage: the river that waits takes the place of the one that is there.</summary>
+        internal static void Turnover()
+        {
+            if (coming == null) return;
+            Take(coming, comingYear);
+            Gone = 0;
+            Come = 1;
+        }
+
         static void Take(NextBook.Group group, float year)
         {
             coming = null;
@@ -364,7 +387,11 @@ namespace Why.Frontier
         internal static void Tick(float dt)
         {
             if (Group == null) return;
-            if (coming != null)
+            // with a passage the known plates regroup at the edge; it says when the other river takes its place
+            if (coming != null && Passage.Regroups())
+            {
+            }
+            else if (coming != null)
             {
                 Gone = Mathf.MoveTowards(Gone, 1, dt / OutSeconds);
                 if (Gone >= 1)

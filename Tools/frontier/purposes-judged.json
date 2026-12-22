@@ -1,0 +1,68 @@
+{
+"general_services": {
+"name": "Running the government",
+"wants": 0.34,
+"fears": 0.67,
+"desire": 0.337
+},
+"debt_interest": {
+"name": "Interest on the public debt",
+"wants": 0.08,
+"fears": 0.57,
+"desire": 0.123
+},
+"defence": {
+"name": "Defence",
+"wants": 0.13,
+"fears": 0.66,
+"desire": 0.165
+},
+"order_safety": {
+"name": "Police, courts, prisons and fire brigades",
+"wants": 0.13,
+"fears": 0.8,
+"desire": 0.14
+},
+"economic_affairs": {
+"name": "Roads, railways, energy and help for business",
+"wants": 0.6,
+"fears": 0.48,
+"desire": 0.556
+},
+"environment": {
+"name": "Environment",
+"wants": 0.62,
+"fears": 0.55,
+"desire": 0.53
+},
+"housing_community": {
+"name": "Housing, water supply and street lighting",
+"wants": 0.74,
+"fears": 0.59,
+"desire": 0.556
+},
+"health": {
+"name": "Health care",
+"wants": 0.23,
+"fears": 0.82,
+"desire": 0.219
+},
+"recreation_culture_religion": {
+"name": "Culture, sport and broadcasting",
+"wants": 0.71,
+"fears": 0.15,
+"desire": 0.826
+},
+"education": {
+"name": "Schools and universities",
+"wants": 0.73,
+"fears": 0.48,
+"desire": 0.603
+},
+"social_protection": {
+"name": "Pensions and benefits",
+"wants": 0.21,
+"fears": 0.78,
+"desire": 0.212
+}
+}

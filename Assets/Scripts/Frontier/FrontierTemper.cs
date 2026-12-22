@@ -32,7 +32,7 @@ namespace Why.Frontier
                 else if (Ahead < 0.36f) w.Add("lives for today");
                 if (Bold > 0.6f) w.Add("bets big");
                 else if (Bold < 0.2f) w.Add("repeats what works");
-                if (Guard > 0.62f) w.Add("always on guard");
+                if (Guard > 0.62f) w.Add("is always on guard");
                 else if (Guard < 0.24f) w.Add("trusts others");
                 return string.Join(", ", w);
             }

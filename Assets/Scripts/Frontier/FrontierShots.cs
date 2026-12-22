@@ -52,6 +52,7 @@ namespace Why.Frontier
                 CameraPose pose = root.Rig.Pose;
                 Vector3 at = FrontierRoot.ToFrontier(pose.Target);
                 float wait = 0.9f;
+                FrontierLand.City home = null;
                 bool ground = false, placed = false, say = false, cost = true;
                 string zone = null, pick = null, film = null;
                 float then = -1;
@@ -87,6 +88,7 @@ namespace Why.Frontier
                             foreach (FrontierLand.City c in FrontierRoot.Land.Cities)
                             {
                                 if (c.name.Replace(" ", "_") != v) continue;
+                                home = c;
                                 at = FrontierRoot.Land.Point(c.tile, FrontierRoot.Land.Scaled(c.tile, c.u, c.v));
                                 ground = known = true;
                             }
@@ -110,7 +112,7 @@ namespace Why.Frontier
                         case "pitch": pose.Pitch = Number(v); break;
                         case "dist": pose.Distance = Number(v); break;
                         case "ground": ground = true; break;
-                        case "year": FrontierRoot.WantYear = Number(v); break;
+                        case "year": FrontierState.Year = Number(v); break;
                         case "wait": wait = Number(v); break;
                         case "lens": FrontierState.Lens = (Lens)Enum.Parse(typeof(Lens), v, true); break;
                         case "sea": FrontierState.Sea = FrontierLaw.Money((double)Number(v)); break;   // dollars
@@ -128,10 +130,14 @@ namespace Why.Frontier
                 if (ground) at.y = FrontierRoot.Land.GroundAt(new Vector2(at.x, at.z));
                 pose.Target = FrontierRoot.ToWorld(at);
                 if (placed) root.Rig.SetPose(pose);
+                // the lands keep the height of the last view for one more frame, and the rig would lift the eye over them
+                yield return null;
+                if (placed) root.Rig.SetPose(pose);
                 yield return new WaitForSecondsRealtime(wait);
                 if (ground)
                 {
-                    // the ground settles with the camera's distance: stand on it as it is now
+                    // in another year the land has another size, and the ground settles with the camera's distance: stand on it as it is now
+                    if (home != null) at = FrontierRoot.Land.Point(home.tile, FrontierRoot.Land.Scaled(home.tile, home.u, home.v));
                     at.y = FrontierRoot.Land.GroundAt(new Vector2(at.x, at.z));
                     pose.Target = FrontierRoot.ToWorld(at);
                     root.Rig.SetPose(pose);

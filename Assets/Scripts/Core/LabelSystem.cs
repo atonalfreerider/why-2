@@ -64,6 +64,7 @@ namespace Why
         internal float IconEm;            // icon quad size in em, 0 without a known icon (resolved when the label system takes the spec)
         internal float WidthEm;           // Width in em (EstimateEm with the icon and the plate's margins)
         internal float EstimateEm;        // the text's share of WidthEm, as EstimateWidth estimates it
+        internal int Lines = 1;           // how many lines the text has
         internal float TextEm = -1;       // the text's width in em as TextMeshPro sets it, for MeasuredVersion (-1: not measured)
         internal float TextLinesEm;       // the text's height in em as TextMeshPro sets it (its lines)
         internal int MeasuredVersion = -1;
@@ -224,6 +225,7 @@ namespace Why
             public float Fade = 1;        // last focus/handoff fade while placed, kept while fading out
             public bool Used;
             public bool OnTop;            // its spec's LabelSpec.OnTop when last assigned: its plate and leader follow it
+            public bool Foreign;          // on top, with a sign its font lacks (LiftSigns)
         }
 
         /// <summary>A label the last layout placed, and where.</summary>
@@ -672,6 +674,7 @@ namespace Why
             bool hasText = !string.IsNullOrEmpty(text);
             float em = EstimateWidth(text);
             spec.EstimateEm = em;
+            spec.Lines = LinesOf(text);
             if (spec.IconEm > 0) em += spec.IconEm * IconGlyphFraction + (hasText ? IconGapEm : 0);
             if (spec.Plate.a > 0) em += 2 * PlateMarginEm;
             spec.WidthEm = em;
@@ -726,6 +729,7 @@ namespace Why
             bool hasText = !string.IsNullOrEmpty(s.Text);
             float em = EstimateWidth(s.Text);
             s.EstimateEm = em;
+            s.Lines = LinesOf(s.Text);
             s.IconEm = !Icons.Has(s.Icon) ? 0 : hasText ? IconEm : IconOnlyEm;
             if (s.IconEm > 0) em += s.IconEm * IconGlyphFraction + (hasText ? IconGapEm : 0);
             if (s.Plate.a > 0) em += 2 * PlateMarginEm;
@@ -865,8 +869,19 @@ namespace Why
 
         // ------------------------------------------------------------------ widths
 
+        static int LinesOf(string text)
+        {
+            int lines = 1;
+            for (int i = 0; text != null && i < text.Length; i++)
+            {
+                if (text[i] == '\n') lines++;
+            }
+
+            return lines;
+        }
+
         /// <summary>
-        /// Width in em of the visible characters. Rich-text tags such as &lt;sup&gt; are skipped; characters
+        /// Width in em of the visible characters, of several lines the widest. Rich-text tags such as &lt;sup&gt; are skipped; characters
         /// inside &lt;sup&gt; or &lt;sub&gt; count at script size, and inside &lt;size=NN%&gt; at that size. It runs about
         /// 0.2 em wide of the text as set (the margin added at the end); where that decides whether a label stands,
         /// <see cref="Measured"/> measures the text itself.
@@ -874,10 +889,17 @@ namespace Why
         static float EstimateWidth(string text)
         {
             if (string.IsNullOrEmpty(text)) return 0;
-            float w = 0, script = 1, size = 1;
+            float w = 0, widest = 0, script = 1, size = 1;
             for (int i = 0; i < text.Length; i++)
             {
                 char c = text[i];
+                if (c == '\n')
+                {
+                    widest = Mathf.Max(widest, w);
+                    w = 0;
+                    continue;
+                }
+
                 if (c == '<')
                 {
                     int end = TagEnd(text, i);
@@ -895,6 +917,7 @@ namespace Why
                 w += script * size * (c == ' ' ? 0.28f : char.IsUpper(c) ? 0.64f : char.IsDigit(c) ? 0.55f : 0.5f);
             }
 
+            w = Mathf.Max(widest, w);
             return w > 0 ? w + 0.2f : 0;
         }
 
@@ -1091,7 +1114,7 @@ namespace Why
             {
                 em = s.SizePx * UiScale;
                 unit = UiScale;
-                est = Box.Of(s, s.Width * UiScale, s.SizePx, UiScale, LineEm, CapEm);
+                est = Box.Of(s, s.Width * UiScale, s.SizePx, UiScale, LineEm * s.Lines, CapEm + 0.5f * LineEm * (s.Lines - 1));
             }
 
             int places = 1 + (s.Fallbacks?.Length ?? 0);
@@ -1147,7 +1170,7 @@ namespace Why
                 {
                     Measured(s);
                     float width = s.Width * (s.WidthEm - s.EstimateEm + s.TextEm) / s.WidthEm;
-                    tru = Box.Of(s, width * UiScale, s.SizePx, UiScale, LineEm, CapEm);
+                    tru = Box.Of(s, width * UiScale, s.SizePx, UiScale, LineEm * s.Lines, CapEm + 0.5f * LineEm * (s.Lines - 1));
                     truState = 1;
                 }
             }
@@ -1419,6 +1442,7 @@ namespace Why
             if (s.OnTop) material = OnTopVariant(material);
             if (material != null && tmp.fontSharedMaterial != material) tmp.fontSharedMaterial = material;
             slot.OnTop = s.OnTop;
+            slot.Foreign = s.OnTop && HasForeign(tmp.font, s.Text);
             tmp.text = s.Text ?? string.Empty;
             slot.TextVersion = s.TextVersion;
             Sprite sprite = s.IconEm > 0 ? Icons.GetSprite(s.Icon) : null;
@@ -1490,6 +1514,9 @@ namespace Why
             if (slot.Plate != null && slot.Plate.enabled) slot.Plate.enabled = false;
         }
 
+        /// <summary>World units of one em under which TextMeshPro no longer draws letters.</summary>
+        const float LeastScale = 1.2e-4f;
+
         void Position(Slot slot, in Placed p)
         {
             if (!slot.Tmp.gameObject.activeSelf) slot.Tmp.gameObject.SetActive(true);
@@ -1498,13 +1525,24 @@ namespace Why
             if (ppu <= 0) return;
             LabelSpec s = slot.Spec;
             bool role = s.Role != LabelRole.None;
+            // beside a single person a label is so small a thing in the world that its letters fall apart: one on top of all else
+            // stands farther off on the same line of sight, as large on the screen
+            Vector3 world = p.World;
+            float size = (role ? p.EmPx : s.SizePx * UiScale) / ppu;
+            if (s.OnTop && size < LeastScale)
+            {
+                float k = LeastScale / size;
+                world = camT.position + (world - camT.position) * k;
+                ppu /= k;
+            }
+
             // its own offset or fallback as the layer has it now (a layer may move it between layouts), and a candidate's move
             int own = 1 + (s.Fallbacks?.Length ?? 0);
             Vector2 pixels = Offset(s, p.Place < own ? p.Place : 0);
             Vector3 offset = (camT.right * pixels.x + camT.up * pixels.y) * (role ? p.Unit : UiScale) / ppu;
             if (p.Place >= own) offset += (camT.right * p.Shift.x + camT.up * p.Shift.y) / ppu;
             Transform t = slot.Tmp.transform;
-            t.SetPositionAndRotation(p.World + offset, camT.rotation);
+            t.SetPositionAndRotation(world + offset, camT.rotation);
             float scale = (role ? p.EmPx : s.SizePx * UiScale) / ppu;
             t.localScale = new Vector3(scale, scale, scale);
             if (p.Leader) ShowLeader(slot, p, scale * ppu);
@@ -1512,6 +1550,7 @@ namespace Why
             slot.Alpha = Mathf.MoveTowards(slot.Alpha, 1, GraphTime.Delta * 5);
             slot.Fade = p.Fade;
             SetColor(slot, p.Fade);
+            if (slot.Foreign) LiftSigns(slot);
         }
 
         /// <summary>
@@ -1630,6 +1669,36 @@ namespace Why
         }
 
         static readonly int GuiZTestId = Shader.PropertyToID("unity_GUIZTestMode");
+
+        static bool HasForeign(TMP_FontAsset font, string text)
+        {
+            for (int i = 0; text != null && i < text.Length; i++)
+            {
+                if (text[i] > '~' && !font.HasCharacter(text[i])) return true;
+            }
+
+            return false;
+        }
+
+        readonly List<TMP_SubMesh> signs = new List<TMP_SubMesh>();
+        readonly HashSet<Material> lifted = new HashSet<Material>();
+
+        /// <summary>
+        /// A sign the font lacks ("≈") is drawn by a child of the text with a copy of its material that has lost the depth test, so
+        /// it hides behind the scene: gives it back. TextMeshPro lets such a copy go with the last sign that wears it, so a shown
+        /// label looks every frame.
+        /// </summary>
+        void LiftSigns(Slot slot)
+        {
+            slot.Tmp.GetComponentsInChildren(signs);
+            foreach (TMP_SubMesh sign in signs)
+            {
+                Material m = sign.sharedMaterial;
+                if (m == null || !lifted.Add(m)) continue;
+                m.SetInt(GuiZTestId, (int)UnityEngine.Rendering.CompareFunction.Always);
+                if (lifted.Count > 64) lifted.RemoveWhere(old => old == null);
+            }
+        }
 
         /// <summary>The plates and leaders of on-top labels: UI/Default (it reads the depth test from the material, where
         /// Sprites/Default always tests), alpha blended like the icons' material.</summary>

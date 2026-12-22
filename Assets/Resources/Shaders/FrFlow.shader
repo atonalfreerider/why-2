@@ -116,7 +116,7 @@ Shader "Why/FrFlow"
                 dir = dl > 1e-3 ? dir / dl : float2(1, 0);
                 float2 side = float2(-dir.y, dir.x);
                 float pxPerUnit = abs(UNITY_MATRIX_P[1][1]) * scr.y / c.w;
-                float size = max(v.t.z + v.t.w * pxPerUnit, 0.6);
+                float size = max(v.t.z * FrDots() + v.t.w * pxPerUnit, 0.6);
                 float2 off;
                 float stretch = 1;
                 if (kind == 2) off = side * v.c.x * size * 0.5;
@@ -154,7 +154,7 @@ Shader "Why/FrFlow"
                     if (i.along.y != 0)
                     {
                         float ph = frac(i.along.x * 3 - _FrShow.w * i.along.y);
-                        a *= 0.55 + 1.3 * exp(-ph * 7);
+                        a *= 0.55 + 1.3 * exp(-ph * 7) * smoothstep(0, 0.06, ph); // a soft front
                     }
                 }
                 else if (i.uv.z > 0.5)

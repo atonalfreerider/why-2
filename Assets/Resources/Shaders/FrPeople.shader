@@ -96,7 +96,7 @@ Shader "Why/FrPeople"
 
                 float4 q = _FrTile[tile];
                 float2 xz = q.xy + m;
-                float px = _Near > 0.5 ? FrPixelNear(xz) : FrPixel(float3(xz.x, 0.1, xz.y));
+                float dots = FrDots(), px = dots * (_Near > 0.5 ? FrPixelNear(xz) : FrPixel(float3(xz.x, 0.1, xz.y)));
                 // a level lights up as its people come to stand a few pixels apart
                 float apart = _Side * exp2(level) / px;
                 float fade = smoothstep(1.7, 3.4, apart);
@@ -120,9 +120,9 @@ Shader "Why/FrPeople"
                 // stand clear of the ground's facets: a step of about one patch toward the eye
                 ws += normalize(_WorldSpaceCameraPos - ws) * _Side * 1.2;
                 float4 cs = TransformWorldToHClip(ws);
-                float2 off = v.corner * size;
+                float2 off = v.corner * size;                             // in pixels of a screen 1080 high
                 off.y += size * 0.94 * figure;                            // a figure stands on its feet
-                cs.xy += off * 2 / _ScreenParams.xy * float2(1, _ProjectionParams.x < 0 ? -1 : 1) * cs.w;
+                cs.xy += off * dots * 2 / _ScreenParams.xy * float2(1, _ProjectionParams.x < 0 ? -1 : 1) * cs.w;
                 #if UNITY_REVERSED_Z
                 cs.z += 2e-4 * cs.w;
                 #else

@@ -59,15 +59,25 @@ namespace Why.Frontier
         /// <summary>The writer for a kind of thing under one lens: a land's card tells of its state under Power, of its future under Future.</summary>
         public static void Register(string kind, Lens lens, Func<Pick, Card> write) => writers[kind + "|" + lens] = write;
 
-        /// <summary>The card of a pick under the lens in use, or null when nobody writes one.</summary>
+        static Func<Pick, Card> why;
+
+        /// <summary>Who writes the cards while the present is seen by its causes, whatever the kind.</summary>
+        public static void RegisterWhy(Func<Pick, Card> write) => why = write;
+
+        /// <summary>The card of a pick under the mode and the lens in use, or null when nobody writes one.</summary>
         public static Card For(Pick pick)
         {
             if (pick == null) return null;
+            if (FrontierMode.Now == Mode.Why && why?.Invoke(pick) is Card cause) return cause;
             string kind = pick.Kind ?? "";
             Card card = writers.TryGetValue(kind + "|" + FrontierState.Lens, out Func<Pick, Card> own) ? own(pick) : null;
             return card ?? (writers.TryGetValue(kind, out Func<Pick, Card> write) ? write(pick) : null);
         }
 
-        internal static void Reset() => writers.Clear();
+        internal static void Reset()
+        {
+            writers.Clear();
+            why = null;
+        }
     }
 }

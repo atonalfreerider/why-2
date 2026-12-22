@@ -247,7 +247,7 @@ namespace Why.Director
         {
             Current = this;
             root = graphRoot;
-            root.TourRequested += StartTour;
+            root.TourRequested += Asked;
             root.FocusChanged += OnFocusChanged;
             root.OrientationChanged += OnOrientationChanged;
             BuildUi();
@@ -308,7 +308,7 @@ namespace Why.Director
             if (Current == this) Current = null;
             TourScript.Story = null;
             if (root == null) return;
-            root.TourRequested -= StartTour;
+            root.TourRequested -= Asked;
             root.FocusChanged -= OnFocusChanged;
             root.OrientationChanged -= OnOrientationChanged;
             if (active) ExitTour();
@@ -372,6 +372,13 @@ namespace Why.Director
             steps = null;    // the story's script loads in its place
             chapters = null;
             StartTour();
+        }
+
+        /// <summary>The tour's button or key: where the present has the screen the viewer is shown around in it, else the tour starts.</summary>
+        void Asked()
+        {
+            if (Frontier.FrontierRoot.Here && Frontier.FrontierWalk.Current != null) Frontier.FrontierWalk.Current.Begin();
+            else StartTour();
         }
 
         /// <summary>Starts the guided tour. Requests made while the graph is loading start it once loaded.</summary>
@@ -803,7 +810,17 @@ namespace Why.Director
             Vector3 world = anchor.WorldUnder(preset.Warp());
             CameraPose pose = preset.Pose();
             bool wholeGraph = preset.Polar && preset.PolarArc < 0;
-            pose.Target = Vector3.Lerp(pose.Target, world, wholeGraph ? WholeGraphFraming : AnchorFraming);
+            if (preset.Polar || preset.FixedTarget.HasValue || ScreenLayout.IsPortrait)
+            {
+                pose.Target = Vector3.Lerp(pose.Target, world, wholeGraph ? WholeGraphFraming : AnchorFraming);
+            }
+            else
+            {
+                // along the timeline only: across it the view keeps its own framing, the axis in the lower third and the fan above it
+                Vector3 along = Quaternion.Euler(0, pose.Yaw, 0) * Vector3.right;
+                pose.Target += along * (AnchorFraming * Vector3.Dot(world - pose.Target, along));
+            }
+
             Camera cam = root.Rig.Cam;
             if (ScreenLayout.IsPortrait) pose.Target += PortraitLift(pose, cam.fieldOfView);
             root.Rig.FlyTo(pose, TransitionSeconds);
@@ -866,7 +883,7 @@ namespace Why.Director
             if (kb == null || TextFieldFocused() || CameraRig.InputLocked) return;
             if (!active)
             {
-                if (kb.tKey.wasPressedThisFrame && root.IsLoaded) StartTour();
+                if (kb.tKey.wasPressedThisFrame && root.IsLoaded) Asked();
                 return;
             }
 

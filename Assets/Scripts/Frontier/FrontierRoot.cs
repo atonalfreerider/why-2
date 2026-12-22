@@ -19,10 +19,10 @@ namespace Why.Frontier
         public static bool Ready => Transform != null && Land != null;
 
         /// <summary>The year the land shows (2026: today).</summary>
-        public static float Year { get; private set; } = FrontierLand.BaseYear;
+        public static float Year { get; private set; } = FrontierState.Today;
 
         /// <summary>The year asked for; <see cref="Year"/> glides there.</summary>
-        public static float WantYear { get; set; } = FrontierLand.BaseYear;
+        public static float WantYear { get; set; } = FrontierState.Today;
 
         /// <summary>Where the sea stands now, in steps (0: at nothing owned); it glides to <see cref="FrontierState.Sea"/>.</summary>
         public static float Sea { get; private set; }
@@ -33,7 +33,10 @@ namespace Why.Frontier
         /// <summary>How far heights have turned from steps of ten (0) to true height (1).</summary>
         public static float True { get; private set; }
 
-        /// <summary>How present the frontier is: 1 on the clock's own path, 0 where a view unrolls time.</summary>
+        /// <summary>How present the present is: 1 on the clock's own path, 0 where a view unrolls time.</summary>
+        public static float Open { get; private set; }
+
+        /// <summary>How present the lands are: they go while the present is seen another way (<see cref="FrontierMode"/>).</summary>
         public static float Presence { get; private set; }
 
         /// <summary>The camera's target in frontier space, its distance, and the pixels a unit covers at distance 1.</summary>
@@ -106,8 +109,10 @@ namespace Why.Frontier
             go.transform.localPosition = Place;
             Transform = go.transform;
             Land = land;
-            Year = WantYear = FrontierLand.BaseYear;
-            Presence = 0;
+            Year = WantYear = FrontierState.Today;
+            Perch = null;
+            Touch = null;
+            Open = Presence = 0;
             Sea = Goal = True = turned = Back = 0;
             Here = false;
             Shader.SetGlobalFloat(BackId, 0);
@@ -134,6 +139,15 @@ namespace Why.Frontier
             }
         }
 
+        /// <summary>
+        /// Lets the camera rest on what stands in the air: asked with a world point and the height of the ground there, it gives the
+        /// height of what is above it. Set by the part that has bodies in the air; null: the ground.
+        /// </summary>
+        public static System.Func<Vector3, float, float> Perch;
+
+        /// <summary>The same for a ray: what it meets before the ground (asked with the ground's point, null where it misses).</summary>
+        public static System.Func<Ray, Vector3?, Vector3?> Touch;
+
         static readonly System.Func<Ray, Vector3?> hit = Hit;
         static readonly System.Func<Vector3, float> floor = FloorAt;
 
@@ -144,8 +158,8 @@ namespace Why.Frontier
             Ray r = new Ray(ToFrontier(world.origin), Transform.InverseTransformDirection(world.direction));
             Vector3? hit = Land.Raycast(r);
             // the sea beyond the lands is not a place to go
-            if (!hit.HasValue || Mathf.Abs(hit.Value.x - 0.4f) > 9f || Mathf.Abs(hit.Value.z - 0.1f) > 6f) return null;
-            return ToWorld(hit.Value);
+            Vector3? ground = !hit.HasValue || Mathf.Abs(hit.Value.x - 0.4f) > 9f || Mathf.Abs(hit.Value.z - 0.1f) > 6f ? (Vector3?)null : ToWorld(hit.Value);
+            return Touch != null ? Touch(world, ground) : ground;
         }
 
         /// <summary>Height of the ground under a world point, NaN away from the frontier (<see cref="CameraRig.Floor"/>).</summary>
@@ -154,8 +168,13 @@ namespace Why.Frontier
             if (Presence < 0.5f) return float.NaN;
             Vector3 p = ToFrontier(world);
             if (Mathf.Abs(p.x - 0.4f) > 9f || Mathf.Abs(p.z - 0.1f) > 6f) return float.NaN;
-            return ToWorld(new Vector3(p.x, Land.GroundAt(new Vector2(p.x, p.z)), p.z)).y;
+            float y = ToWorld(new Vector3(p.x, Land.GroundAt(new Vector2(p.x, p.z)), p.z)).y;
+            return Perch != null ? Perch(world, y) : y;
         }
+
+        /// <summary>How high the lands are drawn from a camera's distance: whole mountains far off, a third as steep among people (a slope must be walkable to the eye).</summary>
+        public static float LiftAt(float distance) =>
+            Mathf.Lerp(0.34f, 1.3f, Mathf.Pow(Mathf.InverseLerp(Mathf.Log(0.3f), Mathf.Log(8f), Mathf.Log(distance)), 2.6f));
 
         public static Vector3 ToWorld(Vector3 frontier) => Transform.TransformPoint(frontier);
         public static Vector3 ToFrontier(Vector3 world) => Transform.InverseTransformPoint(world);
@@ -163,9 +182,11 @@ namespace Why.Frontier
         static bool HasScreen(CameraRig rig)
         {
             GraphRoot root = GraphRoot.Instance;
-            if (root == null || root.TourActive || Presence < 0.5f) return false;
+            if (root == null || root.TourActive || Open < 0.5f) return false;
             bool own = root.CurrentPreset != null && root.CurrentPreset.Id == View;
             if (own && rig.Flying) return true;
+            // passing by is no visit: the opening's camera rides over the lands, and so may a flight to another view
+            if (GraphReveal.On || (!own && rig.Flying && !Here)) return false;
             return Mathf.Abs(Focus.x - 0.4f) < 9f && Mathf.Abs(Focus.z - 0.1f) < 6.5f &&
                    Across < (own ? OwnFrom : Here ? FarFrom : NearFrom);
         }
@@ -176,7 +197,9 @@ namespace Why.Frontier
             float dt = GraphTime.Delta;
             int before = Version;
             bool here = GraphWarp.Current.Unroll < 0.02f;
-            Presence = Mathf.MoveTowards(Presence, here ? 1 : 0, dt * (here ? 1.2f : 3f));
+            Open = Mathf.MoveTowards(Open, here ? 1 : 0, dt * (here ? 1.2f : 3f));
+            FrontierMode.Tick();
+            Presence = Open * FrontierMode.Shown(Mode.Where);
             if (Mathf.Abs(Year - WantYear) > 1e-3f)
             {
                 float step = Mathf.Max(4f, 2.5f * Mathf.Abs(WantYear - Year)) * dt;
@@ -204,16 +227,15 @@ namespace Why.Frontier
             PixelsAtOne = cam != null ? cam.pixelHeight / (2 * Mathf.Tan(cam.fieldOfView * Mathf.Deg2Rad * 0.5f)) : 1300;
             FocusTile = Land.NearestTile(new Vector2(Focus.x, Focus.z));
             Here = HasScreen(rig);
-            float back = Here ? BackMost * Mathf.SmoothStep(0, 1, Mathf.InverseLerp(BackFrom, BackTo, Across)) : 0;
+            GraphRoot.Instance.Mirror = Presence > 0.02f && True < 0.98f && (Here || Across < 2 * FarFrom);
+            float back = Here ? Mathf.Max(BackMost * Mathf.SmoothStep(0, 1, Mathf.InverseLerp(BackFrom, BackTo, Across)), 1 - FrontierMode.Shown(Mode.Where)) : 0;
             if (back != Back)
             {
                 Back = Mathf.MoveTowards(Back, back, dt * 1.6f);
                 Shader.SetGlobalFloat(BackId, Back);
             }
 
-            // whole mountains at the world's distance, a third as steep among people: a slope must be walkable to the eye
-            float close = Mathf.InverseLerp(Mathf.Log(0.3f), Mathf.Log(8f), Mathf.Log(Distance));
-            float lift = Mathf.Lerp(0.34f, 1.3f, Mathf.Pow(close, 2.6f));
+            float lift = LiftAt(Distance);
             float end = Mathf.Lerp(4.3f, 3.0f, Mathf.SmoothStep(0, 1, Mathf.InverseLerp(Mathf.Log(0.03f), Mathf.Log(0.6f), Mathf.Log(Distance))));
             float debt = Mathf.Lerp(1f, 0.10f, Mathf.SmoothStep(0, 1, Mathf.InverseLerp(Mathf.Log(0.15f), Mathf.Log(1.5f), Mathf.Log(Distance))));
             if (Mathf.Abs(lift - Land.Lift) > 1e-4f || Mathf.Abs(end - FrontierLaw.GroundEnd) > 1e-4f || Mathf.Abs(debt - FrontierLaw.DebtDepth) > 1e-4f)

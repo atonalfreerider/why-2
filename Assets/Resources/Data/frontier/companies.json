@@ -1,5 +1,5 @@
 {
-"note": "Companies of the frontier. Sources: Tools/frontier/research/companies.json. Money in billions of US dollars, values of 21 December 2026 (private companies: last price paid). desire, want, fear, pays, temper (looks ahead, stakes, guards): judged by Jev. bu, bv: where the body floats, pushed off its neighbours.",
+"note": "Companies of the frontier. Sources: Tools/frontier/research/companies.json. Money in billions of US dollars, values of 21 December 2026 (private companies: last price paid). desire, want, fear, pays, temper (looks ahead, stakes, guards): judged by Jev. bu, bv: where the body floats, pushed off its neighbours. state: the part a state owns (stateAssumed: it controls the company, its share is not in the research and drawn as half). links: from who pays to who sells, or from who owns to who is owned; part in percent of the seller's income or of the shares, 0 where unknown.",
 "asOf": "2026-12-21",
 "companies": [
 {
@@ -9,9 +9,9 @@
 "tile": 1,
 "u": 0.095,
 "v": -0.1593,
-"bu": 0.0754,
-"bv": -0.179,
-"r": 0.0408,
+"bu": 0.0285,
+"bv": -0.086,
+"r": 0.0358,
 "value": 247.6,
 "valueKind": "market cap",
 "value2025": 240.96,
@@ -35,6 +35,14 @@
 0.1,
 0.27
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -44,9 +52,9 @@
 "tile": 1,
 "u": 0.1242,
 "v": -0.1301,
-"bu": 0.1445,
-"bv": -0.1097,
-"r": 0.0394,
+"bu": 0.106,
+"bv": -0.0863,
+"r": 0.0346,
 "value": 223.4,
 "valueKind": "market cap",
 "value2025": 222.39,
@@ -70,6 +78,14 @@
 0.33,
 0.28
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": [
 {
 "to": "stripe",
@@ -86,9 +102,9 @@
 "tile": 1,
 "u": -0.1768,
 "v": -0.0745,
-"bu": -0.1768,
-"bv": -0.0745,
-"r": 0.0309,
+"bu": -0.1295,
+"bv": -0.0516,
+"r": 0.0271,
 "value": 107.66,
 "valueKind": "market cap",
 "value2025": 103.75,
@@ -112,6 +128,14 @@
 0.31,
 0.43
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -121,9 +145,9 @@
 "tile": 0,
 "u": -0.7621,
 "v": 0.0659,
-"bu": -1.0465,
-"bv": -0.062,
-"r": 0.1109,
+"bu": -0.8827,
+"bv": -0.0366,
+"r": 0.0973,
 "value": 4970.0,
 "valueKind": "market cap",
 "value2025": 3997.0,
@@ -147,6 +171,14 @@
 0.27,
 0.48
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "Nobody owns much: the largest owners are funds, BlackRock with 8.0%.",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": [
 {
 "to": "tsmc",
@@ -163,9 +195,9 @@
 "tile": 0,
 "u": -0.7621,
 "v": 0.0659,
-"bu": -0.6718,
-"bv": 0.0898,
-"r": 0.0988,
+"bu": -0.6594,
+"bv": 0.0629,
+"r": 0.0867,
 "value": 3514.0,
 "valueKind": "market cap",
 "value2025": 3802.0,
@@ -189,6 +221,14 @@
 0.48,
 0.49
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "The founders, Larry Page and Sergey Brin, hold 52.7% of the votes and can replace him.",
+"held": 0.527,
+"holder": "owner",
+"ring": "its two founders hold 53% of the votes",
 "ties": [
 {
 "to": "anthropic",
@@ -205,9 +245,9 @@
 "tile": 0,
 "u": -0.6554,
 "v": 0.4547,
-"bu": -0.6212,
-"bv": 0.6191,
-"r": 0.0978,
+"bu": -0.4252,
+"bv": 0.749,
+"r": 0.0858,
 "value": 3406.0,
 "valueKind": "market cap",
 "value2025": 3625.0,
@@ -231,6 +271,14 @@
 0.29,
 0.41
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "Nobody owns much: the largest owners are funds, BlackRock with 8.2%.",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": [
 {
 "to": "openai",
@@ -259,9 +307,9 @@
 "tile": 0,
 "u": -0.7621,
 "v": 0.0659,
-"bu": -0.7504,
-"bv": -0.1369,
-"r": 0.0977,
+"bu": -0.7334,
+"bv": -0.3873,
+"r": 0.0857,
 "value": 3394.0,
 "valueKind": "market cap",
 "value2025": 4638.0,
@@ -285,7 +333,21 @@
 0.34,
 0.35
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "He owns about 3.5%; the largest owners are funds, BlackRock with 8.1%.",
+"held": 0.035,
+"holder": "chief",
+"ring": "owns about 3.5% of it",
 "ties": [
+{
+"to": "amazon",
+"role": "customer",
+"what": "brought about 53% of revenue on analysts' estimates (15%, 14%, 12% and 11%)",
+"share": "about 53%"
+},
 {
 "to": "alphabet",
 "role": "customer",
@@ -294,12 +356,6 @@
 },
 {
 "to": "microsoft",
-"role": "customer",
-"what": "brought about 53% of revenue on analysts' estimates (15%, 14%, 12% and 11%)",
-"share": "about 53%"
-},
-{
-"to": "amazon",
 "role": "customer",
 "what": "brought about 53% of revenue on analysts' estimates (15%, 14%, 12% and 11%)",
 "share": "about 53%"
@@ -317,7 +373,7 @@
 "share": ""
 },
 {
-"to": "sk-hynix",
+"to": "micron",
 "role": "supplier",
 "what": "sell it memory",
 "share": ""
@@ -329,7 +385,7 @@
 "share": ""
 },
 {
-"to": "micron",
+"to": "sk-hynix",
 "role": "supplier",
 "what": "sell it memory",
 "share": ""
@@ -343,9 +399,9 @@
 "tile": 0,
 "u": -0.6617,
 "v": 0.4485,
-"bu": -0.7449,
-"bv": 0.4221,
-"r": 0.0929,
+"bu": -0.6282,
+"bv": 0.6639,
+"r": 0.0814,
 "value": 2915.0,
 "valueKind": "market cap",
 "value2025": 2485.0,
@@ -369,6 +425,14 @@
 0.4,
 0.42
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "Jeff Bezos, its founder, still owns about 9%.",
+"held": 0.09,
+"holder": "owner",
+"ring": "its founder owns about 9%",
 "ties": [
 {
 "to": "openai",
@@ -391,9 +455,9 @@
 "tile": 0,
 "u": -0.0094,
 "v": -0.4359,
-"bu": -0.0028,
-"bv": -0.5109,
-"r": 0.0827,
+"bu": -0.0288,
+"bv": -0.4588,
+"r": 0.0725,
 "value": 2061.0,
 "valueKind": "market cap",
 "value2025": 0,
@@ -417,6 +481,14 @@
 0.64,
 0.48
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "He holds more than 82% of the votes. Nobody can vote him out.",
+"held": 0.82,
+"holder": "chief",
+"ring": "holds over 82% of the votes",
 "ties": [
 {
 "to": "anthropic",
@@ -433,9 +505,9 @@
 "tile": 0,
 "u": -0.7683,
 "v": 0.0847,
-"bu": -0.8626,
-"bv": 0.1996,
-"r": 0.0817,
+"bu": -0.7875,
+"bv": 0.4444,
+"r": 0.0716,
 "value": 1984.0,
 "valueKind": "market cap",
 "value2025": 0,
@@ -459,6 +531,14 @@
 0.87,
 0.27
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": [
 {
 "to": "alphabet",
@@ -493,9 +573,9 @@
 "tile": 0,
 "u": -0.7621,
 "v": 0.0659,
-"bu": -0.458,
-"bv": 0.1372,
-"r": 0.0807,
+"bu": -0.5427,
+"bv": -0.2625,
+"r": 0.0707,
 "value": 1912.0,
 "valueKind": "market cap",
 "value2025": 1669.0,
@@ -519,6 +599,14 @@
 0.28,
 0.44
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "Nobody owns much: the largest owners are funds, BlackRock with 8.3%.",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": [
 {
 "to": "tsmc",
@@ -530,14 +618,14 @@
 },
 {
 "id": "meta",
-"name": "Meta Platforms",
+"name": "Meta",
 "zone": "USA",
 "tile": 0,
 "u": -0.7621,
 "v": 0.0721,
-"bu": -0.5824,
-"bv": 0.2882,
-"r": 0.0797,
+"bu": -0.2879,
+"bv": 0.0837,
+"r": 0.0699,
 "value": 1846.0,
 "valueKind": "market cap",
 "value2025": 1671.0,
@@ -561,6 +649,14 @@
 0.5,
 0.42
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "He owns about 13% of the shares but has 61% of the votes. Nobody can vote him out.",
+"held": 0.61,
+"holder": "chief",
+"ring": "holds 61% of the votes",
 "ties": [
 {
 "to": "amd",
@@ -577,9 +673,9 @@
 "tile": 0,
 "u": -0.0345,
 "v": -0.2979,
-"bu": -0.119,
-"bv": -0.2268,
-"r": 0.0752,
+"bu": -0.1336,
+"bv": -0.0765,
+"r": 0.0659,
 "value": 1547.0,
 "valueKind": "market cap",
 "value2025": 1580.0,
@@ -603,6 +699,14 @@
 0.58,
 0.42
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "He owns about 20% of the shares, the largest part.",
+"held": 0.2,
+"holder": "chief",
+"ring": "owns about 20% of it",
 "ties": [
 {
 "to": "catl",
@@ -619,9 +723,9 @@
 "tile": 0,
 "u": -0.7683,
 "v": 0.0847,
-"bu": -0.9365,
-"bv": 0.3692,
-"r": 0.07,
+"bu": -0.4742,
+"bv": 0.1306,
+"r": 0.0614,
 "value": 1250,
 "valueKind": "private valuation",
 "value2025": 0,
@@ -645,6 +749,14 @@
 0.76,
 0.24
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "Microsoft owns about 27%, the OpenAI foundation 26%, SoftBank 13%.",
+"held": 0.27,
+"holder": "owner",
+"ring": "Microsoft owns about 27%",
 "ties": [
 {
 "to": "microsoft",
@@ -659,9 +771,21 @@
 "share": "about 24%"
 },
 {
+"to": "softbank",
+"role": "owner",
+"what": "has invested $64.6bn for about 13% of it",
+"share": "about 13%"
+},
+{
 "to": "oracle",
 "role": "supplier",
 "what": "OpenAI agreed to buy $300bn of computing power from it over five years",
+"share": ""
+},
+{
+"to": "amazon",
+"role": "supplier",
+"what": "OpenAI committed to $138bn of its cloud",
 "share": ""
 }
 ]
@@ -673,9 +797,9 @@
 "tile": 0,
 "u": 0.0157,
 "v": 0.1286,
-"bu": 0.0157,
-"bv": 0.1286,
-"r": 0.0696,
+"bu": -0.0075,
+"bv": 0.2771,
+"r": 0.061,
 "value": 1227.0,
 "valueKind": "market cap",
 "value2025": 1074.0,
@@ -699,6 +823,14 @@
 0.25,
 0.35
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "Its largest listed owner is a fund, Vanguard with 8.4%.",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -708,9 +840,9 @@
 "tile": 0,
 "u": 0.3042,
 "v": 0.0909,
-"bu": 0.2608,
-"bv": 0.0637,
-"r": 0.0685,
+"bu": 0.2408,
+"bv": 0.3134,
+"r": 0.0601,
 "value": 1170.0,
 "valueKind": "market cap",
 "value2025": 966.15,
@@ -734,6 +866,14 @@
 0.38,
 0.27
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -743,9 +883,9 @@
 "tile": 0,
 "u": 0.0721,
 "v": -0.0596,
-"bu": 0.0785,
-"bv": -0.0567,
-"r": 0.0642,
+"bu": 0.045,
+"bv": -0.0572,
+"r": 0.0563,
 "value": 963.36,
 "valueKind": "market cap",
 "value2025": 890.88,
@@ -769,6 +909,14 @@
 0.2,
 0.33
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": [
 {
 "to": "pg",
@@ -780,14 +928,14 @@
 },
 {
 "id": "micron",
-"name": "Micron Technology",
+"name": "Micron",
 "zone": "USA",
 "tile": 0,
 "u": -0.5425,
 "v": 0.2603,
-"bu": -0.4094,
-"bv": 0.3054,
-"r": 0.0629,
+"bu": -0.1559,
+"bv": 0.347,
+"r": 0.0551,
 "value": 904.52,
 "valueKind": "market cap",
 "value2025": 320.53,
@@ -811,6 +959,14 @@
 0.41,
 0.3
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -820,9 +976,9 @@
 "tile": 0,
 "u": -0.7621,
 "v": 0.0659,
-"bu": -0.8558,
-"bv": 0.0255,
-"r": 0.0612,
+"bu": -0.3849,
+"bv": -0.1703,
+"r": 0.0537,
 "value": 835.7,
 "valueKind": "market cap",
 "value2025": 350.01,
@@ -846,6 +1002,14 @@
 0.38,
 0.31
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": [
 {
 "to": "tsmc",
@@ -874,9 +1038,9 @@
 "tile": 0,
 "u": 0.6429,
 "v": 0.1976,
-"bu": 0.7441,
-"bv": 0.1184,
-"r": 0.0607,
+"bu": 0.529,
+"bv": 0.3044,
+"r": 0.0532,
 "value": 812.43,
 "valueKind": "market cap",
 "value2025": 901.67,
@@ -900,6 +1064,14 @@
 0.13,
 0.29
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -909,9 +1081,9 @@
 "tile": 0,
 "u": -0.7683,
 "v": 0.0847,
-"bu": -1.0343,
-"bv": 0.1743,
-"r": 0.0605,
+"bu": -0.3805,
+"bv": 0.4425,
+"r": 0.0531,
 "value": 806.68,
 "valueKind": "market cap",
 "value2025": 685.11,
@@ -935,6 +1107,14 @@
 0.22,
 0.51
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -944,9 +1124,9 @@
 "tile": 0,
 "u": 0.047,
 "v": -0.3042,
-"bu": 0.1206,
-"bv": -0.2549,
-"r": 0.0559,
+"bu": 0.16,
+"bv": -0.2155,
+"r": 0.049,
 "value": 635.95,
 "valueKind": "market cap",
 "value2025": 507.79,
@@ -970,6 +1150,14 @@
 0.29,
 0.38
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -979,9 +1167,9 @@
 "tile": 0,
 "u": 0.6303,
 "v": 0.185,
-"bu": 0.506,
-"bv": 0.1079,
-"r": 0.0552,
+"bu": 0.4037,
+"bv": 0.2034,
+"r": 0.0484,
 "value": 612.49,
 "valueKind": "market cap",
 "value2025": 500.24,
@@ -1005,6 +1193,14 @@
 0.3,
 0.34
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -1014,9 +1210,9 @@
 "tile": 0,
 "u": 0.6429,
 "v": 0.2101,
-"bu": 0.6747,
-"bv": 0.2398,
-"r": 0.054,
+"bu": 0.642,
+"bv": 0.0837,
+"r": 0.0474,
 "value": 574.09,
 "valueKind": "market cap",
 "value2025": 523.96,
@@ -1040,6 +1236,14 @@
 0.23,
 0.5
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -1049,9 +1253,9 @@
 "tile": 0,
 "u": -0.7558,
 "v": 0.0659,
-"bu": -0.4838,
-"bv": -0.0227,
-"r": 0.0522,
+"bu": -0.2565,
+"bv": -0.1952,
+"r": 0.0458,
 "value": 518.43,
 "valueKind": "market cap",
 "value2025": 308.81,
@@ -1075,6 +1279,14 @@
 0.2,
 0.48
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -1084,9 +1296,9 @@
 "tile": 0,
 "u": 0.2415,
 "v": 0.1788,
-"bu": 0.2364,
-"bv": 0.2084,
-"r": 0.0519,
+"bu": 0.1761,
+"bv": 0.0509,
+"r": 0.0455,
 "value": 507.88,
 "valueKind": "market cap",
 "value2025": 406.46,
@@ -1110,6 +1322,14 @@
 0.27,
 0.3
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -1121,7 +1341,7 @@
 "v": -0.4045,
 "bu": 0.5739,
 "bv": -0.4045,
-"r": 0.0516,
+"r": 0.0452,
 "value": 498.86,
 "valueKind": "market cap",
 "value2025": 449.77,
@@ -1145,6 +1365,14 @@
 0.47,
 0.4
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "The largest listed owner is a fund, BlackRock with 8.7%.",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -1154,9 +1382,9 @@
 "tile": 0,
 "u": -0.6554,
 "v": 0.4422,
-"bu": -0.5717,
-"bv": 0.4459,
-"r": 0.0501,
+"bu": -0.5069,
+"bv": 0.532,
+"r": 0.0439,
 "value": 457.33,
 "valueKind": "market cap",
 "value2025": 387.73,
@@ -1180,6 +1408,14 @@
 0.15,
 0.39
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -1189,9 +1425,9 @@
 "tile": 0,
 "u": -0.7621,
 "v": 0.0659,
-"bu": -0.5772,
-"bv": -0.177,
-"r": 0.0481,
+"bu": -0.4397,
+"bv": -0.4218,
+"r": 0.0422,
 "value": 404.96,
 "valueKind": "market cap",
 "value2025": 131.34,
@@ -1215,6 +1451,14 @@
 0.3,
 0.88
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -1224,9 +1468,9 @@
 "tile": 0,
 "u": 0.3544,
 "v": 0.0721,
-"bu": 0.3968,
-"bv": 0.0228,
-"r": 0.0479,
+"bu": 0.3102,
+"bv": 0.0901,
+"r": 0.042,
 "value": 401.11,
 "valueKind": "market cap",
 "value2025": 338.76,
@@ -1250,6 +1494,14 @@
 0.12,
 0.31
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": [
 {
 "to": "walmart",
@@ -1266,9 +1518,9 @@
 "tile": 0,
 "u": 0.3857,
 "v": -0.1286,
-"bu": 0.3365,
-"bv": -0.1049,
-"r": 0.0479,
+"bu": 0.2613,
+"bv": -0.3074,
+"r": 0.042,
 "value": 399.13,
 "valueKind": "market cap",
 "value2025": 300.69,
@@ -1292,6 +1544,14 @@
 0.17,
 0.45
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -1301,9 +1561,9 @@
 "tile": 0,
 "u": 0.047,
 "v": -0.3105,
-"bu": 0.0796,
-"bv": -0.3746,
-"r": 0.0478,
+"bu": 0.1182,
+"bv": -0.395,
+"r": 0.0419,
 "value": 398.62,
 "valueKind": "market cap",
 "value2025": 302.26,
@@ -1327,6 +1587,14 @@
 0.33,
 0.3
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -1336,9 +1604,9 @@
 "tile": 0,
 "u": -0.0345,
 "v": -0.2979,
-"bu": -0.0703,
-"bv": -0.3677,
-"r": 0.0471,
+"bu": -0.1755,
+"bv": -0.329,
+"r": 0.0413,
 "value": 379.81,
 "valueKind": "market cap",
 "value2025": 568.85,
@@ -1362,6 +1630,14 @@
 0.3,
 0.43
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "Its founder, Larry Ellison, owns about 40%.",
+"held": 0.4,
+"holder": "owner",
+"ring": "its founder owns about 40%",
 "ties": [
 {
 "to": "openai",
@@ -1378,9 +1654,9 @@
 "tile": 0,
 "u": 0.3544,
 "v": 0.0784,
-"bu": 0.3803,
-"bv": 0.1366,
-"r": 0.0463,
+"bu": 0.2705,
+"bv": -0.0949,
+"r": 0.0406,
 "value": 360.86,
 "valueKind": "market cap",
 "value2025": 334.18,
@@ -1404,6 +1680,14 @@
 0.34,
 0.35
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -1413,9 +1697,9 @@
 "tile": 0,
 "u": 0.6366,
 "v": 0.1913,
-"bu": 0.5554,
-"bv": 0.2199,
-"r": 0.0452,
+"bu": 0.476,
+"bv": 0.0667,
+"r": 0.0396,
 "value": 335.47,
 "valueKind": "market cap",
 "value2025": 266.71,
@@ -1439,6 +1723,14 @@
 0.43,
 0.34
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -1448,9 +1740,9 @@
 "tile": 0,
 "u": 0.3857,
 "v": -0.1286,
-"bu": 0.4382,
-"bv": -0.1541,
-"r": 0.0448,
+"bu": 0.3673,
+"bv": -0.2371,
+"r": 0.0393,
 "value": 326.85,
 "valueKind": "market cap",
 "value2025": 348.21,
@@ -1474,6 +1766,14 @@
 0.16,
 0.23
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -1483,9 +1783,9 @@
 "tile": 0,
 "u": 0.4924,
 "v": -0.0596,
-"bu": 0.4925,
-"bv": -0.0594,
-"r": 0.0446,
+"bu": 0.3868,
+"bv": -0.0425,
+"r": 0.0391,
 "value": 323.61,
 "valueKind": "market cap",
 "value2025": 416.04,
@@ -1509,6 +1809,14 @@
 0.09,
 0.31
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -1518,9 +1826,9 @@
 "tile": 0,
 "u": -0.7621,
 "v": 0.0659,
-"bu": -0.593,
-"bv": -0.0657,
-"r": 0.0442,
+"bu": -0.3048,
+"bv": -0.3539,
+"r": 0.0388,
 "value": 314.64,
 "valueKind": "market cap",
 "value2025": 172.67,
@@ -1544,6 +1852,14 @@
 0.47,
 0.41
 ],
+"state": 0.084,
+"stateBy": "the US government",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "The US government owns 8.4%, NVIDIA 4%.",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": [
 {
 "to": "nvidia",
@@ -1560,9 +1876,9 @@
 "tile": 0,
 "u": 0.0784,
 "v": 0.2666,
-"bu": 0.0784,
-"bv": 0.2666,
-"r": 0.0441,
+"bu": 0.1195,
+"bv": 0.2785,
+"r": 0.0387,
 "value": 312.46,
 "valueKind": "market cap",
 "value2025": 300.58,
@@ -1586,6 +1902,14 @@
 0.16,
 0.26
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -1595,9 +1919,9 @@
 "tile": 0,
 "u": -0.7621,
 "v": 0.0659,
-"bu": -0.9125,
-"bv": -0.1936,
-"r": 0.0431,
+"bu": -0.4011,
+"bv": 0.0515,
+"r": 0.0378,
 "value": 291.42,
 "valueKind": "market cap",
 "value2025": 166.02,
@@ -1621,6 +1945,14 @@
 0.35,
 0.27
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -1630,9 +1962,9 @@
 "tile": 0,
 "u": 0.6492,
 "v": 0.2164,
-"bu": 0.686,
-"bv": 0.3571,
-"r": 0.0426,
+"bu": 0.5776,
+"bv": 0.2176,
+"r": 0.0374,
 "value": 281.61,
 "valueKind": "market cap",
 "value2025": 250.69,
@@ -1656,6 +1988,14 @@
 0.42,
 0.43
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -1665,9 +2005,9 @@
 "tile": 0,
 "u": 0.5739,
 "v": 0.1035,
-"bu": 0.6009,
-"bv": 0.0359,
-"r": 0.0424,
+"bu": 0.3968,
+"bv": 0.0993,
+"r": 0.0372,
 "value": 277.18,
 "valueKind": "market cap",
 "value2025": 248.27,
@@ -1691,6 +2031,14 @@
 0.18,
 0.61
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": [
 {
 "to": "airbus",
@@ -1707,9 +2055,9 @@
 "tile": 0,
 "u": -0.0031,
 "v": -0.1976,
-"bu": 0.0196,
-"bv": -0.1908,
-"r": 0.0422,
+"bu": -0.0411,
+"bv": -0.0041,
+"r": 0.037,
 "value": 273.24,
 "valueKind": "market cap",
 "value2025": 160.8,
@@ -1733,6 +2081,14 @@
 0.17,
 0.28
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -1742,9 +2098,9 @@
 "tile": 0,
 "u": 0.6993,
 "v": 0.2791,
-"bu": 0.7735,
-"bv": 0.3025,
-"r": 0.0419,
+"bu": 0.6387,
+"bv": 0.2845,
+"r": 0.0367,
 "value": 267.35,
 "valueKind": "market cap",
 "value2025": 218.18,
@@ -1768,6 +2124,14 @@
 0.19,
 0.3
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -1777,9 +2141,9 @@
 "tile": 0,
 "u": -0.0094,
 "v": -0.1976,
-"bu": -0.0403,
-"bv": -0.1078,
-"r": 0.0418,
+"bu": 0.0406,
+"bv": -0.1593,
+"r": 0.0367,
 "value": 266.06,
 "valueKind": "market cap",
 "value2025": 273.12,
@@ -1803,6 +2167,14 @@
 0.23,
 0.29
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -1812,9 +2184,9 @@
 "tile": 0,
 "u": 0.6429,
 "v": 0.2101,
-"bu": 0.5899,
-"bv": 0.3202,
-"r": 0.0418,
+"bu": 0.4969,
+"bv": 0.2088,
+"r": 0.0367,
 "value": 265.99,
 "valueKind": "market cap",
 "value2025": 285.17,
@@ -1838,6 +2210,14 @@
 0.34,
 0.39
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -1847,9 +2227,9 @@
 "tile": 0,
 "u": -0.0345,
 "v": -0.2979,
-"bu": 0.0076,
-"bv": -0.2924,
-"r": 0.0417,
+"bu": -0.0345,
+"bv": -0.1301,
+"r": 0.0366,
 "value": 263.95,
 "valueKind": "market cap",
 "value2025": 118.17,
@@ -1873,7 +2253,22 @@
 0.53,
 0.78
 ],
-"ties": []
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
+"ties": [
+{
+"to": "amazon",
+"role": "supplier",
+"what": "hosts part of its Falcon platform",
+"share": ""
+}
+]
 },
 {
 "id": "morgan_stanley",
@@ -1882,9 +2277,9 @@
 "tile": 0,
 "u": 0.6429,
 "v": 0.1976,
-"bu": 0.6206,
-"bv": 0.1365,
-"r": 0.0417,
+"bu": 0.5516,
+"bv": 0.1024,
+"r": 0.0365,
 "value": 263.21,
 "valueKind": "market cap",
 "value2025": 290.32,
@@ -1908,7 +2303,22 @@
 0.13,
 0.22
 ],
-"ties": []
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
+"ties": [
+{
+"to": "mufg",
+"role": "owner",
+"what": "holds about 23.9% of its votes; the two share a Japanese joint venture",
+"share": "about 23.9%"
+}
+]
 },
 {
 "id": "netflix",
@@ -1917,9 +2327,9 @@
 "tile": 0,
 "u": -0.7621,
 "v": 0.0596,
-"bu": -0.8491,
-"bv": -0.2749,
-"r": 0.0414,
+"bu": -0.3068,
+"bv": -0.0315,
+"r": 0.0363,
 "value": 258.98,
 "valueKind": "market cap",
 "value2025": 400.29,
@@ -1943,7 +2353,22 @@
 0.55,
 0.38
 ],
-"ties": []
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
+"ties": [
+{
+"to": "amazon",
+"role": "supplier",
+"what": "runs the vast majority of its computing",
+"share": ""
+}
+]
 },
 {
 "id": "databricks",
@@ -1952,9 +2377,9 @@
 "tile": 0,
 "u": -0.7683,
 "v": 0.0847,
-"bu": -0.7236,
-"bv": 0.2512,
-"r": 0.0402,
+"bu": -0.3863,
+"bv": 0.1896,
+"r": 0.0352,
 "value": 236,
 "valueKind": "private valuation",
 "value2025": 0,
@@ -1977,7 +2402,34 @@
 0.53,
 0.29
 ],
-"ties": []
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
+"ties": [
+{
+"to": "amazon",
+"role": "supplier",
+"what": "its platform runs on their clouds",
+"share": ""
+},
+{
+"to": "alphabet",
+"role": "supplier",
+"what": "its platform runs on their clouds",
+"share": ""
+},
+{
+"to": "microsoft",
+"role": "supplier",
+"what": "its platform runs on their clouds",
+"share": ""
+}
+]
 },
 {
 "id": "stripe",
@@ -1986,9 +2438,9 @@
 "tile": 0,
 "u": -0.7683,
 "v": 0.0847,
-"bu": -0.9537,
-"bv": 0.0901,
-"r": 0.0352,
+"bu": -0.4722,
+"bv": 0.0263,
+"r": 0.0309,
 "value": 159,
 "valueKind": "private valuation",
 "value2025": 0,
@@ -2011,6 +2463,14 @@
 0.35,
 0.46
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": [
 {
 "to": "shopify",
@@ -2027,9 +2487,9 @@
 "tile": 2,
 "u": 0.0847,
 "v": -0.1977,
-"bu": 0.1057,
-"bv": -0.1718,
-"r": 0.0281,
+"bu": 0.0996,
+"bv": -0.1671,
+"r": 0.0247,
 "value": 80.99,
 "valueKind": "market cap",
 "value2025": 76.29,
@@ -2053,6 +2513,14 @@
 0.16,
 0.31
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -2062,9 +2530,9 @@
 "tile": 2,
 "u": 0.0847,
 "v": -0.1977,
-"bu": 0.0632,
-"bv": -0.2244,
-"r": 0.0273,
+"bu": 0.0471,
+"bv": -0.1771,
+"r": 0.0239,
 "value": 74.07,
 "valueKind": "market cap",
 "value2025": 62.65,
@@ -2088,6 +2556,14 @@
 0.13,
 0.23
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -2099,7 +2575,7 @@
 "v": -0.3855,
 "bu": 0.0035,
 "bv": -0.3855,
-"r": 0.0275,
+"r": 0.0241,
 "value": 75.47,
 "valueKind": "market cap",
 "value2025": 101.68,
@@ -2123,6 +2599,14 @@
 0.29,
 0.32
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -2134,7 +2618,7 @@
 "v": 0.7321,
 "bu": -0.4562,
 "bv": 0.7321,
-"r": 0.0189,
+"r": 0.0166,
 "value": 24.73,
 "valueKind": "market cap",
 "value2025": 20.78,
@@ -2158,6 +2642,14 @@
 0.35,
 0.26
 ],
+"state": 0.8849,
+"stateBy": "the Colombian state",
+"stateOf": " of the votes",
+"stateAssumed": false,
+"chief": "The Colombian state has 88% of the votes and can replace him.",
+"held": 0.8849,
+"holder": "state",
+"ring": "the Colombian state can replace the chief",
 "ties": []
 },
 {
@@ -2169,7 +2661,7 @@
 "v": -0.336,
 "bu": -0.336,
 "bv": -0.336,
-"r": 0.0157,
+"r": 0.0138,
 "value": 14.07,
 "valueKind": "market cap",
 "value2025": 20.46,
@@ -2193,6 +2685,14 @@
 0.23,
 0.3
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -2202,9 +2702,9 @@
 "tile": 4,
 "u": 0.2981,
 "v": -0.2472,
-"bu": 0.2761,
-"bv": -0.2308,
-"r": 0.0307,
+"bu": 0.2778,
+"bv": -0.233,
+"r": 0.027,
 "value": 105.75,
 "valueKind": "market cap",
 "value2025": 74.43,
@@ -2228,6 +2728,14 @@
 0.36,
 0.26
 ],
+"state": 0.5026,
+"stateBy": "the Brazilian state",
+"stateOf": " of the votes",
+"stateAssumed": false,
+"chief": "The Brazilian state has 50.3% of the votes and can replace her.",
+"held": 0.5026,
+"holder": "state",
+"ring": "the Brazilian state can replace the chief",
 "ties": []
 },
 {
@@ -2237,9 +2745,9 @@
 "tile": 4,
 "u": 0.2103,
 "v": -0.2657,
-"bu": 0.2331,
-"bv": -0.2874,
-"r": 0.0275,
+"bu": 0.2054,
+"bv": -0.2345,
+"r": 0.0241,
 "value": 75.94,
 "valueKind": "market cap",
 "value2025": 78.25,
@@ -2263,6 +2771,14 @@
 0.11,
 0.25
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "Two families hold 51.7% of the votes and can replace him.",
+"held": 0.517,
+"holder": "owner",
+"ring": "two families hold 52% of the votes",
 "ties": []
 },
 {
@@ -2272,9 +2788,9 @@
 "tile": 4,
 "u": 0.2103,
 "v": -0.2657,
-"bu": 0.1858,
-"bv": -0.2428,
-"r": 0.0258,
+"bu": 0.1553,
+"bv": -0.223,
+"r": 0.0226,
 "value": 62.27,
 "valueKind": "market cap",
 "value2025": 81.21,
@@ -2298,6 +2814,14 @@
 0.28,
 0.26
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -2307,9 +2831,9 @@
 "tile": 4,
 "u": 0.2981,
 "v": -0.2472,
-"bu": 0.3282,
-"bv": -0.2696,
-"r": 0.0225,
+"bu": 0.2414,
+"bv": -0.1967,
+"r": 0.0198,
 "value": 41.74,
 "valueKind": "market cap",
 "value2025": 56.61,
@@ -2333,6 +2857,14 @@
 0.33,
 0.23
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -2342,9 +2874,9 @@
 "tile": 6,
 "u": 0.1329,
 "v": -0.2228,
-"bu": 0.0892,
-"bv": -0.1844,
-"r": 0.042,
+"bu": 0.045,
+"bv": -0.1093,
+"r": 0.0368,
 "value": 269.62,
 "valueKind": "market cap",
 "value2025": 287.87,
@@ -2368,6 +2900,14 @@
 0.46,
 0.27
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -2377,9 +2917,9 @@
 "tile": 6,
 "u": 0.1254,
 "v": -0.2827,
-"bu": 0.0459,
-"bv": -0.2772,
-"r": 0.0418,
+"bu": 0.0259,
+"bv": -0.232,
+"r": 0.0367,
 "value": 266.88,
 "valueKind": "market cap",
 "value2025": 207.43,
@@ -2403,6 +2943,14 @@
 0.27,
 0.32
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -2412,9 +2960,9 @@
 "tile": 6,
 "u": 0.1254,
 "v": -0.2827,
-"bu": 0.2002,
-"bv": -0.3297,
-"r": 0.0416,
+"bu": 0.1503,
+"bv": -0.2158,
+"r": 0.0365,
 "value": 262.73,
 "valueKind": "market cap",
 "value2025": 274.55,
@@ -2438,6 +2986,14 @@
 0.07,
 0.25
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -2447,9 +3003,9 @@
 "tile": 6,
 "u": 0.1329,
 "v": -0.2228,
-"bu": 0.1874,
-"bv": -0.1909,
-"r": 0.0387,
+"bu": 0.1208,
+"bv": -0.0916,
+"r": 0.0339,
 "value": 211.0,
 "valueKind": "market cap",
 "value2025": 116.99,
@@ -2473,7 +3029,22 @@
 0.28,
 0.48
 ],
-"ties": []
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "SoftBank owns about 86% and can replace him.",
+"held": 0.86,
+"holder": "owner",
+"ring": "SoftBank owns about 86%",
+"ties": [
+{
+"to": "softbank",
+"role": "owner",
+"what": "holds about 86.4% of the shares",
+"share": "86.4%"
+}
+]
 },
 {
 "id": "unilever",
@@ -2482,9 +3053,9 @@
 "tile": 6,
 "u": 0.1254,
 "v": -0.2827,
-"bu": 0.1369,
-"bv": -0.2633,
-"r": 0.0336,
+"bu": 0.0877,
+"bv": -0.1687,
+"r": 0.0295,
 "value": 138.31,
 "valueKind": "market cap",
 "value2025": 144.89,
@@ -2508,6 +3079,14 @@
 0.08,
 0.21
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -2517,9 +3096,9 @@
 "tile": 6,
 "u": 0.1254,
 "v": -0.2827,
-"bu": 0.1113,
-"bv": -0.3386,
-"r": 0.0316,
+"bu": 0.0924,
+"bv": -0.2563,
+"r": 0.0277,
 "value": 115,
 "valueKind": "private valuation",
 "value2025": 0,
@@ -2543,6 +3122,14 @@
 0.32,
 0.25
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -2552,9 +3139,9 @@
 "tile": 12,
 "u": -0.0889,
 "v": -0.0961,
-"bu": -0.0847,
-"bv": -0.111,
-"r": 0.053,
+"bu": -0.0387,
+"bv": -0.0439,
+"r": 0.0465,
 "value": 542.88,
 "valueKind": "market cap",
 "value2025": 416.38,
@@ -2578,6 +3165,14 @@
 0.57,
 0.51
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -2587,9 +3182,9 @@
 "tile": 12,
 "u": -0.2099,
 "v": -0.217,
-"bu": -0.2534,
-"bv": -0.2102,
-"r": 0.0413,
+"bu": -0.1794,
+"bv": -0.15,
+"r": 0.0363,
 "value": 257.26,
 "valueKind": "market cap",
 "value2025": 228.64,
@@ -2613,6 +3208,14 @@
 0.23,
 0.31
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "The Bettencourt Meyers family owns 34.8%, Nestlé 20.2%.",
+"held": 0.348,
+"holder": "owner",
+"ring": "one family owns 35%",
 "ties": [
 {
 "to": "nestle",
@@ -2629,9 +3232,9 @@
 "tile": 12,
 "u": 0.0107,
 "v": -0.217,
-"bu": 0.0107,
-"bv": -0.217,
-"r": 0.0399,
+"bu": -0.0024,
+"bv": -0.126,
+"r": 0.035,
 "value": 232.16,
 "valueKind": "market cap",
 "value2025": 287.68,
@@ -2655,6 +3258,14 @@
 0.32,
 0.27
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -2664,9 +3275,9 @@
 "tile": 12,
 "u": 0.1103,
 "v": -0.2811,
-"bu": 0.1103,
-"bv": -0.2811,
-"r": 0.0387,
+"bu": 0.0846,
+"bv": -0.2156,
+"r": 0.0339,
 "value": 210.96,
 "valueKind": "market cap",
 "value2025": 219.29,
@@ -2690,6 +3301,14 @@
 0.23,
 0.24
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -2699,9 +3318,9 @@
 "tile": 12,
 "u": -0.6511,
 "v": -0.4305,
-"bu": -0.6511,
-"bv": -0.4305,
-"r": 0.0378,
+"bu": -0.5718,
+"bv": -0.3781,
+"r": 0.0331,
 "value": 196.48,
 "valueKind": "market cap",
 "value2025": 205.77,
@@ -2725,6 +3344,14 @@
 0.3,
 0.27
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -2734,9 +3361,9 @@
 "tile": 12,
 "u": -0.2028,
 "v": -0.217,
-"bu": -0.1572,
-"bv": -0.2036,
-"r": 0.0376,
+"bu": -0.1046,
+"bv": -0.1643,
+"r": 0.033,
 "value": 194.17,
 "valueKind": "market cap",
 "value2025": 369.45,
@@ -2760,6 +3387,14 @@
 0.11,
 0.35
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -2769,9 +3404,9 @@
 "tile": 12,
 "u": -0.2739,
 "v": -0.4874,
-"bu": -0.2739,
-"bv": -0.4874,
-"r": 0.0364,
+"bu": -0.2448,
+"bv": -0.4355,
+"r": 0.0319,
 "value": 175.03,
 "valueKind": "market cap",
 "value2025": 182.13,
@@ -2795,7 +3430,22 @@
 0.3,
 0.32
 ],
-"ties": []
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
+"ties": [
+{
+"to": "rtx",
+"role": "supplier",
+"what": "engines; Airbus is Pratt & Whitney's largest commercial customer",
+"share": ""
+}
+]
 },
 {
 "id": "novo-nordisk",
@@ -2804,9 +3454,9 @@
 "tile": 12,
 "u": 0.1388,
 "v": 0.1245,
-"bu": 0.1388,
-"bv": 0.1245,
-"r": 0.0359,
+"bu": 0.1128,
+"bv": 0.1012,
+"r": 0.0314,
 "value": 167.92,
 "valueKind": "market cap",
 "value2025": 232.83,
@@ -2830,6 +3480,14 @@
 0.31,
 0.3
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -2839,9 +3497,9 @@
 "tile": 12,
 "u": -0.1032,
 "v": -0.0463,
-"bu": -0.1115,
-"bv": -0.017,
-"r": 0.0271,
+"bu": -0.0023,
+"bv": 0.0243,
+"r": 0.0238,
 "value": 72.71,
 "valueKind": "market cap",
 "value2025": 146.28,
@@ -2865,6 +3523,14 @@
 0.52,
 0.24
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": [
 {
 "to": "tencent",
@@ -2881,9 +3547,9 @@
 "tile": 12,
 "u": 0.0889,
 "v": -0.0534,
-"bu": 0.0889,
-"bv": -0.0534,
-"r": 0.0215,
+"bu": 0.0352,
+"bv": -0.0122,
+"r": 0.0188,
 "value": 36.1,
 "valueKind": "market cap",
 "value2025": 62.27,
@@ -2907,6 +3573,14 @@
 0.19,
 0.22
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -2916,9 +3590,9 @@
 "tile": 12,
 "u": -0.2028,
 "v": -0.217,
-"bu": -0.1984,
-"bv": -0.2589,
-"r": 0.0189,
+"bu": -0.1316,
+"bv": -0.117,
+"r": 0.0165,
 "value": 24.39,
 "valueKind": "private valuation",
 "value2025": 0,
@@ -2941,6 +3615,14 @@
 0.86,
 0.29
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": [
 {
 "to": "asml",
@@ -2957,9 +3639,9 @@
 "tile": 11,
 "u": -0.4683,
 "v": 0.2262,
-"bu": -0.4862,
-"bv": 0.2333,
-"r": 0.0237,
+"bu": -0.4648,
+"bv": 0.2245,
+"r": 0.0207,
 "value": 48.21,
 "valueKind": "market cap",
 "value2025": 0,
@@ -2983,6 +3665,14 @@
 0.75,
 0.21
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -2994,7 +3684,7 @@
 "v": -1.4258,
 "bu": 0.1526,
 "bv": -1.4258,
-"r": 0.02,
+"r": 0.0175,
 "value": 29.15,
 "valueKind": "market cap",
 "value2025": 52.77,
@@ -3018,6 +3708,14 @@
 0.59,
 0.29
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": [
 {
 "to": "prosus",
@@ -3036,7 +3734,7 @@
 "v": -1.1207,
 "bu": 0.5209,
 "bv": -1.1207,
-"r": 0.0185,
+"r": 0.0163,
 "value": 23.18,
 "valueKind": "market cap",
 "value2025": 18.01,
@@ -3060,6 +3758,14 @@
 0.21,
 0.23
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -3069,9 +3775,9 @@
 "tile": 11,
 "u": -0.4683,
 "v": 0.2262,
-"bu": -0.4414,
-"bv": 0.2156,
-"r": 0.0158,
+"bu": -0.4305,
+"bv": 0.208,
+"r": 0.0139,
 "value": 14.41,
 "valueKind": "market cap",
 "value2025": 7.03,
@@ -3095,6 +3801,14 @@
 0.49,
 0.29
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -3106,7 +3820,7 @@
 "v": 1.3732,
 "bu": -0.7629,
 "bv": 1.3732,
-"r": 0.0153,
+"r": 0.0134,
 "value": 13.01,
 "valueKind": "market cap",
 "value2025": 16.13,
@@ -3130,6 +3844,14 @@
 0.1,
 0.18
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -3141,7 +3863,7 @@
 "v": -0.1,
 "bu": 0.9102,
 "bv": -0.1,
-"r": 0.014,
+"r": 0.0123,
 "value": 9.97,
 "valueKind": "market cap",
 "value2025": 8.82,
@@ -3165,6 +3887,14 @@
 0.26,
 0.28
 ],
+"state": 0.2,
+"stateBy": "the Kenyan state",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "Vodacom owns 55% and can replace him; the Kenyan state owns 20%.",
+"held": 0.55,
+"holder": "owner",
+"ring": "Vodacom owns 55%",
 "ties": []
 },
 {
@@ -3174,9 +3904,9 @@
 "tile": 7,
 "u": -0.2535,
 "v": -0.0425,
-"bu": -0.3009,
-"bv": -0.0097,
-"r": 0.0471,
+"bu": -0.2203,
+"bv": 0.0056,
+"r": 0.0413,
 "value": 379.73,
 "valueKind": "market cap",
 "value2025": 330.76,
@@ -3200,6 +3930,14 @@
 0.41,
 0.33
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -3209,9 +3947,9 @@
 "tile": 7,
 "u": -0.2535,
 "v": -0.0425,
-"bu": -0.1946,
-"bv": -0.0345,
-"r": 0.0424,
+"bu": -0.1398,
+"bv": -0.0255,
+"r": 0.0372,
 "value": 277.28,
 "valueKind": "market cap",
 "value2025": 267.05,
@@ -3235,6 +3973,14 @@
 0.41,
 0.48
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -3244,9 +3990,9 @@
 "tile": 7,
 "u": -0.2562,
 "v": -0.0644,
-"bu": -0.2627,
-"bv": -0.1102,
-"r": 0.0411,
+"bu": -0.1957,
+"bv": -0.0951,
+"r": 0.036,
 "value": 252.03,
 "valueKind": "market cap",
 "value2025": 253.52,
@@ -3270,6 +4016,14 @@
 0.13,
 0.31
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": [
 {
 "to": "loreal",
@@ -3286,9 +4040,9 @@
 "tile": 7,
 "u": -0.2014,
 "v": 0.1987,
-"bu": -0.2014,
-"bv": 0.1987,
-"r": 0.0291,
+"bu": -0.1468,
+"bv": 0.1448,
+"r": 0.0256,
 "value": 90.11,
 "valueKind": "market cap",
 "value2025": 57.74,
@@ -3312,6 +4066,14 @@
 0.39,
 0.29
 ],
+"state": 0.67,
+"stateBy": "the Norwegian state",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "The Norwegian state owns 67% and can replace him.",
+"held": 0.67,
+"holder": "state",
+"ring": "the Norwegian state can replace the chief",
 "ties": []
 },
 {
@@ -3323,7 +4085,7 @@
 "v": 0.0249,
 "bu": -0.2328,
 "bv": 0.0249,
-"r": 0.0206,
+"r": 0.0181,
 "value": 31.78,
 "valueKind": "market cap",
 "value2025": 24.03,
@@ -3347,6 +4109,14 @@
 0.27,
 0.73
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -3358,7 +4128,7 @@
 "v": 0.1645,
 "bu": 0.0733,
 "bv": 0.1645,
-"r": 0.0156,
+"r": 0.0137,
 "value": 13.82,
 "valueKind": "market cap",
 "value2025": 16.6,
@@ -3382,6 +4152,14 @@
 0.59,
 0.29
 ],
+"state": 0.5,
+"stateBy": "the Kazakh state",
+"stateOf": "",
+"stateAssumed": true,
+"chief": "",
+"held": 0.5,
+"holder": "state",
+"ring": "the Kazakh state can replace the chief",
 "ties": []
 },
 {
@@ -3391,9 +4169,9 @@
 "tile": 7,
 "u": -0.0178,
 "v": 0.0288,
-"bu": -0.0178,
-"bv": 0.0288,
-"r": 0.0092,
+"bu": -0.0036,
+"bv": 0.0057,
+"r": 0.0081,
 "value": 2.86,
 "valueKind": "market cap",
 "value2025": 3.0,
@@ -3417,6 +4195,14 @@
 0.18,
 0.22
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "VEON owns about 84% and can replace him.",
+"held": 0.84,
+"holder": "owner",
+"ring": "VEON owns about 84%",
 "ties": []
 },
 {
@@ -3426,9 +4212,9 @@
 "tile": 25,
 "u": 0.2712,
 "v": -0.0725,
-"bu": 0.2712,
-"bv": -0.0725,
-"r": 0.037,
+"bu": 0.1925,
+"bv": -0.0515,
+"r": 0.0325,
 "value": 184.67,
 "valueKind": "market cap",
 "value2025": 238.68,
@@ -3452,6 +4238,14 @@
 0.23,
 0.17
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -3463,7 +4257,7 @@
 "v": 0.3572,
 "bu": -0.5828,
 "bv": 0.3572,
-"r": 0.0233,
+"r": 0.0205,
 "value": 46.32,
 "valueKind": "market cap",
 "value2025": 36.58,
@@ -3487,6 +4281,14 @@
 0.15,
 0.33
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -3496,9 +4298,9 @@
 "tile": 25,
 "u": 0.137,
 "v": -0.0349,
-"bu": 0.137,
-"bv": -0.0349,
-"r": 0.0232,
+"bu": 0.0482,
+"bv": -0.0123,
+"r": 0.0203,
 "value": 45.48,
 "valueKind": "market cap",
 "value2025": 47.1,
@@ -3522,6 +4324,14 @@
 0.11,
 0.21
 ],
+"state": 0.5,
+"stateBy": "the Qatari state",
+"stateOf": "",
+"stateAssumed": true,
+"chief": "",
+"held": 0.5,
+"holder": "state",
+"ring": "the Qatari state can replace the chief",
 "ties": []
 },
 {
@@ -3531,9 +4341,9 @@
 "tile": 13,
 "u": 0.1,
 "v": 0.0532,
-"bu": 0.1108,
-"bv": 0.0592,
-"r": 0.0775,
+"bu": 0.0648,
+"bv": 0.0346,
+"r": 0.0679,
 "value": 1692.0,
 "valueKind": "market cap",
 "value2025": 1527.0,
@@ -3557,6 +4367,14 @@
 0.56,
 0.33
 ],
+"state": 0.9748,
+"stateBy": "the Saudi state",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "The Saudi state owns 97% and can replace him.",
+"held": 0.9748,
+"holder": "state",
+"ring": "the Saudi state can replace the chief",
 "ties": []
 },
 {
@@ -3566,9 +4384,9 @@
 "tile": 13,
 "u": 0.0247,
 "v": 0.0117,
-"bu": -0.0036,
-"bv": -0.0039,
-"r": 0.0296,
+"bu": -0.0261,
+"bv": -0.0144,
+"r": 0.026,
 "value": 94.46,
 "valueKind": "market cap",
 "value2025": 103.5,
@@ -3592,6 +4410,14 @@
 0.13,
 0.18
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -3601,9 +4427,9 @@
 "tile": 8,
 "u": -0.4678,
 "v": 0.0575,
-"bu": -0.4681,
-"bv": 0.0844,
-"r": 0.0267,
+"bu": -0.4567,
+"bv": 0.0618,
+"r": 0.0234,
 "value": 69.32,
 "valueKind": "market cap",
 "value2025": 84.07,
@@ -3627,6 +4453,14 @@
 0.33,
 0.26
 ],
+"state": 0.5,
+"stateBy": "the Russian state",
+"stateOf": "",
+"stateAssumed": true,
+"chief": "",
+"held": 0.5,
+"holder": "state",
+"ring": "the Russian state can replace the chief",
 "ties": []
 },
 {
@@ -3636,9 +4470,9 @@
 "tile": 8,
 "u": -0.4678,
 "v": 0.0575,
-"bu": -0.4675,
-"bv": 0.025,
-"r": 0.022,
+"bu": -0.4133,
+"bv": 0.044,
+"r": 0.0193,
 "value": 38.79,
 "valueKind": "market cap",
 "value2025": 55.62,
@@ -3662,6 +4496,14 @@
 0.39,
 0.28
 ],
+"state": 0.5,
+"stateBy": "the Russian state",
+"stateOf": "",
+"stateAssumed": true,
+"chief": "",
+"held": 0.5,
+"holder": "state",
+"ring": "the Russian state can replace the chief",
 "ties": [
 {
 "to": "reliance",
@@ -3678,9 +4520,9 @@
 "tile": 8,
 "u": -0.4478,
 "v": 0.1626,
-"bu": -0.4478,
-"bv": 0.1626,
-"r": 0.019,
+"bu": -0.415,
+"bv": 0.1507,
+"r": 0.0166,
 "value": 24.91,
 "valueKind": "market cap",
 "value2025": 38.63,
@@ -3704,6 +4546,14 @@
 0.4,
 0.41
 ],
+"state": 0.5,
+"stateBy": "the Russian state",
+"stateOf": "",
+"stateAssumed": true,
+"chief": "",
+"held": 0.5,
+"holder": "state",
+"ring": "the Russian state can replace the chief",
 "ties": []
 },
 {
@@ -3713,9 +4563,9 @@
 "tile": 18,
 "u": -1.1244,
 "v": -0.312,
-"bu": -1.1481,
-"bv": -0.2708,
-"r": 0.0368,
+"bu": -1.1137,
+"bv": -0.3011,
+"r": 0.0322,
 "value": 181.02,
 "valueKind": "market cap",
 "value2025": 234.89,
@@ -3739,6 +4589,14 @@
 0.31,
 0.32
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": [
 {
 "to": "rosneft",
@@ -3755,9 +4613,9 @@
 "tile": 18,
 "u": -1.1244,
 "v": -0.312,
-"bu": -1.0773,
-"bv": -0.3208,
-"r": 0.0343,
+"bu": -1.0559,
+"bv": -0.2643,
+"r": 0.0301,
 "value": 146.95,
 "valueKind": "market cap",
 "value2025": 186.97,
@@ -3781,6 +4639,14 @@
 0.09,
 0.21
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -3792,7 +4658,7 @@
 "v": 0.8771,
 "bu": -0.5946,
 "bv": 0.8771,
-"r": 0.0334,
+"r": 0.0293,
 "value": 136.25,
 "valueKind": "market cap",
 "value2025": 142.75,
@@ -3816,6 +4682,14 @@
 0.25,
 0.21
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -3825,9 +4699,9 @@
 "tile": 18,
 "u": -1.1244,
 "v": -0.312,
-"bu": -1.1492,
-"bv": -0.3523,
-"r": 0.03,
+"bu": -1.06,
+"bv": -0.3367,
+"r": 0.0263,
 "value": 98.47,
 "valueKind": "market cap",
 "value2025": 132.1,
@@ -3851,6 +4725,14 @@
 0.17,
 0.2
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -3862,7 +4744,7 @@
 "v": 0.1825,
 "bu": -1.1362,
 "bv": 0.1825,
-"r": 0.0209,
+"r": 0.0183,
 "value": 33.2,
 "valueKind": "market cap",
 "value2025": 32.08,
@@ -3886,6 +4768,14 @@
 0.52,
 0.26
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -3897,7 +4787,7 @@
 "v": 0.2865,
 "bu": 0.3238,
 "bv": 0.2865,
-"r": 0.0106,
+"r": 0.0093,
 "value": 4.29,
 "valueKind": "market cap",
 "value2025": 4.15,
@@ -3921,6 +4811,14 @@
 0.36,
 0.22
 ],
+"state": 0.5,
+"stateBy": "the Pakistani state",
+"stateOf": "",
+"stateAssumed": true,
+"chief": "",
+"held": 0.5,
+"holder": "state",
+"ring": "the Pakistani state can replace the chief",
 "ties": []
 },
 {
@@ -3932,7 +4830,7 @@
 "v": 0.0919,
 "bu": -0.0235,
 "bv": 0.0919,
-"r": 0.0088,
+"r": 0.0077,
 "value": 2.5,
 "valueKind": "market cap",
 "value2025": 2.84,
@@ -3956,6 +4854,14 @@
 0.32,
 0.2
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -3965,9 +4871,9 @@
 "tile": 19,
 "u": 0.7816,
 "v": 0.3225,
-"bu": 0.8306,
-"bv": 0.264,
-"r": 0.0491,
+"bu": 0.7975,
+"bv": 0.3264,
+"r": 0.0431,
 "value": 431.38,
 "valueKind": "market cap",
 "value2025": 376.4,
@@ -3991,6 +4897,14 @@
 0.13,
 0.21
 ],
+"state": 0.5,
+"stateBy": "the Chinese state",
+"stateOf": " or more",
+"stateAssumed": false,
+"chief": "The Chinese state owns more than half and can replace him.",
+"held": 0.5,
+"holder": "state",
+"ring": "the Chinese state can replace the chief",
 "ties": []
 },
 {
@@ -4000,9 +4914,9 @@
 "tile": 19,
 "u": 0.9128,
 "v": -0.2569,
-"bu": 0.9128,
-"bv": -0.2569,
-"r": 0.049,
+"bu": 0.8582,
+"bv": -0.2415,
+"r": 0.043,
 "value": 428.32,
 "valueKind": "market cap",
 "value2025": 0,
@@ -4026,7 +4940,21 @@
 0.8,
 0.22
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": [
+{
+"to": "alibaba",
+"role": "customer",
+"what": "brought 68.08% of 2025 core revenue",
+"share": "68.08%"
+},
 {
 "to": "bytedance",
 "role": "customer",
@@ -4048,9 +4976,9 @@
 "tile": 19,
 "u": 0.7816,
 "v": -0.9674,
-"bu": 0.8075,
-"bv": -0.9271,
-"r": 0.048,
+"bu": 0.7825,
+"bv": -0.9164,
+"r": 0.0421,
 "value": 401.87,
 "valueKind": "market cap",
 "value2025": 705.58,
@@ -4074,6 +5002,14 @@
 0.37,
 0.4
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": [
 {
 "to": "prosus",
@@ -4090,9 +5026,9 @@
 "tile": 19,
 "u": 0.7816,
 "v": 0.3225,
-"bu": 0.8809,
-"bv": 0.3711,
-"r": 0.0479,
+"bu": 0.6857,
+"bv": 0.3827,
+"r": 0.042,
 "value": 400,
 "valueKind": "private valuation",
 "value2025": 0,
@@ -4115,6 +5051,14 @@
 0.45,
 0.27
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": [
 {
 "to": "nvidia",
@@ -4131,9 +5075,9 @@
 "tile": 19,
 "u": 0.7816,
 "v": 0.3225,
-"bu": 0.7673,
-"bv": 0.3607,
-"r": 0.0456,
+"bu": 0.717,
+"bv": 0.1952,
+"r": 0.04,
 "value": 344.6,
 "valueKind": "market cap",
 "value2025": 265.92,
@@ -4157,6 +5101,14 @@
 0.09,
 0.19
 ],
+"state": 0.5,
+"stateBy": "the Chinese state",
+"stateOf": "",
+"stateAssumed": true,
+"chief": "",
+"held": 0.5,
+"holder": "state",
+"ring": "the Chinese state can replace the chief",
 "ties": []
 },
 {
@@ -4166,9 +5118,9 @@
 "tile": 19,
 "u": 0.7816,
 "v": 0.3225,
-"bu": 0.6634,
-"bv": 0.3249,
-"r": 0.0445,
+"bu": 0.6115,
+"bv": 0.2458,
+"r": 0.0391,
 "value": 321.62,
 "valueKind": "market cap",
 "value2025": 263.35,
@@ -4192,6 +5144,14 @@
 0.28,
 0.3
 ],
+"state": 0.825,
+"stateBy": "the Chinese state",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "The Chinese state owns 82% and can replace him.",
+"held": 0.825,
+"holder": "state",
+"ring": "the Chinese state can replace the chief",
 "ties": []
 },
 {
@@ -4203,7 +5163,7 @@
 "v": -0.6067,
 "bu": 0.246,
 "bv": -0.6067,
-"r": 0.0425,
+"r": 0.0373,
 "value": 280.21,
 "valueKind": "market cap",
 "value2025": 252.77,
@@ -4227,6 +5187,14 @@
 0.64,
 0.27
 ],
+"state": 0.5,
+"stateBy": "the Chinese state",
+"stateOf": "",
+"stateAssumed": true,
+"chief": "",
+"held": 0.5,
+"holder": "state",
+"ring": "the Chinese state can replace the chief",
 "ties": []
 },
 {
@@ -4236,9 +5204,9 @@
 "tile": 19,
 "u": 1.1095,
 "v": -0.3443,
-"bu": 1.1328,
-"bv": -0.3716,
-"r": 0.0387,
+"bu": 1.0652,
+"bv": -0.3305,
+"r": 0.0339,
 "value": 210.91,
 "valueKind": "market cap",
 "value2025": 363.25,
@@ -4262,6 +5230,14 @@
 0.37,
 0.3
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -4271,9 +5247,9 @@
 "tile": 19,
 "u": 1.0986,
 "v": -0.6176,
-"bu": 1.0986,
-"bv": -0.6176,
-"r": 0.0341,
+"bu": 1.0559,
+"bv": -0.5936,
+"r": 0.0299,
 "value": 144.29,
 "valueKind": "market cap",
 "value2025": 245.08,
@@ -4297,6 +5273,14 @@
 0.36,
 0.24
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": [
 {
 "to": "tesla",
@@ -4313,9 +5297,9 @@
 "tile": 19,
 "u": 0.7816,
 "v": -0.9674,
-"bu": 0.7134,
-"bv": -0.954,
-"r": 0.0322,
+"bu": 0.7183,
+"bv": -0.8733,
+"r": 0.0282,
 "value": 121.6,
 "valueKind": "estimate",
 "value2025": 0,
@@ -4339,6 +5323,14 @@
 0.48,
 0.47
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": [
 {
 "to": "smic",
@@ -4355,9 +5347,9 @@
 "tile": 19,
 "u": 0.7816,
 "v": -0.9784,
-"bu": 0.7631,
-"bv": -1.0104,
-"r": 0.0294,
+"bu": 0.7409,
+"bv": -0.9783,
+"r": 0.0257,
 "value": 92.17,
 "valueKind": "market cap",
 "value2025": 112.12,
@@ -4381,6 +5373,14 @@
 0.21,
 0.19
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -4390,9 +5390,9 @@
 "tile": 19,
 "u": 1.1095,
 "v": -0.3443,
-"bu": 1.0789,
-"bv": -0.3084,
-"r": 0.0293,
+"bu": 1.0025,
+"bv": -0.3113,
+"r": 0.0257,
 "value": 92,
 "valueKind": "private valuation",
 "value2025": 0,
@@ -4415,6 +5415,14 @@
 0.86,
 0.22
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": [
 {
 "to": "tencent",
@@ -4437,9 +5445,9 @@
 "tile": 19,
 "u": 0.7816,
 "v": -0.9674,
-"bu": 0.8337,
-"bv": -1.017,
-"r": 0.0288,
+"bu": 0.71,
+"bv": -0.9315,
+"r": 0.0253,
 "value": 86.99,
 "valueKind": "market cap",
 "value2025": 120.87,
@@ -4463,6 +5471,14 @@
 0.41,
 0.35
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -4472,9 +5488,9 @@
 "tile": 19,
 "u": 1.1751,
 "v": -0.2678,
-"bu": 1.1751,
-"bv": -0.2678,
-"r": 0.0283,
+"bu": 1.1073,
+"bv": -0.2524,
+"r": 0.0248,
 "value": 82.27,
 "valueKind": "market cap",
 "value2025": 90.19,
@@ -4498,6 +5514,14 @@
 0.4,
 0.35
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": [
 {
 "to": "huawei",
@@ -4514,9 +5538,9 @@
 "tile": 19,
 "u": 0.7816,
 "v": 0.3225,
-"bu": 0.7372,
-"bv": 0.276,
-"r": 0.0281,
+"bu": 0.6719,
+"bv": 0.2853,
+"r": 0.0246,
 "value": 80.72,
 "valueKind": "market cap",
 "value2025": 133.3,
@@ -4540,6 +5564,14 @@
 0.54,
 0.24
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -4549,9 +5581,9 @@
 "tile": 23,
 "u": -0.8226,
 "v": -0.4343,
-"bu": -0.7949,
-"bv": -0.4277,
-"r": 0.0331,
+"bu": -0.818,
+"bv": -0.432,
+"r": 0.0291,
 "value": 132.49,
 "valueKind": "market cap",
 "value2025": 124.27,
@@ -4575,6 +5607,14 @@
 0.11,
 0.2
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -4586,7 +5626,7 @@
 "v": 0.7715,
 "bu": -0.6897,
 "bv": 0.7715,
-"r": 0.0268,
+"r": 0.0235,
 "value": 69.9,
 "valueKind": "market cap",
 "value2025": 43.92,
@@ -4610,6 +5650,14 @@
 0.62,
 0.22
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -4619,9 +5667,9 @@
 "tile": 23,
 "u": -0.8226,
 "v": -0.4343,
-"bu": -0.8619,
-"bv": -0.4437,
-"r": 0.0234,
+"bu": -0.7699,
+"bv": -0.4063,
+"r": 0.0205,
 "value": 46.38,
 "valueKind": "market cap",
 "value2025": 75.68,
@@ -4645,6 +5693,14 @@
 0.37,
 0.26
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": [
 {
 "to": "tencent",
@@ -4663,7 +5719,7 @@
 "v": -0.9043,
 "bu": -0.6386,
 "bv": -0.9043,
-"r": 0.0222,
+"r": 0.0195,
 "value": 39.83,
 "valueKind": "market cap",
 "value2025": 59.0,
@@ -4687,6 +5743,14 @@
 0.12,
 0.21
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -4696,9 +5760,9 @@
 "tile": 22,
 "u": 0.0011,
 "v": 0.1421,
-"bu": -0.0485,
-"bv": 0.1557,
-"r": 0.0799,
+"bu": -0.0146,
+"bv": 0.125,
+"r": 0.07,
 "value": 1856.0,
 "valueKind": "market cap",
 "value2025": 1570.0,
@@ -4722,6 +5786,14 @@
 0.31,
 0.44
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": [
 {
 "to": "nvidia",
@@ -4750,9 +5822,9 @@
 "tile": 22,
 "u": 0.0011,
 "v": 0.1421,
-"bu": 0.0826,
-"bv": 0.0996,
-"r": 0.037,
+"bu": 0.0056,
+"bv": 0.0141,
+"r": 0.0325,
 "value": 185.08,
 "valueKind": "market cap",
 "value2025": 70.38,
@@ -4776,6 +5848,14 @@
 0.35,
 0.19
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": [
 {
 "to": "alphabet",
@@ -4792,9 +5872,9 @@
 "tile": 22,
 "u": 0.0512,
 "v": 0.1649,
-"bu": 0.0829,
-"bv": 0.1812,
-"r": 0.0299,
+"bu": 0.0596,
+"bv": 0.0495,
+"r": 0.0262,
 "value": 97.18,
 "valueKind": "market cap",
 "value2025": 100.24,
@@ -4818,6 +5898,14 @@
 0.2,
 0.29
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": [
 {
 "to": "apple",
@@ -4829,14 +5917,14 @@
 },
 {
 "id": "samsung",
-"name": "Samsung Electronics",
+"name": "Samsung",
 "zone": "KOR",
 "tile": 20,
 "u": -0.089,
 "v": 0.1475,
-"bu": -0.1434,
-"bv": 0.1305,
-"r": 0.0629,
+"bu": -0.1128,
+"bv": 0.0965,
+"r": 0.0552,
 "value": 906.57,
 "valueKind": "market cap",
 "value2025": 542.11,
@@ -4860,9 +5948,17 @@
 0.32,
 0.34
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": [
 {
-"to": "apple",
+"to": "amazon",
 "role": "customer",
 "what": "its five largest customers brought about 25% of revenue in the first half of 2026",
 "share": "about 25%"
@@ -4874,7 +5970,7 @@
 "share": "about 25%"
 },
 {
-"to": "amazon",
+"to": "apple",
 "role": "customer",
 "what": "its five largest customers brought about 25% of revenue in the first half of 2026",
 "share": "about 25%"
@@ -4888,9 +5984,9 @@
 "tile": 20,
 "u": -0.0545,
 "v": 0.1475,
-"bu": 0.0007,
-"bv": 0.1525,
-"r": 0.0566,
+"bu": 0.0235,
+"bv": 0.0721,
+"r": 0.0496,
 "value": 659.59,
 "valueKind": "market cap",
 "value2025": 286.61,
@@ -4914,6 +6010,14 @@
 0.36,
 0.25
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": [
 {
 "to": "nvidia",
@@ -4930,9 +6034,9 @@
 "tile": 20,
 "u": -0.089,
 "v": 0.182,
-"bu": -0.0769,
-"bv": 0.214,
-"r": 0.0246,
+"bu": -0.0336,
+"bv": 0.1258,
+"r": 0.0216,
 "value": 54.28,
 "valueKind": "market cap",
 "value2025": 49.94,
@@ -4956,6 +6060,14 @@
 0.31,
 0.2
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -4965,9 +6077,9 @@
 "tile": 24,
 "u": 0.1323,
 "v": -0.1514,
-"bu": 0.1264,
-"bv": -0.1549,
-"r": 0.0375,
+"bu": 0.1039,
+"bv": -0.1221,
+"r": 0.0329,
 "value": 192.18,
 "valueKind": "market cap",
 "value2025": 158.98,
@@ -4991,6 +6103,14 @@
 0.17,
 0.22
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -5000,9 +6120,9 @@
 "tile": 24,
 "u": 0.2087,
 "v": -0.105,
-"bu": 0.2043,
-"bv": -0.11,
-"r": 0.0362,
+"bu": 0.1696,
+"bv": -0.0949,
+"r": 0.0318,
 "value": 172.97,
 "valueKind": "market cap",
 "value2025": 181.12,
@@ -5026,6 +6146,14 @@
 0.1,
 0.23
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -5035,9 +6163,9 @@
 "tile": 24,
 "u": 0.2305,
 "v": -0.0887,
-"bu": 0.2541,
-"bv": -0.0697,
-"r": 0.0162,
+"bu": 0.1914,
+"bv": -0.0492,
+"r": 0.0142,
 "value": 15.62,
 "valueKind": "market cap",
 "value2025": 12.96,
@@ -5061,6 +6189,14 @@
 0.23,
 0.22
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -5070,9 +6206,9 @@
 "tile": 21,
 "u": 0.027,
 "v": -0.2624,
-"bu": 0.027,
-"bv": -0.2624,
-"r": 0.0412,
+"bu": 0.0197,
+"bv": -0.1917,
+"r": 0.0362,
 "value": 255.26,
 "valueKind": "market cap",
 "value2025": 282.32,
@@ -5096,6 +6232,14 @@
 0.24,
 0.2
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -5105,9 +6249,9 @@
 "tile": 21,
 "u": 0.1938,
 "v": -0.2134,
-"bu": 0.1529,
-"bv": -0.1921,
-"r": 0.0388,
+"bu": 0.1909,
+"bv": -0.142,
+"r": 0.034,
 "value": 212.48,
 "valueKind": "market cap",
 "value2025": 180.66,
@@ -5131,6 +6275,14 @@
 0.08,
 0.2
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": [
 {
 "to": "morgan_stanley",
@@ -5147,9 +6299,9 @@
 "tile": 21,
 "u": 0.1938,
 "v": -0.2134,
-"bu": 0.2308,
-"bv": -0.2379,
-"r": 0.0352,
+"bu": 0.1511,
+"bv": -0.21,
+"r": 0.0309,
 "value": 159.36,
 "valueKind": "market cap",
 "value2025": 161.96,
@@ -5173,6 +6325,14 @@
 0.66,
 0.22
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": [
 {
 "to": "openai",
@@ -5195,9 +6355,9 @@
 "tile": 21,
 "u": 0.1938,
 "v": -0.2134,
-"bu": 0.2334,
-"bv": -0.1525,
-"r": 0.0347,
+"bu": 0.1283,
+"bv": -0.1086,
+"r": 0.0305,
 "value": 152.61,
 "valueKind": "market cap",
 "value2025": 153.97,
@@ -5221,6 +6381,14 @@
 0.31,
 0.3
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
 },
 {
@@ -5230,9 +6398,9 @@
 "tile": 21,
 "u": 0.1938,
 "v": -0.2134,
-"bu": 0.1594,
-"bv": -0.2782,
-"r": 0.032,
+"bu": 0.0957,
+"bv": -0.1756,
+"r": 0.0281,
 "value": 119.31,
 "valueKind": "market cap",
 "value2025": 100.51,
@@ -5256,7 +6424,365 @@
 0.28,
 0.26
 ],
+"state": 0,
+"stateBy": "",
+"stateOf": "",
+"stateAssumed": false,
+"chief": "",
+"held": 0,
+"holder": "",
+"ring": "",
 "ties": []
+}
+],
+"links": [
+{
+"from": "shopify",
+"to": "stripe",
+"owns": false,
+"part": 0
+},
+{
+"from": "apple",
+"to": "tsmc",
+"owns": false,
+"part": 18
+},
+{
+"from": "anthropic",
+"to": "alphabet",
+"owns": false,
+"part": 0
+},
+{
+"from": "openai",
+"to": "microsoft",
+"owns": false,
+"part": 0
+},
+{
+"from": "anthropic",
+"to": "microsoft",
+"owns": false,
+"part": 0
+},
+{
+"from": "amazon",
+"to": "nvidia",
+"owns": false,
+"part": 11
+},
+{
+"from": "alphabet",
+"to": "nvidia",
+"owns": false,
+"part": 12
+},
+{
+"from": "microsoft",
+"to": "nvidia",
+"owns": false,
+"part": 15
+},
+{
+"from": "meta",
+"to": "nvidia",
+"owns": false,
+"part": 14
+},
+{
+"from": "nvidia",
+"to": "tsmc",
+"owns": false,
+"part": 22
+},
+{
+"from": "nvidia",
+"to": "micron",
+"owns": false,
+"part": 0
+},
+{
+"from": "nvidia",
+"to": "samsung",
+"owns": false,
+"part": 0
+},
+{
+"from": "nvidia",
+"to": "sk-hynix",
+"owns": false,
+"part": 13
+},
+{
+"from": "openai",
+"to": "amazon",
+"owns": false,
+"part": 0
+},
+{
+"from": "anthropic",
+"to": "amazon",
+"owns": false,
+"part": 0
+},
+{
+"from": "anthropic",
+"to": "spacex",
+"owns": false,
+"part": 0
+},
+{
+"from": "broadcom",
+"to": "tsmc",
+"owns": false,
+"part": 0
+},
+{
+"from": "meta",
+"to": "amd",
+"owns": false,
+"part": 0
+},
+{
+"from": "tesla",
+"to": "catl",
+"owns": false,
+"part": 0
+},
+{
+"from": "openai",
+"to": "oracle",
+"owns": false,
+"part": 0
+},
+{
+"from": "walmart",
+"to": "pg",
+"owns": false,
+"part": 16
+},
+{
+"from": "amd",
+"to": "tsmc",
+"owns": false,
+"part": 0
+},
+{
+"from": "openai",
+"to": "amd",
+"owns": false,
+"part": 0
+},
+{
+"from": "airbus",
+"to": "rtx",
+"owns": false,
+"part": 14
+},
+{
+"from": "crowdstrike",
+"to": "amazon",
+"owns": false,
+"part": 0
+},
+{
+"from": "netflix",
+"to": "amazon",
+"owns": false,
+"part": 0
+},
+{
+"from": "databricks",
+"to": "amazon",
+"owns": false,
+"part": 0
+},
+{
+"from": "databricks",
+"to": "alphabet",
+"owns": false,
+"part": 0
+},
+{
+"from": "databricks",
+"to": "microsoft",
+"owns": false,
+"part": 0
+},
+{
+"from": "reliance",
+"to": "rosneft",
+"owns": false,
+"part": 0
+},
+{
+"from": "alibaba",
+"to": "cxmt",
+"owns": false,
+"part": 0
+},
+{
+"from": "bytedance",
+"to": "cxmt",
+"owns": false,
+"part": 0
+},
+{
+"from": "xiaomi",
+"to": "cxmt",
+"owns": false,
+"part": 0
+},
+{
+"from": "bytedance",
+"to": "nvidia",
+"owns": false,
+"part": 0
+},
+{
+"from": "huawei",
+"to": "smic",
+"owns": false,
+"part": 0
+},
+{
+"from": "tsmc",
+"to": "asml",
+"owns": false,
+"part": 0
+},
+{
+"from": "alphabet",
+"to": "mediatek",
+"owns": false,
+"part": 0
+},
+{
+"from": "apple",
+"to": "foxconn",
+"owns": false,
+"part": 29
+},
+{
+"from": "amazon",
+"to": "samsung",
+"owns": false,
+"part": 0
+},
+{
+"from": "alphabet",
+"to": "samsung",
+"owns": false,
+"part": 0
+},
+{
+"from": "apple",
+"to": "samsung",
+"owns": false,
+"part": 0
+},
+{
+"from": "microsoft",
+"to": "openai",
+"owns": true,
+"part": 27
+},
+{
+"from": "softbank",
+"to": "openai",
+"owns": true,
+"part": 13
+},
+{
+"from": "softbank",
+"to": "arm",
+"owns": true,
+"part": 86
+},
+{
+"from": "prosus",
+"to": "tencent",
+"owns": true,
+"part": 22
+},
+{
+"from": "nestle",
+"to": "loreal",
+"owns": true,
+"part": 20
+},
+{
+"from": "mufg",
+"to": "morgan_stanley",
+"owns": true,
+"part": 24
+},
+{
+"from": "naspers",
+"to": "prosus",
+"owns": true,
+"part": 0
+},
+{
+"from": "tencent",
+"to": "sea",
+"owns": true,
+"part": 17
+},
+{
+"from": "asml",
+"to": "mistral",
+"owns": true,
+"part": 0
+},
+{
+"from": "tencent",
+"to": "deepseek",
+"owns": true,
+"part": 0
+},
+{
+"from": "catl",
+"to": "deepseek",
+"owns": true,
+"part": 0
+},
+{
+"from": "nvidia",
+"to": "intel",
+"owns": true,
+"part": 4
+},
+{
+"from": "alphabet",
+"to": "spacex",
+"owns": true,
+"part": 7
+},
+{
+"from": "alphabet",
+"to": "anthropic",
+"owns": true,
+"part": 0
+},
+{
+"from": "amazon",
+"to": "anthropic",
+"owns": true,
+"part": 0
+},
+{
+"from": "nvidia",
+"to": "openai",
+"owns": true,
+"part": 0
+},
+{
+"from": "amazon",
+"to": "openai",
+"owns": true,
+"part": 0
 }
 ]
 }

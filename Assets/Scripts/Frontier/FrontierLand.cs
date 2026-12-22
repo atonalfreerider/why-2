@@ -478,11 +478,30 @@ namespace Why.Frontier
         /// <summary>Vertical exaggeration: whole at the world's distance, half of it standing among people.</summary>
         public float Lift { get; set; } = 1f;
 
+        /// <summary>
+        /// How far another future or an event moves what a land's people own, in steps of ten, by zone: of those who live on what they
+        /// earn (x) and of those who live on what they own (y). Zero is what is expected. It moves the ground as it is drawn and stood
+        /// on; <see cref="Wealth"/> and <see cref="Steps"/> stay what is expected.
+        /// </summary>
+        public readonly Vector2[] Shift = new Vector2[32];
+
+        /// <summary>From people who live on what they earn (0) to those who live on what they own (1), by height.</summary>
+        public static float Owning(float steps) => Mathf.SmoothStep(0, 1, Mathf.InverseLerp(2, 3.5f, steps));
+
+        /// <summary>A height in steps as <see cref="Shift"/> moves it.</summary>
+        public float Shifted(int zone, float steps)
+        {
+            Vector2 by = Shift[zone];
+            if (by.x == 0 && by.y == 0) return steps;
+            return FrontierLaw.Money(FrontierLaw.Dollars(steps) * Mathf.Pow(10, Mathf.Lerp(by.x, by.y, Owning(steps))));
+        }
+
         /// <summary>The ground's height (frontier units) at a place of a tile; below 0 is debt, off the coast the sea floor.</summary>
         public float Height(int tile, Vector2 m)
         {
             Vector2 r = Rank(tile, m);
-            return FrontierLaw.Shown(Steps(tiles[tile].Zone, FrontierLaw.GroundRank(r.x))) * FrontierLaw.StepHeight * Lift;
+            int zone = tiles[tile].Zone;
+            return FrontierLaw.Shown(Shifted(zone, Steps(zone, FrontierLaw.GroundRank(r.x)))) * FrontierLaw.StepHeight * Lift;
         }
 
         /// <summary>
@@ -491,7 +510,7 @@ namespace Why.Frontier
         /// </summary>
         public Vector3 PersonAt(int tile, Vector2 m, int x, int y)
         {
-            Vector3 p = PointAt(tile, m, Steps(tiles[tile].Zone, Rank(tile, m).x));
+            Vector3 p = PointAt(tile, m, Shifted(tiles[tile].Zone, Steps(tiles[tile].Zone, Rank(tile, m).x)));
             float free = Mathf.Max(0, p.y - Height(tile, m)) * (0.15f + 0.75f * Hash(x, y, 12u)), way = 2 * Mathf.PI * Hash(x, y, 11u);
             return p + free * new Vector3(Mathf.Cos(way), 0, Mathf.Sin(way));
         }

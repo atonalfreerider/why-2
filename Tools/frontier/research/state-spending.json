@@ -1,0 +1,1201 @@
+{
+ "note": "What each land's government spends by purpose, all levels together: shares of all spending over the UN's ten functions of government (COFOG), the interest on the public debt taken out of general services. Read at the sources named in each row by two researchers and redone by a checker who opened the sources again. 'basis' says how sure: published tables by function, official budgets mapped to the functions, averages of named countries weighted by their spending, or an estimate. The US accounts have no heading for the environment: its 0 means not listed separately, not nothing spent.",
+ "asOf": "2026-12-21",
+ "checked": "All 20 zones already had a row, so none needed a fresh estimate. I opened the sources where they could be opened, redid the sums from the raw numbers, and compared each country's table with the IMF spending total that the map uses.\n\nChanged:\n- Southeast Asia: interest 13.6 to 9 (Singapore's interest was in its shares but not in its weight or in the map's total); general services 17.5 to 16 (Thai local spending stood there undivided).\n- Africa: economic affairs 12.9 to 10 (South Africa now from its statistics office's consolidated table); social protection 13.0 to 16 (Egypt's pension funds added, an estimate); general services 10.3 to 9 (Ethiopia taken out, federal government only).\n- Middle East: interest 6 to 5 and social protection 22 to 23 (Iraq's 'debt servicing' includes loan repayments).\n- Latin America: interest 7.0 to 7.1 and general services 7.3 to 7.2 (Chile's interest now for the whole general government).\n- Rounding only: China, India, Taiwan (health 17 to 17.8), wider Europe, and the EU's old-age share. Canada: one link.\nUnchanged: USA, Mexico, UK, Korea, Japan, Oceania, Brazil, Russia, Saudi Arabia, South Asia.\n\nDefence against the map's military spending (SIPRI figures from states.json; SIPRI's own country shares read at https://www.sipri.org/sites/default/files/SIPRI-Milex-data-1949-2025_v1.2.xlsx): the largest gaps are Latin America (1.9 against 4.5), Saudi Arabia (17 against 22), Taiwan (9.2 against 12 to 14) and the Middle East (14 against 10.5). Each row explains its gap; where the explanation is my inference it says so.\n\nTotals: for Taiwan the shares belong to a total one third larger than the map's (it includes the insurance funds), and for Saudi Arabia to one 9% larger (it includes pensions). For Canada and India the tables cover about 90% of the map's total.\n\nNot confirmed at the source: Peru's finance ministry and central bank papers (check page for automated readers), the Saudi interest figure (page not found), Sri Lanka's central bank table (access refused; the IMF copy agrees), Zapopan's accounts (server error), Sindh's budget volume (not opened), and figures the researchers had seen only in search results (Indonesia's interest, three Philippine funds, Peru's interest).\n\nThe shared web search budget ran out during the check, so only a few searches went through; the rest was done by opening sources directly. Further searching could still improve Peru, Saudi interest, Egypt's pension funds and newer Kenyan figures.",
+ "zones": [
+  {
+   "id": "CAN",
+   "year": "fiscal year 2025/26 (Statistics Canada's reference year 2025; for the federal government April 2025 to March 2026)",
+   "shares": {
+    "general_services": 6.13,
+    "debt_interest": 8.26,
+    "defence": 2.44,
+    "order_safety": 4.51,
+    "economic_affairs": 8.89,
+    "environment": 2.2,
+    "housing_community": 1.39,
+    "health": 22.61,
+    "recreation_culture_religion": 2.05,
+    "education": 11.31,
+    "social_protection": 30.21
+   },
+   "oldAgeShareOfAll": 14.5,
+   "basis": "official statistics by function (COFOG)",
+   "covers": "All levels of government in Canada together: federal, provincial, territorial and local, with health bodies, universities and school boards, plus the Canada and Quebec Pension Plans. Purchases of buildings, roads and equipment are not included.",
+   "how": "Amounts in CAD million. 1) Statistics Canada table 10-10-0005-01, consolidated Canadian general government, 2025: general public services 178,210 (of which public debt transactions 105,690); defence 31,212; public order and safety 57,765; economic affairs 113,771; environment 28,096; housing and community 17,777; health 289,398; recreation, culture and religion 26,209; education 144,748; social protection 289,414 (of which old age 88,487). Sum 1,176,600. 2) That table leaves out the two public pension plans, so they were added from table 10-10-0024-01: Canada Pension Plan 5,938 in general public services and 76,703 in social protection; Quebec Pension Plan 4 and 20,490. 3) New total 1,279,735. General public services 184,152 less debt 105,690 = 78,462 for general services. Social protection 289,414 + 76,703 + 20,490 = 386,607. 4) Each amount divided by 1,279,735. Old age: 88,487 + 76,703 + 20,490 = 185,680 = 14.5%. Check: the IMF copy for 2024, which already contains the two plans, has social protection of 374,383; adding Statistics Canada's own 2024 figures in the same way gives 283,632 + 72,475 + 19,619 = 375,726.",
+   "sources": [
+    {
+     "name": "Statistics Canada, table 10-10-0005-01, Canadian Classification of Functions of Government, consolidated Canadian general government (read through its web service)",
+     "url": "https://www150.statcan.gc.ca/t1/wds/sdmx/statcan/rest/data/DF_10100005/1.1.?startPeriod=2025",
+     "date": "released 2026-11-26, read 2026-12-21",
+     "field": "Canada, consolidated Canadian general government, ten functions, public debt transactions and old age, 2025"
+    },
+    {
+     "name": "Statistics Canada, table 10-10-0024-01, functions of government by component (Canada Pension Plan and Quebec Pension Plan)",
+     "url": "https://www150.statcan.gc.ca/t1/wds/sdmx/statcan/rest/data/DF_10100024/.8.?startPeriod=2025",
+     "date": "released 2026-11-26, read 2026-12-21",
+     "field": "Canada Pension Plan and Quebec Pension Plan, general public services and social protection, 2025"
+    },
+    {
+     "name": "Statistics Canada, The Daily, Government spending by function, 2025",
+     "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261126/dq261126b-eng.htm",
+     "date": "2026-11-26",
+     "field": "total of 1,176.6 billion; note to readers on the reference year, the missing pension plans and the missing capital purchases"
+    },
+    {
+     "name": "IMF, Government Finance Statistics by function, Canada (check for 2024)",
+     "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,GFS_COFOG,11.0.0/CAN",
+     "date": "read 2026-12-21",
+     "field": "S13, 2024, GF10 374,383 and total 1,227,659"
+    }
+   ],
+   "doubts": "Checked against the tables and recomputed: the shares are unchanged. One link was corrected: the address given for the pension plans returned only the Canada plan, the new one also returns the Quebec plan. Defence: the map's military spending is 3.7% of all spending in 2025 (3.0% in 2024), against 2.4% here, because this table leaves out purchases of equipment and because SIPRI's definition is wider (it counts military pensions, for example). Statistics Canada leaves capital purchases and wear of buildings and equipment out of this table, so functions that build a lot (economic affairs, housing and community, defence) look somewhat smaller than in the countries with full national accounts. The wider national-accounts total for 2025 is CAD 1,449,774 million (OECD table 12), with interest of 114,070, or 7.9%. The two pension plans also pay disability and survivor benefits, so 14.5% for old age is a little broad. The environment line was about 40 billion in 2024; it fell by 30.6% in 2025, when the carbon rebate to households ended."
+  },
+  {
+   "id": "USA",
+   "year": "2025",
+   "shares": {
+    "general_services": 5.27,
+    "debt_interest": 12.14,
+    "defence": 7.72,
+    "order_safety": 4.57,
+    "economic_affairs": 7.57,
+    "environment": 0,
+    "housing_community": 1.25,
+    "health": 26.52,
+    "recreation_culture_religion": 0.65,
+    "education": 14.31,
+    "social_protection": 19.99
+   },
+   "oldAgeShareOfAll": 11.9,
+   "basis": "official statistics by function (COFOG)",
+   "covers": "Federal, state and local government in the United States together, including Social Security, Medicare and Medicaid.",
+   "how": "Amounts in USD million. 1) OECD National Accounts table 11 (US data from the Bureau of Economic Analysis, BEA), general government, total expenditure 2025: total 12,240,087; general public services 2,131,592; defence 944,772; public order and safety 559,508; economic affairs 926,271; environment 0; housing and community 153,097; health 3,246,513; recreation, culture and religion 80,006; education 1,751,998; social protection 2,446,329. 2) The table has no debt line for the US, so interest is interest payable (code D41) from OECD table 12: 1,485,982. General services = 2,131,592 - 1,485,982 = 645,610. 3) Each amount divided by 12,240,087. 4) Old age: BEA's line Income security, Retirement, 1,454,456 divided by 12,240,087 = 11.9%. Check: BEA's own interest line in its table by function is 1,494,190, within 0.6% of the figure used. For comparison, 2024: total 11,707,231, interest 1,387,606 (11.9%), health 3,012,318 (25.7%), social protection 2,289,698 (19.6%).",
+   "sources": [
+    {
+     "name": "OECD, Annual government expenditure by function (National Accounts table 11)",
+     "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC10@DF_TABLE11,1.1/A.USA.S13._Z.D.OTE._Z._T+GF01+GF0107+GF02+GF03+GF04+GF05+GF06+GF07+GF08+GF09+GF10+GF1002+GF1003.XDC.S.V.N.T1100?startPeriod=2024&dimensionAtObservation=AllDimensions&format=csvfile",
+     "date": "read 2026-12-21",
+     "field": "USA, S13, OTE, GF01 to GF10 and _T, 2025"
+    },
+    {
+     "name": "OECD, Government expenditure by type (National Accounts table 12)",
+     "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC10@DF_TABLE12_EXP,1.1/A.KOR+USA+MEX.S13...D41+OTE........?startPeriod=2024&dimensionAtObservation=AllDimensions&format=csvfile",
+     "date": "read 2026-12-21",
+     "field": "USA, D41 interest payable, 2025"
+    },
+    {
+     "name": "BEA through FRED, Income security: Retirement",
+     "url": "https://fred.stlouisfed.org/series/G160361A027NBEA",
+     "date": "BEA revision of 2026-09-30, read 2026-12-21",
+     "field": "2025, 1,454.456 billion"
+    },
+    {
+     "name": "BEA through FRED, General public service: Interest payments",
+     "url": "https://fred.stlouisfed.org/series/G160051A027NBEA",
+     "date": "BEA revision of 2026-09-30, read 2026-12-21",
+     "field": "2025, 1,494.190 billion"
+    },
+    {
+     "name": "BEA NIPA table 3.16, Government current expenditures by function (copy at DBnomics)",
+     "url": "https://api.db.nomics.world/v22/series/BEA/NIPA-T31600?observations=1&limit=300",
+     "date": "BEA revision of 2026-09-30, read 2026-12-21",
+     "field": "list of headings; there is none for the environment"
+    },
+    {
+     "name": "BEA NIPA table 7.11, Interest paid and received (copy at DBnomics)",
+     "url": "https://api.db.nomics.world/v22/series/BEA/NIPA-T71100?observations=1&limit=200",
+     "date": "BEA revision of 2026-09-30, read 2026-12-21",
+     "field": "government: line 19 cash interest 1,309.203; line 50 imputed pension interest 191.335; line 91 -6.348 (billion, 2025)"
+    }
+   ],
+   "doubts": "Checked and recomputed: unchanged. Defence: the 944.8 billion dollars here are close to the map's 954.4 billion; as a share the map gives 8.2% against 7.7% here because the total used here (12,240 billion) is larger than the IMF's (about 11,590). The 0 for the environment means 'not listed separately', not 'nothing spent': the US accounts have no such heading, and the spending sits under other functions (which ones was not found stated). Interest contains about 191 billion of imputed interest on government staff pension plans, which nobody is paid on bonds; without it interest would be about 11%. The old-age figure comes from BEA's table of current spending and reads its Retirement line as mainly Social Security pensions for the old and for survivors. BEA's own table shows less for health (2,769 billion) and education (1,438 billion) than the OECD copy, probably because it leaves out investment and spending that fees pay for."
+  },
+  {
+   "id": "MEX",
+   "year": "2025 (state figures preliminary; the municipal pattern uses accounts from 2023 to 2025)",
+   "shares": {
+    "general_services": 8,
+    "debt_interest": 12,
+    "defence": 2,
+    "order_safety": 7,
+    "economic_affairs": 11,
+    "environment": 1,
+    "housing_community": 4,
+    "health": 12,
+    "recreation_culture_religion": 1,
+    "education": 16,
+    "social_protection": 26
+   },
+   "oldAgeShareOfAll": null,
+   "basis": "estimate",
+   "covers": "Federal government with the social security institutes, the 32 states and the municipalities of Mexico. The own spending of the state companies Pemex (oil) and CFE (electricity) is left out.",
+   "how": "There are no Mexican figures by function at the OECD or the IMF, so this is put together from federal, state and municipal accounts. Amounts in billion pesos, 2025. 1) Interest: OECD table 12, general government: interest payable 1,251.8 of total expenditure 10,272.9 = 12.2%. The other functions share the remaining 87.8%. 2) States (INEGI, 32 states, total 3,160.8): general services 267.2 (legislation 24.6, policy coordination 62.4, foreign 0.1, finance 124.3, other 55.8); defence 0.1; order 329.1 (justice 152.3, public order 176.8); economic 178.5; environment 29.9; housing and community 109.0; health 226.0; recreation 28.7; education 1,064.9; social protection 156.8 (130.3 + other social 26.5). Not given by function and left out: debt 132.0, transfers between levels 611.9, financial 16.8, arrears 9.7. 3) Municipalities (INEGI 2023): 664.3 less closing balances 25.8 and debt 18.5 = 620.0, scaled by 1.17 (roughly the growth of the states' transfers to them, 514.1 to 611.9) to 725. Split by the plain average of four councils' accounts (Zapopan 2025, Cuernavaca 2024, Queretaro January to October 2025, Navojoa 2024): general 32.4%, order 17.9, economic 8.9, environment 5.4, housing and community 26.5, health 0.2, recreation 2.2, education 2.0, social 4.4. 4) Federal government: executed 2025 spending as reported by CIEP (programmable total 7,084.7; social functions 4,631.4), with detail from the approved budget by function in Fundar's report (in 2026 pesos, divided by 1.048): education 1,063.2; health 960.8; social protection 2,204; housing 356.4; environment, recreation and other social 46.7 (split 18, 25 and 3.4); economic 1,863.5; government 589.8. 5) Taken out: Pemex 579.7 and CFE 567.1, of which 53 is assumed to be pensions inside social protection and the rest inside economic affairs; and money passed to states and municipalities, which is counted there: education 723 (funds FONE 521.4, FAETA 10.4, 54% of FAM 39.8, and 170 of other transfers), health 141 (FASSA 81.2 and 60 of other transfers), housing 318 (FAIS 123.7, FORTAMUN 125.4, FAFEF 68.5), economic 63 of other transfers, social 18 (rest of FAM), order 9.6 (FASP). 6) Federal direct spending after that: general 242, defence 150 (approved national security line 138.8 plus a small overspend), order 188, economic 707, environment 18, housing 38.8, health 820, recreation 25, education 340, social 2,136. 7) Three levels together: general 744, defence 150, order 647, economic 950, environment 87, housing 340, health 1,048, recreation 70, education 1,419, social 2,325; sum 7,780. Divided by 7,780 and multiplied by 87.8%: 8.4, 1.7, 7.3, 10.7, 1.0, 3.8, 11.8, 0.8, 16.0, 26.2. Rounded to whole percents.",
+   "sources": [
+    {
+     "name": "OECD, Government expenditure by type (National Accounts table 12)",
+     "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC10@DF_TABLE12_EXP,1.1/A.KOR+USA+MEX.S13...D41+OTE........?startPeriod=2024&dimensionAtObservation=AllDimensions&format=csvfile",
+     "date": "read 2026-12-21",
+     "field": "MEX, S13, D41 and OTE, 2025"
+    },
+    {
+     "name": "INEGI, state public finances, quarterly open data (EFIPEM), classification by function",
+     "url": "https://www.inegi.org.mx/contenidos/programas/finanzas/datosabiertos/conjunto_de_datos_efipem_trimestral_csv.zip",
+     "date": "to the fourth quarter of 2025, preliminary; read 2026-12-21",
+     "field": "Clasificacion Funcional del Gasto, 32 states, 2025, fourth quarter (amounts are cumulative)"
+    },
+    {
+     "name": "INEGI, state and municipal public finances (programme page; annual municipal file 2023)",
+     "url": "https://www.inegi.org.mx/programas/finanzas/",
+     "date": "read 2026-12-21",
+     "field": "municipal spending 2023: total 664.3, closing balances 25.8, debt 18.5"
+    },
+    {
+     "name": "CIEP, Cuenta Publica 2025",
+     "url": "https://ciep.mx/cuenta-publica-2025-postergar-el-ajuste-ante-la-desaceleracion/",
+     "date": "2026-05-06",
+     "field": "executed federal spending by function against the approved budget; Pemex and CFE"
+    },
+    {
+     "name": "Fundar, Analisis del PPEF 2026",
+     "url": "https://fundar.org.mx/wp-content/uploads/2025/09/Analisis-PPEF-2026.pdf",
+     "date": "2025-09",
+     "field": "table 3, approved 2025 budget by function"
+    },
+    {
+     "name": "Ramo 33, federal contribution funds, amounts for 2025",
+     "url": "https://ramo33.com.mx/montos-2025/",
+     "date": "2025 amounts, read 2026-12-21",
+     "field": "FONE, FAETA, FAM, FASSA, FAIS, FORTAMUN, FAFEF, FASP; total 980.0"
+    },
+    {
+     "name": "IMCO, Hacienda en la mira, fourth quarter 2025",
+     "url": "https://imco.org.mx/wp-content/uploads/2026/02/Hacienda-en-la-Mira-4T2025_IMCO.pdf",
+     "date": "2026-02",
+     "field": "transfers to states and municipalities: 1,351 + 1,053 + 293; contributory pensions 1,611.2"
+    },
+    {
+     "name": "Zapopan, public account 2025",
+     "url": "https://www.zapopan.gob.mx/wp-content/uploads/2026/03/CUENTA_PUBLICA_ANUAL_2025_1_2_.pdf",
+     "date": "2025",
+     "field": "spending by function (the page gave a server error when checked again)"
+    },
+    {
+     "name": "Cuernavaca, spending by function 2024",
+     "url": "https://cuernavaca.gob.mx/contabilidad/wp-content/uploads/2025/01/23a-Edo.-An.-del-Eje.-del-Pto.-de-E.-Clas.-Fun-Subejer.pdf",
+     "date": "2024",
+     "field": "spending by function"
+    },
+    {
+     "name": "Queretaro municipality, spending by function, January to October 2025",
+     "url": "https://portalfiscal.municipiodequeretaro.gob.mx/CONAC/dist-assets/pdf/b3/3.2/3.2.9/2025/edoepeclasiffuncional_finalidadyfuncion_octubre2025.pdf",
+     "date": "2025-10",
+     "field": "spending by function"
+    },
+    {
+     "name": "Navojoa, spending by function 2024",
+     "url": "https://navojoa.gob.mx/CP2024/leydedisciplinafinanciera/8.%20F6c)%20LDF%20Edo,%20Analit%20del%20ej%20del%20P%20egr%20clasif%20funcional.pdf",
+     "date": "2024",
+     "field": "spending by function"
+    }
+   ],
+   "doubts": "Checked: the OECD interest and total, all INEGI state figures, CIEP, Fundar, the state funds and IMCO give the numbers used, and the sums are right; three of the four councils opened (Zapopan's page gave an error), but their average was not recomputed. Unchanged. Defence: the map's military spending is 2.5% of all spending in 2025 and 3.7% in 2024, against 2 here, where only the budget line 'national security' is counted; SIPRI's definition is wider. This is one of the weakest rows: trust each line to about 1 to 2 points. The three levels plus interest add to 9,032 billion, 12% below the OECD total of 10,273, and it is not known where the rest sits; measured against the smaller total, interest would be 13.9%. These are assumptions, not published figures: how FAM splits, how the other federal transfers (293 billion) divide, and the 53 billion of company pensions. The municipal pattern rests on four councils only. Changing the main assumptions within reason moves education between 15 and 17, social protection between 25 and 27, health between 11 and 12 and economic affairs between 10 and 12. Support from the energy ministry (its budget was 399.7 billion, much of it for Pemex) is counted as economic affairs. Old age is null because no source gives it by function; contributory pensions alone were 1,611.2 billion, about 16% of the OECD total, before the universal old-age pension. The finance ministry's own pages could not be opened, so federal figures come from CIEP and Fundar."
+  },
+  {
+   "id": "LAC",
+   "year": "2024 (Argentina 2023)",
+   "shares": {
+    "general_services": 7.2,
+    "debt_interest": 7.1,
+    "defence": 1.9,
+    "order_safety": 7.2,
+    "economic_affairs": 11.3,
+    "environment": 1.8,
+    "housing_community": 3,
+    "health": 18.7,
+    "recreation_culture_religion": 1.1,
+    "education": 13.4,
+    "social_protection": 27.4
+   },
+   "oldAgeShareOfAll": 18.5,
+   "basis": "average of named countries",
+   "covers": "Average of Argentina (nation, provinces and municipalities), Colombia and Chile (general government) and Peru (national, regional and local government plus the health insurer EsSalud); together about 64% of the zone's spending. All other countries are missing.",
+   "how": "Step 1, weights = 2024 GDP in billion US dollars x government spending in % of GDP: Argentina 637.74 x 30.99% = 197.6; Colombia 420.50 x 34.36% = 144.5; Chile 329.20 x 26.81% = 88.3; Peru 295.33 x 22.21% = 65.6; that is 39.8%, 29.1%, 17.8%, 13.2%. Step 2, raw numbers. Order of the numbers everywhere below: general services without interest | interest | defence | order and safety | economic affairs | environment | housing and community | health | recreation, culture, religion | education | social protection. Colombia 2024, OECD, billion pesos: 39,715 | 73,081 | 18,413 | 35,450 | 65,911 | 11,923 | 9,327 | 153,315 | 10,683 | 66,129 | 176,816 | total 660,763. Chile 2024, OECD, billion pesos: 5,928 | 3,776 | 2,139 | 4,840 | 8,374 | 484 | 2,571 | 16,570 | 1,005 | 14,101 | 25,580 | total 85,368 (general public services 9,704.1 less interest payable of general government, code D41 of OECD table 12, 3,775.9). Argentina 2023, consolidated public spending, billion pesos: 5,782.7 | 4,169.5 | 674.9 | 6,619.7 | 9,439.1 | 1,798.2 | 3,098.0 | 12,038.4 | 383.5 | 10,297.1 | 25,833.6 | total 80,134.6 (published total 80,134.65), built from: general = administration 5,270.9 + science 511.8; interest = debt service 4,169.5; defence 674.9 (IMF, central government), taken out of defence and security 4,908.4, whose rest goes to order with justice 2,386.2; economic 9,439.1; other urban services 1,798.2 put under environment; housing = water 1,302.0 + housing 1,795.9; health = public 5,241.6 + union health funds 4,834.1 + pensioners health fund 1,962.8; culture 383.5; education 6,621.2 + 2,158.0 + 1,517.9; social = pensions 18,755.4 + assistance 4,636.3 + 255.8 + 430.7 + 405.7 + 1,349.7. Peru 2024, million soles: 25,576 | 18,532 | 6,334 | 24,565 | 36,020 | 5,001 | 9,347 | 47,807 | 3,395 | 46,045 | 25,992 | total 248,614, built from the finance ministry table by function for all three levels: general = legislature 908 + foreign affairs 1,056 + planning and management 23,612; interest 18,532 instead of the debt line of 26,062, which includes repayments; defence 6,334; order = 16,533 + justice 8,032; economic = transport 22,129, farming 6,992, communications 1,543, labour 1,423, energy 1,271, trade 765, tourism 701, industry 568, fishing 385, mining 243; environment 5,001; housing = water and sewers 5,604 + housing 3,743; health = 30,713 + EsSalud 17,094; culture and sport 3,395; education 46,045; social = 9,594 + pensions 16,398; companies of regions and towns (2,535) left out. Step 3, shares in %: Argentina 7.2 5.2 0.8 8.3 11.8 2.2 3.9 15.0 0.5 12.8 32.2; Colombia 6.0 11.1 2.8 5.4 10.0 1.8 1.4 23.2 1.6 10.0 26.8; Chile 6.9 4.4 2.5 5.7 9.8 0.6 3.0 19.4 1.2 16.5 30.0; Peru 10.3 7.5 2.5 9.9 14.5 2.0 3.8 19.2 1.4 18.5 10.5. Step 4, weighted average: 7.22 7.07 1.93 7.17 11.26 1.79 2.98 18.74 1.05 13.42 27.36, rounded to one decimal (sum 100.1). Old age: Argentina 18,755.4 = 23.4% (all pensions), Colombia 123,184 = 18.6%, Chile 13,931 = 16.3%, Peru 16,398 = 6.6%; with the same weights 18.5%.",
+   "sources": [
+    {
+     "name": "OECD, national accounts table 11, government spending by function: Colombia",
+     "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC10@DF_TABLE11,1.1/A.COL.S13...OTE.......?startPeriod=2022&dimensionAtObservation=AllDimensions&format=csvfile",
+     "date": "read 21 Dec 2026",
+     "field": "2024 (provisional), general government"
+    },
+    {
+     "name": "OECD, national accounts table 11, government spending by function: Chile",
+     "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC10@DF_TABLE11,1.1/A.CHL.S13...OTE.......?startPeriod=2022&detail=dataonly",
+     "date": "read 21 Dec 2026",
+     "field": "2024, general government"
+    },
+    {
+     "name": "OECD, national accounts table 12, government spending by type: Chile",
+     "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC10@DF_TABLE12_EXP,1.1/A.BRA+ZAF+CHL+COL+ISR+TUR.S13...D41+OTE........?startPeriod=2023&dimensionAtObservation=AllDimensions&format=csvfile",
+     "date": "read 21 Dec 2026",
+     "field": "CHL, S13, D41 interest payable 2024: 3,775,936.9 million pesos"
+    },
+    {
+     "name": "IMF, Government Finance Statistics, spending by function: Chile",
+     "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,GFS_COFOG/CHL.S1311+S13.G2MF.GF01_T+GF0170_T+GF0180_T+GF02_T+GF03_T+GF04_T+GF05_T+GF06_T+GF07_T+GF08_T+GF09_T+GF10_T+GF1020_T+GF1030_T+TOTOUT_T.XDC.A?startPeriod=2021&detail=dataonly",
+     "date": "read 21 Dec 2026",
+     "field": "2024, central government: old age"
+    },
+    {
+     "name": "IMF, Government Finance Statistics, spending by function: Argentina",
+     "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,GFS_COFOG/ARG.S1311+S1311B+S13.G2MF.GF01_T+GF0170_T+GF0180_T+GF02_T+GF03_T+GF04_T+GF05_T+GF06_T+GF07_T+GF08_T+GF09_T+GF10_T+GF1020_T+GF1030_T+TOTOUT_T.XDC.A?startPeriod=2021&detail=dataonly",
+     "date": "read 21 Dec 2026",
+     "field": "2023, central government: defence"
+    },
+    {
+     "name": "Argentine Ministry of Economy, consolidated public spending (Gasto Publico Consolidado)",
+     "url": "https://datos.gob.ar/dataset/sspm-gasto-publico-consolidado",
+     "date": "updated 27 Jul 2026",
+     "field": "2023, nation, provinces and municipalities by purpose"
+    },
+    {
+     "name": "Peruvian Ministry of Economy and Finance, global report on budget management 2024, p. 17",
+     "url": "https://www.mef.gob.pe/contenidos/presu_publ/presu_sect/Informe_Global_Gestion_Presupuestaria_2024.pdf",
+     "date": "2025",
+     "field": "2024 spending by function, all levels; EsSalud 17,094 (could not be reopened for this check)"
+    },
+    {
+     "name": "Central Reserve Bank of Peru, Nota de Estudios 80 (seen only in a search result)",
+     "url": "https://www.bcrp.gob.pe/docs/Publicaciones/Notas-Estudios/2025/nota-de-estudios-80-2025.pdf",
+     "date": "13 Nov 2025",
+     "field": "interest of general government in 2024: 18,532 million soles"
+    },
+    {
+     "name": "IMF, World Economic Outlook database",
+     "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/ARG+COL+CHL+PER+IDN+THA+PHL+VNM+MYS+SGP+ZAF+EGY+NGA+KEN+MAR+ETH+DZA+ISR+ARE+IRN+IRQ+KWT+QAT+PAK+BGD+LKA+NPL+TUR+UKR+CHE+NOR+KAZ+UZB+BLR+AZE+SRB+CHN+HKG+IND+RUS+SAU+ECU+DOM+GTM+CRI+PAN+URY.NGDPD+GGX_NGDP.A?startPeriod=2023&endPeriod=2025&detail=dataonly",
+     "date": "October 2026 edition",
+     "field": "2024 GDP in US dollars and general government spending in % of GDP (the weights)"
+    },
+    {
+     "name": "World Health Organization, Global Health Expenditure Database",
+     "url": "https://ghoapi.azureedge.net/api/GHED_GGHE-DGGE_SHA2011?$filter=TimeDim eq 2024 and SpatialDimType eq 'COUNTRY'",
+     "date": "2024 values, read 21 Dec 2026",
+     "field": "government health spending in % of all government spending"
+    }
+   ],
+   "doubts": "Interest was 7.0, now 7.1, and general services was 7.3, now 7.2, because Chile's interest covered the central government only (3,548); the OECD has it for the whole general government (3,775.9). Recreation was 1.0, now 1.1 (1.05): it had been nudged down to make exactly 100. Colombia, Chile and Argentina match their sources line by line. Peru could not be checked at the source: the ministry's report and the central bank's note answer automated readers with a check page. Its total (248.6 billion soles) agrees with the IMF's within 1%. Defence is the largest gap with the map: military spending there is 4.5% of all spending in 2024, against 1.9% here. For these four countries SIPRI gives 2.0% (Argentina, 2023), 9.6% (Colombia), 6.2% (Chile) and 3.9% (Peru), or 5.2% with the same weights. SIPRI's notes say that it adds military pensions and a fund for weapons in Chile and money outside the budget in Peru; pensions sit under social protection here. In Colombia SIPRI's figure (about 56,000 billion pesos) is close to defence plus order and safety together here (18,413 + 35,450), so the armed police probably sits under order; that is an inference. Argentina is 40% of the weight and its newest full split is 2023, before the large spending cuts of 2024. Its 'other urban services' (2.2%) are put under environment because they are mostly street cleaning and waste; that is a reading, not a published split. Its defence covers the central government only. Five smaller countries also have figures by function, some for the central government only; adding the Dominican Republic, Guatemala, Costa Rica, Ecuador (2022) and Panama would give 8.0, 8.1, 2.1, 7.3, 12.4, 1.6, 2.8, 17.5, 1.0, 14.2, 25.1. The IMF figures for Bolivia end in 2007, and nothing usable was found for Venezuela and Cuba. The WHO health share agrees (18.4% with the same weights). The 2024 weights are applied to the 2023 split of Argentina."
+  },
+  {
+   "id": "BRA",
+   "year": "2024",
+   "shares": {
+    "general_services": 6.13,
+    "debt_interest": 18.08,
+    "defence": 1.1,
+    "order_safety": 6.45,
+    "economic_affairs": 4.94,
+    "environment": 1.21,
+    "housing_community": 2.97,
+    "health": 10.99,
+    "recreation_culture_religion": 0.88,
+    "education": 11.14,
+    "social_protection": 36.11
+   },
+   "oldAgeShareOfAll": 25.4,
+   "basis": "official statistics by function (COFOG)",
+   "covers": "Federal government with social security, the states and the municipalities of Brazil together.",
+   "how": "Amounts in BRL million. 1) IMF Government Finance Statistics by function, general government, 2024: total 5,377,520.6; general public services 1,301,579.6 (of which public debt transactions 971,991.4); defence 59,396.9; public order and safety 346,997.5; economic affairs 265,604.5; environment 65,313.3; housing and community 159,650.0; health 590,982.5; recreation, culture and religion 47,213.7; education 599,178.2; social protection 1,941,604.5 (of which old age 1,041,074.9 and survivors 327,190.7). 2) General services = 1,301,579.6 - 971,991.4 = 329,588.2. 3) Each amount divided by 5,377,520.6. 4) Old age and survivors: 1,368,265.6 / 5,377,520.6 = 25.4% (old age alone 19.4%). Check: in table 1.5 of the Brazilian Treasury's own publication, the lines compared are the same (total 5,377,520.65, general public services 1,301,579.63, debt 971,991.43, defence 59,396.87).",
+   "sources": [
+    {
+     "name": "IMF, Government Finance Statistics by function, Brazil",
+     "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,GFS_COFOG,11.0.0/BRA",
+     "date": "read 2026-12-21",
+     "field": "S13, 2024, GF01 to GF10, GF0170, GF1020, GF1030 and total"
+    },
+    {
+     "name": "IMF, Government Finance Statistics, statement of operations, Brazil",
+     "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,GFS_SOO,12.0.0/BRA",
+     "date": "read 2026-12-21",
+     "field": "S13, interest (G24) 971,991.4 in 2024 and 1,261,182.1 in 2025; expenditure (G2M) 5,377,520.6 and 5,988,519.5"
+    },
+    {
+     "name": "Tesouro Nacional, COFOG - Expenditure by Functions of the General Government - 2024",
+     "url": "https://www.tesourotransparente.gov.br/publicacoes/cofog-expenditure-by-functions-of-the-general-government",
+     "date": "2025-12-17",
+     "field": "table 1.5, General Government, 2024; used as a check"
+    }
+   ],
+   "doubts": "Checked against the IMF table and recomputed: unchanged. The Treasury page still shows 2024 as its newest edition. Defence: the map's military spending is 2.1% of all spending in 2024 (2.2% in 2025), against 1.1% here; SIPRI also counts military pensions, which sit under social protection here, and that probably explains most of the gap. By type of spending, interest was already higher in 2025 (1,261,182 of 5,988,520 = 21.1%), so 18.1% is probably too low for 2025."
+  },
+  {
+   "id": "GBR",
+   "year": "2024",
+   "shares": {
+    "general_services": 6.84,
+    "debt_interest": 6.26,
+    "defence": 4.9,
+    "order_safety": 4.68,
+    "economic_affairs": 8.63,
+    "environment": 1.63,
+    "housing_community": 1.6,
+    "health": 19.03,
+    "recreation_culture_religion": 1.38,
+    "education": 10.61,
+    "social_protection": 34.46
+   },
+   "oldAgeShareOfAll": 18.6,
+   "basis": "official statistics by function (COFOG)",
+   "covers": "Central and local government in the United Kingdom together, including Scotland, Wales and Northern Ireland and the National Insurance fund.",
+   "how": "Amounts in GBP million. 1) OECD National Accounts table 11 (UK data from the Office for National Statistics), general government, total expenditure 2024: total 1,330,532; general public services 174,210 (of which public debt transactions 83,231); defence 65,134; public order and safety 62,235; economic affairs 114,780; environment 21,703; housing and community 21,315; health 253,191; recreation, culture and religion 18,346; education 141,118; social protection 458,500 (of which old age 246,246 and survivors 1,367). 2) General services = 174,210 - 83,231 = 90,979. 3) Each amount divided by 1,330,532. 4) Old age: (246,246 + 1,367) / 1,330,532 = 18.6%. Checks: the ten functions add to the total; the IMF copy is identical; interest payable in the accounts by type is 82,684, close to the debt line.",
+   "sources": [
+    {
+     "name": "OECD, Annual government expenditure by function (National Accounts table 11)",
+     "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC10@DF_TABLE11,1.1/A.GBR.S13._Z.D.OTE._Z._T+GF01+GF0107+GF02+GF03+GF04+GF05+GF06+GF07+GF08+GF09+GF10+GF1002+GF1003.XDC.S.V.N.T1100?startPeriod=2024&dimensionAtObservation=AllDimensions&format=csvfile",
+     "date": "read 2026-12-21",
+     "field": "GBR, S13, OTE, GF01 to GF10, GF0107, GF1002, GF1003 and _T, 2024"
+    }
+   ],
+   "doubts": "Checked and recomputed: unchanged. Defence: the map's military spending is 5.6% of all spending in 2024 (5.1% in 2025), against 4.9% here; SIPRI's definition is wider than the national accounts (it counts military pensions, for example). The table by function is slightly older than the OECD's newest total for 2024 (1,339,534), a difference of 0.7%. Survivors look very small because the UK accounts put nearly all pensions under old age."
+  },
+  {
+   "id": "EU27",
+   "year": "2024",
+   "shares": {
+    "general_services": 8.44,
+    "debt_interest": 3.93,
+    "defence": 3.01,
+    "order_safety": 3.55,
+    "economic_affairs": 10.77,
+    "environment": 1.68,
+    "housing_community": 1.5,
+    "health": 15.02,
+    "recreation_culture_religion": 2.41,
+    "education": 9.71,
+    "social_protection": 40
+   },
+   "oldAgeShareOfAll": 24.8,
+   "basis": "official statistics by function (COFOG)",
+   "covers": "All levels of government and the social security funds of the 27 member countries of the European Union, added together by Eurostat.",
+   "how": "Amounts in EUR million. 1) Eurostat gov_10a_exp, EU27, general government (S13), total expenditure 2024: total 8,854,269.3; general public services 1,094,922.2 (of which public debt transactions 347,871.6); defence 266,360.4; public order and safety 313,889.0; economic affairs 953,715.1; environment 148,611.3; housing and community 133,058.0; health 1,329,508.7; recreation, culture and religion 213,149.5; education 859,652.3; social protection 3,541,403.1 (of which old age 1,928,931.6 and survivors 262,766.1). 2) General services = 1,094,922.2 - 347,871.6 = 747,050.6. 3) Each amount divided by 8,854,269.3. 4) Old age and survivors: 2,191,697.7 / 8,854,269.3 = 24.753% (old age alone 21.8%). Checks: the ten functions add to the total; the OECD copy has a total of 8,854,792 and the same pattern.",
+   "sources": [
+    {
+     "name": "Eurostat, General government expenditure by function (gov_10a_exp)",
+     "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table",
+     "date": "updated 2026-10-21, read 2026-12-21",
+     "field": "geo EU27_2020, sector S13, na_item TE, unit MIO_EUR, time 2024, cofog99 TOTAL, GF01 to GF10, GF0107, GF1002, GF1003"
+    }
+   ],
+   "doubts": "Old age was 24.7, now 24.8, because the division gives 24.753%. The shares are unchanged. Defence: the map's military spending is about 3.8% of all spending in 2024, against 3.0% here; SIPRI's definition is wider (it counts military pensions, for example), and it counts weapons when they are paid for, while national accounts count them when they are delivered. Eurostat has not published 2025 by function yet, so this is one year older than the map's spending total. The average hides large differences between member countries."
+  },
+  {
+   "id": "AFR",
+   "year": "2020 to 2026: South Africa and Egypt fiscal year 2024/25, Algeria 2026 budget, Kenya 2020",
+   "shares": {
+    "general_services": 9,
+    "debt_interest": 19,
+    "defence": 7,
+    "order_safety": 6,
+    "economic_affairs": 10,
+    "environment": 1,
+    "housing_community": 5,
+    "health": 9,
+    "recreation_culture_religion": 2,
+    "education": 16,
+    "social_protection": 16
+   },
+   "oldAgeShareOfAll": null,
+   "basis": "average of named countries",
+   "covers": "Average of South Africa and Kenya (general government), Egypt (central and local administration plus the pension funds, partly estimated) and Algeria (state budget plus the social insurance funds); together about 47% of the zone's spending. Ethiopia, Nigeria, Morocco and the other countries are missing.",
+   "how": "Step 1, weights = 2024 GDP in billion US dollars x government spending in % of GDP: South Africa 401.08 x 32.97% = 132.2; Algeria 269.14 x 37.76% = 101.6; Egypt 383.11 x 22.93% = 87.9; Kenya 119.36 x 23.24% = 27.7; that is 37.8%, 29.1%, 25.2%, 7.9%. Step 2, raw numbers. Order of the numbers everywhere below: general services without interest | interest | defence | order and safety | economic affairs | environment | housing and community | health | recreation, culture, religion | education | social protection. South Africa, fiscal year 2024/25, statistics office, consolidated general government, billion rand: 255.114 | 385.844 | 56.714 | 225.094 | 256.627 | 18.937 | 85.522 | 287.572 | 48.799 | 509.353 | 387.472 | total 2,517.048 (general public services 640.958 less public debt transactions 385.844 = 255.114). Kenya 2020, IMF, billion shillings: 413.8 | 445.6 | 138.0 | 172.8 | 568.9 | 23.2 | 126.0 | 209.9 | 22.2 | 496.0 | 151.2 | total 2,767.4. Egypt 2024/25, billion pounds: 231.3 | 1,780.9 | 115.7 | 122.7 | 148.0 | 4.8 | 205.5 | 200.1 | 79.8 | 294.6 | 928.0 | total 4,111.5. This is built in two parts. a) Egypt's own table by function, actual 2024/25, covers central and local administration: general public services 2,150.4, of which interest 1,919.1 (table by type), so 231.3 without it; order 122.7; economic 148.0; environment 4.8; housing 205.5; health 200.1; recreation and religion 79.8; education 294.6; social protection 548.7; 'other functional activities' 115.7, read as defence; total 3,870.3. b) The IMF has the whole general government for the same year: spending 22.670% of a GDP of 18,136.2 = 4,111.5, and interest 3.265% + 6.555% = 9.820% of GDP = 1,780.9 (the difference between the balance without and with interest). Spending without interest is therefore 4,111.5 - 1,780.9 = 2,330.5 against 1,951.2 in Egypt's table. The missing 379.3 is put under social protection (548.7 + 379.3 = 928.0), because what the IMF adds to the budget is mainly the pension funds. Algeria, 2026 budget, billion dinars: 1,619.8 | 717.3 | 3,205.3 | 839.7 | 2,287.2 | 113.5 | 1,337.8 | 1,885.5 | 252.9 | 2,785.7 | 2,726.5 | total 17,771.2. Algeria is a mapping of the ministries: the budget is 17,636.7, of which 2,118.9 is not assigned to anyone and is left out. Interest 717.3 is estimated from the IMF (1.635% of a GDP of 43,871.3) and taken out of the finance ministry. General: presidency 112.5, prime minister 68.6, foreign affairs 74.1, support to local governments 659.8, other interior 134.7, rest of finance 548.5, small bodies 21.6. Order: police 536.2, civil protection 115.0, justice 182.1, small bodies 6.4. Economic: public works 889.8, agriculture 886.5, energy 133.7, trade 131.3, transport 90.0, industry 47.7, mines 35.2, other 73.0. Environment: 15.9 + sewerage 97.6. Housing: ministry 859.3, water 415.3, desalination 63.2. Education: 1,851.3 + 807.1 + 127.3. Recreation: sport 107.2, religion 57.7, youth 41.8, culture 41.7, media and others 4.5. Health: ministry 1,048.2. Social: veterans 247.6, solidarity 258.5, social protection system 366.1, job support 438.2. Then the insurance funds, for which their 2026 contributions (2,253.4) are taken as spending: 837.3 to health, 1,416.1 to social protection. Step 3, shares in %: South Africa 10.1 15.3 2.3 8.9 10.2 0.8 3.4 11.4 1.9 20.2 15.4; Algeria 9.1 4.0 18.0 4.7 12.9 0.6 7.5 10.6 1.4 15.7 15.3; Egypt 5.6 43.3 2.8 3.0 3.6 0.1 5.0 4.9 1.9 7.2 22.6; Kenya 15.0 16.1 5.0 6.2 20.6 0.8 4.6 7.6 0.8 17.9 5.5. Step 4, weighted average: 9.09 19.15 7.20 6.00 10.14 0.57 5.09 9.23 1.70 15.44 16.40, rounded to whole percents that add to 100 (education 15.44 became 16).",
+   "sources": [
+    {
+     "name": "Statistics South Africa, P9119.4, Financial statistics of consolidated general government 2024/2025, table C",
+     "url": "https://www.statssa.gov.za/publications/P91194/P911942025.pdf",
+     "date": "26 Nov 2026",
+     "field": "2024/2025, spending by function, consolidated general government, million rand"
+    },
+    {
+     "name": "IMF, Government Finance Statistics, spending by function: Kenya",
+     "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,GFS_COFOG/KEN.S13+S1311+S1311B.G2MF.GF01_T+GF0170_T+GF0180_T+GF02_T+GF03_T+GF04_T+GF05_T+GF06_T+GF07_T+GF08_T+GF09_T+GF10_T+GF1020_T+GF1030_T+TOTOUT_T.XDC.A?startPeriod=2020&detail=dataonly",
+     "date": "read 21 Dec 2026",
+     "field": "2020, general government"
+    },
+    {
+     "name": "Egyptian Ministry of Finance and UNICEF, Spotlight on children in the 2025/2026 public budget, tables 2 and 3",
+     "url": "https://www.unicef.org/egypt/media/12901/file/SPOTLIGHT%20ON%20CHILDREN%20IN%20THE%202025-2026%20%7c%20PUBLIC%20BUDGET%20.pdf",
+     "date": "2025/26 budget",
+     "field": "2024/25 actual, by function and by type"
+    },
+    {
+     "name": "IMF, World Economic Outlook database (balances)",
+     "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/DZA+MAR+NGA+IRN+IRQ+KWT+EGY+ETH+OMN+JOR+QAT.GGXONLB_NGDP+GGXCNL_NGDP+GGX_NGDP+NGDPD+NGDP.A?startPeriod=2023&endPeriod=2026&detail=dataonly",
+     "date": "October 2026 edition",
+     "field": "Egypt 2025 (fiscal year 2024/25) and Algeria 2026: balance with and without interest, spending in % of GDP, and GDP in national money"
+    },
+    {
+     "name": "Amwal Al Ghad on Egypt's statistics office CAPMAS, pensions paid in 2023/24",
+     "url": "https://en.amwalalghad.com/?p=224388",
+     "date": "figures for 2023/24, read 21 Dec 2026",
+     "field": "pensions 219.7 billion pounds (government staff) and 212.2 billion (other sectors)"
+    },
+    {
+     "name": "Egyptian Gazette, finance minister on support for the pension system",
+     "url": "https://egyptian-gazette.com/?p=336914",
+     "date": "2024, read 21 Dec 2026",
+     "field": "202 billion pounds paid by the treasury to the pension funds in the fiscal year"
+    },
+    {
+     "name": "Algerian parliament, finance bill for 2026, tables B and G",
+     "url": "https://www.majliselouma.dz/storage/laws/8d399985-28cc-4159-a5c0-4d5d98ad9196.pdf",
+     "date": "bill for 2026",
+     "field": "payment credits by ministry and programme; contributions to the insurance funds"
+    },
+    {
+     "name": "IMF, World Economic Outlook database",
+     "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/ARG+COL+CHL+PER+IDN+THA+PHL+VNM+MYS+SGP+ZAF+EGY+NGA+KEN+MAR+ETH+DZA+ISR+ARE+IRN+IRQ+KWT+QAT+PAK+BGD+LKA+NPL+TUR+UKR+CHE+NOR+KAZ+UZB+BLR+AZE+SRB+CHN+HKG+IND+RUS+SAU+ECU+DOM+GTM+CRI+PAN+URY.NGDPD+GGX_NGDP.A?startPeriod=2023&endPeriod=2025&detail=dataonly",
+     "date": "October 2026 edition",
+     "field": "2024 GDP in US dollars and general government spending in % of GDP (the weights)"
+    },
+    {
+     "name": "World Health Organization, Global Health Expenditure Database",
+     "url": "https://ghoapi.azureedge.net/api/GHED_GGHE-DGGE_SHA2011?$filter=TimeDim eq 2024 and SpatialDimType eq 'COUNTRY'",
+     "date": "2024 values, read 21 Dec 2026",
+     "field": "government health spending in % of all government spending"
+    }
+   ],
+   "doubts": "Three corrections. 1) South Africa: economic affairs of the zone was 12.9, now 10, because the row used an IMF table whose total (2,975.8 billion rand) is 23% above the IMF's own total for South African spending and which holds a balancing line of minus 151.1 billion inside general services. The statistics office's consolidated table, released on 26 November 2026, has no such line and fits the IMF total within 4%. 2) Ethiopia is taken out: general services was 10.3, now 9, because its table covers the federal government only, and a third of it (249.3 of 776.2 billion birr) is unspecified general spending, probably money passed to the regions. 3) Egypt: social protection was 13.0, now 16, and interest was 19.5, now 19, because the row left out the pension funds, which belong to general government. The 379 billion added for them is an estimate: pensions paid were about 432 billion pounds in 2023/24, of which the treasury covered 202, so some 230 to 270 can be traced; with only 270 the rounded shares stay the same. The row is now in whole percents because of these estimates. Algeria's bill and Egypt's tables match the numbers used. Defence: the map's military spending is 6.9% of all spending in 2024 and 7.5% in 2025, against 7 here. That Egypt's 'other functional activities' are defence is a reading; the amount fits SIPRI's figure for Egypt. The years run from 2020 to 2026. Algeria is a budget, not an account, and mapped by hand; it is over a quarter of the weight and drives two numbers: without it defence would be 3% (not 7%) and interest 25% (not 19%). Kenya is from the pandemic year because newer figures cover the central government only; the IMF puts its interest at 22.6% of spending in 2024, against 16.1% used here. For Nigeria the IMF has only an incomplete year, 2013; Morocco publishes by ministry with a large unsplit rest. The WHO counts more health spending (10.8% with the same weights, against 9), mostly in South Africa. Old age is known for South Africa (3.7%) and Kenya (3.2%) only."
+  },
+  {
+   "id": "REU",
+   "year": "2024 (Ukraine and Kazakhstan 2023)",
+   "shares": {
+    "general_services": 8.4,
+    "debt_interest": 5.6,
+    "defence": 8.3,
+    "order_safety": 5.3,
+    "economic_affairs": 11.9,
+    "environment": 1.2,
+    "housing_community": 2.4,
+    "health": 11.9,
+    "recreation_culture_religion": 2.4,
+    "education": 11.1,
+    "social_protection": 31.6
+   },
+   "oldAgeShareOfAll": 16.4,
+   "basis": "average of named countries",
+   "covers": "Average of Turkey, Switzerland, Norway, Ukraine, Kazakhstan, Belarus and Azerbaijan, each for the whole general government; together about 88% of the zone's spending. Serbia, Uzbekistan, Bosnia, Turkmenistan and the small countries are missing.",
+   "how": "Step 1, weights = 2024 GDP in billion US dollars x government spending in % of GDP: Turkey 1,360.95 x 33.34% = 453.7; Switzerland 978.04 x 31.35% = 306.6; Norway 500.89 x 46.90% = 234.9; Ukraine 190.83 x 71.24% = 135.9; Kazakhstan 291.48 x 22.67% = 66.1; Belarus 78.85 x 39.53% = 31.2; Azerbaijan 74.43 x 33.86% = 25.2; that is 36.2%, 24.5%, 18.7%, 10.8%, 5.3%, 2.5%, 2.0%. Step 2, raw numbers, all from the IMF table by function, general government. Order of the numbers everywhere below: general services without interest | interest | defence | order and safety | economic affairs | environment | housing and community | health | recreation, culture, religion | education | social protection. Turkey 2024, billion lira: 1,360.2 | 1,714.7 | 636.9 | 826.7 | 2,125.6 | 153.9 | 509.3 | 2,504.9 | 319.2 | 1,466.4 | 4,572.0 | total 16,189.9. Switzerland 2024, billion francs: 34.3 | 2.3 | 6.9 | 12.8 | 32.2 | 4.5 | 1.7 | 18.6 | 8.0 | 40.5 | 105.5 | total 267.4. Norway 2024, billion kroner: 208.9 | 79.8 | 115.6 | 55.1 | 288.7 | 51.0 | 45.6 | 425.8 | 79.8 | 250.4 | 963.0 | total 2,563.8. Ukraine 2023, billion hryvnia: 96.3 | 253.9 | 2,097.6 | 591.6 | 231.0 | 6.4 | 70.4 | 217.4 | 38.5 | 308.6 | 960.7 | total 4,872.4. Kazakhstan 2023, billion tenge: 811.0 | 1,865.7 | 1,799.2 | 1,175.2 | 3,568.7 | 362.8 | 2,252.6 | 3,080.5 | 841.3 | 5,566.0 | 6,580.9 | total 27,903.9. Belarus 2024, billion roubles: 5.66 | 3.53 | 3.48 | 6.44 | 15.99 | 0.29 | 7.15 | 13.49 | 3.06 | 13.57 | 33.43 | total 106.07. Azerbaijan 2024, billion manat: 5.24 | 0.45 | 6.16 | 3.29 | 10.89 | 0.35 | 0.34 | 1.84 | 0.52 | 4.62 | 10.86 | total 44.55. Step 3, shares in %: Turkey 8.4 10.6 3.9 5.1 13.1 1.0 3.1 15.5 2.0 9.1 28.2; Switzerland 12.8 0.8 2.6 4.8 12.0 1.7 0.6 7.0 3.0 15.2 39.4; Norway 8.1 3.1 4.5 2.1 11.3 2.0 1.8 16.6 3.1 9.8 37.6; Ukraine 2.0 5.2 43.1 12.1 4.7 0.1 1.4 4.5 0.8 6.3 19.7; Kazakhstan 2.9 6.7 6.4 4.2 12.8 1.3 8.1 11.0 3.0 19.9 23.6; Belarus 5.3 3.3 3.3 6.1 15.1 0.3 6.7 12.7 2.9 12.8 31.5; Azerbaijan 11.8 1.0 13.8 7.4 24.4 0.8 0.8 4.1 1.2 10.4 24.4. Step 4, weighted average: 8.44 5.64 8.27 5.26 11.86 1.23 2.39 11.88 2.37 11.08 31.56, rounded to one decimal (sum 100.1). Old age and survivors, raw: Turkey 2,053.6 + 460.3 = 15.5%; Switzerland 53.2 + 2.4 = 20.8%; Norway 357.1 + 8.7 = 14.3%; Ukraine 695.8 = 14.3%; Azerbaijan 4.5 = 10.1%; with the same weights 16.4%.",
+   "sources": [
+    {
+     "name": "IMF, Government Finance Statistics, spending by function: Turkey",
+     "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,GFS_COFOG/TUR.S13.G2MF.GF01_T+GF0170_T+GF0180_T+GF02_T+GF03_T+GF04_T+GF05_T+GF06_T+GF07_T+GF08_T+GF09_T+GF10_T+GF1020_T+GF1030_T+TOTOUT_T.XDC.A?startPeriod=2021&detail=dataonly",
+     "date": "read 21 Dec 2026",
+     "field": "2024, general government"
+    },
+    {
+     "name": "IMF, Government Finance Statistics, spending by function: Switzerland",
+     "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,GFS_COFOG/CHE.S13.G2MF.GF01_T+GF0170_T+GF0180_T+GF02_T+GF03_T+GF04_T+GF05_T+GF06_T+GF07_T+GF08_T+GF09_T+GF10_T+GF1020_T+GF1030_T+TOTOUT_T.XDC.A?startPeriod=2021&detail=dataonly",
+     "date": "read 21 Dec 2026",
+     "field": "2024, general government"
+    },
+    {
+     "name": "IMF, Government Finance Statistics, spending by function: Norway",
+     "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,GFS_COFOG/NOR.S13.G2MF.GF01_T+GF0170_T+GF0180_T+GF02_T+GF03_T+GF04_T+GF05_T+GF06_T+GF07_T+GF08_T+GF09_T+GF10_T+GF1020_T+GF1030_T+TOTOUT_T.XDC.A?startPeriod=2021&detail=dataonly",
+     "date": "read 21 Dec 2026",
+     "field": "2024, general government"
+    },
+    {
+     "name": "IMF, Government Finance Statistics, spending by function: Ukraine",
+     "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,GFS_COFOG/UKR.S13.G2MF.GF01_T+GF0170_T+GF0180_T+GF02_T+GF03_T+GF04_T+GF05_T+GF06_T+GF07_T+GF08_T+GF09_T+GF10_T+GF1020_T+GF1030_T+TOTOUT_T.XDC.A?startPeriod=2020&detail=dataonly",
+     "date": "read 21 Dec 2026",
+     "field": "2023, general government"
+    },
+    {
+     "name": "IMF, Government Finance Statistics, spending by function: Kazakhstan, Uzbekistan, Belarus, Azerbaijan",
+     "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,GFS_COFOG/KAZ+UZB+BLR+AZE.S13.G2MF.GF01_T+GF0170_T+GF0180_T+GF02_T+GF03_T+GF04_T+GF05_T+GF06_T+GF07_T+GF08_T+GF09_T+GF10_T+GF1020_T+GF1030_T+TOTOUT_T.XDC.A?startPeriod=2021&detail=dataonly",
+     "date": "read 21 Dec 2026",
+     "field": "Kazakhstan 2023; Belarus and Azerbaijan 2024"
+    },
+    {
+     "name": "IMF, World Economic Outlook database",
+     "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/ARG+COL+CHL+PER+IDN+THA+PHL+VNM+MYS+SGP+ZAF+EGY+NGA+KEN+MAR+ETH+DZA+ISR+ARE+IRN+IRQ+KWT+QAT+PAK+BGD+LKA+NPL+TUR+UKR+CHE+NOR+KAZ+UZB+BLR+AZE+SRB+CHN+HKG+IND+RUS+SAU+ECU+DOM+GTM+CRI+PAN+URY.NGDPD+GGX_NGDP.A?startPeriod=2023&endPeriod=2025&detail=dataonly",
+     "date": "October 2026 edition",
+     "field": "2024 GDP in US dollars and general government spending in % of GDP (the weights)"
+    }
+   ],
+   "doubts": "Social protection was 31.5, now 31.6, because 31.56 had been pushed down to make exactly 100. All raw numbers match the IMF tables and the averages were recomputed. Defence: the map's military spending is 8.5% of all spending in 2024 (9.7% in 2025), against 8.3% here. Kazakhstan's 6.4% looks high next to SIPRI's 1.9%, but half of that line is civil defence (911.8 of 1,799.2 billion tenge); the military part alone is 2.0%. Ukraine is at war and spends 43% of its budget on defence; it is 11% of the weight, and without it the defence share of the zone would be 4.0% instead of 8.3%, and social protection 33.0%. Turkey and Switzerland already have 2025 figures; 2024 was kept for one common year, and using 2025 for these two moves no share by more than 0.7 of a point (checked). Uzbekistan could not be used because its parts add to more than its total; Serbia has no recent figures by function at the IMF. The old-age share leaves out Kazakhstan and Belarus, whose old-age lines are not usable."
+  },
+  {
+   "id": "MEA",
+   "year": "2023 to 2025: Israel and the United Arab Emirates 2024, Jordan 2023, Kuwait fiscal year 2024/25, Iraq January to September 2025, Iran 2025/26 budget",
+   "shares": {
+    "general_services": 8,
+    "debt_interest": 5,
+    "defence": 14,
+    "order_safety": 8,
+    "economic_affairs": 11,
+    "environment": 1,
+    "housing_community": 3,
+    "health": 11,
+    "recreation_culture_religion": 3,
+    "education": 13,
+    "social_protection": 23
+   },
+   "oldAgeShareOfAll": null,
+   "basis": "average of named countries",
+   "covers": "Average of Israel and the United Arab Emirates (general government), Jordan, Iraq and Kuwait (central government) and Iran (state budget with the subsidy programme); together about 86% of the zone's spending. Qatar, Oman, Bahrain, Lebanon, Syria, Yemen and the Palestinian territories are missing.",
+   "how": "Step 1, weights = 2024 GDP in billion US dollars x government spending in % of GDP: Israel 542.25 x 43.72% = 237.1; Iraq 283.70 x 42.13% = 119.5; United Arab Emirates 580.96 x 20.27% = 117.8; Kuwait 160.90 x 48.00% = 77.2; Iran 416.68 x 15.96% = 66.5; Jordan 58.70 x 34.58% = 20.3; that is 37.1%, 18.7%, 18.4%, 12.1%, 10.4%, 3.2%. Step 2, raw numbers. Order of the numbers everywhere below: general services without interest | interest | defence | order and safety | economic affairs | environment | housing and community | health | recreation, culture, religion | education | social protection. From the IMF by function: Israel, billion shekels: 27.1 | 63.4 | 181.0 | 30.2 | 69.2 | 10.1 | 0.9 | 102.0 | 26.7 | 130.6 | 235.8 | total 877.1. United Arab Emirates, billion dirhams: 98.7 | 10.9 | 26.6 | 66.3 | 48.7 | 12.8 | 28.9 | 54.9 | 19.0 | 26.9 | 39.0 | total 432.5. Jordan, billion dinars: 0.5918 | 1.7028 | 1.4906 | 1.5937 | 0.5463 | 0.0075 | 0.3230 | 1.0621 | 0.2233 | 1.3033 | 2.1596 | total 11.0040. Mapped by hand: Iraq, trillion dinars: 4.03 | 1.33 | 9.66 | 11.21 | 17.67 | 0.00 | 1.08 | 5.72 | 0.00 | 11.15 | 20.99 | total 82.84. Interest 1.33 = nine twelfths of 1.778, the IMF's figure for 2025 (0.518% of a GDP of 343,417.6 billion); the rest of the 5.86 of 'debt servicing' in the accounts is taken as repayment of loans, which is not spending. The other lines are 82.8 of the 95.5 spent without repayments (99.98 - 4.53); the rest, mostly 8.33 for the Kurdistan region, is taken to divide the same way. Iraq defence = ministry 6.34 + military industry 0.12 + 3.2 for the Popular Mobilisation Forces (assumed: nine twelfths of their 4.3 in the 2024 budget, taken out of the 6.61 of the Council of Ministers); order = interior 10.19 + justice and courts 1.02; economic = oil 8.95, electricity 5.60, trade without ration cards 2.04, industry, water and farming 1.08; education 8.85 + 2.30; health 5.72; housing 1.08; social = pensions 14.18 + labour and social affairs 4.84 + ration cards 1.97. Kuwait, billion dinars: 3.07 | 0.00 | 2.40 | 2.06 | 2.48 | 0.25 | 2.21 | 2.68 | 0.76 | 3.39 | 3.83 | total 23.11. Published by function: order 2.06, economic 2.48, environment 0.247, housing 2.21, health 2.68, religion and culture 0.757, education 3.39. Defence is not published there, so the budget of the defence ministry and the National Guard is used (1.871 + 0.525). The remaining 6.89 covers general services and social protection; the state payments to the pension fund are in it, so it is split as in the last IMF figures (2015: 2.680 to 3.341). Iran, thousand billion toman: 123.0 | 640.5 | 722.0 | 171.0 | 260.0 | 23.0 | 67.0 | 471.0 | 93.0 | 675.0 | 1,709.0 | total 4,954.5. Table by function of the 2025/26 budget bill (123, defence 270, 171, 260, 23, 67, 471, 93, 675, social 949; total 3,102), plus 452 for defence and 760 of subsidies that stand outside that table, plus interest 640.5 (IMF: 2.012% of a GDP of 31,834.5). Step 3, shares in %: Israel 3.1 7.2 20.6 3.4 7.9 1.2 0.1 11.6 3.0 14.9 26.9; Iraq 4.9 1.6 11.7 13.5 21.3 0.0 1.3 6.9 0.0 13.5 25.3; United Arab Emirates 22.8 2.5 6.2 15.3 11.3 3.0 6.7 12.7 4.4 6.2 9.0; Kuwait 13.3 0.0 10.4 8.9 10.7 1.1 9.6 11.6 3.3 14.7 16.5; Iran 2.5 12.9 14.6 3.5 5.2 0.5 1.4 9.5 1.9 13.6 34.5; Jordan 5.4 15.5 13.5 14.5 5.0 0.1 2.9 9.7 2.0 11.8 19.6. Step 4, weighted average: 8.30 5.29 14.19 8.54 11.00 1.15 2.90 10.65 2.60 12.77 22.61, rounded to whole percents that add to 100 (order and safety 8.54 became 8).",
+   "sources": [
+    {
+     "name": "IMF, Government Finance Statistics, spending by function: Israel",
+     "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,GFS_COFOG/ISR.S13.G2MF.GF01_T+GF0170_T+GF0180_T+GF02_T+GF03_T+GF04_T+GF05_T+GF06_T+GF07_T+GF08_T+GF09_T+GF10_T+GF1020_T+GF1030_T+TOTOUT_T.XDC.A?startPeriod=2021&detail=dataonly",
+     "date": "read 21 Dec 2026",
+     "field": "2024, general government"
+    },
+    {
+     "name": "IMF, Government Finance Statistics, spending by function: United Arab Emirates",
+     "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,GFS_COFOG/ARE.S13+S1311+S1311B+S1312.G2MF.GF01_T+GF0170_T+GF0180_T+GF02_T+GF03_T+GF04_T+GF05_T+GF06_T+GF07_T+GF08_T+GF09_T+GF10_T+GF1020_T+GF1030_T+TOTOUT_T.XDC.A?startPeriod=2018&detail=dataonly",
+     "date": "read 21 Dec 2026",
+     "field": "2024, general government"
+    },
+    {
+     "name": "IMF, Government Finance Statistics, spending by function: Jordan and others",
+     "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,GFS_COFOG/JOR+OMN+QAT+LBN+BHR+PSE+YEM+SYR.S13+S1311+S1311B.G2MF.GF01_T+GF0170_T+GF02_T+GF03_T+GF04_T+GF05_T+GF06_T+GF07_T+GF08_T+GF09_T+GF10_T+GF1020_T+TOTOUT_T.XDC.A?startPeriod=2018&detail=dataonly",
+     "date": "read 21 Dec 2026",
+     "field": "2023, central government"
+    },
+    {
+     "name": "IMF, Government Finance Statistics, spending by function: Kuwait and others",
+     "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,GFS_COFOG/KWT+IRQ+IRN+EGY+MAR+NGA+PER+DZA.S13+S1311+S1311B.G2MF.GF01_T+GF0170_T+GF0180_T+GF02_T+GF03_T+GF04_T+GF05_T+GF06_T+GF07_T+GF08_T+GF09_T+GF10_T+GF1020_T+GF1030_T+TOTOUT_T.XDC.A?startPeriod=2012&detail=dataonly",
+     "date": "read 21 Dec 2026",
+     "field": "Kuwait 2015, general services and social protection"
+    },
+    {
+     "name": "IMF, World Economic Outlook database (balances)",
+     "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/DZA+MAR+NGA+IRN+IRQ+KWT+EGY+ETH+OMN+JOR+QAT.GGXONLB_NGDP+GGXCNL_NGDP+GGX_NGDP+NGDPD+NGDP.A?startPeriod=2023&endPeriod=2026&detail=dataonly",
+     "date": "October 2026 edition",
+     "field": "balance with and without interest, and GDP in national money (interest of Iran and Iraq = the difference); also the weights, with 2024 GDP and spending in % of GDP"
+    },
+    {
+     "name": "IMF, World Economic Outlook database",
+     "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/ARG+COL+CHL+PER+IDN+THA+PHL+VNM+MYS+SGP+ZAF+EGY+NGA+KEN+MAR+ETH+DZA+ISR+ARE+IRN+IRQ+KWT+QAT+PAK+BGD+LKA+NPL+TUR+UKR+CHE+NOR+KAZ+UZB+BLR+AZE+SRB+CHN+HKG+IND+RUS+SAU+ECU+DOM+GTM+CRI+PAN+URY.NGDPD+GGX_NGDP.A?startPeriod=2023&endPeriod=2025&detail=dataonly",
+     "date": "October 2026 edition",
+     "field": "2024 GDP in US dollars and general government spending in % of GDP (the weights)"
+    },
+    {
+     "name": "IMF, Iraq: 2025 Article IV Consultation, Country Report 25/183, table 2",
+     "url": "https://meetings.imf.org/-/media/Files/Publications/CR/2025/English/1irqea2025001-source-pdf.ashx",
+     "date": "July 2025",
+     "field": "interest payments 2.5 trillion dinars in 2024, 5.6 projected for 2025; loan repayments 3.7 + 6.0 in 2024, listed separately"
+    },
+    {
+     "name": "The National Context, Iraqi accounts January to September 2025",
+     "url": "https://thenationalcontext.com/iraq-budget-deficit-jan-sep-2025/",
+     "date": "accounts to September 2025, read 21 Dec 2026",
+     "field": "spending by ministry and type; 'debt servicing' 5.86 trillion dinars"
+    },
+    {
+     "name": "Rudaw Research Center on the 2024 Iraqi budget",
+     "url": "https://rudawrc.net/en/article/budget-surprises-iraqs-annual-revenues-and-expenditures-differ-from-estimates-2024-06-09",
+     "date": "9 Jun 2024",
+     "field": "Popular Mobilisation Forces 4.3 trillion dinars"
+    },
+    {
+     "name": "Times Kuwait, government spending reaches 94.1% of budget",
+     "url": "https://timeskuwait.com/government-spending-reaches-94-1-of-budget-in-fiscal-2024-2025/",
+     "date": "2025",
+     "field": "spending by function; total 23.11 billion dinars"
+    },
+    {
+     "name": "Times Kuwait, education and health take largest share",
+     "url": "https://timeskuwait.com/kuwait-budget-2024-2025-education-and-health-take-largest-share-of-spending/",
+     "date": "2025",
+     "field": "total 23.1 billion dinars and functions"
+    },
+    {
+     "name": "Argaam, Kuwaiti budget 2024/25 by ministry",
+     "url": "https://www.argaam.com/ar/article/articledetail/id/1745130",
+     "date": "2024/25 budget",
+     "field": "defence 1,870,754 and National Guard 524,758 thousand dinars"
+    },
+    {
+     "name": "Civilica, Iranian budget by function, table 2",
+     "url": "https://civilica.com/note/11936/",
+     "date": "2025/26 budget bill",
+     "field": "ten functions, total 3,102"
+    },
+    {
+     "name": "Research centre of the Iranian parliament",
+     "url": "https://report.mrc.ir/article_10658.html",
+     "date": "2025/26 budget bill",
+     "field": "452 for defence and about 760 of subsidies outside the main table"
+    },
+    {
+     "name": "World Health Organization, Global Health Expenditure Database",
+     "url": "https://ghoapi.azureedge.net/api/GHED_GGHE-DGGE_SHA2011?$filter=TimeDim eq 2024 and SpatialDimType eq 'COUNTRY'",
+     "date": "2024 values, read 21 Dec 2026",
+     "field": "government health spending in % of all government spending"
+    }
+   ],
+   "doubts": "Interest was 6, now 5, and social protection was 22, now 23, because the 5.86 trillion dinars used for Iraq is called 'debt servicing' in its source and appears to include loan repayments. The IMF's newest data (October 2026) imply only about 1.8 trillion of interest for all of 2025, net of interest received; its report of July 2025 gave 2.5 for 2024 and had projected 5.6 for 2025. With that older projection the zone's interest would be 5.9. All other sources opened and match. Defence: the map's military spending is 10.5% of all spending, against 14 here. SIPRI has no figure for the United Arab Emirates, Qatar, Syria and Yemen while the total spending includes the Emirates and Qatar; without those two in the total the map would give 13.7%. Rough, hence whole percents. Only Israel, the United Arab Emirates and Jordan (59% of the weight) publish by UN function; Iraq, Kuwait and Iran are national figures mapped with the assumptions named above. Israel is over a third of the weight and 2024 was a war year (defence 20.6%); without Israel defence would be 10. With the three countries that publish by function alone the average would be close: general 9, interest 6, defence 16, order 8, economic 9, environment 2, housing 2, health 12, recreation 3, education 12, social 21. Kuwait: if its published social line (0.44) were used alone, general services of the zone would be 10 and social protection 21. Jordan's table leaves out its social security fund. Iran is a budget bill, and its big pension funds are only partly inside. Iraq books nothing visible under environment or culture. Old age is known for four countries only: Jordan 15.1%, Iraq about 15% (all pensions), Israel 12.8%, United Arab Emirates 5.8%."
+  },
+  {
+   "id": "SAU",
+   "year": "2025",
+   "shares": {
+    "general_services": 12,
+    "debt_interest": 4,
+    "defence": 17,
+    "order_safety": 8,
+    "economic_affairs": 11,
+    "environment": 1,
+    "housing_community": 5,
+    "health": 11,
+    "recreation_culture_religion": 1,
+    "education": 14,
+    "social_protection": 16
+   },
+   "oldAgeShareOfAll": 10,
+   "basis": "estimate",
+   "covers": "The Saudi state budget (actual spending in 2025, which includes the municipalities) plus the pensions paid by the social insurance organisation GOSI.",
+   "how": "Saudi Arabia publishes spending by its own nine sectors, not by UN function, so they had to be split. Step 1, actual 2025, billion riyals: health and social development 278.9; military 249.1; general items 235.5; education 212.5; security and regions 127.4; municipal services 92.5; economic resources 92.3; public administration 57.9; infrastructure and transport 42.4; total 1,388. Step 2, the split: interest 54.5 (financing expenses, taken out of general items); defence 249.1; order 127.4; education 212.5; health 170.4 (the WHO share for 2024, 12.28%, of 1,388); social protection 236.9 = welfare 88.9 (social security 43.2 + Citizen Account 36.4 + disabled, elderly and orphans 9.3) + pensions about 148 (estimated from 12 billion paid in June 2025 and over 132 billion in all of 2023); recreation 19.6 (what is left of health and social development: 278.9 - 170.4 - 88.9); economic affairs 157.6 = 92.3 + 42.4 + support for utility companies 18.3 + petrol price cap 4.6; municipal services 92.5 split by assumption into environment 15 and housing and community 77.5; general services 186.0 = 57.9 + 235.5 - 54.5 - 18.3 - 4.6 - 30 (assumed state payments into the pension fund, which come back as pensions). Total 1,506.5. Step 3: shares 12.35 3.62 16.54 8.46 10.46 1.00 5.14 11.31 1.30 14.11 15.73, rounded to whole percents that add to 100. Old age: 148 / 1,506.5 = 10%.",
+   "sources": [
+    {
+     "name": "Ajel, actual spending by sector in 2025 (from the finance ministry report)",
+     "url": "https://ajel.sa/economy/c3fpkohnwa",
+     "date": "2026, read 21 Dec 2026",
+     "field": "nine sectors, billion riyals"
+    },
+    {
+     "name": "Al Watan, the same sectors for 2024 and 2025",
+     "url": "https://www.alwatan.com.sa/article/1182364",
+     "date": "28 Jun 2026",
+     "field": "nine sectors, total 1,388"
+    },
+    {
+     "name": "Saudi Ministry of Finance, budget report, fourth quarter 2025 (seen only in a search result; the address gave 'not found' when checked)",
+     "url": "https://www.mof.gov.sa/en/financialreport/2025/Documents/Q4%202025-%20En.pdf",
+     "date": "early 2026",
+     "field": "financing expenses 54,474 million riyals"
+    },
+    {
+     "name": "Argaam, social support in the 2025 budget",
+     "url": "https://www.argaam.com/ar/article/articledetail/id/1863266",
+     "date": "2025 budget",
+     "field": "social security 43.2, Citizen Account 36.4, disabled, elderly and orphans 9.3, utilities 18.3, petrol 4.6"
+    },
+    {
+     "name": "Ajel, pensions paid in June 2025",
+     "url": "https://ajel.sa/thehour/r46z3e3tl8",
+     "date": "June 2025",
+     "field": "12 billion riyals in the month"
+    },
+    {
+     "name": "Al Eqtisadiah, social insurance payments in 2023",
+     "url": "https://www.aleqt.com/2024/01/16/article_2691786.html",
+     "date": "16 Jan 2024",
+     "field": "more than 132 billion riyals"
+    },
+    {
+     "name": "World Health Organization, Global Health Expenditure Database",
+     "url": "https://ghoapi.azureedge.net/api/GHED_GGHE-DGGE_SHA2011?$filter=TimeDim eq 2024 and SpatialDimType eq 'COUNTRY'",
+     "date": "2024 values, read 21 Dec 2026",
+     "field": "government health spending in % of all government spending"
+    }
+   ],
+   "doubts": "Checked: the nine sectors, the support items, the pensions and the sums are right; unchanged. The interest of 54.5 billion could not be confirmed, because the ministry's report no longer opens at that address. Defence: the map's military spending is 22.5% of all spending in 2025 (21.9% in 2024), against 17 here, because SIPRI's Saudi figure also contains the Interior Ministry; defence plus order and safety here is 25. An estimate: read it as plus or minus two points. The weakest parts are the split of general items, of municipal services, and of health and social development, and the pension total. The support items are budget figures, and the page notes that the 18.3 for utilities may belong to the 2026 budget. The IMF total for Saudi Arabia is the state budget alone; without the pensions social protection would be far smaller."
+  },
+  {
+   "id": "RUS",
+   "year": "2025 (plan)",
+   "shares": {
+    "general_services": 5.4,
+    "debt_interest": 4.1,
+    "defence": 17,
+    "order_safety": 4.8,
+    "economic_affairs": 12,
+    "environment": 1.3,
+    "housing_community": 5.6,
+    "health": 9.5,
+    "recreation_culture_religion": 2.4,
+    "education": 8.8,
+    "social_protection": 29.1
+   },
+   "oldAgeShareOfAll": null,
+   "basis": "official budget mapped to functions",
+   "covers": "All public budgets of Russia together: federal, regional and local budgets and the state pension, social and health insurance funds. Planned figures, not final accounts.",
+   "how": "Step 1: Ministry of Finance, main directions of budget policy for 2025-2027 (edition of September 2024), table 4.4.2, all budgets, 2025, billion roubles: general state matters 4,289; defence 13,602; national security and law enforcement 3,822; national economy 9,590; housing and utilities 4,508; environment 1,008; education 7,027; culture 1,119; health 7,605; social policy 23,231; sport 618; mass media 206; debt service 3,255; stated total 79,920. Step 2: the Russian headings follow the UN functions closely; interest is already its own line; recreation = culture 1,119 + sport 618 + media 206 = 1,943. Step 3: the lines add to 79,880 (40 less than the stated total), and each was divided by 79,880: 5.37 4.07 17.03 4.78 12.01 1.26 5.64 9.52 2.43 8.80 29.08.",
+   "sources": [
+    {
+     "name": "Russian Ministry of Finance, main directions of budget, tax and customs policy 2025-2027, table 4.4.2 (copy at ConsultantPlus)",
+     "url": "https://www.consultant.ru/document/cons_doc_LAW_486923/fb642e9c32683ee3aef7b29dd8208a6bfaa113d2/",
+     "date": "30 Sep 2024",
+     "field": "spending of all budgets by heading, 2025 plan"
+    },
+    {
+     "name": "The same document, 2025 edition (plan for 2026)",
+     "url": "https://www.consultant.ru/document/cons_doc_LAW_515953/fb642e9c32683ee3aef7b29dd8208a6bfaa113d2/",
+     "date": "September 2025",
+     "field": "2026 plan: total 85,072, defence 12,989 billion roubles"
+    },
+    {
+     "name": "The same document, 2026 edition, table 4.4.1",
+     "url": "https://www.consultant.ru/document/cons_doc_LAW_545750/fb642e9c32683ee3aef7b29dd8208a6bfaa113d2/",
+     "date": "October 2026",
+     "field": "total spending in 2025: 83,825 billion roubles; 2027 plan: total 94,400, defence 17,192"
+    },
+    {
+     "name": "Russian Ministry of Finance, yearly execution of all budgets",
+     "url": "https://minfin.gov.ru/ru/statistics/conbud/execute?id_57=93449-kratkaya_ezhegodnaya_informatsiya_ob_ispolnenii_konsolidirovannogo_byudzheta_rossiiskoi_federatsii_i_gosudarstvennykh_vnebyudzhetnykh_fondov_mlrd_rub.",
+     "date": "read 21 Dec 2026",
+     "field": "last split by heading is 2021; totals only for 2022 to 2025 (2025: 83,866.4)"
+    },
+    {
+     "name": "IMF, Government Finance Statistics, spending by function: Russia",
+     "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,GFS_COFOG/RUS.S13+S1311+S1311B.G2MF.GF01_T+GF0170_T+GF02_T+GF03_T+GF04_T+GF05_T+GF06_T+GF07_T+GF08_T+GF09_T+GF10_T+GF1020_T+GF1030_T+TOTOUT_T+TOA_T.XDC.A?startPeriod=2015&detail=dataonly",
+     "date": "read 21 Dec 2026",
+     "field": "old age 2020: 9,089.4 of 44,487.9 billion roubles"
+    },
+    {
+     "name": "World Health Organization, Global Health Expenditure Database",
+     "url": "https://ghoapi.azureedge.net/api/GHED_GGHE-DGGE_SHA2011?$filter=TimeDim eq 2024 and SpatialDimType eq 'COUNTRY'",
+     "date": "2024 values, read 21 Dec 2026",
+     "field": "government health spending in % of all government spending"
+    }
+   ],
+   "doubts": "Checked and recomputed: unchanged. Defence: the map's military spending is 18.9% of all spending in 2025 (18.6% in 2024), against 17.0% here; SIPRI counts more than this one budget heading. This is a plan. The ministry's table of what was really spent has no split by heading after 2021. The real total for 2025 was 83,825, about 4.9% above the plan, and much of the extra may be military: if all of it were, defence would be 20.9% instead of 17.0%. The later plans give defence 15.3% for 2026 and 18.2% for 2027. The WHO counts more health spending (13.6% of the total in 2024, against 9.5% here). The plan has no old-age line; in the last IMF figures by function (2020) old age was 20.4% of all spending, and it is probably somewhat less now."
+  },
+  {
+   "id": "IND",
+   "year": "fiscal year 2024-25 (April 2024 to March 2025)",
+   "shares": {
+    "general_services": 10.24,
+    "debt_interest": 20.05,
+    "defence": 7.8,
+    "order_safety": 5.25,
+    "economic_affairs": 22.22,
+    "environment": 0.02,
+    "housing_community": 3.5,
+    "health": 4.83,
+    "recreation_culture_religion": 0.51,
+    "education": 13.84,
+    "social_protection": 11.72
+   },
+   "oldAgeShareOfAll": null,
+   "basis": "official statistics by function (COFOG)",
+   "covers": "General government of India: the centre, the states and the local bodies, from the national accounts. Interest is for the centre and the states together, from the central bank.",
+   "how": "Step 1: National Accounts Statistics 2026, statement 4.2, current + capital spending by purpose, crore rupees (1 crore = 10 million): general services 576,200.41 + 284,887.05; defence 486,526.96 + 169,200.33; order and safety 411,803.50 + 29,875.52; economic affairs 1,235,874.75 + 632,138.38; environment 1,405.89 + 129.31; housing and community 117,512.53 + 176,531.49; health 365,676.56 + 40,623.43; recreation, culture, religion 28,178.06 + 14,396.48; education 1,065,715.66 + 97,924.68; social protection 946,266.92 + 38,984.13. They add to the published totals 5,235,161.24 + 1,484,690.80 = 6,719,852.04. Step 2: this table has no interest, so interest paid by the centre and the states was added, 1,685,503 (Reserve Bank of India, table 99). New total 8,405,355.04. Step 3: each line divided by the new total: 10.24 20.05 7.80 5.25 22.22 0.02 3.50 4.83 0.51 13.84 11.72 (sum 99.98).",
+   "sources": [
+    {
+     "name": "Ministry of Statistics (MoSPI), National Accounts Statistics 2026, statement 4.2",
+     "url": "https://www.mospi.gov.in/uploads/publications_reports/NAS-2026-Statements/4.2.xlsx",
+     "date": "31 Aug 2026",
+     "field": "2024-25, current and capital spending of general government by purpose"
+    },
+    {
+     "name": "Reserve Bank of India, Handbook of Statistics, table 99",
+     "url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23924",
+     "date": "31 Jul 2026",
+     "field": "2024-25, interest payments of central and state governments, 1,685,503 crore"
+    }
+   ],
+   "doubts": "Checked and recomputed. The shares now have two decimals: general services was 10.3, now 10.24, because it had been pushed up to make exactly 100, and the environment was 0, now 0.02, which is what the table shows (1,535 crore). Defence: the map's military spending is 7.8% of all spending in 2024 and 8.3% in 2025, against 7.8% here; SIPRI also counts the central border and police forces. The interest is a revised estimate, not the final account, and that table leaves out Delhi. Left out of the total: money put into companies (371,534 crore, of which 260,487 in transport and communication, which looks like support for the railways) and loans (321,981 crore); counting the first would raise economic affairs from 22% to about 25%. Water supply (145,782 crore, 1.7%) is counted under economic affairs in this table, not under housing; whether it is irrigation or drinking water could not be told. Pensions of government staff are counted as pay inside each function, so social protection looks small; there is no separate old-age line."
+  },
+  {
+   "id": "SAS",
+   "year": "2021 to 2025: Pakistan and Bangladesh fiscal year 2024-25, Sri Lanka 2023, Nepal 2021",
+   "shares": {
+    "general_services": 8,
+    "debt_interest": 30,
+    "defence": 7,
+    "order_safety": 4,
+    "economic_affairs": 22,
+    "environment": 0,
+    "housing_community": 4,
+    "health": 4,
+    "recreation_culture_religion": 1,
+    "education": 9,
+    "social_protection": 11
+   },
+   "oldAgeShareOfAll": null,
+   "basis": "estimate",
+   "covers": "Average of Pakistan (federal and provincial governments, partly estimated), Bangladesh and Sri Lanka (central government) and Nepal (general government); together about 95% of the zone's spending. Afghanistan, Bhutan and the Maldives are missing.",
+   "how": "Step 1, weights = 2024 GDP in billion US dollars x government spending in % of GDP: Pakistan 371.93 x 19.45% = 72.3; Bangladesh 450.46 x 12.03% = 54.2; Sri Lanka 99.62 x 18.98% = 18.9; Nepal 43.30 x 21.64% = 9.4; that is 46.7%, 35.0%, 12.2%, 6.1%. Step 2, raw numbers. Order of the numbers everywhere below: general services without interest | interest | defence | order and safety | economic affairs | environment | housing and community | health | recreation, culture, religion | education | social protection. Nepal 2021, IMF, billion rupees: 274.3 | 34.9 | 51.9 | 62.3 | 352.5 | 14.1 | 94.2 | 87.2 | 11.6 | 158.4 | 93.6 | total 1,235.1. Sri Lanka 2023, billion rupees, central bank table 104: 118.7 | 2,455.6 | 323.1 | 145.4 | 1,109.5 | 0.0 | 88.1 | 415.2 | 0.0 | 445.8 | 531.1 | total 5,632.4 (welfare is the social line; its unnamed 'other' 155.1 is under economic affairs). Bangladesh 2024-25 accounts, crore taka: 24,145 | 136,124 | 32,278 | 29,303 | 206,760 | 1,155 | 42,700 | 19,031 | 4,786 | 71,458 | 63,533 | total 631,273, built from: public administration net 18,917 + projects outside the development programme 5,228 = general; interest 136,124; defence 37,769 less pensions 5,491; order 29,303; economic = subsidies 83,621 + shares bought 6,391 + energy 22,065 + farming 42,030 less environment 1,155 + industry 3,012 + transport 41,462 less pensions 1,356 + science and IT 10,690; housing = local government 38,187 less pensions 8 + housing 4,521; health 19,031; recreation 4,786; education 71,458; social = welfare 37,645 + all pensions 25,888. Pakistan 2024-25, billion rupees, an estimate: 2,917.0 | 8,887.4 | 2,193.9 | 968.0 | 3,255.9 | 33.2 | 316.3 | 942.2 | 123.4 | 1,894.8 | 2,962.4 | total 24,494.3. Read directly: total 24,494.3, interest 8,887.4, defence 2,193.9, health 942.2, health and education together 2,837. For order, economic affairs, environment, housing and recreation the revised budgets of two provinces, Sindh and Khyber Pakhtunkhwa, were added (366.8; 748.4; 14.4; 136.0; 56.6), scaled to all four provinces by total spending (8,030.5 / 4,461.2 = 1.80), and the federal part was added: order 307.7; economic = subsidies 1,297.9 + 65% of the federal development budget of 785.8 + 100 (both assumed); environment 7.3; housing 8.6 + 8% of the development budget (assumed); recreation 21.4. Social = pensions (federal 910.9, Sindh 260.3, Khyber Pakhtunkhwa 166.4, Punjab 451.4, Balochistan 80 assumed) + federal welfare 608.2 + Sindh 16.9 and 414.5 of development spending less 55.0 for the districts + Khyber Pakhtunkhwa 48.7 + 60 assumed for the other two provinces. General services = what is left. Step 3, shares in %: Pakistan 11.9 36.3 9.0 4.0 13.3 0.1 1.3 3.8 0.5 7.7 12.1; Bangladesh 3.8 21.6 5.1 4.6 32.8 0.2 6.8 3.0 0.8 11.3 10.1; Sri Lanka 2.1 43.6 5.7 2.6 19.7 0.0 1.6 7.4 0.0 7.9 9.4; Nepal 22.2 2.8 4.2 5.0 28.5 1.1 7.6 7.1 0.9 12.8 7.6. Step 4, weighted average: 8.51 30.00 6.93 4.09 21.81 0.20 3.62 4.18 0.56 9.32 10.78, rounded to whole percents that add to 100 (general services 8.51 became 8).",
+   "sources": [
+    {
+     "name": "IMF, Government Finance Statistics, spending by function: Nepal, Sri Lanka and others",
+     "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,GFS_COFOG/PAK+BGD+LKA+NPL+AFG+MDV+BTN.S13+S1311+S1311B.G2MF.GF01_T+GF0170_T+GF0180_T+GF02_T+GF03_T+GF04_T+GF05_T+GF06_T+GF07_T+GF08_T+GF09_T+GF10_T+GF1020_T+TOTOUT_T.XDC.A?startPeriod=2015&detail=dataonly",
+     "date": "read 21 Dec 2026",
+     "field": "Nepal 2021 (general government); Sri Lanka 2023 (central government)"
+    },
+    {
+     "name": "IMF, World Economic Outlook database",
+     "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/ARG+COL+CHL+PER+IDN+THA+PHL+VNM+MYS+SGP+ZAF+EGY+NGA+KEN+MAR+ETH+DZA+ISR+ARE+IRN+IRQ+KWT+QAT+PAK+BGD+LKA+NPL+TUR+UKR+CHE+NOR+KAZ+UZB+BLR+AZE+SRB+CHN+HKG+IND+RUS+SAU+ECU+DOM+GTM+CRI+PAN+URY.NGDPD+GGX_NGDP.A?startPeriod=2023&endPeriod=2025&detail=dataonly",
+     "date": "October 2026 edition",
+     "field": "2024 GDP in US dollars and general government spending in % of GDP (the weights)"
+    },
+    {
+     "name": "Central Bank of Sri Lanka, Annual Economic Review 2025, table 104",
+     "url": "https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/aer/2025/en/fiscal_sector.xlsx",
+     "date": "2025 review",
+     "field": "2023, spending by function (the site refused the check; the IMF copy has the same totals)"
+    },
+    {
+     "name": "Bangladesh Ministry of Finance, Budget in Brief 2026-27, statements 2 and 2A",
+     "url": "https://mof.gov.bd/pages/budget-mofs",
+     "date": "2026",
+     "field": "accounts 2024-25 by sector, pensions, subsidies, interest"
+    },
+    {
+     "name": "Pakistan Ministry of Finance, fiscal operations July 2024 to June 2025",
+     "url": "https://finance.gov.pk/fiscal/july_june_2024_25.pdf",
+     "date": "2025",
+     "field": "total, interest, defence, federal pensions and subsidies, provincial totals"
+    },
+    {
+     "name": "Pakistan Economic Survey 2025-26, chapter 11",
+     "url": "https://www.finance.gov.pk/survey/chapter_26/11_Health_and_Nutrition.pdf",
+     "date": "2026",
+     "field": "health 942.2 billion rupees in 2024-25"
+    },
+    {
+     "name": "IMF country report on Pakistan (copy at the finance ministry)",
+     "url": "https://finance.gov.pk/mefp/imf_country_report_dec2025.pdf",
+     "date": "December 2025",
+     "field": "health and education together 2,837 billion rupees (2.5% of GDP)"
+    },
+    {
+     "name": "Pakistan, federal Budget in Brief 2025-26",
+     "url": "https://finance.gov.pk/budget/budget_2025_26/budget_in_brief_10062025.pdf",
+     "date": "10 Jun 2025",
+     "field": "federal current spending by function, revised 2024-25"
+    },
+    {
+     "name": "Government of Sindh, budget books 2025-26, volume I",
+     "url": "https://finance.gos.pk/budget/BudgetBooks",
+     "date": "June 2025",
+     "field": "current and development spending by function, revised 2024-25"
+    },
+    {
+     "name": "Khyber Pakhtunkhwa, Annual Budget Statement 2025-26",
+     "url": "https://www.pakp.gov.pk/wp-content/uploads/2025/06/db-Annual-Budget-Statement-ABS-2025-26.pdf",
+     "date": "June 2025",
+     "field": "current and development spending by function, revised 2024-25"
+    },
+    {
+     "name": "Dawn, Punjab budget 2024-25",
+     "url": "https://www.dawn.com/news/1839774",
+     "date": "14 Jun 2024",
+     "field": "pensions 451.4 billion rupees"
+    },
+    {
+     "name": "World Health Organization, Global Health Expenditure Database",
+     "url": "https://ghoapi.azureedge.net/api/GHED_GGHE-DGGE_SHA2011?$filter=TimeDim eq 2024 and SpatialDimType eq 'COUNTRY'",
+     "date": "2024 values, read 21 Dec 2026",
+     "field": "government health spending in % of all government spending"
+    }
+   ],
+   "doubts": "Checked and unchanged. Bangladesh's accounts, Pakistan's totals, interest, defence, health and federal lines, Khyber Pakhtunkhwa's table and Punjab's pensions match, and the average was recomputed. Not opened again: Sindh's volume, and Sri Lanka's central bank, which refuses automated reading; the IMF has the same Sri Lankan totals, and only the split of 619.2 into housing 88.1 and welfare 531.1 rests on the bank's table. Defence: the map's military spending is 9.7% of all spending in 2024, against 7 here, mainly because SIPRI's figure for Pakistan (14.0% of spending, against 9.0% here) includes paramilitary forces and military pensions. An estimate, because Pakistan is almost half of the weight and publishes no split for all its governments together. Its interest, defence, health and education are read from official papers; the other lines can be off by two or three points of its own total, which is one or two points for the zone. The largest province, Punjab, is not read directly: its finance site did not answer. The years run from 2021 to 2025. Sri Lanka was in its debt crisis in 2023 (interest 43.6% of spending), and that is the last year by function: its central bank has stopped the table. The environment shows as 0 because it is 0.2%, not because nothing is spent. Health agrees with the WHO (4.2% with the same weights). Old age is not known for the zone; pensions of government staff are about 4% of spending in Bangladesh."
+  },
+  {
+   "id": "CHN",
+   "year": "2024",
+   "shares": {
+    "general_services": 5.65,
+    "debt_interest": 3.1,
+    "defence": 4.07,
+    "order_safety": 3.54,
+    "economic_affairs": 28.94,
+    "environment": 1.59,
+    "housing_community": 5.56,
+    "health": 10.18,
+    "recreation_culture_religion": 0.93,
+    "education": 10.24,
+    "social_protection": 26.21
+   },
+   "oldAgeShareOfAll": null,
+   "basis": "official statistics by function (COFOG)",
+   "covers": "General government of mainland China: central and local government and the social security funds together, as China reports it to the IMF. Hong Kong is not included.",
+   "how": "Step 1: IMF table by function, whole general government, 2024, billion yuan: all general public services 3,652.02, of which interest 1,293.93; defence 1,698.30; order and safety 1,479.28; economic affairs 12,084.41; environment 665.20; housing and community 2,322.21; health 4,249.68; recreation, culture, religion 387.89; education 4,277.03; social protection 10,943.23; total 41,759.25 (the ten functions add up to it). Step 2: general services without interest = 3,652.02 - 1,293.93 = 2,358.09. Step 3: each line divided by the total: 5.65 3.10 4.07 3.54 28.94 1.59 5.56 10.18 0.93 10.24 26.21 (sum 100.01).",
+   "sources": [
+    {
+     "name": "IMF, Government Finance Statistics, spending by function: China",
+     "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,GFS_COFOG/CHN.S13+S1311+S13112+S1311B.G2MF.GF01_T+GF0170_T+GF02_T+GF03_T+GF04_T+GF05_T+GF06_T+GF07_T+GF08_T+GF09_T+GF10_T+GF1020_T+GF1030_T+TOTOUT_T+TOA_T.XDC.A?startPeriod=2015&detail=dataonly",
+     "date": "read 21 Dec 2026",
+     "field": "2024, general government, billion yuan"
+    }
+   ],
+   "doubts": "Checked and recomputed. The shares now have two decimals: general services was 5.7, now 5.65, because it had been rounded up to make exactly 100. Defence: the map's military spending is 4.9% of all spending in 2024 (5.1% in 2025), against 4.1% here. The figure here is the official one; SIPRI makes its own, higher estimate. The row rests on the table by function that the IMF publishes, not on adding up the Ministry of Finance budget, the government funds and the insurance funds. Hong Kong is left out (about 1.5% of the spending of the zone). The IMF table has no old-age line for China."
+  },
+  {
+   "id": "SEA",
+   "year": "2024",
+   "shares": {
+    "general_services": 16,
+    "debt_interest": 9,
+    "defence": 6,
+    "order_safety": 6,
+    "economic_affairs": 21,
+    "environment": 1,
+    "housing_community": 4,
+    "health": 9,
+    "recreation_culture_religion": 1,
+    "education": 14,
+    "social_protection": 13
+   },
+   "oldAgeShareOfAll": null,
+   "basis": "average of named countries",
+   "covers": "Average of Indonesia, Thailand and Singapore (general government) and the Philippines (central and local government plus the pension and health funds, put together from several papers); together about 71% of the zone's spending. Malaysia, Vietnam and the smaller countries are missing.",
+   "how": "Step 1, weights = 2024 GDP in billion US dollars x government spending in % of GDP: Indonesia 1,396.30 x 16.87% = 235.6; Thailand 529.39 x 22.61% = 119.7; Philippines 461.67 x 25.64% = 118.4; Singapore 572.88 x 14.23% = 81.5; that is 42.4%, 21.6%, 21.3%, 14.7%. Step 2, raw numbers. Order of the numbers everywhere below: general services without interest | interest | defence | order and safety | economic affairs | environment | housing and community | health | recreation, culture, religion | education | social protection. Indonesia, trillion rupiah: 702.0 | 488.4 | 190.3 | 280.0 | 651.0 | 39.1 | 210.7 | 301.6 | 28.8 | 538.4 | 280.4 | total 3,710.7 (the IMF gives 1,190.4 for general services with interest inside; the interest, 488.4, is from the audited 2024 accounts). Thailand, billion baht, IMF: 1,112.2 | 220.7 | 183.6 | 202.3 | 744.6 | 9.6 | 54.3 | 309.6 | 63.3 | 480.0 | 797.9 | total 4,178.1. In that table all local spending, 720.7, stands unsplit inside general services. A profile by the OECD and UCLG says that Thai local governments spend about 19% on education, 18% on housing and community, 7% on public works and 4% on health; these parts (136.9, 129.7, 50.4 and 28.8) were moved to those functions and the rest left where it was: 766.3 | 220.7 | 183.6 | 202.3 | 795.0 | 9.6 | 184.0 | 338.4 | 63.3 | 616.9 | 797.9. Singapore, billion Singapore dollars, without its interest of 55.0: 8.3 | 0 | 22.0 | 6.9 | 40.3 | 2.4 | 1.0 | 18.1 | 4.2 | 17.9 | 7.9 | total 129.0. Philippines, billion pesos: 968.6 | 775.6 | 238.3 | 310.5 | 1,369.1 | 19.2 | 49.8 | 589.3 | 7.1 | 935.7 | 1,372.8 | total 6,635.9. The Philippine line starts from the IMF table for central government (1,396.1 | 763.3 | 238.3 | 310.5 | 1,104.5 | 19.2 | 8.8 | 342.2 | 7.1 | 894.6 | 832.8 | total 5,917.4). Out of general services: 871.4 passed on to local governments (305.0 + 322.4 + 244.0). Added, local spending: general 394.7 and other 49.2 to general services; economic 114.5 and capital 150.1 to economic affairs; interest 12.3; social services 246.3, split by assumption into one third health, one third social protection, one sixth education, one sixth housing. Added, funds: benefits of the two pension funds 278.0 and 179.9 to social protection, health insurance 165 to health. Step 3, shares in %: Indonesia 18.9 13.2 5.1 7.5 17.5 1.1 5.7 8.1 0.8 14.5 7.6; Thailand 18.3 5.3 4.4 4.8 19.0 0.2 4.4 8.1 1.5 14.8 19.1; Philippines 14.6 11.7 3.6 4.7 20.6 0.3 0.8 8.9 0.1 14.1 20.7; Singapore 6.4 0 17.1 5.3 31.2 1.9 0.8 14.0 3.3 13.9 6.1. Step 4, weighted average: 16.04 9.22 6.39 6.03 20.53 0.83 3.63 9.15 1.16 14.38 12.63, rounded to whole percents (they add to 100).",
+   "sources": [
+    {
+     "name": "IMF, Government Finance Statistics, spending by function: Indonesia",
+     "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,GFS_COFOG/IDN.S13+S1311.G2MF.GF01_T+GF0170_T+GF02_T+GF03_T+GF04_T+GF05_T+GF06_T+GF07_T+GF08_T+GF09_T+GF10_T+GF1020_T+GF1030_T+TOTOUT_T.XDC.A?startPeriod=2021&detail=dataonly",
+     "date": "read 21 Dec 2026",
+     "field": "2024, general government"
+    },
+    {
+     "name": "IMF, Government Finance Statistics, spending by function: Thailand, all levels and sub-items",
+     "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,GFS_COFOG/THA..G2MF..XDC.A?startPeriod=2024&detail=dataonly",
+     "date": "read 21 Dec 2026",
+     "field": "2024, general government (S13); local government (S1313): total 723.6, of which 720.7 under general services (GF013)"
+    },
+    {
+     "name": "OECD and UCLG, World Observatory on Subnational Government Finance, country profile Thailand",
+     "url": "https://www.sng-wofi.org/country_profiles/thailand.html",
+     "date": "2022 edition, read 21 Dec 2026",
+     "field": "local spending: general administration about 22%, education 19%, housing and community 18%, public works 7%, health 4%"
+    },
+    {
+     "name": "IMF, Government Finance Statistics, spending by function: Singapore",
+     "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,GFS_COFOG/SGP.S13.G2MF.GF01_T+GF0170_T+GF02_T+GF03_T+GF04_T+GF05_T+GF06_T+GF07_T+GF08_T+GF09_T+GF10_T+GF1020_T+GF1030_T+TOTOUT_T.XDC.A?startPeriod=2021&detail=dataonly",
+     "date": "read 21 Dec 2026",
+     "field": "2021 to 2024, general government"
+    },
+    {
+     "name": "IMF, Government Finance Statistics, spending by function: Philippines",
+     "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,GFS_COFOG/PHL.S1311B.G2MF.GF01_T+GF0170_T+GF0180_T+GF02_T+GF03_T+GF04_T+GF05_T+GF06_T+GF07_T+GF08_T+GF09_T+GF10_T+GF1020_T+GF1030_T+TOTOUT_T.XDC.A?startPeriod=2021&detail=dataonly",
+     "date": "read 21 Dec 2026",
+     "field": "2024, central government"
+    },
+    {
+     "name": "IMF, World Economic Outlook database",
+     "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/ARG+COL+CHL+PER+IDN+THA+PHL+VNM+MYS+SGP+ZAF+EGY+NGA+KEN+MAR+ETH+DZA+ISR+ARE+IRN+IRQ+KWT+QAT+PAK+BGD+LKA+NPL+TUR+UKR+CHE+NOR+KAZ+UZB+BLR+AZE+SRB+CHN+HKG+IND+RUS+SAU+ECU+DOM+GTM+CRI+PAN+URY.NGDPD+GGX_NGDP.A?startPeriod=2023&endPeriod=2025&detail=dataonly",
+     "date": "October 2026 edition",
+     "field": "2024 GDP in US dollars and general government spending in % of GDP (the weights)"
+    },
+    {
+     "name": "Indonesia, audited central government accounts 2024 (seen only in a search result)",
+     "url": "https://djpb.kemenkeu.go.id/portal/images/LKBUN/LKBUN_2024_Audited.pdf",
+     "date": "May 2025",
+     "field": "interest paid, 488.43 trillion rupiah"
+    },
+    {
+     "name": "Philippine budget department, budget tables 2026, table B.5",
+     "url": "https://www.dbm.gov.ph/wp-content/uploads/BESF/BESF2026/B5.pdf",
+     "date": "2026 budget",
+     "field": "2024 actual, transfers to local governments"
+    },
+    {
+     "name": "Philippine budget department, budget tables 2026, table F.2",
+     "url": "https://www.dbm.gov.ph/wp-content/uploads/BESF/BESF2026/F2.pdf",
+     "date": "2026 budget",
+     "field": "2024, spending of local governments"
+    },
+    {
+     "name": "Philippine Social Security System, annual report 2024 (seen only in a search result)",
+     "url": "https://www.sss.gov.ph/wp-content/uploads/2025/09/SSS_2024-AR_015.pdf",
+     "date": "2025",
+     "field": "benefits 277.977 billion pesos"
+    },
+    {
+     "name": "BusinessWorld on the government staff pension fund GSIS (seen only in a search result)",
+     "url": "https://www.bworldonline.com/?p=655272",
+     "date": "February 2025",
+     "field": "claims and benefits 179.92 billion pesos"
+    },
+    {
+     "name": "Philippine News Agency on PhilHealth (seen only in a search result; the page now answers 'not found')",
+     "url": "https://www.pna.gov.ph/articles/1245955",
+     "date": "2025",
+     "field": "claims paid in 2024: 165 billion pesos"
+    },
+    {
+     "name": "World Health Organization, Global Health Expenditure Database",
+     "url": "https://ghoapi.azureedge.net/api/GHED_GGHE-DGGE_SHA2011?$filter=TimeDim eq 2024 and SpatialDimType eq 'COUNTRY'",
+     "date": "2024 values, read 21 Dec 2026",
+     "field": "government health spending in % of all government spending"
+    }
+   ],
+   "doubts": "Two corrections. 1) Interest was 13.6, now 9, because Singapore's shares were taken from a total that includes 55.0 billion Singapore dollars of interest, while its weight and the map's own spending total (both from the IMF's World Economic Outlook) leave that interest out. The IMF table shows none of it in 2021, then 24.0, 25.8 and 55.0 billion, so it is also unsteady. If it were counted in both places, interest would be 15 and the other lines correspondingly smaller. 2) General services was 17.5, now 16, because all local spending in Thailand (17% of its total) sat there undivided; about half of it could be moved to education, housing, public works and health with published percentages. Those percentages leave out Bangkok and are a few years old, so this step is an estimate, and the row is now in whole percents. Defence was 5.6, now 6: the map's military spending is 7.4% of all spending in 2024, and Singapore's own share is now 17%, close to SIPRI's 19%. Malaysia publishes only central government figures without a line for social protection, and Vietnam nothing by function; they spend about 187 billion US dollars against 555 covered here. Philippines: partly a construction; the parts add to 98% of the IMF total, and the state subsidy to the health insurer may be counted twice; the two budget tables match, the three fund figures were seen only in search results. Indonesia's interest was also seen only in a search result, but it agrees with the IMF's balances (about 13% of spending); interest of Indonesian local governments is not separated. The WHO counts more health spending (11.6% with the same weights, against 9), mostly in Thailand and Singapore. Old age is known only for Thailand (9.2%) and Singapore (0.6% of its spending without interest)."
+  },
+  {
+   "id": "TWN",
+   "year": "2025 (calendar and budget year; two of the splits use 2024)",
+   "shares": {
+    "general_services": 6.4,
+    "debt_interest": 1.7,
+    "defence": 9.2,
+    "order_safety": 5.1,
+    "economic_affairs": 14.7,
+    "environment": 1.7,
+    "housing_community": 1.6,
+    "health": 17.8,
+    "recreation_culture_religion": 1.7,
+    "education": 12.2,
+    "social_protection": 28.1
+   },
+   "oldAgeShareOfAll": 22.8,
+   "basis": "official budget mapped to functions",
+   "covers": "Central and local government budgets of Taiwan with their special budgets, plus the public insurance and pension funds (National Health Insurance, labour, farmers', public staff and national pension insurance) and the long-term care fund. Occupational pensions paid by employers are left out.",
+   "how": "Taiwan's official budget table does not follow COFOG, so its lines were mapped. Amounts in NT$ billion, 2025. 1) Ministry of Finance, net spending of all levels of government, final accounts, total 4,149.6: general administration 530.8; defence 504.4; education 674.3; science 159.2; culture 91.0; economic development 751.5; social insurance 604.1; social assistance 23.5; welfare services 227.7; employment 5.8; health 119.1; community development 12.2; environment 92.8; retirement 236.5; debt 95.3; other 21.0. 2) General administration includes police and courts. It is split like government consumption by function in 2024 (general services 214.6, order and safety 239.0): 251.2 and 279.7. 3) Science: half to general services (basic research), half to economic affairs, 79.6 each. 4) Social protection: the budget shows mainly what the state pays into the insurance funds, not what people receive. Its social insurance, assistance, welfare and retirement lines (1,091.9) were therefore dropped and the official social protection accounts for 2025 used. Insurance and pensions: labour 598.3, employment 25.4, public staff 46.1, farmers 10.5, military 8.5, farmers' pension fund 0.2, public servants' pensions 331.4, national pension 102.8, other social insurance 61.4 (mostly the old farmers' allowance, 49.3) = 1,184.5. Welfare programmes: 593.7 less 32.7 imputed or employer-paid, 111.4 for education, 37.4 for health, 46.3 for housing and 1.4 for employment services = 364.5. Together 1,549.0. 5) Health: 119.1 + National Health Insurance 842.5 + health care fund 16.9 = 978.5. 6) Housing and community: 86.9, the 2024 amount in government consumption by function, built as community development 12.2, housing fund 45.7 and 28.9 moved out of economic affairs. Economic affairs: 751.5 + 5.8 + 79.6 - 28.9 = 808.0. 7) General services: 251.2 + 21.0 + 79.6 = 351.8. 8) Total 5,511.8. Shares in the order of the list: 6.38, 1.73, 9.15, 5.07, 14.66, 1.68, 1.58, 17.75, 1.65, 12.23, 28.10, rounded to one decimal (sum 100.2). 9) Old age and survivors in the government schemes: 1,194.5 + 61.1 = 1,255.5 = 22.8%. Second route, rougher, from the 2024 national accounts (government consumption by function plus capital spending, subsidies, interest and cash benefits): 4.6, 1.9, 8.5, 4.9, 16.0, 1.8, 1.7, 16.8, 1.3, 13.9, 28.5.",
+   "sources": [
+    {
+     "name": "Ministry of Finance, Taiwan, net expenditure of all levels of government by function (table i0124)",
+     "url": "https://web02.mof.gov.tw/njswww/webMain.aspx?sys=220&ym=5100&kind=21&type=2&funid=i0124&cycle=4&outmode=12&compmode=00&outkind=11&fldspc=0,30,&utf=1",
+     "date": "dataset page (data.gov.tw/en/datasets/8470) updated 2026-12-01; read 2026-12-21",
+     "field": "year 114 (2025), final accounts, all lines"
+    },
+    {
+     "name": "Directorate-General of Budget, Accounting and Statistics (DGBAS), social protection expenditure 2025, tables 3 and 4",
+     "url": "https://www.stat.gov.tw/cp.aspx?n=3978",
+     "date": "released 2026-12-16",
+     "field": "expenditure by scheme (total 2,802,425 million) and benefits by function and scheme"
+    },
+    {
+     "name": "DGBAS, government consumption by function (COFOG)",
+     "url": "https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/230518/na8706a1a.xml",
+     "date": "dataset page (data.gov.tw/en/datasets/117721) updated 2026-12-04; read 2026-12-21",
+     "field": "2024: general 214,634; order 238,988; housing and community 86,873 (NT$ million)"
+    }
+   ],
+   "doubts": "Health was 17, now 17.8, because the row's own sums give 17.75% and it had been pushed down so that whole percents made 100; all lines now have one decimal for the same reason. The raw numbers match the three tables. Old age was 23, now 22.8. Trust each line to about 1 to 2 points: the decimal shows the sum, not the certainty. Defence: the map's military spending is 12.0% of all spending in 2024 and 13.7% in 2025, measured against the narrow total of the budgets; the official defence line is 12.2% of that narrow total and 9.2% of the wide total used here. The total here (19.1% of GDP) is wider than the map's 14.5% of GDP, which matches the budgets alone (4,149.6 = 14.4%) and so leaves out the insurance funds. If the map must stay with the narrow total, the budget lines are: general administration with police and courts 12.8, defence 12.2, education 16.3, science 3.8, culture 2.2, economic 18.1, social insurance 14.6, social assistance 0.6, welfare 5.5, employment 0.1, health 2.9, community 0.3, environment 2.2, retirement 5.7, debt 2.3, other 0.5. The half-and-half split of science is an assumption; one third or two thirds moves general services and economic affairs by half a point. Public servants' pensions include payments from a fund that staff also pay into; counting only the budget line instead gives social protection 27. Some child allowances may be counted twice, in education and in social protection (at most half a point). The NT$10,000 cash payment of November 2025 does not seem to be in the budget table; that could not be confirmed."
+  },
+  {
+   "id": "KOR",
+   "year": "2024",
+   "shares": {
+    "general_services": 9.67,
+    "debt_interest": 3.91,
+    "defence": 7.14,
+    "order_safety": 3.14,
+    "economic_affairs": 13.46,
+    "environment": 3.33,
+    "housing_community": 2.71,
+    "health": 14.67,
+    "recreation_culture_religion": 2.64,
+    "education": 13.39,
+    "social_protection": 25.93
+   },
+   "oldAgeShareOfAll": null,
+   "basis": "official statistics by function (COFOG)",
+   "covers": "Central and local government and the social security funds of South Korea together.",
+   "how": "Amounts in KRW million. 1) OECD National Accounts table 11, general government, total expenditure 2024: total 906,029,100; general public services 123,010,700; defence 64,724,000; public order and safety 28,462,900; economic affairs 121,985,400; environment 30,213,900; housing and community 24,541,600; health 132,902,900; recreation, culture and religion 23,879,000; education 121,355,200; social protection 234,953,500. 2) Korea gives no debt line by function, so interest is interest payable (code D41) from OECD table 12: 35,418,500. General services = 123,010,700 - 35,418,500 = 87,592,200. 3) Each amount divided by 906,029,100. Check: the ten functions add to the total, and table 12 has the same total (906,029,000).",
+   "sources": [
+    {
+     "name": "OECD, Annual government expenditure by function (National Accounts table 11)",
+     "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC10@DF_TABLE11,1.1/A.KOR.S13._Z.D.OTE._Z._T+GF01+GF0107+GF02+GF03+GF04+GF05+GF06+GF07+GF08+GF09+GF10+GF1002+GF1003.XDC.S.V.N.T1100?startPeriod=2024&dimensionAtObservation=AllDimensions&format=csvfile",
+     "date": "read 2026-12-21",
+     "field": "KOR, S13, OTE, GF01 to GF10 and _T, 2024"
+    },
+    {
+     "name": "OECD, Government expenditure by type (National Accounts table 12)",
+     "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC10@DF_TABLE12_EXP,1.1/A.KOR+USA+MEX.S13...D41+OTE........?startPeriod=2024&dimensionAtObservation=AllDimensions&format=csvfile",
+     "date": "read 2026-12-21",
+     "field": "KOR, D41 interest payable, 2024"
+    }
+   ],
+   "doubts": "Checked and recomputed: unchanged. Defence agrees with the map, whose military spending is 7.3% of all spending in 2024. The split between general services and interest mixes two tables. In 2015, the last year for which the IMF has a Korean debt line by function, that line was 22.2 trillion won against 25.2 trillion of interest payable, so interest could be up to half a point too high here and general services too low. Old age is null because the source has no detail below the ten functions."
+  },
+  {
+   "id": "OCE",
+   "year": "fiscal year July 2024 to June 2025 (both countries)",
+   "shares": {
+    "general_services": 5.03,
+    "debt_interest": 5.76,
+    "defence": 5.16,
+    "order_safety": 4.94,
+    "economic_affairs": 11.92,
+    "environment": 2.24,
+    "housing_community": 1.73,
+    "health": 19.11,
+    "recreation_culture_religion": 2.3,
+    "education": 13.97,
+    "social_protection": 27.83
+   },
+   "oldAgeShareOfAll": null,
+   "basis": "average of named countries",
+   "covers": "All levels of government in Australia and in New Zealand, weighted by how much each spends (87.4% Australia, 12.6% New Zealand). The Pacific island countries of the zone are left out.",
+   "how": "1) Australia, OECD National Accounts table 11, labelled 2024 (= July 2024 to June 2025), AUD million: total 1,143,976; general public services 121,126 (of which debt 66,840); defence 63,923; public order and safety 56,765; economic affairs 140,186; environment 24,540; housing and community 17,026; health 220,066; recreation, culture and religion 25,693; education 161,217; social protection 313,432. Shares: 4.75, interest 5.84, 5.59, 4.96, 12.25, 2.15, 1.49, 19.24, 2.25, 14.09, 27.40. 2) New Zealand, IMF by function, year to June 2025, NZD million: total 181,416.0; general public services 22,130.4; defence 3,988.8; public order and safety 8,632.9; economic affairs 17,440.3; environment 5,267.1; housing and community 6,236.3; health 33,060.2; recreation, culture and religion 4,897.0; education 23,802.5; social protection 55,960.6. Interest payable 9,408.6 from the IMF table by type, because there is no debt line by function. Shares: 7.01, interest 5.19, 2.20, 4.76, 9.61, 2.90, 3.44, 18.22, 2.70, 13.12, 30.85. 3) Weights: average of the European Central Bank's daily rates from 1 July 2024 to 30 June 2025: 1.679277 AUD and 1.840760 NZD per euro, so EUR 681,231 million (87.36%) and EUR 98,555 million (12.64%). 4) Weighted average of the two rows.",
+   "sources": [
+    {
+     "name": "OECD, Annual government expenditure by function (National Accounts table 11), Australia",
+     "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC10@DF_TABLE11,1.1/A.AUS.S13._Z.D.OTE._Z._T+GF01+GF0106+GF0107+GF02+GF03+GF04+GF05+GF06+GF07+GF08+GF09+GF10+GF1002+GF1003.XDC.S.V.N.T1100?startPeriod=2024&dimensionAtObservation=AllDimensions&format=csvfile",
+     "date": "read 2026-12-21",
+     "field": "AUS, S13, OTE, GF01 to GF10, GF0106, GF0107 and _T, 2024"
+    },
+    {
+     "name": "Australian Bureau of Statistics, Insights into Government Finance Statistics, Annual 2024-25",
+     "url": "https://www.abs.gov.au/articles/insights-government-finance-statistics-annual-2024-25",
+     "date": "2026-04-21",
+     "field": "public debt transactions, 66.8 billion dollars"
+    },
+    {
+     "name": "IMF, Government Finance Statistics by function, New Zealand",
+     "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,GFS_COFOG,11.0.0/NZL",
+     "date": "read 2026-12-21",
+     "field": "S13, 2025, GF01 to GF10 and total"
+    },
+    {
+     "name": "IMF, Government Finance Statistics, statement of operations, New Zealand",
+     "url": "https://api.imf.org/external/sdmx/2.1/data/IMF.STA,GFS_SOO,12.0.0/NZL",
+     "date": "read 2026-12-21",
+     "field": "S13, 2025, G24 interest, 9,408.6"
+    },
+    {
+     "name": "European Central Bank, daily euro reference rates",
+     "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.AUD.EUR.SP00.A?startPeriod=2024-07-01&endPeriod=2025-06-30&format=csvdata",
+     "date": "1 July 2024 to 30 June 2025",
+     "field": "D.AUD.EUR.SP00.A, and the same series for NZD; averages"
+    }
+   ],
+   "doubts": "Checked and recomputed, exchange rates included: unchanged. Defence: the map's military spending is 4.6% of all spending in 2024 (4.5% in 2025), against 5.2% here; the two countries' own accounts count somewhat more than SIPRI does. For Australia the OECD shows the debt amount under code 0106 (66,840) and almost nothing under 0107 (168). This is read as two swapped codes, because the Australian Bureau of Statistics gives 66.8 billion for public debt transactions. Old age is null for the zone because New Zealand gives no detail; in Australia old age and survivors are 10.5% of spending (120,401 + 137). New Zealand's interest comes from a different table than its functions, though the two tables have the same total."
+  },
+  {
+   "id": "JPN",
+   "year": "fiscal year 2024 (April 2024 to March 2025)",
+   "shares": {
+    "general_services": 5.38,
+    "debt_interest": 3.95,
+    "defence": 3.3,
+    "order_safety": 2.98,
+    "economic_affairs": 10.84,
+    "environment": 3.01,
+    "housing_community": 1.52,
+    "health": 19.43,
+    "recreation_culture_religion": 1,
+    "education": 8.34,
+    "social_protection": 40.25
+   },
+   "oldAgeShareOfAll": 29.6,
+   "basis": "official statistics by function (COFOG)",
+   "covers": "Central and local government and the social security funds of Japan together.",
+   "how": "Amounts in JPY million. 1) OECD National Accounts table 11 (Japanese data from the Cabinet Office), general government, total expenditure 2024: total 247,655,200; general public services 23,112,900 (of which public debt transactions 9,789,100); defence 8,183,400; public order and safety 7,371,400; economic affairs 26,842,600; environment 7,460,800; housing and community 3,752,400; health 48,116,100; recreation, culture and religion 2,472,900; education 20,650,500; social protection 99,692,100 (of which old age 64,940,900 and survivors 8,262,900). 2) General services = 23,112,900 - 9,789,100 = 13,323,800. 3) Each amount divided by 247,655,200. 4) Old age and survivors: 73,203,800 / 247,655,200 = 29.6%. Check: the Cabinet Office's own table 7 is headed Fiscal Year 2024, and its old-age row adds to 64,936 billion yen against 64,941 in the OECD copy. That table leaves out interest, so it cannot replace the OECD one.",
+   "sources": [
+    {
+     "name": "OECD, Annual government expenditure by function (National Accounts table 11)",
+     "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NASEC10@DF_TABLE11,1.1/A.JPN.S13._Z.D.OTE._Z._T+GF01+GF0107+GF02+GF03+GF04+GF05+GF06+GF07+GF08+GF09+GF10+GF1002+GF1003.XDC.S.V.N.T1100?startPeriod=2024&dimensionAtObservation=AllDimensions&format=csvfile",
+     "date": "read 2026-12-21",
+     "field": "JPN, S13, OTE, GF01 to GF10, GF0107, GF1002, GF1003 and _T, 2024"
+    },
+    {
+     "name": "Cabinet Office of Japan (ESRI), Annual Report on National Accounts for 2024, table 7, General Government total outlays by function",
+     "url": "https://www.esri.cao.go.jp/en/sna/data/kakuhou/files/2024/2024annual_report_e.html",
+     "date": "report for fiscal year 2024, read 2026-12-21",
+     "field": "sheet 2024, rows Old age and Survivors; used as a check"
+    }
+   ],
+   "doubts": "Checked against the OECD table and recomputed: unchanged (the Cabinet Office table was not opened again). Defence agrees with the map, whose military spending is 3.5% of all spending in 2024 and 3.8% in 2025, against 3.3% here. The debt line includes the cost of handling the debt; interest alone (code D41) is 7,780,600, or 3.1%. The IMF still shows a slightly older version for 2024 (total 244,643,600)."
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+using System;
+using UnityEngine;
+
+namespace Why.Frontier
+{
+    /// <summary>The ways to see the present. The same actors, picks, lens and year in each.</summary>
+    public enum Mode
+    {
+        /// <summary>Who stands where, how high, how many: the lands.</summary>
+        Where,
+
+        /// <summary>What stands on what, who pays whom, who holds the gates: the chain of causes.</summary>
+        Why,
+
+        /// <summary>What comes next, tried on the past first: turn the year back, predict, look what happened.</summary>
+        Next
+    }
+
+    /// <summary>
+    /// What a way of seeing writes on the screen in place of the map's own words. Its part fills it in as it uploads; what is
+    /// left out is not shown. Asked every frame: hand back the same strings as long as they say the same.
+    /// </summary>
+    public sealed class ModeWords
+    {
+        /// <summary>One sentence, two lines at most: what one is looking at.</summary>
+        public Func<string> Sentence;
+
+        /// <summary>The questions of the five words at the foot of the screen; null: they step aside for the part's own row.</summary>
+        public string[] Questions;
+
+        /// <summary>What one grain stands for.</summary>
+        public Func<string> Light;
+
+        /// <summary>The few colours that matter: a word, its colour, and whether it is loose grain (not happened).</summary>
+        public Func<(string word, Color color, bool loose)[]> Key;
+
+        /// <summary>The years one can turn to; first after last: the year line steps aside. Null: those of the lands.</summary>
+        public Func<(int first, int last)> Years;
+
+        /// <summary>Where the picked thing stands in this mode and how near to come, or null when it has no place there.</summary>
+        public Func<Pick, (Vector3 at, float distance)?> Find;
+    }
+
+    /// <summary>
+    /// Which way the present is seen, and how far one has given way to the other. Each mode keeps the camera's place it was
+    /// left in. Written by the switch on screen, read by the parts of each mode each frame. Main thread.
+    /// </summary>
+    public static class FrontierMode
+    {
+        const float Seconds = 2.6f;
+
+        static Mode now;
+        static readonly float[] shown = { 1, 0, 0 }, turned = { 1, 0, 0 };
+        static readonly CameraPose?[] left = new CameraPose?[3];
+
+        /// <summary>The mode asked for. Setting it flies the camera to where that mode was left, or to its first view.</summary>
+        public static Mode Now
+        {
+            get => now;
+            set => Set(value, Seconds);
+        }
+
+        /// <summary>How much of a mode is there, 0 to 1: while one goes the other comes.</summary>
+        public static float Shown(Mode mode) => shown[(int)mode];
+
+        public static event Action<Mode> Changed;
+
+        /// <summary>The first view of a mode, asked when it was never open: written by its part.</summary>
+        public static readonly Func<CameraPose>[] Opening = new Func<CameraPose>[3];
+
+        /// <summary>What each mode writes on the screen; null for the map, whose words are the interface's own.</summary>
+        public static readonly ModeWords[] Words = new ModeWords[3];
+
+        /// <summary>The years one can turn to in the mode one is in.</summary>
+        public static (int first, int last) Span => Words[(int)now]?.Years?.Invoke() ?? (FrontierState.First, FrontierState.Last);
+
+        /// <summary>A part draws this mode: only then can it be chosen.</summary>
+        public static bool Has(Mode mode) => mode == Mode.Where || Opening[(int)mode] != null;
+
+        /// <summary>The first view of the mode one is in.</summary>
+        public static void Open()
+        {
+            GraphRoot root = GraphRoot.Instance;
+            left[(int)now] = null;
+            if (root != null && Opening[(int)now]?.Invoke() is CameraPose pose) root.Rig.FlyTo(pose, 1.6f);
+        }
+
+        public static void Set(Mode mode, float seconds)
+        {
+            if (mode == now) return;
+            GraphRoot root = GraphRoot.Instance;
+            bool here = root != null && FrontierRoot.Ready && FrontierRoot.Here;
+            if (here && !root.Rig.Flying) left[(int)now] = root.Rig.Pose;
+            now = mode;
+            if (seconds <= 0)
+            {
+                for (int i = 0; i < 3; i++) shown[i] = turned[i] = i == (int)mode ? 1 : 0;
+            }
+
+            // the picked thing stays picked, where this mode has it
+            Pick picked = FrontierState.Picked;
+            if (FrontierPicks.Twin(picked, mode) is Pick twin) FrontierState.Picked = twin;
+            else if (picked?.Stand != null) FrontierState.Picked = null;
+            FrontierState.Year = FrontierState.Year; // within the years this mode knows
+            Changed?.Invoke(mode);
+            if (!here) return;
+            CameraPose? to = left[(int)mode] ?? Opening[(int)mode]?.Invoke();
+            if (to.HasValue) root.Rig.FlyTo(to.Value, seconds);
+        }
+
+        /// <summary>Lets go of the place a mode was left in: it opens in its first view again.</summary>
+        public static void Forget(Mode mode) => left[(int)mode] = null;
+
+        internal static void Tick()
+        {
+            float step = GraphTime.Delta / Seconds;
+            for (int i = 0; i < 3; i++)
+            {
+                turned[i] = Mathf.MoveTowards(turned[i], i == (int)now ? 1 : 0, step);
+                shown[i] = Mathf.SmoothStep(0, 1, turned[i]);
+            }
+        }
+
+        internal static void Reset()
+        {
+            now = Mode.Where;
+            Changed = null;
+            for (int i = 0; i < 3; i++)
+            {
+                shown[i] = turned[i] = i == 0 ? 1 : 0;
+                left[i] = null;
+                Opening[i] = null;
+                Words[i] = null;
+            }
+        }
+    }
+}

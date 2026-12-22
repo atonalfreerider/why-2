@@ -248,6 +248,8 @@ namespace Why
                 }
             }
             Loaded?.Invoke();
+            // the first view was chosen before the layers stood: tell them now
+            if (CurrentPreset != null) foreach (GraphLayer layer in layers) layer.OnFocus(CurrentPreset);
         }
 
         void Update()
@@ -321,6 +323,7 @@ namespace Why
             {
                 GraphWarp.AnimateTo(CurrentPreset.Warp(), ReframeSeconds);
                 Rig.FlyTo(CurrentPreset.Pose(), ReframeSeconds);
+                foreach (GraphLayer layer in layers) layer.OnFocus(CurrentPreset);
             }
 
             OrientationChanged?.Invoke();
@@ -456,6 +459,42 @@ namespace Why
             if (Rig == null) Rig = cam.gameObject.AddComponent<CameraRig>();
         }
 
+        ScreenSpaceReflectionVolumeSettings mirror;
+
+        /// <summary>
+        /// The sea of the present as a dark mirror (Why/FrSea; URP's reflections of what is on the screen). It costs a desktop's card
+        /// about a millisecond wherever it is on, so it is on only while that sea is in sight, and never on a phone or a headset.
+        /// </summary>
+        public bool Mirror
+        {
+            get => mirror != null && mirror.mode.value != ScreenSpaceReflectionVolumeSettings.ReflectionMode.Disabled;
+            set
+            {
+                if (mirror != null && value != Mirror)
+                    mirror.mode.Override(value ? ScreenSpaceReflectionVolumeSettings.ReflectionMode.OpaquesAndTransparents : ScreenSpaceReflectionVolumeSettings.ReflectionMode.Disabled);
+            }
+        }
+
+        void SetupMirror(VolumeProfile profile)
+        {
+            // off has to be said, or the renderer's feature mirrors in every view
+            ScreenSpaceReflectionVolumeSettings m = profile.Add<ScreenSpaceReflectionVolumeSettings>(true);
+            m.mode.Override(ScreenSpaceReflectionVolumeSettings.ReflectionMode.Disabled);
+            if (Xr.XrSession.Active || SystemInfo.deviceType == DeviceType.Handheld || !SystemInfo.supportsComputeShaders || SystemInfo.graphicsMemorySize < 3000) return;
+            mirror = m;
+            // the past frames smooth it: without them the picture in the water flickers while the camera turns
+            m.temporalFiltering.Override(true);
+            m.resolution.Override(ScreenSpaceReflectionVolumeSettings.Resolution.Half);
+            m.upscalingMethod.Override(ScreenSpaceReflectionVolumeSettings.UpscalingMethod.Bilateral);
+            m.marchingMethod.Override(ScreenSpaceReflectionVolumeSettings.MarchingMethod.Hierarchical);
+            m.maxRaySteps.Override(64);
+            m.objectThickness.Override(0.01f);
+            m.clampReflectedColor.Override(true);
+            m.maxColorValue.Override(0.85f);
+            m.screenEdgeFadeDistance.Override(0.12f);
+            m.reflectSky.Override(false);
+        }
+
         void SetupPostProcessing()
         {
             GameObject go = new GameObject("PostProcessing");
@@ -504,6 +543,7 @@ namespace Why
                 urp.renderScale = 1f;
             }
 
+            SetupMirror(profile);
             volume.sharedProfile = profile;
             if (!hills) Hue = HueGuard.Attach(Rig.GetComponent<Camera>());
         }

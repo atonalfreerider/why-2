@@ -14,19 +14,7 @@ Shader "Why/FrGround"
     {
         Tags { "RenderPipeline" = "UniversalPipeline" "Queue" = "Geometry" "RenderType" = "Opaque" "IgnoreProjector" = "True" }
 
-        Pass
-        {
-            Name "FrGround"
-            Tags { "LightMode" = "UniversalForward" }
-            ZWrite On
-            ZTest LEqual
-            Cull Off
-
-            HLSLPROGRAM
-            #pragma vertex vert
-            #pragma fragment frag
-            #pragma target 3.5
-            #pragma multi_compile_instancing
+        HLSLINCLUDE
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "WhyFrontier.hlsl"
 
@@ -100,6 +88,35 @@ Shader "Why/FrGround"
                 return o;
             }
 
+            void FrCut(Varyings i)
+            {
+                int tile = (int)round(i.h.z);
+                clip(i.h.y + 0.055);
+                if (_FrShow.z > 0)
+                {
+                    float l = log2(max(length(fwidth(i.m)), 1e-8) * 1.7);
+                    int2 fine = (int2)floor(i.m * exp2(-floor(l))), wide = (int2)floor(i.m * exp2(-floor(l) - 1));
+                    clip(lerp(FrHash(fine.x, fine.y, 41u), FrHash(wide.x, wide.y, 42u), frac(l)) - 0.78 * _FrShow.z);
+                }
+                float2 away = abs(i.m + _FrTile[tile].xy - _FrView.xy);
+                float hole = tile == (int)round(_Focus) ? _Hole.x : tile == (int)round(_Other) ? _Hole.y : 0;
+                if (hole > 0) clip(max(away.x, away.y) - hole * 0.985);
+            }
+        ENDHLSL
+
+        Pass
+        {
+            Name "FrGround"
+            Tags { "LightMode" = "UniversalForward" }
+            ZWrite On
+            ZTest LEqual
+            Cull Off
+
+            HLSLPROGRAM
+            #pragma vertex vert
+            #pragma fragment frag
+            #pragma target 3.5
+            #pragma multi_compile_instancing
             #if defined(SHADER_API_MOBILE)
             #define FR_CROWD_LEVELS 1
             #else
@@ -219,6 +236,32 @@ Shader "Why/FrGround"
                 c *= _FrZone[tile].y;
                 c = lerp(c, float3(0.012, 0.013, 0.018), FrHaze(i.posWS));
                 return float4(c * _FrShow.x + float3(0.012, 0.013, 0.018) * (1 - _FrShow.x), 1);
+            }
+            ENDHLSL
+        }
+
+        Pass
+        {
+            Name "DepthNormals"
+            Tags { "LightMode" = "DepthNormals" }
+            ZWrite On
+            ZTest LEqual
+            Cull Off
+
+            HLSLPROGRAM
+            #pragma vertex vert
+            #pragma fragment fragNormals
+            #pragma target 3.5
+            #pragma multi_compile_instancing
+            #pragma multi_compile_fragment _ _GBUFFER_NORMALS_OCT
+            #pragma multi_compile_fragment _ _WRITE_SMOOTHNESS
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/PackNormalsTexture.hlsl"
+            half4 fragNormals(Varyings i) : SV_Target
+            {
+                UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
+                FrCut(i);
+                float3 n = normalize(TransformObjectToWorldNormal(i.normal));
+                return half4(PackNormalWSToTexture(n), 0);
             }
             ENDHLSL
         }

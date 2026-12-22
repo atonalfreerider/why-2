@@ -41,7 +41,15 @@ namespace Why.Frontier
         /// <summary>What the layer that made it knows about it.</summary>
         public object Data;
 
-        public Vector3 World => Tile < 0 ? Vector3.zero
+        /// <summary>The id by which the parts of both modes know it ("nvidia"), or null.</summary>
+        public string Id;
+
+        /// <summary>Where it is in the world, and how far it reaches there, when it stands on no land (the chain).</summary>
+        public Func<Vector3> Stand;
+
+        public Func<float> Reach;
+
+        public Vector3 World => Stand != null ? Stand() : Tile < 0 ? Vector3.zero
             : float.IsNaN(Steps) ? FrontierRoot.WorldGround(Tile, U, V) : FrontierRoot.WorldAt(Tile, U, V, Steps);
     }
 
@@ -85,15 +93,20 @@ namespace Why.Frontier
 
         public static event Action<Pick> PickedChanged;
 
-        /// <summary>The year asked for (the land glides there).</summary>
+        /// <summary>How far the year asked for lies outside the years the lands know: another mode may know more of them.</summary>
+        static float beyond;
+
+        /// <summary>The year asked for, one of <see cref="FrontierMode.Span"/> (the land glides there as far as it knows the years).</summary>
         public static float Year
         {
-            get => FrontierRoot.WantYear;
+            get => FrontierRoot.WantYear + beyond;
             set
             {
-                float y = Mathf.Clamp(value, 1980, 2050);
-                if (Mathf.Abs(FrontierRoot.WantYear - y) < 1e-3f) return;
-                FrontierRoot.WantYear = y;
+                (int first, int last) = FrontierMode.Span;
+                float y = first <= last ? Mathf.Clamp(value, first, last) : value, land = Mathf.Clamp(y, First, Last);
+                if (Mathf.Abs(Year - y) < 1e-3f) return;
+                beyond = y - land;
+                FrontierRoot.WantYear = land;
                 YearChanged?.Invoke(y);
             }
         }
@@ -168,6 +181,9 @@ namespace Why.Frontier
         /// <summary>The last year that is measured; later years are projections and say so.</summary>
         public const float Today = 2026f;
 
+        /// <summary>The years the lands know.</summary>
+        public const int First = 1980, Last = 2050;
+
         /// <summary>
         /// How much a layer that belongs to a lens shows: 1 under its own lens, <paramref name="other"/> under the others,
         /// eased. Call once a frame with the layer's own variable.
@@ -184,6 +200,7 @@ namespace Why.Frontier
             lens = Lens.People;
             picked = null;
             sea = 0;
+            beyond = 0;
             goal = 0;
             GoalLine = null;
             TrueHeight = false;
@@ -195,6 +212,7 @@ namespace Why.Frontier
             LensChanged = null;
             PickedChanged = null;
             YearChanged = null;
+            FrontierMode.Reset();
         }
 
         /// <summary>Flies the camera to a place at a distance, keeping the view's direction unless one is given.</summary>
@@ -204,6 +222,14 @@ namespace Why.Frontier
             if (root == null) return;
             CameraPose p = root.Rig.Pose;
             p.Target = world;
+            if (FrontierMode.Now == Mode.Where && FrontierRoot.Ready)
+            {
+                // the ground settles as the camera comes down: aim at the height the place will have on arrival
+                Vector3 at = FrontierRoot.ToFrontier(world);
+                at.y *= FrontierRoot.LiftAt(distance) / Mathf.Max(1e-3f, FrontierRoot.Land.Lift);
+                p.Target = FrontierRoot.ToWorld(at);
+            }
+
             p.Distance = distance;
             if (!float.IsNaN(pitch)) p.Pitch = pitch;
             if (!float.IsNaN(yaw)) p.Yaw = yaw;

@@ -55,8 +55,34 @@ namespace Why.Frontier
         float curveYear = float.NaN;
         bool here;
 
-        /// <summary>How bright each zone is (a lens or a chosen land dims the others): written by the frontier's views.</summary>
+        /// <summary>How bright each zone is: what everyone who dims it asked for (<see cref="Dim"/>), one times the other.</summary>
         public static readonly float[] ZoneLight = new float[32];
+
+        static readonly Dictionary<object, float[]> wishes = new Dictionary<object, float[]>();
+
+        /// <summary>One view's wish for a zone's light, 1 as it is. It holds until the same view asks for another.</summary>
+        public static void Dim(object who, int zone, float light)
+        {
+            if (zone < 0 || zone >= ZoneLight.Length) return;
+            if (!wishes.TryGetValue(who, out float[] mine))
+            {
+                if (light == 1) return;
+                wishes[who] = mine = new float[ZoneLight.Length];
+                System.Array.Fill(mine, 1);
+            }
+
+            if (mine[zone] == light) return;
+            mine[zone] = light;
+            float all = 1;
+            foreach (KeyValuePair<object, float[]> w in wishes) all *= w.Value[zone];
+            ZoneLight[zone] = all;
+        }
+
+        /// <summary>The same light for every zone.</summary>
+        public static void Dim(object who, float light)
+        {
+            for (int z = 0; z < ZoneLight.Length; z++) Dim(who, z, light);
+        }
 
         /// <summary>How loose the ground is, 0 solid to 1 a haze of grains: written by the future's layer for years that have not happened.</summary>
         public static float Loose { get; set; }
@@ -132,7 +158,8 @@ namespace Why.Frontier
             FrontierCards.Reset();
             FrontierRoot.Create(ctx.Root, land);
             transform.SetParent(FrontierRoot.Transform, false);
-            for (int i = 0; i < ZoneLight.Length; i++) ZoneLight[i] = 1;
+            wishes.Clear();
+            System.Array.Fill(ZoneLight, 1);
             Loose = 0;
 
             int n = land.Size;

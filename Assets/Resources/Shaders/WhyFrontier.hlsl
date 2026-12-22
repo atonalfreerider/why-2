@@ -133,6 +133,9 @@ float FrShown(float steps)
 
 float FrHeight(float steps) { return FrShown(steps) * _FrLaw.x * _FrLook.x; }
 
+// Points and lines are reckoned in pixels of a screen 1080 high (or wide, held upright): a finer one shows the same picture.
+float FrDots() { return max(1, min(_ScreenParams.x, _ScreenParams.y) / 1080); }
+
 // World units a pixel covers at a point of frontier space.
 float FrPixel(float3 p)
 {

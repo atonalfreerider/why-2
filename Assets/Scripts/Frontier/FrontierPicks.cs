@@ -17,6 +17,7 @@ namespace Why.Frontier
             public Pick Pick;
             public float RadiusPx, From, To;
             public Func<bool> When;
+            public Mode Mode;
         }
 
         static readonly Dictionary<object, List<Spot>> groups = new Dictionary<object, List<Spot>>();
@@ -26,12 +27,13 @@ namespace Why.Frontier
 
         /// <summary>
         /// Adds something to point at: it reacts within <paramref name="radiusPx"/> pixels while the camera's distance is
-        /// between <paramref name="from"/> and <paramref name="to"/> and <paramref name="when"/> (if given) holds.
+        /// between <paramref name="from"/> and <paramref name="to"/>, <paramref name="when"/> (if given) holds and the present is
+        /// seen in <paramref name="mode"/>.
         /// </summary>
-        public static void Add(object owner, Pick pick, float radiusPx = 14, float from = 0, float to = float.PositiveInfinity, Func<bool> when = null)
+        public static void Add(object owner, Pick pick, float radiusPx = 14, float from = 0, float to = float.PositiveInfinity, Func<bool> when = null, Mode mode = Mode.Where)
         {
             if (!groups.TryGetValue(owner, out List<Spot> spots)) groups[owner] = spots = new List<Spot>();
-            spots.Add(new Spot { Pick = pick, RadiusPx = radiusPx, From = from, To = to, When = when });
+            spots.Add(new Spot { Pick = pick, RadiusPx = radiusPx, From = from, To = to, When = when, Mode = mode });
         }
 
         public static void Clear(object owner) => groups.Remove(owner);
@@ -52,10 +54,12 @@ namespace Why.Frontier
             {
                 foreach (Spot s in spots)
                 {
-                    if (d < s.From || d >= s.To || s.When != null && !s.When()) continue;
+                    if (s.Mode != FrontierMode.Now || d < s.From || d >= s.To || s.When != null && !s.When()) continue;
                     Vector3 p = cam.WorldToScreenPoint(s.Pick.World);
                     if (p.z <= 0) continue;
-                    float off = ((Vector2)p - screen).magnitude / (s.RadiusPx * LabelSystem.UiScale);
+                    float radius = s.RadiusPx * LabelSystem.UiScale;
+                    if (s.Pick.Reach != null) radius = Mathf.Max(radius, s.Pick.Reach() * FrontierRoot.PixelsAtOne / p.z);
+                    float off = ((Vector2)p - screen).magnitude / radius;
                     if (off >= best) continue;
                     best = off;
                     found = s.Pick;
@@ -63,6 +67,30 @@ namespace Why.Frontier
             }
 
             return found;
+        }
+
+        /// <summary>The same thing as another mode knows it, by its id (<see cref="Pick.Id"/>), or null.</summary>
+        internal static Pick Twin(Pick pick, Mode mode)
+        {
+            if (pick?.Id == null) return null;
+            foreach (List<Spot> spots in groups.Values)
+            {
+                foreach (Spot s in spots)
+                {
+                    if (s.Mode == mode && s.Pick.Id == pick.Id) return s.Pick;
+                }
+            }
+
+            if (mode != Mode.Where) return null;
+            foreach (Func<IEnumerable<Pick>> all in FrontierSearchables.Lists.Values)
+            {
+                foreach (Pick p in all())
+                {
+                    if (p.Id == pick.Id && p.Stand == null) return p;
+                }
+            }
+
+            return null;
         }
     }
 
@@ -104,7 +132,7 @@ namespace Why.Frontier
 
         void Update()
         {
-            if (root == null || !root.IsLoaded || !FrontierRoot.Ready || FrontierRoot.Presence < 0.6f || root.TourActive)
+            if (root == null || !root.IsLoaded || !FrontierRoot.Ready || FrontierRoot.Open < 0.6f || FrontierMode.Shown(FrontierMode.Now) < 0.6f || root.TourActive)
             {
                 FrontierPicks.Hovered = null;
                 return;
@@ -142,7 +170,7 @@ namespace Why.Frontier
             lastClick = Time.unscaledTime;
             lastPick = pick;
             FrontierState.Picked = pick;
-            if (twice) FrontierState.FlyTo(pick.World, Mathf.Max(rigClosest, FrontierRoot.Distance * 0.3f));
+            if (twice) FrontierState.FlyTo(pick.World, Mathf.Max(rigClosest, FrontierRoot.Distance * (FrontierMode.Now == Mode.Where ? 0.3f : 0.45f)));
         }
 
         const float rigClosest = 0.0022f;
@@ -152,7 +180,7 @@ namespace Why.Frontier
         {
             Camera cam = root.Rig.Cam;
             Pick near = FrontierPicks.Near(cam, screen);
-            if (near != null) return near;
+            if (near != null || FrontierMode.Now != Mode.Where) return near;
             Ray ray = cam.ScreenPointToRay(screen);
             Vector3? hit = root.Rig.Ground?.Invoke(ray);
             if (!hit.HasValue) return null;

@@ -506,7 +506,7 @@ namespace Why.Frontier
             slab.Tell(3, HeartId, Vector4.zero);
             slab.Tell(4, HereId, new Vector4(Here, Seed + 0.5f, Apart, 0));
             slab.Write(Slab);
-            Mind.Write(Own(PersonJoint.Head), Looking(), Net == PersonBodies.Child ? 0.70f : 1, Size, Pool, Gold, Inner * Here, Light * Here * (1 - 0.6f * Apart), Seed);
+            Mind.Write(Own(PersonJoint.Head), Looking(), Net == PersonBodies.Child ? 0.82f : 1, Size, Pool, Gold, Inner * Here, Light * Here * (1 - 0.6f * Apart), Seed);
         }
 
         Vector3 place = new Vector3(float.NaN, 0, 0);

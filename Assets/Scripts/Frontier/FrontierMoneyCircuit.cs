@@ -126,7 +126,7 @@ namespace Why.Frontier
         /// <summary>How high its typical place stands in the year shown, in steps: what is laid on the ground rises with it.</summary>
         public float Stands => land.Steps(land.Tiles[tile].Zone, Typical);
 
-        float GroundAt(Vector2 at) => land.Steps(land.Tiles[tile].Zone, FrontierLaw.GroundRank(land.Rank(tile, at).x));
+        float GroundAt(Vector2 at) => land.StepsDrawn(land.Tiles[tile].Zone, FrontierLaw.GroundRank(land.Rank(tile, at).x));
 
         /// <summary>A value of the income fifths at a rank of the land.</summary>
         float Fifth(float rank, int which)

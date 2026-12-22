@@ -148,6 +148,12 @@ namespace Why.Frontier
         readonly float[] grow = new float[32], income = new float[32];
         float yearShown = float.NaN;
 
+        /// <summary>So many places of a zone's wealth curve the shaders know, and so many zones they have room for (_FrCurve).</summary>
+        public const int CurveTexels = 512, CurveRows = 32;
+
+        /// <summary>The wealth curves of the year shown as the shaders read them: a row a zone, steps of money at even ranks up to <see cref="RankEnd"/>.</summary>
+        public float[] Curves { get; } = new float[CurveTexels * CurveRows];
+
         public float Year => yearShown;
 
         public static FrontierLand Load(string landJson, string worldJson, byte[] field)
@@ -333,7 +339,11 @@ namespace Why.Frontier
                 grow[i] = Mathf.Sqrt((float)(Population(t.Zone, year) / Population(t.Zone, BaseYear)));
             }
 
-            for (int z = 0; z < zones.Count; z++) income[z] = (float)Income(z, year);
+            for (int z = 0; z < zones.Count; z++)
+            {
+                income[z] = (float)Income(z, year);
+                StepsOf(z, Curves, z * CurveTexels, CurveTexels);
+            }
         }
 
         static float Slot(int[] ys, float year, out int a)
@@ -377,6 +387,42 @@ namespace Why.Frontier
         }
 
         public float Steps(int zone, float rank) => FrontierLaw.Money(Wealth(zone, rank));
+
+        /// <summary>
+        /// <see cref="Steps"/> of a zone at <paramref name="n"/> even ranks from 0 to <see cref="RankEnd"/>, written from
+        /// <paramref name="from"/> on. Between two knots a curve runs straight in steps, so each knot is worked out once: a few dozen
+        /// logarithms for a curve instead of three and a power for every place on it.
+        /// </summary>
+        void StepsOf(int zone, float[] to, int from, int n)
+        {
+            double[] c = zones[zone].curve;
+            double scale = income[zone];
+            float step = RankEnd / (n - 1) / curveStep, last = c.Length - 1.001f;
+            int i = 0;
+            float b = FrontierLaw.Money(c[0] * scale);
+            for (int k = 0; i < n; k++)
+            {
+                float a = b;
+                b = FrontierLaw.Money(c[Mathf.Min(k + 1, c.Length - 1)] * scale);
+                for (; i < n; i++)
+                {
+                    float x = Mathf.Min(i * step, last);
+                    if (x >= k + 1) break;
+                    to[from + i] = a + (b - a) * (x - k);
+                }
+            }
+        }
+
+        /// <summary>
+        /// The same at a rank as the land is drawn: straight between the places the shaders know (<see cref="Curves"/>). Whatever stands on
+        /// the ground goes by this; at steep places it is some patches off the amount that <see cref="Steps"/> tells.
+        /// </summary>
+        public float StepsDrawn(int zone, float rank)
+        {
+            float x = Mathf.Clamp(rank / RankEnd, 0, 0.99999f) * (CurveTexels - 1);
+            int i = (int)x, k = zone * CurveTexels + i;
+            return Mathf.Lerp(Curves[k], Curves[k + 1], x - i);
+        }
 
         /// <summary>The rank at which a zone's people own this much in the year shown.</summary>
         public float RankOf(int zone, double dollars)
@@ -501,7 +547,7 @@ namespace Why.Frontier
         {
             Vector2 r = Rank(tile, m);
             int zone = tiles[tile].Zone;
-            return FrontierLaw.Shown(Shifted(zone, Steps(zone, FrontierLaw.GroundRank(r.x)))) * FrontierLaw.StepHeight * Lift;
+            return FrontierLaw.Shown(Shifted(zone, StepsDrawn(zone, FrontierLaw.GroundRank(r.x)))) * FrontierLaw.StepHeight * Lift;
         }
 
         /// <summary>
@@ -510,7 +556,7 @@ namespace Why.Frontier
         /// </summary>
         public Vector3 PersonAt(int tile, Vector2 m, int x, int y)
         {
-            Vector3 p = PointAt(tile, m, Shifted(tiles[tile].Zone, Steps(tiles[tile].Zone, Rank(tile, m).x)));
+            Vector3 p = PointAt(tile, m, Shifted(tiles[tile].Zone, StepsDrawn(tiles[tile].Zone, Rank(tile, m).x)));
             float free = Mathf.Max(0, p.y - Height(tile, m)) * (0.15f + 0.75f * Hash(x, y, 12u)), way = 2 * Mathf.PI * Hash(x, y, 11u);
             return p + free * new Vector3(Mathf.Cos(way), 0, Mathf.Sin(way));
         }
@@ -685,11 +731,15 @@ namespace Why.Frontier
             return null;
         }
 
-        /// <summary>The height under a point of the plane: the ground, or the sea's surface where the ground lies lower.</summary>
+        /// <summary>
+        /// The height under a point of the plane: the ground, or the sea's surface where the ground lies lower. Among people the sea gives
+        /// way: those who owe stand under it, and can be seen, clicked and visited.
+        /// </summary>
         public float GroundAt(Vector2 p)
         {
             int tile = TileAt(p, out Vector2 m, out _);
-            return tile < 0 ? 0 : Mathf.Max(0, Height(tile, m));
+            float sea = -0.3f * Mathf.InverseLerp(0.03f, 0.008f, FrontierRoot.Distance);
+            return tile < 0 ? 0 : Mathf.Max(sea, Height(tile, m));
         }
     }
 }

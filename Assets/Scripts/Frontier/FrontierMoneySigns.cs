@@ -117,7 +117,7 @@ namespace Why.Frontier
                 {
                     Vector2 f = land.Field[(tile * land.Size + j) * land.Size + i];
                     if (f.y <= 0) continue;
-                    float steps = Mathf.Max(0, land.Steps(t.Zone, FrontierLaw.GroundRank(f.x)));
+                    float steps = Mathf.Max(0, land.StepsDrawn(t.Zone, FrontierLaw.GroundRank(f.x)));
                     all.Add(new Shine { At = new Vector3((i + 0.5f) * side - t.half, (j + 0.5f) * side - t.half, steps), Half = 0.5f * coarse * side, Light = 0.15f + 0.8f * MoneyRoom.Ground(steps) });   // from afar its lights stand close
                 }
 

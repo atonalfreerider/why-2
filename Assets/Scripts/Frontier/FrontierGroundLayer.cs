@@ -17,7 +17,7 @@ namespace Why.Frontier
         public override IEnumerable<string> RequiredTexts => new[] { FrontierLand.LandPath, FrontierLand.WorldPath };
         public override IEnumerable<string> RequiredBytes => new[] { FrontierLand.FieldPath };
 
-        const int CurveTexels = 512;
+        const int CurveTexels = FrontierLand.CurveTexels;
 
         /// <summary>World units between the vertices of the far mesh.</summary>
         const float FarCell = 0.0115f;
@@ -46,7 +46,6 @@ namespace Why.Frontier
         int[] farIndices;
         Texture2DArray field, crest;
         Texture2D curve;
-        float[] curveValues;
         Material far, near, across, sea;
         MeshRenderer farRenderer, nearRenderer, acrossRenderer, seaRenderer;
         readonly Material[] ring = new Material[Rings];
@@ -191,11 +190,10 @@ namespace Why.Frontier
             };
             for (int t = 0; t < land.Tiles.Count; t++) crest.SetPixelData(land.Crest, 0, t, 2 * t * n * n);
             crest.Apply(false, true);
-            curve = new Texture2D(CurveTexels, 32, TextureFormat.RFloat, false, true)
+            curve = new Texture2D(CurveTexels, FrontierLand.CurveRows, TextureFormat.RFloat, false, true)
             {
                 name = "FrontierCurves", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp
             };
-            curveValues = new float[CurveTexels * 32];
 
             Shader ground = Shader.Find("Why/FrGround");
             far = new Material(ground) { name = "FrontierGroundFar" };
@@ -343,15 +341,7 @@ namespace Why.Frontier
         void UploadCurves()
         {
             curveYear = land.Year;
-            for (int z = 0; z < land.Zones.Count; z++)
-            {
-                for (int i = 0; i < CurveTexels; i++)
-                {
-                    curveValues[z * CurveTexels + i] = land.Steps(z, FrontierLand.RankEnd * i / (CurveTexels - 1));
-                }
-            }
-
-            curve.SetPixelData(curveValues, 0);
+            curve.SetPixelData(land.Curves, 0);
             curve.Apply(false, false);
         }
     }

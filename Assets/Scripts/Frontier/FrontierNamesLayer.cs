@@ -507,7 +507,7 @@ namespace Why.Frontier
             return !Behind(eye, at, spare, -1) && !Behind(eye, at - aside, ends, -1) && !Behind(eye, at + aside, ends, -1);
         }
 
-        float Rise(int tile, Vector2 m, bool relief) => FrontierLaw.Shown(land.Steps(land.Tiles[tile].Zone, FrontierLaw.GroundRank(land.Rank(tile, m, relief).x)));
+        float Rise(int tile, Vector2 m, bool relief) => FrontierLaw.Shown(land.StepsDrawn(land.Tiles[tile].Zone, FrontierLaw.GroundRank(land.Rank(tile, m, relief).x)));
 
         // ---------------------------------------------------------------- cities
 
@@ -607,7 +607,7 @@ namespace Why.Frontier
             for (int k = near == at && here.On ? 0 : 1; k <= 16 && !found; k++)
             {
                 if (k > 0) here.At = Vector2.Lerp(near.Top, place, k / 16f);
-                here.Steps = land.Steps(land.Tiles[here.Tile].Zone, FrontierLaw.GroundRank(land.Rank(here.Tile, land.Scaled(here.Tile, here.At.x, here.At.y)).x));
+                here.Steps = land.StepsDrawn(land.Tiles[here.Tile].Zone, FrontierLaw.GroundRank(land.Rank(here.Tile, land.Scaled(here.Tile, here.At.x, here.At.y)).x));
                 Pin(here);
                 found = Look(rig, here) && Mathf.Abs(here.Place.x) < Mathf.Min(560, 0.5f * rig.Cam.pixelWidth / ui - 110) && here.Place.y > LowEdge && here.Place.y < 320 &&
                         !Behind(eye, FrontierRoot.ToFrontier(here.Label.Data), Spare(k == 0), -1);
@@ -926,7 +926,7 @@ namespace Why.Frontier
         float StepsAt(Vector2 p, out int tile, out Vector2 m)
         {
             tile = land.TileAt(p, out m, out _);
-            return tile < 0 ? -1 : land.Steps(land.Tiles[tile].Zone, FrontierLaw.GroundRank(land.Rank(tile, m).x));
+            return tile < 0 ? -1 : land.StepsDrawn(land.Tiles[tile].Zone, FrontierLaw.GroundRank(land.Rank(tile, m).x));
         }
 
         /// <summary>True under the water, and where its shore or the goal's names the height itself.</summary>
@@ -1158,7 +1158,7 @@ namespace Why.Frontier
             float lo = 0, hi = 1, t = part;
             for (int k = 0; k < 7; k++)
             {
-                float h = land.Steps(land.Tiles[tile].Zone, FrontierLaw.GroundRank(land.Rank(tile, Vector2.Lerp(a, b, t)).x));
+                float h = land.StepsDrawn(land.Tiles[tile].Zone, FrontierLaw.GroundRank(land.Rank(tile, Vector2.Lerp(a, b, t)).x));
                 if (h < level == rising) lo = t;
                 else hi = t;
                 t = 0.5f * (lo + hi);

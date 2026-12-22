@@ -12,6 +12,9 @@ namespace Why.Frontier
         /// <summary>0..1 draws a bar of that length; NaN none.</summary>
         public float Share = float.NaN;
 
+        /// <summary>So much of the bar is drawn solid, the rest as loose grain: what could have come otherwise.</summary>
+        public float Solid = 1;
+
         public Color Color = FrontierLaw.People;
     }
 
@@ -32,9 +35,9 @@ namespace Why.Frontier
 
         public Color Accent = FrontierLaw.People;
 
-        public Card Row(string label, string value, float share = float.NaN, Color? color = null)
+        public Card Row(string label, string value, float share = float.NaN, Color? color = null, float solid = 1)
         {
-            Rows.Add(new CardRow { Label = label, Value = value, Share = share, Color = color ?? FrontierLaw.People });
+            Rows.Add(new CardRow { Label = label, Value = value, Share = share, Color = color ?? FrontierLaw.People, Solid = solid });
             return this;
         }
 

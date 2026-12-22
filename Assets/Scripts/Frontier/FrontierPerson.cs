@@ -41,6 +41,9 @@ namespace Why.Frontier
         /// <summary>Dollars a year (2021 international dollars, as the zone's income per person), simulated.</summary>
         public double Income;
 
+        /// <summary>The viewer's own split of a dollar: what stays, and the share of the rest that answers a fear. NaN for everybody else.</summary>
+        public float Keeps = float.NaN, Fears = float.NaN;
+
         /// <summary>People who follow them somewhere, simulated.</summary>
         public double Followers;
 
@@ -70,15 +73,15 @@ namespace Why.Frontier
             float Chance(uint k) => FrontierLand.Hash(x, y, 1000u + k);
 
             p.Woman = Chance(1) < 0.497f;
-            // the richer half of a land is older: it had longer to save
-            float ageShare = Mathf.Clamp01(Mathf.Lerp(Chance(2), p.Above, 0.28f));
-            p.Age = AgeAt(z.ages, ageShare, Chance(3));
+            p.Age = AgeAt(z.ages, Older(z.ages, Chance(2), p.Above), Chance(3));
             for (int i = 0; i < 5; i++) p.Traits[i] = Mathf.Clamp(Normal(Chance(10u + (uint)i)), -2.6f, 2.6f);
 
             double gdp = z.gdpPerPerson * land.Income(t.Zone, land.Year);
             float pull = 0.55f * Normal(Mathf.Clamp(p.Above, 0.01f, 0.99f)) + 0.6f * Normal(Chance(4));
             bool works = p.Age >= 18 && p.Age < 65 && Chance(5) < 0.72f;
-            p.Income = works ? 0.62 * gdp * Math.Exp(0.72 * pull) : p.Age >= 65 ? 0.30 * gdp * Math.Exp(0.5 * pull) : 0;
+            // the first years of work pay some two thirds
+            float grown = Mathf.Lerp(0.62f, 1, Mathf.InverseLerp(19, 30, p.Age));
+            p.Income = works ? 0.62 * grown * gdp * Math.Exp(0.72 * pull) : p.Age >= 65 ? 0.30 * gdp * Math.Exp(0.5 * pull) : 0;
 
             // farming falls as lands grow rich; knowing rises
             float rich = Mathf.Clamp01((Mathf.Log10((float)gdp) - 3.2f) / 1.5f);
@@ -105,6 +108,28 @@ namespace Why.Frontier
         {
             x = Mathf.FloorToInt(m.x / land.PersonSide);
             y = Mathf.FloorToInt(m.y / land.PersonSide);
+        }
+
+        /// <summary>
+        /// The place in a land's order of ages, from pure chance and from how many own less. It took years to save: the middle American family
+        /// under 35 owns $33,000, the one of 55 to 64 $412,000 (Survey of Consumer Finances 2025), which makes age and wealth go together by some
+        /// 0.38 among the grown. Children live in families of every wealth. The ages of a land stay as they are.
+        /// </summary>
+        static float Older(float[] shares, float chance, float above)
+        {
+            const float Together = 0.38f;
+            float minors = shares == null || shares.Length < 2 ? 0.2f : shares[0] + 0.3f * shares[1];
+            if (chance < minors) return chance;
+            float z = Together * Normal(Mathf.Clamp(above, 0.02f, 0.975f)) + Mathf.Sqrt(1 - Together * Together) * Normal((chance - minors) / (1 - minors));
+            return minors + (1 - minors) * Mathf.Clamp(Below(z), 0, 0.99999f);
+        }
+
+        /// <summary>The share of a normal spread below a point of it (to seven digits).</summary>
+        static float Below(float z)
+        {
+            float t = 1 / (1 + 0.2316419f * Mathf.Abs(z));
+            float tail = 0.3989423f * Mathf.Exp(-0.5f * z * z) * t * (0.31938153f + t * (-0.356563782f + t * (1.781477937f + t * (-1.821255978f + t * 1.330274429f))));
+            return z > 0 ? 1 - tail : tail;
         }
 
         static readonly int[] AgeFrom = { 0, 15, 25, 40, 65, 95 };

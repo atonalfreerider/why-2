@@ -154,7 +154,7 @@ namespace Why.Frontier
 
         /// <summary>The ground at a place of a tile (2025 size) in the year shown, in steps, never under the sea.</summary>
         float Ground(int tile, Vector2 at) =>
-            Mathf.Max(0, land.Steps(land.Tiles[tile].Zone, FrontierLaw.GroundRank(land.Rank(tile, at * land.Grow(tile), false).x)));
+            Mathf.Max(0, land.StepsDrawn(land.Tiles[tile].Zone, FrontierLaw.GroundRank(land.Rank(tile, at * land.Grow(tile), false).x)));
 
         static float HalfOf(double billions) => HalfWidth * Mathf.Sqrt((float)billions);
 

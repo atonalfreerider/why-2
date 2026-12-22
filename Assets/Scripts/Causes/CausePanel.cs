@@ -550,11 +550,11 @@ namespace Why.Causes
             startFade.Tick(dt);
             if (startFade.Alpha > 0)
             {
-                // under now; in portrait, where the key lies there, before it on the empty inside
+                // before now, on the empty inside: under it the streams run on into the lands; on a wide screen past the dates
                 Vector2 now = layer.ScreenOf(layer.Web.Now) / UiFactory.CanvasScale;
-                bool beside = ScreenLayout.IsPortrait;
-                start.pivot = beside ? new Vector2(1, 0) : new Vector2(0.5f, 1);
-                start.anchoredPosition = new Vector2(Mathf.Round(now.x - (beside ? 12 : 0)), Mathf.Round(now.y - (beside ? -6 : 24)));
+                bool upright = ScreenLayout.IsPortrait;
+                start.pivot = new Vector2(1, upright ? 0 : 0.5f);
+                start.anchoredPosition = new Vector2(Mathf.Round(now.x - (upright ? 12 : 58)), Mathf.Round(now.y + (upright ? 6 : 0)));
 
                 // its rim lights up when the light on the chain arrives at now
                 float arrived = layer.LightOn == layer.Web.Now ? Mathf.Clamp01(1 - layer.LightAway) : 0;

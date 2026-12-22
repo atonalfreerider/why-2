@@ -96,6 +96,9 @@ namespace Why.Frontier
 
         public static double IncomeOr(FrontierLand land) => Income ?? UsualIncome(land);
 
+        /// <summary>The share of what is spent that answers a fear: what they said, or what is usual for the income.</summary>
+        public static double FearOr(FrontierLand land, LifeRates rates) => Fear ?? rates.FearShare(IncomeOr(land) / Scale(land, Zone));
+
         /// <summary>The share of take-home pay that stays: what they said, or what is usual for the income and the temper.</summary>
         public static double StaysOr(FrontierLand land, LifeRates rates) =>
             Stays ?? FrontierLife.StaysFor(rates, IncomeOr(land) / Scale(land, Zone), Ahead, Bold, Guard);
@@ -938,19 +941,12 @@ namespace Why.Frontier
 
         float standRank;
 
-        // the ground's shader reads the wealth curve at so many places and goes straight between them (FrontierGroundLayer): some patches off the height
-        // the land is reckoned at, which among people is the difference between standing and floating
-        const int Places = 511;
+        const int Places = FrontierLand.CurveTexels - 1;
 
-        float Placed(int i) => land.Steps(FrontierYou.Zone, FrontierLand.RankEnd * i / Places);
+        float Placed(int i) => land.Curves[FrontierYou.Zone * FrontierLand.CurveTexels + i];
 
         /// <summary>The height of the ground under the feet as it is drawn.</summary>
-        float Drawn()
-        {
-            float x = Mathf.Clamp(FrontierLaw.GroundRank(standRank) / FrontierLand.RankEnd, 0, 0.99999f) * Places;
-            int i = (int)x;
-            return Mathf.Lerp(Placed(i), Placed(i + 1), x - i);
-        }
+        float Drawn() => land.StepsDrawn(FrontierYou.Zone, FrontierLaw.GroundRank(standRank));
 
         /// <summary>The rank at which the ground, as it is drawn, is this high: there the shore runs past the feet at every distance.</summary>
         float DrawnRank(float steps)
@@ -1007,6 +1003,8 @@ namespace Why.Frontier
             p.Wealth = FrontierYou.Wealth;
             p.Age = Mathf.RoundToInt(FrontierYou.Age);
             p.Income = FrontierYou.IncomeOr(land);
+            p.Keeps = (float)FrontierYou.StaysOr(land, rates);
+            p.Fears = (float)FrontierYou.FearOr(land, rates);
             p.Followers = FrontierYou.Followers;
             if (p.Age >= 66) p.Work = Work.Retired;
             else if (p.Age < 18) p.Work = Work.School;
@@ -1142,7 +1140,7 @@ namespace Why.Frontier
             landing = Landing.None;
             CameraPose p = rig.Pose;
             Vector3 off = p.Target - feet;
-            if (!theirs || !IsYou(FrontierState.Picked) || p.Distance > 0.02f || new Vector2(off.x, off.z).magnitude > 1.5f * p.Distance) return;
+            if (!theirs || Embodied() || !IsYou(FrontierState.Picked) || p.Distance > 0.02f || new Vector2(off.x, off.z).magnitude > 1.5f * p.Distance) return;
             float far = ScreenLayout.IsPortrait ? Mathf.Max(p.Distance, 0.0042f) : p.Distance;   // both rivers fit across a tall screen from there
             Vector2 seat = Seat(far);
             Vector3 at = rig.Cam.WorldToScreenPoint(feet) / LabelSystem.UiScale;

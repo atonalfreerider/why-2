@@ -195,7 +195,7 @@ namespace Why.Frontier
             if (Reach.Air && !Reach.Stem) return;
             int zone = land.Tiles[Reach.Tile].Zone, n = middle.Length;
             float grow = land.Grow(Reach.Tile);
-            float Ground(Vector2 at) => Mathf.Max(0, land.Steps(zone, FrontierLaw.GroundRank(land.Rank(Reach.Tile, at * grow).x)));
+            float Ground(Vector2 at) => Mathf.Max(0, land.StepsDrawn(zone, FrontierLaw.GroundRank(land.Rank(Reach.Tile, at * grow).x)));
             if (Reach.Air)
             {
                 float up = Ground(middle[0]) - foot;
@@ -207,7 +207,7 @@ namespace Why.Frontier
             for (int i = 0; i < n; i++)
             {
                 Vector2 bed = Reach.Bed[i];
-                float level = Mathf.Max(0, land.Steps(zone, FrontierLaw.GroundRank(bed.x))) + bed.y;
+                float level = Mathf.Max(0, land.StepsDrawn(zone, FrontierLaw.GroundRank(bed.x))) + bed.y;
                 if (Low)
                 {
                     float high = 0, joins = Mathf.SmoothStep(0, 1, (float)(i - Reach.Cells.Count + 7) / 7);

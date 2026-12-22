@@ -704,7 +704,7 @@ namespace Why.Frontier
         /// <summary>Shows the numbers as they are now, on the dials and beside them.</summary>
         void Values()
         {
-            double pay = FrontierYou.IncomeOr(land), us = pay / FrontierYou.Scale(land, FrontierYou.Zone);
+            double pay = FrontierYou.IncomeOr(land);
             float keeps = (float)FrontierYou.StaysOr(land, Layer.Rates);
             landName.text = land.Zones[FrontierYou.Zone].name;
             age.Show(FrontierYou.Age);
@@ -720,7 +720,7 @@ namespace Why.Frontier
             Field(followersField, HudKit.FormatCount(FrontierYou.Followers));
             Field(incomeField, (FrontierYou.Income == null ? "≈" : "") + FrontierYouLayer.Words(Round(pay)));
             Field(staysField, (FrontierYou.Stays == null ? "≈" : "") + Mathf.RoundToInt(100 * keeps).ToString(Ci));
-            double fear = FrontierYou.Fear ?? Layer.Rates.FearShare(us);
+            double fear = FrontierYou.FearOr(land, Layer.Rates);
             dollar.Show((float)((1 - keeps) * fear), (float)((1 - keeps) * (1 - fear)));
             summaryText.text = $"{Mathf.RoundToInt(FrontierYou.Age)}, {land.Zones[FrontierYou.Zone].name}, {(FrontierYou.Wealth < 0 ? "owes" : "owns")} {FrontierYouLayer.Words(Math.Abs(FrontierYou.Wealth))}, {HudKit.FormatCount(FrontierYou.Followers)} {(FrontierYou.Followers == 1 ? "follower" : "followers")}";
             foreach ((Way way, RectTransform _, Image back, TextMeshProUGUI _) in wayRows) back.color = new Color(1, 1, 1, FrontierYou.Way == way ? Row1 : Row0);

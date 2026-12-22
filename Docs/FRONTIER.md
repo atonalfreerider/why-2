@@ -107,6 +107,19 @@ Nothing switches off on the way down; the light you fly to splits into the light
 | 0.004 to 0.05 | A neighbourhood; tribes | 1 to 4 |
 | below 0.004 | One person: two rivers, a personality, the last exchanges | 1, a standing figure |
 
+### One person
+
+At the bottom of the zoom stands one figure in a pool of light (`FrontierPersonLayer`). An ice river runs from their feet to a low
+wall of five courses, what they fear; a rose river climbs to five blossoms, what they want; both are as wide as the dollars a day
+that go there. What stays goes into the ground as gold roots, and where nothing stays it says so. Around them their people light up,
+nearest first, with one outline round the kin (`FrontierTribe`). Beads of help go over and come back; whoever stops giving goes dark;
+and now and then everybody turns to the same star. That is tit for tat, kin and imitation, played and not explained. The card's three
+bars of temper are solid as far as such a trait is inherited, and loose grain for what life adds. The year ages the same person from
+school to work to old age. The viewer's own rivers follow the split they gave when they placed themselves.
+
+Everybody but the viewer is imagined, and the app says so. A person's age follows from chance and from what they own: saving takes
+years, so age and wealth go together as they do between American families (0.38 of a spread for each).
+
 ## One question at a time: five lenses
 
 A lens changes the light, never the places.
@@ -209,6 +222,7 @@ x west to east, y up, z south to north, world units; the lands span about x -5.9
 | `FrontierGroundLayer`, `FrontierPeopleLayer` | Terrain, sea, the lights of people. `Dim(who, zone, light)` dims lands (each part asks for itself, and what they ask multiplies); `Loose` turns the ground to grain |
 | `FrontierNamesLayer`, `FrontierRuler`, `FrontierEstuaryLayer` | Names and the amounts on the contour lines; the ruler with its one ring; the streams that come ashore from the clock |
 | `FrontierPerson` | The simulated person on a patch |
+| `FrontierPersonLayer`, `FrontierTribe` | One person up close: two rivers, what stays, their people, and what passes between them (`person.json`) |
 | `FrontierCompaniesLayer`, `FrontierCompanyBody` | Companies as living bodies over their headquarters, at the height of their value |
 | `FrontierMoney*` | The Money lens: a land's circulation, its rivers from near, a room and its signs |
 | `FrontierPowerLayer`, `FrontierTreasuryLayer`, `FrontierTradeLayer`, `FrontierMoves` | The Power lens: walls, soldiers, a state's purse, goods through straits, moves between states |
@@ -230,7 +244,8 @@ flatten a little as the camera comes down, so never store a world position. Eith
 (`Rig.Version`) must read `Rig.Pose`, or it stays wrong until the camera moves again.
 
 Heights: something that floats has a height in steps from the law (`FrontierLaw.Money(dollars)`, `FrontierLaw.Followers(n)`).
-Something on the ground follows it. `WorldAt`, `PointAt` and `FrHeight` follow true height by themselves; what is built in a
+Something on the ground follows it, by `FrontierLand.StepsDrawn`: the shaders know 512 places of each land's wealth curve and go
+straight between them, which at steep places is a hundred people high beside the exact amount that `Steps` tells. `WorldAt`, `PointAt` and `FrHeight` follow true height by themselves; what is built in a
 tile's space does not, so it fades as `FrontierRoot.True` rises or its shader turns its heights with `FrShown`.
 
 ### A layer

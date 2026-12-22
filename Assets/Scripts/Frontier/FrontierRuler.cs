@@ -496,7 +496,7 @@ namespace Why.Frontier
         static float GroundUnder(FrontierLand land, Vector3 p)
         {
             int tile = land.TileAt(new Vector2(p.x, p.z), out Vector2 m, out _);
-            return tile < 0 ? -1 : land.Steps(land.Tiles[tile].Zone, FrontierLaw.GroundRank(land.Rank(tile, m).x));
+            return tile < 0 ? -1 : land.StepsDrawn(land.Tiles[tile].Zone, FrontierLaw.GroundRank(land.Rank(tile, m).x));
         }
 
         /// <summary>Reads the camera: how heights over the place it looks at fall on the canvas.</summary>

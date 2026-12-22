@@ -34,8 +34,8 @@ namespace Why.UI
         {
             public RectTransform Rect, Track, Fill;
             public TextMeshProUGUI Label, Value;
-            public Image FillImage;
-            public float Share, Shown, LabelWide, ValueWide;
+            public Image FillImage, Grain;
+            public float Share, Shown, Solid, LabelWide, ValueWide;
         }
 
         sealed class Act
@@ -299,10 +299,30 @@ namespace Why.UI
             track.color = new Color(1, 1, 1, 0.09f);
             track.raycastTarget = false;
             r.Track = track.rectTransform;
+            r.Grain = UiFactory.Rect(r.Track, "Grain").gameObject.AddComponent<Image>();
+            r.Grain.sprite = Grains();
+            r.Grain.type = Image.Type.Tiled;
+            r.Grain.raycastTarget = false;
             r.FillImage = UiFactory.Rect(r.Track, "Fill").gameObject.AddComponent<Image>();
             r.FillImage.raycastTarget = false;
             r.Fill = r.FillImage.rectTransform;
             return r;
+        }
+
+        static Sprite grains;
+
+        /// <summary>One grain with the gap after it, to be laid side by side.</summary>
+        static Sprite Grains()
+        {
+            if (grains != null) return grains;
+            const int wide = 6, high = 3;
+            Texture2D t = new Texture2D(wide, high, TextureFormat.RGBA32, false) { name = "CardGrain", filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Repeat };
+            Color32[] c = new Color32[wide * high];
+            for (int i = 0; i < c.Length; i++) c[i] = new Color32(255, 255, 255, (byte)(i % wide < 3 ? 255 : 0));
+            t.SetPixels32(c);
+            t.Apply(false, true);
+            grains = Sprite.Create(t, new Rect(0, 0, wide, high), Vector2.zero, 100, 0, SpriteMeshType.FullRect);
+            return grains;
         }
 
         /// <summary>Changes a text and measures it, if it is another one.</summary>
@@ -338,7 +358,10 @@ namespace Why.UI
             bool share = !float.IsNaN(row.Share);
             r.Track.gameObject.SetActive(share);
             r.Share = share ? Mathf.Clamp01(row.Share) : 0;
+            r.Solid = Mathf.Clamp01(row.Solid);
             r.FillImage.color = row.Color;
+            r.Grain.color = new Color(row.Color.r, row.Color.g, row.Color.b, 0.62f * row.Color.a);
+            r.Grain.enabled = r.Solid < 1;
             HudKit.PlaceTopLeft(r.Track, 0, under + 3, new Vector2(width, 3));
             float h = under + (share ? 13 : 5);
             HudKit.PlaceTopLeft(r.Rect, Pad, y, new Vector2(width, h));
@@ -388,7 +411,7 @@ namespace Why.UI
         {
             // the panel for placing oneself stands in the same place
             bool want = FrontierState.Picked != null && !FrontierState.Placing;
-            if (want && (!asked || Mathf.Abs(FrontierRoot.Year - yearAsked) > 0.02f && Time.unscaledTime >= nextAsk)) Ask();
+            if (want && (!asked || told && card == null || Mathf.Abs(FrontierRoot.Year - yearAsked) > 0.02f && Time.unscaledTime >= nextAsk)) Ask();
             Open = want && told && asked && ReferenceEquals(pick, FrontierState.Picked);
             shown = Mathf.MoveTowards(shown, Open ? 1 : 0, dt * (Open ? 4.5f : 7));
             sincePick += dt;
@@ -419,7 +442,9 @@ namespace Why.UI
             {
                 if (!r.Track.gameObject.activeInHierarchy) continue;
                 r.Shown = Mathf.Lerp(r.Shown, r.Share, 1 - Mathf.Exp(-9 * dt));
-                r.Fill.Place(Vector2.zero, Vector2.zero, Vector2.zero, new Vector2(Mathf.Max(r.Share > 0 ? 2 : 0, r.Track.sizeDelta.x * r.Shown), 3));
+                float full = Mathf.Max(r.Share > 0 ? 2 : 0, r.Track.sizeDelta.x * r.Shown), solid = full * r.Solid;
+                r.Fill.Place(Vector2.zero, Vector2.zero, Vector2.zero, new Vector2(solid, 3));
+                if (r.Grain.enabled) r.Grain.rectTransform.Place(Vector2.zero, Vector2.zero, new Vector2(solid + 3, 0), new Vector2(Mathf.Max(0, full - solid - 3), 3));
             }
 
             Tie(dt, rig, scale, at);

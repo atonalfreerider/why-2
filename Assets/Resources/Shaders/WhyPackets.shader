@@ -76,7 +76,7 @@ Shader "Why/Packets"
             // Pull a neighbor that is behind the camera onto the near side along the segment.
             float4 ClipNeighbor(float4 c, float4 n)
             {
-                const float eps = 1e-3;
+                float eps = _ProjectionParams.y;   // the near side itself: among single people a line runs closer than a thousandth
                 if (n.w < eps && c.w > eps)
                 {
                     float k = (c.w - eps) / max(c.w - n.w, 1e-6);
@@ -97,7 +97,7 @@ Shader "Why/Packets"
                 float4 cp = ClipNeighbor(c, TransformWorldToHClip(WhyPlace(IN.prev, _Raw)));
                 float4 cn = ClipNeighbor(c, TransformWorldToHClip(WhyPlace(IN.next, _Raw)));
 
-                if (c.w < 1e-3)
+                if (c.w < _ProjectionParams.y)
                 {
                     // behind the camera: collapse outside the clip volume
                     OUT.posCS = float4(0, 0, -2, 1);
@@ -109,8 +109,8 @@ Shader "Why/Packets"
 
                 float2 scr = _ScreenParams.xy;
                 float2 s = c.xy / c.w * 0.5 * scr;
-                float2 sp = cp.xy / max(cp.w, 1e-3) * 0.5 * scr;
-                float2 sn = cn.xy / max(cn.w, 1e-3) * 0.5 * scr;
+                float2 sp = cp.xy / max(cp.w, _ProjectionParams.y) * 0.5 * scr;
+                float2 sn = cn.xy / max(cn.w, _ProjectionParams.y) * 0.5 * scr;
 
                 float2 d1 = s - sp;
                 float2 d2 = sn - s;

@@ -1,0 +1,33 @@
+m0 view=frontier wait=1
+m1 mode=why wait=5
+m2 person=hospital-nurse wait=5
+m3 key=Slash type=Deep_moat:_NVIDIA then=1
+m4 key=Enter wait=9
+m5 key=Escape wait=5
+
+b0 view=frontier wait=1
+b1 mode=why wait=5
+b2 person=hospital-nurse wait=5
+b3 key=Digit5 wait=4
+b4 key=Slash type=NVIDIA then=1
+b5 key=Enter wait=14
+b6 key=Escape wait=5
+
+s0 view=frontier wait=1
+s1 mode=why wait=5
+s2 person=hospital-nurse wait=5
+s3 key=Slash type=Hormuz_stays then=1
+s4 key=Enter wait=9
+s5 key=Escape wait=5
+
+@1080x2160
+p0 view=frontier wait=1
+p1 mode=why wait=5
+p2 person=giant-founder wait=6
+p3 person=none node=openai fate=10 wait=9
+p4 key=Escape wait=4
+p5 node=saudi-aramco fate=10 wait=9
+p6 key=Escape wait=4
+p7 node=nvidia fate=10 wait=9
+p8 person=hospital-nurse wait=6
+p9 moat=tsmc wait=9

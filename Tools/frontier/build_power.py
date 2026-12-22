@@ -20,6 +20,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import build  # noqa: E402
 import land  # noqa: E402
+from shapes import STRAITS as OPEN  # noqa: E402
 from zones import IDS, NAMES  # noqa: E402
 
 OUT = os.path.join(ROOT, "Assets/Resources/Data/frontier/power.json")
@@ -39,15 +40,19 @@ class Water:
         self.id = {q["id"]: i for i, q in enumerate(tiles)}
 
     def centre(self, i):
-        q = self.tiles[i]
-        return np.array(q["at"][5])                      # the sixth of land.json's years is 2025
+        return np.array(self.tiles[i]["at"][build.YEARS.index(2025)])
 
     def place(self, tile, lon, lat):
         """A place on Earth, where its tile draws it."""
         i = self.id[tile]
-        q = self.tiles[i]
-        x, y = land.forward(np.array([lon]), np.array([lat]), q["c"])
-        return self.centre(i) + np.array([x[0] * q["scale"] - q["cx"], y[0] * q["scale"] - q["cy"]])
+        return self.centre(i) + land.local(self.tiles[i], lon, lat)
+
+    def afloat(self, p, free):
+        """The nearest place with so much water round it."""
+        x, z = X0 + np.arange(NX) * CELL, Z0 + np.arange(NZ) * CELL
+        far = np.hypot(x[None] - p[0], z[:, None] - p[1]) + np.where(self.field() > -free, 99, 0)
+        j, i = np.unravel_index(np.argmin(far), far.shape)
+        return np.array([x[i], z[j]])
 
     def field(self, only=None):
         """The distance over the whole frontier, once: a grid finer than the lands' own."""
@@ -95,105 +100,35 @@ def spline(points, step):
 
 
 # ---------------------------------------------------------------- sea roads
-# places ships meet or load, in frontier space (x east, z north, at the 2025 layout)
+# places ships meet or load: the land they lie off, longitude, latitude; the Pacific's ends lie at the picture's edges
 NODES = {
-    "LA": (-5.63, .72), "HOU": (-4.72, .24), "NYC": (-3.98, .82), "CTG": (-3.62, -.66), "PAN": (-4.03, -.705), "CAL": (-4.27, -1.42), "BUE": (-3.34, -2.12), "SAN": (-2.52, -1.72),
-    "MNR": (-5.15, .40), "MNS": (-5.15, .53), "OTN": (-4.74, 1.21), "OTS": (-4.74, 1.10),
-    "ATL": (-2.75, .92), "CHL": (-1.98, 1.01), "ROT": (-1.36, 1.35), "DVW": (-1.74, 1.24), "DVE": (-1.58, 1.265), "GIB": (-1.74, .46), "MRS": (-1.30, .60), "ALG": (-1.30, .42),
-    "MED": (-.62, .37), "HAI": (-.345, .80), "TUR": (-.40, 1.13), "BSW": (-.70, 1.36), "BSE": (-.55, 1.36), "BLW": (-.66, 1.93), "BLE": (-.06, 1.90),
-    "SUZ": (-.19, .11), "BAB": (.06, -.27), "HRN": (.60, -.565), "ARB": (.74, -.80), "HOR": (.69, .235), "GLF": (.36, .40),
-    "LAG": (-1.52, -1.04), "WAF": (-2.42, -.55), "CAP": (-.66, -2.72), "DUR": (.02, -2.10), "MOM": (.27, -1.45), "EAF": (.72, -1.55),
-    "BOM": (.98, -1.05), "COM": (1.68, -2.52), "CMB": (2.80, -1.42), "DAC": (2.70, -.07), "BEN": (3.02, -.62), "AND": (3.55, -1.22), "SIN": (4.44, -1.60), "SGN": (4.72, -1.06),
-    "SCS": (4.72, -.62), "TWS": (4.82, -.352), "FUJ": (5.12, -.20), "SHA": (5.62, .60), "FUK": (5.42, .06), "BUS": (5.74, .665), "QIN": (5.50, .98), "INC": (5.63, .98), "KHH": (4.80, -.45), "XIA": (4.80, -.29),
-    "PHN": (5.24, -.49), "OCN": (5.74, -1.86), "PER": (5.88, -2.42), "JAV": (4.30, -2.52),
-    "E1": (7.45, 1.18), "W1": (-7.25, 1.18), "E2": (7.45, -.42), "W2": (-7.25, -.42),
-    "KZW": (2.80, 1.74), "KZE": (3.10, 1.66), "RUS": (2.72, 2.24), "RCN": (3.22, 1.84),
+    "LA": ("USA", -120.5, 33.0), "HOU": ("USA", -93.5, 27.8), "NYC": ("USA", -72.0, 39.6), "CTG": ("LAC.south", -76.5, 12.6), "PAN": ("LAC.north", -78.6, 6.6), "COL": ("LAC.north", -75.4, 12.4), "CAL": ("LAC.south", -80.0, -11.0), "BUE": ("LAC.south", -54.0, -37.5),
+    "SAN": ("BRA", -43.0, -27.0), "MNR": ("MEX", -100.4, 25.6), "MNS": ("USA", -99.4, 28.0), "OTN": ("CAN", -80.5, 44.6), "OTS": ("USA", -84.0, 41.6),
+    "ATL": ("EU27", -11.8, 41.6), "CHL": ("GBR", -7.5, 48.8), "ROT": ("EU27", 2.9, 53.6), "DVW": ("GBR", .6, 51.5), "DVE": ("EU27", 3.2, 50.7), "GIB": ("EU27", -7.4, 35.2), "MRS": ("EU27", 4.8, 43.6), "ALG": ("AFR", 3.0, 36.2),
+    "MED": ("EU27", 17.5, 34.6), "HAI": ("MEA", 33.0, 32.6), "TUR": ("REU.turkey", 29.0, 35.4), "BSW": ("EU27", 21.5, 38.6), "BSE": ("REU.turkey", 39.0, 39.9), "BLW": ("EU27", 23.6, 53.8), "BLE": ("REU.east", 26.6, 53.8),
+    "SUZ": ("AFR", 33.6, 28.8), "BAB": ("SAU", 40.5, 14.0), "HRN": ("MEA", 60.5, 21.0), "ARB": ("MEA", 63.0, 18.5), "HOR": ("MEA", 49.6, 27.1), "GLF": ("MEA", 50.6, 28.0),
+    "LAG": ("AFR", 3.4, 3.0), "WAF": ("AFR", -22.0, 12.0), "CAP": ("AFR", 18.0, -39.0), "DUR": ("AFR", 35.0, -31.0), "MOM": ("AFR", 43.5, -5.0), "EAF": ("AFR", 55.0, 1.0),
+    "BOM": ("IND", 70.6, 17.6), "LAK": ("IND", 68.8, .4), "COM": ("IND", 73.4, -4.6), "DON": ("IND", 81.4, -4.4), "CMB": ("SAS.lanka", 83.0, 4.6), "DAC": ("SAS.east", 90.4, 20.6), "BEN": ("IND", 87.0, 14.5), "AND": ("SEA", 94.0, 7.0), "SIN": ("SEA", 105.0, 1.6), "SGN": ("SEA", 108.6, 8.6),
+    "SCS": ("TWN", 118.5, 23.4), "TWS": ("TWN", 119.3, 25.4), "FUJ": ("TWN", 121.4, 27.0), "SHA": ("CHN", 123.4, 31.4), "FUK": ("JPN", 129.2, 33.4), "BUS": ("KOR", 129.6, 34.9), "QIN": ("CHN", 119.6, 36.2), "INC": ("KOR", 126.8, 37.3),
+    "KHH": ("TWN", 120.5, 24.7), "XIA": ("CHN", 116.6, 22.9), "PHN": ("TWN", 121.6, 20.8), "OCN": ("OCE", 156.0, -25.0), "PER": ("OCE", 112.6, -31.0), "JAV": ("SEA", 105.0, -9.6),
+    "E1": (7.45, 1.18), "W1": (-7.25, 1.18), "E2": (7.45, -1.30), "W2": (-7.25, -1.30),
+    "KZW": ("REU.asia", 78.0, 45.0), "KZE": ("CHN", 84.0, 44.6), "RUS": ("RUS", 113.0, 53.0), "RCN": ("CHN", 117.6, 48.6),
 }
+INLAND = {"MNR", "MNS", "OTN", "OTS", "DVW", "DVE", "MRS", "ALG", "BSW", "BSE", "BLW", "BLE", "QIN", "INC", "KHH", "XIA", "KZW", "KZE", "RUS", "RCN"}      # the ends of a crossing stand on the ground
 
-# stretches between them, with the bends on the way; a stretch in CUT crosses a neck of land where the real strait is finer than the picture
+# stretches between them; each finds its own way over the water. A stretch in CUT goes straight: over a border, or through a strait finer than the picture
 EDGES = [
-    ("E1", "SHA", [(6.8, 1.33), (6.15, 1.45), (5.78, 1.42), (5.60, 1.28), (5.58, 1.0), (5.60, .78)]),
-    ("W1", "LA", [(-6.6, 1.06), (-6.0, .86)]),
-    ("E2", "PHN", [(6.7, -.55), (6.0, -.62), (5.55, -.56)]),
-    ("W2", "LA", [(-6.6, -.10), (-6.05, .42)]),
-    ("W2", "PAN", [(-6.4, -.50), (-5.5, -.66), (-4.8, -.80), (-4.3, -.84)]),
-    ("W2", "CAL", [(-6.4, -.62), (-5.4, -1.05), (-4.7, -1.38)]),
-    ("PAN", "CAL", [(-4.32, -.88), (-4.42, -1.12)]),
-    ("PAN", "CTG", [(-3.86, -.66)]),
-    ("PAN", "HOU", [(-3.88, -.60), (-3.92, -.42), (-4.06, -.34), (-4.22, -.12), (-4.36, .08), (-4.55, .18)]),
-    ("CTG", "HOU", [(-3.75, -.42), (-4.0, -.36), (-4.22, -.12), (-4.36, .08), (-4.55, .18)]),
-    ("CTG", "ATL", [(-3.2, -.62), (-2.92, -.2), (-2.75, .35)]),
-    ("CTG", "NYC", [(-3.2, -.62), (-2.95, -.2), (-3.3, .35)]),
-    ("HOU", "NYC", [(-4.42, .19), (-4.18, .17), (-3.98, .33), (-3.95, .58)]),
-    ("HOU", "ATL", [(-4.42, .19), (-4.18, .17), (-3.75, .35), (-3.2, .68)]),
-    ("NYC", "ATL", [(-3.4, .86)]),
-    ("ATL", "CHL", [(-2.35, .97)]),
-    ("ATL", "GIB", [(-2.3, .62)]),
-    ("CHL", "GIB", [(-2.12, .72)]),
-    ("CHL", "ROT", [(-1.84, 1.04), (-1.66, 1.13), (-1.60, 1.24), (-1.46, 1.32)]),
-    ("DVW", "DVE", []),
-    ("GIB", "MRS", [(-1.5, .48)]),
-    ("MRS", "ALG", []),
-    ("GIB", "MED", [(-1.35, .47), (-.98, .43)]),
-    ("MED", "SUZ", [(-.38, .30)]),
-    ("MED", "HAI", [(-.42, .46), (-.36, .62)]),
-    ("HAI", "TUR", [(-.36, .98)]),
-    ("BSW", "BSE", []),
-    ("BLW", "BLE", [(-.36, 1.90)]),
-    ("SUZ", "BAB", [(-.10, -.08), (.0, -.22)]),
-    ("BAB", "HRN", [(.30, -.42)]),
-    ("HRN", "ARB", []),
-    ("HRN", "HOR", [(.50, -.47), (.42, -.35), (.46, -.22), (.62, -.10), (.75, -.01), (.80, .10), (.77, .18)]),
-    ("HOR", "GLF", [(.61, .262), (.53, .275), (.44, .325)]),
-    ("ARB", "BOM", [(.86, -.94)]),
-    ("ARB", "EAF", [(.74, -1.15)]),
-    ("BOM", "COM", [(.96, -1.45), (1.02, -1.95), (1.30, -2.36)]),
-    ("ARB", "COM", [(.86, -1.15), (.93, -1.55), (1.02, -1.98), (1.32, -2.38)]),
-    ("EAF", "MOM", [(.45, -1.42)]),
-    ("EAF", "COM", [(.95, -2.0), (1.28, -2.42)]),
-    ("COM", "CMB", [(2.2, -2.12), (2.55, -1.62)]),
-    ("COM", "AND", [(2.2, -2.18), (2.85, -1.60)]),
-    ("CMB", "AND", [(3.15, -1.34)]),
-    ("AND", "SIN", [(3.86, -1.33), (4.02, -1.40), (4.18, -1.50), (4.32, -1.60)]),
-    ("AND", "BEN", [(3.32, -1.0)]),
-    ("BEN", "DAC", [(2.98, -.34), (2.95, -.12), (2.84, -.05)]),
-    ("SIN", "SGN", [(4.58, -1.48), (4.70, -1.28)]),
-    ("SGN", "SCS", [(4.74, -.84)]),
-    ("SCS", "TWS", [(4.72, -.46)]),
-    ("TWS", "FUJ", [(4.96, -.30)]),
-    ("FUJ", "FUK", [(5.17, -.06), (5.28, .02)]),
-    ("FUK", "SHA", [(5.52, .22), (5.60, .42)]),
-    ("FUJ", "SHA", [(5.17, -.06), (5.29, .03), (5.42, .14), (5.56, .32)]),
-    ("SHA", "BUS", []),
-    ("SHA", "QIN", [(5.59, .78)]),
-    ("QIN", "INC", []),
-    ("XIA", "KHH", []),
-    ("FUJ", "PHN", [(5.13, -.36)]),
-    ("PHN", "SCS", [(5.10, -.68), (4.93, -.90), (4.78, -.80)]),
-    ("PHN", "OCN", [(5.50, -.55), (5.76, -.82), (5.86, -1.15), (5.82, -1.55)]),
-    ("E2", "OCN", [(6.7, -.72), (6.15, -1.10), (5.86, -1.55)]),
-    ("JAV", "PER", [(5.0, -2.58), (5.60, -2.55)]),
-    ("COM", "JAV", [(2.6, -2.62), (3.5, -2.52)]),
-    ("CAP", "COM", [(.1, -2.62), (.95, -2.62)]),
-    ("CAP", "JAV", [(.6, -2.85), (2.4, -2.88)]),
-    ("CAP", "DUR", [(-.22, -2.52)]),
-    ("DUR", "EAF", [(.12, -1.86), (.40, -1.52)]),
-    ("CAP", "LAG", [(-1.05, -2.25), (-1.28, -1.6), (-1.42, -1.2)]),
-    ("CAP", "WAF", [(-1.15, -2.30), (-1.85, -1.55), (-2.32, -.98)]),
-    ("LAG", "WAF", [(-1.95, -1.08), (-2.30, -.88)]),
-    ("WAF", "CHL", [(-2.42, -.10), (-2.30, .42), (-2.12, .82)]),
-    ("WAF", "GIB", [(-2.36, -.08), (-2.10, .32)]),
-    ("LAG", "ATL", [(-2.0, -1.10), (-2.44, -.72), (-2.70, .10)]),
-    ("SAN", "WAF", [(-2.20, -1.30), (-2.22, -.98)]),
-    ("SAN", "ATL", [(-2.20, -1.35), (-2.38, -.70), (-2.70, .10)]),
-    ("SAN", "CAP", [(-1.9, -2.25), (-1.2, -2.62)]),
-    ("SAN", "BUE", [(-2.75, -2.02), (-3.02, -2.12)]),
-    ("MNR", "MNS", []),
-    ("OTN", "OTS", []),
-    ("KZW", "KZE", []),
-    ("RUS", "RCN", []),
+    ("E1", "SHA"), ("W1", "LA"), ("E2", "PHN"), ("W2", "LA"), ("W2", "PAN"), ("W2", "CAL"), ("PAN", "CAL"), ("PAN", "COL"), ("COL", "HOU"), ("CTG", "HOU"), ("CTG", "ATL"), ("CTG", "NYC"), ("HOU", "NYC"), ("HOU", "ATL"),
+    ("NYC", "ATL"), ("ATL", "CHL"), ("ATL", "GIB"), ("CHL", "GIB"), ("CHL", "ROT"), ("DVW", "DVE"), ("GIB", "MED"), ("MRS", "ALG"), ("MED", "SUZ"), ("MED", "HAI"), ("HAI", "TUR"), ("BSW", "BSE"), ("BLW", "BLE"), ("SUZ", "BAB"),
+    ("BAB", "HRN"), ("HRN", "ARB"), ("HRN", "HOR"), ("HOR", "GLF"), ("ARB", "BOM"), ("ARB", "EAF"), ("BOM", "LAK"), ("ARB", "LAK"), ("LAK", "COM"), ("EAF", "MOM"), ("EAF", "COM"), ("COM", "DON"), ("DON", "CMB"), ("DON", "AND"), ("CMB", "AND"), ("AND", "SIN"),
+    ("AND", "BEN"), ("BEN", "DAC"), ("SIN", "SGN"), ("SGN", "SCS"), ("SCS", "TWS"), ("TWS", "FUJ"), ("FUJ", "FUK"), ("FUK", "SHA"), ("FUJ", "SHA"), ("SHA", "BUS"), ("SHA", "QIN"), ("QIN", "INC"), ("XIA", "KHH"), ("FUJ", "PHN"),
+    ("PHN", "SCS"), ("PHN", "OCN"), ("E2", "OCN"), ("JAV", "PER"), ("DON", "JAV"), ("CAP", "COM"), ("CAP", "JAV"), ("CAP", "DUR"), ("DUR", "EAF"), ("CAP", "LAG"), ("CAP", "WAF"), ("LAG", "WAF"), ("WAF", "CHL"), ("WAF", "GIB"),
+    ("LAG", "ATL"), ("SAN", "WAF"), ("SAN", "ATL"), ("SAN", "CAP"), ("SAN", "BUE"), ("MNR", "MNS"), ("OTN", "OTS"), ("KZW", "KZE"), ("RUS", "RCN"), ("COL", "CTG"), ("E1", "BUS"), ("BUS", "FUK"),
 ]
-CUT = {("HRN", "HOR"), ("HOR", "GLF"), ("AND", "SIN"), ("MNR", "MNS"), ("OTN", "OTS"), ("DVW", "DVE"), ("BSW", "BSE"), ("BLW", "BLE"), ("XIA", "KHH"), ("QIN", "INC"), ("KZW", "KZE"), ("RUS", "RCN"), ("MRS", "ALG")}
+CUT = {("HRN", "HOR"), ("HOR", "GLF"), ("AND", "SIN"), ("PAN", "COL"), ("MNR", "MNS"), ("OTN", "OTS"), ("DVW", "DVE"), ("BSW", "BSE"), ("BLW", "BLE"), ("XIA", "KHH"), ("QIN", "INC"), ("KZW", "KZE"), ("RUS", "RCN"), ("MRS", "ALG")}
+
+# through the two straits the lands keep open for them the ships go along the middle
+THROUGH = {("AND", "SIN"): OPEN["malacca"], ("HRN", "HOR"): OPEN["hormuz"]}
 
 # where a land's goods go to sea, by partner: (port, share); the shares are assumed
 RED_SEA = 2023.88      # the first ship seized, 19 November 2023 (event red_sea)
@@ -210,25 +145,79 @@ PORTS = {
     ("CHN", "REU"): [("SHA", .5), ("KZE", .5)], ("CHN", "RUS"): [("RCN", 1)], ("CHN", "KOR"): [("QIN", 1)], ("CHN", "TWN"): [("XIA", 1)], ("CHN", "*"): [("SHA", 1)],
     ("RUS", "CHN"): [("RUS", 1)], ("TWN", "CHN"): [("KHH", 1)], ("TWN", "*"): [("PHN", 1)], ("KOR", "CHN"): [("INC", 1)], ("KOR", "*"): [("BUS", 1)], ("JPN", "*"): [("FUK", 1)],
 }
-PACIFIC = 4.
+PACIFIC = {"E1": (180, 47), "W1": (180, 47), "E2": (180, 24), "W2": (180, 24)}      # where the map's edges cut the ocean: longitude, latitude
 PAIRS_FROM = 95        # two-way trade between two of the thirteen economies that gets ships of its own, US$ bn
 
 
-def roads(water):
-    """The stretches relaxed in the water: smooth, clear of the coasts, narrow where the passage is."""
+def nodes(water):
+    """Where the places ships meet lie in the picture of 2025: off their coast, with water round them."""
     out = {}
-    for a, b, bends in EDGES:
+    for k, at in NODES.items():
+        p = np.array(at, float) if len(at) == 2 else water.place(*at)
+        out[k] = p if k in INLAND or len(at) == 2 else water.afloat(p, .03 if k == "HOR" else .055)      # the Gulf has no more room
+    return out
+
+
+class Chart:
+    """The shortest way over open water from one place to another: it keeps off the coasts, and no gap that is only the picture's is a strait."""
+    EVERY = 3                     # cells of the water's grid to a step
+
+    def __init__(self, water):
+        self.x, self.z = X0 + np.arange(NX)[::self.EVERY] * CELL, Z0 + np.arange(NZ)[::self.EVERY] * CELL
+        free = -water.field()[::self.EVERY, ::self.EVERY]
+        self.cost = np.where(free < .012, 60, 1 + 2.5 * np.exp(-np.maximum(free, 0) / .05)).tolist()
+
+    def way(self, a, b):
+        near = lambda p: (int(np.argmin(np.abs(self.z - p[1]))), int(np.argmin(np.abs(self.x - p[0]))))
+        start, end = near(a), near(b)
+        rows, cols, cost = len(self.z), len(self.x), self.cost
+        done, best, back, heap = set(), {start: 0.}, {}, [(0., 0., start)]
+        steps = [(i, j, math.hypot(i, j)) for i in (-2, -1, 0, 1, 2) for j in (-2, -1, 0, 1, 2) if math.gcd(i, j) == 1]
+        while heap:
+            _, c, n = heapq.heappop(heap)
+            if n == end: break
+            if n in done: continue
+            done.add(n)
+            for i, j, l in steps:
+                m = n[0] + i, n[1] + j
+                if not (0 <= m[0] < rows and 0 <= m[1] < cols) or m in done: continue
+                d = c + l * .5 * (cost[n[0]][n[1]] + cost[m[0]][m[1]])
+                if d < best.get(m, 1e9):
+                    best[m], back[m] = d, n
+                    heapq.heappush(heap, (d + math.hypot(m[0] - end[0], m[1] - end[1]), d, m))
+        line = [end]
+        while line[-1] != start: line.append(back[line[-1]])
+        return np.vstack([a] + [(self.x[j], self.z[i]) for i, j in line[::-1][1:-1]] + [b])
+
+
+def even(p, step):
+    """A line's points again, about <step> apart."""
+    along = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))])
+    s = np.linspace(0, along[-1], max(2, int(round(along[-1] / step)) + 1))
+    return np.stack([np.interp(s, along, p[:, k]) for k in (0, 1)], -1)
+
+
+def smooth(water, p, clear=.085, keep=.012, rounds=160):
+    """A line drawn straight by its own tension and pushed off the coasts."""
+    home = p.copy()
+    for _ in range(rounds if len(p) > 3 else 0):
+        push = -water.slope(p) * np.clip(water.coast(p) + clear, 0, .1)[:, None]
+        mid = p.copy()
+        mid[1:-1] = (p[:-2] + p[2:]) / 2
+        q = p + .45 * (mid - p) + .35 * push + keep * (home - p)
+        p[1:-1] = q[1:-1]
+    return p
+
+
+def roads(water):
+    """The stretches in the water: smooth, clear of the coasts, narrow where the passage is."""
+    out, at, chart = {}, nodes(water), Chart(water)
+    for a, b in EDGES:
         cut = (a, b) in CUT
-        p = spline([NODES[a]] + bends + [NODES[b]], .045)
-        home = p.copy()
-        if len(p) > 3 and not cut:
-            for _ in range(160):
-                d = water.coast(p)
-                push = -water.slope(p) * np.clip(d + .085, 0, .1)[:, None]
-                mid = p.copy()
-                mid[1:-1] = (p[:-2] + p[2:]) / 2
-                q = p + .45 * (mid - p) + .35 * push + .012 * (home - p)
-                p[1:-1] = q[1:-1]
+        via = [water.place(THROUGH[a, b][0], *q[:2]) for q in THROUGH[a, b][1]] if (a, b) in THROUGH else []
+        if via and np.hypot(*(via[0] - at[a])) > np.hypot(*(via[-1] - at[a])): via = via[::-1]
+        p = even(spline([at[a], *via, at[b]], .01) if via else np.vstack([at[a], at[b]]) if cut else chart.way(at[a], at[b]), .045)
+        if not cut: p = smooth(water, p)
         d = water.coast(p)
         width = np.clip(-.42 * d, .008, .045)
         if cut:
@@ -237,23 +226,28 @@ def roads(water):
             width[1:-1] = .25 * width[:-2] + .5 * width[1:-1] + .25 * width[2:]
         out[a, b] = np.c_[p, width]
         worst = float(d[1:-1].max()) if len(d) > 2 else -1
-        if worst > -.012 and not cut:
-            print(f"  road {a}-{b} touches land: {worst:+.3f}")
+        if worst > -.003 and not cut:
+            print(f"  road {a}-{b} touches land: {worst:+.3f} at {p[1:-1][int(np.argmax(d[1:-1]))].round(2)}")
     return out
 
 
+def miles(a, b):
+    """How far two places ships meet are from each other on Earth, km."""
+    (x, y), (u, v) = (map(math.radians, PACIFIC[n] if n in PACIFIC else NODES[n][1:]) for n in (a, b))
+    return 6371 * math.acos(min(1., math.sin(y) * math.sin(v) + math.cos(y) * math.cos(v) * math.cos(x - u)))
+
+
 def way(edges, a, b, shut=()):
-    """The shortest way from a to b over the roads, as (edge, forward) steps."""
+    """The shortest way from a to b over the roads, as (edge, forward) steps: the shortest on Earth. On a map where Africa is small the Cape is no detour."""
     graph = {}
-    for k, ((u, v), line) in enumerate(edges.items()):
+    for k, (u, v) in enumerate(edges):
         if u in shut or v in shut:
             continue
-        l = float(np.hypot(*np.diff(line[:, :2], axis=0).T).sum())
-        graph.setdefault(u, []).append((v, l, k, True))
-        graph.setdefault(v, []).append((u, l, k, False))
-    for u, v in (("E1", "W1"), ("E2", "W2")):              # the Pacific, cut by the map's edges: as wide as it is
-        graph.setdefault(u, []).append((v, PACIFIC, -1, True))
-        graph.setdefault(v, []).append((u, PACIFIC, -1, True))
+        graph.setdefault(u, []).append((v, miles(u, v), k, True))
+        graph.setdefault(v, []).append((u, miles(u, v), k, False))
+    for u, v in (("E1", "W1"), ("E2", "W2")):              # the Pacific, cut by the map's edges
+        graph.setdefault(u, []).append((v, 0., -1, True))
+        graph.setdefault(v, []).append((u, 0., -1, True))
     seen, heap = {}, [(0., a, None, None)]
     while heap:
         c, n, back, step = heapq.heappop(heap)
@@ -315,13 +309,19 @@ def routes(edges, states, economy):
 
 
 # ---------------------------------------------------------------- the paths between two states
-# where the stones of a pair lie, from the first state to the second (frontier space, 2025): over free water, clear of lands and roads
+# where the stones of a pair lie, from the first state to the second: over free water, clear of lands and roads
 PATHS = {
-    ("USA", "CHN"): [(-3.98, 1.26), (-3.62, 1.78), (-2.95, 2.34), (-2.0, 2.84), (-.80, 3.20), (.60, 3.42), (2.0, 3.48), (3.10, 3.24), (3.84, 2.70), (4.14, 2.08)],
-    ("USA", "EU27"): [(-3.92, .60), (-3.30, .50), (-2.70, .56), (-2.22, .74), (-1.98, .86)],
-    ("RUS", "EU27"): [(1.55, 2.42), (1.05, 2.52), (.45, 2.46), (-.10, 2.28), (-.52, 2.14)],
-    ("IND", "CHN"): [(3.02, .16), (3.04, .36), (3.10, .56)],
+    ("USA", "CHN"): [("USA", -104, 51.6), ("USA", -97, 55.8), ("USA", -82, 60), ("GBR", -11.3, 59.8), ("GBR", -1.8, 62.2), ("EU27", 32.5, 73.6),
+                     ("RUS", 55, 76, 0, .38), ("RUS", 105, 81, 0, .32), ("RUS", 140, 77, .1, .28), ("RUS", 168, 62, .24, .05), ("RUS", 150, 49, .22, .1), ("CHN", 134, 49, .2, .12)],
+    ("USA", "EU27"): [("USA", -73.2, 30.4), ("USA", -70.8, 34), ("EU27", -15, 42), ("EU27.ireland", -12.4, 53)],
+    ("RUS", "EU27"): [("RUS", 26, 52), ("REU.east", 36, 55.6), ("REU.east", 27, 57.6), ("EU27", 30, 59.6)],
+    ("IND", "CHN"): [("IND", 81.4, 29.2), ("CHN", 90, 26.4), ("CHN", 96, 26)],
 }
+
+
+def trail(water, pair):
+    """The line of a pair's stones in the picture of 2025, off the coasts."""
+    return smooth(water, even(spline([water.place(*p[:3]) + np.array(p[3:] or (0, 0)) for p in PATHS[pair]], .05), .05), clear=.12, keep=.03)
 
 
 # ---------------------------------------------------------------- fleets
@@ -330,24 +330,27 @@ def on_the_wall(guard):
     return float(np.clip(.2 + .65 * ((guard - .3) / .6) ** 3, .2, .85))
 
 
-# water kept free for the names at the ends of the first path and beside the straits, as they stand in the world's view (Hormuz' from near as well),
-# and for the ships that wait at Hormuz (x, z from and to)
-NAMED = [(-3.62, 1.12, -2.62, 1.52), (4.45, 2.62, 5.70, 3.05), (6.29, -.22, 7.50, .16), (2.85, -2.23, 3.65, -1.96), (.80, .35, 2.18, 1.42), (-5.08, -1.11, -4.27, -.79), (.50, -.45, .95, .20)]
+# water kept free for the names at the ends of the first path, beside the straits and before two south coasts, as they stand in the world's view, and for the
+# ships that wait at Hormuz: x and z from and to, reckoned from the place itself
+NAMED = {"start": (-1.12, .18, -.05, .82), "end": (.31, .54, 1.56, .97), "taiwanStrait": (1.47, .13, 2.68, .51), "malacca": (-1.01, -.90, -.21, -.63), "hormuz": (-.19, -.69, .26, -.04), "panama": (-1.05, -.41, -.24, -.09), "india": (-.36, -.56, .36, 0), "africa": (-.34, -.5, .34, 0)}
 
 # American ships cruise off their own coast and where the numbered fleets do: the north Atlantic, the Indian Ocean, the western Pacific (how many of them where is assumed)
-CRUISE = {"USA": [(-6.10, 1.55), (-6.05, .32), (-2.15, 1.85), (.78, -2.22), (6.30, -.92)]}
+CRUISE = {"USA": [("USA", -132, 46), ("USA", -127, 29), ("GBR", -14, 58), ("IND", 57, -8), ("JPN", 146, 32)]}
 
 
 def fleets(water, edges, states, tempers):
     """Where each state's ships cruise: in groups on slow rounds off its own coasts, clear of other lands, of the roads, the stones and the names, and not behind a land (assumed)."""
     lines = np.vstack([e[:, :2] for e in edges.values()])
-    stones = np.vstack([spline(p, .05) for p in PATHS.values()])
-    xs, zs = np.meshgrid(np.arange(-6.6, 6.6, .05), np.arange(-2.95, 3.0, .05))
+    trails = {p: trail(water, p) for p in PATHS}
+    stones = np.vstack(list(trails.values()))
+    seat = {"start": trails["USA", "CHN"][0], "end": trails["USA", "CHN"][-1], **{k: narrows(water, edges[e]) for k, _, _, e in STRAITS}, "india": water.place("IND", 77.5, 8), "africa": water.place("AFR", 22, -34.5)}
+    kept = [(*(seat[k] + b[:2]), *(seat[k] + b[2:])) for k, b in NAMED.items()]
+    xs, zs = np.meshgrid(np.arange(-6.6, 6.9, .05), np.arange(-2.95, 3.0, .05))
     grid = np.stack([xs.ravel(), zs.ravel()], -1)
     coast = water.coast(grid)
     road = np.min([np.hypot(*(grid - lines[k:k + 1]).T) for k in range(0, len(lines), 2)], axis=0)
     path = np.min([np.hypot(*(grid - stones[k:k + 1]).T) for k in range(0, len(stones))], axis=0)
-    named = np.min([np.hypot(np.maximum(0, np.maximum(a - grid[:, 0], grid[:, 0] - c)), np.maximum(0, np.maximum(b - grid[:, 1], grid[:, 1] - d))) for a, b, c, d in NAMED], axis=0)
+    named = np.min([np.hypot(np.maximum(0, np.maximum(a - grid[:, 0], grid[:, 0] - c)), np.maximum(0, np.maximum(b - grid[:, 1], grid[:, 1] - d))) for a, b, c, d in kept], axis=0)
     behind = np.mean([water.coast(grid - (0, s)) > 0 for s in (.15, .3, .45, .6)], axis=0)       # the viewer looks from the south, over the mountains
     room = np.where(coast < -.14, 1., 0) * np.clip(road / .24, .06, 1) * np.clip(-coast / .30, 0, 1) * (1 - .8 * behind)
     out, taken = [], []
@@ -365,7 +368,7 @@ def fleets(water, edges, states, tempers):
             size = .17 + .0018 * n
             s = home.copy()
             for at in CRUISE.get(z, [])[g:g + 1]:
-                s = room * np.exp(-np.sum((grid - at) ** 2, -1) / .3 ** 2)
+                s = room * np.exp(-np.sum((grid - water.place(*at)) ** 2, -1) / .3 ** 2)
             s *= np.clip((path - .10 - .62 * size) / .12, 0, 1) * np.clip((named - .7 * size) / .12, 0, 1)
             for t, apart in taken:
                 s *= np.clip((np.hypot(*(grid - t).T) - .6 * (apart + size)) / .3, 0, 1)
@@ -423,14 +426,20 @@ def spending(states, economy, people):
 
 
 # ---------------------------------------------------------------- straits
-# name, where it is in the picture, the land it moves with, the road through it
+# name, the land it moves with, the road through it: it lies where that road is narrowest
 STRAITS = [
-    ("taiwanStrait", "Taiwan Strait", (4.82, -.352), "TWN", ("SCS", "TWS")),
-    ("malacca", "Strait of Malacca", (3.86, -1.33), "SEA", ("AND", "SIN")),
-    ("hormuz", "Strait of Hormuz", (.69, .235), "MEA", ("HRN", "HOR")),
-    ("suezBab", "Suez and the Red Sea", (-.10, -.06), "AFR", ("SUZ", "BAB")),
-    ("panama", "Panama Canal", (-4.03, -.705), "LAC.north", ("PAN", "CTG")),
+    ("taiwanStrait", "Taiwan Strait", "TWN", ("TWS", "FUJ")),
+    ("malacca", "Strait of Malacca", "SEA", ("AND", "SIN")),
+    ("hormuz", "Strait of Hormuz", "MEA", ("HRN", "HOR")),
+    ("suezBab", "Suez and the Red Sea", "SAU", ("SUZ", "BAB")),
+    ("panama", "Panama Canal", "LAC.north", ("PAN", "COL")),
 ]
+
+
+def narrows(water, line):
+    """The place of a road with the least water beside it, or in the middle of the land it cuts."""
+    d = water.coast(line[1:-1, :2])
+    return line[1 + int(np.argmax(d)), :2]
 
 
 def straits(water, edges, states, economy):
@@ -463,10 +472,11 @@ def straits(water, edges, states, economy):
                    [("Sea trade that passes", pan["share"], "≈"), ("Oil shipped by sea", pan["oil"], "")]),
     }
     out = []
-    for k, name, at, tile, edge in STRAITS:
+    for k, name, tile, edge in STRAITS:
         says, words, rows = text[k]
-        m = np.array(at) - water.centre(water.id[tile])
-        out.append({"id": k, "name": name, "tile": water.id[tile], "u": round(float(m[0]), 3), "v": round(float(m[1]), 3), "road": names.index(edge) + 1, "says": says, "text": words,
+        i = water.id[tile]
+        m = narrows(water, edges[edge]) - water.centre(i)
+        out.append({"id": k, "name": name, "tile": i, "u": round(float(m[0]), 3), "v": round(float(m[1]), 3), "road": names.index(edge) + 1, "says": says, "text": words,
                     "rows": [{"label": l, "value": f"{sign}{v['value']:.0f}%", "share": round(v["value"] / 100, 3), **{"of": of(v)}} for l, v, sign in rows]})
     # how much of each strait's traffic passes, from when on
     out[2]["shut"] = [since, round(1 - fewer / 100, 2)]
@@ -576,7 +586,7 @@ def paths(water, economy, states, judged):
             (("USA", "EU27"), "United States and Europe", ["United States", "Europe"], europe, before("2018-01-01", "trade as before")),
             (("RUS", "EU27"), "Russia and the West", ["Russia", "The West"], russia, before("2021-01-01", "Europe buys Russia's gas")),
             (("IND", "CHN"), "India and China", ["India", "China"], india, before("2018-01-01", "trade as before"))):
-        line = spline(PATHS[a, b], .05)
+        line = trail(water, (a, b))
         near = water.coast(line)
         if near[2:-2].max() > -.05:
             print(f"  path {a}-{b} comes near land: {near[2:-2].max():+.3f}")

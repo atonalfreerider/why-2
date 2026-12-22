@@ -1,0 +1,269 @@
+#!/usr/bin/env python3
+"""Builds the app beside the project and takes pictures of it, so that a change is looked at before it is called done.
+
+    python3 Tools/look/look.py check                         compiles all scripts (half a minute, no Unity needed)
+    python3 Tools/look/look.py build [--out Builds/Look]      builds the Linux app in a mirror; the Editor may stay open on this project
+    python3 Tools/look/look.py shots LIST [--out DIR]         runs the built app through a list of pictures, on a display nobody sees
+    python3 Tools/look/look.py test [--out DIR]               the app tests itself: every view and every stop of both tours, about five minutes
+    python3 Tools/look/look.py display stop                   ends that display (it starts by itself)
+
+The mirror is a second copy of the project with a Library of its own: ~/.cache/why2-look/mirror, or $WHY_MIRROR. The very first
+build there imports everything (ten minutes and more); after that a build takes one to three. Another checkout, a worktree for
+instance, is built with --project DIR.
+
+A LIST holds one picture a line: a name, then settings ("tree mode=why wait=6"). The words are explained in Docs/FRONTIER.md,
+section "Testing"; ready lists are in Tools/look/lists. An empty line starts a new group, and every group is a run of the app of
+its own, all at the same time. A group may begin with "@1080x2160" (the size of the window: here a phone) and with
+"+-xr -xrmenu" (more arguments for the app: here the menu of the headset). Pictures, logs and a sheet with all pictures land in
+--out; what went wrong is printed. Eight groups at once are as much as 32 cores and 60 GB carry well.
+
+"test" starts four copies of the app at once (the views and the tour, of the clock's scene and of the economy's) and fails if any of
+them logs an error. "--personal" adds the scene of one's own life; it reads the owner's private story, so no picture is taken there.
+
+What this cannot see: how it moves (add "film=8,.25" to a line for eight frames), how a hand feels, and the headset itself.
+"""
+import argparse
+import glob
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+HOME = os.path.expanduser("~")
+CACHE = os.path.join(HOME, ".cache", "why2-look")
+MIRROR = os.environ.get("WHY_MIRROR") or os.path.join(CACHE, "mirror")
+RUN = os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "why-look")
+
+
+def editor(project):
+    version = re.search(r"m_EditorVersion: (\S+)", open(os.path.join(project, "ProjectSettings", "ProjectVersion.txt")).read()).group(1)
+    path = os.path.join(HOME, "Unity", "Hub", "Editor", version, "Editor", "Unity")
+    if not os.path.exists(path):
+        sys.exit(f"Unity {version} is not installed at {path}")
+    return path
+
+
+def check(args):
+    command = [sys.executable, os.path.join(ROOT, "Tools", "compile-check.py"), "--project", args.project]
+    if os.path.isdir(os.path.join(MIRROR, "Library", "ScriptAssemblies")):
+        command += ["--refs-from", MIRROR]
+    return subprocess.call(command)
+
+
+def build(args):
+    project = os.path.abspath(args.project)
+    unity = editor(project)
+    os.makedirs(MIRROR, exist_ok=True)
+    os.makedirs(os.path.join(CACHE, "logs"), exist_ok=True)
+    for part in ("Assets", "Packages", "ProjectSettings"):
+        # the social graph (Assets/StreamingAssets) is large, private to this machine and only the Economy scene reads it
+        subprocess.check_call(["rsync", "-a", "--delete", "--exclude", "StreamingAssets/", f"{project}/{part}/", f"{MIRROR}/{part}/"])
+    log = os.path.join(CACHE, "logs", "build.log")
+    print(f"building {project} in {MIRROR} (log: {log}) ...", flush=True)
+    began = time.time()
+    subprocess.call([unity, "-batchmode", "-quit", "-projectPath", MIRROR, "-buildTarget", "Linux64",
+                     "-executeMethod", "Why.EditorTools.DesktopBuild.BuildLinuxFromCommandLine", "-logFile", log])
+    text = open(log, encoding="utf-8", errors="replace").read()
+    for line in sorted(set(re.findall(r"^.*(?:error CS\d+|Shader error in 'Why|Shader warning in 'Why).*$", text, re.M)))[:20]:
+        print("  " + line[:220])
+    if "desktop build Succeeded" not in text:
+        sys.exit("the build failed; read the log")
+    if "Shader error in 'Why" in text:
+        sys.exit("a shader does not compile: what it draws is missing or pink. The compile check cannot see that, only a build can.")
+    out = os.path.join(ROOT, args.out)
+    # Builds/Linux in the project is the owner's own; this only ever writes where it is told to
+    os.makedirs(out, exist_ok=True)
+    subprocess.check_call(["rsync", "-a", "--delete", f"{MIRROR}/Builds/Linux/", out + "/"])
+    print(f"built in {time.time() - began:.0f} s: {os.path.join(out, 'why.x86_64')}")
+    return 0
+
+
+def display(stop=False):
+    """A desktop without a screen, so that windows of a test never open where somebody works. Gives back what the app needs to find it."""
+    pid_file, env_file = os.path.join(RUN, "pid"), os.path.join(RUN, "env")
+
+    def alive():
+        try:
+            pid = int(open(pid_file).read())
+            return pid if b"gnome-shell" in open(f"/proc/{pid}/cmdline", "rb").read() else None
+        except (OSError, ValueError):
+            return None
+
+    if stop:
+        if alive():
+            subprocess.call(["pkill", "-TERM", "-P", str(alive())])
+            os.kill(alive() or 0, 15) if alive() else None
+        shutil.rmtree(RUN, ignore_errors=True)
+        return None
+    if not alive() or not os.path.exists(env_file):
+        os.makedirs(RUN, exist_ok=True)
+        keys = lambda: set(glob.glob(os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), ".mutter-Xwaylandauth.*")))
+        before, log = keys(), os.path.join(RUN, "log")
+        with open(log, "w") as out:
+            shell = subprocess.Popen(["dbus-run-session", "--", "gnome-shell", "--headless", "--wayland", "--virtual-monitor", "1920x1080@60",
+                                      "--wayland-display=wayland-why-look"], stdout=out, stderr=out, stdin=subprocess.DEVNULL, start_new_session=True)
+        open(pid_file, "w").write(str(shell.pid))
+        for _ in range(60):
+            time.sleep(0.5)
+            shown, new = re.search(r"public X11 display (:\d+)", open(log).read()), keys() - before
+            if shown and new:
+                open(env_file, "w").write(f"{shown.group(1)}\n{max(new, key=os.path.getmtime)}\n")
+                break
+        else:
+            sys.exit(f"no display came up; read {log}. It needs gnome-shell 46 or newer.")
+    name, key = open(env_file).read().split("\n")[:2]
+    env = dict(os.environ, DISPLAY=name, XAUTHORITY=key, XDG_CONFIG_HOME=os.path.join(CACHE, "config"))
+    env.pop("WAYLAND_DISPLAY", None)
+    os.makedirs(env["XDG_CONFIG_HOME"], exist_ok=True)
+    return env
+
+
+def built(args):
+    player = os.path.abspath(args.player or os.path.join(ROOT, args.build, "why.x86_64"))
+    if not os.path.exists(player):
+        sys.exit(f"{player} is not there: build first")
+    return player
+
+
+def test(args):
+    player, out = built(args), os.path.abspath(args.out or os.path.join(ROOT, "Captures", "look", "test"))
+    env, runs = display(), {
+        "why-views": ["-smokescene", "why", "-smokenotour"], "why-tour": ["-smokescene", "why", "-smokeonly", "none", "-smoketour"],
+        "economy-views": ["-smokescene", "economy", "-smokenotour"], "economy-tour": ["-smokescene", "economy", "-smokeonly", "none", "-smoketour"]}
+    if args.personal:
+        runs["personal"] = ["-smokescene", "personal"]
+    started, end, bad = [], time.time() + args.limit, 0
+    for name, more in runs.items():
+        own = os.path.join(out, name)
+        shutil.rmtree(own, ignore_errors=True)
+        os.makedirs(own)
+        # the owner's private life is on the screen in the personal scene: it is tested, never photographed
+        pictures = [] if name == "personal" else ["-screenshots", own]
+        started.append((name, own, time.time(), subprocess.Popen(
+            [player, "-logFile", os.path.join(own, "player.log"), "-screen-width", "1600", "-screen-height", "900", "-screen-fullscreen", "0", "-smoketest", *pictures, *more],
+            env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)))
+    for name, own, began, run in started:
+        try:
+            code = run.wait(max(1, end - time.time()))
+        except subprocess.TimeoutExpired:
+            run.kill()
+            run.wait()
+            code = "out of time"
+        log = open(os.path.join(own, "player.log"), encoding="utf-8", errors="replace").read()
+        wrong = sorted(set(re.findall(r"^(?:.*Exception.*|\[Why\] smoke problem.*)$", log, re.M)))
+        print(f"{name}: exit {code}, {len(glob.glob(os.path.join(own, '*.png')))} pictures, {len(wrong)} problems", flush=True)
+        for line in wrong[:12]:
+            print("   " + line[:220])
+        bad += len(wrong) + (code != 0)
+    print(f"pictures and logs: {out}")
+    return 1 if bad else 0
+
+
+def shots(args):
+    player = built(args)
+    out = os.path.abspath(args.out or os.path.join(ROOT, "Captures", "look", os.path.splitext(os.path.basename(args.list))[0]))
+    os.makedirs(out, exist_ok=True)
+    for old in glob.glob(os.path.join(out, "fr-*.png")) + glob.glob(os.path.join(out, "player-*.log")):
+        os.remove(old)
+    env, runs = display(), []
+    groups = [g for g in re.split(r"\n\s*\n", open(args.list, encoding="utf-8").read()) if g.strip()]
+    for k, group in enumerate(groups, 1):
+        lines = [l for l in group.strip().split("\n") if not l.startswith("#")]
+        size, more = "1920x1080", []
+        if lines and lines[0].startswith("@"):
+            size = lines.pop(0)[1:].strip()
+        if lines and lines[0].startswith("+"):
+            more = lines.pop(0)[1:].split()
+        if not lines:
+            continue
+        own = os.path.join(out, f".run{k}")
+        shutil.rmtree(own, ignore_errors=True)
+        os.makedirs(own)
+        listed = os.path.join(own, "shots.txt")
+        open(listed, "w").write("\n".join(lines) + "\n")
+        wide, high = size.split("x")
+        # a player that a test starts never reads the owner's private life story: the Personal scene is not part of these lists
+        runs.append((k, own, subprocess.Popen(
+            [player, "-logFile", os.path.join(out, f"player-{k}.log"), "-screen-width", wide, "-screen-height", high, "-screen-fullscreen", "0",
+             "-smoketest", "-screenshots", own, "-smokeonly", "none", "-smokescene", "why", "-smokeextra", "frontier-shots", "-frshots", listed, *more],
+            env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)))
+    end, bad = time.time() + args.limit, 0
+    for k, own, run in runs:
+        try:
+            code = run.wait(max(1, end - time.time()))
+        except subprocess.TimeoutExpired:
+            run.kill()
+            run.wait()
+            code = "out of time"
+        for picture in glob.glob(os.path.join(own, "*.png")):
+            shutil.move(picture, os.path.join(out, os.path.basename(picture)))
+        shutil.rmtree(own, ignore_errors=True)
+        log = open(os.path.join(out, f"player-{k}.log"), encoding="utf-8", errors="replace").read()
+        wrong = sorted(set(re.findall(r"^(?:.*Exception.*|\[Why\] smoke problem.*)$", log, re.M)))
+        slow = [float(m) for m in re.findall(r"frontier shots: '[^']+' ([\d.]+) ms a frame", log)]
+        loaded = re.search(r"graph loaded in ([\d.]+) s", log)
+        print(f"group {k}: exit {code}, loaded in {loaded.group(1) if loaded else '?'} s, slowest frame {max(slow) if slow else 0:.1f} ms, {len(wrong)} problems")
+        for line in wrong[:8]:
+            print("   " + line[:200])
+        bad += len(wrong) + (code != 0)
+    pictures = sorted(glob.glob(os.path.join(out, "fr-*.png")), key=os.path.getmtime)
+    print(f"{len(pictures)} pictures in {out}")
+    if pictures:
+        sheet(pictures, os.path.join(out, "sheet.jpg"), args.wide, args.columns)
+    return 1 if bad else 0
+
+
+def sheet(pictures, path, wide, columns):
+    from PIL import Image, ImageDraw
+    small = []
+    for p in pictures:
+        im = Image.open(p).convert("RGB")
+        im = im.resize((wide, max(1, im.height * wide // im.width)), Image.LANCZOS)
+        name, pen = os.path.basename(p)[3:-4], ImageDraw.Draw(im)
+        pen.rectangle([0, im.height - 14, 8 + 6 * len(name), im.height], fill=(0, 0, 0))
+        pen.text((3, im.height - 13), name, fill=(255, 230, 120))
+        small.append(im)
+    high = max(i.height for i in small)
+    whole = Image.new("RGB", (columns * (wide + 4), (len(small) + columns - 1) // columns * (high + 4)), (40, 40, 40))
+    for k, im in enumerate(small):
+        whole.paste(im, (k % columns * (wide + 4), k // columns * (high + 4)))
+    whole.save(path, quality=88)
+    print(f"all of them on one sheet: {path}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    what = parser.add_subparsers(dest="what", required=True)
+    for name in ("check", "build"):
+        one = what.add_parser(name)
+        one.add_argument("--project", default=ROOT)
+        if name == "build":
+            one.add_argument("--out", default="Builds/Look")
+    one = what.add_parser("shots")
+    one.add_argument("list")
+    one.add_argument("--out")
+    one.add_argument("--build", default="Builds/Look", help="the folder of the built app")
+    one.add_argument("--player", help="another built app, by its path")
+    one.add_argument("--limit", type=float, default=240, help="seconds until runs that hang are ended")
+    one.add_argument("--wide", type=int, default=640, help="how wide each picture is on the sheet")
+    one.add_argument("--columns", type=int, default=3)
+    one = what.add_parser("test")
+    one.add_argument("--out")
+    one.add_argument("--build", default="Builds/Look", help="the folder of the built app")
+    one.add_argument("--player", help="another built app, by its path")
+    one.add_argument("--limit", type=float, default=600, help="seconds until runs that hang are ended")
+    one.add_argument("--personal", action="store_true", help="the scene of one's own life too, without pictures")
+    one = what.add_parser("display")
+    one.add_argument("do", choices=("start", "stop"))
+    args = parser.parse_args()
+    if args.what == "display":
+        display(args.do == "stop")
+        return 0
+    return {"check": check, "build": build, "shots": shots, "test": test}[args.what](args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

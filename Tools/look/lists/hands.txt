@@ -1,0 +1,36 @@
+a0 arrive=1 view=frontier wait=1.2
+a1 wait=2.6
+a2 wait=4
+w01 key=T wait=7
+w02 key=RightArrow wait=8
+w03 key=RightArrow wait=8
+w04 key=RightArrow wait=9
+w05 key=RightArrow wait=9
+w06 key=RightArrow wait=9
+w07 key=RightArrow wait=9
+w08 key=RightArrow wait=9
+w09 key=RightArrow wait=9
+w10 key=RightArrow wait=9
+w11 key=RightArrow wait=14
+w12 key=RightArrow wait=14
+w13 key=RightArrow wait=9
+w14 key=RightArrow wait=5
+
+h0 view=overview wait=3
+h1 key=C wait=3
+h2 key=Escape wait=1
+h3 key=H wait=2
+h4 key=H then=1 wait=1
+h5 key=Tab then=6 wait=4
+h6 key=H wait=2
+h7 key=H then=1 wait=1
+h8 key=Slash type=electricity then=2 wait=2
+h9 key=Enter then=4 wait=4
+h10 key=Escape then=3 wait=3
+h11 key=Tab then=5 wait=3
+
++-xr -xrmenu
+x0 view=frontier wait=4
+x1 mode=why wait=6
+x2 lens=power wait=4
+x3 mode=next wait=6

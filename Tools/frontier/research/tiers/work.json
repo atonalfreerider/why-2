@@ -1,0 +1,3689 @@
+{
+ "asOf": "2026-12-21",
+ "sections": [
+  {
+   "id": "A",
+   "name": "farming, forestry, fishing"
+  },
+  {
+   "id": "B",
+   "name": "mining, oil and gas"
+  },
+  {
+   "id": "C",
+   "name": "making things in factories and workshops"
+  },
+  {
+   "id": "D",
+   "name": "electricity, gas and heat supply"
+  },
+  {
+   "id": "E",
+   "name": "water, sewage and waste"
+  },
+  {
+   "id": "F",
+   "name": "building"
+  },
+  {
+   "id": "G",
+   "name": "shops, trade and car repair"
+  },
+  {
+   "id": "H",
+   "name": "transport, storage and post"
+  },
+  {
+   "id": "I",
+   "name": "hotels, restaurants and cafes"
+  },
+  {
+   "id": "J",
+   "name": "information: software, telecoms, media"
+  },
+  {
+   "id": "K",
+   "name": "banking and insurance"
+  },
+  {
+   "id": "L",
+   "name": "selling, renting and running property"
+  },
+  {
+   "id": "M",
+   "name": "science, law, engineering, design and other expert work"
+  },
+  {
+   "id": "N",
+   "name": "office support: cleaning, security, hiring, rentals, travel"
+  },
+  {
+   "id": "O",
+   "name": "government and defence"
+  },
+  {
+   "id": "P",
+   "name": "teaching"
+  },
+  {
+   "id": "Q",
+   "name": "health and care"
+  },
+  {
+   "id": "R",
+   "name": "arts, sport and play"
+  },
+  {
+   "id": "S",
+   "name": "other services: hairdressers, small repairs, clubs, churches"
+  },
+  {
+   "id": "T",
+   "name": "work in private homes, and goods made at home for own use"
+  },
+  {
+   "id": "U",
+   "name": "embassies and international bodies"
+  }
+ ],
+ "zones": [
+  {
+   "id": "CAN",
+   "employed": 20.47,
+   "employedYear": 2025,
+   "broad": {
+    "years": [
+     1980,
+     1985,
+     1990,
+     1995,
+     2000,
+     2005,
+     2010,
+     2015,
+     2020,
+     2025
+    ],
+    "farming": [
+     0.0541,
+     0.051,
+     0.042,
+     0.0384,
+     0.0307,
+     0.0253,
+     0.0205,
+     0.0191,
+     0.018,
+     0.0127
+    ],
+    "industry": [
+     0.2853,
+     0.254,
+     0.25,
+     0.227,
+     0.232,
+     0.2271,
+     0.2037,
+     0.2013,
+     0.1951,
+     0.1897
+    ],
+    "services": [
+     0.6606,
+     0.695,
+     0.708,
+     0.7346,
+     0.7373,
+     0.7476,
+     0.7758,
+     0.7796,
+     0.7869,
+     0.7976
+    ]
+   },
+   "broadBasis": [
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured"
+   ],
+   "broadCover": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "broadAsPrinted": {
+    "years": [
+     1980,
+     1985,
+     1990
+    ],
+    "farming": [
+     0.0541,
+     0.051,
+     0.042
+    ],
+    "industry": [
+     0.2853,
+     0.254,
+     0.25
+    ],
+    "services": [
+     0.6606,
+     0.695,
+     0.708
+    ]
+   },
+   "fine": {
+    "year": 2025,
+    "shares": {
+     "A": 0.01273,
+     "B": 0.0133,
+     "C": 0.08929,
+     "D": 0.00693,
+     "E": 0.00291,
+     "F": 0.07723,
+     "G": 0.15546,
+     "H": 0.0515,
+     "I": 0.05595,
+     "J": 0.05126,
+     "K": 0.05171,
+     "L": 0.01551,
+     "M": 0.0658,
+     "N": 0.03619,
+     "O": 0.05939,
+     "P": 0.07573,
+     "Q": 0.13772,
+     "R": 0.01898,
+     "S": 0.0185,
+     "T": 0.00391,
+     "U": null
+    }
+   },
+   "fineBasis": "measured",
+   "fineCover": 1.0,
+   "how": "1980 to 1990: the country's own surveys, as kept in older editions of the World Bank's tables. 1995 to 2025: Canada's own Labour Force Survey, in the international sections as Statistics Canada sends them to the OECD, plus waste (0.1 to 0.2 in 100, from Canada's table of jobs). Sections: the same survey for 2025. Farming, mining, factories, power and water, building, trade with repairs, teaching and health are as sent to the OECD; transport, hotels, finance and government as Statistics Canada prints them. The mixed groups (information with culture, experts with computer services, property with renting, support with waste, other services with private homes, power with water) are divided by the number of jobs in each in 2024. Forty thousand people whom the conversion moves out of farming, building and teaching are put under support services (assumed, 0.2 in 100). People who work for international bodies are counted inside government, so U is null. People at work: the ILO's number, so that all lands are counted alike; the official count is 21.0 million.",
+   "sources": [
+    {
+     "name": "ILOSTAT, employment by sex and economic activity, ILO modelled estimates, November 2026 edition",
+     "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_2EMP_SEX_ECO_NB_A",
+     "date": "2026-12-04"
+    },
+    {
+     "name": "World Bank, World Development Indicators archive, employment by sector from national surveys (editions 2005, 2008, 2011, 2014 and 2016)",
+     "url": "https://api.worldbank.org/v2/sources/57/country/all/series/SL.AGR.EMPL.ZS/time/YR1980/version/201604?format=json",
+     "date": "2016-04"
+    },
+    {
+     "name": "Statistics Canada, table 14-10-0023: Labour force characteristics by industry, annual",
+     "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410002301",
+     "date": "read 2026-12-21"
+    },
+    {
+     "name": "Statistics Canada, table 36-10-0489: number of jobs by detailed industry, 2024",
+     "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610048901",
+     "date": "2025-07-07"
+    },
+    {
+     "name": "OECD, employment by activity (ISIC rev. 4), as sent in by the statistics offices",
+     "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_ALFS@DF_ALFS_EMP_ISIC/USA+CAN+MEX........?startPeriod=1980&dimensionAtObservation=AllDimensions",
+     "date": "read 2026-12-21"
+    }
+   ]
+  },
+  {
+   "id": "USA",
+   "employed": 169.83,
+   "employedYear": 2025,
+   "broad": {
+    "years": [
+     1980,
+     1985,
+     1990,
+     1995,
+     2000,
+     2005,
+     2010,
+     2015,
+     2020,
+     2025
+    ],
+    "farming": [
+     0.036,
+     0.031,
+     0.029,
+     0.0274,
+     0.0226,
+     0.0169,
+     0.0174,
+     0.0178,
+     0.0175,
+     0.0136
+    ],
+    "industry": [
+     0.3077,
+     0.283,
+     0.264,
+     0.2332,
+     0.2256,
+     0.2201,
+     0.1937,
+     0.1969,
+     0.1953,
+     0.185
+    ],
+    "services": [
+     0.6563,
+     0.686,
+     0.707,
+     0.7394,
+     0.7518,
+     0.763,
+     0.7889,
+     0.7853,
+     0.7872,
+     0.8014
+    ]
+   },
+   "broadBasis": [
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured"
+   ],
+   "broadCover": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "broadAsPrinted": {
+    "years": [
+     1980,
+     1985,
+     1990
+    ],
+    "farming": [
+     0.036,
+     0.031,
+     0.029
+    ],
+    "industry": [
+     0.3077,
+     0.283,
+     0.264
+    ],
+    "services": [
+     0.6563,
+     0.686,
+     0.707
+    ]
+   },
+   "fine": {
+    "year": 2025,
+    "shares": {
+     "A": 0.01361,
+     "B": 0.00325,
+     "C": 0.09457,
+     "D": 0.0072,
+     "E": 0.00585,
+     "F": 0.07414,
+     "G": 0.13034,
+     "H": 0.05272,
+     "I": 0.06411,
+     "J": 0.04277,
+     "K": 0.04891,
+     "L": 0.01727,
+     "M": 0.06315,
+     "N": 0.04384,
+     "O": 0.04859,
+     "P": 0.08829,
+     "Q": 0.14383,
+     "R": 0.02246,
+     "S": 0.03155,
+     "T": 0.00355,
+     "U": null
+    }
+   },
+   "fineBasis": "measured",
+   "fineCover": 1.0,
+   "how": "1980 to 1990: the country's own surveys, as kept in older editions of the World Bank's tables. 1995 to 2020: the ILO's modelled estimates of November 2026, which are built on national surveys. 2025 and the sections: the official American table of 2025 (163.5 million people at work; the mean of eleven months, because nobody counted in October), moved line by line to the international sections: car repair and car washes to trade, repair of machines to factories, computer services to information, libraries to culture, head offices to experts, renting things out to support services, waste to water and waste. People who work for international bodies are counted inside government there, so U is null. The official count lies 0.2 in 100 lower in farming and 0.5 lower in industry than the ILO's line, so the last step of the line is that much too steep. People at work: the ILO's number, 169.8 million, is used so that all lands are counted alike; the official count leaves out soldiers.",
+   "sources": [
+    {
+     "name": "ILOSTAT, employment by sex and economic activity, ILO modelled estimates, November 2026 edition",
+     "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_2EMP_SEX_ECO_NB_A",
+     "date": "2026-12-04"
+    },
+    {
+     "name": "World Bank, World Development Indicators archive, employment by sector from national surveys (editions 2005, 2008, 2011, 2014 and 2016)",
+     "url": "https://api.worldbank.org/v2/sources/57/country/all/series/SL.AGR.EMPL.ZS/time/YR1980/version/201604?format=json",
+     "date": "2016-04"
+    },
+    {
+     "name": "U.S. Bureau of Labor Statistics, Current Population Survey, table 18b: employed people by detailed industry, annual averages 2025",
+     "url": "https://www.bls.gov/cps/cpsaat18b.htm",
+     "date": "2026-02-20"
+    }
+   ]
+  },
+  {
+   "id": "MEX",
+   "employed": 60.37,
+   "employedYear": 2025,
+   "broad": {
+    "years": [
+     1980,
+     1985,
+     1990,
+     1995,
+     2000,
+     2005,
+     2010,
+     2015,
+     2020,
+     2025
+    ],
+    "farming": [
+     0.3632,
+     0.3216,
+     0.2696,
+     0.2334,
+     0.1734,
+     0.1489,
+     0.1389,
+     0.134,
+     0.1238,
+     0.1064
+    ],
+    "industry": [
+     0.29,
+     0.265,
+     0.2324,
+     0.2035,
+     0.2551,
+     0.259,
+     0.2435,
+     0.2511,
+     0.2556,
+     0.2522
+    ],
+    "services": [
+     0.3468,
+     0.4134,
+     0.498,
+     0.5631,
+     0.5715,
+     0.5921,
+     0.6176,
+     0.6149,
+     0.6206,
+     0.6414
+    ]
+   },
+   "broadBasis": [
+    "assumed",
+    "assumed",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured"
+   ],
+   "broadCover": [
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "broadAsPrinted": {
+    "years": [
+     1980,
+     1985,
+     1990
+    ],
+    "farming": [
+     0.3632,
+     0.3216,
+     0.2696
+    ],
+    "industry": [
+     0.29,
+     0.265,
+     0.2324
+    ],
+    "services": [
+     0.3468,
+     0.4134,
+     0.498
+    ]
+   },
+   "fine": {
+    "year": 2025,
+    "shares": {
+     "A": 0.10644,
+     "B": 0.00335,
+     "C": 0.16232,
+     "D": 0.00157,
+     "E": 0.00621,
+     "F": 0.07879,
+     "G": 0.19996,
+     "H": 0.05194,
+     "I": 0.08311,
+     "J": 0.00693,
+     "K": 0.01118,
+     "L": 0.00693,
+     "M": 0.02998,
+     "N": 0.02884,
+     "O": 0.03734,
+     "P": 0.04837,
+     "Q": 0.03429,
+     "R": 0.00894,
+     "S": 0.05475,
+     "T": 0.0386,
+     "U": 0.00016
+    }
+   },
+   "fineBasis": "measured",
+   "fineCover": 1.0,
+   "how": "1980 and 1985: ILO estimates of the labour force (assumed), because the census of 1980 left 29 in 100 workers without an industry. 1990: the survey of 1991. 1995 and 2000: the ILO's modelled estimates of November 2026, which are built on national surveys. 2005 to 2025: Mexico's own survey (INEGI, ENOE), in the international sections as Mexico sends them to the OECD; the survey stopped for some months of 2020, so that year is the mean of 2019 and 2021. Sections: the same survey, mean of the four quarters of 2025. Mining and power are printed as one group with water (0.7 in 100) and divided as in 2024; teaching and health (8.3 in 100 together) as in the ILO's copy of the survey. People whose work is not known (0.7 in 100) are left out. Car repair sits under other services, where Mexico counts it. People at work: the ILO's number, so that all lands are counted alike; the official count is 59.4 million.",
+   "sources": [
+    {
+     "name": "ILOSTAT, employment by sex and economic activity, ILO modelled estimates, November 2026 edition",
+     "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_2EMP_SEX_ECO_NB_A",
+     "date": "2026-12-04"
+    },
+    {
+     "name": "World Bank, World Development Indicators archive, employment by sector from national surveys (editions 2005, 2008, 2011, 2014 and 2016)",
+     "url": "https://api.worldbank.org/v2/sources/57/country/all/series/SL.AGR.EMPL.ZS/time/YR1980/version/201604?format=json",
+     "date": "2016-04"
+    },
+    {
+     "name": "World Bank, World Development Indicators archive, edition April 1999, ILO estimate of the labour force in farming and its size",
+     "url": "https://api.worldbank.org/v2/sources/57/country/all/series/SL.AGR.TOTL.ZS/time/YR1980/version/199904?format=json",
+     "date": "1999-04"
+    },
+    {
+     "name": "World Bank, World Development Report 1996, Table 4, labour force in farming and industry 1980 and 1990 (copy)",
+     "url": "https://m.rrojasdatabank.info/foa111.htm",
+     "date": "1996"
+    },
+    {
+     "name": "OECD, employment by activity (ISIC rev. 4), as sent in by the statistics offices",
+     "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_ALFS@DF_ALFS_EMP_ISIC/USA+CAN+MEX........?startPeriod=1980&dimensionAtObservation=AllDimensions",
+     "date": "read 2026-12-21"
+    },
+    {
+     "name": "INEGI, Encuesta Nacional de Ocupacion y Empleo, first quarter of 2025, table 2",
+     "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/enoe/enoe2025_05.pdf",
+     "date": "2025-05"
+    },
+    {
+     "name": "INEGI, Encuesta Nacional de Ocupacion y Empleo, second quarter of 2025, table 2",
+     "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/enoe/enoe2025_08.pdf",
+     "date": "2025-08"
+    },
+    {
+     "name": "INEGI, Encuesta Nacional de Ocupacion y Empleo, third quarter of 2025, table 2",
+     "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/enoe/enoe2025_11.pdf",
+     "date": "2025-11"
+    },
+    {
+     "name": "INEGI, Encuesta Nacional de Ocupacion y Empleo, fourth quarter of 2025, table 2",
+     "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/enoe/enoe2026_02.pdf",
+     "date": "2026-02-24"
+    },
+    {
+     "name": "ILOSTAT, employment by sex and economic activity, national surveys and censuses (only for the split between teaching and health)",
+     "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_ECO_NB_A",
+     "date": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "id": "LAC",
+   "employed": 150.39,
+   "employedYear": 2025,
+   "broad": {
+    "years": [
+     1980,
+     1985,
+     1990,
+     1995,
+     2000,
+     2005,
+     2010,
+     2015,
+     2020,
+     2025
+    ],
+    "farming": [
+     0.2715,
+     0.256,
+     0.2332,
+     0.2203,
+     0.2135,
+     0.2022,
+     0.1841,
+     0.1686,
+     0.1818,
+     0.1579
+    ],
+    "industry": [
+     0.2369,
+     0.2284,
+     0.2307,
+     0.221,
+     0.2046,
+     0.2006,
+     0.1999,
+     0.1995,
+     0.1875,
+     0.1938
+    ],
+    "services": [
+     0.4916,
+     0.5156,
+     0.5361,
+     0.5587,
+     0.5819,
+     0.5972,
+     0.616,
+     0.6319,
+     0.6307,
+     0.6483
+    ]
+   },
+   "broadBasis": [
+    "assumed",
+    "assumed",
+    "assumed",
+    "assumed",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured"
+   ],
+   "broadCover": [
+    0.21,
+    0.21,
+    0.26,
+    0.42,
+    0.75,
+    0.92,
+    0.9,
+    0.88,
+    0.85,
+    0.83
+   ],
+   "broadAsPrinted": {
+    "years": [
+     1980,
+     1985,
+     1990
+    ],
+    "farming": [
+     0.3124,
+     0.2963,
+     0.2768
+    ],
+    "industry": [
+     0.2365,
+     0.2296,
+     0.2285
+    ],
+    "services": [
+     0.4511,
+     0.4741,
+     0.4947
+    ]
+   },
+   "fine": {
+    "year": 2025,
+    "shares": {
+     "A": 0.15787,
+     "B": 0.00866,
+     "C": 0.10314,
+     "D": 0.00328,
+     "E": 0.00583,
+     "F": 0.07289,
+     "G": 0.18291,
+     "H": 0.06277,
+     "I": 0.06371,
+     "J": 0.01332,
+     "K": 0.01559,
+     "L": 0.01022,
+     "M": 0.0239,
+     "N": 0.03325,
+     "O": 0.04983,
+     "P": 0.05415,
+     "Q": 0.04919,
+     "R": 0.01255,
+     "S": 0.03799,
+     "T": 0.03818,
+     "U": 0.00077
+    }
+   },
+   "fineBasis": "measured",
+   "fineCover": 0.83,
+   "how": "1980 to 1990: each country's own count where there was a national one (35, 35 and 46 in 100 workers), else the ILO's estimate of the labour force. The old counts and the ILO's series of today do not meet in 1991, because the ILO has restated the 1990s to fit today's surveys, which mostly find fewer farm workers. So the old numbers are moved, country by country, by the step found where both exist (done in log-odds, so that no share can leave 0 to 1). The numbers as they were printed are in broadAsPrinted. 1995 to 2025: the ILO's modelled estimates of November 2026, which are built on national surveys, added up over the members by the number of people at work. Sections: the same ILO estimates for 2025. 64 in 100 of the land's workers live in countries where they equal the newest national survey to within 1 in 100. Eleven small Caribbean places have no ILO estimate: Antigua and Barbuda, Aruba, Bermuda, the Cayman Islands, Curacao, Dominica, Grenada, Saint Kitts and Nevis, Sint Maarten, Turks and Caicos and the British Virgin Islands. They take their own last survey, and what is missing from Barbados, Saint Lucia, the Bahamas, Curacao or the Cayman Islands (assumed). They, Saint Lucia and Saint Vincent, together fewer than 1 in 100 workers, are missing before 1995.",
+   "sources": [
+    {
+     "name": "ILOSTAT, employment by sex and economic activity, ILO modelled estimates, November 2026 edition",
+     "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_2EMP_SEX_ECO_NB_A",
+     "date": "2026-12-04"
+    },
+    {
+     "name": "ILOSTAT, employment by sex and economic activity, national surveys and censuses",
+     "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_ECO_NB_A",
+     "date": "2026-12-19"
+    },
+    {
+     "name": "World Bank, World Development Indicators, population (used only to fill holes)",
+     "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&date=1978:2025&per_page=20000",
+     "date": "2026-12-16"
+    },
+    {
+     "name": "World Bank, World Development Indicators archive, employment by sector from national surveys (editions 2005, 2008, 2011, 2014 and 2016)",
+     "url": "https://api.worldbank.org/v2/sources/57/country/all/series/SL.AGR.EMPL.ZS/time/YR1980/version/201604?format=json",
+     "date": "2016-04"
+    },
+    {
+     "name": "World Bank, World Development Indicators archive, edition April 1999, ILO estimate of the labour force in farming and its size",
+     "url": "https://api.worldbank.org/v2/sources/57/country/all/series/SL.AGR.TOTL.ZS/time/YR1980/version/199904?format=json",
+     "date": "1999-04"
+    },
+    {
+     "name": "World Bank, World Development Report 1996, Table 4, labour force in farming and industry 1980 and 1990 (copy)",
+     "url": "https://m.rrojasdatabank.info/foa111.htm",
+     "date": "1996"
+    }
+   ]
+  },
+  {
+   "id": "BRA",
+   "employed": 102.36,
+   "employedYear": 2025,
+   "broad": {
+    "years": [
+     1980,
+     1985,
+     1990,
+     1995,
+     2000,
+     2005,
+     2010,
+     2015,
+     2020,
+     2025
+    ],
+    "farming": [
+     0.2204,
+     0.2148,
+     0.1679,
+     0.1567,
+     0.1417,
+     0.143,
+     0.1049,
+     0.0933,
+     0.0931,
+     0.0755
+    ],
+    "industry": [
+     0.2713,
+     0.2424,
+     0.244,
+     0.2442,
+     0.2353,
+     0.2365,
+     0.2421,
+     0.2282,
+     0.2026,
+     0.2025
+    ],
+    "services": [
+     0.5083,
+     0.5428,
+     0.5881,
+     0.5991,
+     0.623,
+     0.6205,
+     0.653,
+     0.6785,
+     0.7043,
+     0.722
+    ]
+   },
+   "broadBasis": [
+    "assumed",
+    "assumed",
+    "assumed",
+    "assumed",
+    "assumed",
+    "assumed",
+    "measured",
+    "measured",
+    "measured",
+    "measured"
+   ],
+   "broadCover": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "broadAsPrinted": {
+    "years": [
+     1980,
+     1985,
+     1990
+    ],
+    "farming": [
+     0.2927,
+     0.286,
+     0.228
+    ],
+    "industry": [
+     0.2468,
+     0.221,
+     0.227
+    ],
+    "services": [
+     0.4605,
+     0.493,
+     0.545
+    ]
+   },
+   "fine": {
+    "year": 2025,
+    "shares": {
+     "A": 0.07548,
+     "B": 0.00584,
+     "C": 0.11627,
+     "D": 0.0025,
+     "E": 0.00503,
+     "F": 0.07285,
+     "G": 0.19022,
+     "H": 0.05826,
+     "I": 0.05331,
+     "J": 0.01743,
+     "K": 0.01611,
+     "L": 0.00757,
+     "M": 0.0422,
+     "N": 0.04208,
+     "O": 0.05148,
+     "P": 0.06525,
+     "Q": 0.06876,
+     "R": 0.0118,
+     "S": 0.04206,
+     "T": 0.05545,
+     "U": 5e-05
+    }
+   },
+   "fineBasis": "measured",
+   "fineCover": 1.0,
+   "how": "1980 to 1990: national household surveys. They counted 29, 29 and 23 in 100 in farming. Since 2012 Brazil has a new survey that finds far fewer farm workers, and the ILO has restated the past to fit it. So the old numbers are moved by the step between the survey of 1990 and the ILO's 1991 (done in log-odds, so that no share can leave 0 to 1); as printed they are in broadAsPrinted. 1995 to 2025: the ILO's modelled estimates of November 2026, which are built on national surveys. For 1995 the survey of the time said 26 in 100 in farming, the ILO now says 16: that is why Brazil is marked assumed up to 2005. Sections: the same ILO estimates for 2025, which equal the newest national survey to within 1 in 100 workers.",
+   "sources": [
+    {
+     "name": "ILOSTAT, employment by sex and economic activity, ILO modelled estimates, November 2026 edition",
+     "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_2EMP_SEX_ECO_NB_A",
+     "date": "2026-12-04"
+    },
+    {
+     "name": "ILOSTAT, employment by sex and economic activity, national surveys and censuses",
+     "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_ECO_NB_A",
+     "date": "2026-12-19"
+    },
+    {
+     "name": "World Bank, World Development Indicators archive, employment by sector from national surveys (editions 2005, 2008, 2011, 2014 and 2016)",
+     "url": "https://api.worldbank.org/v2/sources/57/country/all/series/SL.AGR.EMPL.ZS/time/YR1980/version/201604?format=json",
+     "date": "2016-04"
+    }
+   ]
+  },
+  {
+   "id": "GBR",
+   "employed": 34.19,
+   "employedYear": 2025,
+   "broad": {
+    "years": [
+     1980,
+     1985,
+     1990,
+     1995,
+     2000,
+     2005,
+     2010,
+     2015,
+     2020,
+     2025
+    ],
+    "farming": [
+     0.0263,
+     0.0254,
+     0.0211,
+     0.0206,
+     0.0158,
+     0.0137,
+     0.0122,
+     0.0114,
+     0.0098,
+     0.0085
+    ],
+    "industry": [
+     0.3769,
+     0.3164,
+     0.3253,
+     0.274,
+     0.256,
+     0.225,
+     0.1919,
+     0.1864,
+     0.1719,
+     0.1564
+    ],
+    "services": [
+     0.5968,
+     0.6582,
+     0.6536,
+     0.7054,
+     0.7282,
+     0.7613,
+     0.7959,
+     0.8022,
+     0.8183,
+     0.8351
+    ]
+   },
+   "broadBasis": [
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured"
+   ],
+   "broadCover": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "broadAsPrinted": {
+    "years": [
+     1980,
+     1985,
+     1990
+    ],
+    "farming": [
+     0.0263,
+     0.0254,
+     0.0211
+    ],
+    "industry": [
+     0.3769,
+     0.3164,
+     0.3253
+    ],
+    "services": [
+     0.5968,
+     0.6582,
+     0.6536
+    ]
+   },
+   "fine": {
+    "year": 2025,
+    "shares": {
+     "A": 0.00851,
+     "B": 0.00347,
+     "C": 0.07831,
+     "D": 0.00584,
+     "E": 0.00761,
+     "F": 0.06117,
+     "G": 0.10711,
+     "H": 0.04829,
+     "I": 0.05476,
+     "J": 0.0494,
+     "K": 0.04053,
+     "L": 0.01172,
+     "M": 0.08654,
+     "N": 0.04299,
+     "O": 0.08506,
+     "P": 0.10689,
+     "Q": 0.1427,
+     "R": 0.02789,
+     "S": 0.02768,
+     "T": 0.00152,
+     "U": 0.00201
+    }
+   },
+   "fineBasis": "measured",
+   "fineCover": 1.0,
+   "how": "1980 to 1990: the country's own surveys, as kept in older editions of the World Bank's tables. 1995 to 2025: the ILO's modelled estimates of November 2026, which are built on national surveys. Sections: the same ILO estimates for 2025, which equal the newest national survey to within 1 in 100 workers.",
+   "sources": [
+    {
+     "name": "ILOSTAT, employment by sex and economic activity, ILO modelled estimates, November 2026 edition",
+     "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_2EMP_SEX_ECO_NB_A",
+     "date": "2026-12-04"
+    },
+    {
+     "name": "ILOSTAT, employment by sex and economic activity, national surveys and censuses",
+     "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_ECO_NB_A",
+     "date": "2026-12-19"
+    },
+    {
+     "name": "World Bank, World Development Indicators archive, employment by sector from national surveys (editions 2005, 2008, 2011, 2014 and 2016)",
+     "url": "https://api.worldbank.org/v2/sources/57/country/all/series/SL.AGR.EMPL.ZS/time/YR1980/version/201604?format=json",
+     "date": "2016-04"
+    }
+   ]
+  },
+  {
+   "id": "EU27",
+   "employed": 209.97,
+   "employedYear": 2025,
+   "broad": {
+    "years": [
+     1980,
+     1985,
+     1990,
+     1995,
+     2000,
+     2005,
+     2010,
+     2015,
+     2020,
+     2025
+    ],
+    "farming": [
+     0.1482,
+     0.1334,
+     0.1113,
+     0.0924,
+     0.0803,
+     0.0622,
+     0.0521,
+     0.0454,
+     0.0389,
+     0.0319
+    ],
+    "industry": [
+     0.3908,
+     0.3629,
+     0.3544,
+     0.3239,
+     0.3065,
+     0.2901,
+     0.2645,
+     0.2509,
+     0.2502,
+     0.2411
+    ],
+    "services": [
+     0.461,
+     0.5037,
+     0.5343,
+     0.5837,
+     0.6132,
+     0.6477,
+     0.6834,
+     0.7037,
+     0.7109,
+     0.727
+    ]
+   },
+   "broadBasis": [
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured"
+   ],
+   "broadCover": [
+    0.76,
+    0.76,
+    0.98,
+    0.89,
+    0.88,
+    0.92,
+    0.93,
+    0.96,
+    1.0,
+    1.0
+   ],
+   "broadAsPrinted": {
+    "years": [
+     1980,
+     1985,
+     1990
+    ],
+    "farming": [
+     0.1482,
+     0.1334,
+     0.1113
+    ],
+    "industry": [
+     0.3908,
+     0.3629,
+     0.3544
+    ],
+    "services": [
+     0.461,
+     0.5037,
+     0.5343
+    ]
+   },
+   "fine": {
+    "year": 2025,
+    "shares": {
+     "A": 0.03189,
+     "B": 0.00269,
+     "C": 0.15227,
+     "D": 0.00826,
+     "E": 0.00868,
+     "F": 0.06921,
+     "G": 0.13395,
+     "H": 0.05401,
+     "I": 0.04862,
+     "J": 0.03894,
+     "K": 0.02743,
+     "L": 0.00912,
+     "M": 0.06158,
+     "N": 0.04137,
+     "O": 0.06963,
+     "P": 0.07544,
+     "Q": 0.11424,
+     "R": 0.0177,
+     "S": 0.0254,
+     "T": 0.00869,
+     "U": 0.00088
+    }
+   },
+   "fineBasis": "measured",
+   "fineCover": 1.0,
+   "how": "1980 to 1990: national surveys of the members (three quarters of all workers in 1980 and 1985, 98 in 100 in 1990); for Germany in 1980 and 1985, east and west together, the World Bank's estimate of 1997; for the rest the ILO's estimate of the labour force; for the Baltic states the Soviet yearbook where they have no series of their own. 1995 to 2025: the ILO's modelled estimates of November 2026, which are built on national surveys, added up over the members by the number of people at work. Sections: the same ILO estimates for 2025, which equal the newest national survey to within 1 in 100 workers.",
+   "sources": [
+    {
+     "name": "ILOSTAT, employment by sex and economic activity, ILO modelled estimates, November 2026 edition",
+     "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_2EMP_SEX_ECO_NB_A",
+     "date": "2026-12-04"
+    },
+    {
+     "name": "ILOSTAT, employment by sex and economic activity, national surveys and censuses",
+     "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_ECO_NB_A",
+     "date": "2026-12-19"
+    },
+    {
+     "name": "World Bank, World Development Indicators archive, employment by sector from national surveys (editions 2005, 2008, 2011, 2014 and 2016)",
+     "url": "https://api.worldbank.org/v2/sources/57/country/all/series/SL.AGR.EMPL.ZS/time/YR1980/version/201604?format=json",
+     "date": "2016-04"
+    },
+    {
+     "name": "World Bank, World Development Indicators archive, edition April 1999, ILO estimate of the labour force in farming and its size",
+     "url": "https://api.worldbank.org/v2/sources/57/country/all/series/SL.AGR.TOTL.ZS/time/YR1980/version/199904?format=json",
+     "date": "1999-04"
+    },
+    {
+     "name": "World Bank, World Development Report 1996, Table 4, labour force in farming and industry 1980 and 1990 (copy)",
+     "url": "https://m.rrojasdatabank.info/foa111.htm",
+     "date": "1996"
+    },
+    {
+     "name": "World Bank, World Development Report 1997, Table 4 (Germany, east and west together)",
+     "url": "https://documents1.worldbank.org/curated/en/518341468315316376/txt/173000REPLACEMENT0WDR01997.txt",
+     "date": "1997-06"
+    },
+    {
+     "name": "Goskomstat USSR, Labour in the USSR (Trud v SSSR), 1988, pp. 14, 16 and 17",
+     "url": "https://istmat.org/files/uploads/22110/trud_v_sssr_1988_naselenie_i_trud._resursy.pdf",
+     "date": "1988"
+    }
+   ]
+  },
+  {
+   "id": "AFR",
+   "employed": 573.47,
+   "employedYear": 2025,
+   "broad": {
+    "years": [
+     1980,
+     1985,
+     1990,
+     1995,
+     2000,
+     2005,
+     2010,
+     2015,
+     2020,
+     2025
+    ],
+    "farming": [
+     0.6383,
+     0.6096,
+     0.5797,
+     0.5768,
+     0.5663,
+     0.5555,
+     0.5261,
+     0.5055,
+     0.4896,
+     0.4624
+    ],
+    "industry": [
+     0.1096,
+     0.1135,
+     0.1102,
+     0.1128,
+     0.1122,
+     0.1159,
+     0.1222,
+     0.1242,
+     0.1257,
+     0.1341
+    ],
+    "services": [
+     0.2521,
+     0.2769,
+     0.3101,
+     0.3104,
+     0.3215,
+     0.3286,
+     0.3517,
+     0.3703,
+     0.3847,
+     0.4035
+    ]
+   },
+   "broadBasis": [
+    "assumed",
+    "assumed",
+    "assumed",
+    "assumed",
+    "assumed",
+    "assumed",
+    "assumed",
+    "assumed",
+    "measured",
+    "measured"
+   ],
+   "broadCover": [
+    0.0,
+    0.03,
+    0.04,
+    0.12,
+    0.39,
+    0.54,
+    0.5,
+    0.65,
+    0.89,
+    0.85
+   ],
+   "broadAsPrinted": {
+    "years": [
+     1980,
+     1985,
+     1990
+    ],
+    "farming": [
+     0.6736,
+     0.6515,
+     0.6268
+    ],
+    "industry": [
+     0.1034,
+     0.1047,
+     0.1026
+    ],
+    "services": [
+     0.223,
+     0.2438,
+     0.2706
+    ]
+   },
+   "fine": {
+    "year": 2025,
+    "shares": {
+     "A": 0.46245,
+     "B": 0.00995,
+     "C": 0.07444,
+     "D": 0.00227,
+     "E": 0.00256,
+     "F": 0.0449,
+     "G": 0.147,
+     "H": 0.04555,
+     "I": 0.03222,
+     "J": 0.00506,
+     "K": 0.00594,
+     "L": 0.00204,
+     "M": 0.01218,
+     "N": 0.01446,
+     "O": 0.02284,
+     "P": 0.03488,
+     "Q": 0.01605,
+     "R": 0.00562,
+     "S": 0.03426,
+     "T": 0.02428,
+     "U": 0.00105
+    }
+   },
+   "fineBasis": "measured",
+   "fineCover": 0.86,
+   "how": "1980 to 1990: mostly ILO estimates of the labour force; only about 8, 16 and 24 in 100 workers lived in countries with a national count near the year, and few of those counts lie close to today's series. The old counts and the ILO's series of today do not meet in 1991, because the ILO has restated the 1990s to fit today's surveys, which mostly find fewer farm workers. So the old numbers are moved, country by country, by the step found where both exist (done in log-odds, so that no share can leave 0 to 1). The numbers as they were printed are in broadAsPrinted. 1995 to 2025: the ILO's modelled estimates of November 2026, which are built on national surveys, added up over the members by the number of people at work. Sections: the same ILO estimates for 2025. 54 in 100 of the land's workers live in countries where they equal the newest national survey to within 1 in 100. Nigeria, a fifth of the land's workers, has 34 in 100 in farming in its survey of 2025 and 39 in the ILO's series; with the survey the land would have 45 in 100 instead of 46. Holes (assumed): the Central African Republic from Chad, Eritrea from Ethiopia, Equatorial Guinea from its survey of 2023 (before 2015 from Gabon), Seychelles from its own surveys (before that from Mauritius), Sudan as in 2022 and South Sudan as in 2014, both scaled by population. The Central African Republic, Djibouti, Equatorial Guinea, Eritrea, Sao Tome and Principe, Seychelles and South Sudan (2 in 100 workers) are missing before 1995.",
+   "sources": [
+    {
+     "name": "ILOSTAT, employment by sex and economic activity, ILO modelled estimates, November 2026 edition",
+     "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_2EMP_SEX_ECO_NB_A",
+     "date": "2026-12-04"
+    },
+    {
+     "name": "ILOSTAT, employment by sex and economic activity, national surveys and censuses",
+     "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_ECO_NB_A",
+     "date": "2026-12-19"
+    },
+    {
+     "name": "World Bank, World Development Indicators, population (used only to fill holes)",
+     "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&date=1978:2025&per_page=20000",
+     "date": "2026-12-16"
+    },
+    {
+     "name": "World Bank, World Development Indicators archive, employment by sector from national surveys (editions 2005, 2008, 2011, 2014 and 2016)",
+     "url": "https://api.worldbank.org/v2/sources/57/country/all/series/SL.AGR.EMPL.ZS/time/YR1980/version/201604?format=json",
+     "date": "2016-04"
+    },
+    {
+     "name": "World Bank, World Development Indicators archive, edition April 1999, ILO estimate of the labour force in farming and its size",
+     "url": "https://api.worldbank.org/v2/sources/57/country/all/series/SL.AGR.TOTL.ZS/time/YR1980/version/199904?format=json",
+     "date": "1999-04"
+    },
+    {
+     "name": "World Bank, World Development Report 1996, Table 4, labour force in farming and industry 1980 and 1990 (copy)",
+     "url": "https://m.rrojasdatabank.info/foa111.htm",
+     "date": "1996"
+    }
+   ]
+  },
+  {
+   "id": "REU",
+   "employed": 113.27,
+   "employedYear": 2025,
+   "broad": {
+    "years": [
+     1980,
+     1985,
+     1990,
+     1995,
+     2000,
+     2005,
+     2010,
+     2015,
+     2020,
+     2025
+    ],
+    "farming": [
+     0.3077,
+     0.2929,
+     0.2918,
+     0.3133,
+     0.295,
+     0.2535,
+     0.233,
+     0.2112,
+     0.1893,
+     0.1701
+    ],
+    "industry": [
+     0.3245,
+     0.3129,
+     0.3146,
+     0.2405,
+     0.2347,
+     0.2388,
+     0.2386,
+     0.2358,
+     0.2352,
+     0.242
+    ],
+    "services": [
+     0.3678,
+     0.3942,
+     0.3936,
+     0.4462,
+     0.4703,
+     0.5077,
+     0.5284,
+     0.553,
+     0.5755,
+     0.5879
+    ]
+   },
+   "broadBasis": [
+    "assumed",
+    "measured",
+    "measured",
+    "assumed",
+    "assumed",
+    "measured",
+    "assumed",
+    "measured",
+    "measured",
+    "measured"
+   ],
+   "broadCover": [
+    0.24,
+    0.93,
+    0.93,
+    0.37,
+    0.49,
+    0.77,
+    0.65,
+    0.98,
+    0.98,
+    0.67
+   ],
+   "broadAsPrinted": {
+    "years": [
+     1980,
+     1985,
+     1990
+    ],
+    "farming": [
+     0.3077,
+     0.2929,
+     0.2918
+    ],
+    "industry": [
+     0.3245,
+     0.3129,
+     0.3146
+    ],
+    "services": [
+     0.3678,
+     0.3942,
+     0.3936
+    ]
+   },
+   "fine": {
+    "year": 2025,
+    "shares": {
+     "A": 0.17006,
+     "B": 0.01029,
+     "C": 0.13441,
+     "D": 0.0109,
+     "E": 0.00715,
+     "F": 0.07925,
+     "G": 0.14426,
+     "H": 0.05766,
+     "I": 0.03803,
+     "J": 0.0168,
+     "K": 0.01478,
+     "L": 0.00902,
+     "M": 0.02713,
+     "N": 0.02459,
+     "O": 0.05662,
+     "P": 0.08109,
+     "Q": 0.06687,
+     "R": 0.01051,
+     "S": 0.03637,
+     "T": 0.00396,
+     "U": 0.00025
+    }
+   },
+   "fineBasis": "measured",
+   "fineCover": 0.8,
+   "how": "1980 to 1990: official Soviet counts for the eleven former republics (1987 by republic; for 1980 and 1985 moved by the change of the whole Union, so 1980 is marked assumed; Kazakhstan's number of workers in those two years is missing in the source and is its number of 1990 scaled by population), national surveys for Turkey, Switzerland, Norway and Iceland, ILO estimates for Albania, Bosnia and North Macedonia; Serbia and Montenegro take the farming share of Yugoslavia and share out the rest like North Macedonia (assumed). These numbers are kept as printed. The step down in industry after 1990 is largely real, since Soviet industry broke down, but the ILO's numbers for 1995 and 2000 rest on later surveys and are assumed. So is 2010, because Ukraine's own count of that year has 20 in 100 in farming and the ILO's series 14. 1995 to 2025: the ILO's modelled estimates of November 2026, which are built on national surveys, added up over the members by the number of people at work. Sections: the same ILO estimates for 2025. 67 in 100 of the land's workers live in countries where they equal the newest national survey to within 1 in 100. Holes (assumed): Ukraine as in 2021, scaled by population; Kosovo from its own survey (2012 to 2024; before that from North Macedonia); Andorra from Spain, Monaco from France, Liechtenstein from Switzerland, San Marino from Italy, Gibraltar and the Isle of Man from the United Kingdom or their own last survey. Kosovo and these small states (fewer than 1 in 100 workers) are missing before 1995.",
+   "sources": [
+    {
+     "name": "ILOSTAT, employment by sex and economic activity, ILO modelled estimates, November 2026 edition",
+     "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_2EMP_SEX_ECO_NB_A",
+     "date": "2026-12-04"
+    },
+    {
+     "name": "ILOSTAT, employment by sex and economic activity, national surveys and censuses",
+     "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_ECO_NB_A",
+     "date": "2026-12-19"
+    },
+    {
+     "name": "World Bank, World Development Indicators, population (used only to fill holes)",
+     "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&date=1978:2025&per_page=20000",
+     "date": "2026-12-16"
+    },
+    {
+     "name": "World Bank, World Development Indicators archive, employment by sector from national surveys (editions 2005, 2008, 2011, 2014 and 2016)",
+     "url": "https://api.worldbank.org/v2/sources/57/country/all/series/SL.AGR.EMPL.ZS/time/YR1980/version/201604?format=json",
+     "date": "2016-04"
+    },
+    {
+     "name": "World Bank, World Development Indicators archive, edition April 1999, ILO estimate of the labour force in farming and its size",
+     "url": "https://api.worldbank.org/v2/sources/57/country/all/series/SL.AGR.TOTL.ZS/time/YR1980/version/199904?format=json",
+     "date": "1999-04"
+    },
+    {
+     "name": "World Bank, World Development Report 1996, Table 4, labour force in farming and industry 1980 and 1990 (copy)",
+     "url": "https://m.rrojasdatabank.info/foa111.htm",
+     "date": "1996"
+    },
+    {
+     "name": "Goskomstat USSR, Labour in the USSR (Trud v SSSR), 1988, pp. 14, 16 and 17",
+     "url": "https://istmat.org/files/uploads/22110/trud_v_sssr_1988_naselenie_i_trud._resursy.pdf",
+     "date": "1988"
+    },
+    {
+     "name": "Kosovo Agency of Statistics, Labour Force Survey, employment by activity 2012 to 2024",
+     "url": "https://askdata.rks-gov.net/api/v1/en/ASKdata/Labour%20market/Anketa%20e%20Fuqis%C3%AB%20Pun%C3%ABtore/Annual%20labour%20market/tab9.px",
+     "date": "2024"
+    }
+   ]
+  },
+  {
+   "id": "MEA",
+   "employed": 76.21,
+   "employedYear": 2025,
+   "broad": {
+    "years": [
+     1980,
+     1985,
+     1990,
+     1995,
+     2000,
+     2005,
+     2010,
+     2015,
+     2020,
+     2025
+    ],
+    "farming": [
+     0.311,
+     0.2753,
+     0.241,
+     0.2144,
+     0.1947,
+     0.1612,
+     0.1313,
+     0.1199,
+     0.1174,
+     0.1023
+    ],
+    "industry": [
+     0.2787,
+     0.2549,
+     0.2508,
+     0.2874,
+     0.2885,
+     0.2968,
+     0.3048,
+     0.291,
+     0.2812,
+     0.2816
+    ],
+    "services": [
+     0.4103,
+     0.4698,
+     0.5082,
+     0.4982,
+     0.5168,
+     0.542,
+     0.5639,
+     0.5891,
+     0.6014,
+     0.6161
+    ]
+   },
+   "broadBasis": [
+    "assumed",
+    "measured",
+    "measured",
+    "assumed",
+    "assumed",
+    "assumed",
+    "assumed",
+    "measured",
+    "measured",
+    "measured"
+   ],
+   "broadCover": [
+    0.2,
+    0.68,
+    0.77,
+    0.65,
+    0.24,
+    0.33,
+    0.62,
+    0.76,
+    0.83,
+    0.76
+   ],
+   "broadAsPrinted": {
+    "years": [
+     1980,
+     1985,
+     1990
+    ],
+    "farming": [
+     0.311,
+     0.2753,
+     0.241
+    ],
+    "industry": [
+     0.2787,
+     0.2549,
+     0.2508
+    ],
+    "services": [
+     0.4103,
+     0.4698,
+     0.5082
+    ]
+   },
+   "fine": {
+    "year": 2025,
+    "shares": {
+     "A": 0.10225,
+     "B": 0.00831,
+     "C": 0.11845,
+     "D": 0.00729,
+     "E": 0.00497,
+     "F": 0.14263,
+     "G": 0.16301,
+     "H": 0.08255,
+     "I": 0.02731,
+     "J": 0.01362,
+     "K": 0.01406,
+     "L": 0.0077,
+     "M": 0.02321,
+     "N": 0.03147,
+     "O": 0.083,
+     "P": 0.06268,
+     "Q": 0.03583,
+     "R": 0.00581,
+     "S": 0.02519,
+     "T": 0.03852,
+     "U": 0.00214
+    }
+   },
+   "fineBasis": "measured",
+   "fineCover": 0.76,
+   "how": "1980 to 1990: Iran from its censuses of 1976 and 1986 and its later counts; other countries from national surveys or, where there were none, ILO estimates of the labour force. These numbers are kept as printed. 1995 to 2025: the ILO's modelled estimates of November 2026, which are built on national surveys, added up over the members by the number of people at work. Sections: the same ILO estimates for 2025. 63 in 100 of the land's workers live in countries where they equal the newest national survey to within 1 in 100. Holes (assumed): Syria as in 2012 and Lebanon as in 2023, scaled by population; Palestine from its own survey of 2025. In Bahrain one worker in eight sits under embassies, clearly a slip of coding; they are put under work in private homes (assumed). The years 1995 to 2010 rest on few counts, since Iraq, Yemen and the Emirates seldom had one. Palestine (1 in 100 workers) is missing before 1995.",
+   "sources": [
+    {
+     "name": "ILOSTAT, employment by sex and economic activity, ILO modelled estimates, November 2026 edition",
+     "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_2EMP_SEX_ECO_NB_A",
+     "date": "2026-12-04"
+    },
+    {
+     "name": "ILOSTAT, employment by sex and economic activity, national surveys and censuses",
+     "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_ECO_NB_A",
+     "date": "2026-12-19"
+    },
+    {
+     "name": "World Bank, World Development Indicators, population (used only to fill holes)",
+     "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&date=1978:2025&per_page=20000",
+     "date": "2026-12-16"
+    },
+    {
+     "name": "World Bank, World Development Indicators archive, employment by sector from national surveys (editions 2005, 2008, 2011, 2014 and 2016)",
+     "url": "https://api.worldbank.org/v2/sources/57/country/all/series/SL.AGR.EMPL.ZS/time/YR1980/version/201604?format=json",
+     "date": "2016-04"
+    },
+    {
+     "name": "World Bank, World Development Indicators archive, edition April 1999, ILO estimate of the labour force in farming and its size",
+     "url": "https://api.worldbank.org/v2/sources/57/country/all/series/SL.AGR.TOTL.ZS/time/YR1980/version/199904?format=json",
+     "date": "1999-04"
+    },
+    {
+     "name": "World Bank, World Development Report 1996, Table 4, labour force in farming and industry 1980 and 1990 (copy)",
+     "url": "https://m.rrojasdatabank.info/foa111.htm",
+     "date": "1996"
+    },
+    {
+     "name": "Encyclopaedia Iranica, Economy x. Under the Islamic Republic (censuses of 1976 and 1986)",
+     "url": "https://www.iranicaonline.org/articles/economy-x-under-the-islamic-republic/",
+     "date": "2015-06-29"
+    }
+   ]
+  },
+  {
+   "id": "SAU",
+   "employed": 17.22,
+   "employedYear": 2025,
+   "broad": {
+    "years": [
+     1980,
+     1985,
+     1990,
+     1995,
+     2000,
+     2005,
+     2010,
+     2015,
+     2020,
+     2025
+    ],
+    "farming": [
+     0.1521,
+     0.1226,
+     0.0917,
+     0.0701,
+     0.0574,
+     0.0469,
+     0.0426,
+     0.0444,
+     0.0317,
+     0.0252
+    ],
+    "industry": [
+     0.2876,
+     0.274,
+     0.2617,
+     0.2502,
+     0.2288,
+     0.2146,
+     0.2184,
+     0.2437,
+     0.229,
+     0.2283
+    ],
+    "services": [
+     0.5603,
+     0.6034,
+     0.6466,
+     0.6797,
+     0.7138,
+     0.7385,
+     0.739,
+     0.7119,
+     0.7393,
+     0.7465
+    ]
+   },
+   "broadBasis": [
+    "assumed",
+    "assumed",
+    "measured",
+    "measured",
+    "assumed",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured"
+   ],
+   "broadCover": [
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "broadAsPrinted": {
+    "years": [
+     1980,
+     1985,
+     1990
+    ],
+    "farming": [
+     0.1521,
+     0.1226,
+     0.0917
+    ],
+    "industry": [
+     0.2876,
+     0.274,
+     0.2617
+    ],
+    "services": [
+     0.5603,
+     0.6034,
+     0.6466
+    ]
+   },
+   "fine": {
+    "year": 2025,
+    "shares": {
+     "A": 0.02521,
+     "B": 0.00894,
+     "C": 0.09106,
+     "D": 0.00368,
+     "E": 0.00484,
+     "F": 0.11982,
+     "G": 0.1561,
+     "H": 0.04025,
+     "I": 0.05987,
+     "J": 0.01165,
+     "K": 0.01152,
+     "L": 0.00795,
+     "M": 0.02568,
+     "N": 0.03459,
+     "O": 0.09833,
+     "P": 0.06366,
+     "Q": 0.04608,
+     "R": 0.00305,
+     "S": 0.02918,
+     "T": 0.14998,
+     "U": 0.00856
+    }
+   },
+   "fineBasis": "assumed",
+   "fineCover": 1.0,
+   "how": "1980 to 1990: figures of the Ministry of Planning for 1979 and 1989 (official estimates, quoted by the Library of Congress) and the count of 1992, joined by straight lines; 1980 rests on an estimate and 1985 lies between two numbers, so both are marked assumed. 1995 to 2025: the ILO's modelled estimates of November 2026, which are built on national surveys. No count was found near 2000, so that year is assumed. Sections: the same ILO estimates for 2025, which follow the household survey (the ILO marks 2024 as a survey's result, adjusted). They are marked assumed, because the state's register of workers gives another picture. In the third quarter of 2025 it held 18.5 million workers (soldiers and police are not in it): 3.4 million in building (18 in 100, here 12), 4.1 million in private homes (22, here 15), 1.8 million in trade (10, here 16) and 1.4 million in support services (8, here 3). The register goes by the firm or family that registered the worker, the survey by what people say they do, so the truth may well lie between the two. By the register industry would be about 26 to 28 in 100 of all, not 23.",
+   "sources": [
+    {
+     "name": "ILOSTAT, employment by sex and economic activity, ILO modelled estimates, November 2026 edition",
+     "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_2EMP_SEX_ECO_NB_A",
+     "date": "2026-12-04"
+    },
+    {
+     "name": "World Bank, World Development Indicators archive, employment by sector from national surveys (editions 2005, 2008, 2011, 2014 and 2016)",
+     "url": "https://api.worldbank.org/v2/sources/57/country/all/series/SL.AGR.EMPL.ZS/time/YR1980/version/201604?format=json",
+     "date": "2016-04"
+    },
+    {
+     "name": "Library of Congress, Saudi Arabia: A Country Study, chapter Labor (Ministry of Planning figures for 1979 and 1989)",
+     "url": "https://countrystudies.us/saudi-arabia/39.htm",
+     "date": "1992"
+    },
+    {
+     "name": "Gulf Labour Markets, Migration and Population programme, from the register of the General Authority for Statistics: foreigners at work by activity, to the third quarter of 2025 (only to judge the sections)",
+     "url": "https://gulfmigration.grc.net/saudi-arabia-non-saudi-employed-population-by-main-group-of-economic-activities-q1-2021-q3-2025/",
+     "date": "read 2026-12-21"
+    },
+    {
+     "name": "The same programme and register: Saudis at work by activity, to the third quarter of 2025 (only to judge the sections)",
+     "url": "https://gulfmigration.grc.net/saudi-arabia-saudi-employed-population-by-main-group-of-economic-activities-q1-2021-q3-2025/",
+     "date": "read 2026-12-21"
+    },
+    {
+     "name": "The same programme and register: all people at work, to the third quarter of 2025 (only to judge the sections)",
+     "url": "https://gulfmigration.grc.net/saudi-arabia-employed-population-by-nationality-saudi-non-saudi-and-sex-q1-2017-q3-2025/",
+     "date": "read 2026-12-21"
+    },
+    {
+     "name": "Al-Watan, workers in private homes by the register of the General Authority for Statistics: 4.139 million in the third quarter of 2025 (only to judge the sections)",
+     "url": "https://www.alwatan.com.sa/article/1175670",
+     "date": "2026-01-08"
+    }
+   ]
+  },
+  {
+   "id": "RUS",
+   "employed": 72.57,
+   "employedYear": 2025,
+   "broad": {
+    "years": [
+     1980,
+     1985,
+     1990,
+     1995,
+     2000,
+     2005,
+     2010,
+     2015,
+     2020,
+     2025
+    ],
+    "farming": [
+     0.15,
+     0.143,
+     0.134,
+     0.1575,
+     0.1405,
+     0.098,
+     0.0783,
+     0.0679,
+     0.0606,
+     0.0533
+    ],
+    "industry": [
+     0.42,
+     0.418,
+     0.428,
+     0.341,
+     0.2927,
+     0.2926,
+     0.2753,
+     0.2705,
+     0.2641,
+     0.2624
+    ],
+    "services": [
+     0.43,
+     0.439,
+     0.438,
+     0.5015,
+     0.5668,
+     0.6094,
+     0.6464,
+     0.6616,
+     0.6753,
+     0.6843
+    ]
+   },
+   "broadBasis": [
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured"
+   ],
+   "broadCover": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "broadAsPrinted": {
+    "years": [
+     1980,
+     1985,
+     1990
+    ],
+    "farming": [
+     0.15,
+     0.143,
+     0.134
+    ],
+    "industry": [
+     0.42,
+     0.418,
+     0.428
+    ],
+    "services": [
+     0.43,
+     0.439,
+     0.438
+    ]
+   },
+   "fine": {
+    "year": 2025,
+    "shares": {
+     "A": 0.05334,
+     "B": 0.02313,
+     "C": 0.14279,
+     "D": 0.02378,
+     "E": 0.00699,
+     "F": 0.06567,
+     "G": 0.14385,
+     "H": 0.08858,
+     "I": 0.02754,
+     "J": 0.02148,
+     "K": 0.02103,
+     "L": 0.01595,
+     "M": 0.04135,
+     "N": 0.02513,
+     "O": 0.06812,
+     "P": 0.09697,
+     "Q": 0.08111,
+     "R": 0.02167,
+     "S": 0.03124,
+     "T": 0.00026,
+     "U": 2e-05
+    }
+   },
+   "fineBasis": "measured",
+   "fineCover": 1.0,
+   "how": "1980 to 1990: official yearbook of the Russian Soviet republic (farming with forestry and private plots; industry with building). 1995: the official count of that year, kept in the World Bank's older tables (16 in 100 in farming; the ILO's later guess is 13). 2000 to 2025: the ILO's modelled estimates of November 2026, which match Russia's own survey. Sections: the same ILO estimates for 2025, which equal the newest national survey to within 1 in 100 workers.",
+   "sources": [
+    {
+     "name": "ILOSTAT, employment by sex and economic activity, ILO modelled estimates, November 2026 edition",
+     "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_2EMP_SEX_ECO_NB_A",
+     "date": "2026-12-04"
+    },
+    {
+     "name": "ILOSTAT, employment by sex and economic activity, national surveys and censuses",
+     "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_ECO_NB_A",
+     "date": "2026-12-19"
+    },
+    {
+     "name": "World Bank, World Development Indicators archive, employment by sector from national surveys (editions 2005, 2008, 2011, 2014 and 2016)",
+     "url": "https://api.worldbank.org/v2/sources/57/country/all/series/SL.AGR.EMPL.ZS/time/YR1980/version/201604?format=json",
+     "date": "2016-04"
+    },
+    {
+     "name": "Goskomstat RSFSR, National Economy of the RSFSR in 1990, p. 108",
+     "url": "https://istmat.org/files/uploads/15863/narhoz_rsfsr_1990_socialnoe_razvitie.pdf",
+     "date": "1991"
+    }
+   ]
+  },
+  {
+   "id": "IND",
+   "employed": 596.4,
+   "employedYear": 2025,
+   "broad": {
+    "years": [
+     1980,
+     1985,
+     1990,
+     1995,
+     2000,
+     2005,
+     2010,
+     2015,
+     2020,
+     2025
+    ],
+    "farming": [
+     0.6957,
+     0.6664,
+     0.6444,
+     0.62,
+     0.5961,
+     0.5502,
+     0.5105,
+     0.441,
+     0.4468,
+     0.4151
+    ],
+    "industry": [
+     0.1323,
+     0.1477,
+     0.1553,
+     0.15,
+     0.1634,
+     0.19,
+     0.2238,
+     0.2504,
+     0.237,
+     0.2529
+    ],
+    "services": [
+     0.172,
+     0.1859,
+     0.2003,
+     0.23,
+     0.2405,
+     0.2598,
+     0.2657,
+     0.3086,
+     0.3162,
+     0.332
+    ]
+   },
+   "broadBasis": [
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured"
+   ],
+   "broadCover": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "broadAsPrinted": {
+    "years": [
+     1980,
+     1985,
+     1990
+    ],
+    "farming": [
+     0.6957,
+     0.6664,
+     0.6444
+    ],
+    "industry": [
+     0.1323,
+     0.1477,
+     0.1553
+    ],
+    "services": [
+     0.172,
+     0.1859,
+     0.2003
+    ]
+   },
+   "fine": {
+    "year": 2025,
+    "shares": {
+     "A": 0.4152,
+     "B": 0.00294,
+     "C": 0.12492,
+     "D": 0.00333,
+     "E": 0.00371,
+     "F": 0.11795,
+     "G": 0.11157,
+     "H": 0.04598,
+     "I": 0.02281,
+     "J": 0.01416,
+     "K": 0.01242,
+     "L": 0.00253,
+     "M": 0.00911,
+     "N": 0.01196,
+     "O": 0.01495,
+     "P": 0.03422,
+     "Q": 0.01642,
+     "R": 0.00316,
+     "S": 0.01901,
+     "T": 0.01362,
+     "U": 3e-05
+    }
+   },
+   "fineBasis": "measured",
+   "fineCover": 1.0,
+   "how": "1980, 1985 and 1990: read between the National Sample Survey rounds of 1977-78, 1983, 1987-88 and 1993-94 (all workers, weighted by town and country, men and women). 1995 to 2025: the ILO's modelled estimates of November 2026, which are built on national surveys. Sections: the ILO's numbers for 2025, which are India's own labour force survey of 2025 by current weekly status. By usual status (a looser count over the whole year) farming is 43.0 in 100 instead of 41.5. The number of people at work is the ILO's, which scales the survey up to the UN's population; the survey's own raw total is 477 million.",
+   "sources": [
+    {
+     "name": "ILOSTAT, employment by sex and economic activity, ILO modelled estimates, November 2026 edition",
+     "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_2EMP_SEX_ECO_NB_A",
+     "date": "2026-12-04"
+    },
+    {
+     "name": "ILOSTAT, employment by sex and economic activity, national surveys and censuses",
+     "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_ECO_NB_A",
+     "date": "2026-12-19"
+    },
+    {
+     "name": "India, Ministry of Statistics, Periodic Labour Force Survey 2025, workers by industry section",
+     "url": "https://api.mospi.gov.in/api/plfs/getData?frequency_code=1&indicator_code=4&state_code=99&gender_code=3&sector_code=3&Format=JSON&limit=200&year=PLFS%202025",
+     "date": "2025"
+    },
+    {
+     "name": "India, National Sample Survey, Report 554 (rounds 1977-78 to 2011-12), Statements 3.2, 5.2 and 5.11",
+     "url": "https://www.mospi.gov.in/sites/default/files/publication_reports/nss_report_554_31jan14.pdf",
+     "date": "2014-01-31"
+    }
+   ]
+  },
+  {
+   "id": "SAS",
+   "employed": 181.02,
+   "employedYear": 2025,
+   "broad": {
+    "years": [
+     1980,
+     1985,
+     1990,
+     1995,
+     2000,
+     2005,
+     2010,
+     2015,
+     2020,
+     2025
+    ],
+    "farming": [
+     0.5381,
+     0.5159,
+     0.5473,
+     0.5161,
+     0.5208,
+     0.4509,
+     0.437,
+     0.4081,
+     0.3916,
+     0.3844
+    ],
+    "industry": [
+     0.2135,
+     0.2213,
+     0.2102,
+     0.1881,
+     0.1832,
+     0.2057,
+     0.2144,
+     0.2286,
+     0.2221,
+     0.2218
+    ],
+    "services": [
+     0.2484,
+     0.2628,
+     0.2425,
+     0.2958,
+     0.296,
+     0.3434,
+     0.3486,
+     0.3633,
+     0.3863,
+     0.3938
+    ]
+   },
+   "broadBasis": [
+    "assumed",
+    "assumed",
+    "assumed",
+    "assumed",
+    "measured",
+    "assumed",
+    "measured",
+    "measured",
+    "measured",
+    "measured"
+   ],
+   "broadCover": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.84,
+    0.47,
+    0.91,
+    1.0,
+    1.0,
+    0.95
+   ],
+   "broadAsPrinted": {
+    "years": [
+     1980,
+     1985,
+     1990
+    ],
+    "farming": [
+     0.5978,
+     0.5794,
+     0.6112
+    ],
+    "industry": [
+     0.1508,
+     0.1525,
+     0.1599
+    ],
+    "services": [
+     0.2514,
+     0.2681,
+     0.2289
+    ]
+   },
+   "fine": {
+    "year": 2025,
+    "shares": {
+     "A": 0.38444,
+     "B": 0.00264,
+     "C": 0.13215,
+     "D": 0.00238,
+     "E": 0.0024,
+     "F": 0.08227,
+     "G": 0.14411,
+     "H": 0.07344,
+     "I": 0.02416,
+     "J": 0.00546,
+     "K": 0.0077,
+     "L": 0.00334,
+     "M": 0.00554,
+     "N": 0.00808,
+     "O": 0.02461,
+     "P": 0.03791,
+     "Q": 0.01469,
+     "R": 0.00163,
+     "S": 0.02675,
+     "T": 0.01608,
+     "U": 0.00022
+    }
+   },
+   "fineBasis": "measured",
+   "fineCover": 1.0,
+   "how": "1980 to 1990: national surveys for Pakistan, Bangladesh and Sri Lanka, a national count for Nepal around 1990, ILO estimates for the rest. The old counts and the ILO's series of today do not meet in 1991, because the ILO has restated the 1990s to fit today's surveys, which mostly find fewer farm workers. So the old numbers are moved, country by country, by the step found where both exist (done in log-odds, so that no share can leave 0 to 1). The numbers as they were printed are in broadAsPrinted. 1995 to 2025: the ILO's modelled estimates of November 2026, which are built on national surveys, added up over the members by the number of people at work. Sections: the same ILO estimates for 2025. 86 in 100 of the land's workers live in countries where they equal the newest national survey to within 1 in 100. Bangladesh's own surveys fall from 65 in 100 in farming in 2000 to 52 in 2003, too fast to be only real change; that step sits between 2000 and 2005 here. The bump in 1990 is also Bangladesh, whose surveys around 1990 counted more helpers on the farm (69 in 100 in farming, against 61 in 1985). Hole (assumed): Afghanistan as in 2021, scaled by population.",
+   "sources": [
+    {
+     "name": "ILOSTAT, employment by sex and economic activity, ILO modelled estimates, November 2026 edition",
+     "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_2EMP_SEX_ECO_NB_A",
+     "date": "2026-12-04"
+    },
+    {
+     "name": "ILOSTAT, employment by sex and economic activity, national surveys and censuses",
+     "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_ECO_NB_A",
+     "date": "2026-12-19"
+    },
+    {
+     "name": "World Bank, World Development Indicators, population (used only to fill holes)",
+     "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&date=1978:2025&per_page=20000",
+     "date": "2026-12-16"
+    },
+    {
+     "name": "World Bank, World Development Indicators archive, employment by sector from national surveys (editions 2005, 2008, 2011, 2014 and 2016)",
+     "url": "https://api.worldbank.org/v2/sources/57/country/all/series/SL.AGR.EMPL.ZS/time/YR1980/version/201604?format=json",
+     "date": "2016-04"
+    },
+    {
+     "name": "World Bank, World Development Indicators archive, edition April 1999, ILO estimate of the labour force in farming and its size",
+     "url": "https://api.worldbank.org/v2/sources/57/country/all/series/SL.AGR.TOTL.ZS/time/YR1980/version/199904?format=json",
+     "date": "1999-04"
+    },
+    {
+     "name": "World Bank, World Development Report 1996, Table 4, labour force in farming and industry 1980 and 1990 (copy)",
+     "url": "https://m.rrojasdatabank.info/foa111.htm",
+     "date": "1996"
+    }
+   ]
+  },
+  {
+   "id": "CHN",
+   "employed": 728.66,
+   "employedYear": 2025,
+   "broad": {
+    "years": [
+     1980,
+     1985,
+     1990,
+     1995,
+     2000,
+     2005,
+     2010,
+     2015,
+     2020,
+     2025
+    ],
+    "farming": [
+     0.6838,
+     0.6211,
+     0.5985,
+     0.5197,
+     0.4978,
+     0.446,
+     0.3653,
+     0.2793,
+     0.2349,
+     0.2209
+    ],
+    "industry": [
+     0.1837,
+     0.2094,
+     0.2146,
+     0.2303,
+     0.225,
+     0.2377,
+     0.2863,
+     0.2959,
+     0.2862,
+     0.2833
+    ],
+    "services": [
+     0.1325,
+     0.1695,
+     0.1869,
+     0.25,
+     0.2772,
+     0.3163,
+     0.3484,
+     0.4248,
+     0.4789,
+     0.4958
+    ]
+   },
+   "broadBasis": [
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured"
+   ],
+   "broadCover": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "broadAsPrinted": {
+    "years": [
+     1980,
+     1985,
+     1990
+    ],
+    "farming": [
+     0.6838,
+     0.6211,
+     0.5985
+    ],
+    "industry": [
+     0.1837,
+     0.2094,
+     0.2146
+    ],
+    "services": [
+     0.1325,
+     0.1695,
+     0.1869
+    ]
+   },
+   "fine": {
+    "year": 2025,
+    "shares": {
+     "A": 0.22088,
+     "B": 0.00777,
+     "C": 0.16096,
+     "D": 0.00652,
+     "E": 0.00639,
+     "F": 0.10164,
+     "G": 0.15197,
+     "H": 0.05152,
+     "I": 0.05075,
+     "J": 0.01953,
+     "K": 0.0153,
+     "L": 0.01959,
+     "M": 0.02538,
+     "N": 0.02464,
+     "O": 0.04144,
+     "P": 0.04298,
+     "Q": 0.02298,
+     "R": 0.00674,
+     "S": 0.01772,
+     "T": 0.00529,
+     "U": 1e-05
+    }
+   },
+   "fineBasis": "assumed",
+   "fineCover": 1.0,
+   "how": "1980 to 2025: official counts of the National Bureau of Statistics (three sectors), plus Hong Kong (its surveys to 1990, then the ILO's estimates), added up by people at work. Sections: every worker in the census of 2020 by detailed industry, moved to the international sections with the help of the economic census of 2023, then scaled to the official farming, industry and services shares of 2025. So the split inside industry and inside services is that of 2020, and the sections are marked assumed for that reason; the three sectors themselves are counted for 2025. Building is likely about 1 in 100 too high here and factories about 1 too low: among workers from the countryside building fell from 18 to 14 in 100 between 2020 and 2025, and factories rose from 27 to 28.",
+   "sources": [
+    {
+     "name": "National Bureau of Statistics of China, China Statistical Yearbook 2025, Table 4-2",
+     "url": "https://www.stats.gov.cn/sj/ndsj/2025/html/E04-02.jpg",
+     "date": "2025"
+    },
+    {
+     "name": "National Bureau of Statistics of China, report on social progress in 2025",
+     "url": "https://www.stats.gov.cn/sj/zxfb/202610/t20261030_1965711.html",
+     "date": "2026-10-30"
+    },
+    {
+     "name": "China, Ministry of Human Resources and Social Security, bulletin for 2025 (copy)",
+     "url": "https://hrvalue.com.cn/news/2045.html",
+     "date": "2026-07-20"
+    },
+    {
+     "name": "China Population Census Yearbook 2020, Table 4-5, workers by industry",
+     "url": "https://www.stats.gov.cn/sj/pcsj/rkpc/7rp/zk/html/B0405.jpg",
+     "date": "2020-11-01"
+    },
+    {
+     "name": "China Economic Census Yearbook 2023, Table 1-3, workers by industry",
+     "url": "https://www.stats.gov.cn/sj/pcsj/jjpc/5jp/zk/html/A1-03.jpg",
+     "date": "2023-12-31"
+    },
+    {
+     "name": "ILOSTAT, employment by sex and economic activity, ILO modelled estimates, November 2026 edition",
+     "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_2EMP_SEX_ECO_NB_A",
+     "date": "2026-12-04"
+    },
+    {
+     "name": "World Bank, World Development Indicators archive, employment by sector from national surveys (editions 2005, 2008, 2011, 2014 and 2016)",
+     "url": "https://api.worldbank.org/v2/sources/57/country/all/series/SL.AGR.EMPL.ZS/time/YR1980/version/201604?format=json",
+     "date": "2016-04"
+    },
+    {
+     "name": "National Bureau of Statistics of China, report on workers from the countryside in 2025 (only to judge the split of 2020)",
+     "url": "https://www.stats.gov.cn/sj/zxfb/202604/t20260430_1963472.html",
+     "date": "2026-04-30"
+    }
+   ]
+  },
+  {
+   "id": "SEA",
+   "employed": 347.9,
+   "employedYear": 2025,
+   "broad": {
+    "years": [
+     1980,
+     1985,
+     1990,
+     1995,
+     2000,
+     2005,
+     2010,
+     2015,
+     2020,
+     2025
+    ],
+    "farming": [
+     0.575,
+     0.5517,
+     0.5462,
+     0.4993,
+     0.4774,
+     0.4412,
+     0.4019,
+     0.3473,
+     0.3,
+     0.2693
+    ],
+    "industry": [
+     0.1321,
+     0.1351,
+     0.1422,
+     0.1638,
+     0.166,
+     0.1844,
+     0.1903,
+     0.2147,
+     0.2279,
+     0.2323
+    ],
+    "services": [
+     0.2929,
+     0.3132,
+     0.3116,
+     0.3369,
+     0.3566,
+     0.3744,
+     0.4078,
+     0.438,
+     0.4721,
+     0.4984
+    ]
+   },
+   "broadBasis": [
+    "assumed",
+    "assumed",
+    "assumed",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured"
+   ],
+   "broadCover": [
+    0.22,
+    0.22,
+    0.39,
+    0.84,
+    0.99,
+    0.9,
+    0.91,
+    0.99,
+    1.0,
+    1.0
+   ],
+   "broadAsPrinted": {
+    "years": [
+     1980,
+     1985,
+     1990
+    ],
+    "farming": [
+     0.6129,
+     0.5903,
+     0.5903
+    ],
+    "industry": [
+     0.1301,
+     0.1337,
+     0.137
+    ],
+    "services": [
+     0.257,
+     0.276,
+     0.2727
+    ]
+   },
+   "fine": {
+    "year": 2025,
+    "shares": {
+     "A": 0.26926,
+     "B": 0.0071,
+     "C": 0.14592,
+     "D": 0.00242,
+     "E": 0.00334,
+     "F": 0.07355,
+     "G": 0.18207,
+     "H": 0.04887,
+     "I": 0.06795,
+     "J": 0.00802,
+     "K": 0.01328,
+     "L": 0.00499,
+     "M": 0.00843,
+     "N": 0.02142,
+     "O": 0.03712,
+     "P": 0.04078,
+     "Q": 0.01688,
+     "R": 0.00559,
+     "S": 0.02622,
+     "T": 0.01672,
+     "U": 7e-05
+    }
+   },
+   "fineBasis": "measured",
+   "fineCover": 1.0,
+   "how": "1980 to 1990: national surveys or official counts for Indonesia, Thailand, the Philippines, Myanmar, Malaysia and Singapore (82 in 100 workers in 1980; nearly all in 1990, with Vietnam and Cambodia), ILO estimates for the rest; Laos and Timor-Leste (1 in 100 workers) are missing before 1995. The old counts and the ILO's series of today do not meet in 1991, because the ILO has restated the 1990s to fit today's surveys, which mostly find fewer farm workers. So the old numbers are moved, country by country, by the step found where both exist (done in log-odds, so that no share can leave 0 to 1). The numbers as they were printed are in broadAsPrinted. 1995 to 2025: the ILO's modelled estimates of November 2026, which are built on national surveys, added up over the members by the number of people at work. Sections: the same ILO estimates for 2025. 86 in 100 of the land's workers live in countries where they equal the newest national survey to within 1 in 100. In Laos a third of all workers sit under embassies in the survey, clearly a slip of coding; they are put under goods made at home for own use (T), since most of them must be people growing their own food (assumed).",
+   "sources": [
+    {
+     "name": "ILOSTAT, employment by sex and economic activity, ILO modelled estimates, November 2026 edition",
+     "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_2EMP_SEX_ECO_NB_A",
+     "date": "2026-12-04"
+    },
+    {
+     "name": "ILOSTAT, employment by sex and economic activity, national surveys and censuses",
+     "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_ECO_NB_A",
+     "date": "2026-12-19"
+    },
+    {
+     "name": "World Bank, World Development Indicators archive, employment by sector from national surveys (editions 2005, 2008, 2011, 2014 and 2016)",
+     "url": "https://api.worldbank.org/v2/sources/57/country/all/series/SL.AGR.EMPL.ZS/time/YR1980/version/201604?format=json",
+     "date": "2016-04"
+    },
+    {
+     "name": "World Bank, World Development Indicators archive, edition April 1999, ILO estimate of the labour force in farming and its size",
+     "url": "https://api.worldbank.org/v2/sources/57/country/all/series/SL.AGR.TOTL.ZS/time/YR1980/version/199904?format=json",
+     "date": "1999-04"
+    },
+    {
+     "name": "World Bank, World Development Report 1996, Table 4, labour force in farming and industry 1980 and 1990 (copy)",
+     "url": "https://m.rrojasdatabank.info/foa111.htm",
+     "date": "1996"
+    }
+   ]
+  },
+  {
+   "id": "TWN",
+   "employed": 11.63,
+   "employedYear": 2025,
+   "broad": {
+    "years": [
+     1980,
+     1985,
+     1990,
+     1995,
+     2000,
+     2005,
+     2010,
+     2015,
+     2020,
+     2025
+    ],
+    "farming": [
+     0.1951,
+     0.1746,
+     0.1285,
+     0.1055,
+     0.078,
+     0.0593,
+     0.0524,
+     0.0496,
+     0.0476,
+     0.0418
+    ],
+    "industry": [
+     0.4252,
+     0.4156,
+     0.4083,
+     0.3873,
+     0.3724,
+     0.364,
+     0.3592,
+     0.3603,
+     0.3544,
+     0.3481
+    ],
+    "services": [
+     0.3797,
+     0.4098,
+     0.4632,
+     0.5072,
+     0.5496,
+     0.5767,
+     0.5884,
+     0.5901,
+     0.598,
+     0.6101
+    ]
+   },
+   "broadBasis": [
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured"
+   ],
+   "broadCover": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "broadAsPrinted": {
+    "years": [
+     1980,
+     1985,
+     1990
+    ],
+    "farming": [
+     0.1951,
+     0.1746,
+     0.1285
+    ],
+    "industry": [
+     0.4252,
+     0.4156,
+     0.4083
+    ],
+    "services": [
+     0.3797,
+     0.4098,
+     0.4632
+    ]
+   },
+   "fine": {
+    "year": 2025,
+    "shares": {
+     "A": 0.0418,
+     "B": 0.00026,
+     "C": 0.25692,
+     "D": 0.00318,
+     "E": 0.00748,
+     "F": 0.08024,
+     "G": 0.15679,
+     "H": 0.04378,
+     "I": 0.07861,
+     "J": 0.02477,
+     "K": 0.0375,
+     "L": 0.00894,
+     "M": 0.03569,
+     "N": 0.02838,
+     "O": 0.03234,
+     "P": 0.05504,
+     "Q": 0.04825,
+     "R": 0.01109,
+     "S": 0.04894,
+     "T": null,
+     "U": null
+    }
+   },
+   "fineBasis": "measured",
+   "fineCover": 1.0,
+   "how": "1980 to 2025: official labour force survey of Taiwan's statistics office (DGBAS), yearly averages; the older grouping of industries up to 2000, the newer one after that (in 2001, where both exist, they agree within 1 in 100). Sections: the same survey for 2025. Taiwan counts work in private homes and international bodies inside other services (S), so T and U are null.",
+   "sources": [
+    {
+     "name": "Taiwan DGBAS, Statistical Yearbook 2025, Table 8",
+     "url": "https://ws.dgbas.gov.tw/001/Upload/464/relfile/10924/232174/y008.pdf",
+     "date": "2026"
+    },
+    {
+     "name": "Taiwan DGBAS, National Statistics database, employed persons by industry (tables A040103010, A040103030, A040103040, A040103050)",
+     "url": "https://nstatdb.dgbas.gov.tw/dgbasAll/webMain.aspx?sdmx/A040103050/1+2+3+4+5+6+7+8+9+10+11+12+13+14+15+16+17+18+19+20.1..A.&startTime=2017&endTime=2025",
+     "date": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "id": "KOR",
+   "employed": 29.12,
+   "employedYear": 2025,
+   "broad": {
+    "years": [
+     1980,
+     1985,
+     1990,
+     1995,
+     2000,
+     2005,
+     2010,
+     2015,
+     2020,
+     2025
+    ],
+    "farming": [
+     0.34,
+     0.249,
+     0.179,
+     0.1118,
+     0.1044,
+     0.0748,
+     0.062,
+     0.0511,
+     0.0537,
+     0.0479
+    ],
+    "industry": [
+     0.29,
+     0.308,
+     0.354,
+     0.3478,
+     0.2934,
+     0.2767,
+     0.2599,
+     0.2543,
+     0.2465,
+     0.2286
+    ],
+    "services": [
+     0.37,
+     0.443,
+     0.467,
+     0.5404,
+     0.6022,
+     0.6485,
+     0.6781,
+     0.6946,
+     0.6998,
+     0.7235
+    ]
+   },
+   "broadBasis": [
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured"
+   ],
+   "broadCover": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "broadAsPrinted": {
+    "years": [
+     1980,
+     1985,
+     1990
+    ],
+    "farming": [
+     0.34,
+     0.249,
+     0.179
+    ],
+    "industry": [
+     0.29,
+     0.308,
+     0.354
+    ],
+    "services": [
+     0.37,
+     0.443,
+     0.467
+    ]
+   },
+   "fine": {
+    "year": 2025,
+    "shares": {
+     "A": 0.0479,
+     "B": 0.00031,
+     "C": 0.15234,
+     "D": 0.00335,
+     "E": 0.00515,
+     "F": 0.06743,
+     "G": 0.1117,
+     "H": 0.05968,
+     "I": 0.0806,
+     "J": 0.0396,
+     "K": 0.02819,
+     "L": 0.01834,
+     "M": 0.05129,
+     "N": 0.04775,
+     "O": 0.04619,
+     "P": 0.06755,
+     "Q": 0.11044,
+     "R": 0.01923,
+     "S": 0.03981,
+     "T": 0.00271,
+     "U": 0.00044
+    }
+   },
+   "fineBasis": "measured",
+   "fineCover": 1.0,
+   "how": "1980 to 1990: the country's own surveys, as kept in older editions of the World Bank's tables. 1995 to 2025: the ILO's modelled estimates of November 2026, which are built on national surveys. Sections: the same ILO estimates for 2025, which equal the newest national survey to within 1 in 100 workers. For 1991 Korea's own count has 16 in 100 in farming and the ILO's series 14, so about 2 of the 7 in 100 lost between 1990 and 1995 are a change of counting.",
+   "sources": [
+    {
+     "name": "ILOSTAT, employment by sex and economic activity, ILO modelled estimates, November 2026 edition",
+     "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_2EMP_SEX_ECO_NB_A",
+     "date": "2026-12-04"
+    },
+    {
+     "name": "ILOSTAT, employment by sex and economic activity, national surveys and censuses",
+     "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_ECO_NB_A",
+     "date": "2026-12-19"
+    },
+    {
+     "name": "World Bank, World Development Indicators archive, employment by sector from national surveys (editions 2005, 2008, 2011, 2014 and 2016)",
+     "url": "https://api.worldbank.org/v2/sources/57/country/all/series/SL.AGR.EMPL.ZS/time/YR1980/version/201604?format=json",
+     "date": "2016-04"
+    }
+   ]
+  },
+  {
+   "id": "OCE",
+   "employed": 22.08,
+   "employedYear": 2025,
+   "broad": {
+    "years": [
+     1980,
+     1985,
+     1990,
+     1995,
+     2000,
+     2005,
+     2010,
+     2015,
+     2020,
+     2025
+    ],
+    "farming": [
+     0.1016,
+     0.0969,
+     0.0904,
+     0.0922,
+     0.0939,
+     0.0856,
+     0.0842,
+     0.0876,
+     0.1017,
+     0.1011
+    ],
+    "industry": [
+     0.2954,
+     0.2645,
+     0.2361,
+     0.2306,
+     0.2164,
+     0.2049,
+     0.1961,
+     0.1842,
+     0.1748,
+     0.1698
+    ],
+    "services": [
+     0.603,
+     0.6386,
+     0.6735,
+     0.6772,
+     0.6897,
+     0.7095,
+     0.7197,
+     0.7282,
+     0.7235,
+     0.7291
+    ]
+   },
+   "broadBasis": [
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured"
+   ],
+   "broadCover": [
+    0.86,
+    0.86,
+    0.86,
+    0.84,
+    0.84,
+    0.84,
+    0.98,
+    0.83,
+    0.96,
+    0.97
+   ],
+   "broadAsPrinted": {
+    "years": [
+     1980,
+     1985,
+     1990
+    ],
+    "farming": [
+     0.1665,
+     0.1622,
+     0.1557
+    ],
+    "industry": [
+     0.2884,
+     0.2602,
+     0.2334
+    ],
+    "services": [
+     0.5451,
+     0.5776,
+     0.6109
+    ]
+   },
+   "fine": {
+    "year": 2025,
+    "shares": {
+     "A": 0.10109,
+     "B": 0.01789,
+     "C": 0.05772,
+     "D": 0.00681,
+     "E": 0.00488,
+     "F": 0.08249,
+     "G": 0.16348,
+     "H": 0.0443,
+     "I": 0.05313,
+     "J": 0.02809,
+     "K": 0.0307,
+     "L": 0.01156,
+     "M": 0.05421,
+     "N": 0.03243,
+     "O": 0.05956,
+     "P": 0.08339,
+     "Q": 0.12415,
+     "R": 0.01637,
+     "S": 0.02241,
+     "T": 0.00497,
+     "U": 0.00037
+    }
+   },
+   "fineBasis": "measured",
+   "fineCover": 0.97,
+   "how": "1980 to 1990: national surveys for Australia and New Zealand (86 in 100 workers), ILO estimates for Papua New Guinea and the islands. The old counts and the ILO's series of today do not meet in 1991, because the ILO has restated the 1990s to fit today's surveys, which mostly find fewer farm workers. So the old numbers are moved, country by country, by the step found where both exist (done in log-odds, so that no share can leave 0 to 1). The numbers as they were printed are in broadAsPrinted. Almost all of the step comes from Papua New Guinea, most likely because people who farm only for their own food are no longer counted as employed there. 1995 to 2025: the ILO's modelled estimates of November 2026, which are built on national surveys, added up over the members by the number of people at work. Sections: the same ILO estimates for 2025. 83 in 100 of the land's workers live in countries where they equal the newest national survey to within 1 in 100. The rise of farming after 2010 also comes from a new count in Papua New Guinea. Small islands without an ILO estimate (Kiribati, Micronesia, the Marshall Islands, Palau, Nauru, Tuvalu) take their own last survey, and what is missing from Fiji (assumed). These and five more islands (3 in 100 workers) are missing before 1995.",
+   "sources": [
+    {
+     "name": "ILOSTAT, employment by sex and economic activity, ILO modelled estimates, November 2026 edition",
+     "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_2EMP_SEX_ECO_NB_A",
+     "date": "2026-12-04"
+    },
+    {
+     "name": "ILOSTAT, employment by sex and economic activity, national surveys and censuses",
+     "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_ECO_NB_A",
+     "date": "2026-12-19"
+    },
+    {
+     "name": "World Bank, World Development Indicators, population (used only to fill holes)",
+     "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&date=1978:2025&per_page=20000",
+     "date": "2026-12-16"
+    },
+    {
+     "name": "World Bank, World Development Indicators archive, employment by sector from national surveys (editions 2005, 2008, 2011, 2014 and 2016)",
+     "url": "https://api.worldbank.org/v2/sources/57/country/all/series/SL.AGR.EMPL.ZS/time/YR1980/version/201604?format=json",
+     "date": "2016-04"
+    },
+    {
+     "name": "World Bank, World Development Indicators archive, edition April 1999, ILO estimate of the labour force in farming and its size",
+     "url": "https://api.worldbank.org/v2/sources/57/country/all/series/SL.AGR.TOTL.ZS/time/YR1980/version/199904?format=json",
+     "date": "1999-04"
+    },
+    {
+     "name": "World Bank, World Development Report 1996, Table 4, labour force in farming and industry 1980 and 1990 (copy)",
+     "url": "https://m.rrojasdatabank.info/foa111.htm",
+     "date": "1996"
+    }
+   ]
+  },
+  {
+   "id": "JPN",
+   "employed": 68.28,
+   "employedYear": 2025,
+   "broad": {
+    "years": [
+     1980,
+     1985,
+     1990,
+     1995,
+     2000,
+     2005,
+     2010,
+     2015,
+     2020,
+     2025
+    ],
+    "farming": [
+     0.1043,
+     0.0883,
+     0.0724,
+     0.0621,
+     0.054,
+     0.0472,
+     0.0433,
+     0.0369,
+     0.0317,
+     0.0279
+    ],
+    "industry": [
+     0.3541,
+     0.3501,
+     0.3427,
+     0.3248,
+     0.3036,
+     0.2736,
+     0.2558,
+     0.2483,
+     0.2377,
+     0.2303
+    ],
+    "services": [
+     0.5416,
+     0.5616,
+     0.5849,
+     0.6131,
+     0.6424,
+     0.6792,
+     0.7009,
+     0.7148,
+     0.7306,
+     0.7418
+    ]
+   },
+   "broadBasis": [
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured",
+    "measured"
+   ],
+   "broadCover": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "broadAsPrinted": {
+    "years": [
+     1980,
+     1985,
+     1990
+    ],
+    "farming": [
+     0.1043,
+     0.0883,
+     0.0724
+    ],
+    "industry": [
+     0.3541,
+     0.3501,
+     0.3427
+    ],
+    "services": [
+     0.5416,
+     0.5616,
+     0.5849
+    ]
+   },
+   "fine": {
+    "year": 2025,
+    "shares": {
+     "A": 0.02786,
+     "B": 0.0003,
+     "C": 0.15388,
+     "D": 0.00319,
+     "E": 0.00173,
+     "F": 0.07121,
+     "G": 0.15759,
+     "H": 0.05523,
+     "I": 0.06197,
+     "J": 0.04499,
+     "K": 0.02339,
+     "L": 0.01906,
+     "M": 0.04022,
+     "N": 0.06226,
+     "O": 0.03754,
+     "P": 0.05303,
+     "Q": 0.14107,
+     "R": 0.01998,
+     "S": 0.0255,
+     "T": null,
+     "U": null
+    }
+   },
+   "fineBasis": "measured",
+   "fineCover": 1.0,
+   "how": "1980 to 1990: the country's own surveys, as kept in older editions of the World Bank's tables. 1995 to 2025: the ILO's modelled estimates of November 2026, which are built on national surveys. Sections: Japan's own Labour Force Survey for 2025, because the ILO's split for Japan is off (health 16 in 100 instead of 14, and 2 in 100 under embassies who are in truth people whose industry is not known). Four mixed Japanese groups are shared out the way ILOSTAT's copy of the 2023 survey does it. The 1.2 million workers with no known industry are left out. Work in private homes and international bodies are not shown apart, so T and U are null. People at work: the official count.",
+   "sources": [
+    {
+     "name": "ILOSTAT, employment by sex and economic activity, ILO modelled estimates, November 2026 edition",
+     "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_2EMP_SEX_ECO_NB_A",
+     "date": "2026-12-04"
+    },
+    {
+     "name": "ILOSTAT, employment by sex and economic activity, national surveys and censuses",
+     "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_ECO_NB_A",
+     "date": "2026-12-19"
+    },
+    {
+     "name": "World Bank, World Development Indicators archive, employment by sector from national surveys (editions 2005, 2008, 2011, 2014 and 2016)",
+     "url": "https://api.worldbank.org/v2/sources/57/country/all/series/SL.AGR.EMPL.ZS/time/YR1980/version/201604?format=json",
+     "date": "2016-04"
+    },
+    {
+     "name": "Statistics Bureau of Japan, Statistical Handbook of Japan 2026, Table 12.2, Labour Force Survey 2025",
+     "url": "https://www.stat.go.jp/english/data/handbook/pdf/2026half_2.pdf",
+     "date": "2026-09"
+    }
+   ]
+  }
+ ],
+ "notes": "What the numbers are: of all people at work in a land, the share that works in each kind of job. Farming is section A, industry is sections B to F (so it includes mining, power, water and building), services are all the rest. Members are weighted by how many people work there. Everything was read on 21 December 2026. Measured or assumed: a year is marked measured when at least two thirds of the land's workers live in countries where a national survey, census or official count was made within three years, and where that count lies within 5 in 100 of the number used here (or where the ILO itself marks a survey behind its number). For 2025, which has no years after it, five years back are allowed. Everything else is marked assumed. broadCover and fineCover give the share of workers covered that way. For the sections the count must be from 2020 or later. Places at war since their last survey (Ukraine, Sudan, South Sudan, Syria) never count as covered in 2025. Two ways to see 1980 to 1990: broad is made to run on without a false step into the ILO's series of today. broadAsPrinted holds the numbers exactly as they were counted or estimated at the time. They differ for six lands: LAC, BRA, AFR, SAS, SEA and OCE. The biggest gap is in Brazil (29 in 100 in farming as printed for 1980, 22 as counted today). Use broadAsPrinted if you want what history books say, broad if you want a smooth line. Where two sources differ a lot, and what was taken. Brazil 1995: 26 in 100 in farming in the survey of the time, 16 in the ILO's series (taken, because it fits today's count). Nepal: 82 in 100 in the count of 1991, 78 in the ILO's edition of June 2025, 40 in the newest edition (taken), most likely because the newest survey no longer counts people who farm only for their own food; with the older reading South Asia would have about 2 in 100 more farmers. Papua New Guinea: 73 in 100 in the census of 2000, 27 in the ILO's series (taken). Guatemala 1995: 52 against 27. Pakistan 1995: 47 against 41. Romania 1995: 40 against 32. Japan 2025 by section: the national count was taken, not the ILO's. China 2025 by section: the ILO's split has less than half as many people in information and property as the census of 2020, so the census was taken; because it is five years old, China's sections are marked assumed. Saudi Arabia by section: the household survey (used here) and the state's register lie 4 to 7 in 100 apart in building, trade, support services and private homes, so the sections are marked assumed there too. The United States, Canada and Mexico by section: the three use a North American list of industries, and the ILO's copies turn it into the international sections with slips of up to 2 in 100, so their own offices' numbers were taken. For 38 other countries the OECD holds the sections their own offices sent in; in 36 of them the ILO's split agrees to within 1 in 100, in Costa Rica and New Zealand to within 2. The ILO's picture of the 1990s in poor countries changes from edition to edition. Treat the years 1980 to 2000 for Africa, South Asia and Latin America as a good guess, right to about 5 in 100. Left out for want of any data: Anguilla, Bonaire with Saba and Saint Eustatius, Montserrat, Guernsey and Jersey (together fewer than 0.2 million workers). A missing number is null. That is so only for sections T and U in Taiwan and Japan, whose offices count these few people inside other services, and for U in the United States and Canada, where they are inside government. Each person is counted once, by the main job. Unpaid work at home is not counted, and several of the newest surveys seem to leave out people who grow food only for their own table, so farming in Africa, Nepal, Laos and Papua New Guinea is likely larger in life than in these numbers. Checks made: every row adds up to 1; no land lies outside the range of its members; for 138 countries with a survey by section since 2020 the ILO's split was compared with the survey, and in 113 of them the two agree to within 1 in 100 workers. The lands were also added up a second time from the World Bank's own tables: from 1995 to 2025 they agree to within 2 in 100, but for Saudi Arabia from 2000 to 2010 (up to 5 in 100, because the World Bank still holds an older ILO edition) and China in 2020 and 2025 (3 in 100, because the official count is used here). Taiwan is not in those tables. All 20 lands together: 3.58 billion people at work in 2025, 26 in 100 of them in farming. A second reader checked this file on 21 December 2026; what was changed stands in corrections.",
+ "corrections": [
+  {
+   "where": "zones.USA.fine.shares",
+   "was": {
+    "A": 0.01522,
+    "B": 0.00228,
+    "C": 0.09654,
+    "D": 0.00948,
+    "E": 0.0047,
+    "F": 0.07697,
+    "G": 0.11942,
+    "H": 0.06526,
+    "I": 0.0609,
+    "J": 0.0424,
+    "K": 0.05169,
+    "L": 0.01944,
+    "M": 0.06194,
+    "N": 0.04716,
+    "O": 0.03744,
+    "P": 0.08825,
+    "Q": 0.14804,
+    "R": 0.01884,
+    "S": 0.02761,
+    "T": 0.00354,
+    "U": 0.00288
+   },
+   "is": {
+    "A": 0.01361,
+    "B": 0.00325,
+    "C": 0.09457,
+    "D": 0.0072,
+    "E": 0.00585,
+    "F": 0.07414,
+    "G": 0.13034,
+    "H": 0.05272,
+    "I": 0.06411,
+    "J": 0.04277,
+    "K": 0.04891,
+    "L": 0.01727,
+    "M": 0.06315,
+    "N": 0.04384,
+    "O": 0.04859,
+    "P": 0.08829,
+    "Q": 0.14383,
+    "R": 0.02246,
+    "S": 0.03155,
+    "T": 0.00355,
+    "U": null
+   },
+   "why": "The ILO's copy of the American survey is turned into the international sections with slips: 10.7 million people under transport where the official table has 8.6, and 6.1 million under government where it has 7.9. Replaced by the official table, moved line by line.",
+   "source": "U.S. Bureau of Labor Statistics, Current Population Survey, table 18b: employed people by detailed industry, annual averages 2025",
+   "url": "https://www.bls.gov/cps/cpsaat18b.htm"
+  },
+  {
+   "where": "zones.USA.broad 2025 (farming, industry, services)",
+   "was": [
+    0.0152,
+    0.19,
+    0.7948
+   ],
+   "is": [
+    0.0136,
+    0.185,
+    0.8014
+   ],
+   "why": "Made to agree with the official table of 2025. The years before stay on the ILO line, which lies 0.2 in 100 higher in farming and 0.5 in industry.",
+   "source": "U.S. Bureau of Labor Statistics, Current Population Survey, table 18b: employed people by detailed industry, annual averages 2025",
+   "url": "https://www.bls.gov/cps/cpsaat18b.htm"
+  },
+  {
+   "where": "zones.CAN.fine.shares",
+   "was": {
+    "A": 0.01087,
+    "B": 0.01204,
+    "C": 0.08784,
+    "D": 0.00746,
+    "E": 0.00435,
+    "F": 0.07768,
+    "G": 0.14111,
+    "H": 0.04545,
+    "I": 0.05428,
+    "J": 0.03914,
+    "K": 0.04994,
+    "L": 0.01314,
+    "M": 0.05117,
+    "N": 0.03571,
+    "O": 0.07474,
+    "P": 0.09363,
+    "Q": 0.14528,
+    "R": 0.02273,
+    "S": 0.02801,
+    "T": 0.0043,
+    "U": 0.00113
+   },
+   "is": {
+    "A": 0.01273,
+    "B": 0.0133,
+    "C": 0.08929,
+    "D": 0.00693,
+    "E": 0.00291,
+    "F": 0.07723,
+    "G": 0.15546,
+    "H": 0.0515,
+    "I": 0.05595,
+    "J": 0.05126,
+    "K": 0.05171,
+    "L": 0.01551,
+    "M": 0.0658,
+    "N": 0.03619,
+    "O": 0.05939,
+    "P": 0.07573,
+    "Q": 0.13772,
+    "R": 0.01898,
+    "S": 0.0185,
+    "T": 0.00391,
+    "U": null
+   },
+   "why": "The ILO's 2025 split for Canada is its own estimate and is off by up to 1.8 in 100: teaching 9.4 where Statistics Canada counts 7.6, government 7.5 where it counts 5.9, too few in computing and in expert work. Replaced by Statistics Canada's survey; mixed groups are divided by the number of jobs in each.",
+   "source": "Statistics Canada, table 14-10-0023: Labour force characteristics by industry, annual; Statistics Canada, table 36-10-0489: number of jobs by detailed industry, 2024; OECD, employment by activity (ISIC rev. 4), as sent in by the statistics offices",
+   "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410002301"
+  },
+  {
+   "where": "zones.CAN.broad 1995 to 2025 (year, farming, industry, services)",
+   "was": [
+    [
+     1995,
+     0.0315,
+     0.2293,
+     0.7392
+    ],
+    [
+     2000,
+     0.0252,
+     0.2329,
+     0.7419
+    ],
+    [
+     2005,
+     0.0212,
+     0.2269,
+     0.7519
+    ],
+    [
+     2010,
+     0.0178,
+     0.2026,
+     0.7796
+    ],
+    [
+     2015,
+     0.0164,
+     0.2006,
+     0.783
+    ],
+    [
+     2020,
+     0.0156,
+     0.1956,
+     0.7888
+    ],
+    [
+     2025,
+     0.0109,
+     0.1894,
+     0.7997
+    ]
+   ],
+   "is": [
+    [
+     1995,
+     0.0384,
+     0.227,
+     0.7346
+    ],
+    [
+     2000,
+     0.0307,
+     0.232,
+     0.7373
+    ],
+    [
+     2005,
+     0.0253,
+     0.2271,
+     0.7476
+    ],
+    [
+     2010,
+     0.0205,
+     0.2037,
+     0.7758
+    ],
+    [
+     2015,
+     0.0191,
+     0.2013,
+     0.7796
+    ],
+    [
+     2020,
+     0.018,
+     0.1951,
+     0.7869
+    ],
+    [
+     2025,
+     0.0127,
+     0.1897,
+     0.7976
+    ]
+   ],
+   "why": "From 1995 on the ILO's line has farms alone under farming and counts forestry and fishing under mining, so farming fell too fast between 1990 and 1995 (4.2 to 3.2 instead of 4.2 to 3.8). Replaced by the numbers Statistics Canada sends to the OECD, plus waste.",
+   "source": "OECD, employment by activity (ISIC rev. 4), as sent in by the statistics offices",
+   "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_ALFS@DF_ALFS_EMP_ISIC/USA+CAN+MEX........?startPeriod=1980&dimensionAtObservation=AllDimensions"
+  },
+  {
+   "where": "zones.MEX.fine.shares",
+   "was": {
+    "A": 0.1137,
+    "B": 0.00664,
+    "C": 0.16552,
+    "D": 0.00301,
+    "E": 0.00539,
+    "F": 0.06441,
+    "G": 0.20577,
+    "H": 0.05124,
+    "I": 0.07623,
+    "J": 0.00902,
+    "K": 0.01438,
+    "L": 0.00455,
+    "M": 0.04621,
+    "N": 0.03692,
+    "O": 0.03772,
+    "P": 0.04884,
+    "Q": 0.03462,
+    "R": 0.00849,
+    "S": 0.02823,
+    "T": 0.03899,
+    "U": 0.00012
+   },
+   "is": {
+    "A": 0.10644,
+    "B": 0.00335,
+    "C": 0.16232,
+    "D": 0.00157,
+    "E": 0.00621,
+    "F": 0.07879,
+    "G": 0.19996,
+    "H": 0.05194,
+    "I": 0.08311,
+    "J": 0.00693,
+    "K": 0.01118,
+    "L": 0.00693,
+    "M": 0.02998,
+    "N": 0.02884,
+    "O": 0.03734,
+    "P": 0.04837,
+    "Q": 0.03429,
+    "R": 0.00894,
+    "S": 0.05475,
+    "T": 0.0386,
+    "U": 0.00016
+   },
+   "why": "The ILO's copy of the Mexican survey is turned into the international sections with slips: 3.8 million builders where the statistics office counts 4.7, 2.7 million experts where it counts 1.8, and 1.6 million too few in other services (most likely car repair). Replaced by the office's own sections.",
+   "source": "OECD, employment by activity (ISIC rev. 4), as sent in by the statistics offices; INEGI, ENOE, four quarters of 2025",
+   "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_ALFS@DF_ALFS_EMP_ISIC/USA+CAN+MEX........?startPeriod=1980&dimensionAtObservation=AllDimensions"
+  },
+  {
+   "where": "zones.MEX.broad 2005 to 2025 (year, farming, industry, services)",
+   "was": [
+    [
+     2005,
+     0.1521,
+     0.2477,
+     0.6002
+    ],
+    [
+     2010,
+     0.1451,
+     0.2368,
+     0.6181
+    ],
+    [
+     2015,
+     0.1383,
+     0.2466,
+     0.6151
+    ],
+    [
+     2020,
+     0.1307,
+     0.2475,
+     0.6218
+    ],
+    [
+     2025,
+     0.1137,
+     0.245,
+     0.6413
+    ]
+   ],
+   "is": [
+    [
+     2005,
+     0.1489,
+     0.259,
+     0.5921
+    ],
+    [
+     2010,
+     0.1389,
+     0.2435,
+     0.6176
+    ],
+    [
+     2015,
+     0.134,
+     0.2511,
+     0.6149
+    ],
+    [
+     2020,
+     0.1238,
+     0.2556,
+     0.6206
+    ],
+    [
+     2025,
+     0.1064,
+     0.2522,
+     0.6414
+    ]
+   ],
+   "why": "The same slips run through the years: industry 0.5 to 1.1 in 100 too low, farming 0.3 to 0.7 too high. Replaced by the numbers Mexico sends to the OECD. The survey stopped for some months of 2020, so that year is the mean of 2019 and 2021.",
+   "source": "OECD, employment by activity (ISIC rev. 4), as sent in by the statistics offices",
+   "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_ALFS@DF_ALFS_EMP_ISIC/USA+CAN+MEX........?startPeriod=1980&dimensionAtObservation=AllDimensions"
+  },
+  {
+   "where": "zones.REU.broad and broadAsPrinted 1980 (farming, industry, services)",
+   "was": [
+    0.3144,
+    0.325,
+    0.3606
+   ],
+   "is": [
+    0.3077,
+    0.3245,
+    0.3678
+   ],
+   "why": "Kazakhstan (9 in 100 of the land's workers) was left out without a word, because the World Bank's archive has no number of workers for it before 1990, though the text speaks of eleven republics. Its workers of 1990 were scaled back by population; its shares were already there.",
+   "source": "World Bank archive of April 1999 (workers in 1990) and World Bank, World Development Indicators, population",
+   "url": "https://api.worldbank.org/v2/country/KAZ/indicator/SP.POP.TOTL?format=json&date=1980:1990"
+  },
+  {
+   "where": "zones.REU.broad and broadAsPrinted 1985 (farming, industry, services)",
+   "was": [
+    0.298,
+    0.3133,
+    0.3887
+   ],
+   "is": [
+    0.2929,
+    0.3129,
+    0.3942
+   ],
+   "why": "Kazakhstan (9 in 100 of the land's workers) was left out without a word, because the World Bank's archive has no number of workers for it before 1990, though the text speaks of eleven republics. Its workers of 1990 were scaled back by population; its shares were already there.",
+   "source": "World Bank archive of April 1999 (workers in 1990) and World Bank, World Development Indicators, population",
+   "url": "https://api.worldbank.org/v2/country/KAZ/indicator/SP.POP.TOTL?format=json&date=1980:1990"
+  },
+  {
+   "where": "zones.REU.broadBasis and broadCover 1980",
+   "was": [
+    "measured",
+    0.92
+   ],
+   "is": [
+    "assumed",
+    0.24
+   ],
+   "why": "68 in 100 of these workers lived in the Soviet Union, whose republics were counted in 1987 and moved back to 1980 by the change of the whole Union. Seven years lie between, and the file's own rule allows three.",
+   "source": "Goskomstat USSR, Labour in the USSR, 1988, page 16",
+   "url": "https://istmat.org/files/uploads/22110/trud_v_sssr_1988_naselenie_i_trud._resursy.pdf"
+  },
+  {
+   "where": "zones.SAU.broadBasis and broadCover 1980",
+   "was": [
+    "measured",
+    1.0
+   ],
+   "is": [
+    "assumed",
+    0.0
+   ],
+   "why": "The number is right as printed (1979: 1.3 of 2.9 million in goods, 15.8 in 100 in farming), but it is an estimate of the Ministry of Planning, not a count of workers.",
+   "source": "Library of Congress, Saudi Arabia: A Country Study, chapter Labor",
+   "url": "https://countrystudies.us/saudi-arabia/39.htm"
+  },
+  {
+   "where": "zones.CHN.fineBasis",
+   "was": "measured",
+   "is": "assumed",
+   "why": "The three sectors are counted for 2025, but how industry and services divide inside is the census of 2020 carried forward. Since then building has shrunk and factories have grown: among workers from the countryside building fell from 18.3 to 13.8 in 100 (52 to 42 million people) and factories rose from 27.3 to 28.2 (78 to 85 million). So building is likely about 1 in 100 too high here and factories about 1 too low.",
+   "source": "National Bureau of Statistics of China, reports on workers from the countryside, 2025 and 2020 (https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901074.html)",
+   "url": "https://www.stats.gov.cn/sj/zxfb/202604/t20260430_1963472.html"
+  },
+  {
+   "where": "zones.SAU.fineBasis",
+   "was": "measured",
+   "is": "assumed",
+   "why": "The shares follow the household survey as the ILO adjusts it. The state's own register (18.5 million workers in the third quarter of 2025; soldiers and police are not in it) gives another picture: 3.4 million in building (18 in 100, here 12), 4.1 million in private homes (22, here 15), 1.8 million in trade (10, here 16), 1.4 million in support services (8, here 3). Two official counts that lie 4 to 7 in 100 apart cannot stand as measured. The numbers stay, so that all lands are counted alike.",
+   "source": "Gulf Labour Markets, Migration and Population programme, from the register of the General Authority for Statistics: foreigners at work by activity, to the third quarter of 2025 (only to judge the sections); The same programme and register: Saudis at work by activity, to the third quarter of 2025 (only to judge the sections); The same programme and register: all people at work, to the third quarter of 2025 (only to judge the sections); Al-Watan, workers in private homes by the register of the General Authority for Statistics: 4.139 million in the third quarter of 2025 (only to judge the sections)",
+   "url": "https://gulfmigration.grc.net/saudi-arabia-non-saudi-employed-population-by-main-group-of-economic-activities-q1-2021-q3-2025/"
+  },
+  {
+   "where": "zones.IND.sources, address of the survey of 2025",
+   "was": "https://api.mospi.gov.in/api/plfs/getData?frequency_code=1&indicator_code=4&state_code=99&gender_code=3&sector_code=3&Format=JSON&limit=200",
+   "is": "https://api.mospi.gov.in/api/plfs/getData?frequency_code=1&indicator_code=4&state_code=99&gender_code=3&sector_code=3&Format=JSON&limit=200&year=PLFS%202025",
+   "why": "As it stood the address opens the survey of 2022. With the year it opens 2025: farming 41.5, industry 25.3, services 33.2 in 100 by weekly status and the sections by usual status (farming 43.0), which agree with the shares used here to within 0.5 in 100 but for farming (1.5, as the text says).",
+   "source": "India, Ministry of Statistics, Periodic Labour Force Survey 2025, workers by industry section",
+   "url": "https://api.mospi.gov.in/api/plfs/getData?frequency_code=1&indicator_code=4&state_code=99&gender_code=3&sector_code=3&Format=JSON&limit=200&year=PLFS%202025"
+  }
+ ]
+}

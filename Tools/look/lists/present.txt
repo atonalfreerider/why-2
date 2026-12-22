@@ -1,0 +1,87 @@
+A0map view=frontier wait=1
+A1tree mode=why wait=6
+A2power lens=power wait=5
+A3money lens=money wait=5
+A4seen lens=attention wait=5
+A5future lens=future wait=5
+A6nvidia lens=people node=nvidia wait=6
+A7nvidiaFuture lens=future wait=6
+A8shops lens=people node=shops wait=6
+A9hand node=none mouse=.5,.3 wait=3
+
+B0map view=frontier wait=1
+B1900 mode=why year=1900 wait=6
+B1929 year=1929 wait=6
+B1955 year=1955 wait=6
+B1980 year=1980 wait=6
+B2000 year=2000 wait=6
+B2015 year=2015 wait=6
+B2026 year=2026 wait=6
+B1900rail year=1900 node=railways wait=7
+B1955money node=none year=1955 lens=money wait=6
+
+C0map view=frontier wait=1
+C1stopTwn mode=why stop=TWN month=6 wait=5
+C2stopPower stop=electricity month=3 wait=5
+C3stopHormuz stop=strait-of-hormuz month=6 wait=5
+C4stopTsmc stop=tsmc month=12 wait=5
+C5free stop=none node=none wait=4
+C6moatTsmc moat=tsmc wait=9
+C7moatGoogle moat=google wait=9
+C8moatOpenai moat=openai wait=9
+C9moatNone moat=none wait=5
+
+D0map view=frontier wait=1
+D1survive mode=why law=survive lawtime=.75 wait=6
+D2compete law=compete lawtime=.75 wait=6
+D3erode law=erode lawtime=.75 wait=6
+D4big law=big lawtime=.75 wait=6
+D5learn law=learn lawtime=.75 wait=6
+D6replace law=replace lawtime=.75 wait=6
+D7ground law=ground lawtime=.75 wait=6
+D8return law=return lawtime=.75 wait=6
+D9run law=run lawtime=.75 wait=6
+
+E0map view=frontier wait=1
+E1pushAi mode=why push=ai-work pushtime=4 wait=6
+E2pushChips push=chips-cut pushtime=4 wait=6
+E3pushSun push=sun pushtime=4 wait=6
+E4pushOlder push=older pushtime=4 wait=6
+E5fateOpenai push=none node=openai fate=10 wait=8
+E6fateNvidia node=nvidia fate=10 wait=8
+E7fateFarmers node=farmers fate=10 wait=8
+E8fateNone fate=0 node=none wait=5
+E9nextMode mode=next wait=8
+
+F0map view=frontier wait=1
+F1nurse mode=why person=hospital-nurse wait=7
+F2nurseFuture door=future wait=6
+F3driver person=none person=truck-driver wait=8
+F4founder person=giant-founder wait=8
+F5video person=video-maker-100k wait=8
+F6none person=none wait=5
+F7you view=frontier lens=people you=USA,35,40000,800 ahead=10 way=build wait=6
+F8youWhy mode=why wait=6
+
+G0map view=frontier wait=2
+G1money lens=money wait=4
+G2power lens=power wait=4
+G3seen lens=attention wait=4
+G4future lens=future year=2045 wait=5
+G5y1985 lens=power year=1985 wait=5
+G6china lens=people year=2026 land=CHN wait=5
+G7usaFuture land=USA lens=future year=2040 wait=6
+G8powerNext mode=next year=2026 lens=people wait=7
+G9powerNext75 year=1975 wait=6
+
+@1080x2160
+P0map view=frontier wait=1
+P1tree mode=why wait=6
+P2nvidia node=nvidia wait=6
+P3shops node=shops wait=6
+P4moat node=none moat=tsmc wait=9
+P5law moat=none law=erode lawtime=.75 wait=6
+P6push law=none push=ai-work pushtime=4 wait=6
+P7fate push=none node=openai fate=10 wait=8
+P8nurse fate=0 node=none person=hospital-nurse wait=7
+P9next person=none mode=next wait=8

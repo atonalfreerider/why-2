@@ -1,0 +1,26 @@
+@1024x576
+overview view=overview bare=1 wait=2.5
+cosmos view=cosmos bare=1 wait=2.5
+life view=life bare=1 wait=2.5
+hominins view=hominins bare=1 wait=2.5
+prehistory view=prehistory bare=1 wait=2.5
+civilizations view=civilizations bare=1 wait=2.5
+smv view=smv bare=1 wait=2.5
+footprint view=footprint bare=1 wait=2.5
+
+@1024x576
+where view=frontier bare=1 wait=2.5
+money view=frontier lens=money bare=1 wait=3
+power view=frontier lens=power bare=1 wait=2.5
+seen view=frontier lens=attention bare=1 wait=3
+me view=frontier lens=people you=USA,35,40000,800 ahead=10 way=build bare=1 wait=5
+
+@1024x576
+z0 view=frontier bare=1 wait=1
+why mode=why lens=people bare=1 wait=6
+moats moat=tsmc bare=1 wait=9
+laws moat=none law=erode bare=1 lawtime=.75 wait=6
+pushes law=none push=ai-work pushtime=4 bare=1 wait=6
+person push=none person=hospital-nurse bare=1 wait=7
+futures person=none node=nvidia fate=10 bare=1 wait=8
+next fate=0 node=none mode=next lens=people bare=1 wait=8

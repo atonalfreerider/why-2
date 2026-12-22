@@ -16,6 +16,9 @@ import sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import land  # noqa: E402
+
 DATA = os.path.join(HERE, "..", "..", "Assets", "Resources", "Data")
 FROM, TO, WORLDS = 2026, 2050, 200
 # names short enough for a sentence about one world
@@ -142,47 +145,47 @@ def main():
     gulf[at["SAU"]], gulf[at["MEA"]] = -.10, -.08
 
     events = [
-        dict(id="crash", name="Market crash", role="capital", tile=0, u=.76, v=.24, up=4.6, odds=crash["odds"]["value"] / 100, measured=True, chance="10% of years",
+        dict(id="crash", name="Market crash", role="capital", **over("USA", -69.5, 40.9), up=4.6, odds=crash["odds"]["value"] / 100, measured=True, chance="10% of years",
              line="Shares are bought with hope and debt. When hope turns, owners lose first and jobs follow.",
              low=after * (.35 + .65 * depth), own=fall * (.45 + .55 * depth), rise=1, half=2, stay=.1,
              source=f"10 of 98 years (Damodaran). Losses: {len(crashes)} such years since 1950 (US Census).",
              fact=("Shares, in such a year", f"{-fall:.0%} lower")),
-        dict(id="taiwan", name="War over Taiwan", role="state", tile=at_tile("TWN"), u=-.10, v=-.10, up=4.2, odds=.02, chance="≈2% of years",
+        dict(id="taiwan", name="War over Taiwan", role="state", **over("TWN", 120.0, 22.6), up=4.2, odds=.02, chance="≈2% of years",
              line="One island makes most of the finest chips. War stops them, and all that is built with them.",
              low=taiwan, own=taiwan * 1.5, rise=1, half=4, stay=.3,
              source="Chips: SIA and BCG. Losses follow today's trade. Odds: a guess.",
              fact=("Finest chips made there", f"{chips['share']['value']}%")),
-        dict(id="hormuz", name="Hormuz stays shut", role="state", tile=at_tile("MEA"), u=.36, v=.03, up=3.6, odds=.03, first=.35, until=2033, chance="≈35% in 2027",
+        dict(id="hormuz", name="Hormuz stays shut", role="state", **over("MEA", 56.4, 26.4), up=3.6, odds=.03, first=.35, until=2033, chance="≈35% in 2027",
              line="A fifth of the world's oil passed here. While ships stay away, fuel and work cost more.",
              low=np.where(fuel > 0, -.05 * fuel, -.018 * fuel) + gulf, own=np.where(fuel > 0, -.05 * fuel, -.03 * fuel) + gulf, rise=1, half=2, stay=.1,
              source="Oil: US EIA. Losses follow fuel imports. Odds: a guess.",
              fact=("Oil that still passes", f"{strait['now']['value'] / strait['now']['beforeWar']['value']:.0%}")),
-        dict(id="pandemic", name="Pandemic", role="people", tile=at_tile("IND"), u=-1.25, v=-1.25, up=4.0, odds=.02, chance="≈2% of years",
+        dict(id="pandemic", name="Pandemic", role="people", **over("IND", 72.1, 11.6), up=4.0, odds=.02, chance="≈2% of years",
              line="A new germ travels as fast as people fly. It can begin anywhere, and work stops everywhere.",
              low=np.clip(dip * 1.25, -.14, -.02), own=np.full(n, -.06), rise=1, half=1.5, stay=.15,
              source=f"Losses follow 2020, {'the one such year' if len(plagues) == 1 else f'one of {len(plagues)} such years'} since 1946. Odds: a guess.",
              fact=("Life lost in the US in 2020", f"{life[2019] - life[2020]:.1f} years")),
-        dict(id="machines", name="Machines do office work", role="capital", tile=0, u=-.46, v=.10, up=5.0, above=True, odds=.05, once=True, chance="≈5% a year",
+        dict(id="machines", name="Machines do office work", role="capital", **over("USA", -112.3, 39.8), up=5.0, above=True, odds=.05, once=True, chance="≈5% a year",
              line="Machines write, plan and code. Owners gain first; pay falls, then cheaper work lifts most people.",
              low=-.09 * office, later=.22 * office * (.5 + .5 * rich), own=.55 * (.35 + .65 * depth), rise=3, half=3, stay=0, keep=1, lag=6,
              source="Services: World Bank. How much and when: a guess.",
              fact=("US economy that is services", f"{val(E['USA']['valueAdded']['services']):.0f}%")),
-        dict(id="debt", name="Debt crisis", role="state", tile=at_tile("BRA"), u=.10, v=-.10, up=4.2, odds=.03, chance="≈3% of years",
+        dict(id="debt", name="Debt crisis", role="state", **over("BRA", -50.7, -17.9), up=4.2, odds=.03, chance="≈3% of years",
              line="States spend more than they tax. When lenders stop, spending is cut and incomes fall for years.",
              low=-gap, own=-2 * gap, rise=1, half=5, stay=.3,
              source="Loss: what each state borrows in a year (IMF). Odds: a guess.",
              fact=("Washington borrows of what it spends", f"{gap[at['USA']] / (val(E['USA']['govSpending']) / 100):.0%}")),
-        dict(id="truce", name="US and China truce ends", role="state", tile=at_tile("CHN"), u=.98, v=.42, up=4.2, odds=.08, first=.25, until=2032, once=True, chance="≈25% in January 2027",
+        dict(id="truce", name="US and China truce ends", role="state", **over("CHN", 120.2, 40.8), up=4.2, odds=.08, first=.25, until=2032, once=True, chance="≈25% in January 2027",
              line="Their pause in the trade war ends on 10 January 2027. Without a new one, goods cost more.",
              low=stopped([("CHN", "USA", .5)]) - .003, own=stopped([("CHN", "USA", .5)]) * 2.5 - .02, rise=2, half=6, stay=.5,
              source="Tariffs: Peterson Institute. Losses follow today's trade. Odds: a guess.",
              fact=("US tariff on Chinese goods", f"{tariffs['usOnChina']['value']:.0f}%")),
-        dict(id="births", name="Fewer births, older lands", role="people", tile=at_tile("JPN"), u=-.05, v=.02, up=4.6, odds=1, since=2033, sure=True, chance="almost certain",
+        dict(id="births", name="Fewer births, older lands", role="people", **over("JPN", 136.0, 38.5), up=4.6, odds=1, since=2033, sure=True, chance="almost certain",
              line="The old of 2050 are already born. Fewer workers carry more people, and some lands shrink.",
              low=then / young - 1, own=np.zeros(n), rise=24, half=99, stay=1,
              source="Working age in 2050 against today: United Nations, middle path.",
              fact=("Koreans over 65 in 2050", f"{zones[at['KOR']]['ages2050'][4]:.0%}")),
-        dict(id="online", name="A billion more online", role="people", tile=at_tile("AFR"), u=-.10, v=.10, up=3.8, odds=.08, once=True, since=2033, chance="≈8% a year",
+        dict(id="online", name="A billion more online", role="people", **over("AFR", 12.3, 3.7), up=3.8, odds=.08, once=True, since=2033, chance="≈8% a year",
              line="The youngest lands join the network. New work, new customers, new fame.",
              low=.10 * np.clip(1 - pc / 25000, 0, 1), own=.12 * np.clip(1 - pc / 25000, 0, 1), rise=10, half=99, stay=1,
              source="Ages: United Nations. Odds and gains: a guess.",
@@ -255,11 +258,12 @@ def main():
     print(os.path.getsize(path), "bytes")
 
 
-def at_tile(zone, name=None):
-    """The zone's first and largest tile."""
+def over(zone, lon, lat):
+    """Over a place on Earth, reckoned from the zone's largest tile (it may lie off the coast)."""
     tiles = load(DATA, "frontier", "land.json")["tiles"]
-    mine = [(i, t) for i, t in enumerate(tiles) if t["zone"] == zone]
-    return max(mine, key=lambda p: p[1]["people"])[0] if "people" in mine[0][1] else mine[0][0]
+    i, q = max(((i, t) for i, t in enumerate(tiles) if t["zone"] == zone), key=lambda p: p[1]["people"])
+    u, v = land.local(dict(q, c=(q["lon"], q["lat"])), lon, lat)
+    return dict(tile=i, u=round(float(u), 3), v=round(float(v), 3))
 
 
 def pack(e):

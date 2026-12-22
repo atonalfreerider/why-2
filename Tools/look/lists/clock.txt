@@ -1,0 +1,18 @@
+q1 view=overview arrive=0 wait=4 say=1
+q2 view=cosmos wait=4 say=1
+q3 view=earth wait=4 say=1
+q4 view=life wait=4 say=1
+q5 view=hominins wait=4 say=1
+q6 view=prehistory wait=4 say=1
+q7 view=civilizations wait=4 say=1
+q8 view=modern wait=4 say=1
+q9 view=smv wait=4 say=1
+q10 view=present wait=4 say=1
+q11 view=footprint wait=4 say=1
+
+@1080x2160
+u1 view=overview arrive=0 wait=4 say=1
+u2 view=cosmos wait=4 say=1
+u3 view=life wait=4 say=1
+u4 view=civilizations wait=4 say=1
+u5 view=smv wait=4 say=1

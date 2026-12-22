@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""The ground of the frontier: twenty lands cut from NASA's night picture, each drawn as large as its population, with the high ground
-where the lights are brightest. Writes Assets/Resources/Data/frontier/ground.bytes (two 16-bit fields per tile) and land.json (tiles, places).
+"""The ground of the frontier: twenty lands cut from NASA's night picture, each drawn as large as its share of the world's power (hegemony.json,
+made by build_hegemony.py: run that first), with the high ground where the lights are brightest. Writes Assets/Resources/Data/frontier/ground.bytes
+(two 16-bit fields per tile) and land.json (tiles, and where they lie for every measure and year).
 
 What the ground stores is not a height but a rank: t = -log10(share of the land's people who own more). t = 1: one in ten owns more; t = 2: one in a
 hundred. The app turns the rank into money with the land's own wealth curve for the year shown, so the same ground rises and sinks with time.
 
-    python3 Tools/frontier/land.py [--fields] [preview.png]
+    python3 Tools/frontier/land.py [--shapes | --fields | --layout] [preview.png]
 """
 import json
 import os
@@ -19,14 +20,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 from cities import CITIES  # noqa: E402
-from shapes import TILES  # noqa: E402
+from shapes import STRAITS, TILES  # noqa: E402
 
 PICTURE = os.path.join(ROOT, "Assets/Resources/Data/pictures/earth-at-night-2012.jpg")
 OUT = os.path.join(ROOT, "Assets/Resources/Data/frontier")
-N = 320                    # texels a side of a tile
-LAND_PER_MILLION = np.pi * .030 ** 2   # square world units of land for a million people, the same everywhere
+N = 512                    # texels a side of a tile
+WEST = .25             # world units: the map as large as its people reaches further east than the others. So far west it is laid, to lie in the same picture
+LAND_PER_MILLION = np.pi * .030 ** 2   # square world units for a million people where the map is as large as its people, and all lands together: the people of 2025
 MARGIN = .16               # world units of sea kept round a land in its tile (the shore's glow, the water's depth)
-YEARS = list(range(1980, 2051, 10))
+LATER = [2030, 2040, 2050]             # years after the last measured one
 
 
 # ---------------------------------------------------------------- the picture
@@ -150,8 +152,54 @@ def largest_parts(m, keep=.004):
     return ok[lab]
 
 
-def build(pop):
-    """pop: zone -> {year: thousand people}."""
+class Power:
+    """What every tile holds of the world, by measure ("power", its seven levers, "people") and by step of the years (hegemony.json)."""
+
+    def __init__(self):
+        d = json.load(open(os.path.join(OUT, "hegemony.json"), encoding="utf-8"))
+        self.years, self.least, self.union = d["years"], d["least"], d["union"]
+        self.now = len(self.years) - 1
+        self.lands = [z["id"] for z in d["lands"]]
+        self.measures = [m["id"] for m in d["measures"]] + ["people"]
+        self.shares = np.array([z["shares"] for z in d["lands"]]).transpose(1, 0, 2)
+        self.people = {t["id"]: t["people"] for t in d["tiles"]}
+        self.parts = {t["id"]: np.array(t["parts"]) for t in d["tiles"] if "parts" in t}      # of what its land holds, by measure and step
+        self.zone = {t[0]: t[1] for t in TILES}
+        self.broke = self.years.index(self.union["until"])           # the last step at which the Soviet Union stands
+        pop = json.load(open(os.path.join(HERE, "population.json"), encoding="utf-8"))["thousands"]
+        self.total = sum(pop[z]["2025"] for z in pop) / 1000 * LAND_PER_MILLION
+        self.later = {t: [sum(pop[z][str(y)] for z in [self.zone[t]]) / pop[self.zone[t]]["2025"] * self.people[t][-1] for y in LATER] for t in self.people}
+
+    def zone_at(self, tile, step):
+        return self.union["land"] if step <= self.broke and tile in self.union["tiles"] else self.zone[tile]
+
+    def areas(self, measure, step):
+        """Square world units of every tile. How a land's area lies on its parts says hegemony.json."""
+        if measure == "people":
+            of = {t: (p + self.later[t])[step] for t, p in self.people.items()}
+            return {t: v / 1000 * LAND_PER_MILLION for t, v in of.items()}
+        step = min(step, self.now)
+        share = np.maximum(self.shares[self.measures.index(measure), :, step], self.least)
+        share = dict(zip(self.lands, share / share.sum()))
+        return {t: self.total * share[self.zone_at(t, step)] * (self.parts[t][self.measures.index(measure), step] if t in self.parts else 1) for t in self.people}
+
+
+def strait(tile, U, V, at):
+    """Where a tile's land has to leave the water of a strait open."""
+    water = np.zeros(U.shape, bool)
+    for t, line in STRAITS.values():
+        if t != tile: continue
+        lon, lat, wide = np.array(line, float).T
+        p = np.c_[at(lon, lat), wide]
+        for a, b in zip(p[:-1], p[1:]):
+            d = b - a
+            f = np.clip(((U - a[0]) * d[0] + (V - a[1]) * d[1]) / (d[0] ** 2 + d[1] ** 2), 0, 1)
+            water |= np.hypot(U - a[0] - f * d[0], V - a[1] - f * d[1]) < a[2] + f * d[2]
+    return water
+
+
+def build(power):
+    """The shapes, at the size of the last measured year."""
     land, light = picture()
     S = 6                              # borders are drawn this much finer than the picture
     owner = np.full((540 * S, 960 * S), 255, np.uint8)
@@ -160,6 +208,7 @@ def build(pop):
         ImageDraw.Draw(m).polygon([((x + 160) * 3 * S, (90 - y) * 3 * S) for x, y in TILES[k][3]], fill=255)
         owner[np.asarray(m) > 0] = k
     tiles = []
+    size = power.areas("power", power.now)
     for k, (tid, zone, part, poly) in enumerate(TILES):
         ys, xs = np.nonzero(owner[::S, ::S] == k)
         on = land[ys, xs] > .5
@@ -167,9 +216,9 @@ def build(pop):
         w = np.cos(np.radians(lat))
         c = (float((lon * w).sum() / w.sum()), float((lat * w).sum() / w.sum()))
         x, y = forward(lon, lat, c)
-        people = part if part else pop[zone][2025]
+        area = size[tid]
         true = w.sum() * np.radians(1 / 3) ** 2                      # steradians of land
-        scale = np.sqrt(people / 1000 * LAND_PER_MILLION / true)
+        scale = np.sqrt(area / true)
         cx, cy = (x.max() + x.min()) / 2 * scale, (y.max() + y.min()) / 2 * scale
         half = max(x.max() - x.min(), y.max() - y.min()) / 2 * scale + MARGIN + .02
         a = (np.arange(N) + .5) / N * 2 * half - half
@@ -187,19 +236,20 @@ def build(pop):
         soft = blur(np.where(mine, np.clip(f, 0, 1), 0), max(1.0, .008 / cell))
         m = largest_parts(soft > .5)
         m = ~largest_parts(~m, .012)                 # pinholes (dark halos of bright cities) are land, a great lake is not
-        # the land's area is its people, to the last texel: move the coast until it is
-        want = people / 1000 * LAND_PER_MILLION / cell ** 2
-        ds = distance(m, cell)
+        # the land's area is its power, to the last texel: move the coast until it is
+        want = area / cell ** 2
+        water = strait(tid, U, V, lambda lon, lat: (np.array(forward(lon, lat, c)) * scale - [[cx], [cy]]).T)
+        ds = distance(m & ~water, cell)
         lo, hi = -.12, .12
         for _ in range(24):
             mid = (lo + hi) / 2
-            if (ds > mid).sum() > want: lo = mid
+            if ((ds > mid) & ~water).sum() > want: lo = mid
             else: hi = mid
-        ds = distance(ds > lo, cell)
+        ds = distance((ds > lo) & ~water, cell)
         li = np.where(inside, sample(light, glon, glat), 0)
         # nearby light of other lands must not raise this one's border
         li = np.where(mine, li, 0)
-        tiles.append(dict(id=tid, zone=zone, people=people, c=c, scale=float(scale), cx=float(cx), cy=float(cy), half=float(half), cell=cell, sdf=ds, light=li, U=U, V=V, seed=k + 3))
+        tiles.append(dict(id=tid, zone=zone, people=power.people[tid][power.now], area=float((ds > 0).sum() * cell ** 2), c=c, scale=float(scale), cx=float(cx), cy=float(cy), half=float(half), cell=cell, sdf=ds, light=li, U=U, V=V, seed=k + 3))
     fields(tiles)
     return tiles
 
@@ -211,7 +261,7 @@ def carve(up, land, sdf, cell, seed, steps=80, dt=.35):
     rng = np.random.default_rng(seed)
     sea = ~land.ravel()
     u = np.where(land, up, 0).ravel()
-    soft = (.65 + .7 * vnoise(*np.meshgrid(np.arange(n) / 23., np.arange(n) / 23.), seed + 91, 3)).ravel()     # some rock gives way sooner
+    soft = (.65 + .7 * vnoise(*np.meshgrid(np.arange(n) / n * 14, np.arange(n) / n * 14), seed + 91, 3)).ravel()     # some rock gives way sooner
     h = np.where(land, .4 * np.clip(sdf, 0, None) + .004 * rng.random((n, n)), 0).ravel()   # at first all of it leans to the nearest coast, so no water is caught inland
     me = np.arange(n * n)
     ring = [(0, 1, 1.), (1, 0, 1.), (0, -1, 1.), (-1, 0, 1.), (1, 1, 2 ** .5), (1, -1, 2 ** .5), (-1, 1, 2 ** .5), (-1, -1, 2 ** .5)]
@@ -260,7 +310,7 @@ def fields(tiles):
     ranks(tiles, raw)
     # the richest hundredth stand along ridgelines, not on one horn: the high ground is levelled, broken once more and ranked again
     for q in tiles:
-        l, s, t = max(.042, 7 * q["cell"]), q["seed"], q["t"]
+        l, s, t = max(.042 * np.sqrt(np.sqrt(q["area"] / (q["people"] / 1000 * LAND_PER_MILLION))), 7 * q["cell"]), q["seed"], q["t"]
         X, Y = q["U"] + 31.7 * s, q["V"] + 12.9 * s
         bend = .5 * (vnoise(X / l * .8, Y / l * .8, s + 24, 2) - .5)
         rough = vnoise(X / l + bend, Y / l - bend, s + 21, 3, ridged=True)
@@ -273,9 +323,9 @@ def ranks(tiles, raw):
     """Heights of any scale to t, the same share of a zone's people at every height whatever the form."""
     for zone in sorted({q["zone"] for q in tiles}):
         part = [q for q in tiles if q["zone"] == zone]
-        # tiles of one zone differ in texel size: rank by area, not by count
+        # tiles of one zone differ in the size of a texel and in the room of a person: rank by people, not by count
         v = np.concatenate([raw[q["id"]][q["sdf"] > 0] for q in part])
-        w = np.concatenate([np.full((q["sdf"] > 0).sum(), q["cell"] ** 2) for q in part])
+        w = np.concatenate([np.full((q["sdf"] > 0).sum(), q["cell"] ** 2 * q["people"] / q["area"]) for q in part])
         o = np.argsort(v)
         above = 1 - (np.cumsum(w[o]) - .5 * w[o]) / w.sum()
         xs, ts = v[o], -np.log10(above)
@@ -288,18 +338,22 @@ def form(q):
     """The form of one tile, before its heights become ranks."""
     U, V, cell, land = q["U"], q["V"], q["cell"], q["sdf"] > 0
     s = q["seed"]
-    size = np.sqrt(q["people"] / 1000 * LAND_PER_MILLION)         # side of the land if it were a square
-    near = blur(q["light"], max(1.0, .012 / cell))
-    wide = blur(q["light"], max(1.0, .055 / cell))
+    side = np.sqrt(q["area"])                                     # side of the land if it were a square
+    # Against the size its people would give it a land is wider or narrower. Its ranges go half of that way: a wide land has more of them, not wide
+    # dough, a small one fewer, not needles.
+    q["ease"] = ease = float(np.sqrt(side / np.sqrt(q["people"] / 1000 * LAND_PER_MILLION)))
+    size = side / ease
+    near = blur(q["light"], max(1.0, .012 * side / cell))
+    wide = blur(q["light"], max(1.0, .055 * side / cell))
     unit = lambda a: np.clip((a - np.percentile(a[land], 5)) / max(np.percentile(a[land], 97) - np.percentile(a[land], 5), 1e-6), 0, 1.3)
-    X, Y = U + 17.3 * s, V + 9.1 * s
+    X, Y = U / ease + 17.3 * s, V / ease + 9.1 * s
     dx = vnoise(X * 2.2, Y * 2.2, s + 2, 5) - .5
     dy = vnoise(X * 2.2 + 9, Y * 2.2 + 4, s + 3, 5) - .5
     ridge = vnoise(X * 3.1 + .9 * dx, Y * 3.1 + .9 * dy, s + 1, 5, ridged=True)
     big = vnoise(X * 1.6 + 2, Y * 1.6 + 8, s + 4, 3)
     # distances bend with the ground, so a city's high ground has shoulders and spurs instead of being round
-    bu = U + .11 * dx + .035 * (vnoise(X * 9, Y * 9, s + 8, 3) - .5)
-    bv = V + .11 * dy + .035 * (vnoise(X * 9 + 5, Y * 9 + 3, s + 9, 3) - .5)
+    bu = U + ease * (.11 * dx + .035 * (vnoise(X * 9, Y * 9, s + 8, 3) - .5))
+    bv = V + ease * (.11 * dy + .035 * (vnoise(X * 9 + 5, Y * 9 + 3, s + 9, 3) - .5))
     at = []
     for zone, _, lon, lat, w in CITIES:
         if zone != q["zone"]:
@@ -327,85 +381,149 @@ def form(q):
 
 
 # ---------------------------------------------------------------- layout
-def layout(tiles, pop):
-    """Where the lands lie: as on the map, pushed apart until none overlaps, for every decade (they grow and drift)."""
-    n = len(tiles)
-    geo = np.array([[q["c"][0], q["c"][1]] for q in tiles])
-    home = np.c_[(geo[:, 0] - 20) / 124 * 5.05, (geo[:, 1] - 22) / 36 * 1.50]
-    shift = {"SEA": (.35, -.45), "OCE": (.1, -.1), "SAS.west": (-.55, .25), "MEA": (-.35, 0), "SAU": (-.35, 0), "RUS": (-.1, -.15), "IND": (-.1, -.15), "JPN": (.1, .1)}
-    home += np.array([shift.get(q["id"], (0, 0)) for q in tiles])
-    bound = []
-    for q in tiles:
-        m = q["sdf"] > 0
-        edge = m & (np.abs(q["sdf"]) < 1.5 * q["cell"])
-        ys, xs = np.nonzero(edge)
-        pick = np.linspace(0, len(ys) - 1, min(len(ys), 260)).astype(int)
-        bound.append(np.c_[q["U"][ys[pick], xs[pick]], q["V"][ys[pick], xs[pick]]])
-    grad = [np.stack(np.gradient(q["sdf"], q["cell"])[::-1], -1) for q in tiles]
-    grow = lambda year: np.array([np.sqrt(pop[q["zone"]][year] / pop[q["zone"]][2025]) for q in tiles])
-    links = [("USA", "CAN", .055), ("USA", "MEX", .055), ("MEX", "LAC.north", .05), ("LAC.north", "LAC.south", .05), ("LAC.south", "BRA", .05), ("GBR", "EU27", .06), ("EU27", "REU.east", .05), ("EU27", "AFR", .10), ("REU.turkey", "EU27", .06),
-             ("SAS.west", "IND", .05), ("SAS.nepal", "IND", .045), ("SAS.east", "IND", .045), ("SAS.lanka", "IND", .045), ("MEA", "SAS.west", .06), ("CHN", "SEA", .07), ("CHN", "KOR", .07), ("KOR", "JPN", .06), ("CHN", "TWN", .06), ("SEA", "OCE", .10),
-             ("REU.turkey", "MEA", .05), ("REU.asia", "CHN", .07), ("RUS", "REU.asia", .06), ("MEA", "SAU", .035), ("AFR", "MEA", .08), ("SAS.nepal", "CHN", .06), ("REU.east", "RUS", .06)]
-    idx = {q["id"]: i for i, q in enumerate(tiles)}
-    gaps = {}
-    for a, b, g in links:
-        gaps[idx[a], idx[b]] = gaps[idx[b], idx[a]] = g
-    area = np.array([(q["sdf"] > 0).sum() * q["cell"] ** 2 for q in tiles])
+# Neighbours: two tiles, a true place on the border or shore of each (longitude, latitude), the water between them (world units), how strongly they hold.
+SPRINGS = [
+    ("USA", "CAN", (-96, 49), (-96, 49), .05, 1), ("USA", "CAN", (-80, 43), (-80, 43), .05, .5), ("USA", "MEX", (-104, 30), (-104, 30), .05, 1), ("MEX", "LAC.north", (-91, 16), (-91, 15), .05, 1),
+    ("LAC.north", "LAC.south", (-79, 9), (-77, 8), .05, 1), ("LAC.south", "BRA", (-60, -12), (-60, -12), .04, 1), ("LAC.south", "BRA", (-56, -28), (-56, -28), .04, 1.2),
+    ("GBR", "EU27", (.5, 50.8), (0, 49.4), .07, 1), ("GBR", "EU27.ireland", (-5, 53), (-6.3, 53), .05, 1), ("EU27", "REU.east", (23.5, 50), (23.5, 50), .05, 1), ("EU27", "REU.turkey", (24, 35.4), (28, 41), .06, 1),
+    ("EU27", "AFR", (-5.5, 36.2), (-5.5, 35.5), .12, .6), ("EU27", "AFR", (14, 37), (11, 36.5), .14, .6), ("REU.east", "RUS", (35, 51), (35, 51), .05, 1), ("EU27", "RUS", (28, 60), (30, 60), .07, .35),
+    ("RUS", "REU.asia", (62, 54), (62, 54), .05, 1), ("REU.turkey", "MEA", (42, 37), (42, 37), .04, 1), ("REU.turkey", "RUS", (43, 43), (43, 43), .10, .05), ("REU.turkey", "REU.east", (33, 42), (33, 46), .12, .1),
+    ("MEA", "SAU", (45, 29.5), (45, 29.5), .035, 1), ("MEA", "SAU", (48, 17), (48, 17), .035, .6), ("AFR", "SAU", (37.5, 20), (39.5, 20), .09, .8), ("AFR", "MEA", (32.5, 30), (34.5, 31), .08, .6),
+    ("MEA", "SAS.west", (61, 28), (62, 28), .05, 1), ("MEA", "REU.asia", (58, 38), (58, 38), .07, .7), ("SAS.west", "IND", (72, 28), (72, 28), .045, 1), ("SAS.nepal", "IND", (84, 27), (84, 27), .04, 1),
+    ("SAS.nepal", "CHN", (85, 28.5), (85, 28.5), .05, .6), ("SAS.east", "IND", (89, 24), (89, 24), .04, 1), ("SAS.lanka", "IND", (80, 9), (79.5, 9.5), .04, 1), ("IND", "CHN", (92, 28), (92, 28), .08, .8),
+    ("SAS.west", "CHN", (75, 37), (75, 37), .08, .4), ("REU.asia", "CHN", (81, 45), (81, 45), .06, 1), ("RUS", "CHN", (115, 50), (115, 49.5), .08, .6), ("CHN", "SEA", (104, 22), (104, 22), .07, 1),
+    ("SAS.east", "SEA", (92, 21), (94, 20), .10, .4), ("CHN", "KOR", (122, 38), (126, 37), .08, 1), ("KOR", "JPN", (129, 35.5), (131, 34), .07, 1), ("CHN", "TWN", (119, 25.5), (120.5, 24.5), .07, 1),
+    ("SEA", "OCE", (140, -6), (124, -16), .10, 1), ("TWN", "SEA", (121, 22), (121, 18), .12, .4), ("JPN", "TWN", (130, 31), (122, 25), .22, .25), ("RUS", "JPN", (143, 47), (143, 45), .20, .8),
+    # the oceans: wide, but no wider than they must be
+    ("USA", "EU27", (-70, 42), (-9, 40), .62, .35), ("USA", "GBR", (-68, 45), (-6, 55), .55, .25), ("BRA", "AFR", (-35, -7), (-12, 7), .55, .35), ("USA", "AFR", (-76, 36), (-17, 20), .80, .15),
+    ("AFR", "IND", (50, 8), (75, 12), .45, .25), ("SAU", "IND", (56, 20), (70, 20), .30, .2), ("AFR", "OCE", (45, -20), (115, -28), 1.3, .08), ("IND", "SEA", (80, 14), (97, 8), .28, .3), ("LAC.north", "AFR", (-60, 14), (-17, 14), 1.1, .08),
+    ("USA", "BRA", (-80, 25), (-50, 0), .50, 0),                       # Brazil does not come to lie before Florida
+]
+FREE = .12                             # the least water between lands that are no neighbours
+SQUEEZE = np.array([.005, .022])       # how the whole is held together, east-west and north-south
+MIDDLE = np.array([.35, .0])           # where the middle of the world lies
 
-    def relax(P, s, steps, pull):
-        for _ in range(steps):
-            move = np.zeros_like(P)
-            for i in range(n):
-                for j in range(n):
-                    if i == j or np.hypot(*(P[i] - P[j])) > (tiles[i]["half"] * s[i] + tiles[j]["half"] * s[j]) * 1.45:
-                        continue
-                    gap = gaps.get((i, j), .13)
-                    # i's coast points seen from j: how deep they lie inside j's coast, grown by the gap
-                    p = (P[i] + bound[i] * s[i] - P[j]) / s[j]
-                    h = tiles[j]["half"]
-                    gx = (p[:, 0] + h) / (2 * h) * N - .5
-                    gy = (p[:, 1] + h) / (2 * h) * N - .5
-                    ok = (gx > 0) & (gx < N - 1) & (gy > 0) & (gy < N - 1)
-                    if not ok.any():
-                        continue
-                    ix, iy = gx[ok].astype(int), gy[ok].astype(int)
-                    d = tiles[j]["sdf"][iy, ix] * s[j] + gap
-                    hit = d > 0
-                    if not hit.any():
-                        continue
-                    push = -(grad[j][iy[hit], ix[hit]] * d[hit][:, None]).mean(0) * min(1, .25 + hit.mean() * 3)
-                    away = P[i] - P[j]
-                    push += .25 * away / (np.hypot(*away) + 1e-6) * d[hit].max()
-                    share = area[j] / (area[i] + area[j])
-                    move[i] += push * share
-                    move[j] -= push * (1 - share)
-            for a, b, g in links:                      # neighbours stay neighbours
-                i, j = idx[a], idx[b]
-                p = (P[i] + bound[i] * s[i] - P[j]) / s[j]
-                h = tiles[j]["half"]
-                near = -np.hypot(np.maximum(np.abs(p[:, 0]) - h, 0), np.maximum(np.abs(p[:, 1]) - h, 0))
-                q = np.clip(((p + h) / (2 * h) * N - .5).astype(int), 0, N - 1)
-                d = tiles[j]["sdf"][q[:, 1], q[:, 0]] + near
-                k = int(np.argmax(d))
-                open_ = -d[k] * s[j] - g * 1.25
-                if open_ > 0:
-                    v = P[j] - P[i]
-                    v = v / (np.hypot(*v) + 1e-6) * min(open_, .5) * .10
-                    share = area[j] / (area[i] + area[j])
-                    P[i] = P[i] + v * share
-                    P[j] = P[j] - v * (1 - share)
-            P = P + .55 * move + pull * (home - P)
-        return P
 
-    base = relax(relax(home.copy(), grow(2025), 420, .010), grow(2025), 160, .0008)
-    out = {2025: base}
-    P = base
-    for y in [2030, 2040, 2050]:
-        P = out[y] = relax(P.copy(), grow(y), 60, .001)
-    P = base
-    for y in [2020, 2010, 2000, 1990, 1980]:
-        P = out[y] = relax(P.copy(), grow(y), 60, .001)
-    return out, grow
+class Shore:
+    """The coasts of all tiles as points and as fields, for the layout."""
+
+    def __init__(self, tiles, count=110):
+        self.tiles, self.points, self.inland = tiles, [], []
+        for q in tiles:
+            edge = (q["sdf"] > 0) & (np.abs(q["sdf"]) < 1.5 * q["cell"])
+            ys, xs = np.nonzero(edge)
+            o = np.argsort(np.arctan2(ys - ys.mean(), xs - xs.mean()))
+            k = o[np.linspace(0, len(o) - 1, min(len(o), count)).astype(int)]
+            self.points.append(np.c_[q["U"][ys[k], xs[k]], q["V"][ys[k], xs[k]]])
+            gy, gx = np.gradient(q["sdf"], q["cell"])
+            self.inland.append(np.stack([gx, gy], -1))
+        self.reach = np.array([np.hypot(*p.T).max() for p in self.points])
+        idx = {q["id"]: i for i, q in enumerate(tiles)}
+        self.springs, self.near = [], {}
+        for a, b, pa, pb, gap, hold in SPRINGS:
+            i, j = idx[a], idx[b]
+            self.springs.append((i, j, local(tiles[i], *pa), local(tiles[j], *pb), gap, hold))
+            self.near[i, j] = self.near[j, i] = min(gap, self.near.get((i, j), 9))
+
+    def inside(self, i, j, P, g):
+        """How deep the coast points of i lie inside j's coast (negative outside), and the way inland there."""
+        q, m = self.tiles[j], (P[i] + self.points[i] * g[i] - P[j]) / g[j]
+        c = np.clip(m, -q["half"] * .999, q["half"] * .999)
+        k = ((c + q["half"]) / (2 * q["half"]) * N).astype(int)
+        return (q["sdf"][k[:, 1], k[:, 0]] - np.hypot(*(m - c).T)) * g[j], self.inland[j][k[:, 1], k[:, 0]]
+
+    def part(self, P, g, mass, ease, share, slack=1.):
+        """Lands that touch move apart, the lighter one further. Returns the worst overlap of the waters that should lie between them."""
+        M, worst = np.zeros_like(P), 0
+        for i in range(len(P)):
+            for j in range(len(P)):
+                if i == j or np.hypot(*(P[i] - P[j])) > self.reach[i] * g[i] + self.reach[j] * g[j] + FREE: continue
+                d, w = self.inside(i, j, P, g)
+                d = d + slack * self.near.get((i, j), FREE)
+                hit = d > 0
+                if not hit.any(): continue
+                away = P[i] - P[j]
+                away = away / (np.hypot(*away) + 1e-9)
+                out = -(w[hit] * d[hit][:, None]).sum(0)
+                out = out / np.hypot(*out) if np.hypot(*out) > 1e-9 else away
+                out = out + ease * away
+                push = out / np.hypot(*out) * d[hit].max() * share
+                q = mass[j] / (mass[i] + mass[j])
+                M[i] += push * q
+                M[j] -= push * (1 - q)
+                worst = max(worst, float(d[hit].max()))
+        return P + M, worst
+
+    def settle(self, P, g, steps, keep=0., home=None, springs=1.):
+        """Springs between neighbours pull, coasts push, until the lands lie still; then only the coasts, until none touches another."""
+        P = P.copy()
+        mass = np.array([q["area"] for q in self.tiles]) * g ** 2
+        mass = mass ** .8
+        for it in range(steps):
+            cool = springs * (1 if it < .6 * steps else 1 - .7 * (it / steps - .6) / .4)
+            F = -SQUEEZE * springs * (P - MIDDLE)
+            for i, j, a, b, gap, hold in self.springs:
+                v = P[j] + b * g[j] - P[i] - a * g[i]
+                far = np.hypot(*v) + 1e-9
+                f = v / far * np.clip((far - gap) * hold * .22 * cool, -.5, .5)
+                q = mass[j] / (mass[i] + mass[j])
+                F[i] += f * q
+                F[j] -= f * (1 - q)
+            if home is not None: F += keep * (home - P)
+            P = P + F
+            for _ in range(2): P, _w = self.part(P, g, mass, .5, .4)
+        for it in range(200):
+            P, worst = self.part(P, g, mass, .35 + .05 * max(0, it - 30), .35, .9)        # hooked into each other: straight apart
+            if worst < .010: break
+        X = np.concatenate([P[i] + self.points[i] * g[i] for i in range(len(P))])
+        return P + MIDDLE - (X.min(0) + X.max(0)) / 2, X.max(0) - X.min(0), worst
+
+
+def local(q, lon, lat):
+    """A place on Earth in a tile's own frame (world units from its centre)."""
+    x, y = forward(np.array([float(lon)]), np.array([float(lat)]), q["c"])
+    return np.array([x[0] * q["scale"] - q["cx"], y[0] * q["scale"] - q["cy"]])
+
+
+def chain(job):
+    """The layouts of one measure for every step, each found from its neighbour in time, so no land jumps."""
+    tiles, power, measure, start = job
+    shore = Shore(tiles)
+    area = np.array([q["area"] for q in tiles])
+    steps = len(power.years) + len(LATER)
+    g = [np.sqrt(np.array([power.areas(measure, k)[q["id"]] for q in tiles]) / area) for k in range(steps)]
+    out, said = [None] * steps, []
+    now = power.now
+    if start is None:
+        geo = np.array([q["c"] for q in tiles])
+        P = shore.settle(np.c_[(geo[:, 0] - 20) / 124 * 5.05, (geo[:, 1] - 22) / 36 * 1.5], g[now], 320)[0]
+        P = shore.settle(P, g[now], 200)
+    else: P = shore.settle(start, g[now], 0 if measure == "people" else 260, springs=0 if measure == "people" else 1)
+    out[now] = P
+    for k in list(range(now - 1, -1, -1)) + list(range(now + 1, steps)):
+        last = out[k + 1 if k < now else k - 1][0]
+        if k > now and measure != "people": out[k] = out[now]
+        else: out[k] = shore.settle(last, g[k], 6 if measure == "people" else 120, .01, last, .15 if measure == "people" else 1)
+    if measure != "people":            # then all years together: a land is drawn to the middle between where it lies before and after, so none wanders there and back
+        for turn in range(3):
+            for k in range(now - 1, -1, -1) if turn % 2 == 0 else range(now):
+                home = out[k + 1][0] if k == 0 else (out[k - 1][0] + out[k + 1][0]) / 2
+                out[k] = shore.settle(.5 * (out[k][0] + home), g[k], 40, .15 if turn else .05, home)
+    for k in range(steps):
+        far = np.hypot(*(out[k][0] - out[k - 1][0]).T) if k else np.zeros(len(tiles))
+        said.append(f"  {(power.years + LATER)[k]:<8} {out[k][1][0]:5.2f} x {out[k][1][1]:4.2f}  touching {max(0, out[k][2] - .0):.3f}  farthest moved {far.max():.2f} {tiles[int(far.argmax())]['id']}")
+    return measure, np.array([o[0] for o in out]), said
+
+
+def layout(tiles, power, old=None):
+    """Where the lands lie, for every measure and step: neighbours stay neighbours at their true borders, none overlaps, the whole stays as wide as it was."""
+    from multiprocessing import Pool
+    first = chain((tiles, power, "power", None))
+    now = first[1][power.now]
+    people = now if old is None else np.array([old[q["id"]] for q in tiles])
+    with Pool() as pool: rest = pool.map(chain, [(tiles, power, m, people if m == "people" else now) for m in power.measures[1:]])
+    for m, _, said in [first] + rest: print(m, *said, sep="\n")
+    return {m: P for m, P, _ in [first] + rest}
 
 
 def place(tiles, lon, lat, zone=None):
@@ -431,7 +549,7 @@ def cached(tiles_file):
         a = (np.arange(N) + .5) / N * 2 * m["half"] - m["half"]
         U, V = np.meshgrid(a, a)
         tiles.append(dict(m, c=tuple(m["c"]), U=U, V=V, sdf=z[m["id"] + "|sdf"], light=z[m["id"] + "|light"]))
-    return tiles, {int(y): np.array(p) for y, p in json.loads(str(z["pos"])).items()}
+    return tiles, {m: np.array(p) for m, p in json.loads(str(z["pos"])).items()}
 
 
 def relief(tiles, P, path, width=1800, step=.15, cap=3.2):
@@ -462,41 +580,61 @@ def relief(tiles, P, path, width=1800, step=.15, cap=3.2):
     Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8)).save(path)
 
 
+def write(tiles, pos, power):
+    """land.json: the tiles, and their centres for every measure and step."""
+    order = [q["id"] for q in tiles]
+    meta = {"note": "The frontier's lands: outlines cut from NASA's Earth at night (2012, public domain); area = the land's share of the world's power in " + str(power.years[-1]) + " (hegemony.json), all lands together as large as 2025's people at landPerMillion; "
+                    "t = -log10 of the share who own more, high where the night lights are bright (assumed), with ranges between the cities (assumed). 'maps': where each tile's centre lies, by measure and year; its size there is the square root of what it holds.",
+            "size": N, "landPerMillion": LAND_PER_MILLION, "total": round(power.total, 5), "years": power.years + LATER,
+            "tiles": [dict(id=q["id"], zone=q["zone"], people=q["people"], area=round(q["area"], 6), half=round(q["half"], 5), top=round(q["top"], 3), lon=round(q["c"][0], 3), lat=round(q["c"][1], 3), scale=round(q["scale"], 6),
+                           cx=round(q["cx"], 5), cy=round(q["cy"], 5)) for q in tiles],
+            "maps": [{"id": m, "at": [[[round(float(v), 4) for v in P[k][order.index(t)] - (WEST if m == "people" else 0, 0)] for k in range(len(P))] for t in order]} for m, P in pos.items()]}
+    json.dump(meta, open(os.path.join(OUT, "land.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
+
+def keep(tiles, pos, path):
+    np.savez_compressed(path, pos=json.dumps({m: P.tolist() for m, P in pos.items()}), meta=json.dumps([{k: v for k, v in q.items() if k not in ("U", "V", "sdf", "light", "t")} for q in tiles], default=float),
+                        **{f"{q['id']}|{k}": q[k] for q in tiles for k in ("sdf", "light")})
+
+
 if __name__ == "__main__":
     import time
     t0 = time.time()
     CACHE = os.path.join(HERE, "land-cache.npz")
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    data = json.load(open(os.path.join(HERE, "population.json"), encoding="utf-8"))
-    pop = {z: {int(y): v for y, v in s.items()} for z, s in data["thousands"].items()}
+    power = Power()
+    # where the lands lay when the map was as large as its people: that map stays, as "people"
+    was = json.load(open(os.path.join(HERE, "layout-people.json"), encoding="utf-8"))["at"]
+    if "--layout" in sys.argv:         # same shapes and ranks, new places
+        tiles, _ = cached(CACHE)
+        r = np.load(os.path.join(HERE, "land-ranks.npz"))
+        for q in tiles: q["t"], q["top"] = r[q["id"]], float(r[q["id"]].max())
+        pos = layout(tiles, power, was)
+        keep(tiles, pos, CACHE)
+        write(tiles, pos, power)
+        print(round(time.time() - t0, 1), "s")
+        sys.exit()
     if "--fields" in sys.argv:         # same shapes and places, new ranks
         tiles, pos = cached(CACHE)
         fields(tiles)
     else:
-        tiles = build(pop)
-        pos, _ = layout(tiles, pop)
-        np.savez_compressed(CACHE, pos=json.dumps({y: p.tolist() for y, p in pos.items()}), meta=json.dumps([{k: v for k, v in q.items() if k not in ("U", "V", "sdf", "light", "t")} for q in tiles], default=float),
-                            **{f"{q['id']}|{k}": q[k] for q in tiles for k in ("sdf", "light")})
+        tiles = build(power)
+        pos = cached(CACHE)[1] if "--shapes" in sys.argv else layout(tiles, power, was)      # new shapes, same places
+        keep(tiles, pos, CACHE)
     np.savez_compressed(os.path.join(HERE, "land-ranks.npz"), **{q["id"]: q["t"] for q in tiles})
     os.makedirs(OUT, exist_ok=True)
     enc = b""
-    for q in tiles:                    # t in 1/6000 (0 .. 10.9), the coast distance in 1/50,000 world units about 32768
+    for q in tiles:                    # t in 1/6000 (0 .. 10.9), the coast distance in 1/20,000 world units about 32768
         a = np.clip(q["t"] * 6000, 0, 65535).astype("<u2")
-        b = np.clip(q["sdf"] * 50000 + 32768, 0, 65535).astype("<u2")
+        b = np.clip(q["sdf"] * 20000 + 32768, 0, 65535).astype("<u2")
         # stored as differences along a row, which deflate packs well
         for c in (a, b):
             enc += np.diff(c.astype(np.int32), axis=1, prepend=0).astype("<i4").astype("<u2").tobytes()
     z = zlib.compressobj(9, zlib.DEFLATED, -15)
     packed = z.compress(enc) + z.flush()
     open(os.path.join(OUT, "ground.bytes"), "wb").write(packed)
-    meta = {"note": "The frontier's lands: outlines cut from NASA's Earth at night (2012, public domain); area = people, the same for everyone; t = -log10 of the share who own more, high where the night lights are bright (assumed), with ranges between the cities added.",
-            "size": N, "landPerMillion": LAND_PER_MILLION, "years": sorted(pos),
-            "tiles": [dict(id=q["id"], zone=q["zone"], people=q["people"], half=round(q["half"], 5), top=round(q["top"], 3), lon=round(q["c"][0], 3), lat=round(q["c"][1], 3), scale=round(q["scale"], 6), cx=round(q["cx"], 5), cy=round(q["cy"], 5),
-                           at=[[round(float(v), 4) for v in pos[y][i]] for y in sorted(pos)]) for i, q in enumerate(tiles)]}
-    json.dump(meta, open(os.path.join(OUT, "land.json"), "w", encoding="utf-8"), indent=0)
-    P = pos[2025]
-    lo = (P - np.array([[q["half"]] * 2 for q in tiles])).min(0)
-    hi = (P + np.array([[q["half"]] * 2 for q in tiles])).max(0)
-    print("bytes", len(packed), "extent", lo.round(2), hi.round(2), round(time.time() - t0, 1), "s")
+    write(tiles, pos, power)
+    P = pos["power"][power.now]
+    print("bytes", len(packed), "sdf", min(q["sdf"].min() for q in tiles).round(2), max(q["sdf"].max() for q in tiles).round(2), round(time.time() - t0, 1), "s")
     if args:
         relief(tiles, P, args[0])

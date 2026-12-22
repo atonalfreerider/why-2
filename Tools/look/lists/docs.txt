@@ -1,0 +1,16 @@
+@1600x900
+z0 view=frontier wait=1
+dtree mode=why wait=7
+dnvidia node=nvidia wait=7
+dmoat node=none moat=tsmc wait=9
+dlaw moat=none law=erode lawtime=.75 wait=6
+dstop law=none stop=TWN month=6 wait=5
+
+@1600x900
+dmap view=frontier lens=power wait=5
+dnext mode=next lens=people wait=5 year=1990 then=6
+dnurse year=2026 mode=why person=hospital-nurse wait=8
+dfate person=none node=openai fate=10 wait=8
+
+@1600x900
+doverview view=overview wait=4

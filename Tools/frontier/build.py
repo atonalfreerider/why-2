@@ -23,6 +23,7 @@ from zones import IDS, NAMES  # noqa: E402
 OUT = os.path.join(ROOT, "Assets/Resources/Data/frontier")
 YEARS = [1980, 1990, 2000, 2010, 2020, 2025, 2030, 2040, 2050]
 T_MAX, T_STEP = 9.0, .1
+AWAY = 200 / 6371      # so far from where it is on Earth may a city's hill lie, and its street half as far again (radii of the Earth)
 
 
 def load(name):
@@ -39,11 +40,16 @@ def sig(v, n=3):
 
 
 def tiles():
-    """The tiles of land.py's last run, with the two fields a place needs."""
+    """The tiles of land.py's last run, with the two fields a place needs, where they lie in every one of YEARS and how much wider a person
+    stands there than where the map is as large as its people."""
     meta = json.load(open(os.path.join(OUT, "land.json"), encoding="utf-8"))
     cache, ranks = (np.load(os.path.join(HERE, f)) for f in ("land-cache.npz", "land-ranks.npz"))
     N = meta["size"]
-    for q in meta["tiles"]:
+    power = next(m["at"] for m in meta["maps"] if m["id"] == "power")
+    when = [meta["years"].index(y) for y in YEARS]
+    for i, q in enumerate(meta["tiles"]):
+        q["at"] = [power[i][k] for k in when]
+        q["wide"] = math.sqrt(q["area"] / (q["people"] / 1000 * meta["landPerMillion"]))
         a = (np.arange(N) + .5) / N * 2 * q["half"] - q["half"]
         q["U"], q["V"] = np.meshgrid(a, a)
         q["cell"] = 2 * q["half"] / N
@@ -52,19 +58,25 @@ def tiles():
     return meta["tiles"]
 
 
-def climb(q, u, v, reach):
+def own(q, u, v, others):
+    """The ground nearer to a city than to any other."""
+    d = np.hypot(q["U"] - u, q["V"] - v)
+    return np.all([d < np.hypot(q["U"] - a, q["V"] - b) for a, b in others] + [q["sdf"] > 0], 0)
+
+
+def climb(q, u, v, reach, own):
     """The highest ground within reach of a place: where a city's name and its owners belong."""
     d = np.hypot(q["U"] - u, q["V"] - v)
-    k = np.unravel_index(np.argmax(np.where((d < reach) & (q["sdf"] > 0), q["t"] - 2.2 * d / reach, -1)), d.shape)
+    k = np.unravel_index(np.argmax(np.where((d < reach) & own, q["t"] - 2.2 * d / reach, -1)), d.shape)
     return float(q["U"][k]), float(q["V"][k])
 
 
-def street(q, u, v, reach=.10):
+def street(q, u, v, reach, own):
     """A gentle slope beside a city's summit where about one in eleven owns more: where a visitor lands among its people."""
     d = np.hypot(q["U"] - u, q["V"] - v)
     gy, gx = np.gradient(q["t"], q["cell"])
-    near = (d < reach) & (q["sdf"] > .5 * q["cell"])
-    k = np.unravel_index(np.argmin(np.where(near, 1.6 * np.abs(q["t"] - 1.05) + .9 * d / reach + .018 * np.hypot(gx, gy), 1e9)), d.shape)
+    near = (d < reach) & own & (q["sdf"] > .5 * q["cell"])
+    k = np.unravel_index(np.argmin(np.where(near, 1.6 * np.abs(q["t"] - 1.05) + .9 * d / reach + .018 * q["wide"] * np.hypot(gx, gy), 1e9)), d.shape)
     return float(q["U"][k]), float(q["V"][k])
 
 
@@ -130,11 +142,13 @@ def main():
                       "blocs": [b["bloc"] for b in s.get("blocs", [])], "temper": temper(tempers, "state:" + z)}})
     byname = {}
     cities = []
-    for z, name, lon, lat, w in CITIES:
-        d, i, u, v = land.place(T, lon, lat, z)
-        u, v = climb(T[i], u, v, .07 + .05 * w)
+    seats = [land.place(T, lon, lat, z)[1:] for z, _, lon, lat, _ in CITIES]
+    for (z, name, _, _, w), (i, u, v) in zip(CITIES, seats):
+        ranges = math.sqrt(T[i]["wide"])          # its ranges go half way with the land's size (land.form)
+        mine = own(T[i], u, v, [(a, b) for j, a, b in seats if j == i and (a, b) != (u, v)])
+        u, v = climb(T[i], u, v, min((.07 + .05 * w) * ranges, AWAY * T[i]["scale"]), mine)
         byname[name] = (i, u, v)
-        u, v = street(T[i], u, v)
+        u, v = street(T[i], u, v, min(.10 * ranges, .5 * AWAY * T[i]["scale"]), mine)
         cities.append({"name": name, "zone": z, "tile": i, "u": round(u, 4), "v": round(v, 4), "weight": w})
     # the richest stand over the seat of what made them rich, not where they live
     SEAT = {"Elon Musk": "Austin", "Larry Page": "San Francisco Bay", "Sergey Brin": "San Francisco Bay", "Jeff Bezos": "Seattle", "Mark Zuckerberg": "San Francisco Bay", "Larry Ellison": "Austin", "Bernard Arnault & family": "Paris",

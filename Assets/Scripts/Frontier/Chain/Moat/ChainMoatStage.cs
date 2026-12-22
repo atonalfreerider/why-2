@@ -22,7 +22,7 @@ namespace Why.Frontier
         const int Queue = 3400;
 
         /// <summary>Places along a stem, sides round it, the most stems and the most loose leaves and scales. The first stem is its own, the last the end of that inside the cup.</summary>
-        const int Steps = 48, Sides = 10, MostStems = 16, Within = MostStems - 1, MostBits = 176;
+        const int Steps = 48, MostStems = 16, Within = MostStems - 1, MostBits = 176;
 
         /// <summary>How many pixels a year is high on a screen 1080 high, at least.</summary>
         const float RowHigh = 26;
@@ -199,7 +199,6 @@ namespace Why.Frontier
             stemTable = Table("Stems of rivals", Steps, MostStems);
             stemMesh = Tubes();
             Material wood = new Material(Shader.Find("Why/ChMoatStem")) { name = "Stems of rivals", renderQueue = Queue + 5 };
-            if (Handheld) wood.EnableKeyword("CH_LITE");
             wood.SetTexture(StemsId, stemTable);
             stems = AddMesh("MoatStems", stemMesh, wood);
 
@@ -233,7 +232,8 @@ namespace Why.Frontier
             List<int> index = new List<int>();
             for (int i = 0; i < MostStems; i++)
             {
-                int first = at.Count, sides = i == 0 || i == Within ? 2 * Sides : Sides;
+                // eight flat faces: the shader takes each for one tier
+                int first = at.Count, sides = 8;
                 for (int k = 0; k < Steps; k++)
                 {
                     for (int s = 0; s <= sides; s++) at.Add(new Vector3(i, k, s / (float)sides));

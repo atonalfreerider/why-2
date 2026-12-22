@@ -74,8 +74,9 @@ Shader "Why/ChGleam"
                 float3 col = (gold ? CH_GLEAM_GOLD * 0.03 : ChLeafTier(ChWhich(n.works, min(v.rank.x, 0.9999))) * 0.055) * _ChCrown.y;
                 col += ChLeafLit(most) * _ChCrown.y * _ChCrown.y * (strong * lerp(0.34 * full, lerp(1.70, 0.46 * full, saturate(3 * rich)), peak) * (1 - 0.6 * rich) * top);
                 float3 warm = CH_GLEAM_GOLD * _ChCrown.z * (strong * full * 0.42 * rich * (2 - top));
-                col *= each;
-                warm *= each;
+                // the pads are cut bodies now: only a breath of this light is left round them, or they would be haze
+                col *= each * 0.42;
+                warm *= each * 0.55;
                 if (max(max(col.r, warm.r), max(col.g, col.b)) < 0.003 || n.reach <= 1e-4) return o;
                 float3 right = normalize(cross(float3(0, 1, 0), -eye)), up = cross(-eye, right);
                 // a handful of leaves that is not the peak has no lamp of its own, and nobody shines onto the next

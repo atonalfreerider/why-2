@@ -11,8 +11,8 @@ namespace Why.Frontier
     /// <summary>
     /// The leaves of the tree: one for each billion dollars a year that stays with a thing as pay, profit and wear. A thing keeps the
     /// places of its leaves from year to year, so one mesh holds them all and going to another year only adds some and drops some.
-    /// Why/ChLeaf puts them where their thing is this moment; Why/ChHollow is the shade between them, Why/ChGleam the soft light
-    /// behind them, Why/ChStalk what holds them, for whoever comes near.
+    /// Why/ChLeaf puts them where their thing is this moment; Why/ChHull is the cut body they stand on, Why/ChGleam the soft light
+    /// behind them, Why/ChStalk what holds them, for whoever comes near; Why/ChHollow is the faint body of a crowd without leaves.
     /// </summary>
     public sealed class ChainLeavesLayer : GraphLayer
     {
@@ -53,6 +53,7 @@ namespace Why.Frontier
         int few;
         Corner[] today, before;
         Lobes hollow, gleam;
+        ChainHull hull;
         MeshRenderer others, stalks, otherStalks;
         ChainLeafFate fate;
         int[] room;
@@ -117,7 +118,7 @@ namespace Why.Frontier
             });
             room = new int[nodes];
             for (int i = 0; i < nodes; i++) room[i] = Room(PadOf(net, i));
-            Parallel.Invoke(Leaves, () => hollow = Hollows(), () => gleam = Gleams());
+            Parallel.Invoke(Leaves, () => hollow = Hollows(), () => gleam = Gleams(), () => hull = Hulls());
         }
 
         /// <summary>The leaves there are today, and apart from them those that only other years have.</summary>
@@ -166,15 +167,28 @@ namespace Why.Frontier
 
         static ushort Part(float v) => (ushort)Mathf.RoundToInt(65535 * Mathf.Clamp01(v));
 
-        /// <summary>A body in every lobe, of the shape of a lobe; and one in every crowd of people that has no leaves.</summary>
+        /// <summary>A cut dome under the leaves of every thing.</summary>
+        ChainHull Hulls()
+        {
+            ChainHull all = new ChainHull();
+            for (int i = 0; i < net.Nodes.Count; i++)
+            {
+                ChainPad pad = PadOf(net, i);
+                if (pad != null) all.Add(i, pad, InGround(net, i));
+            }
+
+            return all;
+        }
+
+        /// <summary>A faint body in every crowd of people that has no leaves, a ball for each of its lobes.</summary>
         Lobes Hollows()
         {
-            (Vector3[], int[]) fine = Ball(1), rough = few > 1 ? Ball(0) : fine;
+            (Vector3[] ball, int[] faces) = Ball(few > 1 ? 0 : 1);
             Lobes g = new Lobes();
             for (int i = 0; i < net.Nodes.Count; i++)
             {
-                ChainPad pad = PadOf(net, i) ?? CrowdOf(net, i);
-                (Vector3[] ball, int[] faces) = PadOf(net, i) != null ? rough : fine;
+                if (PadOf(net, i) != null) continue;
+                ChainPad pad = CrowdOf(net, i);
                 bool ground = InGround(net, i);
                 for (int k = 0; pad != null && k < pad.Lobe.Length; k++)
                 {
@@ -277,6 +291,7 @@ namespace Why.Frontier
         {
             if (net == null || !(ChainForm.Now is ChainTree)) return;
             transform.SetParent(ChainRoot.Transform, false);
+            AddMesh("Hulls", hull.Mesh(), new Material(Shader.Find("Why/ChHull")) { name = "Chain hulls" });
             AddMesh("Hollows", MeshOf("Chain hollows", hollow), new Material(Shader.Find("Why/ChHollow")) { name = "Chain hollows" });
             Material leaf = new Material(Shader.Find("Why/ChLeaf")) { name = "Chain leaves" };
             Mesh now = MeshOf("Chain leaves", today), then = MeshOf("Chain leaves of other years", before);
@@ -288,6 +303,7 @@ namespace Why.Frontier
             AddMesh("Gleams", MeshOf("Chain gleams", gleam), new Material(Shader.Find("Why/ChGleam")) { name = "Chain gleams" });
             today = before = null;
             hollow = gleam = null;
+            hull = null;
             fate = new ChainLeafFate(net, few);
             FrontierShots.Setting("crown", Look);
         }

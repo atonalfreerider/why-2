@@ -75,14 +75,14 @@ Shader "Why/ChMoat"
 
                 // which scale lies on top here: the tip of the row below, or this row's own
                 float q0 = i.on.y * m + MoShift(k - 1, seed), q1 = i.on.y * m + MoShift(k, seed), x0 = frac(q0) * 2 - 1, x1 = frac(q1) * 2 - 1;
-                float tip = 0.50 * (1 - pow(abs(x0), 2.1));
+                float tip = 0.50 * (1 - abs(x0));
                 bool over = k >= 1 && f < tip;
                 float row = over ? k - 1 : k, x = over ? x0 : x1, id = floor(over ? q0 : q1), up = over ? 1 + f : f, edge = over ? tip - f : 1, shade = over ? 0 : f - tip;
                 id -= m * floor(id / m);
                 float own = ChHash(float2(id + 0.5, row + seed * 7)), grain = ChHash(float2(floor((x + 1) * 3) + 7 * id, row + seed));
-                float tone = (0.72 + 0.56 * own) * (0.72 + 0.50 * grain) * (1 - 0.72 * exp(-max(0, shade) / 0.20) * (up < 1 ? 1 : 0)) * (1 + 0.8 * exp(-edge / 0.09)) * (0.34 + 0.66 * smoothstep(0.10, 1.10, up));
+                float tone = (0.72 + 0.56 * own) * (x < 0 ? 1.18 : 0.80) * (1 - 0.72 * exp(-max(0, shade) / 0.20) * (up < 1 ? 1 : 0)) * (1 + 0.8 * exp(-edge / 0.09)) * (0.34 + 0.66 * smoothstep(0.10, 1.10, up));
                 tone = lerp(0.62, tone, fine);
-                float3 bent = normalize(n + cross(n, float3(0, 1, 0)) * -x * 0.50 * fine + float3(0, (0.10 + 0.25 * saturate(up - 1)) * fine, 0));
+                float3 bent = normalize(n + cross(n, float3(0, 1, 0)) * (x < 0 ? 0.34 : -0.34) * fine + float3(0, (0.10 + 0.25 * saturate(up - 1)) * fine, 0));
 
                 int kind = MoKind(i.cup.z, min(row, all - 1), all);
                 float3 c = MoInk(kind);

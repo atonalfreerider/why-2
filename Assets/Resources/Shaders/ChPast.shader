@@ -101,10 +101,9 @@ Shader "Why/ChPast"
             half4 Frag(Varyings i) : SV_Target
             {
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
-                // a line of light with round ends
-                float longer = i.light.w, x = max(0, abs(i.at.x) * (longer + 1) - longer);
-                float far = x * x + i.at.y * i.at.y;
-                return half4(i.light.rgb * exp(-2.4 * far) * (abs(i.at.x) < 1.6 && far < 2.5 ? 1 : 0), 0);
+                // a long narrow rhombus of two faces
+                float longer = i.light.w, d = abs(i.at.x) * 0.92 + abs(i.at.y) * 0.80, a = saturate((1.05 - d) / max(fwidth(d), 1e-3) * 0.5 + 0.5);
+                return half4(i.light.rgb * a * (i.at.y > 0 ? 0.72 : 0.30), 0);
             }
             ENDHLSL
         }

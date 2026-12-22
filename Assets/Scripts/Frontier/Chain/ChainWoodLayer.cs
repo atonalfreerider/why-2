@@ -14,9 +14,9 @@ namespace Why.Frontier
     {
         public override int Order => 70;
 
-        /// <summary>How finely a limb is made, by how thick it is among all that are drawn, first the thickest: how many times round it, and along it.</summary>
-        static readonly (int upTo, int sides, int rings)[] Fine = { (14, 40, 95), (70, 18, 64), (180, 9, 48), (ChainGpu.MostLimbs, 6, 48) },
-            Coarse = { (14, 14, 36), (70, 9, 30), (150, 6, 24) };
+        /// <summary>How a limb is cut, by how thick it is among all that are drawn, first the thickest: how many long faces, and how many straight pieces.</summary>
+        static readonly (int upTo, int faces, int pieces)[] Fine = { (14, 8, 14), (70, 8, 11), (180, 6, 9), (ChainGpu.MostLimbs, 6, 8) },
+            Coarse = { (14, 8, 11), (70, 6, 8), (150, 6, 6) };
 
         /// <summary>How many goods climb along one limb at most, and how many limbs, the thickest first, have air beside them and goods.</summary>
         const int Goods = 24, Airy = 240;
@@ -31,10 +31,10 @@ namespace Why.Frontier
         float reach, broad;
         Material part, soil;
         List<Vector3> places;
-        List<Vector4> of, more;
+        List<Vector4> of, more, cut;
         List<int> index;
 
-        /// <summary>A phone, or any screen as small, draws fewer places on each limb, one octave of bark and no air.</summary>
+        /// <summary>A phone, or any screen as small, cuts each limb into fewer pieces and draws no air.</summary>
         bool small;
 
         public override void Prepare(GraphContext ctx)
@@ -44,6 +44,7 @@ namespace Why.Frontier
             places = new List<Vector3>();
             of = new List<Vector4>();
             more = new List<Vector4>();
+            cut = new List<Vector4>();
             index = new List<int>();
         }
 
@@ -55,37 +56,49 @@ namespace Why.Frontier
         /// </summary>
         void Parts(ChainTree form, int i)
         {
-            Tube(i, 0, Vector3.zero, Vector4.zero, 13, 16);
+            Tube(i, 0, Vector3.zero, Vector4.zero, 5, 6);
             bool earth = ChainLeavesLayer.InGround(net, i), root = earth || form.Leaves(net.Nodes[i]).w > 0.5f;
             float knot = root && ChainTree.Knots != null ? ChainTree.Knots[i] : 0;
             int fingers = root ? Mathf.Clamp(Mathf.RoundToInt(3 + 42 * knot), 3, 8) : 5;
             for (int j = 0; j < fingers; j++)
             {
-                Tube(i, 2, Vector3.zero, new Vector4(j, fingers, 0, 70 + i * 13 + j), root ? 20 : 15, knot > 0.08f ? 12 : root ? 7 : 5);
-                for (int b = 1; b <= (root ? 1 : 0); b++) Tube(i, 2, Vector3.zero, new Vector4(j, fingers, b, 70 + i * 13 + j + 0.31f * b), 12, knot > 0.08f ? 8 : 5);
+                Tube(i, 2, Vector3.zero, new Vector4(j, fingers, 0, 70 + i * 13 + j), root ? 9 : 7, knot > 0.08f ? 6 : root ? 5 : 4);
+                for (int b = 1; b <= (root ? 1 : 0); b++) Tube(i, 2, Vector3.zero, new Vector4(j, fingers, b, 70 + i * 13 + j + 0.31f * b), 6, knot > 0.08f ? 5 : 4);
             }
 
             ChainPad pad = earth ? null : ChainLeavesLayer.PadOf(net, i);
-            for (int j = 0; pad != null && j < pad.Lobe.Length; j++) Tube(i, 1, pad.Lobe[j], new Vector4(j, pad.Lobe.Length, pad.Share[j], j), 8, pad.Lobe.Length > 12 ? 7 : 5);
+            for (int j = 0; pad != null && j < pad.Lobe.Length; j++) Tube(i, 1, pad.Lobe[j], new Vector4(j, pad.Lobe.Length, pad.Share[j], j), 4, 4);
         }
 
+        /// <summary>A small body of flat faces along a way: rings times round it, each face two triangles of its own.</summary>
         void Tube(int node, int what, Vector3 at, Vector4 which, int rings, int sides)
         {
-            if (small && what != 3) (rings, sides) = (Mathf.Max(5, 2 * rings / 3), Mathf.Max(4, 2 * sides / 3));
-            int first = places.Count;
-            for (int r = 0; r < rings; r++)
+            for (int r = 0; r < rings - 1; r++)
             {
-                for (int s = 0; s <= sides; s++)
+                for (int k = 0; k < sides; k++)
                 {
-                    places.Add(at);
-                    of.Add(new Vector4(node, what, r / (rings - 1f), s / (float)sides));
-                    more.Add(which);
+                    for (int code = 0; code < 6; code++)
+                    {
+                        Corner(code, out int a, out int b);
+                        index.Add(places.Count);
+                        places.Add(at);
+                        of.Add(new Vector4(node, what, (r + b) / (rings - 1f), (k + a) / (float)sides));
+                        more.Add(which);
+                        cut.Add(new Vector4(k, sides, code, r));
+                    }
                 }
             }
-
-            Skin(index, first, rings, sides);
         }
 
+        /// <summary>Which side of its face (0, 1) and which end a corner is, as ChCorner in WhyChain.hlsl has them.</summary>
+        static void Corner(int code, out int a, out int b)
+        {
+            int tri = code / 3, c = code % 3;
+            a = tri == 0 ? (c == 1 ? 1 : 0) : (c == 2 ? 0 : 1);
+            b = tri == 0 ? (c == 2 ? 1 : 0) : (c == 0 ? 0 : 1);
+        }
+
+        /// <summary>A grid of places, rings by sides, into triangles.</summary>
         static void Skin(List<int> index, int first, int rings, int sides)
         {
             for (int r = 0; r < rings - 1; r++)
@@ -112,7 +125,7 @@ namespace Why.Frontier
             small = SystemInfo.deviceType == DeviceType.Handheld || Mathf.Min(Display.main.systemWidth, Display.main.systemHeight) < 720;
             sap = new ChainSap(net);
             for (int i = 0; i < net.Nodes.Count; i++) Parts(form, i);
-            for (int j = 0; j < ChainSap.Rings; j++) Tube(j, 3, Vector3.zero, Vector4.zero, 25, 8);
+            for (int j = 0; j < ChainSap.Rings; j++) Tube(j, 3, Vector3.zero, Vector4.zero, 11, 4);
             part = Wood("Chain knots, twigs and roots");
             part.EnableKeyword("CH_PARTS");
             Add("Knots, twigs and roots", part);
@@ -129,7 +142,7 @@ namespace Why.Frontier
             goods.EnableKeyword("CH_GOODS");
             Add("Goods", goods);
             places = null;
-            of = more = null;
+            of = more = cut = null;
             index = null;
             Soil();
             Behind();
@@ -149,6 +162,7 @@ namespace Why.Frontier
             mesh.SetVertices(places);
             if (of.Count > 0) mesh.SetUVs(0, of);
             if (more.Count > 0) mesh.SetUVs(1, more);
+            if (cut.Count > 0) mesh.SetUVs(2, cut);
             mesh.SetIndices(index, MeshTopology.Triangles, 0, false);
             mesh.bounds = ChainGpu.Stage;
             made.Add(mesh);
@@ -156,26 +170,30 @@ namespace Why.Frontier
             places.Clear();
             of.Clear();
             more.Clear();
+            cut.Clear();
             index.Clear();
         }
 
-        /// <summary>Each limb is a tube with two round ends, so that none stands open wherever it ends.</summary>
+        /// <summary>Each limb is a row of straight pieces with flat faces and a point at both ends, so that none stands open wherever it ends.</summary>
         void Limbs()
         {
             int slot = 0;
-            foreach ((int upTo, int sides, int rings) in small ? Coarse : Fine)
+            foreach ((int upTo, int faces, int pieces) in small ? Coarse : Fine)
             {
-                int round = sides > 12 ? 3 : 1;
                 for (; slot < upTo; slot++)
                 {
-                    int first = places.Count, all = rings + 2 * round;
-                    for (int r = 0; r < all; r++)
+                    for (int j = -1; j <= pieces; j++)
                     {
-                        float along = r < round ? (r - round) / (float)round : r >= rings + round ? 1 + (r - rings - round + 1f) / round : (r - round) / (rings - 1f);
-                        for (int s = 0; s <= sides; s++) places.Add(new Vector3(slot, along, s / (float)sides));
+                        for (int k = 0; k < faces; k++)
+                        {
+                            for (int code = 0; code < 6; code++)
+                            {
+                                index.Add(places.Count);
+                                places.Add(new Vector3(slot, j, k));
+                                of.Add(new Vector4(code, pieces, faces, 0));
+                            }
+                        }
                     }
-
-                    Skin(index, first, all, sides);
                 }
             }
         }
@@ -220,62 +238,93 @@ namespace Why.Frontier
         const float Broad = 6.6f, Upright = 3.2f;
 
         /// <summary>
-        /// The ground as on the clock, a green line on a red one, and under it the rock, cut open: a few layers and loose grain, all of it
-        /// gone toward both sides and toward the deep.
+        /// The ground as on the clock, green on red, and under it the rock, cut open: flat facets, a thin layer of each, and a few layers of
+        /// loose slivers below, all of it gone toward both sides and toward the deep. Why/ChStrata draws it.
         /// </summary>
         void Soil()
         {
             System.Random chance = new System.Random(51);
             float One() => (float)chance.NextDouble();
             float Off() => 2 * One() - 1;
-            List<Vector3> at = new List<Vector3>();
-            List<Vector4> corner = new List<Vector4>(), light = new List<Vector4>();
+            List<Vector3> at = new List<Vector3>(), look = new List<Vector3>();
+            List<Vector4> of = new List<Vector4>(), side = new List<Vector4>();
             List<int> tri = new List<int>();
-            void Grain(float y, float z, Color c, float b, float px, float units)
+
+            // one flat face: three corners (x from -1 to 1 over the breadth of the ground, height, depth), where it looks, how much of each side shows light
+            void Face(Vector3 a, Vector3 b, Vector3 c, Vector3 way, int tier, float bright, Vector3 lit)
             {
-                float x = Off(), luck = One();
-                x *= Mathf.Pow(Mathf.Abs(x), 0.2f);
+                way = (way + 0.55f * new Vector3(Off(), Off(), Off())).normalized;
+                float own = One();
+                Vector3[] p = { a, b, c };
                 for (int k = 0; k < 3; k++)
                 {
                     tri.Add(at.Count);
-                    at.Add(new Vector3(x, y, z));
-                    corner.Add(new Vector4(k == 1 ? 3 : -1, k == 2 ? 3 : -1, px, units));
-                    light.Add(new Vector4(c.r * b, c.g * b, c.b * b, luck));
+                    at.Add(p[k]);
+                    look.Add(way);
+                    of.Add(new Vector4(k, tier, bright, own));
+                    side.Add(lit);
                 }
             }
 
-            int part = small ? 3 : 1;
-            for (int tier = 1; tier >= 0; tier--)
+            // a band of faces along the whole breadth, point up and point down in turn; its two edges wander, the upper one lit
+            void Band(int across, float y0, float y1, float z0, float z1, float rough, Vector3 way, int tier, float bright, float crest)
             {
-                for (int i = 0; i < 5200 / part; i++)
+                float[] x = new float[across + 2], upY = new float[across + 2], downY = new float[across + 2];
+                for (int i = 0; i <= across + 1; i++)
                 {
-                    float z = 0.9f * Off();
-                    Grain((tier == 1 ? 0.022f : -0.040f) + 0.005f * Off(), 0.18f * z, tier == 1 ? GraphStyle.Life : GraphStyle.Matter, (tier == 1 ? 0.48f : 0.66f) * Mathf.Exp(-z * z / 0.3f) * Mathf.Pow(One(), 1.2f), 0.65f, 0.0022f);
+                    x[i] = Mathf.Clamp(-1 + 2f * (i + 0.7f * Off() * (i > 0 && i <= across ? 1 : 0)) / (across + 1), -1, 1);
+                    upY[i] = y0 + 0.35f * rough * Off();
+                    downY[i] = y1 + rough * Off();
+                }
+
+                x[0] = -1;
+                x[across + 1] = 1;
+                for (int i = 0; i <= across; i++)
+                {
+                    Vector3 a = new Vector3(x[i], upY[i], z0), b = new Vector3(x[i + 1], upY[i + 1], z0), c = new Vector3(x[i], downY[i], z1), d = new Vector3(x[i + 1], downY[i + 1], z1);
+                    if (i % 2 == 0)
+                    {
+                        Face(a, b, c, way, tier, bright, new Vector3(0, 0, crest));
+                        Face(b, d, c, way, tier, bright, new Vector3(0, 0, 0));
+                    }
+                    else
+                    {
+                        Face(a, b, d, way, tier, bright, new Vector3(0, 0, crest));
+                        Face(a, d, c, way, tier, bright, new Vector3(0, 0, 0));
+                    }
                 }
             }
 
-            float deep = 0.05f;
-            for (int layer = 0; layer < 7; layer++)
+            int across = small ? 46 : 96;
+            Vector3 front = new Vector3(0, 0.25f, -1), top = Vector3.up;
+            // life: what one stands on, and its cut edge; matter under it
+            Band(across, 0.028f, 0.026f, 0.10f, -0.15f, 0.004f, top, 1, 0.85f, 0);
+            Band(across, 0.026f, -0.006f, -0.15f, -0.16f, 0.006f, front, 1, 1, 1);
+            Band(across, -0.012f, -0.072f, -0.16f, -0.17f, 0.014f, front, 0, 1.25f, 0.8f);
+            float deep = 0.06f;
+            for (int layer = 0; layer < 6; layer++)
             {
-                deep += 0.10f + 0.035f * layer;
-                for (int i = 0; i < (1300 - 110 * layer) / part; i++) Grain(-deep + (0.006f + 0.004f * layer) * Off() * One(), 0.35f + 0.05f * Off(), GraphStyle.Matter, 0.38f * Mathf.Exp(-1.3f * deep) * Mathf.Pow(One(), 1.1f), 0.65f, 0.0022f);
-            }
-
-            for (int i = 0; i < 3600 / part; i++)
-            {
-                float d = 1.4f * Mathf.Pow(One(), 1.3f);
-                Grain(-0.07f - d, Mathf.Lerp(-1, 1.6f, One()), GraphStyle.Matter, 0.15f * Mathf.Exp(-0.9f * d) * One(), 0.65f, 0.0022f);
+                deep += 0.11f + 0.040f * layer;
+                float thick = 0.022f - 0.0015f * layer;
+                for (int i = 0; i < across * 2 / 3 - 6 * layer; i++)
+                {
+                    // slivers of a layer, with gaps: a long thin face lying in it
+                    float x = Off(), half01 = 0.008f + 0.022f * One() * One(), y = -deep + 0.012f * Off();
+                    x *= Mathf.Pow(Mathf.Abs(x), 0.15f);
+                    Face(new Vector3(x - half01, y, 0.1f), new Vector3(x + half01, y + 0.006f * Off(), 0.1f), new Vector3(x + half01 * Off(), y - thick * (0.5f + One()), 0.1f), front, 0,
+                        0.95f * Mathf.Exp(-0.8f * deep) * (0.4f + 0.6f * One()), new Vector3(0, 0, 0.6f));
+                }
             }
 
             Mesh mesh = new Mesh { name = "Chain soil", indexFormat = IndexFormat.UInt32 };
             mesh.SetVertices(at);
-            mesh.SetUVs(0, corner);
-            mesh.SetUVs(1, light);
+            mesh.SetNormals(look);
+            mesh.SetUVs(0, of);
+            mesh.SetUVs(1, side);
             mesh.SetIndices(tri, MeshTopology.Triangles, 0, false);
             mesh.bounds = ChainGpu.Stage;
             made.Add(mesh);
-            soil = new Material(Shader.Find("Why/ChGrain")) { name = "Chain soil" };
-            soil.EnableKeyword("CH_SOIL");
+            soil = new Material(Shader.Find("Why/ChStrata")) { name = "Chain soil" };
             AddMesh("Soil", mesh, soil);
         }
 
@@ -291,7 +340,6 @@ namespace Why.Frontier
             made.Add(mesh);
             // before the dark beside the limbs, which lies on it too
             Material behind = new Material(Shader.Find("Why/ChGrain")) { name = "Chain air behind", renderQueue = (int)RenderQueue.Transparent - 60 };
-            behind.EnableKeyword("CH_BEHIND");
             AddMesh("Behind", mesh, behind);
         }
 

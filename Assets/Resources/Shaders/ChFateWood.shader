@@ -1,5 +1,5 @@
-// The stem under a crown seen from near while one looks ahead: the same bark as all wood of the tree, and what is paid falls down in it.
-// Where it goes into the ground it spreads.
+// The stem under a crown seen from near while one looks ahead: the same crystal as all wood of the tree, eight flat faces, each of one tier
+// in its true share, and what is paid lights its pieces one after the other, falling. Where it goes into the ground it spreads.
 Shader "Why/ChFateWood"
 {
     SubShader
@@ -30,7 +30,7 @@ Shader "Why/ChFateWood"
             {
                 float4 at : POSITION;       // on its bark; how thick it is there
                 float4 way : NORMAL;        // where the bark looks; turn round it, 0 to 1
-                float4 along : TEXCOORD0;   // the way it runs, up; units from the ground
+                float4 along : TEXCOORD0;   // x: which joint of it, 0 at the foot; w: units from the ground
                 float4 of : TEXCOORD1;      // its own number, how thick it is on the whole, how far up it is, 0 to 1 (1.5: a limb it divides into, 2: a twig), how much light falls there
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
@@ -38,11 +38,9 @@ Shader "Why/ChFateWood"
             struct Varyings
             {
                 float4 positionCS : SV_POSITION;
-                float4 way : TEXCOORD0;                 // w: turn
-                float4 eye : TEXCOORD1;                 // w: units from the ground
-                float4 side : TEXCOORD2;                // toward greater turns; w: units across from the middle of the side one sees
-                float4 of : TEXCOORD3;                  // its own number, thick on the whole, thick here, light
-                float2 px : TEXCOORD4;                  // pixels of a unit; how far up it is
+                float4 at : TEXCOORD0;                  // w: turn round it
+                float4 on : TEXCOORD1;                  // joints, units from the ground
+                nointerpolation float2 of : TEXCOORD2;  // its own number, light
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -52,49 +50,33 @@ Shader "Why/ChFateWood"
                 UNITY_SETUP_INSTANCE_ID(v);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
                 o.positionCS = float4(0, 0, -10, 1);
-                float up = v.of.z, there = saturate((_FaShow.x * 1.5 - lerp(0.35 * up, 1 - up, _FaShow.z)) * 2.5);
+                float up = v.of.z, there = saturate((_FaShow.x * 1.5 - lerp(0.35 * up, 1 - up, _FaShow.z)) * 2.5), px;
                 if (there <= 0) return o;
-                float3 n = normalize(v.way.xyz), d = normalize(v.along.xyz), eye = normalize(TransformWorldToObject(_WorldSpaceCameraPos) - v.at.xyz);
                 // thin at first
-                float3 c = v.at.xyz - n * v.at.w * (1 - there);
-                o.positionCS = ChainClip(c, o.px.x);
-                o.px.y = up;
-                o.way = float4(n, v.way.w);
-                o.eye = float4(eye, v.along.w);
-                float3 seen = normalize(eye - d * dot(eye, d));
-                o.side = float4(cross(d, n), v.at.w * dot(n, cross(d, seen)));
-                o.of = float4(v.of.x, v.of.y, v.at.w, v.of.w);
+                float3 c = v.at.xyz - normalize(v.way.xyz) * v.at.w * (1 - there);
+                o.positionCS = ChainClip(c, px);
+                o.at = float4(TransformObjectToWorld(c), v.way.w);
+                o.on = float4(v.along.x, v.along.w, 0, 0);
+                o.of = float2(v.of.x, v.of.w);
                 return o;
             }
 
             half4 Frag(Varyings i) : SV_Target
             {
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
-                float3 n = normalize(i.way.xyz), v = normalize(i.eye.xyz), works = float3(_FaIs.xy, max(0, 1 - _FaIs.x - _FaIs.y));
-                float s = i.eye.w, key = i.of.x, thick = i.of.y, near = 2.4, u = ChWind(i.way.w, s * near, key), pixels = i.px.x;
-                // the strands of so near a stem are as fine as those of a limb seen from there
-                ChBarkOf b = ChBark(u, s * near, thick * near, works, key, max(fwidth(u), 1e-5), max(fwidth(s) * near, 1e-5), pixels / near * i.of.z / max(thick, 1e-5));
-                float3 bent = normalize(n + normalize(i.side.xyz) * b.lean * 0.75);
-                float up = max(0, dot(bent, CH_LAMP)), rim = 1 - saturate(dot(bent, v)), day = 0.10 + 0.80 * up * up + 0.75 * rim * rim * rim;
-                float3 c = b.tier * day * b.tone * 0.085 * i.of.w;
-                if (i.px.y < 1.75)
-                {
-                    // where it goes into the ground, grains of the ground lie on it
-                    float2 grain = floor(i.positionCS.xy / (2 * max(1, min(_ScreenParams.x, _ScreenParams.y) / 1080)));
-                    float soil = i.px.y <= 1 ? smoothstep(0.034, 0.010, s) : 0, its = ChHash(grain);
-                    if (its < soil) c = its < 0.40 * soil ? ChTier(ChHash(grain + 7.7) < 0.5 ? 0 : 1) * (0.05 + 0.30 * ChHash(grain + 3.3)) : 0;
-                    else if (dot(n, v) > 0)
-                    {
-                        // what is paid falls down in it, one drop after the other, each in a thread of its own
-                        ChSapOf o = (ChSapOf)0;
-                        o.fallen = _ChShow.w * 0.5;
-                        o.band = 0.86 * i.of.z;
-                        o.sap = works;
-                        float3 falls = ChStream(o, u, s * 4.5, i.side.w, i.of.z, thick, 1, key, 0.80, pixels).xyz * min(1, i.of.w);
-                        c = c * (1 + 0.8 * falls.z) * (1 - saturate(1.2 * falls.x)) + ChLight(falls.y, falls.x * 1.9);
-                    }
-                }
-
+                float3 works = float3(_FaIs.xy, max(0, 1 - _FaIs.x - _FaIs.y)), eye = _WorldSpaceCameraPos, n = WhyFacetNormal(i.at.xyz, eye);
+                float turn = i.at.w * 8, face = floor(turn), f = turn - face, key = i.of.x;
+                int3 counts = ChCounts(works, 8);
+                int k = (int)face & 7, tier = ChFaceTier(k, 8, counts), beside = ChFaceTier((k + (f < 0.5 ? 7 : 1)) & 7, 8, counts);
+                // a face has one tone from foot to crown, each piece only a shade of its own
+                float own = saturate(ChHash(float2(k + 0.5, key)) + 0.22 * (ChHash(float2(k + 0.5, floor(i.on.x) + key)) - 0.5));
+                float tone = 0.07 + WhyFacetTone(n, i.at.xyz, eye, own, 0.3) * (0.45 + 1.1 * own) + 0.16 * own * own;
+                // the sides of a face: bright where two tiers meet; and the joint between two pieces, faint
+                float side = min(f, 1 - f) / max(fwidth(turn), 1e-5), joint = min(frac(i.on.x), 1 - frac(i.on.x)) / max(fwidth(i.on.x), 1e-5);
+                float edge = max(exp(-side * side) * (beside != tier ? 0.85 : 0.24), exp(-joint * joint) * 0.10);
+                // what is paid falls down in it: piece after piece lights, the upper one first
+                float v = frac(_ChShow.w * 0.28 + (floor(i.on.x) + 0.37 * k) / 6 + key * 0.13), lit = 0.9 * smoothstep(0, 0.34, v) * (1 - v) * (1 - v) * 2;
+                float3 c = WhyFacetLight(ChTier(tier), tone, edge, lit) * 0.76 * i.of.y;
                 return half4(c * _FaShow.y + 0.0012, 1);
             }
             ENDHLSL

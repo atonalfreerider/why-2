@@ -1,5 +1,5 @@
-// The stems of those who try to get in, and the wood under a cup: tubes along places that ChainMoatStage.cs writes down each frame, with
-// the same bark as the tree. They come up out of the dark.
+// The stems of those who try to get in, and the wood under a cup: along places that ChainMoatStage.cs writes down each frame, the same
+// crystal as the wood of the tree, eight flat faces, each of one tier in its true share. They come up out of the dark.
 Shader "Why/ChMoatStem"
 {
     SubShader
@@ -20,7 +20,6 @@ Shader "Why/ChMoatStem"
             #pragma fragment Frag
             #pragma target 3.5
             #pragma multi_compile_instancing
-            #pragma multi_compile_local _ CH_LITE
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "ChSap.hlsl"
 
@@ -87,24 +86,17 @@ Shader "Why/ChMoatStem"
             half4 Frag(Varyings i) : SV_Target
             {
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
-                float3 v = normalize(TransformWorldToObject(_WorldSpaceCameraPos) - i.place.xyz), n = normalize(i.normal.xyz);
-                float s = i.side.w, u = ChWind(i.normal.w, 6 * s, i.of.w), thick = i.here.x;
-                // its bark is as fine as that of the tree: strands as broad as a few pixels
-                ChBarkOf b = ChBark(u, 6 * s, 6 * thick, i.of.xyz, i.of.w, max(fwidth(u), 1e-5), max(6 * fwidth(s), 1e-5), i.here.w / 6);
-                float3 bent = normalize(n + normalize(i.side.xyz) * b.lean * 0.55);
-                float up = max(0, dot(bent, CH_LAMP)), graze = 1 - abs(dot(bent, v)), day = 0.17 + 1.05 * up * up + 0.50 * graze * graze * graze;
-                float3 c = b.tier * day * b.tone * 0.115 * i.place.w;
-                if (i.run.y > 0 && i.here.z > 0)
-                {
-                    ChSapOf o = (ChSapOf)0;
-                    o.fallen = i.run.z;
-                    o.band = 0.55 * thick;
-                    o.sap = i.of.xyz;
-                    float much = i.run.y * smoothstep(0, 0.4, i.place.w / max(i.run.x, 1e-4));
-                    float3 falls = ChStream(o, u, s, i.here.y, thick, thick, 1, i.of.w, 0.45 * i.run.w, i.here.w).xyz;
-                    c = c * (1 + 0.9 * falls.z * much) * (1 - saturate(1.5 * falls.x * much)) + ChLight(falls.y, falls.x * much);
-                }
-
+                float3 at = TransformObjectToWorld(i.place.xyz), eye = _WorldSpaceCameraPos, n = WhyFacetNormal(at, eye);
+                float s = i.side.w, turn = i.normal.w * 8, f = frac(turn), piece = s / max(i.here.x * 5, 1e-4);
+                int3 counts = ChCounts(i.of.xyz, 8);
+                int k = (int)floor(turn) & 7, tier = ChFaceTier(k, 8, counts), beside = ChFaceTier((k + (f < 0.5 ? 7 : 1)) & 7, 8, counts);
+                float own = saturate(ChHash(float2(k + 0.5, i.of.w)) + 0.22 * (ChHash(float2(k + 0.5, floor(piece) + i.of.w)) - 0.5));
+                float tone = 0.07 + WhyFacetTone(n, at, eye, own, 0.3) * (0.45 + 1.1 * own) + 0.16 * own * own;
+                float side = min(f, 1 - f) / max(fwidth(turn), 1e-5), edge = exp(-side * side) * (beside != tier ? 0.85 : 0.24);
+                // money falls in it: piece after piece lights, the upper one first
+                float v = frac((floor(piece) + i.run.z / max(i.here.x * 5, 1e-4)) / 5 + i.of.w * 0.13);
+                float lit = i.run.y > 0 ? i.run.y * smoothstep(0, 0.34, v) * (1 - v) * (1 - v) * 2 : 0;
+                float3 c = WhyFacetLight(ChTier(tier), tone, edge, min(lit, 2)) * 0.7 * i.place.w;
                 return half4(c + 0.0008, 1);
             }
             ENDHLSL

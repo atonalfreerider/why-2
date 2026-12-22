@@ -237,7 +237,7 @@ namespace Why.Frontier
         /// <summary>The dark balls under the light of those who steer.</summary>
         void Cast(int many)
         {
-            const int Round = 14, Rows = 8;
+            const int Round = 7, Rows = 4;
             List<Vector3> v = new List<Vector3>();
             List<Vector2> of = new List<Vector2>();
             List<int> t = new List<int>();

@@ -1,7 +1,8 @@
 // The leaves of the tree: one for each billion dollars a year that stays with a thing, in the colour of what it works on, gold for
-// what is more than an ordinary business earns. How bright: the money for each person at work there. From afar a leaf is a grain
-// of light with a deep edge, near by a blade with a bright rib; there is no step between the two. When something stops, where a leaf
-// is follows from the month alone: on its twig, on its way down, or on the ground.
+// what is more than an ordinary business earns. How bright: the money for each person at work there. A leaf is a shard: a rhombus
+// folded along its middle, two flat faces of unlike tone, so that a pad glitters as one goes round it; from afar it is a small cut
+// grain of the same shape, and there is no step between the two. When something stops, where a leaf is follows from the month
+// alone: on its twig, on its way down, or on the ground.
 Shader "Why/ChLeaf"
 {
     SubShader
@@ -44,6 +45,7 @@ Shader "Why/ChLeaf"
                 float4 at : TEXCOORD0;                      // on the leaf: along, across; how much it is a blade; pixels along half of it
                 nointerpolation half4 colour : TEXCOORD1;   // and how the light falls on its two halves
                 nointerpolation half2 shine : TEXCOORD2;    // gold: how much it shines (below 0: it is none), and where the light lies on it
+                nointerpolation half2 fold : TEXCOORD3;     // how bright its two halves are
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -113,7 +115,7 @@ Shader "Why/ChLeaf"
                 int tier = ChWhich(n.works, min(v.rank.x, 0.9999));
                 // at the peak a leaf of the mind is a small lamp itself: its shade is half as deep
                 float peak = ChPeak(sun, tier), tone = ChTone(day, sun);
-                float strength = lerp(tone, 1.15, 0.55 * peak * grains) * mine * (root ? 0.85 : 1) * lerp(1, 0.90, near) * _ChCrown.y;
+                float strength = lerp(tone, 1.15, 0.55 * peak * grains) * mine * (root ? 0.85 : 1) * lerp(1, 0.90, near) * lerp(1, 0.92, grains) * _ChCrown.y;
                 float3 col = lerp(ChLeafTier(tier), ChLeafLit(tier), saturate(sun * sun * 1.2 * day + f.fresh + peak));
                 o.shine.x = -1;
                 if (gold)
@@ -143,7 +145,12 @@ Shader "Why/ChLeaf"
 
                 col = ChFaded(col, ChHue(light, reached));
                 o.colour.rgb = ChInk(col * ChKept(strength * light * ChAir(o.positionCS.w))) + 0.0016;
-                o.colour.a = dot(b, CH_LAMP) * (dot(look, eye) < 0 ? -1 : 1);
+                o.colour.a = 1;
+                // its two halves turn from each other; the one that looks more to the light is the brighter
+                float3 front = dot(look, eye) < 0 ? -look : look, na = TransformObjectToWorldNormal(normalize(front + 0.85 * b)), nb = TransformObjectToWorldNormal(normalize(front - 0.85 * b));
+                float ta = dot(na, normalize(WHY_FACET_LAMP)), tb = dot(nb, normalize(WHY_FACET_LAMP)), parts = clamp(3 * (ta - tb), -1, 1), both = saturate(0.5 * (ta + tb));
+                parts = (parts < 0 ? -1 : 1) * max(abs(parts), 0.55);
+                o.fold = half2(1 + 0.42 * parts, 1 - 0.42 * parts) * (0.72 + 0.62 * both);
                 return o;
             }
 
@@ -151,23 +158,22 @@ Shader "Why/ChLeaf"
             {
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
                 float u = i.at.x, v = i.at.y, near = i.at.z;
-                float r = length(i.at.xy), disc = 1 - r, w = 0.50 * (1 - pow(min(abs(u), 1), 1.7)) * (1 - 0.18 * u), blade = min(w - abs(v), 1 - abs(u));
-                float d = lerp(disc, blade, near), a = saturate(d / max(fwidth(d), 1e-4) + 0.5);
+                // a rhombus, widest a little behind its middle; from afar a shorter one that fills as much as a grain did
+                float w = 0.56 * (u < -0.12 ? (u + 1) / 0.88 : (1 - u) / 1.12), blade = min(w - abs(v), 1 - abs(u)), grain = 1.12 - 0.80 * abs(u) - abs(v);
+                float d = lerp(grain, blade, near), a = saturate(d / max(fwidth(d), 1e-4) + 0.5);
                 clip(a - 0.02);
-                // far: bright in the middle and deeper at the edge, so that grains lie before each other, softly where they are the smallest; near: a rib,
-                // two halves that turn from each other, and an edge that sets it off from the next
-                float grain = lerp(1.18, lerp(0.40, 0.18, smoothstep(3.2, 6.5, i.at.w)), smoothstep(0.36, 0.84, r));
-                float rib = exp(-v * v / 0.003), edge = saturate(abs(v) / max(w, 1e-3)), fold = 1 + 0.30 * i.colour.a * (v > 0 ? 1 : -1), tone;
-                if (i.shine.x < 0) tone = (0.76 + 0.48 * rib - 0.24 * edge * edge * edge) * fold;
+                // two flat halves; near by a fine light along the fold and along the outline, where it turns
+                float half_ = v > 0 ? i.fold.x : i.fold.y, rib = exp(-v * v / 0.0008), rim = 1 - saturate(blade / max(1.3 * fwidth(blade), 1e-4)), tone;
+                if (i.shine.x < 0) tone = half_ * (0.86 + 0.20 * rib) + 0.28 * rim * smoothstep(7, 14, i.at.w);
                 else
                 {
                     // light lies across a leaf of gold as on metal
                     float across = (0.75 * u + 1.7 * v - i.shine.y) * 3.6;
-                    tone = (0.60 + 0.62 * rib + 0.40 * pow(edge, 6)) * fold;
+                    tone = half_ * (0.90 + 0.25 * rib);
                     tone = lerp(tone, tone * 0.72 + 0.85 * exp(-across * across), i.shine.x);
                 }
 
-                return half4(i.colour.rgb * lerp(grain, tone, near), a);
+                return half4(i.colour.rgb * lerp(0.93 * half_, tone, near), a);
             }
             ENDHLSL
         }

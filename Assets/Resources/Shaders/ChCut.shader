@@ -1,5 +1,5 @@
-// What a stop leaves to see in the tree. The open wood where a limb was cut through: the end of every fibre in it, glowing in the
-// colour it had. What still ran in it drips out there (CH_DRIPS). A dotted outline of light where a crown hung (CH_DOTS). And the rings
+// What a stop leaves to see in the tree. The open wood where a limb was cut through: the end of the crystal, a flat face of eight
+// wedges, each of one tier in its true share, glowing where the money ran. What still ran in it drips out there (CH_DRIPS). A dotted outline of light where a crown hung (CH_DOTS). And the rings
 // of steel round the necks that a state can close (CH_CLAMP): two arms with their hinge behind the wood, open until it shuts them.
 // And a soft shade under the names of a stop, so that they can be read where leaves hang or fall behind them (CH_SHADE).
 Shader "Why/ChCut"
@@ -130,7 +130,12 @@ Shader "Why/ChCut"
                 front = normalize(front - up * dot(front, up));
                 float3 side = cross(up, front);
                 float wide = lerp(max(1.3 * r + 1.6 * wall, _Light * one), max(1.10 * r + wall, max(7, 0.72 * _Light) * one), shut), s, c, s2, c2;
-                sincos(v.of.x * lerp(2.92, 3.08, shut), s, c);
+                // five straight pieces to an arm, a diamond in its cut
+                float span = lerp(2.92, 3.08, shut), piece = v.of.x * 5, k0 = min(floor(piece), 4), s0, c0, s1, c1;
+                sincos(span * k0 / 5, s0, c0);
+                sincos(span * (k0 + 1) / 5, s1, c1);
+                s = lerp(s0, s1, piece - k0);
+                c = lerp(c0, c1, piece - k0);
                 sincos(0.36 * (1 - shut), s2, c2);
                 float2 out_ = float2(s, -c), on = float2(c, s), p = out_ * wide + on * v.of.w * wall;
                 // each arm swings about the hinge
@@ -146,8 +151,12 @@ Shader "Why/ChCut"
                 p = mul(turns, float2(p.x * v.arm.y, p.y));
                 out_ = mul(turns, float2(out_.x * v.arm.y, out_.y));
                 on = mul(turns, float2(on.x * v.arm.y, on.y));
-                sincos(6.2831853 * v.of.y, s, c);
-                float2 cut = float2(sign(c) * sqrt(abs(c)), sign(s) * sqrt(abs(s))) * v.of.z;
+                float quarter = v.of.y * 4, q0 = floor(quarter);
+                sincos(1.5707963 * q0, s0, c0);
+                sincos(1.5707963 * (q0 + 1), s1, c1);
+                s = lerp(s0, s1, quarter - q0);
+                c = lerp(c0, c1, quarter - q0);
+                float2 cut = float2(c, s) * 1.25 * v.of.z;
                 p += out_ * wall * cut.x;
                 float2 n = out_ * c / wall * v.of.z + on * v.of.w / wall;
                 o.place = q + side * p.x + front * p.y + up * tall * cut.y;
@@ -197,26 +206,17 @@ Shader "Why/ChCut"
                 float4 ends = ChainEnds(link);
                 float a = 6.2831853 * v.at.z, r;
                 float2 stands = Stands(link, l, w, ends, sin(a) * v.at.y);
+                // eight corners, as the limb has: between them the edge runs straight
+                float corner = v.at.z * 8, c0 = floor(corner), a0 = 6.2831853 * c0 / 8, a1 = 6.2831853 * (c0 + 1) / 8;
+                float2 rim = lerp(float2(cos(a0), sin(a0)), float2(cos(a1), sin(a1)), corner - c0);
                 float3 d, back, q = Limb(link, l, w, ends, end.y > 0.5 ? stands.y : stands.x, d, back, r);
-                o.place = q + (cross(d, back) * cos(a) + back * sin(a)) * r * v.at.y;
+                o.place = q + (cross(d, back) * rim.x + back * rim.y) * r * v.at.y;
                 o.positionCS = ChainClip(o.place, o.pixels);
-                o.on = float4(cos(a) * v.at.y, sin(a) * v.at.y, r / max(ends.z, 1e-5), r);
+                o.on = float4(rim * v.at.y, v.at.y, r);
                 o.is = float4(end.z, link, w.light * ChHaze(o.positionCS.w), 0);
                 o.works = float4(w.works, 0);
             #endif
                 return o;
-            }
-
-            // the ends of the fibres, side by side as they fit: the light and the colour of the nearest one. many: how many lie between the middle and the bark
-            float3 Ends(float2 p, float many, float3 works, float key)
-            {
-                const float2 cell = float2(1, 1.7320508);
-                p *= many;
-                float4 c = floor(float4(p, p - float2(0.5, 1)) / cell.xyxy) + 0.5, h = float4(p - c.xy * cell, p - (c.zw + 0.5) * cell);
-                bool one = dot(h.xy, h.xy) < dot(h.zw, h.zw);
-                float2 off = one ? h.xy : h.zw, id = one ? c.xy : c.zw + 0.5;
-                float chance = ChHash(id + key), own = ChHash(id + key + 37);
-                return ChGrainOf(works, min(chance, 0.9999)) * (0.30 + 1.5 * own * own) * exp(-dot(off, off) * 9);
             }
 
             half4 Frag(Varyings i) : SV_Target
@@ -229,20 +229,20 @@ Shader "Why/ChCut"
             #elif defined(CH_SHADE)
                 return half4(0, 0, 0, i.is.w * (1 - smoothstep(0, 1, length(max(0, abs(i.on.xy) - i.on.zw)))));
             #elif defined(CH_CLAMP)
-                float3 v = normalize(TransformWorldToObject(_WorldSpaceCameraPos) - i.place), n = normalize(i.normal);
-                // smooth steel shows what is round it: light over it, dark under it
-                float sky = smoothstep(-0.35, 0.85, reflect(-v, n).y), shines = pow(saturate(dot(n, normalize(CH_LAMP + v))), 30);
-                float3 c = CH_STEEL * (0.045 + 0.46 * sky * sky) + float3(0.85, 0.92, 1) * (0.75 * shines + 0.10 * pow(1 - saturate(dot(n, v)), 3));
+                float3 at = TransformObjectToWorld(i.place), eye = _WorldSpaceCameraPos, n = WhyFacetNormal(at, eye);
+                // steel in flat faces: each one tone, a gleam where one looks to the light
+                float tone = WhyFacetTone(n, at, eye, 0.5, 0), gleam = pow(saturate(dot(reflect(normalize(at - eye), n), normalize(WHY_FACET_LAMP))), 12);
+                float3 c = CH_STEEL * (0.07 + 0.55 * tone) + float3(0.85, 0.92, 1) * 0.5 * gleam;
                 return half4(c * i.is.x * saturate(_ChShow.x * 4), 1);
             #else
-                float out_ = length(i.on.xy), many = max(2, i.on.z), level = max(0, log2(3.4 * many / max(1, i.on.w * i.pixels))), lower = floor(level);
-                float3 c = lerp(Ends(i.on.xy, many * exp2(-lower), i.works.xyz, i.is.y), Ends(i.on.xy, many * exp2(-lower - 1), i.works.xyz, i.is.y), level - lower);
-                // a ring for every so many years, brighter toward the bark, where the sap ran; the bark itself is a dark ring round it
-                float turn = atan2(i.on.y, i.on.x), wave = out_ + 0.022 * sin(2 * turn + i.is.y) + 0.014 * sin(5 * turn + 2 * i.is.y), rings = clamp(i.on.w * i.pixels / 5, 2, 7);
-                float year = frac(wave * rings), bark = smoothstep(0.90, 0.97, out_), sap = (0.55 + 0.75 * out_ * out_) * lerp(1.25, 0.28, smoothstep(0.55, 0.95, year) * (1 - smoothstep(0.95, 1, year)));
-                c *= sap * 3.2 * i.is.x;
-                c = lerp(c, 0.006, bark) * min(1.2, i.is.z);
-                return half4(c * saturate(_ChShow.x * 4), 1);
+                // which of the eight wedges this is, and how far from its two edges
+                float turn = frac(atan2(i.on.y, i.on.x) / 6.2831853 + 1) * 8, wedge = floor(turn), f = turn - wedge;
+                int tier = ChFaceTier((int)wedge, 8, ChCounts(i.works.xyz, 8));
+                float own = ChHash(float2(wedge + 0.5, i.is.y + 3)), far = i.on.z, px = max(1, i.on.w * i.pixels);
+                float across = min(f, 1 - f) * far * px * 0.785, rim = (1 - far) * px * 0.9;
+                float line_ = max(exp(-across * across), exp(-rim * rim * 0.5));
+                float3 c = ChTier(tier) * ((0.10 + 0.55 * own * own) * (0.45 + 0.75 * far) * i.is.x * 1.6 + 0.55 * line_ * (0.3 + i.is.x));
+                return half4(c * min(1.2, i.is.z) * saturate(_ChShow.x * 4), 1);
             #endif
             }
             ENDHLSL

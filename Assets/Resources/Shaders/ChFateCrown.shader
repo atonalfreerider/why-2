@@ -236,7 +236,7 @@ Shader "Why/ChFateCrown"
                     return half4(i.colour.rgb * lerp(1.2, 0.55, r * r), a);
                 }
 
-                float u = i.at.x, v = i.at.y, w = 0.50 * (1 - pow(min(abs(u), 1), 1.7)) * (1 - 0.18 * u), d = min(w - abs(v), 1 - abs(u)), a = saturate(d / max(fwidth(d), 1e-4) + 0.5);
+                float u = i.at.x, v = i.at.y, w = 0.53 * saturate(u < -0.12 ? (u + 1) / 0.88 : (1 - u) / 1.12), d = min(w - abs(v), 1 - abs(u)), a = saturate(d / max(fwidth(d), 1e-4) + 0.5);
                 if (i.at.z < 0.985)
                 {
                     // it crumbles: a mosaic of grains, of which so many are there; each for that part of its time
@@ -249,7 +249,9 @@ Shader "Why/ChFateCrown"
 
                 a *= i.shine.w;
                 clip(a - 0.04);
-                float rib = v / 0.055, fold = 1 + 0.30 * i.colour.a * (v > 0 ? 1 : -1), tone = (0.60 + 0.62 * exp(-rib * rib) + 0.40 * pow(saturate(abs(v) / max(w, 1e-3)), 6)) * fold;
+                // a shard: two flat faces folded along its middle, each in one tone; only its sides are lit
+                float turns = (i.colour.a < 0 ? -1 : 1) * max(abs(i.colour.a), 0.55), fold = 1 + 0.42 * turns * (v > 0 ? 1 : -1);
+                float rim = exp(-max(0, d) / max(fwidth(d), 1e-4) * 0.8), tone = (0.86 + 0.45 * rim) * fold;
                 float across = (0.75 * u + 1.7 * v - i.shine.y) * 3.6;
                 tone = lerp(tone, tone * 0.72 + 0.85 * exp(-across * across), i.shine.x);
                 return half4(i.colour.rgb * tone, a);

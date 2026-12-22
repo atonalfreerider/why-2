@@ -727,6 +727,23 @@ namespace Why.Causes
             mesh.bounds = new Bounds(Vector3.zero, Vector3.one * 1e4f);
         }
 
+        /// <summary>How far under its chord an arc hangs on the screen at the most (pixels); in perspective not always halfway.</summary>
+        static float Below(in Matrix4x4 m, Vector3 p0, Vector3 p1, Vector3 p2, Vector3 p3, float w, float h, Vector2 s0, Vector2 s3)
+        {
+            Vector2 chord = s3 - s0, down = new Vector2(chord.y, -chord.x).normalized;
+            if (down.y > 0) down = -down;
+            float most = 0;
+            for (int i = 1; i < 8; i++)
+            {
+                Screen(m, Bezier(p0, p1, p2, p3, i / 8f), w, h, out Vector2 at);
+                // straight down the picture, as the eye measures it
+                float under = down.y < -0.1f ? Vector2.Dot(at - s0, down) / -down.y : 0;
+                most = Mathf.Max(most, under);
+            }
+
+            return most;
+        }
+
         /// <summary>
         /// One arc: a leap from cause to effect through the inside, as deep as its width asks for and the place allows. Its
         /// hue is the cause's until halfway, then the effect's.
@@ -751,6 +768,17 @@ namespace Why.Causes
             arc.Low = 0.125f * (p0 + p3) + 0.375f * (p1 + p2);
             Screen(m, arc.Low, w, h, out arc.LowAt);
             arc.Drop = (0.5f * (s0 + s3) - arc.LowAt).magnitude;
+            // close by, in the views of space, a leap stays within a tenth of the picture below the line: deeper it is a curve from nowhere
+            if (unroll > 0.5f && GraphRoot.Instance.CurrentPreset?.Id is "cosmos" or "stars" or "earth" && Below(m, p0, p1, p2, p3, w, h, s0, s3) is float below && below > 0.1f * h)
+            {
+                float within = 0.1f * h / below;
+                p1 = Vector3.Lerp(p0 + chord * 0.2f, p1, within);
+                p2 = Vector3.Lerp(p3 - chord * 0.2f, p2, within);
+                arc.Low = 0.125f * (p0 + p3) + 0.375f * (p1 + p2);
+                Screen(m, arc.Low, w, h, out arc.LowAt);
+                arc.Drop = (0.5f * (s0 + s3) - arc.LowAt).magnitude;
+            }
+
             if (arc.Alpha * Shown <= 0.004f && arc.Place < 0) return;
             Color c0 = Hue(arc.From.Level), c3 = Hue(arc.To.Level);
             bool crossing = arc.From.Level != arc.To.Level;

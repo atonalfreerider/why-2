@@ -33,8 +33,8 @@ namespace Why.Matter
     }
 
     /// <summary>
-    /// The way from one blade to the next larger one, counted in tens: how many times wider the larger is, and a small fin for each zero of that
-    /// number, so that one can count them.
+    /// The way from one blade to the next larger one, counted in tens: how many times wider the larger is, and a rib on their wedge for each
+    /// zero of that number, so that one can count them.
     /// </summary>
     public sealed class SpaceGap
     {
@@ -47,12 +47,7 @@ namespace Why.Matter
         public double Times;
 
         /// <summary>The zeros of <see cref="Times"/>.</summary>
-        public int Fins;
-
-        /// <summary>The size (log10 m) at which a fin stands: the fins share the way between the two blades evenly, about ten times apart.</summary>
-        public double FinSize(int k) => Smaller.Size + (Larger.Size - Smaller.Size) * (k + 0.5) / Fins;
-
-        public double Middle => 0.5 * (Smaller.Size + Larger.Size);
+        public int Ribs;
 
         public string Words => SpaceShells.TimesWords(Times);
     }
@@ -120,7 +115,7 @@ namespace Why.Matter
             for (int i = 0; i + 1 < blades.Count; i++)
             {
                 double times = Said(Math.Pow(10, blades[i + 1].Size - blades[i].Size));
-                gaps.Add(new SpaceGap { Smaller = blades[i], Larger = blades[i + 1], Rank = i, Times = times, Fins = (int)Math.Floor(Math.Log10(times) + 1e-9) });
+                gaps.Add(new SpaceGap { Smaller = blades[i], Larger = blades[i + 1], Rank = i, Times = times, Ribs = (int)Math.Floor(Math.Log10(times) + 1e-9) });
             }
 
             return gaps;
@@ -160,9 +155,6 @@ namespace Why.Matter
 
         /// <summary>E-folds the foot of a blade lies behind its rim; its tip ends <see cref="RakeAtTip"/> times as much behind.</summary>
         public const float Rake = 0.6f, RakeAtTip = 1.3f;
-
-        /// <summary>E-folds before the end of the blades at which the fins stand.</summary>
-        public const float FinsBack = 0.16f;
 
         /// <summary>The angle a blade reaches down where it has swung so many e-folds (the shader's Reaches).</summary>
         public static float Reaches(float swing) => Mathf.Lerp(RootAngle, TipAngle, Mathf.SmoothStep(0, 1, swing / Narrows));

@@ -138,13 +138,14 @@ namespace Why
             return "now";
         }
 
-        /// <summary>Short axis label, e.g. "13.8 Ga", "66 Ma", "300 ka", "1492", "5 y", "3 d", "now".</summary>
+        /// <summary>Short axis label, e.g. "13.8 bn", "66 m", "300 k", "1492", "5 y", "3 d", "now". The first and the last mark of an axis say
+        /// "years ago" after it (TimeAxisLayer).</summary>
         public static string FormatShort(double ya, double nowYear)
         {
             CultureInfo c = CultureInfo.InvariantCulture;
-            if (ya >= 1e9) return (ya / 1e9).ToString("0.##", c) + " Ga";
-            if (ya >= 1e6) return (ya / 1e6).ToString(ya >= 1e7 ? "0" : "0.#", c) + " Ma";
-            if (ya >= 1e4) return (ya / 1e3).ToString("0", c) + " ka";
+            if (ya >= 1e9) return (ya / 1e9).ToString("0.##", c) + " bn";
+            if (ya >= 1e6) return (ya / 1e6).ToString(ya >= 1e7 ? "0" : "0.#", c) + " m";
+            if (ya >= 1e4) return (ya / 1e3).ToString("0", c) + " k";
             if (ya >= 30)
             {
                 double year = Math.Round(nowYear - ya);

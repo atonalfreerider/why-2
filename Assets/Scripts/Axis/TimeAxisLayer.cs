@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.Globalization;
 using TMPro;
 using UnityEngine;
+using Why.Matter;
 using Debug = UnityEngine.Debug;
 
 namespace Why.Axis
@@ -11,7 +12,7 @@ namespace Why.Axis
     /// <summary>
     /// The clock face and time axis. A thin neutral base line runs just inside the content along the whole
     /// path: around the clock from the Big Bang (6 o'clock) to 3 o'clock, then down the straight human
-    /// branch to the present. Tick marks name "nice" moments at every scale (13.8 Ga ... 1 CE ... 2000 ...
+    /// branch to the present. Tick marks name "nice" moments at every scale (13.8 bn ... 1 CE ... 2000 ...
     /// 1 second ago) so the super-logarithmic clock and the near-linear branch stay legible; a glowing "Now"
     /// beacon rises through all three levels at the tip of the branch, and a faint post marks where time
     /// begins at the Big Bang.
@@ -111,7 +112,22 @@ namespace Why.Axis
         Vector3[] world;         // tick -> where its base stands, per warp
         Vector3[] screen;        // tick -> screen position of its base, per view
 
-        int lastCam = -1, lastWarp = -1, lastWidth, lastHeight;
+        int lastCam = -1, lastWarp = -1, lastLaw = -1, lastWidth, lastHeight;
+
+        /// <summary>No date stands so near a place where a blade of space leaves the line (px at 1080p).</summary>
+        const float FootClear = 40;
+
+        readonly List<Vector2> feet = new List<Vector2>(16);
+
+        /// <summary>The marks' own words; the first and the last mark of the deep past that can be read say "years ago" after theirs.</summary>
+        string[] said;
+        int first = -1, last = -1, settle = -1;
+        bool verify;
+        readonly Dictionary<LabelSpec, int> mine = new Dictionary<LabelSpec, int>(512);
+        readonly List<(LabelSpec spec, Rect letters, float em)> laid = new List<(LabelSpec, Rect, float)>(256);
+
+        /// <summary>Frames the labels get to find their places before the words are given out.</summary>
+        const int Settle = 8;
 
         /// <summary>
         /// A scene's dimming of the axis and its ticks (1 = none): the economy's land views set it each frame to the road's
@@ -229,6 +245,7 @@ namespace Why.Axis
             tickSegment = new int[n];
             gridSegment = new int[n];
             labels = new LabelSpec[n];
+            said = new string[n];
             nudge = new bool[n];
             screen = new Vector3[n];
 
@@ -250,6 +267,7 @@ namespace Why.Axis
                     : -1;
 
                 if (t.Text == null) continue;
+                said[i] = t.Text;
                 labels[i] = new LabelSpec
                 {
                     Text = t.Text,
@@ -265,6 +283,7 @@ namespace Why.Axis
                 };
                 nudge[i] = t.YearsAgo >= DeepTime.AgeU;
                 ctx.Labels.Add(labels[i]);
+                mine[labels[i]] = i;
                 labelCount++;
             }
 
@@ -331,8 +350,11 @@ namespace Why.Axis
             bool stretched = GraphWarp.Current.YScale > 4;
             if (highView != null && highView.enabled == stretched) highView.enabled = !stretched;
 
+            // the layout of the frames before says which marks can be read
+            if (settle >= 0 && settle-- == 0) Words(ctx, rig.Cam);
+
             int width = Screen.width, height = Screen.height;
-            if (rig.Version == lastCam && GraphWarp.Version == lastWarp && width == lastWidth && height == lastHeight)
+            if (rig.Version == lastCam && GraphWarp.Version == lastWarp && SpaceLaw.Version == lastLaw && width == lastWidth && height == lastHeight)
             {
                 return;
             }
@@ -346,6 +368,7 @@ namespace Why.Axis
 
             lastCam = rig.Version;
             lastWarp = GraphWarp.Version;
+            lastLaw = SpaceLaw.Version;
             lastWidth = width;
             lastHeight = height;
 
@@ -355,6 +378,7 @@ namespace Why.Axis
             for (int i = 0; i < ticks.Length; i++) screen[i] = map.Point(world[i]);
 
             float margin = 200 * ui;
+            if (ExpansionGridLayer.Current != null) ExpansionGridLayer.Current.Feet(cam, FootClear * ui, feet);
             for (int i = 0; i < ticks.Length; i++)
             {
                 Vector3 s = screen[i];
@@ -368,11 +392,98 @@ namespace Why.Axis
                 LabelSpec label = labels[i];
                 if (label == null) continue;
                 if (label.Hidden ? fade > LabelShowAbove : fade < LabelHideBelow) label.Hidden = !label.Hidden;
-                if (!label.Hidden) PlaceLabel(i, label, cam);
+                if (label.Hidden) continue;
+                PlaceLabel(i, label, cam);
+                if (AtFoot(i, label, ui))
+                {
+                    // the blades' feet run into the line without a mark
+                    label.Hidden = true;
+                    tickMesh.SetFade(tickSegment[i], 0);
+                    if (gridSegment[i] >= 0) tickMesh.SetFade(gridSegment[i], 0);
+                }
             }
+
+            if (settle < 0) settle = Settle;
+            verify = false;
 
             tickMesh.Apply();
             ctx.Labels.MarkDirty();
+        }
+
+        /// <summary>True where a mark's words would stand beside the foot of a blade.</summary>
+        bool AtFoot(int i, LabelSpec label, float ui)
+        {
+            if (feet.Count == 0) return false;
+            Vector2 middle = (Vector2)screen[i] + label.PixelOffset * ui, half = new Vector2(0.5f * LabelWidth(label), 0.6f * label.SizePx) * ui;
+            foreach (Vector2 foot in feet)
+            {
+                float x = Mathf.Max(0, Mathf.Abs(foot.x - middle.x) - half.x), y = Mathf.Max(0, Mathf.Abs(foot.y - middle.y) - half.y);
+                if (x * x + y * y < FootClear * FootClear * ui * ui) return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// Gives "years ago" to the oldest and the youngest mark of the deep past that the last layout wrote; a mark that finds no room
+        /// with the words gets its own back.
+        /// </summary>
+        void Words(GraphContext ctx, Camera cam)
+        {
+            laid.Clear();
+            ctx.Labels.Shown(laid);
+            if (verify)
+            {
+                verify = false;
+                bool hasFirst = false, hasLast = false;
+                foreach (var l in laid)
+                    if (mine.TryGetValue(l.spec, out int i))
+                    {
+                        hasFirst |= i == first;
+                        hasLast |= i == last;
+                    }
+
+                if (first >= 0 && !hasFirst) ctx.Labels.SetText(labels[first], said[first]);
+                if (last >= 0 && !hasLast) ctx.Labels.SetText(labels[last], said[last]);
+                ctx.Labels.MarkDirty();
+                return;
+            }
+
+            int oldest = -1, youngest = -1;
+            foreach (var l in laid)
+            {
+                if (!mine.TryGetValue(l.spec, out int i) || ticks[i].YearsAgo < 1e4 || !RoomForWords(i)) continue;
+                if (oldest < 0 || ticks[i].YearsAgo > ticks[oldest].YearsAgo) oldest = i;
+                if (youngest < 0 || ticks[i].YearsAgo < ticks[youngest].YearsAgo) youngest = i;
+            }
+
+            if (first >= 0 && first != oldest && first != youngest) ctx.Labels.SetText(labels[first], said[first]);
+            if (last >= 0 && last != oldest && last != youngest) ctx.Labels.SetText(labels[last], said[last]);
+            first = oldest;
+            last = youngest;
+            // upright screens have no room beside the line for the words in one row
+            string words = ScreenLayout.IsPortrait ? "\nyears ago" : " years ago";
+            for (int k = 0; k < 2; k++)
+            {
+                int i = k == 0 ? first : last;
+                if (i < 0 || k == 1 && last == first) continue;
+                ctx.Labels.SetText(labels[i], said[i] + words);
+                PlaceLabel(i, labels[i], cam);
+            }
+
+            ctx.Labels.MarkDirty();
+            verify = true;
+            settle = Settle;
+        }
+
+        /// <summary>Whether a mark with the words after or under it would still be on the screen.</summary>
+        bool RoomForWords(int i)
+        {
+            float ui = LabelSystem.UiScale;
+            int letters = ScreenLayout.IsPortrait ? Mathf.Max(said[i].Length, 9) : said[i].Length + 10;
+            float wide = letters * 0.55f * labels[i].SizePx, side = labels[i].PixelOffset.x, x = screen[i].x;
+            float left = side < -1 ? x - (wide + 10) * ui : x - 0.5f * wide * ui, right = side > 1 ? x + (wide + 10) * ui : x + 0.5f * wide * ui;
+            return left >= 0 && (side < -1 || right <= Screen.width);
         }
 
         /// <summary>Screen distance to the nearest tick of equal or higher rank (pixels).</summary>
@@ -400,7 +511,7 @@ namespace Why.Axis
 
             Vector2 dir = Direction(screen[i], end, new Vector2(0, -1));
             float halfW = LabelWidth(label) * 0.5f;
-            float halfH = label.SizePx * 0.575f;
+            float halfH = label.SizePx * 0.575f * (label.Text.IndexOf('\n') < 0 ? 1 : 2);
             Vector2 offset = dir * (halfW * Mathf.Abs(dir.x) + halfH * Mathf.Abs(dir.y) + LabelGapPx);
 
             if (nudge[i])
@@ -415,8 +526,12 @@ namespace Why.Axis
         }
 
         /// <summary>Label width in reference pixels (the label system's own estimate once it has seen the label).</summary>
-        static float LabelWidth(LabelSpec label) =>
-            label.Width > 0 ? label.Width : label.Text.Length * 0.55f * label.SizePx;
+        static float LabelWidth(LabelSpec label)
+        {
+            if (label.Width > 0) return label.Width;
+            int lines = label.Text.IndexOf('\n');
+            return (lines < 0 ? label.Text.Length : Mathf.Max(lines, label.Text.Length - lines - 1)) * 0.55f * label.SizePx;
+        }
 
         static Vector2 Direction(Vector3 from, Vector3 to, Vector2 fallback)
         {

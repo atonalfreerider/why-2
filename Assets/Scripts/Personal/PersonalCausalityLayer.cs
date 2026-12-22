@@ -129,7 +129,7 @@ namespace Why.Personal
             Color[] tierCols = { GraphStyle.Matter, GraphStyle.Life, GraphStyle.Humans };
             float[] startY = { -4.5f, 1.5f, 7.5f };
             float[] startZ = { -6f, 0f, 6f };
-            string[] names = { "MATTER · Big Bang → Earth (13.8 Ga)", "BIOSPHERE · Trophic Evolution (4.2 Ga)", "CIVILIZATION · Tribes & Markets (300 ka)" };
+            string[] names = { "MATTER · Big Bang → Earth (13.8 bn years ago)", "BIOSPHERE · Trophic Evolution (4.2 bn years ago)", "CIVILIZATION · Tribes & Markets (300 k years ago)" };
 
             for (int t = 0; t < 3; t++)
             {

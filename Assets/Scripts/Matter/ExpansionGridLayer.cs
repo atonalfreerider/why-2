@@ -12,12 +12,13 @@ namespace Why.Matter
     /// <summary>
     /// The scale of space, as the wheel of a radial compressor: every size we know by name is a blade that leaves our line when that has shrunk to
     /// its size, and sweeps outward exponentially, so each new one opens inside the last (<see cref="SpaceLaw"/>). A blade is cut from a few flat
-    /// facets (<see cref="BladeForm"/>) that run outward as fast as they are far; between it and the next larger one stands a small fin for every ten
-    /// times between their sizes. When a view of cosmic time or the opening is reached the blades peel off the line, the largest first.
+    /// facets (<see cref="BladeForm"/>) that run outward as fast as they are far. Between the bodies on a blade and on the next smaller one a wedge
+    /// says that the one is a small spot of the other (<see cref="SpaceWedges"/>). When the first view of cosmic time is reached the blades peel
+    /// off the line, the largest first.
     ///
     /// One mesh of faces and one of their edges serve every view: they only say which blade and where on it a vertex is, and the shader places it by
-    /// the law (Why/SpaceBlade). What a point of the screen shows of them, <see cref="SpaceSight"/> knows; the names at their tips and the words in
-    /// the gaps are <see cref="SpaceNames"/>, their answer to the pointer <see cref="SpacePointer"/>.
+    /// the law (Why/SpaceBlade). What a point of the screen shows of them, <see cref="SpaceSight"/> knows; the words on them are
+    /// <see cref="SpaceNames"/>, their answer to the pointer <see cref="SpacePointer"/>.
     /// </summary>
     public sealed class ExpansionGridLayer : GraphLayer
     {
@@ -51,7 +52,7 @@ namespace Why.Matter
         /// <summary>How fast the blades follow a view's matter emphasis (per second), as the rest of the red layer does.</summary>
         const float EmphasisSpeed = 1.6f;
 
-        /// <summary>Behind another story (no more emphasis on matter than the first) the blades are dark and have no fins; they come back toward the
+        /// <summary>Behind another story (no more emphasis on matter than the first) the blades are dark; they come back toward the
         /// second. The light that runs along time keeps the share <see cref="QuietRun"/> of its strength there.</summary>
         const float QuietAt = 0.6f, FullAt = 1f, QuietRun = 0.45f;
 
@@ -73,18 +74,16 @@ namespace Why.Matter
         const double RunSeconds = FlowClock.WrapSeconds / 400;
         const float RunTail = 0.09f, RunHead = 0.045f, RunComes = 0.06f, RunGoes = 0.16f;
 
-        /// <summary>Seconds after which the fins count again (FlowClock.WrapSeconds holds a whole number of these).</summary>
-        const double CountSeconds = FlowClock.WrapSeconds / 640;
-
-        /// <summary>The peel: seconds in which the blades fold back to the line, between one blade and the next smaller, and in which one opens.</summary>
-        const float FoldSeconds = 0.4f, PeelEach = 0.2f, PeelSeconds = 0.9f;
+        /// <summary>The peel: seconds before the first blade opens, between one blade and the next smaller, and in which one opens.</summary>
+        const float PeelFrom = 0.4f, PeelEach = 0.2f, PeelSeconds = 0.9f;
 
         /// <summary>WHY_BLADES of Why/SpaceBlade.</summary>
         public const int Most = 16;
 
         const string Blurb =
             "Each blade is a size of space we know by name, from all we can see down to one person, and each one opens inside a larger one. The swing " +
-            "outward is our own zooming in. Space itself grows as well, about 1,100 times since the first light, but what gravity holds together does not.";
+            "outward is our own zooming in. Space itself grows as well, about 1,100 times since the first light, but what gravity holds together does not. " +
+            "The small bright spot on one is the whole of the next, and each rib on the way between them is ten times wider.";
 
         public override int Order => 6;
         public override IEnumerable<string> RequiredTexts => new[] { MatterLayer.DataPath };
@@ -105,9 +104,8 @@ namespace Why.Matter
         };
 
         static readonly int ProbeId = Shader.PropertyToID("_Probe"), BranchId = Shader.PropertyToID("_WhySpaceBranch"), FadeId = Shader.PropertyToID("_WhySpaceFade"), QuietId = Shader.PropertyToID("_Quiet"),
-            CellsId = Shader.PropertyToID("_Cells"), RunId = Shader.PropertyToID("_Run"), HoverId = Shader.PropertyToID("_Hover"), BeatId = Shader.PropertyToID("_Beat"),
-            OpenId = Shader.PropertyToID("_WhySpaceOpen"), CountId = Shader.PropertyToID("_WhySpaceCount"),
-            BackId = Shader.PropertyToID("_WhySpaceBack");
+            CellsId = Shader.PropertyToID("_Cells"), RunId = Shader.PropertyToID("_Run"), HoverId = Shader.PropertyToID("_Hover"),
+            OpenId = Shader.PropertyToID("_WhySpaceOpen");
 
         Vertex[] shellVertices, rimVertices;
         int[] shellIndices, rimIndices;
@@ -118,6 +116,9 @@ namespace Why.Matter
         List<SpaceShell> all;
         List<SpaceGap> gaps;
         SpaceSight sight;
+
+        /// <summary>The arcs of the epochs of matter: where one of them or a turning point stands, a date may stand too.</summary>
+        float[] epochArcs;
         readonly SpaceNames names = new SpaceNames();
         readonly SpacePointer pointer = new SpacePointer();
         ViewWatch watch;
@@ -126,11 +127,10 @@ namespace Why.Matter
         int branchLaw = -1;
         bool ours = true;
 
-        // how far each blade has peeled off (0 to 1), where it stood when the peel began, and the clock of the peel
-        readonly float[] open = new float[Most], folded = new float[Most];
+        // how far each blade has peeled off (0 to 1), and the clock of the peel
+        readonly float[] open = new float[Most];
         float peel;
         bool pushOpen = true;
-        string peeled;
 
         /// <summary>A shot list's <c>space=0</c> leaves the blades out, to see what they cost; its <c>flow=SECONDS</c> has stopped the clock.</summary>
         static bool left, stopped;
@@ -141,7 +141,7 @@ namespace Why.Matter
         SpaceLod.Reading middle;
 
         /// <summary>Seconds a peel takes of so many blades.</summary>
-        float PeelLasts => FoldSeconds + PeelEach * (all.Count - 1) + PeelSeconds;
+        float PeelLasts => PeelFrom + PeelEach * (all.Count - 1) + PeelSeconds;
 
         // ------------------------------------------------------------------ the blades
 
@@ -159,6 +159,9 @@ namespace Why.Matter
             if (layout.IsEmpty) return;
             scale = new MatterScale(layout);
             all = SpaceShells.All(layout);
+            epochArcs = new float[file.Epochs.Count + 1];
+            for (int i = 0; i < file.Epochs.Count; i++) epochArcs[i] = DeepTime.Arc(file.Epochs[i].Ya);
+            epochArcs[file.Epochs.Count] = layout.BigBangArc;
             gaps = SpaceShells.Gaps(all);
             List<SpaceSight.Wall> seen = new List<SpaceSight.Wall>(all.Count);
             foreach (SpaceShell shell in all) seen.Add(new SpaceSight.Wall { Size = shell.Size });
@@ -171,12 +174,12 @@ namespace Why.Matter
                 Ids = SpaceShells.Ids, Tier = 2
             });
             ctx.Share(ScaleKey, scale);
-            names.Prepare(ctx, all, gaps);
+            names.Prepare(ctx, all);
             Debug.Log($"[Why] ExpansionGridLayer.Prepare {sw.ElapsedMilliseconds} ms: {all.Count} blades, {shellVertices.Length} + {rimVertices.Length} vertices");
         }
 
         /// <summary>
-        /// The facets of a blade: triangles between rows of corners, every other row half a facet farther along; of a fin three facets to a point. Each
+        /// The facets of a blade: triangles between rows of corners, every other row half a facet farther along. Each
         /// has corners of its own, so that it is flat. The lit edges are straight pieces from corner to corner, only where the form turns.
         /// </summary>
         void Build()
@@ -225,31 +228,6 @@ namespace Why.Matter
                 // the edge at its tip, from its lip down to its foot
                 for (int row = -1; row < BladeForm.Rows; row++) Line(size, rank, shell.Id, new Vector2(999, row), new Vector2(999, row + 1), 0.8f);
             }
-
-            // the fins: small pointed blades of one size on the screen, pixels along their blade and down from it
-            Vector2 root = new Vector2(-19, 0), back = new Vector2(-5, 0), point = new Vector2(19, 0), deep = new Vector2(-12, 13), flank = new Vector2(1, 8);
-            foreach (SpaceGap gap in gaps)
-                for (int k = 0; k < gap.Fins; k++)
-                {
-                    float size = (float)gap.FinSize(k), rank = -1 - gap.Rank;
-                    int facet = 0;
-                    void Facet(Vector2 a, Vector2 b, Vector2 c)
-                    {
-                        float number = 17 * gap.Rank + 5 * k + facet++;
-                        facets.Add(new Vertex { Pos = new Vector3(size, a.x, a.y), P = new Vector4(rank, k, 0, number) });
-                        facets.Add(new Vertex { Pos = new Vector3(size, b.x, b.y), P = new Vector4(rank, k, 1, number) });
-                        facets.Add(new Vertex { Pos = new Vector3(size, c.x, c.y), P = new Vector4(rank, k, 2, number) });
-                    }
-
-                    Facet(root, back, deep);
-                    Facet(back, flank, deep);
-                    Facet(back, point, flank);
-                    Line(size, rank, k, root, back, 0.9f);
-                    Line(size, rank, k, back, point, 1f);
-                    Line(size, rank, k, root, deep, 0.3f);
-                    Line(size, rank, k, deep, flank, 0.3f);
-                    Line(size, rank, k, flank, point, 0.5f);
-                }
 
             shellVertices = facets.ToArray();
             shellIndices = new int[facets.Count];
@@ -307,7 +285,6 @@ namespace Why.Matter
             shellVertices = rimVertices = null;
             shellIndices = rimIndices = null;
             Current = this;
-            peel = FoldSeconds; // at the start there is nothing to fold back
             Peel(0);
             SmokeChecks.Register(SmokeCheck, Check);
             SmokeChecks.Register(LawCheck, SameLaw);
@@ -343,17 +320,10 @@ namespace Why.Matter
             names.OnFocus(preset);
             string like = preset == null ? null : ViewNames.Like(preset);
             ours = preset == null || Array.IndexOf(OwnViews, like) >= 0;
-
-            // a view of space is reached: the blades fold back and peel off anew; a stretch of time that is dragged only takes them along
-            if (preset == null || preset.Id == "lens" || like == peeled) return;
-            bool again = peeled != null && ours;
-            peeled = like;
-            if (!again || all == null) return;
-            Array.Copy(open, folded, Most);
-            peel = 0;
         }
 
-        /// <summary>Moves the peel on: the blades fold back to the line together, then open one after the other from the largest.</summary>
+        /// <summary>Moves the peel on: at the start the blades open one after the other from the largest, and then they stay; on the way from one
+        /// view to another the law carries them, and none is ever away.</summary>
         void Peel(float dt)
         {
             if (GraphReveal.On) peel = PeelLasts; // the opening grows them itself
@@ -361,14 +331,39 @@ namespace Why.Matter
             if (done && !pushOpen) return;
             peel = Mathf.Min(peel + dt, PeelLasts);
             for (int rank = 0; rank < all.Count; rank++)
-            {
-                float opens = Mathf.SmoothStep(0, 1, (peel - FoldSeconds - PeelEach * (all.Count - 1 - rank)) / PeelSeconds);
-                open[rank] = peel >= PeelLasts ? 1 : peel < FoldSeconds ? folded[rank] * (1 - Mathf.SmoothStep(0, 1, peel / FoldSeconds)) : opens;
-            }
+                open[rank] = peel >= PeelLasts ? 1 : Mathf.SmoothStep(0, 1, (peel - PeelFrom - PeelEach * (all.Count - 1 - rank)) / PeelSeconds);
 
             pushOpen = peel < PeelLasts;
             Shader.SetGlobalFloatArray(OpenId, open);
             readCamera = -1;
+        }
+
+        /// <summary>
+        /// The places on the screen where a blade leaves our line with no event there: the blades stand round the line and not at a date,
+        /// so no date is written beside such a place. Empty where space is not the story told.
+        /// </summary>
+        public void Feet(Camera cam, float near, List<Vector2> into)
+        {
+            into.Clear();
+            if (all == null || !ours || shown <= 0 || GraphReveal.On) return;
+            float ends = Mathf.Lerp(BladeForm.EndsInLens, BladeForm.EndsOnClock, SpaceLaw.Now.OnTheClock);
+            Vector2 On(float u)
+            {
+                Vector3 s = cam.WorldToScreenPoint(GraphWarp.ToWorld(u, GraphStyle.MatterY, 0));
+                return s.z > 0 ? (Vector2)s : new Vector2(-1e6f, -1e6f);
+            }
+
+            foreach (SpaceShell shell in all)
+            {
+                BladeForm.Stretch(SpaceLaw.Now, shell.Size, ends, out double from, out double full);
+                if (full <= from) continue;
+                Vector2 foot = On((float)SpaceLaw.Now.ArcAt(from));
+                bool event_ = false;
+                for (int i = 0; i < epochArcs.Length && !event_; i++) event_ = (On(epochArcs[i]) - foot).sqrMagnitude < near * near;
+                IReadOnlyList<Causes.TurningPoint> points = Causes.CausesLayer.Current != null ? Causes.CausesLayer.Current.Web?.Points : null;
+                for (int i = 0; points != null && i < points.Count && !event_; i++) event_ = (On(points[i].Arc) - foot).sqrMagnitude < near * near;
+                if (!event_) into.Add(foot);
+            }
         }
 
         /// <summary>How far the blade of a rank has peeled off (0 to 1).</summary>
@@ -378,7 +373,7 @@ namespace Why.Matter
 
         /// <summary>
         /// The law follows the view; the blades follow its matter emphasis (life's views dim the red tier unless the director points
-        /// at matter), peel, run and count; the names and the pointer's card keep to their blades, and the middle of the screen is read out.
+        /// at matter), run; the names and the pointer's card keep to their blades, and the middle of the screen is read out.
         /// </summary>
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
@@ -431,11 +426,6 @@ namespace Why.Matter
             // the strands on the rims end at the tips; the last of them is the Sun's, which opens with the sixth blade from the smallest
             StrandTip = Mathf.Max(ends * open[Math.Min(5, all.Count - 1)], 1e-3f);
             names.Tick(ctx, rig, this, ends);
-            Shader.SetGlobalFloatArray(CountId, names.Counting);
-            Shader.SetGlobalFloatArray(BackId, names.FinsBack);
-            float beat = (float)(FlowClock.Seconds % CountSeconds);
-            shells.SetFloat(BeatId, beat);
-            rims.SetFloat(BeatId, beat);
             Readout(rig);
             Weave();
             Run(warp);

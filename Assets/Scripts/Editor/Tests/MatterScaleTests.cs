@@ -127,10 +127,10 @@ namespace Why.Tests
             Assert.That(dark, Is.Empty, string.Join("\n", dark));
         }
 
-        /// <summary>The words between two blades say how many times wider the outer one is, rounded as one would say it, and there is one fin for
-        /// each zero of that number: three fins, three zeros.</summary>
+        /// <summary>The words between two blades say how many times wider the outer one is, rounded as one would say it, and their wedge has one rib
+        /// for each zero of that number: three ribs, three zeros.</summary>
         [Test]
-        public void TheFinsCountTheZerosOfTheWords()
+        public void TheRibsCountTheZerosOfTheWords()
         {
             List<SpaceShell> blades = SpaceShells.All(Load());
             List<SpaceGap> gaps = SpaceShells.Gaps(blades);
@@ -140,13 +140,12 @@ namespace Why.Tests
             {
                 double true_ = Math.Pow(10, gap.Larger.Size - gap.Smaller.Size);
                 Assert.That(gap.Times, Is.EqualTo(true_).Within(11).Percent, gap.Words);
-                Assert.That(gap.Fins, Is.EqualTo(gap.Words.Contains("million") ? 6 : gap.Words.Split(' ')[0].Replace(",", "").Length - 1), gap.Words);
-                for (int k = 0; k < gap.Fins; k++) Assert.That(gap.FinSize(k), Is.GreaterThan(gap.Smaller.Size).And.LessThan(gap.Larger.Size), gap.Words);
+                Assert.That(gap.Ribs, Is.EqualTo(gap.Words.Contains("million") ? 6 : gap.Words.Split(' ')[0].Replace(",", "").Length - 1), gap.Words);
             }
 
             SpaceGap galaxy = gaps.First(g => g.Larger.Key == "milky_way");
             Assert.That(galaxy.Words, Is.EqualTo("1,000 times wider"));
-            Assert.That(galaxy.Fins, Is.EqualTo(3));
+            Assert.That(galaxy.Ribs, Is.EqualTo(3));
         }
 
         [Test]

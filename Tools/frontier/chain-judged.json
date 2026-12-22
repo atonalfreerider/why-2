@@ -19,10 +19,35 @@
 "matter": 0.23,
 "mind": 2.9
 },
+"AOL | brings homes online by phone line": {
+"life": 0.01,
+"matter": 0.19,
+"mind": 2.71
+},
+"ARM | draws the plan inside billions of phone chips": {
+"life": 0.0,
+"matter": 0.01,
+"mind": 3.75
+},
+"ASML | builds machines that print chips with light": {
+"life": 0.0,
+"matter": 2.85,
+"mind": 2.65
+},
 "ASML | makes the only machines that print the finest chips": {
 "life": 0.0,
 "matter": 2.85,
 "mind": 2.7
+},
+"AT&T | runs mobile and fixed networks": {
+"life": 0.01,
+"matter": 1.8,
+"mind": 1.72
+},
+"AT&T, the Bell System | runs nearly all telephones and makes them": {
+"life": 0.02,
+"matter": 2.67,
+"mind": 1.49
 },
 "Advertising | buys people's attention to sell them things": {
 "life": 0.37,
@@ -39,6 +64,11 @@
 "matter": 2.96,
 "mind": 1.17
 },
+"Alcoa | frees aluminium from its ore with electricity": {
+"life": 0.0,
+"matter": 3.82,
+"mind": 0.18
+},
 "Alibaba | runs China's biggest cloud, shops and Qwen AI": {
 "life": 0.33,
 "matter": 0.4,
@@ -54,20 +84,60 @@
 "matter": 3.75,
 "mind": 0.11
 },
+"Aluminium | makes parts light": {
+"life": 0.0,
+"matter": 3.73,
+"mind": 0.06
+},
+"Aluminium | makes planes, windows and engines light": {
+"life": 0.0,
+"matter": 3.76,
+"mind": 0.11
+},
 "Amazon | rents out the most computers, and runs a shop": {
 "life": 0.11,
 "matter": 1.23,
 "mind": 2.32
+},
+"Amazon | sells books and more over the internet": {
+"life": 0.54,
+"matter": 1.19,
+"mind": 0.96
+},
+"Amazon | sells goods, and computers by the hour": {
+"life": 0.2,
+"matter": 1.17,
+"mind": 1.89
+},
+"American Telephone and Telegraph | connects telephones across the country": {
+"life": 0.01,
+"matter": 2.41,
+"mind": 1.22
+},
+"American Telephone and Telegraph | runs most of the country's telephones": {
+"life": 0.03,
+"matter": 1.73,
+"mind": 1.49
 },
 "Anthropic | makes Claude, the AI that firms pay most for": {
 "life": 0.01,
 "matter": 0.03,
 "mind": 3.95
 },
+"Apple | designs the iPhone and runs its app shop": {
+"life": 0.03,
+"matter": 0.11,
+"mind": 2.87
+},
 "Apple | makes the iPhone and takes a cut of apps": {
 "life": 0.03,
 "matter": 0.23,
 "mind": 2.83
+},
+"Applied Materials | builds machines that build chips": {
+"life": 0.0,
+"matter": 2.87,
+"mind": 2.46
 },
 "Applied Materials | makes machines that lay down and carve thin layers": {
 "life": 0.0,
@@ -78,6 +148,11 @@
 "life": 0.0,
 "matter": 2.72,
 "mind": 2.27
+},
+"Aramco | pumps the oil of the Saudi desert": {
+"life": 0.01,
+"matter": 3.85,
+"mind": 0.23
 },
 "Arm | draws the basic plan most phone chips use": {
 "life": 0.0,
@@ -124,6 +199,11 @@
 "matter": 3.56,
 "mind": 0.76
 },
+"Builders | put up homes, shops, bridges and works": {
+"life": 0.03,
+"matter": 3.46,
+"mind": 0.78
+},
 "ByteDance | runs TikTok and Doubao, China's most used AI": {
 "life": 0.03,
 "matter": 0.04,
@@ -159,6 +239,26 @@
 "matter": 3.42,
 "mind": 1.15
 },
+"Carnegie Steel | makes cheap steel in huge amounts, near Pittsburgh": {
+"life": 0.01,
+"matter": 3.85,
+"mind": 0.08
+},
+"Cars and trucks | builds cars and trucks on moving lines": {
+"life": 0.01,
+"matter": 3.62,
+"mind": 1.0
+},
+"Cars and trucks | builds heavy cars that need much petrol": {
+"life": 0.01,
+"matter": 3.51,
+"mind": 0.94
+},
+"Cars and trucks | builds nearly eight million cars in a year": {
+"life": 0.01,
+"matter": 3.56,
+"mind": 1.07
+},
 "Cement | glue sand and stone into concrete": {
 "life": 0.0,
 "matter": 3.79,
@@ -169,10 +269,35 @@
 "matter": 3.8,
 "mind": 0.06
 },
+"Chemicals and plastics | make plastics, man-made rubber, paint and drugs": {
+"life": 0.93,
+"matter": 3.48,
+"mind": 0.66
+},
+"Chemicals and plastics | turn oil and gas into plastics and medicines": {
+"life": 1.05,
+"matter": 3.51,
+"mind": 0.72
+},
+"Chemicals | make paint, rayon, soap, drugs and fertiliser": {
+"life": 0.99,
+"matter": 3.63,
+"mind": 0.64
+},
+"Chemicals | turns oil and gas into plastics and paint": {
+"life": 0.03,
+"matter": 3.7,
+"mind": 0.5
+},
 "Chip base boards (substrates) | carries the chip and wires it to the board": {
 "life": 0.0,
 "matter": 3.5,
 "mind": 0.76
+},
+"Chip design programs | draw and test chips before they are made": {
+"life": 0.0,
+"matter": 0.01,
+"mind": 3.88
 },
 "Chip design software | helps engineers draw chips with billions of parts": {
 "life": 0.0,
@@ -183,6 +308,11 @@
 "life": 0.0,
 "matter": 3.5,
 "mind": 1.06
+},
+"Chip factories for others | make chips that others have designed": {
+"life": 0.0,
+"matter": 3.39,
+"mind": 0.87
 },
 "Chip gases | supplies the pure gases that build and clean chips": {
 "life": 0.0,
@@ -199,55 +329,185 @@
 "matter": 3.03,
 "mind": 1.85
 },
+"Chip stencils | draw the pattern that light prints": {
+"life": 0.01,
+"matter": 1.59,
+"mind": 2.57
+},
 "Chip-making machines | builds the machines that print, coat and carve chips": {
 "life": 0.0,
 "matter": 3.47,
 "mind": 2.55
+},
+"Chip-making machines | print, etch and coat thin plates of silicon": {
+"life": 0.0,
+"matter": 3.68,
+"mind": 1.33
+},
+"Cisco | builds the routers that steer internet traffic": {
+"life": 0.0,
+"matter": 2.02,
+"mind": 2.66
 },
 "Clean water | cools machines and rinses every chip": {
 "life": 0.02,
 "matter": 3.72,
 "mind": 0.15
 },
+"Cloth and clothing | spins, weaves and sews cotton and wool": {
+"life": 0.96,
+"matter": 3.51,
+"mind": 0.58
+},
+"Cloth and clothing | spins, weaves and sews, and makes tyre cord": {
+"life": 0.42,
+"matter": 3.53,
+"mind": 0.54
+},
 "Clothes and shoes | keep people warm, covered and in style": {
 "life": 0.8,
 "matter": 3.0,
 "mind": 1.01
+},
+"Cloud computing | rents out computers and storage by the hour": {
+"life": 0.0,
+"matter": 0.36,
+"mind": 1.33
 },
 "Clouds | rents out computers and storage by the hour": {
 "life": 0.0,
 "matter": 0.45,
 "mind": 1.21
 },
+"Coal | drives engines, power stations and furnaces": {
+"life": 0.03,
+"matter": 3.95,
+"mind": 0.03
+},
+"Coal | heats boilers, homes and furnaces": {
+"life": 0.01,
+"matter": 3.93,
+"mind": 0.02
+},
+"Coal | makes a third of the country's power": {
+"life": 0.02,
+"matter": 3.9,
+"mind": 0.05
+},
+"Coal | makes half of the country's power": {
+"life": 0.01,
+"matter": 3.91,
+"mind": 0.03
+},
+"Coal | makes most of the electric power": {
+"life": 0.03,
+"matter": 3.92,
+"mind": 0.04
+},
 "Coal | still makes a third of the world's electricity": {
 "life": 0.02,
 "matter": 3.92,
 "mind": 0.04
+},
+"Cobalt | keeps phone batteries strong and safe": {
+"life": 0.01,
+"matter": 2.74,
+"mind": 0.49
+},
+"Computing by the hour | runs other firms' sums on shared mainframes": {
+"life": 0.0,
+"matter": 0.06,
+"mind": 1.81
 },
 "Cooling and power gear | keeps computers cool and their power steady": {
 "life": 0.0,
 "matter": 3.23,
 "mind": 1.17
 },
+"Copper | carries electric current": {
+"life": 0.0,
+"matter": 3.54,
+"mind": 0.06
+},
 "Copper | carries electricity in every wire, motor and chip": {
 "life": 0.0,
 "matter": 3.39,
 "mind": 0.09
+},
+"Copper | carries power and calls": {
+"life": 0.02,
+"matter": 3.02,
+"mind": 0.15
+},
+"Copper | carries power and signals": {
+"life": 0.01,
+"matter": 3.25,
+"mind": 0.15
 },
 "CoreWeave | rents out halls full of AI chips": {
 "life": 0.0,
 "matter": 1.77,
 "mind": 0.76
 },
+"Corning | draws glass into fibre for light signals": {
+"life": 0.0,
+"matter": 3.34,
+"mind": 1.82
+},
+"Cotton | feeds the mills at home and abroad": {
+"life": 3.13,
+"matter": 3.5,
+"mind": 0.03
+},
+"Cotton | grows in the south, for mills and export": {
+"life": 3.64,
+"matter": 3.53,
+"mind": 0.02
+},
+"Crude oil | is refined into lamp oil and grease": {
+"life": 0.01,
+"matter": 3.86,
+"mind": 0.03
+},
+"Crude oil | is refined into petrol and diesel": {
+"life": 0.01,
+"matter": 3.86,
+"mind": 0.03
+},
+"Crude oil | is refined into petrol and heating oil": {
+"life": 0.01,
+"matter": 3.86,
+"mind": 0.03
+},
+"Crude oil | is refined into petrol for engines": {
+"life": 0.0,
+"matter": 3.85,
+"mind": 0.03
+},
+"Crude oil | moves, heats and feeds the whole economy": {
+"life": 0.23,
+"matter": 3.89,
+"mind": 0.04
+},
 "Data centres | builds and runs the halls full of computers": {
 "life": 0.01,
 "matter": 2.78,
 "mind": 1.15
 },
+"Data centres | house servers with power and cold air": {
+"life": 0.01,
+"matter": 2.76,
+"mind": 0.89
+},
 "DeepSeek | makes cheap open AI models in China": {
 "life": 0.01,
 "matter": 0.02,
 "mind": 3.92
+},
+"Dell | builds PCs to order and sells them direct": {
+"life": 0.0,
+"matter": 1.88,
+"mind": 1.04
 },
 "Dell | builds servers and computers": {
 "life": 0.0,
@@ -259,10 +519,35 @@
 "matter": 0.77,
 "mind": 2.98
 },
+"Dow Chemical | makes plastics and raw chemicals": {
+"life": 0.09,
+"matter": 3.39,
+"mind": 0.33
+},
 "Drones | watch, carry and strike without a pilot": {
 "life": 0.48,
 "matter": 3.29,
 "mind": 2.14
+},
+"Dynamos, motors and lamps | builds the machines that make and use current": {
+"life": 0.0,
+"matter": 3.4,
+"mind": 1.26
+},
+"Electric light and power | lights shops, trams and a few homes": {
+"life": 0.02,
+"matter": 3.14,
+"mind": 0.73
+},
+"Electric power | makes current and sells it by wire": {
+"life": 0.01,
+"matter": 3.26,
+"mind": 0.45
+},
+"Electric trams | carry townspeople along the streets on rails": {
+"life": 1.08,
+"matter": 3.54,
+"mind": 0.95
 },
 "Electricity | moves, lights, cools and computes nearly everything": {
 "life": 0.51,
@@ -284,6 +569,11 @@
 "matter": 1.38,
 "mind": 2.65
 },
+"Engine and wagon works | build steam engines and railway wagons": {
+"life": 0.0,
+"matter": 3.78,
+"mind": 0.93
+},
 "Everyone's code | is what programmers shared, now copied by machines": {
 "life": 0.02,
 "matter": 0.01,
@@ -294,10 +584,70 @@
 "matter": 0.01,
 "mind": 3.5
 },
+"Exchanges and network gear | steer calls and pages to the right place": {
+"life": 0.01,
+"matter": 0.74,
+"mind": 2.25
+},
+"Exxon | pumps, refines and sells oil worldwide": {
+"life": 0.02,
+"matter": 3.64,
+"mind": 0.28
+},
+"Facebook | connects friends and sells adverts between them": {
+"life": 0.11,
+"matter": 0.03,
+"mind": 3.58
+},
+"Farm machines | builds ploughs, reapers and threshers": {
+"life": 2.42,
+"matter": 3.7,
+"mind": 0.88
+},
 "Farmers and fishers | grow crops, raise animals and catch fish": {
 "life": 3.68,
 "matter": 3.56,
 "mind": 0.08
+},
+"Farmers | grow food and cotton with horses and tractors": {
+"life": 3.63,
+"matter": 3.43,
+"mind": 0.05
+},
+"Farmers | grow food with big machines and factory fertiliser": {
+"life": 3.6,
+"matter": 3.46,
+"mind": 0.06
+},
+"Farmers | grow food with tractors and fewer hands": {
+"life": 3.59,
+"matter": 3.54,
+"mind": 0.1
+},
+"Farmers | grow grain, cotton and cattle with horses": {
+"life": 3.88,
+"matter": 3.44,
+"mind": 0.04
+},
+"Farmland | grows food, cotton and feed for animals": {
+"life": 3.79,
+"matter": 3.79,
+"mind": 0.04
+},
+"Farmland | grows food, cotton and feed for horses": {
+"life": 3.83,
+"matter": 3.83,
+"mind": 0.04
+},
+"Farmland | grows grain, cotton and grass": {
+"life": 3.77,
+"matter": 3.66,
+"mind": 0.03
+},
+"Farmland | grows the grain, cotton and meat": {
+"life": 3.91,
+"matter": 3.76,
+"mind": 0.03
 },
 "Farmland | hold the soil that crops and herds need": {
 "life": 3.35,
@@ -324,10 +674,30 @@
 "matter": 3.45,
 "mind": 0.61
 },
+"Food makers | pack, freeze, can and bake the nation's food": {
+"life": 3.7,
+"matter": 3.58,
+"mind": 0.52
+},
+"Ford | builds cars and sells its first public shares": {
+"life": 0.02,
+"matter": 3.04,
+"mind": 1.23
+},
+"Ford | builds the cheap car for everyone": {
+"life": 0.02,
+"matter": 3.23,
+"mind": 1.13
+},
 "Foxconn | builds iPhones and AI computers for other firms": {
 "life": 0.01,
 "matter": 3.24,
 "mind": 1.09
+},
+"Foxconn | puts phones together in huge Chinese factories": {
+"life": 0.02,
+"matter": 3.49,
+"mind": 0.65
 },
 "Furniture | gives people beds, tables and chairs": {
 "life": 0.02,
@@ -349,10 +719,50 @@
 "matter": 3.91,
 "mind": 0.71
 },
+"General Electric | builds dynamos, motors and lamps": {
+"life": 0.0,
+"matter": 3.14,
+"mind": 1.2
+},
+"General Electric | builds turbines, fridges and jet engines": {
+"life": 0.12,
+"matter": 3.16,
+"mind": 1.47
+},
+"General Electric | builds turbines, jet engines and fridges": {
+"life": 0.09,
+"matter": 3.15,
+"mind": 1.48
+},
+"General Electric | builds turbines, motors, lamps and radio tubes": {
+"life": 0.0,
+"matter": 3.13,
+"mind": 1.3
+},
+"General Motors | sells a car for every purse": {
+"life": 0.02,
+"matter": 2.72,
+"mind": 1.22
+},
+"General Motors | sells more than any other American firm": {
+"life": 0.02,
+"matter": 2.74,
+"mind": 1.2
+},
+"General Motors | sells the most cars, and loses money": {
+"life": 0.02,
+"matter": 2.73,
+"mind": 1.1
+},
 "Germanium | makes glass fibre and night vision lenses work": {
 "life": 0.01,
 "matter": 3.56,
 "mind": 0.26
+},
+"Glass fibre and light | send calls and pages as flashes of light": {
+"life": 0.0,
+"matter": 1.45,
+"mind": 1.72
 },
 "Glass | lets light in and keeps weather out": {
 "life": 0.01,
@@ -363,6 +773,16 @@
 "life": 0.0,
 "matter": 3.16,
 "mind": 0.13
+},
+"Goodyear | makes tyres and grows its own rubber": {
+"life": 1.11,
+"matter": 3.48,
+"mind": 0.84
+},
+"Google (Alphabet) | answers questions and sells adverts beside them": {
+"life": 0.07,
+"matter": 0.09,
+"mind": 3.8
 },
 "Grain traders | buy, store, ship and crush the world's grain": {
 "life": 3.58,
@@ -379,6 +799,16 @@
 "matter": 3.62,
 "mind": 0.04
 },
+"Grain | feeds people and farm animals": {
+"life": 3.93,
+"matter": 3.32,
+"mind": 0.05
+},
+"Grain | feeds people, chickens, pigs and cattle": {
+"life": 3.94,
+"matter": 3.37,
+"mind": 0.05
+},
 "Helium | cools chip machines and hospital scanners": {
 "life": 1.15,
 "matter": 3.44,
@@ -394,6 +824,11 @@
 "matter": 0.01,
 "mind": 3.34
 },
+"Horses and carts | haul everything between station, shop and home": {
+"life": 0.98,
+"matter": 3.67,
+"mind": 0.34
+},
 "Hospitals | treat the sick and wounded day and night": {
 "life": 3.75,
 "matter": 1.19,
@@ -404,6 +839,16 @@
 "matter": 1.3,
 "mind": 2.46
 },
+"IBM | builds, leases and serves mainframe computers": {
+"life": 0.0,
+"matter": 1.39,
+"mind": 2.05
+},
+"IBM | rents out punched-card machines and first computers": {
+"life": 0.0,
+"matter": 1.19,
+"mind": 1.64
+},
 "Insurers | share out bad luck so nobody carries it alone": {
 "life": 0.55,
 "matter": 0.01,
@@ -413,6 +858,31 @@
 "life": 0.0,
 "matter": 2.67,
 "mind": 2.28
+},
+"Intel | makes memory chips and small processors": {
+"life": 0.0,
+"matter": 1.93,
+"mind": 2.24
+},
+"Intel | makes the processor inside most PCs": {
+"life": 0.0,
+"matter": 1.45,
+"mind": 2.43
+},
+"Internet services | put news, shops and mail on the screen": {
+"life": 0.11,
+"matter": 0.04,
+"mind": 3.58
+},
+"Iron ore | gives the iron for all steel": {
+"life": 0.0,
+"matter": 3.93,
+"mind": 0.01
+},
+"Iron ore | gives the iron for new steel": {
+"life": 0.0,
+"matter": 3.9,
+"mind": 0.01
 },
 "KLA | makes machines that find faults on chips": {
 "life": 0.0,
@@ -439,6 +909,11 @@
 "matter": 3.23,
 "mind": 1.58
 },
+"Lithium | carries the charge in every phone battery": {
+"life": 0.0,
+"matter": 2.98,
+"mind": 0.23
+},
 "Lithium | carries the charge inside most rechargeable batteries": {
 "life": 0.0,
 "matter": 3.56,
@@ -448,6 +923,31 @@
 "life": 0.01,
 "matter": 2.73,
 "mind": 2.37
+},
+"Lucent | builds telephone exchanges and network gear": {
+"life": 0.0,
+"matter": 2.64,
+"mind": 2.02
+},
+"Machine tools | builds lathes, planers and drills that cut metal": {
+"life": 0.0,
+"matter": 3.64,
+"mind": 1.06
+},
+"Machine tools | cut and drill metal parts all alike": {
+"life": 0.0,
+"matter": 3.75,
+"mind": 0.82
+},
+"Machine tools | cut and shape metal for all factories": {
+"life": 0.0,
+"matter": 3.78,
+"mind": 1.18
+},
+"Mainframe computers | count big firms' pay, stock and bills": {
+"life": 0.02,
+"matter": 0.02,
+"mind": 3.32
 },
 "Meat, fish, milk and eggs | come from animals that eat feed and grass": {
 "life": 3.85,
@@ -489,6 +989,21 @@
 "matter": 2.73,
 "mind": 2.3
 },
+"Memory chips | hold pictures, films and running programs": {
+"life": 0.0,
+"matter": 1.1,
+"mind": 2.21
+},
+"Memory chips | hold the data while the processor works": {
+"life": 0.0,
+"matter": 1.35,
+"mind": 2.12
+},
+"Memory chips | hold the numbers while the computer works": {
+"life": 0.0,
+"matter": 1.17,
+"mind": 2.12
+},
 "Memory chips | holds what computers are thinking about": {
 "life": 0.0,
 "matter": 2.25,
@@ -504,10 +1019,25 @@
 "matter": 2.71,
 "mind": 1.72
 },
+"Microsoft | makes Windows, which runs most PCs": {
+"life": 0.01,
+"matter": 0.03,
+"mind": 3.67
+},
 "Microsoft | rents out computers and sells office software": {
 "life": 0.01,
 "matter": 0.28,
 "mind": 3.1
+},
+"Microsoft | sells Windows, Office and cloud computing": {
+"life": 0.01,
+"matter": 0.15,
+"mind": 3.77
+},
+"Mills, packers and sugar works | turn grain, animals and cane into food": {
+"life": 3.7,
+"matter": 3.83,
+"mind": 0.29
 },
 "Missiles | hit planes, ships and missiles from far away": {
 "life": 0.01,
@@ -518,6 +1048,26 @@
 "life": 0.01,
 "matter": 0.02,
 "mind": 3.93
+},
+"Mobile and fixed networks | carry every page by mast and cable": {
+"life": 0.01,
+"matter": 1.95,
+"mind": 1.78
+},
+"Motors, generators and wire | make motors, generators, lamps, batteries and wire": {
+"life": 0.01,
+"matter": 3.56,
+"mind": 0.83
+},
+"Motors, lamps and generators | make motors, lamps, batteries, cables and fridges": {
+"life": 0.01,
+"matter": 3.4,
+"mind": 0.94
+},
+"Motors, transformers and switches | make motors, transformers, generators and switches": {
+"life": 0.0,
+"matter": 3.39,
+"mind": 1.05
 },
 "NAURA | makes China's own chip-making machines": {
 "life": 0.0,
@@ -534,6 +1084,16 @@
 "matter": 3.89,
 "mind": 0.07
 },
+"Natural gas | makes a third of the country's power": {
+"life": 0.0,
+"matter": 3.85,
+"mind": 0.06
+},
+"Natural rubber | comes from trees on Asian plantations": {
+"life": 2.56,
+"matter": 3.66,
+"mind": 0.03
+},
 "Neon | fills the lasers that print most ordinary chips": {
 "life": 0.0,
 "matter": 3.47,
@@ -543,6 +1103,16 @@
 "life": 3.4,
 "matter": 2.87,
 "mind": 0.79
+},
+"Newspapers and printing | print the news each day, and books": {
+"life": 0.09,
+"matter": 2.08,
+"mind": 2.08
+},
+"Nokia | sells three mobile phones in every ten": {
+"life": 0.01,
+"matter": 1.4,
+"mind": 1.8
 },
 "Oil | becomes fuel for moving and plastic for making": {
 "life": 0.03,
@@ -559,10 +1129,20 @@
 "matter": 0.48,
 "mind": 3.11
 },
+"Ordinary chips | do the sums and steer machines": {
+"life": 0.01,
+"matter": 0.18,
+"mind": 2.66
+},
 "Ordinary chips | runs phones, cars, fridges, machines and planes": {
 "life": 0.03,
 "matter": 1.81,
 "mind": 2.65
+},
+"Ordinary chips | steer, sense and connect in every machine": {
+"life": 0.02,
+"matter": 0.34,
+"mind": 2.7
 },
 "Other AI models | writes, answers, draws and codes on request": {
 "life": 0.16,
@@ -624,6 +1204,21 @@
 "matter": 0.0,
 "mind": 2.7
 },
+"PCs and mobile phones | let people write, browse, mail and call": {
+"life": 0.03,
+"matter": 0.09,
+"mind": 2.63
+},
+"Paper | turns wood and rags into sheets": {
+"life": 0.61,
+"matter": 3.77,
+"mind": 0.22
+},
+"Pennsylvania Railroad | runs the lines from New York to Chicago": {
+"life": 0.26,
+"matter": 3.21,
+"mind": 0.9
+},
 "Petrol, diesel and jet fuel | move nearly every car, truck, ship and plane": {
 "life": 0.02,
 "matter": 3.78,
@@ -638,6 +1233,16 @@
 "life": 0.02,
 "matter": 1.31,
 "mind": 1.8
+},
+"Phone and data networks | own the wires and masts, sell calls": {
+"life": 0.01,
+"matter": 1.74,
+"mind": 0.99
+},
+"Phones and PCs | put the internet in the pocket": {
+"life": 0.01,
+"matter": 1.34,
+"mind": 2.75
 },
 "Phones and PCs | puts a computer in every pocket and on desks": {
 "life": 0.01,
@@ -684,15 +1289,130 @@
 "matter": 0.01,
 "mind": 3.34
 },
+"Processors and phone chips | do the sums in phones and servers": {
+"life": 0.0,
+"matter": 0.61,
+"mind": 2.78
+},
+"Processors | do the sums in PCs and servers": {
+"life": 0.01,
+"matter": 0.57,
+"mind": 2.67
+},
+"Punched-card and office machines | count pay and bills on punched cards": {
+"life": 0.01,
+"matter": 0.71,
+"mind": 1.67
+},
+"Pure quartz | makes pots that do not spoil silicon": {
+"life": 0.04,
+"matter": 3.69,
+"mind": 0.22
+},
+"Pure silicon | turn quartz and coal into pure silicon": {
+"life": 0.0,
+"matter": 3.92,
+"mind": 0.18
+},
+"Pure silicon | turns quartz and coal into pure silicon": {
+"life": 0.03,
+"matter": 3.86,
+"mind": 0.26
+},
+"Qualcomm | designs the chip that talks to the mast": {
+"life": 0.0,
+"matter": 0.1,
+"mind": 3.09
+},
+"RCA | makes television sets and owns NBC": {
+"life": 0.02,
+"matter": 1.41,
+"mind": 1.71
+},
+"RCA | sells radio sets and sends messages by air": {
+"life": 0.01,
+"matter": 1.43,
+"mind": 1.57
+},
+"Radio and picture tubes | make pictures and sound from weak signals": {
+"life": 0.01,
+"matter": 1.56,
+"mind": 1.32
+},
+"Radio sets | bring voices and music into the home": {
+"life": 0.03,
+"matter": 1.47,
+"mind": 1.89
+},
+"Radio stations | send music, news and adverts by air": {
+"life": 0.07,
+"matter": 0.41,
+"mind": 3.1
+},
+"Radio tubes | turn weak signals into loud sound": {
+"life": 0.01,
+"matter": 2.33,
+"mind": 1.4
+},
+"Railway workers | drive, load, mend and signal": {
+"life": 0.06,
+"matter": 3.34,
+"mind": 0.66
+},
 "Railways | carry people and heavy goods on steel rails": {
 "life": 1.14,
 "matter": 3.65,
 "mind": 0.8
 },
+"Railways | carry the country's goods, post and people": {
+"life": 0.97,
+"matter": 3.51,
+"mind": 0.84
+},
+"Railways | carry the heavy goods between cities": {
+"life": 0.14,
+"matter": 3.66,
+"mind": 0.72
+},
+"Railways | haul coal, ore and grain across the country": {
+"life": 0.97,
+"matter": 3.57,
+"mind": 0.58
+},
+"Rare earths | make small magnets strong": {
+"life": 0.0,
+"matter": 3.75,
+"mind": 0.12
+},
 "Rare earths | makes the strongest magnets for motors and machines": {
 "life": 0.0,
 "matter": 3.82,
 "mind": 0.12
+},
+"Refineries | boil crude oil into lamp oil and grease": {
+"life": 0.01,
+"matter": 3.96,
+"mind": 0.34
+},
+"Refineries | split crude oil into petrol and diesel": {
+"life": 0.01,
+"matter": 3.92,
+"mind": 0.47
+},
+"Refineries | split crude oil into petrol and heating oil": {
+"life": 0.01,
+"matter": 3.92,
+"mind": 0.53
+},
+"Refineries | split crude oil into petrol and lamp oil": {
+"life": 0.01,
+"matter": 3.93,
+"mind": 0.39
+},
+"Refineries | turn crude oil into petrol and diesel": {
+"life": 0.01,
+"matter": 3.91,
+"mind": 0.45
 },
 "Restaurants and hotels | cook, serve and give travellers a bed": {
 "life": 2.82,
@@ -719,6 +1439,11 @@
 "matter": 2.38,
 "mind": 1.63
 },
+"Samsung Electronics | makes the most phones, screens and memory chips": {
+"life": 0.01,
+"matter": 2.61,
+"mind": 1.57
+},
 "Saudi Aramco | pumps one in nine barrels of the world's oil": {
 "life": 0.01,
 "matter": 3.67,
@@ -744,10 +1469,20 @@
 "matter": 3.26,
 "mind": 1.02
 },
+"Servers and network gear | answer billions of requests, day and night": {
+"life": 0.01,
+"matter": 0.55,
+"mind": 2.19
+},
 "Servers and network gear | puts chips together into computers and wires them": {
 "life": 0.0,
 "matter": 3.03,
 "mind": 1.07
+},
+"Servers and storage | answer millions of requests and keep the data": {
+"life": 0.0,
+"matter": 0.59,
+"mind": 1.82
 },
 "Shipping | carries 12 billion tonnes of goods over the seas": {
 "life": 0.6,
@@ -759,20 +1494,40 @@
 "matter": 3.9,
 "mind": 0.91
 },
+"Shops and mail order | sell the nation its food, cloth and tools": {
+"life": 1.69,
+"matter": 1.55,
+"mind": 0.47
+},
 "Shops and online stores | bring goods from everywhere into one place": {
 "life": 1.07,
 "matter": 1.79,
 "mind": 0.58
+},
+"Shops | sell food, clothes, cars and petrol": {
+"life": 1.31,
+"matter": 1.3,
+"mind": 0.45
 },
 "Silicon metal | is smelted from sand for alloys, solar and chips": {
 "life": 0.0,
 "matter": 3.89,
 "mind": 0.09
 },
+"Silicon wafers | slice pure crystals into thin round plates": {
+"life": 0.0,
+"matter": 3.74,
+"mind": 0.64
+},
 "Silicon wafers | slices pure silicon into mirror-flat discs": {
 "life": 0.0,
 "matter": 3.74,
 "mind": 0.77
+},
+"Social media | connect friends and sell adverts between them": {
+"life": 0.21,
+"matter": 0.01,
+"mind": 3.44
 },
 "Social media | fills free time with posts and short films": {
 "life": 0.12,
@@ -784,6 +1539,31 @@
 "matter": 3.52,
 "mind": 0.04
 },
+"Standard Oil of New Jersey | pumps, refines and sells oil in many countries": {
+"life": 0.01,
+"matter": 3.38,
+"mind": 0.38
+},
+"Standard Oil of New Jersey | refines and sells oil in many countries": {
+"life": 0.01,
+"matter": 3.33,
+"mind": 0.4
+},
+"Standard Oil | refines and sells nine tenths of America's oil": {
+"life": 0.02,
+"matter": 3.58,
+"mind": 0.37
+},
+"Steam engines and boilers | turn the heat of coal into motion": {
+"life": 0.01,
+"matter": 3.87,
+"mind": 0.81
+},
+"Steel and other metals | melts the metals for cars and buildings": {
+"life": 0.0,
+"matter": 3.91,
+"mind": 0.15
+},
 "Steel | hold up buildings, cars, ships and machines": {
 "life": 0.01,
 "matter": 3.74,
@@ -793,6 +1573,21 @@
 "life": 0.01,
 "matter": 3.76,
 "mind": 0.09
+},
+"Steel | makes sheet for cars and beams for towers": {
+"life": 0.0,
+"matter": 3.86,
+"mind": 0.21
+},
+"Steel | makes sheet, rails and beams": {
+"life": 0.0,
+"matter": 3.88,
+"mind": 0.14
+},
+"Steel | turns iron ore and coke into steel": {
+"life": 0.01,
+"matter": 3.93,
+"mind": 0.16
 },
 "Strait of Hormuz | lets Gulf oil and gas reach the ocean": {
 "life": 0.0,
@@ -819,15 +1614,30 @@
 "matter": 3.58,
 "mind": 0.67
 },
+"Supermarkets and food shops | sell the week's food under one roof": {
+"life": 3.31,
+"matter": 1.87,
+"mind": 0.31
+},
 "Supermarkets and grocers | sell food to nearly everyone, every week": {
 "life": 3.27,
 "matter": 2.0,
 "mind": 0.24
 },
+"TSMC | makes chips that others have designed": {
+"life": 0.0,
+"matter": 3.06,
+"mind": 1.42
+},
 "TSMC | makes nearly all of the most advanced chips": {
 "life": 0.01,
 "matter": 3.41,
 "mind": 1.32
+},
+"TSMC | makes over half of all made-to-order chips": {
+"life": 0.01,
+"matter": 3.14,
+"mind": 1.62
 },
 "Taiwan Strait | joins the ports of East Asia to the south": {
 "life": 0.02,
@@ -844,6 +1654,46 @@
 "matter": 0.01,
 "mind": 3.8
 },
+"Telegraph | sends short messages by wire, letter by letter": {
+"life": 0.02,
+"matter": 0.64,
+"mind": 2.35
+},
+"Telephone companies | connect callers by wire and by hand": {
+"life": 0.05,
+"matter": 1.91,
+"mind": 1.02
+},
+"Telephone companies | run 56 million telephones and their exchanges": {
+"life": 0.03,
+"matter": 1.56,
+"mind": 1.51
+},
+"Telephone companies | run the lines and exchanges for all calls": {
+"life": 0.02,
+"matter": 1.9,
+"mind": 1.18
+},
+"Telephone companies | run the lines for nearly all calls": {
+"life": 0.02,
+"matter": 1.98,
+"mind": 1.06
+},
+"Telephones and exchanges | make telephones, switchboards and cables": {
+"life": 0.01,
+"matter": 3.27,
+"mind": 1.06
+},
+"Telephones and switchboards | make telephones, switchboards, batteries and telegraph keys": {
+"life": 0.01,
+"matter": 3.3,
+"mind": 1.05
+},
+"Television and radio sets | build eight million television sets a year": {
+"life": 0.0,
+"matter": 3.26,
+"mind": 1.02
+},
 "Television and streaming | bring news, sport and stories to the living room": {
 "life": 0.27,
 "matter": 0.04,
@@ -854,6 +1704,16 @@
 "matter": 0.04,
 "mind": 3.3
 },
+"Television | sends shows and sells the time between them": {
+"life": 0.07,
+"matter": 0.06,
+"mind": 3.11
+},
+"Tencent | runs China's chat, games and payments": {
+"life": 0.01,
+"matter": 0.02,
+"mind": 3.66
+},
 "Timber | frame houses and make furniture, boxes and paper": {
 "life": 0.77,
 "matter": 3.57,
@@ -863,6 +1723,11 @@
 "life": 0.72,
 "matter": 3.6,
 "mind": 0.25
+},
+"Timber | gives boards, beams, fences and paper": {
+"life": 0.58,
+"matter": 3.64,
+"mind": 0.04
 },
 "Tokyo Electron | makes machines that coat, carve and clean discs": {
 "life": 0.0,
@@ -884,6 +1749,16 @@
 "matter": 3.26,
 "mind": 1.32
 },
+"Trucks | carry goods between cities and to shops": {
+"life": 0.76,
+"matter": 3.6,
+"mind": 0.57
+},
+"Trucks | carry goods to every shop and farm": {
+"life": 1.86,
+"matter": 3.6,
+"mind": 0.7
+},
 "Trucks, parcels and post | bring goods the last way to shops and homes": {
 "life": 0.67,
 "matter": 3.35,
@@ -898,6 +1773,41 @@
 "life": 0.0,
 "matter": 3.75,
 "mind": 0.58
+},
+"Typesetting machines | cast lines of type from hot metal": {
+"life": 0.0,
+"matter": 3.31,
+"mind": 1.0
+},
+"Tyres | make tyres from man-made rubber and steel": {
+"life": 0.02,
+"matter": 3.7,
+"mind": 0.82
+},
+"Tyres | turn man-made and natural rubber into tyres": {
+"life": 0.55,
+"matter": 3.73,
+"mind": 0.91
+},
+"Tyres | turn raw rubber into tyres and tubes": {
+"life": 0.16,
+"matter": 3.76,
+"mind": 0.79
+},
+"U.S. Steel | makes more steel than any American rival": {
+"life": 0.0,
+"matter": 3.65,
+"mind": 0.19
+},
+"U.S. Steel | makes steel from its own ore and coal": {
+"life": 0.01,
+"matter": 3.77,
+"mind": 0.12
+},
+"United Auto Workers | bargains for the car workers": {
+"life": 0.34,
+"matter": 0.79,
+"mind": 1.81
 },
 "Universities | train doctors, engineers and teachers, and find new things": {
 "life": 1.11,
@@ -914,6 +1824,11 @@
 "matter": 2.32,
 "mind": 2.61
 },
+"Verizon | runs local lines and mobile phones": {
+"life": 0.02,
+"matter": 1.75,
+"mind": 1.39
+},
 "Very pure quartz | makes the melting pots in which silicon crystals grow": {
 "life": 0.0,
 "matter": 3.85,
@@ -929,10 +1844,35 @@
 "matter": 2.2,
 "mind": 0.31
 },
+"Western Union | sends telegrams along the railway lines": {
+"life": 0.01,
+"matter": 0.89,
+"mind": 2.54
+},
+"WorldCom | carries calls and much of the internet": {
+"life": 0.02,
+"matter": 1.68,
+"mind": 1.16
+},
 "Zeiss SMT | makes the mirrors and lenses inside ASML machines": {
 "life": 0.0,
 "matter": 3.05,
 "mind": 2.35
+},
+"du Pont | makes nylon and paint, owns GM shares": {
+"life": 0.06,
+"matter": 2.96,
+"mind": 0.94
+},
+"du Pont | makes nylon, plastics and paint": {
+"life": 0.05,
+"matter": 3.23,
+"mind": 0.65
+},
+"du Pont | makes paint, rayon and explosives, owns GM shares": {
+"life": 0.08,
+"matter": 3.15,
+"mind": 0.88
 },
 "xAI (inside SpaceX) | makes Grok and rents out giant AI computers": {
 "life": 0.0,

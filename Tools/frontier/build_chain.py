@@ -11,6 +11,8 @@ Assets/Resources/Data/frontier/chain.json, which ChainNet.cs reads. What is comp
                     next cannot do without. What comes out of the earth is at 1, the machines that think at the top: nobody is
                     put there by hand (see levels()).
   gold              what is kept beyond a tenth of what comes in.
+  stays             what does not go on to suppliers: pay, profit, rent, taxes and wear (research/chain/stays.json). It is what the
+                    leaves of the Tree count. What stands in two trades at once (a supermarket is a shop) has its leaves in one of them.
   rain, rise        money that is no payment for goods: what is invested in a node, and what it pays out to its owners.
   need              of one supplier among several of the same kind: the need of the kind, times this supplier's part of it.
   gate              how much a node's buyers need it, and how long it would take to go round it.
@@ -381,7 +383,33 @@ def judge(nodes, ask):
     return out
 
 
-def build(files, ask):
+def staying(year=None):
+    """Of a hundred dollars through a thing, how many stay there, in one year; and which things lie inside which (and with what part of its leaves)."""
+    path = os.path.join(SOURCE, "stays.json")
+    if not os.path.exists(path): return {}, []
+    d = json.load(open(path, encoding="utf-8"))
+    rows, inside = (d["rows"], d["inside"]) if year is None else (d["past"].get(str(year), []), d["pastInside"].get(str(year), []))
+    return {r["id"]: r for r in rows}, inside
+
+
+def leaves(rows, year=None):
+    """What stays with each thing, billions of dollars; -1 where nobody looked it up."""
+    part, inside = staying(year)
+    at = {n["id"]: n for n in rows}
+    for n in rows:
+        r = part.get(n["id"])
+        n["stays"], n["apart"] = round(max(0.0, number(r.get("draw"), number(r.get("share")))) * n["usd"], 3) if r else -1, 0.0
+        if r: n["staysBasis"], n["staysSource"], n["staysHow"] = r.get("basis") or "judged", words(r.get("source"), 160), words(r.get("how"), 240)
+    whole = {k: n["stays"] for k, n in at.items()}
+    for i in inside:
+        n, o = at.get(i["id"]), at.get(i["in"])
+        if not n or not o or whole[o["id"]] <= 0: continue
+        gone = min(number(i.get("share")) * whole[o["id"]], o["stays"])
+        o["stays"], o["apart"] = round(o["stays"] - gone, 3), round(o["apart"] + gone, 3)
+    return [n["id"] for n in rows if n["stays"] < 0]
+
+
+def build(files, ask, year=None):
     """The network of one year from its researched rows, and what is left to say about them."""
     nodes, links, other, notes = merge(files)
     every, found = {k: dict(n) for k, n in nodes.items()}, [dict(l) for l in links]
@@ -421,6 +449,8 @@ def build(files, ask):
         rank[s["id"]] += 1
         w = max(usd, 0.01)
         s["usd"] += usd; s["kept"] += keeps; s["people"] += number(n.get("people")); s["level"] += w * float(lev[i]); s["_w"] += w
+    unknown = leaves(rows, year)
+    if unknown: notes.append(f"{len(unknown)} things of which nobody looked up what stays: " + ", ".join(unknown[:12]))
     for s in steps: s["level"] = round(s["level"] / max(1e-9, s.pop("_w")), 3); s.update({k: round(s[k], 2) for k in ("usd", "kept", "people")})
 
     out, groups = [], {}
@@ -527,7 +557,7 @@ def past(ask, checking, path):
     if not os.path.exists(source): return
     order, moments = {c: i for i, (c, _) in enumerate(CHAINS)}, []
     for e in json.load(open(source, encoding="utf-8"))["eras"]:
-        net, notes = build(era(e), ask)
+        net, notes = build(era(e), ask, e["year"])
         rows, at = net["nodes"], {n["id"]: i for i, n in enumerate(net["nodes"])}
         ids = [c["id"] for c in net["chains"]]
         for n in rows: n["chain"], n["step"] = order[ids[n["chain"]]], -1
@@ -554,6 +584,7 @@ def check(rows, links, notes):
         if not any(l["from"] == i or l["to"] == i for l in links): print(f"alone {r['name']}")
     print("what stands beneath the first:", " < ".join([rows[top]["name"]] + [rows[k]["name"] for k in rows[top]["under"]]) if (top := max(range(len(rows)), key=lambda i: rows[i]["level"])) is not None else "")
     print("top by level:", ", ".join(f"{r['name']} {r['level']:.2f}" for r in sorted(rows, key=lambda r: -r["level"])[:24]))
+    print("leaves:", f"{sum(r['stays'] for r in rows if r['stays'] > 0):.0f}bn stay in all;", ", ".join(f"{r['name']} {r['stays']:.0f}" for r in sorted(rows, key=lambda r: -r["stays"])[:16]))
     print("gold:", ", ".join(f"{r['name']} {r['gold']:.0f}" for r in sorted(rows, key=lambda r: -r["gold"])[:20]))
     print("loss if it stops, after a year:", ", ".join(f"{r['name']} {100 * r['loss']:.1f}%" for r in sorted(rows, key=lambda r: -r["loss"])[:24]))
 

@@ -204,6 +204,50 @@ A step may also carry (both tours read them; empty or missing fields are left ou
   API (voice "Clive - Measured Expert", mono Vorbis via ffmpeg, streamed at runtime; see
   `Scripts/Editor/NarrationImport.cs`). A step without a clip is read silently at the usual pace.
 
+## The chain of causes - `Data/causes.json`
+
+`{ "laws": [{ "id", "text", "tier", "say" }], "nodes": [{ "id", "name", "yearsAgo", "year", "anchor", "near", "tier",
+"blurb" }], "links": [{ "from", "to", "how", "ref", "need", "law", "lawP" }] }`, written by `Tools/causes/build.py` and
+drawn by `Scripts/Causes`.
+
+* 76 turning points from the Big Bang to now, each standing on an event the graph already draws (`anchor`) or beside one
+  (`near`), and 106 links between them. `how` says in one line how the cause led to the effect, `ref` names the book or paper
+  that makes the case.
+* **Judged, not measured**: `need` is Jev's probability that the effect would have been unlikely, or very different, without
+  the cause; it picks the main chain and the card says it in words. `law` is which of nine processes the link describes
+  (gravity and heat, chemistry, energy, natural selection, chance disaster, cooperation, rivalry, imitation, rank), `lawP`
+  its probability. Jev's answers are kept in `Tools/causes/judgments.json`, so a rebuild without a key gives the same file.
+
+## The peoples and the shapes of life
+
+* `Data/peoples.json` (`Tools/peoples/build.py`, drawn by `Scripts/Peoples`) - the human family and how it left Africa:
+  21 species (span, brain size, height), our own line's brain size through time (`trunk`), ten peoples from west to east with
+  when each left the one before it, when it had settled, how many millions it was, and its share of Neanderthal and Denisovan
+  ancestry, two early tries that left no line, and seven things people could do, standing where and when each was first found.
+  **Measured**: spans, brain sizes, heights and arrival dates, each with its source (`refs`, a key of `sources`); where
+  scientists disagree the entry says so (`debated`). **Judged**: which species stands on our line, the joins between species,
+  the lanes, and the bodies' proportions other than height, arm length and brain size.
+* `Data/life_figures.json`, `Data/life_lost.json` (`Tools/splinters/*.py`) - the outlines of 22 living things at the tips of
+  the tree of life, and nine great branches that ended (when they began and ended, how many species or genera are known).
+
+## The present (`Data/frontier/*`)
+
+The present (`Docs/FRONTIER.md`) reads files that scripts in `Tools/frontier` assemble from gathered research. Each value of the
+research (`Tools/frontier/research/*.json`) has its source, link and date; what Jev judged is kept apart (`*-judged.json`);
+what was assumed says so in the file, and carries "≈" on screen. Money is in US dollars, wealth and prices of 2025 and 2026.
+
+| File | Written by | What it holds | Where it comes from |
+|---|---|---|---|
+| `land.json`, `ground.bytes` | `land.py` | 26 pieces of land for 20 zones; at every place how many live there and what rank they have | Outlines and lights: NASA, Earth at night 2012 (public domain). Area = people (UN). That the better off live where nights are bright is **assumed** |
+| `world.json` | `build.py` | The curve of who owns how much in each zone, ages, income per person, 119 cities, the 39 richest named, 42 trade ties, 11 blocs, the dollar's part | Wealth: World Inequality Database 2025; the richest: Forbes, March 2026; people and ages: UN; income and trade: IMF, World Bank, Maddison Project; blocs: their own pages. Years before and after today move with income per person: **assumed** |
+| `sky.json` | `build_sky.py` | 3,428 billionaires (64 named, the others a curve that meets each land's count and total) and the 968 most followed people | Forbes 2026; followers summed over Instagram, TikTok, YouTube and X in 2025. Land and field of a followed person: **judged** by Jev with its probability |
+| `companies.json` | `build_companies.py` | 138 companies: value, sales, profit, staff, seat, chief, who owns and who steers, who sells to whom | Filings and market data, December 2026; stakes from `research/chain/control.json`. What they want, fear and how they behave: **judged** |
+| `money.json` | `build_money.py` | What a household dollar buys and where it goes: wages, owners, taxes | US: Bureau of Economic Analysis 2025; other lands published, estimated or unknown, said value by value. Which spending runs from a fear: **judged** |
+| `rivers.json` | `build_rivers.py` | What states spend on what | Official for nine lands, the others mapped or estimated and marked `rough`. Fear or desire: **judged**, purpose by purpose |
+| `power.json` | `build_power.py` | Military spending, warheads, fleets, straits, pacts, tariffs, and the moves of states against each other | Spending and warheads: SIPRI 2026; democracy: V-Dem; trade: IMF; tariffs: Peterson Institute. Whether a move gave or withheld: **judged**. Where the ships lie: **assumed** |
+| `you.json` | `build_you.py` | 68 rates behind the hundred lives: pay by age, savings, losses, illness, deaths | US records, each with its source; used for other lands with the amounts scaled by income |
+| `future.json` | `build_future.py` | What 200 possible worlds are made of: growth and its spread, nine events | The spread is what ten-year forecasts missed by since 1950 (21% after ten years, 34% after twenty). Only the odds of a market crash are **measured**; the others are **assumed** |
+
 ## The economy scene (`Data/economy/*.json`)
 
 The economy scene (`Assets/Scenes/Economy.unity`, see `Docs/ECONOMY.md`) reads seven files, parsed by

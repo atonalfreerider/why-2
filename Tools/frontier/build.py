@@ -143,8 +143,10 @@ def main():
             "Giancarlo Devasini": "Milan", "Thomas Peterffy": "New York", "Julia Koch & family": "New York", "Charles Koch & family": "Omaha", "Zhang Yiming": "Beijing", "Zhong Shanshan": "Hangzhou", "Jeff Yass": "New York", "Dieter Schwarz": "Frankfurt",
             "Germán Larrea Mota Velasco & family": "Mexico City", "Gautam Adani": "Ahmedabad", "Tadashi Yanai & family": "Tokyo", "Ma Huateng": "Shenzhen", "Robin Zeng": "Shenzhen", "Iris Fontbona & family": "Santiago", "Masayoshi Son": "Tokyo",
             "Ken Griffin": "Miami", "Jacqueline Mars": "Washington", "John Mars": "Washington", "Lukas Walton": "Bentonville"}
-    summit_ = []
+    summit_, gone = [], {r["name"] for r in summit.get("since", []) if r.get("died")}
     for r in summit["items"]["top40"]:
+        if r["name"] in gone:
+            continue
         i, u, v = byname[SEAT[r["name"]]]
         summit_.append({"name": r["name"].replace(" & family", ""), "zone": r["zone"], "bn": value(r["netWorth"]), "from": r["sourceOfWealth"], "seat": SEAT[r["name"]], "tile": i, "u": round(u, 4), "v": round(v, 4)})
     trade = []

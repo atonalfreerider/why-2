@@ -124,7 +124,7 @@ namespace Why.UI
         const float FeetSeconds = 6f;
 
         /// <summary>How far down the sea's ruler begins, on a wide screen and on a phone's.</summary>
-        const float RulerWide = 196f, RulerTall = 152f;
+        const float RulerWide = 196f, RulerTall = 188f;
 
         readonly GraphRoot root;
         readonly RectTransform head, path, foot, places;
@@ -778,7 +778,8 @@ namespace Why.UI
         {
             if (city < 0) return;
             FrontierLand.City c = FrontierRoot.Land.Cities[city];
-            Go(FrontierRoot.WorldGround(c.tile, c.u, c.v), 0.32f, seconds, 32);
+            Vector2 top = FrontierNamesLayer.Summit(c); // where its name stands, not the hollow beside it
+            Go(FrontierRoot.WorldGround(c.tile, top.x, top.y), 0.32f, seconds, 32);
         }
 
         /// <summary>The nearest city of a land to a place, or -1 when none lies within reach.</summary>
@@ -791,7 +792,8 @@ namespace Why.UI
             {
                 FrontierLand.City c = land.Cities[i];
                 if (land.Tiles[c.tile].Zone != zone) continue;
-                float off = (land.Centre(c.tile) + land.Scaled(c.tile, c.u, c.v) - at).sqrMagnitude;
+                Vector2 top = FrontierNamesLayer.Summit(c);
+                float off = (land.Centre(c.tile) + land.Scaled(c.tile, top.x, top.y) - at).sqrMagnitude;
                 if (off >= near) continue;
                 near = off;
                 best = i;
@@ -885,7 +887,8 @@ namespace Why.UI
         {
             FrontierLand land = FrontierRoot.Land;
             FrontierLand.City c = land.Cities[city];
-            return new Pick { Kind = "city", Name = c.name, Zone = land.Tiles[c.tile].Zone, Tile = c.tile, U = c.u, V = c.v, Data = c };
+            Vector2 top = FrontierNamesLayer.Summit(c);
+            return new Pick { Kind = "city", Name = c.name, Zone = land.Tiles[c.tile].Zone, Tile = c.tile, U = top.x, V = top.y, Data = c };
         }
     }
 }

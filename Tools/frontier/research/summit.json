@@ -6756,6 +6756,17 @@
    }
   ]
  },
+ "since": [
+  {
+   "name": "Warren Buffett",
+   "died": "2026-12-01",
+   "source": "Axios, 'Warren Buffett dies at 96'",
+   "url": "https://www.axios.com/2026/12/01/warren-buffett-dies-berkshire-hathaway-obitutary",
+   "also": "https://finimize.com/content/berkshire-hathaway-says-warren-buffett-has-died-at-96",
+   "note": "Announced by Berkshire Hathaway. The March list keeps the record as printed; the map shows only the living, so build.py leaves the name out.",
+   "checked": "2026-12-21"
+  }
+ ],
  "gaps": [
   "Forbes' article pages refused automated reading (HTTP 403), so its own country article was not read. The March country counts it published are given only for the ten countries another publisher relayed (billionairesAsPublished).",
   "Forbes edited its list data after publication. The total is still 3,428, but four of the ten checked countries differ from March: United States 992 against 989, Russia 149 against 147, Italy 90 against 89, Canada 81 against 82. The other 70 countries could not be checked against a March count. Wikipedia's table of the same list was not used: its 2026 column adds up to about 3,360.",

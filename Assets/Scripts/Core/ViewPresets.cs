@@ -139,6 +139,9 @@ namespace Why
         /// </summary>
         public Vector3? FixedTarget;
 
+        /// <summary>The same place on a portrait screen, where something at the side needs room (null: <see cref="FixedTarget"/>).</summary>
+        public Vector3? PortraitTarget;
+
         /// <summary>A <see cref="FixedTarget"/> view as wide as the screen: on a screen squarer than 16:9 it steps back until its width fits.</summary>
         public bool FitWidth;
 
@@ -185,7 +188,7 @@ namespace Why
                 // a diagram beside the timeline: on a portrait screen step back until its width fits
                 if (portrait) distance = Mathf.Max(Distance, PortraitWidth / (2f * TanHalfFov * PortraitAspect));
                 else if (FitWidth) distance *= Mathf.Max(1, LandscapeAspect / Mathf.Max(1, ScreenLayout.Aspect));
-                return new CameraPose { Target = FixedTarget.Value, Yaw = FixedYaw, Pitch = Pitch, Distance = distance };
+                return new CameraPose { Target = portrait && PortraitTarget.HasValue ? PortraitTarget.Value : FixedTarget.Value, Yaw = FixedYaw, Pitch = Pitch, Distance = distance };
             }
 
             if (Polar && PolarArc < 0)
@@ -496,7 +499,8 @@ namespace Why
                     Id = "frontier", Title = "The frontier: now",
                     Subtitle = "Everyone alive stands on what they own \u00B7 land is people, height is wealth, each step up is ten times more",
                     Key = KeyCode.Alpha0, Polar = true, FixedTarget = new Vector3(5.45f, 0.1f, -11.7f), FixedYaw = 0,
-                    Pitch = 46, Distance = 11.1f, FitWidth = true, StrataEmphasis = 0.1f, MatterEmphasis = 0.7f, PortraitWidth = 13.4f
+                    Pitch = 46, Distance = 11.1f, FitWidth = true, StrataEmphasis = 0.1f, MatterEmphasis = 0.7f,
+                    PortraitWidth = 15.6f, PortraitTarget = new Vector3(4.05f, 0.1f, -11.7f) // the ruler stands at the left
                 },
             };
         }

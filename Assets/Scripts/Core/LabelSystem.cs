@@ -1445,6 +1445,14 @@ namespace Why
             slot.Foreign = s.OnTop && HasForeign(tmp.font, s.Text);
             tmp.text = s.Text ?? string.Empty;
             slot.TextVersion = s.TextVersion;
+            if (slot.Foreign)
+            {
+                // the child that draws the sign comes with the text's mesh, by itself only at the end of the frame: a still camera would not look again
+                tmp.ForceMeshUpdate();
+                lifted.Clear();
+                LiftSigns(slot);
+            }
+
             Sprite sprite = s.IconEm > 0 ? Icons.GetSprite(s.Icon) : null;
             slot.IconShown = sprite != null;
             if (sprite == null)
@@ -1674,7 +1682,8 @@ namespace Why
         {
             for (int i = 0; text != null && i < text.Length; i++)
             {
-                if (text[i] > '~' && !font.HasCharacter(text[i])) return true;
+                // TextMeshPro notes a borrowed sign in the font's own table once it was drawn: whose it is tells it apart
+                if (text[i] > '~' && !(font.characterLookupTable.TryGetValue(text[i], out TMP_Character c) && c.textAsset == font)) return true;
             }
 
             return false;
@@ -1686,7 +1695,7 @@ namespace Why
         /// <summary>
         /// A sign the font lacks ("≈") is drawn by a child of the text with a copy of its material that has lost the depth test, so
         /// it hides behind the scene: gives it back. TextMeshPro lets such a copy go with the last sign that wears it, so a shown
-        /// label looks every frame.
+        /// label looks again whenever it is placed.
         /// </summary>
         void LiftSigns(Slot slot)
         {

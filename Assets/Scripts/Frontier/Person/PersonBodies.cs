@@ -433,6 +433,21 @@ namespace Why.Frontier
         /// <summary>A joint in metres of the stage.</summary>
         public Vector3 At(PersonJoint j) => Place + Quaternion.Euler(0, Yaw, 0) * (Own(j) * Size);
 
+        /// <summary>How their head is turned, in the body: its +z is where they look. The head itself is level a little above the line to the eye.</summary>
+        Quaternion Looking()
+        {
+            Vector3 head = Own(PersonJoint.Head), up = (Own(PersonJoint.Top) - head).normalized, to = Own(PersonJoint.Eye) - head;
+            to = (to - up * Vector3.Dot(to, up)).normalized;
+            Quaternion level = Quaternion.AngleAxis(-9, Vector3.Cross(up, to));
+            return Quaternion.LookRotation(level * to, level * up);
+        }
+
+        /// <summary>Where they look, on the stage, of length 1.</summary>
+        public Vector3 Forward => Quaternion.Euler(0, Yaw, 0) * (Looking() * Vector3.forward);
+
+        /// <summary>The middle of their brow, metres of the stage: there what they think of leaves them.</summary>
+        public Vector3 Brow => Place + Quaternion.Euler(0, Yaw, 0) * ((Own(PersonJoint.Head) + Looking() * new Vector3(0, 0.046f, 0.090f)) * Size);
+
         /// <summary>The way something of them faces, on the stage.</summary>
         public Vector3 Way(PersonJoint j) => Quaternion.Euler(0, Yaw, 0) * Own(j).normalized;
 
@@ -491,7 +506,7 @@ namespace Why.Frontier
             slab.Tell(3, HeartId, Vector4.zero);
             slab.Tell(4, HereId, new Vector4(Here, Seed + 0.5f, Apart, 0));
             slab.Write(Slab);
-            Mind.Write(Own(PersonJoint.Head), Net == PersonBodies.Child ? 0.70f : 1, Size, Pool, Gold, Inner * Here, Light * Here * (1 - 0.6f * Apart), Seed);
+            Mind.Write(Own(PersonJoint.Head), Looking(), Net == PersonBodies.Child ? 0.70f : 1, Size, Pool, Gold, Inner * Here, Light * Here * (1 - 0.6f * Apart), Seed);
         }
 
         Vector3 place = new Vector3(float.NaN, 0, 0);

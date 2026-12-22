@@ -1,6 +1,7 @@
 // Somebody, cut from facets (Docs/handoff/forms.md): a closed body of flat faces, dark, each in the one colour of its tier (matter in legs and
 // feet, life in the trunk, mind in head, arms and hands), with light on the edges where the form turns. The head is dark glass, so that the mind
 // is seen in it. Light runs from facet to facet down the arms where something stays. Who only could be there stands with the facets apart.
+// Toward what may come some facets stand off the closed body and breathe: what has happened is solid, what may come is loose.
 // The places of all poses lie in one table; a corner knows the three points of its facet and those across its sides.
 Shader "Why/PnBody"
 {
@@ -126,7 +127,22 @@ Shader "Why/PnBody"
                     c = c * cs + cross(axis, c) * sn + axis * dot(axis, c) * (1 - cs);
                 }
 
-                float3 at = middle + c + n * (0.020 * apart * (0.4 + chance) + 0.060 * gone);
+                // a plate that stands off the body by 1 to 4 cm, tilted a little, and breathes: in and out in some five seconds
+                bool stands = (what & 8) != 0;
+                float off = 0;
+                if (stands)
+                {
+                    float3 axis = normalize(cross(n, float3(chance - 0.5, chance2 - 0.5, chance * chance2 - 0.25)) + 1e-5);
+                    // the head's are small and near: they are the brow still
+                    bool head = (what & 3) == 2 && v.about.z < 0.01;
+                    float turn = (chance2 < 0.5 ? -1 : 1) * (0.45 + 0.35 * chance2) * (head ? 0.6 : 1) + 0.10 * sin(6.2831853 * (PnRun(0.13) + chance)), cs = cos(turn), sn = sin(turn);
+                    c = c * cs + cross(axis, c) * sn + axis * dot(axis, c) * (1 - cs);
+                    c *= head ? 0.66 : 0.82;
+                    off = head ? 0.012 + 0.004 * sin(6.2831853 * (PnRun(0.19) + chance2)) : 0.022 + 0.012 * chance + 0.006 * sin(6.2831853 * (PnRun(0.19) + chance2));
+                    turns = max(turns * 0.3, 0.55);
+                }
+
+                float3 at = middle + c + n * (off + 0.020 * apart * (0.4 + chance) + 0.060 * gone);
                 o.at = TransformObjectToWorld(at);
                 o.positionCS = TransformWorldToHClip(o.at);
                 o.corner = float3(k == 0, k == 1, k == 2);
@@ -148,7 +164,7 @@ Shader "Why/PnBody"
                 }
 
                 if (abs(_Heart.w - 1) < 0.5) light *= lerp(0.20, 1, smoothstep(0.03, 0.75, middle.y));
-                o.look = float4(what & 3, chance, lit, light);
+                o.look = float4((what & 3) + (stands ? 8 : 0), chance, lit, light);
                 return o;
             }
 
@@ -156,6 +172,9 @@ Shader "Why/PnBody"
             {
                 float3 eye = _WorldSpaceCameraPos, n = WhyFacetNormal(i.at, eye);
                 int tier = (int)(i.look.x + 0.5);
+                // a plate that stands off catches more light than the body it left, all round its edge
+                float stands = tier >= 8;
+                tier &= 7;
                 float ground = tier == 3;
                 float3 hue = tier == 0 ? PN_MATTER : tier == 1 ? PN_LIFE : tier == 2 ? PN_MIND : float3(0.30, 0.40, 0.62);
                 float tone = WhyFacetTone(n, i.at, eye, i.look.y, 0.45);
@@ -178,7 +197,7 @@ Shader "Why/PnBody"
                 }
 
                 // solid faces out of the dark, the turned-away side still there; light on the edges only where the form turns
-                float3 c = WhyFacetLight(hue, ground > 0.5 ? 0.03 + tone * 0.14 : 0.11 + tone * 0.62, edge * (ground > 0.5 ? 0.6 : 0.72), i.look.z * 1.6);
+                float3 c = WhyFacetLight(hue, ground > 0.5 ? 0.03 + tone * 0.14 : 0.11 + stands * 0.10 + tone * (0.62 + stands * 0.12), edge * (ground > 0.5 ? 0.6 : 0.72 + stands * 0.40), i.look.z * 1.6);
                 return half4(c * show, 1);
             }
             ENDHLSL

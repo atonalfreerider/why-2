@@ -17,34 +17,22 @@ modeled, not measured; the graph is an education tool about cause and effect, no
 * `items` are the bands of the red layer. `rank` orders them radially (0 = innermost = Earth). Bands with
   `inPath` form our lineage, nested through `parent`: universe -> Laniakea Supercluster -> Virgo
   Supercluster -> Local Group -> Milky Way -> solar nebula -> Sun -> Earth.
-* `sizeM` (diameter, metres) with `massKg` gives each band's density. A band is shaded by the density of
-  its *own* region (its matter minus what formed out of it, over its volume minus theirs), from about
-  3x10^30 atoms/m^3 for Earth to 2x10^5 between the stars and ~0.3 between the galaxies, so the gaps
-  between the contours read as orders of magnitude. The fan labels quote these densities.
-* `bound: false` marks structures gravity does not hold together (superclusters, the universe): they
-  thin out and dim as space expands.
-* `icon` names the glyph drawn beside the item's labels (`Core/Icons.cs`: universe, cosmic_web,
-  first_stars, laniakea, supercluster, galaxy_group, galaxy, nebula, sun, planets, earth, moon).
-* The red envelope follows the real expansion of space: a flat Lambda-CDM scale factor
-  (Omega_Lambda 0.69, 1/H0 = 14.4 Gyr), so most of the fan opens in the first few billion years.
-  Groups that form inside an older body (the solar system inside the Milky Way) open gradually over a
-  long arc, so there is no step in scale anywhere.
-* The same numbers make the layer a map with a definite scale (`Scripts/Matter/MatterScale.cs`), a comb of
-  comoving distances from our lineage: at every moment the distance from us grows exponentially with rho,
-  from the trunk at rho = 0 (a comoving kilometre: 10^3 m today, scaled back by the scale factor) to the
-  horizon at the envelope's edge (the observable universe, 4.4e26 m, scaled back), 23.6 decades across
-  the fan. A bound body of our lineage gathers its matter from a comoving region `CollapseFactor` (6)
-  times its radius; as it forms, its band's edge and the matter inside it relax inward onto its radius
-  today, so near the present every lineage body ends at its real radius (`sizeM` / 2).
-* The scale grid (`Scripts/Matter/ExpansionGridLayer.cs`, shader `Why/ScaleWaves`) draws that field as
-  waves: wave k is the shell of matter 10^k .. 10^(k+1) m from us today, from 10^-1 m (the matter that
-  collapsed into the Earth, the Sun and the solar nebula, which slides into the trunk as they form) to the
-  horizon, cut into ten by 2..9 x 10^k, then tenths, hundredths and thousandths. A level opens where its
-  lines are 3 to 7.4 px apart on screen and fades to a floor as the next opens (`Scripts/Matter/SpaceLod.cs`
-  mirrors the rule). The HUD reads the scale of space at the centre of the screen above its key: the area
-  one pixel covers (physical m² at that moment: the outward scale squared, the screen's other direction
-  being time) and the spacing of the finest waves fully open there; the probe (G) reads the same at the
-  cursor, with metres from us and metres per world unit.
+* `sizeM` (diameter, metres) says on which shell of space a body stands, and with `massKg` its density: its matter minus
+  what formed out of it, over its volume minus theirs, from about 3x10^30 atoms/m^3 for Earth to 2x10^5 between the
+  stars and ~0.3 between the galaxies. The bodies' cards quote it.
+* `bound: false` marks structures gravity does not hold together (superclusters, the universe). In the picture gravity
+  holds what is up to 10^23 m across, and nothing beyond 10^24.7 m; between the two it lets go little by little.
+* `icon` names a glyph of `Core/Icons.cs`. The graph shows the bodies themselves instead (`MatterBodiesLayer`).
+* Where a size stands at a time is the law of space (`Scripts/Matter/SpaceLaw.cs`). Our own line always has the size of
+  our own place: everything we can see at the first light (380,000 years after the Big Bang), the Earth (1.27x10^7 m
+  across) when it forms 4.54 billion years ago, a person when people begin 2.8 million years ago, evenly along the clock
+  between them. The shell of a size leaves the line when the line has that size and then swings outward exponentially.
+* What gravity does not hold also grows by the measured scale factor: a flat Lambda-CDM universe (Omega_Lambda 0.69,
+  1/H0 = 14.4 Gyr). It leaves out radiation, which still counted at the first light: by it space has grown 1,275 times
+  since, measured are about 1,090 (0.07 powers of ten apart). The texts say 1,100.
+* **Measured:** the sizes, masses and dates in this file and the scale factor. **Chosen for the picture:** how fast it
+  closes in on us between those moments, how far a shell swings, the sizes our line has at the ends of the views Cosmos,
+  Stars and Early Earth (`SpaceLaw.Of`), and how large the bodies are drawn (`MatterBodiesLayer.Spots`).
 * `epochs` are cosmic and geologic markers (Big Bang ... Chicxulub impact).
 * Sources: Planck 2018; Tully et al. 2014 (*The Laniakea supercluster of galaxies*, Nature);
   Wikipedia *Chronology of the universe*, *Observable universe*, *Virgo Supercluster*, *Local Group*,

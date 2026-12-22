@@ -70,11 +70,17 @@ years ago and the handoff. Labels opt in with `LabelSpec.HandoffFade`.
   `widthPx + widthWorld * pixelsPerUnit`, so lines never vanish at huge scale and thicken close up.
   Additive blending, HDR color -> bloom.
 * `Why/Surface` - filled bands (alpha blended) with radial dissipation and optional nebula noise.
-* `Why/ScaleWaves` - the scale of space in the red layer (`Matter/ExpansionGridLayer.cs`): one procedural fan in
-  one draw call, additive. The vertices carry only the wave coordinate and the fades; the fragment shader draws the
-  waves per pixel (wave k is the shell of matter 10^k .. 10^(k+1) m from us today, cut into ten by 2..9 x 10^k, then
-  tenths, hundredths and thousandths) and opens each level by its spacing on screen, which it takes from the
-  screen-space derivatives of the wave coordinate, so it is exact under the lens and the perspective.
+* `Why/SpaceShell` - space opening inside space in the red layer (`Matter/ExpansionGridLayer.cs`): one mesh of shells and
+  one of their rims for every view. A vertex only says which shell it is on, how far along it and how far round it; the
+  law (`WhySpace.hlsl`) places it, so the shells of one view turn into those of the next without a jump. The walls are
+  opaque and hide one another; the fragment shader weaves cells and points of matter into them, which run outward on
+  `FlowClock` and split where they have room on screen. `Why/SpaceDepth` then sets the depth back, so that bodies,
+  strands and names lie over the shells they stand on. `Why/SpaceFlash` is the point of light the opening begins with.
+* The law of space is written twice, in `Matter/SpaceLaw.cs` and in `WhySpace.hlsl`:
+  `rho(u, size) = reach (exp(growth(u) - born(size)) - 1)`. `growth` runs along the path as the picture lays it out,
+  `born` is the growth at which our own line had that size. The smoke check `space-law` draws the shader's answers and
+  compares them with the code's in every view; `space-sight` compares the shell read out at a point of the screen
+  (`Matter/SpaceSight.cs`) with the one drawn there; `scale-of-space` wants a reading in the three views of cosmic time.
 * `Why/Packets` - the things that move along paths (money, goods, capital, people, promises: `PacketKind`) as small
   marks marching from each lane's source to its sink (`PacketMeshBuilder`). Lanes are expanded on screen as `Why/Line`'s
   polylines are, optionally kept a few pixels to the right of their travel so the two directions of a two-way lane pass;
@@ -122,28 +128,19 @@ is one half.
 | TEXCOORD4 | float4 | cycles from the source, cycles to the sink, packets a second (`FlowClock.SeamlessRate`), seed |
 | COLOR | unorm8 x4 | tint rgb, alpha |
 
-### Scale-wave vertex layout (`ExpansionGridLayer`)
-
-The fan is strips between rows that never cross (the inner track, every decade's crest, each bound body's edge, the
-horizon), a vertex of each row at every sample of the clock. Across a strip the four wave values are linear in rho,
-which is what the interpolation between its two rows needs. The highlight id is the material's (`_Id`, the whole
-grid: `GraphIds.Matter(998)`), not a vertex attribute.
+### Shell vertex layout (`ExpansionGridLayer`)
 
 | Attribute | Format | Content |
 | --- | --- | --- |
-| POSITION | float3 | data position (u, `MatterY`, rho) |
-| COLOR | unorm8 x4 | white; alpha: the dissolve ahead of the human branch |
-| TEXCOORD0 | float4 | the wave: decades (log10 m today) above the strip's base decade, decades above the trunk, rho over the fan's width (rho / E), decades free of a body's edge (capped at 10) |
-| TEXCOORD1 | float2 | the strip's base decade (an integer: the wave is stored above it, so a thousandth of a decade stays above float precision on the outermost waves), world units per decade at that moment |
+| POSITION | float3 | the shell's size (log10 of its diameter in metres), along it 0 .. 1, round it 0 .. 1 |
+| TEXCOORD0 | float3 | 1 for a bright shell, 0 for one between; highlight id; side of a rim's line (+-1) |
 
-`SpaceLod` (`Matter/SpaceLod.cs`) mirrors the shader's rule line for line: when a level's lines emerge and open
-(3 to 7.4 px apart), each level's weight and the floor it fades to as the next opens. The material takes those
-constants from it, so its readings name exactly the waves drawn. The grid publishes a reading of the centre of the
-screen to it from `Tick` (shown above the HUD's legend), and the probe (G) reads the cursor through
-`ExpansionGridLayer.Read`. Each reading carries the grid's own fades there (`SpaceLod.Reading.Fade`: born on the
-inner track, dissolving toward the horizon, gone just outside a body's edge), and both are shown only where the
-waves show at a tenth of their full strength or more (`ExpansionGridLayer.Shows`, with the view's matter emphasis,
-the dissolve ahead of the human branch and the lens window's fade), never in a headset or while the graph grows from
+`SpaceLod` (`Matter/SpaceLod.cs`) holds the rule by which the cells split: a quarter of a shell has 6 cells, one splits
+into four as it gets 26 px of room on screen, those into four again, at most 9 levels. The material takes the numbers
+from it, so its readings name the cells that are drawn. The grid publishes a reading of the middle of the screen from
+`Tick`; the pointer (`SpacePointer`), the HUD's key and the probe (G) read any other point through
+`ExpansionGridLayer.Read`, which follows the look to the first shell it meets. A reading is shown only where the shell
+there has at least a tenth of its light (`ExpansionGridLayer.Shows`), never in a headset or while the graph grows from
 the Big Bang.
 
 ## Highlight ids
@@ -154,7 +151,7 @@ with a glow multiplier, plus a global dim factor for everything not highlighted.
 | Range | Owner |
 | --- | --- |
 | 0 | never highlighted (axes) |
-| 1 .. 999 | matter bands (`GraphIds.Matter(index)`); 999 (`GraphIds.Matter(998)`) is the scale of space's grid |
+| 1 .. 999 | matter (`GraphIds.Matter(index)`): the bodies from 1 on, the epochs from 101 on, and 961 .. 999 the shells of space that are no body's (`SpaceShells.Ids`) |
 | 10 000 .. 19 999 | tree of life, `10 000 + preorder node index` (10 000 .. 13 103 for the TimeTree's 3104 nodes); a clade is a contiguous range; our lineage (root -> Hominidae) is `[10 000, 10 000 + depth]` because the human-bearing child is always ordered first |
 | 19 000 .. 19 005 | the tree's outline along its outer edge (`LifeLayer.OutlineId`, from the free top of the life range): 19 000 outside the mass extinctions, 19 001 + k the dip and rebound of the k-th (`LifeLayer.DipIdBase`, oldest first: end-Ordovician .. end-Cretaceous). A mass extinction's `lifeevent:` anchor carries its dip's id and those of the dips nested in its window (the end-Permian's holds the end-Triassic's); the layer logs an error if the nodes' ids ever reach 19 000 |
 | 20 000 .. 29 999 | the farm (`FarmLayer`, the range its strata emphasis follows): `+0..4` livestock streams, `+50` cropland, `+100..` the domestications; `farm:all` is `[20 000, 20 099]`. The wild mammals stream is 29 000 (`farm:wild_mammals`): outside `farm:all`, so the two never light each other, but inside the farm's range, so highlighting it brings the faint farm stratum (the stream included) back to full strength |

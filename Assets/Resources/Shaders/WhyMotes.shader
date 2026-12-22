@@ -17,6 +17,8 @@ Shader "Why/Motes"
         _Keep ("Light kept while the tour points elsewhere", Range(0, 1)) = 0
         _Burst ("Grains start fast and hang (share), scale of their way up", Vector) = (0, 1, 0, 0)
         _Sway ("A living body: height of the wave along it, waves per unit, lean at its top, beats per second", Vector) = (0, 0, 0, 0)
+        _BySize ("Radii are sizes (log10 m): the law of space places them", Float) = 0
+        _Lift ("An object-space body stands this many of its radii before what is behind it", Float) = 0
     }
 
     SubShader
@@ -40,6 +42,7 @@ Shader "Why/Motes"
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "WhyCommon.hlsl"
+            #include "WhySpace.hlsl"
             #include "WhyTips.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
@@ -55,6 +58,8 @@ Shader "Why/Motes"
                 float _Keep;
                 float4 _Burst;
                 float4 _Sway;
+                float _BySize;
+                float _Lift;
             CBUFFER_END
 
             // the kinds of Motes.cs
@@ -146,6 +151,13 @@ Shader "Why/Motes"
                     pos.x += _Sway.z * sin(beat) * saturate(0.5 + 0.5 * pos.y);
                 }
 
+                float swing = 0;
+                if (_BySize > 0.5)
+                {
+                    swing = max(WhySpaceSwing(pos.x, pos.z), 0);
+                    pos.z = WhySpaceReach(swing);
+                }
+
                 float sLin;
                 float3 w;
                 float3 data = raw ? _At.xyz : pos;
@@ -194,13 +206,18 @@ Shader "Why/Motes"
                     if (lying) reach = 1.08;
                     else
                     {
-                        // round a ball: the circle in which the eye's own rays touch it, off the middle of the frame no circle on screen
+                        // round a ball: the circle in which the eye's own rays touch it, off the middle of the frame no circle on screen,
+                        // and there as much narrower as the ball itself is drawn (MatterBodiesLayer.Set)
                         reach = 1.0 + stroke + 2.0 / radius;
-                        float ball = radius * scale / pxPerUnit;
                         float3 centre = TransformWorldToView(w);
-                        float far2 = max(dot(centre, centre), 1e-8), cut = min(ball * ball / far2, 0.8);
-                        float3 ahead = centre / sqrt(far2), side = normalize(cross(float3(0, 1, 0), ahead)), top = cross(ahead, side);
-                        cs = TransformWViewToHClip(centre * (1.0 - cut) + (side * corner.x + top * corner.y) * (ball * sqrt(1.0 - cut) * reach));
+                        float far2 = max(dot(centre, centre), 1e-8);
+                        float3 ahead = centre / sqrt(far2), side = float3(0, 0, -1) + ahead * ahead.z;
+                        side = dot(side, side) > 1e-6 ? normalize(side) : normalize(cross(float3(0, 1, 0), ahead));
+                        float3 top = cross(ahead, side);
+                        float3x3 set = (float3x3)GetObjectToWorldMatrix(), view = (float3x3)GetViewToWorldMatrix();
+                        float whole = length(mul(mul(view, top), set)), slim = length(mul(mul(view, side), set)) / max(whole, 1e-8);
+                        float ball = v.p.y * whole, cut = min(ball * ball / far2, 0.8);
+                        cs = TransformWViewToHClip(centre * (1.0 - cut) + (side * corner.x * slim + top * corner.y) * (ball * sqrt(1.0 - cut) * reach));
                     }
                     o.uv = float4(corner * reach, 0.5 * stroke, v.k.w);
                 }
@@ -213,6 +230,13 @@ Shader "Why/Motes"
                     o.uv = float4(corner, 0, v.k.w);
                 }
 
+                if (_Lift > 0)
+                {
+                    // a body on the rim of its shell is not cut by the shells inside it
+                    float4 before = TransformWorldToHClip(w + normalize(_WorldSpaceCameraPos - w) * scale * _Lift);
+                    if (before.w > 1e-3) cs.z = before.z / before.w * cs.w;
+                }
+
                 float glow, others;
                 WhyHighlight(v.p.w, glow, others);
                 glow = 1.0 + 0.22 * (glow - 1.0);
@@ -222,8 +246,9 @@ Shader "Why/Motes"
                 float a = color.a * _Alpha * _Color.a * others * weight * WhyFocusFade(sLin);
                 a *= lerp(1.0, WhyHandoffFade(data.x), _HandoffFade);
                 if (!raw) a *= WhyTip(v.p.w, data.x);
+                if (_BySize > 0.5) a *= WhySpaceThere(w, swing, WhyBaseSigma(data.x, WhyYearsAgo(data.x)));
                 float revealGlow;
-                a *= WhyReveal(data.x, data.z, v.p.w, 0.0, revealGlow);
+                a *= WhyReveal(data.x, data.z, raw ? 0.0 : v.p.w, 0.0, revealGlow);   // a body lights up when the growing edge comes by
                 o.posCS = cs;
                 o.color = float4(color.rgb * _Color.rgb * bright * shade * glow, a);
                 o.kind = kind;

@@ -114,11 +114,11 @@ namespace Why
         }
 
         /// <summary>Puts a name on a side of its body (0 under it, 1 right, 2 left, 3 over); true once it has moved more than the eye
-        /// forgives.</summary>
-        public static bool Beside(LabelSpec name, int side, Vector2 offset)
+        /// forgives (<paramref name="slack"/> pixels; none beside a body that travels).</summary>
+        public static bool Beside(LabelSpec name, int side, Vector2 offset, float slack = 1.5f)
         {
             TextAlignmentOptions align = side == 1 ? TextAlignmentOptions.Left : side == 2 ? TextAlignmentOptions.Right : TextAlignmentOptions.Center;
-            if (name.Align == align && (name.PixelOffset - offset).sqrMagnitude < 2.25f) return false;
+            if (name.Align == align && (name.PixelOffset - offset).sqrMagnitude <= slack * slack) return false;
             if (name.Align != align) name.TextVersion++; // a label on screen is set again only when its text is new
             name.Align = align;
             name.PixelOffset = offset;

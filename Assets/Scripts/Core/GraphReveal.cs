@@ -17,6 +17,9 @@ namespace Why
 
         public static bool On { get; private set; }
 
+        /// <summary>How far the front has come while it is on (world units along the path from the Big Bang).</summary>
+        public static float Front { get; private set; }
+
         /// <summary>
         /// Shows the graph up to <paramref name="front"/> (world units along the path) with glowing growing tips. Branches
         /// lag the front by <paramref name="lagPerRho"/> per unit of radius (the inner track first) plus up to
@@ -26,6 +29,7 @@ namespace Why
         public static void Set(float front, float width, float glow, float lagPerRho = 0, float lagSpread = 0, float trail = 1)
         {
             On = true;
+            Front = front;
             Shader.SetGlobalVector(Id, new Vector4(front, width, glow, 1));
             Shader.SetGlobalVector(Id2, new Vector4(lagPerRho, lagSpread, trail, 0));
         }

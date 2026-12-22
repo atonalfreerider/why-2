@@ -823,7 +823,7 @@ namespace Why.UI
             MatterScale.Knot region = scale.Region(u, rho);
             bool beyond = log10Radius > scale.Log10UniverseRadius(u);
 
-            heading = Power(log10Radius) + " m from our lineage";
+            heading = Power(log10Radius) + " m from our own place";
             string when = DeepTime.FormatYearsAgo(DeepTime.YearsAgo(u), root.Context.NowYear).ToUpperInvariant();
             metaText = when + "    " + (beyond ? "BEYOND THE OBSERVABLE UNIVERSE" : "INSIDE: " + region.Name.ToUpperInvariant());
 
@@ -839,12 +839,12 @@ namespace Why.UI
             if (grid != null && grid.Readable && grid.Read(root.Rig.Cam, screen, out SpaceLod.Reading waves) && grid.Shows(waves))
             {
                 body += "\n" + SpaceLod.Describe(waves, false, true) +
-                        "\nmatter here lies " + Power(waves.ComovingLog10) + " m from us today; nearest crest 10^" + waves.CrestDecade + " m, " +
+                        "\nmatter here lies " + Power(waves.ComovingLog10) + " m from us today; nearest shell 10^" + waves.CrestDecade + " m, " +
                         (waves.CrestRho - waves.Rho).ToString("+0.00;-0.00", System.Globalization.CultureInfo.InvariantCulture) + " units from here";
             }
             else if (beyond)
             {
-                body += "\nno waves: beyond the observable universe";
+                body += "\nno shells: beyond the observable universe";
             }
 
             return true;

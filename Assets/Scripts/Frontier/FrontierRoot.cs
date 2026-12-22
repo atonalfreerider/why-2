@@ -76,6 +76,9 @@ namespace Why.Frontier
         // the clock starts to step back here and has gone there; a trace of it stays
         const float BackFrom = 9f, BackTo = 4.5f, BackMost = 0.93f;
 
+        // in the present's own view it stands back from the first: its shells and bands would shine through the words before them
+        const float BackLeast = 0.5f;
+
         // behind the mountain of causes there is only the trace of it: the mountain draws its own sign of where all this comes from
         const float BackWhy = 0.985f;
 
@@ -212,7 +215,7 @@ namespace Why.Frontier
         {
             float dt = GraphTime.Delta;
             int before = Version;
-            bool here = GraphWarp.Current.Unroll < 0.02f;
+            bool here = GraphWarp.Current.Unroll < 0.02f && (!GraphReveal.On || GraphReveal.Front > GraphReveal.Length);   // while the graph grows, not before it has come to the present
             Open = Mathf.MoveTowards(Open, here ? 1 : 0, dt * (here ? 1.2f : 3f));
             FrontierMode.Tick();
             Presence = Open * FrontierMode.Shown(Mode.Where);
@@ -244,7 +247,8 @@ namespace Why.Frontier
             FocusTile = Land.NearestTile(new Vector2(Focus.x, Focus.z));
             Here = HasScreen(rig);
             GraphRoot.Instance.Mirror = Presence > 0.02f && True < 0.98f && (Here || Across < 2 * FarFrom) && WaterInSight(cam);
-            float near = BackMost * Mathf.SmoothStep(0, 1, Mathf.InverseLerp(BackFrom, BackTo, Across));
+            bool own = GraphRoot.Instance.CurrentPreset != null && GraphRoot.Instance.CurrentPreset.Id == View;
+            float near = Mathf.Max(own ? BackLeast : 0, BackMost * Mathf.SmoothStep(0, 1, Mathf.InverseLerp(BackFrom, BackTo, Across)));
             float back = Here ? Mathf.Lerp(near, 1, FrontierMode.Shown(Mode.Next)) : 0;
             if (Here) back = Mathf.Lerp(back, Mathf.Max(BackWhy, near), FrontierMode.Shown(Mode.Why));
             if (back != Back)

@@ -83,7 +83,17 @@ namespace Why.UI
                 leftHeight = Column(leftColumn, new[] { navigate, EconomyGuide() });
                 viewsHeight = Column(viewsColumn, EconomyViewSections());
             }
-            else leftHeight = Column(leftColumn, new[] { navigate, Section("Views", ViewRows()) });
+            else
+            {
+                var views = Section("Views", ViewRows());
+                leftHeight = Column(leftColumn, GraphScene.IsPersonal ? new[] { navigate, views } : new[] { navigate, views, Section("Space inside space (red)", new[]
+                {
+                    Row("A shell", "space up to one size; each new one opens inside a larger one, from all we can see down to you"),
+                    Row("Swings out", "our own zooming in: tenfold every 7 degrees of the clock until the Earth forms, then every 17"),
+                    Row("Grows", "space itself: 1,100 times since the first light, now a tenth more every 1.4 billion years"),
+                }) });
+            }
+
             rightHeight = Column(rightColumn, GraphScene.IsEconomy ? EconomySections() : GraphScene.IsPersonal ? PersonalSections() : new[]
             {
                 Section("Time lens", new[]

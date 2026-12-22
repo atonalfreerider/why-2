@@ -106,6 +106,7 @@
       "title": "The Big Bang",
       "text": "13.8 billion years ago all space, matter and energy began expanding from an extremely hot, dense state. In a split second, inflation likely stretched tiny quantum ripples into the seeds of every future galaxy. Every atom in your body traces back to here, so the red layer runs under everything else.",
       "focus": "cosmos",
+      "side": "bottom left",
       "anchor": "epoch:big_bang",
       "highlight": [
         "matter:universe",
@@ -121,6 +122,7 @@
       "title": "One in a billion survives",
       "text": "As the universe cooled, quarks bound into protons and neutrons, and matter and antimatter annihilated almost completely: about one extra matter particle per billion survived. In the first minutes some survivors fused into helium, leaving about 75% hydrogen and 25% helium by mass - the raw material of every later star.",
       "focus": "cosmos",
+      "side": "bottom left",
       "anchor": "epoch:hadron_epoch",
       "highlight": [
         "epoch:quark_epoch",
@@ -137,6 +139,7 @@
       "title": "First light, then darkness",
       "text": "About 380,000 years in, electrons joined those nuclei to make the first atoms, and light broke free; we still see it as the cosmic microwave background. Then came the Dark Ages: no stars for about 100 million years, while gravity quietly pulled gas and dark matter into denser clumps.",
       "focus": "cosmos",
+      "side": "bottom left",
       "anchor": "epoch:recombination",
       "highlight": [
         "epoch:matter_radiation_equality",
@@ -153,6 +156,7 @@
       "title": "The first stars ignite",
       "text": "Those clumps grew dense enough to ignite the first stars. Made only of hydrogen and helium, most were probably short-lived giants whose fusion and explosions forged and scattered the first carbon, oxygen and iron - the elements that planets, and eventually life, would need.",
       "focus": "cosmos",
+      "side": "bottom left",
       "anchor": "epoch:first_stars",
       "highlight": [
         "matter:first_stars"
@@ -166,8 +170,9 @@
     {
       "id": "galaxies_split",
       "title": "Matter splits and spreads",
-      "text": "Stars gathered into the first galaxies, and here the red layer branches: most ordinary matter stayed behind as thin intergalactic gas, and other galaxies drifted outward, away from our track. As space keeps expanding - faster since dark energy took over - the red layer spreads out and dissipates.",
+      "text": "Stars gathered into the first galaxies. Most ordinary matter stayed behind as thin intergalactic gas, and other galaxies drifted outward, away from our track. Space keeps expanding, faster since dark energy took over, and each new shell of it opens inside a larger one.",
       "focus": "cosmos",
+      "side": "bottom left",
       "anchor": "epoch:first_galaxies",
       "highlight": [
         "matter:intergalactic_gas",
@@ -249,6 +254,7 @@
       "title": "A collision makes the Moon",
       "text": "Soon after, in the leading theory, a Mars-sized body called Theia struck the young Earth, and the debris formed the Moon. Its gravity steadies Earth's tilt, keeping seasons and climate more stable, and raises the tides that shaped coastlines and early life.",
       "focus": "earth",
+      "side": "bottom left",
       "anchor": "matter:moon",
       "highlight": [
         "epoch:moon_impact"

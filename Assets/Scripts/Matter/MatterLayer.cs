@@ -9,15 +9,12 @@ using Debug = UnityEngine.Debug;
 namespace Why.Matter
 {
     /// <summary>
-    /// RED layer: all the matter in the universe, from the Big Bang (6 o'clock) clockwise around the clock
-    /// to 3 o'clock, where the straight human branch leaves the circle. The inner track is our current home
-    /// (universe, Milky Way, solar nebula, Sun, Earth); other matter splits off outward along the way, and
-    /// the rest of the universe fills an envelope that expands exponentially and dissipates underneath the
-    /// life and human layers. Ahead of the handoff the bulk dissolves first and Earth last, so matter is
-    /// gone by the time the human civilizations begin.
-    ///
-    /// Built on a worker thread (<see cref="MatterLayout"/>) into three meshes: band fills, the expanding
-    /// envelope and the lines (band edges, our lineage with the causal flow pulse, the Big Bang, epochs).
+    /// RED layer: the matter that became us, from the Big Bang (6 o'clock) clockwise to 3 o'clock, where the straight human branch
+    /// leaves the circle. Our own line lies on the clock itself; round it space opens, shell inside shell
+    /// (<see cref="ExpansionGridLayer"/>). On the shells of their own size run the strands that lead to the bodies we came out of:
+    /// the supercluster and the galaxy swing outward with space, then the Sun's cloud lets go and falls in, against the swing, down to the Sun
+    /// and the Earth, and from there the Earth's own shell opens again, with life inside it. Every strand and every body stands where
+    /// <see cref="SpaceLaw"/> puts its size. Also here: the burst of the Big Bang, the epochs along the axis, and the names of matter.
     /// </summary>
     public sealed class MatterLayer : GraphLayer
     {
@@ -29,14 +26,32 @@ namespace Why.Matter
         const float LineageWidthWorld = 0.003f;
         const float LineageIntensity = 1.5f;
 
-        // the strands: the few that lead to a body we know are lit, the rest only hold their place
-        const float StrandWidthPx = 2f, StrandIntensity = 1.15f, QuietWidthPx = 1.1f, QuietAlpha = 0.4f;
+        // the strands that lead to a body of ours; where the cloud falls in, only a hint of one, for there the matter itself is seen to run
+        const float StrandWidthPx = 2.2f, StrandIntensity = 1.25f, HintWidthPx = 1.4f, HintShare = 0.4f;
+
+        /// <summary>The matter that falls in: a cycle carries a grain so far (world units in the picture of its view) in so many seconds; grains beside one another;
+        /// half the width of the stream where it leaves the galaxy, in the cloud and where it arrives (world units).</summary>
+        const float StreamStep = 0.34f, StreamSeconds = 4096f / 3000f, StreamWide = 0.20f, StreamCloud = 0.07f, StreamNarrow = 0.008f;
+        const int StreamGrains = 15;
 
         /// <summary>The tier's red a shade deeper than its name: laid over black it stays red instead of turning to salmon.</summary>
-        static readonly Color Strand = new Color(1f, 0.048f, 0.028f), Ground = new Color(1f, 0.035f, 0.022f);
+        static readonly Color Strand = new Color(1f, 0.048f, 0.028f);
 
-        /// <summary>How much of a body's fill is laid down: the fan is a dark ground for what stands on it.</summary>
-        const float FillShare = 0.5f, EnvelopeShare = 0.8f;
+        /// <summary>
+        /// How the matter that became the Sun and the Earth was spread: over the whole galaxy, then gathering, then falling in as the Sun's
+        /// cloud (years ago, log10 of the metres across). The sizes of galaxy, cloud, Sun and Earth and their dates are measured, the way between them is
+        /// an estimate.
+        /// </summary>
+        static readonly (double ya, double size)[] ToTheSun =
+            {
+                (6.95e9, 20.98), (6.27e9, 19.85), (5.66e9, 18.43), (5.10e9, 16.6), (4.71e9, 14.95), (4.60e9, 14.48), (4.582e9, 14.4), (4.574e9, 13.2), (4.567e9, 9.14)
+            },
+            ToTheEarth = { (4.582e9, 14.4), (4.574e9, 13.3), (4.562e9, 11.6), (4.54e9, 7.11) };
+
+        /// <summary>On the clock the last of that fall takes no room, so there the way is one even bend from the galaxy down to our own
+        /// line: how steeply it comes in, and its points.</summary>
+        const float ComesIn = 1.3f;
+        const int BendSteps = 96;
 
         // Big Bang burst
         const int BurstRays = 36;
@@ -62,15 +77,8 @@ namespace Why.Matter
         /// <summary>Last matter id index: matter owns the ids 1..999 (<see cref="GraphIds.Matter"/>).</summary>
         const int MaxMatterIndex = 998;
 
-        // item labels: the universe and the cosmic web are labeled out in the envelope, this far along
-        const float EnvelopeItemLabelArc = 0.04f;
-
-        /// <summary>A band is labeled at least this far (arc) after it starts to form.</summary>
-        const float BandLabelArc = 0.0012f;
-
-        // our home bodies are labeled again out in the fan with how thinly their matter is spread, for a camera that has come
-        // close (years ago, by depth along our lineage: Laniakea, Virgo, Local Group, Milky Way, solar nebula, Sun, Earth)
-        static readonly double[] FanLabelYearsAgo = { 9e9, 6e9, 4e9, 2.5e9, 0, 3.5e8, 1.5e8 };
+        /// <summary>E-folds after its birth at which a body's shell bears its name, for a camera that has come close.</summary>
+        const float NameSwing = 1.5f;
 
         /// <summary>What the epochs are called on screen, in plain words, where their own name takes an explanation.</summary>
         static readonly Dictionary<string, string> PlainNames = new Dictionary<string, string>
@@ -94,6 +102,16 @@ namespace Why.Matter
             ["holocene"] = new[] { "prehistory" }
         };
 
+        /// <summary>What the chain of causes names as well, at the same moment under the axis.</summary>
+        static readonly HashSet<string> SaidByCauses = new HashSet<string> { "big_bang", "solar_nebula_collapse", "solar_system_forms", "earth_accretion", "first_oceans" };
+
+        /// <summary>What a narrow screen, where all names stand on one side of the axis, has no room for: the bodies show it, or the chain says
+        /// nearly the same.</summary>
+        static readonly HashSet<string> TooMany = new HashSet<string>
+        {
+            "cosmic_noon", "solar_nebula_collapse", "solar_system_forms", "earth_accretion", "moon_impact", "first_oceans"
+        };
+
         static readonly HashSet<string> UnderTheAxis = new HashSet<string> { "ice_ages", "holocene" };
 
         /// <summary>What the green layer names as well, and the views in which it does.</summary>
@@ -102,17 +120,6 @@ namespace Why.Matter
             ["great_oxidation"] = new[] { "life" }, ["great_dying"] = new[] { "life", "complex_life", "permian_triassic", "mammals" },
             ["chicxulub"] = new[] { "life", "complex_life", "mammals", "kpg" }
         };
-
-        /// <summary>A band narrower than this (data units) counts as absent when shading its neighbours.</summary>
-        const float MinFillWidth = 1e-4f;
-
-        // envelope rendering and level of detail
-        const float EnvelopeRhoFade = 60f;
-        const float EnvelopeNoiseScale = 0.35f;
-        const float EnvelopeIntensity = 1.1f;
-        const float EnvelopeAlphaClose = 0.4f;
-        const float EnvelopeLodNear = 1.5f;
-        const float EnvelopeLodFar = 9f;
 
         /// <summary>Persistent glow of our lineage.</summary>
         const float LineageGlow = 1.4f;
@@ -123,25 +130,46 @@ namespace Why.Matter
         /// <summary>The layout (read-only once prepared); null if matter.json is missing.</summary>
         public MatterLayout Layout { get; private set; }
 
-        SurfaceMeshBuilder fills, envelope;
-        LineMeshBuilder lines;
-        Material fillMat, envelopeMat, lineMat;
-        float envelopeLod = -1, emphasis = -1;
+        /// <summary>The matter that falls in, in one view: evenly spaced in that view's picture.</summary>
+        sealed class Stream
+        {
+            public string View;
+            public MoteMeshBuilder Points;
+            public MeshRenderer Renderer;
+            public Material Material;
+            public float Shown;
+        }
+
+        readonly List<Stream> streams = new List<Stream>();
+        LineMeshBuilder lines, burst, ticks, strands, falls, bend;
+        Material lineMat, burstMat, tickMat, strandMat, fallMat, bendMat;
+        float emphasis = -1, onTheClock = -1, fall = 1, told = 1;
+        bool fallHidden;
+        ViewWatch watch;
+        int law = -1;
         readonly ViewNames names = new ViewNames();
+
+        /// <summary>An anchor or a name that stands on the shell of its own size, at one time of each view.</summary>
+        sealed class Placed
+        {
+            public Anchor Anchor;
+            public LabelSpec Label;
+            public double Size;
+        }
+
+        readonly List<Placed> placed = new List<Placed>();
 
         /// <summary>How fast (per second) the red layer eases to a view's matter emphasis.</summary>
         const float EmphasisSpeed = 1.6f;
 
-        /// <summary>Line opacity at zero emphasis (lines keep this much while the fills dim fully).</summary>
+        /// <summary>Line opacity at zero emphasis (lines keep this much while the shells dim fully).</summary>
         const float LineEmphasisFloor = 0.5f;
 
-        /// <summary>Layout evaluated at every sample: per band inner / outer edge, and the envelope.</summary>
-        sealed class Sampled
-        {
-            public List<float> U;
-            public float[][] Inner, Outer;
-            public float[] StackOuter, Envelope;
-        }
+        /// <summary>The strands show above this emphasis.</summary>
+        const float StrandsFrom = 0.5f;
+
+        /// <summary>Arc between two points of our own line.</summary>
+        const float ArcStep = 0.002f;
 
         public override void Prepare(GraphContext ctx)
         {
@@ -160,15 +188,14 @@ namespace Why.Matter
                 return;
             }
 
-            Sampled s = Sample(layout);
-            fills = new SurfaceMeshBuilder();
-            envelope = new SurfaceMeshBuilder();
             lines = new LineMeshBuilder(6_000);
-
-            BuildFills(layout, s);
-            BuildEnvelope(layout, s);
-            BuildEdges(layout, s);
-            BuildLineage(layout, s);
+            burst = new LineMeshBuilder(1_000);
+            ticks = new LineMeshBuilder(200);
+            strands = new LineMeshBuilder(12_000);
+            falls = new LineMeshBuilder(1_000);
+            bend = new LineMeshBuilder(400);
+            BuildStrands(layout);
+            BuildLineage(layout);
             BuildBurst(layout);
             List<EpochMark> marks = PlaceEpochs(layout, file);
             BuildEpochTicks(marks);
@@ -178,248 +205,176 @@ namespace Why.Matter
 
             Layout = layout;
             ctx.Share("matter.layer", this);
-            Debug.Log($"[Why] MatterLayer.Prepare {sw.ElapsedMilliseconds} ms: {layout.Bands.Count} bands, " +
-                      $"{s.U.Count} samples, {fills.VertexCount + envelope.VertexCount} fill + " +
-                      $"{lines.VertexCount} line vertices");
-        }
-
-        static Sampled Sample(MatterLayout layout)
-        {
-            List<float> us = layout.Samples();
-            int n = layout.Bands.Count, m = us.Count;
-            Sampled s = new Sampled
-            {
-                U = us,
-                Inner = new float[n][],
-                Outer = new float[n][],
-                StackOuter = new float[m],
-                Envelope = new float[m]
-            };
-            for (int b = 0; b < n; b++)
-            {
-                s.Inner[b] = new float[m];
-                s.Outer[b] = new float[m];
-            }
-
-            float[] inner = new float[n], outer = new float[n];
-            for (int j = 0; j < m; j++)
-            {
-                layout.Evaluate(us[j], inner, outer, out s.StackOuter[j], out s.Envelope[j]);
-                for (int b = 0; b < n; b++)
-                {
-                    s.Inner[b][j] = inner[b];
-                    s.Outer[b][j] = outer[b];
-                }
-            }
-
-            return s;
+            Debug.Log($"[Why] MatterLayer.Prepare {sw.ElapsedMilliseconds} ms: {layout.Bands.Count} bodies, {lines.VertexCount + strands.VertexCount + falls.VertexCount + bend.VertexCount} line vertices");
         }
 
         /// <summary>
-        /// One filled band per body of matter over its lifetime, shaded as a continuous density profile: each
-        /// band is drawn as two halves, from the boundary (where it meets its neighbour's density) to its own
-        /// density at the middle and back. Dense bodies peak, the space between them dips into a soft gap, and
-        /// there is no step at any boundary.
+        /// The strands: along the rim of the shell of their own size run those of the supercluster, the galaxy, the Sun and the Earth; between the
+        /// galaxy and the last two the cloud falls in. Their points hold sizes, and the shader puts them where the law says.
         /// </summary>
-        void BuildFills(MatterLayout layout, Sampled s)
+        void BuildStrands(MatterLayout layout)
         {
-            float y = GraphStyle.MatterY;
-            int n = layout.Bands.Count, m = s.U.Count;
-
-            // on-screen brightness of every band's own region at every sample (-1 where it has no width),
-            // including the lineage's persistent glow, which the shader applies on top of the vertex colour
-            float[][] own = new float[n][];
-            for (int b = 0; b < n; b++)
+            Rim(layout, "laniakea", layout.BigBangArc);
+            Rim(layout, "milky_way", layout.BigBangArc);
+            Fall(layout, "solar_nebula", ToTheSun);
+            Fall(layout, "solar_nebula", ToTheEarth);
+            Bend(layout, "milky_way", "solar_nebula");
+            foreach (string view in new[] { "cosmos", "stars" })
             {
-                MatterBand band = layout.Bands[b];
-                float glow = band.InPath ? LineageGlow : 1f;
-                own[b] = new float[m];
-                for (int j = 0; j < m; j++)
-                {
-                    float u = s.U[j];
-                    bool present = band.AliveAt(u) && s.Outer[b][j] - s.Inner[b][j] > MinFillWidth;
-                    own[b][j] = present
-                        ? band.FillAlpha * band.FillIntensity * glow *
-                          MatterLayout.HandoffBias(u, band.HandoffExponent) * layout.ExpansionDim(band, u)
-                        : -1f;
-                }
+                MatterBand cloud = layout.Find("solar_nebula");
+                if (cloud == null) break;
+                WarpState warp = ViewPresets.Get(view).Warp();
+                SpaceLaw law = SpaceLaw.For(view, warp);
+                Stream stream = new Stream { View = view, Points = new MoteMeshBuilder(2_000) };
+                Run(stream.Points, Way(ToTheSun), law, warp, cloud.Id, 1, 11);
+                Run(stream.Points, Way(ToTheEarth), law, warp, cloud.Id, 0.35f, 12);
+                streams.Add(stream);
             }
 
-            // a band splits out of the region outside it and, if it ends, hands its region back: its brightness
-            // blends from that neighbour's over its formation and decay, so nothing steps when it appears or goes
-            // (outermost first: each blends with a neighbour that has already blended)
-            for (int b = n - 1; b >= 0; b--)
-            {
-                MatterBand band = layout.Bands[b];
-                for (int j = 0; j < m; j++)
-                {
-                    if (own[b][j] < 0) continue;
-                    // and a region keeps part of its neighbour's brightness for good: the regions are decades wide,
-                    // and a diffuse one (the solar nebula, the planets) must not drop out against the dense ones
-                    // it comes slowly, over the same arc the group opens: a body's birth is a point, not the edge of a panel
-                    float r = band.Ramp(s.U[j]) * band.Branch(s.U[j]) * (band.InPath ? 0.42f : 0.1f);
-                    float outside = EnvelopeInnerBrightness(s, j);
-                    for (int k = b + 1; k < n; k++)
-                    {
-                        if (own[k][j] < 0) continue;
-                        outside = own[k][j];
-                        break;
-                    }
-
-                    own[b][j] = Mathf.Lerp(outside, own[b][j], r);
-                }
-            }
-
-            List<Vector3> inner = new List<Vector3>(m), mid = new List<Vector3>(m), outer = new List<Vector3>(m);
-            List<Color32> edgeIn = new List<Color32>(m), centre = new List<Color32>(m), edgeOut = new List<Color32>(m);
-            foreach (MatterBand band in layout.Bands)
-            {
-                int b = band.Index;
-                float unglow = band.InPath ? 1f / LineageGlow : 1f;
-                inner.Clear();
-                mid.Clear();
-                outer.Clear();
-                edgeIn.Clear();
-                centre.Clear();
-                edgeOut.Clear();
-                for (int j = 0; j < m; j++)
-                {
-                    float u = s.U[j];
-                    // one sample more at either end, where the band has no width yet: the wedge between its first moment and
-                    // the last one before it belongs to it, and was a black gap
-                    int lit = band.AliveAt(u) ? j : j + 1 < m && band.AliveAt(s.U[j + 1]) ? j + 1 : j > 0 && band.AliveAt(s.U[j - 1]) ? j - 1 : -1;
-                    if (lit < 0) continue;
-                    float ri = s.Inner[b][j], ro = s.Outer[b][j];
-                    float a = Mathf.Max(0, own[b][lit]);
-
-                    // neighbours: the nearest band inside / outside with width here; beyond the stack, the envelope
-                    float aIn = a, aOut = EnvelopeInnerBrightness(s, j);
-                    for (int k = b - 1; k >= 0; k--)
-                    {
-                        if (own[k][j] < 0) continue;
-                        aIn = own[k][j];
-                        break;
-                    }
-
-                    for (int k = b + 1; k < n; k++)
-                    {
-                        if (own[k][j] < 0) continue;
-                        aOut = own[k][j];
-                        break;
-                    }
-
-                    inner.Add(new Vector3(u, y, ri));
-                    mid.Add(new Vector3(u, y, 0.5f * (ri + ro)));
-                    outer.Add(new Vector3(u, y, ro));
-                    edgeIn.Add(Tint(0.5f * (a + aIn) * unglow));
-                    centre.Add(Tint(a * unglow));
-                    edgeOut.Add(Tint(0.5f * (a + aOut) * unglow));
-                }
-
-                // the colours carry brightness (alpha x intensity), so both halves use intensity 1
-                fills.AddBand(inner, mid, edgeIn, centre, band.Id, 1f, band.Noise);
-                fills.AddBand(mid, outer, centre, edgeOut, band.Id, 1f, band.Noise);
-            }
+            Rim(layout, "sun", DeepTime.Arc(ToTheSun[^1].ya));
+            Rim(layout, "earth", DeepTime.Arc(ToTheEarth[^1].ya));
         }
 
-        /// <summary>Brightness of the envelope's innermost strip at sample j, in the fills' terms.</summary>
-        static float EnvelopeInnerBrightness(Sampled s, int j) =>
-            MatterLayout.EnvelopeAlpha(s.U[j], s.StackOuter[j], s.Envelope[j]) * EnvelopeIntensity;
+        /// <summary>The strand of a body that keeps its size, from an arc to the end of the tier.</summary>
+        void Rim(MatterLayout layout, string item, float from)
+        {
+            MatterBand band = layout.Find(item);
+            if (band == null) return;
+            List<LinePoint> pts = new List<LinePoint>(1200);
+            float end = MatterLayout.EndArc;
+            // close together at first: right after a birth the shell bends the most, and a lens spreads a short time over the whole frame
+            for (float u = from, step = 2e-5f; u > end; u -= step, step = Mathf.Min(step * 1.02f, Coarsest(u))) pts.Add(Point(u, band.Size));
+            pts.Add(Point(end, band.Size));
+            strands.AddPolyline(pts, band.Id, 0.8f);
+        }
+
+        /// <summary>The longest step along a rim at an arc: the views of the stars and of the early Earth spread a few hundred million years over the whole frame.</summary>
+        static float Coarsest(float u) => u > EarlyArcs.x && u < EarlyArcs.y ? 4e-5f : u > EarlyArcs.z && u <= EarlyArcs.x ? 2e-4f : 6e-4f;
+
+        static readonly Vector3 EarlyArcs = new Vector3(DeepTime.Arc(4.35e9), DeepTime.Arc(4.75e9), DeepTime.Arc(3.5e9));
+
+        /// <summary>The strand of matter that changes its size as it gathers: smooth through the points.</summary>
+        void Fall(MatterLayout layout, string item, (double ya, double size)[] way)
+        {
+            MatterBand band = layout.Find(item);
+            if (band == null) return;
+            List<LinePoint> pts = new List<LinePoint>(way.Length * 24);
+            foreach ((float u, double size) in Way(way)) pts.Add(Hint(u, size));
+            falls.AddPolyline(pts, band.Id, 0.8f);
+        }
+
+        /// <summary>A way through its points, smooth: arcs and sizes.</summary>
+        static List<(float u, double size)> Way((double ya, double size)[] way)
+        {
+            const int steps = 24;
+            List<(float, double)> points = new List<(float, double)>(way.Length * steps);
+            for (int i = 0; i + 1 < way.Length; i++)
+            {
+                double before = Slope(way, i), after = Slope(way, i + 1), length = way[i].ya - way[i + 1].ya;
+                for (int k = i == 0 ? 0 : 1; k <= steps; k++)
+                {
+                    double t = k / (double)steps, s = 1 - t;
+                    double size = s * s * (1 + 2 * t) * way[i].size + t * t * (3 - 2 * t) * way[i + 1].size + length * (t * s * s * before - t * t * s * after);
+                    points.Add((DeepTime.Arc(way[i].ya - length * t), size));
+                }
+            }
+
+            return points;
+        }
 
         /// <summary>
-        /// The rest of the universe beyond the stack, as radial strips that thin out and break up into
-        /// wisps outward. It belongs to the universe until the intergalactic gas (the cosmic web) forms.
+        /// Matter runs along a way: the way is cut into stretches as long as one another in the picture of a view, and grains carry on from one to the next
+        /// in step, so that each seems to run all of it. The stream is loose where it leaves the galaxy and tight where it arrives.
         /// </summary>
-        void BuildEnvelope(MatterLayout layout, Sampled s)
+        static void Run(MoteMeshBuilder into, List<(float u, double size)> way, SpaceLaw law, in WarpState warp, float id, float share, int seed)
         {
-            int m = s.U.Count;
-            int split = m;
-            if (layout.EnvelopeItem != null)
+            System.Random rnd = new System.Random(seed);
+            float[] along = new float[way.Count];
+            Vector3 before = default;
+            for (int i = 0; i < way.Count; i++)
             {
-                split = 0;
-                while (split < m && s.U[split] > layout.EnvelopeItemArc) split++;
+                Vector3 at = GraphWarp.ToWorld(way[i].u, GraphStyle.MatterY, law.Rho(way[i].u, way[i].size), warp);
+                along[i] = i == 0 ? 0 : along[i - 1] + (at - before).magnitude;
+                before = at;
             }
 
-            for (int k = 0; k < MatterLayout.EnvelopeStrips; k++)
+            int steps = Mathf.Max(3, Mathf.CeilToInt(along[^1] / StreamStep));
+            (float u, float rho, float half)[] cuts = new (float, float, float)[steps + 1];
+            for (int i = 0, j = 1; i <= steps; i++)
             {
-                // before the split sample the envelope is the universe itself, from it on the envelope item
-                AddEnvelopeStrip(s, k, 0, Mathf.Min(split, m - 1), layout.UniverseEnvelopeId);
-                if (split < m) AddEnvelopeStrip(s, k, split, m - 1, layout.EnvelopeItemId);
+                float at = along[^1] * i / steps;
+                while (j < way.Count - 1 && along[j] < at) j++;
+                float t = Mathf.InverseLerp(along[j - 1], along[j], at), u = Mathf.Lerp(way[j - 1].u, way[j].u, t);
+                double size = way[j - 1].size + (way[j].size - way[j - 1].size) * t;
+                float half = size > CloudSize ? Mathf.Lerp(StreamCloud, StreamWide, Mathf.InverseLerp((float)CloudSize, (float)ToTheSun[0].size, (float)size))
+                    : Mathf.Lerp(StreamNarrow, StreamCloud, Mathf.InverseLerp((float)ToTheSun[^1].size, (float)CloudSize, (float)size));
+                cuts[i] = (u, law.Rho(u, size), half / warp.RhoScale);
+            }
+
+            int grains = Mathf.Max(4, Mathf.RoundToInt(StreamGrains * share * MoteMeshBuilder.Share));
+            for (int k = 0; k < grains; k++)
+            {
+                float phase = (k + (float)rnd.NextDouble()) / grains, side = (float)(rnd.NextDouble() + rnd.NextDouble() + rnd.NextDouble()) / 1.5f - 1, px = 1.2f + 1.1f * (float)rnd.NextDouble(),
+                    light = 0.55f + 0.45f * (float)rnd.NextDouble();
+                Vector3 At(int i) => new Vector3(cuts[i].u, GraphStyle.MatterY, (float)law.SizeAt(cuts[i].u, Mathf.Max(cuts[i].rho + side * cuts[i].half, 0)));
+                Color32 Lit(int i) => MoteMaterials.Tint(StreamColor, light * Mathf.Clamp01(Mathf.Min(i, steps - i) / 2f));
+                for (int i = 0; i < steps; i++) into.Grain(At(i), At(i + 1) - At(i), px, 0, Lit(i), Lit(i + 1), 1.35f, phase, 1 / StreamSeconds, id);
             }
         }
 
-        /// <summary>Envelope strip k over the samples [from, to].</summary>
-        void AddEnvelopeStrip(Sampled s, int k, int from, int to, int id)
+        static readonly Color StreamColor = new Color(1f, 0.13f, 0.06f);
+
+        /// <summary>The size of the Sun's cloud (log10 of the metres across).</summary>
+        const double CloudSize = 14.48;
+
+        /// <summary>The same way as the clock shows it: it leaves the galaxy's shell along the circle and comes down evenly to where the Sun lights up.</summary>
+        void Bend(MatterLayout layout, string galaxy, string item)
         {
-            float f0 = MatterLayout.StripEdge(k), f1 = MatterLayout.StripEdge(k + 1);
-            // each strip blends into the next, and the outermost reaches exactly zero: the universe fans out
-            // to transparent black with no border
-            float alphaIn = MatterLayout.StripEdgeAlpha(k), alphaOut = MatterLayout.StripEdgeAlpha(k + 1);
-            int count = to - from + 1;
-            List<Vector3> inner = new List<Vector3>(count), outer = new List<Vector3>(count);
-            List<Color32> colsIn = new List<Color32>(count), colsOut = new List<Color32>(count);
-            for (int j = from; j <= to; j++)
+            MatterBand from = layout.Find(galaxy), band = layout.Find(item);
+            if (from == null || band == null) return;
+            SpaceLaw clock = SpaceLaw.For("", default);
+            float first = DeepTime.Arc(ToTheSun[0].ya), last = DeepTime.Arc(ToTheSun[^1].ya), high = clock.Rho(first, from.Size);
+            List<LinePoint> pts = new List<LinePoint>(BendSteps + 1);
+            List<(float, double)> way = new List<(float, double)>(BendSteps + 1);
+            for (int i = 0; i <= BendSteps; i++)
             {
-                float so = s.StackOuter[j], width = s.Envelope[j] - so;
-                inner.Add(new Vector3(s.U[j], GraphStyle.MatterY, so + width * f0));
-                outer.Add(new Vector3(s.U[j], GraphStyle.MatterY, so + width * f1));
-                float a = MatterLayout.EnvelopeAlpha(s.U[j], so, s.Envelope[j]);
-                colsIn.Add(Tint(a * alphaIn));
-                colsOut.Add(Tint(a * alphaOut));
+                float t = i / (float)BendSteps, s = 1 - t, u = Mathf.Lerp(first, last, t);
+                double size = clock.SizeAt(u, high * s * ((1 + 2 * t) * s + ComesIn * t * t));
+                pts.Add(Hint(u, size));
+                way.Add((u, size));
             }
 
-            envelope.AddBand(inner, outer, colsIn, colsOut, id, EnvelopeIntensity, MatterLayout.StripNoise(k));
+            bend.AddPolyline(pts, band.Id, 0.8f);
+            Stream stream = new Stream { View = "overview", Points = new MoteMeshBuilder(1_000) };
+            Run(stream.Points, way, clock, WarpState.Polar, band.Id, 1, 13);
+            streams.Add(stream);
         }
 
-        /// <summary>A strand that leads to a body of ours.</summary>
-        static bool IsLit(MatterBand band) => band.InPath && band.Item.Bound && band.Item.Id != "local_group" || band.Item.Id == "laniakea";
-
-        /// <summary>
-        /// The strands: each body's outer edge, how far from us its matter reaches, from its birth to the present. Those that lead
-        /// to a body of ours are lit, the first of them last, over the others; each leaves the one it was born out of and falls to its
-        /// own size, so that galaxy, cloud, Sun and Earth hang on one line.
-        /// </summary>
-        void BuildEdges(MatterLayout layout, Sampled s)
+        /// <summary>Decades a year at a point of a way: the harmonic mean of its two sides, so the size only ever falls.</summary>
+        static double Slope((double ya, double size)[] way, int i)
         {
-            float y = GraphStyle.MatterY;
-            List<LinePoint> pts = new List<LinePoint>(s.U.Count);
-            for (int pass = 0; pass < 2; pass++)
-            {
-                foreach (MatterBand band in layout.Bands)
-                {
-                    bool lit = IsLit(band);
-                    if (band.IsRootHome || lit != (pass == 1)) continue;
-                    MatterBand source = lit && band.PathDepth > 0 ? layout.BandOf(layout.Path[band.PathDepth - 1]) : null;
-                    if (source != null && (source.IsRootHome || !IsLit(source))) source = null;
-                    pts.Clear();
-                    for (int j = 0; j < s.U.Count; j++)
-                    {
-                        float u = s.U[j];
-                        if (!band.AliveAt(u)) continue;
-                        float inner = s.Inner[band.Index][j], outer = s.Outer[band.Index][j];
-                        // the edge fades in with the body's formation and out with its end; one that leads to us is lit from the first
-                        float presence = lit && (source != null || u <= band.UFull) ? 1 : band.Ramp(u) * Mathf.Clamp01((outer - inner) / MinFillWidth);
-                        float alpha = (lit ? 1 : QuietAlpha) * presence * MatterLayout.HandoffBias(u, band.HandoffExponent);
-                        if (source != null && pts.Count == 0)
-                            pts.Add(new LinePoint(new Vector3(u, y, s.Outer[source.Index][j]), Tint(alpha), StrandWidthPx, 0, StrandIntensity));
-                        pts.Add(new LinePoint(new Vector3(u, y, outer), Tint(alpha), lit ? StrandWidthPx : QuietWidthPx, 0,
-                            lit ? StrandIntensity : 0.8f));
-                    }
-
-                    lines.AddPolyline(pts, band.Id, lit ? 0.8f : 0);
-                }
-            }
+            double Side(int k) => (way[k + 1].size - way[k].size) / (way[k].ya - way[k + 1].ya);
+            if (i == 0) return 0;
+            if (i == way.Length - 1) return Side(i - 1);
+            double a = Side(i - 1), b = Side(i);
+            return a * b <= 0 ? 0 : 2 * a * b / (a + b);
         }
+
+        static LinePoint Point(float u, double size) =>
+            new LinePoint(new Vector3(u, GraphStyle.MatterY, (float)size), Tint(1), StrandWidthPx, 0, StrandIntensity);
+
+        static LinePoint Hint(float u, double size) =>
+            new LinePoint(new Vector3(u, GraphStyle.MatterY, (float)size), Tint(HintShare), HintWidthPx, 0, StrandIntensity);
 
         /// <summary>
         /// Our lineage along the inner edge of the clock, from the Big Bang to the handoff: one segment per
         /// home (universe, galaxy, solar nebula, Sun, Earth), bright and carrying the causal flow pulse.
         /// </summary>
-        void BuildLineage(MatterLayout layout, Sampled s)
+        void BuildLineage(MatterLayout layout)
         {
             float y = GraphStyle.MatterY;
             float end = MatterLayout.EndArc;
-            List<LinePoint> pts = new List<LinePoint>(s.U.Count);
+            List<LinePoint> pts = new List<LinePoint>(512);
             for (int p = 0; p < layout.Path.Count; p++)
             {
                 float from = p == 0 ? layout.BigBangArc : DeepTime.Arc(layout.Path[p].StartYa);
@@ -429,11 +384,8 @@ namespace Why.Matter
                 if (from <= to) continue;
                 pts.Clear();
                 pts.Add(LineagePoint(from, y));
-                foreach (float u in s.U)
-                {
-                    if (u < from && u > to) pts.Add(LineagePoint(u, y));
-                }
-
+                int steps = Mathf.CeilToInt((from - to) / ArcStep);
+                for (int k = 1; k < steps; k++) pts.Add(LineagePoint(Mathf.Lerp(from, to, k / (float)steps), y));
                 pts.Add(LineagePoint(to, y));
                 lines.AddPolyline(pts, layout.BandOf(layout.Path[p]).Id, 1f);
             }
@@ -471,7 +423,7 @@ namespace Why.Matter
                     pts.Add(new LinePoint(p, Tint(ignite * fade * fade), 0.5f + 1.7f * fade, 0, BurstIntensity));
                 }
 
-                lines.AddPolyline(pts, layout.BurstId);
+                burst.AddPolyline(pts, layout.BurstId);
             }
         }
 
@@ -535,112 +487,61 @@ namespace Why.Matter
                 if (mark.AtBigBang) continue; // the burst marks these
                 int tier = Mathf.Clamp(mark.Epoch.Tier, 1, 3);
                 float alpha = tier == 1 ? 0.7f : tier == 2 ? 0.5f : 0.35f;
-                lines.AddSegment(new Vector3(mark.U, GraphStyle.MatterY, TickInner),
+                ticks.AddSegment(new Vector3(mark.U, GraphStyle.MatterY, TickInner),
                     new Vector3(mark.U, GraphStyle.MatterY, TickOuter), Tint(alpha), 1.2f, 0, mark.Ids.Min, 1.3f);
             }
         }
 
         void RegisterItems(GraphContext ctx, MatterLayout layout)
         {
-            float[] inner = new float[layout.Bands.Count], outer = new float[layout.Bands.Count];
-            float y = GraphStyle.MatterY;
-
-            // the universe: anchored at the Big Bang, labeled out in its expanding envelope
+            // the universe: anchored at the Big Bang; its gas and every body where they began
             MatterItem root = layout.Root;
-            Anchor universe = new Anchor
+            Anchors.Register(new Anchor
             {
                 Key = "matter:" + root.Id, Label = root.DisplayName, Blurb = root.Blurb, Level = GraphLevel.Matter,
-                YearsAgo = root.StartYa, EndYearsAgo = Math.Max(0, root.EndYa), Y = y, Rho = 0,
+                YearsAgo = root.StartYa, EndYearsAgo = Math.Max(0, root.EndYa), Y = GraphStyle.MatterY, Rho = 0,
                 Ids = layout.AllIds, Tier = 1
-            };
-            Anchors.Register(universe);
-
-            // the envelope item (intergalactic gas): the envelope once it forms. Anchored where it takes over
-            // the envelope, labeled a little later where the envelope has widened
-            MatterItem gas = layout.EnvelopeItem;
-            if (gas != null)
-            {
-                layout.Evaluate(layout.EnvelopeItemArc, inner, outer, out float so, out float env);
-                Anchor a = new Anchor
-                {
-                    Key = "matter:" + gas.Id, Label = gas.DisplayName, Blurb = gas.Blurb, Level = GraphLevel.Matter,
-                    YearsAgo = gas.StartYa, EndYearsAgo = 0, Y = y, Rho = so + 0.3f * (env - so),
-                    Ids = layout.IdsOf(gas), Tier = 2
-                };
-                Anchors.Register(a);
-                float uGas = layout.EnvelopeItemArc - EnvelopeItemLabelArc;
-                layout.Evaluate(uGas, inner, outer, out so, out env);
-                AddItemLabel(ctx, a, new Vector3(uGas, y, so + 0.3f * (env - so)), a.Ids, 16, false, null);
-            }
-
-            // stacked bands: labeled where they have formed, anchored at their start
+            });
+            if (layout.Gas != null) Register(ctx, layout, layout.Gas, layout.IdsOf(layout.Gas), IdRange.Single(layout.GasId), root.Blurb, 2, 16);
             foreach (MatterBand band in layout.Bands)
             {
                 if (band.IsRootHome) continue;
-                MatterItem item = band.Item;
-                float u = Mathf.Min(band.UFull, band.UStart - BandLabelArc);
-                if (!band.Extant) u = Mathf.Max(u, 0.5f * (band.UFull + band.UDecay));
-                layout.Evaluate(u, inner, outer, out _, out _);
-                float rho = 0.5f * (inner[band.Index] + outer[band.Index]);
                 string density = MatterLayout.DensityText(band.OwnDensity, false);
-                string blurb = density == null ? item.Blurb
-                    : (item.Blurb + " Average density here: about " + density + ".").TrimStart();
-                Anchor a = new Anchor
-                {
-                    Key = "matter:" + item.Id, Label = item.DisplayName, Blurb = blurb, Level = GraphLevel.Matter,
-                    YearsAgo = item.StartYa, EndYearsAgo = Math.Max(0, item.EndYa), Y = y, Rho = rho,
-                    Ids = band.Ids, Tier = band.InPath ? 1 : 2
-                };
-                Anchors.Register(a);
-                float priority = band.IsHomeNow ? 46 : band.InPath ? 36 : 16;
-                AddItemLabel(ctx, a, new Vector3(u, y, rho), IdRange.Single(band.Id), priority, band.InPath, null, MatterBodiesLayer.StandsIn(item.Id));
-
-                // our home bodies again, out in the fan where they have grown and thinned, with the density of
-                // their own region so the gaps between the contours read as orders of magnitude
-                if (!band.InPath || !band.Extant || item.StartYa <= 0) continue;
-                int fanIndex = band.PathDepth - 1;
-                if (fanIndex < 0 || fanIndex >= FanLabelYearsAgo.Length || FanLabelYearsAgo[fanIndex] <= 0) continue;
-                double fanYa = Math.Min(0.5 * item.StartYa, FanLabelYearsAgo[fanIndex]);
-                float uFan = DeepTime.Arc(fanYa);
-                if (uFan <= GraphStyle.HandoffFadeStartArc || uFan >= band.UFull) continue;
-                layout.Evaluate(uFan, inner, outer, out _, out _);
-                string richDensity = MatterLayout.DensityText(band.OwnDensity, true);
-                string fanText = richDensity == null ? a.Label : a.Label + "  <alpha=#99>" + richDensity;
-                AddItemLabel(ctx, a, new Vector3(uFan, y, 0.5f * (inner[band.Index] + outer[band.Index])),
-                    IdRange.Empty, priority - 4, false, fanText);
+                string blurb = density == null ? band.Item.Blurb : (band.Item.Blurb + " Average density here: about " + density + ".").TrimStart();
+                Register(ctx, layout, band.Item, band.Ids, IdRange.Single(band.Id), blurb, band.InPath ? 1 : 2, band.IsHomeNow ? 46 : band.InPath ? 36 : 16);
             }
 
             // the whole lineage, for the director
-            List<string> names = new List<string>(layout.Path.Count);
-            foreach (MatterItem item in layout.Path) names.Add(item.DisplayName);
+            List<string> whole = new List<string>(layout.Path.Count);
+            foreach (MatterItem item in layout.Path) whole.Add(item.DisplayName);
             Anchors.Register(new Anchor
             {
                 Key = "matter:_lineage", Label = "Our cosmic lineage",
-                Blurb = "The matter that became us: " + string.Join(", then ", names) + ".",
-                Level = GraphLevel.Matter, YearsAgo = root.StartYa, EndYearsAgo = 0, Y = y, Rho = 0,
+                Blurb = "The matter that became us: " + string.Join(", then ", whole) + ".",
+                Level = GraphLevel.Matter, YearsAgo = root.StartYa, EndYearsAgo = 0, Y = GraphStyle.MatterY, Rho = 0,
                 Ids = layout.PathIds, Tier = 1
             });
         }
 
         /// <summary>
-        /// A body's or a region's name on the fan: while it is pointed at and up close, not in the views where the body itself stands
-        /// (<see cref="MatterBodiesLayer"/> names it). <paramref name="text"/> overrides the anchor's name.
+        /// An item's anchor, on the shell of its size where it began, and its name further out on that shell: shown while it is pointed at and up close, not
+        /// in the views where the body itself stands (<see cref="MatterBodiesLayer"/> names it there).
         /// </summary>
-        void AddItemLabel(GraphContext ctx, Anchor a, Vector3 data, IdRange ids, float priority, bool main, string text, string[] not = null)
+        void Register(GraphContext ctx, MatterLayout layout, MatterItem item, IdRange ids, IdRange nameIds, string blurb, int tier, float priority)
         {
-            names.Fine(ctx, new LabelSpec
+            double size = item == layout.Gas ? MatterLayout.SizeOf(item) - 0.5 : MatterLayout.SizeOf(item);
+            Anchor a = new Anchor
             {
-                Text = text ?? a.Label,
-                Data = data,
-                Priority = priority,
-                SizePx = main ? 15 : 14,
-                Color = main ? GraphStyle.Text : Quiet,
-                Align = TextAlignmentOptions.Left,
-                PixelOffset = new Vector2(6, 8),
-                AnchorKey = a.Key,
-                HandoffFade = true,
-                Ids = ids
-            }, not);
+                Key = "matter:" + item.Id, Label = item.DisplayName, Blurb = blurb, Level = GraphLevel.Matter,
+                YearsAgo = item.StartYa, EndYearsAgo = Math.Max(0, item.EndYa), Y = GraphStyle.MatterY, Ids = ids, Tier = tier
+            };
+            Anchors.Register(a);
+            LabelSpec label = names.Fine(ctx, new LabelSpec
+            {
+                Text = a.Label, Data = a.Data, Priority = priority, SizePx = tier == 1 ? 15 : 14, Color = tier == 1 ? GraphStyle.Text : Quiet,
+                Align = TextAlignmentOptions.Left, PixelOffset = new Vector2(6, 8), AnchorKey = a.Key, HandoffFade = true, Ids = nameIds
+            }, MatterBodiesLayer.StandsIn(item.Id));
+            placed.Add(new Placed { Anchor = a, Label = label, Size = size });
         }
 
         /// <summary>Text a step back from the names, still easy to read over the fan.</summary>
@@ -683,11 +584,13 @@ namespace Why.Matter
                     Text = name, Data = new Vector3(mark.U, GraphStyle.MatterY, ladder || under ? EpochRho : TickOuter),
                     Priority = first ? 58 : tier == 1 ? 34 : tier == 2 ? 26 : 20, SizePx = first ? EpochPx + 2 : under ? 14 : EpochPx,
                     Color = first ? GraphStyle.Text : Quiet, Align = ladder || under ? TextAlignmentOptions.Right : TextAlignmentOptions.Left,
-                    PixelOffset = ladder ? new Vector2(-10, mark.LabelOffsetY + LadderFoot) : under ? new Vector2(-6, 0) : new Vector2(-2, 17),
+                    PixelOffset = ladder ? new Vector2(-10, mark.LabelOffsetY + LadderFoot) : under ? new Vector2(-6, 0) : e.Id == "moon_impact" ? BesideTheEarth : new Vector2(-2, 17),
                     AnchorKey = a.Key, Ids = a.Ids
                 };
                 bool shown = EpochViews.TryGetValue(e.Id, out string[] views);
                 LabelSpec label = shown ? names.Own(ctx, Label(), views) : null;
+                if (TooMany.Contains(e.Id)) names.Wide(label);
+                if (SaidByCauses.Contains(e.Id)) names.InTour(label);
                 if (ladder)
                 {
                     label ??= names.Fine(ctx, Label(), null, "cosmos");
@@ -701,12 +604,15 @@ namespace Why.Matter
         /// <summary>The ladder begins this far over the axis (px), clear of the axis's own first mark.</summary>
         const float LadderFoot = 42;
 
+        /// <summary>The strike's name stands beside the young Earth that was struck, not over it (px).</summary>
+        static readonly Vector2 BesideTheEarth = new Vector2(28, 9);
+
         /// <summary>Time after the Big Bang for a label, e.g. "10^-36 s", "3 min", "380,000 years".</summary>
         static string SinceBigBang(double years)
         {
             CultureInfo c = CultureInfo.InvariantCulture;
             double seconds = years * 3.15576e7;
-            if (seconds < 0.1) return "10<sup>" + Math.Round(Math.Log10(seconds)).ToString("0", c) + "</sup> s";
+            if (seconds < 0.1) return "10" + SpaceLod.Raised(Math.Round(Math.Log10(seconds)).ToString("0", c)) + " s";
             if (seconds < 120) return seconds.ToString(seconds < 10 ? "0.#" : "0", c) + " s";
             if (seconds < 7200) return (seconds / 60).ToString("0", c) + " min";
             if (seconds < 172800) return (seconds / 3600).ToString("0", c) + " hours";
@@ -720,42 +626,81 @@ namespace Why.Matter
             if (lines == null) return;
             names.ShadeWith(AddMesh, "NamesOfMatter", GraphMaterials.QueueMatter + 2, MatterBodies.NameShade);
 
-            envelopeMat = GraphMaterials.Surface(Ground, 1f, GraphMaterials.QueueMatter, false,
-                EnvelopeRhoFade, EnvelopeNoiseScale);
-            envelopeMat.SetFloat("_EdgeSoft", 0f);
-            envelopeMat.SetFloat("_NoiseContrast", 2f);
-            // the clock ends at 3 o'clock: matter dissolves before the straight human branch
-            GraphMaterials.FadeBeforeHumanBranch(envelopeMat);
-            AddMesh("MatterEnvelope", envelope.ToMesh("MatterEnvelope"), envelopeMat);
-
-            fillMat = GraphMaterials.Surface(Ground, 1f, GraphMaterials.QueueMatter, false, 0f, 3f);
-            // no edge softening: the density profile is continuous across the halves and the bands already
-            fillMat.SetFloat("_EdgeSoft", 0f);
-            GraphMaterials.FadeBeforeHumanBranch(fillMat);
-            AddMesh("MatterBands", fills.ToMesh("MatterBands"), fillMat);
-
-            lineMat = MoteMaterials.Strands(GraphMaterials.QueueMatter + 1);
-            if (lineMat != null)
+            lineMat = Lines("MatterLines", lines, false, 1); // each shell leaves our line where it has already come
+            burstMat = Lines("MatterBurst", burst, false, 2);
+            tickMat = Lines("MatterTicks", ticks, false);
+            strandMat = Lines("MatterStrands", strands, true);
+            fallMat = Lines("MatterFalls", falls, true);
+            bendMat = Lines("MatterBend", bend, true);
+            foreach (Stream stream in streams)
             {
-                lineMat.SetColor("_Color", Strand);
-                lineMat.SetFloat("_Flow", 1.1f);
-                GraphMaterials.FadeBeforeHumanBranch(lineMat);
-                AddMesh("MatterLines", lines.ToMesh("MatterLines"), lineMat);
+                stream.Material = MoteMaterials.Motes(GraphMaterials.QueueMatter + 1);
+                if (stream.Material == null) break;
+                stream.Material.SetFloat("_BySize", 1);
+                stream.Renderer = AddMesh("Stream " + stream.View, stream.Points.ToMesh("Stream " + stream.View), stream.Material);
+                stream.Renderer.enabled = false;
+                stream.Points = null;
             }
 
             Highlighter.SetPersistent("matter", new[] { (Layout.PathIds, LineageGlow) });
-
-            fills = null;
-            envelope = null;
-            lines = null;
+            lines = burst = ticks = strands = falls = bend = null;
         }
 
-        public override void OnFocus(ViewPreset preset) => names.OnFocus(preset);
+        /// <summary>
+        /// A mesh of lines; <paramref name="bySize"/>: their points hold sizes instead of radii; <paramref name="leads"/>: how they grow in the
+        /// opening (0 by their ids, 1 at the very front, 2 out of the Big Bang).
+        /// </summary>
+        Material Lines(string name, LineMeshBuilder builder, bool bySize, float leads = 0)
+        {
+            Material m = MoteMaterials.Strands(GraphMaterials.QueueMatter + 1);
+            if (m == null) return null;
+            m.SetColor("_Color", Strand);
+            m.SetFloat("_Flow", 1.1f);
+            m.SetFloat("_BySize", bySize ? 1 : 0);
+            m.SetFloat("_Leads", leads);
+            GraphMaterials.FadeBeforeHumanBranch(m);
+            AddMesh(name, builder.ToMesh(name), m);
+            return m;
+        }
 
-        /// <summary>Level of detail: the wide envelope recedes when the camera comes close.</summary>
+        public override void OnFocus(ViewPreset preset)
+        {
+            names.OnFocus(preset);
+            SpaceLaw.Head(preset);
+            Place(SpaceLaw.Ahead);
+            // where a narrow screen shows cosmic time, the fall ends under its panels and never reaches the cloud
+            likes = ViewNames.Like(preset);
+            fallHidden = likes == "earth" || ScreenLayout.IsPortrait && likes == "cosmos";
+        }
+
+        /// <summary>The view on the way or here (<see cref="ViewNames.Like"/>).</summary>
+        string likes;
+
+        /// <summary>Sets the anchors on the shells of the law the view is headed for (the tour asks where they will be), and the names where the shells are now.</summary>
+        void Place(SpaceLaw ahead)
+        {
+            foreach (Placed p in placed)
+            {
+                p.Anchor.Rho = ahead.Rho(p.Anchor.U, p.Size);
+                float u = Mathf.Min(p.Anchor.U, ahead.ArcAfter(p.Size, NameSwing));
+                p.Label.Data = new Vector3(Mathf.Max(u, GraphStyle.HandoffFadeStartArc), GraphStyle.MatterY, 0);
+            }
+
+            law = -1;
+        }
+
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
-            if (envelopeMat == null || rig == null) return;
+            if (lineMat == null || rig == null) return;
+            SpaceLaw.Tick();
+            if (watch.Again() is ViewPreset view) OnFocus(view);
+            if (law != SpaceLaw.Version)
+            {
+                law = SpaceLaw.Version;
+                foreach (Placed p in placed) p.Label.Data.z = SpaceLaw.Now.Rho(p.Label.Data.x, p.Size);
+                names.Moved(ctx);
+            }
+
             names.Tick(ctx, rig);
 
             // emphasis: life-focused views dim the red layer, unless the director points at matter
@@ -764,16 +709,32 @@ namespace Why.Matter
             if (root != null && root.CurrentPreset != null) target = root.CurrentPreset.MatterEmphasis;
             if (Layout != null && Highlighter.IsHighlighted(Layout.AllIds)) target = 1f;
             float next = emphasis < 0 ? target : Mathf.MoveTowards(emphasis, target, GraphTime.Delta * EmphasisSpeed);
+            foreach (Stream stream in streams)
+            {
+                if (stream.Renderer == null) continue;
+                float runs = Mathf.MoveTowards(stream.Shown, stream.View == likes && !fallHidden && !GraphReveal.On ? Mathf.InverseLerp(StrandsFrom, 1f, next) : 0, GraphTime.Delta * EmphasisSpeed);
+                if (runs == stream.Shown) continue;
+                stream.Shown = runs;
+                stream.Renderer.enabled = runs > 0;
+                GraphMaterials.SetAlpha(stream.Material, runs);
+            }
 
-            float t = Mathf.InverseLerp(EnvelopeLodNear, EnvelopeLodFar, rig.Pose.Distance);
-            float lod = Mathf.Lerp(EnvelopeAlphaClose, 1f, t * t * (3 - 2 * t));
-            if (Mathf.Abs(lod - envelopeLod) < 0.01f && Mathf.Abs(next - emphasis) < 1e-3f) return;
-            envelopeLod = lod;
+            float clock = SpaceLaw.Now.OnTheClock, falls = Mathf.MoveTowards(fall, fallHidden ? 0 : 1, GraphTime.Delta * EmphasisSpeed);
+            float named = Mathf.MoveTowards(told, GraphReveal.On ? 0 : 1, GraphTime.Delta * EmphasisSpeed);
+            if (Mathf.Abs(next - emphasis) < 1e-3f && clock == onTheClock && falls == fall && named == told) return;
             emphasis = next;
-            GraphMaterials.SetAlpha(envelopeMat, lod * emphasis * EnvelopeShare);
-            GraphMaterials.SetAlpha(fillMat, emphasis * FillShare);
-            // our lineage and the contours dim less: the strands stay readable
-            if (lineMat != null) GraphMaterials.SetAlpha(lineMat, Mathf.Lerp(LineEmphasisFloor, 1f, emphasis));
+            onTheClock = clock;
+            fall = falls;
+            told = named;
+            // our lineage dims less than the shells: it stays readable; the way the Sun's cloud came is not life's story
+            float line = Mathf.Lerp(LineEmphasisFloor, 1f, emphasis);
+            GraphMaterials.SetAlpha(lineMat, line);
+            GraphMaterials.SetAlpha(burstMat, line);
+            GraphMaterials.SetAlpha(tickMat, line * told); // the marks of the epochs come with their names, after the opening
+            float strand = Mathf.InverseLerp(StrandsFrom, 1f, emphasis);
+            GraphMaterials.SetAlpha(strandMat, strand);
+            GraphMaterials.SetAlpha(fallMat, strand * (1 - clock) * fall);
+            GraphMaterials.SetAlpha(bendMat, strand * clock);
         }
 
         static Color32 Tint(float alpha) => new Color32(255, 255, 255, (byte)Mathf.Clamp(alpha * 255f, 0, 255));

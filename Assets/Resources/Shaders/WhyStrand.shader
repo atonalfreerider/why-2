@@ -24,6 +24,8 @@ Shader "Why/Strand"
         _Lost ("Tree: colour of what ended", Color) = (1, 1, 1, 1)
         _Heat ("Tree: colour of a last glow", Color) = (1, 0.3, 0.05, 1)
         _BeatRho ("The beat runs with the radius instead of the id", Float) = 0
+        _BySize ("Radii are sizes (log10 m): the law of space places them", Float) = 0
+        _Leads ("While the graph grows: 1 runs at the very front whatever its highlight id, 2 grows out of the Big Bang in every direction", Float) = 0
     }
 
     SubShader
@@ -47,6 +49,7 @@ Shader "Why/Strand"
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "WhyCommon.hlsl"
+            #include "WhySpace.hlsl"
             #include "WhyTips.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
@@ -65,6 +68,8 @@ Shader "Why/Strand"
                 float4 _Lost;
                 float4 _Heat;
                 float _BeatRho;
+                float _BySize;
+                float _Leads;
             CBUFFER_END
 
             #define WHY_ROOM_MAX 0.6   // LifeLayer.RoomMax
@@ -119,8 +124,18 @@ Shader "Why/Strand"
                 UNITY_SETUP_INSTANCE_ID(v);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
 
+                float swing = 0;
+                if (_BySize > 0.5)
+                {
+                    swing = max(WhySpaceSwing(v.pos.x, v.pos.z), 0);
+                    v.pos.z = WhySpaceReach(swing);
+                    v.prev.z = WhySpaceRho(v.prev.x, v.prev.z);
+                    v.next.z = WhySpaceRho(v.next.x, v.next.z);
+                }
+
                 float sLin;
-                float4 c = TransformWorldToHClip(WhyPlace(v.pos, _Raw, sLin));
+                float3 world = WhyPlace(v.pos, _Raw, sLin);
+                float4 c = TransformWorldToHClip(world);
                 if (c.w < 1e-3) { o.posCS = float4(0, 0, -2, 1); return o; }
                 float4 cp = Near(c, TransformWorldToHClip(WhyPlace(v.prev, _Raw)));
                 float4 cn = Near(c, TransformWorldToHClip(WhyPlace(v.next, _Raw)));
@@ -173,8 +188,12 @@ Shader "Why/Strand"
                 float a = v.color.a * _Alpha * _Color.a * WhyFocusFade(sLin) * others * thin;
                 a *= lerp(1.0, WhyHandoffFade(data.x), _HandoffFade);
                 a *= WhyTip(v.p.w, data.x);
+                if (_BySize > 0.5) a *= WhySpaceThere(world, swing, WhyBaseSigma(data.x, WhyYearsAgo(data.x)));   // it ends with its shell
                 float revealGlow;
-                a *= WhyReveal(data.x, data.z, v.p.w, 0.0, revealGlow);
+                float2 grows = _Leads > 1.5 ? float2(1.0 - length(float2(1.0 - data.x, data.z / _WhyBaseA.y)), 0.0) : data.xz;
+                // a line on a shell grows in step with its rim and ends in the body that rides there, one after another the branches of everything else
+                if (_BySize > 0.5) grows.y = (grows.y * WHY_SPACE_LATE + _WhyReveal.y) / max(_WhyReveal2.x, 1e-3);
+                a *= WhyReveal(grows.x, grows.y, _Leads > 0.5 || _BySize > 0.5 ? 0.0 : v.p.w, 0.0, revealGlow);
                 float3 tint = v.color.rgb * _Color.rgb;
                 if (_Room > 0)
                 {

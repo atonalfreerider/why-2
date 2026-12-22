@@ -128,7 +128,6 @@ namespace Why.Axis
             lines = new LineMeshBuilder(2048);
             high = new LineMeshBuilder(16);
             BuildRing();
-            BuildSeam();
             BuildBeacon(ctx);
             int labelCount = BuildTicks(ctx);
 
@@ -163,16 +162,6 @@ namespace Why.Axis
         }
 
         static double LnAge(float u) => Math.Log(DeepTime.YearsAgo(Math.Max(u, 0)) + RingLogOffset);
-
-        /// <summary>
-        /// A faint vertical post at the Big Bang where time begins, answering the "Now" beacon at the other
-        /// end of the path (a left edge through all three levels in unrolled views of the early universe).
-        /// </summary>
-        void BuildSeam()
-        {
-            lines.AddSegment(new Vector3(1f, AxisY, 0), new Vector3(1f, GraphStyle.HumansY + GraphStyle.SmvHeight, 0),
-                Tint(GraphStyle.AxisDim, 0.6f), 1f, 0, GraphIds.None);
-        }
 
         /// <summary>
         /// The present moment: a white line rising through matter, life and humans (brightening upward),

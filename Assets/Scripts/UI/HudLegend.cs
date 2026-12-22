@@ -530,19 +530,11 @@ namespace Why.UI
 
         void SetSpace(double metres)
         {
-            string text = "One finger's width outward here: <b>" + Distance(metres) + "</b>";
+            string text = "One finger's width here: <b>" + SpaceLod.Length(Math.Log10(metres)) + "</b>";
             spaceText.text = text;
             Vector2 size = HudKit.Measure(spaceText, text, maxTextWidth);
             HudKit.PlaceTopLeft(spaceText.rectTransform, HudKit.Pad, ReadoutPad, size);
             space.sizeDelta = new Vector2(Mathf.Ceil(size.x + 2 * HudKit.Pad), Mathf.Ceil(size.y + 2 * ReadoutPad));
-        }
-
-        /// <summary>"40 m", "900 km", "3 million km", "2 light years", "3 million light years".</summary>
-        static string Distance(double metres)
-        {
-            const double lightYear = 9.4607e15;
-            if (metres >= 0.1 * lightYear) return HudKit.FormatCount(metres / lightYear) + " light years";
-            return metres >= 1000 ? HudKit.FormatCount(metres / 1000) + " km" : HudKit.FormatCount(metres) + " m";
         }
 
         /// <summary>

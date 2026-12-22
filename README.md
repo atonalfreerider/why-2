@@ -15,28 +15,23 @@ cleanly and at every scale, how each thing that happened made the next one possi
 | **Radius** | Relevance to us. The inner track is our own lineage (universe, Milky Way, Sun, Earth, first cells ... great apes, civilizations); everything that split off along the way drifts outward and fades. |
 | **Glow** | Attention: our lineage, famous figures, and whatever the guide is pointing at. |
 
-**Red - matter.** Our home at every scale, nested from the inside out: Earth, the Sun, the Milky Way, the
-Local Group, the Virgo Supercluster and Laniakea, inside the observable universe. The red layer follows
-the real expansion of space (a Lambda-CDM scale factor), so it billows out across the early clock, and
-every nested body grows with it as a contour that splits off smoothly, never in steps. Each region is
-shaded by its real density, so the gaps between the contours read as orders of magnitude - from 3x10^30
-atoms/m^3 in Earth to 2x10^5 between the stars and ~0.3 between the galaxies - and every strand carries
-an icon (sun, spiral galaxy, galaxy group, supercluster, cosmic web ...). The red layer is one continuous scale, so no two of its lines ever cross: a comb of comoving distances from our
-lineage, one cell per order of magnitude, from the trunk (the inner track: a kilometre, the most granular scale) out to
-the observable universe, twenty-three decades in all, like the rings of a logarithmic map of the universe. The comb's
-spacing is the fan's width at each moment, so at the Big Bang every line lies on the trunk; as space inflates (a burst
-at the cusp, then the cosmic scale factor) the comb opens: the outermost lines race outward fastest, and every inner
-cell's growth pushes everything beyond it further out. The scale of space is drawn on it as waves, ten inside ten inside
-ten: wave k is the shell of matter 10^k to 10^(k+1) m from us today, born at the Big Bang and riding outward, and inside
-it the next level cuts it into ten (2..9 x 10^k), then tenths, hundredths and thousandths, finer and finer toward its
-outer crest. Each level opens where its lines are a few pixels apart on screen, with a gold glint where a line opens,
-so the waves always match the scale on screen, and a faint swell runs outward through the decades. Above the key the
-HUD reads the scale at the centre of the screen ("Space here: 1 px² ≈ 10^6.2 m² · waves 10^5.0 m apart", physical metres
-at that moment), by the same rule the waves open by. The bodies' edges are lines in the same comb: until a bound body
-forms its matter rides the expansion, spread over six times its radius, and as the body collapses its edge relaxes
-inward, with the waves of the matter inside it, onto its radius today. Out on the envelope the lines dissolve into
-black. The probe (G) reads real numbers anywhere: metres from us, metres per unit of the graph, the area a pixel
-covers there. Matter dissolves before the human branch.
+**Red - matter.** Space opens inside space. Our own line is always our own place, and as time goes on the picture closes
+in on it: from everything there is at the first light, through the supercluster, the galaxy and the Sun's cloud, to the
+Earth in the moment it forms, and on to a country, a village and one person. A shell of space of one fixed size leaves
+the line when the line has that size and swings outward from then on, exponentially, without a step and without an end,
+so each new shell opens inside a larger one. The swing is our own zooming in, tenfold every 7 degrees of the clock until
+the Earth forms, then every 17. Space itself grows as well, by the measured scale factor (Lambda-CDM): 1,100 times since
+the first light, for everything gravity does not hold together.
+
+The shells are dark and solid, hide what is behind them and are lit along their rims. The eleven whose size we know by
+name are bright (everything we can see, our supercluster, the Milky Way, the stars around us, the Sun's cloud, the Solar
+System, the Sun, the Earth, a country, a village, you); the powers of ten between them show where there is room. Cells,
+nearly square, are woven into them: they ride outward, grow, and split into finer ones the closer one comes, and a light
+runs along time through all shells at once, so nothing is ever still. Each body we came out of stands on the rim of the
+shell of its own size. Point at a shell, a name or a body and it says how wide it is; click it and the camera flies
+there. With the pointer on a shell the key says how much of space a finger's width covers, and the probe (G) reads real
+numbers anywhere: metres from our own place, metres per unit of the graph, the cells there and how wide they are. The
+shells dissolve before the human branch.
 
 **Green - life.** The TimeTree of Life (1610 families) drawn as an expanding set of roots. Branches are
 ordered by food chain with the top predator on the inside track, so the innermost root is the one that
@@ -74,8 +69,8 @@ per region; from close by each opens into a cloud laid out by who follows whom.
 
 | | |
 | --- | --- |
-| ![The cosmic fan](Docs/images/cosmos.jpg) | ![The tree of life](Docs/images/life.jpg) |
-| **The cosmic fan.** Our home bodies expand with the universe, each strand marked with an icon and its density; beneath them the scale grid, one line per order of magnitude of distance from us. | **Life.** The roots of the tree of life, our direct ancestors glowing on the inside track. |
+| ![Space inside space](Docs/images/cosmos.jpg) | ![The tree of life](Docs/images/life.jpg) |
+| **Space inside space.** Every shell opens inside a larger one, from everything we can see down to you; the bodies we came out of stand on the shells of their own size. | **Life.** The roots of the tree of life, our direct ancestors glowing on the inside track. |
 | ![Civilizations](Docs/images/civilizations.jpg) | ![Human footprint](Docs/images/footprint.jpg) |
 | **Civilizations.** Each stream is a people, from west at the foot to east at the top; the wider it runs, the more power it holds. | **Human footprint.** People above the life they farm, above the matter they dig, each against its size today. |
 | ![United States](Docs/images/smv.jpg) | ![Following Isaac Newton](Docs/images/figure.jpg) |

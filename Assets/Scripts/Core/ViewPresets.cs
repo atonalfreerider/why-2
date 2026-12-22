@@ -103,6 +103,14 @@ namespace Why
         public float ScreenDistance;
         public float ScreenTargetY = float.NaN;
 
+        /// <summary>
+        /// A flat landscape screen's own direction, and how far out and at which calendar year it looks (NaN: the authored ones):
+        /// the shells of space are seen into from beside them, where the authored pose, made for a tall screen that looks along time,
+        /// would look along their walls.
+        /// </summary>
+        public float ScreenYawOffset = float.NaN, ScreenPitch = float.NaN, ScreenTargetRho = float.NaN;
+        public double ScreenTargetYear = double.NaN;
+
         /// <summary>The target's height (data units) of a <see cref="PortraitFraming.Narrow"/> view on a portrait screen, whose key stands higher (NaN: <see cref="TargetY"/>).</summary>
         public float NarrowTargetY = float.NaN;
 
@@ -188,6 +196,10 @@ namespace Why
             bool portrait = ScreenLayout.IsPortrait;
             bool flat = !portrait && !Xr.XrSession.Active; // a flat landscape screen (see ScreenDistance)
             float distance = flat && ScreenDistance > 0 ? ScreenDistance : Distance;
+            float yawOffset = flat && !float.IsNaN(ScreenYawOffset) ? ScreenYawOffset : YawOffset;
+            float pitch = flat && !float.IsNaN(ScreenPitch) ? ScreenPitch : Pitch;
+            float targetRho = flat && !float.IsNaN(ScreenTargetRho) ? ScreenTargetRho : TargetRho;
+            double targetYear = flat && !double.IsNaN(ScreenTargetYear) ? ScreenTargetYear : TargetYear;
             float targetY = flat && !float.IsNaN(ScreenTargetY) ? ScreenTargetY
                 : portrait && Portrait == PortraitFraming.Narrow && !float.IsNaN(NarrowTargetY) ? NarrowTargetY : TargetY;
             if (FixedTarget.HasValue)
@@ -212,13 +224,13 @@ namespace Why
                 };
             }
 
-            double targetYearsAgo = double.IsNaN(TargetYear) ? w.FocusYearsAgo : System.Math.Max(DeepTime.NowYear - TargetYear, 1e-6);
+            double targetYearsAgo = double.IsNaN(targetYear) ? w.FocusYearsAgo : System.Math.Max(DeepTime.NowYear - targetYear, 1e-6);
             float u = Polar ? PolarArc : DeepTime.Arc(targetYearsAgo);
-            Vector3 target = GraphWarp.ToWorld(u, targetY, TargetRho, w);
+            Vector3 target = GraphWarp.ToWorld(u, targetY, targetRho, w);
             // look outward from inside the path: past on the left, present on the right
             Vector3 n = GraphWarp.NormalAt(u, w);
-            float yaw = Mathf.Atan2(n.x, n.z) * Mathf.Rad2Deg + YawOffset;
-            CameraPose pose = new CameraPose { Target = target, Yaw = yaw, Pitch = Pitch, Distance = distance };
+            float yaw = Mathf.Atan2(n.x, n.z) * Mathf.Rad2Deg + yawOffset;
+            CameraPose pose = new CameraPose { Target = target, Yaw = yaw, Pitch = pitch, Distance = distance };
             if (!portrait) return pose;
 
             if (Polar) PolarArcPortrait(ref pose);
@@ -381,26 +393,29 @@ namespace Why
                 new ViewPreset
                 {
                     // the whole fan from the axis in the lower third to the horizon at the top: half the usual opening, so that
-                    // every strand runs in frame from the Big Bang to the body it ends in. A flat screen stands far enough back
-                    // that the first moments stacked at the Big Bang's end stand in frame and the Earth's end comes in too; a
-                    // headset, with no frame edge to clear, keeps the authored world size
+                    // every shell runs in frame from where it leaves our line to its horizon. A flat screen stands turned toward the
+                    // Big Bang's end and lower, so that one sees into the shells as they open, and far enough back that the first
+                    // moments stacked at that end stand in frame and the Earth's end comes in too; a headset, with no frame edge to
+                    // clear, keeps the authored world size
                     Id = "cosmos", Title = "Cosmos", Subtitle = "Big Bang to the Sun",
                     Key = KeyCode.Alpha2, YaOld = 13.8e9, YaNew = 4.5e9, LogOffset = 2e8, Length = 12, RhoScale = 0.5f,
-                    TargetRho = 5.2f, TargetY = GraphStyle.MatterY, Pitch = 55, Distance = 10, ScreenDistance = 13
+                    TargetRho = 5.2f, TargetY = GraphStyle.MatterY, Pitch = 55, Distance = 10,
+                    ScreenYawOffset = -26, ScreenPitch = 40, ScreenDistance = 15, ScreenTargetRho = 4.3f, ScreenTargetYear = DeepTime.NowYear - 7.2e9
                 },
                 new ViewPreset
                 {
                     // from the galaxy at the top through the cloud that fell in to the Sun and the Earth over the axis
                     Id = "stars", Title = "Stars", Subtitle = "Galaxy, solar nebula, Sun",
                     YaOld = 4.70e9, YaNew = 4.38e9, LogOffset = 1e7, Length = 10, RhoScale = 0.42f,
-                    TargetRho = 4.1f, TargetY = GraphStyle.MatterY, Pitch = 50, Distance = 8
+                    TargetRho = 4.1f, TargetY = GraphStyle.MatterY, Pitch = 50, Distance = 8, ScreenYawOffset = -38, ScreenPitch = 38, ScreenDistance = 9.2f
                 },
                 new ViewPreset
                 {
                     // the young Earth in the middle, the Sun's strand above it, the axis with the first life below
                     Id = "earth", Title = "Early Earth", Subtitle = "4.6 to 3.5 billion years ago",
                     YaOld = 4.62e9, YaNew = 3.6e9, LogOffset = 1e7, Length = 10, RhoScale = 0.7f,
-                    TargetRho = 2.05f, TargetY = GraphStyle.MatterY, Pitch = 55, Distance = 7
+                    TargetRho = 2.05f, TargetY = GraphStyle.MatterY, Pitch = 55, Distance = 7,
+                    ScreenYawOffset = -40, ScreenPitch = 39, ScreenDistance = 8, ScreenTargetRho = 1.85f
                 },
                 new ViewPreset
                 {

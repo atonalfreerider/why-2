@@ -21,6 +21,9 @@ namespace Why
         /// <summary>The same for names there are hundreds of: only once a few of them fill the screen.</summary>
         public const float VeryClose = 0.14f;
 
+        /// <summary>The names of a new view wait so many seconds while the camera is on its way there: from afar they would lie over one another.</summary>
+        const float OnTheWay = 1.3f;
+
         /// <summary>The placed names are asked for every so many frames: a name that found no room casts no shade.</summary>
         const int LookEvery = 6;
 
@@ -32,7 +35,7 @@ namespace Why
             public string[] Views, Not;
             public string Only;
             public float Near = Close;
-            public bool Here, Barred, Shaded, Watched, Bare, Wide;
+            public bool Here, Barred, Shaded, Watched, Bare, Wide, Tall, InTour, Still;
 
             /// <summary>Where beside its point the last layout put it.</summary>
             public Vector2 At;
@@ -42,8 +45,12 @@ namespace Why
         static readonly List<(LabelSpec spec, Vector2 offset)> Placed = new List<(LabelSpec, Vector2)>(160);
         static int placedAt = -1;
 
+        /// <summary>So far from the view's own pose (degrees; share of its distance) the camera has left it.</summary>
+        const float TurnedAway = 7, MovedAway = 0.2f;
+
         readonly List<Entry> entries = new List<Entry>();
-        float distance = float.MaxValue;
+        float distance = float.MaxValue, since;
+        CameraPose own;
         ViewWatch watch;
         readonly MoteMeshBuilder shading = new MoteMeshBuilder(32);
         Mesh shades;
@@ -51,6 +58,9 @@ namespace Why
         Color32 shade;
         int looked;
         bool redraw;
+
+        /// <summary>False while the camera is still far from the view.</summary>
+        public bool There { get; private set; } = true;
 
         /// <summary>A name of <paramref name="views"/>: there it stands whatever is pointed at, and nowhere else.</summary>
         public LabelSpec Own(GraphContext ctx, LabelSpec label, params string[] views) => Add(ctx, new Entry { Label = label, Views = views });
@@ -88,6 +98,24 @@ namespace Why
             foreach (Entry e in entries) e.Wide |= e.Label == label;
         }
 
+        /// <summary>A name that stands there on a narrow screen only.</summary>
+        public void Tall(LabelSpec label)
+        {
+            foreach (Entry e in entries) e.Tall |= e.Label == label;
+        }
+
+        /// <summary>A name that another part says as well, except in the tour, where that part keeps silent.</summary>
+        public void InTour(LabelSpec label)
+        {
+            foreach (Entry e in entries) e.InTour |= e.Label == label;
+        }
+
+        /// <summary>A name that belongs to the view's own pose: it goes when the camera has left that.</summary>
+        public void Still(LabelSpec label)
+        {
+            foreach (Entry e in entries) e.Still |= e.Label == label;
+        }
+
         /// <summary>The view a preset is treated as: its own, or for a stretch of time the user unrolled the one that covers most of it.</summary>
         public static string Like(ViewPreset preset)
         {
@@ -122,11 +150,15 @@ namespace Why
         {
             if (preset == null) return;
             redraw = true;
-            distance = preset.Pose().Distance;
+            since = 0;
+            There = false;
+            own = preset.Pose();
+            distance = own.Distance;
             string view = Like(preset);
+            bool tour = GraphRoot.Instance != null && GraphRoot.Instance.TourActive;
             foreach (Entry e in entries)
             {
-                e.Here = e.Views != null && Array.IndexOf(e.Views, view) >= 0 && !(e.Wide && ScreenLayout.IsPortrait);
+                e.Here = e.Views != null && Array.IndexOf(e.Views, view) >= 0 && !(ScreenLayout.IsPortrait ? e.Wide : e.Tall) && (tour || !e.InTour);
                 e.Barred = e.Views != null || (e.Not != null && Array.IndexOf(e.Not, view) >= 0) || (e.Only != null && e.Only != view);
             }
         }
@@ -141,13 +173,15 @@ namespace Why
         public void Tick(GraphContext ctx, CameraRig rig)
         {
             if (watch.Again() is ViewPreset view) OnFocus(view);
+            since += GraphTime.Delta;
+            There = rig == null || !rig.Flying || since > OnTheWay;
             float away = rig != null ? rig.Pose.Distance / distance : 1;
-            bool any = Highlighter.HasHighlight, changed = false;
+            bool any = Highlighter.HasHighlight, still = rig == null || Stands(rig.Pose), changed = false;
             for (int i = 0; i < entries.Count; i++)
             {
                 Entry e = entries[i];
                 if (e.Watched) continue;
-                bool show = e.Here || (!e.Barred && (away < e.Near || (any && PointedAt(e.Label.Ids))));
+                bool show = (e.Here && (There || !e.Label.Hidden) && (still || !e.Still)) || (!e.Barred && (away < e.Near || (any && PointedAt(e.Label.Ids))));
                 if (e.Label.Hidden != show) continue;
                 e.Label.Hidden = !show;
                 changed = true;
@@ -158,6 +192,10 @@ namespace Why
             if (++looked >= LookEvery) LookForRoom(ctx);
             if (redraw) DrawShades();
         }
+
+        /// <summary>The camera stands about where the view set it.</summary>
+        bool Stands(CameraPose now) => Mathf.Abs(Mathf.DeltaAngle(now.Yaw, own.Yaw)) < TurnedAway && Mathf.Abs(now.Pitch - own.Pitch) < TurnedAway &&
+            Mathf.Abs(now.Distance / own.Distance - 1) < MovedAway && (now.Target - own.Target).magnitude < MovedAway * own.Distance;
 
         /// <summary>Which names the last layout found room for.</summary>
         void LookForRoom(GraphContext ctx)

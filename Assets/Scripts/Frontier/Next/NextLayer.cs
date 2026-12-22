@@ -22,11 +22,8 @@ namespace Why.Frontier
         /// <summary>Names at the ends of the arms at the first glance; the river itself has one more.</summary>
         const int MostNames = 14, MostNamesUpright = 11;
 
-        /// <summary>Grains of the water, of what could happen, and in the curtain; a phone gets a third.</summary>
-        const int Solid = 58000, Loose = 60000, Dust = 1200, Each = 9000;
-
-        /// <summary>Solid grains to a unit of skin.</summary>
-        const float Crowd = 640;
+        /// <summary>Grains of dust in the curtain; a phone gets a third.</summary>
+        const int Dust = 1200;
 
         const int MostYears = 36;
 
@@ -36,7 +33,7 @@ namespace Why.Frontier
         NextBook book;
         NextGpu gpu;
         NextStreams streams;
-        Material grain, body, line, curtain;
+        Material plate, curtain;
         MeshRenderer flows;
         LabelSystem labels;
         readonly LabelSpec[] names = new LabelSpec[NextBook.MostStrands], years = new LabelSpec[MostYears], tags = new LabelSpec[NextStreams.MostCauses + NextStreams.MostSaid];
@@ -83,18 +80,16 @@ namespace Why.Frontier
             string text = ctx.Text(NextBook.Path);
             if (string.IsNullOrEmpty(text)) return;
             book = NextBook.Load(text, ctx.Shared<FrontierLand>(FrontierLand.SharedKey));
-            NextGpu.Ready();
-            tubes = NextGpu.Bodies();
-            sand = NextGpu.Grains(Solid / part, Loose / part);
+            plates = NextGpu.Plates(part > 1);
             sheet = NextGpu.Veil(Dust / part);
-            small = NextStreams.Grains(Each / part);
+            small = NextStreams.Facets(part > 1);
             ctx.Share(NextBook.SharedKey, book);
         }
 
         /// <summary>The meshes, worked out on the worker thread and let go once they are made.</summary>
-        NextGpu.Form tubes, sand, sheet, small;
+        NextGpu.Form plates, sheet, small;
 
-        /// <summary>A phone gets a third of all grains. (Asked here: the worker thread may not.)</summary>
+        /// <summary>A phone gets coarser plates and a third of the dust. (Asked here: the worker thread may not.)</summary>
         int part = 1;
 
         void Awake() => part = SystemInfo.deviceType == DeviceType.Handheld ? 3 : 1;
@@ -107,21 +102,16 @@ namespace Why.Frontier
             if (NextState.Group == null) return;
             labels = ctx.Labels;
             NextStage.Create(ctx.Root);
-            Mesh round = tubes.Make();
-            Gpu = gpu = new NextGpu(round);
-            grain = new Material(Shader.Find("Why/NxGrain")) { name = "Next grains", renderQueue = 3260 };
-            grain.SetVector("_Crowd", new Vector4(Solid / part, Loose / part, Crowd / part, 0));
-            body = new Material(Shader.Find("Why/NxBody")) { name = "Next bodies", renderQueue = 2100 };
-            line = new Material(body.shader) { name = "Next outlines", renderQueue = 2090 };
-            line.SetFloat("_Grow", 1.3f);
-            line.SetFloat("_Cull", 1);
+            Mesh cut = plates.Make();
+            Gpu = gpu = new NextGpu(cut);
+            plate = new Material(Shader.Find("Why/NxPlate")) { name = "Next plates", renderQueue = 2100 };
+            plate.SetVector("_Counts", NextGpu.Counts(part > 1));
             curtain = new Material(Shader.Find("Why/NxCurtain")) { name = "Next curtain", renderQueue = 3270 };
-            MeshRenderer bodies = AddMesh("Bodies", round, body), lines = AddMesh("Outlines", round, line);
-            MeshRenderer grains = AddMesh("Grains", sand.Make(), grain), veil = AddMesh("Curtain", sheet.Make(), curtain);
+            MeshRenderer solid = AddMesh("Plates", cut, plate), veil = AddMesh("Curtain", sheet.Make(), curtain);
             streams = new NextStreams();
-            flows = AddMesh("Streams", small.Make(), new Material(Shader.Find("Why/NxStream")) { name = "Next streams", renderQueue = 3265 });
-            foreach (MeshRenderer r in new[] { bodies, lines, grains, veil, flows }) r.transform.SetParent(NextStage.Transform, false);
-            tubes = sand = sheet = small = null;
+            flows = AddMesh("Streams", small.Make(), plate);
+            foreach (MeshRenderer r in new[] { solid, veil, flows }) r.transform.SetParent(NextStage.Transform, false);
+            plates = sheet = small = null;
             // whoever asks where an arm runs before the first frame gets a place
             gpu.Write(0, null);
 

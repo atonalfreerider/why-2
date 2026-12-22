@@ -269,6 +269,7 @@ namespace Why.Axis
                     SizePx = st.LabelSize,
                     Color = st.LabelColor,
                     Align = TextAlignmentOptions.Center,
+                    Plate = Behind,
                     // hover tooltip and click-to-focus through the core's dynamic "time:" anchors
                     AnchorKey = "time:" + t.YearsAgo.ToString("R", CultureInfo.InvariantCulture),
                     Fallbacks = new Vector2[1] // set with the offset in PlaceLabel
@@ -280,6 +281,9 @@ namespace Why.Axis
 
             return labelCount;
         }
+
+        /// <summary>The dark ground of a year: the arcs of the causes run behind it, not through its figures.</summary>
+        static readonly Color Behind = new Color(0.008f, 0.009f, 0.013f, 0.82f);
 
         static TickStyle Style(TickClass c)
         {

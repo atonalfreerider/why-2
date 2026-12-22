@@ -605,11 +605,11 @@ namespace Why.Causes
             }
             else if (OnClock(captionOf))
             {
-                // a view close to the ring, the clock's middle under the bar: at the light, on the inside
+                // a view close to the ring, the clock's middle under the bar: at the light, on the inside, past the dates
                 Vector2 toward = layer.InsideOnScreen(captionOf);
                 float most = Mathf.Max(Mathf.Abs(toward.x), Mathf.Abs(toward.y), 1e-3f);
                 caption.pivot = new Vector2(0.5f - 0.5f * toward.x / most, 0.5f - 0.5f * toward.y / most);
-                caption.anchoredPosition = layer.ScreenOf(captionOf) / UiFactory.CanvasScale + toward * 44f;
+                caption.anchoredPosition = layer.ScreenOf(captionOf) / UiFactory.CanvasScale + toward * 86f;
             }
             else
             {

@@ -1,0 +1,19 @@
+# The agents of a mind (order S7): the errands of the small splinters, their words and where they come from.
+A0map view=frontier wait=1
+A1nurse mode=why person=hospital-nurse agents=1 wait=9
+A2film mode=why film=40,.25 wait=.2
+A3nurseFuture door=future wait=7
+A4nurseSeen door=attention wait=7
+A5pay door=people agentword=3 wait=8
+A6payCard agentcard=1 wait=3
+
+B0map view=frontier wait=1
+B1teacher mode=why person=school-teacher agents=1 wait=12
+B2teacherFuture door=future wait=7
+B3software person=none person=software-engineer door=people agents=1 wait=11
+B4madeOnce output=made-once wait=8
+
+@1080x2160
+P0map view=frontier wait=1
+P1nurse mode=why person=hospital-nurse agents=1 wait=10
+P2nurseFuture door=future wait=7

@@ -119,6 +119,9 @@ namespace Why.Frontier
         /// <summary>When a post was sent last.</summary>
         public static float PostedAt { get; private set; } = -100;
 
+        /// <summary>Agents go out from their mind (<see cref="PersonAgents"/>).</summary>
+        public static bool Agents { get; private set; }
+
         /// <summary>The field of all kinds of work is open to choose from: another work, or beside whom.</summary>
         public static bool Choosing { get; private set; }
 
@@ -159,7 +162,7 @@ namespace Why.Frontier
         {
             if (Self == null) return;
             Self = Beside = Held = null;
-            Choosing = false;
+            Choosing = Agents = false;
             Touched = -1;
             Version++;
             Opened?.Invoke();
@@ -215,6 +218,14 @@ namespace Why.Frontier
             Say();
         }
 
+        /// <summary>Sends the agents out, or calls them back. What may come does not move by it: nobody has counted a life with them.</summary>
+        public static void SetAgents(bool on)
+        {
+            if (Agents == on) return;
+            Agents = on;
+            Say();
+        }
+
         public static void Output(int i, bool on)
         {
             if (Self == null || i < 0 || i >= Self.Does.Length) return;
@@ -236,6 +247,7 @@ namespace Why.Frontier
             }
 
             Self.Usual(Net);
+            Agents = false;
             Say();
         }
 
@@ -255,7 +267,7 @@ namespace Why.Frontier
         {
             Net = null;
             Self = Beside = Held = null;
-            Choosing = ChoosingBeside = false;
+            Choosing = ChoosingBeside = Agents = false;
             Touched = -1;
             TouchedAt = PostedAt = -100;
             Version = 0;

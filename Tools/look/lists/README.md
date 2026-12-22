@@ -6,6 +6,7 @@ What the words in a line mean: `Docs/FRONTIER.md`, section "Testing". Groups div
 | --- | --- |
 | `tree.txt` | Every way to look at the Tree: the five questions, the seven years, stops, moats, laws, pushes, futures, people. |
 | `present.txt` | Everything the present can show, on the desktop and on a phone held upright. Eight runs of the app at once. |
+| `agents.txt` | The agents of a person's mind: a nurse, a teacher and a software engineer, a film of ten seconds, the words and a card, and the phone. |
 | `hands.txt` | What a hand does: the arrival, the walk of thirteen stops, the sheets, search and Tab, and the menu of the headset. |
 | `clock.txt` | The views of the clock, on the desktop and on a phone held upright. |
 | `ways-out.txt` | From a person, a moat, a stop or a future straight to another and back out: here a stage stayed empty or black before. |

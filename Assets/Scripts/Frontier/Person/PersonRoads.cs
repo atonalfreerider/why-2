@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -33,7 +34,7 @@ namespace Why.Frontier
         /// <summary>From which road each leaves, how far ahead, and how far to the side of it its far end lies (+x is the near side of the picture).</summary>
         static readonly int[] parent = { -1, Main, Main, Main };
 
-        static readonly float[] fork = { 0, 0.82f, 0.82f, 0.40f }, aside = { 0, -0.38f, -0.70f, 0.66f };
+        static readonly float[] fork = { 0, 0.82f, 0.82f, 0.40f }, aside = { 0, -0.24f, -0.42f, 0.66f };
 
         /// <summary>Metres ahead of the start at which a knot lies.</summary>
         public static float Ahead(int k) => PersonLaw.Ahead(PersonLives.KnotYear[k]) - PersonLaw.Ahead(0);
@@ -125,10 +126,10 @@ namespace Why.Frontier
                 Smooth(famous[w]);
             }
 
-            // a road that leads up or down is seen to do so
+            // a road that leads up or down is seen to do so; but none so steep that nobody could walk it
             float level = Value(high[Main], Far);
-            top[Up] = Mathf.Clamp(top[Up], level + 0.38f, level + 0.46f);
-            top[Steep] = Mathf.Clamp(top[Steep], level + 0.74f, level + 0.82f);
+            top[Up] = Mathf.Clamp(top[Up], level + 0.20f, level + 0.26f);
+            top[Steep] = Mathf.Clamp(top[Steep], level + 0.46f, level + 0.54f);
             top[Sinks] = Mathf.Min(top[Sinks], level - 0.48f);
 
             Array.Clear(Table, 0, Table.Length);
@@ -152,7 +153,8 @@ namespace Why.Frontier
             {
                 float z = Ahead(barKnot[i]) - (i == 2 ? 0.02f : 0);
                 At(Main, z, out Vector3 p, out float half);
-                Bars[i] = new Vector4(p.x - half - 0.02f, p.x + half + 0.085f, z, p.y - 0.040f);
+                // it stands out on the near side only, where its year is written: on both sides the road looked like a ladder
+                Bars[i] = new Vector4(p.x, p.x + half + 0.085f, z, p.y - 0.040f);
             }
         }
 
@@ -174,10 +176,10 @@ namespace Why.Frontier
             return Mathf.Lerp(a[k], a[k + 1], Mathf.InverseLerp(Ahead(k), Ahead(k + 1), z));
         }
 
-        /// <summary>A climb that begins round and then goes on evenly: a road that keeps climbing.</summary>
+        /// <summary>A climb that begins round and then goes on evenly: a ramp.</summary>
         static float Ramp(float t)
         {
-            const float a = 0.35f;
+            const float a = 0.6f;
             t = Mathf.Clamp01(t);
             return (t < a ? t * t / (2 * a) : t - a / 2) / (1 - a / 2);
         }
@@ -195,6 +197,8 @@ namespace Why.Frontier
             int p = parent[w];
             At(p, z, out Vector3 on, out float broad);
             At(p, Far, out Vector3 end, out _);
+            // the one that sinks keeps the body of a road: never under a third of the breadth of the one it leaves
+            if (w == Sinks) half = Mathf.Max(half, broad / 3f);
             float t = Mathf.Clamp01((z - fork[w]) / (Far - fork[w])), side = Mathf.Sign(aside[w]);
             // it leaves from inside the edge of the one it comes from and goes out from there, without a corner
             float inside = side * Mathf.Max(0, broad - half), e = Mathf.SmoothStep(0, 1, t / 0.85f);
@@ -211,18 +215,24 @@ namespace Why.Frontier
 
         static Vector3 Across(Vector3 way) => Vector3.Cross(Vector3.up, way).normalized;
 
-        /// <summary>The plates of one road, one behind the other: on the broad one a finger apart at first and further and looser the further ahead; on the others whole.</summary>
+        /// <summary>
+        /// The plates of one road, one behind the other. The broad one is one road all the way: the joints are never more than a tenth of a plate,
+        /// past the tenth year its plates tilt a little, and only the last two have fallen into loose shards. The others are whole.
+        /// </summary>
         void Plates(int w)
         {
             float z = w == Main ? 0.105f : fork[w] + 0.06f;
             bool broad = w == Main;
-            for (int n = 0; n < Per && z < Far - 0.01f; n++)
+            int laid = 0;
+            float tenth = Ahead(TenthYear), end = broad ? Far - 2 * Last : Far;
+            for (int n = 0; n < Per && z < end - 0.01f; n++)
             {
-                float far = z / Far, long_ = broad ? Mathf.Lerp(0.21f, 0.17f, far) : Mathf.Lerp(0.14f, 0.11f, far);
+                // further off the plates are longer, so that they do not shrink into the rungs of a ladder
+                float far = z / Far, long_ = broad ? Mathf.Lerp(0.20f, 0.29f, Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.2f, 0.75f, far))) : Mathf.Lerp(0.14f, 0.11f, far);
                 // as long along the road itself, however steep it is
                 float stretch = 1f / Mathf.Max(0.2f, Toward(w, z + 0.05f).z), z1 = z + long_ / stretch;
-                if (Far - z1 < 0.5f * long_ / stretch) z1 = Far;
-                z1 = Mathf.Min(z1, Far);
+                if (end - z1 < 0.5f * long_ / stretch) z1 = end;
+                z1 = Mathf.Min(z1, end);
                 // the places to choose on it keep their room
                 bool skip = false;
                 for (int c = 1; c < Ways; c++)
@@ -244,8 +254,8 @@ namespace Why.Frontier
                     continue;
                 }
 
-                float loose = broad ? Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.30f, 1.0f, far)) : 0;
-                float gap = broad ? Mathf.Lerp(0.014f, 0.052f, Mathf.SmoothStep(0, 1, far)) : 0.0016f;
+                float loose = broad ? Mathf.SmoothStep(0, 1, Mathf.InverseLerp(tenth - 0.3f, Far, z)) : 0;
+                float gap = broad ? long_ * Mathf.Lerp(0.055f, 0.095f, far) : w == Sinks ? 0.008f : 0.0016f;
                 float g = 0.5f * gap / stretch;
                 At(w, z + g, out Vector3 p0, out float h0);
                 At(w, z1 - g, out Vector3 p1, out float h1);
@@ -253,22 +263,77 @@ namespace Why.Frontier
                 int col = w * Per + n;
                 if (loose > 0)
                 {
-                    float roll = (PersonLaw.Chance(col, 41) - 0.5f) * 24 * loose, nod = (PersonLaw.Chance(col, 42) - 0.5f) * 0.05f * loose;
-                    Vector3 off = new Vector3((PersonLaw.Chance(col, 43) - 0.5f) * 0.05f * loose, (PersonLaw.Chance(col, 44) - 0.5f) * 0.045f * loose, 0);
+                    float roll = (PersonLaw.Chance(col, 41) - 0.5f) * 12 * loose, nod = (PersonLaw.Chance(col, 42) - 0.5f) * 0.022f * loose;
+                    Vector3 off = new Vector3((PersonLaw.Chance(col, 43) - 0.5f) * 0.024f * loose, (PersonLaw.Chance(col, 44) - 0.5f) * 0.018f * loose, 0);
                     Quaternion q = Quaternion.AngleAxis(roll, (p1 - p0).normalized);
                     s0 = q * s0;
                     s1 = q * s1;
                     p0 += off + Vector3.down * nod;
                     p1 += off + Vector3.up * nod;
-                    float less = 0.14f * loose;
-                    h0 *= 1 - less;
-                    h1 *= 1 - less;
                 }
 
-                Put(col, p0, p1, h0, h1, s0, s1, broad ? Thick : Thin, broad ? 1 : 2, w, 0.5f * (z + z1));
+                // the one that sinks is a road too, with a body: not a ribbon that hangs down
+                Put(col, p0, p1, h0, h1, s0, s1, broad ? Thick * Mathf.Lerp(1, 0.8f, loose) : w == Sinks ? Thick * 1.5f : Thin, broad ? 1 : 2, w, 0.5f * (z + z1));
                 z = z1;
+                laid = n + 1;
+            }
+
+            if (!broad) return;
+            // the two that close it, short ones, which then come apart
+            for (int i = 0; i < 2; i++)
+            {
+                float a = end + i * Last + 0.006f, b = end + (i + 1) * Last - 0.006f;
+                At(w, a, out Vector3 p0, out float h0);
+                At(w, b, out Vector3 p1, out float h1);
+                Put(w * Per + laid + i, p0, p1, h0, h1, Across(Toward(w, a)), Across(Toward(w, b)), Thick * 0.8f, 1, w, 0.5f * (a + b));
+            }
+
+            Shatter(laid + 2);
+        }
+
+        /// <summary>How long one of the last two plates of the broad road is.</summary>
+        const float Last = 0.17f;
+
+        /// <summary>
+        /// The last two plates of the broad road have come apart: each into three shards that lie where the plate lay, a little turned, a little
+        /// apart. The first piece takes the plate's column, the others the ones after the last plate. Each: from where to where along the plate,
+        /// how far to the side its middle lies, half its breadth at both ends (all in parts of the plate), degrees turned about the upright and
+        /// about its own length, metres lifted.
+        /// </summary>
+        void Shatter(int laid)
+        {
+            int next = laid;
+            for (int i = 0; i < 2 && laid >= 3; i++)
+            {
+                int col = laid - 2 + i;
+                Vector3 p0 = Table[col], p1 = Table[Columns + col], s0 = Table[2 * Columns + col], s1 = Table[3 * Columns + col];
+                float h = 0.5f * (Table[col].w + Table[Columns + col].w), thick = Table[2 * Columns + col].w, mid = Table[4 * Columns + col].w;
+                Vector3 way = p1 - p0, side = (s0 + s1).normalized, up = Vector3.Cross(way, side).normalized;
+                Vector4 was = Table[4 * Columns + col];
+                for (int k = 0; k < 3; k++)
+                {
+                    float[] c = shards[3 * i + k];
+                    int to = k == 0 ? col : next++;
+                    Vector3 middle = p0 + way * (0.5f * (c[0] + c[1])) + side * (c[2] * h) + up * c[7];
+                    Quaternion q = Quaternion.AngleAxis(c[5], up) * Quaternion.AngleAxis(c[6], way.normalized);
+                    Vector3 half = q * way * (0.5f * (c[1] - c[0])), across = q * side;
+                    Put(to, middle - half, middle + half, h * c[3], h * c[4], across, across, thick, 1, Main, Mathf.Min(Far - 0.02f, mid + way.z * (0.5f * (c[0] + c[1]) - 0.5f)));
+                    // pieces of one plate are of one stuff
+                    Table[4 * Columns + to] = new Vector4(was.x, was.y, Table[4 * Columns + to].z, Table[4 * Columns + to].w);
+                }
             }
         }
+
+        // the second last has only cracked; the last lies in pieces
+        static readonly float[][] shards =
+        {
+            new[] { 0.00f, 1.00f, -0.50f, 0.55f, 0.43f, 2f, -5f, 0.000f },
+            new[] { 0.00f, 0.60f, 0.54f, 0.42f, 0.34f, -4f, 6f, -0.006f },
+            new[] { 0.70f, 1.04f, 0.50f, 0.26f, 0.48f, 7f, -9f, 0.008f },
+            new[] { 0.10f, 0.74f, -0.50f, 0.50f, 0.26f, 10f, 9f, 0.008f },
+            new[] { 0.14f, 1.10f, 0.50f, 0.20f, 0.44f, -12f, -12f, -0.008f },
+            new[] { 0.82f, 1.18f, -0.34f, 0.36f, 0.10f, 18f, 14f, 0.014f }
+        };
 
         /// <summary>The place to choose where one road leaves another: a larger plate on the one, turned a little toward both.</summary>
         void Choice(int w)
@@ -450,17 +515,23 @@ namespace Why.Frontier
             return true;
         }
 
-        /// <summary>Half the breadth, height and near end of the first plate: the beams from the hands hold it.</summary>
+        /// <summary>Half the breadth, height and near end of the first plate: the small plates from the hands grow into it.</summary>
         public Vector4 Hold => new Vector4(Table[Choices].w, Table[Choices].y, Table[Choices].z, 0);
 
         // ---------------------------------------------------------------- the slabs, made once
 
-        /// <summary>What a vertex belongs to (PnRoad.shader): a plate of a road; a bar across; a beam from a hand; the light under the walker; the shard that flies from the brow; from 10 on the parts of the walker.</summary>
-        const int Plate = 0, Bar = 1, Strut = 3, Trail = 4, Halo = 5, Shard = 6, Walker = 10;
+        /// <summary>What a vertex belongs to (PnRoad.shader): a plate of a road; a bar across; the light under the walker and behind the flying shard; that shard; a small plate between a palm and the road; the walker.</summary>
+        const int Plate = 0, Bar = 1, Trail = 4, Halo = 5, Shard = 6, Palm = 7, Walker = 10;
+
+        /// <summary>Small plates from each open hand to the first plate.</summary>
+        public const int Palms = 3;
 
         sealed class Cut
         {
             public readonly List<Vector3> at = new List<Vector3>(), corner = new List<Vector3>(), turns = new List<Vector3>();
+
+            /// <summary>Of the walker only: where a corner is at four moments of a stride.</summary>
+            public readonly List<Vector3>[] stride = { new List<Vector3>(), new List<Vector3>(), new List<Vector3>(), new List<Vector3>() };
             public readonly List<Vector4> what = new List<Vector4>(), shift = new List<Vector4>();
             public readonly List<int> index = new List<int>();
 
@@ -479,6 +550,7 @@ namespace Why.Frontier
                     what.Add(w);
                     turns.Add(turn);
                     index.Add(n + i);
+                    foreach (List<Vector3> key in stride) key.Add(default);
                 }
 
                 corner.Add(new Vector3(1, 0, 0));
@@ -500,6 +572,7 @@ namespace Why.Frontier
                 m.SetUVs(1, corner);
                 m.SetUVs(2, turns);
                 m.SetUVs(3, shift);
+                for (int i = 0; i < 4; i++) m.SetUVs(4 + i, stride[i]);
                 m.SetTriangles(index, 0, false);
                 m.bounds = new Bounds(new Vector3(0, 0.5f, 1.5f), new Vector3(12, 12, 12));
                 m.UploadMeshData(true);
@@ -545,95 +618,72 @@ namespace Why.Frontier
             for (int i = 1; i < 7; i++) cut.Tri(new Vector4(w.x, w.y, 0.1f, w.w), P(0, 2), P(i, 2), P(i + 1, 2), Vector3.zero, S(0, 1.6f), S(i, 1.6f), S(i + 1, 1.6f));
         }
 
-        /// <summary>Everything solid: the plates of every road there could be, the shard, the bars across and the figure that walks.</summary>
-        public static Mesh Solid(bool phone)
+        /// <summary>
+        /// Everything solid: the plates of every road there could be, the shard, the small plates at the palms, the bars across and the figure that
+        /// walks. bodies: the file of the cut bodies (Tools/frontier/person_bodies.py), whose small walking one it is.
+        /// </summary>
+        public static Mesh Solid(bool phone, byte[] bodies)
         {
             Cut cut = new Cut();
             for (int col = 0; col < Columns; col++) Slab(cut, new Vector4(col, 0, 0, Plate), !phone);
             Slab(cut, new Vector4(0, 0, 0, Shard), !phone);
             for (int i = 0; i < 3; i++) Slab(cut, new Vector4(i, 0, 0, Bar), false);
-            Figure(cut);
+            for (int i = 0; i < 2 * Palms; i++) Slab(cut, new Vector4(i, 0, 0, Palm), !phone);
+            if (bodies != null) Figure(cut, bodies);
             return cut.Mesh("PersonRoads");
         }
 
-        /// <summary>One ring of a body: its height, half breadth and half depth, and how far forward its middle lies; metres of a figure one metre high.</summary>
-        readonly struct Ring
+        sealed class Head
         {
-            public readonly float Y, X, Z, Forward;
-
-            public Ring(float y, float x, float z, float forward = 0)
-            {
-                Y = y;
-                X = x;
-                Z = z;
-                Forward = forward;
-            }
+            public float[][] box;
+            public Dictionary<string, Part> arrays;
         }
 
-        /// <summary>A closed body of flat faces through rings, closed by a point at each end; each facet of a colour by its height (0 matter, 1 life, 2 mind), by lot where two meet.</summary>
-        static void Loft(Cut cut, int part, int sides, float across, params Ring[] rings)
+        sealed class Part
         {
-            Vector3 Point(int ring, int i)
-            {
-                Ring r = rings[ring];
-                float a = (i + 0.5f + 0.35f * (ring % 2)) * Mathf.PI * 2 / sides;
-                return new Vector3(across + Mathf.Sin(a) * r.X, r.Y, r.Forward + Mathf.Cos(a) * r.Z);
-            }
-
-            int facet = 0;
-            void Face(Vector3 a, Vector3 b, Vector3 c, Vector3 turn)
-            {
-                float y = (a.y + b.y + c.y) / 3, lot = PersonLaw.Chance(part * 97 + facet++, 47);
-                // no line, no belt: each facet takes one of the two by lot, the chance changing with the height
-                int tier = part == 1 && sides == 4 ? 3 : part == 1 || part >= 6 ? 2 : part >= 2 ? (y > 0.47f + (lot - 0.5f) * 0.10f ? 1 : 0)
-                    : y > 0.825f + (lot - 0.5f) * 0.07f ? 2 : y < 0.53f + (lot - 0.5f) * 0.12f ? 0 : 1;
-                cut.Tri(new Vector4(tier, 0, PersonLaw.Chance(part * 53 + facet, 48), Walker + part), a, b, c, turn);
-            }
-
-            for (int k = 0; k + 1 < rings.Length; k++)
-            {
-                for (int i = 0; i < sides; i++)
-                {
-                    Vector3 a = Point(k, i), b = Point(k, i + 1), c = Point(k + 1, i + 1), d = Point(k + 1, i);
-                    Face(a, b, c, new Vector3(0.45f, 0.06f, 0.2f));
-                    Face(a, c, d, new Vector3(0.2f, 0.45f, 0.06f));
-                }
-            }
-
-            Ring low = rings[0], last = rings[rings.Length - 1];
-            for (int i = 0; i < sides; i++)
-            {
-                Face(new Vector3(across, low.Y - 0.012f, low.Forward), Point(0, i + 1), Point(0, i), new Vector3(0.2f, 0, 0));
-                Face(new Vector3(across, last.Y + 0.012f, last.Forward), Point(rings.Length - 1, i), Point(rings.Length - 1, i + 1), new Vector3(0.2f, 0, 0));
-            }
+            public int[] shape;
+            public int at;
         }
 
         /// <summary>
-        /// The same person small, cut as they are: hips, waist, shoulders, a head of few faces, legs and arms that bend. Parts: 0 trunk, 1 head,
-        /// 2 and 3 thighs, 4 and 5 shins with feet, 6 and 7 upper arms, 8 and 9 forearms with hands.
+        /// The same person small, cut as they are (net 4 of the file): standing, and at four moments of a stride, between which the shader
+        /// glides. A vertex: metres of a figure one metre high; in what: the facet's tier, 1 on the head, a chance of its own.
         /// </summary>
-        static void Figure(Cut cut)
+        static void Figure(Cut cut, byte[] file)
         {
-            Loft(cut, 0, 7, 0, new Ring(0.475f, 0.078f, 0.052f), new Ring(0.535f, 0.092f, 0.058f), new Ring(0.615f, 0.064f, 0.045f), new Ring(0.74f, 0.112f, 0.070f),
-                new Ring(0.805f, 0.128f, 0.058f), new Ring(0.845f, 0.050f, 0.040f));
-            Loft(cut, 1, 7, 0, new Ring(0.858f, 0.026f, 0.028f, 0.004f), new Ring(0.892f, 0.056f, 0.062f, 0.012f), new Ring(0.950f, 0.064f, 0.072f, 0.004f), new Ring(0.992f, 0.040f, 0.048f, -0.006f));
-            // the face, a pale wedge at the front (the one part of four sides): it shows which way the head looks
-            Loft(cut, 1, 4, 0, new Ring(0.895f, 0.022f, 0.014f, 0.070f), new Ring(0.940f, 0.038f, 0.026f, 0.076f), new Ring(0.972f, 0.024f, 0.012f, 0.052f));
-            for (int side = 0; side < 2; side++)
+            int length = BitConverter.ToInt32(file, 0), start = 4 + length;
+            Head head = JsonConvert.DeserializeObject<Head>(System.Text.Encoding.UTF8.GetString(file, 4, length));
+            if (!head.arrays.TryGetValue("cutPos4", out Part p)) return;
+            Part t = head.arrays["cutTri4"], f = head.arrays["cutFacet4"], r = head.arrays["cutRidge4"];
+            Vector3 low = new Vector3(head.box[0][0], head.box[0][1], head.box[0][2]), size = (new Vector3(head.box[1][0], head.box[1][1], head.box[1][2]) - low) / 65535f;
+            const float high = 1.75f;
+            Vector3 Point(int key, int corner)
             {
-                float x = side == 0 ? -0.052f : 0.052f, a = side == 0 ? -0.146f : 0.146f;
-                Loft(cut, 2 + side, 5, x, new Ring(0.28f, 0.031f, 0.034f), new Ring(0.40f, 0.042f, 0.044f), new Ring(0.505f, 0.047f, 0.050f));
-                Loft(cut, 4 + side, 5, x, new Ring(0.010f, 0.026f, 0.062f, 0.028f), new Ring(0.050f, 0.022f, 0.028f), new Ring(0.19f, 0.034f, 0.038f), new Ring(0.268f, 0.028f, 0.031f));
-                Loft(cut, 6 + side, 5, a, new Ring(0.645f, 0.024f, 0.025f), new Ring(0.715f, 0.030f, 0.031f), new Ring(0.800f, 0.036f, 0.038f));
-                Loft(cut, 8 + side, 5, a, new Ring(0.448f, 0.012f, 0.022f, 0.004f), new Ring(0.495f, 0.017f, 0.027f), new Ring(0.56f, 0.027f, 0.028f), new Ring(0.638f, 0.022f, 0.023f));
+                int a = start + p.at + 6 * (key * p.shape[1] + corner);
+                return new Vector3(low.x + size.x * BitConverter.ToUInt16(file, a), low.y + size.y * BitConverter.ToUInt16(file, a + 2), low.z + size.z * BitConverter.ToUInt16(file, a + 4)) / high;
+            }
+
+            for (int i = 0; i < t.shape[0]; i++)
+            {
+                int what = file[start + f.at + 2 * i];
+                Vector3 turn = new Vector3(file[start + r.at + 3 * i], file[start + r.at + 3 * i + 1], file[start + r.at + 3 * i + 2]) / 255f;
+                Vector4 w = new Vector4(what & 3, (what & 4) != 0 ? 1 : 0, PersonLaw.Chance(i, 48), Walker);
+                int n = cut.at.Count;
+                int a = BitConverter.ToUInt16(file, start + t.at + 6 * i), b = BitConverter.ToUInt16(file, start + t.at + 6 * i + 2), c = BitConverter.ToUInt16(file, start + t.at + 6 * i + 4);
+                cut.Tri(w, Point(0, a), Point(0, b), Point(0, c), turn);
+                for (int key = 0; key < 4; key++)
+                {
+                    cut.stride[key][n] = Point(key + 1, a);
+                    cut.stride[key][n + 1] = Point(key + 1, b);
+                    cut.stride[key][n + 2] = Point(key + 1, c);
+                }
             }
         }
 
-        /// <summary>Everything that is only light: the two beams from the open hands that hold the first plate, the way the shard has come, and the light under the walker.</summary>
+        /// <summary>Everything that is only light: the way the shard has come, and the light under the walker.</summary>
         public static Mesh Light()
         {
             Cut cut = new Cut();
-            for (int hand = 0; hand < 2; hand++) cut.Quad(new Vector4(hand, 0, 0, Strut), new Vector3(-1, 0, 0), new Vector3(1, 0, 0), new Vector3(1, 1, 0), new Vector3(-1, 1, 0), 0, 0, 0, 0);
             // the way the shard has come, a fading line of light from the brow
             const int pieces = 6;
             for (int i = 0; i < pieces; i++)

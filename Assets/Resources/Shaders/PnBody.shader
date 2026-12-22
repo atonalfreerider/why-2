@@ -142,6 +142,14 @@ Shader "Why/PnBody"
                     float near = hand ? 0.5 : 1;      // one's own arm is near the eye
                     off = head ? 0.010 + 0.003 * sin(6.2831853 * (PnRun(0.19) + chance2)) : 0.022 + 0.012 * chance + 0.006 * sin(6.2831853 * (PnRun(0.19) + chance2));
                     off *= near;
+                    // on somebody who lies the plates lie flat: tilted they stood up from the chest like spikes
+                    float lies = hand ? 0 : smoothstep(0.50, 0.30, middle.y);
+                    if (lies > 0)
+                    {
+                        float3 flat_ = (k == 0 ? p[0] : k == 1 ? p[1] : p[2]) - middle;
+                        c = lerp(c, flat_ * 0.90, lies);
+                        off = lerp(off, 0.008, lies);
+                    }
                     turns = max(turns * 0.3, 0.55);
                 }
 

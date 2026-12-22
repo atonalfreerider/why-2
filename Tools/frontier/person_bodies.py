@@ -10,6 +10,7 @@ on their back, one knee up. What it writes,
 for the nets 0 (the one in front), 1 (farther off), 2 (far away) and 3 (the child):
 
   cutPos    poses x corners x 3   places in the box of the header
+                                  (net 4, the small one that walks a road ahead: standing, then four moments of a stride)
   cutTri    facets x 3            corners, turned so that the facet looks outward
   cutFacet  facets x 2            what it is (0 matter: legs and feet, 1 life: trunk, 2 mind: head, arms, hands; 4 added: glass; 8 added:
                                   stands off and breathes; 16 added: a plate has left it and it lies in shadow), how far down the way from the head into the fingers it lies (255: not on that way)
@@ -578,6 +579,79 @@ def stick(net, start, end, normal, thick, parts, bend, path):
     net.cap(rings[0][::-1], start - d * (0.3 * thick), MIND, path=path)
 
 
+# ---------------------------------------------------------------------------------------------------------------- the small one that walks
+
+def turned(q, pivot, angle):
+    """q turned about an axis to the side through pivot: what hangs below swings forward (+z) for a positive angle."""
+    v = np.asarray(q, float) - pivot
+    c, s = np.cos(angle), np.sin(angle)
+    return pivot + np.array([v[0], v[1] * c + v[2] * s, v[2] * c - v[1] * s]) if v.ndim == 1 else pivot + np.stack([v[:, 0], v[:, 1] * c + v[:, 2] * s, v[:, 2] * c - v[:, 1] * s], 1)
+
+
+def striding(stand, phase):
+    """The standing skeleton at one moment of a step: the legs swing about the hips and bend at the knees, the arms swing against them. The left
+    leg comes through at phase 0 and lies ahead at a quarter turn; the right one half a turn later. The lower foot is put on the ground."""
+    s = dict(stand)
+    feet = []
+    soles = []
+    for h, sd in ((0, 'L'), (1, 'R')):
+        at = phase + h * np.pi
+        thigh = 0.40 * np.sin(at)
+        shin = thigh - 0.06 - 0.85 * max(0.0, np.cos(at)) ** 1.5
+        sole = thigh - (thigh - shin) * 0.6
+        hip, knee, ankle = stand['hip' + sd], stand['knee' + sd], stand['ankle' + sd]
+        k = turned(knee, hip, thigh)
+        a = k + turned(ankle - knee, 0.0, shin)
+        s['knee' + sd], s['ankle' + sd] = k, a
+        foot = lambda q, f=stand['feet'][h], a=a, was=ankle, sole=sole: a + turned(np.asarray(f(q), float) - was, 0.0, sole)
+        feet.append(foot)
+        x = -0.124 if h == 0 else 0.124
+        soles += [foot([x, 0.006, -0.038]), foot([x, 0.006, 0.172])]
+        # the arm swings against the leg of its side, the elbow a little bent
+        swing = -0.34 * np.sin(at)
+        bent = 0.28 + 0.22 * max(0.0, -np.sin(at))
+        sh, el, wr = stand['shoulder' + sd], stand['elbow' + sd], stand['wrist' + sd]
+        e = turned(el, sh, swing)
+        w = e + turned(wr - el, 0.0, swing + bent)
+        hand = lambda q, w=w, wr=wr, a=swing + bent: w + turned(np.asarray(q, float) - wr, 0.0, a)
+        s['elbow' + sd], s['wrist' + sd], s['palm' + sd] = e, w, hand(stand['palm' + sd])
+        s['normal' + sd] = turned(np.asarray(stand['normal' + sd], float), 0.0, swing + bent)
+        s['tips' + sd] = [hand(t) for t in stand['tips' + sd]]
+        s['knuckles' + sd] = [hand(t) for t in stand['knuckles' + sd]]
+    # the whole of it goes down until the lower sole is on the ground: it rises and sinks with the step
+    down = np.array([0.0, min(p[1] for p in soles) - 0.006, 0.0])
+    for name, v in list(s.items()):
+        if name in ('head', 'feet'):
+            continue
+        s[name] = [np.asarray(q, float) - down for q in v] if isinstance(v, list) else (v if name.startswith('normal') else np.asarray(v, float) - down)
+    s['head'] = lambda q, f=stand['head']: f(q) - down
+    s['feet'] = [lambda q, f=f: f(q) - down for f in feet]
+    return s
+
+
+def walker(stand):
+    """The figure that walks the roads ahead: the same cut as everybody (the head with its brow, the three colours by lot), in the facets of the
+    one that stands farther off, standing and at four moments of a stride. PersonRoads glides from one to the next."""
+    skeletons = [stand] + [striding(stand, np.pi / 2 * k) for k in range(4)]
+    first = figure(skeletons[0], 1, 1.08)
+    nets = [first] + [figure(s, 1, 1.08, first.plans) for s in skeletons[1:]]
+    points = np.array([n.points for n in nets])
+    tri = outward(first, points[0])
+    for other in nets:
+        assert [f[:3] for f in other.faces] == [f[:3] for f in first.faces], 'the facets of two steps differ'
+    facet = np.array([[f[3], f[4]] for f in first.faces])
+    ridge = np.zeros((len(tri), 3))
+    for i, t in enumerate(tri):
+        for k in range(3):
+            a, b = int(t[(k + 1) % 3]), int(t[(k + 2) % 3])
+            ridge[i, k] = first.ridges.get((min(a, b), max(a, b)), 0)
+    facet = lot(tri, facet, points[0], 1.0)
+    used = np.unique(tri)
+    number = np.full(points.shape[1], -1)
+    number[used] = np.arange(len(used))
+    return points[:, used], number[tri], facet, ridge
+
+
 # ---------------------------------------------------------------------------------------------------------------- orientation and writing
 
 def outward(net, place):
@@ -770,6 +844,12 @@ def make(head, arrays):
         out['cutTri' + name] = tri
         out['cutFacet' + name] = facet
         out['cutRidge' + name] = np.round(ridge * 255)
+    points, tri, facet, ridge = walker(adults[head['poses'].index('stand')])
+    print(f'net 4 (walks): {len(tri)} facets, {points.shape[1]} corners')
+    out['cutPos4'] = np.clip(np.round((points - low) / (high - low) * 65535), 0, 65535)
+    out['cutTri4'] = tri
+    out['cutFacet4'] = facet
+    out['cutRidge4'] = np.round(ridge * 255)
     return out
 
 

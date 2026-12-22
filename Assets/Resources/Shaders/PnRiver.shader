@@ -118,14 +118,16 @@ Shader "Why/PnRiver"
                     // seen from anywhere it is the head it runs through, never the trunk
                     float back = -p, parted = smoothstep(0.0, 0.55, back);
                     // the two go on apart from each other: straight back they would come to lie over the breast for whoever looks a little from the side
-                    float wide = PN_CLEAR + 0.66 * max(back - 0.22, 0) + abs(a.x) * lerp(0.14, 0.46 * _River.x, smoothstep(0.30, 1.4, back));
-                    float2 gone = float2((a.x < 0 ? -1 : 1) * wide, own.y * 1.3 + 0.05 * smoothstep(0.1, 0.5, back) - 0.30 * smoothstep(0.70, 1.5, back));
+                    // no corner anywhere behind the head: what begins at a distance begins round
+                    float beyond = 0.5 * (back - 0.22 + sqrt((back - 0.22) * (back - 0.22) + 0.06));
+                    float wide = PN_CLEAR + 0.66 * beyond + abs(a.x) * lerp(0.14, 0.46 * _River.x, smoothstep(0.10, 1.6, back));
+                    float2 gone = float2((a.x < 0 ? -1 : 1) * wide, own.y * 1.3 + 0.05 * smoothstep(0.1, 0.5, back) - 0.30 * smoothstep(0.45, 1.7, back));
                     at = lerp(own, gone, parted);
                     cord = 1 - parted;
                 }
 
-                // straight pieces with small kinks, not in the cord and not far off
-                at += Kink(i, p, a.z) * 0.022 * (1 - cord) * (1 - smoothstep(2.0, 2.6, p)) * (1 - gold);
+                // straight pieces with small kinks, not in the cord and not far off; behind the head smooth curves
+                at += Kink(i, p, a.z) * 0.022 * (1 - cord) * (1 - smoothstep(2.0, 2.6, p)) * (1 - gold) * smoothstep(0.0, 0.3, p);
                 float3 q = bed.at + bed.side * at.x * bed.wide;
                 q.y += at.y;
                 // spring from the heads of those who pay
@@ -147,6 +149,8 @@ Shader "Why/PnRiver"
             // a strand is made of straight pieces: its way is worked out where they meet, and runs straight from there to there
             float3 Straight(int i, float4 a, float4 c, float4 e, float p, out PnBed bed, out float cord, out float gold)
             {
+                // behind the head no pieces: smooth curves, not the corners of bent wire
+                if (p <= 0) return Place(i, a, c, e, p, bed, cord, gold);
                 float ph = floor(a.z * 3) / 3, f = (p + PN_BACK) / PN_PIECE + ph, k = floor(f + 0.001);
                 // far off the pieces are too small to tell
                 bool far = p > 2.5;
@@ -160,8 +164,8 @@ Shader "Why/PnRiver"
                 cord = lerp(cord, cord1, t);
                 gold = lerp(gold, gold1, t);
                 float3 q = lerp(q0, q1, t);
-                // where it leaves the head it bends softly, not in the corner of two straight pieces
-                float soft = smoothstep(-1.15, -0.75, p) * (1 - smoothstep(0.0, 0.22, p));
+                // behind the head it bends softly, not in the corner of two straight pieces; and so does the curtain that falls to an owner who sleeps
+                float soft = max(1 - smoothstep(0.0, 0.22, p), saturate(_Ring.w * 2) * smoothstep(1.0, 1.35, p) * (far ? 0 : 1));
                 if (soft > 0.001)
                 {
                     float cord2, gold2;

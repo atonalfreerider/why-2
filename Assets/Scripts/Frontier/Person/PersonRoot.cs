@@ -549,6 +549,14 @@ namespace Why.Frontier
                         first.At.y -= 0.6f * Sleeps;
                         first.At.z -= 0.45f * Sleeps;
 
+                        // and what they own, the ring before their head, is whole in the closer look too
+                        if (s != null && s.Owns)
+                        {
+                            over.At.y += Upright ? 0.34f : 0.20f;
+                            over.At.z += 0.20f;
+                            over.Distance *= 1.30f;
+                        }
+
                         l = Near <= 1 ? Look.Mix(first, over, Near) : Look.Mix(over, of[2], Near - 1);
                         break;
                 }

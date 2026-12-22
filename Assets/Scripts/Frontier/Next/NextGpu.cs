@@ -331,10 +331,12 @@ namespace Why.Frontier
                 order.Clear();
                 foreach (NextBook.Strand k in g.Strands)
                 {
-                    if (k.At[NextState.Cast] is NextBook.Cast c) order.Add((k.Index, c.Amount[Mathf.Min(NextState.Told, c.Ahead)]));
+                    if (!(k.At[NextState.Cast] is NextBook.Cast c)) continue;
+                    // where things do not add up all are as broad: of one unit the largest numbers are the largest, else the order of the file decides
+                    float now = g.Alike ? k.Now(c) : float.NaN;
+                    order.Add((k.Index, g.Adds ? c.Amount[Mathf.Min(NextState.Told, c.Ahead)] : float.IsNaN(now) ? -k.Rank : now));
                 }
 
-                // where things do not add up they are all of a size: then the order of the file decides
                 order.Sort((a, b) => fate[a.strand] != fate[b.strand] ? fate[b.strand].CompareTo(fate[a.strand]) : a.by != b.by ? b.by.CompareTo(a.by) : a.strand.CompareTo(b.strand));
                 for (int i = OnAPhone; i < order.Count; i++) fate[order[i].strand] = -2;
             }

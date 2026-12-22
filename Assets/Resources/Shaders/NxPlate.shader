@@ -10,7 +10,7 @@ Shader "Why/NxPlate"
     Properties
     {
         _Counts ("Plates of a road, pieces of what came, length of a plate of the river, pieces of a stream", Vector) = (22, 40, 0.26, 72)
-        _Dark ("Least light of a road where it is hard to say", Float) = 0.075
+        _Dark ("Least light of a road where it is hard to say", Float) = 0.09
     }
 
     SubShader
@@ -329,7 +329,7 @@ Shader "Why/NxPlate"
                 o.up = 0.5 + 0.5 * v.pos.y;
                 o.dark = untold * (past ? 0.0 : 1.0);
                 o.own = 0.36 + 0.28 * h.z;
-                o.lit = 0.42 * (1.0 - untold) + Runs(on * 1.6 + 0.37 * s) * (middle ? 0.55 : 0.35) + 0.40 * tried;
+                o.lit = 0.70 * (1.0 - untold) + Runs(on * 1.6 + 0.37 * s) * (middle ? 0.55 : 0.35) + 0.40 * tried;
                 float kept = middle ? 1.0 : (abs(road - 2) == 1 ? 0.85 : 0.70) * shown;
                 // a forecast that was wrong stays in full light; one asked about steps back a little behind what came
                 o.bright = _NxRun.w * NxThin(o.p.x) * kept * min(1.2, k.glow) * lerp(0.95, 0.72, loose) * lerp(1.0, k.fate > 0 ? 1.0 : 0.45, ran) * (past ? 0.5 : 1.0) * (1.0 - 0.45 * untold)

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The avenue: a sketch</title>
+<style>
+html,body{margin:0;height:100%;background:#05070a;overflow:hidden;color:#dfe5ee;font:15px/1.4 system-ui,"Segoe UI",Lato,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#names{position:fixed;inset:0;pointer-events:none}
+#names span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;text-shadow:0 0 4px #000,0 0 8px #000;font-size:15px}
+#names span.y{color:#93a0b4;font-size:16px}
+#say{position:fixed;left:22px;top:18px;max-width:30em;font-size:19px;pointer-events:none}
+#say small{display:block;color:#93a0b4;font-size:14px;margin-top:4px}
+#bar{position:fixed;left:0;right:0;bottom:16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 12px}
+button{background:#161c26;color:#dfe5ee;border:1px solid #2a3444;border-radius:9px;padding:9px 14px;font:inherit;cursor:pointer}
+button.on{background:#dfe5ee;color:#0a0d12}
+@media(max-width:760px){#bar{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}button{white-space:nowrap;flex:none}}
+</style></head><body><canvas id="c"></canvas><div id="names"></div><div id="say"></div><div id="bar"></div>
+<script>
+const names=/*NAMES*/,steps=/*STEPS*/,taiwan=/*TAIWAN*/;
+const raw=Uint8Array.from(atob("/*DATA*/"),c=>c.charCodeAt(0));
+const cv=document.getElementById('c'),gl=cv.getContext('webgl2',{antialias:true,preserveDrawingBuffer:true});
+// where a point of a Tree stands in each form. p: x across, y up, z depth in the Tree, w time (0 = 1900, 1 = today)
+const place=`
+uniform float steps[9];
+float order(float t){for(int i=0;i<8;i++)if(t<=steps[i+1]||i==7)return float(i)+(t-steps[i])/(steps[i+1]-steps[i]);return 0.;}
+vec3 stand(vec4 p,float form){
+  float k=order(p.w)-6.;
+  if(form<.5)return vec3(p.x,p.y,p.z+(p.w-1.)*46.);                                // the avenue: years are depth
+  if(form<1.5)return vec3(p.x+k*8.4,p.y,p.z);                                       // the row: Tree beside Tree
+  if(form>3.5)return vec3(p.x+(p.w-1.)*103.,p.y,p.z);                                // the line: true distances between the years
+  if(form>2.5){float b=(p.w-1.)*103./45.,q=45.-p.z;return vec3(p.x*cos(b)+q*sin(b),p.y,p.x*sin(b)-q*cos(b)+45.);} // the bow: the same, bent about the viewer
+  float a=k*.62,r=15.-p.z;return vec3(p.x*cos(a)+r*sin(a),p.y,p.x*sin(a)-r*cos(a)+15.); // the round: the years stand about the viewer
+}`;
+const vs=`#version 300 es
+precision highp float;in vec4 p;in vec4 c;uniform mat4 view;uniform float from,to,mixed,time,pixel,picked,only,ahead,near;out vec4 col;${place}
+void main(){
+  vec4 q=vec4(p.xyz/2500.,p.w/25000.);float kind=c.z,phase=c.w/255.;
+  if(kind<.5||kind==4.)q.xyz+=.018*vec3(sin(time*.9+phase*40.),sin(time*1.1+phase*70.),cos(time*.8+phase*50.));
+  vec3 w=mix(stand(q,from),stand(q,to),mixed);
+  vec4 s=view*vec4(w,1.);gl_Position=s;
+  vec3 k=c.x<.5?vec3(.93,.17,.11):c.x<1.5?vec3(.17,.78,.27):c.x<2.5?vec3(.25,.46,1.):vec3(1.,.74,.27);
+  float a=1.,size=c.y/100.;
+  if(kind==1.)k*=.62;
+  if(kind==2.)k*=.42;
+  if(kind==3.){k*=.5+.6*pow(.5+.5*sin(60.*q.w-time*1.6+phase*2.),3.);}
+  if(kind==4.){k*=.62;if(fract(phase*7.+time*.13)>.62)a=0.;a*=ahead;}
+  if(kind==4.&&to>2.5&&q.w<1.06)a=0.;
+  if(kind==5.){k=vec3(.30,.40,.55);a=picked>.5||only>.5?1.:.0;}
+  if(kind==6.){a=picked;k*=1.25*(.75+.25*sin(18.*q.y+time*3.));}
+  if(kind==8.){a=picked;k*=.8+.35*sin(time*2.5-q.y*2.);}
+  if(picked>.5&&kind!=6.&&kind!=5.&&kind!=8.)k*=.26;
+  if(only>.5&&abs(q.w-1.)>.0008)a=0.;
+  float far=clamp(1.12-(s.w-near)/60.,.34,1.);
+  gl_PointSize=a<.01?0.:clamp(pixel*size/s.w,kind==2.||kind==3.?1.:1.7,26.);col=vec4(k*far,a);if(a<.01)gl_Position=vec4(2.,2.,2.,1.);
+}`;
+const fs=`#version 300 es
+precision highp float;in vec4 col;out vec4 o;void main(){vec2 d=gl_PointCoord*2.-1.;float r=dot(d,d);if(r>1.)discard;o=vec4(col.rgb*(r>.62?.35:1.05-.35*r),1.);}`;
+const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(x);return x};
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.bindAttribLocation(pr,0,'p');gl.bindAttribLocation(pr,1,'c');gl.linkProgram(pr);gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,raw,gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,4,gl.SHORT,false,12,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,4,gl.UNSIGNED_BYTE,false,12,8);
+const U=n=>gl.getUniformLocation(pr,n);gl.uniform1fv(U('steps'),steps);gl.enable(gl.DEPTH_TEST);gl.clearColor(.02,.027,.04,1);
+const order=t=>{for(let i=0;i<8;i++)if(t<=steps[i+1]||i==7)return i+(t-steps[i])/(steps[i+1]-steps[i])};
+function stand(p,f){const k=order(p[3])-6;if(f==0)return[p[0],p[1],p[2]+(p[3]-1)*46];if(f==1)return[p[0]+k*8.4,p[1],p[2]];if(f==4)return[p[0]+(p[3]-1)*103,p[1],p[2]];if(f==3){const b=(p[3]-1)*103/45,q=45-p[2];return[p[0]*Math.cos(b)+q*Math.sin(b),p[1],p[0]*Math.sin(b)-q*Math.cos(b)+45]}const a=k*.62,r=15-p[2];return[p[0]*Math.cos(a)+r*Math.sin(a),p[1],p[0]*Math.sin(a)-r*Math.cos(a)+15]}
+// form, turn, lift, distance, what one looks at, words
+const V={
+ now:{name:'One Tree',form:0,yaw:0,lift:.10,far:14,at:[0,2.3,0],only:1,say:'The present: one cut through time.',more:'As the app is today, with the map laid beneath it.'},
+ front:{name:'Avenue, from today',form:0,yaw:0,lift:.16,far:15,at:[0,2.9,0],say:'The avenue, looking back.',more:'Today hides what stands behind it.'},
+ three:{name:'Avenue, aslant',form:0,yaw:.62,lift:.24,far:25,at:[1.5,2.2,-9],say:'The avenue, aslant.',more:'Seven Trees, 1900 to today; loose leaves are what may come.'},
+ side:{name:'Avenue, from the side',form:0,yaw:-1.5708,lift:.05,far:36,at:[0,2.6,-20],say:'The same, turned by a quarter.',more:'The Trees close up into a line of time.'},
+ past:{name:'Avenue, from 1900',form:0,yaw:3.1416,lift:.17,far:13,at:[0,3,-46],say:'Standing in 1900, looking forward.',more:'The later Trees rise behind the first one.'},
+ row:{name:'Row',form:1,yaw:0,lift:.07,far:38,at:[-22.5,2.6,0],say:'The row.',more:'Every Tree in full view, none near.'},
+ round:{name:'Round',form:2,yaw:0,lift:.02,far:15.5,at:[0,3,0],say:'The round, from within.',more:'The years stand about you. Turn your head to turn the year.'},
+ above:{name:'Round, from outside',form:2,yaw:.0,lift:.50,far:40,at:[-1,0,14],say:'The round, from outside.',more:'Time goes round, as on the clock.'},
+ bow:{name:'Bow',form:3,yaw:0,lift:.05,far:15.5,at:[0,2.9,0],up:1.36,say:'The bow: stand before a year.',more:'What was is on your left, what may come on your right. The distances between the years are true.'},
+ far:{name:'Bow, 1955',form:3,yaw:1.2898,lift:.05,far:15.5,at:[-43.23,2.9,32.52],up:1.36,say:'Walk along it.',more:'Strands join what lived on from one year to the next.'},
+ line:{name:'Line',form:4,yaw:0,lift:.05,far:74,at:[-48,3,0],say:'Step back: the bow unbends into a line of time.',more:'1900 to 2036.'},
+ pick:{name:'TSMC',form:0,yaw:.30,lift:.20,far:14.5,at:[.6,1.5,0],only:1,picked:1,say:'TSMC. Above it: what could not go on without it.',more:'Below it: what it stands on, and the place where it stands. The lands are as large as their power.'}};
+let key=new URLSearchParams(location.search).get('v')||'three',S=structuredClone(V[key]),from=S.form,to=S.form,m=1,start=S,t0=0;
+const bar=document.getElementById('bar'),say=document.getElementById('say'),box=document.getElementById('names');
+for(const k in V){const b=document.createElement('button');b.textContent=V[k].name;b.id='b-'+k;b.onclick=()=>go(k);bar.append(b)}
+const spans=[...names.filter(n=>n.year).reverse(),...names.filter(n=>!n.year).reverse(),{text:'Taiwan',at:taiwan,year:0,pick:1}].map(n=>{const s=document.createElement('span');s.textContent=n.text;if(n.year)s.className='y';box.append(s);return[n,s]});
+function go(k){start={yaw:S.yaw,lift:S.lift,far:S.far,at:[...S.at]};from=to;to=V[k].form;m=0;t0=performance.now();key=k;mark()}
+function mark(){for(const k in V)document.getElementById('b-'+k).className=k==key?'on':'';say.innerHTML=V[key].say+'<small>'+V[key].more+'</small>'}
+mark();
+if(new URLSearchParams(location.search).has('bare')){bar.style.display='none';say.style.display='none'}
+let drag=null;cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};cv.onpointerup=()=>drag=null;
+cv.onpointermove=e=>{if(!drag||m<1)return;S.yaw-=(e.clientX-drag[0])*.005;S.lift=Math.max(-.1,Math.min(1.5,S.lift+(e.clientY-drag[1])*.004));drag=[e.clientX,e.clientY]};
+cv.onwheel=e=>{e.preventDefault();S.far=Math.max(3,Math.min(90,S.far*Math.exp(e.deltaY*.001)))};
+function mul(a,b){const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<4;k++)o[j*4+i]+=a[k*4+i]*b[j*4+k];return o}
+function frame(now){
+  const w=innerWidth,h=innerHeight,r=Math.min(2,devicePixelRatio||1);if(cv.width!=w*r|cv.height!=h*r){cv.width=w*r;cv.height=h*r}
+  if(m<1){m=Math.min(1,(now-t0)/1800);const s=m*m*(3-2*m),v=V[key];for(const k of['yaw','lift','far'])S[k]=start[k]+s*(v[k]-start[k]);S.at=start.at.map((a,i)=>a+s*(v.at[i]-a))}
+  const e=m*m*(3-2*m),tall=h>w,far=S.far*(tall?V[key].up||1.75:1),cy=Math.cos(S.lift),eye=[S.at[0]+far*Math.sin(S.yaw)*cy,S.at[1]+far*Math.sin(S.lift),S.at[2]+far*Math.cos(S.yaw)*cy];
+  const f=1/Math.tan(.42),n=.1,z=300,P=new Float32Array([f*h/w,0,0,0,0,f,0,0,0,0,(z+n)/(n-z),-1,0,0,2*z*n/(n-z),0]);
+  let F=[eye[0]-S.at[0],eye[1]-S.at[1],eye[2]-S.at[2]];const l=Math.hypot(...F);F=F.map(x=>x/l);
+  const X=[F[2],0,-F[0]],xl=Math.hypot(...X);X[0]/=xl;X[2]/=xl;const Y=[F[1]*X[2]-F[2]*X[1],F[2]*X[0]-F[0]*X[2],F[0]*X[1]-F[1]*X[0]],d=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const M=mul(P,new Float32Array([X[0],Y[0],F[0],0,X[1],Y[1],F[1],0,X[2],Y[2],F[2],0,-d(X,eye),-d(Y,eye),-d(F,eye),1]));
+  gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.uniformMatrix4fv(U('view'),false,M);gl.uniform1f(U('from'),from);gl.uniform1f(U('to'),to);gl.uniform1f(U('mixed'),e);gl.uniform1f(U('time'),now/1000);gl.uniform1f(U('pixel'),.062*cv.height);
+  gl.uniform1f(U('picked'),V[key].picked||0);gl.uniform1f(U('only'),V[key].only||0);gl.uniform1f(U('near'),far);gl.uniform1f(U('ahead'),key=='front'?0:1);
+  gl.drawArrays(gl.POINTS,0,raw.length/12);
+  const taken=[];for(const[n,s]of spans){const a=stand(n.at,from),b=stand(n.at,to),q=a.map((x,i)=>x+e*(b[i]-x)),c=M[3]*q[0]+M[7]*q[1]+M[11]*q[2]+M[15],x=(M[0]*q[0]+M[4]*q[1]+M[8]*q[2]+M[12])/c,y=(M[1]*q[0]+M[5]*q[1]+M[9]*q[2]+M[13])/c;
+    const off=c<.5||Math.abs(x)>1.02||Math.abs(y)>.94||(n.pick&&!V[key].picked)||(V[key].only&&Math.abs(n.at[3]-1)>.001)||(V[key].picked&&!n.pick&&!['TSMC','NVIDIA','OpenAI'].includes(n.text))||(!n.year&&c>40)||(key=='front'&&n.at[3]>1);
+    const X0=(x+1)/2*w,Y0=(1-y)/2*h,W0=4.4*n.text.length+8,hit=!off&&taken.some(b=>Math.abs(b[0]-X0)<b[2]+W0&&Math.abs(b[1]-Y0)<20);if(!off&&!hit)taken.push([X0,Y0,W0]);
+    s.style.display=off||hit?'none':'';s.style.left=(x+1)/2*w+'px';s.style.top=(1-y)/2*h+'px'}
+  requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script></body></html>

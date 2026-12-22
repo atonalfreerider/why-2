@@ -73,11 +73,12 @@ namespace Why.Xr
             }
             else if (FrontierMode.Now == Mode.Next && NextState.Book != null)
             {
+                y = Cells(panel, y, pad, wide, ("Next year", NextState.OpenYear, () => NextState.Yearly));
                 List<NextBook.Group> rivers = NextState.Book.Row;
                 for (int i = 0; i < rivers.Count; i += 4)
                 {
                     List<(string, Action, Func<bool>)> cells = new List<(string, Action, Func<bool>)>();
-                    foreach (NextBook.Group g in rivers.GetRange(i, Mathf.Min(4, rivers.Count - i))) cells.Add((g.brief ?? g.name, () => NextState.Choose(g), () => NextState.Chosen == g));
+                    foreach (NextBook.Group g in rivers.GetRange(i, Mathf.Min(4, rivers.Count - i))) cells.Add((g.brief ?? g.name, () => NextState.Choose(g), () => !NextState.Yearly && NextState.Chosen == g));
                     y = Cells(panel, y, pad, wide, cells.ToArray());
                 }
 

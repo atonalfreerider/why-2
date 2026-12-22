@@ -255,7 +255,7 @@ namespace Why.Frontier
         Room room;
         float widest, carded = -1, cardTo;
         int shaped = -1;
-        bool upright;
+        bool upright, walked;
         Transform picture;
 
         float Distance => Screen6 / (2 * Mathf.Tan(CameraRig.FieldOfView * Mathf.Deg2Rad * 0.5f));
@@ -301,7 +301,7 @@ namespace Why.Frontier
             if (upright)
             {
                 // on a phone the names stand over their roads, one line each, and a card takes the lower half: then only its tier is shown
-                r.Top = h - 236 * u;
+                r.Top = h - (236 + 28 * carded) * u;
                 r.Foot = 104 * u;
                 if (carded > 0.5f && picked != null)
                 {
@@ -317,7 +317,7 @@ namespace Why.Frontier
             }
             else
             {
-                r.Top = h - 146 * u;
+                r.Top = h - (146 + (walked ? 66 : 28 * carded)) * u;
                 r.Foot = 116 * u;
                 r.HeadHigh = 132 * u;
                 r.Head = 48 * u + 0.5f * r.HeadHigh;
@@ -735,11 +735,16 @@ namespace Why.Frontier
             for (int i = 0; i < most; i++) order[i] = i;
         }
 
+        /// <summary>When the loose plate that is being cut breathes, 0 to 1.</summary>
+        float breath;
+
         /// <summary>One facet. lit: 1 for each side (opposite corner a, b, c) that is lit.</summary>
         void Facet(Vector3 a, Vector3 b, Vector3 c, Vector3 lit, int kind, int road, float tier, float bright)
         {
             if (count + 3 > places.Length) return;
             float chance = Mathf.Repeat(0.6180339f * (count / 3) + 0.13f * road, 1), along = (a.x + b.x + c.x) / 3;
+            // all facets of a loose plate breathe as one
+            if (kind == Loose) chance = breath;
             places[count] = a;
             places[count + 1] = b;
             places[count + 2] = c;
@@ -858,13 +863,14 @@ namespace Why.Frontier
             void One(float at, float aside, float half, float thin, float bright, float lean)
             {
                 float middle = low + at * high;
+                breath = Mathf.Repeat(0.6180339f * l.Index + at, 1);
                 Cut(x + aside * w, middle - lean * thick, middle, middle + lean * thick, half * w * grow, thin * thick * grow, Loose, l.Index, l.Tier, shade * bright);
             }
 
-            float m = Mathf.Clamp(g.Guess, 0.28f, 0.72f), turn = (Mathf.Repeat(l.Index * 0.618f, 1) - 0.5f) * 0.9f;
-            One(m, -0.02f, 0.27f, 0.90f, 1.55f, turn);
-            One(0.15f, 0.17f, 0.11f, 0.40f, 0.95f, -turn);
-            One(0.85f, -0.19f, 0.11f, 0.40f, 0.95f, -0.6f * turn);
+            float m = Mathf.Clamp(g.Guess, 0.30f, 0.70f), turn = (Mathf.Repeat(l.Index * 0.618f, 1) - 0.5f) * 0.45f;
+            One(m, -0.03f, 0.30f, 0.95f, 1.35f, turn);
+            One(0.16f, 0.18f, 0.12f, 0.46f, 0.80f, -turn);
+            One(0.84f, -0.17f, 0.12f, 0.46f, 0.80f, -0.6f * turn);
         }
 
         /// <summary>Where a lane's road stops: its last plate, the right end of it. False: it has none.</summary>
@@ -898,7 +904,7 @@ namespace Why.Frontier
             float from = Mathf.Max(x, room.Blade + 2 * room.Unit), to = room.Gate - 6 * room.Unit, span = to - from;
             for (int run = 0; run < 3; run++)
             {
-                float end = Arrives(g, gateY, run), bright = lit < 0 ? run == 1 ? 0.75f : 0.52f : run == lit ? 1.45f : 0.26f;
+                float end = Arrives(g, gateY, run), bright = lit < 0 ? run == 1 ? 0.95f : 0.70f : run == lit ? 1.45f : 0.26f;
                 for (int k = 0; k < Pieces; k++)
                 {
                     float t = (k + 0.55f) / Pieces;
@@ -1153,6 +1159,19 @@ namespace Why.Frontier
                     neck &= p.y > 1.43f && Mathf.Abs(p.x) < 0.1f;
                 }
 
+                // (not the collar, which lies flat round its foot)
+                if (neck)
+                {
+                    float low1 = Point(Corner(t, 0)).y, high1 = low1;
+                    for (int k = 1; k < 3; k++)
+                    {
+                        low1 = Mathf.Min(low1, Point(Corner(t, k)).y);
+                        high1 = Mathf.Max(high1, Point(Corner(t, k)).y);
+                    }
+
+                    neck = high1 - low1 > 0.02f;
+                }
+
                 if (neck || (file[what + 2 * t] & 4) != 0) own.Add(t);
             }
 
@@ -1314,6 +1333,12 @@ namespace Why.Frontier
 
             // the shape of the screen changed, or a card comes or goes
             bool anew = shaped != ScreenLayout.Version;
+            if (walked != FrontierWalk.Running)
+            {
+                walked = FrontierWalk.Running;
+                anew = true;
+            }
+
             if (carded < 0) carded = cardTo;
             if (carded != cardTo)
             {
@@ -1342,8 +1367,11 @@ namespace Why.Frontier
 
             if (changed) Build();
 
-            // the beam goes from one lane to the next
+            // the beam goes from one lane to the next, and stays where the pointer rests on a name
+            int under = picked == null && labels.Hovered != null ? Array.IndexOf(names, labels.Hovered) : -1;
+            if (under >= 0) BeamTo(under);
             rested += dt;
+            if (under >= 0) rested = Mathf.Min(rested, Rests - 0.5f);
             if (picked == null && rested > Rests) BeamTo((beamAt + 1) % lines.Length);
 
             float land = Flight0 + Flies;
@@ -1460,7 +1488,7 @@ namespace Why.Frontier
                 LabelSpec label = names[i];
                 if (words) labels.SetText(label, landed ? r.Result : r.Guess);
                 bool wrong = landed && r.Gate.Came && !r.Gate.Inside, me = i == beamAt && speaking || picked == l;
-                label.Color = me || wrong ? Color.white : picked != null ? new Color(0.54f, 0.56f, 0.61f) : new Color(0.67f, 0.70f, 0.77f);
+                label.Color = me || wrong ? Color.white : picked != null ? new Color(0.60f, 0.63f, 0.69f) : new Color(0.67f, 0.70f, 0.77f);
                 label.Priority = 220 + (me ? 100 : 0) + (wrong ? 40 : 0) - i;
                 label.Hidden = !Shows(l);
                 // on a phone over its road, else right of its gate

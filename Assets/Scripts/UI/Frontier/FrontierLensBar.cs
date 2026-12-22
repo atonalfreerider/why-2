@@ -205,6 +205,7 @@ namespace Why.UI
             barFade.Tick(dt);
             placeFade.Show(here && !FrontierWalk.Running);
             placeFade.Tick(dt);
+            shade.enabled = !(FrontierMode.Now == Mode.Next && NextState.Yearly); // the next year's lanes reach the foot
             if (barFade.Alpha <= 0) return;
             for (int i = 0; i < words.Length; i++)
             {

@@ -104,7 +104,7 @@ Shader "Why/NxRoad"
                 {
                     // what is not yet is never quite still
                     pos.y += 1.3 * _YearPx * sin(6.2831853 * PnRun(0.22) + chance * 6.2831853);
-                    lit = 0.5 * Runs(PnRun(0.19) - chance);
+                    lit = 0.35 * Runs(PnRun(0.19) - chance);
                 }
                 else if (kind == 4) lit = 2.2 * _YearRoad[road].x;
                 else if (kind == 6) lit = 0.35 * Runs(PnRun(0.2) - chance);
@@ -147,6 +147,7 @@ Shader "Why/NxRoad"
                 else if (kind == 5) c = tier * (0.08 + 0.34 * tone) * i.lit.x; // missed: dark in its own colour (its white edge is drawn round it)
                 else if (kind == 9 || kind == 11) c = which == 3 ? float3(0.78, 0.80, 0.85) * i.lit.x : tier * i.lit.x * (0.30 + 1.0 * tone + 0.9 * i.lit.y) + 0.06 * edge * i.lit.x;
                 else if (kind == 10) c = tier * i.lit.x * (0.10 + 0.85 * tone + 0.5 * i.lit.y) + tier * edge * 0.18;
+                else if (kind == 2) c = WhyFacetLight(tier, (0.45 + 0.8 * tone) * i.lit.x, edge, i.lit.y); // what is guessed floats: light of its own
                 else c = WhyFacetLight(tier, (0.16 + tone) * i.lit.x, edge * saturate(i.lit.x), i.lit.y);
                 return half4(c * _Show, 1);
             }

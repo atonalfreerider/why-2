@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using TMPro;
 using UnityEngine;
@@ -14,7 +15,8 @@ namespace Why.UI
     /// The year: a thin line under the five words, from 1980 to 2050 or as far as the way of seeing knows
     /// (<see cref="FrontierMode.Span"/>). What was measured is a solid line, what has not happened is loose dots that thin out;
     /// between them stands today. Drag it or let it run. The year is written large only while it is not today, and a projection
-    /// says that it is one.
+    /// says that it is one. A way of seeing that knows a few years only (<see cref="ModeWords.Stops"/>) gets a row of them: the
+    /// line runs from one to the next, and each is a word to click.
     /// </summary>
     internal sealed class FrontierYearBar
     {
@@ -23,6 +25,9 @@ namespace Why.UI
 
         /// <summary>Years a second while it runs, how long it stops at today on its way, and how near today a drag lands on it.</summary>
         const float Pace = 5f, Rest = 1.1f, Snap = 0.9f;
+
+        /// <summary>Seconds it stays at each of a few years while it runs: they take three to come.</summary>
+        const float Stay = 6.5f;
 
         readonly RectTransform bar, track, knob, large;
         readonly Image hit, past, lived, tick, knobImage, playImage;
@@ -35,6 +40,9 @@ namespace Why.UI
         float safe;
         int shownYear = -1;
         bool playing, dragging;
+        int[] stops;
+        readonly List<FrontierWord> stopWords = new List<FrontierWord>();
+        readonly List<Image> stopMarks = new List<Image>();
 
         public FrontierYearBar(RectTransform parent)
         {
@@ -80,7 +88,14 @@ namespace Why.UI
             return image;
         }
 
-        float X(float year) => (year - First) / (Last - First) * width;
+        /// <summary>Where a year lies on the line: to scale, or, among a few years, in a row at equal distances.</summary>
+        float X(float year)
+        {
+            if (stops == null || stops.Length < 2) return (year - First) / (Last - First) * width;
+            int i = 1;
+            while (i < stops.Length - 1 && stops[i] < year) i++;
+            return (i - 1 + Mathf.InverseLerp(stops[i - 1], stops[i], year)) / (stops.Length - 1) * width;
+        }
 
         void Toggle()
         {
@@ -89,6 +104,13 @@ namespace Why.UI
             resting = 0;
             // under the Future lens the run starts from today; under the others it tells how it came to this first
             float now = FrontierState.Year;
+            if (stops != null)
+            {
+                if (now >= Last - 0.5f) FrontierState.Year = First;
+                resting = Stay;
+                return;
+            }
+
             if (now >= Last - 0.5f || Mathf.Abs(now - Today) < 0.6f && FrontierState.Lens != Lens.Future) FrontierState.Year = First;
         }
 
@@ -97,7 +119,14 @@ namespace Why.UI
             if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(track, screen, cam, out Vector2 at)) return;
             playing = false;
             dragging = true;
-            float year = Mathf.Clamp(First + (at.x - track.rect.xMin) / width * (Last - First), First, Last);
+            float along = Mathf.Clamp01((at.x - track.rect.xMin) / width);
+            if (stops != null)
+            {
+                FrontierState.Year = stops[Mathf.RoundToInt(along * (stops.Length - 1))];
+                return;
+            }
+
+            float year = Mathf.Lerp(First, Last, along);
             FrontierState.Year = Mathf.Abs(year - Today) < Snap ? Today : Mathf.Round(year);
         }
 
@@ -129,6 +158,7 @@ namespace Why.UI
                     new Vector2(Mathf.Lerp(t, width, k), (FrontierLand.Hash(i, 7, 3) - 0.5f) * 15f * k), Vector2.one * Mathf.Lerp(4.5f, 3.5f, k));
             }
 
+            LayStops(y, portrait);
             float w = today.Fit();
             HudKit.PlaceTopLeft(today.Rect, 72 + t - w * 0.5f - 6, y + 2, today.Rect.sizeDelta);
             // left of the five words, over the start of the line; on a phone over the legend's side
@@ -140,6 +170,41 @@ namespace Why.UI
             shownYear = -1;
         }
 
+        /// <summary>The few years there are, each a mark on the line and a word under it; today's word is the last of them.</summary>
+        void LayStops(float y, bool portrait)
+        {
+            bool few = stops != null;
+            int n = few ? stops.Length - 1 : 0;
+            while (stopWords.Count < n)
+            {
+                int i = stopWords.Count;
+                stopWords.Add(new FrontierWord(bar, "Stop", " ", FrontierUi.Small, FrontierUi.Quiet, () =>
+                {
+                    playing = false;
+                    FrontierState.Year = stops[i];
+                }));
+                stopMarks.Add(FrontierUi.Picture(track, "Mark", FrontierMark.Disc, FrontierUi.Bright, 6));
+            }
+
+            for (int i = 0; i < stopWords.Count; i++)
+            {
+                stopWords[i].Rect.gameObject.SetActive(i < n);
+                stopMarks[i].gameObject.SetActive(i < n);
+                if (i >= n) continue;
+                FrontierWord word = stopWords[i];
+                word.Text.text = stops[i].ToString(CultureInfo.InvariantCulture);
+                float w = word.Fit();
+                HudKit.PlaceTopLeft(word.Rect, 72 + X(stops[i]) - w * 0.5f - 6, y + 2, word.Rect.sizeDelta);
+                word.Reach = portrait ? 6 : 0;
+                stopMarks[i].rectTransform.Place(new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(X(stops[i]), 0), new Vector2(6, 6));
+            }
+
+            first.gameObject.SetActive(!few);
+            last.gameObject.SetActive(!few);
+            foreach (Image d in dots) d.gameObject.SetActive(!few);
+            knob.SetAsLastSibling();
+        }
+
         static void Line(Image image, float x, float w, float h) =>
             image.rectTransform.Place(new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(x, 0), new Vector2(Mathf.Max(0, w), h));
 
@@ -148,8 +213,9 @@ namespace Why.UI
         {
             (int first, int last) = FrontierMode.Span;
             barFade.Show(first < last);
-            if (first < last && (first != First || last != Last))
+            if (first < last && (first != First || last != Last || stops != FrontierMode.Stops))
             {
+                stops = FrontierMode.Stops;
                 First = first;
                 Last = last;
                 playing = false;
@@ -168,6 +234,17 @@ namespace Why.UI
             else playing = false;
             if (ScreenLayout.IsPortrait) large.anchoredPosition = new Vector2(large.anchoredPosition.x, Mathf.Max(foot, covered + 8));
             float year = FrontierState.Year, x = X(year), t = X(Today);
+            if (stops != null)
+            {
+                // it glides from one to the next while the picture does
+                x = Mathf.MoveTowards(knob.anchoredPosition.x, x, Mathf.Max(60, 2.2f * Mathf.Abs(x - knob.anchoredPosition.x)) * dt);
+                for (int i = 0; i < stops.Length - 1; i++)
+                {
+                    stopWords[i].Rest = Mathf.Abs(stops[i] - year) < 0.5f ? FrontierUi.Bright : FrontierUi.Quiet;
+                    stopWords[i].Tick(dt);
+                }
+            }
+
             knob.Place(new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(x, 0), knob.sizeDelta);
             Line(lived, 0, Mathf.Min(x, t), 2);
             for (int i = 0; i < Dots; i++)
@@ -189,10 +266,11 @@ namespace Why.UI
             figureFade.Show(fits && (!now || stir > 0));
             figureFade.Tick(dt);
             int whole = Mathf.RoundToInt(year);
+            string said = FrontierMode.Words[(int)FrontierMode.Now]?.YearNote?.Invoke() ?? (whole > Today ? "projection \u2248" : "");
+            if (note.text != said && (said.Length > 0 || !now)) note.text = said; // back at today it fades out as it was
             if (whole == shownYear) return;
             shownYear = whole;
             figure.text = whole.ToString(CultureInfo.InvariantCulture);
-            note.text = whole > Today ? "projection \u2248" : "";
         }
 
         void Run(float dt)
@@ -201,6 +279,15 @@ namespace Why.UI
             if (resting > 0)
             {
                 resting -= dt;
+                return;
+            }
+
+            if (stops != null)
+            {
+                int at = Array.FindIndex(stops, s => s > FrontierState.Year + 0.5f);
+                if (at >= 0) FrontierState.Year = stops[at];
+                resting = Stay;
+                playing = at >= 0 && at < stops.Length - 1;
                 return;
             }
 

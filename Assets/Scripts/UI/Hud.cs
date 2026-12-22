@@ -85,7 +85,7 @@ namespace Why.UI
 
         GraphRoot root;
         Canvas hudCanvas, overlay;
-        RectTransform canvasRect, titleBlock, tourRect, helpRect;
+        RectTransform canvasRect, titleBlock, tourRect, helpRect, viewsRect;
         UiFade hudFade, titleFade, presetFade, topButtonsFade;
         TextMeshProUGUI presetTitle, presetSubtitle;
         HudPresetBar presetBar;
@@ -93,6 +93,7 @@ namespace Why.UI
         HudLegend legend;
         HudTooltip tooltip;
         HudHelp help;
+        HudViews views;
         HudStats stats;
 
         Vector2 laidOutSize, brandSize;
@@ -137,6 +138,7 @@ namespace Why.UI
 
             overlay = UiFactory.CreateCanvas("HudOverlay", OverlaySortingOrder, transform);
             help = new HudHelp(overlay.transform);
+            if (Universe) views = new HudViews(overlay.transform, root);
             tooltip = new HudTooltip(overlay.transform);
 
             presetFade = new UiFade(way.gameObject, 1, 4f, true);
@@ -272,9 +274,11 @@ namespace Why.UI
             helpRect = (RectTransform)helpButton.transform;
             if (Universe)
             {
+                Button viewsButton = TopButton(group, "ViewsButton", ButtonName("Views", "C", true), () => views.Toggle());
+                viewsRect = (RectTransform)viewsButton.transform;
                 // dark glass, as the rest of the universe's words stand on: a light one lost its letters over the lines behind it
                 ((Image)tour.targetGraphic).color = new Color(0.085f, 0.1f, 0.15f, 0.45f);
-                ((Image)helpButton.targetGraphic).color = new Color(0.05f, 0.058f, 0.085f, 0.42f);
+                ((Image)helpButton.targetGraphic).color = ((Image)viewsButton.targetGraphic).color = new Color(0.05f, 0.058f, 0.085f, 0.42f);
             }
 
             PlaceTopButtons(HudKit.Margin, HudKit.Margin);
@@ -282,6 +286,7 @@ namespace Why.UI
             // (the group fades out for the tour); the group itself fills the screen, so each button is a block
             if (!GraphScene.IsPersonal) LabelSystem.KeepClear(tourRect);
             LabelSystem.KeepClear(helpRect);
+            if (viewsRect != null) LabelSystem.KeepClear(viewsRect);
 
             topButtonsFade = new UiFade(group.gameObject, 1, 4f, true);
             return HudKit.Margin + TopButtonHeight + HudKit.Gap;
@@ -293,14 +298,16 @@ namespace Why.UI
             tourRect.anchoredPosition = new Vector2(-right, -top);
             float offset = tourRect.gameObject.activeSelf ? tourRect.sizeDelta.x + HudKit.Gap * 0.6f : 0f;
             helpRect.anchoredPosition = new Vector2(-right - offset, -top);
+            if (viewsRect != null) viewsRect.anchoredPosition = new Vector2(-right - offset - helpRect.sizeDelta.x - HudKit.Gap * 0.6f, -top);
             ButtonsReach = right + TopButtonsWidth;
         }
 
         /// <summary>How far in from the right edge the help and tour buttons reach (canvas units): what stands beside them begins there.</summary>
         public static float ButtonsReach { get; private set; }
 
-        /// <summary>Width of the tour and help buttons together.</summary>
-        float TopButtonsWidth => (tourRect.gameObject.activeSelf ? tourRect.sizeDelta.x + HudKit.Gap * 0.6f : 0f) + helpRect.sizeDelta.x;
+        /// <summary>Width of the top buttons together.</summary>
+        float TopButtonsWidth => (tourRect.gameObject.activeSelf ? tourRect.sizeDelta.x + HudKit.Gap * 0.6f : 0f) + helpRect.sizeDelta.x
+            + (viewsRect != null ? viewsRect.sizeDelta.x + HudKit.Gap * 0.6f : 0f);
 
         static Button TopButton(RectTransform parent, string name, string label, System.Action onClick)
         {
@@ -328,6 +335,7 @@ namespace Why.UI
             bool keyed = !ScreenLayout.IsPortrait;
             NameButton(tourRect, ButtonName(!FrontierShown ? "Guided tour" : keyed ? "Show me around" : "Show me", "T", keyed));
             NameButton(helpRect, ButtonName("Help", "H", keyed));
+            NameButton(viewsRect, ButtonName("Views", "C", keyed));
         }
 
         // ------------------------------------------------------------------ per frame
@@ -345,6 +353,7 @@ namespace Why.UI
                     // the director owns attention now; never clear its highlight from here
                     ownsHighlight = false;
                     help.Show(false);
+                    views?.Show(false);
                 }
 
                 topButtonsFade.Show(!tour);
@@ -471,6 +480,7 @@ namespace Why.UI
             topButtonsFade.Tick(dt);
             legend.Tick(dt, root.Rig);
             help.Tick(dt);
+            views?.Tick(dt);
             stats.Tick(dt, root);
             UpdateTooltip(size, dt);
         }
@@ -493,6 +503,7 @@ namespace Why.UI
 
             // during the tour Esc belongs to the director (it would close the sheet and exit the tour at once); at the
             // frontier "/" is its search
+            if (!tour && views != null && views.Keys(kb)) return;
             if (!tour && (kb.hKey.wasPressedThisFrame || (kb.slashKey.wasPressedThisFrame && !FrontierShown))) help.Toggle();
             if (kb.f3Key.wasPressedThisFrame) stats.Toggle();
             if (kb.gKey.wasPressedThisFrame && !GraphScene.IsEconomy && !GraphScene.IsPersonal) probing = !probing;
@@ -513,7 +524,7 @@ namespace Why.UI
             {
                 Keyboard kb = Keyboard.current;
                 bool shift = kb != null && kb.shiftKey.isPressed; // shift + left drag pans
-                pressValid = !shift && !tour && !help.Open && !HudKit.PointerOverUi();
+                pressValid = !shift && !tour && !help.Open && !(views != null && views.Open) && !HudKit.PointerOverUi();
                 pressPosition = position;
             }
 
@@ -621,6 +632,7 @@ namespace Why.UI
             if (portrait) RelayoutPortrait(size);
             else RelayoutLandscape(size);
             help.Layout(size, portrait);
+            views?.Layout(size, portrait);
             legend.SetBottom(LegendBottom, true);
         }
 

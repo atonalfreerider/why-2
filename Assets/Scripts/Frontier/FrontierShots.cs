@@ -16,7 +16,8 @@ namespace Why.Frontier
     /// A line that names no place leaves the camera alone, so lines can follow each other like a viewer's hands do:
     /// <c>mouse= press= twice= scroll= key= type=</c> (<see cref="FrontierHands"/>) act in the order they are written, once the
     /// view has settled; <c>then=2</c> waits after them (1.2 s), <c>say=1</c> logs what the app now thinks, <c>film=8,.25</c>
-    /// takes that many frames that far apart instead of one, <c>cost=0</c> does not measure the frame's cost.
+    /// takes that many frames that far apart instead of one, <c>cost=0</c> does not measure the frame's cost, <c>bare=1</c> takes
+    /// the picture without a word on it (the pictures of <see cref="UI.HudViews"/>).
     /// </summary>
     public sealed class FrontierShots : GraphModule
     {
@@ -38,6 +39,17 @@ namespace Why.Frontier
 
         /// <summary>Settings that place the camera; a line with none of them leaves it where it is, or on its way.</summary>
         static readonly string[] places = { "view", "x", "y", "z", "city", "rank", "yaw", "pitch", "dist", "ground" };
+
+        /// <summary>Everything written on the screen goes, or comes back.</summary>
+        static void Bare(GraphRoot root, bool bare)
+        {
+            foreach (Canvas c in UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include))
+            {
+                if (c.isRootCanvas) c.enabled = !bare;
+            }
+
+            root.Labels.gameObject.SetActive(!bare);
+        }
 
         static float Number(string s) => float.Parse(s, NumberStyles.Float, CultureInfo.InvariantCulture);
 
@@ -75,6 +87,7 @@ namespace Why.Frontier
                         case "say": say = Number(v) > 0; break;
                         case "cost": cost = Number(v) > 0; break;
                         case "film": film = v; break;
+                        case "bare": Bare(root, Number(v) > 0); break;
                         case "view":
                             root.Focus(v, 0);
                             pose = root.Rig.Pose;

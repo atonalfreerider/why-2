@@ -37,6 +37,12 @@ namespace Why.Frontier
         /// <summary>The years one can turn to; first after last: the year line steps aside. Null: those of the lands.</summary>
         public Func<(int first, int last)> Years;
 
+        /// <summary>The only years there are, in order, when it knows no others: the year line becomes a row of them. Null: every year.</summary>
+        public int[] Stops;
+
+        /// <summary>What stands under the year when it is not today: where that was. Null: that it is a projection, when it lies ahead.</summary>
+        public Func<string> YearNote;
+
         /// <summary>Where the picked thing stands in this mode and how near to come, or null when it has no place there.</summary>
         public Func<Pick, (Vector3 at, float distance)?> Find;
     }
@@ -72,7 +78,28 @@ namespace Why.Frontier
         public static readonly ModeWords[] Words = new ModeWords[3];
 
         /// <summary>The years one can turn to in the mode one is in.</summary>
-        public static (int first, int last) Span => Words[(int)now]?.Years?.Invoke() ?? (FrontierState.First, FrontierState.Last);
+        public static (int first, int last) Span => Stops is int[] s ? (s[0], s[s.Length - 1]) : Words[(int)now]?.Years?.Invoke() ?? (FrontierState.First, FrontierState.Last);
+
+        /// <summary>The only years there are in the mode one is in, or null.</summary>
+        public static int[] Stops => Words[(int)now]?.Stops;
+
+        /// <summary>The year nearest to one asked for that the mode one is in knows.</summary>
+        internal static float Within(float year)
+        {
+            if (Stops is int[] stops)
+            {
+                int best = stops[0];
+                foreach (int s in stops)
+                {
+                    if (Mathf.Abs(s - year) < Mathf.Abs(best - year)) best = s;
+                }
+
+                return best;
+            }
+
+            (int first, int last) = Span;
+            return first <= last ? Mathf.Clamp(year, first, last) : year;
+        }
 
         /// <summary>A part draws this mode: only then can it be chosen.</summary>
         public static bool Has(Mode mode) => mode == Mode.Where || Opening[(int)mode] != null;

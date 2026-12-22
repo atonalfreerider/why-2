@@ -102,8 +102,7 @@ namespace Why.Frontier
             get => FrontierRoot.WantYear + beyond;
             set
             {
-                (int first, int last) = FrontierMode.Span;
-                float y = first <= last ? Mathf.Clamp(value, first, last) : value, land = Mathf.Clamp(y, First, Last);
+                float y = FrontierMode.Within(value), land = Mathf.Clamp(y, First, Last);
                 if (Mathf.Abs(Year - y) < 1e-3f) return;
                 beyond = y - land;
                 FrontierRoot.WantYear = land;

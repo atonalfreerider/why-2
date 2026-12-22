@@ -1,0 +1,312 @@
+using System;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
+using Why.Frontier;
+using Subject = Why.Frontier.Lens;
+
+namespace Why.UI
+{
+    /// <summary>
+    /// All the ways to see on one sheet, in the order of time: how it came to be, how it is now, what could come. Each is a
+    /// picture, a name and the question it answers; a click goes there, from wherever one is. Opened by the button at the top or
+    /// C; closes with C, Esc or a click outside. A way whose part is not there is left out.
+    /// </summary>
+    public sealed class HudViews
+    {
+        sealed class View
+        {
+            /// <summary>Its picture is Resources/UI/views/&lt;Id&gt;.</summary>
+            public string Id, Name, Asks;
+
+            public Action Go;
+
+            /// <summary>It can be opened; and it is what one sees now.</summary>
+            public Func<bool> There, Here;
+        }
+
+        sealed class Tile
+        {
+            public View View;
+            public RectTransform Rect;
+            public Image Rim;
+            public RawImage Picture;
+            public TextMeshProUGUI Name, Asks;
+            public bool Hovered;
+            public float Lit;
+        }
+
+        sealed class Group
+        {
+            public TextMeshProUGUI Head;
+
+            /// <summary>On a wide screen it stands beside the group before it.</summary>
+            public bool Beside;
+
+            public readonly List<Tile> Tiles = new List<Tile>();
+        }
+
+        const string Folder = "UI/views/";
+        const float Side = 88, TallSide = HudKit.PortraitMargin, Between = 18, Apart = 72, HeadHeight = 36, NameHeight = 25, AsksHeight = 38, GroupGap = 26;
+
+        /// <summary>The widest a picture gets: it holds 512 pixels.</summary>
+        const float Widest = 256;
+
+        readonly GraphRoot root;
+        readonly UiFade fade;
+        readonly RectTransform panel, content;
+        readonly ScrollRect scroll;
+        readonly TextMeshProUGUI title, hint;
+        readonly List<Group> groups = new List<Group>();
+        Vector2 size;
+        bool tall;
+
+        public bool Open => fade.Shown;
+
+        public HudViews(Transform parent, GraphRoot graphRoot)
+        {
+            root = graphRoot;
+            panel = UiFactory.Rect(parent, "Views").Fill();
+            Image back = panel.gameObject.AddComponent<Image>();
+            back.color = new Color(0.006f, 0.008f, 0.014f); // solid: words through words are no words
+            Button away = panel.gameObject.AddComponent<Button>();
+            away.transition = Selectable.Transition.None;
+            away.navigation = new Navigation { mode = Navigation.Mode.None };
+            away.onClick.AddListener(() =>
+            {
+                HudKit.ReleaseSelection();
+                Show(false);
+            });
+
+            title = HudKit.Line(panel, "Title", "Ways to see", 27, GraphStyle.Text);
+            hint = HudKit.Line(panel, "Hint", "C or Esc to close", HudKit.SizeBody, GraphStyle.TextDim, FontStyles.Normal, TextAlignmentOptions.TopRight);
+
+            RectTransform window = UiFactory.Rect(panel, "Window");
+            window.gameObject.AddComponent<RectMask2D>();
+            window.gameObject.AddComponent<Image>().color = Color.clear; // so that wheel and finger move the sheet between the tiles too
+            content = UiFactory.Rect(window, "Content");
+            scroll = window.gameObject.AddComponent<ScrollRect>();
+            scroll.viewport = window;
+            scroll.content = content;
+            scroll.horizontal = false;
+            scroll.scrollSensitivity = 40;
+            scroll.movementType = ScrollRect.MovementType.Clamped;
+
+            fade = new UiFade(panel.gameObject, 0, 5f, true);
+        }
+
+        // ------------------------------------------------------------------ the ways
+
+        /// <summary>Made when it is first opened: by then every part has said whether it is there.</summary>
+        void Build()
+        {
+            Add("How it came to be", Clock("overview", "Everything", "How did it get from the Big Bang to us?"), Clock("cosmos", "Cosmos", "Where does matter come from?"),
+                Clock("life", "Life", "Who grew out of whom?"), Clock("hominins", "Hominins", "Which ape became us?"), Clock("prehistory", "Peoples", "How did we fill the Earth?"),
+                Clock("civilizations", "Civilizations", "Who held power, from west to east?"), Clock("smv", "Lives of women and men", "Who was sought after, and when?"),
+                Clock("footprint", "Human footprint", "What do we take from life and matter?"));
+            Add("How it is now", Present("where", "The lands", "Who stands where, and how high?", Mode.Where, Subject.People), Present("why", "The causes", "What stands on what, and who is paid?", Mode.Why, Subject.People),
+                Present("money", "The two rivers", "Where does each dollar go?", Mode.Where, Subject.Money), Present("power", "Power", "Who answers to whom?", Mode.Where, Subject.Power),
+                Present("seen", "Being seen", "Who is watched, and by how many?", Mode.Where, Subject.Attention));
+            Add("What could come", Present("next", "What next", "What would we have predicted, and what happened?", Mode.Next, null), Present("futures", "Futures", "How could the lands move?", Mode.Where, Subject.Future),
+                Present("me", "Your ways up", "Where could you stand in ten years?", Mode.Where, Subject.People, () => FrontierState.Placing = true));
+            Add("Earlier drawings", Scene("economy", "The American economy", "The first drawing: 22 views of one country", GraphScene.Economy), Scene("life-story", "Your life", "Your own years, kept on this machine", GraphScene.Personal));
+            groups[groups.Count - 1].Beside = true;
+        }
+
+        View Clock(string preset, string name, string asks) => new View
+        {
+            Id = preset, Name = name, Asks = asks, There = () => ViewPresets.Get(preset) != null, Here = () => !Hud.FrontierShown && root.CurrentPreset?.Id == preset, Go = () => root.Focus(preset)
+        };
+
+        View Scene(string id, string name, string asks, string scene) => new View { Id = id, Name = name, Asks = asks, There = () => true, Here = () => false, Go = () => GraphRoot.OpenScene(scene) };
+
+        /// <summary>One way to see the present: its mode, the question asked of it, and what is done once one is there.</summary>
+        View Present(string id, string name, string asks, Mode mode, Subject? lens, Action then = null) => new View
+        {
+            Id = id, Name = name, Asks = asks, There = () => FrontierMode.Has(mode),
+            Here = () => Hud.FrontierShown && FrontierMode.Now == mode && (!lens.HasValue || FrontierState.Lens == lens) && FrontierState.Placing == (then != null),
+            Go = () =>
+            {
+                bool here = FrontierRoot.Here;
+                FrontierState.Picked = null;
+                FrontierState.Placing = false;
+                if (lens.HasValue) FrontierState.Lens = lens.Value;
+                FrontierMode.Forget(mode);
+                bool turned = FrontierMode.Now != mode;
+                FrontierMode.Now = mode;
+                if (!here) root.Focus(GraphRoot.Frontier, 3f);
+                if (!here || !turned) FrontierMode.Open();
+                then?.Invoke();
+            }
+        };
+
+        void Add(string head, params View[] views)
+        {
+            Group g = new Group { Head = HudKit.Line(content, head, head, 17, Color.Lerp(GraphStyle.TextDim, GraphStyle.Text, 0.45f)) };
+            foreach (View v in views)
+            {
+                if (v.There()) g.Tiles.Add(Make(v));
+            }
+
+            if (g.Tiles.Count == 0) g.Head.gameObject.SetActive(false);
+            groups.Add(g);
+        }
+
+        Tile Make(View view)
+        {
+            Tile t = new Tile { View = view, Rect = UiFactory.Rect(content, view.Id) };
+            Image hit = t.Rect.gameObject.AddComponent<Image>();
+            hit.color = Color.clear;
+            Button b = t.Rect.gameObject.AddComponent<Button>();
+            b.transition = Selectable.Transition.None;
+            b.navigation = new Navigation { mode = Navigation.Mode.None };
+            b.onClick.AddListener(() =>
+            {
+                HudKit.ReleaseSelection();
+                Show(false);
+                view.Go();
+            });
+            t.Rect.gameObject.AddComponent<HoverRelay>().Changed = over => t.Hovered = over;
+
+            t.Rim = UiFactory.Panel(t.Rect, "Rim", Color.clear, false);
+            t.Rim.pixelsPerUnitMultiplier = HudKit.CornerScale;
+            Image frame = UiFactory.Panel(t.Rect, "Frame", new Color(0.03f, 0.035f, 0.05f), false);
+            frame.pixelsPerUnitMultiplier = HudKit.CornerScale;
+            frame.gameObject.AddComponent<Mask>();
+            t.Picture = UiFactory.Rect(frame.transform, "Picture").Fill().gameObject.AddComponent<RawImage>();
+            t.Picture.raycastTarget = false;
+            t.Picture.color = Color.clear;
+            t.Name = HudKit.Line(t.Rect, "Name", view.Name, 16.5f, GraphStyle.Text);
+            t.Asks = UiFactory.Text(t.Rect, "Asks", view.Asks, HudKit.SizeBody, GraphStyle.TextDim);
+            return t;
+        }
+
+        // ------------------------------------------------------------------ on screen
+
+        public void Toggle() => Show(!Open);
+
+        public void Show(bool show)
+        {
+            fade.Show(show); // first: a text that is not awake cannot be measured
+            if (show && groups.Count == 0)
+            {
+                Build();
+                foreach (Group g in groups)
+                {
+                    foreach (Tile t in g.Tiles) Load(t);
+                }
+
+                Layout(size, tall);
+            }
+
+            if (show) content.anchoredPosition = Vector2.zero;
+        }
+
+        /// <summary>The picture comes in beside the running app; until it is there the tile is dark.</summary>
+        static void Load(Tile t)
+        {
+            ResourceRequest r = Resources.LoadAsync<Texture2D>(Folder + t.View.Id);
+            r.completed += _ =>
+            {
+                if (t.Picture != null && r.asset is Texture2D picture) t.Picture.texture = picture;
+            };
+        }
+
+        public void Layout(Vector2 screen, bool portrait)
+        {
+            size = screen;
+            tall = portrait;
+            HudKit.SafeInsets(UiFactory.CanvasScale, out float below, out float above);
+            float side = tall ? TallSide : Side, top = (tall ? 14 : 44) + above, inner = size.x - 2 * side;
+            hint.gameObject.SetActive(!tall);
+            HudKit.PlaceTopLeft(title.rectTransform, side, top, HudKit.FitText(title));
+            hint.rectTransform.Place(Vector2.one, Vector2.one, new Vector2(-side, -top - 10), HudKit.FitText(hint));
+            scroll.viewport.Fill(0, below, 0, top + (tall ? 44 : 62));
+
+            float y = 0;
+            for (int g = 0; g < groups.Count;)
+            {
+                // the groups that share this row, and how wide a picture then is
+                int last = g + 1, tiles = groups[g].Tiles.Count;
+                while (!tall && last < groups.Count && groups[last].Beside) tiles += groups[last++].Tiles.Count;
+                float gaps = (last - g - 1) * (Apart - Between);
+                int columns = tall ? 2 : Mathf.Max(1, Mathf.Min(tiles, Mathf.FloorToInt((inner - gaps + Between) / (190 + Between))));
+                float width = Mathf.Min((inner - gaps + Between) / columns - Between, Widest), high = width * 9 / 16, step = high + NameHeight + AsksHeight + 12, x = side;
+                int at = 0;
+                for (; g < last; g++)
+                {
+                    Group group = groups[g];
+                    if (group.Tiles.Count == 0) continue;
+                    HudKit.PlaceTopLeft(group.Head.rectTransform, x, y, HudKit.FitText(group.Head));
+                    foreach (Tile t in group.Tiles)
+                    {
+                        if (at == columns)
+                        {
+                            at = 0;
+                            x = side;
+                            y += step;
+                        }
+
+                        Place(t, x, y + HeadHeight, width, high);
+                        x += width + Between;
+                        at++;
+                    }
+
+                    x += Apart - Between;
+                }
+
+                y += HeadHeight + step + GroupGap;
+            }
+
+            content.anchorMin = new Vector2(0, 1);
+            content.anchorMax = new Vector2(1, 1);
+            content.pivot = new Vector2(0.5f, 1);
+            content.sizeDelta = new Vector2(0, y);
+            content.anchoredPosition = Vector2.zero;
+        }
+
+        static void Place(Tile t, float x, float y, float width, float high)
+        {
+            HudKit.PlaceTopLeft(t.Rect, x, y, new Vector2(width, high + NameHeight + AsksHeight));
+            HudKit.PlaceTopLeft(t.Rim.rectTransform, -2, -2, new Vector2(width + 4, high + 4));
+            HudKit.PlaceTopLeft((RectTransform)t.Picture.transform.parent, 0, 0, new Vector2(width, high));
+            HudKit.PlaceTopLeft(t.Name.rectTransform, 1, high + 7, new Vector2(width, NameHeight));
+            HudKit.PlaceTopLeft(t.Asks.rectTransform, 1, high + 7 + NameHeight, new Vector2(width - 6, AsksHeight));
+        }
+
+        /// <summary>Its keys. True: it took one.</summary>
+        public bool Keys(Keyboard kb)
+        {
+            if (kb.cKey.wasPressedThisFrame)
+            {
+                Toggle();
+                return true;
+            }
+
+            if (!Open || !kb.escapeKey.wasPressedThisFrame) return false;
+            Show(false);
+            return true;
+        }
+
+        public void Tick(float dt)
+        {
+            fade.Tick(dt);
+            if (!panel.gameObject.activeSelf) return;
+            foreach (Group g in groups)
+            {
+                foreach (Tile t in g.Tiles)
+                {
+                    bool here = t.View.Here();
+                    t.Lit = Mathf.MoveTowards(t.Lit, t.Hovered ? 1 : 0, 6 * dt);
+                    Color rim = Color.white;
+                    rim.a = Mathf.Max(here ? 0.75f : 0, 0.5f * t.Lit);
+                    t.Rim.color = rim;
+                    t.Picture.color = t.Picture.texture != null ? Color.Lerp(new Color(0.8f, 0.8f, 0.8f), Color.white, t.Lit) : Color.clear;
+                    t.Asks.color = Color.Lerp(GraphStyle.TextDim, GraphStyle.Text, t.Lit);
+                }
+            }
+        }
+    }
+}

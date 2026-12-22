@@ -241,6 +241,9 @@ namespace Why.UI
                 if (cut.Add(pick.Kind + FrontierState.Lens)) Debug.Log($"[Why] frontier card '{pick.Kind}' under {FrontierState.Lens}: {whole} words, cut to {words}");
             }
 
+            // a head with nothing left under it goes too
+            while (shownRows > 0 && string.IsNullOrEmpty(card.Rows[shownRows - 1].Value) && shownRows < card.Rows.Count) shownRows--;
+
             float y = Pad - 2;
             y += Put(title, card.Title, y, inner - 24) + 2;
             y += Put(subtitle, card.Subtitle, y, inner);
@@ -447,7 +450,8 @@ namespace Why.UI
                 CameraPose pose = rig.Pose;
                 float unit = scale / FrontierRoot.PixelsAtOne;
                 // on a phone up, to the middle of what the card leaves free
-                if (portrait) pose.Target = FrontierPlaces.Lift(rig, pose, pick.World, 0.5f * (at.yMax - Head) * unit);
+                if (portrait && FrontierMode.Now != Mode.Where) pose.Target += rig.Cam.transform.up * ((thing.y - 0.5f * (at.yMax + canvas.y - Head)) * unit * p.z);
+                else if (portrait) pose.Target = FrontierPlaces.Lift(rig, pose, pick.World, 0.5f * (at.yMax - Head) * unit);
                 else pose.Target += rig.Cam.transform.right * ((thing.x - canvas.x * 0.55f) * unit * p.z);
                 rig.FlyTo(pose, 0.9f);
             }

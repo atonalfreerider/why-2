@@ -76,6 +76,9 @@ namespace Why.Frontier
         // the clock starts to step back here and has gone there; a trace of it stays
         const float BackFrom = 9f, BackTo = 4.5f, BackMost = 0.93f;
 
+        // behind the mountain of causes it stands as a faint sign of where all this comes from
+        const float BackWhy = 0.95f;
+
         static readonly int BackId = Shader.PropertyToID("_WhyBack");
 
         /// <summary>Raised after the year changed what the land shows; places on the ground must be asked for again.</summary>
@@ -187,6 +190,8 @@ namespace Why.Frontier
             if (own && rig.Flying) return true;
             // passing by is no visit: the opening's camera rides over the lands, and so may a flight to another view
             if (GraphReveal.On || (!own && rig.Flying && !Here)) return false;
+            // the other ways of seeing stand over the same place and are higher and deeper: they keep the screen in their own view
+            if (own && FrontierMode.Now != Mode.Where) return (rig.Pose.Target - Transform.position).sqrMagnitude < 18f * 18f && Across < 1.6f * OwnFrom;
             return Mathf.Abs(Focus.x - 0.4f) < 9f && Mathf.Abs(Focus.z - 0.1f) < 6.5f &&
                    Across < (own ? OwnFrom : Here ? FarFrom : NearFrom);
         }
@@ -228,7 +233,9 @@ namespace Why.Frontier
             FocusTile = Land.NearestTile(new Vector2(Focus.x, Focus.z));
             Here = HasScreen(rig);
             GraphRoot.Instance.Mirror = Presence > 0.02f && True < 0.98f && (Here || Across < 2 * FarFrom);
-            float back = Here ? Mathf.Max(BackMost * Mathf.SmoothStep(0, 1, Mathf.InverseLerp(BackFrom, BackTo, Across)), 1 - FrontierMode.Shown(Mode.Where)) : 0;
+            float near = BackMost * Mathf.SmoothStep(0, 1, Mathf.InverseLerp(BackFrom, BackTo, Across));
+            float back = Here ? Mathf.Lerp(near, 1, FrontierMode.Shown(Mode.Next)) : 0;
+            if (Here) back = Mathf.Lerp(back, Mathf.Max(BackWhy, near), FrontierMode.Shown(Mode.Why));
             if (back != Back)
             {
                 Back = Mathf.MoveTowards(Back, back, dt * 1.6f);

@@ -46,7 +46,7 @@ def main(here=HERE, out=OUT, app=APP, full=False):
         link = {l["id"]: l["url"] for n in ("matter", "life", "us", "world") for l in json.load(open(os.path.join(here, "data", n + ".json")))["series"]}
         show = [dict({k: by[i][k] for k in ("id", "unit", "tier", "kind", "source", "before", "beforeYear", "middle", "fifty", "eighty", "past")}, name=name, full=by[i]["name"], url=link[i], say=say,
                      years=[p for p in by[i]["years"] if p[0] >= 1978]) for i, name, say in w["show"]]
-        json.dump(dict(made=s.get("made", ""), score=w["score"], first=w["appFirst"], lines=show), open(app, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        json.dump(dict(made=s.get("made", ""), score=w["score"], first=w["appFirst"], events=w.get("events", {}), lines=show), open(app, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         print(len(show), "lines for the app,", round(os.path.getsize(app) / 1000), "kB")
 
 

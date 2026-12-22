@@ -58,6 +58,16 @@ namespace Why.Frontier
 
         static void Look()
         {
+            if (NextState.Yearly)
+            {
+                // the next year has its own two lines: its name, and how the test on the past came out
+                sentence = NextYear.Sentence;
+                honest = NextYear.Score;
+                note = "";
+                said = -1;
+                return;
+            }
+
             if (said == NextState.Version || NextState.Group == null) return;
             said = NextState.Version;
             honest = "";
@@ -378,7 +388,7 @@ namespace Why.Frontier
         /// <summary>The tiers this river has, or the stop that is told, and what loose light means.</summary>
         internal static (string word, Color color, bool loose)[] Key()
         {
-            if (Covered) return noKey;
+            if (Covered || NextState.Yearly) return noKey;
             NextBook.Group g = NextState.Group;
             object of = NextState.Stop != null ? NextState.Stop : g;
             if (of == keyed && key != null) return key;
@@ -401,7 +411,7 @@ namespace Why.Frontier
             return key = list.ToArray();
         }
 
-        internal static string Light() => Covered ? "" : NextState.Stop != null ? "Loose: what was foretold. Solid: what happened"
+        internal static string Light() => Covered || NextState.Yearly ? "" : NextState.Stop != null ? "Loose: what was foretold. Solid: what happened"
             : !NextState.Happened || NextState.Open ? "Each loose light is one way it could go" : Surprised ? "Loose: what could have come. White: a surprise" : "Loose: what could have come. Solid: what came";
 
         static int looked = -1;

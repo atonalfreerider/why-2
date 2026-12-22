@@ -141,7 +141,7 @@ namespace Why.Frontier
             if (swing < 0) return;
             swing = Mathf.Min(1, swing + GraphTime.Delta / SwingSeconds);
             float e = swing * swing * swing * (swing * (swing * 6 - 15) + 10), i = 1 - e;
-            CameraPose to = Opening();
+            CameraPose to = View();
             float yaw = from.Yaw + Mathf.DeltaAngle(from.Yaw, to.Yaw);
             rig.SetPose(new CameraPose
             {
@@ -150,6 +150,9 @@ namespace Why.Frontier
             });
             if (swing >= 1) swing = -1;
         }
+
+        /// <summary>The first view of the tab that is open.</summary>
+        static CameraPose View() => NextState.Yearly ? NextYear.Pose() : Opening();
 
         static void Limit(CameraRig rig, bool on)
         {
@@ -220,7 +223,7 @@ namespace Why.Frontier
             bool on = Shown > 0.002f;
             if (!on) Come = Gone = 0;
             if (Transform.gameObject.activeSelf != on) Transform.gameObject.SetActive(on);
-            if (Shape() && FrontierMode.Now == Mode.Next && FrontierRoot.Here) rig.FlyTo(Opening(), 0.8f);
+            if (Shape() && FrontierMode.Now == Mode.Next && FrontierRoot.Here) rig.FlyTo(View(), 0.8f);
             Arrive(rig);
             Limit(rig, FrontierMode.Now == Mode.Next && FrontierRoot.Here && Shown > 0.5f);
             Distance = Mathf.Max(1e-4f, rig.Pose.Distance);

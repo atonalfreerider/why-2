@@ -318,7 +318,8 @@ namespace Why.UI
                 return;
             }
 
-            float year = FrontierState.Year, next = year + Pace * dt;
+            float own = FrontierMode.Words[(int)FrontierMode.Now]?.Pace?.Invoke() ?? 0;
+            float year = FrontierState.Year, next = year + (own > 0 ? own : Pace) * dt;
             // the land is still on its way back to the start
             if (FrontierRoot.Year > Mathf.Clamp(year, FrontierState.First, FrontierState.Last) + 1.5f) return;
             float end = FrontierRoot.Land.Until;

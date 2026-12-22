@@ -37,6 +37,9 @@ namespace Why.Frontier
         /// <summary>The years one can turn to; first after last: the year line steps aside. Null: those of the lands.</summary>
         public Func<(int first, int last)> Years;
 
+        /// <summary>Years a second while the year line runs; null or 0: the line's own pace.</summary>
+        public Func<float> Pace;
+
         /// <summary>The only years there are, in order, when it knows no others: the year line becomes a row of them. Null: every year.</summary>
         public int[] Stops;
 

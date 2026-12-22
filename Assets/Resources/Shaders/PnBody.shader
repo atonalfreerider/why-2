@@ -139,7 +139,9 @@ Shader "Why/PnBody"
                     float turn = (chance2 < 0.5 ? -1 : 1) * (0.45 + 0.35 * chance2) * (head ? 0.6 : 1) + 0.10 * sin(6.2831853 * (PnRun(0.13) + chance)), cs = cos(turn), sn = sin(turn);
                     c = c * cs + cross(axis, c) * sn + axis * dot(axis, c) * (1 - cs);
                     c *= head ? 0.66 : 0.82;
+                    float near = hand ? 0.5 : 1;      // one's own arm is near the eye
                     off = head ? 0.012 + 0.004 * sin(6.2831853 * (PnRun(0.19) + chance2)) : 0.022 + 0.012 * chance + 0.006 * sin(6.2831853 * (PnRun(0.19) + chance2));
+                    off *= near;
                     turns = max(turns * 0.3, 0.55);
                 }
 

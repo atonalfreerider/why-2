@@ -12,7 +12,7 @@ for the nets 0 (the one in front), 1 (farther off), 2 (far away) and 3 (the chil
   cutPos    poses x corners x 3   places in the box of the header
   cutTri    facets x 3            corners, turned so that the facet looks outward
   cutFacet  facets x 2            what it is (0 matter: legs and feet, 1 life: trunk, 2 mind: head, arms, hands; 4 added: glass; 8 added:
-                                  stands off and breathes), how far down the way from the head into the fingers it lies (255: not on that way)
+                                  stands off and breathes; 16 added: a plate has left it and it lies in shadow), how far down the way from the head into the fingers it lies (255: not on that way)
   cutRidge  facets x 3            how bright the side opposite each corner is as a ridge (jaw, shoulders, spine, shin)
 
   python3 Tools/frontier/person_bodies.py [FILE.bytes] [--look PICTURE.png]

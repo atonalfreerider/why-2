@@ -16,7 +16,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from person_bodies import FILE, MIND, Net, across, outward, read, rims, unit, write  # noqa: E402
+from person_bodies import FILE, LOOSE, MIND, SOCKET, Net, across, outward, read, rims, unit, write  # noqa: E402
 
 BOX = 0.45                                       # the box all points lie in
 UP = np.array([0.0, 1.0, 0.0])
@@ -118,6 +118,26 @@ def figure(hand, parts, plans=None):
     return net
 
 
+def loose(tri, facet, ridge, points):
+    """On one's own arm too a few facets sit loose toward what may come: copies that the shader lets stand off and breathe, and the facet
+    each left lies in shadow."""
+    p = points[0]
+    n = np.cross(p[tri[:, 1]] - p[tri[:, 0]], p[tri[:, 2]] - p[tri[:, 0]])
+    n = n / (np.linalg.norm(n, axis=1, keepdims=True) + 1e-12)
+    middle, picked = p[tri].mean(1), []
+    for i in sorted(np.flatnonzero((n[:, 1] > 0.6) & (middle[:, 2] > -0.22) & (middle[:, 2] < -0.035)), key=lambda i: -n[i, 1]):
+        if all(np.linalg.norm(middle[i] - middle[j]) > 0.042 for j in picked):
+            picked.append(i)
+        if len(picked) == 4:
+            break
+    copies = facet[picked].copy()
+    copies[:, 0] |= LOOSE
+    facet = facet.copy()
+    facet[picked, 0] |= SOCKET
+    print(f'  {len(picked)} stand off')
+    return np.concatenate([tri, tri[picked]]), np.concatenate([facet, copies]), np.concatenate([ridge, np.full((len(picked), 3), 0.55)])
+
+
 def make():
     hands = [Hand(k) for k in POSES]
     out, words = {}, {}
@@ -133,6 +153,7 @@ def make():
                 a, b = int(t[(k + 1) % 3]), int(t[(k + 2) % 3])
                 ridge[i, k] = first.ridges.get((min(a, b), max(a, b)), 0)
         print(f'hand {name}: {len(tri)} facets, {points.shape[1]} corners, {rims(tri)} open sides')
+        tri, facet, ridge = loose(tri, facet, ridge, points)
         out['handCutPos' + name] = np.clip(np.round((points + BOX) / (2 * BOX) * 65535), 0, 65535)
         out['handCutTri' + name] = tri
         out['handCutFacet' + name] = facet

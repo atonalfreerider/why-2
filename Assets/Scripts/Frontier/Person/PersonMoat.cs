@@ -162,7 +162,7 @@ namespace Why.Frontier
                         Vector3 palm = o.Up.Way(h == 0 ? PersonJoint.LeftNormal : PersonJoint.RightNormal);
                         if (mine > 0)
                         {
-                            Vector3 wrist = cast.Mine.Out(h, new Vector3(0, -0.006f, -0.082f));
+                            Vector3 wrist = cast.Mine.Out(h, new Vector3(0, -0.006f, -0.056f));
                             along = Vector3.Slerp(along, (wrist - cast.Mine.Out(h, new Vector3(0, -0.012f, -0.30f))).normalized, mine);
                             end = Vector3.Lerp(end, wrist, mine);
                             palm = Vector3.Slerp(palm, cast.Mine.Up(h), mine);
@@ -171,7 +171,7 @@ namespace Why.Frontier
                         side = Vector3.Cross(along, palm).normalized;
                         // clear of the arm on every side; from far off a little larger, so that the blades can still be counted
                         broad = Mathf.Lerp(0.050f, 0.047f, mine);
-                        high = Mathf.Lerp(0.082f, 0.060f, mine);
+                        high = Mathf.Lerp(0.082f, 0.036f, mine);
                     }
 
                     // the points of the blades reach the wrist, the ring lies behind them
@@ -182,8 +182,9 @@ namespace Why.Frontier
                     Tell(c, ref c.Stands, UpId, new Vector4(along.x, along.y, along.z, high));
                     Tell(c, ref c.Side, SideId, new Vector4(side.x, side.y, side.z, 2 * who + h));
                     // they flare, so that seen from the end of the arm they still stand round it as blades
-                    Tell(c, ref c.Size, SizeId, new Vector4((s.Owns ? 1.36f : Mathf.Lerp(2.25f, 1.55f, mine)) * broad, broad, 0, 0));
-                    Tell(c, ref c.Look, LookId, new Vector4(1.1f, worn, h == 0 ? 0.36f : 0.14f, there));
+                    // near one's own eye they are small and narrow, or they would hide the arm
+                    Tell(c, ref c.Size, SizeId, new Vector4((s.Owns ? 1.36f : Mathf.Lerp(2.25f, 1.40f, mine)) * broad, broad, s.Owns ? 1 : Mathf.Lerp(1, 0.6f, mine), 0));
+                    Tell(c, ref c.Look, LookId, new Vector4(Mathf.Lerp(1.1f, 0.8f, mine), worn, h == 0 ? 0.36f : 0.14f, there));
                 }
             }
         }

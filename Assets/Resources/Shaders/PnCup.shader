@@ -8,7 +8,7 @@ Shader "Why/PnCup"
         _At ("The middle of the ring, metres; blades", Vector) = (0, 0, 0, 3)
         _Up ("Which way the blades stand; how high, metres", Vector) = (0, 1, 0, 0.07)
         _Side ("Across the wrist; chance", Vector) = (1, 0, 0, 1)
-        _Size ("Radius at the points, at the foot", Vector) = (0.064, 0.052, 0, 0)
+        _Size ("Radius at the points, at the foot, how broad the blades", Vector) = (0.064, 0.052, 0, 0)
         _Look ("Light, blades broken, on which side, how much of it is there", Vector) = (1, 0, 0, 1)
         _Rows ("Up to which part of the blades the strongest protection reaches, the middle one", Vector) = (1, 1, 0, 0)
         _C0 ("Colour of the strongest protection", Vector) = (0.2, 0.42, 1, 0)
@@ -91,7 +91,7 @@ Shader "Why/PnCup"
                     bool broken = (i == 0 && _Look.y > 0.5) || (i == 2 && _Look.y > 1.5);
                     float high = H * grown * (broken ? 0.46 + 0.1 * (i & 1) : 1), flare = (_Size.x - R) * (broken ? 0.9 : 1);
                     float side = (k & 1) != 0 ? 1 : -1;
-                    float up = k < 2 ? 0 : k < 4 ? 0.62 : 1, half_ = R * (k < 2 ? 0.25 : k < 4 ? 0.38 : 0);
+                    float up = k < 2 ? 0 : k < 4 ? 0.62 : 1, half_ = R * (k < 2 ? 0.25 : k < 4 ? 0.38 : 0) * (_Size.z > 0 ? _Size.z : 1);
                     // broken off aslant
                     if (broken && k == 4) half_ = -R * 0.12;
                     p = _At.xyz + out_ * (R + flare * up) + Y * high * up + d * side * half_ * step(0.001, grown);

@@ -321,7 +321,7 @@ namespace Why
                 yield return SmokeChecks.Capture($"{scene}-tour-00-title", root.CurrentPreset);
                 // each stop: let the camera settle, finish the card's typewriter, let the whole text lay out, capture, and
                 // only then move on (the frame shows the stop it is named after, with its card complete); stop at the end
-                // card: "next" there continues into the economy, which this test does itself
+                // card: "next" there leads on into the present
                 director.NextStep();
                 for (int n = 0; n < 200 && director.TourRunning && !director.AtEndCard; n++)
                 {

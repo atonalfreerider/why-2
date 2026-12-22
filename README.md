@@ -102,7 +102,7 @@ per region; from close by each opens into a cloud laid out by who follows whom.
 | U | unroll the timeline around what you are looking at (again to roll back up) |
 | [ / ] | widen / narrow the unrolled time window |
 | L | cycle log / mixed / linear time in the unrolled window |
-| T | guided tour (director mode): Space / Right next, Left back, P pause, M mute the narration, Esc exit; it ends by continuing into the economy |
+| T | guided tour (director mode): Space / Right next, Left back, P pause, M mute the narration, Esc exit; it ends by continuing into the present, where you are shown around |
 | Tab | down into the present and back up to the clock |
 | R | in the economy: replay the wave - the crest advances a year at a time from 1950 to the latest year with what changed in each (again to pause, Shift + R from the start; also the play button on the year chip) |
 | F | people of this time: famous figures alive at the moment you are looking at; click one to follow their life |
@@ -128,10 +128,11 @@ In the present (0 or Tab):
 
 The whole model has a spoken, guided walkthrough in John's own voice (an ElevenLabs clone, "JohnV4"), top to
 bottom: it opens with why the graph exists - understand cause and effect and you can build a working model of the
-universe from the Big Bang to this moment - walks the three levels across 64 stops, and at its end continues straight
-into the economy scene for 20 more (the wave, its foundation, the price of money, other foundations, layers, companies
-and what they spend, golden circles, attention, rivers of desire and fear, what moves people up or down, one person's mind,
-tit for tat, the ladder, where you stand). About 38 minutes in all; the six newest economy stops (`hills_money`,
+universe from the Big Bang to this moment - walks the three levels across 66 stops, and at its end leads into the
+present, where a short walk in writing goes on. The older economy scene has a tour of its own (T there), 20 stops: the wave,
+its foundation, the price of money, other foundations, layers, companies and what they spend, golden circles, attention,
+rivers of desire and fear, what moves people up or down, one person's mind, tit for tat, the ladder, where you stand.
+Its six newest stops (`hills_money`,
 `hills_regimes`, `hills_strategy`, `hills_attention`, `hills_mobility`, `hills_you`) are written and checked but not yet
 voiced, so they read their on-screen text until `python3 Tools/synthesize-narration-elevenlabs.py --only economy_narration`
 is run.

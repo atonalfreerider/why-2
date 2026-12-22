@@ -253,20 +253,8 @@ namespace Why.Director
             BuildUi();
         }
 
-        /// <summary>
-        /// Set when the universe tour continues into the economy: the next scene's director starts its tour as soon as
-        /// the graph has loaded, so the whole model plays as one walkthrough from the Big Bang to the economy.
-        /// </summary>
-        static bool continueTourInNextScene;
-
         public override void OnLoaded(GraphRoot graphRoot)
         {
-            if (continueTourInNextScene)
-            {
-                continueTourInNextScene = false;
-                startRequested = true;
-            }
-
             if (startRequested) StartTour();
             else StartCoroutine(ValidateNextFrame());
         }
@@ -432,12 +420,25 @@ namespace Why.Director
             }
         }
 
-        /// <summary>The universe tour's last card: open the economy scene and keep narrating there.</summary>
-        void ContinueIntoEconomy()
+        /// <summary>The universe tour's last card: on into the present, the newest link of the chain, and around in it.</summary>
+        void ContinueIntoPresent()
         {
-            continueTourInNextScene = true;
             ExitTour();
-            GraphRoot.OpenScene(GraphScene.Economy);
+            root.Focus(GraphRoot.Frontier);
+            showAround = true;
+        }
+
+        /// <summary>The viewer is on the way from the tour's end into the present: once there, they are shown around.</summary>
+        bool showAround;
+
+        void ShowAround()
+        {
+            if (active || root.CurrentPreset == null || root.CurrentPreset.Id != GraphRoot.Frontier) showAround = false;   // they went elsewhere
+            else if (Frontier.FrontierRoot.Here && !root.Rig.Flying && Frontier.FrontierWalk.Current != null)
+            {
+                showAround = false;
+                if (!Frontier.FrontierWalk.Running) Frontier.FrontierWalk.Current.Begin();
+            }
         }
 
         void Restart()
@@ -464,7 +465,7 @@ namespace Why.Director
             ReleaseUiFocus();
             if (active && index >= steps.Count && !GraphScene.IsEconomy)
             {
-                ContinueIntoEconomy();
+                ContinueIntoPresent();
                 return;
             }
 
@@ -763,9 +764,9 @@ namespace Why.Director
             // the narration's bridge: the economy is where the tour goes next, and the card says so too; the controls
             // after it are the other choice, so they say what they explore
             string next = economy ? ""
-                : "The newest link, the one people build on one another, is an economy: Continue opens the economy of " +
-                  "the United States, where the road of American lives goes on. ";
-            string explore = economy ? "Explore it on your own" : "Or explore the universe on your own";
+                : "The newest link is the one people build on one another: an economy. Go on into the present and see " +
+                  "who needs whom, who is paid and what may come of it.\n";
+            string explore = economy ? "Explore it on your own" : "Or look around on your own";
             panel.Present(new PanelContent
             {
                 Card = true,
@@ -784,11 +785,9 @@ namespace Why.Director
                     ? explore + ": scroll to zoom, right-drag to orbit, the number keys to change the " +
                       "view. Comma and period change the year the land opens; click a player or a lifeline to look " +
                       "inside it. H lists every control; T takes the tour again."
-                    : explore + ": scroll to zoom, right-drag to orbit, the number keys to " +
-                      "re-scale. U unrolls the clock where you look ([ and ] widen or narrow the window, L " +
-                      "switches between log and linear time). H lists every control; T takes the tour again."),
-                PrimaryLabel = economy ? "Explore" : "Continue: the economy",
-                Primary = economy ? (System.Action)ExitTour : ContinueIntoEconomy,
+                    : explore + ": scroll to come closer, right-drag to turn, C for every view, H for every key."),
+                PrimaryLabel = economy ? "Explore" : "Into the present",
+                Primary = economy ? (System.Action)ExitTour : ContinueIntoPresent,
                 SecondaryLabel = economy ? "Restart" : "Explore",
                 Secondary = economy ? (System.Action)Restart : ExitTour
             }, size => PanelPlacement.Choose(size, CanvasSize, hasTarget, placeAt, true));
@@ -874,6 +873,7 @@ namespace Why.Director
             float dt = GraphTime.Delta;
             HandleKeys();
             if (active) TickAutoplay(dt);
+            if (showAround) ShowAround();
             panel.Tick(dt);
         }
 

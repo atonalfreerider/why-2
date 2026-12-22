@@ -40,10 +40,18 @@ namespace Why.Matter
         /// <summary>The grid of the running scene (null before it is built).</summary>
         public static ExpansionGridLayer Current { get; private set; }
 
-        const string ShaderName = "Why/SpaceShell", DepthShaderName = "Why/SpaceDepth";
+        const string ShaderName = "Why/SpaceBlade", DepthShaderName = "Why/SpaceDepth";
 
-        /// <summary>Steps along and round a bright shell, and one between (half of them on a phone or a headset).</summary>
-        const int Along = 160, Round = 40, AlongBetween = 112, RoundBetween = 22;
+        /// <summary>Facets along a blade (they run outward, so one more waits at its root), and rows of them from its top down to its foot (ROWS of Why/SpaceBlade); a fin has one row.</summary>
+        const int Along = 30, Rows = 3;
+
+        /// <summary>E-folds after which a blade ends: on the clock, and in the three views of cosmic time.</summary>
+        const float BladeOnClock = 2.3f, BladeInLens = 3.4f;
+
+        static readonly int EndsId = Shader.PropertyToID("_Ends");
+
+        /// <summary>E-folds a facet is long.</summary>
+        const float FacetLong = 0.25f;
 
         const int Queue = GraphMaterials.QueueMatter - 300;
 
@@ -62,7 +70,7 @@ namespace Why.Matter
 
         /// <summary>Cells that run out a second, and how fast one may go at most in the middle of the screen (px at 1080p a second): close by they slow
         /// down, so that one can look at them.</summary>
-        const float RunsOut = 0.40625f, FastestPx = 40;
+        const float RunsOut = 0.125f, FastestPx = 26;
 
         /// <summary>By so many cells the points in them repeat (Why/SpaceShell), so the count may start again.</summary>
         const int CellsRound = 64;
@@ -81,14 +89,14 @@ namespace Why.Matter
         [StructLayout(LayoutKind.Sequential)]
         struct Vertex
         {
-            public Vector3 Pos;  // size, along, round
-            public Vector3 P;    // bright, highlight id, side of a rim's line
+            public Vector3 Pos;  // size, facets along, rows down
+            public Vector4 P;    // a blade or a fin, highlight id, corner of its facet or side of an edge's line, the facet's number or end of the line's piece
         }
 
         static readonly VertexAttributeDescriptor[] Layout =
         {
             new VertexAttributeDescriptor(VertexAttribute.Position, VertexAttributeFormat.Float32, 3),
-            new VertexAttributeDescriptor(VertexAttribute.TexCoord0, VertexAttributeFormat.Float32, 3)
+            new VertexAttributeDescriptor(VertexAttribute.TexCoord0, VertexAttributeFormat.Float32, 4)
         };
 
         static readonly int ProbeId = Shader.PropertyToID("_Probe"), BranchId = Shader.PropertyToID("_WhySpaceBranch"), FadeId = Shader.PropertyToID("_WhySpaceFade"), QuietId = Shader.PropertyToID("_Quiet"),
@@ -149,37 +157,60 @@ namespace Why.Matter
             Debug.Log($"[Why] ExpansionGridLayer.Prepare {sw.ElapsedMilliseconds} ms: {all.Count} shells, {shellVertices.Length} + {rimVertices.Length} vertices");
         }
 
+        /// <summary>
+        /// The facets: triangles between rows of corners, every other row half a facet farther along. Each has corners of its own, so that it is flat and its
+        /// edges can be drawn. The lit edges are straight pieces from corner to corner.
+        /// </summary>
         void Build()
         {
-            List<Vertex> walls = new List<Vertex>(130_000), lines = new List<Vertex>(8_000);
-            List<int> wallIndices = new List<int>(700_000), lineIndices = new List<int>(24_000);
-            bool few = MoteMeshBuilder.Share < 1;
+            List<Vertex> facets = new List<Vertex>(40_000), lines = new List<Vertex>(12_000);
+            List<int> lineIndices = new List<int>(18_000);
             foreach (SpaceShell shell in all)
             {
-                int id = shell.Id, along = shell.Bright ? Along : AlongBetween, round = shell.Bright ? Round : RoundBetween;
-                if (few)
+                float size = (float)shell.Size, bright = shell.Bright ? 1 : 0;
+                int rows = shell.Bright ? Rows : 1;
+                float Half(int row) => (row & 1) != 0 ? 0.5f : 0;
+                float Down(int row) => shell.Bright ? row : row * Rows;
+                Vertex At(int k, int row, int corner, float number) => new Vertex { Pos = new Vector3(size, k + Half(row), row < 0 ? -1 : Down(row)), P = new Vector4(bright, shell.Id, corner, number) };
+                for (int row = -1; row < rows; row++)
                 {
-                    along /= 2;
-                    round = round * 2 / 3;
+                    bool odd = (row & 1) != 0;
+                    for (int k = 0; k < Along; k++)
+                    {
+                        float number = 2 * k;
+                        facets.Add(At(k, row, 0, number));
+                        facets.Add(At(k + 1, row, 1, number));
+                        facets.Add(At(odd ? k + 1 : k, row + 1, 2, number));
+                        facets.Add(At(odd ? k : k + 1, row, 0, number + 1));
+                        facets.Add(At(k + 1, row + 1, 1, number + 1));
+                        facets.Add(At(k, row + 1, 2, number + 1));
+                    }
                 }
 
-                int first = walls.Count, line = lines.Count;
-                Vector3 p = new Vector3(shell.Bright ? 1 : 0, id, 0);
-                for (int i = 0; i <= along; i++)
+                foreach (int row in shell.Bright ? new[] { 0, Rows } : new[] { 0 })
+                    for (int k = 0; k < Along; k++)
+                    {
+                        int first = lines.Count;
+                        for (int end = 0; end < 2; end++)
+                            for (int side = -1; side < 2; side += 2)
+                                lines.Add(new Vertex { Pos = new Vector3(size, k + end + Half(row), Down(row)), P = new Vector4(bright, shell.Id, side, end) });
+                        Quad(lineIndices, first, first + 1, first + 2, first + 3);
+                    }
+
+                // the edge at its tip, from its top down to its foot
+                for (int row = 0; row < rows; row++)
                 {
-                    float a = i / (float)along;
-                    for (int j = 0; j <= round; j++) walls.Add(new Vertex { Pos = new Vector3((float)shell.Size, a, j / (float)round), P = p });
-                    lines.Add(new Vertex { Pos = new Vector3((float)shell.Size, a, 0), P = new Vector3(p.x, id, -1) });
-                    lines.Add(new Vertex { Pos = new Vector3((float)shell.Size, a, 0), P = new Vector3(p.x, id, 1) });
-                    if (i == along) break;
-                    int at = first + i * (round + 1);
-                    for (int j = 0; j < round; j++) Quad(wallIndices, at + j, at + j + 1, at + j + round + 1, at + j + round + 2);
-                    Quad(lineIndices, line + 2 * i, line + 2 * i + 1, line + 2 * i + 2, line + 2 * i + 3);
+                    int first = lines.Count;
+                    for (int end = 0; end < 2; end++)
+                        for (int side = -1; side < 2; side += 2)
+                            lines.Add(new Vertex { Pos = new Vector3(size, 999, Down(row + end)), P = new Vector4(bright, shell.Id, side, 2 + end) });
+                    Quad(lineIndices, first, first + 1, first + 2, first + 3);
                 }
             }
 
-            shellVertices = walls.ToArray();
-            shellIndices = wallIndices.ToArray();
+            shellVertices = facets.ToArray();
+            shellIndices = new int[facets.Count];
+            for (int i = 0; i < shellIndices.Length; i++) shellIndices[i] = i;
             rimVertices = lines.ToArray();
             rimIndices = lineIndices.ToArray();
         }
@@ -252,15 +283,15 @@ namespace Why.Matter
             m.SetFloat("_Rim", rim ? 1 : 0);
             m.SetFloat("_ZWrite", rim ? 0 : 1);
             m.SetFloat("_Dims", SpaceSight.Ends.z);
-            m.SetVector("_Gap", new Vector4(SpaceSight.GapFrom, SpaceSight.GapTo));
-            Vector4 shade = m.GetVector("_Shade");
-            m.SetVector("_Shade", new Vector4(shade.x, SpaceSight.DarkFrom, SpaceSight.DarkTo, shade.w));
-            m.SetVector(CellsId, new Vector4(SpaceLod.CellsPerQuarter, SpaceLod.SplitPx, LinePx, 0));
+            m.SetVector(CellsId, new Vector4(FacetLong, FacetSplits, LinePx, 0));
             return m;
         }
 
         /// <summary>Half the width of a cell's line (px at 1080p).</summary>
-        const float LinePx = 0.75f;
+        const float LinePx = 0.8f;
+
+        /// <summary>Room (px at 1080p) at which a facet splits into four.</summary>
+        const float FacetSplits = 60;
 
         public override void OnFocus(ViewPreset preset)
         {
@@ -288,6 +319,9 @@ namespace Why.Matter
 
             // a lens on the human branch has left the red tier behind
             WarpState warp = GraphWarp.Current;
+            float ends = Mathf.Lerp(BladeInLens, BladeOnClock, SpaceLaw.Now.OnTheClock);
+            shells.SetFloat(EndsId, ends);
+            rims.SetFloat(EndsId, ends);
             float light = emphasis * Mathf.Lerp(1, Mathf.InverseLerp(MatterLayout.EndArc, MatterLayout.EndArc + LeftBehindArc, warp.FocusArc), warp.FadeAmount);
             if (Mathf.Abs(light - shown) > 1e-3f || (light <= 0 && shown > 0))
             {
@@ -351,7 +385,9 @@ namespace Why.Matter
             }
 
             runOut %= CellsRound;
-            shells.SetVector(CellsId, new Vector4(SpaceLod.CellsPerQuarter, SpaceLod.SplitPx, LinePx, (float)runOut));
+            Vector4 cells = new Vector4(FacetLong, FacetSplits, LinePx, (float)runOut);
+            shells.SetVector(CellsId, cells);
+            rims.SetVector(CellsId, cells);
         }
 
         /// <summary>The light runs along time, from the Big Bang (or where the lens begins) to the end of the red tier, and starts again.</summary>

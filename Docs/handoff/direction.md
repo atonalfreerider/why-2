@@ -16,6 +16,11 @@ The owner's own words, newest first. When a document, a design note or a model d
    famous lives.
 10. **Tit for tat, tribes (genetic and mimetic), and tempers** (mostly inherited, partly learnt) as what drives people, companies and states to gather resources and compete. *This is the part that is least worked out; see track 1.*
 11. **Colours**: the three tiers everywhere; gold only for spikes of wealth.
+13. **Digital and polygonal** (22 December 2026): the Tree, people, animals and other shapes are simple, faceted, with accented edges, "future punk, techno, polygonal": one sees what it stands for, but it is art and not a literal model. This is newer than the dislike of geometric primitives below: faceted *forms* are wanted, bare wireframes and stock cones and boxes still are not.
+14. **Space is a radial compressor** (22 December 2026): the layers of magnitude stay, sculpted as fan blades that peel off and scale; between two layers one reads how many orders of magnitude lie between them.
+15. **The river of value runs through the mind**, always, never through the torso. The ways into the future are literal paths that the mind follows, abstract and polygonal at once.
+16. **Agents that buy from agents**: what intelligence does to the economy from here on, who gains by it, how somebody with these tools climbs in money and in recognition.
+17. **Predictions shown**: old data forecasting old data, then 2027, on the newest public numbers.
 12. **One zoom from the atom to the whole**, animated, interactive, in three dimensions.
 
 ## What the owner likes and dislikes in pictures
@@ -32,9 +37,17 @@ Likes: clouds of points with outlines and real occlusion; strong metaphors from 
 - **Every number on the screen has a source.** What is simulated, judged or assumed carries "≈".
 - **The owner's own life** (`LocalPersonal/`, `~/.why-personal/`) never leaves the computer and never goes into Git.
 - **The forecast register is public** (22 December 2026, edition 2026-12: questions, numbers and the script that wrote them).
+- **Films without a voice are allowed** for the transitions and storylines asked for on 22 December 2026 (message 6). Narration still waits for an approval.
+- **Public market and economic data may be fetched** for the forecasts (message 6), from the offices that publish them, with source and date. Nothing behind a login, nothing whose licence forbids it.
 - **Jev** is there for classification. **Git**: "You have complete Git control of main on this project."
 
 ## The messages
+
+### 6. On 22 December 2026, after the first session of track 1
+
+> I want you to continue the theory research on causality explanations for economic, historical, and social and technological changes over time. I want to develop a robust prediction framework for the future using these laws of causality from the physical layer to the biosphere layer to the human intelligence and civilization layer. I want to continue to look at the effect that intelligence will play into the future. We want to consider up-to-date theories about agentic economies and agents buying and selling from other agents. We want to look at tech-enabled humans who can benefit from this and produce upward mobility in the economic ladder and then also in the social recognition space. I still want the expansion of space in the red bottom physical tier to have a design revision. I like the direction that it has gone with the separating layers of magnitude. What we should do is we should draw it and render it and three-dimensionally sculpt it more like a radial compressor with fan blades that peel off and scale. And then between each layer, there is however many orders of magnitude of space change. And this will be useful to appreciate the scale of the universe in that view state.
+>
+> I want the 3D graphic renderings of the economy tree and then also representations of humans, animals, and other 3D shapes to be more digital, simple aesthetic and more accented polygonal, like future punk, techno, polygonal. So you have the idea of what the shape is representing, but it is edging more towards artistic rather than a literal 3D model. Same thing with the hands projecting the webs into the future. This should be more abstract and polygonal and literal at the same time. I want the pathways into the future to be literal paths that the human mind is pursuing in projecting into the future. We should always be showing the river of value flowing through the person's mind, not through their middle of their torso. Also, we need to render a few view state transitions and storylines so that I can get a sense if this new design revision is successfully communicating ideas. And then I also want to see prediction results using old data, predicting old data, and then carrying these predictions into the next year, 2027, which means that we need up-to-date market data for all of the economic factors that are publicly available for a good information basis.
 
 ### 5. On 22 December 2026, asked "May the register's 106 questions be public in the repository?"
 

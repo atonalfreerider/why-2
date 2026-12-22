@@ -298,7 +298,7 @@ namespace Why.Figures
         void SampleTime()
         {
             // the frontier lies beyond the branch's end: the people there are on the ground, not in this list
-            if (root.CurrentPreset != null && root.CurrentPreset.Id == "frontier" || root.Rig.Ground != null && Frontier.FrontierRoot.Ready &&
+            if (Frontier.FrontierRoot.Here || root.CurrentPreset != null && root.CurrentPreset.Id == "frontier" || root.Rig.Ground != null && Frontier.FrontierRoot.Ready &&
                 Frontier.FrontierRoot.ToFrontier(root.Rig.Pose.Target).z < 3.6f)
             {
                 yearUnderCamera = double.NaN;

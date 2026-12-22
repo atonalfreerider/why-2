@@ -18,6 +18,7 @@ Shader "Why/Figure"
         _Spin ("Turns a second about the body's own up axis", Float) = 0
         _Run ("The light that runs over the facets: rounds a second, share of a round it takes to cross, start, strength", Vector) = (0.2, 0.45, 0, 1)
         _Boil ("Facets that change their tone: depth, changes a second", Vector) = (0, 0.3, 0, 0)
+        _Self ("How much it shines by itself instead of taking the lamp's light", Range(0, 1)) = 0
         _Edge ("Breadth of the lines (px at 1080p), light of the sides that only divide, differences between facets, floor of the tone", Vector) = (1.15, 0.09, 0.55, 0.07)
         [HDR] _Crack ("Light of the open seams", Color) = (0, 0, 0, 0)
         [Enum(Off, 0, On, 1)] _ZWrite ("ZWrite", Float) = 1
@@ -58,6 +59,7 @@ Shader "Why/Figure"
                 float _Spin;
                 float4 _Run;
                 float4 _Boil;
+                float _Self;
                 float4 _Edge;
                 float4 _Crack;
                 float _ZWrite;
@@ -109,7 +111,7 @@ Shader "Why/Figure"
                 UNITY_SETUP_INSTANCE_ID(v);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
 
-                float3 pos = v.pos, na = v.beyondA, nb = v.beyondB.xyz;
+                float3 pos = v.pos, na = v.beyondA, nb = v.beyondB.xyz, way2 = v.drift.xyz;
                 float fade = 1.0;
                 if (v.orbit.x > 0)
                 {
@@ -127,13 +129,14 @@ Shader "Why/Figure"
                     pos = AboutUp(pos, c, s);
                     na = AboutUp(na, c, s);
                     nb = AboutUp(nb, c, s);
+                    way2 = AboutUp(way2, c, s);
                 }
 
                 pos += v.swing.xyz * sin(WHY_TWO_PI * WhyFlowCycles(_Beat) + v.swing.w);
                 if (v.drift.w > 0)
                 {
                     float way = frac(v.info.z + WhyFlowCycles(v.drift.w));
-                    pos += v.drift.xyz * way;
+                    pos += way2 * way;
                     fade = smoothstep(0.0, 0.18, way) * (1.0 - smoothstep(0.65, 1.0, way));
                 }
 
@@ -180,6 +183,8 @@ Shader "Why/Figure"
                 float own = i.color.a;
                 float tone = WhyFacetTone(n, i.at, float3(0, 0, 0), own, _Edge.z);
                 tone = tone * (1.0 - _Edge.w) + _Edge.w;
+                // what shines by itself has no shadow side; it is only a little darker where it turns away, so that it stays round
+                if (_Self > 0) tone = lerp(tone, (0.35 + 0.75 * saturate(dot(n, -normalize(i.at)))) * (0.55 + 0.9 * own), _Self);
                 if (_Light.w > 0)
                 {
                     float3 from = TransformWorldToViewDir(normalize(_Light.xyz), true);
@@ -203,10 +208,12 @@ Shader "Why/Figure"
                     lit = smoothstep(0.0, 0.09, x) * (1.0 - smoothstep(0.10, 0.24, x)) * _Run.w;
                 }
 
+                // a light below zero: the matte dark a flat body lies on, with no line on it
+                if (i.ridge.w < 0) return half4(i.color.rgb * (0.5 + tone) * i.face.x, i.face.x);
                 float3 col = WhyFacetLight(i.color.rgb * _Color.rgb * i.ridge.w, tone, edge, lit);
                 float3 open = near * i.seam;
-                float3 wide = exp(-away * away / (_Edge.x * _Edge.x * 30.0)) * i.seam;
-                float crack = max(open.x, max(open.y, open.z)) + 0.35 * max(wide.x, max(wide.y, wide.z));
+                float3 wide = exp(-away * away / (_Edge.x * _Edge.x * 14.0)) * i.seam;
+                float crack = max(open.x, max(open.y, open.z)) + 0.20 * max(wide.x, max(wide.y, wide.z));
                 col += _Crack.rgb * crack * (0.85 + 0.5 * lit);
 
                 float a = i.face.x;

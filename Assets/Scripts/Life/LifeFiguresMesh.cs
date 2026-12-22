@@ -139,6 +139,49 @@ namespace Why
             }
         }
 
+        /// <summary>A ball cut into facets: an icosahedron, each facet cut in four <paramref name="level"/> times (320 facets at 2),
+        /// radius 1, all turned outward.</summary>
+        public static void Ball(int level, out List<Vector3> points, out List<int> triangles)
+        {
+            float t = (1 + Mathf.Sqrt(5)) / 2;
+            var p = new List<Vector3>
+            {
+                new Vector3(-1, t, 0), new Vector3(1, t, 0), new Vector3(-1, -t, 0), new Vector3(1, -t, 0), new Vector3(0, -1, t), new Vector3(0, 1, t),
+                new Vector3(0, -1, -t), new Vector3(0, 1, -t), new Vector3(t, 0, -1), new Vector3(t, 0, 1), new Vector3(-t, 0, -1), new Vector3(-t, 0, 1)
+            };
+            for (int i = 0; i < p.Count; i++) p[i] = p[i].normalized;
+            var faces = new List<int>
+            {
+                0, 11, 5, 0, 5, 1, 0, 1, 7, 0, 7, 10, 0, 10, 11, 1, 5, 9, 5, 11, 4, 11, 10, 2, 10, 7, 6, 7, 1, 8,
+                3, 9, 4, 3, 4, 2, 3, 2, 6, 3, 6, 8, 3, 8, 9, 4, 9, 5, 2, 4, 11, 6, 2, 10, 8, 6, 7, 9, 8, 1
+            };
+            for (int round = 0; round < level; round++)
+            {
+                var halves = new Dictionary<long, int>();
+                int Half(int a, int b)
+                {
+                    if (halves.TryGetValue(Key(a, b), out int m)) return m;
+                    p.Add((p[a] + p[b]).normalized);
+                    return halves[Key(a, b)] = p.Count - 1;
+                }
+
+                var finer = new List<int>(faces.Count * 4);
+                for (int i = 0; i < faces.Count; i += 3)
+                {
+                    int a = faces[i], b = faces[i + 1], c = faces[i + 2], ab = Half(a, b), bc = Half(b, c), ca = Half(c, a);
+                    finer.AddRange(new[] { a, ab, ca, b, bc, ab, c, ca, bc, ab, bc, ca });
+                }
+
+                faces = finer;
+            }
+
+            for (int i = 0; i < faces.Count; i += 3)
+                if (Vector3.Dot(Vector3.Cross(p[faces[i + 1]] - p[faces[i]], p[faces[i + 2]] - p[faces[i]]), p[faces[i]]) < 0)
+                    (faces[i + 1], faces[i + 2]) = (faces[i + 2], faces[i + 1]);
+            points = p;
+            triangles = faces;
+        }
+
         /// <summary>The mesh; a skinned one with <paramref name="bind"/> poses.</summary>
         public Mesh ToMesh(string name, Bounds bounds, Matrix4x4[] bind = null)
         {

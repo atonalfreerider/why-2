@@ -148,7 +148,7 @@ namespace Why.Matter
             public Vector3 Data;
             public bool Flies;
 
-            public MoteMeshBuilder Points;
+            public FacetMesh Facets;
             public MeshRenderer Renderer, Flash;
             public Material Material, FlashMaterial;
         }
@@ -203,10 +203,10 @@ namespace Why.Matter
                     Rock rock = new Rock
                     {
                         Path = path, Along = new float[path.Length], Start = (StrikeSeconds / TravelSeconds + k * 0.37f) % 1f,
-                        Reach = imp.LifeEvent != null ? 0.3f : 1f, Points = new MoteMeshBuilder(600), Strikes = n > 1 ? OnDisc(k, n) : Vector2.zero
+                        Reach = imp.LifeEvent != null ? 0.3f : 1f, Facets = new FacetMesh(), Strikes = n > 1 ? OnDisc(k, n) : Vector2.zero
                     };
-                    if (n == 1 && imp.LifeEvent == null) MatterBodies.World(rock.Points, id, WorldFace.Moon, 31);   // a world of its own
-                    else MatterBodies.Rock(rock.Points, id, 31 + k, n == 1 ? 900 : 240);
+                    if (n == 1 && imp.LifeEvent == null) MatterBodies.World(rock.Facets, id, WorldFace.Moon, 31, 2);   // a world of its own
+                    else MatterBodies.Rock(rock.Facets, id, 31 + k, n == 1 ? 2 : 1);
                     bodies.Add(rock);
                     pts.Clear();
                     for (int i = 0; i < path.Length; i++)
@@ -418,14 +418,12 @@ namespace Why.Matter
 
                 foreach (Rock rock in p.Rocks)
                 {
-                    rock.Material = MoteMaterials.Motes(GraphMaterials.QueueLife + 6);
+                    rock.Material = FacetMesh.Material(GraphMaterials.QueueLife + 6);
                     if (rock.Material == null) return;
-                    rock.Material.SetFloat("_Raw", 1);
-                    rock.Material.SetFloat("_Spin", 0);
                     rock.Material.SetFloat("_Lift", 1.1f);
-                    rock.Renderer = AddMesh("Rock " + p.Id, rock.Points.ToMesh("Rock " + p.Id, new Bounds(Vector3.zero, Vector3.one * 6)), rock.Material);
+                    rock.Renderer = AddMesh("Rock " + p.Id, rock.Facets.ToMesh("Rock " + p.Id, new Bounds(Vector3.zero, Vector3.one * 6)), rock.Material);
                     rock.Renderer.enabled = false;
-                    rock.Points = null;
+                    rock.Facets = null;
                     rock.FlashMaterial = MoteMaterials.Motes(GraphMaterials.QueueLife + 6);
                     rock.FlashMaterial.SetFloat("_Raw", 1);
                     rock.FlashMaterial.SetFloat("_Lift", 1.1f);

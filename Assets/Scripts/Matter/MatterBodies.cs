@@ -1,19 +1,21 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using static Why.MoteMaterials;
 
 namespace Why.Matter
 {
     /// <summary>
-    /// What matter became, as clouds of points with an outline, each in its own space with radius 1: the web of galaxies that
-    /// streams together, the Milky Way, the cloud that fell in and became the Sun, the Sun with its planets, the Earth young
-    /// and as it is, the Moon. Shapes are drawn by hand and by chance (seeded), not measured; what is measured is where each
-    /// body stands on the graph (<see cref="MatterBodiesLayer"/>).
+    /// What matter became, cut from facets, each in its own space with radius 1: the web of galaxies that streams together, the
+    /// Milky Way, the cloud that fell in and became the Sun, the Sun with its planets, the Earth young and as it is, the Moon.
+    /// What is solid is a ball of facets; what is loose is shards that lie in its plane. Shapes are drawn by hand and by chance
+    /// (seeded), not measured; what is measured is where each body stands on the graph (<see cref="MatterBodiesLayer"/>).
     /// </summary>
     public static class MatterBodies
     {
         // one hue, matter's, from embers to white heat; linear light
-        static readonly Color Deep = new Color(0.34f, 0.012f, 0.010f), Red = new Color(1f, 0.050f, 0.028f), Hot = new Color(1f, 0.17f, 0.075f);
+        static readonly Color Deep = new Color(0.34f, 0.012f, 0.010f), Red = new Color(1f, 0.050f, 0.028f), Hot = new Color(1f, 0.17f, 0.075f),
+            White = new Color(1f, 0.34f, 0.13f), Black = new Color(0.0085f, 0.0019f, 0.0030f);
 
         static float Next(System.Random r) => (float)r.NextDouble();
         static float Next(System.Random r, float a, float b) => a + (b - a) * (float)r.NextDouble();
@@ -24,231 +26,378 @@ namespace Why.Matter
             return (float)(Math.Sqrt(-2 * Math.Log(u)) * Math.Cos(2 * Math.PI * v));
         }
 
-        static int Some(int points) => Mathf.Max(8, Mathf.RoundToInt(points * MoteMeshBuilder.Share));
+        static int Some(int shards) => Mathf.Max(8, Mathf.RoundToInt(shards * MoteMeshBuilder.Share));
 
-        /// <summary>Our galaxy: a disc of stars that circle, the inner ones faster, crowding into two arms that turn slower; a
-        /// bulge at the centre; a rim. The material's density wave draws the arms (<see cref="GalaxyWave"/>).</summary>
-        public static void Galaxy(MoteMeshBuilder b, float id, int seed)
+        static FacetMesh.Face Look(System.Random rnd, Color tone, float light, float alpha = 1) => FacetMesh.Face.Of(tone, Next(rnd), light, alpha);
+
+        // ------------------------------------------------------------------ flat things
+
+        /// <summary>A point of the plane, at a distance and a turn (radians), at a height.</summary>
+        static Vector3 Flat(float r, float turn, float high) => new Vector3(r * Mathf.Cos(turn), high, r * Mathf.Sin(turn));
+
+        /// <summary>A shard of the plane, given where it lies now; it circles the middle so many turns a second.</summary>
+        static void Turning(FacetMesh b, Vector3 p, Vector3 q, Vector3 r, float rate, in FacetMesh.Face face, float rim = 0.12f)
+        {
+            if (rate == 0)
+            {
+                b.Shard(p, q, r, face, rim);
+                return;
+            }
+
+            Vector3 middle = (p + q + r) / 3;
+            float far = Mathf.Max(1e-3f, new Vector2(middle.x, middle.z).magnitude), at = Mathf.Atan2(middle.z, middle.x);
+            float c = Mathf.Cos(-at), s = Mathf.Sin(-at);
+            Vector3 Own(Vector3 v) => new Vector3(v.x * c - v.z * s - far, v.y - middle.y, v.x * s + v.z * c);
+            b.Orbit = new Vector4(far, middle.y, at / (2 * Mathf.PI), rate);
+            b.Shard(Own(p), Own(q), Own(r), face, rim);
+            b.Orbit = default;
+        }
+
+        /// <summary>A three-cornered splinter that points along a way of the plane.</summary>
+        static void Splinter(FacetMesh b, System.Random rnd, Vector3 at, Vector2 way, float length, float width, float rate, in FacetMesh.Face face)
+        {
+            Vector3 along = new Vector3(way.x, 0, way.y).normalized, side = new Vector3(-along.z, 0, along.x);
+            Vector3 Lift(Vector3 v) => v + Vector3.up * Next(rnd, -0.22f, 0.22f) * width;
+            Turning(b, Lift(at + along * length * 0.62f), Lift(at - along * length * 0.38f + side * width * 0.5f), Lift(at - along * length * 0.38f - side * width * 0.5f), rate, face);
+        }
+
+        /// <summary>The dark a flat body lies on: two rings of facets, the outer one half as solid, so that what is behind it goes out
+        /// in two steps.</summary>
+        static void Ground(FacetMesh b, System.Random rnd, float radius, float solid)
+        {
+            const int sides = 34;
+            const float low = -0.05f;
+            float inner = radius * 0.87f;
+            for (int k = 0; k < sides; k++)
+            {
+                float a = k * 2 * Mathf.PI / sides, c = (k + 1) * 2 * Mathf.PI / sides, m = (a + c) / 2;
+                FacetMesh.Face core = Look(rnd, Black, -1, solid), rim = Look(rnd, Black, -1, solid * 0.45f);
+                b.Shard(Vector3.up * low, Flat(inner, a, low), Flat(inner, c, low), core, 0);
+                b.Shard(Flat(inner, a, low), Flat(radius, m, low), Flat(inner, c, low), rim, 0);
+                b.Shard(Flat(inner, c, low), Flat(radius, m, low), Flat(radius, m + 2 * Mathf.PI / sides, low), rim, 0);
+            }
+        }
+
+        /// <summary>Our galaxy: two arms of facets that turn as one, shards between them that circle, the inner ones faster, and a
+        /// bulge of cut facets at the centre.</summary>
+        public static void Galaxy(FacetMesh b, float id, int seed)
         {
             System.Random rnd = new System.Random(seed);
-            b.Shape(MoteKind.FlatDisc, Vector3.zero, 1.22f, Tint(0.012f, 0.004f, 0.006f, 0.97f), 1, id);
-            b.Shape(MoteKind.FlatGlow, Vector3.zero, 1.05f, Tint(Red, 0.34f), 0.7f, id, 0, 0.6f);
-            int n = Some(7000);
+            b.Id = id;
+            Ground(b, rnd, 1.16f, 0.90f);
+
+            // the arms: a row of facets along each of two spirals, broad within, thinning outward; one turn in three minutes
+            const float wind = 2.3f, turns = 0.0056f;
+            for (int arm = 0; arm < 2; arm++)
+            {
+                float r = 0.14f;
+                for (int i = 0; r < 1.04f; i++)
+                {
+                    float step = 0.044f + 0.052f * r, out2 = (r - 0.14f) / 0.90f;
+                    float wide = Mathf.Lerp(0.27f, 0.07f, out2 * out2);
+                    float a0 = arm * Mathf.PI - wind * Mathf.Log(r), a1 = arm * Mathf.PI - wind * Mathf.Log(r + step);
+                    Color tone = Color.Lerp(Color.Lerp(Hot, Red, Mathf.Clamp01(out2 * 1.7f)), Deep, Mathf.Clamp01((out2 - 0.66f) * 2.2f));
+                    // three facets across: the middle one the brightest
+                    for (int k = 0; k < 3; k++)
+                    {
+                        float inner = r + (k - 1.5f) / 3 * wide, outer = r + (k - 0.5f) / 3 * wide;
+                        float shift = Next(rnd, -0.07f, 0.07f);
+                        Vector3 p = Flat(inner, a0 + shift, Bell(rnd) * 0.008f), q = Flat(outer, a0 + shift, Bell(rnd) * 0.008f),
+                            u = Flat(inner + step, a1 + shift, Bell(rnd) * 0.008f), v = Flat(outer + step, a1 + shift, Bell(rnd) * 0.008f);
+                        FacetMesh.Face face = Look(rnd, tone, (k == 1 ? 1.9f : 1.15f) * Next(rnd, 0.65f, 1.25f));
+                        face.Order = r;
+                        Vector3 middle = (p + q + v + u) / 4;
+                        Vector3 In(Vector3 x) => Vector3.Lerp(middle, x, 0.93f);
+                        if (k != 1 && Next(rnd) < 0.16f) continue;       // ragged edges
+                        Turning(b, In(p), In(q), In((i + k) % 2 == 0 ? u : v), turns, face);
+                        face.Own = Next(rnd);
+                        face.Light *= Next(rnd, 0.55f, 0.85f);
+                        Turning(b, In((i + k) % 2 == 0 ? q : p), In(v), In(u), turns, face);
+                    }
+
+                    r += step;
+                }
+            }
+
+            // between the arms loose shards, the inner ones faster, and a few bright nurseries
             const float h = 0.62f;
             float reach = 1 - Mathf.Exp(-1 / h);
-            for (int i = 0; i < n; i++)
+            for (int i = 0, n = Some(360); i < n; i++)
             {
                 float r = -h * Mathf.Log(1 - Next(rnd) * reach);
-                if (r < 0.03f) continue;
-                float height = Bell(rnd) * 0.014f;
-                float rate = 0.012f / (r + 0.16f);
-                float x = Next(rnd);
-                bool cloud = x > 0.985f;                                   // a few bright nurseries in the arms
-                Color c = Color.Lerp(Hot, Red, Mathf.Clamp01(r * 2.6f));
-                c = Color.Lerp(c, Deep, Mathf.Clamp01((r - 0.75f) * 1.1f));
-                b.Orbit(r, height, Next(rnd), rate, cloud ? 1.9f : 1.05f, cloud ? 0.012f : 0.0055f, Tint(c, cloud ? 1f : Next(rnd, 0.5f, 1f)),
-                    cloud ? 1.6f : Next(rnd, 0.85f, 1.3f), id);
+                if (r < 0.12f) continue;
+                float turn = Next(rnd) * 2 * Mathf.PI;
+                bool nursery = i % 37 == 0;
+                Color tone = nursery ? White : Color.Lerp(Red, Deep, Mathf.Clamp01((r - 0.45f) * 1.8f));
+                FacetMesh.Face face = Look(rnd, tone, nursery ? 1.8f : Next(rnd, 0.45f, 1.0f));
+                face.Order = r;
+                float size = nursery ? 0.045f : Next(rnd, 0.022f, 0.040f);
+                Splinter(b, rnd, Flat(r, turn, Bell(rnd) * 0.014f), new Vector2(-Mathf.Sin(turn), Mathf.Cos(turn)), size * 1.7f, size * 0.7f, 0.012f / (r + 0.16f), face);
             }
 
-            b.Shape(MoteKind.Glow, Vector3.zero, 0.34f, Tint(Hot, 0.85f), 0.9f, id, 0, 0.5f);
-            n = Some(900);
-            for (int i = 0; i < n; i++)
+            // the bulge: a low dome of facets
+            FacetMesh.Ball(2, out List<Vector3> points, out List<int> triangles);
+            for (int i = 0; i < points.Count; i++) points[i] = Vector3.Scale(points[i], new Vector3(0.17f, 0.085f, 0.17f)) * (1 + 0.14f * (FacetMesh.Chance(i, seed) - 0.5f));
+            b.Solid(points, triangles, t =>
             {
-                float r = Mathf.Abs(Bell(rnd)) * 0.085f;
-                b.Orbit(r, Bell(rnd) * 0.045f * Mathf.Exp(-r * 6), Next(rnd), 0.055f, 1.0f, 0.005f, Tint(Hot, Next(rnd, 0.5f, 1f)), 1.45f, id);
-            }
-
-            b.Shape(MoteKind.FlatRing, Vector3.zero, 1.06f, Tint(Red, 0.5f), 0.9f, id, 1.2f);
+                FacetMesh.Face face = FacetMesh.Face.Of(Color.Lerp(Red, Hot, FacetMesh.Chance(t, 3)), FacetMesh.Chance(t, seed), 1.45f);
+                face.Order = 0.1f;
+                return face;
+            });
         }
 
-        /// <summary>The galaxy's arms for its material: two, trailing at 15 degrees, one turn in about three minutes.</summary>
-        public static readonly Vector4 GalaxyWave = new Vector4(2, -7.5f, 0.94f, 0.0056f);
-
-        /// <summary>The cloud the Sun fell out of: gas and dust circling a first light, quicker the nearer, with lanes already
+        /// <summary>The cloud the Sun fell out of: rings of facets circling a first light, quicker the nearer, with lanes already
         /// swept clean where worlds gather.</summary>
-        public static void Nebula(MoteMeshBuilder b, float id, int seed)
+        public static void Nebula(FacetMesh b, float id, int seed)
         {
             System.Random rnd = new System.Random(seed);
-            b.Shape(MoteKind.FlatDisc, Vector3.zero, 1.24f, Tint(0.012f, 0.004f, 0.006f, 0.97f), 1, id);
-            b.Shape(MoteKind.FlatGlow, Vector3.zero, 1f, Tint(Red, 0.4f), 0.7f, id, 0, 0.6f);
-            float[] lanes = { 0.30f, 0.47f, 0.70f };
-            int n = Some(4800);
-            for (int i = 0; i < n; i++)
+            b.Id = id;
+            Ground(b, rnd, 1.18f, 0.95f);
+            float[] lanes = { 0.30f, 0.48f, 0.72f };
+            const float row = 0.060f;
+            for (float r = 0.17f; r < 1.02f; r += row)
             {
-                float r = Mathf.Pow(Next(rnd), 0.62f);
-                if (r < 0.06f) continue;
-                float gap = 1;
-                foreach (float lane in lanes) gap = Mathf.Min(gap, Mathf.Clamp01(Mathf.Abs(r - lane) / (0.035f + 0.03f * lane)));
-                if (Next(rnd) > gap * gap) continue;
-                float rate = Mathf.Min(0.0042f * Mathf.Pow(r, -1.5f), 0.16f);
-                Color c = Color.Lerp(Hot, Red, Mathf.Clamp01(r * 2.2f));
-                c = Color.Lerp(c, Deep, Mathf.Clamp01((r - 0.62f) * 1.3f));
-                b.Orbit(r, Bell(rnd) * 0.03f * r, Next(rnd), rate, 1.0f, 0.007f, Tint(c, Next(rnd, 0.45f, 1f)), Next(rnd, 0.8f, 1.2f), id);
+                bool swept = false;
+                foreach (float lane in lanes) swept |= Mathf.Abs(r - lane) < 0.040f;
+                if (swept) continue;
+                float rate = Mathf.Min(0.0042f * Mathf.Pow(r, -1.5f), 0.09f);
+                int n = Mathf.Max(8, Mathf.RoundToInt(2 * Mathf.PI * r / 0.085f * Mathf.Sqrt(MoteMeshBuilder.Share)));
+                float da = 2 * Mathf.PI / n, start = Next(rnd) * 6.28f;
+                Color tone = Color.Lerp(Color.Lerp(Hot, Red, Mathf.Clamp01(r * 2.4f)), Deep, Mathf.Clamp01((r - 0.55f) * 2.2f));
+                for (int i = 0; i < n; i++)
+                {
+                    if (Next(rnd) < 0.06f + 0.30f * Mathf.Clamp01((r - 0.75f) * 4)) continue;
+                    float a = start + i * da;
+                    float high0 = Bell(rnd) * 0.016f * r, high1 = Bell(rnd) * 0.016f * r;
+                    Vector3 p = Flat(r - row * 0.42f, a, high0), q = Flat(r + row * 0.42f, a + da * 0.5f, high1), u = Flat(r - row * 0.42f, a + da * 0.92f, high1),
+                        v = Flat(r + row * 0.42f, a + da * 1.42f, high0);
+                    FacetMesh.Face face = Look(rnd, tone, Next(rnd, 0.55f, 1.35f));
+                    face.Order = r;
+                    Turning(b, p, q, u, rate, face);
+                    if (Next(rnd) < 0.6f)
+                    {
+                        face.Own = Next(rnd);
+                        face.Light *= 0.8f;
+                        Turning(b, Vector3.Lerp(q, u, 0.08f), Vector3.Lerp(v, u, 0.12f), Vector3.Lerp(u, q, 0.1f), rate, face);
+                    }
+                }
             }
 
-            // worlds gathering in their lanes
-            foreach (float lane in lanes) b.Orbit(lane, 0, Next(rnd), 0.0042f * Mathf.Pow(lane, -1.5f), 2.4f, 0.022f, Tint(Hot, 1), 1.3f, id);
-            b.Shape(MoteKind.Glow, Vector3.zero, 0.42f, Tint(Hot, 0.9f), 1.1f, id, 0, 0.6f);
-            b.Shape(MoteKind.Glow, Vector3.zero, 0.11f, Tint(1f, 0.42f, 0.24f), 2.2f, id, 0, 0.4f);
-            b.Shape(MoteKind.FlatRing, Vector3.zero, 1.09f, Tint(Red, 0.55f), 0.9f, id, 1.2f);
+            // worlds gathering in their lanes, and the first light in the middle
+            foreach (float lane in lanes) World(b, lane, Next(rnd), 0.0042f * Mathf.Pow(lane, -1.5f), 0.034f, Hot, 1.7f, seed);
+            FacetMesh.Ball(2, out List<Vector3> points, out List<int> triangles);
+            for (int i = 0; i < points.Count; i++) points[i] *= 0.115f;
+            b.Solid(points, triangles, t =>
+            {
+                FacetMesh.Face face = FacetMesh.Face.Of(Color.Lerp(Red, Hot, FacetMesh.Chance(t, 9)), FacetMesh.Chance(t, seed), 1.7f);
+                face.Order = 0.1f;
+                return face;
+            });
+            Lift(b, rnd, Some(34), 0.12f, 0.20f, 0.05f, Hot, 1.3f);
         }
 
-        /// <summary>The Sun: a white-hot ball under a boiling skin, and the light that leaves it.</summary>
-        public static void Sun(MoteMeshBuilder b, float id, int seed)
+        /// <summary>A small cut ball on a way round the middle.</summary>
+        static void World(FacetMesh b, float way, float at, float rate, float radius, Color tone, float light, int seed)
         {
-            System.Random rnd = new System.Random(seed);
-            b.Shape(MoteKind.Glow, Vector3.zero, 4.2f, Tint(Red, 0.55f), 0.8f, id, 0, 0.9f);
-            b.Shape(MoteKind.Glow, Vector3.zero, 2.0f, Tint(Hot, 0.95f), 1.0f, id, 0, 0.7f);
-            int rays = Some(620);
-            for (int i = 0; i < rays; i++)
+            FacetMesh.Ball(1, out List<Vector3> points, out List<int> triangles);
+            for (int i = 0; i < points.Count; i++) points[i] *= radius;
+            b.Orbit = new Vector4(way, 0, at, rate);
+            b.Solid(points, triangles, t => FacetMesh.Face.Of(tone, FacetMesh.Chance(t, seed), light));
+            b.Orbit = default;
+        }
+
+        /// <summary>Splinters that leave a ball and go out in the dark again.</summary>
+        static void Lift(FacetMesh b, System.Random rnd, int n, float radius, float far, float size, Color tone, float light)
+        {
+            for (int i = 0; i < n; i++)
             {
                 Vector3 d = Economy.Land.PointBodies.RandomDir(rnd);
-                float far = 0.35f + 1.5f * Mathf.Pow(Next(rnd), 2f);
-                b.Grain(d * 1.02f, d * far, 1.2f, 0.012f, Tint(Hot, 0.95f), Tint(Red, 0), 1.3f, Next(rnd), Next(rnd, 0.05f, 0.12f), id);
+                Vector3 side = Vector3.Cross(d, Economy.Land.PointBodies.RandomDir(rnd)).normalized;
+                float s = size * Next(rnd, 0.6f, 1.4f), go = far * Next(rnd, 0.3f, 1.3f);
+                Vector3 at = d * radius;
+                b.Drift = new Vector4(d.x * go, d.y * go, d.z * go, Next(rnd, 0.045f, 0.10f));
+                b.Start = Next(rnd);
+                b.Shard(at + d * s * 1.5f, at + side * s * 0.4f, at - side * s * 0.4f, Look(rnd, tone, light * Next(rnd, 0.7f, 1.3f)), 0.3f);
             }
 
-            b.Shape(MoteKind.Disc, Vector3.zero, 0.99f, Tint(1f, 0.115f, 0.045f), 1.25f, id);
-            b.Shape(MoteKind.Glow, Vector3.zero, 1.02f, Tint(1f, 0.36f, 0.18f, 0.9f), 1.5f, id, 0, 0.2f);
-            int n = Some(2400);
-            for (int i = 0; i < n; i++)
+            b.Drift = default;
+            b.Start = 0;
+        }
+
+        // ------------------------------------------------------------------ balls
+
+        /// <summary>The Sun: a ball of hot facets that change their tone slowly, darker spots, and shards that lift off it.</summary>
+        public static void Sun(FacetMesh b, float id, int seed, int level)
+        {
+            System.Random rnd = new System.Random(seed);
+            b.Id = id;
+            FacetMesh.Ball(level, out List<Vector3> points, out List<int> triangles);
+            b.Solid(points, triangles, t =>
             {
-                Vector3 p = (Even(i, n) + Economy.Land.PointBodies.RandomDir(rnd) * 0.035f).normalized;
-                float cell = Mathf.PerlinNoise(p.x * 4.2f + 9, p.y * 4.2f + p.z * 3.1f + 4);
-                bool spot = cell < 0.22f && Mathf.Abs(p.y) < 0.5f;
-                b.Skin(p, 0.8f, 0.042f, spot ? Tint(0.55f, 0.03f, 0.015f) : Tint(1f, Mathf.Lerp(0.10f, 0.45f, cell), Mathf.Lerp(0.04f, 0.24f, cell), 0.75f),
-                    spot ? 0.8f : Next(rnd, 1.0f, 1.9f), id, Next(rnd), Next(rnd, 0.06f, 0.25f));
-            }
-
-            b.Shape(MoteKind.Ring, Vector3.zero, 1f, Tint(1f, 0.30f, 0.15f), 1.7f, id, 1.5f);
+                Vector3 p = Middle(points, triangles, t);
+                float cell = Mathf.PerlinNoise(p.x * 3.4f + 9, p.y * 3.4f + p.z * 2.7f + 4);
+                bool spot = cell < 0.24f && Mathf.Abs(p.y) < 0.5f;
+                float heat = Mathf.Clamp01(cell * 2.2f - 0.55f + 0.7f * (FacetMesh.Chance(t, 5) - 0.5f));
+                Color tone = spot ? Deep : Color.Lerp(Red, new Color(1f, 0.125f, 0.018f), heat);
+                FacetMesh.Face face = FacetMesh.Face.Of(tone, FacetMesh.Chance(t, seed), spot ? 0.6f : 0.75f + 0.3f * heat);
+                face.Order = 0.5f * (p.y + 1);
+                return face;
+            });
+            // prominences close about it, and long splinters far out
+            Lift(b, rnd, Some(60), 1.02f, 0.35f, 0.125f, Hot, 1.4f);
+            Lift(b, rnd, Some(26), 1.10f, 1.10f, 0.100f, Red, 1.5f);
         }
 
         /// <summary>The planets' ways round the Sun and the worlds on them, evenly spaced so that each can be seen; radius 1 is
         /// the outermost, the Sun's own radius about 0.2.</summary>
-        public static void Planets(MoteMeshBuilder b, float id, int seed)
+        public static void Planets(FacetMesh b, float id, int seed)
         {
             System.Random rnd = new System.Random(seed);
-            float[] size = { 0.016f, 0.022f, 0.023f, 0.018f, 0.052f, 0.045f, 0.032f, 0.031f };
+            b.Id = id;
+            float[] size = { 0.020f, 0.028f, 0.029f, 0.023f, 0.062f, 0.054f, 0.040f, 0.039f };
             for (int k = 0; k < size.Length; k++)
             {
                 float r = Mathf.Lerp(0.34f, 1f, k / 7f);
-                b.Shape(MoteKind.FlatRing, Vector3.zero, r, Tint(Red, 0.34f), 0.8f, id, 1.1f);
-                float at = Next(rnd), rate = 0.021f * Mathf.Pow(0.34f / r, 1.5f);
-                b.Orbit(r, 0, at, rate, 1.6f, size[k] * 2.6f, Tint(0.03f, 0.004f, 0.005f), 1, id);
-                b.Orbit(r, 0, at, rate, 1.2f, size[k] * 2f, Tint(Color.Lerp(Red, Hot, k is 4 or 5 ? 0.8f : 0.3f), 1), 1.25f, id);
-            }
-        }
-
-        /// <summary>
-        /// A world: a skin of points that turn with it. The young Earth is plates of dark crust with light in the cracks between
-        /// them; the Earth as it is shows its lands and its ice; the Moon its seas.
-        /// </summary>
-        public static void World(MoteMeshBuilder b, float id, WorldFace face, int seed)
-        {
-            System.Random rnd = new System.Random(seed);
-            bool moon = face == WorldFace.Moon;
-            if (!moon) b.Shape(MoteKind.Glow, Vector3.zero, 1.55f, Tint(Red, face == WorldFace.Young ? 0.55f : 0.42f), 0.7f, id, 0, 0.7f);
-            b.Shape(MoteKind.Disc, Vector3.zero, 0.985f, face == WorldFace.Young ? Tint(0.050f, 0.006f, 0.006f) : Tint(0.030f, 0.006f, 0.008f), 1, id);
-            float step = Mathf.Sqrt(4 * Mathf.PI / Some(moon ? 2400 : face == WorldFace.Young ? 13000 : 4600));
-            float loose = face == WorldFace.Today ? 0.16f : 0.46f;   // the lands need their coasts, crust and dust do not
-            int rows = Mathf.RoundToInt(Mathf.PI / step);
-            Vector3[] plates = new Vector3[38];
-            for (int i = 0; i < plates.Length; i++)
-                plates[i] = (Even(i, plates.Length) + new Vector3(Next(rnd, -0.3f, 0.3f), Next(rnd, -0.3f, 0.3f), Next(rnd, -0.3f, 0.3f))).normalized;
-            for (int j = 0; j < rows; j++)
-            {
-                float row = Mathf.PI * ((j + 0.5f) / rows - 0.5f);
-                int n = Mathf.Max(3, Mathf.RoundToInt(2 * Mathf.PI * Mathf.Cos(row) / step));
+                // the way round is cut too: short thin facets with gaps between them
+                int n = Mathf.RoundToInt(2 * Mathf.PI * r / 0.070f);
+                float da = 2 * Mathf.PI / n, wide = 0.0042f;
                 for (int i = 0; i < n; i++)
                 {
-                    float lat = row + Next(rnd, -loose, loose) * step, c = Mathf.Cos(lat);
-                    float lon = 2 * Mathf.PI * (i + 0.5f * (j & 1) + Next(rnd, -loose, loose)) / n;
-                    Vector3 p = new Vector3(c * Mathf.Cos(lon), Mathf.Sin(lat), c * Mathf.Sin(lon));
-                    Color tone;
-                    float light, big = 0.030f, rate = 0;
-                    if (face == WorldFace.Today)
-                    {
-                        // seen from space with north up, east lies to the right: longitude runs against the turn
-                        float east = Mathf.Repeat(-lon * Mathf.Rad2Deg + 180, 360) - 180, north = lat * Mathf.Rad2Deg;
-                        bool ice = north > 78 || north < -72 || Within(Greenland, east, north);
-                        bool land = Lands(east, north);
-                        tone = ice ? Color.Lerp(Hot, Color.white, 0.25f) : land ? Color.Lerp(Red, Hot, 0.35f) : Deep;
-                        light = ice ? 0.95f : land ? 1.25f : 0.85f;
-                        big = land || ice ? 0.036f : 0.020f;
-                    }
-                    else if (moon)
-                    {
-                        float sea = Mathf.PerlinNoise(p.x * 1.9f + 3, p.y * 1.9f + p.z * 1.2f + 7);
-                        tone = Color.Lerp(Color.Lerp(Deep, Red, 0.35f), Color.Lerp(Red, Hot, 0.9f), Mathf.Clamp01(sea * 2.6f - 0.75f));
-                        light = 1.2f;
-                        big = 0.042f;
-                    }
-                    else
-                    {
-                        // where two plates are equally near, the crust is open; the noise bends the seams
-                        float bend = Mathf.PerlinNoise(p.x * 4.2f + 11, p.y * 4.8f + p.z * 3.7f + 5) - 0.5f, k = Mathf.PerlinNoise(p.z * 6.1f + 2, p.y * 7.3f + p.x * 5.4f + 8);
-                        Vector3 q = (p + new Vector3(bend, -bend, bend) * 0.30f).normalized;
-                        float near = -2, next = -2;
-                        Vector3 own = Vector3.up, other = Vector3.down;
-                        foreach (Vector3 plate in plates)
-                        {
-                            float d = Vector3.Dot(q, plate);
-                            if (d > near)
-                            {
-                                next = near;
-                                other = own;
-                                near = d;
-                                own = plate;
-                            }
-                            else if (d > next)
-                            {
-                                next = d;
-                                other = plate;
-                            }
-                        }
-
-                        // how far from the seam, whatever the two plates' distance
-                        float seam = (near - next) / Mathf.Max((own - other).magnitude, 0.05f);
-                        float crack = Mathf.Clamp01(1 - seam / 0.030f), glow = Mathf.Clamp01(1 - seam / 0.12f);
-                        bool open = crack > 0.12f;
-                        tone = open ? Color.Lerp(Red, new Color(1f, 0.22f, 0.07f), crack) : Color.Lerp(Deep, Red, 0.05f + 0.22f * k + 0.45f * glow * glow);
-                        light = open ? 0.95f + 0.75f * crack : 0.55f + 0.5f * k;
-                        big = open ? 0.026f : 0.018f;
-                        rate = open ? Next(rnd, 0.08f, 0.2f) : 0;
-                    }
-
-                    b.Skin(p, 0.8f, big, Tint(tone, 1), light, id, Next(rnd), rate);
+                    float a = i * da;
+                    FacetMesh.Face face = Look(rnd, Red, 0.75f);
+                    b.Shard(Flat(r - wide, a, 0), Flat(r + wide, a + da * 0.36f, 0), Flat(r - wide, a + da * 0.72f, 0), face, 0.2f);
                 }
-            }
 
-            b.Shape(MoteKind.Ring, Vector3.zero, 1f, Tint(Color.Lerp(Red, Hot, 0.5f), 0.95f), 1.05f, id, moon ? 1.1f : 1.5f);
+                World(b, r, Next(rnd), 0.021f * Mathf.Pow(0.34f / r, 1.5f), size[k], Color.Lerp(Red, Hot, k is 4 or 5 ? 0.8f : 0.3f), 1.7f, seed + k);
+            }
         }
+
+        static Vector3 Middle(List<Vector3> points, List<int> triangles, int t) =>
+            ((points[triangles[3 * t]] + points[triangles[3 * t + 1]] + points[triangles[3 * t + 2]]) / 3).normalized;
+
+        /// <summary>
+        /// A world: a ball of facets that turns. The young Earth is plates of dark crust with light in the seams between them; the
+        /// Earth as it is shows its lands and its ice, the coast following the facets; the Moon its seas.
+        /// </summary>
+        public static void World(FacetMesh b, float id, WorldFace face, int seed, int level)
+        {
+            System.Random rnd = new System.Random(seed);
+            b.Id = id;
+            FacetMesh.Ball(level, out List<Vector3> points, out List<int> triangles);
+            int n = triangles.Count / 3;
+
+            Vector3[] plates = new Vector3[22];
+            for (int i = 0; i < plates.Length; i++)
+                plates[i] = (Even(i, plates.Length) + new Vector3(Next(rnd, -0.3f, 0.3f), Next(rnd, -0.3f, 0.3f), Next(rnd, -0.3f, 0.3f))).normalized;
+            int[] plate = new int[n];
+            var beside = new Dictionary<(int, int), (int first, int second)>();
+            if (face == WorldFace.Young)
+                for (int t = 0; t < n; t++)
+                {
+                    Vector3 p = Middle(points, triangles, t);
+                    float bend = Mathf.PerlinNoise(p.x * 3.2f + 11, p.y * 3.8f + p.z * 2.7f + 5) - 0.5f;
+                    Vector3 q = (p + new Vector3(bend, -bend, bend) * 0.34f).normalized;
+                    float near = -2;
+                    for (int k = 0; k < plates.Length; k++)
+                    {
+                        float d = Vector3.Dot(q, plates[k]);
+                        if (d <= near) continue;
+                        near = d;
+                        plate[t] = k;
+                    }
+
+                    for (int side = 0; side < 3; side++)
+                    {
+                        (int, int) edge = Side(triangles[3 * t + (side + 1) % 3], triangles[3 * t + (side + 2) % 3]);
+                        beside[edge] = beside.TryGetValue(edge, out (int first, int second) e) ? (e.first, t) : (t, -1);
+                    }
+                }
+
+            b.Solid(points, triangles, t =>
+            {
+                Vector3 p = Middle(points, triangles, t);
+                Color tone;
+                float light;
+                Vector3 seams = Vector3.zero;
+                if (face == WorldFace.Today)
+                {
+                    // seen from space with north up, east lies to the right: longitude runs against the turn
+                    float east = Mathf.Repeat(-Mathf.Atan2(p.z, p.x) * Mathf.Rad2Deg + 180, 360) - 180, north = Mathf.Asin(Mathf.Clamp(p.y, -1, 1)) * Mathf.Rad2Deg;
+                    bool ice = north > 76 || north < -70 || Within(Greenland, east, north);
+                    bool land = Lands(east, north);
+                    tone = ice ? Color.Lerp(White, Color.white, 0.3f) : land ? Color.Lerp(Red, Hot, 0.55f) : Deep;
+                    light = ice ? 1.2f : land ? 1.45f : 0.9f;
+                }
+                else if (face == WorldFace.Moon)
+                {
+                    float sea = Mathf.PerlinNoise(p.x * 1.9f + 3, p.y * 1.9f + p.z * 1.2f + 7);
+                    tone = Color.Lerp(Color.Lerp(Deep, Red, 0.35f), Color.Lerp(Red, Hot, 0.9f), Mathf.Clamp01(sea * 2.6f - 0.75f));
+                    light = 1.25f;
+                }
+                else
+                {
+                    tone = Color.Lerp(Deep, Red, 0.05f + 0.35f * FacetMesh.Chance(plate[t], seed + 2));
+                    light = 0.75f + 0.35f * FacetMesh.Chance(plate[t], seed + 4);
+                    for (int side = 0; side < 3; side++)
+                    {
+                        (int, int) edge = Side(triangles[3 * t + (side + 1) % 3], triangles[3 * t + (side + 2) % 3]);
+                        (int first, int second) = beside[edge];
+                        int other = first == t ? second : first;
+                        if (other < 0 || plate[other] == plate[t]) continue;
+                        // some seams stand wide open, some have healed
+                        float open = FacetMesh.Chance(edge.Item1 * 977 + edge.Item2, seed);
+                        seams[side] = open < 0.18f ? 0 : 0.35f + 0.65f * open;
+                    }
+                }
+
+                FacetMesh.Face look = FacetMesh.Face.Of(tone, FacetMesh.Chance(t, seed), light);
+                look.Seam = seams;
+                look.Order = 0.5f * (p.y + 1);
+                return look;
+            });
+        }
+
+        static (int, int) Side(int a, int b) => a < b ? (a, b) : (b, a);
 
         /// <summary>What quiets the strands behind a name on the red ground.</summary>
         public static readonly Color32 NameShade = Tint(0.008f, 0.0006f, 0.0008f, 0.82f);
 
-        /// <summary>A rock from between the planets, lumpy, cratered, glowing on the side it falls with (towards +z).</summary>
-        public static void Rock(MoteMeshBuilder b, float id, int seed, int points)
+        /// <summary>A rock from between the planets: a lumpy stone of a few facets, glowing on the side it falls with (towards +z),
+        /// splinters trailing behind it.</summary>
+        public static void Rock(FacetMesh b, float id, int seed, int level)
         {
             System.Random rnd = new System.Random(seed);
-            b.Shape(MoteKind.Glow, Vector3.zero, 3.4f, Tint(1f, 0.10f, 0.03f, 0.75f), 1.1f, id, 0, 0.8f);
-            b.Shape(MoteKind.Disc, Vector3.zero, 0.95f, Tint(0.075f, 0.010f, 0.008f), 1, id);
+            b.Id = id;
+            FacetMesh.Ball(level, out List<Vector3> points, out List<int> triangles);
             float a = Next(rnd) * 9, c = Next(rnd) * 9;
-            int n = Some(points);
-            float gap = Mathf.Sqrt(4 * Mathf.PI / n);
-            for (int i = 0; i < n; i++)
+            for (int i = 0; i < points.Count; i++)
             {
-                Vector3 p = (Even(i, n) + new Vector3(Next(rnd, -0.45f, 0.45f), Next(rnd, -0.45f, 0.45f), Next(rnd, -0.45f, 0.45f)) * gap).normalized;
-                float lump = 0.92f + 0.13f * Mathf.Sin(p.x * 3.1f + a) + 0.10f * Mathf.Sin(p.y * 4.3f + c) + 0.05f * Mathf.Sin(p.z * 7f + a), pit = Mathf.PerlinNoise(p.x * 3f + 9 + a, p.y * 3f + p.z * 2f + 9);
-                float hot = Mathf.Clamp01(0.5f + 0.5f * p.z);
-                b.Skin(p * lump, 0.6f, 1.25f * gap, Tint(Color.Lerp(Color.Lerp(Deep, Red, pit), Hot, 0.75f * hot * hot), 1), 0.65f + 0.7f * pit * hot, id, Next(rnd), Next(rnd, 0.2f, 0.5f));
+                Vector3 p = points[i];
+                float lump = 0.86f + 0.16f * Mathf.Sin(p.x * 3.1f + a) + 0.13f * Mathf.Sin(p.y * 4.3f + c) + 0.16f * FacetMesh.Chance(i, seed);
+                points[i] = p * lump;
             }
 
-            // what burns off trails behind it
-            for (int i = 0, m = Some(points / 9); i < m; i++)
+            b.Solid(points, triangles, t =>
             {
-                Vector3 from = Quaternion.Euler(0, 0, 360 * Next(rnd)) * new Vector3(Next(rnd, 0.1f, 0.85f), 0, -0.3f);
-                b.Grain(from, new Vector3(-0.4f * from.x, -0.4f * from.y, -Next(rnd, 2.5f, 8f)), 1.6f, 0.09f, Tint(1f, 0.24f, 0.06f, 0.95f), Tint(0.6f, 0.03f, 0.01f, 0f), 1.3f, Next(rnd), Next(rnd, 0.5f, 1.1f), id);
+                Vector3 p = Middle(points, triangles, t);
+                float hot = Mathf.Clamp01(0.5f + 0.5f * p.z), pit = FacetMesh.Chance(t, seed + 1);
+                return FacetMesh.Face.Of(Color.Lerp(Color.Lerp(Deep, Red, pit), White, 0.8f * hot * hot * hot), FacetMesh.Chance(t, seed), 0.8f + 0.9f * hot * hot);
+            });
+
+            // what burns off trails behind it
+            for (int i = 0, m = Some(level > 1 ? 60 : 24); i < m; i++)
+            {
+                Vector3 from = Quaternion.Euler(0, 0, 360 * Next(rnd)) * new Vector3(Next(rnd, 0.2f, 0.95f), 0, -0.45f);
+                Vector3 away = new Vector3(-0.4f * from.x, -0.4f * from.y, -Next(rnd, 2.5f, 7f));
+                b.Drift = new Vector4(away.x, away.y, away.z, Next(rnd, 0.5f, 1.1f));
+                b.Start = Next(rnd);
+                float s = Next(rnd, 0.09f, 0.18f);
+                Vector3 side = new Vector3(-from.y, from.x, 0).normalized * s * 0.5f;
+                b.Shard(from + Vector3.forward * s, from + side - Vector3.forward * s * 1.8f, from - side, Look(rnd, Hot, 1.5f), 0.3f);
             }
+
+            b.Drift = default;
+            b.Start = 0;
         }
 
         /// <summary>The light of a strike: a ball of it and the ring that runs ahead.</summary>
@@ -260,14 +409,14 @@ namespace Why.Matter
         }
 
         /// <summary>
-        /// The great clusters: galaxies stream down branching threads toward the place that pulls them all, like rivers to a
-        /// sea, inside the border beyond which they flow elsewhere.
+        /// The great clusters: galaxies, each a splinter, stream down branching threads toward the place that pulls them all, like
+        /// rivers to a sea, inside the border beyond which they flow elsewhere.
         /// </summary>
-        public static void Web(MoteMeshBuilder b, float id, int seed)
+        public static void Web(FacetMesh b, float id, int seed)
         {
             System.Random rnd = new System.Random(seed);
-            b.Shape(MoteKind.FlatDisc, Vector3.zero, 1.35f, Tint(0.012f, 0.004f, 0.006f, 0.90f), 1, id);
-            b.Shape(MoteKind.FlatGlow, new Vector3(-0.12f, 0, 0.04f), 0.8f, Tint(Red, 0.42f), 0.7f, id, 0, 0.6f);
+            b.Id = id;
+            Ground(b, rnd, 1.28f, 0.88f);
             Vector2 sink = new Vector2(-0.12f, 0.04f);
             float[] border = new float[64];
             int branches = 8;
@@ -296,24 +445,31 @@ namespace Why.Matter
                     border[bin] = Mathf.Max(border[bin], p.magnitude);
                 }
 
-                int count = Some(depth == 1 ? 170 : depth == 2 ? 52 : 24);
-                float thick = depth == 1 ? 0.013f : depth == 2 ? 0.009f : 0.006f;
+                int count = Some(depth == 1 ? 54 : depth == 2 ? 17 : 8);
+                float thick = depth == 1 ? 0.014f : depth == 2 ? 0.009f : 0.006f, big = depth == 1 ? 0.048f : depth == 2 ? 0.036f : 0.028f;
                 for (int i = 0; i < count; i++)
                 {
-                    float s = Mathf.Pow(Next(rnd), 1.15f) * (path.Length - 1.001f);
+                    float s = (i + Next(rnd)) / count * (path.Length - 1.001f);
                     int j = (int)s;
-                    Vector2 q = Vector2.Lerp(path[j], path[j + 1], s - j), way = path[Mathf.Max(0, j - 1)] - q;
+                    Vector2 q = Vector2.Lerp(path[j], path[j + 1], s - j), way = path[Mathf.Max(0, j - 1)] - path[j + 1];
                     q += new Vector2(Bell(rnd), Bell(rnd)) * thick;
                     float near = 1 - s / path.Length;
-                    Color c = Color.Lerp(Red, Hot, near * near);
-                    float lit = Next(rnd, 0.5f, 1f);
-                    b.Grain(new Vector3(q.x, Bell(rnd) * 0.02f, q.y), new Vector3(way.x, 0, way.y), 1.05f, 0.008f, Tint(Color.Lerp(c, Deep, 0.25f), 0),
-                        Tint(c, lit), Next(rnd, 0.9f, 1.4f), Next(rnd), Next(rnd, 0.05f, 0.09f), id);
+                    Color c = Color.Lerp(Color.Lerp(Deep, Red, 0.55f + 0.45f * near), Hot, near * near);
+                    FacetMesh.Face face = Look(rnd, c, Next(rnd, 1.2f, 2.1f));
+                    face.Order = 1 - (q - sink).magnitude;
+                    Vector2 toward = way.normalized * 0.075f;
+                    b.Drift = new Vector4(toward.x, 0, toward.y, Next(rnd, 0.06f, 0.11f));
+                    b.Start = Next(rnd);
+                    float size = big * Next(rnd, 0.7f, 1.3f);
+                    Splinter(b, rnd, new Vector3(q.x, Bell(rnd) * 0.012f, q.y), way, size * 1.7f, size * 0.55f, 0, face);
                 }
+
+                b.Drift = default;
+                b.Start = 0;
 
                 // a cluster where the thread begins
                 Vector2 tip = path[path.Length - 1];
-                b.Grain(new Vector3(tip.x, 0, tip.y), Vector3.zero, 1.8f, 0.012f, Tint(Hot, 0.9f), Tint(Hot, 0.9f), 1.2f, 0, 0, id);
+                b.Stone(new Vector3(tip.x, 0, tip.y), 0.017f, Look(rnd, Hot, 1.5f), 0.6f);
                 if (depth >= 3) return;
                 int forks = depth == 1 ? 6 : 4;
                 for (int f = 0; f < forks; f++)
@@ -327,10 +483,12 @@ namespace Why.Matter
                 }
             }
 
-            b.Shape(MoteKind.Glow, new Vector3(sink.x, 0, sink.y), 0.2f, Tint(Hot, 0.9f), 1.2f, id, 0, 0.5f);
+            // where they all go: a heap of facets
+            FacetMesh.Ball(1, out List<Vector3> points, out List<int> triangles);
+            for (int i = 0; i < points.Count; i++) points[i] = Vector3.Scale(points[i], new Vector3(0.070f, 0.040f, 0.070f)) + new Vector3(sink.x, 0, sink.y);
+            b.Solid(points, triangles, t => FacetMesh.Face.Of(Color.Lerp(Hot, White, FacetMesh.Chance(t, 3)), FacetMesh.Chance(t, seed), 1.9f));
 
-            // the border, a little outside the farthest galaxies, smoothed
-            const int ring = 260;
+            // the border, a little outside the farthest galaxies, smoothed: a dashed line of thin facets
             for (int pass = 0; pass < 5; pass++)
             {
                 float first = border[0], last = border[border.Length - 1];
@@ -341,12 +499,18 @@ namespace Why.Matter
                 }
             }
 
-            for (int i = 0; i < ring; i++)
+            const int dashes = 90;
+            float Edge(float t)
             {
-                float t = i / (float)ring, x = t * border.Length;
-                int j = (int)x;
-                float r = Mathf.Lerp(border[j], border[(j + 1) % border.Length], x - j) + 0.07f, a = 2 * Mathf.PI * (t + 0.5f / border.Length);
-                b.Grain(new Vector3(Mathf.Cos(a) * r, 0, Mathf.Sin(a) * r), Vector3.zero, 1.6f, 0.002f, Tint(Red, 0.7f), Tint(Red, 0.7f), 1f, 0, 0, id);
+                float x = Mathf.Repeat(t, 1) * border.Length;
+                int j = (int)x % border.Length;
+                return Mathf.Lerp(border[j], border[(j + 1) % border.Length], x - (int)x) + 0.07f;
+            }
+
+            for (int i = 0; i < dashes; i++)
+            {
+                float t0 = i / (float)dashes, t1 = (i + 0.7f) / dashes, a0 = 2 * Mathf.PI * (t0 + 0.5f / border.Length), a1 = 2 * Mathf.PI * (t1 + 0.5f / border.Length);
+                b.Shard(Flat(Edge(t0) - 0.007f, a0, 0), Flat(Edge((t0 + t1) / 2) + 0.009f, (a0 + a1) / 2, 0), Flat(Edge(t1) - 0.007f, a1, 0), Look(rnd, Red, 1.0f), 0.3f);
             }
         }
 

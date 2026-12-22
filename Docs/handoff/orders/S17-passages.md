@@ -17,6 +17,18 @@ Three strangers saw the films on 22 December 2026. The flight from the Tree to a
 6. In a year of the past the grey line under the heading says: "Reckoned from the numbers up to 2008, as they stand today. 10 of 15 came inside." (year and count worked out). For the year to come: "Tested on 46 years that are over: 80 of 100 fell inside the range."
 7. In the years that stand in `events` one more line, white: "Not foreseen: " + the text, with its source on a press. Two strangers asked just that: "What did it not see coming?"
 
+**The tab "Next year" once more** (seen in the merged build of S11):
+8. The head has become a lump with a post. It stands **in profile**, looking to the right along the roads, twice as large, with brow, nose, lips and chin, the stone lying lengthwise in it; its look starts at the brow.
+9. On a wide screen the gates are 60 pixels broad and a wide empty strip follows them. Gates half again as large (a lane is 52 pixels high: the gate fills it), names close beside them. While the years play, "come" stands for at least 0.6 s of each second.
+10. A road that stops because its publisher has no newer figure ends in a small cut end piece, and the dots to the gate begin there.
+
+**"States" is still a knot** (forty lands at once, each in three colours):
+11. At rest only the lands with a name on the picture (at most fourteen) have a road ahead. The others go on as one quiet dark bed. A land that is chosen or found gets its road.
+12. In the known river a strand thinner than 8 pixels shows no three bands but one, in the colour that weighs most in it, at half the light; only broader ones are banded. The same in every group, so that nothing looks like striped cloth.
+13. Lists: `group=industry year=2015 happened=1` in one line after another group was open shows "Nobody knows yet" and 2025. Mend, if a person pressing the same buttons can meet it; else make the list words hold.
+
+**Who builds what:** builder **A** has 1 to 5 (`Passage.cs`, `NextStage.cs`, `NextLayer.cs`, the hand-over in `ChainRoot.cs`, `PersonRoot.cs`); builder **B** has 6 to 13 (`NextYear.cs`, `NxRoad.shader`, `NextBar.cs`, `NextGpu.cs`, `NextStreams.cs`, `NxPlate.shader`, `NextWords.cs`).
+
 **Yours:** a new `Passage.cs` (plates of a passage: one mesh, one draw) with its shader, `NextStage.cs`, `NextLayer.cs`, `NextYear.cs`, `NextBar.cs`, the places in `ChainRoot.cs` and `PersonRoot.cs` that hand over.
 **Pictures:** each passage as a film of 20 frames a second, looked at frame by frame; no frame may be empty or show both pictures through each other.
 **Cost:** no hitch over 25 ms on the desktop.

@@ -22,3 +22,9 @@ the label placing in `NextLayer.cs`). Seen in the merged build:
 
 **Good enough:** a stranger who sees "States" says which of two marked states makes more things and which does more with its head; and who sees "Work"
 after "What happened?" points at the three that surprised.
+
+## Answer
+
+Built on 22 December 2026 (`24ab299`), merged the same day. Three bands lengthwise, one plate a year; what held steps back, what surprised is white; the far west is a straight river; causes have breadth; the edge is a tall cut blade. "Work" and "Energy" read well.
+
+Left over: "States" is a knot of forty lands ([S17](S17-passages.md), 11 and 12). A share that changes over the years cannot be shown: the data hold one share for each strand.

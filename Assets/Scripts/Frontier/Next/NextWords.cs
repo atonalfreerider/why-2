@@ -402,7 +402,7 @@ namespace Why.Frontier
         }
 
         internal static string Light() => Covered ? "" : NextState.Stop != null ? "Loose: what was foretold. Solid: what happened"
-            : !NextState.Happened || NextState.Open ? "Each loose light is one way it could go" : Surprised ? "Loose: what could have come. White: a surprise" : "Loose: what could have come. Solid: what came";
+            : !NextState.Happened || NextState.Open ? "The broader the road, the more ways go there" : Surprised ? "Loose: what could have come. White: a surprise" : "Loose: what could have come. Solid: what came";
 
         static int looked = -1;
         static bool surprised;

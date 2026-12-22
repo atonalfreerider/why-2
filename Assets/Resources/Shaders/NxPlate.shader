@@ -138,13 +138,14 @@ Shader "Why/NxPlate"
                 float mx = min(x0 + 0.5 * len, cut);
                 NxRiver m = NxRiverAt(mx);
                 float2 am = NxPastAt(s, m.year);
-                float half = 0.5 * m.radius * (sin(am.y) - sin(am.x));
-                if (half < 0.0015) return false;
-                // the arrow point of the last one ends at the curtain
-                float tip = min(0.9 * half, 0.4 * len), mid = 1.0 - abs(v.pos.y);
-                float x = min(x0 + v.pos.x * len + mid * tip, cut);
-                NxRiver r = NxRiverAt(x);
+                if (0.5 * m.radius * (sin(am.y) - sin(am.x)) < 0.0015) return false;
+                // the joint this corner belongs to; its arrow point is its own, so that the next plate fits into it
+                float joint = min(x0 + v.pos.x * len, cut), mid = 1.0 - abs(v.pos.y);
+                NxRiver r = NxRiverAt(joint);
                 float2 a = NxPastAt(s, r.year);
+                float half = 0.5 * r.radius * (sin(a.y) - sin(a.x));
+                // the arrow point of the last one ends at the curtain
+                float x = min(joint + mid * min(0.9 * half, 0.4 * len), cut);
                 // before the first year that was measured the plates come apart and grow small: nothing closed stands where nothing is known
                 float thin = NxThin(mx), unknown = saturate(m.early / 2.5), gap = 0.93 - 0.55 * unknown;
                 x = lerp(mx, x, 1.0 - 0.6 * unknown);
@@ -155,7 +156,7 @@ Shader "Why/NxPlate"
                 o.own = NxHash(float2(s + 0.5, i + (v.pos.y > 0 ? 0.5 : 0)));
                 o.lit = Runs(i * 0.085 + NxHash(float2(s, 9.1)));
                 // the youngest years are the brightest
-                o.bright = _NxRun.w * thin * exp(-0.9 * m.early) * (0.20 + 0.80 * saturate(k.glow)) * min(1.25, max(0.8, k.glow)) * lerp(0.62, 1.0, smoothstep(cut - 6.0, cut, x));
+                o.bright = _NxRun.w * thin * exp(-1.5 * m.early) * (0.20 + 0.80 * saturate(k.glow)) * min(1.25, max(0.8, k.glow)) * lerp(0.62, 1.0, smoothstep(cut - 6.0, cut, x));
                 // the river's own back and belly: there the form turns
                 float outer = v.pos.y > 0 ? smoothstep(1.25, 1.5, a.y) : smoothstep(1.25, 1.5, -a.x);
                 o.edges = 0.22 + 0.78 * outer;
@@ -236,7 +237,7 @@ Shader "Why/NxPlate"
                 if (untold > 0)
                 {
                     float4 range = NxArmAt(2 * s, on);
-                    float strew = untold * (h.x - 0.5) * (range.z - range.y);
+                    float strew = untold * (h.x - 0.5) * 0.55 * (range.z - range.y);
                     a.y += strew;
                     b.y += strew;
                     wide *= 1.0 - 0.55 * untold;
@@ -254,7 +255,6 @@ Shader "Why/NxPlate"
 
                 float front = NxFront(k), h0 = tm * _NxTime.w;
                 float ran = _NxRun.y * smoothstep(0.03, -0.03, on - front / _NxTime.w) * step(0.01, front);
-                float burn = NxBurn(k, _NxTime.w);
                 float small = stays * (past ? 0.45 : 1.0) * (1.0 - 0.22 * loose);
                 // what came has a dark room round it
                 if (ran > 0)
@@ -265,17 +265,16 @@ Shader "Why/NxPlate"
                 }
                 if (small < 0.03 || wide < 0.001) return false;
                 float thick = 0.030;
-                o.p = Plate(a, b, 0.5 * wide * small, lerp(0.75, 0.55, loose), thick, (h.x - 0.5) * 1.5 * loose, v.pos);
+                o.p = Plate(a, b, 0.5 * wide * small, lerp(0.75, 0.55, loose), thick, (h.x - 0.5) * 1.5 * loose * (1.0 - 0.5 * untold), v.pos);
                 if (o.p.x > _NxShow.x || o.p.x < _NxShow.y) return false;
                 o.tier = NxTier(k, Share(floor((i + road) / 3.0), s));
                 o.own = frac(h.z * 3.1 + (v.pos.y > 0 ? 0.31 : 0));
-                o.lit = Runs(on * 1.6 + 0.37 * s) * (middle ? 0.9 : 0.5) + 0.25 * tried;
-                o.white = 0.55 * ran * burn;
+                o.lit = Runs(on * 1.6 + 0.37 * s) * (middle ? 0.9 : 0.5) + 0.40 * tried;
                 float kept = middle ? 1.0 : (abs(road - 2) == 1 ? 0.85 : 0.70) * shown;
                 // what did not happen steps back once one knows what did
                 o.bright = _NxRun.w * NxThin(o.p.x) * kept * min(1.2, k.glow) * lerp(0.92, 0.68, loose) * lerp(1.0, k.fate > 0 ? 0.55 : 0.24, ran) * (past ? 0.5 : 1.0) * (1.0 - 0.45 * untold)
                     // while the roads of one are open the others wait
-                    * (1.0 - 0.55 * _NxTrying * (1.0 - saturate(2.0 * tried)));
+                    * (1.0 - 0.68 * _NxTrying * (1.0 - saturate(2.0 * tried)));
                 o.edges = middle ? 0.75 : 0.65;
                 return true;
             }
@@ -297,7 +296,7 @@ Shader "Why/NxPlate"
                 b.z -= 0.09;
                 // as broad as the road of the middle would be for the same amount
                 float h = tm * _NxTime.w, ending = NxEnding(k, h);
-                float wide = lerp(1.25, 0.34, asked) * r1.z + 0.09 * asked;
+                float wide = lerp(1.0, 0.34, asked) * r1.z + 0.09 * asked;
                 float burn = NxBurn(k, h), head = exp(-(front - tm) * _NxTime.w * _NxTime.y * 4.0) * saturate(min(_NxTime.w, k.known) - _NxRun.x);
                 o.p = Plate(a, b, wide * stays * lerp(0.35, 1.0, ending), 0.7, 0.05, 0, v.pos);
                 if (o.p.x > _NxShow.x || o.p.x < _NxShow.y) return false;
@@ -344,7 +343,7 @@ Shader "Why/NxPlate"
                 if (light <= 0.003 || colour == 2) return false;
                 bool loose = Way(s, 3).w > 0.5, thread = colour == 3 || r < 0.05, falls = colour == 4;
                 // a broad one has three rows of plates, a narrow one has one row of half as many
-                int rows = r > 0.3 && !falls ? 3 : 1, row = (int)((uint)i % (uint)rows), columns = rows == 3 ? (int)((uint)most / 3u) : (int)((uint)most / 2u);
+                int rows = r > 0.3 && !falls ? 3 : 1, row = (int)((uint)i % (uint)rows), columns = rows == 3 ? (int)((uint)most / 3u) : (int)((uint)most / (r < 0.16 ? 4u : 2u));
                 i = (int)((uint)i / (uint)rows);
                 if (i >= columns) return false;
                 float u0 = (float)i / columns, u1 = (float)(i + 1) / columns;
@@ -393,7 +392,7 @@ Shader "Why/NxPlate"
                 // what runs out to the east goes with the river
                 o.p = Plate(a, b, wide * saturate(4.0 * light), 0.65, min(0.035, wide), thread ? 0 : (h.x - 0.5) * (falls ? 2.8 : 1.5 * apart), v.pos);
                 if (o.p.x > _NxShow.x || o.p.x < _NxShow.y) return false;
-                float share = Share(floor(i / 3.0) + 7.0 * row, s);
+                float share = Share(floor(i / 5.0) + 7.0 * row, s);
                 float3 tier = share < tiers.x ? NX_MATTER : share < tiers.y ? NX_LIFE : share < tiers.z ? NX_MIND : NX_GOLD;
                 if (tiers.z <= 0) tier = float3(0.30, 0.41, 0.58);
                 if (colour == 3) tier = PALE;

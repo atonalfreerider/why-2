@@ -514,7 +514,8 @@ namespace Why.Frontier
             held = Mathf.MoveTowards(held, NextState.Held ? 1 : Pointed ? 0.6f : 0, dt * 4);
             curtain.SetFloat("_Held", held);
             curtain.SetVector("_High", new Vector4(0.055f * NextStage.Height, 0.955f * NextStage.Height, NextStage.Upright ? 1.0f : 1.35f, 0));
-            Name(rig, hovered);
+            // the strand whose roads are open has its name lit, as under the pointer
+            Name(rig, hovered ?? gpu.Open);
         }
 
         /// <summary>The arm whose name is under the pointer.</summary>

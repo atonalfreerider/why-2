@@ -592,24 +592,14 @@ namespace Why.Frontier
             bool still = NextState.Picked == null && NextState.Example == null && NextState.Stop == null && !NextState.Held && NextState.Solid <= 0 && NextState.Come >= 1;
             if (still) tried += dt;
             else tried = 0;
-            int cast = NextState.Cast, n = g.Strands.Count, there = 0;
-            foreach (NextBook.Strand s in g.Strands) there += s.At[cast] != null ? 1 : 0;
-            int turn = there > 0 ? (int)(tried / Trying) : 0;
-            // every seventh of those that are there comes next, so that neighbours do not follow each other
-            if (turn != trying || turn == 0)
+            int cast = NextState.Cast, n = g.Strands.Count, turn = (int)(tried / Trying);
+            if (!still || turn != trying || Open == null || Open.Group != g)
             {
                 trying = turn;
-                int step = 7;
-                while (there > 0 && Gcd(step, there) != 1) step++;
-                int want = there > 0 ? (there - 1 - turn * step % there + there) % there : -1;
-                open = -1;
-                for (int s = 0; s < n && want >= 0; s++)
-                {
-                    if (g.Strands[s].At[cast] == null || want-- != 0) continue;
-                    open = g.Strands[s].Index;
-                }
+                Open = still ? Widest(g, cast, turn) : null;
             }
 
+            int open = Open != null ? Open.Index : -1;
             float part = tried / Trying - turn, want01 = still ? Mathf.SmoothStep(0, 1, Mathf.Clamp01(5 * part)) * Mathf.SmoothStep(0, 1, Mathf.Clamp01(5 * (1 - part))) : 0;
             float most = 0;
             for (int s = 0; s < n; s++)
@@ -622,9 +612,27 @@ namespace Why.Frontier
             Shader.SetGlobalFloat(TryingId, most);
         }
 
-        int open = -1;
+        /// <summary>The strand whose roads are open while nothing is asked, or null: its name lights with them.</summary>
+        public NextBook.Strand Open { get; private set; }
 
-        static int Gcd(int a, int b) => b == 0 ? a : Gcd(b, a % b);
+        /// <summary>So many of the widest come round: broad enough to be read, and each with its name.</summary>
+        const int Round = 8;
+
+        readonly List<NextBook.Strand> widest = new List<NextBook.Strand>();
+
+        NextBook.Strand Widest(NextBook.Group g, int cast, int turn)
+        {
+            widest.Clear();
+            foreach (NextBook.Strand s in g.Strands)
+            {
+                if (s.At[cast] != null) widest.Add(s);
+            }
+
+            widest.Sort((a, b) => wide[b.Index] != wide[a.Index] ? wide[b.Index].CompareTo(wide[a.Index]) : a.Index.CompareTo(b.Index));
+            int n = Mathf.Min(Round, widest.Count);
+            // neighbours in size do not follow each other
+            return n > 0 ? widest[turn * (n > 3 && n % 3 != 0 ? 3 : 1) % n] : null;
+        }
 
         /// <summary>The measure stands beside the foot of the light, as high as an amount one can say in words is in this river.</summary>
         void Mark(float dt, float there)

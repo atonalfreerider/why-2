@@ -419,7 +419,7 @@ In a film things can happen while it runs: `cue=2.5:year=2035` at its second 2.5
 to a view of the clock) or `cue=1:fly=5,closer:0.8,turn:12` (to a place: `x: y: z: yaw: pitch: dist:`, or by a share `closer:` and degrees `turn:`).
 
 `python3 Tools/look/film.py Tools/look/films/one-life.txt` makes a silent MP4 of such a list, with the captions that stand in it (`#| from to words`). In these
-lists `film=` is a number of seconds. Ready ones: `space` (how big everything is), `one-life` (a nurse, the river through the mind, the roads ahead),
+lists `film=` is a number of seconds. Ready ones: `space` (how big everything is), `helpers` (agents go out from a mind), `next-year` (old years forecast, then 2027), `one-life` (a nurse, the river through the mind, the roads ahead),
 `who-keeps` (where money stays) and `years` (the same Tree from 1900 on). A film of 40 seconds takes two to three minutes to make.
 Keys have the names of Unity's `Key` (`key=L`, `Digit5`, `Slash`, `Enter`, `Escape`, `RightArrow`), and in `type=` an underscore is a blank.
 

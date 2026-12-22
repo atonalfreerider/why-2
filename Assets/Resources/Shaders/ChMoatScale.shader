@@ -104,22 +104,23 @@ Shader "Why/ChMoatScale"
             {
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
                 MoCup cup = Cup();
-                float all = max(1, ceil(cup.rows - 1e-3)), m = MoRound(cup), x = i.on.x, up = i.on.y, j = i.which.x, id = i.which.y, round_ = pow(abs(x), 2.1);
+                float all = max(1, ceil(cup.rows - 1e-3)), m = MoRound(cup), x = i.on.x, up = i.on.y, j = i.which.x, id = i.which.y, round_ = abs(x);
                 bool top = j > all - 1.5;
                 float tip = top ? 1 - 0.42 * round_ : 1 + 0.50 * (1 - round_), edge = tip - up, a = saturate(edge / max(fwidth(edge), 1e-4) + 0.5);
                 clip(a - 0.02);
 
                 // how far over the tip of the row below: there it is in the shade
-                float q = i.on.z * m + MoShift(j - 1, cup.seed), below = j < 0.5 ? -1 : 0.50 * (1 - pow(abs(frac(q) * 2 - 1), 2.1)), shade = max(0, up - below);
+                float q = i.on.z * m + MoShift(j - 1, cup.seed), below = j < 0.5 ? -1 : 0.50 * (1 - abs(frac(q) * 2 - 1)), shade = max(0, up - below);
                 float own = ChHash(float2(id + 0.5, j + cup.seed * 7)), fibre = floor((x + 1) * 5), grain = ChHash(float2(fibre + 11 * id, j + cup.seed));
                 float runs = ChDrift(up * 3.1 + grain * 40, fibre + 17 * id + j * 5) - 0.5;
-                float tone = (0.52 + 0.62 * pow(grain, 1.4) + 0.42 * runs) * (0.72 + 0.56 * own) * (0.34 + 0.66 * smoothstep(0.05, 1.05, up));
+                // cut to a point, two flat faces to a scale
+                float tone = (0.86 + 0.10 * runs) * (x < 0 ? 1.20 : 0.74) * (0.72 + 0.56 * own) * (0.34 + 0.66 * smoothstep(0.05, 1.05, up));
                 if (j > 0.5) tone *= 1 - 0.72 * exp(-shade / 0.20);
                 tone *= (1 + 0.35 * exp(-x * x / 0.017)) * (1 - 0.45 * pow(abs(x), 6));
 
                 float3 eye = normalize(TransformWorldToObject(_WorldSpaceCameraPos) - i.place), n = normalize(i.normal);
                 bool inside = dot(n, eye) < 0;
-                float3 bent = normalize(n + normalize(i.side) * x * 0.50 + cup.up * (0.10 + 0.25 * saturate(up - 1)));
+                float3 bent = normalize(n + normalize(i.side) * (x < 0 ? -0.34 : 0.34) + cup.up * (0.10 + 0.25 * saturate(up - 1)));
                 float lit = max(0, dot(bent, CH_LAMP)), graze = 1 - abs(dot(n, eye));
                 float day = 0.05 + 1.30 * pow(lit, 1.5) + 0.48 * graze * graze * graze;
 

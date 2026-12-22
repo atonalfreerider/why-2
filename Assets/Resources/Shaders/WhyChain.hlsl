@@ -1,6 +1,8 @@
 #ifndef WHY_CHAIN_INCLUDED
 #define WHY_CHAIN_INCLUDED
 
+#include "WhyFacet.hlsl"
+
 // What the chain's shaders share: a texel row for every node and link (ChainGpu.cs writes them each frame) and the ways between
 // them, where they ran before and where they run now. Everything is in chain space: x right, y up from the ground, z away from the viewer.
 
@@ -18,6 +20,65 @@ float4 _ChLeaf;   // the height of the ground, how far all that is not lit has s
 #define CH_MIND float3(0.20, 0.42, 1.0)
 #define CH_GOLD float3(1.0, 0.68, 0.22)
 #define CH_STEEL float3(0.58, 0.64, 0.72)
+
+// ---- cut crystal (Docs/handoff/forms.md): the flat faces of a limb, and whose they are
+
+// How many of n faces belong to each tier: its true share of the work, whole faces, the largest remainder first; a tier with over 5 of 100 has at least one.
+int3 ChCounts(float3 works, int n)
+{
+    float3 w = works / max(dot(works, 1), 1e-4), q = w * n, whole = floor(q);
+    float3 forced = (w > 0.05 && whole < 0.5) ? 1 : 0, c = whole + forced, rest = lerp(q - whole, -1, forced);
+    // hand out what is left, one face to a tier at a time; what is over is taken from the greatest
+    for (int k = 0; k < 3; k++)
+    {
+        float left = n - dot(c, 1);
+        float3 most = left > 0.5 ? rest : c;
+        float3 one = most.x >= max(most.y, most.z) ? float3(1, 0, 0) : most.y >= most.z ? float3(0, 1, 0) : float3(0, 0, 1);
+        if (left > 0.5) { c += one; rest -= 3 * one; }
+        else if (left < -0.5) c -= one;
+    }
+
+    return (int3)(c + 0.5);
+}
+
+// Where the k-th of n faces comes when they are filled: opposite ones after each other, so that from any side one sees about the true share.
+int ChFaceRank(int k, int n)
+{
+    if (n == 8) return ((k & 1) << 2) | (k & 2) | ((k & 4) >> 2);
+    if (n == 6) return k < 3 ? 2 * k : 2 * (k - 3) + 1;
+    if (n == 4) return k == 1 ? 2 : k == 2 ? 1 : k;
+    return k;
+}
+
+// the tier of the k-th face of n: the smallest share takes its places first
+int ChFaceTier(int k, int n, int3 counts)
+{
+    k = (k % n + n) % n;
+    int least = counts.x <= counts.y && counts.x <= counts.z && counts.x > 0 ? 0 : counts.y > 0 && (counts.y <= counts.z || counts.z == 0) && (counts.y <= counts.x || counts.x == 0) ? 1 : counts.z > 0 ? 2 : counts.x > 0 ? 0 : 1;
+    int most = counts.x >= counts.y && counts.x >= counts.z ? 0 : counts.y >= counts.z ? 1 : 2;
+    int mid = 3 - least - most;
+    int rank = ChFaceRank(k, n);
+    if (least == most) return most;
+    return rank < counts[least] ? least : rank < counts[least] + counts[mid] ? mid : most;
+}
+
+// A corner of a face, from its code 0 to 5: two triangles to a face. a: which of its two long sides, b: which of its two ends, and the
+// barycentric place in its triangle.
+void ChCorner(int code, out float a, out float b, out float3 bary)
+{
+    int tri = code / 3, c = code % 3;
+    a = tri == 0 ? (c == 1 ? 1 : 0) : (c == 2 ? 0 : 1);
+    b = tri == 0 ? (c == 2 ? 1 : 0) : (c == 0 ? 0 : 1);
+    bary = float3(c == 0, c == 1, c == 2);
+}
+
+// The light on the sides of the two triangles of a face, each side opposite to a corner. left, right: the long sides; near, far: the ends
+// (b = 0 and b = 1); the diagonal between the triangles is only just seen.
+float3 ChTurns(int code, float left, float right, float near_, float far_)
+{
+    return code < 3 ? float3(0, left, near_) : float3(far_, 0, right);
+}
+
 
 // one of the three tiers, never two of them mixed: 0 matter, 1 life, 2 mind
 float3 ChTier(int t) { return t == 0 ? CH_MATTER : t == 1 ? CH_LIFE : CH_MIND; }

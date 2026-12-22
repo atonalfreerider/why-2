@@ -1,6 +1,6 @@
 // The golden ring over the tree (ChainRingLayer.cs): everyone has the same length of it, and its body holds what they own, from a
-// thread to a flame; inside it sit those who steer. It is made of fine grains of light, each the same part of all wealth, that drift
-// toward the flame from both sides and rise in it. All of it is placed here, so it glides, closes and turns without a new mesh, and
+// thread to a flame; inside it sit those who steer. It is cut into straight pieces and made of small cut points of light, each the
+// same part of all wealth, that drift toward the flame from both sides and rise in it. All of it is placed here, so it glides, closes and turns without a new mesh, and
 // when the year turns every grain goes along the ring to whoever owned it then.
 Shader "Why/ChRing"
 {
@@ -91,7 +91,7 @@ Shader "Why/ChRing"
                 float3 p = HaSeat(b) + v.at * b.z * 0.94;
                 float light = _HaLit[i].x * _ChShow.x;
                 o.positionCS = light > 0.004 ? TransformObjectToHClip(p) : float4(2, 2, 2, 1);
-                o.away = v.at;
+                o.away = p;
                 o.eye = TransformWorldToObject(_WorldSpaceCameraPos) - p;
                 o.colour = float4(b.w > 0.5 ? HA_STEEL : HA_FLAME, light);
                 return o;
@@ -99,8 +99,10 @@ Shader "Why/ChRing"
 
             half4 Frag(Varyings i) : SV_Target
             {
-                float face = saturate(dot(normalize(i.away), normalize(i.eye)));
-                return half4(i.colour.rgb * i.colour.w * (0.05 + 0.42 * face * face) * _Boost, 1);
+                // a stone of a few flat faces, each in one tone
+                float3 at = TransformObjectToWorld(i.away), n = WhyFacetNormal(at, _WorldSpaceCameraPos);
+                float tone = WhyFacetTone(n, at, _WorldSpaceCameraPos, 0.5, 0);
+                return half4(i.colour.rgb * i.colour.w * (0.05 + 0.55 * tone) * _Boost, 1);
             }
             ENDHLSL
         }
@@ -144,6 +146,7 @@ Shader "Why/ChRing"
                 float4 positionCS : SV_POSITION;
                 float2 corner : TEXCOORD0;
                 nointerpolation half3 light : TEXCOORD1;
+                nointerpolation half soft : TEXCOORD2;
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -313,17 +316,28 @@ Shader "Why/ChRing"
                 wide = max(wide, least);
                 float2 corner = k == 0 ? float2(-1, -1) : k == 1 ? float2(-1, 3) : float2(3, -1);
                 clip.xy += corner * wide * 2 / _ScreenParams.xy * clip.w;
+                // where one piece of the ring meets the next there is a fine dark joint, and each piece has its own tone
+                if (kind == IS_BODY || kind == IS_THREAD)
+                {
+                    float on = place * HA_PIECES, f = frac(on), joint = min(f, 1 - f);
+                    light *= (0.74 + 0.52 * ChHash(float2(floor(on) + 0.5, hand * 3 + 5))) * (on < 1 ? 1 : smoothstep(0.015, 0.075, joint));
+                }
+
                 light *= _ChShow.x * (closed.x + 1.4 * closed.y);
                 o.positionCS = light > 0.0015 ? clip : float4(2, 2, 2, 1);
                 o.corner = corner;
                 o.light = colour * light * _Boost;
+                o.soft = kind == IS_GLOW ? 1 : 0;
                 return o;
             }
 
             half4 Frag(Varyings i) : SV_Target
             {
-                float a = exp(-3.2 * dot(i.corner, i.corner)) - 0.04;
-                clip(a);
+                // a cut point: a rhombus of two faces; the breath round what is thick stays soft
+                float d = abs(i.corner.x) * 1.15 + abs(i.corner.y) * 0.85;
+                float cut = saturate((1.05 - d) * 1.9) * (i.corner.x + i.corner.y > 0 ? 1.18 : 0.62);
+                float a = i.soft > 0.5 ? exp(-3.2 * dot(i.corner, i.corner)) - 0.04 : cut;
+                clip(a - 0.01);
                 return half4(i.light * a, 0);
             }
             ENDHLSL

@@ -1,6 +1,6 @@
 // Round the wood: a breath of darkness beside a limb, on whatever lies further back, so that one sees which passes before which, with
-// the light of its sap in it; the limb itself where it is finer than a pixel; and the goods, small round grains that climb along its
-// edge toward those who buy them.
+// a little of the light of its money in it; the limb itself where it is finer than a pixel; and the goods, small cut points that climb
+// along its edge in steps, toward those who buy them.
 Shader "Why/ChSap"
 {
     SubShader
@@ -27,6 +27,7 @@ Shader "Why/ChSap"
 
             #define CH_AIR 9.0      // pixels the dark beside a limb is broad
             #define CH_GLOW 26.0    // and the light of its sap
+            #define CH_HAZE 0.45    // how much of that light: the forms are cut, not hazy
 
             struct Attributes
             {
@@ -62,15 +63,16 @@ Shader "Why/ChSap"
                 float3 d, eye = TransformWorldToObject(_WorldSpaceCameraPos);
             #if defined(CH_GOODS)
                 if (p.goods <= 0.01) return o;
-                // they stand apart by a quarter of a unit, each a little off, and climb as fast as the sap falls
-                float own = ChHash(float2(v.pos.y, p.key + 0.5)), s = frac((v.pos.y + 0.7 * own) / 24 + p.fallen / 6) * 6 * swell, t = 1 - s / max(p.whole, 1e-4);
+                // they stand apart by a quarter of a unit, each a little off, and climb as fast as the sap falls, one step after the other
+                float own = ChHash(float2(v.pos.y, p.key + 0.5)), pace = 0.11, x = frac((v.pos.y + 0.7 * own) / 24 + p.fallen / 6) * 6 / pace;
+                float s = pace * (floor(x) + smoothstep(0.45, 1, frac(x))) * swell, t = 1 - s / max(p.whole, 1e-4);
                 if (t <= 0 || t < tip) return o;
                 float4 q = ChHold(p, link, t, ends.xy, d, room);
                 float r = ChBreadth(p, link, w.thick, s, ChWrist(p, s), room);
                 float3 to = normalize(eye - q.xyz), across = normalize(cross(d, to));
                 float3 c = q.xyz + across * (own < 0.5 ? -1 : 1) * r * 1.02 + to * r * 0.45;
                 float4 clip = ChainClip(c, px);
-                float size = max(0.0075 * swell * (0.7 + 0.6 * frac(own * 13.7)) * px, 1.5 * scale), there = p.goods * saturate(s / (0.12 * swell)) * saturate((p.whole - s) / (0.12 * swell)) * ChFlow(p.flow, 1);
+                float size = max(0.0095 * swell * (0.7 + 0.6 * frac(own * 13.7)) * px, 1.8 * scale), there = p.goods * saturate(s / (0.12 * swell)) * saturate((p.whole - s) / (0.12 * swell)) * ChFlow(p.flow, 1);
                 float2 corner = v.pos.z < 0.5 ? float2(-1, -1) : v.pos.z < 1.5 ? float2(3, -1) : float2(-1, 3);
                 clip.xy += corner * (size + 1) * 2 / _ScreenParams.xy * float2(1, _ProjectionParams.x < 0 ? -1 : 1) * clip.w;
                 o.positionCS = clip;
@@ -106,11 +108,10 @@ Shader "Why/ChSap"
             {
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
             #if defined(CH_GOODS)
-                // a small ball, lit from above
-                float d = length(i.at.xy), a = saturate((1 - d) * i.at.z + 0.5) * i.at.w;
+                // a cut point: a rhombus of two faces, the left one in the light
+                float d = abs(i.at.x) * 1.15 + abs(i.at.y) * 0.85, a = saturate((1 - d) * i.at.z + 0.5) * i.at.w;
                 clip(a - 0.01);
-                float high = sqrt(saturate(1 - d * d));
-                return half4(i.colour.rgb * (0.22 + 0.9 * saturate(0.62 * high + 0.55 * i.at.y - 0.32 * i.at.x)) * a, 1 - a);
+                return half4(i.colour.rgb * (i.at.x < 0 ? 1.15 : 0.45) * a, 1 - a);
             #else
                 float far = max(0, i.at.x), dark = 1 - saturate(far / i.own.z), out_ = saturate(1 - far / i.own.w);
                 float3 light = 0;
@@ -123,7 +124,7 @@ Shader "Why/ChSap"
                     // beside a limb whose colours lie side by side it has the colour most of that side has, and beside any but the thinnest that of most of it
                     if (abs(i.wood.w) > 0.5) drops.y = ChSide(o, 0.35 * i.wood.w);
                     else if (i.fine.x > 2) drops.y = ChMost(o);
-                    light = ChLight(drops.y, drops.x * i.at.z * 0.4 * (exp(-far / (0.11 * i.own.w)) + 0.10 * out_) * out_);
+                    light = ChLight(drops.y, CH_HAZE * drops.x * i.at.z * 0.4 * (exp(-far / (0.11 * i.own.w)) + 0.10 * out_) * out_);
                 }
 
                 // what it shines on takes its colour, it does not mix with it

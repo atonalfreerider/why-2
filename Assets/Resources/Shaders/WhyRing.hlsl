@@ -29,11 +29,16 @@ float HaTurns(float seconds) { return 6.2831853 * frac(_ChShow.w * round(4096 / 
 // a way of so many seconds, from 0 to 1 and again
 float HaWay(float from, float seconds) { return frac(from + _ChShow.w * round(4096 / seconds) / 4096); }
 
+// the ring is cut into straight pieces, this many to each side
+#define HA_PIECES 24
+
 // a place on the ring, moved outward and up from it; the rich end hangs lower by as much as it leans toward whoever looks
 float3 HaAt(float part, float outward, float up)
 {
-    float s, c, r = _HaMid.w + outward;
-    sincos(3.14159265 * part, s, c);
+    float r = _HaMid.w + outward, on = part * HA_PIECES, k = floor(on), s0, c0, s1, c1;
+    sincos(3.14159265 / HA_PIECES * k, s0, c0);
+    sincos(3.14159265 / HA_PIECES * (k + 1), s1, c1);
+    float s = lerp(s0, s1, on - k), c = lerp(c0, c1, on - k);
     return _HaMid.xyz + float3(r * (s * _HaTurn.x + c * _HaTurn.y), up - r * c * _HaYear.w, r * (c * _HaTurn.x - s * _HaTurn.y));
 }
 

@@ -1,7 +1,5 @@
-// What lies within a lobe of leaves: the shade between them, in the deep colour of the leaves in front of it, so that one does not look
-// through a crown into the dark. It goes with the leaves, as they fall and while the year turns. As one comes near and they stand apart
-// it is only darkness between them, and in a small crown, which would show it for a thing of its own, nothing at all. It is drawn after
-// them and after the people, like a veil that gets thinner.
+// What lies within a crowd of people that has no leaves of its own: a faint body under their lights, in the colour of their work, so that
+// they stand together like one. A thing with leaves stands on a cut dome instead (ChHull.shader).
 Shader "Why/ChHollow"
 {
     SubShader
@@ -57,9 +55,9 @@ Shader "Why/ChHollow"
                 float leaf = ChainGrain(i).x, folk = n.people / CH_EACH;
                 // a crowd of people that has no leaves: its lights lie over a faint body
                 bool crowd = leaves.x < 0.01;
-                if ((crowd ? folk < 4 : leaves.x < 3) || _ChShow.x <= 0) return o;
+                if (!crowd || folk < 4 || _ChShow.x <= 0) return o;
                 float4 count = LOAD_TEXTURE2D_LOD(_ChCount, int2(i, CH_HANG), 0), fill = LOAD_TEXTURE2D_LOD(_ChCount, int2(i, CH_FILL), 0);
-                if (crowd) count.z = 6;
+                count.z = 6;
                 float left = smoothstep(0.15, 0.85, fill.x), grown = ChGrown(n.level);
                 float3 room = crowd ? ChCrowd(n, leaf, false) : float3(n.reach, n.tall, n.reach), c = n.at + v.at * room;
                 float px;

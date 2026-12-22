@@ -1,7 +1,8 @@
-// The wood of the tree. A limb runs from what is needed up to what needs it, as thick as all the leaves it carries; its bark is made of
-// strands of fibres, each in the colour of what it is made of; where nobody can go round who delivers it is drawn together to a wrist.
-// What is paid falls under the bark, seen through its folds. Knots, twigs and roots are of the same wood; a ring of steel stands where
-// a state can close the way.
+// The wood of the tree, cut like crystal (Docs/handoff/forms.md). A limb runs from what is needed up to what needs it, as thick as all the
+// leaves it carries. It is a row of straight pieces with flat faces, each piece turned a little against the last: every long face is of one
+// tier, as many faces to a tier as its true share of the work; where nobody can go round who delivers it is drawn together to a wrist.
+// What is paid runs down in it, one face lighting as the one above goes out. Knots, twigs and roots are of the same crystal; a ring of
+// steel stands where a state can close the way. Seen from far the faces fall together to three.
 Shader "Why/ChWood"
 {
     SubShader
@@ -29,18 +30,18 @@ Shader "Why/ChWood"
 
             float4 _ChRing[8];  // the necks with a ring: link, place along it, how much of it is there
 
-            // pixels half the thinnest tube is broad; what is finer is darker
+            // pixels half the thinnest limb is broad: what is finer is darker
             #define CH_LEAST 0.75
-
-            // how much brighter the wood round the brightest sap is lit by it
-            #define CH_WITHIN 0.62
+            // how bright a face of the tree is, beside the look of all forms
+            #define CH_SEEN 0.92
 
             struct Attributes
             {
-                float3 pos : POSITION;      // a limb: slot, place along it (0 at who pays, 1 at who is paid; beyond both: its round end), turn round it. A part: the middle of its lobe
+                float3 pos : POSITION;      // a limb: slot, piece along it (-1 and M: the pointed ends), face round it. A part: the middle of its lobe
+                float4 part : TEXCOORD0;    // a limb: code of the corner, pieces, faces. A part: node, what (0 knot, 1 twig, 2 root, 3 ring), place along it, turn round it
                 #if defined(CH_PARTS)
-                float4 part : TEXCOORD0;    // node, what (0 knot, 1 twig, 2 root, 3 ring), place along it, turn round it
                 float4 more : TEXCOORD1;    // which of them, how many there are, its part of the wood, chance
+                float4 cut : TEXCOORD2;     // face, faces, code of the corner, piece
                 #endif
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
@@ -48,40 +49,13 @@ Shader "Why/ChWood"
             struct Varyings
             {
                 float4 positionCS : SV_POSITION;
-                float4 normal : TEXCOORD0;                  // w: turn round it
-                float4 side : TEXCOORD1;                    // toward greater turns; w: units along it
-                float4 place : TEXCOORD2;                   // w: light, little when it has stepped back
-                float4 here : TEXCOORD3;                    // half its breadth, units across from the middle of the side we see, whether it faces us, how far it is drawn together (a part: from which level on its strands have their own colour)
-                float4 runs : TEXCOORD4;                    // how much sap runs, how dry it is, pixels of a unit, how much of its light reaches us
-                nointerpolation float4 wood : TEXCOORD5;    // what it is made of: matter, life; pixels of a unit for the limb as a whole, where it is thinnest; half its breadth where nothing draws it together
-                nointerpolation float4 sap : TEXCOORD6;     // what is paid for: matter, life; units from end to end; half the breadth of the money
-                nointerpolation float4 fall : TEXCOORD7;    // how far its drops have fallen, its own chance, how much larger all is, how bright its sap is
-                nointerpolation float4 joins : TEXCOORD8;   // what the wood is made of that it runs into: at its top, at its foot (matter, life)
-                #if !defined(CH_LITE)
-                float3 low : TEXCOORD9;                     // where it lies round the middle of the limb whose strands run on into it, in units of half the breadth of that; units along that limb (ChJoint)
-                nointerpolation float4 under : TEXCOORD10;  // of that limb: its chance, half its breadth, what it is made of (matter, life)
-                nointerpolation float4 joint : TEXCOORD11;  // units along that limb to where it ends, how much of all this is there, pixels as in wood, how many units its strands run on at most (less than 0: down from its foot)
-                #endif
-                float3 lit : TEXCOORD12;                    // how much brighter its sap makes the wood round it; the same of the sap in that limb, and half how broad this is
+                float3 at : TEXCOORD0;                      // in the world
+                float3 bary : TEXCOORD1;
+                nointerpolation float3 turns : TEXCOORD2;   // which sides of the triangle show their light
+                nointerpolation float4 face : TEXCOORD3;    // its tier, its own chance, how much money lights it, the tier of that money
+                nointerpolation float4 light : TEXCOORD4;   // how much light falls on it, how dry it is, how much of the pixel it covers; 1: steel
                 UNITY_VERTEX_OUTPUT_STEREO
             };
-
-            // the surface of a tube round q along d at this turn; hold: from where the turns are counted; end: 0 on its side, to 1 on its round end, which
-            // is as high as the tube is broad, times tall
-            void Tube(inout Varyings o, float3 q, float3 d, float3 hold, float turn, float r, float s, float end, float ahead, float tall)
-            {
-                float3 side = normalize(cross(d, hold)), back = cross(side, d), eye = normalize(TransformWorldToObject(_WorldSpaceCameraPos) - q);
-                eye = normalize(eye - d * dot(eye, d));
-                float a = 6.2831853 * turn, ca = cos(a), sa = sin(a), across = cos(1.5707963 * end), on = sin(1.5707963 * end);
-                float3 n = side * ca + back * sa, up = n * across * tall + d * ahead * on * on;
-                o.here.y = r * dot(n, cross(d, eye)) * across;
-                o.here.z = dot(n, eye);
-                o.normal = float4(normalize(up), turn);
-                o.side = float4(back * ca - side * sa, s - ahead * r * tall * on);
-                o.place.xyz = q + (n * across + d * ahead * on * tall) * r;
-                o.positionCS = ChainClip(o.place.xyz, o.runs.z);
-                o.here.x = r;
-            }
 
             // a finger of a root
             struct Finger
@@ -105,33 +79,37 @@ Shader "Why/ChWood"
             // how much of the light of day comes down to a place in the ground
             float Deep(float y) { return 1 - 0.34 * smoothstep(0, 0.6, _ChLeaf.x - y); }
 
-            // how much brighter the wood of a limb is made by the sap in it, s units along it; strong: how bright that is, and how much of it runs
-            float ChWithin(ChSapOf p, float s, float strong, float wrist, float swell)
+            float Pixel() { return max(1, min(_ScreenParams.x, _ScreenParams.y) / 1080); }
+
+            // How far round a limb the side e of its n faces stands, in turns; far: the faces have fallen together to three; key: its own chance.
+            float Side(int e, int n, float far, float key)
             {
-                return CH_WITHIN * CH_GAIN * strong / max(wrist, 0.32) * (0.18 + ChHalo(p, s, p.key, swell).x);
+                float third = floor(e * 3.0 / n + 0.5) * n / 3.0, own = e + 0.40 * (ChHash(float2(e % n + 0.5, key * 17)) - 0.5);
+                return lerp(own, third, far) / n;
             }
 
-            #if !defined(CH_LITE)
-            // the strands of another limb run on into this wood. at: where it lies round the middle of that limb, units; along: how many units along it;
-            // run: how many units they go on at most; its sap goes on under them, but is seen no more
-            void Joins(inout Varyings o, ChJoint j, ChSapOf p, float2 at, float along, float run)
+            // What a face shows of the tiers, and how its sides are lit. k: which face, turn: where its middle looks, n: faces, ahead: the way it
+            // looks from the viewer (1 toward), side, back: the frame of the limb; far: faces fallen together.
+            void Faces(inout Varyings o, int code, int k, int n, float far, float3 works, float turn, float3 side, float3 back, float3 eye, float near_, float far_)
             {
-                float thick = ChainWood(j.limb).thick, px, wrist = ChWrist(p, j.from);
-                o.low = float3(at / thick, along);
-                o.lit.yz = float2(ChWithin(p, along, ChShine(p, j.limb) * ChFlow(p.flow, j.from > 0 ? 0 : 1) * j.much, wrist, ChSwell(ChainEnds(j.limb).z)), min(p.band, 1.02 * thick) * wrist);
-                o.under = float4(p.key, thick, p.wood.xy);
-                ChainClip(LOAD_TEXTURE2D_LOD(_ChWay, int2((int)(0.5 * _ChSize.z), j.limb), 0).xyz, px);
-                o.joint = float4(j.from, j.much, px * min(1, min(0.74 * p.tip, 1.10 * p.root)), run);
-            }
+                int3 counts = ChCounts(works, n);
+                int f = k, of = n;
+                if (far > 0.5)
+                {
+                    of = 3;
+                    f = (int)floor((k + 0.5) * 3.0 / n);
+                    counts = ChCounts(works, 3);
+                }
 
-            // where a place lies round the middle of the limb that ends there. q: seen from our own middle, units; side, back: from where our turns are counted; half_: half our breadth
-            float2 Round(ChJoint j, float3 q, float3 side, float3 back, float half_)
-            {
-                float a = 6.2831853 * j.turn, ca = cos(a), sa = sin(a);
-                float2 p = float2(dot(q, side), dot(q, back));
-                return j.off * half_ + float2(ca * p.x + sa * p.y, ca * p.y - sa * p.x);
+                int tier = ChFaceTier(f, of, counts);
+                float mid = 6.2831853 * turn, step_ = 6.2831853 / of, mine = dot(side * cos(mid) + back * sin(mid), eye);
+                float left = dot(side * cos(mid - step_) + back * sin(mid - step_), eye), right = dot(side * cos(mid + step_) + back * sin(mid + step_), eye);
+                // the outline is lit, and where two tiers meet; a ridge between faces of one tier only softly
+                float a = mine > 0 && left <= 0 ? 0.9 : ChFaceTier(f - 1, of, counts) != tier ? 0.85 : 0.24;
+                float b = mine > 0 && right <= 0 ? 0.9 : ChFaceTier(f + 1, of, counts) != tier ? 0.85 : 0.24;
+                o.turns = ChTurns(code, a, b, near_, far_);
+                o.face.x = tier;
             }
-            #endif
 
             Varyings Vert(Attributes v)
             {
@@ -139,15 +117,20 @@ Shader "Why/ChWood"
                 UNITY_SETUP_INSTANCE_ID(v);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
                 o.positionCS = float4(0, 0, -10, 1);
-                o.runs.w = 1;
                 float px;
+                float3 eyeAt = TransformWorldToObject(_WorldSpaceCameraPos);
             #if defined(CH_PARTS)
                 int i = (int)(v.part.x + 0.5), what = (int)(v.part.y + 0.5);
                 float t = v.part.z;
+                int k = (int)(v.cut.x + 0.5), n = (int)(v.cut.y + 0.5), code = (int)(v.cut.z + 0.5);
+                float a_, b_;
+                float3 bary;
+                ChCorner(code, a_, b_, bary);
+                o.bary = bary;
                 if (_ChShow.x <= 0) return o;
                 if (what == 3)
                 {
-                    // a cuff of plain steel, round in its cut
+                    // a cuff of plain steel: straight pieces round it, a diamond in its cut
                     float4 ring = _ChRing[i];
                     int link = (int)(ring.x + 0.5);
                     ChSapOf p = ChainSap(link);
@@ -160,43 +143,40 @@ Shader "Why/ChWood"
                     float4 q = ChHold(p, link, ring.y, ends.xy, d, room);
                     float swell = ChSwell(ends.z), thick = ChainWood(link).thick, r = ChBreadth(p, link, thick, q.w, ChWrist(p, q.w), room);
                     ChainClip(q.xyz, px);
-                    float scale = max(1, min(_ScreenParams.x, _ScreenParams.y) / 1080), a = 6.2831853 * t, b = 6.2831853 * v.part.w;
+                    // the ring goes round the limb (the pieces along it), its cut is a diamond (the faces)
+                    float scale = Pixel(), a = 6.2831853 * t, b = 6.2831853 * v.part.w;
                     float tall = max(0.020 * swell + 0.22 * r, 2.4 * scale / px), wall = max(0.007 * swell + 0.05 * r, 1.0 * scale / px), out_ = max(r * 1.09, 1.8 * scale / px) + wall * 0.6;
-                    float3 side = normalize(cross(d, p.hold)), back = cross(side, d), n = side * cos(a) + back * sin(a);
-                    float2 cut = float2(cos(b), sin(b));
-                    cut = sign(cut) * pow(abs(cut), 0.75);
-                    o.normal = float4(normalize(n * cut.x / wall + d * cut.y / tall), 2);
-                    o.place = float4(q.xyz + (n * (out_ + wall * cut.x) + d * tall * cut.y) * ring.z, ChainWood(link).light);
-                    o.positionCS = ChainClip(o.place.xyz, o.runs.z);
-                    o.place.w *= ChHaze(o.positionCS.w);
-                    o.fall.y = -1;
+                    float3 side = normalize(cross(d, p.hold)), back = cross(side, d), nn = side * cos(a) + back * sin(a);
+                    float3 at = q.xyz + (nn * (out_ + wall * cos(b)) + d * tall * sin(b)) * ring.z;
+                    o.turns = ChTurns(code, 1, 1, 0.5, 0.5);
+                    o.face = float4(3, ChHash(float2(k + 0.5, (int)(v.cut.w + 0.5) + 3)), 0, 0);
+                    o.light = float4(ChainWood(link).light, 0, 1, 1);
+                    o.at = TransformObjectToWorld(at);
+                    o.positionCS = ChainClip(at, px);
+                    o.light.x *= ChHaze(o.positionCS.w);
                     return o;
                 }
 
-                ChNode n = ChainNode(i);
+                ChNode node = ChainNode(i);
                 float4 foot = ChainFoot(i), leaves = ChainLeaves(i);
                 float2 grain = ChainGrain(i);
-                float light = lerp(1, lerp(0.2, 1, saturate((n.glow - 0.085) / 0.8)), _ChLeaf.y);
+                float light = lerp(1, lerp(0.2, 1, saturate((node.glow - 0.085) / 0.8)), _ChLeaf.y);
                 float4 there = LOAD_TEXTURE2D_LOD(_ChSap, int2(i, 8), 0);
                 float here = there.x;
                 float4 runs = LOAD_TEXTURE2D_LOD(_ChSap, int2(i, 9), 0);
                 // what a stop has cut out of the tree has no twigs and no joint, only its roots; and what earns nothing any more is as grey as a dry limb
                 if (what != 2) here *= 1 - ChainCut(i);
-                o.runs.y = 1 - min(n.made, n.paid);
-                if (what == 0) here *= lerp(1, 0.6, o.runs.y);
-                if (n.reach <= 1e-4 && foot.w <= 1e-4 || here <= 0.02) return o;
-                float3 q, w, hold = float3(0.2, 0, 0.98);
-                o.joins = there.zwzw;
-                o.sap.z = 1000;
-                float meet = LOAD_TEXTURE2D_LOD(_ChSap, int2(i, 6), 0).x, r, turn = v.part.w, s = 0, end = 0, ahead = 0, tall = 1;
-                // where it leaves the limb whose bark runs on into it: its middle there, which way it goes there, half its breadth, units along it
-                float3 goes = normalize(runs.xyz + float3(0, -1e-5, 0)), begin = foot.xyz, first = goes;
-                float broad = 0, past = 0;
+                float dry = 1 - min(node.made, node.paid);
+                if (what == 0) here *= lerp(1, 0.6, dry);
+                if (node.reach <= 1e-4 && foot.w <= 1e-4 || here <= 0.02) return o;
+                float3 q, w, hold = float3(0.2, 0, 0.98), works = float3(there.z, there.w, max(0, 1 - there.z - there.w));
+                float meet = LOAD_TEXTURE2D_LOD(_ChSap, int2(i, 6), 0).x, r, turn = (k + a_) / n, end = 0, ahead = 0, tall = 1, cover = 1;
+                float3 goes = normalize(runs.xyz + float3(0, -1e-5, 0));
                 if (what == 0)
                 {
-                    // where its limbs meet: as thick as the thickest of them is there, so that it only fills what they leave open, and longer the way
-                    // its wood runs; its bark goes on from the limb under it. In the ground it lies hidden between the fingers of its root
-                    r = here * max(meet * lerp(1, 0.68, there.y), there.y * 1.35 * foot.w / sqrt(clamp(round(3 + 42 * foot.w), 3, 8)));
+                    // where its limbs meet: a cut stone as thick as the thickest of them is there, so that it only fills what they leave open. In
+                    // the ground it lies hidden between the fingers of its root
+                    r = here * max(meet * lerp(1.06, 0.72, there.y), there.y * 1.35 * foot.w / sqrt(clamp(round(3 + 42 * foot.w), 3, 8)));
                     if (r < 0.002) return o;
                     q = foot.xyz;
                     w = runs.xyz;
@@ -204,27 +184,21 @@ Shader "Why/ChWood"
                     light *= runs.w;
                     ahead = t < 0.5 ? -1 : 1;
                     end = abs(2 * t - 1);
-                    tall = lerp(1.25, 1, there.y);
-                    o.wood = float4(there.zw, 1 - there.z - there.w, r);
-                    o.here.w = 2;
+                    tall = lerp(1.35, 1, there.y);
                 }
                 else if (what == 1)
                 {
-                    float3 e = n.at + v.pos * float3(n.reach, n.tall, n.reach), m = foot.xyz + (e - foot.xyz) * float3(0.55, 0.35, 0.55);
+                    float3 e = node.at + v.pos * float3(node.reach, node.tall, node.reach), m = foot.xyz + (e - foot.xyz) * float3(0.55, 0.35, 0.55);
                     // where the crown stands aside from its limb they run on together until they are under it
-                    m = lerp(m, n.at - float3(0, 1.1 * n.tall, 0) + 0.2 * (e - n.at), smoothstep(1.4, 2.2, length(n.at - foot.xyz) / max(n.tall, 1e-3)));
+                    m = lerp(m, node.at - float3(0, 1.1 * node.tall, 0) + 0.2 * (e - node.at), smoothstep(1.4, 2.2, length(node.at - foot.xyz) / max(node.tall, 1e-3)));
                     q = (1 - t) * (1 - t) * foot.xyz + 2 * t * (1 - t) * m + t * t * e;
                     w = 2 * (1 - t) * (m - foot.xyz) + 2 * t * (e - m);
                     float own = grain.y * sqrt(max(0, leaves.x)) * v.more.z, much = here * saturate(20 * leaves.x * v.more.z);
                     if (own * much <= 1e-5) return o;
                     // among its leaves it ends in a point
                     r = t > 0.999 ? 0 : (own * (1.15 - 0.80 * t) + 0.001) * much;
-                    s = t * length(e - foot.xyz);
-                    first = m - foot.xyz;
-                    broad = own;
-                    past = s;
                     light *= runs.w;
-                    o.wood = float4(n.works, own + 0.001);
+                    works = node.works;
                 }
                 else
                 {
@@ -232,12 +206,12 @@ Shader "Why/ChWood"
                     here *= there.y;
                     if (here <= 0.02) return o;
                     Finger e;
-                    float chance = v.more.w, its = floor(chance + 0.001), k = max(foot.w, 1.06 * meet), far = min(0.30 + 2.6 * k, 0.06 + 14 * k) * lerp(0.75, 1.25, ChHash(float2(its, 2)));
+                    float chance = v.more.w, its = floor(chance + 0.001), big = max(foot.w, 1.06 * meet), far = min(0.30 + 2.6 * big, 0.06 + 14 * big) * lerp(0.75, 1.25, ChHash(float2(its, 2)));
                     e.index = v.more.x;
                     e.at = foot.xyz;
                     e.way = goes;
                     e.thick = 1.06 * meet;
-                    e.reach = n.reach;
+                    e.reach = node.reach;
                     // they fan out round the way it goes, but never up again
                     float f = (v.more.x + 0.5) / v.more.y * 2 - 1, bent = f * 1.3 + 0.32 * (ChHash(float2(its, 1)) - 0.5);
                     float3 down = normalize(e.way + float3(0, -0.75, 0)), beside = normalize(cross(down, float3(0, 1e-3, 1)));
@@ -245,7 +219,7 @@ Shader "Why/ChWood"
                     e.d = normalize(float3(e.d.x, min(e.d.y, -0.14), e.d.z + lerp(-0.8, 0.8, ChHash(float2(its, 3)))));
                     e.off = (e.d - e.way * dot(e.d, e.way)) * 0.62 * e.thick;
                     e.far = far * (1 - 0.35 * abs(f));
-                    float own = 1.22 * k / sqrt(v.more.y), u = t, fork = 0, from = 0;
+                    float own = 1.22 * big / sqrt(v.more.y), u = t, fork = 0, from = 0;
                     if (v.more.z > 0)
                     {
                         from = 0.34 + 0.30 * ChHash(float2(chance, 5));
@@ -257,217 +231,131 @@ Shader "Why/ChWood"
                     w = Along(e, u + 0.03, fork, from) - Along(e, u - 0.03, fork, from);
                     // it begins thin inside the wood it comes from, so that no end of it stands open
                     r = (own * pow(max(0, 1 - from), 0.85) * (v.more.z > 0 ? 0.80 : 1) * smoothstep(-0.03, v.more.z > 0 ? 0.10 : 0.17, t) * pow(max(0, 1 - t), 0.85) + 0.0010) * here;
-                    s = u * (far + n.reach);
-                    begin = Along(e, 0.18, 0, 0);
-                    first = Along(e, 0.21, 0, 0) - Along(e, 0.15, 0, 0);
-                    broad = 0.9 * own;
-                    past = s - 0.18 * (far + n.reach);
-                    light *= runs.w;
-                    o.runs.w = lerp(1, 0.40, u * u);
-                    o.wood = float4(there.zw, 1 - there.z - there.w, own + 0.0012);
+                    light *= runs.w * lerp(1, 0.55, u * u);
                 }
 
-                ChainClip(foot.xyz, o.wood.z);
-                o.wood.z *= what == 0 ? 1 : 0.6;
                 ChainClip(q, px);
                 float least = CH_LEAST / px;
-                o.runs.w *= min(1, r / least);
+                cover = min(1, r / least);
                 r = max(r, least);
-                o.fall = float4(0, 31 * v.more.x + i + 0.37, 1, 0);
-                Tube(o, q, normalize(w + 1e-6), hold, turn, r, s, end, ahead, tall);
-                o.place.w = light;
-                o.runs.w *= ChHaze(o.positionCS.w) * Deep(q.y);
-            #if !defined(CH_LITE)
-                // the bark of its limb goes on over the knot, and along each twig and each finger of the root from where that leaves the limb
-                ChJoint j = ChainJoint(i, 12);
-                if (j.much > 0.01 && (what == 0 || o.wood.w * o.wood.z > 1.5))
-                {
-                    ChSapOf p = ChainSap(j.limb);
-                    float3 from = o.place.xyz - foot.xyz, side;
-                    if (what == 0) past = dot(from, goes);
-                    else
-                    {
-                        side = normalize(cross(first, hold));
-                        from = begin - foot.xyz + broad * (side * cos(6.2831853 * turn) + normalize(cross(side, first)) * sin(6.2831853 * turn));
-                    }
-
-                    if (there.y > 0.5) hold = p.hold;
-                    else hold = abs(goes.z) > 0.75 ? float3(0.98, 0, 0.2) : float3(0.2, 0, 0.98);
-                    side = normalize(cross(goes, hold));
-                    Joins(o, j, p, Round(j, from, side, cross(side, goes), meet), j.from + (what == 1 ? past : -past), what == 0 ? 1000 : what == 1 ? 5 * meet : -4 * meet);
-                    // what falls there comes down through its twigs, through the knot, and at the very foot into the root
-                    if (what > 0) o.lit.yz = float2(0.6 * o.lit.y * exp(-s / (4 * meet)), r);
-                }
-            #endif
+                float3 d = normalize(w + 1e-6), side = normalize(cross(d, hold)), back = cross(side, d), eye = normalize(eyeAt - q);
+                float farAway = n >= 5 ? 1 - smoothstep(2.0, 4.0, r * px / Pixel()) : 0;
+                float key = frac(0.61803 * i + 0.317 * v.more.x + 0.1);
+                float turned = Side(k + (int)a_, n, farAway, key), mid = (farAway > 0.5 ? (floor((k + 0.5) * 3.0 / n) + 0.5) / 3.0 : (k + 0.5) / n);
+                float ang = 6.2831853 * turned, across = cos(1.5707963 * end), on = sin(1.5707963 * end);
+                float3 nn = side * cos(ang) + back * sin(ang);
+                float3 at = q + (nn * across + d * ahead * on * on * tall) * r;
+                Faces(o, code, k, n, farAway, works, mid, side, back, eye, 0.30, 0.30);
+                o.face.y = ChHash(float2(k + 0.5, (int)(v.cut.w + 0.5) * 7 + i));
+                o.at = TransformObjectToWorld(at);
+                o.positionCS = ChainClip(at, px);
+                o.light = float4(light * ChHaze(o.positionCS.w) * Deep(q.y), dry, cover, 0);
                 return o;
             #else
                 int link = ChainSlot(v.pos.x);
+                int code = (int)(v.part.x + 0.5), M = (int)(v.part.y + 0.5), n = (int)(v.part.z + 0.5);
+                int j = (int)round(v.pos.y), k = (int)round(v.pos.z);
+                float a_, b_;
+                float3 bary;
+                ChCorner(code, a_, b_, bary);
+                o.bary = bary;
                 if (link < 0 || _ChShow.x <= 0) return o;
                 ChWood w = ChainWood(link);
                 ChSapOf p = ChainSap(link);
                 if (p.grown <= 0) return o;
                 float4 ends = ChainEnds(link);
+                bool cap = j < 0 || j >= M;
+                int ring = clamp(j + (int)b_, 0, M);
                 // it grows from who is paid up to who pays
-                float swell = ChSwell(ends.z), tip = 1 - p.grown, t = max(ChRings(link, saturate(v.pos.y)), tip), thin = p.grown < 1 ? smoothstep(0, 0.12, t - tip) : 1, open = 0;
-                float2 span = ChSpan(p, link, ChainLink(link), w, ends, sin(6.2831853 * v.pos.z), open);
+                float swell = ChSwell(ends.z), tip = 1 - p.grown, open = 0, key = p.key;
+                float2 span = ChSpan(p, link, ChainLink(link), w, ends, sin(6.2831853 * (k + a_) / n), open);
+                float t = max(ChRings(link, ring / (float)M), tip);
                 bool sawn = t <= span.x && span.x > 0 || t >= span.y && span.y < 1;
                 t = clamp(t, span.x, span.y);
+                float thin = p.grown < 1 ? smoothstep(0, 0.12, t - tip) : 1;
                 float3 d;
                 float room;
                 float4 q = ChHold(p, link, t, ends.xy, d, room);
                 float wrist = lerp(ChWrist(p, q.w), 1, open), r = ChBreadth(p, link, w.thick, q.w, wrist, room) * thin;
                 ChainClip(q.xyz, px);
-                float least = CH_LEAST / px, even = max(r, least);
-                // even where it runs into another one
-                r *= 1 + ChRelief(ChWind(v.pos.z, q.w, p.key), w.thick, p.key) * saturate(q.w / (2.5 * w.thick)) * saturate((p.whole - q.w) / (2.5 * w.thick));
-                o.runs.w = min(1, r / least);
+                float least = CH_LEAST / px, even = max(r, least), cover = min(1, r / least);
             #if !defined(CH_LITE)
                 if (v.pos.x < CH_AIRY && r * px < CH_FINEST) least = r = 0;
             #endif
-                int2 who = (int2)LOAD_TEXTURE2D_LOD(_ChLink, int2(link, 1), 0).zw;
-                float4 under = LOAD_TEXTURE2D_LOD(_ChSap, int2(who.x, 8), 0), over = LOAD_TEXTURE2D_LOD(_ChSap, int2(who.y, 8), 0);
-                o.joins = float4(over.zw, under.zw);
                 // what ends in the ground parts into the fingers of its root
-                float claw = 1 - 0.40 * under.y * smoothstep(1.6, 0.1, q.w / w.thick), tall = 1;
-                r *= claw;
-                even *= claw;
+                int2 who = (int2)LOAD_TEXTURE2D_LOD(_ChLink, int2(link, 1), 0).zw;
+                float4 under = LOAD_TEXTURE2D_LOD(_ChSap, int2(who.x, 8), 0);
+                float claw = 1 - 0.40 * under.y * smoothstep(1.6, 0.1, q.w / w.thick);
+                float R = max(r * claw, least);
+                // a crystal is not turned on a lathe: every joint a little broader or narrower
+                if (ring > 0 && ring < M) R *= 1 + 0.22 * (ChHash(float2(ring + 0.5, key * 31)) - 0.5);
                 // as bright at both ends as the wood it runs into
                 float2 bright = float2(LOAD_TEXTURE2D_LOD(_ChSap, int2(who.x, 9), 0).w, LOAD_TEXTURE2D_LOD(_ChSap, int2(who.y, 9), 0).w);
                 if (min(bright.x, bright.y) > 0) p.tone = lerp(bright.x, bright.y, smoothstep(0, p.whole, q.w));
-                Tube(o, q.xyz, d, p.hold, v.pos.z, max(r, least), q.w, sawn ? 0 : v.pos.y < 0 ? -v.pos.y : max(0, v.pos.y - 1), v.pos.y < 0 ? -1 : 1, tall);
-                o.place.w = w.light * p.tone;
-                o.runs.w *= ChHaze(o.positionCS.w) * Deep(q.y);
-                o.here.x = even;
-                o.here.w = wrist;
-                o.wood = float4(p.wood, w.thick);
-                ChainClip(LOAD_TEXTURE2D_LOD(_ChWay, int2((int)(0.5 * _ChSize.z), link), 0).xyz, o.wood.z);
-                o.wood.z *= min(1, min(0.74 * p.tip, 1.10 * p.root));
-                o.sap = float4(p.sap.xy, p.whole, p.band);
-                o.fall = float4(p.fallen, p.key, swell, ChShine(p, link));
-                // the sap follows the wood as it grows
-                o.runs.x = ChFlow(p.flow, t) * (p.grown < 1 ? smoothstep(0.10, 0.35, t - tip) : 1);
-                o.runs.y = lerp(p.dry.x, p.dry.y, t);
-                o.lit.x = ChWithin(p, q.w, o.fall.w * o.runs.x, wrist, swell);
-            #if !defined(CH_LITE)
-                ChJoint j = ChainJoint(link, 11);
-                if (j.much > 0.01 && v.pos.y > 0.2 && o.wood.z * w.thick > 1.5)
+                float broad = even * px / Pixel(), farAway = 1 - smoothstep(2.0, 4.0, broad);
+                // a slight twist from piece to piece
+                float twist = smoothstep(3, 7, broad) * (0.34 / n) * (ChHash(float2(key * 7, 3.5)) < 0.5 ? -1 : 1);
+                float turn = Side(k + (int)a_, n, farAway, key) + twist * ring, ang = 6.2831853 * turn;
+                float3 side = normalize(cross(d, p.hold)), back = cross(side, d), nn = side * cos(ang) + back * sin(ang);
+                float3 at = q.xyz + nn * R;
+                // and the thick ones are cut aslant at their joints
+                if (ring > 0 && ring < M && !sawn) at += d * 0.55 * R * cos(ang + key * 40 + ring * 2.4) * smoothstep(4, 9, broad);
+                // both ends come to a point, unless a stop has cut through there
+                if (cap && (int)b_ == (j < 0 ? 0 : 1)) at = q.xyz + d * (j < 0 ? -1 : 1) * (sawn ? 0 : 1.15 * R);
+
+                // ---- what is the same all over the face: whose it is, what runs on it
+                float middle = (clamp(j, 0, M - 1) + 0.5) / M, tc = clamp(max(ChRings(link, middle), tip), span.x, span.y);
+                float3 dc;
+                float rc;
+                float4 c = ChHold(p, link, tc, ends.xy, dc, rc);
+                float3 sc = normalize(cross(dc, p.hold)), bc = cross(sc, dc), eye = normalize(eyeAt - c.xyz);
+                float mid = (farAway > 0.5 ? (floor((k + 0.5) * 3.0 / n) + 0.5) / 3.0 : (k + 0.5) / n) + twist * (j + 0.5);
+                float joint = cap ? 0.40 : 0.18;
+                Faces(o, code, k, n, farAway, w.works, mid, sc, bc, eye, joint, joint);
+                o.face.y = ChHash(float2(k + 0.5, j + 13 + key * 37));
+                float flow = ChFlow(p.flow, tc) * (p.grown < 1 ? smoothstep(0.10, 0.35, tc - tip) : 1), shine = ChShine(p, link);
+                float3 nm = sc * cos(6.2831853 * mid) + bc * sin(6.2831853 * mid), flat_ = normalize(eye - dc * dot(eye, dc));
+                if (p.band > 0 && shine * flow > 0.004 && !cap && dot(nm, eye) > -0.15)
                 {
-                    float a = 6.2831853 * (v.pos.z - j.turn);
-                    Joins(o, j, ChainSap(j.limb), (j.off + float2(cos(a), sin(a))) * o.here.x, j.from + o.side.w, min(3.4 * w.thick, 0.35 * p.whole));
+                    // the money falls toward who is paid: one face lights as the one above goes out. A broader stream lights more of them
+                    float own = ChHash(float2(key + 0.5, 17.5)), lane = ChHash(float2(k + 0.5, key + 3));
+                    float ph = (c.w / swell + p.fallen) * (3 + floor(own * 2)) / 3 + own * 5 + 0.22 * (lane - 0.5), id = floor(ph), f = ph - id;
+                    float pulse = (0.45 + 0.8 * ChHash(float2(id + 0.5, key + 47))) * smoothstep(0, 0.34, f) * pow(max(0, 1 - f), 2.0) * 3.0;
+                    float band = max(min(p.band, 1.02 * w.thick) * min(1, wrist), 1.2 / px), x = r * dot(nm, cross(dc, flat_)) / band;
+                    float much = 3.2 * shine * flow / max(wrist, 0.32) * smoothstep(0.2, 1.4, min(c.w, p.whole - c.w) / max(w.thick, 1e-5));
+                    o.face.z = (0.04 + pulse) * exp(-0.9 * x * x) * much;
+                    ChSapOf s = (ChSapOf)0;
+                    s.sap = p.sap;
+                    o.face.w = ChSide(s, x);
                 }
-            #endif
+
+                o.at = TransformObjectToWorld(at);
+                o.positionCS = ChainClip(at, px);
+                o.light = float4(w.light * p.tone * ChHaze(o.positionCS.w) * Deep(q.y), lerp(p.dry.x, p.dry.y, tc), cover, 0);
                 return o;
             #endif
-            }
-
-            // the light of day on bark: softer than on leaves, it comes from all sides a little
-            float ChBarkDay(float3 n, float3 v)
-            {
-                float up = max(0, dot(n, CH_LAMP)), rim = 1 - abs(dot(n, v));
-                return 0.19 + 1.05 * up * up + 0.60 * rim * rim * rim;
             }
 
             half4 Frag(Varyings i) : SV_Target
             {
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
-                float3 v = normalize(TransformWorldToObject(_WorldSpaceCameraPos) - i.place.xyz), n = normalize(i.normal.xyz);
-                float light = i.place.w, key = i.fall.y, pixels = i.runs.z;
-            #if defined(CH_PARTS)
-                if (key < 0)
+                float3 eye = _WorldSpaceCameraPos, n = WhyFacetNormal(i.at, eye);
+                float tone = 0.09 + 0.05 * i.face.y + WhyFacetTone(n, i.at, eye, i.face.y, 0.75);
+                float edge = WhyFacetEdge(i.bary, i.turns, 0.85, 0.06);
+                float light = i.light.x;
+                if (i.light.w > 0.5)
                 {
-                    // steel: grey, with one long gleam
-                    float up = saturate(dot(n, CH_LAMP)), gleam = pow(saturate(dot(n, normalize(CH_LAMP + v))), 18);
-                    return half4(CH_STEEL * (0.05 + 0.34 * up + 0.75 * gleam) * light, 1);
-                }
-            #endif
-                float s = i.side.w, thick = i.wood.w, u = ChWind(i.normal.w, s, key);
-                float3 side = normalize(i.side.xyz), d = cross(n, side);
-                // what a pixel covers round the limb and along it: reckoned, for differences between neighbours jump from triangle to triangle
-                float wide = 1 / (6.2831853 * max(i.here.x * pixels, 0.5) * max(abs(i.here.z), 0.04)), far = 1 / (pixels * sqrt(max(0.003, 1 - dot(d, v) * dot(d, v) / max(dot(d, d), 1e-4))));
-                ChDyeOf dye;
-                dye.own = i.wood.xy;
-                dye.over = i.joins.xy;
-                dye.under = i.joins.zw;
-                dye.ends = max(0, float2(i.sap.z - s, s)) / max(thick, 1e-5);
-            #if defined(CH_PARTS)
-                dye.first = (int)(i.here.w + 0.5);
-            #else
-                dye.first = 0;
-            #endif
-                float2 facing = float2(i.here.z, -i.here.y / max(i.here.x, 1e-5));
-                ChBarkOf b = (ChBarkOf)0;
-                float theirs = 0;
-            #if !defined(CH_LITE)
-                if (i.joint.y > 0)
-                {
-                    // the strands of another limb, that far, and its own between them
-                    float beside = max(length(i.low.xy), 0.1), run = abs(i.joint.w), past = (i.low.z - i.joint.x) * (i.joint.w < 0 ? -1 : 1), slope;
-                    float its = ChWind(atan2(i.low.y, i.low.x) / 6.2831853, i.low.z, i.under.x), about = 1 / (6.2831853 * max(beside * i.under.y * pixels, 0.5) * max(abs(i.here.z), 0.04));
-                #if defined(CH_PARTS)
-                    // each strand of the twig or of the finger begins at a place of its own
-                    float tooth = lerp(ChTooth(u, thick, key, 3, slope), ChTooth(u, thick, key, 6, slope), smoothstep(30, 50, 6.2831853 * i.here.x * pixels)), edge = wide;
-                #else
-                    float tooth = ChTooth(its, i.under.y, i.under.x, 3, slope), edge = about;
-                #endif
-                    float ends = tooth * run * i.joint.y - past - 2 * i.under.y * (1 - i.joint.y);
-                    theirs = run > 100 ? step(0.5, i.joint.y) : saturate(0.5 + ends / (far + 0.5 * slope * run * edge));
-                    if (theirs > 0)
-                    {
-                        ChDyeOf goes = (ChDyeOf)0;
-                        goes.own = i.under.zw;
-                        goes.over = goes.under = i.joins.zw;
-                        goes.ends = float2(0, 1000);
-                        b = ChBark(its, i.low.z, i.under.y, goes, i.under.x, about, far, pixels * beside, i.joint.z, facing);
-                    }
-                }
-            #endif
-                if (theirs < 1)
-                {
-                    ChBarkOf a = ChBark(u, s, thick, dye, key, wide, far, pixels * i.here.x / max(thick, 1e-5), i.wood.z, facing);
-                    b.tier = lerp(a.tier, b.tier, theirs);
-                    b.tone = lerp(a.tone, b.tone, theirs);
-                    b.lean = lerp(a.lean, b.lean, theirs);
+                    // steel: grey, its faces bright where they look to the light
+                    float3 c = CH_STEEL * (0.06 + 0.55 * tone + 0.6 * edge) * light;
+                    return half4(c + pow(saturate(dot(reflect(normalize(i.at - eye), n), WHY_FACET_LAMP)), 12) * 0.5 * light, 1);
                 }
 
-                float3 bent = normalize(n + side * b.lean * 0.55);
-                float3 tier = b.tier;
-                float4 falls = 0;
-                float much = 0, within = 0;
-            #if !defined(CH_LITE)
-                // the light of the sap in the limb whose strands run on into it
-                float lit = i.joint.y > 0 ? i.lit.y * exp(-0.35 * i.here.y * i.here.y / max(i.lit.z * i.lit.z, 1e-9)) * smoothstep(1.3, 2.6, i.here.x * pixels) : 0;
-            #endif
-            #if !defined(CH_PARTS)
-                if (i.sap.w > 0 && i.fall.w * i.runs.x > 0.004 && i.here.z > 0)
-                {
-                    ChSapOf o = (ChSapOf)0;
-                    o.fallen = i.fall.x;
-                    o.band = i.sap.w;
-                    o.sap = float3(i.sap.xy, 1 - i.sap.x - i.sap.y);
-                    // it comes out from under the bark where limbs meet and goes under it again, each thread at a place of its own
-                    float bare = smoothstep(0.3, 1.8, min(s, i.sap.z - s) / thick - 1.6 * ChDrift(24 * u, key + 5));
-                    much = CH_GAIN * i.fall.w * i.runs.x / max(i.here.w, 0.32);
-                    falls = ChStream(o, u, s, i.here.y, i.here.x, thick, i.here.w, key, i.fall.z, pixels);
-                    float band = max(min(o.band, 1.02 * thick) * min(1, i.here.w), 1.2 / pixels);
-                    within = i.lit.x * exp(-0.35 * i.here.y * i.here.y / (band * band)) * smoothstep(1.3, 2.6, i.here.x * pixels);
-                    much *= bare;
-                    // the wood under the band takes the colour of the light: no two are ever mixed
-                    if (falls.w >= 0 && bare > 0.5) tier = ChTier((int)(falls.w + 0.5));
-                }
-                #if !defined(CH_LITE)
-                if (i.joint.y > 0) within = lerp(within, lit, i.joint.y * smoothstep(1, 0, (i.low.z - i.joint.x) / i.joint.w));
-                #endif
-            #elif !defined(CH_LITE)
-                within = lit;
-            #endif
-                float3 c = ChFaded(tier, min(light, lerp(1, 0.1, i.runs.y))) * ChBarkDay(bent, v) * b.tone * CH_BARK * light * lerp(1, 0.40, i.runs.y) + 0.0016 * light;
-                // the wood round it is lit from within
-                c *= 1 + within;
-                // on wood of another colour the brighter of the two is seen, on its own both
-                float3 sap = ChLight(falls.y, falls.x * much) * light, its_ = ChTier((int)(falls.y + 0.5));
-                float strong = max(sap.x, max(sap.y, sap.z)) / max(max(c.x, max(c.y, c.z)), 1e-4), other = saturate(4 * length(tier - its_));
-                c = lerp(c * (1 - saturate(1.5 * falls.x * much)) + sap, lerp(c, sap, smoothstep(0.6, 1.5, strong)), other);
-                return half4(c * i.runs.w, 1);
+                float lit = i.face.z, dry = i.light.y;
+                // money that runs takes the face for its own colour: no two are ever mixed
+                float3 tier = ChTier((int)(lit > 0.30 ? i.face.w + 0.5 : i.face.x + 0.5));
+                tier = ChFaded(tier, min(light, lerp(1, 0.1, dry)));
+                float3 c = WhyFacetLight(tier, max(tone, 0.45 * min(lit, 1)), edge, min(lit, 2)) * CH_SEEN * light * lerp(1, 0.40, dry);
+                return half4(c * i.light.z, 1);
             }
             ENDHLSL
         }

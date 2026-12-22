@@ -4,15 +4,17 @@ Everything in this project that a language model judged (needs, moats, the rule 
 
 **Edition 2026-12: 106 questions**, closing between the end of 2026 and the end of 2036. Twenty of them can be read by the end of 2028, sixty-five by the end of 2031.
 
-## Not open yet
+## Open since the day it was locked
 
-The questions and their numbers are **kept back**. Whether they may stand in a public repository is for the owner of this project to decide, and that has not been decided. What is public is the **fingerprint** of the file, `2026-12.sha256`. Whoever gets the file later can check with it that not one letter was changed:
+The questions with all their numbers stand in [2026-12.json](2026-12.json), the script that wrote them in [make_2026_12.py](make_2026_12.py) (it ran once and refuses to run again). The owner of this project said on 22 December 2026 that they may be public.
+
+The fingerprint `2026-12.sha256` was pushed first (commit `6ef7487`), the questions later on the same day. Whoever wants to know that not one letter was changed since:
 
 ```bash
 sha256sum -c 2026-12.sha256
 ```
 
-The file `2026-12.json` and the script that wrote it, `make_2026_12.py`, lie on the owner's computer (Git does not take them: `.gitignore`; a copy is in the local branch `register-2026-12`, which must not be pushed).
+This is an experiment about how well a machine foresees, not advice on what to buy or sell. Every number here may be wrong; that is what it is for.
 
 ## Three voices for every question
 

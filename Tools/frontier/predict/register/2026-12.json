@@ -1,0 +1,3555 @@
+{
+ "edition": "2026-12",
+ "locked": "2026-12-22",
+ "levels": [
+  5,
+  25,
+  50,
+  75,
+  95
+ ],
+ "note": "What we said on the day of locking. Never edited. What came is written in outcomes.json, beside it. `ours`: the rule named in `by`, untouched by hand; where `by` is `judged`, no rule of ours speaks and `ours` is an opinion. `simple`: the best simple guess, in ranges with our width around its own middle. `hunch`: Claude Opus 5.6, a language model made by Anthropic, after looking at the numbers of the day; it is an interested party wherever Anthropic or its rivals are asked about. Questions hang together (oil and gas, the ten largest, the seventeen holds): count families, not questions. How to settle: `settles` decides alone. The day of reading is the last day of the month in `read`; a number that comes later is read on the day it comes, up to twelve months later (recessions: no waiting). Only then does `second` count, by change from its own value of the same base year where its level differs; if that is missing too, void. Where `how` says otherwise, `how` goes first.",
+ "questions": [
+  {
+   "id": "people.USA.2030",
+   "family": "people",
+   "text": "How many people live in the United States in 2030?",
+   "kind": "range",
+   "unit": "million people",
+   "now": [
+    2025,
+    348.6
+   ],
+   "closes": "2030-12-31",
+   "read": "2031-09",
+   "settles": "World Bank, World Development Indicators, SP.POP.TOTL",
+   "second": "UN World Population Prospects, the first revision that treats 2030 as past",
+   "how": "By change: the value of 2030 divided by the value of 2025, both from the edition standing on the day of reading, times 348.6.",
+   "known": "The World Bank itself says 341.8 for 2025; hence by change.",
+   "by": "engine of round two",
+   "simple_by": "the last pace goes on",
+   "scale": "log",
+   "ours": [
+    351.7,
+    356.5,
+    359.2,
+    361.9,
+    366.8
+   ],
+   "simple": [
+    352.9,
+    357.8,
+    360.4,
+    363.1,
+    368.1
+   ],
+   "hunch": [
+    350.0,
+    352.1,
+    353.5,
+    355.3,
+    358.0
+   ]
+  },
+  {
+   "id": "people.CHN.2030",
+   "family": "people",
+   "text": "How many people live in China (without Hong Kong, Macao, Taiwan) in 2030?",
+   "kind": "range",
+   "unit": "million people",
+   "now": [
+    2025,
+    1418.0
+   ],
+   "closes": "2030-12-31",
+   "read": "2031-09",
+   "settles": "World Bank, World Development Indicators, SP.POP.TOTL",
+   "second": "UN World Population Prospects, the first revision that treats 2030 as past",
+   "how": "By change: the value of 2030 divided by the value of 2025, both from the edition standing on the day of reading, times 1418.",
+   "known": "The World Bank itself says 1406.6 for 2025; hence by change.",
+   "by": "engine of round two",
+   "simple_by": "the last pace goes on",
+   "scale": "log",
+   "ours": [
+    1375.0,
+    1396.0,
+    1407.0,
+    1418.0,
+    1439.0
+   ],
+   "simple": [
+    1398.0,
+    1418.0,
+    1430.0,
+    1441.0,
+    1462.0
+   ],
+   "hunch": [
+    1384.0,
+    1390.0,
+    1394.0,
+    1397.0,
+    1401.0
+   ]
+  },
+  {
+   "id": "people.IND.2030",
+   "family": "people",
+   "text": "How many people live in India in 2030?",
+   "kind": "range",
+   "unit": "million people",
+   "now": [
+    2025,
+    1464.0
+   ],
+   "closes": "2030-12-31",
+   "read": "2031-09",
+   "settles": "World Bank, World Development Indicators, SP.POP.TOTL",
+   "second": "UN World Population Prospects, the first revision that treats 2030 as past",
+   "how": "By change: the value of 2030 divided by the value of 2025, both from the edition standing on the day of reading, times 1464.",
+   "known": "",
+   "by": "engine of round two",
+   "simple_by": "the last pace goes on",
+   "scale": "log",
+   "ours": [
+    1491.0,
+    1511.0,
+    1523.0,
+    1534.0,
+    1555.0
+   ],
+   "simple": [
+    1505.0,
+    1525.0,
+    1537.0,
+    1548.0,
+    1570.0
+   ],
+   "hunch": [
+    1515.0,
+    1521.0,
+    1525.0,
+    1528.0,
+    1532.0
+   ]
+  },
+  {
+   "id": "people.JPN.2030",
+   "family": "people",
+   "text": "How many people live in Japan in 2030?",
+   "kind": "range",
+   "unit": "million people",
+   "now": [
+    2025,
+    123.2
+   ],
+   "closes": "2030-12-31",
+   "read": "2031-09",
+   "settles": "World Bank, World Development Indicators, SP.POP.TOTL",
+   "second": "UN World Population Prospects, the first revision that treats 2030 as past",
+   "how": "By change: the value of 2030 divided by the value of 2025, both from the edition standing on the day of reading, times 123.2.",
+   "known": "The World Bank itself says 123.4 for 2025; hence by change.",
+   "by": "engine of round two",
+   "simple_by": "the last pace goes on",
+   "scale": "log",
+   "ours": [
+    118.0,
+    119.5,
+    120.4,
+    121.3,
+    122.9
+   ],
+   "simple": [
+    118.8,
+    120.4,
+    121.2,
+    122.1,
+    123.7
+   ],
+   "hunch": [
+    119.2,
+    119.6,
+    119.9,
+    120.2,
+    120.6
+   ]
+  },
+  {
+   "id": "people.RUS.2030",
+   "family": "people",
+   "text": "How many people live in Russia, within the borders the source uses, in 2030?",
+   "kind": "range",
+   "unit": "million people",
+   "now": [
+    2025,
+    145.1
+   ],
+   "closes": "2030-12-31",
+   "read": "2031-09",
+   "settles": "World Bank, World Development Indicators, SP.POP.TOTL",
+   "second": "UN World Population Prospects, the first revision that treats 2030 as past",
+   "how": "By change: the value of 2030 divided by the value of 2025, both from the edition standing on the day of reading, times 145.1.",
+   "known": "The World Bank itself says 143.5 for 2025; hence by change.",
+   "by": "engine of round two",
+   "simple_by": "the last pace goes on",
+   "scale": "log",
+   "ours": [
+    141.6,
+    143.5,
+    144.5,
+    145.6,
+    147.5
+   ],
+   "simple": [
+    142.1,
+    144.0,
+    145.0,
+    146.1,
+    148.0
+   ],
+   "hunch": [
+    140.0,
+    141.2,
+    142.0,
+    142.7,
+    143.8
+   ]
+  },
+  {
+   "id": "output.USA.2027",
+   "family": "output",
+   "text": "What does the United States make for each person in 2027, after rising prices?",
+   "kind": "range",
+   "unit": "dollars a person, prices of 2021",
+   "now": [
+    2025,
+    76930.0
+   ],
+   "closes": "2027-12-31",
+   "read": "2028-09",
+   "settles": "World Bank, World Development Indicators, NY.GDP.PCAP.PP.KD, or its heir in newer prices",
+   "second": "IMF World Economic Outlook, growth of real output per person",
+   "how": "By change: the value of 2027 divided by the value of 2025, both from the edition standing on the day of reading, times 76930.",
+   "known": "",
+   "by": "engine of round two",
+   "simple_by": "the last pace goes on",
+   "scale": "log",
+   "ours": [
+    74260.0,
+    77750.0,
+    79780.0,
+    81870.0,
+    85710.0
+   ],
+   "simple": [
+    74210.0,
+    77690.0,
+    79720.0,
+    81810.0,
+    85650.0
+   ],
+   "hunch": [
+    76500.0,
+    77910.0,
+    78900.0,
+    79670.0,
+    80800.0
+   ]
+  },
+  {
+   "id": "output.USA.2030",
+   "family": "output",
+   "text": "What does the United States make for each person in 2030, after rising prices?",
+   "kind": "range",
+   "unit": "dollars a person, prices of 2021",
+   "now": [
+    2025,
+    76930.0
+   ],
+   "closes": "2030-12-31",
+   "read": "2031-09",
+   "settles": "World Bank, World Development Indicators, NY.GDP.PCAP.PP.KD, or its heir in newer prices",
+   "second": "IMF World Economic Outlook, growth of real output per person",
+   "how": "By change: the value of 2030 divided by the value of 2025, both from the edition standing on the day of reading, times 76930.",
+   "known": "",
+   "by": "engine of round two",
+   "simple_by": "the usual pace of its group",
+   "scale": "log",
+   "ours": [
+    71760.0,
+    79060.0,
+    83980.0,
+    89200.0,
+    98280.0
+   ],
+   "simple": [
+    73200.0,
+    80660.0,
+    85670.0,
+    90990.0,
+    100300.0
+   ],
+   "hunch": [
+    77500.0,
+    80300.0,
+    82300.0,
+    84000.0,
+    86500.0
+   ]
+  },
+  {
+   "id": "output.CHN.2030",
+   "family": "output",
+   "text": "What does China make for each person in 2030, after rising prices?",
+   "kind": "range",
+   "unit": "dollars a person, prices of 2021",
+   "now": [
+    2025,
+    25070.0
+   ],
+   "closes": "2030-12-31",
+   "read": "2031-09",
+   "settles": "World Bank, World Development Indicators, NY.GDP.PCAP.PP.KD, or its heir in newer prices",
+   "second": "IMF World Economic Outlook, growth of real output per person",
+   "how": "By change: the value of 2030 divided by the value of 2025, both from the edition standing on the day of reading, times 25070.",
+   "known": "",
+   "by": "engine of round two",
+   "simple_by": "the usual pace of its group",
+   "scale": "log",
+   "ours": [
+    25640.0,
+    28500.0,
+    30430.0,
+    32490.0,
+    36110.0
+   ],
+   "simple": [
+    23520.0,
+    26140.0,
+    27910.0,
+    29810.0,
+    33120.0
+   ],
+   "hunch": [
+    28500.0,
+    29660.0,
+    30500.0,
+    31110.0,
+    32000.0
+   ]
+  },
+  {
+   "id": "output.IND.2030",
+   "family": "output",
+   "text": "What does India make for each person in 2030, after rising prices?",
+   "kind": "range",
+   "unit": "dollars a person, prices of 2021",
+   "now": [
+    2025,
+    10110.0
+   ],
+   "closes": "2030-12-31",
+   "read": "2031-09",
+   "settles": "World Bank, World Development Indicators, NY.GDP.PCAP.PP.KD, or its heir in newer prices",
+   "second": "IMF World Economic Outlook, growth of real output per person",
+   "how": "By change: the value of 2030 divided by the value of 2025, both from the edition standing on the day of reading, times 10110.",
+   "known": "",
+   "by": "engine of round two",
+   "simple_by": "the usual pace of its group",
+   "scale": "log",
+   "ours": [
+    10220.0,
+    11450.0,
+    12290.0,
+    13190.0,
+    14780.0
+   ],
+   "simple": [
+    9360.0,
+    10490.0,
+    11250.0,
+    12080.0,
+    13530.0
+   ],
+   "hunch": [
+    12000.0,
+    12610.0,
+    13050.0,
+    13390.0,
+    13900.0
+   ]
+  },
+  {
+   "id": "output.DEU.2030",
+   "family": "output",
+   "text": "What does Germany make for each person in 2030, after rising prices?",
+   "kind": "range",
+   "unit": "dollars a person, prices of 2021",
+   "now": [
+    2025,
+    63580.0
+   ],
+   "closes": "2030-12-31",
+   "read": "2031-09",
+   "settles": "World Bank, World Development Indicators, NY.GDP.PCAP.PP.KD, or its heir in newer prices",
+   "second": "IMF World Economic Outlook, growth of real output per person",
+   "how": "By change: the value of 2030 divided by the value of 2025, both from the edition standing on the day of reading, times 63580.",
+   "known": "",
+   "by": "engine of round two",
+   "simple_by": "the usual pace of its group",
+   "scale": "log",
+   "ours": [
+    55310.0,
+    61540.0,
+    65760.0,
+    70270.0,
+    78180.0
+   ],
+   "simple": [
+    59550.0,
+    66260.0,
+    70800.0,
+    75660.0,
+    84170.0
+   ],
+   "hunch": [
+    62000.0,
+    64160.0,
+    65700.0,
+    67030.0,
+    69000.0
+   ]
+  },
+  {
+   "id": "output.JPN.2030",
+   "family": "output",
+   "text": "What does Japan make for each person in 2030, after rising prices?",
+   "kind": "range",
+   "unit": "dollars a person, prices of 2021",
+   "now": [
+    2025,
+    48280.0
+   ],
+   "closes": "2030-12-31",
+   "read": "2031-09",
+   "settles": "World Bank, World Development Indicators, NY.GDP.PCAP.PP.KD, or its heir in newer prices",
+   "second": "IMF World Economic Outlook, growth of real output per person",
+   "how": "By change: the value of 2030 divided by the value of 2025, both from the edition standing on the day of reading, times 48280.",
+   "known": "",
+   "by": "engine of round two",
+   "simple_by": "the usual pace of its group",
+   "scale": "log",
+   "ours": [
+    43510.0,
+    48240.0,
+    51440.0,
+    54850.0,
+    60810.0
+   ],
+   "simple": [
+    45480.0,
+    50430.0,
+    53770.0,
+    57330.0,
+    63560.0
+   ],
+   "hunch": [
+    47800.0,
+    49370.0,
+    50500.0,
+    51510.0,
+    53000.0
+   ]
+  },
+  {
+   "id": "output.GBR.2030",
+   "family": "output",
+   "text": "What does the United Kingdom make for each person in 2030, after rising prices?",
+   "kind": "range",
+   "unit": "dollars a person, prices of 2021",
+   "now": [
+    2025,
+    54160.0
+   ],
+   "closes": "2030-12-31",
+   "read": "2031-09",
+   "settles": "World Bank, World Development Indicators, NY.GDP.PCAP.PP.KD, or its heir in newer prices",
+   "second": "IMF World Economic Outlook, growth of real output per person",
+   "how": "By change: the value of 2030 divided by the value of 2025, both from the edition standing on the day of reading, times 54160.",
+   "known": "",
+   "by": "engine of round two",
+   "simple_by": "the usual pace of its group",
+   "scale": "log",
+   "ours": [
+    46910.0,
+    52810.0,
+    56850.0,
+    61190.0,
+    68890.0
+   ],
+   "simple": [
+    49770.0,
+    56030.0,
+    60310.0,
+    64920.0,
+    73090.0
+   ],
+   "hunch": [
+    53500.0,
+    55130.0,
+    56300.0,
+    57390.0,
+    59000.0
+   ]
+  },
+  {
+   "id": "industry.manufacturing.2030",
+   "family": "industries",
+   "text": "How many of every hundred dollars the United States makes in 2030 come from making things (without fuel, metals and computers)?",
+   "kind": "range",
+   "unit": "% of the economy",
+   "now": [
+    2025,
+    7.606
+   ],
+   "closes": "2030-12-31",
+   "read": "2031-10",
+   "settles": "US Bureau of Economic Analysis, GDP by industry, value added as a share of GDP: NAICS 31-33 without 324, 331 and 334",
+   "second": "the same line through FRED",
+   "how": "By change: the value of 2030 divided by the value of 2025, both from the edition standing on the day of reading, times 7.606.",
+   "known": "",
+   "by": "engine of round two",
+   "simple_by": "half the last pace goes on",
+   "scale": "log",
+   "ours": [
+    6.174,
+    6.734,
+    7.099,
+    7.484,
+    8.164
+   ],
+   "simple": [
+    6.351,
+    6.928,
+    7.304,
+    7.7,
+    8.399
+   ],
+   "hunch": [
+    6.5,
+    6.876,
+    7.15,
+    7.487,
+    8.0
+   ]
+  },
+  {
+   "id": "industry.software.2030",
+   "family": "industries",
+   "text": "How many of every hundred dollars the United States makes in 2030 come from software and computer services?",
+   "kind": "range",
+   "unit": "% of the economy",
+   "now": [
+    2025,
+    3.138
+   ],
+   "closes": "2030-12-31",
+   "read": "2031-10",
+   "settles": "US Bureau of Economic Analysis, GDP by industry, value added as a share of GDP: publishing (511 or its heir) plus computer systems design (5415)",
+   "second": "the same line through FRED",
+   "how": "By change: the value of 2030 divided by the value of 2025, both from the edition standing on the day of reading, times 3.138.",
+   "known": "Today's number counts software publishers only; the change is read on all publishing, because no yearly line for software alone is sure.",
+   "by": "engine of round two",
+   "simple_by": "half the last pace goes on",
+   "scale": "log",
+   "ours": [
+    3.037,
+    3.381,
+    3.608,
+    3.851,
+    4.286
+   ],
+   "simple": [
+    2.83,
+    3.15,
+    3.362,
+    3.588,
+    3.994
+   ],
+   "hunch": [
+    3.0,
+    3.286,
+    3.5,
+    3.772,
+    4.2
+   ]
+  },
+  {
+   "id": "industry.internet.2030",
+   "family": "industries",
+   "text": "How many of every hundred dollars the United States makes in 2030 come from platforms and clouds?",
+   "kind": "range",
+   "unit": "% of the economy",
+   "now": [
+    2025,
+    1.92
+   ],
+   "closes": "2030-12-31",
+   "read": "2031-10",
+   "settles": "US Bureau of Economic Analysis, GDP by industry, value added as a share of GDP: data processing, hosting, web publishing and other information services (518, 519, or their heirs)",
+   "second": "the same line through FRED",
+   "how": "By change: the value of 2030 divided by the value of 2025, both from the edition standing on the day of reading, times 1.92.",
+   "known": "",
+   "by": "engine of round two",
+   "simple_by": "half the last pace goes on",
+   "scale": "log",
+   "ours": [
+    1.575,
+    1.927,
+    2.177,
+    2.46,
+    3.008
+   ],
+   "simple": [
+    1.645,
+    2.012,
+    2.274,
+    2.569,
+    3.142
+   ],
+   "hunch": [
+    1.85,
+    2.13,
+    2.35,
+    2.633,
+    3.1
+   ]
+  },
+  {
+   "id": "industry.health.2030",
+   "family": "industries",
+   "text": "How many of every hundred dollars the United States makes in 2030 come from health and care?",
+   "kind": "range",
+   "unit": "% of the economy",
+   "now": [
+    2025,
+    7.708
+   ],
+   "closes": "2030-12-31",
+   "read": "2031-10",
+   "settles": "US Bureau of Economic Analysis, GDP by industry, value added as a share of GDP: health care and social assistance (62)",
+   "second": "the same line through FRED",
+   "how": "By change: the value of 2030 divided by the value of 2025, both from the edition standing on the day of reading, times 7.708.",
+   "known": "",
+   "by": "engine of round two",
+   "simple_by": "half the last pace goes on",
+   "scale": "log",
+   "ours": [
+    6.753,
+    7.462,
+    7.929,
+    8.425,
+    9.31
+   ],
+   "simple": [
+    6.644,
+    7.342,
+    7.801,
+    8.289,
+    9.16
+   ],
+   "hunch": [
+    7.4,
+    7.805,
+    8.1,
+    8.341,
+    8.7
+   ]
+  },
+  {
+   "id": "industry.construction.2030",
+   "family": "industries",
+   "text": "How many of every hundred dollars the United States makes in 2030 come from building?",
+   "kind": "range",
+   "unit": "% of the economy",
+   "now": [
+    2025,
+    4.36
+   ],
+   "closes": "2030-12-31",
+   "read": "2031-10",
+   "settles": "US Bureau of Economic Analysis, GDP by industry, value added as a share of GDP: construction (23)",
+   "second": "the same line through FRED",
+   "how": "By change: the value of 2030 divided by the value of 2025, both from the edition standing on the day of reading, times 4.36.",
+   "known": "",
+   "by": "engine of round two",
+   "simple_by": "half the last pace goes on",
+   "scale": "log",
+   "ours": [
+    3.47,
+    4.0,
+    4.361,
+    4.754,
+    5.481
+   ],
+   "simple": [
+    3.565,
+    4.11,
+    4.481,
+    4.885,
+    5.631
+   ],
+   "hunch": [
+    3.6,
+    3.943,
+    4.2,
+    4.436,
+    4.8
+   ]
+  },
+  {
+   "id": "industry.hardware.2030",
+   "family": "industries",
+   "text": "How many of every hundred dollars the United States makes in 2030 come from computers and chips made in the United States?",
+   "kind": "range",
+   "unit": "% of the economy",
+   "now": [
+    2025,
+    1.034
+   ],
+   "closes": "2030-12-31",
+   "read": "2031-10",
+   "settles": "US Bureau of Economic Analysis, GDP by industry, value added as a share of GDP: computer and electronic products (334)",
+   "second": "the same line through FRED",
+   "how": "By change: the value of 2030 divided by the value of 2025, both from the edition standing on the day of reading, times 1.034.",
+   "known": "",
+   "by": "engine of round two",
+   "simple_by": "half the last pace goes on",
+   "scale": "log",
+   "ours": [
+    0.8872,
+    0.9813,
+    1.043,
+    1.109,
+    1.227
+   ],
+   "simple": [
+    0.8262,
+    0.9139,
+    0.9715,
+    1.033,
+    1.142
+   ],
+   "hunch": [
+    0.92,
+    1.049,
+    1.15,
+    1.35,
+    1.7
+   ]
+  },
+  {
+   "id": "energy.sun.2026",
+   "family": "energy",
+   "text": "How much energy does the world get from the sun in 2026?",
+   "kind": "range",
+   "unit": "terawatt-hours",
+   "now": [
+    2025,
+    2811.0
+   ],
+   "closes": "2026-12-31",
+   "read": "2027-08",
+   "settles": "Energy Institute, Statistical Review of World Energy, world total: electricity from solar",
+   "second": "Our World in Data, which carries the same review; Ember, yearly electricity data",
+   "how": "By change: the value of 2026 divided by the value of 2025, both from the edition standing on the day of reading, times 2811.",
+   "known": "Ember counted 1,564 for January to June 2026.",
+   "by": "engine of round two",
+   "simple_by": "the last pace goes on",
+   "scale": "log",
+   "ours": [
+    2967.0,
+    3259.0,
+    3412.0,
+    3572.0,
+    3925.0
+   ],
+   "simple": [
+    3105.0,
+    3411.0,
+    3572.0,
+    3739.0,
+    4108.0
+   ],
+   "hunch": [
+    3280.0,
+    3339.0,
+    3380.0,
+    3421.0,
+    3480.0
+   ]
+  },
+  {
+   "id": "energy.sun.2027",
+   "family": "energy",
+   "text": "How much energy does the world get from the sun in 2027?",
+   "kind": "range",
+   "unit": "terawatt-hours",
+   "now": [
+    2025,
+    2811.0
+   ],
+   "closes": "2027-12-31",
+   "read": "2028-08",
+   "settles": "Energy Institute, Statistical Review of World Energy, world total: electricity from solar",
+   "second": "Our World in Data, which carries the same review; Ember, yearly electricity data",
+   "how": "By change: the value of 2027 divided by the value of 2025, both from the edition standing on the day of reading, times 2811.",
+   "known": "",
+   "by": "engine of round two",
+   "simple_by": "the last pace goes on",
+   "scale": "log",
+   "ours": [
+    3096.0,
+    3643.0,
+    3971.0,
+    4330.0,
+    5094.0
+   ],
+   "simple": [
+    3538.0,
+    4162.0,
+    4538.0,
+    4947.0,
+    5820.0
+   ],
+   "hunch": [
+    3650.0,
+    3824.0,
+    3950.0,
+    4070.0,
+    4250.0
+   ]
+  },
+  {
+   "id": "energy.sun.2030",
+   "family": "energy",
+   "text": "How much energy does the world get from the sun in 2030?",
+   "kind": "range",
+   "unit": "terawatt-hours",
+   "now": [
+    2025,
+    2811.0
+   ],
+   "closes": "2030-12-31",
+   "read": "2031-08",
+   "settles": "Energy Institute, Statistical Review of World Energy, world total: electricity from solar",
+   "second": "Our World in Data, which carries the same review; Ember, yearly electricity data",
+   "how": "By change: the value of 2030 divided by the value of 2025, both from the edition standing on the day of reading, times 2811.",
+   "known": "",
+   "by": "engine of round two",
+   "simple_by": "half the last pace goes on",
+   "scale": "log",
+   "ours": [
+    3102.0,
+    4509.0,
+    5669.0,
+    7127.0,
+    10360.0
+   ],
+   "simple": [
+    2799.0,
+    4068.0,
+    5115.0,
+    6430.0,
+    9345.0
+   ],
+   "hunch": [
+    4900.0,
+    5467.0,
+    5900.0,
+    6402.0,
+    7200.0
+   ]
+  },
+  {
+   "id": "energy.sun.2035",
+   "family": "energy",
+   "text": "How much energy does the world get from the sun in 2035?",
+   "kind": "range",
+   "unit": "terawatt-hours",
+   "now": [
+    2025,
+    2811.0
+   ],
+   "closes": "2035-12-31",
+   "read": "2036-08",
+   "settles": "Energy Institute, Statistical Review of World Energy, world total: electricity from solar",
+   "second": "Our World in Data, which carries the same review; Ember, yearly electricity data",
+   "how": "By change: the value of 2035 divided by the value of 2025, both from the edition standing on the day of reading, times 2811.",
+   "known": "",
+   "by": "engine of round two",
+   "simple_by": "half the last pace goes on",
+   "scale": "log",
+   "ours": [
+    3291.0,
+    5588.0,
+    8440.0,
+    12750.0,
+    21640.0
+   ],
+   "simple": [
+    3629.0,
+    6162.0,
+    9306.0,
+    14050.0,
+    23860.0
+   ],
+   "hunch": [
+    6500.0,
+    8131.0,
+    9500.0,
+    10970.0,
+    13500.0
+   ]
+  },
+  {
+   "id": "energy.wind.2030",
+   "family": "energy",
+   "text": "How much energy does the world get from wind in 2030?",
+   "kind": "range",
+   "unit": "terawatt-hours",
+   "now": [
+    2025,
+    2714.0
+   ],
+   "closes": "2030-12-31",
+   "read": "2031-08",
+   "settles": "Energy Institute, Statistical Review of World Energy, world total: electricity from wind",
+   "second": "Our World in Data, which carries the same review; Ember, yearly electricity data",
+   "how": "By change: the value of 2030 divided by the value of 2025, both from the edition standing on the day of reading, times 2714.",
+   "known": "",
+   "by": "engine of round two",
+   "simple_by": "half the last pace goes on",
+   "scale": "log",
+   "ours": [
+    2861.0,
+    3557.0,
+    4064.0,
+    4644.0,
+    5773.0
+   ],
+   "simple": [
+    2568.0,
+    3192.0,
+    3647.0,
+    4168.0,
+    5182.0
+   ],
+   "hunch": [
+    3500.0,
+    3731.0,
+    3900.0,
+    4098.0,
+    4400.0
+   ]
+  },
+  {
+   "id": "energy.coal.2030",
+   "family": "energy",
+   "text": "How much energy does the world get from coal in 2030?",
+   "kind": "range",
+   "unit": "terawatt-hours",
+   "now": [
+    2025,
+    46120.0
+   ],
+   "closes": "2030-12-31",
+   "read": "2031-08",
+   "settles": "Energy Institute, Statistical Review of World Energy, world total: supply of coal",
+   "second": "Our World in Data, which carries the same review",
+   "how": "By change: the value of 2030 divided by the value of 2025, both from the edition standing on the day of reading, times 46120.",
+   "known": "",
+   "by": "engine of round two",
+   "simple_by": "half the last pace goes on",
+   "scale": "log",
+   "ours": [
+    39560.0,
+    45370.0,
+    49340.0,
+    53670.0,
+    61560.0
+   ],
+   "simple": [
+    37470.0,
+    42980.0,
+    46750.0,
+    50840.0,
+    58320.0
+   ],
+   "hunch": [
+    40500.0,
+    43380.0,
+    45500.0,
+    47290.0,
+    50000.0
+   ]
+  },
+  {
+   "id": "energy.oil.2026",
+   "family": "energy",
+   "text": "How much energy does the world get from oil in 2026?",
+   "kind": "range",
+   "unit": "terawatt-hours",
+   "now": [
+    2025,
+    55830.0
+   ],
+   "closes": "2026-12-31",
+   "read": "2027-08",
+   "settles": "Energy Institute, Statistical Review of World Energy, world total: supply of oil",
+   "second": "Our World in Data, which carries the same review",
+   "how": "By change: the value of 2026 divided by the value of 2025, both from the edition standing on the day of reading, times 55830.",
+   "known": "The Strait of Hormuz was nearly shut from the end of February 2026; the engine ends in 2025 and does not know it.",
+   "by": "engine of round two",
+   "simple_by": "the last pace goes on",
+   "scale": "log",
+   "ours": [
+    54100.0,
+    56060.0,
+    57050.0,
+    58050.0,
+    60160.0
+   ],
+   "simple": [
+    53390.0,
+    55330.0,
+    56300.0,
+    57290.0,
+    59380.0
+   ],
+   "hunch": [
+    51500.0,
+    52790.0,
+    53700.0,
+    54430.0,
+    55500.0
+   ]
+  },
+  {
+   "id": "energy.oil.2030",
+   "family": "energy",
+   "text": "How much energy does the world get from oil in 2030?",
+   "kind": "range",
+   "unit": "terawatt-hours",
+   "now": [
+    2025,
+    55830.0
+   ],
+   "closes": "2030-12-31",
+   "read": "2031-08",
+   "settles": "Energy Institute, Statistical Review of World Energy, world total: supply of oil",
+   "second": "Our World in Data, which carries the same review",
+   "how": "By change: the value of 2030 divided by the value of 2025, both from the edition standing on the day of reading, times 55830.",
+   "known": "The Strait of Hormuz was nearly shut from the end of February 2026; the engine ends in 2025 and does not know it.",
+   "by": "engine of round two",
+   "simple_by": "half the last pace goes on",
+   "scale": "log",
+   "ours": [
+    48370.0,
+    55760.0,
+    60830.0,
+    66350.0,
+    76490.0
+   ],
+   "simple": [
+    45350.0,
+    52270.0,
+    57020.0,
+    62210.0,
+    71700.0
+   ],
+   "hunch": [
+    52500.0,
+    55000.0,
+    56800.0,
+    58090.0,
+    60000.0
+   ]
+  },
+  {
+   "id": "energy.gas.2030",
+   "family": "energy",
+   "text": "How much energy does the world get from gas in 2030?",
+   "kind": "range",
+   "unit": "terawatt-hours",
+   "now": [
+    2025,
+    41860.0
+   ],
+   "closes": "2030-12-31",
+   "read": "2031-08",
+   "settles": "Energy Institute, Statistical Review of World Energy, world total: supply of gas",
+   "second": "Our World in Data, which carries the same review",
+   "how": "By change: the value of 2030 divided by the value of 2025, both from the edition standing on the day of reading, times 41860.",
+   "known": "The Strait of Hormuz was nearly shut from the end of February 2026; the engine ends in 2025 and does not know it.",
+   "by": "engine of round two",
+   "simple_by": "half the last pace goes on",
+   "scale": "log",
+   "ours": [
+    37580.0,
+    42440.0,
+    45710.0,
+    49240.0,
+    55600.0
+   ],
+   "simple": [
+    36070.0,
+    40720.0,
+    43870.0,
+    47260.0,
+    53360.0
+   ],
+   "hunch": [
+    42000.0,
+    43740.0,
+    45000.0,
+    46210.0,
+    48000.0
+   ]
+  },
+  {
+   "id": "energy.nuclear.2030",
+   "family": "energy",
+   "text": "How much energy does the world get from nuclear power in 2030?",
+   "kind": "range",
+   "unit": "terawatt-hours",
+   "now": [
+    2025,
+    8622.0
+   ],
+   "closes": "2030-12-31",
+   "read": "2031-08",
+   "settles": "Energy Institute, Statistical Review of World Energy, world total: supply of nuclear",
+   "second": "Our World in Data, which carries the same review",
+   "how": "By change: the value of 2030 divided by the value of 2025, both from the edition standing on the day of reading, times 8622.",
+   "known": "",
+   "by": "engine of round two",
+   "simple_by": "half the last pace goes on",
+   "scale": "log",
+   "ours": [
+    7848.0,
+    9069.0,
+    9908.0,
+    10820.0,
+    12510.0
+   ],
+   "simple": [
+    7002.0,
+    8091.0,
+    8840.0,
+    9657.0,
+    11160.0
+   ],
+   "hunch": [
+    8900.0,
+    9220.0,
+    9450.0,
+    9652.0,
+    9950.0
+   ]
+  },
+  {
+   "id": "tech.solar.2027",
+   "family": "tools",
+   "text": "What does a watt of solar panel cost in 2027?",
+   "kind": "range",
+   "unit": "dollars of 2025 a watt",
+   "now": [
+    2025,
+    0.1202
+   ],
+   "closes": "2027-12-31",
+   "read": "2028-11",
+   "settles": "IRENA, Renewable Power Generation Costs, module price, as carried by Our World in Data (solar-pv-prices)",
+   "second": "",
+   "how": "By change: the value of 2027 divided by the value of 2025, both from the edition standing on the day of reading, times 0.1202.",
+   "known": "",
+   "by": "engine of round two",
+   "simple_by": "half the last pace goes on",
+   "scale": "log",
+   "ours": [
+    0.05892,
+    0.08216,
+    0.09243,
+    0.104,
+    0.145
+   ],
+   "simple": [
+    0.06393,
+    0.08916,
+    0.1003,
+    0.1128,
+    0.1573
+   ],
+   "hunch": [
+    0.09,
+    0.1024,
+    0.112,
+    0.1209,
+    0.135
+   ]
+  },
+  {
+   "id": "tech.battery.2027",
+   "family": "tools",
+   "text": "What does a kilowatt-hour of battery cell cost in 2027?",
+   "kind": "range",
+   "unit": "dollars of 2024 a kilowatt-hour",
+   "now": [
+    2024,
+    78.0
+   ],
+   "closes": "2027-12-31",
+   "read": "2029-02",
+   "settles": "Our World in Data, price of lithium-ion battery cells",
+   "second": "BloombergNEF, yearly battery price survey, pack price of the year by change since 2024, after inflation",
+   "how": "By change: the value of 2027 divided by the value of 2024, both from the edition standing on the day of reading, times 78.",
+   "known": "BloombergNEF, December 2026: packs rose 5% in the year to $117. The engine ends in 2024 and does not know it.",
+   "by": "engine of round two",
+   "simple_by": "half the last pace goes on",
+   "scale": "log",
+   "ours": [
+    33.27,
+    45.3,
+    52.18,
+    60.11,
+    81.86
+   ],
+   "simple": [
+    38.43,
+    52.34,
+    60.29,
+    69.45,
+    94.58
+   ],
+   "hunch": [
+    58.0,
+    66.43,
+    73.0,
+    78.81,
+    88.0
+   ]
+  },
+  {
+   "id": "tech.battery.2030",
+   "family": "tools",
+   "text": "What does a kilowatt-hour of battery cell cost in 2030?",
+   "kind": "range",
+   "unit": "dollars of 2024 a kilowatt-hour",
+   "now": [
+    2024,
+    78.0
+   ],
+   "closes": "2030-12-31",
+   "read": "2032-02",
+   "settles": "Our World in Data, price of lithium-ion battery cells",
+   "second": "BloombergNEF, yearly battery price survey, pack price of the year by change since 2024, after inflation",
+   "how": "By change: the value of 2030 divided by the value of 2024, both from the edition standing on the day of reading, times 78.",
+   "known": "BloombergNEF, December 2026: packs rose 5% in the year to $117. The engine ends in 2024 and does not know it.",
+   "by": "engine of round two",
+   "simple_by": "half the last pace goes on",
+   "scale": "log",
+   "ours": [
+    16.17,
+    27.05,
+    34.64,
+    44.37,
+    74.22
+   ],
+   "simple": [
+    21.75,
+    36.38,
+    46.6,
+    59.69,
+    99.84
+   ],
+   "hunch": [
+    38.0,
+    47.26,
+    55.0,
+    62.8,
+    76.0
+   ]
+  },
+  {
+   "id": "tech.supercomputer.2027",
+   "family": "tools",
+   "text": "How fast is the first machine on the TOP500 list of November 2027?",
+   "kind": "range",
+   "unit": "petaflops",
+   "now": [
+    2026,
+    2198.0
+   ],
+   "closes": "2027-11-30",
+   "read": "2027-12",
+   "settles": "TOP500, November list, Rmax of number one",
+   "second": "",
+   "how": "The number as first printed for 2027. If there is no list for 2027, void.",
+   "known": "The fastest machine cannot become slower unless it is taken off the list: the engine does not know that.",
+   "by": "engine of round two, started from 2026 (the app starts from 2025)",
+   "simple_by": "half the last pace goes on",
+   "scale": "log",
+   "ours": [
+    2035.0,
+    2581.0,
+    2829.0,
+    3102.0,
+    3933.0
+   ],
+   "simple": [
+    1852.0,
+    2349.0,
+    2575.0,
+    2823.0,
+    3580.0
+   ],
+   "hunch": [
+    2198.0,
+    2372.0,
+    2500.0,
+    3123.0,
+    4300.0
+   ]
+  },
+  {
+   "id": "tech.supercomputer.2030",
+   "family": "tools",
+   "text": "How fast is the first machine on the TOP500 list of November 2030?",
+   "kind": "range",
+   "unit": "petaflops",
+   "now": [
+    2026,
+    2198.0
+   ],
+   "closes": "2030-11-30",
+   "read": "2030-12",
+   "settles": "TOP500, November list, Rmax of number one",
+   "second": "",
+   "how": "The number as first printed for 2030. If there is no list for 2030, void.",
+   "known": "The fastest machine cannot become slower unless it is taken off the list: the engine does not know that.",
+   "by": "engine of round two, started from 2026 (the app starts from 2025)",
+   "simple_by": "half the last pace goes on",
+   "scale": "log",
+   "ours": [
+    2323.0,
+    5135.0,
+    7469.0,
+    10870.0,
+    24020.0
+   ],
+   "simple": [
+    1287.0,
+    2845.0,
+    4138.0,
+    6020.0,
+    13310.0
+   ],
+   "hunch": [
+    2600.0,
+    3913.0,
+    5200.0,
+    7805.0,
+    14000.0
+   ]
+  },
+  {
+   "id": "tech.house.2027",
+   "family": "tools",
+   "text": "What does a house in the United States cost in 2027, after rising prices?",
+   "kind": "range",
+   "unit": "2010 = 100",
+   "now": [
+    2025,
+    158.5
+   ],
+   "closes": "2027-12-31",
+   "read": "2028-08",
+   "settles": "Bank for International Settlements, real house prices, FRED QUSR628BIS, mean of the four quarters",
+   "second": "",
+   "how": "By change: the value of 2027 divided by the value of 2025, both from the edition standing on the day of reading, times 158.5.",
+   "known": "Second quarter of 2026: 154.2.",
+   "by": "engine of round two",
+   "simple_by": "half the last pace goes on",
+   "scale": "log",
+   "ours": [
+    126.5,
+    154.4,
+    165.7,
+    177.9,
+    217.1
+   ],
+   "simple": [
+    124.9,
+    152.4,
+    163.6,
+    175.6,
+    214.4
+   ],
+   "hunch": [
+    145.0,
+    148.8,
+    151.5,
+    154.1,
+    158.0
+   ]
+  },
+  {
+   "id": "homes.landline.2027",
+   "family": "homes",
+   "text": "How many of 100 American adults live in a home with a landline in 2027?",
+   "kind": "range",
+   "unit": "% of adults",
+   "now": [
+    2025,
+    20.0
+   ],
+   "closes": "2027-12-31",
+   "read": "2028-12",
+   "settles": "US National Center for Health Statistics, National Health Interview Survey, wireless substitution, mean of the two half-years: adults in homes with a landline",
+   "second": "",
+   "how": "The mean of the two half-years of 2027; if only one is printed, that one. If there is none for 2027, the round nearest to it, at most a year away, the later one if two are equally near; if there is none, void. A new name of the thing or small changes of wording do not void it, a question about something else does.",
+   "known": "",
+   "by": "engine of round two",
+   "simple_by": "half the last pace goes on",
+   "scale": "odds",
+   "ours": [
+    10.42,
+    12.74,
+    14.63,
+    16.75,
+    20.16
+   ],
+   "simple": [
+    12.69,
+    15.42,
+    17.63,
+    20.09,
+    23.97
+   ],
+   "hunch": [
+    15.0,
+    16.16,
+    17.0,
+    17.92,
+    19.3
+   ]
+  },
+  {
+   "id": "homes.landline.2030",
+   "family": "homes",
+   "text": "How many of 100 American adults live in a home with a landline in 2030?",
+   "kind": "range",
+   "unit": "% of adults",
+   "now": [
+    2025,
+    20.0
+   ],
+   "closes": "2030-12-31",
+   "read": "2031-12",
+   "settles": "US National Center for Health Statistics, National Health Interview Survey, wireless substitution, mean of the two half-years: adults in homes with a landline",
+   "second": "",
+   "how": "The mean of the two half-years of 2030; if only one is printed, that one. If there is none for 2030, the round nearest to it, at most a year away, the later one if two are equally near; if there is none, void. A new name of the thing or small changes of wording do not void it, a question about something else does.",
+   "known": "",
+   "by": "engine of round two",
+   "simple_by": "half the last pace goes on",
+   "scale": "odds",
+   "ours": [
+    1.657,
+    6.997,
+    8.953,
+    11.39,
+    36.46
+   ],
+   "simple": [
+    2.825,
+    11.49,
+    14.5,
+    18.15,
+    49.74
+   ],
+   "hunch": [
+    9.0,
+    10.94,
+    12.5,
+    14.21,
+    17.0
+   ]
+  },
+  {
+   "id": "homes.mobile_only.2030",
+   "family": "homes",
+   "text": "How many of 100 American adults live in a home with only mobile phones in 2030?",
+   "kind": "range",
+   "unit": "% of adults",
+   "now": [
+    2025,
+    79.45
+   ],
+   "closes": "2030-12-31",
+   "read": "2031-12",
+   "settles": "US National Center for Health Statistics, National Health Interview Survey, wireless substitution, mean of the two half-years: adults in wireless-only homes",
+   "second": "",
+   "how": "The mean of the two half-years of 2030; if only one is printed, that one. If there is none for 2030, the round nearest to it, at most a year away, the later one if two are equally near; if there is none, void. A new name of the thing or small changes of wording do not void it, a question about something else does.",
+   "known": "",
+   "by": "engine of round two",
+   "simple_by": "half the last pace goes on",
+   "scale": "odds",
+   "ours": [
+    76.21,
+    82.73,
+    85.88,
+    88.54,
+    92.03
+   ],
+   "simple": [
+    74.96,
+    81.74,
+    85.04,
+    87.83,
+    91.52
+   ],
+   "hunch": [
+    82.5,
+    84.96,
+    86.5,
+    88.05,
+    90.0
+   ]
+  },
+  {
+   "id": "homes.youtube.2027",
+   "family": "homes",
+   "text": "How many of 100 American adults say in 2027 that they use YouTube?",
+   "kind": "range",
+   "unit": "% of adults",
+   "now": [
+    2026,
+    84.0
+   ],
+   "closes": "2027-12-31",
+   "read": "2028-12",
+   "settles": "Pew Research Center, National Public Opinion Reference Survey, fact sheet of the year: US adults who ever use YouTube",
+   "second": "",
+   "how": "The number printed for 2027; if the year has several rounds, the last. If there is none for 2027, the round nearest to it, at most a year away, the later one if two are equally near; if there is none, void. A new name of the thing or small changes of wording do not void it, a question about something else does.",
+   "known": "",
+   "by": "engine of round two, started from 2026 (the app starts from 2025)",
+   "simple_by": "half the last pace goes on",
+   "scale": "odds",
+   "ours": [
+    81.61,
+    83.6,
+    84.5,
+    85.37,
+    87.01
+   ],
+   "simple": [
+    81.36,
+    83.36,
+    84.28,
+    85.15,
+    86.82
+   ],
+   "hunch": [
+    81.5,
+    83.13,
+    84.2,
+    85.4,
+    87.0
+   ]
+  },
+  {
+   "id": "homes.facebook.2030",
+   "family": "homes",
+   "text": "How many of 100 American adults say in 2030 that they use Facebook?",
+   "kind": "range",
+   "unit": "% of adults",
+   "now": [
+    2026,
+    70.0
+   ],
+   "closes": "2030-12-31",
+   "read": "2031-12",
+   "settles": "Pew Research Center, National Public Opinion Reference Survey, fact sheet of the year: US adults who ever use Facebook",
+   "second": "",
+   "how": "The number printed for 2030; if the year has several rounds, the last. If there is none for 2030, the round nearest to it, at most a year away, the later one if two are equally near; if there is none, void. A new name of the thing or small changes of wording do not void it, a question about something else does.",
+   "known": "",
+   "by": "engine of round two, started from 2026 (the app starts from 2025)",
+   "simple_by": "half the last pace goes on",
+   "scale": "odds",
+   "ours": [
+    61.37,
+    69.53,
+    73.45,
+    77.03,
+    82.81
+   ],
+   "simple": [
+    57.72,
+    66.23,
+    70.39,
+    74.25,
+    80.55
+   ],
+   "hunch": [
+    59.0,
+    63.19,
+    66.0,
+    68.32,
+    71.5
+   ]
+  },
+  {
+   "id": "homes.reddit.2030",
+   "family": "homes",
+   "text": "How many of 100 American adults say in 2030 that they use Reddit?",
+   "kind": "range",
+   "unit": "% of adults",
+   "now": [
+    2026,
+    25.0
+   ],
+   "closes": "2030-12-31",
+   "read": "2031-12",
+   "settles": "Pew Research Center, National Public Opinion Reference Survey, fact sheet of the year: US adults who ever use Reddit",
+   "second": "",
+   "how": "The number printed for 2030; if the year has several rounds, the last. If there is none for 2030, the round nearest to it, at most a year away, the later one if two are equally near; if there is none, void. A new name of the thing or small changes of wording do not void it, a question about something else does.",
+   "known": "",
+   "by": "engine of round two, started from 2026 (the app starts from 2025)",
+   "simple_by": "half the last pace goes on",
+   "scale": "odds",
+   "ours": [
+    20.26,
+    27.44,
+    31.84,
+    36.59,
+    46.2
+   ],
+   "simple": [
+    17.65,
+    24.18,
+    28.26,
+    32.73,
+    42.01
+   ],
+   "hunch": [
+    24.0,
+    28.0,
+    31.0,
+    34.18,
+    39.0
+   ]
+  },
+  {
+   "id": "homes.chatgpt.2027",
+   "family": "homes",
+   "text": "How many of 100 American adults say in 2027 that they have used ChatGPT?",
+   "kind": "range",
+   "unit": "% of adults",
+   "now": [
+    2026,
+    44.0
+   ],
+   "closes": "2027-12-31",
+   "read": "2028-12",
+   "settles": "Pew Research Center, American Trends Panel: US adults who ever use ChatGPT, or its heir under another name",
+   "second": "",
+   "how": "The number printed for 2027; if the year has several rounds, the last. If there is none for 2027, the round nearest to it, at most a year away, the later one if two are equally near; if there is none, void. A new name of the thing or small changes of wording do not void it, a question about something else does.",
+   "known": "",
+   "by": "engine of round two, started from 2026 (the app starts from 2025)",
+   "simple_by": "half the last pace goes on",
+   "scale": "odds",
+   "ours": [
+    45.41,
+    48.7,
+    50.33,
+    51.95,
+    55.24
+   ],
+   "simple": [
+    44.38,
+    47.66,
+    49.28,
+    50.91,
+    54.21
+   ],
+   "hunch": [
+    46.0,
+    49.24,
+    51.5,
+    53.77,
+    57.0
+   ]
+  },
+  {
+   "id": "homes.chatgpt.2030",
+   "family": "homes",
+   "text": "How many of 100 American adults say in 2030 that they have used ChatGPT?",
+   "kind": "range",
+   "unit": "% of adults",
+   "now": [
+    2026,
+    44.0
+   ],
+   "closes": "2030-12-31",
+   "read": "2031-12",
+   "settles": "Pew Research Center, American Trends Panel: US adults who ever use ChatGPT, or its heir under another name",
+   "second": "",
+   "how": "The number printed for 2030; if the year has several rounds, the last. If there is none for 2030, the round nearest to it, at most a year away, the later one if two are equally near; if there is none, void. A new name of the thing or small changes of wording do not void it, a question about something else does.",
+   "known": "",
+   "by": "engine of round two, started from 2026 (the app starts from 2025)",
+   "simple_by": "half the last pace goes on",
+   "scale": "odds",
+   "ours": [
+    49.55,
+    58.94,
+    63.72,
+    68.24,
+    75.85
+   ],
+   "simple": [
+    50.7,
+    60.04,
+    64.77,
+    69.22,
+    76.68
+   ],
+   "hunch": [
+    50.0,
+    57.17,
+    62.0,
+    67.21,
+    74.0
+   ]
+  },
+  {
+   "id": "homes.pay_tv.2027",
+   "family": "homes",
+   "text": "How many of 100 American homes pay for cable or satellite television in November 2027?",
+   "kind": "range",
+   "unit": "% of homes",
+   "now": [
+    2025,
+    43.0
+   ],
+   "closes": "2027-12-31",
+   "read": "2029-06",
+   "settles": "NTIA Internet Use Survey, Data Explorer, home cable TV subscription, % of households",
+   "second": "",
+   "how": "The number printed for 2027; if the year has several rounds, the last. If there is none for 2027, the round nearest to it, at most a year away, the later one if two are equally near; if there is none, void. A new name of the thing or small changes of wording do not void it, a question about something else does.",
+   "known": "",
+   "by": "engine of round two",
+   "simple_by": "half the last pace goes on",
+   "scale": "odds",
+   "ours": [
+    30.96,
+    35.5,
+    38.88,
+    42.37,
+    47.42
+   ],
+   "simple": [
+    31.21,
+    35.76,
+    39.15,
+    42.65,
+    47.71
+   ],
+   "hunch": [
+    33.5,
+    35.84,
+    37.5,
+    38.92,
+    41.0
+   ]
+  },
+  {
+   "id": "wealth.top1.2030",
+   "family": "wealth",
+   "text": "How much of all American wealth do the richest hundredth own in 2030?",
+   "kind": "range",
+   "unit": "% of all wealth",
+   "now": [
+    2026,
+    28.8
+   ],
+   "closes": "2030-12-31",
+   "read": "2031-04",
+   "settles": "Federal Reserve, Distributional Financial Accounts, net worth of the top 1% (FRED WFRBST01134), mean of the year",
+   "second": "World Inequality Database, top 1% share, by change",
+   "how": "By change: the mean of the quarters of 2030 divided by the mean of the first three quarters of 2026, both from the edition standing on the day of reading, times 28.8.",
+   "known": "The Federal Reserve set the whole line lower on 18 December 2026 (second quarter: 29.1, not 32.5). Hence by change.",
+   "by": "engine of round two, started from 2026 (the app starts from 2025)",
+   "simple_by": "half the last pace goes on",
+   "scale": "odds",
+   "ours": [
+    25.61,
+    27.36,
+    28.39,
+    29.46,
+    31.48
+   ],
+   "simple": [
+    25.67,
+    27.42,
+    28.45,
+    29.52,
+    31.54
+   ],
+   "hunch": [
+    25.8,
+    27.77,
+    29.2,
+    30.33,
+    32.0
+   ]
+  },
+  {
+   "id": "wealth.billionaires.2027",
+   "family": "wealth",
+   "text": "How many people are on the Forbes list of billionaires of 2027?",
+   "kind": "range",
+   "unit": "people",
+   "now": [
+    2026,
+    3428.0
+   ],
+   "closes": "2027-04-30",
+   "read": "2027-05",
+   "settles": "Forbes, World's Billionaires, the number stated when the yearly list comes out",
+   "second": "Hurun Global Rich List, by change",
+   "how": "The number as first printed for 2027. If there is no list for 2027, void.",
+   "known": "",
+   "by": "engine of round two, started from 2026 (the app starts from 2025)",
+   "simple_by": "the last pace goes on",
+   "scale": "log",
+   "ours": [
+    2780.0,
+    3169.0,
+    3515.0,
+    3900.0,
+    4444.0
+   ],
+   "simple": [
+    2890.0,
+    3294.0,
+    3654.0,
+    4054.0,
+    4620.0
+   ],
+   "hunch": [
+    3250.0,
+    3497.0,
+    3680.0,
+    3808.0,
+    4000.0
+   ]
+  },
+  {
+   "id": "wealth.billionaires.2030",
+   "family": "wealth",
+   "text": "How many people are on the Forbes list of billionaires of 2030?",
+   "kind": "range",
+   "unit": "people",
+   "now": [
+    2026,
+    3428.0
+   ],
+   "closes": "2030-04-30",
+   "read": "2030-05",
+   "settles": "Forbes, World's Billionaires, the number stated when the yearly list comes out",
+   "second": "Hurun Global Rich List, by change",
+   "how": "The number as first printed for 2030. If there is no list for 2030, void.",
+   "known": "",
+   "by": "engine of round two, started from 2026 (the app starts from 2025)",
+   "simple_by": "half the last pace goes on",
+   "scale": "log",
+   "ours": [
+    2569.0,
+    3169.0,
+    3811.0,
+    4582.0,
+    5652.0
+   ],
+   "simple": [
+    2626.0,
+    3239.0,
+    3895.0,
+    4684.0,
+    5777.0
+   ],
+   "hunch": [
+    3100.0,
+    3760.0,
+    4300.0,
+    4757.0,
+    5500.0
+   ]
+  },
+  {
+   "id": "power.power.USA.2030",
+   "family": "power",
+   "text": "What part of the world's power, by our count of seven levers, does the United States hold in 2030?",
+   "kind": "range",
+   "unit": "% of the world",
+   "now": [
+    2025,
+    33.1
+   ],
+   "closes": "2030-12-31",
+   "read": "2032-05",
+   "settles": "the seven shares of 2025 and of 2030, rebuilt from the newest editions of their sources by the rules written in Tools/frontier/research/moat/hegemony.json (`levers`, `how`), and their plain mean; a lever that cannot be rebuilt is left out in both years; with fewer than five it is void",
+   "second": "",
+   "how": "By change: the value of 2030 divided by the value of 2025, both from the edition standing on the day of reading, times 33.1.",
+   "known": "",
+   "by": "a share stays as it is (Tools/frontier/build_hegemony.py)",
+   "simple_by": "the last five years go on",
+   "scale": "odds",
+   "ours": [
+    29.07,
+    31.78,
+    33.1,
+    34.45,
+    37.4
+   ],
+   "simple": [
+    28.62,
+    31.31,
+    32.62,
+    33.96,
+    36.9
+   ],
+   "hunch": [
+    30.5,
+    31.96,
+    33.0,
+    34.01,
+    35.5
+   ]
+  },
+  {
+   "id": "power.power.CHN.2030",
+   "family": "power",
+   "text": "What part of the world's power, by our count of seven levers, does China hold in 2030?",
+   "kind": "range",
+   "unit": "% of the world",
+   "now": [
+    2025,
+    13.69
+   ],
+   "closes": "2030-12-31",
+   "read": "2032-05",
+   "settles": "the seven shares of 2025 and of 2030, rebuilt from the newest editions of their sources by the rules written in Tools/frontier/research/moat/hegemony.json (`levers`, `how`), and their plain mean; a lever that cannot be rebuilt is left out in both years; with fewer than five it is void",
+   "second": "",
+   "how": "By change: the value of 2030 divided by the value of 2025, both from the edition standing on the day of reading, times 13.69.",
+   "known": "",
+   "by": "a share stays as it is (Tools/frontier/build_hegemony.py)",
+   "simple_by": "the last five years go on",
+   "scale": "odds",
+   "ours": [
+    11.25,
+    12.87,
+    13.69,
+    14.57,
+    16.58
+   ],
+   "simple": [
+    11.43,
+    13.07,
+    13.91,
+    14.79,
+    16.83
+   ],
+   "hunch": [
+    13.0,
+    13.93,
+    14.6,
+    15.24,
+    16.2
+   ]
+  },
+  {
+   "id": "power.make.USA.2030",
+   "family": "power",
+   "text": "What part of all the world makes in 2030 does the United States make, at market exchange rates?",
+   "kind": "range",
+   "unit": "% of the world",
+   "now": [
+    2025,
+    25.99
+   ],
+   "closes": "2030-12-31",
+   "read": "2032-05",
+   "settles": "IMF, World Economic Outlook of April 2032, NGDPD, land / world",
+   "second": "World Bank, NY.GDP.MKTP.CD",
+   "how": "By change: the value of 2030 divided by the value of 2025, both from the edition standing on the day of reading, times 25.99.",
+   "known": "",
+   "by": "a share stays as it is (Tools/frontier/build_hegemony.py)",
+   "simple_by": "the last five years go on",
+   "scale": "odds",
+   "ours": [
+    19.29,
+    23.37,
+    25.99,
+    28.8,
+    34.04
+   ],
+   "simple": [
+    20.29,
+    24.52,
+    27.23,
+    30.11,
+    35.48
+   ],
+   "hunch": [
+    23.3,
+    24.64,
+    25.6,
+    26.57,
+    28.0
+   ]
+  },
+  {
+   "id": "power.make.CHN.2030",
+   "family": "power",
+   "text": "What part of all the world makes in 2030 does China make, at market exchange rates?",
+   "kind": "range",
+   "unit": "% of the world",
+   "now": [
+    2025,
+    16.89
+   ],
+   "closes": "2030-12-31",
+   "read": "2032-05",
+   "settles": "IMF, World Economic Outlook of April 2032, NGDPD, land / world",
+   "second": "World Bank, NY.GDP.MKTP.CD",
+   "how": "By change: the value of 2030 divided by the value of 2025, both from the edition standing on the day of reading, times 16.89.",
+   "known": "The IMF itself has 16.56 for 2025, without Hong Kong; hence by change.",
+   "by": "a share stays as it is (Tools/frontier/build_hegemony.py)",
+   "simple_by": "the last five years go on",
+   "scale": "odds",
+   "ours": [
+    12.08,
+    14.97,
+    16.89,
+    19.0,
+    23.12
+   ],
+   "simple": [
+    11.41,
+    14.17,
+    16.01,
+    18.04,
+    22.0
+   ],
+   "hunch": [
+    15.3,
+    16.51,
+    17.4,
+    18.28,
+    19.6
+   ]
+  },
+  {
+   "id": "ten.stay.2027",
+   "family": "the ten largest",
+   "text": "How many of today's ten largest firms (Apple, Alphabet, Microsoft, NVIDIA, Amazon, SpaceX, Anthropic, Broadcom, TSMC, Meta) are among the ten at the end of 2027?",
+   "kind": "range",
+   "unit": "of ten",
+   "now": [
+    2026,
+    10
+   ],
+   "closes": "2027-12-31",
+   "read": "2028-01",
+   "settles": "companiesmarketcap.com, the ten largest by market value on the last trading day of the year (each firm's table \"End of year Market Cap\"), state-owned firms included",
+   "second": "stockanalysis.com, biggest companies",
+   "how": "Count. A firm that merged counts if the merged firm carries on its accounts.",
+   "known": "Tenth place depends on the counter today: TSMC or Saudi Aramco.",
+   "by": "place, lead and years on the list (laws/engine.py, top_ten), the ten thrown one by one",
+   "simple_by": "as many as usually stay",
+   "scale": "plain",
+   "ours": [
+    6.434,
+    7.591,
+    8.362,
+    9.133,
+    10.0
+   ],
+   "simple": [
+    6.599,
+    7.756,
+    8.526,
+    9.298,
+    10.16
+   ],
+   "hunch": [
+    7.0,
+    7.826,
+    8.4,
+    9.056,
+    10.0
+   ]
+  },
+  {
+   "id": "ten.stay.2031",
+   "family": "the ten largest",
+   "text": "How many of today's ten largest firms (Apple, Alphabet, Microsoft, NVIDIA, Amazon, SpaceX, Anthropic, Broadcom, TSMC, Meta) are among the ten at the end of 2031?",
+   "kind": "range",
+   "unit": "of ten",
+   "now": [
+    2026,
+    10
+   ],
+   "closes": "2031-12-31",
+   "read": "2032-01",
+   "settles": "companiesmarketcap.com, the ten largest by market value on the last trading day of the year (each firm's table \"End of year Market Cap\"), state-owned firms included",
+   "second": "stockanalysis.com, biggest companies",
+   "how": "Count. A firm that merged counts if the merged firm carries on its accounts.",
+   "known": "",
+   "by": "place, lead and years on the list (laws/engine.py, top_ten), the ten thrown one by one",
+   "simple_by": "as many as usually stay",
+   "scale": "plain",
+   "ours": [
+    4.032,
+    5.405,
+    6.296,
+    7.225,
+    8.441
+   ],
+   "simple": [
+    4.358,
+    5.73,
+    6.622,
+    7.551,
+    8.766
+   ],
+   "hunch": [
+    4.3,
+    5.539,
+    6.4,
+    7.22,
+    8.4
+   ]
+  },
+  {
+   "id": "ten.stay.2036",
+   "family": "the ten largest",
+   "text": "How many of today's ten largest firms (Apple, Alphabet, Microsoft, NVIDIA, Amazon, SpaceX, Anthropic, Broadcom, TSMC, Meta) are among the ten at the end of 2036?",
+   "kind": "range",
+   "unit": "of ten",
+   "now": [
+    2026,
+    10
+   ],
+   "closes": "2036-12-31",
+   "read": "2037-01",
+   "settles": "companiesmarketcap.com, the ten largest by market value on the last trading day of the year (each firm's table \"End of year Market Cap\"), state-owned firms included",
+   "second": "stockanalysis.com, biggest companies",
+   "how": "Count. A firm that merged counts if the merged firm carries on its accounts.",
+   "known": "",
+   "by": "place, lead and years on the list (laws/engine.py, top_ten), the ten thrown one by one",
+   "simple_by": "as many as usually stay",
+   "scale": "plain",
+   "ours": [
+    2.252,
+    3.609,
+    4.549,
+    5.482,
+    6.964
+   ],
+   "simple": [
+    2.861,
+    4.218,
+    5.158,
+    6.091,
+    7.573
+   ],
+   "hunch": [
+    2.5,
+    3.68,
+    4.5,
+    5.361,
+    6.6
+   ]
+  },
+  {
+   "id": "ten.nvidia.2031",
+   "family": "the ten largest",
+   "text": "Is NVIDIA among the ten largest firms at the end of 2031?",
+   "kind": "chance",
+   "unit": "",
+   "now": null,
+   "closes": "2031-12-31",
+   "read": "2032-01",
+   "settles": "companiesmarketcap.com, the ten largest by market value on the last trading day of the year (each firm's table \"End of year Market Cap\"), state-owned firms included",
+   "second": "stockanalysis.com, biggest companies",
+   "how": "Yes or no. A firm that merged counts if the merged firm carries on its accounts.",
+   "known": "",
+   "by": "place, lead and years on the list (laws/engine.py, top_ten)",
+   "simple_by": "the usual share that stays five years",
+   "ours": 0.81101,
+   "simple": 0.66218,
+   "hunch": 0.82
+  },
+  {
+   "id": "ten.spacex.2031",
+   "family": "the ten largest",
+   "text": "Is SpaceX among the ten largest firms at the end of 2031?",
+   "kind": "chance",
+   "unit": "",
+   "now": null,
+   "closes": "2031-12-31",
+   "read": "2032-01",
+   "settles": "companiesmarketcap.com, the ten largest by market value on the last trading day of the year (each firm's table \"End of year Market Cap\"), state-owned firms included",
+   "second": "stockanalysis.com, biggest companies",
+   "how": "Yes or no. A firm that merged counts if the merged firm carries on its accounts.",
+   "known": "",
+   "by": "place, lead and years on the list (laws/engine.py, top_ten)",
+   "simple_by": "the usual share that stays five years",
+   "ours": 0.40637,
+   "simple": 0.66218,
+   "hunch": 0.5
+  },
+  {
+   "id": "ten.anthropic.2031",
+   "family": "the ten largest",
+   "text": "Is Anthropic among the ten largest firms at the end of 2031?",
+   "kind": "chance",
+   "unit": "",
+   "now": null,
+   "closes": "2031-12-31",
+   "read": "2032-01",
+   "settles": "companiesmarketcap.com, the ten largest by market value on the last trading day of the year (each firm's table \"End of year Market Cap\"), state-owned firms included",
+   "second": "stockanalysis.com, biggest companies",
+   "how": "Yes or no. A firm that merged counts if the merged firm carries on its accounts.",
+   "known": "",
+   "by": "place, lead and years on the list (laws/engine.py, top_ten)",
+   "simple_by": "the usual share that stays five years",
+   "ours": 0.37882,
+   "simple": 0.66218,
+   "hunch": 0.5
+  },
+  {
+   "id": "ten.tsmc.2031",
+   "family": "the ten largest",
+   "text": "Is TSMC among the ten largest firms at the end of 2031?",
+   "kind": "chance",
+   "unit": "",
+   "now": null,
+   "closes": "2031-12-31",
+   "read": "2032-01",
+   "settles": "companiesmarketcap.com, the ten largest by market value on the last trading day of the year (each firm's table \"End of year Market Cap\"), state-owned firms included",
+   "second": "stockanalysis.com, biggest companies",
+   "how": "Yes or no. A firm that merged counts if the merged firm carries on its accounts.",
+   "known": "",
+   "by": "place, lead and years on the list (laws/engine.py, top_ten)",
+   "simple_by": "the usual share that stays five years",
+   "ours": 0.368,
+   "simple": 0.66218,
+   "hunch": 0.5
+  },
+  {
+   "id": "ten.meta.2031",
+   "family": "the ten largest",
+   "text": "Is Meta among the ten largest firms at the end of 2031?",
+   "kind": "chance",
+   "unit": "",
+   "now": null,
+   "closes": "2031-12-31",
+   "read": "2032-01",
+   "settles": "companiesmarketcap.com, the ten largest by market value on the last trading day of the year (each firm's table \"End of year Market Cap\"), state-owned firms included",
+   "second": "stockanalysis.com, biggest companies",
+   "how": "Yes or no. A firm that merged counts if the merged firm carries on its accounts.",
+   "known": "",
+   "by": "place, lead and years on the list (laws/engine.py, top_ten)",
+   "simple_by": "the usual share that stays five years",
+   "ours": 0.41303,
+   "simple": 0.66218,
+   "hunch": 0.45
+  },
+  {
+   "id": "ten.newcomer.2036",
+   "family": "the ten largest",
+   "text": "Is a firm founded after 2016, other than Anthropic, among the ten largest at the end of 2036?",
+   "kind": "chance",
+   "unit": "",
+   "now": null,
+   "closes": "2036-12-31",
+   "read": "2037-01",
+   "settles": "companiesmarketcap.com, the ten largest by market value on the last trading day of the year (each firm's table \"End of year Market Cap\"), state-owned firms included",
+   "second": "stockanalysis.com, biggest companies",
+   "how": "Yes or no. The year in which the business began, not the year of a merger or a listing.",
+   "known": "",
+   "by": "judged",
+   "simple_by": "yes in 2016 and 2026, no in 1996 and 2006 (firms under twenty years old, our reading)",
+   "ours": 0.4,
+   "simple": 0.5,
+   "hunch": null
+  },
+  {
+   "id": "gone.openai.2031",
+   "family": "firms that vanish",
+   "text": "Is OpenAI gone or bought by the end of 2031?",
+   "kind": "chance",
+   "unit": "",
+   "now": null,
+   "closes": "2031-12-31",
+   "read": "2032-02",
+   "settles": "OpenAI's own announcements, or its filings with the SEC once public",
+   "second": "reports of Reuters or Bloomberg",
+   "how": "Gone or bought: another firm than on 22 December 2026 holds control, or it has merged into a firm that carries on other accounts, or it is broken up or bankrupt and no longer sells. A listing, a new name, or a sale of one part does not count.",
+   "known": "",
+   "by": "size, money coming in or going out, years of losses, moat (build_field.py)",
+   "simple_by": "firms of its size, nothing else known",
+   "ours": 0.121,
+   "simple": 0.063117,
+   "hunch": 0.08
+  },
+  {
+   "id": "gone.anthropic.2031",
+   "family": "firms that vanish",
+   "text": "Is Anthropic gone or bought by the end of 2031?",
+   "kind": "chance",
+   "unit": "",
+   "now": null,
+   "closes": "2031-12-31",
+   "read": "2032-02",
+   "settles": "SEC filings of Anthropic, PBC (CIK 2130357)",
+   "second": "reports of Reuters or Bloomberg",
+   "how": "Gone or bought: another firm than on 22 December 2026 holds control, or it has merged into a firm that carries on other accounts, or it is broken up or bankrupt and no longer sells. A listing, a new name, or a sale of one part does not count.",
+   "known": "",
+   "by": "size, money coming in or going out, years of losses, moat (build_field.py)",
+   "simple_by": "firms of its size, nothing else known",
+   "ours": 0.098,
+   "simple": 0.051129,
+   "hunch": 0.03
+  },
+  {
+   "id": "gone.coreweave.2031",
+   "family": "firms that vanish",
+   "text": "Is CoreWeave gone or bought by the end of 2031?",
+   "kind": "chance",
+   "unit": "",
+   "now": null,
+   "closes": "2031-12-31",
+   "read": "2032-02",
+   "settles": "SEC filings of CoreWeave (CIK 1769628)",
+   "second": "reports of Reuters or Bloomberg",
+   "how": "Gone or bought: another firm than on 22 December 2026 holds control, or it has merged into a firm that carries on other accounts, or it is broken up or bankrupt and no longer sells. A listing, a new name, or a sale of one part does not count.",
+   "known": "",
+   "by": "size, money coming in or going out, years of losses, moat (build_field.py)",
+   "simple_by": "firms of its size, nothing else known",
+   "ours": 0.188,
+   "simple": 0.13198,
+   "hunch": 0.35
+  },
+  {
+   "id": "gone.mistral.2031",
+   "family": "firms that vanish",
+   "text": "Is Mistral gone or bought by the end of 2031?",
+   "kind": "chance",
+   "unit": "",
+   "now": null,
+   "closes": "2031-12-31",
+   "read": "2032-02",
+   "settles": "Mistral's own announcements and the French company register",
+   "second": "reports of Reuters or Bloomberg",
+   "how": "Gone or bought: another firm than on 22 December 2026 holds control, or it has merged into a firm that carries on other accounts, or it is broken up or bankrupt and no longer sells. A listing, a new name, or a sale of one part does not count.",
+   "known": "",
+   "by": "size, money coming in or going out, years of losses, moat (build_field.py)",
+   "simple_by": "firms of its size, nothing else known",
+   "ours": 0.257,
+   "simple": 0.31503,
+   "hunch": 0.28
+  },
+  {
+   "id": "gone.intel.2031",
+   "family": "firms that vanish",
+   "text": "Is Intel gone or bought by the end of 2031?",
+   "kind": "chance",
+   "unit": "",
+   "now": null,
+   "closes": "2031-12-31",
+   "read": "2032-02",
+   "settles": "SEC filings of Intel (CIK 50863)",
+   "second": "reports of Reuters or Bloomberg",
+   "how": "Gone or bought: another firm than on 22 December 2026 holds control, or it has merged into a firm that carries on other accounts, or it is broken up or bankrupt and no longer sells. A listing, a new name, or a sale of one part does not count.",
+   "known": "",
+   "by": "size, money coming in or going out, years of losses, moat (build_field.py)",
+   "simple_by": "firms of its size, nothing else known",
+   "ours": 0.085,
+   "simple": 0.058343,
+   "hunch": 0.12
+  },
+  {
+   "id": "gone.count.2031",
+   "family": "firms that vanish",
+   "text": "How many of the 44 firms of our Tree are gone or bought by the end of 2031?",
+   "kind": "range",
+   "unit": "firms",
+   "now": [
+    2026,
+    0
+   ],
+   "closes": "2031-12-31",
+   "read": "2032-02",
+   "settles": "the filings and announcements of each: airbus, alibaba, amazon, amd, anthropic, apple, applied-materials, arm, asml, boeing, broadcom, bytedance, cargill, catl, coreweave, cxmt, deepseek, dell, eli-lilly, foxconn, google, huawei, intel, kla, lam-research, lockheed-martin, meta, micron, microsoft, mistral, naura, nvidia, openai, oracle, samsung, saudi-aramco, sk-hynix, smic, tokyo-electron, trumpf, tsmc, visa, walmart, zeiss-smt",
+   "second": "",
+   "how": "Gone or bought: another firm than on 22 December 2026 holds control, or it has merged into a firm that carries on other accounts, or it is broken up or bankrupt and no longer sells. A listing, a new name, or a sale of one part does not count. Units of a firm (Zeiss SMT) count when they change owner.",
+   "known": "",
+   "by": "the sum of the single chances",
+   "simple_by": "firms of their size, nothing else known",
+   "scale": "plain",
+   "ours": [
+    0.1396,
+    1.31,
+    2.269,
+    3.34,
+    5.11
+   ],
+   "simple": [
+    1.259,
+    2.43,
+    3.388,
+    4.459,
+    6.229
+   ],
+   "hunch": [
+    0.3,
+    1.244,
+    1.9,
+    3.007,
+    4.6
+   ]
+  },
+  {
+   "id": "kept.nvidia",
+   "family": "what giants keep",
+   "text": "How much of each hundred dollars of sales does NVIDIA keep after its running costs in the year to January 2031?",
+   "kind": "range",
+   "unit": "% of sales",
+   "now": [
+    2025,
+    60.4
+   ],
+   "closes": "2031-01-31",
+   "read": "2031-04",
+   "settles": "its yearly report (10-K)",
+   "second": "SEC data interface (XBRL)",
+   "how": "Operating income divided by sales.",
+   "known": "The four quarters to October 2026: 66.1.",
+   "by": "how margins over 30 of firms over $10bn moved in five years, 191 cases (laws.json, bases.margins)",
+   "simple_by": "it keeps what it keeps today",
+   "scale": "plain",
+   "ours": [
+    12.7,
+    49.9,
+    57.6,
+    64.0,
+    73.1
+   ],
+   "simple": [
+    15.5,
+    52.7,
+    60.4,
+    66.8,
+    75.9
+   ],
+   "hunch": [
+    30.0,
+    41.8,
+    50.0,
+    55.74,
+    64.0
+   ]
+  },
+  {
+   "id": "kept.microsoft",
+   "family": "what giants keep",
+   "text": "How much of each hundred dollars of sales does Microsoft keep after its running costs in the year to June 2031?",
+   "kind": "range",
+   "unit": "% of sales",
+   "now": [
+    2026,
+    46.8
+   ],
+   "closes": "2031-06-30",
+   "read": "2031-12",
+   "settles": "its yearly report (10-K)",
+   "second": "SEC data interface (XBRL)",
+   "how": "Operating income divided by sales.",
+   "known": "",
+   "by": "how margins over 30 of firms over $10bn moved in five years, 191 cases (laws.json, bases.margins)",
+   "simple_by": "it keeps what it keeps today",
+   "scale": "plain",
+   "ours": [
+    -0.9,
+    36.3,
+    44.0,
+    50.4,
+    59.5
+   ],
+   "simple": [
+    1.9,
+    39.1,
+    46.8,
+    53.2,
+    62.3
+   ],
+   "hunch": [
+    37.0,
+    41.42,
+    44.5,
+    46.76,
+    50.0
+   ]
+  },
+  {
+   "id": "kept.visa",
+   "family": "what giants keep",
+   "text": "How much of each hundred dollars of sales does Visa keep after its running costs in the year to September 2031?",
+   "kind": "range",
+   "unit": "% of sales",
+   "now": [
+    2026,
+    61.2
+   ],
+   "closes": "2031-09-30",
+   "read": "2031-12",
+   "settles": "its yearly report (10-K)",
+   "second": "SEC data interface (XBRL)",
+   "how": "Operating income divided by sales.",
+   "known": "",
+   "by": "how margins over 30 of firms over $10bn moved in five years, 191 cases (laws.json, bases.margins)",
+   "simple_by": "it keeps what it keeps today",
+   "scale": "plain",
+   "ours": [
+    13.5,
+    50.7,
+    58.4,
+    64.8,
+    73.9
+   ],
+   "simple": [
+    16.3,
+    53.5,
+    61.2,
+    67.6,
+    76.7
+   ],
+   "hunch": [
+    50.0,
+    56.49,
+    61.0,
+    63.46,
+    67.0
+   ]
+  },
+  {
+   "id": "kept.tsmc",
+   "family": "what giants keep",
+   "text": "How much of each hundred dollars of sales does TSMC keep after its running costs in 2030?",
+   "kind": "range",
+   "unit": "% of sales",
+   "now": [
+    2025,
+    50.8
+   ],
+   "closes": "2030-12-31",
+   "read": "2031-04",
+   "settles": "its yearly report (20-F, IFRS)",
+   "second": "SEC data interface (XBRL)",
+   "how": "Operating income divided by sales.",
+   "known": "The four quarters to September 2026: 58.",
+   "by": "how margins over 30 of firms over $10bn moved in five years, 191 cases (laws.json, bases.margins)",
+   "simple_by": "it keeps what it keeps today",
+   "scale": "plain",
+   "ours": [
+    3.1,
+    40.3,
+    48.0,
+    54.4,
+    63.5
+   ],
+   "simple": [
+    5.9,
+    43.1,
+    50.8,
+    57.2,
+    66.3
+   ],
+   "hunch": [
+    40.0,
+    46.49,
+    51.0,
+    54.28,
+    59.0
+   ]
+  },
+  {
+   "id": "kept.meta",
+   "family": "what giants keep",
+   "text": "How much of each hundred dollars of sales does Meta keep after its running costs in 2030?",
+   "kind": "range",
+   "unit": "% of sales",
+   "now": [
+    2025,
+    41.4
+   ],
+   "closes": "2030-12-31",
+   "read": "2031-04",
+   "settles": "its yearly report (10-K)",
+   "second": "SEC data interface (XBRL)",
+   "how": "Operating income divided by sales.",
+   "known": "The four quarters to September 2026: 32.9.",
+   "by": "how margins over 30 of firms over $10bn moved in five years, 191 cases (laws.json, bases.margins)",
+   "simple_by": "it keeps what it keeps today",
+   "scale": "plain",
+   "ours": [
+    -6.3,
+    30.9,
+    38.6,
+    45.0,
+    54.1
+   ],
+   "simple": [
+    -3.5,
+    33.7,
+    41.4,
+    47.8,
+    56.9
+   ],
+   "hunch": [
+    20.0,
+    27.67,
+    33.0,
+    37.1,
+    43.0
+   ]
+  },
+  {
+   "id": "sales.nvidia.2032",
+   "family": "what giants keep",
+   "text": "How many times as large are NVIDIA's sales in the year to January 2032 as in the year to January 2027, after rising prices?",
+   "kind": "range",
+   "unit": "times",
+   "now": [
+    2027,
+    1
+   ],
+   "closes": "2032-01-31",
+   "read": "2032-04",
+   "settles": "NVIDIA, 10-K; US consumer prices (CPI-U)",
+   "second": "",
+   "how": "Sales divided by sales, divided by the rise of the mean of the consumer prices of the twelve months.",
+   "known": "",
+   "by": "firms over $10bn that had just grown by more than 30% (laws.json, bases.firms.afterGrowth)",
+   "simple_by": "firms of its size, nothing else known",
+   "scale": "log",
+   "ours": [
+    0.43,
+    0.93,
+    1.18,
+    1.73,
+    4.47
+   ],
+   "simple": [
+    0.3826,
+    0.8275,
+    1.05,
+    1.539,
+    3.978
+   ],
+   "hunch": [
+    0.6,
+    1.03,
+    1.5,
+    1.938,
+    2.8
+   ]
+  },
+  {
+   "id": "hold.asml.2031",
+   "family": "holds",
+   "text": "Has ASML lost at least half of its lead in the machines that print chips with extreme light by the end of 2031? Today 100 of 100 against 0 (nobody).",
+   "kind": "chance",
+   "unit": "",
+   "now": [
+    2026,
+    100
+   ],
+   "closes": "2031-12-31",
+   "read": "2032-07",
+   "settles": "the yearly report of ASML and the reports of any rival; counted are scanners delivered to factories that make chips for sale",
+   "second": "",
+   "how": "Yes if, in the figures named under `settles`, the lead (its share minus that of the strongest rival, whoever that is then; where `settles` names the rival or the measure, that one) is less than half of today's 100 points, or gone. If the source has ended, the next best count of the same thing; if there is none, void.",
+   "known": "",
+   "by": "the judged years of its moat, 18.2, read as a time in which half of a lead is gone (rule R3)",
+   "simple_by": "the same chance for all seventeen, the mean of ours: so only their order is tested here, their height in hold.count.2028",
+   "ours": 0.17339,
+   "simple": 0.42475,
+   "hunch": 0.03
+  },
+  {
+   "id": "hold.google.2031",
+   "family": "holds",
+   "text": "Has Google lost at least half of its lead in web searches by the end of 2031? Today 91.08 of 100 against 4.68 (Bing).",
+   "kind": "chance",
+   "unit": "",
+   "now": [
+    2026,
+    86.4
+   ],
+   "closes": "2031-12-31",
+   "read": "2032-07",
+   "settles": "StatCounter Global Stats, November 2031, worldwide: search engines, all platforms",
+   "second": "",
+   "how": "Yes if, in the figures named under `settles`, the lead (its share minus that of the strongest rival, whoever that is then; where `settles` names the rival or the measure, that one) is less than half of today's 86.4 points, or gone. If the source has ended, the next best count of the same thing; if there is none, void.",
+   "known": "",
+   "by": "the judged years of its moat, 11.9, read as a time in which half of a lead is gone (rule R3)",
+   "simple_by": "the same chance for all seventeen, the mean of ours: so only their order is tested here, their height in hold.count.2028",
+   "ours": 0.25266,
+   "simple": 0.42475,
+   "hunch": 0.15
+  },
+  {
+   "id": "hold.airbus.2031",
+   "family": "holds",
+   "text": "Has Airbus lost at least half of its lead in the big jets that Airbus and Boeing deliver by the end of 2031? In 2025 56.9 of 100 against 43.1 (Boeing).",
+   "kind": "chance",
+   "unit": "",
+   "now": [
+    2025,
+    13.8
+   ],
+   "closes": "2031-12-31",
+   "read": "2032-07",
+   "settles": "Airbus and Boeing, deliveries of the whole year 2031",
+   "second": "",
+   "how": "Yes if, in the figures named under `settles`, the lead (its share minus that of the strongest rival, whoever that is then; where `settles` names the rival or the measure, that one) is less than half of today's 13.8 points, or gone. If the source has ended, the next best count of the same thing; if there is none, void.",
+   "known": "January to November 2026: 55.5 against 44.5.",
+   "by": "the judged years of its moat, 11.7, read as a time in which half of a lead is gone (rule R3)",
+   "simple_by": "the same chance for all seventeen, the mean of ours: so only their order is tested here, their height in hold.count.2028",
+   "ours": 0.25637,
+   "simple": 0.42475,
+   "hunch": 0.5
+  },
+  {
+   "id": "hold.tsmc.2031",
+   "family": "holds",
+   "text": "Has TSMC lost at least half of its lead in chips made to order by the end of 2031? Today 74 of 100 against 5.4 (Samsung).",
+   "kind": "chance",
+   "unit": "",
+   "now": [
+    2026,
+    68.6
+   ],
+   "closes": "2031-12-31",
+   "read": "2032-07",
+   "settles": "TrendForce, first release for the third quarter of 2031: foundries, share of revenue",
+   "second": "",
+   "how": "Yes if, in the figures named under `settles`, the lead (its share minus that of the strongest rival, whoever that is then; where `settles` names the rival or the measure, that one) is less than half of today's 68.6 points, or gone. If the source has ended, the next best count of the same thing; if there is none, void.",
+   "known": "",
+   "by": "the judged years of its moat, 11.4, read as a time in which half of a lead is gone (rule R3)",
+   "simple_by": "the same chance for all seventeen, the mean of ours: so only their order is tested here, their height in hold.count.2028",
+   "ours": 0.26215,
+   "simple": 0.42475,
+   "hunch": 0.07
+  },
+  {
+   "id": "hold.arm.2031",
+   "family": "holds",
+   "text": "Has Arm lost at least half of its lead in the main chips of smartphones by the end of 2031? Today 99 of 100 against 1 (any other kind).",
+   "kind": "chance",
+   "unit": "",
+   "now": [
+    2026,
+    98
+   ],
+   "closes": "2031-12-31",
+   "read": "2032-07",
+   "settles": "the yearly report of Arm for the year to March 2032; if it is silent, any counter of phone processors by kind",
+   "second": "",
+   "how": "Yes if, in the figures named under `settles`, the lead (its share minus that of the strongest rival, whoever that is then; where `settles` names the rival or the measure, that one) is less than half of today's 98 points, or gone. If the source has ended, the next best count of the same thing; if there is none, void.",
+   "known": "Arm's own count.",
+   "by": "the judged years of its moat, 10.4, read as a time in which half of a lead is gone (rule R3)",
+   "simple_by": "the same chance for all seventeen, the mean of ours: so only their order is tested here, their height in hold.count.2028",
+   "ours": 0.2834,
+   "simple": 0.42475,
+   "hunch": 0.03
+  },
+  {
+   "id": "hold.microsoft.2031",
+   "family": "holds",
+   "text": "Has Microsoft lost at least half of its lead in desktop computers by the end of 2031? Today 76 of 100 against 16.1 (Apple).",
+   "kind": "chance",
+   "unit": "",
+   "now": [
+    2026,
+    59.9
+   ],
+   "closes": "2031-12-31",
+   "read": "2032-07",
+   "settles": "StatCounter Global Stats, November 2031, worldwide: desktop operating systems, Windows against OS X and macOS added together",
+   "second": "",
+   "how": "Yes if, in the figures named under `settles`, the lead (its share minus that of the strongest rival, whoever that is then; where `settles` names the rival or the measure, that one) is less than half of today's 59.9 points, or gone. If the source has ended, the next best count of the same thing; if there is none, void.",
+   "known": "",
+   "by": "the judged years of its moat, 9.7, read as a time in which half of a lead is gone (rule R3)",
+   "simple_by": "the same chance for all seventeen, the mean of ours: so only their order is tested here, their height in hold.count.2028",
+   "ours": 0.30043,
+   "simple": 0.42475,
+   "hunch": 0.12
+  },
+  {
+   "id": "hold.visa.2031",
+   "family": "holds",
+   "text": "Has Visa lost at least half of its lead in card purchases on the worldwide networks by the end of 2031? In 2025 40.76 of 100 against 25.37 (Mastercard).",
+   "kind": "chance",
+   "unit": "",
+   "now": [
+    2025,
+    15.39
+   ],
+   "closes": "2031-12-31",
+   "read": "2032-07",
+   "settles": "Nilson Report of June 2032, purchase transactions of 2031: Visa's share, and Mastercard's own count divided by the same total; the rival is Mastercard, UnionPay is left out then as today",
+   "second": "",
+   "how": "Yes if, in the figures named under `settles`, the lead (its share minus that of the strongest rival, whoever that is then; where `settles` names the rival or the measure, that one) is less than half of today's 15.39 points, or gone. If the source has ended, the next best count of the same thing; if there is none, void.",
+   "known": "UnionPay may be second; its number is not free to read. The free page breaks off before it says of what 40.76 is the share; we take it for purchases.",
+   "by": "the judged years of its moat, 8.8, read as a time in which half of a lead is gone (rule R3)",
+   "simple_by": "the same chance for all seventeen, the mean of ours: so only their order is tested here, their height in hold.count.2028",
+   "ours": 0.32553,
+   "simple": 0.42475,
+   "hunch": 0.15
+  },
+  {
+   "id": "hold.spacex.2031",
+   "family": "holds",
+   "text": "Has SpaceX lost at least half of its lead in the mass put into orbit by the end of 2031? In 2025 80 of 100 against 9.7 (China's state rockets).",
+   "kind": "chance",
+   "unit": "",
+   "now": [
+    2025,
+    70.3
+   ],
+   "closes": "2031-12-31",
+   "read": "2032-07",
+   "settles": "BryceTech, orbital launches in 2031, mass by provider; SpaceX's yearly report",
+   "second": "",
+   "how": "Yes if, in the figures named under `settles`, the lead (its share minus that of the strongest rival, whoever that is then; where `settles` names the rival or the measure, that one) is less than half of today's 70.3 points, or gone. If the source has ended, the next best count of the same thing; if there is none, void.",
+   "known": "80 is a floor told by the firm; another counter has 77 for 2026 so far.",
+   "by": "the judged years of its moat, 8.5, read as a time in which half of a lead is gone (rule R3)",
+   "simple_by": "the same chance for all seventeen, the mean of ours: so only their order is tested here, their height in hold.count.2028",
+   "ours": 0.33484,
+   "simple": 0.42475,
+   "hunch": 0.2
+  },
+  {
+   "id": "hold.nvidia.2031",
+   "family": "holds",
+   "text": "Has NVIDIA lost at least half of its lead in AI computing power sold by the end of 2031? Today 63 of 100 against 25 (Google).",
+   "kind": "chance",
+   "unit": "",
+   "now": [
+    2026,
+    38
+   ],
+   "closes": "2031-12-31",
+   "read": "2032-07",
+   "settles": "Epoch AI, AI chip market share by designer, third quarter of 2031 as shown on the day of reading",
+   "second": "",
+   "how": "Yes if, in the figures named under `settles`, the lead (its share minus that of the strongest rival, whoever that is then; where `settles` names the rival or the measure, that one) is less than half of today's 38 points, or gone. If the source has ended, the next best count of the same thing; if there is none, void.",
+   "known": "An estimate, not a count.",
+   "by": "the judged years of its moat, 8.2, read as a time in which half of a lead is gone (rule R3)",
+   "simple_by": "the same chance for all seventeen, the mean of ours: so only their order is tested here, their height in hold.count.2028",
+   "ours": 0.34469,
+   "simple": 0.42475,
+   "hunch": 0.5
+  },
+  {
+   "id": "hold.catl.2031",
+   "family": "holds",
+   "text": "Has CATL lost at least half of its lead in the world's electric car batteries by the end of 2031? Today 38.4 of 100 against 15.6 (BYD).",
+   "kind": "chance",
+   "unit": "",
+   "now": [
+    2026,
+    22.8
+   ],
+   "closes": "2031-12-31",
+   "read": "2032-07",
+   "settles": "SNE Research, January to October 2031",
+   "second": "",
+   "how": "Yes if, in the figures named under `settles`, the lead (its share minus that of the strongest rival, whoever that is then; where `settles` names the rival or the measure, that one) is less than half of today's 22.8 points, or gone. If the source has ended, the next best count of the same thing; if there is none, void.",
+   "known": "",
+   "by": "the judged years of its moat, 6.8, read as a time in which half of a lead is gone (rule R3)",
+   "simple_by": "the same chance for all seventeen, the mean of ours: so only their order is tested here, their height in hold.count.2028",
+   "ours": 0.3993,
+   "simple": 0.42475,
+   "hunch": 0.3
+  },
+  {
+   "id": "hold.samsung.2031",
+   "family": "holds",
+   "text": "Has Samsung lost at least half of its lead in main memory by the end of 2031? Today 37.8 of 100 against 28.7 (SK hynix).",
+   "kind": "chance",
+   "unit": "",
+   "now": [
+    2026,
+    9.1
+   ],
+   "closes": "2031-12-31",
+   "read": "2032-07",
+   "settles": "TrendForce, first release for the third quarter of 2031: DRAM, share of revenue",
+   "second": "",
+   "how": "Yes if, in the figures named under `settles`, the lead (its share minus that of the strongest rival, whoever that is then; where `settles` names the rival or the measure, that one) is less than half of today's 9.1 points, or gone. If the source has ended, the next best count of the same thing; if there is none, void.",
+   "known": "",
+   "by": "the judged years of its moat, 6.2, read as a time in which half of a lead is gone (rule R3)",
+   "simple_by": "the same chance for all seventeen, the mean of ours: so only their order is tested here, their height in hold.count.2028",
+   "ours": 0.42821,
+   "simple": 0.42475,
+   "hunch": 0.6
+  },
+  {
+   "id": "hold.amazon.2031",
+   "family": "holds",
+   "text": "Has Amazon lost at least half of its lead in rented computers by the end of 2031? Today 26 of 100 against 19 (Microsoft).",
+   "kind": "chance",
+   "unit": "",
+   "now": [
+    2026,
+    7
+   ],
+   "closes": "2031-12-31",
+   "read": "2032-07",
+   "settles": "Synergy Research, cloud infrastructure services, third quarter of 2031",
+   "second": "",
+   "how": "Yes if, in the figures named under `settles`, the lead (its share minus that of the strongest rival, whoever that is then; where `settles` names the rival or the measure, that one) is less than half of today's 7 points, or gone. If the source has ended, the next best count of the same thing; if there is none, void.",
+   "known": "Whole points only.",
+   "by": "the judged years of its moat, 5.6, read as a time in which half of a lead is gone (rule R3)",
+   "simple_by": "the same chance for all seventeen, the mean of ours: so only their order is tested here, their height in hold.count.2028",
+   "ours": 0.46145,
+   "simple": 0.42475,
+   "hunch": 0.65
+  },
+  {
+   "id": "hold.eli-lilly.2031",
+   "family": "holds",
+   "text": "Has Eli Lilly lost at least half of its lead in American prescriptions against obesity by the end of 2031? Today 60 of 100 against 40 (Novo Nordisk).",
+   "kind": "chance",
+   "unit": "",
+   "now": [
+    2026,
+    20
+   ],
+   "closes": "2031-12-31",
+   "read": "2032-07",
+   "settles": "Eli Lilly's report on the third quarter of 2031, its share of all American prescriptions of these drugs (incretins) against obesity, a share told in words taken as its number; all the rest counts as the rival, as today; Novo Nordisk's report only if it gives the same measure",
+   "second": "",
+   "how": "Yes if, in the figures named under `settles`, the lead (its share minus that of the strongest rival, whoever that is then; where `settles` names the rival or the measure, that one) is less than half of today's 20 points, or gone. If the source has ended, the next best count of the same thing; if there is none, void.",
+   "known": "The rest is counted as Novo Nordisk's.",
+   "by": "the judged years of its moat, 5.4, read as a time in which half of a lead is gone (rule R3)",
+   "simple_by": "the same chance for all seventeen, the mean of ours: so only their order is tested here, their height in hold.count.2028",
+   "ours": 0.47366,
+   "simple": 0.42475,
+   "hunch": 0.55
+  },
+  {
+   "id": "hold.intel.2031",
+   "family": "holds",
+   "text": "Has Intel lost at least half of its lead in x86 server chips by the end of 2031? Today 64.5 of 100 against 35.5 (AMD).",
+   "kind": "chance",
+   "unit": "",
+   "now": [
+    2026,
+    29.0
+   ],
+   "closes": "2031-12-31",
+   "read": "2032-07",
+   "settles": "Mercury Research, third quarter of 2031, all x86 server processors, units (the headline count, not Xeon SP and EPYC alone), as carried by the trade press",
+   "second": "",
+   "how": "Yes if, in the figures named under `settles`, the lead (its share minus that of the strongest rival, whoever that is then; where `settles` names the rival or the measure, that one) is less than half of today's 29 points, or gone. If the source has ended, the next best count of the same thing; if there is none, void.",
+   "known": "",
+   "by": "the judged years of its moat, 4.1, read as a time in which half of a lead is gone (rule R3)",
+   "simple_by": "the same chance for all seventeen, the mean of ours: so only their order is tested here, their height in hold.count.2028",
+   "ours": 0.57057,
+   "simple": 0.42475,
+   "hunch": 0.8
+  },
+  {
+   "id": "hold.sk-hynix.2031",
+   "family": "holds",
+   "text": "Has SK hynix lost at least half of its lead in stacked memory for AI chips by the end of 2031? Today 44 of 100 against 35 (Samsung).",
+   "kind": "chance",
+   "unit": "",
+   "now": [
+    2026,
+    9
+   ],
+   "closes": "2031-12-31",
+   "read": "2032-07",
+   "settles": "Counterpoint Research, HBM revenue, third quarter of 2031, first release",
+   "second": "",
+   "how": "Yes if, in the figures named under `settles`, the lead (its share minus that of the strongest rival, whoever that is then; where `settles` names the rival or the measure, that one) is less than half of today's 9 points, or gone. If the source has ended, the next best count of the same thing; if there is none, void.",
+   "known": "Another counter thinks Samsung already leads.",
+   "by": "the judged years of its moat, 3.9, read as a time in which half of a lead is gone (rule R3)",
+   "simple_by": "the same chance for all seventeen, the mean of ours: so only their order is tested here, their height in hold.count.2028",
+   "ours": 0.58879,
+   "simple": 0.42475,
+   "hunch": 0.65
+  },
+  {
+   "id": "hold.openai.2031",
+   "family": "holds",
+   "text": "Has OpenAI lost at least half of its lead in visits to AI chat sites by the end of 2031? Today 55.6 of 100 against 23.6 (Google).",
+   "kind": "chance",
+   "unit": "",
+   "now": [
+    2026,
+    32.0
+   ],
+   "closes": "2031-12-31",
+   "read": "2032-07",
+   "settles": "the first shares of visits to AI chat sites that Similarweb gives for November 2031; if none, its visits to chatgpt.com and gemini.google.com, their difference as a part of their sum (today 40 of 100; lost if under 20)",
+   "second": "",
+   "how": "Yes if, in the figures named under `settles`, the lead (its share minus that of the strongest rival, whoever that is then; where `settles` names the rival or the measure, that one) is less than half of today's 32 points, or gone. If the source has ended, the next best count of the same thing; if there is none, void.",
+   "known": "",
+   "by": "the judged years of its moat, 2.1, read as a time in which half of a lead is gone (rule R3)",
+   "simple_by": "the same chance for all seventeen, the mean of ours: so only their order is tested here, their height in hold.count.2028",
+   "ours": 0.80802,
+   "simple": 0.42475,
+   "hunch": 0.8
+  },
+  {
+   "id": "hold.anthropic.2031",
+   "family": "holds",
+   "text": "Has Anthropic lost at least half of its lead in what firms pay for AI models by the end of 2031? Today 55 of 100 against 31 (OpenAI).",
+   "kind": "chance",
+   "unit": "",
+   "now": [
+    2026,
+    24
+   ],
+   "closes": "2031-12-31",
+   "read": "2032-07",
+   "settles": "Menlo Ventures, State of Enterprise AI 2031, or its heir",
+   "second": "",
+   "how": "Yes if, in the figures named under `settles`, the lead (its share minus that of the strongest rival, whoever that is then; where `settles` names the rival or the measure, that one) is less than half of today's 24 points, or gone. If the source has ended, the next best count of the same thing; if there is none, void.",
+   "known": "Counted by one of its investors.",
+   "by": "the judged years of its moat, 1.1, read as a time in which half of a lead is gone (rule R3)",
+   "simple_by": "the same chance for all seventeen, the mean of ours: so only their order is tested here, their height in hold.count.2028",
+   "ours": 0.95718,
+   "simple": 0.42475,
+   "hunch": 0.75
+  },
+  {
+   "id": "hold.count.2028",
+   "family": "holds",
+   "text": "How many of the seventeen leads asked about in the questions hold.*.2031 have lost at least half by the end of 2028?",
+   "kind": "range",
+   "unit": "of seventeen",
+   "now": [
+    2026,
+    0
+   ],
+   "closes": "2028-12-31",
+   "read": "2029-07",
+   "settles": "the seventeen sources, for 2028",
+   "second": "",
+   "how": "Count the holds of which this is true: in the same figures three years earlier than those named there the lead is less than half of today's, by the rule and the numbers given in each question on 2031, or gone. If fewer than twelve can be read, void; if one to five cannot, their number is filled up in proportion.",
+   "known": "",
+   "by": "the judged years of the moats",
+   "simple_by": "one in four (our estimate)",
+   "scale": "plain",
+   "ours": [
+    1.216,
+    2.616,
+    3.661,
+    4.797,
+    6.456
+   ],
+   "simple": [
+    1.805,
+    3.204,
+    4.25,
+    5.385,
+    7.044
+   ],
+   "hunch": [
+    2.0,
+    3.77,
+    5.0,
+    6.435,
+    8.5
+   ]
+  },
+  {
+   "id": "recession.2027",
+   "family": "hard times",
+   "text": "Is any month from December 2026 to November 2027 a month of recession in the United States?",
+   "kind": "chance",
+   "unit": "",
+   "now": null,
+   "closes": "2027-11-30",
+   "read": "2029-06",
+   "settles": "National Bureau of Economic Research, Business Cycle Dating Committee",
+   "second": "FRED, USREC",
+   "how": "Yes if the committee has dated a recession that covers one of these months; it runs from the month after the peak to the month of the trough, as in USREC. If it has said nothing by the day of reading, no.",
+   "known": "",
+   "by": "long against short loans, and people without work",
+   "simple_by": "as often as in the past",
+   "ours": 0.18,
+   "simple": 0.16,
+   "hunch": 0.24
+  },
+  {
+   "id": "recession.2028",
+   "family": "hard times",
+   "text": "Is any month from December 2026 to November 2028 a month of recession in the United States?",
+   "kind": "chance",
+   "unit": "",
+   "now": null,
+   "closes": "2028-11-30",
+   "read": "2030-06",
+   "settles": "National Bureau of Economic Research, Business Cycle Dating Committee",
+   "second": "FRED, USREC",
+   "how": "Yes if the committee has dated a recession that covers one of these months; it runs from the month after the peak to the month of the trough, as in USREC. If it has said nothing by the day of reading, no.",
+   "known": "",
+   "by": "long against short loans, and people without work",
+   "simple_by": "as often as in the past",
+   "ours": 0.38,
+   "simple": 0.31,
+   "hunch": 0.4
+  },
+  {
+   "id": "shares.fall.2029",
+   "family": "hard times",
+   "text": "Do US shares, with dividends and after rising prices, stand 30% or more below January 2026 in any month from February 2026 to January 2029?",
+   "kind": "chance",
+   "unit": "",
+   "now": null,
+   "closes": "2029-01-31",
+   "read": "2029-04",
+   "settles": "Robert Shiller, ie_data.xls: real total return of US shares, monthly",
+   "second": "S&P 500 with dividends, divided by US consumer prices",
+   "how": "Yes if the lowest month is at or under 70% of January 2026.",
+   "known": "",
+   "by": "how dear shares are, and how they rose",
+   "simple_by": "as often as in the past",
+   "ours": 0.26,
+   "simple": 0.13,
+   "hunch": 0.2
+  },
+  {
+   "id": "shares.fall.2031",
+   "family": "hard times",
+   "text": "Do US shares, with dividends and after rising prices, stand 30% or more below January 2026 in any month from February 2026 to January 2031?",
+   "kind": "chance",
+   "unit": "",
+   "now": null,
+   "closes": "2031-01-31",
+   "read": "2031-04",
+   "settles": "Robert Shiller, ie_data.xls: real total return of US shares, monthly",
+   "second": "S&P 500 with dividends, divided by US consumer prices",
+   "how": "Yes if the lowest month is at or under 70% of January 2026.",
+   "known": "",
+   "by": "how dear shares are, and how they rose",
+   "simple_by": "as often as in the past",
+   "ours": 0.33,
+   "simple": 0.18,
+   "hunch": 0.32
+  },
+  {
+   "id": "shares.fall.2036",
+   "family": "hard times",
+   "text": "Do US shares, with dividends and after rising prices, stand 30% or more below January 2026 in any month from February 2026 to January 2036?",
+   "kind": "chance",
+   "unit": "",
+   "now": null,
+   "closes": "2036-01-31",
+   "read": "2036-04",
+   "settles": "Robert Shiller, ie_data.xls: real total return of US shares, monthly",
+   "second": "S&P 500 with dividends, divided by US consumer prices",
+   "how": "Yes if the lowest month is at or under 70% of January 2026.",
+   "known": "",
+   "by": "how dear shares are, and how they rose",
+   "simple_by": "as often as in the past",
+   "ours": 0.45,
+   "simple": 0.29,
+   "hunch": 0.5
+  },
+  {
+   "id": "shares.gain.2036",
+   "family": "hard times",
+   "text": "How much do US shares gain a year from January 2026 to January 2036, with dividends and after rising prices?",
+   "kind": "range",
+   "unit": "% a year",
+   "now": [
+    2026,
+    12.01
+   ],
+   "closes": "2036-01-31",
+   "read": "2036-04",
+   "settles": "Robert Shiller, ie_data.xls: real total return of US shares, monthly",
+   "second": "",
+   "how": "The yearly gain that leads from the first to the last month.",
+   "known": "Today: the gain a year of the last ten years.",
+   "by": "the usual gain, less when shares are dear",
+   "simple_by": "the average of the past",
+   "scale": "plain",
+   "ours": [
+    -4.306,
+    1.025,
+    4.73,
+    8.698,
+    14.41
+   ],
+   "simple": [
+    -1.956,
+    3.375,
+    7.08,
+    11.05,
+    16.76
+   ],
+   "hunch": [
+    -3.0,
+    1.012,
+    3.8,
+    6.342,
+    10.0
+   ]
+  },
+  {
+   "id": "push.plug-cars.2030",
+   "family": "pushes",
+   "text": "How many of 100 new cars sold in the world in 2030 have a plug?",
+   "kind": "range",
+   "unit": "% of new cars",
+   "now": [
+    2025,
+    25
+   ],
+   "closes": "2030-12-31",
+   "read": "2031-07",
+   "settles": "IEA, Global EV Outlook 2031: share of electric cars (battery and plug-in hybrid) in sales",
+   "second": "EV Volumes or Rho Motion",
+   "how": "The number as first printed for 2030.",
+   "known": "First half of 2026: 24; the IEA expects 29 for the year.",
+   "by": "judged",
+   "simple_by": "the last pace goes on (22 in 2024, 25 in 2025)",
+   "scale": "odds",
+   "ours": [
+    32.0,
+    38.33,
+    43.0,
+    48.32,
+    56.0
+   ],
+   "simple": [
+    29.37,
+    35.46,
+    40.0,
+    45.24,
+    52.94
+   ],
+   "hunch": null
+  },
+  {
+   "id": "push.slimming.2027",
+   "family": "pushes",
+   "text": "How many of 100 American adults say in 2027 that they take a slimming drug?",
+   "kind": "range",
+   "unit": "% of adults",
+   "now": [
+    2026,
+    11
+   ],
+   "closes": "2027-12-31",
+   "read": "2028-02",
+   "settles": "Gallup, National Health and Well-Being Index: currently taking it for weight loss",
+   "second": "if Gallup publishes none in 2027: KFF Health Tracking Poll, its last share of 2027 divided by 12, times 11",
+   "how": "The number as first published in the last release of 2027.",
+   "known": "Gallup set its earlier numbers lower in September 2026.",
+   "by": "judged",
+   "simple_by": "nothing changes",
+   "scale": "odds",
+   "ours": [
+    10.0,
+    11.85,
+    13.3,
+    14.91,
+    17.5
+   ],
+   "simple": [
+    8.217,
+    9.77,
+    11.0,
+    12.37,
+    14.6
+   ],
+   "hunch": null
+  },
+  {
+   "id": "push.tariff.2027",
+   "family": "pushes",
+   "text": "How much customs duty does the United States take on each hundred dollars of imports in 2027?",
+   "kind": "range",
+   "unit": "% of imports",
+   "now": [
+    2026,
+    7.07
+   ],
+   "closes": "2027-12-31",
+   "read": "2028-03",
+   "settles": "US Treasury, monthly statement, gross customs receipts; Census, imports for consumption",
+   "second": "Yale Budget Lab, the same ratio",
+   "how": "Receipts of the twelve months January to December 2027 divided by imports of goods in the same months, before refunds.",
+   "known": "",
+   "by": "judged",
+   "simple_by": "nothing changes since August 2026",
+   "scale": "log",
+   "ours": [
+    5.0,
+    6.401,
+    7.6,
+    8.844,
+    11.0
+   ],
+   "simple": [
+    4.651,
+    5.955,
+    7.07,
+    8.227,
+    10.23
+   ],
+   "hunch": null
+  },
+  {
+   "id": "push.oil-price.2027",
+   "family": "pushes",
+   "text": "What does a barrel of Brent oil cost on average in 2027?",
+   "kind": "range",
+   "unit": "dollars",
+   "now": [
+    2026,
+    92.01
+   ],
+   "closes": "2027-12-31",
+   "read": "2028-01",
+   "settles": "US Energy Information Administration, Brent spot price, mean of the twelve months (FRED MCOILBRENTEU)",
+   "second": "World Bank Pink Sheet",
+   "how": "As printed.",
+   "known": "",
+   "by": "judged",
+   "simple_by": "the price of 21 December 2026",
+   "scale": "log",
+   "ours": [
+    56.0,
+    69.11,
+    80.0,
+    93.17,
+    116.0
+   ],
+   "simple": [
+    64.41,
+    79.49,
+    92.01,
+    107.2,
+    133.4
+   ],
+   "hunch": null
+  },
+  {
+   "id": "push.hormuz.2027",
+   "family": "pushes",
+   "text": "How much oil passes the Strait of Hormuz each day in November 2027?",
+   "kind": "range",
+   "unit": "million barrels a day",
+   "now": [
+    2026,
+    11.8
+   ],
+   "closes": "2027-11-30",
+   "read": "2028-02",
+   "settles": "IEA, Oil Market Report of December 2027; that of January 2028 only if the first gives no number for November",
+   "second": "EIA, Short-Term Energy Outlook, fourth quarter of 2027",
+   "how": "Crude and products, as printed. Before the war about 20.",
+   "known": "",
+   "by": "judged",
+   "simple_by": "nothing changes",
+   "scale": "plain",
+   "ours": [
+    6.0,
+    11.9,
+    16.0,
+    18.05,
+    21.0
+   ],
+   "simple": [
+    1.8,
+    7.699,
+    11.8,
+    13.85,
+    16.8
+   ],
+   "hunch": null
+  },
+  {
+   "id": "push.arms.2026",
+   "family": "pushes",
+   "text": "How much more does the world spend on arms in 2026 than in 2025, after rising prices?",
+   "kind": "range",
+   "unit": "%",
+   "now": [
+    2025,
+    2.9
+   ],
+   "closes": "2026-12-31",
+   "read": "2027-05",
+   "settles": "SIPRI, Trends in World Military Expenditure 2026 (April 2027)",
+   "second": "IISS Military Balance",
+   "how": "The change as first printed.",
+   "known": "",
+   "by": "judged",
+   "simple_by": "as much more as the year before",
+   "scale": "plain",
+   "ours": [
+    2.0,
+    4.537,
+    6.3,
+    8.637,
+    12.0
+   ],
+   "simple": [
+    -1.4,
+    1.137,
+    2.9,
+    5.237,
+    8.6
+   ],
+   "hunch": null
+  },
+  {
+   "id": "push.capex.2027",
+   "family": "pushes",
+   "text": "How much do Amazon, Alphabet, Meta and Microsoft together pay for buildings and machines in 2027?",
+   "kind": "range",
+   "unit": "billion dollars",
+   "now": [
+    2025,
+    378.5
+   ],
+   "closes": "2027-12-31",
+   "read": "2028-02",
+   "settles": "their reports: purchases of property and equipment (Amazon gross; Meta with finance leases, as it prints them; Microsoft its additions to property and equipment paid in cash, the four quarters from January to December)",
+   "second": "",
+   "how": "The sum.",
+   "known": "Amazon and Alphabet said they will pay more in 2027 than in 2026; Meta and Microsoft gave no number.",
+   "by": "judged",
+   "simple_by": "as much as planned for 2026 (about 220, 200 and 140, and 140 in cash for Microsoft: our sum)",
+   "scale": "log",
+   "ours": [
+    610.0,
+    757.2,
+    880.0,
+    999.3,
+    1200.0
+   ],
+   "simple": [
+    485.2,
+    602.3,
+    700.0,
+    794.9,
+    954.5
+   ],
+   "hunch": null
+  },
+  {
+   "id": "push.nvidia-china.2028",
+   "family": "pushes",
+   "text": "Does NVIDIA report that it shipped an AI chip for data centres to customers in mainland China in any quarter that ends in 2028?",
+   "kind": "chance",
+   "unit": "",
+   "now": null,
+   "closes": "2028-12-31",
+   "read": "2029-03",
+   "settles": "NVIDIA, 10-K and 10-Q",
+   "second": "",
+   "how": "Yes if one of these filings says in words that a data-centre AI chip was shipped or sold to customers in mainland China in such a quarter. The line of sales to China alone is not enough; silence is no.",
+   "known": "",
+   "by": "judged",
+   "simple_by": "it stopped in November 2026 and asks for no licence; one in ten for a change",
+   "ours": 0.4,
+   "simple": 0.1,
+   "hunch": null
+  },
+  {
+   "id": "push.warmest.2027",
+   "family": "pushes",
+   "text": "Is 2027 the warmest year measured?",
+   "kind": "chance",
+   "unit": "",
+   "now": null,
+   "closes": "2027-12-31",
+   "read": "2028-02",
+   "settles": "Copernicus, Global Climate Highlights 2027 (ERA5)",
+   "second": "",
+   "how": "Yes if its mean is above that of every earlier year in the same edition. In a printed tie the rank that Copernicus gives decides; if it calls them equal, no.",
+   "known": "November 2026 was the first month more than two degrees above the time before industry.",
+   "by": "judged",
+   "simple_by": "since 1980 about three years in ten set a record (our estimate)",
+   "ours": 0.82,
+   "simple": 0.3,
+   "hunch": null
+  },
+  {
+   "id": "push.truce.2027",
+   "family": "pushes",
+   "text": "Are both suspensions, China's of its export controls of 9 October 2025 and the American one of the rule on daughter firms, still in force at the end of 2027?",
+   "kind": "chance",
+   "unit": "",
+   "now": null,
+   "closes": "2027-12-31",
+   "read": "2028-01",
+   "settles": "China's Ministry of Commerce; US Federal Register (Bureau of Industry and Security)",
+   "second": "",
+   "how": "Yes if all six Chinese measures of that day and the American rule are suspended or have been given up.",
+   "known": "Both run until 10 January 2027; on 17 December China said they will be made longer.",
+   "by": "judged",
+   "simple_by": "after a kindness the next answer is a blow half the time (round two)",
+   "ours": 0.6,
+   "simple": 0.5,
+   "hunch": null
+  },
+  {
+   "id": "push.taiwan.2031",
+   "family": "pushes",
+   "text": "Do the insurers of London list the waters of Taiwan as dangerous at any time before the end of 2031?",
+   "kind": "chance",
+   "unit": "",
+   "now": null,
+   "closes": "2031-12-31",
+   "read": "2032-01",
+   "settles": "Lloyd's Market Association, Joint War Committee, listed areas (JWLA)",
+   "second": "",
+   "how": "Yes or no.",
+   "known": "",
+   "by": "judged",
+   "simple_by": "never in the four spans of five years since 2006, so one in six",
+   "ours": 0.13,
+   "simple": 0.16667,
+   "hunch": null
+  }
+ ]
+}

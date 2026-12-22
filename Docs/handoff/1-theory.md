@@ -114,7 +114,7 @@ The weak points:
 
 | | state on 22 December 2026 | what is next |
 | --- | --- | --- |
-| 1 The register | **locked**, fingerprint pushed, contents kept back | the owner's word whether it may be public; second edition in March 2027 |
+| 1 The register | **locked and public** | "What we said" in the app ([order](orders/C-what-we-said.md)); second edition in March 2027 |
 | 2 How long a pace lasts | **done: no law** | **2b**: a lasting pace plus the luck of the window, or "back toward the usual": a new plan, learned on lines nobody has looked at yet |
 | 3 The stop rule | **done: thrift no, price no, level with the money rule** | **3b**: do orders fall more, the fuller the shelves? (orders R13, R1) |
 | 5a Market and moats | **done: no** | 5b, as soon as each firm has its trade (order R3) |
@@ -297,7 +297,7 @@ Judge it by the five questions in `design/why.md`, against the three modes as th
 ## 7. Decisions that are the owner's
 
 - Which experiments, in which order. The list above is a proposal.
-- **Whether the register may be public** (the repository is). It is locked and only its fingerprint is out. Public: anybody can check us, and the app can show it. Kept back: nobody can say that we wrote it for show, but nobody can see it either. The questions speak of firms and states, never of private persons.
+- *Decided on 22 December 2026:* the register is public ([direction.md](direction.md), message 5). The yes was given for the edition 2026-12; say so again when the next one is locked.
 - What becomes of the older economy scene.
 - Whether real people beyond Elon Musk, Donald Trump and Oprah Winfrey may be told as lives. Today others appear only with public figures' public data: the richest, the most followed, heads and owners of firms.
 - When narration may be recorded again (not approved at present).
@@ -309,7 +309,7 @@ with the accounts of others, and a wrong conclusion about the chain; all mended,
 
 **Next session, in this order:**
 
-1. Read this page, then [THEORY-2.md](../theory/THEORY-2.md), part 5. Ask the owner about the register if there is no answer yet in [direction.md](direction.md).
+1. Read this page, then [THEORY-2.md](../theory/THEORY-2.md), part 5.
 2. **Experiment 2b**, the best lead: is a pace a lasting part plus the luck of its window? Write the plan first. Beware: the 13 groups have been looked at; the test needs lines nobody has used (order them if there are none), or the years kept out.
 3. **Experiment 6**, who is not here yet. It needs nothing new, and "one bud without a name" may be the most honest thing we could draw.
 4. Look at what research has brought in [orders/](orders/): R3 opens 5b, R12 the chain, R11 the peak, R13 the shelves. Each needs a new plan before the numbers are read in.

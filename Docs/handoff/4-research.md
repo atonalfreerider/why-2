@@ -46,8 +46,7 @@ effect. An effect of nothing is a good result.
 For each question of the register: which publication settles it, on which day of the year does it come out, has it changed its method in the last ten years, will it still exist in 2030, and what is second best? Begin with the lines the app already forecasts (`Assets/Resources/Data/frontier/predict.json`: people, output,
 trades, things at home, energy, technologies, wealth, the ten largest firms).
 **Done:** a table with one row for each question; nothing that hangs on one newspaper.
-**State, 22 December 2026:** track 1 did it with the register. Each of the 106 questions names its source, the month in which it is read, and what counts if that source is late, changed or gone. The table lies with the questions and is kept back until the owner says whether they may be public
-([register](../../Tools/frontier/predict/register/README.md)). Open: nobody has looked up systematically whether a publication changed its method in the last ten years.
+**State, 22 December 2026:** track 1 did it with the register. Each of the 106 questions names its source, the month in which it is read, and what counts if that source is late, changed or gone. The table lies with the questions in [2026-12.json](../../Tools/frontier/predict/register/2026-12.json) (`settles`, `read`, `second`). Open: nobody has looked up systematically whether a publication changed its method in the last ten years.
 
 ### R3. The trade of each firm (for experiment 5b; small)
 `Tools/frontier/predict/laws/data/firms-names.csv.gz` lists 15,974 firms by their number in the US register. The register also gives each a code for its trade. Find the smallest open way to get number and code (ask before downloading), and map the codes to the app's trades (`industries.json`), with "none" allowed.

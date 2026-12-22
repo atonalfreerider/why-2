@@ -31,9 +31,14 @@ Likes: clouds of points with outlines and real occlusion; strong metaphors from 
 - **Portraits**: public domain or free licence only, each with its source in the manifest.
 - **Every number on the screen has a source.** What is simulated, judged or assumed carries "≈".
 - **The owner's own life** (`LocalPersonal/`, `~/.why-personal/`) never leaves the computer and never goes into Git.
+- **The forecast register is public** (22 December 2026, edition 2026-12: questions, numbers and the script that wrote them).
 - **Jev** is there for classification. **Git**: "You have complete Git control of main on this project."
 
 ## The messages
+
+### 5. On 22 December 2026, asked "May the register's 106 questions be public in the repository?"
+
+> Yes, publish them
 
 ### 4. On 22 December 2026, in the morning
 

@@ -131,7 +131,7 @@ if __name__ == '__main__':
         raise SystemExit(__doc__)
     edition = sys.argv[1]
     if not os.path.exists(HERE + edition + '.json'):
-        raise SystemExit(f'{edition}.json is not here: it is kept back (see README.md). Its fingerprint is in {edition}.sha256.')
+        raise SystemExit(f'{edition}.json is not here. Editions: see README.md.')
     d, now, mark = load(edition)
     bad = check(d)
     print(f'{edition}: {len(d["questions"])} questions, locked {d["locked"]}; ' + ('no fingerprint yet' if mark is None else 'fingerprint right' if mark == now else 'FINGERPRINT WRONG: the file was changed'))

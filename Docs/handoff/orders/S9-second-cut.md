@@ -1,0 +1,18 @@
+# S9: second cut of the person, after looking at the first
+
+From track 1, 22 December 2026 · for track 2 · open. Common rules: [S-common.md](S-common.md), [../forms.md](../forms.md). Starts when S1 to S6 are merged.
+
+**What is good and stays.** Solid figures of few flat faces on a dark slab, a dark glass head with a turning cut stone in it, light that goes from shard to shard, gold only for the founder, the river through the head.
+
+**What is wrong.**
+1. **They wear clothes.** Green ends at the hip and red begins in a straight line: a vest and trousers. The three tiers of a body are not garments. Let the change happen facet by facet: in a band of 25 cm round the hips, and one of 12 cm round neck and shoulders, each facet takes one of the two colours by lot, the chance changing with height. No line, no belt. Each facet keeps one pure colour (never mixed).
+2. **The head has no front.** Give it a brow, one ridge for the nose, a narrower chin, all with fewer facets than now; no eyes, no mouth. The stone inside gets longer and pointed towards where the person looks, 24 to 30 large shards in place of the ball.
+3. **Nothing says that the person makes the future.** The facets on the side that faces what may come (brow, chest, forearms, hands) sit a little loose: 20 to 30 of them stand off by 1 to 4 cm, breathe, and one after another (one every second or two) leaves the brow, flies out ahead and lies down as the next plate of the road one looks at. That is where the road comes from. Solid has happened, loose may come: the back of the body is closed.
+4. **Those who could stand there** stand one behind the other and read as one broken body. Set them side by side with a gap of half a body, and part their facets less.
+5. **The cups at the wrists** look like grey knobs and hide the forearms. What is kept from others (the moat) becomes a flat ring of upright blades round the wrist, three to nine of them for its depth, open towards the hand.
+6. The sleeper lies with bent legs that make a red frame: lay them flat, one knee up.
+7. For those farther off, 250 to 400 facets are enough.
+
+**Yours:** `Tools/frontier/person_bodies.py`, `person_hand.py`, `person-bodies.bytes`, `PersonBodies.cs`, `PersonMind.cs`, `PnBody.shader`, `PnMind.shader`, `PersonCast.cs`; `PersonMoat.cs` and its shader; for 3 a few lines in `PersonRoads.cs`.
+**Pictures:** nurse, founder, truck driver, asleep, `door=power`, hands near, `door=future`, phone, a film of ten seconds from behind and one from the front.
+**Good enough:** nobody says "vest" or "robot"; asked "what does this person do?", a stranger says "they look ahead and lay a path".

@@ -13,7 +13,7 @@ From track 1, 22 December 2026 · for track 2 · open. Common rules: [S-common.m
    - What they never do: open the hand. A payment stays with the person: the thread waits at the palm until the hand's light answers.
 3. *Words*, one at a time, at the agent that does it, each with its source on the card:
    - "Finding and comparing: a machine's work now"
-   - "Bargaining: the stronger agent gets more, and nobody notices" (card: one trial with 69 staff, $2.68 more on a thing of about $12, by Anthropic, whose model wrote this; not repeated by others)
+   - "Bargaining: the stronger agent gets more, and nobody notices" (card: one trial with 69 staff, $2.68 more where the middle price was $12, by Anthropic, whose model wrote this; not repeated by others)
    - "Paying: still yours. Under 1 of 200 orders is placed by an agent" (Adyen, Black Friday to Cyber Monday 2026)
    - "It must know what you want" (Project Swap: 85 of 100 of what was lost)
 4. *The roads do not move.* No trial has followed people for years. Under the switch stands in the view "What may come": "In set tasks 15 of 100 more, most for beginners. Over a life: nobody has counted yet." What does move the roads is what the person makes with them: the outputs `made-once`, `business`, `content`, `craft`, `teaching` get a small splinter beside their name while agents are on ("agents can carry this"), and switching one of these on shifts the roads as it always did, in money and in being seen (white edges).

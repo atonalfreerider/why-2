@@ -1,4 +1,5 @@
-"""Turns scores.json and arrows.json into Docs/theory/year/data.js, which the page beside it reads. The words that depend on the results stand in words.json.
+"""Turns scores.json and arrows.json into Docs/theory/year/data.js, which the page beside it reads, and into Assets/Resources/Data/frontier/year.json for the app.
+The words that depend on the results stand in words.json.
 
     python3 page.py
 """
@@ -6,9 +7,10 @@ import json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "..", "..", "..", "Docs", "theory", "year", "data.js")
+APP = os.path.join(HERE, "..", "..", "..", "..", "Assets", "Resources", "Data", "frontier", "year.json")
 
 
-def main(here=HERE, out=OUT):
+def main(here=HERE, out=OUT, app=APP):
     s = json.load(open(os.path.join(here, "scores.json")))
     w = json.load(open(os.path.join(here, "words.json")))
     a = json.load(open(os.path.join(here, "arrows.json"))) if os.path.exists(os.path.join(here, "arrows.json")) else None
@@ -24,6 +26,13 @@ def main(here=HERE, out=OUT):
     data = dict(words=w["words"], limits=w["limits"], tierWords=w["tierWords"], first=w["first"], cards=w["cards"], big=w["big"], lines=lines, miss=miss, pros=pros, arrows=a["plain"]["tiers"] if a else None)
     open(out, "w", encoding="utf-8").write("window.YEAR = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n")
     print(len(lines), "lines,", round(os.path.getsize(out) / 1000), "kB")
+    if app:
+        by = {l["id"]: l for l in lines}
+        link = {l["id"]: l["url"] for n in ("matter", "life", "us", "world") for l in json.load(open(os.path.join(here, "data", n + ".json")))["series"]}
+        show = [dict({k: by[i][k] for k in ("id", "unit", "tier", "kind", "source", "before", "beforeYear", "middle", "fifty", "eighty", "past")}, name=name, full=by[i]["name"], url=link[i], say=say,
+                     years=[p for p in by[i]["years"] if p[0] >= 1978]) for i, name, say in w["show"]]
+        json.dump(dict(made=s.get("made", ""), score=w["score"], first=w["appFirst"], lines=show), open(app, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        print(len(show), "lines for the app,", round(os.path.getsize(app) / 1000), "kB")
 
 
 if __name__ == "__main__":

@@ -10,7 +10,7 @@ Shader "Why/Figure"
     {
         [HDR] _Color ("Tint", Color) = (1, 1, 1, 1)
         _Alpha ("Alpha", Range(0, 1)) = 1
-        _At ("Where it stands on the graph (u, y, rho)", Vector) = (0, 0, 0, 0)
+        _At ("Where it stands on the graph (u, y, rho; w below zero: nowhere)", Vector) = (0, 0, 0, 0)
         _Keep ("Light kept while the tour points elsewhere", Range(0, 1)) = 0
         _Lift ("It stands this many of its own units before what is behind it", Float) = 0
         _Light ("Light from (world direction), depth of the night side", Vector) = (0, 1, 0, 0)
@@ -158,7 +158,9 @@ Shader "Why/Figure"
                 glow = 1.0 + 0.22 * (glow - 1.0);
                 others = max(others, _Keep);
                 float revealGlow;
-                float alpha = v.ridge.w * _Alpha * _Color.a * others * WhyFocusFade(sLin) * fade * WhyReveal(_At.x, _At.z, 0.0, 0.0, revealGlow);
+                // (_At.w below zero: it belongs to no moment of the graph, and neither the tour's focus nor the drawing of time hides it)
+                float there = _At.w < 0 ? 1.0 : WhyFocusFade(sLin) * WhyReveal(_At.x, _At.z, 0.0, 0.0, revealGlow);
+                float alpha = saturate(v.ridge.w * _Alpha * _Color.a * others * there * fade);
                 if (alpha <= 0.002) { o.posCS = float4(0, 0, -10, 1); return o; }
 
                 float3 view = TransformWorldToView(w);

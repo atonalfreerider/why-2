@@ -5,8 +5,8 @@ using UnityEngine;
 namespace Why
 {
     /// <summary>
-    /// A walking body sculpted from a species' proportions: a dark solid that hides what is behind it, a thin outline, a cloud of
-    /// points lit from the upper left, and (a mesh of its own) the brain as bright points at its true volume. In metres, seen from
+    /// A walking body sculpted from a species' proportions and cut into flat facets: each limb a closed body of seven or eight sides,
+    /// its outline lit by the shader, and (a mesh of its own) the brain as a cut stone at its true volume. In metres, seen from
     /// its side: x the way it walks, y up, z away from the viewer; the ground is y = 0. Built on a worker thread
     /// (<see cref="Sculpt"/>), then posed every frame from a gait of one step after the other (<see cref="Pose"/>), without
     /// allocating.
@@ -16,9 +16,7 @@ namespace Why
         public const int BoneCount = 15;
 
         const int Pelvis = 0, Chest = 1, Head = 2, Arm = 3, Forearm = 4, Thigh = 7, Shank = 8, Foot = 9, Toes = 10;
-        const int Around = 16;
-
-        /// <summary>The outline is the far side of the body grown by this margin (metres): what shows of it past the body's edge.</summary>
+        /// <summary>What callers may ask for; the outline is the shader's and keeps its width on the screen.</summary>
         const float OutlineWidth = 0.0095f;
 
         // one walking cycle from the heel's strike, at tenths: thigh against the vertical, knee bend, ankle, toe bend (degrees),
@@ -46,13 +44,9 @@ namespace Why
         readonly float[] angles = new float[BoneCount];
         readonly Vector3[] places = new Vector3[BoneCount];
 
-        // the mesh, until it is handed over
-        readonly List<Vector3> vertices = new List<Vector3>(8192);
-        readonly List<Color32> colors = new List<Color32>(8192);
-        readonly List<Vector4> marks = new List<Vector4>(8192);
-        readonly List<BoneWeight> weights = new List<BoneWeight>(8192);
-        readonly List<int> outline = new List<int>(16384), solid = new List<int>(16384), points = new List<int>(24576), thoughts = new List<int>(2048);
-        int brainVertices;
+        // the meshes, until they are handed over
+        FacetMesh skin, thought;
+        int sides = 8;
 
         public int VertexCount { get; private set; }
 
@@ -65,6 +59,8 @@ namespace Why
         sealed class Loft
         {
             public bool Level;        // rings lie level (limbs, trunk, head), or stand across the foot
+            public float Front, Back; // how brightly the ridge down its front and its back is lit
+            public int Fewer = 2;     // sides fewer than the trunk's
             public float Tip = 0.25f; // how far the ends bulge
             public float Shade = 1;   // the limbs on the far side stand in shadow
             public readonly List<Ring> Rings = new List<Ring>(24);
@@ -76,58 +72,31 @@ namespace Why
         HomininBody(PeoplesData.Body body) => shape = body;
 
         /// <summary>Worker thread: sculpts a species.</summary>
-        /// <param name="gap">Metres between the surface's points (wider on a phone, and for a body drawn small).</param>
-        /// <param name="outlineWidth">Metres the outline takes: a body drawn small needs a wider one.</param>
+        /// <param name="gap">How fine it is cut (metres): a body drawn small, or on a phone, gets fewer sides.</param>
         public static HomininBody Sculpt(PeoplesData.Species s, Color tint, float id, float gap, float outlineWidth = OutlineWidth)
         {
-            var b = new HomininBody(s.body) { Height = s.height * 0.01f };
+            var b = new HomininBody(s.body) { Height = s.height * 0.01f, sides = gap > 0.05f ? 6 : 8 };
             List<Loft> lofts = b.Lofts(s.brain, out Vector3 brain, out float brainRadius, out float headHalf);
-            var rnd = new System.Random(s.id.Length * 7919 + (int)s.brain);
+            int seed = s.id.Length * 7919 + (int)s.brain;
 
-            Color line = Color.Lerp(tint, Color.white, 0.24f), dark = new Color(0.006f, 0.007f, 0.009f);
-            b.Shell(lofts, outlineWidth, lit => line * (0.42f + 0.62f * lit), id, b.outline);
-            b.Shell(lofts, 0, lit => tint * (0.012f + 0.095f * lit * lit) + dark, id, b.solid);
-            b.Cloud(lofts, tint, id, gap, rnd);
-            b.brainVertices = b.vertices.Count;
+            b.skin = new FacetMesh { Id = id };
+            for (int i = 0; i < lofts.Count; i++) b.Cut(lofts[i], tint, seed + i);
             b.BrainAt = new Vector3(brain.x - b.joints[Head].x, brain.y - b.joints[Head].y, 0);
             b.SkullHalf = headHalf;
-            b.Brain(brainRadius, tint, id, gap * 0.62f, rnd);
+            b.thought = new FacetMesh { Id = id };
+            b.Brain(brainRadius, tint, seed);
             return b;
         }
 
-        /// <summary>Main thread: the skinned mesh (outline, solid, points) and the brain's, and the working lists let go.</summary>
+        /// <summary>Main thread: the skinned mesh and the brain's, and the working lists let go.</summary>
         public Mesh ToMesh(string name, out Mesh brain)
         {
-            VertexCount = vertices.Count;
-            int n = brainVertices, k = vertices.Count - n;
-            brain = new Mesh { name = name + " brain" };
-            brain.SetVertices(vertices, n, k);
-            brain.SetColors(colors, n, k);
-            brain.SetUVs(0, marks, n, k);
-            brain.SetTriangles(thoughts, 0);
-
-            var mesh = new Mesh { name = name };
-            mesh.SetVertices(vertices, 0, n);
-            mesh.SetColors(colors, 0, n);
-            mesh.SetUVs(0, marks, 0, n);
-            weights.RemoveRange(n, k);
-            mesh.boneWeights = weights.ToArray();
+            VertexCount = skin.VertexCount + thought.VertexCount;
             var bind = new Matrix4x4[BoneCount];
             for (int i = 0; i < BoneCount; i++) bind[i] = Matrix4x4.Translate(-joints[i]);
-            mesh.bindposes = bind;
-            mesh.subMeshCount = 3;
-            mesh.SetTriangles(outline, 0, false);
-            mesh.SetTriangles(solid, 1, false);
-            mesh.SetTriangles(points, 2, false);
-            mesh.bounds = new Bounds(new Vector3(0, Height * 0.5f, 0), new Vector3(Height * 1.4f, Height * 1.3f, Height));
-            vertices.Clear();
-            colors.Clear();
-            marks.Clear();
-            weights.Clear();
-            outline.Clear();
-            solid.Clear();
-            points.Clear();
-            thoughts.Clear();
+            Mesh mesh = skin.ToMesh(name, new Bounds(new Vector3(0, Height * 0.5f, 0), new Vector3(Height * 1.4f, Height * 1.3f, Height)), bind);
+            brain = thought.ToMesh(name + " brain", new Bounds(Vector3.zero, Vector3.one * 0.3f));
+            skin = thought = null;
             return mesh;
         }
 
@@ -260,6 +229,10 @@ namespace Why
 
         static readonly float[,] GripRings = { { .040f, .020f, .014f, .014f }, { .075f, .018f, .014f, .013f }, { .105f, .014f, .012f, .012f }, { .122f, .012f, .007f, .007f } };
 
+        // which of the rings are cut: enough to keep each form, so few that every facet shows
+        static readonly int[] TorsoCut = { 0, 2, 3, 5, 7, 8, 9, 11, 13 }, ArmCut = { 0, 2, 4, 6 }, ThumbCut = { 0, 2, 3 }, ThighCut = { 0, 1, 3, 5, 6 },
+            ShankCut = { 0, 2, 3, 5, 7 }, FootCut = { 0, 2, 4, 6, 8 }, ToeCut = { 0, 1, 3 };
+
         List<Loft> Lofts(float brainVolume, out Vector3 brain, out float brainRadius, out float headHalf)
         {
             PeoplesData.Body p = shape;
@@ -276,9 +249,9 @@ namespace Why
             var lofts = new List<Loft>(12);
 
             // trunk and neck
-            var body = new Loft { Level = true };
+            var body = new Loft { Level = true, Back = 0.55f };
             float broad = size * 0.35f + 0.65f;
-            for (int i = 0; i < TorsoRings.GetLength(0); i++)
+            foreach (int i in TorsoCut)
             {
                 float s = TorsoRings[i, 0];
                 float bell = p.belly * Gauss(s, 0.38f, 0.30f);
@@ -292,7 +265,7 @@ namespace Why
             }
 
             float neckFrom = hip + 1.16f * torso, neckTo = ear - 0.01f, neck = (0.052f + 0.014f * ape) * (g * 0.6f + 0.4f) * (0.75f + 0.25f * size);
-            foreach (float k in new[] { 0.35f, 0.7f, 1f })
+            foreach (float k in new[] { 0.45f, 1f })
                 body.Add(Mathf.Lerp(neckFrom, neckTo, k), -0.010f + (earX - 0.008f) * k, 0, neck * (0.80f + 0.05f * k), neck * (1.12f + 0.10f * ape), neck * 1.02f,
                     Chest, Head, Smooth(1.02f, 1.30f, 1.16f + 0.22f * k));
             lofts.Add(body);
@@ -305,8 +278,8 @@ namespace Why
             var wide = new List<Vector2> { new Vector2(h[16], 0.022f), new Vector2(h[14], headW * 0.58f), new Vector2(h[12], headW * 0.78f), new Vector2(0.012f, headW * 0.97f),
                 new Vector2(vertex * 0.5f, headW), new Vector2(vertex * 0.85f, headW * 0.74f), new Vector2(vertex, headW * 0.28f) };
             foreach (List<Vector2> l in new[] { face, nape, wide }) l.Sort((a, b) => a.x.CompareTo(b.x));
-            var head = new Loft { Level = true, Tip = 0.04f };
-            const int slices = 22;
+            var head = new Loft { Level = true, Tip = 0.04f, Front = 0.5f };
+            const int slices = 11;
             for (int i = 0; i < slices; i++)
             {
                 float y = h[16] + (vertex - h[16]) * (0.5f - 0.5f * Mathf.Cos(Mathf.PI * (0.04f + 0.96f * i / (slices - 1))));
@@ -325,17 +298,17 @@ namespace Why
                 int u = Arm + 2 * side, l = u + 1, th = Thigh + 4 * side, sh = th + 1, fo = th + 2, to = th + 3;
                 float elbow = shoulder - upper, wrist = elbow - fore;
                 var a = new Loft { Level = true, Shade = shade };
-                for (int i = 0; i < UpperArmRings.GetLength(0); i++)
+                foreach (int i in ArmCut)
                     a.Add(shoulder - UpperArmRings[i, 0] * upper, -0.006f, z * armZ, UpperArmRings[i, 1] * limb, UpperArmRings[i, 2] * limb, UpperArmRings[i, 3] * limb, u, l, 0);
-                for (int i = 0; i < ForearmRings.GetLength(0); i++)
+                foreach (int i in ArmCut)
                     a.Add(elbow - ForearmRings[i, 0] * fore, -0.006f, z * armZ, ForearmRings[i, 1] * limb, ForearmRings[i, 2] * limb, ForearmRings[i, 3] * limb, u, l, Smooth(-0.14f, 0.10f, ForearmRings[i, 0]));
-                for (int i = 0; i < HandRings.GetLength(0); i++)
+                foreach (int i in ArmCut)
                     a.Add(wrist - HandRings[i, 0] * hand, -0.004f + 0.010f * HandRings[i, 0] * HandRings[i, 0], z * (armZ - 0.004f), HandRings[i, 1] * handScale, HandRings[i, 2] * handScale,
                         HandRings[i, 3] * handScale, l, l, 0);
                 lofts.Add(a);
 
-                var thumb = new Loft { Level = true, Shade = shade };
-                for (int i = 0; i < ThumbRings.GetLength(0); i++)
+                var thumb = new Loft { Level = true, Shade = shade, Fewer = 4 };
+                foreach (int i in ThumbCut)
                 {
                     float k = ThumbRings[i, 0], r = ThumbRings[i, 1] * handScale;
                     thumb.Add(wrist - (0.14f + 0.42f * k) * hand, (0.030f + 0.020f * k) * handScale, z * (armZ - 0.010f), r, r, ThumbRings[i, 2] * handScale, l, l, 0);
@@ -344,8 +317,8 @@ namespace Why
                 lofts.Add(thumb);
 
                 float knee = hip - thigh;
-                var t = new Loft { Level = true, Shade = shade };
-                for (int i = 0; i < ThighRings.GetLength(0); i++)
+                var t = new Loft { Level = true, Shade = shade, Front = 0.5f };
+                foreach (int i in ThighCut)
                 {
                     float k = ThighRings[i, 0];
                     bool low = k > 0.05f;
@@ -353,23 +326,23 @@ namespace Why
                         low ? 0 : 0.55f + 0.45f * Smooth(-0.1f, 0.05f, k));
                 }
 
-                for (int i = 0; i < ShankRings.GetLength(0); i++)
+                foreach (int i in ShankCut)
                     t.Add(knee - ShankRings[i, 0] * shank, -0.004f, z * legZ, ShankRings[i, 1] * limb, ShankRings[i, 2] * limb, ShankRings[i, 3] * limb, th, sh, Smooth(-0.12f, 0.12f, ShankRings[i, 0]));
                 lofts.Add(t);
 
                 float flat = footScale < 0.9f ? 0.9f : 1;
-                var foot = new Loft { Shade = shade };
-                for (int i = 0; i < FootRings.GetLength(0); i++)
+                var foot = new Loft { Shade = shade, Fewer = 3 };
+                foreach (int i in FootCut)
                     foot.Add(FootRings[i, 0] * footScale, FootRings[i, 1] * footScale * flat, z * legZ, FootRings[i, 2] * footScale, FootRings[i, 2] * footScale, FootRings[i, 3] * footScale, fo, to,
                         Smooth(0.09f, 0.135f, FootRings[i, 0]));
-                for (int i = 0; i < ToeRings.GetLength(0); i++)
+                foreach (int i in ToeCut)
                     foot.Add(ToeRings[i, 0] * footScale, ToeRings[i, 1] * footScale, z * legZ, ToeRings[i, 2] * footScale, ToeRings[i, 2] * footScale, ToeRings[i, 3] * footScale, to, to, 0);
                 lofts.Add(foot);
 
                 if (p.grip > 0)
                 {
-                    var grip = new Loft { Shade = shade };
-                    for (int i = 0; i < GripRings.GetLength(0); i++)
+                    var grip = new Loft { Shade = shade, Fewer = 4 };
+                    foreach (int i in ToeCut)
                         grip.Add(GripRings[i, 0] * footScale, GripRings[i, 1] * footScale, z * (legZ - 0.030f - 0.32f * (GripRings[i, 0] - 0.04f)), GripRings[i, 2] * footScale,
                             GripRings[i, 2] * footScale, GripRings[i, 3] * footScale, fo, fo, 0);
                     lofts.Add(grip);
@@ -392,160 +365,135 @@ namespace Why
             return lofts;
         }
 
-        /// <summary>The lofts' surface, coloured by its light; grown by a margin, only the side that faces away from the viewer.</summary>
-        void Shell(List<Loft> lofts, float grow, Func<float, Color> color, float id, List<int> tris)
+        /// <summary>One loft as a closed body of flat facets: two triangles of one tone between neighbouring corners, a blunt point at
+        /// each end, and the ridge of its front or back lit.</summary>
+        void Cut(Loft l, Color tint, int seed)
         {
-            foreach (Loft l in lofts)
-            {
-                int first = vertices.Count, n = l.Rings.Count;
-                foreach (Ring r in l.Rings)
-                    for (int k = 0; k < Around; k++)
-                    {
-                        Vector3 p = On(l, r, k, grow, out Vector3 facing);
-                        AddVertex(p, color(Lit(facing) * l.Shade), id, r);
-                    }
-
-                for (int i = 0; i < n - 1; i++)
-                    for (int k = 0; k < Around; k++)
-                    {
-                        int k2 = (k + 1) % Around, a = first + i * Around;
-                        if (grow > 0 && !Turned(l, l.Rings[i], l.Rings[i + 1], k, grow)) continue;
-                        Quad(tris, a + k, a + k2, a + Around + k, a + Around + k2);
-                    }
-
-                for (int e = 0; e < 2; e++)
+            // trunk, head and legs have all the sides, so that a corner lies on the ridge; smaller parts are cut coarser
+            int n = l.Rings.Count, m = l.Front > 0 || l.Back > 0 ? sides : Mathf.Max(4, sides - l.Fewer);
+            var points = new List<Vector3>(n * m + 2);
+            var held = new List<Ring>(n * m + 2);
+            foreach (Ring r in l.Rings)
+                for (int k = 0; k < m; k++)
                 {
-                    Ring r = l.Rings[e == 0 ? 0 : n - 1];
-                    float d = r.At - l.Rings[e == 0 ? 1 : n - 2].At;
-                    float at = r.At + Mathf.Sign(d) * (grow + l.Tip * Mathf.Min(r.Front, r.Half));
-                    int tip = vertices.Count, ring = first + (e == 0 ? 0 : (n - 1) * Around);
-                    Vector3 end = l.Level ? new Vector3(r.C0, at, r.C1) : new Vector3(at, r.C0, r.C1);
-                    Vector3 facing = l.Level ? new Vector3(0, Mathf.Sign(d), 0) : new Vector3(Mathf.Sign(d), 0, 0);
-                    AddVertex(end, color(Lit(facing) * l.Shade), id, r);
-                    for (int k = grow > 0 ? Around / 2 : 0; k < Around; k++)   // the second half of a ring is its far side
+                    Vector3 p = On(l, r, k, m);
+                    points.Add(new Vector3(p.x, p.y, -p.z));       // sculpted toward the viewer, kept away from it
+                    held.Add(r);
+                }
+
+            for (int e = 0; e < 2; e++)
+            {
+                Ring r = l.Rings[e == 0 ? 0 : n - 1];
+                float d = r.At - l.Rings[e == 0 ? 1 : n - 2].At;
+                float at = r.At + Mathf.Sign(d) * l.Tip * Mathf.Min(r.Front, r.Half);
+                Vector3 end = l.Level ? new Vector3(r.C0, at, r.C1) : new Vector3(at, r.C0, r.C1);
+                points.Add(new Vector3(end.x, end.y, -end.z));
+                held.Add(r);
+            }
+
+            var triangles = new List<int>(n * m * 6);
+            var groups = new List<int>(n * m * 2);
+            void Add(int a, int b, int c, int group)
+            {
+                triangles.Add(a);
+                triangles.Add(b);
+                triangles.Add(c);
+                groups.Add(group);
+            }
+
+            for (int i = 0; i < n - 1; i++)
+                for (int k = 0; k < m; k++)
+                {
+                    int k2 = (k + 1) % m, a = i * m + k, b = i * m + k2, c = a + m, d = b + m;
+                    if ((i + k) % 2 == 0)
                     {
-                        tris.Add(tip);
-                        tris.Add(ring + k);
-                        tris.Add(ring + (k + 1) % Around);
+                        Add(a, b, c, i * 31 + k);
+                        Add(b, d, c, i * 31 + k);
+                    }
+                    else
+                    {
+                        Add(a, b, d, i * 31 + k);
+                        Add(a, d, c, i * 31 + k);
                     }
                 }
+
+            for (int k = 0; k < m; k++)
+            {
+                int k2 = (k + 1) % m;
+                Add(n * m, k2, k, 977 + k);
+                Add(n * m + 1, (n - 1) * m + k, (n - 1) * m + k2, 1409 + k);
             }
+
+            // all turn one way; outward is the way that gives the body a positive volume
+            float volume = 0;
+            for (int t = 0; t < triangles.Count; t += 3)
+                volume += Vector3.Dot(points[triangles[t]], Vector3.Cross(points[triangles[t + 1]], points[triangles[t + 2]]));
+            if (volume < 0)
+                for (int t = 0; t < triangles.Count; t += 3) (triangles[t + 1], triangles[t + 2]) = (triangles[t + 2], triangles[t + 1]);
+
+            float Ridge(int a, int b)
+            {
+                if (a >= n * m || b >= n * m || a % m != b % m || a == b) return 0;
+                return a % m == 0 ? l.Front : m % 2 == 0 && a % m == m / 2 ? l.Back : 0;
+            }
+
+            skin.Solid(points, triangles, t =>
+            {
+                FacetMesh.Face face = FacetMesh.Face.Of(tint, FacetMesh.Chance(groups[t], seed), l.Shade);
+                int a = triangles[3 * t], b = triangles[3 * t + 1], c = triangles[3 * t + 2];
+                face.Ridge = new Vector3(Ridge(b, c), Ridge(c, a), Ridge(a, b));
+                face.Order = Mathf.Clamp01(points[a].y / Height);
+                return face;
+            }, null, i =>
+            {
+                Ring r = held[i];
+                return new BoneWeight { boneIndex0 = r.A, boneIndex1 = r.B, weight0 = 1 - r.Blend, weight1 = r.Blend };
+            });
         }
 
-        /// <summary>Whether a face of the surface turns away from the viewer, who sees the body exactly from its side.</summary>
-        static bool Turned(Loft l, Ring r0, Ring r1, int k, float grow)
+        static Vector3 On(Loft l, Ring r, int k, int around)
         {
-            Vector3 a = On(l, r0, k, grow, out _), b = On(l, r0, k + 1, grow, out _), c = On(l, r1, k + 0.5f, grow, out Vector3 outward);
-            Vector3 normal = Vector3.Cross(b - a, c - a).normalized;
-            if (Vector3.Dot(normal, outward) < 0) normal = -normal;
-            return normal.z < 0.08f;
-        }
-
-        static Vector3 On(Loft l, Ring r, float k, float grow, out Vector3 normal)
-        {
-            float a = 2 * Mathf.PI * k / Around, c = Mathf.Cos(a), s = Mathf.Sin(a), e = c > 0 ? r.Front : r.Back;
-            float x = r.C0 + (e + grow) * c, z = r.C1 + (r.Half + grow) * s, nx = c / Mathf.Max(e, 0.004f), nz = s / Mathf.Max(r.Half, 0.004f);
-            normal = (l.Level ? new Vector3(nx, 0, nz) : new Vector3(0, nx, nz)).normalized;
+            float a = 2 * Mathf.PI * k / around, c = Mathf.Cos(a), s = Mathf.Sin(a), e = c > 0 ? r.Front : r.Back;
+            float x = r.C0 + e * c, z = r.C1 + r.Half * s;
             return l.Level ? new Vector3(x, r.At, z) : new Vector3(r.At, x, z);
         }
 
-        static readonly Vector3 Light = new Vector3(-0.62f, 0.60f, 0.50f).normalized;
-
-        /// <summary>Light from the upper left on a surface (0..1; the normal's z toward the viewer).</summary>
-        static float Lit(Vector3 normal) => Mathf.Clamp01(Vector3.Dot(normal, Light) * 0.86f + 0.14f);
-
-        /// <summary>Points over the side that faces the viewer, brighter and closer together where the light falls.</summary>
-        void Cloud(List<Loft> lofts, Color tint, float id, float gap, System.Random rnd)
+        /// <summary>The brain at its true volume, about its own middle, a cut stone of 48 facets, shallow so that it lies on the near
+        /// side of the head: its owner holds it in front of the skull so that it shows.</summary>
+        void Brain(float radius, Color tint, int seed)
         {
-            Color bright = Color.Lerp(tint, Color.white, 0.10f);
-            var cells = new Dictionary<Vector3Int, List<Vector3>>();
-            foreach (Loft l in lofts)
-                for (int i = 0; i < l.Rings.Count - 1; i++)
+            const int around = 8;
+            var points = new List<Vector3>();
+            foreach (float latitude in new[] { -48f, 2f, 50f })
+                for (int k = 0; k < around; k++)
                 {
-                    Ring r0 = l.Rings[i], r1 = l.Rings[i + 1];
-                    float girth = Mathf.PI * (0.5f * (r0.Front + r0.Back) + r0.Half + 0.5f * (r1.Front + r1.Back) + r1.Half) * 0.5f;
-                    int tries = Mathf.CeilToInt(girth * Mathf.Abs(r1.At - r0.At) / (gap * gap) * 22);
-                    for (int n = 0; n < tries; n++)
-                    {
-                        // the near half of the ring only: the far side never shows
-                        float k = (float)rnd.NextDouble() * (Around / 2f), v = (float)rnd.NextDouble();
-                        Vector3 p = Vector3.Lerp(On(l, r0, k, 0, out Vector3 n0), On(l, r1, k, 0, out Vector3 n1), v);
-                        Vector3 facing = Vector3.Lerp(n0, n1, v).normalized;
-                        float lit = Lit(facing) * l.Shade;
-                        if (facing.z < 0.10f || !Free(cells, p, gap * Mathf.Lerp(1.45f, 0.80f, lit))) continue;
-                        Dot(points, p + facing * 0.004f, gap * (0.19f + 0.09f * lit), bright * (0.06f + 0.94f * Mathf.Pow(lit, 1.4f)), id, v < 0.5f ? r0 : r1);
-                    }
+                    float a = 2 * Mathf.PI * (k + (latitude == 2f ? 0.5f : 0)) / around, up = latitude * Mathf.Deg2Rad;
+                    points.Add(new Vector3(Mathf.Cos(up) * Mathf.Cos(a) * radius * 1.17f, Mathf.Sin(up) * radius * 0.93f, Mathf.Cos(up) * Mathf.Sin(a) * radius * 0.45f));
                 }
-        }
 
-        /// <summary>The brain at its true volume, about its own middle: its owner holds it in front of the skull so that it shows through.</summary>
-        void Brain(float radius, Color tint, float id, float gap, System.Random rnd)
-        {
-            var bone = new Ring { A = Head, B = Head };
-            Color c = Color.Lerp(tint, Color.white, 0.55f);
-            var cells = new Dictionary<Vector3Int, List<Vector3>>();
-            for (int i = 0; i < 5000; i++)
+            points.Add(new Vector3(0, -radius * 0.93f, 0));
+            points.Add(new Vector3(0, radius * 0.93f, 0));
+            var triangles = new List<int>();
+            for (int k = 0; k < around; k++)
             {
-                float x = (float)rnd.NextDouble() * 2 - 1, y = (float)rnd.NextDouble() * 2 - 1, r = x * x + y * y;
-                if (r > 1) continue;
-                var p = new Vector3(x * radius * 1.17f, y * radius * 0.93f, 0);
-                if (!Free(cells, p, gap)) continue;
-                Dot(thoughts, p, 0.0056f, c * (0.55f + 0.45f * Mathf.Sqrt(1 - r)), id, bone);
+                int k2 = (k + 1) % around, a = k, b = k2, c = around + k, d = around + k2, e = 2 * around + k, f = 2 * around + k2;
+                triangles.AddRange(new[] { 3 * around, a, b, a, c, b, b, c, d, c, e, d, e, f, d, 3 * around + 1, f, e });
             }
-        }
 
-        /// <summary>Takes a point if none taken stands nearer than a gap.</summary>
-        static bool Free(Dictionary<Vector3Int, List<Vector3>> cells, Vector3 p, float gap)
-        {
-            const float cell = 0.03f;
-            var c = new Vector3Int(Mathf.FloorToInt(p.x / cell), Mathf.FloorToInt(p.y / cell), Mathf.FloorToInt(p.z / cell));
-            int reach = Mathf.CeilToInt(gap / cell);
-            for (int x = -reach; x <= reach; x++)
-                for (int y = -reach; y <= reach; y++)
-                    for (int z = -reach; z <= reach; z++)
-                        if (cells.TryGetValue(new Vector3Int(c.x + x, c.y + y, c.z + z), out List<Vector3> near))
-                            foreach (Vector3 q in near)
-                                if ((q - p).sqrMagnitude < gap * gap) return false;
-            if (!cells.TryGetValue(c, out List<Vector3> own)) cells[c] = own = new List<Vector3>(2);
-            own.Add(p);
-            return true;
-        }
+            float volume = 0;
+            for (int t = 0; t < triangles.Count; t += 3)
+                volume += Vector3.Dot(points[triangles[t]], Vector3.Cross(points[triangles[t + 1]], points[triangles[t + 2]]));
+            if (volume < 0)
+                for (int t = 0; t < triangles.Count; t += 3) (triangles[t + 1], triangles[t + 2]) = (triangles[t + 2], triangles[t + 1]);
 
-        /// <summary>A soft round dot facing the viewer.</summary>
-        void Dot(List<int> tris, Vector3 p, float radius, Color color, float id, Ring bones)
-        {
-            const int rim = 6;
-            int first = tris == thoughts ? brainVertices : 0, centre = vertices.Count - first;
-            color.a = 1;
-            AddVertex(p, color, id, bones);
-            color.a = 0;
-            for (int k = 0; k < rim; k++)
+            Color pale = Color.Lerp(tint, Color.white, 0.14f);
+            thought.Solid(points, triangles, t =>
             {
-                float a = 2 * Mathf.PI * k / rim;
-                AddVertex(p + new Vector3(Mathf.Cos(a), Mathf.Sin(a), 0) * (radius * 1.5f), color, id, bones);
-                tris.Add(centre);
-                tris.Add(centre + 1 + k);
-                tris.Add(centre + 1 + (k + 1) % rim);
-            }
-        }
-
-        /// <summary>Takes a sculpted point (z toward the viewer) into the mesh (z away from it).</summary>
-        void AddVertex(Vector3 p, Color color, float id, Ring bones)
-        {
-            vertices.Add(new Vector3(p.x, p.y, -p.z));
-            colors.Add(color);
-            marks.Add(new Vector4(id, 1, 0.5f, 0));
-            weights.Add(new BoneWeight { boneIndex0 = bones.A, boneIndex1 = bones.B, weight0 = 1 - bones.Blend, weight1 = bones.Blend });
-        }
-
-        static void Quad(List<int> t, int a, int b, int c, int d)
-        {
-            t.Add(a);
-            t.Add(b);
-            t.Add(c);
-            t.Add(b);
-            t.Add(d);
-            t.Add(c);
+                FacetMesh.Face face = FacetMesh.Face.Of(pale, FacetMesh.Chance(t, seed), 2.4f);
+                face.Ridge = Vector3.one * 0.6f;
+                face.Order = 1;
+                return face;
+            });
         }
 
         static float Gauss(float x, float at, float wide) => Mathf.Exp(-(x - at) * (x - at) / (wide * wide));

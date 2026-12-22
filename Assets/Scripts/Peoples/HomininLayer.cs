@@ -45,7 +45,7 @@ namespace Why
         /// <summary>Names that stand elsewhere on a tall screen: there, and here.</summary>
         readonly List<(LabelSpec name, Vector2 tall, TextAlignmentOptions tallAlign, Vector2 wide, TextAlignmentOptions wideAlign)> tallPlaces =
             new List<(LabelSpec, Vector2, TextAlignmentOptions, Vector2, TextAlignmentOptions)>();
-        readonly ObjectMarks things = new ObjectMarks();
+        readonly HomininStones things = new HomininStones();
         readonly EventPlaces events = new EventPlaces();
         PeoplesData data;
         Material lineMat, softMat;
@@ -89,8 +89,7 @@ namespace Why
             {
                 PeoplesData.Mark m = data.marks[i];
                 if (m.on != "trunk") continue;
-                if (m.id == "hearth") embers.Add(At(m.at, data.TrunkHeight(m.at) + 0.03f, 0), PeoplesData.Green, 9, 0.4f, 11);
-                LabelSpec name = things.Add(m, data.ShapeOf(m.id), At(m.at, data.TrunkHeight(m.at), 0), (m.id == "hearth" ? 0.42f : 0.25f) * MetresToWorld, PeoplesData.Green, PeoplesData.MarkIdBase + i);
+                LabelSpec name = things.Add(m, At(m.at, data.TrunkHeight(m.at), 0), (m.id == "hearth" ? 0.44f : 0.36f) * MetresToWorld, PeoplesData.Green, PeoplesData.MarkIdBase + i);
                 labels.Add(name);
                 // where bodies stand close, it goes beside the thing: under our line, or clear of the body before it
                 tallPlaces.Add((name, m.id == "hearth" ? new Vector2(27, -74) : new Vector2(-3, 17), TextAlignmentOptions.Left, name.PixelOffset, name.Align));
@@ -255,7 +254,7 @@ namespace Why
             things.Upload(transform, GraphMaterials.QueueHumans + 24);
 
             skin = new FigureMaterials(GraphMaterials.QueueHumans + 20);
-            ourSkin = new FigureMaterials(GraphMaterials.QueueHumans + 20, 1.5f, 1.8f, 2.2f);   // blue gives the eye less light than green
+            ourSkin = new FigureMaterials(GraphMaterials.QueueHumans + 20, 2.3f, 1.8f, 2.9f);   // blue gives the eye less light than green
             int vertices = 0;
             foreach (Walker w in walkers)
             {

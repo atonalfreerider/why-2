@@ -170,7 +170,7 @@ namespace Why.Frontier
             float u = since / Turns;
 
             // it steps back while something else is told, and leaves the stage to a law or to a look ahead
-            bool picked = ChainState.Main != null || ChainState.Land >= 0 || ChainState.Shock != null || ChainState.Told;
+            bool picked = ChainState.Main != null || ChainState.Land >= 0 || ChainState.Shock != null || ChainState.Told || FrontierState.Lens == Lens.Future;
             dim = Mathf.MoveTowards(dim, picked || ChainScene.Now == Scene.Stop || ChainScene.Now == Scene.Push || ChainScene.Now == Scene.Moat ? 1 : 0, 1.6f * dt);
             gone = Mathf.MoveTowards(gone, ChainScene.Now == Scene.Law || ChainScene.Now == Scene.Fate ? 1 : 0, 2 * dt);
             float light = (1 - 0.55f * dim) * (1 - gone) * (1 - 0.6f * ChainRoot.Back);

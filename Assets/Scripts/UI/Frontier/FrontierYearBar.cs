@@ -42,7 +42,7 @@ namespace Why.UI
         Vector2 screen;
         float safe;
         int shownYear = -1;
-        bool playing, dragging;
+        bool playing, dragging, sent;
         float held = float.NaN;
         int[] stops;
         readonly List<FrontierWord> stopWords = new List<FrontierWord>();
@@ -238,6 +238,7 @@ namespace Why.UI
         {
             (int first, int last) = FrontierMode.Span;
             bool aside = FrontierMode.Words[(int)FrontierMode.Now]?.Aside?.Invoke() ?? false;
+            sent = aside;
             barFade.Show(first < last && !aside);
             if (aside) (playing, held) = (false, float.NaN);
             if (first < last && (first != First || last != Last || stops != FrontierMode.Stops))
@@ -292,7 +293,8 @@ namespace Why.UI
             last.Tick(dt);
 
             stir = dragging || playing ? 0.8f : Mathf.Max(0, stir - dt);
-            string where = FrontierMode.Words[(int)FrontierMode.Now]?.YearPlace?.Invoke() ?? "";
+            // while the line is sent away (a law plays) the words of what plays have this corner
+            string where = sent ? "" : FrontierMode.Words[(int)FrontierMode.Now]?.YearPlace?.Invoke() ?? "";
             if (ScreenLayout.IsPortrait && where == "United States") where = "U.S.";
             if (place.text != where) place.text = where;
             // today the year is not written over it: the row's own word says it, and a law's way in stands there

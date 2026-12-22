@@ -222,15 +222,15 @@ namespace Why.Frontier
             float z = w == Main ? 0.105f : fork[w] + 0.06f;
             bool broad = w == Main;
             int laid = 0;
-            float tenth = Ahead(TenthYear);
-            for (int n = 0; n < Per && z < Far - 0.01f; n++)
+            float tenth = Ahead(TenthYear), end = broad ? Far - 2 * Last : Far;
+            for (int n = 0; n < Per && z < end - 0.01f; n++)
             {
                 // further off the plates are longer, so that they do not shrink into the rungs of a ladder
                 float far = z / Far, long_ = broad ? Mathf.Lerp(0.20f, 0.29f, Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.2f, 0.75f, far))) : Mathf.Lerp(0.14f, 0.11f, far);
                 // as long along the road itself, however steep it is
                 float stretch = 1f / Mathf.Max(0.2f, Toward(w, z + 0.05f).z), z1 = z + long_ / stretch;
-                if (Far - z1 < 0.5f * long_ / stretch) z1 = Far;
-                z1 = Mathf.Min(z1, Far);
+                if (end - z1 < 0.5f * long_ / stretch) z1 = end;
+                z1 = Mathf.Min(z1, end);
                 // the places to choose on it keep their room
                 bool skip = false;
                 for (int c = 1; c < Ways; c++)
@@ -276,8 +276,21 @@ namespace Why.Frontier
                 laid = n + 1;
             }
 
-            if (broad) Shatter(laid);
+            if (!broad) return;
+            // the two that close it, short ones, which then come apart
+            for (int i = 0; i < 2; i++)
+            {
+                float a = end + i * Last + 0.006f, b = end + (i + 1) * Last - 0.006f;
+                At(w, a, out Vector3 p0, out float h0);
+                At(w, b, out Vector3 p1, out float h1);
+                Put(w * Per + laid + i, p0, p1, h0, h1, Across(Toward(w, a)), Across(Toward(w, b)), Thick * 0.8f, 1, w, 0.5f * (a + b));
+            }
+
+            Shatter(laid + 2);
         }
+
+        /// <summary>How long one of the last two plates of the broad road is.</summary>
+        const float Last = 0.17f;
 
         /// <summary>
         /// The last two plates of the broad road have come apart: each into three shards that lie where the plate lay, a little turned, a little
@@ -292,7 +305,7 @@ namespace Why.Frontier
             {
                 int col = laid - 2 + i;
                 Vector3 p0 = Table[col], p1 = Table[Columns + col], s0 = Table[2 * Columns + col], s1 = Table[3 * Columns + col];
-                float h = 0.5f * (Table[col].w + Table[Columns + col].w), thick = Table[2 * Columns + col].w * 0.8f, mid = Table[4 * Columns + col].w;
+                float h = 0.5f * (Table[col].w + Table[Columns + col].w), thick = Table[2 * Columns + col].w, mid = Table[4 * Columns + col].w;
                 Vector3 way = p1 - p0, side = (s0 + s1).normalized, up = Vector3.Cross(way, side).normalized;
                 for (int k = 0; k < 3; k++)
                 {
@@ -306,14 +319,15 @@ namespace Why.Frontier
             }
         }
 
+        // the second last has only cracked; the last lies in pieces
         static readonly float[][] shards =
         {
-            new[] { 0.00f, 0.66f, -0.48f, 0.54f, 0.40f, 4f, -7f, 0.000f },
-            new[] { 0.08f, 0.98f, 0.52f, 0.30f, 0.50f, -6f, 8f, -0.010f },
-            new[] { 0.76f, 1.08f, -0.50f, 0.44f, 0.12f, 14f, 12f, 0.012f },
-            new[] { 0.08f, 0.62f, 0.40f, 0.46f, 0.20f, -15f, 13f, 0.014f },
-            new[] { 0.26f, 0.92f, -0.55f, 0.16f, 0.40f, 12f, -16f, -0.012f },
-            new[] { 0.80f, 1.22f, 0.26f, 0.30f, 0.06f, 22f, 18f, 0.022f }
+            new[] { 0.00f, 1.00f, -0.50f, 0.55f, 0.43f, 2f, -5f, 0.000f },
+            new[] { 0.00f, 0.60f, 0.54f, 0.42f, 0.34f, -4f, 6f, -0.006f },
+            new[] { 0.70f, 1.04f, 0.50f, 0.26f, 0.48f, 7f, -9f, 0.008f },
+            new[] { 0.10f, 0.74f, -0.50f, 0.50f, 0.26f, 10f, 9f, 0.008f },
+            new[] { 0.14f, 1.10f, 0.50f, 0.20f, 0.44f, -12f, -12f, -0.008f },
+            new[] { 0.92f, 1.36f, -0.34f, 0.36f, 0.08f, 20f, 15f, 0.018f }
         };
 
         /// <summary>The place to choose where one road leaves another: a larger plate on the one, turned a little toward both.</summary>

@@ -19,8 +19,11 @@ namespace Why.Frontier
 
         public PersonRiver Other { get; private set; }
 
-        /// <summary>Places along a strand behind the head and close before it, a third of a straight piece apart, from the first to the last metre.</summary>
-        const float Behind = -1.68f, Near = 2.6f, Step = 0.12f;
+        /// <summary>
+        /// Places along a strand behind the head and close before it, from the first to the last metre: before it a third of a straight piece apart;
+        /// behind it, where it is a curve that passes close by the eye, much closer together.
+        /// </summary>
+        const float Behind = -1.68f, Near = 2.6f, Step = 0.12f, Fine = 0.04f;
 
         Vector3[] strips;
         Vector4[] stripsMore;
@@ -29,8 +32,9 @@ namespace Why.Frontier
         public override void Prepare(GraphContext ctx)
         {
             List<float> along = new List<float>();
-            int places = Mathf.CeilToInt((Near - Behind) / Step);
-            for (int i = 0; i < places; i++) along.Add(Behind + Step * i);
+            int fine = Mathf.RoundToInt(-Behind / Fine), places = Mathf.CeilToInt(Near / Step);
+            for (int i = 0; i < fine; i++) along.Add(Behind + Fine * i);
+            for (int i = 0; i < places; i++) along.Add(Step * i);
             int near = along.Count;
             // the first metre of the far way is where they part to those who pay
             for (int i = 0; i < 13; i++) along.Add(Mathf.Lerp(0, 0.09f, i / 13f));

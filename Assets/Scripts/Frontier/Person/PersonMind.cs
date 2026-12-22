@@ -131,7 +131,9 @@ namespace Why.Frontier
                 turned = turn;
                 faced = looks;
                 t.localRotation = looks * Quaternion.Euler(0, 0, turn);
-                falls.localRotation = looks;
+                // level ahead: the rays have their own fall, whatever way the chin is held
+                Vector3 ahead_ = looks * Vector3.forward;
+                falls.localRotation = Quaternion.Euler(0, Mathf.Atan2(ahead_.x, ahead_.z) * Mathf.Rad2Deg, 0);
             }
 
             float dt = GraphTime.Delta;
@@ -276,37 +278,34 @@ namespace Why.Frontier
         }
 
         /// <summary>
-        /// The light ahead of a brow: three rows of cut slivers, a little downward, apart from each other and further apart the further off,
-        /// like everything that has not happened yet. A vertex: a place on its row (parts of the stone's radius), the row's way, and across.
+        /// The light ahead of a brow: three soft rays that fall almost as far down as ahead, toward where the roads are, and break up
+        /// toward their ends, like everything that has not happened yet. A vertex: a place on its ray (parts of the stone's radius), the
+        /// ray's way, how far across, how far along.
         /// </summary>
         static void Falls()
         {
             List<Vector3> v = new List<Vector3>(), way = new List<Vector3>();
             List<Vector4> about = new List<Vector4>();
             List<int> tri = new List<int>();
-            Vector3 brow = new Vector3(0, 0.34f, 1.15f);
-            float[] begins = { 0.15f, 1.45f, 2.90f, 4.55f }, long_ = { 1.15f, 1.20f, 1.25f, 1.20f };
-            int sliver = 0;
-            for (int row = -1; row <= 1; row++)
+            Vector3 brow = new Vector3(0, 0.56f, 1.12f);
+            const int pieces = 10;
+            for (int ray = -1; ray <= 1; ray++)
             {
-                Vector3 to = new Vector3(row * 0.13f, -0.27f, 1).normalized;
-                for (int i = 0; i < (row == 0 ? 4 : 3); i++, sliver++)
+                Vector3 to = new Vector3(ray * 0.17f, -0.90f, 1).normalized;
+                float length = ray == 0 ? 7.2f : 5.4f, broad = ray == 0 ? 0.52f : 0.34f;
+                for (int i = 0; i <= pieces; i++)
                 {
-                    float from = begins[i] + (row == 0 ? 0 : 0.45f), till = from + long_[i] * (row == 0 ? 1 : 0.8f), broad = (0.11f + 0.075f * i) * (row == 0 ? 1 : 0.65f);
-                    float mid = Mathf.Lerp(from, till, 0.34f);
-                    int n = v.Count;
-                    void Point(float s, float across)
+                    float t = i / (float)pieces;
+                    for (int side = -1; side <= 1; side += 2)
                     {
-                        v.Add(brow + to * s);
+                        v.Add(brow + to * (0.1f + length * t));
                         way.Add(to);
-                        about.Add(new Vector4(sliver, across * broad, s / 6f, Mathf.Sign(across) * (across == 0 ? 0 : 1)));
+                        about.Add(new Vector4(ray + 1, side * Mathf.Lerp(0.09f, broad, t), t, side));
                     }
 
-                    Point(from, 0);
-                    Point(mid, -1);
-                    Point(till, 0);
-                    Point(mid, 1);
-                    tri.AddRange(new[] { n, n + 1, n + 2, n, n + 2, n + 3 });
+                    if (i == pieces) continue;
+                    int n = v.Count - 2;
+                    tri.AddRange(new[] { n, n + 1, n + 2, n + 2, n + 1, n + 3 });
                 }
             }
 

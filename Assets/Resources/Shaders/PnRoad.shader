@@ -56,6 +56,7 @@ Shader "Why/PnRoad"
             float4 _PnBars[3];     // the cut bars at 5, 10 and 20 years: from, to across, ahead, height
 
             #define PN_FAR 1.7937  // metres ahead of the start at which the twentieth year lies (PersonRoads.Far)
+            #define PN_FIRST 128   // the column of the first plate, between the hands (PersonRoads.Choices)
 
             struct Attributes
             {
@@ -161,7 +162,7 @@ Shader "Why/PnRoad"
                 // at a door that looks elsewhere the roads are not there at all
                 float present = smoothstep(0.20, 0.45, _Shown.x), much = lerp(0.55, 1.15, saturate((_Shown.x - 0.3) / 0.7)) * lerp(1.0, 0.28, _Shown.z) * _PnShow.x;
                 // while something else is asked they stand back: a third of their light
-                much *= lerp(1.0, 0.48, _Shown.w);
+                much *= lerp(1.0, 0.43, _Shown.w);
                 o.corner = v.corner;
                 o.turns = v.turns;
 
@@ -274,27 +275,28 @@ Shader "Why/PnRoad"
                     float open = saturate(_Shown.y * 6 - 0.6 * k) * present;
                     if (open < 0.01) return o;
                     float sx = hand == 0 ? 1.0 : -1.0;
-                    float3 from = (hand == 0 ? _HandR.xyz : _HandL.xyz) + float3(0, 0.016, 0.014);
-                    float3 to = _Origin.xyz + float3(sx * _Hold.x * 0.80, _Hold.y - 0.010, _Hold.z + 0.035);
-                    float s = (k + 0.25) / 2.8;
-                    float3 c = lerp(from, to, s) + float3(0, 0.030 * sin(3.14159 * s) + 0.004 * sin(6.2832 * (PnRun(0.21) + 0.37 * col)), 0);
-                    float3 way = to - from + float3(0, 0.094 * cos(3.14159 * s), 0);
-                    way.y *= 0.45;
-                    way = normalize(way);
+                    float3 from = (hand == 0 ? _HandR.xyz : _HandL.xyz) + float3(0, 0.012, 0.010);
+                    float3 to = _Origin.xyz + float3(sx * _Hold.x * 0.82, _Hold.y - 0.006, _Hold.z + 0.040);
+                    // where each begins and ends on the way from the palm: a finger between them, each longer than the one before
+                    float s0 = k == 0 ? 0.0 : k == 1 ? 0.235 : 0.575, s1 = k == 0 ? 0.205 : k == 1 ? 0.545 : 0.97, s = 0.5 * (s0 + s1);
+                    float3 bob = float3(0, 0.003 * sin(6.2832 * (PnRun(0.21) + 0.37 * col)), 0);
+                    float3 a = lerp(from, to, s0) + float3(0, 0.035 * sin(3.14159 * s0), 0) + bob, b = lerp(from, to, s1) + float3(0, 0.035 * sin(3.14159 * s1), 0) + bob;
+                    float3 way = normalize(b - a);
                     Laid l = (Laid)0;
-                    float len = lerp(0.050, 0.135, s) * open;
-                    l.p0 = c - way * (0.5 * len) - _Origin.xyz;
-                    l.p1 = c + way * (0.5 * len) - _Origin.xyz;
-                    l.h0 = lerp(0.022, 0.066, s) * open;
-                    l.h1 = lerp(0.028, 0.078, s) * open;
+                    l.p0 = a - _Origin.xyz;
+                    l.p1 = lerp(a, b, open) - _Origin.xyz;
+                    float broad = max(0.072, _Hold.x * 0.32);
+                    l.h0 = lerp(0.026, broad, s0) * open;
+                    l.h1 = lerp(0.026, broad, s1) * open;
                     l.s0 = l.s1 = normalize(cross(float3(0, 1, 0), way));
                     l.thick = lerp(0.007, 0.018, s);
                     l.kind = 1;
                     float3 up;
                     q = _Origin.xyz + OnSlab(l, v.pos, v.shift, up);
                     float d = frac(PnRun(0.5) - 0.55 * s + 0.5 * hand);
-                    lit = 0.18 + 1.0 * smoothstep(0.0, 0.14, d) * exp(-d * 6.0);
-                    tier = lerp(PN_MIND, PN_WHITE, 0.12);
+                    lit = 0.14 + 0.9 * smoothstep(0.0, 0.14, d) * exp(-d * 6.0);
+                    // of the same stuff as the plate they grow into
+                    tier = Lies(PN_FIRST).gold > 0.5 ? PN_GOLD : PN_MIND;
                     own = saturate(v.what.z + 0.2 * (s - 0.5));
                     bright = 1.02;
                 }

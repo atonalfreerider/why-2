@@ -65,7 +65,7 @@ Shader "Why/PnMind"
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
                 if (_Halo > 1.5)
                 {
-                    // a sliver that turns its flat to the eye
+                    // a ray that turns its flat to the eye
                     float3 at = TransformObjectToWorld(v.pos), to = TransformObjectToWorldDir(v.way);
                     float3 side = normalize(cross(to, _WorldSpaceCameraPos - at) + 1e-6);
                     at += side * v.about.y * length(UNITY_MATRIX_M._m00_m10_m20);
@@ -103,13 +103,15 @@ Shader "Why/PnMind"
                 float show = _Shine.w * _PnShow.x;
                 if (_Halo > 1.5)
                 {
-                    // fainter the further off; a light goes out along it from the brow
-                    float far = i.own.y, chance = PnHash(float2(i.own.z, 8.3));
-                    float run = frac(PnRun(0.55) - far * 0.9);
-                    float pulse = smoothstep(0.0, 0.14, run) * exp(-run * 6.0);
-                    float rim = smoothstep(0.55, 1.0, abs(i.own.x));
-                    float3 c = lerp(PN_MIND, float3(0.85, 0.92, 1.0), 0.45) * (0.20 + 0.16 * chance + 0.55 * pulse + 0.18 * rim);
-                    return half4(c * saturate(1.05 - far) * _Looks * _PnShow.x, 0);
+                    // soft at its sides, fainter the further off; a light goes out along it from the brow, and toward its end it comes apart
+                    float far = i.own.y, ray = i.own.z;
+                    float run = frac(PnRun(0.55) - far * 0.9 + ray * 0.31);
+                    float pulse = smoothstep(0.0, 0.16, run) * exp(-run * 5.0);
+                    float soft = saturate(1 - i.own.x * i.own.x);
+                    float apart = lerp(1.0, 0.35 + 0.65 * smoothstep(0.2, 0.8, abs(frac(far * 4.0 - PnRun(0.55) * 4.0 + ray * 0.37) - 0.5) * 2.0), smoothstep(0.45, 0.75, far));
+                    float3 c = lerp(PN_MIND, float3(0.85, 0.92, 1.0), 0.55) * (0.34 + 0.55 * pulse);
+                    float fade = smoothstep(0.0, 0.06, far) * (1 - smoothstep(0.35, 1.0, far));
+                    return half4(c * soft * soft * fade * apart * _Looks * _PnShow.x, 0);
                 }
 
                 if (_Halo > 0.5)

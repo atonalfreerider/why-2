@@ -121,7 +121,7 @@ Shader "Why/PnRiver"
                     // no corner anywhere behind the head: what begins at a distance begins round
                     float beyond = 0.5 * (back - 0.22 + sqrt((back - 0.22) * (back - 0.22) + 0.06));
                     float wide = PN_CLEAR + 0.66 * beyond + abs(a.x) * lerp(0.14, 0.46 * _River.x, smoothstep(0.10, 1.6, back));
-                    float2 gone = float2((a.x < 0 ? -1 : 1) * wide, own.y * 1.3 + 0.05 * smoothstep(0.1, 0.5, back) - 0.30 * smoothstep(0.70, 1.5, back));
+                    float2 gone = float2((a.x < 0 ? -1 : 1) * wide, own.y * 1.3 + 0.05 * smoothstep(0.1, 0.5, back) - 0.30 * smoothstep(0.45, 1.7, back));
                     at = lerp(own, gone, parted);
                     cord = 1 - parted;
                 }
@@ -149,6 +149,8 @@ Shader "Why/PnRiver"
             // a strand is made of straight pieces: its way is worked out where they meet, and runs straight from there to there
             float3 Straight(int i, float4 a, float4 c, float4 e, float p, out PnBed bed, out float cord, out float gold)
             {
+                // behind the head no pieces: smooth curves, not the corners of bent wire
+                if (p <= 0) return Place(i, a, c, e, p, bed, cord, gold);
                 float ph = floor(a.z * 3) / 3, f = (p + PN_BACK) / PN_PIECE + ph, k = floor(f + 0.001);
                 // far off the pieces are too small to tell
                 bool far = p > 2.5;

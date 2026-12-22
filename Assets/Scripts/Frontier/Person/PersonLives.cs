@@ -33,6 +33,32 @@ namespace Why.Frontier
     {
         public const int Lives = 800, Years = 20, Row = Years + 1;
 
+        /// <summary>
+        /// The roads (PersonRoads): at these years the lives are sorted by what they keep against today into lanes: less than a third, up to two
+        /// thirds, about the same, twice and more, five times and more, thirty times and more; and last those who are no longer alive or lost
+        /// their work.
+        /// </summary>
+        public const int Knots = 9, Lanes = 7, Ended = Lanes - 1;
+
+        public static readonly int[] KnotYear = { 0, 1, 2, 3, 5, 7, 10, 14, 20 };
+
+        /// <summary>Where the lanes part, in steps of ten against today.</summary>
+        static readonly double[] LaneFrom = { -0.5, -0.18, 0.3, 0.7, 1.5 };
+
+        /// <summary>More followers than this: widely known.</summary>
+        const double Known10k = 10000;
+
+        /// <summary>Of each life the lane at each knot (life * Knots + knot).</summary>
+        public readonly byte[] Lane = new byte[Lives * Knots];
+
+        /// <summary>By knot and lane (knot * Lanes + lane): how many are there, their middle height, how many of them are beyond the gold line, how many are widely known.</summary>
+        public readonly int[] Count = new int[Knots * Lanes], Gilt = new int[Knots * Lanes], Famous = new int[Knots * Lanes];
+
+        public readonly float[] Mid = new float[Knots * Lanes];
+
+        /// <summary>By pair of neighbouring knots: how many go from which lane to which ((knot * Lanes + from) * Lanes + to).</summary>
+        public readonly int[] Flow = new int[(Knots - 1) * Lanes * Lanes];
+
         /// <summary>What a grain can belong to: the fourteen outputs, by number.</summary>
         public const int Outputs = 14;
 
@@ -54,6 +80,9 @@ namespace Why.Frontier
 
         const int Few = 5;
 
+        /// <summary>Whether a life is no longer alive so many years on.</summary>
+        public bool Dead(int life, int years) => ends[life] <= years;
+
         /// <summary>What the life in the middle keeps after ten years, against today.</summary>
         public double Middle;
 
@@ -63,7 +92,8 @@ namespace Why.Frontier
         readonly FrontierLife engine;
         readonly LifeRates rates;
         readonly double[] pay = new double[Lives * Row], part = new double[Lives * Row], sort = new double[Lives];
-        readonly float[] ends = new float[Lives], lost = new float[Lives];
+        readonly float[] ends = new float[Lives], lost = new float[Lives], seen = new float[Lives * Row], heights = new float[Lives];
+        readonly byte[] raw = new byte[Row];
 
         public PersonLives(LifeRates rates)
         {
@@ -79,6 +109,72 @@ namespace Why.Frontier
         {
             Pays(a, ids);
             Lay(a);
+            Sort();
+        }
+
+        /// <summary>The lane of a life that stands so high, in steps of ten against today, with so much of it still there.</summary>
+        public static int LaneOf(float height, float there)
+        {
+            if (there < 0.5f) return Ended;
+            int lane = 0;
+            while (lane < LaneFrom.Length && height >= LaneFrom[lane]) lane++;
+            return lane;
+        }
+
+        /// <summary>
+        /// Sorts the lives into the lanes of the roads. A life changes its lane only if it stays there the year after too, so that a single
+        /// year's luck makes no road; whoever is gone stays gone.
+        /// </summary>
+        void Sort()
+        {
+            Array.Clear(Count, 0, Count.Length);
+            Array.Clear(Gilt, 0, Gilt.Length);
+            Array.Clear(Famous, 0, Famous.Length);
+            Array.Clear(Flow, 0, Flow.Length);
+            float known = (float)Math.Log10(1 + Known10k);
+            for (int i = 0; i < Lives; i++)
+            {
+                for (int y = 0; y < Row; y++)
+                {
+                    int t = 4 * (y * Lives + i);
+                    raw[y] = (byte)LaneOf(Way[t], Way[t + 3]);
+                }
+
+                int lane = raw[0], knot = 0;
+                for (int y = 0; y < Row; y++)
+                {
+                    if (lane != Ended && raw[y] != lane && (raw[y] == Ended || y < Years && raw[y + 1] == raw[y])) lane = raw[y];
+                    if (knot >= Knots || y != KnotYear[knot]) continue;
+                    Lane[i * Knots + knot] = (byte)lane;
+                    int at = knot * Lanes + lane;
+                    Count[at]++;
+                    if (Way[4 * (y * Lives + i) + 2] > 0) Gilt[at]++;
+                    if (seen[i * Row + y] >= known) Famous[at]++;
+                    if (knot > 0) Flow[((knot - 1) * Lanes + Lane[i * Knots + knot - 1]) * Lanes + lane]++;
+                    knot++;
+                }
+            }
+
+            for (int k = 0; k < Knots; k++)
+            {
+                for (int l = 0; l < Lanes; l++)
+                {
+                    int n = 0;
+                    for (int i = 0; i < Lives; i++)
+                    {
+                        if (Lane[i * Knots + k] == l) heights[n++] = Way[4 * (KnotYear[k] * Lives + i)];
+                    }
+
+                    if (n == 0)
+                    {
+                        Mid[k * Lanes + l] = 0;
+                        continue;
+                    }
+
+                    Array.Sort(heights, 0, n);
+                    Mid[k * Lanes + l] = heights[n / 2];
+                }
+            }
         }
 
         /// <summary>
@@ -128,7 +224,11 @@ namespace Why.Frontier
             for (int i = 0; i < Lives; i++)
             {
                 Fate[4 * i] = Fate[4 * i + 1] = Fate[4 * i + 2] = Fate[4 * i + 3] = 99;
-                for (int y = 0; y < Row; y++) pay[i * Row + y] = engine.Pay(i, y);
+                for (int y = 0; y < Row; y++)
+                {
+                    pay[i * Row + y] = engine.Pay(i, y);
+                    seen[i * Row + y] = engine.Seen(i, y);
+                }
             }
 
             // what every life has, before anything else is put out
@@ -201,6 +301,7 @@ namespace Why.Frontier
                 Share[o1] = 0.10f;
                 for (int i = 0; i < Lives; i++)
                 {
+                    for (int k = 0; k < Row; k++) seen[i * Row + k] = engine.Seen(i, k);
                     int y = 1;
                     while (y <= Years && engine.On(i, y)) y++;
                     Fate[4 * i + 1] = y > Years ? 99 : y - (float)Chance(i, 4);

@@ -447,7 +447,7 @@ namespace Why.Frontier
         static readonly Look[] wide =
         {
             new Look(0.54f, 0.64f, 0.83f, 3.84f, 10.6f, -23), new Look(0.13f, 0.17f, 0.85f, 1.26f, 14.5f, 0), new Look(0.32f, 0.03f, 0.505f, 0.41f, 52.7f, 13.2f),
-            new Look(0, 0, 1.72f, 4.8f, 35, 0), new Look(3.45f, 3.32f, -0.37f, 9.13f, -7, -1.1f), new Look(0.30f, 0.62f, 1.25f, 4.3f, 9, -58), new Look(0.45f, 0.67f, 0, 5.63f, 12, 0)
+            new Look(0, 0, 1.72f, 4.8f, 35, 0), new Look(3.45f, 3.32f, -0.37f, 9.13f, -7, -1.1f), new Look(0.40f, 0.55f, 1.22f, 3.40f, 19, -41), new Look(0.45f, 0.67f, 0, 5.63f, 12, 0)
         };
 
         static readonly Look[] tall =

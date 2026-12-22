@@ -1,0 +1,15 @@
+{"about": "Which group a line belongs to: the first rule whose beginning fits. Fixed on 22 December 2026 before any score. Of a firm's quarterly and yearly line, and of a monthly and a yearly line of the same thing, the one with more full years counts, the finer one if equal.",
+ "rules": [
+  ["matter.air", "nature"], ["matter.warmth", "nature"], ["matter.sea", "nature"], ["matter.ice", "nature"],
+  ["matter.energy", "energy"], ["matter.electricity", "energy"], ["matter.us.electricity", "energy"],
+  ["matter.price", "prices"], ["life.price", "prices"], ["life.food", "prices"],
+  ["matter.tech", "machines"], ["mind.world.ai_", "machines"], ["mind.us.ai_", "machines"], ["mind.us.chatgpt", "machines"],
+  ["life.", "living"],
+  ["mind.us.share_", "shares"],
+  ["mind.us.prices", "money"], ["mind.us.fed_rate", "money"], ["mind.us.rate_", "money"], ["mind.us.money_m2", "money"], ["mind.us.debt", "money"], ["mind.us.dollar", "money"], ["mind.us.house_prices", "money"], ["mind.euro.", "money"],
+  ["mind.us.wealth_", "parts"], ["mind.us.work_share", "parts"], ["mind.us.online_share", "parts"], ["mind.us.income_middle", "parts"],
+  ["matter.us.industry", "work"], ["mind.us.", "work"],
+  ["mind.firm.", "firms"],
+  ["mind.", "world"]
+ ],
+ "twins": [["_q", "_y"], ["_month", "_year"]]}

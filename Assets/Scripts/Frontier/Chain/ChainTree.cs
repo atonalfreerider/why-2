@@ -299,30 +299,17 @@ namespace Why.Frontier
             }
         }
 
-        /// <summary>Said under a year of the past: where, and how many of its trades are known; a smaller tree does not mean a smaller land.</summary>
-        internal static string Known
-        {
-            get
-            {
-                if (!(Now is ChainTree tree)) return "";
-                tree.Say();
-                return tree.known;
-            }
-        }
+        /// <summary>Of whom the Tree of the year speaks: from 2015 to today it changes from one land to the whole world, and that is said as large as the year.</summary>
+        internal static string Land => ChainState.Net == null ? "" : ChainState.Net.Today ? "The world" : ChainState.Net.Moments[ChainState.Net.Now].land == "USA" ? "United States" : ChainWords.Place(ChainState.Net);
 
-        string light = "", known = "";
+        string light = "";
         int told = -1;
-        bool tall;
 
         void Say()
         {
-            if (net == null || told == net.Now && tall == ChainRoot.Upright) return;
-            (told, tall) = (net.Now, ChainRoot.Upright);
-            ChainNet.Moment m = net.Moments[told];
+            if (net == null || told == net.Now) return;
+            told = net.Now;
             light = $"One leaf is ${ChainWords.Count(LeafWorth)} that {(net.Today ? "stays there in a year" : "stayed there in the year")}";
-            int trades = 0;
-            foreach (ChainNet.Node a in m.Facts) trades += a != null && (a.kind == "industry" || a.kind == "good") ? 1 : 0;
-            known = net.Today ? "" : $"{(tall && m.land == "USA" ? "U.S." : ChainWords.Place(net))}, {trades} of its trades";
         }
 
         // ---- the names of the first glance

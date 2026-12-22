@@ -20,7 +20,7 @@ namespace Why.Frontier
         public override IEnumerable<string> RequiredTexts => new[] { ChainNet.Path, ChainNet.PastPath };
 
         /// <summary>Seconds in which the streams dry up, everything glides to its place in another year, and the streams run again.</summary>
-        const float Dry = 0.4f, Glide = 2.0f, Flow = 0.6f;
+        const float Dry = 0.1f, Glide = 1.65f, Flow = 0.6f;
 
         /// <summary>Seconds in which what belongs to a picked thing takes its place round it, and goes back.</summary>
         const float Gather = 1.5f;
@@ -90,7 +90,7 @@ namespace Why.Frontier
             FrontierMode.Words[(int)Mode.Why] = new ModeWords
             {
                 Sentence = ChainWords.Sentence, Questions = ChainWords.Questions, Key = ChainWords.Key, Light = () => ChainForm.Now?.Light, Find = Find,
-                Years = () => (1, 0), Stops = stops.Length > 1 ? stops : null, YearNote = () => ChainTree.Known
+                Years = () => (1, 0), Stops = stops.Length > 1 ? stops : null, YearNote = () => "", YearPlace = () => ChainTree.Land
             };
             FrontierShots.Setting("mode", v => FrontierMode.Set((Mode)Enum.Parse(typeof(Mode), v, true), 0));
             FrontierShots.Setting("node", v => FrontierState.Picked = v == "none" ? null : PickOf(net.Of(v)));
@@ -272,6 +272,8 @@ namespace Why.Frontier
                 }
 
                 ChainState.Turn(want);
+                // nothing of the new year stands yet, also for those who look in this same frame: the cups and clamps wait for the wood
+                ChainState.Settled01 = glided = 0;
                 foreach (ChainNet.Node n in net.Nodes)
                 {
                     picks[n.Index].Name = n.name;

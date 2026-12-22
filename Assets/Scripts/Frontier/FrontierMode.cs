@@ -49,6 +49,9 @@ namespace Why.Frontier
         /// <summary>What stands under the year when it is not today: where that was. Null: that it is a projection, when it lies ahead.</summary>
         public Func<string> YearNote;
 
+        /// <summary>Which part of the world the year shown speaks of, written under the year as large as it, today too. Null: nothing.</summary>
+        public Func<string> YearPlace;
+
         /// <summary>Where the picked thing stands in this mode and how near to come, or null when it has no place there.</summary>
         public Func<Pick, (Vector3 at, float distance)?> Find;
     }

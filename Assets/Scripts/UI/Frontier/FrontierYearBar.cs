@@ -36,7 +36,7 @@ namespace Why.UI
         readonly Image hit, past, lived, tick, knobImage, playImage;
         readonly Image[] dots = new Image[Dots];
         readonly FrontierWord play, today, first, last;
-        readonly TextMeshProUGUI figure, note, small;
+        readonly TextMeshProUGUI figure, note, small, place;
         readonly UiFade figureFade, barFade;
         float First = FrontierState.First, Last = FrontierState.Last, width = 460, foot, resting, stir;
         Vector2 screen;
@@ -77,6 +77,8 @@ namespace Why.UI
             large = UiFactory.Rect(parent, "Year shown");
             figure = FrontierUi.Bare(HudKit.Line(large, "Figure", "2026", 38, FrontierUi.Bright, FontStyles.Normal, TextAlignmentOptions.Right));
             note = FrontierUi.Bare(HudKit.Line(large, "Note", "projection \u2248", FrontierUi.Small + 1, FrontierUi.Quiet, FontStyles.Normal, TextAlignmentOptions.Right));
+            // whom the year speaks of, as large as the year (ModeWords.YearPlace)
+            place = FrontierUi.Bare(HudKit.Line(large, "Place", "", 38, FrontierUi.Bright, FontStyles.Normal, TextAlignmentOptions.Right));
             figureFade = new UiFade(large.gameObject, 0, 3.5f, false);
             barFade = new UiFade(bar.gameObject, 1, 4, true);
             LabelSystem.KeepClear(bar);
@@ -187,6 +189,9 @@ namespace Why.UI
             else large.Place(new Vector2(0.5f, 0), new Vector2(1, 0), new Vector2(-316, 38), new Vector2(150, 64));
             figure.rectTransform.Place(new Vector2(1, 1), new Vector2(1, 1), Vector2.zero, new Vector2(150, 42));
             note.rectTransform.Place(new Vector2(1, 1), new Vector2(1, 1), new Vector2(0, -42), new Vector2(150, 20));
+            // on a phone both are smaller, for the line about the leaf stands beside them
+            figure.fontSize = place.fontSize = portrait ? 28 : 38;
+            place.rectTransform.Place(new Vector2(1, 1), new Vector2(1, 1), new Vector2(0, portrait ? -32 : -41), new Vector2(portrait ? 150 : 300, 42));
             shownYear = -1;
         }
 
@@ -287,7 +292,12 @@ namespace Why.UI
             last.Tick(dt);
 
             stir = dragging || playing ? 0.8f : Mathf.Max(0, stir - dt);
-            figureFade.Show(fits && FrontierMode.Now != Mode.Next && !low && (!now || stir > 0));
+            string where = FrontierMode.Words[(int)FrontierMode.Now]?.YearPlace?.Invoke() ?? "";
+            if (ScreenLayout.IsPortrait && where == "United States") where = "U.S.";
+            if (place.text != where) place.text = where;
+            // today the year is not written over it: the row's own word says it, and a law's way in stands there
+            figure.enabled = note.enabled = !now || where.Length == 0;
+            figureFade.Show(fits && FrontierMode.Now != Mode.Next && !low && (!now || stir > 0 || where.Length > 0));
             figureFade.Tick(dt);
             bool near = fits && low && (!now || stir > 0);
             if (small.gameObject.activeSelf != near) small.gameObject.SetActive(near);

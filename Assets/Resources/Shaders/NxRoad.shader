@@ -1,6 +1,7 @@
-// The next year as roads of cut plates (NextYear): what is known closed, the year after loose, thin plates as far as eight of ten should fall,
-// what came dropping into its place; the terraces under them, the head that looks along them, its mind and its beam. One look for all of
-// it (WhyFacet.hlsl): a facet is one tier, pure; light on the few edges that are meant; light that runs from plate to plate.
+// "Next year" (NextYear): fifteen lanes on one flat picture that faces the viewer. Roads of cut plates of what is known, the blade past which
+// everything is guessed, three loose runs to a gate, the gate and what flies into it; the head of "Why" that looks along them, its mind and
+// its beam. One look for all of it (WhyFacet.hlsl): a facet is one tier, pure; light on the few edges that are meant; light that runs from
+// plate to plate.
 Shader "Why/NxRoad"
 {
     Properties
@@ -36,15 +37,16 @@ Shader "Why/NxRoad"
                 float _Show, _Dst, _ZWrite, _Cull;
             CBUFFER_END
 
-            float4 _YearRoad[16]; // for each road: how far above its place what came still is, whether it is there, the flash, the forecast proven
-            float4 _YearWave;     // the road that is looked at, how far along it the light has run (d), how strongly
+            float4 _YearRoad[16]; // for each lane: the flash as what came lands in its gate
+            float4 _YearWave;     // the lane that is looked at, how far across the light has run, how strongly
+            float _YearPx;        // one pixel of the first view, in the world
 
             struct Attributes
             {
                 float3 pos : POSITION;
                 float4 corner : TEXCOORD0; // barycentric, what it is part of
-                float4 turns : TEXCOORD1;  // lit sides, road
-                float4 more : TEXCOORD2;   // chance, how far along the road (d), tier and light of the sides that only divide, brightness
+                float4 turns : TEXCOORD1;  // lit sides, lane
+                float4 more : TEXCOORD2;   // chance, how far across (its own x), tier and light of the sides that only divide, brightness
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -56,7 +58,6 @@ Shader "Why/NxRoad"
                 nointerpolation float3 turns : TEXCOORD2;
                 nointerpolation float4 look : TEXCOORD3; // tier, chance, quiet, kind
                 nointerpolation float2 lit : TEXCOORD4;  // brightness, light that runs over it
-                float fade : TEXCOORD5;
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -74,54 +75,55 @@ Shader "Why/NxRoad"
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
                 int kind = (int)(v.corner.w + 0.5), road = (int)(v.turns.w + 0.5);
                 float chance = v.more.x, along = v.more.y, tier = floor(v.more.z + 0.001), quiet = (v.more.z - tier) * 10.0, bright = v.more.w, lit = 0;
-                float4 r = _YearRoad[road];
                 float3 pos = v.pos;
                 o.corner = v.corner.xyz;
                 o.turns = v.turns.xyz;
-                bool there = true;
 
-                if (kind <= 4)
+                // the lane that is looked at: a light runs across it, road, runs and gate, and what it has passed stays brighter
+                bool looked = road < 15 && abs(_YearWave.x - road) < 0.5;
+                float wave = 0, passed = 0;
+                if (looked)
                 {
-                    // light runs along every road toward the year to come; along the one that is looked at a brighter one, once
-                    lit = 0.22 * Runs(PnRun(0.22) - along * 0.035 - road * 0.381966);
-                    if (abs(_YearWave.x - road) < 0.5)
-                    {
-                        float x = (along - _YearWave.y) / 1.9;
-                        lit += _YearWave.z * (0.22 + 1.3 * exp(-x * x));
-                        bright *= 1.0 + 0.18 * _YearWave.z;
-                    }
+                    float x = (along - _YearWave.y) / 0.45;
+                    wave = _YearWave.z * exp(-x * x);
+                    passed = _YearWave.z * smoothstep(-0.2, 0.2, _YearWave.y - along);
                 }
 
-                if (kind == 2 || kind == 3)
+                if (kind == 1 || kind == 3)
+                {
+                    lit = 0.22 * Runs(PnRun(0.22) - along * 0.09 - road * 0.381966) + 1.2 * wave;
+                    if (looked) bright *= 1.0 + 0.20 * _YearWave.z;
+                }
+                else if (kind == 9 || kind == 11)
+                {
+                    // the gate is what is looked at: it lights as the light arrives
+                    lit = 0.9 * wave;
+                    bright *= 1.0 + 0.75 * passed;
+                }
+                else if (kind == 2)
                 {
                     // what is not yet is never quite still
-                    // (the plates of a range drift as one: apart, its pane would split)
-                    pos.y += 0.012 * sin(6.2831853 * PnRun(0.16) + road * 2.4);
-                    bright *= lerp(1.0, kind == 2 ? 0.22 : 0.55, r.w);
-                    if (kind == 3) lit *= 0.4;
+                    pos.y += 1.3 * _YearPx * sin(6.2831853 * PnRun(0.22) + chance * 6.2831853);
+                    lit = 0.5 * Runs(PnRun(0.19) - chance);
                 }
-                else if (kind == 4)
-                {
-                    there = r.y > 0.5;
-                    pos.y += r.x;
-                    lit += r.z * 2.4;
-                }
-                else if (kind == 5) lit = 0.18 * Runs(PnRun(0.09) - along * 0.02 - tier * 0.3 - chance * 0.2);
+                else if (kind == 4) lit = 2.2 * _YearRoad[road].x;
                 else if (kind == 6) lit = 0.35 * Runs(PnRun(0.2) - chance);
                 else if (kind == 7) lit = 1.6 * Runs(PnRun(0.3) - chance);
+                else if (kind == 10) lit = 0.45 * Runs(PnRun(0.12) + v.pos.y * 0.11);
 
                 o.look = float4(tier, chance, quiet, kind);
                 o.lit = float2(bright, lit);
-                o.fade = v.more.w;
                 o.at = TransformObjectToWorld(pos);
-                o.positionCS = there ? TransformWorldToHClip(o.at) : float4(2, 2, 2, 1);
+                o.positionCS = TransformWorldToHClip(o.at);
                 return o;
             }
 
             half4 Frag(Varyings i) : SV_Target
             {
                 int kind = (int)(i.look.w + 0.5);
-                float3 tier = PnTier(i.look.x), eye = _WorldSpaceCameraPos;
+                int which = (int)(i.look.x + 0.5);
+                // the blade belongs to no tier: it has the pale light of the curtain of the other tabs
+                float3 tier = which == 3 ? float3(0.62, 0.72, 0.88) : PnTier(i.look.x), eye = _WorldSpaceCameraPos;
                 if (kind == 8)
                 {
                     // the beam: thin light, brightest at the eye and along its middle
@@ -130,17 +132,22 @@ Shader "Why/NxRoad"
                 }
 
                 float3 n = WhyFacetNormal(i.at, eye);
-                float tone = WhyFacetTone(n, i.at, eye, i.look.y, 0.55), edge = WhyFacetEdge(i.corner, i.turns, 1.15, i.look.z);
+                float tone = WhyFacetTone(n, i.at, eye, i.look.y, kind == 9 || kind == 10 ? 0.35 : 0.5), edge = WhyFacetEdge(i.corner, i.turns, 1.15, i.look.z);
                 if (kind == 6)
                 {
+                    // the far side of the skull first, faintly: the near panes let it through
+                    if (_Cull > 0.5 && _Cull < 1.5) return half4(tier * (0.012 + 0.03 * tone + 0.14 * edge) * _Show, 0);
                     // dark glass: the stone behind it shows
-                    float3 c = WhyFacetLight(tier, 0.06 + 0.60 * tone, edge * 0.95, i.lit.y * 0.4);
-                    return half4(c * _Show, 0.42 * _Show);
+                    float3 g = WhyFacetLight(tier, 0.10 + 0.75 * tone, edge * 1.25, i.lit.y * 0.4);
+                    return half4(g * _Show, 0.58 * _Show);
                 }
 
-                if (kind == 7) return half4(WhyFacetLight(tier, 0.30 + 1.3 * tone * (0.4 + 1.4 * i.look.y), edge, i.lit.y) * _Show, 1);
-                // what came stays outlined, however dark it lies
-                float3 c = WhyFacetLight(tier, (0.14 + tone) * i.lit.x, edge * (kind == 4 ? 1.0 : saturate(i.lit.x)), i.lit.y);
+                float3 c;
+                if (kind == 7) c = WhyFacetLight(tier, 0.30 + 1.3 * tone * (0.4 + 1.4 * i.look.y), edge, i.lit.y);
+                else if (kind == 5) c = tier * (0.08 + 0.34 * tone) * i.lit.x; // missed: dark in its own colour (its white edge is drawn round it)
+                else if (kind == 9 || kind == 11) c = which == 3 ? float3(0.78, 0.80, 0.85) * i.lit.x : tier * i.lit.x * (0.30 + 1.0 * tone + 0.9 * i.lit.y) + 0.06 * edge * i.lit.x;
+                else if (kind == 10) c = tier * i.lit.x * (0.10 + 0.85 * tone + 0.5 * i.lit.y) + tier * edge * 0.18;
+                else c = WhyFacetLight(tier, (0.16 + tone) * i.lit.x, edge * saturate(i.lit.x), i.lit.y);
                 return half4(c * _Show, 1);
             }
             ENDHLSL

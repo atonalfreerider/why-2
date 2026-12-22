@@ -30,7 +30,7 @@ namespace Why.Frontier
         UiFade fade, footFade, ringFade;
         Ring bank, fingers, night;
         Thumb more, harder;
-        FrontierWord asleep, beside, another, asItIs, post;
+        FrontierWord asleep, beside, another, asItIs, post, agents;
         Image way;
         readonly Image[] ticks = new Image[7];
         bool down, moved, over, loaded;
@@ -106,6 +106,7 @@ namespace Why.Frontier
                 else PersonState.Choose(true, true);
             });
             another = Word("Another work", () => PersonState.Choose(!PersonState.Choosing));
+            agents = Word("With agents", () => PersonState.SetAgents(!PersonState.Agents));
             post = Word("Send a post", PersonState.Post);
             footFade = new UiFade(foot.gameObject, 0, 4, true);
             fade = new UiFade(area.gameObject, 0, 4, true);
@@ -357,17 +358,18 @@ namespace Why.Frontier
             bool tall = PersonRoot.Upright, alone = PersonState.Beside == null;
             bool changed = false;
             bool free = !PersonState.Choosing;
-            changed |= Set(asItIs, free && (s.Pulled || PersonState.Beside != null && PersonState.Beside.Pulled || !AsUsual(s)), "As it is");
+            changed |= Set(asItIs, free && (s.Pulled || PersonState.Beside != null && PersonState.Beside.Pulled || !AsUsual(s) || PersonState.Agents), "As it is");
             changed |= Set(asleep, free, s.Asleep ? "Awake" : "Asleep");
             changed |= Set(post, free && FrontierState.Lens == Lens.Attention, "Send a post");
             changed |= Set(beside, free, alone ? "Beside someone" : "Alone");
             changed |= Set(another, true, free ? "Another work" : "Back");
+            changed |= Set(agents, free && alone && s.Work.Person, PersonState.Agents ? "Without agents" : "With agents");
             Vector2 size = ((RectTransform)canvas.transform).rect.size;
             if (changed || footWide != size.x)
             {
                 footWide = size.x;
                 float x = 0, gap = tall ? 16 : 26;
-                foreach (FrontierWord w in new[] { asItIs, asleep, post, beside, another })
+                foreach (FrontierWord w in new[] { asItIs, asleep, post, agents, beside, another })
                 {
                     if (!w.Rect.gameObject.activeSelf) continue;
                     w.Text.fontSize = tall ? 15 : 16;
@@ -375,6 +377,9 @@ namespace Why.Frontier
                     x = w.Place(x, 13) + gap;
                 }
 
+                // a screen held upright is narrow: where the words do not fit in one line, they all draw together
+                float fits = Mathf.Min(1, (size.x - 16) / Mathf.Max(1, x - gap));
+                foot.localScale = new Vector3(fits, fits, 1);
                 foot.Place(new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, tall ? 20 : 16), new Vector2(x - gap, 26));
             }
 
@@ -383,6 +388,7 @@ namespace Why.Frontier
             post.Tick(dt);
             beside.Tick(dt);
             another.Tick(dt);
+            agents.Tick(dt);
         }
 
         static bool AsUsual(PersonSelf s)

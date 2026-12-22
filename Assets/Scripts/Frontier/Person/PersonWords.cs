@@ -394,6 +394,24 @@ namespace Why.Frontier
             }
         }
 
+        /// <summary>Whether the name of an output is written now, and to the left of its light.</summary>
+        internal bool Shows(int output, out bool left)
+        {
+            LabelSpec l = output < outs.Length ? outs[output] : null;
+            left = l != null && l.Align == TextAlignmentOptions.Right;
+            return l != null && !l.Hidden;
+        }
+
+        /// <summary>Where the words about what may come are written, and half of their height in units of the interface; false while they are not.</summary>
+        internal bool May(out Vector3 world, out float half)
+        {
+            world = may.Data;
+            half = mayHigh / 2;
+            return !may.Hidden;
+        }
+
+        internal TextAlignmentOptions MayAlign => may.Align;
+
         /// <summary>Where the light of an output stands: over the water, in the direction that is its own.</summary>
         public static Vector3 Light(int output)
         {
@@ -448,7 +466,7 @@ namespace Why.Frontier
             {
                 PersonNet.Output o = net.Outputs[i];
                 outName[i] = Called(o, s);
-                outText[i] = outName[i] + Small + Pays(o, s) + (PersonState.Touched == i && !string.IsNullOrEmpty(o.needs) ? "\n" + Wrapped("needs " + o.needs, tall ? 26 : 34) : "");
+                outText[i] = outName[i] + Small + Pays(o, s) + (PersonState.Touched == i && !string.IsNullOrEmpty(o.needs) ? "\n" + Wrapped("needs " + o.needs, tall ? 26 : 34) : "") + (PersonState.Agents && PersonAgents.Carries(o.id) ? "\n" + PersonAgents.Carried : "");
             }
 
             payerText = s.Work.Person ? Capital(s.River > 0.45f ? s.Work.Many : s.Work.Payer) : null;
@@ -851,7 +869,7 @@ namespace Why.Frontier
             for (int i = 0; i < Hushed; i++) hush[i] = Mathf.Max(0, hush[i] - dt / 0.4f);
             foreach ((LabelSpec spec, Rect r, float _) in standing)
             {
-                if (r.width < 4 || !all.Contains(spec) && !PersonSeen.Says(spec) && !PersonFieldLayer.Says(spec)) continue;
+                if (r.width < 4 || !all.Contains(spec) && !PersonSeen.Says(spec) && !PersonFieldLayer.Says(spec) && !PersonAgents.Says(spec)) continue;
                 int at = Array.IndexOf(over, spec);
                 for (int i = 0; at < 0 && i < Hushed; i++)
                 {

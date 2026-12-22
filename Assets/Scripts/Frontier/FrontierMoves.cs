@@ -162,7 +162,7 @@ namespace Why.Frontier
 
             Color steel = Color.Lerp(FrontierLaw.State, Color.white, 0.35f);
             year = new LabelSpec { Text = "2018", Role = LabelRole.Title, Color = FrontierLaw.Attention, Align = TMPro.TextAlignmentOptions.Center, PixelOffset = new Vector2(0, 20), Priority = 11 };
-            first = new LabelSpec { Text = Rate(0, 3), Role = LabelRole.Value, Color = steel, Align = TMPro.TextAlignmentOptions.Left, PixelOffset = new Vector2(26, -14), Priority = 7 };
+            first = new LabelSpec { Text = Rate(0, 3), Role = LabelRole.Value, Color = steel, Align = TMPro.TextAlignmentOptions.Right, PixelOffset = new Vector2(-18, 36), Priority = 7 };
             second = new LabelSpec { Text = Rate(1, 8), Role = LabelRole.Value, Color = steel, Align = TMPro.TextAlignmentOptions.Left, PixelOffset = new Vector2(22, 34), Priority = 7 };
             title = new LabelSpec { Text = "A stone for each favour, a gap for each refusal", Role = LabelRole.Value, Color = steel, Align = TMPro.TextAlignmentOptions.Center, PixelOffset = new Vector2(0, 40), Priority = 6 };
             LabelSpec[] all = { year, first, second, title };
@@ -208,9 +208,18 @@ namespace Why.Frontier
 
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
-            if (!FrontierRoot.Ready || stoneRenderer == null || FrontierRoot.Presence <= 0) return;
-            FrontierState.Ease(ref own, FrontierState.Lens == Lens.Power);
-            float full = Mathf.SmoothStep(0, 1, own) * (1 - FrontierRoot.True);
+            if (!FrontierRoot.Ready || stoneRenderer == null) return;
+            if (FrontierRoot.Presence <= 0)
+            {
+                // the names go with the map
+                if (stoneRenderer.enabled) Names(ctx.Labels, 0, 0, 0, stoneRenderer.enabled = false);
+                own = 0;
+                return;
+            }
+
+            FrontierState.Ease(ref own, FrontierState.Lens == Lens.Power && FrontierRoot.Measure == Measure.Power);
+            // the last move that is known was made this year: later ones nobody has made yet
+            float full = Mathf.SmoothStep(0, 1, own) * (1 - FrontierRoot.True) * FrontierRoot.Between * (1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(FrontierState.Today + 0.8f, FrontierState.Today + 2.5f, FrontierRoot.Year)));
             stoneRenderer.enabled = full > 0.002f;
             if (!stoneRenderer.enabled)
             {
@@ -256,7 +265,7 @@ namespace Why.Frontier
             material.SetVectorArray(HeadId, heads);
             material.SetVector(ShowId, new Vector4(full, 0, 0, 0));
             material.SetVector(PickedId, held ? new Vector4(chosen.Path, Along(chosen.Round, laid[chosen.Path].Length), 1, 0) : Vector4.zero);
-            Names(ctx.Labels, walk, fade * full, chosen?.Path ?? 0, moved);
+            Names(ctx.Labels, walk, fade * full * FrontierRoot.Presence, chosen?.Path ?? 0, moved); // they fade with the map
         }
 
         /// <summary>The light on its way: it stands on the round just played and hops to the next as that comes.</summary>
@@ -305,7 +314,7 @@ namespace Why.Frontier
             if (Mathf.Abs(stone - stoneShown) > 1)
             {
                 stoneShown = stone;
-                first.PixelOffset = new Vector2(36 + 1.2f * stone, 25 - 1.75f * stone);
+                first.PixelOffset = new Vector2(-12 - 0.6f * stone, 28 + 0.6f * stone);
                 second.PixelOffset = new Vector2(20 + 0.6f * stone, 46 + stone);
                 moved = true;
             }

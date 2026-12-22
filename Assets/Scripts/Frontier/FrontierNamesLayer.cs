@@ -17,79 +17,39 @@ namespace Why.Frontier
 
         // ---------------------------------------------------------------- the lands
 
-        /// <summary>Where a land's name stands: a place of a tile, clear of its peaks, over them, or beside the land on the sea.</summary>
-        readonly struct Spot
-        {
-            public readonly string Zone, Tile;
-            public readonly float U, V, X, Y, Size, Steps;
-            public readonly TextAlignmentOptions Align;
+        /// <summary>The largest lands spell out "own more".</summary>
+        const int Great = 6;
 
-            /// <summary>The side it is read from: the south, as the whole world is (1), any other (-1), or every side (0).</summary>
-            public readonly int Side;
+        /// <summary>The number under a name, a step quieter than the name.</summary>
+        const string Number = "<color=#CDD3DF>";
 
-            /// <summary>A name with a height (steps) hovers there; without one it lies on the ground.</summary>
-            public Spot(string zone, string tile, float u, float v, float size, TextAlignmentOptions align = TextAlignmentOptions.Center, float x = 0, float y = 0, float steps = float.NaN, int side = 0)
-            {
-                Zone = zone;
-                Tile = tile;
-                U = u;
-                V = v;
-                Size = size;
-                Align = align;
-                X = x;
-                Y = y;
-                Steps = steps;
-                Side = side;
-            }
-        }
-
-        /// <summary>
-        /// The biggest and most asked-for lands first; no two names touch in the view of the whole world. A name that hovers
-        /// behind its land there would hang over the next one from any other side: it has a second place on the ground.
-        /// </summary>
-        static readonly Spot[] Spots =
-        {
-            new Spot("USA", "USA", 0.210f, -0.285f, 25), new Spot("EU27", "EU27", -0.060f, -0.594f, 25), new Spot("CHN", "CHN", 0.060f, -0.410f, 25),
-            new Spot("IND", "IND", -0.453f, 0.100f, 25), new Spot("AFR", "AFR", 0.237f, 0.089f, 25),
-            new Spot("LAC", "LAC.south", -0.286f, 0.668f, 17), new Spot("SEA", "SEA", -0.588f, -0.465f, 17), new Spot("BRA", "BRA", -0.164f, 0.113f, 17),
-            new Spot("RUS", "RUS", -0.128f, -0.203f, 17), new Spot("JPN", "JPN", 0.194f, -0.199f, 17, TextAlignmentOptions.Left, 9),
-            new Spot("GBR", "GBR", -0.253f, -0.047f, 17, TextAlignmentOptions.Right, -9), new Spot("MEA", "MEA", 0.067f, 0.545f, 17),
-            new Spot("MEX", "MEX", -0.069f, -0.290f, 17, TextAlignmentOptions.Center, 0, -20), new Spot("SAS", "SAS.west", -0.058f, -0.245f, 17, TextAlignmentOptions.Center, 0, 4),
-            new Spot("CAN", "CAN", 0.150f, 0.020f, 16, TextAlignmentOptions.Center, 0, 10, 4.7f, 1), new Spot("KOR", "KOR", 0.089f, -0.044f, 16, TextAlignmentOptions.Left, 9),
-            new Spot("OCE", "OCE", 0.130f, -0.201f, 16, TextAlignmentOptions.Center, 0, -30), new Spot("SAU", "SAU", -0.092f, -0.149f, 15, TextAlignmentOptions.Center, 10),
-            new Spot("REU", "REU.east", -0.010f, 0.020f, 15, TextAlignmentOptions.Center, 0, 16, 3.8f, 1), new Spot("TWN", "TWN", 0.003f, -0.201f, 15, TextAlignmentOptions.Center, 0, -14),
-            new Spot("CAN", "CAN", 0.150f, 0.020f, 16, side: -1), new Spot("REU", "REU.turkey", 0, 0, 15, side: -1)
-        };
-
-        /// <summary>The first few carry the world alone from very far, and spell out "own more".</summary>
-        const int Great = 5;
-
-        const float GreatPx = 20;
-
-        /// <summary>
-        /// Where a name may step to, in turn, from the ruler, a panel, a greater name or the screen's edge (pixels): the great
-        /// ones along their wide lands, the others hardly, and a little lower where a narrow screen crowds them.
-        /// </summary>
-        static readonly Vector2[] Aside = { new Vector2(34, 0), new Vector2(-34, 0), new Vector2(68, 0), new Vector2(-68, 0), new Vector2(92, 0) },
-            AsideLess = { new Vector2(22, 0), new Vector2(-22, 0), new Vector2(0, -16), new Vector2(22, -16), new Vector2(-22, -16) };
-
-        /// <summary>The number under a name, in the water's colour.</summary>
-        const string Number = "<color=#BDE4FF>";
+        /// <summary>The ink of cities, and of a word that has gold ground behind it.</summary>
+        static readonly Color City = new Color(0.94f, 0.95f, 0.97f), OnGold = new Color(1f, 0.97f, 0.90f), Lesser = new Color(0.86f, 0.89f, 0.94f);
 
         sealed class Land
         {
-            public Spot Spot;
             public int Zone;
             public LabelSpec Name;
 
-            /// <summary>Its name as it is set, and in two lines for a tall screen.</summary>
-            public string Called, Stacked;
+            public Pick Pick;
+
+            /// <summary>Its place and size.</summary>
+            public FrontierLandNames.Word Word;
+
+            /// <summary>Its name, and in two lines.</summary>
+            public string Known, Stacked;
 
             public int Said;
-            public bool Great, Long, Tall;
+            public bool Long, Tall;
+
+            /// <summary>So many pixels the name is still off its place since a number came in under it or went: it does not jump.</summary>
+            public float Off;
 
             /// <summary>False while another land stands in front of its place, as it was when the camera and the land last stood like that.</summary>
             public bool Clear = true;
+
+            /// <summary>True while nothing of the ground stands before it; to be read it must also not lie on the company one looks into.</summary>
+            public bool Open = true;
 
             public int Asked = -1;
         }
@@ -120,6 +80,11 @@ namespace Why.Frontier
         const float TownsFrom = 0.03f, TownsTo = 5.2f;
 
         FrontierLand land;
+        FrontierLandNames naming;
+
+        /// <summary>Where the names of the lands stand.</summary>
+        internal static FrontierLandNames Naming { get; private set; }
+
         readonly List<Land> lands = new List<Land>();
         readonly List<Town> towns = new List<Town>();
         readonly List<Rect> room = new List<Rect>();
@@ -127,16 +92,18 @@ namespace Why.Frontier
         int turn;
         float light = 1;
 
-        /// <summary>True while the camera looks north, more or less.</summary>
-        bool south = true;
-
-        public override void Prepare(GraphContext ctx) => land = ctx.Shared<FrontierLand>(FrontierLand.SharedKey);
+        public override void Prepare(GraphContext ctx)
+        {
+            land = ctx.Shared<FrontierLand>(FrontierLand.SharedKey);
+            if (land != null) naming = new FrontierLandNames(land, this);
+        }
 
         public override void Upload(GraphContext ctx)
         {
             if (land == null || !FrontierRoot.Ready) return;
             labels = ctx.Labels;
-            for (int i = 0; i < Spots.Length; i++) AddLand(Spots[i], i);
+            Naming = naming;
+            foreach (FrontierLandNames.Word w in naming.Words) AddLand(w);
             foreach (FrontierLand.City c in land.Cities.OrderByDescending(c => c.weight)) AddTown(c);
             FrontierLabels.Publish(this);
             AddLines();
@@ -145,43 +112,25 @@ namespace Why.Frontier
             FrontierCards.Register("zone", Lens.People, LandCard);
         }
 
-        int TileOf(string id)
+        void AddLand(FrontierLandNames.Word w)
         {
-            for (int i = 0; i < land.Tiles.Count; i++)
-            {
-                if (land.Tiles[i].id == id) return i;
-            }
-
-            return 0;
-        }
-
-        void AddLand(Spot s, int rank)
-        {
-            int zone = land.ZoneOf(s.Zone), tile = TileOf(s.Tile);
-            FrontierLand.ZoneFacts z = land.Zones[zone];
-            string called = z.name.Length > 18 ? z.name.Replace(" to ", " to\n").Replace(" and ", " and\n") : z.name;
-            // role labels end at 22 px: the great names are set larger inside theirs
-            bool great = rank < Great;
-            Pick pick = new Pick { Kind = "zone", Name = z.name, Zone = zone, Tile = tile, U = s.U, V = s.V, Data = z };
-            const string open = "<size=125%><cspace=0.03em>", close = "</cspace></size>";
-            Land l = new Land { Spot = s, Zone = zone, Great = great, Called = great ? open + z.name + close : called, Stacked = great ? open + z.name.Replace(' ', '\n') + close : called };
-            l.Name = new LabelSpec
-            {
-                Text = l.Called, Role = LabelRole.Name, SizePx = great ? GreatPx : s.Size, Priority = 40 - rank, Align = s.Align,
-                Fallbacks = new Vector2[great ? Aside.Length : AsideLess.Length], OnClick = () => FrontierState.Picked = pick
-            };
-            Stand(l, 0);
-            FrontierLabels.Add(this, l.Name, tile, s.U, s.V, s.Steps, 0, Mathf.Clamp(0.55f * land.Tiles[tile].half, 0.24f, 0.75f), great ? 40 : 17, () => l.Clear && (s.Side == 0 || s.Side > 0 == south));
+            FrontierLand.ZoneFacts z = land.Zones[w.Zone];
+            Pick pick = new Pick { Kind = "zone", Zone = w.Zone, Tile = z.Tiles[0], Data = z };
+            Land l = new Land { Zone = w.Zone, Word = w, Pick = pick };
+            l.Name = w.Label = new LabelSpec { Text = z.name, Role = LabelRole.Name, SizePx = 16, Align = TextAlignmentOptions.Center, Fallbacks = new Vector2[4], OnClick = () => FrontierState.Picked = pick };
+            Call(l);
+            FrontierLabels.Add(this, l.Name, pick.Tile, 0, 0, 0, when: () => l.Clear && naming.Reads(w, FrontierRoot.Distance));
             lands.Add(l);
         }
 
-        /// <summary>Puts a name on its place, so much higher or lower, with the places beside it that it may step to.</summary>
-        static void Stand(Land l, float down)
+        /// <summary>Sets a land's name as it is called in the year shown: until 1991 Russia was the Soviet Union.</summary>
+        void Call(Land l)
         {
-            Vector2 at = new Vector2(l.Spot.X, l.Spot.Y + (l.Spot.Y > 0 ? down : -down));
-            l.Name.PixelOffset = at;
-            Vector2[] beside = l.Name.Fallbacks, steps = l.Great ? Aside : AsideLess;
-            for (int k = 0; k < beside.Length; k++) beside[k] = at + steps[k];
+            string name = l.Known = l.Pick.Name = land.Zones[l.Zone].name;
+            int to = name.Length > 18 ? Mathf.Max(name.IndexOf(" to ", StringComparison.Ordinal) + 3, name.IndexOf(" and ", StringComparison.Ordinal) + 4) : name.IndexOf(' ');
+            l.Stacked = to > 3 ? name.Substring(0, to) + "\n" + name.Substring(to + 1) : name;
+            l.Word.Says(l.Stacked, null);
+            l.Said = -1;
         }
 
         void AddTown(FrontierLand.City c)
@@ -198,7 +147,7 @@ namespace Why.Frontier
             town.Label = new LabelSpec
             {
                 Text = "<b>" + c.name + "</b>", Role = LabelRole.Name, SizePx = 14, Priority = 14 + 4 * c.weight, Align = TextAlignmentOptions.Center,
-                PixelOffset = new Vector2(0, 17), Color = new Color(1f, 0.97f, 0.90f), OnClick = () => FrontierState.Picked = town.Pick
+                PixelOffset = new Vector2(0, 17), Color = City, OnClick = () => FrontierState.Picked = town.Pick
             };
             FrontierLabels.Add(this, town.Label, c.tile, top.x, top.y, float.NaN, 0, TownsFrom, TownsTo, () => town.On);
             FrontierPicks.Add(this, town.Pick, 16, TownsFrom, TownsTo, () => town.On);
@@ -241,10 +190,9 @@ namespace Why.Frontier
             }
 
             float d = FrontierRoot.Distance;
-            south = Mathf.Abs(Mathf.DeltaAngle(rig.Pose.Yaw, 0)) < (south ? 65 : 55);
-            FrontierState.Ease(ref light, Own, 0.62f);
+            FrontierState.Ease(ref light, Own || FrontierState.Lens == Lens.Power, FrontierState.Lens == Lens.Future ? 0.86f : 0.62f);
             SeaShares.Ask(FrontierLaw.Dollars(FrontierRoot.Sea));
-            NameLands(d);
+            NameLands(rig, d);
             Uncover(rig, d);
             FindTowns(rig, d);
             Lines(rig, d);
@@ -373,39 +321,43 @@ namespace Why.Frontier
         /// <summary>The frame of the last new number.</summary>
         int told = -9;
 
-        void NameLands(float d)
+        void NameLands(CameraRig rig, float d)
         {
-            // from very far the names grow smaller with the lands; a tall screen has room for the great ones only
-            bool tall = ScreenLayout.IsPortrait;
-            float far = Mathf.InverseLerp(11, 24, d), least = tall ? 17 : 13;
-            Color c = Color.white;
-            c.a = light * Mathf.Lerp(1, 0.8f, far);
-            for (int i = 0; i < lands.Count; i++)
-            {
-                LabelSpec name = lands[i].Name;
-                name.Color = i < Great ? c : new Color(0.90f, 0.92f, 0.96f, c.a);
-                if (i < Great) name.SizePx = Mathf.Lerp(GreatPx, least, far);
-            }
-
+            Pick pick = FrontierState.Picked;
+            bool moves = naming.Tick(rig, GraphTime.Delta, pick != null && pick.Kind == "zone" ? pick.Zone : -1);
             bool raised = FrontierRoot.Sea > 0.03f && FrontierRuler.Across < 15, whole = d < 6;
             int left = NewNumbers;
-            for (int k = 0; k < lands.Count && left > 0; k++)
+            for (int k = 0; k < lands.Count; k++)
             {
                 int i = (next + k) % lands.Count;
                 Land l = lands[i];
-                bool words = i < Great || whole;
-                int key = raised ? Key(l.Zone) : 0;
-                if (key == l.Said && tall == l.Tall && (words == l.Long || key == 0)) continue;
+                FrontierLandNames.Word w = l.Word;
+                Color c = Color.Lerp(Lesser, Color.white, Mathf.InverseLerp(0.01f, 0.08f, w.Part));
+                c.a = light * w.Seen;
+                l.Name.Color = c;
+                l.Name.SizePx = w.Em;
+                moves |= l.Off != 0;
+                l.Off = Mathf.MoveTowards(l.Off, 0, 60 * GraphTime.Delta);
+                l.Name.PixelOffset = new Vector2(0, l.Off);
+                if (w.At.There) l.Pick.Tile = w.At.Tile;
+                if (l.Known != land.Zones[l.Zone].name) Call(l);
+                bool words = w.Rank < Great || whole;
+                int key = raised ? Key(l.Zone) : PowerWords.Key(l.Zone, whole, l.Said > 0, w.Rank);
+                if (left == 0 || key == l.Said && w.Stacked == l.Tall && (words == l.Long || key == 0)) continue;
                 if (--left == 0) next = (i + 1) % lands.Count;
+                if (key == 0 != l.Said <= 0) l.Off = (key == 0 ? 0.5f : -0.5f) * LineEm * 0.01f * w.Number * w.Em;
                 l.Said = key;
                 l.Long = words;
-                l.Tall = tall;
+                l.Tall = w.Stacked;
                 told = Time.frameCount;
-                string called = tall ? l.Stacked : l.Called;
-                labels.SetText(l.Name, key == 0 ? called : called + (i < Great ? "\n<size=90%>" : "\n<size=94%>") + Number + Say(key, l.Zone, words));
-                // the name keeps its place: the number comes in under it, or lifts a name that stands over its land
-                Stand(l, key == 0 ? 0 : 0.5f * LineEm * (i < Great ? 0.90f : 0.94f) * l.Name.SizePx);
+                string number = key == 0 ? null : raised ? Say(key, l.Zone, words) : PowerWords.Say(key);
+                w.Says(l.Stacked, number);
+                // role labels end at 22 px: the names are set larger inside theirs
+                string called = "<size=" + Mathf.RoundToInt(100 * FrontierLandNames.Set) + "%>" + (l.Tall ? l.Stacked : l.Known) + "</size>";
+                labels.SetText(l.Name, number == null ? called : called + "\n<size=" + w.Number + "%>" + Number + number);
             }
+
+            if (moves) labels.MarkDirty();
         }
 
         const float LineEm = 1.15f;
@@ -443,16 +395,21 @@ namespace Why.Frontier
         {
             if (d > 4)
             {
-                foreach (Land l in lands) l.Clear = true;
+                foreach (Land l in lands) l.Clear = l.Open = true;
                 return;
             }
 
             Land one = lands[Time.frameCount % lands.Count];
             int stand = rig.Version + FrontierRoot.Version;
-            if (one.Asked == stand) return;
-            one.Asked = stand;
-            Vector3 eye = FrontierRoot.ToFrontier(rig.Cam.transform.position), at = FrontierRoot.ToFrontier(one.Name.Data);
-            one.Clear = (at - eye).magnitude < Reach(d) && !Behind(eye, at, Spare(one.Clear), one.Zone);
+            if (one.Asked != stand)
+            {
+                one.Asked = stand;
+                Vector3 eye = FrontierRoot.ToFrontier(rig.Cam.transform.position), at = FrontierRoot.ToFrontier(one.Name.Data);
+                one.Open = (at - eye).magnitude < Reach(d) && !Behind(eye, at, Spare(one.Open), one.Zone);
+            }
+
+            Vector3 p = rig.Cam.WorldToScreenPoint(one.Name.Data);
+            one.Clear = one.Open && !(p.z > 0 && FrontierCompaniesLayer.Hides(new Vector2(p.x, p.y) + LabelSystem.UiScale * one.Name.PixelOffset));
         }
 
         /// <summary>How far the names of lands and of cities are read from the camera: what lies far beyond the scale it looks at is a rim of the world, not a place.</summary>
@@ -541,7 +498,7 @@ namespace Why.Frontier
                     looks++;
                 }
 
-                t.Sees &= t.Clear;
+                t.Sees &= t.Clear && !FrontierCompaniesLayer.Hides(new Vector2(p.x, p.y + 17 * ui));
                 if (++turn < towns.Count) continue;
                 turn = 0;
                 NamesRoom();
@@ -767,7 +724,7 @@ namespace Why.Frontier
                     Label = new LabelSpec
                     {
                         Text = "$0", Role = LabelRole.Name, SizePx = 16, Priority = 19.5f, Align = TextAlignmentOptions.Center, Fixed = true, Hidden = true, OnTop = true,
-                        Color = i < 2 ? new Color(0.78f, 0.92f, 1f) : Color.white
+                        Color = i < 2 ? GraphStyle.Text : Color.white
                     }
                 };
                 specs.Add(shores[i].Label);
@@ -776,7 +733,7 @@ namespace Why.Frontier
             here.Label = new LabelSpec
             {
                 Text = "a city", Role = LabelRole.Name, SizePx = 14, Priority = 19, Align = TextAlignmentOptions.Center, Fixed = true, Hidden = true, OnTop = true,
-                Color = new Color(1f, 0.97f, 0.90f), OnClick = () => FrontierState.Picked = at?.Pick
+                Color = City, OnClick = () => FrontierState.Picked = at?.Pick
             };
             specs.Add(here.Label);
             labels.Replace(lineOwner, specs);
@@ -1309,9 +1266,9 @@ namespace Why.Frontier
                 free.Dollars = dollars;
                 int digits = every > 0.09f ? 2 : every > 0.009f ? 3 : 4;
                 labels.SetText(free.Label, FrontierRuler.Say(dollars, digits));
-                // the lights of gold ground are brighter than those of blue: a lighter word on a darker shade
+                // the lights of gold ground are brighter than those below it: a lighter word on a darker shade
                 float gold = Mathf.InverseLerp(2.5f, 3, level);
-                free.Label.Color = Color.Lerp(new Color(0.84f, 0.90f, 1f), new Color(1f, 0.97f, 0.90f), gold);
+                free.Label.Color = Color.Lerp(GraphStyle.Text, OnGold, gold);
                 darkOf[free.Label].Most = Mathf.Lerp(0.86f, 0.95f, gold);
                 kept++;
             }
@@ -1357,25 +1314,31 @@ namespace Why.Frontier
             {
                 Title = z.name, Subtitle = about + People(1000 * land.Population(z.Index, year)) + " people",
                 Text = "The average is " + (mean / middle).ToString("0.#", CultureInfo.InvariantCulture) + " times what the middle adult owns: the few at the top pull it up.",
-                Source = measured ? "Wealth: WID.world, 2025. Billionaires: Forbes, March 2026." : "Assumed: fortunes grow with income per person; the shares stay as in 2025.",
-                Accent = FrontierLaw.People
+                Source = (measured ? "Work: ILO, 2025" : "Work: " + (year > FrontierLand.BaseYear ? "a projection" : FrontierTiers.Now.Assumed(z.Index, year) ? "assumed for this year" : "ILO, but how services divide is assumed")) + "; which work is which was judged by AI. "
+                    + (measured ? "Wealth: WID.world. Billionaires: Forbes, March 2026." : "Fortunes are assumed to grow with income per person; how wealth is shared stays as in 2025.")
             };
+            // what its people live from, in the colours the land has
+            Vector3 live = FrontierTiers.Now.TiersOf(z.Index, year);
+            PowerWords.Row(card, z.Index);
+            card.Accent = FrontierTiers.Color(FrontierTiers.Most(live.x, live.y, live.z));
+            card.Row("Feeds and cares", $"≈{100 * live.y:0} of 100", live.y, FrontierTiers.Color(Tier.Life));
+            card.Row("Makes and moves", $"≈{100 * live.x:0} of 100", live.x, FrontierTiers.Color(Tier.Matter));
+            card.Row("Knows", $"≈{100 * live.z:0} of 100", live.z, FrontierTiers.Color(Tier.Mind));
             card.Row("The middle adult owns", about + FrontierRuler.Say(middle, 2));
             card.Row("The average", about + FrontierRuler.Say(mean, 2));
             card.Row("The richest hundredth holds", Mathf.RoundToInt(z.top1) + "%", z.top1 / 100, FrontierLaw.Capital);
             card.Row(measured ? "Billionaires" : "Billionaires in 2026", ((int)z.billionaires).ToString("N0", CultureInfo.InvariantCulture), float.NaN, FrontierLaw.Capital);
-            int tile = pick.Tile >= 0 ? pick.Tile : z.Tiles[0];
-            foreach (Spot s in Spots)
-            {
-                if (s.Zone == z.id && pick.Tile < 0) tile = TileOf(s.Tile);
-            }
-
+            int tile = pick.Tile >= 0 ? pick.Tile : lands[z.Index].Pick.Tile;
             float half = land.Tiles[tile].half * land.Grow(tile);
+            CardRow great = card.Rows[card.Rows.Count - 1];
+            great.Value = FrontierLaw.In(FrontierLaw.Gilt, great.Value);
             if (FrontierRoot.Distance > 1.6f * half)
             {
                 Vector2 c = land.Centre(tile);
                 card.Button("Go closer", () => Approach(new Vector3(c.x, 0.12f, c.y - 0.1f * half), Nearer(2.4f * half, 1.1f * half), 36));
             }
+
+            card.Button("Why so large?", PowerWords.Ask);
 
             return card;
         }
@@ -1393,7 +1356,7 @@ namespace Why.Frontier
                 Title = c.name, Subtitle = z.name,
                 Text = "The land climbs here to " + about + FrontierRuler.Say(high, 2) + ": 1 in " + SeaShares.Rounded(Math.Pow(10, top)) + " adults of " + Within(z.name) + " owns more.",
                 Source = "Height: the land's wealth curve (WID.world, 2025), laid where its nights are brightest. Fortunes: Forbes, March 2026.",
-                Accent = FrontierLaw.Capital
+                Accent = high >= 1e6 ? FrontierLaw.Capital : FrontierLaw.People
             };
             int seats = 0;
             double held = 0;
@@ -1409,8 +1372,8 @@ namespace Why.Frontier
             if (seats > 0)
             {
                 card.Row("Of the world's 40 richest", seats.ToString(CultureInfo.InvariantCulture), seats / 40f, FrontierLaw.Capital);
-                card.Row("They own", FrontierRuler.Say(held * 1e9, 2), float.NaN, FrontierLaw.Capital);
-                card.Row("The richest", first, float.NaN, FrontierLaw.Capital);
+                card.Row("They own", FrontierLaw.In(FrontierLaw.Gilt, FrontierRuler.Say(held * 1e9, 2)), float.NaN, FrontierLaw.Capital);
+                card.Row("The richest", first);
             }
 
             card.Row("The middle adult of " + Within(z.name), about + FrontierRuler.Say(z.median * land.Income(z.Index, FrontierRoot.Year), 2));
@@ -1419,7 +1382,7 @@ namespace Why.Frontier
                 card.Button("Go closer", () =>
                 {
                     float to = Nearer(0.4f, 0.08f);
-                    Approach(Settled(land.Point(c.tile, land.Scaled(c.tile, summit.x, summit.y)), to), to, 28);
+                    Approach(land.Point(c.tile, land.Scaled(c.tile, summit.x, summit.y)), to, 28);
                 });
             }
 
@@ -1433,17 +1396,6 @@ namespace Why.Frontier
             return d > 1.3f * first ? first : d > 1.3f * second ? second : Mathf.Max(0.5f * d, 0.003f);
         }
 
-        /// <summary>
-        /// A place on the ground where it will stand once the camera is that close. The land settles as one comes nearer
-        /// (FrontierRoot.Tick), so a flight to where it stands now would end in the air above it, among the companies.
-        /// </summary>
-        Vector3 Settled(Vector3 at, float distance)
-        {
-            float close = Mathf.InverseLerp(Mathf.Log(0.3f), Mathf.Log(8f), Mathf.Log(distance));
-            at.y *= Mathf.Lerp(0.34f, 1.3f, Mathf.Pow(close, 2.6f)) / Mathf.Max(land.Lift, 1e-3f);
-            return at;
-        }
-
         /// <summary>Flies to a place of the frontier and keeps the direction one looks in.</summary>
         static void Approach(Vector3 at, float distance, float pitch)
         {
@@ -1453,7 +1405,7 @@ namespace Why.Frontier
             pose.Target = FrontierRoot.ToWorld(at);
             pose.Distance = distance;
             pose.Pitch = pitch;
-            rig.FlyTo(pose, 1.8f);
+            FrontierRoot.Fly(rig, pose, 1.8f);
         }
 
         /// <summary>"the United States", "India".</summary>

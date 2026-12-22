@@ -33,8 +33,13 @@ namespace Why.Frontier
             public string[] fact;
             [JsonIgnore] public int Index;
 
-            /// <summary>Its colour says who makes it: owners gold, states steel, people blue.</summary>
-            [JsonIgnore] public Color Color => role == "capital" ? FrontierLaw.Capital : role == "state" ? FrontierLaw.State : FrontierLaw.People;
+            /// <summary>Its colour says what it strikes or brings: matter, life or mind; the wealth of owners is gold, a quarrel of states steel.</summary>
+            [JsonIgnore] public Color Color => FrontierTiers.Now.Event(id) is Tier t ? FrontierTiers.Color(t) : Role;
+
+            /// <summary>The same as light, raw numbers for a shader.</summary>
+            [JsonIgnore] public Color Light => FrontierTiers.Now.Event(id) is Tier t ? FrontierTiers.Light(t) : Role;
+
+            Color Role => role == "capital" ? FrontierLaw.Capital : FrontierLaw.State;
 
             /// <summary>Whether it stands in the field in a year: a truce that ends in 2027 is settled long before 2040.</summary>
             public bool Stands(float year) => (until == 0 || year < until) && year >= since;
@@ -142,6 +147,9 @@ namespace Why.Frontier
             m.Run(f);
             return m;
         }
+
+        /// <summary>How much richer than expected a land is in a world at the end, log10: its people more, its owners less.</summary>
+        internal float Luck(int world, int zone) => 0.7f * low[At(world, years - 1, zone)] + 0.3f * own[At(world, years - 1, zone)];
 
         /// <summary>A small generator of our own, so the worlds are the same on every machine.</summary>
         struct Dice
@@ -413,6 +421,19 @@ namespace Why.Frontier
             public readonly float[] Of = new float[100];
 
             public int Larger, Twice, Half, Gone;
+
+            /// <summary>The same from the field of what may come (ten years ahead): a hundred ways it went for firms like it.</summary>
+            public static Sizes From(ChainField field, ChainField.Fate fate)
+            {
+                int last = field.Chances.years.Length - 1;
+                float years = field.Chances.years[last];
+                Sizes r = new Sizes { Gone = Mathf.RoundToInt(100 * fate.gone[last]) };
+                for (int i = r.Gone; i < 100; i++) r.Of[i] = field.Times(fate, i + 0.5f, last);
+                r.Larger = Mathf.RoundToInt(100 * field.AtLeast(fate, 1, years));
+                r.Twice = Mathf.RoundToInt(100 * field.AtLeast(fate, 2, years));
+                r.Half = Mathf.Max(0, Mathf.RoundToInt(100 * (1 - field.AtLeast(fate, 0.5f, years))) - r.Gone);
+                return r;
+            }
         }
 
         /// <summary>

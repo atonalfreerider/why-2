@@ -14,6 +14,8 @@ namespace Why.Xr
     /// * the transport: back, play / pause, next, leave,
     /// * one icon per chapter of the tour (its views, in tour order, colored by level: red matter, green life, blue humans)
     ///   - pinch one to play the narrated tour from where it first reaches that view; the view on screen is lit,
+    /// * while the present has the view, in place of the chapters: its ways to see, its questions, the years, the walk and the laws
+    ///   (<see cref="XrPresent"/>),
     /// * the other scene (universe / economy), in the economy the replay of the wave (play / pause: the crest advancing
     ///   year by year, <see cref="Economy.EconomyReplay"/>), and recenter.
     ///
@@ -34,7 +36,8 @@ namespace Why.Xr
         Image playIcon, replayIcon;
         TextMeshProUGUI replayCaption;
         readonly List<(Image ring, string preset)> chapterButtons = new List<(Image, string)>();
-        int builtChapters = -1;
+        int builtChapters = -1, builtPresent = -1;
+        readonly XrPresent present = new XrPresent();
 
         public bool Hidden => canvas == null || !canvas.gameObject.activeSelf;
 
@@ -49,9 +52,10 @@ namespace Why.Xr
             t.localPosition = Vector3.zero;
             t.localScale = Vector3.one * MetresPerUnit;
             ((RectTransform)t).pivot = new Vector2(0.5f, 0f); // stands on the palm
-            panel = UiFactory.Panel(t, "Panel").rectTransform;
+            panel = UiFactory.Panel(t, "Panel", new Color(UiFactory.PanelColor.r, UiFactory.PanelColor.g, UiFactory.PanelColor.b, 0.97f)).rectTransform; // the names of the world would shine through
             panel.Fill();
             canvas.gameObject.SetActive(false);
+            if (!GraphScene.IsEconomy) gameObject.AddComponent<XrWords>();
         }
 
         public void SetShown(bool show)
@@ -80,7 +84,9 @@ namespace Why.Xr
         {
             DirectorMode director = root.Modules.OfType<DirectorMode>().FirstOrDefault();
             IReadOnlyList<TourChapter> chapters = director != null ? director.Chapters : System.Array.Empty<TourChapter>();
-            if (force || chapters.Count != builtChapters) Build(director, chapters);
+            int key = GraphScene.IsEconomy ? 0 : XrPresent.Key;
+            if (force || chapters.Count != builtChapters || key != builtPresent) Build(director, chapters, key);
+            if (key != 0) present.Refresh();
             if (director == null) return;
 
             bool running = director.TourRunning;
@@ -92,7 +98,7 @@ namespace Why.Xr
                 replayIcon.sprite = ChapterIcons.Get(replaying ? "pause" : "replay");
                 if (replayCaption != null) replayCaption.text = replaying ? "Pause the replay" : "Replay the wave";
             }
-            stop.text = StopText(director);
+            if (key == 0) stop.text = StopText(director);
             foreach ((Image ring, string preset) in chapterButtons)
             {
                 ring.color = running && preset == current ? new Color(1, 1, 1, 0.55f) : UiFactory.ButtonColor;
@@ -110,16 +116,17 @@ namespace Why.Xr
             return $"Stop {step + 1}  ·  {chapter}{(director.Paused ? "  ·  paused" : "")}";
         }
 
-        void Build(DirectorMode director, IReadOnlyList<TourChapter> chapters)
+        void Build(DirectorMode director, IReadOnlyList<TourChapter> chapters, int key)
         {
             foreach (Transform c in panel) Destroy(c.gameObject);
             chapterButtons.Clear();
             playIcon = replayIcon = null;
             replayCaption = null;
             builtChapters = chapters.Count;
+            builtPresent = key;
 
             float y = -Pad;
-            TextMeshProUGUI title = UiFactory.Text(panel, "Title", GraphScene.IsEconomy ? "The economy" : "Why: the universe", 26f,
+            TextMeshProUGUI title = UiFactory.Text(panel, "Title", GraphScene.IsEconomy ? "The economy" : key != 0 ? "The present" : "Why: the universe", 26f,
                 GraphStyle.Text, TextAlignmentOptions.Left, FontStyles.Bold);
             title.rectTransform.Place(new Vector2(0, 1), new Vector2(0, 1), new Vector2(Pad, y), new Vector2(Width - 2 * Pad, 34));
             y -= 34;
@@ -127,8 +134,10 @@ namespace Why.Xr
             stop.rectTransform.Place(new Vector2(0, 1), new Vector2(0, 1), new Vector2(Pad, y), new Vector2(Width - 2 * Pad, 24));
             y -= 34;
 
+            if (key != 0) y = present.Build(panel, y + 32, Pad, Width) - 6;
+
             // transport
-            if (director != null)
+            if (director != null && key == 0)
             {
                 float bw = (Width - 2 * Pad - 3 * 10) / 4f;
                 string[] ids = { "back", "play", "next", "stop" };
@@ -150,7 +159,8 @@ namespace Why.Xr
 
             // chapters
             float cw = (Width - 2 * Pad) / Columns;
-            for (int i = 0; i < chapters.Count; i++)
+            int shown = key != 0 ? 0 : chapters.Count;
+            for (int i = 0; i < shown; i++)
             {
                 TourChapter c = chapters[i];
                 int first = c.FirstStep;
@@ -160,13 +170,15 @@ namespace Why.Xr
                 chapterButtons.Add((ring, c.PresetId));
             }
 
-            y -= (chapters.Count + Columns - 1) / Columns * IconCell + 8;
+            if (shown > 0) y -= (shown + Columns - 1) / Columns * IconCell + 8;
 
             // the present and back, the economy's replay, recenter
             int cells = GraphScene.IsEconomy ? 3 : 2;
             float cell = (Width - 2 * Pad - 10 * (cells - 1)) / cells;
-            IconButton(panel, "scene", GraphRoot.OpenOtherScene, new Vector2(Pad, y), new Vector2(cell, 56), Color.white,
-                GraphScene.IsEconomy ? "The universe" : "The present", out _);
+            // from the present the same place leads back to the clock
+            System.Action other = key != 0 ? () => root.Focus("overview") : (System.Action)GraphRoot.OpenOtherScene;
+            IconButton(panel, "scene", other, new Vector2(Pad, y), new Vector2(cell, 56), Color.white,
+                GraphScene.IsEconomy ? "The universe" : key != 0 ? "Back to the clock" : "The present", out _);
             if (GraphScene.IsEconomy)
             {
                 replayIcon = IconButton(panel, "replay", () => Economy.EconomyReplay.Toggle(), new Vector2(Pad + cell + 10, y),

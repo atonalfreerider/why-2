@@ -48,7 +48,7 @@ namespace Why.Frontier
 
         sealed class Body
         {
-            public string name = "";
+            public string id = "", name = "";
             public int tile = -1;
             public float bu = 0, bv = 0, r = 0;
             public double value = 0;
@@ -85,6 +85,12 @@ namespace Why.Frontier
         Texture2D ground;
         float groundYear = float.NaN;
 
+        /// <summary>1, down to 0 while one whole possible world is shown.</summary>
+        public static float Unpacked { get; private set; } = 1;
+
+        /// <summary>The possible world that has the screen, -1 while there is none.</summary>
+        public static int World { get; private set; } = -1;
+
         float shown, packed, asked, idle;
         int chosen = -1;
         float chosenLeft;
@@ -116,6 +122,8 @@ namespace Why.Frontier
         bool driving, drove;
         float driveFrom, driveTo, driveAt, driveSet;
 
+        FrontierWorldLands powers;                            // how large the lands are in each world
+
         Vector2 pointer;
         float rest;
         bool restUsed;
@@ -139,6 +147,7 @@ namespace Why.Frontier
             string json = ctx.Text(FrontierFutures.Path);
             if (land == null || json == null) return;
             future = FrontierFutures.Build(json, land);
+            powers = new FrontierWorldLands(land, future.Worlds, future.Luck);
             if (ctx.Text(CompaniesPath) is string c)
             {
                 foreach (Body b in JsonConvert.DeserializeObject<Bodies>(c).companies) bodies[b.name] = b;
@@ -442,6 +451,8 @@ namespace Why.Frontier
             texels = new Vector4[future.Worlds * 32];
             ground = new Texture2D(CurveTexels, 32, TextureFormat.RFloat, false, true) { name = "FrontierCurvesIf", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
 
+            FrontierWorldLands.Use(powers);
+            World = -1;
             Names();
             FrontierState.LensChanged += OnLens;
             FrontierState.PickedChanged += OnPicked;
@@ -590,7 +601,7 @@ namespace Why.Frontier
             else if (pick != null && pick.Kind == "company" && pick.Name != null && bodies.TryGetValue(pick.Name, out Body b))
             {
                 body = b;
-                FrontierFutures.Sizes s = future.Of(b.value, Temper.From(b.temper));
+                FrontierFutures.Sizes s = Futures(pick, b, out _);
                 for (int i = 0; i < 100; i++) sizes[i >> 2][i & 3] = s.Of[i];
             }
 
@@ -669,7 +680,17 @@ namespace Why.Frontier
             asCaption = !at.HasValue;
             if (at.HasValue) onePlace = at.Value;
             idle = 0;
-            GraphRoot.Instance.Labels.SetText(oneLabel, $"One of {future.Worlds} possible worlds\n<size=88%><color=#C9D2E2>≈ {future.Story(land, world, FrontierRoot.Year)}</color></size>");
+            Tell(world);
+        }
+
+        /// <summary>The year the words of the world shown were said for.</summary>
+        float toldYear;
+
+        /// <summary>Who has more and who has less power in a world than today, and who is richer and poorer.</summary>
+        void Tell(int world)
+        {
+            toldYear = FrontierRoot.Year;
+            GraphRoot.Instance.Labels.SetText(oneLabel, $"One of {future.Worlds} possible worlds\n<size=88%><color=#C9D2E2>≈ {FrontierWorldLands.Story(world, toldYear)}\n≈ {future.Story(land, world, toldYear)}</color></size>");
         }
 
         /// <summary>The pointer rests: the grain nearest to it brings its whole world.</summary>
@@ -737,6 +758,7 @@ namespace Why.Frontier
                 restUsed = false;
             }
 
+            if (chosen >= 0 && Mathf.Abs(FrontierRoot.Year - toldYear) > (FrontierRoot.Year == FrontierRoot.WantYear ? 0.01f : 2)) Tell(chosen);
             rest += dt;
             bool ground = LandOf(FrontierPicks.Hovered) >= 0;
             if (!restUsed && ground && what == null && rest > 0.4f && rest < 2 && !driving && !quiet)
@@ -771,7 +793,7 @@ namespace Why.Frontier
 
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
-            if (future == null || farField == null || !FrontierRoot.Ready || FrontierRoot.Presence <= 0) return;
+            if (future == null || farField == null || !FrontierRoot.Ready || FrontierRoot.Away) return;
             float dt = GraphTime.Delta, year = FrontierRoot.Year;
             bool on = FrontierState.Lens == Lens.Future;
             DriveYear(dt);
@@ -784,6 +806,8 @@ namespace Why.Frontier
             asked += dt;
             float pack = Mathf.SmoothStep(0, 1, packed);
             FrontierGroundLayer.Loose = LooseIn(year) * (1 - pack);
+            Unpacked = 1 - pack;
+            World = on ? chosen : -1;
 
             bool any = shown > 0;
             if (any) Worlds(year, dt);
@@ -984,8 +1008,8 @@ namespace Why.Frontier
             Own(d, land1, dt);
             // the closer, the fewer grains stand on a spot, and the brighter each is
             if (far > 0.003f) farField.SetFloat(AlphaId, far * Mathf.Lerp(0.85f, 1.3f, Mathf.InverseLerp(9, 2.6f, d)));
-            bool moved = boundsYear != land.Year;
-            boundsYear = land.Year;
+            bool moved = boundsVersion != FrontierRoot.Version;
+            boundsVersion = FrontierRoot.Version;
             for (int t = 0; t < farRenderers.Length; t++)
             {
                 MeshRenderer r = farRenderers[t];
@@ -1014,7 +1038,7 @@ namespace Why.Frontier
             nearField.SetVector(OriginId, new Vector4(Mathf.Floor(focus.x / cell), Mathf.Floor(focus.y / cell), level, 0));
         }
 
-        float boundsYear = float.NaN;
+        int boundsVersion = -1;
 
         /// <summary>How far a tile's own grains have come up.</summary>
         float Mine(int tile, float show) => own[0].Tile == tile ? own[0].Shown * show / Mathf.Max(shown, 0.01f) : own[1].Tile == tile ? own[1].Shown * show / Mathf.Max(shown, 0.01f) : 0;
@@ -1100,7 +1124,7 @@ namespace Why.Frontier
                 eventLabels[i].PixelOffset = e.above ? new Vector2(-12, beside + 30) : new Vector2(10 + beside, 0);
                 at.y += 0.06f * r * Mathf.Sin((float)(FlowClock.Seconds * 0.6 + i * 2.1));
                 float sure = e.sure ? 1 : Mathf.Clamp01(e.odds * 8);
-                Color c = e.Color;
+                Color c = e.Light;
                 knot[i] = new Vector4(at.x, at.y, at.z, r);
                 knotLook[i] = new Vector4(c.r, c.g, c.b, light * Mathf.Lerp(0.55f, 1.05f, sure));
                 knotFoot[i] = new Vector4(foot.x, foot.y, foot.z, sure);
@@ -1129,7 +1153,7 @@ namespace Why.Frontier
                 laneFrom[i] = new Vector4(p.x, p.y + 0.02f, p.z, SecondWave);
             }
 
-            Color tint = whatWas.Color;
+            Color tint = whatWas.Light;
             lanes.SetFloat(AlphaId, whatShown * open);
             Shader.SetGlobalVectorArray(LaneFromId, laneFrom);
             Shader.SetGlobalVectorArray(LaneToId, laneTo);
@@ -1146,7 +1170,8 @@ namespace Why.Frontier
             Vector3 at = land.PointAt(body.tile, m, steps);
             // a body has the volume of a ball three quarters as wide as its circle in the plan (FrontierCompanyBody)
             Shader.SetGlobalVector(BodyId, new Vector4(at.x, at.y, at.z, 0.76f * body.r));
-            Shader.SetGlobalVector(BodyLookId, new Vector4(steps, Mathf.Max(0, land.Point(body.tile, m).y), 0, 0));
+            Vector3 works = FrontierTiers.Now.Company(body.id);
+            Shader.SetGlobalVector(BodyLookId, new Vector4(steps, Mathf.Max(0, land.Point(body.tile, m).y), works.x, works.x + works.y));
             Shader.SetGlobalVectorArray(SizeId, sizes);
             shell.SetFloat(AlphaId, bodyShown);
         }
@@ -1331,7 +1356,7 @@ namespace Why.Frontier
         void Labels(LabelSystem labels, float d, float open, float year)
         {
             bool changed = false;
-            bool words = open > 0.6f && FrontierRoot.Presence > 0.6f;
+            bool words = open > 0.6f && FrontierRoot.Presence > 0.6f && FrontierMode.Now == Mode.Where;
             for (int i = 0; i < future.Events.Count; i++)
             {
                 // one asked about has its card and its ring: the lands round it need the room
@@ -1649,7 +1674,7 @@ namespace Why.Frontier
                 Card past = new Card { Title = f.name, Subtitle = $"In {year}", Accent = FrontierLaw.People, Text = "Solid ground: this has happened. Move the year ahead to see it come loose.", Source = "Income: IMF." };
                 double then = f.gdpPerPerson * land.Income(z, year);
                 Row(past, "Income, a year each", FrontierLaw.Money(then, 2), (float)(then / Math.Max(then, now)), FrontierLaw.People);
-                if (year < FrontierState.Today) Row(past, "Today", FrontierLaw.Money(now, 2), (float)(now / Math.Max(then, now)), FrontierLaw.State);
+                if (year < FrontierState.Today) Row(past, "Today", FrontierLaw.Money(now, 2), (float)(now / Math.Max(then, now)), FrontierLaw.Quiet);
                 return past;
             }
 
@@ -1663,31 +1688,41 @@ namespace Why.Frontier
             };
             Row(card, "Income in a poor world", "≈" + FrontierLaw.Money(now * poor, 2), poor / Mathf.Max(rich, 1), FrontierLaw.People);
             Row(card, "In a rich world", "≈" + FrontierLaw.Money(now * rich, 2), rich / Mathf.Max(rich, 1), FrontierLaw.People);
-            Row(card, "Today", FrontierLaw.Money(now, 2), 1 / Mathf.Max(rich, 1), FrontierLaw.State);
-            Row(card, "65 and older", $"{Percent(a.ages[4])} to ≈{Percent(old)}", old, FrontierLaw.State);
-            Row(card, "Under 25", $"{Percent(a.ages[0] + a.ages[1])} to ≈{Percent(young)}", young, FrontierLaw.People);
+            Row(card, "Today", FrontierLaw.Money(now, 2), 1 / Mathf.Max(rich, 1), FrontierLaw.Quiet);
+            Row(card, "65 and older", $"{Percent(a.ages[4])} to ≈{Percent(old)}", old, FrontierLaw.Quiet);
+            Row(card, "Under 25", $"{Percent(a.ages[0] + a.ages[1])} to ≈{Percent(young)}", young, FrontierLaw.Quiet);
             return card;
         }
 
         static string Percent(float x) => Mathf.RoundToInt(100 * x) + "%";
 
+        /// <summary>A hundred futures of a firm: as firms like it went (<see cref="ChainField"/>), or for one the field does not know as firms of its size and temper did.</summary>
+        FrontierFutures.Sizes Futures(Pick pick, Body b, out bool counted)
+        {
+            ChainField field = ChainField.Now;
+            ChainField.Fate fate = field?.FateOf(ChainLayer.NodeOfPick(pick));
+            counted = fate != null;
+            return counted ? FrontierFutures.Sizes.From(field, fate) : future.Of(b.value, Temper.From(b.temper));
+        }
+
         Card CompanyCard(Pick pick)
         {
             if (pick.Name == null || !bodies.TryGetValue(pick.Name, out Body b)) return null;
             Temper temper = Temper.From(b.temper);
-            FrontierFutures.Sizes s = future.Of(b.value, temper);
+            FrontierFutures.Sizes s = Futures(pick, b, out bool counted);
+            Color own = FrontierTiers.Color(FrontierTiers.Now.CompanyTier(b.id));
             Card card = new Card
             {
-                Title = b.name, Subtitle = "In ten years", Accent = FrontierLaw.Capital,
-                Text = $"Of 100 companies like this, ≈{s.Larger} are larger in ten years and ≈{s.Gone} are gone.",
-                Source = "199 US companies, too few failures in it. That bold ones spread wider is assumed."
+                Title = b.name, Subtitle = "In ten years", Accent = own,
+                Text = counted ? $"Of 100 firms like this, ≈{s.Larger} are larger in ten years and ≈{s.Gone} are gone or bought." : $"Of 100 companies like this, ≈{s.Larger} are larger in ten years and ≈{s.Gone} are gone.",
+                Source = counted ? "What became of 5,900 American firms, 2010 to 2025; larger by what stays there in a year." : "199 US companies, too few failures in it. That bold ones spread wider is assumed."
             };
             Row(card, "Today", FrontierLaw.Money(b.value * 1e9, 2));
-            Row(card, "At least double", $"≈{s.Twice} of 100", s.Twice / 100f, FrontierLaw.Capital);
-            Row(card, "Larger", $"≈{s.Larger} of 100", s.Larger / 100f, FrontierLaw.Capital);
-            Row(card, "Less than half", $"≈{s.Half} of 100", s.Half / 100f, FrontierLaw.State);
-            Row(card, "Gone", $"≈{s.Gone} of 100", s.Gone / 100f, FrontierLaw.State);
-            if (temper.Words.Length > 0) Row(card, "Its temper", temper.Words);
+            Row(card, "At least double", $"≈{s.Twice} of 100", s.Twice / 100f, own);
+            Row(card, "Larger", $"≈{s.Larger} of 100", s.Larger / 100f, own);
+            Row(card, "Less than half", $"≈{s.Half} of 100", s.Half / 100f, FrontierLaw.Quiet);
+            Row(card, "Gone", $"≈{s.Gone} of 100", s.Gone / 100f, FrontierLaw.Quiet);
+            if (!counted && temper.Words.Length > 0) Row(card, "Its temper", temper.Words);
             return card;
         }
     }

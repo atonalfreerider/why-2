@@ -82,10 +82,12 @@ Shader "Why/FrStars"
                 float alpha = lerp(_Alpha, 1, light.y) * light.x * _FrShow.x * (heart || kind == 2 ? 1 : lerp(_Dust, 1, light.y));
                 // followers are no money: at true height the sky of the famous goes out
                 if (_Follow > 0.5) alpha *= saturate(1 - 1.8 * _FrSea.z);
+                int tile = (int)round(v.at.x);
+                // over a land that has shrunk to a rock they would all stand on one spot, as a bar
+                if (light.y <= 0) alpha *= smoothstep(0.15, 0.45, _FrTile[tile].w);
                 if (alpha <= 0.002) return o;
 
                 float t = _FrShow.w, chance = v.how.z;
-                int tile = (int)round(v.at.x);
                 float3 p = TransformObjectToWorld(FrPlace(tile, v.at.yz * _FrTile[tile].w, v.at.w));
                 float turn = 6.2832 * (chance + t * v.how.w);
                 // at true height a fortune is one light on its thread: its specks draw together and go out
@@ -117,8 +119,8 @@ Shader "Why/FrStars"
                     float full = saturate(v.place.x / _Glow.w);
                     size = v.place.x * _Glow.x * unit * (1 - 0.65 * _FrSea.z);
                     power = lerp(lerp(_Glow.y, _Glow.z, saturate(2 * open)), 0.9, _FrSea.z) * full * full * (0.9 + 0.1 * slow) * (1 + light.y);
-                    // right by a cluster its halo would lie over the whole picture
-                    power *= saturate(2 - size / scr.y);
+                    // right by a cluster its halo would lie over the whole picture, and gold spread so thin is brown
+                    power *= saturate(1.5 - 1.5 * size / scr.y);
                     if (power < 0.01 || size < 1) return o;
                 }
                 else
@@ -146,7 +148,8 @@ Shader "Why/FrStars"
                 cs.z -= 1e-4 * cs.w;
                 #endif
                 o.posCS = cs;
-                o.color = float4(_Color.rgb * power, alpha * (1 - FrHaze(p)));
+                // so dim the grading takes gold for orange: a halo is paler than its specks
+                o.color = float4(lerp(_Color.rgb, 1, kind == 1 ? 0.3 : 0) * power, alpha * (1 - FrHaze(p)));
                 o.uv = float4(v.how.x == 2 ? 3 : -1, v.how.x == 1 ? 3 : -1, size, kind);
                 return o;
             }

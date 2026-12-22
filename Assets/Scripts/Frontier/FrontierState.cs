@@ -44,10 +44,16 @@ namespace Why.Frontier
         /// <summary>The id by which the parts of both modes know it ("nvidia"), or null.</summary>
         public string Id;
 
+        /// <summary>What a click on it does, where that is not to pick it (null: it picks it).</summary>
+        public Action Clicked;
+
         /// <summary>Where it is in the world, and how far it reaches there, when it stands on no land (the chain).</summary>
         public Func<Vector3> Stand;
 
         public Func<float> Reach;
+
+        /// <summary>Its name stands in the picture this moment: the pointer need not say it again (null: it does not).</summary>
+        public Func<bool> Named;
 
         public Vector3 World => Stand != null ? Stand() : Tile < 0 ? Vector3.zero
             : float.IsNaN(Steps) ? FrontierRoot.WorldGround(Tile, U, V) : FrontierRoot.WorldAt(Tile, U, V, Steps);
@@ -75,6 +81,16 @@ namespace Why.Frontier
         }
 
         public static event Action<Lens> LensChanged;
+
+        /// <summary>A viewer pressed a question, be it the one that is asked already.</summary>
+        public static event Action<Lens> LensAsked;
+
+        /// <summary>What a press on a question does.</summary>
+        public static void Ask(Lens value)
+        {
+            Lens = value;
+            LensAsked?.Invoke(value);
+        }
 
         /// <summary>What the viewer picked, or null.</summary>
         public static Pick Picked
@@ -183,6 +199,9 @@ namespace Why.Frontier
         /// <summary>The years the lands know.</summary>
         public const int First = 1980, Last = 2050;
 
+        /// <summary>A moment's year as it is written everywhere: the one it lies in, so 1991 until its last days are over.</summary>
+        public static int YearOf(float year) => Mathf.FloorToInt(year + 0.015f);
+
         /// <summary>
         /// How much a layer that belongs to a lens shows: 1 under its own lens, <paramref name="other"/> under the others,
         /// eased. Call once a frame with the layer's own variable.
@@ -209,6 +228,7 @@ namespace Why.Frontier
             SeaChanged = null;
             PlacingChanged = null;
             LensChanged = null;
+            LensAsked = null;
             PickedChanged = null;
             YearChanged = null;
             FrontierMode.Reset();
@@ -221,18 +241,10 @@ namespace Why.Frontier
             if (root == null) return;
             CameraPose p = root.Rig.Pose;
             p.Target = world;
-            if (FrontierMode.Now == Mode.Where && FrontierRoot.Ready)
-            {
-                // the ground settles as the camera comes down: aim at the height the place will have on arrival
-                Vector3 at = FrontierRoot.ToFrontier(world);
-                at.y *= FrontierRoot.LiftAt(distance) / Mathf.Max(1e-3f, FrontierRoot.Land.Lift);
-                p.Target = FrontierRoot.ToWorld(at);
-            }
-
             p.Distance = distance;
             if (!float.IsNaN(pitch)) p.Pitch = pitch;
             if (!float.IsNaN(yaw)) p.Yaw = yaw;
-            root.Rig.FlyTo(p, seconds);
+            FrontierRoot.Fly(root.Rig, p, seconds);             // the lands settle as the camera comes down: to where the place will be then
         }
     }
 }

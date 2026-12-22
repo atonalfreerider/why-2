@@ -59,7 +59,7 @@ Shader "Why/FrFuture"
             float4 _FrLaneLook;                // colour, lanes in use
             float4 _FrBody;                    // a company's middle in frontier space, its radius
             float _FrMakeUp;                   // what makes up for the dimmer ground
-            float4 _FrBodyLook;                // its height in steps, the ground below it, -, -
+            float4 _FrBodyLook;                // its height in steps, the ground below it; what it works on: matter, matter and life
             float4 _FrSize[25];                // its size against today's in a hundred futures
             float4 _FrSaid[FR_SAID];           // a word's place in frontier space, how dark its shade is
             float4 _FrSaidBox[FR_SAID];        // half its width and height, its offset from the place: screens
@@ -80,8 +80,16 @@ Shader "Why/FrFuture"
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
-            #define FR_BLUE float3(0.30, 0.50, 1.0)
-            #define FR_GOLD float3(1.0, 0.68, 0.22)
+            // Loose grain keeps the colour of what it is: the work its people live from at that place in that year, gold for owners. Dim where
+            // two colours meet, and calmer from afar, where only gold may shine.
+            float3 Wears(int tile, float2 m, float rank, float3 at, float high, inout float light)
+            {
+                float score = FrWorkOf(tile, m, rank, FrPixel(at) * _FrField.w, 0);
+                float afar = FrAfar();
+                light *= lerp(lerp(0.3, 1, FrSeam(tile, score, 0.13)) * lerp(1, 0.66, afar), 1, high);
+                float3 c = FrTierLight(FrTierOf(tile, score));
+                return lerp(lerp(c, dot(c, float3(0.25, 0.55, 0.20)).xxx, 0.12 * afar), FR_GOLD, high);
+            }
 
             // A height in steps when what is owned there is multiplied by 10^k.
             float FrTimes(float s, float k) { return sign(s) * log10(1 + (pow(10, abs(s)) - 1) * pow(10, k)); }
@@ -106,18 +114,17 @@ Shader "Why/FrFuture"
                 float s = FrSteps(zone, FrGroundRank(rank.x));
                 float there = FrTimes(s, lerp(w.x, w.y, smoothstep(2.0, 3.5, s)));
                 float steps = lerp(s, there, smoothstep(0, 0.45, f) * (1 - pack));
+                float2 home = m;
                 m *= lerp(1, pow(10, 0.5 * w.z), 1 - pack);
                 p = FrPlace(tile, m, steps);
 
                 float alive = smoothstep(0, 0.12, f) * smoothstep(1, 0.72, f), spark = FrHash((int)grain, 7, 19u);
-                col = lerp(FR_BLUE, FR_GOLD, FrOwner(s, h.y));
                 // dust with a few sparks in it; it breathes in slow waves that cross the land
                 light = lit * (0.55 + 0.9 * spark * spark * spark) * (0.78 + 0.22 * sin(6.2832 * h.x + 0.7 * t + 2.4 * p.x - 1.9 * p.z));
                 light *= lerp(w.w * alive, 0.55, pack);
-                float under = FrUnder(steps) * _FrSea.y;
-                col = lerp(col, float3(0.12, 0.25, 0.66), under * 0.85);
+                float under = FrUnder(steps) * _FrSea.y, owner = FrOwner(s), high = smoothstep(2.0, 3.5, s);
+                col = Wears(tile, home, rank.x, p, owner, light);
                 float4 e = LOAD_TEXTURE2D_LOD(_FrWorlds, int2(zone, FR_SPREAD + 1), 0);
-                float owner = step(0.5, col.r), high = smoothstep(2.0, 3.5, s);
                 light *= (1 - 0.7 * under) * _FrZone[tile].y * _FrMakeUp * lerp(1, e.x, owner);
                 size = 0.8 + 0.3 * saturate(steps - 2.7) + 0.55 * spark * spark;
 
@@ -127,7 +134,6 @@ Shader "Why/FrFuture"
                 {
                     // they flash as they go, and go out slowly
                     float since = max(0, _FrField.z - e.w);
-                    col = float3(0.75, 0.86, 1.0);
                     light = lost * (0.3 + spark) * alive * (0.35 + 0.15 * sin(2.2 * t + 6.2832 * h.x) + 1.8 * exp(-0.8 * since)) * saturate(1.5 * lit);
                     size += 0.2;
                 }
@@ -160,11 +166,11 @@ Shader "Why/FrFuture"
                 float2 xz = p.xz;
                 float wave = 0.5 + 1.1 * FrNoise(xz * 4.5 + float2(0.16, -0.11) * t, 51u) + 0.9 * FrNoise(xz * 23 + float2(-0.32, 0.41) * t, 52u);
                 float under = FrUnder(s) * _FrSea.y;
-                col = lerp(FR_BLUE, FR_GOLD, FrOwner(s, FrHash((int)grain, 5, 18u)));
                 float tall = (head - foot) / pixel;
                 size = clamp(0.11 * tall, 1.1, 2.4);
                 // the taller they stand, the more of them lie over one another
                 light = 4 / (tall + 8) * lit * (0.25 + 1.2 * saturate(wave)) * (1 - _FrField.y) * (1 - 0.8 * under) * _FrZone[tile].y * _FrMakeUp;
+                col = Wears(tile, m, rank, p, FrOwner(s), light);
                 return 2 * (at - foot) / (head - foot) - 1;
             }
 
@@ -334,7 +340,7 @@ Shader "Why/FrFuture"
                     float3 eye = TransformWorldToObject(GetCameraPositionWS()) - p;
                     float over = 0;
                     for (int i = 1; i <= 9; i++) over = max(over, Over(tile, zone, p + eye / length(eye) * 0.012 * i * i));
-                    col = float3(0.72, 0.87, 1.0);
+                    col = float3(0.72, 0.77, 0.86);
                     light = (v.corner.w > 0.5 ? 0.36 : 0.75) * (0.45 + 0.55 * v.corner.z) * (0.75 + 0.25 * sin(6.2832 * v.corner.z + 0.9 * t + 5 * m.x));
                     light *= 1 - saturate(over * 40 - 0.2);
                     size = 0.8 + 0.4 * v.corner.z;
@@ -360,7 +366,9 @@ Shader "Why/FrFuture"
                         p.y = lerp(p.y, _FrBodyLook.y, f * f);
                         light = 0.35 * smoothstep(0, 0.1, f) * smoothstep(1, 0.6, f);
                     }
-                    col = FR_GOLD;
+                    // grains of what it works on, in its order: matter at the base, life, mind on top
+                    float low = 0.5 + 0.5 * n.y;
+                    col = FrTierLight(low < _FrBodyLook.z ? 0 : low < _FrBodyLook.w ? 1 : 2);
                     size = 0.85 + 0.5 * v.pos.w;
                 }
 

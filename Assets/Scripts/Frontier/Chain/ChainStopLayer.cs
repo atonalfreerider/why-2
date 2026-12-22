@@ -1,0 +1,666 @@
+using System;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace Why.Frontier
+{
+    /// <summary>
+    /// What one sees while something has stopped, beside the wood that runs dry and the leaves that fall: the open wood where its limbs
+    /// were cut through, what drips out of it as long as anything still runs there, a dotted outline where a crown hung (ChCut.shader),
+    /// and the names with what is left of a hundred. The tree has gathered round what stopped (<see cref="ChainStory"/> says who belongs
+    /// there and who is named); the camera goes where all of it can be seen.
+    /// </summary>
+    public sealed class ChainStopLayer : GraphLayer
+    {
+        public override int Order => 74;
+
+        /// <summary>Cut ends at the same time (as in ChCut.shader); dots on the outline of a crown; drops that fall from one end.</summary>
+        const int Ends = 48, Dots = 96, Drops = 10, Shades = 8;
+
+        /// <summary>How brightly the open wood shines in the month of the cut, and for good; and after how many months it has sunk to a third.</summary>
+        const float Fresh = 1.15f, Old = 0.09f, Cools = 1.4f;
+
+        /// <summary>Letters, label pixels: a finger's screen is held further off its letters' size.</summary>
+        static float NameSize => ChainRoot.Upright ? 18.5f : 17f;
+
+        static float MainSize => ChainRoot.Upright ? 21f : 20f;
+
+        /// <summary>All labels are drawn a little faint, so that a picked one stands out; what a stop does must be read at once.</summary>
+        const float Strong = 1 / 0.85f;
+
+        static readonly int LightId = Shader.PropertyToID("_Light"), EndsId = Shader.PropertyToID("_ChEnds"), ShadeId = Shader.PropertyToID("_ChShade"), BoxId = Shader.PropertyToID("_ChShadeBox"),
+            BackId = Shader.PropertyToID("_ChBack");
+
+        ChainNet net;
+        GraphContext context;
+        MeshRenderer faces, drips, outlines, shades;
+        readonly Vector4[] ends = new Vector4[Ends], shade = new Vector4[Shades], box = new Vector4[Shades];
+        readonly List<(LabelSpec spec, Rect letters, float em)> standing = new List<(LabelSpec, Rect, float)>(160);
+
+        sealed class Name
+        {
+            public ChainNet.Node Node;
+            public LabelSpec Spec;
+            public string Said;
+
+            /// <summary>Half as wide and as high as its letters, label pixels; what one sees of its crown (<see cref="ChainSpots.Outline"/>); and the places it may take, the best first.</summary>
+            public Vector2 Half;
+            public Rect Shape;
+            public ChainSpots.Spot[] Spots;
+
+            /// <summary>The limb and the place on it where a way that is closed has its ring; and that ring, half as wide and as high.</summary>
+            public ChainNet.Link Limb;
+            public float On;
+            public Vector2 Ring;
+        }
+
+        readonly List<Name> names = new List<Name>();
+        readonly List<LabelSpec> specs = new List<LabelSpec>();
+        LabelSpec sum;
+        string summed;
+        ChainStory told;
+        readonly ChainHush hush = new ChainHush();
+        CameraPose? back;
+        int laid = -1;
+        float centre, steps;
+        Vector3 under;
+        bool waits;
+
+        public override void Prepare(GraphContext ctx) => net = ctx.Shared<ChainNet>(ChainNet.SharedKey);
+
+        public override void Upload(GraphContext ctx)
+        {
+            context = ctx;
+            told = null;
+            faces = null;
+            names.Clear();
+            if (net == null || ChainState.Net == null) return;
+            transform.SetParent(ChainRoot.Transform, false);
+            faces = AddMesh("Open wood", Faces(), Paint(null, (int)RenderQueue.Geometry + 21, true));
+            drips = AddMesh("Last drops", Drips(), Paint("CH_DRIPS", GraphMaterials.QueueLife + 51, false));
+            outlines = AddMesh("Where crowns hung", Outlines(), Paint("CH_DOTS", GraphMaterials.QueueLife + 50, false));
+            shades = AddMesh("Shades", Corners(), Paint("CH_SHADE", 3900, false));
+            shades.sharedMaterial.SetFloat("_Dst", (float)BlendMode.OneMinusSrcAlpha);
+            shades.enabled = false;
+            Array.Clear(shade, 0, Shades);
+            Shows(false);
+            ChainState.ShockChanged += Changed;
+            called = null;
+            // what one points at among what might stop stands out, with the limbs that stand on it
+            ChainState.BodyLight.Add(n => ChainOffer.Pointed == null ? (float?)null : ChainOffer.Pointed.Lights(n) ? 1.2f : 0.16f);
+            ChainState.StreamLight.Add(l => ChainOffer.Pointed == null ? (float?)null : ChainOffer.Pointed.Lights(l.From) ? 1 : 0.1f);
+        }
+
+        internal static Material Paint(string kind, int queue, bool solid)
+        {
+            Material m = new Material(Shader.Find("Why/ChCut")) { name = "Chain cut " + kind, renderQueue = queue };
+            if (kind != null) m.EnableKeyword(kind);
+            m.SetFloat("_Dst", solid ? 0 : 1);
+            m.SetFloat("_Solid", solid ? 1 : 0);
+            return m;
+        }
+
+        // ---- the meshes: they only say which end, which dot
+
+        static Mesh Faces()
+        {
+            const int Rings = 5, Round = 28;
+            List<Vector3> at = new List<Vector3>();
+            List<int> index = new List<int>();
+            for (int e = 0; e < Ends; e++)
+            {
+                int first = at.Count;
+                for (int r = 0; r <= Rings; r++)
+                {
+                    for (int s = 0; s <= Round; s++) at.Add(new Vector3(e, r / (float)Rings, s / (float)Round));
+                }
+
+                for (int r = 0; r < Rings; r++)
+                {
+                    for (int s = 0; s < Round; s++)
+                    {
+                        int a = first + r * (Round + 1) + s, b = a + Round + 1;
+                        index.AddRange(new[] { a, b, a + 1, a + 1, b, b + 1 });
+                    }
+                }
+            }
+
+            Mesh m = new Mesh { name = "Chain open wood", indexFormat = IndexFormat.UInt32 };
+            m.SetVertices(at);
+            m.SetIndices(index, MeshTopology.Triangles, 0, false);
+            m.bounds = ChainGpu.Stage;
+            return m;
+        }
+
+        static Mesh Drips()
+        {
+            List<Vector3> at = new List<Vector3>();
+            List<Vector2> of = new List<Vector2>();
+            List<int> index = new List<int>();
+            for (int i = 0; i < 3 * Ends * Drops; i++)
+            {
+                int drop = i / 3 % Drops;
+                index.Add(i);
+                at.Add(new Vector3(i / 3 / Drops, drop, (drop + 0.5f) / Drops));
+                of.Add(new Vector2(0, i % 3));
+            }
+
+            Mesh m = new Mesh { name = "Chain drips", indexFormat = IndexFormat.UInt32 };
+            m.SetVertices(at);
+            m.SetUVs(0, of);
+            m.SetIndices(index, MeshTopology.Triangles, 0, false);
+            m.bounds = ChainGpu.Stage;
+            return m;
+        }
+
+        static Mesh Corners()
+        {
+            List<Vector3> at = new List<Vector3>();
+            List<Vector2> of = new List<Vector2>();
+            List<int> index = new List<int>();
+            for (int i = 0; i < Shades; i++)
+            {
+                for (int c = 0; c < 4; c++)
+                {
+                    at.Add(new Vector3(i, 0, 0));
+                    of.Add(new Vector2(2 * (c % 2) - 1, 2 * (c / 2) - 1));
+                }
+
+                index.AddRange(new[] { 4 * i, 4 * i + 1, 4 * i + 2, 4 * i + 2, 4 * i + 1, 4 * i + 3 });
+            }
+
+            Mesh m = new Mesh { name = "Chain shades" };
+            m.SetVertices(at);
+            m.SetUVs(0, of);
+            m.SetIndices(index, MeshTopology.Triangles, 0, false);
+            m.bounds = ChainGpu.Stage;
+            return m;
+        }
+
+        /// <summary>Round the crown of each thing, as it looks from the side: how far it reaches in each direction, each dot as far from the next as the others.</summary>
+        Mesh Outlines()
+        {
+            const int Fine = 720;
+            List<Vector3> at = new List<Vector3>();
+            List<Vector2> of = new List<Vector2>();
+            List<int> index = new List<int>();
+            Vector2[] edge = new Vector2[Fine + 1];
+            float[] far = new float[Fine + 1];
+            foreach (ChainNet.Node n in net.Nodes)
+            {
+                ChainPad pad = ChainLeavesLayer.PadOf(net, n.Index);
+                if (pad == null) continue;
+                for (int k = 0; k <= Fine; k++)
+                {
+                    float turn = 2 * Mathf.PI * k / Fine;
+                    Vector2 d = new Vector2(Mathf.Cos(turn), Mathf.Sin(turn));
+                    float most = 0.25f;
+                    for (int j = 0; j < pad.Lobe.Length; j++)
+                    {
+                        Vector2 c = pad.Lobe[j];
+                        float r = 1.02f * pad.Wide[j], on = Vector2.Dot(c, d), off = r * r - (c - on * d).sqrMagnitude;
+                        if (off > 0) most = Mathf.Max(most, on + Mathf.Sqrt(off));
+                    }
+
+                    edge[k] = most * d;
+                    far[k] = k == 0 ? 0 : far[k - 1] + (edge[k] - edge[k - 1]).magnitude;
+                }
+
+                for (int k = 0, j = 0; k < Dots; k++)
+                {
+                    float want = far[Fine] * k / Dots;
+                    while (far[j + 1] < want) j++;
+                    Vector2 p = Vector2.Lerp(edge[j], edge[j + 1], Mathf.InverseLerp(far[j], far[j + 1], want));
+                    for (int c = 0; c < 3; c++)
+                    {
+                        index.Add(at.Count);
+                        at.Add(new Vector3(p.x, p.y, k));
+                        of.Add(new Vector2(n.Index, c));
+                    }
+                }
+            }
+
+            Mesh m = new Mesh { name = "Chain outlines", indexFormat = IndexFormat.UInt32 };
+            m.SetVertices(at);
+            m.SetUVs(0, of);
+            m.SetIndices(index, MeshTopology.Triangles, 0, false);
+            m.bounds = ChainGpu.Stage;
+            return m;
+        }
+
+        void Shows(bool on)
+        {
+            if (faces.enabled != on) faces.enabled = drips.enabled = outlines.enabled = on;
+        }
+
+        // ---- when something stops, and when it runs again
+
+        void Changed()
+        {
+            CameraRig rig = GraphRoot.Instance != null ? GraphRoot.Instance.Rig : null;
+            bool here = FrontierRoot.Here && FrontierMode.Now == Mode.Why && rig != null;
+            if (told == null) back = rig != null && !rig.Flying && ChainState.Picked == null ? rig.Pose : (CameraPose?)null;
+            told = ChainState.Story;
+            Unname();
+            waits = told != null;
+            if (told != null)
+            {
+                hush.Only(None);
+                return;
+            }
+
+            if (here && ChainState.Main == null && ChainState.Land < 0) rig.FlyTo(back ?? ChainRoot.Opening(), 1.8f);
+            back = null;
+        }
+
+        /// <summary>All that is told, and the ground under it, on the free part of the screen.</summary>
+        CameraPose View()
+        {
+            ChainForm form = ChainForm.Now;
+            List<Vector3> places = new List<Vector3>();
+            float over = ChainRoot.Upright ? 0.55f : 0.42f;
+            void Hold(ChainNet.Node n)
+            {
+                ChainForm.Body b = form.Of(n);
+                places.Add(b.At - new Vector3(b.Broad + 0.1f, 0, 0));
+                places.Add(b.At + new Vector3(b.Broad + 0.1f, 0, 0));
+                places.Add(b.At + new Vector3(0, b.Tall + (told.Named.Contains(n) ? over : 0.05f), 0));
+                // a root, with its fingers
+                if (b.At.y < form.Ground) places.Add(b.At - new Vector3(0, b.Tall + 0.12f, 0));
+            }
+
+            foreach (ChainNet.Node n in told.All()) Hold(n);
+            float least = float.PositiveInfinity, most = float.NegativeInfinity;
+            foreach (Vector3 p in places) (least, most) = (Mathf.Min(least, p.x), Mathf.Max(most, p.x));
+            centre = 0.5f * (least + most);
+            places.Add(new Vector3(centre, form.Ground - 0.40f, 0));
+            // what else stands may reach higher than all that, up to the menu
+            float high = float.NegativeInfinity;
+            foreach (ChainNet.Node n in net.Nodes)
+            {
+                if (n.Here && ChainTreeLaw.Leaves(n) > 0) high = Mathf.Max(high, form.Of(n).At.y + form.Of(n).Tall);
+            }
+
+            if (high > form.Ground) places.Add(new Vector3(centre, high - 0.15f, 0));
+            Rect free = ChainRoot.Free;
+            // under the ground is room for a line of words
+            if (!ChainRoot.Upright) free = Rect.MinMaxRect(0.10f, 0.135f, 0.90f, 0.93f);
+            return ChainRoot.Frame(places, free, ChainRoot.Pitch, 0);
+        }
+
+        // ---- the names
+
+        /// <summary>The names of the stop take the place of all others.</summary>
+        void Call()
+        {
+            names.Clear();
+            specs.Clear();
+            for (int k = 0; k < told.Named.Count; k++)
+            {
+                ChainNet.Node n = told.Named[k];
+                bool main = told.Stopped(n);
+                Name name = new Name { Node = n };
+                if (n == told.Main) (name.Limb, name.On) = ChainClampsLayer.Closed(told);
+                name.Spec = new LabelSpec
+                {
+                    Text = ChainWords.Label(n) + "\n\u2248 10 months left", Fixed = true, OnTop = true, Hidden = true, Align = TextAlignmentOptions.Center, SizePx = main ? MainSize : NameSize, Priority = 300 - k, Color = GraphStyle.Text
+                };
+                name.Shape = ChainSpots.Outline(ChainLeavesLayer.PadOf(net, n.Index));
+                // as wide as "≈ 10 months left", or as "stopped"
+                name.Half = name.Spec.SizePx * new Vector2(Mathf.Max(0.29f * ChainWords.Label(n).Length, 0.25f * (main ? 8 : 15)), 1.15f);
+                names.Add(name);
+                specs.Add(name.Spec);
+            }
+
+            sum = new LabelSpec
+            {
+                Text = Down("Less than \u2248 1 of 1,000"), Fixed = true, OnTop = true, Hidden = true, Align = TextAlignmentOptions.Center, SizePx = NameSize, Priority = 400, Color = GraphStyle.Text
+            };
+            specs.Add(sum);
+            Array.Clear(shade, 0, Shades);
+            summed = null;
+            context.Labels.Replace(this, specs);
+        }
+
+        /// <summary>The line about all that is lost, on a tall screen in two. The trees of past years are America's.</summary>
+        static string Down(string many) => many + " of all work" + (ChainRoot.Upright ? "\n" : " ") + "in " + (ChainState.Net.Moments[ChainState.Net.Now].land == "USA" ? "America" : "the world") + " is lost";
+
+        /// <summary>How large the second line is beside the first, of a hundred: on a finger's screen no smaller.</summary>
+        static int Second => ChainRoot.Upright ? 100 : 94;
+
+        void Unname()
+        {
+            names.Clear();
+            specs.Clear();
+            context.Labels.Clear(this);
+            if (told == null) hush.Back();
+        }
+
+        /// <summary>What it costs to write where leaves fall.</summary>
+        const float Rains = 11;
+
+        /// <summary>
+        /// The places the names may take in this view, the best first: over their own crown, on no other crown, no limb, no other name and
+        /// not where leaves fall; what has stopped is named in the hole it leaves, if it is large enough.
+        /// </summary>
+        void Place(CameraPose pose)
+        {
+            ChainForm form = ChainForm.Now;
+            ChainSpots places = new ChainSpots(net, pose, ChainRoot.Free);
+            HashSet<ChainNet.Node> rooted = new HashSet<ChainNet.Node>(told.All());
+            rooted.RemoveWhere(n => form.Leaves(n).w <= 0.5f);
+            ChainShock shock = ChainState.Shock;
+            foreach (ChainNet.Link l in net.Links)
+            {
+                // the tree that has gathered round what stopped, with the roots its limbs end in
+                if (ChainTree.Part?.Way[l.Index] == null) continue;
+                Vector3[] way = form.WayOf(l);
+                places.Limb(way, form.Thick(l));
+                if (form.Leaves(l.From).w > 0.5f) rooted.Add(l.From);
+                // where it is cut through one wants to look
+                bool low = told.Stopped(l.From), high = told.Stopped(l.To);
+                for (int k = 0; way != null && k < 5; k++)
+                {
+                    if (low) places.Open(way[way.Length - 1 - k]);
+                    if (high) places.Open(way[k]);
+                }
+            }
+
+            foreach (ChainNet.Node n in net.Nodes)
+            {
+                bool here = told.Middle.Contains(n) || told.Round.Exists(o => o.node == n);
+                if (!here && (!n.Here || ChainTreeLaw.Leaves(n) <= 0)) continue;
+                // what is gold shines through any letters
+                Vector4 leaves = form.Leaves(n);
+                places.Thing(n, form.Of(n), here ? ChainSpots.Told : 13 + 20 * Mathf.Clamp01(leaves.y / Mathf.Max(1, leaves.x)));
+                // what falls later than at once falls through the pictures one looks at; a heap is as broad as the leaves builder makes it (ChainLeafFate)
+                float least = shock.Least(n.Index), later = Mathf.Min(shock.Made(n.Index, 0), shock.Paid(n.Index, 0)) - least;
+                if (least < 0.9f) places.Fall(form.Of(n), form.Ground, 1.3f * form.Of(n).Leaf * Mathf.Sqrt((1 - least) * leaves.x), Rains * (here ? 1 : 0.4f) * Mathf.Clamp01(0.3f + 1.5f * later));
+            }
+
+            places.Ground(form.Ground);
+            foreach (ChainNet.Node n in rooted) places.Fingers(form.Of(n).At, 0.35f + 2.6f * form.Of(n).Knot);
+
+            // what stopped is named first, then what is down, then all others that one can see
+            int all = names.RemoveAll(n => !told.Stopped(n.Node) && places.Behind(n.Node.Index));
+            int main = names.FindIndex(n => !told.Stopped(n.Node));
+            if (main < 0) main = names.Count;
+            foreach (Name name in names)
+            {
+                if (name.Limb == null) continue;
+                Vector3[] way = form.WayOf(name.Limb);
+                Vector3 on = way[Mathf.RoundToInt(name.On * (way.Length - 1))];
+                float thick = (places.On(on + new Vector3(form.Thick(name.Limb), 0, 0)) - places.On(on)).magnitude;
+                name.Ring = new Vector2(Mathf.Max(12, 1.3f * thick), Mathf.Max(9, 0.7f * thick));
+                places.Mark(name.Node.Index, places.On(on), name.Ring);
+            }
+
+            for (int i = 0; i < names.Count; i++)
+            {
+                if (i == main) Line(places);
+                int key = names[i].Node.Index;
+                (Vector2 at, Vector2 half) = places.Of(key);
+                names[i].Spots = places.For(at, half, names[i].Half, i < main && half.x > 1.2f * names[i].Half.x && half.y > 1.4f * names[i].Half.y, key);
+            }
+
+            if (main == names.Count) Line(places);
+            // something small before a large crown has no name rather than one that seems to be that crown's
+            all += names.RemoveAll(n => !told.Stopped(n.Node) && !told.Spoken.Contains(n.Node) && n.Spots[0].Cost >= ChainSpots.Wrong);
+            if (all == 0) return;
+            specs.Clear();
+            foreach (Name name in names) specs.Add(name.Spec);
+            specs.Add(sum);
+            context.Labels.Replace(this, specs);
+        }
+
+        /// <summary>The line about all that is down stands under the ground, as near to it and to the middle as roots and names leave it room.</summary>
+        void Line(ChainSpots places)
+        {
+            const int Aside = 15, Deep = 5;
+            List<(Vector2, float)> ways = new List<(Vector2, float)>();
+            List<Vector3> at = new List<Vector3>();
+            for (int k = 0; k < Aside * Deep; k++)
+            {
+                float aside = (k % Aside + 1) / 2 * (k % 2 == k / Aside % 2 ? 0.3f : -0.3f);
+                at.Add(new Vector3(centre + aside, ChainForm.Now.Ground - 0.31f - 0.24f * (k / Aside), 0));
+                ways.Add((places.On(at[k]), 1.6f * Mathf.Abs(aside) + 1.5f * (k / Aside)));
+            }
+
+            int rows = ChainRoot.Upright ? 2 : 1;
+            under = at[places.Best(ways, sum.SizePx * new Vector2(0.245f * sum.Text.Length / rows + 0.5f, 0.1f + 0.6f * rows))];
+        }
+
+        static readonly Color Low = new Color(1, 1, 1, Strong), Middle = new Color(0.90f, 0.92f, 0.96f, Strong), Whole = new Color(0.72f, 0.75f, 0.81f, Strong);
+
+        /// <summary>From here on the tree stands, 0 to 1 on the way from the map: before that it has no names.</summary>
+        const float Stands = 0.85f;
+
+        /// <summary>On the way to the map, and there, no name of the tree is left.</summary>
+        void Hush()
+        {
+            if (names.Count == 0 || sum.Hidden && names.TrueForAll(n => n.Spec.Hidden)) return;
+            foreach (Name name in names) name.Spec.Hidden = true;
+            sum.Hidden = true;
+            context.Labels.MarkDirty();
+        }
+
+        void Write()
+        {
+            if (names.Count == 0) return;
+            bool changed = false;
+            float pixels = ChainRoot.PixelsAtOne, scale = Mathf.Max(0.1f, ScreenLayout.LabelScale);
+            ChainGpu gpu = ChainGpu.Now;
+            foreach (Name name in names)
+            {
+                int i = name.Node.Index;
+                float left = ChainState.Left(i);
+                string under = told.Under(name.Node, left, ChainState.Months);
+                if (under != name.Said)
+                {
+                    name.Said = under;
+                    // what is left of it is what one looks for: the less, the stronger the letters
+                    bool falls = left < 0.93f;
+                    context.Labels.SetText(name.Spec, left < 0.6f && under[0] == '\u2248' ? $"{ChainWords.Label(name.Node)}\n<size={Second}%><b>{under}</b>" : $"{ChainWords.Label(name.Node)}\n<size={Second}%>{under}");
+                    name.Spec.Color = left < 0.6f ? Low : falls || under[0] == '\u2248' ? Middle : Whole;
+                    changed = true;
+                }
+
+                Vector3 world = ChainRoot.ToWorld(name.Limb != null ? ChainClampsLayer.On(name.Limb.Index, name.On) : gpu.At[i]);
+                float leaf = ChainSpots.Out * gpu.Leaf[i];
+                Vector2 one = new Vector2(gpu.Reach[i] + leaf, gpu.Tall[i] + leaf) * pixels / Mathf.Max(0.2f, ChainRoot.Distance) / scale, middle = Vector2.Scale(one, name.Shape.center), crown = Vector2.Scale(one, 0.5f * name.Shape.size);
+                if (name.Limb != null) (middle, crown) = (Vector2.zero, name.Ring);
+                Vector2 offset = middle + name.Spots[0].From(crown, name.Half);
+                if ((world - name.Spec.Data).sqrMagnitude < 1e-8f && (offset - name.Spec.PixelOffset).sqrMagnitude < 0.5f && !name.Spec.Hidden) continue;
+                name.Spec.Data = world;
+                name.Spec.PixelOffset = offset;
+                name.Spec.Fallbacks ??= new Vector2[name.Spots.Length - 1];
+                for (int k = 1; k < name.Spots.Length; k++) name.Spec.Fallbacks[k - 1] = middle + name.Spots[k].From(crown, name.Half);
+                name.Spec.Hidden = false;
+                changed = true;
+            }
+
+            double part = ChainState.Fallen / told.Whole;
+            bool none = part < 5e-5;
+            string said = none ? summed ?? " " : Down(ChainWords.OfAll(part, told.Scale));
+            if (said != summed)
+            {
+                summed = said;
+                context.Labels.SetText(sum, said);
+                changed = true;
+            }
+
+            Vector3 foot = ChainRoot.ToWorld(under);
+            if ((foot - sum.Data).sqrMagnitude > 1e-6f || sum.Hidden != none)
+            {
+                sum.Data = foot;
+                sum.Hidden = none;
+                changed = true;
+            }
+
+            if (changed) context.Labels.MarkDirty();
+        }
+
+        /// <summary>A soft shade under each name where the label system has put it: one can read it where leaves hang or fall behind it.</summary>
+        void Shade(Camera cam)
+        {
+            const float Dark = 0.88f, Fast = 3;
+            standing.Clear();
+            context.Labels.Shown(standing);
+            float w = 2f / cam.pixelWidth, h = 2f / cam.pixelHeight, step = Fast * Dark * GraphTime.Delta;
+            bool any = false;
+            for (int i = 0; i < Shades; i++)
+            {
+                LabelSpec spec = i < specs.Count ? specs[i] : null;
+                bool stands = false;
+                foreach ((LabelSpec of, Rect letters, float _) in standing)
+                {
+                    if (of != spec || of.Hidden) continue;
+                    Vector3 p = cam.WorldToScreenPoint(of.Data);
+                    if (p.z <= 0) break;
+                    stands = true;
+                    shade[i] = new Vector4(of.Data.x, of.Data.y, of.Data.z, shade[i].w);
+                    box[i] = new Vector4((letters.center.x - p.x) * w, (letters.center.y - p.y) * h, 0.5f * letters.width * w, 0.5f * letters.height * h);
+                    break;
+                }
+
+                shade[i].w = Mathf.MoveTowards(shade[i].w, stands ? Dark : 0, step);
+                any |= shade[i].w > 0;
+            }
+
+            shades.enabled = any;
+            if (!any) return;
+            shades.sharedMaterial.SetFloat(LightId, LabelSystem.UiScale);
+            Shader.SetGlobalVectorArray(ShadeId, shade);
+            Shader.SetGlobalVectorArray(BoxId, box);
+        }
+
+        ChainOffer called;
+        static readonly List<ChainNet.Node> None = new List<ChainNet.Node>();
+        readonly List<ChainNet.Node> calls = new List<ChainNet.Node>(Called);
+
+        const int Called = 3;
+
+        /// <summary>What one points at among what might stop has its names on the tree, and nothing else has.</summary>
+        void Offer(ChainOffer on)
+        {
+            if (on != called)
+            {
+                called = on;
+                calls.Clear();
+                if (on == null)
+                {
+                    hush.Back();
+                    return;
+                }
+
+                foreach (ChainNet.Node n in on.Names())
+                {
+                    if (calls.Count < Called && !calls.Contains(n)) calls.Add(n);
+                }
+            }
+
+            if (on != null) hush.Only(calls);
+        }
+
+        // ---- each frame
+
+        public override void Tick(GraphContext ctx, CameraRig rig)
+        {
+            if (faces == null || ChainForm.Now == null || ChainGpu.Now == null) return;
+            // what still stands steps back behind what has stopped, and keeps its light there (WhyTree.hlsl)
+            steps = Mathf.MoveTowards(steps, ChainState.Shock != null ? 1 : 0, 0.9f * GraphTime.Delta);
+            Shader.SetGlobalFloat(BackId, ChainTree.Behind.z * steps);
+            if (told == null) Offer(ChainRoot.Shown > 0.5f ? ChainOffer.Pointed : null);
+            float grip = ChainRoot.Shown > 0.002f ? ChainState.Grip * Mathf.InverseLerp(0.6f, 1, ChainRoot.Shown) : 0;
+            Shows(grip > 0.002f);
+            if (told != null && ChainRoot.Shown > 0.002f)
+            {
+                // the screen has another shape, or the tree has gathered round what stopped
+                if (laid != ChainRoot.Version && !waits) waits = true;
+                if (waits && !ChainForm.Now.Busy)
+                {
+                    waits = false;
+                    laid = ChainRoot.Version;
+                    Call();
+                    CameraPose view = View();
+                    Place(view);
+                    if (FrontierMode.Now == Mode.Why) rig.FlyTo(view, 1.8f);
+                }
+
+                hush.Only(None);
+            }
+
+            if (ChainRoot.Shown > Stands) Write();
+            else Hush();
+            if (specs.Count > 0 || shades.enabled) Shade(rig.Cam);
+            if (grip <= 0.002f) return;
+            Cuts();
+            outlines.sharedMaterial.SetFloat(LightId, grip);
+            drips.sharedMaterial.SetFloat(LightId, grip);
+        }
+
+        /// <summary>Where limbs end in the open this moment.</summary>
+        void Cuts()
+        {
+            int k = 0;
+            float shines = Mathf.Lerp(Old, Fresh, Mathf.Exp(-ChainState.Month / Cools));
+            foreach (ChainNet.Link l in ChainState.Chain)
+            {
+                float low = ChainState.Cut(l.from), high = ChainState.Cut(l.to);
+                if (low > 0 && k < Ends) ends[k++] = new Vector4(l.Index, 1, shines * low, low);
+                if (high > 0 && k < Ends) ends[k++] = new Vector4(l.Index, 0, shines * high, high);
+            }
+
+            for (; k < Ends; k++) ends[k] = new Vector4(-1, 0, 0, 0);
+            faces.sharedMaterial.SetVectorArray(EndsId, ends);
+            drips.sharedMaterial.SetVectorArray(EndsId, ends);
+        }
+
+        void OnDestroy()
+        {
+            foreach (MeshRenderer r in new[] { faces, drips, outlines, shades })
+            {
+                if (r) Destroy(r.GetComponent<MeshFilter>().sharedMesh);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Only these names speak on the tree for a while; what others ask for in the meantime comes when that is over. To be said again in
+    /// each frame, for others may ask at any time.
+    /// </summary>
+    internal sealed class ChainHush
+    {
+        float[] asked, mine;
+
+        public void Only(List<ChainNet.Node> speak)
+        {
+            if (asked == null || asked.Length != ChainNames.Ranks.Length)
+            {
+                asked = (float[])ChainNames.Ranks.Clone();
+                mine = (float[])ChainNames.Ranks.Clone();
+            }
+
+            for (int i = 0; i < mine.Length; i++)
+            {
+                if (!ChainNames.Ranks[i].Equals(mine[i])) asked[i] = ChainNames.Ranks[i];
+                mine[i] = 0;
+            }
+
+            for (int k = 0; k < speak.Count; k++) mine[speak[k].Index] = ChainNames.Always + 50 - k;
+            for (int i = 0; i < mine.Length; i++) ChainNames.Rank(i, mine[i]);
+        }
+
+        public void Back()
+        {
+            for (int i = 0; asked != null && i < asked.Length && i < ChainNames.Ranks.Length; i++)
+            {
+                if (ChainNames.Ranks[i].Equals(mine[i])) ChainNames.Rank(i, asked[i]);
+            }
+
+            asked = mine = null;
+        }
+    }
+}

@@ -1,0 +1,169 @@
+{
+ "asOf": "2026-12-22",
+ "what": "The counted series from which the plays of the nine laws are drawn (Frontier/Chain/Laws), and one short line for each; the laws themselves stand in field.json, and a line is shown only while its numbers stand there too. \"works\" is what a thing works on: matter, living things, knowledge.",
+ "proof": {
+  "survive": ["Of 100 firms that lose money for years, 43 are gone or bought five years later."],
+  "compete": ["When six firms copy a medicine, it costs $5 instead of $100."],
+  "erode": ["Of 100 firms that earn best, 43 are still at the top five years later."],
+  "big": ["After ten years 55 of 100 small listed firms are gone or bought, of 100 giants only 7."],
+  "learn": ["A watt of solar panel: $132 in 1975, 12 cents in 2025."],
+  "replace": ["Horse to motor: from 10 to 90 of 100 in 37 years.", "Steam to diesel: from 10 to 90 of 100 in 12 years.", "Film to digital: from 10 to 90 of 100 in 6 years."],
+  "ground": ["The oil stop of 1973: oil four times as dear, US factories down 12 of 100."],
+  "return": ["A blow is answered with a blow 69 times in 100, a kindness still 50 times."],
+  "run": ["Of the ten most valuable firms, three are still in the list ten years later."]
+ },
+ "why": {
+  "what": "At the five things in which a law is at work: words that say it more exactly than field.json. {cents}: what stays of a dollar there in the last whole year, from moats.json; {year}: that year",
+  "compete": {
+   "supermarkets": "{cents} cents of a dollar stayed in {year}",
+   "airlines": "one seat is like another: {cents} cents of a dollar stayed in {year}",
+   "steel": "many mills, one price: {cents} cents of a dollar stayed in {year}"
+  },
+  "learn": {
+   "sun-and-wind": "panels: a fifth cheaper with each doubling until 2010, nearly two fifths since"
+  },
+  "ground": {
+   "strait-of-hormuz": "the counter-case: shut in 2026, yet factories in Europe and America made no less"
+  }
+ },
+ "against": {
+  "erode": "Behind a deep moat it goes slower: {deep} of 100 of the lead are still there after ten years.",
+  "learn": "And the fall is not steady: a fifth with each doubling until 2010, 38 of 100 since.",
+  "ground": "The slump after 1973 had other causes too."
+ },
+ "cash": {
+  "what": "Listed US firms with sales over $100m that are still there after so many years: those that had lost money three or four years running, and those that had not",
+  "lose": [[0, 1], [1, 0.893], [2, 0.789], [3, 0.707], [5, 0.571], [10, 0.331]],
+  "earn": [[0, 1], [1, 0.963], [2, 0.921], [3, 0.878], [5, 0.8], [10, 0.635]],
+  "basis": "derived",
+  "source": "US Securities and Exchange Commission, tables of all company reports (XBRL frames), 2007 to 2025",
+  "url": "https://data.sec.gov/api/xbrl/frames/us-gaap/Revenues/USD/CY2024.json"
+ },
+ "big": {
+  "what": "Listed US firms that are still there after so many years, by yearly sales: under $1bn, over $50bn",
+  "small": [[0, 1], [1, 0.93], [3, 0.79], [5, 0.67], [10, 0.454]],
+  "giant": [[0, 1], [1, 0.993], [3, 0.978], [5, 0.961], [10, 0.93]],
+  "basis": "derived",
+  "source": "US Securities and Exchange Commission, tables of all company reports (XBRL frames), 2007 to 2025",
+  "url": "https://data.sec.gov/api/xbrl/frames/us-gaap/Revenues/USD/CY2024.json"
+ },
+ "learn": {
+  "what": "Solar panels: dollars of 2025 for a watt, the mean of each year; and all ever made by the end of each year, in megawatts",
+  "price": [[2010, 2.51181], [2011, 2.06089], [2012, 1.11072], [2013, 0.856605], [2014, 0.790531], [2015, 0.735729], [2016, 0.680251], [2017, 0.571353], [2018, 0.509051], [2019, 0.466948], [2020, 0.324867], [2021, 0.344569], [2022, 0.366926], [2023, 0.273493], [2024, 0.133081], [2025, 0.120217]],
+  "made": [[2010, 39849], [2011, 70428], [2012, 99541], [2013, 134728], [2014, 172967], [2015, 220151], [2016, 291686], [2017, 384915], [2018, 479046], [2019, 580467], [2020, 710726], [2021, 854812], [2022, 1045690], [2023, 1410560], [2024, 1866900], [2025, 2378040]],
+  "basis": "measured",
+  "source": "Nemet (2009), Farmer and Lafond (2016) and IRENA, through Our World in Data",
+  "url": "https://ourworldindata.org/grapher/solar-pv-prices"
+ },
+ "swaps": [
+  {
+   "id": "horse-motor",
+   "old": "horses",
+   "new": "motors",
+   "worksOld": [0, 1, 0],
+   "worksNew": [1, 0, 0],
+   "years": 36.8,
+   "where": "US",
+   "stream": "The stream is all farm horses and motors in America",
+   "counted": "Cars and trucks in the US against horses and mules on farms, by number, 1910 to 1960. Horses in towns were not counted each year; they went sooner.",
+   "points": [[1910, 0.019], [1912, 0.036], [1914, 0.063], [1916, 0.12], [1917, 0.161], [1919, 0.222], [1921, 0.295], [1923, 0.386], [1925, 0.471], [1927, 0.524], [1929, 0.575], [1935, 0.614], [1940, 0.692], [1950, 0.863], [1953, 0.912], [1960, 0.96]],
+   "basis": "derived",
+   "source": "US Census Bureau, Historical Statistics of the United States to 1970, tables Q 152, Q 295 to 299 and K 570 to 573",
+   "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p2-chQ.pdf"
+  },
+  {
+   "id": "steam-diesel",
+   "old": "steam engines",
+   "new": "diesel engines",
+   "worksOld": [1, 0, 0],
+   "worksNew": [0.7, 0, 0.3],
+   "years": 11.6,
+   "where": "US railways, engines in service",
+   "stream": "The stream is all engines on America's railways",
+   "counted": "Engines in service on US railways, 1935 to 1960: 41,018 steam engines in 1945, 374 in 1960.",
+   "points": [[1935, 0.003], [1940, 0.022], [1942, 0.044], [1943, 0.055], [1945, 0.093], [1946, 0.11], [1947, 0.146], [1949, 0.278], [1950, 0.358], [1952, 0.557], [1953, 0.65], [1954, 0.721], [1956, 0.859], [1957, 0.9], [1959, 0.954], [1960, 0.97]],
+   "basis": "derived",
+   "source": "US Census Bureau, Historical Statistics of the United States to 1970, tables Q 152, Q 295 to 299 and K 570 to 573",
+   "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p2-chQ.pdf"
+  },
+  {
+   "id": "film-digital",
+   "old": "film cameras",
+   "new": "digital cameras",
+   "worksOld": [1, 0, 0],
+   "worksNew": [0, 0, 1],
+   "years": 5.9,
+   "where": "world, cameras of Japanese makers",
+   "stream": "The stream is all cameras that Japan's makers sold",
+   "counted": "Cameras that Japanese makers sold in the whole world, 1999 to 2007. The count begins in 1999, with 13 of 100 digital; the year with 10 is drawn back from there.",
+   "points": [[1999, 0.131], [2000, 0.246], [2001, 0.348], [2002, 0.509], [2003, 0.727], [2004, 0.856], [2005, 0.923], [2006, 0.98], [2007, 0.992]],
+   "basis": "derived",
+   "source": "Camera and Imaging Products Association (Japan), total shipments of cameras, 1951 to 2025",
+   "url": "https://www.cipa.jp/stats/documents/common/cr200.pdf"
+  }
+ ],
+ "blows": {
+  "what": "The tariffs of America and China on each other's goods in 2025, in cents on the dollar, day by day; the truce of Geneva took both back to 10 on the same day",
+  "america": [["2 April 2025", 34], ["8 April 2025", 84], ["9 April 2025", 125], ["12 May 2025", 10]],
+  "china": [["4 April 2025", 34], ["9 April 2025", 84], ["11 April 2025", 125], ["12 May 2025", 10]],
+  "basis": "measured",
+  "source": "US Federal Register, notices 2025-06063, 06378, 06462 and 09297; China's Finance Ministry, tariff notices of 4, 9 and 11 April and 12 May 2025",
+  "url": "https://www.federalregister.gov/d/2025-09297"
+ },
+ "top": {
+  "what": "The world's ten most valuable listed firms at the end of 2006 and 2016 and on 21 December 2026, in billions of dollars. A firm that is not among the ten has the value that is known of it, or none",
+  "years": [2006, 2016, 2026],
+  "lists": [["ExxonMobil", "General Electric", "Microsoft", "Citigroup", "Gazprom", "ICBC", "Toyota", "Bank of America", "Shell", "BP"], ["Apple", "Google", "Microsoft", "Berkshire Hathaway", "ExxonMobil", "Amazon", "Meta", "Johnson & Johnson", "JPMorgan", "General Electric"], ["Apple", "Google", "Microsoft", "NVIDIA", "Amazon", "SpaceX", "Anthropic", "Broadcom", "TSMC", "Meta"]],
+  "worth": {
+   "ExxonMobil": [446.9, 374.3, 636],
+   "General Electric": [383.6, 279.5, 361],
+   "Microsoft": [293.5, 483.2, 3406],
+   "Citigroup": [273.7, 0, 0],
+   "Gazprom": [271.5, 0, 25],
+   "ICBC": [254.6, 0, 431],
+   "Toyota": [241.2, 0, 255],
+   "Bank of America": [239.8, 223.3, 324],
+   "Shell": [225.8, 0, 267],
+   "BP": [218.6, 0, 0],
+   "Apple": [0, 617.6, 4970],
+   "Google": [141.1, 532, 3514],
+   "Berkshire Hathaway": [0, 404.4, 1227],
+   "Amazon": [0, 356.3, 2915],
+   "Meta": [0, 331.6, 1846],
+   "Johnson & Johnson": [191.4, 313.4, 612],
+   "JPMorgan": [167.6, 308.8, 812],
+   "NVIDIA": [0, 0, 3394],
+   "SpaceX": [0, 0, 2061],
+   "Anthropic": [0, 0, 1984],
+   "Broadcom": [0, 0, 1912],
+   "TSMC": [0, 0, 1856]
+  },
+  "like": {
+   "ExxonMobil": "oil",
+   "General Electric": "gas-turbines",
+   "Microsoft": "microsoft",
+   "Citigroup": "banks",
+   "Gazprom": "natural-gas",
+   "ICBC": "banks",
+   "Toyota": "carmakers",
+   "Bank of America": "banks",
+   "Shell": "oil",
+   "BP": "oil",
+   "Apple": "apple",
+   "Google": "google",
+   "Berkshire Hathaway": "insurers",
+   "Amazon": "amazon",
+   "Meta": "meta",
+   "Johnson & Johnson": "medicines",
+   "JPMorgan": "banks",
+   "NVIDIA": "nvidia",
+   "SpaceX": "telecoms",
+   "Anthropic": "anthropic",
+   "Broadcom": "broadcom",
+   "TSMC": "tsmc"
+  },
+  "basis": "measured",
+  "source": "Wikipedia, List of public corporations by market capitalization, tables of 2006 and 2016; Google, Bank of America, JPMorgan and Johnson & Johnson in 2006 and Meta in 2016 from finhacker.cz; companiesmarketcap.com for 21 December 2026",
+  "url": "https://en.wikipedia.org/wiki/List_of_public_corporations_by_market_capitalization"
+ }
+}

@@ -53,21 +53,115 @@ namespace Why.Frontier
         }
     }
 
-    /// <summary>The names on the mountain: at the first glance the few that tell the story, more on the way in; with a pick, or when something stops, those that are lit.</summary>
+    /// <summary>
+    /// The names in the tree: at the first glance the few that tell the story, more on the way in; with a pick, or when something
+    /// stops, those that are lit. A name stands just over its own crown, else beside it, a root's under it; never on wood or leaves
+    /// that shine, never nearer to another thing than to its own. With a pick, where all that is lit must be told, and at rest for the
+    /// few that tell the story, one may stand a little way off with a hairline back. Of the others at rest one that finds no place is
+    /// left out, and the next has its turn.
+    /// </summary>
     public sealed class ChainNamesLayer : GraphLayer
     {
         public override int Order => 80;
 
-        /// <summary>Names at the first glance, and how many more each time the camera comes twice as near.</summary>
-        const int Far = 9, FarUpright = 6, More = 14;
+        /// <summary>Names at the first glance, how many more each time the camera comes twice as near, and how many fewer twice as far; some stay.</summary>
+        const int Far = 14, FarUpright = 8, More = 11, Fewer = 6, Least = 3;
+
+        /// <summary>Letters, px of a screen 1080 high: a name, and the picked one; on an upright screen all are a little larger.</summary>
+        const float Size = 16.5f, Main = 21, Upright = 1.06f;
+
+        /// <summary>Seconds between two looks for places while something moves, and how long they go on when it rests: until all lights are as they will stay.</summary>
+        const float Every = 0.15f, Linger = 0.9f;
+
+        /// <summary>Seconds the tree stands before its names come: the wood has grown then, and the clock behind it is gone.</summary>
+        const float Stand = 0.5f;
+
+        /// <summary>A name is there once its thing has come so far to where it will stand, 0 to 1, and has so much of its light: the lowest first, as they grow.</summary>
+        const float Arrived = 0.9f, Bright = 0.33f;
+
+        /// <summary>So often they look for places while all is on its way: what will be does not change while it comes.</summary>
+        const int Rounds = 7;
+
+        /// <summary>A name keeps its place unless another is better by so much: while the picture moves, and when it has come to rest.</summary>
+        const float Keep = 0.35f, Settle = 0.07f;
+
+        /// <summary>
+        /// The places tried, the best first: which way the words run from there (-1: they end there), parts of the half breadth and
+        /// height of its leaves and px from their middle; whether the words stand over (1) or under (-1) that place; what it costs.
+        /// </summary>
+        static readonly (int side, float w, float h, float x, float y, int up, float cost)[] Places =
+        {
+            (0, 0, 1, 0, 3, 1, 0), (0, -0.4f, 0.92f, 0, 3, 1, 0.04f), (0, 0.4f, 0.92f, 0, 3, 1, 0.04f), (1, 0.05f, 1, 0, 3, 1, 0.08f), (-1, -0.05f, 1, 0, 3, 1, 0.08f),
+            (1, 1, 0, 10, 0, 0, 0.16f), (-1, -1, 0, -10, 0, 0, 0.16f), (1, 0.8f, 0.6f, 11, 0, 1, 0.14f), (-1, -0.8f, 0.6f, -11, 0, 1, 0.14f), (1, 0.8f, -0.6f, 11, 0, -1, 0.22f), (-1, -0.8f, -0.6f, -11, 0, -1, 0.22f),
+            (0, 0, 1, 0, 13, 1, 0.14f), (0, 0, -1, 0, -3, -1, 0.30f), (1, 1, 0, 20, 0, 0, 0.30f), (-1, -1, 0, -20, 0, 0, 0.30f), (1, 1, 0, 14, 12, 0, 0.30f), (-1, -1, 0, -14, 12, 0, 0.30f),
+            (1, 0.05f, 1, 4, 13, 1, 0.20f), (-1, -0.05f, 1, -4, 13, 1, 0.20f)
+        };
+
+        const int Under = 12, Away = 100;
+
+        /// <summary>From here on a place is no good, and from here on, among what is lit, not good enough to let others choose before.</summary>
+        const float Poor = 0.72f, Bad = 0.55f;
+
+        /// <summary>The names over this rank tell the story: at rest too they may stand a little way off, with a line, where it is crowded; and the very first are never left out.</summary>
+        const float First = 986.5f, Story = 994.5f;
+
+        /// <summary>
+        /// Where one goes far out the names fade while the tree grows narrower from the first to the second breadth, px of a screen 1080
+        /// high; the picked one's goes last. The clock and its stars have the screen from there on.
+        /// </summary>
+        const float Small = 420, Smaller = 300, Smallest = 260;
+
+        /// <summary>So many things make a full tree: from afar what is small in the middle of its crown has no name there, but for those that tell the story.</summary>
+        const int Full = 80;
+
+        /// <summary>Px kept clear over and under a name, a little more than the label system itself asks for, and at its ends: two in a row are not one.</summary>
+        const float Air = 4.3f, Ends = 9;
+
+        /// <summary>So far a name glides to another place, px.</summary>
+        const float Leap = 70;
+
+        sealed class Name
+        {
+            public LabelSpec Spec;
+            public int Of, Place = -1;
+            public float Rank, Line;
+            public bool Want, Root;
+
+            /// <summary>It found only a bad place among what is lit: it looks before the others from now on.</summary>
+            public bool Hard;
+
+            /// <summary>What it says in one row, and broken in two (null: it is short), each with what someone wrote under it; how broad and how high that is (em).</summary>
+            public readonly string[] Says = new string[2];
+            public readonly float[] Em = new float[2], High = new float[2];
+
+            /// <summary>Which of the two it shows.</summary>
+            public int Rows;
+
+            /// <summary>The middle of its leaves on the screen, half their breadth and height; where the words begin or end from there; and the same without gliding: px.</summary>
+            public Vector2 Middle, Half, At, Goal;
+
+            /// <summary>How far over the middle of its leaves the ground is, px.</summary>
+            public float Soil;
+
+            /// <summary>The room it took on the screen, px.</summary>
+            public Rect Takes;
+        }
 
         ChainNet net;
-        LabelSpec[] names;
-        readonly List<LabelSpec> specs = new List<LabelSpec>();
-        int[] order;
-        int laid = -1, asked = -1;
-        float shown;
-        bool full, stopped;
+        Name[] names;
+        readonly List<Name> order = new List<Name>();
+        readonly List<Rect> taken = new List<Rect>();
+        readonly List<(Vector2 a, Vector2 b)> leads = new List<(Vector2, Vector2)>();
+        static readonly Comparison<Name> ByRank = (a, b) =>
+        {
+            if (a.Hard != b.Hard && a.Rank < ChainNames.Always && b.Rank < ChainNames.Always) return a.Hard ? -1 : 1;
+            return b.Rank != a.Rank ? b.Rank.CompareTo(a.Rank) : a.Of.CompareTo(b.Of);
+        };
+
+        LabelSystem labels;
+        int laid = -1, asked = -1, moved = -1, rounds;
+        float shown, stood, look, turned, late, keep, unit = 1, strong = 1, strongest = 1;
+        bool full, stopped, anew, driven;
 
         public override void Prepare(GraphContext ctx) { }
 
@@ -75,86 +169,806 @@ namespace Why.Frontier
         {
             net = ChainState.Net;
             if (net == null) return;
+            transform.SetParent(ChainRoot.Transform, false);
             ChainNames.Reset(net.Nodes.Count);
-            names = new LabelSpec[net.Nodes.Count];
-            order = new int[net.Nodes.Count];
+            names = new Name[net.Nodes.Count];
+            List<LabelSpec> specs = new List<LabelSpec>();
             for (int i = 0; i < names.Length; i++)
             {
-                order[i] = i;
-                names[i] = new LabelSpec
+                ChainNet.Node node = net.Nodes[i];
+                Name name = names[i] = new Name { Of = i };
+                name.Spec = new LabelSpec
                 {
-                    Text = net.Nodes[i].Brief, Fixed = true, Hidden = true, OnTop = true, SizePx = 14, Align = TextAlignmentOptions.Center,
-                    Color = Color.Lerp(GraphStyle.Text, net.Nodes[i].Tint, 0.18f), Candidates = false
+                    Priority = 100, Text = node.Brief, Fixed = true, Hidden = true, OnTop = true, Undimmed = true, Candidates = false, SizePx = Size, Align = TextAlignmentOptions.Center,
+                    Color = Color.Lerp(Color.white, node.Tint, 0.07f),
+                    OnClick = () => Choose(node.id)
                 };
-                specs.Add(names[i]);
+                specs.Add(name.Spec);
+                order.Add(name);
             }
 
-            ctx.Labels.Replace(this, specs);
+            labels = ctx.Labels;
+            labels.Replace(this, specs);
+            Round();
+            hairs = new Mesh { name = "ChainHairlines" };
+            hairs.MarkDynamic();
+            hair = AddMesh("Hairlines", hairs, new Material(Shader.Find("Why/ChHair")) { name = "ChainHairlines", renderQueue = 3950 });
         }
 
-        float Weight(int i) => !net.Nodes[i].Here ? -1 : float.IsNaN(ChainNames.Ranks[i]) ? ChainForm.Now.Weight(net.Nodes[i]) : ChainNames.Ranks[i];
-
-        /// <summary>What a name says: the short form at a glance, the whole one when its chain is lit, and what someone wrote under it.</summary>
-        string Say(int i)
+        void OnDestroy()
         {
-            string line = ChainNames.Lines[i], name = full ? net.Nodes[i].Said : net.Nodes[i].Brief;
-            return string.IsNullOrEmpty(line) ? name : $"{name}\n<size=85%><alpha=#B0>{line}";
+            if (hairs) Destroy(hairs);
         }
+
+        /// <summary>A click on a name picks what it names.</summary>
+        static void Choose(string id)
+        {
+            if (FrontierPicks.Twin(new Pick { Id = id }, Mode.Why) is Pick p) FrontierState.Picked = p;
+        }
+
+        // ---- what they say
+
+        float Weight(int of) => !net.Nodes[of].Here ? -1 : float.IsNaN(ChainNames.Ranks[of]) ? ChainForm.Now.Weight(net.Nodes[of]) : ChainNames.Ranks[of];
+
+        /// <summary>The short form at a glance, the whole one when its chain is lit, in one row or two, and under it what someone wrote there.</summary>
+        void Write()
+        {
+            float large = ChainRoot.Upright ? Upright : 1;
+            for (int i = 0; i < names.Length; i++)
+            {
+                Name n = names[i];
+                ChainNet.Node node = net.Nodes[i];
+                // at rest a screen held upright has no room for it
+                string line = full || !ChainRoot.Upright ? ChainNames.Lines[i] : null;
+                n.Spec.SizePx = (node == ChainState.Main ? Main : Size) * large;
+                n.Hard = false;
+                string said = full ? node.Said : node.Brief, under = string.IsNullOrEmpty(line) ? "" : $"\n<size=84%><alpha=#B4>{line}";
+                (n.Says[0], n.Says[1]) = (said, Broken(said));
+                for (int k = 1; k >= 0; k--)
+                {
+                    if (n.Says[k] == null) continue;
+                    n.Says[k] += under;
+                    n.Em[k] = Em(n.Spec, n.Says[k]);
+                    n.High[k] = 1.2f * (1 + k + (under.Length > 0 ? 0.84f : 0));
+                }
+
+                if (!node.Here) continue;
+                ChainForm.Body body = ChainForm.Now.Of(node);
+                n.Root = body.At.y - body.Tall < ChainForm.Now.Ground;
+            }
+        }
+
+        /// <summary>A long name in two rows, broken where they come out most alike; null: it is short.</summary>
+        static string Broken(string said)
+        {
+            int at = -1, longest = said.Length;
+            for (int i = 1; i < said.Length - 1 && said.Length > 10; i++)
+            {
+                int longer = Mathf.Max(i, said.Length - i - 1);
+                if (said[i] == ' ' && longer < longest) (at, longest) = (i, longer);
+            }
+
+            return at < 0 ? null : $"{said.Substring(0, at)}\n{said.Substring(at + 1)}";
+        }
+
+        float Em(LabelSpec l, string text)
+        {
+            labels.SetText(l, text);
+            return l.WidthEm;
+        }
+
+        // ---- when they look for a place
 
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
             if (names == null || ChainForm.Now == null || ChainGpu.Now == null) return;
-            bool changed = false;
             if (ChainRoot.Shown <= 0.002f)
             {
                 if (shown <= 0) return;
-                shown = 0;
-                foreach (LabelSpec l in names) l.Hidden = true;
+                shown = stood = 0;
+                foreach (Name n in names)
+                {
+                    n.Want = !(n.Spec.Hidden = true);
+                    n.Line = 0;
+                }
+
+                hair.enabled = false;
                 ctx.Labels.MarkDirty();
                 return;
             }
 
+            float dt = GraphTime.Delta;
             bool lit = ChainState.Main != null || ChainState.Land >= 0, stops = ChainState.Shock != null;
-            if (laid != ChainRoot.Version || asked != ChainNames.Version || full != lit || stopped != stops)
+            // while what belongs to a pick still grows they stay as they are; and what has been laid anew stands nowhere yet: until it does they are gone
+            anew = laid != ChainRoot.Version;
+            bool said = !ChainForm.Now.Busy && (anew || asked != ChainNames.Version || full != lit || stopped != stops);
+            if (said)
             {
+                for (int i = 0; i < names.Length && anew; i++) names[i].Place = -1;
+                rounds = 0;
                 laid = ChainRoot.Version;
                 asked = ChainNames.Version;
-                full = lit;
-                stopped = stops;
-                Array.Sort(order, (a, b) => Weight(b).CompareTo(Weight(a)));
-                for (int i = 0; i < names.Length; i++) ctx.Labels.SetText(names[i], Say(i));
-                changed = true;
+                (full, stopped) = (lit, stops);
+                Write();
+                look = 0;
             }
 
-            changed |= Mathf.Abs(ChainRoot.Shown - shown) > 1e-4f;
-            shown = ChainRoot.Shown;
-            bool settled = shown > 0.85f && ChainState.Settled01 > 0.6f;
-            int most = (ChainRoot.Upright ? FarUpright : Far) + Mathf.RoundToInt(More * Mathf.Max(0, Mathf.Log(ChainRoot.Far / ChainRoot.Distance, 2)));
-            for (int r = 0; r < order.Length; r++)
+            // while all is on its way, the camera too, each is given the place it will have when that has come to rest
+            bool comes = !stops && (rig.Flying || ChainState.Settled01 < 1 || lit && Dawns());
+            // they look for places while something moves and a little longer
+            unit = LabelSystem.UiScale;
+            bool moves = said || comes || moved != rig.Version || ChainRoot.Shown < 1 || ChainRoot.Turned != turned || stops;
+            (moved, turned, shown) = (rig.Version, ChainRoot.Turned, ChainRoot.Shown);
+            bool stands = stood >= Stand;
+            stood = shown > 0.97f ? stood + Mathf.Min(dt, 0.05f) : 0;
+            moves |= !stands;
+            look -= dt;
+            late = moves ? Linger : late - dt;
+            // at rest it is enough to see now and then whether others have set a name
+            if (look <= 0 && late <= 0)
             {
-                int i = order[r];
-                float weight = Weight(i);
-                bool show = settled && weight > 0 && (weight >= ChainNames.Always || (lit ? Belongs(i) : r < most));
-                LabelSpec l = names[i];
-                if (l.Hidden == show)
-                {
-                    l.Hidden = !show;
-                    changed = true;
-                }
+                look = Every;
+                if (Pushed()) late = Linger;
+            }
 
-                if (!show) continue;
-                l.Priority = 100f - 60f * r / order.Length + (net.Nodes[i] == ChainState.Main ? 60 : 0);
-                Vector3 at = ChainRoot.ToWorld(ChainGpu.Now.At[i] + new Vector3(0, ChainGpu.Now.Reach[i], 0));
-                l.PixelOffset = new Vector2(0, 12);
-                if ((at - l.Data).sqrMagnitude < 1e-10f) continue;
-                l.Data = at;
+            // what had its place before it came keeps it; after a hand has moved the picture the best is sought anew
+            driven = !comes && (moves || driven);
+            keep = comes || driven && !moves ? Settle : Keep;
+            bool changed = moves;
+            Fade(rig.Cam);
+            if (look <= 0 && late > 0 && !(ChainForm.Now.Busy && stands))
+            {
+                look = stops ? 2 * Every : Every;
+                Aim(rig, comes);
+                Look(rig.Cam, shown > 0.85f && ChainState.Settled01 > 0.6f && !ChainScene.Before, lit || stops);
                 changed = true;
             }
 
-            if (changed) ctx.Labels.MarkDirty();
+            Aim(rig, false);
+            if (Lead(dt) || changed) ctx.Labels.MarkDirty();
         }
 
-        /// <summary>Its light has come on as a part of the picked thing's chain, or of what has stopped.</summary>
-        static bool Belongs(int i) => Mathf.Max(ChainState.Cause[i], ChainState.Effect[i]) > 0 && (ChainState.Glow[i] > 0.4f || ChainState.Shock != null);
+        // ---- the eye they are laid out for
+
+        /// <summary>Everything is taken where it will stand, as bright as it will be, and seen from where one will look at it.</summary>
+        bool ahead;
+
+        Matrix4x4 eye;
+        CameraPose goal;
+        float distance, screenWide, screenHigh;
+
+        /// <summary>Takes everything as it is now, or as it will be when it has come to rest.</summary>
+        void Aim(CameraRig rig, bool then)
+        {
+            Camera cam = rig.Cam;
+            ahead = then;
+            (screenWide, screenHigh) = (cam.pixelWidth, cam.pixelHeight);
+            Matrix4x4 view = cam.worldToCameraMatrix;
+            distance = ChainRoot.Distance;
+            if (ahead)
+            {
+                CameraPose to = rig.Goal;
+                if (to.Target != goal.Target || to.Yaw != goal.Yaw || to.Pitch != goal.Pitch || to.Distance != goal.Distance) rounds = 0;
+                goal = to;
+                if (rig.Flying && rig.XrOrigin == null)
+                {
+                    Quaternion turn = Quaternion.Euler(to.Pitch, to.Yaw, 0);
+                    view = Matrix4x4.Scale(new Vector3(1, 1, -1)) * Matrix4x4.TRS(to.Target - turn * Vector3.forward * to.Distance, turn, Vector3.one).inverse;
+                    distance = Mathf.Max(1e-4f, to.Distance);
+                }
+            }
+
+            eye = cam.projectionMatrix * view * ChainRoot.Transform.localToWorldMatrix;
+        }
+
+        /// <summary>On the screen, px, and how many px a unit is there; 0: behind the eye.</summary>
+        Vector3 On(Vector3 p)
+        {
+            float w = eye.m30 * p.x + eye.m31 * p.y + eye.m32 * p.z + eye.m33;
+            if (w <= 0.05f) return Vector3.zero;
+            return new Vector3(((eye.m00 * p.x + eye.m01 * p.y + eye.m02 * p.z + eye.m03) / w + 1) * 0.5f * screenWide, ((eye.m10 * p.x + eye.m11 * p.y + eye.m12 * p.z + eye.m13) / w + 1) * 0.5f * screenHigh, ChainRoot.PixelsAtOne / w);
+        }
+
+        ChainForm.Body Body(int i)
+        {
+            ChainNet.Node node = net.Nodes[i];
+            if (ahead) return node.Here ? ChainForm.Now.Of(node) : default;
+            ChainGpu now = ChainGpu.Now;
+            return new ChainForm.Body { At = now.At[i], Foot = now.Foot[i], Broad = now.Reach[i], Tall = now.Tall[i], Knot = now.Knot[i] };
+        }
+
+        Vector3 Way(ChainNet.Link l, int step) => ahead ? ChainTree.On(l, step) : ChainGpu.Now.Way(l.Index, step);
+
+        /// <summary>How much it has to do with what is picked, or with what has stopped.</summary>
+        static float Lit(int i) => Mathf.Max(ChainState.Cause[i], ChainState.Effect[i]);
+
+        /// <summary>The lights come on one after the other along what is picked: how bright a thing is, or will be.</summary>
+        float Light(int i) => !ahead || !full ? ChainState.Glow[i] : Lit(i) > 0 ? Lit(i) : ChainState.Chain.Count == 0 ? 0.3f : 0.085f;
+
+        float Light(ChainNet.Link l) => ahead && full ? ChainState.LinkLit[l.Index] : ChainState.LinkGlow[l.Index];
+
+        /// <summary>Some of what belongs to the picked thing has not its light yet.</summary>
+        bool Dawns()
+        {
+            for (int i = 0; i < names.Length; i++)
+            {
+                if (Lit(i) > 0 && ChainState.Glow[i] < Bright) return true;
+            }
+
+            return false;
+        }
+
+        readonly List<(LabelSpec spec, Rect letters, float em)> told = new List<(LabelSpec, Rect, float)>();
+        readonly List<Rect> others = new List<Rect>();
+
+        /// <summary>The names others have set on the screen take their room first: of who sits on the ring, of a person, of a moat.</summary>
+        void Others()
+        {
+            told.Clear();
+            others.Clear();
+            labels.Shown(told);
+            for (int i = 0; i < told.Count; i++)
+            {
+                (LabelSpec spec, Rect r, float em) = told[i];
+                if (ReferenceEquals(spec.Owner, this)) continue;
+                float high = 0.25f * em + 2 * unit;
+                others.Add(Wider(new Rect(r.x - 2 * unit, r.y - high, r.width + 4 * unit, r.height + 2 * high)));
+            }
+        }
+
+        /// <summary>One of them has come to stand where a name is: that one looks for another place.</summary>
+        bool Pushed()
+        {
+            Others();
+            foreach (Name n in names)
+            {
+                for (int k = 0; n.Want && k < others.Count; k++)
+                {
+                    if (others[k].Overlaps(n.Takes)) return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>The names grow faint with the tree.</summary>
+        void Fade(Camera cam)
+        {
+            ChainTreeLaw.Room room = ChainTree.Whole.Space;
+            float deep = cam.WorldToScreenPoint(ChainRoot.ToWorld(new Vector3(0, 0.5f * room.High, 0))).z, wide = deep > cam.nearClipPlane ? room.Wide * ChainRoot.PixelsAtOne / (deep * unit) : Small;
+            float all = Mathf.InverseLerp(Smaller, Small, wide), picked = Mathf.InverseLerp(Smallest, Smaller, wide);
+            if (all >= 1 && strong >= 1) return;
+            (strong, strongest) = (all, picked);
+            foreach (Name n in names) n.Spec.Color.a = Strong(n);
+        }
+
+        float Strong(Name n) => net.Nodes[n.Of] == ChainState.Main ? strongest : strong;
+
+        /// <summary>Those are shown that have a place and whose things have come and have their light.</summary>
+        void Look(Camera cam, bool settled, bool lit)
+        {
+            if (!ahead || rounds++ < Rounds) Seek(cam, lit);
+            settled &= stood >= Stand && !anew;
+            foreach (Name n in names)
+            {
+                bool want = settled && n.Place >= 0 && ChainGpu.Now.Glided[n.Of] >= Arrived && (!lit || ChainState.Shock != null || ChainState.Glow[n.Of] > Bright);
+                // to a place far from the one it had it does not glide through the picture: it goes here and comes there
+                if (want && n.Want && (n.At - n.Goal).sqrMagnitude > Leap * Leap * unit * unit) want = false;
+                if (want && !n.Want) n.At = n.Goal;
+                n.Want = want;
+                n.Spec.Hidden = !want;
+            }
+        }
+
+        /// <summary>Which names are wanted, the weightiest first, and a place for each.</summary>
+        void Seek(Camera cam, bool lit)
+        {
+            Paint(lit);
+            foreach (Name n in names) n.Rank = Weight(n.Of);
+            order.Sort(ByRank);
+            taken.Clear();
+            leads.Clear();
+            foreach ((Vector2 a, Vector2 b) in UI.ChainReasons.Hairlines) leads.Add((a, b));
+            // where they will be when the camera rests nobody knows
+            if (!ahead)
+            {
+                Others();
+                taken.AddRange(others);
+            }
+
+            // where the words of the first view stand
+            if (!lit && !ChainRoot.Upright) taken.Add(new Rect(0, cam.pixelHeight - 180 * ScreenLayout.UiScale, 432 * ScreenLayout.UiScale, 180 * ScreenLayout.UiScale));
+            // a small tree has fewer to tell, and one that is far away
+            float nearer = Mathf.Log(ChainRoot.Far / distance, 2);
+            int most = Mathf.Max(Least, Mathf.Min(ChainRoot.Upright ? FarUpright : Far, 5 + here / 4) + Mathf.RoundToInt((nearer > 0 ? More : Fewer) * nearer)), count = 0;
+            // what another part of the mode names itself has its name
+            foreach (Name n in names) count += ChainNames.Ranks[n.Of] == 0 && net.Nodes[n.Of].Here && ChainForm.Now.Weight(net.Nodes[n.Of]) > First ? 1 : 0;
+            foreach (Name n in order)
+            {
+                bool want = n.Rank > 0 && (ahead || Strong(n) > 0.02f), always = n.Rank >= ChainNames.Always;
+                if (want && !always) want = lit ? Lit(n.Of) > 0 : count < most && !Lost(n);
+                if (want && Body(n.Of).Broad > 1e-4f && Measure(n) && Find(n, always, lit)) count++;
+                else n.Place = -1;
+            }
+        }
+
+        static bool Whole(int i) => ChainTree.Whole != null && ChainTree.Whole.Grows[i];
+
+        /// <summary>One of the many small things in the middle of a full tree, seen from afar: there is no dark place for its name.</summary>
+        bool Lost(Name n) => here > Full && n.Rank < Story && distance > 0.85f * ChainRoot.Far && Body(n.Of).Broad < 0.3f && Mathf.Abs(Body(n.Of).At.x) < 0.5f * ChainTree.Whole.Space.Crown;
+
+        /// <summary>Where its leaves are on the screen, and how large; false: not there.</summary>
+        bool Measure(Name n)
+        {
+            ChainForm.Body b = Body(n.Of);
+            Vector3 s = On(b.At);
+            if (s.z <= 0) return false;
+            n.Middle = s;
+            n.Half = Leaves(b, s.z);
+            if (n.Root) n.Soil = On(new Vector3(b.At.x, ChainForm.Now.Ground, b.At.z)).y - s.y;
+            return s.x > 0 && s.x < screenWide && s.y > 0 && s.y < screenHigh;
+        }
+
+        /// <summary>Half the breadth and height of the leaves of a thing, px: from above one sees more of them.</summary>
+        static Vector2 Leaves(in ChainForm.Body b, float px)
+        {
+            float steep = ChainRoot.Pitch * Mathf.Deg2Rad;
+            return new Vector2(b.Broad * px, (b.Tall * Mathf.Cos(steep) + 0.9f * b.Broad * Mathf.Sin(steep)) * px);
+        }
+
+        // ---- what is on the screen: a coarse picture of it
+
+        const int Rough = 8; // px of a screen 1080 high to a side of its cells
+        int across, up, here;
+        float cell = 1;
+        float[] busy = Array.Empty<float>();
+        double[] sums = Array.Empty<double>();
+
+        /// <summary>The crowns one sees, and how much each counts: the smallest hardly.</summary>
+        readonly List<(int of, Rect at, float part)> crowns = new List<(int, Rect, float)>();
+
+        /// <summary>All that shines and has some breadth: the middle of its leaves on the screen, half their breadth and height.</summary>
+        readonly List<(int of, Vector2 at, Vector2 half)> bodies = new List<(int, Vector2, Vector2)>();
+
+        /// <summary>
+        /// Paints coarsely where wood and leaves shine: a name finds the dark without asking the screen.
+        /// </summary>
+        void Paint(bool lit)
+        {
+            cell = Rough * Mathf.Max(0.5f, ScreenLayout.UiScale);
+            across = Mathf.CeilToInt(screenWide / cell);
+            up = Mathf.CeilToInt(screenHigh / cell);
+            int size = across * up;
+            if (busy.Length != size)
+            {
+                busy = new float[size];
+                sums = new double[(across + 1) * (up + 1)];
+            }
+
+            Array.Clear(busy, 0, size);
+            ChainForm form = ChainForm.Now;
+            here = 0;
+            crowns.Clear();
+            bodies.Clear();
+            for (int i = 0; i < names.Length; i++)
+            {
+                if (!net.Nodes[i].Here) continue;
+                ChainForm.Body b = Body(i);
+                if (b.Broad <= 1e-4f) continue;
+                Vector3 s = On(b.At);
+                if (s.z <= 0) continue;
+                here++;
+                Vector2 half = Leaves(b, s.z);
+                float glow = Light(i);
+                if (half.x > 2 * unit && glow >= 0.3f) bodies.Add((i, s, half));
+                if (half.x > 3 * unit && glow > 0.3f) crowns.Add((i, new Rect(s.x - 0.85f * half.x, s.y - 0.85f * half.y, 1.7f * half.x, 1.7f * half.y), Mathf.Min(1, half.x / (7 * unit))));
+                float light = Shine(glow);
+                // the twigs open upward from where its wood meets to its leaves
+                Vector3 foot = On(b.Foot);
+                if (foot.z > 0 && foot.y < s.y)
+                {
+                    for (float y = foot.y; y < s.y; y += cell)
+                    {
+                        float t = (y - foot.y) / (s.y - foot.y), x = Mathf.Lerp(foot.x, s.x, t), open = Mathf.Lerp(0.05f, 0.8f, t) * half.x;
+                        Fill(x - open, y, x + open, y + cell, 0.5f * light);
+                    }
+                }
+
+                // and the fingers of a root downward
+                if (Whole(i) && ChainTree.Whole.Root[i])
+                {
+                    float deep = (0.12f + 2.2f * b.Knot) * s.z;
+                    for (float y = 0; y < deep; y += cell) Fill(foot.x - 0.9f * y - cell, foot.y - y - cell, foot.x + 0.9f * y + cell, foot.y - y, 0.4f * light);
+                }
+
+                for (float y = -half.y; y < half.y; y += cell)
+                {
+                    float v = Mathf.Min(1, (y + 0.5f * cell) / Mathf.Max(half.y, 1e-3f)), open = half.x * Mathf.Sqrt(Mathf.Max(0, 1 - v * v));
+                    Fill(s.x - open, s.y + y, s.x + open, s.y + y + cell, light);
+                }
+            }
+
+            foreach (ChainNet.Link l in net.Links)
+            {
+                float thick = l.Moment == net.Now ? form.Thick(l) : 0;
+                if (thick <= 0) continue;
+                float light = Shine(Light(l));
+                // a short one has more steps than it crosses cells
+                Vector2 span = On(Way(l, 0)) - On(Way(l, ChainGpu.WaySteps - 1));
+                int stride = Mathf.Clamp((int)(ChainGpu.WaySteps * cell / (1.5f * span.magnitude + cell)), 1, 8);
+                for (int k = 0; k < ChainGpu.WaySteps; k += stride)
+                {
+                    Vector3 s = On(Way(l, k));
+                    float own = thick * s.z, r = Mathf.Max(0.45f * cell, own);
+                    // a thread is thinner than a cell of this picture: so much less light
+                    if (s.z > 0) Fill(s.x - r, s.y - r, s.x + r, s.y + r, light * Mathf.Clamp(own / (0.4f * cell), 0.3f, 1));
+                }
+            }
+
+            // the ring over it, and the air inside it
+            Vector3 ring = ahead ? ChainTree.Over : form.Crown;
+            for (int k = 0; k < 48; k++)
+            {
+                float turn = k * Mathf.PI / 48;
+                Vector3 far = form.RingRadius * new Vector3(Mathf.Cos(turn), 0, Mathf.Sin(turn)), a = On(ring + far), b = On(ring + new Vector3(far.x, 0, -far.z));
+                if (a.z <= 0 || b.z <= 0) continue;
+                float r = Mathf.Max(cell, 0.06f * a.z);
+                Fill(Mathf.Min(a.x, b.x) - r, Mathf.Min(a.y, b.y), Mathf.Max(a.x, b.x) + r, Mathf.Max(a.y, b.y), lit ? 0.05f : 0.3f);
+                Fill(a.x - r, a.y - r, a.x + r, a.y + r, lit ? 0.12f : 0.8f);
+                Fill(b.x - r, b.y - r, b.x + r, b.y + r, lit ? 0.12f : 0.8f);
+            }
+
+            // and the green line on the ground
+            for (float x = -6.6f; x < 6.6f; x += 0.06f)
+            {
+                Vector3 s = On(new Vector3(x, form.Ground, 0));
+                if (s.z > 0) Fill(s.x - 0.03f * s.z, s.y - 0.06f * s.z, s.x + 0.03f * s.z, s.y + 0.05f * s.z, 0.45f);
+            }
+
+            int wide = across + 1;
+            for (int j = 0; j < up; j++)
+            {
+                double row = 0;
+                for (int i = 0; i < across; i++)
+                {
+                    row += busy[j * across + i];
+                    sums[(j + 1) * wide + i + 1] = sums[j * wide + i + 1] + row;
+                }
+            }
+        }
+
+        /// <summary>What has stepped back into the dark may stand behind a name.</summary>
+        static float Shine(float glow) => Mathf.Clamp(1.9f * (glow - 0.07f), 0.03f, 1);
+
+        void Fill(float x0, float y0, float x1, float y1, float light)
+        {
+            int i0 = Mathf.Max(0, (int)(x0 / cell)), i1 = Mathf.Min(across - 1, (int)(x1 / cell)), j0 = Mathf.Max(0, (int)(y0 / cell)), j1 = Mathf.Min(up - 1, (int)(y1 / cell));
+            if (x1 < 0 || y1 < 0) return;
+            for (int j = j0; j <= j1; j++)
+            {
+                for (int i = i0; i <= i1; i++)
+                {
+                    if (busy[j * across + i] < light) busy[j * across + i] = light;
+                }
+            }
+        }
+
+        /// <summary>How much of a part of the screen is covered, on average.</summary>
+        float Busy(Rect r)
+        {
+            int i0 = Mathf.Clamp(Mathf.FloorToInt(r.xMin / cell), 0, across - 1), i1 = Mathf.Clamp(Mathf.CeilToInt(r.xMax / cell), i0 + 1, across), j0 = Mathf.Clamp(Mathf.FloorToInt(r.yMin / cell), 0, up - 1), j1 = Mathf.Clamp(Mathf.CeilToInt(r.yMax / cell), j0 + 1, up);
+            int wide = across + 1;
+            return (float)((sums[j1 * wide + i1] - sums[j0 * wide + i1] - sums[j1 * wide + i0] + sums[j0 * wide + i0]) / ((i1 - i0) * (j1 - j0)));
+        }
+
+        /// <summary>The same as a price: a little wood across the letters is bad already.</summary>
+        float Covered(Rect q)
+        {
+            float part = Busy(q);
+            return part + Mathf.Min(0.05f, 1.6f * part);
+        }
+
+        // ---- a place for one name
+
+        Vector2 Spot(Name n, int place, float tall)
+        {
+            (int _, float w, float h, float x, float y, int over, float _) = Places[place];
+            Vector2 at = new Vector2(w * n.Half.x + x * unit, h * n.Half.y + (y + Mathf.Sign(over) * (over == 0 ? 0 : 1)) * unit + 0.5f * over * tall);
+            // under what stands in the ground: under the line of the ground too
+            if (n.Root && over < 0) at.y = Mathf.Min(at.y, n.Soil - 13 * unit - 0.5f * tall);
+            return at;
+        }
+
+        static Rect At(Vector2 from, int side, float w, float h) => new Rect(from.x - (side < 0 ? w : side > 0 ? 0 : 0.5f * w), from.y - 0.5f * h, w, h);
+
+        /// <summary>There is room for a name: inside the free part of the screen, off all names set before and off the words of the interface.</summary>
+        bool Room(Rect q)
+        {
+            Rect free = ChainRoot.Free;
+            float w = screenWide, h = screenHigh;
+            if (q.xMin < free.xMin * w || q.xMax > free.xMax * w || q.yMin < free.yMin * h || q.yMax > free.yMax * h || UI.ChainReasons.Covers(q) || labels.UnderHud(q) && !UI.ChainReasons.Passes(q)) return false;
+            for (int k = 0; k < taken.Count; k++)
+            {
+                if (q.Overlaps(taken[k])) return false;
+            }
+
+            return true;
+        }
+
+        /// <summary>All places a little way off, the nearest first, px.</summary>
+        static Vector2[] round;
+
+        static void Round()
+        {
+            const int Step = 14;
+            List<Vector2> all = new List<Vector2>();
+            for (int y = -11 * Step; y <= 11 * Step; y += Step)
+            {
+                for (int x = -17 * Step; x <= 17 * Step; x += Step) all.Add(new Vector2(x, y));
+            }
+
+            all.Sort((a, b) => a.sqrMagnitude != b.sqrMagnitude ? a.sqrMagnitude.CompareTo(b.sqrMagnitude) : a.x != b.x ? a.x.CompareTo(b.x) : a.y.CompareTo(b.y));
+            round = all.ToArray();
+        }
+
+        /// <summary>
+        /// The best place for a name: over its crown, beside it; where all that is lit must be told, a little way off. False: there is
+        /// no clear place, and it is better left out.
+        /// </summary>
+        bool Find(Name n, bool always, bool lit)
+        {
+            // from far out a line would be longer than what it leads to
+            bool off = lit || always || n.Rank > First && distance < 1.2f * ChainRoot.Far;
+            float size = n.Spec.SizePx * unit, best = float.PositiveInfinity, most = !off ? Poor : always ? 9 : n.Rank > Story ? lit ? 9 : 4 : lit ? 2.4f : 2.2f;
+            int place = -1, rows = 0;
+            Rect found = default;
+            Vector2 at = default;
+            // the place it has comes first: while things move hardly another is better, and those that cannot be are not looked at
+            for (int k = n.Place >= 0 && n.Place != Away ? -1 : 0; k < 2 * Places.Length; k++)
+            {
+                int j = k < 0 ? n.Place : k % Places.Length, r = k < 0 ? n.Rows : k / Places.Length;
+                if (n.Says[r] == null || k >= 0 && j == n.Place && r == n.Rows) continue;
+                float cost = Places[j].cost + r * Second - (k < 0 ? keep : 0), w = n.Em[r] * size, h = n.High[r] * size;
+                // the wood of a root goes up from it
+                if (n.Root && Places[j].up > 0) cost += 0.25f;
+                else if (n.Root && j == Under) cost -= 0.25f;
+                if (cost >= best) continue;
+                Vector2 spot = Spot(n, j, h);
+                Rect q = At(n.Middle + spot, Places[j].side, w, h);
+                if ((cost += (lit ? 6 : 9) * Covered(q)) >= best || !Room(Wider(q))) continue;
+                if ((cost += Near(n, q, lit)) >= best || (cost += Crossed(q)) >= best) continue;
+                (best, place, rows, found, at) = (cost, j, r, q, spot);
+            }
+
+            // no clear place beside its thing: a dark one a little way off, and a line; the very first names and those that are lit stay beside it if that is worse
+            if (best > Poor && !lit && !always && n.Rank <= Story) (best, place) = (float.PositiveInfinity, -1);
+            float clear = Poor - (n.Place == Away ? keep : 0);
+            for (int r = 0; r < 2 && best > clear && off; r++)
+            {
+                if (n.Says[r] == null) continue;
+                float w = n.Em[r] * size, h = n.High[r] * size, least = 0.35f + r * Second, reach = Mathf.Max(n.Half.x, n.Half.y), far = 80 * unit;
+                // the place it has comes first
+                for (int k = n.Place == Away && r == n.Rows ? -1 : 0; k < round.Length; k++)
+                {
+                    Vector2 to = k < 0 ? n.Goal : round[k] * unit;
+                    // they lie in order: all that follow cost more
+                    if (k >= 0 && least + (to.magnitude - reach) / far >= Mathf.Min(best, most)) break;
+                    if (Mathf.Abs(to.x) < n.Half.x + 12 * unit && Mathf.Abs(to.y) < n.Half.y + h) continue;
+                    Vector2 shore = Shore(n, to), from = n.Middle + to, end = n.Middle + shore;
+                    // and at another height one would think that it stands there
+                    float cost = least + ((to - shore).magnitude + 0.25f * Mathf.Abs(to.y)) / far - (k < 0 ? keep : 0);
+                    if (cost >= best || cost >= most) continue;
+                    Rect q = At(from, to.x < 0 ? -1 : 1, w, h);
+                    if ((cost += 6 * Covered(q)) >= best || !Room(Wider(q))) continue;
+                    if ((cost += Crossed(q) + 0.9f * Along(from, end)) >= best) continue;
+                    if ((cost += Astray(n.Of, q, lit)) >= best || (cost += Struck(n.Of, from, end, lit)) >= best) continue;
+                    (best, place, rows, found, at) = (cost, Away, r, q, to);
+                }
+            }
+
+            if (lit && keep < Keep && best > Bad) n.Hard = true;
+            if (place < 0 || best > most) return false;
+            if (place != n.Place || rows != n.Rows || place == Away) n.Goal = at;
+            labels.SetText(n.Spec, n.Says[rows]);
+            n.Spec.Width = n.Em[rows] * n.Spec.SizePx;
+            int runs = place == Away ? at.x < 0 ? -1 : 1 : Places[place].side;
+            TextAlignmentOptions align = runs < 0 ? TextAlignmentOptions.Right : runs > 0 ? TextAlignmentOptions.Left : TextAlignmentOptions.Center;
+            if (n.Spec.Align != align)
+            {
+                n.Spec.Align = align;
+                n.Spec.TextVersion++; // a label on the screen reads its side again
+                n.At = at;
+            }
+
+            (n.Place, n.Rows) = (place, rows);
+            taken.Add(n.Takes = Wider(found));
+            if (place == Away) leads.Add((n.Middle + at, n.Middle + Shore(n, at)));
+            return true;
+        }
+
+        /// <summary>What a second row costs: on an upright screen there is less room beside things.</summary>
+        static float Second => ChainRoot.Upright ? 0.08f : 0.22f;
+
+        Rect Wider(Rect r) => new Rect(r.x - Ends * unit, r.y - Air * unit, r.width + 2 * Ends * unit, r.height + 2 * Air * unit);
+
+        /// <summary>The place on the edge of its own leaves that is nearest to a name, from their middle.</summary>
+        static Vector2 Shore(Name n, Vector2 to)
+        {
+            float x = to.x / Mathf.Max(n.Half.x, 1), y = to.y / Mathf.Max(n.Half.y, 1);
+            return 0.92f / Mathf.Max(1e-4f, Mathf.Sqrt(x * x + y * y)) * to;
+        }
+
+        /// <summary>What it costs to stand nearer to something else than to one's own, or right over or under it: it would be read as that one's name.</summary>
+        float Near(Name n, Rect q, bool lit)
+        {
+            float me = Gap(q, n.Middle, n.Half), other = float.PositiveInfinity, over = float.PositiveInfinity, mine = Upon(q, n.Middle, n.Half);
+            Vector2 middle = q.center;
+            for (int i = 0; i < bodies.Count; i++)
+            {
+                (int of, Vector2 at, Vector2 half) = bodies[i];
+                if (of == n.Of || Mathf.Abs(at.x - middle.x) > 220 * unit + half.x || Mathf.Abs(at.y - middle.y) > 140 * unit + half.y) continue;
+                other = Mathf.Min(other, Gap(q, at, half));
+                over = Mathf.Min(over, Upon(q, at, half));
+            }
+
+            // at rest, where others have no name of their own, it would surely be taken for theirs
+            return (lit ? 1 : 1.6f) * ((other < me - 1 ? 0.8f : 0.3f * Mathf.Max(0, 1 - (other - me) / (12 * unit))) + (over < 20 * unit && over < mine - 1 ? 0.5f : 0));
+        }
+
+        static float Gap(Rect q, Vector2 at, Vector2 half) =>
+            new Vector2(Mathf.Max(0, Mathf.Abs(at.x - q.center.x) - half.x - 0.5f * q.width), Mathf.Max(0, Mathf.Abs(at.y - q.center.y) - half.y - 0.5f * q.height)).magnitude;
+
+        static float Upon(Rect q, Vector2 at, Vector2 half) =>
+            Mathf.Abs(at.x - q.center.x) < half.x + 0.5f * q.width - 4 ? Mathf.Max(0, Mathf.Abs(at.y - q.center.y) - half.y - 0.5f * q.height) : float.PositiveInfinity;
+
+        /// <summary>
+        /// What it costs a name that stands a little way off to come close to something else: it would be read as that one's name, and
+        /// surely so at rest, where that one may have none.
+        /// </summary>
+        float Astray(int of, Rect q, bool lit)
+        {
+            float cost = 0, wide = (lit ? 18 : 30) * unit, most = lit ? 0.7f : 1.2f;
+            Vector2 middle = q.center;
+            for (int k = 0; k < crowns.Count; k++)
+            {
+                (int i, Rect at, float part) = crowns[k];
+                Vector2 to = at.center, half = 0.5f * at.size;
+                if (i == of || most * part <= cost || Mathf.Abs(to.x - middle.x) > half.x + 0.5f * q.width + wide || Mathf.Abs(to.y - middle.y) > half.y + 0.5f * q.height + wide) continue;
+                cost = Mathf.Max(cost, most * part * (1 - Gap(q, to, half) / wide));
+            }
+
+            return cost;
+        }
+
+        /// <summary>
+        /// What it costs that a hairline laid before runs through a place or close by; and that a new one would run through words, over
+        /// another, or through the leaves of something else, whose name it would seem to bring.
+        /// </summary>
+        float Crossed(Rect q)
+        {
+            float cost = 0;
+            q = new Rect(q.x - Air * unit, q.y - unit, q.width + 2 * Air * unit, q.height + 2 * unit);
+            for (int k = 0; k < leads.Count; k++) cost += Through(leads[k].a, leads[k].b, q) ? 0.8f : 0;
+            return cost;
+        }
+
+        float Struck(int of, Vector2 a, Vector2 b, bool lit)
+        {
+            float cost = 0;
+            for (int k = 0; k < crowns.Count; k++) cost += crowns[k].of != of && Through(a, b, crowns[k].at) ? (lit ? 0.8f : 1.6f) * crowns[k].part : 0;
+            for (int k = 0; k < taken.Count; k++) cost += Through(a, b, taken[k]) ? 0.9f : 0;
+            for (int k = 0; k < leads.Count; k++)
+            {
+                (Vector2 c, Vector2 d) = leads[k];
+                cost += Turn(a, b, c) * Turn(a, b, d) < 0 && Turn(c, d, a) * Turn(c, d, b) < 0 ? lit ? 0.6f : 1.5f : 0;
+            }
+
+            return cost;
+        }
+
+        /// <summary>How much wood and how many leaves a hairline runs over, on average.</summary>
+        float Along(Vector2 a, Vector2 b)
+        {
+            int steps = Mathf.Max(1, Mathf.RoundToInt((b - a).magnitude / cell));
+            float sum = 0;
+            for (int k = 0; k < steps; k++)
+            {
+                Vector2 p = Vector2.Lerp(a, b, (k + 0.5f) / steps) / cell;
+                sum += busy[Mathf.Clamp((int)p.y, 0, up - 1) * across + Mathf.Clamp((int)p.x, 0, across - 1)];
+            }
+
+            return sum / steps;
+        }
+
+        static float Turn(Vector2 p, Vector2 q, Vector2 r) => (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x);
+
+        static bool Through(Vector2 a, Vector2 b, Rect q)
+        {
+            float from = 0, to = 1;
+            for (int k = 0; k < 2; k++)
+            {
+                float e = b[k] - a[k], low = q.min[k] - a[k], high = q.max[k] - a[k];
+                if (Mathf.Abs(e) < 1e-6f)
+                {
+                    if (low > 0 || high < 0) return false;
+                    continue;
+                }
+
+                from = Mathf.Max(from, Mathf.Min(low / e, high / e));
+                to = Mathf.Min(to, Mathf.Max(low / e, high / e));
+            }
+
+            return from < to;
+        }
+
+        // ---- every frame: they go with their things
+
+        Mesh hairs;
+        MeshRenderer hair;
+        readonly List<Vector3> hairAt = new List<Vector3>();
+        readonly List<Vector4> hairEnds = new List<Vector4>();
+        readonly List<Vector2> hairOf = new List<Vector2>();
+        readonly List<int> hairIndex = new List<int>();
+
+        /// <summary>Every name goes with its thing, and glides where it was given another place; the hairlines go with them. True: something moved.</summary>
+        bool Lead(float dt)
+        {
+            bool changed = false;
+            float glide = 1 - Mathf.Exp(-9 * dt);
+            hairAt.Clear();
+            hairEnds.Clear();
+            hairOf.Clear();
+            hairIndex.Clear();
+            foreach (Name n in names)
+            {
+                n.Line = Mathf.MoveTowards(n.Line, n.Want && n.Place == Away ? 1 : 0, 4 * dt);
+                if (!n.Want && n.Line <= 0) continue;
+                Vector3 leaves = ChainGpu.Now.At[n.Of];
+                if (n.Want)
+                {
+                    if (!Measure(n)) continue;
+                    Vector2 goal = n.Place == Away ? n.Goal : n.Goal = Spot(n, n.Place, n.High[n.Rows] * n.Spec.SizePx * unit);
+                    if ((n.At - goal).sqrMagnitude > 0.04f)
+                    {
+                        n.At = Vector2.Lerp(n.At, goal, glide);
+                        changed = true;
+                    }
+                    else n.At = goal;
+
+                    Vector3 at = ChainRoot.ToWorld(leaves);
+                    Vector2 off = n.At / unit;
+                    if ((at - n.Spec.Data).sqrMagnitude > 1e-10f || off != n.Spec.PixelOffset) changed = true;
+                    n.Spec.Data = at;
+                    n.Spec.PixelOffset = off;
+                }
+
+                if (n.Line <= 0) continue;
+                Vector2 shore = Shore(n, n.At), words = n.At + new Vector2(n.At.x < 0 ? 6 : -6, 0) * unit;
+                for (int k = 0; k < 4; k++)
+                {
+                    hairAt.Add(leaves);
+                    hairEnds.Add(new Vector4(shore.x, shore.y, words.x, words.y));
+                    hairOf.Add(new Vector2(k, n.Line * Strong(n)));
+                }
+
+                int v = hairAt.Count - 4;
+                hairIndex.Add(v);
+                hairIndex.Add(v + 1);
+                hairIndex.Add(v + 2);
+                hairIndex.Add(v + 2);
+                hairIndex.Add(v + 1);
+                hairIndex.Add(v + 3);
+            }
+
+            hair.enabled = hairAt.Count > 0;
+            if (!hair.enabled) return changed;
+            hairs.Clear();
+            hairs.SetVertices(hairAt);
+            hairs.SetUVs(0, hairEnds);
+            hairs.SetUVs(1, hairOf);
+            hairs.SetTriangles(hairIndex, 0, false);
+            hairs.bounds = ChainGpu.Stage;
+            return changed;
+        }
     }
 }

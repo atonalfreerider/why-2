@@ -8,10 +8,15 @@ using UnityEngine;
 namespace Why.Frontier
 {
     /// <summary>
-    /// The land of the present: twenty zones of the world, each as large as its population, with the high ground where
-    /// its cities' lights are brightest (Tools/frontier/land.py). The ground stores a rank, not a height: t = -log10 of
+    /// The land of the present: twenty zones of the world, each as large as its share of the world's power (<see cref="PowerShares"/>), with the
+    /// high ground where its cities' lights are brightest (Tools/frontier/land.py). The ground stores a rank, not a height: t = -log10 of
     /// the share of the zone's people who own more. A zone's wealth curve for the year shown turns the rank into money,
     /// and <see cref="FrontierLaw"/> turns money into height, so the same ground rises and sinks with time.
+    ///
+    /// A light stands for a person, and all of a land's people share its ground: where a land has much power for few people, they stand far
+    /// apart (<see cref="Side"/>). The same places can also be shown as large as one lever of power alone, or as their people
+    /// (<see cref="Measure"/>). Among people the whole map draws together or apart round the land one is in (<see cref="Bring"/>), so that
+    /// a person is as large as any other wherever one lands.
     ///
     /// Everything here is in frontier space: x runs west to east, y up, z south to north, in world units. The shaders
     /// (WhyFrontier.hlsl) compute the same height on the GPU; keep the two in step.
@@ -28,8 +33,7 @@ namespace Why.Frontier
         {
             public string id, zone;
             public float half, top, lon, lat, scale, cx, cy;
-            public double people;
-            public float[][] at;
+            public double people, area;
             [JsonIgnore] public int Zone;
             [JsonIgnore] public int Index;
         }
@@ -86,17 +90,25 @@ namespace Why.Frontier
             public Dictionary<string, int[]> zones;
         }
 
+        /// <summary>Where every tile's centre lies while the map is as large as one measure: by tile and step.</summary>
+        sealed class Map
+        {
+            public string id;
+            public float[][][] at;
+        }
+
         sealed class LandFile
         {
             public int size;
-            public double landPerMillion;
-            public int[] years;
+            public double landPerMillion, total;
+            public float[] years;
             public List<Tile> tiles;
+            public List<Map> maps;
         }
 
         sealed class WorldFile
         {
-            public int[] years;
+            public float[] years;
             public float tStep;
             public List<ZoneFacts> zones;
             public List<City> cities;
@@ -107,11 +119,25 @@ namespace Why.Frontier
 
         public int Size { get; private set; }
 
-        /// <summary>World units squared of ground one person has.</summary>
+        /// <summary>World units squared of ground one person would have if everyone had the same.</summary>
         public double PerPerson { get; private set; }
 
-        /// <summary>Side of one person's patch.</summary>
+        /// <summary>The side of one person's patch if everyone had the same, and the side it has among people wherever one lands.</summary>
         public float PersonSide { get; private set; }
+
+        public PowerShares Shares { get; private set; }
+
+        /// <summary>The side of one person's patch in a tile as it is drawn now.</summary>
+        public float Side(int tile) => side[tile];
+
+        /// <summary>How much wider than everyone else a person of this tile stands in 2025.</summary>
+        public float Wide(int tile) => wide[tile];
+
+        /// <summary>
+        /// A place of a tile (from its centre as it is drawn now) as if everyone had the same room: there the finer folds of the ground and the
+        /// works of its people are laid out, so that among people they are alike in all lands (FrEven in WhyFrontier.hlsl).
+        /// </summary>
+        public Vector2 Even(int tile, Vector2 m) => m / (grow[tile] * wide[tile]);
 
         public IReadOnlyList<Tile> Tiles => tiles;
         public IReadOnlyList<ZoneFacts> Zones => zones;
@@ -130,23 +156,35 @@ namespace Why.Frontier
         public byte[] Crest { get; private set; }
 
         /// <summary>First and last year of the curves.</summary>
-        public int FirstYear => years[0];
+        public int FirstYear => (int)years[0];
 
-        public int LastYear => years[years.Length - 1];
+        public int LastYear => (int)years[years.Length - 1];
 
-        /// <summary>The year whose populations size the lands in the files.</summary>
+        /// <summary>The year whose shares of power size the lands in the files.</summary>
         public const float BaseYear = 2025;
 
         List<Tile> tiles;
         List<ZoneFacts> zones;
         readonly Dictionary<string, int> zoneIndex = new Dictionary<string, int>(StringComparer.Ordinal);
-        int[] years, landYears;
+        float[] years, landYears;
         float curveStep;
+        double total, landPerMillion;
+        Map[] maps;
+        float[] wide;
+        int[] own;                                            // the zone of every tile since the Soviet Union ended
+        bool[] united;                                        // whether it was a part of it
+        string[] names;
 
-        // the year shown, resolved per tile and zone (main thread)
-        readonly Vector2[] centre = new Vector2[32];
-        readonly float[] grow = new float[32], income = new float[32];
-        float yearShown = float.NaN;
+        /// <summary>What a land is called today; its <see cref="ZoneFacts.name"/> is that of the year shown.</summary>
+        public string Called(int zone) => names[zone];
+        bool? whole;                                          // whether it still stands in the year shown
+
+        // the year shown, resolved per tile and zone (main thread): as the map lies there, and as it is brought near
+        readonly Vector2[] flat = new Vector2[32], centre = new Vector2[32];
+        readonly float[] bare = new float[32], room = new float[32], grow = new float[32], side = new float[32], income = new float[32];
+        float yearShown = float.NaN, scale = 1;
+        Vector2 shift;
+        static readonly float[] byPower = { 1, 0, 0, 0, 0, 0, 0, 0 };
 
         /// <summary>So many places of a zone's wealth curve the shaders know, and so many zones they have room for (_FrCurve).</summary>
         public const int CurveTexels = 512, CurveRows = 32;
@@ -156,7 +194,7 @@ namespace Why.Frontier
 
         public float Year => yearShown;
 
-        public static FrontierLand Load(string landJson, string worldJson, byte[] field)
+        public static FrontierLand Load(string landJson, string worldJson, string sharesJson, byte[] field)
         {
             LandFile l = JsonConvert.DeserializeObject<LandFile>(landJson);
             WorldFile w = JsonConvert.DeserializeObject<WorldFile>(worldJson);
@@ -173,20 +211,32 @@ namespace Why.Frontier
                 Blocs = w.blocs,
                 years = w.years,
                 landYears = l.years,
-                curveStep = w.tStep
+                curveStep = w.tStep,
+                total = l.total,
+                landPerMillion = l.landPerMillion,
+                maps = l.maps.ToArray(),
+                wide = new float[l.tiles.Count],
+                own = new int[l.tiles.Count],
+                united = new bool[l.tiles.Count],
+                names = new string[w.zones.Count]
             };
             for (int i = 0; i < w.zones.Count; i++)
             {
                 w.zones[i].Index = i;
                 land.zoneIndex[w.zones[i].id] = i;
+                land.names[i] = w.zones[i].name;
             }
+
+            PowerShares shares = land.Shares = PowerShares.Load(sharesJson, land.zoneIndex);
+            shares.tiles.Sort((a, b) => l.tiles.FindIndex(t => t.id == a.id).CompareTo(l.tiles.FindIndex(t => t.id == b.id)));
 
             for (int i = 0; i < l.tiles.Count; i++)
             {
                 Tile t = l.tiles[i];
                 t.Index = i;
-                t.Zone = land.zoneIndex[t.zone];
-                w.zones[t.Zone].Tiles.Add(i);
+                land.own[i] = land.zoneIndex[t.zone];
+                land.united[i] = Array.IndexOf(shares.union.tiles, t.id) >= 0;
+                land.wide[i] = (float)Math.Sqrt(t.area / (t.people / 1000 * l.landPerMillion));
             }
 
             land.Field = Unpack(field, l.size, l.tiles.Count);
@@ -208,7 +258,7 @@ namespace Why.Frontier
             System.Threading.Tasks.Parallel.For(0, tiles.Count, i =>
             {
                 Tile t = tiles[i];
-                float texel = 2 * t.half / n;
+                float texel = 2 * t.half / n, ranges = Mathf.Sqrt(Wide(i));       // the ranges of a wide land are wider (land.py, form)
                 float[] h = new float[cells], near = new float[cells], wide = new float[cells], swap = new float[cells];
                 for (int k = 0; k < cells; k++)
                 {
@@ -216,8 +266,8 @@ namespace Why.Frontier
                     h[k] = f.y < 0 ? 0 : Mathf.Max(0, Steps(t.Zone, FrontierLaw.GroundRank(f.x)));
                 }
 
-                Blur(h, near, swap, n, Mathf.Max(1, Mathf.RoundToInt(0.014f / texel)));
-                Blur(h, wide, swap, n, Mathf.Max(2, Mathf.RoundToInt(0.055f / texel)));
+                Blur(h, near, swap, n, Mathf.Max(1, Mathf.RoundToInt(0.014f * ranges / texel)));
+                Blur(h, wide, swap, n, Mathf.Max(2, Mathf.RoundToInt(0.055f * ranges / texel)));
                 double a = 0, b = 0;
                 int on = 1;
                 for (int k = 0; k < cells; k++)
@@ -235,8 +285,8 @@ namespace Why.Frontier
                     crest[2 * (i * cells + k)] = (byte)Mathf.Clamp(Mathf.RoundToInt(127.5f + 127.5f * c / Mathf.Sqrt(1 + c * c)), 0, 255);
                 }
 
-                const float low = 0.42f, reach = 0.4f;                          // the tangent of the sun's height over the land, how far shadows reach
-                float up = FrontierLaw.StepHeight / texel;
+                const float low = 0.42f;                                        // the tangent of the sun's height over the land
+                float up = FrontierLaw.StepHeight * ranges / texel, reach = 0.4f * ranges;                                 // how far shadows reach
                 for (int y = 0, k = 0; y < n; y++)
                 {
                     for (int x = 0; x < n; x++, k++)
@@ -311,7 +361,7 @@ namespace Why.Frontier
                             {
                                 v = (ushort)(v + (raw[2 * k] | raw[2 * k + 1] << 8));
                                 if (f == 0) field[tile * cells + k].x = v / 6000f;
-                                else field[tile * cells + k].y = (v - 32768) / 50000f;
+                                else field[tile * cells + k].y = (v - 32768) / 20000f;
                             }
                         }
                     }
@@ -325,20 +375,47 @@ namespace Why.Frontier
 
         // ---------------------------------------------------------------- the year shown
 
-        /// <summary>Resolves the lands' places and sizes and the zones' incomes for a year (main thread).</summary>
-        public void Show(float year)
+        /// <summary>The Soviet Union still stands in the year shown.</summary>
+        public bool Whole => whole == true;
+
+        /// <summary>The year it ended.</summary>
+        public float Until => Shares.union.until;
+
+        /// <summary>
+        /// Resolves the lands' places and sizes and the zones' incomes for a year (main thread), as <see cref="Bring"/> last brought them near.
+        /// </summary>
+        /// <param name="mix">How much of each <see cref="Measure"/> the map is as large as; they add up to 1. Null: power.</param>
+        /// <param name="parted">How far the lands have settled since the Soviet Union ended, or as long as it stands how far they are not yet together: 0 to 1. NaN: as the year says.</param>
+        public void Show(float year, float[] mix = null, float parted = float.NaN)
         {
             year = Mathf.Clamp(year, FirstYear, LastYear);
-            if (year == yearShown) return;
-            yearShown = year;
+            if (float.IsNaN(parted)) parted = year < Until ? 0 : 1;
+            Belong(year < Until);
+            // what a land was called before it was what it is now
+            for (int z = 0; z < zones.Count; z++)
+                if (Shares.lands[z].before != null) zones[z].name = year < Shares.lands[z].before.until ? Shares.lands[z].before.name : names[z];
             for (int i = 0; i < tiles.Count; i++)
             {
-                Tile t = tiles[i];
-                float k = Slot(landYears, year, out int a);
-                centre[i] = Vector2.Lerp(new Vector2(t.at[a][0], t.at[a][1]), new Vector2(t.at[a + 1][0], t.at[a + 1][1]), k);
-                grow[i] = Mathf.Sqrt((float)(Population(t.Zone, year) / Population(t.Zone, BaseYear)));
+                Vector2 at = Vector2.zero;
+                float size = 0;
+                if (parted < 1) Add(i, Mathf.Min(year, Until - 0.001f), mix ?? byPower, 1 - parted, ref at, ref size);
+                if (parted > 0) Add(i, Mathf.Max(year, Until), mix ?? byPower, parted, ref at, ref size);
+                if (Stir != null)
+                {
+                    // among the lands of a possible world they are as large as their power there
+                    Vector3 by = (mix ?? byPower)[0] * Stir[i];
+                    at += (Vector2)by;
+                    size *= 1 + by.z;
+                }
+
+                flat[i] = at;
+                bare[i] = size;
+                room[i] = bare[i] * (float)Math.Sqrt(tiles[i].area / (1000 * People(i, year)));
             }
 
+            Bring(scale, shift);
+            if (year == yearShown) return;
+            yearShown = year;
             for (int z = 0; z < zones.Count; z++)
             {
                 income[z] = (float)Income(z, year);
@@ -346,18 +423,129 @@ namespace Why.Frontier
             }
         }
 
-        static float Slot(int[] ys, float year, out int a)
+        /// <summary>How the possible world that is shown moves the tiles off what is expected: their centres, and how much wider they are (<see cref="FrontierWorldLands"/>).</summary>
+        public Vector3[] Stir { get; set; }
+
+        /// <summary>Which land every tile belongs to: until the end of the Soviet Union some more were Moscow's.</summary>
+        void Belong(bool union)
+        {
+            if (whole == union) return;
+            whole = union;
+            int moscow = ZoneOf(Shares.union.land);
+            foreach (ZoneFacts z in zones) z.Tiles.Clear();
+            for (int pass = 0; pass < 2; pass++)
+            {
+                for (int i = 0; i < tiles.Count; i++)
+                {
+                    // the land's own first: that is where one looks for it
+                    bool taken = union && united[i];
+                    if (taken != (pass == 1)) continue;
+                    tiles[i].Zone = taken ? moscow : own[i];
+                    zones[tiles[i].Zone].Tiles.Add(i);
+                }
+            }
+
+            zones[moscow].name = union ? Shares.union.name : names[moscow];
+        }
+
+        /// <summary>One year's part of where a tile lies and how large it is.</summary>
+        void Add(int i, float year, float[] mix, float part, ref Vector2 at, ref float size)
+        {
+            float k = Slot(landYears, year, out int a);
+            for (int m = 0; m < mix.Length; m++)
+            {
+                if (mix[m] <= 0) continue;
+                float[] p = maps[m].at[i][a], q = maps[m].at[i][a + 1];
+                at += part * mix[m] * new Vector2(Mathf.Lerp(p[0], q[0], k), Mathf.Lerp(p[1], q[1], k));
+                size += part * mix[m] * Mathf.Sqrt((float)(Area(i, (Measure)m, year) / tiles[i].area));
+            }
+        }
+
+        /// <summary>Where a tile stood in another year and how large it was (growth against 2025), as the map is brought near now.</summary>
+        public void Stood(int tile, float year, float[] mix, out Vector2 at, out float grown)
+        {
+            at = Vector2.zero;
+            grown = 0;
+            Add(tile, year, mix, 1, ref at, ref grown);
+            at = at * scale + shift;
+            grown *= scale;
+        }
+
+        /// <summary>
+        /// World units squared a tile covers in a year while the map is as large as a measure. How a land's share lies on its parts
+        /// is in the file (build_hegemony.py: by what they make).
+        /// </summary>
+        public double Area(int tile, Measure m, float year)
+        {
+            if (m == Measure.People) return People(tile, year) / 1000 * landPerMillion;
+            float[][] parts = Shares.tiles[tile].parts;
+            double area = total * Shares.Drawn(year < Until && united[tile] ? ZoneOf(Shares.union.land) : own[tile], m, year);
+            if (parts == null) return area;
+            float k = Slot(Shares.years, year, out int a);
+            return area * Mathf.Lerp(parts[(int)m][a], parts[(int)m][a + 1], k);
+        }
+
+        /// <summary>
+        /// Brings the map near: what lay at p lies at scale * p + shift. Heights are scaled by whoever sets <see cref="Lift"/>.
+        /// </summary>
+        public void Bring(float scale, Vector2 shift)
+        {
+            this.scale = scale;
+            this.shift = shift;
+            for (int i = 0; i < tiles.Count; i++)
+            {
+                centre[i] = flat[i] * scale + shift;
+                grow[i] = bare[i] * scale;
+                side[i] = room[i] * scale;
+            }
+        }
+
+        /// <summary>
+        /// Where a tile's centre will lie, how large it will be against 2025 and how wide a person's patch, once the map shows a year and a
+        /// measure: before it is brought near.
+        /// </summary>
+        public Vector2 Will(int tile, float year, float[] mix, out float size, out float side)
+        {
+            year = Mathf.Clamp(year, FirstYear, LastYear);
+            Vector2 at = Vector2.zero;
+            size = 0;
+            Add(tile, year, mix, 1, ref at, ref size);
+            side = size * (float)Math.Sqrt(tiles[tile].area / (1000 * People(tile, year)));
+            return at;
+        }
+
+        /// <summary>The same as it lies now.</summary>
+        public Vector2 Lies(int tile, out float side)
+        {
+            side = room[tile];
+            return flat[tile];
+        }
+
+        /// <summary>In which stretch of a row of years a year lies, and how far in it. A year that stands twice is a jump: from then on the second one counts.</summary>
+        public static float Slot(float[] ys, float year, out int a)
         {
             a = 0;
             while (a < ys.Length - 2 && year >= ys[a + 1]) a++;
             return Mathf.Clamp01((year - ys[a]) / (ys[a + 1] - ys[a]));
         }
 
-        /// <summary>People of a zone in a year, thousands.</summary>
+        /// <summary>People of a zone in a year, thousands: until 1991 the Soviet Union's for Russia.</summary>
         public double Population(int zone, float year)
         {
             float k = Slot(years, year, out int a);
             double[] p = zones[zone].population;
+            if (year >= BaseYear) return p[a] + (p[a + 1] - p[a]) * k;
+            k = Slot(Shares.years, year, out a);
+            p = Shares.lands[zone].people;
+            return p[a] + (p[a + 1] - p[a]) * k;
+        }
+
+        /// <summary>People of a tile in a year, thousands.</summary>
+        public double People(int tile, float year)
+        {
+            if (year >= BaseYear) return tiles[tile].people * Population(own[tile], year) / Population(own[tile], BaseYear);
+            float k = Slot(Shares.years, year, out int a);
+            double[] p = Shares.tiles[tile].people;
             return p[a] + (p[a + 1] - p[a]) * k;
         }
 
@@ -367,6 +555,15 @@ namespace Why.Frontier
             float k = Slot(years, year, out int a);
             double[] p = zones[zone].income;
             return Math.Exp(Math.Log(p[a]) + (Math.Log(p[a + 1]) - Math.Log(p[a])) * k);
+        }
+
+        /// <summary>A place on Earth in a tile (u, v at the 2025 size): each is cut from an equal-area map round its own middle (land.py).</summary>
+        public Vector2 Place(int tile, float lon, float lat)
+        {
+            Tile q = tiles[tile];
+            float p = lat * Mathf.Deg2Rad, p0 = q.lat * Mathf.Deg2Rad, l = (lon - q.lon) * Mathf.Deg2Rad;
+            float s = Mathf.Sqrt(2 / Mathf.Max(1 + Mathf.Sin(p0) * Mathf.Sin(p) + Mathf.Cos(p0) * Mathf.Cos(p) * Mathf.Cos(l), 1e-6f)) * q.scale;
+            return new Vector2(s * Mathf.Cos(p) * Mathf.Sin(l) - q.cx, s * (Mathf.Cos(p0) * Mathf.Sin(p) - Mathf.Sin(p0) * Mathf.Cos(p) * Mathf.Cos(l)) - q.cy);
         }
 
         public Vector2 Centre(int tile) => centre[tile];
@@ -457,7 +654,7 @@ namespace Why.Frontier
             }
 
             r.y *= g;
-            if (detail) r.x = Mathf.Max(0, r.x + Detail(m / g) * Mathf.Clamp01(r.x * 2));
+            if (detail) r.x = Mathf.Max(0, r.x + Detail(Even(tile, m)) * Mathf.Clamp01(r.x * 2));
             return r;
         }
 
@@ -578,6 +775,30 @@ namespace Why.Frontier
         /// <summary>A place given at the 2025 size (the files' u, v) in the year shown.</summary>
         public Vector2 Scaled(int tile, float u, float v) => new Vector2(u, v) * grow[tile];
 
+        /// <summary>How far a place of the plane lies inside the nearest coast, world units (at sea below nothing, far from all land -9), and which way that land is.</summary>
+        public float Coast(Vector2 p, out Vector2 inland)
+        {
+            float best = -9;
+            inland = Vector2.zero;
+            for (int t = 0; t < tiles.Count; t++)
+            {
+                Vector2 m = p - centre[t];
+                float half = tiles[t].half * grow[t];
+                if (Mathf.Abs(m.x) >= half || Mathf.Abs(m.y) >= half) continue;
+                float x = Mathf.Clamp((m.x / half * 0.5f + 0.5f) * Size - 0.5f, 0, Size - 1.001f), y = Mathf.Clamp((m.y / half * 0.5f + 0.5f) * Size - 0.5f, 0, Size - 1.001f);
+                int i = (int)x, j = (int)y, k = (t * Size + j) * Size + i;
+                float a = Field[k].y, b = Field[k + 1].y, c = Field[k + Size].y, d = Field[k + Size + 1].y;
+                x -= i;
+                y -= j;
+                float coast = grow[t] * Mathf.Lerp(Mathf.Lerp(a, b, x), Mathf.Lerp(c, d, x), y);
+                if (coast <= best) continue;
+                best = coast;
+                inland = new Vector2(Mathf.Lerp(b - a, d - c, y), Mathf.Lerp(c - a, d - b, x));
+            }
+
+            return best;
+        }
+
         /// <summary>The tile whose land holds a point of the plane, or -1 at sea; <paramref name="m"/> is the place in it.</summary>
         public int TileAt(Vector2 p, out Vector2 m, out float coast)
         {
@@ -612,21 +833,21 @@ namespace Why.Frontier
             foreach (int k in zones[zone].Tiles)
             {
                 Tile q = tiles[k];
-                float cell = 2 * q.half / Size;
+                float cell = 2 * q.half / Size, same = 1 / wide[k];               // distances as if everyone had the same room
                 int o = k * Size * Size;
                 for (int j = 2; j < Size - 2; j++)
                 {
                     for (int i = 2; i < Size - 2; i++)
                     {
                         Vector2 f = Field[o + j * Size + i];
-                        if (f.y < 0.01f) continue;
+                        if (f.y * same < 0.01f) continue;
                         float off = Mathf.Abs(f.x - rank);
                         if (off > 0.25f) continue;
                         Vector2 p = new Vector2((i + 0.5f) * cell - q.half, (j + 0.5f) * cell - q.half);
                         float slope = Mathf.Abs(Field[o + j * Size + i + 1].x - Field[o + j * Size + i - 1].x) +
                                       Mathf.Abs(Field[o + (j + 1) * Size + i].x - Field[o + (j - 1) * Size + i].x);
                         float d = nearTile == k ? (p - near).magnitude : nearTile < 0 ? 0.3f * p.magnitude : 2 + p.magnitude;
-                        float cost = d + 1.5f * off + 0.10f * slope;
+                        float cost = d * same + 1.5f * off + 0.10f * slope;
                         if (cost >= best) continue;
                         best = cost;
                         tile = k;
@@ -637,15 +858,14 @@ namespace Why.Frontier
 
             if (tile < 0) return false;
             // from the texel to the place itself, down or up the slope
-            float g = grow[tile];
+            float g = grow[tile], e = 0.0015f * wide[tile];
             for (int step = 0; step < 24; step++)
             {
-                const float e = 0.0015f;
                 float t = Rank(tile, uv * g).x;
                 Vector2 grad = new Vector2(Rank(tile, (uv + new Vector2(e, 0)) * g).x - t, Rank(tile, (uv + new Vector2(0, e)) * g).x - t) / e;
                 float miss = rank - t;
-                if (Mathf.Abs(miss) < 1e-3f || grad.sqrMagnitude < 1e-6f) break;
-                uv += Vector2.ClampMagnitude(grad * (0.6f * miss / grad.sqrMagnitude), 0.01f);
+                if (Mathf.Abs(miss) < 1e-3f || grad.sqrMagnitude < 1e-6f * (1 / wide[tile]) * (1 / wide[tile])) break;
+                uv += Vector2.ClampMagnitude(grad * (0.6f * miss / grad.sqrMagnitude), 0.01f * wide[tile]);
             }
 
             return true;
@@ -681,7 +901,7 @@ namespace Why.Frontier
                 Vector2 d = p - centre[i];
                 float h = tiles[i].half * grow[i];
                 float out0 = Mathf.Max(Mathf.Abs(d.x), Mathf.Abs(d.y)) - h;
-                float coast = out0 > 0 ? -out0 : Rank(i, d).y * grow[i];
+                float coast = out0 > 0 ? -out0 : Rank(i, d, false).y;
                 if (coast <= best) continue;
                 best = coast;
                 at = i;

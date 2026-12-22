@@ -91,7 +91,7 @@ namespace Why.Xr
         /// bar, the corner buttons, the economy's panels - is replaced by the menu on your left hand, so nothing to press
         /// floats in free space.
         /// </summary>
-        static readonly HashSet<string> Kept = new HashSet<string> { "DirectorCanvas", "LoadingOverlay", "HudOverlay", "XR Menu", "EconomyReplay" };
+        static readonly HashSet<string> Kept = new HashSet<string> { "DirectorCanvas", "LoadingOverlay", "HudOverlay", "XR Menu", "XR Words", "EconomyReplay" };
 
         /// <summary>Every world-space canvas the hand ray can point at (headset only).</summary>
         public static readonly List<Canvas> Canvases = new List<Canvas>();

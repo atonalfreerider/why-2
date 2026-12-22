@@ -79,13 +79,18 @@ namespace Why.Frontier
         }
     }
 
-    /// <summary>A bar of one dollar in three parts; the viewer drags the two borders between them.</summary>
+    /// <summary>
+    /// A bar of one dollar in three parts: what answers a fear, what stays, what answers a desire. The viewer drags the two borders
+    /// between them. The outer two have the colours of what such money buys in the viewer's land.
+    /// </summary>
     public sealed class FrontierDollar : MonoBehaviour, IPointerDownHandler, IDragHandler, IInitializePotentialDragHandler
     {
         const float Least = 0.02f;
 
-        RectTransform area, fear, stays, desire, one, two;
+        RectTransform area, one, two;
         TextMeshProUGUI fearText, staysText, desireText;
+        readonly RectTransform[] fear = new RectTransform[3], desire = new RectTransform[3], stays = new RectTransform[1];
+        Vector2 needs, wants;
         float width, a, b;
         bool first;
         Action<float, float> moved;
@@ -97,22 +102,41 @@ namespace Why.Frontier
             d.area = hit.rectTransform;
             d.width = width;
             d.moved = moved;
-            (d.fear, d.fearText) = d.Part("Fear", FrontierLaw.Fear, height, TextAlignmentOptions.TopLeft);
-            (d.stays, d.staysText) = d.Part("Stays", FrontierLaw.Capital, height, TextAlignmentOptions.Top);
-            (d.desire, d.desireText) = d.Part("Desire", FrontierLaw.Desire, height, TextAlignmentOptions.TopRight);
+            for (int t = 0; t < 3; t++)
+            {
+                d.fear[t] = d.Piece("Fear", FrontierTiers.Color((Tier)t), height);
+                d.desire[t] = d.Piece("Desire", FrontierTiers.Color((Tier)t), height);
+            }
+
+            d.stays[0] = d.Piece("Stays", Color.white, height);
+            d.fearText = d.Word("FearText", height, TextAlignmentOptions.TopLeft);
+            d.staysText = d.Word("StaysText", height, TextAlignmentOptions.Top);
+            d.desireText = d.Word("DesireText", height, TextAlignmentOptions.TopRight);
             d.one = d.Grip("One", height);
             d.two = d.Grip("Two", height);
             return d;
         }
 
-        (RectTransform, TextMeshProUGUI) Part(string name, Color tint, float height, TextAlignmentOptions align)
+        RectTransform Piece(string name, Color tint, float height)
         {
             Image i = UiFactory.Panel(area, name, new Color(tint.r, tint.g, tint.b, 0.55f), false);
-            i.pixelsPerUnitMultiplier = 4;
+            i.pixelsPerUnitMultiplier = 8;
             i.rectTransform.Place(new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, -5), new Vector2(10, height));
-            TextMeshProUGUI t = HudKit.Line(area, name + "Text", "", 13, Color.Lerp(tint, Color.white, 0.35f), FontStyles.Normal, align);
+            return i.rectTransform;
+        }
+
+        TextMeshProUGUI Word(string name, float height, TextAlignmentOptions align)
+        {
+            TextMeshProUGUI t = HudKit.Line(area, name, "", 13, GraphStyle.Text, FontStyles.Normal, align);
             t.rectTransform.Place(new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, -height - 12), new Vector2(width, 18));
-            return (i.rectTransform, t);
+            return t;
+        }
+
+        /// <summary>What each side buys, as shares of matter and of life; the rest is mind.</summary>
+        public void Buys(Vector2 needs, Vector2 wants)
+        {
+            this.needs = needs;
+            this.wants = wants;
         }
 
         RectTransform Grip(string name, float height)
@@ -128,16 +152,22 @@ namespace Why.Frontier
         {
             a = fearShare;
             b = 1 - desireShare;
-            const float gap = 3;
-            void Put(RectTransform rt, float from, float to)
+            const float gap = 3, joint = 1;
+            void Put(RectTransform[] of, Vector2 cut, float from, float to)
             {
-                rt.anchoredPosition = new Vector2(from * width + 0.5f * gap, rt.anchoredPosition.y);
-                rt.sizeDelta = new Vector2(Mathf.Max(0, (to - from) * width - gap), rt.sizeDelta.y);
+                float x = from * width + 0.5f * gap, all = Mathf.Max(0, (to - from) * width - gap - joint * (of.Length - 1));
+                for (int t = 0; t < of.Length; t++)
+                {
+                    float wide = all * (of.Length == 1 ? 1 : t == 0 ? cut.x : t == 1 ? cut.y : 1 - cut.x - cut.y);
+                    of[t].anchoredPosition = new Vector2(x, of[t].anchoredPosition.y);
+                    of[t].sizeDelta = new Vector2(Mathf.Max(0, wide), of[t].sizeDelta.y);
+                    x += wide + joint;
+                }
             }
 
-            Put(fear, 0, a);
-            Put(stays, a, b);
-            Put(desire, b, 1);
+            Put(fear, needs, 0, a);
+            Put(stays, Vector2.zero, a, b);
+            Put(desire, wants, b, 1);
             one.anchoredPosition = new Vector2(a * width, 0);
             two.anchoredPosition = new Vector2(b * width, 0);
             fearText.text = $"fear {Cents(a)}";
@@ -226,6 +256,9 @@ namespace Why.Frontier
 
         bool Ahead => FrontierState.Year > FrontierState.Today + 0.5f;
 
+        /// <summary>The viewer places themselves in the river of money, not on a land: there the years ahead and the ways up are in the picture itself.</summary>
+        static bool InRiver => FrontierMode.Now == Mode.Why && PersonRoot.Stage != null;
+
         public override void OnLoaded(GraphRoot graphRoot)
         {
             root = graphRoot;
@@ -260,7 +293,7 @@ namespace Why.Frontier
         void Begin()
         {
             int tile = FrontierRoot.FocusTile;
-            FrontierYou.Zone = FrontierRoot.Distance < 3 && tile >= 0 ? land.Tiles[tile].Zone : land.ZoneOf("USA");
+            FrontierYou.Zone = !InRiver && FrontierRoot.Distance < 3 && tile >= 0 ? land.Tiles[tile].Zone : land.ZoneOf("USA");
             FrontierYou.Wealth = FrontierState.Sea > 0.05f ? Round(FrontierLaw.Dollars(FrontierState.Sea)) : Round(land.Zones[FrontierYou.Zone].median);
             FrontierYou.Touch();
             begun = FrontierYou.Version;
@@ -346,7 +379,7 @@ namespace Why.Frontier
             age = Dial(rows, "Age", y + 26, 18, 90, 18, line, v => SetAge(Mathf.Round(v)));
             y += RowGap;
             wealthField = Row(rows, "What you own, less what you owe", y, v => SetWealth(v));
-            wealth = Dial(rows, "Wealth", y + 26, WealthFrom, WealthTo, 0, new Color(FrontierLaw.People.r, FrontierLaw.People.g, 1, 0.95f), v => SetWealth(Round(FrontierLaw.Dollars(v))), 3);
+            wealth = Dial(rows, "Wealth", y + 26, WealthFrom, WealthTo, 0, new Color(1, 1, 1, 0.75f), v => SetWealth(Round(FrontierLaw.Dollars(v))), 3);
             y += RowGap;
             followersField = Row(rows, "Who follows you", y, v => SetFollowers(v));
             followers = Dial(rows, "Followers", y + 26, 0, FollowersTo, 0, line, v => SetFollowers(v < 0.02f ? 0 : Round(Math.Max(1, Math.Pow(10, v) - 1), 1)));
@@ -363,7 +396,7 @@ namespace Why.Frontier
             incomeField = Row(more, "You earn a year", 0, v => SetIncome(v));
             income = Dial(more, "Income", 26, 0, 4.5f, 0, line, v => SetIncome(Round(FrontierLaw.Dollars(v))));
             staysField = Row(more, "You save, of 100 you take home", RowGap, v => SetStays(v / 100));
-            stays = Dial(more, "Stays", RowGap + 26, 0, 0.6f, 0, new Color(FrontierLaw.Capital.r, FrontierLaw.Capital.g, FrontierLaw.Capital.b, 0.9f), v => SetStays(Mathf.Round(v * 100) / 100));
+            stays = Dial(more, "Stays", RowGap + 26, 0, 0.6f, 0, line, v => SetStays(Mathf.Round(v * 100) / 100));
             Label(more, "Your temper", 2 * RowGap + 2);
             looksAhead = Temper("looks ahead", 2 * RowGap + 26, v => FrontierYou.Ahead = v);
             bold = Temper("bold", 2 * RowGap + 52, v => FrontierYou.Bold = v);
@@ -409,12 +442,12 @@ namespace Why.Frontier
             // ---- the ways up
             ways = Box("Ways");
             Label(ways, "Ways up, and their price", 0);
-            Way(ways, Frontier.Way.Save, "Save", "costs time", FrontierLaw.Capital);
+            Way(ways, Frontier.Way.Save, "Save", "costs time", FrontierLaw.People);
             Way(ways, Frontier.Way.Build, "Build", "costs risk", FrontierLaw.People);
             Way(ways, Frontier.Way.Seen, "Be seen", "costs privacy", FrontierLaw.Attention);
             others = Box("Others", ways);
-            Way(others, Frontier.Way.Home, "A home", "costs a loan", FrontierLaw.Capital);
-            Way(others, Frontier.Way.Study, "Study", "costs years", FrontierLaw.People);
+            Way(others, Frontier.Way.Home, "A home", "costs a loan", FrontierTiers.Color(Tier.Matter));
+            Way(others, Frontier.Way.Study, "Study", "costs years", FrontierTiers.Color(Tier.Mind));
             Way(others, Frontier.Way.Move, "Move to a richer land", "costs home", FrontierLaw.People);
             othersText = Link(ways, "OthersLink", "Other ways", 0, () =>
             {
@@ -491,7 +524,7 @@ namespace Why.Frontier
             Button b = HudKit.Button(parent, name, text, Small, click);
             b.targetGraphic.color = new Color(1, 1, 1, 0);
             TextMeshProUGUI t = b.GetComponentInChildren<TextMeshProUGUI>();
-            t.color = new Color(0.72f, 0.78f, 0.95f);
+            t.color = new Color(0.78f, 0.81f, 0.88f);
             t.alignment = TextAlignmentOptions.MidlineLeft;
             t.rectTransform.Fill();
             At((RectTransform)b.transform, 0, y, HudKit.Measure(t, text).x + 12, 22);
@@ -514,7 +547,7 @@ namespace Why.Frontier
             input.fontAsset = text.font;
             input.pointSize = Body;
             input.caretColor = Color.white;
-            input.selectionColor = new Color(0.30f, 0.50f, 1, 0.45f);
+            input.selectionColor = new Color(0.50f, 0.56f, 0.68f, 0.45f);
             input.onFocusSelectAll = true;
             input.onEndEdit.AddListener(s =>
             {
@@ -652,7 +685,7 @@ namespace Why.Frontier
         void Update()
         {
             if (canvas == null) return;
-            bool on = FrontierState.Placing && FrontierRoot.Presence > 0.5f && !root.TourActive;
+            bool on = FrontierState.Placing && (FrontierRoot.Presence > 0.5f || InRiver) && !root.TourActive;
             shown = Mathf.MoveTowards(shown, on ? 1 : 0, 6 * Time.unscaledDeltaTime);
             if (canvas.enabled != shown > 0) canvas.enabled = shown > 0;
             if (shown <= 0) return;
@@ -668,7 +701,7 @@ namespace Why.Frontier
                 Lay();
             }
 
-            if (screen != ScreenLayout.Version) Lay();
+            if (screen != ScreenLayout.Version || river != InRiver) Lay();
             if (!ReferenceEquals(ranked, Layer.Rank) || rankedAhead != Ahead)
             {
                 ranked = Layer.Rank;
@@ -721,6 +754,7 @@ namespace Why.Frontier
             Field(incomeField, (FrontierYou.Income == null ? "≈" : "") + FrontierYouLayer.Words(Round(pay)));
             Field(staysField, (FrontierYou.Stays == null ? "≈" : "") + Mathf.RoundToInt(100 * keeps).ToString(Ci));
             double fear = FrontierYou.FearOr(land, Layer.Rates);
+            if (FrontierMoneyLayer.Of(FrontierYou.Zone) is LandMoney m) dollar.Buys(new Vector2(m.needs[0], m.needs[1]), new Vector2(m.wants[0], m.wants[1]));
             dollar.Show((float)((1 - keeps) * fear), (float)((1 - keeps) * (1 - fear)));
             summaryText.text = $"{Mathf.RoundToInt(FrontierYou.Age)}, {land.Zones[FrontierYou.Zone].name}, {(FrontierYou.Wealth < 0 ? "owes" : "owns")} {FrontierYouLayer.Words(Math.Abs(FrontierYou.Wealth))}, {HudKit.FormatCount(FrontierYou.Followers)} {(FrontierYou.Followers == 1 ? "follower" : "followers")}";
             foreach ((Way way, RectTransform _, Image back, TextMeshProUGUI _) in wayRows) back.color = new Color(1, 1, 1, FrontierYou.Way == way ? Row1 : Row0);
@@ -769,7 +803,7 @@ namespace Why.Frontier
             Put(rows, open, 8);
             Put(more, open && moreOpen, 10);
             if (open) y += 6;
-            Put(ahead, true, 20);
+            Put(ahead, !InRiver, 20);
 
             // the ways, each as tall as what it says
             float w = 24;
@@ -809,7 +843,7 @@ namespace Why.Frontier
             }
 
             ways.sizeDelta = new Vector2(Inner, w);
-            Put(ways, !(open && moreOpen), 14);
+            Put(ways, !(open && moreOpen) && !InRiver, 14);
             Put(dollarBox, Ahead && !(open && moreOpen), 14);
 
             float f = 18;
@@ -848,6 +882,7 @@ namespace Why.Frontier
             At(inside, inside.anchoredPosition.x, -inside.anchoredPosition.y, Width, height);
             // beside the land on a wide screen; on a tall one below it, over the whole width, so that nothing of the interface looks out from under it
             screen = ScreenLayout.Version;
+            river = InRiver;
             Vector2 room = UiFactory.CanvasSize;
             bool portrait = ScreenLayout.IsPortrait;
             float side = 8, low = ScreenLayout.SafeArea.yMin / UiFactory.CanvasScale + 4;
@@ -861,6 +896,7 @@ namespace Why.Frontier
         }
 
         int screen = -1;
+        bool river; // whether the viewer stood in the river when the rows were laid
 
         /// <summary>The model's fifths of income after nine years beside the tax records' (at the same size, as it should be).</summary>
         void Check(double[][] m)

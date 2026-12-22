@@ -8,9 +8,10 @@ namespace Why.Frontier
 {
     /// <summary>
     /// Where each dollar goes. Under the Money lens every land is a living circulation (<see cref="MoneyCircuit"/>): from everyone
-    /// two rivers gather, rose toward what is wanted and ice away from what is feared; from the summit city they rise side by side
-    /// to the largest companies, where the rose turns gold and goes on to the owners; wages fall back as blue rain on the working
-    /// ground, and a few gold grains stay where people stand. A grain is the same amount of money a day in every land.
+    /// two rivers gather, one in leaps toward what is wanted, one low and dense away from what is feared, each in the colours of what
+    /// it buys; from the summit city they go on to the largest companies; what those keep beyond the ordinary comes down on their
+    /// owners as gold, wages fall back as rain on the working ground, and a few grains stay where people stand. A grain is the same
+    /// amount of money a day in every land.
     /// </summary>
     public sealed class FrontierMoneyLayer : GraphLayer
     {
@@ -48,6 +49,9 @@ namespace Why.Frontier
         /// <summary>From the first distance on, all of it by the second, the rivers shine brighter by <see cref="Afar"/>: the world is seen in one look.</summary>
         const float AfarFrom = 5, AfarTo = 9, Afar = 0.5f;
 
+        /// <summary>How much of what lies behind it a river hides, against its light: where two cross, the later one is seen, not a color of neither.</summary>
+        const float Cover = 2.2f;
+
         FrontierLand land;
         MoneyFile money;
         LandMoney[] ofZone;
@@ -66,8 +70,15 @@ namespace Why.Frontier
         FrontierMoneyNear near;
         FrontierMoneyWords words;
         readonly float[] lit = new float[3], litOwn = new float[3];   // each group's light, for all lands and for the one under the focus
+        float alone;                   // how far one looks into a company
+        static readonly int GoldId = Shader.PropertyToID("_Gold"), CoverId = Shader.PropertyToID("_Cover");
         float shown;
         int focus = -1, version = -1, largest, cut = 1;
+
+        /// <summary>What is known of a land's households, by its index; null before this layer is prepared.</summary>
+        internal static LandMoney Of(int zone) => known != null && zone >= 0 && zone < known.Length ? known[zone] : null;
+
+        static LandMoney[] known;
 
         void Awake() => cut = SystemInfo.deviceType == DeviceType.Handheld ? HandheldCut : 1;
 
@@ -81,6 +92,7 @@ namespace Why.Frontier
             List<MoneyCircuit.Company> companies = JsonConvert.DeserializeObject<CompanyFile>(firms).companies;
             ofZone = new LandMoney[land.Zones.Count];
             foreach (LandMoney m in money.lands) ofZone[land.ZoneOf(m.id)] = m;
+            known = ofZone;
             circuits = new MoneyCircuit[land.Tiles.Count];
             stood = new float[circuits.Length];
             largest = land.Zones[land.ZoneOf("USA")].Tiles[0];
@@ -103,9 +115,18 @@ namespace Why.Frontier
             own.Sort((a, b) => b.revenue.CompareTo(a.revenue));
             return new MoneyCircuit.Facts
             {
-                Day = (float)(m.day / 1e9 * t.people / people), Fear = m.fear, Wages = m.wages, Owners = m.owners, Stays = m.stays ?? ofZone[land.ZoneOf("USA")].stays ?? 0,
+                Day = (float)(m.day / 1e9 * t.people / people), Fear = m.fear, Wages = m.wages, Owners = m.owners, Stays = m.stays,
+                Wants = new Vector2(m.wants[0], m.wants[1]), Needs = new Vector2(m.needs[0], m.needs[1]),
                 Rich = (float)(m.person / most), Grain = money.grain / 1e9f, Cut = cut, Savers = money.savers, Fifths = money.fifths, Companies = own
             };
+        }
+
+        /// <summary>The material of all rivers of money: Why/FrFlow that covers a little of what lies behind it.</summary>
+        internal static Material RiverMaterial(string name, int queue)
+        {
+            Material m = FrontierFlows.Material(name, 1, queue);
+            m.SetFloat(CoverId, Cover);
+            return m;
         }
 
         public override void Upload(GraphContext ctx)
@@ -114,8 +135,8 @@ namespace Why.Frontier
             transform.SetParent(FrontierRoot.Transform, false);
             for (int g = 0; g < 3; g++)
             {
-                others[g] = FrontierFlows.Material("FrontierMoney", 1, 3240 + g);
-                own[g] = FrontierFlows.Material("FrontierMoneyFocus", 1, 3240 + g);
+                others[g] = RiverMaterial("FrontierMoney", 3240 + g);
+                own[g] = RiverMaterial("FrontierMoneyFocus", 3240 + g);
             }
 
             parts = new MeshRenderer[circuits.Length][];
@@ -169,6 +190,12 @@ namespace Why.Frontier
             Show(0, light * (1 + Afar * (1 - Between(AfarTo, AfarFrom, d))), close * there);
             Show(1, light * detail, close * there);
             Show(2, light * detail, Between(MoneyCircuit.FallsFrom, MoneyCircuit.FallsTo, d) * there);
+
+            // while one looks into a company no gold of other lands stands behind it (for its own land: MoneyEye.Waits)
+            float was = alone;
+            FrontierState.Ease(ref alone, FrontierCompaniesLayer.Within);
+            if (alone == was) return;
+            foreach (Material m in others) m.SetFloat(GoldId, 1 - alone);
         }
 
         /// <summary>0 at a distance or further, 1 at another or closer.</summary>

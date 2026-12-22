@@ -459,6 +459,7 @@ namespace Why
             if (preset == null) return;
             CurrentPreset = preset;
             GraphWarp.AnimateTo(preset.Warp(), seconds);
+            Rig.Leaving = false;
             Rig.FlyTo(preset.Pose(), seconds);
             foreach (GraphLayer layer in layers) layer.OnFocus(preset);
             FocusChanged?.Invoke(preset);

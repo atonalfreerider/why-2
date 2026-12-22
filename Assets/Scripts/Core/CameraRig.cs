@@ -60,6 +60,21 @@ namespace Why
         public bool Flying => flightT < 1;
 
         /// <summary>
+        /// The camera is on its way to another view. Until it is there, or a hand takes it, nothing it leaves behind can call it back: what
+        /// stood on the stage goes now, and would fly home as it always does.
+        /// </summary>
+        public bool Leaving
+        {
+            get => leaving > 0;
+            set => leaving = value ? 0.3f : 0;
+        }
+
+        float leaving;
+
+        /// <summary>Where it will come to rest: the end of its flight, else where it is.</summary>
+        public CameraPose Goal => flightT < 1 ? flightTo : pose;
+
+        /// <summary>
         /// Solid ground under a ray (world space), or null where there is none: with it, zooming goes to the place under the
         /// cursor and dragging holds it. Null: the target's height plane stands in (<see cref="Hit"/>).
         /// </summary>
@@ -71,11 +86,40 @@ namespace Why
         /// <summary>How close the wheel may go where there is ground to stand on (<see cref="Ground"/>).</summary>
         public float GroundMinDistance { get; set; } = 0.0016f;
 
-        float Closest => Ground != null ? GroundMinDistance : MinDistance;
+        /// <summary>
+        /// A body that stands upright before the camera and is looked at from the side: the place on it under a ray of the screen. With it
+        /// the wheel goes to what is under the cursor, a plain drag turns the view round it (<see cref="BodyTurns"/>), and a drag with the middle
+        /// button moves it across the screen. Null: the world lies flat, as a map does.
+        /// </summary>
+        public System.Func<Ray, Vector3?> Body { get; set; }
+
+        /// <summary>Whether a plain drag turns the view round a <see cref="Body"/>; else what stands on the stage takes drags itself.</summary>
+        public bool BodyTurns { get; set; }
+
+        /// <summary>How close the wheel may go to a <see cref="Body"/>.</summary>
+        public float BodyMinDistance { get; set; } = 0.3f;
+
+        /// <summary>Degrees the eye looks down at least on a <see cref="Body"/>; below zero it looks up to it.</summary>
+        public float Lowest { get; set; } = 5;
+
+        /// <summary>What becomes of a pose the hand has just made, given the one before it. Null: it stays as it is.</summary>
+        public System.Func<CameraPose, CameraPose, CameraPose> Keep { get; set; }
+
+        /// <summary>The pose the app asked for last, where a flight ends: a hand that moves the camera from there does not change it.</summary>
+        public CameraPose Home { get; private set; }
+
+        float Closest => Ground != null ? GroundMinDistance : Body != null ? BodyMinDistance : MinDistance;
+
+        /// <summary>
+        /// While one thing stands in the middle of the picture and is looked at from all sides: a drag with any button turns about it,
+        /// between these two tilts (degrees, the lower one first), the wheel comes nearer, and nothing pulls it out of the picture.
+        /// Null: the ground is held (<see cref="Hit"/>).
+        /// </summary>
+        public Vector2? Turns { get; set; }
 
         // left drag: the ground point under the cursor when the button went down stays under it
         Vector3 held;
-        bool holding, holdMoved;
+        bool holding, holdMoved, turning;
         Vector2 holdStart;
 
         /// <summary>True when the left button now going up moved the ground (a drag, so not a click).</summary>
@@ -101,13 +145,15 @@ namespace Why
 
         public void SetPose(CameraPose p)
         {
-            pose = p;
+            if (Leaving) return;
+            pose = Home = p;
             flightT = 1;
             Apply();
         }
 
         public void FlyTo(CameraPose p, float seconds)
         {
+            if (Leaving) return;
             if (seconds <= 0)
             {
                 SetPose(p);
@@ -115,7 +161,7 @@ namespace Why
             }
 
             flightFrom = pose;
-            flightTo = p;
+            flightTo = Home = p;
             // take the short way around
             flightTo.Yaw = flightFrom.Yaw + Mathf.DeltaAngle(flightFrom.Yaw, flightTo.Yaw);
             flightDuration = seconds;
@@ -202,6 +248,7 @@ namespace Why
                     Mathf.Clamp01(Vector3.Distance(flightFrom.Target, flightTo.Target) / Mathf.Max(flightTo.Distance, 0.01f));
                 pose.Distance = Mathf.Exp(Mathf.Lerp(Mathf.Log(flightFrom.Distance), Mathf.Log(flightTo.Distance), e)) * lift;
             }
+            else if (Leaving) leaving -= GraphTime.Delta;
 
             Settle();
             Apply();
@@ -211,23 +258,25 @@ namespace Why
         Vector3? Hit(Vector2 screen, float planeY)
         {
             Ray ray = Cam.ScreenPointToRay(screen);
+            if (Body != null) return Body(ray);
             Vector3? ground = Ground?.Invoke(ray);
             if (ground.HasValue) return ground;
             Plane plane = new Plane(Vector3.up, new Vector3(0, planeY, 0));
             return plane.Raycast(ray, out float hit) && hit < pose.Distance * 50f ? ray.GetPoint(hit) : (Vector3?)null;
         }
 
-        /// <summary>Plain left drag: hold the place under the cursor and pull the world along.</summary>
+        /// <summary>Plain left drag: hold the place under the cursor and pull the world along; turn the view round what stands upright.</summary>
         void HoldGround(Mouse mouse, bool overUi, bool shift)
         {
             Vector2 at = mouse.position.ReadValue();
             if (mouse.leftButton.wasPressedThisFrame)
             {
                 holdMoved = false;
-                Vector3? hit = overUi || shift ? null : Hit(at, pose.Target.y);
-                holding = hit.HasValue;
+                turning = Body != null;
+                Vector3? hit = overUi || shift || turning ? null : Hit(at, pose.Target.y);
+                holding = hit.HasValue || turning && BodyTurns && !overUi && !shift;
                 holdStart = at;
-                if (holding) held = hit.Value;
+                if (hit.HasValue) held = hit.Value;
             }
 
             if (!holding) return;
@@ -247,6 +296,16 @@ namespace Why
                 CancelFlight();
             }
 
+            if (turning)
+            {
+                Vector2 way = mouse.delta.ReadValue();
+                if (way.sqrMagnitude <= 0) return;
+                pose.Yaw += way.x * OrbitSensitivity;
+                pose.Pitch = Mathf.Clamp(pose.Pitch - way.y * OrbitSensitivity, Lowest, 89.5f);
+                UserActive = true;
+                return;
+            }
+
             Ray ray = Cam.ScreenPointToRay(at);
             Plane plane = new Plane(Vector3.up, held);
             if (!plane.Raycast(ray, out float t) || t > pose.Distance * 30f) return;
@@ -262,9 +321,16 @@ namespace Why
             Keyboard kb = Keyboard.current;
             if (mouse == null) return;
 
+            CameraPose before = pose;
             bool overUi = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
             Vector2 delta = mouse.delta.ReadValue();
             bool shift = kb != null && kb.shiftKey.isPressed;
+            if (Turns is Vector2 tilts)
+            {
+                TurnAbout(mouse, overUi, delta, tilts);
+                return;
+            }
+
             HoldGround(mouse, overUi, shift);
 
             if (mouse.rightButton.wasPressedThisFrame || mouse.middleButton.wasPressedThisFrame ||
@@ -282,7 +348,7 @@ namespace Why
             {
                 CancelFlight();
                 pose.Yaw += delta.x * OrbitSensitivity;
-                pose.Pitch = Mathf.Clamp(pose.Pitch - delta.y * OrbitSensitivity, 5, 89.5f);
+                pose.Pitch = Mathf.Clamp(pose.Pitch - delta.y * OrbitSensitivity, Body != null ? Lowest : 5, 89.5f);
                 UserActive = true;
             }
 
@@ -295,6 +361,7 @@ namespace Why
                 Vector3 right = transform.right;
                 Vector3 fwd = Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized;
                 if (fwd.sqrMagnitude < 1e-4f) fwd = Vector3.ProjectOnPlane(transform.up, Vector3.up).normalized;
+                if (Body != null) fwd = transform.up;
                 pose.Target -= (right * delta.x + fwd * delta.y) * unitsPerPixel;
                 UserActive = true;
             }
@@ -313,8 +380,8 @@ namespace Why
             if (kb != null && !overUi)
             {
                 Vector3 move = Vector3.zero;
-                Vector3 fwd = Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized;
-                if (kb.wKey.isPressed) move += fwd;
+                Vector3 fwd = Body != null ? transform.up : Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized;
+                if (kb.wKey.isPressed && !Frontier.ChainShift.TakesKey) move += fwd;
                 if (kb.sKey.isPressed) move -= fwd;
                 if (kb.dKey.isPressed) move += transform.right;
                 if (kb.aKey.isPressed) move -= transform.right;
@@ -330,6 +397,31 @@ namespace Why
                 if (kb.equalsKey.isPressed || kb.numpadPlusKey.isPressed) Zoom(Mathf.Exp(-1.5f * GraphTime.Delta));
                 if (kb.minusKey.isPressed || kb.numpadMinusKey.isPressed) Zoom(Mathf.Exp(1.5f * GraphTime.Delta));
             }
+
+            if (UserActive && Keep != null) pose = Keep(before, pose);
+        }
+
+        /// <summary>A drag turns about what stands in the middle, the wheel comes nearer to it (<see cref="Turns"/>).</summary>
+        void TurnAbout(Mouse mouse, bool overUi, Vector2 delta, Vector2 tilts)
+        {
+            Vector2 at = mouse.position.ReadValue();
+            dragging = false;
+            if (mouse.leftButton.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame || mouse.middleButton.wasPressedThisFrame) (holding, holdMoved, holdStart) = (!overUi, false, at);
+            bool down = mouse.leftButton.isPressed || mouse.rightButton.isPressed || mouse.middleButton.isPressed;
+            DraggedGround = holding && !down && holdMoved;
+            holding &= down;
+            // a click may wobble a few pixels
+            holdMoved |= holding && (at - holdStart).magnitude >= 6;
+            if (holding && holdMoved && delta.sqrMagnitude > 0)
+            {
+                CancelFlight();
+                pose.Yaw += delta.x * OrbitSensitivity;
+                pose.Pitch = Mathf.Clamp(pose.Pitch - delta.y * OrbitSensitivity, Mathf.Min(tilts.x, pose.Pitch), Mathf.Max(tilts.y, pose.Pitch));
+                UserActive = true;
+            }
+
+            float scroll = overUi ? 0 : mouse.scroll.ReadValue().y;
+            if (Mathf.Abs(scroll) > 0.01f) Zoom(Mathf.Exp(-(Mathf.Abs(scroll) > 20 ? scroll / 120f : scroll) * ZoomPerNotch));
         }
 
         void Zoom(float factor)
@@ -378,7 +470,11 @@ namespace Why
             }
         }
 
-        void CancelFlight() => flightT = 1;
+        void CancelFlight()
+        {
+            flightT = 1;
+            leaving = 0;
+        }
 
         void Apply()
         {

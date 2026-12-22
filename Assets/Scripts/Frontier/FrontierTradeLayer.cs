@@ -28,13 +28,12 @@ namespace Why.Frontier
         readonly List<Along[]> rows = new List<Along[]>();
         readonly List<float> lengths = new List<float>();
         readonly List<Dictionary<int, float>> joints = new List<Dictionary<int, float>>();
-        float[] weights, grown;
+        float[] weights, grown, off;                              // off: how far from every coast a point stays, below nothing in a canal
         Vector2[] centres, shifted;
         Vector3[] now;
         Vector4[] texels;
         Texture2D texture;
         int version = -1, next;                                   // next: the row that follows the lands next, past the last when all have
-        float yearShown = float.NaN;
 
         public SeaRoads(FrontierLand land) => this.land = land;
 
@@ -110,10 +109,12 @@ namespace Why.Frontier
             shifted = new Vector2[n];
             grown = new float[n];
             now = new Vector3[points.Count];
+            off = new float[points.Count];
             texels = new Vector4[rows.Count * Samples];
             for (int t = 0; t < n; t++) centres[t] = land.Centre(t);
             for (int i = 0; i < points.Count; i++)
             {
+                off[i] = Mathf.Min(Clear, -land.Coast(Flat(points[i]), out _));
                 float sum = 0;
                 for (int t = 0; t < n; t++)
                 {
@@ -146,14 +147,13 @@ namespace Why.Frontier
             return Vector4.Lerp(texels[row * Samples + i], texels[row * Samples + i + 1], x - i);
         }
 
-        /// <summary>Follows the lands when the year has moved them, a few rows a frame; true while it does.</summary>
+        /// <summary>Follows the lands when they have moved, a few rows a frame; true while it does.</summary>
         public bool Refresh(bool all = false)
         {
             if (all || next >= rows.Count)
             {
-                if (!all && (version == FrontierRoot.Version || yearShown == land.Year)) return false;
+                if (!all && (version == FrontierRoot.Version || !Moved())) return false;
                 version = FrontierRoot.Version;
-                yearShown = land.Year;
                 Follow();
                 next = 0;
             }
@@ -163,6 +163,63 @@ namespace Why.Frontier
             texture.Apply(false, false);
             return true;
         }
+
+        /// <summary>Whether a land lies elsewhere or has another size than when the points last followed it. As the camera closes in, only the heights change.</summary>
+        bool Moved()
+        {
+            for (int t = 0; t < grown.Length; t++)
+            {
+                float g = land.Grow(t);
+                if (Mathf.Abs(g - grown[t]) > 1e-5f * g || (land.Centre(t) - centres[t] * g - shifted[t]).sqrMagnitude > 1e-9f) return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>World units a road keeps from a coast, or as many as it had among the lands of 2025.</summary>
+        const float Clear = 0.05f;
+
+        const int Rounds = 6;
+
+        /// <summary>Lands of other sizes have come over some points: these go out to the open water, and those beside them follow, so that the road stays one line.</summary>
+        void Afloat()
+        {
+            for (int round = 0; round <= Rounds; round++)
+            {
+                bool aground = false;
+                for (int i = 0; i < now.Length; i++)
+                {
+                    float over = land.Coast(Flat(now[i]), out Vector2 inland) + off[i];
+                    if (over <= 0.002f || inland.sqrMagnitude < 1e-12f) continue;
+                    aground = true;
+                    now[i] -= (Vector3)(inland.normalized * over);
+                }
+
+                if (!aground || round == Rounds) return;
+                for (int s = 0; s < starts.Count; s++)
+                {
+                    int last = (s + 1 < starts.Count ? starts[s + 1] : now.Length) - 1;
+                    Vector3 before = now[starts[s]];
+                    for (int i = starts[s] + 1; i < last; i++)
+                    {
+                        Vector3 here = now[i], middle = 0.5f * (before + now[i + 1]);
+                        now[i] = new Vector3(Mathf.Lerp(here.x, middle.x, 0.5f), Mathf.Lerp(here.y, middle.y, 0.5f), here.z);
+                        before = here;
+                    }
+                }
+            }
+        }
+
+        /// <summary>For the check: points of the roads that lie on land though the lands of 2025 leave them water.</summary>
+        internal int Aground()
+        {
+            Follow();
+            int n = 0;
+            for (int i = 0; i < now.Length; i++) n += off[i] > 0.004f && land.Coast(Flat(now[i]), out _) > 0 ? 1 : 0;
+            return n;
+        }
+
+        internal int Points => points.Count;
 
         /// <summary>Where every point is among the lands of the year shown.</summary>
         void Follow()
@@ -188,6 +245,8 @@ namespace Why.Frontier
                 Vector3 p = points[i];
                 now[i] = new Vector3(x + p.x * g, z + p.y * g, p.z);
             }
+
+            Afloat();
         }
 
         void Sample(int r)
@@ -220,9 +279,11 @@ namespace Why.Frontier
     }
 
     /// <summary>
-    /// Goods between the lands: red ships of light on the sea roads through the straits, as many as the measured trade is worth, each
-    /// side of a road with its direction. They float, so they rise with the sea. Where a strait is all but shut they wait before it. The
-    /// straits have their names, with one number each; a picked land keeps only its own trade bright.
+    /// What the lands send each other: ships of light on the sea roads through the straits, as many as the measured trade is worth, each
+    /// side of a road with its direction. A ship has the colour of what it carries (fuel, ores and machines red, food and medicine green,
+    /// chips red or blue), and software and advice run beside them as blue sparks that need no ship; so a road has the mix of what is
+    /// sent. They float, so they rise with the sea. Where a strait is all but shut the ships wait before it. The straits have their
+    /// names, with one number each; a picked land keeps only its own trade bright.
     /// </summary>
     public sealed class FrontierTradeLayer : GraphLayer
     {
@@ -230,7 +291,7 @@ namespace Why.Frontier
 
         public override IEnumerable<string> RequiredTexts => new[] { PowerFacts.Path };
 
-        /// <summary>Ships on the water, all roads together, and world units one sails in a second.</summary>
+        /// <summary>Ships and sparks on the water, all roads together, and world units one goes in a second.</summary>
         const int Ships = 24_000;
 
         const float Speed = 0.05f;
@@ -241,14 +302,17 @@ namespace Why.Frontier
         /// <summary>How far from the middle of a road its outermost ship sails, in half widths of the road.</summary>
         internal const float Spread = 1.3f;
 
+        /// <summary>
+        /// The lanes on each side of a road, in half widths of it, by tier: mind along the middle, life beside it, matter outside. From
+        /// afar ships that lie over each other would add up to a colour of nobody's.
+        /// </summary>
+        static readonly Vector2[] Lanes = { new Vector2(0.66f, Spread), new Vector2(0.40f, 0.60f), new Vector2(0.05f, 0.34f) };
+
         /// <summary>World units the queue before a shut strait is long.</summary>
         const float Queue = 0.30f;
 
         /// <summary>As many rows as the shader's array holds.</summary>
         const int Rows = 96;
-
-        /// <summary>Goods are matter: a soft red.</summary>
-        internal static readonly Color Goods = new Color(1f, 0.30f, 0.22f), GoodsText = new Color(1f, 0.56f, 0.46f);
 
         static readonly int ShowId = Shader.PropertyToID("_Show"), RoadId = Shader.PropertyToID("_Road"), WayId = Shader.PropertyToID("_Way");
 
@@ -263,7 +327,7 @@ namespace Why.Frontier
         readonly List<Pick> picks = new List<Pick>();
         int[] from, to;
         float[] waits;                                        // the share of a way's ships that lie before a shut strait, once it is shut
-        float own, shutFrom, sailed;                          // sailed: seconds as the ships count them
+        float own, whole, shutFrom, sailed;                   // sailed: seconds as the ships count them
         int spare = 1;
 
         void Awake() => spare = SystemInfo.deviceType == DeviceType.Handheld ? 3 : 1;
@@ -286,7 +350,7 @@ namespace Why.Frontier
                 int row = roads.Row(w.way);
                 from[i] = land.ZoneOf(w.from);
                 to[i] = land.ZoneOf(w.to);
-                all += (w.bn[0] + w.bn[1]) * roads.Length(row);
+                for (int back = 0; back < 2; back++) all += w.bn[back] * (1 + FrontierTiers.Now.Sails(i, back == 1).w) * roads.Length(row);
             }
 
             roads.Anchor();
@@ -314,14 +378,21 @@ namespace Why.Frontier
                 for (int back = 0; back < 2; back++)
                 {
                     // as many a second as the trade is worth, whatever the length of the way
-                    int n = Mathf.RoundToInt((float)(Ships * w.bn[back] * length / all) / spare);
+                    Vector4 sends = FrontierTiers.Now.Sails(row, back == 1);
+                    int n = Mathf.RoundToInt((float)(Ships * w.bn[back] * length / all) / spare), sparks = Mathf.RoundToInt(n * sends.w);
                     float dir = back == 0 ? 1 : -1, ahead = land.Zones[back == 0 ? from[row] : to[row]].state.temper[0];
                     // the queue starts a little before the neck, on the side it comes from
                     float before = neck >= 0 ? neck - dir * 0.05f / length : -1, queue = Mathf.Min(Queue / length, dir > 0 ? before : 1 - before);
-                    for (int i = 0; i < n; i++)
+                    float turn = Next();
+                    for (int i = 0; i < n + sparks; i++)
                     {
-                        float laps = Speed * (0.85f + 0.3f * Next()) / length;
-                        ships.Light(new Vector4(row, (i + 0.8f * Next()) / n, dir, Mathf.Lerp(0.05f, Spread, Mathf.Pow(Next(), 1.7f))), new Vector4(laps, Next(), before, queue), new Vector4(ahead, 0, 0, 0));
+                        bool spark = i >= n;
+                        float laps = Speed * (0.85f + 0.3f * Next()) / length, start = spark ? (i - n + 0.8f * Next()) / sparks : (i + 0.8f * Next()) / n;
+                        // steps of the golden ratio: the shares come out right among few ships too
+                        float what = Mathf.Repeat(turn + 0.618034f * i, 1);
+                        Tier tier = spark ? Tier.Mind : what < sends.x ? Tier.Matter : what < sends.x + sends.y ? Tier.Life : Tier.Mind;
+                        Vector2 lane = Lanes[(int)tier];
+                        ships.Light(new Vector4(row, start, dir, Mathf.Lerp(lane.x, lane.y, Next())), new Vector4(laps, Next(), spark ? -1 : before, queue), new Vector4(ahead, (int)tier, spark ? 1 : 0, 0));
                     }
                 }
             }
@@ -341,7 +412,7 @@ namespace Why.Frontier
             for (int i = 0; i < from.Length; i++) ways[i] = new Vector4(1, 1, 0, 0);
             NameStraits();
             FrontierCards.Register("strait", StraitCard);
-            Debug.Log($"[Why] FrontierTradeLayer: {count} ships on {roads.Rows} ways, {names.Count} straits");
+            Debug.Log($"[Why] FrontierTradeLayer: {count} ships and sparks on {roads.Rows} ways, {names.Count} straits");
         }
 
         // ---------------------------------------------------------------- the straits
@@ -359,7 +430,7 @@ namespace Why.Frontier
         /// <summary>Halfway between them a name that stands on another side from afar goes over to it.</summary>
         const float TurnsAt = 0.5f * (NearFrom + FarFrom);
 
-        float farShown = -1;
+        float farShown = -1, named = 1;
 
         void NameStraits()
         {
@@ -371,7 +442,7 @@ namespace Why.Frontier
                 Name(s, new Vector2(off.x, off.y), 1.2f, Turns(off) ? TurnsAt : 16);
                 if (Turns(off)) Name(s, new Vector2(off.z, off.w), TurnsAt, 16);
                 Pick pick = new Pick { Kind = "strait", Name = s.name, Zone = -1, Tile = s.tile, U = s.u, V = s.v, Steps = 0, Data = s };
-                FrontierPicks.Add(this, pick, 26, 0.4f, 16, () => own > 0.5f);
+                FrontierPicks.Add(this, pick, 26, 0.4f, 16, () => whole > 0.5f);
                 picks.Add(pick);
             }
 
@@ -379,16 +450,22 @@ namespace Why.Frontier
             FrontierSearchables.Register("strait", () => picks);
         }
 
+        /// <summary>Behind the names: a road that runs under one is not to be read through it.</summary>
+        static readonly Color Covers = FrontierPowerLayer.Behind.WithAlpha(0.9f);
+
         void Name(PowerFacts.Strait s, Vector2 off, float from, float to)
         {
             LabelSpec label = new LabelSpec
             {
-                Text = Says(s, Said(s)), Role = LabelRole.Name, Color = FrontierLaw.Attention, Plate = FrontierPowerLayer.Behind, PixelOffset = off,
+                Text = Says(s, Said(s)), Role = LabelRole.Name, Color = GraphStyle.Text, Plate = Covers, PixelOffset = off,
                 Align = off.x > 0 ? TMPro.TextAlignmentOptions.Left : TMPro.TextAlignmentOptions.Right, Priority = 7.5f
             };
-            FrontierLabels.Add(this, label, s.tile, s.u, s.v, 0, 0, from, to, () => own > 0.5f && FrontierRoot.True < 0.3f);
+            FrontierLabels.Add(this, label, s.tile, s.u, s.v, 0, 0, from, to, () => whole > 0.5f && Room);
             names.Add((s, label, Said(s)));
         }
+
+        /// <summary>From afar the names stand where there is water beside today's lands; among the lands of earlier years only from near.</summary>
+        bool Room => farShown < 0.5f || FrontierRoot.Year > 2012;
 
         /// <summary>The name stands on one side of its strait from near and on the other from afar.</summary>
         static bool Turns(Vector4 beside) => beside.x * beside.z < 0;
@@ -403,23 +480,30 @@ namespace Why.Frontier
             return k;
         }
 
+        /// <summary>What a sentence about a strait speaks of: ships carry matter most, only chips are a matter of mind as well.</summary>
+        static Tier Deals(string says)
+        {
+            Vector3 chips = FrontierTiers.Now.Goods("chips");
+            return says.Contains("chips") ? FrontierTiers.Most(chips.x, chips.y, chips.z) : Tier.Matter;
+        }
+
         /// <summary>A strait's name, and its number in the years for which there is one.</summary>
         static string Says(PowerFacts.Strait s, int k) =>
-            (string)s.says[k][1] is { Length: > 0 } number ? $"{s.name}\n<size=88%><color=#{ColorUtility.ToHtmlStringRGB(GoodsText)}>{number}</color></size>" : s.name;
+            k >= 0 && (string)s.says[k][1] is { Length: > 0 } number ? $"{s.name}\n<size=88%><color=#{ColorUtility.ToHtmlStringRGB(FrontierTiers.Word(Deals(number)))}>{number}</color></size>" : s.name;
 
         Card StraitCard(Pick pick)
         {
             if (!(pick.Data is PowerFacts.Strait s)) return null;
-            Card card = new Card { Title = s.name, Subtitle = "A narrow place on the sea", Text = s.text, Accent = Goods };
+            Card card = new Card { Title = s.name, Subtitle = "A narrow place on the sea", Text = s.text, Accent = FrontierTiers.Color(Tier.Matter) };
             string source = "";
             foreach (PowerFacts.Line l in s.rows)
             {
-                card.Row(l.label, l.value, l.share, Goods);
+                card.Row(l.label, l.value, l.share, FrontierTiers.Color(Deals(l.label)));
                 string who = l.of.source.Split(',')[0];
                 if (!source.Contains(who)) source += (source.Length > 0 ? "; " : "") + $"{who}, {l.of.when.Split('-')[0]}";
             }
 
-            card.Source = source + ". Which way a ship takes is assumed.";
+            card.Source = source + ". Which way a ship takes, and what is on it, is assumed from what the lands trade.";
             return card;
         }
 
@@ -427,9 +511,11 @@ namespace Why.Frontier
 
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
-            if (!FrontierRoot.Ready || shipRenderer == null || FrontierRoot.Presence <= 0) return;
-            FrontierState.Ease(ref own, FrontierState.Lens == Lens.Power);
-            float full = Mathf.SmoothStep(0, 1, own) * (1 - FrontierRoot.True);
+            if (!FrontierRoot.Ready || shipRenderer == null || FrontierRoot.Away) return;
+            // its ways lie between the lands as they are by power
+            FrontierState.Ease(ref own, FrontierState.Lens == Lens.Power && FrontierRoot.Measure == Measure.Power);
+            // closer in, and only where the lands lie as they have been: which roads there will be nobody knows
+            float full = whole = Mathf.SmoothStep(0, 1, own) * (1 - FrontierRoot.True) * FrontierRoot.Between * FrontierRoot.Firm;
             shipRenderer.enabled = full > 0.002f;
             if (!shipRenderer.enabled) return;
             roads.Refresh();
@@ -452,14 +538,16 @@ namespace Why.Frontier
             bool moved = far != farShown;
             farShown = far;
             sailed += GraphTime.Delta * FrontierPowerLayer.Pace(1.6f);
-            material.SetVector(ShowId, new Vector4(full, Mathf.InverseLerp(14, 12, FrontierRoot.Distance) * Mathf.InverseLerp(1f, 1.5f, FrontierRoot.Distance), far, sailed));
+            named = Mathf.MoveTowards(named, Room ? 1 : 0, 3 * GraphTime.Delta);
+            material.SetVector(ShowId, new Vector4(full, named * Mathf.InverseLerp(14, 12, FrontierRoot.Distance) * Mathf.InverseLerp(1f, 1.5f, FrontierRoot.Distance), far, sailed));
             // their rings float
             foreach (Pick p in picks) p.Steps = FrontierRoot.Sea;
             if (moved) ctx.Labels.MarkDirty();
             for (int i = 0; i < names.Count; i++)
             {
                 (PowerFacts.Strait s, LabelSpec label, int said) = names[i];
-                int now = Said(s);
+                // among all lands the ring and its name, closer what goes on there
+                int now = far > 0.5f && !FrontierWalk.Running ? -1 : Said(s);
                 if (moved)
                 {
                     Vector4 b = Beside(s);

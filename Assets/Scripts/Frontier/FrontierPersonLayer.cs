@@ -71,6 +71,9 @@ namespace Why.Frontier
         /// <summary>The same for each of the five wants and fears.</summary>
         public readonly float[] Wants = new float[5], Fears = new float[5];
 
+        /// <summary>The tier most of the money for each want and against each fear is spent on.</summary>
+        public readonly Tier[] WantTiers = new Tier[5], FearTiers = new Tier[5];
+
         /// <summary>They earn nothing themselves: this is what their family spends on them.</summary>
         public bool Family;
 
@@ -110,6 +113,7 @@ namespace Why.Frontier
 
             d.Stay = !float.IsNaN(p.Keeps) ? p.Keeps : d.Family ? 0 : Mathf.Clamp(Saved(p, f.saving, 100 * place) / 100, -0.25f, 0.6f);
             float spent = 1 - Mathf.Max(0, d.Stay);
+            Vector2[] buys = new Vector2[10];
             for (int s = 0; s < share.Length; s++)
             {
                 PersonFacts.Spending b = f.kinds[s];
@@ -119,8 +123,11 @@ namespace Why.Frontier
                 float part = share[s] / sum * spent;
                 for (int n = 0; n < 5; n++)
                 {
-                    d.Wants[n] += part * (1 - fear) * b.wants[n];
-                    d.Fears[n] += part * fear * b.fears[n];
+                    float want = part * (1 - fear) * b.wants[n], run = part * fear * b.fears[n];
+                    d.Wants[n] += want;
+                    d.Fears[n] += run;
+                    buys[n] += want * FrontierTiers.Now.Motive(s, n);
+                    buys[5 + n] += run * FrontierTiers.Now.Motive(s, 5 + n);
                 }
             }
 
@@ -128,6 +135,8 @@ namespace Why.Frontier
             {
                 d.Want += d.Wants[n];
                 d.Fear += d.Fears[n];
+                d.WantTiers[n] = Mostly(buys[n], d.Wants[n]);
+                d.FearTiers[n] = Mostly(buys[5 + n], d.Fears[n]);
             }
 
             if (float.IsNaN(p.Fears)) return d;
@@ -142,6 +151,30 @@ namespace Why.Frontier
             d.Fear = away;
             d.Want = toward;
             return d;
+        }
+
+        static Tier Mostly(Vector2 of, float all) => FrontierTiers.Most(of.x / Mathf.Max(1e-6f, all), of.y / Mathf.Max(1e-6f, all), 1 - (of.x + of.y) / Mathf.Max(1e-6f, all));
+
+        /// <summary>Which of the five gets most.</summary>
+        public static int Largest(float[] money)
+        {
+            int most = 0;
+            for (int n = 1; n < money.Length; n++) most = money[n] > money[most] ? n : most;
+            return most;
+        }
+
+        /// <summary>The largest of the three tiers of a river, by the money in it.</summary>
+        public static Tier Most(float[] money, Tier[] tiers)
+        {
+            float[] sum = new float[3];
+            float all = 1e-6f;
+            for (int n = 0; n < 5; n++)
+            {
+                sum[(int)tiers[n]] += money[n];
+                all += money[n];
+            }
+
+            return FrontierTiers.Most(sum[0] / all, sum[1] / all, sum[2] / all);
         }
 
         static float Saved(FrontierPerson p, PersonFacts.Saving s, float percentile)
@@ -451,7 +484,7 @@ namespace Why.Frontier
 
         /// <summary>
         /// Where things stand on the screen, in shares of it from the top left: the person, the part free of panels and the height of
-        /// the star. Where the wants open, in shares of the room right of and above the person. How far below them the ice river ends,
+        /// the star. Where the wants open, in shares of the room right of and above the person. How far below them the river from fear ends,
         /// in shares of <see cref="Size"/>. And how far away the camera is, as the scene is composed and closer in.
         /// </summary>
         public struct Frame
@@ -611,9 +644,10 @@ namespace Why.Frontier
     }
 
     /// <summary>
-    /// One person, close up: whoever is picked stands out of the crowd as a human being. From their feet two rivers run, rose
-    /// uphill to what they want, ice downhill to a wall against what they fear, each as wide as the money that goes there; what
-    /// stays settles in gold under their feet. Round them stand their people (<see cref="FrontierTribe"/>).
+    /// One person, close up: whoever is picked stands out of the crowd as a human being. From their feet two rivers run: one
+    /// uphill, open and loose, to what they want, one downhill, dense and close, to a wall against what they fear, each as wide as the money that
+    /// goes there and in the colours of what it buys (<see cref="FrontierTiers"/>); what stays settles as roots under their feet, gold only
+    /// above a million dollars. Round them stand their people (<see cref="FrontierTribe"/>).
     ///
     /// Everything is built in patches of ground round their feet when somebody is picked: placed on the screen as the view that
     /// flies in will see it, then laid on the ground there, so it reads at once and holds when the camera moves on.
@@ -691,7 +725,7 @@ namespace Why.Frontier
             public float Span;
         }
 
-        readonly Way trunk = new Way(), ice = new Way(), thread = new Way();
+        readonly Way trunk = new Way(), lower = new Way(), thread = new Way();
         readonly Way[] strands = new Way[Five];
         readonly Vector2[] flowers = new Vector2[Five], tips = new Vector2[Five];
         readonly float[] bloom = new float[Five];
@@ -701,7 +735,7 @@ namespace Why.Frontier
         Vector3 crown;                                      // and over the wall, where the names of the fears stand
         float wallEnd;                                      // where the wall's near end is on the screen
         readonly Crowding room = new Crowding();
-        float roseHalf, iceHalf;
+        float trunkHalf, lowHalf;
         FrontierTribe tribe;
 
         public override IEnumerable<string> RequiredTexts => new[] { DataPath };
@@ -838,7 +872,7 @@ namespace Why.Frontier
         {
             int old = origin.Age + Mathf.RoundToInt(land.Year - since), stage = Stage(old);
             if (old < 0 || old > 95) return null;
-            FrontierPerson.Cell(land, new Vector2(origin.U, origin.V) * land.Grow(origin.Tile), out int x, out int y);
+            FrontierPerson.Cell(land, origin.Tile, new Vector2(origin.U, origin.V) * land.Grow(origin.Tile), out int x, out int y);
             FrontierPerson p = FrontierPerson.At(land, origin.Tile, x, y);
             for (int k = 0; stage > 1 && k < 200 && lives[stage] == null; k++)
             {
@@ -881,14 +915,20 @@ namespace Why.Frontier
         /// <summary>The lands grow and drift from year to year: the camera goes along with the ground the person stands on, and once the year rests the scene is built anew there.</summary>
         void Follow(CameraRig rig)
         {
-            if (pick == null || land.Year == stoodYear) return;
+            if (pick == null) return;
             Vector3 now = Stand();
+            if (land.Year == stoodYear)
+            {
+                stood = now;   // the lands draw together and apart round a camera that comes and goes
+                return;
+            }
+
             if (pick.Kind == "person" && (aimed || !rig.Flying) && FrontierRoot.Distance < Gone && Here() > 0)
             {
                 // a flight of ours ends here, and goes on once the year rests: the land would drift away under it
                 CameraPose p = rig.Pose;
                 bool rests = p.Target == flownTo;
-                p.Target += FrontierRoot.ToWorld(now) - FrontierRoot.ToWorld(stood);
+                p.Target += FrontierRoot.ToWorld(now) - FrontierRoot.ToWorld(stood) - FrontierRoot.Carried;
                 rig.SetPose(p);
                 glided = 1;
                 if (rests) flownTo = p.Target;
@@ -933,6 +973,8 @@ namespace Why.Frontier
         void AmongPeople(bool building)
         {
             if (building) steep = new Vector3(land.Lift, FrontierLaw.GroundEnd, FrontierLaw.DebtDepth);
+            if (building) FrontierRoot.Pretend(pick != null ? pick.Tile : who.Tile, 0.5f * Whole);
+            else FrontierRoot.Restore();
             Vector3 to = building ? new Vector3(0.34f, 4.3f, 1) : steep;
             land.Lift = to.x;
             FrontierLaw.GroundEnd = to.y;
@@ -1008,6 +1050,7 @@ namespace Why.Frontier
             if (!on || step > 0) return;
             age += GraphTime.Delta;
             place = Feet();
+            root.localScale = Vector3.one * land.Side(who.Tile);
             root.localPosition = place + (FrontierRoot.ToFrontier(rig.Cam.transform.position) - place).normalized * (PersonGround.Before * land.PersonSide);
             Lens lens = FrontierState.Lens;
             FrontierState.Ease(ref money, lens == Lens.People || lens == Lens.Money, 0.3f);
@@ -1050,7 +1093,7 @@ namespace Why.Frontier
                 if (who == null)
                 {
                     // not born yet, or gone: whoever stands there then
-                    FrontierPerson.Cell(land, new Vector2(origin.U, origin.V) * land.Grow(origin.Tile), out int x, out int y);
+                    FrontierPerson.Cell(land, origin.Tile, new Vector2(origin.U, origin.V) * land.Grow(origin.Tile), out int x, out int y);
                     who = FrontierPerson.At(land, origin.Tile, x, y);
                     pick = FrontierPointer.Of(who);
                 }
@@ -1098,7 +1141,7 @@ namespace Why.Frontier
             Rivers();
             Wall();
             Blossoms();
-            Gold();
+            Rooting();
             Labels();
             bed.Build();
             haze.Build();
@@ -1131,8 +1174,11 @@ namespace Why.Frontier
         /// <summary>All of the scene is there to be read and pointed at.</summary>
         bool Open => shown * calm > 0.6f;
 
-        /// <summary>In patches: Why/Line and Why/Packets fold up strokes less than a thousandth of a unit before the eye.</summary>
-        float Fold => 0.001f / root.lossyScale.x;
+        /// <summary>
+        /// In patches: Why/Line and Why/Packets fold up strokes less than a thousandth of a unit before the eye. The patch is the one among
+        /// people: while a scene is composed the root still has the size it had in the land of whoever was looked at before.
+        /// </summary>
+        float Fold => 0.001f / (land.PersonSide * FrontierRoot.Transform.lossyScale.x);
 
         /// <summary>So many times as far from the eye things are placed, that they do not fade when the camera comes closer in.</summary>
         internal const float Clear = 1.4f;
@@ -1225,8 +1271,8 @@ namespace Why.Frontier
                     for (int j = 1; j < Steps; j++) score -= 0.12f * Mathf.Max(0, (strands[i].At[j] - strands[i].At[j - 1]).magnitude - 2);
                 }
 
-                for (int j = 1; j < Steps; j++) score -= 0.2f * Mathf.Max(0, (ice.At[j] - ice.At[j - 1]).magnitude - 2);
-                Vector2 last = ice.At[Steps - 1];
+                for (int j = 1; j < Steps; j++) score -= 0.2f * Mathf.Max(0, (lower.At[j] - lower.At[j - 1]).magnitude - 2);
+                Vector2 last = lower.At[Steps - 1];
                 return score - 1.1f * Mathf.Clamp(ground.At(last.x, last.y) / 8, -1, 1) + 0.8f * Mathf.Clamp01((view.Me.x - view.OnScreen(ground.On(last)).x) / (0.2f * Screen.width));
             }
         }
@@ -1343,8 +1389,8 @@ namespace Why.Frontier
         {
             // both rivers are drawn to one scale; a richer day is a wider river, gently
             float wide = 0.86f * Mathf.Pow(Mathf.Max(0.5f, (float)day.Dollars) / 50f, 0.2f), all = Mathf.Max(0.05f, day.Want + day.Fear);
-            roseHalf = wide * day.Want / all;
-            iceHalf = wide * day.Fear / all;
+            trunkHalf = wide * day.Want / all;
+            lowHalf = wide * day.Fear / all;
             PersonView.Frame f = PersonView.Room;
             float h = f.Size, wideRoom = f.Right * Screen.width - view.Me.x - 0.045f * h, highRoom = view.Me.y - f.Top * Screen.height - 0.05f * h;
             Vector2 middle = Vector2.zero;
@@ -1361,21 +1407,21 @@ namespace Why.Frontier
             Vector2 b = view.Me + new Vector2(0.40f * reach, 0.05f * reach), c = fork - (way.normalized + 0.55f * Vector2.down).normalized * (0.24f * reach);
             Vector2 side = new Vector2(-way.y, way.x) / Mathf.Max(1, reach);
             Lay(trunk, s => Bend(view.Me, b, c, fork, s) + side * (sway * Mathf.Sin(Mathf.PI * s) * Mathf.Sin(9.5f * s + 0.6f)));
-            Widen(trunk, 2.1f * roseHalf + 0.1f, final);
+            Widen(trunk, 2.1f * trunkHalf + 0.1f, final);
 
             float room = view.Me.x - f.Left * Screen.width;
             Vector2 mouth = view.Me + new Vector2(-0.66f * room, f.Mouth * h);
             view.Near(mouth, 24, Clear * Fold, out Vector2 end);
             Vector2 p = Vector2.Lerp(view.Me, end, 0.36f) + new Vector2(0, -0.012f * h), q = Vector2.Lerp(view.Me, end, 0.70f) + new Vector2(0, 0.004f * h);
-            Lay(ice, s => Bend(view.Me, p, q, end, s) + new Vector2(0, 0.0065f * h * Mathf.Sin(Mathf.PI * s) * Mathf.Sin(10.5f * s + 2.1f)));
-            Widen(ice, 2.9f * iceHalf + 0.1f, final);
+            Lay(lower, s => Bend(view.Me, p, q, end, s) + new Vector2(0, 0.0065f * h * Mathf.Sin(Mathf.PI * s) * Mathf.Sin(10.5f * s + 2.1f)));
+            Widen(lower, 2.9f * lowHalf + 0.1f, final);
 
             float edge = -1, sum = Mathf.Max(1e-4f, day.Want);
             for (int i = 0; i < Five; i++)
             {
                 float part = day.Wants[i] / sum;
-                Strand(i, (edge + part) * roseHalf);
-                Widen(strands[i], 3.2f * part * roseHalf + 0.25f, final);
+                Strand(i, (edge + part) * trunkHalf);
+                Widen(strands[i], 3.2f * part * trunkHalf + 0.25f, final);
                 edge += 2 * part;
             }
         }
@@ -1458,7 +1504,7 @@ namespace Why.Frontier
         void Floor()
         {
             const int rings = 46, spokes = 120;
-            Color tint = Tint(land.Steps(who.Zone, who.Rank)), own = new Color(0.060f, 0.085f, 0.200f);
+            Color tint = Tint(land.Steps(who.Zone, who.Rank)), own = new Color(0.075f, 0.085f, 0.115f);
             Vector3 sun = new Vector3(-0.62f, 0.52f, -0.38f).normalized, lamp = new Vector3(0, 3.2f, 0);
             for (int j = 0; j <= rings; j++)
             {
@@ -1480,13 +1526,11 @@ namespace Why.Frontier
         static Color Tint(float h)
         {
             float S(float a, float b) => Mathf.SmoothStep(0, 1, Mathf.InverseLerp(a, b, h));
-            Color c = Color.Lerp(new Color(0.004f, 0.008f, 0.020f), new Color(0.006f, 0.015f, 0.050f), S(-0.2f, 0.7f));
-            c = Color.Lerp(c, new Color(0.011f, 0.030f, 0.105f), S(0.6f, 1.7f));
-            c = Color.Lerp(c, new Color(0.030f, 0.056f, 0.150f), S(1.7f, 2.5f));
-            c = Color.Lerp(c, new Color(0.070f, 0.062f, 0.096f), S(2.45f, 2.95f));
-            c = Color.Lerp(c, new Color(0.180f, 0.112f, 0.040f), S(2.9f, 3.5f));
-            // quieter than the land itself, and never far from the blue of the night: the light belongs to the people and their rivers
-            return 0.42f * Color.Lerp(c, new Color(0.008f, 0.022f, 0.078f), 0.5f);
+            Color c = Color.Lerp(new Color(0.004f, 0.005f, 0.010f), new Color(0.007f, 0.009f, 0.018f), S(-0.2f, 1.2f));
+            c = Color.Lerp(c, new Color(0.021f, 0.026f, 0.044f), S(1.2f, 2.9f));
+            c = Color.Lerp(c, new Color(0.130f, 0.080f, 0.028f), S(2.95f, 3.35f));
+            // quieter than the land itself, and never far from the night: the light belongs to the people and their rivers
+            return 0.6f * Color.Lerp(c, new Color(0.012f, 0.015f, 0.026f), 0.5f);
         }
 
         /// <summary>A corner whose light may be far below or above what eight bits hold.</summary>
@@ -1584,20 +1628,20 @@ namespace Why.Frontier
 
         static readonly float[] Profile = { -1f, -0.7f, -0.38f, 0f, 0.38f, 0.7f, 1f }, Swell = { 0f, 0.14f, 0.6f, 1f, 0.6f, 0.14f, 0f };
 
-        const float RoseStarts = 0.5f, IceStarts = 0.45f, RiverSeconds = 1.5f;
+        const float TrunkStarts = 0.5f, LowerStarts = 0.45f, RiverSeconds = 1.5f;
 
-        /// <summary>Ice as light on dark ground: the law's colour, a little of the people's blue in it where it is faint, or it turns green.</summary>
-        static Color Cold(float faint = 0) => Color.Lerp(FrontierTribe.Lit(FrontierLaw.Fear, 0.16f), FrontierLaw.People, 0.12f + 0.45f * faint);
+        /// <summary>A light with no hue: what is neither matter, life nor mind.</summary>
+        static Color Plain(float white = 0) => FrontierTribe.Lit(FrontierLaw.People, white);
 
-        /// <summary>A soft band along a way: brightest in the middle, nothing at its edge.</summary>
-        void Band(LightMesh m, Way way, Func<float, float> half, Color c, float alpha, float above, Func<float, float> when, Func<float, float> fade)
+        /// <summary>A soft band along a way, or beside its middle: brightest inside, nothing at its edge.</summary>
+        void Band(LightMesh m, Way way, Func<float, float> half, Color c, float alpha, float above, Func<float, float> when, Func<float, float> fade, Func<float, float> beside = null)
         {
             for (int i = 0; i < Steps; i++)
             {
-                float s = i / (Steps - 1f);
+                float s = i / (Steps - 1f), middle = beside == null ? 0 : beside(s);
                 for (int k = 0; k < Profile.Length; k++)
                 {
-                    Paint(m, ground.On(Along(way, i, Profile[k] * half(s)), above), c, alpha * Swell[k] * fade(s), when(s));
+                    Paint(m, ground.On(Along(way, i, middle + Profile[k] * half(s)), above), c, alpha * Swell[k] * fade(s), when(s));
                     if (i > 0 && k > 0) Join(m, Profile.Length);
                 }
             }
@@ -1628,36 +1672,45 @@ namespace Why.Frontier
         void Rivers()
         {
             const float speed = 2f;
-            Color rose = FrontierTribe.Lit(FrontierLaw.Desire), cold = Cold();
-            Func<float, float> iceWide = s => iceHalf * Mathf.Lerp(0.1f, 1, Spring(s)) * (1 + 0.7f * Mathf.SmoothStep(0, 1, (s - 0.8f) / 0.2f));
-            Func<float, float> iceWhen = s => IceStarts + RiverSeconds * s;
-            Band(bed, ice, s => 1.7f * iceWide(s), new Color(0.0008f, 0.003f, 0.006f), 0.7f, 0.05f, iceWhen, Run);
-            Band(glow, ice, s => 2.2f * iceHalf + 0.1f, Cold(0.7f) * 0.10f, 1, 0.08f, iceWhen, Run);
-            Band(glow, ice, s => 1.1f * iceWide(s), cold * 0.36f, 1, 0.1f, iceWhen, Run);
-            Band(glow, ice, s => 0.34f * iceWide(s), Color.Lerp(cold, Color.white, 0.45f) * 0.5f, 1, 0.11f, iceWhen, Run);
+            Color deep = new Color(0.0008f, 0.0012f, 0.0024f);
+            Func<float, float> lowWide = s => lowHalf * Mathf.Lerp(0.1f, 1, Spring(s)) * (1 + 0.7f * Mathf.SmoothStep(0, 1, (s - 0.8f) / 0.2f));
+            Func<float, float> lowWhen = s => LowerStarts + RiverSeconds * s;
+            Band(bed, lower, s => 1.7f * lowWide(s), deep, 0.7f, 0.05f, lowWhen, Run);
             int from = grains.Vertices;
-            Lanes(ice, iceWide, Mathf.RoundToInt(26 + 40 * iceHalf), cold, speed, iceWhen, 0x11);
-            Together(grains, from, Points(ice));
-            for (int i = 1; i < Steps; i++) Keep(ice.At[i], 1.1f * iceHalf + 0.05f);
+            // away from their fears: one dense body, in it a current for each of the tiers its money buys, as wide as what they spend there
+            float edge = -1;
+            for (int t = 0; t < 3; t++)
+            {
+                float part = 0;
+                for (int n = 0; n < Five; n++) part += (int)day.FearTiers[n] == t ? day.Fears[n] / Mathf.Max(1e-4f, day.Fear) : 0;
+                if (part <= 0) continue;
+                float at = edge + part;
+                edge += 2 * part;
+                Color c = FrontierTribe.Wears((Tier)t);
+                Func<float, float> own = s => part * lowWide(s), beside = s => at * lowWide(s);
+                Band(glow, lower, s => 1.05f * own(s), c * 0.42f, 1, 0.1f, lowWhen, Run, beside);
+                Band(glow, lower, s => 0.42f * own(s), Color.Lerp(c, Color.white, 0.12f) * 0.5f, 1, 0.11f, lowWhen, Run, beside);
+                Lanes(lower, s => 0.86f * own(s), Mathf.RoundToInt(part * (26 + 40 * lowHalf)), c, speed, lowWhen, 0x11 + 0x40 * (uint)t, 1, beside);
+            }
 
-            // rose: strands side by side that part, one to each thing they want
+            Together(grains, from, Points(lower));
+            for (int i = 1; i < Steps; i++) Keep(lower.At[i], 1.1f * lowHalf + 0.05f);
+
+            // toward their wants: strands side by side that part, one to each thing they want
             float sum = Mathf.Max(1e-4f, day.Want);
-            Func<float, float> first = s => RoseStarts + RiverSeconds * 0.55f * s, whole = s => Spring(s) * (1 - Mathf.SmoothStep(0, 1, (s - 0.45f) / 0.55f)), broad = s => 1.15f * roseHalf * Mathf.Lerp(0.1f, 1, Spring(s));
-            Band(bed, trunk, s => 1.7f * roseHalf, new Color(0.006f, 0.0008f, 0.002f), 0.7f, 0.05f, first, whole);
-            Band(glow, trunk, s => 2.1f * roseHalf + 0.1f, rose * 0.12f, 1, 0.08f, first, whole);
-            Band(glow, trunk, broad, rose * 0.42f, 1, 0.1f, first, whole);
-            Band(glow, trunk, s => 0.36f * broad(s), Color.Lerp(rose, Color.white, 0.3f) * 0.4f, 1, 0.11f, first, whole);
+            Func<float, float> first = s => TrunkStarts + RiverSeconds * 0.55f * s, whole = s => Spring(s) * (1 - Mathf.SmoothStep(0, 1, (s - 0.45f) / 0.55f));
+            Band(bed, trunk, s => 1.7f * trunkHalf, deep, 0.7f, 0.05f, first, whole);
             for (int i = 0; i < Five; i++)
             {
-                float half = roseHalf * day.Wants[i] / sum, over = 0.004f * i;
+                Color c = FrontierTribe.Wears(day.WantTiers[i]);
+                float half = trunkHalf * day.Wants[i] / sum, over = 0.004f * i;
                 Func<float, float> wide = s => (half * Mathf.Lerp(0.1f, 1, Spring(s)) + 0.045f * Spring(s)) * (1 + 0.3f * Mathf.SmoothStep(0, 1, (s - 0.45f) / 0.4f));
-                Func<float, float> when = s => RoseStarts + RiverSeconds * 1.1f * s, parted = s => Run(s) * Mathf.SmoothStep(0, 1, (s - 0.28f) / 0.24f);
-                Func<float, float> mixed = s => wide(s) * (1 + 0.7f * (1 - Mathf.SmoothStep(0, 1, (s - 0.3f) / 0.2f)));   // side by side they are one
-                Band(glow, strands[i], s => 2.4f * wide(s) + 0.1f, rose * 0.11f, 1, 0.08f + over, when, parted);
-                Band(glow, strands[i], s => 1.1f * wide(s), rose * 0.40f, 1, 0.1f + over, when, parted);
-                Band(glow, strands[i], s => 0.4f * wide(s), Color.Lerp(rose, Color.white, 0.3f) * 0.32f, 1, 0.11f + over, when, parted);
+                Func<float, float> when = s => TrunkStarts + RiverSeconds * 1.1f * s, parted = s => Run(s) * Mathf.SmoothStep(0, 1, (s - 0.28f) / 0.24f);
+                Band(glow, strands[i], s => 2.4f * wide(s) + 0.1f, c * 0.10f, 1, 0.08f + over, when, parted);
+                Band(glow, strands[i], s => 1.05f * wide(s), c * 0.40f, 1, 0.1f + over, when, Run);
+                Band(glow, strands[i], s => 0.4f * wide(s), Color.Lerp(c, Color.white, 0.12f) * 0.32f, 1, 0.11f + over, when, Run);
                 from = grains.Vertices;
-                Lanes(strands[i], mixed, Mathf.RoundToInt(4 + 58 * half), rose, speed * 0.9f, when, 0x21 + (uint)i);
+                Lanes(strands[i], wide, Mathf.RoundToInt(4 + 58 * half), c, speed * 0.9f, when, 0x21 + (uint)i);
                 Together(grains, from, Points(strands[i]));
                 for (int k = 1; k < Steps; k++) Keep(strands[i].At[k], half + 0.12f);
             }
@@ -1671,8 +1724,8 @@ namespace Why.Frontier
             return at;
         }
 
-        /// <summary>Grains of money along a way: many lanes that wander across it, thickest in the middle.</summary>
-        void Lanes(Way way, Func<float, float> half, int count, Color c, float speed, Func<float, float> when, uint seed, float grain = 1)
+        /// <summary>Grains of money along a way, or beside its middle: many lanes that wander across it, thickest inside.</summary>
+        void Lanes(Way way, Func<float, float> half, int count, Color c, float speed, Func<float, float> when, uint seed, float grain = 1, Func<float, float> beside = null)
         {
             count = Mathf.Max(3, Mathf.RoundToInt(count * many));
             for (int l = 0; l < count; l++)
@@ -1680,11 +1733,11 @@ namespace Why.Frontier
                 float H(uint k) => FrontierLand.Hash(l, (int)seed, 500u + k);
                 float q = (H(0) + H(1) + H(2)) / 1.5f - 1, swing = 0.16f + 0.2f * H(3), turn = 6.28f * H(4), waves = 5 + 7 * H(5);
                 float size = grain * (0.04f + 0.055f * H(6) * H(6)), power = 0.7f + 2f * H(7) * H(7) * H(7), own = speed * (0.85f + 0.3f * H(9));
-                Color32 ink = Color.Lerp(c, Color.white, 0.04f + 0.55f * H(8) * H(8) * (1 - Mathf.Abs(q)));
+                Color32 ink = Color.Lerp(c, Color.white, 0.02f + 0.3f * H(8) * H(8) * (1 - Mathf.Abs(q)));
                 ink.a = (byte)(255 * Mathf.Lerp(0.95f, 0.4f, Mathf.Abs(q)));
                 for (int i = 0; i < Steps; i++)
                 {
-                    float s = i / (Steps - 1f), off = Mathf.Clamp(q + swing * Mathf.Sin(waves * s + turn), -1.2f, 1.2f) * half(s);
+                    float s = i / (Steps - 1f), off = Mathf.Clamp(q + swing * Mathf.Sin(waves * s + turn), -1.2f, 1.2f) * half(s) + (beside == null ? 0 : beside(s));
                     grains.Point(ground.On(Along(way, i, off), 0.14f), size, 0.6f, ink, power, when(s));
                 }
 
@@ -1703,21 +1756,21 @@ namespace Why.Frontier
         void Blossoms()
         {
             float rich = Mathf.Clamp(Mathf.Pow((float)day.Dollars * day.Want / 50, 0.12f), 0.75f, 1.25f), sum = Mathf.Max(0.02f, day.Want);
-            Color32 edge = FrontierTribe.Lit(FrontierLaw.Desire, 0.30f), petal = FrontierTribe.Lit(FrontierLaw.Desire), dust = FrontierTribe.Lit(FrontierLaw.Desire, 0.35f);
-            Color32 heart = Color.Lerp(FrontierLaw.Capital.linear, Color.white, 0.45f);
             // open to the view and to the sky
             Vector3 face = (0.72f * -view.Ahead + 0.7f * Vector3.up).normalized, b = Vector3.Cross(face, view.Across);
             if (b.y < 0) b = -b;
             for (int i = 0; i < Five; i++)
             {
-                float when = RoseStarts + RiverSeconds * 1.05f + 0.08f * i;
+                Tier t5 = day.WantTiers[i];
+                Color32 edge = FrontierTribe.Wears(t5, 0.18f), petal = FrontierTribe.Wears(t5), dust = FrontierTribe.Wears(t5, 0.22f), heart = FrontierTribe.Wears(t5, 0.6f);
+                float when = TrunkStarts + RiverSeconds * 1.05f + 0.08f * i;
                 Vector3 foot = ground.On(flowers[i], 0.1f);
                 // so much nearer to the eye it is clear of the rock beside it
                 foot = Vector3.MoveTowards(foot, view.Eye, Mathf.Clamp(1.3f * Rock(i) - 1.5f, 0, 10));
                 // the same money is the same area wherever it stands
                 float size = bloom[i] = Mathf.Max(0.0085f, 0.054f * rich * Mathf.Sqrt(day.Wants[i] / sum)) * PersonView.Room.Size / view.Pixels(foot);
                 Vector3 c = marks[i] = foot + view.Up * (0.62f * size);
-                Halo(c, 2.3f * size, FrontierTribe.Lit(FrontierLaw.Desire) * 0.22f, when);
+                Halo(c, 2.3f * size, FrontierTribe.Wears(t5) * 0.2f, when);
                 Halo(c, 0.5f * size, (Color)heart * 0.7f, when);
                 float round = 1.15f * size * view.Pixels(c);
                 room.Disc(view.OnScreen(c), round, round);
@@ -1773,17 +1826,17 @@ namespace Why.Frontier
         }
 
         /// <summary>
-        /// The one end of the ice river: a low wall round its mouth, five courses of stone, one against each fear, as thick as what
-        /// is paid against it. Its ends are stepped, its inside is lit by the river.
+        /// The one end of the river that runs from their fears: a low wall round its mouth, five courses of stone, one against each fear, as
+        /// thick as what is paid against it and in the colour of what that buys. Its ends are stepped, its inside is lit by the river.
         /// </summary>
         void Wall()
         {
-            Vector3 end = ground.On(ice.At[Steps - 1], -0.15f);
+            Vector3 end = ground.On(lower.At[Steps - 1], -0.15f);
             // as large on the screen wherever it stands
             float size = Mathf.Clamp(1.25f * view.Pixels(ground.On(Vector2.zero)) / view.Pixels(end), 0.7f, 1.5f), radius = 2.6f * size, thick = 0.45f * size;
             const float first = -0.42f, last = 1.72f;
             const int halves = 20;   // half stones
-            float high = Mathf.Lerp(1.2f, 2.3f, who.Temper.Guard) * size, sum = 0, when = IceStarts + RiverSeconds;
+            float high = Mathf.Lerp(1.2f, 2.3f, who.Temper.Guard) * size, sum = 0, when = LowerStarts + RiverSeconds;
             Vector2 right = view.Right, forward = 1.35f * view.Forward, way = -(0.87f * right + 0.5f * forward), back = 0.87f * forward - 0.5f * right;
             Vector2 centre = new Vector2(end.x, end.z) - way * (1.1f * size);
             // it stands level, and so much nearer to the eye that it is clear of the land: in the composed view it looks the same on every slope
@@ -1810,11 +1863,13 @@ namespace Why.Frontier
             for (int c = 0; c < Five; c++) sum += Mathf.Max(0.09f, day.Fears[c] / Mathf.Max(1e-4f, day.Fear));
             for (int c = 0; c < Five; c++) tops[c + 1] = tops[c] + high * Mathf.Max(0.09f, day.Fears[c] / Mathf.Max(1e-4f, day.Fear)) / sum;
 
-            Color cold = Cold(), stone = Cold(0.85f), joint = stone * 0.02f;
+            Color stone = Plain(), joint = stone * 0.02f;
+            Color[] stoneOf = new Color[Five];
+            for (int c = 0; c < Five; c++) stoneOf[c] = Color.Lerp(FrontierTribe.Wears(day.FearTiers[c]), stone, 0.16f);
             // the water rests inside, as it is seen: on a steep slope the ground there lies behind the wall
             Vector2 inside = centre + way * (0.95f * size);
             if (!view.Under(view.OnScreen(new Vector3(inside.x, end.y + 0.15f, inside.y)), out Vector2 rests)) rests = inside;
-            Pool(rests, radius * 0.9f, cold * 0.4f, 0.1f, when - 0.3f, t => (1 - t * t) * (1 - t));
+            Pool(rests, radius * 0.9f, FrontierTribe.Wears(PersonDay.Most(day.Fears, day.FearTiers)) * 0.26f, 0.1f, when - 0.3f, t => (1 - t * t) * (1 - t));
 
             void Quad(Vector3 a, Vector3 b, Vector3 c, Vector3 d, Color low, Color top, float born, float foot = 1)
             {
@@ -1839,18 +1894,19 @@ namespace Why.Frontier
                 for (int c = 0; c < courses; c++)
                 {
                     float low = tops[c], top = tops[c + 1], born = when + 0.13f * c;
+                    Color hue = stoneOf[c];
                     // courses lie across each other: every other stone starts half a stone later
                     bool starts = (k + (c & 1)) % 2 == 0;
                     float grain = 0.75f + 0.5f * FrontierLand.Hash((k + (c & 1)) / 2, c, 43u), l = starts ? Mathf.Lerp(a, b, 0.09f) : a, r = starts ? b : Mathf.Lerp(a, b, 0.91f);
                     // light from the water, less the higher up
-                    Color near = stone * (grain * (hollow ? 0.09f + 0.66f * lamp * Mathf.Exp(-0.7f * low) : 0.05f)), higher = stone * (grain * (hollow ? 0.09f + 0.66f * lamp * Mathf.Exp(-0.7f * top) : 0.07f));
-                    if (Courses(k - 1) <= c) Quad(P(a, 0, low), P(a, thick, low), P(a, thick, top), P(a, 0, top), stone * 0.05f, stone * 0.09f, born);
+                    Color near = hue * (grain * (hollow ? 0.09f + 0.66f * lamp * Mathf.Exp(-0.7f * low) : 0.05f)), higher = hue * (grain * (hollow ? 0.09f + 0.66f * lamp * Mathf.Exp(-0.7f * top) : 0.07f));
+                    if (Courses(k - 1) <= c) Quad(P(a, 0, low), P(a, thick, low), P(a, thick, top), P(a, 0, top), hue * 0.05f, hue * 0.09f, born);
                     Quad(P(a, front, low), P(b, front, low), P(b, front, top), P(a, front, top), joint, joint, born);
                     Quad(P(l, front, low + 0.035f), P(r, front, low + 0.035f), P(r, front, top - 0.02f), P(l, front, top - 0.02f), near, higher, born);
                     if (k == halves / 2) marks[Five + c] = P(mid, 0, 0.5f * (low + top));
                     if (c < courses - 1) continue;
                     Quad(P(a, 0, top), P(b, 0, top), P(b, thick, top), P(a, thick, top), joint, joint, born);
-                    Quad(P(l, 0.02f, top), P(r, 0.02f, top), P(r, thick - 0.05f, top), P(l, thick - 0.05f, top), stone * (0.30f * grain), stone * (0.20f * grain), born);
+                    Quad(P(l, 0.02f, top), P(r, 0.02f, top), P(r, thick - 0.05f, top), P(l, thick - 0.05f, top), hue * (0.30f * grain), hue * (0.20f * grain), born);
                 }
             }
 
@@ -1858,8 +1914,8 @@ namespace Why.Frontier
             for (int k = 0; k < halves; k++)
             {
                 float mid = 0.5f * (Turned(k) + Turned(k + 1)), power = 0.5f + 0.8f * Mathf.Exp(-(mid - 0.4f) * (mid - 0.4f) / 0.8f);
-                things.Point(P(Turned(k), 0, tops[Courses(k)]), 0, 1.3f, Cold(0.1f), power, when + 0.75f);
-                things.Point(P(Turned(k + 1), 0, tops[Courses(k)]), 0, 1.3f, Cold(0.1f), power, when + 0.75f);
+                things.Point(P(Turned(k), 0, tops[Courses(k)]), 0, 1.3f, Plain(0.15f), power, when + 0.75f);
+                things.Point(P(Turned(k + 1), 0, tops[Courses(k)]), 0, 1.3f, Plain(0.15f), power, when + 0.75f);
             }
 
             things.Stroke();
@@ -1884,24 +1940,30 @@ namespace Why.Frontier
             Keep(rests, 0.9f * radius);
         }
 
-        // the gold roots: where each ends below the feet (Frame.Size), and its share of what stays
+        // the roots of what stays: where each ends below the feet (Frame.Size), and its share of what stays
         static readonly Vector2[] Rootlets = { new Vector2(-0.082f, 0.052f), new Vector2(-0.038f, 0.080f), new Vector2(0.003f, 0.094f), new Vector2(0.044f, 0.077f), new Vector2(0.090f, 0.048f) };
         static readonly float[] Rooted = { 0.15f, 0.22f, 0.26f, 0.22f, 0.15f };
+
+        /// <summary>Whether they own what counts as a spike of wealth.</summary>
+        bool Spike => who.Wealth >= FrontierTribe.Million;
 
         static float Swells(float x) => Mathf.Pow(Mathf.Max(0, 1 - x * x), 2);
 
         /// <summary>How far the roots reach: the more stays, the deeper.</summary>
         float Depth => Mathf.Lerp(0.55f, 1.2f, Mathf.Sqrt(Mathf.Clamp01(day.Stay / 0.3f)));
 
-        /// <summary>The light the person stands in, and what stays: gold that runs down into the ground under their feet like roots, and lights it.</summary>
-        void Gold()
+        /// <summary>
+        /// The light the person stands in, and what stays: it runs down into the ground under their feet like roots, and lights it. It is
+        /// gold only for those who own over a million dollars.
+        /// </summary>
+        void Rooting()
         {
-            Color pale = FrontierTribe.Lit(FrontierLaw.People, 0.5f), gilt = FrontierTribe.Lit(FrontierLaw.Capital);
-            Pool(Vector2.zero, 2.9f, FrontierTribe.Lit(FrontierLaw.People, 0.25f) * 0.30f, 0.12f, 0, t => 0.6f * (1 - t) * (1 - t) + 0.6f * Swells((t - 0.62f) / 0.3f));
-            Halo(ground.On(Vector2.zero, 0.52f * Tall), 1.05f * Tall, FrontierTribe.Lit(FrontierLaw.People, 0.22f) * 0.36f, 0, 0.62f);
-            Halo(ground.On(Vector2.zero, 0.60f * Tall), 0.55f * Tall, pale * 0.5f, 0, 0.55f);
+            Color gilt = Spike ? FrontierTribe.Lit(FrontierLaw.Capital) : 0.62f * Plain(0.2f), light = kind == "you" ? Plain(0.4f) : Color.Lerp(FrontierTribe.Wears(who), Plain(), 0.35f);
+            Pool(Vector2.zero, 2.9f, light * 0.30f, 0.12f, 0, t => 0.6f * (1 - t) * (1 - t) + 0.6f * Swells((t - 0.62f) / 0.3f));
+            Halo(ground.On(Vector2.zero, 0.52f * Tall), 1.05f * Tall, light * 0.36f, 0, 0.62f);
+            Halo(ground.On(Vector2.zero, 0.60f * Tall), 0.55f * Tall, Color.Lerp(light, Color.white, 0.4f) * 0.5f, 0, 0.55f);
             if (day.Stay < 0.005f) return;
-            float half = roseHalf / Mathf.Max(0.05f, day.Want) * day.Stay, h = PersonView.Room.Size;
+            float half = trunkHalf / Mathf.Max(0.05f, day.Want) * day.Stay, h = PersonView.Room.Size;
             int from = grains.Vertices;
             for (int r = 0; r < Five; r++)
             {
@@ -1997,12 +2059,12 @@ namespace Why.Frontier
             bool you = kind == "you";
             string wants = $"toward what {(you ? "you" : "they")} want", fears = $"away from what {(you ? "you" : "they")} fear", lifts = $"of each dollar, and lifts {(you ? "you" : "them")}";
             const string none = "nothing stays";
-            string Small(string s, Color c) => $"<size=78%><color=#{ColorUtility.ToHtmlStringRGB(Color.Lerp(c, Color.white, 0.25f))}>{s}</color></size>";
+            string Small(string s) => $"<size=78%><color=#{ColorUtility.ToHtmlStringRGB(FrontierLaw.People)}>{s}</color></size>";
             string About(double share) => $"\u2248{Amount(day.Dollars * share)} a day\n";
-            Word(About(day.Want) + Small(wants, FrontierLaw.Desire), wants.Length, FrontierLaw.Desire, view.Me + (upright ? new Vector2(0.13f, 0.045f) * h : new Vector2(Mathf.Max(0.104f * w, 0.09f * h), -0.004f * h)), TextAlignmentOptions.Left, ready);
-            Word(About(day.Fear) + Small(fears, FrontierLaw.Fear), fears.Length, FrontierLaw.Fear, new Vector2(Mathf.Clamp(wallEnd + 90 * LabelSystem.UiScale, view.Me.x - 0.146f * w, view.Me.x - 0.118f * w), Mathf.Min(foot, view.Me.y + 0.114f * h)), TextAlignmentOptions.Center, ready);
-            if (cents < 1) Word(Small(none, FrontierLaw.Capital), none.Length, FrontierLaw.Capital, view.Me + new Vector2(upright ? 0.06f * w : 0, 0.056f * h), TextAlignmentOptions.Center, ready);
-            else Word($"\u2248{cents}\u00a2 stays\n{Small(lifts, FrontierLaw.Capital)}", lifts.Length, FrontierLaw.Capital, new Vector2(view.Me.x + (upright ? 0.16f * w : 0), Mathf.Min(foot, view.Me.y + (0.040f + 0.094f * Depth) * h)), TextAlignmentOptions.Center, ready);
+            Word(About(day.Want) + Small(wants), wants.Length, view.Me + (upright ? new Vector2(0.13f, 0.045f) * h : new Vector2(Mathf.Max(0.104f * w, 0.09f * h), -0.004f * h)), TextAlignmentOptions.Left, ready);
+            Word(About(day.Fear) + Small(fears), fears.Length, new Vector2(Mathf.Clamp(wallEnd + 90 * LabelSystem.UiScale, view.Me.x - 0.146f * w, view.Me.x - 0.118f * w), Mathf.Min(foot, view.Me.y + 0.114f * h)), TextAlignmentOptions.Center, ready);
+            if (cents < 1) Word(Small(none), none.Length, view.Me + new Vector2(upright ? 0.06f * w : 0, 0.056f * h), TextAlignmentOptions.Center, ready);
+            else Word($"\u2248{cents}\u00a2 stays\n{Small(lifts)}", lifts.Length, new Vector2(view.Me.x + (upright ? 0.16f * w : 0), Mathf.Min(foot, view.Me.y + (0.040f + 0.094f * Depth) * h)), TextAlignmentOptions.Center, ready);
 
             // the ten names: each at the pointer, or close up all of them, where those of the fears stand over their wall as its courses lie in it
             FrontierPicks.Clear(this);
@@ -2033,34 +2095,35 @@ namespace Why.Frontier
                 spots[i].Name = Told(i);
                 spots[i].Data = who;
                 FrontierPicks.Add(this, spots[i], 34, 0, 0.0045f, () => Open && age > 2f);
+                string ink = ColorUtility.ToHtmlStringRGB(Color.Lerp(FrontierTiers.Word(want ? day.WantTiers[i] : day.FearTiers[i - Five]), Color.white, 0.35f)), line = $"<color=#{ink}>{names[i]}</color>";
                 if (!want)
                 {
-                    stones = names[i] + (stones.Length > 0 ? "\n" : "") + stones;
+                    stones = line + (stones.Length > 0 ? "\n" : "") + stones;
                     continue;
                 }
 
                 // the lowest flower is the furthest to the right: its name must not run on under the card; on a phone they stand too close
                 // to each other for names
-                if (!upright) Name(names[i], true, i == 0 ? TextAlignmentOptions.Right : TextAlignmentOptions.Center, marks[i] + view.Up * (1.12f * bloom[i]) + view.Across * (i == 0 ? 1.1f * bloom[i] : 0), 11);
+                if (!upright) Name(line, i == 0 ? TextAlignmentOptions.Right : TextAlignmentOptions.Center, marks[i] + view.Up * (1.12f * bloom[i]) + view.Across * (i == 0 ? 1.1f * bloom[i] : 0), 11);
             }
 
-            Name("<line-height=150%>" + stones, false, TextAlignmentOptions.Center, crown, 2 * NameLine);
+            Name("<line-height=150%>" + stones, TextAlignmentOptions.Center, crown, 2 * NameLine);
         }
 
-        void Name(string text, bool want, TextAlignmentOptions align, Vector3 at, float up)
+        void Name(string text, TextAlignmentOptions align, Vector3 at, float up)
         {
             Add(new LabelSpec
             {
-                Text = text, SizePx = 13, Role = LabelRole.Value, Color = Color.Lerp(want ? FrontierLaw.Desire : FrontierLaw.Fear, Color.white, 0.88f), Align = align,
+                Text = text, SizePx = 13, Role = LabelRole.Value, Color = Color.white, Align = align,
                 PixelOffset = new Vector2(0, up), Priority = 58
             }, at, () => Open && age > 2f && named);
         }
 
         /// <summary>A label where the composed view shows a point of the screen, <paramref name="letters"/> long, and room for it in the crowd.</summary>
-        void Word(string text, int letters, Color color, Vector2 px, TextAlignmentOptions align, Func<bool> when)
+        void Word(string text, int letters, Vector2 px, TextAlignmentOptions align, Func<bool> when)
         {
             if (!view.Under(px, out Vector2 at)) return;
-            Add(new LabelSpec { Text = text, SizePx = 18, Role = LabelRole.Title, Color = Color.Lerp(color, Color.white, 0.6f), Align = align, Priority = 60 }, ground.On(at), when);
+            Add(new LabelSpec { Text = text, SizePx = 18, Role = LabelRole.Title, Color = GraphStyle.Text, Align = align, Priority = 60 }, ground.On(at), when);
             float wide = 7.2f * letters * LabelSystem.UiScale, high = 24 * LabelSystem.UiScale;
             Rect box = new Rect(px - new Vector2(align == TextAlignmentOptions.Left ? 10 : 0.5f * wide, high), new Vector2(wide + 10, 2 * high));
             room.Box(box.min, box.max, Crowding.Scene);
@@ -2106,7 +2169,7 @@ namespace Why.Frontier
             return (p < 99 ? Math.Round(p) : Math.Floor(p * cut) / cut).ToString("0.####", CultureInfo.InvariantCulture) + "%";
         }
 
-        static readonly string[] Does = { "at home", "at school", "works the land", "makes things", "serves people", "works with knowledge", "retired" };
+        static readonly string[] Does = { "at home", "at school", "works the land", "makes or moves things", "serves people", "works with knowledge", "retired" };
 
         static readonly string[] TheOnes = { "United States", "European Union", "Middle East" };
 
@@ -2118,7 +2181,7 @@ namespace Why.Frontier
             if (later && p.Kind == "person" && ReferenceEquals(f, who)) f = Aged() ?? f;
             PersonDay d = PersonDay.Of(f, facts, land);
             bool you = p.Kind == "you";
-            Color rose = FrontierLaw.Desire, cold = FrontierLaw.Fear, gilt = FrontierLaw.Capital, blue = FrontierLaw.People;
+            Color quiet = FrontierLaw.People;
             string zone = land.Zones[f.Zone].name, amount = $"\u2248{FrontierLaw.Money(Math.Abs(f.Wealth), 3)}", below = $"{Percent(f.Above)} of adults in {(Array.IndexOf(TheOnes, zone) < 0 ? zone : "the " + zone)}";
             string stands = f.Wealth < 0
                 ? $"{(you ? "You owe" : f.Child ? (f.Woman ? "Her" : "His") + " family owes" : "Owes")} {amount} more than {(you ? "you own" : f.Child ? "it owns" : "they own")}. {below} owe more. "
@@ -2127,14 +2190,19 @@ namespace Why.Frontier
             {
                 Title = you ? "You" : char.ToUpperInvariant(f.Who[0]) + f.Who.Substring(1), Subtitle = $"{zone}, {Does[(int)f.Work]}",
                 Text = stands + (you ? "You give first, and return what you get." : "Gives first, returns what it gets."),
-                Source = (you ? "" : "Simulated: nobody real. ") + "Temper: \u2248 40 to 47% is inherited (solid), life adds the rest (grain).", Accent = blue
+                Source = (you ? "" : "Simulated: nobody real. ") + "Temper: \u2248 40 to 47% is inherited (solid), life adds the rest (grain).", Accent = you ? FrontierLaw.Attention : f.Wealth >= FrontierTribe.Million ? FrontierLaw.Capital : FrontierTiers.Color(f.Tier)
             };
             c.Row(d.Family ? "Family spends" : f.Work == Work.Retired ? "Lives on" : "Earns", d.Family ? $"\u2248{Amount(d.Dollars)} a day" : $"\u2248{FrontierLaw.Money(f.Income, 2)} a year");
+            bool rests = f.Work == Work.AtHome || f.Work == Work.School || f.Work == Work.Retired;
+            c.Row(!rests ? "Lives from" : f.Child ? "Family lives from" : "Household lives from", "\u2248" + FrontierLaw.In(FrontierTiers.Word(f.Tier), f.LivesFrom), float.NaN, FrontierTiers.Color(f.Tier));
             float stays = Mathf.Max(0, d.Stay);
             int want = Mathf.RoundToInt(100 * d.Want), stay = Mathf.RoundToInt(100 * stays);
-            c.Row("Toward wants", $"\u2248{want}\u00a2", d.Want, rose).Row("Away from fears", $"\u2248{100 - want - stay}\u00a2", d.Fear, cold).Row("Stays", $"\u2248{stay}\u00a2", stays, gilt);
+            // in color they would read as good and bad: what most of the money is for is said in words
+            c.Row("Toward wants", $"\u2248{want}\u00a2, most for {facts.wants[PersonDay.Largest(d.Wants)]}", d.Want, quiet);
+            c.Row("Away from fears", $"\u2248{100 - want - stay}\u00a2, most against {facts.fears[PersonDay.Largest(d.Fears)]}", d.Fear, quiet);
+            c.Row("Stays", $"\u2248{stay}\u00a2", stays, f.Wealth >= FrontierTribe.Million ? FrontierLaw.Capital : quiet);
             Temper t = f.Temper;
-            c.Row("Looks ahead", "", t.Ahead, blue, facts.inherited.ahead).Row("Bold", "", t.Bold, blue, facts.inherited.bold).Row("On guard", "", t.Guard, blue, facts.inherited.guard);
+            c.Row("Looks ahead", "", t.Ahead, quiet, facts.inherited.ahead).Row("Bold", "", t.Bold, quiet, facts.inherited.bold).Row("On guard", "", t.Guard, quiet, facts.inherited.guard);
             c.Button("Closer", Closer);
             if (!you) c.Button("Someone else", Another);
             return c.Button(you ? "Follow your money" : "Follow their money", () => FrontierState.Lens = Lens.Money);

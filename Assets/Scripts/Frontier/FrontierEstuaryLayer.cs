@@ -26,7 +26,10 @@ namespace Why.Frontier
         /// <summary>Where the branch ends, in frontier space: its lanes run from x = -3.5 on, one unit of rho to a unit.</summary>
         const float LaneZero = -3.5f, NowZ = 3.95f;
 
-        /// <summary>A stream: the lane it leaves, its two bends on the way (frontier space), and its mouth in a tile (u, v).</summary>
+        /// <summary>
+        /// A stream: the lane it leaves, its two bends on the way (frontier space, the last one counted from its mouth, for the lands move), and
+        /// where it comes ashore (longitude, latitude). It flows on the water: the bends lead it through the straits.
+        /// </summary>
         sealed class Stream
         {
             public string Civ, Tile;
@@ -34,7 +37,7 @@ namespace Why.Frontier
             /// <summary>Its lane at Now, as rho; read from the branch where the civilization still lives.</summary>
             public float Lane, Half;
 
-            public Vector2 First, Last, Mouth;
+            public Vector2 First, Last, Shore, Mouth;
 
             /// <summary>How wide its delta is, and its part of the grains.</summary>
             public float Wide, Part;
@@ -44,16 +47,16 @@ namespace Why.Frontier
 
         static readonly Stream[] Streams =
         {
-            new Stream { Civ = "united_states", Lane = 0.69f, Half = 0.36f, First = new Vector2(-3.0f, 2.6f), Last = new Vector2(-3.35f, 1.7f), Tile = "USA", Mouth = new Vector2(0.60f, 0.30f), Wide = 0.30f, Part = 1.5f },
+            new Stream { Civ = "united_states", Lane = 0.69f, Half = 0.36f, First = new Vector2(-2.25f, 2.91f), Last = new Vector2(-0.37f, 0.69f), Tile = "USA", Shore = new Vector2(-70, 44.5f), Wide = 0.24f, Part = 1.5f },
             // the Nile's peoples left the branch's chart long ago: their lane is the last one they held
-            new Stream { Civ = null, Lane = 1.11f, Half = 0.05f, First = new Vector2(-2.6f, 2.6f), Last = new Vector2(-3.5f, 0.9f), Tile = "AFR", Mouth = new Vector2(-1.0f, 0.55f), Wide = 0.30f, Part = 1.5f },
-            new Stream { Civ = "britain", Lane = 1.555f, Half = 0.05f, First = new Vector2(-2.0f, 3.3f), Last = new Vector2(-1.95f, 2.7f), Tile = "GBR", Mouth = new Vector2(-0.02f, 0.12f), Wide = 0.12f, Part = 0.5f },
-            new Stream { Civ = "france", Lane = 2.2f, Half = 0.055f, First = new Vector2(-1.35f, 3.3f), Last = new Vector2(-1.45f, 2.9f), Tile = "EU27", Mouth = new Vector2(-0.22f, 0.30f), Wide = 0.16f, Part = 0.6f },
-            new Stream { Civ = "holy_roman_empire", Lane = 3.155f, Half = 0.08f, First = new Vector2(-0.4f, 3.3f), Last = new Vector2(-0.75f, 3.0f), Tile = "EU27", Mouth = new Vector2(0.36f, 0.40f), Wide = 0.16f, Part = 0.6f },
-            new Stream { Civ = "russia", Lane = 3.34f, Half = 0.09f, First = new Vector2(0.0f, 3.2f), Last = new Vector2(0.9f, 2.9f), Tile = "RUS", Mouth = new Vector2(-0.30f, 0.05f), Wide = 0.14f, Part = 0.6f },
-            new Stream { Civ = "indians", Lane = 3.645f, Half = 0.2f, First = new Vector2(0.55f, 2.9f), Last = new Vector2(2.1f, 2.5f), Tile = "IND", Mouth = new Vector2(-0.45f, 0.95f), Wide = 0.16f, Part = 1.4f },
-            new Stream { Civ = "chinese", Lane = 4.335f, Half = 0.45f, First = new Vector2(2.2f, 3.45f), Last = new Vector2(3.3f, 3.1f), Tile = "CHN", Mouth = new Vector2(-0.70f, 0.50f), Wide = 0.36f, Part = 1.7f },
-            new Stream { Civ = "japan", Lane = 4.91f, Half = 0.09f, First = new Vector2(3.9f, 4.0f), Last = new Vector2(7.2f, 3.2f), Tile = "JPN", Mouth = new Vector2(0.36f, 0.45f), Wide = 0.14f, Part = 0.7f }
+            new Stream { Civ = null, Lane = 1.11f, Half = 0.05f, First = new Vector2(-2.07f, 3.39f), Last = new Vector2(-1.09f, 3.20f), Tile = "AFR", Shore = new Vector2(-10, 30), Wide = 0.12f, Part = 1.3f },
+            new Stream { Civ = "britain", Lane = 1.555f, Half = 0.05f, First = new Vector2(-1.58f, 3.56f), Last = new Vector2(-0.84f, 0.83f), Tile = "GBR", Shore = new Vector2(-3.5f, 57.5f), Wide = 0.14f, Part = 0.6f },
+            new Stream { Civ = "france", Lane = 2.2f, Half = 0.055f, First = new Vector2(-0.24f, 3.39f), Last = new Vector2(0.56f, 1.96f), Tile = "EU27", Shore = new Vector2(3, 51), Wide = 0.10f, Part = 0.6f },
+            new Stream { Civ = "holy_roman_empire", Lane = 3.155f, Half = 0.08f, First = new Vector2(-0.03f, 3.12f), Last = new Vector2(-0.70f, 2.29f), Tile = "EU27", Shore = new Vector2(9, 54), Wide = 0.12f, Part = 0.6f },
+            new Stream { Civ = "russia", Lane = 3.34f, Half = 0.09f, First = new Vector2(1.88f, 2.90f), Last = new Vector2(-1.06f, 1.44f), Tile = "RUS", Shore = new Vector2(36, 66), Wide = 0.12f, Part = 0.6f },
+            new Stream { Civ = "indians", Lane = 3.645f, Half = 0.2f, First = new Vector2(2.86f, 2.47f), Last = new Vector2(-0.48f, 3.59f), Tile = "IND", Shore = new Vector2(75, 33), Wide = 0.10f, Part = 1.4f },
+            new Stream { Civ = "chinese", Lane = 4.335f, Half = 0.45f, First = new Vector2(2.76f, 2.52f), Last = new Vector2(-1.29f, 1.69f), Tile = "CHN", Shore = new Vector2(85, 47), Wide = 0.22f, Part = 1.7f },
+            new Stream { Civ = "japan", Lane = 4.91f, Half = 0.09f, First = new Vector2(3.52f, 2.88f), Last = new Vector2(-0.08f, 1.39f), Tile = "JPN", Shore = new Vector2(142, 45), Wide = 0.16f, Part = 0.7f }
         };
 
         const int MostRoutes = 16;
@@ -87,6 +90,8 @@ namespace Why.Frontier
                 {
                     if (land.Tiles[i].id == s.Tile) s.Index = i;
                 }
+
+                s.Mouth = land.Place(s.Index, s.Shore.x, s.Shore.y);
 
                 if (s.Civ == null || humans == null || !humans.ById.TryGetValue(s.Civ, out Civ civ) || !humans.TryBand(civ, humans.NowYear, out float lo, out float hi)) continue;
                 s.Lane = 0.5f * (lo + hi);
@@ -173,17 +178,18 @@ namespace Why.Frontier
                 Stream s = Streams[r];
                 Vector2 mouth = land.Centre(s.Index) + land.Scaled(s.Index, s.Mouth.x, s.Mouth.y), source = new Vector2(LaneZero + s.Lane, NowZ);
                 float length = 0;
-                Vector2 last = source;
+                Vector2 last = source, bend = mouth + s.Last;
+                bend.y = Mathf.Min(bend.y, 3.3f);                    // it never turns back to the clock
                 for (int i = 1; i <= 12; i++)
                 {
                     float t = i / 12f, q = 1 - t;
-                    Vector2 p = q * q * q * source + 3 * q * q * t * s.First + 3 * q * t * t * s.Last + t * t * t * mouth;
+                    Vector2 p = q * q * q * source + 3 * q * q * t * s.First + 3 * q * t * t * bend + t * t * t * mouth;
                     length += (p - last).magnitude;
                     last = p;
                 }
 
                 from[r] = new Vector4(source.x, source.y, s.First.x, s.First.y);
-                to[r] = new Vector4(s.Last.x, s.Last.y, mouth.x, mouth.y);
+                to[r] = new Vector4(bend.x, bend.y, mouth.x, mouth.y);
                 route[r] = new Vector4(s.Index, s.Half * 0.9f, s.Wide, FlowClock.SeamlessRate(Speed / Mathf.Max(length, 0.5f)));
             }
 

@@ -41,6 +41,9 @@ namespace Why.Frontier
             /// <summary>Billions of dollars a year: through it, kept as profit, and kept beyond what an ordinary business keeps; and what it is worth.</summary>
             public double usd, kept, gold, value;
 
+            /// <summary>Of <see cref="usd"/> what stays with it, as pay, profit and the wear of its machines, instead of going on to suppliers (-1: not known).</summary>
+            public double stays = -1;
+
             /// <summary>How many people work in it, and what one is paid in the middle, dollars a year (0: not known).</summary>
             public double people, pay;
 
@@ -76,6 +79,9 @@ namespace Why.Frontier
 
             /// <summary>Links that bring what it needs (it is their <see cref="Link.To"/>), most needed first.</summary>
             [JsonIgnore] public List<Link> Needs { get; internal set; } = new List<Link>();
+
+            /// <summary>What it needs as nearly every trade does: power, water, a phone line, a bank (<see cref="Link.Daily"/>).</summary>
+            [JsonIgnore] public List<Link> Daily { get; internal set; } = new List<Link>();
 
             /// <summary>Links that carry what it makes (it is their <see cref="Link.From"/>), the largest first.</summary>
             [JsonIgnore] public List<Link> Feeds { get; internal set; } = new List<Link>();
@@ -113,32 +119,41 @@ namespace Why.Frontier
 
             string said, brief;
 
+            /// <summary>The trees of several years ask at the same time, each on its own thread: all is worked out aside, and shows at once.</summary>
             void Say()
             {
-                said = brief = name ?? id;
-                int open = said.IndexOf(" (", StringComparison.Ordinal);
-                if (open > 0 && said.EndsWith(")", StringComparison.Ordinal))
+                string whole = name ?? id;
+                int open = whole.IndexOf(" (", StringComparison.Ordinal);
+                if (open > 0 && whole.EndsWith(")", StringComparison.Ordinal))
                 {
-                    string aside = said.Substring(open + 2, said.Length - open - 3);
-                    said = kind == "company" && aside.Length > 0 && aside.IndexOf(' ') < 0 && char.IsUpper(aside[0]) ? aside : said.Substring(0, open);
+                    string aside = whole.Substring(open + 2, whole.Length - open - 3);
+                    whole = kind == "company" && aside.Length > 0 && aside.IndexOf(' ') < 0 && char.IsUpper(aside[0]) ? aside : whole.Substring(0, open);
                 }
 
-                brief = said;
-                if (brief.StartsWith("Other ", StringComparison.Ordinal) && brief.Length > 7) brief = char.ToUpperInvariant(brief[6]) + brief.Substring(7);
-                if (brief.Length <= 14) return;
-                int cut = brief.IndexOf(',');
-                int and = brief.IndexOf(" and ", StringComparison.Ordinal);
-                if (cut < 0 || and >= 0 && and < cut) cut = and;
-                if (cut > 0) brief = brief.Substring(0, cut);
+                string part = whole;
+                if (kind == "company" && part.EndsWith(" Electronics", StringComparison.Ordinal)) part = part.Substring(0, part.Length - 12);
+                if (part.StartsWith("Other ", StringComparison.Ordinal) && part.Length > 7) part = char.ToUpperInvariant(part[6]) + part.Substring(7);
+                if (part.Length > 14)
+                {
+                    int cut = part.IndexOf(','), and = part.IndexOf(" and ", StringComparison.Ordinal);
+                    if (cut < 0 || and >= 0 && and < cut) cut = and;
+                    // "Food and drink makers" are food makers, but "Seeds and crop sprays" are seeds, and "Steel and other metals" steel
+                    int last = part.LastIndexOf(' ');
+                    bool shared = cut > 0 && cut == and && part.IndexOf(' ') == cut && last > and + 4 && part[cut - 1] != 's' && string.CompareOrdinal(part, and + 5, "other ", 0, 6) != 0;
+                    if (cut > 0) part = shared ? part.Substring(0, cut) + part.Substring(last) : part.Substring(0, cut);
+                }
+
+                brief = part;
+                System.Threading.Volatile.Write(ref said, whole);
             }
 
             /// <summary>Takes over what is known of it in one year.</summary>
             internal void Take(Node of)
             {
                 (name, kind, does, why, zone, period, basis, source, inside, kindOf) = (of.name, of.kind, of.does, of.why, of.zone, of.period, of.basis, of.source, of.inside, of.kindOf);
-                (chain, step, level, under, works, usd, kept, gold, value) = (of.chain, of.step, of.level, of.under, of.works, of.usd, of.kept, of.gold, of.value);
+                (chain, step, level, under, works, usd, kept, gold, value, stays) = (of.chain, of.step, of.level, of.under, of.works, of.usd, of.kept, of.gold, of.value, of.stays);
                 (people, pay, growth, gate, rank, loss, fromAll) = (of.people, of.pay, of.growth, of.gate, of.rank, of.loss, of.fromAll);
-                (Zone, Inside, Size, Tint, Needs, Feeds) = (of.Zone, of.Inside, of.Size, of.Tint, of.Needs, of.Feeds);
+                (Zone, Inside, Size, Tint, Needs, Feeds, Daily) = (of.Zone, of.Inside, of.Size, of.Tint, of.Needs, of.Feeds, of.Daily);
                 said = null;
             }
         }
@@ -172,6 +187,13 @@ namespace Why.Frontier
 
             [JsonIgnore] public int Index;
             [JsonIgnore] public Node From, To;
+
+            /// <summary>
+            /// What nearly every trade needs and nobody wrote down: power, water, a phone line, a bank. Judged, and no limb of the tree, for
+            /// all of them would lead to the same few things; but who lives on it stands still without it. It is in <see cref="Node.Daily"/>,
+            /// not among <see cref="Node.Needs"/>.
+            /// </summary>
+            [JsonIgnore] public bool Daily;
 
             /// <summary>The year it belongs to (index into <see cref="Moments"/>), and what its breadth is drawn from (see <see cref="Node.Size"/>).</summary>
             [JsonIgnore] public int Moment;
@@ -337,7 +359,7 @@ namespace Why.Frontier
             [JsonIgnore] public float Top;
 
             [JsonProperty] internal List<Node> nodes;
-            [JsonProperty] internal List<Link> links;
+            [JsonProperty] internal List<Link> links, everyday;
             [JsonProperty] internal List<Holder> holders;
             [JsonProperty] internal List<Class> classes;
 
@@ -359,7 +381,7 @@ namespace Why.Frontier
             public List<Chain> chains;
             public List<Step> steps;
             public List<Node> nodes;
-            public List<Link> links;
+            public List<Link> links, everyday;
             public List<Gate> gates;
             public List<Holder> holders;
             public List<Class> classes;
@@ -426,7 +448,7 @@ namespace Why.Frontier
             File f = JsonConvert.DeserializeObject<File>(json);
             List<Moment> moments = string.IsNullOrEmpty(past) ? new List<Moment>() : JsonConvert.DeserializeObject<PastFile>(past).moments;
             moments.Sort((a, b) => a.year.CompareTo(b.year));
-            moments.Add(new Moment { year = (int)FrontierState.Today, gdp = f.gdp, nodes = f.nodes, links = f.links, holders = f.holders ?? new List<Holder>(), classes = f.classes ?? new List<Class>() });
+            moments.Add(new Moment { year = (int)FrontierState.Today, gdp = f.gdp, nodes = f.nodes, links = f.links, everyday = f.everyday, holders = f.holders ?? new List<Holder>(), classes = f.classes ?? new List<Class>() });
             ChainNet net = new ChainNet
             {
                 AsOf = f.asOf, Chains = f.chains, Steps = f.steps, Moments = moments, gates = f.gates ?? new List<Gate>(), hundred = f.dollar ?? new List<Dollar>(),
@@ -517,8 +539,12 @@ namespace Why.Frontier
 
             m.peaks = Array.ConvertAll(m.peaks, i => one[i]);
             int next = bundles;
-            foreach (Link l in m.links)
+            int known = m.links.Count;
+            if (m.everyday != null) m.links.AddRange(m.everyday);
+            for (int i = 0; i < m.links.Count; i++)
             {
+                Link l = m.links[i];
+                l.Daily = i >= known;
                 Node from = m.nodes[l.from], to = m.nodes[l.to];
                 l.Index = links.Count;
                 l.Moment = index;
@@ -529,9 +555,14 @@ namespace Why.Frontier
                 l.To = Nodes[l.to];
                 l.bundle += bundles;
                 next = Math.Max(next, l.bundle + 1);
-                to.Needs.Add(l);
-                from.Feeds.Add(l);
                 links.Add(l);
+                if (l.Daily) to.Daily.Add(l);
+                else
+                {
+                    to.Needs.Add(l);
+                    from.Feeds.Add(l);
+                }
+
                 Groups = Mathf.Max(Groups, l.group + 1);
             }
 
@@ -564,7 +595,7 @@ namespace Why.Frontier
                 Node of = m.Facts[n.Index];
                 n.Here = of != null;
                 if (n.Here) n.Take(of);
-                else n.Needs = n.Feeds = none;
+                else n.Needs = n.Feeds = n.Daily = none;
             }
 
             foreach (Holder h in Holders)

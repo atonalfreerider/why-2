@@ -323,7 +323,7 @@ namespace Why.Frontier
     /// States: round every land a wall as high on the ruler as what its state spends for a person a year, with gates that stand
     /// open where people vote, the wider the freer. On it and off its coasts its soldiers, one light for a billion dollars a year.
     /// A picked land shows its alliances: one after the other, the walls of all their members glow in one slow pulse. Under the
-    /// other lenses only the walls' rims remain, faintly.
+    /// other lenses, and from afar, there are no walls: the coast itself is the outline.
     /// </summary>
     public sealed class FrontierPowerLayer : GraphLayer
     {
@@ -331,11 +331,8 @@ namespace Why.Frontier
 
         public override IEnumerable<string> RequiredTexts => new[] { PowerFacts.Path };
 
-        /// <summary>How much of the rim other lenses keep.</summary>
-        const float FaintRim = 0.13f;
-
         /// <summary>How bright the lands stay while their states are the question; the picked one, and the others then.</summary>
-        const float LandLight = 0.40f, PickedLight = 0.80f, OtherLight = 0.16f;
+        const float LandLight = 0.60f, PickedLight = 0.80f, OtherLight = 0.16f;
 
         /// <summary>The same for walls and soldiers: those of the others while a land is picked, and its own soldiers.</summary>
         const float OtherWalls = 0.38f, OtherForce = 0.10f, OwnForce = 1.35f;
@@ -362,7 +359,7 @@ namespace Why.Frontier
 
         static readonly int ShowId = Shader.PropertyToID("_Show"), GhostId = Shader.PropertyToID("_Ghost"), ZTestId = Shader.PropertyToID("_ZTest"), ZWriteId = Shader.PropertyToID("_ZWrite"),
             ShoreId = Shader.PropertyToID("_Shore"), StateId = Shader.PropertyToID("_FrState"),
-            ForceId = Shader.PropertyToID("_Force");
+            ForceId = Shader.PropertyToID("_Force"), FleetId = Shader.PropertyToID("_Fleet");
 
         struct Gate
         {
@@ -389,13 +386,16 @@ namespace Why.Frontier
         float[] high;                                         // the wall at every point of the outlines: 1, or 0 where a gate stands open
         readonly List<Gate> gates = new List<Gate>();
         readonly List<Flock> flocks = new List<Flock>();
+        FrontierFleets fleets;                                // where they are while the lands are of another size
         readonly PowerMesh wall = new PowerMesh(), lights = new PowerMesh();
         Material wallMaterial, ghostMaterial, lightMaterial;
         MeshRenderer wallRenderer, ghostRenderer, lightRenderer;
         readonly Vector4[] shown = new Vector4[32], force = new Vector4[32];
+        readonly float[] coast = new float[32], ships = new float[32], heads = new float[32], guards = new float[32];     // by tile the length of its walls, by land its ships today; by tile the lights its walls can bear
+        float forceYear = float.NaN;
         readonly float[] bright = new float[32], lit = new float[32], pulse = new float[32];
         int spare = 1;                                        // a phone draws one light in three, and walls with a third of the points
-        float own, sincePick, walked, sailed;                 // seconds, as those on foot and those at sea count them
+        float own, ruled, whole, sincePick, walked, sailed;   // seconds, as those on foot and those at sea count them
         bool dimmed;
 
         int picked = -1;
@@ -575,6 +575,7 @@ namespace Why.Frontier
                 {
                     Door(l.Tile, zone, from, along * Mathf.Cos(turn) + outside * Mathf.Sin(turn), reach);
                     Door(l.Tile, zone, to, -along * Mathf.Cos(turn) + outside * Mathf.Sin(turn), reach);
+                    Stretch(l, zone, a, b, -1);
                     if (open > 0) gates.Add(new Gate { Loop = l, Zone = zone, At = 0.5f * (from + to), Out = outside, Half = reach, Open = Mathf.Min(1, 1 - Mathf.Cos(turn)) });
                 }
 
@@ -620,15 +621,15 @@ namespace Why.Frontier
             }
         }
 
-        /// <summary>A stretch of wall between two places along a loop.</summary>
-        void Stretch(Shoreline.Loop l, int zone, float from, float to)
+        /// <summary>A stretch of wall between two places along a loop; <paramref name="light"/> -1: across a gate, for the years in which nobody can say how it stands.</summary>
+        void Stretch(Shoreline.Loop l, int zone, float from, float to, float light = 0)
         {
             int before = -1;
             for (float i = from;;)
             {
                 Vector2 p = shore.At(l, i), way = (shore.At(l, i + 1) - shore.At(l, i - 1)).normalized;
                 int k = wall.Count;
-                for (int top = 0; top < 2; top++) wall.Add(new Vector4(l.Tile, p.x, p.y, top), new Vector4(i * l.Step, zone, 0, 0), new Vector4(way.y, -way.x, 0, 0), Vector4.zero);
+                for (int top = 0; top < 2; top++) wall.Add(new Vector4(l.Tile, p.x, p.y, top), new Vector4(i * l.Step, zone, 0, light), new Vector4(way.y, -way.x, 0, 0), Vector4.zero);
                 if (before >= 0) wall.Quad(before, before + 1, k, k + 1);
                 before = k;
                 if (i >= to) break;
@@ -638,16 +639,39 @@ namespace Why.Frontier
 
         // ---------------------------------------------------------------- its force, and who passes
 
-        /// <summary>One light for each billion dollars a year: on the wall by how much the state guards, the others at sea; and a cold point for every 500 warheads.</summary>
+        /// <summary>The land whose walls these were in a year: until the end of the Soviet Union some more were Moscow's.</summary>
+        int Holder(int tile, float year) => year < land.Shares.union.until && System.Array.IndexOf(land.Shares.union.tiles, land.Tiles[tile].id) >= 0 ? land.ZoneOf(land.Shares.union.land) : home[tile];
+
+        int[] home;                                           // by tile: whose it is today
+
+        /// <summary>How many of a land's ships there were in a year: of its force the same part is at sea as today.</summary>
+        float Sails(int zone, float year) => Mathf.Min(1, land.Shares.Arms(zone, year) / Mathf.Max(1e-3f, land.Shares.Arms(zone, FrontierLand.BaseYear)));
+
+        /// <summary>How many lights stand on a tile's walls in a year: its part, by the length of its coast, of what its land spends on soldiers who are not at sea; or of its warheads.</summary>
+        float Guards(int tile, float year, bool cold)
+        {
+            int zone = Holder(tile, year);
+            float all = 0;
+            for (int t = 0; t < land.Tiles.Count; t++) if (Holder(t, year) == zone) all += coast[t];
+            float whole = cold ? land.Shares.Warheads(zone, year) / 500 : land.Shares.Arms(zone, year) - ships[zone] * Sails(zone, year);
+            return Mathf.Max(0, whole) * coast[tile] / Mathf.Max(all, 1e-3f);
+        }
+
+        /// <summary>
+        /// One light for each billion dollars a year: on the wall by how much the state guards, the others at sea; and a cold point for every
+        /// 500 warheads. As many as there were at the most in any year: which of them are seen follows the year.
+        /// </summary>
         void BuildForce()
         {
             System.Random chance = new System.Random(62);
             float Next() => (float)chance.NextDouble();
-            int[] atSea = new int[states.Length];
+            home = new int[land.Tiles.Count];
+            for (int t = 0; t < home.Length; t++) home[t] = land.Tiles[t].Zone;
+            foreach (Shoreline.Loop l in shore.Loops) coast[l.Tile] += l.Length;
             foreach (PowerFacts.Fleet f in facts.fleets)
             {
                 int zone = land.ZoneOf(f.zone), left = Mathf.CeilToInt(f.ships / (float)spare);
-                atSea[zone] += f.ships;
+                ships[zone] += f.ships;
                 float turn = f.turn * Mathf.Deg2Rad, phase = Next();
                 flocks.Add(new Flock { Fleet = f, Phase = phase, Pick = new Pick { Kind = "zone", Name = land.Zones[zone].name, Zone = zone, Tile = f.tile, U = f.u, V = f.v, Steps = 0, Data = land.Zones[zone] } });
                 // a flock: ranks of a wide V, one behind the other, the flagship at its point
@@ -657,32 +681,39 @@ namespace Why.Frontier
                 {
                     int place = i % (2 * arm + 1), rank = i / (2 * arm + 1), back = (place + 1) / 2;
                     float along = Apart * (middle - 1.75f * rank - 0.7f * back + 0.8f * (Next() - 0.5f)), across = Apart * ((place % 2 == 0 ? 1 : -1) * back + 0.65f * (Next() - 0.5f));
-                    lights.Light(new Vector4(1, f.tile, zone, i == 0 ? 1.5f : Next()), new Vector4(f.u, f.v, turn, phase), new Vector4(f.a, f.b, along, across));
+                    lights.Light(new Vector4(1, f.tile, zone, i == 0 ? 1.5f : Next()), new Vector4(flocks.Count - 1, 0, turn, phase), new Vector4(f.a, f.b, along, across));
                 }
             }
 
-            for (int zone = 0; zone < states.Length; zone++)
+            for (int tile = 0; tile < home.Length; tile++)
             {
-                float length = 0;
-                foreach (Shoreline.Loop l in shore.Loops) if (land.Tiles[l.Tile].Zone == zone) length += l.Length;
-                int soldiers = Mathf.Max(0, Mathf.RoundToInt(states[zone].military) - atSea[zone]) / spare, heads = Mathf.CeilToInt(states[zone].warheads / 500f);
+                int zone = home[tile];
+                foreach (float y in land.Shares.years)
+                {
+                    foreach (float year in new[] { y, y - 0.01f })
+                    {
+                        guards[tile] = Mathf.Max(guards[tile], Guards(tile, year, false));
+                        heads[tile] = Mathf.Max(heads[tile], Guards(tile, year, true));
+                    }
+                }
+
                 foreach (Shoreline.Loop l in shore.Loops)
                 {
-                    if (land.Tiles[l.Tile].Zone != zone) continue;
-                    int here = Mathf.RoundToInt(soldiers * l.Length / length);
+                    if (l.Tile != tile) continue;
+                    int here = Mathf.RoundToInt(guards[tile] / spare * l.Length / coast[tile]);
                     for (int i = 0; i < here; i++)
                     {
                         float walk = (0.004f + 0.006f * Next()) / l.Step * (Next() < 0.5f ? -1 : 1);
                         lights.Light(new Vector4(0, l.Tile, zone, Next()), new Vector4(l.Start, l.Count, (i + Next()) * l.Count / here, walk), Vector4.zero);
                     }
 
-                    int cold = Mathf.RoundToInt(heads * l.Length / length);
+                    int cold = Mathf.RoundToInt(heads[tile] * l.Length / coast[tile]);
                     for (int i = 0; i < cold; i++) lights.Light(new Vector4(2, l.Tile, zone, Next()), new Vector4(l.Start, l.Count, (i + 0.5f) * l.Count / cold, 0.002f / l.Step), Vector4.zero);
                 }
             }
         }
 
-        /// <summary>People through the open gates, out and in, more where the gate is wider.</summary>
+        /// <summary>People through the open gates, out and in, more where the gate is wider, each in the colour of the work they live from.</summary>
         void BuildPassers()
         {
             System.Random chance = new System.Random(65);
@@ -690,10 +721,11 @@ namespace Why.Frontier
             foreach (Gate g in gates)
             {
                 int people = Mathf.RoundToInt((4 + 34 * g.Open) / spare);
+                Vector3 live = FrontierTiers.Now.TiersOf(g.Zone, FrontierLand.BaseYear);
                 float way = Mathf.Atan2(g.Out.y, g.Out.x);
                 for (int i = 0; i < people; i++)
                 {
-                    lights.Light(new Vector4(3, g.Loop.Tile, g.Zone, Next()), new Vector4(g.At.x, g.At.y, way, g.Half * 0.85f * g.Open), new Vector4(Next(), (0.09f + 0.06f * Next()) * (i % 2 == 0 ? 1 : -1), 2 * Next() - 1, 0));
+                    lights.Light(new Vector4(3, g.Loop.Tile, g.Zone, Next()), new Vector4(g.At.x, g.At.y, way, g.Half * 0.85f * g.Open), new Vector4(Next(), (0.09f + 0.06f * Next()) * (i % 2 == 0 ? 1 : -1), 2 * Next() - 1, (int)MoneyRiver.What(live, Next())));
                 }
             }
         }
@@ -727,7 +759,7 @@ namespace Why.Frontier
 
             pactLabel = new LabelSpec
             {
-                Text = "NATO", Role = LabelRole.Name, Color = FrontierLaw.Attention, Fixed = true, OnTop = true, Hidden = true, Align = TMPro.TextAlignmentOptions.Center, PixelOffset = new Vector2(0, -22), Priority = 12,
+                Text = "NATO", Role = LabelRole.Name, Color = GraphStyle.Text, Fixed = true, OnTop = true, Hidden = true, Align = TMPro.TextAlignmentOptions.Center, PixelOffset = new Vector2(0, -22), Priority = 12,
                 Plate = Behind
             };
             ctx.Labels.Replace(this, new[] { pactLabel });
@@ -736,12 +768,12 @@ namespace Why.Frontier
             {
                 // whose ships these are
                 float wide = Mathf.Clamp(0.09f * Mathf.Sqrt(f.Fleet.ships), 0.4f, 1);
-                FrontierPicks.Add(this, f.Pick, 30 * wide, 6, 16, () => own > 0.5f);
-                FrontierPicks.Add(this, f.Pick, 55 * wide, 3, 6, () => own > 0.5f);
-                FrontierPicks.Add(this, f.Pick, 100 * wide, 1.2f, 3, () => own > 0.5f);
+                FrontierPicks.Add(this, f.Pick, 30 * wide, 6, 16, () => whole > 0.5f);
+                FrontierPicks.Add(this, f.Pick, 55 * wide, 3, 6, () => whole > 0.5f);
+                FrontierPicks.Add(this, f.Pick, 100 * wide, 1.2f, 3, () => whole > 0.5f);
             }
 
-            FrontierCards.Register("zone", Lens.Power, StateCard);
+            FrontierCards.Register("zone", Lens.Power, PowerWords.Writer(StateCard));
             FrontierState.PickedChanged -= Picked;
             FrontierState.PickedChanged += Picked;
             Debug.Log($"[Why] FrontierPowerLayer: {shore.Loops.Count} outlines of {shore.Points.Count} points, {walls} wall points, {gates.Count} open gates, {points} lights");
@@ -794,33 +826,51 @@ namespace Why.Frontier
 
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
-            if (!FrontierRoot.Ready || wallRenderer == null || FrontierRoot.Presence <= 0) return;
-            FrontierState.Ease(ref own, FrontierState.Lens == Lens.Power);
-            float here = 1 - FrontierRoot.True, full = Mathf.SmoothStep(0, 1, own) * here;
-            wallRenderer.enabled = ghostRenderer.enabled = here > 0.002f;
-            lightRenderer.enabled = full > 0.002f;
+            if (!FrontierRoot.Ready || wallRenderer == null || FrontierRoot.Away) return;
+            // the walls are arms: by another lever alone the lands stand without them
+            FrontierState.Ease(ref own, FrontierState.Lens == Lens.Power && FrontierRoot.Measure <= Measure.Fight && FrontierRoot.Measure != Measure.Make);
+            FrontierState.Ease(ref ruled, PowerWords.Ruled);
+            // from afar the lands' sizes are the answer: the walls rise as one comes closer, or asks how a land is ruled. What has not happened yet has none
+            float here = (1 - FrontierRoot.True) * FrontierRoot.Firm, full = whole = Mathf.SmoothStep(0, 1, own) * here * Mathf.Max(FrontierRoot.Between, Mathf.SmoothStep(0, 1, ruled));
+            // under the other lenses a rim out in the water would be one line more: there the coast itself is the outline
+            wallRenderer.enabled = ghostRenderer.enabled = lightRenderer.enabled = full > 0.002f;
             Alliance(ctx.Labels, full);
             Lands();
             if (!wallRenderer.enabled) return;
             for (int z = 0; z < states.Length; z++)
             {
                 shown[z] = new Vector4(FrontierLaw.Money(Spending(z)), Mathf.Max(bright[z], pulse[z]), pulse[z], 0);
-                force[z].x = PowerFacts.Made(land, z, FrontierRoot.Year);
+            }
+
+            if (forceYear != FrontierRoot.Year)
+            {
+                forceYear = FrontierRoot.Year;
+                for (int z = 0; z < states.Length; z++) force[z].z = Sails(z, forceYear);
+                for (int t = 0; t < land.Tiles.Count; t++)
+                {
+                    force[t].x = Guards(t, forceYear, false) / Mathf.Max(guards[t], 1e-3f);
+                    force[t].w = Guards(t, forceYear, true) / Mathf.Max(heads[t], 1e-3f);
+                }
             }
 
             Shader.SetGlobalVectorArray(StateId, shown);
-            lightMaterial.SetVectorArray(ForceId, force);
+            Shader.SetGlobalVectorArray(ForceId, force);
             // among people no wall shines through the ground
             float through = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.3f, 1.2f, FrontierRoot.Distance));
             ghostRenderer.enabled &= through > 0;
-            Vector4 show = new Vector4(full, FaintRim, through, 0);
+            // how its gates stand is known of today's states
+            float known = FrontierRoot.Known;
+            Vector4 show = new Vector4(full, 0, through, known);
             wallMaterial.SetVector(ShowId, show);
             wallMaterial.SetFloat(ZWriteId, full > 0.5f ? 1 : 0);
             ghostMaterial.SetVector(ShowId, show);
             walked += GraphTime.Delta * Pace(0.4f);
             sailed += GraphTime.Delta * Pace(1.6f);
-            lightMaterial.SetVector(ShowId, new Vector4(full, 0, walked, sailed));
-            if (lightRenderer.enabled) Follow();
+            lightMaterial.SetVector(ShowId, new Vector4(full, known, walked, sailed));
+            if (!lightRenderer.enabled) return;
+            (fleets ??= new FrontierFleets(land, facts.fleets)).Tick(GraphTime.Delta);
+            lightMaterial.SetVectorArray(FleetId, fleets.Shown);
+            Follow();
         }
 
         /// <summary>What moves slows down as the view closes in: from nearer than this distance it crosses the screen no faster.</summary>
@@ -829,12 +879,13 @@ namespace Why.Frontier
         /// <summary>What one points at goes where its ships are, as FrWall.shader moves them.</summary>
         void Follow()
         {
-            foreach (Flock f in flocks)
+            for (int i = 0; i < flocks.Count; i++)
             {
+                Flock f = flocks[i];
                 float round = sailed * (0.10f + 0.05f * f.Phase) + 2 * Mathf.PI * f.Phase, turn = f.Fleet.turn * Mathf.Deg2Rad;
                 float x = f.Fleet.a * Mathf.Cos(round), y = f.Fleet.b * Mathf.Sin(round), c = Mathf.Cos(turn), s = Mathf.Sin(turn);
-                f.Pick.U = f.Fleet.u + x * c - y * s;
-                f.Pick.V = f.Fleet.v + x * s + y * c;
+                f.Pick.U = fleets.Shown[i].x + x * c - y * s;
+                f.Pick.V = fleets.Shown[i].y + x * s + y * c;
                 f.Pick.Steps = FrontierRoot.Sea;
             }
         }
@@ -845,7 +896,7 @@ namespace Why.Frontier
             bool mine = FrontierState.Lens == Lens.Power;
             if (!mine && !dimmed) return;
 
-            float k = Mathf.SmoothStep(0, 1, own) * (1 - FrontierRoot.True);
+            float k = whole;
             for (int z = 0; z < states.Length; z++)
             {
                 // its allies light up with their walls
@@ -864,8 +915,9 @@ namespace Why.Frontier
         {
             float beat = 0;
             int now = -1;
-            if (picked >= 0 && full > 0.1f) Join();
-            if (picked >= 0 && company.Count > 0 && full > 0.1f)
+            bool asked = picked >= 0 && full > 0.1f && PowerWords.Ruled;
+            if (asked) Join();
+            if (asked && company.Count > 0)
             {
                 sincePick += GraphTime.Delta;
                 float t = sincePick / PulseSeconds;
@@ -967,8 +1019,8 @@ namespace Why.Frontier
             foreach (PowerFacts.State o in states) world += o.military;
             card.Row("Spends per person", $"{(rough ? "≈" : "")}{FrontierLaw.Money(Spending(pick.Zone), 2)} a year, {s.share:0}% of income", s.share / 100, FrontierLaw.State);
             StateRivers.Read?.Tell(pick.Zone, card);
-            card.Row($"Soldiers, {Place(s.rank)} of {states.Length}", $"{FrontierLaw.Money(s.military * 1e9, 3)} in 2025", s.military / world, FrontierLaw.Attention);
-            card.Row("Democracy, 0 to 1", s.democracy.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture), s.democracy, FrontierLaw.People);
+            card.Row($"Soldiers, {Place(s.rank)} of {states.Length}", $"{FrontierLaw.Money(s.military * 1e9, 3)} in 2025", s.military / world, FrontierLaw.State);
+            card.Row("Democracy, 0 to 1", s.democracy.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture), s.democracy, FrontierLaw.State);
             if (s.warheads > 0) card.Row("Nuclear warheads", "≈" + s.warheads.ToString("#,0", System.Globalization.CultureInfo.InvariantCulture));
             Join();
             string with = "";

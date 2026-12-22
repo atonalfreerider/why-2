@@ -9,9 +9,10 @@ using UnityEngine.Rendering;
 namespace Why.Frontier
 {
     /// <summary>
-    /// Companies as living bodies: each floats over its headquarters at the height of its value, a bell of what its owners own around
-    /// the nerves of those who work in it, its chief executive at the crown. All are drawn by one mesh of few lights; the one or two
-    /// the camera is close to open into a finer one, with their nerves, their board and the arms that feed them.
+    /// Companies as living bodies: each floats over its headquarters at the height of its value, a bell of grains of what it works on around
+    /// the nerves of those who work in it, its chief executive at the crown, and gold inside it if it keeps more than an ordinary tenth. All
+    /// are drawn by one mesh of few lights; the one or two the camera is close to open into a finer one, with their nerves, their board and
+    /// the arms that feed them.
     /// </summary>
     public sealed class FrontierCompaniesLayer : GraphLayer
     {
@@ -28,6 +29,9 @@ namespace Why.Frontier
         /// other step aside, so none hangs like a balloon between the eye and the land.
         /// </summary>
         const float OpenFromPx = 100f, OpenPx = 160f, AsidePx = 84f;
+
+        /// <summary>How much of its light the land keeps behind an opened body.</summary>
+        const float LandBehind = 0.2f;
 
         static readonly int DataId = Shader.PropertyToID("_CoData"), LifeId = Shader.PropertyToID("_CoLife"), LookId = Shader.PropertyToID("_CoLook"), BodyId = Shader.PropertyToID("_Body"), FootId = Shader.PropertyToID("_Foot"), GrowId = Shader.PropertyToID("_Grow");
 
@@ -100,6 +104,7 @@ namespace Why.Frontier
                 c.Index = companies.Count;
                 c.Steps = FrontierLaw.Money(c.value * 1e9);
                 c.Temper = Temper.From(c.temper);
+                c.Works = FrontierTiers.Now.Company(c.id);
                 // what its people are paid is not in the research: taken as what a person of its land produces
                 c.Body = new FrontierCompanyBody(c, c.employees * land.Zones[c.Zone].gdpPerPerson / 1e9);
                 c.Pick = new Pick { Kind = Kind, Id = c.id, Name = c.name, Zone = c.Zone, Tile = c.tile, U = c.bu, V = c.bv, Steps = c.Steps, Data = c };
@@ -224,15 +229,17 @@ namespace Why.Frontier
                 else
                 {
                     float far = v.Length > 1 ? float.Parse(v[1], CultureInfo.InvariantCulture) : 1;
+                    // coming from afar the peaks and the bodies still stand high for a frame: the rig would lift the eye over them, or let it
+                    // fall from the body to the ground if that frame is a slow one
+                    int left = 6;
                     void Look(CameraRig r)
                     {
                         resting = (Company)p.Data;
-                        r.SetPose(PoseInside(resting, r.Pose, far));
+                        FrontierRoot.Arrive(r, PoseInside(resting, r.Pose, far), 0, resting.tile);
+                        if (--left > 0) waiting += Look;
                     }
 
-                    // coming from afar the peaks still stand high for a frame, and the rig would lift the eye over them
                     Look(rig);
-                    waiting += Look;
                 }
             });
             Debug.Log($"[Why] FrontierCompaniesLayer: {companies.Count} companies, {links.Count} links, {(farLarge.Indices + farRest.Indices) / 3} lights, {closeLights.Indices / 3} in an opened one");
@@ -315,8 +322,12 @@ namespace Why.Frontier
         /// <summary>Where the eye rests on a body, from its middle: between the crown and the ends of its arms.</summary>
         static float Rest(Company c) => 0.5f * (c.Body.Top - c.Body.Reach) * 0.8f;
 
-        /// <summary>How the camera looks into a body, and how much more of the screen the card takes than the ruler across from it.</summary>
-        const float InsidePitch = 25, CardPx = 210;
+        /// <summary>
+        /// How the camera looks into a body, and how much more of the screen the card takes than the ruler across from it. On a screen held
+        /// upright the body stands between the words at the head and the card: so far down these reach, and so far up a card with three lines
+        /// of text, and with every line more, each of about so many letters (in pixels of a screen 1080 wide).
+        /// </summary>
+        const float InsidePitch = 25, CardPx = 210, HeadPx = 450, TallCardPx = 1112, LinePx = 42, LineLetters = 44;
 
         CameraPose PoseInside(Company c, CameraPose from, float far)
         {
@@ -324,15 +335,36 @@ namespace Why.Frontier
             GraphRoot root = GraphRoot.Instance;
             float aspect = root != null ? root.Rig.Cam.aspect : 1.78f;
             // as tall as the frame has room for, and on a screen held upright as wide
-            float tall = ((c.Body.Top + c.Body.Reach) * cos + 1.7f * c.Body.Scale * sin) / 0.62f, wide = 3.4f * c.Body.Scale / aspect;
+            float tall = ((c.Body.Top + c.Body.Reach) * cos + 1.7f * c.Body.Scale * sin) / 0.62f, wide = 3.4f * c.Body.Scale / aspect, above = 0, rim = 0;
+            bool upright = FrontierState.Picked != null && aspect < 1;
+            if (upright)
+            {
+                float high = Screen.height / ScreenLayout.UiScale, card = TallCardPx + LinePx * Mathf.Max(0, Lines(Write(c.Pick).Text) - 3), slope = 2 / root.Rig.Cam.projectionMatrix[1, 1];
+                rim = 0.55f * c.Body.Scale * sin;   // so much lower hangs its near edge
+                tall = ((c.Body.Top - c.Body.Bottom) * cos + rim) / (slope * Mathf.Max(0.1f, 1 - (HeadPx + card) / high));
+                above = 0.5f * slope * (card - HeadPx) / high;
+            }
+
             from.Distance = Mathf.Max(0.03f, Mathf.Max(tall, wide) * far);
+            FrontierRoot.Pretend(c.tile, from.Distance);
             Vector3 p = Settled(c, from.Distance);
+            FrontierRoot.Restore();
             p.y += Rest(c);
             // the card of what is picked takes the right edge of a wide screen: the body stands in the middle of the rest
             float aside = FrontierState.Picked != null ? CardPx / 1304f * Mathf.InverseLerp(1.2f, 1.6f, aspect) : 0;
-            from.Target = FrontierRoot.ToWorld(p) + Quaternion.Euler(0, from.Yaw, 0) * Vector3.right * (0.5f * aside * from.Distance);
+            float below = (0.5f * (c.Body.Top + c.Body.Bottom - rim / cos) - Rest(c)) / from.Distance, before = 0;
+            if (upright) before = Mathf.Clamp((above * (1 - below * sin) - below * cos) / (sin - above * cos), 0, 0.95f * HoldUpright * c.Body.Scale / from.Distance);
+            from.Target = FrontierRoot.ToWorld(p) + Quaternion.Euler(0, from.Yaw, 0) * new Vector3(0.5f * aside, 0, -before) * from.Distance;
             from.Pitch = InsidePitch;
             return from;
+        }
+
+        /// <summary>About how many lines a text takes on a screen held upright.</summary>
+        static int Lines(string text)
+        {
+            int n = 0;
+            foreach (string part in text.Split('\n')) n += Mathf.CeilToInt(part.Length / LineLetters);
+            return n;
         }
 
         void GoInside(Company c)
@@ -340,7 +372,7 @@ namespace Why.Frontier
             GraphRoot root = GraphRoot.Instance;
             if (root == null) return;
             CameraPose p = PoseInside(c, root.Rig.Pose, 1);
-            root.Rig.FlyTo(p, 2.4f);
+            FrontierRoot.Arrive(root.Rig, p, 2.4f, c.tile);
         }
 
         // the camera may rest on a body as it rests on the ground: the target of a view into one stays up there
@@ -348,25 +380,31 @@ namespace Why.Frontier
         {
             if (resting == null) return under;
             Vector3 p = FrontierRoot.ToFrontier(world), b = at[resting.Index];
-            float reach = Hold * resting.Body.Scale, dx = b.x - p.x, dz = b.z - p.z;
+            float reach = Hold(resting) * resting.Body.Scale, dx = b.x - p.x, dz = b.z - p.z;
             return dx * dx + dz * dz > reach * reach ? under : FrontierRoot.ToWorld(new Vector3(p.x, b.y + Rest(resting), p.z)).y;
         }
 
-        /// <summary>How far from a body's middle, in units of its shape, the camera's target still belongs to it.</summary>
-        const float Hold = 1.7f;
+        /// <summary>
+        /// How far from a body's middle, in units of its shape, the camera's target still belongs to it. On a screen held upright one looks
+        /// at a place well before the body, so that it stands above its card.
+        /// </summary>
+        float Hold(Company c) => ScreenLayout.IsPortrait && (c == picked || c == resting) ? HoldUpright : HoldWide;
+
+        const float HoldWide = 1.7f, HoldUpright = 6;
 
         /// <summary>The body the camera's target is at: over its place, and nearer to its height than to the ground's.</summary>
         Company RestingOn(Vector3 focus)
         {
             Company found = null;
-            float nearest = Hold * Hold;
+            float nearest = HoldWide * HoldWide;
             foreach (Company c in companies)
             {
                 Vector3 b = at[c.Index];
-                float dx = b.x - focus.x, dz = b.z - focus.z, off = (dx * dx + dz * dz) / (c.Body.Scale * c.Body.Scale);
-                if (off >= nearest) continue;
+                float dx = b.x - focus.x, dz = b.z - focus.z, off = (dx * dx + dz * dz) / (c.Body.Scale * c.Body.Scale), hold = Hold(c);
+                if (off >= (hold > HoldWide ? hold * hold : nearest)) continue;
                 float ground = land.GroundAt(new Vector2(focus.x, focus.z));
                 if (focus.y < Mathf.Lerp(ground, b.y + Rest(c), 0.6f)) continue;
+                if (hold > HoldWide) return c;
                 nearest = off;
                 found = c;
             }
@@ -474,6 +512,8 @@ namespace Why.Frontier
             }
 
             Open(first, second, dt);
+            // the land behind an opened body steps back: one looks at what is in it
+            FrontierGroundLayer.Dim(this, Mathf.Lerp(1, LandBehind, Mathf.SmoothStep(0, 1, opened)));
             lifeTexture.SetPixelData(life, 0);
             lifeTexture.Apply(false);
             crown = Mathf.MoveTowards(crown, picked != null ? 1 : 0, dt * 2);
@@ -489,11 +529,17 @@ namespace Why.Frontier
             if (linksOn.enabled) FrontierFlows.SetAlpha(linksMaterial, ties * (1 - 0.8f * opened));
             PlaceNames(rig, view, half);
             PlaceInside(rig, first);
+            if (!worded) return;
+            int o = insideOf.Index;
+            // seen from above the near side of its rim hangs lower than its foot
+            float low = On(view, at[o] + Vector3.up * insideOf.Body.Bottom, half).y - broad[o].x * Mathf.Max(0, Mathf.Sin(rig.Pose.Pitch * Mathf.Deg2Rad));
+            float top = On(view, at[o] + Vector3.up * insideOf.Body.Top, half).y;
+            filled = new Rect(half.x + spot[o].x - broad[o].x, half.y + low, 2 * broad[o].x, Mathf.Max(1, top - low));
         }
 
         /// <summary>Whether a lens asks about a company: Power about those a state holds, Attention about those that sell what people look at, the others about all.</summary>
         static bool Asked(Company c, Lens lens) =>
-            lens == Lens.Power ? c.state >= 0.05f || c.stateAssumed : lens != Lens.Attention || Watched.IsMatch(c.industry ?? "");
+            lens == Lens.Power ? FrontierRoot.Between > 0.5f && FrontierRoot.Measure == Measure.Power && (c.state >= 0.05f || c.stateAssumed) : lens != Lens.Attention || Watched.IsMatch(c.industry ?? "");
 
         static readonly System.Text.RegularExpressions.Regex Watched = new System.Text.RegularExpressions.Regex("advertising|social media|streaming|games", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
@@ -558,7 +604,8 @@ namespace Why.Frontier
         void Choose(in Matrix4x4 view, float d, Lens lens, float dt)
         {
             if ((sinceChosen += dt) < 0.2f) return;
-            int room = FrontierRoot.Year > 2031 ? 0 : lens == Lens.Money ? d > 5 ? 0 : d > 3.6f ? 3 : 5 : lens == Lens.People ? 5 : lens == Lens.Future ? 0 : 3, n = 0;
+            Belong(FrontierRoot.Between < 0.5f);
+            int room = FrontierRoot.Year > 2031 ? 0 : lens == Lens.Money ? d > 5 ? 0 : d > 3.6f ? 3 : 5 : lens == Lens.People ? 5 : lens == Lens.Future || FrontierRoot.Between < 0.5f ? 0 : 3, n = 0;
             foreach (Company c in byRank)
             {
                 int i = c.Index;
@@ -571,6 +618,23 @@ namespace Why.Frontier
             }
 
             sinceChosen = 0;
+        }
+
+        bool landed;
+
+        /// <summary>From afar a body hangs over another land than its own on the screen: there its name says where it belongs, "TSMC, Taiwan". America's have the land below them.</summary>
+        void Belong(bool say)
+        {
+            LabelSystem labels = GraphRoot.Instance != null ? GraphRoot.Instance.Labels : null;
+            if (landed == say || labels == null || picked != null) return;
+            landed = say;
+            foreach (Company c in companies)
+            {
+                if (c.zone == "USA" || worded && c == insideOf) continue;
+                string text = say ? c.Short + ", " + land.Zones[c.Zone].name : c.Short;
+                labels.SetText(names[c.Index], text);
+                nameEm[c.Index] = Em(text);
+            }
         }
 
         /// <summary>The two bodies that stand largest on the screen open; one that leaves closes before its place is given away.</summary>
@@ -632,7 +696,7 @@ namespace Why.Frontier
                 names[c.Index] = FrontierLabels.Add(this, new LabelSpec
                 {
                     Text = c.Short, Priority = Weight(c), Rank = (float)c.value, SizePx = c.Rank < 5 ? 14 : 13, Align = TextAlignmentOptions.Center,
-                    Color = Color.Lerp(GraphStyle.Text, FrontierLaw.Capital, 0.30f), Plate = Behind, Fallbacks = new Vector2[3]
+                    Color = GraphStyle.Text, Plate = Behind, Fallbacks = new Vector2[3]
                 }, c.tile, c.bu, c.bv, c.Steps, 0, 0, float.PositiveInfinity, () => Named(c));
             }
 
@@ -655,6 +719,8 @@ namespace Why.Frontier
         {
             int i = c.Index;
             if (life[i].x < 0.6f || !(FrontierRoot.Here || GraphRoot.Instance.TourActive && FrontierRoot.Distance < 15)) return false; // from the clock they are lights, no names
+            // on a screen held upright the card right under an opened body names it, and its name would lie on its gold
+            if (c == picked && worded && c == insideOf && ScreenLayout.IsPortrait) return false;
             if (c == picked || c == hovered) return true;
             if (picked != null) return tied[i];
             return opened > 0.3f ? life[i].z > 0 : chosen[i];
@@ -784,6 +850,19 @@ namespace Why.Frontier
         const int InStaff = 0, InWant = 1, InFear = 2, InState = 3, InOwn = 4;
 
         bool worded;
+        Rect filled;   // the room on the screen of the body looked into
+
+        /// <summary>Whether one looks into an opened body: its own words stand beside it, and those of the land wait.</summary>
+        internal static bool Within => instance != null && instance.worded;
+
+        /// <summary>The id of the company one looks into, null if none.</summary>
+        internal static string Into => Within ? instance.insideOf.id : null;
+
+        /// <summary>Half the room of a short name.</summary>
+        static readonly Vector2 NameRoom = new Vector2(40, 12);
+
+        /// <summary>Whether a name in the middle of that place of the screen (in pixels) would be written on that body.</summary>
+        internal static bool Hides(Vector2 pixel) => Within && ((pixel / ScreenLayout.UiScale - instance.filled.center) / (0.5f * instance.filled.size + NameRoom)).sqrMagnitude < 1;
 
         void WriteInside(Company c)
         {
@@ -803,11 +882,12 @@ namespace Why.Frontier
             };
             inside = new[]
             {
-                c.employees > 0 ? Word(FrontierLaw.Short(c.employees) + " people work in it", Color.Lerp(FrontierLaw.People, Color.white, 0.55f), 4.6f) : null,
-                Word("buyers want " + Need(c.want) + ", ≈" + Percent(c.desire), Color.Lerp(FrontierLaw.Desire, Color.white, 0.45f), 4.8f),
-                Word("buyers fear " + Need(c.fear) + ", ≈" + Percent(1 - c.desire), Color.Lerp(FrontierLaw.Fear, Color.white, 0.4f), 4.7f),
+                c.employees > 0 ? Word(FrontierLaw.Short(c.employees) + " people work in it", GraphStyle.Text, 4.6f) : null,
+                Word("buyers want " + Need(c.want) + ", ≈" + Percent(c.desire), GraphStyle.Text, 4.8f),
+                Word("buyers fear " + Need(c.fear) + ", ≈" + Percent(1 - c.desire), GraphStyle.Text, 4.7f),
                 c.state > 0 ? Word(c.stateAssumed ? "steel: " + c.stateBy + " controls it" : "steel: " + c.stateBy + "'s " + Percent(c.state) + c.stateOf, Color.Lerp(FrontierLaw.State, Color.white, 0.35f), 4.5f) : null,
-                c.income.HasValue ? Word(c.income.Value >= 0 ? FrontierLaw.Money(c.income.Value * 1e9, 2) + " a year is left for its owners" : "it loses " + FrontierLaw.Money(-c.income.Value * 1e9, 2) + " a year: its owners feed it", Color.Lerp(FrontierLaw.Capital, Color.white, 0.25f), 4.65f) : null
+                !c.income.HasValue ? Word("what it keeps\nis not published", GraphStyle.Text, 4.65f) : Word(c.Spike > 0 ? "gold: it keeps " + (c.Beside > 0 ? "≈" : "") + FrontierLaw.Money(c.Spike * 1e9, 2) + " a year\nbeyond the ordinary" : c.Beside > 0 ? "little of its profit\ncomes from its work" : c.income.Value >= 0 ? "it keeps nothing\nbeyond the ordinary"
+                    : "it loses " + FrontierLaw.Money(-c.income.Value * 1e9, 2) + " a year:\nits owners feed it", c.Spike > 0 ? FrontierLaw.Gilt : GraphStyle.Text, 4.65f)
             };
             List<LabelSpec> all = new List<LabelSpec>();
             foreach (LabelSpec s in inside)
@@ -821,7 +901,7 @@ namespace Why.Frontier
         /// <summary>The words over an opened body: its name, who runs it, and who can replace them.</summary>
         static string Crown(Company c)
         {
-            return $"<size=118%>{c.Short}</size>\n<color=#C6D6FF>{c.ceo}, {Role(c)}</color>\n<size=92%><color=#A3ABBC>{Ring(c)}</color></size>";
+            return $"<size=118%>{c.Short}</size>\n<color=#CDD3DF>{c.ceo}, {Role(c)}</color>\n<size=92%><color=#A3ABBC>{Ring(c)}</color></size>";
         }
 
         static string Ring(Company c) => string.IsNullOrEmpty(c.ring) ? "chosen by its board" : c.ring;
@@ -865,7 +945,8 @@ namespace Why.Frontier
             float s = b.Scale, turn = (float)(FlowClock.Wrapped * FlowClock.SeamlessRate(0.0062f) + b.Size.y * 7.3f);
             Put(InStaff, on, p + right * (1.02f * s), new Vector2(16, rows), 1);
             Put(InOwn, on, p - right * (1.02f * s), new Vector2(-16, rows), -1);
-            Put(InState, on, p - right * (0.96f * s) + Vector3.up * (0.5f * b.Top), new Vector2(-16, 6 + 1.9f * rows), -1);
+            // beside its band round the rim
+            Put(InState, on, p - right * (0.98f * s) + Vector3.up * Mathf.Lerp(b.Bottom, b.Top, 0.08f), new Vector2(-16, 1.9f * rows), -1);
             // the arms of a wish and those of a fear hang on opposite sides; the body turns, so once in a while they change places
             float a = (turn + 0.5f * insideOf.desire) * 2 * Mathf.PI, lie = Vector3.Dot(new Vector3(Mathf.Cos(a), 0, Mathf.Sin(a)), right);
             if (Mathf.Abs(lie) > 0.12f || wantSide == 0) wantSide = lie >= 0 ? 1 : -1;
@@ -965,9 +1046,13 @@ namespace Why.Frontier
                 float far = new Vector2(a.x - b.x, a.z - b.z).magnitude, arc = Mathf.Clamp(0.42f * far, 0.15f, 3f), bow = 0.05f * far * (l.owns ? -1 : 1);
                 Vector2 way = new Vector2(b.x - a.x, b.z - a.z) / Mathf.Max(far, 1e-4f);
                 FlowEnd from = Rim(l.From, way), to = Rim(l.To, -way);
-                Color tint = l.owns ? Color.Lerp(FrontierLaw.Capital, Color.white, 0.3f) : FrontierLaw.Capital;
-                flows.Thread(from, to, tint, l.owns ? 2f : 1.3f, l.owns ? 0.7f : 0.42f, FlowRise.Straight, arc, bow, 40);
-                if (!l.owns) flows.Packets(from, to, tint, 6 + Mathf.RoundToInt(4 * far), 3.5f + 1.1f * far, 2.8f, 1.5f, FlowRise.Straight, arc, bow);
+                // to own is a plain thread; money wears what it buys, the work of whoever is paid
+                flows.Thread(from, to, FrontierLaw.State, l.owns ? 2f : 1.3f, l.owns ? 0.7f : 0.30f, FlowRise.Straight, arc, bow, 40);
+                for (int t = 0; t < 3 && !l.owns; t++)
+                {
+                    int grains = Mathf.RoundToInt((6 + 4 * far) * l.To.Works[t]);
+                    if (grains > 0) flows.Packets(from, to, FrontierTiers.Light((Tier)t), grains, 3.5f + 1.1f * far, 2.8f, 1.5f, FlowRise.Straight, arc, bow);
+                }
             }
 
             Mesh old = linksMesh.sharedMesh;
@@ -1028,40 +1113,98 @@ namespace Why.Frontier
         Card Write(Pick pick)
         {
             if (!(pick.Data is Company c)) return null;
-            string temper = c.Temper.Words;
-            string what = string.IsNullOrEmpty(c.sells) ? "" : c.sells + ". ";
-            string who = c.ceo + (c.Body.Self.w > 1.5f ? " run it" : " runs it"), run = c.chief.Length > 0 ? $"{who}. {c.chief}"
-                : c.stateAssumed ? $"{who}. {char.ToUpperInvariant(c.stateBy[0]) + c.stateBy.Substring(1)} controls it and can replace the chief."
-                : who + ", chosen by its board.";
             Card card = new Card
             {
                 Title = c.name,
                 Subtitle = $"{c.industry}, {c.city}" + (c.founded > 0 ? $", since {c.founded}" : ""),
-                Text = what + run + (temper.Length > 0 ? $" It {temper} (judged)." : ""),
-                Accent = c.state >= 0.5f ? FrontierLaw.State : FrontierLaw.Capital,
-                Source = "Value, sales, profit and staff as reported, December 2026"
-                    + (c.valueKind == "market cap" ? "" : c.valueKind == "estimate" ? "; its value is an estimate" : "; its value is from its last sale of shares")
-                    + ". Why buyers pay and its temper were judged by an AI" + (c.stateAssumed ? "; how much the state owns is assumed" : "") + "."
+                Accent = FrontierTiers.Color(c.Tier),
+                Source = AsOf + " Reported: value, sales, profit, staff. Judged: what it works on, why buyers pay, its temper."
+                    + (c.valueKind == "market cap" ? "" : c.valueKind == "estimate" ? " Its value is an estimate." : " Its value is from its last sale of shares.")
+                    + (c.stateAssumed ? " How much the state owns is assumed." : "") + (FrontierTiers.Now.Beside(c.id) is { says: { Length: > 0 } } rest ? " " + rest.says : "")
             };
-            card.Row("Worth", FrontierLaw.Money(c.value * 1e9, 3), float.NaN, FrontierLaw.Capital);
-            if (c.value2025 > 0)
+            for (int t = 2, said = 0; t >= 0; t--)
             {
-                double change = c.value / c.value2025 - 1;
-                card.Row("Since the end of 2025", (change >= 0 ? "+" : "-") + Math.Round(100 * Math.Abs(change)).ToString("0", CultureInfo.InvariantCulture) + "%");
+                if (c.Works[t] >= 0.1f) card.Row((said++ == 0 ? "Works on " : "") + (t == 2 ? "knowledge" : t == 1 ? "living things" : "matter"), "≈" + Percent(c.Works[t]), c.Works[t], FrontierTiers.Color((Tier)t));
             }
 
-            if (c.revenue > 0) card.Row("Sells in a year", FrontierLaw.Money(c.revenue * 1e9, 3));
-            if (c.income.HasValue) card.Row(c.income.Value >= 0 ? "Left for its owners" : "Lost in a year", FrontierLaw.Money(Math.Abs(c.income.Value) * 1e9, 3), float.NaN, FrontierLaw.Capital);
-            if (c.employees > 0)
+            double change = c.value2025 > 0 ? c.value / c.value2025 - 1 : 0;
+            card.Row(c.value2025 > 0 ? $"Worth, {(change >= 0 ? "up" : "down")} {Percent((float)Math.Abs(change))} since 2025" : "Worth", FrontierLaw.Money(c.value * 1e9, 3));
+            string sold = c.revenue > 0 ? FrontierLaw.Money(c.revenue * 1e9, 3) : null;
+            if (c.income.HasValue)
             {
-                card.Row("People who work in it", FrontierLaw.Short(c.employees, 3));
-                card.Row("Worth per employee", FrontierLaw.Money(c.value * 1e9 / c.employees, 2));
+                bool kept = c.income.Value >= 0, owns = c.Beside > 0;
+                string about = owns ? "≈" : "";   // how much of its profit is work is judged
+                if (owns && c.Earned <= 0) card.Row("Sold in a year", sold);
+                else card.Row((kept ? "Left" : "Lost") + (sold == null ? " in a year" : (kept ? " of " : ", with ") + sold + " sold"), about + FrontierLaw.Money(Math.Abs(c.Earned) * 1e9, 3));
+                if (c.Spike > 0) card.Row("Beyond an ordinary 10%", about + FrontierLaw.Money(c.Spike * 1e9, 3), Mathf.Clamp01((float)(c.Spike / c.revenue)), FrontierLaw.Capital);
+                else if (kept && !owns) card.Row("Beyond an ordinary 10%", "nothing");
+                if (owns) card.Row("Gains beside its work", "≈" + FrontierLaw.Money(c.Beside * 1e9, 3));
+            }
+            else
+            {
+                if (sold != null) card.Row("Sold in a year", sold);
+                card.Row("Profit", "not published");
             }
 
-            card.Row("Buyers pay toward a desire", Percent(c.desire) + " (judged)", c.desire, FrontierLaw.Desire);
-            card.Row("Buyers pay away from a fear", Percent(1 - c.desire) + " (judged)", 1 - c.desire, FrontierLaw.Fear);
+            card.Row("Bought from desire", "≈" + Percent(c.desire), c.desire);
+            if (c.employees > 0) card.Row("Employees", FrontierLaw.Short(c.employees, 3));
+            card.Text = Said(c, card);
             card.Button("Go inside", () => GoInside(c));
             return card;
+        }
+
+        /// <summary>
+        /// So many words a card holds; of a longer one the panel keeps only the first sentence (FrontierCardPanel). The first line of its
+        /// source takes some of them, and so many rows, fewer on a screen held upright.
+        /// </summary>
+        const int CardWords = 60, CardRows = 8, TallCardRows = 5;
+
+        /// <summary>The first line of its source, all that is seen of it until it is unfolded.</summary>
+        const string AsOf = "As of December 2026; \u2248 judged by AI.";
+
+        /// <summary>
+        /// What is said of a company, as much as its card has room for and the most telling first: what it sells and who runs it, its moat,
+        /// who can replace the chief (if there is no room, that is told with the source, and over the opened body), and last its temper.
+        /// </summary>
+        static string Said(Company c, Card card)
+        {
+            int left = CardWords - Count(AsOf) - Count(card.Title) - Count(card.Subtitle);
+            for (int i = 0; i < Mathf.Min(card.Rows.Count, ScreenLayout.IsPortrait ? TallCardRows : CardRows); i++) left -= Count(card.Rows[i].Label) + Count(card.Rows[i].Value);
+            bool Fits(string more)
+            {
+                int n = Count(more);
+                if (n > left) return false;
+                left -= n;
+                return true;
+            }
+
+            string said = (string.IsNullOrEmpty(c.sells) ? "" : c.sells + ". ") + c.ceo + (c.Body.Self.w > 1.5f ? " run it" : " runs it");
+            left -= Count(said);
+            string moat = ChainMoatWords.Sentence(ChainMoatWords.Of(c.id, c.name));
+            moat = moat.Length > 0 && Fits(moat) ? "\n" + moat : "";
+            string votes = c.chief.Length > 0 ? c.chief : c.stateAssumed ? $"{char.ToUpperInvariant(c.stateBy[0]) + c.stateBy.Substring(1)} controls it and can replace the chief." : null;
+            int stop = votes?.IndexOf(". ", StringComparison.Ordinal) ?? -1;
+            string first = stop > 0 ? votes.Substring(0, stop + 1) : votes;
+            bool whole = votes == null || Fits(votes);
+            said += votes == null ? Fits("chosen by its board") ? ", chosen by its board." : "." : whole ? ". " + votes : Fits(first) ? ". " + first : ".";
+            if (!whole) card.Source = card.Source.Insert(AsOf.Length, " " + votes);
+            // whoever has much to tell leaves its temper out: a card is read in one glance
+            string temper = c.Temper.Words;
+            return said + (whole && temper.Length > 0 && said.Length + moat.Length <= 150 && Fits(temper + " It judged") ? $" It {temper} (judged)." : "") + moat;
+        }
+
+        /// <summary>The words of a text as the panel counts them: a number is none.</summary>
+        static int Count(string text)
+        {
+            int n = 0;
+            foreach (string word in (text ?? "").Split(' ', '\n'))
+            {
+                int i = 0;
+                while (i < word.Length && !char.IsLetterOrDigit(word[i])) i++;
+                if (i < word.Length && char.IsLetter(word[i])) n++;
+            }
+
+            return n;
         }
     }
 }

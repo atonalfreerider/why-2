@@ -55,7 +55,7 @@ namespace Why.Frontier
             {
                 meshes[i] = new Mesh { name = "MoneyClose" };
                 meshes[i].MarkDynamic();
-                materials[i] = FrontierFlows.Material("FrontierMoneyClose", 1, 3244);
+                materials[i] = FrontierMoneyLayer.RiverMaterial("FrontierMoneyClose", 3244);
                 renderers[i] = add("MoneyClose", meshes[i], materials[i]);
                 renderers[i].enabled = false;
             }
@@ -152,11 +152,11 @@ namespace Why.Frontier
             Version++;
         }
 
-        /// <summary>Whether the camera has left what the last mesh was built for; notes where it is now.</summary>
+        /// <summary>Whether the camera has left what the last mesh was built for, or looks into another company; notes where it is now.</summary>
         bool Moved(int focusTile, Vector3 at, Vector3 from)
         {
             See(looking, focusTile, at, from);
-            if (tile == focusTile && eye.Off(looking.At) < Reach * eye.Distance && looking.Distance > Closer * eye.Distance && looking.Distance < Further * eye.Distance && eye.OffEye(looking.From) < eye.Distance
+            if (tile == focusTile && looking.Into == eye.Into && eye.Off(looking.At) < Reach * eye.Distance && looking.Distance > Closer * eye.Distance && looking.Distance < Further * eye.Distance && eye.OffEye(looking.From) < eye.Distance
                 && Mathf.Abs(shown[front].Stands - stood[front]) * eye.Step < (FrontierRoot.Year == FrontierRoot.WantYear ? Risen : Rising) * eye.Distance) return false;
             See(eye, focusTile, at, from);
             return true;
@@ -172,6 +172,7 @@ namespace Why.Frontier
             eye.Distance = Vector3.Distance(at, from) / grow;
             eye.At = new Vector3((at.x - centre.x) / grow, (at.z - centre.y) / grow, at.y / (grow * eye.Step));
             eye.From = new Vector3((from.x - centre.x) / grow, (from.z - centre.y) / grow, from.y / (grow * eye.Step));
+            eye.Into = FrontierCompaniesLayer.Into;
         }
     }
 }

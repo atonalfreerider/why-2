@@ -9,15 +9,12 @@ namespace Why.UI
     using Lens = Why.Frontier.Lens;
 
     /// <summary>
-    /// Five words, five questions: which light falls on the land. The chosen word is bright, underlined in its colour, and its
+    /// Five words, five questions: which light falls on the land. The chosen word is bright and underlined, and its
     /// question stands above; the pointer over another word shows what that one would ask. Keys 1 to 5. Right of them the one
     /// white button, always the viewer's next step: "Place me", then "Go to me", and from there "My ways up" and back.
     /// </summary>
     internal sealed class FrontierLensBar
     {
-        /// <summary>Goods are matter: a soft red (as the ships of the power lens).</summary>
-        public static readonly Color Goods = new Color(1f, 0.30f, 0.22f);
-
         const float WordSize = 18f, Gap = 30f, MarkSide = 11f;
 
         /// <summary>From how far off the button looks at the viewer's own figure, and from how far off their ways up can be seen.</summary>
@@ -28,18 +25,19 @@ namespace Why.UI
         {
             Place,
             Go,
-            Ways
+            Ways,
+            River
         }
 
-        static readonly string[] Steps = { "Place me", "Go to me", "My ways up" };
+        static readonly string[] Steps = { "Place me", "Go to me", "My ways up", "My river" };
 
         static readonly (string word, string question, Color color, FrontierMark mark)[] Lenses =
         {
             ("People", "Where does everyone stand?", FrontierLaw.People, FrontierMark.Disc),
-            ("Money", "Where does each dollar go?", FrontierLaw.Capital, FrontierMark.Disc),
-            ("Power", "Who answers to whom?", FrontierLaw.State, FrontierMark.Disc),
+            ("Money", "Where does each dollar go?", FrontierLaw.People, FrontierMark.Disc),
+            ("Power", "Who holds power?", FrontierLaw.State, FrontierMark.Disc),
             ("Attention", "Who is watched?", FrontierLaw.Attention, FrontierMark.Disc),
-            ("Future", "What can happen next?", FrontierLaw.Capital, FrontierMark.Grain)
+            ("Future", "What can happen next?", FrontierLaw.People, FrontierMark.Grain)
         };
 
         readonly RectTransform bar, underline, place;
@@ -50,7 +48,10 @@ namespace Why.UI
         readonly UiFade barFade, placeFade;
         int asked = -1;
         string asks;
-        float asking, lineX, lineW, placeLit;
+        float asking, lineX, lineW, placeLit, lifted;
+
+        /// <summary>From the first question's mark to the last one's end.</summary>
+        public static float Wide { get; private set; }
         bool placeHovered;
         Step step;
 
@@ -62,7 +63,7 @@ namespace Why.UI
             for (int i = 0; i < words.Length; i++)
             {
                 Lens lens = (Lens)i;
-                words[i] = new FrontierWord(bar, Lenses[i].word, Lenses[i].word, WordSize, FrontierUi.Quiet, () => FrontierState.Lens = lens);
+                words[i] = new FrontierWord(bar, Lenses[i].word, Lenses[i].word, WordSize, FrontierUi.Quiet, () => FrontierState.Ask(lens));
                 marks[i] = FrontierUi.Picture(bar, "Mark " + i, Lenses[i].mark, Lenses[i].color, MarkSide);
             }
 
@@ -80,6 +81,7 @@ namespace Why.UI
             placeText.characterSpacing = -4;
             FrontierUi.Clickable(button.gameObject, on => placeHovered = on);
             LabelSystem.KeepClear(bar);
+            LabelSystem.KeepClear(question.rectTransform);      // over the levers of power it stands above the bar
             LabelSystem.KeepClear(place);
             barFade = new UiFade(bar.gameObject, 1, 4, true);
             placeFade = new UiFade(place.gameObject, 1, 4, true);
@@ -88,11 +90,13 @@ namespace Why.UI
         public void Listen() => asked = -1;
 
         /// <summary>What a word asks in the mode one is in; null where that mode has a row of words of its own.</summary>
-        static string Asks(int lens) => FrontierMode.Now == Mode.Where ? Lenses[lens].question : FrontierMode.Words[(int)FrontierMode.Now]?.Questions?[lens];
+        internal static string Asks(int lens) => FrontierMode.Now == Mode.Where ? Lenses[lens].question : FrontierMode.Words[(int)FrontierMode.Now]?.Questions?[lens];
 
         /// <summary>Placed and seen from afar, the viewer wants to come to themselves; standing there, to see where they could go.</summary>
         static Step Next()
         {
+            // where one asks why the viewer has a place too: in the river of money
+            if (FrontierMode.Now == Mode.Why && PersonRoot.Stage != null) return FrontierYou.Zone < 0 || PersonRoot.Mine ? Step.Place : Step.River;
             Pick you = FrontierState.You;
             if (you == null) return Step.Place;
             float d = FrontierRoot.Distance;
@@ -106,6 +110,9 @@ namespace Why.UI
             {
                 case Step.Place:
                     FrontierState.Placing = !FrontierState.Placing;
+                    break;
+                case Step.River:
+                    PersonRoot.ToMine();
                     break;
                 case Step.Go:
                     // the part that draws a person flies there when they are picked; picked already, the flight is ours. An open panel
@@ -132,11 +139,11 @@ namespace Why.UI
         public void Keys(Keyboard kb)
         {
             if (Asks(0) == null) return;
-            if (kb.digit1Key.wasPressedThisFrame || kb.numpad1Key.wasPressedThisFrame) FrontierState.Lens = Lens.People;
-            else if (kb.digit2Key.wasPressedThisFrame || kb.numpad2Key.wasPressedThisFrame) FrontierState.Lens = Lens.Money;
-            else if (kb.digit3Key.wasPressedThisFrame || kb.numpad3Key.wasPressedThisFrame) FrontierState.Lens = Lens.Power;
-            else if (kb.digit4Key.wasPressedThisFrame || kb.numpad4Key.wasPressedThisFrame) FrontierState.Lens = Lens.Attention;
-            else if (kb.digit5Key.wasPressedThisFrame || kb.numpad5Key.wasPressedThisFrame) FrontierState.Lens = Lens.Future;
+            if (kb.digit1Key.wasPressedThisFrame || kb.numpad1Key.wasPressedThisFrame) FrontierState.Ask(Lens.People);
+            else if (kb.digit2Key.wasPressedThisFrame || kb.numpad2Key.wasPressedThisFrame) FrontierState.Ask(Lens.Money);
+            else if (kb.digit3Key.wasPressedThisFrame || kb.numpad3Key.wasPressedThisFrame) FrontierState.Ask(Lens.Power);
+            else if (kb.digit4Key.wasPressedThisFrame || kb.numpad4Key.wasPressedThisFrame) FrontierState.Ask(Lens.Attention);
+            else if (kb.digit5Key.wasPressedThisFrame || kb.numpad5Key.wasPressedThisFrame) FrontierState.Ask(Lens.Future);
         }
 
         public void Layout(Vector2 size, bool portrait, float safeBottom)
@@ -155,6 +162,7 @@ namespace Why.UI
 
             const float height = 66;
             float bottom = portrait ? safeBottom + 56 : 48;
+            Wide = width;
             bar.Place(new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, bottom), new Vector2(width, height));
             float x = 0;
             for (int i = 0; i < words.Length; i++)
@@ -167,7 +175,8 @@ namespace Why.UI
             question.rectTransform.Place(new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, portrait ? 6 : 0), new Vector2(320, 24));
             if (portrait) place.Place(new Vector2(1, 0), new Vector2(1, 0), new Vector2(-HudKit.PortraitMargin, bottom + height - 24), Pill());
             else place.Place(new Vector2(0.5f, 0), new Vector2(0, 0.5f), new Vector2(width * 0.5f + 44, bottom + height - 46), Pill());
-            shade.rectTransform.Place(new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(size.x, portrait ? 300 : 210));
+            // higher where the legend stands over the questions (FrontierReadout.Layout)
+            shade.rectTransform.Place(new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(size.x, portrait ? 300 : size.x < 1640 ? 330 : 210));
             lineW = 0;
             if (asked >= 0) Over(asked);
         }
@@ -185,7 +194,7 @@ namespace Why.UI
             if (ScreenLayout.IsPortrait) return;
             float w = HudKit.Measure(question, question.text).x;
             float x = Mathf.Min(marks[i].rectTransform.anchoredPosition.x, bar.sizeDelta.x - w);
-            question.rectTransform.Place(new Vector2(0, 1), new Vector2(0, 1), new Vector2(x, 0), new Vector2(w, 24));
+            question.rectTransform.Place(new Vector2(0, 1), new Vector2(0, 1), new Vector2(x, lifted), new Vector2(w, 24));
         }
 
         public void Tick(float dt)
@@ -222,6 +231,14 @@ namespace Why.UI
                 }
             }
             else asking = Mathf.MoveTowards(asking, 1, dt * 5);
+
+            // over the levers of power
+            float lift = FrontierLeverRow.High * Mathf.SmoothStep(0, 1, FrontierLeverRow.Up);
+            if (lift != lifted)
+            {
+                lifted = lift;
+                if (asked >= 0) Over(asked);
+            }
 
             question.color = shown == chosen ? FrontierUi.Bright : FrontierUi.Quiet;
             question.alpha = asking;

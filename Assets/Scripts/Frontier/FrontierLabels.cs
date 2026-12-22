@@ -45,6 +45,22 @@ namespace Why.Frontier
             return spec;
         }
 
+        /// <summary>Pins a label that stands already to another place.</summary>
+        public static void Move(object owner, LabelSpec spec, int tile, float u, float v, float steps = float.NaN)
+        {
+            if (!groups.TryGetValue(owner, out List<Pin> pins)) return;
+            foreach (Pin p in pins)
+            {
+                if (p.Spec != spec) continue;
+                p.Tile = tile;
+                p.U = u;
+                p.V = v;
+                p.Steps = steps;
+                version = -1;
+                return;
+            }
+        }
+
         /// <summary>Hands an owner's labels to the label system (after adding them; main thread).</summary>
         public static void Publish(object owner)
         {

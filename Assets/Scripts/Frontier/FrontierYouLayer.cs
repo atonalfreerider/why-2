@@ -708,7 +708,7 @@ namespace Why.Frontier
             (figure, figureDraw, figureLight) = Card("Figure", FigurePicture(), 3261);
             Show(false);
 
-            Color soft = new Color(0.80f, 0.84f, 0.92f);
+            Color soft = new Color(0.82f, 0.84f, 0.89f);
             youLabel = Label(16, 60, Color.white, TMPro.TextAlignmentOptions.Right, new Vector2(-20, -4));
             saidLabel = Label(14, 58, soft, TMPro.TextAlignmentOptions.Left, new Vector2(12, -60));
             lampLabel = Label(14, 50, soft, TMPro.TextAlignmentOptions.Right, new Vector2(-18, 0));
@@ -751,7 +751,7 @@ namespace Why.Frontier
         }
 
         /// <summary>A way's name and price, and beneath it what that means.</summary>
-        static string Named(string name, string price, string meaning) => $"<b>{name}</b> {price}\n<size=80%><color=#CCD6EB>{meaning}</color></size>";
+        static string Named(string name, string price, string meaning) => $"<b>{name}</b> {price}\n<size=80%><color=#D1D6E1>{meaning}</color></size>";
 
         /// <summary>"USA,35,40000,900": a land, an age, what they own, who follows them.</summary>
         void ShotYou(string v)
@@ -995,7 +995,7 @@ namespace Why.Frontier
 
         void Tell()
         {
-            FrontierPerson.Cell(land, stand * land.Grow(face.Tile), out int x, out int y);
+            FrontierPerson.Cell(land, face.Tile, stand * land.Grow(face.Tile), out int x, out int y);
             FrontierPerson p = FrontierPerson.At(land, face.Tile, x, y);
             p.U = stand.x;
             p.V = stand.y;
@@ -1151,7 +1151,7 @@ namespace Why.Frontier
             yaw = p.Yaw;
             pitch = 30;
             landing = Landing.Ours;
-            rig.FlyTo(View(rig), 0.8f);
+            FrontierRoot.Arrive(rig, There(rig), 0.8f, face.Tile);
         }
 
         enum Landing
@@ -1199,8 +1199,8 @@ namespace Why.Frontier
                 yaw = 0;
                 steer = mine = true;
                 goingFrom = rig.Pose;
-                goingTo = View(rig);
-                rig.FlyTo(goingTo, first ? 1.4f : 1.6f);
+                goingTo = There(rig);
+                FrontierRoot.Arrive(rig, goingTo, first ? 1.4f : 1.6f, face.Tile);
             }
             else if (changed) steer = FrontierState.Placing;
 
@@ -1230,6 +1230,7 @@ namespace Why.Frontier
         bool MovedByOthers(CameraRig rig)
         {
             CameraPose p = rig.Pose;
+            p.Target -= FrontierRoot.Carried;
             float Flat(Vector3 v) => new Vector2(v.x, v.z).magnitude;
             if (!mine) return rig.Flying || Mathf.Abs(p.Distance - leftAt.Distance) > 1e-3f * p.Distance || Flat(p.Target - leftAt.Target) > 2e-3f * p.Distance;
             if (!rig.Flying)
@@ -1314,6 +1315,15 @@ namespace Why.Frontier
 
             p.Distance = off;
             p.Target = Target(float.IsNaN(best) ? off : best);
+            return p;
+        }
+
+        /// <summary>The same among the lands as they will stand once the camera is there.</summary>
+        CameraPose There(CameraRig rig)
+        {
+            FrontierRoot.Pretend(face.Tile, away);
+            CameraPose p = View(rig);
+            FrontierRoot.Restore();
             return p;
         }
 
@@ -1438,12 +1448,10 @@ namespace Why.Frontier
 
         static float Gold(float s) => Mathf.SmoothStep(0, 1, Mathf.InverseLerp(2.7f, 3.05f, s));
 
-        static readonly Color Blue = new Color(0.36f, 0.58f, 1);
+        /// <summary>The hundred below a million: plain, for nobody knows what they will live from; and the same as deep as the eye knows it: what glows, and thin lines, turn white in the paler one.</summary>
+        static readonly Color Below = FrontierLaw.People, Deep = FrontierLaw.People.linear;
 
-        /// <summary>The people's blue as deep as the eye knows it: what glows, and thin lines, turn white in the paler one.</summary>
-        static readonly Color Deep = FrontierLaw.People.linear;
-
-        /// <summary>Blue for what is worked for, gold above a million.</summary>
+        /// <summary>Plain for what is worked for, gold above a million.</summary>
         static Color Tint(float s) => Color.Lerp(Deep, FrontierLaw.Capital, Gold(s));
 
         /// <summary>The hundred where the year puts them, and the prints of the years they walked.</summary>
@@ -1514,7 +1522,7 @@ namespace Why.Frontier
                 FlowEnd at = hung[i];
                 float s = steps[i], soft = Room / Mathf.Max(Room, packed[i]), light = lit[i] * (0.93f + 0.14f * Mathf.Sin(t * 1.3f + 60 * phase[i]));
                 float size = big * (0.88f + 0.3f * phase[(i * 7 + 13) % Hundred]), body = light * Mathf.Sqrt(soft);
-                Color c = Color.Lerp(Blue, FrontierLaw.Capital, Gold(s));
+                Color c = Color.Lerp(Below, FrontierLaw.Capital, Gold(s));
                 beads.Dot(at, at, c, 1.15f * body, 4.3f * size);
                 beads.Dot(at, at, Color.white, 1.1f * body, 1.7f * size);
                 c = Tint(s);
@@ -1559,7 +1567,7 @@ namespace Why.Frontier
                     }
 
                     FlowEnd at = Hung(Mathf.Lerp(front.Across[i * Row + from], front.Across[i * Row + Mathf.Min(from + 1, Row - 1)], half), s, year);
-                    prints.Dot(at, at, Color.Lerp(Blue, FrontierLaw.Capital, Gold(s)), 0.42f * lit[i], half > 0 ? 1.2f : 1.9f);
+                    prints.Dot(at, at, Color.Lerp(Below, FrontierLaw.Capital, Gold(s)), 0.42f * lit[i], half > 0 ? 1.2f : 1.9f);
                 }
             }
 
@@ -1619,7 +1627,7 @@ namespace Why.Frontier
             walkers.Upload();
         }
 
-        static readonly Color Behind = new Color(0.72f, 0.80f, 1);
+        static readonly Color Behind = new Color(0.76f, 0.80f, 0.88f);
 
         /// <summary>How brightly a way is drawn: all alike until one is chosen; with the panel closed only the one chosen stays.</summary>
         float Lit(Way way) => trailShown * (FrontierYou.Way == way ? 1.3f - 0.4f * (1 - asking) : asking * (FrontierYou.Way == Way.None ? 1 : 0.16f));
@@ -1653,7 +1661,7 @@ namespace Why.Frontier
             float light = Lit(Way.Save);
             for (int y = 1; y < Row; y++)
             {
-                if (still[y] > 0.05f) Print(save[y], FrontierLaw.Capital, light * Mathf.Clamp01(0.4f * y) * still[y], y % 5 == 0 ? 4.6f : 3.2f);
+                if (still[y] > 0.05f) Print(save[y], Tint(save[y].Steps), light * Mathf.Clamp01(0.4f * y) * still[y], y % 5 == 0 ? 4.6f : 3.2f);
             }
 
             light = Lit(Way.Build);
@@ -1697,7 +1705,7 @@ namespace Why.Frontier
             if (walk > lifeEnd) return;
             int y = Mathf.Min(Row - 2, (int)walk);
             FlowEnd at = Between(save[y], save[y + 1], walk - y);
-            Walker(at, at, FrontierLaw.Capital, Lit(Way.Save) * Mathf.Clamp01(walk) * Mathf.Clamp01(lifeEnd + 0.5f - walk));
+            Walker(at, at, Tint(at.Steps), Lit(Way.Save) * Mathf.Clamp01(walk) * Mathf.Clamp01(lifeEnd + 0.5f - walk));
         }
 
         /// <summary>Companies set out one after another; where one closes, its light falls back to the water.</summary>
@@ -2165,13 +2173,13 @@ namespace Why.Frontier
                 bandCount[b]++;
             }
 
-            string blue = Hex(new Color(0.62f, 0.78f, 1)), gold = Hex(new Color(1, 0.82f, 0.45f));
+            string plain = Hex(GraphStyle.Text), gold = Hex(FrontierLaw.Gilt);
             string less = w > 0 ? "own less than half" : w < 0 ? "owe more than you" : "in debt", same = w < 0 ? "still in debt" : "stand about here", more = w < 0 ? "out of debt" : "a good step up";
             string Number(int b, string c) => $"<size=150%><b><color=#{c}>{bandCount[b]}</color></b></size>";
-            system.SetText(groupLabels[0], $"{Number(0, blue)} {less}");
-            system.SetText(groupLabels[1], $"{Number(1, w >= 1e6 ? gold : blue)} {same}");
-            system.SetText(groupLabels[2], $"{Number(2, up >= 1e6 ? gold : blue)} {more}");
-            system.SetText(groupLabels[3], $"{Number(3, round >= 1e6 ? gold : blue)} above {Words(round)}");
+            system.SetText(groupLabels[0], $"{Number(0, plain)} {less}");
+            system.SetText(groupLabels[1], $"{Number(1, w >= 1e6 ? gold : plain)} {same}");
+            system.SetText(groupLabels[2], $"{Number(2, up >= 1e6 ? gold : plain)} {more}");
+            system.SetText(groupLabels[3], $"{Number(3, round >= 1e6 ? gold : plain)} above {Words(round)}");
             system.SetText(goneLabel, $"{gone} no longer alive");
             system.SetText(headLabel, $"≈ In {ahead} {(ahead == 1 ? "year" : "years")}, of 100 like you{(Abroad && !narrow ? " (odds from US records)" : "")}:{(Abroad && narrow ? "\nodds from US records" : "")}");
         }

@@ -14,7 +14,7 @@ namespace Why.Frontier
     {
         public override int Order => 40;
 
-        public override IEnumerable<string> RequiredTexts => new[] { FrontierLand.LandPath, FrontierLand.WorldPath };
+        public override IEnumerable<string> RequiredTexts => new[] { FrontierLand.LandPath, FrontierLand.WorldPath, PowerShares.Path, FrontierTiers.Path };
         public override IEnumerable<string> RequiredBytes => new[] { FrontierLand.FieldPath };
 
         const int CurveTexels = FrontierLand.CurveTexels;
@@ -39,7 +39,20 @@ namespace Why.Frontier
             TileId = Shader.PropertyToID("_FrTile"), ZoneId = Shader.PropertyToID("_FrZone"), LawId = Shader.PropertyToID("_FrLaw"),
             ViewId = Shader.PropertyToID("_FrView"), LookId = Shader.PropertyToID("_FrLook"), ShowId = Shader.PropertyToID("_FrShow"),
             SeaId = Shader.PropertyToID("_FrSea"), NearId = Shader.PropertyToID("_Near"), FocusId = Shader.PropertyToID("_Focus"), OtherId = Shader.PropertyToID("_Other"), PatchId = Shader.PropertyToID("_Patch"),
-            HoleId = Shader.PropertyToID("_Hole"), CrestId = Shader.PropertyToID("_FrCrest"), CrowdId = Shader.PropertyToID("_FrCrowd"), CloseId = Shader.PropertyToID("_FrClose");
+            HoleId = Shader.PropertyToID("_Hole"), CrestId = Shader.PropertyToID("_FrCrest"), CrowdId = Shader.PropertyToID("_FrCrowd"), CloseId = Shader.PropertyToID("_FrClose"),
+            WorkId = Shader.PropertyToID("_FrWork"), WorkWasId = Shader.PropertyToID("_FrWorkWas"), FairId = Shader.PropertyToID("_FrFair");
+
+        /// <summary>
+        /// How far the lands' colours are brought up: at rest, under a lens that asks about something else, for the land that is picked or
+        /// pointed at, and among people, who are people whatever is asked.
+        /// </summary>
+        const float ColourRest = 0.6f, ColourAside = 0f, ColourChosen = 1f, ColourNear = 0.8f;
+
+        /// <summary>The same where one asks who holds power: how large the lands are is the answer, so their bodies must be seen.</summary>
+        const float ColourSize = 0.3f;
+
+        /// <summary>Seconds a change of work is seen as a flare.</summary>
+        const float TurnSeconds = 1.4f;
 
         FrontierLand land;
         Vector3[] farVertices;
@@ -50,7 +63,12 @@ namespace Why.Frontier
         MeshRenderer farRenderer, nearRenderer, acrossRenderer, seaRenderer;
         readonly Material[] ring = new Material[Rings];
         readonly MeshRenderer[] ringRenderers = new MeshRenderer[Rings];
-        readonly Vector4[] tiles = new Vector4[32], zones = new Vector4[32];
+        readonly Vector4[] tiles = new Vector4[32], zones = new Vector4[32], work = new Vector4[32], workWas = new Vector4[32], fair = new Vector4[32];
+        readonly float[] colour = new float[32];
+        FrontierTiers tiers;
+
+        /// <summary>The year whose work the lights have just left: it follows the year shown.</summary>
+        float workYear;
         float curveYear = float.NaN;
         bool here;
 
@@ -88,8 +106,9 @@ namespace Why.Frontier
 
         public override void Prepare(GraphContext ctx)
         {
-            land = FrontierLand.Load(ctx.Text(FrontierLand.LandPath), ctx.Text(FrontierLand.WorldPath), ctx.Bytes(FrontierLand.FieldPath));
+            land = FrontierLand.Load(ctx.Text(FrontierLand.LandPath), ctx.Text(FrontierLand.WorldPath), ctx.Text(PowerShares.Path), ctx.Bytes(FrontierLand.FieldPath));
             ctx.Share(FrontierLand.SharedKey, land);
+            tiers = FrontierTiers.Load(ctx.Text(FrontierTiers.Path), land);
             BuildFar();
         }
 
@@ -278,13 +297,15 @@ namespace Why.Frontier
             if (FrontierRoot.Transform.gameObject.activeSelf != on) FrontierRoot.Transform.gameObject.SetActive(on);
             if (!on) return;
 
+            bool first = float.IsNaN(curveYear);
             if (curveYear != land.Year) UploadCurves();
+            Works(rig, first);
             for (int i = 0; i < land.Tiles.Count; i++)
             {
                 FrontierLand.Tile t = land.Tiles[i];
                 Vector2 c = land.Centre(i);
                 tiles[i] = new Vector4(c.x, c.y, t.half, land.Grow(i));
-                zones[i] = new Vector4(t.Zone, ZoneLight[t.Zone], 0, 0);
+                zones[i] = new Vector4(t.Zone, ZoneLight[t.Zone], land.Wide(i), land.Side(i));
             }
 
             float d = FrontierRoot.Distance;
@@ -335,7 +356,40 @@ namespace Why.Frontier
             far.SetVector(HoleId, new Vector4(covered, close ? half : 0, 0, 0));
             // people beyond the reach of the close lights are painted on the ground, on the other lands from their coasts on
             float lights = 0.62f * Mathf.Max(rig.Cam.pixelWidth, rig.Cam.pixelHeight) * d / FrontierRoot.PixelsAtOne;
-            Shader.SetGlobalVector(CrowdId, new Vector4(land.PersonSide, lights, 1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(1.2f, 3.5f, d)), FrontierRoot.FocusTile));
+            Shader.SetGlobalVector(CrowdId, new Vector4(FrontierRoot.CrowdSide, lights, 1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(1.2f, 3.5f, d)), FrontierRoot.FocusTile));
+        }
+
+        /// <summary>What parts the people of each land by their work, for the year and the distance; and how far each land's colours are up.</summary>
+        void Works(CameraRig rig, bool first)
+        {
+            float pixel = FrontierRoot.Distance / FrontierRoot.PixelsAtOne * Mathf.Max(1, Mathf.Min(rig.Cam.pixelWidth, rig.Cam.pixelHeight) / 1080f);
+            float follow = 1 - Mathf.Exp(-GraphTime.Delta / (0.4f * TurnSeconds)), ease = 1 - Mathf.Exp(-GraphTime.Delta / 0.25f);
+            Pick picked = FrontierState.Picked, over = FrontierPicks.Hovered;
+            float rest = FrontierState.Lens == Lens.People ? ColourRest : FrontierState.Lens == Lens.Power ? ColourSize : ColourAside;
+            workYear = first ? land.Year : Mathf.Lerp(workYear, land.Year, follow);
+            if (Mathf.Abs(workYear - land.Year) < 0.02f) workYear = land.Year;
+            float d = FrontierRoot.Distance, afar = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.8f, 6, d)), hills = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.012f, 0.12f, d));
+            rest = Mathf.Lerp(ColourNear, rest, Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.02f, 0.3f, d)));
+            for (int z = 0; z < land.Zones.Count; z++)
+            {
+                bool chosen = picked != null && picked.Zone == z && picked.Kind == "zone" || over != null && over.Zone == z && over.Kind == "zone";
+                Vector3 light = tiers.Fair(z, land.Year, afar);
+                colour[z] = first ? rest : Mathf.Lerp(colour[z], chosen ? ColourChosen : rest, ease);
+                int main = land.Zones[z].Tiles[0];
+                float one = pixel / (land.Grow(main) * land.Wide(main));
+                Vector3 now = tiers.Cuts(z, land.Year, one), was = workYear == land.Year ? now : tiers.Cuts(z, workYear, one);
+                foreach (int i in land.Zones[z].Tiles)
+                {
+                    work[i] = new Vector4(now.x, now.y, now.z, colour[z]);
+                    workWas[i] = was;
+                    // among people none stands in a shade (FrLight), so there is nothing to make up for
+                    fair[i] = Vector3.Lerp(Vector3.one, light, hills);
+                }
+            }
+
+            Shader.SetGlobalVectorArray(WorkId, work);
+            Shader.SetGlobalVectorArray(WorkWasId, workWas);
+            Shader.SetGlobalVectorArray(FairId, fair);
         }
 
         void UploadCurves()

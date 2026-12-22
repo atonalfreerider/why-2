@@ -29,17 +29,21 @@ namespace Why.UI
         /// <summary>Seconds it stays at each of a few years while it runs: they take three to come.</summary>
         const float Stay = 6.5f;
 
+        /// <summary>Seconds the running years rest where the Soviet Union ends, for one sees it fall.</summary>
+        const float Break = 1.5f;
+
         readonly RectTransform bar, track, knob, large;
         readonly Image hit, past, lived, tick, knobImage, playImage;
         readonly Image[] dots = new Image[Dots];
-        readonly FrontierWord play, today;
-        readonly TextMeshProUGUI first, last, figure, note;
+        readonly FrontierWord play, today, first, last;
+        readonly TextMeshProUGUI figure, note, small;
         readonly UiFade figureFade, barFade;
         float First = FrontierState.First, Last = FrontierState.Last, width = 460, foot, resting, stir;
         Vector2 screen;
         float safe;
         int shownYear = -1;
         bool playing, dragging;
+        float held = float.NaN;
         int[] stops;
         readonly List<FrontierWord> stopWords = new List<FrontierWord>();
         readonly List<Image> stopMarks = new List<Image>();
@@ -49,8 +53,9 @@ namespace Why.UI
             bar = UiFactory.Rect(parent, "Year");
             play = new FrontierWord(bar, "Play", " ", 14, FrontierUi.Quiet, Toggle);
             playImage = FrontierUi.Picture(play.Rect, "Mark", FrontierMark.Play, FrontierUi.Plain, 14);
-            first = FrontierUi.Bare(HudKit.Line(bar, "First", "1980", FrontierUi.Small, FrontierUi.Quiet, FontStyles.Normal, TextAlignmentOptions.Right));
-            last = FrontierUi.Bare(HudKit.Line(bar, "Last", "2050", FrontierUi.Small, FrontierUi.Quiet, FontStyles.Normal, TextAlignmentOptions.Left));
+            FrontierModeBar.Years = Space;
+            first = new FrontierWord(bar, "First", "1980", FrontierUi.Small, FrontierUi.Quiet, () => Go(First));
+            last = new FrontierWord(bar, "Last", "2050", FrontierUi.Small, FrontierUi.Quiet, () => Go(Last));
 
             track = UiFactory.Rect(bar, "Track");
             hit = track.gameObject.AddComponent<Image>();
@@ -65,11 +70,9 @@ namespace Why.UI
             tick = Bar("Today", FrontierUi.Plain);
             knobImage = FrontierUi.Picture(track, "Knob", FrontierMark.Disc, FrontierUi.Bright, 16);
             knob = knobImage.rectTransform;
-            today = new FrontierWord(bar, "Today", "Today", FrontierUi.Small, FrontierUi.Quiet, () =>
-            {
-                playing = false;
-                FrontierState.Year = Today;
-            });
+            today = new FrontierWord(bar, "Today", "Today", FrontierUi.Small, FrontierUi.Quiet, () => Go(Today));
+            // where a card has the large figure's place, on a phone
+            small = FrontierUi.Bare(HudKit.Line(track, "Year at the knob", "", 18, FrontierUi.Bright, FontStyles.Normal, TextAlignmentOptions.Center));
 
             large = UiFactory.Rect(parent, "Year shown");
             figure = FrontierUi.Bare(HudKit.Line(large, "Figure", "2026", 38, FrontierUi.Bright, FontStyles.Normal, TextAlignmentOptions.Right));
@@ -97,8 +100,24 @@ namespace Why.UI
             return (i - 1 + Mathf.InverseLerp(stops[i - 1], stops[i], year)) / (stops.Length - 1) * width;
         }
 
+        void Go(float year)
+        {
+            (playing, held) = (false, float.NaN);
+            FrontierState.Year = year;
+        }
+
+        /// <summary>The space key: years that run stop where they are, and go on from there; false: none run.</summary>
+        bool Space()
+        {
+            if (!playing && FrontierState.Year != held) return false;
+            playing = !playing;
+            held = playing ? float.NaN : FrontierState.Year;
+            return true;
+        }
+
         void Toggle()
         {
+            held = float.NaN;
             playing = !playing;
             if (!playing) return;
             resting = 0;
@@ -134,8 +153,9 @@ namespace Why.UI
         {
             screen = size;
             safe = safeBottom;
-            first.text = First.ToString("0", CultureInfo.InvariantCulture);
-            last.text = Last.ToString("0", CultureInfo.InvariantCulture);
+            first.Text.text = First.ToString("0", CultureInfo.InvariantCulture);
+            last.Text.text = Last.ToString("0", CultureInfo.InvariantCulture);
+            first.Reach = last.Reach = portrait ? 8 : 3;
             // on a phone the row runs from margin to margin
             width = portrait ? size.x - 2 * HudKit.PortraitMargin - 118 : 440;
             float bottom = portrait ? safeBottom + 6 : 8;
@@ -143,10 +163,10 @@ namespace Why.UI
             const float y = 12;
             HudKit.PlaceTopLeft(play.Rect, 0, y - 15, new Vector2(30, 30));
             playImage.rectTransform.anchoredPosition = Vector2.zero;
-            HudKit.PlaceTopLeft(first.rectTransform, 26, y - 10, new Vector2(34, 20));
+            first.Place(60 - first.Fit(), y);
             HudKit.PlaceTopLeft(track, 72, y - 14, new Vector2(width, 28));
             hit.raycastPadding = portrait ? new Vector4(0, -4, 0, -4) : Vector4.zero;
-            HudKit.PlaceTopLeft(last.rectTransform, 72 + width + 12, y - 10, new Vector2(40, 20));
+            last.Place(72 + width + 12, y);
             float t = Mathf.Clamp(X(Today), 0, width);
             Line(past, 0, t, 2);
             Line(tick, t - 1, 2, 12);
@@ -199,8 +219,8 @@ namespace Why.UI
                 stopMarks[i].rectTransform.Place(new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(X(stops[i]), 0), new Vector2(6, 6));
             }
 
-            first.gameObject.SetActive(!few);
-            last.gameObject.SetActive(!few);
+            first.Rect.gameObject.SetActive(!few);
+            last.Rect.gameObject.SetActive(!few);
             foreach (Image d in dots) d.gameObject.SetActive(!few);
             knob.SetAsLastSibling();
         }
@@ -214,26 +234,27 @@ namespace Why.UI
             (int first, int last) = FrontierMode.Span;
             bool aside = FrontierMode.Words[(int)FrontierMode.Now]?.Aside?.Invoke() ?? false;
             barFade.Show(first < last && !aside);
+            if (aside) (playing, held) = (false, float.NaN);
             if (first < last && (first != First || last != Last || stops != FrontierMode.Stops))
             {
                 stops = FrontierMode.Stops;
                 First = first;
                 Last = last;
-                playing = false;
+                (playing, held) = (false, float.NaN);
                 if (screen.x > 0) Layout(screen, ScreenLayout.IsPortrait, safe);
             }
 
             return first < last;
         }
 
-        /// <param name="covered">How high a card reaches from the foot of a phone's screen: the figure stands on its edge then.</param>
+        /// <param name="covered">How high a card reaches from the foot of a phone's screen: the year stands at the line's knob then.</param>
         public void Tick(float dt, float covered)
         {
             bool fits = Fits();
             barFade.Tick(dt);
             if (fits) Run(dt);
             else playing = false;
-            if (ScreenLayout.IsPortrait) large.anchoredPosition = new Vector2(large.anchoredPosition.x, Mathf.Max(foot, covered + 8));
+            bool low = ScreenLayout.IsPortrait && covered > foot;
             float year = FrontierState.Year, x = X(year), t = X(Today);
             if (stops != null)
             {
@@ -262,16 +283,21 @@ namespace Why.UI
             bool now = Mathf.Abs(year - Today) < 0.6f;
             today.Rest = now ? FrontierUi.Quiet : FrontierUi.Bright;
             today.Tick(dt);
+            first.Tick(dt);
+            last.Tick(dt);
 
             stir = dragging || playing ? 0.8f : Mathf.Max(0, stir - dt);
-            figureFade.Show(fits && (!now || stir > 0));
+            figureFade.Show(fits && FrontierMode.Now != Mode.Next && !low && (!now || stir > 0));
             figureFade.Tick(dt);
-            int whole = Mathf.RoundToInt(year);
+            bool near = fits && low && (!now || stir > 0);
+            if (small.gameObject.activeSelf != near) small.gameObject.SetActive(near);
+            if (near) small.rectTransform.Place(new Vector2(0, 0.5f), new Vector2(0.5f, 0), new Vector2(Mathf.Max(x, 14), 11), new Vector2(60, 22));
+            int whole = FrontierState.YearOf(year);
             string said = FrontierMode.Words[(int)FrontierMode.Now]?.YearNote?.Invoke() ?? (whole > Today ? "projection \u2248" : "");
             if (note.text != said && (said.Length > 0 || !now)) note.text = said; // back at today it fades out as it was
             if (whole == shownYear) return;
             shownYear = whole;
-            figure.text = whole.ToString(CultureInfo.InvariantCulture);
+            figure.text = small.text = whole.ToString(CultureInfo.InvariantCulture);
         }
 
         void Run(float dt)
@@ -295,7 +321,13 @@ namespace Why.UI
             float year = FrontierState.Year, next = year + Pace * dt;
             // the land is still on its way back to the start
             if (FrontierRoot.Year > Mathf.Clamp(year, FrontierState.First, FrontierState.Last) + 1.5f) return;
-            if (year < Today && next >= Today)
+            float end = FrontierRoot.Land.Until;
+            if (year < end && next >= end)
+            {
+                next = end + 0.005f;
+                resting = Break;
+            }
+            else if (year < Today && next >= Today)
             {
                 next = Today;
                 resting = Rest;

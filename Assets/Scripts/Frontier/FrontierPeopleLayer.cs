@@ -5,8 +5,8 @@ using UnityEngine.Rendering;
 namespace Why.Frontier
 {
     /// <summary>
-    /// Everyone alive, as lights on the ground they own. The lands carry a lattice with one cell per person (the same side
-    /// everywhere); a light of level k holds 4^k people and stands where one of them stands, so zooming in never replaces a
+    /// Everyone alive, as lights on the ground they own. The lands carry a lattice with one cell per person (as wide as the land has
+    /// room for each, <see cref="FrontierLand.Side"/>); a light of level k holds 4^k people and stands where one of them stands, so zooming in never replaces a
     /// light: the people between it and its neighbours light up, down to one light a person.
     ///
     /// Levels 8 and up lie in one mesh over all lands; the finer ones are drawn as squares of cells round the camera's focus.
@@ -24,7 +24,7 @@ namespace Why.Frontier
         static readonly int[] NearHalves = { 32, 64, 128, 256 };
 
         static readonly int LevelId = Shader.PropertyToID("_Level"), OriginId = Shader.PropertyToID("_Origin"),
-            FocusId = Shader.PropertyToID("_Focus"), SideId = Shader.PropertyToID("_Side"), NearId = Shader.PropertyToID("_Near");
+            FocusId = Shader.PropertyToID("_Focus"), NearId = Shader.PropertyToID("_Near");
 
         FrontierLand land;
         readonly List<Vector4> lights = new List<Vector4>(200_000);
@@ -37,20 +37,18 @@ namespace Why.Frontier
         {
             land = ctx.Shared<FrontierLand>(FrontierLand.SharedKey);
             if (land == null) return;
-            float side = land.PersonSide * (1 << FarLevel);
             foreach (FrontierLand.Tile t in land.Tiles)
             {
-                // cells of the largest the land ever gets; the shader hides those off the coast in the year shown
+                // as many cells as ever have people; the shader hides those off the coast in the year shown
                 double most = 0;
-                double now = land.Population(t.Zone, FrontierLand.BaseYear);
-                for (int y = land.FirstYear; y <= land.LastYear; y += 5) most = System.Math.Max(most, land.Population(t.Zone, y));
-                float grow = Mathf.Sqrt((float)(most / now));
-                int reach = Mathf.CeilToInt(t.half * grow / side);
+                for (int y = land.FirstYear; y <= land.LastYear; y += 5) most = System.Math.Max(most, land.People(t.Index, y));
+                float side = (1 << FarLevel) * (float)System.Math.Sqrt(t.area / (1000 * most));
+                int reach = Mathf.CeilToInt(t.half / side);
                 for (int j = -reach; j < reach; j++)
                 {
                     for (int i = -reach; i < reach; i++)
                     {
-                        float x = (i + 0.5f) * side / grow, y = (j + 0.5f) * side / grow;
+                        float x = (i + 0.5f) * side, y = (j + 0.5f) * side;
                         int px = (int)((x / t.half * 0.5f + 0.5f) * land.Size), py = (int)((y / t.half * 0.5f + 0.5f) * land.Size);
                         if (px < 0 || py < 0 || px >= land.Size || py >= land.Size) continue;
                         if (land.Field[(t.Index * land.Size + py) * land.Size + px].y < -0.5f * side) continue;
@@ -94,7 +92,6 @@ namespace Why.Frontier
 
             Material far = new Material(shader) { name = "FrontierPeople" };
             far.SetFloat(LevelId, FarLevel);
-            far.SetFloat(SideId, land.PersonSide);
             AddMesh("People", Lights(lights, everywhere), far);
 
             for (int n = 0; n < squares.Length; n++)
@@ -114,7 +111,6 @@ namespace Why.Frontier
                 near[k] = new Material(shader) { name = "FrontierPeople" + k };
                 near[k].SetFloat(NearId, 1);
                 near[k].SetFloat(LevelId, k);
-                near[k].SetFloat(SideId, land.PersonSide);
                 nearRenderers[k] = AddMesh("People" + k, squares[0], near[k]);
                 nearFilters[k] = nearRenderers[k].GetComponent<MeshFilter>();
                 nearRenderers[k].enabled = false;
@@ -158,20 +154,20 @@ namespace Why.Frontier
 
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
-            if (!FrontierRoot.Ready || near[0] == null || FrontierRoot.Presence <= 0) return;
+            if (!FrontierRoot.Ready || near[0] == null || FrontierRoot.Away) return;
             int tile = FrontierRoot.FocusTile;
             Vector2 focus = new Vector2(FrontierRoot.Focus.x, FrontierRoot.Focus.z) - land.Centre(tile);
-            float patch = land.PersonSide * FrontierRoot.PixelsAtOne / FrontierRoot.Distance;
+            float patch = FrontierRoot.CrowdSide * FrontierRoot.PixelsAtOne / FrontierRoot.Distance, wide = land.Side(tile) / FrontierRoot.CrowdSide;
             for (int k = 0; k < FarLevel; k++)
             {
-                float side = land.PersonSide * (1 << k), apart = patch * (1 << k);
+                float side = land.Side(tile) * (1 << k), apart = patch * (1 << k);
                 // a level nobody could tell apart, or so coarse that hardly one of it is on the screen, stays off
                 bool on = apart > 1.7f && apart < 900f;
                 nearRenderers[k].enabled = on;
                 if (!on) continue;
                 int n = 0;
                 float reach = 0.62f * Mathf.Max(rig.Cam.pixelWidth, rig.Cam.pixelHeight);
-                while (n < squares.Length - 1 && NearHalves[n] * apart < reach) n++;
+                while (n < squares.Length - 1 && NearHalves[n] * apart * wide < reach) n++;
                 if (Application.isMobilePlatform) n = Mathf.Min(n, 1);
                 if (nearFilters[k].sharedMesh != squares[n]) nearFilters[k].sharedMesh = squares[n];
                 near[k].SetVector(OriginId, new Vector4(Mathf.Floor(focus.x / side), Mathf.Floor(focus.y / side), NearHalves[n], 0));

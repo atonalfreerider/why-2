@@ -13,13 +13,16 @@ namespace Why.Frontier
         /// <summary>What they spend: a year in billions of dollars, a day in dollars, and a person a day.</summary>
         public double spend, day, person;
 
-        /// <summary>Of what is spent: the part that runs from a fear, what is paid as wages, what is left to owners.</summary>
-        public float fear, wages, owners;
+        /// <summary>Of what is spent: the part that runs from a fear, what is paid as wages, what is left to owners, what buys food and drink at home.</summary>
+        public float fear, wages, owners, food;
 
-        /// <summary>Of each dollar of income: what is not spent. Null where it is not known.</summary>
-        public float? stays;
+        /// <summary>Of each dollar of income: what is not spent.</summary>
+        public float stays;
 
-        /// <summary>For spend, split, paid and stays: measured, judged, assumed or unknown.</summary>
+        /// <summary>Of what is spent: what buys matter, life and mind; and of the two rivers, from fear and toward desire, what buys matter and life.</summary>
+        public float[] buys, needs, wants;
+
+        /// <summary>For spend, split, paid and stays: measured, projected, judged, assumed, or before wear.</summary>
         public Dictionary<string, string> how;
     }
 
@@ -42,6 +45,7 @@ namespace Why.Frontier
         readonly MoneySign[] stood = new MoneySign[7];    // where each name stood last, and whether it has moved an odd number of times
         readonly bool[] odd = new bool[7];
         int version, versionNear;
+        bool told, toldNear;                              // whether the names carried their numbers
 
         /// <param name="ofZone">What is known of each zone, by index.</param>
         /// <param name="grain">Dollars a day a grain stands for.</param>
@@ -56,17 +60,19 @@ namespace Why.Frontier
         /// <summary>Puts the names of a land's circulation where they are read best just now.</summary>
         public void Name(FrontierMoneySigns signs)
         {
-            if (version == signs.Version) return;
+            bool now = Now;
+            if (version == signs.Version && told == now) return;
             version = signs.Version;
+            told = now;
             FrontierLabels.Clear(this);
             if (signs.Tile < 0) return;
             LandMoney m = ofZone[land.Tiles[signs.Tile].Zone];
             MoneySigns at = signs.Signs;
-            Say(this, 0, signs.Tile, at.Rivers, Fear, Each(m, m.fear), FrontierLaw.Fear, FrontierMoneySigns.Pair, 9, From, To);
-            Say(this, 1, signs.Tile, at.Rivers, Desire, Each(m, 1 - m.fear), FrontierLaw.Desire, -FrontierMoneySigns.Pair, 9, From, To);
-            Say(this, 2, signs.Tile, at.Wages, "wages", null, FrontierLaw.People, 0, 7, From, To);
-            Say(this, 3, signs.Tile, at.Owners, "to owners", null, FrontierLaw.Capital, 0, 7, From, To);
-            if (m.stays.HasValue) Say(this, 4, signs.Tile, at.Stays, "stays", About + Mathf.RoundToInt(100 * m.stays.Value) + "¢ of each dollar", FrontierLaw.Capital, 0, 8, From, To);
+            Say(this, 0, signs.Tile, at.Fear, Fear, now ? Each(m, m.fear) : null, GraphStyle.Text, 9, From, To);
+            Say(this, 1, signs.Tile, at.Desire, Desire, now ? Each(m, 1 - m.fear) : null, GraphStyle.Text, 9, From, To);
+            Say(this, 2, signs.Tile, at.Wages, "wages", null, FrontierLaw.People, 7, From, To);
+            Say(this, 3, signs.Tile, at.Owners, "to owners", null, FrontierLaw.People, 7, From, To);
+            Say(this, 4, signs.Tile, at.Stays, "stays", now ? About + Mathf.RoundToInt(100 * m.stays) + "¢ of each dollar" : null, FrontierLaw.People, 8, From, To);
             FrontierLabels.Publish(this);
         }
 
@@ -75,13 +81,18 @@ namespace Why.Frontier
         /// <summary>"≈": the split of a dollar is judged, not measured.</summary>
         const string About = "\u2248";
 
+        /// <summary>What is spent is known for today: in other years the rivers keep their names and lose their numbers.</summary>
+        static bool Now => Mathf.Abs(FrontierRoot.Year - FrontierState.Today) < 1.5f;
+
         static string Each(LandMoney m, float share) => About + FrontierLaw.Money(m.person * share, 2) + " a day per person";
 
         /// <summary>Names the two rivers where they pass the eye; with their numbers only where they begin to climb.</summary>
         public void Name(FrontierMoneyNear near)
         {
-            if (versionNear == near.Version) return;
+            bool now = Now;
+            if (versionNear == near.Version && toldNear == now) return;
             versionNear = near.Version;
+            toldNear = now;
             FrontierLabels.Clear(close);
             if (near.Tile < 0) return;
             LandMoney m = ofZone[land.Tiles[near.Tile].Zone];
@@ -89,15 +100,14 @@ namespace Why.Frontier
             {
                 MoneySign s = near.Signs[kind];
                 bool fear = kind == (int)MoneyKind.Fear;
-                Say(close, 5 + kind, near.Tile, s, fear ? Fear : Desire, s.Stem ? Each(m, fear ? m.fear : 1 - m.fear) : null, fear ? FrontierLaw.Fear : FrontierLaw.Desire, 0, 9, Person, From);
+                Say(close, 5 + kind, near.Tile, s, fear ? Fear : Desire, s.Stem && now ? Each(m, fear ? m.fear : 1 - m.fear) : null, GraphStyle.Text, 9, Person, From);
             }
 
             FrontierLabels.Publish(close);
         }
 
         /// <param name="which">Which of the names it is.</param>
-        /// <param name="up">How many pixels above its place it stands.</param>
-        void Say(object owner, int which, int tile, in MoneySign at, string name, string number, Color color, float up, float priority, float from, float to)
+        void Say(object owner, int which, int tile, in MoneySign at, string name, string number, Color color, float priority, float from, float to)
         {
             if (!at.Same(stood[which])) odd[which] = !odd[which];
             stood[which] = at;
@@ -107,13 +117,14 @@ namespace Why.Frontier
             if (odd[which]) text += "<i></i>";
             FrontierLabels.Add(owner, new LabelSpec
             {
-                Text = text, Role = LabelRole.Name, SizePx = 18, Priority = priority, Color = Color.Lerp(color, Color.white, 0.45f), PixelOffset = new Vector2(at.Off * at.Side, at.Up + up),
+                Text = text, Role = LabelRole.Name, SizePx = 18, Priority = priority, Color = Color.Lerp(color, Color.white, 0.45f), PixelOffset = new Vector2(at.Off * at.Side, at.Up),
                 Plate = at.Behind < Bright ? Color.clear : new Color(0.01f, 0.015f, 0.03f, 0.48f * Mathf.InverseLerp(Bright, Brightest, at.Behind)),
                 Align = at.Side < 0 ? TextAlignmentOptions.Right : at.Side > 0 ? TextAlignmentOptions.Left : TextAlignmentOptions.Center
             }, tile, at.At.x, at.At.y, at.At.z, 0, from, to, Shown);
         }
 
-        static bool Shown() => FrontierState.Lens == Lens.Money && !FrontierState.TrueHeight;
+        // where one looks into a company, its own words say what its buyers want and fear
+        static bool Shown() => FrontierState.Lens == Lens.Money && !FrontierState.TrueHeight && !FrontierCompaniesLayer.Within;
 
         // ---------------------------------------------------------------- the card
 
@@ -122,28 +133,28 @@ namespace Why.Frontier
         {
             LandMoney m = pick.Zone >= 0 && pick.Zone < ofZone.Length ? ofZone[pick.Zone] : null;
             if (m == null) return null;
-            bool known = m.stays.HasValue;
-            float spent = known ? 1 - m.stays.Value : 1;
+            float spent = 1 - m.stays;
+            string sure = m.how["spend"] == "measured" ? "" : About;
             Card card = new Card
             {
-                Title = land.Zones[pick.Zone].name, Subtitle = known ? "Where each $100 goes" : "Where each $100 spent goes", Accent = FrontierLaw.Desire,
-                Text = known ? "Only what stays lifts you. What is spent becomes other people's wages, and their owners' ground."
-                    : "What is spent becomes other people's wages, and their owners' ground."
+                Title = land.Zones[pick.Zone].name, Subtitle = Now ? "Where each $100 goes" : "Where each $100 goes today", Accent = FrontierTiers.Color(FrontierTiers.Most(m.buys[0], m.buys[1], m.buys[2])),
+                Text = "Only what stays lifts you. Of each $100 spent, " + Hundred(m.wages) + " are paid as wages and " + Hundred(m.owners) + " are left to owners."
             };
-            card.Row("Away from fear: a roof, enough to eat, doctors, debt", Hundred(m.fear * spent), m.fear * spent, FrontierLaw.Fear);
-            card.Row("Toward desire: a nicer home, better food, being seen", Hundred((1 - m.fear) * spent), (1 - m.fear) * spent, FrontierLaw.Desire);
-            card.Row("Stays", known ? Hundred(m.stays.Value) : "not known here", known ? m.stays.Value : float.NaN, FrontierLaw.Capital);
-            card.Row("Of what is spent, wages", Hundred(m.wages), m.wages, FrontierLaw.People);
-            card.Row("Of what is spent, left to owners", Hundred(m.owners), m.owners, FrontierLaw.Capital);
-            card.Row("A person spends a day", (m.how["spend"] == "measured" ? "" : "≈") + FrontierLaw.Money(m.person, 2));
-            card.Source = Sources(m) + " The rest of what is spent: taxes, wear and goods from abroad. Seen from afar one grain is " + FrontierLaw.Money(grain, 2) + " a day, in every land.";
+            card.Row("Food, health, care", Hundred(m.buys[1] * spent), m.buys[1] * spent, FrontierTiers.Color(Tier.Life));
+            card.Row("Homes, cars, clothes", Hundred(m.buys[0] * spent), m.buys[0] * spent, FrontierTiers.Color(Tier.Matter));
+            card.Row("Learning, finance, fun", Hundred(m.buys[2] * spent), m.buys[2] * spent, FrontierTiers.Color(Tier.Mind));
+            card.Row(m.how["stays"] == "measured" ? "Stays" : "Stays, before wear", Hundred(m.stays), m.stays);
+            card.Row("Spent away from fear (a roof, food, doctors), the rest toward desire", Hundred(m.fear), m.fear);
+            card.Row("A person spends a day", sure + FrontierLaw.Money(m.person, 2));
+            card.Source = Sources(m) + " Seen from afar one grain is " + FrontierLaw.Money(grain, 2) + " a day, in every land.";
             return card;
         }
 
-        static string Hundred(float share) => "≈$" + Mathf.RoundToInt(100 * share);
+        static string Hundred(float share) => About + "$" + Mathf.RoundToInt(100 * share);
 
-        static string Sources(LandMoney m) => m.how["spend"] == "measured"
-            ? "Spending, wages and owners: BEA, 2025. What stays: BEA saving rate. Fear and desire were judged, kind of spending by kind."
-            : "≈ Assumed: spending from the size of the economy (IMF, 2024), the rest as in the United States at the same spending. The gold that settles is drawn as there, too.";
+        static string Sources(LandMoney m) => m.how["split"] == "judged"
+            ? "Spending, wages and owners: BEA, 2025. What it buys: national accounts. What stays: BEA saving rate. Fear and desire were judged, kind of spending by kind."
+            : "What is spent, and on what: national accounts and the World Bank's price comparison." + (m.how["stays"] == "assumed" ? " What stays is assumed." : "")
+                + " Fear against desire, wages and owners " + About + " as in the United States at the same spending.";
     }
 }

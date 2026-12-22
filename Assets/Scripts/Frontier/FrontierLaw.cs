@@ -7,7 +7,7 @@ namespace Why.Frontier
     /// <summary>
     /// The one law of the frontier, valid at every zoom and for everything that stands or floats there:
     ///
-    ///   ground area = people (everyone has the same patch), height = what they own, one step up = ten times more.
+    ///   ground area = the power of the land, everyone in it has the same patch of it; height = what they own, one step up = ten times more.
     ///
     /// The same ruler reads money on the ground and attention in the air: the third step is a million dollars or a
     /// thousand followers, the sixth a billion dollars or a million followers. Sea level is nothing owned and nobody
@@ -106,24 +106,30 @@ namespace Why.Frontier
             return v.ToString(f, c) + unit[k];
         }
 
-        // ---------------------------------------------------------------- colours: a role each, never reused
+        // ---------------------------------------------------------------- colours
+        //
+        // Hue belongs to the clock's three tiers: red matter, green life, blue mind (GraphStyle, FrontierTiers). Gold is where wealth
+        // spikes, white is being seen, steel the state. Nothing else has a colour of its own.
 
-        /// <summary>People and their work.</summary>
-        public static readonly Color People = new Color(0.30f, 0.50f, 1f);
+        /// <summary>People as such, before it is told what they live from, and everything plain.</summary>
+        public static readonly Color People = new Color(0.70f, 0.73f, 0.80f);
 
-        /// <summary>Owners and capital.</summary>
+        /// <summary>Wealth beyond the ordinary: more than a million dollars, or what a company keeps beyond a tenth of what it sells.</summary>
         public static readonly Color Capital = new Color(1f, 0.68f, 0.22f);
 
-        /// <summary>What someone moves toward.</summary>
-        public static readonly Color Desire = new Color(1f, 0.32f, 0.50f);
-
-        /// <summary>What someone moves away from.</summary>
-        public static readonly Color Fear = new Color(0.45f, 0.92f, 1f);
+        /// <summary>The same in type: a step paler.</summary>
+        public static readonly Color Gilt = Color.Lerp(Capital, Color.white, 0.3f);
 
         /// <summary>The state: rules, taxes, force.</summary>
         public static readonly Color State = new Color(0.58f, 0.64f, 0.72f);
 
+        /// <summary>For bars that only stand beside another to compare it with.</summary>
+        public static readonly Color Quiet = new Color(0.44f, 0.47f, 0.54f);
+
         /// <summary>Attention.</summary>
         public static readonly Color Attention = new Color(0.95f, 0.96f, 1f);
+
+        /// <summary>Words in a color of their own, inside a longer text or in a card's row.</summary>
+        public static string In(Color color, string words) => "<color=#" + ColorUtility.ToHtmlStringRGB(color) + ">" + words + "</color>";
     }
 }

@@ -131,6 +131,15 @@ namespace Why.Frontier
 
         /// <summary>Pay in the richer land against here, for the same work.</summary>
         public double Move;
+
+        /// <summary>
+        /// What is known of the kind of work, all 0 where nothing is: how much faster than usual its pay grows a year (a part of one), and the
+        /// odds a year, on top of everybody's, that it is gone for good.
+        /// </summary>
+        public double Drift, Wears;
+
+        /// <summary>The pay comes from something owned, which changes by this much for good in a year (a standard deviation of its logarithm): no boss, no retirement. 0: from work.</summary>
+        public double Swing;
     }
 
     /// <summary>
@@ -155,7 +164,7 @@ namespace Why.Frontier
         public readonly float[] Left = new float[Hundred];
 
         readonly LifeRates rates;
-        readonly float[] own, seen, pay;
+        readonly float[] own, seen, pay, spare, lost;
         readonly bool[] on;
         readonly int[] order;
         readonly float[] key;
@@ -178,6 +187,8 @@ namespace Why.Frontier
             own = new float[lives * Row];
             seen = new float[lives * Row];
             pay = new float[lives * Row];
+            spare = new float[lives * Row];
+            lost = new float[lives];
             on = new bool[lives * Row];
             order = new int[lives];
             key = new float[lives];
@@ -398,6 +409,12 @@ namespace Why.Frontier
         /// <summary>Dollars earned in a year of a life, before taxes.</summary>
         public double Pay(int life, int years) => pay[life * Row + years];
 
+        /// <summary>Dollars a life has besides its home and its company in a year: what can lie in shares.</summary>
+        public double Free(int life, int years) => spare[life * Row + years];
+
+        /// <summary>The first year in which a life lost its work and never got as good a one back, or infinity.</summary>
+        public float Lost(int life) => lost[life];
+
         /// <summary>
         /// The hundred: one from each hundredth of the lives by what they own after ten years, and within it by what they own after twenty, so
         /// that a count of them is a percentage of the thousands in either year.
@@ -453,6 +470,8 @@ namespace Why.Frontier
             bool degree = false, moved = false, posts = s.Way == Way.Seen, climbed = false;
             int o = at * Row;
             own[o] = Steps(has);
+            spare[o] = (float)Math.Max(0, has - (house - loan));
+            lost[at] = float.PositiveInfinity;
             seen[o] = Log(1 + crowd);
             pay[o] = (float)(wage * Math.Exp(swing[1] * Normal(life, 0, Passes)));
             on[o] = true;
@@ -460,30 +479,35 @@ namespace Why.Frontier
             for (uint y = 1; y <= Horizon; y++)
             {
                 age += 1;
-                bool works = age < retire;
+                bool owned = s.Swing > 0, works = owned || age < retire;
 
                 // ---- pay
                 // most years change pay a little for good; a few change it a lot: another trade, a return to work, a post lost or won
-                if (works) wage *= Math.Exp(Math.Log(1 + LifeRates.Line(payAge, payGrow, age)) +
+                if (owned) wage *= Math.Exp(s.Drift + s.Swing * Normal(life, y, Lasts));
+                else if (works) wage *= Math.Exp(Math.Log(1 + LifeRates.Line(payAge, payGrow, age) + s.Drift) +
                                             (Chance(life, y, Turns) < swing[2] ? swing[3] : swing[0]) * Normal(life, y, Lasts));
                 else if (age - 1 < retire) wage *= pension;
                 cut = Math.Max(0, cut - heal);
-                if (works && Chance(life, y, LaidOff) < layoff)
+                if (works && !owned && Chance(life, y, LaidOff) < layoff)
                 {
                     cut = Math.Max(cut, layoffCut * soft);
                     heal = 1;
                 }
 
-                if (works && Chance(life, y, Gone) < displaced)
+                if (works && Chance(life, y, Gone) < (owned ? 0 : displaced) + s.Wears)
                 {
                     cut = Math.Max(cut, layoffCut);
                     heal = layoffCut / 4;
-                    if (Chance(life, y, Back) > displacedBack) wage *= displacedLasting;
+                    if (Chance(life, y, Back) > displacedBack)
+                    {
+                        wage *= displacedLasting;
+                        lost[at] = Math.Min(lost[at], y);
+                    }
                 }
 
                 if (Chance(life, y, Ill) < (age < 45 ? hospital[0] : age < 65 ? hospital[1] : hospital[2]))
                 {
-                    if (works) cut = Math.Max(cut, hospitalCut * soft);
+                    if (works && !owned) cut = Math.Max(cut, hospitalCut * soft);
                     heal = hospitalCut / 3;
                 }
 
@@ -639,6 +663,7 @@ namespace Why.Frontier
 
                 double all = has + firm;
                 own[o + y] = Steps(all);
+                spare[o + y] = (float)Math.Max(0, has - (house - loan));
                 seen[o + y] = Log(1 + crowd);
                 on[o + y] = s.Way == Way.Build ? firmAge >= 0
                     : s.Way == Way.Seen ? posts || climbed

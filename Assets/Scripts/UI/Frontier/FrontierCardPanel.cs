@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -49,7 +50,7 @@ namespace Why.UI
         readonly RectTransform panel, inside, buttons;
         readonly Image accent, edge, thread, ends, ring;
         readonly TextMeshProUGUI title, subtitle, text, source, called;
-        readonly FrontierWord close, more;
+        readonly FrontierWord close, more, others;
         readonly List<Row> rows = new List<Row>();
         readonly List<Act> acts = new List<Act>();
         readonly CanvasGroup group, insideGroup;
@@ -66,14 +67,25 @@ namespace Why.UI
         string foldedFrom, folded;
         float foldedWidth;
 
-        /// <summary>The card stands, or is coming.</summary>
-        public bool Open { get; private set; }
+        bool open;
+
+        /// <summary>The card stands, or is coming; or the reasons do, which take its place in the chain of causes.</summary>
+        public bool Open => open || ChainReasons.Open;
 
         /// <summary>What it is headed while it stands, else null.</summary>
-        public string Title => Open ? card.Title : null;
+        public string Title => open ? card.Title : ChainReasons.Title;
 
         /// <summary>How high it reaches from the foot of the screen on a phone.</summary>
-        public float Edge => shown > 0 ? foot + height : 0;
+        public float Edge => Mathf.Max(shown > 0 ? foot + height : 0, ChainReasons.Edge);
+
+        /// <summary>On a phone it stands over the lower half of the page: what stands beside the lands there goes.</summary>
+        public static bool Covers { get; private set; }
+
+        /// <summary>How far the world stands to the left of its place, for what was picked lay under the card (canvas units).</summary>
+        float aside;
+
+        /// <summary>No further is the world moved for one land: the others are what it is held against.</summary>
+        const float MostAside = 190;
 
         public FrontierCardPanel(RectTransform parent)
         {
@@ -95,6 +107,7 @@ namespace Why.UI
             text.lineSpacing = 6;
             source = Text("Source", FrontierUi.Small, GraphStyle.TextDim);
             more = new FrontierWord(inside, "More", "", FrontierUi.Small, FrontierUi.Quiet, null);
+            others = new FrontierWord(inside, "Others", "", FrontierUi.Small + 1, FrontierUi.Quiet, Unfold);
             buttons = UiFactory.Rect(inside, "Buttons");
             close = new FrontierWord(inside, "Close", "\u00D7", 22, FrontierUi.Quiet, () => FrontierState.Picked = null);
             // made now, not when the first thing is picked
@@ -214,7 +227,7 @@ namespace Why.UI
         void Build()
         {
             float width = portrait ? canvas.x - 2 * HudKit.PortraitMargin : Width, inner = width - 2 * Pad;
-            int most = portrait ? 5 : MaxRows, shownRows = Mathf.Min(card.Rows.Count, most);
+            int most = portrait && !unfolded ? 5 : MaxRows, shownRows = Mathf.Min(card.Rows.Count, most);
             string says = card.Text ?? "", from = card.Source ?? "";
             bool folds = false;
             if (!unfolded && from.Length > 0)
@@ -226,7 +239,7 @@ namespace Why.UI
 
             int words = Count(card.Title) + Count(card.Subtitle) + Count(says) + Count(from);
             for (int i = 0; i < shownRows; i++) words += Count(card.Rows[i].Label) + Count(card.Rows[i].Value);
-            if (words > MaxWords)
+            if (words > MaxWords && !unfolded)
             {
                 int whole = words;
                 string first = Sentence(says);
@@ -256,6 +269,15 @@ namespace Why.UI
                 r.Rect.gameObject.SetActive(i < shownRows);
                 if (i >= shownRows) continue;
                 y += PutRow(r, card.Rows[i], y, inner);
+            }
+
+            // on a phone the rows that found no room can be asked for
+            others.Show(portrait && !unfolded && card.Rows.Count > shownRows && shownRows > 0);
+            if (others.Rect.gameObject.activeSelf)
+            {
+                others.Text.text = (card.Rows.Count - shownRows).ToString(CultureInfo.InvariantCulture) + " more";
+                others.Place(Pad, y + 9);
+                y += 22;
             }
 
             y += PutButtons(y + 12, inner);
@@ -409,25 +431,27 @@ namespace Why.UI
 
         public void Tick(float dt, CameraRig rig, float scale)
         {
-            // the panel for placing oneself stands in the same place
-            bool want = FrontierState.Picked != null && !FrontierState.Placing;
+            // the panel for placing oneself stands in the same place, and so do the reasons
+            bool want = FrontierState.Picked != null && !FrontierState.Placing && !ChainReasons.Tells;
             if (want && (!asked || told && card == null || Mathf.Abs(FrontierRoot.Year - yearAsked) > 0.02f && Time.unscaledTime >= nextAsk)) Ask();
-            Open = want && told && asked && ReferenceEquals(pick, FrontierState.Picked);
-            shown = Mathf.MoveTowards(shown, Open ? 1 : 0, dt * (Open ? 4.5f : 7));
+            open = want && told && asked && ReferenceEquals(pick, FrontierState.Picked);
+            shown = Mathf.MoveTowards(shown, open ? 1 : 0, dt * (open ? 4.5f : 7));
             sincePick += dt;
+            Covers = portrait && shown > 0;
             if (shown <= 0)
             {
                 if (panel.gameObject.activeSelf) panel.gameObject.SetActive(false);
                 Untie();
                 tie = 0;
-                if (!Open) card = null;
+                if (!open) card = null;
+                if (aside != 0 && FrontierState.Picked == null) Aside(rig, scale, 0);
                 return;
             }
 
             fresh = Mathf.MoveTowards(fresh, 1, dt * 5);
             float e = 1 - (1 - shown) * (1 - shown);
             group.alpha = e;
-            group.blocksRaycasts = group.interactable = Open;
+            group.blocksRaycasts = group.interactable = open;
             insideGroup.alpha = Mathf.Lerp(0.25f, 1, fresh);
             float width = portrait ? canvas.x - 2 * HudKit.PortraitMargin : Width;
             Rect at = portrait
@@ -436,6 +460,7 @@ namespace Why.UI
             panel.Place(Vector2.zero, Vector2.zero, at.position, at.size);
             close.Tick(dt);
             more.Tick(dt);
+            others.Tick(dt);
             Color small = more.Hovered ? FrontierUi.Quiet : GraphStyle.TextDim;
             if (source.color != small) source.color = small;
             foreach (Row r in rows)
@@ -456,20 +481,31 @@ namespace Why.UI
             Vector3 p = pick != null ? rig.Cam.WorldToScreenPoint(pick.World) : Vector3.back;
             Vector2 thing = new Vector2(p.x, p.y) / Mathf.Max(scale, 1e-4f);
             bool seen = p.z > 0 && thing.x > 8 && thing.y > 8 && thing.x < canvas.x - 8 && thing.y < canvas.y - 8;
-            bool clear = seen && (portrait ? thing.y > at.yMax + 14 : thing.x < at.xMin - 24);
-            bool lit = pick != null && (pick.Kind == "person" || pick.Kind == "you") && FrontierRoot.Distance < PersonNear;
-            tie = Mathf.MoveTowards(tie, clear && Open && !lit ? 1 : 0, dt * (clear ? 3 : 8));
+            // of a land beside the card one sees enough; only what lies under it is covered
+            bool land = !portrait && pick != null && pick.Kind == "zone" && FrontierMode.Now == Mode.Where;
+            bool clear = seen && (portrait ? thing.y > at.yMax + 14 : thing.x < at.xMin - 24 || land && !new Rect(at.x - 24, at.y - 14, at.width + 99, at.height + 99).Contains(thing));
+            // a land is lit as a whole: a ring on one place of it would say something else, and lie on its name
+            bool lit = pick != null && (pick.Kind == "zone" && FrontierMode.Now == Mode.Where || (pick.Kind == "person" || pick.Kind == "you") && FrontierRoot.Distance < PersonNear);
+            tie = Mathf.MoveTowards(tie, clear && open && !lit ? 1 : 0, dt * (clear ? 3 : 8));
 
             if (flights != FrontierPlaces.Flights)
             {
                 flights = FrontierPlaces.Flights;
                 framed = false;
+                aside = 0;
             }
 
             // what the card itself covers is brought out from under it, once, when nothing else moves the camera or the land; for
             // something far behind the place one looks at that would be a journey
             bool still = !rig.Flying && Mathf.Abs(FrontierRoot.Year - FrontierRoot.WantYear) < 0.01f;
-            if (Open && !clear && !framed && sincePick > 0.9f && still && p.z < 2.5f * rig.Pose.Distance && !PointerInput.Pressed && seen)
+            if (land && open && !framed && sincePick > 0.9f && still && !PointerInput.Pressed && seen)
+            {
+                // where it would lie if the world stood in its place
+                Vector2 place = thing + new Vector2(aside, 0);
+                framed = true;
+                Aside(rig, scale, new Rect(at.x - 24, at.y - 14, at.width + 99, at.height + 99).Contains(place) ? Mathf.Min(MostAside, place.x - at.xMin + 40) : 0);
+            }
+            else if (open && !clear && !framed && sincePick > 0.9f && still && p.z < 2.5f * rig.Pose.Distance && !PointerInput.Pressed && seen)
             {
                 framed = true;
                 CameraPose pose = rig.Pose;
@@ -478,7 +514,7 @@ namespace Why.UI
                 if (portrait && FrontierMode.Now != Mode.Where) pose.Target += rig.Cam.transform.up * ((thing.y - 0.5f * (at.yMax + canvas.y - Head)) * unit * p.z);
                 else if (portrait) pose.Target = FrontierPlaces.Lift(rig, pose, pick.World, 0.5f * (at.yMax - Head) * unit);
                 else pose.Target += rig.Cam.transform.right * ((thing.x - canvas.x * 0.55f) * unit * p.z);
-                rig.FlyTo(pose, 0.9f);
+                FrontierRoot.Fly(rig, pose, 0.9f);
             }
 
             edge.enabled = thread.enabled = ends.enabled = ring.enabled = tie > 0;
@@ -509,6 +545,21 @@ namespace Why.UI
             ring.color = c;
             ring.rectTransform.Place(Vector2.zero, new Vector2(0.5f, 0.5f), thing, ring.rectTransform.sizeDelta);
         }
+
+        /// <summary>Moves the world so far to the left of its place, or back to it, unless the viewer has gone elsewhere since.</summary>
+        void Aside(CameraRig rig, float scale, float to)
+        {
+            if (rig.Flying) return;
+            float by = to - aside;
+            bool same = aside == 0 || (rig.Pose.Target - asideAt.Target).magnitude < 0.35f * rig.Pose.Distance && Mathf.Abs(Mathf.Log(rig.Pose.Distance / asideAt.Distance)) < 0.3f;
+            aside = same ? to : 0;
+            if (!same || Mathf.Abs(by) < 1) return;
+            CameraPose pose = rig.Pose;
+            pose.Target += rig.Cam.transform.right * (by * scale / FrontierRoot.PixelsAtOne * pose.Distance);
+            asideAt = FrontierRoot.Fly(rig, pose, 0.9f);
+        }
+
+        CameraPose asideAt;
 
         static void Stretch(Image line, Vector2 from, float length, float thick, Quaternion turn, float alpha)
         {

@@ -18,7 +18,8 @@ namespace Why
     /// <c>-screenshots DIR</c> saves a frame of every view (each flown to from the overview, so no view inherits the
     /// previous one's state) and of every tour stop with its card complete, named by stop number and id
     /// (<c>economy-tour-01-hills_bridge</c>), then the title and end cards (<c>-smokeonly a,b</c> limits it to those views
-    /// and skips the tour, unless <c>-smoketour</c> asks for it too; <c>-smokelayers</c> re-captures each view with every
+    /// and skips the tour, unless <c>-smoketour</c> asks for it too; <c>-smokenotour</c> skips the tour and keeps all views, so that
+    /// two runs at once do the work of one; <c>-smokelayers</c> re-captures each view with every
     /// layer hidden in turn, to find which layer draws what; a view with states of its own, <see cref="ViewVariants"/>, is
     /// captured in each); <c>-smokereplay</c> also plays the economy's replay of the
     /// wave from 1950 to the latest year through the overview, landscape, money and mobility views, with a frame at a few
@@ -314,7 +315,7 @@ namespace Why
 
             DirectorMode director = root.Modules.OfType<DirectorMode>().FirstOrDefault();
             // -smoketour: the tour runs even with -smokeonly (e.g. "-smokeonly none -smoketour" captures only the tours)
-            if (director != null && (only == null || System.Environment.GetCommandLineArgs().Contains("-smoketour")))
+            if (director != null && !System.Environment.GetCommandLineArgs().Contains("-smokenotour") && (only == null || System.Environment.GetCommandLineArgs().Contains("-smoketour")))
             {
                 director.StartTour();
                 yield return new WaitForSecondsRealtime(StopSeconds);

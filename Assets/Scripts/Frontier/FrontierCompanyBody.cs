@@ -38,6 +38,18 @@ namespace Why.Frontier
 
         public bool stateAssumed;
 
+        /// <summary>What its work keeps a year, in billions, and what it gains beside its work, on what it owns (<see cref="FrontierTiers.Earned"/>).</summary>
+        [JsonIgnore] public double Earned => FrontierTiers.Now.Earned(id, revenue, income ?? 0);
+        [JsonIgnore] public double Beside => (income ?? 0) - Earned;
+
+        /// <summary>What its work keeps a year beyond an ordinary tenth of what it sells, in billions; 0 when there is nothing beyond.</summary>
+        [JsonIgnore] public double Spike => revenue > 0 ? Math.Max(0, Earned - 0.1 * revenue) : 0;
+
+        /// <summary>What it works on, as shares: matter, life, mind (<see cref="FrontierTiers.Company"/>); and the one that counts.</summary>
+        [JsonIgnore] public Vector3 Works;
+
+        [JsonIgnore] public Tier Tier => FrontierTiers.Most(Works.x, Works.y, Works.z);
+
         /// <summary>
         /// The largest single holder of its votes, as far as the research knows: the part held, who that is to it ("chief", "state",
         /// "owner"; empty: nobody holds much), and the words for it.
@@ -129,10 +141,10 @@ namespace Why.Frontier
         /// <summary>How far its arms hang below its middle, in world units.</summary>
         public readonly float Reach;
 
-        internal readonly Vector4 At, Size, Bell, Lobe, Form, Arms, Law, Self, Votes;
+        internal readonly Vector4 At, Size, Bell, Lobe, Form, Arms, Law, Self, Votes, Works;
 
-        /// <summary>How many of them the shader reads (CO_AT .. CO_VOTES), and a body's row of them.</summary>
-        internal const int Numbers = 9;
+        /// <summary>How many of them the shader reads (CO_AT .. CO_WORKS), and a body's row of them.</summary>
+        internal const int Numbers = 10;
 
         internal void Write(Vector4[] rows, int from)
         {
@@ -145,6 +157,7 @@ namespace Why.Frontier
             rows[from + 6] = Law;
             rows[from + 7] = Self;
             rows[from + 8] = Votes;
+            rows[from + 9] = Works;
         }
 
         public FrontierCompanyBody(Company c, double pay)
@@ -170,13 +183,16 @@ namespace Why.Frontier
             float length = f.Length * Mathf.Lerp(0.7f, 1.35f, t.Ahead);
             Arms = new Vector4(f.Arms, length, Mathf.Lerp(-0.05f, 0.75f, t.Bold) - 0.35f * Mathf.Max(0, t.Guard - 0.4f), f.Wave);
             Reach = (middle - rim + 1.2f * length) * Scale;
-            float left = c.revenue > 0 && c.income.HasValue ? Mathf.Clamp((float)(c.income.Value / c.revenue), -0.7f, 0.6f) : 0;
+            float left = c.revenue > 0 && c.income.HasValue ? Mathf.Clamp((float)(c.Earned / c.revenue), -0.7f, 0.6f) : 0;
             Law = new Vector4(c.state, c.desire, left, c.revenue > 0 ? Mathf.Clamp((float)(pay / c.revenue), 0.03f, 0.6f) : 0.2f);
             Self = new Vector4(t.Ahead, t.Bold, t.Guard, c.ceo.Contains(" and ") ? 2 : 1);
             Votes = new Vector4(c.held, c.holder == "chief" ? 0 : c.holder == "state" ? 1 : 2);
+            // the gold inside is to the whole as what is kept beyond the ordinary in a year is to what the company is worth: a dollar is as large in both
+            float gold = c.Spike > 0 ? c.r * Ball * Mathf.Pow((float)(c.Spike / c.value), 1f / 3f) / Scale : 0;
+            Works = new Vector4(c.Works.x, c.Works.y, c.revenue > 0 ? Mathf.Min((float)(c.Spike / c.revenue), 0.6f) : 0, gold);
         }
 
-        /// <summary>How blue a body looks from afar: its staff against its value, from 0.3 (a few thousand hold up a trillion) to 1.</summary>
+        /// <summary>How bright those who work in it are from afar: its staff against its value, from 0.3 (a few thousand hold up a trillion) to 1.</summary>
         static float Heart(Company c) => Mathf.Lerp(0.3f, 1f, Mathf.InverseLerp(-2.2f, 1f, Mathf.Log10((float)(c.employees / 1000 / Math.Max(c.value, 0.1)) + 1e-4f)));
 
         // the bell of the shader at rest, without its lobes

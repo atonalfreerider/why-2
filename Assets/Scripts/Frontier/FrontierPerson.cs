@@ -38,6 +38,13 @@ namespace Why.Frontier
         public bool Woman;
         public Work Work;
 
+        /// <summary>What their household lives from: the colour of their light (<see cref="FrontierTiers"/>). One kind of it: "factory work".</summary>
+        public Calling Calling;
+
+        public string LivesFrom;
+
+        public Tier Tier => FrontierTiers.Of(Calling);
+
         /// <summary>Dollars a year (2021 international dollars, as the zone's income per person), simulated.</summary>
         public double Income;
 
@@ -83,12 +90,11 @@ namespace Why.Frontier
             float grown = Mathf.Lerp(0.62f, 1, Mathf.InverseLerp(19, 30, p.Age));
             p.Income = works ? 0.62 * grown * gdp * Math.Exp(0.72 * pull) : p.Age >= 65 ? 0.30 * gdp * Math.Exp(0.5 * pull) : 0;
 
-            // farming falls as lands grow rich; knowing rises
-            float rich = Mathf.Clamp01((Mathf.Log10((float)gdp) - 3.2f) / 1.5f);
-            float farm = Mathf.Lerp(0.62f, 0.02f, rich), make = 0.24f, know = Mathf.Lerp(0.06f, 0.34f, rich);
-            float w = Mathf.Clamp01(Chance(6) + 0.12f * pull);
+            FrontierTiers tiers = FrontierTiers.Now;
+            p.Calling = tiers.CallingOf(land, tile, m, p.Rank, x, y);
+            p.LivesFrom = tiers.LivesFrom(t.Zone, p.Calling, Chance(6), land.Year);
             p.Work = p.Age < 6 ? Work.AtHome : p.Age < 18 ? Work.School : p.Age >= 65 ? Work.Retired : !works ? Work.AtHome
-                : w < farm ? Work.Farming : w < farm + make * (1 - farm) ? Work.Making : w < 1 - know ? Work.Serving : Work.Knowing;
+                : p.Calling == Calling.Farming ? Work.Farming : p.Calling == Calling.Making ? Work.Making : p.Calling == Calling.Caring ? Work.Serving : Work.Knowing;
 
             // most people are watched by a few hundred, one in thirty by more than a thousand
             float f = Mathf.Clamp(Chance(7) + 0.03f * p.Traits[2], 0.0001f, 0.999999f);
@@ -100,14 +106,14 @@ namespace Why.Frontier
         public static Vector2 Place(FrontierLand land, int tile, int x, int y)
         {
             float jx = FrontierLand.Hash(x, y, 7u), jy = FrontierLand.Hash(x, y, 8u);
-            return new Vector2(x + 0.5f + (jx - 0.5f) * 0.86f, y + 0.5f + (jy - 0.5f) * 0.86f) * land.PersonSide;
+            return new Vector2(x + 0.5f + (jx - 0.5f) * 0.86f, y + 0.5f + (jy - 0.5f) * 0.86f) * land.Side(tile);
         }
 
         /// <summary>The patch under a place of a tile (from its centre, in the year shown).</summary>
-        public static void Cell(FrontierLand land, Vector2 m, out int x, out int y)
+        public static void Cell(FrontierLand land, int tile, Vector2 m, out int x, out int y)
         {
-            x = Mathf.FloorToInt(m.x / land.PersonSide);
-            y = Mathf.FloorToInt(m.y / land.PersonSide);
+            x = Mathf.FloorToInt(m.x / land.Side(tile));
+            y = Mathf.FloorToInt(m.y / land.Side(tile));
         }
 
         /// <summary>

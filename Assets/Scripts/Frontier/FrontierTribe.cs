@@ -781,13 +781,27 @@ namespace Why.Frontier
         /// <summary>A colour of the law for light that is mixed in linear space, turned toward white.</summary>
         internal static Color Lit(Color c, float white = 0) => Color.Lerp(c.linear, Color.white, white);
 
-        // the light of each ring, fading outward; drawn at half so that it can double
-        static Body.Look LookOf(int ring)
+        /// <summary>A tier's colour the same way: about as bright as the other two, and no channel above one.</summary>
+        internal static Color Wears(Tier t, float white = 0) => Color.Lerp(Held(FrontierTiers.Light(t)), Color.white, white);
+
+        // what the shaders take as light, a little less of it
+        static Color Held(Color light) => new Color(0.8f * light.r, 0.8f * light.g, 0.8f * light.b);
+
+        /// <summary>What counts as a spike of wealth, in dollars.</summary>
+        internal const double Million = 1e6;
+
+        /// <summary>
+        /// A person's own colour, the one their light has in the crowd (FrPeople.shader): gold from a million dollars on, below it that of
+        /// the work they live from. The viewer is white: it is they who look.
+        /// </summary>
+        internal static Color Wears(FrontierPerson p) => !float.IsNaN(p.Keeps) ? Lit(FrontierLaw.Attention) : p.Wealth >= Million ? Held(FrontierLaw.Capital) : Wears(p.Tier);
+
+        // the light of each ring in the colour of each of them, fading outward; drawn at half so that it can double
+        static Body.Look LookOf(int ring, Color own)
         {
-            Color blue = FrontierLaw.People;
             Color32 Ink(float white, float alpha = 1)
             {
-                Color c = Lit(blue, white) * Half;
+                Color c = Color.Lerp(own, Color.white, 0.55f * white) * Half;
                 c.a = alpha;
                 return c;
             }
@@ -875,10 +889,10 @@ namespace Why.Frontier
             {
                 FrontierPerson p = i == 0 ? who : FrontierPerson.At(land, who.Tile, near[i].x, near[i].y), looks = i == 0 ? born : p;
                 int ring = i == 0 ? 0 : i <= Kin ? 1 : i <= Friends ? 2 : i <= Band ? 3 : 4;
-                Vector2 off = (FrontierPerson.Place(land, who.Tile, near[i].x, near[i].y) - me) / land.PersonSide;
+                Vector2 off = (FrontierPerson.Place(land, who.Tile, near[i].x, near[i].y) - me) / land.Side(who.Tile);
                 members[i] = new Member
                 {
-                    Who = p, Ring = ring, Feet = new Vector3(off.x, 0, off.y), Pose = Pose.Rest(looks.X, looks.Y), Look = LookOf(ring), Seed = (uint)(p.X * 31 + p.Y), Lit = -1,
+                    Who = p, Ring = ring, Feet = new Vector3(off.x, 0, off.y), Pose = Pose.Rest(looks.X, looks.Y), Look = LookOf(ring, Wears(p)), Seed = (uint)(p.X * 31 + p.Y), Lit = -1,
                     Build = Frontier.Build.Of(p, ring == 0 ? FrontierPersonLayer.Tall : ring == 1 ? 2.35f : ring == 2 ? 1.9f : ring == 3 ? 1.45f : 1.12f, looks.X, looks.Y),
                     When = ring == 0 ? 0 : 1.1f + 0.5f * ring + 0.4f * FrontierLand.Hash(p.X, p.Y, 64u), Phase = 6.2832f * FrontierLand.Hash(p.X, p.Y, 65u)
                 };

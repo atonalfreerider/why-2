@@ -41,12 +41,15 @@ namespace Why.UI
 
         static readonly string[] Jumps = { "USA", "EU27", "CHN", "IND", "AFR" };
 
+        /// <summary>A word in the colour it is about: the wealth that spikes.</summary>
+        static readonly string Gold = FrontierLaw.In(FrontierLaw.Gilt, "Gold");
+
         /// <summary>One sentence for each lens (down) and reach (across), at most sixteen words.</summary>
         static readonly string[,] Sentences =
         {
             {
-                "Each land is as wide as its people and as high as what they own.",
-                "Everyone stands as high as what they own.\nGold ground starts at $1 million.",
+                "Each land is as large as its power and as high as what its people own.",
+                "Everyone wears the color of their work.\n" + Gold + " starts at $1 million.",
                 "Everyone along one line owns the same.\nUphill, they own more.",
                 "Keep going down.\nEvery light becomes one person.",
                 "Every light is one person.\nClick one to meet them."
@@ -54,12 +57,12 @@ namespace Why.UI
             {
                 "Every dollar runs toward a desire or away from a fear. A few cents stay.",
                 "What stays lifts you. What you spend pays workers first, then owners.",
-                "Two rivers leave every crowd: rose toward desires, ice away from fears.",
-                "Two rivers leave every crowd: rose toward desires, ice away from fears.",
-                "Two rivers leave every person: rose for desires, ice against fears."
+                "Two rivers leave every crowd. One leaps toward desires, one keeps low, away from fears.",
+                "Two rivers leave every crowd. One leaps toward desires, one keeps low, away from fears.",
+                "Two rivers leave every person. One opens toward desires, one ends at a wall."
             },
             {
-                "Walls are as high as what each state spends per person. Red lights are goods.",
+                "Walls are as high as what each state spends per person. Moving lights are goods.",
                 "Gates open wide where people vote.\nThe lights on the wall are soldiers.",
                 "Everyone here lives behind their state's wall, and pays for it.",
                 "Everyone here lives behind their state's wall, and pays for it.",
@@ -73,7 +76,7 @@ namespace Why.UI
                 "Everyone here looks up to someone.\nThat is what makes a star."
             },
             {
-                "Solid ground has happened.\nLoose grain could. Brighter is likelier.",
+                "Solid land stays in 19 of 20 futures.\nLoose grain may come or go.",
                 "The thicker the grain, the less is known.\nClick a bright knot: what if?",
                 "No grain is a promise.\nEach is one possible world.",
                 "Ahead of everyone\nlies a cloud, not a line.",
@@ -81,8 +84,15 @@ namespace Why.UI
             }
         };
 
-        /// <summary>The tutorial, all of it: the three things there are to know in the colours they have, then what to do.</summary>
-        static readonly string First = "Land is " + Tint("people", FrontierLaw.People) + ". Height is " + Tint("money", FrontierLaw.Capital) + ".\nStars are fame. " + Now("Drag the sea.");
+        /// <summary>The tutorial, all of it: the three things there are to know, then what to do. The colours of work stand at the foot.</summary>
+        static readonly string First = "Land is " + Clear("power") + ". Lights are " + Clear("people") + ".\nHeight is " + Clear("money") + ". " + Now("Drag the sea.");
+
+        /// <summary>What stands there once the first words have been read: which colour is which work.</summary>
+        static readonly string Colors = FrontierLaw.In(FrontierTiers.Word(Tier.Life), "Green") + " feeds, " + FrontierLaw.In(FrontierTiers.Word(Tier.Matter), "red") + " makes, "
+            + FrontierLaw.In(FrontierTiers.Word(Tier.Mind), "blue") + " knows.\n" + Now("Drag the sea.");
+
+        /// <summary>So long the first words stand alone.</summary>
+        const float FirstSeconds = 6f;
 
         static readonly string Second = "Everyone still dry owns more than this.\n" + Now("Where do you stand?");
         static readonly string Third = "Pull the ring again:\n" + Now("where do you want to stand?");
@@ -100,25 +110,49 @@ namespace Why.UI
         const string Beyond = "Everyone above the white shore already owns that much.",
             TrueHeight = "Now every dollar is as high as the next.\nOnly companies and their owners stand out.";
 
-        /// <summary>The colours that matter under each lens, one word each.</summary>
+        static readonly Color Green = FrontierTiers.Color(Tier.Life), Red = FrontierTiers.Color(Tier.Matter), Blue = FrontierTiers.Color(Tier.Mind);
+
+        /// <summary>What the colours mean under each lens: always the same three, for what people live from, what a dollar buys, what sails and what a state pays for.</summary>
         static readonly (string word, Color color, FrontierMark mark)[][] Keys =
         {
-            new[] { ("People", FrontierLaw.People, FrontierMark.Disc), ("Owners", FrontierLaw.Capital, FrontierMark.Disc), ("Famous", FrontierLaw.Attention, FrontierMark.Disc) },
             new[]
             {
-                ("Desire", FrontierLaw.Desire, FrontierMark.Disc), ("Fear", FrontierLaw.Fear, FrontierMark.Disc), ("Wages", FrontierLaw.People, FrontierMark.Disc),
-                ("Owners", FrontierLaw.Capital, FrontierMark.Disc)
+                ("feeds and cares", Green, FrontierMark.Disc), ("makes and moves", Red, FrontierMark.Disc), ("knows", Blue, FrontierMark.Disc),
+                ("owns over $1 million", FrontierLaw.Capital, FrontierMark.Disc), ("famous", FrontierLaw.Attention, FrontierMark.Disc)
             },
-            new[] { ("States", FrontierLaw.State, FrontierMark.Disc), ("Goods", FrontierLensBar.Goods, FrontierMark.Disc) },
-            new[] { ("Famous", FrontierLaw.Attention, FrontierMark.Disc), ("People", FrontierLaw.People, FrontierMark.Disc) },
-            // solid or loose is what counts here, not the colour
-            new[] { ("Happened", FrontierUi.Plain, FrontierMark.Disc), ("Could happen", FrontierUi.Plain, FrontierMark.Grain) }
+            new[]
+            {
+                ("food, health, care", Green, FrontierMark.Disc), ("homes, cars, clothes", Red, FrontierMark.Disc), ("learning, finance, fun", Blue, FrontierMark.Disc),
+                ("profit above 10%", FrontierLaw.Capital, FrontierMark.Disc), ("owns over $1 million", FrontierLaw.Capital, FrontierMark.Disc)
+            },
+            new[]
+            {
+                ("states, soldiers", FrontierLaw.State, FrontierMark.Disc), ("food, health, care", Green, FrontierMark.Disc), ("fuel, machines, arms", Red, FrontierMark.Disc),
+                ("software, schools", Blue, FrontierMark.Disc), ("owns over $1 million", FrontierLaw.Capital, FrontierMark.Disc)
+            },
+            new[]
+            {
+                ("famous", FrontierLaw.Attention, FrontierMark.Disc), ("feeds and cares", Green, FrontierMark.Disc), ("makes and moves", Red, FrontierMark.Disc), ("knows", Blue, FrontierMark.Disc),
+                ("owns over $1 million", FrontierLaw.Capital, FrontierMark.Disc)
+            },
+            // what is solid the sentence says
+            new[]
+            {
+                ("could happen", FrontierUi.Plain, FrontierMark.Grain), ("life", Green, FrontierMark.Disc), ("things", Red, FrontierMark.Disc), ("knowledge", Blue, FrontierMark.Disc),
+                ("great wealth", FrontierLaw.Capital, FrontierMark.Disc)
+            }
         };
 
-        /// <summary>The same among single people, where no star stands and no wage runs.</summary>
+        /// <summary>The same among single people, where no star stands and no company. In years other than ours no star stands either.</summary>
         static readonly (string word, Color color, FrontierMark mark)[]
-            NearPeople = { ("People", FrontierLaw.People, FrontierMark.Disc), ("Owners", FrontierLaw.Capital, FrontierMark.Disc) },
-            NearMoney = { ("Desire", FrontierLaw.Desire, FrontierMark.Disc), ("Fear", FrontierLaw.Fear, FrontierMark.Disc), ("Stays", FrontierLaw.Capital, FrontierMark.Disc) };
+            NearPeople = Keys[0][..4], NearFuture = { Keys[4][0], Keys[0][0], Keys[0][1], Keys[0][2], Keys[0][3] },
+            NearMoney = { Keys[1][0], Keys[1][1], Keys[1][2], ("stays", FrontierLaw.People, FrontierMark.Disc), Keys[0][3] },
+            NearWalls = { Keys[2][0], Keys[0][0], Keys[0][1], Keys[0][2], Keys[0][3] },
+            // in an opened company the layers are what it works on, as its card says
+            InCompany = { ("knowledge", Blue, FrontierMark.Disc), ("living things", Green, FrontierMark.Disc), ("matter", Red, FrontierMark.Disc), Keys[1][3] };
+
+        /// <summary>The camera's distance at which a state's two rivers have given way to its people (FrontierTreasuryLayer).</summary>
+        const float RiversEnd = 0.2f;
 
         /// <summary>The sea has to rest this long under the viewer's feet before the next question comes.</summary>
         const float FeetSeconds = 6f;
@@ -133,26 +167,36 @@ namespace Why.UI
         readonly FrontierWord[] crumbs = new FrontierWord[4], jumps;
         readonly TextMeshProUGUI[] arrows = new TextMeshProUGUI[3];
         readonly TextMeshProUGUI crowd, light;
-        readonly Image[] keyMarks = new Image[4];
-        readonly TextMeshProUGUI[] keyWords = new TextMeshProUGUI[4];
+        const int MostKeys = 5;
+        const float KeyRow = 22;
+
+        readonly Image[] keyMarks = new Image[MostKeys];
+        readonly TextMeshProUGUI[] keyWords = new TextMeshProUGUI[MostKeys];
+
+        /// <summary>How wide the legend may be, how wide the screen is between its margins, how far down it ends, and since when no year is written beside it.</summary>
+        float footWidth = 330, across, footEnd, alone = 10;
         readonly UiFade pathFade, placesFade, footFade;
 
         /// <summary>How near the viewer has come.</summary>
         public Reach Reach { get; private set; }
 
         string said, wanted;
+
+        /// <summary>The headline as it stands on the screen now.</summary>
+        public static string Saying { get; private set; }
         Action ask, wantedAsk;
         float saying, opened, nextLook, seaMoved;
-        bool portrait, seaDrawn, laid, carded, pathFits = true, placesFit = true;
+        bool portrait, over, seaDrawn, laid, carded, pathFits = true, placesFit = true;
         float width = Width, block;
 
         // the land the camera looks at, and from how far off it is reached
         int facing = -2;
         float facingTall, landEnd = Ends[0];
+        int facingVersion = -1;
 
         // what the path shows
         int zone = -2, city = -2, crowdKey = -1, lightLevel = -1;
-        string who, headed, person;
+        string who, headed, person, called;
         (string word, Color color, FrontierMark mark)[] keyed;
 
         // what is picked, and where one looked when it was
@@ -221,9 +265,12 @@ namespace Why.UI
             float top = portrait ? m + safeTop + 76 : m - 4; // and on a phone the ways to see take the second row
             width = portrait ? size.x - 2 * m : Width;
             HudKit.PlaceTopLeft(head, m, top, new Vector2(width, 10));
-            shade.rectTransform.Place(new Vector2(0, 1), new Vector2(0, 1), Vector2.zero, portrait ? new Vector2(size.x * 1.5f, 330) : new Vector2(900, 330));
+            shade.rectTransform.Place(new Vector2(0, 1), new Vector2(0, 1), Vector2.zero, portrait ? new Vector2(size.x * 1.5f, 236) : new Vector2(900, 330));
             float bottom = portrait ? safeBottom + 148 : size.x < 1640 ? 142 : HudKit.Margin;
-            foot.Place(Vector2.zero, Vector2.zero, new Vector2(m, bottom), new Vector2(330, 44));
+            across = size.x - 2 * m;
+            over = !portrait && bottom > HudKit.Margin;
+            footEnd = size.y - bottom;
+            foot.Place(Vector2.zero, Vector2.zero, new Vector2(m, bottom), new Vector2(330, KeyRow));
             HudKit.PlaceTopLeft(light.rectTransform, 0, 0, new Vector2(330, 20));
             // two lines of the larger size, however long the sentence: the path under it is there to be clicked and must not move with the lens
             sentence.Text.fontSize = portrait ? 20 : OpeningSize;
@@ -253,13 +300,13 @@ namespace Why.UI
             }
 
             Light();
-            Key();
+            Key(dt);
             placesFade.Show(!FrontierWalk.Running && FrontierMode.Now == Mode.Where && !portrait && Reach <= Reach.Land && placesFit);
             placesFade.Tick(dt);
             pathFade.Show(!FrontierWalk.Running && pathFits);
             pathFade.Tick(dt);
             // on a phone a card, or the panel for placing, lies over them
-            footFade.Show(!(portrait && (cardOpen || FrontierState.Placing)));
+            footFade.Show(!(portrait && (cardOpen || FrontierState.Placing || ChainScene.Now == Scene.Push)));
             footFade.Tick(dt);
             back.Tick(dt);
             sentence.Tick(dt);
@@ -274,8 +321,9 @@ namespace Why.UI
             // a tall screen looks at the same land from further off
             float tall = portrait ? 0.45f : 1, d = FrontierRoot.Distance * tall;
             int tile = FrontierRoot.FocusTile, land = tile >= 0 ? FrontierRoot.Land.Tiles[tile].Zone : -1;
-            if (land != facing || tall != facingTall)
+            if (land != facing || tall != facingTall || facingVersion != FrontierRoot.Version)
             {
+                facingVersion = FrontierRoot.Version;
                 facing = land;
                 facingTall = tall;
                 landEnd = land < 0 ? Ends[0] : Mathf.Max(Ends[0], LandFrom * tall * FrontierPlaces.Frame(land, out _));
@@ -316,8 +364,15 @@ namespace Why.UI
                 }
                 else if (Reach == Reach.World)
                 {
-                    return First;
+                    return PowerWords.Later ? PowerWords.Coming(-1) : First;
                 }
+            }
+
+            // how large the lands are, or may be
+            if (Reach <= Reach.Land && FrontierState.Lens <= Lens.Power && FrontierState.Lens != Lens.Money)
+            {
+                if (PowerWords.Later && zone >= 0) return PowerWords.Coming(zone);
+                if (FrontierState.Lens == Lens.Power && (Reach == Reach.World || FrontierRoot.Measure != Measure.Power)) return PowerWords.Later ? PowerWords.Coming(-1) : PowerWords.Law;
             }
 
             Pick picked = FrontierState.Picked;
@@ -337,8 +392,8 @@ namespace Why.UI
         /// <summary>What the mode one is in writes in place of the map's words; null on the map.</summary>
         static ModeWords Mine => FrontierMode.Words[(int)FrontierMode.Now];
 
-        /// <summary>A colour of the land, light enough to read as type.</summary>
-        static string Tint(string word, Color color) => "<color=#" + UiFactory.Hex(Color.Lerp(color, Color.white, 0.35f)) + ">" + word + "</color>";
+        /// <summary>One of the three things to know.</summary>
+        static string Clear(string word) => "<color=#" + UiFactory.Hex(FrontierUi.Bright) + ">" + word + "</color>";
 
         /// <summary>The part of a sentence that asks for a hand.</summary>
         static string Now(string words) => "<b><cspace=-0.04em><color=#FFFFFF>" + words + "</color></cspace></b>";
@@ -346,6 +401,7 @@ namespace Why.UI
         void Say(float dt)
         {
             string now = Words(out Action act);
+            if (now == First && opened > FirstSeconds) now = Colors;
             if (now != wanted)
             {
                 wanted = now;
@@ -361,7 +417,7 @@ namespace Why.UI
                 saying = Mathf.MoveTowards(saying, 0, dt * 7);
                 if (saying <= 0 || said == null)
                 {
-                    said = wanted;
+                    said = Saying = wanted;
                     ask = wantedAsk;
                     sentence.Text.text = said;
                     sentence.Text.fontSize = Size(said);
@@ -451,11 +507,12 @@ namespace Why.UI
                 }
             }
 
-            if (z != zone || c != city || w != who)
+            if (z != zone || c != city || w != who || z >= 0 && land.Zones[z].name != called)
             {
                 zone = z;
                 city = c;
                 who = w;
+                called = z >= 0 ? land.Zones[z].name : null;
                 Crumb(0, z < 0 && w == null ? null : "Now", World, false);
                 Crumb(1, z >= 0 ? land.Zones[z].name : null, () => Land(zone), c < 0 && w == null);
                 Crumb(2, c >= 0 ? land.Cities[c].name : null, () => City(city), w == null);
@@ -491,7 +548,7 @@ namespace Why.UI
             bool told = carded && picked != null && picked.Kind == "zone" && picked.Zone == z && FrontierState.Lens == Lens.People;
             bool counted = c < 0 && w == null && !told;
             // the year asked for, as the large figure says it: the land is a moment behind while it runs
-            int key = counted ? Mathf.RoundToInt(FrontierState.Year) : 0;
+            int key = counted ? FrontierState.YearOf(FrontierState.Year) : 0;
             if (key == crowdKey) return;
             crowdKey = key;
             crowd.text = counted ? Crowd(land, z, FrontierState.Year) : "";
@@ -501,14 +558,18 @@ namespace Why.UI
         void Path(Pick picked)
         {
             string w = picked?.Name;
-            if (zone == Off && w == who) return;
+            // whoever stands in the river of money stands in the one of a crown
+            ChainNet.Node under = picked != null && picked.Kind == PersonState.Kind ? PersonRoot.Crown() : null;
+            if (zone == Off && w == who && under == riverOf) return;
             zone = Off;
+            riverOf = under;
             city = -1;
             who = w;
             held = picked;
+            Pick crown = under != null ? PersonRoot.CrownPick : null;
             Crumb(0, w == null ? null : "All", World, false);
-            Crumb(1, w, null, true);
-            Crumb(2, null, null, true);
+            Crumb(1, crown != null ? crown.Name : w, () => FrontierState.Picked = crown, crown == null);
+            Crumb(2, crown != null ? w : null, null, true);
             Crumb(3, null, null, true);
             crowd.text = "";
             crowdKey = -1;
@@ -517,6 +578,9 @@ namespace Why.UI
 
         /// <summary>In the place of a land's number while the present is not seen as a map.</summary>
         const int Off = -3;
+
+        /// <summary>The crown in whose river the picked person stands, as the path says it.</summary>
+        ChainNet.Node riverOf;
 
         // the ways a word leads
         public static void World()
@@ -572,12 +636,15 @@ namespace Why.UI
             string count = n >= 1e9 ? (n / 1e9).ToString("0.0", CultureInfo.InvariantCulture) + " billion" : (n / 1e6).ToString("0", CultureInfo.InvariantCulture) + " million";
             bool now = Mathf.Abs(year - FrontierState.Today) < 0.6f;
             return (year > FrontierLand.BaseYear + 0.5f ? "\u2248" : "") + count + " people" +
-                   (zone >= 0 ? "" : now ? " alive now" : " in " + Mathf.RoundToInt(year).ToString(CultureInfo.InvariantCulture));
+                   (zone >= 0 ? "" : now ? " alive now" : " in " + FrontierState.YearOf(year).ToString(CultureInfo.InvariantCulture));
         }
 
         // ------------------------------------------------------------------ one light, and the colours
 
         const int Soldiers = 1000; // no level of people
+
+        /// <summary>The lands lie as they do by power or by arms, and are near enough: only then do walls, soldiers and goods stand between them.</summary>
+        static bool Walled => (FrontierRoot.Measure == Measure.Power || FrontierRoot.Measure == Measure.Fight) && FrontierRoot.Between > 0.5f;
 
         void Light()
         {
@@ -589,21 +656,41 @@ namespace Why.UI
                 return;
             }
 
-            if (FrontierState.Lens == Lens.Power && Reach < Reach.City)
+            if (FrontierState.Lens == Lens.Power && Reach < Reach.City && Walled)
             {
                 // seen from afar the lights on the walls and off the coasts are what one looks at here
                 if (lightLevel == Soldiers) return;
                 lightLevel = Soldiers;
-                light.text = "One white light is $1 billion a year for soldiers";
+                light.text = "One gray light is $1 billion a year for soldiers";
                 return;
             }
 
             double n = FrontierRoot.PeoplePerLight;
             int level = Mathf.RoundToInt((float)Math.Log(Math.Max(1, n), 4));
-            if (level == lightLevel) return;
+            string known = Known();
+            if (level == lightLevel && known == workKnown) return;
             lightLevel = level;
-            light.text = "One light is " + (level == 0 ? "one person" : "about " + Rounded(n) + " people");
+            workKnown = known;
+            light.text = "One light is " + (level == 0 ? "one person" : "about " + Rounded(n) + " people") + known;
         }
+
+        /// <summary>How sure the colors of work are in the year shown, where they are not counted: over a land what is known of it, from afar of all.</summary>
+        string Known()
+        {
+            float year = FrontierRoot.Year;
+            if (FrontierState.Lens != Lens.People || Mathf.Abs(year - FrontierLand.BaseYear) < 1.5f) return "";
+            if (year > FrontierLand.BaseYear) return ", their work projected";
+            FrontierLand land = FrontierRoot.Land;
+            if (Reach > Reach.World && zone >= 0) return FrontierTiers.Now.Assumed(zone, year) ? ", their work assumed" : "";
+            for (int i = 0; i < land.Zones.Count; i++)
+            {
+                if (FrontierTiers.Now.Assumed(i, year)) return ", their work partly assumed";
+            }
+
+            return "";
+        }
+
+        string workKnown = "";
 
         /// <summary>Two figures are enough for a power of four: 65,000, 260,000, 1 million.</summary>
         static string Rounded(double n)
@@ -627,29 +714,55 @@ namespace Why.UI
             return ownKeys;
         }
 
-        void Key()
+        /// <summary>
+        /// The room for the legend: on a phone from edge to edge, less while the year is written on its right; on a narrow screen, where
+        /// it stands over the questions, one long row.
+        /// </summary>
+        float Room(float dt)
         {
-            Lens lens = FrontierState.Lens;
+            alone = Mathf.Abs(FrontierState.Year - FrontierState.Today) < 0.6f ? alone + dt : 0;
+            if (FrontierMode.Now != Mode.Where) return portrait ? across - 104 : 400;
+            return portrait ? alone > 1.2f ? across : across - 104 : over ? Mathf.Min(across, 900) : 400;
+        }
+
+        void Key(float dt)
+        {
+            Lens lens = FrontierState.Lens == Lens.Power && !Walled ? Lens.People : FrontierState.Lens;
             (string word, Color color, FrontierMark mark)[] keys = FrontierMode.Now != Mode.Where ? Own() :
-                lens == Lens.People && Reach >= Reach.City ? NearPeople : lens == Lens.Money && Reach >= Reach.Street ? NearMoney : Keys[(int)lens];
-            if (keyed == keys) return;
+                FrontierCompaniesLayer.Within ? InCompany : lens == Lens.People && (Reach >= Reach.City || FrontierSky.Today < 0.5f) || lens == Lens.Money && Reach == Reach.Person && FrontierState.Picked == null ? NearPeople
+                : lens == Lens.Money && Reach >= Reach.Street ? NearMoney : lens == Lens.Future && Reach >= Reach.City ? NearFuture
+                : lens == Lens.Power && FrontierRoot.Distance < (keyed == NearWalls ? 1.1f : 0.9f) * RiversEnd ? NearWalls : Keys[(int)lens];
+            float room = Room(dt);
+            if (keyed == keys && room == footWidth) return;
             keyed = keys;
-            float x = 0;
+            footWidth = room;
+            float x = 0, y = 23, wide = 330;
             for (int i = 0; i < keyMarks.Length; i++)
             {
                 bool on = i < keys.Length;
                 keyMarks[i].gameObject.SetActive(on);
                 keyWords[i].gameObject.SetActive(on);
                 if (!on) continue;
+                keyWords[i].text = keys[i].word;
+                float w = HudKit.Measure(keyWords[i], keys[i].word).x;
+                // what does not fit goes on in the next row; the foot grows up from where it stands
+                if (x > 0 && x + 18 + w > footWidth)
+                {
+                    x = 0;
+                    y += KeyRow;
+                }
+
                 keyMarks[i].sprite = FrontierUi.Mark(keys[i].mark);
                 keyMarks[i].color = keys[i].color;
                 float side = keys[i].mark == FrontierMark.Grain ? 15 : 11;
-                HudKit.PlaceTopLeft(keyMarks[i].rectTransform, x, 33 - side * 0.5f, new Vector2(side, side));
-                keyWords[i].text = keys[i].word;
-                float w = HudKit.Measure(keyWords[i], keys[i].word).x;
-                HudKit.PlaceTopLeft(keyWords[i].rectTransform, x + 18, 23, new Vector2(w, 20));
+                HudKit.PlaceTopLeft(keyMarks[i].rectTransform, x, y + 10 - side * 0.5f, new Vector2(side, side));
+                HudKit.PlaceTopLeft(keyWords[i].rectTransform, x + 18, y, new Vector2(w, 20));
                 x += 18 + w + 18;
+                wide = Mathf.Max(wide, x - 18);
             }
+
+            foot.sizeDelta = new Vector2(wide, y + KeyRow - 1);
+            FrontierRuler.Floor = footEnd - foot.sizeDelta.y;
         }
     }
 
@@ -700,6 +813,7 @@ namespace Why.UI
         public static void Meet(Pick pick)
         {
             FrontierState.Picked = pick;
+            if (pick.Kind == PersonState.Kind) return; // whoever stands in the river has a stage of their own, and it takes the camera
             if (FrontierMode.Now != Mode.Where)
             {
                 if (FrontierMode.Words[(int)FrontierMode.Now]?.Find?.Invoke(pick) is (Vector3 at, float distance))
@@ -711,7 +825,8 @@ namespace Why.UI
                 FrontierMode.Now = Mode.Where; // it has a place only on the map
             }
 
-            Go(pick.World, float.IsNaN(pick.Steps) ? 0.32f : 0.9f, 1.8f, 26);
+            // a strait lies between mountains: one looks down on it
+            Go(pick.World, float.IsNaN(pick.Steps) ? 0.32f : 0.9f, 1.8f, pick.Kind == "strait" ? 84 : 26);
         }
 
         /// <summary>
@@ -767,8 +882,8 @@ namespace Why.UI
         {
             FrontierLand land = FrontierRoot.Land;
             int tile = Bounds(land, zone, out Vector2 min, out Vector2 max);
-            float g = land.Grow(tile);
-            Vector2 mid = (min + max) * 0.5f * g, size = (max - min) * g;
+            FrontierRoot.Arrival(tile, 2, out float grown);
+            Vector2 mid = (min + max) * 0.5f * land.Grow(tile), size = (max - min) * grown;
             float tall = 2 * Mathf.Tan(CameraRig.FieldOfView * 0.5f * Mathf.Deg2Rad), wide = tall * ScreenLayout.Aspect;
             middle = land.Centre(tile) + mid;
             return Mathf.Max(size.x / ((ScreenLayout.IsPortrait ? 0.9f : AcrossShare) * wide), size.y * Mathf.Sin(LandPitch * Mathf.Deg2Rad) / (DownShare * tall), 0.9f);
@@ -809,6 +924,13 @@ namespace Why.UI
             int best = land.Zones[zone].Tiles[0];
             foreach (int t in land.Zones[zone].Tiles)
                 if (land.Tiles[t].half > land.Tiles[best].half) best = t;
+            if (bounded[best] != default)
+            {
+                min = new Vector2(bounded[best].x, bounded[best].y);
+                max = new Vector2(bounded[best].z, bounded[best].w);
+                return best;
+            }
+
             float half = land.Tiles[best].half, cell = 2 * half / land.Size;
             int o = best * land.Size * land.Size;
             min = new Vector2(half, half);
@@ -824,8 +946,11 @@ namespace Why.UI
                 }
             }
 
+            bounded[best] = new Vector4(min.x, min.y, max.x, max.y);
             return best;
         }
+
+        static readonly Vector4[] bounded = new Vector4[32];
 
         /// <summary>
         /// The dry place of a land nearest a longitude and latitude (u, v at the 2025 size): the lands are cut from equal-area maps round
@@ -840,9 +965,7 @@ namespace Why.UI
             foreach (int k in land.Zones[zone].Tiles)
             {
                 FrontierLand.Tile q = land.Tiles[k];
-                float p = lat * Mathf.Deg2Rad, p0 = q.lat * Mathf.Deg2Rad, l = (lon - q.lon) * Mathf.Deg2Rad;
-                float s = Mathf.Sqrt(2 / Mathf.Max(1 + Mathf.Sin(p0) * Mathf.Sin(p) + Mathf.Cos(p0) * Mathf.Cos(p) * Mathf.Cos(l), 1e-6f)) * q.scale;
-                Vector2 at = new Vector2(s * Mathf.Cos(p) * Mathf.Sin(l) - q.cx, s * (Mathf.Cos(p0) * Mathf.Sin(p) - Mathf.Sin(p0) * Mathf.Cos(p) * Mathf.Cos(l)) - q.cy);
+                Vector2 at = land.Place(k, lon, lat);
                 float cell = 2 * q.half / land.Size;
                 int o = k * land.Size * land.Size;
                 for (int j = 2; j < land.Size; j += 4)

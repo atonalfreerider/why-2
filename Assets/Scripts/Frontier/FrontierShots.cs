@@ -23,10 +23,32 @@ namespace Why.Frontier
     {
         public override int Order => 900;
 
+        // frames a second of a film (film=pictures,seconds between them[,frames a second]): its clock goes on by one of them with every frame, however long that took to draw
+        const float FilmRate = 30;
+
         static readonly Dictionary<string, Action<string>> settings = new Dictionary<string, Action<string>>(StringComparer.Ordinal);
 
         /// <summary>Adds a setting to the shot list's lines: called with its value whenever a line names it.</summary>
-        public static void Setting(string key, Action<string> apply) => settings[key] = apply;
+        public static void Setting(string key, Action<string> apply)
+        {
+            if (settings.TryGetValue(key, out Action<string> other) && other.Method.DeclaringType != apply.Method.DeclaringType)
+            {
+                Debug.LogWarning($"[Why] frontier shots: two parts listen to the word '{key}'");
+            }
+
+            settings[key] = apply;
+        }
+
+        /// <summary>A part has told what it does at this word.</summary>
+        public static bool Knows(string key) => settings.ContainsKey(key);
+
+        /// <summary>Does what a setting does, by its name: the tour asks the parts for their scenes with the same words as a list of pictures.</summary>
+        public static bool Do(string key, string value)
+        {
+            if (!settings.TryGetValue(key, out Action<string> apply)) return false;
+            apply(value);
+            return true;
+        }
 
         public override void Init(GraphRoot root)
         {
@@ -65,11 +87,13 @@ namespace Why.Frontier
             {
                 string[] parts = line.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
                 if (parts.Length == 0 || parts[0].StartsWith("#", StringComparison.Ordinal)) continue;
+                string shoot = Array.Find(parts, p => p.StartsWith("film=", StringComparison.Ordinal));
+                if (shoot != null) Time.captureDeltaTime = 1 / (shoot.Split(',') is { Length: > 2 } of ? Number(of[2]) : FilmRate);
                 CameraPose pose = root.Rig.Pose;
                 Vector3 at = FrontierRoot.ToFrontier(pose.Target);
                 float wait = 0.9f;
                 FrontierLand.City home = null;
-                bool ground = false, placed = false, say = false, cost = true;
+                bool ground = false, placed = false, whole = false, say = false, cost = true;
                 string zone = null, pick = null, film = null;
                 float then = -1;
                 List<(string What, string Value)> hands = new List<(string, string)>();
@@ -78,7 +102,12 @@ namespace Why.Frontier
                     int e = p.IndexOf('=');
                     if (e < 0) continue;
                     string key = p.Substring(0, e), v = p.Substring(e + 1);
-                    placed |= Array.IndexOf(places, key) >= 0;
+                    if (Array.IndexOf(places, key) >= 0)
+                    {
+                        placed = true;
+                        whole = key == "view";
+                    }
+
                     switch (key)
                     {
                         case "mouse":
@@ -95,6 +124,7 @@ namespace Why.Frontier
                         case "view":
                             root.Focus(v, 0);
                             pose = root.Rig.Pose;
+                            FrontierRoot.Pretend(0, pose.Distance); // its middle is that of the whole map, not of lands drawn together round someone
                             at = FrontierRoot.ToFrontier(pose.Target);
                             break;
                         case "x": at.x = Number(v); break;
@@ -146,15 +176,16 @@ namespace Why.Frontier
 
                 if (ground) at.y = FrontierRoot.Land.GroundAt(new Vector2(at.x, at.z));
                 pose.Target = FrontierRoot.ToWorld(at);
-                if (placed) root.Rig.SetPose(pose);
+                if (whole) FrontierRoot.Return(root.Rig, pose, 0);  // the view of all lands is no place in one of them, which would move with it in another year
+                else if (placed) pose = FrontierRoot.Fly(root.Rig, pose, 0);
                 // the lands keep the height of the last view for one more frame, and the rig would lift the eye over them
                 yield return null;
                 if (placed) root.Rig.SetPose(pose);
-                yield return new WaitForSecondsRealtime(wait);
+                yield return Time.captureDeltaTime > 0 ? (object)new WaitForSeconds(wait) : new WaitForSecondsRealtime(wait);
                 if (ground)
                 {
                     // in another year the land has another size, and the ground settles with the camera's distance: stand on it as it is now
-                    if (home != null) at = FrontierRoot.Land.Point(home.tile, FrontierRoot.Land.Scaled(home.tile, home.u, home.v));
+                    at = home != null ? FrontierRoot.Land.Point(home.tile, FrontierRoot.Land.Scaled(home.tile, home.u, home.v)) : FrontierRoot.ToFrontier(root.Rig.Pose.Target);
                     at.y = FrontierRoot.Land.GroundAt(new Vector2(at.x, at.z));
                     pose.Target = FrontierRoot.ToWorld(at);
                     root.Rig.SetPose(pose);
@@ -184,13 +215,14 @@ namespace Why.Frontier
                 if (film != null)
                 {
                     string[] f = film.Split(',');
-                    int n = (int)Number(f[0]);
+                    int n = (int)Number(f[0]), every = Mathf.RoundToInt(Number(f[1]) / Time.captureDeltaTime);
                     for (int i = 0; i < n; i++)
                     {
-                        yield return SmokeChecks.Shot($"fr-{parts[0]}-{i:00}");
-                        yield return new WaitForSecondsRealtime(Number(f[1]));
+                        yield return SmokeChecks.Shot($"fr-{parts[0]}-{i:00}"); // two frames long
+                        for (int k = 2; k < every; k++) yield return null;
                     }
 
+                    Time.captureDeltaTime = 0;
                     continue;
                 }
 

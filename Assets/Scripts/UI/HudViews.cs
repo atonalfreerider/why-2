@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using Why.Frontier;
+using ChainShow = Why.Frontier.Scene;
 using Subject = Why.Frontier.Lens;
 
 namespace Why.UI
@@ -69,6 +70,9 @@ namespace Why.UI
         Vector2 size;
         bool tall;
 
+        /// <summary>What is still to be told once one has arrived.</summary>
+        Action then;
+
         public bool Open => fade.Shown;
 
         public HudViews(Transform parent, GraphRoot graphRoot)
@@ -112,11 +116,14 @@ namespace Why.UI
                 Clock("life", "Life", "Who grew out of whom?"), Clock("hominins", "Hominins", "Which ape became us?"), Clock("prehistory", "Peoples", "How did we fill the Earth?"),
                 Clock("civilizations", "Civilizations", "Who held power, from west to east?"), Clock("smv", "Lives of women and men", "Who was sought after, and when?", "Women and men"),
                 Clock("footprint", "Human footprint", "What do we take from life and matter?"));
-            Add("How it is now", Present("where", "The lands", "Who stands where, and how high?", Mode.Where, Subject.People), Present("why", "The causes", "What stands on what, and who is paid?", Mode.Why, Subject.People),
-                Present("money", "The two rivers", "Where does each dollar go?", Mode.Where, Subject.Money), Present("power", "Power", "Who answers to whom?", Mode.Where, Subject.Power),
-                Present("seen", "Being seen", "Who is watched, and by how many?", Mode.Where, Subject.Attention));
-            Add("What could come", Present("next", "What next", "What would we have predicted, and what happened?", Mode.Next, null), Present("futures", "Futures", "How could the lands move?", Mode.Where, Subject.Future),
+            Add("Why it is as it is", Tree("why", "The Tree", "What stands on what, and who is paid?", Subject.People), Tree("moats", "Moats", "Who is hard to push out?", Subject.Power),
+                Told("laws", "The laws", "What holds in every trade?", "law", "erode", () => ChainScene.Now == ChainShow.Law), Told("pushes", "The shifting field", "What pushes it right now?", "push", "ai-work", () => ChainScene.Now == ChainShow.Push),
+                Told("person", "One person", "What stays in one pair of hands?", "person", "hospital-nurse", () => ChainRoot.Back > 0));
+            Add("What could come", Present("next", "What next", "What would we have predicted, and what happened?", Mode.Next, null), Tree("futures", "Futures", "Who may be gone in ten years?", Subject.Future),
                 Present("me", "Your ways up", "Where could you stand in ten years?", Mode.Where, Subject.People, () => FrontierState.Placing = true));
+            groups[groups.Count - 1].Beside = true;
+            Add("Where everyone stands", Present("where", "The lands", "Who stands where, and how high?", Mode.Where, Subject.People), Present("money", "The two rivers", "Where does each dollar go?", Mode.Where, Subject.Money),
+                Present("power", "Power", "Which land leads, and by what?", Mode.Where, Subject.Power), Present("seen", "Being seen", "Who is watched, and by how many?", Mode.Where, Subject.Attention));
             Add("Earlier drawings", Scene("economy", "The American economy", "The first drawing: 22 views of one country", GraphScene.Economy), Scene("life-story", "Your life", "Your own years, kept on this machine", GraphScene.Personal));
             groups[groups.Count - 1].Beside = true;
         }
@@ -136,17 +143,58 @@ namespace Why.UI
             Go = () =>
             {
                 bool here = FrontierRoot.Here;
+                FrontierShots.Do("person", "none");
+                ChainScene.Begin(ChainShow.None);
                 FrontierState.Picked = null;
                 FrontierState.Placing = false;
-                if (lens.HasValue) FrontierState.Lens = lens.Value;
+                if (lens.HasValue) FrontierArrival.Ask(lens.Value);
                 FrontierMode.Forget(mode);
                 bool turned = FrontierMode.Now != mode;
                 FrontierMode.Now = mode;
                 if (!here) root.Focus(GraphRoot.Frontier, 3f);
-                if (!here || !turned) FrontierMode.Open();
+                else if (!turned) FrontierMode.Open();
                 then?.Invoke();
             }
         };
+
+        /// <summary>The tree as it is today, with one of its questions asked.</summary>
+        View Tree(string id, string name, string asks, Subject lens)
+        {
+            View v = Present(id, name, asks, Mode.Why, lens);
+            Func<bool> here = v.Here;
+            Action go = v.Go;
+            v.Here = () => here() && ChainScene.Now == ChainShow.None && ChainRoot.Back <= 0;
+            v.Go = () =>
+            {
+                FrontierState.Year = FrontierState.Today;
+                go();
+            };
+            return v;
+        }
+
+        /// <summary>Something that is told before the tree, by the word its part listens to: it begins as soon as one is there.</summary>
+        View Told(string id, string name, string asks, string word, string of, Func<bool> on)
+        {
+            View v = Tree(id, name, asks, Subject.People);
+            Action go = v.Go;
+            v.There = () => FrontierMode.Has(Mode.Why) && FrontierShots.Knows(word);
+            v.Here = () => Hud.FrontierShown && FrontierMode.Now == Mode.Why && on();
+            v.Go = () =>
+            {
+                bool here = FrontierRoot.Here;
+                go();
+                then = () => FrontierShots.Do(word, of);
+                if (here) Then();
+            };
+            return v;
+        }
+
+        void Then()
+        {
+            Action now = then;
+            then = null;
+            now?.Invoke();
+        }
 
         void Add(string head, params View[] views)
         {
@@ -172,6 +220,7 @@ namespace Why.UI
             {
                 HudKit.ReleaseSelection();
                 Show(false);
+                then = null;
                 view.Go();
             });
             t.Rect.gameObject.AddComponent<HoverRelay>().Changed = over => t.Hovered = over;
@@ -316,6 +365,7 @@ namespace Why.UI
         public void Tick(float dt)
         {
             fade.Tick(dt);
+            if (then != null && FrontierRoot.Here && !root.Rig.Flying) Then();
             if (!panel.gameObject.activeSelf) return;
             foreach (Group g in groups)
             {

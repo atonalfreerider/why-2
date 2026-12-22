@@ -8,10 +8,10 @@ namespace Why.Frontier
     /// <summary>The names on one land's circulation.</summary>
     public struct MoneySigns
     {
-        /// <summary>Both rivers', one under the other beside the stem; and those of what comes down.</summary>
-        public MoneySign Rivers, Wages, Owners, Stays;
+        /// <summary>The two rivers', each beside its own; and those of what comes down.</summary>
+        public MoneySign Desire, Fear, Wages, Owners, Stays;
 
-        public bool Same(in MoneySigns other) => Rivers.Same(other.Rivers) && Wages.Same(other.Wages) && Owners.Same(other.Owners) && Stays.Same(other.Stays);
+        public bool Same(in MoneySigns other) => Desire.Same(other.Desire) && Fear.Same(other.Fear) && Wages.Same(other.Wages) && Owners.Same(other.Owners) && Stays.Same(other.Stays);
     }
 
     /// <summary>
@@ -26,12 +26,6 @@ namespace Why.Frontier
             public float Half, Light;
         }
 
-        /// <summary>
-        /// How far above and below its place the first and the second of two names stand that share one: with less between them
-        /// the label system moves one away.
-        /// </summary>
-        public const float Pair = 29;
-
         /// <summary>By how much a place must be emptier than the one a name has, as long as the view is the same.</summary>
         const float Better = 0.18f;
 
@@ -43,7 +37,7 @@ namespace Why.Frontier
 
         readonly FrontierLand land;
         readonly MoneyCircuit[] circuits;
-        readonly List<Shine>[] shines;        // what shines on each tile: its rivers, and its ground, the gold of the heights most
+        readonly List<Shine>[] shines;        // what shines on each tile: its rivers, its companies, and its ground, the gold of the heights most
         readonly MoneyRoom room = new MoneyRoom();
         readonly MoneyRest rest = new MoneyRest();
         readonly Action work;
@@ -128,6 +122,7 @@ namespace Why.Frontier
                     if (length > 0 || i == 0) all.Add(new Shine { At = place, Half = Mathf.Max(1.3f * half, 0.008f), Light = 1.6f });
                 }
 
+            foreach (Vector4 b in circuits[tile].Bodies) all.Add(new Shine { At = b, Half = 0.8f * b.w, Light = 1.2f });
             return all;
         }
 
@@ -157,54 +152,66 @@ namespace Why.Frontier
             found = default;
             best = default;
             least = Worst;
-            if (circuit.Stem != null)
-            {
-                for (float x = 0.12f; x < Mathf.Min(1.4f, 0.8f * circuit.Stem.Length); x += 0.03f)
-                {
-                    Vector3 p = circuit.Stem.At(x);
-                    if (!room.See(Unit(asked, p), out _, out float far)) continue;
-                    float dislike = 0.3f * Mathf.Abs(x - 0.36f), edge = 14 + 1.3f * MoneyRoom.Pixels(circuit.Stem.Most * land.Grow(asked), far);
-                    if (before.Rivers.Shows && (p - before.Rivers.At).sqrMagnitude < 1e-9f) Offer(p, before.Rivers.Side, before.Rivers.Off, before.Rivers.Up, 14, 21, true, dislike, before.Rivers);
-                    for (int side = -1; side <= 1; side += 2)
-                        for (int k = 0; k < 6; k++)
-                            for (int up = -2; up <= 2; up++) Offer(p, side, edge + 10 * k, 20 * up, 14, 21, true, dislike + 0.02f * k + 0.015f * Mathf.Abs(up), before.Rivers);
-                }
-
-                found.Rivers = Take(14, 21);
-            }
+            found.Desire = Beside(circuit, MoneyKind.Desire, before.Desire);
+            found.Fear = Beside(circuit, MoneyKind.Fear, before.Fear);
 
             float most = 0;
             foreach (MoneyRiver r in circuit.Arches) most = Mathf.Max(most, r.Carried);
             foreach (MoneyRiver r in circuit.Arches)
                 for (float x = 0.2f; x < 0.9f && r.Carried > 0.3f * most; x += 0.1f)
-                    for (int side = -1; side <= 1; side += 2) Offer(r.At(x * r.Length), side, 24, 0, 9, 0, false, 0.15f * (1 - r.Carried / most), before.Owners);
+                    for (int side = -1; side <= 1; side += 2) Offer(r.At(x * r.Length), side, 24, 0, 9, 0, 0.15f * (1 - r.Carried / most), before.Owners);
             found.Owners = Take(9, 0);
 
             float high = 0.1f;
             foreach (Vector3 p in circuit.Flakes) high = Mathf.Max(high, p.z);
             foreach (Vector3 p in circuit.Flakes)
                 for (int side = -1; side <= 1; side += 2)
-                    for (float off = 24; off < 100; off += 24) Offer(p, side, off, 0, 5, 19, false, 0.6f * (1 - p.z / high) + 0.004f * (off - 24), before.Stays);
+                    for (float off = 24; off < 100; off += 24) Offer(p, side, off, 0, 5, 19, 0.6f * (1 - p.z / high) + 0.004f * (off - 24), before.Stays);
             found.Stays = Take(5, 19);
 
             // in the rain, or right beside it
             foreach (Vector3 p in circuit.Drops)
-                for (int side = -1; side <= 1; side++) Offer(p, side, 16 * Mathf.Abs(side), 0, 5, 0, false, 0.2f * Mathf.Abs(side), before.Wages);
+                for (int side = -1; side <= 1; side++) Offer(p, side, 16 * Mathf.Abs(side), 0, 5, 0, 0.2f * Mathf.Abs(side), before.Wages);
             found.Wages = Take(5, 0);
         }
 
+        /// <summary>
+        /// A place for the name of one of the two rivers: beside one of its larger ones, near the summit, where it is plain what it does: the one
+        /// at the height of a leap, the other where it lies on the ground.
+        /// </summary>
+        MoneySign Beside(MoneyCircuit circuit, MoneyKind kind, in MoneySign before)
+        {
+            const int letters = 14, numbers = 21;
+            float most = 0;
+            foreach (MoneyRiver r in circuit.Rivers)
+                if (r.Kind == kind) most = Mathf.Max(most, r.Most);
+            foreach (MoneyRiver r in circuit.Rivers)
+            {
+                if (r.Kind != kind || r.Most < 0.45f * most || r.Low) continue;
+                for (int i = 1, step = Mathf.Max(1, r.Places / 24); i < r.Places - 1; i += step)
+                {
+                    Vector3 p = r.Place(i, out float x, out _, out float half);
+                    if (!room.See(Unit(asked, p), out _, out float far)) continue;
+                    float dislike = 0.35f * (1 - r.Most / most) + (kind == MoneyKind.Desire ? 0.45f * (1 - r.Open(i)) : 0), edge = 12 + 1.3f * MoneyRoom.Pixels(half * land.Grow(asked), far);
+                    for (int side = -1; side <= 1; side += 2)
+                        for (int k = 0; k < 3; k++)
+                            for (int up = -1; up <= 1; up++) Offer(p, side, edge + 12 * k, 20 * up, letters, numbers, dislike + 0.05f * k + 0.03f * Mathf.Abs(up), before);
+                }
+            }
+
+            return Take(letters, numbers);
+        }
+
         /// <summary>Offers the next name a place; the emptiest stays.</summary>
-        void Offer(Vector3 place, int side, float off, float up, int letters, int numbers, bool pair, float dislike, in MoneySign before)
+        void Offer(Vector3 place, int side, float off, float up, int letters, int numbers, float dislike, in MoneySign before)
         {
             if (!room.See(Unit(asked, place), out Vector2 px, out _)) return;
-            MoneySign s = new MoneySign { Shows = true, At = place, Side = side, Off = off, Up = up, Stem = pair };
+            MoneySign s = new MoneySign { Shows = true, At = place, Side = side, Off = off, Up = up };
             Rect r = MoneyRoom.Beside(px, s.Side, s.Off, s.Up, letters, numbers);
-            // two names are read as badly as the worse of them
-            s.Behind = pair ? Mathf.Max(room.Full(Above(r, Pair)), room.Full(Above(r, -Pair))) : room.Full(r);
+            s.Behind = room.Full(r);
             float cost = dislike + MoneyRoom.Spoilt(s.Behind) - (s.Same(before) ? Better * alike : 0);
             if (cost >= least) return;
-            float high = pair ? Pair : 0;
-            cost += 0.4f * room.Full(new Rect(r.x - Around, r.y - high - Around, r.width + 2 * Around, r.height + 2 * (high + Around)));
+            cost += 0.4f * room.Full(new Rect(r.x - Around, r.y - Around, r.width + 2 * Around, r.height + 2 * Around));
             if (cost >= least) return;
             least = cost;
             best = s;
@@ -215,17 +222,12 @@ namespace Why.Frontier
             MoneySign taken = best;
             if (taken.Shows && room.See(Unit(asked, taken.At), out Vector2 px, out _))
             {
-                Rect r = MoneyRoom.Beside(px, taken.Side, taken.Off, taken.Up, letters, numbers);
-                room.Take(taken.Stem ? Above(r, Pair) : r);
-                if (taken.Stem) room.Take(Above(r, -Pair));
+                room.Take(MoneyRoom.Beside(px, taken.Side, taken.Off, taken.Up, letters, numbers));
             }
 
             best = default;
             least = Worst;
             return taken;
         }
-
-        /// <summary>The room so many pixels above another.</summary>
-        static Rect Above(Rect r, float px) => new Rect(r.x, r.y - px, r.width, r.height);
     }
 }

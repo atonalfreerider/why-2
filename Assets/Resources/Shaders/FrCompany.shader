@@ -1,7 +1,9 @@
 // Companies as living bodies. A body is a bell given by a few numbers (FrontierCompanyBody.cs), computed here from the crown to the
 // rim, so far and near, the dark shell, the lights on it and the nerves in it are one shape that breathes as one.
 // Two passes, one a material: the shell hides what is behind the body (its far wall is drawn, so one looks into it), the lights are
-// what it is made of: gold or steel for who owns it, blue for who works in it, rose and ice for what feeds it.
+// what it is made of: grains of what it works on, matter at the base, life in the middle, mind on top, each in the clock's colour; a
+// steel band for what a state holds of it; those who work in it in the colour of their work; and, in the few that keep more of what
+// they sell than an ordinary tenth, a body of gold inside, as large against the whole as that money is against its value.
 Shader "Why/FrCompany"
 {
     Properties
@@ -37,18 +39,15 @@ Shader "Why/FrCompany"
         #define CO_LAW 6     // the part a state owns, the part paid toward a desire, what stays with the owners (below 0: they pay in), what goes to staff
         #define CO_SELF 7    // temper: ahead, bold, guard; chief executives
         #define CO_VOTES 8   // the largest holder of its votes: the part held, who that is to it (0 its chief, 1 a state, 2 another owner)
-        #define CO_LIFE 9    // how much it is there, its light, how far it is open, how strongly it is fed (new every frame)
-        #define CO_SEAT 10   // the thread down to its seat (new every frame)
+        #define CO_WORKS 9   // what it works on, as parts of one: matter, life; what it keeps beyond the ordinary, as a part of its sales; how large the gold in it is
+        #define CO_LIFE 10   // how much it is there, its light, how far it is open, how strongly it is fed (new every frame)
+        #define CO_SEAT 11   // the thread down to its seat (new every frame)
         TEXTURE2D_FLOAT(_CoData);
         TEXTURE2D_FLOAT(_CoLife);
         float4 _CoLook;              // the picked body (-1: none), how far its crown is lit, how strong the threads to the seats are, how far the whole world is in sight
 
-        static const float3 GOLD = float3(1, 0.68, 0.22);
-        static const float3 STEEL = float3(0.58, 0.64, 0.72);
-        static const float3 STAFF = float3(0.30, 0.50, 1);
-        static const float3 ROSE = float3(1, 0.32, 0.50);
-        static const float3 ICE = float3(0.45, 0.92, 1);
-        static const float3 INK = float3(0.0030, 0.0050, 0.0120);
+        static const float3 PLAIN = float3(0.62, 0.66, 0.74);
+        static const float3 INK = float3(0.0035, 0.0045, 0.0085);
 
         // a rate that comes round when the clock does (FlowClock.SeamlessRate)
         float Rate(float perSecond) { return floor(perSecond * 4096 + 0.5) / 4096; }
@@ -66,7 +65,7 @@ Shader "Why/FrCompany"
             float scale, px;  // world units and pixels of one unit of its shape
             float turn;       // it turns slowly
             float2 lean;
-            float4 life;
+            float4 life, works;
         };
 
         // A swimmer's stroke: it closes quickly and opens slowly, from the crown down.
@@ -132,8 +131,30 @@ Shader "Why/FrCompany"
             float deep = max(TransformWorldToHClip(ws).w, 1e-4);
             o.px = o.scale * abs(UNITY_MATRIX_P[1][1]) * _ScreenParams.y * 0.5 / (deep * Dots());
             o.life = life;
+            o.works = Of(b, CO_WORKS);
             return o;
         }
+
+        // The tier of a grain of its work, by a chance; the one most of its work is in, the higher one when it is a near thing (ChainNet.Tier).
+        int Grain(float4 works, float chance) { return chance < works.x ? 0 : chance < works.x + works.y ? 1 : 2; }
+
+        int Most(float4 works)
+        {
+            float mind = 1 - works.x - works.y, most = max(works.x, max(works.y, mind)) - 0.1;
+            return mind >= most ? 2 : works.y >= most ? 1 : 0;
+        }
+
+        // The colour of the skin at a place, crown 0 to rim 1: mind on top, then life, matter at the base. Dark where two meet.
+        float3 Layer(float4 works, float u, float soft)
+        {
+            float mind = 1 - works.x - works.y, life = mind + works.y, near = 1;
+            if (mind > 0.005 && mind < 0.995) near = abs(u - mind);
+            if (works.y > 0.005 && life < 0.995) near = min(near, abs(u - life));
+            return FrTierLight(u < mind ? 2 : u < life ? 1 : 0) * lerp(0.25, 1, smoothstep(0, soft, near));
+        }
+
+        // What a state holds is a steel band round the rim: this much of the skin's height.
+        float Band(float part) { return part <= 0 ? 0 : 0.05 + 0.20 * part; }
 
         float3 Place(Body o, float3 p)
         {
@@ -144,11 +165,8 @@ Shader "Why/FrCompany"
 
         float3 Eye(Body o) { return (TransformWorldToObject(GetCameraPositionWS()) - o.at) / o.scale; }
 
-        // Which owners a place of the skin belongs to: the state holds from the crown down.
-        float3 Owner(float part, float u, float soft)
-        {
-            return part <= 0 ? GOLD : lerp(STEEL, GOLD, smoothstep(part - soft, part + soft, u + (part >= 1 ? -1 : 0)));
-        }
+        // the gold inside: its middle, in the body's own space
+        static const float3 HEART = float3(0, 0.08, 0);
         ENDHLSL
 
         // ---------------------------------------------------------------- the dark body and its outline
@@ -181,7 +199,8 @@ Shader "Why/FrCompany"
                 float3 n : TEXCOORD1;
                 nointerpolation float4 eye : TEXCOORD2;  // the eye in the body's space, pixels of one unit
                 nointerpolation float4 life : TEXCOORD3;
-                nointerpolation float2 own : TEXCOORD4;  // the state's part, how blue it is
+                nointerpolation float2 own : TEXCOORD4;  // the state's part, how bright its staff is from afar
+                nointerpolation float4 works : TEXCOORD5;
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -221,11 +240,13 @@ Shader "Why/FrCompany"
                     c.z = behind.z / max(behind.w, 1e-5) * c.w;
                 }
                 o.posCS = c;
-                o.p = float4(p, u);
+                // as it leans, or the gold inside would jump from its far wall to its underside
+                o.p = float4((ps - body.at) / body.scale, u);
                 o.n = n;
                 o.eye = float4(Eye(body), body.px);
                 o.life = life;
                 o.own = float2(Of(b, CO_LAW).x, body.size.w);
+                o.works = body.works;
                 return o;
             }
 
@@ -237,21 +258,34 @@ Shader "Why/FrCompany"
                 float px = i.eye.w;
                 float small = 1 - smoothstep(12, 60, px);
                 bool under = i.p.w > 1;
-                float3 owner = under ? (i.own.x < 0.5 ? GOLD : STEEL) : Owner(i.own.x, i.p.w, 0.06);
+                float3 most = FrTierLight(Most(i.works));
                 float light = i.life.y;
                 float loose = _FrShow.z;
-                if (_Grow > 0) return float4(owner * light * lerp(0.36, 0.80, small) * (1 - 0.75 * loose), 1);
+                if (_Grow > 0) return float4(most * light * lerp(0.30, 0.62, small) * (1 - 0.75 * loose), 1);
 
+                float3 skin = under ? FrTierLight(i.works.x > 0.02 ? 0 : i.works.y > 0.02 ? 1 : 2) : Layer(i.works, i.p.w, 0.05);
+                skin = lerp(skin, FR_STEEL, step(1 - Band(i.own.x), under ? 1 : i.p.w) * step(1e-4, i.own.x));
                 float3 view = normalize(i.eye.xyz - i.p.xyz);
                 float edge = under ? 0 : 1 - abs(dot(normalize(i.n), view));
                 // deep water inside; far away the lights of the skin run together and its rim glows
                 float rim = edge * edge * edge;
-                float3 c = INK + owner * (0.034 * rim + small * (under ? 0.05 : 0.10 + 1.25 * edge * edge));
-                // the staff, seen as one blue heart until the body opens
-                float3 heart = float3(0, 0.10, 0) - i.p.xyz;
-                float off = length(cross(heart, view));
-                float glow = exp(-off * off * lerp(6.5, 5, small)) * lerp(i.own.y, 1, 0.5 * small), mind = 0.055 + (1 - i.life.z) * lerp(0.28, 1.25, small);
-                c = lerp(c, STAFF * mind, saturate(glow * lerp(0.62, 0.95, small)));
+                float3 c = INK + skin * (0.030 * rim + small * (under ? 0.05 : 0.12 + 1.05 * edge * edge));
+                // those who work in it, seen as one light until the body opens
+                float3 heart = HEART - i.p.xyz;
+                float off = length(cross(heart, view)), gold = i.works.w;
+                float glow = exp(-off * off * lerp(6.5, 5, small)) * lerp(i.own.y, 1, 0.5 * small), mind = 0.030 + (1 - i.life.z) * lerp(0.13, 0.42, small);
+                c = lerp(c, most * mind, saturate(glow * lerp(0.62, 0.95, small)));
+                if (gold > 0)
+                {
+                    // the gold it keeps: a round body, lit from above
+                    float along = dot(heart, view), r = off / gold, soft = max(1.5 / max(px * gold, 1e-3), 0.02);
+                    float z = sqrt(saturate(1 - r * r));
+                    float3 at = (view * along - heart + view * z * gold) / gold;
+                    float lit = 0.30 + 0.70 * pow(saturate(0.487 + 0.487 * at.y + 0.162 * z), 1.5);
+                    float3 body = FR_GOLD * lit * lerp(0.55, 1.15, small);
+                    c = lerp(c + FR_GOLD * 0.10 * exp(-3.2 * max(0, r - 1)) * lerp(1, 2.2, small), body, 1 - smoothstep(1 - soft, 1 + soft, r));
+                }
+
                 return float4(c * light, 1);
             }
             ENDHLSL
@@ -262,7 +296,7 @@ Shader "Why/FrCompany"
         {
             Name "FrCompanyLights"
             Tags { "LightMode" = "SRPDefaultUnlit" }
-            Blend SrcAlpha One
+            Blend One OneMinusSrcAlpha   // light adds itself (alpha 0); what wears a colour of work covers what lies behind it
             ZWrite Off
             ZTest LEqual
             Cull Off
@@ -297,7 +331,7 @@ Shader "Why/FrCompany"
             {
                 float4 posCS : SV_POSITION;
                 float4 color : COLOR;
-                float3 uv : TEXCOORD0;   // corner, kind (0 dot, 1 line, 2 star, 3 glow)
+                float4 uv : TEXCOORD0;   // corner, kind (0 to 0.4 dot and how firm its edge is, 1 line, 2 star, 3 glow), how much a dot covers what lies behind it
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -311,17 +345,19 @@ Shader "Why/FrCompany"
                 return float2(a + 0.05 * sin(way * 8 + k * 2.4) * way, lerp(0.012, 0.93, way));
             }
 
-            // An arm: from the rim (0) to its tip (1).
-            float3 Arm(Body o, float4 m, float j, float q, float stroke)
+            // An arm: from the rim (0) to its tip (1). What people buy toward a wish comes up an arm that opens and swings out in a long arc;
+            // what they buy away from a fear up one that hangs close and straight, like a bar.
+            float3 Arm(Body o, float4 m, float j, float q, float stroke, bool wish)
             {
+                float2 as = wish ? float2(1.25, 0.55 + m.z) : float2(0.80, -0.22);
                 float a = (j + 0.5) / m.x * TURN;
                 float3 rim = Bell(o, a + o.turn, 1, stroke);
                 float2 out2 = normalize(rim.xz + 1e-5), side = float2(-out2.y, out2.x);
-                float len = m.y * (0.72 + 0.56 * FrHash((int)j, o.id, 5u));
+                float len = m.y * as.x * (wish ? 0.72 + 0.56 * FrHash((int)j, o.id, 5u) : 1);
                 float t = _FrShow.w, ph = j * 1.71 + o.id;
-                float2 w = float2(sin(TURN * (1.25 * q - t * Rate(0.11)) + ph), sin(TURN * (0.95 * q - t * Rate(0.083)) + ph * 2.1)) * (0.035 + 0.12 * m.w) * q;
-                rim.xz = rim.xz * 0.985 + out2 * (m.z * q * (1.6 - 0.6 * q) - 0.10 * stroke * q + w.x) + side * w.y;
-                rim.y -= len * q * (1 - 0.06 * stroke);
+                float2 w = float2(sin(TURN * (1.25 * q - t * Rate(0.11)) + ph), sin(TURN * (0.95 * q - t * Rate(0.083)) + ph * 2.1)) * (0.035 + 0.12 * m.w) * q * (wish ? 1.25 : 0.12);
+                rim.xz = rim.xz * 0.985 + out2 * (as.y * q * (1.6 - 0.6 * q) - 0.10 * stroke * q + w.x) + side * w.y;
+                rim.y -= len * q * (1 - 0.06 * stroke) * (wish ? 1 - 0.62 * q * q : 1);
                 return rim;
             }
 
@@ -340,10 +376,10 @@ Shader "Why/FrCompany"
                 int i = (int)n;
                 float4 h = float4(FrHash(i, b, 21u), FrHash(i, b, 22u), FrHash(i, b, 23u), FrHash(i, b, 24u));
                 float3 eye = Eye(body);
-                float3 p = 0, col = GOLD, nrm = float3(0, 1, 0);
+                float3 p = 0, col = PLAIN, nrm = float3(0, 1, 0);
                 float alpha = 1, size = 1.2, shown = life.x * life.x;
                 float2 line2 = 0;
-                bool isLine = false, star = false, halo = false;
+                bool isLine = false, star = false, halo = false, covers = kind == SKIN || kind == RIM || kind == STAFF_LIGHT || kind == FEED;
 
                 if (kind == SKIN || kind == RIM)
                 {
@@ -365,7 +401,15 @@ Shader "Why/FrCompany"
                     float band = (u - ph * 1.5) / 0.10;
                     alpha *= 0.80 + 0.35 * sin(TURN * (t * Rate(0.06 + 0.12 * h.z) + h.w)) + 0.75 * exp(-band * band);
                     if (row && rows < 12) alpha *= 1 + 1.6 * exp(-7 * frac(u * 4 - t * Rate(0.22) + h.z * 0.04));
-                    col = Owner(Of(b, CO_LAW).x, u, 0.015);
+                    float part = Of(b, CO_LAW).x;
+                    col = Layer(body.works, u, 0.03);
+                    if (kind == RIM && part > 0)
+                    {
+                        // the state's band: its lights lie over the skin
+                        float down = 1 - Band(part) * h.y;
+                        p = Skin(body, a, down, Stroke(body, down), nrm) * 1.03;
+                        col = FR_STEEL * 1.25;
+                    }
                     // as many as the body has room for
                     float room = near ? 1e6 : body.px * body.px * 0.30;
                     alpha *= saturate((room - n) / max(room * 0.25, 1)) * smoothstep(9, 26, body.px);
@@ -380,7 +424,6 @@ Shader "Why/FrCompany"
                     float way, lose = 0;
                     float2 at;
                     float deep = 0.13 + 0.05 * h.x;
-                    col = STAFF;
                     if (kind == STAFF_LIGHT)
                     {
                         // everyone leaves one day and someone else takes the seat: the nerve stays
@@ -390,6 +433,8 @@ Shader "Why/FrCompany"
                         at = Nerve(body, FrHash(i, b, seed), FrHash(b, i, seed), way);
                         float crowd = 0.012 + 0.07 * body.size.w * body.size.w;
                         at += crowd * (float2(FrHash(i, 3, seed), FrHash(i, 5, seed)) - 0.5) * float2(2.2, 1);
+                        // who stands here works on what the layer is made of: neighbours are alike, for red and green side by side would read as gold
+                        col = Layer(body.works, saturate(at.y), 0.03);
                         lose = max(smoothstep(0.93, 1, age), 1 - smoothstep(0, 0.07, age));
                         alpha = 0.95 * (1 - lose);
                         size = max(near ? 1.35 : 1.15, 0.0068 * body.px) * (0.75 + 0.5 * h.x);
@@ -398,6 +443,7 @@ Shader "Why/FrCompany"
                     else if (kind == NERVE)
                     {
                         way = v.a.w;
+                        col = PLAIN * 0.8;
                         at = Nerve(body, v.a.z, h.x, way);
                         float ph = frac(t * body.size.z + body.size.y), wave = (way - ph * 1.7 + 0.1) / 0.09;
                         alpha = (0.62 - 0.22 * way + 0.95 * exp(-wave * wave)) * open;
@@ -416,7 +462,7 @@ Shader "Why/FrCompany"
                         alpha = (1.05 - 0.2 * level) * open * (0.8 + 0.2 * sin(TURN * (t * Rate(0.21) + h.x)));
                         size = max(1.7, (0.0125 - 0.0025 * level) * body.px);
                         deep = 0.13;
-                        col = lerp(STAFF, float3(0.62, 0.76, 1), 0.55);
+                        col = lerp(FR_MIND, 1, 0.35);
                     }
                     float a = at.x + body.turn;
                     p = Skin(body, a, clamp(at.y, 0.005, 1), Stroke(body, at.y), nrm);
@@ -435,7 +481,7 @@ Shader "Why/FrCompany"
                         float chiefs = Of(b, CO_SELF).w;
                         if (n >= chiefs) return o;
                         p = float3(0, top.y + 0.06, 0) + (chiefs > 1 ? (n - 0.5) * 0.10 * float3(cos(body.turn), 0, sin(body.turn)) : 0);
-                        col = lerp(STAFF, float3(0.90, 0.95, 1), 0.7);
+                        col = lerp(FR_MIND, 1, 0.6);
                         size = max(4, 0.075 * body.px) * (1 + 0.10 * stroke);
                         alpha = (1.5 + 0.5 * lit) * smoothstep(14, 32, body.px);
                         star = true;
@@ -445,9 +491,11 @@ Shader "Why/FrCompany"
                         {
                             if (n > 0) return o;
                             p = 0;
-                            col = Owner(Of(b, CO_LAW).x, 0.5, 0.01);
+                            // the light of its gold is as strong as the gold is large; who keeps nothing glows faintly in the hue of its work
+                            float gold = saturate(body.works.w / 0.13);
+                            col = gold > 0.3 ? FR_GOLD : FrTierLight(Most(body.works));
                             size = 1.9 * body.px;
-                            alpha = 0.34 * _CoLook.w * smoothstep(3, 8, body.px) * (1 - smoothstep(11, 14, body.px));
+                            alpha = lerp(0.12, 0.36, gold > 0.3 ? gold * gold : 0) * _CoLook.w * smoothstep(3, 8, body.px) * (1 - smoothstep(11, 14, body.px));
                             star = false;
                         }
 
@@ -455,14 +503,14 @@ Shader "Why/FrCompany"
                     }
                     else
                     {
-                        // twelve seats on a fine line: as many as one holder has of the votes are his, its chief's white, a state's steel
+                        // twelve seats on a fine line: as many as one holder has of the votes are his and bright, a state's steel
                         bool seat = n < 12;
                         float along = seat ? n / 12 : (n - 12) / (v.c.w - 12), a = along * TURN + body.turn * 1.6;
                         float2 held = Of(b, CO_VOTES).xy;
                         bool his = along + (seat ? 0.04 : 0) < held.x;
                         float ring = 0.215 + 0.012 * stroke;
                         p = float3(ring * cos(a), top.y + 0.055, ring * sin(a));
-                        col = !his ? GOLD : held.y < 0.5 ? float3(0.80, 0.89, 1) : held.y < 1.5 ? STEEL * 1.2 : float3(1, 0.88, 0.66);
+                        col = !his ? PLAIN * 0.7 : held.y > 0.5 && held.y < 1.5 ? FR_STEEL * 1.3 : lerp(FR_MIND, 1, 0.6);
                         size = seat ? max(1.4, 0.0110 * body.px) : max(0.8, 0.0030 * body.px);
                         alpha = (seat ? 0.9 : 0.36) * (his ? 1.35 : 1) * (1 + 0.7 * lit) * open;
                     }
@@ -470,22 +518,24 @@ Shader "Why/FrCompany"
                 else if (kind == ARM || kind == FEED)
                 {
                     float4 limb = Of(b, CO_ARMS), law = Of(b, CO_LAW);
-                    float arms = limb.x, stroke = Stroke(body, 1), wish = law.y;
+                    float arms = limb.x, stroke = Stroke(body, 1);
                     if (kind == ARM)
                     {
                         float j = v.a.z, q = v.a.w;
                         if (j >= arms) return o;
-                        p = Arm(body, limb, j, q, stroke);
-                        col = lerp(float3(0.55, 0.60, 0.75), (j + h.x) / arms < wish ? ROSE : ICE, 0.72);
-                        alpha = (0.52 - 0.40 * q) * open * lerp(0.6, 1, life.w);
-                        size = max(0.85, (0.0046 - 0.0024 * q) * body.px);
+                        bool wish = (j + 0.5) / arms < law.y;
+                        p = Arm(body, limb, j, q, stroke, wish);
+                        col = PLAIN;
+                        alpha = (wish ? 0.50 - 0.40 * q : 0.62 - 0.20 * q) * open * lerp(0.6, 1, life.w);
+                        size = max(0.85, (wish ? 0.0046 - 0.0028 * q : 0.0056) * body.px);
                     }
                     else
                     {
-                        // one way of a coin: a wish or a fear lifts it off the ground, up an arm, into the bell; what is left over
-                        // climbs as gold to the owners' ring, pay falls back as blue, the rest goes to other companies at the rim
+                        // one way of a coin, in the colour of what it buys: a wish or a fear lifts it off the ground, up an arm, into the bell;
+                        // what is left over climbs to the owners' ring, and what is more than an ordinary tenth gathers inside as gold; pay
+                        // falls back in the colour of the work it is for, the rest goes to other companies at the rim
                         float j = floor(h.x * arms), way = frac(t * Rate(0.040 + 0.022 * h.z) + h.w);
-                        bool rose = (j + h.y) / arms < wish;
+                        bool wish = (j + 0.5) / arms < law.y;
                         float left = law.z, pay = law.w, fate = FrHash(i, b, 25u), spread = FrHash(i, b, 26u);
                         float a = (j + 0.5) / arms * TURN + body.turn;
                         float foot = (_Foot - body.at.y) / body.scale;
@@ -493,39 +543,46 @@ Shader "Why/FrCompany"
                         int well = (int)(2 * j + floor(spread * 2));
                         float wa = a + (FrHash(well, b, 31u) - 0.5) * 0.9, wr = 0.45 + 0.95 * FrHash(well, b, 32u);
                         float3 people = float3(cos(wa) * wr, foot + 0.02, sin(wa) * wr);
-                        col = rose ? ROSE : ICE;
+                        col = FrTierLight(Grain(body.works, FrHash(i, b, 28u)));
                         alpha = 0.95;
                         if (left < 0 && fate < -left)
                         {
                             // it does not pay for itself: its owners feed it from the crown
                             float u = saturate(way * 1.1);
                             p = Bell(body, a, lerp(0.03, 1, u), stroke) * 1.012;
-                            col = GOLD;
                             alpha = smoothstep(0, 0.1, way) * (1 - smoothstep(0.8, 0.95, way));
                         }
                         else if (way < 0.30)
                         {
                             float k = way / 0.30, aside = smoothstep(0.1, 1, k);
-                            float3 tip = Arm(body, limb, j, 1, stroke);
+                            float3 tip = Arm(body, limb, j, 1, stroke, wish);
                             p = float3(lerp(people.x, tip.x, aside), lerp(people.y, tip.y, k), lerp(people.z, tip.z, aside));
                             alpha *= 0.85 * smoothstep(0, 0.10, k);
                         }
-                        else if (way < 0.58) p = Arm(body, limb, j, 1 - (way - 0.30) / 0.28, stroke);
+                        else if (way < 0.58) p = Arm(body, limb, j, 1 - (way - 0.30) / 0.28, stroke, wish);
                         else
                         {
                             float k = (way - 0.58) / 0.42;
-                            if (fate < left)
+                            if (fate < body.works.z)
+                            {
+                                // kept beyond the ordinary: from the rim into the gold
+                                float in01 = smoothstep(0, 0.85, k);
+                                float3 to = HEART + body.works.w * 0.9 * normalize(float3(h.y, h.z, h.w) - 0.5);
+                                p = lerp(Bell(body, a, 0.98, stroke), to, in01) + float3(0, 0.25 * sin(3.1416 * in01), 0);
+                                col = lerp(col, FR_GOLD, smoothstep(0.35, 0.75, k));
+                                alpha = 1.1 * (1 - smoothstep(0.92, 1, k));
+                            }
+                            else if (fate < left)
                             {
                                 float u = lerp(1, 0.028, k * k * (3 - 2 * k));
                                 p = Bell(body, a, u, Stroke(body, u)) * 1.012;
-                                col = lerp(col, Owner(law.x, 0.02, 0.01), smoothstep(0, 0.10, k));
                                 alpha = 1.1 * (1 - smoothstep(0.95, 1, k));
                             }
                             else if (fate < left + pay)
                             {
                                 float3 rim = Bell(body, a + 0.5 * TURN / arms, 1, stroke);
                                 p = lerp(rim, people, float3(k, k * k, k));
-                                col = STAFF;
+                                col = FrTierLight(Grain(body.works, FrHash(i, b, 29u)));
                                 alpha = 0.9 * smoothstep(0, 0.12, k) * (1 - smoothstep(0.85, 1, k));
                             }
                             else
@@ -560,7 +617,7 @@ Shader "Why/FrCompany"
                         line2 = length(d) > 1e-3 ? normalize(float2(-d.y, d.x)) : float2(1, 0);
                         alpha *= 0.24;
                     }
-                    col = lerp(GOLD, float3(1, 1, 1), 0.35);
+                    col = PLAIN;
                     size = isLine ? 0.8 : 1.7;
                 }
 
@@ -572,7 +629,8 @@ Shader "Why/FrCompany"
                 float2 pix = _ScreenParams.xy * 0.5 / Dots();
                 float fine = min(1, size / 0.9);
                 size = max(size, 0.9);
-                float2 off = isLine ? line2 * v.c.x * size : v.c.xy * size * (star ? 1 : 1.35);
+                float firm = covers ? saturate(2 * size - 2) : 0;
+                float2 off = isLine ? line2 * v.c.x * size : v.c.xy * size * (star ? 1 : lerp(1.35, 1.1, firm));
                 c.xy += off / pix * c.w;
                 if (halo)
                 {
@@ -591,21 +649,23 @@ Shader "Why/FrCompany"
                 }
                 o.posCS = c;
                 o.color = float4(col, a2 * fine * fine * (1 - FrHaze(TransformObjectToWorld(ps))));
-                o.uv = float3(v.c.xy, isLine ? 1 : star ? 2 : halo ? 3 : 0);
+                // who is far back in it is dim, not to be seen through
+                o.uv = float4(v.c.xy, isLine ? 1 : star ? 2 : halo ? 3 : 0.4 * firm, covers ? saturate(o.color.a * (kind == STAFF_LIGHT ? 3 : 1)) : 0);
                 return o;
             }
 
             float4 frag(Varyings i) : SV_Target
             {
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
-                if (i.uv.z > 0.5 && i.uv.z < 1.5) return float4(i.color.rgb, i.color.a * saturate(1.5 - 1.5 * abs(i.uv.x)));
+                if (i.uv.z > 0.5 && i.uv.z < 1.5) return float4(i.color.rgb * i.color.a * saturate(1.5 - 1.5 * abs(i.uv.x)), 0);
                 float r = dot(i.uv.xy, i.uv.xy);
                 clip(1 - r);
-                if (i.uv.z > 2.5) return float4(i.color.rgb, i.color.a * exp(-r * 7) * (1 - r));
+                if (i.uv.z > 2.5) return float4(i.color.rgb * i.color.a * exp(-r * 7) * (1 - r), 0);
                 // the one star of a body: a hard white core in a soft halo
-                if (i.uv.z > 1.5) return float4(lerp(i.color.rgb, 1, exp(-r * 22)), i.color.a * (2.2 * exp(-r * 38) + 0.42 * exp(-r * 9) * (1 - r)));
-                float a = (1 - r) * (1 - r) * 1.5;
-                return float4(i.color.rgb, i.color.a * a);
+                if (i.uv.z > 1.5) return float4(lerp(i.color.rgb, 1, exp(-r * 22)) * i.color.a * (2.2 * exp(-r * 38) + 0.42 * exp(-r * 9) * (1 - r)), 0);
+                // red and green must not meet as a third colour: a point large enough to see has a firm edge, a fine one covers a little wider than it shines
+                float s = 1 - r, firm = 2.5 * i.uv.z, solid = saturate(2 * s * s);
+                return float4(i.color.rgb * i.color.a * 1.5 * lerp(s * s, solid, firm), i.uv.w * lerp(saturate(4 * s), solid, firm));
             }
             ENDHLSL
         }

@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -14,10 +15,10 @@ namespace Why.UI
     {
         const float WordSize = 21f, TallSize = 18f, Gap = 40f, Height = 34f;
 
-        static readonly (string word, string shows)[] Modes =
+        internal static readonly (string word, string shows)[] Modes =
         {
             ("Where", "The map: who stands where, and how high"),
-            ("Why", "The chain: what stands on what, and who is paid"),
+            ("Why", "The tree: what stands on what, and who is paid"),
             ("What next", "The forecast: turn time back, predict, and see what happened")
         };
 
@@ -34,7 +35,11 @@ namespace Why.UI
             for (int i = 0; i < words.Length; i++)
             {
                 Mode mode = (Mode)i;
-                words[i] = new FrontierWord(bar, Modes[i].word, Modes[i].word, WordSize, FrontierUi.Quiet, () => FrontierMode.Now = mode) { Reach = 6 };
+                words[i] = new FrontierWord(bar, Modes[i].word, Modes[i].word, WordSize, FrontierUi.Quiet, () =>
+                {
+                    if (FrontierMode.Now != mode) FrontierMode.Now = mode;
+                    else GraphRoot.Instance.Focus(FrontierRoot.View, 1.8f); // pressed again: from the start
+                }) { Reach = 6 };
             }
 
             line = UiFactory.Rect(bar, "Chosen").gameObject.AddComponent<Image>();
@@ -46,10 +51,13 @@ namespace Why.UI
             LabelSystem.KeepClear(bar);
         }
 
-        /// <summary>Space: the next way to see, round and round.</summary>
+        /// <summary>Whatever plays, the years or the months since something stopped, and what pauses it or lets it go on; false: nothing does.</summary>
+        internal static Func<bool> Plays, Years;
+
+        /// <summary>Space: what plays pauses, and goes on; else the next way to see, round and round.</summary>
         public void Keys(Keyboard kb)
         {
-            if (!kb.spaceKey.wasPressedThisFrame || FrontierWalk.Running) return;
+            if (!kb.spaceKey.wasPressedThisFrame || FrontierWalk.Running || Plays?.Invoke() == true || Years?.Invoke() == true) return;
             for (int k = 1; k < 3; k++)
             {
                 Mode next = (Mode)(((int)FrontierMode.Now + k) % 3);

@@ -22,10 +22,11 @@ Shader "Why/FrWall"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "WhyFrontier.hlsl"
 
-            #define STEEL float3(0.58, 0.64, 0.72)
-            #define SOLDIER float3(0.80, 0.88, 1.0)
-            #define PEOPLE float3(0.30, 0.50, 1.0)
-            #define GOODS float3(1.0, 0.105, 0.055)
+            // the state and all that is its own: walls, soldiers, warheads, the stones of a move; and the same under the sea
+            // a middle grey, never white: white is being seen
+            #define STEEL (FR_STEEL * 0.58)
+            #define SOLDIER (FR_STEEL * 0.62)
+            #define DROWNED float3(0.105, 0.135, 0.185)
             #define DARK float3(0.010, 0.015, 0.024)
             #define TOWER 0.30
             #define WAYS 96
@@ -37,7 +38,7 @@ Shader "Why/FrWall"
             #define THICK 0.36
 
             CBUFFER_START(UnityPerMaterial)
-                float4 _Show;                 // shown 0..1. Walls: rim under other lenses, seen through the land. Lights: -, seconds walked, seconds sailed. Ships: names, how far away, seconds sailed
+                float4 _Show;                 // shown 0..1. Walls: rim under other lenses, seen through the land, how far its gates are known. Lights: the same, seconds walked, seconds sailed. Ships: names, how far away, seconds sailed
                 float4 _Picked;               // the move that is picked: its path, where along it, picked 0 or 1
                 float4 _Road_TexelSize;
                 float4 _Shore_TexelSize;
@@ -49,7 +50,8 @@ Shader "Why/FrWall"
             TEXTURE2D_FLOAT(_Road);
             TEXTURE2D_FLOAT(_Shore);
             float4 _FrState[FR_TILES];    // a zone's wall: height in steps, brightness, the pulse of an alliance 0..1, -
-            float4 _Force[FR_TILES];      // a zone's soldiers: the share of them there is in the year shown, their light
+            float4 _Force[FR_TILES];      // the share of the lights there is in the year shown: a tile's soldiers (x) and warheads (w), a zone's ships (z); a zone's light (y)
+            float4 _Fleet[32];            // the middle of a fleet's round u, v, how brightly it is seen (FrontierFleets)
             float4 _Way[WAYS];            // a row of _Road. Ships: share of them shown, light, share that waits. Stones: light, how far the play has come 0..1, its seconds, fade
             float4 _Head[8];              // the light that walks a path of stones: where it is, its strength
 
@@ -174,14 +176,14 @@ Shader "Why/FrWall"
 
             // a: kind (0 on the wall, 1 at sea, 2 warhead, 3 someone passing a gate), tile, zone, chance
             // b: on the wall: first point of its outline, points in it, where it stands, points a second
-            //    at sea: middle of its round u, v, turn, phase; at a gate: its middle u, v, which way is out, half its width
-            // c: at sea: half length and half width of the round, place in the group; at a gate: phase, passages a second, place across it
+            //    at sea: which fleet, nothing, turn, phase; at a gate: its middle u, v, which way is out, half its width
+            // c: at sea: half length and half width of the round, place in the group; at a gate: phase, passages a second, place across it, the tier they live from
             Varyings vert(Attributes v)
             {
                 Varyings o = (Varyings)0;
                 UNITY_SETUP_INSTANCE_ID(v);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
-                int kind = (int)round(v.a.x), tile = (int)round(v.a.y), zone = (int)round(v.a.z);
+                int kind = (int)round(v.a.x), tile = (int)round(v.a.y), zone = (int)round(kind == 1 ? v.a.z : _FrZone[(int)round(v.a.y)].x);
                 float walked = _Show.z, sailed = _Show.w, chance = v.a.w;
                 float4 q = _FrTile[tile], state = _FrState[zone];
                 float2 uv, way = 0;
@@ -197,7 +199,9 @@ Shader "Why/FrWall"
                     float2 at = float2(v.c.x * cs, v.c.y * sn), go = float2(-v.c.x * sn, v.c.y * cs);
                     go = normalize(go + 1e-6);
                     at += go * v.c.z + float2(-go.y, go.x) * v.c.w + 0.0018 * float2(sin(sailed * 0.9 + 40 * chance), cos(sailed * 0.7 + 60 * chance));
-                    uv = v.b.xy + float2(at.x * c2 - at.y * s2, at.x * s2 + at.y * c2);
+                    float4 fleet = _Fleet[(uint)round(v.b.x)];
+                    uv = fleet.xy + float2(at.x * c2 - at.y * s2, at.x * s2 + at.y * c2);
+                    there = fleet.z;
                     way = float2(go.x * c2 - go.y * s2, go.x * s2 + go.y * c2) * 0.01;
                     y = FrHeight(_FrSea.x);
                 }
@@ -229,8 +233,7 @@ Shader "Why/FrWall"
                 {
                     float beat = 0.5 + 0.5 * sin(6.2832 * (_FrShow.w * 0.22 + chance));
                     size = 7.5;
-                    col = float3(0.55, 0.84, 1.0);
-                    power = 4.5 + 2.5 * beat;
+                    power = 3.6 + 2.2 * beat;
                 }
                 else if (kind == 1)
                 {
@@ -241,21 +244,21 @@ Shader "Why/FrWall"
                     hull *= first > 0 ? 1.7 : 0.75 + 0.5 * frac(chance * 13.7);
                     near = smoothstep(1.5, 3.4, hull);
                     size = lerp(float2(2.05, 1.6) * (1 + 0.6 * first), float2(2.2 * hull, max(1.5, 0.62 * hull)), near);
-                    power = (lerp(5.6, 2.5, near) + 2 * first) * (0.6 + 0.4 * wake);
+                    power = (lerp(1.4, 1.5, near) + 0.7 * first) * (0.6 + 0.4 * wake);
                 }
                 else if (kind == 3)
                 {
                     // seen once the gate itself is
                     there *= smoothstep(150, 320, 1 / px);
                     size = max(1.35, 0.0015 / px);
-                    col = PEOPLE;
-                    power = 3.2 * wake;
+                    col = FrTierLight((int)round(v.c.w));
+                    power = 2.6 * wake;
                 }
                 else
                 {
                     p.y += 0.8 * px;
                     size = max(1.45, 0.0016 / px);
-                    power = 2.3 * wake;
+                    power = 1.8 * wake;
                 }
                 float2 corner = v.d.xy;
                 if (kind == 0 || kind == 3)
@@ -264,12 +267,13 @@ Shader "Why/FrWall"
                     near = saturate((size.y - 5) / 4);
                     corner.y = (corner.y + 0.94 * near) * _ProjectionParams.x;
                 }
-                if (kind < 2 && chance < 1 && frac(chance * 37.1) >= _Force[zone].x) return Nothing(o);
+                // the first of a fleet stays longest
+                if (kind < 3 && (chance < 1 ? frac(chance * 37.1) : 0.12) >= (kind == 0 ? _Force[tile].x : kind == 1 ? _Force[zone].z : _Force[tile].w)) return Nothing(o);
                 float sunk = kind == 1 ? 0 : Sunk(y, 0.01);
-                float vis = _Show.x * (kind == 3 ? state.y : _Force[zone].y) * there * Seen(TransformObjectToWorld(p)) * lerp(1, 0.16, sunk);
+                float vis = _Show.x * (kind == 3 ? state.y * _Show.y : _Force[zone].y) * there * Seen(TransformObjectToWorld(p)) * lerp(1, 0.16, sunk);
                 if (vis <= 0.002) return Nothing(o);
                 o.posCS = Mark(p, way, corner, size, 3e-4);
-                o.color = float4(lerp(col, float3(0.25, 0.42, 0.9), sunk * 0.7) * power * (1 + 0.6 * state.z), vis);
+                o.color = float4(lerp(col, 2.4 * DROWNED, sunk * 0.7) * power * (1 + 0.6 * state.z), vis);
                 o.uv = float4(v.d.xy, kind, near);
                 o.more = float4(kind == 1 ? hull : size.y, frac(chance), large, 0);
                 return o;
@@ -305,7 +309,7 @@ Shader "Why/FrWall"
 
             // a: its road, where it was at the start 0..1, which way (1 or -1), place across the road 0..1
             // b: laps a second, chance, where it would wait 0..1 (-1: nowhere), length of the queue there
-            // c: how far its sender looks ahead 0..1
+            // c: how far its sender looks ahead 0..1, the tier of what it carries, 1 for what needs no ship: software, advice
             // or, road -1, the mark at a strait. a: tile, u, v; b: where its name stands from near and from afar, pixels; c: ring 0, the line to the name 1
             Varyings vert(Attributes v)
             {
@@ -339,7 +343,7 @@ Shader "Why/FrWall"
                     #else
                     o.posCS.z = -0.999 * o.posCS.w;
                     #endif
-                    o.color = float4(0.85, 0.88, 0.95, shown);
+                    o.color = float4(STEEL * 1.25, shown);
                     o.uv = float4(v.d.xy, 1 + v.c.x, 0);
                     return o;
                 }
@@ -359,18 +363,20 @@ Shader "Why/FrWall"
                 float2 dir;
                 float4 r = Road(row, s, dir);
                 dir *= v.a.z;
-                // each side of the road has its direction
-                float2 at = r.xy + float2(dir.y, -dir.x) * r.z * wide * v.a.w;
+                // each side of the road has its direction; from afar no road is so thin that its colours would run into each other
+                float2 at = r.xy + float2(dir.y, -dir.x) * max(r.z, 3.4 * FrDots() * FrPixel(float3(r.x, FrHeight(_FrSea.x), r.y))) * wide * v.a.w;
                 p = float3(at.x, FrHeight(_FrSea.x), at.y);
-                float px = FrPixel(p), hull = 0.0052 / px, near = smoothstep(4, 9, hull);
+                float px = FrPixel(p), hull = 0.0052 / px, near = smoothstep(4, 9, hull) * (1 - v.c.z);
                 float2 size = lerp(float2(max(1.35, hull), max(0.85, hull * 0.24)), float2(2.2, 0.62) * hull, near);
+                // what needs no ship is a spark that runs over the water
+                if (v.c.z > 0.5) size = min(size, float2(9, 1.7));
                 // brighter where the passage is narrow; a state that looks far lights its lanes to their end; from afar the first glance is the fleets'
-                float power = (0.8 + 1.1 * frac(chance * 7.3)) * lerp(2.4, 1, saturate(r.z / 0.045 - 0.2)) * lerp(1, lerp(0.35, 1, v.c.x), smoothstep(0.25, 1, sent)) * lerp(0.4, 1, smoothstep(0.9, 3, hull));
+                float power = (0.8 + 1.1 * frac(chance * 7.3)) * lerp(1.7, 1, saturate(r.z / 0.045 - 0.2)) * lerp(1, lerp(0.35, 1, v.c.x), smoothstep(0.25, 1, sent)) * lerp(0.4, 1, smoothstep(0.9, 3, hull));
                 float vis = r.w * _Show.x * way.y * Seen(TransformObjectToWorld(p));
                 if (vis <= 0.002) return Nothing(o);
                 // from afar a road runs on where the map draws its strait too narrow; near by, walls and coasts hide it
                 o.posCS = Mark(p, dir * 0.01, v.d.xy, size, lerp(6e-4, 1e-4, near));
-                o.color = float4(GOODS * power, vis);
+                o.color = float4(FrTierLight((int)round(v.c.y)) * power, vis);
                 o.uv = float4(v.d.xy, 0, near);
                 o.more = float4(hull, chance, 0, 0);
                 return o;
@@ -449,7 +455,7 @@ Shader "Why/FrWall"
                 cs.z -= 4e-4 * cs.w;
                 #endif
                 o.posCS = cs;
-                o.color = float4(SOLDIER * (mine ? 1.7 : 1), vis);
+                o.color = float4(SOLDIER * (mine ? 1.5 : 1), vis);
                 o.uv = float4(v.d.xy, part, v.b.z);
                 // its side as the low sun of the land finds it
                 o.more = float4(age, given, v.b.w, 0.5 + 0.5 * dot(normalize(corner + 1e-6), normalize(float2(-0.62, -0.38))));
@@ -492,15 +498,15 @@ Shader "Why/FrWall"
             #else
 
             // a: tile, u, v, top of the wall (1) or its foot (0)
-            // b: length along the outline, zone, higher than the wall (1: a gate's tower, below 0: its doors), light of its own 0..1
+            // b: length along the outline, zone, higher than the wall (1: a gate's tower, below 0: its doors), light of its own 0..1 (-1: the wall that stands there while nobody knows of a gate)
             // c: which way it faces (x, z), what it is (0 wall, 1 a tower's round, 2 its roof), how far in from the roof's rim
             Varyings vert(Attributes v)
             {
                 Varyings o = (Varyings)0;
                 UNITY_SETUP_INSTANCE_ID(v);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
-                int tile = (int)round(v.a.x), zone = (int)round(v.b.y);
-                float4 q = _FrTile[tile], state = _FrState[zone];
+                int tile = (int)round(v.a.x);
+                float4 q = _FrTile[tile], state = _FrState[(int)round(_FrZone[tile].x)];
                 float2 m = v.a.yz * q.w;
                 float rim = FrHeight(state.x + v.b.z * TOWER);
                 float3 p = float3(q.x + m.x, rim, q.y + m.y);
@@ -509,11 +515,11 @@ Shader "Why/FrWall"
                 float foot = _Ghost > 0.5 || _Show.x <= 0.002 ? max(0, rim - 12 * px) : 0;
                 p.y = v.c.z > 1.5 ? rim : v.a.w > 0.5 ? rim + 2.5 * px : foot;
                 float3 ws = TransformObjectToWorld(p), eye = GetCameraPositionWS() - ws;
-                float vis = Seen(ws);
+                float vis = Seen(ws) * (v.b.z < -0.01 ? _Show.w : v.b.w < -0.5 ? 1 - _Show.w : 1);
                 o.posCS = vis <= 0.002 || max(_Show.x, _Show.y) <= 0.002 ? float4(0, 0, -10, 1) : TransformWorldToHClip(ws);
                 // the low sun of the land stands over the walls too
                 float sun = 0.5 + 0.5 * dot(v.c.xy, normalize(float2(-0.62, -0.38)));
-                o.color = float4(state.y * lerp(0.42, 1.30, sun), state.z, v.b.w, vis);
+                o.color = float4(state.y * lerp(0.42, 1.30, sun), state.z, max(0, v.b.w), vis);
                 o.uv = float4(v.b.x * q.w, p.y - v.c.w * q.w, rim, 0);
                 // a round body shows its near side only
                 o.more = float4(v.c.z > 1.5 ? eye.y : v.c.z > 0.5 ? dot(TransformObjectToWorldDir(float3(v.c.x, 0, v.c.y)), eye) : 1, v.c.z > 1.5 ? 0 : 1, 0, 0);
@@ -543,8 +549,8 @@ Shader "Why/FrWall"
                     light += i.more.y * inside * Points(i.uv.xy, px, lerp(0.42, 0.97, high)) * (0.24 + 0.86 * high * high + 0.7 * gate + 0.8 * i.color.y) * _Show.x;
                     body = inside * lerp(0.90, 0.74, high) * _Show.x;
                 }
-                float3 col = lerp(STEEL * 1.12, float3(0.10, 0.20, 0.52), 0.8 * sunk) * light * i.color.x * lerp(1, 0.32, sunk);
-                col += lerp(DARK, STEEL * 0.050, high * high) * i.color.x * body;
+                float3 col = lerp(STEEL * 1.12, 1.6 * DROWNED, 0.8 * sunk) * light * i.color.x * lerp(1, 0.32, sunk);
+                col += lerp(DARK, STEEL * 0.084, high * high) * i.color.x * body;
                 clip(light + body - 0.004);
                 return float4(col * i.color.a, body * i.color.a * lerp(1, 0.45, sunk));
             }

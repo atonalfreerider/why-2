@@ -125,15 +125,25 @@ namespace Why.UI
         /// <summary>It stands left of the help and tour buttons, whose words change.</summary>
         static float Aside => Hud.ButtonsReach + 12;
 
+        /// <summary>Half of what the three ways to see take in the middle of the top, with some air.</summary>
+        const float HalfOfWays = 160;
+
+        /// <summary>How wide the box may be beside them: on a screen as square as a tablet's it grows short.</summary>
+        float Room => Mathf.Clamp(across * 0.5f - HalfOfWays - Aside, 110, Width);
+
+        string Hint => beside && Room < 210 ? "Find" : "Find a place, a name";
+        float across;
+
         public void Layout(Vector2 size, bool portrait, float safeTop)
         {
             beside = !portrait;
-            float width = portrait ? size.x - 2 * HudKit.PortraitMargin - 236 : Width;
+            across = size.x;
+            float width = portrait ? size.x - 2 * HudKit.PortraitMargin - 236 : Room;
             if (portrait) HudKit.PlaceTopLeft(box, HudKit.PortraitMargin, HudKit.PortraitMargin + safeTop - 3, new Vector2(width, BoxHeight));
             else box.Place(new Vector2(1, 1), new Vector2(1, 1), new Vector2(-Aside, -20), new Vector2(width, BoxHeight));
             FrontierUi.Solid(box, portrait);
             FrontierUi.Solid(list, portrait);
-            hint.text = "Find a place, a name";
+            hint.text = Hint;
             key.gameObject.SetActive(!portrait);
             float wide = portrait ? size.x - 2 * HudKit.PortraitMargin : Width;
             if (portrait) HudKit.PlaceTopLeft(list, HudKit.PortraitMargin, HudKit.PortraitMargin + safeTop + BoxHeight + 2, new Vector2(wide, 40));
@@ -265,6 +275,8 @@ namespace Why.UI
             if (beside && box.anchoredPosition.x != -Aside)
             {
                 box.anchoredPosition = new Vector2(-Aside, box.anchoredPosition.y);
+                box.sizeDelta = new Vector2(Room, BoxHeight);
+                hint.text = Hint;
                 list.anchoredPosition = new Vector2(-Aside, list.anchoredPosition.y);
             }
 
@@ -346,6 +358,7 @@ namespace Why.UI
                 case "event": return "what if?";
                 case "path": return "give and take";
                 case "strait": return "sea passage";
+                case PersonState.Kind: return "a person";
                 default: return kind;
             }
         }

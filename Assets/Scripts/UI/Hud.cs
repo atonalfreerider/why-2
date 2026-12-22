@@ -510,7 +510,11 @@ namespace Why.UI
             if (kb.escapeKey.wasPressedThisFrame)
             {
                 if (help.Open) help.Show(false);
-                else if (!tour) ClearFocus();
+                else if (!tour)
+                {
+                    ClearFocus();
+                    Frontier.FrontierBody.Whole();
+                }
             }
         }
 
@@ -536,6 +540,8 @@ namespace Why.UI
             LabelSpec hovered = root.Labels.Hovered;
             // a label with an action of its own (the overview's doors) runs it in the label system; the HUD does not also focus it
             if (hovered != null && hovered.OnClick != null) return;
+            // on the tree a name without one is only a word: nothing flies off with whoever touches it
+            if (FrontierShown && FrontierMode.Now == Mode.Why) return;
             if (hovered != null) FocusLabel(hovered);
             else ClearFocus();
         }
@@ -543,6 +549,8 @@ namespace Why.UI
         /// <summary>Highlight what a label stands for and fly closer to its anchor.</summary>
         void FocusLabel(LabelSpec label)
         {
+            // what stands before the eye like a body is picked: a name there that stands for nothing to pick leads nowhere
+            if (Frontier.FrontierBody.Stands) return;
             bool hasAnchor = Anchors.TryGet(label.AnchorKey, out Anchor anchor);
             IdRange ids = hasAnchor && !anchor.Ids.IsEmpty ? anchor.Ids : label.Ids;
             if (!ids.IsEmpty)

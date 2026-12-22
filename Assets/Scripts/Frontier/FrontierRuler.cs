@@ -141,6 +141,12 @@ namespace Why.Frontier
         static readonly Slot Wide = new Slot { Line = 104, Top = 236, Bottom = 862, Base = 812, Step = 58 };
         static readonly Slot Tall = new Slot { Line = 82, Top = 226, Bottom = 644, Base = 610, Step = 40 };
 
+        /// <summary>How far down the canvas there is room for the ruler and its words: there the legend begins (FrontierReadout).</summary>
+        internal static float Floor { get; set; } = 1e6f;
+
+        /// <summary>So far below the ring the words beside it reach, at rest and, their sentence apart, with an amount.</summary>
+        const float Asked = 36, Told = 42;
+
         /// <summary>The ruler is true to the ground where a step there is at least this tall; from afar the mountains are too low to read off and it stands enlarged.</summary>
         const float TrueFrom = 40, FarBelow = 28;
 
@@ -167,7 +173,7 @@ namespace Why.Frontier
         /// <summary>Amount the sea climbs to once by itself, the first time the frontier opens.</summary>
         const double IntroDollars = 10_000;
 
-        static readonly Color Water = new Color(0.55f, 0.82f, 1f), Shore = new Color(0.95f, 0.97f, 1f);
+        static readonly Color Water = new Color(0.76f, 0.81f, 0.88f), Shore = new Color(0.95f, 0.97f, 1f);
 
         sealed class Mark
         {
@@ -190,6 +196,9 @@ namespace Why.Frontier
 
             public bool Dot;
 
+            /// <summary>It is known of today only and goes in other years.</summary>
+            public bool Now;
+
             /// <summary>True for a stratum whose words have no air around them: they wait.</summary>
             public bool Crowded;
 
@@ -211,6 +220,7 @@ namespace Why.Frontier
         TextMeshProUGUI restText, tens, real;
         Slot slot = Wide;
         bool loaded, tall;
+        float floor;
 
         // the vertical through the focus on the canvas: height above the focus to pixels
         float alpha, exact, lift, footing, depth, up, across, middle, scale;
@@ -289,13 +299,15 @@ namespace Why.Frontier
             Person(land, "typical Indian", "IND");
             Person(land, "typical American", "USA");
             Word rich = Add("richest person", GraphStyle.Text, 0);
-            rich.Dot = true;
+            rich.Dot = rich.Now = true;
             rich.Steps = FrontierLaw.Money(land.Summit.Count > 0 ? land.Summit[0].bn * 1e9 : 8e11);
-            Stratum("live on\nwhat they earn", Color.Lerp(FrontierLaw.People, Color.white, 0.42f), 0, FrontierLaw.HighGround);
-            Stratum("live on\nwhat they own", Color.Lerp(FrontierLaw.Capital, Color.white, 0.15f), FrontierLaw.HighGround, FrontierLaw.Air);
+            Stratum("live on\nwhat they earn", GraphStyle.Text, 0, FrontierLaw.HighGround);
+            Stratum("live on\nwhat they own", FrontierLaw.Gilt, FrontierLaw.HighGround, FrontierLaw.Air);
             Stratum("the air: owners,\ncompanies,\nthe famous", FrontierLaw.Attention, FrontierLaw.Air, 9);
-            Add("1 million\nfollowers", FrontierLaw.Attention, FrontierLaw.Followers(1e6)).Quiet = 0.5f;
-            Add("1 billion\nfollowers", FrontierLaw.Attention, FrontierLaw.Followers(1e9)).Quiet = 0.5f;
+            words[words.Count - 1].Now = true;
+            Word some = Add("1 million\nfollowers", FrontierLaw.Attention, FrontierLaw.Followers(1e6)), most = Add("1 billion\nfollowers", FrontierLaw.Attention, FrontierLaw.Followers(1e9));
+            some.Quiet = most.Quiet = 0.5f;
+            some.Now = most.Now = true;
 
             self = Add("you", Color.white, 0);
             self.Dot = true;
@@ -399,11 +411,14 @@ namespace Why.Frontier
         {
             tall = ScreenLayout.IsPortrait;
             slot = tall ? Tall : Wide;
+            floor = Floor;
+            slot.Bottom = Mathf.Min(slot.Bottom, floor - Asked);
             float x = slot.Line;
-            Put(scrim.rectTransform, 0, slot.Top - 110, x + 200, slot.Bottom - slot.Top + 190);
+            Put(scrim.rectTransform, 0, slot.Top - 110, x + (tall ? 30 : 200), slot.Bottom - slot.Top + 190);
             // a tall screen has no words on the thread's right
             Put(column, 20, slot.Top - 40, tall ? x - 10 : x + 104, slot.Bottom - slot.Top + 40);
-            Put(hot, 20, slot.Top, x + 6, slot.Bottom - slot.Top + 12);
+            // it takes no more of a tall screen than a thumb needs: the lands begin right beside it
+            Put(hot, 20, slot.Top, tall ? x - 6 : x + 6, slot.Bottom - slot.Top + 12);
             float w = HudKit.Measure(tens, tens.text).x;
             Put((RectTransform)tens.transform.parent, 24, slot.Top - 40, w + 6, 26);
             Put((RectTransform)real.transform.parent, 24 + w + 12, slot.Top - 40, HudKit.Measure(real, real.text).x + 6, 26);
@@ -817,7 +832,7 @@ namespace Why.Frontier
         {
             if (!loaded || root == null || !FrontierRoot.Ready) return;
             float d = FrontierRoot.Distance, dt = GraphTime.Delta;
-            float want = !FrontierRoot.Here ? 0 : FrontierRoot.Presence * (1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(FadeFrom, FadeTo, Across)));
+            float want = !FrontierRoot.Here || FrontierCardPanel.Covers ? 0 : FrontierRoot.Presence * (1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(FadeFrom, FadeTo, Across)));
             alpha = Mathf.MoveTowards(alpha, want, 3 * dt);
             bool on = alpha > 0.002f && !FrontierShots.Bared;
             if (canvas.enabled != on)
@@ -830,7 +845,7 @@ namespace Why.Frontier
             }
 
             if (!on) return;
-            if (tall != ScreenLayout.IsPortrait) Relay();
+            if (tall != ScreenLayout.IsPortrait || floor != Floor) Relay();
             group.alpha = alpha;
             group.blocksRaycasts = alpha > 0.5f;
             Introduce(dt);
@@ -987,6 +1002,7 @@ namespace Why.Frontier
                 else if (attention) want *= 0.4f;
                 else if (!people) want *= stratum ? 0 : 0.5f;
                 if (stratum || followers) want *= 1 - flat;
+                if (w.Now) want *= Mathf.InverseLerp(0.2f, 0.8f, FrontierSky.Today);
                 // the ring's own words come first
                 if (want > 0 && w != self && w.Y + w.Half > blockTop - 3 && w.Y - w.Half < blockBottom + 3) want = 0;
                 w.Alpha = Mathf.MoveTowards(w.Alpha, Mathf.Min(1, want), 5 * dt);
@@ -1058,6 +1074,9 @@ namespace Why.Frontier
             float a = Mathf.MoveTowards(ringAlpha, resting ? 0 : 1, 5 * dt);
             ringAlpha = a;
             float invite = resting && fresh ? (1 - a) * (1 - FrontierRoot.True) : 0;
+            // low down they stand a little higher than the ring, so that they end above the legend
+            float tallness = sentence.rectTransform.sizeDelta.y;
+            y -= Mathf.Max(0, y + Mathf.Lerp(Asked, Told + tallness, a) - floor);
             Put(amount, tx, y - 1);
             Put(hint, tx, y - (goal ? 11 : 1));
             sentence.rectTransform.pivot = ask.rectTransform.pivot = new Vector2(0, 1);
@@ -1065,7 +1084,6 @@ namespace Why.Frontier
             sentence.rectTransform.anchoredPosition = ask.rectTransform.anchoredPosition = new Vector2(tx, -(y + 13));
             said.alpha = a;
             asking.alpha = invite;
-            float tallness = sentence.rectTransform.sizeDelta.y;
             RectTransform button = (RectTransform)rest.transform;
             Put(button, tx - 4, y + 18 + tallness, 78, 22);
             bool offer = !resting && !dragging && (goal || intro <= 0);
@@ -1113,11 +1131,11 @@ namespace Why.Frontier
 
         const int Beads = 44;
 
-        /// <summary>The thread by height: blue where people live on what they earn, gold where they live on what they own, single lights in the air.</summary>
+        /// <summary>The thread by height: plain where people live on what they earn, gold from a million dollars on, where they live on what they own, single lights in the air.</summary>
         static Color Tint(float steps)
         {
-            Color blue = new Color(0.40f, 0.60f, 1f), gold = FrontierLaw.Capital, air = FrontierLaw.Attention;
-            Color c = Color.Lerp(blue, gold, Mathf.SmoothStep(0, 1, Mathf.InverseLerp(2.5f, 3.2f, steps)));
+            Color plain = new Color(0.52f, 0.56f, 0.64f), gold = FrontierLaw.Capital, air = FrontierLaw.Attention;
+            Color c = Color.Lerp(plain, gold, Mathf.SmoothStep(0, 1, Mathf.InverseLerp(FrontierLaw.HighGround, FrontierLaw.HighGround + 0.05f, steps)));
             return Color.Lerp(c, air, Mathf.SmoothStep(0, 1, Mathf.InverseLerp(4.6f, 6f, steps)));
         }
 
@@ -1128,7 +1146,7 @@ namespace Why.Frontier
             // the water in the ruler: as high as the water in the world
             if (FrontierRoot.Sea > 0.02f && end > sea)
             {
-                pen.Line(x, sea, x, end, 22, new Color(0.16f, 0.42f, 0.95f, 0.50f), new Color(0.10f, 0.26f, 0.7f, 0.10f));
+                pen.Line(x, sea, x, end, 22, new Color(0.20f, 0.25f, 0.34f, 0.60f), new Color(0.12f, 0.15f, 0.22f, 0.12f));
             }
 
             if (low > slot.Top)

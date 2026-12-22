@@ -3194,952 +3194,952 @@
 "name": "New York",
 "zone": "USA",
 "tile": 0,
-"u": 0.5676,
-"v": 0.1913,
+"u": 1.76,
+"v": 0.6545,
 "weight": 1.0
 },
 {
 "name": "San Francisco Bay",
 "zone": "USA",
 "tile": 0,
-"u": -0.7621,
-"v": 0.116,
+"u": -2.08,
+"v": 0.2376,
 "weight": 0.97
 },
 {
 "name": "Los Angeles",
 "zone": "USA",
 "tile": 0,
-"u": -0.6868,
-"v": -0.0721,
+"u": -1.8472,
+"v": -0.16,
 "weight": 0.88
 },
 {
 "name": "Chicago",
 "zone": "USA",
 "tile": 0,
-"u": 0.3042,
-"v": 0.2038,
+"u": 0.6836,
+"v": 0.48,
 "weight": 0.78
 },
 {
 "name": "Houston",
 "zone": "USA",
 "tile": 0,
-"u": 0.0408,
-"v": -0.3042,
+"u": 0.0242,
+"v": -0.7709,
 "weight": 0.74
 },
 {
 "name": "Dallas",
 "zone": "USA",
 "tile": 0,
-"u": -0.0408,
-"v": -0.2164,
+"u": 0.0339,
+"v": -0.4315,
 "weight": 0.72
 },
 {
 "name": "Seattle",
 "zone": "USA",
 "tile": 0,
-"u": -0.6617,
-"v": 0.4359,
+"u": -1.8763,
+"v": 1.2073,
 "weight": 0.76
 },
 {
 "name": "Boston",
 "zone": "USA",
 "tile": 0,
-"u": 0.668,
-"v": 0.3167,
+"u": 1.886,
+"v": 0.926,
 "weight": 0.74
 },
 {
 "name": "Miami",
 "zone": "USA",
 "tile": 0,
-"u": 0.5425,
-"v": -0.4296,
+"u": 1.5563,
+"v": -1.1782,
 "weight": 0.78
 },
 {
 "name": "Washington",
 "zone": "USA",
 "tile": 0,
-"u": 0.5112,
-"v": 0.1098,
+"u": 1.5757,
+"v": 0.2861,
 "weight": 0.72
 },
 {
 "name": "Austin",
 "zone": "USA",
 "tile": 0,
-"u": 0.0408,
-"v": -0.3042,
+"u": -0.1018,
+"v": -0.897,
 "weight": 0.66
 },
 {
 "name": "Atlanta",
 "zone": "USA",
 "tile": 0,
-"u": 0.3356,
-"v": -0.116,
+"u": 1.0036,
+"v": -0.3539,
 "weight": 0.6
 },
 {
 "name": "Denver",
 "zone": "USA",
 "tile": 0,
-"u": -0.2415,
-"v": 0.0721,
+"u": -0.703,
+"v": 0.1503,
 "weight": 0.6
 },
 {
 "name": "Phoenix",
 "zone": "USA",
 "tile": 0,
-"u": -0.4924,
-"v": -0.1223,
+"u": -1.1879,
+"v": -0.3345,
 "weight": 0.55
 },
 {
 "name": "Las Vegas",
 "zone": "USA",
 "tile": 0,
-"u": -0.53,
-"v": -0.022,
+"u": -1.5854,
+"v": -0.0727,
 "weight": 0.48
 },
 {
 "name": "Minneapolis",
 "zone": "USA",
 "tile": 0,
-"u": 0.0721,
-"v": 0.2603,
+"u": 0.1697,
+"v": 0.7127,
 "weight": 0.52
 },
 {
 "name": "Omaha",
 "zone": "USA",
 "tile": 0,
-"u": 0.0094,
-"v": 0.1223,
+"u": 0.0436,
+"v": 0.3248,
 "weight": 0.46
 },
 {
 "name": "Bentonville",
 "zone": "USA",
 "tile": 0,
-"u": 0.0345,
-"v": -0.0596,
+"u": 0.1503,
+"v": -0.2182,
 "weight": 0.46
 },
 {
 "name": "Detroit",
 "zone": "USA",
 "tile": 0,
-"u": 0.3356,
-"v": 0.2164,
+"u": 1.0618,
+"v": 0.4897,
 "weight": 0.48
 },
 {
 "name": "Nashville",
 "zone": "USA",
 "tile": 0,
-"u": 0.3167,
-"v": -0.0094,
+"u": 0.8291,
+"v": -0.2085,
 "weight": 0.46
 },
 {
 "name": "Toronto",
 "zone": "CAN",
 "tile": 1,
-"u": 0.133,
-"v": -0.0891,
+"u": 0.1862,
+"v": -0.3104,
 "weight": 1.0
 },
 {
 "name": "Vancouver",
 "zone": "CAN",
 "tile": 1,
-"u": -0.1827,
-"v": -0.0628,
+"u": -0.4807,
+"v": -0.1343,
 "weight": 0.72
 },
 {
 "name": "Montreal",
 "zone": "CAN",
 "tile": 1,
-"u": 0.133,
-"v": -0.0891,
+"u": 0.2757,
+"v": -0.2382,
 "weight": 0.7
 },
 {
 "name": "Calgary",
 "zone": "CAN",
 "tile": 1,
-"u": -0.1827,
-"v": -0.0628,
+"u": -0.3393,
+"v": -0.1429,
 "weight": 0.6
 },
 {
 "name": "Mexico City",
 "zone": "MEX",
 "tile": 2,
-"u": 0.1002,
-"v": -0.1875,
+"u": 0.034,
+"v": -0.1474,
 "weight": 1.0
 },
 {
 "name": "Monterrey",
 "zone": "MEX",
 "tile": 2,
-"u": -0.0026,
-"v": 0.0847,
+"u": 0.0189,
+"v": 0.0668,
 "weight": 0.72
 },
 {
 "name": "Guadalajara",
 "zone": "MEX",
 "tile": 2,
-"u": -0.1412,
-"v": -0.1515,
+"u": -0.0743,
+"v": -0.0945,
 "weight": 0.55
 },
 {
 "name": "Buenos Aires",
 "zone": "LAC",
 "tile": 5,
-"u": -0.0318,
-"v": -0.336,
+"u": -0.0443,
+"v": -0.1812,
 "weight": 1.0
 },
 {
 "name": "Santiago",
 "zone": "LAC",
 "tile": 5,
-"u": -0.336,
-"v": -0.2794,
+"u": -0.1597,
+"v": -0.1946,
 "weight": 0.95
 },
 {
 "name": "Bogotá",
 "zone": "LAC",
 "tile": 5,
-"u": -0.3855,
-"v": 0.7463,
+"u": -0.2348,
+"v": 0.3932,
 "weight": 0.8
 },
 {
 "name": "Lima",
 "zone": "LAC",
 "tile": 5,
-"u": -0.5058,
-"v": 0.3006,
+"u": -0.2751,
+"v": 0.1516,
 "weight": 0.75
 },
 {
 "name": "Panama City",
 "zone": "LAC",
 "tile": 3,
-"u": -0.1937,
-"v": -0.3151,
+"u": -0.0961,
+"v": -0.1624,
 "weight": 0.62
 },
 {
 "name": "Santo Domingo",
 "zone": "LAC",
 "tile": 3,
-"u": 0.2284,
-"v": 0.159,
+"u": 0.1226,
+"v": 0.0718,
 "weight": 0.55
 },
 {
 "name": "San Juan",
 "zone": "LAC",
 "tile": 3,
-"u": 0.3729,
-"v": 0.1763,
+"u": 0.2132,
+"v": 0.0696,
 "weight": 0.55
 },
 {
 "name": "São Paulo",
 "zone": "BRA",
 "tile": 4,
-"u": 0.1872,
-"v": -0.2519,
+"u": 0.1061,
+"v": -0.1405,
 "weight": 1.0
 },
 {
 "name": "Rio de Janeiro",
 "zone": "BRA",
 "tile": 4,
-"u": 0.1872,
-"v": -0.2519,
+"u": 0.1748,
+"v": -0.1506,
 "weight": 0.72
 },
 {
 "name": "Brasília",
 "zone": "BRA",
 "tile": 4,
-"u": 0.1825,
-"v": -0.0393,
+"u": 0.1041,
+"v": -0.0293,
 "weight": 0.5
 },
 {
 "name": "London",
 "zone": "GBR",
 "tile": 6,
-"u": 0.1404,
-"v": -0.2415,
+"u": 0.1677,
+"v": -0.5233,
 "weight": 1.0
 },
 {
 "name": "Edinburgh",
 "zone": "GBR",
 "tile": 6,
-"u": -0.0468,
-"v": 0.0917,
+"u": -0.0788,
+"v": 0.1475,
 "weight": 0.42
 },
 {
 "name": "Manchester",
 "zone": "GBR",
 "tile": 6,
-"u": 0.0056,
-"v": -0.1292,
+"u": 0.0141,
+"v": -0.2889,
 "weight": 0.42
 },
 {
 "name": "Paris",
 "zone": "EU27",
 "tile": 12,
-"u": -0.2313,
-"v": -0.2739,
+"u": -0.3572,
+"v": -0.3506,
 "weight": 1.0
 },
 {
 "name": "Munich",
 "zone": "EU27",
 "tile": 12,
-"u": 0.1459,
-"v": -0.2241,
+"u": 0.0634,
+"v": -0.424,
 "weight": 0.82
 },
 {
 "name": "Milan",
 "zone": "EU27",
 "tile": 12,
-"u": -0.0178,
-"v": -0.4163,
+"u": -0.0501,
+"v": -0.6043,
 "weight": 0.84
 },
 {
 "name": "Frankfurt",
 "zone": "EU27",
 "tile": 12,
-"u": -0.0107,
-"v": -0.1672,
+"u": -0.0434,
+"v": -0.1836,
 "weight": 0.78
 },
 {
 "name": "Amsterdam",
 "zone": "EU27",
 "tile": 12,
-"u": -0.0391,
-"v": -0.0391,
+"u": -0.1169,
+"v": -0.1235,
 "weight": 0.74
 },
 {
 "name": "Madrid",
 "zone": "EU27",
 "tile": 12,
-"u": -0.5088,
-"v": -0.6013,
+"u": -0.8113,
+"v": -0.9782,
 "weight": 0.72
 },
 {
 "name": "Stockholm",
 "zone": "EU27",
 "tile": 12,
-"u": 0.2668,
-"v": 0.3095,
+"u": 0.4307,
+"v": 0.5242,
 "weight": 0.62
 },
 {
 "name": "Berlin",
 "zone": "EU27",
 "tile": 12,
-"u": 0.1814,
-"v": -0.0463,
+"u": 0.2304,
+"v": -0.0701,
 "weight": 0.56
 },
 {
 "name": "Rome",
 "zone": "EU27",
 "tile": 12,
-"u": 0.1601,
-"v": -0.5728,
+"u": 0.2771,
+"v": -0.9649,
 "weight": 0.56
 },
 {
 "name": "Vienna",
 "zone": "EU27",
 "tile": 12,
-"u": 0.3024,
-"v": -0.2526,
+"u": 0.444,
+"v": -0.4641,
 "weight": 0.52
 },
 {
 "name": "Barcelona",
 "zone": "EU27",
 "tile": 12,
-"u": -0.2811,
-"v": -0.5586,
+"u": -0.444,
+"v": -0.9582,
 "weight": 0.55
 },
 {
 "name": "Copenhagen",
 "zone": "EU27",
 "tile": 12,
-"u": 0.1316,
-"v": 0.1174,
+"u": 0.197,
+"v": 0.1569,
 "weight": 0.5
 },
 {
 "name": "Dublin",
 "zone": "EU27",
-"tile": 12,
-"u": -0.4732,
-"v": 0.0534,
+"tile": 26,
+"u": 0.0899,
+"v": 0.0545,
 "weight": 0.48
 },
 {
 "name": "Warsaw",
 "zone": "EU27",
 "tile": 12,
-"u": 0.4234,
-"v": -0.0391,
+"u": 0.6711,
+"v": -0.0434,
 "weight": 0.45
 },
 {
 "name": "Istanbul",
 "zone": "REU",
 "tile": 9,
-"u": -0.4271,
-"v": 0.0384,
+"u": -0.5779,
+"v": 0.1412,
 "weight": 1.0
 },
 {
 "name": "Ankara",
 "zone": "REU",
 "tile": 9,
-"u": -0.2689,
-"v": 0.061,
+"u": -0.3445,
+"v": 0.0546,
 "weight": 0.5
 },
 {
 "name": "Kyiv",
 "zone": "REU",
 "tile": 7,
-"u": 0.0041,
-"v": -0.0041,
+"u": 0.0007,
+"v": 0.0166,
 "weight": 0.62
 },
 {
 "name": "Almaty",
 "zone": "REU",
 "tile": 10,
-"u": 0.1807,
-"v": -0.0407,
+"u": 0.1288,
+"v": -0.032,
 "weight": 0.55
 },
 {
 "name": "Baku",
 "zone": "REU",
 "tile": 9,
-"u": 0.4723,
-"v": 0.061,
+"u": 0.6947,
+"v": 0.1073,
 "weight": 0.5
 },
 {
 "name": "Johannesburg",
 "zone": "AFR",
 "tile": 11,
-"u": 0.4472,
-"v": -1.068,
+"u": 0.134,
+"v": -0.2924,
 "weight": 1.0
 },
 {
 "name": "Cape Town",
 "zone": "AFR",
 "tile": 11,
-"u": 0.1631,
-"v": -1.4258,
+"u": 0.0478,
+"v": -0.3856,
 "weight": 0.82
 },
 {
 "name": "Cairo",
 "zone": "AFR",
 "tile": 11,
-"u": 0.6682,
-"v": 1.1417,
+"u": 0.1712,
+"v": 0.339,
 "weight": 0.9
 },
 {
 "name": "Lagos",
 "zone": "AFR",
 "tile": 11,
-"u": -0.4998,
-"v": 0.2683,
+"u": -0.127,
+"v": 0.0664,
 "weight": 0.86
 },
 {
 "name": "Casablanca",
 "zone": "AFR",
 "tile": 11,
-"u": -0.7418,
-"v": 1.3732,
+"u": -0.2062,
+"v": 0.3809,
 "weight": 0.66
 },
 {
 "name": "Nairobi",
 "zone": "AFR",
 "tile": 11,
-"u": 0.8786,
-"v": -0.1105,
+"u": 0.2528,
+"v": -0.0268,
 "weight": 0.62
 },
 {
 "name": "Accra",
 "zone": "AFR",
 "tile": 11,
-"u": -0.605,
-"v": 0.1841,
+"u": -0.1643,
+"v": 0.0594,
 "weight": 0.5
 },
 {
 "name": "Addis Ababa",
 "zone": "AFR",
 "tile": 11,
-"u": 0.9418,
-"v": 0.2999,
+"u": 0.2714,
+"v": 0.092,
 "weight": 0.45
 },
 {
 "name": "Algiers",
 "zone": "AFR",
 "tile": 11,
-"u": -0.342,
-"v": 1.3942,
+"u": -0.1083,
+"v": 0.3926,
 "weight": 0.5
 },
 {
 "name": "Dubai",
 "zone": "MEA",
 "tile": 25,
-"u": 0.2659,
-"v": -0.0081,
+"u": 0.251,
+"v": -0.0752,
 "weight": 1.0
 },
 {
 "name": "Tel Aviv",
 "zone": "MEA",
 "tile": 25,
-"u": -0.5505,
-"v": 0.3464,
+"u": -0.4694,
+"v": 0.2936,
 "weight": 0.95
 },
 {
 "name": "Doha",
 "zone": "MEA",
 "tile": 25,
-"u": 0.1531,
-"v": -0.0564,
+"u": 0.1149,
+"v": -0.0355,
 "weight": 0.8
 },
 {
 "name": "Tehran",
 "zone": "MEA",
 "tile": 25,
-"u": 0.1423,
-"v": 0.4861,
+"u": 0.1035,
+"v": 0.39,
 "weight": 0.72
 },
 {
 "name": "Baghdad",
 "zone": "MEA",
 "tile": 25,
-"u": -0.1907,
-"v": 0.384,
+"u": -0.1688,
+"v": 0.3531,
 "weight": 0.45
 },
 {
 "name": "Riyadh",
 "zone": "SAU",
 "tile": 13,
-"u": 0.0792,
-"v": 0.0299,
+"u": 0.0162,
+"v": 0.0184,
 "weight": 1.0
 },
 {
 "name": "Jeddah",
 "zone": "SAU",
 "tile": 13,
-"u": -0.1104,
-"v": -0.0558,
+"u": -0.2236,
+"v": -0.0962,
 "weight": 0.74
 },
 {
 "name": "Moscow",
 "zone": "RUS",
 "tile": 8,
-"u": -0.4078,
-"v": 0.0826,
+"u": -1.0087,
+"v": 0.0684,
 "weight": 1.0
 },
 {
 "name": "Saint Petersburg",
 "zone": "RUS",
 "tile": 8,
-"u": -0.4078,
-"v": 0.0826,
+"u": -0.9433,
+"v": 0.3481,
 "weight": 0.6
 },
 {
 "name": "Yekaterinburg",
 "zone": "RUS",
 "tile": 8,
-"u": -0.2627,
-"v": -0.0726,
+"u": -0.6159,
+"v": -0.1458,
 "weight": 0.42
 },
 {
 "name": "Mumbai",
 "zone": "IND",
 "tile": 18,
-"u": -1.1126,
-"v": -0.3591,
+"u": -0.4229,
+"v": -0.131,
 "weight": 1.0
 },
 {
 "name": "Delhi",
 "zone": "IND",
 "tile": 18,
-"u": -0.6181,
-"v": 0.8771,
+"u": -0.194,
+"v": 0.33,
 "weight": 0.92
 },
 {
 "name": "Bengaluru",
 "zone": "IND",
 "tile": 18,
-"u": -0.5828,
-"v": -1.0773,
+"u": -0.2172,
+"v": -0.4295,
 "weight": 0.8
 },
 {
 "name": "Hyderabad",
 "zone": "IND",
 "tile": 18,
-"u": -0.4062,
-"v": -0.5475,
+"u": -0.2073,
+"v": -0.2106,
 "weight": 0.7
 },
 {
 "name": "Ahmedabad",
 "zone": "IND",
 "tile": 18,
-"u": -1.1362,
-"v": 0.1589,
+"u": -0.4428,
+"v": 0.0779,
 "weight": 0.62
 },
 {
 "name": "Chennai",
 "zone": "IND",
 "tile": 18,
-"u": -0.3238,
-"v": -1.0537,
+"u": -0.1177,
+"v": -0.4295,
 "weight": 0.55
 },
 {
 "name": "Kolkata",
 "zone": "IND",
 "tile": 18,
-"u": 0.6299,
-"v": 0.2531,
+"u": 0.2604,
+"v": 0.0713,
 "weight": 0.55
 },
 {
 "name": "Pune",
 "zone": "IND",
 "tile": 18,
-"u": -1.0067,
-"v": -0.4651,
+"u": -0.4096,
+"v": -0.131,
 "weight": 0.55
 },
 {
 "name": "Karachi",
 "zone": "SAS",
 "tile": 14,
-"u": -0.0815,
-"v": -0.4356,
+"u": -0.0218,
+"v": -0.1529,
 "weight": 1.0
 },
 {
 "name": "Lahore",
 "zone": "SAS",
 "tile": 14,
-"u": 0.417,
-"v": 0.1002,
+"u": 0.129,
+"v": 0.0359,
 "weight": 0.85
 },
 {
 "name": "Dhaka",
 "zone": "SAS",
 "tile": 16,
-"u": 0.0278,
-"v": 0.1518,
+"u": 0.0089,
+"v": 0.0363,
 "weight": 0.92
 },
 {
 "name": "Colombo",
 "zone": "SAS",
 "tile": 17,
-"u": -0.0418,
-"v": -0.0531,
+"u": -0.0261,
+"v": -0.0185,
 "weight": 0.6
 },
 {
 "name": "Shanghai",
 "zone": "CHN",
 "tile": 19,
-"u": 1.197,
-"v": -0.3115,
+"u": 1.0234,
+"v": -0.1875,
 "weight": 1.0
 },
 {
 "name": "Beijing",
 "zone": "CHN",
 "tile": 19,
-"u": 0.7816,
-"v": 0.3115,
+"u": 0.6915,
+"v": 0.2674,
 "weight": 0.98
 },
 {
 "name": "Shenzhen",
 "zone": "CHN",
 "tile": 19,
-"u": 0.7379,
-"v": -0.9893,
+"u": 0.6608,
+"v": -0.8329,
 "weight": 0.96
 },
 {
 "name": "Hangzhou",
 "zone": "CHN",
 "tile": 19,
-"u": 1.1095,
-"v": -0.3662,
+"u": 0.9681,
+"v": -0.2735,
 "weight": 0.82
 },
 {
 "name": "Guangzhou",
 "zone": "CHN",
 "tile": 19,
-"u": 0.7597,
-"v": -0.9456,
+"u": 0.5747,
+"v": -0.8021,
 "weight": 0.74
 },
 {
 "name": "Chengdu",
 "zone": "CHN",
 "tile": 19,
-"u": 0.0929,
-"v": -0.4209,
+"u": 0.0953,
+"v": -0.3596,
 "weight": 0.56
 },
 {
 "name": "Chongqing",
 "zone": "CHN",
 "tile": 19,
-"u": 0.2569,
-"v": -0.4865,
+"u": 0.2366,
+"v": -0.4518,
 "weight": 0.46
 },
 {
 "name": "Wuhan",
 "zone": "CHN",
 "tile": 19,
-"u": 0.7379,
-"v": -0.3553,
+"u": 0.6362,
+"v": -0.3288,
 "weight": 0.46
 },
 {
 "name": "Tianjin",
 "zone": "CHN",
 "tile": 19,
-"u": 0.8144,
-"v": 0.246,
+"u": 0.7345,
+"v": 0.2551,
 "weight": 0.5
 },
 {
 "name": "Xi'an",
 "zone": "CHN",
 "tile": 19,
-"u": 0.3662,
-"v": -0.1476,
+"u": 0.3411,
+"v": -0.1137,
 "weight": 0.4
 },
 {
 "name": "Singapore",
 "zone": "SEA",
 "tile": 23,
-"u": -0.9247,
-"v": -0.4138,
+"u": -0.5063,
+"v": -0.2141,
 "weight": 1.0
 },
 {
 "name": "Jakarta",
 "zone": "SEA",
 "tile": 23,
-"u": -0.6182,
-"v": -0.9452,
+"u": -0.3742,
+"v": -0.4663,
 "weight": 0.86
 },
 {
 "name": "Bangkok",
 "zone": "SEA",
 "tile": 23,
-"u": -1.0269,
-"v": 0.373,
+"u": -0.5743,
+"v": 0.2621,
 "weight": 0.78
 },
 {
 "name": "Kuala Lumpur",
 "zone": "SEA",
 "tile": 23,
-"u": -1.0167,
-"v": -0.3423,
+"u": -0.5463,
+"v": -0.1421,
 "weight": 0.68
 },
 {
 "name": "Manila",
 "zone": "SEA",
 "tile": 23,
-"u": 0.2095,
-"v": 0.3934,
+"u": 0.1221,
+"v": 0.2381,
 "weight": 0.7
 },
 {
 "name": "Ho Chi Minh City",
 "zone": "SEA",
 "tile": 23,
-"u": -0.608,
-"v": 0.1788,
+"u": -0.3742,
+"v": 0.0901,
 "weight": 0.66
 },
 {
 "name": "Taipei",
 "zone": "TWN",
 "tile": 22,
-"u": -0.0352,
-"v": 0.0489,
+"u": 0.0891,
+"v": 0.3532,
 "weight": 1.0
 },
 {
 "name": "Hsinchu",
 "zone": "TWN",
 "tile": 22,
-"u": -0.0352,
-"v": 0.0489,
+"u": 0.0121,
+"v": 0.219,
 "weight": 0.8
 },
 {
 "name": "Seoul",
 "zone": "KOR",
 "tile": 20,
-"u": -0.1156,
-"v": 0.1581,
+"u": -0.1677,
+"v": 0.2921,
 "weight": 1.0
 },
 {
 "name": "Busan",
 "zone": "KOR",
 "tile": 20,
-"u": 0.0385,
-"v": -0.0438,
+"u": 0.1349,
+"v": -0.1396,
 "weight": 0.55
 },
 {
 "name": "Tokyo",
 "zone": "JPN",
 "tile": 21,
-"u": 0.2281,
-"v": -0.1888,
+"u": 0.333,
+"v": -0.3421,
 "weight": 1.0
 },
 {
 "name": "Osaka",
 "zone": "JPN",
 "tile": 21,
-"u": -0.1153,
-"v": -0.2919,
+"u": -0.1518,
+"v": -0.478,
 "weight": 0.7
 },
 {
 "name": "Nagoya",
 "zone": "JPN",
 "tile": 21,
-"u": -0.0172,
-"v": -0.2379,
+"u": -0.043,
+"v": -0.3874,
 "weight": 0.56
 },
 {
 "name": "Fukuoka",
 "zone": "JPN",
 "tile": 21,
-"u": -0.439,
-"v": -0.3605,
+"u": -0.6683,
+"v": -0.6094,
 "weight": 0.4
 },
 {
 "name": "Sapporo",
 "zone": "JPN",
 "tile": 21,
-"u": 0.3115,
-"v": 0.4145,
+"u": 0.4327,
+"v": 0.6547,
 "weight": 0.3
 },
 {
 "name": "Sydney",
 "zone": "OCE",
 "tile": 24,
-"u": 0.1869,
-"v": -0.1241,
+"u": 0.3336,
+"v": -0.1627,
 "weight": 1.0
 },
 {
 "name": "Melbourne",
 "zone": "OCE",
 "tile": 24,
-"u": 0.1869,
-"v": -0.1241,
+"u": 0.2166,
+"v": -0.247,
 "weight": 0.85
 },
 {
 "name": "Perth",
 "zone": "OCE",
 "tile": 24,
-"u": -0.1923,
-"v": -0.0668,
+"u": -0.3289,
+"v": -0.1393,
 "weight": 0.6
 },
 {
 "name": "Brisbane",
 "zone": "OCE",
 "tile": 24,
-"u": 0.2196,
-"v": -0.0286,
+"u": 0.3898,
+"v": -0.0316,
 "weight": 0.55
 }
 ],
@@ -4151,8 +4151,8 @@
 "from": "Tesla, SpaceX",
 "seat": "Austin",
 "tile": 0,
-"u": 0.022,
-"v": -0.2854
+"u": -0.1115,
+"v": -0.8485
 },
 {
 "name": "Larry Page",
@@ -4161,8 +4161,8 @@
 "from": "Google",
 "seat": "San Francisco Bay",
 "tile": 0,
-"u": -0.7432,
-"v": 0.1098
+"u": -2.0218,
+"v": 0.2376
 },
 {
 "name": "Sergey Brin",
@@ -4171,8 +4171,8 @@
 "from": "Google",
 "seat": "San Francisco Bay",
 "tile": 0,
-"u": -0.7432,
-"v": 0.1098
+"u": -2.0218,
+"v": 0.2376
 },
 {
 "name": "Jeff Bezos",
@@ -4181,8 +4181,8 @@
 "from": "Amazon",
 "seat": "Seattle",
 "tile": 0,
-"u": -0.6554,
-"v": 0.4359
+"u": -1.8375,
+"v": 1.246
 },
 {
 "name": "Mark Zuckerberg",
@@ -4191,8 +4191,8 @@
 "from": "Facebook",
 "seat": "San Francisco Bay",
 "tile": 0,
-"u": -0.7432,
-"v": 0.1098
+"u": -2.0218,
+"v": 0.2376
 },
 {
 "name": "Larry Ellison",
@@ -4201,8 +4201,8 @@
 "from": "Oracle",
 "seat": "Austin",
 "tile": 0,
-"u": 0.022,
-"v": -0.2854
+"u": -0.1115,
+"v": -0.8485
 },
 {
 "name": "Bernard Arnault",
@@ -4211,8 +4211,8 @@
 "from": "LVMH",
 "seat": "Paris",
 "tile": 12,
-"u": -0.2099,
-"v": -0.2526
+"u": -0.3172,
+"v": -0.3572
 },
 {
 "name": "Jensen Huang",
@@ -4221,8 +4221,8 @@
 "from": "Semiconductors",
 "seat": "San Francisco Bay",
 "tile": 0,
-"u": -0.7432,
-"v": 0.1098
+"u": -2.0218,
+"v": 0.2376
 },
 {
 "name": "Amancio Ortega",
@@ -4231,8 +4231,8 @@
 "from": "Zara",
 "seat": "Madrid",
 "tile": 12,
-"u": -0.5016,
-"v": -0.6084
+"u": -0.7979,
+"v": -0.9782
 },
 {
 "name": "Rob Walton",
@@ -4241,8 +4241,8 @@
 "from": "Walmart",
 "seat": "Bentonville",
 "tile": 0,
-"u": 0.0533,
-"v": -0.0596
+"u": 0.1018,
+"v": -0.1988
 },
 {
 "name": "Jim Walton",
@@ -4251,8 +4251,8 @@
 "from": "Walmart",
 "seat": "Bentonville",
 "tile": 0,
-"u": 0.0533,
-"v": -0.0596
+"u": 0.1018,
+"v": -0.1988
 },
 {
 "name": "Michael Dell",
@@ -4261,8 +4261,8 @@
 "from": "Dell Technologies",
 "seat": "Austin",
 "tile": 0,
-"u": 0.022,
-"v": -0.2854
+"u": -0.1115,
+"v": -0.8485
 },
 {
 "name": "Alice Walton",
@@ -4271,8 +4271,8 @@
 "from": "Walmart",
 "seat": "Bentonville",
 "tile": 0,
-"u": 0.0533,
-"v": -0.0596
+"u": 0.1018,
+"v": -0.1988
 },
 {
 "name": "Steve Ballmer",
@@ -4281,8 +4281,8 @@
 "from": "Microsoft",
 "seat": "Seattle",
 "tile": 0,
-"u": -0.6554,
-"v": 0.4359
+"u": -1.8375,
+"v": 1.246
 },
 {
 "name": "Carlos Slim Helu",
@@ -4291,8 +4291,8 @@
 "from": "Telecom",
 "seat": "Mexico City",
 "tile": 2,
-"u": 0.0693,
-"v": -0.1823
+"u": 0.0542,
+"v": -0.1323
 },
 {
 "name": "Changpeng Zhao",
@@ -4301,8 +4301,8 @@
 "from": "Cryptocurrency exchange",
 "seat": "Vancouver",
 "tile": 1,
-"u": -0.1768,
-"v": -0.057
+"u": -0.4894,
+"v": -0.1256
 },
 {
 "name": "Michael Bloomberg",
@@ -4311,8 +4311,8 @@
 "from": "Bloomberg LP",
 "seat": "New York",
 "tile": 0,
-"u": 0.6053,
-"v": 0.2227
+"u": 1.7309,
+"v": 0.6739
 },
 {
 "name": "Bill Gates",
@@ -4321,8 +4321,8 @@
 "from": "Microsoft",
 "seat": "Seattle",
 "tile": 0,
-"u": -0.6554,
-"v": 0.4359
+"u": -1.8375,
+"v": 1.246
 },
 {
 "name": "Francoise Bettencourt Meyers",
@@ -4331,8 +4331,8 @@
 "from": "L'Oréal",
 "seat": "Paris",
 "tile": 12,
-"u": -0.2099,
-"v": -0.2526
+"u": -0.3172,
+"v": -0.3572
 },
 {
 "name": "Mukesh Ambani",
@@ -4341,8 +4341,8 @@
 "from": "Diversified",
 "seat": "Mumbai",
 "tile": 18,
-"u": -1.1126,
-"v": -0.3356
+"u": -0.4328,
+"v": -0.1277
 },
 {
 "name": "Giancarlo Devasini",
@@ -4351,8 +4351,8 @@
 "from": "Cryptocurrency",
 "seat": "Milan",
 "tile": 12,
-"u": 0.0178,
-"v": -0.402
+"u": -0.01,
+"v": -0.6177
 },
 {
 "name": "Thomas Peterffy",
@@ -4361,8 +4361,8 @@
 "from": "Discount brokerage",
 "seat": "New York",
 "tile": 0,
-"u": 0.6053,
-"v": 0.2227
+"u": 1.7309,
+"v": 0.6739
 },
 {
 "name": "Julia Koch",
@@ -4371,8 +4371,8 @@
 "from": "Koch, Inc.",
 "seat": "New York",
 "tile": 0,
-"u": 0.6053,
-"v": 0.2227
+"u": 1.7309,
+"v": 0.6739
 },
 {
 "name": "Charles Koch",
@@ -4381,8 +4381,8 @@
 "from": "Koch, Inc.",
 "seat": "Omaha",
 "tile": 0,
-"u": -0.0031,
-"v": 0.0972
+"u": 0.063,
+"v": 0.2861
 },
 {
 "name": "Zhang Yiming",
@@ -4391,8 +4391,8 @@
 "from": "TikTok",
 "seat": "Beijing",
 "tile": 19,
-"u": 0.7816,
-"v": 0.3225
+"u": 0.6976,
+"v": 0.2735
 },
 {
 "name": "Zhong Shanshan",
@@ -4401,8 +4401,8 @@
 "from": "Beverages, pharmaceuticals",
 "seat": "Hangzhou",
 "tile": 19,
-"u": 1.1205,
-"v": -0.3443
+"u": 0.9619,
+"v": -0.3165
 },
 {
 "name": "Jeff Yass",
@@ -4411,8 +4411,8 @@
 "from": "Trading, investments",
 "seat": "New York",
 "tile": 0,
-"u": 0.6053,
-"v": 0.2227
+"u": 1.7309,
+"v": 0.6739
 },
 {
 "name": "Dieter Schwarz",
@@ -4421,8 +4421,8 @@
 "from": "Retail",
 "seat": "Frankfurt",
 "tile": 12,
-"u": -0.0249,
-"v": -0.1459
+"u": 0.0033,
+"v": -0.197
 },
 {
 "name": "Germán Larrea Mota Velasco",
@@ -4431,8 +4431,8 @@
 "from": "Mining",
 "seat": "Mexico City",
 "tile": 2,
-"u": 0.0693,
-"v": -0.1823
+"u": 0.0542,
+"v": -0.1323
 },
 {
 "name": "Gautam Adani",
@@ -4441,8 +4441,8 @@
 "from": "Infrastructure, commodities",
 "seat": "Ahmedabad",
 "tile": 18,
-"u": -1.1362,
-"v": 0.1825
+"u": -0.4361,
+"v": 0.0713
 },
 {
 "name": "Tadashi Yanai",
@@ -4451,8 +4451,8 @@
 "from": "Fashion retail",
 "seat": "Tokyo",
 "tile": 21,
-"u": 0.1938,
-"v": -0.1987
+"u": 0.3104,
+"v": -0.3285
 },
 {
 "name": "Ma Huateng",
@@ -4461,8 +4461,8 @@
 "from": "Online games",
 "seat": "Shenzhen",
 "tile": 19,
-"u": 0.6942,
-"v": -1.0002
+"u": 0.673,
+"v": -0.839
 },
 {
 "name": "Robin Zeng",
@@ -4471,8 +4471,8 @@
 "from": "Batteries",
 "seat": "Shenzhen",
 "tile": 19,
-"u": 0.6942,
-"v": -1.0002
+"u": 0.673,
+"v": -0.839
 },
 {
 "name": "Iris Fontbona",
@@ -4481,8 +4481,8 @@
 "from": "Mining",
 "seat": "Santiago",
 "tile": 5,
-"u": -0.3148,
-"v": -0.3218
+"u": -0.1704,
+"v": -0.1865
 },
 {
 "name": "Masayoshi Son",
@@ -4491,8 +4491,8 @@
 "from": "Telecom, Investments",
 "seat": "Tokyo",
 "tile": 21,
-"u": 0.1938,
-"v": -0.1987
+"u": 0.3104,
+"v": -0.3285
 },
 {
 "name": "Ken Griffin",
@@ -4501,8 +4501,8 @@
 "from": "Hedge funds",
 "seat": "Miami",
 "tile": 0,
-"u": 0.5551,
-"v": -0.4171
+"u": 1.5757,
+"v": -1.1685
 },
 {
 "name": "Jacqueline Mars",
@@ -4511,8 +4511,8 @@
 "from": "Candy, pet food",
 "seat": "Washington",
 "tile": 0,
-"u": 0.5363,
-"v": 0.116
+"u": 1.566,
+"v": 0.2376
 },
 {
 "name": "John Mars",
@@ -4521,8 +4521,8 @@
 "from": "Candy, pet food",
 "seat": "Washington",
 "tile": 0,
-"u": 0.5363,
-"v": 0.116
+"u": 1.566,
+"v": 0.2376
 },
 {
 "name": "Lukas Walton",
@@ -4531,8 +4531,8 @@
 "from": "Walmart",
 "seat": "Bentonville",
 "tile": 0,
-"u": 0.0533,
-"v": -0.0596
+"u": 0.1018,
+"v": -0.1988
 }
 ],
 "trade": [

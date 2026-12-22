@@ -81,7 +81,7 @@ namespace Why.Frontier
                 specks.Cluster(o.Tile, o.U, o.V, o.Steps, o.Index, Mathf.Max(1, Mathf.RoundToInt(o.Billions / per)), o.Radius, Heart(o.Billions), 1);
                 glows.Glow(o.Tile, o.U, o.V, o.Steps, o.Index, o.Radius);
                 float tall = Mathf.Sqrt(o.Billions / sky.Owners[0].Billions);
-                needles.Thread(FlowEnd.Ground(o.Tile, o.U, o.V), FlowEnd.At(o.Tile, o.U, o.V, o.Steps), FrontierLaw.Capital, 1.1f + 0.5f * tall, 0.4f + 1.8f * tall, segments: 1);
+                needles.Thread(FlowEnd.Ground(o.Tile, o.U, o.V), FlowEnd.At(o.Tile, o.U, o.V, o.Steps), FrontierLaw.State, 1.1f + 0.5f * tall, 0.3f + 1.2f * tall, segments: 1);
             }
 
             for (int i = 0; i < sky.SwarmCount; i++)
@@ -160,7 +160,7 @@ namespace Why.Frontier
                 FrontierSky.LandCount me = l;
                 FrontierSky.Name n = counts[l.Order] = new FrontierSky.Name(new LabelSpec
                 {
-                    Text = $"{l.Count:N0} billionaires", Priority = 5, Rank = l.Count, SizePx = 13, Color = FrontierLaw.Capital, Plate = FrontierSky.Shade, OnClick = () => FrontierSky.Click(me.Pick)
+                    Text = $"{l.Count:N0} billionaires", Priority = 5, Rank = l.Count, SizePx = 13, Color = FrontierSky.Rich, Plate = FrontierSky.Shade, OnClick = () => FrontierSky.Click(me.Pick)
                 }, l.Tile, l.U, l.V, l.Steps, l.Spread, FrontierSky.Around);
                 FrontierLabels.Add(this, n.Spec, l.Tile, l.U, l.V, l.Steps, when: () => n.Shown);
             }
@@ -274,7 +274,7 @@ namespace Why.Frontier
             int tile = o?.Tile ?? pick.Tile;
             float u = o?.U ?? pick.U, v = o?.V ?? pick.V, steps = o?.Steps ?? pick.Steps;
             FrontierFlows f = new FrontierFlows();
-            f.Thread(FlowEnd.Ground(tile, u, v), FlowEnd.At(tile, u, v, steps), FrontierLaw.Capital, 1.6f, 0.9f, segments: 16, pulses: 0.25f);
+            f.Thread(FlowEnd.Ground(tile, u, v), FlowEnd.At(tile, u, v, steps), FrontierLaw.State, 1.6f, 0.9f, segments: 16, pulses: 0.25f);
             if (threadFilter.sharedMesh != null) Destroy(threadFilter.sharedMesh);
             threadFilter.sharedMesh = f.ToMesh("FrontierOwnerThread");
         }
@@ -287,7 +287,7 @@ namespace Why.Frontier
             if (p == null || Array.IndexOf(roam, p) < 0) return;
             FrontierSky.Name n = spark = new FrontierSky.Name(new LabelSpec
             {
-                Text = p.Name, Priority = 6, SizePx = 13, Color = FrontierLaw.Capital, Plate = FrontierSky.Shade, OnClick = () => FrontierSky.Click(p)
+                Text = p.Name, Priority = 6, SizePx = 13, Color = FrontierSky.Rich, Plate = FrontierSky.Shade, OnClick = () => FrontierSky.Click(p)
             }, p.Tile, p.U, p.V, p.Steps, 0.004f);
             FrontierLabels.Add(sparkLabel, n.Spec, p.Tile, p.U, p.V, p.Steps, when: () => n.Shown);
             FrontierLabels.Publish(sparkLabel);
@@ -348,7 +348,7 @@ namespace Why.Frontier
                 {
                     Title = pick.Name, Subtitle = land.Zones[mine.Zone].name, Accent = FrontierLaw.Capital,
                     Text = $"One of {mine.Count:N0} billionaires of this land. How many there are and what they own together is known; what this one owns is fitted.", Source = Listed
-                }.Row("Richer than this", $"≈{10 * Mathf.RoundToInt(Richer(pick.Steps) / 10f):N0} people alive", color: FrontierLaw.Capital)
+                }.Row("Richer than this", $"≈{10 * Mathf.RoundToInt(Richer(pick.Steps) / 10f):N0} people alive")
                  .Button("Go there", () => FrontierSky.GoTo(pick));
             }
 
@@ -374,7 +374,7 @@ namespace Why.Frontier
                 Text = $"Owns as much as ≈{FrontierLaw.Short(o.Billions * 1e9 / Math.Max(1, home.median))} typical adults of the same land together.",
                 Source = "Fortune: Forbes, March 2026" + (s != null ? "; followers summed over four networks, 2025." : ".")
             };
-            card.Row("Fortune", FrontierLaw.Money(o.Billions * 1e9, 3), color: FrontierLaw.Capital).Row("From", o.From);
+            card.Row("Fortune", FrontierLaw.In(FrontierLaw.Gilt, FrontierLaw.Money(o.Billions * 1e9, 3)), color: FrontierLaw.Capital).Row("From", o.From);
             if (!string.IsNullOrEmpty(o.Seat)) card.Row("Stands over", o.Seat);
             card.Row("Followers", s != null ? FrontierLaw.Short(s.Millions * 1e6, 3) : "not among the most followed", color: FrontierLaw.Attention);
             if (s != null) card.Row("Watched by", $"one person in ≈{FrontierLaw.Short(FrontierSky.Everyone / (s.Millions * 1e6))}", color: FrontierLaw.Attention);
@@ -481,11 +481,11 @@ namespace Why.Frontier
         /// <summary>Behind the names of the air, the colour of the night over the sea: whatever shines there steps back, the brighter the more (<see cref="DarkPlaces.Place"/>).</summary>
         public static readonly Color Shade = Color.Lerp(GraphStyle.Background, FrontierLaw.People, 0.035f).WithAlpha(0.55f);
 
-        /// <summary>The inks of the names, mixed from the colours of the law: an owner, what a group is famous for, and what is said beside the names.</summary>
-        public static readonly Color Rich = Color.Lerp(FrontierLaw.Attention, FrontierLaw.Capital, 0.3f), Group = Color.Lerp(FrontierLaw.People, FrontierLaw.Attention, 0.45f), Aside = Color.Lerp(FrontierLaw.State, FrontierLaw.Attention, 0.3f);
+        /// <summary>The inks of the names, none of them gold, which is for the wealth itself: an owner, what a group is famous for, and what is said beside the names.</summary>
+        public static readonly Color Rich = GraphStyle.Text, Group = Color.Lerp(FrontierLaw.People, FrontierLaw.Attention, 0.45f), Aside = Color.Lerp(FrontierLaw.State, FrontierLaw.Attention, 0.3f);
 
         /// <summary>The number after a name, quieter than the name: what an owner owns, how many watch a star.</summary>
-        public static readonly string Fortune = Ink(Color.Lerp(FrontierLaw.State, FrontierLaw.Capital, 0.65f)), Watchers = Ink(Color.Lerp(FrontierLaw.State, FrontierLaw.Attention, 0.15f));
+        public static readonly string Fortune = Ink(Color.Lerp(FrontierLaw.State, FrontierLaw.Attention, 0.15f)), Watchers = Fortune;
 
         static string Ink(Color c) => $"<color=#{ColorUtility.ToHtmlStringRGB(c)}>";
 
@@ -915,6 +915,7 @@ namespace Why.Frontier
             if (real) (room, high) = (0, 0.09f);
             float pitch = real ? 7 : 30, sin = Mathf.Sin(pitch * Mathf.Deg2Rad), cos = Mathf.Cos(pitch * Mathf.Deg2Rad), near = float.PositiveInfinity, distance = 2;
             FrontierLand land = FrontierRoot.Land;
+            FrontierRoot.Pretend(p.Tile, distance);
             Vector2 at = land.Scaled(p.Tile, p.U, p.V);
             Vector3 foot = land.Point(p.Tile, at), light = land.PointAt(p.Tile, at, top), aim = foot;
             Vector3 ahead = FrontierRoot.Transform.InverseTransformDirection(Quaternion.Euler(0, GraphRoot.Instance.Rig.Pose.Yaw, 0) * Vector3.forward);
@@ -940,6 +941,7 @@ namespace Why.Frontier
             }
 
             FrontierState.FlyTo(FrontierRoot.ToWorld(aim), distance, 1.8f, pitch);
+            FrontierRoot.Restore();
         }
 
         static bool stoops;
@@ -956,7 +958,7 @@ namespace Why.Frontier
             stoops = down && !low;
             if (stoops) above = rig.Pose;
             if (down) return;
-            if (low && above.Distance > 0) rig.FlyTo(above, 1.8f);
+            if (low && above.Distance > 0) FrontierRoot.Return(rig, above, 1.8f);
             above = default;
         }
 

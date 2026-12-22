@@ -61,6 +61,18 @@ namespace Why.Frontier
         static Mode now;
         static readonly float[] shown = { 1, 0, 0 }, turned = { 1, 0, 0 };
         static readonly CameraPose?[] left = new CameraPose?[3];
+        static readonly Pick[] with = new Pick[3];
+
+        // how far the present has the stage to itself, and the last place the camera rested in while it had
+        static float entered, stage;
+        static CameraPose seen;
+        static bool rested;
+
+        // seconds until the camera rises, after the wheel has taken one out of a mode; since when no hand has moved the camera; whether the
+        // present had the screen a frame ago
+        const float Rest = 0.25f;
+        static float gone, still = 9;
+        static bool was;
 
         /// <summary>The mode asked for. Setting it flies the camera to where that mode was left, or to its first view.</summary>
         public static Mode Now
@@ -69,8 +81,14 @@ namespace Why.Frontier
             set => Set(value, Seconds);
         }
 
-        /// <summary>How much of a mode is there, 0 to 1: while one goes the other comes.</summary>
-        public static float Shown(Mode mode) => shown[(int)mode];
+        /// <summary>
+        /// How much of a mode is there, 0 to 1: while one goes the other comes. Beside the clock they all give way to the lands, small at the
+        /// end of its line: the tree and the river are larger than the clock and would stand across it.
+        /// </summary>
+        public static float Shown(Mode mode) => mode == Mode.Where ? 1 - stage * (1 - shown[0]) : stage * shown[(int)mode];
+
+        /// <summary>Somebody, or something they asked for, has chosen a way to see: from then on it stays as they leave it.</summary>
+        public static bool Chosen { get; private set; }
 
         public static event Action<Mode> Changed;
 
@@ -112,15 +130,19 @@ namespace Why.Frontier
         {
             GraphRoot root = GraphRoot.Instance;
             left[(int)now] = null;
-            if (root != null && Opening[(int)now]?.Invoke() is CameraPose pose) root.Rig.FlyTo(pose, 1.6f);
+            // the lands open in the view's own pose
+            if (root != null && now == Mode.Where) root.Focus(FrontierRoot.View, 1.8f);
+            else if (root != null && Opening[(int)now]?.Invoke() is CameraPose pose) root.Rig.FlyTo(pose, 1.6f);
         }
 
         public static void Set(Mode mode, float seconds)
         {
+            Chosen = true;
             if (mode == now) return;
             GraphRoot root = GraphRoot.Instance;
             bool here = root != null && FrontierRoot.Ready && FrontierRoot.Here;
-            if (here && !root.Rig.Flying) left[(int)now] = root.Rig.Pose;
+            // what was told before the tree is over when one comes back: then the whole of it stands there
+            if (here && !root.Rig.Flying) left[(int)now] = now == Mode.Why && ChainScene.Before ? (CameraPose?)null : root.Rig.Pose;
             now = mode;
             if (seconds <= 0)
             {
@@ -135,15 +157,54 @@ namespace Why.Frontier
             Changed?.Invoke(mode);
             if (!here) return;
             CameraPose? to = left[(int)mode] ?? Opening[(int)mode]?.Invoke();
-            if (to.HasValue) root.Rig.FlyTo(to.Value, seconds);
+            if (to.HasValue && mode == Mode.Where) FrontierRoot.Return(root.Rig, to.Value, seconds);
+            else if (to.HasValue) root.Rig.FlyTo(to.Value, seconds);
+            else if (mode == Mode.Where) root.Focus(FrontierRoot.View, seconds);
         }
 
         /// <summary>Lets go of the place a mode was left in: it opens in its first view again.</summary>
         public static void Forget(Mode mode) => left[(int)mode] = null;
 
+        /// <summary>
+        /// Another view takes the screen: this mode keeps the place it is left in, for as long as the same thing is picked; or it opens in
+        /// its first view again, if that was the place of something told before the tree.
+        /// </summary>
+        internal static void Leave(bool keep)
+        {
+            if (!rested || now == Mode.Where) return;
+            left[(int)now] = keep ? seen : (CameraPose?)null;
+            with[(int)now] = FrontierState.Picked;
+            rested = false;
+        }
+
+        /// <summary>
+        /// The present is opened. From the clock: the camera goes where this mode was left, or, left from far off or before a thing that has
+        /// been let go since, to its first view. Opened while one is in it: from the start. (The lands open in the view's own pose.)
+        /// </summary>
+        internal static void Come(float seconds)
+        {
+            GraphRoot root = GraphRoot.Instance;
+            if (root == null || now == Mode.Where || !Has(now)) return;
+            if (FrontierRoot.Here)
+            {
+                FrontierState.Picked = null;
+                left[(int)now] = null;
+            }
+
+            CameraPose? first = Opening[(int)now]?.Invoke(), to = left[(int)now];
+            if (to.HasValue && (with[(int)now] != FrontierState.Picked || first.HasValue && to.Value.Distance > 1.3f * first.Value.Distance)) to = null;
+            to ??= first;
+            if (to.HasValue) root.Rig.FlyTo(to.Value, seconds);
+        }
+
         internal static void Tick()
         {
             float step = GraphTime.Delta / Seconds;
+            entered = Mathf.MoveTowards(entered, FrontierRoot.Here ? 1 : 0, GraphTime.Delta / 1.4f);
+            stage = Mathf.SmoothStep(0, 1, entered);
+            GraphRoot root = GraphRoot.Instance;
+            if (FrontierRoot.Here && root != null && !root.Rig.Flying) (seen, rested) = (root.Rig.Pose, true);
+            Out(root);
             for (int i = 0; i < 3; i++)
             {
                 turned[i] = Mathf.MoveTowards(turned[i], i == (int)now ? 1 : 0, step);
@@ -151,9 +212,34 @@ namespace Why.Frontier
             }
         }
 
+        /// <summary>
+        /// Whoever wheels out of the tree or the river has left them. Both are seen along the ground, and from so low the clock would be a
+        /// line: once the wheel rests the camera rises to where one sees all of it.
+        /// </summary>
+        static void Out(GraphRoot root)
+        {
+            bool inside = FrontierRoot.Here, hand = root != null && root.Rig.UserActive;
+            // a notch of the wheel moves the camera in a single frame, and that one is outside is known a frame later
+            still = hand ? 0 : still + GraphTime.Delta;
+            if (root == null || inside || now == Mode.Where || root.TourActive) gone = 0;
+            else if (was && still < 0.5f && !root.Rig.Flying) gone = Rest;
+            else if (gone > 0 && !root.Rig.Flying)
+            {
+                gone = hand ? Rest : gone - GraphTime.Delta;
+                if (gone <= 0) root.Focus("overview", 2.4f);
+            }
+
+            was = inside;
+        }
+
         internal static void Reset()
         {
+            gone = 0;
+            still = 9;
+            was = false;
             now = Mode.Where;
+            Chosen = rested = false;
+            entered = stage = 0;
             Changed = null;
             for (int i = 0; i < 3; i++)
             {

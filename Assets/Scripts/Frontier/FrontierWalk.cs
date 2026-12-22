@@ -10,18 +10,27 @@ using Why.UI;
 namespace Why.Frontier
 {
     /// <summary>
-    /// "Show me around": the present in ten stops, for whoever sees it first. Each stop is one thought. It flies to where that is
-    /// plain to see, asks the lens for it, and says it where the frontier always speaks (its sentence, top left), so what is learnt
-    /// there stays of use. Nothing plays by itself: the viewer goes on when they like, may look around and click at every stop, and
-    /// ends at their own place. It has no narration.
+    /// "Show me around": the present in a dozen stops, for whoever sees it first: the tree of causes, the map of power, one person
+    /// in the river of money, what may come. Each stop is one thought. It turns to where that is plain to see, asks the lens for it, and
+    /// says it where the frontier always speaks (its sentence, top left), so what is learnt there stays of use. Nothing plays by
+    /// itself: the viewer goes on when they like, may look around and click at every stop, and ends at their own place. A stop
+    /// whose part is not there is left out. It has no narration.
     /// </summary>
     public sealed class FrontierWalk : GraphModule
     {
         sealed class Stop
         {
+            public Mode Mode;
             public Lens Lens;
+
+            /// <summary>The year it is told in; 0: today.</summary>
+            public int Year;
+
             public Action Go;
             public Func<string> Says;
+
+            /// <summary>Whether what it speaks of is there; null: always.</summary>
+            public Func<bool> There;
         }
 
         public static FrontierWalk Current { get; private set; }
@@ -40,13 +49,12 @@ namespace Why.Frontier
         /// <summary>Over the frontier's own interface (42), under the tour's panel (50).</summary>
         const int SortingOrder = 43;
 
-        /// <summary>Where the sea stands at the stop about height: a round sum near what the middle American adult owns.</summary>
-        const double Water = 100_000;
+        /// <summary>Seconds from one way of seeing into the next.</summary>
+        const float Turns = 1.8f;
 
         public override int Order => 76;
 
         GraphRoot root;
-        FrontierLand land;
         List<Stop> stops;
         RectTransform row, back;
         TextMeshProUGUI nextName, count;
@@ -94,15 +102,13 @@ namespace Why.Frontier
                 return;
             }
 
-            land = FrontierRoot.Land;
-            stops ??= Stops();
+            stops = Stops().FindAll(s => FrontierMode.Has(s.Mode) && (s.There == null || s.There()));
             RowAt = Vector2.zero;
             FrontierState.Placing = false;
-            FrontierMode.Set(Mode.Where, 1);
             Show(0);
         }
 
-        void Next()
+        public void Next()
         {
             if (at + 1 < stops.Count)
             {
@@ -114,17 +120,27 @@ namespace Why.Frontier
             FrontierState.Placing = true;
         }
 
-        void Back()
+        public void Back()
         {
             if (at > 0) Show(at - 1);
         }
 
         /// <summary>The viewer has seen enough: the view stays before them, the water and the year go home.</summary>
-        void Leave()
+        public void Leave()
         {
             End();
-            FrontierState.Sea = 0;
+            Clear();
+        }
+
+        /// <summary>Nothing picked, nothing told, today, dry land.</summary>
+        static void Clear()
+        {
+            FrontierShots.Do("person", "none");
+            ChainScene.Begin(Scene.None);
+            FrontierState.Picked = null;
             FrontierState.Year = FrontierState.Today;
+            FrontierState.Sea = FrontierState.Goal = 0;
+            FrontierState.TrueHeight = false;
         }
 
         void End()
@@ -138,13 +154,12 @@ namespace Why.Frontier
         {
             at = stop;
             Stop s = stops[stop];
-            FrontierState.Picked = null;
-            FrontierState.Year = FrontierState.Today;
-            FrontierState.Sea = FrontierState.Goal = 0;
-            FrontierState.TrueHeight = false;
+            Clear();
+            Line = s.Says(); // before the question changes: it is the walk that asks, not the viewer
+            FrontierMode.Set(s.Mode, Turns);
             FrontierState.Lens = s.Lens;
+            if (s.Year > 0) FrontierState.Year = s.Year;
             s.Go();
-            Line = s.Says();
             nextName.text = stop + 1 < stops.Count ? "Next" : "Place me";
             back.gameObject.SetActive(stop > 0);
             count.text = (stop + 1).ToString(CultureInfo.InvariantCulture) + " of " + stops.Count.ToString(CultureInfo.InvariantCulture);
@@ -175,72 +190,114 @@ namespace Why.Frontier
 
         // ---------------------------------------------------------------- the stops
 
+        /// <summary>What there is to know, and in white what to keep.</summary>
+        static string Say(string plain, string bright) => $"{plain}\n<b><color=#FFFFFF>{bright}</color></b>";
+
         List<Stop> Stops() => new List<Stop>
         {
-            new Stop { Lens = Lens.People, Go = FrontierPlaces.GoWorld, Says = () => "Everyone alive stands on this land, each on the same small patch. Where people are many, land is wide." },
+            new Stop { Mode = Mode.Why, Lens = Lens.People, Go = FrontierMode.Open, Says = () => Say("Everything we make grows on one tree.", "Each crown stands on what it needs.") },
             new Stop
             {
-                Lens = Lens.People,
+                Mode = Mode.Why, Lens = Lens.People, Go = () => Meet("nvidia"), There = () => Known("nvidia"),
+                Says = () => Say("Most machines that think run on NVIDIA\u2019s chips.", "Those come from one firm in Taiwan.")
+            },
+            new Stop
+            {
+                Mode = Mode.Why, Lens = Lens.Money, Go = FrontierMode.Open, There = () => Gold(8) != null,
+                Says = () => Say("Money falls from buyer to seller. What stays beyond the usual is gold.", $"Eight firms hold {Gold(8)} of 100 dollars of it.")
+            },
+            new Stop
+            {
+                Mode = Mode.Why, Lens = Lens.Power, Go = FrontierMode.Open, There = () => Years("tsmc") != null && Years("openai") != null,
+                Says = () => Say($"TSMC\u2019s moat is deep: rivals would need {Years("tsmc")} years.", $"OpenAI\u2019s is shallow: {Years("openai")}.")
+            },
+            new Stop
+            {
+                Mode = Mode.Why, Lens = Lens.People, There = () => FrontierShots.Knows("law"),
                 Go = () =>
                 {
-                    FrontierPlaces.GoWorld();
-                    FrontierState.Sea = FrontierLaw.Money(Water);
+                    FrontierMode.Open();
+                    FrontierShots.Do("law", "erode");
                 },
-                Says = () => $"Height is what one owns. The sea stands at $100,000: {Dry("USA")} of adults in the United States are still dry, {Dry("IND")} in India."
+                Says = () => Say("A few laws hold in every trade.", "One of them: gold draws rivals.")
             },
-            new Stop { Lens = Lens.People, Go = Someone, Says = () => "Every light is one person. Money leaves them in two rivers: toward what they want, away from what they fear." },
-            new Stop { Lens = Lens.Money, Go = America, Says = () => "What people spend runs through companies and comes back as wages. What is left over lifts the owners." },
             new Stop
             {
-                Lens = Lens.People, Go = Company,
-                Says = () => "A company is a body of its own. Its people come and go, a chief and a board steer it, and it lives on what they know."
-            },
-            new Stop { Lens = Lens.Power, Go = America, Says = () => "States have the same two rivers: ice for the wall, against fears; rose for the cities, toward desires." },
-            new Stop { Lens = Lens.Power, Go = FrontierPlaces.GoWorld, Says = () => "Between states like answers like: a favour is returned, and so is a blow." },
-            new Stop { Lens = Lens.Attention, Go = FrontierPlaces.GoWorld, Says = () => "Being seen is another way up. The more people watch someone, the higher their star." },
-            new Stop
-            {
-                Lens = Lens.Future,
+                Mode = Mode.Why, Lens = Lens.People, There = () => FrontierShots.Knows("push"),
                 Go = () =>
                 {
-                    FrontierPlaces.GoWorld();
-                    FrontierState.Year = 2040;
+                    FrontierMode.Open();
+                    FrontierShots.Do("push", "ai-work");
                 },
-                Says = () => "Ahead lies a cloud, not a line. Every grain is a world that could come, and brighter ones are likelier."
+                Says = () => Say("The field never stands still. Machines push from above,", "the ground moves from below.")
             },
-            new Stop { Lens = Lens.People, Go = FrontierPlaces.GoWorld, Says = () => "You stand on this land too. Find your place, then see which ways lead up from it." }
+            new Stop
+            {
+                Mode = Mode.Why, Lens = Lens.People, Go = FrontierMode.Open,
+                Says = () => Say("The golden ring: those who own it all and steer it.", "One in a hundred owns 42 of every 100 dollars.")
+            },
+            new Stop
+            {
+                Mode = Mode.Why, Lens = Lens.People, Year = 1900, Go = FrontierMode.Open, There = () => ChainState.Net != null && ChainState.Net.Moments.Count > 1,
+                Says = () => Say("In 1900 the top was shops: on horses, on grain, on farmers.", "The longest chain of work was about half as long.")
+            },
+            new Stop
+            {
+                Mode = Mode.Where, Lens = Lens.People, Go = FrontierPlaces.GoWorld,
+                Says = () => Say("The same world as a map.", "Land is power. Every light is people.")
+            },
+            new Stop
+            {
+                Mode = Mode.Where, Lens = Lens.Power, Go = FrontierPlaces.GoWorld,
+                // counted over the moves of states (field.json, the law "return"): it holds, but weakly
+                Says = () => Say("Between states a blow mostly brings a blow:", "69 times in 100. After a kindness, 50.")
+            },
+            new Stop
+            {
+                Mode = Mode.Why, Lens = Lens.People, Go = () => FrontierShots.Do("person", "hospital-nurse"), There = () => FrontierShots.Knows("person"),
+                Says = () => Say("Money runs through every hand.", "The harder to replace, the more of it stays.")
+            },
+            new Stop
+            {
+                Mode = Mode.Next, Lens = Lens.People, Go = FrontierMode.Open,
+                Says = () => Say("What comes next is no line but a field of chances.", "Turn the light back and test it on the past.")
+            },
+            new Stop
+            {
+                Mode = Mode.Where, Lens = Lens.People, Go = FrontierPlaces.GoWorld,
+                Says = () => Say("You stand in this too.", "Find your place, and the ways that lead up.")
+            }
         };
 
-        void America() => FrontierPlaces.GoLand(land.ZoneOf("USA"), 3f);
+        static bool Known(string id) => ChainState.Net?.Of(id) is ChainNet.Node n && n.Here;
 
-        /// <summary>Down to a grown-up with an income, in the middle of the most peopled land.</summary>
-        void Someone()
-        {
-            if (!land.Find(land.ZoneOf("IND"), 0.35f, -1, Vector2.zero, out int tile, out Vector2 uv)) return;
-            FrontierPerson.Cell(land, uv * land.Grow(tile), out int x, out int y);
-            FrontierPerson who = FrontierPerson.At(land, tile, x, y);
-            for (int i = 1; i < 64 && (who.Child || who.Income <= 0 || who.Age > 55); i++) who = FrontierPerson.At(land, tile, x + i % 8, y + i / 8);
-            Pick pick = FrontierPointer.Of(who);
-            FrontierState.Picked = pick;
-            FrontierPlaces.Go(pick.World, 0.0022f, 5f, 24);
-        }
+        /// <summary>Its chain lights up, as a click on it would have it.</summary>
+        static void Meet(string id) => FrontierState.Picked = ChainLayer.PickOf(ChainState.Net.Of(id));
 
-        /// <summary>To the company worth the most.</summary>
-        static void Company()
+        /// <summary>How many of a hundred dollars that stay beyond the usual stay with so many firms; null: there is no gold.</summary>
+        static string Gold(int firms)
         {
-            if (!FrontierSearchables.Lists.TryGetValue("company", out Func<IEnumerable<Pick>> all)) return;
-            foreach (Pick pick in all())
+            if (ChainState.Net == null) return null;
+            List<double> of = new List<double>();
+            double all = 0, few = 0;
+            foreach (ChainNet.Node n in ChainState.Net.Nodes)
             {
-                FrontierPlaces.Meet(pick);
-                return;
+                if (!n.Here || n.gold <= 0) continue;
+                all += n.gold;
+                if (n.kind == "company") of.Add(n.gold);
             }
+
+            of.Sort((a, b) => b.CompareTo(a));
+            for (int i = 0; i < firms && i < of.Count; i++) few += of[i];
+            return all > 0 ? Math.Round(100 * few / all).ToString("0", CultureInfo.InvariantCulture) : null;
         }
 
-        /// <summary>The share of a land's adults who own more than the water's height.</summary>
-        string Dry(string zone)
+        /// <summary>How long a rival would need to take its place, in whole years; null: nobody knows.</summary>
+        static string Years(string id)
         {
-            double share = 100 * Math.Pow(10, -land.RankOf(land.ZoneOf(zone), Water));
-            return "≈" + share.ToString(share < 1 ? "0.0" : "0", CultureInfo.InvariantCulture) + "%";
+            ChainNet.Node n = ChainState.Net?.Of(id);
+            ChainField.Moat moat = n != null ? ChainField.Now?.Of(n) : null;
+            return moat == null ? null : "\u2248 " + Math.Round(moat.years).ToString("0", CultureInfo.InvariantCulture);
         }
     }
 }

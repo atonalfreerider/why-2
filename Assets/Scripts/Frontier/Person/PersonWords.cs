@@ -1,0 +1,1012 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Text;
+using TMPro;
+using UnityEngine;
+using Why.UI;
+
+namespace Why.Frontier
+{
+    /// <summary>
+    /// What is written on the stage of one person: who they are, how much stays and what keeps others from their place, what runs on, the
+    /// crown it comes from, what they put out, what may come of it. All by rule from <see cref="PersonNet"/>; at most one number a line,
+    /// and "≈" before what is worked out. While somebody stands there the sentence, the questions and the key at the screen's edge are theirs.
+    /// </summary>
+    public sealed class PersonWords : GraphLayer
+    {
+        public override int Order => 88;
+
+        public static PersonWords Now { get; private set; }
+
+        /// <summary>The names beside one river: who, what stays, what runs on.</summary>
+        sealed class Names
+        {
+            public LabelSpec Who, Stay, Run, Crown;
+        }
+
+        readonly Names[] two = { new Names(), new Names() };
+        LabelSpec child, causes, may, wear, compare, past, thing, payer, queue;
+        LabelSpec[] outs, years, places;
+        readonly List<LabelSpec> all = new List<LabelSpec>();
+        readonly List<float> sizes = new List<float>();
+        float larger = 1;
+        ModeWords own, before;
+        int said = -1, saidLives = -1;
+        bool open, dirty, saidTall;
+        LabelSystem labels;
+
+        static readonly CultureInfo En = CultureInfo.InvariantCulture;
+        static readonly Color Name = new Color(0.94f, 0.95f, 0.98f), Quiet = new Color(0.72f, 0.75f, 0.82f);
+
+        /// <summary>The second line of a name: smaller and quieter; and only quieter.</summary>
+        const string Small = "\n<size=84%>" + Soft, Soft = "<alpha=#CC>";
+
+        /// <summary>On a screen held upright: where the dark begins under the words at its head, and where it ends over those at its foot, units from the top and (below 0) from the bottom.</summary>
+        const float Head = 282, Foot = -320;
+
+        /// <summary>Metres beyond the near bank at which the line of a year ends and the year is written.</summary>
+        internal const float Past = 0.06f;
+
+        // ---------------------------------------------------------------- how things are said
+
+        /// <summary>"$100,000", "$8.9 million", "$720 billion": two digits.</summary>
+        public static string Dollars(double usd)
+        {
+            double v = Math.Abs(usd);
+            if (v < 0.5) return "$0";
+            double p = Math.Pow(10, Math.Floor(Math.Log10(v)) - 1);
+            v = Math.Round(v / p) * p;
+            string s = v < 1e6 ? v.ToString("N0", En) : v < 1e9 ? (v / 1e6).ToString("0.#", En) + " million" : v < 1e12 ? (v / 1e9).ToString("0.#", En) + " billion" : (v / 1e12).ToString("0.#", En) + " trillion";
+            return (usd < 0 ? "-$" : "$") + s;
+        }
+
+        internal static string Count(double n)
+        {
+            if (n < 100) return n.ToString("0", En);
+            double p = Math.Pow(10, Math.Floor(Math.Log10(n)) - 1);
+            n = Math.Round(n / p) * p;
+            return n < 1e6 ? n.ToString("N0", En) : n < 1e9 ? (n / 1e6).ToString("0.#", En) + " million" : (n / 1e9).ToString("0.#", En) + " billion";
+        }
+
+        /// <summary>"11 of 100 stay", or "1 of 2,400 stays".</summary>
+        public static string Stays(PersonSelf s)
+        {
+            string about = s.Pulled || s.Own != null ? "\u2248" : "";
+            if (s.Asleep && !s.Owns) return "Nothing stays here";
+            int n = PersonLaw.Stay(s.Share);
+            return n > 0 ? $"{about}{n} of 100 {(n == 1 ? "stays" : "stay")}" : $"\u22481 of {Count(1 / Math.Max(1e-12, s.Share))} stays";
+        }
+
+        /// <summary>What a night brings: whoever has little is not told a rounded nothing.</summary>
+        static string Nightly(double dollars) => dollars < 0.15 ? "a few cents" : dollars < 0.95 ? "less than a dollar" : "\u2248" + Dollars(dollars);
+
+        /// <summary>How deep a moat is, in the words of the whole app: "deep moat, ≈ 5 years" is how long a newcomer would need. Nobody measured it.</summary>
+        internal static string Moat(string word, float years) => word == "deep" ? "deep moat, " + Span(years) : word == "shallow" ? "shallow moat, " + Span(years) : "no moat";
+
+        /// <summary>What keeps others from this place: by name, and how deep it is, in lines of so many letters.</summary>
+        static string MoatOf(PersonSelf s, int most)
+        {
+            string says = s.Work.Moat.says;
+            if (Mathf.Abs(s.Rarer) > 0.25f && PersonState.Net.RareIs.Length > 4) says = Could(s.Rare, "could stand here");
+            return $"<alpha=#FF>{Moat(s.MoatIs, s.MoatYears)}{Soft}\n{Wrapped(says, most)}";
+        }
+
+        /// <summary>Years that were judged, as the whole app says them: whole ones from two on.</summary>
+        static string Span(float years) =>
+            years < 0.9f ? "≈ months" : years < 1.35f ? "≈ a year" : years < 1.75f ? "≈ 1½ years" : years < 40 ? $"≈ {Mathf.RoundToInt(years)} years" : "≈ a life";
+
+        /// <summary>Breaks a text at its spaces into as few lines as so many letters allow, all about as long.</summary>
+        static string Wrapped(string text, int most)
+        {
+            if (string.IsNullOrEmpty(text) || text.Length <= most + 4) return text;
+            StringBuilder b = new StringBuilder(text);
+            int lines = Mathf.CeilToInt(text.Length / (float)most), from = 0;
+            for (int k = lines; k > 1; k--)
+            {
+                int want = from + (text.Length - from) / k, best = -1;
+                for (int i = from + 1; i < text.Length; i++)
+                {
+                    if (text[i] == ' ' && (best < 0 || Mathf.Abs(i - want) < Mathf.Abs(best - want))) best = i;
+                }
+
+                if (best < 0) break;
+                b[best] = '\n';
+                from = best + 1;
+            }
+
+            return b.ToString();
+        }
+
+        /// <summary>About how many units of the interface the longest line of a text is broad.</summary>
+        static float Broad(string text, float size)
+        {
+            float most = 0, now = 0, scale = 1;
+            for (int i = 0; i < text.Length; i++)
+            {
+                char c = text[i];
+                if (c == '<')
+                {
+                    int end = text.IndexOf('>', i);
+                    if (string.CompareOrdinal(text, i, "<size=84%", 0, 9) == 0) scale = 0.84f;
+                    i = end < 0 ? text.Length : end;
+                }
+                else if (c == '\n') now = 0;
+                else most = Mathf.Max(most, now += scale);
+            }
+
+            return most * size * 0.52f;
+        }
+
+        /// <summary>About how many units of the interface a text is high: the lines after the first are smaller.</summary>
+        static float High(string text, float size)
+        {
+            int more = 0;
+            foreach (char c in text)
+            {
+                if (c == '\n') more++;
+            }
+
+            return 1.2f * size * (1 + 0.84f * more);
+        }
+
+        /// <summary>What a thing they put out pays, and when.</summary>
+        static string Pays(PersonNet.Output o, PersonSelf s)
+        {
+            if (o.id == "kin-care") return "never paid,\nreaches furthest";
+            if (s.Owns && o.id == s.Work.First) return "pays day and night";
+            if (o.fails >= 0.999f) return "never paid";
+            if (o.id == "founder-share") return "3 of 4 get nothing";
+            if (o.id == "good-name") return "lifts the price of all else";
+            if (!(o.until > 0)) return "pays at once";
+            return (o.fails > 0.5f ? "may pay in " : "pays in ") + Span(o.until.Value);
+        }
+
+        static string Capital(string s) => string.IsNullOrEmpty(s) ? s : char.ToUpperInvariant(s[0]) + s.Substring(1);
+
+        static string Lower(string s) => char.ToLowerInvariant(s[0]) + s.Substring(1);
+
+        /// <summary>"You", "A woman of 34", or whoever does this work.</summary>
+        internal static string NameOf(PersonSelf s) => s.You ? "You" : s.Own != null ? Capital(s.Own.Who) : s.Work.Title;
+
+        /// <summary>What somebody does who has a name of their own here.</summary>
+        static string DoesWhat(PersonSelf s) => s.Saver ? "living from savings" : "as " + Lower(s.Work.Title);
+
+        /// <summary>What they do, as it is called for them: whoever works shifts works shifts, a farmer has a harvest.</summary>
+        static string Called(PersonNet.Output o, PersonSelf s) => o.id == s.Work.First ? s.Work.Called : o.Called;
+
+        /// <summary>How fast a place grows, in words.</summary>
+        static string Grows(PersonNet.Centre c)
+        {
+            if (c.id == "ai-tools") return "4 times as large in ten months";
+            if (c.growth is float g)
+            {
+                if (g < -0.005f) return $"shrinks {-100 * g:0}% a year";
+                return g < 0.02f ? "hardly grows" : g > 0.95f ? "doubles in a year" : $"grows {100 * g:0}% a year";
+            }
+
+            return c.nextShare is float n ? n < 0 ? $"{-100 * n:0}% fewer jobs in ten years" : $"{100 * n:0}% more jobs in ten years" : null;
+        }
+
+        /// <summary>What the lives ahead are counted into, ten years on.</summary>
+        static string Counted(PersonLives l, bool tall) => tall
+            ? $"\u2248 in ten years, of 100:\n{l.More} keep twice as much,\n{l.Same} about as much,\n{l.Less} less" + (l.Gone > 0 ? $",\n{l.Gone} no longer alive" : "")
+            : $"\u2248 in ten years, of 100: {l.More} keep twice as much,\n{l.Same} about as much, {l.Less} less" + (l.Gone > 0 ? $",\n{l.Gone} no longer alive" : "");
+
+        // ---------------------------------------------------------------- the words at the screen's edge
+
+        static string Say(string plain, string bright) => $"{plain}\n<b><color=#FFFFFF>{bright}</color></b>";
+
+        static readonly string[] Lines =
+        {
+            Say("Money runs through every hand.", "The harder to replace,\nthe more stays."), Say("What a hand holds, stays.", "The rest runs on and pays everyone else."),
+            Say("Pull the bank, the fingers or the night.", "See what stays."), Say("Each step up, ten times the followers.", "Who stops, sinks."),
+            Say("Each grain is a way their life could go.", "Where they are many, it is likely.")
+        };
+
+        // on a tall screen both halves of the first sentence have room in one line
+        static readonly string Broadly = Say("Money runs through every hand.", "The harder to replace, the more stays.");
+
+        static string First => PersonRoot.Upright ? Broadly : Lines[0];
+
+        static readonly string Mine = Say("Each grain is a way your life could go.", "Where they are many, it is likely."), Either = Say("Each grain is a way a life could go.", "Where they are many, it is likely."), Night = Say("Asleep, hands hold nothing.", "Only what they own goes on."), Dry = Say("What is owned catches by itself.", "It pays while they sleep."), Choose = Say("Up: more money runs past.", "To the right: harder to replace."), Whom = Say("Beside whom?", "To the right: harder to replace."),
+            Firm = Say("Everyone here catches with two hands.", "One owns a slice of every catch."), Beside = Say("The same day, two rivers.", "What each hand holds, stays."), Slice = Say("One catches with two hands.", "One owns a slice of everyone's catch.");
+
+        static readonly string[] Much = { "Who stands here?", "What stays in the hand?", "Why does so much stay?", "Who sees them?", "What may come?" },
+            Little = { "Who stands here?", "What stays in the hand?", "Why does so little stay?", "Who sees them?", "What may come?" },
+            MuchMine = { "Who stands here?", "What stays in your hand?", "Why does so much stay?", "Who sees you?", "What may come?" },
+            LittleMine = { "Who stands here?", "What stays in your hand?", "Why does so little stay?", "Who sees you?", "What may come?" },
+            Both = { "Who stands here?", "What stays in the hand?", "Why does one keep more?", "Who sees them?", "What may come?" },
+            Nights = { "Who sleeps here?", "What stays in the hand?", "What stays at night?", "Who sees them?", "What may come?" },
+            NightsMine = { "Who sleeps here?", "What stays in your hand?", "What stays at night?", "Who sees you?", "What may come?" };
+
+        static readonly (string word, Color color, bool loose)[] Key =
+        {
+            ("Things", GraphStyle.Matter, false), ("Care", GraphStyle.Life, false), ("Knowledge", GraphStyle.Humans, false), ("More than 9 in 10 keep", FrontierLaw.Capital, false)
+        };
+
+        static readonly (string word, Color color, bool loose)[] SeenKey = { ("Seen", FrontierLaw.Attention, false), ("Paid for it", GraphStyle.Humans, false) };
+
+        static string Sentence()
+        {
+            PersonSelf s = PersonState.Self;
+            if (s == null) return First;
+            if (PersonState.Choosing) return PersonState.ChoosingBeside ? Whom : Choose;
+            int door = (int)FrontierState.Lens;
+            if (door == 0 && PersonState.Beside != null) return s.Owns != PersonState.Beside.Owns ? Slice : Beside;
+            if (door == 0) return s.Work.id == "giant-founder" ? Firm : s.Owns ? Dry : s.Asleep ? Night : First;
+            return door != (int)Lens.Future ? Lines[door] : PersonState.Beside != null ? Either : s.You ? Mine : Lines[door];
+        }
+
+        static string LightIs()
+        {
+            if (PersonState.Choosing) return "The light is what stays in a year";
+            switch (FrontierState.Lens)
+            {
+                case Lens.Attention: return "Each point is 1,000 accounts";
+                case Lens.Future: return Many(PersonState.Self) ? "As if there were time for all of it. One person can be far off." : "Worked out from many Americans' lives. One person can be far off.";
+                case Lens.Power: return PersonState.Self != null && PersonState.Self.Pulled ? "Worked out from 42 kinds of work. One person can be four times off." : "The river, the fingers and the land explain 86 of 100 of the differences.";
+                default:
+                    if (PersonState.Self == null || PersonLaw.Points(PersonState.Self.Keeps) <= 0) return "Each strand is one of a hundred";
+                    return "Each golden point overhead is what a cashier keeps in a year";
+            }
+        }
+
+        /// <summary>More of what takes hours than one week holds: the field adds them up all the same, and says so.</summary>
+        static bool Many(PersonSelf s)
+        {
+            int n = 0;
+            for (int i = 0; s != null && i < s.Does.Length; i++)
+            {
+                if (s.Does[i] && PersonState.Net.Outputs[i].id is "hours" or "craft" or "made-once" or "business" or "teaching" or "content" or "own-learning") n++;
+            }
+
+            return n > 3;
+        }
+
+        /// <summary>Takes the edge of the screen for the one who stands there, or gives it back to the Tree.</summary>
+        void Take(bool on)
+        {
+            ModeWords[] words = FrontierMode.Words;
+            int why = (int)Mode.Why;
+            if (on && words[why] != own)
+            {
+                before = words[why];
+                own = new ModeWords
+                {
+                    Sentence = Sentence, Light = LightIs, Key = () => FrontierState.Lens == Lens.Attention ? SeenKey : Key, Questions = Much, Aside = () => true, YearNote = () => "",
+                    Years = before?.Years, Stops = before?.Stops, Find = Find
+                };
+                words[why] = own;
+            }
+            else if (!on && own != null && words[why] == own)
+            {
+                words[why] = before;
+                own = null;
+            }
+        }
+
+        /// <summary>Somebody has no place on the Tree itself: the stage takes the camera; everything else is where the Tree has it.</summary>
+        (Vector3 at, float distance)? Find(Pick pick) => pick != null && pick.Kind == PersonState.Kind ? null : before?.Find?.Invoke(pick);
+
+        // ---------------------------------------------------------------- the names on the stage
+
+        public override void Prepare(GraphContext ctx) { }
+
+        public override void Upload(GraphContext ctx)
+        {
+            Now = null;
+            all.Clear();
+            sizes.Clear();
+            larger = 1;
+            open = false;
+            own = before = null;
+            if (PersonRoot.Stage == null) return;
+            labels = ctx.Labels;
+            PersonNet net = PersonState.Net;
+            for (int i = 0; i < 2; i++)
+            {
+                // alone: another work, and the handles; beside each other the words over each head put the handles on them
+                bool pair = i == 1;
+                two[i].Who = Add(20, 9, TextAlignmentOptions.Center, () =>
+                {
+                    if (pair) PersonHandles.Take(PersonState.Self);
+                    else PersonState.Choose(true, false);
+                });
+                two[i].Stay = Add(17, 8, TextAlignmentOptions.Left, () => PersonHandles.Take(pair ? PersonState.Beside : PersonState.Self));
+                two[i].Run = Add(16, 5, TextAlignmentOptions.Center);
+                two[i].Crown = Add(16, 6, TextAlignmentOptions.Right, PersonRoot.Leave);
+            }
+
+            child = Add(16, 5, TextAlignmentOptions.Left);
+            causes = Add(15, 3, TextAlignmentOptions.Left);
+            may = Add(16, 7, TextAlignmentOptions.Center, () => FrontierState.Lens = Lens.Future);
+            wear = Add(15, 6, TextAlignmentOptions.Left);
+            past = Add(18, 8, TextAlignmentOptions.Left);
+            thing = Add(16, 7, TextAlignmentOptions.Center);
+            payer = Add(15, 5, TextAlignmentOptions.Center);
+            queue = Add(15, 5, TextAlignmentOptions.Center);
+            compare = Add(17, 7, TextAlignmentOptions.Center, () =>
+            {
+                if (like != null) FrontierState.Picked = PersonRoot.PickOf(like);
+            });
+            outs = new LabelSpec[net.Outputs.Count];
+            for (int i = 0; i < outs.Length; i++)
+            {
+                int at = i;
+                outs[i] = Add(15, 4, TextAlignmentOptions.Left, () => PersonState.Output(at, !PersonState.Self.Does[at]));
+            }
+
+            years = new LabelSpec[3];
+            for (int i = 0; i < 3; i++) years[i] = Add(14, 7, TextAlignmentOptions.Center);
+            places = new LabelSpec[3];
+            for (int i = 0; i < 3; i++) places[i] = Add(15, 3, TextAlignmentOptions.Right);
+            ctx.Labels.Replace(this, all);
+            Register(net);
+            Now = this;
+        }
+
+        LabelSpec Add(float size, float priority, TextAlignmentOptions align, Action click = null)
+        {
+            LabelSpec s = new LabelSpec { Text = " ", Fixed = true, Hidden = true, OnTop = true, Candidates = false, SizePx = size, Priority = priority, Align = align, Color = Name, OnClick = click };
+            all.Add(s);
+            sizes.Add(size);
+            return s;
+        }
+
+        /// <summary>Somebody can be looked up by the name of their work.</summary>
+        static void Register(PersonNet net)
+        {
+            List<Pick> list = new List<Pick>();
+            foreach (PersonNet.Work w in net.Works)
+            {
+                if (w.Person) list.Add(PersonRoot.PickOf(w));
+            }
+
+            FrontierSearchables.Register("work", () => list);
+        }
+
+        /// <summary>To which side of its place a name is written; it is laid anew when that changes.</summary>
+        void Side(LabelSpec s, TextAlignmentOptions align)
+        {
+            if (s.Align == align) return;
+            s.Align = align;
+            labels.SetText(s, " ");
+        }
+
+        void Put(LabelSpec s, bool on, string text, Vector3 stage, Vector2 off)
+        {
+            on &= !string.IsNullOrEmpty(text);
+            Vector3 at = PersonRoot.Stage.TransformPoint(stage);
+            if (s.Hidden == on)
+            {
+                s.Hidden = !on;
+                dirty = true;
+            }
+
+            if (!on) return;
+            if (s.Text != text) labels.SetText(s, text);
+            if ((s.Data - at).sqrMagnitude > 1e-14f || s.PixelOffset != off)
+            {
+                s.Data = at;
+                s.PixelOffset = off;
+                dirty = true;
+            }
+        }
+
+        /// <summary>Where the light of an output stands: over the water, in the direction that is its own.</summary>
+        public static Vector3 Light(int output)
+        {
+            PersonNet.Output o = PersonState.Net.Outputs[output];
+            PersonSelf s = PersonState.Self;
+            Vector2 d = PersonLaw.Direction(o.id) * Mathf.Deg2Rad;
+            // whoever owns stands beside the river, not in it: half way between them and its middle
+            return new Vector3(s != null && s.Owns ? -0.5f * (0.5f * PersonLaw.Breadth(s.Flows) + 0.5f) : 0, 0.27f, 0.16f) + 1.9f * new Vector3(Mathf.Sin(d.x) * Mathf.Sin(d.y), Mathf.Sin(d.x) * Mathf.Cos(d.y), Mathf.Cos(d.x));
+        }
+
+        string stayText, runText, crownText, crownName, mayText, whoText, wearText, compareText, pastText, payerText, queueText;
+        float stayWide, stayHigh, crownWide, crownHigh, wearWide, compareWide, compareHigh, runWide, pastHigh, wearHigh, mayWide, mayHigh;
+        readonly string[] twoText = new string[2], twoMay = new string[2], pointText = new string[2];
+
+        /// <summary>The kind of work that a pulled one has become like.</summary>
+        PersonNet.Work like;
+
+        /// <summary>What they put out: by name, and with what it pays.</summary>
+        readonly string[] outName = new string[16], outText = new string[16], placeText = new string[3];
+        float placeWide;
+
+        /// <summary>The texts, written again only when something about them has changed.</summary>
+        void Write(PersonSelf s, bool tall)
+        {
+            PersonNet net = PersonState.Net;
+            float size = PersonRoot.Larger;
+            whoText = Wrapped(NameOf(s), tall ? 17 : 28) + (s.Own != null ? Small + Wrapped(DoesWhat(s), tall ? 20 : 34) : "");
+            string sum = $"\u2248{Dollars(s.Keeps)} a year";
+            stayText = s.Asleep && !s.Owns
+                ? Stays(s) + Small + (s.Does[net.Out("capital").Index] ? $"savings bring {Nightly(s.Saved * 0.067 / 365)} a night" : "until the hands are back")
+                : Stays(s) + "\n<size=84%>" + MoatOf(s, tall ? 24 : 30) + "\n" + sum;
+            stayWide = Broad(stayText, 17 * size);
+            stayHigh = High(stayText, 17 * size);
+            int n = PersonLaw.Stay(s.Share);
+            runText = s.Asleep && !s.Owns ? "100 run on" : n > 0 ? $"{100 - n} run on" + Small + "and pay everyone and everything else" : "The rest runs on" + Small + "and pays everyone and everything else";
+            runWide = Broad(runText, 16 * size);
+            ChainNet.Node crown = PersonRoot.Crown();
+            string flows = "\u2248" + Dollars(s.Flows), whom = s.You ? "you" : s.Own != null || s.Owns ? "them" : "each " + Short(s.Work.Title);
+            crownName = crown?.Brief;
+            crownText = crown == null ? flows + " a year" + Small + Wrapped("runs past " + whom, 22) : crown.Brief + Small + (s.Work.stock ? "a pile of savings,\nnot a year's flow" : $"{flows} a year\nruns past {whom}");
+            crownWide = Broad(tall ? crownName ?? "" : crownText, 16 * size);
+            crownHigh = High(tall ? crownName ?? "" : crownText, 16 * size);
+            // where one looks into the hands: how much runs past, what that is, and who counted it
+            pastText = (s.Work.stock ? flows + " lies there" : flows + " a year runs past") + Small + Wrapped(s.Work.flowIs, 38) + (tall || s.Pulled || s.Own != null ? "" : "\n<alpha=#99>" + Wrapped(s.Work.source, 46));
+            pastHigh = High(pastText, 18 * size);
+            PersonLives lives = PersonFieldLayer.Now?.Of(s);
+            mayText = lives == null ? null : "What may come" + Small + Counted(lives, tall);
+            mayWide = mayText != null ? Broad(mayText, 16 * size) : 0;
+            mayHigh = mayText != null ? High(mayText, 16 * size) : 0;
+            for (int i = 0; i < net.Outputs.Count; i++)
+            {
+                PersonNet.Output o = net.Outputs[i];
+                outName[i] = Called(o, s);
+                outText[i] = outName[i] + Small + Pays(o, s) + (PersonState.Touched == i && !string.IsNullOrEmpty(o.needs) ? "\n" + Wrapped("needs " + o.needs, tall ? 26 : 34) : "");
+            }
+
+            payerText = s.Work.Person ? Capital(s.River > 0.45f ? s.Work.Many : s.Work.Payer) : null;
+            queueText = net.RareIs.Length > 4 ? Capital(HowMany(net.RareIs[Mathf.Clamp(Mathf.RoundToInt(s.Rare), 0, 4)])) + " could stand here" : null;
+            ChainField.Moat m = s.Work.Moat;
+            like = PersonState.Beside == null && s.Pulled ? net.Like(s.Rare, s.Flows, s.Work) : null;
+            compareText = like != null ? "Now much like " + Lower(like.Title) + Small + "go there" : null;
+            PersonSelf b = PersonState.Beside;
+            for (int i = 0; i < 2; i++)
+            {
+                PersonSelf p = i == 0 ? s : b;
+                twoText[i] = p == null || b == null ? null : Wrapped(NameOf(p), tall ? 20 : 30) + "\n<size=84%>" + Stays(p) + (p.Owns ? ", day and night" : "") + $"{Soft}\n\u2248{Dollars(p.Keeps)} a year\n{MoatOf(p, tall ? 24 : 30)}";
+                PersonLives ways = b == null ? null : PersonFieldLayer.Now?.Of(p);
+                twoMay[i] = p == null || b == null ? null : Wrapped(NameOf(p), tall ? 20 : 30) + (ways != null ? Small + Counted(ways, true) : "");
+                int points = p == null || b == null ? 0 : PersonLaw.Points(p.Keeps);
+                pointText[i] = points <= 0 ? null : "Each golden point" + Small + $"is what a cashier keeps in a year:\n{(points < 100 ? "" : "\u2248")}{Count(points)} of them";
+            }
+
+            if (b != null)
+            {
+                PersonSelf less = b.Keeps < s.Keeps ? b : s, more = less == b ? s : b;
+                double kept = more.Keeps / Math.Max(1, less.Keeps), past = more.Flows / Math.Max(1, less.Flows);
+                string who = more.You ? "you" : more.Own != null ? "them" : "the " + Short(more.Work.Title);
+                compareText = past > 3 ? $"\u2248{Count(past)} times as much{Small}runs past {who}" : kept > 1.3 ? $"\u2248{(kept < 10 ? kept.ToString("0.#", En) : Count(kept))} times as much{Small}stays with {who}" : "About as much" + Small + "stays with both";
+            }
+
+            compareWide = compareText != null ? Broad(compareText, 17 * size) : 0;
+            compareHigh = compareText != null ? High(compareText, 17 * size) : 0;
+            wearText = By(m.by, s.MoatIs == "none") + Small + Wrapped(m.wears, tall ? 22 : 32);
+            wearWide = Broad(wearText, 15 * size);
+            wearHigh = High(wearText, 15 * size);
+        }
+
+        static float bankFor = float.NaN, rareFor = float.NaN;
+        static string bankSays, rareSays;
+
+        /// <summary>What the ring at the bank says; where two stand, in one line.</summary>
+        internal static string BankSays(PersonSelf s)
+        {
+            bool alone = PersonState.Beside == null;
+            float key = s.River + (alone ? 0 : 100);
+            if (key == bankFor) return bankSays;
+            bankFor = key;
+            return bankSays = Mathf.Abs(s.River) < 0.02f ? "More runs past" : $"{Capital(Times(s.River))} runs past" + (s.River > 0.45f && alone ? Small + "through a machine that serves many at once" : "");
+        }
+
+        /// <summary>What the ring at the fingers says; where two stand, in one line.</summary>
+        internal static string RareSays(PersonSelf s)
+        {
+            bool alone = PersonState.Beside == null;
+            float key = s.Rare + (s.Rarer == 0 ? 100 : 0) + (alone ? 0 : 1000);
+            if (key == rareFor) return rareSays;
+            rareFor = key;
+            string[] rare = PersonState.Net.RareIs;
+            return rareSays = s.Rarer == 0 || rare.Length < 5 ? "Harder to replace" : Capital($"{(Mathf.Abs(s.Rarer) >= 0.95f ? $"{Mathf.Abs(s.Rarer):0.#} " + (Mathf.Abs(s.Rarer) < 1.05f ? "step " : "steps ") : "")}{(s.Rarer > 0 ? "harder" : "easier")} to replace") +
+                (alone ? Small + Could(s.Rare, "could do it") : "");
+        }
+
+        /// <summary>Who could: "few could do it: years of study, or a licence".</summary>
+        static string Could(float rare, string what)
+        {
+            string s = PersonState.Net.RareIs[Mathf.Clamp(Mathf.RoundToInt(rare), 0, 4)];
+            int cut = s.IndexOfAny(new[] { ':', ',' });
+            if (cut < 0 && s.EndsWith(" today", StringComparison.Ordinal)) cut = s.Length - 6;
+            return cut < 0 ? s + " " + what : s.Substring(0, cut) + " " + what + s.Substring(cut);
+        }
+
+        /// <summary>How many, without what it takes: "few", "anyone".</summary>
+        static string HowMany(string rare)
+        {
+            int cut = rare.IndexOfAny(new[] { ':', ',' });
+            return cut < 0 ? rare : rare.Substring(0, cut);
+        }
+
+        /// <summary>What the ring round the head says.</summary>
+        internal static string NightSays(PersonSelf s) => s.Asleep ? "Wake up" : "Night";
+
+        /// <summary>What wears a moat down: from above, from below, from a state, from others who want the place. Where there is none, what presses in.</summary>
+        static string By(string by, bool open)
+        {
+            switch (by)
+            {
+                case "technology": return open ? "Machines press in" : "Technology wears it";
+                case "environment": return "The ground shifts";
+                case "rules": return open ? "Rules change" : "Rules wear it";
+                case "rivals": return open ? "Others press in" : "Rivals wear it";
+                default: return "Nothing wears it";
+            }
+        }
+
+        /// <summary>Whoever does this work, within a line: "a nurse", "a founder".</summary>
+        internal static string Someone(PersonNet.Work w)
+        {
+            string s = Lower(w.Title);
+            if (s.StartsWith("someone", StringComparison.Ordinal)) return "someone " + Lower(w.Short);
+            int who = s.IndexOf(" who ", StringComparison.Ordinal), with = s.IndexOf(" with ", StringComparison.Ordinal), cut = who > 0 ? who : with;
+            return cut > 0 ? s.Substring(0, cut) : s;
+        }
+
+        static string Short(string title)
+        {
+            string s = title.StartsWith("A ") ? title.Substring(2) : title.StartsWith("An ") ? title.Substring(3) : title.StartsWith("The ") ? title.Substring(4) : title;
+            int of = s.IndexOf(" in ", StringComparison.Ordinal), with = s.IndexOf(" with ", StringComparison.Ordinal), who = s.IndexOf(" who ", StringComparison.Ordinal), at = s.IndexOf(" at ", StringComparison.Ordinal);
+            int cut = of > 0 ? of : with > 0 ? with : who > 0 ? who : at > 0 ? at : -1;
+            if (cut > 0) s = s.Substring(0, cut);
+            return s == "Someone" ? "of them" : s;
+        }
+
+        static string Times(float steps)
+        {
+            double t = Math.Pow(10, Math.Abs(steps));
+            string s = t < 9.5 ? t.ToString("0.#", En) : Count(t);
+            return steps > 0 ? s + " times as much" : "1/" + s + " as much";
+        }
+
+        /// <summary>From where on, across, words so wide and high have none of the lights under them: those of the first glance, or all of them. Those lights have their own names on the other side.</summary>
+        float Clear(PersonSelf s, float x, float y, float wide, float high, bool every)
+        {
+            List<PersonNet.Output> outputs = PersonState.Net.Outputs;
+            int was = beside;
+            beside = 0;
+            for (int i = 0; i < 2 * outputs.Count; i++)
+            {
+                int k = i % outputs.Count;
+                if (outputs[k].id == "kin-care" && (s.Does[k] || !every) || !every && (!s.Does[k] || !Lit(outputs[k].id, s))) continue;
+                Vector2 p = PersonRoot.Seen(Light(k));
+                float keep = (was & 1 << k) != 0 ? 22 : 12;
+                if (Mathf.Abs(p.y - y) > high / 2 + keep || p.x < x - Aside || p.x > x + wide + keep) continue;
+                x = p.x + Aside;
+                beside |= 1 << k;
+            }
+
+            return x;
+        }
+
+        /// <summary>How far such words stand from a light.</summary>
+        const float Aside = 30;
+
+        /// <summary>
+        /// Which lights such words stand beside, and which have their own name on the left, a bit for each output. The picture is never
+        /// quite still: a name that has gone to one side stays there until its light has clearly passed over to the other.
+        /// </summary>
+        int beside, leaning;
+
+        /// <summary>How far the words beside the crown stand from it: so far, but never across the ring of those who own it all, which hangs over the Tree there.</summary>
+        Vector2 Under(Vector3 crown, Vector2 off)
+        {
+            ChainForm form = ChainForm.Now;
+            if (form == null) return off;
+            Vector2 p = PersonRoot.Seen(crown);
+            float right = p.x + off.x, foot = -1e4f;
+            for (int i = 0; i < 24; i++)
+            {
+                float a = i * Mathf.PI / 12;
+                Vector2 ring = PersonRoot.Seen(PersonRoot.OnStage(form.Crown + form.RingRadius * new Vector3(Mathf.Sin(a), 0, Mathf.Cos(a))));
+                if (ring.x > right - crownWide - 20 && ring.x < right + 20) foot = Mathf.Max(foot, ring.y);
+            }
+
+            // clear of it below; a crown high over the ring has its words over it anyway
+            float middle = p.y - off.y;
+            return middle > foot - 10 ? new Vector2(off.x, p.y - Mathf.Max(middle, foot + 14 + crownHigh / 2)) : off;
+        }
+
+        float aloof;
+
+        /// <summary>How far to the left of the crown those words must stand to have no leaves of the Tree behind them.</summary>
+        float Leafless(Vector2 crown, Vector2 off)
+        {
+            ChainGpu tree = ChainGpu.Now;
+            Camera cam = GraphRoot.Instance.Rig.Cam;
+            Matrix4x4 to = cam.projectionMatrix * cam.worldToCameraMatrix * ChainRoot.Transform.localToWorldMatrix;
+            float high = cam.pixelHeight / LabelSystem.UiScale, wide = PersonRoot.Width, y = crown.y - off.y, right = crown.x + off.x, first = right;
+            float unit = 0.5f * high * cam.projectionMatrix.m11 * ChainRoot.Transform.lossyScale.x;
+            for (int round = 0; round < 2; round++)
+            {
+                for (int i = 0; i < tree.At.Length; i++)
+                {
+                    if (tree.Reach[i] <= 0.001f) continue;
+                    Vector4 p = to * new Vector4(tree.At[i].x, tree.At[i].y, tree.At[i].z, 1);
+                    if (p.w <= 0) continue;
+                    float x = (0.5f + 0.5f * p.x / p.w) * wide, down = (0.5f - 0.5f * p.y / p.w) * high, broad = 1.15f * tree.Reach[i] * unit / p.w + 8;
+                    if (Mathf.Abs(down - y) > crownHigh / 2 + 0.4f * broad || x - broad > right || x + broad < right - crownWide) continue;
+                    right = Mathf.Min(right, x - broad);
+                }
+            }
+
+            return off.x + Mathf.Max(right - first, -150);
+        }
+
+        /// <summary>The three places that draw most among those their work and outputs reach.</summary>
+        void Places(PersonSelf s)
+        {
+            PersonFieldLayer field = PersonFieldLayer.Now;
+            for (int i = 0; i < 3; i++)
+            {
+                PersonNet.Centre c = field?.Draws(i);
+                // upright a light stands close to the left of it: a long name in two lines
+                placeText[i] = c == null ? null : (PersonRoot.Upright ? Wrapped(c.name, 14) : c.name) + Small + Grows(c);
+            }
+
+            placeWide = placeText[0] != null ? Broad(placeText[0], 15 * larger) : 0;
+        }
+
+        public override void Tick(GraphContext ctx, CameraRig rig)
+        {
+            if (Now == null) return;
+            bool on = PersonRoot.Stage.gameObject.activeSelf && !PersonRoot.Leaving && PersonState.Self != null;
+            Take(on);
+            if (!on)
+            {
+                if (!open) return;
+                open = false;
+                foreach (LabelSpec l in all) l.Hidden = true;
+                labels.MarkDirty();
+                said = -1;
+                return;
+            }
+
+            open = true;
+            if (larger != PersonRoot.Larger)
+            {
+                larger = PersonRoot.Larger;
+                PersonRoot.Size(labels, all, sizes);
+            }
+
+            PersonSelf s = PersonState.Self;
+            PersonFieldLayer field = PersonFieldLayer.Now;
+            PersonCast cast = PersonCast.Now;
+            bool alone = PersonState.Beside == null, tall = PersonRoot.Upright, calm = !PersonState.Choosing;
+            if (own != null) own.Questions = s.Asleep && !s.Owns ? s.You ? NightsMine : Nights : !alone ? Both : s.Share < 0.05 ? s.You ? LittleMine : Little : s.You ? MuchMine : Much;
+            if (said != PersonState.Version || saidLives != (field?.Version ?? 0) || saidTall != tall)
+            {
+                said = PersonState.Version;
+                saidLives = field?.Version ?? 0;
+                saidTall = tall;
+                Write(s, tall);
+                Places(s);
+            }
+
+            dirty = false;
+            Lens door = FrontierState.Lens;
+            bool first = door == Lens.People && alone && PersonRoot.Near < 0.35f && calm, power = door == Lens.Power && calm && alone, ahead = door == Lens.Future && calm && alone,
+                inside = (door == Lens.Money || door == Lens.People && PersonRoot.Near > 0.6f) && calm && alone, words = PersonRoot.Since > 3.0f, later = PersonRoot.Since > 5.0f, asleep = s.Asleep && !s.Owns, owns = s.Owns;
+            float wide = PersonLaw.Breadth(s.Flows), bankAt = wide / 2, high = PersonLaw.Tall - PersonLaw.Belt, column = -(bankAt + (cast != null && cast.Queue ? 1.02f : 0.75f) + 0.35f * Mathf.Clamp01(wide - 2.4f));
+            // the river of a giant's owner is broader than the picture: their words stand in a column at the left edge
+            bool far = owns && wide > 3.3f && !tall;
+            // whoever owns stands beside their river: what is over a head is over theirs
+            float dry = owns ? -(bankAt + 0.5f) : 0;
+            // on a screen held upright the panel of the viewer's own numbers takes the lower half: only what changes with them is said
+            bool aside = tall && PersonRoot.Aside > 0.5f;
+
+            // pulled far from what they are, their moat is another one; asleep they have none
+            bool wears = words && power && alone && !asleep && Mathf.Abs(s.Rarer) < 0.5f, alike = words && power && alone && like != null;
+            // how much stays, what wears that down and whom they are like now stand under each other at one edge: beside the river, on a tall screen at the right
+            float under = -24, top = Head + (owns ? 13 : 24);
+            if (power && !tall)
+            {
+                Vector2 p = PersonRoot.Seen(new Vector3(column, 0, 1.9f));
+                under = Mathf.Max(p.x, 24 + Mathf.Max(stayWide, Mathf.Max(wears ? wearWide : 0, alike ? compareWide : 0)));
+                top = Mathf.Max(150, p.y - stayHigh / 2);
+                float all = stayHigh + (wears ? wearHigh + 14 : 0) + (alike ? compareHigh + 14 : 0);
+                // beside the owner of a giant all is full: there they stand at the other edge; over any other owner they end before the ring round the head
+                if (far) (under, top) = (PersonRoot.Width - 130, 290);
+                else if (owns && cast != null) top = Mathf.Min(top, PersonRoot.Seen(cast.Two[0].Body.At(PersonJoint.Top)).y - 28 - all);
+            }
+            else if (power && owns) under = 24; // upright whoever owns stands at the left, and whoever pays at the right
+
+            Who(s, cast, words && (first || ahead && !owns) && !tall && !asleep && !far, high);
+            Stay(s, words && (first || power || inside), first, power, far, tall, asleep, bankAt, power ? PersonRoot.Spot(under, top + stayHigh / 2) : inside && !tall && cast != null ? Hand(cast, owns) : default);
+            Put(thing, words && first && owns && s.Work.id != "giant-founder" && !aside, s.You ? "What you own" : "What they own", Below(PersonRiver.Catch, 0.24f, 118), Vector2.zero);
+            Put(two[0].Run, words && first && !tall && !owns, runText, PersonRoot.Within(new Vector3(-(bankAt + 0.34f), 0, -0.2f), runWide, 0.5f), Vector2.zero);
+            Vector3 crown = PersonRoot.Crown() != null && ChainGpu.Now != null ? PersonRoot.OnStage(ChainGpu.Now.At[PersonRoot.Crown().Index]) : PersonRiverLayer.Dark;
+            // on a tall screen the path over the picture names it as well: what they put out goes first
+            two[0].Crown.Priority = tall ? 5.5f : 6;
+            bool names = words && first && !aside && (!tall || crownName != null && !(owns && wide > 3.3f));
+            float leaves = PersonRoot.Crown() != null && ChainGpu.Now != null ? ChainGpu.Now.Reach[PersonRoot.Crown().Index] * PersonRoot.Scale * PersonRoot.PixelsPerMetre(crown) / LabelSystem.UiScale : 0;
+            Vector2 apart = PersonRoot.Crown() == null ? new Vector2(62, 62) : Under(crown, tall ? new Vector2(-30, 14) : new Vector2(-Mathf.Max(36, leaves + 7), 42));
+            if (names && !tall && PersonRoot.Crown() != null)
+            {
+                float to = Leafless(PersonRoot.Seen(crown), apart) - apart.x;
+                aloof = two[0].Crown.Hidden ? to : Mathf.Lerp(aloof, to, 1 - Mathf.Exp(-4 * GraphTime.Delta));
+                apart.x += aloof;
+            }
+
+            Put(two[0].Crown, names, tall ? crownName : crownText, crown, apart);
+            Vector2 end = names ? PersonRoot.Seen(crown) + new Vector2(apart.x, -apart.y) : default;
+            source = names ? new Rect(end.x - crownWide, end.y - crownHigh / 2, crownWide, crownHigh) : default;
+            Put(past, words && inside, pastText, PersonRoot.Spot(24, tall ? Head + 22 + pastHigh / 2 : 340), Vector2.zero);
+            bool kid = s.Does[PersonState.Net.Out("kin-care").Index] && alone;
+            Side(child, owns && !tall || tall ? TextAlignmentOptions.Right : TextAlignmentOptions.Left);
+            Vector3 beside = owns ? new Vector3(-(bankAt + 1.86f), 0, 0.45f) : new Vector3(bankAt + 1.02f + 0.12f * Mathf.Max(0, wide - 2), -0.30f, 2.3f);
+            bool there = words && first && kid && cast != null && cast.Child > 0.5f;
+            if (tall)
+            {
+                // under its feet, and never over the edge of the picture; beside a broad river it stands outside of it
+                Vector2 feet = PersonRoot.Seen(new Vector3(bankAt + 0.28f, -PersonLaw.Belt, 2.2f));
+                there &= feet.x < PersonRoot.Width - 12;
+                beside = PersonRoot.Spot(Mathf.Min(feet.x + 62, PersonRoot.Width - 24), feet.y + 46);
+            }
+
+            Put(child, there, ChildText, beside, tall ? Vector2.zero : new Vector2(owns ? -4 : 4, 0));
+            // upright they come in at the left edge: their name stands over them there
+            Put(causes, words && first && s.Work.Person && !owns && !asleep && !aside, tall ? s.You ? "What made\nyou" : "What made\nthem" : s.You ? CausesMine : Causes, tall ? PersonRoot.Spot(24, PersonRoot.Seen(new Vector3(-1.19f, 0.53f, 1.05f)).y - 80) : new Vector3(-2.43f, 0.22f, 0.92f), Vector2.zero);
+            Side(may, aside ? TextAlignmentOptions.Right : tall ? TextAlignmentOptions.Left : TextAlignmentOptions.Center);
+            bool say = later && (first || ahead) && mayText != null;
+            Vector3 over = default;
+            if (!say) this.beside = 0;
+            else if (tall) over = aside ? PersonRoot.Spot(-24, 612) : ahead ? PersonRoot.Spot(300, Foot - mayHigh / 2) : PersonRoot.Spot(Clear(s, asleep ? 24 : 210, Head + 48, mayWide, mayHigh, false), Head + 48);
+            else
+            {
+                // over the lives themselves, and beside every light that stands there
+                Vector2 p = PersonRoot.Seen(ahead ? new Vector3(dry, 1.86f, 2.95f) : new Vector3(0.75f + dry, 1.75f, 2.4f));
+                float y = p.y - (far ? 34 : 0);
+                over = PersonRoot.Spot(Clear(s, p.x - mayWide / 2, y, mayWide, mayHigh, ahead) + mayWide / 2, y);
+            }
+
+            Put(may, say, mayText, over, Vector2.zero);
+            // the one the river rises from, and those who could stand here as well
+            bool asked = words && power && alone && cast != null && !aside;
+            // upright the path stands right over them: beside the head there is room
+            Side(payer, tall ? TextAlignmentOptions.Left : TextAlignmentOptions.Center);
+            Put(payer, asked && (!tall || s.River <= 0.45f), payerText, new Vector3(tall ? 0.16f : 0, tall ? 0.74f : s.River > 0.45f ? 0.98f : 0.90f, PersonRiver.Source), new Vector2(0, tall ? 0 : 12));
+            // they stand one behind the other, so there is dark only beside the first; upright that is the edge of the picture
+            Side(queue, tall ? TextAlignmentOptions.Center : TextAlignmentOptions.Right);
+            bool waits = asked && cast.Queue && !s.Pulled && !asleep && !owns;
+            // upright a broad river fills the picture: those who wait beside it stand outside, and nothing is said of them
+            if (tall && waits) waits = PersonRoot.Seen(cast.Last).x > 24;
+            Put(queue, waits, queueText, !waits ? default : tall ? PersonRoot.Within(cast.Last, Broad(queueText ?? "", 15 * larger), 0.5f) : cast.Next + new Vector3(-0.16f, 0, 0), new Vector2(tall ? 0 : -6, tall ? 14 : 0));
+            Side(wear, tall && owns ? TextAlignmentOptions.Left : TextAlignmentOptions.Right);
+            Put(wear, wears, wearText, wears ? PersonRoot.Spot(under, top + stayHigh + 14 + wearHigh / 2) : default, Vector2.zero);
+            Side(compare, !alone ? TextAlignmentOptions.Center : tall && owns ? TextAlignmentOptions.Left : TextAlignmentOptions.Right);
+            Put(compare, alone ? alike : words && calm && door != Lens.Future, compareText, alone ? PersonRoot.Spot(under, top + stayHigh + 14 + (wears ? wearHigh + 14 : 0) + compareHigh / 2) : new Vector3(tall ? 0 : PersonRoot.Between, -0.42f, -0.75f), Vector2.zero);
+            Outputs(s, field, first && later, ahead && later, tall, bankAt);
+            // of two only the one who stands nearer has a year written, the one their words speak of
+            PersonCast.One near = !alone && calm && words && door == Lens.Future && cast?.Two[1].Self != null && cast.Two[1].There > 0.6f ? cast.Two[1] : null;
+            for (int i = 0; i < 3; i++)
+            {
+                // each year stands where its line of points ends, on the near bank
+                float a = PersonLaw.Ahead(i == 0 ? 5 : i == 1 ? 10 : 20);
+                Side(years[i], tall ? TextAlignmentOptions.Center : TextAlignmentOptions.Left);
+                Vector3 ends = near == null ? new Vector3(bankAt + Past, 0.02f, 0.16f + a) : new Vector3(PersonFieldLayer.Bank(near), 0.02f, near.Up.At(PersonJoint.Front).z + a);
+                if (tall) ends = Year(i, ends);
+                Put(years[i], ahead && words || near != null && i == 1, YearText[i], ends, tall ? Vector2.zero : new Vector2(2, -4));
+                // a place that grows has its name beside its crown, on the side away from the trunk; low on the near side the river stands before it
+                ChainNet.Node at = field?.Place(i);
+                bool named = at != null && ahead && later && (!tall || i == 0) && ChainGpu.Now != null;
+                Vector3 stands = named ? PersonRoot.OnStage(ChainGpu.Now.At[at.Index]) : default;
+                Vector2 seen = named ? PersonRoot.Seen(stands) : default, from = named ? PersonRoot.Seen(crown) : default;
+                bool right = named && !tall && seen.x > PersonRoot.Seen(PersonRoot.OnStage(Vector3.zero)).x;
+                named &= right || seen.y < from.y + 78;
+                if (named) Side(places[i], right ? TextAlignmentOptions.Left : TextAlignmentOptions.Right);
+                float broad = named ? ChainGpu.Now.Reach[at.Index] * PersonRoot.Scale * PersonRoot.PixelsPerMetre(stands) / LabelSystem.UiScale : 0;
+                Vector2 off = right ? new Vector2(broad + 10, 0) : new Vector2(Mathf.Min(-broad - 10, seen.y > from.y - 12 ? from.x - 60 - seen.x : 0), 0);
+                if (named && tall)
+                {
+                    // upright what they put out has its names beside the crowns: the name stands under its crown there
+                    stands = PersonRoot.Spot(Mathf.Min(seen.x + placeWide / 2, PersonRoot.Width - 24), Mathf.Max(seen.y + broad + 32, 396));
+                    off = Vector2.zero;
+                }
+
+                Put(places[i], named, placeText[i], stands, off);
+            }
+
+            for (int i = 0; i < 2; i++) Pair(i, cast, !alone && calm && words, tall, door);
+            if (dirty) labels.MarkDirty();
+            Hush(GraphTime.Delta);
+        }
+
+        /// <summary>
+        /// On a screen held upright the three lines end close to each other and close to the edge: twenty years are written over the end of their
+        /// line, ten under theirs, and five under theirs and to the left of the ten.
+        /// </summary>
+        Vector3 Year(int i, Vector3 ends)
+        {
+            Vector2 p = PersonRoot.Seen(ends);
+            float wide = Broad(YearText[1], 14 * larger), last = PersonRoot.Width - 24 - wide / 2, x = Mathf.Min(p.x, last);
+            if (i == 2 && PersonCast.Now != null && PersonCast.Now.Child > 0.5f) x = Mathf.Min(x, PersonRoot.Seen(PersonCast.Now.Small).x - 26 - wide / 2);
+            if (i == 0) x = Mathf.Min(p.x - 26, Mathf.Min(PersonRoot.Seen(new Vector3(ends.x, ends.y, 0.16f + PersonLaw.Ahead(10))).x, last) - wide - 16);
+            return PersonRoot.Spot(x, p.y + (i == 2 ? -16 : 13));
+        }
+
+        // ---------------------------------------------------------------- what lies behind words
+
+        const int Hushed = 20;
+
+        readonly List<(LabelSpec spec, Rect letters, float em)> standing = new List<(LabelSpec, Rect, float)>();
+        readonly LabelSpec[] over = new LabelSpec[Hushed];
+        readonly Vector4[] behind = new Vector4[Hushed];
+        readonly float[] hush = new float[Hushed];
+        static readonly int WordsId = Shader.PropertyToID("_PnWords"), HushId = Shader.PropertyToID("_PnHush");
+
+        /// <summary>Tells the shaders where words stand on the picture: grains and strands behind them give less light, so that one can read.</summary>
+        void Hush(float dt)
+        {
+            standing.Clear();
+            labels.Shown(standing);
+            Camera cam = GraphRoot.Instance.Rig.Cam;
+            float w = Mathf.Max(1, cam.pixelWidth), h = Mathf.Max(1, cam.pixelHeight);
+            for (int i = 0; i < Hushed; i++) hush[i] = Mathf.Max(0, hush[i] - dt / 0.4f);
+            foreach ((LabelSpec spec, Rect r, float _) in standing)
+            {
+                if (r.width < 4 || !all.Contains(spec) && !PersonSeen.Says(spec)) continue;
+                int at = Array.IndexOf(over, spec);
+                for (int i = 0; at < 0 && i < Hushed; i++)
+                {
+                    if (hush[i] > 0) continue;
+                    over[at = i] = spec;
+                }
+
+                if (at < 0) continue;
+                hush[at] = Mathf.Min(1, hush[at] + 2 * dt / 0.4f);
+                behind[at] = new Vector4(r.center.x / w, r.center.y / h, 0.5f * r.width / w, 0.5f * r.height / h);
+            }
+
+            Shader.SetGlobalVectorArray(WordsId, behind);
+            Shader.SetGlobalFloatArray(HushId, hush);
+        }
+
+        const string ChildText = "A child" + Small + "never paid,\nreaches furthest", Causes = "What made them" + Small + "luck, schooling, genes,\nparents, birthplace", CausesMine = "What made you" + Small + "luck, schooling, genes,\nparents, birthplace";
+
+        /// <summary>Who they are: beside the head, where the dark is.</summary>
+        void Who(PersonSelf s, PersonCast cast, bool on, float high)
+        {
+            LabelSpec l = two[0].Who;
+            Vector3 at = new Vector3(-0.115f, high - 0.02f, 0);
+            if (s.Owns && cast?.Two[0].Self != null)
+            {
+                // whoever owns stands at the left of the picture, with what made them coming in there: the name is over all that
+                at = cast.Two[0].Body.At(PersonJoint.Top) + new Vector3(-0.06f, 0.25f, 0);
+            }
+
+            Side(l, TextAlignmentOptions.Right);
+            Put(l, on, whoText, at, new Vector2(-10, 0));
+        }
+
+        /// <summary>Right beside the right hand, clear of the cup round its wrist, or beside the thing they own.</summary>
+        Vector3 Hand(PersonCast cast, bool owns)
+        {
+            bool cup = cast.Moat.Stands(0);
+            Vector3 at = owns ? cast.Two[0].Shift + PersonRiver.Catch : cup ? cast.Moat.Rim(0, 1) : cast.Mine.On > 0.5f ? cast.Mine.Out(1, new Vector3(0, -0.006f, -0.082f)) : cast.Two[0].Up.At(PersonJoint.RightWrist);
+            float broad = cup ? cast.Moat.Breadth(0, owns ? 0 : 1) : owns ? PersonWheel.Radius : 0.045f;
+            Vector2 p = PersonRoot.Seen(at);
+            return PersonRoot.Spot(Mathf.Min(p.x + broad * PersonRoot.PixelsPerMetre(at) / LabelSystem.UiScale + 20, PersonRoot.Width - stayWide - 24), p.y);
+        }
+
+        /// <summary>Under a round thing of the stage, for words so wide.</summary>
+        static Vector3 Below(Vector3 at, float radius, float wide)
+        {
+            Vector2 p = PersonRoot.Seen(at);
+            return PersonRoot.Spot(Mathf.Clamp(p.x, wide / 2 + 24, PersonRoot.Width - wide / 2 - 24), p.y + radius * PersonRoot.PixelsPerMetre(at) / LabelSystem.UiScale + 14);
+        }
+
+        /// <summary>Where the words about the river stand on the picture, units from the left and the top.</summary>
+        Rect source;
+
+        /// <summary>How much stays, and what keeps others from their place: on the near bank, beside the handles, or beside the hand.</summary>
+        void Stay(PersonSelf s, bool on, bool first, bool power, bool far, bool tall, bool asleep, float bankAt, Vector3 column)
+        {
+            LabelSpec l = two[0].Stay;
+            Side(l, power && !(tall && s.Owns) ? TextAlignmentOptions.Right : TextAlignmentOptions.Left);
+            Vector3 at = power ? column : tall ? PersonRoot.Aside > 0.5f ? PersonRoot.Spot(24, 612) : PersonRoot.Spot(s.Owns ? 304 : first ? Mathf.Min(PersonRoot.Seen(new Vector3(bankAt + 0.16f, 0, 0.05f)).x, PersonRoot.Width - stayWide - 20) : 84, Foot - stayHigh / 2)
+                : far && first ? PersonRoot.Spot(24, 330) : !first ? PersonRoot.Aside > 0.5f || far ? PersonRoot.Spot(24, 340 + pastHigh / 2 + 20 + stayHigh / 2) : column
+                : asleep ? new Vector3(bankAt + 0.36f, 0.56f, 0.40f) : PersonRoot.Within(new Vector3(bankAt + 0.16f, 0, 0.05f), stayWide);
+            Put(l, on, stayText, at, Vector2.zero);
+        }
+
+        /// <summary>Whether what somebody does stands over the water at the first glance: of an owner only what the river pays them for, and on a tall screen nothing.</summary>
+        internal static bool Lit(string output, PersonSelf s) => !s.Owns || !PersonRoot.Upright && (output != "capital" || s.Work.First == "capital");
+
+        /// <summary>What they put out: what they do is named; once one asks what may come only their work and the three things that would change most, with what they pay; the rest when the pointer is near.</summary>
+        void Outputs(PersonSelf s, PersonFieldLayer field, bool first, bool ahead, bool tall, float bankAt)
+        {
+            for (int i = 0; i < outs.Length; i++)
+            {
+                string id = PersonState.Net.Outputs[i].id;
+                bool kin = id == "kin-care", does = s.Does[i], near = i == PersonHandles.Over || i == PersonState.Touched, shown = ahead && (near || field != null && field.Moves(i) || id == s.Work.First) || first && does && !kin && Lit(id, s);
+                LabelSpec l = outs[i];
+                l.Color = does || near ? Name : Quiet;
+                l.Priority = near ? 9 : does ? 6 : 4;
+                l.SizePx = (ahead ? 15 : 14) * larger;
+                // a child stands there itself: its words are beside it
+                bool there = kin && does;
+                Vector3 at = there ? new Vector3(bankAt + (tall ? 0.28f : 0.36f), tall ? -0.55f : -0.42f, 2.2f) : Light(i);
+                float across = tall && shown ? PersonRoot.Seen(at).x / PersonRoot.Width + ((leaning & 1 << i) != 0 ? 0.05f : 0) : 0.45f;
+                bool left = there || across > 0.62f || across > 0.32f && PersonLaw.Left(id) || (beside & 1 << i) != 0 || shown && first && Touches(PersonRoot.Seen(at), Broad(outName[i], l.SizePx), (leaning & 1 << i) != 0 ? 24 : 10);
+                leaning = left ? leaning | 1 << i : leaning & ~(1 << i);
+                if (shown) Side(l, left ? TextAlignmentOptions.Right : TextAlignmentOptions.Left);
+                Put(l, shown, near || kin || !does ? outText[i] : outName[i], at, new Vector2(there && tall ? -50 : left ? -14 : 14, 0));
+            }
+        }
+
+        /// <summary>Whether a name right of its light would come so near to the words about the river.</summary>
+        bool Touches(Vector2 light, float broad, float keep) => source.width > 0 && light.x + 14 + broad + keep > source.xMin && light.x < source.xMax + keep && Mathf.Abs(light.y - source.center.y) < source.height / 2 + 9 + keep;
+
+        /// <summary>Each of two has their words over the head, above those who wait there; beside golden points they stand to the left of them.</summary>
+        void Pair(int i, PersonCast cast, bool on, bool tall, Lens door)
+        {
+            bool ahead = door == Lens.Future;
+            string text = ahead ? twoMay[i] : twoText[i];
+            PersonCast.One o = cast?.Two[i], other = cast?.Two[1 - i];
+            bool there = on && o?.Self != null && other?.Self != null && o.There > 0.6f;
+            int points = there ? PersonLaw.Points(o.Self.Keeps) : 0;
+            float ring = points >= 60 ? 0.22f + 0.40f * Mathf.Log10(1 + points) / Mathf.Log10((float)PersonLaw.MostPoints) : 0;
+            Vector3 top = there ? o.Body.At(PersonJoint.Top) : default;
+            float broad = there ? Broad(text, 18 * larger) : 0;
+            LabelSpec l = i == 0 ? two[1].Who : two[1].Stay, p = i == 0 ? two[1].Run : two[1].Crown;
+            l.SizePx = 18 * larger;
+            bool beads = there && points > 0 && ring <= 0 && !ahead;
+            // a few points rise at the right of the head: the words end before them
+            Vector3 over = PersonRoot.Within(top + new Vector3(beads ? 0.16f : 0, 0.12f, 0), broad, beads ? 1 : 0.5f);
+            // on a tall screen the word of the night lies between their head and their words
+            float half = there ? High(text, 18 * larger) / 2 : 0, up = Mathf.Max(62, half + (tall && door == Lens.Power && there && (PersonState.Held ?? PersonState.Self) == o.Self ? 48 : 0));
+            if (there && cast.Queue && cast.Line == i)
+            {
+                Vector2 p0 = PersonRoot.Seen(over);
+                float least = p0.y;
+                for (int k = 0; k < PersonCast.Waiting; k++)
+                {
+                    if (!cast.Waits(k, out Vector3 head)) continue;
+                    Vector2 h = PersonRoot.Seen(head);
+                    if (Mathf.Abs(h.x - p0.x + (beads ? broad / 2 : 0)) < broad / 2 + 26) least = Mathf.Min(least, h.y);
+                }
+
+                if (least < p0.y) up = Mathf.Max(up, p0.y - least + 12 + half);
+            }
+
+            Vector3 stands = over;
+            Vector2 off = new Vector2(0, up);
+            float under = 0;
+            bool right = false;
+            if (ring > 0)
+            {
+                // beside a ring on the side away from the other one, while there is room for the words; on a tall screen, over it
+                stands = top + new Vector3(0, tall ? 1.15f + 0.5f * ring : 1.15f, 0);
+                if (tall) (stands, off) = (PersonRoot.Within(stands, broad, 0.5f), new Vector2(0, half + 10));
+                else
+                {
+                    float round = 1.1f * ring * PersonRoot.PixelsPerMetre(stands) / LabelSystem.UiScale + 16, x = PersonRoot.Seen(stands).x, room = (i == 0 ? x : PersonRoot.Width - x) - round - broad;
+                    outside[i] = room > (outside[i] ? 8 : 40);
+                    right = outside[i] == (i == 1);
+                    off = new Vector2(right ? round : -round, 0);
+                    under = half + 12 + High(pointText[i] ?? "", 15 * larger) / 2;
+                }
+            }
+
+            Side(l, right ? TextAlignmentOptions.Left : ring > 0 && !tall || beads ? TextAlignmentOptions.Right : TextAlignmentOptions.Center);
+            Side(p, right ? TextAlignmentOptions.Left : TextAlignmentOptions.Right);
+            Put(l, there, text, stands, off);
+            Put(p, there && ring > 0 && !ahead && !tall, pointText[i], stands, off - new Vector2(0, under));
+        }
+
+        /// <summary>The words of each of two stand on the side of their ring that is away from the other one.</summary>
+        readonly bool[] outside = { true, true };
+
+        static readonly string[] YearText = { "5 years", "10 years", "20 years" };
+
+        void OnDestroy()
+        {
+            if (Now == this) Now = null;
+        }
+    }
+}

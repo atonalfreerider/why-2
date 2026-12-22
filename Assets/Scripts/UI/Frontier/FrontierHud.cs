@@ -37,6 +37,8 @@ namespace Why.UI
         UiFade fade, shadeFade;
         FrontierReadout readout;
         FrontierLensBar lenses;
+        FrontierLeverRow levers;
+        float taken;
         FrontierModeBar modes;
         FrontierYearBar years;
         FrontierCardPanel card;
@@ -60,6 +62,7 @@ namespace Why.UI
             card = new FrontierCardPanel(content);
             readout = new FrontierReadout(content, shade, root);
             lenses = new FrontierLensBar(content, shade);
+            levers = new FrontierLeverRow(content);
             modes = new FrontierModeBar(content);
             years = new FrontierYearBar(content);
             search = new FrontierSearch(content);
@@ -133,11 +136,12 @@ namespace Why.UI
             // on the frame the screen changes the canvas still has its old size; its scaler's new one is known
             Vector2 size = canvasRect.rect.size;
             if (layoutVersion != ScreenLayout.Version) Layout(size = UiFactory.CanvasSize);
-            else if (size != laidOut) Layout(size);
+            else if (size != laidOut || taken != levers.Takes) Layout(size);
 
             FrontierPlaces.Arrive();
             Camera cam = root.Rig.Cam;
             readout.Tick(dt, card.Title);
+            levers.Tick(dt);
             lenses.Tick(dt);
             modes.Tick(dt);
             years.Tick(dt, card.Edge);
@@ -155,12 +159,14 @@ namespace Why.UI
             layoutVersion = ScreenLayout.Version;
             bool portrait = ScreenLayout.IsPortrait;
             HudKit.SafeInsets(UiFactory.CanvasScale, out float bottom, out float top);
-            readout.Layout(size, portrait, top, bottom);
+            taken = levers.Takes;
+            readout.Layout(size, portrait, top, bottom + taken);
             lenses.Layout(size, portrait, bottom);
+            levers.Layout(size, portrait, bottom);
             modes.Layout(size, portrait, top);
             years.Layout(size, portrait, bottom);
             search.Layout(size, portrait, top);
-            card.Layout(size, portrait, bottom);
+            card.Layout(size, portrait, bottom + taken);
         }
     }
 
@@ -548,6 +554,11 @@ namespace Why.UI
         bool pointing;
         Vector2 size;
 
+        /// <summary>Where the name begins and where it ends below, canvas units: what is said of the thing goes under it.</summary>
+        internal static float Left { get; private set; }
+
+        internal static float Foot { get; private set; }
+
         public FrontierPointerName(Transform parent)
         {
             holder = UiFactory.Rect(FrontierUi.Sheet(parent, "Pointer"), "Name");
@@ -566,7 +577,9 @@ namespace Why.UI
         {
             FrontierLand land = FrontierRoot.Land;
             bool counted = !ground && over.Kind == "zone" && over.Zone >= 0;
-            int here = counted ? Mathf.RoundToInt(FrontierState.Year) : int.MinValue;
+            // under the question of power a land's share of it, under the others its people
+            bool power = counted && FrontierState.Lens == Why.Frontier.Lens.Power && FrontierRoot.Measure != Measure.People;
+            int here = !counted ? int.MinValue : power ? PowerWords.Key(over.Zone, true, false, 0) + 2 * FrontierState.YearOf(FrontierState.Year) : FrontierState.YearOf(FrontierState.Year);
             double dollars = 0;
             if (ground)
             {
@@ -581,11 +594,11 @@ namespace Why.UI
             zone = over.Zone;
             owned = here;
             if (ground) name.text = (dollars < 0 ? "people here owe \u2248" : "people here own \u2248") + FrontierLaw.Money(Math.Abs(dollars), 2);
-            else if (counted) name.text = shownName + ", " + FrontierReadout.Crowd(land, zone, FrontierState.Year);
+            else if (counted) name.text = power ? PowerWords.Pointed(zone) : shownName + ", " + FrontierReadout.Crowd(land, zone, FrontierState.Year);
             else if (kind == "person" && zone >= 0) name.text = shownName + ", " + land.Zones[zone].name;
             else if (over.Data is FrontierSky.Star star) name.text = shownName + " " + FrontierLaw.Short(star.Millions * 1e6, 3);
             else if (over.Data is FrontierSky.Owner owner) name.text = shownName + " " + FrontierLaw.Money(owner.Billions * 1e9, 3);
-            else name.text = shownName;
+            else name.text = shownName + ChainMoat.Beside(over);
             size = HudKit.Measure(name, name.text);
         }
 
@@ -598,15 +611,24 @@ namespace Why.UI
             bool ground = over != null && over.Kind == "zone" && reach >= Reach.Land && focus >= 0 && FrontierRoot.Land.Tiles[focus].Zone == over.Zone;
             // what is picked already has its card
             bool known = over != null && !ground && picked != null && over.Kind == picked.Kind && over.Name == picked.Name && over.Zone == picked.Zone && reach < Reach.City;
-            bool show = over != null && !known && !FrontierSky.Named(over) && !string.IsNullOrEmpty(over.Name) && !PointerInput.Pressed;
+            bool show = over != null && !known && !FrontierSky.Named(over) && over.Named?.Invoke() != true && !string.IsNullOrEmpty(over.Name) && !PointerInput.Pressed;
             fade.Show(show);
             if (show) Name(over, ground);
             Point(over != null && !PointerInput.Pressed || FrontierUi.Pointed > 0);
             fade.Tick(dt);
             if (fade.Alpha <= 0) return;
             Vector2 at = PointerInput.Position / Mathf.Max(scale, 1e-4f);
-            float x = at.x + 20 + size.x > right - HudKit.Gap ? at.x - 14 - size.x : at.x + 20;
-            holder.Place(Vector2.zero, new Vector2(0, 0.5f), new Vector2(Mathf.Round(x), Mathf.Round(at.y + 4)), size);
+            float x = at.x + 20 + size.x > right - HudKit.Gap ? at.x - 14 - size.x : at.x + 20, up = 4;
+            if (x < HudKit.Gap)
+            {
+                // no room on either side (a window held upright): over the pointer, as far to the left as it takes
+                x = Mathf.Max(HudKit.Gap, Mathf.Min(at.x + 20, right - HudKit.Gap - size.x));
+                up = 26;
+            }
+
+            Left = Mathf.Round(x);
+            Foot = Mathf.Round(at.y + up - 11);
+            holder.Place(Vector2.zero, new Vector2(0, 0.5f), new Vector2(Left, Mathf.Round(at.y + up)), size);
         }
 
         /// <summary>The interface is away: the system's own arrow again.</summary>

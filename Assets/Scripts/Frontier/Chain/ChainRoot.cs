@@ -18,16 +18,10 @@ namespace Why.Frontier
         /// <summary>How much of the chain is there, 0 to 1: the map gives way to it and it gives way to the map.</summary>
         public static float Shown { get; private set; }
 
-        /// <summary>From the lowest step of work to the highest there ever is, on a wide screen.</summary>
-        internal const float HighWide = 5.2f;
-
-        /// <summary>The same for the screen there is: on one held upright as high as fills the free part of it when the width does.</summary>
-        public static float High { get; private set; } = HighWide;
-
         /// <summary>Half the width and the whole height of the stage, for the screen's shape.</summary>
-        public static float HalfWidth => Upright ? 3.3f : 6.9f;
+        public static float HalfWidth => Upright ? 3.45f : 5.8f;
 
-        public static float Height => High + (Upright ? 2.6f : 2.4f);
+        public static float Height => Upright ? 10.4f : 7.4f;
 
         /// <summary>The screen is higher than wide: fewer things side by side, more above each other.</summary>
         public static bool Upright { get; private set; }
@@ -50,7 +44,7 @@ namespace Why.Frontier
         static readonly Vector3 Place = new Vector3(5.9f, 0f, -11.85f);
 
         /// <summary>Degrees the first view looks down.</summary>
-        public const float Pitch = 23f;
+        public const float Pitch = 5f;
 
         /// <summary>What the interface leaves free of the screen, from its lower left corner: the mode's words and the lens bar stay clear.</summary>
         public static Rect Free => Upright ? new Rect(0.03f, 0.235f, 0.94f, 0.565f) : new Rect(0.03f, 0.125f, 0.94f, 0.845f);
@@ -69,11 +63,31 @@ namespace Why.Frontier
             {
                 if (value == turned || Transform == null) return;
                 turned = value;
-                Transform.localRotation = Quaternion.Euler(0, value, 0);
+                if (Back <= 0) Transform.localRotation = Quaternion.Euler(0, value, 0);
             }
         }
 
         static float turned;
+
+        /// <summary>How far the stage has drawn back behind something that stands before it, 0 to 1 (<see cref="Behind"/>).</summary>
+        public static float Back { get; private set; }
+
+        /// <summary>
+        /// Draws the whole stage back behind something that is looked at from close by: where it stands then (in the space it hangs in), its
+        /// size and turn there, how far it has gone, 0 to 1, and how bright it still is. It has to be said again every frame; 0 puts it back.
+        /// </summary>
+        public static void Behind(Vector3 place, float size, Quaternion turn, float much, float light = 1)
+        {
+            if (Transform == null) return;
+            Back = much;
+            Transform.localPosition = Vector3.Lerp(Place, place, much);
+            Transform.localScale = Vector3.one * Mathf.Pow(Mathf.Max(1e-4f, size), much);
+            Transform.localRotation = Quaternion.Slerp(Quaternion.Euler(0, turned, 0), turn, much);
+            Shader.SetGlobalFloat(AwayId, much <= 0 ? 0 : 1 - light);
+            Shader.SetGlobalFloat(SmallId, 1 - Mathf.Pow(Mathf.Clamp(size, 1e-4f, 1), much));
+        }
+
+        static readonly int AwayId = Shader.PropertyToID("_ChAway"), SmallId = Shader.PropertyToID("_ChSmall");
 
         internal static void Create(Transform graph)
         {
@@ -82,7 +96,9 @@ namespace Why.Frontier
             go.transform.localPosition = Place;
             go.SetActive(false);
             Transform = go.transform;
-            Shown = turned = 0;
+            Shown = turned = Back = 0;
+            Shader.SetGlobalFloat(AwayId, 0);
+            Shader.SetGlobalFloat(SmallId, 0);
             FrontierMode.Opening[(int)Mode.Why] = Opening;
             Shape();
         }
@@ -92,13 +108,9 @@ namespace Why.Frontier
             float aspect = ScreenLayout.Aspect;
             if (Mathf.Abs(aspect - shape) < 0.01f) return false;
             shape = aspect;
-            bool upright = aspect < 0.95f, other = upright != Upright;
+            bool upright = aspect < 0.95f;
+            if (upright != Upright) Version++;
             Upright = upright;
-            float free = Free.height / (Free.width * Mathf.Max(0.2f, aspect));
-            float high = upright ? Mathf.Round(5 * Mathf.Clamp((7.2f * free - 4.4f) / 0.94f, HighWide, 7.6f)) / 5 : HighWide;
-            other |= high != High;
-            High = high;
-            if (other) Version++;
             return true;
         }
 
@@ -174,18 +186,18 @@ namespace Why.Frontier
             Shown = FrontierRoot.Open * FrontierMode.Shown(Mode.Why);
             bool on = Shown > 0.002f;
             if (Transform.gameObject.activeSelf != on) Transform.gameObject.SetActive(on);
-            if (Shape() && FrontierMode.Now == Mode.Why && FrontierRoot.Here) rig.FlyTo(Opening(), 0.8f);
+            if (Shape() && FrontierMode.Now == Mode.Why && FrontierRoot.Here && Back <= 0) rig.FlyTo(Opening(), 0.8f);
             Focus = ToChain(rig.Pose.Target);
             Distance = Mathf.Max(1e-4f, rig.Pose.Distance);
-            PixelsAtOne = rig.Cam != null ? rig.Cam.pixelHeight / (2 * Mathf.Tan(rig.Cam.fieldOfView * Mathf.Deg2Rad * 0.5f)) : 1300;
+            PixelsAtOne = (rig.Cam != null ? rig.Cam.pixelHeight / (2 * Mathf.Tan(rig.Cam.fieldOfView * Mathf.Deg2Rad * 0.5f)) : 1300) * Transform.localScale.x;
         }
 
         internal static void Clear() => Transform = null;
     }
 
     /// <summary>
-    /// The shape the chain is given: where each node stands, how far it reaches, and what it is made of. One form is in use;
-    /// names, picks, cards, the shock and the way from the map to the chain are the same for all (<see cref="ChainLayer"/>).
+    /// The shape the chain is given: where each node stands, how far it reaches, and the ways between them. One form is in use;
+    /// names, picks, cards, the ring, the shock and the way from the map to the chain are the same for all and ask it. Main thread.
     /// </summary>
     public abstract class ChainForm : GraphLayer
     {
@@ -195,39 +207,78 @@ namespace Why.Frontier
         public static ChainForm Now { get; internal set; }
 
         /// <summary>
-        /// Where the middle of a node stands, in chain space, in the year shown: asked only of nodes that are <see cref="ChainNet.Node.Here"/>,
-        /// and again when <see cref="ChainRoot.Version"/> changes. <see cref="ChainLayer"/> glides them there from where they stood in the
-        /// year before; those that are gone sink into the floor. Draw them where the shaders' table says they are (WhyChain.hlsl).
+        /// A body on the stage: the middle of what it is, half its breadth and half its height; where its wood meets and how thick that
+        /// is; how large one leaf and how broad one fibre of it is.
         /// </summary>
-        public abstract Vector3 Stand(ChainNet.Node node);
-
-        /// <summary>How far it reaches from there, in chain units: what a pointer hits and what a name stands clear of.</summary>
-        public abstract float Reach(ChainNet.Node node);
-
-        /// <summary>
-        /// The way a stream takes from who pays (0) to who is paid (1), in chain space; null draws none. The default is a fall:
-        /// out over the edge, then down.
-        /// </summary>
-        public virtual Vector3 Way(ChainNet.Link link, float t)
+        public struct Body
         {
-            Vector3 a = Stand(link.To), b = Stand(link.From);
-            float out01 = 1 - (1 - t) * (1 - t);
-            return new Vector3(Mathf.Lerp(a.x, b.x, out01), Mathf.Lerp(a.y, b.y, t * t), Mathf.Lerp(a.z, b.z, out01));
+            public Vector3 At, Foot;
+            public float Broad, Tall, Knot, Leaf, Fibre;
+
+            public static Body Mix(in Body a, in Body b, float t) => new Body
+            {
+                At = Vector3.LerpUnclamped(a.At, b.At, t), Foot = Vector3.LerpUnclamped(a.Foot, b.Foot, t),
+                Broad = Mathf.LerpUnclamped(a.Broad, b.Broad, t), Tall = Mathf.LerpUnclamped(a.Tall, b.Tall, t), Knot = Mathf.LerpUnclamped(a.Knot, b.Knot, t),
+                Leaf = Mathf.LerpUnclamped(a.Leaf, b.Leaf, t), Fibre = Mathf.LerpUnclamped(a.Fibre, b.Fibre, t)
+            };
         }
 
-        /// <summary>All of a stream's way at once, <see cref="ChainGpu.WaySteps"/> places; null: asked place by place (<see cref="Way"/>).</summary>
-        public virtual Vector3[] WayOf(ChainNet.Link link) => null;
+        /// <summary>
+        /// Where a node stands, in chain space, in the year shown: asked only of nodes that are <see cref="ChainNet.Node.Here"/>, and again
+        /// when <see cref="ChainRoot.Version"/> changes. <see cref="ChainLayer"/> glides them there from where they stood; those that are
+        /// gone sink into the ground. Draw them where the shaders' table says they are (WhyChain.hlsl).
+        /// </summary>
+        public abstract Body Of(ChainNet.Node node);
+
+        public Vector3 Stand(ChainNet.Node node) => Of(node).At;
+
+        /// <summary>How far it reaches to the sides, in chain units: what a pointer hits and what a name stands clear of.</summary>
+        public float Reach(ChainNet.Node node) => Of(node).Broad;
+
+        /// <summary>A stream's way from who pays (first) to who is paid (last), <see cref="ChainGpu.WaySteps"/> places in chain space; null: it has none.</summary>
+        public abstract Vector3[] WayOf(ChainNet.Link link);
+
+        /// <summary>How thick what carries it is, half across; 0: nothing is drawn there.</summary>
+        public virtual float Thick(ChainNet.Link link) => 0;
+
+        /// <summary>What its wood is made of: matter, life, knowledge, adding up to 1.</summary>
+        public virtual Vector4 Made(ChainNet.Link link) => new Vector4(link.From.works[0], link.From.works[1], link.From.works[2], 0);
+
+        /// <summary>How many lights, or leaves, a node has, how many of them are gold, how bright they are, and 1 if it stands in the ground.</summary>
+        public virtual Vector4 Leaves(ChainNet.Node node) => new Vector4((float)node.Size, (float)node.gold, 1, 0);
 
         /// <summary>How bright a node, and a stream, is at the first glance, when nothing is picked, 0 to 1.</summary>
         public virtual float Quiet(ChainNet.Node node) => 1;
 
         public virtual float Quiet(ChainNet.Link link) => 1;
 
-        /// <summary>The one way from the peak to the ground that is lit at the first glance, the highest link first.</summary>
+        /// <summary>The one way from the peak to the ground that tells the story at the first glance: its links, the highest first, and the nodes on it from the peak down.</summary>
         public virtual IReadOnlyList<ChainNet.Link> Stair => Array.Empty<ChainNet.Link>();
+
+        public virtual IReadOnlyList<int> Steps => Array.Empty<int>();
+
+        /// <summary>The node that stands highest and is hardest to go round on the way down, or -1.</summary>
+        public virtual int Peak => -1;
+
+        /// <summary>It can be seen from there: nothing stands before it.</summary>
+        public virtual bool Seen(ChainNet.Node node, Vector3 eye) => true;
+
+        /// <summary>What is picked is laid out anew, with room for each: nothing of it hides anything else.</summary>
+        public virtual bool Regrows => false;
+
+        /// <summary>It is still working out where what is picked shall stand.</summary>
+        public virtual bool Busy => false;
 
         /// <summary>It can be seen from the front, and, where it must have <paramref name="room"/>, it stands apart from the stair.</summary>
         public virtual bool Clear(ChainNet.Node node, bool room) => true;
+
+        /// <summary>The middle of the ring of those who own it all, over everything, and its radius.</summary>
+        public virtual Vector3 Crown => new Vector3(0, ChainRoot.Height, 0);
+
+        public virtual float RingRadius => 2;
+
+        /// <summary>The height of the ground.</summary>
+        public virtual float Ground => 0;
 
         /// <summary>Places on the outside of the form: the first view holds them all.</summary>
         public virtual void Corners(bool upright, List<Vector3> into) { }
@@ -235,7 +286,7 @@ namespace Why.Frontier
         /// <summary>How important a node's name is at the first glance: the shared names show the first dozen, and more on the way in.</summary>
         public virtual float Weight(ChainNet.Node node) => Mathf.Sqrt((float)Math.Max(0, node.Size)) * (1 + 2 * node.gate);
 
-        /// <summary>What one grain, or size, stands for: a line at the foot of the screen.</summary>
+        /// <summary>What one light, or size, stands for: a line at the foot of the screen.</summary>
         public virtual string Light => "The larger, the more money a year";
     }
 }

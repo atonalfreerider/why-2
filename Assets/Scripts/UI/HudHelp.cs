@@ -6,8 +6,9 @@ using UnityEngine.UI;
 namespace Why.UI
 {
     /// <summary>
-    /// The controls sheet (H or ?): a centered panel of columns over a dimmed backdrop (two in the universe,
-    /// three in the economy, whose third lists its views); on a portrait screen the columns stack into one.
+    /// The controls sheet (H or ?): a centered panel of columns over a dimmed backdrop (three in the universe, whose
+    /// third is about the present, and three in the economy, whose third lists its views); on a portrait screen the
+    /// columns stack into one, which is moved with the wheel or a finger.
     /// Views are listed from the preset catalog, so new presets appear automatically: the universe's numbered
     /// ones (its time track names them all), and every one of the economy's, by chapter (most have no key, so the
     /// sheet is where a viewer learns they exist). Closes with H, ?, Esc or a click outside.
@@ -23,10 +24,13 @@ namespace Why.UI
         const float SectionGap = 16f;
 
         readonly UiFade fade;
-        readonly RectTransform panel, leftColumn, rightColumn, viewsColumn;
+        readonly RectTransform panel, window, content, leftColumn, rightColumn, thirdColumn;
+        readonly ScrollRect scroll;
         readonly TextMeshProUGUI hint;
         readonly Vector2 hintSize;
-        readonly float columnsTop, leftHeight, rightHeight, viewsHeight;
+        readonly float columnsTop, leftHeight, rightHeight, thirdHeight;
+        Vector2 canvas;
+        bool upright;
 
         /// <summary>The least letters of the sheet: its headings and the way out.</summary>
         static float Small => GraphScene.IsEconomy || GraphScene.IsPersonal ? HudKit.SizeSmall : HudKit.SizeBody;
@@ -63,14 +67,25 @@ namespace Why.UI
             hintSize = HudKit.FitText(hint);
 
             columnsTop = PanelPad + titleSize.y + 18;
+            window = UiFactory.Rect(panel, "Window");
+            window.gameObject.AddComponent<RectMask2D>();
+            window.gameObject.AddComponent<Image>().color = Color.clear; // so that wheel and finger move the sheet between its lines too
+            content = UiFactory.Rect(window, "Content");
+            scroll = window.gameObject.AddComponent<ScrollRect>();
+            scroll.viewport = window;
+            scroll.content = content;
+            scroll.horizontal = false;
+            scroll.scrollSensitivity = 40;
+            scroll.movementType = ScrollRect.MovementType.Clamped;
             leftColumn = ColumnRect("LeftColumn");
             rightColumn = ColumnRect("RightColumn");
             var navigate = Section("Navigate", new[]
             {
-                Row("Right drag", "orbit"),
-                Row("Middle drag", "pan"),
-                Row("Shift + left drag", "pan"),
-                Row("Scroll", "zoom toward the cursor"),
+                Row("Drag", GraphScene.IsEconomy || GraphScene.IsPersonal ? "pull what is under the cursor along"
+                    : "pull the clock and the lands along; the tree and the river of forecasts turn"),
+                Row("Right drag", "turn the view, higher or lower"),
+                Row("Shift + drag", "slide the view sideways, up or down (or the middle button)"),
+                Row("Scroll", "go to what is under the cursor, and back"),
                 Row("W A S D   Q E", "move"),
                 Row("+   -", "zoom in / out"),
                 Row("Tab", GraphScene.IsEconomy || GraphScene.IsPersonal ? "back to the universe (or use the bottom bar)"
@@ -79,19 +94,16 @@ namespace Why.UI
             if (GraphScene.IsEconomy)
             {
                 // the economy's 22 views need a column of their own to read at full size
-                viewsColumn = ColumnRect("ViewsColumn");
+                thirdColumn = ColumnRect("ViewsColumn");
                 leftHeight = Column(leftColumn, new[] { navigate, EconomyGuide() });
-                viewsHeight = Column(viewsColumn, EconomyViewSections());
+                thirdHeight = Column(thirdColumn, EconomyViewSections());
             }
+            else if (GraphScene.IsPersonal) leftHeight = Column(leftColumn, new[] { navigate, Section("Views", ViewRows()) });
             else
             {
-                var views = Section("Views", ViewRows());
-                leftHeight = Column(leftColumn, GraphScene.IsPersonal ? new[] { navigate, views } : new[] { navigate, views, Section("Space inside space (red)", new[]
-                {
-                    Row("A shell", "space up to one size; each new one opens inside a larger one, from all we can see down to you"),
-                    Row("Swings out", "our own zooming in: tenfold every 7 degrees of the clock until the Earth forms, then every 17"),
-                    Row("Grows", "space itself: 1,100 times since the first light, now a tenth more every 1.4 billion years"),
-                }) });
+                leftHeight = Column(leftColumn, new[] { navigate, Section("Views", ViewRows()) });
+                thirdColumn = ColumnRect("PresentColumn");
+                thirdHeight = Column(thirdColumn, PresentSections());
             }
 
             rightHeight = Column(rightColumn, GraphScene.IsEconomy ? EconomySections() : GraphScene.IsPersonal ? PersonalSections() : new[]
@@ -104,7 +116,7 @@ namespace Why.UI
                 }),
                 Section("Guide and details", new[]
                 {
-                    Row("T", "guided tour: Space or Right next, Left back, P pause, Esc exit; it ends by continuing into the economy"),
+                    Row("T", "guided tour: Space or Right next, Left back, P pause, Esc exit; it ends in the present"),
                     Row("M", "in the tour: mute / unmute the spoken narration"),
                     Row("F", "show / hide the people alive at the moment you are looking at; a click on one, or on a famous name, follows that life"),
                     Row("Hover a label", "what it is, when, and why it matters"),
@@ -116,16 +128,11 @@ namespace Why.UI
                     Row("G", "scale probe: point at the red layer to read metres from us and metres per unit"),
                     Row("F3", "frame rate and build stats"),
                 }),
-                Section("In the present", new[]
+                Section("Space inside space (red)", new[]
                 {
-                    Row("Space", "the next of its three questions: where, why, what next"),
-                    Row("T", "show me around, in ten short stops"),
-                    Row("1 – 5", "one subject each: people, money, power, attention, future"),
-                    Row("Drag the ring", "the sea rises to an amount of money: whoever is still dry owns more"),
-                    Row("Place me", "where you stand; then pull the ring to where you want to stand"),
-                    Row("Click", "who or what it is; click twice to go there"),
-                    Row("/", "find a land, a city, a company, a name"),
-                    Row("0", "all the lands"),
+                    Row("A shell", "space up to one size; each new one opens inside a larger one, from all we can see down to you"),
+                    Row("Swings out", "our own zooming in: tenfold every 7 degrees of the clock until the Earth forms, then every 17"),
+                    Row("Grows", "space itself: 1,100 times since the first light, now a tenth more every 1.4 billion years"),
                 }),
             });
 
@@ -133,6 +140,43 @@ namespace Why.UI
 
             // created last: a hidden fade deactivates the sheet, and text must be measured while active
             fade = new UiFade(root.gameObject, 0, 7f, true);
+        }
+
+        /// <summary>The third column of the universe: the present and its three ways to see.</summary>
+        static (string heading, (string key, string action)[] rows)[] PresentSections()
+        {
+            return new[]
+            {
+                Section("In the present", new[]
+                {
+                    Row("Space", "the next way to see it: where, why, what next"),
+                    Row("T", "show me around, in thirteen short stops"),
+                    Row("1 – 5", "one question each: people, money, power, attention, future"),
+                    Row("Click", "who or what it is; twice to go there"),
+                    Row("Esc", "let go of it; with nothing picked, the whole of it again"),
+                    Row("/", "find a land, a trade, a company, a name"),
+                    Row("Place me", "where you stand, and the ways up from there"),
+                    Row("0", "from the start"),
+                }),
+                Section("Where: the lands", new[]
+                {
+                    Row("As large as", "their share of the world's power; under Power also by one lever alone, or by their people"),
+                    Row("Drag the ring", "the sea rises to an amount of money: whoever is still dry owns more"),
+                    Row("The years", "1980 to today, then as many futures as grains"),
+                }),
+                Section("Why: the tree", new[]
+                {
+                    Row("What if it stops?", "pick anything, take it away and see what falls, month by month"),
+                    Row("L", "the laws of competition, one after another"),
+                    Row("W", "what pushes the field now, one force after another"),
+                    Row("The golden ring", "who owns and who steers"),
+                    Row("The years", "the same tree in 1900, 1929, 1955, 1980, 2000 and 2015"),
+                }),
+                Section("What next: the river of forecasts", new[]
+                {
+                    Row("Drag the light", "back to any year: what one would have said then, and what came"),
+                }),
+            };
         }
 
         /// <summary>The right column of the personal life-story scene.</summary>
@@ -247,48 +291,74 @@ namespace Why.UI
             }
         }
 
-        public void Show(bool show) => fade.Show(show);
+        public void Show(bool show)
+        {
+            if (show && !fade.Shown)
+            {
+                // on a narrow screen what belongs to the picture one comes from is read first
+                Layout(canvas, upright);
+                content.anchoredPosition = Vector2.zero;
+            }
 
-        public void Toggle() => fade.Show(!fade.Shown);
+            fade.Show(show);
+        }
+
+        public void Toggle() => Show(!fade.Shown);
 
         public void Tick(float dt) => fade.Tick(dt);
 
         /// <summary>
-        /// Two columns side by side, or on a portrait screen one above the other; the sheet shrinks to fit a
-        /// canvas that is too short for it.
+        /// Its columns side by side, shrunk to fit a canvas that is too short for them; or on a portrait screen one above the
+        /// other at full size, as much of them as the screen holds.
         /// </summary>
         public void Layout(Vector2 canvasSize, bool portrait)
         {
-            float width, height;
+            (canvas, upright) = (canvasSize, portrait);
+            float width, tall, fit;
             if (portrait)
             {
-                leftColumn.anchoredPosition = new Vector2(PanelPad, -columnsTop);
-                rightColumn.anchoredPosition = new Vector2(PanelPad, -(columnsTop + leftHeight));
-                // a phone's sheet stacks its columns: the views' list would shrink it past reading, and the bar lists them
-                if (viewsColumn != null) viewsColumn.gameObject.SetActive(false);
-                width = ColumnWidth + 2 * PanelPad;
-                height = columnsTop + leftHeight + rightHeight + PanelPad - SectionGap;
+                // the views' list of the economy would be long, and its bar lists them
+                bool third = thirdColumn != null && !GraphScene.IsEconomy, first = third && Hud.FrontierShown;
+                if (thirdColumn != null) thirdColumn.gameObject.SetActive(third);
+                float y = 0;
+                if (first) Next(thirdColumn, thirdHeight);
+                Next(leftColumn, leftHeight);
+                Next(rightColumn, rightHeight);
+                if (third && !first) Next(thirdColumn, thirdHeight);
+                tall = y - SectionGap;
+                width = ColumnWidth;
+                fit = Mathf.Min(1f, (canvasSize.x - 2 * HudKit.Gap) / (width + 2 * PanelPad));
+
+                void Next(RectTransform column, float height)
+                {
+                    column.anchoredPosition = new Vector2(0, -y);
+                    y += height;
+                }
             }
             else
             {
-                int columns = viewsColumn != null ? 3 : 2;
-                if (viewsColumn != null) viewsColumn.gameObject.SetActive(true);
-                leftColumn.anchoredPosition = new Vector2(PanelPad, -columnsTop);
-                rightColumn.anchoredPosition = new Vector2(PanelPad + ColumnWidth + ColumnGap, -columnsTop);
-                if (viewsColumn != null) viewsColumn.anchoredPosition = new Vector2(PanelPad + 2 * (ColumnWidth + ColumnGap), -columnsTop);
-                width = columns * ColumnWidth + (columns - 1) * ColumnGap + 2 * PanelPad;
-                height = columnsTop + Mathf.Max(leftHeight, Mathf.Max(rightHeight, viewsHeight)) + PanelPad - SectionGap;
+                int columns = thirdColumn != null ? 3 : 2;
+                if (thirdColumn != null) thirdColumn.gameObject.SetActive(true);
+                leftColumn.anchoredPosition = Vector2.zero;
+                rightColumn.anchoredPosition = new Vector2(ColumnWidth + ColumnGap, 0);
+                if (thirdColumn != null) thirdColumn.anchoredPosition = new Vector2(2 * (ColumnWidth + ColumnGap), 0);
+                width = columns * ColumnWidth + (columns - 1) * ColumnGap;
+                tall = Mathf.Max(leftHeight, Mathf.Max(rightHeight, thirdHeight)) - SectionGap;
+                fit = Mathf.Min(1f, (canvasSize.x - 2 * HudKit.Gap) / (width + 2 * PanelPad), (canvasSize.y - 2 * HudKit.Gap) / (columnsTop + tall + PanelPad));
             }
 
-            panel.Place(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(width, height));
-            HudKit.PlaceTopLeft(hint.rectTransform, width - PanelPad - hintSize.x, PanelPad, hintSize);
-            float fit = Mathf.Min(1f, (canvasSize.x - 2 * HudKit.Gap) / width, (canvasSize.y - 2 * HudKit.Gap) / height);
+            float seen = Mathf.Min(tall, (canvasSize.y - 2 * HudKit.Gap) / fit - columnsTop - PanelPad);
+            HudKit.PlaceTopLeft(window, PanelPad, columnsTop, new Vector2(width, seen));
+            HudKit.PlaceTopLeft(content, 0, 0, new Vector2(width, tall));
+            scroll.vertical = seen < tall - 1;
+            panel.Place(new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(width + 2 * PanelPad, columnsTop + seen + PanelPad));
+            HudKit.PlaceTopLeft(hint.rectTransform, width + PanelPad - hintSize.x, PanelPad, hintSize);
             panel.localScale = new Vector3(fit, fit, 1);
         }
 
         RectTransform ColumnRect(string name)
         {
-            RectTransform rt = UiFactory.Rect(panel, name);
+            RectTransform rt = UiFactory.Rect(content, name);
             HudKit.PlaceTopLeft(rt, 0, 0, new Vector2(ColumnWidth, 0));
             return rt;
         }
@@ -319,7 +389,7 @@ namespace Why.UI
             List<(string, string)> rows = new List<(string, string)>();
             foreach ((int order, int index, string key, string title) in numbered) rows.Add((key, title));
             rows.Add(("Time track", "every view: click a name, a mark or a moment on the line, or drag along it"));
-            rows.Add(("At the frontier", "1 to 5 are its own; the other numbers still lead back"));
+            rows.Add(("In the present", "1 to 5 are its own questions; the other numbers still lead back"));
             return rows.ToArray();
         }
 

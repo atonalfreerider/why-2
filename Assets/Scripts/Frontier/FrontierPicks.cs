@@ -25,6 +25,9 @@ namespace Why.Frontier
         /// <summary>What the pointer is over, or null.</summary>
         public static Pick Hovered { get; internal set; }
 
+        /// <summary>While this is set only what it has added can be pointed at: the rest of the picture has stepped back.</summary>
+        internal static object Only;
+
         /// <summary>
         /// Adds something to point at: it reacts within <paramref name="radiusPx"/> pixels while the camera's distance is
         /// between <paramref name="from"/> and <paramref name="to"/>, <paramref name="when"/> (if given) holds and the present is
@@ -42,6 +45,7 @@ namespace Why.Frontier
         {
             groups.Clear();
             Hovered = null;
+            Only = null;
             FrontierSearchables.Reset();
         }
 
@@ -52,6 +56,7 @@ namespace Why.Frontier
             Pick found = null;
             foreach (List<Spot> spots in groups.Values)
             {
+                if (Only != null && (!groups.TryGetValue(Only, out List<Spot> its) || its != spots)) continue;
                 foreach (Spot s in spots)
                 {
                     if (s.Mode != FrontierMode.Now || d < s.From || d >= s.To || s.When != null && !s.When()) continue;
@@ -132,14 +137,14 @@ namespace Why.Frontier
 
         void Update()
         {
-            if (root == null || !root.IsLoaded || !FrontierRoot.Ready || FrontierRoot.Open < 0.6f || FrontierMode.Shown(FrontierMode.Now) < 0.6f || root.TourActive)
+            if (root == null || !root.IsLoaded || !FrontierRoot.Ready || FrontierRoot.Open < 0.6f || (FrontierRoot.Here ? FrontierMode.Shown(FrontierMode.Now) : FrontierRoot.Presence) < 0.6f || root.TourActive)
             {
                 FrontierPicks.Hovered = null;
                 return;
             }
 
             Keyboard kb = Keyboard.current;
-            if (kb != null && kb.escapeKey.wasPressedThisFrame && !HudKit.TypingInField()) FrontierState.Picked = null;
+            if (kb != null && kb.escapeKey.wasPressedThisFrame && !HudKit.TypingInField() && !ChainScene.Leave()) FrontierState.Picked = null;
             Mouse mouse = Mouse.current;
             if (mouse == null || CameraRig.InputLocked)
             {
@@ -161,14 +166,23 @@ namespace Why.Frontier
             if (overUi || (at - pressed).magnitude > 6f * LabelSystem.UiScale || root.Labels.Hovered != null && root.Labels.Hovered.OnClick != null) return;
             if (!FrontierRoot.Here)
             {
-                if (root.Labels.Hovered == null && Under(at) is Pick land) FrontierState.Picked = land;
+                if (root.Labels.Hovered != null || !(Under(at) is Pick land)) return;
+                if (FrontierMode.Now == Mode.Where) FrontierState.Picked = land;
+                else root.Focus(FrontierRoot.View, 3f);
                 return;
             }
 
             Pick pick = FrontierPicks.Hovered;
+            if (pick == null && ChainScene.Now != Scene.Law && ChainScene.Leave()) return;
             bool twice = Time.unscaledTime - lastClick < 0.4f && pick != null && lastPick != null && pick.Kind == lastPick.Kind;
             lastClick = Time.unscaledTime;
             lastPick = pick;
+            if (pick?.Clicked != null)
+            {
+                pick.Clicked();
+                return;
+            }
+
             FrontierState.Picked = pick;
             if (twice) FrontierState.FlyTo(pick.World, Mathf.Max(rigClosest, FrontierRoot.Distance * (FrontierMode.Now == Mode.Where ? 0.3f : 0.45f)));
         }
@@ -180,7 +194,7 @@ namespace Why.Frontier
         {
             Camera cam = root.Rig.Cam;
             Pick near = FrontierPicks.Near(cam, screen);
-            if (near != null || FrontierMode.Now != Mode.Where) return near;
+            if (near != null || FrontierMode.Now != Mode.Where && FrontierRoot.Here) return near;
             Ray ray = cam.ScreenPointToRay(screen);
             Vector3? hit = root.Rig.Ground?.Invoke(ray);
             if (!hit.HasValue) return null;
@@ -204,7 +218,7 @@ namespace Why.Frontier
         static Pick Person(Camera cam, Vector2 screen, int tile, Vector2 m)
         {
             FrontierLand land = FrontierRoot.Land;
-            FrontierPerson.Cell(land, m, out int cx, out int cy);
+            FrontierPerson.Cell(land, tile, m, out int cx, out int cy);
             float best = 40f * LabelSystem.UiScale;
             int bx = 0, by = 0;
             bool found = false;

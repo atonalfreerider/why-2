@@ -9,11 +9,11 @@ namespace Why.Frontier
     {
         public int Tile;
 
-        /// <summary>Through the air to a company, not along the ground; and whether it touches the summit city.</summary>
+        /// <summary>From the summit to a company, not from the land to the summit; and whether it touches the summit city.</summary>
         public bool Air, Stem;
 
-        /// <summary>Through the air: what runs where it parts from a larger river, before the two divide.</summary>
-        public Vector2 Before;
+        /// <summary>The company whose gold it is; null for what people spend.</summary>
+        public string Of;
 
         /// <summary>u, v (2025 size) and the height in steps in 2025.</summary>
         public readonly List<Vector3> At = new List<Vector3>();
@@ -21,8 +21,14 @@ namespace Why.Frontier
         /// <summary>What runs through each place, as shares of all its tile's spending: toward a desire, away from a fear.</summary>
         public readonly List<Vector2> Flow = new List<Vector2>();
 
+        /// <summary>What it buys at each place, as shares of matter and of life; the rest is mind.</summary>
+        public readonly List<Vector2> Buys = new List<Vector2>();
+
         /// <summary>On the ground: the rank of the ground each place lies on, and how many steps it runs above it.</summary>
         public readonly List<Vector2> Bed = new List<Vector2>();
+
+        /// <summary>How many steps it leaps above that: what runs toward a desire goes in long arcs; and how far each arc is open there, 0 to 1.</summary>
+        public readonly List<Vector2> Leap = new List<Vector2>();
 
         /// <summary>On the ground: the cells its first places stand for; those after them run along the river it joins.</summary>
         public readonly List<int> Cells = new List<int>();
@@ -287,59 +293,99 @@ namespace Why.Frontier
             }
         }
 
-        /// <summary>One place a river through the air ends at: a company, and what reaches it.</summary>
+        /// <summary>One company a river from the summit ends at: where it floats, where its seat stands, what reaches it (toward a desire, away from a fear), and what it sells: the shares of matter and of life.</summary>
         public struct Mouth
         {
             public Vector3 At;
-            public Vector2 Flow;
+            public Vector2 Seat, Flow, Sells;
+        }
+
+        /// <summary>How high what is wanted leaps over the ground, against the length of a leap.</summary>
+        const float LeapHigh = 0.30f;
+
+        /// <summary>About how long a leap over the ground is, in world units.</summary>
+        const float LeapLong = 0.62f;
+
+        /// <summary>The net on which money finds its way from a summit to where several companies take it, and what each cell buys.</summary>
+        sealed class Fan
+        {
+            const int N = 96;
+            const float Margin = 0.12f;
+
+            public readonly Net Net;
+            public readonly int End;
+
+            /// <summary>Where the mouths are, by cell; and of what flows through a cell the shares of matter and life: of all the companies it leads to.</summary>
+            public readonly Dictionary<int, int> Mouths = new Dictionary<int, int>();
+
+            public readonly Dictionary<int, Vector2> Buys = new Dictionary<int, Vector2>();
+            readonly Vector2 corner;
+            readonly float cell;
+
+            /// <param name="to">Where a mouth is, and <paramref name="flow"/> what it takes.</param>
+            public Fan(int tile, Vector2 summit, List<Mouth> mouths, Func<Mouth, Vector2> to, Func<Mouth, float> flow)
+            {
+                Vector2 lo = summit, hi = summit;
+                foreach (Mouth m in mouths)
+                {
+                    lo = Vector2.Min(lo, to(m));
+                    hi = Vector2.Max(hi, to(m));
+                }
+
+                float side = Mathf.Max(hi.x - lo.x, hi.y - lo.y) + 2 * Margin;
+                cell = side / N;
+                corner = 0.5f * (lo + hi) - new Vector2(0.5f * side, 0.5f * side);
+                Net = new Net(N, cell);
+                for (int k = 0; k < N * N; k++)
+                {
+                    Vector2 at = Middle(k);
+                    Net.Hard[k] = Mathf.Exp(0.5f * Wave(at.x, at.y, 0.3f, (uint)tile + 90u));
+                }
+
+                End = Cell(summit);
+                for (int i = 0; i < mouths.Count; i++)
+                {
+                    int k = Cell(to(mouths[i]));
+                    Net.From[k] += new Vector2(flow(mouths[i]), 0);
+                    if (k != End) Mouths[k] = i;
+                }
+
+                Net.Run(End, 0.6f, 0.02f);
+                foreach (Mouth m in mouths)
+                    for (int k = Cell(to(m)); k >= 0; k = Net.Next[k])
+                    {
+                        Buys.TryGetValue(k, out Vector2 b);
+                        Buys[k] = b + flow(m) / Mathf.Max(Net.Flow[k].x, 1e-9f) * m.Sells;
+                    }
+            }
+
+            int Cell(Vector2 p) => Mathf.Clamp((int)((p.y - corner.y) / cell), 0, N - 1) * N + Mathf.Clamp((int)((p.x - corner.x) / cell), 0, N - 1);
+
+            public Vector2 Middle(int k) => corner + new Vector2(k % N + 0.5f, k / N + 0.5f) * cell;
         }
 
         /// <summary>
-        /// The rivers from a summit up to the companies of its tile, largest first, each from where it leaves a larger one: steep from the
-        /// ground, then level along the height at which the companies float. The flows of the mouths should add up to 1.
+        /// What is wanted rises from the summit in one great arc to the companies of its tile, each branch from where it leaves a larger one: steep
+        /// from the ground, then level along the height at which the companies float, and ever more open.
         /// </summary>
-        public static List<MoneyReach> Air(int tile, Vector3 summit, List<Mouth> mouths)
+        public static List<MoneyReach> Arcs(int tile, Vector3 summit, List<Mouth> mouths)
         {
             List<MoneyReach> reaches = new List<MoneyReach>();
             if (mouths.Count == 0) return reaches;
-            Vector2 lo = summit, hi = summit;
-            foreach (Mouth m in mouths)
-            {
-                lo = Vector2.Min(lo, m.At);
-                hi = Vector2.Max(hi, m.At);
-            }
-
-            const int n = 96;
-            const float margin = 0.12f;
-            float side = Mathf.Max(hi.x - lo.x, hi.y - lo.y) + 2 * margin, cell = side / n;
-            Vector2 corner = 0.5f * (lo + hi) - new Vector2(0.5f * side, 0.5f * side);
-            Net net = new Net(n, cell);
-            for (int k = 0; k < n * n; k++)
-            {
-                float u = corner.x + (k % n + 0.5f) * cell, v = corner.y + (k / n + 0.5f) * cell;
-                net.Hard[k] = Mathf.Exp(0.5f * Wave(u, v, 0.3f, (uint)tile + 90u));
-            }
-
-            int Cell(Vector2 p) => Mathf.Clamp((int)((p.y - corner.y) / cell), 0, n - 1) * n + Mathf.Clamp((int)((p.x - corner.x) / cell), 0, n - 1);
-            Dictionary<int, Vector3> ends = new Dictionary<int, Vector3>();
-            int end = Cell(summit);
-            foreach (Mouth m in mouths)
-            {
-                int k = Cell(m.At);
-                net.From[k] += m.Flow;
-                if (k != end) ends[k] = m.At;
-            }
-
-            net.Run(end, 0.6f, 0.02f);
+            Fan fan = new Fan(tile, summit, mouths, m => m.At, m => m.Flow.x);
             Dictionary<int, Vector3> bent = new Dictionary<int, Vector3>();
-            foreach (List<int> run in net.Runs(end, 1e-6f))
+            foreach (List<int> run in fan.Net.Runs(fan.End, 1e-6f))
             {
                 // money runs from the summit outward: the runs are found the other way round
                 run.Reverse();
-                MoneyReach r = new MoneyReach { Tile = tile, Air = true, Stem = run[0] == end, Before = net.Flow[run[0]] };
+                MoneyReach r = new MoneyReach { Tile = tile, Air = true, Stem = run[0] == fan.End };
                 List<Vector3> p = new List<Vector3>(run.Count);
                 foreach (int k in run)
-                    p.Add(bent.TryGetValue(k, out Vector3 q) ? q : k == end ? summit : ends.TryGetValue(k, out q) ? q : new Vector3(corner.x + (k % n + 0.5f) * cell, corner.y + (k / n + 0.5f) * cell, float.NaN));
+                {
+                    Vector2 at = fan.Middle(k);
+                    p.Add(bent.TryGetValue(k, out Vector3 q) ? q : k == fan.End ? summit : fan.Mouths.TryGetValue(k, out int m) ? mouths[m].At : new Vector3(at.x, at.y, float.NaN));
+                }
+
                 Vector3 from = p[0], to = p[p.Count - 1];
                 if (float.IsNaN(to.z)) continue;
                 float whole = 0, gone = 0;
@@ -354,17 +400,19 @@ namespace Why.Frontier
 
                 // the first cell of the stem climbs by itself: the ground is left straight up
                 if (r.Stem) p.InsertRange(1, Climb(p[0], p[1], 8));
-                Smooth(p, 6);
+                Smooth(p, 20);
                 int extra = p.Count - run.Count;
                 for (int i = 1; i < run.Count; i++)
                     if (!bent.ContainsKey(run[i])) bent[run[i]] = p[i + extra];
                 for (int i = 0; i < p.Count; i++)
                 {
+                    int k = run[Mathf.Max(i - extra, 1)];
                     r.At.Add(p[i]);
-                    r.Flow.Add(net.Flow[run[Mathf.Max(i - extra, i > 0 ? 1 : 0)]]);
+                    r.Flow.Add(new Vector2(fan.Net.Flow[k].x, 0));
+                    r.Buys.Add(fan.Buys.TryGetValue(k, out Vector2 b) ? b : Vector2.zero);
+                    r.Leap.Add(new Vector2(0, r.Stem ? Mathf.SmoothStep(0, 1, 2.5f * i / p.Count) : 1));
                 }
 
-                r.Flow[0] = r.Flow[1];
                 reaches.Add(r);
             }
 
@@ -378,6 +426,44 @@ namespace Why.Frontier
                 float x = (float)i / steps;
                 yield return new Vector3(Mathf.Lerp(a.x, b.x, x * x), Mathf.Lerp(a.y, b.y, x * x), Mathf.Lerp(a.z, b.z, x));
             }
+        }
+
+        /// <summary>
+        /// What is feared for keeps low: from the summit over the ground to the companies' seats, together as long as it can. Largest first,
+        /// each from where it leaves a larger one.
+        /// </summary>
+        /// <param name="rank">The land's rank at a place, and <paramref name="ground"/> the height of the ground at a rank, in steps.</param>
+        public static List<MoneyReach> Low(int tile, Vector2 summit, List<Mouth> mouths, Func<Vector2, float> rank, Func<float, float> ground)
+        {
+            const float over = 0.08f;
+            List<MoneyReach> reaches = new List<MoneyReach>();
+            if (mouths.Count == 0) return reaches;
+            Fan fan = new Fan(tile, summit, mouths, m => m.Seat, m => m.Flow.y);
+            Dictionary<int, Vector2> bent = new Dictionary<int, Vector2>();
+            foreach (List<int> run in fan.Net.Runs(fan.End, 1e-6f))
+            {
+                run.Reverse();
+                MoneyReach r = new MoneyReach { Tile = tile, Air = true, Stem = run[0] == fan.End };
+                List<Vector3> p = new List<Vector3>(run.Count);
+                foreach (int k in run) p.Add(bent.TryGetValue(k, out Vector2 q) ? q : k == fan.End ? summit : fan.Mouths.TryGetValue(k, out int m) ? mouths[m].Seat : fan.Middle(k));
+                Smooth(p, 14);
+                for (int i = 0; i < run.Count; i++)
+                {
+                    int k = run[Mathf.Max(i, 1)];
+                    // as high as the highest ground close by, so that no ridge cuts it
+                    float high = rank(p[i]);
+                    for (int side = 0; side < 8; side++) high = Mathf.Max(high, rank((Vector2)p[i] + 0.02f * new Vector2(Mathf.Cos(side * 0.7854f), Mathf.Sin(side * 0.7854f))));
+                    bent.TryAdd(run[i], p[i]);
+                    r.Bed.Add(new Vector2(high, over));
+                    r.At.Add(new Vector3(p[i].x, p[i].y, Mathf.Max(0, ground(high)) + over));
+                    r.Flow.Add(new Vector2(0, fan.Net.Flow[k].x));
+                    r.Buys.Add(fan.Buys.TryGetValue(k, out Vector2 b) ? b : Vector2.zero);
+                }
+
+                reaches.Add(r);
+            }
+
+            return reaches;
         }
 
         /// <summary>
@@ -411,7 +497,7 @@ namespace Why.Frontier
                     {
                         int k = j * n + i, from = row + j * each * land.Size + i * each;
                         Vector2 f = land.Field[from];
-                        float crest = land.Crest[from] / 128f - 1;
+                        float crest = land.Crest[2 * from] / 128f - 1;
                         float u = (i + 0.5f) * cell - t.half, v = (j + 0.5f) * cell - t.half;
                         // a wide unevenness of its own bends every way a little
                         float bend = Wave(u, v, 0.16f, seed) + 0.5f * Wave(u, v, 0.07f, seed + 1);
@@ -432,7 +518,7 @@ namespace Why.Frontier
                 for (int k = 0; k < net.From.Length; k++) net.From[k] /= all;
                 net.Run(end, 0.55f, 0.0002f);
                 ways[side] = net.Ways(t.half, 0.5f / Mathf.Max(1, inhabited));
-                reaches.AddRange(Reaches(net, end, least, tile, corner, top, (at, flow) => Bed(land, tile, at, flow), rank => land.Steps(t.Zone, FrontierLaw.GroundRank(rank))));
+                reaches.AddRange(Reaches(net, end, least, tile, corner, top, side == 0, (at, flow) => Bed(land, tile, at, flow), rank => land.Steps(t.Zone, FrontierLaw.GroundRank(rank))));
                 if (side == 0) Mark(net, taken, least);
             }
 
@@ -487,11 +573,14 @@ namespace Why.Frontier
         /// Runs of cells as smooth ways: a stream ends on the bent line of the river it joins, running along it for its last cells.
         /// Until they are done the third number of a place is the rank of the ground it lies on.
         /// </summary>
-        static List<MoneyReach> Reaches(Net net, int end, float least, int tile, Vector2 corner, Vector3 summit, Func<Vector2, float, float> bed, Func<float, float> steps)
+        /// <param name="leaps">Whether they go in leaps, as what is wanted does.</param>
+        static List<MoneyReach> Reaches(Net net, int end, float least, int tile, Vector2 corner, Vector3 summit, bool leaps, Func<Vector2, float, float> bed, Func<float, float> steps)
         {
             const int passes = 12, together = 4;
             List<MoneyReach> reaches = new List<MoneyReach>();
             Dictionary<int, Vector3> bent = new Dictionary<int, Vector3>();
+            Dictionary<int, Vector2> leapt = new Dictionary<int, Vector2>();
+            List<int> way = new List<int>();
             foreach (List<int> run in net.Runs(end, least))
             {
                 List<Vector3> p = new List<Vector3>(run.Count + together);
@@ -511,21 +600,25 @@ namespace Why.Frontier
                 // the last cells follow the larger river, so the two run together before they are one
                 int joins = run[run.Count - 1], along = net.Next[joins];
                 bool stream = bent.ContainsKey(joins);
+                way.Clear();
+                way.AddRange(run);
                 r.Flow[r.Flow.Count - 1] = r.Flow[r.Flow.Count - 2];
                 for (int s = 0; s < together && stream && along >= 0 && bent.TryGetValue(along, out Vector3 q); s++, along = net.Next[along])
                 {
                     p.Add(q);
+                    way.Add(along);
                     r.Flow.Add(r.Flow[r.Flow.Count - 1]);
                 }
 
                 Smooth(p, passes);
+                if (leaps) Leap(r, p, way, run.Count, leapt);
                 for (int i = 0; i < run.Count; i++)
                     if (!bent.ContainsKey(run[i])) bent[run[i]] = p[i];
                 for (int i = 0; i < p.Count; i++)
                 {
                     float over = Mathf.Lerp(0.07f, 0.13f, Large(r.Flow[i].x + r.Flow[i].y));
                     r.Bed.Add(new Vector2(p[i].z, over));
-                    r.At.Add(new Vector3(p[i].x, p[i].y, Mathf.Max(0, steps(p[i].z)) + over));
+                    r.At.Add(new Vector3(p[i].x, p[i].y, Mathf.Max(0, steps(p[i].z)) + over + (leaps ? r.Leap[i].x : 0)));
                 }
 
                 r.Cells.AddRange(run);
@@ -533,6 +626,44 @@ namespace Why.Frontier
             }
 
             return reaches;
+        }
+
+        /// <summary>
+        /// A river goes over its land in leaps from height to height, so that no valley pulls it down; the last one ends on the river it joins,
+        /// as high as that one is there, and goes on with it.
+        /// </summary>
+        /// <param name="p">Its places; their ranks rise to the line between the two heights a leap goes from and to.</param>
+        /// <param name="way">The cells of its places, the first <paramref name="own"/> its own.</param>
+        /// <param name="leapt">How high larger rivers leap over their cells; receives this one's.</param>
+        static void Leap(MoneyReach r, List<Vector3> p, List<int> way, int own, Dictionary<int, Vector2> leapt)
+        {
+            float[] gone = new float[p.Count];
+            for (int i = 1; i < p.Count; i++) gone[i] = gone[i - 1] + Vector2.Distance(p[i - 1], p[i]);
+            float length = Mathf.Max(gone[own - 1], 1e-4f);
+            int arcs = Mathf.Max(1, Mathf.RoundToInt(length / LeapLong));
+            leapt.TryGetValue(way[own - 1], out Vector2 joins);
+            for (int arc = 0, from = 0; arc < arcs; arc++)
+            {
+                // it comes down on the highest place about where its share of the way ends
+                int to = own - 1;
+                if (arc < arcs - 1)
+                    for (int i = from + 1, best = -1; i < own - 1; i++)
+                        if (Mathf.Abs(gone[i] * arcs / length - arc - 1) < 0.3f && (best < 0 || p[i].z > p[best].z)) to = best = i;
+                float span = Mathf.Max(gone[to] - gone[from], 1e-4f), a = p[from].z, b = p[to].z;
+                for (int i = arc == 0 ? from : from + 1; i <= to; i++)
+                {
+                    float k = (gone[i] - gone[from]) / span, open = 0.5f - 0.5f * Mathf.Cos(6.2832f * k);
+                    float high = LeapHigh * span / FrontierLaw.StepHeight * (0.8f + 0.2f * Large(r.Flow[i].x + r.Flow[i].y));
+                    Vector2 leap = new Vector2(high * open + (arc == arcs - 1 ? joins.x * Mathf.SmoothStep(0, 1, k) : 0), open);
+                    p[i] = new Vector3(p[i].x, p[i].y, Mathf.Max(p[i].z, Mathf.Lerp(a, b, k)));
+                    r.Leap.Add(leap);
+                    leapt.TryAdd(way[i], leap);
+                }
+
+                from = to;
+            }
+
+            for (int i = own; i < p.Count; i++) r.Leap.Add(leapt.TryGetValue(way[i], out Vector2 theirs) ? theirs : joins);
         }
     }
 }

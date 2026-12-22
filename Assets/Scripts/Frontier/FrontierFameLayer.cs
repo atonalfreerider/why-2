@@ -232,7 +232,7 @@ namespace Why.Frontier
             Vector2 sea = new Vector2(-2.28f, -2.18f) - land.Centre(tile);
             loud = new FrontierSky.Name(new LabelSpec
             {
-                Text = $"{sky.Stars.Count} people\nare watched by billions\n<size=76%><color=#{ColorUtility.ToHtmlStringRGB(FrontierLaw.Capital)}>{sky.Both} of them are billionaires</color></size>",
+                Text = $"{sky.Stars.Count} people\nare watched by billions\n<size=76%>{FrontierSky.Watchers}{sky.Both} of them are billionaires</color></size>",
                 Priority = 7, SizePx = 19, Color = FrontierLaw.Attention, OnClick = NextOfBoth
             }, tile, sea.x, sea.y, 0.1f, 0, FrontierSky.Open) { Centred = true, Room = 0.1f };
             FrontierLabels.Add(this, loud.Spec, tile, sea.x, sea.y, 0.1f, when: () => loud.Shown);
@@ -396,7 +396,7 @@ namespace Why.Frontier
                 Source = "Followers summed over Instagram, TikTok, YouTube and X, 2025; one person can count four times. Land and field judged by AI."
             };
             card.Row("Followers", FrontierLaw.Short(s.Millions * 1e6, 3), color: FrontierLaw.Attention)
-                .Row("Fortune", o != null ? FrontierLaw.Money(o.Billions * 1e9, 3) : "unknown", color: FrontierLaw.Capital)
+                .Row("Fortune", o != null ? FrontierLaw.In(FrontierLaw.Gilt, FrontierLaw.Money(o.Billions * 1e9, 3)) : "unknown", color: FrontierLaw.Capital)
                 .Row("Field", (s.FieldSure < 0.6f ? "≈ " : "") + sky.Fields[s.Field]);
             if (s.Born > 0) card.Row(s.Group > 0 ? "Since" : "Born", (s.BornAssumed > 0 ? "≈" : "") + s.Born);
             if (s.Friends.Count > 0) card.Row("Mutual follows", s.Friends.Count == 1 ? "1 other star" : $"{s.Friends.Count} other stars");

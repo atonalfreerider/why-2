@@ -48,10 +48,10 @@ namespace Why.Frontier
 
         static readonly Vector3[] Tall =
         {
-            new Vector3(-2.6f, 4.3f, 4.0f), new Vector3(2.6f, 3.9f, 4.5f), new Vector3(-1.3f, 6.4f, 6.0f), new Vector3(1.6f, 6.1f, 6.0f),
-            new Vector3(-0.2f, 3.5f, 7.0f), new Vector3(2.9f, 7.4f, 5.5f), new Vector3(-3.0f, 7.0f, 7.0f), new Vector3(0.3f, 7.9f, 7.0f),
-            new Vector3(-2.9f, 2.7f, 5.0f), new Vector3(2.7f, 2.3f, 3.6f), new Vector3(-0.9f, 4.9f, 8.0f), new Vector3(0.8f, 2.2f, 8.0f),
-            new Vector3(3.2f, 5.2f, 7.5f), new Vector3(-3.2f, 5.6f, 8.0f), new Vector3(1.3f, 4.8f, 9.0f), new Vector3(-1.6f, 8.3f, 9.0f)
+            new Vector3(-2.7f, 4.1f, 4.0f), new Vector3(2.7f, 3.8f, 4.5f), new Vector3(-1.4f, 5.8f, 6.0f), new Vector3(1.6f, 5.6f, 6.0f),
+            new Vector3(-0.3f, 3.4f, 7.0f), new Vector3(2.9f, 6.2f, 5.5f), new Vector3(-2.9f, 6.1f, 7.0f), new Vector3(0.2f, 6.4f, 7.0f),
+            new Vector3(-2.9f, 2.6f, 5.0f), new Vector3(2.8f, 2.3f, 3.6f), new Vector3(-0.9f, 4.6f, 8.0f), new Vector3(0.9f, 2.2f, 8.0f),
+            new Vector3(3.2f, 4.9f, 7.5f), new Vector3(-3.2f, 5.1f, 8.0f), new Vector3(1.4f, 4.4f, 9.0f), new Vector3(-1.7f, 2.9f, 9.0f)
         };
 
         static readonly int AtId = Shader.PropertyToID("_WdAt"), UpId = Shader.PropertyToID("_WdUp"), BaseId = Shader.PropertyToID("_WdBase"), ShowId = Shader.PropertyToID("_WdShow");
@@ -216,14 +216,15 @@ namespace Why.Frontier
                 at[k] = new Vector4(centre.x, centre.y, centre.z, broad * far);
                 // the stem is as thick as the wood of the Tree would be that carries so many leaves
                 up[k] = new Vector4(tall * far, leaf * 0.15f * Mathf.Sqrt(n) * far * 1.25f, stem, crown);
-                foot[k] = new Vector4(centre.x + (k % 3 - 1) * 0.22f * broad * far, ground - 0.25f, centre.z, spot.z);
+                // it stands where the eye sees the ground of the Tree, however far behind it is, so that one wood stands in one land
+                foot[k] = new Vector4(centre.x + (k % 3 - 1) * 0.22f * broad * far, eye.y + far * (ground - 0.1f - eye.y), centre.z, spot.z);
             }
 
             wood.enabled = light > 0.01f;
             paint.SetVectorArray(AtId, at);
             paint.SetVectorArray(UpId, up);
             paint.SetVectorArray(BaseId, foot);
-            paint.SetVector(ShowId, new Vector4(light, ground, 0, 0));
+            paint.SetVector(ShowId, new Vector4(light, 0, 0, 0));
             Name(rig, eye, u, open, ground);
         }
 

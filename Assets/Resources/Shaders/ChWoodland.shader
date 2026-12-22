@@ -28,7 +28,7 @@ Shader "Why/ChWoodland"
             float4 _WdAt[16];   // the middle of each crown, half its breadth
             float4 _WdUp[16];   // half its height, half the breadth of its stem at the ground, how far the stem has grown, how far the crown has opened
             float4 _WdBase[16]; // where its stem stands; how far behind the Tree it is
-            float4 _WdShow;     // how bright the wood is, the height of the ground
+            float4 _WdShow;     // how bright the wood is
 
             struct Attributes
             {
@@ -104,7 +104,7 @@ Shader "Why/ChWoodland"
                 // it sinks into the dark towards the sides and at its feet; farther back it is darker
                 float aside = abs(o.positionCS.x / max(o.positionCS.w, 1e-3));
                 float fade = (1 - 0.82 * smoothstep(0.55, 1.02, aside)) * (1 - 0.07 * max(0, base.w - 3.5));
-                if (stem) fade *= smoothstep(_WdShow.y - 0.35, _WdShow.y + 0.8, at.y);
+                if (stem) fade *= 0.15 + 0.85 * smoothstep(base.y, base.y + 1.6, at.y);
                 o.fade = fade * _WdShow.x * _ChShow.x * (1 - _ChAway);
                 // a light that goes through it from one face to the next: each lights as the last goes out
                 float way = frac((at.x * 0.9 + at.y * 0.4 - _ChShow.w * 0.9 + own * 1.4) / 14);

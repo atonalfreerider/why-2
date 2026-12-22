@@ -152,12 +152,13 @@ namespace Why.Frontier
         static float[] Table(ChainOwners o, ChainOwners today)
         {
             if (!o.Known) return null;
-            // from one year to another one must see the difference, which the root of a share all but hides: the foot of the flame and the
-            // thread are as much thicker or thinner than today as their share of all wealth is larger or smaller, not only its root
+            // from one year to another one must see the difference, which the root of a share all but hides: beside what it is within the
+            // year, the foot of the flame is thicker or thinner than today's as the share of the top hundredth is, and the thread as
+            // that of the poorer half
             float foot = 1, thread = 1;
             if (today.Known)
             {
-                foot = Mathf.Sqrt(o.Owned(0.01f) / Mathf.Max(1e-6f, today.Owned(0.01f)));
+                foot = o.Owned(0.01f) / Mathf.Max(1e-6f, today.Owned(0.01f));
                 thread = Mathf.Clamp(Mathf.Sqrt(Mathf.Max(0, 1 - o.Owned(0.5f)) / Mathf.Max(1e-6f, 1 - today.Owned(0.5f))), 0.55f, 1.8f);
             }
 
@@ -166,7 +167,7 @@ namespace Why.Frontier
             {
                 float at = i / (Steps - 1f);
                 float part = at * at * at;
-                table[Wide * i] = o.Thick(part) * Mathf.Lerp(foot, 1, Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.01f, 0.2f, part)))
+                table[Wide * i] = o.Thick(part) * Mathf.Lerp(foot, 1, Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.08f, 0.45f, part)))
                                   * Mathf.Lerp(1, thread, Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.35f, 0.6f, part)));
                 table[Wide * i + 1] = Mathf.Pow(o.Whose(Mathf.Lerp(o.Burning, 1, at)), 1 / 3f);
                 table[Wide * i + 2] = Mathf.Pow(o.Lands(at), 1 / 3f);

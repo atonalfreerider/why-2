@@ -12,7 +12,7 @@ namespace Why.Frontier
     internal sealed class ChainLeafFate
     {
         /// <summary>The rows of _ChCount, as in WhyLeaf.hlsl.</summary>
-        const int Gone = 0, Falls = 2, Hang = 4, Heap = 5, Stopped = 6, Fill = 7, Rows = 8;
+        const int Gone = 0, Falls = 2, Hang = 4, Heap = 5, Stopped = 6, Fill = 7, Fly = 8, Rows = 9;
 
         /// <summary>The leaves of a thing come loose in so many steps, each when it is its turn (ChTurn); between two of them the shader works it out.</summary>
         const int Steps = 32;
@@ -30,8 +30,14 @@ namespace Why.Frontier
         /// <summary>Months a leaf needs at most until it lies on the ground (CH_LANDS), and the seconds in which that comes down which is lost the moment something stops.</summary>
         const float Lands = 4.8f, Drops = 2.4f;
 
-        /// <summary>Seconds after which the leaves of another year begin to open: the wood grows first; in which they do; and in which some draw in that have no time to fall.</summary>
-        const float Waits = 1.1f, Opens = 2.2f, Draws = 1.2f;
+        /// <summary>
+        /// Seconds after a year has turned in which the leaves of the one before may still be on their way; those in which new ones open
+        /// once their crown has come; and in which some draw in that have no time to fall.
+        /// </summary>
+        const float Passes = 2.4f, Opens = 0.45f, Draws = 0.3f;
+
+        /// <summary>How far a crown that lives on has to be on its way before the new leaves of it open.</summary>
+        const float Arrives = 0.6f;
 
         /// <summary>Seconds in which all is as before when a stop ends, and when another begins; in which the quiet field comes, and goes.</summary>
         const float Returns = 1.4f, Clears = 0.35f, Calms = 1.5f, Hurries = 0.3f;
@@ -57,7 +63,7 @@ namespace Why.Frontier
         readonly ChainForm.Body[] body;
         readonly float[] gap, broad;
         readonly int[] order;
-        float fell, most, quiet, month, turned = Waits + Opens;
+        float fell, most, quiet, month, turned = Passes;
         int laid = -1;
         bool due, on, dirty = true;
 
@@ -186,7 +192,11 @@ namespace Why.Frontier
 
                 from[i] = front[i];
                 goal[i] = want;
-                since[i] = want > front[i] ? -Mathf.Max(0, wait - Waits) : 0;
+                since[i] = want > front[i] ? -Mathf.Max(0, wait - 1) : 0;
+                // a thing that lives on takes its leaves along: from where its crown was to where it goes, each in its own time (ChFateOf)
+                bool flies = seen && had > 0.5f && want > 0.5f;
+                Vector3 way = flies ? gpu.At[i] - ChainForm.Now.Of(net.Nodes[i]).At : Vector3.zero;
+                rows[Fly * n + i] = new Vector4(way.x, way.y, way.z, flies ? 0 : 1);
             }
 
             Grow();
@@ -200,7 +210,7 @@ namespace Why.Frontier
         float Ends(int i, int k)
         {
             float deep = rows[(Gone + k) * n + i].y + rows[(Falls + k) * n + i].x - ChainForm.Now.Ground;
-            return 1.1f + 1.2f * Mathf.Min(0.75f + 0.75f * Mathf.Sqrt(Mathf.Max(0, deep)), 2.5f) + 0.75f;
+            return 0.34f + 1.15f * Mathf.Clamp(0.40f + 0.34f * Mathf.Sqrt(Mathf.Max(0, deep)), 0.5f, 1.15f) + 0.45f;
         }
 
         /// <summary>Nobody looks: every leaf is where it belongs.</summary>
@@ -210,12 +220,13 @@ namespace Why.Frontier
             {
                 rows[Falls * n + i].w = rows[(Falls + 1) * n + i].w = -1;
                 front[i] = from[i] = goal[i];
-                since[i] = Waits + Opens;
+                since[i] = Passes;
                 held[i] = 0;
+                rows[Fly * n + i] = new Vector4(0, 0, 0, 1);
                 rows[Fill * n + i] = net.Nodes[i].Here ? new Vector4(1, 1, 0, 0) : Vector4.zero;
             }
 
-            turned = Waits + Opens;
+            turned = Passes;
             Turning = on = false;
             due = ChainState.Shock != null;
             fell = most = quiet = 0;
@@ -245,8 +256,15 @@ namespace Why.Frontier
                 }
 
                 bool more = goal[i] >= from[i];
-                float wait = more ? Waits : 0.2f, takes = more ? Opens : Draws, goes = Mathf.Abs(goal[i] - from[i]), soft = 1;
-                since[i] += dt;
+                float wait = more ? 0 : 0.05f, takes = more ? Opens : Draws, goes = Mathf.Abs(goal[i] - from[i]), soft = 1;
+                // no leaf is seen before the wood it sits on: new ones open when their crown has come to stand
+                if (!more || since[i] < 0 || gpu.Glided[i] >= Arrives) since[i] += dt;
+                if (rows[Fly * n + i].w < 1)
+                {
+                    rows[Fly * n + i].w = gpu.Glided[i];
+                    any = true;
+                }
+
                 if (goes > 0 && since[i] < wait + takes)
                 {
                     front[i] = Mathf.Lerp(from[i], goal[i], Mathf.SmoothStep(0, 1, (since[i] - wait) / takes));
@@ -259,12 +277,13 @@ namespace Why.Frontier
                 float left = 1 - Mathf.Clamp01(2 * held[i]) * lost[i], hang = Mathf.Max(0, front[i] - 0.5f * (soft - 1)) + falling, fill = rows[Fill * n + i].y;
                 if (goal[i] > 0 || from[i] > 0) fill = Mathf.Clamp01(hang / Mathf.Max(0.01f, Mathf.Lerp(from[i] > 0 ? from[i] : goal[i], goal[i], gpu.Glided[i])));
                 else if (fallen > 0) fill = falling / fallen;
-                else fill = Mathf.MoveTowards(fill, net.Nodes[i].Here ? 1 : 0, dt);
+                // a crowd without leaves comes with its thing, not before
+                else fill = Mathf.MoveTowards(fill, net.Nodes[i].Here && (fill > 0.01f || gpu.Glided[i] > 0.9f) ? 1 : 0, 3 * dt);
                 rows[Fill * n + i] = new Vector4(left * fill, fill, 0, 0);
                 rows[Hang * n + i] = new Vector4(front[i], soft, hang * left * few, rows[Hang * n + i].w);
             }
 
-            dirty |= any || Turning || turned < 2;
+            dirty |= any || Turning || turned < Passes;
             Turning = any;
         }
 
@@ -507,7 +526,7 @@ namespace Why.Frontier
             dirty = false;
             Shader.SetGlobalTexture(CountId, count);
             Shader.SetGlobalTexture(FallId, fall);
-            Shader.SetGlobalVector(FallenId, new Vector4(month, on ? most : 0, Turning ? Mathf.Min(0.999f, turned / (Waits + Opens)) : 1, quiet));
+            Shader.SetGlobalVector(FallenId, new Vector4(month, on ? most : 0, Turning ? Mathf.Min(0.999f, turned / Passes) : 1, quiet));
         }
 
         public void Clear()

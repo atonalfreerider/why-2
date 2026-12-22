@@ -19,6 +19,7 @@ TEXTURE2D_FLOAT(_ChFall);  // for each thing, by the turn of a leaf: the month i
 #define CH_HEAP 5   // where its heap lies, to the side and back; its leaves; how far its light may go before it meets another crown
 #define CH_STOP 6   // how much the stop holds it; which part of its leaves never falls; which part hangs again at the end; from where on, to the sides, new ones open
 #define CH_FILL 7   // what part of its room its leaves fill this moment, while the year turns and as they fall; the same if nothing had stopped
+#define CH_FLY 8    // the way from where its crown goes to where it was, and how far it has come (1: it stands)
 #define CH_STEPS 32 // so many steps _ChFall has, the closer together the less is lost (Level in ChainLeafFate.cs)
 
 #define CH_LOBE_BROAD 1.08 // a lobe is broader than tall, as in ChainPad.cs
@@ -197,10 +198,11 @@ bool ChStop(inout ChFate f, int i, float turn, float3 luck, float leaf, bool roo
     return true;
 }
 
-// The year turned and there are fewer: this one falls from where its crown was, most of them at once and some later, lies for a moment and is no more.
+// The year turned and there are fewer: this one falls from where its crown was, at once and straight down, lies for a moment on the ground
+// and is no more. Within two seconds none is left in the air.
 void ChLeaves(inout ChFate f, float since, float high, float3 luck, float leaf, bool root)
 {
-    float wait = 0.15 * (0.5 - 0.5 * high) + 0.95 * luck.y * luck.y, deep = max(0, f.at.y - _ChLeaf.x), lasts = root ? 0.9 : min(0.75 + 0.75 * sqrt(deep), 2.5) * (0.85 + 0.35 * luck.x), s = (since - wait) / lasts;
+    float wait = 0.06 * (0.5 - 0.5 * high) + 0.28 * luck.y * luck.y, deep = max(0, f.at.y - _ChLeaf.x), lasts = root ? 0.6 : clamp(0.40 + 0.34 * sqrt(deep), 0.5, 1.15) * (0.85 + 0.30 * luck.x), s = (since - wait) / lasts;
     if (s <= 0) return;
     f.loose = max(0.01, saturate(s));
     if (root)
@@ -210,11 +212,28 @@ void ChLeaves(inout ChFate f, float since, float high, float3 luck, float leaf, 
         return;
     }
 
-    // the most of them nearly below, a few far aside: a crown does not come down as a block
+    // nearly below its crown, a few a little aside: a crown does not come down as a block
     float2 aside = float2(luck.z + frac(7.3 * luck.x), frac(5.7 * luck.y) + frac(3.1 * luck.z)) - 1;
-    float3 to = float3(f.at.x + 0.42 * deep * aside.x, _ChLeaf.x + leaf * (0.4 + 1.6 * luck.z), f.at.z + 0.28 * deep * aside.y);
-    f.at = ChDown(f.at, to, saturate(s), luck);
-    f.whole *= 1 - smoothstep(0.15, 0.75, since - wait - lasts);
+    float3 to = float3(f.at.x + 0.14 * deep * aside.x, _ChLeaf.x + leaf * (0.4 + 1.6 * luck.z), f.at.z + 0.10 * deep * aside.y);
+    float t = saturate(s);
+    // it is under way at once, and faster the further it has come
+    float3 p = lerp(f.at, to, float2(t, t * (0.35 + 0.65 * t)).xyx);
+    p.x += 0.05 * smoothstep(0, 0.2, t) * (1 - t) * sin(6.2832 * (luck.y + (1.2 + luck.z) * t));
+    f.at = p;
+    f.whole *= 1 - smoothstep(0.02, 0.36, since - wait - lasts);
+}
+
+// The thing lives on and its crown goes to another place: each of its leaves flies there in its own time, in an arc, so that the leaves
+// are seen to go from the old crown to the new one. The crown itself stands where its thing is this moment.
+void ChFlies(inout ChFate f, int i, float3 luck)
+{
+    float4 fly = LOAD_TEXTURE2D_LOD(_ChCount, int2(i, CH_FLY), 0);
+    float far = length(fly.xyz);
+    if (fly.w >= 1 || far < 0.02) return;
+    // they keep close together, so that it is a crown on its way and not dust
+    float own = smoothstep(0, 1, saturate((fly.w - 0.22 * luck.y) / 0.78)), aloft = sin(3.14159265 * own);
+    f.at += fly.xyz * (fly.w - own) + float3(0.04 * (luck.x - 0.5), 0.03 + 0.07 * luck.z, 0.04 * (luck.y - 0.5)) * far * aloft;
+    f.loose = 0;
 }
 
 // The field never stands still: each second is a day of the last year. Who grew faster than the whole opens a new leaf now and then, at its
@@ -298,6 +317,7 @@ ChFate ChFateOf(int i, ChNode n, float before, float4 at, float3 way, float chan
     }
 
     if (f.whole <= 0) return f;
+    if (!gone) ChFlies(f, i, luck);
     bool down = _ChFallen.y > 0 && ChStop(f, i, ChTurn(before), luck, leaf, root);
     if (!gone)
     {

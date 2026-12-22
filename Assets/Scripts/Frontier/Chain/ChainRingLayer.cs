@@ -139,24 +139,35 @@ namespace Why.Frontier
             for (int m = 0; m < years.Length; m++)
             {
                 years[m] = new ChainOwners(net, m, Radius);
-                tables[m] = Table(years[m]);
                 crowd = Mathf.Max(crowd, years[m].Beads.Length);
                 foreach (ChainOwners.Bead b in years[m].Beads) largestOn[b.Index] = Mathf.Max(largestOn[b.Index], b.Size);
             }
 
+            for (int m = 0; m < years.Length; m++) tables[m] = Table(years[m], years[years.Length - 1]);
             Grind(years[years.Length - 1], crowd, Application.isMobilePlatform ? 3 : 1);
             Cast(crowd);
         }
 
         /// <summary>How thick the ring is at each of its places, whose each dollar is, and with whom a dollar of profit lands: as WhyRing.hlsl reads it.</summary>
-        static float[] Table(ChainOwners o)
+        static float[] Table(ChainOwners o, ChainOwners today)
         {
             if (!o.Known) return null;
+            // from one year to another one must see the difference, which the root of a share all but hides: the foot of the flame and the
+            // thread are as much thicker or thinner than today as their share of all wealth is larger or smaller, not only its root
+            float foot = 1, thread = 1;
+            if (today.Known)
+            {
+                foot = Mathf.Sqrt(o.Owned(0.01f) / Mathf.Max(1e-6f, today.Owned(0.01f)));
+                thread = Mathf.Clamp(Mathf.Sqrt(Mathf.Max(0, 1 - o.Owned(0.5f)) / Mathf.Max(1e-6f, 1 - today.Owned(0.5f))), 0.55f, 1.8f);
+            }
+
             float[] table = new float[Wide * Steps];
             for (int i = 0; i < Steps; i++)
             {
                 float at = i / (Steps - 1f);
-                table[Wide * i] = o.Thick(at * at * at);
+                float part = at * at * at;
+                table[Wide * i] = o.Thick(part) * Mathf.Lerp(foot, 1, Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.01f, 0.2f, part)))
+                                  * Mathf.Lerp(1, thread, Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.35f, 0.6f, part)));
                 table[Wide * i + 1] = Mathf.Pow(o.Whose(Mathf.Lerp(o.Burning, 1, at)), 1 / 3f);
                 table[Wide * i + 2] = Mathf.Pow(o.Lands(at), 1 / 3f);
             }

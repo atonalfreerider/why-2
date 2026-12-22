@@ -26,6 +26,11 @@ namespace Why.Frontier
         int ways;
         static readonly int ThreadId = Shader.PropertyToID("_PnThread");
 
+        /// <summary>For words that must not lie on them: the middle of what made somebody, four places from far behind to the nape, and how brightly it shows.</summary>
+        internal readonly Vector3[] Middle = new Vector3[4];
+
+        internal float Shows { get; private set; }
+
         public override void Prepare(GraphContext ctx)
         {
             int i = 0;
@@ -113,6 +118,7 @@ namespace Why.Frontier
             // whoever owns stands beside the river: what made them comes to them there
             Vector3 beside = PersonCast.Now.Two[0].Up.Place + Vector3.up * PersonLaw.Belt;
             (w0, w1, w2) = (w0 + beside, w1 + beside, w2 + beside);
+            (Middle[0], Middle[1], Middle[2], Middle[3]) = (w0, w1, w2, nape);
             int i = 0;
             foreach ((int fibres, int tier) in made)
             {
@@ -131,6 +137,7 @@ namespace Why.Frontier
             if (Now == null || PersonCast.Now == null || !PersonRoot.Stage.gameObject.activeSelf) return;
             PersonCast.One o = PersonCast.Now.Two[0];
             float on = o.Self == null || !o.Self.Work.Person ? 0 : PersonRoot.At(1, 0.25f, 0, 0.12f, 1.0f) * (1 - Mathf.SmoothStep(0, 1, o.Asleep * 2)) * (1 - PersonRoot.Two) * (1 - Mathf.SmoothStep(0, 1, PersonRoot.Near * 1.4f));
+            Shows = on;
             bool any = on > 0.002f || ways > 0;
             if (drawn.enabled != any) drawn.enabled = any;
             if (any)

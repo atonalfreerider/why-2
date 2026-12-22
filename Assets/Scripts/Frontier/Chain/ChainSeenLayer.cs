@@ -359,7 +359,8 @@ namespace Why.Frontier
                 else ChainLentNames.GiveBack(this);
             }
 
-            bool say = on && white > 0.6f;
+            // beside a person the crowns bear no names: their own words are enough there (at most fourteen at once)
+            bool say = on && white > 0.6f && !(PersonState.Self != null && PersonRoot.Stage != null && PersonRoot.Stage.gameObject.activeSelf && !PersonRoot.Leaving);
             if (white > 0)
             {
                 // beside the ring, where nothing golden passes: to the right of it, from wherever one looks

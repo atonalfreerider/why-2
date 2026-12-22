@@ -36,7 +36,7 @@ namespace Why.Frontier
 
         const int Steps = PersonRoot.Steps;
 
-        readonly LabelSpec[] followers = new LabelSpec[Steps], many = new LabelSpec[Steps], pays = new LabelSpec[Steps];
+        readonly LabelSpec[] followers = new LabelSpec[Steps], pays = new LabelSpec[Steps];
         LabelSpec shift, whose, famous, nobody, post, sinks, further;
         readonly List<LabelSpec> all = new List<LabelSpec>();
         readonly List<float> sizes = new List<float>();
@@ -80,8 +80,8 @@ namespace Why.Frontier
                 }
 
                 pay[i] = i == 0 ? 0 : i == Steps - 1 ? 0 : fame.Pays(Of(i));
-                followers[i] = Add(Followers(i), 16, 8, TextAlignmentOptions.Left, bright, () => PersonRoot.ClimbTo(to));
-                many[i] = Add($"\u2248{PersonWords.Count(count[i])}{(i == Steps - 1 ? " accounts" : "")}", 16, 7, TextAlignmentOptions.Right, quiet);
+                // one name for a step: how many followers, and under it how many accounts stand there
+                followers[i] = Add(Followers(i) + Small + $"\u2248{PersonWords.Count(count[i])}{(i == Steps - 1 ? " accounts" : "")}", 16, 8, TextAlignmentOptions.Left, bright, () => PersonRoot.ClimbTo(to));
                 pays[i] = Add(pay[i] > 0 ? $"\u2248{PersonWords.Dollars(pay[i])} a year" : " ", 15, 7, TextAlignmentOptions.Right, money);
             }
 
@@ -191,7 +191,6 @@ namespace Why.Frontier
             {
                 float y = PersonLaw.Height(Of(i));
                 Put(followers[i], true, null, PersonRoot.Across(edge, y));
-                Put(many[i], true, null, PersonRoot.Across(1 - edge, y));
                 Put(pays[i], pay[i] > 0 && !tall, null, Bead(y), pay[i] > 0 ? -10 - Mathf.Round(PersonLaw.Pool(pay[i]) * PersonRoot.PixelsPerMetre(Bead(y)) / LabelSystem.UiScale) : 0);
             }
 
@@ -200,7 +199,8 @@ namespace Why.Frontier
             Put(famous, !tall, null, PersonRoot.Across(0.58f, 6.12f));
             Put(nobody, ground && !tall, null, PersonRoot.Across(edge, 0.66f));
             Put(post, ground && since > 2.6f && since < Lasts + 1, postText, tall ? PersonRoot.Across(0.157f, PersonLaw.Height(3200)) : PersonRoot.Across(0.553f, PersonLaw.Height(6000)));
-            Put(sinks, !tall, null, Falling(1), 12);
+            // the head of the picture says it too: where helpers speak it steps back
+            Put(sinks, !tall && !PersonState.Agents, null, Falling(1), 12);
             int step = Mathf.RoundToInt(PersonRoot.Climb);
             Put(further, step > 0 && Mathf.Abs(PersonRoot.Climb - step) < 0.1f, furtherText[step], new Vector3(tall ? -0.6f : 0.55f, PersonLaw.Height(Of(Mathf.Max(0, step - 1))) + 0.30f, 0));
             if (dirty) labels.MarkDirty();

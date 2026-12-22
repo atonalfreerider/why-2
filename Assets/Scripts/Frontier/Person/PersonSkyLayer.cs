@@ -46,6 +46,10 @@ namespace Why.Frontier
         float many;
         readonly float[] shown = new float[2];
 
+        /// <summary>For words that must not lie on it: the middle of the golden ring over the first of two, and its radius; 0 without one.</summary>
+        internal Vector3 GoldAt { get; private set; }
+        internal float GoldRadius { get; private set; }
+
         /// <summary>One point stands for so many accounts.</summary>
         public static int Each => PersonRoot.Phone ? 3000 : 1000;
 
@@ -184,6 +188,7 @@ namespace Why.Frontier
             shown[which] = Mathf.MoveTowards(shown[which], n > 0 && o.There > 0.5f ? 1 : 0, dt / 1.6f);
             bool on = o.Self != null && n > 0 && shown[which] > 0 && near > 0.01f;
             float f = on ? Mathf.Log10(1 + n) / Mathf.Log10((float)PersonLaw.MostPoints) : 0, radius = 0.22f + 0.40f * f;
+            if (which == 0) GoldRadius = on ? radius : 0;
             for (int k = 0; k < GoldParts; k++)
             {
                 Part p = gold[which * GoldParts + k];
@@ -196,6 +201,7 @@ namespace Why.Frontier
                     // an owner lies down with their river, but what nobody can hold stays where it was
                     p.At = new Vector4(head.x, (o.Self.Owns ? o.Up.At(PersonJoint.Head).y : head.y) + 0.12f + 0.30f + 0.62f * f, head.z, radius);
                     p.Src = new Vector4(heart.x, heart.y + 0.10f, heart.z, Mathf.Min(n, GoldParts * points));
+                    if (which == 0) GoldAt = p.At;
                     float each = n < 60 ? 0.0075f : Mathf.Min(0.030f, Mathf.Sqrt(0.45f * 2 * Mathf.PI * radius * 0.075f / (n * Mathf.PI)));
                     p.Look = new Vector4(each, (n < 60 ? 0.95f : 1.15f) * o.There * near * door * (PersonState.Choosing ? 0.1f : 1), PersonRoot.Came(2.8f, 4.4f) * Mathf.SmoothStep(0, 1, shown[which]) * 1.01f, first);
                     p.More = new Vector4(right.x, right.y, o.Self.Owns ? 0 : o.Asleep, 0);

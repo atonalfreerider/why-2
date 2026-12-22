@@ -1,7 +1,8 @@
 # why
 
 A causality graph that starts at the Big Bang and ends at the present moment. It is built to show,
-cleanly and at every scale, how each thing that happened made the next one possible.
+cleanly and at every scale, how each thing that happened made the next one possible, and to use that to say
+what may come next: every forecast can be turned back and tested on what really happened.
 
 ![Everything: the clock of deep time, the tree of life and the human branch](Docs/images/overview.jpg)
 
@@ -10,7 +11,7 @@ cleanly and at every scale, how each thing that happened made the next one possi
 | | |
 | --- | --- |
 | **Path** | Time runs clockwise. From the Big Bang at 6 o'clock the path circles a super-logarithmic clock of deep time (`Ft(t) = t^(t^(-1.4 - 2.39t))`): stars and the Sun, Earth, life near 10 o'clock. At 3 o'clock, 5,000 years ago, it stops being a clock: human history leaves the circle on a straight branch with near-linear time, ending at the present moment. |
-| **Color** | Used for one thing only - the three levels of the universe: **red** = all matter, **green** = all life, **blue** = humans. Everything else is neutral grey. |
+| **Color** | Used for the three levels of the universe: **red** = all matter, **green** = all life, **blue** = humans and what they know. The economy keeps them: a thing has the colour of what it works on. **Gold** is kept for great wealth. Everything else is neutral grey. |
 | **Height** | The same hierarchy: matter at the bottom, life above it, humans on top. Human lifelines rise and fall with modeled social market value. |
 | **Radius** | Relevance to us. The inner track is our own lineage (universe, Milky Way, Sun, Earth, first cells ... great apes, civilizations); everything that split off along the way drifts outward and fades. |
 | **Glow** | Attention: our lineage, famous figures, and whatever the guide is pointing at. |
@@ -65,6 +66,46 @@ followed people (the social graph behind Unity-FDG) live as faint blue lines in 
 Asia (China and Japan), South Asia (India), Europe, and a band for the rest of the world - and arrive at the present in one bundle
 per region; from close by each opens into a cloud laid out by who follows whom.
 
+## The present
+
+![The Tree: everything stands on what it needs](Docs/images/tree.jpg)
+
+The human branch ends in the present. Tab goes there and back. The same people, firms and states can be seen in three ways, three words at the top of
+the screen (Space goes to the next); what is picked in one stays picked in the others.
+
+**Why: the Tree.** This is what opens. Everything we make stands on what it cannot do without: machines that think at the top, then clouds, servers,
+chips, the machines that make chips, power, coal. One leaf is one billion dollars a year that stays there, red where the work is on matter, green on
+life, blue on knowledge, and gold only where somebody keeps more than an ordinary business would.
+
+| | |
+| --- | --- |
+| **Moats** | A cup of scales under a crown is what keeps rivals out, one row for each year a rich newcomer would need: ASML ≈ 18, TSMC ≈ 11, OpenAI ≈ 2. From five years on it is called deep, below that shallow. |
+| **Laws** | Nine laws of competition and survival, each a play of eight seconds with the number that proves it ("Gold draws rivals": of 100 firms in the best fifth, 43 are still there after five years). |
+| **The shifting field** | One second is one day: leaves open and fall where trades really grow and shrink. Technology pushes from above, the environment from below, states from the side. |
+| **What may come** | The future is a cloud of leaves. A leaf is as solid as its chance, counted from what became of 5,900 firms. |
+| **The golden ring** | Those who own and steer it all. One person in a hundred owns 42 of every 100 dollars; the gold rises to them and rains back. |
+| **One person** | A nurse, a programmer, a cashier, you: hands in a river of money, how much of it they can hold, and why. |
+| **The years** | 1900, 1929, 1955, 1980, 2000, 2015, today. In 1900 the longest chain of work had five steps and stood on farmers; today it has eleven. |
+
+![The map: land is power, lights are people](Docs/images/frontier.jpg)
+
+**Where: the map.** Every land is as large as its power, the mean of seven shares: what it makes, its arms, its atom bombs, its money, its knowledge,
+what it owns and what others need from it. Its lights are its people, in the colour of their work; height is what they own, one step for each ten times
+more. Drag the sea to an amount of money, and whoever is still dry owns more. **Place me** asks for four things anyone knows and lets a hundred lives
+like yours walk to where they end up. Nothing you enter leaves the computer.
+
+![What next: the past runs into what could come](Docs/images/next.jpg)
+
+**What next: the forecast.** Turn the light back to any year since 1950. The rule sees only what was known then, spreads out what could come, and then
+the true course runs through it, hits and misses alike. Ten years ahead it beats "nothing changes" for nearly everything that grows; for the wealth of
+the richest hundredth it does not, and only for the number of people is it proven better than the best simple guess. How it was tested is in [PREDICTION.md](Docs/frontier-review/PREDICTION.md).
+
+Five questions stand at the foot of each way (keys 1 to 5): people, money, power, attention, future. **Show me around** (T) explains all of it in
+thirteen short stops.
+
+What is measured, what was judged and what is assumed is written down in [FRONTIER.md](Docs/FRONTIER.md) (the map), [CHAIN.md](Docs/CHAIN.md) (the
+Tree) and [DATA.md](Docs/DATA.md); how the forms were chosen, with the ones that lost, in [REVIEW.md](Docs/frontier-review/REVIEW.md).
+
 ## In pictures
 
 | | |
@@ -96,7 +137,7 @@ per region; from close by each opens into a cloud laid out by who follows whom.
 | C | all the ways to see, a picture each; click one to go there |
 | U | unroll the timeline around what you are looking at (again to roll back up) |
 | [ / ] | widen / narrow the unrolled time window |
-| L | cycle log / mixed / linear time in the unrolled window |
+| L | cycle log / mixed / linear time in the unrolled window (in the present: the laws) |
 | T | guided tour (director mode): Space / Right next, Left back, P pause, M mute the narration, Esc exit; it ends by continuing into the present, where you are shown around |
 | Tab | down into the present and back up to the clock |
 | R | in the economy: replay the wave - the crest advances a year at a time from 1950 to the latest year with what changed in each (again to pause, Shift + R from the start; also the play button on the year chip) |
@@ -106,25 +147,26 @@ per region; from close by each opens into a cloud laid out by who follows whom.
 | H | help |
 | Hover / click a label | details / focus and highlight it |
 
-In the present (0 or Tab):
+In the present (0 or Tab), which opens in the Tree:
 
 | Input | Action |
 | --- | --- |
-| Space | the next of its ways to see |
-| 1 - 5 | one subject each: people, money, power, attention, the future |
-| 0 | back to all the lands |
-| Drag the ring at the left | raise the sea to an amount of money: whoever is still dry owns more |
-| Drag the year | from 1980 to 2050 |
-| Click | who or what it is, with its causes; click twice to go there |
-| / | find a land, a city, a company, a name |
-| T | show me around, in ten short stops |
+| Space | the next of its three ways: where, why, what next |
+| 1 - 5 | one question each: people, money, power, attention, the future |
+| Click | who or what it is, what it stands on and what stands on it; click nothing or press Esc to go back |
+| / | find a trade, a company, a land, a city, a kind of work, a name |
+| L | in the Tree: the laws of competition, one after the other |
+| Drag the year | in the Tree seven years from 1900 to today, on the map 1980 to 2050, in What next the year the forecast starts from |
+| Drag the ring at the left | on the map: raise the sea to an amount of money; whoever is still dry owns more |
+| 0 | back to the whole view |
+| T | show me around, in thirteen short stops |
 
 ## Narration
 
 The whole model has a spoken, guided walkthrough in John's own voice (an ElevenLabs clone, "JohnV4"), top to
 bottom: it opens with why the graph exists - understand cause and effect and you can build a working model of the
 universe from the Big Bang to this moment - walks the three levels across 66 stops, and at its end leads into the
-present, where a short walk in writing goes on. The older economy scene has a tour of its own (T there), 20 stops: the wave,
+present, where a walk of thirteen stops goes on in writing. The older economy scene has a tour of its own (T there), 20 stops: the wave,
 its foundation, the price of money, other foundations, layers, companies and what they spend, golden circles, attention,
 rivers of desire and fear, what moves people up or down, one person's mind, tit for tat, the ladder, where you stand.
 Its six newest stops (`hills_money`,
@@ -285,14 +327,16 @@ The narrated economy tour is part of the walkthrough (see Narration); generated 
 ## Project
 
 Unity 6000.7.1f1, URP 17.7, OpenXR 1.19. Open `Assets/Scenes/Why.unity` (or `Assets/Scenes/Economy.unity`) and press Play; everything is built at
-runtime in about two seconds (the original took about 30 s).
+runtime, in five to eight seconds on a desktop of 2020 (one screen after the other: the clock is there first, the present follows).
 
 * `Docs/ARCHITECTURE.md` - the rendering core: data space, the GPU warp (clock + branch + lens),
   line/surface shaders, highlight ids, anchors, layers and modules.
 * `Docs/DATA.md` - every data file, its schema and its sources.
+* `Docs/FRONTIER.md`, `Docs/CHAIN.md` - the present as a map and as a tree: what each mark means, and what is measured,
+  judged or assumed. `Docs/frontier-review/` - how these forms were found, and how the forecasts were tested.
 * `Docs/unity-6000.7.md` - what the new Unity version offers this project, what was tried and measured, what was taken.
 * `Tools/compile-check.py` (`.ps1` on Windows) - compiles the scripts against Unity's assemblies outside the Editor.
-* `Tools/jev.py` - calls Jev for typed judgments (key from the environment or `~/Desktop/jev-key.txt`).
+* `Tools/jev.py` - calls Jev for typed judgments (key from the environment, or from a file that `Tools/jev.py` names; never in the repository).
 
 ## Sources
 

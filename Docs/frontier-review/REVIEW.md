@@ -93,3 +93,84 @@ And what was changed because of the judges: the sea is a ruler and never danger,
 never "drowned"; the world opens dry; only the ring on the ruler moves the water; steps of ten flatter the top, so one switch
 shows the true height; kin are blue, because green belongs to life; and the odds say on screen that they come from American
 records.
+
+## Second round: why, not only where
+
+The map was judged by the one person it is for: "it is good at showing where somebody is and where everything is, but it's not
+necessarily visually or spatially communicating why things are the way that they are." So the same moment got a second form, ordered
+by cause: what a thing stands on is below it, what stands on it is above.
+
+First the facts were gathered, because no picture can show causes nobody has looked up: who needs what from whom, how badly, how few others could do it, how long it would take
+to replace them, who owns and who steers, what states can close. Then five forms of these facts were drawn, apart from each other, each with the same six
+pictures: the whole, one pick (TSMC), one stop (Taiwan), the owners, one person (a nurse), a phone. Three judges marked them without seeing each
+other's marks: one who speaks for the owner of this project, a sixteen-year-old with her grandmother, and a maker of charts who checked the pictures
+against the data. As before, designers and judges were separate runs of Claude, not people.
+
+| Form | The idea in one sentence | Average mark |
+| --- | --- | --- |
+| **Cascade** | Every actor is a basin in the air; money falls from basin to basin like water, squeezes through a neck where nobody can go round, and leaves gold. | **8.2** |
+| Crown | The clock's band, cut at now and stood upright: rings round one axis, matter at the foot, mind on top. | 7.5 |
+| Balance | Everything stands on one narrow foot on what it needs most; pull one out and what it carried comes down. | 7.2 |
+| Tree | A leaf is a billion dollars a year, and wood is as thick as the weight it carries. | 6.2 |
+| The deep | A sea seen from the side, every actor a living body at the depth of its level. | 6.1 |
+
+**Cascade**
+![Cascade](why-cascade.jpg)
+Best: "the one picture I can put a ruler on and get the data back." Worst: "There is no peak. OpenAI is a thimble between lakes."
+
+**Crown**
+![Crown](why-crown.jpg)
+Best: "the only one that is literally a peak, and the only one still a single shape when I squint." Worst: too many small beads on too many rings, and the largest trades go round the back.
+
+**Balance**
+![Balance](why-balance.jpg)
+Best: "'TSMC carries NVIDIA' says cause in three words." Worst: a thing can stand on one foot only, so its other needs are lost, and the tower fell apart with more facts.
+
+**The deep**
+![The deep](why-deep.jpg)
+Best: being seen "breaks through the surface and becomes cloud". Worst: "a nurse drawn as a jellyfish is no nurse."
+
+**Tree**
+![Tree](why-tree.jpg)
+Best: "loss one can count": fallen leaves add up to a sum under each month. Worst: "an old picture, not a new one", and the middle, the very story, is a thicket.
+
+Two judges put the cascade first; the third put the crown first. A mountain with the cascade's water running down it was built, and it ran in the
+app. Then the owner of this project looked at the five pictures and chose another one: **"why-tree (3) is the best default visualization for the
+economic hierarchy. I like it."** The judges had marked it fourth. The mountain was taken out and the Tree was built.
+
+That is worth writing down. The judges asked whether a picture is new and whether a ruler can be put on it. A tree is not new, and that is its
+strength: everybody knows already that a crown hangs on its trunk, that a trunk hangs on its roots, and that leaves fall. Nothing has to be explained
+before the picture can speak.
+
+What the others left behind in it: necks and gold (Cascade), the ring that runs from a thread to a flame (Crown), a quiet first glance (Balance),
+reasons with how long each would take (The deep).
+
+What the judges changed in all of them: the line "Where nobody can go round, gold gathers" was **wrong**, and all three said so: homes and oil, the
+largest gold of the first data, are easy to go round. The page on the Tree says how far the true sentence holds.
+
+## Third round: moats, laws and a field that moves
+
+The same message asked for more: what protects those who stand in a stream, deep or shallow; the laws of competition everyone lives by; how
+technology and the ground itself shift the field; and futures as fields, not as a web. Seven researchers gathered the facts first. Then three designers
+drew them on the Tree, each with the same six pictures and a short film, and two judges looked at the pictures blind.
+
+| Form | The idea in one sentence | A baker and their child | The owner's side |
+| --- | --- | --- | --- |
+| **Rings of wood** | A cup of wood stands round the neck of every crown, one ring for each year a rival would need. | 7.2 | **7.5** |
+| **Hanging roots** | Roots hang down the trunk, one knot for each year, and rivals stand as far below as they are behind. | **8.2** | 7.3 |
+| The wind | Rivals stream past like wind; the dark calm behind a thing is its moat. | 5.6 | 5.3 |
+
+![Three ways to show a moat](moat-three.jpg)
+
+The judges split on the winner and agreed on the parts. The moat itself is best as a cup: "deep is deep and shallow is shallow, without translation", and
+it can be seen on a phone. The laws and the futures are best in the second form: six bare trees that sell the same thing, with all the gold at their
+feet, need no word. The wind had the most beautiful single image, a stone in a stream, and took the calm from the Tree.
+
+A fourth run of Claude put the best of the three together and tried the drawings on the grown Tree: the cup from the first, the near scenes, the laws as
+plays and the dissolving crown from the second, today beside ten years on and the raised hand from the third. What it refused is as telling: wind that
+bends the Tree, roots that hang from a crown, hoops on a pole, and "each ring holds a year" as a promise, because a moat is a distance and no countdown.
+
+What the numbers corrected in the design: with the first data the cups said that every giant is safe. When the depth was counted again from three
+answers that do not know each other, SK hynix, Foxconn and Alibaba turned out shallow, and the machines on top shallower than those who feed them. And a
+deep cup does not make the future narrow: behind it half as many firms vanish, no more. So the cloud of a firm with a deep moat is only a little calmer,
+though every designer had drawn it much calmer.

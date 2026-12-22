@@ -280,6 +280,50 @@ a `LandFrame`; `Docs/ECONOMY.md`):
 Label placement is deterministic: equal priorities break ties by text and position (layers add labels from several
 worker threads, so insertion order alone is not reproducible).
 
+## The present (`Assets/Scripts/Frontier`, `Why.Frontier`)
+
+The branch ends in the present. `FrontierRoot` places a world of its own south of Now, in the same scene and under the same
+camera; its layers build in **frontier space** (x west to east, y up, z toward the clock) with `_Raw` materials, so the warp and
+the lens never touch them. What the rest of the graph needs to know:
+
+* **Who has the screen.** `FrontierRoot.Here` is the one answer. While it is true the clock's title, key, time track, number
+  keys and names step aside (`Hud`, `LabelSystem`), and the present's own interface stands (`UI/Frontier/`). A guided tour
+  keeps the screen for itself.
+* **`_WhyBack`** (global, 0 to 1, from `FrontierRoot.Back`): how far the clock's lines and surfaces have stepped back while the
+  camera is over one land or before the Tree. `WhyCommon.hlsl` multiplies it into every warped surface and line.
+* **`_Presence`.** The lands stand only on the clock's own path. Where a view unrolls time they fade.
+* **One ground, two languages.** `FrontierLaw` and `FrontierLand` (C#) mirror `WhyFrontier.hlsl` (GPU): a place's rank, its
+  wealth and its height come out the same on both sides. Change both or neither.
+* **Ground under the camera.** `CameraRig.Ground` and `CameraRig.Floor` let the rig zoom to the land under the pointer and
+  never through it, from 14 units away to 2 thousandths of one.
+* **Tab** is `GraphRoot.ToThePresentAndBack`.
+
+**Three ways to see it, one moment.** `FrontierMode` holds which one stands and how far one has given way to another. The actors,
+what is picked, the question asked (`FrontierState.Lens`) and the year belong to all three. `FrontierArrival` opens the present in
+the Tree, after a glance at the lands, unless the viewer has chosen a way or touched something.
+
+| Way | Folder | Its contract |
+| --- | --- | --- |
+| **Why**: the Tree | `Frontier/Chain`, one person in `Frontier/Person` | [CHAIN.md](CHAIN.md) |
+| **Where**: the lands | `Frontier/Frontier*.cs` | [FRONTIER.md](FRONTIER.md) |
+| **What next**: the river | `Frontier/Next`, the engine in `Tools/frontier/predict` | [frontier-review/PREDICTION.md](frontier-review/PREDICTION.md) |
+
+**How the Tree is made.** Nothing in it is placed by hand; every picture follows from the data and one law.
+
+1. `ChainNet` reads `chain.json` and `chain-past.json`: things, needs, gates, owners, for today and six past years. A thing that
+   exists in several years is one `Node`, so that it can glide from one year's place to the next.
+2. `ChainTreeLaw` works the law out, on worker threads: how high each thing stands (steps of work beneath it), which limb it grows
+   from, how many leaves it carries, and where every crown finds room. `ChainTree` holds the result for a year or for a pick, and what
+   is seen eases from one to the next.
+3. `ChainGpu` hands places, sizes and states to all shaders in one buffer (`WhyChain.hlsl`, `WhyTree.hlsl`). A leaf, a fibre or a
+   drop finds its own place there, so fifty thousand leaves move without the processor touching one of them.
+4. Layers draw: wood and sap, leaves and those who work, the ring of owners, names, the small Trees of past years.
+5. `ChainState` says what is picked and what is stopped; `ChainScene` says which play has the stage (a moat from near, a law, a push,
+   a look ahead). Only one plays at a time, and everything else makes room for it.
+
+`ChainField` holds what is not part of the network but acts on it: moats, laws, pushes, growth, and what became of firms like these
+(`moats.json`, `field.json`). `ChainShift` lets it act: leaves open and fall one by one as every trade grows faster or slower than the whole.
+
 ## Data files (`Assets/Resources/Data`)
 
 `matter.json`, `life_traits.json`, `life_clades.json`, `civilizations.json` (+ `../powerByYearsAgo.json`),

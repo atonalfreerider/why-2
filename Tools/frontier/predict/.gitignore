@@ -11,3 +11,5 @@ work/
 /laws/no_peek.json
 /combine/*.json
 /combine/tables.npz
+# tables fetched from publishers: made again by year/fetch_*.py, not passed on here
+/year/data/

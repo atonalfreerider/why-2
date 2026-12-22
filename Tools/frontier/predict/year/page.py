@@ -4,19 +4,26 @@ The words that depend on the results stand in words.json.
     python3 page.py
 """
 import json, os
+from sources import open_to_all
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "..", "..", "..", "Docs", "theory", "year", "data.js")
 APP = os.path.join(HERE, "..", "..", "..", "..", "Assets", "Resources", "Data", "frontier", "year.json")
 
 
-def main(here=HERE, out=OUT, app=APP):
+def main(here=HERE, out=OUT, app=APP, full=False):
+    """full: also the values of the lines whose publishers name no open licence. Only for a page that is not public."""
     s = json.load(open(os.path.join(here, "scores.json")))
     w = json.load(open(os.path.join(here, "words.json")))
     a = json.load(open(os.path.join(here, "arrows.json"))) if os.path.exists(os.path.join(here, "arrows.json")) else None
     source = {l["id"]: (l["source"], l["url"]) for n in ("matter", "life", "us", "world") for l in json.load(open(os.path.join(here, "data", n + ".json")))["series"]}
     lines = [dict(id=f["line"], name=f["name"], unit=f["unit"], tier=f["tier"], kind=f["kind"], source=source[f["line"]][0], before=f["before"], beforeYear=f["before_year"], middle=f["middle"], fifty=f["fifty"], eighty=f["eighty"], miss=f["miss"], by=f["by"],
                   years=[[int(y), v] for y, v in f["years"].items() if int(y) >= 1970], past=[[int(y), *v] for y, v in f["past"].items()]) for f in s["forecasts"]]
+    if not full:
+        shut = {l["id"] for n in ("matter", "life", "us", "world") for l in json.load(open(os.path.join(here, "data", n + ".json")))["series"] if not open_to_all(l)}
+        for l in lines:
+            if l["id"] in shut:
+                l.update(years=[], past=[], shut=True)
     lines.sort(key=lambda l: ({"matter": 0, "life": 1, "mind": 2}[l["tier"]], l["name"]))
     names = dict(luck="Ours: part luck", picked="Best simple guess so far", stay="Nothing changes", usual="Usual pace goes on", half="Half the last pace", last="Last pace goes on")
     miss = {k: [[names[m], v["miss"][m], m == "luck"] for m in names] for k, v in (("all", s["all"]), *s["tiers"].items())}

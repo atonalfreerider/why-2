@@ -11,7 +11,7 @@ for (const [id, text] of Object.entries(D.words)) if ($(id)) $(id).textContent =
 D.limits.forEach(t => $('limits').append(el('p', {}, t)));
 
 const pick = $('line');
-for (const t in T) { const g = el('optgroup', { label: T[t] }); D.lines.filter(l => l.tier === t).forEach(l => g.append(el('option', { value: l.id }, l.name))); pick.append(g); }
+for (const t in T) { const g = el('optgroup', { label: T[t] }); D.lines.filter(l => l.tier === t && l.years.length).forEach(l => g.append(el('option', { value: l.id }, l.name))); pick.append(g); }
 let now = byId[D.first] ? D.first : D.lines[0].id;
 try { const h = localStorage.getItem('year-line'); if (byId[h]) now = h; } catch { }
 
@@ -73,7 +73,7 @@ if (D.arrows) for (const h of [1, 5, 10]) {
 
 const table = $('all'), body = el('tbody'); head(table, ['Line', 'Unit', 'Last', 'Year', '2027', '8 of 10 between', 'Mean miss', 'By']); table.append(body);
 let tier = 'all';
-const rows = () => { const q = $('find').value.toLowerCase(); body.replaceChildren(...D.lines.filter(l => (tier === 'all' || l.tier === tier) && (l.name + l.unit).toLowerCase().includes(q)).map(l => el('tr', {}, el('td', { style: `border-left:3px solid var(--${l.tier})` }, el('a', { href: '#fan', on: { click: e => { e.preventDefault(); choose(l.id); scrollTo({ top: 0, behavior: 'smooth' }); } } }, l.name)), ...[l.unit, num(l.before), l.beforeYear, num(l.middle), `${num(l.eighty[0])} to ${num(l.eighty[1])}`, l.miss == null ? 'too short' : l.miss.toFixed(2), l.by].map(c => el('td', {}, String(c)))))); };
+const rows = () => { const q = $('find').value.toLowerCase(); body.replaceChildren(...D.lines.filter(l => (tier === 'all' || l.tier === tier) && (l.name + l.unit).toLowerCase().includes(q)).map(l => el('tr', {}, el('td', { style: `border-left:3px solid var(--${l.tier})` }, l.years.length ? el('a', { href: '#fan', on: { click: e => { e.preventDefault(); choose(l.id); scrollTo({ top: 0, behavior: 'smooth' }); } } }, l.name) : l.name + ' *'), ...[l.unit, num(l.before), l.beforeYear, num(l.middle), `${num(l.eighty[0])} to ${num(l.eighty[1])}`, l.miss == null ? 'too short' : l.miss.toFixed(2), l.by].map(c => el('td', {}, String(c)))))); };
 for (const t of ['all', 'matter', 'life', 'mind']) $('b-' + t).addEventListener('click', () => { tier = t; for (const k of ['all', 'matter', 'life', 'mind']) $('b-' + k).setAttribute('aria-pressed', k === t); rows(); });
 $('find').addEventListener('input', rows); rows();
 new ResizeObserver(fan).observe($('fan')); choose(now);

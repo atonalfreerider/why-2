@@ -1,13 +1,13 @@
 {
  "words": {
   "title": "One year ahead",
-  "lead": "195 lines of the physical world, of life and of people. A rule that saw only what was known at the time forecast them one year ahead, for every year from 1980 to 2025. Here is how far off it was, and what it says for 2027.",
-  "p-rivals": "Yes, by eight of a hundred: our rule was off by 0.93, the best simple guess by 1.02. Someone who knew only the written plan built the test again and found the same. But the win is plainer than we thought. One number does as well: next year goes on at four fifths of the usual pace, the mean of the last five and the last thirty years. What the last year brought adds nothing.",
+  "lead": "195 lines of the physical world, of life and of people. A rule that saw only what was known at the time forecast them one year ahead, for every year from 1980 to 2025, or from the year their numbers begin. For 185 of them the outcome is known. Here is how far off it was, and what it says for 2027.",
+  "p-rivals": "Yes, by eight of a hundred: our rule was off by 0.93, the best of the simple guesses, the usual pace, by 1.02. Someone who knew only the written plan built the test again and found the same. But the win is plainer than we thought. One number does as well: next year goes on at four fifths of the usual pace, the mean of the last five and the last thirty years. What the last year brought adds nothing.",
   "p-pros": "On eight American lines professionals are asked every autumn. They read the news, and were better on output, unemployment and prices. Our rule was better on ten-year interest and on profits. The mean of both beat the professionals on five of the eight. The IMF's forecasts of growth for 155 countries were no better than the usual pace: both are off by 2.2 points in the typical case, the mean of both by 2.1.",
   "p-2027": "What the rule says. The pale bar holds 8 of 10 cases, the solid part 5 of 10, the thin mark is the last year known. Touch one to see its past.",
-  "p-arrows": "Matter and life today help to say what a country's mind will make in ten years (the forecast gets 6.8 of 100 better); the reverse does not help. But once a country's output is known as well, nothing of this is left. It may only be that rich and poor countries differ in everything.",
+  "p-arrows": "What lies lower today helps to say what will lie higher in ten years: matter for life, life for mind, matter for mind. Taken together the forecast gets 6.8 of 100 better; the reverse does not help. But once a country's output is known as well, nothing of this is left. It may only be that rich and poor countries differ in everything.",
   "sources": "Every line has its source in SOURCES.md beside the scripts, all made or fetched on 22 December 2026. For lines marked * the publisher names no open licence, so only our forecast is shown.",
-  "p-inside": "Of 100 values, 80 should fall inside the range. In calm years more do. In 2009, 2020 and 2021 only about half did. A pace tells what goes on; it never sees a break coming.",
+  "p-inside": "Of 100 values, 80 should fall inside the range. In the typical year 85 do. In 2009, 2020 and 2021 only about half did. A pace tells what goes on; it never sees a break coming.",
   "p-judged": "The rule knows no reasons. These are my judgements where something already built, ordered or decided speaks for another number. Nobody has shown yet that such reasons beat the pace: both stand here, and early 2028 decides."
  },
  "limits": [
@@ -41,7 +41,7 @@
   },
   {
    "id": "matter.price.oil",
-   "say": "Oil: nobody beats today's price as a guess"
+   "say": "Oil: none of our guesses beat today's price"
   },
   {
    "id": "life.world.children",
@@ -79,10 +79,10 @@
  "big": [
   [
    "0.93",
-   "our mean miss; the best simple guess: 1.02; a usual year's change: 1"
+   "our mean miss; the usual pace: 1.02; a usual year's change: 1"
   ],
   [
-   "80 of 100",
+   "81 of 100",
    "fell inside the range that should hold 80"
   ],
   [
@@ -90,7 +90,7 @@
    "of the usual pace: the one number that does as well"
   ]
  ],
- "score": "Tested on 46 years that are over: 80 of 100 fell inside the range.",
+ "score": "Tested on 46 years that are over: 81 of 100 fell inside the range.",
  "appFirst": "mind.us.output",
  "show": [
   [
@@ -174,10 +174,10 @@
    "name": "Oil, $ a barrel",
    "tier": "matter",
    "pace": "91",
-   "pros": "85 (US energy office), 79 (World Bank), both for Brent, which costs a little more",
+   "pros": "85 (US energy office), 79 (World Bank), both for Brent, which cost 2 to 9 of 100 more than this mean since 2024",
    "mine": "81",
    "range": "60 to 125",
-   "why": "Both offices, and the IEA, count more oil coming out in 2027 than is burnt. But the way through the strait of Hormuz is not free yet."
+   "why": "Brought to this mean the two offices say about 82 and 76: more oil comes out in 2027 than is burnt. I stay a little above their middle, because the way through the strait of Hormuz is not free yet."
   },
   {
    "name": "Warmth, °C above 1951 to 1980",
@@ -192,10 +192,10 @@
    "name": "Electricity from the sun, world, TWh",
    "tier": "matter",
    "pace": "4,160",
-   "pros": "about 4,000 (IEA: 600 more than 2026)",
-   "mine": "4,030",
-   "range": "3,880 to 4,200",
-   "why": "What will shine in 2027 mostly stands already, and fewer panels went up in 2026 than in 2025: 556 gigawatts against 655."
+   "pros": "no number (IEA: 600 more in 2026, then another strong year)",
+   "mine": "3,970",
+   "range": "3,820 to 4,140",
+   "why": "What will shine in 2027 mostly stands already. BloombergNEF expects 556 gigawatts of new panels in 2026 and 582 in 2027, fewer than in 2025. A new gigawatt lately brought about 1.01 TWh a year."
   },
   {
    "name": "Wheat, $ a tonne",
@@ -204,13 +204,13 @@
    "pros": "353 (World Bank)",
    "mine": "310",
    "range": "245 to 400",
-   "why": "Dear fertiliser, war round the Black Sea and El Niño speak for dearer wheat. Stores fuller than ever speak against it."
+   "why": "Dear fertiliser, war round the Black Sea and El Niño speak for dearer wheat. Record stores of grain of all kinds speak against it."
   },
   {
    "name": "Output, US, growth",
    "tier": "mind",
    "pace": "2.0%",
-   "pros": "2.2 to 2.5% (five sources)",
+   "pros": "2.2 to 2.5% (five sources; the Fed counts from autumn to autumn)",
    "mine": "2.3%",
    "range": "0.6 to 3.6%",
    "why": "On this line people who read the news did better than any pace for 44 years. So I follow them."
@@ -252,20 +252,21 @@
    "why": "In May firms expected 23% by November. It became 25."
   },
   {
-   "name": "Orders completed by agents, Black Friday to Cyber Monday",
+   "name": "Payments that come from agents, Black Friday to Cyber Monday",
    "tier": "mind",
    "pace": "no past",
    "pros": "none found",
    "mine": "0.7%",
    "range": "0.3 to 2%",
-   "why": "2026: under 0.5%, on one large payment network. Machines find goods long before people hand them the purse."
+   "why": "2026: under 0.5% of all payments at one large payment firm, tills in shops included. Machines find goods long before people hand them the purse."
   }
  ],
  "events": {
   "1980": [
    "Oil had doubled in price within a year, then came a recession",
    "Federal Reserve History; NBER",
-   "https://www.federalreservehistory.org/essays/oil-shock-of-1978-79"
+   "https://www.federalreservehistory.org/essays/oil-shock-of-1978-79",
+   "https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions"
   ],
   "2009": [
    "The banks' crisis became the longest recession since the war",
@@ -285,12 +286,14 @@
   "2021": [
    "The virus went on, and prices rose as not since 1981",
    "World Health Organization; US Bureau of Labor Statistics",
-   "https://www.bls.gov/opub/ted/2022/consumer-price-index-2021-in-review.htm"
+   "https://www.bls.gov/opub/ted/2022/consumer-price-index-2021-in-review.htm",
+   "https://www.who.int/news/item/24-05-2024-covid-19-eliminated-a-decade-of-progress-in-global-level-of-life-expectancy"
   ],
   "2022": [
    "Russia invaded Ukraine, and prices rose as not for 40 years",
    "US Energy Information Administration; US Bureau of Labor Statistics",
-   "https://www.eia.gov/todayinenergy/detail.php?id=55079"
+   "https://www.eia.gov/todayinenergy/detail.php?id=55079",
+   "https://www.bls.gov/opub/ted/2022/consumer-prices-up-9-1-percent-over-the-year-ended-june-2022-largest-increase-in-40-years.htm"
   ]
  }
 }

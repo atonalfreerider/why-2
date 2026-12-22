@@ -31,7 +31,7 @@ def main(here=HERE, out=OUT, app=APP, full=False):
             if l["id"] in shut:
                 l.update(years=[], past=[], before=None, shut=True)
     lines.sort(key=lambda l: ({"matter": 0, "life": 1, "mind": 2}[l["tier"]], l["name"]))
-    names = dict(luck="Ours: part luck", picked="Best simple guess so far", stay="Nothing changes", usual="Usual pace goes on", half="Half the last pace", last="Last pace goes on")
+    names = dict(luck="Ours: part luck", picked="Each line's best simple guess so far", stay="Nothing changes", usual="Usual pace goes on", half="Half the last pace", last="Last pace goes on")
     miss = {k: [[names[m], v["miss"][m], m == "luck"] for m in names] for k, v in (("all", s["all"]), *s["tiers"].items())}
     for k in miss:
         miss[k].insert(1, ["One number, found afterwards", second["miss"][k]["one"], False])

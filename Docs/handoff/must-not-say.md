@@ -74,8 +74,10 @@ reads this page first; whoever refutes another one adds it here.
 - "Matter and life carry the mind: tested." The test saw which tier helps to *forecast* which, and nothing is left of it once a country's wealth is known.
 - "Causes make our forecasts better." 26 of them did not, beyond what chance could do.
 - "The IMF's forecasts were too high by 1,113 points": a mean spoiled by a few countries whose money collapsed.
-- "Agents already do x of 100 of the shopping" from figures that say "influenced by". Completed by an agent: under one order in a hundred in the West.
+- "Agents already do x of 100 of the shopping" from figures that say "influenced by". Paid by an agent: under 0.5% of all payments at one large payment firm in the West, tills in shops included. "Orders" is wrong: nobody counted orders.
 - "AI lifts the poor", "AI takes the first rung away": trials and payrolls disagree; say who counted and where.
+- "Denmark shows no effect on the young." The same study finds the fall there too, only not more of it at firms with chatbots.
+- "Output per hour, working hours touched by a machine" without the word America.
 - The small world of who climbs ([LADDER.md](../../Tools/frontier/predict/ladder/LADDER.md)) without the word "simulated".
 
 ## What a picture must not claim (22 December 2026, from three strangers who saw the films without captions)

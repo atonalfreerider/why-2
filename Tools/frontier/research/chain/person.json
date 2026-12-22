@@ -1,0 +1,4653 @@
+{
+ "slice": "person",
+ "asOf": "2026-12-21",
+ "nodes": [],
+ "links": [],
+ "behind": [
+  {
+   "id": "country-of-birth",
+   "cause": "the country you are born in",
+   "explains": "more than half of all differences in income between people on earth",
+   "share": 0.5,
+   "effect": 6.84,
+   "unit": "times the pay of the same worker at home, when they work in the United States",
+   "of": "income in the world",
+   "how": "The world's people were sorted by country and by place on their country's income ladder. A country's average income and how evenly it is shared explain more than half of the differences; 0.5 is the lower end. A check: a worker of the same age, schooling and birthplace is paid on average 6.84 times as much in the United States as at home; from India 7.86 times, from the middle of 42 countries 4.5 times. Even if mostly the more able leave, it is still at least 5.65 times on average.",
+   "source": "Milanovic, Review of Economics and Statistics 2015; Clemens, Montenegro and Pritchett 2016",
+   "url": "https://ideas.repec.org/a/tpr/restat/v97y2015i2p452-460.html",
+   "date": "2015-05",
+   "basis": "estimate",
+   "judged": [
+    "share"
+   ],
+   "also": [
+    "https://docs.iza.org/dp9789.pdf"
+   ]
+  },
+  {
+   "id": "parents-income",
+   "cause": "what your parents earn",
+   "explains": "about 12% of the differences in where children end up on the income ladder",
+   "share": 0.116,
+   "effect": 3.4,
+   "unit": "steps higher (of 100) for the child when the parents stand ten steps higher",
+   "of": "income in the United States",
+   "how": "Tax records of 40 million children and their parents. The link between the two places on the ladder is 0.341. Squared, 0.341 x 0.341 = 0.116: the share of the differences it explains. Of 100 children from the poorest fifth, 7.5 reach the richest fifth; of 100 from the richest fifth, 36.5 stay there (table II of the paper, read in the repo).",
+   "source": "Chetty, Hendren, Kline and Saez, Quarterly Journal of Economics 2014",
+   "url": "https://doi.org/10.1093/qje/qju022",
+   "date": "2014-09-14",
+   "basis": "derived",
+   "also": [
+    "https://opportunityinsights.org/paper/land-of-opportunity/",
+    "repo:Assets/Resources/Data/economy/mobility-benchmarks.json"
+   ]
+  },
+  {
+   "id": "inheritance",
+   "cause": "money left to you by your family",
+   "explains": "56 of 100 of the richest 1% inherited, the middle one $1.24m; of all families 26 in 100 did, the middle one $124,400",
+   "share": null,
+   "effect": 10.0,
+   "unit": "times larger inheritance for the richest 1% than for the middle heir",
+   "of": "wealth in the United States",
+   "how": "Own count from the public survey answers of 2025 (already in the repo). 1,243,900 / 124,400 = 10. Of the poorest quarter, 9 in 100 ever inherited, the middle one $21,700.",
+   "source": "US Federal Reserve, Survey of Consumer Finances 2025",
+   "url": "https://www.federalreserve.gov/econres/scfindex.htm",
+   "date": "2025",
+   "basis": "derived",
+   "also": [
+    "repo:Tools/frontier/research/mobility.json"
+   ]
+  },
+  {
+   "id": "sex",
+   "cause": "being born a girl or a boy",
+   "explains": "women who work full time earn 83 cents for every dollar men earn in the United States, and 61 cents for each paid hour in the world",
+   "share": null,
+   "effect": -0.166,
+   "unit": "of weekly pay for women, full-time work",
+   "of": "income in the United States",
+   "how": "Middle weekly pay, July to September 2026: women $1,127, men $1,352. 1,127 / 1,352 = 0.834. When unpaid work at home is counted too, women in the world earn 32% of what men earn for each hour worked (World Inequality Report 2026).",
+   "source": "US Bureau of Labor Statistics; World Inequality Report 2026",
+   "url": "https://www.bls.gov/news.release/wkyeng.nr0.htm",
+   "date": "2026-10-21",
+   "basis": "measured",
+   "also": [
+    "https://wir2026.wid.world/insight/executive-summary/"
+   ]
+  },
+  {
+   "id": "children",
+   "cause": "having a child",
+   "explains": "after the first child a mother's pay falls about 20% behind the father's, and stays there",
+   "share": null,
+   "effect": -0.2,
+   "unit": "of pay in the long run, mothers against fathers",
+   "of": "income in Denmark",
+   "how": "Danish records of all parents, 1980 to 2013, before and after the first child. The gap comes in about equal parts from leaving work, working fewer hours and lower pay for each hour. In 1980 children explained about 40% of the pay gap between women and men, in 2013 about 80%.",
+   "source": "Kleven, Landais and Søgaard, 2018",
+   "url": "https://www.nber.org/papers/w24219",
+   "date": "2018-01",
+   "basis": "measured"
+  },
+  {
+   "id": "race-us",
+   "cause": "the colour of your skin, in the United States",
+   "explains": "the middle white family owns nine times as much as the middle Black family",
+   "share": null,
+   "effect": 9.0,
+   "unit": "times the wealth: $332,100 against $36,800",
+   "of": "wealth in the United States",
+   "how": "Middle wealth of families in 2025: white $332,100, Black $36,800, Hispanic $79,600, Asian $677,600. 332.1 / 36.8 = 9.0, the widest gap since 2016.",
+   "source": "US Federal Reserve, Changes in U.S. Family Finances from 2022 to 2025",
+   "url": "https://www.federalreserve.gov/publications/files/scf26.pdf",
+   "date": "2026-10-09",
+   "basis": "measured"
+  },
+  {
+   "id": "age",
+   "cause": "how old you are",
+   "explains": "the middle family over 75 owns fifteen times as much as the middle family under 35",
+   "share": null,
+   "effect": 15.3,
+   "unit": "times the wealth: $504,900 against $33,000",
+   "of": "wealth in the United States",
+   "how": "Middle wealth of families in 2025: under 35 $33,000; 35 to 44 $155,600; 45 to 54 $253,700; 55 to 64 $411,900; 65 to 74 $431,300; 75 and over $504,900. 504.9 / 33.0 = 15.3. Saving takes time, and what is saved grows. Part of it is the year of birth and not age: the young of 2025 own less than the young of 2022 did ($42,700).",
+   "source": "US Federal Reserve, Changes in U.S. Family Finances from 2022 to 2025",
+   "url": "https://www.federalreserve.gov/publications/files/scf26.pdf",
+   "date": "2026-10-09",
+   "basis": "derived"
+  },
+  {
+   "id": "schooling",
+   "cause": "years at school",
+   "explains": "about 9% more pay for each extra year",
+   "share": null,
+   "effect": 0.09,
+   "unit": "more pay for each year of school",
+   "of": "income in the world",
+   "how": "Average of 1,120 estimates in 139 countries, 1950 to 2014. In the United States a worker with a university degree earns $1,752 a week at the middle, one who stopped after high school $993 (July to September 2026).",
+   "source": "Psacharopoulos and Patrinos, Education Economics 2018; BLS",
+   "url": "https://doi.org/10.1080/09645292.2018.1484426",
+   "date": "2018-06-07",
+   "basis": "estimate",
+   "also": [
+    "https://www.bls.gov/news.release/wkyeng.t05.htm"
+   ]
+  },
+  {
+   "id": "number-skill",
+   "cause": "being good with numbers",
+   "explains": "18% more pay for going from the middle to better than 84 of 100 people",
+   "share": null,
+   "effect": 0.18,
+   "unit": "more pay for one step up the skill scale",
+   "of": "income in 22 rich countries",
+   "how": "Skill tests of adults in 22 countries. One step is one standard deviation, the usual distance from the middle. It is 12 to 15% in the Nordic countries and 28% in the United States.",
+   "source": "Hanushek, Schwerdt, Wiederhold and Woessmann 2013",
+   "url": "https://doi.org/10.3386/w19762",
+   "date": "2013-12-01",
+   "basis": "estimate"
+  },
+  {
+   "id": "genes",
+   "cause": "the genes you are born with",
+   "explains": "about 40% of the differences between women and a little more than half between men, over a working life",
+   "share": 0.45,
+   "effect": null,
+   "unit": null,
+   "of": "lifetime pay in Finland",
+   "how": "Twenty years of pay of Finnish twins. Twins with the same genes are more alike in pay than twins who share only half. 0.45 is my middle of 40% and a little over 50%. The home the twins shared explains almost nothing. Genes work through a society: another country can give another number.",
+   "source": "Hyytinen, Ilmakunnas, Johansson and Toivanen, Journal of Economic Inequality 2019",
+   "url": "https://doi.org/10.1007/s10888-019-09413-x",
+   "date": "2019-05-14",
+   "basis": "estimate",
+   "judged": [
+    "share"
+   ]
+  },
+  {
+   "id": "character",
+   "cause": "your character: careful, open, kind, calm, lively",
+   "explains": "once age, schooling, parents and test scores are taken out, the five big traits explain 4% more of the differences in wealth and 1% more of those in lifetime pay",
+   "share": 0.04,
+   "effect": 0.006,
+   "unit": "more pay for one step more of carefulness, after allowing for studies that were never published",
+   "of": "wealth in the United States (older people)",
+   "how": "A survey of older Americans gives the 4% and the 1%; test scores add 2% to each. A review of many studies: one step more carefulness goes with 1.6% more pay, openness 1.9% more, kindness 1.7% less, worry 1.8% less. Studies that find nothing often stay in the drawer; allowing for that, carefulness adds only 0.6%. About 40% of character goes with genes.",
+   "source": "Duckworth, Weir, Tsukayama and Kwok 2012; Bulletin of Economic Research 2024",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3498890/",
+   "date": "2012-09-28",
+   "basis": "estimate",
+   "also": [
+    "https://doi.org/10.1111/boer.12437",
+    "repo:Tools/frontier/research/mobility.json"
+   ]
+  },
+  {
+   "id": "birth-year",
+   "cause": "the year you are born",
+   "explains": "90 of 100 Americans born in 1940 came to earn more than their parents; of those born in the 1980s only 50 did",
+   "share": null,
+   "effect": -40,
+   "unit": "fewer of 100 children who out-earn their parents",
+   "of": "income in the United States",
+   "how": "Census and tax records. 90 - 50 = 40. More than 70% of the fall comes from growth being shared less evenly, not from less growth.",
+   "source": "Chetty, Grusky, Hell, Hendren, Manduca and Narang, Science 2017",
+   "url": "https://doi.org/10.1126/science.aal4617",
+   "date": "2017-04-24",
+   "basis": "measured"
+  },
+  {
+   "id": "first-job-year",
+   "cause": "the year you leave school",
+   "explains": "9% less pay at first for those who finish in a slump; 4% less after five years, nothing after ten",
+   "share": null,
+   "effect": -0.09,
+   "unit": "of pay in the first year",
+   "of": "income of graduates in Canada",
+   "how": "Canadian graduates from 1982 to 1999, followed for ten years. A slump here means joblessness five points higher.",
+   "source": "Oreopoulos, von Wachter and Heisz 2012 (free version 2008)",
+   "url": "https://docs.iza.org/dp3578.pdf",
+   "date": "2008-06",
+   "basis": "estimate",
+   "also": [
+    "https://doi.org/10.1257/app.4.1.1"
+   ]
+  },
+  {
+   "id": "neighbourhood",
+   "cause": "the street you grow up in",
+   "explains": "about $302,000 more over a working life for a child who moves at about age 8 from a very poor area to a better one",
+   "share": null,
+   "effect": 302000,
+   "unit": "dollars over a working life",
+   "of": "income in the United States",
+   "how": "A lottery gave some poor families a voucher to move, others none, so the difference is caused by the place. After age 13 moving no longer helped. Friends matter too: poor children who grow up with as many well-off friends as rich children have earn 20% more later.",
+   "source": "Chetty, Hendren and Katz 2016; Chetty and others, Nature 2022",
+   "url": "https://opportunityinsights.org/paper/newmto/",
+   "date": "2015-05",
+   "basis": "measured",
+   "also": [
+    "https://doi.org/10.1038/s41586-022-04996-4"
+   ]
+  },
+  {
+   "id": "height-looks",
+   "cause": "height and looks",
+   "explains": "height goes with about 7% of the differences in pay; plain people earn 5 to 10% less than average-looking ones",
+   "share": 0.068,
+   "effect": -0.075,
+   "unit": "of pay for plain people (middle of 5 to 10%)",
+   "of": "income in the United States",
+   "how": "Four studies, 8,590 people: the link of height with income is 0.26 (0 is none, 1 is perfect) after sex, age and weight. 0.26 x 0.26 = 0.068. Most of it goes back to being tall at 16, so it may be confidence and not height. The looks numbers are from the 1970s and 1981.",
+   "source": "Judge and Cable 2004; Hamermesh and Biddle 1993; Persico, Postlewaite and Silverman 2004",
+   "url": "https://doi.org/10.1037/0021-9010.89.3.428",
+   "date": "2004-06-01",
+   "basis": "derived",
+   "also": [
+    "https://doi.org/10.3386/w4518",
+    "https://doi.org/10.1086/422566"
+   ]
+  },
+  {
+   "id": "illness",
+   "cause": "falling ill",
+   "explains": "a stay in hospital cuts pay by about 20% over the next three years, even for people with insurance",
+   "share": null,
+   "effect": -0.2,
+   "unit": "of pay, on average over three years",
+   "of": "income in the United States, insured people of 50 to 59",
+   "how": "A survey followed older Americans from 1992 to 2012, before and after a hospital stay. The lost pay is much larger than the extra bills ($1,429 a year). In the third year 11 fewer of 100 have a job.",
+   "source": "Dobkin, Finkelstein, Kluender and Notowidigdo, American Economic Review 2018",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5809140/",
+   "date": "2018-02-01",
+   "basis": "measured"
+  },
+  {
+   "id": "firm",
+   "cause": "the firm you work for",
+   "explains": "about a fifth of the differences in pay: the same person earns more in one firm than in another",
+   "share": 0.2,
+   "effect": null,
+   "unit": null,
+   "of": "pay in the United States and several European countries",
+   "how": "Earlier studies put the part that comes from the firm itself at about 20%; once a known error in the counting is taken out it is smaller. A second part is who works where: well-paid people gather in the same firms, and cleaners and cooks now work for other firms. That sorting is why two thirds of the growth of American pay gaps from 1978 to 2013 lies between firms and not inside them.",
+   "source": "Bonhomme and others, 2020; Song, Price, Guvenen, Bloom and von Wachter, Quarterly Journal of Economics 2019",
+   "url": "https://www.nber.org/papers/w27368",
+   "date": "2020-06",
+   "basis": "estimate",
+   "also": [
+    "https://ideas.repec.org/a/oup/qjecon/v134y2019i1p1-50..html",
+    "https://doi.org/10.1093/qje/qjy025"
+   ]
+  },
+  {
+   "id": "luck",
+   "cause": "luck and your own choices",
+   "explains": "what is left: about half of the differences in lifetime pay between twins is neither genes nor home",
+   "share": 0.5,
+   "effect": null,
+   "unit": null,
+   "of": "lifetime pay in Finland",
+   "how": "1 minus the 45% for genes and almost nothing for the shared home leaves about half: health, chance meetings, own choices, all in one. A test of pure luck: 14,341 people chose among unknown songs in separate worlds. The best songs rarely did badly and the worst rarely did well, but any other result was possible.",
+   "source": "Hyytinen and others 2019; Salganik, Dodds and Watts, Science 2006",
+   "url": "https://doi.org/10.1126/science.1121066",
+   "date": "2006-02-09",
+   "basis": "derived",
+   "judged": [
+    "share"
+   ],
+   "also": [
+    "https://doi.org/10.1007/s10888-019-09413-x"
+   ]
+  }
+ ],
+ "gates": [
+  {
+   "id": "cashier",
+   "who": "a supermarket cashier",
+   "flows": 1077756,
+   "flowIs": "food and drink sold at the tills",
+   "keeps": 34220,
+   "share": 0.0318,
+   "gate": "a place at the till, nothing more: a customer can scan the goods alone",
+   "hold": 0.05,
+   "hours": 37.0,
+   "scale": "by the hour",
+   "zone": "USA",
+   "people": 3106300,
+   "growth": -0.065,
+   "how": "Food and drink shops sold $1,006.3bn in 2025 (Census). They had 933,680 cashiers (BLS, May 2025). 1,006.3bn / 933,680 = $1.08m each. Pay is the middle full-year wage in those shops. Hours are the average for the job group in 2025 (US Bureau of Labor Statistics, table 23).",
+   "source": "US Census Bureau retail sales; BLS pay and jobs by industry, May 2025; BLS job outlook 2025 to 2035",
+   "url": "https://fred.stlouisfed.org/series/MRTSSM445USN",
+   "date": "2025-12-31",
+   "basis": "derived",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm",
+    "https://api.bls.gov/publicAPI/v2/timeseries/data/"
+   ],
+   "chain": "food",
+   "stock": false
+  },
+  {
+   "id": "pharmacist",
+   "who": "a pharmacist",
+   "flows": 3314206,
+   "flowIs": "medicines and goods sold by pharmacies",
+   "keeps": 132940,
+   "share": 0.0401,
+   "gate": "a licence: no prescription may leave the shop without one",
+   "hold": 0.75,
+   "hours": 38.3,
+   "scale": "by the hour",
+   "zone": "USA",
+   "people": 325200,
+   "growth": 0.052,
+   "how": "Pharmacies sold $404.3bn in 2025 (Census). They had 121,990 pharmacists (BLS). 404.3bn / 121,990 = $3.31m each. Pay is the middle wage in those shops; the head count is for all pharmacists. Hours are the average for the job group in 2025 (US Bureau of Labor Statistics, table 23).",
+   "source": "US Census Bureau retail sales; BLS pay and jobs by industry, May 2025; BLS job outlook 2025 to 2035",
+   "url": "https://fred.stlouisfed.org/series/MRTSSM44611USN",
+   "date": "2025-12-31",
+   "basis": "derived",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ],
+   "chain": "health",
+   "stock": false
+  },
+  {
+   "id": "house-agent",
+   "who": "a house agent",
+   "flows": 2700000,
+   "flowIs": "homes sold with this agent's help",
+   "keeps": 49670,
+   "share": 0.0184,
+   "gate": "a licence and a list of people who trust them",
+   "hold": 0.35,
+   "hours": 35,
+   "scale": "by the piece",
+   "zone": "USA",
+   "people": 1438569,
+   "growth": 0.017,
+   "how": "Middle agent in 2025: $2.7m of homes sold in nine deals, $59,200 of commission, $9,530 of costs. 59,200 - 9,530 = $49,670 kept, for about 35 hours a week. The head count is members of the agents' association.",
+   "source": "National Association of Realtors, 2026 Member Profile",
+   "url": "https://www.nar.realtor/news/economists-outlook/the-feature-sheet-2026-member-profile",
+   "date": "2026-06-25",
+   "basis": "derived",
+   "judged": [
+    "hold",
+    "hours"
+   ],
+   "also": [
+    "https://www.nar.realtor/newsroom/experienced-realtors-anchor-the-industry-as-housing-affordability-remains-top-hurdle-new-nar-report",
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ],
+   "chain": "shelter",
+   "stock": false
+  },
+  {
+   "id": "surgeon",
+   "who": "a surgeon",
+   "flows": 2707317,
+   "flowIs": "money one general surgeon brings in for a hospital",
+   "keeps": 350000,
+   "share": 0.129,
+   "gate": "ten or more years of training, and a licence",
+   "hold": 0.9,
+   "hours": 50,
+   "scale": "by the hour",
+   "zone": "USA",
+   "people": 54000,
+   "growth": 0.04,
+   "how": "Survey of hospital finance chiefs, 2018 to 2019: a general surgeon brings a hospital $2,707,317 a year and is paid $350,000. The middle pay of surgeons in 2025 is $369,540 (BLS). No newer survey of what they bring in was found.",
+   "source": "Merritt Hawkins, Physician Inpatient and Outpatient Revenue Survey",
+   "url": "https://prod.amnhealthcare.com/siteassets/candidate-blog/physician/merritthawkins_revenuesurvey_2019.pdf",
+   "date": "2019",
+   "basis": "estimate",
+   "judged": [
+    "hold",
+    "hours"
+   ],
+   "also": [
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ],
+   "chain": "health",
+   "stock": false
+  },
+  {
+   "id": "hospital-nurse",
+   "who": "a hospital nurse",
+   "flows": 900888,
+   "flowIs": "hospital care paid for, per nurse",
+   "keeps": 100220,
+   "share": 0.111,
+   "gate": "a licence and years of training",
+   "hold": 0.65,
+   "hours": 38.3,
+   "scale": "by the hour",
+   "zone": "USA",
+   "people": 2020230,
+   "growth": 0.056,
+   "how": "US hospital care cost $1.82tn in 2025. Hospitals had 2,020,230 registered nurses (BLS, May 2025). 1.82tn / 2,020,230 = $0.90m each. Doctors and machines share the same money, so this is what depends on a nurse, not what one nurse earns for the hospital. Hours are the average for the job group in 2025 (US Bureau of Labor Statistics, table 23).",
+   "source": "US health accounts for 2025, reported by HFMA; BLS pay and jobs by industry, May 2025",
+   "url": "https://www.hfma.org/finance-and-business-strategy/2025-us-healthcare-spending-cms-report/",
+   "date": "2026-12-17",
+   "basis": "derived",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ],
+   "chain": "health",
+   "stock": false
+  },
+  {
+   "id": "home-carer",
+   "who": "a carer in an old person's home",
+   "flows": 72800,
+   "flowIs": "what the family pays the care firm",
+   "keeps": 36230,
+   "share": 0.498,
+   "gate": "being there and being trusted; no licence in most places",
+   "hold": 0.4,
+   "hours": 34.5,
+   "scale": "by the hour",
+   "zone": "USA",
+   "people": 4677100,
+   "growth": 0.181,
+   "how": "Families paid $35 an hour in 2025 (CareScout survey). 35 x 2,080 hours = $72,800 for a full year. The carer's middle full-year wage in home care firms is $36,230 (BLS). Hours are the average for the job group in 2025 (US Bureau of Labor Statistics, table 23).",
+   "source": "Genworth and CareScout, Cost of Care Survey 2025; BLS pay and jobs by industry, May 2025",
+   "url": "https://investor.genworth.com/news-events/press-releases/detail/1054",
+   "date": "2026-03-02",
+   "basis": "derived",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ],
+   "chain": "health",
+   "stock": false
+  },
+  {
+   "id": "landlord",
+   "who": "a landlord with one rented house",
+   "flows": 19812,
+   "flowIs": "rent paid in a year",
+   "keeps": 11142,
+   "share": 0.562,
+   "gate": "owning the roof: the tenant can move, but only to another landlord",
+   "hold": 0.7,
+   "hours": 4,
+   "scale": "while asleep",
+   "zone": "USA",
+   "people": 9720000,
+   "growth": null,
+   "how": "Average rent for a one-home rental in 2024: $1,651 a month, so $19,812 a year. Average running costs in 2023: $8,670. 19,812 - 8,670 = $11,142 before any loan is paid. With a loan, the rent left covers only 80% of the payments at the middle. The head count is an estimate by iPropertyManagement for 2024; hours are under 20 a month for most.",
+   "source": "US Census Bureau, Rental Housing Finance Survey 2024",
+   "url": "https://www.census.gov/content/dam/Census/programs-surveys/rhfs/2024-rhfs-infographic.pdf",
+   "date": "2024",
+   "basis": "derived",
+   "judged": [
+    "hold",
+    "hours"
+   ],
+   "also": [
+    "https://www.baselane.com/resources/self-managing-landlord-statistics"
+   ],
+   "chain": "shelter",
+   "stock": false
+  },
+  {
+   "id": "truck-driver",
+   "who": "a truck driver",
+   "flows": 271420,
+   "flowIs": "freight paid for, per driver",
+   "keeps": 58640,
+   "share": 0.216,
+   "gate": "a truck licence and weeks away from home",
+   "hold": 0.35,
+   "hours": 38.7,
+   "scale": "by the piece",
+   "zone": "USA",
+   "people": 3450000,
+   "growth": 0.038,
+   "how": "US road freight earned $936.4bn in 2025 with 3.45m drivers (American Trucking Associations). 936.4bn / 3.45m = $271,420 each. Pay is the middle wage of heavy truck drivers (BLS). Hours are the average for the job group in 2025 (US Bureau of Labor Statistics, table 23).",
+   "source": "American Trucking Trends 2026, reported by The Trucker; BLS job outlook 2025 to 2035",
+   "url": "https://www.thetrucker.com/trucking-news/business/2026-american-trucking-trends-highlights-industry-gains-economic-pressures",
+   "date": "2026-10-27",
+   "basis": "derived",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ],
+   "chain": "movement",
+   "stock": false
+  },
+  {
+   "id": "ride-driver",
+   "who": "a driver for a ride app",
+   "flows": 22309,
+   "flowIs": "rides and meals ordered, per driver",
+   "keeps": 9897,
+   "share": 0.444,
+   "gate": "nothing: the app picks the next driver in seconds",
+   "hold": 0.03,
+   "hours": null,
+   "scale": "by the piece",
+   "zone": "world",
+   "people": 9700000,
+   "growth": 0.115,
+   "how": "Uber, last quarter of 2025: $54.1bn of orders, 9.7m drivers and couriers a month, who took home more than $24bn. Times four and divided by 9.7m: $22,309 ordered and $9,897 taken home each, before fuel and car. Most work part time. The growth is for US taxi drivers (BLS).",
+   "source": "Uber, fourth quarter 2025 prepared remarks",
+   "url": "https://s23.q4cdn.com/407969754/files/doc_earnings/2025/q4/transcript/Uber-Q4-25-Prepared-Remarks.pdf",
+   "date": "2025-12-31",
+   "basis": "derived",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ],
+   "chain": "movement",
+   "stock": false
+  },
+  {
+   "id": "meal-courier",
+   "who": "a meal courier",
+   "flows": 12752,
+   "flowIs": "meals and shopping carried",
+   "keeps": 2500,
+   "share": 0.196,
+   "gate": "nothing: millions can do it with a phone and a bicycle",
+   "hold": 0.02,
+   "hours": 4,
+   "scale": "by the piece",
+   "zone": "USA",
+   "people": 8000000,
+   "growth": 0.063,
+   "how": "More than 8m couriers earned nearly $20bn in the US in 2025: 20bn / 8m = $2,500 each. DoorDash orders were worth $102.0bn worldwide and couriers earned over $20bn of it, about one dollar in five, so $2,500 stands for about $12,750 of orders. Most do it now and then; the hours are my own guess, the firm gives none.",
+   "source": "DoorDash results for 2025 and Economic Impact Report 2025",
+   "url": "https://about.doordash.com/en-us/news/2025-eir",
+   "date": "2026-05-04",
+   "basis": "derived",
+   "judged": [
+    "hold",
+    "hours"
+   ],
+   "also": [
+    "https://s22.q4cdn.com/280253921/files/doc_financials/2025/q4/Q4-2025-Earnings-Press-Release.pdf",
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ],
+   "chain": "food",
+   "stock": false
+  },
+  {
+   "id": "garment-worker",
+   "who": "a sewing worker in Bangladesh",
+   "flows": 9675,
+   "flowIs": "clothes sent abroad, per worker",
+   "keeps": 1200,
+   "share": 0.124,
+   "gate": "nothing but speed: the next worker waits at the gate",
+   "hold": 0.05,
+   "hours": 48,
+   "scale": "by the piece",
+   "zone": "SAS",
+   "people": 4000000,
+   "growth": null,
+   "how": "Bangladesh sold $38.70bn of clothes abroad in the year to June 2026, made by about four million workers. 38.70bn / 4m = $9,675 each. The lowest legal wage is 12,500 taka, about $100 a month, so $1,200 a year. After weeks of protest it rises to about 17,500 taka from January 2027.",
+   "source": "The Financial Express (exports); Al Jazeera (workers and wage)",
+   "url": "https://www.aljazeera.com/news/2026/11/25/bangladesh-garment-workers-win-36-pay-rise-after-weeks-of-protest",
+   "date": "2026-11-25",
+   "basis": "derived",
+   "judged": [
+    "hold",
+    "hours"
+   ],
+   "also": [
+    "https://thefinancialexpress.com.bd/home/eu-share-erodes-as-bangladesh-rmg-exports-slip-164pc-to-3870b-in-fy26"
+   ],
+   "chain": "goods",
+   "stock": false
+  },
+  {
+   "id": "franchise-owner",
+   "who": "the owner of one McDonald's",
+   "flows": 4057000,
+   "flowIs": "meals sold in one restaurant",
+   "keeps": 518130,
+   "share": 0.128,
+   "gate": "a contract for the name and the place, and $1.5m to $2.8m to start",
+   "hold": 0.6,
+   "hours": null,
+   "scale": "by the piece",
+   "zone": "USA",
+   "people": null,
+   "growth": null,
+   "how": "Average sales of one US restaurant in 2025: $4,057,000. A broker estimates the owner earns $460,560 to $575,700; the middle is $518,130. First the firm takes 5% of sales, 4% for adverts, and rent. The firm wants an owner who runs the place in person every day, so this is not money while asleep.",
+   "source": "Vetted Biz, from McDonald's franchise papers",
+   "url": "https://www.vettedbiz.com/resources/mcdonalds-franchise",
+   "date": "2025-12-31",
+   "basis": "estimate",
+   "judged": [
+    "hold"
+   ],
+   "chain": "food",
+   "stock": false
+  },
+  {
+   "id": "visa",
+   "who": "Visa",
+   "flows": 18300000000000,
+   "flowIs": "card payments and cash passing over its network",
+   "keeps": 28110000000,
+   "share": 0.00154,
+   "gate": "a network: every shop takes it because every buyer has it",
+   "hold": 0.9,
+   "hours": 168,
+   "scale": "while asleep",
+   "zone": "world",
+   "people": 34800,
+   "growth": null,
+   "how": "Year to 30 September 2026: $18.3tn moved, $45.9bn taken in fees, $17.8bn of costs. 45.903 - 17.793 = $28.11bn of profit before tax and interest. It keeps about 15 cents of every $100, before tax. Its fees are 25 cents of every $100.",
+   "keepIs": "profit before tax and interest",
+   "source": "Visa annual report, fiscal 2026",
+   "url": "https://s29.q4cdn.com/385744025/files/doc_downloads/2026/AR/V_AR_2027_WO84_WR-85.pdf",
+   "date": "2026-09-30",
+   "basis": "measured",
+   "judged": [
+    "hold"
+   ],
+   "chain": "money",
+   "stock": false
+  },
+  {
+   "id": "us-tariff",
+   "who": "a tariff at the US border",
+   "flows": 3630618000000,
+   "flowIs": "goods bought from abroad",
+   "keeps": 173218600000,
+   "share": 0.0477,
+   "gate": "the law: goods cannot enter unless the duty is paid",
+   "hold": 0.8,
+   "hours": 168,
+   "scale": "while asleep",
+   "zone": "USA",
+   "people": null,
+   "growth": null,
+   "how": "Year to 30 September 2026: the US took $317.8bn in duties and paid back $144.6bn after the Supreme Court struck down part of them. 317.8 - 144.6 = $173.2bn kept, on $3,630.6bn of goods bought in.",
+   "keepIs": "duties after refunds",
+   "source": "US Treasury, Monthly Treasury Statement, September 2026; BEA goods imports",
+   "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/mts_table_4",
+   "date": "2026-09-30",
+   "basis": "derived",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://fred.stlouisfed.org/series/BOPGIMP"
+   ],
+   "chain": "goods",
+   "stock": false
+  },
+  {
+   "id": "income-tax",
+   "who": "the tax on income in the United States",
+   "flows": 27187723750000,
+   "flowIs": "all income of people in the US in a year",
+   "keeps": 2845500000000,
+   "share": 0.105,
+   "gate": "the law: the tax is taken out before the pay arrives",
+   "hold": 0.95,
+   "hours": 168,
+   "scale": "while asleep",
+   "zone": "USA",
+   "people": null,
+   "growth": null,
+   "how": "Year to September 2026: people in the US had an income of $27.2tn (the average of four quarters at yearly pace: 26,724, 27,057, 27,345 and 27,625bn). The state took $3,187bn in income tax and paid back $341bn, so it kept $2,846bn. On top came $1,812bn for state pensions, health care of the old and help for people without work.",
+   "keepIs": "income tax after money paid back",
+   "source": "US Treasury, Monthly Treasury Statement, September 2026; BEA personal income",
+   "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/mts_table_4",
+   "date": "2026-09-30",
+   "basis": "derived",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://fred.stlouisfed.org/series/PINCOME"
+   ],
+   "chain": "money",
+   "stock": false
+  },
+  {
+   "id": "amazon-shop",
+   "who": "Amazon's shop",
+   "flows": 830000000000,
+   "flowIs": "goods sold on its pages, its own and other sellers'",
+   "keeps": 34369000000,
+   "share": 0.0414,
+   "gate": "the place where buyers already are, and its warehouses",
+   "hold": 0.8,
+   "hours": 168,
+   "scale": "while asleep",
+   "zone": "world",
+   "people": null,
+   "growth": null,
+   "how": "About $830bn of goods were sold on Amazon in 2025, $575bn by outside sellers (Marketplace Pulse estimate). Its shops made $29.6bn in North America and $4.75bn abroad before tax: $34.4bn. Outside sellers paid it $172.2bn for selling and delivery, and advertisers $68.6bn.",
+   "keepIs": "profit before tax and interest of the shops",
+   "source": "Marketplace Pulse; Amazon annual report 2025",
+   "url": "https://www.marketplacepulse.com/articles/amazon-gmv-surpassed-800-billion-in-2025",
+   "date": "2025-12-31",
+   "basis": "estimate",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://fortune.com/company-assets/1491/quartr/annual-report-10-k-437c2-2026-02-06-11-24-02.pdf"
+   ],
+   "chain": "goods",
+   "stock": false
+  },
+  {
+   "id": "craft-seller",
+   "who": "a craft seller on Etsy",
+   "flows": 1868,
+   "flowIs": "handmade goods sold on the site",
+   "keeps": 1416,
+   "share": 0.758,
+   "gate": "a taste of their own, easy to copy",
+   "hold": 0.15,
+   "hours": null,
+   "scale": "by the piece",
+   "zone": "world",
+   "people": 5600000,
+   "growth": null,
+   "how": "Buyers spent $10,460.7m on Etsy in 2025 with 5.6m sellers: $1,868 each. The company takes about 24.2% in fees, posting and adverts, which leaves $1,416 before wool, wood and time.",
+   "source": "Etsy results for 2025",
+   "url": "https://seekingalpha.com/pr/20405358",
+   "date": "2025-12-31",
+   "basis": "derived",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://www.sec.gov/Archives/edgar/data/1370637/000137063726000019/etsy-20251231.htm"
+   ],
+   "chain": "goods",
+   "stock": false
+  },
+  {
+   "id": "financial-adviser",
+   "who": "a money adviser",
+   "flows": 78675952,
+   "flowIs": "savings under this adviser's care (a pile, not a yearly stream)",
+   "keeps": 446059,
+   "share": 0.00567,
+   "gate": "a licence and the trust of the families whose money it is",
+   "hold": 0.6,
+   "hours": 41.2,
+   "scale": "while asleep",
+   "zone": "USA",
+   "people": 299400,
+   "growth": 0.014,
+   "how": "LPL, the largest US network, autumn 2026: 32,597 advisers look after $2,564.6bn, so $78.7m each. Fees and commissions run at $507,000 a year each and 87.98% is paid to the adviser: 507,000 x 0.8798 = $446,000, before paying an office and helpers. The middle pay of all US advisers is $105,070 (BLS). Hours are the average for the job group in 2025 (US Bureau of Labor Statistics, table 23).",
+   "source": "LPL Financial, third quarter 2026 results",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001397911/000162828026067590/a2026q3earningsrelease.htm",
+   "date": "2026-09-30",
+   "basis": "derived",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ],
+   "chain": "money",
+   "stock": true
+  },
+  {
+   "id": "airline-pilot",
+   "who": "an airline pilot",
+   "flows": 2414914,
+   "flowIs": "money US airlines take in, per pilot",
+   "keeps": 232140,
+   "share": 0.0961,
+   "gate": "a licence, 1,500 hours in the air and a strong union",
+   "hold": 0.8,
+   "hours": 38.7,
+   "scale": "by the hour",
+   "zone": "USA",
+   "people": 104600,
+   "growth": 0.083,
+   "how": "US passenger airlines took in $252.6bn in 2025. There were 104,600 airline pilots. 252.6bn / 104,600 = $2.41m each. Airlines themselves kept only $6.0bn. Hours are the average for the job group in 2025 (US Bureau of Labor Statistics, table 23).",
+   "source": "US Bureau of Transportation Statistics, reported by Aerospace Global News; BLS job outlook 2025 to 2035",
+   "url": "https://aerospaceglobalnews.com/news/us-airlines-protitability-drop-2025-bts-report/",
+   "date": "2026-05-13",
+   "basis": "derived",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ],
+   "chain": "movement",
+   "stock": false
+  },
+  {
+   "id": "blackrock",
+   "who": "BlackRock, the largest manager of savings",
+   "flows": 14041518000000,
+   "flowIs": "savings under its care (a pile, not a yearly stream)",
+   "keeps": 7045000000,
+   "share": 0.000502,
+   "gate": "size and trust: the more it holds, the cheaper it is",
+   "hold": 0.75,
+   "hours": 168,
+   "scale": "while asleep",
+   "zone": "world",
+   "people": 24900,
+   "growth": null,
+   "how": "End of 2025: $14.0tn of other people's savings. It took $24.2bn in fees and kept $7.0bn before tax and interest ($9.6bn by its own count, leaving out one-off costs). Fees are 17 cents a year for every $100.",
+   "keepIs": "profit before tax and interest",
+   "source": "BlackRock results for 2025",
+   "url": "https://s24.q4cdn.com/856567660/files/doc_financials/2025/Q4/BLK-4Q25-Earnings-Release.pdf",
+   "date": "2025-12-31",
+   "basis": "measured",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://www.sec.gov/Archives/edgar/data/2012383/000130817926000262/ny-20260410.htm"
+   ],
+   "chain": "money",
+   "stock": true
+  },
+  {
+   "id": "big-bank",
+   "who": "JPMorgan, the largest US bank",
+   "flows": 2559320000000,
+   "flowIs": "savings left in its accounts (a pile, not a yearly stream)",
+   "keeps": 72595000000,
+   "share": 0.0284,
+   "gate": "a licence, and the promise of the state to pay savers if the bank fails",
+   "hold": 0.7,
+   "hours": 168,
+   "scale": "while asleep",
+   "zone": "USA",
+   "people": 322964,
+   "growth": null,
+   "how": "At the end of 2025 people and firms had $2,559bn in its accounts, and it had lent out $1,493bn. In 2025 it took in $182.4bn, spent $95.6bn on running the bank and set aside $14.2bn for loans that go bad: 182.447 - 95.640 - 14.212 = $72.6bn before tax.",
+   "keepIs": "profit before tax",
+   "source": "JPMorganChase, financial highlights 2025",
+   "url": "https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/financial-highlights-2025.pdf",
+   "date": "2025-12-31",
+   "basis": "derived",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://stockanalysis.com/stocks/jpm/company/"
+   ],
+   "chain": "money",
+   "stock": true
+  },
+  {
+   "id": "buyout-firm",
+   "who": "Blackstone, which buys whole firms and buildings with the savings of others",
+   "flows": 1275000000000,
+   "flowIs": "savings under its care (a pile, not a yearly stream)",
+   "keeps": 7019000000,
+   "share": 0.0055,
+   "gate": "savers leave their money with it for years, and it takes a part of every gain",
+   "hold": 0.6,
+   "hours": 168,
+   "scale": "while asleep",
+   "zone": "world",
+   "people": null,
+   "growth": null,
+   "how": "End of 2025: $1,275bn of other people's savings. It took in $14.2bn in 2025 and kept $7.0bn before tax and interest: 7.019 / 1,275 = 0.0055. That is 55 cents a year for every $100, eleven times what BlackRock keeps (5 cents).",
+   "keepIs": "profit before tax and interest",
+   "source": "StockAnalysis, from Blackstone accounts; Yahoo Finance on its fourth quarter 2025",
+   "url": "https://stockanalysis.com/stocks/bx/financials/",
+   "date": "2025-12-31",
+   "basis": "derived",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://finance.yahoo.com/news/blackstone-q4-earnings-call-highlights-014229992.html"
+   ],
+   "chain": "money",
+   "stock": true
+  },
+  {
+   "id": "waiter",
+   "who": "a waiter in a restaurant",
+   "flows": 287778,
+   "flowIs": "meals served in sit-down restaurants",
+   "keeps": 35300,
+   "share": 0.123,
+   "gate": "a smile and quick feet; the next waiter starts tomorrow",
+   "hold": 0.12,
+   "hours": 34.5,
+   "scale": "by the hour",
+   "zone": "USA",
+   "people": 2284400,
+   "growth": 0.02,
+   "how": "US households spent $494.9bn on meals in sit-down eating places in 2025 (BEA). These places had 1,719,730 waiters (BLS). 494.9bn / 1,719,730 = $287,800 each. Pay is the middle full-year wage with tips. Hours are the average for the job group in 2025 (US Bureau of Labor Statistics, table 23).",
+   "source": "BEA spending by type of product 2025; BLS pay and jobs by industry, May 2025",
+   "url": "https://raw.githubusercontent.com/Budget-Lab-Yale/Tax-Data/main/resources/nipa_2_4_5u.csv",
+   "date": "2026-04-09",
+   "basis": "derived",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm",
+    "https://api.bls.gov/publicAPI/v2/timeseries/data/"
+   ],
+   "chain": "food",
+   "stock": false
+  },
+  {
+   "id": "fast-food-worker",
+   "who": "a worker in a fast food shop",
+   "flows": 173910,
+   "flowIs": "meals sold over the counter",
+   "keeps": 30510,
+   "share": 0.175,
+   "gate": "nothing: learned in a week",
+   "hold": 0.05,
+   "hours": 34.5,
+   "scale": "by the hour",
+   "zone": "USA",
+   "people": 3855900,
+   "growth": 0.058,
+   "how": "US households spent $556.1bn on quick meals in 2025 (BEA). Eating places had 3,197,640 counter workers (BLS). 556.1bn / 3,197,640 = $173,900 each. Hours are the average for the job group in 2025 (US Bureau of Labor Statistics, table 23).",
+   "source": "BEA spending by type of product 2025; BLS pay and jobs by industry, May 2025",
+   "url": "https://raw.githubusercontent.com/Budget-Lab-Yale/Tax-Data/main/resources/nipa_2_4_5u.csv",
+   "date": "2026-04-09",
+   "basis": "derived",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm",
+    "https://api.bls.gov/publicAPI/v2/timeseries/data/"
+   ],
+   "chain": "food",
+   "stock": false
+  },
+  {
+   "id": "hairdresser",
+   "who": "a hairdresser",
+   "flows": 110897,
+   "flowIs": "hair, nails and beauty care paid for",
+   "keeps": 35790,
+   "share": 0.323,
+   "gate": "a licence, a steady hand and regulars who come back",
+   "hold": 0.35,
+   "hours": 34.5,
+   "scale": "by the piece",
+   "zone": "USA",
+   "people": 595000,
+   "growth": 0.077,
+   "how": "US households spent $96.8bn in hair, nail and beauty salons in 2025 (BEA). 595,000 hairdressers, 75,800 barbers and 201,800 nail artists shared it (BLS). 96.77bn / 872,600 = $110,900 each, before rent, products and the salon owner. Hours are the average for the job group in 2025 (US Bureau of Labor Statistics, table 23).",
+   "source": "BEA spending by type of product 2025; BLS job outlook 2025 to 2035",
+   "url": "https://raw.githubusercontent.com/Budget-Lab-Yale/Tax-Data/main/resources/nipa_2_4_5u.csv",
+   "date": "2026-04-09",
+   "basis": "derived",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ],
+   "chain": "goods",
+   "stock": false
+  },
+  {
+   "id": "childcare-worker",
+   "who": "a child care worker in a nursery",
+   "flows": 87578,
+   "flowIs": "what parents pay for child care",
+   "keeps": 34980,
+   "share": 0.399,
+   "gate": "trust and a rule on how many children each adult may mind",
+   "hold": 0.3,
+   "hours": 34.5,
+   "scale": "by the hour",
+   "zone": "USA",
+   "people": 1010300,
+   "growth": -0.02,
+   "how": "US households paid $88.5bn for day care and child care in 2025 (BEA). 1,010,300 child care workers did it (BLS). 88.48bn / 1,010,300 = $87,600 each. One place costs $13,128 a year on average (Child Care Aware, 2024). Hours are the average for the job group in 2025 (US Bureau of Labor Statistics, table 23).",
+   "source": "BEA spending by type of product 2025; BLS job outlook 2025 to 2035",
+   "url": "https://raw.githubusercontent.com/Budget-Lab-Yale/Tax-Data/main/resources/nipa_2_4_5u.csv",
+   "date": "2026-04-09",
+   "basis": "derived",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm",
+    "https://www.childcareaware.org/price-landscape24/"
+   ],
+   "chain": "learning",
+   "stock": false
+  },
+  {
+   "id": "school-teacher",
+   "who": "a primary school teacher",
+   "flows": 271333,
+   "flowIs": "school money spent on this teacher's pupils",
+   "keeps": 63980,
+   "share": 0.236,
+   "gate": "a licence, and children who cannot be taught by the thousand",
+   "hold": 0.5,
+   "hours": 38.3,
+   "scale": "by the hour",
+   "zone": "USA",
+   "people": 1419300,
+   "growth": -0.004,
+   "how": "US state schools spent $17,619 on each pupil in 2024 (Census). There are 15.4 pupils for each teacher (2021, the newest from the statistics office). 17,619 x 15.4 = $271,300 each. Hours are the average for the job group in 2025 (US Bureau of Labor Statistics, table 23).",
+   "source": "US Census Bureau school finances 2024; NCES; BLS May 2025",
+   "url": "https://www.census.gov/newsroom/press-releases/2026/school-system-finances.html",
+   "date": "2026-05-07",
+   "basis": "derived",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://nces.ed.gov/fastfacts/display.asp?id=28",
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ],
+   "chain": "learning",
+   "stock": false
+  },
+  {
+   "id": "software-engineer",
+   "who": "a worker at Meta, mostly software engineers",
+   "flows": 2548279,
+   "flowIs": "adverts sold, per worker",
+   "keeps": 388200,
+   "share": 0.152,
+   "gate": "a rare skill, and code that serves billions at once",
+   "hold": 0.6,
+   "hours": 38.3,
+   "scale": "by the hour",
+   "zone": "USA",
+   "people": 1717800,
+   "growth": 0.102,
+   "how": "Meta took in $200.97bn in 2025 with 78,865 staff: 200.97bn / 78,865 = $2.55m each. The middle worker was paid $388,200, shares included. The middle US software developer earns $135,980 (BLS); the head count is for all of them. Hours are the average for the job group in 2025 (US Bureau of Labor Statistics, table 23).",
+   "source": "Meta proxy statement 2026; repo company data; BLS job outlook",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026025532/meta-20260416.htm",
+   "date": "2026-04-16",
+   "basis": "derived",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm",
+    "repo:Tools/frontier/research/companies.json"
+   ],
+   "chain": "intelligence",
+   "stock": false
+  },
+  {
+   "id": "ai-lab-worker",
+   "who": "someone who works at a maker of AI (Anthropic)",
+   "flows": 6656981,
+   "flowIs": "AI sold, per worker",
+   "keeps": 1070755,
+   "share": 0.161,
+   "gate": "a skill that few people have, while every firm wants it",
+   "hold": 0.6,
+   "hours": null,
+   "scale": "by the hour",
+   "zone": "USA",
+   "people": 5300,
+   "growth": null,
+   "how": "In the twelve months to September 2026 the firm sold $35.28bn (4.585 - 2.545 + 33.242) with about 5,300 people: $6.7m each. Its people cost it $5.68bn (1.839 - 1.027 + 4.863): $1.07m each on average, bosses included, about two thirds of it in shares. Many joined during the year, so a full year brings more. The firm itself still lost $4.1bn (8.060 - 5.224 + 1.260).",
+   "keepIs": "average cost of a worker, shares included",
+   "source": "Anthropic share prospectus, November 2026",
+   "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026073045/anthropicpbc-fwpjapanamend.htm",
+   "date": "2026-11-12",
+   "basis": "derived",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "repo:Tools/frontier/research/companies.json"
+   ],
+   "chain": "intelligence",
+   "stock": false
+  },
+  {
+   "id": "it-worker-india",
+   "who": "a software worker at Infosys in India",
+   "flows": 61446,
+   "flowIs": "software work sold, per worker",
+   "keeps": 12598,
+   "share": 0.205,
+   "gate": "a degree and English, shared by millions of others",
+   "hold": 0.2,
+   "hours": 45,
+   "scale": "by the hour",
+   "zone": "IND",
+   "people": 328062,
+   "growth": null,
+   "how": "Infosys sold $20.16bn of work in the year to March 2026 with about 328,000 people: 20.158bn / 328,062 = $61,400 each. The middle worker earned 1,113,024 rupees, about $12,600 at 88.35 rupees to the dollar.",
+   "source": "Business Today on the Infosys annual report; StockAnalysis",
+   "url": "https://www.businesstoday.in/latest/corporate/story/infosys-pay-check-ceo-salil-parekh-took-home-rs82-6-crore-742-times-median-employee-pay-534067-2026-05-30",
+   "date": "2026-05-30",
+   "basis": "derived",
+   "judged": [
+    "hold",
+    "hours"
+   ],
+   "also": [
+    "https://stockanalysis.com/stocks/infy/financials/",
+    "https://stockanalysis.com/stocks/infy/company/"
+   ],
+   "chain": "intelligence",
+   "stock": false
+  },
+  {
+   "id": "phone-assembler",
+   "who": "a worker who puts phones together in China",
+   "flows": 425164,
+   "flowIs": "phones and computers made, per worker",
+   "keeps": 5426,
+   "share": 0.0128,
+   "gate": "nothing: the line trains a newcomer in days",
+   "hold": 0.05,
+   "hours": 60,
+   "scale": "by the hour",
+   "zone": "CHN",
+   "people": 610000,
+   "growth": null,
+   "how": "Foxconn sold $259.35bn of machines in 2025 with about 610,000 staff: $425,000 each, most of it the price of the parts. A line worker at the Zhengzhou plant took home about 3,000 to 3,500 yuan a month with extra hours, most of them for about 60 hours a week: 3,250 x 12 / 7.19 = $5,430.",
+   "source": "China Labor Watch report on Foxconn, 2025; repo company data",
+   "url": "https://chinalaborwatch.org/wp-content/uploads/2025/09/Foxconn-Report-2025-24-Sept-v2.pdf",
+   "date": "2025-09-24",
+   "basis": "derived",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://companiesmarketcap.com/foxconn/revenue/",
+    "https://companiesmarketcap.com/foxconn/employees/"
+   ],
+   "chain": "goods",
+   "stock": false
+  },
+  {
+   "id": "call-centre-agent",
+   "who": "a call centre worker",
+   "flows": 25838,
+   "flowIs": "phone help sold to other firms, per worker",
+   "keeps": 17590,
+   "share": 0.681,
+   "gate": "nothing a machine cannot learn",
+   "hold": 0.05,
+   "hours": 36.9,
+   "scale": "by the hour",
+   "zone": "world",
+   "people": 446716,
+   "growth": -0.053,
+   "how": "Teleperformance, the largest call centre firm, sold 10,209m euros of work in 2025 with 446,716 people: 22,853 euros each. Its wage bill was 6,950m euros, so 15,558 euros each, bosses included. At $1.13 a euro. The ten-year change is for US customer service staff (BLS). Hours are the average for the job group in 2025 (US Bureau of Labor Statistics, table 23).",
+   "source": "Teleperformance results for 2025; BLS job outlook",
+   "url": "https://www.tp.com/media/pxmfy4dy/tp-press-release-2025-annual-results.pdf",
+   "date": "2025-12-31",
+   "basis": "derived",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://stockanalysis.com/quote/epa/TEP/company/",
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ],
+   "chain": "goods",
+   "stock": false
+  },
+  {
+   "id": "mobile-money-agent",
+   "who": "a mobile money agent in Kenya",
+   "flows": 967989,
+   "flowIs": "phone money moved by the network, per agent",
+   "keeps": 868,
+   "share": 0.000897,
+   "gate": "a small shop in the right place and a pile of cash",
+   "hold": 0.2,
+   "hours": 60,
+   "scale": "by the piece",
+   "zone": "AFR",
+   "people": 333011,
+   "growth": null,
+   "how": "M-Pesa moved 41.68 trillion shillings in the year to March 2026 with 333,011 agents: 125m each, though much of it now goes from phone to phone without an agent. The average agent earned 112,244 shillings in commission, before rent and guards. At 129.3 shillings a dollar.",
+   "source": "Business Daily Africa; TechTrends Kenya, from Safaricom reports",
+   "url": "https://www.businessdailyafrica.com/bd/economy/rising-agent-numbers-cut-average-m-pesa-commissions-5536894",
+   "date": "2026-07-25",
+   "basis": "derived",
+   "judged": [
+    "hold",
+    "hours"
+   ],
+   "also": [
+    "https://techtrendske.co.ke/2026/10/28/mpesa-merchant-network-fy2026/"
+   ],
+   "chain": "money",
+   "stock": false
+  },
+  {
+   "id": "us-farmer",
+   "who": "a farmer in the United States",
+   "flows": 289920,
+   "flowIs": "crops and animals sold, per farm",
+   "keeps": 87292,
+   "share": 0.301,
+   "gate": "owning land; the price is set by the world, not by the farmer",
+   "hold": 0.4,
+   "hours": 45,
+   "scale": "by the piece",
+   "zone": "USA",
+   "people": 1865000,
+   "growth": -0.034,
+   "how": "US farms sold $540.7bn in 2025 and kept $162.8bn. With 1,865,000 farms that is $289,900 and $87,300 each on average. But the middle farm lost $494 and lived on a job elsewhere worth $94,007: a few very large farms earn nearly all of it.",
+   "source": "USDA Economic Research Service, December 2026; USDA farm count",
+   "url": "https://ers.usda.gov/topics/farm-economy/farm-sector-income-finances/farm-sector-income-forecast",
+   "date": "2026-12-02",
+   "basis": "derived",
+   "judged": [
+    "hold",
+    "hours"
+   ],
+   "also": [
+    "https://www.ers.usda.gov/topics/farm-economy/farm-household-well-being/farm-household-income-forecast",
+    "https://farmpolicynews.illinois.edu/2026/02/number-of-u-s-farms-shrank-by-15000-in-2025/",
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ],
+   "chain": "food",
+   "stock": false
+  },
+  {
+   "id": "cocoa-farmer",
+   "who": "a cocoa farmer in Ivory Coast",
+   "flows": 50998,
+   "flowIs": "chocolate sold in shops from this farm's beans",
+   "keeps": 2471,
+   "share": 0.0485,
+   "gate": "nothing: millions of farms sell the same bean",
+   "hold": 0.05,
+   "hours": null,
+   "scale": "by the piece",
+   "zone": "AFR",
+   "people": null,
+   "growth": null,
+   "how": "A Fairtrade farm family sold 2,828 euros of cocoa in 2024 and kept 2,284 after costs. Farmers get about 6% of the price of a chocolate bar, so shoppers paid about 2,828 / 0.06 = 47,100 euros for it. At $1.082 a euro. The family lives on 3,388 euros in all, 44% of what a decent life costs there.",
+   "source": "Impact Institute for Fairtrade, cocoa household income study 2025; ONE",
+   "url": "https://fairtrade.net/content/dam/fairtrade/fairtrade-switzerland/studien/de/Cocoa%20household%20income%20study%202025%20FULL%20REPORT%20ENG.pdf",
+   "date": "2025-09",
+   "basis": "derived",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://insider.one.org/p/chocolates-bitter-truth"
+   ],
+   "chain": "food",
+   "stock": false
+  },
+  {
+   "id": "author",
+   "who": "a full-time writer of books",
+   "flows": 80000,
+   "flowIs": "books sold in shops",
+   "keeps": 10000,
+   "share": 0.125,
+   "gate": "a voice of one's own; but anyone may write",
+   "hold": 0.2,
+   "hours": null,
+   "scale": "while asleep",
+   "zone": "USA",
+   "people": 140300,
+   "growth": -0.003,
+   "how": "Middle book income of a full-time US author in 2022: $10,000, and $20,000 with talks and teaching. Writers usually get about 10% to 15% of the shop price (my own middle: 12.5%), so readers paid about 10,000 / 0.125 = $80,000.",
+   "source": "Authors Guild income survey 2023",
+   "url": "https://authorsguild.org/news/key-takeaways-from-2023-author-income-survey/",
+   "date": "2023-09-27",
+   "basis": "derived",
+   "judged": [
+    "hold",
+    "flows"
+   ],
+   "also": [
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ],
+   "chain": "attention",
+   "stock": false
+  },
+  {
+   "id": "musician",
+   "who": "the 100,000th best paid artist on Spotify",
+   "flows": 12895,
+   "flowIs": "what listeners and advertisers paid for the songs",
+   "keeps": 7300,
+   "share": 0.566,
+   "gate": "a sound of one's own, among millions of others",
+   "hold": 0.15,
+   "hours": null,
+   "scale": "while asleep",
+   "zone": "world",
+   "people": 100000,
+   "growth": 0.003,
+   "how": "This artist's songs earned $7,300 on Spotify in 2025, shared with the label and the writers. Spotify took in 17,186m euros ($19.4bn) and paid out about $11bn, so listeners paid about 7,300 x 19.4 / 11 = $12,900. Only 13,800 artists passed $100,000.",
+   "source": "Spotify Loud and Clear 2026; StockAnalysis",
+   "url": "https://newsroom.spotify.com/2026-03-11/loud-and-clear-music-economics-highlights/",
+   "date": "2026-03-11",
+   "basis": "derived",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://stockanalysis.com/stocks/spot/financials/",
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ],
+   "chain": "attention",
+   "stock": false
+  },
+  {
+   "id": "video-maker-100k",
+   "who": "a video maker with 100,000 followers",
+   "flows": 29091,
+   "flowIs": "adverts shown beside the videos",
+   "keeps": 16000,
+   "share": 0.55,
+   "gate": "an audience that comes for this face",
+   "hold": 0.3,
+   "hours": null,
+   "scale": "while asleep",
+   "zone": "world",
+   "people": 1878000,
+   "growth": null,
+   "how": "Middle income of 731 makers with 100,000 to 500,000 followers in 2025: about $16,000 from all sources (own count from the public answers of the survey, which asks for ranges). YouTube gives makers 55% of advert money, so if all of it came from adverts, advertisers paid about 16,000 / 0.55 = $29,100. The head count is 1,499,697 TikTok accounts and about 378,000 YouTube channels above 100,000 followers that posted in the last six months. Many makers have both, so there are fewer people than that.",
+   "source": "CreatorIQ, State of Creators 2026; YouTube Help",
+   "url": "https://www.creatoriq.com/whitepaper/state-of-creators",
+   "date": "2026-06-29",
+   "basis": "derived",
+   "judged": [
+    "hold",
+    "flows"
+   ],
+   "also": [
+    "https://support.google.com/youtube/answer/72902?hl=en",
+    "https://api.hubapi.com/cms/v3/hubdb/tables/383994891/rows?portalId=21030792",
+    "https://influencers.club/index/",
+    "repo:Tools/frontier/research/mobility.json"
+   ],
+   "chain": "attention",
+   "stock": false
+  },
+  {
+   "id": "app-maker",
+   "who": "someone who makes and sells an app",
+   "flows": 864,
+   "flowIs": "paid by users one year after launch",
+   "keeps": 734,
+   "share": 0.85,
+   "gate": "code that copies itself for free; so can the next maker's",
+   "hold": 0.15,
+   "hours": null,
+   "scale": "while asleep",
+   "zone": "world",
+   "people": null,
+   "growth": null,
+   "how": "Middle new app one year after launch: $72 a month, so $864 a year. The best tenth pass $2,574 a month. 17.3% of new apps reach $1,000 a month within two years. The shop takes 15% from small makers: 864 x 0.85 = $734 kept.",
+   "source": "RevenueCat, State of Subscription Apps 2026; Apple",
+   "url": "https://www.revenuecat.com/state-of-subscription-apps",
+   "date": "2026-01",
+   "basis": "derived",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://developer.apple.com/app-store/small-business-program/"
+   ],
+   "chain": "intelligence",
+   "stock": false
+  },
+  {
+   "id": "sole-trader",
+   "who": "someone who works for themselves",
+   "flows": 66346,
+   "flowIs": "sales of a one-person business",
+   "keeps": 12129,
+   "share": 0.183,
+   "gate": "a skill and a few good customers",
+   "hold": 0.25,
+   "hours": null,
+   "scale": "by the piece",
+   "zone": "USA",
+   "people": 31100000,
+   "growth": null,
+   "how": "US tax returns for 2023: 31.1m one-person businesses kept $377.2bn, so $12,100 each. Sales were $2,080bn in 2022 and fell 0.8%: 2,063bn / 31.1m = $66,300 each. Many are side jobs.",
+   "source": "US Internal Revenue Service, Statistics of Income Bulletin, autumn 2026",
+   "url": "https://www.irs.gov/statistics/soi-tax-stats-soi-bulletin-fall-2026",
+   "date": "2026",
+   "basis": "derived",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://www.irs.gov/statistics/soi-tax-stats-soi-bulletin-spring-2025"
+   ],
+   "chain": "goods",
+   "stock": false
+  },
+  {
+   "id": "big-firm-lawyer",
+   "who": "a lawyer in her fourth year at a top firm",
+   "flows": 1388630,
+   "flowIs": "fees paid to the firm, per lawyer",
+   "keeps": 415000,
+   "share": 0.299,
+   "gate": "a licence, a famous firm's name and very long hours",
+   "hold": 0.45,
+   "hours": 60,
+   "scale": "by the hour",
+   "zone": "USA",
+   "people": 128868,
+   "growth": 0.047,
+   "how": "The 100 largest US law firms took in $178.95bn in 2025 with 128,868 lawyers: $1.39m each. The going rate in 2026 for a fourth-year lawyer is $310,000 plus about $105,000 in bonuses, if they stay as last year. The partners who own the firm share the rest: $3.59m each on average.",
+   "source": "National Law Review on the Am Law 100, 2026; Biglaw Investor pay scale",
+   "url": "https://natlawreview.com/press-releases/2026-am-law-100-kirkland-hits-10b-wachtell-tops-12m-partner-pay",
+   "date": "2026-04",
+   "basis": "derived",
+   "judged": [
+    "hold",
+    "hours"
+   ],
+   "also": [
+    "https://www.biglawinvestor.com/biglaw-salary-scale/",
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm",
+    "https://www.lawfuel.com/infographics/amlaw100-2026-enhanced.html"
+   ],
+   "chain": "money",
+   "stock": false
+  },
+  {
+   "id": "basketball-player",
+   "who": "a player in the top US basketball league",
+   "flows": 28333333,
+   "flowIs": "league income, per player",
+   "keeps": 11616667,
+   "share": 0.41,
+   "gate": "a talent that a few hundred people on earth have",
+   "hold": 0.85,
+   "hours": null,
+   "scale": "by the piece",
+   "zone": "USA",
+   "people": 450,
+   "growth": 0.055,
+   "how": "The league took in $12.75bn in 2024/25. By contract players get 51% of the $10.25bn that counts as game income: $5.23bn. Shared by 450 main places (30 teams of 15): $28.3m comes in and $11.6m is kept each, on average. The growth is for all US athletes (BLS).",
+   "source": "Hoops Rumors, from Sportico",
+   "url": "https://www.hoopsrumors.com/2025/11/nba-projecting-14-3-billion-in-revenue-for-2025-26-season.html",
+   "date": "2025-11-12",
+   "basis": "derived",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ],
+   "chain": "attention",
+   "stock": false
+  },
+  {
+   "id": "store-manager",
+   "who": "the manager of one Walmart supermarket",
+   "flows": 104813368,
+   "flowIs": "goods sold in one shop",
+   "keeps": 374000,
+   "share": 0.00357,
+   "gate": "knowing how to run a shop with a hundred million dollars of sales, and its people",
+   "hold": 0.45,
+   "hours": 50,
+   "scale": "by the hour",
+   "zone": "USA",
+   "people": 4608,
+   "growth": null,
+   "how": "Walmart's US shops sold about $483bn in the year to January 2026. There are 4,608 of them: $104.8m each. A manager of a large shop is paid $218,000 to $530,000 with shares and bonus; the middle is $374,000.",
+   "source": "Walmart, What do Walmart associates make; Walmart location facts",
+   "url": "https://corporate.walmart.com/askwalmart/how-much-do-walmart-associates-make",
+   "date": "2026-10-31",
+   "basis": "derived",
+   "judged": [
+    "hold",
+    "hours"
+   ],
+   "also": [
+    "https://corporate.walmart.com/about/location-facts",
+    "https://stockanalysis.com/stocks/wmt/revenue/"
+   ],
+   "chain": "food",
+   "stock": false
+  },
+  {
+   "id": "giant-founder",
+   "who": "a founder who still owns about 8% of a giant firm (Amazon's)",
+   "flows": 716924000000,
+   "flowIs": "sales of the firm",
+   "keeps": 6291270000,
+   "share": 0.00878,
+   "gate": "owning a slice of the machine others work in",
+   "hold": 0.95,
+   "hours": null,
+   "scale": "while asleep",
+   "zone": "USA",
+   "people": 1,
+   "growth": null,
+   "how": "Amazon sold $716.9bn in 2025 and kept $77.7bn after tax. Its founder holds about 8.1% (878 million shares, November 2026): 0.081 x 77.67 = $6.3bn of profit belongs to him in a year. Nothing of it is paid out, so it shows up as a higher share price.",
+   "keepIs": "his share of profit after tax",
+   "source": "Amazon annual report 2025; Revenue Memo on his share report of November 2026",
+   "url": "https://www.revenuememo.com/p/who-owns-amazon",
+   "date": "2026-11-30",
+   "basis": "derived",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://fortune.com/company-assets/1491/quartr/annual-report-10-k-437c2-2026-02-06-11-24-02.pdf",
+    "repo:Docs/research/advantage/owners.json"
+   ],
+   "chain": "goods",
+   "stock": false
+  },
+  {
+   "id": "big-firm-boss",
+   "who": "the boss of one of the 500 largest US firms",
+   "flows": 42000000000,
+   "flowIs": "sales of the firm, on average",
+   "keeps": 17700000,
+   "share": 0.000421,
+   "gate": "one chair at the top, given and taken away by a board",
+   "hold": 0.5,
+   "hours": null,
+   "scale": "by the hour",
+   "zone": "USA",
+   "people": 500,
+   "growth": 0.032,
+   "how": "The 500 largest US firms sold $21.0tn in their last year: $42bn each. The middle one of 337 bosses of such firms (all in the S&P 500, a list of the largest firms on the stock exchange) was paid $17.7m for 2025; the middle gift of shares was $10.9m. At half of their firms the worker in the middle of the pay list would need 200 years to earn as much. The growth is for all 291,600 chief bosses in the US (BLS).",
+   "source": "Equilar and Associated Press, CEO pay study 2026; Fortune 500, 2026",
+   "url": "https://www.equilar.com/reports/127-equilar-associated-press-ceo-pay-study-2026.html",
+   "date": "2026-05-27",
+   "basis": "derived",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://fortune.com/ranking/fortune500/",
+    "https://wtop.com/national/2026/05/median-pay-for-ceos-rose-nearly-6-in-2025-but-some-compensation-packages-were-eye-popping/",
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ],
+   "chain": "money",
+   "stock": false
+  },
+  {
+   "id": "share-saver",
+   "who": "a saver with $100,000 in shares",
+   "flows": 100000,
+   "flowIs": "savings at work (a pile, not a yearly stream)",
+   "keeps": 6600,
+   "share": 0.066,
+   "gate": "having money that is not needed this month",
+   "hold": 0.5,
+   "hours": 0,
+   "scale": "while asleep",
+   "zone": "USA",
+   "people": null,
+   "growth": null,
+   "how": "US shares grew 6.6% a year after rising prices, on average from 1900 to 2025: 100,000 x 0.066 = $6,600 a year. In one ten-year period out of eight they lost.",
+   "source": "UBS Global Investment Returns Yearbook 2026",
+   "url": "https://www.ubs.com/content/dam/assets/wm/static/cio/documents/giry2026-summary-public.pdf",
+   "date": "2025-12-31",
+   "basis": "derived",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+    "repo:Tools/frontier/research/mobility.json"
+   ],
+   "chain": "money",
+   "stock": true
+  },
+  {
+   "id": "member-of-congress",
+   "who": "a member of the US Congress",
+   "flows": 13823925234,
+   "flowIs": "state spending voted, per member",
+   "keeps": 174000,
+   "share": 1.26e-05,
+   "gate": "an election: only 535 people may vote on the money",
+   "hold": 0.9,
+   "hours": 60,
+   "scale": "by the hour",
+   "zone": "USA",
+   "people": 535,
+   "growth": null,
+   "how": "The US state spent $7,395.8bn in the year to September 2026. 535 members vote on it: $13.8bn each. The pay has been $174,000 since 2009.",
+   "source": "US Treasury, Monthly Treasury Statement, September 2026; US Senate",
+   "url": "https://www.senate.gov/senators/SenateSalariesSince1789.htm",
+   "date": "2026-09-30",
+   "basis": "derived",
+   "judged": [
+    "hold",
+    "hours"
+   ],
+   "also": [
+    "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/mts_table_5"
+   ],
+   "chain": "money",
+   "stock": false
+  },
+  {
+   "id": "youtube",
+   "who": "YouTube, the video page",
+   "flows": 40367000000,
+   "flowIs": "adverts shown beside videos",
+   "keeps": 18165150000,
+   "share": 0.45,
+   "gate": "everyone watches there because everyone uploads there",
+   "hold": 0.9,
+   "hours": 168,
+   "scale": "while asleep",
+   "zone": "world",
+   "people": null,
+   "growth": null,
+   "how": "Advertisers paid YouTube $40.4bn in 2025. It gives 55% of it to the makers of long videos (45% for short ones). 40.367 x 0.45 = $18.2bn is left before its own computers and staff. This money is also inside Google's row.",
+   "keepIs": "share of advert money kept, before costs",
+   "source": "Alphabet annual report 2025; YouTube Help",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+   "date": "2025-12-31",
+   "basis": "derived",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://support.google.com/youtube/answer/72902?hl=en"
+   ],
+   "chain": "attention",
+   "stock": false,
+   "inside": "google-search"
+  },
+  {
+   "id": "google-search",
+   "who": "Google, where people look things up",
+   "flows": 342721000000,
+   "flowIs": "paid to Google by advertisers and users",
+   "keeps": 139404000000,
+   "share": 0.407,
+   "gate": "91 of every 100 searches in the world pass here",
+   "hold": 0.85,
+   "hours": 168,
+   "scale": "while asleep",
+   "zone": "world",
+   "people": 190820,
+   "growth": null,
+   "how": "Google's services took in $342.7bn in 2025, of which $224.5bn from adverts beside search. They kept $139.4bn before tax. It paid $59.9bn to Apple, phone makers and partner pages that send it people.",
+   "keepIs": "profit before tax and interest",
+   "source": "Alphabet annual report 2025",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+   "date": "2025-12-31",
+   "basis": "measured",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://gs.statcounter.com/search-engine-market-share"
+   ],
+   "chain": "attention",
+   "stock": false
+  },
+  {
+   "id": "app-store",
+   "who": "Apple's App Store",
+   "flows": 91300000000,
+   "flowIs": "digital goods bought in iPhone apps",
+   "keeps": 27390000000,
+   "share": 0.3,
+   "gate": "the only door for apps on an iPhone, until courts began to open others",
+   "hold": 0.75,
+   "hours": 168,
+   "scale": "while asleep",
+   "zone": "world",
+   "people": null,
+   "growth": null,
+   "how": "Appfigures counts $91.3bn paid in iPhone apps in 2024, of which Apple took over $27.39bn. In 2025 $1.4tn of trade passed through apps, but more than 90% of it pays Apple nothing. In 2025 people spent $155.8bn in the app shops of Apple and Google together, 21.6% more than in 2024; Apple's own part of that was not found. Since a US court ruling its US commission has fallen 18% in 2026.",
+   "keepIs": "commission before costs",
+   "source": "Appfigures, reported by TechCrunch; Apple; MacRumors",
+   "url": "https://techcrunch.com/2025/05/08/appfigures-apple-made-over-10b-from-us-app-store-comissions-last-year",
+   "date": "2025-05-08",
+   "basis": "estimate",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://apple.com/newsroom/2026/06/app-store-ecosystem-reaches-1-point-4-trillion-usd-as-developers-thrive-globally/",
+    "https://macrumors.com/2026/08/18/apple-app-store-revenue-falling",
+    "https://techcrunch.com/2026/01/14/app-downloads-declined-again-in-2025-but-consumer-spending-soared-to-nearly-156b"
+   ],
+   "chain": "attention",
+   "stock": false
+  },
+  {
+   "id": "nvidia",
+   "who": "NVIDIA, maker of AI chips",
+   "flows": 361808000000,
+   "flowIs": "chips and machines it sold in twelve months",
+   "keeps": 239090000000,
+   "share": 0.661,
+   "gate": "the best chip and the software everyone learned on",
+   "hold": 0.85,
+   "hours": 168,
+   "scale": "while asleep",
+   "zone": "world",
+   "people": 42000,
+   "growth": null,
+   "how": "In the twelve months to 25 October 2026 it sold $361.8bn and kept $239.1bn before tax. That is last year, less its first nine months, plus the nine months of this year: 215.938 - 147.811 + 293.681 = 361.8 and 130.387 - 86.088 + 194.791 = 239.1. Its buyers build halls for AI: the four largest US cloud firms alone spent about $410bn on buildings and machines in 2025.",
+   "keepIs": "profit before tax and interest",
+   "source": "NVIDIA quarterly report, October 2026, and annual report 2026",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+   "date": "2026-10-25",
+   "basis": "derived",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026",
+    "https://www.tomshardware.com/tech-industry/big-tech/big-techs-ai-spending-plans-reach-725-billion"
+   ],
+   "chain": "intelligence",
+   "stock": false
+  },
+  {
+   "id": "tsmc",
+   "who": "TSMC, maker of the most advanced chips",
+   "flows": 156650098207,
+   "flowIs": "chips it made for others in twelve months",
+   "keeps": 90795317747,
+   "share": 0.58,
+   "gate": "factories nobody else can run as well",
+   "hold": 0.95,
+   "hours": 168,
+   "scale": "while asleep",
+   "zone": "TWN",
+   "people": 90557,
+   "growth": null,
+   "how": "In the twelve months to September 2026 it sold chips for 4,944.8bn Taiwan dollars and kept 2,866.0bn before tax. At 31.57 to the dollar that is $156.7bn and $90.8bn. It makes nearly all of the most advanced chips. All chips sold in the world in 2025: $791.7bn.",
+   "keepIs": "profit before tax and interest",
+   "source": "StockAnalysis, from TSMC accounts; FRED, Taiwan dollar rate",
+   "url": "https://stockanalysis.com/stocks/tsm/financials/",
+   "date": "2026-09-30",
+   "basis": "derived",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://fred.stlouisfed.org/series/DEXTAUS",
+    "https://www.tomshardware.com/tech-industry/semiconductors/semiconductor-industry-on-track-to-hit-usd1-trillion-in-sales-in-2026-sia-predicts-bumper-forecast-follows-usd791-7-billion-haul-for-2025"
+   ],
+   "chain": "intelligence",
+   "stock": false
+  },
+  {
+   "id": "asml",
+   "who": "ASML, maker of the machines that print chips",
+   "flows": 791700000000,
+   "flowIs": "all chips sold in the world: nearly all are printed with its machines",
+   "keeps": 12776910600,
+   "share": 0.0161,
+   "gate": "a machine nobody else on earth can build",
+   "hold": 0.98,
+   "hours": 168,
+   "scale": "while asleep",
+   "zone": "EU27",
+   "people": 44175,
+   "growth": null,
+   "how": "The world bought $791.7bn of chips in 2025. Nearly every chip maker prints with ASML machines, so I count all of it as hanging on this firm. Its own sales were 32,667m euros ($36.9bn) and it kept 11,301m before tax: 11.301 x 1.13 = $12.8bn. That is a third of its own sales, but under two cents of each dollar spent on chips.",
+   "keepIs": "profit before tax and interest",
+   "source": "StockAnalysis, from ASML accounts; Semiconductor Industry Association",
+   "url": "https://stockanalysis.com/stocks/asml/financials/",
+   "date": "2025-12-31",
+   "basis": "derived",
+   "judged": [
+    "hold",
+    "flows"
+   ],
+   "also": [
+    "https://www.tomshardware.com/tech-industry/semiconductors/semiconductor-industry-on-track-to-hit-usd1-trillion-in-sales-in-2026-sia-predicts-bumper-forecast-follows-usd791-7-billion-haul-for-2025"
+   ],
+   "chain": "intelligence",
+   "stock": false
+  },
+  {
+   "id": "suez-canal",
+   "who": "the Suez Canal",
+   "flows": 1850000000000,
+   "flowIs": "goods carried through in 2022",
+   "keeps": 7900000000,
+   "share": 0.00427,
+   "gate": "a place: the other way, round Africa, is much longer",
+   "hold": 0.8,
+   "hours": 168,
+   "scale": "while asleep",
+   "zone": "MEA",
+   "people": null,
+   "growth": null,
+   "how": "Goods worth $1.85tn went through in 2022, 16.4% of what the world trades by sea. Ships paid $7.9bn in tolls that year: 7.9 / 1,850 = 0.0043, so 43 cents of every $100. The record was $9.4bn in the year to June 2023. After attacks on ships tolls fell by half: $4.67bn in the year to June 2026.",
+   "keepIs": "tolls of the same year",
+   "source": "Verschuur and others, Nature Communications 2025; Suez Canal Authority, reported by Hellenic Shipping News",
+   "url": "https://zenodo.org/records/19663059",
+   "date": "2026-04-20",
+   "basis": "estimate",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://www.nature.com/articles/s41467-025-65403-w",
+    "https://www.hellenicshippingnews.com/?p=961138",
+    "https://egyptianstreets.com/2026/06/30/suez-canal-revenue-rises-23-percent-in-the-2025-2026-fiscal-year-as-regional-tensions-ease/"
+   ],
+   "chain": "movement",
+   "stock": false
+  },
+  {
+   "id": "hormuz",
+   "who": "the Strait of Hormuz",
+   "flows": 535005320000,
+   "flowIs": "oil carried through in 2025",
+   "keeps": null,
+   "share": null,
+   "gate": "a place: a narrow sea lane with no full way round",
+   "hold": 0.85,
+   "hours": 168,
+   "scale": "while asleep",
+   "zone": "MEA",
+   "people": null,
+   "growth": null,
+   "how": "In 2025, the last year before the war, 21.2m barrels a day went through at an average of $69.14: 21.2m x 365 x 69.14 = $535bn. Nobody took a toll. On 2 March 2026 a commander of Iran's Guard declared it closed; in the summer of 2026 only 9.1m barrels a day passed. Reports of a toll since then are not proven, so what is kept is left empty.",
+   "source": "US Energy Information Administration, energy security report; FRED oil price",
+   "url": "https://www.eia.gov/outlooks/steo/report/energysecurity/article.php",
+   "date": "2026-11-16",
+   "basis": "derived",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://fred.stlouisfed.org/series/DCOILBRENTEU",
+    "https://www.marineinsight.com/shipping-news/irans-irgc-declares-strait-of-hormuz-closed-warns-it-will-set-ships-ablaze-if-they-attempt-transit/",
+    "https://aljazeera.com/news/2026/10/5/is-iran-charging-a-toll-to-allow-oil-traffic-through-hormuz"
+   ],
+   "chain": "energy",
+   "stock": false
+  },
+  {
+   "id": "saudi-oil",
+   "who": "the Saudi oil fields (Aramco)",
+   "flows": 445654400000,
+   "flowIs": "oil and fuel sold",
+   "keeps": 196924533333,
+   "share": 0.442,
+   "gate": "owning the cheapest oil in the ground",
+   "hold": 0.9,
+   "hours": 168,
+   "scale": "while asleep",
+   "zone": "SAU",
+   "people": 76664,
+   "growth": null,
+   "how": "Aramco sold 1,671.2bn riyals in 2025 and kept 738.5bn before tax, at 3.75 riyals to the dollar: $445.7bn and $196.9bn. The state owns nearly all of it.",
+   "keepIs": "profit before tax and interest",
+   "source": "StockAnalysis, from Aramco accounts",
+   "url": "https://stockanalysis.com/quote/tadawul/2222/financials/",
+   "date": "2025-12-31",
+   "basis": "measured",
+   "judged": [
+    "hold"
+   ],
+   "chain": "energy",
+   "stock": false
+  },
+  {
+   "id": "dot-com",
+   "who": "VeriSign, keeper of the .com names",
+   "flows": 1656600000,
+   "flowIs": "yearly fees for .com and .net names",
+   "keeps": 1121000000,
+   "share": 0.677,
+   "gate": "a contract that makes it the only keeper of every .com name",
+   "hold": 0.97,
+   "hours": 168,
+   "scale": "while asleep",
+   "zone": "world",
+   "people": null,
+   "growth": null,
+   "how": "It took $1,656.6m in 2025 for 173.5m names and kept $1,121.0m before tax. The wholesale price of a .com name rose from $10.26 to $10.97 in November 2026, the most the contract allows.",
+   "keepIs": "profit before tax and interest",
+   "source": "VeriSign results for 2025; Domain Incite",
+   "url": "https://seekingalpha.com/pr/20390498",
+   "date": "2026-02-05",
+   "basis": "measured",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://domainincite.com/31668-more-verisign-bitchiness-as-com-prices-rise-revealed"
+   ],
+   "chain": "attention",
+   "stock": false
+  },
+  {
+   "id": "lilly-slimming-drug",
+   "who": "Lilly, owner of a slimming drug patent",
+   "flows": 65179000000,
+   "flowIs": "medicines sold",
+   "keeps": 29696000000,
+   "share": 0.456,
+   "gate": "a patent: nobody may copy the medicine for years",
+   "hold": 0.85,
+   "hours": 168,
+   "scale": "while asleep",
+   "zone": "world",
+   "people": 50000,
+   "growth": null,
+   "how": "Lilly sold $65.2bn of medicines in 2025, led by its slimming and diabetes drug, and kept $29.7bn before tax. In the last twelve months sales were $86.5bn and it kept $44.3bn.",
+   "keepIs": "profit before tax and interest",
+   "source": "StockAnalysis, from Lilly accounts",
+   "url": "https://stockanalysis.com/stocks/lly/financials/",
+   "date": "2025-12-31",
+   "basis": "measured",
+   "judged": [
+    "hold"
+   ],
+   "chain": "health",
+   "stock": false
+  },
+  {
+   "id": "health-insurer",
+   "who": "UnitedHealth, the largest US health insurer",
+   "flows": 447567000000,
+   "flowIs": "paid to it for health cover, medicines and care",
+   "keeps": 18964000000,
+   "share": 0.0424,
+   "gate": "it says yes or no before the doctor is paid",
+   "hold": 0.6,
+   "hours": 168,
+   "scale": "while asleep",
+   "zone": "USA",
+   "people": 390000,
+   "growth": null,
+   "how": "It took in $447.6bn in 2025, insured 49.8m people and kept $19.0bn before tax and interest; the year before it kept $32.3bn. Of each $100 paid for cover $89.10 went to doctors, hospitals and medicines.",
+   "keepIs": "profit before tax and interest",
+   "source": "UnitedHealth Group, results for 2025",
+   "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000025/a991unherq42025.htm",
+   "date": "2026-01-27",
+   "basis": "measured",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://www.sec.gov/Archives/edgar/data/731766/000073176626000062/unh-20251231.htm"
+   ],
+   "chain": "health",
+   "stock": false
+  },
+  {
+   "id": "booking",
+   "who": "Booking, the hotel booking page",
+   "flows": 186107000000,
+   "flowIs": "trips booked on its pages",
+   "keeps": 9487000000,
+   "share": 0.051,
+   "gate": "travellers look there first, so hotels must be there",
+   "hold": 0.75,
+   "hours": 168,
+   "scale": "while asleep",
+   "zone": "world",
+   "people": 24300,
+   "growth": null,
+   "how": "Travellers booked trips worth $186.1bn on its pages in 2025. It took in $26.9bn of that, a cut of each booking plus fees, and kept $9.5bn before tax: 9.487 / 186.107 = 0.051, five cents of every dollar booked.",
+   "keepIs": "profit before tax and interest",
+   "source": "Booking Holdings annual report 2025",
+   "url": "https://www.sec.gov/Archives/edgar/data/1075531/000107553126000009/bkng-20251231.htm",
+   "date": "2025-12-31",
+   "basis": "derived",
+   "judged": [
+    "hold"
+   ],
+   "chain": "movement",
+   "stock": false,
+   "also": [
+    "https://stockanalysis.com/stocks/bkng/financials/"
+   ]
+  },
+  {
+   "id": "credit-rater",
+   "who": "Moody's, which marks how safe a debt is",
+   "flows": 7718000000,
+   "flowIs": "fees for marks and data",
+   "keeps": 3468000000,
+   "share": 0.449,
+   "gate": "lenders and laws ask for its mark; only three firms count",
+   "hold": 0.85,
+   "hours": 168,
+   "scale": "by the piece",
+   "zone": "world",
+   "people": null,
+   "growth": null,
+   "how": "It took in $7.7bn in 2025 and kept $3.5bn before tax. The debts it marks each year are worth trillions, not counted here.",
+   "keepIs": "profit before tax and interest",
+   "source": "StockAnalysis, from Moody's accounts",
+   "url": "https://stockanalysis.com/stocks/mco/financials/",
+   "date": "2025-12-31",
+   "basis": "measured",
+   "judged": [
+    "hold"
+   ],
+   "chain": "money",
+   "stock": false
+  },
+  {
+   "id": "panama-canal",
+   "who": "the Panama Canal",
+   "flows": 760000000000,
+   "flowIs": "goods carried through in 2022",
+   "keeps": 4322600000,
+   "share": 0.00569,
+   "gate": "a place: the other way, round South America, is much longer",
+   "hold": 0.8,
+   "hours": 168,
+   "scale": "while asleep",
+   "zone": "LAC",
+   "people": null,
+   "growth": null,
+   "how": "Goods worth $760bn went through in 2022. In the year to September 2022 the canal took in $4.32bn: 4.32 / 760 = 0.0057, so 57 cents of every $100. Newest: in the year to September 2026 13,951 ships paid $6.6bn, 16.6% more than the year before (not yet audited); the goods of that year are not counted yet.",
+   "keepIs": "tolls and fees of the same year (to September 2022)",
+   "source": "Verschuur and others, Nature Communications 2025; Panama Canal Authority, accounts of 2022",
+   "url": "https://zenodo.org/records/19663059",
+   "date": "2026-04-20",
+   "basis": "estimate",
+   "judged": [
+    "hold"
+   ],
+   "chain": "movement",
+   "stock": false,
+   "also": [
+    "https://www.nature.com/articles/s41467-025-65403-w",
+    "https://pancanal.com/wp-content/uploads/2021/08/FinStmnts-IV-Quarter-FY-2022.pdf",
+    "https://pancanal.com/en/panama-canal-reports-growth-in-transits-and-tonnage-in-fiscal-year-2026/"
+   ]
+  },
+  {
+   "id": "farmer-india",
+   "who": "a farmer in India",
+   "flows": 1130,
+   "flowIs": "crops grown on one family's land in a year (2018/19)",
+   "keeps": 646,
+   "share": 0.572,
+   "gate": "nothing: more than two hundred million others grow the same",
+   "hold": 0.05,
+   "hours": null,
+   "scale": "by the piece",
+   "zone": "IND",
+   "people": 256900000,
+   "growth": null,
+   "how": "India's farm survey of July 2018 to June 2019, for an average farm family: crops worth 79,700 rupees (0.927 x 46,277 in the first half of the year + 0.725 x 50,807 in the second). After seed, fertiliser and hired hands 3,798 rupees a month were left, 45,576 a year. At 70.5 rupees to the dollar: $1,130 and $646. So the family keeps more than half; it is the field that is small. In 2021/22 a farm family earned 13,661 rupees a month, a third of it from its crops. 41.6% of 617.6m workers farm: 256.9m people.",
+   "keepIs": "left after what was paid for; the family's own work is not taken off",
+   "source": "India's statistics office, farm survey 2018/19; NABARD rural survey 2021/22; World Bank (workers)",
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1753856",
+   "date": "2021-09-10",
+   "basis": "derived",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/oct/doc20241010414001.pdf",
+    "https://api.worldbank.org/v2/country/IN/indicator/SL.TLF.TOTL.IN?format=json&date=2021:2025",
+    "https://api.worldbank.org/v2/country/IN/indicator/SL.AGR.EMPL.ZS?format=json&date=2021:2025",
+    "https://fred.stlouisfed.org/series/DEXINUS"
+   ],
+   "chain": "food",
+   "stock": false
+  },
+  {
+   "id": "index-fund-worker",
+   "who": "someone who works at the largest index fund firm (BlackRock)",
+   "flows": 563916386,
+   "flowIs": "savings under care, per worker (a pile, not a yearly stream)",
+   "keeps": 339197,
+   "share": 0.000602,
+   "gate": "the firm's name and size; the person can be replaced",
+   "hold": 0.4,
+   "hours": 41.2,
+   "scale": "while asleep",
+   "zone": "world",
+   "people": 24900,
+   "growth": null,
+   "how": "BlackRock looked after $14.04tn at the end of 2025 with 24,900 staff: 14.04tn / 24,900 = $564m each. About two thirds of it sits in funds that mostly follow a market list by machine. It paid its staff $8,446m in all: $339,200 each on average, bosses included. Hours are the average for the job group in 2025 (US Bureau of Labor Statistics, table 23).",
+   "keepIs": "average pay, bosses included",
+   "source": "BlackRock results for 2025; BlackRock proxy statement 2026",
+   "url": "https://s24.q4cdn.com/856567660/files/doc_financials/2025/Q4/BLK-4Q25-Earnings-Release.pdf",
+   "date": "2025-12-31",
+   "basis": "derived",
+   "judged": [
+    "hold"
+   ],
+   "also": [
+    "https://www.sec.gov/Archives/edgar/data/2012383/000130817926000262/ny-20260410.htm"
+   ],
+   "chain": "money",
+   "stock": true
+  }
+ ],
+ "outputs": [
+  {
+   "id": "hours",
+   "name": "Hours sold for pay",
+   "needs": "time, a skill, and someone who hires",
+   "pays": {
+    "low": 35100,
+    "middle": 67964,
+    "high": 159692,
+    "per": "year",
+    "what": "full-time pay in the US, tenth lowest, middle and tenth highest of 100"
+   },
+   "until": 0,
+   "untilIs": "the first pay day",
+   "fails": 0.0,
+   "failsIs": "a wage is owed by law",
+   "grows": false,
+   "growsHow": "stops when you stop",
+   "reaches": [
+    "hospitals-nursing",
+    "elder-care",
+    "electricians",
+    "eating-out",
+    "home-repair",
+    "cashiers",
+    "call-centres"
+   ],
+   "how": "Weekly pay of people over 25, July to September 2026: $675, $1,307 and $3,071 x 52 weeks. Low means one in ten earns less, high means one in ten earns more.",
+   "source": "US Bureau of Labor Statistics, weekly earnings",
+   "url": "https://www.bls.gov/news.release/wkyeng.t05.htm",
+   "date": "2026-10-21",
+   "basis": "derived",
+   "judged": [
+    "until",
+    "fails",
+    "grows",
+    "reaches"
+   ]
+  },
+  {
+   "id": "craft",
+   "name": "A craft sold directly",
+   "needs": "a skill, tools, and buyers who come back",
+   "pays": {
+    "low": 1416,
+    "middle": 12100,
+    "high": null,
+    "per": "year",
+    "what": "kept by a shop on Etsy, and by a one-person business in the US; both are averages, not middles"
+   },
+   "until": 1,
+   "untilIs": "years until buyers come back",
+   "fails": null,
+   "failsIs": "not known: many stay side jobs",
+   "grows": false,
+   "growsHow": "only with a higher price or helpers",
+   "reaches": [
+    "home-repair",
+    "beauty",
+    "weddings",
+    "pets",
+    "lessons"
+   ],
+   "how": "Low: the average Etsy seller sells $1,868 and keeps $1,416 after fees, before material. Middle: 31.1m one-person businesses kept $377.2bn in 2023: $12,100 each. No good number for the best tenth was found.",
+   "source": "US Internal Revenue Service, Statistics of Income; Etsy results 2025",
+   "url": "https://www.irs.gov/statistics/soi-tax-stats-soi-bulletin-fall-2026",
+   "date": "2026",
+   "basis": "derived",
+   "judged": [
+    "until",
+    "grows",
+    "reaches"
+   ],
+   "also": [
+    "https://seekingalpha.com/pr/20405358"
+   ]
+  },
+  {
+   "id": "made-once",
+   "name": "Something made once and sold many times (an app, a book, a song)",
+   "needs": "an idea people want, and months of unpaid work",
+   "pays": {
+    "low": 192,
+    "middle": 864,
+    "high": 30888,
+    "per": "year",
+    "what": "sales of a new app one year after launch: lowest quarter, middle, best tenth"
+   },
+   "until": 1,
+   "untilIs": "year; those that pass $1,000 a month mostly do so within 58 days",
+   "fails": 0.827,
+   "failsIs": "of new apps never reach $1,000 a month in two years",
+   "grows": true,
+   "growsHow": "one more copy costs nothing",
+   "reaches": [
+    "software",
+    "ai-tools",
+    "games",
+    "online-video",
+    "lessons"
+   ],
+   "how": "$16, $72 and $2,574 a month x 12. 17.3% of new apps pass $1,000 a month, 4.6% pass $10,000: 1 - 0.173 = 0.827. Books: the middle US author got $2,000 a year from books in 2022, full-time authors $10,000. The 100,000th artist on Spotify got $7,300.",
+   "source": "RevenueCat, State of Subscription Apps 2026",
+   "url": "https://www.revenuecat.com/state-of-subscription-apps",
+   "date": "2026-01",
+   "basis": "measured",
+   "judged": [
+    "until",
+    "grows",
+    "reaches"
+   ],
+   "also": [
+    "https://authorsguild.org/news/key-takeaways-from-2023-author-income-survey/",
+    "https://newsroom.spotify.com/2026-03-11/loud-and-clear-music-economics-highlights/"
+   ]
+  },
+  {
+   "id": "capital",
+   "name": "Savings put to work in shares",
+   "needs": "money that is not needed for ten years",
+   "pays": {
+    "low": -1020,
+    "middle": 6700,
+    "high": 14240,
+    "per": "year for each $100,000",
+    "what": "growth after rising prices over ten-year periods: worst tenth, middle, best tenth"
+   },
+   "until": 10,
+   "untilIs": "years before a loss becomes unlikely",
+   "fails": 0.124,
+   "failsIs": "of ten-year periods lost money; no twenty-year period did",
+   "grows": true,
+   "growsHow": "doubles in about eleven years at the middle rate",
+   "reaches": [
+    "money-care",
+    "ai-tools",
+    "chips",
+    "online-adverts"
+   ],
+   "how": "All 89 ten-year periods of US shares from 1928 to 2025, prices taken out: -1.02%, 6.70% and 14.24% a year x $100,000. A single year is wilder: one in ten lost more than 15.5%. At 6.7% a year money doubles in 10.7 years. This is the past of one country, not a promise.",
+   "source": "Damodaran, New York University (returns); US Bureau of Labor Statistics (prices)",
+   "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+   "date": "2025-12-31",
+   "basis": "derived",
+   "judged": [
+    "until",
+    "reaches"
+   ],
+   "also": [
+    "https://fred.stlouisfed.org/series/CPIAUCNS",
+    "https://www.ubs.com/content/dam/assets/wm/static/cio/documents/giry2026-summary-public.pdf",
+    "repo:Tools/frontier/research/mobility.json"
+   ]
+  },
+  {
+   "id": "money-lent",
+   "name": "Savings lent to the state",
+   "needs": "money, and nothing else",
+   "pays": {
+    "low": -2690,
+    "middle": 240,
+    "high": 2660,
+    "per": "year for each $100,000",
+    "what": "growth after rising prices over ten-year periods of short loans to the US state: worst tenth, middle, best tenth"
+   },
+   "until": 0,
+   "untilIs": "interest comes from the first months",
+   "fails": 0.483,
+   "failsIs": "of ten-year periods lost to rising prices",
+   "grows": false,
+   "growsHow": "hardly: 0.3% a year after rising prices, over 98 years",
+   "reaches": [
+    "money-care"
+   ],
+   "how": "All 89 ten-year periods of three-month loans to the US state from 1928 to 2025, prices taken out: -2.69%, 0.24% and 2.66% a year x $100,000. 43 of the 89 lost. It feels safe because the number never falls, but prices eat it. Shares lost in 11 of the same 89 periods.",
+   "source": "Damodaran, New York University (returns); US Bureau of Labor Statistics (prices)",
+   "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+   "date": "2025-12-31",
+   "basis": "derived",
+   "judged": [
+    "until",
+    "grows",
+    "reaches"
+   ],
+   "also": [
+    "https://fred.stlouisfed.org/series/CPIAUCNS"
+   ]
+  },
+  {
+   "id": "business",
+   "name": "A business with other people in it",
+   "needs": "an offer, buyers, some money, and people who stay",
+   "pays": {
+    "low": 0,
+    "middle": null,
+    "high": 518130,
+    "per": "year",
+    "what": "what the owner keeps; high is the owner of one McDonald's"
+   },
+   "until": 3,
+   "untilIs": "years, my guess: 58 of 100 are still open then",
+   "fails": 0.528,
+   "failsIs": "of new workplaces are closed after five years, 66% after ten",
+   "grows": true,
+   "growsHow": "others work while you sleep, until you stop paying them",
+   "reaches": [
+    "home-repair",
+    "elder-care",
+    "eating-out",
+    "online-shops",
+    "pets",
+    "cyber-security"
+   ],
+   "how": "47.2% of workplaces opened in the year to March 2021 were still open five years later, 34.2% of those of 2016 after ten: 1 - 0.472 = 0.528. No honest yearly middle for owners was found, so it is empty. 15 of 100 US families own a private business.",
+   "source": "US Bureau of Labor Statistics, business survival; Vetted Biz",
+   "url": "https://www.bls.gov/bdm/us_age_naics_00_table7.txt",
+   "date": "2026-03-31",
+   "basis": "measured",
+   "judged": [
+    "until",
+    "grows",
+    "reaches"
+   ],
+   "also": [
+    "https://www.vettedbiz.com/resources/mcdonalds-franchise",
+    "https://www.federalreserve.gov/publications/files/scf26.pdf"
+   ]
+  },
+  {
+   "id": "founder-share",
+   "name": "A slice of a young firm built to be sold",
+   "needs": "an idea that can grow very fast, partners, and investors",
+   "pays": {
+    "low": 0,
+    "middle": 0,
+    "high": 5800000,
+    "per": "whole life of the firm, for each founder",
+    "what": "cash at the end; high is the average, which a few very large wins pull up"
+   },
+   "until": null,
+   "untilIs": "no number read; it is paid only at the sale",
+   "fails": 0.75,
+   "failsIs": "of founders backed by investors got nothing at the end",
+   "grows": true,
+   "growsHow": "fast or not at all",
+   "reaches": [
+    "ai-tools",
+    "cyber-security",
+    "software",
+    "clean-power"
+   ],
+   "how": "US founders whose firms took investors' money, over about twenty years: $5.8m on average, but almost three quarters got nothing and a few got more than a billion. Only about 1 new firm in 1,000 gets such money. Until then all of them are paid less than the usual wage.",
+   "source": "Hall and Woodward, American Economic Review 2010",
+   "url": "https://doi.org/10.1257/aer.100.3.1163",
+   "date": "2010-06-01",
+   "basis": "estimate",
+   "judged": [
+    "grows",
+    "reaches"
+   ],
+   "also": [
+    "https://www2.census.gov/ces/wp/2008/CES-WP-08-13.pdf",
+    "repo:Tools/frontier/research/mobility.json"
+   ]
+  },
+  {
+   "id": "teaching",
+   "name": "Teaching others",
+   "needs": "knowing one thing well, and patience",
+   "pays": {
+    "low": 29430,
+    "middle": 43350,
+    "high": 75990,
+    "per": "year",
+    "what": "full-time pay of private tutors in the US: lowest tenth, middle, best tenth"
+   },
+   "until": 0,
+   "untilIs": "the first lesson",
+   "fails": null,
+   "failsIs": "not known",
+   "grows": false,
+   "growsHow": "a little: pupils bring pupils; a filmed lesson can be sold again",
+   "reaches": [
+    "lessons",
+    "child-care"
+   ],
+   "how": "Pay in May 2025. The number of tutors is not expected to grow (0% to 2035). A filmed course is no longer teaching by the hour but \"made once and sold many times\".",
+   "source": "US Bureau of Labor Statistics, tutors",
+   "url": "https://www.bls.gov/ooh/education-training-and-library/tutors.htm",
+   "date": "2026-08-27",
+   "basis": "measured",
+   "judged": [
+    "until",
+    "grows",
+    "reaches"
+   ]
+  },
+  {
+   "id": "kin-care",
+   "name": "Care for one's own family",
+   "needs": "being there",
+   "pays": {
+    "low": 0,
+    "middle": 0,
+    "high": 0,
+    "per": "year",
+    "what": "nobody pays for it"
+   },
+   "until": null,
+   "untilIs": "it never pays in money",
+   "fails": 1.0,
+   "failsIs": "it is never paid",
+   "grows": false,
+   "growsHow": "it comes back as trust, and as care when you are old",
+   "reaches": [
+    "elder-care",
+    "child-care"
+   ],
+   "worth": {
+    "usd": 13950.0,
+    "per": "year for each carer, at the price of a care firm"
+   },
+   "how": "38.2m Americans care for an old relative or friend without pay: 3.9 hours on the days they do it, and they do it on 28 of 100 days. 3.9 x 0.28 x 365 = 399 hours a year. At the $35 an hour a care firm charges that is worth $13,950 a year each, about $530bn together.",
+   "source": "US Bureau of Labor Statistics, unpaid eldercare 2023 to 2024; Genworth and CareScout",
+   "url": "https://www.bls.gov/news.release/elcare.nr0.htm",
+   "date": "2025-09-25",
+   "basis": "derived",
+   "judged": [
+    "grows",
+    "reaches"
+   ],
+   "also": [
+    "https://investor.genworth.com/news-events/press-releases/detail/1054"
+   ]
+  },
+  {
+   "id": "content",
+   "name": "Videos, posts and pictures",
+   "needs": "an eye for what people want to see, and hundreds of posts",
+   "pays": {
+    "low": 6000,
+    "middle": 7000,
+    "high": 69000,
+    "per": "year",
+    "what": "middle income of makers with 5,000 to 10,000, 10,000 to 50,000 and over 1 million followers"
+   },
+   "until": 2,
+   "untilIs": "years, my guess",
+   "fails": 0.67,
+   "failsIs": "of makers earn less than $10,000 a year",
+   "grows": true,
+   "growsHow": "slowly: 3 of 100 accounts with 10,000 followers pass 100,000 in a year",
+   "reaches": [
+    "online-video",
+    "online-adverts",
+    "games",
+    "live-shows"
+   ],
+   "how": "Own count from the public answers of 5,095 makers in 100 countries, asked in June 2026 about the year before. The survey asks for ranges, so for the two smaller groups it is only sure that the middle lies under $10,000. All of them already have more than 5,000 followers; below that hardly anyone is paid. The first money needs an audience, and half of a post's life is over within a day on most pages.",
+   "source": "CreatorIQ, State of Creators 2026",
+   "url": "https://www.creatoriq.com/whitepaper/state-of-creators",
+   "date": "2026-06-29",
+   "basis": "derived",
+   "judged": [
+    "until",
+    "grows",
+    "reaches"
+   ],
+   "also": [
+    "https://api.hubapi.com/cms/v3/hubdb/tables/383994891/rows?portalId=21030792",
+    "https://metricool.com/important-instagram-statistics",
+    "repo:Tools/frontier/research/mobility.json"
+   ]
+  },
+  {
+   "id": "good-name",
+   "name": "A good name",
+   "needs": "kept promises, seen by others, for years",
+   "pays": {
+    "low": null,
+    "middle": null,
+    "high": null,
+    "per": "year",
+    "what": "it pays by lifting the price of everything else you sell"
+   },
+   "until": 3,
+   "untilIs": "years, my guess",
+   "fails": null,
+   "failsIs": "not known",
+   "grows": true,
+   "growsHow": "each kept promise makes the next sale easier; one broken one can undo it",
+   "reaches": [
+    "home-repair",
+    "beauty",
+    "money-care",
+    "lessons",
+    "online-shops"
+   ],
+   "worth": {
+    "share": 0.081,
+    "per": "added to the price of what you sell"
+   },
+   "how": "In a test on eBay buyers paid 8.1% more to a seller with a long good record for the same goods. That is the only clean number; it is not known how much it adds to a wage, so the dollars are empty.",
+   "source": "Resnick, Zeckhauser, Swanson and Lockwood 2006",
+   "url": "https://doi.org/10.1007/s10683-006-4309-2",
+   "date": "2006-06-01",
+   "basis": "measured",
+   "judged": [
+    "until",
+    "grows",
+    "reaches"
+   ]
+  },
+  {
+   "id": "votes-and-time",
+   "name": "Votes and shared time",
+   "needs": "an evening now and then",
+   "pays": {
+    "low": 0,
+    "middle": 0,
+    "high": 0,
+    "per": "year",
+    "what": "nobody pays for it"
+   },
+   "until": null,
+   "untilIs": "it does not pay in money",
+   "fails": 1.0,
+   "failsIs": "it is not paid",
+   "grows": true,
+   "growsHow": "each person who joins brings others, and a vote settles where trillions go",
+   "reaches": [
+    "defence",
+    "elder-care",
+    "lessons"
+   ],
+   "worth": {
+    "usd": 2530.0,
+    "per": "year for each person who helps, at the average wage"
+   },
+   "how": "75.7m Americans gave 4.99bn hours to clubs and charities in a year (2022 to 2023), 70 hours each on average, though half gave 24 hours or less. One hour is reckoned at $36.14 (2025): 70 x 36.14 = $2,530 a year. A US voter helps to decide on $7,396bn of state spending.",
+   "source": "US Census Bureau and AmeriCorps; Independent Sector",
+   "url": "https://independentsector.org/research/value-of-volunteer-time/",
+   "date": "2026-04-21",
+   "basis": "derived",
+   "judged": [
+    "grows",
+    "reaches"
+   ],
+   "also": [
+    "https://www.census.gov/library/stories/2024/11/civic-engagement-and-volunteerism.html",
+    "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/mts_table_5"
+   ]
+  },
+  {
+   "id": "own-learning",
+   "name": "Learning: years put into oneself",
+   "needs": "four years and about $180,000 of cost, mostly pay one goes without",
+   "pays": {
+    "low": null,
+    "middle": 32000,
+    "high": null,
+    "per": "year of extra pay",
+    "what": "a US university graduate against someone who stopped after high school, at the middle"
+   },
+   "until": 9.6,
+   "untilIs": "years: four of study and 5.6 of extra pay",
+   "fails": 0.25,
+   "failsIs": "of graduates or more: it does not pay off for at least a quarter",
+   "grows": true,
+   "growsHow": "pay grows fastest before 35: 6.5% a year up to 24, 3.3% up to 34, 1.9% up to 44",
+   "reaches": [
+    "hospitals-nursing",
+    "software",
+    "cyber-security",
+    "ai-tools",
+    "medicines"
+   ],
+   "how": "About $80,000 a year against $47,000, over $32,000 more. 180,000 / 32,000 = 5.6 years of extra pay after four years of study. As a yearly return that is 12.5%; for the lowest quarter of graduates only 2.6%.",
+   "source": "Federal Reserve Bank of New York, Liberty Street Economics",
+   "url": "https://libertystreeteconomics.newyorkfed.org/2025/04/is-college-still-worth-it/",
+   "date": "2025-04-16",
+   "basis": "derived",
+   "judged": [
+    "reaches"
+   ],
+   "also": [
+    "https://libertystreeteconomics.newyorkfed.org/2025/04/when-college-might-not-be-worth-it/",
+    "https://www.bls.gov/news.release/nlsoy.nr0.htm"
+   ]
+  },
+  {
+   "id": "rented-home",
+   "name": "A home rented to others",
+   "needs": "a house: savings for a part and a loan for the rest",
+   "pays": {
+    "low": -2790,
+    "middle": 11142,
+    "high": null,
+    "per": "year",
+    "what": "rent left after running costs, on average: low with a loan to pay, middle without"
+   },
+   "until": 0,
+   "untilIs": "the first month, but with a loan it costs money for years",
+   "fails": null,
+   "failsIs": "not known",
+   "grows": true,
+   "growsHow": "with the price of the house and the rent; the loan is paid down by the tenant",
+   "reaches": [
+    "home-repair"
+   ],
+   "how": "Average rent $1,651 a month in 2024, average costs $8,670 a year in 2023: 19,812 - 8,670 = $11,142. With a loan the rent left covers only 80% of the payments at the middle (a rough number, plus or minus 33): 11,142 / 0.8 = 13,930 to pay, so 11,142 - 13,930 = -$2,790 a year.",
+   "source": "US Census Bureau, Rental Housing Finance Survey 2024",
+   "url": "https://www.census.gov/content/dam/Census/programs-surveys/rhfs/2024-rhfs-infographic.pdf",
+   "date": "2024",
+   "basis": "derived",
+   "judged": [
+    "until",
+    "grows",
+    "reaches"
+   ]
+  }
+ ],
+ "centres": [
+  {
+   "id": "ai-tools",
+   "name": "AI tools",
+   "chain": "intelligence",
+   "zone": "world",
+   "trend": "growing",
+   "usd": 131,
+   "usdIs": "yearly pace of sales of the two largest makers, autumn 2026",
+   "growth": 3.37,
+   "growthIs": "in ten months: at the end of 2025 the same two ran at $30bn a year",
+   "workers": 275600,
+   "workersAre": "data scientists in the US",
+   "pay": 120230,
+   "payIs": "data scientists",
+   "room": 0.55,
+   "roomIs": "of what firms pay for AI models goes to the largest maker (Menlo Ventures, which owns a part of it)",
+   "nextShare": 0.346,
+   "next": "35% more data scientists in the US by 2035",
+   "why": "A machine that reads, writes and codes is wanted by every office at once.",
+   "how": "Yearly pace means the sales of the newest weeks, stretched to a whole year. Anthropic: about $81bn at the end of October 2026, by its own filing. OpenAI: about $50bn from the end of September to the end of November. 81 + 50 = 131; 131 / 30 = 4.37 times as much as ten months before. Really sold in the third quarter: $17.0bn and about $10bn. Both still spend more than they earn.",
+   "source": "Anthropic share prospectus, November 2026; CryptoBriefing on OpenAI; Epoch AI; BLS",
+   "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026073045/anthropicpbc-fwpjapanamend.htm",
+   "date": "2026-10-31",
+   "basis": "derived",
+   "judged": [
+    "why"
+   ],
+   "also": [
+    "https://cryptobriefing.com/openai-revenue-run-rate-flat-50-billion/",
+    "https://unite.ai/openai-quarterly-revenue-rises-about-50-as-operating-loss-widens",
+    "https://epoch.ai/gradient-updates/an-update-on-ais-most-important-number",
+    "https://menlovc.com/wp-content/uploads/2026/11/menlo_ventures_enterprise_ai_report-2026-110326.pdf",
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ]
+  },
+  {
+   "id": "cloud",
+   "name": "Rented computers (the cloud)",
+   "chain": "intelligence",
+   "zone": "world",
+   "trend": "growing",
+   "usd": 558,
+   "usdIs": "paid for rented computers in the year to September 2026",
+   "growth": 0.349,
+   "growthIs": "a year, from 2024 to the year to September 2026",
+   "workers": 323600,
+   "workersAre": "people who look after computers inside US firms",
+   "pay": 99130,
+   "payIs": "the same people",
+   "room": 0.61,
+   "roomIs": "of it goes to three firms: Amazon 26%, Microsoft 19%, Google 16%",
+   "nextShare": -0.041,
+   "next": "it grew 55% in the last year; but 4% fewer people will look after computers inside firms by 2035",
+   "why": "AI needs more computers than any firm can own, so firms rent them.",
+   "how": "330.4bn in 2024 to 558bn in the twelve months to September 2026, 1.75 years later: 35% a year. About a third of it is now for AI.",
+   "source": "Synergy Research Group, October 2026",
+   "url": "https://www.srgresearch.com/articles/cloud-market-growth-rate-surges-to-well-over-50-per-year-q3-revenues-reach-168-billion",
+   "date": "2026-10-29",
+   "basis": "derived",
+   "judged": [
+    "why"
+   ],
+   "also": [
+    "https://www.srgresearch.com/articles/cloud-market-jumped-to-330-billion-in-2024-genai-is-now-driving-half-of-the-growth",
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ]
+  },
+  {
+   "id": "data-centres",
+   "name": "Building data centres",
+   "chain": "intelligence",
+   "zone": "world",
+   "trend": "growing",
+   "usd": 957,
+   "usdIs": "spent on buildings and machines in 2026 by the nine largest cloud firms of the US and China (estimate)",
+   "growth": 1.06,
+   "growthIs": "in 2026",
+   "workers": 1489300,
+   "workersAre": "building workers in the US; only some build data centres",
+   "pay": 47120,
+   "payIs": "building workers",
+   "room": null,
+   "roomIs": null,
+   "nextShare": 0.073,
+   "next": "more than $1.5tn in 2027 (TrendForce); 7% more building workers in the US by 2035",
+   "why": "Every AI answer comes from a hall full of chips that needs power and cooling.",
+   "how": "Google, Amazon, Meta, Microsoft, Oracle, ByteDance, Tencent, Alibaba and Baidu, up 106% in one year. The first four alone spent about $410bn in 2025. A second sign: private office building in the US, which includes data centres, ran at $154.0bn a year in October 2026, 41.5% more than a year before, while other building fell. The chips inside are counted here and in the row on chips.",
+   "source": "TrendForce, October 2026; US Census Bureau, building spending October 2026",
+   "url": "https://www.trendforce.com/presscenter/news/20261014-13269.html",
+   "date": "2026-10-14",
+   "basis": "estimate",
+   "judged": [
+    "why"
+   ],
+   "also": [
+    "https://www.tomshardware.com/tech-industry/big-tech/big-techs-ai-spending-plans-reach-725-billion",
+    "https://www.census.gov/construction/c30/pdf/release.pdf",
+    "https://www.census.gov/construction/c30/definitions.html",
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ]
+  },
+  {
+   "id": "electricians",
+   "name": "Electrical work",
+   "chain": "energy",
+   "zone": "USA",
+   "trend": "growing",
+   "usd": 51.9,
+   "usdIs": "wages paid to electricians in the US",
+   "growth": null,
+   "growthIs": null,
+   "workers": 821000,
+   "workersAre": "electricians in the US",
+   "pay": 63190,
+   "payIs": "electricians; one in ten earns more than $108,510",
+   "room": null,
+   "roomIs": null,
+   "nextShare": 0.092,
+   "next": "9% more electricians by 2035, with 72,700 places to fill each year",
+   "why": "Data centres, electric cars and new grids all need the same scarce hands.",
+   "how": "821,000 electricians x $63,190 of middle pay = $51.9bn. It takes four or five years as a paid learner and, in most states, a licence.",
+   "source": "US Bureau of Labor Statistics, electricians",
+   "url": "https://www.bls.gov/ooh/construction-and-extraction/electricians.htm",
+   "date": "2026-08-27",
+   "basis": "derived",
+   "judged": [
+    "why"
+   ],
+   "also": [
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ]
+  },
+  {
+   "id": "chips",
+   "name": "Computer chips",
+   "chain": "intelligence",
+   "zone": "world",
+   "trend": "growing",
+   "usd": 791.7,
+   "usdIs": "chips sold in the world in 2025",
+   "growth": 0.256,
+   "growthIs": "in 2025",
+   "workers": 31200,
+   "workersAre": "chip factory workers in the US",
+   "pay": 51430,
+   "payIs": "chip factory workers in the US",
+   "room": 0.273,
+   "roomIs": "NVIDIA's sales against all chips sold (its year ends in January and it sells whole machines too)",
+   "nextShare": 0.082,
+   "next": "chip makers' own count expects $1.8tn in 2026, 127% more, and $2.6tn in 2027",
+   "why": "AI firms buy every advanced chip that can be made, so prices jump.",
+   "how": "215.9 / 791.7 = 27%. The forecast is from the chip trade statistics office, December 2026; most of the jump is memory chips, which sell for more than four times as much as in 2025.",
+   "source": "Semiconductor Industry Association; World Semiconductor Trade Statistics, reported by Dataquest",
+   "url": "https://www.dqindia.com/semiconductors/global-semiconductor-market-more-than-doubles-to-18t-in-2026-projected-to-reach-26t-in-2027-12859593",
+   "date": "2026-12-03",
+   "basis": "measured",
+   "judged": [
+    "why"
+   ],
+   "also": [
+    "https://en.wikipedia.org/wiki/Semiconductor_industry",
+    "repo:Tools/frontier/research/companies.json",
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ]
+  },
+  {
+   "id": "elder-care",
+   "name": "Care for old people",
+   "chain": "health",
+   "zone": "USA",
+   "trend": "growing",
+   "usd": 519.1,
+   "usdIs": "paid in the US for care at home, nursing homes and homes for the old",
+   "growth": 0.113,
+   "growthIs": "a year, 2022 to 2025",
+   "workers": 6183000,
+   "workersAre": "home carers and nursing aides in the US",
+   "pay": 35800,
+   "payIs": "home carers",
+   "room": null,
+   "roomIs": null,
+   "nextShare": 0.143,
+   "next": "18% more home carers in the US by 2035: 847,300 new places",
+   "why": "People live longer and fewer live near their children.",
+   "how": "209.2bn at home + 269.0bn nursing homes + 40.8bn homes for the old = 519.1bn (the parts are rounded); 376.4bn in 2022. Home carers go from 4,677,100 to 5,524,400; all US jobs together grow by about 5.9m.",
+   "source": "US Bureau of Economic Analysis, household spending by product 2025; BLS",
+   "url": "https://raw.githubusercontent.com/Budget-Lab-Yale/Tax-Data/main/resources/nipa_2_4_5u.csv",
+   "date": "2026-04-09",
+   "basis": "derived",
+   "judged": [
+    "why"
+   ],
+   "also": [
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ]
+  },
+  {
+   "id": "slimming-drugs",
+   "name": "Slimming and diabetes drugs (GLP-1)",
+   "chain": "health",
+   "zone": "world",
+   "trend": "growing",
+   "usd": 72.0,
+   "usdIs": "sold in the world in 2025 by the two largest makers",
+   "growth": 0.51,
+   "growthIs": "in 2025",
+   "workers": 119505,
+   "workersAre": "everyone who works at the two makers",
+   "pay": null,
+   "payIs": "not known",
+   "room": null,
+   "roomIs": null,
+   "nextShare": null,
+   "next": "all medicines of Lilly together sold a third more in the last twelve months than in 2025",
+   "why": "Very many people are too heavy, and a drug that works has come at last.",
+   "how": "Lilly: 22.965 + 13.542 = $36.5bn. Novo Nordisk: 152.2bn + 82.3bn kroner at 6.61 a dollar = $35.5bn. The year before: about $47.6bn, worked back from the growth Novo gives. Lilly's older drug Trulicity is not counted. Workers: 50,000 at Lilly and 69,505 at Novo.",
+   "source": "Eli Lilly annual report 2025; Novo Nordisk annual report 2025",
+   "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000013/lly-20251231.htm",
+   "date": "2025-12-31",
+   "basis": "derived",
+   "judged": [
+    "why"
+   ],
+   "also": [
+    "https://annualreport.novonordisk.com/2025/strategic-aspirations/financial-performance.html",
+    "https://fred.stlouisfed.org/series/DEXDNUS",
+    "repo:Tools/frontier/research/companies.json"
+   ]
+  },
+  {
+   "id": "medicines",
+   "name": "Prescription medicines",
+   "chain": "health",
+   "zone": "USA",
+   "trend": "growing",
+   "usd": 593.5,
+   "usdIs": "spent in the US in 2025",
+   "growth": 0.089,
+   "growthIs": "a year, 2022 to 2025",
+   "workers": 325200,
+   "workersAre": "pharmacists in the US",
+   "pay": 140910,
+   "payIs": "pharmacists",
+   "room": null,
+   "roomIs": null,
+   "nextShare": 0.052,
+   "next": "5% more pharmacists by 2035",
+   "why": "New drugs carry a patent, so nobody may sell them for less for years.",
+   "how": "459.8bn in 2022 to 593.5bn in 2025. World spending is expected to pass $2.6tn by 2030, growing by 5 to 8% a year (IQVIA, February 2026).",
+   "source": "US Bureau of Economic Analysis, household spending by product 2025; BLS",
+   "url": "https://raw.githubusercontent.com/Budget-Lab-Yale/Tax-Data/main/resources/nipa_2_4_5u.csv",
+   "date": "2026-04-09",
+   "basis": "measured",
+   "judged": [
+    "why"
+   ],
+   "also": [
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm",
+    "https://www.iqvia.com/en-gb/insights/the-iqvia-institute/reports-and-publications/reports/global-medicine-use-trends-2026"
+   ]
+  },
+  {
+   "id": "hospitals-nursing",
+   "name": "Hospitals and nursing",
+   "chain": "health",
+   "zone": "USA",
+   "trend": "growing",
+   "usd": 1600.2,
+   "usdIs": "spent on hospital care for US households in 2025",
+   "growth": 0.071,
+   "growthIs": "a year, 2022 to 2025",
+   "workers": 3465400,
+   "workersAre": "registered nurses in the US",
+   "pay": 97550,
+   "payIs": "registered nurses",
+   "room": null,
+   "roomIs": null,
+   "nextShare": 0.056,
+   "next": "6% more nurses by 2035 and 41% more nurses trained to treat like doctors",
+   "why": "Older people need more care, and a machine cannot turn a patient.",
+   "how": "1,301.8bn in 2022 to 1,600.2bn in 2025.",
+   "source": "US Bureau of Economic Analysis, household spending by product 2025; BLS",
+   "url": "https://raw.githubusercontent.com/Budget-Lab-Yale/Tax-Data/main/resources/nipa_2_4_5u.csv",
+   "date": "2026-04-09",
+   "basis": "measured",
+   "judged": [
+    "why"
+   ],
+   "also": [
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ]
+  },
+  {
+   "id": "mind-care",
+   "name": "Help for the mind",
+   "chain": "health",
+   "zone": "USA",
+   "trend": "growing",
+   "usd": 31.7,
+   "usdIs": "wages paid to mental health and addiction counsellors in the US",
+   "growth": null,
+   "growthIs": null,
+   "workers": 533400,
+   "workersAre": "counsellors in the US",
+   "pay": 59350,
+   "payIs": "counsellors",
+   "room": null,
+   "roomIs": null,
+   "nextShare": 0.184,
+   "next": "18% more counsellors by 2035",
+   "why": "More people ask for help, and one counsellor can only listen to one at a time.",
+   "how": "533,400 counsellors x $59,350 of middle pay = $31.7bn. This is wages only; what patients and insurers pay is more and was not found.",
+   "source": "US Bureau of Labor Statistics, job outlook 2025 to 2035",
+   "url": "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm",
+   "date": "2026-08-27",
+   "basis": "derived",
+   "judged": [
+    "why"
+   ]
+  },
+  {
+   "id": "pets",
+   "name": "Pets",
+   "chain": "goods",
+   "zone": "USA",
+   "trend": "growing",
+   "usd": 196.4,
+   "usdIs": "spent in the US on pets, their food and their vets in 2025",
+   "growth": 0.053,
+   "growthIs": "a year, 2022 to 2025",
+   "workers": 587800,
+   "workersAre": "animal carers, vets and their helpers in the US",
+   "pay": 35360,
+   "payIs": "animal carers; vets earn $130,100",
+   "room": null,
+   "roomIs": null,
+   "nextShare": 0.111,
+   "next": "11% more people caring for animals by 2035",
+   "why": "People treat their animals as part of the family.",
+   "how": "116.8bn for goods + 79.6bn for vets and services = 196.4bn; 168.2bn in 2022.",
+   "source": "US Bureau of Economic Analysis, household spending by product 2025; BLS",
+   "url": "https://raw.githubusercontent.com/Budget-Lab-Yale/Tax-Data/main/resources/nipa_2_4_5u.csv",
+   "date": "2026-04-09",
+   "basis": "derived",
+   "judged": [
+    "why"
+   ],
+   "also": [
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ]
+  },
+  {
+   "id": "defence",
+   "name": "Armies and weapons",
+   "chain": "defence",
+   "zone": "world",
+   "trend": "growing",
+   "usd": 2887,
+   "usdIs": "spent by the world's states in 2025",
+   "growth": 0.039,
+   "growthIs": "a year after rising prices, 2016 to 2025",
+   "workers": null,
+   "workersAre": "not counted here",
+   "pay": null,
+   "payIs": "not known",
+   "room": 0.58,
+   "roomIs": "of it is spent by five states: US, China, Russia, Germany, India",
+   "nextShare": null,
+   "next": "eleventh year of growth in a row; Germany spent 24% more in 2025",
+   "why": "Wars near home make every state buy at the same time.",
+   "how": "41% more in 2025 than in 2016, nine years: 1.41 to the power 1/9 = 1.039. In 2025 alone it grew 2.9%, although the United States spent 7.5% less.",
+   "source": "SIPRI, Trends in World Military Expenditure 2025",
+   "url": "https://www.sipri.org/publications/2026/sipri-fact-sheets/trends-world-military-expenditure-2025",
+   "date": "2026-04",
+   "basis": "measured",
+   "judged": [
+    "why"
+   ]
+  },
+  {
+   "id": "clean-power",
+   "name": "Sun, wind, batteries and electric cars",
+   "chain": "energy",
+   "zone": "world",
+   "trend": "growing",
+   "usd": 2300,
+   "usdIs": "put into clean power, grids and electric cars in the world in 2025",
+   "growth": 0.08,
+   "growthIs": "in 2025",
+   "workers": 42900,
+   "workersAre": "people who put up solar panels and wind turbines in the US",
+   "pay": 53140,
+   "payIs": "solar panel fitters",
+   "room": 0.348,
+   "roomIs": "of it is spent in China ($800bn)",
+   "nextShare": 0.345,
+   "next": "36% more solar fitters in the US by 2035; $2.9tn a year in the world for the next five years",
+   "why": "Sun and wind have become the cheapest new power in most places.",
+   "how": "Electric cars and chargers $893bn (up 21%), sun, wind and other clean power $690bn (down 9.5%, because China changed its rules), grids $483bn, and smaller parts. Europe spent 18% more ($455bn), the US 3.5% more ($378bn).",
+   "source": "BloombergNEF, January 2026",
+   "url": "https://about.bnef.com/insights/clean-energy/bloombergnef-finds-global-energy-transition-investment-reached-record-2-3-trillion-in-2025-up-8-from-2024",
+   "date": "2026-01-26",
+   "basis": "estimate",
+   "judged": [
+    "why"
+   ],
+   "also": [
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ]
+  },
+  {
+   "id": "online-video",
+   "name": "Video on phones and screens",
+   "chain": "attention",
+   "zone": "USA",
+   "trend": "growing",
+   "usd": 137.1,
+   "usdIs": "paid in the US for film and series subscriptions and for adverts in online video, 2025",
+   "growth": 0.199,
+   "growthIs": "in 2025",
+   "workers": 39400,
+   "workersAre": "film and video editors in the US",
+   "pay": 75420,
+   "payIs": "film and video editors",
+   "room": 0.85,
+   "roomIs": "of YouTube views go to the top 3% of channels (count up to 2016)",
+   "nextShare": 0.037,
+   "next": "4% more video editors by 2035",
+   "why": "People watch where they already hold the screen in their hand.",
+   "how": "59.1bn of subscriptions (52.1bn the year before) + 78.0bn of adverts (up 25.4%, so 62.2bn the year before): 137.1 / 114.3 = 1.199. YouTube alone sold $40.4bn of adverts in the world.",
+   "source": "BEA; Interactive Advertising Bureau, 2025",
+   "url": "https://www.iab.com/news/digital-ad-revenue-climbs-to-nearly-300b-as-iab-celebrates-30-year-anniversary/",
+   "date": "2026-04-16",
+   "basis": "derived",
+   "judged": [
+    "why"
+   ],
+   "also": [
+    "https://raw.githubusercontent.com/Budget-Lab-Yale/Tax-Data/main/resources/nipa_2_4_5u.csv",
+    "https://doi.org/10.1177/1354856517736979",
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ]
+  },
+  {
+   "id": "online-adverts",
+   "name": "Online adverts",
+   "chain": "attention",
+   "zone": "USA",
+   "trend": "growing",
+   "usd": 294.6,
+   "usdIs": "paid for online adverts in the US in 2025",
+   "growth": 0.139,
+   "growthIs": "in 2025",
+   "workers": 952700,
+   "workersAre": "market researchers and advert planners in the US",
+   "pay": 78760,
+   "payIs": "market researchers and advert planners",
+   "room": 0.532,
+   "roomIs": "of the world's online adverts go to Meta (26.8%) and Google (26.4%), forecast for 2026",
+   "nextShare": 0.07,
+   "next": "7% more market researchers by 2035; adverts with makers from $37bn to $44bn in 2026",
+   "why": "Sellers follow the eyes, and the eyes are on a few pages.",
+   "how": "Social pages $117.7bn (up 32.6%), search $114.2bn (up 11%), video $78.0bn (up 25.4%); some adverts are in two groups. 26.8 + 26.4 = 53.2.",
+   "source": "Interactive Advertising Bureau and PwC, April 2026",
+   "url": "https://www.iab.com/news/digital-ad-revenue-climbs-to-nearly-300b-as-iab-celebrates-30-year-anniversary/",
+   "date": "2026-04-16",
+   "basis": "measured",
+   "judged": [
+    "why"
+   ],
+   "also": [
+    "https://thenextweb.com/news/meta-surpass-google-digital-ad-revenue-emarketer-2026",
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ]
+  },
+  {
+   "id": "software",
+   "name": "Programs and apps",
+   "chain": "intelligence",
+   "zone": "USA",
+   "trend": "growing",
+   "usd": 225.0,
+   "usdIs": "spent by US households on programs and what goes with them in 2025",
+   "growth": 0.079,
+   "growthIs": "a year, 2022 to 2025",
+   "workers": 1717800,
+   "workersAre": "software developers in the US",
+   "pay": 135980,
+   "payIs": "software developers",
+   "room": null,
+   "roomIs": null,
+   "nextShare": 0.102,
+   "next": "10% more developers by 2035, but 7% fewer who only write code to order",
+   "why": "A program is written once and sold a million times.",
+   "how": "179.3bn in 2022 to 225.0bn in 2025. What firms pay for programs comes on top and is not counted.",
+   "source": "US Bureau of Economic Analysis, household spending by product 2025; BLS",
+   "url": "https://raw.githubusercontent.com/Budget-Lab-Yale/Tax-Data/main/resources/nipa_2_4_5u.csv",
+   "date": "2026-04-09",
+   "basis": "measured",
+   "judged": [
+    "why"
+   ],
+   "also": [
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ]
+  },
+  {
+   "id": "cyber-security",
+   "name": "Guarding computers",
+   "chain": "defence",
+   "zone": "world",
+   "trend": "growing",
+   "usd": 247.5,
+   "usdIs": "spent in the world in 2026 (estimate of September 2026)",
+   "growth": 0.136,
+   "growthIs": "in 2026",
+   "workers": 192900,
+   "workersAre": "computer guards (security analysts) in the US",
+   "pay": 129180,
+   "payIs": "computer guards",
+   "room": null,
+   "roomIs": null,
+   "nextShare": 0.21,
+   "next": "$276bn in 2027; 21% more computer guards in the US by 2035",
+   "why": "Every new machine on the net is a new door to guard.",
+   "how": "From $217.7bn in 2025 to $247.5bn in 2026, up 13.6%. Gartner's own report is not free to read; a writer who has it quotes it.",
+   "source": "Gartner, September 2026, reported by Software Strategies Blog; BLS",
+   "url": "https://softwarestrategiesblog.com/2026/10/05/gartner-3q26-information-security-forecast-post-quantum-firewalls-2030/",
+   "date": "2026-10-05",
+   "basis": "estimate",
+   "judged": [
+    "why"
+   ],
+   "also": [
+    "https://cxotoday.com/press-release/gartner-forecasts-worldwide-end-user-spending-on-information-security-to-total-213-billion-in-2025/",
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ]
+  },
+  {
+   "id": "money-care",
+   "name": "Looking after savings",
+   "chain": "money",
+   "zone": "USA",
+   "trend": "growing",
+   "usd": 332.3,
+   "usdIs": "paid by US households for managing savings and advice in 2025",
+   "growth": 0.125,
+   "growthIs": "a year, 2022 to 2025",
+   "workers": 299400,
+   "workersAre": "money advisers in the US",
+   "pay": 105070,
+   "payIs": "money advisers",
+   "room": null,
+   "roomIs": null,
+   "nextShare": 0.014,
+   "next": "1% more advisers by 2035: the fees grow with share prices, not with people",
+   "why": "The fee is a slice of the savings, and the savings grew with the market.",
+   "how": "233.3bn in 2022 to 332.3bn in 2025.",
+   "source": "US Bureau of Economic Analysis, household spending by product 2025; BLS",
+   "url": "https://raw.githubusercontent.com/Budget-Lab-Yale/Tax-Data/main/resources/nipa_2_4_5u.csv",
+   "date": "2026-04-09",
+   "basis": "measured",
+   "judged": [
+    "why"
+   ],
+   "also": [
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ]
+  },
+  {
+   "id": "online-shops",
+   "name": "Shops on the net",
+   "chain": "goods",
+   "zone": "USA",
+   "trend": "growing",
+   "usd": 1245.7,
+   "usdIs": "bought on the net in the US in 2025",
+   "growth": 0.086,
+   "growthIs": "a year, 2022 to 2025",
+   "workers": 3872800,
+   "workersAre": "shelf and store workers and van drivers in the US",
+   "pay": 37330,
+   "payIs": "shelf and store workers; van drivers earn $44,860",
+   "room": null,
+   "roomIs": null,
+   "nextShare": 0.082,
+   "next": "8% more store workers and van drivers by 2035",
+   "why": "The shop is always open and the parcel comes to the door.",
+   "how": "971.6bn in 2022 to 1,245.7bn in 2025, sums of four quarters.",
+   "source": "US Census Bureau, online shop sales; BLS",
+   "url": "https://fred.stlouisfed.org/series/ECOMSA",
+   "date": "2025-12-31",
+   "basis": "measured",
+   "judged": [
+    "why"
+   ],
+   "also": [
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ]
+  },
+  {
+   "id": "eating-out",
+   "name": "Eating out",
+   "chain": "food",
+   "zone": "USA",
+   "trend": "growing",
+   "usd": 1058.9,
+   "usdIs": "spent in the US on meals outside the home in 2025, drinks with alcohol not counted",
+   "growth": 0.067,
+   "growthIs": "a year, 2022 to 2025",
+   "workers": 7557800,
+   "workersAre": "counter workers, waiters and cooks in the US",
+   "pay": 31200,
+   "payIs": "counter workers; cooks earn $37,390",
+   "room": null,
+   "roomIs": null,
+   "nextShare": 0.058,
+   "next": "12% more cooks by 2035, 2% more waiters",
+   "why": "People with little time pay others to cook.",
+   "how": "870.6bn in 2022 to 1,058.9bn in 2025; much of the growth is higher prices.",
+   "source": "US Bureau of Economic Analysis, household spending by product 2025; BLS",
+   "url": "https://raw.githubusercontent.com/Budget-Lab-Yale/Tax-Data/main/resources/nipa_2_4_5u.csv",
+   "date": "2026-04-09",
+   "basis": "measured",
+   "judged": [
+    "why"
+   ],
+   "also": [
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ]
+  },
+  {
+   "id": "beauty",
+   "name": "Hair, nails and beauty",
+   "chain": "goods",
+   "zone": "USA",
+   "trend": "growing",
+   "usd": 173.0,
+   "usdIs": "spent in the US at hairdressers and on beauty goods in 2025",
+   "growth": 0.074,
+   "growthIs": "a year, 2022 to 2025",
+   "workers": 872600,
+   "workersAre": "hairdressers, barbers and nail artists in the US",
+   "pay": 35790,
+   "payIs": "hairdressers",
+   "room": null,
+   "roomIs": null,
+   "nextShare": 0.077,
+   "next": "8% more of them by 2035",
+   "why": "Nobody can have their hair cut over the net.",
+   "how": "96.8bn at hairdressers + 76.2bn of beauty goods = 173.0bn; 139.5bn in 2022.",
+   "source": "US Bureau of Economic Analysis, household spending by product 2025; BLS",
+   "url": "https://raw.githubusercontent.com/Budget-Lab-Yale/Tax-Data/main/resources/nipa_2_4_5u.csv",
+   "date": "2026-04-09",
+   "basis": "derived",
+   "judged": [
+    "why"
+   ],
+   "also": [
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ]
+  },
+  {
+   "id": "live-shows",
+   "name": "Concerts, theatre and sport",
+   "chain": "attention",
+   "zone": "USA",
+   "trend": "growing",
+   "usd": 104.4,
+   "usdIs": "spent on tickets in the US in 2025",
+   "growth": 0.13,
+   "growthIs": "a year, 2022 to 2025",
+   "workers": 260800,
+   "workersAre": "musicians, actors and athletes in the US",
+   "pay": 66710,
+   "payIs": "athletes; no yearly pay is published for musicians and actors",
+   "room": null,
+   "roomIs": null,
+   "nextShare": 0.007,
+   "next": "hardly any more paid artists by 2035 (1%): the money goes to bigger nights, not to more people",
+   "why": "What can be copied is cheap, so being there is worth more.",
+   "how": "60.4bn shows + 44.0bn sport = 104.4bn; 72.3bn in 2022. The largest organiser, Live Nation, sold $25.2bn in the world in 2025.",
+   "source": "US Bureau of Economic Analysis, household spending by product 2025; BLS",
+   "url": "https://raw.githubusercontent.com/Budget-Lab-Yale/Tax-Data/main/resources/nipa_2_4_5u.csv",
+   "date": "2026-04-09",
+   "basis": "derived",
+   "judged": [
+    "why"
+   ],
+   "also": [
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm",
+    "https://stockanalysis.com/stocks/lyv/financials/"
+   ]
+  },
+  {
+   "id": "games",
+   "name": "Video games",
+   "chain": "attention",
+   "zone": "USA",
+   "trend": "growing",
+   "usd": 60.7,
+   "usdIs": "spent in the US in 2025",
+   "growth": 0.034,
+   "growthIs": "in 2025",
+   "workers": 250000,
+   "workersAre": "jobs the trade says it supports in the US",
+   "pay": null,
+   "payIs": "not known",
+   "room": null,
+   "roomIs": null,
+   "nextShare": null,
+   "next": "no official forecast found",
+   "why": "A game can sell again every week to the same player.",
+   "how": "52.3bn for games and extras, 5.4bn for machines, 2.95bn for gear. 58.7bn in 2024. 212.3 million Americans play.",
+   "source": "Entertainment Software Association, Essential Facts 2026",
+   "url": "https://www.theesa.com/resources/essential-facts-about-the-us-video-game-industry/2026-data/",
+   "date": "2026-05-27",
+   "basis": "measured",
+   "judged": [
+    "why"
+   ],
+   "also": [
+    "repo:Assets/Resources/Data/economy/spending.json"
+   ]
+  },
+  {
+   "id": "betting",
+   "name": "Betting and lotteries",
+   "chain": "attention",
+   "zone": "USA",
+   "trend": "growing",
+   "usd": 229.3,
+   "usdIs": "lost by US players in 2025",
+   "growth": 0.09,
+   "growthIs": "a year, 2022 to 2025",
+   "workers": 88900,
+   "workersAre": "dealers at gambling tables in the US",
+   "pay": 34320,
+   "payIs": "dealers",
+   "room": null,
+   "roomIs": null,
+   "nextShare": 0.034,
+   "next": "3% more dealers by 2035: the growth is on phones",
+   "why": "The phone put a casino in every pocket.",
+   "how": "Casinos and sports bets 162.3bn, lotteries 61.1bn, horse races 5.9bn. 177.3bn in 2022.",
+   "source": "US Bureau of Economic Analysis, household spending by product 2025; BLS",
+   "url": "https://raw.githubusercontent.com/Budget-Lab-Yale/Tax-Data/main/resources/nipa_2_4_5u.csv",
+   "date": "2026-04-09",
+   "basis": "measured",
+   "judged": [
+    "why"
+   ],
+   "also": [
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ]
+  },
+  {
+   "id": "home-repair",
+   "name": "Mending and improving homes",
+   "chain": "shelter",
+   "zone": "USA",
+   "trend": "steady",
+   "usd": 524,
+   "usdIs": "spent by US home owners in 2026 (estimate of October 2026)",
+   "growth": 0.024,
+   "growthIs": "in 2026",
+   "workers": 3189000,
+   "workersAre": "repair workers, carpenters, plumbers and roofers in the US",
+   "pay": 49590,
+   "payIs": "repair workers; plumbers earn $63,800",
+   "room": null,
+   "roomIs": null,
+   "nextShare": 0.046,
+   "next": "$527bn in the year to September 2027 (1.5% more); 5% more of these workers by 2035",
+   "why": "Homes grow old, and loans are expensive, so people mend instead of moving.",
+   "how": "The builders' association has a narrower count: $271bn a year for spring 2026.",
+   "source": "Harvard Joint Center for Housing Studies, October 2026; BLS",
+   "url": "https://www.jchs.harvard.edu/blog/remodeling-spending-continues-stagnate",
+   "date": "2026-10-22",
+   "basis": "estimate",
+   "judged": [
+    "why"
+   ],
+   "also": [
+    "https://eyeonhousing.org/2026/11/remodeling-activity-holds-flat-in-second-quarter-amid-housing-slowdown/",
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ]
+  },
+  {
+   "id": "rent",
+   "name": "Rent for a home",
+   "chain": "shelter",
+   "zone": "USA",
+   "trend": "growing",
+   "usd": 776.8,
+   "usdIs": "paid by US tenants in 2025",
+   "growth": 0.077,
+   "growthIs": "a year, 2022 to 2025",
+   "workers": 460400,
+   "workersAre": "people who manage rented and shared buildings in the US",
+   "pay": 69990,
+   "payIs": "managers of rented buildings",
+   "room": null,
+   "roomIs": null,
+   "nextShare": 0.037,
+   "next": "4% more managers of rented buildings by 2035",
+   "why": "Nobody can do without a roof, and new homes come slowly.",
+   "how": "622.4bn in 2022 to 776.8bn in 2025. People who own their home pay no rent; what it would cost them ($2,500bn) is not counted, because no money changes hands.",
+   "source": "US Bureau of Economic Analysis, household spending by product 2025; BLS",
+   "url": "https://raw.githubusercontent.com/Budget-Lab-Yale/Tax-Data/main/resources/nipa_2_4_5u.csv",
+   "date": "2026-04-09",
+   "basis": "measured",
+   "judged": [
+    "why"
+   ],
+   "also": [
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ]
+  },
+  {
+   "id": "tourism",
+   "name": "Travel and holidays",
+   "chain": "movement",
+   "zone": "world",
+   "trend": "growing",
+   "usd": 7650,
+   "usdIs": "spent by travellers in the world in 2025",
+   "growth": 0.036,
+   "growthIs": "in 2025",
+   "workers": 366000000,
+   "workersAre": "jobs in the world that hang on travel",
+   "pay": null,
+   "payIs": "not known",
+   "room": null,
+   "roomIs": null,
+   "nextShare": null,
+   "next": "one in three new jobs in the world in 2025 came from it",
+   "why": "As soon as people have a little spare, they want to see something.",
+   "how": "5.63tn spent by people who travel in their own country (up 3.7%) + 2.02tn by visitors from abroad (up 3.2%) = 7.65tn; the year before 5.43 + 1.96 = 7.39tn. With all the firms that supply hotels and planes, $11.6tn of what the world makes hangs on travel. It overlaps with meals and other rows.",
+   "source": "World Travel and Tourism Council",
+   "url": "https://wttc.org/research/economic-impact",
+   "date": "2025-12-31",
+   "basis": "derived",
+   "judged": [
+    "why"
+   ]
+  },
+  {
+   "id": "weddings",
+   "name": "Weddings",
+   "chain": "attention",
+   "zone": "USA",
+   "trend": "steady",
+   "usd": 66.2,
+   "usdIs": "spent in the US in 2025",
+   "growth": null,
+   "growthIs": null,
+   "workers": 317100,
+   "workersAre": "event planners and photographers in the US",
+   "pay": 61160,
+   "payIs": "event planners; photographers earn $44,660",
+   "room": null,
+   "roomIs": null,
+   "nextShare": 0.028,
+   "next": "6% more event planners by 2035, 1% fewer photographers",
+   "why": "One day, many guests, and nobody wants to look mean.",
+   "how": "2,011,044 weddings x $32,899 on average = $66.2bn. The page gives no earlier years, so growth is empty.",
+   "source": "The Wedding Report; BLS",
+   "url": "https://wedding.report/index.cfm/action/wedding_statistics/view/market/id/00/idtype/s/location/United_States/",
+   "date": "2025-12-31",
+   "basis": "estimate",
+   "judged": [
+    "why"
+   ],
+   "also": [
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ]
+  },
+  {
+   "id": "funerals",
+   "name": "Funerals",
+   "chain": "health",
+   "zone": "USA",
+   "trend": "steady",
+   "usd": 31.6,
+   "usdIs": "spent in the US in 2025",
+   "growth": 0.001,
+   "growthIs": "a year, 2022 to 2025",
+   "workers": 61500,
+   "workersAre": "undertakers and funeral home managers in the US",
+   "pay": 55010,
+   "payIs": "undertakers",
+   "room": 0.136,
+   "roomIs": "the sales of the largest firm against all US spending (some of its sales are in Canada)",
+   "nextShare": 0.036,
+   "next": "4% more of them by 2035",
+   "why": "Everyone needs one once; more choose the cheaper way of burning.",
+   "how": "31.5bn in 2022, 31.6bn in 2025, but 6.6% more in the last year. 4.309 / 31.6 = 13.6%.",
+   "source": "US Bureau of Economic Analysis, household spending by product 2025; StockAnalysis; BLS",
+   "url": "https://raw.githubusercontent.com/Budget-Lab-Yale/Tax-Data/main/resources/nipa_2_4_5u.csv",
+   "date": "2026-04-09",
+   "basis": "measured",
+   "judged": [
+    "why"
+   ],
+   "also": [
+    "https://stockanalysis.com/stocks/sci/financials/",
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ]
+  },
+  {
+   "id": "lessons",
+   "name": "Courses and private lessons",
+   "chain": "learning",
+   "zone": "USA",
+   "trend": "growing",
+   "usd": 88.1,
+   "usdIs": "spent in the US on trade and hobby schools in 2025",
+   "growth": 0.085,
+   "growthIs": "a year, 2022 to 2025",
+   "workers": 627500,
+   "workersAre": "teachers of courses and private tutors in the US",
+   "pay": 46800,
+   "payIs": "teachers of courses",
+   "room": null,
+   "roomIs": null,
+   "nextShare": 0.023,
+   "next": "4% more course teachers by 2035, no more tutors",
+   "why": "Skills age faster, so people go back to school for a month, not for years.",
+   "how": "68.9bn in 2022 to 88.1bn in 2025.",
+   "source": "US Bureau of Economic Analysis, household spending by product 2025; BLS",
+   "url": "https://raw.githubusercontent.com/Budget-Lab-Yale/Tax-Data/main/resources/nipa_2_4_5u.csv",
+   "date": "2026-04-09",
+   "basis": "measured",
+   "judged": [
+    "why"
+   ],
+   "also": [
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ]
+  },
+  {
+   "id": "child-care",
+   "name": "Care for small children",
+   "chain": "learning",
+   "zone": "USA",
+   "trend": "steady",
+   "usd": 88.5,
+   "usdIs": "paid by US households in 2025",
+   "growth": 0.076,
+   "growthIs": "a year, 2022 to 2025",
+   "workers": 1010300,
+   "workersAre": "child care workers in the US",
+   "pay": 34980,
+   "payIs": "child care workers",
+   "room": null,
+   "roomIs": null,
+   "nextShare": -0.02,
+   "next": "2% fewer child care workers by 2035: fewer births",
+   "why": "Prices rise because one adult may mind only a few children.",
+   "how": "21.4bn day care + 67.0bn other child care = 88.5bn (the parts are rounded); 71.0bn in 2022.",
+   "source": "US Bureau of Economic Analysis, household spending by product 2025; BLS",
+   "url": "https://raw.githubusercontent.com/Budget-Lab-Yale/Tax-Data/main/resources/nipa_2_4_5u.csv",
+   "date": "2026-04-09",
+   "basis": "derived",
+   "judged": [
+    "why"
+   ],
+   "also": [
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ]
+  },
+  {
+   "id": "cashiers",
+   "name": "Working at a till",
+   "chain": "food",
+   "zone": "USA",
+   "trend": "shrinking",
+   "usd": 102.1,
+   "usdIs": "wages paid to cashiers in the US",
+   "growth": null,
+   "growthIs": null,
+   "workers": 3106300,
+   "workersAre": "cashiers in the US",
+   "pay": 32880,
+   "payIs": "cashiers",
+   "room": null,
+   "roomIs": null,
+   "nextShare": -0.065,
+   "next": "200,600 fewer cashiers in the US by 2035",
+   "why": "Customers scan the goods alone or order on the phone.",
+   "how": "3,106,300 cashiers x $32,880 of middle pay = $102.1bn.",
+   "source": "US Bureau of Labor Statistics, job outlook 2025 to 2035",
+   "url": "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm",
+   "date": "2026-08-27",
+   "basis": "derived",
+   "judged": [
+    "why"
+   ]
+  },
+  {
+   "id": "call-centres",
+   "name": "Answering customers by phone",
+   "chain": "goods",
+   "zone": "USA",
+   "trend": "shrinking",
+   "usd": 119.4,
+   "usdIs": "wages paid to customer service staff in the US",
+   "growth": null,
+   "growthIs": null,
+   "workers": 2666000,
+   "workersAre": "customer service staff in the US",
+   "pay": 44770,
+   "payIs": "customer service staff",
+   "room": null,
+   "roomIs": null,
+   "nextShare": -0.053,
+   "next": "141,900 fewer by 2035; people who sell by phone fall by 21%",
+   "why": "A machine now answers the easy questions.",
+   "how": "2,666,000 people x $44,770 of middle pay = $119.4bn.",
+   "source": "US Bureau of Labor Statistics, job outlook 2025 to 2035",
+   "url": "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm",
+   "date": "2026-08-27",
+   "basis": "derived",
+   "judged": [
+    "why"
+   ]
+  },
+  {
+   "id": "bank-counters",
+   "name": "Bank counters",
+   "chain": "money",
+   "zone": "USA",
+   "trend": "shrinking",
+   "usd": 14.6,
+   "usdIs": "wages paid to bank counter staff in the US",
+   "growth": null,
+   "growthIs": null,
+   "workers": 339200,
+   "workersAre": "bank counter staff in the US",
+   "pay": 43030,
+   "payIs": "bank counter staff",
+   "room": null,
+   "roomIs": null,
+   "nextShare": -0.132,
+   "next": "13% fewer by 2035",
+   "why": "The bank moved into the phone.",
+   "how": "339,200 people x $43,030 of middle pay = $14.6bn.",
+   "source": "US Bureau of Labor Statistics, job outlook 2025 to 2035",
+   "url": "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm",
+   "date": "2026-08-27",
+   "basis": "derived",
+   "judged": [
+    "why"
+   ]
+  },
+  {
+   "id": "print",
+   "name": "Printing",
+   "chain": "attention",
+   "zone": "USA",
+   "trend": "shrinking",
+   "usd": 88.2,
+   "usdIs": "printing done by US printers in 2025",
+   "growth": -0.01,
+   "growthIs": "a year, 2022 to 2025",
+   "workers": 201000,
+   "workersAre": "printing press workers, binders and plate makers in the US",
+   "pay": 45780,
+   "payIs": "printing press workers",
+   "room": null,
+   "roomIs": null,
+   "nextShare": -0.11,
+   "next": "11% fewer printing workers by 2035",
+   "why": "News and adverts moved to screens; boxes and labels still need ink.",
+   "how": "Sum of twelve months: 91.0bn in 2022, 88.2bn in 2025, before rising prices are taken out.",
+   "source": "US Census Bureau, factory shipments: printing; BLS",
+   "url": "https://fred.stlouisfed.org/series/A23SVS",
+   "date": "2025-12-31",
+   "basis": "measured",
+   "judged": [
+    "why"
+   ],
+   "also": [
+    "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm"
+   ]
+  },
+  {
+   "id": "cable-tv",
+   "name": "Cable and satellite television",
+   "chain": "attention",
+   "zone": "USA",
+   "trend": "shrinking",
+   "usd": 77.3,
+   "usdIs": "paid by US households in 2025",
+   "growth": -0.065,
+   "growthIs": "a year, 2022 to 2025",
+   "workers": null,
+   "workersAre": "not counted here",
+   "pay": null,
+   "payIs": "not known",
+   "room": null,
+   "roomIs": null,
+   "nextShare": null,
+   "next": "it fell 8.4% in the last year alone",
+   "why": "Viewers left for films and videos they choose themselves.",
+   "how": "94.7bn in 2022 to 77.3bn in 2025.",
+   "source": "US Bureau of Economic Analysis, household spending by product 2025",
+   "url": "https://raw.githubusercontent.com/Budget-Lab-Yale/Tax-Data/main/resources/nipa_2_4_5u.csv",
+   "date": "2026-04-09",
+   "basis": "measured",
+   "judged": [
+    "why"
+   ]
+  }
+ ],
+ "seen": [
+  {
+   "id": "over-1k",
+   "group": "how many",
+   "what": "accounts with more than 1,000 followers",
+   "value": 223492858,
+   "unit": "accounts",
+   "text": "About 223 million accounts on TikTok, Instagram and YouTube have more than 1,000 followers.",
+   "how": "Only accounts that posted in the last six months and whose country is known. These are accounts, not people: many people hold several, and some accounts are firms. If channels that stopped posting count too, YouTube alone has 24.8 million (vidIQ, July 2026).",
+   "by": [
+    {
+     "name": "TikTok",
+     "value": 176526190
+    },
+    {
+     "name": "Instagram",
+     "value": 41204840
+    },
+    {
+     "name": "YouTube",
+     "value": 5761828
+    }
+   ],
+   "source": "Influencers.Club, Creator Economy Index, December 2026",
+   "url": "https://influencers.club/index/",
+   "date": "2026-12-01",
+   "basis": "measured",
+   "also": [
+    "https://vidiq.com/research/youtube-subscriber-benchmarks-2026/",
+    "repo:Tools/frontier/research/mobility.json"
+   ]
+  },
+  {
+   "id": "over-10k",
+   "group": "how many",
+   "what": "accounts with more than 10,000 followers",
+   "value": 24780000,
+   "unit": "accounts",
+   "text": "About 25 million accounts on the three have more than 10,000 followers: one in nine of those above 1,000.",
+   "how": "22.1m with 10,000 to 100,000 + 2.50m with 100,000 to 1 million + 0.18m above that = 24.78m. YouTube is what is left after the other two. Only accounts that posted in the last six months and whose country is known. These are accounts, not people: many people hold several, and some accounts are firms.",
+   "by": [
+    {
+     "name": "TikTok",
+     "value": 15873692
+    },
+    {
+     "name": "Instagram",
+     "value": 7243287
+    },
+    {
+     "name": "YouTube",
+     "value": 1660000
+    }
+   ],
+   "source": "Influencers.Club, Creator Economy Index, December 2026",
+   "url": "https://influencers.club/index/",
+   "date": "2026-12-01",
+   "basis": "derived",
+   "also": [
+    "https://vidiq.com/research/youtube-subscriber-benchmarks-2026/",
+    "repo:Tools/frontier/research/mobility.json"
+   ]
+  },
+  {
+   "id": "over-100k",
+   "group": "how many",
+   "what": "accounts with more than 100,000 followers",
+   "value": 2680000,
+   "unit": "accounts",
+   "text": "About 2.7 million accounts on the three have more than 100,000 followers: one in 83 of those above 1,000.",
+   "how": "2.50m with 100,000 to 1 million + 0.18m above that = 2.68m. YouTube is what is left after the other two. Only accounts that posted in the last six months and whose country is known. These are accounts, not people: many people hold several, and some accounts are firms.",
+   "by": [
+    {
+     "name": "TikTok",
+     "value": 1499697
+    },
+    {
+     "name": "Instagram",
+     "value": 802900
+    },
+    {
+     "name": "YouTube",
+     "value": 378000
+    }
+   ],
+   "source": "Influencers.Club, Creator Economy Index, December 2026",
+   "url": "https://influencers.club/index/",
+   "date": "2026-12-01",
+   "basis": "derived",
+   "also": [
+    "https://vidiq.com/research/youtube-subscriber-benchmarks-2026/",
+    "repo:Tools/frontier/research/mobility.json"
+   ]
+  },
+  {
+   "id": "over-1m",
+   "group": "how many",
+   "what": "accounts with more than 1 million followers",
+   "value": 180984,
+   "unit": "accounts",
+   "text": "About 181,000 accounts on the three have more than 1 million followers: one in 1,200 of those above 1,000.",
+   "how": "180,984 by the index. YouTube is what is left after the other two: 180,984 - 88,158 - 48,026 = 44,800. Only accounts that posted in the last six months and whose country is known. These are accounts, not people: many people hold several, and some accounts are firms. If channels that stopped posting count too, YouTube has 79,570 (vidIQ, July 2026).",
+   "by": [
+    {
+     "name": "TikTok",
+     "value": 88158
+    },
+    {
+     "name": "Instagram",
+     "value": 48026
+    },
+    {
+     "name": "YouTube",
+     "value": 44800
+    }
+   ],
+   "source": "Influencers.Club, Creator Economy Index, December 2026",
+   "url": "https://influencers.club/index/",
+   "date": "2026-12-01",
+   "basis": "measured",
+   "also": [
+    "https://vidiq.com/research/youtube-subscriber-benchmarks-2026/",
+    "repo:Tools/frontier/research/mobility.json"
+   ]
+  },
+  {
+   "id": "over-10m",
+   "group": "how many",
+   "what": "accounts with more than 10 million followers",
+   "value": 7482,
+   "unit": "accounts",
+   "text": "Only about 7,500 accounts on the three have more than 10 million followers; it may be as few as 5,000 or as many as 8,000.",
+   "how": "YouTube 3,082 (counted) + Instagram 2,900 + TikTok 1,500. The last two are rough estimates in the repo, worked out between the counts above 1 million and above 100 million: Instagram 1,400 to 3,200, TikTok 500 to 1,700. No page that counts them was found. These are accounts, not people.",
+   "by": [
+    {
+     "name": "Instagram",
+     "value": 2900
+    },
+    {
+     "name": "TikTok",
+     "value": 1500
+    },
+    {
+     "name": "YouTube",
+     "value": 3082
+    }
+   ],
+   "source": "vidIQ, July 2026 (YouTube); estimates in the repo (Instagram, TikTok)",
+   "url": "https://vidiq.com/research/youtube-subscriber-benchmarks-2026/",
+   "date": "2026-07",
+   "basis": "estimate",
+   "also": [
+    "https://influencers.club/index/",
+    "repo:Tools/frontier/research/mobility.json"
+   ],
+   "judged": [
+    "value"
+   ]
+  },
+  {
+   "id": "middle-account",
+   "group": "how many",
+   "what": "followers of the middle Instagram account",
+   "value": 214,
+   "unit": "followers",
+   "text": "The middle Instagram account has 214 followers, the middle one on X 99, the middle US adult on TikTok 36: nearly everybody is seen only by people they know.",
+   "how": "Instagram: 1,064,485 accounts looked up by one firm, to October 2026. X: every account that posted on one day in September 2022; the average was 2,123. TikTok: a quarter of US adults there make 98 of every 100 public videos, the others mostly watch (Pew, 2024).",
+   "by": [
+    {
+     "name": "Instagram",
+     "value": 214
+    },
+    {
+     "name": "X, those who posted",
+     "value": 99
+    },
+    {
+     "name": "TikTok, US adults",
+     "value": 36
+    }
+   ],
+   "source": "UpGrow, Instagram growth statistics; Pfeffer and others 2023; Pew Research Center 2024",
+   "url": "https://www.upgrow.com/instagram-growth-statistics",
+   "date": "2026-10-29",
+   "basis": "estimate",
+   "also": [
+    "https://arxiv.org/pdf/2301.11429",
+    "https://www.pewresearch.org/internet/2024/02/22/how-u-s-adults-use-tiktok/",
+    "repo:Tools/frontier/research/mobility.json"
+   ]
+  },
+  {
+   "id": "post-life",
+   "group": "how long",
+   "what": "time until a post has had half of all the attention it will ever get",
+   "value": 1096,
+   "unit": "minutes on Instagram (18 hours)",
+   "text": "Half of the life of a post is over in 52 minutes on X, 18 hours on Instagram and 11 days on YouTube; a page on a blog keeps working for two years.",
+   "how": "5.6 million posts and 397 podcasts from the year 2025; attention means likes, shares and comments. TikTok and Snapchat are given as 0 minutes, with exceptions: the machine there decides, not the clock. A separate study that counted how often tweets were shown found 80 minutes (2023).",
+   "by": [
+    {
+     "name": "X",
+     "value": 52
+    },
+    {
+     "name": "Facebook",
+     "value": 86
+    },
+    {
+     "name": "Reddit",
+     "value": 150
+    },
+    {
+     "name": "Instagram",
+     "value": 1096
+    },
+    {
+     "name": "LinkedIn",
+     "value": 1393
+    },
+    {
+     "name": "podcast",
+     "value": 10117
+    },
+    {
+     "name": "YouTube",
+     "value": 15276
+    },
+    {
+     "name": "Pinterest",
+     "value": 174894
+    },
+    {
+     "name": "blog",
+     "value": 1068305
+    }
+   ],
+   "source": "Scott Graffius, Lifespan (Half-Life) of Social Media Posts, 2026 edition",
+   "url": "https://scottgraffius.com/blog/files/tag-half-life-of-social-media.html",
+   "date": "2026-01-23",
+   "basis": "estimate",
+   "also": [
+    "https://arxiv.org/abs/2302.09654",
+    "https://www.bnext.com.tw/article/84499/social-media-half-life"
+   ]
+  },
+  {
+   "id": "topic-life",
+   "group": "how long",
+   "what": "hours a topic stays among the 50 most talked about on Twitter",
+   "value": 11.9,
+   "unit": "hours in 2016",
+   "text": "A hot topic stayed in the top 50 for 17.5 hours in 2013 and 11.9 hours in 2016: the crowd moves on faster and faster.",
+   "how": "The same study also looked at a hundred years of books, forty years of film tickets, web searches and Reddit. No newer count was found.",
+   "by": [
+    {
+     "name": "2013",
+     "value": 17.5
+    },
+    {
+     "name": "2016",
+     "value": 11.9
+    }
+   ],
+   "source": "Lorenz-Spreen and others, Nature Communications 2019",
+   "url": "https://www.eurekalert.org/news-releases/490177",
+   "date": "2019-04-15",
+   "basis": "measured"
+  },
+  {
+   "id": "who-sees-followers",
+   "group": "who sees it",
+   "what": "people who see one Instagram post, set against the number of followers",
+   "value": 0.055,
+   "unit": "of the number of followers, for an account with 10,000 to 50,000",
+   "text": "An account with 10,000 followers reaches about 550 people with one post, strangers included. The more followers, the smaller the share.",
+   "how": "72.6 million Instagram posts of brands (firms and their products) with 1,000 to 1 million followers, January 2025 to August 2026. People reached divided by followers: 0.055 x 10,000 = 550. Not all of those reached are followers. The share fell 14% in a year. On Facebook it is 2.7% at this size and 0.5% for pages with 100,000 to 1 million.",
+   "by": [
+    {
+     "name": "1,000 to 5,000 followers",
+     "value": 0.0665
+    },
+    {
+     "name": "5,000 to 10,000",
+     "value": 0.0575
+    },
+    {
+     "name": "10,000 to 50,000",
+     "value": 0.055
+    },
+    {
+     "name": "50,000 to 100,000",
+     "value": 0.045
+    },
+    {
+     "name": "100,000 to 1 million",
+     "value": 0.035
+    }
+   ],
+   "source": "Socialinsider, social media reach",
+   "url": "https://www.socialinsider.io/blog/social-media-reach/",
+   "date": "2026-12-03",
+   "basis": "estimate"
+  },
+  {
+   "id": "who-sees-strangers",
+   "group": "who sees it",
+   "what": "share of the people reached who do not follow the maker",
+   "value": 0.8,
+   "unit": "of people reached on TikTok",
+   "text": "On TikTok 80 of 100 viewers are strangers, on short Instagram videos 47, on Instagram pictures 35: the machine picks the crowd, not the maker.",
+   "how": "More than six million accounts, April 2026. So of 100 viewers, 20 follow on TikTok, 53 on short Instagram videos and 91 on Instagram stories.",
+   "by": [
+    {
+     "name": "TikTok",
+     "value": 0.8
+    },
+    {
+     "name": "Instagram, short videos",
+     "value": 0.47
+    },
+    {
+     "name": "Instagram, pictures",
+     "value": 0.35
+    },
+    {
+     "name": "Instagram, stories",
+     "value": 0.09
+    }
+   ],
+   "source": "Fanpage Karma, 2026",
+   "url": "https://www.fanpagekarma.com/insights/tiktok-vs-instagram-reach/",
+   "date": "2026-04-30",
+   "basis": "estimate",
+   "also": [
+    "https://www.aap.com.au/aapreleases/globenewswire9708696/"
+   ]
+  },
+  {
+   "id": "views-per-post",
+   "group": "who sees it",
+   "what": "times one post is shown, on average",
+   "value": 7362,
+   "unit": "times on Instagram",
+   "text": "An average post is shown about 24,600 times on TikTok and 7,400 times on Instagram, but TikTok fell by 48% in one year.",
+   "how": "317.6 million posts of 2.2 million accounts, first nine months of 2026. An average is pulled up by a few big ones. A short Instagram video gets 2,460 views at the size of 10,000 to 50,000 followers and 16,035 at 100,000 to 1 million (Socialinsider, 2025).",
+   "by": [
+    {
+     "name": "TikTok",
+     "value": 24607
+    },
+    {
+     "name": "Facebook",
+     "value": 9176
+    },
+    {
+     "name": "YouTube",
+     "value": 8830
+    },
+    {
+     "name": "Instagram",
+     "value": 7362
+    }
+   ],
+   "source": "Metricool, reported by Tubefilter",
+   "url": "https://tubefilter.com/2026/12/02/impressions-fell-48-on-tiktok-in-2026-it-still-beat-out-every-other-platform/",
+   "date": "2026-12-02",
+   "basis": "estimate",
+   "also": [
+    "https://www.socialinsider.io/social-media-benchmarks/instagram"
+   ]
+  },
+  {
+   "id": "pay-per-1000-views",
+   "group": "what it pays",
+   "what": "dollars a maker gets for 1,000 views",
+   "value": 2.3,
+   "unit": "dollars on YouTube, long videos",
+   "text": "A thousand views pay about $2.30 on a long YouTube video, 18 cents or less on a short one and about 35 cents on TikTok.",
+   "how": "Long videos: the middle of 300 channels whose accounts a YouTube partner firm could read, May 2025 to May 2026. Two counts of makers who told their pay themselves disagree: $2.32 (88 channels) and $4.14 (80 makers). Short ones, told by the makers: 18 cents (22 makers) and 3 cents (65 channels). TikTok: middle of 35 payouts, $0.36 for all views, $0.90 for the views TikTok counts.",
+   "by": [
+    {
+     "name": "YouTube, long",
+     "value": 2.3
+    },
+    {
+     "name": "YouTube, short",
+     "value": 0.18
+    },
+    {
+     "name": "TikTok, all views",
+     "value": 0.36
+    }
+   ],
+   "source": "AIR Media-Tech, quoted by Virev; Vidio.ai; Influencer Marketing Hub",
+   "url": "https://virev.ai/blog/how-much-does-youtube-pay-per-view",
+   "date": "2026-10-03",
+   "basis": "estimate",
+   "also": [
+    "https://www.vidio.ai/resources/creator-earnings",
+    "https://influencermarketinghub.com/how-much-do-youtubers-make/",
+    "https://influencermarketinghub.com/how-much-does-tiktok-pay/"
+   ]
+  },
+  {
+   "id": "makers-share",
+   "group": "what it pays",
+   "what": "share of advert money YouTube gives to the maker of a long video",
+   "value": 0.55,
+   "unit": "of advert money",
+   "text": "YouTube passes on 55 cents of each advert dollar for long videos, 45 cents for short ones and 70 cents of what members pay.",
+   "how": "It paid out more than $100bn to makers, artists and media firms in four years. In the US, adverts with makers were worth $37.0bn in 2025.",
+   "by": [
+    {
+     "name": "long videos",
+     "value": 0.55
+    },
+    {
+     "name": "short videos",
+     "value": 0.45
+    },
+    {
+     "name": "members",
+     "value": 0.7
+    }
+   ],
+   "source": "YouTube Help; YouTube blog",
+   "url": "https://support.google.com/youtube/answer/72902?hl=en",
+   "date": "2025-09-16",
+   "basis": "measured",
+   "also": [
+    "https://blog.youtube/news-and-events/made-on-youtube-2025/",
+    "https://www.iab.com/news/digital-ad-revenue-climbs-to-nearly-300b-as-iab-celebrates-30-year-anniversary/"
+   ]
+  },
+  {
+   "id": "price-per-advert",
+   "group": "what it pays",
+   "what": "dollars for one paid Instagram post",
+   "value": 2600,
+   "unit": "dollars at least, with 100,000 to 500,000 followers",
+   "text": "One paid post brings $114 to $679 with 10,000 followers and $5,900 to $12,200 with half a million.",
+   "how": "Lowest price of each group; the highest are $679, $1,500, $5,700 and $12,200. A model's planning prices for 5.9 million accounts in 2025, not fees that were really paid.",
+   "by": [
+    {
+     "name": "10,000 to 50,000 followers",
+     "value": 114
+    },
+    {
+     "name": "50,000 to 100,000",
+     "value": 899
+    },
+    {
+     "name": "100,000 to 500,000",
+     "value": 2600
+    },
+    {
+     "name": "500,000 to 1 million",
+     "value": 5900
+    }
+   ],
+   "source": "ClickAnalytic, Creator Economy Report, Instagram",
+   "url": "https://www.clickanalytic.com/creator-economy-report/instagram/",
+   "date": "2026-11-30",
+   "basis": "estimate",
+   "also": [
+    "repo:Tools/frontier/research/mobility.json"
+   ]
+  },
+  {
+   "id": "income-by-followers",
+   "group": "what it pays",
+   "what": "middle yearly income of a maker, all sources",
+   "value": 16000,
+   "unit": "dollars a year, with 100,000 to 500,000 followers",
+   "text": "With 10,000 followers the middle maker earns less than $10,000 a year, with more than a million about $69,000: followers grow a hundredfold, income about tenfold.",
+   "how": "Own count from the public answers of 5,095 makers in 100 countries, asked in June 2026 about the year before. The survey asks for ranges, so each middle is worked out inside its range; for the three smallest groups it is only sure that it lies under $10,000. Only 87 of those who answered have more than a million followers. 69,000 / 7,000 = 9.9.",
+   "by": [
+    {
+     "name": "5,000 to 10,000 followers",
+     "value": 6000
+    },
+    {
+     "name": "10,000 to 50,000",
+     "value": 7000
+    },
+    {
+     "name": "50,000 to 100,000",
+     "value": 8000
+    },
+    {
+     "name": "100,000 to 500,000",
+     "value": 16000
+    },
+    {
+     "name": "500,000 to 1 million",
+     "value": 28000
+    },
+    {
+     "name": "more than 1 million",
+     "value": 69000
+    }
+   ],
+   "source": "CreatorIQ, State of Creators 2026",
+   "url": "https://www.creatoriq.com/whitepaper/state-of-creators",
+   "date": "2026-06-29",
+   "basis": "derived",
+   "also": [
+    "https://api.hubapi.com/cms/v3/hubdb/tables/383994891/rows?portalId=21030792",
+    "repo:Tools/frontier/research/mobility.json"
+   ]
+  },
+  {
+   "id": "living-from-it",
+   "group": "what it pays",
+   "what": "share of makers for whom it is the main income",
+   "value": 0.38,
+   "unit": "of makers with more than 5,000 followers",
+   "text": "For 38 of 100 makers it is the main income, but 67 of 100 earn less than $10,000 a year and fewer than 5 earn more than $100,000.",
+   "how": "Own count from the public answers of 5,095 makers, asked in June 2026 about the year before: 1,953 of 5,095 call it their main income; of the 4,293 who told their income 2,885 are under $10,000 and 198 above $100,000. Another survey of January 2026, read in the repo, finds 5.7% of US makers above $100,000.",
+   "by": [
+    {
+     "name": "main income",
+     "value": 0.38
+    },
+    {
+     "name": "under $10,000 a year",
+     "value": 0.67
+    },
+    {
+     "name": "over $100,000 a year",
+     "value": 0.05
+    }
+   ],
+   "source": "CreatorIQ, State of Creators 2026",
+   "url": "https://www.creatoriq.com/whitepaper/state-of-creators",
+   "date": "2026-06-29",
+   "basis": "derived",
+   "also": [
+    "https://api.hubapi.com/cms/v3/hubdb/tables/383994891/rows?portalId=21030792",
+    "repo:Tools/frontier/research/mobility.json"
+   ]
+  },
+  {
+   "id": "climb",
+   "group": "how it grows",
+   "what": "odds in one year of growing from 10,000 followers to more than 100,000",
+   "value": 0.0313,
+   "unit": "a year, Instagram",
+   "text": "Of 100 accounts with 10,000 to 100,000 followers about 3 pass 100,000 in a year; of 100 above that, about 1 passes a million.",
+   "how": "Share of accounts that moved up one size in 2026, from more than 375,000 Instagram accounts. On TikTok 3.34 of 100 accounts above 100,000 pass a million in a year. In a given month 63 of 100 YouTube channels with more than 1,000 followers do not grow at all (CreatorDB, 2,153,140 channels, June 2026).",
+   "by": [
+    {
+     "name": "pass 100,000",
+     "value": 0.0313
+    },
+    {
+     "name": "pass 1 million",
+     "value": 0.0134
+    }
+   ],
+   "source": "Metricool, Instagram statistics 2026",
+   "url": "https://metricool.com/important-instagram-statistics",
+   "date": "2026-12-03",
+   "basis": "estimate",
+   "also": [
+    "https://metricool.com/tiktok-followers/",
+    "https://creatordb.app/research/state-of-the-creator-economy/",
+    "repo:Tools/frontier/research/mobility.json"
+   ]
+  },
+  {
+   "id": "crowding-youtube",
+   "group": "how it crowds",
+   "what": "share of all YouTube views that go to the top 4 of every 10,000 channels",
+   "value": 0.374,
+   "unit": "of views",
+   "text": "Four channels in ten thousand got 37 of every 100 views, and they made only 2 of every 100 videos.",
+   "how": "15,496 channels with more than a million followers, out of 36,336,861 found from November 2019 to January 2020: 0.04%. A smaller count up to 2016 found that the top 3% got 85% of views. So the top 1% gets somewhere between the two. No newer count was found.",
+   "by": [
+    {
+     "name": "top 0.04%, 2019",
+     "value": 0.374
+    },
+    {
+     "name": "top 3%, up to 2016",
+     "value": 0.85
+    }
+   ],
+   "source": "Rieder, Coromina and Matamoros-Fernández, First Monday 2020; Bärtl, Convergence 2018",
+   "url": "https://firstmonday.org/ojs/index.php/fm/article/download/10667/9575?inline=1",
+   "date": "2020-07-16",
+   "basis": "measured",
+   "also": [
+    "https://doi.org/10.1177/1354856517736979"
+   ]
+  },
+  {
+   "id": "crowding-podcasts",
+   "group": "how it crowds",
+   "what": "downloads in the first week that put a new episode among the best hundredth of podcasts",
+   "value": 4677,
+   "unit": "downloads at least",
+   "text": "A new podcast episode in the middle gets 26 downloads in its first week, one in the best hundredth at least 4,677: 180 times as many.",
+   "how": "111,005 active podcasts at one host, November 2026. 4,677 / 26 = 180.",
+   "by": [
+    {
+     "name": "the middle",
+     "value": 26
+    },
+    {
+     "name": "best tenth",
+     "value": 423
+    },
+    {
+     "name": "best hundredth",
+     "value": 4677
+    }
+   ],
+   "source": "Buzzsprout, platform statistics",
+   "url": "https://www.buzzsprout.com/stats",
+   "date": "2026-11-30",
+   "basis": "measured"
+  },
+  {
+   "id": "crowding-music",
+   "group": "how it crowds",
+   "what": "artists who earned more than $100,000 from Spotify in a year",
+   "value": 13800,
+   "unit": "artists in 2025",
+   "text": "13,800 artists passed $100,000 on Spotify in 2025, 1,500 passed $1m and 80 passed $10m. They got at least 31% of all it paid.",
+   "how": "Floor: 80 x $10m + 1,420 x $1m + 12,300 x $0.1m = $3.45bn of more than $11bn = 31%. The money is shared with labels and writers. The 100,000th artist got $7,300.",
+   "by": [
+    {
+     "name": "over $100,000",
+     "value": 13800
+    },
+    {
+     "name": "over $1 million",
+     "value": 1500
+    },
+    {
+     "name": "over $10 million",
+     "value": 80
+    }
+   ],
+   "source": "Spotify, Loud and Clear 2026",
+   "url": "https://newsroom.spotify.com/2026-03-11/loud-and-clear-music-economics-highlights/",
+   "date": "2026-03-11",
+   "basis": "derived"
+  },
+  {
+   "id": "fame-in-books",
+   "group": "how fame lasts",
+   "what": "years until a famous name is mentioned half as often",
+   "value": 71,
+   "unit": "years, for people born around 1900",
+   "text": "Fame comes younger, grows faster and fades sooner: first fame at 29 instead of 43, and half forgotten 71 years after the peak instead of 120.",
+   "how": "Names in millions of scanned books, the 50 most famous people of each birth year from 1800 to 1950. The time until a name is half forgotten fell from 120 to 71 years during the nineteenth century. At the start mentions doubled every 8.1 years for the early born and every 3.3 years for those born in the middle of the twentieth century. The peak comes about 75 years after birth.",
+   "by": [
+    {
+     "name": "born around 1800",
+     "value": 120
+    },
+    {
+     "name": "born around 1900",
+     "value": 71
+    }
+   ],
+   "source": "Michel and others, Science 2011",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3279742/",
+   "date": "2010-12-16",
+   "basis": "measured",
+   "also": [
+    "https://gizmodo.com/cultural-genome-project-mines-google-books-for-the-secr-5714378"
+   ]
+  },
+  {
+   "id": "how-fame-fades",
+   "group": "how fame lasts",
+   "what": "years that people go on talking about someone famous, before only records remember",
+   "value": 25,
+   "unit": "years, my middle of 20 to 30",
+   "text": "People talk about someone famous for 20 to 30 years and about a song for less than 6. After that only books, films and records keep them alive.",
+   "how": "Counts of how often songs, films, papers, patents and pages about people are looked up, by age. Interest falls fast while it lives on talk, then slowly while it lives on records.",
+   "by": [
+    {
+     "name": "songs",
+     "value": 5.6
+    },
+    {
+     "name": "people, at least",
+     "value": 20
+    },
+    {
+     "name": "people, at most",
+     "value": 30
+    }
+   ],
+   "source": "Candia, Jara-Figueroa, Rodriguez-Sickert, Barabási and Hidalgo, Nature Human Behaviour 2019",
+   "url": "https://www.nature.com/articles/s41562-018-0474-5",
+   "date": "2018-12-10",
+   "basis": "measured",
+   "judged": [
+    "value"
+   ]
+  },
+  {
+   "id": "fame-at-the-top",
+   "group": "how fame lasts",
+   "what": "how long the most mentioned people stay the most mentioned",
+   "value": null,
+   "unit": "decades",
+   "text": "Small fame turns over in days, great fame stays for decades: who is widely known today was mostly widely known ten years ago.",
+   "how": "Daily counts of names in many English papers, television and blogs. The paper says \"decades\" and gives no single number here, so the value is empty.",
+   "source": "van de Rijt, Shor, Ward and Skiena, American Sociological Review 2013",
+   "url": "https://doi.org/10.1177/0003122413480362",
+   "date": "2013-03-27",
+   "basis": "measured"
+  },
+  {
+   "id": "two-roads-to-respect",
+   "group": "respect without fame",
+   "what": "ways to rise in a small group",
+   "value": 2,
+   "unit": "ways: skill shared, or fear",
+   "text": "In small groups people rise by sharing what they know or by frightening others. Both give influence; only the first makes them liked.",
+   "how": "Strangers solved a task together, then judged each other; other people watched films of it while a machine followed their eyes.",
+   "source": "Cheng, Tracy, Foulsham, Kingstone and Henrich 2013",
+   "url": "https://doi.org/10.1037/a0030398",
+   "date": "2013-01-01",
+   "basis": "measured"
+  },
+  {
+   "id": "generosity",
+   "group": "respect without fame",
+   "what": "who gets the highest standing in a group",
+   "value": null,
+   "unit": "the most generous",
+   "text": "When giving is seen by all, the most generous get the highest standing and are chosen first as partners. The more it costs them, the more it counts.",
+   "how": "Three experiments with groups who could help themselves or the group. No single number.",
+   "source": "Hardy and van Vugt 2006",
+   "url": "https://doi.org/10.1177/0146167206291006",
+   "date": "2006-10-01",
+   "basis": "measured"
+  },
+  {
+   "id": "respect-and-happiness",
+   "group": "respect without fame",
+   "what": "what counts more for feeling well: respect from friends and workmates, or income",
+   "value": null,
+   "unit": "respect",
+   "text": "Being respected by the people one meets matters more for happiness than income or rank. When that respect rises or falls, happiness follows.",
+   "how": "Four studies: surveys, an experiment, and people followed over time.",
+   "source": "Anderson, Kraus, Galinsky and Keltner 2012",
+   "url": "https://doi.org/10.1177/0956797611434537",
+   "date": "2012-05-31",
+   "basis": "measured"
+  },
+  {
+   "id": "respect-and-family",
+   "group": "respect without fame",
+   "what": "link between a man's standing and how many children he has",
+   "value": 0.19,
+   "unit": "link, from 0 (none) to 1",
+   "text": "In 33 small societies men with higher standing had somewhat more children, whether standing came from hunting, wealth or a voice in council.",
+   "how": "288 results from 46 studies. Among monkeys and apes the link is 0.80, so for people standing matters far less.",
+   "by": [
+    {
+     "name": "people",
+     "value": 0.19
+    },
+    {
+     "name": "monkeys and apes",
+     "value": 0.8
+    }
+   ],
+   "source": "von Rueden and Jaeggi, PNAS 2016",
+   "url": "https://doi.org/10.1073/pnas.1606800113",
+   "date": "2016-09-06",
+   "basis": "measured"
+  },
+  {
+   "id": "friends-and-life",
+   "group": "respect without fame",
+   "what": "better odds of staying alive with strong ties to others",
+   "value": 0.5,
+   "unit": "better odds over about 7.5 years",
+   "text": "People with strong ties to others had 50% better odds of being alive years later, about as much as giving up smoking.",
+   "how": "148 studies with 308,849 people.",
+   "source": "Holt-Lunstad, Smith and Layton, PLOS Medicine 2010",
+   "url": "https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1000316",
+   "date": "2010-07-27",
+   "basis": "measured"
+  },
+  {
+   "id": "fame-and-long-life",
+   "group": "respect without fame",
+   "what": "extra years of life for winners of an Oscar",
+   "value": 1,
+   "unit": "year, not proven",
+   "text": "A famous study said Oscar winners live four years longer. Counted properly it is about one year and may be chance.",
+   "how": "The first study gave 3.9 years. It had counted the years before the prize as won by the prize.",
+   "by": [
+    {
+     "name": "first study",
+     "value": 3.9
+    },
+    {
+     "name": "done again",
+     "value": 1
+    }
+   ],
+   "source": "Sylvestre, Huszti and Hanley 2006; Redelmeier and Singh 2001",
+   "url": "https://doi.org/10.7326/0003-4819-145-5-200609050-00009",
+   "date": "2006-09-05",
+   "basis": "measured",
+   "also": [
+    "https://doi.org/10.7326/0003-4819-134-10-200105150-00009"
+   ]
+  },
+  {
+   "id": "good-name-price",
+   "group": "respect without fame",
+   "what": "higher price paid to a seller with a good name",
+   "value": 0.081,
+   "unit": "more for the same goods",
+   "text": "Buyers on eBay paid 8.1% more to a seller with a long good record than to an unknown one, for the same goods.",
+   "how": "One dealer sold matching pairs of old postcards, one under his own name and one under a new name.",
+   "source": "Resnick, Zeckhauser, Swanson and Lockwood 2006",
+   "url": "https://doi.org/10.1007/s10683-006-4309-2",
+   "date": "2006-06-01",
+   "basis": "measured"
+  },
+  {
+   "id": "weak-ties",
+   "group": "respect without fame",
+   "what": "new jobs that people in the tests found through LinkedIn",
+   "value": 600000,
+   "unit": "jobs",
+   "text": "People one knows only a little bring more new jobs than close friends.",
+   "how": "Tests with more than 20 million people over five years: the page showed some of them more people they knew only a little. They made 2 billion new ties and found 600,000 new jobs through the site. Ties of middle weakness worked best; in trades with few computers close friends worked better.",
+   "source": "Rajkumar and others, Science 2022",
+   "url": "https://doi.org/10.1126/science.abl4476",
+   "date": "2022-09-15",
+   "basis": "measured",
+   "also": [
+    "https://news.mit.edu/2022/weak-ties-linkedin-employment-0915"
+   ]
+  }
+ ],
+ "notes": "HOW TO READ. Gates, behind and seen are in plain dollars; centres are in billions of dollars a year. Every growth or share number is a part of one (0.05 = 5%). In gates \"growth\" is the change in jobs over ten years, 2025 to 2035, for US jobs of that kind (US Bureau of Labor Statistics, August 2026); it is empty where no official forecast exists. In centres \"growth\" is a year, mostly the average of 2022 to 2025; \"growthIs\" says which. \"nextShare\" is the ten-year change in jobs. \"date\" is the day the page was published, or the last day of the period when the page shows no day. GATES. \"flows\" is what depends on this person or passes through their hands: a total divided by the number of people who do the job, so it is an average and shared with machines, bosses and shops. \"flowIs\" says what it is. Six rows (BlackRock, a worker there, a money adviser, a saver, a bank, a buyout firm) use a pile of savings and not a yearly stream; they carry \"stock\": true, and their shares cannot be set beside the others. For firms \"keeps\" is profit before tax and interest unless \"keepIs\" says otherwise. For US jobs \"keeps\" is the middle full-year wage, so people who work part of the year get less. \"hold\" (how hard to replace) is a judgment in every row, and so is \"chain\", the river the gate stands on. YouTube is inside Google (\"inside\"): never add the two. The same dollar passes many gates (TSMC makes a chip, NVIDIA sells it on), so never add the flows of two rows. THIN GATES. Surgeon: what one brings in is from a survey of 2019, nothing newer was found. Meal courier: the hours are a guess. NVIDIA and TSMC are set against their own sales, ASML against all chips of the world, because nearly all are printed with its machines: its share is small for that reason. India: crops and what is left of them come from one survey of 2018/19; set against the $2,517 a farm worker adds in 2025 (World Bank) the family looks poorer, but that compares a worker with a family. Bangladesh: papers give 17,000 or 17,500 taka for the new lowest wage. Kenya: the money moved includes phone to phone, without an agent. Suez and Panama: goods and tolls are of 2022, the only year for which a careful count of the goods was found. Two numbers for the Suez goods differ by more than 15%: Lloyd's List spoke of roughly $9.6bn a day in March 2021, so $3.5tn a year; the study of 2025 gives $1.85tn for 2022, worked out from trade data. The study is used. Hormuz: reports of a toll since March 2026 are not proven, so \"keeps\" is empty. Author: the share of the shop price is a middle of 10 to 15%. McDonald's owner: a broker's estimate. App Store: 2024 count by Appfigures; the 2025 count is not split between the shops. BEHIND. The shares come from different studies, places and years and overlap (parents give genes, streets and schools at once): never add them up. Genes and luck are from Finland, children from Denmark. The race, age and inheritance rows are for the United States only. OUTPUTS. \"until\" is judged unless the text gives a count. Empty numbers: best tenth of craft sellers, middle pay of business owners, what a good name adds to a wage. A founder's payoff is for a whole life of a firm, not a year. CENTRES overlap (video adverts are inside online adverts, chips are inside data centres, tourism contains meals and flights), so never add them up. Mostly United States because only there every job, its pay and its forecast are counted the same way. Electricians, counsellors, cashiers, phone staff and bank counters show wages paid, not sales. AI tools shows a pace, not a year's sales: in the third quarter of 2026 the two firms really sold about $27bn. Data centres, home repair and computer guards show estimates for 2026, made in autumn 2026. Hospital spending: 7.1% a year here (BEA), 9.7% in 2025 in the health accounts. Home repair: Harvard counts $524bn, the builders' association $271bn with a narrower count. \"room\" (what the top takes) was found for eight rows only. \"why\" is a short reason, not a measured cause. SEEN. Counts are accounts, not people. The counts up to 1 million followers use one rule for all three pages (posted in the last six months, country known). vidIQ finds four times as many YouTube channels above 1,000: it also counts those that stopped or name no country. Above 10 million followers the Instagram and TikTok counts are rough estimates. Incomes are what makers say themselves, in ranges, so the middles are worked out inside a range. Dollars for 1,000 long YouTube views: $2.30 from the accounts of 300 channels, and from makers who told it themselves $2.32 (88 channels) or $4.14 (80 makers); the first is used. For short videos two small counts give 18 cents and 3 cents. Shares of views at the top are old: YouTube 2019 and 2016; the top 1% lies somewhere between the two numbers given. How many viewers of a post become followers was not found; the row on strangers shows how many viewers are followers already. Topic life ends in 2016. The share of viewers who are strangers is from one firm's data. READ ONLY IN PART. Most studies were read as a summary or in a press report and not as the whole paper, among them children, number skill, year of birth, height, the firm, fame in books and papers, how fame fades, respect, generosity, Oscars and weak ties. SOURCES THAT WOULD NOT OPEN: AARP on unpaid care, IEA, UN Tourism, the US small business office, Gartner's own report (a writer who has it is quoted), the chip trade's own page (its 2025 total is read from Wikipedia, which quotes it). Read in the repo and not on the page itself: the ladder from the poorest to the richest fifth (Chetty and others, table II), what carefulness adds to pay after allowing for unpublished studies, and the largest Instagram and TikTok accounts. The shared limit on web searches was reached several times, so a newer number may exist for the basketball league, the App Store and volunteers. CHECKED on 21 December 2026 by a second reader: the first version is in person.before.json."
+}

@@ -1,0 +1,977 @@
+{
+"company/abbvie": {
+"life": 3.71,
+"matter": 1.15,
+"mind": 2.89
+},
+"company/adani": {
+"life": 0.23,
+"matter": 2.86,
+"mind": 0.77
+},
+"company/aia": {
+"life": 1.88,
+"matter": 0.02,
+"mind": 3.55
+},
+"company/airbus": {
+"life": 0.03,
+"matter": 3.13,
+"mind": 1.56,
+"of": "chain"
+},
+"company/al-rajhi": {
+"life": 0.04,
+"matter": 0.01,
+"mind": 3.55
+},
+"company/alibaba": {
+"life": 0.33,
+"matter": 0.4,
+"mind": 3.51,
+"of": "chain"
+},
+"company/alphabet": {
+"life": 0.04,
+"matter": 0.21,
+"mind": 3.68,
+"of": "chain"
+},
+"company/amazon": {
+"life": 0.11,
+"matter": 1.23,
+"mind": 2.32,
+"of": "chain"
+},
+"company/amd": {
+"life": 0.0,
+"matter": 0.23,
+"mind": 2.9,
+"of": "chain"
+},
+"company/america-movil": {
+"life": 0.01,
+"matter": 1.18,
+"mind": 1.75
+},
+"company/anthropic": {
+"life": 0.01,
+"matter": 0.03,
+"mind": 3.95,
+"of": "chain"
+},
+"company/apple": {
+"life": 0.03,
+"matter": 0.23,
+"mind": 2.83,
+"of": "chain"
+},
+"company/arista": {
+"life": 0.0,
+"matter": 0.99,
+"mind": 2.34
+},
+"company/arm": {
+"life": 0.0,
+"matter": 0.0,
+"mind": 3.96
+},
+"company/aselsan": {
+"life": 0.01,
+"matter": 1.59,
+"mind": 2.77
+},
+"company/asml": {
+"life": 0.0,
+"matter": 2.85,
+"mind": 2.7,
+"of": "chain"
+},
+"company/astrazeneca": {
+"life": 3.71,
+"matter": 1.16,
+"mind": 2.9
+},
+"company/attijariwafa": {
+"life": 0.03,
+"matter": 0.04,
+"mind": 3.36
+},
+"company/bca": {
+"life": 0.02,
+"matter": 0.02,
+"mind": 3.01
+},
+"company/berkshire": {
+"life": 0.11,
+"matter": 1.26,
+"mind": 2.17
+},
+"company/bharti-airtel": {
+"life": 0.01,
+"matter": 1.19,
+"mind": 2.17
+},
+"company/bhp": {
+"life": 0.01,
+"matter": 3.75,
+"mind": 0.05
+},
+"company/bofa": {
+"life": 0.01,
+"matter": 0.03,
+"mind": 3.4
+},
+"company/broadcom": {
+"life": 0.0,
+"matter": 0.26,
+"mind": 2.83,
+"of": "chain"
+},
+"company/byd": {
+"life": 0.01,
+"matter": 3.16,
+"mind": 1.36
+},
+"company/bytedance": {
+"life": 0.03,
+"matter": 0.04,
+"mind": 3.84,
+"of": "chain"
+},
+"company/caterpillar": {
+"life": 0.01,
+"matter": 3.42,
+"mind": 1.14
+},
+"company/catl": {
+"life": 0.01,
+"matter": 3.41,
+"mind": 1.19,
+"of": "chain"
+},
+"company/ccb": {
+"life": 0.03,
+"matter": 0.04,
+"mind": 3.35
+},
+"company/chevron": {
+"life": 0.01,
+"matter": 3.44,
+"mind": 0.18
+},
+"company/cisco": {
+"life": 0.0,
+"matter": 1.27,
+"mind": 2.55
+},
+"company/coca_cola": {
+"life": 2.01,
+"matter": 2.06,
+"mind": 1.11
+},
+"company/commonwealth-bank": {
+"life": 0.02,
+"matter": 0.04,
+"mind": 3.45
+},
+"company/costco": {
+"life": 1.87,
+"matter": 2.48,
+"mind": 0.32
+},
+"company/crowdstrike": {
+"life": 0.01,
+"matter": 0.01,
+"mind": 3.91
+},
+"company/cxmt": {
+"life": 0.0,
+"matter": 2.84,
+"mind": 1.88,
+"of": "chain"
+},
+"company/dangote-cement": {
+"life": 0.01,
+"matter": 3.56,
+"mind": 0.23
+},
+"company/dangote-refinery": {
+"life": 0.02,
+"matter": 3.86,
+"mind": 0.55
+},
+"company/databricks": {
+"life": 0.01,
+"matter": 0.02,
+"mind": 3.85
+},
+"company/dbs": {
+"life": 0.02,
+"matter": 0.03,
+"mind": 3.47
+},
+"company/deepseek": {
+"life": 0.01,
+"matter": 0.02,
+"mind": 3.92,
+"of": "chain"
+},
+"company/ecopetrol": {
+"life": 0.01,
+"matter": 3.33,
+"mind": 0.32
+},
+"company/enbridge": {
+"life": 0.03,
+"matter": 3.28,
+"mind": 0.77
+},
+"company/equinor": {
+"life": 0.01,
+"matter": 3.2,
+"mind": 0.44
+},
+"company/exxon": {
+"life": 0.03,
+"matter": 3.38,
+"mind": 0.23
+},
+"company/fisher-paykel-healthcare": {
+"life": 3.63,
+"matter": 2.0,
+"mind": 2.25
+},
+"company/foxconn": {
+"life": 0.02,
+"matter": 3.29,
+"mind": 0.99
+},
+"company/gazprom": {
+"life": 0.01,
+"matter": 3.34,
+"mind": 0.33
+},
+"company/ge": {
+"life": 0.01,
+"matter": 2.98,
+"mind": 2.08
+},
+"company/grameenphone": {
+"life": 0.01,
+"matter": 0.66,
+"mind": 2.56
+},
+"company/grupo-mexico": {
+"life": 0.01,
+"matter": 3.68,
+"mind": 0.15
+},
+"company/hdfc-bank": {
+"life": 0.02,
+"matter": 0.03,
+"mind": 3.14
+},
+"company/homedepot": {
+"life": 0.91,
+"matter": 1.98,
+"mind": 0.41
+},
+"company/hsbc": {
+"life": 0.02,
+"matter": 0.05,
+"mind": 3.39
+},
+"company/huawei": {
+"life": 0.01,
+"matter": 1.3,
+"mind": 2.46,
+"of": "chain"
+},
+"company/hyundai": {
+"life": 0.01,
+"matter": 2.77,
+"mind": 1.23
+},
+"company/ibm": {
+"life": 0.02,
+"matter": 0.14,
+"mind": 3.75
+},
+"company/icbc": {
+"life": 0.02,
+"matter": 0.04,
+"mind": 3.19
+},
+"company/ihc": {
+"life": 1.03,
+"matter": 0.82,
+"mind": 0.5
+},
+"company/inditex": {
+"life": 0.23,
+"matter": 1.46,
+"mind": 1.46
+},
+"company/intel": {
+"life": 0.0,
+"matter": 2.67,
+"mind": 2.28,
+"of": "chain"
+},
+"company/itau": {
+"life": 0.02,
+"matter": 0.04,
+"mind": 3.14
+},
+"company/jnj": {
+"life": 3.54,
+"matter": 1.74,
+"mind": 2.69
+},
+"company/jpmorgan": {
+"life": 0.02,
+"matter": 0.03,
+"mind": 3.5
+},
+"company/kazatomprom": {
+"life": 0.0,
+"matter": 3.73,
+"mind": 0.23
+},
+"company/kyivstar": {
+"life": 0.01,
+"matter": 1.01,
+"mind": 1.95
+},
+"company/lilly": {
+"life": 3.58,
+"matter": 1.38,
+"mind": 2.65,
+"of": "chain"
+},
+"company/loreal": {
+"life": 2.36,
+"matter": 1.65,
+"mind": 1.83
+},
+"company/lvmh": {
+"life": 0.97,
+"matter": 1.86,
+"mind": 2.37
+},
+"company/mastercard": {
+"life": 0.01,
+"matter": 0.01,
+"mind": 3.61
+},
+"company/mediatek": {
+"life": 0.0,
+"matter": 0.08,
+"mind": 2.83
+},
+"company/mercadolibre": {
+"life": 0.43,
+"matter": 0.85,
+"mind": 2.86
+},
+"company/merck": {
+"life": 3.61,
+"matter": 1.25,
+"mind": 2.91
+},
+"company/meta": {
+"life": 0.06,
+"matter": 0.15,
+"mind": 3.84,
+"of": "chain"
+},
+"company/micron": {
+"life": 0.0,
+"matter": 2.71,
+"mind": 1.72,
+"of": "chain"
+},
+"company/microsoft": {
+"life": 0.01,
+"matter": 0.28,
+"mind": 3.1,
+"of": "chain"
+},
+"company/mistral": {
+"life": 0.01,
+"matter": 0.02,
+"mind": 3.93,
+"of": "chain"
+},
+"company/morgan_stanley": {
+"life": 0.01,
+"matter": 0.01,
+"mind": 3.79
+},
+"company/moutai": {
+"life": 2.62,
+"matter": 3.07,
+"mind": 0.97
+},
+"company/mtn": {
+"life": 0.01,
+"matter": 1.14,
+"mind": 2.12
+},
+"company/mufg": {
+"life": 0.01,
+"matter": 0.03,
+"mind": 3.34
+},
+"company/naspers": {
+"life": 0.15,
+"matter": 0.1,
+"mind": 3.33
+},
+"company/nestle": {
+"life": 3.4,
+"matter": 2.87,
+"mind": 0.79,
+"of": "chain"
+},
+"company/netflix": {
+"life": 0.02,
+"matter": 0.05,
+"mind": 3.61
+},
+"company/novartis": {
+"life": 3.67,
+"matter": 1.06,
+"mind": 2.96
+},
+"company/novo-nordisk": {
+"life": 3.69,
+"matter": 1.28,
+"mind": 2.81
+},
+"company/nubank": {
+"life": 0.05,
+"matter": 0.01,
+"mind": 3.62
+},
+"company/nvidia": {
+"life": 0.0,
+"matter": 0.11,
+"mind": 2.84,
+"of": "chain"
+},
+"company/ogdc": {
+"life": 0.02,
+"matter": 3.55,
+"mind": 0.18
+},
+"company/openai": {
+"life": 0.05,
+"matter": 0.04,
+"mind": 3.93,
+"of": "chain"
+},
+"company/oracle": {
+"life": 0.0,
+"matter": 0.48,
+"mind": 3.11,
+"of": "chain"
+},
+"company/palantir": {
+"life": 0.07,
+"matter": 0.0,
+"mind": 3.96
+},
+"company/palo-alto-networks": {
+"life": 0.0,
+"matter": 0.06,
+"mind": 3.51
+},
+"company/petrobras": {
+"life": 0.01,
+"matter": 3.54,
+"mind": 0.44
+},
+"company/petrochina": {
+"life": 0.04,
+"matter": 3.52,
+"mind": 0.23
+},
+"company/pg": {
+"life": 1.62,
+"matter": 1.99,
+"mind": 1.34
+},
+"company/philip_morris_intl": {
+"life": 2.29,
+"matter": 1.97,
+"mind": 1.1
+},
+"company/prosus": {
+"life": 0.79,
+"matter": 0.05,
+"mind": 3.52
+},
+"company/qnb": {
+"life": 0.02,
+"matter": 0.03,
+"mind": 3.4
+},
+"company/reliance": {
+"life": 0.54,
+"matter": 2.48,
+"mind": 0.85
+},
+"company/revolut": {
+"life": 0.01,
+"matter": 0.01,
+"mind": 3.76
+},
+"company/roche": {
+"life": 3.68,
+"matter": 1.31,
+"mind": 2.86
+},
+"company/rosneft": {
+"life": 0.01,
+"matter": 3.54,
+"mind": 0.18
+},
+"company/royal-bank-of-canada": {
+"life": 0.03,
+"matter": 0.04,
+"mind": 3.44
+},
+"company/rtx": {
+"life": 0.01,
+"matter": 2.74,
+"mind": 2.28
+},
+"company/safaricom": {
+"life": 0.01,
+"matter": 0.78,
+"mind": 2.27
+},
+"company/samsung": {
+"life": 0.01,
+"matter": 2.55,
+"mind": 2.01
+},
+"company/sap": {
+"life": 0.01,
+"matter": 0.01,
+"mind": 3.94
+},
+"company/saudi-aramco": {
+"life": 0.01,
+"matter": 3.67,
+"mind": 0.22,
+"of": "chain"
+},
+"company/sberbank": {
+"life": 0.01,
+"matter": 0.03,
+"mind": 3.44
+},
+"company/sea": {
+"life": 0.23,
+"matter": 0.14,
+"mind": 3.19
+},
+"company/shell": {
+"life": 0.03,
+"matter": 3.2,
+"mind": 0.28
+},
+"company/shopify": {
+"life": 0.04,
+"matter": 0.01,
+"mind": 3.93
+},
+"company/siemens": {
+"life": 0.01,
+"matter": 1.82,
+"mind": 2.71
+},
+"company/sk-hynix": {
+"life": 0.0,
+"matter": 2.52,
+"mind": 2.06
+},
+"company/smic": {
+"life": 0.0,
+"matter": 3.27,
+"mind": 2.3,
+"of": "chain"
+},
+"company/softbank": {
+"life": 0.01,
+"matter": 0.01,
+"mind": 3.44
+},
+"company/sony": {
+"life": 0.04,
+"matter": 1.26,
+"mind": 2.54
+},
+"company/spacex": {
+"life": 0.01,
+"matter": 2.69,
+"mind": 2.39
+},
+"company/sqm": {
+"life": 0.86,
+"matter": 3.49,
+"mind": 0.33
+},
+"company/stripe": {
+"life": 0.01,
+"matter": 0.0,
+"mind": 3.86
+},
+"company/tcs": {
+"life": 0.01,
+"matter": 0.01,
+"mind": 3.85
+},
+"company/tencent": {
+"life": 0.02,
+"matter": 0.07,
+"mind": 3.75
+},
+"company/tesla": {
+"life": 0.01,
+"matter": 2.45,
+"mind": 2.23
+},
+"company/teva": {
+"life": 3.68,
+"matter": 1.52,
+"mind": 2.28
+},
+"company/texas_instruments": {
+"life": 0.02,
+"matter": 1.14,
+"mind": 2.7
+},
+"company/thermo-fisher": {
+"life": 2.15,
+"matter": 2.16,
+"mind": 2.23
+},
+"company/tokyo-electron": {
+"life": 0.0,
+"matter": 2.68,
+"mind": 2.45,
+"of": "chain"
+},
+"company/toyota": {
+"life": 0.03,
+"matter": 3.01,
+"mind": 1.32
+},
+"company/tsmc": {
+"life": 0.01,
+"matter": 3.41,
+"mind": 1.32,
+"of": "chain"
+},
+"company/unilever": {
+"life": 2.48,
+"matter": 1.95,
+"mind": 1.4
+},
+"company/unitedhealth": {
+"life": 3.02,
+"matter": 0.11,
+"mind": 3.58
+},
+"company/vale": {
+"life": 0.0,
+"matter": 3.83,
+"mind": 0.06
+},
+"company/vingroup": {
+"life": 1.02,
+"matter": 2.47,
+"mind": 0.95
+},
+"company/visa": {
+"life": 0.0,
+"matter": 0.03,
+"mind": 3.43,
+"of": "chain"
+},
+"company/volkswagen": {
+"life": 0.01,
+"matter": 2.97,
+"mind": 1.38
+},
+"company/walmart": {
+"life": 1.61,
+"matter": 2.2,
+"mind": 0.31,
+"of": "chain"
+},
+"company/xiaomi": {
+"life": 0.01,
+"matter": 1.72,
+"mind": 2.01
+},
+"goods/chips": {
+"life": 0.01,
+"matter": 1.77,
+"mind": 2.47
+},
+"goods/food": {
+"life": 3.88,
+"matter": 3.56,
+"mind": 0.11
+},
+"goods/fuels": {
+"life": 0.01,
+"matter": 3.87,
+"mind": 0.05
+},
+"goods/machines": {
+"life": 0.01,
+"matter": 3.21,
+"mind": 1.43
+},
+"goods/medicine": {
+"life": 3.59,
+"matter": 2.02,
+"mind": 2.69
+},
+"goods/mind": {
+"life": 0.01,
+"matter": 0.01,
+"mind": 3.93
+},
+"goods/ores": {
+"life": 0.01,
+"matter": 3.95,
+"mind": 0.08
+},
+"goods/other-goods": {
+"life": 0.39,
+"matter": 3.56,
+"mind": 0.66
+},
+"goods/travel": {
+"life": 1.39,
+"matter": 3.46,
+"mind": 0.85
+},
+"household/clothes": {
+"life": 0.31,
+"matter": 2.82,
+"mind": 0.93
+},
+"household/communication": {
+"life": 0.0,
+"matter": 1.7,
+"mind": 1.89
+},
+"household/education": {
+"life": 0.16,
+"matter": 0.09,
+"mind": 3.12
+},
+"household/food": {
+"life": 3.85,
+"matter": 3.14,
+"mind": 0.23
+},
+"household/fun": {
+"life": 1.51,
+"matter": 1.24,
+"mind": 1.4
+},
+"household/health": {
+"life": 3.86,
+"matter": 1.57,
+"mind": 1.87
+},
+"household/home": {
+"life": 0.06,
+"matter": 3.23,
+"mind": 0.75
+},
+"household/money": {
+"life": 0.11,
+"matter": 0.01,
+"mind": 3.68
+},
+"household/other": {
+"life": 3.23,
+"matter": 0.87,
+"mind": 1.0
+},
+"household/transport": {
+"life": 0.09,
+"matter": 3.31,
+"mind": 0.9
+},
+"state/debt_interest": {
+"life": 0.01,
+"matter": 0.01,
+"mind": 3.1
+},
+"state/defence": {
+"life": 0.37,
+"matter": 2.7,
+"mind": 1.07
+},
+"state/economic_affairs": {
+"life": 1.01,
+"matter": 1.81,
+"mind": 0.49
+},
+"state/education": {
+"life": 0.46,
+"matter": 0.03,
+"mind": 3.03
+},
+"state/environment": {
+"life": 1.46,
+"matter": 2.14,
+"mind": 0.72
+},
+"state/general_services": {
+"life": 0.05,
+"matter": 0.04,
+"mind": 2.34
+},
+"state/health": {
+"life": 3.7,
+"matter": 0.95,
+"mind": 1.51
+},
+"state/housing_community": {
+"life": 0.39,
+"matter": 2.87,
+"mind": 0.65
+},
+"state/order_safety": {
+"life": 1.21,
+"matter": 1.32,
+"mind": 1.1
+},
+"state/recreation_culture_religion": {
+"life": 0.18,
+"matter": 0.57,
+"mind": 1.71
+},
+"state/social_protection": {
+"life": 2.3,
+"matter": 0.04,
+"mind": 1.17
+},
+"work/A": {
+"life": 3.53,
+"matter": 3.54,
+"mind": 0.16
+},
+"work/B": {
+"life": 0.01,
+"matter": 3.94,
+"mind": 0.09
+},
+"work/C": {
+"life": 1.09,
+"matter": 3.7,
+"mind": 0.3
+},
+"work/D": {
+"life": 0.02,
+"matter": 3.25,
+"mind": 1.04
+},
+"work/E": {
+"life": 1.14,
+"matter": 3.48,
+"mind": 0.75
+},
+"work/F": {
+"life": 0.92,
+"matter": 3.58,
+"mind": 0.64
+},
+"work/G": {
+"life": 0.63,
+"matter": 2.25,
+"mind": 0.56
+},
+"work/H": {
+"life": 0.79,
+"matter": 3.39,
+"mind": 0.63
+},
+"work/I": {
+"life": 2.88,
+"matter": 2.72,
+"mind": 0.77
+},
+"work/J": {
+"life": 0.02,
+"matter": 0.17,
+"mind": 3.61
+},
+"work/K": {
+"life": 0.09,
+"matter": 0.01,
+"mind": 3.62
+},
+"work/L": {
+"life": 0.02,
+"matter": 0.11,
+"mind": 1.46
+},
+"work/M": {
+"life": 0.63,
+"matter": 0.6,
+"mind": 3.95
+},
+"work/N": {
+"life": 0.46,
+"matter": 1.17,
+"mind": 0.87
+},
+"work/O": {
+"life": 0.8,
+"matter": 0.57,
+"mind": 2.65
+},
+"work/P": {
+"life": 1.29,
+"matter": 0.0,
+"mind": 3.51
+},
+"work/Q": {
+"life": 3.61,
+"matter": 0.64,
+"mind": 2.04
+},
+"work/R": {
+"life": 1.77,
+"matter": 0.86,
+"mind": 1.73
+},
+"work/S": {
+"life": 1.46,
+"matter": 1.9,
+"mind": 1.0
+},
+"work/T": {
+"life": 2.7,
+"matter": 2.45,
+"mind": 0.86
+},
+"work/U": {
+"life": 0.18,
+"matter": 0.01,
+"mind": 3.39
+}
+}

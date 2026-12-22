@@ -1,0 +1,996 @@
+{
+"behind/age": {
+"life": 2.93,
+"matter": 0.14,
+"mind": 2.58
+},
+"behind/birth-year": {
+"life": 1.43,
+"matter": 0.08,
+"mind": 3.15
+},
+"behind/character": {
+"life": 1.4,
+"matter": 0.06,
+"mind": 2.55
+},
+"behind/children": {
+"life": 3.61,
+"matter": 0.79,
+"mind": 1.2
+},
+"behind/country-of-birth": {
+"life": 0.72,
+"matter": 2.67,
+"mind": 2.01
+},
+"behind/firm": {
+"life": 0.24,
+"matter": 0.35,
+"mind": 3.27
+},
+"behind/first-job-year": {
+"life": 1.23,
+"matter": 0.03,
+"mind": 3.22
+},
+"behind/genes": {
+"life": 3.53,
+"matter": 1.48,
+"mind": 0.32
+},
+"behind/height-looks": {
+"life": 3.59,
+"matter": 1.41,
+"mind": 0.96
+},
+"behind/illness": {
+"life": 3.84,
+"matter": 1.08,
+"mind": 0.84
+},
+"behind/inheritance": {
+"life": 0.41,
+"matter": 1.59,
+"mind": 2.39
+},
+"behind/luck": {
+"life": 0.82,
+"matter": 0.02,
+"mind": 2.18
+},
+"behind/neighbourhood": {
+"life": 0.99,
+"matter": 1.84,
+"mind": 2.0
+},
+"behind/number-skill": {
+"life": 0.37,
+"matter": 0.06,
+"mind": 3.76
+},
+"behind/parents-income": {
+"life": 1.29,
+"matter": 2.62,
+"mind": 1.97
+},
+"behind/race-us": {
+"life": 2.4,
+"matter": 0.66,
+"mind": 2.5
+},
+"behind/schooling": {
+"life": 1.33,
+"matter": 0.08,
+"mind": 3.34
+},
+"behind/sex": {
+"life": 3.68,
+"matter": 0.74,
+"mind": 0.93
+},
+"centre/ai-tools": {
+"life": 0.05,
+"matter": 0.35,
+"mind": 3.71
+},
+"centre/bank-counters": {
+"life": 0.03,
+"matter": 2.36,
+"mind": 3.08
+},
+"centre/beauty": {
+"life": 3.67,
+"matter": 2.31,
+"mind": 0.87
+},
+"centre/betting": {
+"life": 0.69,
+"matter": 0.67,
+"mind": 3.02
+},
+"centre/cable-tv": {
+"life": 0.34,
+"matter": 2.46,
+"mind": 3.18
+},
+"centre/call-centres": {
+"life": 1.64,
+"matter": 0.97,
+"mind": 3.34
+},
+"centre/cashiers": {
+"life": 1.08,
+"matter": 3.28,
+"mind": 1.9
+},
+"centre/child-care": {
+"life": 3.89,
+"matter": 0.91,
+"mind": 1.1
+},
+"centre/chips": {
+"life": 0.0,
+"matter": 3.65,
+"mind": 2.17
+},
+"centre/clean-power": {
+"life": 0.02,
+"matter": 3.69,
+"mind": 0.84
+},
+"centre/cloud": {
+"life": 0.02,
+"matter": 3.43,
+"mind": 2.49
+},
+"centre/cyber-security": {
+"life": 1.26,
+"matter": 2.05,
+"mind": 2.77
+},
+"centre/data-centres": {
+"life": 0.05,
+"matter": 3.9,
+"mind": 1.01
+},
+"centre/defence": {
+"life": 1.31,
+"matter": 3.23,
+"mind": 0.55
+},
+"centre/eating-out": {
+"life": 3.0,
+"matter": 3.15,
+"mind": 0.91
+},
+"centre/elder-care": {
+"life": 3.96,
+"matter": 1.61,
+"mind": 0.36
+},
+"centre/electricians": {
+"life": 0.06,
+"matter": 3.76,
+"mind": 1.03
+},
+"centre/funerals": {
+"life": 0.83,
+"matter": 2.44,
+"mind": 1.47
+},
+"centre/games": {
+"life": 0.15,
+"matter": 1.82,
+"mind": 3.48
+},
+"centre/home-repair": {
+"life": 0.13,
+"matter": 3.97,
+"mind": 0.71
+},
+"centre/hospitals-nursing": {
+"life": 3.77,
+"matter": 2.23,
+"mind": 1.42
+},
+"centre/lessons": {
+"life": 2.94,
+"matter": 0.15,
+"mind": 3.18
+},
+"centre/live-shows": {
+"life": 3.04,
+"matter": 1.45,
+"mind": 0.97
+},
+"centre/medicines": {
+"life": 3.75,
+"matter": 3.36,
+"mind": 1.07
+},
+"centre/mind-care": {
+"life": 3.48,
+"matter": 0.16,
+"mind": 3.43
+},
+"centre/money-care": {
+"life": 0.02,
+"matter": 0.11,
+"mind": 3.46
+},
+"centre/online-adverts": {
+"life": 1.58,
+"matter": 0.25,
+"mind": 3.16
+},
+"centre/online-shops": {
+"life": 0.21,
+"matter": 2.79,
+"mind": 2.51
+},
+"centre/online-video": {
+"life": 0.2,
+"matter": 1.46,
+"mind": 3.18
+},
+"centre/pets": {
+"life": 2.96,
+"matter": 3.02,
+"mind": 0.98
+},
+"centre/print": {
+"life": 0.03,
+"matter": 3.67,
+"mind": 1.93
+},
+"centre/rent": {
+"life": 0.28,
+"matter": 2.96,
+"mind": 2.27
+},
+"centre/slimming-drugs": {
+"life": 3.76,
+"matter": 2.52,
+"mind": 0.71
+},
+"centre/software": {
+"life": 0.01,
+"matter": 0.13,
+"mind": 3.77
+},
+"centre/tourism": {
+"life": 0.46,
+"matter": 2.71,
+"mind": 1.8
+},
+"centre/weddings": {
+"life": 1.21,
+"matter": 3.02,
+"mind": 1.63
+},
+"output/business": {
+"known": 0.76,
+"life": 1.28,
+"matter": 0.66,
+"mind": 2.54
+},
+"output/capital": {
+"known": 0.21,
+"life": 0.01,
+"matter": 0.06,
+"mind": 3.63
+},
+"output/content": {
+"known": 1.76,
+"life": 0.49,
+"matter": 0.27,
+"mind": 3.5
+},
+"output/craft": {
+"known": 0.89,
+"life": 0.71,
+"matter": 1.9,
+"mind": 1.93
+},
+"output/founder-share": {
+"known": 1.27,
+"life": 0.06,
+"matter": 0.07,
+"mind": 3.41
+},
+"output/good-name": {
+"known": 1.25,
+"life": 1.32,
+"matter": 0.04,
+"mind": 3.39
+},
+"output/hours": {
+"known": 0.18,
+"life": 1.64,
+"matter": 0.12,
+"mind": 2.41
+},
+"output/kin-care": {
+"known": 0.03,
+"life": 3.57,
+"matter": 0.18,
+"mind": 0.47
+},
+"output/made-once": {
+"known": 1.51,
+"life": 0.32,
+"matter": 0.3,
+"mind": 3.53
+},
+"output/money-lent": {
+"known": 0.59,
+"life": 0.02,
+"matter": 0.37,
+"mind": 3.73
+},
+"output/own-learning": {
+"known": 0.55,
+"life": 1.5,
+"matter": 0.24,
+"mind": 3.34
+},
+"output/rented-home": {
+"known": 0.46,
+"life": 0.16,
+"matter": 2.76,
+"mind": 2.33
+},
+"output/teaching": {
+"known": 0.69,
+"life": 1.82,
+"matter": 0.05,
+"mind": 3.39
+},
+"output/votes-and-time": {
+"known": 0.49,
+"life": 2.21,
+"matter": 0.1,
+"mind": 1.94
+},
+"work/ai-lab-worker": {
+"choice": 0.61,
+"known": 0.97,
+"life": 0.07,
+"machine": 0.33,
+"matter": 1.8,
+"mind": 3.53,
+"others": 2.57,
+"self": 0.19
+},
+"work/airline-pilot": {
+"choice": 0.65,
+"known": 1.41,
+"life": 2.39,
+"machine": 0.33,
+"matter": 3.38,
+"mind": 1.59,
+"others": 2.09,
+"self": 0.15
+},
+"work/amazon-shop": {
+"choice": 0.68,
+"known": 2.8,
+"life": 0.67,
+"machine": 0.63,
+"matter": 3.06,
+"mind": 2.06,
+"others": 2.96,
+"self": 0.25
+},
+"work/app-maker": {
+"choice": 0.69,
+"known": 1.3,
+"life": 0.1,
+"machine": 0.44,
+"matter": 0.37,
+"mind": 3.54,
+"others": 1.1,
+"self": 0.26
+},
+"work/app-store": {
+"choice": 0.29,
+"known": 2.25,
+"life": 0.02,
+"machine": 0.54,
+"matter": 0.16,
+"mind": 3.82,
+"others": 3.21,
+"self": 0.25
+},
+"work/asml": {
+"choice": 0.08,
+"known": 2.52,
+"life": 0.01,
+"machine": 0.51,
+"matter": 3.9,
+"mind": 1.23,
+"others": 3.76,
+"self": 0.07
+},
+"work/author": {
+"choice": 0.66,
+"known": 1.73,
+"life": 0.31,
+"machine": 0.53,
+"matter": 0.6,
+"mind": 3.71,
+"others": 1.74,
+"self": 0.47
+},
+"work/basketball-player": {
+"choice": 0.56,
+"known": 2.35,
+"life": 3.01,
+"machine": 0.27,
+"matter": 2.47,
+"mind": 0.76,
+"others": 2.75,
+"self": 0.17
+},
+"work/big-bank": {
+"choice": 0.76,
+"known": 2.67,
+"life": 0.04,
+"machine": 0.38,
+"matter": 0.34,
+"mind": 3.5,
+"others": 2.98,
+"self": 0.24
+},
+"work/big-firm-boss": {
+"choice": 0.36,
+"known": 1.95,
+"life": 1.52,
+"machine": 0.17,
+"matter": 1.48,
+"mind": 2.98,
+"others": 2.86,
+"self": 0.39
+},
+"work/big-firm-lawyer": {
+"choice": 0.73,
+"known": 0.8,
+"life": 0.37,
+"machine": 0.29,
+"matter": 0.12,
+"mind": 3.64,
+"others": 2.03,
+"self": 0.29
+},
+"work/blackrock": {
+"choice": 0.5,
+"known": 2.64,
+"life": 0.08,
+"machine": 0.35,
+"matter": 0.09,
+"mind": 3.59,
+"others": 3.14,
+"self": 0.17
+},
+"work/booking": {
+"choice": 0.74,
+"known": 2.62,
+"life": 0.38,
+"machine": 0.96,
+"matter": 1.41,
+"mind": 3.38,
+"others": 1.14,
+"self": 0.49
+},
+"work/buyout-firm": {
+"choice": 0.49,
+"known": 2.15,
+"life": 0.02,
+"machine": 0.16,
+"matter": 2.34,
+"mind": 2.47,
+"others": 2.98,
+"self": 0.09
+},
+"work/call-centre-agent": {
+"choice": 0.7,
+"known": 0.35,
+"life": 0.58,
+"machine": 0.77,
+"matter": 0.88,
+"mind": 3.52,
+"others": 0.37,
+"self": 0.48
+},
+"work/cashier": {
+"choice": 0.8,
+"known": 0.49,
+"life": 1.77,
+"machine": 0.87,
+"matter": 3.16,
+"mind": 2.03,
+"others": 0.01,
+"self": 0.6
+},
+"work/childcare-worker": {
+"choice": 0.73,
+"known": 0.15,
+"life": 3.77,
+"machine": 0.14,
+"matter": 1.35,
+"mind": 0.94,
+"others": 0.68,
+"self": 0.33
+},
+"work/cocoa-farmer": {
+"choice": 0.66,
+"known": 0.63,
+"life": 3.25,
+"machine": 0.19,
+"matter": 2.45,
+"mind": 0.61,
+"others": 0.8,
+"self": 0.24
+},
+"work/craft-seller": {
+"choice": 0.69,
+"known": 1.89,
+"life": 0.16,
+"machine": 0.52,
+"matter": 3.31,
+"mind": 1.57,
+"others": 0.33,
+"self": 0.4
+},
+"work/credit-rater": {
+"choice": 0.57,
+"known": 2.81,
+"life": 0.01,
+"machine": 0.36,
+"matter": 0.01,
+"mind": 3.85,
+"others": 2.97,
+"self": 0.25
+},
+"work/dot-com": {
+"choice": 0.2,
+"known": 2.42,
+"life": 0.0,
+"machine": 0.62,
+"matter": 0.29,
+"mind": 3.82,
+"others": 3.4,
+"self": 0.19
+},
+"work/farmer-india": {
+"choice": 0.67,
+"known": 0.47,
+"life": 3.59,
+"machine": 0.37,
+"matter": 2.05,
+"mind": 0.72,
+"others": 0.64,
+"self": 0.55
+},
+"work/fast-food-worker": {
+"choice": 0.8,
+"known": 0.37,
+"life": 2.61,
+"machine": 0.68,
+"matter": 3.52,
+"mind": 0.81,
+"others": 0.03,
+"self": 0.59
+},
+"work/financial-adviser": {
+"choice": 0.77,
+"known": 0.7,
+"life": 0.1,
+"machine": 0.65,
+"matter": 0.21,
+"mind": 3.67,
+"others": 1.4,
+"self": 0.51
+},
+"work/franchise-owner": {
+"choice": 0.73,
+"known": 0.93,
+"life": 2.34,
+"machine": 0.31,
+"matter": 2.67,
+"mind": 2.02,
+"others": 1.57,
+"self": 0.41
+},
+"work/garment-worker": {
+"choice": 0.83,
+"known": 0.44,
+"life": 1.71,
+"machine": 0.74,
+"matter": 3.41,
+"mind": 0.68,
+"others": 0.76,
+"self": 0.21
+},
+"work/giant-founder": {
+"choice": 0.21,
+"known": 2.96,
+"life": 0.54,
+"machine": 0.23,
+"matter": 2.45,
+"mind": 2.47,
+"others": 3.59,
+"self": 0.55
+},
+"work/google-search": {
+"choice": 0.68,
+"known": 2.79,
+"life": 0.16,
+"machine": 0.93,
+"matter": 1.02,
+"mind": 3.63,
+"others": 2.96,
+"self": 0.38
+},
+"work/hairdresser": {
+"choice": 0.79,
+"known": 0.79,
+"life": 3.0,
+"machine": 0.22,
+"matter": 2.5,
+"mind": 0.95,
+"others": 1.38,
+"self": 0.43
+},
+"work/health-insurer": {
+"choice": 0.44,
+"known": 2.09,
+"life": 2.42,
+"machine": 0.43,
+"matter": 0.44,
+"mind": 3.28,
+"others": 3.05,
+"self": 0.19
+},
+"work/home-carer": {
+"choice": 0.67,
+"known": 0.1,
+"life": 3.92,
+"machine": 0.17,
+"matter": 1.51,
+"mind": 0.63,
+"others": 0.71,
+"self": 0.29
+},
+"work/hormuz": {
+"choice": 0.18,
+"known": 2.3,
+"life": 0.02,
+"machine": 0.35,
+"matter": 3.82,
+"mind": 0.58,
+"others": 3.77,
+"self": 0.23
+},
+"work/hospital-nurse": {
+"choice": 0.7,
+"known": 0.58,
+"life": 3.7,
+"machine": 0.16,
+"matter": 1.86,
+"mind": 1.25,
+"others": 1.72,
+"self": 0.18
+},
+"work/house-agent": {
+"choice": 0.76,
+"known": 0.98,
+"life": 0.08,
+"machine": 0.55,
+"matter": 2.09,
+"mind": 2.73,
+"others": 1.2,
+"self": 0.38
+},
+"work/income-tax": {
+"choice": 0.13,
+"known": 1.99,
+"life": 0.54,
+"machine": 0.63,
+"matter": 0.09,
+"mind": 3.39,
+"others": 2.56,
+"self": 0.55
+},
+"work/index-fund-worker": {
+"choice": 0.56,
+"known": 1.09,
+"life": 0.21,
+"machine": 0.45,
+"matter": 0.74,
+"mind": 3.81,
+"others": 2.04,
+"self": 0.21
+},
+"work/it-worker-india": {
+"choice": 0.75,
+"known": 0.71,
+"life": 0.11,
+"machine": 0.68,
+"matter": 0.32,
+"mind": 3.74,
+"others": 1.16,
+"self": 0.42
+},
+"work/landlord": {
+"choice": 0.62,
+"known": 0.22,
+"life": 0.39,
+"machine": 0.54,
+"matter": 2.41,
+"mind": 1.78,
+"others": 0.28,
+"self": 0.63
+},
+"work/lilly-slimming-drug": {
+"choice": 0.16,
+"known": 2.03,
+"life": 3.46,
+"machine": 0.23,
+"matter": 2.17,
+"mind": 2.04,
+"others": 3.47,
+"self": 0.14
+},
+"work/meal-courier": {
+"choice": 0.77,
+"known": 0.76,
+"life": 2.27,
+"machine": 0.49,
+"matter": 3.64,
+"mind": 0.48,
+"others": 0.07,
+"self": 0.58
+},
+"work/member-of-congress": {
+"choice": 0.57,
+"known": 1.51,
+"life": 1.19,
+"machine": 0.22,
+"matter": 1.19,
+"mind": 3.62,
+"others": 2.37,
+"self": 0.41
+},
+"work/mobile-money-agent": {
+"choice": 0.75,
+"known": 1.01,
+"life": 0.05,
+"machine": 0.54,
+"matter": 2.06,
+"mind": 2.78,
+"others": 0.17,
+"self": 0.33
+},
+"work/musician": {
+"choice": 0.7,
+"known": 0.6,
+"life": 1.77,
+"machine": 0.73,
+"matter": 0.73,
+"mind": 2.75,
+"others": 1.74,
+"self": 0.47
+},
+"work/nvidia": {
+"choice": 0.27,
+"known": 2.78,
+"life": 0.01,
+"machine": 0.38,
+"matter": 3.59,
+"mind": 2.2,
+"others": 3.15,
+"self": 0.14
+},
+"work/panama-canal": {
+"choice": 0.12,
+"known": 2.37,
+"life": 0.05,
+"machine": 0.35,
+"matter": 3.7,
+"mind": 0.9,
+"others": 3.83,
+"self": 0.11
+},
+"work/pharmacist": {
+"choice": 0.78,
+"known": 0.9,
+"life": 3.53,
+"machine": 0.44,
+"matter": 2.39,
+"mind": 2.43,
+"others": 1.96,
+"self": 0.2
+},
+"work/phone-assembler": {
+"choice": 0.8,
+"known": 0.4,
+"life": 0.78,
+"machine": 0.77,
+"matter": 3.87,
+"mind": 0.35,
+"others": 0.18,
+"self": 0.29
+},
+"work/ride-driver": {
+"choice": 0.8,
+"known": 0.79,
+"life": 2.3,
+"machine": 0.36,
+"matter": 3.18,
+"mind": 1.32,
+"others": 0.49,
+"self": 0.43
+},
+"work/saudi-oil": {
+"choice": 0.18,
+"known": 2.49,
+"life": 0.02,
+"machine": 0.35,
+"matter": 3.94,
+"mind": 0.78,
+"others": 3.37,
+"self": 0.12
+},
+"work/school-teacher": {
+"choice": 0.7,
+"known": 0.36,
+"life": 3.28,
+"machine": 0.23,
+"matter": 0.55,
+"mind": 3.42,
+"others": 1.44,
+"self": 0.37
+},
+"work/share-saver": {
+"choice": 0.75,
+"known": 0.09,
+"life": 0.09,
+"machine": 0.71,
+"matter": 0.26,
+"mind": 3.64,
+"others": 0.23,
+"self": 0.55
+},
+"work/software-engineer": {
+"choice": 0.71,
+"known": 0.61,
+"life": 0.29,
+"machine": 0.48,
+"matter": 0.58,
+"mind": 3.71,
+"others": 2.03,
+"self": 0.44
+},
+"work/sole-trader": {
+"choice": 0.62,
+"known": 0.64,
+"life": 0.99,
+"machine": 0.39,
+"matter": 2.51,
+"mind": 1.83,
+"others": 0.54,
+"self": 0.56
+},
+"work/store-manager": {
+"choice": 0.67,
+"known": 0.81,
+"life": 1.56,
+"machine": 0.25,
+"matter": 3.03,
+"mind": 2.05,
+"others": 1.19,
+"self": 0.26
+},
+"work/suez-canal": {
+"choice": 0.12,
+"known": 2.67,
+"life": 0.04,
+"machine": 0.31,
+"matter": 3.49,
+"mind": 0.64,
+"others": 3.74,
+"self": 0.15
+},
+"work/surgeon": {
+"choice": 0.67,
+"known": 0.93,
+"life": 3.96,
+"machine": 0.23,
+"matter": 2.36,
+"mind": 0.95,
+"others": 2.08,
+"self": 0.08
+},
+"work/truck-driver": {
+"choice": 0.65,
+"known": 0.85,
+"life": 0.6,
+"machine": 0.52,
+"matter": 3.73,
+"mind": 0.58,
+"others": 1.19,
+"self": 0.37
+},
+"work/tsmc": {
+"choice": 0.12,
+"known": 2.69,
+"life": 0.03,
+"machine": 0.28,
+"matter": 3.79,
+"mind": 1.09,
+"others": 3.49,
+"self": 0.05
+},
+"work/us-farmer": {
+"choice": 0.66,
+"known": 0.81,
+"life": 3.52,
+"machine": 0.46,
+"matter": 2.7,
+"mind": 1.02,
+"others": 0.92,
+"self": 0.6
+},
+"work/us-tariff": {
+"choice": 0.15,
+"known": 1.74,
+"life": 0.28,
+"machine": 0.48,
+"matter": 2.14,
+"mind": 2.94,
+"others": 2.4,
+"self": 0.14
+},
+"work/video-maker-100k": {
+"choice": 0.58,
+"known": 1.83,
+"life": 0.26,
+"machine": 0.55,
+"matter": 1.74,
+"mind": 2.61,
+"others": 1.27,
+"self": 0.41
+},
+"work/visa": {
+"choice": 0.64,
+"known": 2.84,
+"life": 0.02,
+"machine": 0.58,
+"matter": 0.14,
+"mind": 3.64,
+"others": 3.0,
+"self": 0.3
+},
+"work/waiter": {
+"choice": 0.78,
+"known": 0.48,
+"life": 2.51,
+"machine": 0.43,
+"matter": 3.42,
+"mind": 0.5,
+"others": 0.1,
+"self": 0.49
+},
+"work/youtube": {
+"choice": 0.6,
+"known": 2.6,
+"life": 0.48,
+"machine": 0.82,
+"matter": 0.39,
+"mind": 3.45,
+"others": 2.65,
+"self": 0.41
+}
+}

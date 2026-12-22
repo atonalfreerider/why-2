@@ -197,6 +197,8 @@ namespace Why.Frontier
             int p = parent[w];
             At(p, z, out Vector3 on, out float broad);
             At(p, Far, out Vector3 end, out _);
+            // the one that sinks keeps the body of a road: never under a third of the breadth of the one it leaves
+            if (w == Sinks) half = Mathf.Max(half, broad / 3f);
             float t = Mathf.Clamp01((z - fork[w]) / (Far - fork[w])), side = Mathf.Sign(aside[w]);
             // it leaves from inside the edge of the one it comes from and goes out from there, without a corner
             float inside = side * Mathf.Max(0, broad - half), e = Mathf.SmoothStep(0, 1, t / 0.85f);

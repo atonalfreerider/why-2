@@ -3,13 +3,16 @@
 
 The file holds one smooth grown body in eleven poses and a smooth child, as the sketch baked them ("pos0", "tri0", "part0", "childPos",
 "childTri"). This tool does not draw them: it reads from them where the joints of every pose lie, and builds over that skeleton a plain,
-dressed figure out of few broad facets, the same facets and corners in every pose, so that one pose glides into the next. What it writes,
+dressed figure out of few broad facets, the same facets and corners in every pose, so that one pose glides into the next. The three tiers of a
+body are not garments: round the hips and round neck and shoulders each facet takes one of the two colours by lot. Toward what may come (brow,
+chest, forearms, hands) some facets stand a little off the closed body. The sleeper is not taken from the file: they are the standing one laid
+on their back, one knee up. What it writes,
 for the nets 0 (the one in front), 1 (farther off), 2 (far away) and 3 (the child):
 
   cutPos    poses x corners x 3   places in the box of the header
   cutTri    facets x 3            corners, turned so that the facet looks outward
-  cutFacet  facets x 2            what it is (0 matter: legs and feet, 1 life: trunk, 2 mind: head, arms, hands; 4 added: glass), how far
-                                  down the way from the head into the fingers it lies (255: not on that way)
+  cutFacet  facets x 2            what it is (0 matter: legs and feet, 1 life: trunk, 2 mind: head, arms, hands; 4 added: glass; 8 added:
+                                  stands off and breathes; 16 added: a plate has left it and it lies in shadow), how far down the way from the head into the fingers it lies (255: not on that way)
   cutRidge  facets x 3            how bright the side opposite each corner is as a ridge (jaw, shoulders, spine, shin)
 
   python3 Tools/frontier/person_bodies.py [FILE.bytes] [--look PICTURE.png]
@@ -28,7 +31,7 @@ FILE = os.path.join(ROOT, 'Assets', 'Resources', 'Data', 'frontier', 'person-bod
 TYPES = {'ushort': '<u2', 'sbyte': 'i1', 'byte': 'u1'}
 SOURCE = ('tri0', 'pos0', 'part0', 'childTri', 'childPos')  # the smooth bodies the cut ones are built over
 
-MATTER, LIFE, MIND, GLASS = 0, 1, 2, 4
+MATTER, LIFE, MIND, GLASS, LOOSE, SOCKET = 0, 1, 2, 4, 8, 16
 
 
 def read(path):
@@ -100,6 +103,8 @@ class Grown:
 
     def skeleton(self, pose):
         name = self.poses[pose]
+        if name == 'asleep':
+            return self.lying()[0]
         p, at = self.pos[pose], {k: np.array(v, float) for k, v in self.places[name].items()}
         s = {k: p[v].mean(0) for k, v in self.bands.items()}
         s['head'] = rigid(self.rest[self.head], p[self.head])
@@ -110,6 +115,69 @@ class Grown:
             s['tips' + side] = [at[f'tip{h}{f}'] for f in range(5)]
             s['knuckles' + side] = [at[f'knuckle{h}{f}'] for f in range(4)]
         return s
+
+    def lying(self):
+        """Somebody asleep: the standing one laid on their back, the head to the left, the far knee up. The skeleton and the places of its joints."""
+        if hasattr(self, '_lying'):
+            return self._lying
+        stand = self.skeleton(self.poses.index('stand'))
+        was = {k: np.array(v, float) for k, v in self.places['stand'].items()}
+        head = np.array(self.places['asleep']['head'])
+        # up (to the head) goes to the left, forward (the face) goes up, their right side comes toward the viewer
+        turn = np.array([[0.0, -1, 0], [0, 0, 1], [-1, 0, 0]])
+        # the head lies where the file's sleeper has it, so that the river and the camera find it there
+        over = np.array([head[0] + was['head'][1] - stand['pelvis'][1], 0.098, head[2]]) - turn @ np.array([0, stand['pelvis'][1], stand['pelvis'][2]])
+        lay = lambda q: np.asarray(q, float) @ turn.T + over
+        flat = {k: (lay(v) if isinstance(v, np.ndarray) else v) for k, v in stand.items() if k != 'head' and k != 'feet'}
+        flat['head'] = lambda q: lay(stand['head'](q))
+        places = {k: lay(v) for k, v in was.items() if not k.startswith('normal') and k != 'up'}
+        places['up'] = turn @ was['up']
+        places.update({f'normal{h}': turn @ was[f'normal{h}'] for h in (0, 1)})
+        z = lay(stand['pelvis'])[2]
+        x = lay(stand['pelvis'])[0]
+        feet = []
+        for h, side, way in ((0, 'L', 1), (1, 'R', -1)):
+            # their left leg lies farther from the viewer (+z): it is the one with the knee up
+            hip = np.array([x + 0.045, 0.095, z + way * 0.105])
+            if side == 'L':
+                knee, ankle = hip + [0.225, 0.305, 0.012], hip + [0.475, 0.012, 0.020]
+                sole = np.array([[0.0, 0, 1], [0, 1, 0], [-1, 0, 0]])     # flat on the ground, the toes toward where the legs go
+            else:
+                knee, ankle = hip + [0.370, -0.022, -0.020], hip + [0.750, -0.030, -0.042]
+                sole = turn @ np.array([[1.0, 0, 0], [0, 1, 0], [0, 0, 1]])
+            flat['hip' + side], flat['knee' + side], flat['ankle' + side] = hip, knee, ankle
+            rest = stand['ankle' + side]
+            feet.append(lambda q, a=ankle, r=rest, m=sole, f=stand['feet'][h]: (f(q) - r) @ m.T + a)
+            places[f'foot{h}'] = ankle + sole @ (was[f'foot{h}'] - rest)
+            # the arms lie beside the body, a little out, the hands turned up
+            out = -way                                                       # +1 is away from the viewer for the left arm
+            shoulder = flat['shoulder' + side]
+            shoulder[1] = 0.092
+            elbow = shoulder + [0.288, -0.040, way * 0.105]
+            wrist = elbow + [0.250, -0.014, way * 0.032]
+            hand_was = [was[f'knuckle{h}{f}'] for f in range(4)] + [was[f'tip{h}{f}'] for f in range(5)] + [was[f'palm{h}']]
+            ahead = unit(sum(hand_was[:4]) / 4 - was[f'wrist{h}'])
+            normal = across(was[f'normal{h}'], ahead)
+            frame = np.stack([ahead, normal, np.cross(ahead, normal)], 1)
+            to = unit(wrist - elbow)
+            face = across(np.array([0.0, 1, -way * 0.25]), to)
+            target = np.stack([to, face, np.cross(to, face)], 1)
+            carry = lambda q, f=frame, t=target, w=wrist, o=was[f'wrist{h}']: w + t @ (f.T @ (np.asarray(q, float) - o))
+            flat['elbow' + side], flat['wrist' + side] = elbow, wrist
+            flat['shoulder' + side] = shoulder
+            places[f'shoulder{h}'], places[f'elbow{h}'], places[f'wrist{h}'] = shoulder, elbow, wrist
+            for f in range(4):
+                places[f'knuckle{h}{f}'] = carry(was[f'knuckle{h}{f}'])
+            for f in range(5):
+                places[f'tip{h}{f}'] = carry(was[f'tip{h}{f}'])
+            places[f'palm{h}'] = carry(was[f'palm{h}'])
+            places[f'normal{h}'] = face
+            flat['palm' + side], flat['normal' + side] = places[f'palm{h}'], face
+            flat['tips' + side] = [places[f'tip{h}{f}'] for f in range(5)]
+            flat['knuckles' + side] = [places[f'knuckle{h}{f}'] for f in range(4)]
+        flat['feet'] = feet
+        self._lying = flat, places
+        return self._lying
 
 
 class Small:
@@ -246,6 +314,9 @@ def around(n, turn=0.0):
 
 # ---------------------------------------------------------------------------------------------------------------- the figure
 
+# rows between those of the trunk, round the hips, so that the one colour can give way to the other facet by facet
+BETWEEN = {0: (0.918, 1.018), 1: (0.918, 1.018), 2: (0.962,)}
+
 # the trunk: height, half breadth, to the front, to the back, how far its middle lies ahead. A plain jacket: square at the shoulders, in at the waist
 TRUNK = [(0.875, 0.162, 0.084, 0.080, -0.004),
          (0.962, 0.162, 0.092, 0.084, 0.000),
@@ -254,13 +325,48 @@ TRUNK = [(0.875, 0.162, 0.084, 0.080, -0.004),
          (1.295, 0.176, 0.126, 0.100, 0.016),
          (1.392, 0.182, 0.098, 0.090, 0.006),
          (1.452, 0.094, 0.064, 0.064, 0.002)]
-# the head: height, half breadth, to the front, to the back, middle ahead
-HEAD = [(1.530, 0.030, 0.074, 0.038, 0.066),   # under the chin
-        (1.556, 0.054, 0.096, 0.068, 0.060),   # the jaw
-        (1.598, 0.076, 0.094, 0.100, 0.060),   # cheeks
-        (1.650, 0.086, 0.096, 0.108, 0.058),   # the brow
-        (1.711, 0.077, 0.074, 0.098, 0.054),
-        (1.752, 0.045, 0.040, 0.060, 0.048)]
+# the head, its right half by name (the left one mirrors it): x out, height, ahead. A brow, one ridge for the nose, a narrow chin, no eyes, no mouth
+SKULL = dict(
+    crown=(0, 1.752, 0.040), fore=(0, 1.714, 0.126), foreS=(0.054, 1.712, 0.108), brow=(0, 1.668, 0.156), browS=(0.064, 1.670, 0.136),
+    nose=(0, 1.598, 0.190), wing=(0.017, 1.596, 0.140), cheek=(0.063, 1.612, 0.112), chin=(0, 1.522, 0.138), chinS=(0.018, 1.527, 0.130),
+    jaw=(0.058, 1.566, 0.052), temple=(0.084, 1.660, 0.052), top=(0.064, 1.722, 0.030), back=(0, 1.734, -0.028), backS=(0.058, 1.692, -0.030),
+    occ=(0, 1.648, -0.056), occS=(0.062, 1.628, -0.032), nape=(0, 1.576, -0.030), napeS=(0.044, 1.574, -0.012), throat=(0, 1.534, 0.062))
+# the facets of the right half for each size of net
+FACES = [
+    'crown fore foreS, crown foreS top, fore brow foreS, foreS brow browS, brow nose wing, brow wing browS, nose wing chinS, nose chinS chin,'
+    'wing cheek chinS, browS wing cheek, browS cheek temple, foreS browS temple, foreS temple top, cheek jaw temple, chinS jaw cheek,'
+    'chin chinS throat, chinS jaw throat, crown top back, top backS back, top temple backS, back backS occ, backS occS occ, temple occS backS,'
+    'temple jaw occS, occ occS napeS, occ napeS nape, occS jaw napeS, napeS jaw throat, nape napeS throat',
+    'crown brow browS, crown browS top, brow nose browS, browS nose cheek, nose chin cheek, cheek chin jaw, browS cheek temple, browS temple top,'
+    'cheek jaw temple, chin jaw throat, crown top back, top temple back, back temple occS, back occS occ, temple jaw occS, occ occS nape,'
+    'occS jaw nape, nape jaw throat',
+    'crown brow browS, crown browS temple, brow nose browS, browS nose chin, browS chin jaw, browS jaw temple, chin jaw throat,'
+    'crown temple occ, temple jaw occ, occ jaw throat']
+# lit: the brow, the ridge of the nose, the line of the jaw
+RIDGES = [('brow', 'browS', 0.9), ('brow', 'nose', 1.0), ('chin', 'chinS', 0.7), ('chinS', 'jaw', 0.9), ('chin', 'jaw', 0.9), ('nose', 'wing', 0.8), ('nose', 'chinS', 0.5)]
+
+
+def skull(net, move, level):
+    """The head as a vessel of glass, few panes, with a front."""
+    at = {}
+
+    def corner(name, side):
+        x, y, z = SKULL[name]
+        key = (name, side if x else 0)
+        if key not in at:
+            at[key] = net.point(move(np.array([x * side, y, z])))
+        return at[key]
+
+    used = set()
+    for face in FACES[level].split(','):
+        for side in (1, -1):
+            names = face.split()
+            net.face(*[corner(n, side) for n in (names if side > 0 else names[::-1])], MIND + GLASS, 0)
+            used.update(names)
+    for a, b, much in RIDGES:
+        if a in used and b in used:
+            for side in (1, -1):
+                net.ridge(corner(a, side), corner(b, side), much)
 
 
 def figure(skel, level, bulk=1.0, plans=None):
@@ -285,6 +391,7 @@ def figure(skel, level, bulk=1.0, plans=None):
     pulls = [s['shoulder' + sd] - (c + side * (k * reach) - up * grown(0.026)) for k, sd in ((-1, 'L'), (1, 'R'))]
     # ------------------------------------------------------------------------------------------ the trunk
     levels = TRUNK if fine else [TRUNK[i] for i in ((0, 1, 2, 4, 5, 6) if mid else (0, 2, 4, 5, 6))]
+    levels = sorted(levels + [tuple(float(np.interp(y, [t[0] for t in TRUNK], [t[k] for t in TRUNK])) for k in range(5)) for y in BETWEEN[level]])
     angles = [0, 34, 80, 124, 154, 180, 206, 236, 280, 326] if fine else around(8) if mid else around(6)
     rings, frames = [], []
     for y, wide, front, back_, ahead in levels:
@@ -334,28 +441,10 @@ def figure(skel, level, bulk=1.0, plans=None):
     # ------------------------------------------------------------------------------------------ the neck and the head
     c, up, side, fwd = frames[-1]
     move = s['head']
-    head_n = 10 if fine else 8 if mid else 6
-    head_angles = around(head_n)
-    levels = HEAD if fine else [HEAD[i] for i in ((0, 1, 3, 4, 5) if mid else (0, 1, 3, 5))]
-    skull = []
-    for y, wide, front, back_, ahead in levels:
-        ring = circle(np.array([0, y, ahead]), np.array([1.0, 0, 0]), np.array([0, 0, 1.0]), wide, front, back_, head_angles, 0.9)
-        skull.append(net.ring([move(p) for p in ring]))
-    for k in range(len(skull) - 1):
-        net.join(skull[k], skull[k + 1], MIND + GLASS, path=0, shift=k)
-    net.cap(skull[-1], move([0, 1.750, 0.048]), MIND + GLASS, path=0)
-    net.cap(skull[0][::-1], move([0, 1.527, 0.062]), MIND + GLASS, path=0)
-    # the jaw and the brow
-    for i in range(head_n):
-        a, b = head_angles[i] % 360, head_angles[(i + 1) % head_n] % 360
-        if (a <= 112 or a >= 248) and (b <= 112 or b >= 248):
-            net.ridge(skull[1][i], skull[1][(i + 1) % head_n], 0.85)
-        if (a <= 75 or a >= 285) and (b <= 75 or b >= 285):
-            brow = 3 if fine else 2
-            net.ridge(skull[brow][i], skull[brow][(i + 1) % head_n], 0.55)
+    skull(net, move, level)
     neck_n = 8 if fine else 6 if mid else 4
     low = net.ring(circle(c - up * grown(0.012), side, fwd, grown(0.064), grown(0.056), grown(0.058), around(neck_n)))
-    high = net.ring([move(p) for p in circle(np.array([0, 1.562, 0.050]), np.array([1.0, 0, 0]), np.array([0, 0, 1.0]), 0.050, 0.052, 0.050, around(neck_n))])
+    high = net.ring([move(p) for p in circle(np.array([0, 1.556, 0.036]), np.array([1.0, 0, 0]), np.array([0, 0, 1.0]), 0.042, 0.044, 0.044, around(neck_n))])
     net.join(low, high, MIND, path=8)
     # ------------------------------------------------------------------------------------------ legs and feet
     leg_n = 6 if fine else 5 if mid else 4
@@ -533,6 +622,83 @@ def rims(tri):
     return int((count != 2).sum())
 
 
+GOLDEN = 0.6180339887
+
+
+def lot(tri, facet, rest, size):
+    """The three tiers of a body are not garments: round the hips (25 cm) and round neck and shoulders (12 cm) each facet takes one of the two
+    colours by lot, the chance changing with height or with how far the other colour is. Each facet keeps one pure colour."""
+    middle = rest[tri].mean(1)
+    tier = facet[:, 0] & 3
+    new = tier.copy()
+
+    def draw(which, chance, seed):
+        # in the order of the heights, each the golden step on from the last: neighbours never draw alike
+        order = which[np.lexsort((middle[which, 0], np.round(middle[which, 1] / (0.02 * size))))]
+        u = (seed + GOLDEN * np.arange(len(order))) % 1.0
+        return order, u < chance[order]
+
+    hips = np.flatnonzero((tier != MIND) & (np.abs(middle[:, 1] - 0.905 * size) < 0.125 * size))
+    chance = np.clip((middle[:, 1] - 0.780 * size) / (0.250 * size), 0, 1)
+    order, up = draw(hips, chance, 0.37)
+    new[order] = np.where(up, LIFE, MATTER)
+    # how far from the other colour: mind above and outward, life within
+    high = (middle[:, 1] > 1.20 * size) & (np.abs(middle[:, 0]) < 0.34 * size) & ((facet[:, 0] & GLASS) == 0)
+    signed = np.full(len(tri), 9.0)
+    for one, other, sign in ((MIND, LIFE, 1), (LIFE, MIND, -1)):
+        corners = rest[np.unique(tri[tier == other])]
+        for i in np.flatnonzero(high & (tier == one)):
+            signed[i] = sign * np.linalg.norm(corners - middle[i], axis=1).min()
+    band = np.flatnonzero(high & (np.abs(signed) < 0.066 * size))
+    order, mind = draw(band, np.clip(0.5 + signed / (0.12 * size), 0, 1), 0.11)
+    new[order] = np.where(mind, MIND, LIFE)
+    facet[:, 0] = (facet[:, 0] & ~3) | new
+    return facet
+
+
+def loose(tri, facet, ridge, points, names, size):
+    """Toward what may come some facets sit a little loose: brow, chest, forearms, hands. Each is a copy that the shader lets stand off and
+    breathe; the body under it stays closed."""
+    rest = points[names.index('stand')]
+    open_ = points[names.index('open')]
+
+    def facing(p):
+        n = np.cross(p[tri[:, 1]] - p[tri[:, 0]], p[tri[:, 2]] - p[tri[:, 0]])
+        return n / (np.linalg.norm(n, axis=1, keepdims=True) + 1e-12)
+
+    middle, out = rest[tri].mean(1), facing(rest)
+    there, ahead = open_[tri].mean(1), facing(open_) @ unit((0, 0.55, 0.83))
+    path, what = facet[:, 1], facet[:, 0]
+    chosen = []
+
+    def take(which, many, want, clear=0.052):
+        """So many of them, those that face most that way, no two close together."""
+        picked = []
+        for i in sorted(np.flatnonzero(which), key=lambda i: -want[i]):
+            if all(np.linalg.norm(middle[i] - middle[j]) > clear * size for j in picked):
+                picked.append(i)
+            if len(picked) == many:
+                break
+        chosen.extend(picked)
+
+    brow = (what & GLASS > 0) & (out[:, 2] > 0.35) & (middle[:, 1] > 1.645 * size) & (middle[:, 1] < 1.70 * size) & (middle[:, 2] > 0.10 * size)
+    take(brow, 4, out[:, 2], 0.028)
+    chest = (what & GLASS == 0) & (path == 255) & (out[:, 2] > 0.45) & (middle[:, 1] > 1.12 * size) & (middle[:, 1] < 1.44 * size)
+    # spread over the breast, not one bib
+    take(chest, 6, out[:, 2] + 0.6 * np.sin(61 * middle[:, 0] + 47 * middle[:, 1]), 0.10)
+    for side in (-1, 1):
+        arm = (middle[:, 0] * side > 0.14) & (path != 255)
+        take(arm & (path >= 112) & (path < 182), 5, ahead)
+        take(arm & (path >= 200), 3, ahead)
+    copies = facet[chosen].copy()
+    # the facet it left lies in shadow, so that one sees that the plate is off the body; glass has nothing to shade
+    facet = facet.copy()
+    facet[chosen, 0] |= np.where(facet[chosen, 0] & GLASS, 0, SOCKET).astype(facet.dtype)
+    copies[:, 0] = (copies[:, 0] & ~GLASS) | LOOSE
+    print(f'  {len(chosen)} stand off')
+    return np.concatenate([tri, tri[chosen]]), np.concatenate([facet, copies]), np.concatenate([ridge, np.full((len(chosen), 3), 0.55)])
+
+
 def cut(skeletons, level, bulk=1.0):
     stand = min(3, len(skeletons) - 1)
     first = figure(skeletons[stand], level, bulk)
@@ -547,6 +713,7 @@ def cut(skeletons, level, bulk=1.0):
         for k in range(3):
             a, b = int(t[(k + 1) % 3]), int(t[(k + 2) % 3])
             ridge[i, k] = first.ridges.get((min(a, b), max(a, b)), 0)
+    facet = lot(tri, facet, points[stand], bulk if bulk < 0.9 else 1.0)
     used = np.unique(tri)
     number = np.full(points.shape[1], -1)
     number[used] = np.arange(len(used))
@@ -597,6 +764,8 @@ def make(head, arrays):
     for name, skeletons, level, bulk in (('0', adults, 0, 1.0), ('1', adults, 1, 1.0), ('2', adults, 2, 1.04), ('3', child, 1, tall * 1.04)):
         points, tri, facet, ridge = cut(skeletons, level, bulk)
         print(f'net {name}: {len(tri)} facets, {points.shape[1]} corners, {rims(tri)} open sides')
+        if name in ('0', '1'):
+            tri, facet, ridge = loose(tri, facet, ridge, points, head['poses'], 1.0)
         out['cutPos' + name] = np.clip(np.round((points - low) / (high - low) * 65535), 0, 65535)
         out['cutTri' + name] = tri
         out['cutFacet' + name] = facet
@@ -611,6 +780,11 @@ def main():
     path = args[0] if args else FILE
     head, arrays = read(path)
     made = make(head, arrays)
+    # where the sleeper's joints lie now: the app reads them there
+    at = Grown(head, arrays).lying()[1]
+    for name in head['places']['asleep']:
+        if name in at:
+            head['places']['asleep'][name] = [round(float(v), 4) for v in at[name]]
     keep = [n for n in head['arrays'] if n in SOURCE or n.startswith('handCut')]
     head['arrays'] = {n: head['arrays'][n] for n in keep}
     for name, a in made.items():

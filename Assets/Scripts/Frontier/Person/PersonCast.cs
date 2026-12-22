@@ -53,6 +53,11 @@ namespace Why.Frontier
             public double Keeps => System.Math.Pow(10, Log);
             public bool Fresh = true;
 
+            /// <summary>The middle of their brow and the way they look, standing or lying, on the stage: from there the next piece of a road leaves.</summary>
+            public Vector3 Brow => Body.Brow;
+
+            public Vector3 Looks => Body.Forward;
+
             /// <summary>Whom something else holds on to: the one standing, or lying.</summary>
             public PersonFigure Body => Asleep > 0.5f ? Down : Up;
         }
@@ -111,9 +116,9 @@ namespace Why.Frontier
 
             for (int i = 0; i < Waiting; i++)
             {
-                // somebody who only could stand there: the facets apart
+                // somebody who only could stand there: the facets a little apart
                 waiting[i] = Someone("Waiting", 40 + i, PersonPose.Stand);
-                waiting[i].Apart = 0.20f;
+                waiting[i].Apart = 0.05f;
             }
 
             int most = PersonRoot.Phone ? 14 : Working, n = 0;
@@ -426,8 +431,9 @@ namespace Why.Frontier
             float many = Mathf.Lerp(6, 4, Mathf.InverseLerp(0.3f, 0.7f, o.Rare));
             many = o.Rare > 0.7f ? Mathf.Lerp(4, 2, Mathf.InverseLerp(1.3f, 1.7f, o.Rare)) : many;
             many = o.Rare > 1.8f ? Mathf.Lerp(2, 0, Mathf.InverseLerp(2.3f, 2.7f, o.Rare)) : many;
-            // on a tall screen the sentence stands over the picture: there they stand closer together, not under it
-            float apart = PersonRoot.Upright ? Mathf.Min(0.95f, 2.2f / Mathf.Max(1, many - 1)) : 0.95f;
+            // side by side, half a body between one and the next, each a little further on than the one before, so that each is one body;
+            // on a tall screen there is less room to the side: there they stand closer
+            float apart = PersonRoot.Upright ? Mathf.Min(0.50f, 1.6f / Mathf.Max(1, many - 1)) : 0.68f, on_ = PersonRoot.Upright ? 0.55f : 0.30f;
             Line = o == Two[0] ? 0 : 1;
             for (int i = 0; i < Waiting; i++)
             {
@@ -437,8 +443,8 @@ namespace Why.Frontier
                 PersonFigure f = waiting[i];
                 f.Shown = true;
                 f.Size = 1 + 0.05f * Mathf.Sin(i * 2.3f + 1);
-                f.Place = o.Shift + new Vector3(-(broad / 2 + 0.39f) - 0.05f * Mathf.Sin(i * 1.7f), -PersonLaw.Belt, 1.35f + apart * i);
-                f.Yaw = 78 + 14 * Mathf.Sin(i * 3.1f);
+                f.Place = o.Shift + new Vector3(-(broad / 2 + 0.45f) - apart * i, -PersonLaw.Belt, (PersonRoot.Upright ? 1.35f : 2.3f) + on_ * i + 0.05f * Mathf.Sin(i * 1.7f));
+                f.Yaw = 22 + 10 * Mathf.Sin(i * 3.1f);
                 f.Light = 0.40f * Mathf.Pow(0.88f, i) * Mathf.Lerp(1, 0.4f, o.Asleep);
                 f.Edge = 1.3f;
                 f.Here = here;

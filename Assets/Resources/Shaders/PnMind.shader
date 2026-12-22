@@ -1,4 +1,4 @@
-// The mind in a head: a cut stone of eighty shards (PersonMind.cs). Dark blue by itself, with a quiet play from shard to shard; a shard takes
+// The mind in a head: a cut stone of twenty-eight shards, pointed to where they look (PersonMind.cs). Dark blue by itself, with a quiet play from shard to shard; a shard takes
 // the colour of what runs through it; what stays lights a round of it whose area is the money, gold in the middle beyond what pay brings. Where
 // that round is larger than the stone, it goes on behind it as a flat light of twelve wedges.
 Shader "Why/PnMind"
@@ -36,7 +36,7 @@ Shader "Why/PnMind"
                 float _Dst, _Depth, _Halo;
             CBUFFER_END
 
-            float4 _Shards[80]; // colour of what passes through, how brightly
+            float4 _Shards[28]; // colour of what passes through, how brightly
 
             struct Attributes
             {
@@ -72,7 +72,7 @@ Shader "Why/PnMind"
                     float far = 1.9 * length(UNITY_MATRIX_M._m00_m10_m20), by = 1 + far / max(-middle.z, 0.1);
                     o.positionCS = TransformWViewToHClip(float3((middle.xy + v.pos.xy * reach) * by, middle.z * by));
                     o.own = v.pos;
-                    if (_Shine.x < 1.3 || _Shine.z <= 0.001) o.positionCS = float4(2, 2, 2, 1);
+                    if (_Shine.x < 1.15 || _Shine.z <= 0.001) o.positionCS = float4(2, 2, 2, 1);
                     return o;
                 }
 

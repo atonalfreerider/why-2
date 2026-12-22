@@ -10,7 +10,7 @@ Shader "Why/PnRiver"
         _River ("Breadth, thickness of a strand, metres ahead where it draws together, whether it runs through a ring of blades", Vector) = (1.66, 0.0021, 1.5, 0)
         _Ring ("How far ahead the ring is, its radius, how high its middle is over the river's", Vector) = (1.4, 0.4, 0, 0)
         _Fade ("Behind the head: gone at, whole at; metres to a third far off; light", Vector) = (-1.5, -0.2, 22, 0.6)
-        _Spring ("Springs from the heads of those who pay: from, to, how much", Vector) = (2.2, 3.6, 0, 0)
+        _Spring ("Springs from the heads of those who pay: from, to, how much; 1: whoever stands hides what goes on behind the head", Vector) = (2.2, 3.6, 0, 1)
         _Mix ("Colour before it is sorted", Vector) = (0.5, 0.5, 0.5, 0)
         _Kept ("Light of what stays, its thickness, how far it has come down the arm, how bright one of many is there", Vector) = (1, 1.35, 1, 1)
         _Calm ("Light of the three tiers", Vector) = (0.70, 1.0, 1.05, 0)
@@ -59,6 +59,7 @@ Shader "Why/PnRiver"
 
             #define NOWHERE float4(2, 2, 2, 1)
             #define PN_CORD 0.07        // metres: the radius of the cord that goes through a head
+            #define PN_CLEAR 0.27       // metres from the middle that the river keeps free behind the head, as broad as shoulders
             #define PN_PIECE 0.36       // metres of one straight piece of a strand
             #define PN_BACK 1.68        // the first place behind the head; places lie a third of a piece apart
 
@@ -106,15 +107,22 @@ Shader "Why/PnRiver"
                         gold = a.w * smoothstep(_Ring.x + 0.05, _Ring.x - 0.05, p);
                     }
 
-                    cord = smoothstep(ring > 0.5 ? _Ring.x - 0.05 : _River.z, 0.12, p);
+                    // the turn into the cord begins far ahead and gently, over several pieces: no strand breaks in one corner
+                    cord = smoothstep(ring > 0.5 ? _Ring.x - 0.05 : _River.z + 1.3, 0.12, p);
+                    at = lerp(at, own, cord);
                 }
                 else
                 {
-                    cord = 1 - smoothstep(0.12, 1.3, -p);
-                    at.x = 0.55 * s;
+                    // behind the head it leaves level, parted into two that pass beside the neck and only sink beyond the shoulders:
+                    // seen from anywhere it is the head it runs through, never the trunk
+                    float back = -p, parted = smoothstep(0.0, 0.55, back);
+                    // the two go on apart from each other: straight back they would come to lie over the breast for whoever looks a little from the side
+                    float wide = PN_CLEAR + 0.66 * max(back - 0.22, 0) + abs(a.x) * lerp(0.14, 0.46 * _River.x, smoothstep(0.30, 1.4, back));
+                    float2 gone = float2((a.x < 0 ? -1 : 1) * wide, own.y * 1.3 + 0.05 * smoothstep(0.1, 0.5, back) - 0.30 * smoothstep(0.70, 1.5, back));
+                    at = lerp(own, gone, parted);
+                    cord = 1 - parted;
                 }
 
-                at = lerp(at, own, cord);
                 // straight pieces with small kinks, not in the cord and not far off
                 at += Kink(i, p, a.z) * 0.022 * (1 - cord) * (1 - smoothstep(2.0, 2.6, p)) * (1 - gold);
                 float3 q = bed.at + bed.side * at.x * bed.wide;
@@ -150,7 +158,16 @@ Shader "Why/PnRiver"
                 bed.near = lerp(bed.near, other.near, t);
                 cord = lerp(cord, cord1, t);
                 gold = lerp(gold, gold1, t);
-                return lerp(q0, q1, t);
+                float3 q = lerp(q0, q1, t);
+                // where it leaves the head it bends softly, not in the corner of two straight pieces
+                float soft = smoothstep(-1.15, -0.75, p) * (1 - smoothstep(0.0, 0.22, p));
+                if (soft > 0.001)
+                {
+                    float cord2, gold2;
+                    q = lerp(q, Place(i, a, c, e, p, other, cord2, gold2), soft);
+                }
+
+                return q;
             }
 
             #if defined(PN_THREADS)
@@ -226,7 +243,8 @@ Shader "Why/PnRiver"
                     float2 d = (c1.xy / c1.w - c0.xy / c0.w) * _ScreenParams.xy;
                     d /= max(length(d), 1e-4);
                     float px = PnPixels(clip), thick = _River.y * max(1, _Kept.y * 0.9) * lerp(0.5, 1, _Kept.w), wide = max(3 * thick * px, 1.7 * dots);
-                    clip.z = PnNearer(clip, q, r < 0.3 ? 0.17 : r < 0.75 ? 0.09 : 0.035);
+                    // seen through the glass of the head and through arms and hands, not through the trunk: down the nape it lies just under the back
+                    clip.z = PnNearer(clip, q, r < 0.42 ? lerp(0.15, 0.062, smoothstep(0.06, 0.16, r)) : r < 0.75 ? 0.09 : 0.035);
                     clip.xy += float2(-d.y, d.x) * v.pos.z * wide * 2 / _ScreenParams.xy * clip.w;
                     o.positionCS = clip;
                     o.at = float4(v.pos.z * wide / px, 0, px, 0);
@@ -252,7 +270,8 @@ Shader "Why/PnRiver"
                 float light = fade * _Fade.w * _Calm[(int)(a.y + 0.5)] * lerp(0.75, 1.2, c.y) * _PnShow.x * left * lerp(1, 0.30, cord) * stronger * PnUnder(clip, 0.55);
                 // where it goes through the head it is seen through it
                 float u_ = p / 0.2;
-                clip.z = PnNearer(clip, q, max(bed.near, 0.16 * exp(-u_ * u_)));
+                // past the head, whoever stands hides it: drawn as if it were beyond them, from whatever side one looks
+                clip.z = PnNearer(clip, q, lerp(max(bed.near, 0.16 * exp(-u_ * u_)), -(2.4 * max(-p, 0) + 0.9), _Spring.w * smoothstep(0.05, 0.20, -p)));
                 clip.xy += float2(-d.y, d.x) * v.pos.z * wide * 2 / _ScreenParams.xy * clip.w;
                 o.positionCS = clip;
                 o.at = float4(v.pos.z * wide / px, p, px, band);

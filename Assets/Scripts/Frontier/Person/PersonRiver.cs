@@ -381,7 +381,8 @@ namespace Why.Frontier
             m.SetVector(RiverId, new Vector4(Breadth, Thick, ahead, Self.Owns ? 1 : 0));
             m.SetVector(RingId, new Vector4(RingAhead, ring, Ring(Shift, Breadth).y - Shift.y, 0));
             m.SetVector(FadeId, new Vector4(Gone, Whole, 22, Rest * Arrived));
-            m.SetVector(SpringId, new Vector4(Source - 1.35f, Source, Spring, 0));
+            // somebody who lies is under their river and hides nothing of it
+            m.SetVector(SpringId, new Vector4(Source - 1.35f, Source, Spring, Asleep ? 0 : 1));
             m.SetVector(MixId, mix);
             m.SetVector(KeptId, new Vector4(Kept, Broad * (single ? 0.7f : 1), Up, Mathf.Min(1, Mathf.Pow(11f / Mathf.Max(1, Staying), 0.8f))));
             int count = 0;

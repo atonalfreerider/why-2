@@ -1,9 +1,7 @@
 // Space as the wheel of a radial compressor (ExpansionGridLayer): every size we know by name is a blade that peels off our own line and sweeps
-// outward, cut from a few flat facets (WhyFacet.hlsl): a lip outside its rim, a ridge along it, a foot that lies behind. Between a blade and the next
-// larger one stands a small pointed fin for every ten times between their sizes, and in the gaps that are named the fins light one after the other,
-// from the smaller blade to the larger, so that one can count them. The facets run outward along the blades and grow as they go, each by the same
-// factor: that is what space does here. The mesh only says which blade, which facet and which corner of it; the law (WhySpace.hlsl) places it, so the
-// same blades serve every view. SpaceSight.cs says the same on the processor.
+// outward, cut from a few flat facets (WhyFacet.hlsl): a lip outside its rim, a ridge along it, a foot that lies behind. The facets run outward
+// along the blades and grow as they go, each by the same factor: that is what space does here. The mesh only says which blade, which facet and which
+// corner of it; the law (WhySpace.hlsl) places it, so the same blades serve every view. SpaceSight.cs says the same on the processor.
 Shader "Why/SpaceBlade"
 {
     Properties
@@ -11,16 +9,14 @@ Shader "Why/SpaceBlade"
         _Color ("The red of matter", Color) = (1, 0.048, 0.028, 1)
         _Ground ("The dark a blade is made of", Color) = (0.012, 0.013, 0.018, 1)
         _Alpha ("Light of the whole; the blades stay as solid", Range(0, 1)) = 1
-        _Quiet ("Behind another story: 1 = no fins, dark facets", Range(0, 1)) = 0
+        _Quiet ("Behind another story: 1 = dark facets", Range(0, 1)) = 0
         _Rim ("Draws the lit edges, not the blades", Float) = 0
         _Form ("Angle a blade reaches down at its root, at its tip (radians), e-folds over which it narrows, breadth of its lip (a share of how far out)", Vector) = (1.35, 0.40, 1.9, 0.07)
         _Sculpt ("How far the ridge stands out (a share of how far out), e-folds the foot lies behind, so much more at the tip", Vector) = (0.07, 0.6, 1.3, 0)
         _Cells ("E-folds a facet is long, -, line (px), facets run out so far", Vector) = (0.3, 0, 0.8, 0)
         _Gain ("Light of the faces, of the edges, how much facets differ, light of the lip", Vector) = (1.45, 1.25, 0.4, 1.3)
-        _Gap ("Room (px) at which a fin begins to show, and is all there", Vector) = (5, 16, 0, 0)
         _Ends ("E-folds after which a blade ends", Float) = 3.4
         _Run ("The light that runs along time: how far it is (units of the path), its tail, its strength, the breadth of its head", Vector) = (0, 1.2, 0, 0.3)
-        _Beat ("Seconds since the fins began to count", Float) = 0
         _Hover ("The blade under the pointer: its size, how much it is lit", Vector) = (-99, 0, 0, 0)
         _Dims ("Dimming an e-fold", Float) = 0.06
         _Blade ("While the graph grows: units a foot is later than its rim at most, share of its age, light of the edge", Vector) = (0.4, 0.05, 0.9, 0)
@@ -43,10 +39,8 @@ Shader "Why/SpaceBlade"
         float4 _Sculpt;
         float4 _Cells;
         float4 _Gain;
-        float4 _Gap;
         float _Ends;
         float4 _Run;
-        float _Beat;
         float4 _Hover;
         float _Dims;
         float4 _Blade;
@@ -54,22 +48,19 @@ Shader "Why/SpaceBlade"
         float4 _Probe;
     CBUFFER_END
 
-    // how far each blade has peeled off our line (0 to 1, from the smallest), and in which gaps the fins count
+    // how far each blade has peeled off our line (0 to 1, from the smallest)
     #define WHY_BLADES 16
     float _WhySpaceOpen[WHY_BLADES];
-    float _WhySpaceCount[WHY_BLADES];
-    float _WhySpaceBack[WHY_BLADES];    // e-folds before a tip at which the fins of a gap stand, by the rank of its smaller blade
 
     #define SPAN _WhySpaceFade.w
     #define ROWS 3.0            // facets from the rim of a blade down to its foot (BladeForm.Rows)
 
     struct Attributes
     {
-        // a blade: size (log10 m), which facet along (halves in every other row), which row: -1 the outer edge of its lip, 0 its rim, ROWS its foot
-        // a fin: its size, pixels (at 1080p) along its blade and down from it, about the point where it stands
+        // size (log10 m), which facet along (halves in every other row), which row: -1 the outer edge of its lip, 0 its rim, ROWS its foot
         float3 pos : POSITION;
-        // the blade's rank, or -1 - the rank of the smaller blade of a fin's gap; highlight id, or which fin of the gap; of a facet: which corner,
-        // else the side of the line (-1, 1); whole number of the facet along, or the end of the line's piece (0, 1)
+        // the blade's rank; highlight id; of a facet: which corner, else the side of the line (-1, 1); whole number of the facet along, or the end
+        // of the line's piece (0, 1)
         float4 p : TEXCOORD0;
         float3 other : TEXCOORD1;  // of a line: its other end (along, row), how strong it is
         UNITY_VERTEX_INPUT_INSTANCE_ID
@@ -78,9 +69,9 @@ Shader "Why/SpaceBlade"
     struct Varyings
     {
         float4 posCS : SV_POSITION;
-        float4 a : TEXCOORD0;      // e-folds since birth, row, how much of it there is, room for a fin
-        float4 b : TEXCOORD1;      // is a blade, side (px), half width (px), how it stands to what is pointed at
-        nointerpolation float4 c : TEXCOORD2;   // its size, the facet's own number, how far the running light is past it, how far a fin is lit
+        float4 a : TEXCOORD0;      // e-folds since birth, row, how much of it there is, -
+        float4 b : TEXCOORD1;      // -, side (px), half width (px), how it stands to what is pointed at
+        nointerpolation float4 c : TEXCOORD2;   // its size, the facet's own number, how far the running light is past it
         float3 way : TEXCOORD3;    // along the path (units from the focus); while the graph grows: units behind the edge of the growing blade; strength of a line
         float3 at : TEXCOORD4;     // in the world
         float3 corner : TEXCOORD5; // share of each corner of the facet
@@ -117,48 +108,17 @@ Shader "Why/SpaceBlade"
         return w;
     }
 
-    // a point of a fin's blade, so far after the fin's own place in growth and so far down (radians)
-    float3 Slope(float size, float growth, float angle, out float swing, out float u, out float sLin, out float rho)
-    {
-        u = WhySpaceArcAt(clamp(growth, _WhySpaceRange.x, _WhySpaceRange.y));
-        swing = WhySpaceSwing(u, size);
-        rho = WhySpaceReach(swing);
-        float3 w = WhyToWorld(float3(u, 0, rho * cos(angle)), sLin);
-        w.y -= rho * _WhyWarpB.w * sin(angle);
-        return w;
-    }
-
-    // where a corner of a fin stands: a fin is a small blade of a size of its own on the screen, so it is measured there. at: pixels along and down
-    float3 Fin(float size, float2 at, float back, float open, out float swing, out float u, out float sLin, out float rho)
-    {
-        float growth = min(WhySpaceBorn(size) + _Ends - back, _WhySpaceRange.y - 0.05);
-        float2 here = Screen(Slope(size, growth, 0.0, swing, u, sLin, rho));
-        float along = length(Screen(Slope(size, growth + 0.05, 0.0, swing, u, sLin, rho)) - here) / 0.05;
-        float down = length(Screen(Slope(size, growth, 0.1, swing, u, sLin, rho)) - here) / 0.1;
-        float px = Px() * open * (_ScreenParams.y > _ScreenParams.x ? 1.5 : 1.0);   // words are larger on an upright screen, so are fins
-        return Slope(size, growth + clamp(at.x * px / max(along, 1.0), -0.6, 0.15), clamp(at.y * px / max(down, 1.0), 0.0, 0.9), swing, u, sLin, rho);
-    }
-
-    // how far a fin of so many in its gap is lit: they come one after the other, stay so that they can be counted, and go out together
-    float Counts(float k, float beat)
-    {
-        return smoothstep(0.5 + 0.6 * k, 0.85 + 0.6 * k, beat) * (1.0 - smoothstep(5.2, 5.8, beat));
-    }
-
     Varyings vert(Attributes v)
     {
         Varyings o = (Varyings)0;
         UNITY_SETUP_INSTANCE_ID(v);
         UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
 
-        bool blade = v.p.x > -0.5;
-        int rank = clamp((int)(blade ? v.p.x + 0.5 : -v.p.x - 0.5), 0, WHY_BLADES - 1);
+        int rank = clamp((int)(v.p.x + 0.5), 0, WHY_BLADES - 1);
         float open = _WhySpaceOpen[rank], size = v.pos.x, row = v.pos.z, run = frac(_Cells.w);
         float along = v.pos.y - 1.0 + run;
         float swing, u, sLin, rho;
-        float3 w;
-        if (blade) w = Corner(size, along, row, open, swing, u, sLin, rho);
-        else w = Fin(size, v.pos.yz, _WhySpaceBack[rank], open, swing, u, sLin, rho);
+        float3 w = Corner(size, along, row, open, swing, u, sLin, rho);
         float born = WhySpaceBorn(size);
         if (open <= 0.001 || min(born + _Ends, _WhySpaceRange.y) <= max(born, _WhySpaceRange.x)) { o.posCS = float4(0, 0, -10, 1); return o; }
 
@@ -173,42 +133,27 @@ Shader "Why/SpaceBlade"
         {
             float uBorn = WhySpaceArcAt(max(born, _WhySpaceRange.x)), age = max(_WhyReveal.x - WhyBaseSigma(uBorn, WhyYearsAgo(uBorn)), 0.0);
             float longer = 1.0 + rho * _WhyWarpB.w / _WhyBaseB.z;   // a turn of the clock is that much longer out there
-            o.way.y = _WhyReveal.x - sigma - WHY_SPACE_LATE * rho - (blade ? min(_Blade.x, _Blade.y * age) / longer * pow(max(row, 0.0) / ROWS, 0.67) : 0.0);
+            o.way.y = _WhyReveal.x - sigma - WHY_SPACE_LATE * rho - min(_Blade.x, _Blade.y * age) / longer * pow(max(row, 0.0) / ROWS, 0.67);
         }
         else there *= 1.0 - _WhyBack;
 
-        float room = 1.0, counted = 0.0, told = 0.0;
-        if (!blade)
-        {
-            // a fin shows once there is room for it, and never behind another story
-            float3 rim = WhyToWorld(float3(u, 0, rho)), next = WhyToWorld(float3(u, 0, WhySpaceRho(u, size + 1.0)));
-            room = smoothstep(_Gap.x, _Gap.y, length(Screen(next) - Screen(rim)) / Px()) * (1.0 - _Quiet);
-            told = _WhySpaceCount[rank];
-            counted = Counts(v.p.y, _Beat) * told;
-        }
-
         float4 c = TransformWorldToHClip(w);
         if (c.w < 1e-3) { o.posCS = float4(0, 0, -10, 1); return o; }
-        float glow = 1.0, others = 1.0, pointed = 0.0;
-        if (blade)
-        {
-            WhyHighlight(v.p.y, glow, others);
-            glow = clamp(glow, 1.0, 12.0);
-            pointed = abs(size - _Hover.x) < 0.01 ? _Hover.y : 0.0;
-        }
+        float glow = 1.0, others = 1.0;
+        WhyHighlight(v.p.y, glow, others);
+        glow = clamp(glow, 1.0, 12.0);
+        float pointed = abs(size - _Hover.x) < 0.01 ? _Hover.y : 0.0;
 
-        o.b = float4(blade ? 1.0 : 0.0, 0, 0, others * (1.0 + 0.08 * (glow - 1.0) + 0.7 * pointed));
+        o.b = float4(1.0, 0, 0, others * (1.0 + 0.08 * (glow - 1.0) + 0.7 * pointed));
         if (_Rim > 0.5)
         {
             // a piece of an edge from one corner to the next, straight, with square ends that meet
             float s2, u2, l2, r2, back = v.p.w > 0.5 ? -1.0 : 1.0;
-            float3 w2;
-            if (blade) w2 = Corner(size, v.other.x - 1.0 + run, v.other.y, open, s2, u2, l2, r2);
-            else w2 = Fin(size, v.other.xy, _WhySpaceBack[rank], open, s2, u2, l2, r2);
+            float3 w2 = Corner(size, v.other.x - 1.0 + run, v.other.y, open, s2, u2, l2, r2);
             float2 way = (Screen(w2) - Screen(w)) * back;
             float l = length(way);
             way = l > 1e-4 ? way / l : float2(1, 0);
-            float half2 = (0.55 + 0.6 * v.other.z + 0.6 * pointed + 0.4 * counted) * Px();
+            float half2 = (0.55 + 0.6 * v.other.z + 0.6 * pointed) * Px();
             float reach = half2 + 1.5;
             c.xy += (float2(-way.y, way.x) * v.p.z - way * back * 0.35) * reach * 2.0 / _ScreenParams.xy * c.w;
             // a hair before its own blade
@@ -219,19 +164,18 @@ Shader "Why/SpaceBlade"
             #endif
             o.b.y = v.p.z * reach;
             o.b.z = half2;
-            o.way.z = v.other.z * (blade ? 1.0 : 0.2 + 0.8 * told);
+            o.way.z = v.other.z;
         }
         else
         {
             o.corner = v.p.z < 0.5 ? float3(1, 0, 0) : v.p.z < 1.5 ? float3(0, 1, 0) : float3(0, 0, 1);
-            o.way.z = told;   // of a fin's face: whether its gap is named
         }
 
         // the light that runs along time goes from facet to facet: one takes it for all its corners (the first vertex speaks for the triangle)
         float past = _Run.x - path;
         o.posCS = c;
-        o.a = float4(swing, row, there, room);
-        o.c = float4(size, blade ? fmod(v.p.w - 2.0 * floor(_Cells.w) + 256.0, 128.0) : v.p.w, _Run.z * (past > 0 ? exp(-past / _Run.y) : exp(-past * past / (_Run.w * _Run.w))), counted);
+        o.a = float4(swing, row, there, 0);
+        o.c = float4(size, fmod(v.p.w - 2.0 * floor(_Cells.w) + 256.0, 128.0), _Run.z * (past > 0 ? exp(-past / _Run.y) : exp(-past * past / (_Run.w * _Run.w))), 0);
         o.at = w;
         return o;
     }
@@ -275,8 +219,8 @@ Shader "Why/SpaceBlade"
             half4 frag(Varyings i) : SV_Target
             {
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
-                float there = saturate(i.a.z), blade = saturate(i.b.x), room = saturate(i.a.w), stands = clamp(i.b.w, 0.0, 6.0), px1 = Px();
-                clip(there * room - 0.002);   // as dark as this no eye sees an edge
+                float there = saturate(i.a.z), stands = clamp(i.b.w, 0.0, 6.0), px1 = Px();
+                clip(there - 0.002);   // as dark as this no eye sees an edge
 
                 float whole = 1.0, lead = 0.0;
                 if (_WhyReveal.w > 0.5)
@@ -288,14 +232,14 @@ Shader "Why/SpaceBlade"
                     stands *= 1.0 + _WhyReveal.z * exp(-i.way.y / max(_WhyReveal2.z, 1e-4));
                 }
 
-                float calm = 1.0 - 0.72 * _Quiet, counted = i.c.w, lit = i.c.z * (1.0 - 0.8 * _Quiet);
+                float calm = 1.0 - 0.72 * _Quiet, lit = i.c.z * (1.0 - 0.8 * _Quiet);
                 if (_Rim > 0.5)
                 {
                     float d = abs(i.b.y) / max(i.b.z, 0.5);
-                    float line2 = exp(-d * d * 1.6) * room * there * whole;
-                    float strong = i.way.z * (blade > 0.5 ? smoothstep(0.0, 0.9, i.a.x) : 0.5 + 0.9 * counted);
+                    float line2 = exp(-d * d * 1.6) * there * whole;
+                    float strong = i.way.z * smoothstep(0.0, 0.9, i.a.x);
                     float edge = line2 * strong * stands * _Gain.y * calm * (1.0 - 0.4 * _Quiet);
-                    float3 glowing = max(WhyFacetLight(_Color.rgb, 0.0, edge, lit + 0.6 * counted) - 0.006, 0.0);
+                    float3 glowing = max(WhyFacetLight(_Color.rgb, 0.0, edge, lit) - 0.006, 0.0);
                     return half4(glowing * _Alpha + lead * line2 * _Color.rgb, 0);
                 }
 
@@ -304,15 +248,13 @@ Shader "Why/SpaceBlade"
                 float own = Chance(float2(i.c.y + 13.0 * floor(i.a.y + 1.0), i.c.x * 7.0 + 3.0));
                 bool lip = i.a.y < -0.001;
                 // the ridge folds a blade: the band above it takes the light, the one under it lies in its shade and fades toward the foot
-                float fall = blade < 0.5 ? 1.0 : i.a.y > 1.001 ? lerp(0.5, 0.25, (i.a.y - 1.0) * 0.5) : 1.0;
+                float fall = i.a.y > 1.001 ? lerp(0.5, 0.25, (i.a.y - 1.0) * 0.5) : 1.0;
                 float tone = WhyFacetTone(n, i.at, _WorldSpaceCameraPos, own, _Gain.z);
                 tone = (tone + 0.07) * _Gain.x * (lip ? _Gain.w : 1.0);
-                // a fin of a gap without words is hardly there
-                if (blade < 0.5) tone = 0.06 + i.way.z * (0.22 + 0.16 * own) + 1.25 * counted;
-                float edge = WhyFacetEdge(i.corner, float3(0, 0, 0), 1.0, 0.07 * calm) * step(0.5, blade) + lead * fall;
-                float3 rgb = WhyFacetLight(_Color.rgb, tone * fall * calm * stands, edge * stands, lit * 0.7 + 0.5 * counted);
-                float solid = room * whole * smoothstep(0.0, 0.35, there) * smoothstep(0.0, 0.2, _Alpha) * (blade > 0.5 ? 1.0 : 0.35 + 0.65 * i.way.z);
-                return half4(rgb * there * room * whole * _Alpha + _Ground.rgb * solid, solid);
+                float edge = WhyFacetEdge(i.corner, float3(0, 0, 0), 1.0, 0.07 * calm) + lead * fall;
+                float3 rgb = WhyFacetLight(_Color.rgb, tone * fall * calm * stands, edge * stands, lit * 0.7);
+                float solid = whole * smoothstep(0.0, 0.35, there) * smoothstep(0.0, 0.2, _Alpha);
+                return half4(rgb * there * whole * _Alpha + _Ground.rgb * solid, solid);
             }
             ENDHLSL
         }
@@ -334,7 +276,7 @@ Shader "Why/SpaceBlade"
 
             float4 frag(Varyings i) : SV_Target
             {
-                float there = saturate(i.a.z) * step(0.5, i.b.x);
+                float there = saturate(i.a.z);
                 clip(there - 0.2);
                 return float4(i.c.x, Room(i.a.y), i.a.y, there);
             }

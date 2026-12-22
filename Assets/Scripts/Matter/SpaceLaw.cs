@@ -212,6 +212,7 @@ namespace Why.Matter
             SpaceLaw law = new SpaceLaw();
             law.Frame(warp);
             law.Take(Of(view, warp));
+            law.Tabulate(warp);
             return law;
         }
 
@@ -387,14 +388,9 @@ namespace Why.Matter
             return (early, Math.Min(late, early - 1e-6));
         }
 
-        /// <summary>The law for the shaders, and a table of arcs at equal steps of growth over what the view shows, by which a shell's mesh finds its times.</summary>
-        void Push(WarpState warp)
+        /// <summary>The table of arcs over what a picture shows, and the growth at its first and last.</summary>
+        (double from, double to) Tabulate(in WarpState warp)
         {
-            Shader.SetGlobalVector(SpaceId, new Vector4((float)Reach, (float)parts.Clock, (float)parts.Lens, (float)Rate));
-            Shader.SetGlobalVector(HomeId, new Vector4((float)parts.Earth, (float)parts.Larger, (float)parts.Smaller, 0));
-            Shader.SetGlobalVector(SizeId, new Vector4((float)EarthSize, (float)Eases, (float)Bound, (float)(1 / (Free - Bound))));
-            Shader.SetGlobalVector(AgeId, new Vector4((float)MatterLayout.AgeYears, (float)MatterLayout.StretchPerYear, (float)(MatterLayout.Log10Today * Math.Log(10)), 0));
-
             (double early, double late) = Shown(warp);
             double from = Growth(early), to = Growth(late), u = early;
             for (int i = 0; i < Arcs; i++)
@@ -405,6 +401,18 @@ namespace Why.Matter
 
             tableFrom = from;
             tableStep = Math.Max(to - from, 1e-6) / (Arcs - 1);
+            return (from, to);
+        }
+
+        /// <summary>The law for the shaders, and a table of arcs at equal steps of growth over what the view shows, by which a shell's mesh finds its times.</summary>
+        void Push(WarpState warp)
+        {
+            Shader.SetGlobalVector(SpaceId, new Vector4((float)Reach, (float)parts.Clock, (float)parts.Lens, (float)Rate));
+            Shader.SetGlobalVector(HomeId, new Vector4((float)parts.Earth, (float)parts.Larger, (float)parts.Smaller, 0));
+            Shader.SetGlobalVector(SizeId, new Vector4((float)EarthSize, (float)Eases, (float)Bound, (float)(1 / (Free - Bound))));
+            Shader.SetGlobalVector(AgeId, new Vector4((float)MatterLayout.AgeYears, (float)MatterLayout.StretchPerYear, (float)(MatterLayout.Log10Today * Math.Log(10)), 0));
+
+            (double from, double to) = Tabulate(warp);
             Vector4 path = Shader.GetGlobalVector(WarpId);
             focusAt = path.x;
             laidOut = Mathf.Clamp01(path.z);

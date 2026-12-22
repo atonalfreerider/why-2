@@ -1,13 +1,24 @@
 @1600x900
-# How big is everything? Six stops of the clock, each a view the app has; the camera flies as it does when one presses the key.
+# Down the sizes: everything, then one wedge after another (wedge=KEY brings the camera to the wedge that opens to that blade),
+# to the Earth, and then life begins.
 set view=overview wait=4
-a film=7 cue=2.5:fly=6,closer:0.8,turn:12
-b film=9 cue=0.1:view=cosmos,6
-c film=8 cue=0.1:view=stars,5.5
-d film=9 cue=0.1:view=earth,6
-e film=7 cue=0.1:view=life,5
-#| 0.6 6.4 All that ever happened, on one clock
-#| 7.4 15.6 Space is the red wheel: every blade is a size we know, each one peels off our own line and grows as it goes
-#| 16.4 23.6 Between two blades: one small fin for every ten times wider
-#| 24.4 32.6 Down here is our ground. The Earth, four and a half billion years
-#| 33.4 39.6 and on it, life
+a film=5 cue=0.2:fly=4.6,closer:0.85,turn:10
+b film=6 cue=0.1:view=cosmos,4.5
+c film=5.5 cue=0.1:wedge=supercluster
+d film=5.5 cue=0.1:wedge=milky_way
+e film=5.5 cue=0.1:wedge=stars
+f film=5.5 cue=0.1:wedge=cloud
+g film=5.5 cue=0.1:wedge=solar_system
+h film=5.5 cue=0.1:wedge=sun
+i film=5.5 cue=0.1:wedge=earth
+j film=6.5 cue=0.1:view=life,4.5
+#| 0.5 4.8 All that ever happened, on one clock
+#| 5.8 10.8 Each red blade is a size of space
+#| 11.8 16.3 The small bright spot on everything we can see, enlarged
+#| 17.3 21.8 One spot in that: our galaxy. Each rib is ten times wider
+#| 22.8 27.3 One spot on its arm: the stars around us
+#| 28.3 32.8 Among them, where the Sun was born: a cloud
+#| 33.8 38.3 Out of the cloud, the Sun and its planets
+#| 39.3 43.8 At their middle, the Sun
+#| 44.8 49.3 No wider than a spot on the Sun: the Earth
+#| 50.5 55.5 And here, life begins

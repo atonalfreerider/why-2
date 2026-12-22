@@ -33,7 +33,7 @@ Shader "Why/ChWood"
             // pixels half the thinnest limb is broad: what is finer is darker
             #define CH_LEAST 0.75
             // how bright a face of the tree is, beside the look of all forms
-            #define CH_SEEN 0.92
+            #define CH_SEEN 0.88
 
             struct Attributes
             {
@@ -288,13 +288,13 @@ Shader "Why/ChWood"
                 float claw = 1 - 0.40 * under.y * smoothstep(1.6, 0.1, q.w / w.thick);
                 float R = max(r * claw, least);
                 // a crystal is not turned on a lathe: every joint a little broader or narrower
-                if (ring > 0 && ring < M) R *= 1 + 0.22 * (ChHash(float2(ring + 0.5, key * 31)) - 0.5);
+                if (ring > 0 && ring < M) R *= 1 + 0.30 * (ChHash(float2(ring + 0.5, key * 31)) - 0.5);
                 // as bright at both ends as the wood it runs into
                 float2 bright = float2(LOAD_TEXTURE2D_LOD(_ChSap, int2(who.x, 9), 0).w, LOAD_TEXTURE2D_LOD(_ChSap, int2(who.y, 9), 0).w);
                 if (min(bright.x, bright.y) > 0) p.tone = lerp(bright.x, bright.y, smoothstep(0, p.whole, q.w));
                 float broad = even * px / Pixel(), farAway = 1 - smoothstep(2.0, 4.0, broad);
                 // a slight twist from piece to piece
-                float twist = smoothstep(3, 7, broad) * (0.34 / n) * (ChHash(float2(key * 7, 3.5)) < 0.5 ? -1 : 1);
+                float twist = smoothstep(3, 7, broad) * (0.55 / n) * (ChHash(float2(key * 7, 3.5)) < 0.5 ? -1 : 1);
                 float turn = Side(k + (int)a_, n, farAway, key) + twist * ring, ang = 6.2831853 * turn;
                 float3 side = normalize(cross(d, p.hold)), back = cross(side, d), nn = side * cos(ang) + back * sin(ang);
                 float3 at = q.xyz + nn * R;
@@ -312,7 +312,8 @@ Shader "Why/ChWood"
                 float mid = (farAway > 0.5 ? (floor((k + 0.5) * 3.0 / n) + 0.5) / 3.0 : (k + 0.5) / n) + twist * (j + 0.5);
                 float joint = cap ? 0.40 : 0.18;
                 Faces(o, code, k, n, farAway, w.works, mid, sc, bc, eye, joint, joint);
-                o.face.y = ChHash(float2(k + 0.5, j + 13 + key * 37));
+                // (a face has two halves of its own tone where the piece is twisted: the diagonal cut)
+                o.face.y = ChHash(float2(k + 0.5 + 0.37 * (code / 3), j + 13 + key * 37));
                 float flow = ChFlow(p.flow, tc) * (p.grown < 1 ? smoothstep(0.10, 0.35, tc - tip) : 1), shine = ChShine(p, link);
                 float3 nm = sc * cos(6.2831853 * mid) + bc * sin(6.2831853 * mid), flat_ = normalize(eye - dc * dot(eye, dc));
                 if (p.band > 0 && shine * flow > 0.004 && !cap && dot(nm, eye) > -0.15)
@@ -340,7 +341,7 @@ Shader "Why/ChWood"
             {
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
                 float3 eye = _WorldSpaceCameraPos, n = WhyFacetNormal(i.at, eye);
-                float tone = 0.09 + 0.05 * i.face.y + WhyFacetTone(n, i.at, eye, i.face.y, 0.75);
+                float tone = 0.07 + WhyFacetTone(n, i.at, eye, i.face.y, 0.3) * (0.45 + 1.1 * i.face.y) + 0.16 * i.face.y * i.face.y;
                 float edge = WhyFacetEdge(i.bary, i.turns, 0.85, 0.06);
                 float light = i.light.x;
                 if (i.light.w > 0.5)
@@ -351,10 +352,11 @@ Shader "Why/ChWood"
                 }
 
                 float lit = i.face.z, dry = i.light.y;
-                // money that runs takes the face for its own colour: no two are ever mixed
-                float3 tier = ChTier((int)(lit > 0.30 ? i.face.w + 0.5 : i.face.x + 0.5));
+                // money that runs: the face keeps its own colour and grows brighter; its sides show the colour of the work that is paid
+                float3 tier = ChTier((int)(i.face.x + 0.5));
                 tier = ChFaded(tier, min(light, lerp(1, 0.1, dry)));
-                float3 c = WhyFacetLight(tier, max(tone, 0.45 * min(lit, 1)), edge, min(lit, 2)) * CH_SEEN * light * lerp(1, 0.40, dry);
+                float3 c = WhyFacetLight(tier, max(tone, 0.40 * min(lit, 1)), edge, min(lit, 2) * 0.75) * CH_SEEN * light * lerp(1, 0.40, dry);
+                c += ChTier((int)(i.face.w + 0.5)) * edge * smoothstep(0.15, 0.9, lit) * 0.75 * CH_SEEN * light;
                 return half4(c * i.light.z, 1);
             }
             ENDHLSL

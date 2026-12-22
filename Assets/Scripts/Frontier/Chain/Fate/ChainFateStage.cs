@@ -859,35 +859,72 @@ namespace Why.Frontier
             return r;
         }
 
-        /// <summary>Grains of green over grains of red, thinning out into the depth.</summary>
+        /// <summary>The ground, cut: a face of life to stand on, its edge, matter under it, and a few layers of slivers; gone toward both sides.</summary>
         static Mesh Soil()
         {
             bool few = ChainLeavesLayer.Few > 1;
-            int n = few ? 4200 : 17000;
             float wide = few ? 1.0f : 2.6f;
             System.Random chance = new System.Random(5);
             float Next() => (float)chance.NextDouble();
-            Vector3[] at = new Vector3[3 * n];
-            List<Vector4> of = new List<Vector4>(3 * n);
-            for (int i = 0; i < n; i++)
+            float Off() => 2 * Next() - 1;
+            List<Vector3> at = new List<Vector3>(), look = new List<Vector3>();
+            List<Vector4> of = new List<Vector4>(), side = new List<Vector4>();
+
+            void Face(Vector3 a, Vector3 b, Vector3 c, Vector3 way, int tier, float bright, float crest)
             {
-                float x = wide * (2 * Next() - 1), z = Mathf.Lerp(-0.10f, 0.15f, Next()), y = 0.004f * Mathf.Sin(5 * x + 1) + 0.003f * Mathf.Sin(13 * x);
-                bool deep = i % 5 == 0;
-                y -= deep ? -0.075f * Mathf.Log(1 - 0.97f * Next()) : 0.016f * Next();
-                int tier = deep || Next() < 0.46f ? 0 : 1;
-                Vector4 its = new Vector4(0, tier, Mathf.Repeat(i * 0.6180340f, 1), Mathf.Lerp(0.75f, 1.25f, Next()));
+                way = (way + 0.55f * new Vector3(Off(), Off(), Off())).normalized;
+                float own = Next(), x = (a.x + b.x + c.x) / (3 * wide), fades = Mathf.Max(0, 1 - x * x);
+                Vector3[] p = { a, b, c };
                 for (int k = 0; k < 3; k++)
                 {
-                    at[3 * i + k] = new Vector3(x, y, deep ? 0.1f * z : z);
-                    its.x = k;
-                    of.Add(its);
+                    at.Add(p[k]);
+                    look.Add(way);
+                    of.Add(new Vector4(k, tier, own, bright * fades * Mathf.Sqrt(fades)));
+                    side.Add(new Vector4(0, 0, crest));
+                }
+            }
+
+            void Band(int across, float y0, float y1, float z0, float z1, float rough, Vector3 way, int tier, float bright, float crest)
+            {
+                float[] x = new float[across + 2], upY = new float[across + 2], downY = new float[across + 2];
+                for (int i = 0; i <= across + 1; i++)
+                {
+                    x[i] = i == 0 ? -wide : i > across ? wide : wide * (-1 + 2f * (i + 0.7f * Off()) / (across + 1));
+                    float wave = 0.004f * Mathf.Sin(5 * x[i] + 1) + 0.003f * Mathf.Sin(13 * x[i]);
+                    upY[i] = wave + y0 + 0.35f * rough * Off();
+                    downY[i] = wave + y1 + rough * Off();
+                }
+
+                for (int i = 0; i <= across; i++)
+                {
+                    Vector3 a = new Vector3(x[i], upY[i], z0), b = new Vector3(x[i + 1], upY[i + 1], z0), c = new Vector3(x[i], downY[i], z1), d = new Vector3(x[i + 1], downY[i + 1], z1);
+                    Face(a, b, i % 2 == 0 ? c : d, way, tier, bright, crest);
+                    Face(i % 2 == 0 ? b : a, d, c, way, tier, bright, 0);
+                }
+            }
+
+            int n = few ? 26 : 64;
+            Vector3 front = new Vector3(0, 0.25f, -1);
+            Band(n, 0.004f, 0.002f, 0.12f, -0.09f, 0.002f, Vector3.up, 1, 0.85f, 0);
+            Band(n, 0.002f, -0.011f, -0.09f, -0.10f, 0.003f, front, 1, 1, 1);
+            Band(n, -0.014f, -0.034f, -0.10f, -0.11f, 0.007f, front, 0, 1.2f, 0.7f);
+            float deep = 0.034f;
+            for (int layer = 0; layer < 4; layer++)
+            {
+                deep += 0.026f + 0.014f * layer;
+                for (int i = 0; i < n - 10 * layer; i++)
+                {
+                    float x = wide * Off(), half = 0.006f + 0.016f * Next(), y = -deep + 0.006f * Off();
+                    Face(new Vector3(x - half, y, 0), new Vector3(x + half, y + 0.003f * Off(), 0), new Vector3(x + half * Off(), y - 0.009f * (0.5f + Next()), 0), front, 0, (0.8f - 0.16f * layer) * (0.4f + 0.6f * Next()), 0.6f);
                 }
             }
 
             Mesh mesh = new Mesh { name = "Fate ground", indexFormat = IndexFormat.UInt32 };
             mesh.SetVertices(at);
+            mesh.SetNormals(look);
             mesh.SetUVs(0, of);
-            int[] index = new int[3 * n];
+            mesh.SetUVs(1, side);
+            int[] index = new int[at.Count];
             for (int i = 0; i < index.Length; i++) index[i] = i;
             mesh.SetIndices(index, MeshTopology.Triangles, 0, false);
             mesh.bounds = new Bounds(Vector3.zero, Vector3.one * 40);

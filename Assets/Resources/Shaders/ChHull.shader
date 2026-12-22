@@ -77,7 +77,7 @@ Shader "Why/ChHull"
                 float3 world = TransformObjectToWorld(at), normal = TransformObjectToWorldNormal(look);
                 float light = lerp(1, lerp(0.2, 1, ChStands(n.glow)), _ChLeaf.y), seen = ChainGrain(i).x * px;
                 float3 tier = ChFaded(ChLeafTier(ChWhich(n.works, v.of.y)), ChHue(light, count.w));
-                o.colour = float4(tier, light * _ChCrown.y * ChAir(o.positionCS.w));
+                o.colour = float4(tier, light * _ChCrown.y * ChAir(o.positionCS.w) * (0.62 + 0.76 * v.of.z));
                 o.tone = float2(WhyFacetTone(normal, world, _WorldSpaceCameraPos, v.of.z, 1), smoothstep(8, 2.5, seen));
                 return o;
             }

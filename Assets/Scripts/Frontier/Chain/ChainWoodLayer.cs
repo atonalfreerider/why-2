@@ -300,7 +300,7 @@ namespace Why.Frontier
             // life: what one stands on, and its cut edge; matter under it
             Band(across, 0.028f, 0.026f, 0.10f, -0.15f, 0.004f, top, 1, 0.85f, 0);
             Band(across, 0.026f, -0.006f, -0.15f, -0.16f, 0.006f, front, 1, 1, 1);
-            Band(across, -0.014f, -0.062f, -0.16f, -0.17f, 0.012f, front, 0, 1, 0.55f);
+            Band(across, -0.012f, -0.072f, -0.16f, -0.17f, 0.014f, front, 0, 1.25f, 0.8f);
             float deep = 0.06f;
             for (int layer = 0; layer < 6; layer++)
             {
@@ -312,7 +312,7 @@ namespace Why.Frontier
                     float x = Off(), half01 = 0.008f + 0.022f * One() * One(), y = -deep + 0.012f * Off();
                     x *= Mathf.Pow(Mathf.Abs(x), 0.15f);
                     Face(new Vector3(x - half01, y, 0.1f), new Vector3(x + half01, y + 0.006f * Off(), 0.1f), new Vector3(x + half01 * Off(), y - thick * (0.5f + One()), 0.1f), front, 0,
-                        0.62f * Mathf.Exp(-1.1f * deep) * (0.4f + 0.6f * One()), new Vector3(0, 0, 0.6f));
+                        0.95f * Mathf.Exp(-0.8f * deep) * (0.4f + 0.6f * One()), new Vector3(0, 0, 0.6f));
                 }
             }
 

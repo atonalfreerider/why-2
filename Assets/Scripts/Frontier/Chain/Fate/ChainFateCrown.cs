@@ -220,7 +220,7 @@ namespace Why.Frontier
                 float up = t * high, spread = Mathf.Exp(-up / low), top = bare ? Mathf.Pow(Mathf.Clamp01((up - high + 1.3f * Stem) / (1.3f * Stem)), 1.6f) : Mathf.SmoothStep(0, 1, (up - high + 2.2f * Stem) / (2.2f * Stem));
                 float toe = 0.5f + 0.5f * Mathf.Cos(toes * 2 * Mathf.PI * turn + phase + 1.3f * Mathf.Sin(2 * Mathf.PI * turn));
                 return Mathf.Lerp(Stem * (0.94f + 0.06f * Mathf.Cos(5 * t + phase)), neck, top) * (1 + spread * (0.30f + 1.05f * toe * toe * toe) + 0.05f * Mathf.Cos(2 * Mathf.PI * 3 * turn + 3 * t));
-            }, fewer > 1 ? 30 : 46, fewer > 1 ? 28 : 48, Stem, false, 1, to, index);
+            }, fewer > 1 ? 7 : 10, 8, Stem, false, 1, to, index);
 
             // from the bottom of the cup to every lobe; without one the stem itself divides, and they begin within it, as thick together as it is
             ChainPad pad = new ChainPad(700 + seed, Leaves, false);
@@ -237,14 +237,14 @@ namespace Why.Frontier
                     root = Mathf.Lerp(0.40f, 0.52f, Mathf.Clamp01(1.6f * pad.Share[k])) * Stem;
                 }
 
-                Tube(t => Vector3.Lerp(Vector3.Lerp(from, over, t), Vector3.Lerp(over, end, t), t), (t, turn) => Mathf.Lerp(root, 0.45f * thick, bare ? Mathf.SmoothStep(0, 1, Mathf.Sqrt(t)) : t), bare ? 22 : 10, bare ? 14 : 8, bare ? root : thick, true, bare ? 1 : 0.75f, to, index, bare);
+                Tube(t => Vector3.Lerp(Vector3.Lerp(from, over, t), Vector3.Lerp(over, end, t), t), (t, turn) => Mathf.Lerp(root, 0.45f * thick, bare ? Mathf.SmoothStep(0, 1, Mathf.Sqrt(t)) : t), bare ? 8 : 4, 8, bare ? root : thick, true, bare ? 1 : 0.75f, to, index, bare);
             }
 
             Wood = to.ToArray();
             WoodIndex = index.ToArray();
         }
 
-        /// <summary>A round body along a way that runs upward; breadth by how far along and at which turn.</summary>
+        /// <summary>A cut body along a way that runs upward, eight flat faces; breadth by how far along and at which turn.</summary>
         void Tube(Func<float, Vector3> at, Func<float, float, float> wide, int rings, int around, float thick, bool twig, float light, List<Corner> to, List<int> index, bool limb = false)
         {
             float length = 0, key = 10 + 80 * Next();
@@ -258,12 +258,12 @@ namespace Why.Frontier
                 last = p;
                 for (int a = 0; a <= around; a++)
                 {
-                    float turn = a / (float)around, angle = 2 * Mathf.PI * turn, w = wide(t, turn), e = 0.01f, grows = (wide(Mathf.Min(1, t + e), turn) - wide(Mathf.Max(0, t - e), turn)) / Mathf.Max(1e-5f, (at(Mathf.Min(1, t + e)) - at(Mathf.Max(0, t - e))).magnitude);
-                    float swells = (wide(t, turn + 0.01f) - wide(t, turn - 0.01f)) / (0.02f * 2 * Mathf.PI * w);
-                    Vector3 n = side * Mathf.Cos(angle) + back * Mathf.Sin(angle), along = back * Mathf.Cos(angle) - side * Mathf.Sin(angle), look = (n - d * grows - along * swells).normalized, on = p + n * w;
+                    // each joint a little turned against the last, as the limbs of the tree are
+                    float turn = a / (float)around, angle = 2 * Mathf.PI * turn + 0.07f * r + key, w = wide(t, turn);
+                    Vector3 n = side * Mathf.Cos(angle) + back * Mathf.Sin(angle), on = p + n * w;
                     to.Add(new Corner
                     {
-                        At = new Vector4(on.x, on.y, on.z, w), Way = new Vector4(look.x, look.y, look.z, turn), Of = new Vector4(d.x, d.y, d.z, length),
+                        At = new Vector4(on.x, on.y, on.z, w), Way = new Vector4(n.x, n.y, n.z, turn), Of = new Vector4(r, 0, 0, length),
                         Rank = new Vector4(key, thick, limb ? 1.5f : twig ? 2 : t, limb ? light * Mathf.Lerp(1, 0.45f, t) : twig ? light * (0.45f + 0.55f * t) : light)
                     });
                 }

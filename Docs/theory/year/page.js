@@ -3,7 +3,8 @@ const D = window.YEAR, $ = id => document.getElementById(id), T = { matter: 'Mat
 const el = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const k in attrs) k === 'on' ? Object.entries(attrs.on).forEach(([a, f]) => e.addEventListener(a, f)) : e.setAttribute(k, attrs[k]); e.append(...kids); return e; };
 const NS = 'http://www.w3.org/2000/svg';
 const S = (p, tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; p.append(e); return e; };
-const num = v => { const a = Math.abs(v); if (a >= 1e12) return +(v / 1e12).toPrecision(3) + ' trillion'; if (a >= 1e9) return +(v / 1e9).toPrecision(3) + ' billion'; if (a >= 1e6) return +(v / 1e6).toPrecision(3) + ' million'; if (a >= 1000) return Math.round(+v.toPrecision(4)).toLocaleString('en-GB'); return String(+v.toPrecision(3)); };
+const up = n => String(n).replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const num = v => { const a = Math.abs(v); if (a >= 1e15) { const e = Math.floor(Math.log10(a)); return `${+(v / 10 ** e).toPrecision(2)} × 10${up(e)}`; } if (a >= 1e12) return +(v / 1e12).toPrecision(3) + ' trillion'; if (a >= 1e9) return +(v / 1e9).toPrecision(3) + ' billion'; if (a >= 1e6) return +(v / 1e6).toPrecision(3) + ' million'; if (a >= 1000) return Math.round(+v.toPrecision(4)).toLocaleString('en-GB'); return String(+v.toPrecision(3)); };
 const tip = $('tip'), show = (e, text) => { tip.textContent = text; tip.style.display = 'block'; tip.style.left = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = Math.max(8, e.clientY - tip.offsetHeight - 12) + 'px'; }, hide = () => tip.style.display = 'none';
 const byId = Object.fromEntries(D.lines.map(l => [l.id, l]));
 
@@ -51,6 +52,19 @@ const bars = (into, rows, best) => { const top = Math.max(...rows.map(r => r[1])
 bars($('rivals'), D.miss.all);
 for (const t in T) { const box = el('div', {}, el('h3', { style: `border-color:var(--${t})` }, T[t]), el('p', { class: 'small' }, D.tierWords[t])), r = el('div', { class: 'rows', style: 'grid-template-columns:minmax(90px,130px) minmax(0,1fr) auto;font-size:14px' }); bars(r, D.miss[t].map(q => [q[0], q[1], q[2], `var(--${t})`])); box.append(r); $('tiers').append(box); }
 
+function inside() {
+  const s = $('inside'), W = s.clientWidth, H = 190, L = 34, R = 8, B = 24, U = 10, n = D.inside.length, w = (W - L - R) / n, Y = v => U + (H - U - B) * (1 - v / 100);
+  s.replaceChildren(); s.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  D.inside.forEach(([y, v], i) => {
+    const x = L + i * w; S(s, 'rect', { x: x + 1, y: Y(v), width: Math.max(1, w - 2), height: Y(0) - Y(v), rx: Math.min(3, w / 4), fill: v < 70 ? 'var(--gold)' : 'var(--hush)' });
+    const hit = S(s, 'rect', { x, y: U, width: w, height: H - U - B, fill: 'transparent' }); hit.addEventListener('pointermove', e => show(e, `${y}: ${v} of 100 fell inside the range`)); hit.addEventListener('pointerleave', hide);
+    if (y % (W < 560 ? 10 : 5) === 0) S(s, 'text', { x: x + w / 2, y: H - 6, 'text-anchor': 'middle' }, y);
+  });
+  S(s, 'line', { x1: L, x2: W - R, y1: Y(80), y2: Y(80), stroke: 'var(--ink)', 'stroke-dasharray': '3 4' });
+  for (const v of [0, 80]) S(s, 'text', { x: L - 6, y: Y(v) + 4, 'text-anchor': 'end' }, v);
+}
+new ResizeObserver(inside).observe($('inside'));
+
 const head = (t, cols) => t.append(el('thead', {}, el('tr', {}, ...cols.map(c => el('th', {}, c)))));
 head($('pros'), ['Mean miss, points', 'Years', 'Professionals', 'Ours', 'Mean of both', 'Nothing changes', '2027: they say', '2027: ours']);
 $('pros').append(el('tbody', {}, ...D.pros.map(p => el('tr', {}, ...p.map(c => el('td', {}, String(c)))))));
@@ -65,15 +79,20 @@ for (const t in T) {
   $('cards').append(box);
 }
 
+if (D.judged.length) {
+  head($('judged'), ['2027', 'The pace says', 'Professionals say', 'With causes, judged', '8 of 10 between', 'Why']);
+  $('judged').append(el('tbody', {}, ...D.judged.map(j => el('tr', {}, el('td', { style: `border-left:3px solid var(--${j.tier})` }, j.name), ...[j.pace, j.pros, j.mine, j.range, j.why].map((c, i) => el('td', i === 4 ? { class: 'why' } : i === 2 ? { style: 'font-weight:600' } : {}, c))))));
+} else $('judgedBox').remove();
+
 if (D.arrows) for (const h of [1, 5, 10]) {
   const box = el('div', {}, el('h3', { style: 'margin:0 0 6px;font-size:20px' }, h === 1 ? 'One year ahead' : `${h} years ahead`)), r = el('div', { class: 'rows', style: 'grid-template-columns:minmax(0,1fr) auto;font-size:15px' });
   D.arrows.filter(a => a.h === h).forEach(a => r.append(el('span', {}, `${T[a.source]} → ${T[a.target].toLowerCase()}`), el('span', { style: `font-variant-numeric:tabular-nums;${a.answer === 'yes' ? 'font-weight:600' : 'color:var(--soft)'}` }, `${a.value > 0 ? '+' : ''}${a.value.toFixed(1)} (${a.low.toFixed(1)} to ${a.high.toFixed(1)})`)));
   box.append(r); $('arrows').append(box);
 }
 
-const table = $('all'), body = el('tbody'); head(table, ['Line', 'Unit', 'Last', 'Year', '2027', '8 of 10 between', 'Mean miss', 'By']); table.append(body);
+const table = $('all'), body = el('tbody'); head(table, ['Line', 'Unit', 'Last', 'Year', '2027', '8 of 10 between', 'Mean miss', 'Note']); table.append(body);
 let tier = 'all';
-const rows = () => { const q = $('find').value.toLowerCase(); body.replaceChildren(...D.lines.filter(l => (tier === 'all' || l.tier === tier) && (l.name + l.unit).toLowerCase().includes(q)).map(l => el('tr', {}, el('td', { style: `border-left:3px solid var(--${l.tier})` }, l.years.length ? el('a', { href: '#fan', on: { click: e => { e.preventDefault(); choose(l.id); scrollTo({ top: 0, behavior: 'smooth' }); } } }, l.name) : l.name + ' *'), ...[l.unit, num(l.before), l.beforeYear, num(l.middle), `${num(l.eighty[0])} to ${num(l.eighty[1])}`, l.miss == null ? 'too short' : l.miss.toFixed(2), l.by].map(c => el('td', {}, String(c)))))); };
+const rows = () => { const q = $('find').value.toLowerCase(); body.replaceChildren(...D.lines.filter(l => (tier === 'all' || l.tier === tier) && (l.name + l.unit).toLowerCase().includes(q)).map(l => el('tr', {}, el('td', { style: `border-left:3px solid var(--${l.tier})` }, l.years.length ? el('a', { href: '#fan', on: { click: e => { e.preventDefault(); choose(l.id); scrollTo({ top: 0, behavior: 'smooth' }); } } }, l.name) : l.name + ' *'), ...[l.unit, num(l.before), l.beforeYear, num(l.middle), `${num(l.eighty[0])} to ${num(l.eighty[1])}`, l.miss == null ? 'too short' : l.miss.toFixed(2), l.note].map(c => el('td', {}, String(c)))))); };
 for (const t of ['all', 'matter', 'life', 'mind']) $('b-' + t).addEventListener('click', () => { tier = t; for (const k of ['all', 'matter', 'life', 'mind']) $('b-' + k).setAttribute('aria-pressed', k === t); rows(); });
 $('find').addEventListener('input', rows); rows();
 new ResizeObserver(fan).observe($('fan')); choose(now);

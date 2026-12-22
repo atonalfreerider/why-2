@@ -1,0 +1,16 @@
+@1600x900
+# One person in the river: the Tree, a nurse, what stays, the roads ahead, and one other way of working.
+set view=frontier wait=1
+set2 mode=why wait=7
+a film=6 cue=1.2:fly=5,closer:0.86
+b film=11 cue=0.3:person=hospital-nurse
+c film=13 cue=0.3:door=future
+d film=6 cue=0.3:choose=1
+e film=11 cue=0.2:output=made-once cue=3.5:choose=0
+#| 0.6 5.4 Everyone works somewhere on this Tree
+#| 6.8 11.6 One of them: a hospital nurse
+#| 12.2 16.6 All the money that needs this work runs through the mind.\NAlmost all of it runs on
+#| 17.6 22.6 What may come: eight hundred lives, worked out,\Neach road as broad as it is likely
+#| 23.4 29.4 The mind tries them, one after the other
+#| 30.4 35.4 What else could leave these hands?
+#| 36.4 45.6 One thing more that others can use without you:\Nsome roads now lead higher, most still do not

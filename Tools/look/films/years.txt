@@ -1,0 +1,20 @@
+@1600x900
+# The same Tree in seven years, 1900 to today, and on into what may come.
+set view=frontier wait=1
+set2 mode=why year=1900 wait=8
+a film=4
+b film=4 cue=0.1:year=1929
+c film=4 cue=0.1:year=1955
+d film=4 cue=0.1:year=1980
+e film=4 cue=0.1:year=2000
+f film=4 cue=0.1:year=2015
+g film=5 cue=0.1:year=2026
+h film=9 cue=0.1:mode=next
+#| 0.6 3.8 1900: coal, iron, railways
+#| 4.4 7.8 1929: electricity and cars
+#| 8.4 11.8 1955: oil at the root
+#| 12.4 15.8 1980: the chip
+#| 16.4 19.8 2000: the web
+#| 20.4 23.8 2015: the phone
+#| 24.4 28.6 2026: machines that think.\NEvery crown stands on what the last one built
+#| 29.6 37.4 What comes next is no line but many roads

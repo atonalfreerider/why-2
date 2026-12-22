@@ -59,13 +59,28 @@ def race(args):
     return subprocess.call([sys.executable, os.path.join(ROOT, "Tools", "look", "race", "race.py"), "--project", args.project])
 
 
+def slot(many=3):
+    """Waits for one of so many places; it is free again when the file is closed."""
+    while True:
+        for k in range(many):
+            place = open(os.path.join(CACHE, f"slot-{k}.lock"), "w")
+            try:
+                fcntl.flock(place, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                return place
+            except BlockingIOError:
+                place.close()
+        time.sleep(1)
+
+
 def build(args):
     project = os.path.abspath(args.project)
     unity = editor(project)
     os.makedirs(MIRROR, exist_ok=True)
     os.makedirs(os.path.join(CACHE, "logs"), exist_ok=True)
-    turn = open(os.path.join(CACHE, "mirror.lock"), "w")          # sessions in several worktrees share the mirror: one builds at a time
-    fcntl.flock(turn, fcntl.LOCK_EX)
+    name = os.path.basename(MIRROR.rstrip("/"))
+    own = open(os.path.join(CACHE, name + ".lock"), "w")           # sessions in several worktrees may share a mirror: one builds in it at a time
+    fcntl.flock(own, fcntl.LOCK_EX)
+    turn = slot()                                                  # and three on the machine
     keep = []
     if not os.path.isdir(os.path.join(project, "Assets", "TextMesh Pro")):
         # Git leaves the font out, so a fresh worktree or clone has none, and without it no text shows; the mirror keeps the one it has
@@ -75,7 +90,7 @@ def build(args):
     for part in ("Assets", "Packages", "ProjectSettings"):
         # the social graph (Assets/StreamingAssets) is large, private to this machine and only the Economy scene reads it
         subprocess.check_call(["rsync", "-a", "--delete", "--exclude", "StreamingAssets/", *keep, f"{project}/{part}/", f"{MIRROR}/{part}/"])
-    log = os.path.join(CACHE, "logs", "build.log")
+    log = os.path.join(CACHE, "logs", "build.log" if name == "mirror" else f"build-{name}.log")
     print(f"building {project} in {MIRROR} (log: {log}) ...", flush=True)
     began = time.time()
     subprocess.call([unity, "-batchmode", "-quit", "-projectPath", MIRROR, "-buildTarget", "Linux64",

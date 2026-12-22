@@ -1,0 +1,14 @@
+@1600x900
+# Who keeps the money, and why: the Tree, NVIDIA, what holds it, the owner.
+set view=frontier wait=1
+set2 mode=why wait=7
+a film=6 cue=0.5:lens=money
+b film=8 cue=0.3:lens=people cue=0.5:node=nvidia
+c film=11 cue=0.3:moat=tsmc
+d film=5 cue=0.2:moat=none cue=0.4:node=none
+e film=12 cue=0.3:person=giant-founder
+#| 0.6 5.4 Where does the money stay?
+#| 6.8 13.4 Not where most people work, but at a few places\Nothers cannot go round
+#| 14.4 24.4 How long would it take to push them out?\NThat is the depth of the moat
+#| 25.4 29.6 And who owns such a place
+#| 31.4 41.4 has the work of thousands running through one mind

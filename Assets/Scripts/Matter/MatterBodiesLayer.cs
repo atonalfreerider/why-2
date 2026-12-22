@@ -433,8 +433,38 @@ namespace Why.Matter
             wedges.Build(AddMesh);
             for (int i = 0; i < ends.Length; i++) ends[i] = new SpaceWedges.End();
             MoteMaterials.SetTips(tips, 0);
+            Frontier.FrontierShots.Setting("wedge", Frame);
             current = this;
         }
+
+        /// <summary>
+        /// The camera comes to one wedge: the one that opens to the blade named (the list of a film says wedge=sun). The view stays, so
+        /// everything keeps its place.
+        /// </summary>
+        void Frame(string blade)
+        {
+            Body small = bodies.Find(b => b.Shell.Key == blade && b.Now.HasValue);
+            Body large = small == null ? null : bodies.Find(b => b.Rank == small.Rank + 1 && b.Now.HasValue);
+            CameraRig rig = GraphRoot.Instance.Rig;
+            if (large == null || rig == null)
+            {
+                Debug.LogError($"[Why] no wedge opens to '{blade}' in this view");
+                return;
+            }
+
+            CameraPose pose = rig.Pose;
+            Vector3 a = large.Place.position, b = small.Place.position;
+            // both bodies whole, and the way between them across two thirds of the picture
+            Vector2 sa = rig.Cam.WorldToScreenPoint(a), sb = rig.Cam.WorldToScreenPoint(b);
+            float ra = large.Drawn * rig.PixelsPerUnit(a), rb = small.Drawn * rig.PixelsPerUnit(b);
+            float wide = Mathf.Abs(sa.x - sb.x) + ra + rb, high = Mathf.Abs(sa.y - sb.y) + ra + rb;
+            float closer = Mathf.Clamp(Mathf.Max(wide / (0.62f * Screen.width), high / (0.55f * Screen.height)), 0.22f, 1);
+            pose.Target = Vector3.Lerp(a, b, 0.5f);
+            pose.Distance *= closer;
+            rig.FlyTo(pose, FrameSeconds);
+        }
+
+        const float FrameSeconds = 1.8f;
 
         /// <summary>How each body takes the light and moves.</summary>
         static void Dress(Body body)

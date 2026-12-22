@@ -358,11 +358,11 @@ namespace Why.Matter
                 BladeForm.Stretch(SpaceLaw.Now, shell.Size, ends, out double from, out double full);
                 if (full <= from) continue;
                 Vector2 foot = On((float)SpaceLaw.Now.ArcAt(from));
-                bool event_ = false;
-                for (int i = 0; i < epochArcs.Length && !event_; i++) event_ = (On(epochArcs[i]) - foot).sqrMagnitude < near * near;
+                bool met = false;
+                for (int i = 0; i < epochArcs.Length && !met; i++) met = (On(epochArcs[i]) - foot).sqrMagnitude < near * near;
                 IReadOnlyList<Causes.TurningPoint> points = Causes.CausesLayer.Current != null ? Causes.CausesLayer.Current.Web?.Points : null;
-                for (int i = 0; points != null && i < points.Count && !event_; i++) event_ = (On(points[i].Arc) - foot).sqrMagnitude < near * near;
-                if (!event_) into.Add(foot);
+                for (int i = 0; points != null && i < points.Count && !met; i++) met = (On(points[i].Arc) - foot).sqrMagnitude < near * near;
+                if (!met) into.Add(foot);
             }
         }
 

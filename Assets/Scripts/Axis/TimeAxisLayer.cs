@@ -403,7 +403,8 @@ namespace Why.Axis
                 }
             }
 
-            if (settle < 0) settle = Settle;
+            // the words are given once the view rests
+            settle = Settle;
             verify = false;
 
             tickMesh.Apply();

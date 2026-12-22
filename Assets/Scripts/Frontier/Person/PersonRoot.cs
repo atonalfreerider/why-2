@@ -402,7 +402,7 @@ namespace Why.Frontier
         }
 
         /// <summary>The nearer one comes the more this is 1: the body gives way to one's own hands. Whoever stands dry has none in the water.</summary>
-        public static float Hands => PersonState.Self != null && PersonState.Self.Owns ? 0 : Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.30f, 0.85f, Near)) * (1 - Two);
+        public static float Hands => PersonState.Self != null && PersonState.Self.Owns ? 0 : Mathf.SmoothStep(0, 1, Mathf.InverseLerp(1.10f, 1.65f, Near)) * (1 - Two);
 
         /// <summary>The middle of the sky of those who are seen, metres to the right, and half of the breadth that is seen of it from the ground.</summary>
         public static float SkyAt { get; private set; }
@@ -446,18 +446,18 @@ namespace Why.Frontier
 
         static readonly Look[] wide =
         {
-            new Look(0.54f, 0.64f, 0.83f, 3.84f, 10.6f, -23), new Look(0.13f, 0.17f, 0.85f, 1.26f, 14.5f, 0), new Look(0.32f, 0.03f, 0.505f, 0.41f, 52.7f, 13.2f),
+            new Look(0.54f, 0.43f, 0.83f, 4.15f, 15, -26), new Look(0.10f, 0.30f, 0.55f, 1.9f, 27, -8), new Look(0.32f, 0.03f, 0.505f, 0.41f, 52.7f, 13.2f),
             new Look(0, 0, 1.72f, 4.8f, 35, 0), new Look(3.45f, 3.32f, -0.37f, 9.13f, -7, -1.1f), new Look(0.30f, 0.62f, 1.25f, 4.3f, 9, -58), new Look(0.45f, 0.67f, 0, 5.63f, 12, 0)
         };
 
         static readonly Look[] tall =
         {
-            new Look(0.18f, 0.26f, 0.86f, 5.56f, 22, -13.6f), new Look(0.13f, 0.22f, 0.85f, 1.9f, 20, 0), new Look(0.32f, 0.03f, 0.54f, 0.55f, 52.7f, 13.2f),
+            new Look(0.18f, 0.30f, 0.86f, 5.56f, 24, -15), new Look(0.10f, 0.20f, 0.60f, 2.7f, 27, -8), new Look(0.32f, 0.03f, 0.54f, 0.55f, 52.7f, 13.2f),
             new Look(0, -0.33f, 1.49f, 6.9f, 35, 0), new Look(1.0f, 2.55f, -0.37f, 13.2f, -5, -1.1f), new Look(0.24f, 0.30f, 1.14f, 6.2f, 12, -46), new Look(0.0f, 0.6f, 0, 7.5f, 14, 0)
         };
 
-        /// <summary>How far they have lain down beside the river, 0 to 1; whoever owns sleeps where they stand.</summary>
-        static float Sleeps => PersonCast.Now == null || PersonState.Self == null || PersonState.Self.Owns ? 0 : Mathf.SmoothStep(0, 1, PersonCast.Now.Two[0].Asleep);
+        /// <summary>How far they have lain down where they stood, 0 to 1; their river lies down with them.</summary>
+        static float Sleeps => PersonCast.Now == null || PersonState.Self == null ? 0 : Mathf.SmoothStep(0, 1, PersonCast.Now.Two[0].Asleep);
 
         /// <summary>A screen longer than those these views were made for shows more above and below, not less at the sides.</summary>
         static float Longer => Upright ? Mathf.Max(1, 0.5625f / GraphRoot.Instance.Rig.Cam.aspect) : 1;
@@ -520,21 +520,13 @@ namespace Why.Frontier
             else
             {
                 PersonSelf s = PersonState.Self;
-                float broad = PersonLaw.Breadth(s?.Flows ?? 1e6), dry = s != null && s.Owns ? -(broad / 2 + 0.5f) : 0, large = Mathf.InverseLerp(1.2f, 4.1f, broad);
+                float broad = PersonLaw.Breadth(s?.Flows ?? 1e6), large = Mathf.InverseLerp(1.2f, 4.1f, broad);
                 switch (door)
                 {
                     case Lens.Power:
                         l = of[3];
                         l.Distance += 0.55f * Mathf.Max(0, broad - 2.4f);
-                        if (Upright && s != null && s.Owns)
-                        {
-                            // on a tall screen the river alone fills the breadth: from further off and to the side whoever owns stands in the picture with it, and whoever pays;
-                            // they, and the ring over them, have the room between the words at the head and the lines for the thumb
-                            float off = Mathf.InverseLerp(0.98f, 2.57f, -dry), z = Mathf.Lerp(1.45f, 1.3f, off), body = PersonLaw.Points(s.Keeps) >= 60 ? 3.2f : 1.72f;
-                            float far = Mathf.Max(Longer * Mathf.Lerp(8.8f, 10.8f, off), body / (0.8284f * Mathf.Max(0.2f, 1 - 970 / High)) + 1.1f);
-                            l = new Look(dry + 0.2723f * GraphRoot.Instance.Rig.Cam.aspect * (far - 1.25f), Feet(far, z, 30), z, far / Longer, 30, 0);
-                        }
-                        else if (Upright) l.At.x += (0.85f + Mathf.Max(0, broad / 2 - 0.83f)) * Sleeps;
+                        if (Upright && s != null && s.Owns) l.Distance += 1.5f * large;
                         // the owner of a giant has a ring over them as broad as a room: all of it is in the picture
                         else if (s != null && s.Owns) l.At.x -= 0.55f * large;
                         break;
@@ -542,31 +534,20 @@ namespace Why.Frontier
                         l = of[4];
                         float c = Climb, up = Mathf.Clamp01(c);
                         if (c > 0) l = Look.Mix(l, new Look(Upright ? 0.9f : 1.75f, PersonLaw.Height(100 * Mathf.Pow(10, c)) + 0.12f, 0, Upright ? 7.4f : 4.6f, -3, -1.1f), up);
-                        l.At.x += 0.8f * dry + (Upright ? 0 : 1.1f * Sleeps);
-                        SkyAt = of[4].At.x + 0.8f * dry + (Upright ? 0 : 1.1f * Sleeps);
+                        SkyAt = of[4].At.x;
                         break;
                     case Lens.Future:
                         l = of[5];
-                        // whoever sleeps lies nearer to the eye than they stand: from further off nothing of them is under the doors
-                        if (!Upright) l = Look.Mix(l, new Look(0.50f, 0.42f, 1.15f, 4.6f, 9, -58), Sleeps);
-                        l.At.x += 0.8f * dry;
                         l.Distance += 0.35f * Mathf.Max(0, broad - 2);
                         break;
                     default:
                         Look first = of[0], over = of[1];
                         first.Distance += Upright ? 1.2f * Mathf.Max(0, broad - 1.75f) : 0.30f * Mathf.Max(0, broad - 2);
-                        if (s != null && s.Owns)
-                        {
-                            // whoever stands dry beside it stands at the left of the picture, and what they own is before them; on a tall screen it is just as broad as the two
-                            float edge = dry - Mathf.Lerp(0.45f, 0.86f, large);
-                            first = Upright ? new Look(0.5f * (edge + 0.40f), Mathf.Lerp(-0.02f, 0.53f, large), 0.83f, Mathf.Max(6.2f, 2.35f * (0.40f - edge)), 20, -13.6f)
-                                : new Look(dry + Mathf.Lerp(0.80f, 1.62f, large), Mathf.Lerp(0.64f, 0.82f, large), Mathf.Lerp(0.83f, 1.3f, large), Mathf.Lerp(3.9f, 5.7f, large), 10.6f, -23);
-                            over = Upright ? new Look(dry + 0.5f * Mathf.Min(-dry, 1.7f) - Mathf.Lerp(0.06f, 0.13f, Mathf.InverseLerp(1, 1.7f, -dry)), Mathf.Lerp(0.15f, 0.36f, large), 0.5f, first.Distance * Mathf.Lerp(0.67f, 0.92f, large), 17, -14)
-                                : new Look(dry + Mathf.Lerp(0.55f, 1.12f, large), 0.28f, Mathf.Lerp(0.55f, 1.4f, large), Mathf.Lerp(2.1f, 4.4f, large), 14, -14);
-                        }
-
-                        // on a tall screen whoever sleeps beside the river must be moved into the picture
-                        else if (Upright) first.At.x += (0.76f + Mathf.Max(0, broad / 2 - 0.83f)) * Sleeps;
+                        // whoever owns has the ring of blades before them: a little more of the room ahead
+                        if (s != null && s.Owns && !Upright) first.At.z += 0.3f * large;
+                        // whoever sleeps lies on the ground, and their river with them
+                        first.At.y -= 0.6f * Sleeps;
+                        first.At.z -= 0.45f * Sleeps;
 
                         l = Near <= 1 ? Look.Mix(first, over, Near) : Look.Mix(over, of[2], Near - 1);
                         break;

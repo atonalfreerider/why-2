@@ -199,26 +199,26 @@ namespace Why.Frontier
 
         static readonly string[] Lines =
         {
-            Say("Money runs through every hand.", "The harder to replace,\nthe more stays."), Say("What a hand holds, stays.", "The rest runs on and pays everyone else."),
+            Say("Money runs through every mind.", "The harder to replace,\nthe more stays."), Say("What a mind holds, stays.", "The rest runs on and pays everyone else."),
             Say("Pull the bank, the fingers or the night.", "See what stays."), Say("Each step up, ten times the followers.", "Who stops, sinks."),
             Say("Each grain is a way their life could go.", "Where they are many, it is likely.")
         };
 
         // on a tall screen both halves of the first sentence have room in one line
-        static readonly string Broadly = Say("Money runs through every hand.", "The harder to replace, the more stays.");
+        static readonly string Broadly = Say("Money runs through every mind.", "The harder to replace, the more stays.");
 
         static string First => PersonRoot.Upright ? Broadly : Lines[0];
 
-        static readonly string Mine = Say("Each grain is a way your life could go.", "Where they are many, it is likely."), Either = Say("Each grain is a way a life could go.", "Where they are many, it is likely."), Night = Say("Asleep, hands hold nothing.", "Only what they own goes on."), Dry = Say("What is owned catches by itself.", "It pays while they sleep."), Choose = Say("Up: more money runs past.", "To the right: harder to replace."), Whom = Say("Beside whom?", "To the right: harder to replace."),
-            Firm = Say("Everyone here catches with two hands.", "One owns a slice of every catch."), Beside = Say("The same day, two rivers.", "What each hand holds, stays."), Slice = Say("One catches with two hands.", "One owns a slice of everyone's catch.");
+        static readonly string Mine = Say("Each grain is a way your life could go.", "Where they are many, it is likely."), Either = Say("Each grain is a way a life could go.", "Where they are many, it is likely."), Night = Say("Asleep, the mind holds nothing.", "Only what they own goes on."), Dry = Say("What is owned catches by itself.", "It pays while they sleep."), Choose = Say("Up: more money runs past.", "To the right: harder to replace."), Whom = Say("Beside whom?", "To the right: harder to replace."),
+            Firm = Say("Everyone here works with one mind.", "One owns a slice of what they all do."), Beside = Say("The same day, two rivers.", "What each mind holds, stays."), Slice = Say("One works with one mind.", "One owns a slice of what others do.");
 
-        static readonly string[] Much = { "Who stands here?", "What stays in the hand?", "Why does so much stay?", "Who sees them?", "What may come?" },
-            Little = { "Who stands here?", "What stays in the hand?", "Why does so little stay?", "Who sees them?", "What may come?" },
-            MuchMine = { "Who stands here?", "What stays in your hand?", "Why does so much stay?", "Who sees you?", "What may come?" },
-            LittleMine = { "Who stands here?", "What stays in your hand?", "Why does so little stay?", "Who sees you?", "What may come?" },
-            Both = { "Who stands here?", "What stays in the hand?", "Why does one keep more?", "Who sees them?", "What may come?" },
-            Nights = { "Who sleeps here?", "What stays in the hand?", "What stays at night?", "Who sees them?", "What may come?" },
-            NightsMine = { "Who sleeps here?", "What stays in your hand?", "What stays at night?", "Who sees you?", "What may come?" };
+        static readonly string[] Much = { "Who stands here?", "What stays in the mind?", "Why does so much stay?", "Who sees them?", "What may come?" },
+            Little = { "Who stands here?", "What stays in the mind?", "Why does so little stay?", "Who sees them?", "What may come?" },
+            MuchMine = { "Who stands here?", "What stays in your mind?", "Why does so much stay?", "Who sees you?", "What may come?" },
+            LittleMine = { "Who stands here?", "What stays in your mind?", "Why does so little stay?", "Who sees you?", "What may come?" },
+            Both = { "Who stands here?", "What stays in the mind?", "Why does one keep more?", "Who sees them?", "What may come?" },
+            Nights = { "Who sleeps here?", "What stays in the mind?", "What stays at night?", "Who sees them?", "What may come?" },
+            NightsMine = { "Who sleeps here?", "What stays in your mind?", "What stays at night?", "Who sees you?", "What may come?" };
 
         static readonly (string word, Color color, bool loose)[] Key =
         {
@@ -423,7 +423,7 @@ namespace Why.Frontier
             whoText = Wrapped(NameOf(s), tall ? 17 : 28) + (s.Own != null ? Small + Wrapped(DoesWhat(s), tall ? 20 : 34) : "");
             string sum = $"\u2248{Dollars(s.Keeps)} a year";
             stayText = s.Asleep && !s.Owns
-                ? Stays(s) + Small + (s.Does[net.Out("capital").Index] ? $"savings bring {Nightly(s.Saved * 0.067 / 365)} a night" : "until the hands are back")
+                ? Stays(s) + Small + (s.Does[net.Out("capital").Index] ? $"savings bring {Nightly(s.Saved * 0.067 / 365)} a night" : "until they wake")
                 : Stays(s) + "\n<size=84%>" + MoatOf(s, tall ? 24 : 30) + "\n" + sum;
             stayWide = Broad(stayText, 17 * size);
             stayHigh = High(stayText, 17 * size);
@@ -717,8 +717,9 @@ namespace Why.Frontier
 
             Who(s, cast, words && (first || ahead && !owns) && !tall && !asleep && !far, high);
             Stay(s, words && (first || power || inside), first, power, far, tall, asleep, bankAt, power ? PersonRoot.Spot(under, top + stayHigh / 2) : inside && !tall && cast != null ? Hand(cast, owns) : default);
-            Put(thing, words && first && owns && s.Work.id != "giant-founder" && !aside, s.You ? "What you own" : "What they own", Below(PersonRiver.Catch, 0.24f, 118), Vector2.zero);
-            Put(two[0].Run, words && first && !tall && !owns, runText, PersonRoot.Within(new Vector3(-(bankAt + 0.34f), 0, -0.2f), runWide, 0.5f), Vector2.zero);
+            Put(thing, words && first && owns && s.Work.id != "giant-founder" && !aside && cast?.Two[0].Self != null, s.You ? "What you own" : "What they own", cast?.Two[0].Self != null ? Below(cast.Two[0].Ring, cast.Two[0].RingRadius + 0.06f, 118) : default, Vector2.zero);
+            // what runs on stands where the river comes out behind the head
+            Put(two[0].Run, words && first && !tall && !owns, runText, PersonRoot.Within(new Vector3(-(0.3f * wide + 0.42f), (cast?.Two[0].Self != null ? cast.Two[0].Head.y : 0.69f) - 0.33f, -0.75f), runWide, 0.5f), Vector2.zero);
             Vector3 crown = PersonRoot.Crown() != null && ChainGpu.Now != null ? PersonRoot.OnStage(ChainGpu.Now.At[PersonRoot.Crown().Index]) : PersonRiverLayer.Dark;
             // on a tall screen the path over the picture names it as well: what they put out goes first
             two[0].Crown.Priority = tall ? 5.5f : 6;
@@ -887,8 +888,8 @@ namespace Why.Frontier
         Vector3 Hand(PersonCast cast, bool owns)
         {
             bool cup = cast.Moat.Stands(0);
-            Vector3 at = owns ? cast.Two[0].Shift + PersonRiver.Catch : cup ? cast.Moat.Rim(0, 1) : cast.Mine.On > 0.5f ? cast.Mine.Out(1, new Vector3(0, -0.006f, -0.082f)) : cast.Two[0].Up.At(PersonJoint.RightWrist);
-            float broad = cup ? cast.Moat.Breadth(0, owns ? 0 : 1) : owns ? PersonWheel.Radius : 0.045f;
+            Vector3 at = owns ? cast.Two[0].Ring : cup ? cast.Moat.Rim(0, 1) : cast.Mine.On > 0.5f ? cast.Mine.Out(1, new Vector3(0, -0.006f, -0.082f)) : cast.Two[0].Up.At(PersonJoint.RightWrist);
+            float broad = cup ? cast.Moat.Breadth(0, owns ? 0 : 1) : owns ? cast.Two[0].RingRadius : 0.045f;
             Vector2 p = PersonRoot.Seen(at);
             return PersonRoot.Spot(Mathf.Min(p.x + broad * PersonRoot.PixelsPerMetre(at) / LabelSystem.UiScale + 20, PersonRoot.Width - stayWide - 24), p.y);
         }
@@ -910,7 +911,7 @@ namespace Why.Frontier
             Side(l, power && !(tall && s.Owns) ? TextAlignmentOptions.Right : TextAlignmentOptions.Left);
             Vector3 at = power ? column : tall ? PersonRoot.Aside > 0.5f ? PersonRoot.Spot(24, 612) : PersonRoot.Spot(s.Owns ? 304 : first ? Mathf.Min(PersonRoot.Seen(new Vector3(bankAt + 0.16f, 0, 0.05f)).x, PersonRoot.Width - stayWide - 20) : 84, Foot - stayHigh / 2)
                 : far && first ? PersonRoot.Spot(24, 330) : !first ? PersonRoot.Aside > 0.5f || far ? PersonRoot.Spot(24, 340 + pastHigh / 2 + 20 + stayHigh / 2) : column
-                : asleep ? new Vector3(bankAt + 0.36f, 0.56f, 0.40f) : PersonRoot.Within(new Vector3(bankAt + 0.16f, 0, 0.05f), stayWide);
+                : asleep ? new Vector3(bankAt * 0.45f + 0.55f, -0.50f, 0.20f) : PersonRoot.Within(new Vector3(bankAt + 0.16f, 0, 0.05f), stayWide);
             Put(l, on, stayText, at, Vector2.zero);
         }
 

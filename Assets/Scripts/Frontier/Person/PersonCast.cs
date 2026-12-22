@@ -33,8 +33,16 @@ namespace Why.Frontier
             /// <summary>Where they stand on the ground of both: the middle of their river, metres to the right, and toward the viewer.</summary>
             public Vector3 Shift;
 
-            /// <summary>Whoever owns stands dry on a bank: the left one (-1), or the right one when they stand beside somebody.</summary>
+            /// <summary>Which side whoever owns lies down to: the left one (-1), or the right one when they stand beside somebody.</summary>
             public float Bank = -1;
+
+            /// <summary>The middle of their head, on the stage, standing or lying: their river runs through it.</summary>
+            public Vector3 Head => Vector3.Lerp(Up.At(PersonJoint.Head), Down.At(PersonJoint.Head), Mathf.SmoothStep(0, 1, Asleep));
+
+            /// <summary>The middle of the ring of blades round their river, if they own something, and its radius.</summary>
+            public Vector3 Ring => PersonRiver.Ring(Head, PersonLaw.Breadth(Self.Flows));
+
+            public float RingRadius => PersonRiver.RingRadius(PersonLaw.Breadth(Self.Flows));
 
             /// <summary>How far they have lain down, 0 to 1; how far a hand is lifted to send something off; how much of them is there.</summary>
             public float Asleep, Sends, There;
@@ -57,7 +65,7 @@ namespace Why.Frontier
         /// <summary>The cups of scales at the wrists: what keeps others from this place.</summary>
         public PersonMoat Moat { get; private set; }
 
-        /// <summary>What somebody owns stands in the river in their place: for each of the two.</summary>
+        /// <summary>What somebody owns stands round their river, a ring of blades: for each of the two.</summary>
         readonly PersonWheel[] wheels = new PersonWheel[2];
 
         PersonFigure child;
@@ -65,7 +73,7 @@ namespace Why.Frontier
         /// <summary>Those the river rises from; those who could stand in this place as well and wait for it; those who work for an owner.</summary>
         readonly PersonFigure[] payers = new PersonFigure[Payers], waiting = new PersonFigure[Waiting], working = new PersonFigure[Working];
 
-        /// <summary>Where those who work stand in their owner's river: across (a part of its breadth) and along, metres; the strands run round them.</summary>
+        /// <summary>Where those who work stand in their owner's river: across and along, metres, how much of them is there, how high their head is; the river runs through it.</summary>
         public readonly Vector4[] Rocks = new Vector4[32];
 
         readonly float[] acrossWork = new float[Working], alongWork = new float[Working], yawWork = new float[Working];
@@ -112,9 +120,8 @@ namespace Why.Frontier
                 for (int k = 0; k < many && n < most; k++, n++)
                 {
                     working[n] = Someone("Working", 60 + n, PersonPose.Work0 + n % 4);
-                    working[n].Wet = true;
                     acrossWork[n] = ((k + 0.5f + 0.30f * (row % 2) - 0.15f) / many - 0.5f) * 0.94f;
-                    alongWork[n] = (row == 0 ? 1.6f : row == 1 ? 3.3f : row == 2 ? 5.3f : 7.6f) + 0.26f * PersonLaw.Bell(PersonLaw.Chance(n, 71));
+                    alongWork[n] = (row == 0 ? 2.6f : row == 1 ? 4.0f : row == 2 ? 5.8f : 8.0f) + 0.26f * PersonLaw.Bell(PersonLaw.Chance(n, 71));
                     yawWork[n] = 28 * PersonLaw.Chance(n, 72) - 14;
                 }
             }
@@ -267,9 +274,9 @@ namespace Why.Frontier
             up.Pose[3] = (int)(s.Owns ? PersonPose.Own : o.Sends > 0 ? PersonPose.Send : PersonPose.Stand);
             up.Mix = new Vector4((1 - shut) * (1 - narrow) * wade, shut * (1 - narrow) * wade, narrow * wade, 1 - wade);
             o.Bank = which == 1 ? 1 : -1;
-            up.Place = o.Shift + (s.Owns ? new Vector3(o.Bank * (broad / 2 + 0.50f), -PersonLaw.Belt, 0.30f) : new Vector3(0, -PersonLaw.Belt, 0));
-            up.Yaw = s.Owns ? -26 * o.Bank : 0;
-            up.Wet = !s.Owns;
+            up.Place = o.Shift + new Vector3(0, -PersonLaw.Belt, 0);
+            up.Yaw = 0;
+            up.Wet = false;
             Vector2 r = PersonLaw.Heart(o.Keeps, PersonState.Net.GoldFrom);
             up.Pool = down.Pool = r.x;
             up.Inner = down.Inner = PersonRoot.Came(2.5f, 3.2f);
@@ -280,25 +287,18 @@ namespace Why.Frontier
             up.Light = down.Light = 1.12f * PersonRoot.Ground;
             up.Shown = up.Here > 0;
             down.Shown = down.Here > 0;
-            // they lie on the bank, head toward the water and one arm at its edge, further up where the handles are; between two rivers there is room only along it
-            bool tall = PersonRoot.Upright && !s.Owns;
-            float between = s.Owns ? 0 : which == 0 ? Mathf.SmoothStep(0, 1, PersonRoot.Two) : tall ? 1 : 0, side = s.Owns ? o.Bank : 1;
-            down.Yaw = Mathf.Lerp(side < 0 ? -10 : tall ? 22 : 8, 78, between);
-            down.Place = o.Shift + Lies(new Vector3(side * (broad / 2 + Mathf.Lerp(tall ? 0.66f : 0.80f, 0.39f, between)), -0.02f, 0.40f + 0.75f * PersonRoot.Door(Lens.Power)), down.Yaw);
+            // they lie down where they stood, the head in the middle of the river, across it; beside somebody along it, the head ahead
+            down.Yaw = Mathf.Lerp(o.Bank < 0 ? -12 : 12, 84, Mathf.SmoothStep(0, 1, PersonRoot.Two));
+            down.Place = o.Shift + new Vector3(0, -PersonLaw.Belt, 0);
+            Vector3 head = down.Own(PersonJoint.Head);
+            down.Place -= Quaternion.Euler(0, down.Yaw, 0) * new Vector3(head.x, 0, head.z);
             down.Wet = false;
         }
 
-        /// <summary>The place of the sleeping pose so that its middle lies here: it was made with the hip off its own origin.</summary>
-        static Vector3 Lies(Vector3 middle, float yaw)
-        {
-            float a = yaw * Mathf.Deg2Rad, c = Mathf.Cos(a), s = Mathf.Sin(a);
-            return middle + new Vector3(0.090f * c + 0.282f * s, 0, -0.090f * s + 0.282f * c);
-        }
-
-        /// <summary>Metres by which the light in a chest is drawn nearer to the eye than it is: it shines through an arm that is before it, too.</summary>
+        /// <summary>Metres by which the light in a head is drawn nearer to the eye than it is: it shines through what is before it, too.</summary>
         const float Through = 0.34f;
 
-        /// <summary>What stays: the light in the chest, and the same light in the hollow of each hand, for half of it. Round the belt the water lifts a ring.</summary>
+        /// <summary>What stays: the light in the mind, and the same light in the hollow of each hand, for half of it.</summary>
         void Kept(One o)
         {
             Vector2 r = PersonLaw.Heart(o.Keeps, PersonState.Net.GoldFrom);
@@ -313,33 +313,27 @@ namespace Why.Frontier
                     Light(PersonGlow.Palm, Mine.Palm(h) + n * 0.016f, lies, new Color(n.x, n.y, n.z), on * up * mine, 0.05f, 0, 7 + h);
                 }
 
-                // where a strand meets a finger there is a drop of light
+                // where a strand goes out at a finger there is a drop of light
                 PersonRiver river = PersonRiverLayer.Now?.Own;
                 for (int i = 0; river != null && i < PersonLaw.Strands; i++)
                 {
                     float k = river.Stays(i, out Vector3 tip);
-                    if (k > 0.02f) Light(PersonGlow.Shine, tip + new Vector3(0, PersonRiver.Over, 0), 0.011f, kept, 0.40f * k * on * up * mine, 0.02f, 0, i);
+                    if (k > 0.02f) Light(PersonGlow.Shine, tip, 0.011f, kept, 0.40f * k * on * up * mine, 0.02f, 0, i);
                 }
 
                 on *= 1 - mine;
             }
 
-            if (up > 0.01f) Light(PersonGlow.Pool, o.Up.At(PersonJoint.Heart), r.x * breath, default, on * up, Through, r.y / Mathf.Max(1e-4f, r.x), 5);
-            if (down > 0.01f) Light(PersonGlow.Pool, o.Down.At(PersonJoint.Heart), r.x * breath, default, on * down, 0.17f, r.y / Mathf.Max(1e-4f, r.x), 5);
-            if (o.Self.Owns || up <= 0.01f) return;
-            float half = PersonLaw.Pool(System.Math.Min(o.Keeps, PersonLaw.BodyHolds) / 2) * 0.36f, body = 1 - mine;
+            if (up > 0.01f) Light(PersonGlow.Pool, o.Up.At(PersonJoint.Head), r.x * breath, default, on * up * 0.42f, Through, r.y / Mathf.Max(1e-4f, r.x), 5);
+            if (down > 0.01f) Light(PersonGlow.Pool, o.Down.At(PersonJoint.Head), r.x * breath, default, on * down * 0.42f, 0.17f, r.y / Mathf.Max(1e-4f, r.x), 5);
+            if (up <= 0.01f) return;
+            float half = PersonLaw.Pool(System.Math.Min(o.Keeps, PersonLaw.BodyHolds) / 2) * 0.36f;
             for (int h = 0; h < 2; h++)
             {
                 Vector3 palm = o.Up.At(h == 0 ? PersonJoint.LeftPalm : PersonJoint.RightPalm), n = o.Up.Way(h == 0 ? PersonJoint.LeftNormal : PersonJoint.RightNormal);
                 Light(PersonGlow.Palm, palm + n * 0.012f, half, new Color(n.x, n.y, n.z), on * up * 0.9f, 0.03f, 0, 7 + h);
-            }
-
-            // rings run out from where the body stands in the water
-            Color wet = GraphStyle.Life * 0.45f + GraphStyle.Humans * 0.55f;
-            for (int k = 0; k < 2; k++)
-            {
-                float t = Mathf.Repeat(FlowClock.Wrapped / 4.8f + 0.5f * k, 1), d = Mathf.Lerp(0.020f, 0.105f, t);
-                Light(PersonGlow.Wave, o.Shift + new Vector3(0, 0.004f, 0), (0.172f + d) / 0.93f, wet, 0.42f * o.There * up * body * Mathf.Sin(Mathf.PI * t), 0, 0, (0.125f + d) / (0.172f + d));
+                float come = 0.65f + 0.35f * Mathf.Sin(FlowClock.Wrapped * Mathf.PI * 1.25f + h * 2.1f);
+                if (o.Keeps > 0) Light(PersonGlow.Point, palm + n * 0.02f, 0.085f, kept, 0.75f * on * up * come, 0.05f, 0, h);
             }
         }
 
@@ -358,7 +352,7 @@ namespace Why.Frontier
             for (int w = 0; w < 2; w++)
             {
                 One o = Two[w];
-                if (o.Self == null || o.There <= 0.01f || !o.Self.Owns || o.Self.Work.id == "giant-founder") wheels[w].Stand(default, 0, 0);
+                if (o.Self == null || o.There <= 0.01f || !o.Self.Owns) wheels[w].Stand(default, 0, 0, null, null);
                 if (o.Self == null || o.There <= 0.01f) continue;
                 PersonSelf s = o.Self;
                 float broad = PersonLaw.Breadth(s.Flows), there = o.There;
@@ -368,7 +362,7 @@ namespace Why.Frontier
                 float want = Mathf.Max(w == 0 ? power : 0, PersonRoot.Two * room) * there;
                 if (w == line && want > 0.01f && s.Work.Person && !s.Owns) Wait(o, broad, want, dt);
                 if (s.Work.id == "giant-founder") Work(o, broad, there);
-                else if (s.Owns) Catches(o, wheels[w], there);
+                if (s.Owns) Catches(o, wheels[w], w == 0 ? PersonRiverLayer.Now?.Own : PersonRiverLayer.Now?.Other, there);
             }
 
             if (Mine.On > 0.01f && Two[0].Self != null && Two[0].Self.Work.id != "giant-founder" && !PersonRoot.Upright)
@@ -409,12 +403,12 @@ namespace Why.Frontier
                 x = i == 5 ? Mathf.Lerp(0, x, many) : x;
                 PersonFigure f = payers[i];
                 f.Shown = true;
-                f.Size = Mathf.Lerp(0.84f, 0.67f + 0.16f * PersonLaw.Chance(i, 81), many) / PersonLaw.Tall;
-                f.Place = o.Shift + new Vector3(x, -0.02f, far + many * (0.24f * (i % 2) + 0.16f * PersonLaw.Chance(i, 82)));
+                f.Size = PersonRiver.PayerSize(i, many);
+                f.Place = o.Shift + new Vector3(x, -PersonLaw.Belt, far + many * (0.10f * (i % 2) + 0.08f * PersonLaw.Chance(i, 82)));
                 f.Yaw = 180 + 80 * PersonLaw.Chance(i, 83) - 40;
                 f.Light = 0.62f * on;
                 f.Here = here;
-                Vector3 breast = f.Place + new Vector3(0, 0.52f * f.Size * PersonLaw.Tall / 0.84f, -0.05f);
+                Vector3 breast = f.At(PersonJoint.Head) + new Vector3(0, 0, -0.05f);
                 if (ways == null || o.Self.Asleep) continue;
                 if (i == 5) ways.Way(hand, hand + new Vector3(0.10f, 0.36f, 0.60f), new Vector3(breast.x + 0.18f, breast.y + 0.42f, far - 1.1f), breast, care, 0.85f * on * (1 - machine), 0.0021f, 0.3f);
                 ways.Way(k, k + new Vector3((x - 0.60f) * 0.35f, 0.16f, 0.55f), new Vector3(breast.x, breast.y + 0.12f, far - 0.7f), breast, care, 0.75f * on * machine, 0.0018f, PersonLaw.Chance(i, 84));
@@ -462,10 +456,10 @@ namespace Why.Frontier
             }
         }
 
-        /// <summary>Those who work in an owner's river: from every pair of hands a thin way of gold runs to one heart.</summary>
+        /// <summary>Those who work in an owner's river, which runs through every head of theirs: from every pair of hands a thin way of gold runs to one mind.</summary>
         void Work(One o, float broad, float on)
         {
-            Vector3 heart = o.Body.At(PersonJoint.Heart);
+            Vector3 mind = o.Head;
             PersonThreads ways = PersonThreads.Now;
             float come = PersonRoot.Came(2.6f, 4.2f) * 1.05f, ahead = PersonRoot.Door(Lens.Future), power = PersonRoot.Door(Lens.Power);
             for (int i = 0; i < Working; i++)
@@ -473,12 +467,14 @@ namespace Why.Frontier
                 PersonFigure f = working[i];
                 if (f == null) continue;
                 // where the river rises from the one who pays, nobody stands behind that place
-                float z = alongWork[i], light = Mathf.Lerp(0.62f, 0.16f, ahead) * Mathf.Pow(0.90f, z - 1.6f), stays = 1 - power * Mathf.SmoothStep(0, 1, Mathf.InverseLerp(2.1f, 2.8f, z));
-                Rocks[i] = new Vector4(acrossWork[i] * broad, z, Mathf.Max(0.002f, 0.24f * stays), 0);
+                float z = alongWork[i], light = Mathf.Lerp(0.62f, 0.16f, ahead) * Mathf.Pow(0.90f, z - 2.6f), stays = 1 - power * Mathf.SmoothStep(0, 1, Mathf.InverseLerp(2.7f, 3.4f, z));
+                Rocks[i] = default;
                 f.Shown = stays > 0.01f;
                 if (!f.Shown) continue;
                 f.Size = 1 + 0.04f * Mathf.Sin(i * 1.9f);
                 f.Place = o.Shift + new Vector3(acrossWork[i] * broad, -PersonLaw.Belt, z);
+                Vector3 their = f.At(PersonJoint.Head);
+                Rocks[i] = new Vector4(their.x, their.z, on * stays, their.y);
                 f.Yaw = yawWork[i];
                 f.Light = light;
                 f.Here = on * stays;
@@ -486,21 +482,20 @@ namespace Why.Frontier
                 f.Inner = 0.5f;
                 Light(PersonGlow.Pool, f.At(PersonJoint.Heart), PersonLaw.Pool(42000), default, 0.75f * light * on * stays, Through, 0, i);
                 Vector3 h = 0.5f * (f.At(PersonJoint.LeftPalm) + f.At(PersonJoint.RightPalm));
-                ways?.Way(h, h + new Vector3(0, 0.42f, 0.05f), new Vector3(Mathf.Lerp(h.x, heart.x, 0.66f), 0.55f + 0.03f * z, 0.7f + 0.28f * z), heart, FrontierLaw.Capital, 0.55f * on * stays * (1 - 0.5f * ahead), 0.0017f, PersonLaw.Chance(i, 85), come);
+                ways?.Way(h, h + new Vector3(0, 0.42f, 0.05f), new Vector3(Mathf.Lerp(h.x, mind.x, 0.66f), 1.05f + 0.03f * z, 0.7f + 0.28f * z), mind, FrontierLaw.Capital, 0.55f * on * stays * (1 - 0.5f * ahead), 0.0017f, PersonLaw.Chance(i, 85), come);
             }
 
             Rocks[31].w = Working;
             Rocks[31].x = o == Two[0] ? 0 : 1;
         }
 
-        /// <summary>Something they own stands in the water in their place and catches by itself, by day and by night.</summary>
-        void Catches(One o, PersonWheel wheel, float on)
+        /// <summary>What they own stands round their river and catches by itself, by day and by night.</summary>
+        void Catches(One o, PersonWheel wheel, PersonRiver river, float on)
         {
-            Vector3 at = o.Shift + PersonRiver.Catch, heart = o.Body.At(PersonJoint.Heart);
-            wheel.Stand(at, on, Mathf.Clamp01(0.35f + 0.1f * PersonLaw.Stay(o.Self.Share)));
-            Light(PersonGlow.Shine, at, 0.30f, GraphStyle.Humans, 0.10f * on, 0.1f);
-            float thick = 0.0026f * Mathf.Clamp(Mathf.Sqrt(PersonLaw.Stay(o.Self.Share) / 7f), 0.8f, 2.2f);
-            PersonThreads.Now?.Way(at, at + new Vector3(-0.16f, 0.46f, 0.12f), heart + new Vector3(-0.34f * o.Bank, 0.20f, 0.16f), heart, GraphStyle.Humans * 0.9f + new Color(0.08f, 0.08f, 0.08f), 1.0f * on, thick, 0.4f, PersonRoot.Came(2.4f, 3.4f) * 1.05f);
+            Vector3 at = o.Ring;
+            float radius = o.RingRadius, there = on * PersonRoot.Came(1.8f, 2.8f);
+            wheel.Stand(at, radius, there, o.Self.Work.tiers, river);
+            Light(PersonGlow.Shine, at, 1.5f * radius, GraphStyle.Humans, 0.05f * there, 0.1f);
         }
 
         /// <summary>The fourteen things a person can put out, as small lights over the water: those in use shine, the others are rings one could fill.</summary>
@@ -526,13 +521,13 @@ namespace Why.Frontier
 
         static readonly (PersonJoint at, float up, float radius, float light, int tier)[] halo =
         {
-            (PersonJoint.Head, 0.02f, 0.30f, 0.17f, 2), (PersonJoint.Heart, 0.02f, 0.42f, 0.13f, 1), (PersonJoint.Hip, 0.10f, 0.36f, 0.09f, 1), (PersonJoint.LeftElbow, 0, 0.19f, 0.09f, 2), (PersonJoint.RightElbow, 0, 0.19f, 0.09f, 2),
+            (PersonJoint.Head, 0.02f, 0.30f, 0.085f, 2), (PersonJoint.Heart, 0.02f, 0.42f, 0.13f, 1), (PersonJoint.Hip, 0.10f, 0.36f, 0.09f, 1), (PersonJoint.LeftElbow, 0, 0.19f, 0.09f, 2), (PersonJoint.RightElbow, 0, 0.19f, 0.09f, 2),
             (PersonJoint.LeftPalm, 0, 0.17f, 0.12f, 2), (PersonJoint.RightPalm, 0, 0.17f, 0.12f, 2)
         };
 
         static readonly Color kept = GraphStyle.Humans * 0.62f + new Color(0.34f, 0.34f, 0.34f), haze = new Color(0.30f, 0.42f, 1.0f);
 
-        /// <summary>The air over the water: a river of light is seen in it, softly, and nowhere is it quite black.</summary>
+        /// <summary>The air round the river: a river of light is seen in it, softly, and nowhere is it quite black.</summary>
         void Air()
         {
             for (int w = 0; w < 2; w++)
@@ -542,7 +537,7 @@ namespace Why.Frontier
                 float[] t = o.Self.Work.tiers;
                 Color c = GraphStyle.Matter * t[0] + GraphStyle.Life * t[1] + GraphStyle.Humans * t[2];
                 float broad = PersonLaw.Breadth(o.Self.Flows), on = o.There * PersonRoot.Came(1.6f, 3.0f) * PersonRoot.At(1, 0.55f, 0.8f, 0.35f, 1);
-                for (int k = 0; k < 5; k++) Light(PersonGlow.Shine, o.Shift + new Vector3(0, 0.02f, -0.9f + 1.15f * k), 0.35f + 0.62f * broad, c, 0.034f * on * (k == 0 ? 0.6f : 1), -0.2f, 0, k);
+                for (int k = 0; k < 5; k++) Light(PersonGlow.Shine, o.Head + new Vector3(0, -0.02f, -0.9f + 1.15f * k), 0.35f + 0.62f * broad, c, (k == 1 ? 0.016f : 0.030f) * on * (k == 0 ? 0.5f : 1), -0.2f, 0, k);
             }
 
             if (Two[0].Self != null) Light(PersonGlow.Shine, Two[0].Shift + new Vector3(0.8f, 0.6f, 5), 9, haze, 0.0065f * PersonRoot.Came(1.2f, 3.0f) * PersonRoot.At(1, 1, 1, 0.5f, 1), 0, 0, 1);

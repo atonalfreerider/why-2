@@ -129,11 +129,11 @@ namespace Why.Frontier
                     float high, broad, foot, thick;
                     if (s.Owns)
                     {
-                        // round the wheel, along the stream
-                        (along, side, high, thick) = (Vector3.up, Vector3.forward, 0.0125f, 0.60f);
-                        broad = 0.205f + 0.003f * rows[who];
-                        foot = 0.80f * broad;
-                        end = o.Shift + new Vector3(0, -0.012f + high * rows[who], PersonRiver.Catch.z);
+                        // round the ring of blades, along the stream
+                        (along, side, high, thick) = (Vector3.back, Vector3.right, 0.0125f, 1);
+                        broad = 1.13f * o.RingRadius + 0.003f * rows[who];
+                        foot = 0.96f * broad;
+                        end = o.Ring + along * (0.5f * high * rows[who]);
                     }
                     else
                     {

@@ -299,7 +299,7 @@ namespace Why.Frontier
             PersonSelf s = PersonState.Held ?? PersonState.Self;
             float w = s != null ? PersonLaw.Breadth(s.Flows) : 1.66f, x = PersonCast.Now != null && s == PersonState.Beside ? PersonCast.Now.Two[1].Shift.x : PersonCast.Now != null ? PersonCast.Now.Two[0].Shift.x : 0;
             // where two stand it is nearer to the eye than their hands: what both rings say has room there
-            return new Vector3(x + w / 2 + 0.03f, 0, PersonRoot.Upright ? -0.02f : PersonState.Beside != null ? -0.95f : s != null && s.Owns ? 0.75f : 0.30f);
+            return new Vector3(x + w / 2 + 0.03f, PersonCast.Now?.Two[0].Self != null ? PersonCast.Now.Two[0].Head.y : 0.69f, PersonRoot.Upright ? -0.02f : PersonState.Beside != null ? -0.95f : s != null && s.Owns ? 0.75f : 0.30f);
         }
 
         Vector2 OnCanvas(Vector3 stage, out bool before)

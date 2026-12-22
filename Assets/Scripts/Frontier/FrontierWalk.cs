@@ -255,7 +255,7 @@ namespace Why.Frontier
             new Stop
             {
                 Mode = Mode.Why, Lens = Lens.People, Go = () => FrontierShots.Do("person", "hospital-nurse"), There = () => FrontierShots.Knows("person"),
-                Says = () => Say("Money runs through every hand.", "The harder to replace, the more of it stays.")
+                Says = () => Say("Money runs through every mind.", "The harder to replace, the more of it stays.")
             },
             new Stop
             {

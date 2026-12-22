@@ -1,15 +1,15 @@
 #ifndef WHY_PERSON_INCLUDED
 #define WHY_PERSON_INCLUDED
 
-// One person in the river: what its shaders share. Everything is in metres of the person: x to their right, y up from the water,
-// z upstream, where they look. The laws are those of PersonLaw.cs; two small tables say the rest: a column for each of the hundred
-// strands (which hand it meets, how far it is on its way there) and the course of the river from the body to the crown it comes from.
+// One person in the river: what its shaders share. Everything is in metres of the person: x to their right, y up, z upstream, where they
+// look; the river has its own zero in the middle of the head it runs through. The laws are those of PersonLaw.cs; small tables say the rest:
+// a column for each of the hundred strands and the course of the river from the head to the crown it comes from.
 
-TEXTURE2D_FLOAT(_PnStrand);  // 100 columns. 0: rest (part of the breadth), tier, chance, how much it stays; 1: the finger it meets, its lane in the arm; 2: which hand, chance, where it would run at the finger, its spring; 3 and 4: its way along that finger
+TEXTURE2D_FLOAT(_PnStrand);  // 100 columns. 0: rest (part of the breadth), tier, chance, how much it stays; 1: the fingertip it goes out at, its lane in the arm; 2: which hand, chance, where its spring is: up, across; 3: where a blade catches it, across and up from the middle of the ring
 TEXTURE2D_FLOAT(_PnCourse);  // 0: the middle, breadth as a part of its own; 1: to the right, light; 2: nearer to the eye by, -, -, -
-TEXTURE2D_FLOAT(_PnArm);     // eleven places from the fingertips to the heart (the first three are each strand's own), for each hand: 0 and 1 the right one's middle and side, 2 and 3 the left one's
+TEXTURE2D_FLOAT(_PnArm);     // eleven places from the mind to the fingers (the first and the last are each strand's own), for each hand: 0 and 1 the right one's middle and side, 2 and 3 the left one's
 float4 _PnShow;              // how much of the stage is there, metres of the course that the table holds: from, to; 1 on a phone
-float4 _PnRock[32];          // others who stand in the river: across, along, half breadth (0: nobody)
+float4 _PnRock[32];          // others whose heads the river goes through: across, along, how much of them is there, how high their head is
 float _PnRocks;
 float _WhyFlowTime;
 
@@ -20,7 +20,6 @@ float _WhyFlowTime;
 #define PN_KEPT (PN_MIND * 0.93 + 0.055)
 #define PN_WHITE float3(0.93, 0.96, 1.0)
 #define PN_COURSE 256
-#define PN_OVER 0.003 // metres over a fingertip at which a strand meets it (PersonRiver.Over)
 #define PN_ARM 11
 
 float3 PnTier(float t) { return t < 0.5 ? PN_MATTER : t < 1.5 ? PN_LIFE : PN_MIND; }
@@ -84,61 +83,6 @@ float PnPixels(float4 clip) { return abs(UNITY_MATRIX_P._m11) * 0.5 * _ScreenPar
 // how much larger than on a screen 1080 high a point must be to look the same
 float PnDot() { return max(0.8, min(_ScreenParams.x, _ScreenParams.y) / 1080); }
 
-float2 PnRoot(float2 z)
-{
-    float m = length(z);
-    return float2(sqrt(max(0, 0.5 * (m + z.x))), sqrt(max(0, 0.5 * (m - z.x))) * (z.y < 0 ? -1 : 1));
-}
-
-// the way of slow water round a body in a channel (PersonLaw.Round): the place of the strand that rests at s, phi along it: x across, y upstream
-float2 PnRound(float s, float phi, float bed)
-{
-    // at the very bank the steps between the numbers of a shader are too coarse for this: there a strand runs beside its neighbour
-    float bank = s - clamp(s, -0.47 * bed, 0.47 * bed);
-    s -= bank;
-    float k = 3.14159265 / bed, al = 0.19 * k, most = 9 / k, a = min(phi, most) * k, b = s * k;
-    float e = exp(a), n = 1 / e, shr = 0.5 * (e - n) * cos(b), shi = 0.5 * (e + n) * sin(b), ca = cos(al), sa = sin(al);
-    float2 z = PnRoot(float2(ca * ca * (shr * shr - shi * shi) - sa * sa, ca * ca * 2 * shr * shi));
-    z *= z.y * s < 0 ? -1 : 1;
-    float2 w = z + PnRoot(float2(z.x * z.x - z.y * z.y + 1, 2 * z.x * z.y));
-    return float2(atan2(w.y, w.x), log(length(w))) / k + float2(bank, max(0, phi - most));
-}
-
-// how far the others who stand in it push a strand aside: each by how near it rests to them, so that it bends softly round one after the other
-float PnAside(float s, float u)
-{
-    float off = 0;
-    int n = (int)_PnRocks;
-    for (int i = 0; i < n; i++)
-    {
-        float4 r = _PnRock[i];
-        float d = s - r.x, q = (u - r.y) / (2.4 * r.z), g = r.z * r.z * exp(-q * q);
-        off += (d < 0 ? -1 : 1) * (sqrt(d * d + g) - abs(d));
-    }
-
-    return off;
-}
-
-// where a strand is: s where it rests (metres from the middle), p along it (metres upstream; below 0 behind the body). body: how much of somebody stands there
-float2 PnWay(float s, float p, float bed, float body)
-{
-    if (abs(s) < 1e-4) s = 1e-4;
-    float2 o;
-    if (p >= 0)
-    {
-        o = PnRound(s, max(p, 1e-4), bed);
-        o = lerp(float2(s, p), o, body);
-    }
-    else
-    {
-        float x0 = PnRound(s, 1e-4, bed).x;
-        o = float2(lerp(s, x0 + (s - x0) * (1 - exp(-pow(abs(p) / 0.57, 1.6))), body), p);
-    }
-
-    if (_PnRocks > 0.5) o.x += PnAside(s, o.y);
-    return o;
-}
-
 struct PnBed
 {
     float3 at, side;
@@ -161,27 +105,24 @@ PnBed PnCourseAt(float u)
     return o;
 }
 
-// a soft way through the places of an arm, 0 at the fingertip, 1 at the heart. v: the lane, -1 to 1; before: where it comes from
-float3 PnArmPlace(int k, int hand, float v, int strand, float3 before)
+// a soft way through the places of an arm, 0 in the mind, 1 at the fingers. v: the lane, -1 to 1; start: where the strand goes through the head
+float3 PnArmPlace(int k, int hand, float v, int strand, float3 start)
 {
-    float3 at = before;
-    if (k >= 0 && k < 3) at = LOAD_TEXTURE2D_LOD(_PnStrand, int2(strand, k == 0 ? 1 : k + 2), 0).xyz + float3(0, k == 0 ? PN_OVER : 0, 0);
-    else if (k >= 3)
-    {
-        int row = (1 - hand) * 2;
-        k = min(k, PN_ARM - 1);
-        at = LOAD_TEXTURE2D_LOD(_PnArm, int2(k, row), 0).xyz + LOAD_TEXTURE2D_LOD(_PnArm, int2(k, row + 1), 0).xyz * v;
-    }
-
-    return at;
+    if (k < 0) return start + float3(0, 0, 0.12); // it came from ahead
+    if (k == 0) return start;
+    int row = (1 - hand) * 2, m = min(k, PN_ARM - 2);
+    float3 at = LOAD_TEXTURE2D_LOD(_PnArm, int2(m, row), 0).xyz + LOAD_TEXTURE2D_LOD(_PnArm, int2(m, row + 1), 0).xyz * v;
+    if (k < PN_ARM - 1) return at;
+    float3 tip = LOAD_TEXTURE2D_LOD(_PnStrand, int2(strand, 1), 0).xyz;
+    return k == PN_ARM - 1 ? tip : tip + 0.5 * (tip - at);
 }
 
-float3 PnArmAt(float r, int hand, float v, int strand, float3 before)
+float3 PnArmAt(float r, int hand, float v, int strand, float3 start)
 {
     float f = saturate(r) * (PN_ARM - 1);
     int i = min((int)f, PN_ARM - 2);
     float t = f - i;
-    float3 a = PnArmPlace(i - 1, hand, v, strand, before), b = PnArmPlace(i, hand, v, strand, before), c = PnArmPlace(i + 1, hand, v, strand, before), d = PnArmPlace(i + 2, hand, v, strand, before);
+    float3 a = PnArmPlace(i - 1, hand, v, strand, start), b = PnArmPlace(i, hand, v, strand, start), c = PnArmPlace(i + 1, hand, v, strand, start), d = PnArmPlace(i + 2, hand, v, strand, start);
     return 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t);
 }
 

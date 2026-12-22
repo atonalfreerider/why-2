@@ -193,7 +193,8 @@ namespace Why.Frontier
                 {
                     PersonFigure body = o.Body;
                     Vector3 head = body.At(PersonJoint.Head), heart = body.At(PersonJoint.Heart);
-                    p.At = new Vector4(head.x, head.y + 0.12f + 0.30f + 0.62f * f, head.z, radius);
+                    // an owner lies down with their river, but what nobody can hold stays where it was
+                    p.At = new Vector4(head.x, (o.Self.Owns ? o.Up.At(PersonJoint.Head).y : head.y) + 0.12f + 0.30f + 0.62f * f, head.z, radius);
                     p.Src = new Vector4(heart.x, heart.y + 0.10f, heart.z, Mathf.Min(n, GoldParts * points));
                     float each = n < 60 ? 0.0075f : Mathf.Min(0.030f, Mathf.Sqrt(0.45f * 2 * Mathf.PI * radius * 0.075f / (n * Mathf.PI)));
                     p.Look = new Vector4(each, (n < 60 ? 0.95f : 1.15f) * o.There * near * door * (PersonState.Choosing ? 0.1f : 1), PersonRoot.Came(2.8f, 4.4f) * Mathf.SmoothStep(0, 1, shown[which]) * 1.01f, first);

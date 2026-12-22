@@ -1,18 +1,19 @@
-// The river: a hundred strands of light, each a part of a hundred of the money that runs past somebody in a year. They part round the
-// body, close again behind it, and the few that meet a hand turn to the light of what stays and run up the arm into the heart. A strand
-// is a strip turned to the eye; its way is worked out here from a few numbers, so a handle moves it at once. The same strips, each with four
-// places of its own (PN_THREADS), are what made somebody, running into the nape, and the ways of money outside the river.
+// The river of value: a hundred strands of light, each a part of a hundred of the money that runs past somebody in a year. It comes from the
+// crown at the height of the head, as broad as the money is; ahead of the person the strands draw together into a cord, go through the head,
+// open again behind it and are gone. Those that stay end in the mind and run from there down the arms into the hands. A strand is a strip
+// turned to the eye, made of straight pieces; its way is worked out here from a few numbers, so a handle moves it at once. The same strips,
+// each with four places of its own (PN_THREADS), are what made somebody, running into the nape, and the ways of money outside the river.
 Shader "Why/PnRiver"
 {
     Properties
     {
-        _River ("Breadth, thickness of a strand, bed, how much of somebody stands in it", Vector) = (1.66, 0.0021, 1.66, 1)
-        _Fade ("Behind the body: gone at, whole at; metres to a third far off; light", Vector) = (-2.7, 0, 22, 0.6)
-        _Spring ("Rises from those who pay: from, to, how much", Vector) = (2.2, 3.6, 0, 0)
+        _River ("Breadth, thickness of a strand, metres ahead where it draws together, whether it runs through a ring of blades", Vector) = (1.66, 0.0021, 1.5, 0)
+        _Ring ("How far ahead the ring is, its radius, how high its middle is over the river's", Vector) = (1.4, 0.4, 0, 0)
+        _Fade ("Behind the head: gone at, whole at; metres to a third far off; light", Vector) = (-1.5, -0.2, 22, 0.6)
+        _Spring ("Springs from the heads of those who pay: from, to, how much", Vector) = (2.2, 3.6, 0, 0)
         _Mix ("Colour before it is sorted", Vector) = (0.5, 0.5, 0.5, 0)
-        _Kept ("Light of what stays, its thickness, how far it has come up the arm, how bright one of many is there", Vector) = (1, 1.35, 1, 1)
+        _Kept ("Light of what stays, its thickness, how far it has come down the arm, how bright one of many is there", Vector) = (1, 1.35, 1, 1)
         _Calm ("Light of the three tiers", Vector) = (0.70, 1.0, 1.05, 0)
-        _Run ("Metres a second in the river, in the arm", Vector) = (0.55, 0.35, 0, 0)
     }
 
     SubShader
@@ -31,32 +32,35 @@ Shader "Why/PnRiver"
             #pragma fragment Frag
             #pragma target 3.5
             #pragma multi_compile_instancing
-            #pragma multi_compile_local _ PN_DROPS PN_THREADS
+            #pragma multi_compile_local _ PN_THREADS
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "WhyPerson.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
-                float4 _River, _Fade, _Spring, _Mix, _Kept, _Calm, _Run;
+                float4 _River, _Ring, _Fade, _Spring, _Mix, _Kept, _Calm;
             CBUFFER_END
 
             struct Attributes
             {
-                float3 pos : POSITION;      // strand, place along it (metres upstream; from 100 on a part of the far way; below -50 a part of the arm), side
-                float4 more : TEXCOORD0;    // drops: across, up, size, light; strips: x is the step to the next place
+                float3 pos : POSITION;      // strand, place along it (metres upstream of the head; from 100 on a part of the far way; below -50 a part of the arm), side
+                float4 more : TEXCOORD0;    // x is the step to the next place
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
             struct Varyings
             {
                 float4 positionCS : SV_POSITION;
-                float4 at : TEXCOORD0;                      // across it in metres, along it in metres, pixels of a metre, breadth of the river there
-                float4 light : TEXCOORD1;                   // of the strand, of its band, how much it is light that stays, place along the arm
-                nointerpolation float4 own : TEXCOORD2;     // tier, chance, chance, kept
+                float4 at : TEXCOORD0;                      // across it in metres, along it in metres, pixels of a metre, breadth of its glow
+                float4 light : TEXCOORD1;                   // of the strand, of its band, how much it is gold, place along the arm
+                nointerpolation float4 own : TEXCOORD2;     // tier, chance, chance, which strand
                 float mixed : TEXCOORD3;
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
             #define NOWHERE float4(2, 2, 2, 1)
+            #define PN_CORD 0.07        // metres: the radius of the cord that goes through a head
+            #define PN_PIECE 0.36       // metres of one straight piece of a strand
+            #define PN_BACK 1.68        // the first place behind the head; places lie a third of a piece apart
 
             TEXTURE2D_FLOAT(_PnThread); // a column a way: 0 to 3 its four places, 4 colour and light, 5 thickness, kind (0 a cause, 1 money), chance, how far it has come
 
@@ -66,82 +70,90 @@ Shader "Why/PnRiver"
                 return s * s * s * a + 3 * s * s * t * b + 3 * s * t * t * c + t * t * t * d;
             }
 
-            // where a strand is, and how far up its way that lies (w)
-            float4 Place(float4 a, float4 b, float4 c, float p, out PnBed bed, out float2 way)
+            // a strand's own place in the round of the cord: across from where it rests, up and down from a chance of its own
+            float2 Cord(float rest, float chance)
             {
-                float s = a.x * _River.x;
-                way = PnWay(s, p, _River.z, _River.w);
-                float g = _Spring.z * smoothstep(_Spring.x, _Spring.y, way.y);
-                way.x = lerp(way.x, c.w + a.x * _River.x * 0.02, g);
-                bed = PnCourseAt(way.y);
-                float3 q = bed.at + bed.side * way.x * bed.wide;
-                q.y += PnRipple(q.xz) * saturate(1 - (way.y - 2.6) / 3) + 0.004;
-                return float4(q, way.y);
+                float x = clamp(rest * 2, -0.98, 0.98);
+                return float2(x, (chance * 2 - 1) * sqrt(1 - x * x));
             }
 
-            // drawn to the finger it meets: in like a funnel, up out of the water on the last two hands' breadth, so that it never climbs steeply
-            float3 Drawn(float3 q, float2 way, float4 b, float4 c, float keeps)
+            // the kinks between straight pieces
+            float2 Kink(float id, float p, float chance)
             {
-                float d = max(0, way.y - b.z), off = b.x - c.z;
-                float in_ = exp(-pow(abs(d / (0.30 + 0.9 * abs(off) + 0.20 * c.y)), 1.6)), up = exp(-pow(abs(d / 0.30), 1.5));
-                float3 k = float3(lerp(q.x, b.x, in_), lerp(q.y, b.y + PN_OVER, up), q.z);
-                if (way.y < b.z) k = float3(b.x, b.y + PN_OVER, b.z);
-                return lerp(q, k, keeps);
+                float f = (p + PN_BACK) / PN_PIECE + floor(chance * 3) / 3, k = floor(f);
+                f -= k;
+                float2 a = float2(PnHash(float2(id, k + 40)), PnHash(float2(k + 47, id))), b = float2(PnHash(float2(id, k + 41)), PnHash(float2(k + 48, id)));
+                return lerp(a, b, f) - 0.5;
             }
 
-            // the strand so many metres upstream of the finger it meets
-            float3 Before(float4 a, float4 b, float4 c, float on)
+            // where a strand is, p metres upstream of the head; cord: how much it is drawn into the cord; gold: how much a blade has caught it
+            float3 Place(int i, float4 a, float4 c, float4 e, float p, out PnBed bed, out float cord, out float gold)
             {
-                float lo = 0, hi = b.z + on + 1;
-                [loop] for (int k = 0; k < 12; k++)
+                bed = PnCourseAt(p);
+                float s = a.x * _River.x, ring = _River.w;
+                float2 at = float2(s, 0), own = Cord(a.x, a.z) * PN_CORD;
+                gold = 0;
+                if (p >= 0)
                 {
-                    float mid = 0.5 * (lo + hi);
-                    if (PnWay(a.x * _River.x, mid, _River.z, _River.w).y < b.z + on) lo = mid;
-                    else hi = mid;
+                    float2 middle = float2(0, _Ring.z);
+                    if (ring > 0.5)
+                    {
+                        // through the ring it runs as a round stream
+                        at = lerp(at, middle + Cord(a.x, a.z) * _Ring.y * 0.80, smoothstep(_Ring.x + _River.z, _Ring.x + 0.08, p));
+                        // what a blade catches is drawn out to it, and from there it goes into the mind
+                        float2 blade = middle + e.xy;
+                        at = lerp(at, blade, a.w * smoothstep(_Ring.x + 0.9, _Ring.x, p));
+                        gold = a.w * smoothstep(_Ring.x + 0.05, _Ring.x - 0.05, p);
+                    }
+
+                    cord = smoothstep(ring > 0.5 ? _Ring.x - 0.05 : _River.z, 0.12, p);
+                }
+                else
+                {
+                    cord = 1 - smoothstep(0.12, 1.3, -p);
+                    at.x = 0.55 * s;
                 }
 
-                PnBed bed;
-                float2 way;
-                float3 q = Place(a, b, c, 0.5 * (lo + hi), bed, way).xyz;
-                return Drawn(q, way, b, c, 1);
+                at = lerp(at, own, cord);
+                // straight pieces with small kinks, not in the cord and not far off
+                at += Kink(i, p, a.z) * 0.022 * (1 - cord) * (1 - smoothstep(2.0, 2.6, p)) * (1 - gold);
+                float3 q = bed.at + bed.side * at.x * bed.wide;
+                q.y += at.y;
+                // spring from the heads of those who pay
+                float g = _Spring.z * smoothstep(_Spring.x, _Spring.y, p);
+                q.x = lerp(q.x, c.w + own.x * 0.5, g);
+                q.y = lerp(q.y, c.z + own.y * 0.5, g);
+                // and through the head of everyone who works for them
+                int n = (int)_PnRocks;
+                for (int k = 0; k < n; k++)
+                {
+                    float4 r = _PnRock[k];
+                    float u = (p - r.y) / 0.42, pull = exp(-u * u) * (1 - smoothstep(0.20, 0.52, abs(s - r.x))) * r.z;
+                    q.xy = lerp(q.xy, float2(r.x, r.w) + own, pull);
+                }
+
+                return q;
             }
 
-            #if defined(PN_DROPS)
-            Varyings Vert(Attributes v)
+            // a strand is made of straight pieces: its way is worked out where they meet, and runs straight from there to there
+            float3 Straight(int i, float4 a, float4 c, float4 e, float p, out PnBed bed, out float cord, out float gold)
             {
-                // single drops on the water: they give it a surface
-                Varyings o = (Varyings)0;
-                UNITY_SETUP_INSTANCE_ID(v);
-                UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
-                o.positionCS = NOWHERE;
-                int i = (int)(v.pos.x + 0.5);
-                float4 a = LOAD_TEXTURE2D_LOD(_PnStrand, int2(i, 0), 0), b = LOAD_TEXTURE2D_LOD(_PnStrand, int2(i, 1), 0), c = LOAD_TEXTURE2D_LOD(_PnStrand, int2(i, 2), 0);
-                float from = min(6.6, _Spring.z > 0.5 ? _Spring.y - 0.1 : 6.6), to = _Fade.x, p = lerp(from, to, frac(v.pos.y + PnRun(_Run.x / (from - to))));
-                PnBed bed;
-                float2 way;
-                float3 q = Place(a, b, c, p, bed, way).xyz;
-                q += float3(v.more.x, 0.4 * v.more.y, 0) * _River.y * 2.2;
-                float4 clip = TransformObjectToHClip(q);
-                float px = PnPixels(clip), size = max(0.0015 * px, 0.62 * PnDot());
-                float tier = a.y, light = _Fade.w * _Calm[(int)(tier + 0.5)] * smoothstep(_Fade.x, _Fade.y, way.y) * smoothstep(from, from - 1.2, way.y) * v.more.w * _PnShow.x * _River.x / 1.66;
-                light *= 1 - a.w * exp(-pow(max(0, way.y - b.z) / 0.5, 2)) * step(-0.4, way.y);
-                if (light < 0.004) return o;
-                float2 corner = v.pos.z < 0.5 ? float2(-1, -1) : v.pos.z < 1.5 ? float2(-1, 3) : float2(3, -1);
-                clip.xy += corner * size * 2 / _ScreenParams.xy * clip.w;
-                o.positionCS = clip;
-                o.at = float4(corner, 0, 0);
-                o.light = float4(light, 0, 0, 0);
-                o.own = float4(tier, 0, 0, 0);
-                return o;
+                float ph = floor(a.z * 3) / 3, f = (p + PN_BACK) / PN_PIECE + ph, k = floor(f + 0.001);
+                // far off the pieces are too small to tell
+                bool far = p > 2.5;
+                float t = far ? 0 : saturate(f - k), from = far ? p : (k - ph) * PN_PIECE - PN_BACK, to = far ? p : from + PN_PIECE;
+                PnBed other;
+                float cord1, gold1;
+                float3 q0 = Place(i, a, c, e, from, bed, cord, gold), q1 = Place(i, a, c, e, to, other, cord1, gold1);
+                bed.wide = lerp(bed.wide, other.wide, t);
+                bed.light = lerp(bed.light, other.light, t);
+                bed.near = lerp(bed.near, other.near, t);
+                cord = lerp(cord, cord1, t);
+                gold = lerp(gold, gold1, t);
+                return lerp(q0, q1, t);
             }
 
-            half4 Frag(Varyings i) : SV_Target
-            {
-                float a = exp(-2.2 * dot(i.at.xy, i.at.xy)) - 0.04;
-                clip(a);
-                return half4((PnTier(i.own.x) * 0.95 + 0.03) * a * i.light.x, 0);
-            }
-            #elif defined(PN_THREADS)
+            #if defined(PN_THREADS)
             Varyings Vert(Attributes v)
             {
                 Varyings o = (Varyings)0;
@@ -199,54 +211,53 @@ Shader "Why/PnRiver"
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
                 o.positionCS = NOWHERE;
                 int i = (int)(v.pos.x + 0.5);
-                float4 a = LOAD_TEXTURE2D_LOD(_PnStrand, int2(i, 0), 0), b = LOAD_TEXTURE2D_LOD(_PnStrand, int2(i, 1), 0), c = LOAD_TEXTURE2D_LOD(_PnStrand, int2(i, 2), 0);
+                float4 a = LOAD_TEXTURE2D_LOD(_PnStrand, int2(i, 0), 0), b = LOAD_TEXTURE2D_LOD(_PnStrand, int2(i, 1), 0), c = LOAD_TEXTURE2D_LOD(_PnStrand, int2(i, 2), 0), e = LOAD_TEXTURE2D_LOD(_PnStrand, int2(i, 3), 0);
                 float dots = PnDot();
-                o.own = float4(a.y, a.z, c.y, a.w);
+                o.own = float4(a.y, a.z, c.y, i);
                 if (v.pos.y < -50)
                 {
-                    // the way of a strand that stays: out of the river, over the finger into the hollow of the hand, up the arm, into the heart
+                    // the way of a strand that stays: out of the mind, down the nape, over shoulder, elbow and wrist into the palm
                     if (a.w < 0.004) return o;
-                    float r = v.pos.y + 100, on = a.w * _Kept.x * _Kept.w * _PnShow.x * (1 - smoothstep(_Kept.z - 0.08, _Kept.z + 0.001, r)) * smoothstep(-0.06, -0.008, r);
+                    float r = v.pos.y + 100, on = a.w * _Kept.x * _Kept.w * _PnShow.x * (1 - smoothstep(_Kept.z - 0.08, _Kept.z + 0.001, r)) * smoothstep(0.0, 0.04, r);
                     int hand = (int)(c.x + 0.5);
-                    float3 from = Before(a, b, c, 0.035), q, n, m;
-                    q = r < 0 ? Before(a, b, c, -0.9 * r) : PnArmAt(r, hand, b.w, i, from);
-                    n = r < -0.011 ? Before(a, b, c, -0.9 * (r + 0.011)) : PnArmAt(r + 0.011, hand, b.w, i, from);
-                    m = r < 0.011 ? Before(a, b, c, -0.9 * (r - 0.011)) : PnArmAt(r - 0.011, hand, b.w, i, from);
+                    float3 start = float3(Cord(a.x, a.z) * PN_CORD, 0);
+                    float3 q = PnArmAt(r, hand, b.w, i, start), n = PnArmAt(r + 0.011, hand, b.w, i, start), m = PnArmAt(r - 0.011, hand, b.w, i, start);
                     float4 clip = TransformObjectToHClip(q), c1 = TransformObjectToHClip(n), c0 = TransformObjectToHClip(m);
                     float2 d = (c1.xy / c1.w - c0.xy / c0.w) * _ScreenParams.xy;
                     d /= max(length(d), 1e-4);
-                    float px = PnPixels(clip), thick = _River.y * max(1, _Kept.y * 0.74) * lerp(0.4, 1, _Kept.w), wide = max(3 * thick * px, 1.7 * dots);
-                    float depth = PnNearer(clip, q, r < 0 ? 0.02 : r < 0.72 ? 0.08 : 0.20);
-                    clip.z = depth;
+                    float px = PnPixels(clip), thick = _River.y * max(1, _Kept.y * 0.9) * lerp(0.5, 1, _Kept.w), wide = max(3 * thick * px, 1.7 * dots);
+                    clip.z = PnNearer(clip, q, r < 0.3 ? 0.17 : r < 0.75 ? 0.09 : 0.035);
                     clip.xy += float2(-d.y, d.x) * v.pos.z * wide * 2 / _ScreenParams.xy * clip.w;
                     o.positionCS = clip;
                     o.at = float4(v.pos.z * wide / px, 0, px, 0);
-                    o.light = float4(on * lerp(1, 0.45, saturate((r - 0.72) / 0.28)), 0, 2, r);
+                    o.light = float4(on, 0, 2, r);
+                    o.mixed = smoothstep(0.0, 0.12, r);
                     return o;
                 }
 
                 float p = v.pos.y < 99 ? v.pos.y : 2.6 + (v.pos.y - 100) * (_PnShow.z - 2.6), step_ = max(0.012, 0.3 * v.more.x);
                 PnBed bed, other;
-                float2 way, way1;
-                float3 q = Place(a, b, c, p, bed, way).xyz, n = Place(a, b, c, p + step_, other, way1).xyz;
-                float keeps = a.w;
-                float3 z0 = Drawn(q, way, b, c, keeps), z1 = Drawn(n, way1, b, c, keeps);
-                float4 clip = TransformObjectToHClip(z0), c1 = TransformObjectToHClip(z1);
+                float cord, cord1, gold, gold1;
+                float3 q = Straight(i, a, c, e, p, bed, cord, gold), n = Straight(i, a, c, e, p + step_, other, cord1, gold1);
+                float4 clip = TransformObjectToHClip(q), c1 = TransformObjectToHClip(n);
                 float2 d = (c1.xy / c1.w - clip.xy / clip.w) * _ScreenParams.xy;
                 d /= max(length(d), 1e-3);
-                float px = PnPixels(clip), band = 0.36 * _River.x * bed.wide / 100, wide = max(max(2.2 * band, 3 * _River.y) * px, 1.7 * dots);
-                // what stays goes no further than the hand: there its way over the finger takes it up
-                float past = 1 - smoothstep(b.z + 0.006, b.z + 0.052, way.y), left = 1 - keeps * past;
-                float room = clamp(px * bed.wide * _River.x / 100 / PnDot(), 0.10, 1);
-                float fade = smoothstep(_Fade.x, _Fade.y, way.y) * bed.light * exp(-max(way.y - 2.6, 0) / _Fade.z) * lerp(1, 1 - smoothstep(_Spring.y - 0.15, _Spring.y + 0.02, way.y), _Spring.z);
-                float light = fade * _Fade.w * _Calm[(int)(a.y + 0.5)] * lerp(0.75, 1.2, c.y) * _PnShow.x * left * PnUnder(clip, 0.55);
-                float near = keeps * exp(-pow(abs(max(0, way.y - b.z) / 2.6), 1.6)) * (1 - past) * lerp(1, 1 - smoothstep(_Spring.y - 0.35, _Spring.y - 0.05, way.y), _Spring.z);
-                clip.z = PnNearer(clip, z0, max(bed.near, near * 0.02));
+                float px = PnPixels(clip), band = 0.36 * _River.x * bed.wide / 100 * (1 - 0.7 * cord), wide = max(max(2.2 * band, 3 * _River.y) * px, 1.7 * dots);
+                // what stays goes no further than the head
+                float left = lerp(1, smoothstep(-0.02, 0.10, p), a.w);
+                float room = clamp(px * bed.wide * _River.x / 100 / dots, 0.10, 1);
+                float fade = smoothstep(_Fade.x, _Fade.y, p) * bed.light * exp(-max(p - 2.6, 0) / _Fade.z) * lerp(1, 1 - smoothstep(_Spring.y - 0.15, _Spring.y + 0.02, p), _Spring.z);
+                // drawn together a hundred lie over one another: each gives less light there; what will stay shines a little stronger as it comes
+                float stronger = 1 + a.w * (0.5 + 0.9 * smoothstep(2.8, 0.5, p));
+                float light = fade * _Fade.w * _Calm[(int)(a.y + 0.5)] * lerp(0.75, 1.2, c.y) * _PnShow.x * left * lerp(1, 0.30, cord) * stronger * PnUnder(clip, 0.55);
+                // where it goes through the head it is seen through it
+                float u_ = p / 0.2;
+                clip.z = PnNearer(clip, q, max(bed.near, 0.16 * exp(-u_ * u_)));
                 clip.xy += float2(-d.y, d.x) * v.pos.z * wide * 2 / _ScreenParams.xy * clip.w;
                 o.positionCS = clip;
-                o.at = float4(v.pos.z * wide / px, way.y, px, bed.wide);
-                o.light = float4(light * room, light, near * _Kept.x * _PnShow.x, 0);
-                o.mixed = _Spring.z * smoothstep(_Spring.y - 1.35, _Spring.y - 0.30, way.y);
+                o.at = float4(v.pos.z * wide / px, p, px, band);
+                o.light = float4(light * room, light, gold, 0);
+                o.mixed = _Spring.z * smoothstep(_Spring.y - 1.35, _Spring.y - 0.30, p);
                 return o;
             }
 
@@ -265,67 +276,37 @@ Shader "Why/PnRiver"
                 for (int k = 0; k < 5; k++)
                 {
                     float h = PnHash(float2(chance * 97, k + 3));
-                    many += Line(x - ((k + 0.5) / 5 - 0.5) * 3.6 * sigma - 0.0009 * sin(along * 26 + h * 6.28), 0.30 * sigma, px) * (0.5 + 1.0 * h);
+                    many += Line(x - ((k + 0.5) / 5 - 0.5) * 3.6 * sigma, 0.30 * sigma, px) * (0.5 + 1.0 * h);
                 }
 
                 return lerp(one, many, close);
             }
 
-            float Wave(float q, float sharp) { return pow(saturate(0.5 - 0.5 * cos(6.2831853 * q)), sharp); }
+            // a packet of light: it comes on over one piece and goes out over the next two
+            float Packet(float q) { return smoothstep(0, 0.14, q) * (1 - smoothstep(0.14, 0.52, q)); }
 
             half4 Frag(Varyings i) : SV_Target
             {
-                float x = i.at.x, u = i.at.y, px = i.at.z, sigma = _River.y;
+                float x = i.at.x, u = i.at.y, px = i.at.z, sigma = min(_River.y, 0.0042), broad = min(1, 1.7 / _River.x);
                 if (i.light.z > 1.5)
                 {
-                    float run = frac(i.light.w * 2.2 - i.own.y - PnRun(_Run.y * 1.4)), pulse = run * run * run * smoothstep(1.0, 0.86, run) * 1.4;
-                    float thick = sigma * max(1, _Kept.y * 0.74) * lerp(0.4, 1, _Kept.w), on = i.light.x * (0.34 + 0.95 * pulse);
-                    return half4((PN_MIND * 0.96 + 0.02) * Ribbon(x, i.light.w * 0.6, i.own.y, thick, px) * on + (PN_MIND * 0.60 + 0.32) * Line(x, sigma * 0.4, px) * on * 0.40 * (1 - 0.7 * saturate((px - 520) / 500)), 0);
+                    // down the arm the packets run outward
+                    float k = floor(i.light.w * 24 + i.own.z), pulse = Packet(frac(PnRun(0.62) - k / 7 + i.own.y * 0.3));
+                    float thick = sigma * max(1, _Kept.y * 0.9) * lerp(0.5, 1, _Kept.w), on = i.light.x * (0.26 + 0.95 * pulse) * (1 - 0.55 * saturate((px - 520) / 500));
+                    float3 hue = lerp(PnTier(i.own.x) * 0.95 + 0.02, PN_KEPT, i.mixed);
+                    return half4(hue * Ribbon(x, i.light.w * 0.6, i.own.y, thick, px) * on + (PN_MIND * 0.60 + 0.32) * Line(x, sigma * 0.4, px) * on * 0.45 * (1 - 0.7 * saturate((px - 520) / 500)), 0);
                 }
 
-                float often = lerp(0.34, 0.60, i.own.y), pulse = Wave(u * often + i.own.z + PnRun(_Run.x * often), 7);
+                // straight pieces, each of one tone, parted by a notch
+                float f = (u + PN_BACK) / PN_PIECE + floor(i.own.y * 3) / 3, piece = floor(f), in_ = f - piece;
+                float tone = 0.45 + 1.1 * PnHash(float2(i.own.w, piece + 3)), notch = lerp(1, smoothstep(0.0, 0.085, min(in_, 1 - in_)), saturate(px * 0.012 - 0.6));
+                float pulse = Packet(frac(piece / 9 + PnRun(0.30) + i.own.z));
                 float3 tier = lerp(PnTier(i.own.x) * 0.95 + 0.02, _Mix.rgb, i.mixed);
-                float band = 0.36 * _River.x * i.at.w / 100, s = sigma;
-                float3 c = tier * exp(-0.5 * x * x / (band * band)) * (0.052 + 0.05 * pulse) * i.light.y;
-                float ropes = round(sigma / 0.003);
-                if (ropes >= 2)
-                {
-                    // a heavy strand is a rope of fine ones
-                    float D = _River.x * i.at.w / 100, sum = 0;
-                    for (int k = 0; k < min(ropes, 6); k++)
-                    {
-                        float h = PnHash(float2(i.own.y * 97, k + 3)), g = PnHash(float2(i.own.z * 61, k + 11));
-                        float at = ((k + 0.5) / ropes - 0.5) * 1.02 * D + D * 0.10 * sin(u * lerp(1.2, 2.6, h) + g * 6.28), f = lerp(0.24, 0.50, g);
-                        sum += (0.10 + 0.85 * Wave(u * f + h + PnRun(_Run.x * f), 9)) * lerp(0.5, 1.3, g) * Line(x - at, 0.003, px);
-                    }
-
-                    c += tier * sum * i.light.x;
-                }
-                else
-                {
-                    // from close up it opens into fine ones
-                    float close = saturate((px * _River.x / 100 - 22) / 60);
-                    float one = Line(x, sigma, px) * (0.040 + 0.50 * pulse), many = 0;
-                    if (close > 0)
-                    {
-                        for (int k = 0; k < 7; k++)
-                        {
-                            float h = PnHash(float2(i.own.y * 97, k + 3)), g = PnHash(float2(i.own.z * 61, k + 11)), f = lerp(0.24, 0.50, h);
-                            float at = ((k + 0.5) / 7 - 0.5) * 0.95 * _River.x / 100 + 0.0012 * sin(u * lerp(3, 7, h) + g * 6.28);
-                            many += (0.05 + 1.1 * Wave(u * f + g + PnRun(_Run.x * f), 11)) * (0.3 + 0.9 * g * g) * Line(x - at, 0.0010, px);
-                        }
-                    }
-
-                    c += tier * lerp(one, many * 0.75, close) * i.light.x;
-                }
-
-                float keeps = i.light.z;
-                if (keeps > 0)
-                {
-                    float3 kept = PN_KEPT * Ribbon(x, u, i.own.y, sigma * lerp(1.05, _Kept.y, keeps), px) * (0.44 + 0.62 * pulse);
-                    c = lerp(c, 0, saturate(keeps)) + kept * keeps;
-                }
-
+                float gold = i.light.z;
+                tier = lerp(tier, PN_GOLD, gold);
+                float band = i.at.w;
+                float3 c = tier * exp(-0.5 * x * x / max(band * band, 1e-8)) * (0.040 + 0.05 * pulse) * i.light.y * broad;
+                c += tier * Line(x, sigma * (1 + 1.1 * gold), px) * ((0.11 * tone + 0.62 * pulse) * notch * (0.45 + 0.55 * broad) + 0.5 * gold) * i.light.x;
                 return half4(c, 0);
             }
             #endif

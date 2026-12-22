@@ -54,6 +54,23 @@ namespace Why.Frontier
             glows = true;
         }
 
+        /// <summary>The same for the shard that lies this way from the middle, in the directions of the stage: whatever the turn, light comes in where the strand does.</summary>
+        public void Light(Vector3 way, Color tier, float much)
+        {
+            Vector3 d = go.transform.InverseTransformDirection(PersonRoot.Stage.TransformDirection(way)).normalized;
+            int best = -1;
+            float most = -2;
+            for (int i = 0; i < Shards; i++)
+            {
+                float dot = Vector3.Dot(d, middles[i].normalized);
+                if (dot <= most) continue;
+                most = dot;
+                best = i;
+            }
+
+            Light(best, tier, much);
+        }
+
         /// <summary>The radius of the light of what stays, metres: its area is the money (<see cref="PersonLaw.Pool"/>).</summary>
         public float Shine { get; private set; }
 

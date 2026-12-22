@@ -299,7 +299,7 @@ namespace Why.Frontier
             PersonSelf s = PersonState.Held ?? PersonState.Self;
             float w = s != null ? PersonLaw.Breadth(s.Flows) : 1.66f, x = PersonCast.Now != null && s == PersonState.Beside ? PersonCast.Now.Two[1].Shift.x : PersonCast.Now != null ? PersonCast.Now.Two[0].Shift.x : 0;
             // where two stand it is nearer to the eye than their hands: what both rings say has room there
-            return new Vector3(x + w / 2 + 0.03f, 0, PersonRoot.Upright ? -0.02f : PersonState.Beside != null ? -0.95f : s != null && s.Owns ? 0.75f : 0.30f);
+            return new Vector3(x + w / 2 + 0.03f, PersonCast.Now?.Two[0].Self != null ? PersonCast.Now.Two[0].Head.y : 0.69f, PersonRoot.Upright ? -0.02f : PersonState.Beside != null ? -0.95f : s != null && s.Owns ? 0.75f : 0.30f);
         }
 
         Vector2 OnCanvas(Vector3 stage, out bool before)
@@ -457,10 +457,10 @@ namespace Why.Frontier
                 if (shown) ticks[i].rectTransform.Place(Vector2.zero, new Vector2(0.5f, 0.5f), OnCanvas(was + new Vector3(0.21f * step, 0, 0), out _), new Vector2(5, 5));
             }
 
-            Vector3 hand = held.Owns ? one.Shift + new Vector3(0.05f, 0.16f, 0.10f) : one.Up.At(PersonJoint.RightPalm) + new Vector3(0.06f, 0.05f, 0.05f);
+            Vector3 hand = held.Owns ? one.Ring + new Vector3(one.RingRadius, 0.04f, 0) : one.Up.At(PersonJoint.RightPalm) + new Vector3(0.06f, 0.05f, 0.05f);
             fingers.Show((!tall || fingers.Held) && !held.Asleep, OnCanvas(hand, out before), PersonWords.RareSays(held), before, dt);
             Vector3 top = one.Body.At(PersonJoint.Head);
-            night.Show(true, OnCanvas(top + new Vector3(0, held.Asleep ? 0.05f : 0.02f, 0), out before), PersonWords.NightSays(held), before, dt, 0, tall && held.Owns && PersonState.Beside == null && PersonRoot.High < 1400);
+            night.Show(true, OnCanvas(top + new Vector3(0, held.Asleep ? 0.05f : 0.17f, 0), out before), PersonWords.NightSays(held), before, dt, 0, tall && held.Owns && PersonState.Beside == null && PersonRoot.High < 1400);
         }
 
         void OnDestroy()

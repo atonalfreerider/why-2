@@ -275,7 +275,7 @@ The narrated economy tour is part of the walkthrough (see Narration); generated 
 
 ## Project
 
-Unity 6000.6.5f1, URP 17.6, OpenXR 1.18. Open `Assets/Scenes/Why.unity` (or `Assets/Scenes/Economy.unity`) and press Play; everything is built at
+Unity 6000.7.1f1, URP 17.7, OpenXR 1.19. Open `Assets/Scenes/Why.unity` (or `Assets/Scenes/Economy.unity`) and press Play; everything is built at
 runtime in about two seconds (the original took about 30 s).
 
 * `Docs/ARCHITECTURE.md` - the rendering core: data space, the GPU warp (clock + branch + lens),

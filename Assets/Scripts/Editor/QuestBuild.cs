@@ -135,8 +135,10 @@ namespace Why.EditorTools
                     PlatformIcon[] icons = PlayerSettings.GetPlatformIcons(android, kind);
                     foreach (PlatformIcon i in icons)
                     {
-                        if (i.maxLayerCount >= 2) i.SetTextures(icon, clear != null ? clear : icon);
-                        else i.SetTextures(icon);
+                        // the picture lies at the back and nothing on top; since Unity 6.7 an adaptive icon wants its third layer too (the one-colour one)
+                        var layers = new Texture2D[Mathf.Max(1, Mathf.Clamp(2, i.minLayerCount, i.maxLayerCount))];
+                        for (int k = 0; k < layers.Length; k++) layers[k] = k == 0 || clear == null ? icon : clear;
+                        i.SetTextures(layers);
                     }
 
                     PlayerSettings.SetPlatformIcons(android, kind, icons);
@@ -207,6 +209,34 @@ namespace Why.EditorTools
             }
             settings.depthSubmissionMode = OpenXRSettings.DepthSubmissionMode.Depth16Bit;
 
+            // the middle of each eye's view is drawn sharp and its edge coarser, only as much as the load asks for: this picture is
+            // light upon light over the whole view. Without following the eyes: that would ask for a permission (XrSession sets the level)
+            FoveatedRenderingFeature fovea = settings.GetFeature<FoveatedRenderingFeature>();
+            if (fovea != null)
+            {
+                fovea.enabled = true;
+                settings.foveatedRenderingApi = OpenXRSettings.BackendFovationApi.SRPFoveation;
+                Set(fovea, "useEyeTracking", p => p.boolValue = false);
+                Set(fovea, "m_EnableDynamicFoveation", p => p.boolValue = true);
+            }
+
+            // what one eye never sees is not drawn for it, in every pass; for that both eyes must look out alike
+            if (quest != null)
+            {
+                Set(quest, "m_symmetricProjection", p => p.boolValue = true);
+                Set(quest, "targetDevices", p =>
+                {
+                    // the first Quest can do neither (and Meta dropped it)
+                    for (int i = 0; i < p.arraySize; i++)
+                    {
+                        SerializedProperty device = p.GetArrayElementAtIndex(i);
+                        if (device.FindPropertyRelative("manifestName").stringValue == "quest") device.FindPropertyRelative("enabled").boolValue = false;
+                    }
+                });
+                Set(quest, "m_multiviewRenderRegionsOptimizationMode", p => p.intValue = (int)OpenXRSettings.MultiviewRenderRegionsOptimizationMode.AllPasses);
+                Set(quest, "m_hasMigratedMultiviewRenderRegions", p => p.boolValue = true);
+            }
+
             // hands only: the Quest feature, joints (XR Hands) and Meta's aim pose and pinches; no controller profiles
             foreach (OpenXRFeature f in settings.GetFeatures())
             {
@@ -221,6 +251,22 @@ namespace Why.EditorTools
             }
 
             EditorUtility.SetDirty(settings);
+        }
+
+        /// <summary>Writes a setting its package keeps private.</summary>
+        static void Set(UnityEngine.Object of, string field, Action<SerializedProperty> write)
+        {
+            using SerializedObject o = new SerializedObject(of);
+            SerializedProperty p = o.FindProperty(field);
+            if (p == null)
+            {
+                Debug.LogWarning($"[Why] Quest: {of.GetType().Name} has no setting {field} any more");
+                return;
+            }
+
+            write(p);
+            o.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(of);
         }
     }
 }

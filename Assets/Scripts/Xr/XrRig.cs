@@ -178,6 +178,7 @@ namespace Why.Xr
             {
                 recenterFrames = -1;
                 Recenter();
+                XrSession.Foveate();
             }
 
             if (director == null) director = root.Modules.OfType<DirectorMode>().FirstOrDefault();

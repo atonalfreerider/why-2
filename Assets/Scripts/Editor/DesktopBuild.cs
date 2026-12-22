@@ -2,6 +2,7 @@ using System;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace Why.EditorTools
 {
@@ -36,6 +37,13 @@ namespace Why.EditorTools
 
         static bool Build(BuildTarget target, string path)
         {
+            // left to itself a player for Linux starts on OpenGL, which takes a third longer for the same frame
+            if (target == BuildTarget.StandaloneLinux64)
+            {
+                PlayerSettings.SetUseDefaultGraphicsAPIs(target, false);
+                PlayerSettings.SetGraphicsAPIs(target, new[] { GraphicsDeviceType.Vulkan, GraphicsDeviceType.OpenGLCore });
+            }
+
             BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {
                 scenes = Scenes,

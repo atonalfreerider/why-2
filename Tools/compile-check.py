@@ -38,7 +38,7 @@ def main():
     ap.add_argument("--editor", action="store_true")
     ap.add_argument("--project", default=HERE)
     ap.add_argument("--refs-from", help="also reference the package assemblies in another checkout's Library "
-                                        "(e.g. a build copy that already resolved newly added packages)")
+                                        "(e.g. a build copy that already resolved newly added packages); its own go first")
     args = ap.parse_args()
     project = os.path.abspath(args.project)
 
@@ -94,12 +94,14 @@ def main():
     refs = remapped
     # drop references that are no longer there (Library is rebuilt by the Editor)
     refs = sorted(r for r in refs if os.path.exists(r) and not os.path.basename(r).startswith("Assembly-CSharp"))
-    # de-duplicate by assembly name: prefer the ScriptAssemblies copy (newest package)
-    by_name = {}
+    # one of each name: the packages compiled in Library go before the paths of the project file, which may be of an older editor,
+    # and those of --refs-from before both
+    by_name, at = {}, {}
     for r in refs:
         n = os.path.basename(r).lower()
-        if n not in by_name or "ScriptAssemblies" in r:
-            by_name[n] = r
+        rank = max([k + 1 for k, lib in enumerate(libs) if r.startswith(lib + os.sep)], default=0)
+        if n not in by_name or rank > at[n]:
+            by_name[n], at[n] = r, rank
     refs = sorted(by_name.values())
 
     sources = []

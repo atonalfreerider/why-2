@@ -81,7 +81,12 @@ namespace Why
                 desc.clearBuffer = false;
                 desc.msaaSamples = MSAASamples.None;
                 TextureHandle to = graph.CreateTexture(desc);
-                graph.AddBlitPass(new RenderGraphUtils.BlitMaterialParameters(source, to, material, 0), "Why hue");
+                // the builder is asked for only to say that a headset may skip here too what one eye never sees
+                using (IBaseRenderGraphBuilder builder = graph.AddBlitPass(new RenderGraphUtils.BlitMaterialParameters(source, to, material, 0), "Why hue", true))
+                {
+                    if (builder is IRasterRenderGraphBuilder raster) raster.SetExtendedFeatureFlags(ExtendedFeatureFlags.MultiviewRenderRegionsCompatible);
+                }
+
                 resources.cameraColor = to;
             }
         }

@@ -59,6 +59,21 @@ namespace Why.Xr
             }
         }
 
+        /// <summary>
+        /// How coarse the edge of each eye's view may get, 0 to 1. The runtime goes up to it only while the graphics unit is
+        /// short of time (Editor/QuestBuild.cs switches that on); fine lights begin to shimmer at the edge above about two thirds.
+        /// </summary>
+        const float Fovea = 0.6f;
+
+        /// <summary>Tells the running displays how coarse the edge of the view may get.</summary>
+        internal static void Foveate()
+        {
+            List<XRDisplaySubsystem> displays = new List<XRDisplaySubsystem>();
+            SubsystemManager.GetSubsystems(displays);
+            foreach (XRDisplaySubsystem d in displays) d.foveatedRenderingLevel = Fovea;
+            Debug.Log($"[Why] xr: edge of the view up to {Fovea} coarser on {displays.Count} display(s)");
+        }
+
         /// <summary>Root of the tracking space; position, yaw and uniform scale are driven by <see cref="CameraRig"/>.</summary>
         public static Transform Origin { get; internal set; }
 

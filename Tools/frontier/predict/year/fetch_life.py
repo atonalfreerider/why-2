@@ -127,7 +127,7 @@ def pink():
                 pts.append((int(m[1]) + (int(m[2]) - 1) / 12, sig(float(r[k]))))
         add(f"life.price.{key}", f"Price of {name.lower() if key != 'rice' else name}", unit, "amount", "month",
             "mean", "dearer", pts, "World Bank Commodity Price Data (Pink Sheet)", PINK, BY,
-            "nominal US dollars")
+            "nominal US dollars" + {"beef": "; breaks in the meat priced: 1995, September 2021, January 2024"}.get(key, ""))
 
 
 def ffpi():
@@ -168,7 +168,8 @@ def un():
                 [(float(r["year"]), int(float(r[col]))) for r in rows if r["code"] == code and r[col]],
                 "UN World Population Prospects 2024, through Our World in Data",
                 OWID % ("number-of-births-per-year" if what == "births" else "annual-number-of-deaths-by-world-region"),
-                "CC BY 3.0 IGO (UN), CC BY 4.0 (OWID)", "estimates to 2023 only; the UN's projections are left out")
+                "CC BY 3.0 IGO (UN), CC BY 4.0 (OWID)", "estimates to 2023 only; the UN's projections are left out. For the US the CDC counts differ: in 2023 about "
+                "3.10 million deaths (UN 2.98) and 3.60 million births (UN 3.66)")
 
 
 def cdc():
@@ -194,7 +195,7 @@ def cdc():
     add("life.us.deaths.month", "Deaths a month, US (provisional)", "people", "amount", "month", "sum", "more die",
         [(t, v) for t, v in pts.items() if t < cut - 1e-6], "CDC, NCHS provisional death counts (r8kw-7aab)",
         "https://data.cdc.gov/d/r8kw-7aab", PD,
-        f"all causes; counted as of {asof}; September 2026 and later are left out as still incomplete")
+        f"all causes; counted as of {asof}; the running month and the three before it are left out as still incomplete")
 
 
 def ers():
@@ -204,7 +205,7 @@ def ers():
         hit = [r for r in rows if r["Attribute"].strip().lower().startswith(attr.lower()[:20])]
         base = {int(r["Year"]): float(r["Value"]) for r in hit}
         one = [y for y, v in base.items() if abs(v - 1) < 1e-6]
-        add(id, name, f"index, {one[0]} is 1" if one else "index", "amount", "year", "sum" if "output" in id else "mean",
+        add(id, name, f"index, {one[0]} is 1" if one else "index", "amount", "year", "mean",
             "farms make more" if id.endswith("output") else "farms gain skill", [(float(y), v) for y, v in base.items()],
             "USDA Economic Research Service, Agricultural Productivity in the US, table 1", ERS, PD)
 
@@ -235,11 +236,13 @@ run(both, "over65", "SP.POP.65UP.TO.ZS", "Share aged 65 and over", "percent", "s
 run(both, "childdeaths", "SH.DYN.MORT", "Children who die before five", "per 1,000 born", "amount", "mean",
     "more children die", "UN IGME")
 run(both, "cerealyield", "AG.YLD.CREL.KG", "Cereal yield", "kg per hectare", "amount", "mean", "fields give more", "FAO")
-for code, key, name in (("ER.FSH.CAPT.MT", "fishcaught", "Fish caught, world"),
-                        ("ER.FSH.AQUA.MT", "fishfarmed", "Fish farmed, world")):
-    run(wbline, f"life.world.{key}", code, "WLD", name, "million tonnes", "amount", "sum", "more fish", "FAO", "", 1e-6)
+for code, key, name in (("ER.FSH.CAPT.MT", "fishcaught", "Fish and other water life caught, world"),
+                        ("ER.FSH.AQUA.MT", "fishfarmed", "Fish, shellfish and water plants farmed, world")):
+    run(wbline, f"life.world.{key}", code, "WLD", name, "million tonnes", "amount", "sum", "more fish", "FAO",
+        "farmed includes water plants (seaweed)" if key == "fishfarmed" else "", 1e-6)
 run(wbline, "life.world.forest", "AG.LND.FRST.ZS", "WLD", "Forest, share of land, world", "percent", "share", "last",
-    "more forest", "FAO")
+    "more forest", "FAO",
+    "FAO's own assessment of 2025, as Our World in Data passes it on, reads about 0.9 points higher for 2023")
 run(wbline, "life.world.poor", "SI.POV.DDAY", "WLD", "People below $3.00 a day (2021 PPP), share, world", "percent",
     "share", "mean", "more are poor", "Poverty and Inequality Platform",
     "the World Bank's own estimate; between and after surveys it is modelled")

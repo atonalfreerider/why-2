@@ -13,3 +13,5 @@ work/
 /combine/tables.npz
 # tables fetched from publishers: made again by year/fetch_*.py, not passed on here
 /year/data/
+# holds every value of every line, also of those whose publishers name no open licence: made again by engine.py run
+/year/scores.json

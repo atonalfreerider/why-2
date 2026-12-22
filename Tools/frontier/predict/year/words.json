@@ -1,0 +1,48 @@
+{
+ "words": {
+  "title": "One year ahead",
+  "lead": "185 lines of the physical world, of life and of people, each forecast one year ahead for every year from 1980 to 2025 by a rule that saw only what was known then. Then the same rule for 2027.",
+  "p-rivals": "A miss of 1 means: off by as much as the line usually moves in a year. Our rule was off by 0.93, the best single simple guess by 1.02. It won in all three tiers, but not for prices, the climate lines and the parts of machines: there the simplest guess was as good or better.",
+  "p-pros": "On eight American lines professionals are asked every year. They were better than us on output, unemployment and prices, for they read the news. We were better on long interest and profits. The mean of both was better than the professionals on five of eight.",
+  "p-2027": "What our rule says for 2027. The coloured bar holds 8 of 10 cases, the dark part 5 of 10; the thin mark is the newest value.",
+  "p-arrows": "Does what a country is made of help to say what it will become, or the other way round? Ten years ahead the lower tiers help the upper ones and not the reverse. But once a country's wealth is known, nothing of this is left: it may be only that rich and poor countries differ in everything.",
+  "sources": "Every line has its source in the list beside the scripts. For lines marked * the publisher names no open licence: they are shown without their values."
+ },
+ "limits": [],
+ "tierWords": {"matter": "Matter: energy, climate, machines", "life": "Life: people, food, health", "mind": "Mind: work, money, firms"},
+ "first": "mind.us.output",
+ "cards": [
+  {"id": "matter.warmth", "say": "Likely the warmest year measured"},
+  {"id": "matter.us.electricity.sun", "say": "An eighth more electricity from the sun in the US"},
+  {"id": "matter.us.electricity.coal", "say": "A little less from coal"},
+  {"id": "matter.price.oil", "say": "Oil: nobody beats today's price as a guess"},
+  {"id": "life.world.children", "say": "Fewer children for each woman"},
+  {"id": "life.world.lifelength", "say": "Lives a little longer: 74 years"},
+  {"id": "life.food.food", "say": "Food about as dear as now"},
+  {"id": "mind.us.output", "say": "US output up 2.0%"},
+  {"id": "mind.us.prices", "say": "US prices up 2.6%"},
+  {"id": "mind.us.unemployment", "say": "Unemployment hardly changed: 4.3%"},
+  {"id": "mind.us.pay_real", "say": "An hour of work buys 0.7% more"},
+  {"id": "mind.us.invest_computers", "say": "Spending on computers up by a seventh"}
+ ],
+ "big": [["80 of 100", "values fell into the range that should hold 80"], ["8%", "closer than the best simple guess"], ["6,852", "forecasts of years that are over"]],
+ "score": "Tested on 46 years that are over: 80 of 100 fell inside the range.",
+ "appFirst": "mind.us.output",
+ "show": [
+  ["matter.air.co2", "Carbon in the air", "432 parts per million"],
+  ["matter.warmth", "Warmth", "+1.5 °C, likely a record"],
+  ["matter.us.electricity.sun", "Power from the sun, US", "an eighth more"],
+  ["matter.us.electricity.coal", "Power from coal, US", "a little less"],
+  ["matter.price.oil", "Oil", "about $91, 67 to 144"],
+  ["life.world.people", "People", "8.36 billion"],
+  ["life.world.children", "Children per woman", "2.12, fewer again"],
+  ["life.world.lifelength", "Length of life", "74.0 years"],
+  ["life.food.food", "Price of food", "about as now"],
+  ["life.price.wheat", "Price of wheat", "about as now"],
+  ["mind.us.output", "Output, US", "up 2.0%"],
+  ["mind.us.unemployment", "Unemployment, US", "4.3%"],
+  ["mind.us.prices", "Prices, US", "up 2.6%"],
+  ["mind.us.pay_real", "Pay after prices, US", "up 0.7%"],
+  ["mind.us.invest_computers", "Spent on computers, US", "a seventh more"]
+ ]
+}

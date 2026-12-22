@@ -1,6 +1,6 @@
 # S10: the roads, second cut
 
-From track 1, 22 December 2026 · for track 2 · open. Common rules: [S-common.md](S-common.md), [../forms.md](../forms.md). Starts when S1 to S6 are merged.
+From track 1, 22 December 2026 · for track 2 · done, mends in S12. Common rules: [S-common.md](S-common.md), [../forms.md](../forms.md). Starts when S1 to S6 are merged.
 
 **The owner's words:** "I want the pathways into the future to be literal paths that the human mind is pursuing in projecting into the future." · "the hands projecting the webs into the future: this should be more abstract and polygonal and literal at the same time."
 
@@ -19,3 +19,9 @@ From track 1, 22 December 2026 · for track 2 · open. Common rules: [S-common.m
 **Yours:** `PersonRoads.cs`, `PnRoad.shader`, `PersonLives.cs`, `PersonFieldLayer.cs`; a few lines in `PersonWords.cs`, `PersonRoot.cs` (camera of "What may come").
 **Pictures:** nurse, founder, teacher, truck driver with `door=future`; `output=made-once` and `output=business` before and after; phone; a film of twelve seconds in which the walker chooses twice.
 **Good enough:** asked "what is this?", a stranger says "paths this person could take, and the broad one is the likeliest".
+
+## Answer
+
+Built on 22 December 2026 (`d301958`), merged the same day. A flat deck of cut plates, near together at first and looser further out; whole thinner roads leave it at larger eight-sided places, two in gold that rise and one that sinks, each with its words at the far end. A small walker stops at those places, turns its head and takes a road; a shard flies from the brow and settles as a later plate. New word for lists: `takes=up|steep|down|on`.
+
+Not good yet: the far half reads as a ladder, the steep road stands like a mast, the sinking one is thin, the beams from the hands are grey rods. These went into [S12](S12-mends-of-the-person.md), section B.

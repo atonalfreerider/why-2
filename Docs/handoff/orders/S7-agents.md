@@ -1,6 +1,6 @@
 # S7: agents go out from the mind
 
-From track 1, 22 December 2026 · for track 2 · open. Common rules: [S-common.md](S-common.md), [../forms.md](../forms.md). Starts when S3, S4 and S5 are merged. The theory: [THEORY-3.md](../../theory/THEORY-3.md), rules C7 to C9 and part 4.
+From track 1, 22 December 2026 · for track 2 · done, mends in S12. Common rules: [S-common.md](S-common.md), [../forms.md](../forms.md). Starts when S3, S4 and S5 are merged. The theory: [THEORY-3.md](../../theory/THEORY-3.md), rules C7 to C9 and part 4.
 
 **The owner's words:** "We want to consider up-to-date theories about agentic economies and agents buying and selling from other agents. We want to look at tech-enabled humans who can benefit from this and produce upward mobility in the economic ladder and then also in the social recognition space."
 
@@ -22,3 +22,9 @@ From track 1, 22 December 2026 · for track 2 · open. Common rules: [S-common.m
 **Yours:** new `PersonAgents.cs`, `PnAgent.shader`; small additions in `PersonState.cs`, `PersonRoot.cs`, `PersonWords.cs`, the button in the panel of the person.
 **Pictures:** nurse, teacher, software engineer with `agents=1`, `door=people` and `door=future`, one with `output=made-once`, phone; a film of ten seconds.
 **Good enough:** asked "what are the small blue things?", a stranger says "helpers that run errands for this person's mind and deal with each other".
+
+## Answer
+
+Built on 22 December 2026 (`e2fc859`; `PersonAgents.cs`, `PnAgent.shader`, `Tools/frontier/build_agents.py` for the sentences and their sources, `Tools/look/lists/agents.txt`), merged the same day. Six cut splinters come loose from the head; one flies to the Tree and brings back a thread, one meets a paler splinter and bargains, one waits at the hand until the palm answers. The roads do not move by it, and the view says that nobody has counted a life yet. They are drawn larger than 5 cm, else they are lost.
+
+Not good yet: the making is a dotted line, the thread a wire, the sentence on paying lies across the body. These went into [S12](S12-mends-of-the-person.md), section A. Not tried: a headset, a real phone.

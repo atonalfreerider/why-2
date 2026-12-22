@@ -1,6 +1,6 @@
 # S8: the next year, and what may come, as roads
 
-From track 1, 22 December 2026 · for track 2 · open. Common rules: [S-common.md](S-common.md), [../forms.md](../forms.md). Two parts; they may be built one after the other.
+From track 1, 22 December 2026 · for track 2 · done, mends in S11 and S13. Common rules: [S-common.md](S-common.md), [../forms.md](../forms.md). Two parts; they may be built one after the other.
 
 **The owner's words:** "I want the pathways into the future to be literal paths that the human mind is pursuing in projecting into the future." · "I also want to see prediction results using old data, predicting old data, and then carrying these predictions into the next year, 2027."
 
@@ -23,3 +23,11 @@ The grains behind the curtain become roads like those of a person (S5): the many
 **Yours:** `Assets/Scripts/Frontier/Next/*` and their shaders; new `NextYear.cs`, `NxRoad.shader`.
 **Pictures:** `mode=next`, `mode=next event=…`, the new tab with 2027, with 2008 → 2009, with 2019 → 2020, phone, a film of ten seconds that plays 2015 to 2027.
 **Good enough:** a stranger says "this was known, this was guessed, and here it was wrong".
+
+## Answer
+
+Built on 22 December 2026 in two parts, merged the same day.
+
+**Part 1** (`54f1037`; `NextYear.cs`, `NxRoad.shader`): the tab "Next year" comes first under "What next". Past years read well, 2027 not enough: the windows are thin as icons and nothing but the gap says that this side is guessed. Redesigned in [S11](S11-gates.md).
+
+**Part 2** (`238c6e0`; `NextGpu.cs`, `NxPlate.shader`; `NxGrain` and `NxStream` are gone): no grains any more. The river is closed plates, what may come are loose roads, a surprise is white. A whole group after "What happened?" is still a knot, and mixed strands look like confetti: [S13](S13-calmer-roads-ahead.md).

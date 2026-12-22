@@ -28,7 +28,7 @@ Twenty minutes, in this order. **New since the morning** is marked with a star.
 3. Press **Tab**. This is the present: ★ the Tree, cut the same way. At the top the machines that think, under each thing what it needs, above all of them the golden ring of those who own it.
 4. Press **1 to 5**: who does the work, who pays whom, who is hard to push out, who is seen, what may come. Click **NVIDIA**, then **TSMC**. On the card try "What if it stops?".
 5. ★ **Zoom into a person** (or "Place me"). The river of value runs through the head, and only through the head. Under "Future" roads leave the hands; the mind looks along one after the other, and a small walker tries it.
-6. ★ In the same place press **"With agents"**: splinters of the mind fly out, look for things, bargain with the splinters of others and come home. What they never do is pay.
+6. ★ In the same place press **"With agents"**: splinters of the mind fly out, look for things, bargain with the splinters of others and come home. Paying they leave to the person: today fewer than one order in 200 is placed by a machine.
 7. ★ Press **Space** until "What next", first tab **"Next year"**: fifteen lines on three terraces, their forecast for 2027, and what the same rule said for every year since 1980. Pull the year back to 2008 or 2019 and see it miss. The other tabs are roads now too.
 8. Press **L** for the laws of survival, **W** for the pushes. Pull the year back to **1900** and let it run to today.
 9. **Space** once more, *Where*: the lands, as large as their power.

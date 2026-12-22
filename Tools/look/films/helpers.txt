@@ -1,5 +1,5 @@
 @1600x900
-# Helpers that think: a teacher's mind sends them out, they look, bargain, make, and never pay; what that does to being seen and to the roads ahead.
+# Helpers that think: a teacher's mind sends them out, they look, bargain and make, and leave the paying to the teacher; what that does to being seen and to the roads ahead.
 set view=frontier wait=1
 set2 mode=why person=school-teacher wait=9
 a film=5

@@ -1,6 +1,6 @@
 # S9: second cut of the person, after looking at the first
 
-From track 1, 22 December 2026 · for track 2 · open. Common rules: [S-common.md](S-common.md), [../forms.md](../forms.md). Starts when S1 to S6 are merged.
+From track 1, 22 December 2026 · for track 2 · done, mends in S12. Common rules: [S-common.md](S-common.md), [../forms.md](../forms.md). Starts when S1 to S6 are merged.
 
 **What is good and stays.** Solid figures of few flat faces on a dark slab, a dark glass head with a turning cut stone in it, light that goes from shard to shard, gold only for the founder, the river through the head.
 
@@ -18,3 +18,9 @@ From track 1, 22 December 2026 · for track 2 · open. Common rules: [S-common.m
 **Yours:** `Tools/frontier/person_bodies.py`, `person_hand.py`, `person-bodies.bytes`, `PersonBodies.cs`, `PersonMind.cs`, `PnBody.shader`, `PnMind.shader`, `PersonCast.cs`; `PersonMoat.cs` and its shader; `PersonRiver.cs`, `PersonRiverLayer.cs` and the shader of the strands (for 8 and 9).
 **Pictures:** nurse, founder, truck driver, asleep, `door=money` from the front, `door=power`, hands near, `door=future`, phone, a film of ten seconds from behind and one from the front.
 **Good enough:** nobody says "vest" or "robot"; asked "what does this person do?", a stranger says "they look ahead and lay a path".
+
+## Answer
+
+Built on 22 December 2026 (`ba6b1cd`), merged the same day. Green gives way to red and blue facet by facet, without belt or collar; loose plates stand off over the shadows and breathe; the moat is a flat ring of blades, open toward the hand; trunk and legs hide the river that has passed the head. From the side the head has a brow, a nose, a chin and a long stone that points forward.
+
+Not good yet: from behind, the usual view, one does not see that the head looks ahead; the two sheaves behind the head have corners; the sleeper's chest plates stand up. These went into [S12](S12-mends-of-the-person.md), section B.

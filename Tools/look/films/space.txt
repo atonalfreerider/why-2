@@ -7,7 +7,7 @@ c film=8 cue=0.1:view=stars,5.5
 d film=9 cue=0.1:view=earth,6
 e film=7 cue=0.1:view=life,5
 #| 0.6 6.4 All that ever happened, on one clock
-#| 7.4 15.6 Space is the red wheel: every blade is a size we know,\Neach one peels off our own line and grows as it goes
-#| 16.4 23.6 Between two blades: one small fin\Nfor every ten times wider
+#| 7.4 15.6 Space is the red wheel: every blade is a size we know, each one peels off our own line and grows as it goes
+#| 16.4 23.6 Between two blades: one small fin for every ten times wider
 #| 24.4 32.6 Down here is our ground. The Earth, four and a half billion years
 #| 33.4 39.6 and on it, life

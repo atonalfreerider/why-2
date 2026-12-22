@@ -3,14 +3,14 @@
 set view=frontier wait=1
 set2 mode=why wait=7
 a film=6 cue=1.2:fly=5,closer:0.86
-b film=11 cue=0.3:person=hospital-nurse
-c film=13 cue=0.3:door=future
+b film=12 cue=0.3:person=hospital-nurse
+c film=14 cue=0.3:door=future
 d film=6 cue=0.3:choose=1
-e film=11 cue=0.2:output=made-once cue=3.5:choose=0
+e film=11 cue=0.2:choose=0 cue=0.4:output=made-once
 #| 0.6 5.4 Everyone works somewhere on this Tree
-#| 6.8 11.6 One of them: a hospital nurse
-#| 12.2 16.6 All the money that needs this work runs through the mind.\NAlmost all of it runs on
-#| 17.6 22.6 What may come: eight hundred lives, worked out,\Neach road as broad as it is likely
-#| 23.4 29.4 The mind tries them, one after the other
-#| 30.4 35.4 What else could leave these hands?
-#| 36.4 45.6 One thing more that others can use without you:\Nsome roads now lead higher, most still do not
+#| 6.8 10.8 One of them: a nurse in a hospital
+#| 11.4 17.6 All the money that needs this work runs through the mind. Almost all of it runs on
+#| 18.8 25.0 What may come: eight hundred lives, worked out. The broader the road, the likelier
+#| 25.8 31.6 The mind sends someone ahead, on one road after the other
+#| 32.6 37.8 Other work: further up more money runs past, further right one is harder to replace
+#| 39.0 48.4 Or one thing more that others can use without you: some roads now lead higher, most still do not

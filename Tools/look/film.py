@@ -18,11 +18,12 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 RATE = 30
+STRIP = 0.11          # captions stand in a strip of their own under the picture, so they never lie on the app's words
 
 
 def captions(rows, wide, high, path):
     stamp = lambda s: f"{int(s // 3600)}:{int(s // 60 % 60):02d}:{s % 60:05.2f}"
-    size = round(min(wide, high) * 0.036)
+    size = round(min(wide, high) * 0.034)
     head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {wide}
@@ -31,7 +32,7 @@ WrapStyle: 0
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: words,Liberation Sans,{size},&H00F2F2F2,&H00F2F2F2,&HA0000000,&H00000000,0,0,0,0,100,100,0.3,0,1,{max(2, size // 11)},0,2,{wide // 10},{wide // 10},{round(high * 0.13)},1
+Style: words,Liberation Sans,{size},&H00F2F2F2,&H00F2F2F2,&HA0000000,&H00000000,0,0,0,0,100,100,0.3,0,1,{max(2, size // 11)},0,2,{wide // 10},{wide // 10},{round(high * 0.012)},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -83,9 +84,10 @@ def main():
         row = os.path.join(out, name + ".frames")
         open(row, "w").write("".join(f"file '{f}'\nduration {1 / RATE:.6f}\n" for f in order))
         words = os.path.join(out, name + ".ass")
-        captions(said, wide, high, words)
+        strip = round(high * STRIP / 2) * 2 if said else 0
+        captions(said, wide, high + strip, words)
         end = len(order) / RATE
-        subprocess.check_call(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", row, "-vf", f"ass={words},fade=in:0:12,fade=out:st={end - 0.6:.2f}:d=0.6,format=yuv420p",
+        subprocess.check_call(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", row, "-vf", f"pad={wide}:{high + strip}:0:0:black,ass={words},fade=in:0:12,fade=out:st={end - 0.6:.2f}:d=0.6,format=yuv420p",
                                "-r", str(RATE), "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-movflags", "+faststart", "-an", os.path.join(out, name + ".mp4")])
         os.remove(row)
         print(f"{name}.mp4: {end:.1f} s, {os.path.getsize(os.path.join(out, name + '.mp4')) / 1e6:.1f} MB")

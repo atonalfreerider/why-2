@@ -271,6 +271,21 @@ of their own beside `laws/` and `combine/`.
 The full notes: [design/why.md](design/why.md) (the law of the Tree and the five questions every form must answer), [design/moats-laws-futures.md](design/moats-laws-futures.md), [design/one-person.md](design/one-person.md),
 [design/what-next.md](design/what-next.md), [design/space.md](design/space.md). What was asked for, in the words it was asked: [direction.md](direction.md).
 
+### What strangers read, and what they do not (22 December 2026)
+
+Three helpers who knew nothing of the project saw six films without captions, first as a carpenter, a retired history teacher and a student of design. The sheets are made by `Tools/look/strangers.py`. What it taught, beyond the single faults (orders S14 to S17):
+
+1. **A form carries when it is a thing people know, doing what that thing does.** Read at once by all three: a cup of scales with a treasure in it and two thin climbers that do not get over the rim; a tree with roots; slabs with a small walker; a cable that frays. Not read: petals at the wrist, blades as sizes, rings in the air, a spray from the head.
+   So one meaning gets one form everywhere. The moat is a wall of scales, on the Tree and on an arm.
+2. **What is not drawn is read as not there.** 5 of 100 dollars of 2015 were drawn, 54 of 1900, and all three saw an economy that shrank. Whoever leaves something out draws the rest as dark.
+3. **The brightest thing is taken for the most important.** Gold on the unlikely roads told the opposite of the numbers.
+4. **A number that changes needs a cause that is seen.** All three asked what the nurse had *done*.
+5. **One thing at a time.** Six helpers on six errands were followed by nobody. One errand, its goal lit, the rest at a third.
+6. **A switch of the picture is a new film.** Something known must go along: the flight from the Tree to a person was good, the cut from the Tree to the roads was not.
+7. **The question behind the forecast is always "What did it not see coming?"** The answer now stands in the year itself (`events` in `Tools/frontier/predict/year/words.json`).
+
+Test every new picture like this before the owner sees it. It takes two minutes; captions off, three strangers, "say so if a form tells you nothing".
+
 ### One world instead of three: tried, and the answer is no
 
 **What the sketch showed** (22 December 2026, [design/avenue.md](design/avenue.md), with pictures): the avenue does not win, so the three modes stay. From today one sees 3 of 100 leaves of 1929, for the Trees hide each other; turned to the side they become posts; and "each taller than the last" is not true.

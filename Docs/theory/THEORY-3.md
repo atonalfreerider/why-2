@@ -1,7 +1,7 @@
 # Why things change: matter, life, mind
 
 *Track 1, 22 December 2026. It goes on from [THEORY-2.md](THEORY-2.md) (what stands, what falls, how long a place is held) and asks what moves it all. The facts come from [sources-3.md](sources-3.md): 122 findings, each opened again by a second reader who tried to refute it; where the two disagreed, this page follows the second.
-Two more readers then attacked the page itself and made 50 objections; nearly all were right and are worked in. Parts 1 to 5 were finished before the two tests of part 6 were run and are not changed afterwards.*
+Two more readers then attacked the page itself and made 50 objections; nearly all were right and are worked in. Parts 1 to 5 were finished before the two tests of part 6 were run and are not changed afterwards. **A third reading found sentences in part 4 that say more than their sources: [part 8](#8-what-part-4-got-wrong) corrects them.***
 
 **The guess, in one sentence:** what lies below limits how much is possible, what lies above chooses among the possible things, and when one thing becomes cheap, value often moves to something beside it that is still scarce.
 
@@ -119,13 +119,13 @@ And those who are ahead use it more: 58 of 100 with a higher degree, 32 without 
 
 | Rule | Settled today | What it really shows |
 | --- | --- | --- |
-| **C2**, a pace is part lasting, part luck (chance given: 60) | **stands** | 185 lines, 46 years: off by 0.93 of a usual year's change, the best simple guess by 1.02. Built anew by somebody else: 0.94 against 1.04. But one number does as well as our forty-four |
+| **C2**, a pace is part lasting, part luck (chance given: 60) | **stands** | 185 lines, 46 years: off by 0.93 of a usual year's change, the usual pace, the best of the simple guesses, by 1.02. Built anew by a second reader: 0.94 against 1.04. But one number does as well as our forty-four |
 | **C1**, the lower helps to foresee the upper (chance given: 40) | **stands by its own measure, and we do not lean on it** | At ten years energy, warmth, births and health help to foresee output and knowledge, not the reverse. Once a country's wealth is known, nothing of it is left |
 
 **Three things learned.**
 
 1. **What lasts is slow.** The last year's pace tells nothing about the next one once the pace of five and of thirty years is known. A forecast in one sentence: *it goes on from where it stands, at four fifths of its usual pace*. What was special about last year was mostly luck. The exceptions are things that move by counting bodies, such as people and age.
-2. **A pace knows nothing of breaks.** In calm years 85 to 90 of 100 values fell where they should. In 2009, 2020 and 2021 it was about half. So a forecast needs two parts: how things go on, and what could break them (rule R2 of [THEORY-2](THEORY-2.md) says who then falls, never when). The second part has no test yet that deserves the name.
+2. **A pace knows nothing of breaks.** In the typical year 85 of 100 values fell where 80 should (60 in the worst of them, 97 in the best). In 2009, 2020 and 2021 it was about half. So a forecast needs two parts: how things go on, and what could break them (rule R2 of [THEORY-2](THEORY-2.md) says who then falls, never when). The second part has no test yet that deserves the name.
 3. **Our reasons have not yet earned their place.** 26 arrows, each written down beforehand with its sign, made the forecasts of 16 lines 2 of 100 better, which chance alone could do. They helped where the American business cycle is concerned (unemployment 14 of 100, output 13, jobs in building 25) and did harm for consumer prices, whose miss grew by two thirds. Picked out afterwards, that is a hint for the next test and no result. It is a hard finding for a page about causes. It does not say that causes are not there. It says that at one year's distance most of them are already in the pace, or in the price, or that we do not know them well enough.
 
 **What follows for how a forecast is made.** Point 2 of part 5 becomes simpler (one number, not a table), point 4 stays empty for now, and point 6 gets more weight: the mean of a plain pace and of people who read the news beat those people on five of eight lines, and for growth in 155 countries as well.
@@ -135,17 +135,28 @@ And those who are ahead use it more: 58 of 100 with a higher degree, 32 without 
 *Written by a model of Anthropic, a firm that gains if the second or third road comes. The odds are my judgement, not a calculation.*
 
 **Where it stands at the end of 2026.** What the best machines can do grows fast: the length of a task they manage half of the time doubles about every 3.6 months (with a huge range of error), and the price of a given ability falls about 13 times a year. What people *do* with them grows more slowly. In America 39 of 100 workers used one in the past week, but it touched 6 of 100 working hours and saved 2.
-In the European Union 32.5 of 100 firms use one, 20 a year before. Output for each hour of work grows about 2.4% a year, no faster than its mean since 2019. The brakes are matter: a transformer takes two to three years to arrive, a gas turbine about five, a line to the grid five to ten.
+In the European Union 32.5 of 100 firms with ten people or more use one, 20 a year before. In America output for each hour of work stood 2.4% above the year before in autumn 2026, about its mean since 2019 (2.3%). The brakes are matter: a transformer takes two to three years to arrive, a gas turbine about five, and the wait for a line to the grid can last five to ten.
 
 | Road to 2035 | What is said about it | What one would see in 2027 | My odds |
 | --- | --- | --- | --- |
 | **Held back.** The part that did not get faster decides (C5) | output 1 to 2 of 100 higher in ten years (Acemoglu; Penn Wharton) | machines touch under 10 of 100 working hours; output per hour grows less than 2% | 35 |
 | **Like electricity or the computer.** Slow at first, then for ten years half a point to one and a half more growth a year | 0.4 to 1.3 points a year in America (authors at the OECD); the web's boom gave 1 to 1.5 | 10 to 25 of 100 hours; output per hour 2 to 4% | 55 |
-| **Runs away.** Machines make the machines that think | growth above 30% a year needs half to two thirds of all tasks done by machines (Epoch AI) | more than 25 of 100 hours; output per hour above 5%; power and chips no longer the brake | 10 |
+| **Runs away.** Machines make the machines that think | growth above 30% a year needs about 50 to 70 of 100 tasks done by machines (Epoch AI) | more than 25 of 100 hours; output per hour above 5%; power and chips no longer the brake | 10 |
 
-The earlier ones took their time: electricity about forty years from the first power station until factories got faster, the computer about 24.
+The earlier ones took their time: electricity about forty years from the first power station until factories got faster, the computer ≈24 (from the first chip with a whole processor, 1971; the starting year is our choice).
 
 **What stays scarce when thinking gets cheap?** If C5 is right, that is where value goes: power and lines to the grid; chips and memory; the trust of others and their attention, which has 24 hours a day; permission (laws, licences); hands that care for people and build; the right to decide and to own. This is a guess with a test: C5 names three makers of chips and the day.
 
 **What it does to a person.** Three things are known a little: the tool lifts those behind in a set task (C8); it lifts those who are already ahead where one must choose the task; the first rung gets narrower for the young. What nobody knows is where they end after ten years. A small world worked out in numbers ([LADDER.md](../../Tools/frontier/predict/ladder/LADDER.md), simulated) says what to watch: at the bottom the five changes nearly cancel;
 at the top and in being seen they do not, because when everybody's agent compares many offers, everybody finds the same few. What would decide it: whether set work remains, whether good agents are free, whether agents choose by name or by fit, and who owns the machines.
+
+## 8. What part 4 got wrong
+
+*Later on 22 December 2026 a third reader opened the sources again and tried to refute 68 claims. Part 4 stands as it was written; this is what it should say.*
+
+- **The young in Denmark: I had it the wrong way round.** Part 4 sets "nothing above 2 of 100 in Denmark's pay records" against the fall among the young in America. The [same study](https://www.rfberlin.com/wp-content/uploads/2026/03/26078.pdf) finds that fall in Denmark too, in several of the exposed occupations. What it does not find is any more of it at firms that took up chatbots: there the share of young people in work moved by less than a third of a point.
+  The 2 of 100 are about pay and hours of all. So the young do have it harder in exposed work in both countries, and in the one country where one can look inside the firms, the machine does not explain it.
+- **Yale's "no trace"** is about the whole labour market, not about the young.
+- **Petrol stations:** prices drifted up by 36 to 38 of 100 of the margin where *all of two or three* rivals let software set them, not only where both of two did.
+- **"Far less than one order in a hundred"** is under 0.5% of all *payments* at one large payment firm, tills in shops included (Adyen). Rule C7 is settled by the same firm's count, which makes it easier to keep: a shop's till is no place for an agent.
+- **32 million firms without staff** come from a private page that adds up the Census figures; we could not open the Census total itself. Over a quarter of the rise is in transport, so it says little about one person doing what took a firm.

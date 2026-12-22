@@ -27,7 +27,7 @@ function fan() {
   const a = f(lo), b = f(hi), pad = (b - a) * .06 || 1, X = y => L + (y - y0) / (2027 - y0) * (W - L - R), Y = v => U + (1 - (f(v) - a + pad) / (b - a + 2 * pad)) * (H - U - B);
   const ticks = []; if (log) { for (let e = Math.floor(a); e <= b; e++) for (const m of (b - a > 2.2 ? [1] : [1, 3])) { const v = m * 10 ** e; if (f(v) >= a && f(v) <= b) ticks.push(v); } } else { const raw = (hi - lo) / 5, p = 10 ** Math.floor(Math.log10(raw || 1)), st = [1, 2, 5, 10].map(k => k * p).find(k => k >= raw) || 1; for (let v = Math.ceil(lo / st) * st; v <= hi + 1e-9; v += st) ticks.push(+v.toPrecision(6)); }
   ticks.forEach(v => { S(s, 'line', { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: 'var(--rule)' }); S(s, 'text', { x: L - 8, y: Y(v) + 4, 'text-anchor': 'end' }, num(v)); });
-  const every = W < 560 ? 20 : 10; for (let y = Math.ceil(y0 / every) * every; y <= 2020; y += every) S(s, 'text', { x: X(y), y: H - 10, 'text-anchor': 'middle' }, y);
+  const every = W < 560 ? 20 : 10; for (let y = Math.ceil(y0 / every) * every; y <= 2020; y += every) if (X(2027) - X(y) > 62) S(s, 'text', { x: X(y), y: H - 10, 'text-anchor': 'middle' }, y);
   const c = `var(--${l.tier})`;
   l.past.forEach(p => { if (p.length > 3 || p.length === 4) S(s, 'line', { x1: X(p[0]), x2: X(p[0]), y1: Y(p[2]), y2: Y(p[3]), stroke: c, 'stroke-width': Math.max(3, (W - L - R) / (2027 - y0) * .5), opacity: .28 }); });
   S(s, 'path', { d: 'M' + l.years.map(p => `${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join('L'), fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2, 'stroke-linejoin': 'round' });

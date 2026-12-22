@@ -537,7 +537,7 @@ namespace Why.Frontier
             if (flows.enabled != streams.Any) flows.enabled = streams.Any;
             held = Mathf.MoveTowards(held, NextState.Held ? 1 : Pointed ? 0.6f : 0, dt * 4);
             curtain.SetFloat("_Held", held);
-            curtain.SetVector("_High", new Vector4(0.055f * NextStage.Height, 0.955f * NextStage.Height, NextStage.Upright ? 1.0f : 1.35f, 0));
+            curtain.SetVector("_High", new Vector4(0.10f * NextStage.Height, 0.90f * NextStage.Height, NextStage.Upright ? 0.8f : 1.05f, 0));
             // the strand whose roads are open has its name lit, as under the pointer
             Name(rig, hovered ?? gpu.Open);
         }
@@ -755,9 +755,9 @@ namespace Why.Frontier
                 float moves = c.Untold(told) || NextWords.Vague(k, c, told) ? 0 : Mathf.Min(2, Mathf.Abs(c.Mid[told]));
                 float weight = 0.55f * Mathf.Sqrt(c.Amount[told] / g.Most) + 0.22f * moves + 0.06f * (1 - k.Rank / (float)g.Strands.Count);
                 int after = ran ? NextState.Measured(k, c, NextState.After) : 0;
-                // nobody measured what became of it
-                if (ran && !alone && after == 0 && k != hovered) continue;
-                if (after > 0 && c.Missed(after)) weight += 1 + 0.4f * Mathf.Min(3, Mathf.Abs(c.Real[after] - c.Mid[after]));
+                // nobody measured what became of it, or a phone leaves it out
+                if (ran && !alone && (after == 0 || gpu.LeftOut(s)) && k != hovered) continue;
+                if (after > 0 && c.Missed(after)) weight += 1 + 0.4f * Mathf.Min(3, Mathf.Abs(c.Real[after] - c.Mid[after])) + (gpu.Surprised(s) ? 3 : 0);
                 if (k == NextState.Picked || k == gpu.Open) weight += 9;
                 ranked.Add((s, weight));
             }
@@ -793,7 +793,7 @@ namespace Why.Frontier
                 bool left = put.Left;
                 labels.SetText(l, put.Text);
                 Size(l, NameSize);
-                l.Color = left || pointed ? Color.white : ran ? new Color(0.68f, 0.70f, 0.75f) : GraphStyle.Text;
+                l.Color = left && (alone || gpu.Surprised(s)) || pointed ? Color.white : ran ? new Color(0.68f, 0.70f, 0.75f) : GraphStyle.Text;
                 l.Priority = 200 + (left ? 40 : 0) + (pointed ? 80 : 0) - 0.01f * s;
                 column.Add(new Row { Label = l, Strand = s, At = at, Y = at.y, Wide = put.Wide });
                 if (!tells || close || asked >= MostTold) continue;

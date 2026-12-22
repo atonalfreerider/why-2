@@ -148,7 +148,8 @@ namespace Why.Frontier
             rise = Mathf.Min(MostRise, (NextStage.Upright ? 1.50f : 1.62f) / g.Reach);
             int most = 0;
             for (int c = 0; c < g.Casts.Length; c++) most = Mathf.Max(most, g.Strands.FindAll(k => k.At[c] != null).Count);
-            slim = Mathf.Lerp(0.52f, 0.34f, (most - 4) / 20f);
+            // broad enough for three bands to be read in a strand of middle size
+            slim = Mathf.Lerp(0.66f, 0.44f, (most - 4) / 20f);
             behind = NextStage.Behind(g);
             for (int i = 0; i < Stands; i++) stand[i] = i < g.Casts.Length ? new Vector4(NextStage.Curtain(g, g.Casts[i]), 0, 0, 0) : new Vector4(-1000, 0, 0, 0);
             fans = new Fan[g.Casts.Length];
@@ -232,7 +233,10 @@ namespace Why.Frontier
         /// <summary>So much of the room over and under a lane is true to scale.</summary>
         const float Exact = 0.70f;
 
-        float Radius(float amount) => Mathf.Max(0.024f, slim * NextStage.Radius * Mathf.Sqrt(Mathf.Max(0, amount) / laid.Most));
+        float Radius(float amount) => Mathf.Max(Thinnest, slim * NextStage.Radius * Mathf.Sqrt(Mathf.Max(0, amount) / laid.Most));
+
+        /// <summary>Half the breadth of the thinnest arm: below it its bands could not be told apart.</summary>
+        const float Thinnest = 0.032f;
 
         void Arms(NextBook.Group g)
         {
@@ -278,8 +282,7 @@ namespace Why.Frontier
                 }
 
                 strandRow[Most + s] = new Vector4(lane[s], back[s], Glow[s], Mathf.Clamp(k.Last - year, 0, NextState.Span));
-                // of several that are asked about each has one colour, so that one can tell whose light it is
-                strandRow[2 * Most + s] = Upto(asked[s] > 0 && asks.Count > 1 ? Vector4.Lerp(k.Works, Mostly(k.Works), Mathf.SmoothStep(0, 1, asked[s])) : k.Works);
+                strandRow[2 * Most + s] = Upto(k.Works);
             }
 
             for (int s = g.Strands.Count; s < Most; s++) strandRow[s] = Vector4.zero;
@@ -288,18 +291,59 @@ namespace Why.Frontier
             turned = year;
         }
 
+        /// <summary>At most so many arms keep their full light once one knows what came: the largest misses. A phone shows no more than so many of the largest arms at all.</summary>
+        const int Surprises = 8, OnAPhone = 8;
+
+        /// <summary>Of each arm, once one knows what came: 1 it left its cloud and is told in full, -1 it steps back, -2 a phone leaves it out; 0 where neither is said.</summary>
+        readonly float[] fate = new float[Most];
+
+        readonly List<(int strand, float by)> order = new List<(int, float)>();
+
+        /// <summary>An arm that left its cloud and is one of those that are told in full.</summary>
+        public bool Surprised(int s) => fate[s] > 0;
+
+        /// <summary>A phone leaves this arm out once reality has run.</summary>
+        public bool LeftOut(int s) => fate[s] < -1.5f;
+
         /// <summary>How each arm ends: what left its cloud, and when; what held; how far its middle can be told.</summary>
         void Fates(NextBook.Group g)
         {
             int after = NextState.After;
+            bool alone = NextState.Picked != null || NextState.Example != null;
+            Array.Clear(fate, 0, Most);
+            order.Clear();
+            foreach (NextBook.Strand k in g.Strands)
+            {
+                NextBook.Cast c = k.At[NextState.Cast];
+                int h = NextState.Measured(k, c, after);
+                bool missed = h > 0 && c.Missed(h);
+                if (alone) fate[k.Index] = NextState.Asks(k) && missed ? 1 : 0;
+                else fate[k.Index] = -1;
+                // how far outside its cloud it ended, in doublings: that is the miss
+                if (!alone && missed) order.Add((k.Index, Mathf.Max(c.Real[h] - c.High80[h], c.Low80[h] - c.Real[h])));
+            }
+
+            order.Sort((a, b) => a.by != b.by ? b.by.CompareTo(a.by) : a.strand.CompareTo(b.strand));
+            for (int i = 0; i < order.Count && i < Surprises; i++) fate[order[i].strand] = 1;
+            if (!alone && NextStage.Upright)
+            {
+                order.Clear();
+                foreach (NextBook.Strand k in g.Strands)
+                {
+                    if (k.At[NextState.Cast] is NextBook.Cast c) order.Add((k.Index, c.Amount[Mathf.Min(NextState.Told, c.Ahead)]));
+                }
+
+                order.Sort((a, b) => a.by != b.by ? b.by.CompareTo(a.by) : a.strand.CompareTo(b.strand));
+                for (int i = OnAPhone; i < order.Count; i++) fate[order[i].strand] = -2;
+            }
+
             for (int s = 0; s < g.Strands.Count; s++)
             {
                 NextBook.Strand k = g.Strands[s];
                 NextBook.Cast c = k.At[NextState.Cast];
                 int h = NextState.Measured(k, c, after);
-                bool missed = h > 0 && c.Missed(h), alone = NextState.Picked != null || NextState.Example != null;
-                strandRow[3 * Most + s].y = alone && !NextState.Asks(k) ? 0 : missed ? 1 : h > 0 && !alone && !c.Untold(h) ? -1 : 0;
-                strandRow[3 * Most + s].z = missed ? c.Left(h) : 0;
+                strandRow[3 * Most + s].y = fate[s];
+                strandRow[3 * Most + s].z = h > 0 && c.Missed(h) ? c.Left(h) : 0;
                 // no middle at all where the range is too wide for a number, but a test always tells its own; where it would turn, up to its
                 // lowest point, and below nothing where beyond it not even the range is known
                 float sure = c == null ? 2 : c.turns ? c.Sure / (float)NextState.Told : c.Vague(NextState.Told) && !(NextState.Example != null && NextState.Asks(k)) ? 0 : 2;
@@ -365,17 +409,21 @@ namespace Why.Frontier
             return into;
         }
 
-        /// <summary>Shares as the shaders read them: up to which chance a grain is matter, life, mind; what is left is wealth.</summary>
-        internal static Vector4 Upto(Vector4 works) => new Vector4(works.x, works.x + works.y, works.w > 0.002f ? works.x + works.y + works.z : 2, 0);
+        /// <summary>A share smaller than this has no band of its own.</summary>
+        const float LeastBand = 0.04f;
 
-        /// <summary>All of it in the tier it works in most.</summary>
-        static Vector4 Mostly(Vector4 works)
+        /// <summary>
+        /// Shares as the shaders read them: how high up a strand the bands of matter, life and mind reach (0 its foot, 1 its top);
+        /// what is above them is wealth. A boundary that has nothing under it lies off the strand. No shares at all: all below zero.
+        /// </summary>
+        internal static Vector4 Upto(Vector4 works)
         {
-            int best = 0;
-            for (int i = 1; i < 4; i++) best = works[i] > works[best] ? i : best;
-            Vector4 all = Vector4.zero;
-            all[best] = 1;
-            return all;
+            float sum = 0;
+            for (int i = 0; i < 4; i++) sum += works[i] = works[i] < LeastBand ? 0 : works[i];
+            if (sum <= 0) return new Vector4(-9, -9, -9, 0);
+            works /= sum;
+            float matter = works.x, life = matter + works.y, mind = life + works.z;
+            return new Vector4(matter > 0 ? matter : -1, life > 0 ? life : -1, works.w > 0 ? mind > 0 ? mind : -1 : 2, 0);
         }
 
         /// <summary>Years after a forecast that were measured, at most as far as it reaches.</summary>
@@ -863,8 +911,9 @@ namespace Why.Frontier
         /// </summary>
         internal static Vector4 Counts(bool phone) => phone ? new Vector4(15, 28, 0.38f, 54) : new Vector4(22, 40, 0.26f, 72);
 
-        /// <summary>Enough plates of the river for the widest screen; those past the curtain are not drawn.</summary>
-        const float RiverReach = 25;
+        /// <summary>Plates of the river in every strand: loose ones west of the first measured year (NX_WEST in WhyNext.hlsl), then one for
+        /// every ten years far back and one for every year since; those past the curtain are not drawn.</summary>
+        const int RiverPlates = 30 + 84;
 
         /// <summary>Strokes where an arm would run if nothing changed (NxPlate.shader has the same), and plates past the year that is told.</summary>
         const int Strokes = 28, Past = 3;
@@ -876,11 +925,11 @@ namespace Why.Frontier
         internal static Form Plates(bool phone)
         {
             Vector4 counts = Counts(phone);
-            int river = Mathf.CeilToInt(RiverReach / counts.z), road = (int)counts.x, came = (int)counts.y;
+            int road = (int)counts.x, came = (int)counts.y;
             Cutter cut = new Cutter();
             for (int s = 0; s < Most; s++)
             {
-                for (int i = 0; i < river; i++) cut.Plate(new Vector4(s, 0, i, OfRiver), false);
+                for (int i = 0; i < RiverPlates; i++) cut.Plate(new Vector4(s, 0, i, OfRiver), false);
                 cut.Quad(new Vector4(s, 0, 0, OfCut), new Vector3(0, 0, 0), new Vector3(1, 0, 0), new Vector3(1, 1, 0), new Vector3(0, 1, 0), 1, 0.3f, 0, 0.3f);
                 for (int lane = 0; lane < 5; lane++)
                 {
@@ -905,7 +954,7 @@ namespace Why.Frontier
             mesh.bounds = Stage;
         }
 
-        /// <summary>The curtain: a faint sheet, a ring round the cut, the beam, and dust that sinks along it.</summary>
+        /// <summary>The curtain: the edge where knowing ends, a tall cut blade, faint; a ring where the river breaks on it, and dust that sinks along it.</summary>
         internal static Form Veil(int dust)
         {
             const int round = 72;
@@ -913,10 +962,14 @@ namespace Why.Frontier
             List<Vector4> at = new List<Vector4>();
             List<int> index = new List<int>();
             void Quad(int a, int b, int c, int d) => index.AddRange(new[] { a, b, c, c, b, d });
-            for (int piece = -1; piece >= -3; piece -= 2)
+            // the blade: eight facets, each with corners of its own
+            for (int facet = 0; facet < 8; facet++)
             {
-                for (int k = 0; k < 4; k++) at.Add(new Vector4(k, piece, 0, 0));
-                Quad(at.Count - 4, at.Count - 3, at.Count - 2, at.Count - 1);
+                for (int k = 0; k < 3; k++)
+                {
+                    index.Add(at.Count);
+                    at.Add(new Vector4(k, -1, facet, 0));
+                }
             }
 
             for (int i = 0; i <= round; i++)

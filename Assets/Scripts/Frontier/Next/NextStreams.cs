@@ -122,7 +122,7 @@ namespace Why.Frontier
                 for (int i = 0; i < Most; i++) light[i] = Mathf.MoveTowards(light[i], 1, dt * 1.6f);
             }
 
-            if (stop != null) Fall(stop);
+            if (stop != null) Fall(gpu, stop);
             else if (left > 0) bright[Spark] = NextState.Solid * Mathf.Clamp01(2 * (NextState.Ran * NextState.Reach - left)) * 1.5f;
             Over = covers * light[0];
             Named = stop != null || light[0] > 0.45f || !same;
@@ -218,7 +218,7 @@ namespace Why.Frontier
                 if (part < Least || causes >= (upright ? MostUpright : MostCauses) || !(s.Group.CauseAt(i) is NextBook.Cause cause)) continue;
                 bool lifts = w > 0;
                 int k = lifts ? up++ : down++;
-                float r = 0.21f * Mathf.Sqrt(part);
+                float r = Mathf.Max(0.13f * Mathf.Sqrt(part), MiddleSize(gpu));
                 string text = cause.Word(lifts, NextState.Group.Casts[cast]);
                 if (lifts)
                 {
@@ -228,7 +228,7 @@ namespace Why.Frontier
                     a.x = Mathf.Max(a.x, NextStage.Edge(a.y, a.z) + (upright ? 0 : NameRoom));
                     Vector3 b = a + new Vector3(upright ? 0.75f : 1.5f, 0.05f, 0), c = upright ? into + new Vector3(-0.55f, 0.14f + 0.12f * k, -0.35f) : root + new Vector3(-0.15f, 0.30f + 0.12f * k, -0.35f);
                     c.z = Mathf.Min(c.z, front);
-                    Run(causes, a, b, c, into, r, 0.7f * r, false, s.Works, 1 / 8f, 0.30f, Closes, 0.18f + 0.5f * part, 1);
+                    Run(causes, a, b, c, into, r, 0.7f * r, false, s.Works, 1 / 8f, 0.22f, Closes, 0.66f + 0.3f * part, 1);
                     rows[causes * Wide + 6] = new Vector4(0.45f, 0.5f, 0, causes);
                     // it runs out of its name; on a phone, where that would be off the screen, under it
                     Tags.Add(upright ? new Tag { Text = text, At = a + new Vector3(0, r, 0), Off = new Vector2(8, 14), Side = 1, Bright = true } : new Tag { Text = text, At = a, Off = new Vector2(-6, 0), Side = -1, Bright = true });
@@ -241,12 +241,30 @@ namespace Why.Frontier
                     Vector3 a = gpu.Middle(s.Index, h) + near;
                     float deep = Mathf.Clamp(a.y - gpu.Low(s.Index, h).y + 0.30f, 0.8f + 0.9f * Mathf.Sqrt(part), Mathf.Max(0.5f, a.y - 0.10f * NextStage.Height)), run = wide * Mathf.Clamp(0.55f * deep, 0.55f, 1.1f);
                     Vector3 foot = a + new Vector3(run, -deep, -0.45f);
-                    Run(causes, a, a + new Vector3(0.62f * run, -0.03f, -0.15f), a + new Vector3(0.95f * run, -0.35f * deep, -0.38f), foot, 0.7f * r, r, false, s.Works, 1 / 8f, 0.14f, 0.42f, 0.18f + 0.5f * part, 1, 1);
+                    Run(causes, a, a + new Vector3(0.62f * run, -0.03f, -0.15f), a + new Vector3(0.95f * run, -0.35f * deep, -0.38f), foot, 0.7f * r, r, false, s.Works, 1 / 8f, 0.10f, 0.25f, 0.66f + 0.3f * part, 1, 1);
                     Tags.Add(new Tag { Text = text, At = foot, Off = new Vector2(-Beside(gpu, s, foot, text.Length), -8), Bright = false });
                 }
 
                 causes++;
             }
+        }
+
+        /// <summary>Never thinner than this, whatever its river: three bands must be told apart.</summary>
+        const float Thinnest = 0.075f;
+
+        readonly List<float> radii = new List<float>();
+
+        /// <summary>Half the breadth of an arm of middle size in the river shown: a cause, and what a stop takes, are no thinner.</summary>
+        float MiddleSize(NextGpu gpu)
+        {
+            radii.Clear();
+            foreach (NextBook.Strand s in NextState.Group.Strands)
+            {
+                if (s.At[NextState.Cast] != null) radii.Add(gpu.Thick(s.Index, 0.3f * NextState.Told, false));
+            }
+
+            radii.Sort();
+            return Mathf.Max(Thinnest, radii.Count > 0 ? radii[radii.Count / 2] : 0);
         }
 
         /// <summary>A white spark where reality left its cloud: from there on nothing that was known led it.</summary>
@@ -382,7 +400,7 @@ namespace Why.Frontier
         static float Seen(float change) => Mathf.Abs(change) < 0.005f ? 0 : change;
 
         /// <summary>What is lost falls away where the stop comes; what is gained pours in from above, right behind it.</summary>
-        void Fall(NextBook.Stop s)
+        void Fall(NextGpu gpu, NextBook.Stop s)
         {
             float t = Mathf.SmoothStep(0, 1, (NextState.StopTime - Before) / Falls);
             for (int body = 0; body < 2; body++)
@@ -398,7 +416,7 @@ namespace Why.Frontier
                 }
 
                 bright[i + 3] = 0.9f * t;
-                float lost = r * Mathf.Sqrt(Mathf.Abs(change)) * 0.62f * t, many = 0.35f + 0.65f * Mathf.Abs(change);
+                float lost = change == 0 ? 0 : Mathf.Max(r * Mathf.Sqrt(Mathf.Abs(change)) * 0.62f, MiddleSize(gpu)) * t, many = 0.35f + 0.65f * Mathf.Abs(change);
                 Vector3 at = new Vector3(Cut + 0.04f, Lane(body) + r - 0.9f * lost, Z - 0.6f * r);
                 if (change < 0)
                     Run(i + 2, at, at + new Vector3(0.50f, 0.12f, -0.50f), at + new Vector3(0.82f, -0.55f, -0.80f), at + new Vector3(0.95f, -2f * r - 0.70f, -0.85f), lost, lost * 1.6f, true, s.Works, 1 / 4.5f, 0, 0.55f, many, 2.1f * t, 4);

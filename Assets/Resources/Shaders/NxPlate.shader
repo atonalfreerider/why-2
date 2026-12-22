@@ -186,8 +186,8 @@ Shader "Why/NxPlate"
                     a = NxPastAt(s, r.year);
                 }
                 float half = 0.5 * r.radius * (sin(a.y) - sin(a.x));
-                // a hair between two plates: the cut goes through all the bands
-                float x = v.pos.x > 0.5 ? max(x0, x1 - min(flat_ ? 0.010 : 0.0015, 0.2 * wide_)) : x0;
+                // a hair between two plates of ten years: the cut goes through all the bands
+                float x = v.pos.x > 0.5 && flat_ ? x1 - min(0.007, 0.2 * wide_) : v.pos.x > 0.5 ? x1 : x0;
                 // its arrow point is its own, so that the next plate fits into it; the last one ends at the curtain
                 x = min(x + mid * min(0.35 * half, min(0.3 * wide_, 0.03)), cut);
                 // before the first year that was measured the plates come apart and grow small: nothing closed stands where nothing is known
@@ -296,8 +296,10 @@ Shader "Why/NxPlate"
                     float strew = untold * (h.x - 0.5) * 0.10;
                     a.y += strew;
                     b.y += strew;
-                    wide = lerp(wide, clamp(wide, 0.085, 0.16), untold);
+                    wide = lerp(wide, clamp(wide, 0.055, 0.085), untold);
                     loose = max(loose, untold);
+                    t1 = lerp(t1, lerp(t0, t1, 0.72), untold);
+                    b = lerp(b, lerp(a, b, 0.72), untold);
                 }
                 // and where not even the range is known the other roads go, one after the other
                 if (!middle && k.lost && h.z > NxKnowing(k, on)) return false;
@@ -327,7 +329,7 @@ Shader "Why/NxPlate"
                 o.up = 0.5 + 0.5 * v.pos.y;
                 o.dark = untold * (past ? 0.0 : 1.0);
                 o.own = 0.36 + 0.28 * h.z;
-                o.lit = 0.22 * (1.0 - untold) + Runs(on * 1.6 + 0.37 * s) * (middle ? 0.55 : 0.35) + 0.40 * tried;
+                o.lit = 0.42 * (1.0 - untold) + Runs(on * 1.6 + 0.37 * s) * (middle ? 0.55 : 0.35) + 0.40 * tried;
                 float kept = middle ? 1.0 : (abs(road - 2) == 1 ? 0.85 : 0.70) * shown;
                 // a forecast that was wrong stays in full light; one asked about steps back a little behind what came
                 o.bright = _NxRun.w * NxThin(o.p.x) * kept * min(1.2, k.glow) * lerp(0.95, 0.72, loose) * lerp(1.0, k.fate > 0 ? 1.0 : 0.45, ran) * (past ? 0.5 : 1.0) * (1.0 - 0.45 * untold)

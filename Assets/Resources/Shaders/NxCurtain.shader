@@ -58,8 +58,8 @@ Shader "Why/NxCurtain"
             static const float2 POINT[8] = { float2(-0.01, 0.30), float2(-1.00, 1.0), float2(0.60, 1.0), float2(0.01, -0.20), float2(1.00, -1.0), float2(-0.55, -1.0), float2(-2.30, 0.05), float2(2.00, -0.05) };
             static const int3 FACET[8] = { int3(0, 1, 6), int3(6, 1, 2), int3(6, 2, 7), int3(7, 2, 3), int3(3, 4, 7), int3(7, 4, 6), int3(6, 4, 5), int3(6, 5, 0) };
             // the side that faces corner x, y, z is the outline; how much light the facet takes
-            static const float4 SIDE[8] = { float4(0, 0, 1, 0.95), float4(1, 0, 0, 0.45), float4(0, 0, 0, 0.72), float4(1, 0, 0, 0.35),
-                                            float4(0, 0, 1, 0.66), float4(0, 0, 0, 0.30), float4(1, 0, 0, 0.55), float4(1, 0, 0, 0.82) };
+            static const float4 SIDE[8] = { float4(0, 0, 1, 0.55), float4(1, 0, 0, 0.42), float4(0, 0, 0, 0.48), float4(1, 0, 0, 0.36),
+                                            float4(0, 0, 1, 0.92), float4(0, 0, 0, 0.82), float4(1, 0, 0, 1.05), float4(1, 0, 0, 1.00) };
 
             float4 _NxStand[32];        // where the light can stand: x, how brightly it is marked
             float4 _NxMark;             // the measure: x, its foot, its top, how much of it is there

@@ -291,7 +291,8 @@ namespace Why.Frontier
             turned = year;
         }
 
-        /// <summary>At most so many arms keep their full light once one knows what came: the largest misses. A phone shows no more than so many of the largest arms at all.</summary>
+        /// <summary>At most so many arms keep their full light once one knows what came: the largest misses. A phone shows no more than so many
+        /// arms at all: those, and then the largest.</summary>
         const int Surprises = 8, OnAPhone = 8;
 
         /// <summary>Of each arm, once one knows what came: 1 it left its cloud and is told in full, -1 it steps back, -2 a phone leaves it out; 0 where neither is said.</summary>
@@ -333,7 +334,8 @@ namespace Why.Frontier
                     if (k.At[NextState.Cast] is NextBook.Cast c) order.Add((k.Index, c.Amount[Mathf.Min(NextState.Told, c.Ahead)]));
                 }
 
-                order.Sort((a, b) => a.by != b.by ? b.by.CompareTo(a.by) : a.strand.CompareTo(b.strand));
+                // where things do not add up they are all of a size: then the order of the file decides
+                order.Sort((a, b) => fate[a.strand] != fate[b.strand] ? fate[b.strand].CompareTo(fate[a.strand]) : a.by != b.by ? b.by.CompareTo(a.by) : a.strand.CompareTo(b.strand));
                 for (int i = OnAPhone; i < order.Count; i++) fate[order[i].strand] = -2;
             }
 

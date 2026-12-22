@@ -409,12 +409,25 @@ def leaves(rows, year=None):
     return [n["id"] for n in rows if n["stays"] < 0]
 
 
-def build(files, ask, year=None):
+def at_home(nodes, part, year, land="America"):
+    """
+    The past years show one land. A trade that was only counted for the whole world (copper, memory chips) stands there with the land's part
+    of all that the world made; a trade whose row says what it counts ("scope") and a single firm stay as they are.
+    """
+    for n in nodes.values():
+        if not part or n.get("zone") != "world" or n.get("scope") or n["kind"] not in ("industry", "good"): continue
+        for k in ("revenue", "revenueNow", "operatingIncome", "operatingIncomeNow", "netLoss", "value", "people", "whole", "wholePeople"):
+            if isinstance(n.get(k), (int, float)): n[k] = n[k] * part
+        n["period"], n["basis"] = f"{year}, {land}'s part, reckoned at {round(100 * part)} of 100 of the world's", "judged"
+
+
+def build(files, ask, year=None, part=None):
     """The network of one year from its researched rows, and what is left to say about them."""
     nodes, links, other, notes = merge(files)
     every, found = {k: dict(n) for k, n in nodes.items()}, [dict(l) for l in links]
     works = judge(nodes, ask)
     nodes, links, wholes = flatten(nodes, links, notes)
+    at_home(nodes, part, year)
     links = streams(links)
     ids = sorted(nodes, key=lambda k: -money(nodes[k]))
     at = {k: i for i, k in enumerate(ids)}
@@ -557,7 +570,7 @@ def past(ask, checking, path):
     if not os.path.exists(source): return
     order, moments = {c: i for i, (c, _) in enumerate(CHAINS)}, []
     for e in json.load(open(source, encoding="utf-8"))["eras"]:
-        net, notes = build(era(e), ask, e["year"])
+        net, notes = build(era(e), ask, e["year"], e.get("partOfWorld"))
         rows, at = net["nodes"], {n["id"]: i for i, n in enumerate(net["nodes"])}
         ids = [c["id"] for c in net["chains"]]
         for n in rows: n["chain"], n["step"] = order[ids[n["chain"]]], -1

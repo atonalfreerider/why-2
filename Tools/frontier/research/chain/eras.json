@@ -10349,18 +10349,30 @@
      "chain": "energy",
      "step": "oil",
      "zone": "world",
-     "revenue": 803,
-     "operatingIncome": 534.9,
+     "revenue": 138.5,
+     "operatingIncome": 77.0,
      "value": null,
      "people": null,
      "period": "1980",
      "growth": null,
-     "how": "income: 4.662 in 100 of the 11,473 billion dollars of the world's GDP, as the World Bank reckons it; it went to oil states and oil firms; 59.6 million barrels a day x 366 days x 36.83 dollars",
-     "amount": "21.8 billion barrels",
+     "how": "13.481 million barrels a day x 366 days x 28.07 dollars; the same sum comes from American wells (3,138 million barrels x 21.59) and imports (1,921 million x 36.83). Income: a barrel cost 12.3 dollars to get out of the earth on the world's average (36.83 less 24.5 left over, World Bank), so 15.8 of each 28.07 dollars were left over",
+     "amount": "4.9 billion barrels",
      "source": "Statistical Abstract of the United States 1995, table 1191 (U.S. Census Bureau)",
      "url": "https://www2.census.gov/library/publications/1995/compendia/statab/115ed/tables/natresor.pdf",
      "date": "1995",
      "also": [
+      {
+       "for": "barrels",
+       "source": "U.S. Energy Information Administration, Annual Energy Review 2011, table 5.8",
+       "url": "https://www.eia.gov/totalenergy/data/annual/showtext.cfm?t=ptb0508",
+       "date": "2012-09"
+      },
+      {
+       "for": "price",
+       "source": "U.S. Energy Information Administration, Annual Energy Review 2011, table 5.21",
+       "url": "https://www.eia.gov/totalenergy/data/annual/showtext.cfm?t=ptb0521",
+       "date": "2012-09"
+      },
       {
        "for": "price",
        "source": "Our World in Data, crude oil prices (Energy Institute)",
@@ -10380,13 +10392,20 @@
        "date": "2026-12-21"
       }
      ],
-     "note": "The whole world's oil. America's own wells gave 8.6 of the 59.6 million barrels a day, and it bought abroad as well.",
+     "note": "The whole world's oil sold for 803 billion dollars, of which 535 were left over after the cost of getting it out. America's own wells gave 8.6 of the 13.5 million barrels a day that its refineries used.",
      "basis": "derived",
      "incomeWhat": "left over after the cost of getting it out",
      "basisOf": {
       "revenue": "derived",
       "operatingIncome": "derived"
-     }
+     },
+     "wholeWorld": {
+      "revenue": 803,
+      "operatingIncome": 534.9,
+      "how": "income: 4.662 in 100 of the 11,473 billion dollars of the world's GDP, as the World Bank reckons it; it went to oil states and oil firms; 59.6 million barrels a day x 366 days x 36.83 dollars",
+      "amount": "21.8 billion barrels"
+     },
+     "scope": "what America's refineries bought"
     },
     {
      "id": "opec",
@@ -13871,7 +13890,11 @@
      "servers": 8,
      "plastics": 3
     }
-   }
+   },
+   "partOfWorld": 0.23459,
+   "partOfWorldHow": "America's part of all that the world made that year, in dollars. A trade that was only counted for the whole world stands in this year's tree with this part of it.",
+   "partOfWorldSource": "United Nations, National Accounts Main Aggregates",
+   "partOfWorldUrl": "https://unstats.un.org/unsd/amaapi/api/file/2"
   },
   {
    "year": 2000,
@@ -17326,7 +17349,11 @@
      "phones-and-pcs": 8,
      "telecoms": 3
     }
-   }
+   },
+   "partOfWorld": 0.30285,
+   "partOfWorldHow": "America's part of all that the world made that year, in dollars. A trade that was only counted for the whole world stands in this year's tree with this part of it.",
+   "partOfWorldSource": "United Nations, National Accounts Main Aggregates",
+   "partOfWorldUrl": "https://unstats.un.org/unsd/amaapi/api/file/2"
   },
   {
    "year": 2015,
@@ -20777,7 +20804,11 @@
      "clouds": 10,
      "social-media": 10
     }
-   }
+   },
+   "partOfWorld": 0.24162,
+   "partOfWorldHow": "America's part of all that the world made that year, in dollars. A trade that was only counted for the whole world stands in this year's tree with this part of it.",
+   "partOfWorldSource": "United Nations, National Accounts Main Aggregates",
+   "partOfWorldUrl": "https://unstats.un.org/unsd/amaapi/api/file/2"
   }
  ],
  "notes": {
@@ -21785,6 +21816,14 @@
     "is": "0.103, as much as in 1929 (0.104)",
     "why": "The 0.112 were families of 2012; counted in one way the two years are alike.",
     "url": "https://wid.world/data/"
+   },
+   {
+    "year": 1980,
+    "row": "Crude oil",
+    "was": "803 billion dollars, 535 kept: the whole world's",
+    "is": "138.5 and 77: what America's refineries bought",
+    "why": "Every other trade of the year is American; the world's oil beside them made one crown nine times too large. Trades that were only counted for the whole world (memory chips, copper, chips, networks in 1980, 2000 and 2015) now stand with America's part of the world's output.",
+    "url": "https://www.eia.gov/totalenergy/data/annual/showtext.cfm?t=ptb0521"
    }
   ]
  }

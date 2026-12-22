@@ -575,11 +575,13 @@ namespace Why.Frontier
             int closed = Laid + makes % (Cuts - Laid + 1);
             // the one being laid comes in from outside while its maker flies round
             float come = laying && way_ > 0.28f && way_ <= 0.5f ? Part(way_, 0.28f, 0.5f) : 0;
-            float whole = Whole(palm[h]), tall = whole;
+            // it comes by growing, not by getting light: a cut body without light would be a black hole in the hand
+            float grown = Mathf.Min(much, Ease(way_ * 8 + makes)), whole = Whole(palm[h]), tall = whole * grown;
+            if (grown < 0.02f) return;
             Vector3 middle = Seat(h);
             Quaternion turned = Quaternion.AngleAxis(-22, right) * Quaternion.AngleAxis(14 * clock, Vector3.up);
             float[] tiers = self.Work.tiers;
-            float light = much * Ease(way_ * 8 + makes);
+            float light = Mathf.Min(1, 1.5f * much);
             float fresh = laying && way_ > 0.5f ? 1 - Ease(Part(way_, 0.62f, 0.95f)) : 0;
             for (int j = 0; j < Cuts; j++)
             {
@@ -869,8 +871,10 @@ namespace Why.Frontier
         /// <summary>The other mind: somebody's head and shoulders cut from facets, dim, seen from the side as it looks toward whoever it deals with.</summary>
         void Other(Vector3 at, float on)
         {
-            if (on <= 0.01f) return;
-            float r = Metres(at, upright ? 34 : 44, 0);
+            if (on <= 0.05f) return;
+            // it too comes by growing
+            float r = Metres(at, upright ? 34 : 44, 0) * Mathf.Lerp(0.3f, 1, on);
+            on = Mathf.Min(1, 2.5f * on);
             Color dim = GraphStyle.Humans * 0.6f;
             Vector3 toward = right, side = Vector3.Cross(Vector3.up, toward).normalized;
             Vector3 On(float round, float high, float out__) => at + (toward * Mathf.Cos(round) + side * Mathf.Sin(round)) * (out__ * r) + Vector3.up * (high * r);

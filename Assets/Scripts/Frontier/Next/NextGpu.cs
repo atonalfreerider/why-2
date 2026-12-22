@@ -619,6 +619,7 @@ namespace Why.Frontier
         const int Round = 8;
 
         readonly List<NextBook.Strand> widest = new List<NextBook.Strand>();
+        System.Comparison<NextBook.Strand> byWidth;
 
         NextBook.Strand Widest(NextBook.Group g, int cast, int turn)
         {
@@ -628,7 +629,7 @@ namespace Why.Frontier
                 if (s.At[cast] != null) widest.Add(s);
             }
 
-            widest.Sort((a, b) => wide[b.Index] != wide[a.Index] ? wide[b.Index].CompareTo(wide[a.Index]) : a.Index.CompareTo(b.Index));
+            widest.Sort(byWidth ??= (a, b) => wide[b.Index] != wide[a.Index] ? wide[b.Index].CompareTo(wide[a.Index]) : a.Index.CompareTo(b.Index));
             int n = Mathf.Min(Round, widest.Count);
             // neighbours in size do not follow each other
             return n > 0 ? widest[turn * (n > 3 && n % 3 != 0 ? 3 : 1) % n] : null;

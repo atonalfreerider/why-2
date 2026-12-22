@@ -23,7 +23,7 @@ namespace Why.Frontier
         // after the parts whose pictures it takes over have done their frame (NextLayer 56, NextYear 57)
         public override int Order => 58;
 
-        enum Kind { None, FromTree, ToTree, Regroup, FromYear, ToYear }
+        enum Kind { None, FromTree, ToTree, Regroup, FromYear, ToYear, FromPerson, ToPerson }
 
         /// <summary>
         /// Crowns of the Tree (ids of chain.json) that have a strand of their own in the river of work (ids of predict.json). A crown
@@ -61,19 +61,28 @@ namespace Why.Frontier
         static bool Active => now != null && now.kind != Kind.None;
 
         /// <summary>The river, its streams and what stands on them wait: the plates that fly stand in for them.</summary>
-        internal static bool HidesRiver => Active && !Retracting && (now.kind == Kind.ToTree || (now.kind == Kind.Regroup ? now.turned : true) && now.t < now.lands);
+        internal static bool HidesRiver => Active && !Retracting && (Back || (now.kind == Kind.Regroup ? now.turned : true) && now.t < now.lands);
+
+        /// <summary>On the way back to the Tree, or to whoever stands before it.</summary>
+        static bool Back => now.kind == Kind.ToTree || now.kind == Kind.ToPerson;
+
+        /// <summary>The person one left comes back with their roads already on the way: their stage does not begin with the Tree.</summary>
+        internal static bool Returns => Active && now.kind == Kind.ToPerson;
 
         /// <summary>The old picture still draws itself in: its roads run back into the edge.</summary>
-        internal static bool Retracting => Active && (now.kind == Kind.ToYear && !now.turned || now.kind == Kind.ToTree && now.t < Draws);
+        internal static bool Retracting => Active && (now.kind == Kind.ToYear && !now.turned || Back && now.t < Draws);
 
         /// <summary>Words of both pictures wait: the names that fly are the passage's own.</summary>
-        internal static bool HidesNames => Active && now.t < now.lands + (now.kind == Kind.FromTree ? Ride : 0);
+        internal static bool HidesNames => Active && now.t < now.lands + (now.kind == Kind.FromTree || now.kind == Kind.FromPerson ? Ride : 0);
 
         /// <summary>The curtain is moved and kept in sight by the passage.</summary>
         internal static bool Carries => Active && (now.kind == Kind.FromYear || now.kind == Kind.ToYear);
 
         /// <summary>The Tree is held where it stands while it sinks or rises.</summary>
         internal static bool HoldsTree => Active && (now.kind == Kind.FromTree || now.kind == Kind.ToTree);
+
+        /// <summary>How much of the Tree may still stand: behind a person who is left for "What next" it draws back at once, not in their long leaving.</summary>
+        internal static float TreeMost => Active && now.kind == Kind.FromPerson ? 1 - Smooth(0.15f, 0.9f, now.t) : 1;
 
         /// <summary>How deep the Tree has sunk into the ground, 0 to 1.</summary>
         internal static float Sunk => !HoldsTree ? 0 : now.kind == Kind.FromTree ? Smooth(0.15f, 1.6f, now.t) : 1 - Smooth(0.55f, 2.1f, now.t);
@@ -209,6 +218,7 @@ namespace Why.Frontier
             last = mode;
             if (this != now) return;
             End();
+            bool went = came;
             came = came && mode == Mode.Next;
             // a list of pictures sets the way of seeing at once: there is no passage in that
             bool cut = FrontierMode.Shown(mode) > 0.99f;
@@ -220,7 +230,7 @@ namespace Why.Frontier
             }
 
             ChainNet net = ChainState.Net;
-            if (mode == Mode.Next && was == Mode.Why && May && net != null && ChainForm.Now != null && FrontierState.Picked == null)
+            if (mode == Mode.Next && was == Mode.Why && May && net != null && ChainForm.Now != null && FrontierState.Picked == null && stoodSelf == null)
             {
                 NextBook.Group work = NextState.Book.Groups.Find(g => g.id == Work);
                 if (work == null) return;
@@ -229,8 +239,18 @@ namespace Why.Frontier
                 yearly = false;
                 FrontierMode.Forget(Mode.Next);
                 NextStage.NoSwing();
+                person = null;
+                words.Clear();
                 Begin(Kind.FromTree, 2.7f, 2.15f);
                 came = true;
+            }
+            else if (mode == Mode.Next && was == Mode.Why && May && stoodSelf != null) FromPerson();
+            else if (mode == Mode.Why && was == Mode.Next && May && went && person != null && walked.Count > 0 && FrontierState.Picked == null && !NextState.Yearly && NextState.Group?.id == Work)
+            {
+                Begin(Kind.ToPerson, 2.6f, 2.2f);
+                // their stage opens in the next frame, where it stood
+                FrontierState.Picked = person;
+                person = null;
             }
             else if (mode == Mode.Why && was == Mode.Next && May && net != null && ChainForm.Now != null && !NextState.Yearly && NextState.Group?.id == Work)
             {
@@ -329,6 +349,9 @@ namespace Why.Frontier
                 case Kind.FromYear:
                     FromYear(false);
                     break;
+                case Kind.ToPerson:
+                    ToPerson();
+                    break;
             }
 
             if (pieces.Count > 0) Make();
@@ -368,12 +391,23 @@ namespace Why.Frontier
                 NextLayer.Relay();
             }
 
+            // who stood there is remembered: their view has let go of them by the time one hears that the way of seeing changed
+            if (FrontierMode.Now == Mode.Why) stoodSelf = PersonState.Self;
+
             if (kind == Kind.None) return;
             float dt = Mathf.Min(GraphTime.Delta, 0.05f);
             // the river asked before this frame: where it still waited, the plates stand for it once more, or a frame would be empty
             bool stood = HidesRiver;
             t += dt;
             if (kind == Kind.Regroup && !turned && t >= 0.18f) Swap();
+            // the river of work has been laid out by now: the road of their work can be read from it
+            if (kind == Kind.FromPerson && !turned && t >= 0.1f)
+            {
+                turned = true;
+                Walk();
+                if (pieces.Count > 0) Make();
+            }
+
             if (kind == Kind.ToYear && !turned && t >= 0.2f)
             {
                 turned = true;
@@ -388,7 +422,8 @@ namespace Why.Frontier
             }
 
             material.SetFloat(TimeId, t);
-            mesh.enabled = shaped && (t < lands || stood) && !(kind == Kind.ToTree && t < Draws);
+            // the roads of a kind of work open where the plates of a person's road have come to lie: those stay until they have
+            mesh.enabled = shaped && (t < lands || stood || kind == Kind.FromPerson) && !(Back && t < Draws);
             if (kind == Kind.FromYear || kind == Kind.ToYear)
             {
                 NextYear.Hold(t < lands);
@@ -397,8 +432,8 @@ namespace Why.Frontier
                 Glide(rig);
             }
             // the curtain grows out of the river's middle, or draws back into it
-            else if (kind == Kind.FromTree) Grow(Smooth(0.7f, 1.8f, t));
-            else if (kind == Kind.ToTree) Grow(1 - Smooth(0.15f, 0.9f, t));
+            else if (kind == Kind.FromTree || kind == Kind.FromPerson) Grow(Smooth(0.7f, 1.8f, t));
+            else if (Back) Grow(1 - Smooth(0.15f, 0.9f, t));
 
             Words(rig);
         }
@@ -417,10 +452,12 @@ namespace Why.Frontier
 
             switch (kind)
             {
+                case Kind.FromPerson:
                 case Kind.FromTree:
                 case Kind.FromYear: return Mathf.Lerp(At(), 1, Smooth(lands, ends - 0.02f, t));
                 case Kind.Regroup: return turned ? Mathf.Lerp(At(), 1, Smooth(lands, ends - 0.02f, t)) : Mathf.Lerp(1, At(), Smooth(0, 0.18f, t));
                 case Kind.ToYear: return Mathf.Lerp(1, At(), Smooth(0, 0.2f, t));
+                case Kind.ToPerson:
                 case Kind.ToTree: return Mathf.Lerp(1, At(), Smooth(0, Draws, t));
                 default: return -1;
             }
@@ -815,6 +852,133 @@ namespace Why.Frontier
             return shards;
         }
 
+        // ---- the person
+
+        /// <summary>Whoever was looked at when one went to "What next", their broad road, and the plates that flew from it: the way back is the same way.</summary>
+        Pick person;
+
+        NextBook.Strand theirs;
+        readonly List<Plate> road = new List<Plate>();
+        readonly List<Piece> walked = new List<Piece>();
+        Tag walker;
+
+        PersonSelf stoodSelf;
+
+        /// <summary>Plates of the broad road of a person that fly.</summary>
+        const int Steps = 32;
+
+        /// <summary>A person's broad road turns into the road of their kind of work.</summary>
+        void FromPerson()
+        {
+            NextBook.Group work = NextState.Book.Groups.Find(g => g.id == Work);
+            PersonSelf self = stoodSelf;
+            Transform stands = PersonRoot.Stage;
+            PersonFieldLayer field = PersonFieldLayer.Now;
+            if (work == null || self == null || stands == null || !stands.gameObject.activeSelf || field == null) return;
+            (string node, string strand) = Array.Find(Pairs, p => p.node == self.Work.at);
+            NextBook.Strand of = strand == null ? null : NextState.Book.Of(strand);
+            // a kind of work with no strand of its own: the passage says nothing about it
+            if (of == null) return;
+
+            // across is x on their stage, ahead is z
+            Vector3 On(Vector3 s) => NextStage.Transform.InverseTransformPoint(stands.TransformPoint(s));
+            Vector3 bands = NextGpu.Upto(new Vector4(self.Work.tiers[0], self.Work.tiers[1], self.Work.tiers[2], 0));
+            road.Clear();
+            for (int k = 0; k < Steps; k++)
+            {
+                if (!field.Road(PersonRoads.Main, PersonRoads.Far * k / Steps, out Vector3 near, out float half) ||
+                    !field.Road(PersonRoads.Main, PersonRoads.Far * (k + 0.85f) / Steps, out Vector3 far, out float wide)) return;
+                Vector3 up = new Vector3(0, PersonRoads.Thick, 0), ahead = new Vector3(0, 0, 0.3f * (far.z - near.z));
+                road.Add(new Plate
+                {
+                    P00 = On(near + new Vector3(-half, 0, 0)), P01 = On(near + up + ahead), P02 = On(near + new Vector3(half, 0, 0)),
+                    P10 = On(far + new Vector3(-wide, 0, 0)), P11 = On(far + up + ahead), P12 = On(far + new Vector3(wide, 0, 0)),
+                    Bands = bands, Bright = 0.8f, Edges = 0.9f, Ends = 0.6f, Pale = 1, Own = 0.38f + 0.24f * Hash(k, 3.5f), Phase = k * 0.085f
+                });
+            }
+
+            person = new Pick { Kind = PersonState.Kind, Name = self.Work.Title, Data = self };
+            stoodSelf = null;
+            theirs = of;
+            FrontierState.Year = FrontierState.Today;
+            NextState.There(work);
+            yearly = false;
+            FrontierMode.Forget(Mode.Next);
+            NextStage.NoSwing();
+            words.Clear();
+            words[of.id] = string.IsNullOrEmpty(self.Work.Short) ? self.Work.Title : self.Work.Short;
+            walked.Clear();
+            walker = new Tag { Strand = of, Name = road[2].P01 + new Vector3(0, 0.12f, 0), Flies = 1.5f };
+            Begin(Kind.FromPerson, 2.35f, 1.75f);
+            came = true;
+        }
+
+        /// <summary>Their road is laid along the way their kind of work is expected to go, from the edge on; the river's strands come in beside it.</summary>
+        void Walk()
+        {
+            NextBook.Group g = NextState.Group;
+            NextGpu gpu = NextLayer.Gpu;
+            if (g == null || gpu == null || theirs.Group != g) return;
+            float cut = NextStage.Curtain(g, NextState.Turned), span = 0.8f * NextState.Span;
+            List<Strip> river = River(g, cut);
+            Strip own = river.Find(r => r.Of == theirs);
+            float half = 0.05f;
+            if (own != null)
+            {
+                Plate end = own.Plates[own.Plates.Count - 1];
+                half = Mathf.Clamp(0.5f * (end.P12 - end.P10).magnitude, 0.045f, 0.12f);
+            }
+
+            Vector3 bands = NextGpu.Upto(theirs.Works), up = new Vector3(0, half, 0), front = new Vector3(0, 0, -0.03f);
+            pieces.Clear();
+            for (int k = 0; k < road.Count; k++)
+            {
+                float u = k / (float)road.Count;
+                Vector3 near = gpu.Middle(theirs.Index, span * u), far = gpu.Middle(theirs.Index, span * (k + 0.82f) / road.Count), ahead = new Vector3(0.25f * (far.x - near.x), 0, 0) + front;
+                Plate lies = new Plate
+                {
+                    P00 = near - up, P01 = near + ahead, P02 = near + up, P10 = far - up, P11 = far + ahead, P12 = far + up,
+                    Bands = bands, Bright = 0.95f, Edges = 0.8f, Ends = 0.6f, Own = road[k].Own, Phase = road[k].Phase
+                };
+                pieces.Add(new Piece { A = road[k], B = lies, Delay = 0.1f + 0.35f * u, Flies = 1.2f, Bow = new Vector3(-0.4f, 0.6f, -0.9f) });
+            }
+
+            foreach (Strip strip in river)
+            {
+                for (int j = 0; j < strip.Plates.Count; j++)
+                {
+                    float along = j / (float)strip.Plates.Count;
+                    pieces.Add(new Piece { A = Move(strip.Plates[j], new Vector3(-11, 0, 0)), B = strip.Plates[j], Delay = 0.95f + 0.25f * along, Flies = 0.7f });
+                }
+            }
+
+            GraphRoot.Instance.Rig.FlyTo(NextStage.Opening(), 1.5f);
+            walked.AddRange(pieces);
+            walker.Lies = new Vector3(cut - 1.5f, own != null ? own.Y : NextStage.River, -0.2f);
+            tags.Add(walker);
+        }
+
+        /// <summary>The same plates, the other way, the last that arrived first.</summary>
+        void ToPerson()
+        {
+            float over = 0;
+            foreach (Piece q in walked) over = Mathf.Max(over, q.Delay + q.Flies);
+            for (int i = 0; i < walked.Count; i++)
+            {
+                Piece q = walked[i], back = q;
+                (back.A, back.B) = (q.B, q.A);
+                back.Delay = Draws + over - q.Delay - q.Flies;
+                // their road goes home in step with the camera, which flies to their stage at once: later it would be out of the picture
+                if (i < road.Count) (back.Delay, back.Flies) = (0.1f + 0.2f * i / road.Count, 1.35f);
+                pieces.Add(back);
+            }
+
+            walker.Stands = NextLayer.Spot(theirs, out walker.Spot, out walker.Off);
+            walker.Delay = Draws;
+            words[theirs.id] = words.TryGetValue(theirs.id, out string word) ? word : theirs.Word;
+            tags.Add(walker);
+        }
+
         // ---- the next year
 
         readonly List<Strip> lanes = new List<Strip>(), guessed = new List<Strip>();
@@ -1057,8 +1221,8 @@ namespace Why.Frontier
 
         void Words(CameraRig rig)
         {
-            bool down = kind == Kind.FromTree;
-            if (!down && kind != Kind.ToTree)
+            bool down = kind == Kind.FromTree || kind == Kind.FromPerson;
+            if (!down && !Back)
             {
                 return;
             }

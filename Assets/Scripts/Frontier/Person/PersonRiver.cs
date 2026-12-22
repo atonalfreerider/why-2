@@ -376,7 +376,7 @@ namespace Why.Frontier
             strand.Apply(false, false);
             arm.SetPixelData(armT, 0);
             arm.Apply(false, false);
-            float ring = RingRadius(Breadth), ahead = Self.Owns ? Mathf.Clamp(0.35f * Breadth, 1.0f, 1.5f) : Mathf.Clamp(1.75f + 0.4f * (Breadth - 2), 1.75f, 2.4f);
+            float ring = RingRadius(Breadth), ahead = Self.Owns ? Mathf.Clamp(0.35f * Breadth, 1.0f, 1.5f) : Mathf.Clamp(2.0f + 0.3f * (Breadth - 2), 2.0f, 2.4f);
             Material m = material;
             m.SetVector(RiverId, new Vector4(Breadth, Thick, ahead, Self.Owns ? 1 : 0));
             m.SetVector(RingId, new Vector4(RingAhead, ring, Ring(Shift, Breadth).y - Shift.y, 0));

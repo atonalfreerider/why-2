@@ -96,19 +96,20 @@ namespace Why.Frontier
         // ---------------------------------------------------------------- the way of a river
 
         static Vector3 p0, p1, p2, p3;
-        static float endWide, level;
+        static float endWide, level, rise;
         static bool dark;
 
         /// <summary>Where a river that no crown gives comes from, metres: out of the dark beside the Tree.</summary>
         public static Vector3 Dark => PersonRoot.Upright ? new Vector3(-1.7f, -0.4f, 13) : new Vector3(-0.4f, 0.3f, 13);
 
         /// <summary>The far part of the way for this frame: from where the river leaves the straight, up into the limb of its crown as that stands now.</summary>
-        public static void Aim(float breadth, int which, float head)
+        public static void Aim(float breadth, int which, float head, float over)
         {
             ChainNet.Node crown = PersonRoot.Crown(which);
             dark = crown == null || ChainGpu.Now == null;
             level = head;
-            p0 = new Vector3(0, head, 2.6f);
+            rise = over;
+            p0 = new Vector3(0, head + over, 2.6f);
             float s = PersonRoot.Scale;
             if (dark)
             {
@@ -127,7 +128,7 @@ namespace Why.Frontier
             // into the crown from below, as its wood runs
             Vector3 down = new Vector3(0.10f * (p3.x > 0 ? -1 : 1), -0.9f, -0.62f);
             p2 = p3 + down.normalized * 0.38f * far;
-            p2.y = Mathf.Max(p2.y, Mathf.Min(head - 0.05f, p3.y));
+            p2.y = Mathf.Max(p2.y, Mathf.Min(head + over - 0.05f, p3.y));
         }
 
         static Vector3 Bezier(float t)
@@ -149,7 +150,8 @@ namespace Why.Frontier
                     right = new Vector3(1, 0, -slope).normalized;
                 }
 
-                at = new Vector3(x + side, level, u);
+                // an owner who sleeps: it comes at the height of the heads of those who work, and sinks behind the ring
+                at = new Vector3(x + side, level + rise * Mathf.SmoothStep(0, 1, Mathf.InverseLerp(PersonRiver.RingAhead + 0.1f, 2.5f, u)), u);
                 wide = light = 1;
                 return;
             }
@@ -192,7 +194,7 @@ namespace Why.Frontier
                 r.Spring = i == 0 && PersonState.Beside == null && o.Self.Work.Person ? PersonRoot.Door(Lens.Power) : 0;
                 r.Rocks = o.Self.Work.id == "giant-founder" ? PersonCast.Now.Rocks : null;
                 r.Tick(o.Body, mine, dt, first);
-                Aim(r.Breadth, i, r.Shift.y);
+                Aim(r.Breadth, i, r.Shift.y, o.Self.Owns ? o.Up.At(PersonJoint.Head).y - r.Shift.y : 0);
                 r.Lay(tall ? 0.3f : 1);
             }
         }

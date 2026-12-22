@@ -716,8 +716,8 @@ namespace Why.Frontier
             else if (power && owns) under = 24; // upright whoever owns stands at the left, and whoever pays at the right
 
             Who(s, cast, words && (first || ahead && !owns) && !tall && !asleep && !far, high);
-            Stay(s, words && (first || power || inside), first, power, far, tall, asleep, bankAt, power ? PersonRoot.Spot(under, top + stayHigh / 2) : inside && !tall && cast != null ? Hand(cast, owns) : default);
-            Put(thing, words && first && owns && s.Work.id != "giant-founder" && !aside && cast?.Two[0].Self != null, s.You ? "What you own" : "What they own", cast?.Two[0].Self != null ? Below(cast.Two[0].Ring, cast.Two[0].RingRadius + 0.06f, 118) : default, Vector2.zero);
+            Stay(s, words && (first || power || inside), first, power, far, tall, s.Asleep, bankAt, power ? PersonRoot.Spot(under, top + stayHigh / 2) : inside && !tall && cast != null ? Hand(cast, owns) : default);
+            Put(thing, words && first && owns && s.Work.id != "giant-founder" && !aside && cast?.Two[0].Self != null, s.You ? "What you own" : "What they own", cast?.Two[0].Self == null ? default : s.Asleep ? Below(cast.Two[0].Ring, -cast.Two[0].RingRadius - 0.14f, 118) : Below(cast.Two[0].Ring, cast.Two[0].RingRadius + 0.06f, 118), Vector2.zero);
             // what runs on stands where the river comes out behind the head
             Put(two[0].Run, words && first && !tall && !owns, runText, PersonRoot.Within(new Vector3(-(0.3f * wide + 0.42f), (cast?.Two[0].Self != null ? cast.Two[0].Head.y : 0.69f) - 0.33f, -0.75f), runWide, 0.5f), Vector2.zero);
             Vector3 crown = PersonRoot.Crown() != null && ChainGpu.Now != null ? PersonRoot.OnStage(ChainGpu.Now.At[PersonRoot.Crown().Index]) : PersonRiverLayer.Dark;
@@ -911,7 +911,7 @@ namespace Why.Frontier
             Side(l, power && !(tall && s.Owns) ? TextAlignmentOptions.Right : TextAlignmentOptions.Left);
             Vector3 at = power ? column : tall ? PersonRoot.Aside > 0.5f ? PersonRoot.Spot(24, 612) : PersonRoot.Spot(s.Owns ? 304 : first ? Mathf.Min(PersonRoot.Seen(new Vector3(bankAt + 0.16f, 0, 0.05f)).x, PersonRoot.Width - stayWide - 20) : 84, Foot - stayHigh / 2)
                 : far && first ? PersonRoot.Spot(24, 330) : !first ? PersonRoot.Aside > 0.5f || far ? PersonRoot.Spot(24, 340 + pastHigh / 2 + 20 + stayHigh / 2) : column
-                : asleep ? new Vector3(bankAt * 0.45f + 0.55f, -0.50f, 0.20f) : PersonRoot.Within(new Vector3(bankAt + 0.16f, 0, 0.05f), stayWide);
+                : asleep ? new Vector3(bankAt * 0.45f + 0.55f, s.Owns ? -0.90f : -0.50f, s.Owns ? -0.35f : 0.20f) : PersonRoot.Within(new Vector3(bankAt + 0.16f, 0, 0.05f), stayWide);
             Put(l, on, stayText, at, Vector2.zero);
         }
 

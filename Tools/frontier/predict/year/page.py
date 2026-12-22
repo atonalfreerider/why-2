@@ -38,7 +38,8 @@ def main(here=HERE, out=OUT, app=APP, full=False):
     now = {f["line"]: f for f in s["forecasts"]}
     said = {p["line"]: next((g for g in p["all"] if g["year"] == 2027), None) for p in s["professionals"]}
     pros = [[p["name"], f"{p['years'][0]} to {p['years'][1]}", f"{p['miss']['survey']:.2f}", f"{p['miss']['luck']:.2f}", f"{p['miss']['mix']:.2f}", f"{p['miss']['stay']:.2f}", *((f"{said[p['line']]['survey']:.1f}", f"{said[p['line']]['luck']:.1f}") if said[p["line"]] else ("", ""))] for p in s["professionals"]]
-    data = dict(words=w["words"], limits=w["limits"], tierWords=w["tierWords"], first=w["first"], cards=w["cards"], big=w["big"], lines=lines, miss=miss, pros=pros, arrows=a["plain"]["tiers"] if a else None, judged=w.get("judged", []), inside=[[int(y), v] for y, v in second["inside_by_year"].items()])
+    flat = [dict(l, past=[p[:4] for p in l["past"]]) for l in lines]     # the page draws one range for a year of the past, the app two
+    data = dict(words=w["words"], limits=w["limits"], tierWords=w["tierWords"], first=w["first"], cards=w["cards"], big=w["big"], lines=flat, miss=miss, pros=pros, arrows=a["plain"]["tiers"] if a else None, judged=w.get("judged", []), inside=[[int(y), v] for y, v in second["inside_by_year"].items()])
     open(out, "w", encoding="utf-8").write("window.YEAR = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n")
     print(len(lines), "lines,", round(os.path.getsize(out) / 1000), "kB")
     if app:

@@ -158,7 +158,7 @@ def run():
         if later in byid:
             note.append("see " + later)
         out[l.id] = dict(before=val(before), before_year=year, middle=val(r["mid"]), fifty=[val(r["own"][1]), val(r["own"][2])], eighty=[val(r["own"][0]), val(r["own"][3])], one=val(r["one"]), note=note,
-                         past={h["T"] + 1: [val2(l, h["mid"]), val2(l, h["own"][0]), val2(l, h["own"][3])] for h in of[l.id] if "own" in h and h["T"] < STAND})
+                         past={h["T"] + 1: [val2(l, h["mid"]), *(val2(l, h["own"][q]) for q in (0, 3, 1, 2))] for h in of[l.id] if "own" in h and h["T"] < STAND})
     json.dump(dict(made="2026-12-22, after the scores of the first cut were seen", w=round(w[STAND], 3), miss=miss, times=times, inside_by_year=inyear, ranges=held, lines=out), open(os.path.join(HERE, "second.json"), "w"), indent=0)
     print("miss", miss, "w", round(w[STAND], 2), "\ntimes", times, "\ninside by year", inyear)
     for k, v in held.items():

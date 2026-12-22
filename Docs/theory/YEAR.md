@@ -11,7 +11,7 @@
 3. **It sits in lines that are smoothed or revised later** by those who publish them. On some 35 lines that are never or hardly revised (prices, interest, climate) the rule is no better than the usual pace (a second count with its own choice of such lines: 0.76 against 0.74).
 4. **For the American economy, 39 lines, no win is shown.** Professionals who read the news are better on output, unemployment and prices.
 5. **The win gets smaller:** 0.13 in the years 1980 to 1994, 0.09 to 2009, 0.07 to 2021, 0.01 since 2022.
-6. **A pace never sees a break.** 81 of 100 values fell inside the range that should hold 80, but 55 in 2009, 53 in 2020, 51 in 2021. In the other years it was 60 to 97, in the typical one 85.
+6. **A pace never sees a break.** 81 of 100 values fell inside the range that should hold 80, but 55 in 2009, 53 in 2020, 51 in 2021. In the other years it was 60 to 97, in the typical one 85. The narrower range that should hold 50 held 51.
 7. **The causes written down beforehand did not help enough** (0.547 against 0.558, the 90% range reaches nought). For consumer prices they did harm.
 8. All numbers are today's, revised ones. Real first figures were not tested.
 

@@ -3,27 +3,32 @@ using UnityEngine.Rendering;
 
 namespace Why
 {
-    /// <summary>The materials a view's bodies are drawn with, back to front: outline, solid, points, brain.</summary>
+    /// <summary>The materials a view's bodies are drawn with: the facets of the body, then of the brain before it.</summary>
     public sealed class FigureMaterials
     {
         public readonly Material[] Skin;
         public readonly Material Brain;
 
-        /// <param name="outline">Light of the outline.</param>
-        /// <param name="solid">Light of the body itself: near black, so that its points carry it; more for a body drawn small.</param>
-        /// <param name="points">Light of its points.</param>
+        /// <param name="outline">With <paramref name="points"/>, how brightly they are drawn: more for a body drawn small, and for blue,
+        /// which gives the eye less light than green.</param>
         public FigureMaterials(int queue, float outline = 1, float solid = 1, float points = 1)
         {
-            Skin = new[] { Make(queue, 1, outline), Make(queue + 1, 1, solid), Make(queue + 2, 0, points) };
-            Brain = GraphMaterials.Raw(GraphMaterials.Surface(Color.white, 1.5f, queue + 3, true));
-            Brain.SetFloat("_EdgeSoft", 0);
+            float gain = 0.5f * (outline + points);
+            Skin = new[] { Make(queue + 1, gain) };
+            // a body drawn very solid (the small travellers on the map) has no facet near black, or it is lost in the dark
+            Skin[0]?.SetVector("_Edge", new Vector4(1.4f, 0.08f, 0.35f, Mathf.Lerp(0.10f, 0.36f, Mathf.InverseLerp(5, 7, solid))));
+            Brain = Make(queue + 3, gain);
+            if (Brain != null) Brain.SetVector("_Edge", new Vector4(1.0f, 0.3f, 0.9f, 0.16f));   // a cut stone: its facets differ
         }
 
-        static Material Make(int queue, int depth, float light)
+        static Material Make(int queue, float gain)
         {
-            Material m = GraphMaterials.Raw(GraphMaterials.Surface(Color.white, light, queue));
-            m.SetFloat("_ZWrite", depth);
-            m.SetFloat("_EdgeSoft", 0);
+            Material m = FacetMesh.Material(queue);
+            if (m == null) return null;
+            m.SetColor("_Color", new Color(gain, gain, gain, 1));
+            m.SetVector("_At", new Vector4(0, 0, 0, -1));                         // they belong to no moment that hides or fades them
+            m.SetVector("_Run", new Vector4(0.22f, 0.5f, 0, 0.45f));              // a light climbs from the feet to the head
+            m.SetVector("_Edge", new Vector4(1.4f, 0.08f, 0.35f, 0.10f));
             return m;
         }
 
@@ -34,6 +39,7 @@ namespace Why
 
             void Set(Material m)
             {
+                if (m == null) return;
                 GraphMaterials.SetAlpha(m, alpha);
                 Undimming.Set(m, undim);
             }

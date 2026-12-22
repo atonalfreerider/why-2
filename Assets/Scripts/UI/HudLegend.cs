@@ -80,9 +80,6 @@ namespace Why.UI
         // the universe's one line: a dot for each tier (larger for the tier the view is in), its name, and room to the next
         const float TierDot = 8f, TierDotHere = 11f, TierDotGap = 8f, TierGap = 24f, TierSize = 15f, TierRow = 20f;
 
-        /// <summary>A finger's width: two centimetres where the screen knows its size, else as many pixels of a desk's screen.</summary>
-        const float FingerInches = 0.79f, FingerPx = 72f;
-
         /// <summary>The widest a key's swatch rows and reading run before they wrap (reference pixels).</summary>
         const float MaxTextWidth = 580f;
 
@@ -482,14 +479,14 @@ namespace Why.UI
         }
 
         /// <summary>
-        /// How far outward a finger's width reaches in the tier of matter, where the pointer is while it lies on the red layer's
-        /// waves: "here" is what one points at, so nothing is said on a phone, in a headset, during the tour or while the graph
-        /// grows from the Big Bang. The text is built again only when what it shows changes.
+        /// How long a facet is of the blade of space the pointer is on: "here" is what one points at, so nothing is said on a phone,
+        /// in a headset, during the tour or while the graph grows from the Big Bang. The text is built again only when what it shows
+        /// changes.
         /// </summary>
         void TickSpace(CameraRig rig)
         {
             bool asked = shown && shownTier == 0 && !GraphReveal.On && !GraphRoot.Instance.TourActive;
-            double metres = asked && UnderPointer(rig) ? FingersWidth(pointed) : 0;
+            double metres = asked && UnderPointer(rig) ? FacetLength(pointed) : 0;
             if (metres == shownSpace) return;
             bool show = metres > 0, moved = spaceFade.Shown != show;
             shownSpace = metres;
@@ -513,16 +510,10 @@ namespace Why.UI
             return underPointer;
         }
 
-        /// <summary>
-        /// Metres outward across a finger laid on the screen, to two digits: physical, at that moment. The waves
-        /// are a log scale, so over a finger's width the distance grows a little faster than it does over one pixel.
-        /// </summary>
-        static double FingersWidth(SpaceLod.Reading r)
+        /// <summary>The length of a facet of the blade, to two digits (metres).</summary>
+        static double FacetLength(SpaceLod.Reading r)
         {
-            float dpi = Screen.dpi;
-            double px = dpi > 60 && dpi < 800 ? FingerInches * dpi : FingerPx * ScreenLayout.UiScale;
-            double half = 0.5 * Math.Log(10) * r.DecadesPerPixel * px, bend = half > 1e-3 && half < 20 ? Math.Sinh(half) / half : 1;
-            double metres = Math.Pow(10, r.Log10MetresPerPixel) * px * bend;
+            double metres = Math.Pow(10, r.Log10Facet);
             if (!(metres > 0) || double.IsInfinity(metres)) return 0;
             double digit = Math.Pow(10, Math.Floor(Math.Log10(metres)) - 1);
             return Math.Round(metres / digit) * digit;
@@ -530,7 +521,7 @@ namespace Why.UI
 
         void SetSpace(double metres)
         {
-            string text = "One finger's width here: <b>" + SpaceLod.Length(Math.Log10(metres)) + "</b>";
+            string text = "One facet here is about <b>" + SpaceLod.Length(Math.Log10(metres)) + "</b> long";
             spaceText.text = text;
             Vector2 size = HudKit.Measure(spaceText, text, maxTextWidth);
             HudKit.PlaceTopLeft(spaceText.rectTransform, HudKit.Pad, ReadoutPad, size);

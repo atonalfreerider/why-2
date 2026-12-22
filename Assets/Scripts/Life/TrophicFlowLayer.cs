@@ -8,7 +8,7 @@ using Debug = UnityEngine.Debug;
 namespace Why.Life
 {
     /// <summary>
-    /// The food chain, standing on the tree of life at three moments of its history: a pyramid of living points for each
+    /// The food chain, standing on the tree of life at three moments of its history: a pyramid of cut slabs for each
     /// (<see cref="FoodPyramid"/>), plants below, plant eaters on them, hunters on top, each step a tenth of the one it lives on,
     /// because only about 10% of the energy passes a step up (Lindeman's ecological efficiency; the rest leaves as heat).
     ///
@@ -151,7 +151,7 @@ namespace Why.Life
             public string Slice;
             public IdRange Ids;
             public Vector3 At;
-            public MoteMeshBuilder Points;
+            public FacetMesh Facets;
             public Standing Standing;
             public Spot? Now;
             public readonly LabelSpec[] Plain = new LabelSpec[FoodPyramid.Steps], Own = new LabelSpec[FoodPyramid.Steps];
@@ -234,8 +234,8 @@ namespace Why.Life
                 };
                 Anchors.Register(anchor);
 
-                Pyramid p = new Pyramid { Slice = slice.Id, Ids = anchor.Ids, At = anchor.Data, Points = new MoteMeshBuilder(6000) };
-                FoodPyramid.Build(p.Points, anchor.Ids.Min, 40 + s);
+                Pyramid p = new Pyramid { Slice = slice.Id, Ids = anchor.Ids, At = anchor.Data, Facets = new FacetMesh() };
+                FoodPyramid.Build(p.Facets, anchor.Ids.Min, 40 + s);
                 for (int step = 0; step < FoodPyramid.Steps; step++)
                 {
                     p.Plain[step] = Name(ctx, StepNames[step], anchor);
@@ -348,10 +348,13 @@ namespace Why.Life
         {
             foreach (Pyramid p in pyramids)
             {
-                Material material = MoteMaterials.Motes(GraphMaterials.QueueLife + 4);
+                Material material = FacetMesh.Material(GraphMaterials.QueueLife + 4);
                 if (material == null) return;
-                p.Standing = new Standing(AddMesh("Food chain " + p.Slice, p.Points.ToMesh("Food chain " + p.Slice, new Bounds(Vector3.zero, Vector3.one * 6)), material), material);
-                p.Points = null;
+                material.SetFloat("_Lift", 1.1f);
+                material.SetFloat("_Beat", 0.22f);
+                material.SetVector("_Run", new Vector4(0.19f, 0.6f, 0, 0.8f));      // a light climbs the steps
+                p.Standing = new Standing(AddMesh("Food chain " + p.Slice, p.Facets.ToMesh("Food chain " + p.Slice, new Bounds(Vector3.zero, Vector3.one * 6)), material), material);
+                p.Facets = null;
             }
         }
 

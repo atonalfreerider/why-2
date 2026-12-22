@@ -205,7 +205,11 @@ namespace Why.Matter
         {
             public Look Look;
             public MatterBand Band;
-            public MoteMeshBuilder Points;
+            public FacetMesh Facets, Finer;
+
+            /// <summary>Its ball cut coarse (320 facets), and cut fine for where it stands large (1,280).</summary>
+            public Mesh Coarse, Fine;
+            public MeshFilter Cut;
             public Transform Place, Frame;
             public MeshRenderer Renderer;
             public Material Material;
@@ -225,8 +229,8 @@ namespace Why.Matter
             public Quaternion Turn = Quaternion.identity;
         }
 
-        static readonly int SpinId = Shader.PropertyToID("_Spin"), WaveId = Shader.PropertyToID("_Wave"), LightId = Shader.PropertyToID("_Light"),
-            AtId = Shader.PropertyToID("_At"), FrontId = Shader.PropertyToID("_WhyReveal"), RawId = Shader.PropertyToID("_Raw"), LiftId = Shader.PropertyToID("_Lift");
+        static readonly int SpinId = Shader.PropertyToID("_Spin"), LightId = Shader.PropertyToID("_Light"),
+            AtId = Shader.PropertyToID("_At"), FrontId = Shader.PropertyToID("_WhyReveal"), LiftId = Shader.PropertyToID("_Lift");
 
         readonly List<Body> bodies = new List<Body>();
         readonly ViewNames names = new ViewNames();
@@ -247,23 +251,32 @@ namespace Why.Matter
             layout = MatterLayout.Build(file);
             if (layout.IsEmpty) return;
 
-            int points = 0;
+            int facets = 0;
             foreach (Look look in (Look[])Enum.GetValues(typeof(Look)))
             {
                 MatterBand band = layout.Find(ItemOf(look));
                 if (band == null) continue;
-                Body body = new Body { Look = look, Band = band, Points = new MoteMeshBuilder(4096) };
+                Body body = new Body { Look = look, Band = band, Facets = new FacetMesh() };
                 float id = look == Look.Moon ? (layout.Find("moon") ?? band).Id : look == Look.Planets ? (layout.Find("other_planets") ?? band).Id : band.Id;
                 switch (look)
                 {
-                    case Look.Web: MatterBodies.Web(body.Points, id, 24); break;
-                    case Look.Galaxy: MatterBodies.Galaxy(body.Points, id, 7); break;
-                    case Look.Nebula: MatterBodies.Nebula(body.Points, id, 5); break;
-                    case Look.Planets: MatterBodies.Planets(body.Points, id, 12); break;
-                    case Look.Sun: MatterBodies.Sun(body.Points, id, 3); break;
-                    case Look.Earth: MatterBodies.World(body.Points, id, WorldFace.Today, 1); break;
-                    case Look.YoungEarth or Look.FirstEarth: MatterBodies.World(body.Points, id, WorldFace.Young, 2); break;
-                    default: MatterBodies.World(body.Points, id, WorldFace.Moon, 4); break;
+                    case Look.Web: MatterBodies.Web(body.Facets, id, 24); break;
+                    case Look.Galaxy: MatterBodies.Galaxy(body.Facets, id, 7); break;
+                    case Look.Nebula: MatterBodies.Nebula(body.Facets, id, 5); break;
+                    case Look.Planets: MatterBodies.Planets(body.Facets, id, 12); break;
+                    case Look.Sun:
+                        MatterBodies.Sun(body.Facets, id, 3, 2);
+                        MatterBodies.Sun(body.Finer = new FacetMesh(), id, 3, 3);
+                        break;
+                    case Look.Earth:
+                        MatterBodies.World(body.Facets, id, WorldFace.Today, 1, 2);
+                        MatterBodies.World(body.Finer = new FacetMesh(), id, WorldFace.Today, 1, 3);
+                        break;
+                    case Look.YoungEarth or Look.FirstEarth:
+                        MatterBodies.World(body.Facets, id, WorldFace.Young, 2, 2);
+                        MatterBodies.World(body.Finer = new FacetMesh(), id, WorldFace.Young, 2, 3);
+                        break;
+                    default: MatterBodies.World(body.Facets, id, WorldFace.Moon, 4, 2); break;
                 }
 
                 string name = NameOf(look);
@@ -272,20 +285,20 @@ namespace Why.Matter
                     if (spot.Look != look || name.Length == 0 || spot.Px < NamelessPx) continue;
                     LabelSpec label = new LabelSpec
                     {
-                        Text = name, Data = new Vector3(DeepTime.Arc(spot.Ya), GraphStyle.MatterY, 0), Priority = 60, SizePx = NamePx, Color = ViewNames.Bright,
+                        Text = SpaceNames.Titled(spot.View, look == Look.Moon ? "moon" : band.Item.Id, name, SpaceLod.Length(band.Size)), Data = new Vector3(DeepTime.Arc(spot.Ya), GraphStyle.MatterY, 0), Priority = 60, SizePx = NamePx, Color = ViewNames.Bright,
                         AnchorKey = KeyOf(body), Ids = IdRange.Single((int)id), Hidden = true
                     };
                     names.Watch(ctx, label);
                     body.Names[spot.View] = label;
                 }
 
-                points += body.Points.Count;
+                facets += body.Facets.Facets + (body.Finer?.Facets ?? 0);
                 bodies.Add(body);
                 if (look == Look.Sun) sun = body;
                 if (look == Look.Moon) moon = body;
             }
 
-            Debug.Log($"[Why] MatterBodiesLayer.Prepare {sw.ElapsedMilliseconds} ms: {bodies.Count} bodies, {points} points");
+            Debug.Log($"[Why] MatterBodiesLayer.Prepare {sw.ElapsedMilliseconds} ms: {bodies.Count} bodies, {facets} triangles");
         }
 
         static string KeyOf(Body body) => ThingOf(body) + "@" + body.Look;
@@ -308,31 +321,63 @@ namespace Why.Matter
                     Anchors.Register(body.Here);
                 }
 
-                body.Material = MoteMaterials.Motes(Queue(body.Look, true));
+                body.Material = FacetMesh.Material(Queue(body.Look, true));
                 if (body.Material == null) return;
-                body.Material.SetFloat(RawId, 1);
-                body.Material.SetFloat(LiftId, Lift);
-                body.Material.SetFloat(SpinId, body.Look switch
-                {
-                    Look.Earth or Look.YoungEarth or Look.FirstEarth => EarthSpin,
-                    Look.Sun => SunSpin,
-                    Look.Moon => MoonSpin,
-                    _ => 0
-                });
-                if (body.Look == Look.Galaxy) body.Material.SetVector(WaveId, MatterBodies.GalaxyWave);
-                body.Renderer = AddMesh("Body" + body.Look, body.Points.ToMesh("Body" + body.Look, new Bounds(Vector3.zero, Vector3.one * 6)), body.Material);
+                Dress(body);
+                Bounds bounds = new Bounds(Vector3.zero, Vector3.one * 6);
+                body.Coarse = body.Facets.ToMesh("Body" + body.Look, bounds);
+                body.Fine = body.Finer?.ToMesh("Body" + body.Look + " fine", bounds);
+                body.Renderer = AddMesh("Body" + body.Look, body.Coarse, body.Material);
+                body.Cut = body.Renderer.GetComponent<MeshFilter>();
                 body.Place = body.Renderer.transform;
                 body.Frame = new GameObject("Frame" + body.Look).transform;
                 body.Frame.SetParent(body.Place.parent, false);
                 body.Place.SetParent(body.Frame, false);
                 body.Renderer.enabled = false;
-                body.Points = null;
+                body.Facets = body.Finer = null;
             }
 
             names.ShadeWith(AddMesh, "NamesOfBodies", GraphMaterials.QueueMatter + 2, MatterBodies.NameShade);
             MoteMaterials.SetTips(tips, 0);
             current = this;
         }
+
+        /// <summary>How each body takes the light and moves.</summary>
+        static void Dress(Body body)
+        {
+            Material m = body.Material;
+            bool flat = body.Look is Look.Web or Look.Galaxy or Look.Nebula or Look.Planets;
+            m.SetFloat(LiftId, Lift);
+            // a ball of many small facets shows their edges hardly at all, or it becomes a net
+            if (!flat) m.SetVector("_Edge", new Vector4(1.15f, 0.022f, 0.55f, 0.07f));
+            m.SetFloat(SpinId, body.Look switch
+            {
+                Look.Earth or Look.YoungEarth or Look.FirstEarth => EarthSpin,
+                Look.Sun => SunSpin,
+                Look.Moon => MoonSpin,
+                _ => 0
+            });
+            // flat things are painted in the order they are made: what lies in a plane would only fight for the depth
+            if (flat) m.SetFloat("_ZWrite", 0);
+            // a light runs outward through the galaxy and the cloud, and down the threads of the web
+            m.SetVector("_Run", flat ? new Vector4(0.09f, 0.8f, 0, body.Look == Look.Planets ? 0 : 0.55f) : new Vector4(0, 0, 0, 0));
+            if (flat) m.SetFloat("_Self", 0.7f);
+            if (body.Look == Look.Sun)
+            {
+                m.SetFloat("_Self", 0.85f);
+                m.SetVector("_Boil", new Vector4(0.34f, 0.28f, 0, 0));
+            }
+
+            // lava in the seams of the young Earth
+            if (body.Look is Look.YoungEarth or Look.FirstEarth)
+            {
+                m.SetColor("_Crack", new Color(1.5f, 0.30f, 0.07f));
+                m.SetVector("_Run", new Vector4(0.16f, 0.7f, 0, 0.6f));
+            }
+        }
+
+        /// <summary>Where a ball stands larger than this many pixels across the middle, it is cut four times finer.</summary>
+        const float FinePx = 100;
 
         /// <summary>
         /// Sets a body down as it stands now. A flat screen draws a ball toward its edge as an egg that points away from the middle; there it is drawn as much
@@ -463,7 +508,7 @@ namespace Why.Matter
                 body.Alpha = alpha;
                 bool shown = alpha > 0;
                 if (body.Renderer.enabled != shown) body.Renderer.enabled = shown;
-                if (body.Name != null && body.Name.Hidden == (here && alpha > 0.5f && names.There && !(moonHid && body == moon) && !Said(body)))
+                if (body.Name != null && body.Name.Hidden == (here && alpha > 0.5f && names.There && !(moonHid && body == moon) && !Said(body) && !(body != moon && SpaceNames.AtTip(body.Band.Item.Id))))
                 {
                     body.Name.Hidden = !body.Name.Hidden;
                     moved = true;
@@ -484,6 +529,12 @@ namespace Why.Matter
                 Vector3 at = GraphWarp.ToWorld(body.U, GraphStyle.MatterY, body.Rho);
                 if (here) body.Turn = Quaternion.Slerp(body.Turn, Standing.Facing(at - eye, head, body.Now.Value.Above, body.Now.Value.Roll), lights ? 1 : k);
                 Set(body, at, rig.Cam);
+                if (body.Fine != null)
+                {
+                    Mesh cut = body.Radius * rig.PixelsPerUnit(at) / LabelSystem.UiScale > FinePx ? body.Fine : body.Coarse;
+                    if (body.Cut.sharedMesh != cut) body.Cut.sharedMesh = cut;
+                }
+
                 // while the graph grows it glows from its own birth on, and cools as it rides out
                 body.Material.SetVector(AtId, new Vector4(grows ? DeepTime.Arc(body.Band.Item.StartYa) : body.U, GraphStyle.MatterY, grows ? 0 : body.Rho, 0));
                 GraphMaterials.SetAlpha(body.Material, alpha);

@@ -8,7 +8,7 @@ using Why.Matter;
 namespace Why.Tests
 {
     /// <summary>
-    /// The law of space (<see cref="SpaceLaw"/>) in every view that has one of its own: a shell leaves our line when the line has its size,
+    /// The law of space (<see cref="SpaceLaw"/>) in every view that has one of its own: a blade leaves our line when the line has its size,
     /// swings outward exponentially and without a step, and none ever crosses another; what no gravity holds follows the measured scale
     /// factor; the way back from a place to a size is exact; and the scale the readout reports is the true derivative
     /// (<see cref="MatterScale"/>, <see cref="SpaceLod"/>). That the shaders' law is the same is checked where there is a graphics card.
@@ -43,7 +43,7 @@ namespace Why.Tests
         }
 
         [Test]
-        public void AShellLeavesOurLineWhenTheLineHasItsSize()
+        public void ABladeLeavesOurLineWhenTheLineHasItsSize()
         {
             foreach ((string view, SpaceLaw law, float[] arcs) in Laws())
             {
@@ -86,14 +86,15 @@ namespace Why.Tests
             Assert.That(Degrees(4.54e9, 2.8e6), Is.EqualTo(17).Within(0.6), "after it");
         }
 
-        /// <summary>So far from its middle a picture shows our line (world units), and so near the Big Bang no shell has opened yet.</summary>
+        /// <summary>So far from its middle a picture shows our line (world units), and so near the Big Bang no blade has opened yet.</summary>
         const float Frame = 6, AllBegins = 1.5f;
 
-        /// <summary>On the way from one view to another shells stand open beside nearly all of our line that the picture shows: it never goes dark.</summary>
+        /// <summary>On the way from one view to another blades stand open beside nearly all of our line that the picture shows: it never goes dark.
+        /// A blade is there only as far as it reaches: to its tip, not as far as its shell goes on.</summary>
         [Test]
-        public void NoPictureOnTheWayIsWithoutShells()
+        public void NoPictureOnTheWayIsWithoutBlades()
         {
-            List<double> bright = SpaceShells.All(Load()).Where(s => s.Bright).Select(s => s.Size).ToList();
+            List<double> blades = SpaceShells.All(Load()).Select(s => s.Size).ToList();
             List<string> dark = new List<string>();
             foreach ((string a, string b) in new[] { ("overview", "cosmos"), ("cosmos", "stars"), ("stars", "earth"), ("earth", "life"), ("cosmos", "earth"), ("overview", "stars"), ("overview", "earth") })
             {
@@ -104,6 +105,7 @@ namespace Why.Tests
                     {
                         WarpState now = WarpState.Lerp(start, end, i / 10f);
                         SpaceLaw law = SpaceLaw.Between(from, start, to, end, now);
+                        float ends = Mathf.Lerp(BladeForm.EndsInLens, BladeForm.EndsOnClock, law.OnTheClock);
                         Vector3 middle = GraphWarp.ToWorld(now.FocusArc, 0, 0, now), bang = GraphWarp.ToWorld(1, 0, 0, now);
                         float shown = 0, open = 0;
                         Vector3 before = middle;
@@ -114,15 +116,37 @@ namespace Why.Tests
                             before = at;
                             if ((at - middle).magnitude > Frame || (at - bang).magnitude < AllBegins) continue;
                             shown += step;
-                            if (bright.Any(size => law.Swing(u, size) > 0.3 && law.Swing(u, size) < SpaceSight.Ends.x)) open += step;
+                            if (blades.Any(size => law.Swing(u, size) > 0.3 && law.Swing(u, size) < ends)) open += step;
                         }
 
-                        if (open < 0.85f * shown) dark.Add($"{from} to {to}, {i * 10} %: {100 * open / shown:0} % of our line in the picture has shells standing open beside it");
+                        if (open < 0.85f * shown) dark.Add($"{from} to {to}, {i * 10} %: {100 * open / shown:0} % of our line in the picture has blades standing open beside it");
                     }
                 }
             }
 
             Assert.That(dark, Is.Empty, string.Join("\n", dark));
+        }
+
+        /// <summary>The words between two blades say how many times wider the outer one is, rounded as one would say it, and there is one fin for
+        /// each zero of that number: three fins, three zeros.</summary>
+        [Test]
+        public void TheFinsCountTheZerosOfTheWords()
+        {
+            List<SpaceShell> blades = SpaceShells.All(Load());
+            List<SpaceGap> gaps = SpaceShells.Gaps(blades);
+            Assert.That(blades.Select(b => b.Size), Is.Ordered.Ascending);
+            Assert.That(gaps.Count, Is.EqualTo(blades.Count - 1));
+            foreach (SpaceGap gap in gaps)
+            {
+                double true_ = Math.Pow(10, gap.Larger.Size - gap.Smaller.Size);
+                Assert.That(gap.Times, Is.EqualTo(true_).Within(11).Percent, gap.Words);
+                Assert.That(gap.Fins, Is.EqualTo(gap.Words.Contains("million") ? 6 : gap.Words.Split(' ')[0].Replace(",", "").Length - 1), gap.Words);
+                for (int k = 0; k < gap.Fins; k++) Assert.That(gap.FinSize(k), Is.GreaterThan(gap.Smaller.Size).And.LessThan(gap.Larger.Size), gap.Words);
+            }
+
+            SpaceGap galaxy = gaps.First(g => g.Larger.Key == "milky_way");
+            Assert.That(galaxy.Words, Is.EqualTo("1,000 times wider"));
+            Assert.That(galaxy.Fins, Is.EqualTo(3));
         }
 
         [Test]
@@ -235,19 +259,28 @@ namespace Why.Tests
             }
         }
 
+        /// <summary>"One facet here is about so long": a blade is a piece of the shell of its size, three facets down from its rim.</summary>
         [Test]
-        public void CellsSplitAsTheyGrow()
+        public void AFacetIsAsLongAsItsShareOfTheShell()
         {
-            Assert.That(SpaceLod.FinestLevel(0.9 * SpaceLod.SplitPx * SpaceLod.Whole), Is.EqualTo(-1), "too small to see");
-            for (int level = 0; level < SpaceLod.Levels; level++)
-            {
-                double room = 1.01 * SpaceLod.SplitPx * SpaceLod.Whole * Math.Pow(2, level);
-                Assert.That(SpaceLod.FinestLevel(room), Is.EqualTo(level));
-                // each split halves a cell; so many of the coarsest line a quarter of the shell
-                Assert.That(Math.Pow(10, SpaceLod.CellLog10(3, level)), Is.EqualTo(0.5 * Math.PI * 1000 / (SpaceLod.CellsPerQuarter << level)).Within(1e-6).Percent);
-            }
+            // a shell of 1 km across (radius 500 m), at its root and past the narrowing of its blade
+            Assert.That(Math.Pow(10, SpaceLod.FacetLog10(Math.Log10(500), 0)), Is.EqualTo(500 * BladeForm.RootAngle / BladeForm.Rows).Within(1e-3).Percent);
+            Assert.That(Math.Pow(10, SpaceLod.FacetLog10(Math.Log10(500), 3)), Is.EqualTo(500 * BladeForm.TipAngle / BladeForm.Rows).Within(1e-3).Percent);
+            SpaceLod.Reading reading = new SpaceLod.Reading { Log10Facet = Math.Log10(4.2e20) };
+            Assert.That(SpaceLod.Describe(reading, true), Is.EqualTo("One facet here is about 44,000 light-years long."));
+        }
 
-            Assert.That(SpaceLod.FinestLevel(1e9), Is.EqualTo(SpaceLod.Levels - 1));
+        /// <summary>The widths under the names at the tips are the data's, rounded as people say them.</summary>
+        [Test]
+        public void TheWidthsUnderTheNamesAreWhatPeopleSay()
+        {
+            Dictionary<string, string> widths = SpaceShells.All(Load()).ToDictionary(b => b.Key, b => b.Width);
+            Assert.That(widths["everything"], Is.EqualTo("93 billion light-years"));
+            Assert.That(widths["milky_way"], Is.EqualTo("100,000 light-years"));
+            Assert.That(widths["stars"], Is.EqualTo("100 light-years"));
+            Assert.That(widths["sun"], Is.EqualTo("1.4 million km"));
+            Assert.That(widths["earth"], Is.EqualTo("12,700 km"));
+            Assert.That(widths["village"], Is.EqualTo("1 km"));
         }
 
         [Test]

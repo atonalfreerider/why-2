@@ -202,7 +202,7 @@ Shader "Why/PnRoad"
                         float turn = (1 - e) * 2.6, cs = cos(turn), sn = sin(turn);
                         float3 axis = normalize(float3(0.8, 0.5, -0.35));
                         c = c * cs + cross(axis, c) * sn + axis * dot(axis, c) * (1 - cs);
-                        p = lerp(from, centre, e) + c * lerp(0.16, 1.04, e * e * e) + float3(0, 0.16 * sin(3.14159 * t) + 0.014 * e, 0);
+                        p = lerp(from, centre, e) + c * lerp(0.32, 1.04, e * e) + float3(0, 0.16 * sin(3.14159 * t) + 0.014 * e, 0);
                     }
 
                     q = _Origin.xyz + p;
@@ -286,7 +286,7 @@ Shader "Why/PnRoad"
                     if (l.kind < 0.5) return o;
                     float3 centre = 0.5 * (l.p0 + l.p1), from = _Brow.xyz - _Origin.xyz;
                     float3 at[2];
-                    float t = max(0, _Fly.y - 0.45 * (1 - v.pos.y)), t2 = t + 0.02;
+                    float t = max(0, _Fly.y - 0.60 * (1 - v.pos.y)), t2 = t + 0.02;
                     for (int k = 0; k < 2; k++)
                     {
                         float u = k == 0 ? t : t2, e = u * u * (3 - 2 * u);
@@ -296,7 +296,7 @@ Shader "Why/PnRoad"
                     float3 eye = TransformWorldToObject(_WorldSpaceCameraPos);
                     float3 side = normalize(cross(at[1] - at[0], eye - at[0]) + 1e-6);
                     q = at[0] + side * v.pos.x * 0.009 * v.pos.y;
-                    bright = present * _PnShow.x * v.pos.y * v.pos.y * sin(3.14159 * min(1, _Fly.y * 1.05));
+                    bright = present * _PnShow.x * v.pos.y * sqrt(v.pos.y) * sin(3.14159 * min(1, _Fly.y * 1.05));
                     tier = lerp(PN_MIND, PN_WHITE, 0.45);
                     o.soft = float2(v.pos.x, 0);
                 }
@@ -333,11 +333,18 @@ Shader "Why/PnRoad"
                         Turn(p, 0.80, 0, going * 0.45 * sin(phase));
                     }
 
+                    // the shoulders go a little with the head
+                    if (part == 0 || part >= 6)
+                    {
+                        float c = cos(0.35 * _Step2.y), s = sin(0.35 * _Step2.y);
+                        p = float3(p.x * c + p.z * s, p.y, -p.x * s + p.z * c);
+                    }
+
                     p.y += going * 0.018 * abs(cos(_Step.x));
                     p *= _Step.y;
                     float cy = cos(_Walker.w), sy = sin(_Walker.w);
                     q = _Walker.xyz + float3(p.x * cy + p.z * sy, p.y, -p.x * sy + p.z * cy);
-                    tier = col == 0 ? PN_MATTER : col == 1 ? PN_LIFE : PN_MIND;
+                    tier = col == 0 ? PN_MATTER : col == 1 ? PN_LIFE : col == 2 ? PN_MIND : lerp(PN_MIND, PN_WHITE, 0.8);
                     own = v.what.z;
                     lit = 0.55;
                     much = max(much, 0.98 * _PnShow.x);

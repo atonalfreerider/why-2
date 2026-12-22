@@ -585,7 +585,7 @@ namespace Why.Frontier
             {
                 float y = (a.y + b.y + c.y) / 3, lot = PersonLaw.Chance(part * 97 + facet++, 47);
                 // no line, no belt: each facet takes one of the two by lot, the chance changing with the height
-                int tier = part == 1 || part >= 6 ? 2 : part >= 2 ? (y > 0.47f + (lot - 0.5f) * 0.10f ? 1 : 0)
+                int tier = part == 1 && sides == 4 ? 3 : part == 1 || part >= 6 ? 2 : part >= 2 ? (y > 0.47f + (lot - 0.5f) * 0.10f ? 1 : 0)
                     : y > 0.825f + (lot - 0.5f) * 0.07f ? 2 : y < 0.53f + (lot - 0.5f) * 0.12f ? 0 : 1;
                 cut.Tri(new Vector4(tier, 0, PersonLaw.Chance(part * 53 + facet, 48), Walker + part), a, b, c, turn);
             }
@@ -617,6 +617,8 @@ namespace Why.Frontier
             Loft(cut, 0, 7, 0, new Ring(0.475f, 0.078f, 0.052f), new Ring(0.535f, 0.092f, 0.058f), new Ring(0.615f, 0.064f, 0.045f), new Ring(0.74f, 0.112f, 0.070f),
                 new Ring(0.805f, 0.128f, 0.058f), new Ring(0.845f, 0.050f, 0.040f));
             Loft(cut, 1, 7, 0, new Ring(0.858f, 0.026f, 0.028f, 0.004f), new Ring(0.892f, 0.056f, 0.062f, 0.012f), new Ring(0.950f, 0.064f, 0.072f, 0.004f), new Ring(0.992f, 0.040f, 0.048f, -0.006f));
+            // the face, a pale wedge at the front (the one part of four sides): it shows which way the head looks
+            Loft(cut, 1, 4, 0, new Ring(0.895f, 0.022f, 0.014f, 0.070f), new Ring(0.940f, 0.038f, 0.026f, 0.076f), new Ring(0.972f, 0.024f, 0.012f, 0.052f));
             for (int side = 0; side < 2; side++)
             {
                 float x = side == 0 ? -0.052f : 0.052f, a = side == 0 ? -0.146f : 0.146f;

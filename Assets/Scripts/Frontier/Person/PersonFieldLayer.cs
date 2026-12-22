@@ -158,7 +158,7 @@ namespace Why.Frontier
             // for pictures and for measuring what they cost: roads=0 leaves them out
             FrontierShots.Setting("roads", v => hidden = v == "0");
             forced = -1;
-            FrontierShots.Setting("walk", v => forced = v == "up" ? PersonRoads.Up : v == "steep" ? PersonRoads.Steep : v == "down" ? PersonRoads.Sinks : v == "on" ? PersonRoads.Main : -1);
+            FrontierShots.Setting("takes", v => forced = v == "up" ? PersonRoads.Up : v == "steep" ? PersonRoads.Steep : v == "down" ? PersonRoads.Sinks : v == "on" ? PersonRoads.Main : -1);
             Now = this;
         }
 

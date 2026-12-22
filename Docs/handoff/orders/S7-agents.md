@@ -1,6 +1,6 @@
 # S7: agents go out from the mind
 
-From track 1, 22 December 2026 · for track 2 · open. Common rules: [S-common.md](S-common.md), [../forms.md](../forms.md). Starts when S3, S4 and S5 are merged. The theory: [THEORY-3.md](../../theory/THEORY-3.md), rules C6 to C9 and part 4.
+From track 1, 22 December 2026 · for track 2 · open. Common rules: [S-common.md](S-common.md), [../forms.md](../forms.md). Starts when S3, S4 and S5 are merged. The theory: [THEORY-3.md](../../theory/THEORY-3.md), rules C7 to C9 and part 4.
 
 **The owner's words:** "We want to consider up-to-date theories about agentic economies and agents buying and selling from other agents. We want to look at tech-enabled humans who can benefit from this and produce upward mobility in the economic ladder and then also in the social recognition space."
 

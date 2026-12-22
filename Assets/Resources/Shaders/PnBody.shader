@@ -61,6 +61,7 @@ Shader "Why/PnBody"
                 float3 at : TEXCOORD0;
                 float3 corner : TEXCOORD1;
                 nointerpolation float3 turns : TEXCOORD2;
+                nointerpolation float3 named : TEXCOORD4;
                 nointerpolation float4 look : TEXCOORD3; // tier, chance, light that runs, how much of its light it keeps
                 UNITY_VERTEX_OUTPUT_STEREO
             };
@@ -164,7 +165,8 @@ Shader "Why/PnBody"
                 }
 
                 if (abs(_Heart.w - 1) < 0.5) light *= lerp(0.20, 1, smoothstep(0.03, 0.75, middle.y));
-                o.look = float4((what & 3) + (stands ? 8 : 0), chance, lit, light);
+                o.look = float4((what & 3) + (stands ? 8 : 0) + (what & 16), chance, lit, light);
+                o.named = (what & 4) != 0 ? v.ridges : 0;
                 return o;
             }
 
@@ -173,7 +175,7 @@ Shader "Why/PnBody"
                 float3 eye = _WorldSpaceCameraPos, n = WhyFacetNormal(i.at, eye);
                 int tier = (int)(i.look.x + 0.5);
                 // a plate that stands off catches more light than the body it left, all round its edge
-                float stands = tier >= 8;
+                float stands = (tier & 8) != 0, socket = (tier & 16) != 0;
                 tier &= 7;
                 float ground = tier == 3;
                 float3 hue = tier == 0 ? PN_MATTER : tier == 1 ? PN_LIFE : tier == 2 ? PN_MIND : float3(0.30, 0.40, 0.62);
@@ -192,12 +194,16 @@ Shader "Why/PnBody"
                     // and the lamp glances off the panes that face it, so that one sees glass before the stone
                     float glance = pow(saturate(dot(n, normalize(normalize(WHY_FACET_LAMP) + normalize(eye - i.at)))), 6);
                     float3 c = WhyFacetLight(hue, tone * 0.14, edge * 1.35, 0) + (hue + 0.25) * glance * 0.16;
+                    // the brow, the nose and the jaw are drawn harder, or a face of glass has no front
+                    c += (hue + 0.2) * WhyFacetEdge(i.corner, i.named, 2.1, 0) * 0.55 * _Look.y;
                     float there = saturate(_Here.x);
                     return half4(c * show, 0.66 * there);
                 }
 
                 // solid faces out of the dark, the turned-away side still there; light on the edges only where the form turns
                 float3 c = WhyFacetLight(hue, ground > 0.5 ? 0.03 + tone * 0.14 : 0.11 + stands * 0.10 + tone * (0.62 + stands * 0.12), edge * (ground > 0.5 ? 0.6 : 0.72 + stands * 0.40), i.look.z * 1.6);
+                // where a plate has come loose its place is in shadow
+                if (socket) c *= 0.34;
                 return half4(c * show, 1);
             }
             ENDHLSL

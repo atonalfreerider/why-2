@@ -271,7 +271,7 @@ Shader "Why/PnRiver"
                 // where it goes through the head it is seen through it
                 float u_ = p / 0.2;
                 // past the head, whoever stands hides it: drawn as if it were beyond them, from whatever side one looks
-                clip.z = PnNearer(clip, q, lerp(max(bed.near, 0.16 * exp(-u_ * u_)), -(max(-p, 0) + 0.45), _Spring.w * smoothstep(0.05, 0.20, -p)));
+                clip.z = PnNearer(clip, q, lerp(max(bed.near, 0.16 * exp(-u_ * u_)), -(2.4 * max(-p, 0) + 0.9), _Spring.w * smoothstep(0.05, 0.20, -p)));
                 clip.xy += float2(-d.y, d.x) * v.pos.z * wide * 2 / _ScreenParams.xy * clip.w;
                 o.positionCS = clip;
                 o.at = float4(v.pos.z * wide / px, p, px, band);

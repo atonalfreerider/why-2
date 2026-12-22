@@ -171,7 +171,7 @@ namespace Why.Frontier
                         side = Vector3.Cross(along, palm).normalized;
                         // clear of the arm on every side; from far off a little larger, so that the blades can still be counted
                         broad = Mathf.Lerp(0.050f, 0.047f, mine);
-                        high = Mathf.Lerp(0.098f, 0.060f, mine);
+                        high = Mathf.Lerp(0.082f, 0.060f, mine);
                     }
 
                     // the points of the blades reach the wrist, the ring lies behind them
@@ -182,7 +182,7 @@ namespace Why.Frontier
                     Tell(c, ref c.Stands, UpId, new Vector4(along.x, along.y, along.z, high));
                     Tell(c, ref c.Side, SideId, new Vector4(side.x, side.y, side.z, 2 * who + h));
                     // they flare, so that seen from the end of the arm they still stand round it as blades
-                    Tell(c, ref c.Size, SizeId, new Vector4((s.Owns ? 1.36f : Mathf.Lerp(1.75f, 1.28f, mine)) * broad, broad, 0, 0));
+                    Tell(c, ref c.Size, SizeId, new Vector4((s.Owns ? 1.36f : Mathf.Lerp(2.25f, 1.55f, mine)) * broad, broad, 0, 0));
                     Tell(c, ref c.Look, LookId, new Vector4(1.1f, worn, h == 0 ? 0.36f : 0.14f, there));
                 }
             }

@@ -31,7 +31,7 @@ FILE = os.path.join(ROOT, 'Assets', 'Resources', 'Data', 'frontier', 'person-bod
 TYPES = {'ushort': '<u2', 'sbyte': 'i1', 'byte': 'u1'}
 SOURCE = ('tri0', 'pos0', 'part0', 'childTri', 'childPos')  # the smooth bodies the cut ones are built over
 
-MATTER, LIFE, MIND, GLASS, LOOSE = 0, 1, 2, 4, 8
+MATTER, LIFE, MIND, GLASS, LOOSE, SOCKET = 0, 1, 2, 4, 8, 16
 
 
 def read(path):
@@ -343,7 +343,7 @@ FACES = [
     'crown brow browS, crown browS temple, brow nose browS, browS nose chin, browS chin jaw, browS jaw temple, chin jaw throat,'
     'crown temple occ, temple jaw occ, occ jaw throat']
 # lit: the brow, the ridge of the nose, the line of the jaw
-RIDGES = [('brow', 'browS', 0.9), ('brow', 'nose', 1.0), ('chin', 'chinS', 0.7), ('chinS', 'jaw', 0.9), ('chin', 'jaw', 0.9)]
+RIDGES = [('brow', 'browS', 0.9), ('brow', 'nose', 1.0), ('chin', 'chinS', 0.7), ('chinS', 'jaw', 0.9), ('chin', 'jaw', 0.9), ('nose', 'wing', 0.8), ('nose', 'chinS', 0.5)]
 
 
 def skull(net, move, level):
@@ -691,6 +691,9 @@ def loose(tri, facet, ridge, points, names, size):
         take(arm & (path >= 112) & (path < 182), 5, ahead)
         take(arm & (path >= 200), 3, ahead)
     copies = facet[chosen].copy()
+    # the facet it left lies in shadow, so that one sees that the plate is off the body; glass has nothing to shade
+    facet = facet.copy()
+    facet[chosen, 0] |= np.where(facet[chosen, 0] & GLASS, 0, SOCKET).astype(facet.dtype)
     copies[:, 0] = (copies[:, 0] & ~GLASS) | LOOSE
     print(f'  {len(chosen)} stand off')
     return np.concatenate([tri, tri[chosen]]), np.concatenate([facet, copies]), np.concatenate([ridge, np.full((len(chosen), 3), 0.55)])

@@ -157,12 +157,12 @@ namespace Why.Frontier
                 return new Vector3(broad * rough * Mathf.Sin(a), high * rough * Mathf.Cos(a), along + 0.16f * (PersonLaw.Chance(which, 62) - 0.5f));
             }
 
-            Vector3 behind = new Vector3(0, -0.04f, -1.12f), point = new Vector3(0, 0.14f, 1.30f);
+            Vector3 behind = new Vector3(0, -0.03f, -1.22f), point = new Vector3(0, 0.10f, 1.40f);
             Vector3[] back = new Vector3[Round], front = new Vector3[Round];
             for (int i = 0; i < Round; i++)
             {
-                back[i] = Cut(-0.60f, i, 0.70f, 0.76f, i);
-                front[i] = Cut(0.08f, i + 0.5f, 0.80f, 0.88f, Round + i);
+                back[i] = Cut(-0.72f, i, 0.52f, 0.58f, i);
+                front[i] = Cut(-0.08f, i + 0.5f, 0.64f, 0.72f, Round + i);
             }
 
             int shard = 0;

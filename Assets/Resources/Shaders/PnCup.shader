@@ -77,8 +77,8 @@ Shader "Why/PnCup"
                     float a = turn + 6.2831853 * (i + (k & 1)) / FLATS;
                     float3 out_ = X * cos(a) + Z * sin(a);
                     // a narrow flat ring: it is the blades that are counted
-                    p = _At.xyz + out_ * R * (k < 2 ? 0.93 : 1.05) * lerp(0.6, 1, _Look.w);
-                    o.own = float4(_C0.rgb * 0.75, 0);
+                    p = _At.xyz + out_ * R * (k < 2 ? 0.90 : 1.16) * lerp(0.6, 1, _Look.w);
+                    o.own = float4(_C0.rgb, 0);
                 }
                 else
                 {
@@ -89,9 +89,9 @@ Shader "Why/PnCup"
                     // one that is only just needed still grows
                     float grown = saturate(_At.w - i) * _Look.w;
                     bool broken = (i == 0 && _Look.y > 0.5) || (i == 2 && _Look.y > 1.5);
-                    float high = H * grown * (broken ? 0.46 + 0.1 * (i & 1) : 1), flare = (_Size.x - R) * (broken ? 2.0 : 1);
+                    float high = H * grown * (broken ? 0.46 + 0.1 * (i & 1) : 1), flare = (_Size.x - R) * (broken ? 0.9 : 1);
                     float side = (k & 1) != 0 ? 1 : -1;
-                    float up = k < 2 ? 0 : k < 4 ? 0.62 : 1, half_ = R * (k < 2 ? 0.20 : k < 4 ? 0.29 : 0);
+                    float up = k < 2 ? 0 : k < 4 ? 0.62 : 1, half_ = R * (k < 2 ? 0.25 : k < 4 ? 0.38 : 0);
                     // broken off aslant
                     if (broken && k == 4) half_ = -R * 0.12;
                     p = _At.xyz + out_ * (R + flare * up) + Y * high * up + d * side * half_ * step(0.001, grown);
@@ -117,7 +117,7 @@ Shader "Why/PnCup"
                 bool ring = i.more.x > 0.5;
                 float tone = WhyFacetTone(n, i.at, eye, i.more.y, 0.4);
                 float edge = WhyFacetEdge(i.corner, i.turns, 1.25, 0.10);
-                float3 c = WhyFacetLight(i.own.rgb, ring ? 0.14 + 0.35 * tone : 0.55 + 0.75 * tone, edge * (ring ? 0.5 : 1.0), i.own.w * 0.9);
+                float3 c = WhyFacetLight(i.own.rgb, ring ? 0.42 + 0.50 * tone : 0.55 + 0.75 * tone, edge * (ring ? 0.8 : 1.0), i.own.w * 0.9);
                 return half4(c * _Look.x * _PnShow.x, 1);
             }
             ENDHLSL

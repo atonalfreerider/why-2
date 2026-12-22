@@ -175,7 +175,7 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "Nobody owns much: the largest owners are funds, BlackRock with 8.0%.",
+"chief": "Nobody owns much: the largest owners are funds, Vanguard with 8.8%.",
 "held": 0,
 "holder": "",
 "ring": "",
@@ -225,10 +225,10 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "The founders, Larry Page and Sergey Brin, hold 52.7% of the votes and can replace him.",
+"chief": "The founders, Larry Page and Sergey Brin, own 12% of the shares but have 52.7% of the votes, and can replace the chief.",
 "held": 0.527,
 "holder": "owner",
-"ring": "its two founders hold 53% of the votes",
+"ring": "its two founders have 53% of the votes",
 "ties": [
 {
 "to": "anthropic",
@@ -275,7 +275,7 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "Nobody owns much: the largest owners are funds, BlackRock with 8.2%.",
+"chief": "Nobody owns much: the largest owners are funds, Vanguard with 8.8%.",
 "held": 0,
 "holder": "",
 "ring": "",
@@ -337,10 +337,10 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "He owns about 3.5%; the largest owners are funds, BlackRock with 8.1%.",
-"held": 0.035,
+"chief": "The founder owns 3.6%; the largest owners are funds, Vanguard with 8.6%. In November 2026 the board had another chief for eleven days.",
+"held": 0.0358,
 "holder": "chief",
-"ring": "owns about 3.5% of it",
+"ring": "owns 3.6% of it",
 "ties": [
 {
 "to": "amazon",
@@ -429,10 +429,10 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "Jeff Bezos, its founder, still owns about 9%.",
-"held": 0.09,
+"chief": "Jeff Bezos, its founder, still owns 8%.",
+"held": 0.088,
 "holder": "owner",
-"ring": "its founder owns about 9%",
+"ring": "its founder has 9% of the votes",
 "ties": [
 {
 "to": "openai",
@@ -485,10 +485,10 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "He holds more than 82% of the votes. Nobody can vote him out.",
-"held": 0.82,
+"chief": "The founder owns 35% of the shares but has more than 84% of the votes: nobody can vote the founder out.",
+"held": 0.844,
 "holder": "chief",
-"ring": "holds over 82% of the votes",
+"ring": "has over 84% of the votes",
 "ties": [
 {
 "to": "anthropic",
@@ -535,10 +535,10 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "",
-"held": 0,
-"holder": "",
-"ring": "",
+"chief": "One special share gives its seven founders just over half of the votes; a trust that owns nothing names most of the board. Amazon owns 15% and Google 13%, without votes.",
+"held": 0.501,
+"holder": "owner",
+"ring": "seven founders have half of the votes",
 "ties": [
 {
 "to": "alphabet",
@@ -603,7 +603,7 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "Nobody owns much: the largest owners are funds, BlackRock with 8.3%.",
+"chief": "Nobody owns much: the largest owners are funds, Vanguard with 9.4%.",
 "held": 0,
 "holder": "",
 "ring": "",
@@ -653,10 +653,10 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "He owns about 13% of the shares but has 61% of the votes. Nobody can vote him out.",
-"held": 0.61,
+"chief": "The founder owns 13% of the shares but has 61% of the votes: nobody can vote the founder out.",
+"held": 0.606,
 "holder": "chief",
-"ring": "holds 61% of the votes",
+"ring": "has 61% of the votes",
 "ties": [
 {
 "to": "amd",
@@ -703,10 +703,10 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "He owns about 20% of the shares, the largest part.",
-"held": 0.2,
+"chief": "The chief owns 18% of the shares and has 20% of the votes, more than anyone else.",
+"held": 0.198,
 "holder": "chief",
-"ring": "owns about 20% of it",
+"ring": "has 20% of the votes",
 "ties": [
 {
 "to": "catl",
@@ -753,10 +753,10 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "Microsoft owns about 27%, the OpenAI foundation 26%, SoftBank 13%.",
-"held": 0.27,
+"chief": "The OpenAI Foundation owns 23% but names the whole board alone. Microsoft owns 24%, SoftBank 13%.",
+"held": 1.0,
 "holder": "owner",
-"ring": "Microsoft owns about 27%",
+"ring": "a foundation names the whole board",
 "ties": [
 {
 "to": "microsoft",
@@ -827,10 +827,10 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "Its largest listed owner is a fund, Vanguard with 8.4%.",
-"held": 0,
-"holder": "",
-"ring": "",
+"chief": "The estate of Warren Buffett has 30% of the votes.",
+"held": 0.296,
+"holder": "owner",
+"ring": "one estate has 30% of the votes",
 "ties": []
 },
 {
@@ -870,10 +870,10 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "",
-"held": 0,
-"holder": "",
-"ring": "",
+"chief": "The largest owner is a charity of its founder's family, the Lilly Endowment, with 9.6%.",
+"held": 0.096,
+"holder": "owner",
+"ring": "a charity owns 10%",
 "ties": []
 },
 {
@@ -913,10 +913,10 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "",
-"held": 0,
-"holder": "",
-"ring": "",
+"chief": "The Waltons, the family of its founder, own 44%.",
+"held": 0.4411,
+"holder": "owner",
+"ring": "one family owns 44%",
 "ties": [
 {
 "to": "pg",
@@ -963,7 +963,7 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "",
+"chief": "Nobody owns much: the largest owners are funds, BlackRock with 9.3%.",
 "held": 0,
 "holder": "",
 "ring": "",
@@ -1006,7 +1006,7 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "",
+"chief": "Nobody owns much: the largest owners are funds, BlackRock with 9.3%.",
 "held": 0,
 "holder": "",
 "ring": "",
@@ -1111,7 +1111,7 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "",
+"chief": "Nobody owns much: the largest owners are funds, Vanguard with 8.0%.",
 "held": 0,
 "holder": "",
 "ring": "",
@@ -1154,7 +1154,7 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "",
+"chief": "Nobody owns much: the largest owners are funds, Vanguard with 9.5%.",
 "held": 0,
 "holder": "",
 "ring": "",
@@ -1197,7 +1197,7 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "",
+"chief": "Nobody owns much: the largest owners are funds, Vanguard with 9.3%.",
 "held": 0,
 "holder": "",
 "ring": "",
@@ -1369,10 +1369,10 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "The largest listed owner is a fund, BlackRock with 8.7%.",
-"held": 0,
-"holder": "",
-"ring": "",
+"chief": "Its three founders, the chief among them, own 7% but always have just under half of the votes.",
+"held": 0.5,
+"holder": "chief",
+"ring": "has half of the votes, with two founders",
 "ties": []
 },
 {
@@ -1634,10 +1634,10 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "Its founder, Larry Ellison, owns about 40%.",
-"held": 0.4,
+"chief": "Its founder, Larry Ellison, owns 37%.",
+"held": 0.369,
 "holder": "owner",
-"ring": "its founder owns about 40%",
+"ring": "its founder owns 37%",
 "ties": [
 {
 "to": "openai",
@@ -1852,14 +1852,14 @@
 0.47,
 0.41
 ],
-"state": 0.084,
+"state": 0.0796,
 "stateBy": "the US government",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "The US government owns 8.4%, NVIDIA 4%.",
-"held": 0,
-"holder": "",
-"ring": "",
+"chief": "The US government owns 8%, NVIDIA 3%.",
+"held": 0.0796,
+"holder": "state",
+"ring": "the US government owns 8%",
 "ties": [
 {
 "to": "nvidia",
@@ -2646,7 +2646,7 @@
 "stateBy": "the Colombian state",
 "stateOf": " of the votes",
 "stateAssumed": false,
-"chief": "The Colombian state has 88% of the votes and can replace him.",
+"chief": "The Colombian state has 88% of the votes and can replace the chief.",
 "held": 0.8849,
 "holder": "state",
 "ring": "the Colombian state can replace the chief",
@@ -2732,7 +2732,7 @@
 "stateBy": "the Brazilian state",
 "stateOf": " of the votes",
 "stateAssumed": false,
-"chief": "The Brazilian state has 50.3% of the votes and can replace her.",
+"chief": "The Brazilian state owns 37% of the shares but has 50.3% of the votes, and can replace the chief.",
 "held": 0.5026,
 "holder": "state",
 "ring": "the Brazilian state can replace the chief",
@@ -2775,10 +2775,10 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "Two families hold 51.7% of the votes and can replace him.",
+"chief": "Two families hold 51.7% of the votes and can replace the chief.",
 "held": 0.517,
 "holder": "owner",
-"ring": "two families hold 52% of the votes",
+"ring": "two families have 52% of the votes",
 "ties": []
 },
 {
@@ -3033,10 +3033,10 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "SoftBank owns about 86% and can replace him.",
-"held": 0.86,
+"chief": "SoftBank owns 86% and can replace the chief.",
+"held": 0.864,
 "holder": "owner",
-"ring": "SoftBank owns about 86%",
+"ring": "SoftBank owns 86%",
 "ties": [
 {
 "to": "softbank",
@@ -3169,7 +3169,7 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "",
+"chief": "Nobody owns much: the largest owners are funds, BlackRock with 6.8%.",
 "held": 0,
 "holder": "",
 "ring": "",
@@ -3213,7 +3213,7 @@
 "stateOf": "",
 "stateAssumed": false,
 "chief": "The Bettencourt Meyers family owns 34.8%, Nestlé 20.2%.",
-"held": 0.348,
+"held": 0.3479,
 "holder": "owner",
 "ring": "one family owns 35%",
 "ties": [
@@ -3348,10 +3348,10 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "",
-"held": 0,
-"holder": "",
-"ring": "",
+"chief": "Its founder, Amancio Ortega, owns 59% and can replace the chief.",
+"held": 0.5929,
+"holder": "owner",
+"ring": "its founder owns 59%",
 "ties": []
 },
 {
@@ -3391,10 +3391,10 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "",
-"held": 0,
-"holder": "",
-"ring": "",
+"chief": "The chief's family owns half of the shares and has 66% of the votes.",
+"held": 0.664,
+"holder": "chief",
+"ring": "and family: 66% of the votes",
 "ties": []
 },
 {
@@ -3430,14 +3430,14 @@
 0.3,
 0.32
 ],
-"state": 0,
-"stateBy": "",
+"state": 0.26,
+"stateBy": "three states",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "",
-"held": 0,
-"holder": "",
-"ring": "",
+"chief": "Three states own 26%: France 11%, Germany 11%, Spain 4%.",
+"held": 0.26,
+"holder": "state",
+"ring": "three states own 26%",
 "ties": [
 {
 "to": "rtx",
@@ -3484,10 +3484,10 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "",
-"held": 0,
-"holder": "",
-"ring": "",
+"chief": "A foundation owns 28% of the shares but has 77% of the votes, and can replace the chief.",
+"held": 0.7728,
+"holder": "owner",
+"ring": "a foundation has 77% of the votes",
 "ties": []
 },
 {
@@ -3577,10 +3577,10 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "",
-"held": 0,
-"holder": "",
-"ring": "",
+"chief": "The Porsche and Piëch families have 53% of the votes. Lower Saxony has 20%, enough to stop any big decision.",
+"held": 0.533,
+"holder": "owner",
+"ring": "two families have 53% of the votes",
 "ties": []
 },
 {
@@ -3619,10 +3619,10 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "",
-"held": 0,
-"holder": "",
-"ring": "",
+"chief": "ASML, which makes the machines that print chips, owns 11%.",
+"held": 0.11,
+"holder": "owner",
+"ring": "ASML owns 11%",
 "ties": [
 {
 "to": "asml",
@@ -3891,7 +3891,7 @@
 "stateBy": "the Kenyan state",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "Vodacom owns 55% and can replace him; the Kenyan state owns 20%.",
+"chief": "Vodacom owns 55% and can replace the chief; the Kenyan state owns 20%.",
 "held": 0.55,
 "holder": "owner",
 "ring": "Vodacom owns 55%",
@@ -3934,10 +3934,10 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "",
-"held": 0,
-"holder": "",
-"ring": "",
+"chief": "Heirs of its founder have 65% of the votes and can replace the chief.",
+"held": 0.6497,
+"holder": "owner",
+"ring": "the founder's heirs have 65% of the votes",
 "ties": []
 },
 {
@@ -4070,7 +4070,7 @@
 "stateBy": "the Norwegian state",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "The Norwegian state owns 67% and can replace him.",
+"chief": "The Norwegian state owns 67% and can replace the chief.",
 "held": 0.67,
 "holder": "state",
 "ring": "the Norwegian state can replace the chief",
@@ -4152,12 +4152,12 @@
 0.59,
 0.29
 ],
-"state": 0.5,
+"state": 0.75,
 "stateBy": "the Kazakh state",
 "stateOf": "",
-"stateAssumed": true,
-"chief": "",
-"held": 0.5,
+"stateAssumed": false,
+"chief": "The Kazakh state owns 75% and can replace the chief.",
+"held": 0.75,
 "holder": "state",
 "ring": "the Kazakh state can replace the chief",
 "ties": []
@@ -4199,7 +4199,7 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "VEON owns about 84% and can replace him.",
+"chief": "VEON owns about 84% and can replace the chief.",
 "held": 0.84,
 "holder": "owner",
 "ring": "VEON owns about 84%",
@@ -4371,7 +4371,7 @@
 "stateBy": "the Saudi state",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "The Saudi state owns 97% and can replace him.",
+"chief": "The Saudi state owns 97% and can replace the chief.",
 "held": 0.9748,
 "holder": "state",
 "ring": "the Saudi state can replace the chief",
@@ -4496,12 +4496,12 @@
 0.39,
 0.28
 ],
-"state": 0.5,
+"state": 0.404,
 "stateBy": "the Russian state",
 "stateOf": "",
-"stateAssumed": true,
-"chief": "",
-"held": 0.5,
+"stateAssumed": false,
+"chief": "The Russian state owns 40%, and Rosneft holds a tenth of itself, so the state can replace the chief.",
+"held": 0.404,
 "holder": "state",
 "ring": "the Russian state can replace the chief",
 "ties": [
@@ -4593,10 +4593,10 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "",
-"held": 0,
-"holder": "",
-"ring": "",
+"chief": "The chief's family owns 50%.",
+"held": 0.5044,
+"holder": "chief",
+"ring": "and family: 50% of it",
 "ties": [
 {
 "to": "rosneft",
@@ -4729,10 +4729,10 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "",
-"held": 0,
-"holder": "",
-"ring": "",
+"chief": "Tata Sons, the holding company of the Tata group, owns 72% and can replace the chief.",
+"held": 0.7174,
+"holder": "owner",
+"ring": "Tata Sons owns 72%",
 "ties": []
 },
 {
@@ -4772,10 +4772,10 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "",
-"held": 0,
-"holder": "",
-"ring": "",
+"chief": "Its founder, Gautam Adani, and the family own 75%.",
+"held": 0.7467,
+"holder": "owner",
+"ring": "one family owns 75%",
 "ties": []
 },
 {
@@ -4897,12 +4897,12 @@
 0.13,
 0.21
 ],
-"state": 0.5,
+"state": 0.6689,
 "stateBy": "the Chinese state",
-"stateOf": " or more",
+"stateOf": "",
 "stateAssumed": false,
-"chief": "The Chinese state owns more than half and can replace him.",
-"held": 0.5,
+"chief": "The Chinese state owns 67% and can replace the chief.",
+"held": 0.6689,
 "holder": "state",
 "ring": "the Chinese state can replace the chief",
 "ties": []
@@ -4940,14 +4940,14 @@
 0.8,
 0.22
 ],
-"state": 0,
-"stateBy": "",
+"state": 0.366,
+"stateBy": "the Chinese state",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "",
-"held": 0,
-"holder": "",
-"ring": "",
+"chief": "The city of Hefei and its province own up to 37%, the state's chip fund 8%.",
+"held": 0.366,
+"holder": "state",
+"ring": "the Chinese state owns up to 37%",
 "ties": [
 {
 "to": "alibaba",
@@ -5006,10 +5006,10 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "",
-"held": 0,
-"holder": "",
-"ring": "",
+"chief": "Prosus, an early investor, owns 22%; the chief, a co-founder, 8.8%.",
+"held": 0.225,
+"holder": "owner",
+"ring": "Prosus owns 22%",
 "ties": [
 {
 "to": "prosus",
@@ -5055,10 +5055,10 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "",
-"held": 0,
-"holder": "",
-"ring": "",
+"chief": "Its founder, Zhang Yiming, owns 21% and has about half of the votes.",
+"held": 0.5,
+"holder": "owner",
+"ring": "its founder has half of the votes",
 "ties": [
 {
 "to": "nvidia",
@@ -5148,7 +5148,7 @@
 "stateBy": "the Chinese state",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "The Chinese state owns 82% and can replace him.",
+"chief": "The Chinese state owns 82% and can replace the chief.",
 "held": 0.825,
 "holder": "state",
 "ring": "the Chinese state can replace the chief",
@@ -5234,7 +5234,7 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "",
+"chief": "A circle of partners names most of the board.",
 "held": 0,
 "holder": "",
 "ring": "",
@@ -5277,10 +5277,10 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "",
-"held": 0,
-"holder": "",
-"ring": "",
+"chief": "The founder owns 22%.",
+"held": 0.2204,
+"holder": "chief",
+"ring": "owns 22% of it",
 "ties": [
 {
 "to": "tesla",
@@ -5327,10 +5327,10 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "",
-"held": 0,
-"holder": "",
-"ring": "",
+"chief": "The staff own 99%, through a union body. The founder owns under 1% but can stop any decision of the board.",
+"held": 0.9941,
+"holder": "owner",
+"ring": "its staff own 99%",
 "ties": [
 {
 "to": "smic",
@@ -5419,10 +5419,10 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "",
-"held": 0,
-"holder": "",
-"ring": "",
+"chief": "The founder controls 67%.",
+"held": 0.674,
+"holder": "chief",
+"ring": "controls 67% of it",
 "ties": [
 {
 "to": "tencent",
@@ -5475,10 +5475,10 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "",
-"held": 0,
-"holder": "",
-"ring": "",
+"chief": "The founder owns 17%.",
+"held": 0.169,
+"holder": "chief",
+"ring": "owns 17% of it",
 "ties": []
 },
 {
@@ -5514,14 +5514,14 @@
 0.4,
 0.35
 ],
-"state": 0,
-"stateBy": "",
+"state": 0.2179,
+"stateBy": "the Chinese state",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "",
-"held": 0,
-"holder": "",
-"ring": "",
+"chief": "The Chinese state owns about 22%, through a telecom group and its chip funds.",
+"held": 0.2179,
+"holder": "state",
+"ring": "the Chinese state owns 22%",
 "ties": [
 {
 "to": "huawei",
@@ -5786,14 +5786,14 @@
 0.31,
 0.44
 ],
-"state": 0,
-"stateBy": "",
+"state": 0.0638,
+"stateBy": "the Taiwanese state",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "",
-"held": 0,
-"holder": "",
-"ring": "",
+"chief": "The Taiwanese state owns 6.4% and has a seat on the board.",
+"held": 0.0638,
+"holder": "state",
+"ring": "the Taiwanese state owns 6%",
 "ties": [
 {
 "to": "nvidia",
@@ -5902,10 +5902,10 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "",
-"held": 0,
-"holder": "",
-"ring": "",
+"chief": "Its founder, Terry Gou, left the board in 2023 and still owns 12%.",
+"held": 0.1236,
+"holder": "owner",
+"ring": "its founder owns 12%",
 "ties": [
 {
 "to": "apple",
@@ -5952,10 +5952,10 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "",
-"held": 0,
-"holder": "",
-"ring": "",
+"chief": "The Lee family steers it with 20% of the votes, most of them held by sister firms.",
+"held": 0.197,
+"holder": "owner",
+"ring": "one family has 20% of the votes",
 "ties": [
 {
 "to": "amazon",
@@ -6014,10 +6014,10 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "",
-"held": 0,
-"holder": "",
-"ring": "",
+"chief": "Its holding company, SK Square, owns 20%; South Korea's pension fund 7.9%.",
+"held": 0.2,
+"holder": "owner",
+"ring": "SK Square owns 20%",
 "ties": [
 {
 "to": "nvidia",
@@ -6064,10 +6064,10 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "",
-"held": 0,
-"holder": "",
-"ring": "",
+"chief": "A sister firm, Hyundai Mobis, has 22% of the votes: the Chung family steers through firms that own each other.",
+"held": 0.2236,
+"holder": "owner",
+"ring": "a sister firm has 22% of the votes",
 "ties": []
 },
 {
@@ -6329,10 +6329,10 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "",
-"held": 0,
-"holder": "",
-"ring": "",
+"chief": "The founder owns a third.",
+"held": 0.3267,
+"holder": "chief",
+"ring": "owns a third of it",
 "ties": [
 {
 "to": "openai",
@@ -6428,10 +6428,10 @@
 "stateBy": "",
 "stateOf": "",
 "stateAssumed": false,
-"chief": "",
-"held": 0,
-"holder": "",
-"ring": "",
+"chief": "Two trust banks keep 34% for pension funds and savers.",
+"held": 0.339,
+"holder": "owner",
+"ring": "two trust banks keep 34%",
 "ties": []
 }
 ],
@@ -6683,14 +6683,68 @@
 "part": 0
 },
 {
+"from": "mufg",
+"to": "morgan_stanley",
+"owns": true,
+"part": 24
+},
+{
+"from": "naspers",
+"to": "prosus",
+"owns": true,
+"part": 0
+},
+{
+"from": "tencent",
+"to": "sea",
+"owns": true,
+"part": 17
+},
+{
+"from": "tencent",
+"to": "deepseek",
+"owns": true,
+"part": 0
+},
+{
+"from": "catl",
+"to": "deepseek",
+"owns": true,
+"part": 0
+},
+{
 "from": "microsoft",
 "to": "openai",
 "owns": true,
-"part": 27
+"part": 24
 },
 {
 "from": "softbank",
 "to": "openai",
+"owns": true,
+"part": 13
+},
+{
+"from": "amazon",
+"to": "openai",
+"owns": true,
+"part": 6
+},
+{
+"from": "nvidia",
+"to": "openai",
+"owns": true,
+"part": 4
+},
+{
+"from": "amazon",
+"to": "anthropic",
+"owns": true,
+"part": 15
+},
+{
+"from": "alphabet",
+"to": "anthropic",
 "owns": true,
 "part": 13
 },
@@ -6713,76 +6767,28 @@
 "part": 20
 },
 {
-"from": "mufg",
-"to": "morgan_stanley",
-"owns": true,
-"part": 24
-},
-{
-"from": "naspers",
-"to": "prosus",
-"owns": true,
-"part": 0
-},
-{
-"from": "tencent",
-"to": "sea",
-"owns": true,
-"part": 17
-},
-{
 "from": "asml",
 "to": "mistral",
 "owns": true,
-"part": 0
-},
-{
-"from": "tencent",
-"to": "deepseek",
-"owns": true,
-"part": 0
-},
-{
-"from": "catl",
-"to": "deepseek",
-"owns": true,
-"part": 0
+"part": 11
 },
 {
 "from": "nvidia",
 "to": "intel",
 "owns": true,
-"part": 4
+"part": 3
 },
 {
 "from": "alphabet",
 "to": "spacex",
 "owns": true,
-"part": 7
+"part": 4
 },
 {
-"from": "alphabet",
-"to": "anthropic",
+"from": "alibaba",
+"to": "cxmt",
 "owns": true,
-"part": 0
-},
-{
-"from": "amazon",
-"to": "anthropic",
-"owns": true,
-"part": 0
-},
-{
-"from": "nvidia",
-"to": "openai",
-"owns": true,
-"part": 0
-},
-{
-"from": "amazon",
-"to": "openai",
-"owns": true,
-"part": 0
+"part": 3
 }
 ]
 }

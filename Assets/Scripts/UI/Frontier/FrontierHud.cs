@@ -583,6 +583,8 @@ namespace Why.UI
             if (ground) name.text = (dollars < 0 ? "people here owe \u2248" : "people here own \u2248") + FrontierLaw.Money(Math.Abs(dollars), 2);
             else if (counted) name.text = shownName + ", " + FrontierReadout.Crowd(land, zone, FrontierState.Year);
             else if (kind == "person" && zone >= 0) name.text = shownName + ", " + land.Zones[zone].name;
+            else if (over.Data is FrontierSky.Star star) name.text = shownName + " " + FrontierLaw.Short(star.Millions * 1e6, 3);
+            else if (over.Data is FrontierSky.Owner owner) name.text = shownName + " " + FrontierLaw.Money(owner.Billions * 1e9, 3);
             else name.text = shownName;
             size = HudKit.Measure(name, name.text);
         }
@@ -596,7 +598,7 @@ namespace Why.UI
             bool ground = over != null && over.Kind == "zone" && reach >= Reach.Land && focus >= 0 && FrontierRoot.Land.Tiles[focus].Zone == over.Zone;
             // what is picked already has its card
             bool known = over != null && !ground && picked != null && over.Kind == picked.Kind && over.Name == picked.Name && over.Zone == picked.Zone && reach < Reach.City;
-            bool show = over != null && !known && !string.IsNullOrEmpty(over.Name) && !PointerInput.Pressed;
+            bool show = over != null && !known && !FrontierSky.Named(over) && !string.IsNullOrEmpty(over.Name) && !PointerInput.Pressed;
             fade.Show(show);
             if (show) Name(over, ground);
             Point(over != null && !PointerInput.Pressed || FrontierUi.Pointed > 0);

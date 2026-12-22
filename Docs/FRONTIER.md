@@ -125,6 +125,13 @@ the same amount of money a day in every land, so a rich land's rivers are thick 
 way (`FrontierTreasuryLayer`): taxes run to the capital and leave in two, against fears round the wall, toward desires to the cities.
 Between states the moves lie as stepping stones, one round after the other (`FrontierMoves`): tit for tat, to be walked.
 
+**The air** holds two kinds of people (`FrontierOwnersLayer`, `FrontierFameLayer`, both on `FrontierSky`). A gold spark is one of the
+3,428 billionaires: 64 stand by name over their company's seat, the others follow a curve fitted so that each land's count and total
+are met, and swarm over its cities. A white star is one of the 968 most followed people alive, made of one speck for each million who
+follow; a mist under them stands for everyone else with a following. Sixteen people are both, and a picked light drops a thread to the
+ground that carries both of its lights. At true height the stars go out, the camera comes down, and a few gold needles are all that
+stands.
+
 There is one time control, the year. Pulled ahead, the land grows and loosens, and if you have placed yourself, your hundred walk.
 
 ## Finding yourself
@@ -165,6 +172,9 @@ Weak spots worth knowing:
   is inferred there from income, and so is most of Africa's and of the lands from Turkey to Central Asia. The share of
   adults who owe more than they own is modelled in nearly every land (surveys in the United States say 7.5 to 8.1%, the
   database about 10%).
+- **The fortunes of billionaires** are Forbes' list of March 2026; those without a name are a curve through each land's count and total, so any single one of them is "≈".
+- **Followers** are summed over four networks (2025). The same person following on all four counts four times.
+- **Who owns and who steers a company** comes from filings, each stake with its source and day (`Tools/frontier/research/chain/control.json`); `build_companies.py` checks every figure it says against that file.
 - **Other years** scale today's distribution with income per person; nobody measured who owned what in most lands in 1980.
 - **Where inside a land** the rich and the poor stand is assumed from night lights and cities.
 - **Your hundred lives** are American: pay, losses, illness and markets come from records of the United States, and are only scaled to other lands.

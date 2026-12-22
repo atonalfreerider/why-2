@@ -362,7 +362,12 @@ namespace Why.Frontier
 
         TextMeshProUGUI Choice(string text, bool value)
         {
-            RectTransform area = Hot(canvasRect, text, null, null, _ => FrontierState.TrueHeight = value);
+            RectTransform area = Hot(canvasRect, text, null, null, _ =>
+            {
+                if (FrontierState.TrueHeight == value) return;
+                FrontierState.TrueHeight = value;
+                FrontierSky.Stoop(value);
+            });
             TextMeshProUGUI t = HudKit.Line(area, "Label", text, HudKit.SizeSmall, Color.white, FontStyles.Normal, TextAlignmentOptions.Left);
             t.rectTransform.Fill();
             return t;

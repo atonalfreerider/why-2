@@ -439,7 +439,7 @@ namespace Why.Frontier
                 bool looked = own || c == hovered || c == resting;
                 spot[i] = On(view, at[i], half);
                 broad[i] = p * Stretch(spot[i] / wide);
-                bool seen = looked || tie || Asked(c, lens) && (c.Rank < 5 || c.LandRank == 0 && p > 5 || near > 0 && p > (c.LandRank < 5 ? Mathf.Lerp(16, 7, near) : need) * (there ? 1 : 1.12f));
+                bool seen = looked || tie || Asked(c, lens) && !FrontierSky.Is(FrontierState.Picked) && (c.Rank < 5 || c.LandRank == 0 && p > 5 || near > 0 && p > (c.LandRank < 5 ? Mathf.Lerp(16, 7, near) : need) * (there ? 1 : 1.12f));
                 if (!looked && (p > AsidePx * (there ? 1 : 0.85f) || away < 0.5f * d || within && !tie && p > 12)) seen = false;
                 // one that the frame's edge would cut stays out of it
                 if (!looked && flat && p > 30 && !(Framed(view, at[i], 1) && Framed(view, at[i] + Vector3.up * (1.1f * c.Body.Top), 1))) seen = false;
@@ -921,6 +921,8 @@ namespace Why.Frontier
             {
                 Company own = c;
                 bool When() => life[own.Index].x > 0.5f && level > 0.1f;
+                // the names of people in the air keep clear of the bodies that are drawn
+                FrontierSky.Bodies[c.Pick] = () => life[own.Index].x * level;
                 // the reach of the pointer follows the body's size on the screen, in bands of distance
                 float from = 0;
                 for (float d = 0.12f; d < 24; d *= 1.7f)

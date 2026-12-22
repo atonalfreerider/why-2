@@ -92,6 +92,7 @@ namespace Why.Frontier
 
         float there, clock, much;
         int many = Most;
+        PersonSelf whose;
 
         // ---- the words
 
@@ -209,6 +210,14 @@ namespace Why.Frontier
             PersonSelf s = PersonState.Self;
             bool stage = PersonRoot.Stage.gameObject.activeSelf && !PersonRoot.Leaving && s != null && cast?.Two[0].Self != null;
             bool on = stage && PersonState.Agents && s.Work.Person && PersonState.Beside == null;
+            // another mind: its own come loose from its own stone, one after the other
+            if (stage && s != whose)
+            {
+                whose = s;
+                clock = waited = 0;
+                word = carded = 0;
+                wordFor = -1;
+            }
             there = Mathf.MoveTowards(there, on ? 1 : 0, dt / 0.8f);
             // at Power the hands are for the handles
             much = there * (stage ? PersonRoot.Came(2.8f, 3.6f) * (1 - PersonRoot.Door(Lens.Power)) * (1 - PersonRoot.Two) * PersonRoot.Show.x : 0);
@@ -514,10 +523,10 @@ namespace Why.Frontier
             // as it sets out the stone tells it what is wanted: a thread to it, the stronger while that is what is said
             float tells = born >= 1 ? 1 - Ease(Part(f * Period(kind), 0.25f, 0.9f)) : 1 - Ease(Part(born, 0.7f, 1));
             float knows = word == 3 && wordFor >= 0 ? Ease(wordFor / 0.6f) * (1 - Ease(Part(wordFor, Stands - 0.8f, Stands))) : 0;
-            tells = Mathf.Max(0.75f * tells, 0.85f * knows) * (1 - Ease(Part((at - mind).magnitude, 0.85f, 1.35f)));
+            tells = Mathf.Max(0.65f * tells, 0.55f * knows) * (1 - Ease(Part((at - mind).magnitude, 0.80f, 1.25f)));
             if (tells > 0.01f)
             {
-                Strip(mind, at, 1.3f, Color.Lerp(Mind, White, 0.35f), much * tells, 0.55f * much * tells);
+                Strip(mind, at, 1.1f, Color.Lerp(Mind, White, 0.25f), much * tells, 0.45f * much * tells);
                 if (knows > 0) cast.Two[0].Body.Mind.Light(Shard(k), White, much * knows);
             }
 
@@ -934,7 +943,7 @@ namespace Why.Frontier
                     // under the hand it waits at, out to the side, where the body is not behind it
                     Vector2 p = PersonRoot.Seen(palm[pays]);
                     float wide = 370 * larger;
-                    at = PersonRoot.Spot(Mathf.Clamp(p.x + outward[pays] * 130, wide / 2 + 20, PersonRoot.Width - wide / 2 - 20), Mathf.Min(p.y + 135, high - 170));
+                    at = PersonRoot.Spot(Mathf.Clamp(p.x + outward[pays] * 130, wide / 2 + 20, PersonRoot.Width - wide / 2 - 20), Mathf.Min(p.y + (tall ? 250 : 135), high - 170));
                 }
                 else at = Inside(head + new Vector3(-0.30f, 0.96f, 0), 160 * larger);
 
@@ -972,11 +981,12 @@ namespace Why.Frontier
                 foreach (char c in of.card) if (c == '\n') lines++;
                 float deep = lines * 17 * larger, gap = deep / 2 + 30 * larger;
                 // the card of the bargain goes over its sentence, for the two are under it
-                bool below = carded == 1 && word == 1 ? p.y - gap - deep / 2 < (tall ? 300 : 140) : p.y + gap + deep / 2 < high - (tall ? 260 : 180);
+                // the card of the bargain goes over its sentence, or beside it there, for the two are under it
+                bool below = !(carded == 1 && word == 1) && p.y + gap + deep / 2 < high - (tall ? 260 : 180);
                 float step = below ? -gap : gap;
-                aside[0] = under.PixelOffset + new Vector2(0, -step);
-                aside[1] = under.PixelOffset + new Vector2(260 * larger, step);
-                aside[2] = under.PixelOffset + new Vector2(260 * larger, -step);
+                aside[0] = under.PixelOffset + new Vector2(230 * larger, step);
+                aside[1] = under.PixelOffset + new Vector2(360 * larger, 0);
+                aside[2] = under.PixelOffset + new Vector2(0, -step);
                 aside[3] = under.PixelOffset + new Vector2(-260 * larger, step);
                 Put(card, true, of.card, PersonRoot.Stage.InverseTransformPoint(under.Data), under.PixelOffset + new Vector2(0, step));
             }

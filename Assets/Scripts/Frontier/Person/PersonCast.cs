@@ -468,7 +468,8 @@ namespace Why.Frontier
                 f.Shown = stays > 0.01f;
                 if (!f.Shown) continue;
                 f.Size = 1 + 0.04f * Mathf.Sin(i * 1.9f);
-                f.Place = o.Shift + new Vector3(acrossWork[i] * broad, -PersonLaw.Belt, z);
+                // where the roads ahead are looked at, those who work make room to their right
+                f.Place = o.Shift + new Vector3(Mathf.Lerp(acrossWork[i] * broad, 1.25f + (acrossWork[i] + 0.47f) * 0.75f * broad, ahead), -PersonLaw.Belt, z);
                 Vector3 their = f.At(PersonJoint.Head);
                 Rocks[i] = new Vector4(their.x, their.z, on * stays, their.y);
                 f.Yaw = yawWork[i];
@@ -489,6 +490,10 @@ namespace Why.Frontier
         {
             Vector3 at = o.Ring;
             float radius = o.RingRadius, there = on * PersonRoot.Came(1.8f, 2.8f);
+            // where the roads ahead are looked at, the ring is drawn in and up, out of their way
+            float over = PersonRoot.Door(Lens.Future);
+            at.y += (PersonRoot.Upright ? 1.25f : 0.55f) * radius * over;
+            radius *= Mathf.Lerp(1, 0.55f, over);
             wheel.Stand(at, radius, there, o.Self.Work.tiers, river);
             Light(PersonGlow.Shine, at, 1.5f * radius, GraphStyle.Humans, 0.05f * there, 0.1f);
         }

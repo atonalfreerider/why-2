@@ -447,13 +447,13 @@ namespace Why.Frontier
         static readonly Look[] wide =
         {
             new Look(0.54f, 0.43f, 0.83f, 4.15f, 15, -26), new Look(0.10f, 0.30f, 0.55f, 1.9f, 27, -8), new Look(0.32f, 0.03f, 0.505f, 0.41f, 52.7f, 13.2f),
-            new Look(0, 0, 1.72f, 4.8f, 35, 0), new Look(3.45f, 3.32f, -0.37f, 9.13f, -7, -1.1f), new Look(0.40f, 0.55f, 1.22f, 3.40f, 19, -41), new Look(0.45f, 0.67f, 0, 5.63f, 12, 0)
+            new Look(0, 0, 1.72f, 4.8f, 35, 0), new Look(3.45f, 3.32f, -0.37f, 9.13f, -7, -1.1f), new Look(0.30f, 0.36f, 1.22f, 3.30f, 30, -57), new Look(0.45f, 0.67f, 0, 5.63f, 12, 0)
         };
 
         static readonly Look[] tall =
         {
             new Look(0.18f, 0.30f, 0.86f, 5.56f, 24, -15), new Look(0.10f, 0.20f, 0.60f, 2.7f, 27, -8), new Look(0.32f, 0.03f, 0.54f, 0.55f, 52.7f, 13.2f),
-            new Look(0, -0.33f, 1.49f, 6.9f, 35, 0), new Look(1.0f, 2.55f, -0.37f, 13.2f, -5, -1.1f), new Look(0.24f, 0.30f, 1.14f, 6.2f, 12, -46), new Look(0.0f, 0.6f, 0, 7.5f, 14, 0)
+            new Look(0, -0.33f, 1.49f, 6.9f, 35, 0), new Look(1.0f, 2.55f, -0.37f, 13.2f, -5, -1.1f), new Look(0.20f, 0.22f, 1.14f, 6.2f, 30, -52), new Look(0.0f, 0.6f, 0, 7.5f, 14, 0)
         };
 
         /// <summary>How far they have lain down where they stood, 0 to 1; their river lies down with them.</summary>

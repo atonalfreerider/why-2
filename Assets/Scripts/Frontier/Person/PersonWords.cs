@@ -401,7 +401,12 @@ namespace Why.Frontier
             PersonSelf s = PersonState.Self;
             Vector2 d = PersonLaw.Direction(o.id) * Mathf.Deg2Rad;
             // whoever owns stands beside the river, not in it: half way between them and its middle
-            return new Vector3(s != null && s.Owns ? -0.5f * (0.5f * PersonLaw.Breadth(s.Flows) + 0.5f) : 0, 0.27f, 0.16f) + 1.9f * new Vector3(Mathf.Sin(d.x) * Mathf.Sin(d.y), Mathf.Sin(d.x) * Mathf.Cos(d.y), Mathf.Cos(d.x));
+            Vector3 at = new Vector3(s != null && s.Owns ? -0.5f * (0.5f * PersonLaw.Breadth(s.Flows) + 0.5f) : 0, 0.27f, 0.16f) + 1.9f * new Vector3(Mathf.Sin(d.x) * Mathf.Sin(d.y), Mathf.Sin(d.x) * Mathf.Cos(d.y), Mathf.Cos(d.x));
+            // where the roads ahead are looked at, whatever would hang in their way goes up over them
+            // (on an upright screen the roads stand higher in the picture)
+            float over = PersonRoot.Upright ? 1.80f : 1.45f;
+            if (at.x > -1.0f && at.x < 0.9f && at.y < over - 0.2f && at.z > 0.4f) at.y = Mathf.Lerp(at.y, over + 0.25f * PersonLaw.Chance(output, 49), PersonRoot.Door(Lens.Future));
+            return at;
         }
 
         string stayText, runText, crownText, crownName, mayText, roadsText, whoText, wearText, compareText, pastText, payerText, queueText;
@@ -761,7 +766,8 @@ namespace Why.Frontier
             else
             {
                 // over the lives themselves, and beside every light that stands there
-                Vector2 p = PersonRoot.Seen(ahead ? new Vector3(dry, 1.62f, 2.95f) : new Vector3(0.75f + dry, 1.75f, 2.4f));
+                // looked ahead, the roads fill the middle: what is counted stands over them, under the head of the picture
+                Vector2 p = ahead ? new Vector2(0.40f * PersonRoot.Width, far ? 110 : 82) : PersonRoot.Seen(new Vector3(0.75f + dry, 1.75f, 2.4f));
                 float y = p.y - (far ? 34 : 0);
                 over = PersonRoot.Spot(Clear(s, p.x - mayWide / 2, y, mayWide, mayHigh, ahead) + mayWide / 2, y);
             }
@@ -792,7 +798,7 @@ namespace Why.Frontier
                 Side(years[i], tall ? TextAlignmentOptions.Center : TextAlignmentOptions.Left);
                 Vector3 ends = field == null ? default : field.YearEnd(near == null ? 0 : 1, i);
                 if (tall) ends = Year(i, ends);
-                Put(years[i], ahead && words || near != null && i == 1, YearText[i], ends, tall ? Vector2.zero : new Vector2(2, -4));
+                Put(years[i], ahead && words || near != null && i == 1, YearText[i], ends, tall ? new Vector2(14, -16) : new Vector2(2, -4));
                 // a place that grows has its name beside its crown, on the side away from the trunk; low on the near side the river stands before it
                 ChainNet.Node at = field?.Place(i);
                 bool named = at != null && ahead && later && (!tall || i == 0) && ChainGpu.Now != null;

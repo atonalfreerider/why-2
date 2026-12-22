@@ -1,0 +1,63 @@
+{
+ "data": {
+  "series.json": "197e36f2e9cd9f87eb1a14314e2dcffa085b64c24518f3c57a2c2fbeb7252971",
+  "engine-extra.json": "cc5f76ab16e08df1392dda002e0da88b47ae7ac7a29b635908fc4d4bffc60f5e",
+  "moves.json": "36000eeb60a44b8fb453d178820316e1c2478795d4e962f7f6e38e10031bd6fa",
+  "said.json": "21d04fb8c12261d945e58cf4cfc691dfb759c1de5fd929b21ab87634941d73fa",
+  "shocks.json": "19754bcf11fa948237e2747cde3f4dcfcf10fed1b97ac4e18a140dca58e8b940",
+  "laws-data.json": "1b071a16bf5b7afc44d8de709719c51a8164090d9e728573aa12ec215151d87f",
+  "industries.json": "dbe01834c438bc5deedba506c30addf4b45a1fd6bdc58a3fc5defe19bc3a6391",
+  "circuit.json": "9edcc5dbbffbdaaf0421641638d322c8d9e09e80c6cb33548c383ee6d71b800b",
+  "history.json": "d0d56ab6fb92ada2b21084e4d49c6a7ddaa18110e2803bcf1e011751bd812e95"
+ },
+ "years": [
+  {
+   "year": 1965,
+   "numbers": 135367,
+   "leaked": {
+    "state": 31939,
+    "tech": 3972,
+    "industry": 3686,
+    "adopt": 3771,
+    "wealth": 2547,
+    "energy": 0
+   }
+  },
+  {
+   "year": 1985,
+   "numbers": 286064,
+   "leaked": {
+    "state": 38340,
+    "tech": 5826,
+    "industry": 0,
+    "adopt": 0,
+    "wealth": 3591,
+    "energy": 1098
+   }
+  },
+  {
+   "year": 2005,
+   "numbers": 446856,
+   "leaked": {
+    "state": 0,
+    "tech": 9003,
+    "industry": 21336,
+    "adopt": 0,
+    "wealth": 5139,
+    "energy": 2592
+   }
+  },
+  {
+   "year": 2015,
+   "numbers": 528521,
+   "leaked": {
+    "state": 0,
+    "tech": 0,
+    "industry": 12918,
+    "adopt": 0,
+    "wealth": 6381,
+    "energy": 3420
+   }
+  }
+ ]
+}

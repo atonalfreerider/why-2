@@ -330,6 +330,25 @@ namespace Why.Frontier
             return true;
         }
 
+        bool warm;
+
+        /// <summary>The code that lays out plates is run once before anybody asks for it: its first run would be seen as a halt.</summary>
+        void Warm()
+        {
+            warm = true;
+            NextBook.Group g = NextState.Group;
+            List<Strip> river = River(g, NextStage.Curtain(g, NextState.Turned));
+            ChainNet.Node n = ChainState.Net.Of(Pairs[0].node);
+            if (n == null || river.Count == 0) return;
+            List<Plate> shards = Shards(n, ChainForm.Now.Of(n), river[0].Plates.Count);
+            pieces.Clear();
+            Join(river, new List<Strip> { new Strip { Y = 0 } }, (k, along) => default);
+            for (int i = 0; i < shards.Count; i++) pieces.Add(new Piece { A = shards[i], B = river[0].Plates[i] });
+            Make();
+            pieces.Clear();
+            shaped = false;
+        }
+
         void Begin(Kind k, float over, float at)
         {
             kind = k;
@@ -394,6 +413,7 @@ namespace Why.Frontier
             // who stood there is remembered: their view has let go of them by the time one hears that the way of seeing changed
             if (FrontierMode.Now == Mode.Why) stoodSelf = PersonState.Self;
 
+            if (!warm && kind == Kind.None && ChainState.Net != null && ChainForm.Now != null && NextStage.Ready) Warm();
             if (kind == Kind.None) return;
             float dt = Mathf.Min(GraphTime.Delta, 0.05f);
             // the river asked before this frame: where it still waited, the plates stand for it once more, or a frame would be empty

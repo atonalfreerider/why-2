@@ -25,6 +25,7 @@ Shader "Why/Strand"
         _Heat ("Tree: colour of a last glow", Color) = (1, 0.3, 0.05, 1)
         _BeatRho ("The beat runs with the radius instead of the id", Float) = 0
         _BySize ("Radii are sizes (log10 m): the law of space places them", Float) = 0
+        _TipSwing ("With sizes: e-folds at which a strand ends, the tip of its blade (0: with its shell)", Float) = 0
         _Leads ("While the graph grows: 1 runs at the very front whatever its highlight id, 2 grows out of the Big Bang in every direction", Float) = 0
     }
 
@@ -70,6 +71,7 @@ Shader "Why/Strand"
                 float _BeatRho;
                 float _BySize;
                 float _Leads;
+                float _TipSwing;
             CBUFFER_END
 
             #define WHY_ROOM_MAX 0.6   // LifeLayer.RoomMax
@@ -189,6 +191,7 @@ Shader "Why/Strand"
                 a *= lerp(1.0, WhyHandoffFade(data.x), _HandoffFade);
                 a *= WhyTip(v.p.w, data.x);
                 if (_BySize > 0.5) a *= WhySpaceThere(world, swing, WhyBaseSigma(data.x, WhyYearsAgo(data.x)));   // it ends with its shell
+                if (_BySize > 0.5 && _TipSwing > 0) a *= 1.0 - smoothstep(_TipSwing - 0.06, _TipSwing, swing);
                 float revealGlow;
                 float2 grows = _Leads > 1.5 ? float2(1.0 - length(float2(1.0 - data.x, data.z / _WhyBaseA.y)), 0.0) : data.xz;
                 // a line on a shell grows in step with its rim and ends in the body that rides there, one after another the branches of everything else

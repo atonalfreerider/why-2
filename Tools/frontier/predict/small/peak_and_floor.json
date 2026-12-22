@@ -1,0 +1,753 @@
+{
+ "other_ways_to_count": {
+  "line_through_all_pairs": {
+   "n": 29,
+   "built": 18,
+   "others": 11,
+   "middle_change_built": -0.04972769423639548,
+   "middle_change_others": -0.039459764093889405,
+   "start_built": 0.23672712464133577,
+   "start_others": 0.1881405563689605,
+   "difference": 0.0013651236902262054,
+   "chance": 0.52065
+  },
+  "margins_not_rounded": {
+   "n": 29,
+   "built": 18,
+   "others": 11,
+   "middle_change_built": -0.04972694637326843,
+   "middle_change_others": -0.03960384155815108,
+   "start_built": 0.23839209995417363,
+   "start_others": 0.1881543304780731,
+   "difference": -0.0062391142578511055,
+   "chance": 0.40225
+  },
+  "means_instead_of_middles": {
+   "n": 29,
+   "built": 18,
+   "others": 11,
+   "middle_change_built": -0.04972769423639548,
+   "middle_change_others": -0.039459764093889405,
+   "start_built": 0.23672712464133577,
+   "start_others": 0.1881405563689605,
+   "difference": 0.01790040703487104,
+   "chance": 0.671
+  },
+  "with_standard_oil_as_exxon": {
+   "n": 30,
+   "built": 18,
+   "others": 12,
+   "middle_change_built": -0.04972769423639548,
+   "middle_change_others": -0.024911903816644203,
+   "start_built": 0.23672712464133577,
+   "start_others": 0.18349586565184317,
+   "difference": -0.02934663862630131,
+   "chance": 0.3331
+  },
+  "trades_without_telephones": {
+   "n": 7,
+   "built": 5,
+   "others": 2,
+   "middle_change_built": -0.08086423985352426,
+   "middle_change_others": -0.04244066175587801,
+   "start_built": 0.21810764161305504,
+   "start_others": 0.12717092367769287,
+   "difference": -0.0014980706749814707,
+   "chance": 0.6231
+  },
+  "all_without_telephones": {
+   "n": 25,
+   "built": 16,
+   "others": 9,
+   "middle_change_built": -0.031371445387385434,
+   "middle_change_others": -0.039459764093889405,
+   "start_built": 0.23672712464133577,
+   "start_others": 0.17885117493472585,
+   "difference": 0.013108252492904284,
+   "chance": 0.5532
+  },
+  "things": 15
+ },
+ "verdict": "goes that way, not proven",
+ "main": {
+  "n": 29,
+  "built": 18,
+  "others": 11,
+  "middle_change_built": -0.04972769423639548,
+  "middle_change_others": -0.039459764093889405,
+  "start_built": 0.23672712464133577,
+  "start_others": 0.1881405563689605,
+  "difference": -0.024981278074501435,
+  "chance": 0.3757
+ },
+ "all_things": {
+  "n": 34,
+  "built": 22,
+  "others": 12,
+  "middle_change_built": -0.009573161193591306,
+  "middle_change_others": -0.024911903816644203,
+  "start_built": 0.21179401993355482,
+  "start_others": 0.18349586565184317,
+  "difference": -0.010724305442932187,
+  "chance": 0.3464
+ },
+ "trades": {
+  "n": 11,
+  "built": 7,
+  "others": 4,
+  "middle_change_built": -0.07987787560352175,
+  "middle_change_others": -0.01862937898889682,
+  "start_built": 0.21810764161305504,
+  "start_others": 0.190360831314548,
+  "difference": -0.050445720259854845,
+  "chance": 0.12115
+ },
+ "firms": {
+  "n": 18,
+  "built": 11,
+  "others": 7,
+  "middle_change_built": -0.008307286919408408,
+  "middle_change_others": -0.039459764093889405,
+  "start_built": 0.2553466076696165,
+  "start_others": 0.1881405563689605,
+  "difference": 0.054594724506966674,
+  "chance": 0.76195
+ },
+ "least": [
+  "applied-materials",
+  2000,
+  -0.033395473098406556
+ ],
+ "most": [
+  "du-pont",
+  1955,
+  -0.00858365988884964
+ ],
+ "unusual_and_not_counted": [
+  [
+   "steel",
+   1900,
+   0.146,
+   "still there, its later margin not known"
+  ],
+  [
+   "trams",
+   1900,
+   0.423
+  ],
+  [
+   "pennsylvania-railroad",
+   1900,
+   0.312
+  ],
+  [
+   "standard-oil",
+   1900,
+   0.487
+  ],
+  [
+   "electrical-machines",
+   1900,
+   0.127,
+   "still there, its later margin not known"
+  ],
+  [
+   "western-union",
+   1900,
+   0.261
+  ],
+  [
+   "telegraph",
+   1900,
+   0.235
+  ],
+  [
+   "steel",
+   1955,
+   0.161,
+   "still there, its later margin not known"
+  ],
+  [
+   "standard-oil-nj",
+   1955,
+   0.113
+  ],
+  [
+   "ford",
+   1955,
+   0.163
+  ],
+  [
+   "television",
+   1955,
+   0.201,
+   "still there, its later margin not known"
+  ],
+  [
+   "saudi-aramco",
+   1955,
+   0.798
+  ],
+  [
+   "oil",
+   1980,
+   0.556,
+   "still there, its later margin not known"
+  ],
+  [
+   "exxon",
+   1980,
+   0.118
+  ],
+  [
+   "att",
+   1980,
+   0.176
+  ],
+  [
+   "ibm",
+   1980,
+   0.214
+  ],
+  [
+   "dow",
+   1980,
+   0.119
+  ],
+  [
+   "telecoms",
+   2000,
+   0.131,
+   "still there, its later margin not known"
+  ],
+  [
+   "fuel",
+   2000,
+   0.122,
+   "still there, its later margin not known"
+  ],
+  [
+   "verizon",
+   2000,
+   0.259
+  ],
+  [
+   "worldcom",
+   2000,
+   0.209
+  ],
+  [
+   "nokia",
+   2000,
+   0.19
+  ],
+  [
+   "cisco",
+   2000,
+   0.171
+  ],
+  [
+   "aol",
+   2000,
+   0.203
+  ]
+ ],
+ "rows": [
+  {
+   "id": "railways",
+   "start": 1900,
+   "end": 1929,
+   "before": 0.32343987823439874,
+   "after": 0.21810764161305504,
+   "change": -0.1053322366213437,
+   "firm": false,
+   "built": true,
+   "by": [
+    "carmakers",
+    "electronics"
+   ],
+   "how_many": 2
+  },
+  {
+   "id": "electricity",
+   "start": 1900,
+   "end": 1929,
+   "before": 0.20930232558139536,
+   "after": 0.27479829140958706,
+   "change": 0.0654959658281917,
+   "firm": false,
+   "built": true,
+   "by": [
+    "aluminium",
+    "carmakers",
+    "electronics",
+    "plastics",
+    "television",
+    "tyres"
+   ],
+   "how_many": 7
+  },
+  {
+   "id": "att",
+   "start": 1900,
+   "end": 1929,
+   "before": 0.32608695652173914,
+   "after": 0.24060150375939848,
+   "change": -0.08548545276234065,
+   "firm": true,
+   "built": false,
+   "by": [],
+   "how_many": 0
+  },
+  {
+   "id": "general-electric",
+   "start": 1900,
+   "end": 1929,
+   "before": 0.21428571428571427,
+   "after": 0.11807228915662651,
+   "change": -0.09621342512908776,
+   "firm": true,
+   "built": true,
+   "by": [
+    "carmakers",
+    "electronics"
+   ],
+   "how_many": 2
+  },
+  {
+   "id": "telecoms",
+   "start": 1900,
+   "end": 1929,
+   "before": 0.2857142857142857,
+   "after": 0.2434782608695652,
+   "change": -0.0422360248447205,
+   "firm": false,
+   "built": false,
+   "by": [],
+   "how_many": 0
+  },
+  {
+   "id": "railways",
+   "start": 1929,
+   "end": 1955,
+   "before": 0.21810764161305504,
+   "after": 0.1372434017595308,
+   "change": -0.08086423985352426,
+   "firm": false,
+   "built": true,
+   "by": [
+    "office-machines"
+   ],
+   "how_many": 1
+  },
+  {
+   "id": "electricity",
+   "start": 1929,
+   "end": 1955,
+   "before": 0.27479829140958706,
+   "after": 0.1409090909090909,
+   "change": -0.13388920050049616,
+   "firm": false,
+   "built": true,
+   "by": [
+    "supermarkets"
+   ],
+   "how_many": 1
+  },
+  {
+   "id": "gm",
+   "start": 1929,
+   "end": 1955,
+   "before": 0.17885117493472585,
+   "after": 0.19914811540625255,
+   "change": 0.020296940471526692,
+   "firm": true,
+   "built": false,
+   "by": [],
+   "how_many": 0
+  },
+  {
+   "id": "standard-oil-nj",
+   "start": 1929,
+   "end": 1955,
+   "before": 0.08404464871963231,
+   "after": 0.11304209183673468,
+   "change": 0.028997443117102367,
+   "firm": true,
+   "built": true,
+   "by": [
+    "food-makers",
+    "grain",
+    "office-machines",
+    "supermarkets"
+   ],
+   "how_many": 4
+  },
+  {
+   "id": "ford",
+   "start": 1929,
+   "end": 1955,
+   "before": 0.07336244541484717,
+   "after": 0.16267429388630675,
+   "change": 0.08931184847145958,
+   "firm": true,
+   "built": false,
+   "by": [],
+   "how_many": 0
+  },
+  {
+   "id": "att",
+   "start": 1929,
+   "end": 1955,
+   "before": 0.24060150375939848,
+   "after": 0.2553466076696165,
+   "change": 0.014745103910217994,
+   "firm": true,
+   "built": false,
+   "by": [],
+   "how_many": 0
+  },
+  {
+   "id": "us-steel",
+   "start": 1929,
+   "end": 1955,
+   "before": 0.1989795918367347,
+   "after": 0.1881405563689605,
+   "change": -0.010839035467774205,
+   "firm": true,
+   "built": true,
+   "by": [
+    "office-machines"
+   ],
+   "how_many": 1
+  },
+  {
+   "id": "general-electric",
+   "start": 1929,
+   "end": 1955,
+   "before": 0.11807228915662651,
+   "after": 0.13505654281098545,
+   "change": 0.016984253654358933,
+   "firm": true,
+   "built": true,
+   "by": [
+    "office-machines"
+   ],
+   "how_many": 1
+  },
+  {
+   "id": "rca",
+   "start": 1929,
+   "end": 1955,
+   "before": 0.1098901098901099,
+   "after": 0.0995260663507109,
+   "change": -0.010364043539399001,
+   "firm": true,
+   "built": false,
+   "by": [],
+   "how_many": 0
+  },
+  {
+   "id": "telecoms",
+   "start": 1929,
+   "end": 1955,
+   "before": 0.2434782608695652,
+   "after": 0.2584493041749503,
+   "change": 0.014971043305385123,
+   "firm": false,
+   "built": false,
+   "by": [],
+   "how_many": 0
+  },
+  {
+   "id": "gm",
+   "start": 1955,
+   "end": 1980,
+   "before": 0.19914811540625255,
+   "after": -0.013199833702882482,
+   "change": -0.21234794910913501,
+   "firm": true,
+   "built": false,
+   "by": [],
+   "how_many": 0
+  },
+  {
+   "id": "railways",
+   "start": 1955,
+   "end": 1980,
+   "before": 0.1372434017595308,
+   "after": 0.0473848113808479,
+   "change": -0.08985859037868288,
+   "firm": false,
+   "built": false,
+   "by": [],
+   "how_many": 0
+  },
+  {
+   "id": "electricity",
+   "start": 1955,
+   "end": 1980,
+   "before": 0.1409090909090909,
+   "after": 0.08900523560209424,
+   "change": -0.05190385530699666,
+   "firm": false,
+   "built": true,
+   "by": [
+    "chip-tools",
+    "chips-ordinary",
+    "clouds",
+    "memory",
+    "photomasks",
+    "servers"
+   ],
+   "how_many": 8
+  },
+  {
+   "id": "att",
+   "start": 1955,
+   "end": 1980,
+   "before": 0.2553466076696165,
+   "after": 0.17647058823529413,
+   "change": -0.07887601943432235,
+   "firm": true,
+   "built": true,
+   "by": [
+    "clouds"
+   ],
+   "how_many": 1
+  },
+  {
+   "id": "us-steel",
+   "start": 1955,
+   "end": 1980,
+   "before": 0.1881405563689605,
+   "after": 0.06364073006724304,
+   "change": -0.12449982630171745,
+   "firm": true,
+   "built": false,
+   "by": [],
+   "how_many": 0
+  },
+  {
+   "id": "general-electric",
+   "start": 1955,
+   "end": 1980,
+   "before": 0.13505654281098545,
+   "after": 0.09559677871709604,
+   "change": -0.039459764093889405,
+   "firm": true,
+   "built": false,
+   "by": [],
+   "how_many": 0
+  },
+  {
+   "id": "du-pont",
+   "start": 1955,
+   "end": 1980,
+   "before": 0.3352540597171294,
+   "after": 0.08262525637269265,
+   "change": -0.25262880334443677,
+   "firm": true,
+   "built": true,
+   "by": [
+    "chip-tools",
+    "chips-ordinary",
+    "clouds",
+    "memory",
+    "servers"
+   ],
+   "how_many": 5
+  },
+  {
+   "id": "ibm",
+   "start": 1955,
+   "end": 1980,
+   "before": 0.1681034482758621,
+   "after": 0.2140159462861939,
+   "change": 0.04591249801033179,
+   "firm": true,
+   "built": true,
+   "by": [
+    "clouds"
+   ],
+   "how_many": 1
+  },
+  {
+   "id": "telecoms",
+   "start": 1955,
+   "end": 1980,
+   "before": 0.2584493041749503,
+   "after": 0.17857142857142858,
+   "change": -0.07987787560352175,
+   "firm": false,
+   "built": true,
+   "by": [
+    "clouds"
+   ],
+   "how_many": 1
+  },
+  {
+   "id": "fuel",
+   "start": 1980,
+   "end": 2000,
+   "before": 0.11709844559585493,
+   "after": 0.12207571246278179,
+   "change": 0.004977266866926858,
+   "firm": false,
+   "built": false,
+   "by": [],
+   "how_many": 0
+  },
+  {
+   "id": "electricity",
+   "start": 1980,
+   "end": 2000,
+   "before": 0.08900523560209424,
+   "after": 0.08519179304192687,
+   "change": -0.003813442560167371,
+   "firm": false,
+   "built": true,
+   "by": [
+    "chips-advanced",
+    "data-centres",
+    "design-software",
+    "exchanges",
+    "fabs",
+    "internet"
+   ],
+   "how_many": 9
+  },
+  {
+   "id": "telecoms",
+   "start": 1980,
+   "end": 2000,
+   "before": 0.17857142857142858,
+   "after": 0.13101989540563427,
+   "change": -0.0475515331657943,
+   "firm": false,
+   "built": true,
+   "by": [
+    "internet"
+   ],
+   "how_many": 1
+  },
+  {
+   "id": "intel",
+   "start": 1980,
+   "end": 2000,
+   "before": 0.17777777777777778,
+   "after": 0.3082191780821918,
+   "change": 0.130441400304414,
+   "firm": true,
+   "built": true,
+   "by": [
+    "internet",
+    "phones-and-pcs"
+   ],
+   "how_many": 2
+  },
+  {
+   "id": "intel",
+   "start": 2000,
+   "end": 2026,
+   "before": 0.3082191780821918,
+   "after": 0.029387209884788778,
+   "change": -0.278831968197403,
+   "firm": true,
+   "built": true,
+   "by": [
+    "ai-models",
+    "carmakers",
+    "clouds",
+    "cooling-and-power-gear",
+    "drones",
+    "electronics"
+   ],
+   "how_many": 12
+  },
+  {
+   "id": "dell",
+   "start": 2000,
+   "end": 2026,
+   "before": 0.08351103863522327,
+   "after": 0.10943606923506422,
+   "change": 0.025925030599840942,
+   "firm": true,
+   "built": true,
+   "by": [
+    "ai-models",
+    "clouds",
+    "games",
+    "search",
+    "social-media"
+   ],
+   "how_many": 5
+  },
+  {
+   "id": "microsoft",
+   "start": 2000,
+   "end": 2026,
+   "before": 0.47943892664227217,
+   "after": 0.47113163972286376,
+   "change": -0.008307286919408408,
+   "firm": true,
+   "built": true,
+   "by": [
+    "ai-models"
+   ],
+   "how_many": 1
+  },
+  {
+   "id": "applied-materials",
+   "start": 2000,
+   "end": 2026,
+   "before": 0.2872229192806357,
+   "after": 0.3219158200290275,
+   "change": 0.03469290074839182,
+   "firm": true,
+   "built": true,
+   "by": [
+    "ai-models",
+    "carmakers",
+    "clouds",
+    "cooling-and-power-gear",
+    "drones",
+    "electronics"
+   ],
+   "how_many": 12
+  },
+  {
+   "id": "tsmc",
+   "start": 2000,
+   "end": 2026,
+   "before": 0.3642857142857143,
+   "after": 0.5840821566110398,
+   "change": 0.21979644232532547,
+   "firm": true,
+   "built": true,
+   "by": [
+    "ai-models",
+    "carmakers",
+    "clouds",
+    "cooling-and-power-gear",
+    "drones",
+    "electronics"
+   ],
+   "how_many": 12
+  },
+  {
+   "id": "amazon",
+   "start": 2000,
+   "end": 2026,
+   "before": -0.3130434782608696,
+   "after": 0.13090909090909092,
+   "change": 0.4439525691699605,
+   "firm": true,
+   "built": true,
+   "by": [
+    "ai-models"
+   ],
+   "how_many": 1
+  }
+ ]
+}

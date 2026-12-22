@@ -80,12 +80,14 @@ Written down before the tests. "Chance" is how sure this track was that the rule
 
 | Test | The rule stands if | Chance | What came |
 | --- | --- | --- | --- |
-| R2, experiment 3 | a price for what everybody needs mends 1973 and 1979 and spoils nothing else, on cuts it did not learn from | 30 of 100 | |
-| R2, experiment 3 | thrift alone (part of a need is made up for after some months) makes the middle miss smaller than the rule as it is | 45 | |
-| R4, experiment 2 | one fading time for each kind beats the whole, the half and no pace in two of three kinds | 35 | |
-| R4, experiment 2 | the fading time learned before 1990 and since 1990 agrees within a factor of two in two of three kinds | 40 | |
-| R3, experiment 5a | behind longer moats a dollar of profit costs more, growth held equal | 55 | |
-| R7, experiment 7 | of things with unusual margins, those built upon lose more of them in 25 years than the others | 50 | |
-| R1, experiment 12 | with all judged needs shaken by as much as two judges differ, 2026 has the longest chain in 9 of 10 throws | 70 | |
+| R2, experiment 3 | a price for what everybody needs mends 1973 and 1979 and spoils nothing else, on cuts it did not learn from | 30 of 100 | **No.** The other stops teach a price effect of nought every time, so nothing is mended ([STOPS.md](../../Tools/frontier/predict/stops/STOPS.md)) |
+| R2, experiment 3 | thrift alone (part of a need is made up for after some months) makes the middle miss smaller than the rule as it is | 45 | **No.** 5.2 points instead of 4.7. And the rule as it is only ties with "lost × share of the cost" in how much falls, and is behind once our guesses are taken out (6.3 against 5.2); whether anything falls it may tell better (18 of 21 against 15) |
+| R4, experiment 2 | one fading time for each kind beats the whole, the half and no pace in two of three kinds | 35 | **No.** In 5 of 13 groups, 9 were needed ([PACE.md](../../Tools/frontier/predict/pace/PACE.md)) |
+| R4, experiment 2 | the fading time learned before 1990 and since 1990 agrees within a factor of two in two of three kinds | 40 | **No.** In 8 of 13 groups, 9 were needed; and three of the 8 only repeat the states' times |
+| R3, experiment 5a | behind longer moats a dollar of profit costs more, growth held equal | 55 | **No.** 40 firms, correlation −0.24 ([SMALL.md](../../Tools/frontier/predict/small/SMALL.md)). The first two of the four clocks we could compare do not go together |
+| R7, experiment 7 | of things with unusual margins, those built upon lose more of them in 25 years than the others | 50 | **Not proven.** 2.5 cents of a dollar more; chance does that 38 times in 100, and other fair ways to count give nought. 29 pairs of 15 things |
+| R1, experiment 12 | with all judged needs shaken by as much as two judges differ, 2026 has the longest chain in 9 of 10 throws | 70 | **No.** In 72 of 100. The eleventh step is a new kind of work, the makers of thinking machines; counted in kinds that both Trees have, 2015 and 2026 stand level at ten |
 
 R5 and R6 were counted before this page was written (R5 in the second round, R6 by others), so they are not listed as if they had been foretold. R8 waits for experiment 6.
+
+**The score of this page: none of seven.** Added up, the chances said that about three would stand (3.25). So this track believed its own rules too readily. What stands after these tests is less than parts 1 to 3 say, and they are left as they were written, so that it can be seen. What we would write today is in `Docs/handoff/1-theory.md`, part 3.

@@ -1,14 +1,15 @@
 # How long does a pace last? (experiment 2 of track 1)
 
 22 December 2026. The plan is `PLAN.md`; it was fixed, fingerprinted and pushed (commit `13e4217`) before the first score. Code: `pace.py`. Numbers: `pace.json`. The tables here are filled in by `write_report.py`.
+Four fresh readers tried to refute the reports of this day. The three answers stood; several sentences did not. They are mended here, and the last part says which.
 
 ## The answer: no
 
 **"Every lead fades at its own speed" is not a law of these lines.** We asked three things and got three times no.
 
-1. **Is it a law?** It had to beat "nothing changes", "the last pace goes on" and "half the last pace" in 9 of 13 groups. It does in 5, and two of these are people counted twice (states and lands).
+1. **Is it a law?** It had to beat "nothing changes", "the last pace goes on" and "half the last pace" in 9 of 13 groups. It does in 5. Two of these are people counted twice (states and lands), and the richest 1% passes by 0.05%, which is no difference. In none of the five are all three gains surely above nought.
 2. **Does it take the engine's place anywhere?** No. In no group does it pass all five questions. The engine stays.
-3. **Does each kind of thing have its own fading time?** The time learned from before 1990 and the one learned since had to agree within a factor of two in 9 of 13 groups. They agree in 8. One short, so no. For billionaires there were too few cases before 1990 to tell.
+3. **Does each kind of thing have its own fading time?** The time learned from before 1990 and the one learned since had to agree within a factor of two in 9 of 13 groups. They agree in 8, so no. And it is a clear miss, not a near one: three of the eight are lands, which use the times of the states and so agree whenever the states do. Of the ten times really learned, five agree. For billionaires there were too few cases before 1990 to tell.
 
 The theory gave these claims 35 and 40 chances in 100. Both misses go into the table of THEORY-2.md.
 
@@ -73,23 +74,28 @@ How to read it: +10 means the average miss is 10% smaller, 1 to 25 years ahead. 
 | Billionaires | 100 (91) | 70 (75) | 70 (63) | 70 (43) | 70 (20) |
 <!-- end -->
 
-A fading pace should be almost whole after one year and nearly gone after 25. For most groups it is neither. About a quarter to a third is missing **at once**, and then little more goes for 25 years. That looks less like a lead that wears off than like two things in one number: a lasting pace, and luck in the ten years in which we measured it, which was never a pace.
-This is a **thought that came after the scores**, not a result. The free shares do not forecast better than the curve either (they win in no group with a range above nought). It needs its own plan and new data before anybody may say it.
+After one year less is left than the curve says in 9 of these 10 groups: in the middle about 18 of 100 are missing already, after three to five years about 30. From then on it goes slowly, another 15 to 25 of 100 until year 25 in most groups, nothing more in homes and technologies. So the pace falls early and then lasts longer than the curve allows. That looks less
+like a lead that wears off than like two things in one number: a lasting pace, and luck in the ten years in which we measured it, which was never a pace. (Billionaires at 10 and 25 years are not measured, the share of 5 years is carried on. That technologies keep only 20 after one year is probably because a record stands still in most years.)
+
+**The free shares forecast better than the curve.** They miss less in 9 of 13 groups. In homes they miss about 13% less (1 to 10 years) and 16% less (1 to 25), and there, in the share of industries and for the richest 1% (2% each, 1 to 10 years ahead) and just barely in technologies (4%, 1 to 25 years) the whole range is on their side. The curve beats them nowhere with a range above nought.
+This is a **thought that came after the scores**, not a result: nobody had claimed it beforehand. It is the best lead of this experiment, and it needs its own plan before anybody may say it.
+
+**Fading toward the usual pace** (variant a of the plan: not the pace itself fades but its distance from the usual pace of its kind) beats the plain curve for the output of states (9% over 1 to 25 years), the size of industries (7% near, 9% far) and homes (11%, 1 to 10 years), each with the whole range on its side, and is worse for people. It was not worked out for lands.
 
 **Three groups that stand out.** People go on: a state's growth in people loses half its pace in 20 to 35 years. An industry's gain in share goes fast: half is gone in 2 to 4 years, before 1990 and since. The rise of the richest 1% says next to nothing about its future.
 
 **The fading time is only loosely known.** For the output of states a τ of 7 years and one of 30 miss only about 2% more than the best one, 14. So "14 years" there means "somewhere between 7 and 30, perhaps wider", not 14.
 
-**One time for all** does as well as a time for each kind in output, whole output, size of industries, technologies and energy. A time of its own helps for people, for the richest 1% (+9%), for the share of industries and, a little, for homes. These are the kinds whose pace lasts longest and shortest.
+**One time for all** does as well as a time for each kind in output, whole output, size of industries, technologies and energy. A time of its own helps for people, for the richest 1% (+9%), for the share of industries and, a little, for homes. The first three are the kinds whose pace lasts longest and shortest; homes, at 14 years, are not. For billionaires one time for all is much better (no range).
 
 ## What this does to the theory
 
-Rule R4 said: every lead fades, and each kind at its own speed. The second half is not shown. What stays is weaker: a pace measured over ten years is a poor guide at its full size; two thirds of it is a better guess for most things than the whole; and for people almost all of it lasts.
+Rule R4 said: every lead fades, and each kind at its own speed. The second half is not shown. What stays is weaker: a pace measured over ten years is a poor guide at its full size; two thirds of it is a better guess than the whole for 10 of the 13 groups, 1 to 25 years ahead (a sum made afterwards by one of the readers); and for people almost all of it lasts.
 In the app nothing changes. The sentence "each kind of thing has its own half-life" must not be said.
 
 ## How it was done, where the plan left room
 
-* **Who teaches.** All lines of a group teach its fading time, also the 62 technologies that are never scored (the plan says "all pairs of the past count"). If only the 25 scored ones teach, the τ of technologies changes in 47 years. We did not swap it afterwards; the number is in `pace.json` under `tech_only_scored`.
+* **Who teaches.** All lines of a group teach its fading time, also the 62 technologies that are never scored (the plan says "all pairs of the past count"). If only the 25 scored ones teach, the τ of technologies is another one in 47 of the 77 years since 1950. We did not swap it afterwards; the number is in `pace.json` under `tech_only_scored`.
 * **Lands** learn from the states, in the picked one too, so that both sides stand on the same ground.
 * **A distance at which fewer than 10 independent cases had ended** is left out of the choice of τ. For the free shares such a distance takes the share of the distance before.
 * **No peeking**: `test_no_peek.py` made the fading times and all forecasts again from files that end in 1965, 1985, 2005 and 2015: 1,396,808 numbers, all the same to the last digit. A planted leak (the time that the whole file teaches, used in every year) was found in all four.
@@ -98,5 +104,11 @@ In the app nothing changes. The sentence "each kind of thing has its own half-li
 ## Still blind
 
 * The 13 groups are not 13 independent witnesses. States and lands are the same people counted twice, and three groups are output, people and their product.
-* Only long, official, mostly American lines are in here. Leads of firms are not; they are asked in experiments 4 and 5.
-* The pace is measured over ten years. Another window would give other times. We tried none.
+* Only long lines are in here. Industries and homes are American; states and lands are 51 countries and 20 lands of the whole world. Leads of firms are not; they are asked in experiments 4 and 5.
+* The pace is measured over ten years, for homes over five (as the engine does). Another window would give other times. We tried none.
+* The fading time learned year by year (variant d, in `pace.json`) wanders: technologies from 0 years before 1980 to 14 now, the output of states from 1.5 to 14, people from "no end" to 50. That too speaks against a time that belongs to the kind.
+
+## What the second look changed
+
+A reader with code of their own got the same times in every year and group, the same 5, none and 8, and found no peeking at four other cuts (1958, 1977, 1995, 2010). Wrong in the first text, and mended above: the free shares were said to be no better than the curve (I had read the sign the wrong way round; they are better);
+"a quarter to a third is missing at once" (it is about 18 of 100 after one year); "one short"; two variants of the plan were not mentioned.

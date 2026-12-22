@@ -1,0 +1,719 @@
+{
+ "first_run": "49 firms, -0.10, chance 0.76: three of them had the sales of another firm",
+ "wider": {
+  "firms": 45,
+  "added": [
+   "shopify",
+   "mercadolibre",
+   "teva",
+   "hdfc-bank",
+   "sea"
+  ],
+  "main": [
+   -0.2342058788529271,
+   0.93815
+  ]
+ },
+ "firms": 40,
+ "correlation": -0.2408058516840637,
+ "chance": 0.93075,
+ "without_a_group": {
+  "aerospace & defence": [
+   2,
+   -0.3057584167829742
+  ],
+  "cars & batteries": [
+   1,
+   -0.17748423405393646
+  ],
+  "chips": [
+   6,
+   -0.18043957196239888
+  ],
+  "conglomerates": [
+   1,
+   -0.20247388931682184
+  ],
+  "devices": [
+   3,
+   -0.21325144454617342
+  ],
+  "energy": [
+   2,
+   -0.25628936336091485
+  ],
+  "finance": [
+   5,
+   -0.24817126133270825
+  ],
+  "industry": [
+   1,
+   -0.24425375523621226
+  ],
+  "media & telecom": [
+   1,
+   -0.2856955559364553
+  ],
+  "pharma & health": [
+   5,
+   -0.28561547843617047
+  ],
+  "retail & consumer": [
+   6,
+   -0.28337329546453666
+  ],
+  "software & internet": [
+   7,
+   -0.19881454986783917
+  ]
+ },
+ "least_without_one_firm": [
+  "morgan_stanley",
+  -0.292189731290228
+ ],
+ "most_without_one_firm": [
+  "tesla",
+  -0.17748423405393646
+ ],
+ "claim_stands": false,
+ "information": {
+  "size_too": [
+   -0.24016636712518366,
+   0.9273
+  ],
+  "margin_too": [
+   -0.24694976474583774,
+   0.93385
+  ],
+  "without_growth": [
+   -0.21460764595470375,
+   0.90845
+  ],
+  "all_firms_without_growth": [
+   122,
+   -0.12657792923024777,
+   0.9191
+  ],
+  "value_per_sales": [
+   -0.2641901733952214,
+   0.9484
+  ],
+  "margin_and_moat": [
+   0.06449494871867081,
+   0.3477
+  ],
+  "growth_and_price": [
+   0.23433395872420268,
+   0.07235
+  ],
+  "growth_and_moat": [
+   0.07998500190437778,
+   0.3153
+  ],
+  "parts": {
+   "tried": [
+    -0.2800503073959291,
+    0.9568
+   ],
+   "newcomer": [
+    -0.22308896935006498,
+    0.9144
+   ],
+   "tenth": [
+    -0.07464373735027571,
+    0.6778
+   ]
+  }
+ },
+ "thirds": [
+  {
+   "moats": [
+    3.0,
+    5.7
+   ],
+   "middle_price": 42.04970310094568,
+   "middle_growth": 0.09594478086029512,
+   "middle_per_sales": 8.186167693036476
+  },
+  {
+   "moats": [
+    5.7,
+    8.2
+   ],
+   "middle_price": 26.69196796832317,
+   "middle_growth": 0.049912582816180384,
+   "middle_per_sales": 6.25124143862543
+  },
+  {
+   "moats": [
+    8.8,
+    14.4
+   ],
+   "middle_price": 30.44469870327994,
+   "middle_growth": 0.09723101071987417,
+   "middle_per_sales": 6.927675276752768
+  }
+ ],
+ "rows": [
+  {
+   "id": "apple",
+   "by_plan": true,
+   "group": "devices",
+   "moat": 10.1,
+   "price": 37.60024209411409,
+   "size": 4970.0,
+   "margin": 0.2760478666750204,
+   "per_sales": 10.379466616544494,
+   "growth": 0.01812535743479393,
+   "tried": 15,
+   "newcomer": 2.81,
+   "tenth": 1.8
+  },
+  {
+   "id": "microsoft",
+   "by_plan": true,
+   "group": "software & internet",
+   "moat": 9.7,
+   "price": 25.465420560747663,
+   "size": 3406.0,
+   "margin": 0.40305568948891035,
+   "per_sales": 10.263982642237224,
+   "growth": 0.12423114652863054,
+   "tried": 12,
+   "newcomer": 2.4,
+   "tenth": 2.15
+  },
+  {
+   "id": "nvidia",
+   "by_plan": true,
+   "group": "chips",
+   "moat": 8.2,
+   "price": 28.2668443408012,
+   "size": 3394.0,
+   "margin": 0.5560340835417246,
+   "per_sales": 15.717328887653979,
+   "growth": 1.0004509499443963,
+   "tried": 8,
+   "newcomer": 2.61,
+   "tenth": 1.93
+  },
+  {
+   "id": "amazon",
+   "by_plan": true,
+   "group": "software & internet",
+   "moat": 5.6,
+   "price": 37.53057808677739,
+   "size": 2915.0,
+   "margin": 0.10833844780449703,
+   "per_sales": 4.066004575126932,
+   "growth": 0.11731283601806397,
+   "tried": 8,
+   "newcomer": 2.06,
+   "tenth": 1.28
+  },
+  {
+   "id": "broadcom",
+   "by_plan": true,
+   "group": "chips",
+   "moat": 4.3,
+   "price": 42.04970310094568,
+   "size": 1912.0,
+   "margin": 0.426828123533277,
+   "per_sales": 17.947995869708063,
+   "growth": 0.24378426000041764,
+   "tried": 5,
+   "newcomer": 1.63,
+   "tenth": 1.42
+  },
+  {
+   "id": "meta",
+   "by_plan": true,
+   "group": "software & internet",
+   "moat": 7.3,
+   "price": 30.532583526298378,
+   "size": 1846.0,
+   "margin": 0.30084092153057673,
+   "per_sales": 9.18545056476091,
+   "growth": 0.19893831442939258,
+   "tried": 8,
+   "newcomer": 2.31,
+   "tenth": 1.79
+  },
+  {
+   "id": "tesla",
+   "by_plan": true,
+   "group": "cars & batteries",
+   "moat": 3.0,
+   "price": 408.17941952506595,
+   "size": 1547.0,
+   "margin": 0.03996625540440789,
+   "per_sales": 16.313402931561743,
+   "growth": 0.051943257367141005,
+   "tried": 4,
+   "newcomer": 1.39,
+   "tenth": 0.95
+  },
+  {
+   "id": "berkshire",
+   "by_plan": true,
+   "group": "conglomerates",
+   "moat": 12.4,
+   "price": 18.321636553680754,
+   "size": 1227.0,
+   "margin": 0.18029829851389187,
+   "per_sales": 3.3033598966185655,
+   "growth": 0.07140223523246991,
+   "tried": 25,
+   "newcomer": 3.15,
+   "tenth": 1.67
+  },
+  {
+   "id": "walmart",
+   "by_plan": true,
+   "group": "retail & consumer",
+   "moat": 5.7,
+   "price": 44.00913659205116,
+   "size": 963.36,
+   "margin": 0.03069437433395031,
+   "per_sales": 1.3508329126703686,
+   "growth": 0.05272290929168877,
+   "tried": 15,
+   "newcomer": 2.11,
+   "tenth": 0.84
+  },
+  {
+   "id": "micron",
+   "by_plan": true,
+   "group": "chips",
+   "moat": 6.2,
+   "price": 10.645168883135224,
+   "size": 904.52,
+   "margin": 0.6379608078684585,
+   "per_sales": 6.791200540581125,
+   "growth": 0.06713489726936261,
+   "tried": 10,
+   "newcomer": 2.11,
+   "tenth": 1.31
+  },
+  {
+   "id": "amd",
+   "by_plan": true,
+   "group": "chips",
+   "moat": 4.0,
+   "price": 193.00230946882218,
+   "size": 835.7,
+   "margin": 0.125,
+   "per_sales": 24.125288683602772,
+   "growth": 0.13643599335368428,
+   "tried": 5,
+   "newcomer": 1.85,
+   "tenth": 1.04
+  },
+  {
+   "id": "jpmorgan",
+   "by_plan": true,
+   "group": "finance",
+   "moat": 10.6,
+   "price": 14.240666082383873,
+   "size": 812.43,
+   "margin": 0.31268840778295426,
+   "per_sales": 4.452891203069334,
+   "growth": 0.12337567967520657,
+   "tried": 20,
+   "newcomer": 2.85,
+   "tenth": 1.66
+  },
+  {
+   "id": "visa",
+   "by_plan": true,
+   "group": "finance",
+   "moat": 8.8,
+   "price": 34.326808510638294,
+   "size": 806.68,
+   "margin": 0.5119825708061002,
+   "per_sales": 17.574727668845316,
+   "growth": 0.10921242130254294,
+   "tried": 15,
+   "newcomer": 2.77,
+   "tenth": 1.49
+  },
+  {
+   "id": "exxon",
+   "by_plan": true,
+   "group": "energy",
+   "moat": 4.9,
+   "price": 22.050970873786408,
+   "size": 635.95,
+   "margin": 0.08680471947989404,
+   "per_sales": 1.9141283409583434,
+   "growth": -0.07047389092839673,
+   "tried": 12,
+   "newcomer": 2.77,
+   "tenth": 0.45
+  },
+  {
+   "id": "jnj",
+   "by_plan": true,
+   "group": "pharma & health",
+   "moat": 6.4,
+   "price": 22.85410447761194,
+   "size": 612.49,
+   "margin": 0.28453126658880984,
+   "per_sales": 6.502707293767916,
+   "growth": 0.05599284954178807,
+   "tried": 12,
+   "newcomer": 1.89,
+   "tenth": 1.44
+  },
+  {
+   "id": "mastercard",
+   "by_plan": true,
+   "group": "finance",
+   "moat": 8.2,
+   "price": 38.34936539746159,
+   "size": 574.09,
+   "margin": 0.45654162854528824,
+   "per_sales": 17.50808173223544,
+   "growth": 0.1382198495222513,
+   "tried": 15,
+   "newcomer": 2.85,
+   "tenth": 1.24
+  },
+  {
+   "id": "cisco",
+   "by_plan": true,
+   "group": "devices",
+   "moat": 4.3,
+   "price": 39.06782215523737,
+   "size": 518.43,
+   "margin": 0.20953734407074057,
+   "per_sales": 8.186167693036476,
+   "growth": 0.03192384157728467,
+   "tried": 6,
+   "newcomer": 1.79,
+   "tenth": 1.09
+  },
+  {
+   "id": "abbvie",
+   "by_plan": true,
+   "group": "pharma & health",
+   "moat": 7.3,
+   "price": 120.06619385342788,
+   "size": 507.88,
+   "margin": 0.06916285153695227,
+   "per_sales": 8.304120340091563,
+   "growth": 0.017525049181538188,
+   "tried": 12,
+   "newcomer": 1.9,
+   "tenth": 1.75
+  },
+  {
+   "id": "palantir",
+   "by_plan": true,
+   "group": "software & internet",
+   "moat": 5.7,
+   "price": 306.0490797546013,
+   "size": 498.86,
+   "margin": 0.36383928571428564,
+   "per_sales": 111.35267857142857,
+   "growth": 0.32917125287657845,
+   "tried": 6,
+   "newcomer": 1.73,
+   "tenth": 1.86
+  },
+  {
+   "id": "costco",
+   "by_plan": true,
+   "group": "retail & consumer",
+   "moat": 11.2,
+   "price": 49.54821235102925,
+   "size": 457.33,
+   "margin": 0.030446973445489037,
+   "per_sales": 1.5085931057232393,
+   "growth": 0.06640442726947482,
+   "tried": 20,
+   "newcomer": 2.82,
+   "tenth": 1.8
+  },
+  {
+   "id": "palo-alto-networks",
+   "by_plan": true,
+   "group": "software & internet",
+   "moat": 5.7,
+   "price": 1319.0879478827362,
+   "size": 404.96,
+   "margin": 0.026742160278745642,
+   "per_sales": 35.27526132404181,
+   "growth": 0.18786103050629333,
+   "tried": 6,
+   "newcomer": 1.94,
+   "tenth": 1.67
+  },
+  {
+   "id": "pg",
+   "by_plan": true,
+   "group": "retail & consumer",
+   "moat": 6.6,
+   "price": 24.991277258566978,
+   "size": 401.11,
+   "margin": 0.18441916580489487,
+   "per_sales": 4.608870504423762,
+   "growth": 0.01674893047051751,
+   "tried": 10,
+   "newcomer": 2.11,
+   "tenth": 1.49
+  },
+  {
+   "id": "coca_cola",
+   "by_plan": true,
+   "group": "retail & consumer",
+   "moat": 10.4,
+   "price": 30.44469870327994,
+   "size": 399.13,
+   "margin": 0.2734668335419274,
+   "per_sales": 8.325615352523988,
+   "growth": 0.03689014114187783,
+   "tried": 25,
+   "newcomer": 3.02,
+   "tenth": 1.32
+  },
+  {
+   "id": "chevron",
+   "by_plan": true,
+   "group": "energy",
+   "moat": 4.8,
+   "price": 32.40813008130081,
+   "size": 398.62,
+   "margin": 0.06506903666084748,
+   "per_sales": 2.1087658043696766,
+   "growth": -0.08437476155377621,
+   "tried": 12,
+   "newcomer": 2.55,
+   "tenth": 0.51
+  },
+  {
+   "id": "oracle",
+   "by_plan": true,
+   "group": "software & internet",
+   "moat": 7.5,
+   "price": 22.224107665301347,
+   "size": 379.81,
+   "margin": 0.2537114014251782,
+   "per_sales": 5.638509501187649,
+   "growth": 0.10476732816565715,
+   "tried": 10,
+   "newcomer": 2.2,
+   "tenth": 1.75
+  },
+  {
+   "id": "ge",
+   "by_plan": true,
+   "group": "aerospace & defence",
+   "moat": 13.6,
+   "price": 41.47816091954024,
+   "size": 360.86,
+   "margin": 0.1897491821155943,
+   "per_sales": 7.870447110141766,
+   "growth": 0.1631543559703441,
+   "tried": 20,
+   "newcomer": 3.19,
+   "tenth": 2.07
+  },
+  {
+   "id": "merck",
+   "by_plan": true,
+   "group": "pharma & health",
+   "moat": 6.0,
+   "price": 18.38191780821918,
+   "size": 335.47,
+   "margin": 0.2807260421473619,
+   "per_sales": 5.16028303337948,
+   "growth": 0.03122213027882159,
+   "tried": 4,
+   "newcomer": 2.1,
+   "tenth": 2.01
+  },
+  {
+   "id": "homedepot",
+   "by_plan": true,
+   "group": "retail & consumer",
+   "moat": 7.5,
+   "price": 23.08262711864407,
+   "size": 326.85,
+   "margin": 0.08598494049064853,
+   "per_sales": 1.9847583191644402,
+   "growth": 0.015185146415588768,
+   "tried": 15,
+   "newcomer": 2.62,
+   "tenth": 1.18
+  },
+  {
+   "id": "bofa",
+   "by_plan": true,
+   "group": "finance",
+   "moat": 9.3,
+   "price": 10.60668633235005,
+   "size": 323.61,
+   "margin": 0.2697612732095491,
+   "per_sales": 2.861273209549072,
+   "growth": 0.06003133969580876,
+   "tried": 20,
+   "newcomer": 2.51,
+   "tenth": 1.53
+  },
+  {
+   "id": "unitedhealth",
+   "by_plan": true,
+   "group": "pharma & health",
+   "moat": 9.5,
+   "price": 25.908789386401324,
+   "size": 312.46,
+   "margin": 0.026945505730947117,
+   "per_sales": 0.6981254328931786,
+   "growth": 0.11352161443193465,
+   "tried": 15,
+   "newcomer": 2.71,
+   "tenth": 1.71
+  },
+  {
+   "id": "arista",
+   "by_plan": true,
+   "group": "devices",
+   "moat": 3.0,
+   "price": 83.02564102564104,
+   "size": 291.42,
+   "margin": 0.3895671476137625,
+   "per_sales": 32.34406215316316,
+   "growth": 0.27146525721597636,
+   "tried": 3,
+   "newcomer": 1.48,
+   "tenth": 1.13
+  },
+  {
+   "id": "philip_morris_intl",
+   "by_plan": true,
+   "group": "retail & consumer",
+   "moat": 10.4,
+   "price": 24.811453744493395,
+   "size": 281.61,
+   "margin": 0.27921279212792127,
+   "per_sales": 6.927675276752768,
+   "growth": 0.08570152245500418,
+   "tried": 15,
+   "newcomer": 3.03,
+   "tenth": 1.75
+  },
+  {
+   "id": "rtx",
+   "by_plan": true,
+   "group": "aerospace & defence",
+   "moat": 14.4,
+   "price": 41.18573551263001,
+   "size": 277.18,
+   "margin": 0.07595936794582393,
+   "per_sales": 3.1284424379232507,
+   "growth": 0.09723101071987417,
+   "tried": 20,
+   "newcomer": 3.16,
+   "tenth": 2.28
+  },
+  {
+   "id": "texas_instruments",
+   "by_plan": true,
+   "group": "chips",
+   "moat": 5.4,
+   "price": 54.648,
+   "size": 273.24,
+   "margin": 0.2828054298642534,
+   "per_sales": 15.45475113122172,
+   "growth": -0.040677564911326236,
+   "tried": 8,
+   "newcomer": 2.09,
+   "tenth": 1.18
+  },
+  {
+   "id": "thermo-fisher",
+   "by_plan": true,
+   "group": "pharma & health",
+   "moat": 8.0,
+   "price": 39.90298507462687,
+   "size": 267.35,
+   "margin": 0.15035906642728905,
+   "per_sales": 5.999775583482944,
+   "growth": -0.0026714219508328085,
+   "tried": 12,
+   "newcomer": 2.51,
+   "tenth": 1.57
+  },
+  {
+   "id": "caterpillar",
+   "by_plan": true,
+   "group": "industry",
+   "moat": 6.4,
+   "price": 29.96171171171171,
+   "size": 266.06,
+   "margin": 0.1313803817132712,
+   "per_sales": 3.9363811214676727,
+   "growth": 0.0438323160905727,
+   "tried": 15,
+   "newcomer": 2.13,
+   "tenth": 1.07
+  },
+  {
+   "id": "ibm",
+   "by_plan": true,
+   "group": "software & internet",
+   "moat": 5.8,
+   "price": 25.11709159584514,
+   "size": 265.99,
+   "margin": 0.15681919147045756,
+   "per_sales": 3.9388419961498595,
+   "growth": 0.03717667987880624,
+   "tried": 12,
+   "newcomer": 1.48,
+   "tenth": 1.58
+  },
+  {
+   "id": "morgan_stanley",
+   "by_plan": true,
+   "group": "finance",
+   "moat": 4.9,
+   "price": 15.611506524317912,
+   "size": 263.21,
+   "margin": 0.2386749716874292,
+   "per_sales": 3.726075877689694,
+   "growth": 0.09594478086029512,
+   "tried": 15,
+   "newcomer": 1.3,
+   "tenth": 1.16
+  },
+  {
+   "id": "netflix",
+   "by_plan": true,
+   "group": "media & telecom",
+   "moat": 4.8,
+   "price": 23.586520947176684,
+   "size": 258.98,
+   "margin": 0.24302788844621515,
+   "per_sales": 5.732182381584773,
+   "growth": 0.12639718371360664,
+   "tried": 5,
+   "newcomer": 2.09,
+   "tenth": 1.29
+  },
+  {
+   "id": "arm",
+   "by_plan": true,
+   "group": "chips",
+   "moat": 10.4,
+   "price": 233.4070796460177,
+   "size": 211.0,
+   "margin": 0.183739837398374,
+   "per_sales": 42.88617886178862,
+   "growth": 0.2246090456460499,
+   "tried": 12,
+   "newcomer": 2.67,
+   "tenth": 2.19
+  }
+ ]
+}

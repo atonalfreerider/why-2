@@ -9,7 +9,7 @@ Turn the year back, use only what was known then, forecast 1 to 25 years ahead, 
 | `.` | round one: causes, weighed by the past | `METHOD.md` |
 | `laws/` | round two: nine laws of competition, tested. **Its engine makes the forecasts the app shows** | `laws/LAWS.md` |
 | `combine/` | round three: is the plain average of four simple forecasters better? No. Writes the file for the app | `combine/COMBINE.md`, its plan `COMBINE-PLAN.md` |
-| `data/`, `laws/data/` | the numbers, and where they come from | `data/README-series.md`, `data/README-shocks.md`, `data/CORRECTIONS.md` |
+| `data/`, `laws/data/` | the numbers, and where they come from; among them the yearly accounts of 15,974 firms | `data/README-series.md`, `data/README-shocks.md`, `data/CORRECTIONS.md`, `laws/data/README-firms.md` |
 | `laws/trials/` | what each law did when it was tried (`laws/trials*.py`, `laws/ten.py`; run by hand, not needed again) | |
 | `app/` | the app's side: names, colours and short words for the picture | |
 

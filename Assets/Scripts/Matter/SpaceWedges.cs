@@ -12,7 +12,8 @@ namespace Why.Matter
     /// wedge of dark red glass with two bright edges opens from a tiny cut diamond on the larger body to the rim of the smaller. It
     /// lies in the gap between the blades and bends as they do. Across it stand ribs, one for each ten times between the two sizes,
     /// each larger than the one before in the same proportion, so that three ribs are three zeros; the count stands in words beside
-    /// the middle one. The ribs light one after the other from the spot to the large picture (Why/SpaceWedge).
+    /// the wedge, on its darker side, clear of ribs, bodies and other words, and is left out where there is no room: the ribs say it.
+    /// The ribs light one after the other from the spot to the large picture (Why/SpaceWedge).
     ///
     /// The wedge is laid out on the screen, between what the eye sees of the two bodies, and set into the world there, so it holds
     /// while bodies, blades and camera move. Nothing is allocated once it is built.
@@ -48,6 +49,16 @@ namespace Why.Matter
         const double CountSeconds = 6;
 
         const float WordsPx = 15, FadeSpeed = 2;
+
+        /// <summary>A count's priority among the words: every name that may stand in its way goes before it.</summary>
+        const float WordsPriority = 57;
+
+        /// <summary>The height of a line of words and the gap a count keeps to all else, in its size (more than half its height).</summary>
+        const float LineEm = 1.15f, GapEm = 0.65f;
+
+        /// <summary>Where along a wedge a count may stand beside its middle rib (shares of the stretch in the dark), and so much farther out
+        /// than the gap (px at 1080p).</summary>
+        static readonly float[] AlongAt = { 0.5f, 0.3f, 0.7f, 0.12f, 0.88f }, Farther = { 0, 10, 20, 32 };
 
         /// <summary>Words stand at this share of a body's depth: the same place on the screen, and before it.</summary>
         public const float Forward = 0.7f;
@@ -114,6 +125,16 @@ namespace Why.Matter
             public int Ribs;
             public float Alpha;
             public bool Said;
+
+            /// <summary>As it lies on the screen now: its two edges and the corners of its ribs; how much of it is there, the stretch of it
+            /// that lies in the dark, and the depth of its nearer end.</summary>
+            public bool Laid;
+            public float There, From, To, Near;
+            public int Planks;
+            public readonly Vector2[] Left = new Vector2[Steps + 1], Right = new Vector2[Steps + 1], Plank = new Vector2[4 * MostRibs];
+
+            /// <summary>The place its count had last (-1: none), so that it does not hop between two that are as good, and the side that was darker.</summary>
+            public int Choice = -1, Dark;
         }
 
         readonly Wedge[] wedges = new Wedge[Most + 4];
@@ -122,10 +143,22 @@ namespace Why.Matter
         static readonly int BeatId = Shader.PropertyToID("_Beat");
 
         // the wedge being laid out
-        readonly Vector2[] left = new Vector2[Steps + 1], right = new Vector2[Steps + 1], rim = new Vector2[OutlinePoints];
-        readonly List<(Vector2 middle, Vector2 half)> discs = new List<(Vector2, Vector2)>(Most + 4);
+        readonly Vector2[] rim = new Vector2[OutlinePoints];
+        Vector2[] left, right;
         Camera cam;
         float depthFrom, depthTo, px, there;
+
+        // what no count may lie on: bodies (as the ellipses they look like) and words
+        readonly List<(Vector2 middle, Vector2 half)> discs = new List<(Vector2, Vector2)>(Most + 8);
+        readonly List<(Vector3 centre, float radius)> covers = new List<(Vector3, float)>(8);
+        readonly List<(LabelSpec spec, Rect letters, float em)> shown = new List<(LabelSpec, Rect, float)>(256);
+        readonly List<Rect> before = new List<Rect>(128), after = new List<Rect>(128);
+
+        /// <summary>How much of the wedge that is most there is on the screen.</summary>
+        public float Seen { get; private set; }
+
+        /// <summary>A ball no count may lie on, for this frame, beside the bodies the wedges are drawn between.</summary>
+        public void Covers(Vector3 centre, float radius) => covers.Add((centre, radius));
 
         /// <summary>The words of every gap between two blades, shown where its wedge stands.</summary>
         public void Prepare(GraphContext ctx, IReadOnlyList<SpaceGap> gaps)
@@ -138,8 +171,8 @@ namespace Why.Matter
                     Ribs = Mathf.Clamp(gap.Ribs, 0, MostRibs),
                     Label = new LabelSpec
                     {
-                        Text = gap.Words, Priority = 57, SizePx = WordsPx, Color = Measure, Fixed = true, Align = TextAlignmentOptions.Center, Ids = SpaceShells.Ids,
-                        Hidden = true, Fallbacks = new Vector2[2]
+                        Text = gap.Words, Priority = WordsPriority, SizePx = WordsPx, Color = Measure, Fixed = true, Align = TextAlignmentOptions.Center, Ids = SpaceShells.Ids,
+                        Hidden = true
                     }
                 };
                 wedges[gap.Rank] = wedge;
@@ -152,7 +185,10 @@ namespace Why.Matter
         {
             for (int rank = 0; rank < wedges.Length; rank++)
                 if (wedges[rank] != null)
+                {
                     wedges[rank].Said = view != "overview" || rank == 9 && !tall || rank == 1;
+                    wedges[rank].Choice = -1;
+                }
         }
 
         /// <summary>From the layer's Upload: the glass goes right after the blades, the edges, ribs and diamonds over the bodies.</summary>
@@ -172,17 +208,18 @@ namespace Why.Matter
         }
 
         /// <summary>
-        /// Lays out the wedges between every two bodies on neighbouring blades. <paramref name="ends"/>: by the rank of their blade, the
-        /// bodies that stand now (an end that is not here ends no wedge).
+        /// Lays out the wedges between every two bodies on neighbouring blades, and then the counts beside them. <paramref name="ends"/>: by the rank
+        /// of their blade, the bodies that stand now (an end that is not here ends no wedge). <paramref name="glare"/>: how bright the picture is
+        /// behind a point of the screen.
         /// </summary>
-        public void Tick(GraphContext ctx, CameraRig rig, End[] ends)
+        public void Tick(GraphContext ctx, CameraRig rig, End[] ends, Func<Vector2, float> glare)
         {
             if (under == null) return;
             cam = rig.Cam;
             px = Mathf.Max(1f, Mathf.Min(cam.pixelWidth, cam.pixelHeight) / 1080f);
             under.Count = over.Count = 0;
-            bool moved = false;
             int drawn = 0;
+            Seen = 0;
             for (int rank = 0; rank < wedges.Length; rank++)
             {
                 Wedge wedge = wedges[rank];
@@ -190,14 +227,11 @@ namespace Why.Matter
                 End small = rank < ends.Length ? ends[rank] : null, large = rank + 1 < ends.Length ? ends[rank + 1] : null;
                 bool both = small != null && large != null && small.Here && large.Here && drawn < Most;
                 wedge.Alpha = Mathf.MoveTowards(wedge.Alpha, both ? 1 : 0, GraphTime.Delta * FadeSpeed);
-                there = small != null && large != null ? wedge.Alpha * Mathf.Min(small.Alpha, large.Alpha) : 0;
-                bool shown = there > 0.01f && drawn < Most && Lay(wedge, large, small, ends, ref moved);
-                if (shown) drawn++;
-                if (wedge.Label.Hidden != !(shown && wedge.Said && there > 0.6f))
-                {
-                    wedge.Label.Hidden = !wedge.Label.Hidden;
-                    moved = true;
-                }
+                wedge.There = there = small != null && large != null ? wedge.Alpha * Mathf.Min(small.Alpha, large.Alpha) : 0;
+                wedge.Laid = there > 0.01f && drawn < Most && Lay(wedge, large, small);
+                if (!wedge.Laid) continue;
+                drawn++;
+                Seen = Mathf.Max(Seen, there);
             }
 
             under.Write();
@@ -205,7 +239,8 @@ namespace Why.Matter
             float beat = (float)(FlowClock.Seconds % CountSeconds);
             glass.SetFloat(BeatId, beat);
             lines.SetFloat(BeatId, beat);
-            if (moved) ctx.Labels.MarkDirty();
+            if (Say(ctx, ends, glare)) ctx.Labels.MarkDirty();
+            covers.Clear();
         }
 
         Vector2 Screen(Vector3 w, out float depth)
@@ -218,8 +253,10 @@ namespace Why.Matter
         /// <summary>The place in the world of a point of the screen, so far along the wedge.</summary>
         Vector3 World(Vector2 s, float along) => cam.ScreenToWorldPoint(new Vector3(s.x, s.y, Mathf.Lerp(depthFrom, depthTo, along)));
 
-        bool Lay(Wedge wedge, End large, End small, End[] ends, ref bool moved)
+        bool Lay(Wedge wedge, End large, End small)
         {
+            left = wedge.Left;
+            right = wedge.Right;
             Vector2 apex = Screen(large.Diamond, out depthFrom), middle = Screen(small.Centre, out depthTo), home = Screen(large.Centre, out float depthHome);
             if (depthFrom <= 0 || depthTo <= 0 || depthHome <= 0) return false;
             Vector2 axis = middle - apex;
@@ -273,12 +310,13 @@ namespace Why.Matter
                 to = 0.7f;
             }
 
+            wedge.From = from;
+            wedge.To = to;
+            wedge.Near = Mathf.Min(depthFrom, depthTo);
             Glaze();
             Edges();
-            Ribs(wedge.Ribs, from, to);
+            Ribs(wedge, from, to);
             Diamond(apex);
-            Discs(ends);
-            Words(wedge, from, to, ref moved);
             return true;
         }
 
@@ -367,10 +405,12 @@ namespace Why.Matter
         }
 
         /// <summary>The ribs: so far apart that each is as much larger than the one before as the last was.</summary>
-        void Ribs(int ribs, float from, float to)
+        void Ribs(Wedge wedge, float from, float to)
         {
             // the span they stand in: they grow with their distance from the spot, so their places grow by a factor
             float a = Mathf.Max(from, 0.34f * to), b = to;
+            int ribs = wedge.Ribs;
+            wedge.Planks = 0;
             for (int k = 0; k < ribs; k++)
             {
                 float s = a * Mathf.Pow(b / a, (k + 0.5f) / ribs);
@@ -383,6 +423,11 @@ namespace Why.Matter
                 // a plank with pointed ends that stand out past the edges, bent a little to the picture it leads to
                 float thick = Mathf.Min((3f + 1.8f * k) * px, 0.2f * width), over2 = (7 + 2 * k) * px;
                 Vector2 p = l - across * over2, q = r + across * over2, m = 0.5f * (l + r) + along * thick, n = 0.5f * (l + r) - along * thick;
+                int corner = 4 * wedge.Planks++;
+                wedge.Plank[corner] = p;
+                wedge.Plank[corner + 1] = m;
+                wedge.Plank[corner + 2] = q;
+                wedge.Plank[corner + 3] = n;
                 Color tone = Color.Lerp(Red, Hot, 0.5f);
                 Face(this.over, p, m, n, s, s, s, tone, 0.95f, 1, Rib, k, ribs);
                 Face(this.over, m, q, n, s, s, s, tone, 0.6f, 1, Rib, k, ribs);
@@ -416,6 +461,8 @@ namespace Why.Matter
             Stroke(west, top, 0, 0, 0.8f * px, Hot, 1.4f);
         }
 
+        // ------------------------------------------------------------------ the counts
+
         /// <summary>What the eye sees of the bodies: no count lies on one.</summary>
         void Discs(End[] ends)
         {
@@ -434,63 +481,181 @@ namespace Why.Matter
 
                 discs.Add((middle, half + Vector2.one * px));
             }
+
+            foreach ((Vector3 centre, float radius) in covers)
+            {
+                Vector2 middle = Screen(centre, out float depth);
+                if (depth <= 0) continue;
+                float reach = ((Vector2)cam.WorldToScreenPoint(centre + cam.transform.right * radius) - middle).magnitude;
+                discs.Add((middle, Vector2.one * (reach + px)));
+            }
         }
 
-        /// <summary>How much of a box of words would lie on bodies.</summary>
-        float Covered(Vector2 at, Vector2 half)
+        /// <summary>
+        /// The counts, each beside its wedge. They give way to every word that stood before them in the last layout (names, dates); where there
+        /// is a choice they take no lesser word's place either. True where one has moved, come or gone.
+        /// </summary>
+        bool Say(GraphContext ctx, End[] ends, Func<Vector2, float> glare)
         {
-            float covered = 0;
-            foreach ((Vector2 middle, Vector2 reach) in discs)
+            Discs(ends);
+            shown.Clear();
+            ctx.Labels.Shown(shown);
+            before.Clear();
+            after.Clear();
+            foreach ((LabelSpec spec, Rect letters, float _) in shown)
+                if (spec.Priority > WordsPriority) before.Add(letters);
+                else if (spec.Priority < WordsPriority) after.Add(letters);
+
+            bool moved = false;
+            float ui = Mathf.Max(LabelSystem.UiScale, 0.1f);
+            foreach (Wedge wedge in wedges)
             {
-                // the body as the ellipse it looks like
-                float x = Mathf.Max(0, Mathf.Abs(at.x - middle.x) - half.x) / reach.x, y = Mathf.Max(0, Mathf.Abs(at.y - middle.y) - half.y) / reach.y;
-                covered += Mathf.Max(0, 1 - Mathf.Sqrt(x * x + y * y));
+                if (wedge == null) continue;
+                bool may = wedge.Laid && wedge.Said && wedge.There > 0.6f;
+                Vector2 at = default;
+                bool found = may && Room(ctx.Labels, wedge, ui, glare, out at);
+                LabelSpec label = wedge.Label;
+                if (label.Hidden == found)
+                {
+                    label.Hidden = !found;
+                    moved = true;
+                }
+
+                if (!found) continue;
+                float width = (label.Width > 0 ? label.Width : 0.55f * WordsPx * label.Text.Length) * ui, high = LineEm * WordsPx * ui;
+                before.Add(new Rect(at.x - 0.5f * width, at.y - 0.5f * high, width, high)); // the next count keeps off this one
+                if (!moved && ((Vector2)cam.WorldToScreenPoint(label.Data) - at).sqrMagnitude <= 4) continue;
+                // well before the bodies, so that none of them hides a word
+                label.Data = cam.ScreenToWorldPoint(new Vector3(at.x, at.y, wedge.Near * Forward));
+                moved = true;
             }
 
-            return covered;
+            return moved;
         }
 
-        /// <summary>The count stands beside the middle rib: above the wedge where there is room, else below it, else farther out.</summary>
-        void Words(Wedge wedge, float from, float to, ref bool moved)
+        /// <summary>Looks for the place of a count: beside its wedge on the darker side first, as near its middle rib and its edge as is free.</summary>
+        bool Room(LabelSystem labels, Wedge wedge, float ui, Func<Vector2, float> glare, out Vector2 at)
         {
-            float a = Mathf.Max(from, 0.34f * to), s = a * Mathf.Pow(to / a, 0.5f);
-            Vector2 l = At(left, s), r = At(right, s), upper = l.y > r.y ? l : r, lower = l.y > r.y ? r : l;
-            Vector2 way = (upper - lower).sqrMagnitude > 0 ? (upper - lower).normalized : Vector2.up;
-            float ui = Mathf.Max(LabelSystem.UiScale, 0.1f);
+            at = default;
             LabelSpec label = wedge.Label;
-            Vector2 half = new Vector2(0.5f * label.Width * ui, 0.65f * WordsPx * ui);
+            float width = (label.Width > 0 ? label.Width : 0.55f * WordsPx * label.Text.Length) * ui;
+            Vector2 half = new Vector2(0.5f * width, 0.5f * LineEm * WordsPx * ui);
+            float gap = GapEm * WordsPx * ui;
+            float a = Mathf.Max(wedge.From, 0.34f * wedge.To), middle = a * Mathf.Sqrt(wedge.To / a);
 
-            Vector2 at = default, offset = default;
-            TextAlignmentOptions align = TextAlignmentOptions.Center;
+            // the darker of the two sides of its middle, and it stays that while the two are much alike
+            float first = Behind(glare, Beside(wedge, 0, middle, half, gap), half), second = Behind(glare, Beside(wedge, 1, middle, half, gap), half);
+            if (wedge.Choice < 0) wedge.Dark = first <= second ? 0 : 1;
+            else if (Mathf.Abs(first - second) > 0.12f) wedge.Dark = first < second ? 0 : 1;
+
             float best = float.MaxValue;
-            for (int i = 0; i < 6; i++)
+            int chosen = -1;
+            for (int side = 0; side < 2; side++)
+            for (int far = 0; far < Farther.Length; far++)
+            for (int k = 0; k <= AlongAt.Length; k++)
             {
-                bool below = (i & 1) != 0;
-                Vector2 w = below ? -way : way, p = (below ? lower : upper) + w * ((13 + 22 * (i / 2)) * px);
-                TextAlignmentOptions side = w.x > 0.35f ? TextAlignmentOptions.Left : w.x < -0.35f ? TextAlignmentOptions.Right : TextAlignmentOptions.Center;
-                Vector2 off = new Vector2(0, side == TextAlignmentOptions.Center ? 0.5f * WordsPx * Mathf.Sign(w.y) : 0.25f * w.y * WordsPx);
-                Vector2 middle = p + off * ui + new Vector2(side == TextAlignmentOptions.Left ? half.x : side == TextAlignmentOptions.Right ? -half.x : 0, 0);
-                float cost = 3 * Covered(middle, half) + 0.05f * i;
+                int key = 100 * side + 10 * far + k;
+                float s = k == 0 ? middle : Mathf.Lerp(wedge.From, wedge.To, AlongAt[k - 1]);
+                Vector2 centre = Beside(wedge, side, s, half, gap + Farther[far] * px);
+                float cost = (side == wedge.Dark ? 0 : 100) + 8 * far + k - (key == wedge.Choice ? 12 : 0);
+                if (cost >= best) continue;
+                Rect box = new Rect(centre - half, 2 * half);
+                if (!Free(labels, box, 0.9f * gap)) continue;
+                foreach (Rect lesser in after)
+                    if (lesser.Overlaps(box))
+                    {
+                        cost += 40;
+                        break;
+                    }
+
                 if (cost >= best) continue;
                 best = cost;
-                (at, offset, align) = (p, off, side);
-                if (cost <= 0.05f * i) break;
+                chosen = key;
+                at = centre;
             }
 
-            // well before the bodies, so that none of them hides a word
-            Vector3 world = cam.ScreenToWorldPoint(new Vector3(at.x, at.y, Mathf.Min(depthFrom, depthTo) * Forward));
-            if (label.Hidden || (Screen(label.Data, out float _) - at).sqrMagnitude > 4 || label.Align != align)
+            if (chosen >= 0) wedge.Choice = chosen;
+            return chosen >= 0;
+        }
+
+        /// <summary>The middle of a box of words that stands off one edge of a wedge (0 its one, 1 its other) at a place along it, clear of
+        /// that edge by <paramref name="off"/> pixels.</summary>
+        static Vector2 Beside(Wedge wedge, int side, float s, Vector2 half, float off)
+        {
+            Vector2 l = At(wedge.Left, s), r = At(wedge.Right, s), edge = side == 0 ? l : r, out1 = edge - 0.5f * (l + r);
+            if (out1.sqrMagnitude < 1e-4f)
             {
-                moved |= !label.Hidden || there > 0.6f;
-                if (label.Align != align) label.TextVersion++; // a label on screen is set again only when its text is new
-                label.Align = align;
-                label.Data = world;
-                label.PixelOffset = offset;
-                // where a name has the place: the other side of the wedge, or farther out
-                Vector2 other = (lower - way * (13 * px) - at) / ui;
-                label.Fallbacks[0] = offset + other + new Vector2(0, -0.6f * WordsPx);
-                label.Fallbacks[1] = offset + way * 26;
+                Vector2 along = At(wedge.Left, s + 0.05f) - At(wedge.Left, s - 0.05f);
+                out1 = new Vector2(-along.y, along.x) * (side == 0 ? 1 : -1);
             }
+
+            out1.Normalize();
+            return edge + out1 * (off + Mathf.Abs(out1.x) * half.x + Mathf.Abs(out1.y) * half.y);
+        }
+
+        /// <summary>How bright the picture is behind a box of words.</summary>
+        static float Behind(Func<Vector2, float> glare, Vector2 at, Vector2 half) =>
+            glare == null ? 0 : glare(at - new Vector2(0.8f * half.x, 0)) + glare(at) + glare(at + new Vector2(0.8f * half.x, 0));
+
+        /// <summary>True where a box of words lies wholly on the screen and clear of the panels, the bodies, the words and every wedge and rib.</summary>
+        bool Free(LabelSystem labels, Rect box, float gap)
+        {
+            if (box.xMin < gap || box.yMin < gap || box.xMax > cam.pixelWidth - gap || box.yMax > cam.pixelHeight - gap || labels.UnderHud(box)) return false;
+            Rect wide = Rect.MinMaxRect(box.xMin - gap, box.yMin - gap, box.xMax + gap, box.yMax + gap);
+            foreach ((Vector2 middle, Vector2 reach) in discs)
+            {
+                // the nearest point of the box, on the body as the ellipse it looks like
+                float x = (Mathf.Clamp(middle.x, wide.xMin, wide.xMax) - middle.x) / reach.x, y = (Mathf.Clamp(middle.y, wide.yMin, wide.yMax) - middle.y) / reach.y;
+                if (x * x + y * y < 1) return false;
+            }
+
+            foreach (Rect word in before)
+                if (word.Overlaps(wide)) return false;
+
+            Vector2 centre = box.center;
+            foreach (Wedge other in wedges)
+            {
+                if (other == null || !other.Laid) continue;
+                for (int i = 0; i < Steps; i++)
+                    if (Meets(other.Left[i], other.Left[i + 1], wide) || Meets(other.Right[i], other.Right[i + 1], wide) ||
+                        Within(centre, other.Left[i], other.Left[i + 1], other.Right[i + 1], other.Right[i])) return false;
+                for (int k = 0; k < other.Planks; k++)
+                {
+                    Vector2 p = other.Plank[4 * k], m = other.Plank[4 * k + 1], q = other.Plank[4 * k + 2], n = other.Plank[4 * k + 3];
+                    if (Meets(p, m, wide) || Meets(m, q, wide) || Meets(q, n, wide) || Meets(n, p, wide) || Within(centre, p, m, q, n)) return false;
+                }
+            }
+
+            return true;
+        }
+
+        /// <summary>True when the segment from a to b meets a rect.</summary>
+        static bool Meets(Vector2 a, Vector2 b, Rect r)
+        {
+            float t0 = 0, t1 = 1;
+            Vector2 d = b - a;
+            for (int axis = 0; axis < 2; axis++)
+            {
+                float low = r.min[axis] - a[axis], high = r.max[axis] - a[axis];
+                if (Mathf.Abs(d[axis]) < 1e-5f)
+                {
+                    if (low > 0 || high < 0) return false;
+                    continue;
+                }
+
+                float u = low / d[axis], v = high / d[axis];
+                t0 = Mathf.Max(t0, Mathf.Min(u, v));
+                t1 = Mathf.Min(t1, Mathf.Max(u, v));
+            }
+
+            return t0 <= t1;
+        }
+
+        /// <summary>True when a point lies inside a four-cornered shape that does not cross itself.</summary>
+        static bool Within(Vector2 p, Vector2 a, Vector2 b, Vector2 c, Vector2 d)
+        {
+            bool Crosses(Vector2 from, Vector2 to) => from.y > p.y != to.y > p.y && p.x < from.x + (to.x - from.x) * (p.y - from.y) / (to.y - from.y);
+            return Crosses(a, b) ^ Crosses(b, c) ^ Crosses(c, d) ^ Crosses(d, a);
         }
     }
 }

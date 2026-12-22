@@ -97,7 +97,7 @@ namespace Why.Matter
             new Spot("earth", Look.Sun, 90, 20),
             new Spot("earth", Look.YoungEarth, 86, 22, 16),
             new Spot("earth", Look.Country, 80, 46),
-            new Spot("earth", Look.Village, 72, 38),
+            new Spot("earth", Look.Village, 66, 38),
             new Spot("earth", Look.FirstEarth, 20, 22, 16, 4.508e9),
             new Spot("earth", Look.Moon, 30, 12),
         };
@@ -114,9 +114,9 @@ namespace Why.Matter
                 return tall
                     ? (Box(0.01f, 0.20f, 0.99f, 0.88f), new[] { Box(0.55f, 0.79f, 1, 0.86f) })
                     : (Box(0.02f, 0.14f, 0.98f, 0.91f), new[] { Box(0, 0.59f, 0.20f, 0.80f), Box(0.20f, 0.72f, 0.45f, 0.80f), Box(0, 0.84f, 0.30f, 1) });
-            return tall
-                ? (Box(0.01f, 0.20f, 0.99f, 0.88f), Array.Empty<Rect>())
-                : (Box(0.02f, 0.14f, 0.98f, 0.91f), new[] { Box(0, 0.84f, 0.30f, 1), Box(0.76f, 0.91f, 1, 1) });
+            if (tall) return (Box(0.01f, 0.20f, 0.99f, 0.88f), Array.Empty<Rect>());
+            // the village's blade runs low under our line on a wide screen: it may stand nearly down to the bar of time
+            return (Box(0.02f, view == "earth" ? 0.12f : 0.14f, 0.98f, 0.91f), new[] { Box(0, 0.84f, 0.30f, 1), Box(0.76f, 0.91f, 1, 1) });
         }
 
         /// <summary>Where the Earth of this view stands, and its radius (world units): what falls on it ends there. False where none stands.</summary>
@@ -174,6 +174,17 @@ namespace Why.Matter
 
             return views.ToArray();
         }
+
+        /// <summary>True where a view shows bodies, and so the wedges between them.</summary>
+        public static bool HasWedges(string view)
+        {
+            foreach (Spot spot in Spots)
+                if (spot.View == view) return true;
+            return false;
+        }
+
+        /// <summary>How much of a wedge is on the screen now (0 to 1).</summary>
+        public static float Wedged => current != null ? current.wedges.Seen : 0;
 
         /// <summary>True where a view shows a body as large as a blade: the blade's name then stands by the body.</summary>
         public static bool HasBody(string view, string blade)
@@ -305,6 +316,8 @@ namespace Why.Matter
         readonly List<Body> bodies = new List<Body>();
         readonly SpaceWedges wedges = new SpaceWedges();
         readonly SpaceWedges.End[] ends = new SpaceWedges.End[ExpansionGridLayer.Most];
+        readonly float[] carried = new float[ExpansionGridLayer.Most];
+        Func<Vector2, float> glare;
 
         /// <summary>Where along their blades the bodies of a view stand, by look, for a screen (NaN: its blade is not in the picture).</summary>
         readonly Dictionary<(string, int, int), float[]> chains = new Dictionary<(string, int, int), float[]>();
@@ -434,6 +447,8 @@ namespace Why.Matter
             for (int i = 0; i < ends.Length; i++) ends[i] = new SpaceWedges.End();
             MoteMaterials.SetTips(tips, 0);
             Frontier.FrontierShots.Setting("wedge", Frame);
+            GraphRoot root = GraphRoot.Instance;
+            glare = at => ExpansionGridLayer.Current != null && root.Rig != null ? ExpansionGridLayer.Current.Glare(root.Rig.Cam, at) : 0;
             current = this;
         }
 
@@ -834,7 +849,7 @@ namespace Why.Matter
 
             MoteMaterials.SetTips(tips, count);
             Ends(rig);
-            wedges.Tick(ctx, rig, ends);
+            wedges.Tick(ctx, rig, ends, glare);
             Names(ctx, rig, moved);
             names.Tick(ctx, rig);
         }
@@ -849,9 +864,18 @@ namespace Why.Matter
             }
 
             Vector3 eye = rig.Cam.transform.position, right = rig.Cam.transform.right, up = rig.Cam.transform.up;
+            Array.Clear(carried, 0, carried.Length);
             foreach (Body body in bodies)
             {
-                if (body.Look is Look.Moon or Look.FirstEarth || body.Alpha <= 0 || body.Rank >= ends.Length) continue;
+                if (body.Alpha <= 0 || body.Rank >= ends.Length) continue;
+                carried[body.Rank] = Mathf.Max(carried[body.Rank], body.Alpha);
+                if (body.Look is Look.Moon or Look.FirstEarth)
+                {
+                    // they end no wedge, but no word lies on them
+                    wedges.Covers(body.Place.position, body.Drawn * Edge(body.Look));
+                    continue;
+                }
+
                 SpaceWedges.End end = ends[body.Rank];
                 // of the Earths only one is there at a time; one that goes does not push away one that stands
                 if (end.Here && !body.Now.HasValue) continue;
@@ -862,6 +886,8 @@ namespace Why.Matter
                 end.U = body.U;
                 end.Size = body.Shell.Size;
                 end.Centre = body.Place.position;
+                // the stars stand up out of their plane: a ball as high as they reach
+                if (body.Look == Look.Stars) wedges.Covers(end.Centre, 1.0f * body.Drawn);
                 float edge = Edge(body.Look), r = body.Drawn;
                 if (Flat(body.Look))
                 {
@@ -884,6 +910,8 @@ namespace Why.Matter
                     }
                 }
             }
+
+            if (ExpansionGridLayer.Current != null) ExpansionGridLayer.Current.Carry(carried);
         }
 
         /// <summary>The arrow of the tour says the name of what it points at: the body does not say it again.</summary>

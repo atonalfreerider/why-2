@@ -51,6 +51,8 @@ Shader "Why/SpaceBlade"
     // how far each blade has peeled off our line (0 to 1, from the smallest)
     #define WHY_BLADES 16
     float _WhySpaceOpen[WHY_BLADES];
+    // the share of its light each has: less for a bare one beside those that carry a body (ExpansionGridLayer)
+    float _WhySpaceLit[WHY_BLADES];
 
     #define SPAN _WhySpaceFade.w
     #define ROWS 3.0            // facets from the rim of a blade down to its foot (BladeForm.Rows)
@@ -69,7 +71,7 @@ Shader "Why/SpaceBlade"
     struct Varyings
     {
         float4 posCS : SV_POSITION;
-        float4 a : TEXCOORD0;      // e-folds since birth, row, how much of it there is, -
+        float4 a : TEXCOORD0;      // e-folds since birth, row, how much of it there is, share of its light
         float4 b : TEXCOORD1;      // -, side (px), half width (px), how it stands to what is pointed at
         nointerpolation float4 c : TEXCOORD2;   // its size, the facet's own number, how far the running light is past it
         float3 way : TEXCOORD3;    // along the path (units from the focus); while the graph grows: units behind the edge of the growing blade; strength of a line
@@ -174,7 +176,7 @@ Shader "Why/SpaceBlade"
         // the light that runs along time goes from facet to facet: one takes it for all its corners (the first vertex speaks for the triangle)
         float past = _Run.x - path;
         o.posCS = c;
-        o.a = float4(swing, row, there, 0);
+        o.a = float4(swing, row, there, _WhySpaceLit[rank]);
         o.c = float4(size, fmod(v.p.w - 2.0 * floor(_Cells.w) + 256.0, 128.0), _Run.z * (past > 0 ? exp(-past / _Run.y) : exp(-past * past / (_Run.w * _Run.w))), 0);
         o.at = w;
         return o;
@@ -240,7 +242,7 @@ Shader "Why/SpaceBlade"
                     float strong = i.way.z * smoothstep(0.0, 0.9, i.a.x);
                     float edge = line2 * strong * stands * _Gain.y * calm * (1.0 - 0.4 * _Quiet);
                     float3 glowing = max(WhyFacetLight(_Color.rgb, 0.0, edge, lit) - 0.006, 0.0);
-                    return half4(glowing * _Alpha + lead * line2 * _Color.rgb, 0);
+                    return half4((glowing * _Alpha + lead * line2 * _Color.rgb) * i.a.w, 0);
                 }
 
                 // flat: one tone for the whole facet, by the light it turns to
@@ -254,7 +256,7 @@ Shader "Why/SpaceBlade"
                 float edge = WhyFacetEdge(i.corner, float3(0, 0, 0), 1.0, 0.07 * calm) + lead * fall;
                 float3 rgb = WhyFacetLight(_Color.rgb, tone * fall * calm * stands, edge * stands, lit * 0.7);
                 float solid = whole * smoothstep(0.0, 0.35, there) * smoothstep(0.0, 0.2, _Alpha);
-                return half4(rgb * there * whole * _Alpha + _Ground.rgb * solid, solid);
+                return half4(rgb * there * whole * _Alpha * i.a.w + _Ground.rgb * solid, solid);
             }
             ENDHLSL
         }

@@ -105,7 +105,7 @@ namespace Why.Matter
 
         static readonly int ProbeId = Shader.PropertyToID("_Probe"), BranchId = Shader.PropertyToID("_WhySpaceBranch"), FadeId = Shader.PropertyToID("_WhySpaceFade"), QuietId = Shader.PropertyToID("_Quiet"),
             CellsId = Shader.PropertyToID("_Cells"), RunId = Shader.PropertyToID("_Run"), HoverId = Shader.PropertyToID("_Hover"),
-            OpenId = Shader.PropertyToID("_WhySpaceOpen");
+            OpenId = Shader.PropertyToID("_WhySpaceOpen"), LitId = Shader.PropertyToID("_WhySpaceLit");
 
         Vertex[] shellVertices, rimVertices;
         int[] shellIndices, rimIndices;
@@ -131,6 +131,13 @@ namespace Why.Matter
         readonly float[] open = new float[Most];
         float peel;
         bool pushOpen = true;
+
+        /// <summary>The share of its light each blade has, and whether it was ever handed to the shader.</summary>
+        readonly float[] light = new float[Most];
+        bool lit;
+
+        /// <summary>A blade without a body has this share of the light of one with a body; so fast (a second) it goes from one to the other.</summary>
+        const float Bare = 1f / 3, LightSpeed = 1.5f;
 
         /// <summary>A shot list's <c>space=0</c> leaves the blades out, to see what they cost; its <c>flow=SECONDS</c> has stopped the clock.</summary>
         static bool left, stopped;
@@ -286,6 +293,8 @@ namespace Why.Matter
             shellIndices = rimIndices = null;
             Current = this;
             Peel(0);
+            for (int rank = 0; rank < light.Length; rank++) light[rank] = 1;
+            Shader.SetGlobalFloatArray(LitId, light);
             SmokeChecks.Register(SmokeCheck, Check);
             SmokeChecks.Register(LawCheck, SameLaw);
             SmokeChecks.Register(SightCheck, SameSight);
@@ -368,6 +377,31 @@ namespace Why.Matter
 
         /// <summary>How far the blade of a rank has peeled off (0 to 1).</summary>
         public float Open(int rank) => open[rank];
+
+        /// <summary>
+        /// Blades that carry a body are the story beside those that do not: <paramref name="carried"/> says for each rank how much of a body stands on it.
+        /// Where no body stands anywhere, every blade keeps its full light.
+        /// </summary>
+        public void Carry(float[] carried)
+        {
+            float any = 0;
+            foreach (float body in carried) any = Mathf.Max(any, body);
+            bool moved = false;
+            for (int rank = 0; rank < light.Length; rank++)
+            {
+                float target = Mathf.Lerp(1, Mathf.Lerp(Bare, 1, rank < carried.Length ? carried[rank] : 0), any);
+                float next = lit ? Mathf.MoveTowards(light[rank], target, GraphTime.Delta * LightSpeed) : target;
+                moved |= next != light[rank];
+                light[rank] = next;
+            }
+
+            lit = true;
+            if (moved) Shader.SetGlobalFloatArray(LitId, light);
+        }
+
+        /// <summary>How bright the blades are behind a point of the screen: 0 in the dark between them, most beside a rim.</summary>
+        public float Glare(Camera cam, Vector2 screen) =>
+            sight != null && shown > 0 && sight.Look(cam, screen, out SpaceSight.Hit hit) ? shown * hit.There * light[hit.Shell] * (hit.Angle < 0.35f ? 1 : 0.5f) : 0;
 
         // ------------------------------------------------------------------ every frame
 

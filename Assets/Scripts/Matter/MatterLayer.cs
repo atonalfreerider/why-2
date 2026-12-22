@@ -143,7 +143,7 @@ namespace Why.Matter
         readonly List<Stream> streams = new List<Stream>();
         LineMeshBuilder lines, burst, ticks, strands, falls, bend;
         Material lineMat, burstMat, tickMat, strandMat, fallMat, bendMat;
-        float emphasis = -1, onTheClock = -1, fall = 1, told = 1;
+        float emphasis = -1, onTheClock = -1, fall = 1, told = 1, way = -1;
         bool fallHidden;
         ViewWatch watch;
         int law = -1;
@@ -713,10 +713,14 @@ namespace Why.Matter
             if (root != null && root.CurrentPreset != null) target = root.CurrentPreset.MatterEmphasis;
             if (Layout != null && Highlighter.IsHighlighted(Layout.AllIds)) target = 1f;
             float next = emphasis < 0 ? target : Mathf.MoveTowards(emphasis, target, GraphTime.Delta * EmphasisSpeed);
+            // where wedges stand they carry the way from the galaxy to the Sun and the Earth, and its strand would join nothing: it is away
+            // there, and on the way to there and back for as long as a wedge is seen
+            float joins = MatterBodiesLayer.HasWedges(likes) ? 0 : 1 - MatterBodiesLayer.Wedged;
+            joins = way < 0 ? joins : Mathf.MoveTowards(way, joins, GraphTime.Delta * EmphasisSpeed);
             foreach (Stream stream in streams)
             {
                 if (stream.Renderer == null) continue;
-                float runs = Mathf.MoveTowards(stream.Shown, stream.View == likes && !fallHidden && !GraphReveal.On ? Mathf.InverseLerp(StrandsFrom, 1f, next) : 0, GraphTime.Delta * EmphasisSpeed);
+                float runs = Mathf.MoveTowards(stream.Shown, stream.View == likes && !fallHidden && !GraphReveal.On ? Mathf.InverseLerp(StrandsFrom, 1f, next) * joins : 0, GraphTime.Delta * EmphasisSpeed);
                 if (runs == stream.Shown) continue;
                 stream.Shown = runs;
                 stream.Renderer.enabled = runs > 0;
@@ -725,7 +729,8 @@ namespace Why.Matter
 
             float clock = SpaceLaw.Now.OnTheClock, falls = Mathf.MoveTowards(fall, fallHidden ? 0 : 1, GraphTime.Delta * EmphasisSpeed);
             float named = Mathf.MoveTowards(told, GraphReveal.On ? 0 : 1, GraphTime.Delta * EmphasisSpeed);
-            if (Mathf.Abs(next - emphasis) < 1e-3f && clock == onTheClock && falls == fall && named == told) return;
+            if (Mathf.Abs(next - emphasis) < 1e-3f && clock == onTheClock && falls == fall && named == told && joins == way) return;
+            way = joins;
             emphasis = next;
             onTheClock = clock;
             fall = falls;
@@ -737,8 +742,8 @@ namespace Why.Matter
             GraphMaterials.SetAlpha(tickMat, line * told); // the marks of the epochs come with their names, after the opening
             float strand = Mathf.InverseLerp(StrandsFrom, 1f, emphasis);
             GraphMaterials.SetAlpha(strandMat, strand);
-            GraphMaterials.SetAlpha(fallMat, strand * (1 - clock) * fall);
-            GraphMaterials.SetAlpha(bendMat, strand * clock);
+            GraphMaterials.SetAlpha(fallMat, strand * (1 - clock) * fall * way);
+            GraphMaterials.SetAlpha(bendMat, strand * clock * way);
         }
 
         static Color32 Tint(float alpha) => new Color32(255, 255, 255, (byte)Mathf.Clamp(alpha * 255f, 0, 255));

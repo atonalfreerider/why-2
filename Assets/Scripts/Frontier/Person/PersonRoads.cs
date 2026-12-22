@@ -307,6 +307,7 @@ namespace Why.Frontier
                 Vector3 p0 = Table[col], p1 = Table[Columns + col], s0 = Table[2 * Columns + col], s1 = Table[3 * Columns + col];
                 float h = 0.5f * (Table[col].w + Table[Columns + col].w), thick = Table[2 * Columns + col].w, mid = Table[4 * Columns + col].w;
                 Vector3 way = p1 - p0, side = (s0 + s1).normalized, up = Vector3.Cross(way, side).normalized;
+                Vector4 was = Table[4 * Columns + col];
                 for (int k = 0; k < 3; k++)
                 {
                     float[] c = shards[3 * i + k];
@@ -315,6 +316,8 @@ namespace Why.Frontier
                     Quaternion q = Quaternion.AngleAxis(c[5], up) * Quaternion.AngleAxis(c[6], way.normalized);
                     Vector3 half = q * way * (0.5f * (c[1] - c[0])), across = q * side;
                     Put(to, middle - half, middle + half, h * c[3], h * c[4], across, across, thick, 1, Main, Mathf.Min(Far - 0.02f, mid + way.z * (0.5f * (c[0] + c[1]) - 0.5f)));
+                    // pieces of one plate are of one stuff
+                    Table[4 * Columns + to] = new Vector4(was.x, was.y, Table[4 * Columns + to].z, Table[4 * Columns + to].w);
                 }
             }
         }
@@ -327,7 +330,7 @@ namespace Why.Frontier
             new[] { 0.70f, 1.04f, 0.50f, 0.26f, 0.48f, 7f, -9f, 0.008f },
             new[] { 0.10f, 0.74f, -0.50f, 0.50f, 0.26f, 10f, 9f, 0.008f },
             new[] { 0.14f, 1.10f, 0.50f, 0.20f, 0.44f, -12f, -12f, -0.008f },
-            new[] { 0.92f, 1.36f, -0.34f, 0.36f, 0.08f, 20f, 15f, 0.018f }
+            new[] { 0.82f, 1.18f, -0.34f, 0.36f, 0.10f, 18f, 14f, 0.014f }
         };
 
         /// <summary>The place to choose where one road leaves another: a larger plate on the one, turned a little toward both.</summary>

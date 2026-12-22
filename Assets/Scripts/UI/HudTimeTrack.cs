@@ -71,7 +71,7 @@ namespace Why.UI
         static readonly (string name, string view, double from)[] Chapters =
         {
             ("Cosmos", "cosmos", DeepTime.AgeU), ("Earth", "earth", 4.54e9), ("Life", "life", 3.5e9), ("Humans", "hominins", 7e6),
-            ("Civilizations", "civilizations", GraphWarp.BasePath.HandoffYearsAgo), ("Now: the frontier", "frontier", 0)
+            ("Civilizations", "civilizations", GraphWarp.BasePath.HandoffYearsAgo), ("The present", "frontier", 0)
         };
 
         const int NowChapter = 5;
@@ -98,7 +98,7 @@ namespace Why.UI
             { "modern", ("Modern era", 250, "the last 250 years") },
             { "smv", ("United States", 76, "since 1950") },
             { "present", ("Lives today", 0, "the last 70 years") },
-            { "frontier", ("The frontier", 0, "everyone alive today") },
+            { "frontier", ("The present", 0, "everyone alive today") },
         };
 
         /// <summary>Where the tiers begin: life with the last common ancestor, humans with Homo sapiens (life_clades.json).</summary>

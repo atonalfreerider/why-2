@@ -1,0 +1,98 @@
+{
+ "better": 22,
+ "of": 40,
+ "steps": [
+  {
+   "without": [
+    "mobile"
+   ],
+   "gain": 0.5442461106418883,
+   "low": 0.19273702259406683,
+   "high": 0.8957551986897099
+  },
+  {
+   "without": [
+    "mobile",
+    "tv"
+   ],
+   "gain": 0.452074683092063,
+   "low": 0.016194938277169668,
+   "high": 0.8879544279069563
+  },
+  {
+   "without": [
+    "mobile",
+    "tv",
+    "colour_tv"
+   ],
+   "gain": 0.3449023010349328,
+   "low": -0.1263576945399415,
+   "high": 0.8161622966098071
+  },
+  {
+   "without": [
+    "mobile",
+    "tv",
+    "colour_tv",
+    "landline"
+   ],
+   "gain": 0.2140076434005156,
+   "low": -0.3196891692524195,
+   "high": 0.7477044560534507
+  },
+  {
+   "without": [
+    "mobile",
+    "tv",
+    "colour_tv",
+    "landline",
+    "dialup"
+   ],
+   "gain": 0.13118992952217967,
+   "low": -0.41876173082893764,
+   "high": 0.681141589873297
+  },
+  {
+   "without": [
+    "mobile",
+    "tv",
+    "colour_tv",
+    "landline",
+    "dialup",
+    "facebook"
+   ],
+   "gain": 0.06489171695173157,
+   "low": -0.3842650006457436,
+   "high": 0.5140484345492067
+  },
+  {
+   "without": [
+    "mobile",
+    "tv",
+    "colour_tv",
+    "landline",
+    "dialup",
+    "facebook",
+    "twitter"
+   ],
+   "gain": -0.0027466130122499877,
+   "low": -0.3764075385428163,
+   "high": 0.3709143125183163
+  },
+  {
+   "without": [
+    "mobile",
+    "tv",
+    "colour_tv",
+    "landline",
+    "dialup",
+    "facebook",
+    "twitter",
+    "stove"
+   ],
+   "gain": -0.06632813236597812,
+   "low": -0.5205162213231447,
+   "high": 0.38785995659118844
+  }
+ ]
+}

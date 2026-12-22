@@ -1,0 +1,112 @@
+{
+ "erode, state": {
+  "all": {
+   "gain": 1.1746831064209484,
+   "low": -0.38346803977795285,
+   "high": 2.73283425261985,
+   "trials": 10490,
+   "stretches": 5,
+   "years": 75
+  },
+  "two": [
+   "CHN",
+   "KOR"
+  ],
+  "without": {
+   "gain": -0.07112647230353986,
+   "low": -1.0492628892684883,
+   "high": 0.9070099446614086,
+   "trials": 9778,
+   "stretches": 5,
+   "years": 75
+  }
+ },
+ "erode, land": {
+  "all": {
+   "gain": 4.070021976239257,
+   "low": -2.6461016913101476,
+   "high": 10.786145643788661,
+   "trials": 3695,
+   "stretches": 4,
+   "years": 70
+  },
+  "two": [
+   "CHN",
+   "KOR"
+  ],
+  "without": {
+   "gain": 0.3121573652306586,
+   "low": -2.69623506321719,
+   "high": 3.320549793678507,
+   "trials": 2983,
+   "stretches": 4,
+   "years": 70
+  }
+ },
+ "learn, energy": {
+  "all": {
+   "gain": 2.706682637203739,
+   "low": -3.7009973609532083,
+   "high": 9.114362635360687,
+   "trials": 1162,
+   "stretches": 3,
+   "years": 57
+  },
+  "two": [
+   "energy.sun",
+   "energy.wind"
+  ],
+  "without": {
+   "gain": -0.4572574810029151,
+   "low": -1.0095927656986312,
+   "high": 0.09507780369280106,
+   "trials": 834,
+   "stretches": 3,
+   "years": 57
+  }
+ },
+ "replace, energy": {
+  "all": {
+   "gain": 1.626685598309674,
+   "low": -4.0363924199257655,
+   "high": 7.289763616545113,
+   "trials": 1657,
+   "stretches": 3,
+   "years": 57
+  },
+  "two": [
+   "energy.coal",
+   "energy.oil"
+  ],
+  "without": {
+   "gain": -0.037546349861306005,
+   "low": -0.5474919637916005,
+   "high": 0.47239926406898847,
+   "trials": 993,
+   "stretches": 3,
+   "years": 55
+  }
+ },
+ "replace, adopt": {
+  "all": {
+   "gain": 0.6514906949038224,
+   "low": 0.2955282178436594,
+   "high": 1.0074531719639854,
+   "trials": 2192,
+   "stretches": 5,
+   "years": 76
+  },
+  "two": [
+   "adopt.mobile",
+   "adopt.landline"
+  ],
+  "without": {
+   "gain": 0.4207592883211375,
+   "low": 0.0010542414078731355,
+   "high": 0.8404643352344019,
+   "trials": 1918,
+   "stretches": 4,
+   "years": 74
+  }
+ }
+}

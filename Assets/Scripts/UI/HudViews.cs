@@ -42,7 +42,7 @@ namespace Why.UI
         {
             public TextMeshProUGUI Head;
 
-            /// <summary>On a wide screen it stands beside the group before it.</summary>
+            /// <summary>Where both fit into one row it stands beside the group before it.</summary>
             public bool Beside;
 
             public readonly List<Tile> Tiles = new List<Tile>();
@@ -230,9 +230,9 @@ namespace Why.UI
             {
                 // the groups that share this row, and how wide a picture then is
                 int last = g + 1, tiles = groups[g].Tiles.Count;
-                while (!tall && last < groups.Count && groups[last].Beside) tiles += groups[last++].Tiles.Count;
+                while (!tall && last < groups.Count && groups[last].Beside && tiles + groups[last].Tiles.Count <= Fit(inner, last - g)) tiles += groups[last++].Tiles.Count;
                 float gaps = (last - g - 1) * (Apart - Between);
-                int columns = tall ? 2 : Mathf.Max(1, Mathf.Min(tiles, Mathf.FloorToInt((inner - gaps + Between) / (190 + Between))));
+                int columns = tall ? 2 : Mathf.Max(1, Mathf.Min(tiles, Fit(inner, last - g - 1)));
                 float width = Mathf.Min((inner - gaps + Between) / columns - Between, Widest), high = width * 9 / 16, step = high + NameHeight + AsksHeight + 12, x = side;
                 int at = 0;
                 for (; g < last; g++)
@@ -266,6 +266,9 @@ namespace Why.UI
             content.sizeDelta = new Vector2(0, y);
             content.anchoredPosition = Vector2.zero;
         }
+
+        /// <summary>How many pictures a row holds that is parted this many times into groups.</summary>
+        static int Fit(float inner, int parted) => Mathf.FloorToInt((inner - parted * (Apart - Between) + Between) / (190 + Between));
 
         static void Place(Tile t, float x, float y, float width, float high)
         {

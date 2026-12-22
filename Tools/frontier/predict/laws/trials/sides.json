@@ -1,0 +1,117 @@
+{
+ "rising": {
+  "gain": 0.48732090521340643,
+  "low": -0.08349067886642036,
+  "high": 1.0581324892932331,
+  "trials": 1593,
+  "stretches": 4,
+  "years": 74,
+  "things": 35
+ },
+ "not rising": {
+  "gain": 1.195682095726125,
+  "low": 0.10833859510099542,
+  "high": 2.2830255963512545,
+  "trials": 599,
+  "stretches": 3,
+  "years": 57,
+  "things": 18
+ },
+ "promised to win": {
+  "gain": 0.32372968156092474,
+  "low": -0.3704080767477381,
+  "high": 1.0178674398695877,
+  "trials": 1325,
+  "stretches": 4,
+  "years": 74,
+  "things": 28
+ },
+ "promised to lose": {
+  "gain": 1.2969215623249486,
+  "low": 0.9476809085784996,
+  "high": 1.6461622160713976,
+  "trials": 867,
+  "stretches": 5,
+  "years": 76,
+  "things": 26
+ },
+ "fixed lines, 5 years, cases": 3398,
+ "fixed lines came higher, 5 years": 73.48440258975867,
+ "homes, 5 years, cases": 145,
+ "homes came higher, 5 years": 80.6896551724138,
+ "fixed lines, 10 years, cases": 2792,
+ "fixed lines came higher, 10 years": 71.70487106017191,
+ "homes, 10 years, cases": 102,
+ "homes came higher, 10 years": 78.43137254901961,
+ "landline 2000, 20 years": {
+  "cases": 151,
+  "separate": 7.55,
+  "things": [
+   "adopt.landline",
+   "adopt.car",
+   "adopt.radio",
+   "adopt.tv",
+   "adopt.colour_tv",
+   "adopt.cable_tv",
+   "adopt.stove"
+  ],
+  "speaks": false
+ },
+ "landline 2000, 20 years, cases": 7.55,
+ "chips 1980, 25 years": {
+  "cases": 120,
+  "separate": 4.8,
+  "things": [
+   "tech_more.cows",
+   "tech_more.wheat_land",
+   "tech_more.magnesium",
+   "tech_more.sugar"
+  ],
+  "speaks": false
+ },
+ "chips 1980, 25 years, cases": 4.8,
+ "sun 2010, 15 years": {
+  "cases": 69,
+  "separate": 4.6,
+  "things": [
+   "energy.coal",
+   "energy.oil",
+   "energy.nuclear",
+   "energy.wind",
+   "energy.sun"
+  ],
+  "speaks": false
+ },
+ "sun 2010, 15 years, cases": 4.6,
+ "sun 2015, 10 years": {
+  "cases": 119,
+  "separate": 11.9,
+  "things": [
+   "energy.coal",
+   "energy.oil",
+   "energy.nuclear",
+   "energy.wind",
+   "energy.sun"
+  ],
+  "speaks": true
+ },
+ "sun 2015, 10 years, cases": 11.9,
+ "landline 2000": {
+  "now": 94.60000000000001,
+  "law_at_its_word": {
+   "10": 78.73067773637695,
+   "20": 78.73067773637695
+  },
+  "say_of_the_law": 0.044596958096121325,
+  "new_engine": 96.94046324374297,
+  "said_to_lose": 51,
+  "lost": 2,
+  "lost_a_tenth": 0,
+  "things": [
+   "cb_radio",
+   "radio",
+   "stove",
+   "tv"
+  ]
+ }
+}

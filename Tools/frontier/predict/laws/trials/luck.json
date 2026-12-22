@@ -1,0 +1,63 @@
+{
+ "replace, adopt": {
+  "copies": 99,
+  "range_above_nought": 6,
+  "pass_1_2_3_5": 6,
+  "pass_all": 4
+ },
+ "replace, energy": {
+  "copies": 99,
+  "range_above_nought": 0,
+  "pass_1_2_3_5": 0,
+  "pass_all": 0
+ },
+ "learn, tech": {
+  "copies": 99,
+  "range_above_nought": 11,
+  "pass_1_2_3_5": 11,
+  "pass_all": 3
+ },
+ "learn, energy": {
+  "copies": 99,
+  "range_above_nought": 0,
+  "pass_1_2_3_5": 0,
+  "pass_all": 0
+ },
+ "erode, state": {
+  "copies": 99,
+  "range_above_nought": 0,
+  "pass_1_2_3_5": 0,
+  "pass_all": 0
+ },
+ "erode, land": {
+  "copies": 99,
+  "range_above_nought": 3,
+  "pass_1_2_3_5": 2,
+  "pass_all": 0
+ },
+ "compete, industry": {
+  "copies": 99,
+  "range_above_nought": 2,
+  "pass_1_2_3_5": 2,
+  "pass_all": 2
+ },
+ "ground, energy": {
+  "copies": 99,
+  "range_above_nought": 0,
+  "pass_1_2_3_5": 0,
+  "pass_all": 0
+ },
+ "ground, state": {
+  "copies": 99,
+  "range_above_nought": 12,
+  "pass_1_2_3_5": 12,
+  "pass_all": 4
+ },
+ "ground, land": {
+  "copies": 99,
+  "range_above_nought": 1,
+  "pass_1_2_3_5": 1,
+  "pass_all": 1
+ },
+ "at least one of the ten passes by luck, %": 13.395535517263879
+}

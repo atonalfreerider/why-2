@@ -1,0 +1,41 @@
+{
+ "5": {
+  "cases": 276,
+  "companies": 18,
+  "stayed": 97.46376811594203,
+  "others_stayed": 56.78336980306346,
+  "lead_a_year": {
+   "middle": -1.9306299596529286,
+   "low": -3.3270970265741195,
+   "high": -0.5341628927317379,
+   "stretches": 8
+  },
+  "lead_grew": 34.572490706319705
+ },
+ "10": {
+  "cases": 217,
+  "companies": 17,
+  "stayed": 92.62672811059907,
+  "others_stayed": 40.3530895334174,
+  "lead_a_year": {
+   "middle": -2.224424149475336,
+   "low": -3.300772139206322,
+   "high": -1.14807615974435,
+   "stretches": 4
+  },
+  "lead_grew": 30.845771144278604
+ },
+ "20": {
+  "cases": 133,
+  "companies": 11,
+  "stayed": 72.18045112781955,
+  "others_stayed": 26.834381551362686,
+  "lead_a_year": {
+   "middle": -1.4688161075116617,
+   "low": null,
+   "high": null,
+   "stretches": 0
+  },
+  "lead_grew": 21.875
+ }
+}

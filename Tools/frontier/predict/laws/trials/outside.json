@@ -1,0 +1,724 @@
+{
+"phones": {
+"lines": 317,
+"places": 159,
+"all": {
+"1 to 5": {
+"with_rival": {
+"gain": 4.60256555116727,
+"low": 1.2243430961007067,
+"high": 7.980788006233833,
+"trials": 31231,
+"stretches": 5,
+"years": 43
+},
+"law_against_first": {
+"gain": -35.39324369955021,
+"low": -80.7895845439208,
+"high": 10.003097144820366,
+"trials": 31231,
+"stretches": 5,
+"years": 43
+},
+"law_against_pace": {
+"gain": -5.848115645824126,
+"low": -33.49360324409969,
+"high": 21.79737195245144,
+"trials": 31231,
+"stretches": 5,
+"years": 43
+},
+"law_against_half": {
+"gain": -39.94875055355385,
+"low": -73.3169298606002,
+"high": -6.580571246507503,
+"trials": 31231,
+"stretches": 5,
+"years": 43
+},
+"new_against_half": {
+"gain": 1.403349725192815,
+"low": -11.849083561561262,
+"high": 14.655783011946891,
+"trials": 31231,
+"stretches": 5,
+"years": 43
+},
+"new_against_pace": {
+"gain": 25.406755721014562,
+"low": 1.9733807009724131,
+"high": 48.84013074105671,
+"trials": 31231,
+"stretches": 5,
+"years": 43
+}
+},
+"1 to 10": {
+"with_rival": {
+"gain": 6.244493175627463,
+"low": null,
+"high": null,
+"trials": 43344,
+"stretches": 0,
+"years": 43
+},
+"law_against_first": {
+"gain": -30.703324199990934,
+"low": null,
+"high": null,
+"trials": 43344,
+"stretches": 0,
+"years": 43
+},
+"law_against_pace": {
+"gain": 6.980803928841695,
+"low": null,
+"high": null,
+"trials": 43344,
+"stretches": 0,
+"years": 43
+},
+"law_against_half": {
+"gain": -35.41370236997834,
+"low": null,
+"high": null,
+"trials": 43344,
+"stretches": 0,
+"years": 43
+},
+"new_against_half": {
+"gain": 2.90196450496224,
+"low": null,
+"high": null,
+"trials": 43344,
+"stretches": 0,
+"years": 43
+},
+"new_against_pace": {
+"gain": 33.58859206148307,
+"low": null,
+"high": null,
+"trials": 43344,
+"stretches": 0,
+"years": 43
+}
+}
+},
+"fixed": {
+"1 to 5": {
+"with_rival": {
+"gain": -0.8142606559790933,
+"low": -11.144557747128903,
+"high": 9.516036435170719,
+"trials": 15836,
+"stretches": 5,
+"years": 43
+},
+"law_against_first": {
+"gain": -69.84842987261337,
+"low": -180.05064859730473,
+"high": 40.353788852078,
+"trials": 15836,
+"stretches": 5,
+"years": 43
+},
+"law_against_pace": {
+"gain": -75.55392476976026,
+"low": -171.82980034454295,
+"high": 20.721950805022445,
+"trials": 15836,
+"stretches": 5,
+"years": 43
+},
+"law_against_half": {
+"gain": -93.54124927291738,
+"low": -215.52419286888357,
+"high": 28.441694323048793,
+"trials": 15836,
+"stretches": 5,
+"years": 43
+},
+"new_against_half": {
+"gain": -15.661806029345016,
+"low": -30.355580737454645,
+"high": -0.9680313212353866,
+"trials": 15836,
+"stretches": 5,
+"years": 43
+},
+"new_against_pace": {
+"gain": -4.413080919419299,
+"low": -25.947492253942457,
+"high": 17.121330415103863,
+"trials": 15836,
+"stretches": 5,
+"years": 43
+}
+},
+"1 to 10": {
+"with_rival": {
+"gain": 2.673389825119521,
+"low": null,
+"high": null,
+"trials": 22014,
+"stretches": 0,
+"years": 43
+},
+"law_against_first": {
+"gain": -51.30728670366682,
+"low": null,
+"high": null,
+"trials": 22014,
+"stretches": 0,
+"years": 43
+},
+"law_against_pace": {
+"gain": -54.84689647062424,
+"low": null,
+"high": null,
+"trials": 22014,
+"stretches": 0,
+"years": 43
+},
+"law_against_half": {
+"gain": -79.00472564791168,
+"low": null,
+"high": null,
+"trials": 22014,
+"stretches": 0,
+"years": 43
+},
+"new_against_half": {
+"gain": -16.691358851832728,
+"low": null,
+"high": null,
+"trials": 22014,
+"stretches": 0,
+"years": 43
+},
+"new_against_pace": {
+"gain": 0.5556784914856117,
+"low": null,
+"high": null,
+"trials": 22014,
+"stretches": 0,
+"years": 43
+}
+}
+},
+"fixed, promised to fall": {
+"1 to 5": {
+"with_rival": {
+"gain": 0.7769086515760137,
+"low": -8.96950216951689,
+"high": 10.523319472668916,
+"trials": 14594,
+"stretches": 5,
+"years": 43
+},
+"law_against_first": {
+"gain": -79.30628536246064,
+"low": -194.17147104314859,
+"high": 35.558900318227316,
+"trials": 14594,
+"stretches": 5,
+"years": 43
+},
+"law_against_pace": {
+"gain": -87.34268374480929,
+"low": -184.14473820737567,
+"high": 9.459370717757082,
+"trials": 14594,
+"stretches": 5,
+"years": 43
+},
+"law_against_half": {
+"gain": -105.96898835234802,
+"low": -232.26542332676388,
+"high": 20.32744662206784,
+"trials": 14594,
+"stretches": 5,
+"years": 43
+},
+"new_against_half": {
+"gain": -14.9552117715817,
+"low": -30.19830481151301,
+"high": 0.2878812683496097,
+"trials": 14594,
+"stretches": 5,
+"years": 43
+},
+"new_against_pace": {
+"gain": -3.9440950115065654,
+"low": -27.42907375910801,
+"high": 19.54088373609488,
+"trials": 14594,
+"stretches": 5,
+"years": 43
+}
+},
+"1 to 10": {
+"with_rival": {
+"gain": 4.089919759880711,
+"low": null,
+"high": null,
+"trials": 20557,
+"stretches": 0,
+"years": 43
+},
+"law_against_first": {
+"gain": -57.97541550655152,
+"low": null,
+"high": null,
+"trials": 20557,
+"stretches": 0,
+"years": 43
+},
+"law_against_pace": {
+"gain": -63.36153942874141,
+"low": null,
+"high": null,
+"trials": 20557,
+"stretches": 0,
+"years": 43
+},
+"law_against_half": {
+"gain": -88.49084540473856,
+"low": null,
+"high": null,
+"trials": 20557,
+"stretches": 0,
+"years": 43
+},
+"new_against_half": {
+"gain": -16.31076601982342,
+"low": null,
+"high": null,
+"trials": 20557,
+"stretches": 0,
+"years": 43
+},
+"new_against_pace": {
+"gain": 1.0089155272154149,
+"low": null,
+"high": null,
+"trials": 20557,
+"stretches": 0,
+"years": 43
+}
+}
+},
+"mobile": {
+"1 to 5": {
+"with_rival": {
+"gain": 7.385250641476315,
+"low": 0.8131147041262601,
+"high": 13.95738657882637,
+"trials": 15395,
+"stretches": 5,
+"years": 43
+},
+"law_against_first": {
+"gain": -17.95454915286474,
+"low": -46.035927145450046,
+"high": 10.126828839720567,
+"trials": 15395,
+"stretches": 5,
+"years": 43
+},
+"law_against_pace": {
+"gain": 18.396537071076935,
+"low": -16.041458948541056,
+"high": 52.834533090694926,
+"trials": 15395,
+"stretches": 5,
+"years": 43
+},
+"law_against_half": {
+"gain": -16.162481575164733,
+"low": -30.34015183918216,
+"high": -1.9848113111473076,
+"trials": 15395,
+"stretches": 5,
+"years": 43
+},
+"new_against_half": {
+"gain": 8.848701495062517,
+"low": 1.8963430820670686,
+"high": 15.801059908057965,
+"trials": 15395,
+"stretches": 5,
+"years": 43
+},
+"new_against_pace": {
+"gain": 35.41089962106078,
+"low": 10.891205421236673,
+"high": 59.93059382088488,
+"trials": 15395,
+"stretches": 5,
+"years": 43
+}
+},
+"1 to 10": {
+"with_rival": {
+"gain": 8.061793858695676,
+"low": null,
+"high": null,
+"trials": 21330,
+"stretches": 0,
+"years": 43
+},
+"law_against_first": {
+"gain": -20.491023434397526,
+"low": null,
+"high": null,
+"trials": 21330,
+"stretches": 0,
+"years": 43
+},
+"law_against_pace": {
+"gain": 27.094142473764038,
+"low": null,
+"high": null,
+"trials": 21330,
+"stretches": 0,
+"years": 43
+},
+"law_against_half": {
+"gain": -16.340211123648384,
+"low": null,
+"high": null,
+"trials": 21330,
+"stretches": 0,
+"years": 43
+},
+"new_against_half": {
+"gain": 11.174802692625995,
+"low": null,
+"high": null,
+"trials": 21330,
+"stretches": 0,
+"years": 43
+},
+"new_against_pace": {
+"gain": 43.59684519900936,
+"low": null,
+"high": null,
+"trials": 21330,
+"stretches": 0,
+"years": 43
+}
+}
+}
+},
+"electricity": {
+"lines": 975,
+"places": 205,
+"all": {
+"1 to 5": {
+"with_rival": {
+"gain": 0.35169928829518193,
+"low": -0.14896260027430608,
+"high": 0.85236117686467,
+"trials": 61936,
+"stretches": 4,
+"years": 34
+},
+"law_against_first": {
+"gain": -1.7737215234529202,
+"low": -2.941420103852663,
+"high": -0.6060229430531776,
+"trials": 61936,
+"stretches": 4,
+"years": 34
+},
+"law_against_pace": {
+"gain": 13.444906527350975,
+"low": 11.006263268628821,
+"high": 15.883549786073129,
+"trials": 61936,
+"stretches": 4,
+"years": 34
+},
+"law_against_half": {
+"gain": 0.8202354845393334,
+"low": 0.0782442230944469,
+"high": 1.5622267459842198,
+"trials": 61936,
+"stretches": 4,
+"years": 34
+},
+"new_against_half": {
+"gain": 2.9037443119649176,
+"low": 2.3489329822883698,
+"high": 3.4585556416414653,
+"trials": 61936,
+"stretches": 4,
+"years": 34
+},
+"new_against_pace": {
+"gain": 15.300223452268103,
+"low": 13.085529752177177,
+"high": 17.51491715235903,
+"trials": 61936,
+"stretches": 4,
+"years": 34
+}
+},
+"1 to 10": {
+"with_rival": {
+"gain": 0.4462690378089107,
+"low": null,
+"high": null,
+"trials": 82769,
+"stretches": 0,
+"years": 34
+},
+"law_against_first": {
+"gain": -1.1374121637998336,
+"low": null,
+"high": null,
+"trials": 82769,
+"stretches": 0,
+"years": 34
+},
+"law_against_pace": {
+"gain": 19.101017130128472,
+"low": null,
+"high": null,
+"trials": 82769,
+"stretches": 0,
+"years": 34
+},
+"law_against_half": {
+"gain": 3.307188895391222,
+"low": null,
+"high": null,
+"trials": 82769,
+"stretches": 0,
+"years": 34
+},
+"new_against_half": {
+"gain": 4.849151418498643,
+"low": null,
+"high": null,
+"trials": 82769,
+"stretches": 0,
+"years": 34
+},
+"new_against_pace": {
+"gain": 20.453735148081854,
+"low": null,
+"high": null,
+"trials": 82769,
+"stretches": 0,
+"years": 34
+}
+}
+},
+"promised to fall": {
+"1 to 5": {
+"with_rival": {
+"gain": 0.24280890923253917,
+"low": -0.28341634169265373,
+"high": 0.7690341601577321,
+"trials": 35144,
+"stretches": 4,
+"years": 34
+},
+"law_against_first": {
+"gain": -1.9770428072043877,
+"low": -3.968528598089203,
+"high": 0.014442983680427401,
+"trials": 35144,
+"stretches": 4,
+"years": 34
+},
+"law_against_pace": {
+"gain": 5.658739790423805,
+"low": 4.895518954235043,
+"high": 6.4219606266125675,
+"trials": 35144,
+"stretches": 4,
+"years": 34
+},
+"law_against_half": {
+"gain": -0.5210529104919814,
+"low": -1.9576637487245316,
+"high": 0.9155579277405688,
+"trials": 35144,
+"stretches": 4,
+"years": 34
+},
+"new_against_half": {
+"gain": 1.6705367842496432,
+"low": 1.2969379586903587,
+"high": 2.0441356098089276,
+"trials": 35144,
+"stretches": 4,
+"years": 34
+},
+"new_against_pace": {
+"gain": 7.727287293280494,
+"low": 6.814220904628543,
+"high": 8.640353681932444,
+"trials": 35144,
+"stretches": 4,
+"years": 34
+}
+},
+"1 to 10": {
+"with_rival": {
+"gain": 0.2954128583066762,
+"low": null,
+"high": null,
+"trials": 46781,
+"stretches": 0,
+"years": 34
+},
+"law_against_first": {
+"gain": -1.4878302148980005,
+"low": null,
+"high": null,
+"trials": 46781,
+"stretches": 0,
+"years": 34
+},
+"law_against_pace": {
+"gain": 9.341136166241181,
+"low": null,
+"high": null,
+"trials": 46781,
+"stretches": 0,
+"years": 34
+},
+"law_against_half": {
+"gain": 0.8371730777280706,
+"low": null,
+"high": null,
+"trials": 46781,
+"stretches": 0,
+"years": 34
+},
+"new_against_half": {
+"gain": 2.589643360292826,
+"low": null,
+"high": null,
+"trials": 46781,
+"stretches": 0,
+"years": 34
+},
+"new_against_pace": {
+"gain": 10.973018051290484,
+"low": null,
+"high": null,
+"trials": 46781,
+"stretches": 0,
+"years": 34
+}
+}
+},
+"promised to rise": {
+"1 to 5": {
+"with_rival": {
+"gain": 0.4958577287926258,
+"low": 0.008406249215361261,
+"high": 0.9833092083698903,
+"trials": 26792,
+"stretches": 4,
+"years": 34
+},
+"law_against_first": {
+"gain": -1.5281827728203634,
+"low": -2.5860572956061887,
+"high": -0.4703082500345379,
+"trials": 26792,
+"stretches": 4,
+"years": 34
+},
+"law_against_pace": {
+"gain": 22.017963555897502,
+"low": 17.82782305828905,
+"high": 26.208104053505956,
+"trials": 26792,
+"stretches": 4,
+"years": 34
+},
+"law_against_half": {
+"gain": 2.524544624570302,
+"low": 1.6998100643125533,
+"high": 3.3492791848280503,
+"trials": 26792,
+"stretches": 4,
+"years": 34
+},
+"new_against_half": {
+"gain": 4.4988324497275745,
+"low": 3.6634798638472303,
+"high": 5.334185035607918,
+"trials": 26792,
+"stretches": 4,
+"years": 34
+},
+"new_against_pace": {
+"gain": 23.675249031251198,
+"low": 18.81905518202548,
+"high": 28.531442880476916,
+"trials": 26792,
+"stretches": 4,
+"years": 34
+}
+},
+"1 to 10": {
+"with_rival": {
+"gain": 0.6431062723767589,
+"low": null,
+"high": null,
+"trials": 35988,
+"stretches": 0,
+"years": 34
+},
+"law_against_first": {
+"gain": -0.6963067915312537,
+"low": null,
+"high": null,
+"trials": 35988,
+"stretches": 0,
+"years": 34
+},
+"law_against_pace": {
+"gain": 28.890395096863962,
+"low": null,
+"high": null,
+"trials": 35988,
+"stretches": 0,
+"years": 34
+},
+"law_against_half": {
+"gain": 6.262556158015686,
+"low": null,
+"high": null,
+"trials": 35988,
+"stretches": 0,
+"years": 34
+},
+"new_against_half": {
+"gain": 7.566638634926681,
+"low": null,
+"high": null,
+"trials": 35988,
+"stretches": 0,
+"years": 34
+},
+"new_against_pace": {
+"gain": 29.98511163270997,
+"low": null,
+"high": null,
+"trials": 35988,
+"stretches": 0,
+"years": 34
+}
+}
+}
+}
+}

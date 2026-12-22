@@ -517,8 +517,8 @@ namespace Why
                 new ViewPreset
                 {
                     // where every line arrives: the present opened up as land, seen from the south with the past behind it
-                    Id = "frontier", Title = "The frontier: now",
-                    Subtitle = "Everyone alive stands on what they own \u00B7 land is people, height is wealth, each step up is ten times more",
+                    Id = "frontier", Title = "The present",
+                    Subtitle = "Why it is as it is, where everyone stands, and what may come",
                     Key = KeyCode.Alpha0, Polar = true, FixedTarget = new Vector3(5.45f, 0.1f, -11.7f), FixedYaw = 0,
                     Pitch = 46, Distance = 11.1f, FitWidth = true, StrataEmphasis = 0.1f, MatterEmphasis = 0.7f,
                     PortraitWidth = 15.6f, PortraitTarget = new Vector3(4.05f, 0.1f, -11.7f) // the ruler stands at the left

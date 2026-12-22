@@ -1,0 +1,2592 @@
+[
+ {
+  "id": "oil-1973",
+  "year": 1973,
+  "title": "Arab oil embargo",
+  "kind": "supply",
+  "cut": "Arab states pumped less oil and stopped selling to the United States",
+  "seller": "Arab oil states",
+  "buyer": "United States",
+  "zones": {
+   "seller": [
+    "SAU",
+    "MEA"
+   ],
+   "buyer": [
+    "USA"
+   ]
+  },
+  "chain": "oil",
+  "lost": 0.075,
+  "lostOf": "world oil output",
+  "months": 5,
+  "lasting": false,
+  "stock": 1.6,
+  "others": {
+   "share": 0.1,
+   "months": 3
+  },
+  "need": 0.49,
+  "observed": [
+   {
+    "what": "Output of US factories, mines and power plants",
+    "change": -0.119,
+    "after": 19,
+    "back": 38,
+    "against": "May 1975 against September 1973",
+    "basis": "measured",
+    "source": "Federal Reserve, industrial production (G.17), monthly",
+    "url": "https://www.federalreserve.gov/releases/g17/ipdisk/ip_sa.txt",
+    "note": "A wider slump with other causes too (high prices, dear loans). The oil cut is only part of this fall.",
+    "main": true
+   },
+   {
+    "what": "Size of the US economy",
+    "change": -0.025,
+    "after": 16,
+    "back": null,
+    "against": "first quarter of 1975 against first quarter of 1974",
+    "basis": "measured",
+    "source": "Hamilton, Historical Oil Shocks (2011)",
+    "url": "https://econweb.ucsd.edu/~jhamilto/oil_history.pdf",
+    "note": "The source gives no date for the return. Another study (Kilian) says oil caused less of it."
+   },
+   {
+    "what": "Oil brought into the United States",
+    "change": -0.195,
+    "after": 3,
+    "back": 7,
+    "against": "January 1974 against September 1973",
+    "basis": "measured",
+    "source": "Oak Ridge National Laboratory, study of past oil disruptions",
+    "url": "https://www.osti.gov/servlets/purl/6797043"
+   },
+   {
+    "what": "Cars and car parts made in the United States",
+    "change": -0.388,
+    "after": 16,
+    "back": 34,
+    "against": "February 1975 against September 1973",
+    "basis": "measured",
+    "source": "Federal Reserve, industrial production (G.17), monthly",
+    "url": "https://www.federalreserve.gov/releases/g17/ipdisk/ip_sa.txt"
+   }
+  ],
+  "mainIs": "buyer",
+  "price": 4.0,
+  "priceOf": "a barrel of oil, January 1974 against early October 1973",
+  "priceSource": "Federal Reserve History, Oil Shock of 1973-74",
+  "priceUrl": "https://www.federalreservehistory.org/essays/oil-shock-of-1973-74",
+  "why": "Nobody else had much oil to spare, so the price rose four times, and people bought fewer cars and other goods.",
+  "inputs": {
+   "lost": {
+    "value": 0.075,
+    "basis": "measured",
+    "source": "Hamilton, Historical Oil Shocks (2011)",
+    "url": "https://econweb.ucsd.edu/~jhamilto/oil_history.pdf",
+    "known": "after",
+    "how": "Arab output in November 1973 was 4.4 million barrels a day below September, 7.5% of world output"
+   },
+   "months": {
+    "value": 5,
+    "basis": "measured",
+    "source": "Federal Reserve History, Oil Shock of 1973-74",
+    "url": "https://www.federalreservehistory.org/essays/oil-shock-of-1973-74",
+    "known": "after",
+    "how": "17 October 1973 to March 1974"
+   },
+   "stock": {
+    "value": 1.6,
+    "basis": "measured",
+    "source": "Oak Ridge National Laboratory, study of past oil disruptions",
+    "url": "https://www.osti.gov/servlets/purl/6797043",
+    "known": "before",
+    "how": "829 million barrels of crude and fuel in US stores at the end of September 1973, about 49 days of use"
+   },
+   "others": {
+    "value": {
+     "share": 0.1,
+     "months": 3
+    },
+    "basis": "estimate",
+    "known": "after",
+    "how": "Hamilton says other countries made up only a small part; the share is my guess"
+   },
+   "need": {
+    "value": 0.49,
+    "basis": "measured",
+    "source": "Our World in Data, oil as a share of energy",
+    "url": "https://ourworldindata.org/grapher/oil-share-energy.csv",
+    "known": "before",
+    "how": "oil gave 48.7% of US energy in 1973"
+   }
+  },
+  "published": 4,
+  "source": "Hamilton, Historical Oil Shocks (2011)",
+  "url": "https://econweb.ucsd.edu/~jhamilto/oil_history.pdf",
+  "date": "1973-10-17",
+  "dateExact": true,
+  "read": "2026-12-21"
+ },
+ {
+  "id": "oil-1979",
+  "year": 1979,
+  "title": "Iran's revolution stops its oil",
+  "kind": "supply",
+  "cut": "Strikes and a revolution stopped most of Iran's oil",
+  "seller": "Iran",
+  "buyer": "oil buyers everywhere, measured in the United States",
+  "zones": {
+   "seller": [
+    "MEA"
+   ],
+   "buyer": [
+    "USA"
+   ]
+  },
+  "chain": "oil",
+  "lost": 0.07,
+  "lostOf": "world oil output",
+  "months": 9,
+  "lasting": false,
+  "stock": 1.9,
+  "others": {
+   "share": 0.33,
+   "months": 3
+  },
+  "need": 0.5,
+  "observed": [
+   {
+    "what": "Output of US factories, mines and power plants",
+    "change": -0.052,
+    "after": 20,
+    "back": 25,
+    "against": "July 1980 against October 1978",
+    "basis": "measured",
+    "source": "Federal Reserve, industrial production (G.17), monthly",
+    "url": "https://www.federalreserve.gov/releases/g17/ipdisk/ip_sa.txt",
+    "note": "Dear loans in 1980 are part of this fall.",
+    "main": true
+   },
+   {
+    "what": "Size of the US economy",
+    "change": -0.004,
+    "after": 20,
+    "back": null,
+    "against": "second quarter of 1980 against second quarter of 1979",
+    "basis": "measured",
+    "source": "Hamilton, Historical Oil Shocks (2011)",
+    "url": "https://econweb.ucsd.edu/~jhamilto/oil_history.pdf",
+    "note": "The source gives no date for the return."
+   },
+   {
+    "what": "Cars and car parts made in the United States",
+    "change": -0.419,
+    "after": 21,
+    "back": 113,
+    "against": "August 1980 against October 1978",
+    "basis": "measured",
+    "source": "Federal Reserve, industrial production (G.17), monthly",
+    "url": "https://www.federalreserve.gov/releases/g17/ipdisk/ip_sa.txt"
+   }
+  ],
+  "mainIs": "buyer",
+  "price": 2.6,
+  "priceOf": "a barrel of oil, mid 1980 against mid 1979 (13 to 34 dollars)",
+  "priceSource": "Brookings, What Iran's 1979 revolution meant for oil markets",
+  "priceUrl": "https://www.brookings.edu/articles/what-irans-1979-revolution-meant-for-us-and-global-oil-markets/",
+  "why": "Buyers were afraid of running out and filled their tanks, which more than doubled the shortage and pushed the price up further.",
+  "inputs": {
+   "lost": {
+    "value": 0.07,
+    "basis": "measured",
+    "source": "Hamilton, Historical Oil Shocks (2011)",
+    "url": "https://econweb.ucsd.edu/~jhamilto/oil_history.pdf",
+    "known": "after",
+    "how": "Iran pumped 4.8 million barrels a day less in January 1979 than in October 1978, 7% of world output"
+   },
+   "months": {
+    "value": 9,
+    "basis": "measured",
+    "source": "Oak Ridge National Laboratory, study of past oil disruptions",
+    "url": "https://www.osti.gov/servlets/purl/6797043",
+    "known": "after",
+    "how": "November 1978 to July 1979, when output settled at 3.8 million barrels a day, a quarter below the old level"
+   },
+   "stock": {
+    "value": 1.9,
+    "basis": "measured",
+    "source": "Oak Ridge National Laboratory, study of past oil disruptions",
+    "url": "https://www.osti.gov/servlets/purl/6797043",
+    "known": "before",
+    "how": "about 1,102 million barrels in US stores in October 1978, about 58 days of use"
+   },
+   "others": {
+    "value": {
+     "share": 0.33,
+     "months": 3
+    },
+    "basis": "measured",
+    "source": "Hamilton, Historical Oil Shocks (2011)",
+    "url": "https://econweb.ucsd.edu/~jhamilto/oil_history.pdf",
+    "known": "after",
+    "how": "Saudi Arabia and others made up about a third"
+   },
+   "need": {
+    "value": 0.5,
+    "basis": "measured",
+    "source": "Our World in Data, oil as a share of energy",
+    "url": "https://ourworldindata.org/grapher/oil-share-energy.csv",
+    "known": "before",
+    "how": "oil gave 50.3% of US energy in 1978"
+   }
+  },
+  "published": 5,
+  "source": "Brookings, What Iran's 1979 revolution meant for oil markets",
+  "url": "https://www.brookings.edu/articles/what-irans-1979-revolution-meant-for-us-and-global-oil-markets/",
+  "date": "1978-11-01",
+  "dateExact": false,
+  "read": "2026-12-21"
+ },
+ {
+  "id": "kobe-1995",
+  "year": 1995,
+  "title": "Earthquake breaks the port of Kobe",
+  "kind": "supply",
+  "cut": "An earthquake broke Japan's biggest container port",
+  "seller": "Port of Kobe",
+  "buyer": "Japan's factories and shops",
+  "zones": {
+   "seller": [
+    "JPN"
+   ],
+   "buyer": [
+    "JPN"
+   ]
+  },
+  "chain": "container shipping",
+  "lost": 0.3,
+  "lostOf": "Japan's container trade",
+  "months": 26,
+  "lasting": false,
+  "stock": 0.5,
+  "others": {
+   "share": 0.93,
+   "months": 12
+  },
+  "need": 0.15,
+  "observed": [
+   {
+    "what": "Output of Japan's factories and mines",
+    "change": -0.026,
+    "after": 0,
+    "back": 2,
+    "against": "January 1995 against December 1994",
+    "basis": "measured",
+    "source": "Japan's trade ministry, White Paper 2011, part 4-1",
+    "url": "https://www.meti.go.jp/english/report/downloadfiles/2011WhitePaper/4-1.pdf",
+    "note": "The ministry gives no month for the return. By the later count of the OECD (https://fred.stlouisfed.org/series/JPNPROINDMISMEI) the fall was 2.0%, and in March 1995 output stood above December again. The fall came in the month of the earthquake itself, with broken works and roads in it, so it does not measure the missing port alone. A later study says factory output was at 98% of the planned level after 15 months.",
+    "main": true
+   },
+   {
+    "what": "Growth of Japan's economy in the year",
+    "change": 0.023,
+    "after": null,
+    "back": null,
+    "against": "1995 against 1994",
+    "basis": "measured",
+    "source": "World Bank, yearly growth of Japan",
+    "url": "https://api.worldbank.org/v2/country/JPN/indicator/NY.GDP.MKTP.KD.ZG?format=json&date=1993:2012",
+    "note": "No fall: growth was faster than in 1994 (1.0%)."
+   },
+   {
+    "what": "Boxes through Kobe",
+    "change": -0.152,
+    "after": null,
+    "back": null,
+    "against": "2007 against 1994",
+    "basis": "measured",
+    "source": "RIETI discussion paper 13-E-063, firms after the Kobe earthquake",
+    "url": "https://www.rieti.go.jp/jp/publications/dp/13e063.pdf",
+    "note": "The port itself had not won its trade back 12 years later. These are numbers for whole years."
+   }
+  ],
+  "mainIs": "buyer",
+  "price": null,
+  "why": "Other ports took the boxes at once, so Japan as a whole hardly noticed, but Kobe never got all its trade back.",
+  "inputs": {
+   "lost": {
+    "value": 0.3,
+    "basis": "reported",
+    "source": "US field report on the ports after the Kobe earthquake (1995)",
+    "url": "https://repository.library.noaa.gov/view/noaa/42158/noaa_42158_DS1.pdf",
+    "known": "before",
+    "how": "Kobe handled about 30% of Japan's container traffic"
+   },
+   "months": {
+    "value": 26,
+    "basis": "measured",
+    "source": "Study of Kobe and Busan ports, MPRA paper 75580",
+    "url": "https://mpra.ub.uni-muenchen.de/75580/1/MPRA_paper_75580.pdf",
+    "known": "after",
+    "how": "until the port was fully repaired in March 1997; parts of it opened much sooner"
+   },
+   "stock": {
+    "value": 0.5,
+    "basis": "estimate",
+    "known": "before",
+    "how": "two weeks of goods in the shops and factories"
+   },
+   "others": {
+    "value": {
+     "share": 0.93,
+     "months": 12
+    },
+    "basis": "measured",
+    "source": "Study of Kobe and Busan ports, MPRA paper 75580",
+    "url": "https://mpra.ub.uni-muenchen.de/75580/1/MPRA_paper_75580.pdf",
+    "known": "after",
+    "how": "Kobe lost 1.4 million boxes in the year and Busan in Korea gained 1.3 million"
+   },
+   "need": {
+    "value": 0.15,
+    "basis": "estimate",
+    "known": "before",
+    "how": "share of Japan's output that comes or goes in boxes by sea"
+   }
+  },
+  "published": 3,
+  "source": "Study of Kobe and Busan ports, MPRA paper 75580",
+  "url": "https://mpra.ub.uni-muenchen.de/75580/1/MPRA_paper_75580.pdf",
+  "date": "1995-01-17",
+  "dateExact": true,
+  "read": "2026-12-21"
+ },
+ {
+  "id": "taiwan-1999",
+  "year": 1999,
+  "title": "Taiwan earthquake stops chip plants",
+  "kind": "supply",
+  "cut": "An earthquake stopped the chip plants of Hsinchu for about six days",
+  "seller": "Taiwan",
+  "buyer": "computer makers worldwide",
+  "zones": {
+   "seller": [
+    "TWN"
+   ],
+   "buyer": [
+    "USA",
+    "JPN",
+    "EU27"
+   ]
+  },
+  "chain": "memory chips",
+  "lost": 0.12,
+  "lostOf": "the world's memory chips",
+  "months": 0.33,
+  "lasting": false,
+  "stock": 1.0,
+  "others": {
+   "share": 0.05,
+   "months": 1
+  },
+  "need": 1.0,
+  "observed": [
+   {
+    "what": "Personal computers sold in the world in the year",
+    "change": 0.21,
+    "after": null,
+    "back": null,
+    "against": "1999 against 1998",
+    "basis": "measured",
+    "source": "Gartner counts, listed on Wikipedia (Market share of personal computer vendors)",
+    "url": "https://en.wikipedia.org/wiki/Market_share_of_personal_computer_vendors",
+    "note": "No fall: sales grew by more than 21%.",
+    "main": true
+   },
+   {
+    "what": "Sales of TSMC, the biggest chip plant owner",
+    "change": 0.18,
+    "after": null,
+    "back": null,
+    "against": "October 1999 against September 1999",
+    "basis": "measured",
+    "source": "TSMC sales report for October 1999",
+    "url": "https://pr.tsmc.com/english/news/2185",
+    "note": "A record month. The lost wafers were made up."
+   },
+   {
+    "what": "Taiwan's output in the year, lost through chips",
+    "change": -0.0024,
+    "after": null,
+    "back": null,
+    "against": "1999 against a year without the earthquake",
+    "basis": "study",
+    "source": "GRIPS discussion paper 14-06",
+    "url": "https://grips.repo.nii.ac.jp/record/1142/files/DP14-06_rev.pdf",
+    "note": "A number for a whole year, so there is no worst month."
+   },
+   {
+    "what": "Day price of memory chips, after the peak",
+    "change": -0.5,
+    "after": 1.3,
+    "back": null,
+    "against": "end of October 1999 against early October",
+    "basis": "reported",
+    "source": "The Register, 3 November 1999",
+    "url": "https://www.theregister.co.uk/1999/11/03/october_dram_price_roundup/",
+    "note": "From about 20 dollars to about 10. The source does not say when it reached the old level."
+   }
+  ],
+  "mainIs": "buyer",
+  "price": 3.0,
+  "priceOf": "memory chips on the day market, peak against the days before",
+  "priceSource": "Wikipedia, 1999 Jiji earthquake",
+  "priceUrl": "https://en.wikipedia.org/wiki/1999_Jiji_earthquake",
+  "why": "The stop was short and the plants made up the lost chips within weeks, so only the price jumped.",
+  "inputs": {
+   "lost": {
+    "value": 0.12,
+    "basis": "reported",
+    "source": "The Register, 28 September 1999",
+    "url": "https://www.theregister.com/1999/09/28/micron_raises_64mb_dram_contract/",
+    "known": "before",
+    "how": "Taiwan made 12% of the world's memory chips"
+   },
+   "months": {
+    "value": 0.33,
+    "basis": "measured",
+    "source": "TSMC notice, 1 October 1999",
+    "url": "https://pr.tsmc.com/english/news/2178",
+    "known": "after",
+    "how": "ten days: by then over 90% of the normal number of wafers moved again at TSMC"
+   },
+   "stock": {
+    "value": 1.0,
+    "basis": "estimate",
+    "known": "before",
+    "how": "a month of memory chips held by makers and traders"
+   },
+   "others": {
+    "value": {
+     "share": 0.05,
+     "months": 1
+    },
+    "basis": "estimate",
+    "known": "before",
+    "how": "other makers ran near full already"
+   },
+   "need": {
+    "value": 1.0,
+    "basis": "nature",
+    "known": "before",
+    "how": "no computer runs without memory chips"
+   }
+  },
+  "published": 2,
+  "source": "Wikipedia, 1999 Jiji earthquake",
+  "url": "https://en.wikipedia.org/wiki/1999_Jiji_earthquake",
+  "date": "1999-09-21",
+  "dateExact": true,
+  "read": "2026-12-21"
+ },
+ {
+  "id": "telecom-2001",
+  "year": 2001,
+  "title": "Phone firms stop buying network gear",
+  "kind": "demand",
+  "cut": "US phone and internet firms stopped most of their spending on new networks",
+  "seller": "makers of network gear",
+  "buyer": "US phone and internet firms",
+  "zones": {
+   "seller": [
+    "USA",
+    "CAN",
+    "EU27"
+   ],
+   "buyer": [
+    "USA"
+   ]
+  },
+  "chain": "phone network gear",
+  "lost": 0.6,
+  "lostOf": "what listed US phone firms spend on new equipment",
+  "months": 36,
+  "lasting": true,
+  "stock": 2.0,
+  "others": {
+   "share": 0.1,
+   "months": 12
+  },
+  "need": 0.6,
+  "observed": [
+   {
+    "what": "Phone and network equipment made in the United States",
+    "change": -0.407,
+    "after": 20,
+    "back": 64,
+    "against": "October 2002 against January 2001",
+    "basis": "measured",
+    "source": "Federal Reserve, industrial production (G.17), monthly",
+    "url": "https://www.federalreserve.gov/releases/g17/ipdisk/ip_sa.txt",
+    "main": true
+   },
+   {
+    "what": "Output of US factories, mines and power plants",
+    "change": -0.055,
+    "after": 14,
+    "back": 43,
+    "against": "December 2001 against September 2000",
+    "basis": "measured",
+    "source": "Federal Reserve, industrial production (G.17), monthly",
+    "url": "https://www.federalreserve.gov/releases/g17/ipdisk/ip_sa.txt",
+    "note": "The attacks of September 2001 are in this fall too."
+   }
+  ],
+  "mainIs": "seller",
+  "price": null,
+  "why": "Firms had built far more network than people used, so when the money ran out they stopped buying for years.",
+  "inputs": {
+   "lost": {
+    "value": 0.6,
+    "basis": "measured",
+    "source": "Federal Reserve Bank of San Francisco, Doms (2004)",
+    "url": "https://www.frbsf.org/wp-content/uploads/er19-34bk.pdf",
+    "known": "after",
+    "how": "121 billion dollars in 2000, 49 billion in 2002"
+   },
+   "months": {
+    "value": 36,
+    "basis": "measured",
+    "source": "Federal Reserve Bank of San Francisco, Doms (2004)",
+    "url": "https://www.frbsf.org/wp-content/uploads/er19-34bk.pdf",
+    "known": "after",
+    "how": "still only just over 55 billion in 2003, the last year in the source"
+   },
+   "stock": {
+    "value": 2.0,
+    "basis": "estimate",
+    "known": "before",
+    "how": "gear already bought but not yet switched on"
+   },
+   "others": {
+    "value": {
+     "share": 0.1,
+     "months": 12
+    },
+    "basis": "estimate",
+    "known": "before",
+    "how": "few other buyers for this gear"
+   },
+   "need": {
+    "value": 0.6,
+    "basis": "estimate",
+    "known": "before",
+    "how": "share of US network gear that goes to phone and internet firms"
+   }
+  },
+  "published": 2,
+  "source": "Federal Reserve Bank of San Francisco, Doms (2004)",
+  "url": "https://www.frbsf.org/wp-content/uploads/er19-34bk.pdf",
+  "date": "2001-02-01",
+  "dateExact": false,
+  "read": "2026-12-21"
+ },
+ {
+  "id": "airtravel-2001",
+  "year": 2001,
+  "title": "Attacks of 11 September empty US planes",
+  "kind": "demand",
+  "cut": "US skies closed for days and then many people stayed at home",
+  "seller": "airlines and plane makers",
+  "buyer": "US air travellers",
+  "zones": {
+   "seller": [
+    "USA"
+   ],
+   "buyer": [
+    "USA"
+   ]
+  },
+  "chain": "air travel",
+  "lost": 0.33,
+  "lostOf": "US air passengers",
+  "months": 31,
+  "lasting": false,
+  "stock": 0.0,
+  "others": {
+   "share": 0.0,
+   "months": 0
+  },
+  "need": 1.0,
+  "observed": [
+   {
+    "what": "Aircraft and parts made in the United States",
+    "change": -0.217,
+    "after": 28,
+    "back": 59,
+    "against": "January 2004 against August 2001",
+    "basis": "measured",
+    "source": "Federal Reserve, industrial production (G.17), monthly",
+    "url": "https://www.federalreserve.gov/releases/g17/ipdisk/ip_sa.txt",
+    "main": true,
+    "note": "One month after the 48 months in which we look, in September 2005, output was 26.9% down for a single month."
+   },
+   {
+    "what": "US air passengers",
+    "change": -0.33,
+    "after": 0,
+    "back": 31,
+    "against": "September 2001 against August 2001",
+    "basis": "measured",
+    "source": "US Bureau of Transportation Statistics, passengers after shocks",
+    "url": "https://rosap.ntl.bts.gov/view/dot/82202/dot_82202_DS1.pdf",
+    "note": "This is the cut itself."
+   },
+   {
+    "what": "US air passengers in the year",
+    "change": -0.101,
+    "after": null,
+    "back": null,
+    "against": "2002 against 2000",
+    "basis": "measured",
+    "source": "World Bank, air passengers carried",
+    "url": "https://api.worldbank.org/v2/country/USA/indicator/IS.AIR.PSGR?format=json&date=1999:2005",
+    "note": "Above the 2000 level again in 2004. A number for a whole year."
+   }
+  ],
+  "mainIs": "seller",
+  "price": 0.9,
+  "priceOf": "air fares, at the lowest, against before (IATA)",
+  "priceSource": "IATA, impact of 11 September 2001",
+  "priceUrl": "https://www.iata.org/en/iata-repository/publications/economic-reports/impact-ofsept-11th-2001-attack",
+  "why": "Fear and new checks kept people away for years, and airlines then ordered fewer planes.",
+  "inputs": {
+   "lost": {
+    "value": 0.33,
+    "basis": "measured",
+    "source": "US Bureau of Transportation Statistics, passengers after shocks",
+    "url": "https://rosap.ntl.bts.gov/view/dot/82202/dot_82202_DS1.pdf",
+    "known": "after",
+    "how": "passengers in September 2001 against August 2001"
+   },
+   "months": {
+    "value": 31,
+    "basis": "measured",
+    "source": "US Bureau of Transportation Statistics, passengers after shocks",
+    "url": "https://rosap.ntl.bts.gov/view/dot/82202/dot_82202_DS1.pdf",
+    "known": "after",
+    "how": "until March 2004; the sharp part lasted 4 to 5 months"
+   },
+   "stock": {
+    "value": 0.0,
+    "basis": "nature",
+    "known": "before",
+    "how": "an empty seat cannot be kept for later"
+   },
+   "others": {
+    "value": {
+     "share": 0.0,
+     "months": 0
+    },
+    "basis": "nature",
+    "known": "before",
+    "how": "airlines had no other flyers to turn to"
+   },
+   "need": {
+    "value": 1.0,
+    "basis": "nature",
+    "known": "before",
+    "how": "without passengers an airline has little to sell"
+   }
+  },
+  "published": 2,
+  "source": "US Bureau of Transportation Statistics, passengers after shocks",
+  "url": "https://rosap.ntl.bts.gov/view/dot/82202/dot_82202_DS1.pdf",
+  "date": "2001-09-11",
+  "dateExact": true,
+  "read": "2026-12-21"
+ },
+ {
+  "id": "housing-2008",
+  "year": 2008,
+  "title": "US house building collapses",
+  "kind": "demand",
+  "cut": "People stopped buying new homes and builders stopped starting them",
+  "seller": "makers of building materials",
+  "buyer": "US home builders",
+  "zones": {
+   "seller": [
+    "USA",
+    "CAN"
+   ],
+   "buyer": [
+    "USA"
+   ]
+  },
+  "chain": "house building",
+  "lost": 0.8,
+  "lostOf": "new US homes started",
+  "months": 60,
+  "lasting": true,
+  "stock": 5.2,
+  "others": {
+   "share": 0.1,
+   "months": 12
+  },
+  "need": 0.5,
+  "observed": [
+   {
+    "what": "Building supplies made in the United States",
+    "change": -0.34,
+    "after": 46,
+    "back": null,
+    "against": "December 2009 against January 2006",
+    "basis": "measured",
+    "source": "Federal Reserve, industrial production (G.17), monthly",
+    "url": "https://www.federalreserve.gov/releases/g17/ipdisk/ip_sa.txt",
+    "note": "Not back by November 2026: the best month since the worst one was at 85% of the old level.",
+    "main": true
+   },
+   {
+    "what": "Wood products made in the United States",
+    "change": -0.451,
+    "after": 39,
+    "back": null,
+    "against": "May 2009 against January 2006",
+    "basis": "measured",
+    "source": "Federal Reserve, industrial production (G.17), monthly",
+    "url": "https://www.federalreserve.gov/releases/g17/ipdisk/ip_sa.txt",
+    "note": "Not back by November 2026: the best month since the worst one was at 79% of the old level."
+   },
+   {
+    "what": "Output of US factories, mines and power plants",
+    "change": -0.172,
+    "after": 17,
+    "back": 76,
+    "against": "June 2009 against December 2007",
+    "basis": "measured",
+    "source": "Federal Reserve, industrial production (G.17), monthly",
+    "url": "https://www.federalreserve.gov/releases/g17/ipdisk/ip_sa.txt",
+    "note": "The bank crisis of 2008 is in this fall too."
+   },
+   {
+    "what": "Size of the US economy",
+    "change": -0.043,
+    "after": null,
+    "back": null,
+    "against": "lowest point against late 2007",
+    "basis": "measured",
+    "source": "Federal Reserve History, Great Recession",
+    "url": "https://www.federalreservehistory.org/essays/great-recession-of-200709",
+    "note": "The bank crisis is the larger cause. The source gives only the whole fall, not the month of the return."
+   }
+  ],
+  "mainIs": "seller",
+  "price": 0.7,
+  "priceOf": "US home prices, lowest against before",
+  "priceSource": "Federal Reserve History, Great Recession",
+  "priceUrl": "https://www.federalreservehistory.org/essays/great-recession-of-200709",
+  "why": "Too many homes had been built on easy loans, so when prices fell nobody needed new ones for years.",
+  "inputs": {
+   "lost": {
+    "value": 0.8,
+    "basis": "measured",
+    "source": "US Census Bureau, new homes started, April 2009 and January 2006",
+    "url": "https://www.census.gov/construction/nrc/pdf/newresconst_200904.pdf",
+    "known": "after",
+    "how": "2.28 million homes a year started in January 2006, 0.46 million in April 2009"
+   },
+   "months": {
+    "value": 60,
+    "basis": "measured",
+    "source": "Federal Reserve, industrial production (G.17), monthly",
+    "url": "https://www.federalreserve.gov/releases/g17/ipdisk/ip_sa.txt",
+    "known": "after",
+    "how": "building supplies were still far below January 2006 five years later, and never got back"
+   },
+   "stock": {
+    "value": 5.2,
+    "basis": "measured",
+    "source": "US Census Bureau, new homes sold, January 2006",
+    "url": "https://www.census.gov/construction/nrs/pdf/newressales_200601.pdf",
+    "known": "before",
+    "how": "unsold new homes in January 2006 would last 5.2 months of sales"
+   },
+   "others": {
+    "value": {
+     "share": 0.1,
+     "months": 12
+    },
+    "basis": "estimate",
+    "known": "before",
+    "how": "repairs, shops and offices use some of the same goods"
+   },
+   "need": {
+    "value": 0.5,
+    "basis": "estimate",
+    "known": "before",
+    "how": "share of building materials that goes into homes"
+   }
+  },
+  "published": 3,
+  "source": "US Census Bureau, new homes started, April 2009",
+  "url": "https://www.census.gov/construction/nrc/pdf/newresconst_200904.pdf",
+  "date": "2006-02-01",
+  "dateExact": false,
+  "read": "2026-12-21"
+ },
+ {
+  "id": "rareearths-2010",
+  "year": 2010,
+  "title": "China cuts rare earth exports",
+  "kind": "supply",
+  "cut": "China allowed far fewer rare earths out, and shipments to Japan stopped for weeks",
+  "seller": "China",
+  "buyer": "Japan and other makers of magnets and electronics",
+  "zones": {
+   "seller": [
+    "CHN"
+   ],
+   "buyer": [
+    "JPN",
+    "USA",
+    "EU27"
+   ]
+  },
+  "chain": "rare earths",
+  "lost": 0.4,
+  "lostOf": "rare earths that China let out, at a time when it made about 97% of the world's",
+  "months": 18,
+  "lasting": false,
+  "stock": 4.0,
+  "others": {
+   "share": 0.25,
+   "months": 1
+  },
+  "need": 0.3,
+  "observed": [
+   {
+    "what": "Cars and trucks made in the world in the year",
+    "change": 0.027,
+    "after": null,
+    "back": null,
+    "against": "2011 against 2010",
+    "basis": "measured",
+    "source": "Makers' association OICA counts, listed on Wikipedia (Automotive industry)",
+    "url": "https://en.wikipedia.org/wiki/Automotive_industry",
+    "note": "No fall. The Council on Foreign Relations study also finds little effect on output.",
+    "main": true
+   },
+   {
+    "what": "Rare earths sold abroad by China",
+    "change": -0.63,
+    "after": 24,
+    "back": null,
+    "against": "2012 against 2009",
+    "basis": "measured",
+    "source": "Numbers of Roskill in a study of China's rare earth rules (Mineral Economics, 2019), table 2",
+    "url": "https://link.springer.com/article/10.1007/s13563-019-00214-2/tables/2",
+    "note": "China counted 43,923 tonnes in 2009, 39,816 in 2010, 16,859 in 2011 and 16,266 in 2012. Buyers abroad counted 42,752, 56,488, 40,193 and 24,602 in the same years: much left without papers, so little was missing at first. By 2012 the limit no longer mattered: buyers had learned to use less."
+   }
+  ],
+  "mainIs": "buyer",
+  "price": 8.0,
+  "priceOf": "neodymium, July 2011 against April 2010 (dysprosium rose 11 times)",
+  "priceSource": "US Congressional Research Service, rare earths (R41347)",
+  "priceUrl": "https://sgp.fas.org/crs/natsec/R41347.pdf",
+  "why": "Users had stocks, used less, and smugglers filled part of the gap, so prices jumped but factories kept going.",
+  "inputs": {
+   "lost": {
+    "value": 0.4,
+    "basis": "reported",
+    "source": "US Congressional Research Service, rare earths (R41347)",
+    "url": "https://sgp.fas.org/crs/natsec/R41347.pdf",
+    "known": "after",
+    "how": "the limit China set for sales abroad: 50,145 tonnes in 2009 and 30,258 in 2010. What really left was only 9% lower in 2010, and 62% lower in 2011, than in 2009"
+   },
+   "months": {
+    "value": 18,
+    "basis": "reported",
+    "source": "US Congressional Research Service, rare earths (R41347)",
+    "url": "https://sgp.fas.org/crs/natsec/R41347.pdf",
+    "known": "after",
+    "how": "from the July 2010 cut to 2012, when buyers no longer used up what China allowed"
+   },
+   "stock": {
+    "value": 4.0,
+    "basis": "estimate",
+    "known": "before",
+    "how": "Gholz says users held stocks; the months are my guess"
+   },
+   "others": {
+    "value": {
+     "share": 0.25,
+     "months": 1
+    },
+    "basis": "reported",
+    "source": "Council on Foreign Relations, Gholz (2014)",
+    "url": "https://cdn.cfr.org/sites/default/files/pdf/2014/10/Energy%20Report_Gholz.pdf",
+    "known": "after",
+    "how": "smuggling was 15 to 30% of China's official output"
+   },
+   "need": {
+    "value": 0.3,
+    "basis": "estimate",
+    "known": "before",
+    "how": "share of Japan's car and electronics output that needs these magnets"
+   }
+  },
+  "published": 3,
+  "source": "US Congressional Research Service, rare earths (R41347)",
+  "url": "https://sgp.fas.org/crs/natsec/R41347.pdf",
+  "date": "2010-07-01",
+  "dateExact": false,
+  "read": "2026-12-21"
+ },
+ {
+  "id": "japan-2011",
+  "year": 2011,
+  "title": "Japan earthquake stops car parts",
+  "kind": "supply",
+  "cut": "An earthquake and a wave stopped plants for car parts and car chips in north-east Japan",
+  "seller": "part and chip makers in north-east Japan",
+  "buyer": "car makers in Japan and abroad",
+  "zones": {
+   "seller": [
+    "JPN"
+   ],
+   "buyer": [
+    "JPN",
+    "USA"
+   ]
+  },
+  "chain": "car parts",
+  "lost": 0.42,
+  "lostOf": "Japan's output of car parts",
+  "months": 6.5,
+  "lasting": false,
+  "stock": 0.3,
+  "others": {
+   "share": 0.6,
+   "months": 4
+  },
+  "need": 1.0,
+  "observed": [
+   {
+    "what": "Passenger cars made in Japan",
+    "change": -0.587,
+    "after": 1,
+    "back": null,
+    "against": "April 2011 against February 2011",
+    "basis": "measured",
+    "source": "Japan's trade ministry, White Paper 2011, part 4-1",
+    "url": "https://www.meti.go.jp/english/report/downloadfiles/2011WhitePaper/4-1.pdf",
+    "note": "54.2% down in March, then another 9.9% in April, where the source ends.",
+    "main": true
+   },
+   {
+    "what": "Output of Japan's factories and mines",
+    "change": -0.155,
+    "after": 0,
+    "back": null,
+    "against": "March 2011 against February 2011",
+    "basis": "measured",
+    "source": "Japan's trade ministry, White Paper 2011, part 4-1",
+    "url": "https://www.meti.go.jp/english/report/downloadfiles/2011WhitePaper/4-1.pdf",
+    "note": "Broken plants and lack of power are in this fall too. April brought back only 1%, and there the source ends."
+   },
+   {
+    "what": "Cars and light trucks made in the United States",
+    "change": -0.124,
+    "after": 1,
+    "back": 7,
+    "against": "April 2011 against March 2011",
+    "basis": "measured",
+    "source": "Federal Reserve, industrial production (G.17), monthly",
+    "url": "https://www.federalreserve.gov/releases/g17/ipdisk/ip_sa.txt"
+   },
+   {
+    "what": "Cars sold abroad by Japan",
+    "change": -0.679,
+    "after": 1,
+    "back": null,
+    "against": "April 2011 against April 2010",
+    "basis": "measured",
+    "source": "Japan's trade ministry, White Paper 2011, part 4-1",
+    "url": "https://www.meti.go.jp/english/report/downloadfiles/2011WhitePaper/4-1.pdf",
+    "note": "The source ends in April 2011."
+   }
+  ],
+  "mainIs": "buyer",
+  "price": null,
+  "why": "One missing chip or part stops a whole car, and the plants that make them had no twin elsewhere.",
+  "inputs": {
+   "lost": {
+    "value": 0.42,
+    "basis": "measured",
+    "source": "Japan's trade ministry, White Paper 2011, part 4-1",
+    "url": "https://www.meti.go.jp/english/report/downloadfiles/2011WhitePaper/4-1.pdf",
+    "known": "after",
+    "how": "car parts made in Japan, March 2011 against February"
+   },
+   "months": {
+    "value": 6.5,
+    "basis": "reported",
+    "source": "IEEE Spectrum, how Renesas recovered",
+    "url": "https://spectrum.ieee.org/how-japanese-chipmaker-renesas-recovered-from-the-earthquake",
+    "known": "after",
+    "how": "until the end of September, when the chip plant at Naka was due back at full output; it restarted in June"
+   },
+   "stock": {
+    "value": 0.3,
+    "basis": "estimate",
+    "known": "before",
+    "how": "car plants keep parts for hours or days, chips for some weeks"
+   },
+   "others": {
+    "value": {
+     "share": 0.6,
+     "months": 4
+    },
+    "basis": "reported",
+    "source": "IEEE Spectrum, how Renesas recovered",
+    "url": "https://spectrum.ieee.org/how-japanese-chipmaker-renesas-recovered-from-the-earthquake",
+    "known": "after",
+    "how": "Renesas moved about 60% of the plant's work to other plants"
+   },
+   "need": {
+    "value": 1.0,
+    "basis": "nature",
+    "known": "before",
+    "how": "a car cannot leave the plant with parts missing"
+   }
+  },
+  "published": 3,
+  "source": "Japan's trade ministry, White Paper 2011, part 4-1",
+  "url": "https://www.meti.go.jp/english/report/downloadfiles/2011WhitePaper/4-1.pdf",
+  "date": "2011-03-11",
+  "dateExact": true,
+  "read": "2026-12-21"
+ },
+ {
+  "id": "thaifloods-2011",
+  "year": 2011,
+  "title": "Thai floods stop hard disk plants",
+  "kind": "supply",
+  "cut": "Flood water stood in the factories that make hard disks and their parts",
+  "seller": "Thailand",
+  "buyer": "computer makers worldwide",
+  "zones": {
+   "seller": [
+    "SEA"
+   ],
+   "buyer": [
+    "USA",
+    "CHN"
+   ]
+  },
+  "chain": "hard disks",
+  "lost": 0.25,
+  "lostOf": "the world's hard disks",
+  "months": 6,
+  "lasting": false,
+  "stock": 2.0,
+  "others": {
+   "share": 0.05,
+   "months": 3
+  },
+  "need": 1.0,
+  "observed": [
+   {
+    "what": "Personal computers sold in the world",
+    "change": -0.014,
+    "after": 2,
+    "back": null,
+    "against": "last quarter of 2011 against a year before",
+    "basis": "measured",
+    "source": "Gartner counts, listed on Wikipedia (Market share of personal computer vendors)",
+    "url": "https://en.wikipedia.org/wiki/Market_share_of_personal_computer_vendors",
+    "note": "Sales were weak for other reasons too. The whole year still grew by 0.5%. The list gives no later quarter, so the time of the return is not known.",
+    "main": true
+   },
+   {
+    "what": "Hard disks shipped in the world",
+    "change": -0.296,
+    "after": 2,
+    "back": 12,
+    "against": "last quarter of 2011 against the quarter before",
+    "basis": "measured",
+    "source": "The Register, 29 February 2012",
+    "url": "https://www.theregister.com/2012/02/29/seagate_bouyed_by_thai_floods/",
+    "note": "175.2 to 123.3 million. Back within a year (https://www.computerworld.com/article/1526715/disk-drive-shipments-rebound-from-thai-floods.html)."
+   },
+   {
+    "what": "Factory output of Thailand in the year",
+    "change": -0.049,
+    "after": null,
+    "back": 12,
+    "against": "2011 against 2010",
+    "basis": "measured",
+    "source": "World Bank, yearly change in Thai factory output",
+    "url": "https://api.worldbank.org/v2/country/THA/indicator/NV.IND.MANF.KD.ZG?format=json&date=2009:2013",
+    "note": "A number for a whole year, so there is no worst month."
+   }
+  ],
+  "mainIs": "buyer",
+  "price": 1.28,
+  "priceOf": "average price a maker got for a disk (51 to 66 dollars)",
+  "priceSource": "Computerworld on drive shipments after the floods",
+  "priceUrl": "https://www.computerworld.com/article/1526715/disk-drive-shipments-rebound-from-thai-floods.html",
+  "why": "Makers used up their stocks and sold the dearer computers first, so few buyers went without.",
+  "inputs": {
+   "lost": {
+    "value": 0.25,
+    "basis": "reported",
+    "source": "Wikipedia, 2011 Thailand floods",
+    "url": "https://en.wikipedia.org/wiki/2011_Thailand_floods",
+    "known": "before",
+    "how": "Thailand made about a quarter of the world's hard disks"
+   },
+   "months": {
+    "value": 6,
+    "basis": "reported",
+    "source": "The Register, 13 March 2012",
+    "url": "https://www.theregister.co.uk/2012/03/13/thai_flood_malaysia_philippines_pc_market/",
+    "known": "after",
+    "how": "plants flooded in mid October 2011; output was near 80% of the old level in the first quarter of 2012"
+   },
+   "stock": {
+    "value": 2.0,
+    "basis": "reported",
+    "source": "Macworld on the fourth quarter of 2011",
+    "url": "https://www.macworld.com/article/215049/thai_floods_hit_q4_hard_drive_production.html",
+    "known": "before",
+    "how": "computer makers had enough disks for the last quarter of 2011"
+   },
+   "others": {
+    "value": {
+     "share": 0.05,
+     "months": 3
+    },
+    "basis": "estimate",
+    "known": "before",
+    "how": "rival plants needed Thai parts too"
+   },
+   "need": {
+    "value": 1.0,
+    "basis": "nature",
+    "known": "before",
+    "how": "almost every computer then had a hard disk"
+   }
+  },
+  "published": 3,
+  "source": "The Register, 29 February 2012",
+  "url": "https://www.theregister.com/2012/02/29/seagate_bouyed_by_thai_floods/",
+  "date": "2011-10-15",
+  "dateExact": true,
+  "read": "2026-12-21"
+ },
+ {
+  "id": "oilrigs-2015",
+  "year": 2015,
+  "title": "Oil price falls and drillers stop",
+  "kind": "demand",
+  "cut": "Oil firms stopped ordering new wells after the oil price more than halved",
+  "seller": "US drillers and makers of oil gear",
+  "buyer": "oil firms",
+  "zones": {
+   "seller": [
+    "USA"
+   ],
+   "buyer": [
+    "USA"
+   ]
+  },
+  "chain": "oil drilling",
+  "lost": 0.682,
+  "lostOf": "drilling of oil and gas wells in the United States",
+  "months": 60,
+  "lasting": true,
+  "stock": 3.0,
+  "others": {
+   "share": 0.05,
+   "months": 12
+  },
+  "need": 0.8,
+  "observed": [
+   {
+    "what": "Machines for mines and oil fields made in the United States",
+    "change": -0.576,
+    "after": 22,
+    "back": null,
+    "against": "October 2016 against November 2014",
+    "basis": "measured",
+    "source": "Federal Reserve, industrial production (G.17), monthly",
+    "url": "https://www.federalreserve.gov/releases/g17/ipdisk/ip_sa.txt",
+    "note": "Not back by November 2026: the best month since the worst one was at 69% of the old level.",
+    "main": true
+   },
+   {
+    "what": "Raw steel made in the United States",
+    "change": -0.191,
+    "after": 11,
+    "back": 126,
+    "against": "November 2015 against November 2014",
+    "basis": "measured",
+    "source": "Federal Reserve, industrial production (G.17), monthly",
+    "url": "https://www.federalreserve.gov/releases/g17/ipdisk/ip_sa.txt",
+    "note": "Cheap foreign steel is a cause too."
+   },
+   {
+    "what": "Oil and gas pumped in the United States",
+    "change": -0.038,
+    "after": 21,
+    "back": 26,
+    "against": "September 2016 against November 2014",
+    "basis": "measured",
+    "source": "Federal Reserve, industrial production (G.17), monthly",
+    "url": "https://www.federalreserve.gov/releases/g17/ipdisk/ip_sa.txt"
+   },
+   {
+    "what": "Output of US factories, mines and power plants",
+    "change": -0.052,
+    "after": 15,
+    "back": 44,
+    "against": "March 2016 against November 2014",
+    "basis": "measured",
+    "source": "Federal Reserve, industrial production (G.17), monthly",
+    "url": "https://www.federalreserve.gov/releases/g17/ipdisk/ip_sa.txt"
+   }
+  ],
+  "mainIs": "seller",
+  "price": 0.44,
+  "priceOf": "a barrel of oil, 2016 against 2014. Here the price is the cause, not an effect",
+  "priceSource": "Our World in Data, oil price each year",
+  "priceUrl": "https://ourworldindata.org/grapher/crude-oil-prices.csv",
+  "why": "At half the price most new wells lose money, so orders for rigs, pipes and steel stopped at once.",
+  "inputs": {
+   "lost": {
+    "value": 0.682,
+    "basis": "measured",
+    "source": "Federal Reserve, industrial production (G.17), monthly",
+    "url": "https://www.federalreserve.gov/releases/g17/ipdisk/ip_sa.txt",
+    "known": "after",
+    "how": "drilling index at its lowest against November 2014"
+   },
+   "months": {
+    "value": 60,
+    "basis": "measured",
+    "source": "Federal Reserve, industrial production (G.17), monthly",
+    "url": "https://www.federalreserve.gov/releases/g17/ipdisk/ip_sa.txt",
+    "known": "after",
+    "how": "drilling was still below November 2014 five years later, and never got back"
+   },
+   "stock": {
+    "value": 3.0,
+    "basis": "estimate",
+    "known": "before",
+    "how": "months of orders already signed"
+   },
+   "others": {
+    "value": {
+     "share": 0.05,
+     "months": 12
+    },
+    "basis": "estimate",
+    "known": "before",
+    "how": "mines buy a little of the same gear"
+   },
+   "need": {
+    "value": 0.8,
+    "basis": "estimate",
+    "known": "before",
+    "how": "share of drillers' and gear makers' sales that goes to oil firms"
+   }
+  },
+  "published": 2,
+  "source": "Federal Reserve, industrial production (G.17), monthly",
+  "url": "https://www.federalreserve.gov/releases/g17/ipdisk/ip_sa.txt",
+  "date": "2014-12-01",
+  "dateExact": false,
+  "read": "2026-12-21"
+ },
+ {
+  "id": "pandemic-2020",
+  "year": 2020,
+  "title": "Pandemic empties the skies",
+  "kind": "demand",
+  "cut": "Closed borders and fear of illness stopped people from flying",
+  "seller": "airlines and plane makers",
+  "buyer": "air travellers",
+  "zones": {
+   "seller": [
+    "USA",
+    "EU27"
+   ],
+   "buyer": [
+    "USA",
+    "EU27",
+    "CHN"
+   ]
+  },
+  "chain": "air travel",
+  "lost": 0.96,
+  "lostOf": "US air passengers at the worst point (the world lost 60% over the year)",
+  "months": 15,
+  "lasting": false,
+  "stock": 0.0,
+  "others": {
+   "share": 0.0,
+   "months": 0
+  },
+  "need": 1.0,
+  "observed": [
+   {
+    "what": "Aircraft and parts made in the United States",
+    "change": -0.306,
+    "after": 1,
+    "back": 8,
+    "against": "April 2020 against February 2020",
+    "basis": "measured",
+    "source": "Federal Reserve, industrial production (G.17), monthly",
+    "url": "https://www.federalreserve.gov/releases/g17/ipdisk/ip_sa.txt",
+    "note": "Plants were also closed to keep workers safe.",
+    "main": true
+   },
+   {
+    "what": "Air passengers in the world in the year",
+    "change": -0.602,
+    "after": null,
+    "back": null,
+    "against": "2020 against 2019",
+    "basis": "measured",
+    "source": "World Bank, air passengers carried",
+    "url": "https://api.worldbank.org/v2/country/WLD/indicator/IS.AIR.PSGR?format=json&date=2018:2023",
+    "note": "Still 4% below 2019 in 2023. A number for a whole year."
+   },
+   {
+    "what": "Cars and light trucks made in the United States",
+    "change": -0.992,
+    "after": 1,
+    "back": 4,
+    "against": "April 2020 against February 2020",
+    "basis": "measured",
+    "source": "Federal Reserve, industrial production (G.17), monthly",
+    "url": "https://www.federalreserve.gov/releases/g17/ipdisk/ip_sa.txt",
+    "note": "Another chain hit by the same event: car plants closed for weeks."
+   },
+   {
+    "what": "Cars made in the European Union",
+    "change": -0.841,
+    "after": 1,
+    "back": 7,
+    "against": "April 2020 against February 2020",
+    "basis": "measured",
+    "source": "Eurostat, industrial production, monthly (sts_inpr_m)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_m?format=JSON&lang=EN&geo=EU27_2020&geo=DE&nace_r2=B-D&nace_r2=C&nace_r2=C20&nace_r2=C29&s_adj=SCA&unit=I21&sinceTimePeriod=2019-01",
+    "note": "Another chain hit by the same event."
+   },
+   {
+    "what": "Output of US factories, mines and power plants",
+    "change": -0.166,
+    "after": 1,
+    "back": 24,
+    "against": "April 2020 against February 2020",
+    "basis": "measured",
+    "source": "Federal Reserve, industrial production (G.17), monthly",
+    "url": "https://www.federalreserve.gov/releases/g17/ipdisk/ip_sa.txt"
+   }
+  ],
+  "mainIs": "seller",
+  "price": null,
+  "why": "Almost nobody could or wanted to fly, and seats that stay empty are lost for good.",
+  "inputs": {
+   "lost": {
+    "value": 0.96,
+    "basis": "measured",
+    "source": "US Bureau of Transportation Statistics, passengers after shocks",
+    "url": "https://rosap.ntl.bts.gov/view/dot/82202/dot_82202_DS1.pdf",
+    "known": "after",
+    "how": "US passengers in April 2020 against a year before"
+   },
+   "months": {
+    "value": 15,
+    "basis": "measured",
+    "source": "US Bureau of Transportation Statistics, passengers after shocks",
+    "url": "https://rosap.ntl.bts.gov/view/dot/82202/dot_82202_DS1.pdf",
+    "known": "after",
+    "how": "US passengers were back at 82% of 2019 in June 2021"
+   },
+   "stock": {
+    "value": 0.0,
+    "basis": "nature",
+    "known": "before",
+    "how": "an empty seat cannot be kept for later"
+   },
+   "others": {
+    "value": {
+     "share": 0.0,
+     "months": 0
+    },
+    "basis": "nature",
+    "known": "before",
+    "how": "airlines had no other flyers to turn to"
+   },
+   "need": {
+    "value": 1.0,
+    "basis": "nature",
+    "known": "before",
+    "how": "without passengers an airline has little to sell"
+   }
+  },
+  "published": 2,
+  "source": "US Bureau of Transportation Statistics, passengers after shocks",
+  "url": "https://rosap.ntl.bts.gov/view/dot/82202/dot_82202_DS1.pdf",
+  "date": "2020-03-01",
+  "dateExact": false,
+  "read": "2026-12-21"
+ },
+ {
+  "id": "huawei-2020",
+  "year": 2020,
+  "title": "Huawei cut off from foreign chips",
+  "kind": "supply",
+  "cut": "US rules stopped chip plants everywhere from making Huawei's best chips",
+  "seller": "chip plants that use US tools, mostly in Taiwan",
+  "buyer": "Huawei",
+  "zones": {
+   "seller": [
+    "TWN",
+    "USA"
+   ],
+   "buyer": [
+    "CHN"
+   ]
+  },
+  "chain": "phone chips",
+  "lost": 0.7,
+  "lostOf": "the advanced chips Huawei used",
+  "months": 35.5,
+  "lasting": false,
+  "stock": 3.7,
+  "others": {
+   "share": 0.2,
+   "months": 12
+  },
+  "need": 0.54,
+  "observed": [
+   {
+    "what": "Huawei's sales in the year",
+    "change": -0.286,
+    "after": 15,
+    "back": null,
+    "against": "2021 against 2020",
+    "basis": "measured",
+    "source": "Huawei, annual report 2021",
+    "url": "https://www.huawei.com/en/news/2022/3/huawei-annual-report-2021",
+    "note": "Part of this is the sale of its Honor phone brand in November 2020. Sales in 2025 were still 1% below 2020.",
+    "main": true
+   },
+   {
+    "what": "Huawei's sales of phones and other goods for people",
+    "change": -0.496,
+    "after": 15,
+    "back": null,
+    "against": "2021 against 2020",
+    "basis": "measured",
+    "source": "Huawei, annual report 2021",
+    "url": "https://www.huawei.com/en/news/2022/3/huawei-annual-report-2021",
+    "note": "The sale of Honor is in this fall too. I do not know when it came back."
+   }
+  ],
+  "mainIs": "buyer",
+  "price": null,
+  "why": "Phones need the best chips and nobody else could make them, so the stock ran out and the phone business halved.",
+  "inputs": {
+   "lost": {
+    "value": 0.7,
+    "basis": "estimate",
+    "known": "after",
+    "how": "all of its own best chips stopped, some older ones could still be bought"
+   },
+   "months": {
+    "value": 35.5,
+    "basis": "reported",
+    "source": "Wikipedia, HiSilicon",
+    "url": "https://en.wikipedia.org/wiki/HiSilicon",
+    "known": "after",
+    "how": "15 September 2020 to 29 August 2023, when Huawei showed a phone with a chip made in China"
+   },
+   "stock": {
+    "value": 3.7,
+    "basis": "measured",
+    "source": "Huawei, annual report 2020",
+    "url": "https://www-file.huawei.com/minisite/media/annual_report/annual_report_2020_en.pdf",
+    "known": "before",
+    "how": "goods in store at the end of 2019 worth 167.4 billion yuan, against 536.1 billion of yearly costs"
+   },
+   "others": {
+    "value": {
+     "share": 0.2,
+     "months": 12
+    },
+    "basis": "estimate",
+    "known": "after",
+    "how": "some chips for older networks were allowed by licence"
+   },
+   "need": {
+    "value": 0.54,
+    "basis": "measured",
+    "source": "Huawei, annual report 2020",
+    "url": "https://www-file.huawei.com/minisite/media/annual_report/annual_report_2020_en.pdf",
+    "known": "before",
+    "how": "phones and other goods for people were 54% of sales"
+   }
+  },
+  "published": 3,
+  "source": "Wikipedia, HiSilicon",
+  "url": "https://en.wikipedia.org/wiki/HiSilicon",
+  "date": "2020-09-15",
+  "dateExact": true,
+  "read": "2026-12-21"
+ },
+ {
+  "id": "carchips-2021",
+  "year": 2021,
+  "title": "Chip shortage stops car plants",
+  "kind": "supply",
+  "cut": "Car makers could not get enough chips after cancelling orders in 2020",
+  "seller": "chip makers",
+  "buyer": "car makers worldwide",
+  "zones": {
+   "seller": [
+    "TWN",
+    "JPN",
+    "USA"
+   ],
+   "buyer": [
+    "USA",
+    "EU27",
+    "JPN"
+   ]
+  },
+  "chain": "car chips",
+  "lost": 0.088,
+  "lostOf": "chips for the world's cars, worked out from cars not built",
+  "months": 17,
+  "lasting": false,
+  "stock": 1.0,
+  "others": {
+   "share": 0.1,
+   "months": 12
+  },
+  "need": 1.0,
+  "observed": [
+   {
+    "what": "Cars and light trucks made in the United States",
+    "change": -0.286,
+    "after": 7,
+    "back": 17,
+    "against": "September 2021 against January 2021",
+    "basis": "measured",
+    "source": "Federal Reserve, industrial production (G.17), monthly",
+    "url": "https://www.federalreserve.gov/releases/g17/ipdisk/ip_sa.txt",
+    "main": true
+   },
+   {
+    "what": "Cars made in the European Union",
+    "change": -0.266,
+    "after": 7,
+    "back": 19,
+    "against": "September 2021 against January 2021",
+    "basis": "measured",
+    "source": "Eurostat, industrial production, monthly (sts_inpr_m)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_m?format=JSON&lang=EN&geo=EU27_2020&geo=DE&nace_r2=B-D&nace_r2=C&nace_r2=C20&nace_r2=C29&s_adj=SCA&unit=I21&sinceTimePeriod=2019-01"
+   },
+   {
+    "what": "Cars made in Germany",
+    "change": -0.342,
+    "after": 6,
+    "back": 21,
+    "against": "August 2021 against January 2021",
+    "basis": "measured",
+    "source": "Eurostat, industrial production, monthly (sts_inpr_m)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_m?format=JSON&lang=EN&geo=EU27_2020&geo=DE&nace_r2=B-D&nace_r2=C&nace_r2=C20&nace_r2=C29&s_adj=SCA&unit=I21&sinceTimePeriod=2019-01"
+   },
+   {
+    "what": "Cars and trucks made in the world in the year",
+    "change": -0.127,
+    "after": null,
+    "back": null,
+    "against": "2021 against 2019",
+    "basis": "measured",
+    "source": "Makers' association OICA counts, listed on Wikipedia (Automotive industry)",
+    "url": "https://en.wikipedia.org/wiki/Automotive_industry",
+    "note": "A number for a whole year, so there is no worst month. In 2022, the last year in the list, it was still 7% below 2019."
+   }
+  ],
+  "mainIs": "buyer",
+  "price": 1.3,
+  "priceOf": "used cars in the United States, May 2021 against a year before",
+  "priceSource": "Federal Reserve Bank of Cleveland, chips and car prices",
+  "priceUrl": "https://www.clevelandfed.org/publications/economic-commentary/2021/ec-202117-semiconductor-shortages-vehicle-production-prices",
+  "why": "A car with one chip missing cannot be sold, and chip plants were already full with other orders.",
+  "circular": "lost is worked out from the cars that were not built, so this row cannot test how big the effect is, only its timing",
+  "inputs": {
+   "lost": {
+    "value": 0.088,
+    "basis": "reported",
+    "source": "AlixPartners, 23 September 2021",
+    "url": "https://www.alixpartners.com/newsroom/press-release-shortages-related-to-semiconductors-to-cost-the-auto-industry-210-billion-in-revenues-this-year-says-new-alixpartners-forecast/",
+    "known": "after",
+    "how": "7.7 million cars not built, against 80.1 million built in 2021"
+   },
+   "months": {
+    "value": 17,
+    "basis": "measured",
+    "source": "Federal Reserve, industrial production (G.17), monthly",
+    "url": "https://www.federalreserve.gov/releases/g17/ipdisk/ip_sa.txt",
+    "known": "after",
+    "how": "until US output of cars and light trucks was back at the level of January 2021"
+   },
+   "stock": {
+    "value": 1.0,
+    "basis": "estimate",
+    "known": "before",
+    "how": "about a month of chips held by car makers and their suppliers"
+   },
+   "others": {
+    "value": {
+     "share": 0.1,
+     "months": 12
+    },
+    "basis": "estimate",
+    "known": "before",
+    "how": "new chip lines take a year or more"
+   },
+   "need": {
+    "value": 1.0,
+    "basis": "nature",
+    "known": "before",
+    "how": "every new car needs hundreds of chips"
+   }
+  },
+  "published": 2,
+  "source": "AlixPartners, 23 September 2021",
+  "url": "https://www.alixpartners.com/newsroom/press-release-shortages-related-to-semiconductors-to-cost-the-auto-industry-210-billion-in-revenues-this-year-says-new-alixpartners-forecast/",
+  "date": "2021-02-01",
+  "dateExact": false,
+  "read": "2026-12-21"
+ },
+ {
+  "id": "suez-2021",
+  "year": 2021,
+  "title": "Stuck ship blocks the Suez Canal",
+  "kind": "supply",
+  "cut": "One ship ran aground and closed the canal for six days",
+  "seller": "Suez Canal",
+  "buyer": "traders between Asia and Europe",
+  "zones": {
+   "seller": [
+    "AFR"
+   ],
+   "buyer": [
+    "EU27",
+    "CHN"
+   ]
+  },
+  "chain": "sea trade",
+  "lost": 0.12,
+  "lostOf": "world goods trade",
+  "months": 0.2,
+  "lasting": false,
+  "stock": 1.0,
+  "others": {
+   "share": 0.05,
+   "months": 0.5
+  },
+  "need": 0.3,
+  "observed": [
+   {
+    "what": "World goods trade in the month",
+    "change": 0.022,
+    "after": null,
+    "back": null,
+    "against": "March 2021 against February 2021",
+    "basis": "measured",
+    "source": "CPB World Trade Monitor, March 2021",
+    "url": "https://www.cpb.nl/en/world-trade-monitor-march-2021",
+    "note": "No fall.",
+    "main": true
+   },
+   {
+    "what": "World goods trade in the month after",
+    "change": 0.005,
+    "after": null,
+    "back": null,
+    "against": "April 2021 against March 2021",
+    "basis": "measured",
+    "source": "CPB World Trade Monitor, April 2021",
+    "url": "https://www.cpb.nl/en/world-trade-monitor-april-2021",
+    "note": "No fall."
+   }
+  ],
+  "mainIs": "near",
+  "price": null,
+  "why": "Six days is shorter than the stock on the shelves, and the queue was gone within a week.",
+  "inputs": {
+   "lost": {
+    "value": 0.12,
+    "basis": "reported",
+    "source": "Wikipedia, 2021 Suez Canal obstruction",
+    "url": "https://en.wikipedia.org/wiki/2021_Suez_Canal_obstruction",
+    "known": "before",
+    "how": "about 12% of world trade went through the canal"
+   },
+   "months": {
+    "value": 0.2,
+    "basis": "measured",
+    "source": "Wikipedia, 2021 Suez Canal obstruction",
+    "url": "https://en.wikipedia.org/wiki/2021_Suez_Canal_obstruction",
+    "known": "after",
+    "how": "23 to 29 March 2021; the queue was gone on 3 April"
+   },
+   "stock": {
+    "value": 1.0,
+    "basis": "estimate",
+    "known": "before",
+    "how": "about a month of goods in shops and factories"
+   },
+   "others": {
+    "value": {
+     "share": 0.05,
+     "months": 0.5
+    },
+    "basis": "estimate",
+    "known": "after",
+    "how": "a few ships went round Africa"
+   },
+   "need": {
+    "value": 0.3,
+    "basis": "estimate",
+    "known": "before",
+    "how": "share of Europe's goods output that uses parts or sales by this road"
+   }
+  },
+  "published": 2,
+  "source": "Wikipedia, 2021 Suez Canal obstruction",
+  "url": "https://en.wikipedia.org/wiki/2021_Suez_Canal_obstruction",
+  "date": "2021-03-23",
+  "dateExact": true,
+  "read": "2026-12-21"
+ },
+ {
+  "id": "grain-2022",
+  "year": 2022,
+  "title": "War closes Ukraine's grain ports",
+  "kind": "supply",
+  "cut": "War closed the ports through which Ukraine sold most of its grain",
+  "seller": "Ukraine",
+  "buyer": "countries that buy grain",
+  "zones": {
+   "seller": [
+    "REU"
+   ],
+   "buyer": [
+    "AFR",
+    "MEA",
+    "SAS"
+   ]
+  },
+  "chain": "grain",
+  "lost": 0.089,
+  "lostOf": "world wheat sold between countries (for maize it was 16%)",
+  "months": 5.2,
+  "lasting": false,
+  "stock": 3.6,
+  "others": {
+   "share": 0.6,
+   "months": 6
+  },
+  "need": 0.19,
+  "observed": [
+   {
+    "what": "Wheat bought by Ethiopia from all sellers",
+    "change": 0.01,
+    "after": null,
+    "back": null,
+    "against": "March to November 2022 against the year before",
+    "basis": "study",
+    "source": "World Trade Organization, One year of war in Ukraine",
+    "url": "https://www.wto.org/english/res_e/booksp_e/oneyukr_e.pdf",
+    "note": "No fall, although what came from Ukraine fell by 99.9%.",
+    "main": true
+   },
+   {
+    "what": "World cereal prices",
+    "change": 0.194,
+    "after": 3,
+    "back": 13,
+    "against": "May 2022 against February 2022",
+    "basis": "measured",
+    "source": "UN food agency FAO, food price index by month",
+    "url": "https://www.fao.org/media/docs/worldfoodsituationlibraries/wfs-library/food_price_indices_data.csv"
+   },
+   {
+    "what": "World food prices",
+    "change": 0.131,
+    "after": 1,
+    "back": 5,
+    "against": "March 2022 against February 2022",
+    "basis": "measured",
+    "source": "UN food agency FAO, food price index by month",
+    "url": "https://www.fao.org/media/docs/worldfoodsituationlibraries/wfs-library/food_price_indices_data.csv"
+   },
+   {
+    "what": "Ukraine's own economy in the year",
+    "change": -0.288,
+    "after": null,
+    "back": null,
+    "against": "2022 against 2021",
+    "basis": "measured",
+    "source": "World Bank, yearly growth of Ukraine",
+    "url": "https://api.worldbank.org/v2/country/UKR/indicator/NY.GDP.MKTP.KD.ZG?format=json&date=2020:2024",
+    "note": "The war as a whole, not only the ports. A number for a whole year. In 2024 it was still 22% below 2021."
+   }
+  ],
+  "mainIs": "buyer",
+  "price": 1.2,
+  "priceOf": "wheat, March 2022 against February 2022",
+  "priceSource": "UN food agency FAO, food prices, 8 April 2022",
+  "priceUrl": "https://www.fao.org/newsroom/detail/fao-food-price-index-posts-significant-leap-in-march/en",
+  "why": "The world had over three months of grain in store and other sellers shipped more, so poor buyers paid more but still got grain.",
+  "inputs": {
+   "lost": {
+    "value": 0.089,
+    "basis": "measured",
+    "source": "Our World in Data, food sold abroad by Ukraine and Russia",
+    "url": "https://ourworldindata.org/grapher/food-exports-ukraine-russia.csv",
+    "known": "before",
+    "how": "Ukraine sold 8.9% of the wheat traded in the world in 2019"
+   },
+   "months": {
+    "value": 5.2,
+    "basis": "reported",
+    "source": "Wikipedia, Black Sea Grain Initiative",
+    "url": "https://en.wikipedia.org/wiki/Black_Sea_Grain_Initiative",
+    "known": "after",
+    "how": "24 February to 1 August 2022, when the first ship left under the Black Sea deal"
+   },
+   "stock": {
+    "value": 3.6,
+    "basis": "measured",
+    "source": "UN food agency FAO, food prices, 8 April 2022",
+    "url": "https://www.fao.org/newsroom/detail/fao-food-price-index-posts-significant-leap-in-march/en",
+    "known": "before",
+    "how": "world cereal stores were 29.7% of a year's use"
+   },
+   "others": {
+    "value": {
+     "share": 0.6,
+     "months": 6
+    },
+    "basis": "estimate",
+    "known": "after",
+    "how": "the WTO report names Argentina, the EU and the US as new sellers; the share is my guess"
+   },
+   "need": {
+    "value": 0.19,
+    "basis": "measured",
+    "source": "Our World in Data, what people eat by country",
+    "url": "https://ourworldindata.org/grapher/dietary-composition-by-country.csv",
+    "known": "before",
+    "how": "wheat gives 18.6% of the food energy people eat (34% in Egypt)"
+   }
+  },
+  "published": 4,
+  "source": "World Trade Organization, One year of war in Ukraine",
+  "url": "https://www.wto.org/english/res_e/booksp_e/oneyukr_e.pdf",
+  "date": "2022-02-24",
+  "dateExact": true,
+  "read": "2026-12-21"
+ },
+ {
+  "id": "gas-2022",
+  "year": 2022,
+  "title": "Russia cuts its gas to Europe",
+  "kind": "supply",
+  "cut": "Russia closed most of its gas pipes to the European Union",
+  "seller": "Russia",
+  "buyer": "European Union",
+  "zones": {
+   "seller": [
+    "RUS"
+   ],
+   "buyer": [
+    "EU27"
+   ]
+  },
+  "chain": "gas",
+  "lost": 0.31,
+  "lostOf": "all gas used in the European Union",
+  "months": 54,
+  "lasting": true,
+  "stock": 1.1,
+  "others": {
+   "share": 0.46,
+   "months": 12
+  },
+  "need": 0.25,
+  "observed": [
+   {
+    "what": "Output of EU factories, mines and power plants",
+    "change": -0.032,
+    "after": 22,
+    "back": 36,
+    "against": "January 2024 against February 2022",
+    "basis": "measured",
+    "source": "Eurostat, industrial production, monthly (sts_inpr_m)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_m?format=JSON&lang=EN&geo=EU27_2020&geo=DE&nace_r2=B-D&nace_r2=C&nace_r2=C20&nace_r2=C29&s_adj=SCA&unit=I21&sinceTimePeriod=2019-01",
+    "note": "In the first year there was no clear fall. Weak world demand is a cause of the later fall too. The very lowest month came later, in May 2024 (4.7% down), after the 24 months in which we look.",
+    "main": true
+   },
+   {
+    "what": "Chemicals made in the European Union",
+    "change": -0.22,
+    "after": 21,
+    "back": null,
+    "against": "December 2023 against February 2022",
+    "basis": "measured",
+    "source": "Eurostat, industrial production, monthly (sts_inpr_m)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_m?format=JSON&lang=EN&geo=EU27_2020&geo=DE&nace_r2=B-D&nace_r2=C&nace_r2=C20&nace_r2=C29&s_adj=SCA&unit=I21&sinceTimePeriod=2019-01",
+    "note": "Not back by October 2026: the best month since the worst one was at 85% of the old level."
+   },
+   {
+    "what": "Chemicals made in Germany",
+    "change": -0.221,
+    "after": 9,
+    "back": null,
+    "against": "December 2022 against February 2022",
+    "basis": "measured",
+    "source": "Eurostat, industrial production, monthly (sts_inpr_m)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_m?format=JSON&lang=EN&geo=EU27_2020&geo=DE&nace_r2=B-D&nace_r2=C&nace_r2=C20&nace_r2=C29&s_adj=SCA&unit=I21&sinceTimePeriod=2019-01",
+    "note": "Not back by October 2026: the best month since the worst one was at 88% of the old level."
+   },
+   {
+    "what": "Gas used in the European Union",
+    "change": -0.193,
+    "after": null,
+    "back": null,
+    "against": "August 2022 to January 2023 against the mean of five years",
+    "basis": "measured",
+    "source": "Eurostat news, 21 February 2023",
+    "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20230221-1",
+    "note": "One number for six months, so there is no worst month. The source ends in January 2023."
+   }
+  ],
+  "mainIs": "buyer",
+  "price": 2.4,
+  "priceOf": "gas in the Netherlands, mean of 2022 against mean of 2021 (eight times 2019)",
+  "priceSource": "Our World in Data, natural gas prices",
+  "priceUrl": "https://ourworldindata.org/grapher/natural-gas-prices.csv",
+  "why": "Gas by ship, full stores, a mild winter and saving filled the gap, but at prices that made chemical plants cut back for good.",
+  "inputs": {
+   "lost": {
+    "value": 0.31,
+    "basis": "measured",
+    "source": "Wikipedia, Russia and European Union gas dispute and Eurostat gas use",
+    "url": "https://en.wikipedia.org/wiki/2022%E2%80%932023_Russia%E2%80%93European_Union_gas_dispute",
+    "known": "after",
+    "how": "gas by pipe from Russia: 155 billion cubic metres in 2021 and 28 in 2023, against 413 used in the EU in 2021"
+   },
+   "months": {
+    "value": 54,
+    "basis": "measured",
+    "source": "Eurostat, gas bought abroad by month (nrg_ti_gasm)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ti_gasm?format=JSON&lang=EN&geo=EU27_2020&partner=RU&partner=TOTAL&siec=G3000&siec=G3200&unit=MIO_M3&sinceTimePeriod=2020-01",
+    "known": "after",
+    "how": "27 April 2022 to October 2026, the last month in the data, and still low"
+   },
+   "stock": {
+    "value": 1.1,
+    "basis": "measured",
+    "source": "Eurostat, gas in store by month (nrg_stk_gasm)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_stk_gasm?format=JSON&lang=EN&geo=EU27_2020&unit=MIO_M3&sinceTimePeriod=2021-06",
+    "known": "before",
+    "how": "37.6 billion cubic metres in store at the end of April 2022, three days after the first pipe closed, against 34.5 used in a normal month"
+   },
+   "others": {
+    "value": {
+     "share": 0.46,
+     "months": 12
+    },
+    "basis": "measured",
+    "source": "Eurostat, gas bought abroad by month (nrg_ti_gasm)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ti_gasm?format=JSON&lang=EN&geo=EU27_2020&partner=RU&partner=TOTAL&siec=G3000&siec=G3200&unit=MIO_M3&sinceTimePeriod=2020-01",
+    "known": "after",
+    "how": "gas by ship rose from 80 billion cubic metres in 2021 to 139 in 2023; the rest was saved"
+   },
+   "need": {
+    "value": 0.25,
+    "basis": "measured",
+    "source": "Our World in Data, gas as a share of energy",
+    "url": "https://ourworldindata.org/grapher/gas-share-energy.csv",
+    "known": "before",
+    "how": "gas gave 25.2% of EU energy in 2021"
+   }
+  },
+  "published": 5,
+  "source": "Wikipedia, Russia and European Union gas dispute",
+  "url": "https://en.wikipedia.org/wiki/2022%E2%80%932023_Russia%E2%80%93European_Union_gas_dispute",
+  "date": "2022-04-27",
+  "dateExact": true,
+  "read": "2026-12-21"
+ },
+ {
+  "id": "graphicscards-2022",
+  "year": 2022,
+  "title": "Crypto miners stop buying graphics cards",
+  "kind": "demand",
+  "cut": "Digital coin prices crashed and Ethereum stopped rewarding work done on graphics cards",
+  "seller": "Nvidia and other card makers",
+  "buyer": "people who mined digital coins",
+  "zones": {
+   "seller": [
+    "USA",
+    "TWN"
+   ],
+   "buyer": [
+    "USA",
+    "CHN",
+    "EU27"
+   ]
+  },
+  "chain": "graphics cards",
+  "lost": 0.25,
+  "lostOf": "graphics cards sold for games and mining",
+  "months": 60,
+  "lasting": true,
+  "stock": 3.3,
+  "others": {
+   "share": 0.0,
+   "months": 12
+  },
+  "need": 0.44,
+  "observed": [
+   {
+    "what": "Nvidia's sales of game cards in a quarter",
+    "change": -0.566,
+    "after": 6,
+    "back": 36,
+    "against": "quarter to 30 October 2022 against quarter to 1 May 2022",
+    "basis": "measured",
+    "source": "Nvidia, results for the quarter to 30 October 2022",
+    "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2023",
+    "note": "3.62 to 1.57 billion dollars. Fewer computers were bought after the pandemic too. Back at 3.8 billion in the quarter to April 2025 (https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2026).",
+    "main": true
+   }
+  ],
+  "mainIs": "seller",
+  "price": null,
+  "why": "Miners stopped buying and sold their old cards, so shops were full and orders to Nvidia more than halved.",
+  "inputs": {
+   "lost": {
+    "value": 0.25,
+    "basis": "estimate",
+    "known": "after",
+    "how": "nobody published how many cards went to miners; guesses run from a tenth to a quarter and more"
+   },
+   "months": {
+    "value": 60,
+    "basis": "reported",
+    "source": "Ethereum, the Merge",
+    "url": "https://ethereum.org/en/roadmap/merge/",
+    "known": "before",
+    "how": "the change of 15 September 2022 ended this kind of mining for good"
+   },
+   "stock": {
+    "value": 3.3,
+    "basis": "measured",
+    "source": "Nvidia, results for the quarter to 1 May 2022",
+    "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2023",
+    "known": "before",
+    "how": "Nvidia held goods worth 3.16 billion dollars, against costs of 2.86 billion a quarter"
+   },
+   "others": {
+    "value": {
+     "share": 0.0,
+     "months": 12
+    },
+    "basis": "estimate",
+    "known": "before",
+    "how": "players had bought early during the pandemic"
+   },
+   "need": {
+    "value": 0.44,
+    "basis": "measured",
+    "source": "Nvidia, results for the quarter to 1 May 2022",
+    "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2023",
+    "known": "before",
+    "how": "game cards were 3.62 of 8.29 billion dollars of Nvidia's sales"
+   }
+  },
+  "published": 3,
+  "source": "Nvidia, results for the quarter to 30 October 2022",
+  "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2023",
+  "date": "2022-05-01",
+  "dateExact": false,
+  "read": "2026-12-21"
+ },
+ {
+  "id": "redsea-2024",
+  "year": 2024,
+  "title": "Attacks empty the Red Sea route",
+  "kind": "supply",
+  "cut": "Attacks from Yemen made most ships leave the short road between Asia and Europe",
+  "seller": "Red Sea and Suez route",
+  "buyer": "traders between Asia and Europe",
+  "zones": {
+   "seller": [
+    "MEA",
+    "AFR"
+   ],
+   "buyer": [
+    "EU27",
+    "CHN"
+   ]
+  },
+  "chain": "sea trade",
+  "lost": 0.084,
+  "lostOf": "world goods trade (12% used this route and 70% of the ship tonnage left it)",
+  "months": 23,
+  "lasting": true,
+  "stock": 1.0,
+  "others": {
+   "share": 1.0,
+   "months": 0.5
+  },
+  "need": 0.3,
+  "observed": [
+   {
+    "what": "World goods trade in the month",
+    "change": 0.009,
+    "after": null,
+    "back": null,
+    "against": "January 2024 against December 2023",
+    "basis": "measured",
+    "source": "CPB World Trade Monitor, January 2024",
+    "url": "https://www.cpb.nl/en/world-trade-monitor-january-2024",
+    "note": "No fall. December 2023 was up 1.0% as well (https://www.cpb.nl/en/world-trade-monitor-december-2023).",
+    "main": true
+   },
+   {
+    "what": "Output of EU factories, mines and power plants",
+    "change": -0.006,
+    "after": null,
+    "back": null,
+    "against": "mean of January 2024 to March 2024 against mean of September 2023 to November 2023",
+    "basis": "measured",
+    "source": "Eurostat, industrial production, monthly (sts_inpr_m)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_m?format=JSON&lang=EN&geo=EU27_2020&geo=DE&nace_r2=B-D&nace_r2=C&nace_r2=C20&nace_r2=C29&s_adj=SCA&unit=I21&sinceTimePeriod=2019-01",
+    "note": "Hardly any change. One known stop: a Tesla plant near Berlin closed for two weeks."
+   }
+  ],
+  "mainIs": "near",
+  "price": 3.56,
+  "priceOf": "sending a box from Shanghai to Europe, February 2024 against December 2023",
+  "priceSource": "Wikipedia, Red Sea crisis",
+  "priceUrl": "https://en.wikipedia.org/wiki/Red_Sea_crisis",
+  "why": "There was another road: the trip round Africa takes longer and costs more, but the goods still came.",
+  "inputs": {
+   "lost": {
+    "value": 0.084,
+    "basis": "measured",
+    "source": "UN trade body UNCTAD, Review of Maritime Transport 2024, read in the project's own research file",
+    "url": "https://unctad.org/publication/review-maritime-transport-2024",
+    "known": "after",
+    "how": "12% of world trade times a 70% fall in Suez tonnage by mid 2024"
+   },
+   "months": {
+    "value": 23,
+    "basis": "reported",
+    "source": "Wikipedia, Red Sea crisis",
+    "url": "https://en.wikipedia.org/wiki/Red_Sea_crisis",
+    "known": "after",
+    "how": "19 November 2023 to the pause of attacks in October 2025; ships were not back by then"
+   },
+   "stock": {
+    "value": 1.0,
+    "basis": "estimate",
+    "known": "before",
+    "how": "about a month of goods in shops and factories"
+   },
+   "others": {
+    "value": {
+     "share": 1.0,
+     "months": 0.5
+    },
+    "basis": "reported",
+    "source": "Wikipedia, Red Sea crisis",
+    "url": "https://en.wikipedia.org/wiki/Red_Sea_crisis",
+    "known": "after",
+    "how": "ships went round Africa, up to two weeks longer"
+   },
+   "need": {
+    "value": 0.3,
+    "basis": "estimate",
+    "known": "before",
+    "how": "share of Europe's goods output that uses parts or sales by this road"
+   }
+  },
+  "published": 3,
+  "source": "Wikipedia, Red Sea crisis",
+  "url": "https://en.wikipedia.org/wiki/Red_Sea_crisis",
+  "date": "2023-11-19",
+  "dateExact": true,
+  "read": "2026-12-21"
+ },
+ {
+  "id": "fluids-2024",
+  "year": 2024,
+  "title": "Hurricane Helene stops hospital fluids",
+  "kind": "supply",
+  "cut": "Flood water closed the plant that filled most US bags of hospital fluid",
+  "seller": "Baxter's plant at North Cove",
+  "buyer": "US hospitals",
+  "zones": {
+   "seller": [
+    "USA"
+   ],
+   "buyer": [
+    "USA"
+   ]
+  },
+  "chain": "hospital fluids",
+  "lost": 0.6,
+  "lostOf": "US hospital fluids",
+  "months": 4.6,
+  "lasting": false,
+  "stock": 0.5,
+  "others": {
+   "share": 0.4,
+   "months": 2
+  },
+  "need": 0.5,
+  "observed": [
+   {
+    "what": "American sales of Baxter's fluids, pumps and tubes in the quarter",
+    "change": -0.085,
+    "after": 3,
+    "back": null,
+    "against": "last quarter of 2024 against the quarter before",
+    "basis": "reported",
+    "source": "Baxter, results for 2024 and for the third quarter of 2024",
+    "url": "https://investor.baxter.com/investors/events-and-news/news/press-release-details/2025/Baxter-Reports-Fourth-Quarter-and-Full-Year-2024-Results/default.aspx",
+    "note": "561 against 613 million dollars (https://investor.baxter.com/investors/events-and-news/news/press-release-details/2024/Baxter-Reports-Third-Quarter-2024-Results/default.aspx). Against the same quarter a year before it was 2.1% (573 million). Pumps sold well, so fluids alone fell more; Baxter gives no number for them. In November 2024 it expected to lose 150 to 160 million dollars, in February 2025 it said that the loss had been smaller. The plant was back at its old output by then; when sales came back I do not know. I found no count of what hospitals went without; they could order their full usual amount of the main fluids by the end of 2024 (https://www.baxter.com/news-insights/baxter-response-recovery-efforts-following-hurricane-helene).",
+    "main": true
+   },
+   {
+    "what": "Pure quartz from Spruce Pine, a stone needed to make chips",
+    "change": -1.0,
+    "after": 0,
+    "back": 1,
+    "against": "October 2024 against before the storm",
+    "basis": "measured",
+    "source": "US Geological Survey, quartz (2025)",
+    "url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-quartz.pdf",
+    "note": "Another chain hit by the same storm. Both mines stopped on 26 September and were back at full output in October."
+   },
+   {
+    "what": "Chips made in the United States",
+    "change": 0.009,
+    "after": null,
+    "back": null,
+    "against": "mean of October 2024 to December 2024 against mean of July 2024 to September 2024",
+    "basis": "measured",
+    "source": "Federal Reserve, industrial production (G.17), monthly",
+    "url": "https://www.federalreserve.gov/releases/g17/ipdisk/ip_sa.txt",
+    "note": "No fall after the quartz stop."
+   }
+  ],
+  "mainIs": "seller",
+  "price": null,
+  "why": "Fluid saved from the flood, bags from abroad and careful use carried hospitals until the plant was back.",
+  "inputs": {
+   "lost": {
+    "value": 0.6,
+    "basis": "reported",
+    "source": "Wikipedia, Hurricane Helene",
+    "url": "https://en.wikipedia.org/wiki/Hurricane_Helene",
+    "known": "before",
+    "how": "the plant made about 60% of US fluids for drips and dialysis"
+   },
+   "months": {
+    "value": 4.6,
+    "basis": "measured",
+    "source": "Baxter, results for 2024",
+    "url": "https://investor.baxter.com/investors/events-and-news/news/press-release-details/2025/Baxter-Reports-Fourth-Quarter-and-Full-Year-2024-Results/default.aspx",
+    "known": "after",
+    "how": "27 September 2024 to February 2025, when all ten lines were back at the old level"
+   },
+   "stock": {
+    "value": 0.5,
+    "basis": "estimate",
+    "known": "before",
+    "how": "hospitals and stores held about two weeks"
+   },
+   "others": {
+    "value": {
+     "share": 0.4,
+     "months": 2
+    },
+    "basis": "estimate",
+    "known": "after",
+    "how": "bags came from Baxter plants abroad and from rivals"
+   },
+   "need": {
+    "value": 0.5,
+    "basis": "estimate",
+    "known": "before",
+    "how": "share of hospital care that uses such fluids"
+   }
+  },
+  "published": 2,
+  "source": "Baxter, results for 2024",
+  "url": "https://investor.baxter.com/investors/events-and-news/news/press-release-details/2025/Baxter-Reports-Fourth-Quarter-and-Full-Year-2024-Results/default.aspx",
+  "date": "2024-09-27",
+  "dateExact": true,
+  "read": "2026-12-21"
+ },
+ {
+  "id": "magnets-2025",
+  "year": 2025,
+  "title": "China limits rare earth magnets",
+  "kind": "supply",
+  "cut": "China asked for a licence for each sale of seven rare earths and the magnets made with them",
+  "seller": "China",
+  "buyer": "car makers worldwide",
+  "zones": {
+   "seller": [
+    "CHN"
+   ],
+   "buyer": [
+    "EU27",
+    "USA",
+    "JPN"
+   ]
+  },
+  "chain": "rare earths",
+  "lost": 0.75,
+  "lostOf": "magnets sold abroad by China, which makes over 90% of the world's",
+  "months": 7,
+  "lasting": false,
+  "stock": 2.0,
+  "others": {
+   "share": 0.05,
+   "months": 12
+  },
+  "need": 1.0,
+  "observed": [
+   {
+    "what": "Cars made in the European Union",
+    "change": 0.004,
+    "after": null,
+    "back": null,
+    "against": "mean of May 2025 to August 2025 against mean of January 2025 to March 2025",
+    "basis": "measured",
+    "source": "Eurostat, industrial production, monthly (sts_inpr_m)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_m?format=JSON&lang=EN&geo=EU27_2020&geo=DE&nace_r2=B-D&nace_r2=C&nace_r2=C20&nace_r2=C29&s_adj=SCA&unit=I21&sinceTimePeriod=2019-01",
+    "note": "No clear fall in the total, although several plants and lines stopped for days (https://clepa.eu/mediaroom/urgent-action-needed-as-chinas-export-restrictions-on-rare-earths-disrupt-european-automotive-supply-chains/).",
+    "main": true
+   },
+   {
+    "what": "Cars and light trucks made in the United States",
+    "change": 0.089,
+    "after": null,
+    "back": null,
+    "against": "mean of May 2025 to August 2025 against mean of January 2025 to March 2025",
+    "basis": "measured",
+    "source": "Federal Reserve, industrial production (G.17), monthly",
+    "url": "https://www.federalreserve.gov/releases/g17/ipdisk/ip_sa.txt",
+    "note": "No fall. January 2025 was a weak month, so the rise looks larger than it was."
+   }
+  ],
+  "mainIs": "buyer",
+  "price": null,
+  "why": "Makers used what they had, licences came slowly but in time, and only some plants stopped for a few days.",
+  "inputs": {
+   "lost": {
+    "value": 0.75,
+    "basis": "measured",
+    "source": "European Central Bank, Economic Bulletin 6/2025, box on rare earths",
+    "url": "https://www.ecb.europa.eu/press/economic-bulletin/focus/2025/html/ecb.ebbox202506_01~44d432008e.en.html",
+    "known": "after",
+    "how": "magnets shipped from China in May 2025 against a year before"
+   },
+   "months": {
+    "value": 7,
+    "basis": "reported",
+    "source": "US Geological Survey, rare earths (2026)",
+    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf",
+    "known": "after",
+    "how": "4 April to November 2025, when China paused its wider limits and gave general licences to some sellers"
+   },
+   "stock": {
+    "value": 2.0,
+    "basis": "estimate",
+    "known": "before",
+    "how": "the central bank says makers had not built up stocks; two months is my guess"
+   },
+   "others": {
+    "value": {
+     "share": 0.05,
+     "months": 12
+    },
+    "basis": "estimate",
+    "known": "before",
+    "how": "hardly any magnet plants outside China"
+   },
+   "need": {
+    "value": 1.0,
+    "basis": "nature",
+    "known": "before",
+    "how": "petrol and electric cars both use many such magnets"
+   }
+  },
+  "published": 2,
+  "source": "European Central Bank, Economic Bulletin 6/2025, box on rare earths",
+  "url": "https://www.ecb.europa.eu/press/economic-bulletin/focus/2025/html/ecb.ebbox202506_01~44d432008e.en.html",
+  "date": "2025-04-04",
+  "dateExact": true,
+  "read": "2026-12-21"
+ },
+ {
+  "id": "hormuz-2026",
+  "year": 2026,
+  "title": "War closes the Strait of Hormuz",
+  "kind": "supply",
+  "cut": "War stopped most tankers in the strait that carries a fifth of the world's oil",
+  "seller": "Gulf states",
+  "buyer": "oil buyers, mostly in Asia",
+  "zones": {
+   "seller": [
+    "SAU",
+    "MEA"
+   ],
+   "buyer": [
+    "CHN",
+    "JPN",
+    "IND",
+    "KOR",
+    "EU27",
+    "USA"
+   ]
+  },
+  "chain": "oil",
+  "lost": 0.2,
+  "lostOf": "world oil use",
+  "months": 8,
+  "lasting": false,
+  "stock": 3.1,
+  "others": {
+   "share": 0.5,
+   "months": 3
+  },
+  "need": 0.335,
+  "observed": [
+   {
+    "what": "Output of EU factories, mines and power plants",
+    "change": 0.006,
+    "after": null,
+    "back": null,
+    "against": "mean of March 2026 to October 2026 against mean of December 2025 to February 2026",
+    "basis": "measured",
+    "source": "Eurostat, industrial production, monthly (sts_inpr_m)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_m?format=JSON&lang=EN&geo=EU27_2020&geo=DE&nace_r2=B-D&nace_r2=C&nace_r2=C20&nace_r2=C29&s_adj=SCA&unit=I21&sinceTimePeriod=2019-01",
+    "note": "No fall by October 2026.",
+    "main": true
+   },
+   {
+    "what": "Output of US factories, mines and power plants",
+    "change": 0.014,
+    "after": null,
+    "back": null,
+    "against": "mean of March 2026 to November 2026 against mean of December 2025 to February 2026",
+    "basis": "measured",
+    "source": "Federal Reserve, industrial production (G.17), monthly",
+    "url": "https://www.federalreserve.gov/releases/g17/ipdisk/ip_sa.txt",
+    "note": "No fall by November 2026. The US sells oil and gas itself."
+   },
+   {
+    "what": "Oil the Gulf states could not pump, as a share of world output",
+    "change": -0.1,
+    "after": 3,
+    "back": null,
+    "against": "May 2026 against before the war",
+    "basis": "measured",
+    "source": "US Energy Information Administration, Short-Term Energy Outlook, read in the project's own research file",
+    "url": "https://www.eia.gov/outlooks/steo/report/global_oil.php",
+    "note": "10.9 million barrels a day. Still 4.8 million in September."
+   }
+  ],
+  "mainIs": "near",
+  "price": 1.75,
+  "priceOf": "a barrel of Brent oil, highest against just before (72 to 126 dollars)",
+  "priceSource": "Wikipedia, 2026 Strait of Hormuz crisis",
+  "priceUrl": "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis",
+  "why": "Half of the oil found another way out and stores covered much of the rest, so prices jumped but rich countries kept working; poorer Asian buyers had to save fuel.",
+  "thin": "The worst hit buyers are in Asia, and I found no monthly output numbers for them.",
+  "inputs": {
+   "lost": {
+    "value": 0.2,
+    "basis": "measured",
+    "source": "US Energy Information Administration, oil through chokepoints, read in the project's own research file",
+    "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+    "known": "before",
+    "how": "about a fifth of the oil the world uses came through the strait"
+   },
+   "months": {
+    "value": 8,
+    "basis": "reported",
+    "source": "Wikipedia, 2026 Strait of Hormuz crisis",
+    "url": "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis",
+    "known": "after",
+    "how": "28 February to mid October 2026, when flows were near 82% of the old level"
+   },
+   "stock": {
+    "value": 3.1,
+    "basis": "measured",
+    "source": "Eurostat, emergency oil stocks by month (nrg_stk_oem)",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_stk_oem?format=JSON&lang=EN&geo=DE&geo=ES&geo=FR&sinceTimePeriod=2025-10",
+    "known": "before",
+    "how": "Germany, France and Spain held 95 to 96 days of oil purchases in January 2026"
+   },
+   "others": {
+    "value": {
+     "share": 0.5,
+     "months": 3
+    },
+    "basis": "measured",
+    "source": "US Energy Information Administration, Short-Term Energy Outlook, read in the project's own research file",
+    "url": "https://www.eia.gov/outlooks/steo/report/global_oil.php",
+    "known": "after",
+    "how": "21.6 million barrels a day used the strait and at most 10.9 were shut in (May), so about half found another way out"
+   },
+   "need": {
+    "value": 0.335,
+    "basis": "measured",
+    "source": "Our World in Data, oil as a share of energy",
+    "url": "https://ourworldindata.org/grapher/oil-share-energy.csv",
+    "known": "before",
+    "how": "oil gave 33.5% of world energy in 2025"
+   }
+  },
+  "published": 5,
+  "source": "Wikipedia, 2026 Strait of Hormuz crisis",
+  "url": "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis",
+  "date": "2026-02-28",
+  "dateExact": true,
+  "read": "2026-12-21"
+ }
+]

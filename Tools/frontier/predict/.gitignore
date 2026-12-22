@@ -1,0 +1,13 @@
+__pycache__/
+work/
+/results.json
+/predict.json
+/examples.json
+/no_peek.json
+/no_peek_all_years.json
+/laws/results.json
+/laws/predict.json
+/laws/examples.json
+/laws/no_peek.json
+/combine/*.json
+/combine/tables.npz

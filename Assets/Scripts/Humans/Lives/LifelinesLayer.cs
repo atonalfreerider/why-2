@@ -321,7 +321,8 @@ namespace Why.Humans.Lives
                 if (tiers[t].Alpha >= ShownAlpha) densest = t;
             }
 
-            HumansLod.Publish(peoplePerLine[stream] / (1 << densest), names[stream]);
+            // from afar many streams are in view, and the name of the nearest would only be a riddle
+            HumansLod.Publish(peoplePerLine[stream] / (1 << densest), densest > 0 ? names[stream] : "");
         }
 
         /// <summary>1 in the presets where people are the subject.</summary>

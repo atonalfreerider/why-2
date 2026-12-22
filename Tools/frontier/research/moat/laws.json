@@ -381,7 +381,7 @@
    "seenIn": [
     {
      "id": "nvidia",
-     "why": "keeps 60 cents of a dollar; its largest buyers now build their own chips"
+     "why": "keeps 66 cents of a dollar; its largest buyers now build their own chips"
     },
     {
      "id": "intel",
@@ -410,7 +410,7 @@
   },
   {
    "id": "big",
-   "says": "Big grows on big.",
+   "says": "Big stays big.",
    "more": "Big firms do not grow faster. They swing less and live longer, and so the few gather most.",
    "number": "after ten years 55 of 100 small listed firms are gone, of 100 giants only 7",
    "value": 0.07,

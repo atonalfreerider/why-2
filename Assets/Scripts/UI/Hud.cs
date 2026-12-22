@@ -71,7 +71,7 @@ namespace Why.UI
             { "footprint", (null, "People above the life they farm, above the matter they dig.") },
             { "smv", ("United States", "Each line is a life. It rises while others seek that person out.") },
             { "present", (null, "Every line that has not ended arrives here.") },
-            { "frontier", (null, "Everyone alive, standing on what they own.") },
+            { "frontier", (null, "Why it is as it is, where everyone stands, what may come.") },
         };
 
         /// <summary>A left click that moves further than this (1080p pixels) is a drag, not a click.</summary>

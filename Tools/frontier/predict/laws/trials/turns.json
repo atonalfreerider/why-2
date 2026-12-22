@@ -1,0 +1,98 @@
+{
+ "first engine": {
+  "falling": 112,
+  "comes_back": 110,
+  "things": [
+   "aircon",
+   "broadband",
+   "car",
+   "cb_radio",
+   "colour_tv",
+   "computer",
+   "console",
+   "dialup",
+   "dryer",
+   "dvd",
+   "freezer",
+   "internet",
+   "landline",
+   "mp3",
+   "pay_tv",
+   "payphone",
+   "radio",
+   "snapchat",
+   "tv",
+   "twitter",
+   "vcr",
+   "washer"
+  ],
+  "today": [
+   "landline",
+   "pay_tv",
+   "twitter"
+  ]
+ },
+ "new engine": {
+  "falling": 112,
+  "comes_back": 96,
+  "things": [
+   "aircon",
+   "broadband",
+   "car",
+   "cb_radio",
+   "colour_tv",
+   "computer",
+   "console",
+   "dialup",
+   "dryer",
+   "dvd",
+   "freezer",
+   "internet",
+   "landline",
+   "mp3",
+   "pay_tv",
+   "payphone",
+   "radio",
+   "snapchat",
+   "tv",
+   "twitter",
+   "vcr",
+   "washer"
+  ],
+  "today": [
+   "pay_tv",
+   "twitter"
+  ]
+ },
+ "10 years later": {
+  "falling": 38,
+  "stood_higher": 20,
+  "higher": [
+   "car",
+   "cb_radio",
+   "colour_tv",
+   "internet",
+   "landline",
+   "radio",
+   "washer"
+  ],
+  "not_higher": [
+   "dialup",
+   "landline",
+   "payphone",
+   "tv"
+  ]
+ },
+ "20 years later": {
+  "falling": 15,
+  "stood_higher": 10,
+  "higher": [
+   "car",
+   "radio",
+   "washer"
+  ],
+  "not_higher": [
+   "landline"
+  ]
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "abroad": {
+  "mobile": {
+   "the real rival": {
+    "gain": 7.385250641476315,
+    "low": 0.8131147041262601,
+    "high": 13.95738657882637,
+    "trials": 15395,
+    "stretches": 5,
+    "years": 43
+   },
+   "a rival that stands still": {
+    "gain": 9.519638356149606,
+    "low": 1.9511800155501495,
+    "high": 17.088096696749062,
+    "trials": 15395,
+    "stretches": 5,
+    "years": 43
+   },
+   "a made-up rival of 30": {
+    "gain": 9.423922166011812,
+    "low": 1.5779525361288718,
+    "high": 17.26989179589475,
+    "trials": 15395,
+    "stretches": 5,
+    "years": 43
+   },
+   "a made-up rival of 60": {
+    "gain": 8.077059727979552,
+    "low": 1.8363926310761656,
+    "high": 14.31772682488294,
+    "trials": 15395,
+    "stretches": 5,
+    "years": 43
+   },
+   "the real one against the still one": {
+    "gain": -2.3486986638613816,
+    "low": -3.775690284336397,
+    "high": -0.9217070433863661,
+    "trials": 15395,
+    "stretches": 5,
+    "years": 43
+   }
+  },
+  "fixed": {
+   "the real rival": {
+    "gain": -0.8142606559790933,
+    "low": -11.144557747128903,
+    "high": 9.516036435170719,
+    "trials": 15836,
+    "stretches": 5,
+    "years": 43
+   },
+   "a rival that stands still": {
+    "gain": -3.245305766928852,
+    "low": -9.144501561190818,
+    "high": 2.653890027333113,
+    "trials": 15836,
+    "stretches": 5,
+    "years": 43
+   },
+   "a made-up rival of 30": {
+    "gain": -2.261653923425122,
+    "low": -6.3866843879711235,
+    "high": 1.8633765411208794,
+    "trials": 15836,
+    "stretches": 5,
+    "years": 43
+   },
+   "a made-up rival of 60": {
+    "gain": -3.1569674984771368,
+    "low": -6.934536607136356,
+    "high": 0.6206016101820824,
+    "trials": 15836,
+    "stretches": 5,
+    "years": 43
+   },
+   "the real one against the still one": {
+    "gain": 2.357742637561988,
+    "low": -12.780381864317906,
+    "high": 17.49586713944188,
+    "trials": 15836,
+    "stretches": 5,
+    "years": 43
+   }
+  }
+ },
+ "home": {
+  "the real rivals": {
+   "gain": 0.6514906949038224,
+   "low": 0.2955282178436594,
+   "high": 1.0074531719639854,
+   "trials": 2192,
+   "stretches": 5,
+   "years": 76
+  },
+  "rivals that stand still": {
+   "gain": -0.22269148818814255,
+   "low": -0.7374546992863481,
+   "high": 0.292071722910063,
+   "trials": 2192,
+   "stretches": 5,
+   "years": 76
+  },
+  "the real ones against the still ones": {
+   "gain": 0.8716114661623808,
+   "low": 0.14321873532373897,
+   "high": 1.6000041970010228,
+   "trials": 2192,
+   "stretches": 5,
+   "years": 76
+  }
+ }
+}

@@ -60,6 +60,10 @@ Shader "Why/ChHull"
                 float4 count = LOAD_TEXTURE2D_LOD(_ChCount, int2(i, CH_HANG), 0), fill = LOAD_TEXTURE2D_LOD(_ChCount, int2(i, CH_FILL), 0);
                 float left = smoothstep(0.10, 0.85, fill.x), solid = left * ChGrown(n.level) * smoothstep(3, 6, count.z) * smoothstep(0.30, 0.95, ChainSure(i, 0.5, leaves));
                 if (solid <= 0.05) return o;
+                float px;
+                ChainClip(n.at, px);
+                // from so far that its leaves are only grains, it shows a little more, to carry the form; they still stand on it
+                float seen = ChainGrain(i).x * px, far = smoothstep(8, 2.5, seen);
                 float3 room = float3(n.reach, n.tall, n.reach), grow = room * lerp(0.35, 1, solid), at = n.at + v.at * grow;
                 float3 eye = TransformWorldToObject(_WorldSpaceCameraPos) - at;
                 float3 look = normalize(v.way / max(room, 1e-5));
@@ -71,14 +75,12 @@ Shader "Why/ChHull"
                 turns.y = mine > 0 && dot(b1, eye) <= 0 ? 1 : 0.75 * v.side1.w;
                 turns.z = mine > 0 && dot(b2, eye) <= 0 ? 1 : 0.75 * v.side2.w;
                 o.turns = turns;
-                float px;
-                ChainClip(n.at, px);
                 o.positionCS = TransformObjectToHClip(at);
                 float3 world = TransformObjectToWorld(at), normal = TransformObjectToWorldNormal(look);
-                float light = lerp(1, lerp(0.2, 1, ChStands(n.glow)), _ChLeaf.y), seen = ChainGrain(i).x * px;
+                float light = lerp(1, lerp(0.2, 1, ChStands(n.glow)), _ChLeaf.y);
                 float3 tier = ChFaded(ChLeafTier(ChWhich(n.works, v.of.y)), ChHue(light, count.w));
                 o.colour = float4(tier, light * _ChCrown.y * ChAir(o.positionCS.w) * (0.62 + 0.76 * v.of.z));
-                o.tone = float2(WhyFacetTone(normal, world, _WorldSpaceCameraPos, v.of.z, 1), smoothstep(8, 2.5, seen));
+                o.tone = float2(WhyFacetTone(normal, world, _WorldSpaceCameraPos, v.of.z, 1), far);
                 return o;
             }
 
@@ -87,7 +89,7 @@ Shader "Why/ChHull"
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
                 float edge = WhyFacetEdge(i.bary, i.turns, 0.8, 0.10), tone = i.tone.x, far = i.tone.y;
                 // quite dark, so that the shards stand out; from afar brighter, for then it is what carries the form
-                float strength = lerp(0.012, 0.06, far) + lerp(0.11, 0.30, far) * tone + edge * lerp(0.42, 0.34, far);
+                float strength = lerp(0.012, 0.065, far) + lerp(0.11, 0.31, far) * tone + edge * lerp(0.42, 0.34, far);
                 return half4(ChInk(i.colour.rgb * strength * i.colour.a) + 0.0012, 1);
             }
             ENDHLSL

@@ -115,7 +115,7 @@ Shader "Why/ChLeaf"
                 int tier = ChWhich(n.works, min(v.rank.x, 0.9999));
                 // at the peak a leaf of the mind is a small lamp itself: its shade is half as deep
                 float peak = ChPeak(sun, tier), tone = ChTone(day, sun);
-                float strength = lerp(tone, 1.15, 0.55 * peak * grains) * mine * (root ? 0.85 : 1) * lerp(1, 0.90, near) * _ChCrown.y;
+                float strength = lerp(tone, 1.15, 0.55 * peak * grains) * mine * (root ? 0.85 : 1) * lerp(1, 0.90, near) * lerp(1, 0.92, grains) * _ChCrown.y;
                 float3 col = lerp(ChLeafTier(tier), ChLeafLit(tier), saturate(sun * sun * 1.2 * day + f.fresh + peak));
                 o.shine.x = -1;
                 if (gold)

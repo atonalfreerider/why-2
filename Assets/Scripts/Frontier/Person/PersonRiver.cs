@@ -372,7 +372,9 @@ namespace Why.Frontier
                 int tenth = Mathf.Clamp(Mathf.FloorToInt((rest[i] + 0.5f) * 10), 0, 9);
                 float x = Pays((tenth + 0.5f) / 10 - 0.5f, Breadth), size = PayerSize(apart > 0.5f ? tenth : 5, apart);
                 strandT[2 * N + i] = new Vector4(hand[i], PersonLaw.Chance(i, 8), -PersonLaw.Belt + HeadHigh * size - Shift.y, x * apart);
-                strandT[3 * N + i] = new Vector4(blade[i].x, blade[i].y, 0, 0);
+                // where a hundred blades say how much is theirs, what stays leaves the ring from their slice of it
+                Vector2 leaves = Self.Work.Parts > 0 ? PersonWheel.Slice(Self.Work.Parts) : blade[i];
+                strandT[3 * N + i] = new Vector4(leaves.x, leaves.y, 0, 0);
             }
 
             strand.SetPixelData(strandT, 0);
@@ -382,6 +384,7 @@ namespace Why.Frontier
             float ring = RingRadius(Breadth), ahead = Self.Owns ? Mathf.Clamp(0.35f * Breadth, 1.0f, 1.5f) : Mathf.Clamp(2.0f + 0.3f * (Breadth - 2), 2.0f, 2.4f);
             Material m = material;
             m.SetVector(RiverId, new Vector4(Breadth, Thick, ahead, Self.Owns ? 1 : 0));
+            if (Self.Work.Parts > 0) ring = PersonWheel.Through / 0.80f;
             m.SetVector(RingId, new Vector4(RingAhead, ring, Ring(Shift, Breadth).y - Shift.y, Rise));
             m.SetVector(FadeId, new Vector4(Gone, Whole, 22, Rest * Arrived));
             // somebody who lies is under their river and hides nothing of it

@@ -1,5 +1,6 @@
 // What somebody owns (PersonWheel.cs): a ring of blades cut from facets, round their river like the wheel of a turbine. Each facet wholly one
-// tier, light on the edges where it turns, a light that runs from blade to blade; where a blade has caught a strand it shines gold.
+// tier, light on the edges where it turns, a light that runs from blade to blade; where a blade has caught a strand it shines gold. In the
+// ring of a hundred the blades that are theirs are gold, the others dim in the colour of what the firm is made of, and no light runs.
 Shader "Why/PnRing"
 {
     Properties
@@ -83,6 +84,13 @@ Shader "Why/PnRing"
                 {
                     float2 d = i.ring - _PnCatch[k].xy;
                     gold = max(gold, _PnCatch[k].z * exp(-dot(d, d) / 0.045));
+                }
+
+                if (i.own.w > 1.5)
+                {
+                    // the slice that is theirs, and the rest of the hundred: quiet, so that the slice is seen first
+                    float3 d = i.own.w > 2.5 ? PN_GOLD * (0.55 + 0.75 * tone + 0.55 * edge) : WhyFacetLight(tier, 0.20 + tone * 0.55, edge * 0.45, 0);
+                    return half4(d * _PnShow.x, 1);
                 }
 
                 float3 c = WhyFacetLight(tier, 0.12 + tone * 0.90, edge * 0.55, lit * 0.8);

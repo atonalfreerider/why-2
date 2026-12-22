@@ -92,20 +92,20 @@ Shader "Why/PnVapour"
                 float R = _At.w, run;
                 float3 X = float3(_More.x, 0, _More.y), F = float3(-_More.y, 0, _More.x), Y = F * 0.9135 + float3(0, 0.4067, 0), N = cross(X, Y);
                 float2 b1 = Bell(g.xy), b2 = Bell(k.xy);
-                if (!few && h.x < 0.18)
+                if (!few && h.x < 0.035)
                 {
-                    // the way up: five arms that open into the ring
-                    float t = frac(pow(max(h.y, 1e-4), 0.9) + PnRun(0.045)), rr = 0.020 + R * pow(smoothstep(0.34, 1, t), 1.5), th = floor(h.z * 5) * 1.2566 + 0.5 + t * 2.4;
+                    // the way up: one thin thread that goes over into the ring at its near side
+                    float t = frac(pow(max(h.y, 1e-4), 0.9) + PnRun(0.045));
                     if (t > _Look.z) return o;
-                    q = _Src.xyz + pow(max(t, 1e-4), 0.85) * (_At.xyz - _Src.xyz) + (X * cos(th) + Y * sin(th)) * rr + float3(b1, b2.x) * (0.007 + 0.016 * t);
+                    q = _Src.xyz + pow(max(t, 1e-4), 0.85) * (_At.xyz - _Src.xyz) - F * R * pow(smoothstep(0.55, 1, t), 1.5) + float3(b1, b2.x) * 0.0022;
                     run = 0.8;
                 }
                 else
                 {
                     float turn = PnRun(1.0 / 90), a = 6.2831853 * ((few ? (i + 0.5) / max(1, _Src.w) : h.y) + turn), thin = h.z < 0.82 ? 1 : 0;
-                    float r = R * (1 + (few ? 0 : b1.x * lerp(0.060, 0.014, thin)));
+                    float r = R * (1 + (few ? 0 : b1.x * lerp(0.022, 0.006, thin)));
                     if (_Look.z < 0.5 + 0.5 * frac(a / 6.2831853)) return o;
-                    q = _At.xyz + (X * cos(a) + Y * sin(a)) * r + N * (few ? 0 : b1.y * lerp(0.030, 0.009, thin));
+                    q = _At.xyz + (X * cos(a) + Y * sin(a)) * r + N * (few ? 0 : b1.y * lerp(0.012, 0.004, thin));
                     if (few)
                     {
                         // a handful: a string of beads that rises from the shoulder in one bow, never a ring round a head; from whoever sleeps straight out of the chest

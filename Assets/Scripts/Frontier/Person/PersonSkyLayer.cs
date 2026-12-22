@@ -203,7 +203,8 @@ namespace Why.Frontier
                     p.Src = new Vector4(heart.x, heart.y + 0.10f, heart.z, Mathf.Min(n, GoldParts * points));
                     if (which == 0) GoldAt = p.At;
                     float each = n < 60 ? 0.0075f : Mathf.Min(0.030f, Mathf.Sqrt(0.45f * 2 * Mathf.PI * radius * 0.075f / (n * Mathf.PI)));
-                    p.Look = new Vector4(each, (n < 60 ? 0.95f : 1.15f) * o.There * near * door * (PersonState.Choosing ? 0.1f : 1), PersonRoot.Came(2.8f, 4.4f) * Mathf.SmoothStep(0, 1, shown[which]) * 1.01f, first);
+                    // a ring of fire is thin and half as bright: it stands behind what is said of them
+                    p.Look = new Vector4(each, (n < 60 ? 0.95f : 0.58f) * o.There * near * door * (PersonState.Choosing ? 0.1f : 1), PersonRoot.Came(2.8f, 4.4f) * Mathf.SmoothStep(0, 1, shown[which]) * 1.01f, first);
                     p.More = new Vector4(right.x, right.y, o.Self.Owns ? 0 : o.Asleep, 0);
                 }
 
@@ -217,7 +218,8 @@ namespace Why.Frontier
             PersonSelf s = PersonState.Self;
             PersonNet.Output o = PersonState.Net.Out("content");
             PersonCast.One one = PersonCast.Now.Two[0];
-            bool does = s != null && o != null && s.Does[o.Index] && one.Self != null && PersonState.Beside == null;
+            // vapour rises all the time only where posts are what this person makes; elsewhere one sees it where one sends one (at Attention)
+            bool does = s != null && o != null && s.Does[o.Index] && one.Self != null && PersonState.Beside == null && s.Work.First == o.id;
             float small = does ? PersonRoot.At(0.85f, 0, 0, 0, 0.5f) * PersonRoot.Came(4.4f, 6.0f) * (1 - Mathf.SmoothStep(0, 1, PersonRoot.Near * 1.6f)) * (PersonState.Choosing ? 0.1f : 1) : 0;
             if (small > 0.01f)
             {

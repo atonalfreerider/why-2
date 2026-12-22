@@ -76,6 +76,8 @@ FARMS = "us-farmer cocoa-farmer farmer-india".split()
 OWN = {"giant-founder": "Their slice of the firm", "franchise-owner": "The restaurant", "mobile-money-agent": "The stall"}
 # sources said again without guessing whether somebody is a man or a woman
 SOURCES = {"giant-founder": "Amazon annual report 2025; Revenue Memo on the share report of November 2026"}
+# of a hundred parts of the firm, how many somebody owns; the same number stands in the title and in build_companies.py
+PARTS = {"giant-founder": 8}
 # the outputs as they are called beside their light
 NAMES = {"hours": "Work", "craft": "A craft", "made-once": "Made once, sold often", "capital": "Savings", "money-lent": "Savings lent", "business": "A firm", "founder-share": "A slice of a young firm",
          "teaching": "Teaching", "kin-care": "A child", "content": "Posts", "good-name": "A good name", "votes-and-time": "A vote, an evening", "own-learning": "Learning", "rented-home": "A rented home"}
@@ -99,6 +101,7 @@ def main():
             title, payer, many, stands = words[id]; first = FIRST.get(id, "hours")
             r.update(title=title, payer=payer, many=many, stands=stands, first=first, called=OWN.get(id) or ("The harvest" if id in FARMS else "Shifts" if id in SHIFTS else NAMES[first]))
         if id in SOURCES: r["source"] = SOURCES[id]
+        if id in PARTS: r["parts"] = PARTS[id]
         out.append(r)
     missing = [w["id"] for w in web["work"] if w["kind"] == "person" and w["id"] not in words]; extra = [k for k in words if k not in known]
     if missing or extra: raise SystemExit(f"no words for {missing}, words for nobody {extra}")

@@ -350,7 +350,9 @@ namespace Why.Frontier
 
                 Run(f, i == 0 ? s : PersonState.Beside);
                 // until the first lives have come there is no road, and no start of one
-                if (f.Go.activeSelf != (f.Version > 0 && !hidden)) f.Go.SetActive(f.Version > 0 && !hidden);
+                // whoever's slice of a firm is being shown has no road in the picture until one asks what may come
+                bool away = i == 0 && s != null && s.Work.Parts > 0 && PersonRoot.Door(Lens.Future) < 0.02f;
+                if (f.Go.activeSelf != (f.Version > 0 && !hidden && !away)) f.Go.SetActive(f.Version > 0 && !hidden && !away);
                 if (f.Version > 0) Show(f, cast, i, dt);
             }
 

@@ -308,7 +308,7 @@ Shader "Why/PnRoad"
                     if (l.kind < 0.5) return o;
                     float3 centre = 0.5 * (l.p0 + l.p1), from = _Brow.xyz - _Origin.xyz;
                     float3 at[2];
-                    float t = max(0, _Fly.y - 0.24 * (1 - v.pos.y)), t2 = t + 0.02;
+                    float t = max(0, _Fly.y - 0.15 * (1 - v.pos.y)), t2 = t + 0.012;
                     for (int k = 0; k < 2; k++)
                     {
                         float u = k == 0 ? t : t2, e = u * u * (3 - 2 * u);
@@ -317,7 +317,7 @@ Shader "Why/PnRoad"
 
                     float3 eye = TransformWorldToObject(_WorldSpaceCameraPos);
                     float3 side = normalize(cross(at[1] - at[0], eye - at[0]) + 1e-6);
-                    q = at[0] + side * v.pos.x * 0.012 * v.pos.y;
+                    q = at[0] + side * v.pos.x * 0.016 * v.pos.y;
                     bright = present * _PnShow.x * v.pos.y * sqrt(v.pos.y) * sin(3.14159 * min(1, _Fly.y * 1.05));
                     tier = lerp(PN_MIND, PN_WHITE, 0.45);
                     o.soft = float2(v.pos.x, 0);
@@ -369,7 +369,7 @@ Shader "Why/PnRoad"
             half4 Frag(Varyings i) : SV_Target
             {
                 int kind = (int)(i.more.w + 0.5);
-                if (kind == 4) return half4(i.tier.rgb * i.more.z * saturate(1 - i.soft.x * i.soft.x) * 0.6, 0);
+                if (kind == 4) return half4(i.tier.rgb * i.more.z * saturate(1 - i.soft.x * i.soft.x) * saturate(1 - i.soft.x * i.soft.x) * 0.55, 0);
                 if (kind == 5)
                 {
                     float a = max(0, exp(-3.2 * dot(i.soft, i.soft)) - 0.04);

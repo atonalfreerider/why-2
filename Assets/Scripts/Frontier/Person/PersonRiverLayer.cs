@@ -194,8 +194,11 @@ namespace Why.Frontier
                 r.Kept = PersonRoot.Came(2.3f, 2.9f) * PersonRoot.Ground;
                 r.Spring = i == 0 && PersonState.Beside == null && o.Self.Work.Person ? PersonRoot.Door(Lens.Power) : 0;
                 r.Rocks = o.Self.Work.id == "giant-founder" ? PersonCast.Now.Rocks : null;
+                r.Rise = o.Self.Owns ? o.Up.At(PersonJoint.Head).y - r.Shift.y : 0;
+                // whoever is awake looks somewhere: light falls ahead of the brow
+                if (r.Mind != null) r.Mind.Looks = (1 - Mathf.Clamp01(o.Asleep * 1.5f)) * r.Arrived;
                 r.Tick(o.Body, mine, dt, first);
-                Aim(r.Breadth, i, r.Shift.y, o.Self.Owns ? o.Up.At(PersonJoint.Head).y - r.Shift.y : 0);
+                Aim(r.Breadth, i, r.Shift.y, r.Rise);
                 r.Lay(tall ? 0.3f : 1);
             }
         }

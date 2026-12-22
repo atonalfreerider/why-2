@@ -9,8 +9,8 @@ using Why.UI;
 namespace Why.Frontier
 {
     /// <summary>
-    /// What may come, as roads (<see cref="PersonRoads"/>, PnRoad.shader): they leave from a plate between the hands, which hold it with two beams
-    /// of light, and part at places to choose. Their ways are the lives of <see cref="PersonLives"/>, run again by a worker whenever a handle is
+    /// What may come, as roads (<see cref="PersonRoads"/>, PnRoad.shader): they begin in the open palms, with small plates that grow into the first
+    /// plate, and part at places to choose. Their ways are the lives of <see cref="PersonLives"/>, run again by a worker whenever a handle is
     /// pulled or something else is put out; the old roads glide into the new ones within a second. Of two who stand beside each other each has
     /// their own, once one asks what may come. A small figure of the same person walks one road after the other, as often as it is likely: it
     /// stops where the road parts, looks, and goes one way. Now and then a shard leaves the brow and lies down as a plate ahead of it.
@@ -20,6 +20,13 @@ namespace Why.Frontier
         public override int Order => 86;
 
         public override IEnumerable<string> RequiredTexts => new[] { LifeRates.Path };
+
+        /// <summary>The cut bodies: the one that walks the roads is among them.</summary>
+        const string Bodies = "Data/frontier/person-bodies";
+
+        public override IEnumerable<string> RequiredBytes => new[] { Bodies };
+
+        byte[] bodies;
 
         public static PersonFieldLayer Now { get; private set; }
 
@@ -76,6 +83,9 @@ namespace Why.Frontier
         /// <summary>Seconds from one shard to the next, its flight, and the walker's height.</summary>
         const float Shards = 1.5f, Flight = 0.75f, Figure = 0.32f;
 
+        /// <summary>Metres the walker goes in one stride of both legs.</summary>
+        const float Stride = 0.25f;
+
         /// <summary>The words at the far ends of the roads: more, about as much, less, and what the steep one is.</summary>
         LabelSpec[] words;
 
@@ -98,6 +108,7 @@ namespace Why.Frontier
         {
             string text = ctx.Text(LifeRates.Path);
             if (text != null) rates = LifeRates.Load(text);
+            bodies = ctx.Bytes(Bodies);
         }
 
         public override void Upload(GraphContext ctx)
@@ -110,7 +121,8 @@ namespace Why.Frontier
             Shader.SetGlobalFloat(OverId, 0);
             if (PersonRoot.Stage == null || rates == null) return;
             scales = new PersonLives(rates);
-            solid = PersonRoads.Solid(PersonRoot.Phone);
+            solid = PersonRoads.Solid(PersonRoot.Phone, bodies);
+            bodies = null;
             light = PersonRoads.Light();
             PersonNet net = PersonState.Net;
             ids = new string[net.Outputs.Count];
@@ -461,14 +473,16 @@ namespace Why.Frontier
                 }
             }
 
-            Vector3 brow = o.Body.At(PersonJoint.Head) + Quaternion.Euler(0, o.Body.Yaw, 0) * new Vector3(0, 0.04f, 0.10f);
+            Vector3 brow = o.Body.Brow;
+            // only where one asks what may come are they the main thing
+            float standback = 1 - ahead;
             foreach (Material m in Mats(f))
             {
                 m.SetVector(OriginId, new Vector4(f.Origin.x, f.Origin.y, f.Origin.z, f.Blend));
-                m.SetVector(ShownId, new Vector4(much, open, f.Night, 0));
+                m.SetVector(ShownId, new Vector4(much, open, f.Night, standback));
                 m.SetVector(TouchId, new Vector4(touched, 0, 0, 0));
                 m.SetVector(WalkerId, new Vector4(at.x, at.y, at.z, f.Yaw));
-                m.SetVector(StepId, new Vector4(gone / 0.21f * Mathf.PI * 2, size, gone, lean));
+                m.SetVector(StepId, new Vector4(gone / Stride * Mathf.PI * 2, size, gone, lean));
                 m.SetVector(GoId, new Vector4(f.Going, f.Head, 0, 0));
                 m.SetVector(TrailId, new Vector4(f.Trail, 0, 0, 0));
                 m.SetVector(RightId, right);

@@ -28,6 +28,9 @@ namespace Why.Frontier
         /// <summary>It springs from the heads of those who pay: how much, and how far ahead.</summary>
         public float Spring;
 
+        /// <summary>How far above the head it comes from (an owner who sleeps): there it falls in one curve.</summary>
+        public float Rise;
+
         public const float Source = 3.6f;
 
         /// <summary>How far light has come down the arms, 0 to 1.</summary>
@@ -379,7 +382,7 @@ namespace Why.Frontier
             float ring = RingRadius(Breadth), ahead = Self.Owns ? Mathf.Clamp(0.35f * Breadth, 1.0f, 1.5f) : Mathf.Clamp(2.0f + 0.3f * (Breadth - 2), 2.0f, 2.4f);
             Material m = material;
             m.SetVector(RiverId, new Vector4(Breadth, Thick, ahead, Self.Owns ? 1 : 0));
-            m.SetVector(RingId, new Vector4(RingAhead, ring, Ring(Shift, Breadth).y - Shift.y, 0));
+            m.SetVector(RingId, new Vector4(RingAhead, ring, Ring(Shift, Breadth).y - Shift.y, Rise));
             m.SetVector(FadeId, new Vector4(Gone, Whole, 22, Rest * Arrived));
             // somebody who lies is under their river and hides nothing of it
             m.SetVector(SpringId, new Vector4(Source - 1.35f, Source, Spring, Asleep ? 0 : 1));

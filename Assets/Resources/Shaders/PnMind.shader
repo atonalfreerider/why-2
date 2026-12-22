@@ -1,6 +1,7 @@
 // The mind in a head: a cut stone of twenty-eight shards, pointed to where they look (PersonMind.cs). Dark blue by itself, with a quiet play from shard to shard; a shard takes
 // the colour of what runs through it; what stays lights a round of it whose area is the money, gold in the middle beyond what pay brings. Where
-// that round is larger than the stone, it goes on behind it as a flat light of twelve wedges.
+// that round is larger than the stone, it goes on behind it as a flat light of twelve wedges. Ahead of the brow of the one who is looked at
+// lie slivers of light, so that one sees from behind which way the head looks.
 Shader "Why/PnMind"
 {
     Properties
@@ -8,7 +9,8 @@ Shader "Why/PnMind"
         _Shine ("Radius of what stays and of its gold (parts of the stone's), how much it shines, how much of it is there", Vector) = (0, 0, 0, 1)
         _Dst ("Blend", Float) = 0
         _Depth ("Writes depth", Float) = 1
-        _Halo ("1: the light behind the stone", Float) = 0
+        _Halo ("1: the light behind the stone; 2: the light ahead of the brow", Float) = 0
+        _Looks ("How much light falls ahead of the brow", Float) = 0
     }
 
     SubShader
@@ -33,7 +35,7 @@ Shader "Why/PnMind"
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _Shine;
-                float _Dst, _Depth, _Halo;
+                float _Dst, _Depth, _Halo, _Looks;
             CBUFFER_END
 
             float4 _Shards[28]; // colour of what passes through, how brightly
@@ -41,7 +43,8 @@ Shader "Why/PnMind"
             struct Attributes
             {
                 float3 pos : POSITION;    // parts of the stone's radius
-                float4 about : TEXCOORD0; // shard, corner, 0 its face, 1 a wall of it, 2 the light behind
+                float4 about : TEXCOORD0; // shard, corner, 0 its face, 1 a wall of it, 2 the light behind; ahead of the brow: sliver, across, how far, side
+                float3 way : TEXCOORD1;   // ahead of the brow: the way its row runs
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -60,6 +63,18 @@ Shader "Why/PnMind"
                 Varyings o = (Varyings)0;
                 UNITY_SETUP_INSTANCE_ID(v);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
+                if (_Halo > 1.5)
+                {
+                    // a sliver that turns its flat to the eye
+                    float3 at = TransformObjectToWorld(v.pos), to = TransformObjectToWorldDir(v.way);
+                    float3 side = normalize(cross(to, _WorldSpaceCameraPos - at) + 1e-6);
+                    at += side * v.about.y * length(UNITY_MATRIX_M._m00_m10_m20);
+                    o.positionCS = TransformWorldToHClip(at);
+                    o.own = float3(v.about.w, v.about.z, v.about.x);
+                    if (_Looks <= 0.01) o.positionCS = float4(2, 2, 2, 1);
+                    return o;
+                }
+
                 int corner = (int)(v.about.y + 0.5);
                 o.about = v.about.xz;
                 o.corner = float3(corner == 0, corner == 1, corner == 2);
@@ -86,6 +101,17 @@ Shader "Why/PnMind"
             {
                 float3 gold = PN_GOLD, warm = PN_MIND * 0.90 + 0.10;
                 float show = _Shine.w * _PnShow.x;
+                if (_Halo > 1.5)
+                {
+                    // fainter the further off; a light goes out along it from the brow
+                    float far = i.own.y, chance = PnHash(float2(i.own.z, 8.3));
+                    float run = frac(PnRun(0.55) - far * 0.9);
+                    float pulse = smoothstep(0.0, 0.14, run) * exp(-run * 6.0);
+                    float rim = smoothstep(0.55, 1.0, abs(i.own.x));
+                    float3 c = lerp(PN_MIND, float3(0.85, 0.92, 1.0), 0.45) * (0.20 + 0.16 * chance + 0.55 * pulse + 0.18 * rim);
+                    return half4(c * saturate(1.05 - far) * _Looks * _PnShow.x, 0);
+                }
+
                 if (_Halo > 0.5)
                 {
                     float q = length(i.own.xy), wedge = PnHash(float2(i.about.x, 3.1));

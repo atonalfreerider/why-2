@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Why.Frontier
@@ -6,7 +7,8 @@ namespace Why.Frontier
     /// The mind in somebody's head: a cut stone of twenty-eight shards, long and pointed to where they look, seen through the dark glass of the skull, turning slowly
     /// about its own length (PnMind.shader). By
     /// itself one shard after another lights blue in it. What the river lights, passing through, is written with <see cref="Light"/>. What stays
-    /// makes it shine: a light round its middle whose area is the money, gold in its own middle where there is more than pay brings.
+    /// makes it shine: a light round its middle whose area is the money, gold in its own middle where there is more than pay brings. Of the one
+    /// who is looked at, light falls ahead of the brow, so that from behind one sees which way the head looks.
     /// </summary>
     public sealed class PersonMind
     {
@@ -15,13 +17,13 @@ namespace Why.Frontier
         /// <summary>Radius of the stone in a grown head, metres.</summary>
         public const float Radius = 0.080f;
 
-        static Mesh mesh;
-        static Material stone, halo;
+        static Mesh mesh, beam;
+        static Material stone, halo, ahead;
 
         /// <summary>The middle of every shard, parts of the radius, before the stone is turned.</summary>
         static Vector3[] middles;
 
-        static readonly int ShardsId = Shader.PropertyToID("_Shards"), ShineId = Shader.PropertyToID("_Shine");
+        static readonly int ShardsId = Shader.PropertyToID("_Shards"), ShineId = Shader.PropertyToID("_Shine"), LooksId = Shader.PropertyToID("_Looks");
 
         readonly Transform stands;
         readonly GameObject go;
@@ -37,6 +39,14 @@ namespace Why.Frontier
         Quaternion faced;
         bool glows, told;
 
+        /// <summary>How much light falls ahead of the brow, 0 to 1.</summary>
+        public float Looks;
+
+        readonly Transform falls;
+        readonly MeshRenderer fallen;
+        readonly MaterialPropertyBlock beamBlock = new MaterialPropertyBlock();
+        float shown = -1;
+
         internal PersonMind(Transform figure)
         {
             stands = figure;
@@ -46,6 +56,15 @@ namespace Why.Frontier
             renderer = go.AddComponent<MeshRenderer>();
             renderer.sharedMaterials = new[] { stone, halo };
             PersonBodies.Plain(renderer);
+            // it looks where they look and does not turn with the stone
+            GameObject light = new GameObject("Looks");
+            light.transform.SetParent(figure, false);
+            light.AddComponent<MeshFilter>().sharedMesh = beam;
+            fallen = light.AddComponent<MeshRenderer>();
+            fallen.sharedMaterial = ahead;
+            PersonBodies.Plain(fallen);
+            fallen.enabled = false;
+            falls = light.transform;
         }
 
         /// <summary>One shard takes the colour of what runs through it, as brightly as <paramref name="much"/> (0 to 1); it fades by itself.</summary>
@@ -92,6 +111,17 @@ namespace Why.Frontier
                 large = radius;
                 t.localPosition = head;
                 t.localScale = new Vector3(radius, radius, radius);
+                falls.localPosition = head;
+                falls.localScale = t.localScale;
+            }
+
+            float falling = Looks * light;
+            if (falling != shown)
+            {
+                shown = falling;
+                fallen.enabled = falling > 0.01f;
+                beamBlock.SetFloat(LooksId, falling);
+                fallen.SetPropertyBlock(beamBlock);
             }
 
             // never quite still: one turn in forty seconds about its own length, so that the point stays where they look
@@ -101,6 +131,7 @@ namespace Why.Frontier
                 turned = turn;
                 faced = looks;
                 t.localRotation = looks * Quaternion.Euler(0, 0, turn);
+                falls.localRotation = looks;
             }
 
             float dt = GraphTime.Delta;
@@ -237,6 +268,55 @@ namespace Why.Frontier
             halo.SetFloat("_Dst", 1);
             halo.SetFloat("_Depth", 0);
             halo.SetFloat("_Halo", 1);
+            ahead = new Material(shader) { name = "PersonLooks", renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent + 18 };
+            ahead.SetFloat("_Dst", 1);
+            ahead.SetFloat("_Depth", 0);
+            ahead.SetFloat("_Halo", 2);
+            Falls();
+        }
+
+        /// <summary>
+        /// The light ahead of a brow: three rows of cut slivers, a little downward, apart from each other and further apart the further off,
+        /// like everything that has not happened yet. A vertex: a place on its row (parts of the stone's radius), the row's way, and across.
+        /// </summary>
+        static void Falls()
+        {
+            List<Vector3> v = new List<Vector3>(), way = new List<Vector3>();
+            List<Vector4> about = new List<Vector4>();
+            List<int> tri = new List<int>();
+            Vector3 brow = new Vector3(0, 0.34f, 1.15f);
+            float[] begins = { 0.15f, 1.45f, 2.90f, 4.55f }, long_ = { 1.15f, 1.20f, 1.25f, 1.20f };
+            int sliver = 0;
+            for (int row = -1; row <= 1; row++)
+            {
+                Vector3 to = new Vector3(row * 0.13f, -0.27f, 1).normalized;
+                for (int i = 0; i < (row == 0 ? 4 : 3); i++, sliver++)
+                {
+                    float from = begins[i] + (row == 0 ? 0 : 0.45f), till = from + long_[i] * (row == 0 ? 1 : 0.8f), broad = (0.11f + 0.075f * i) * (row == 0 ? 1 : 0.65f);
+                    float mid = Mathf.Lerp(from, till, 0.34f);
+                    int n = v.Count;
+                    void Point(float s, float across)
+                    {
+                        v.Add(brow + to * s);
+                        way.Add(to);
+                        about.Add(new Vector4(sliver, across * broad, s / 6f, Mathf.Sign(across) * (across == 0 ? 0 : 1)));
+                    }
+
+                    Point(from, 0);
+                    Point(mid, -1);
+                    Point(till, 0);
+                    Point(mid, 1);
+                    tri.AddRange(new[] { n, n + 1, n + 2, n, n + 2, n + 3 });
+                }
+            }
+
+            beam = new Mesh { name = "PersonLooks" };
+            beam.SetVertices(v);
+            beam.SetUVs(0, about);
+            beam.SetUVs(1, way);
+            beam.SetTriangles(tri, 0, false);
+            beam.bounds = new Bounds(Vector3.zero, new Vector3(16, 16, 16));
+            beam.UploadMeshData(true);
         }
     }
 }

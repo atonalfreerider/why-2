@@ -157,7 +157,8 @@ namespace Why.Director
                 yield return null;
             }
 
-            if (t < seconds) root.Rig.FlyTo(to, 0.8f); // skipped
+            // skipped: into the view it would have ended on, unless the same key has asked for another
+            if (t < seconds && root.CurrentPreset == end) root.Rig.FlyTo(to, 0.8f);
             running = null;
             Finish();
         }

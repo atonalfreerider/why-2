@@ -288,18 +288,18 @@ Shader "Why/ChWood"
                 float claw = 1 - 0.40 * under.y * smoothstep(1.6, 0.1, q.w / w.thick);
                 float R = max(r * claw, least);
                 // a crystal is not turned on a lathe: every joint a little broader or narrower
-                if (ring > 0 && ring < M) R *= 1 + 0.30 * (ChHash(float2(ring + 0.5, key * 31)) - 0.5);
+                if (ring > 0 && ring < M) R *= 1 + 0.18 * (ChHash(float2(ring + 0.5, key * 31)) - 0.5);
                 // as bright at both ends as the wood it runs into
                 float2 bright = float2(LOAD_TEXTURE2D_LOD(_ChSap, int2(who.x, 9), 0).w, LOAD_TEXTURE2D_LOD(_ChSap, int2(who.y, 9), 0).w);
                 if (min(bright.x, bright.y) > 0) p.tone = lerp(bright.x, bright.y, smoothstep(0, p.whole, q.w));
                 float broad = even * px / Pixel(), farAway = 1 - smoothstep(2.0, 4.0, broad);
                 // a slight twist from piece to piece
-                float twist = smoothstep(3, 7, broad) * (0.55 / n) * (ChHash(float2(key * 7, 3.5)) < 0.5 ? -1 : 1);
+                float twist = smoothstep(3, 7, broad) * (0.26 / n) * (ChHash(float2(key * 7, 3.5)) < 0.5 ? -1 : 1);
                 float turn = Side(k + (int)a_, n, farAway, key) + twist * ring, ang = 6.2831853 * turn;
                 float3 side = normalize(cross(d, p.hold)), back = cross(side, d), nn = side * cos(ang) + back * sin(ang);
                 float3 at = q.xyz + nn * R;
                 // and the thick ones are cut aslant at their joints
-                if (ring > 0 && ring < M && !sawn) at += d * 0.55 * R * cos(ang + key * 40 + ring * 2.4) * smoothstep(4, 9, broad);
+                if (ring > 0 && ring < M && !sawn) at += d * 0.40 * R * cos(ang + key * 40 + ring * 2.4) * smoothstep(4, 9, broad);
                 // both ends come to a point, unless a stop has cut through there
                 if (cap && (int)b_ == (j < 0 ? 0 : 1)) at = q.xyz + d * (j < 0 ? -1 : 1) * (sawn ? 0 : 1.15 * R);
 
@@ -314,6 +314,8 @@ Shader "Why/ChWood"
                 Faces(o, code, k, n, farAway, w.works, mid, sc, bc, eye, joint, joint);
                 // (a face has two halves of its own tone where the piece is twisted: the diagonal cut)
                 o.face.y = ChHash(float2(k + 0.5 + 0.37 * (code / 3), j + 13 + key * 37));
+                // seen from far, faces of their own tone would only be a restless pattern: they draw together
+                o.face.y = lerp(0.55, o.face.y, lerp(0.3, 1, smoothstep(2.5, 9, broad)));
                 float flow = ChFlow(p.flow, tc) * (p.grown < 1 ? smoothstep(0.10, 0.35, tc - tip) : 1), shine = ChShine(p, link);
                 float3 nm = sc * cos(6.2831853 * mid) + bc * sin(6.2831853 * mid), flat_ = normalize(eye - dc * dot(eye, dc));
                 if (p.band > 0 && shine * flow > 0.004 && !cap && dot(nm, eye) > -0.15)

@@ -419,7 +419,8 @@ namespace Why.Frontier
             for (int i = 0; i < comes.Length; i++) comes[i] *= pace;
             Array.Clear(carried, 0, carried.Length);
             Array.Clear(free, 0, free.Length);
-            float late = year >= 0 && year != net.Now ? Late : 0;
+            bool another = year >= 0 && year != net.Now;
+            float late = another ? Late : 0;
             year = net.Now;
             // a crown that stood there without any wood gets its limb first of all
             Array.Clear(borne, 0, borne.Length);
@@ -435,6 +436,8 @@ namespace Why.Frontier
                 if (form.Thick(l) >= below[l.to]) carried[l.to] = begins[i] + lasts[i];
             }
 
+            if (another) FromTheGround(form);
+
             all = Paths(form, lengths, Row.Gone);
             fast = Mathf.Clamp(0.08f * all, One, Early - Twig) / all;
             for (int pass = 0; pass <= net.Top; pass++)
@@ -446,7 +449,7 @@ namespace Why.Frontier
                     bool stays = stands[l.to];
                     lasts[i] = stays ? One : Mathf.Max(0.05f, fast * to[i].Whole);
                     // not before what it carries has another limb, or everything that stands on that has gone; at once if it carries nothing yet
-                    float from = begun[i] < 1 || !stood[l.to] ? 0 : stays ? carried[l.to] > 0 ? carried[l.to] - 0.04f : free[l.to] : Mathf.Max(free[l.to], Twig + fast * (all - lengths[l.from] - to[i].Whole));
+                    float from = begun[i] < 1 || !stood[l.to] ? 0 : stays ? carried[l.to] > 0 ? Mathf.Max(free[l.to], carried[l.to] - 0.04f) : free[l.to] : Mathf.Max(free[l.to], Twig + fast * (all - lengths[l.from] - to[i].Whole));
                     begins[i] = from = Mathf.Min(0.93f, from);
                     lasts[i] = Mathf.Min(lasts[i], 0.98f - from);
                     free[l.from] = Mathf.Max(free[l.from], begins[i] + lasts[i]);
@@ -463,6 +466,48 @@ namespace Why.Frontier
             {
                 if (!had[i]) leaves[net.Links[i].to] = Mathf.Max(leaves[net.Links[i].to], begins[i] - Twig);
             }
+        }
+
+        /// <summary>By when the wood has come up to each thing, as a part of the time a year takes to change; on the way from the ground, 0.</summary>
+        float[] reached = Array.Empty<float>();
+
+        /// <summary>So much of that time the longest way of new wood takes, and no limb comes later than this.</summary>
+        const float Rising = 0.62f, Last = 0.78f;
+
+        /// <summary>
+        /// Another year grows from the ground up: no new limb begins before the wood under it has arrived, the trunk and the limbs first,
+        /// and whoever stands at the end of one opens then (<see cref="Comes"/>). So nothing ever hangs in the air.
+        /// </summary>
+        void FromTheGround(ChainForm form)
+        {
+            if (reached.Length != carried.Length) reached = new float[carried.Length];
+            Array.Clear(reached, 0, reached.Length);
+            float longest = Paths(form, lengths, Row.All);
+            for (int pass = 0; pass <= 2 * net.Top + 2; pass++)
+            {
+                bool any = false;
+                foreach (int i in live)
+                {
+                    if (!had[i]) continue;
+                    ChainNet.Link l = net.Links[i];
+                    float ends = reached[l.from];
+                    if (fresh[i])
+                    {
+                        lasts[i] = Mathf.Clamp(Rising * to[i].Whole / longest, 0.05f, 0.30f);
+                        begins[i] = begun[i] > 0 ? -begun[i] * lasts[i] : Mathf.Min(reached[l.from], Last - lasts[i]);
+                        ends = begins[i] + lasts[i];
+                    }
+
+                    if (form.Thick(l) < below[l.to] || ends <= reached[l.to] + 1e-4f) continue;
+                    reached[l.to] = ends;
+                    any = true;
+                }
+
+                if (!any) break;
+            }
+
+            // a thing to which no new wood comes is there already; 0 would say that it is not known
+            for (int i = 0; i < carried.Length; i++) carried[i] = reached[i] > 0 ? reached[i] : 0.02f;
         }
 
         /// <summary>Which limbs stand one on the other in a row: the thickest under each thing, only those that bring up something new, or those that are gone.</summary>

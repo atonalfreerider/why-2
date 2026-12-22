@@ -216,7 +216,10 @@ Shader "Why/ChRing"
                 else if (kind == IS_THREAD)
                 {
                     // what the others own would be too thin to see everywhere: a thread runs through all of it
-                    float2 off = 0.0050 * large * float2(sin(50 * chance), cos(71 * chance));
+                    // as broad as the poorer half's share of that year makes it
+                    float breadth = clamp(HaBare(0.75) / 0.0050, 0.45, 2.4);
+                    size *= sqrt(breadth);
+                    float2 off = 0.0050 * breadth * large * float2(sin(50 * chance), cos(71 * chance));
                     p = HaAt(part, off.x, off.y);
                     light *= (1 - 0.65 * smoothstep(0.5, 0.2, place)) * (0.86 + 0.14 * sin(20 * place + HaTurns(8))) * HaLooked(place) * (place >= _HaPick.x ? 1 + 0.9 * (1 - _HaPick.z) : 1);
                     closed = HaClosed(place);

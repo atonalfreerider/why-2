@@ -300,7 +300,10 @@ namespace Why.Frontier
                 // with a thing its chain: whoever stands in that shows how hard it is to push out
                 bool lit = picked && Mathf.Max(ChainState.Cause[i], ChainState.Effect[i]) > 0, asked = asking && !picked && c.Asked && asks > 0.05f * c.Node.level;
                 bool there = today && c.Moat.Any && c.Node.Here && fine > Fine && ChainState.Shock == null && (c.Rest || told || own || over || against || lit || asked);
-                c.Open = Mathf.MoveTowards(c.Open, there ? 1 : 0, dt / (over || against ? 0.3f : there ? 0.8f : 0.6f));
+                // a new cup waits until the wood it sits round has come (by 0.8 of a change all new wood has, ChainSap), and one that goes is
+                // gone before its wood moves far
+                there &= c.Open > 0 || ChainState.Settled01 >= 0.8f;
+                c.Open = Mathf.MoveTowards(c.Open, there ? 1 : 0, dt / (over || against ? 0.3f : there ? 0.45f : today ? 0.6f : 0.25f));
                 if (c.Open <= 0)
                 {
                     c.Lit = 0;

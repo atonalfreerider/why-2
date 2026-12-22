@@ -240,14 +240,20 @@ namespace Why.Frontier
         /// <summary>What stays with a thing in a year, billions of dollars as today's part of all that is made: its leaves.</summary>
         internal static double Leaves(ChainNet.Node a) => a.usd > 0 ? Math.Max(0, a.stays >= 0 ? a.stays : 0.4 * a.usd) * a.Size / a.usd : 0;
 
-        void Size(int i, float flat)
+        void Size(int i, float flat) => Pad(Leaf, Own[i], Space.Largest * (Root[i] ? 0.5f : 1), flat, out Broad[i], out Tall[i]);
+
+        /// <summary>
+        /// The law by which a crown of so many leaves, each as large as <paramref name="leaf"/> says, is broad and high; for whoever else
+        /// draws crowns (<see cref="ChainWoodlandLayer"/>).
+        /// </summary>
+        internal static void Pad(float leaf, double leaves, float largest, float flat, out float broad, out float tall)
         {
             // the few giants of the past crowd their leaves rather than fill the picture
-            float r = Leaf * Mathf.Sqrt((float)Math.Max(0.3, Own[i])), most = Space.Largest * (Root[i] ? 0.5f : 1);
-            r /= Mathf.Pow(1 + Mathf.Pow(r / most, 4), 0.25f);
+            float r = leaf * Mathf.Sqrt((float)Math.Max(0.3, leaves));
+            r /= Mathf.Pow(1 + Mathf.Pow(r / largest, 4), 0.25f);
             float q = Mathf.Sqrt(1.25f + flat * Mathf.Clamp01(r / 0.8f));
-            Broad[i] = r * q;
-            Tall[i] = r / q;
+            broad = r * q;
+            tall = r / q;
         }
 
         /// <summary>How far over the place where its wood meets the middle of its leaves is.</summary>

@@ -65,6 +65,12 @@ namespace Why.Matter
         /// <summary>E-folds after which a blade ends now (the shader's _Ends).</summary>
         public float Reaching = BladeForm.EndsOnClock;
 
+        /// <summary>How far the facets have run on from where they would rest, in facets (the shader's frac of _Cells.w).</summary>
+        public float Run;
+
+        /// <summary>The blades a look passes close by without meeting their shell, one bit each.</summary>
+        ulong nearby;
+
         struct Vector2d
         {
             public double X, Z;
@@ -187,6 +193,15 @@ namespace Why.Matter
             if (cam == null || SpaceLaw.Version == 0) return false;
             Refresh();
             Ray ray = cam.ScreenPointToRay(screen);
+            nearby = 0;
+            bool found = March(cam, ray, out hit);
+            return nearby == 0 ? found : AtEdges(cam, ray, found, ref hit);
+        }
+
+        /// <summary>Follows a look through the law's shells to the first that carries a blade there.</summary>
+        bool March(Camera cam, Ray ray, out Hit hit)
+        {
+            hit = default;
             Vector3 from = ray.origin, way = ray.direction;
             float t = cam.nearClipPlane;
             if (from.y > 0)
@@ -198,7 +213,12 @@ namespace Why.Matter
             bool had = Level(from + way * t, out double level, out int step, out double part, out double rho, out double outward);
             if (had)
                 for (int k = 0; k < walls.Length; k++)
+                {
                     if (walls[k].Size > SpaceLaw.Bound) bornBefore[k] = BornHere(k, step, part);
+                    // the lip lies just under the plane, outside the rim: the look may fall on it and never cross the law's shell
+                    double beyond = level - bornBefore[k];
+                    if (beyond > -0.12 && beyond < 0.02) nearby |= 1UL << k;
+                }
             for (int i = 0; i < MostSteps; i++)
             {
                 float next = t + Mathf.Max(Step * (float)(rho + reach), 1e-3f * t);
@@ -264,27 +284,60 @@ namespace Why.Matter
                 else b = m;
             }
 
-            hit.Shell = wall;
-            hit.World = at;
-            hit.Angle = (float)Math.Atan2(-at.y, outward);
-            hit.U = Mathf.Lerp(SpaceLaw.Now.TableArc(step), SpaceLaw.Now.TableArc(step + 1), (float)part);
-            hit.Path = Mathf.Lerp(paths[step], paths[step + 1], (float)part);
-            hit.Rho = (float)(rho / Math.Max(GraphWarp.Current.RhoScale, 1e-6f));
-            hit.Swing = (float)Math.Log(1 + rho / reach);
+            hit = Fill(wall, at, step, part, rho, outward);
 
             // is the blade there: between its rim and its foot, and not beyond where it has peeled to
             float down = BladeForm.Reaches(hit.Swing) * open[wall];
-            if (open[wall] <= 0.001f || hit.Angle < -0.005f || hit.Angle > down) return false;
-            float row = hit.Angle / Mathf.Max(down, 1e-3f);
+            if (open[wall] <= 0.001f) return false;
+            float row = Mathf.Clamp01(hit.Angle / Mathf.Max(down, 1e-3f));
             BladeForm.Stretch(SpaceLaw.Now, walls[wall].Size, Reaching, out double from, out double full);
-            double grown = SpaceLaw.Now.TableGrowth(step + part), to = from + Math.Max(full - from, 0) * open[wall];
-            if (grown < from || grown > Math.Max(to - BladeForm.RakeAtTip * BladeForm.Rake * row, from)) return false;
+            double grown = SpaceLaw.Now.TableGrowth(step + part), to = from + Math.Max(full - from, 0) * open[wall], end = Math.Max(to - BladeForm.RakeAtTip * BladeForm.Rake * row, from);
+            if (hit.Angle < -0.005f || hit.Angle > down || grown < from || grown > end)
+            {
+                // just off the law's shell the drawn facets may still be there: their sides are straight and their lip stands out
+                if (hit.Angle > -0.06f && hit.Angle < 1.1f * down + 0.05f && grown > from - 0.4 && grown < end + 0.4) nearby |= 1UL << wall;
+                return false;
+            }
 
             hit.There = There(cam, hit);
             if (hit.There < 0.2f) return false;
-            hit.FacetPx = Facet(cam, hit, down);
+            Facets(cam, wall, Screen(cam, hit.World), out _, out float room);
+            hit.FacetPx = room;
             return true;
         }
+
+        /// <summary>At the edges the drawn facets have the last word: the nearest of those the look falls on, against what the march found.</summary>
+        bool AtEdges(Camera cam, Ray ray, bool found, ref Hit hit)
+        {
+            Vector3 forward = cam.transform.forward;
+            float start = Vector3.Dot(ray.origin - cam.transform.position, forward), ahead = Vector3.Dot(ray.direction, forward);
+            float nearest = found ? Vector3.Dot(hit.World - cam.transform.position, forward) : float.MaxValue;
+            Vector2 at = cam.WorldToScreenPoint(ray.GetPoint(10));
+            for (int k = 0; k < walls.Length; k++)
+            {
+                if ((nearby & 1UL << k) == 0 || found && k == hit.Shell || open[k] <= 0.001f) continue;
+                if (!Facets(cam, k, at, out float depth, out float room) || depth >= nearest) continue;
+                Vector3 world = ray.GetPoint((depth - start) / Mathf.Max(ahead, 1e-3f));
+                if (!Level(world, out _, out int step, out double part, out double rho, out double outward)) continue;
+                Hit edge = Fill(k, world, step, part, rho, outward);
+                edge.There = There(cam, edge);
+                if (edge.There < 0.2f) continue;
+                edge.FacetPx = room;
+                hit = edge;
+                nearest = depth;
+                found = true;
+            }
+
+            return found;
+        }
+
+        Hit Fill(int wall, Vector3 at, int step, double part, double rho, double outward) => new Hit
+        {
+            Shell = wall, World = at, Angle = (float)Math.Atan2(-at.y, outward),
+            U = Mathf.Lerp(SpaceLaw.Now.TableArc(step), SpaceLaw.Now.TableArc(step + 1), (float)part),
+            Path = Mathf.Lerp(paths[step], paths[step + 1], (float)part),
+            Rho = (float)(rho / Math.Max(GraphWarp.Current.RhoScale, 1e-6f)), Swing = (float)Math.Log(1 + rho / reach)
+        };
 
         /// <summary>How much of a wall is left where the picture lets its shells fade (Why/SpaceShell's vertex stage).</summary>
         float There(Camera cam, in Hit h)
@@ -303,19 +356,70 @@ namespace Why.Matter
             return Mathf.Lerp(1, Soft(0, Fade.x + Fade.y * Mathf.Max(outward, 0), before), Soft(-2.2f, -1.2f, outward));
         }
 
-        /// <summary>The room down one facet at a point of a blade: how far apart two of its rows stand on the screen, as the shader takes it.</summary>
-        float Facet(Camera cam, in Hit h, float down)
+        /// <summary>
+        /// A corner of a blade in the world, as Why/SpaceBlade's Corner places it: <paramref name="along"/> facets from the root, row from the rim. The
+        /// lip and the ridge stand out of the law's own shell and the foot lies behind, so how large a facet is shows only on these.
+        /// </summary>
+        Vector3 Corner(int wall, float along, int row)
         {
-            double size = walls[h.Shell].Size;
-            float nudge = h.Path < 0.5f * (paths[0] + paths[SpaceLaw.Arcs - 1]) ? 0.02f : -0.02f;
-            if (!Find(h.Path + nudge, out int step, out double part)) return 0;
-            float u = Mathf.Lerp(SpaceLaw.Now.TableArc(step), SpaceLaw.Now.TableArc(step + 1), (float)part);
-            float row = h.Angle / Mathf.Max(down, 1e-3f), downThere = BladeForm.Reaches((float)SpaceLaw.Now.Swing(u, size)) * open[h.Shell];
-            Vector2 here = Screen(cam, h.World), along = Screen(cam, OnWall(u, size, downThere * row)) - here, under = Screen(cam, OnWall(h.U, size, h.Angle + 0.01f)) - here;
-            // a facet that leans on the screen is as narrow as its rows are apart, not as its sides are long
-            float length = along.magnitude;
-            if (length < 1e-4f) return 0;
-            return Mathf.Abs(along.x * under.y - along.y * under.x) / length * (down / BladeForm.Rows / 0.01f) / Px(cam);
+            SpaceLaw space = SpaceLaw.Now;
+            double size = walls[wall].Size;
+            BladeForm.Stretch(space, size, Reaching, out double from, out double full);
+            double to = from + Math.Max(full - from, 0) * open[wall];
+            float t = Mathf.Max(row, 0) / (float)BladeForm.Rows, x = Mathf.Max(along, 0);
+            if (size > SpaceLaw.Bound) x = x * x / (x + 3) * 1.35f;
+            double growth = from + x * BladeForm.FacetLong - BladeForm.Rake * t * Soft(0, 3, x);
+            float u = (float)space.ArcAt(Math.Min(Math.Max(growth, from), Math.Max(to - BladeForm.RakeAtTip * BladeForm.Rake * t, from)));
+            float swing = (float)space.Swing(u, size), rho = space.Rho(u, size), stands = Mathf.Clamp01(swing * 1.5f);
+            float angle = BladeForm.Reaches(swing) * t * open[wall], lip = row < 0 ? BladeForm.Lip * stands : 0, out1 = 1 + lip + (row == 1 ? BladeForm.Ridge * stands : 0);
+            Vector3 at = GraphWarp.ToWorld(u, GraphStyle.MatterY, rho * out1 * Mathf.Cos(angle));
+            at.y -= rho * GraphWarp.Current.RhoScale * (Mathf.Sin(angle) + lip * 0.35f);
+            return at;
+        }
+
+        /// <summary>
+        /// Lays a place on the screen on the drawn facets of a blade, lip and all. True where it falls on one: then the nearest such, how far off it is,
+        /// and the room down it (px at 1080p): how far its one corner stands from the side that lies along a row, which is how far apart the shader finds
+        /// two rows. False where it passes beside them all: then the room of the nearest facet.
+        /// </summary>
+        bool Facets(Camera cam, int wall, Vector2 at, out float depth, out float room)
+        {
+            float found = 0, nearest = float.MaxValue, far = float.MaxValue;
+            for (int row = -1; row < BladeForm.Rows; row++)
+            {
+                // the two rows of this band, each half a facet on from the one before it
+                float top = ((row & 1) != 0 ? 0.5f : 0) - 1 + Run, foot = (((row + 1) & 1) != 0 ? 0.5f : 0) - 1 + Run;
+                Vector3 a = cam.WorldToScreenPoint(Corner(wall, top, row)), c = cam.WorldToScreenPoint(Corner(wall, foot, row + 1));
+                for (int k = 0; k < BladeForm.Along; k++)
+                {
+                    Vector3 b = cam.WorldToScreenPoint(Corner(wall, k + 1 + top, row)), d = cam.WorldToScreenPoint(Corner(wall, k + 1 + foot, row + 1));
+                    bool odd = (row & 1) != 0;
+                    Triangle(a, b, odd ? d : c);
+                    Triangle(c, d, odd ? a : b);
+                    a = b;
+                    c = d;
+                }
+            }
+
+            depth = far;
+            room = found / Px(cam);
+            return nearest <= 0;
+
+            // one side along a row, and the corner on the other row
+            void Triangle(Vector3 from, Vector3 to, Vector3 other)
+            {
+                if (from.z <= 0 || to.z <= 0 || other.z <= 0) return;
+                Vector2 side = (Vector2)to - (Vector2)from, across = (Vector2)other - (Vector2)from, here = at - (Vector2)from;
+                float area = side.x * across.y - side.y * across.x, length = side.magnitude;
+                if (Mathf.Abs(area) < 1e-4f || length < 1e-4f) return;
+                float v = (here.x * across.y - here.y * across.x) / area, w = (side.x * here.y - side.y * here.x) / area;
+                bool inside = v >= 0 && w >= 0 && v + w <= 1;
+                float off = inside ? 0 : (at - ((Vector2)from + (Vector2)to + (Vector2)other) / 3).magnitude, deep = from.z + v * (to.z - from.z) + w * (other.z - from.z);
+                if (off > nearest || inside && nearest <= 0 && deep >= far) return;
+                nearest = off;
+                far = inside ? deep : float.MaxValue;
+                found = Mathf.Abs(area) / length;
+            }
         }
 
         /// <summary>A point of a blade in the world.</summary>

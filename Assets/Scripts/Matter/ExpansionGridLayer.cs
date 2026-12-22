@@ -468,6 +468,7 @@ namespace Why.Matter
 
             runOut %= FacetsRound;
             Vector4 cells = new Vector4(BladeForm.FacetLong, 0, LinePx, (float)runOut);
+            if (sight != null) sight.Run = (float)(runOut % 1);
             shells.SetVector(CellsId, cells);
             rims.SetVector(CellsId, cells);
         }
@@ -655,7 +656,7 @@ namespace Why.Matter
         }
 
         /// <summary>
-        /// What is read out at a point of the screen is the blade that is drawn there: at twenty points of every view of space the blades are drawn once
+        /// What is read out at a point of the screen is the blade that is drawn there: at points all over every view of space, and on its blades, they are drawn once
         /// more so that each pixel says which one it is and how much room its facets have, and that is compared with <see cref="SpaceSight"/>.
         /// </summary>
         IEnumerable<string> SameSight(ViewPreset view)
@@ -685,13 +686,20 @@ namespace Why.Matter
             RenderTexture.active = before;
             RenderTexture.ReleaseTemporary(target);
 
-            const int across = 5, down = 4;
+            // where the blades are drawn, so that a view whose blades are thin on it is compared on them all the same
+            List<Vector2> drawn = new List<Vector2>();
+            for (int y = 40; y < high - 40; y += 40)
+                for (int x = 40; x < wide - 40; x += 40)
+                    if (read.GetPixel(x, y).r > -90) drawn.Add(new Vector2(x, y));
+            const int across = 5, down = 4, on = 20;
             int seen = 0, other = 0;
             double worst = 0;
             string wrong = null, off = null;
-            for (int i = 0; i < across * down; i++)
+            int points = across * down + Math.Min(on, drawn.Count);
+            for (int i = 0; i < points; i++)
             {
-                Vector2 at = new Vector2(Mathf.Round(wide * (0.2f + 0.15f * (i % across))), Mathf.Round(high * (0.2f + 0.2f * (i / across))));
+                Vector2 at = i < across * down ? new Vector2(Mathf.Round(wide * (0.2f + 0.15f * (i % across))), Mathf.Round(high * (0.2f + 0.2f * (i / across))))
+                    : drawn[(i - across * down) * drawn.Count / Math.Min(on, drawn.Count)];
                 Color c = read.GetPixel((int)at.x, (int)at.y);
                 bool there = c.r > -90, here = sight.Look(cam, at + new Vector2(0.5f, 0.5f), out SpaceSight.Hit hit);
                 double size = here ? all[hit.Shell].Size : -99;
@@ -709,7 +717,7 @@ namespace Why.Matter
                 bool beside = false;
                 for (int k = 0; k < 9 && !beside; k++)
                 {
-                    int x = Mathf.Clamp((int)at.x + 4 * (k % 3 - 1), 0, wide - 1), y = Mathf.Clamp((int)at.y + 4 * (k / 3 - 1), 0, high - 1);
+                    int x = Mathf.Clamp((int)at.x + 3 * (k % 3 - 1), 0, wide - 1), y = Mathf.Clamp((int)at.y + 3 * (k / 3 - 1), 0, high - 1);
                     Color d = read.GetPixel(x, y);
                     beside = here ? Math.Abs(d.r - size) < 0.01 : d.r < -90;
                 }
@@ -720,9 +728,9 @@ namespace Why.Matter
             }
 
             Destroy(read);
-            Debug.Log($"[Why] {SightCheck} {view.Id}: {seen} of {across * down} points show a blade, {other} read wrongly ({wrong}), facets off by 2^{worst:0.00} at most ({off})");
-            if (seen < 4) yield return $"only {seen} of {across * down} points of the {view.Id} view show a blade";
-            if (other > 0) yield return $"in the {view.Id} view {other} of {across * down} points read another blade than is drawn: {wrong}";
+            Debug.Log($"[Why] {SightCheck} {view.Id}: {seen} of {points} points show a blade, {other} read wrongly ({wrong}), facets off by 2^{worst:0.00} at most ({off})");
+            if (drawn.Count < on) yield return $"the {view.Id} view shows too little of a blade: {drawn.Count} points of a grid of 40 px";
+            if (other > 0) yield return $"in the {view.Id} view {other} of {points} points read another blade than is drawn: {wrong}";
             if (worst > 0.6) yield return $"in the {view.Id} view the room of a facet is read off by 2^{worst:0.00}: {off}";
         }
 

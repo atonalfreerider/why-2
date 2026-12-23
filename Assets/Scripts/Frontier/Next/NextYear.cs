@@ -19,7 +19,7 @@ namespace Why.Frontier
     /// breathe in them. At the left the head of "Why" looks along the lanes. Every number is read from year.json
     /// (Tools/frontier/predict/year); what was worked out carries its sign.
     /// </summary>
-    public sealed class NextYear : GraphLayer
+    public sealed partial class NextYear : GraphLayer
     {
         public const string Path = "Data/frontier/year";
 

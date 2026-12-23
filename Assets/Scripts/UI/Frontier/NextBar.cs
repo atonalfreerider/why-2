@@ -595,7 +595,7 @@ namespace Why.UI
             bool alone = NextStage.Alone;
             noteFade.Show(alone || !ScreenLayout.IsPortrait);
             noteFade.Tick(dt);
-            trayFade.Show(alone && !NextState.Yearly);
+            trayFade.Show(alone && !NextState.Yearly && !Passage.OverLanes);
             shade.enabled = !NextState.Yearly; // the next year's lanes reach the foot: a shade there only dims them
             trayFade.Tick(dt);
             string says = NextWords.Note(), off = NextWords.Honest();

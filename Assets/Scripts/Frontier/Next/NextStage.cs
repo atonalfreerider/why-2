@@ -118,6 +118,13 @@ namespace Why.Frontier
         static float swing = -1, free;
         static CameraPose from;
 
+        /// <summary>A passage leads there: no swing past the first view is added to it.</summary>
+        internal static void NoSwing()
+        {
+            arrived = true;
+            swing = -1;
+        }
+
         /// <summary>This way of seeing was chosen, or left.</summary>
         internal static void Turned(bool here)
         {
@@ -219,6 +226,8 @@ namespace Why.Frontier
                 Gone = Mathf.Min(Gone, 1 - shown);
             }
             else Gone = Mathf.Max(Gone, 1 - shown);
+            // a passage says itself how far the river has come
+            if (Passage.Come >= 0) (Come, Gone) = (Passage.Come, 0);
 
             bool on = Shown > 0.002f;
             if (!on) Come = Gone = 0;

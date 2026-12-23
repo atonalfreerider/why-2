@@ -418,6 +418,7 @@ namespace Why.Frontier
                 b.At = Vector3.Lerp(from[i], b.At, t);
                 b.At.y += 0.6f * t * (1 - t);
                 gpu.Put(i, b);
+                if (Passage.Took(i)) gpu.Reach[i] = gpu.Tall[i] = 0; // its crown has come loose (Passage)
             }
 
             foreach (ChainNet.Link l in net.Links)

@@ -332,7 +332,7 @@ Shader "Why/NxPlate"
                 o.lit = 0.70 * (1.0 - untold) + Runs(on * 1.6 + 0.37 * s) * (middle ? 0.55 : 0.35) + 0.40 * tried;
                 float kept = middle ? 1.0 : (abs(road - 2) == 1 ? 0.85 : 0.70) * shown;
                 // a forecast that was wrong stays in full light; one asked about steps back a little behind what came
-                o.bright = _NxRun.w * NxThin(o.p.x) * kept * min(1.2, k.glow) * lerp(0.95, 0.72, loose) * lerp(1.0, k.fate > 0 ? 1.0 : 0.45, ran) * (past ? 0.5 : 1.0) * (1.0 - 0.45 * untold)
+                o.bright = _NxRun.w * NxThin(0.5 * (a.x + b.x)) * kept * min(1.2, k.glow) * lerp(0.95, 0.72, loose) * lerp(1.0, k.fate > 0 ? 1.0 : 0.45, ran) * (past ? 0.5 : 1.0) * (1.0 - 0.45 * untold)
                     // while the roads of one are open the others wait
                     * (1.0 - 0.68 * _NxTrying * (1.0 - saturate(2.0 * tried)));
                 o.edges = middle ? 0.75 : 0.65;
@@ -372,7 +372,7 @@ Shader "Why/NxPlate"
                 o.own = 0.38 + 0.24 * NxHash(float2(s + 0.5, i));
                 o.lit = (Runs(tm * 1.8 + NxHash(float2(s, 9.1))) * 0.5 + 0.35) * (1.0 - 0.8 * held) + 1.2 * head;
                 o.white = max(0.62 * surprise, 0.88 * burn);
-                o.bright = _NxRun.y * _NxRun.w * NxThin(o.p.x) * min(1.2, k.glow) * (0.35 + 0.65 * ending) * lerp(1.0, 0.30, held) * (1.0 + 0.3 * burn);
+                o.bright = _NxRun.y * _NxRun.w * NxThin(0.5 * (a.x + b.x)) * min(1.2, k.glow) * (0.35 + 0.65 * ending) * lerp(1.0, 0.30, held) * (1.0 + 0.3 * burn);
                 o.edges = 0.55 + 0.45 * burn;
                 return true;
             }
@@ -395,7 +395,7 @@ Shader "Why/NxPlate"
                 o.bands = float3(-9, -9, -9);
                 o.own = 0.5;
                 o.lit = Runs(t0 * 1.6) * 0.6;
-                o.bright = _NxRun.w * NxThin(o.p.x) * asked * 1.1;
+                o.bright = _NxRun.w * NxThin(0.5 * (a.x + b.x)) * asked * 1.1;
                 o.edges = 0.3;
                 return true;
             }

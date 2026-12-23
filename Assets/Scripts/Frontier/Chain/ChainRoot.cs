@@ -183,7 +183,9 @@ namespace Why.Frontier
 
         internal static void Tick(CameraRig rig)
         {
-            Shown = FrontierRoot.Open * FrontierMode.Shown(Mode.Why);
+            // during a passage the whole tree stands, and sinks into the ground or rises out of it (Passage)
+            Shown = Passage.HoldsTree ? 1 : FrontierRoot.Open * Mathf.Min(FrontierMode.Shown(Mode.Why), Passage.TreeMost);
+            if (Back <= 0) Transform.localPosition = Place + Vector3.down * (Passage.Sunk * (Height + 4));
             bool on = Shown > 0.002f;
             if (Transform.gameObject.activeSelf != on) Transform.gameObject.SetActive(on);
             if (Shape() && FrontierMode.Now == Mode.Why && FrontierRoot.Here && Back <= 0) rig.FlyTo(Opening(), 0.8f);

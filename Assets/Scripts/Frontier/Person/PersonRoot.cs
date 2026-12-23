@@ -344,7 +344,7 @@ namespace Why.Frontier
                 bool again = Leaving && Open > 0.02f;
                 Leaving = false;
                 // coming from the lands the Tree itself is there first
-                Since = again ? leftAt : FrontierMode.Shown(Mode.Why) < 0.6f ? -2.2f : 0;
+                Since = again ? leftAt : Passage.Returns ? 1.1f : FrontierMode.Shown(Mode.Why) < 0.6f ? -2.2f : 0;
                 door = FrontierState.Lens = Lens.People;
                 turn = tilt = nudge = Near = nearTo = climb = climbBy = 0;
                 climbTo = 0;

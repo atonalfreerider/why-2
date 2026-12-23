@@ -292,6 +292,13 @@ What did change is *what* gets lost: in the first round the forms themselves, no
 10. **Two measures in one picture: one of them sleeps.** Along the red line runs time, along the blades runs size. Whoever is shown sizes must not read dates.
 11. **For a share, take the sign everybody knows.** A wheel of a hundred blades with a golden handle was a broom to all three. A round cake with one slice pulled out needs no word.
 
+**A third round**, on the state after S19: 55 of 100 forms named with certainty, after 49 and 54. So the last mending hardly moved the whole; only "Who keeps the money" gained clearly (50 to 59). Three viewers each time, and they are language models playing people: this finds faults, it proves nothing. What all three tripped over was no longer the forms but the telling:
+
+12. **One film, one question.** The helpers' film changed its subject twice and the thread was gone. It is two films now, and the sizes of space no longer end in the history of life.
+13. **Never change the measure in the middle.** From America in 2015 to the whole world today the Tree grows thick again, and "the eye believes the tree, whatever the words say". The film of the years stays in America. The app itself still changes land at "Today".
+14. **Nothing that is there for one moment.** The chart of all work and the Tree full of small cups were each seen once, briefly, and only cost the thread. Both are cut out of the films.
+15. **The first picture is the fullest one.** "Everything" shows more than thirty names; our own rule says fourteen. Order S20 is written and open.
+
 Test every new picture like this before the owner sees it. It takes two minutes; captions off, three strangers, "say so if a form tells you nothing".
 
 ### One world instead of three: tried, and the answer is no

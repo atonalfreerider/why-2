@@ -27,3 +27,7 @@ One place is left free for the note that passes by ("Oxygen fills the air"). It 
 - A check in the smoke run of the view: count the names standing in "Everything" at rest, more than fourteen is a problem; and any two name boxes that overlap is a problem.
 - Pictures before and after, 1920x1080, 1024x576 and 1080x2160: at rest, a fifth nearer, pointing at a blade, at the line, at the map.
 - All four suites (`look.py test`) with 0 problems, `look.py race` without a new entry.
+
+## Where it stands
+
+**Open.** Begun on 22 December 2026 and stopped the same evening, before anything was built or tested. The draft lies on the local branch `forms-space` and is in no build. Whoever takes it up may start from it or from nothing.

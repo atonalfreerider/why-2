@@ -1,0 +1,12 @@
+@1600x900
+# Being seen: the same teacher under the dust of everybody's accounts; one post rises and sinks; with helpers more is made, and attention stays scarce.
+set view=frontier wait=1
+set2 mode=why person=school-teacher wait=9
+a film=4
+b film=9 cue=0.2:door=attention
+c film=11 cue=0.3:output=content
+d film=9 cue=0.3:agents=1
+#| 0.4 3.6 The same teacher. The other ladder is being seen
+#| 4.8 12.4 Each point is a thousand accounts. Each step up, ten times the followers, and far fewer who stand there
+#| 13.8 23.4 One post rises by luck, and sinks within a day or two
+#| 24.6 32.4 With helpers more is made than ever. The day has as many hours as before, so few things are seen

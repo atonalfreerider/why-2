@@ -220,7 +220,8 @@ namespace Why.Frontier
         static string First => PersonRoot.Upright ? Broadly : Lines[0];
 
         static readonly string Mine = Say("Each road is a way your life could go.", "The broader it is, the likelier."), Either = Say("Each road is a way a life could go.", "The broader it is, the likelier."), Night = Say("Asleep, the mind holds nothing.", "Only what they own goes on."), Dry = Say("What is owned catches by itself.", "It pays while they sleep."), Choose = Say("Up: more money runs past.", "To the right: harder to replace."), Whom = Say("Beside whom?", "To the right: harder to replace."),
-            Beside = Say("The same day, two rivers.", "What each mind holds, stays."), Slice = Say("One works with one mind.", "One owns a slice of what others do.");
+            Beside = Say("The same day, two rivers.", "What each mind holds, stays."), Slice = Say("One works with one mind.", "One owns a slice of what others do."),
+            Errands = Say("Helpers run the errands.", "A person still says yes."), ErrandsMine = Say("Helpers run your errands.", "You still say yes.");
 
         static string firm;
         static int firmOf = -1;
@@ -257,6 +258,8 @@ namespace Why.Frontier
             // after one thing more the sentence says what it changed
             if ((door == 0 || door == (int)Lens.Future) && PersonState.Beside == null && PersonMade.Says(s) is string made) return made;
             if (door == 0 && PersonState.Beside != null) return s.Owns != PersonState.Beside.Owns ? Slice : Beside;
+            // while helpers are out the picture is about them
+            if (door == 0 && PersonAgents.Speaks) return s.You ? ErrandsMine : Errands;
             if (door == 0) return s.Work.Parts > 0 ? Firm(s) : s.Owns ? Dry : s.Asleep ? Night : First;
             return door != (int)Lens.Future ? Lines[door] : PersonState.Beside != null ? Either : s.You ? Mine : Lines[door];
         }

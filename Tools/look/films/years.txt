@@ -1,5 +1,5 @@
 @1600x900
-# The same Tree in seven years, 1900 to today, and on into what may come.
+# The American Tree in six years, 1900 to 2015, and what may come of its work. One country all the way, so that one can compare.
 set view=frontier wait=1
 set2 mode=why year=1900 wait=8
 a film=5
@@ -7,14 +7,12 @@ b film=6 cue=0.1:year=1929
 c film=6 cue=0.1:year=1955
 d film=6 cue=0.1:year=1980
 e film=6 cue=0.1:year=2000
-f film=6 cue=0.1:year=2015
-g film=7 cue=0.1:year=2026
-h film=9 cue=0.1:mode=next cue=0.2:group=industry
-#| 0.6 4.8 1900: shops stand on railways, iron and grain
+f film=7 cue=0.1:year=2015
+g film=10 cue=0.1:mode=next cue=0.2:group=industry
+#| 0.6 4.8 America, 1900: shops stand on railways, iron and grain
 #| 5.8 10.8 1929: trucks, tyres and electric power lift them higher
 #| 11.8 16.8 1955: the car on top, oil at the root
 #| 17.8 22.8 1980: computers, rented by the hour
 #| 23.8 28.8 2000: the internet, on telephone lines and chips
-#| 29.8 34.8 2015: the phone, and computers in the cloud
-#| 35.8 41.6 Today, and now the whole world, not America alone. At the top: machines that think
-#| 42.8 50.4 What comes next is no line but many roads
+#| 29.8 35.8 2015: the phone, and computers in the cloud. Shops and farms still stand, in the wood behind
+#| 37.0 44.4 America from today: no line but many roads

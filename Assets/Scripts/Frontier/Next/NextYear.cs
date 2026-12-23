@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
 using TMPro;
 using UnityEngine;
 using Why.UI;
@@ -14,10 +13,11 @@ namespace Why.Frontier
     /// The tab "Next year", the first of "What next": fifteen lines, each in a lane of its own, five to a tier. On the left a road of cut
     /// plates, one a year, drawn between the lowest and the highest of the years shown: what is known. Then a thin blade across all lanes,
     /// past which everything is guessed. From the last known plate three loose runs open to a gate, a cut frame that has the same height for
-    /// every line and stands for "eight of ten". In a year of the past what came flies in: through the gate, or past it, and then it lies
-    /// outside, dark, at the height where it came, tied to its gate. For the year to come the gates stand open and empty, and loose plates
-    /// breathe in them. At the left the head of "Why" looks along the lanes. Every number is read from year.json
-    /// (Tools/frontier/predict/year); what was worked out carries its sign.
+    /// every line, fills its lane and stands for "eight of ten". A road whose publisher has no newer figure ends in a small cut piece, and
+    /// dots lead on from there. In a year of the past what came flies in: through the gate, or past it, and then it lies
+    /// outside, dark, beside the post it passed, tied to its gate. For the year to come the gates stand open and empty, and loose plates
+    /// breathe in them. At the left a head in profile, the mind lying lengthwise in it, looks along the lanes. Every number is read from
+    /// year.json (Tools/frontier/predict/year); what was worked out carries its sign.
     /// </summary>
     public sealed partial class NextYear : GraphLayer
     {
@@ -25,9 +25,6 @@ namespace Why.Frontier
 
         /// <summary>Plates of what is known on a road: one for each year shown.</summary>
         const int Known = 15;
-
-        /// <summary>The bodies of "Why": the head that looks is cut out of them.</summary>
-        const string Bodies = "Data/frontier/person-bodies";
 
         /// <summary>Kind of a pick made here.</summary>
         public const string Kind = "yearline";
@@ -37,14 +34,22 @@ namespace Why.Frontier
 
         public override IEnumerable<string> RequiredTexts => new[] { Path };
 
-        public override IEnumerable<string> RequiredBytes => new[] { Bodies };
-
         // ------------------------------------------------------------------ the file
 
         sealed class File
         {
             public string score = "", first = "";
             public Line[] lines;
+
+            /// <summary>For some years, what nobody could have known from the numbers: its words, its source, its page.</summary>
+            public Dictionary<string, string[]> events;
+        }
+
+        /// <summary>What was not foreseen in a year.</summary>
+        sealed class Happening
+        {
+            public int Year;
+            public string Text, Source, Url;
         }
 
         internal sealed class Line
@@ -58,6 +63,9 @@ namespace Why.Frontier
             [JsonIgnore] public readonly Dictionary<int, double> Value = new Dictionary<int, double>();
             [JsonIgnore] public readonly Dictionary<int, double[]> Guess = new Dictionary<int, double[]>(); // middle, low, high
             [JsonIgnore] public int Tier, Lane, Index;
+
+            /// <summary>The year of which only a part has been measured: its newest value, not yet one of its years.</summary>
+            [JsonIgnore] public int Partial;
             [JsonIgnore] public bool Log, Change;
 
             /// <summary>Its usual yearly change, in what its height is counted in.</summary>
@@ -103,13 +111,87 @@ namespace Why.Frontier
             }
         }
 
-        public static string Score => now?.file?.score ?? "";
+        static string score = "", unforeseen = "";
+        static int scored = -1;
+        static Pick noted;
+
+        /// <summary>The grey line under the heading: for a year of the past what it was reckoned from and how much came inside, for the year
+        /// to come how the whole test came out.</summary>
+        public static string Score
+        {
+            get
+            {
+                Tell();
+                return score;
+            }
+        }
+
+        /// <summary>For a year of the past in which something came that no rule could know: that, in one line. Else nothing.</summary>
+        public static string NotForeseen
+        {
+            get
+            {
+                Tell();
+                return unforeseen;
+            }
+        }
+
+        /// <summary>A press on that line: its card, with where it comes from.</summary>
+        public static void OpenSource()
+        {
+            if (noted != null) FrontierState.Picked = FrontierState.Picked == noted ? null : noted;
+        }
+
+        static Vector3 BehindTheEye()
+        {
+            Camera cam = GraphRoot.Instance != null ? GraphRoot.Instance.Rig.Cam : null;
+            return cam != null ? cam.transform.position - cam.transform.forward : Vector3.zero;
+        }
+
+        /// <summary>The two lines of the year asked for, put together once for each year.</summary>
+        static void Tell()
+        {
+            if (now == null)
+            {
+                score = unforeseen = "";
+                return;
+            }
+
+            int at = now.Asked, then = at + 1;
+            if (at == scored) return;
+            scored = at;
+            score = now.file.score ?? "";
+            unforeseen = "";
+            noted = null;
+            if (now.file.events != null && now.file.events.TryGetValue(then.ToString(plain), out string[] e) && e.Length > 0)
+            {
+                Happening h = new Happening { Year = then, Text = e[0], Source = e.Length > 1 ? e[1] : "", Url = e.Length > 2 ? e[2] : "" };
+                unforeseen = "Not foreseen: " + h.Text + ".";
+                // it stands nowhere in the picture, so no ring and no thread go from the card: behind the eye
+                noted = new Pick { Kind = Kind, Name = "Not foreseen", Data = h, Stand = BehindTheEye };
+            }
+
+            if (then >= now.next) return;
+            int came = 0, inside = 0;
+            bool part = false;
+            foreach (Line l in now.lines)
+            {
+                if (!l.Guess.TryGetValue(then, out double[] g) || !l.Value.TryGetValue(then, out double real)) continue;
+                came++;
+                if (real >= g[1] && real <= g[2]) inside++;
+                part |= l.Partial == then;
+            }
+
+            if (came == 0) return;
+            score = $"Reckoned from the numbers up to {at.ToString(plain)}, as they stand today. " +
+                    (part ? $"From part of {then.ToString(plain)}: {inside.ToString(plain)} of {came.ToString(plain)} are inside."
+                        : $"{inside.ToString(plain)} of {came.ToString(plain)} came inside.");
+        }
 
         int Asked => Mathf.Clamp(FrontierState.YearOf(FrontierState.Year), first, next - 1);
 
         public override void Prepare(GraphContext ctx)
         {
-            Skull(ctx.Bytes(Bodies));
             string text = ctx.Text(Path);
             if (string.IsNullOrEmpty(text)) return;
             file = JsonConvert.DeserializeObject<File>(text);
@@ -120,7 +202,11 @@ namespace Why.Frontier
             {
                 l.Tier = l.tier == "matter" ? 0 : l.tier == "life" ? 1 : 2;
                 foreach (double[] y in l.years ?? Array.Empty<double[]>()) l.Value[(int)y[0]] = y[1];
-                if (l.before.HasValue) l.Value[l.beforeYear] = l.before.Value;
+                if (l.before.HasValue)
+                {
+                    if (!l.Value.ContainsKey(l.beforeYear)) l.Partial = l.beforeYear;
+                    l.Value[l.beforeYear] = l.before.Value;
+                }
                 foreach (double[] p in l.past ?? Array.Empty<double[]>())
                 {
                     l.Guess[(int)p[0]] = new[] { p[1], p[2], p[3] };
@@ -233,7 +319,7 @@ namespace Why.Frontier
             public float Wide, High, Unit;
             public float Head, HeadHigh, HeadAt; // the head: its middle across, how long it is, its middle up
             public float Start, End, Slot;       // the roads
-            public float Blade, Gate, GateWide, Past, Names;
+            public float Blade, Gate, GateWide, Past, Names, Close; // names: where they begin; where none lies past its gate they stand closer
             public float Foot, Top, Lane, Apart, Frame, Plate, Travel, Name; // lanes: their foot and top, height, the wider gap between tiers, the gate's height, a plate's half height
             public int Tiers;                    // how many tiers are shown
             public int Only;                     // the one tier that is shown, -1 all
@@ -241,7 +327,7 @@ namespace Why.Frontier
 
         bool built;
         Material solid, glass, behind, beam;
-        Mesh roads, ray;
+        Mesh roads, ray, skin;
         Transform head, gem;
         MeshRenderer roadsR, headR, gemR, rayR;
         LabelSystem labels;
@@ -300,14 +386,15 @@ namespace Why.Frontier
             float right;
             if (upright)
             {
-                // on a phone the names stand over their roads, one line each, and a card takes the lower half: then only its tier is shown
-                r.Top = h - (236 + 28 * carded) * u;
+                // on a phone the names stand over their roads, one line each, and a card takes the lower half: then only its tier is shown.
+                // Above them the two lines under the heading, each of which may take two here
+                r.Top = h - (286 + 28 * carded) * u;
                 r.Foot = 104 * u;
-                if (carded > 0.5f && picked != null)
+                if (carded > 0.5f)
                 {
                     r.Foot = 0.53f * h;
-                    r.Tiers = 1;
-                    r.Only = picked.Tier;
+                    r.Tiers = picked != null ? 1 : 3;
+                    r.Only = picked != null ? picked.Tier : -1;
                 }
 
                 r.Head = 10 * u + 24 * u;
@@ -317,36 +404,59 @@ namespace Why.Frontier
             }
             else
             {
-                r.Top = h - (146 + (walked ? 66 : 28 * carded)) * u;
+                // two lines stand under the heading: what it was reckoned from, and what nobody foresaw
+                r.Top = h - (178 + (walked ? 66 : 28 * carded)) * u;
                 r.Foot = 116 * u;
-                r.HeadHigh = 132 * u;
-                r.Head = 48 * u + 0.5f * r.HeadHigh;
-                r.Start = r.Head + 0.5f * r.HeadHigh + 30 * u;
+                r.HeadHigh = 264 * u;
+                r.Head = 28 * u + 0.5f * r.HeadHigh;
+                r.Start = r.Head + 0.5f * r.HeadHigh + 56 * u;
                 right = w - 14 * u - carded * CardWide * u;
-                r.Names = Widest() * r.Name + 20 * u;
+                r.Names = Widest() * r.Name + 12 * u;
             }
 
             float lanes = 5 * r.Tiers;
             r.Lane = (r.Top - r.Foot) / (lanes + 0.4f * (r.Tiers - 1));
             r.Apart = 0.4f * r.Lane;
-            r.HeadAt = 0.5f * (r.Top + r.Foot);
-            // the gate is two thirds of a lane, and never smaller than the eye can read
-            r.Frame = Mathf.Min(Mathf.Max(r.Lane * 2f / 3f, (upright ? 44f : 34f * u)), 0.86f * r.Lane);
+            // the head with its neck reaches further down than up from the mind
+            r.HeadAt = 0.5f * (r.Top + r.Foot) + (upright ? 0 : 0.12f * r.HeadHigh);
             r.Plate = Mathf.Max(3f, r.Lane * (upright ? 0.075f : 0.10f));
-            // the roads have two parts of the room, the gap, the runs and the gates one
-            float free = right - r.Start - r.Names, zone = upright ? 0.40f * free : free / 3f;
-            r.End = r.Start + free - zone;
+            if (upright)
+            {
+                // the gate is two thirds of a lane, and never smaller than the eye can read
+                r.Frame = Mathf.Min(Mathf.Max(r.Lane * 2f / 3f, 44f), 0.86f * r.Lane);
+                // the roads have the larger part of the room, the gap, the runs and the gates the rest
+                float free = right - r.Start, zone = 0.40f * free;
+                r.End = r.Start + free - zone;
+                r.GateWide = Mathf.Min(r.Frame * 1.25f, 0.3f * zone);
+                r.Gate = r.End + 0.44f * zone;
+                r.Past = r.Gate + r.GateWide;
+                r.Names = r.Close = r.Start;
+            }
+            else
+            {
+                // the gate fills its lane, with dark enough left that no two read as one; its name stands close behind it, and behind what
+                // flew past it where something did
+                r.Frame = 0.85f * r.Lane;
+                r.GateWide = 2.1f * r.Frame;
+                float past = 8 * u + 2.9f * MissHalf * r.GateWide + 10 * u;
+                r.Past = right - r.Names - past;
+                r.Gate = r.Past - r.GateWide;
+                r.End = r.Gate - Mathf.Max(190 * u, 0.17f * (r.Gate - r.Start));
+                r.Names = r.Past + past;
+                r.Close = r.Past + 16 * u;
+            }
+
             r.Slot = (r.End - r.Start) / Known;
             r.Blade = r.End + 8 * u;
-            r.GateWide = Mathf.Min(r.Frame * (upright ? 1.25f : 1.7f), 0.3f * zone);
-            r.Gate = r.End + (upright ? 0.44f : 0.55f) * zone;
-            r.Past = r.Gate + r.GateWide;
-            r.Names = upright ? r.Start : r.End + zone + 4 * u;
             // the roads use the lane and never leave it; a name on a phone takes the top of it
             float name = upright ? 1.2f * r.Name : 0;
             r.Travel = Mathf.Max(2, 0.5f * (r.Lane - name) - r.Plate - 2.5f * u);
             room = r;
+            Head();
         }
+
+        /// <summary>Half the length of what lies past a gate on a wide screen, a part of the gate's breadth.</summary>
+        const float MissHalf = 0.26f;
 
         /// <summary>The middle of a lane: tiers from the foot (matter) to the top (mind), five lanes each.</summary>
         float LaneY(Line l)
@@ -367,7 +477,8 @@ namespace Why.Frontier
         public override void Upload(GraphContext ctx)
         {
             now = null;
-            said = -1;
+            said = scored = -1;
+            noted = null;
             if (lines == null || NextStage.Transform == null) return;
             labels = ctx.Labels;
             Shader shader = Shader.Find("Why/NxRoad");
@@ -396,7 +507,8 @@ namespace Why.Frontier
             ray.MarkDynamic();
             roadsR = Under(AddMesh("Year lanes", roads, solid));
             rayR = Under(AddMesh("Year beam", ray, beam));
-            headR = Under(AddMesh("Year head", HeadMesh(), glass));
+            skin = new Mesh { name = "Year head" };
+            headR = Under(AddMesh("Year head", skin, glass));
             headR.sharedMaterials = new[] { glass, behind };
             gemR = Under(AddMesh("Year mind", StoneMesh(), solid));
             head = headR.transform;
@@ -422,7 +534,7 @@ namespace Why.Frontier
             specs.Add(guessed = new LabelSpec { Text = " ", Fixed = true, Hidden = true, OnTop = true, SizePx = HeaderSize, Align = TextAlignmentOptions.Left, Candidates = false, Priority = 401, Color = new Color(0.86f, 0.88f, 0.94f) });
 
             labels.Replace(this, specs);
-            FrontierCards.Register(Kind, p => p.Data is Line l ? Card(l) : null);
+            FrontierCards.Register(Kind, p => p.Data is Line l ? Card(l) : p.Data is Happening h ? Card(h) : null);
             FrontierState.PickedChanged += Picked;
             FrontierMode.Changed += Turned;
             FrontierShots.Setting("tab", v =>
@@ -460,8 +572,10 @@ namespace Why.Frontier
             Line was = picked;
             picked = p?.Data as Line;
             if (picked != null) BeamTo(picked.Index);
-            if (picked == was) return;
-            cardTo = picked != null ? 1 : 0;
+            // on a phone the year's card lies over the lower lanes: it is of no one road, and fifteen do not fit above it
+            float card = p?.Kind == Kind && !(upright && p.Data is Happening) ? 1 : 0;
+            if (picked == was && card == cardTo) return;
+            cardTo = card;
             // a phone does not slide its lanes about: it takes the other layout at once
             if (upright) shaped = -1;
             changed = true;
@@ -470,7 +584,7 @@ namespace Why.Frontier
         void Turned(Mode mode)
         {
             // a road has no place in the other ways of seeing
-            if (mode != Mode.Next && FrontierState.Picked?.Data is Line) FrontierState.Picked = null;
+            if (mode != Mode.Next && FrontierState.Picked?.Kind == Kind) FrontierState.Picked = null;
         }
 
         /// <summary>The place of a lane nearest the pointer, so that its road and its gate can be pointed at.</summary>
@@ -520,11 +634,12 @@ namespace Why.Frontier
         float since = 9;
         bool changed = true, landed, stepped;
 
-        /// <summary>Seconds: the old gate closes into a plate and drops onto the road; the new one opens; what came flies in.</summary>
-        const float Closes = 0.28f, Opens = 0.20f, Open0 = 0.14f, Fly0 = 0.28f, Flies = 0.30f, Settled = 1.1f;
+        /// <summary>Seconds: the old gate closes into a plate and drops onto the road; the new one opens; what came flies in. While the years
+        /// play, one a second, what came stands for more than six tenths of each.</summary>
+        const float Closes = 0.22f, Opens = 0.14f, Flies = 0.22f, Tied = 0.10f, Settled = 1.1f;
 
-        float Opening0 => stepped ? Open0 + 0.06f : 0;
-        float Flight0 => stepped ? Fly0 + 0.04f : 0.14f;
+        float Opening0 => stepped ? 0.12f : 0;
+        float Flight0 => stepped ? 0.16f : 0.14f;
 
         /// <summary>How high a value of a line stands in its lane: between the lowest and the highest of the years shown.</summary>
         static void Window(Line l, int to, out double low, out double high)
@@ -679,6 +794,16 @@ namespace Why.Frontier
             if (t.Length > 0) return Bare(l, v) + t;
             if (Head(l).Length > 0) return "$" + Bare(l, v) + (u.StartsWith("billions", StringComparison.Ordinal) ? " bn" : "");
             return Bare(l, v) + (u.StartsWith("terawatt", StringComparison.Ordinal) ? " TWh" : "");
+        }
+
+        static Card Card(Happening h)
+        {
+            string host = Uri.TryCreate(h.Url, UriKind.Absolute, out Uri link) ? " (" + link.Host + ")" : "";
+            return new Card
+            {
+                Title = "Not foreseen", Subtitle = "What came in " + h.Year.ToString(plain) + " and no rule could know", Text = h.Text + ".",
+                Source = h.Source + host, Accent = Color.white
+            };
         }
 
         Card Card(Line l)
@@ -859,7 +984,7 @@ namespace Why.Frontier
         /// <summary>For the year to come the gate is open: a few loose plates breathe in it, thickest at the middle guess.</summary>
         void Breathing(Line l, in Gated g, float y, float shade, float grow)
         {
-            float high = room.Frame * grow, low = y - 0.5f * high, x = room.Gate + 0.5f * room.GateWide, w = room.GateWide, thick = room.Plate;
+            float high = room.Frame * grow, low = y - 0.5f * high, x = room.Gate + 0.5f * room.GateWide, w = room.GateWide, thick = room.Plate * (upright ? 1 : 1.3f);
             void One(float at, float aside, float half, float thin, float bright, float lean)
             {
                 float middle = low + at * high;
@@ -867,10 +992,20 @@ namespace Why.Frontier
                 Cut(x + aside * w, middle - lean * thick, middle, middle + lean * thick, half * w * grow, thin * thick * grow, Loose, l.Index, l.Tier, shade * bright);
             }
 
-            float m = Mathf.Clamp(g.Guess, 0.30f, 0.70f), turn = (Mathf.Repeat(l.Index * 0.618f, 1) - 0.5f) * 0.45f;
-            One(m, -0.03f, 0.30f, 0.95f, 1.35f, turn);
-            One(0.16f, 0.18f, 0.12f, 0.46f, 0.80f, -turn);
-            One(0.84f, -0.17f, 0.12f, 0.46f, 0.80f, -0.6f * turn);
+            if (upright)
+            {
+                float mid = Mathf.Clamp(g.Guess, 0.30f, 0.70f), tip = (Mathf.Repeat(l.Index * 0.618f, 1) - 0.5f) * 0.45f;
+                One(mid, -0.03f, 0.30f, 0.95f, 1.35f, tip);
+                One(0.16f, 0.18f, 0.12f, 0.46f, 0.80f, -tip);
+                One(0.84f, -0.17f, 0.12f, 0.46f, 0.80f, -0.6f * tip);
+                return;
+            }
+
+            // small, a little tilted and apart, so that none is taken for what came: most of them about the middle guess
+            float m = Mathf.Clamp(g.Guess, 0.30f, 0.70f), turn = (Mathf.Repeat(l.Index * 0.618f, 1) - 0.5f) * 0.3f + 0.3f;
+            One(m, -0.16f, 0.130f, 0.62f, 1.25f, turn);
+            One(m + 0.13f, 0.12f, 0.095f, 0.48f, 1.00f, -0.7f * turn);
+            One(m - 0.14f, 0.13f, 0.075f, 0.40f, 0.85f, 0.5f * turn);
         }
 
         /// <summary>Where a lane's road stops: its last plate, the right end of it. False: it has none.</summary>
@@ -895,6 +1030,15 @@ namespace Why.Frontier
         {
             float low = Mathf.Abs(g.Came01), middle = Mathf.Abs(g.Came01 - Mathf.Clamp01(g.Guess)), top = Mathf.Abs(g.Came01 - 1);
             return low < middle && low < top ? 0 : top < middle ? 2 : 1;
+        }
+
+        /// <summary>A road whose publisher has no newer figure: a small cut piece closes it, and dots lead on to where the guess begins.</summary>
+        void Ended(Line l, float x, float y, float shade)
+        {
+            float u = room.Unit, thick = room.Plate, wide = Mathf.Max(4 * u, 0.16f * room.Slot), from = x + wide + 2.5f * u;
+            Bar(x, y - 1.9f * thick, x + wide, y + 1.9f * thick, Plate, l.Index, l.Tier, shade * 1.35f);
+            float dot = Mathf.Max(2.2f * u, 0.55f * thick), step = 3.6f * dot;
+            for (float at = from + dot; at < room.Blade - 5 * u; at += step) Cut(at, y, y, y, dot, 0.7f * dot, Run, l.Index, l.Tier, shade * 0.95f, 0.6f);
         }
 
         /// <summary>The road opens: three loose, thin runs of plates from its end to the gate.</summary>
@@ -934,11 +1078,21 @@ namespace Why.Frontier
             bool over = g.Came01 > 0.5f;
             float far = over ? g.Came01 - 1 : -g.Came01;
             thick = 0.85f * room.Plate;
-            half = 0.40f * room.GateWide;
-            float off = thick + 2.5f * u + Mathf.Clamp01(far) * Mathf.Max(3 * u, 0.5f * (room.Lane - high));
-            y = gateY + (over ? 1 : -1) * (0.5f * high + off);
+            if (upright)
+            {
+                half = 0.40f * room.GateWide;
+                float off = thick + 2.5f * u + Mathf.Clamp01(far) * Mathf.Max(3 * u, 0.5f * (room.Lane - high));
+                y = gateY + (over ? 1 : -1) * (0.5f * high + off);
+            }
+            else
+            {
+                // the gate fills the lane: what passed it lies beside it, at the post it passed, and stays in its lane
+                half = MissHalf * room.GateWide;
+                y = gateY + (over ? 1 : -1) * (0.5f * high - 0.15f * thick + Mathf.Clamp01(far) * 0.5f * (room.Lane - high));
+            }
+
             // what came above lies nearer the gate than what came below, so that neighbours do not meet
-            x = room.Past + (upright ? 3 * u : 7 * u) + half + (over ? 0 : upright ? 0.35f * half : 1.9f * half);
+            x = room.Past + (upright ? 3 * u : 8 * u) + half + (over ? 0 : upright ? 0.35f * half : 0.9f * half);
         }
 
         /// <summary>What came: a plate, whole in the gate; outside it dark with a white edge, tied to its gate; far outside broken in two.</summary>
@@ -1077,6 +1231,13 @@ namespace Why.Frontier
                     }
                 }
 
+                for (int k = Known - 2; k >= 0 && shownThere[Known - 1] < 0.5f && !closing; k--)
+                {
+                    if (shownThere[k] < 0.5f) continue;
+                    Ended(l, SlotX(k) + 0.47f * slot + 1.5f * u, shownY[k], shade);
+                    break;
+                }
+
                 // ---- what is guessed: the runs, the gate, and what came
                 Gated g = r.Gate;
                 if (!g.Told || open <= 0) continue;
@@ -1087,7 +1248,7 @@ namespace Why.Frontier
                 if (!g.Came && year + 1 >= next) Breathing(l, g, gateY, shade, open);
                 if (!g.Came || since < Flight0) continue;
                 if (fly < 1) Flying(l, g, there ? ex : room.End, there ? ey : gateY, gateY, shade, fly);
-                else Arrived(l, g, gateY, shade, Smooth((since - Flight0 - Flies) / 0.2f));
+                else Arrived(l, g, gateY, shade, Smooth((since - Flight0 - Flies) / Tied));
             }
 
             // ---- the edge: this side is known, that side is guessed
@@ -1116,94 +1277,97 @@ namespace Why.Frontier
 
         // ------------------------------------------------------------------ the head
 
-        /// <summary>The middle of the skull of "Why" and where its mind sits, metres of a body that stands.</summary>
-        static readonly Vector3 Pivot = new Vector3(0, 1.634f, 0.064f), Within = new Vector3(0, 1.634f, 0.054f);
-
-        /// <summary>How long that head is from the back of the skull to the tip of the nose.</summary>
-        const float SkullLong = 0.246f;
-
-        Vector3[] skull, skullLit;
-
         /// <summary>
-        /// The head of "Why": the panes of glass of the fine body that stands (Tools/frontier/person_bodies.py), brow, nose and chin. Lit
-        /// are the ridges the tool names, and where the form turns seen from where one sees it here. Runs while loading.
+        /// The head in profile, few panes of glass, looking to the right: the places of its corners, z ahead (to the right), y up, x
+        /// toward the viewer, the crown about one over the chin. First its outline, from the nape over the crown, down the brow, the nose,
+        /// the lips and the chin and round the neck; then what lies within and gives the panes their lean.
         /// </summary>
-        void Skull(byte[] file)
+        static readonly Dictionary<string, Vector3> Profile = new Dictionary<string, Vector3>
         {
-            if (file == null) return;
-            int length = BitConverter.ToInt32(file, 0), start = 4 + length;
-            JObject header = JObject.Parse(Encoding.UTF8.GetString(file, 4, length));
-            int At(string name) => start + (int)header["arrays"][name]["at"];
-            int Many(string name, int axis) => (int)header["arrays"][name]["shape"][axis];
-            string[] poses = header["poses"].ToObject<string[]>();
-            float[][] box = header["box"].ToObject<float[][]>();
-            Vector3 low = new Vector3(box[0][0], box[0][1], box[0][2]), size = (new Vector3(box[1][0], box[1][1], box[1][2]) - low) / 65535f;
-            int pose = Mathf.Max(0, Array.IndexOf(poses, "stand")), points = Many("cutPos0", 1), facets = Many("cutTri0", 0);
-            int pos = At("cutPos0"), tri = At("cutTri0"), what = At("cutFacet0"), ridge = At("cutRidge0");
-            int Corner(int t, int k) => BitConverter.ToUInt16(file, tri + 2 * (3 * t + k));
-            Vector3 Point(int i)
-            {
-                int a = pos + 6 * (pose * points + i);
-                return new Vector3(low.x + size.x * BitConverter.ToUInt16(file, a), low.y + size.y * BitConverter.ToUInt16(file, a + 2), low.z + size.z * BitConverter.ToUInt16(file, a + 4)) - Pivot;
-            }
+            { "nape", P(-0.215f, 0.235f) }, { "low", P(-0.355f, 0.375f) }, { "occ", P(-0.455f, 0.565f) }, { "back", P(-0.430f, 0.775f) }, { "topb", P(-0.270f, 0.945f) },
+            { "crown", P(0.020f, 1.020f) }, { "fore1", P(0.275f, 0.935f) }, { "fore", P(0.385f, 0.800f) }, { "brow", P(0.430f, 0.655f) }, { "nasion", P(0.388f, 0.588f) },
+            { "bridge", P(0.462f, 0.500f) }, { "tip", P(0.555f, 0.392f) }, { "under", P(0.432f, 0.345f) }, { "phil", P(0.422f, 0.308f) }, { "ulip", P(0.466f, 0.264f) },
+            { "mouth", P(0.400f, 0.224f) }, { "llip", P(0.450f, 0.182f) }, { "fold", P(0.385f, 0.128f) }, { "chin", P(0.432f, 0.062f) }, { "chinb", P(0.362f, -0.012f) },
+            { "uchin", P(0.205f, -0.005f) }, { "throat", P(0.075f, -0.035f) }, { "neckf", P(0.165f, -0.320f) }, { "neckb", P(-0.335f, -0.285f) },
+            { "eye", P(0.265f, 0.580f, 0.10f) }, { "wing", P(0.355f, 0.378f, 0.07f) }, { "lips", P(0.295f, 0.224f, 0.09f) }, { "cheek", P(0.165f, 0.415f, 0.30f) },
+            { "jaw", P(-0.045f, 0.165f, 0.24f) }, { "side", P(0.180f, 0.070f, 0.17f) }, { "ear", P(-0.075f, 0.470f, 0.40f) }, { "temple", P(0.135f, 0.745f, 0.32f) },
+            { "skull", P(-0.200f, 0.720f, 0.32f) }, { "neck", P(-0.085f, -0.070f, 0.20f) }
+        };
 
-            // the glass of the skull, and the neck it stands on; not one of the shards that stand off
-            List<int> own = new List<int>();
-            for (int t = 0; t < facets; t++)
-            {
-                if ((file[what + 2 * t] & 8) != 0) continue;
-                bool neck = true;
-                for (int k = 0; k < 3; k++)
-                {
-                    Vector3 p = Point(Corner(t, k)) + Pivot;
-                    neck &= p.y > 1.43f && Mathf.Abs(p.x) < 0.1f;
-                }
+        static Vector3 P(float ahead, float up, float near = 0) => new Vector3(near, up, ahead);
 
-                // (not the collar, which lies flat round its foot)
-                if (neck)
-                {
-                    float low1 = Point(Corner(t, 0)).y, high1 = low1;
-                    for (int k = 1; k < 3; k++)
-                    {
-                        low1 = Mathf.Min(low1, Point(Corner(t, k)).y);
-                        high1 = Mathf.Max(high1, Point(Corner(t, k)).y);
-                    }
+        /// <summary>The panes of the side one sees; the far side is its mirror.</summary>
+        const string Panes =
+            "crown fore1 temple,fore1 fore temple,fore brow temple,brow eye temple,brow nasion eye,nasion bridge eye,bridge wing eye,bridge tip wing,tip under wing," +
+            "under phil wing,phil lips wing,phil ulip lips,ulip mouth lips,mouth llip lips,llip fold lips,fold side lips,fold chin side,chin chinb side,chinb uchin side," +
+            "uchin throat side,throat jaw side,side jaw lips,lips jaw cheek,lips cheek wing,wing cheek eye,eye cheek ear,eye ear temple,temple ear skull,crown temple skull," +
+            "crown skull topb,topb skull back,back skull occ,occ skull ear,occ ear low,low ear jaw,low jaw nape,cheek jaw ear,nape jaw neck,jaw throat neck," +
+            "throat neckf neck,neckf neckb neck,neckb nape neck";
 
-                    neck = high1 - low1 > 0.02f;
-                }
+        const string Outline = "nape low occ back topb crown fore1 fore brow nasion bridge tip under phil ulip mouth llip fold chin chinb uchin throat neckf neckb nape";
 
-                if (neck || (file[what + 2 * t] & 4) != 0) own.Add(t);
-            }
+        /// <summary>The ridges within that catch light: the brow, the line of the lips, the wing of the nose, the jaw.</summary>
+        static readonly (string a, string b, float light)[] Ridges =
+            { ("brow", "eye", 0.8f), ("mouth", "lips", 1f), ("under", "wing", 0.6f), ("chinb", "side", 0.55f), ("side", "jaw", 0.7f), ("jaw", "low", 0.35f) };
 
-            Vector3 eye = Quaternion.Inverse(Quaternion.Euler(0, Turned3, 0)) * Vector3.forward;
-            Dictionary<int, bool> faces = new Dictionary<int, bool>();
-            foreach (int t in own)
-            {
-                Vector3 a = Point(Corner(t, 0));
-                bool toward = Vector3.Dot(Vector3.Cross(Point(Corner(t, 1)) - a, Point(Corner(t, 2)) - a), eye) < 0;
-                for (int k = 0; k < 3; k++) faces[Corner(t, (k + 1) % 3) * 65536 + Corner(t, (k + 2) % 3)] = toward;
-            }
+        /// <summary>From the back of the skull to the tip of the nose; the middle of that, and the height the head turns about.</summary>
+        const float SkullLong = 1.01f, Middling = 0.05f, TurnsAt = 0.47f;
 
-            skull = new Vector3[3 * own.Count];
-            skullLit = new Vector3[3 * own.Count];
-            for (int i = 0; i < own.Count; i++)
-            {
-                int t = own[i];
-                Vector3 lit = Vector3.zero;
-                for (int k = 0; k < 3; k++)
-                {
-                    skull[3 * i + k] = Point(Corner(t, k));
-                    int one = Corner(t, (k + 1) % 3), two = Corner(t, (k + 2) % 3);
-                    bool outline = !faces.TryGetValue(two * 65536 + one, out bool across) || across != faces[one * 65536 + two];
-                    // the line where the form turns is bright; the ridges of the face are there, but quieter
-                    lit[k] = Mathf.Max(0.5f * file[ridge + 3 * t + k] / 255f, outline ? 1 : 0);
-                }
+        /// <summary>How far the panes come toward the viewer, against how broad they are.</summary>
+        const float Deep = 0.55f;
 
-                skullLit[3 * i] = skullLit[3 * i + 1] = skullLit[3 * i + 2] = lit;
-            }
+        /// <summary>Where the mind lies, how long it is, where the look starts: at the brow.</summary>
+        static readonly Vector3 Within = P(-0.015f, 0.665f), Brow = P(0.445f, 0.652f, 0.05f);
+
+        /// <summary>A place of the head from the point it turns about, in the picture's own measure.</summary>
+        Vector3 OnHead(Vector3 p, float near)
+        {
+            float s = room.HeadHigh / SkullLong, x = room.Head + (p.z - Middling) * s, y = room.HeadAt + (p.y - TurnsAt) * s;
+            // the eye would push what stands out of the picture away from its middle: it is drawn in by as much, so that the profile keeps its lines
+            float eye = 0.5f * room.High / Mathf.Tan(CameraRig.FieldOfView * Mathf.Deg2Rad * 0.5f), far = (eye - near) / eye;
+            x = 0.5f * room.Wide + (x - 0.5f * room.Wide) * far;
+            y = 0.5f * room.High + (y - 0.5f * room.High) * far;
+            return At(x, y, near) - At(room.Head, room.HeadAt);
         }
 
-        static Mesh Facets(Vector3[] v, Vector3[] lit, int kind, string name)
+        /// <summary>The head for this shape of screen.</summary>
+        void Head()
+        {
+            if (skin == null) return;
+            Dictionary<string, float> light = new Dictionary<string, float>(StringComparer.Ordinal);
+            void Light(string a, string b, float how) => light[string.CompareOrdinal(a, b) < 0 ? a + " " + b : b + " " + a] = how;
+            string[] round = Outline.Split(' ');
+            for (int i = 1; i < round.Length; i++) Light(round[i - 1], round[i], 1);
+            Light("neckf", "neckb", 0.3f);
+            foreach ((string a, string b, float how) in Ridges) Light(a, b, how);
+
+            float s = room.HeadHigh / SkullLong;
+            List<Vector3> v = new List<Vector3>(), lit = new List<Vector3>();
+            foreach (string pane in Panes.Split(','))
+            {
+                string[] n = pane.Split(' ');
+                for (int side = 1; side >= -1; side -= 2)
+                {
+                    // clockwise as one sees it on this side, the other way round on the far one
+                    string[] c = side > 0 ? n : new[] { n[0], n[2], n[1] };
+                    Vector3 l = Vector3.zero;
+                    for (int k = 0; k < 3; k++)
+                    {
+                        v.Add(OnHead(Profile[c[k]], side * Deep * Profile[c[k]].x * s));
+                        string a = c[(k + 1) % 3], b = c[(k + 2) % 3];
+                        light.TryGetValue(string.CompareOrdinal(a, b) < 0 ? a + " " + b : b + " " + a, out float how);
+                        l[k] = how;
+                    }
+
+                    for (int k = 0; k < 3; k++) lit.Add(l);
+                }
+            }
+
+            skin.Clear();
+            Facets(v.ToArray(), lit.ToArray(), HeadGlass, skin);
+        }
+
+        static Mesh Facets(Vector3[] v, Vector3[] lit, int kind, Mesh mesh)
         {
             int count = v.Length;
             Vector4[] corner = new Vector4[count], turn = new Vector4[count], about = new Vector4[count];
@@ -1214,22 +1378,20 @@ namespace Why.Frontier
                 {
                     corner[t + k] = new Vector4(k == 0 ? 1 : 0, k == 1 ? 1 : 0, k == 2 ? 1 : 0, kind);
                     turn[t + k] = new Vector4(lit[t].x, lit[t].y, lit[t].z, 15);
-                    about[t + k] = new Vector4(Mathf.Repeat(t / 3 * 0.618034f, 1), 0, 2.008f, 1);
+                    // (the head's inner sides are all but dark: with all edges lit it would be a net of wires)
+                    about[t + k] = new Vector4(Mathf.Repeat(t / 3 * 0.618034f, 1), 0, kind == HeadGlass ? 2.002f : 2.008f, 1);
                     order[t + k] = t + k;
                 }
             }
 
-            Mesh mesh = new Mesh { name = name };
             mesh.SetVertices(v);
             mesh.SetUVs(0, corner);
             mesh.SetUVs(1, turn);
             mesh.SetUVs(2, about);
             mesh.SetTriangles(order, 0);
-            mesh.bounds = new Bounds(Vector3.zero, new Vector3(3, 3, 3));
+            mesh.bounds = new Bounds(Vector3.zero, new Vector3(6, 6, 6));
             return mesh;
         }
-
-        Mesh HeadMesh() => Facets(skull ?? Array.Empty<Vector3>(), skullLit ?? Array.Empty<Vector3>(), HeadGlass, "Year head");
 
         /// <summary>
         /// The mind, the long stone of "Why" (PersonMind.cs): pointed to where the head looks, twenty-eight shards that stop short of one
@@ -1269,16 +1431,13 @@ namespace Why.Frontier
                 Wedge(front[i], front[j], point);
             }
 
-            return Facets(v.ToArray(), lit.ToArray(), Gem, "Year mind");
+            return Facets(v.ToArray(), lit.ToArray(), Gem, new Mesh { name = "Year mind" });
         }
 
         // ------------------------------------------------------------------ a frame
 
         /// <summary>Seconds the beam rests on a lane, and the light takes to run along it to the gate.</summary>
         const float Rests = 2.6f, Travels = 1.1f;
-
-        /// <summary>The head looks along the lanes, turned a little to the viewer.</summary>
-        const float Turned3 = 96;
 
         int beamAt;
         float rested, nod, shown = -1;
@@ -1313,6 +1472,8 @@ namespace Why.Frontier
             appear = open ? Mathf.MoveTowards(appear, 1, GraphTime.Delta / 0.6f) : 0;
             if (!open)
             {
+                // under another tab a road's card, or the year's, would stand beside things it says nothing of
+                if (!NextState.Yearly && FrontierState.Picked?.Kind == Kind) FrontierState.Picked = null;
                 if (roadsR.enabled) Show(false);
                 year = int.MinValue;
                 wasOpen = false;
@@ -1357,6 +1518,7 @@ namespace Why.Frontier
 
             if (!roadsR.enabled) Show(true);
             int asked = Asked;
+            if (FrontierState.Picked?.Data is Happening told && told.Year != asked + 1) FrontierState.Picked = null;
             if (asked != year) Turn(asked, year == int.MinValue && asked >= next - 1);
             if (since < Settled)
             {
@@ -1414,20 +1576,21 @@ namespace Why.Frontier
         {
             Line l = lines[beamAt];
             float px = Px, x = room.Head, y = room.HeadAt, gx = room.Start - 5 * room.Unit, gy = Shows(l) ? RoadY(l) : y;
-            float size = room.HeadHigh * px / SkullLong, want = Mathf.Clamp(Mathf.Atan2(gy - y, gx - x + 2 * room.HeadHigh) * Mathf.Rad2Deg * 0.5f, -10, 10);
+            float want = Mathf.Clamp(Mathf.Atan2(gy - y, gx - x + room.HeadHigh) * Mathf.Rad2Deg * 0.4f, -8, 8);
             nod = Mathf.Lerp(nod, want, 1 - Mathf.Exp(-4 * dt));
             Vector3 at = At(x, y);
-            Quaternion look = Quaternion.Euler(0, 0, nod) * Quaternion.Euler(0, Turned3, 0);
+            Quaternion look = Quaternion.Euler(0, 0, nod);
             head.localPosition = at;
-            head.localScale = new Vector3(size, size, size);
             head.localRotation = look;
-            gem.localPosition = Within - Pivot;
-            const float Stone = 0.8f * PersonMind.Radius;
-            gem.localScale = new Vector3(Stone, Stone, Stone);
+            float s = room.HeadHigh / SkullLong;
+            gem.localPosition = OnHead(Within, 0);
+            // long ahead, as the head looks: its length is 2.62 of its radius
+            float stone = 0.60f / 2.62f * s * px;
+            gem.localScale = new Vector3(stone, stone, stone);
             // never quite still: it turns about its own length, so that the point stays where the head looks
-            gem.localRotation = Quaternion.Euler(0, 0, FlowClock.Wrapped * (102f / 4096) * 360);
+            gem.localRotation = Quaternion.Euler(0, 90, 0) * Quaternion.Euler(0, 0, FlowClock.Wrapped * (102f / 4096) * 360);
 
-            Vector3 eye = at + look * (new Vector3(0, 0.022f, 0.105f) * size), goal = At(gx, gy);
+            Vector3 eye = at + look * OnHead(Brow, Deep * Brow.x * s), goal = At(gx, gy);
             float grow = Mathf.Clamp01(rested / 0.45f);
             grow = 1 - (1 - grow) * (1 - grow);
             Vector3 tip = Vector3.Lerp(eye, goal, grow), wide = new Vector3(0, 0.16f * room.Lane * px, 0);
@@ -1492,7 +1655,7 @@ namespace Why.Frontier
                 label.Priority = 220 + (me ? 100 : 0) + (wrong ? 40 : 0) - i;
                 label.Hidden = !Shows(l);
                 // on a phone over its road, else right of its gate
-                label.Data = World(room.Names, upright ? LaneY(l) + 0.5f * room.Lane - 0.6f * room.Name : LaneY(l));
+                label.Data = World(year + 1 >= next ? room.Close : room.Names, upright ? LaneY(l) + 0.5f * room.Lane - 0.6f * room.Name : LaneY(l));
                 label.PixelOffset = Vector2.zero;
             }
 

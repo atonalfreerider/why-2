@@ -9,7 +9,7 @@ TEXTURE2D_FLOAT(_NxPast);     // a row per strand, a column per year: the angles
 TEXTURE2D_FLOAT(_NxArm);      // two rows per strand, from the curtain to the year that is told, as heights over its lane (below 0: under it): the ends of the
                               // ranges (80 low, 50 low, 50 high, 80 high); what came, the arm's radius as expected (0: no forecast) and as it came, the middle
 TEXTURE2D_FLOAT(_NxStrand);   // a column per strand: where it leaves the river (up from its middle, half height, half depth), how much it is there;
-                              // its lane, how far back, its light, years reality is known; its tiers, and the threads its arm had;
+                              // its lane, how far back, its light, years reality is known; its tiers, and how far it has a road of its own (0: only its share of the bed; 2: no lands, no bed);
                               // threads side by side in its layer, how it ends (1 it leaves its cloud, -1 it held, 0 neither is told), the year it
                               // leaves its cloud, how far its middle can be told (a share of the way; 0: not at all; below 0: nor its range from there on)
 TEXTURE2D_FLOAT(_NxWay);      // a row per small stream: four points its way bends by, with the radius at its beginning and end, its light, whether it
@@ -92,7 +92,7 @@ struct NxStrand
     float y, high, deep, there;
     float lane, back, glow, known;
     float3 works;
-    float threads, layer;
+    float road, layer;   // road: of lands, 1 it has a road of its own ahead, 0 it runs on in the dark bed with the others; 2 no lands
     float fate, left;
     float sure;      // how far its middle can be told, a share of the way
     bool vague, lost;
@@ -105,7 +105,7 @@ NxStrand NxLoad(int s)
     k.y = a.x; k.high = a.y; k.deep = a.z; k.there = a.w;
     k.lane = b.x; k.back = b.y; k.glow = b.z; k.known = b.w;
     k.works = c.xyz;
-    k.threads = max(3, c.w);
+    k.road = c.w;
     float4 d = LOAD_TEXTURE2D_LOD(_NxStrand, int2(s, 3), 0);
     k.layer = max(2, d.x);
     k.fate = d.y;

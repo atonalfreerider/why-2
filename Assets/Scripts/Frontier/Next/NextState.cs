@@ -113,7 +113,7 @@ namespace Why.Frontier
         public static float StopTime { get; private set; }
 
         static NextBook.Group coming;
-        static float comingYear, lastWant, still;
+        static float comingYear, askedAt, lastWant, still;
         static bool dragged;
 
         /// <summary>While a stop is told the year line stands at its year; before it stood at this one.</summary>
@@ -187,6 +187,7 @@ namespace Why.Frontier
             {
                 coming = group;
                 comingYear = to;
+                askedAt = FrontierState.Year;
             }
 
             Changed();
@@ -396,7 +397,8 @@ namespace Why.Frontier
                 Gone = Mathf.MoveTowards(Gone, 1, dt / OutSeconds);
                 if (Gone >= 1)
                 {
-                    Take(coming, comingYear);
+                    // a year turned to while the old river ran out is the newer word
+                    Take(coming, FrontierState.Year != askedAt ? FrontierState.Year : comingYear);
                     Gone = 0;
                     Come = 0;
                 }

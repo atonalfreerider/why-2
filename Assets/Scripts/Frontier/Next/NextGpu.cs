@@ -68,6 +68,25 @@ namespace Why.Frontier
         /// <summary>Where each strand leaves the river at the curtain (from the river's middle), and half its height and depth there.</summary>
         readonly Vector3[] root = new Vector3[Most];
 
+        /// <summary>
+        /// Lands are too many to give each a road: at rest only those with a name on the picture have one, and the others run on as
+        /// one quiet dark bed. How far each has its road, eased; which are named, and for which river that was said.
+        /// </summary>
+        readonly float[] ways = new float[Most];
+
+        readonly bool[] named = new bool[Most];
+        NextBook.Group namedFor;
+
+        /// <summary>The names that stand on the picture (NextLayer).</summary>
+        public void Roads(List<(int strand, float weight)> names)
+        {
+            Array.Clear(named, 0, Most);
+            foreach ((int strand, float _) in names) named[strand] = true;
+            namedFor = laid;
+        }
+
+        static bool Lands(NextBook.Group g) => g.id == "total" || g.id == "state" || g.id.StartsWith("land", StringComparison.Ordinal);
+
         /// <summary>How bright each strand is, eased; 1 as it is, less while another is asked about.</summary>
         public readonly float[] Glow = new float[Most];
 
@@ -154,6 +173,8 @@ namespace Why.Frontier
             for (int i = 0; i < Stands; i++) stand[i] = i < g.Casts.Length ? new Vector4(NextStage.Curtain(g, g.Casts[i]), 0, 0, 0) : new Vector4(-1000, 0, 0, 0);
             fans = new Fan[g.Casts.Length];
             Array.Clear(asked, 0, Most);
+            Array.Clear(ways, 0, Most);
+            namedFor = null;
             askedFor = -1;
             laid = g;
             shape = NextStage.Version;
@@ -598,6 +619,17 @@ namespace Why.Frontier
             }
 
             Try(dt, g);
+            bool lands = Lands(g);
+            for (int s = 0; s < g.Strands.Count; s++)
+            {
+                NextBook.Strand k = g.Strands[s];
+                // one that is chosen, found or pointed at has its road too
+                bool own = !lands || namedFor == g && named[s] || k == hovered || NextState.Asks(k);
+                ways[s] = lands ? Mathf.MoveTowards(ways[s], own ? 1 : 0, dt * 1.8f) : 1;
+                // 2: not one of the lands, its river has no bed (NxPlate.shader)
+                strandRow[2 * Most + s].w = lands ? Mathf.SmoothStep(0, 1, ways[s]) : 2;
+            }
+
             strand.SetPixelData(strandRow, 0);
             strand.Apply(false, false);
             Shader.SetGlobalTexture(PastId, past);

@@ -297,7 +297,7 @@ namespace Why.Frontier
 
             float size = s.SizePx, wide = PersonWords.Broad(text, size), out_ = reach * PersonRoot.PixelsPerMetre(of) / LabelSystem.UiScale;
             Vector2 p = PersonRoot.Seen(of);
-            Vector2 at = PersonRoot.Upright ? new Vector2(p.x, p.y - out_ - 1.1f * size) : new Vector2(p.x + out_ + 0.5f * wide + 22, p.y + lower);
+            Vector2 at = PersonRoot.Upright ? new Vector2(p.x - 0.22f * wide, p.y - out_ - 1.1f * size) : new Vector2(p.x + out_ + 0.5f * wide + 22, p.y + lower);
             at.x = Mathf.Clamp(at.x, 0.5f * wide + 16, Mathf.Max(0.5f * wide + 16, PersonRoot.Width - 0.5f * wide - 16));
             Put(s, true, text, PersonRoot.Spot(at.x, at.y), Vector2.zero);
         }
@@ -424,7 +424,7 @@ namespace Why.Frontier
             if (seenM.y < lowest) meet = PersonRoot.Spot(seenM.x, lowest);
             // the other one comes out of another head at the edge of the picture: nobody's name, two minds and two helpers
             Vector2 seenMeet = PersonRoot.Seen(meet);
-            far = PersonRoot.Spot(upright ? 80 : 140, seenMeet.y - (upright ? 130 : 20));
+            far = PersonRoot.Spot(upright ? 75 : 140, seenMeet.y - (upright ? 45 : 20));
             int side = pays;
             PersonJoint[] joints = side == 0 ? leftArm : rightArm;
             for (int i = 0; i < arm.Length; i++) arm[i] = o.Body.At(joints[i]);
@@ -929,7 +929,8 @@ namespace Why.Frontier
         Vector3 Where(int k, float f, int round) => kind_ == Find ? Finding(k, f) : kind_ == Bargain ? Bargaining(k, f, false) : kind_ == Pay ? Paying(k, f) : Making(k, f, round);
 
         /// <summary>How much larger the one that is out is than those that wait.</summary>
-        const float Out = 3.3f;
+        /// <summary>How many times larger the one that is out is than one that sits; less on an upright screen, where it would cover the rest.</summary>
+        float Out => upright ? 2.7f : 3.3f;
 
         static readonly Color Mind = new Color(0.22f, 0.45f, 1.0f), Theirs = new Color(0.56f, 0.66f, 0.95f), White = new Color(0.90f, 0.94f, 1f);
 

@@ -50,8 +50,8 @@ namespace Why.Frontier
         /// <summary>How much light the rest of the picture has just now: a third while one of them is on its errand (PersonRoot).</summary>
         internal static float Dims { get; private set; } = 1;
 
-        /// <summary>Before the first sets out, and how long the picture stands as it was between two errands, seconds.</summary>
-        const float Begins = 1.8f, Rests = 2.6f;
+        /// <summary>Before the first sets out, long enough to read who they are, and how long the picture stands as it was between two errands, seconds.</summary>
+        const float Begins = 3.6f, Rests = 2.6f;
 
         /// <summary>The ball they make together has so many slices, each of four facets.</summary>
         const int Slices = 6;
@@ -156,10 +156,13 @@ namespace Why.Frontier
         LabelSpec say, card, life, seen, helpers, pointed, other, together, madeOne, madeMany;
         readonly Stand saidAt = new Stand(), cardAt = new Stand(), lifeAt = new Stand(), seenAt = new Stand(), helpersAt = new Stand();
 
-        /// <summary>Where the sentence stands from what it follows, in units of the interface; chosen once for each errand.</summary>
+        /// <summary>Where the sentence stands from what it follows, in units of the interface, and what it follows.</summary>
         Vector2 aside, followed;
 
         int asideOf = -1;
+
+        /// <summary>The sentence stands beside its splinter, there being no room over it.</summary>
+        bool beside;
         readonly List<LabelSpec> all = new List<LabelSpec>();
         readonly List<float> sizes = new List<float>();
         LabelSystem labels;
@@ -277,13 +280,14 @@ namespace Why.Frontier
         void NameMade(bool stage)
         {
             bool stands = stage && PersonMade.Stands && !PersonState.Choosing && PersonRoot.Since > 1;
-            Beneath(madeOne, stands && PersonMade.Grown > 0.9f, data.madeOne, PersonMade.At, 0.13f);
+            // among the roads it stands under its name's side, over the dark and not over their plates
+            Beneath(madeOne, stands && PersonMade.Grown > 0.9f, data.madeOne, PersonMade.At, 0.13f, PersonRoot.Door(Lens.Future) > 0.5f && !PersonRoot.Upright ? 46 : 0);
             bool copies = stands && PersonMade.Copied;
             Put(madeMany, copies, data.madeMany, copies ? Above(PersonMade.CopyAt, 46) : default, Vector2.zero);
         }
 
-        /// <summary>A name by what it names: beside it where the screen is wide, under it where it is upright; so far from its middle, metres.</summary>
-        void Beneath(LabelSpec s, bool on, string text, Vector3 of, float reach)
+        /// <summary>A name by what it names: beside it where the screen is wide, over it where it is upright, for under it lies the arm; so far from its middle, metres.</summary>
+        void Beneath(LabelSpec s, bool on, string text, Vector3 of, float reach, float lower = 0)
         {
             if (!on)
             {
@@ -293,7 +297,7 @@ namespace Why.Frontier
 
             float size = s.SizePx, wide = PersonWords.Broad(text, size), out_ = reach * PersonRoot.PixelsPerMetre(of) / LabelSystem.UiScale;
             Vector2 p = PersonRoot.Seen(of);
-            Vector2 at = PersonRoot.Upright ? new Vector2(p.x, p.y + out_ + 1.2f * size) : new Vector2(p.x + out_ + 0.5f * wide + 22, p.y);
+            Vector2 at = PersonRoot.Upright ? new Vector2(p.x, p.y - out_ - 1.1f * size) : new Vector2(p.x + out_ + 0.5f * wide + 22, p.y + lower);
             at.x = Mathf.Clamp(at.x, 0.5f * wide + 16, Mathf.Max(0.5f * wide + 16, PersonRoot.Width - 0.5f * wide - 16));
             Put(s, true, text, PersonRoot.Spot(at.x, at.y), Vector2.zero);
         }
@@ -412,14 +416,15 @@ namespace Why.Frontier
 
             // half way to whoever they deal with: up and to the left of the head, where the dark is; the other one comes from the far side of it
             Vector3 m = head + (PersonRoot.Upright ? new Vector3(-0.50f, 0.56f, 0) : new Vector3(-0.86f, 0.46f, 0));
-            meet = Inside(m, upright ? 170 : 360);
+            meet = Inside(m, upright ? 210 : 360);
             // and under the heading, however near one has come
             Vector2 seenM = PersonRoot.Seen(meet);
-            float lowest = upright ? PersonWords.Head + 130 : 250;
+            // on an upright screen the sentence has to fit between the heading and the two
+            float lowest = upright ? PersonWords.Head + 210 : 250;
             if (seenM.y < lowest) meet = PersonRoot.Spot(seenM.x, lowest);
             // the other one comes out of another head at the edge of the picture: nobody's name, two minds and two helpers
             Vector2 seenMeet = PersonRoot.Seen(meet);
-            far = PersonRoot.Spot(upright ? 110 : 140, seenMeet.y - (upright ? 120 : 20));
+            far = PersonRoot.Spot(upright ? 80 : 140, seenMeet.y - (upright ? 130 : 20));
             int side = pays;
             PersonJoint[] joints = side == 0 ? leftArm : rightArm;
             for (int i = 0; i < arm.Length; i++) arm[i] = o.Body.At(joints[i]);
@@ -585,11 +590,13 @@ namespace Why.Frontier
             return Vector3.Lerp(on, home, Ease(Part(back, 0.92f, 1)));
         }
 
+        /// <summary>The two circle each other widely enough that both are seen; less on a narrow screen.</summary>
+        float Round_ => Mathf.Max(0.16f, Metres(meet, (upright ? 0.65f : 0.9f) * least * Out, 0));
+
         /// <summary>Where one that bargains is; theirs: the splinter of the other one, which comes from the far side.</summary>
         Vector3 Bargaining(int k, float f, bool theirs)
         {
-            // the two circle each other widely enough that both are seen
-            float round = Mathf.Max(0.16f, Metres(meet, 0.9f * least * Out, 0));
+            float round = Round_;
             float turn = theirs ? Mathf.PI : 0;
             if (f >= 0.24f)
             {
@@ -760,12 +767,13 @@ namespace Why.Frontier
                 middle = Vector3.Lerp(Vector3.Lerp(seat, over, Ease(leaves)), Vector3.Lerp(over, to, Ease(leaves)), Ease(leaves));
                 tall *= Mathf.Lerp(1, 0.55f, leaves);
                 light *= 1 - Ease(Part(leaves, 0.82f, 1));
-                Vector3 was = seat;
-                for (int i = 1; i <= 10; i++)
+                Vector3 On(float t) => Vector3.Lerp(Vector3.Lerp(seat, over, t), Vector3.Lerp(over, to, t), t);
+                float gone = Ease(leaves), from = Mathf.Max(0, gone - 0.25f);
+                Vector3 was = On(from);
+                for (int i = 1; i <= 8; i++)
                 {
-                    float t = Ease(leaves) * i / 10;
-                    Vector3 p = Vector3.Lerp(Vector3.Lerp(seat, over, t), Vector3.Lerp(over, to, t), t);
-                    Strip(was, p, 2.2f, White, 0.5f * light * (i - 1) / 10, 0.5f * light * i / 10);
+                    Vector3 p = On(Mathf.Lerp(from, gone, i / 8f));
+                    Strip(was, p, 3.4f, White, 0.6f * light * (i - 1) / 8, 0.6f * light * i / 8);
                     was = p;
                 }
             }
@@ -1416,12 +1424,14 @@ namespace Why.Frontier
             Follow(speaks, dt, door);
 
             // the names of what is in the picture, for as long as no errand speaks
-            Vector2 over = PersonRoot.Seen(head + up * 0.62f - right * 0.2f);
-            Name(helpers, helpersAt, words && !speaks && there > 0.9f && clock > 1.6f && door != Lens.Attention && door != Lens.Future, data.helpers + Small + data.helpersAre + "</size>", over + new Vector2(0, -52));
+            bool named = words && !speaks && there > 0.9f && clock > 1.2f && door != Lens.Attention && door != Lens.Future;
+            if (!named) helpersAt.Held = false;
+            Named(named);
             Point(words);
             bool theirs = words && out_ >= 0 && kind_ == Bargain && way_ > 0.14f && way_ < 0.86f && door != Lens.Attention && door != Lens.Future;
-            Put(other, theirs, data.other, theirs ? Above(far, upright ? -52 : -68) : default, Vector2.zero);
-            bool ball = words && posts > 0 && clock > 1.9f && door != Lens.Attention && door != Lens.Future;
+            Put(other, theirs, data.other, theirs ? Above(far, upright ? -66 : -98) : default, Vector2.zero);
+            // while a maker circles the ball its name would be flown through
+            bool ball = words && posts > 0 && clock > 1.9f && door != Lens.Attention && door != Lens.Future && !(out_ >= 0 && kind_ == Make && way_ > 0.3f && way_ < 0.7f);
             Beneath(together, ball, data.together, Seat(Holds), 0.7f * Whole(palm[Holds]));
             NameMade(true);
 
@@ -1467,9 +1477,13 @@ namespace Why.Frontier
             Put(pointed, which >= 0, data.helpers + Small + data.helpersAre + "</size>", which >= 0 ? Above(drawnAt[which], 48) : default, Vector2.zero);
         }
 
+        /// <summary>Half the length of the one that is out, where it is seen, in units of the interface.</summary>
+        float Half_(Vector3 at) => 0.5f * Out * Metres(at, least, 0.05f) * PersonRoot.PixelsPerMetre(at) / LabelSystem.UiScale;
+
         /// <summary>
-        /// The sentence goes with the splinter that is out: where its errand stands still, beside that place, else beside the splinter. Where it
-        /// stands from that is chosen once, in the freest place that is near enough.
+        /// The sentence goes with the splinter that is out: where its errand stands still, beside that place, else beside the splinter. It keeps
+        /// to the side of it on which nothing of the errand passes: over one that flies or waits (beside it where the picture ends), under two that
+        /// circle each other.
         /// </summary>
         void Follow(bool on, float dt, Lens door)
         {
@@ -1497,23 +1511,41 @@ namespace Why.Frontier
             // near its station it speaks from there, and does not circle with the splinter
             float there_at = kind_ == Find ? 0 : 1 - Mathf.Clamp01(((splinter - stands).magnitude - 90) / 160);
             Vector2 anchor = Vector2.Lerp(splinter, stands, there_at);
-            if (asideOf != errand_ || saidAt.Screen != width || saidAt.Door != door || saidAt.Text != text)
+            float top = upright ? PersonWords.Head + 8 : 70, half = Half_(station);
+            bool anew = asideOf != errand_ || saidAt.Screen != width || saidAt.Door != door || saidAt.Text != text;
+            if (anew)
             {
                 asideOf = errand_;
                 followed = anchor;
-                Vector2 want = kind_ == Find ? new Vector2(-260, 10) : kind_ == Bargain ? new Vector2(250, -80) : kind_ == Pay ? new Vector2(0, -120) : new Vector2(outward[Holds] * 190, -110);
-                if (upright) want = kind_ == Find ? new Vector2(-190, 120) : new Vector2(0, -130);
-                Look(say);
-                aside = Free(stands + want, wide, deep) - stands;
-                // never further from it than the eye joins
-                float from = new Vector2(Mathf.Max(0, Mathf.Abs(aside.x) - wide / 2), Mathf.Max(0, Mathf.Abs(aside.y) - deep / 2)).magnitude;
-                if (from > 150) aside *= 150 / from;
+                beside = false;
+                if (kind_ == Make)
+                {
+                    Look(say);
+                    aside = Free(stands + (upright ? new Vector2(0, -150) : new Vector2(outward[Holds] * 190, -110)), wide, deep) - stands;
+                    // never further from it than the eye joins
+                    float from = new Vector2(Mathf.Max(0, Mathf.Abs(aside.x) - wide / 2), Mathf.Max(0, Mathf.Abs(aside.y) - deep / 2)).magnitude;
+                    if (from > 150) aside *= 150 / from;
+                }
             }
 
             followed = Vector2.Lerp(followed, anchor, 1 - Mathf.Exp(-dt / 0.16f));
+            if (kind_ == Find || kind_ == Pay)
+            {
+                // over it; where the picture ends above, beside it: under a finder lies the crown it looks at
+                float need = half + deep + 8;
+                if (followed.y - need < top) beside = true;
+                else if (followed.y - need > top + 50) beside = false;
+                aside = beside ? new Vector2(-(half + 0.5f * wide + 6), 0) : new Vector2(0, -(half + 0.5f * deep + 8));
+            }
+            else if (kind_ == Bargain)
+            {
+                float round = 0.75f * Round_ * PersonRoot.PixelsPerMetre(meet) / LabelSystem.UiScale + 0.7f * half;
+                aside = new Vector2(0, (upright ? -1 : 1) * (round + 0.5f * deep + 4));
+            }
+
             Vector2 at = followed + aside;
             at.x = Mathf.Clamp(at.x, wide / 2 + 16, Mathf.Max(wide / 2 + 16, width - wide / 2 - 16));
-            at.y = Mathf.Clamp(at.y, deep / 2 + (upright ? PersonWords.Head : 70), high - deep / 2 - 150);
+            at.y = Mathf.Clamp(at.y, deep / 2 + top, high - deep / 2 - 150);
             saidAt.Held = true;
             saidAt.At = at;
             saidAt.Wide = wide;
@@ -1522,6 +1554,44 @@ namespace Why.Frontier
             saidAt.Door = door;
             saidAt.Text = text;
             Put(say, true, text, PersonRoot.Spot(at.x, at.y), Vector2.zero);
+        }
+
+        /// <summary>The name of them all, over those that sit round the head; where there is no room over them, beside them.</summary>
+        void Named(bool on)
+        {
+            if (!on)
+            {
+                Put(helpers, false, null, default, Vector2.zero);
+                return;
+            }
+
+            string text = data.helpers + Small + data.helpersAre + "</size>";
+            float size = helpers.SizePx, wide = PersonWords.Broad(text, size) + 8, deep = 2.4f * size;
+            Vector2 low = new Vector2(1e5f, 1e5f), most = new Vector2(-1e5f, -1e5f);
+            for (int k = 0; k < many; k++)
+            {
+                Vector2 p = PersonRoot.Seen(head + (upright ? tallHomes[k % Kinds] : homes[k]));
+                low = Vector2.Min(low, p);
+                most = Vector2.Max(most, p);
+            }
+
+            float width = PersonRoot.Width, room = 0.36f * Half_(head) + 6;
+            Vector2 at = new Vector2(0.5f * (low.x + most.x), low.y - room - 0.5f * deep);
+            // the heading takes the upper left corner
+            float Top(float x) => upright ? PersonWords.Head + 8 : x - wide / 2 < 660 ? 190 : 70;
+            if (at.y - 0.5f * deep < Top(at.x))
+            {
+                at = new Vector2(low.x - room - 0.5f * wide, 0.5f * (low.y + most.y));
+                if (at.x - wide / 2 < 16 || at.y - 0.5f * deep < Top(at.x)) at = new Vector2(most.x + room + 0.5f * wide, 0.5f * (low.y + most.y));
+            }
+
+            at.x = Mathf.Clamp(at.x, wide / 2 + 16, Mathf.Max(wide / 2 + 16, width - wide / 2 - 16));
+            at.y = Mathf.Max(at.y, Top(at.x) + 0.5f * deep);
+            helpersAt.Held = true;
+            helpersAt.At = at;
+            helpersAt.Wide = wide;
+            helpersAt.Deep = deep;
+            Put(helpers, true, text, PersonRoot.Spot(at.x, at.y), Vector2.zero);
         }
 
         // ---------------------------------------------------------------- where words may stand
@@ -1687,7 +1757,7 @@ namespace Why.Frontier
 
             // where the helpers meet and rest, what they make, and the small lights of what is put out
             // the whole room in which the two circle
-            float circle = out_ >= 0 && kind_ == Bargain ? Mathf.Max(0.16f, Metres(meet, 0.9f * least * Out, 0)) + Metres(meet, 0.4f * least * Out, 0) : 0.20f;
+            float circle = out_ >= 0 && kind_ == Bargain ? Round_ + Metres(meet, 0.4f * least * Out, 0) : 0.20f;
             Limb(meet, meet, circle, out_ >= 0 && kind_ == Bargain ? 1 : 3 * Soft);
             if (out_ >= 0 && kind_ == Bargain) Limb(far, far, Metres(far, 62, 0), 1);
             for (int k = 0; k < many; k++) Limb(Home(k), Home(k), 0.09f, 0.3f);

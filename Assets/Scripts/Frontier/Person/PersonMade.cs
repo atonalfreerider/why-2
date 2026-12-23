@@ -214,7 +214,8 @@ namespace Why.Frontier
                 return p;
             }
 
-            CopyAt = River(3.6f);
+            // where the copies are named: among the roads nearer to them, clear of the chances that hang further up
+            CopyAt = River(Mathf.Lerp(3.6f, 2.1f, future));
             for (int k = 0; k < Copies; k++)
             {
                 float t = since - Leaves - Apart * k;

@@ -1,16 +1,20 @@
 @1600x900
-# Helpers that think: a teacher's mind sends them out, they look, bargain and make, and leave the paying to the teacher; what that does to being seen and to the roads ahead.
+# Helpers: a teacher's mind sends programs out; one finds, one bargains, one waits to be paid for, one brings the last piece of what they
+# make together; then what that does to being seen and to the roads ahead. errand= starts an errand at once and only that one.
 set view=frontier wait=1
 set2 mode=why person=school-teacher wait=9
-a film=5
-b film=9 cue=0.3:agents=1 cue=1.2:agentword=1
-c film=9 cue=0.1:agentword=2
-d film=8 cue=0.1:agentword=3
-e film=9 cue=0.2:agentword=0 cue=0.3:door=attention cue=0.4:output=content
-f film=12 cue=0.2:agentword=0 cue=0.3:door=future cue=3.5:output=made-once
-#| 0.6 4.6 A teacher. All that their work is worth runs through one mind
-#| 5.8 13.4 Now this mind sends helpers out. They look for what is wanted, and come back with it
-#| 14.6 22.4 Half way they meet somebody else's helper, and bargain. The stronger one gets more
-#| 23.6 30.4 What they hardly do yet is pay: under 1 of 200 payments comes from a machine
-#| 31.8 39.4 They help to make more than ever. Few things are seen, most fall back into the dark
-#| 40.8 51.4 Do they lift a person? Nobody has followed a life yet. What moves the roads is what one makes with them
+a film=3.5
+b film=11.8 cue=0.2:agents=1 cue=0.2:hands=0.45 cue=3.8:errand=find
+c film=7.6 cue=0.05:errand=bargain
+d film=8.8 cue=0.05:errand=pay
+e film=7.8 cue=0.05:errand=make
+f film=8 cue=0.2:errand=0 cue=0.3:door=attention cue=0.4:output=content
+g film=11 cue=0.1:agents=0 cue=0.3:door=future cue=3.5:output=made-once
+#| 0.4 3.2 A teacher. All that their work is worth runs through one mind
+#| 3.8 7.0 Now it sends out helpers: programs that work for them
+#| 7.6 14.8 One goes to look and compare, and brings home a piece of what it found
+#| 15.6 22.4 One meets somebody else's helper, and they bargain. The stronger one gets more
+#| 23.2 31.2 Paying waits. Only when the teacher's own hand answers does it go on
+#| 32.0 39.2 They make something together. A helper brings the last piece, and it leaves the hand
+#| 39.9 47.2 More is made than ever. Few things are seen, most fall back into the dark
+#| 48.0 58.0 Do they lift a person? Nobody has followed a life yet. What moves the roads is what one makes with them

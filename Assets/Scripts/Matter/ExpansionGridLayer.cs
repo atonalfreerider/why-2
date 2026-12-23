@@ -733,7 +733,14 @@ namespace Why.Matter
                 if (there) seen++;
                 if (there == here && (!there || Math.Abs(size - c.r) < 0.01))
                 {
-                    double apart = there && c.b > 0 ? Math.Abs(Math.Log(Math.Max(hit.FacetPx, 1e-3f) / Math.Max(c.g, 1e-3f), 2)) : 0;
+                    // on the edge between two facets of a blade the two may fall on either side as well: the nearest of what is drawn within two pixels counts
+                    double apart = there && c.b > 0 ? double.MaxValue : 0;
+                    for (int k = 0; k < 9 && apart > 0; k++)
+                    {
+                        Color d = read.GetPixel(Mathf.Clamp((int)at.x + 2 * (k % 3 - 1), 0, wide - 1), Mathf.Clamp((int)at.y + 2 * (k / 3 - 1), 0, high - 1));
+                        if (Math.Abs(d.r - size) < 0.01) apart = Math.Min(apart, Math.Abs(Math.Log(Math.Max(hit.FacetPx, 1e-3f) / Math.Max(d.g, 1e-3f), 2)));
+                    }
+
                     if (apart <= worst) continue;
                     worst = apart;
                     off = $"at {at.x:0},{at.y:0} on the blade of 10^{size:0.0} m a facet has {c.g:0} px and {hit.FacetPx:0} read, {hit.Angle:0.00} down, {hit.Swing:0.00} e-folds out";
@@ -758,7 +765,7 @@ namespace Why.Matter
             Debug.Log($"[Why] {SightCheck} {view.Id}: {seen} of {points} points show a blade, {other} read wrongly ({wrong}), facets off by 2^{worst:0.00} at most ({off})");
             if (drawn.Count < on) yield return $"the {view.Id} view shows too little of a blade: {drawn.Count} points of a grid of 40 px";
             if (other > 0) yield return $"in the {view.Id} view {other} of {points} points read another blade than is drawn: {wrong}";
-            if (worst > 0.6) yield return $"in the {view.Id} view the room of a facet is read off by 2^{worst:0.00}: {off}";
+            if (worst > 0.25) yield return $"in the {view.Id} view the room of a facet is read off by 2^{worst:0.00}: {off}";
         }
 
         void OnDestroy()

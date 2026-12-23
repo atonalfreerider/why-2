@@ -91,6 +91,7 @@
   ]
  ],
  "score": "Tested on 46 years that are over: 81 of 100 fell inside the range.",
+ "appMissed": "It missed by ≈{stay}% less than “nothing changes”, and by ≈{usual}% less than “the usual pace”.",
  "appFirst": "mind.us.output",
  "show": [
   [

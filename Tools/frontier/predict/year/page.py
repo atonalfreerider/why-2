@@ -47,7 +47,11 @@ def main(here=HERE, out=OUT, app=APP, full=False):
         link = {l["id"]: l["url"] for n in ("matter", "life", "us", "world") for l in json.load(open(os.path.join(here, "data", n + ".json")))["series"]}
         show = [dict({k: by[i][k] for k in ("id", "unit", "tier", "kind", "source", "before", "beforeYear", "middle", "fifty", "eighty", "past")}, name=name, full=by[i]["name"], url=link[i], say=say,
                      years=[p for p in by[i]["years"] if p[0] >= 1978]) for i, name, say in w["show"]]
-        json.dump(dict(made=s.get("made", ""), score=w["score"], first=w["appFirst"], events=w.get("events", {}), lines=show), open(app, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        # for the year to come: how much nearer the rule came than the two plain guesses, by the mean miss over all lines
+        m = s["all"]["miss"]
+        assert m["luck"] < m["stay"] and m["luck"] < m["usual"], "the rule no longer beats the plain guesses: word appMissed anew"
+        missed = w["appMissed"].format(**{k: round(100 * (1 - m["luck"] / m[k])) for k in ("stay", "usual")})
+        json.dump(dict(made=s.get("made", ""), score=w["score"], missed=missed, first=w["appFirst"], events=w.get("events", {}), lines=show), open(app, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         print(len(show), "lines for the app,", round(os.path.getsize(app) / 1000), "kB")
 
 

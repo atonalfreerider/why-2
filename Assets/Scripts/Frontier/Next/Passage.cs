@@ -452,7 +452,8 @@ namespace Why.Frontier
                 Glide(rig);
             }
             // the curtain grows out of the river's middle, or draws back into it
-            else if (kind == Kind.FromTree || kind == Kind.FromPerson) Grow(Smooth(0.7f, 1.8f, t));
+            // late, so that it does not stand before the plates while they lie down
+            else if (kind == Kind.FromTree || kind == Kind.FromPerson) Grow(Smooth(lands - 0.6f, lands + 0.3f, t));
             else if (Back) Grow(1 - Smooth(0.15f, 0.9f, t));
 
             Words(rig);

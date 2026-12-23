@@ -132,18 +132,19 @@ Shader "Why/NxRoad"
                 }
 
                 float3 n = WhyFacetNormal(i.at, eye);
-                float tone = WhyFacetTone(n, i.at, eye, i.look.y, kind == 9 || kind == 10 ? 0.35 : 0.5), edge = WhyFacetEdge(i.corner, i.turns, 1.15, i.look.z);
+                float tone = WhyFacetTone(n, i.at, eye, i.look.y, kind == 9 || kind == 10 ? 0.35 : 0.5), edge = WhyFacetEdge(i.corner, i.turns, kind == 6 ? 1.7 : 1.15, i.look.z);
                 if (kind == 6)
                 {
                     // the far side of the skull first, faintly: the near panes let it through
                     if (_Cull > 0.5 && _Cull < 1.5) return half4(tier * (0.012 + 0.03 * tone + 0.14 * edge) * _Show, 0);
                     // dark glass: the stone behind it shows
-                    float3 g = WhyFacetLight(tier, 0.10 + 0.75 * tone, edge * 1.25, i.lit.y * 0.4);
+                    // the outline is what says head: brow, nose, lips and chin
+                    float3 g = WhyFacetLight(tier, 0.10 + 0.75 * tone, edge * 1.6, i.lit.y * 0.4) + float3(0.16, 0.30, 0.55) * edge * edge;
                     return half4(g * _Show, 0.58 * _Show);
                 }
 
                 float3 c;
-                if (kind == 7) c = WhyFacetLight(tier, 0.30 + 1.3 * tone * (0.4 + 1.4 * i.look.y), edge, i.lit.y);
+                if (kind == 7) c = WhyFacetLight(tier, 0.30 + 1.3 * tone * (0.4 + 1.4 * i.look.y), 0.3 * edge, i.lit.y); // a stone, not a net of its edges
                 else if (kind == 5) c = tier * (0.08 + 0.34 * tone) * i.lit.x; // missed: dark in its own colour (its white edge is drawn round it)
                 else if (kind == 9 || kind == 11) c = which == 3 ? float3(0.78, 0.80, 0.85) * i.lit.x : tier * i.lit.x * (0.30 + 1.0 * tone + 0.9 * i.lit.y) + 0.06 * edge * i.lit.x;
                 else if (kind == 10) c = tier * i.lit.x * (0.10 + 0.85 * tone + 0.5 * i.lit.y) + tier * edge * 0.18;

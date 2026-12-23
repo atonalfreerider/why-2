@@ -22,6 +22,9 @@ namespace Why.UI
 
         const float WordSize = 18f, Gap = 30f, RowHeight = 27f, Column = 440f;
 
+        /// <summary>Over the lanes of the next year each of the two lines under the heading has room for itself.</summary>
+        const float YearColumn = 700f;
+
         /// <summary>How wide the grip is that a pointer, or a finger, takes the curtain by.</summary>
         const float Grip = 72f, GripFinger = 88f;
 
@@ -48,6 +51,8 @@ namespace Why.UI
         TextMeshProUGUI year, known, possible, pillText;
         Image left, right, lineImage, pillFill, shade, behind;
         TextLine small;
+        /// <summary>The white line of the tab "Next year": what nobody could have known. A press says where it comes from.</summary>
+        TextMeshProUGUI unforeseen;
         FrontierWord hide, tests, stops, more, yearly;
         FrontierWord[] rivers = Array.Empty<FrontierWord>();
         readonly FrontierWord[] rows = new FrontierWord[Many];
@@ -65,6 +70,7 @@ namespace Why.UI
         float columnTop = -1, trayEnd, lineX, lineW, lit, nudge, waited;
         bool pillHovered, showStops, showAll, dragged, grabbing, open, atFoot, carded;
         float grabbed;
+        bool widely;
         Step step = (Step)(-1);
         NextBook.Group listed;
         NextBook.Example shownExample;
@@ -77,6 +83,15 @@ namespace Why.UI
             float alpha;
 
             public TextLine(TextMeshProUGUI text) => Text = text;
+
+            /// <summary>The words at once: where the years play, one a second, a fade would never end.</summary>
+            public bool Set(string wanted)
+            {
+                if (alpha < 1) Text.alpha = alpha = 1;
+                if (wanted == shown) return false;
+                Text.text = shown = wanted;
+                return true;
+            }
 
             /// <summary>True on the frame its words changed.</summary>
             public bool Tick(string wanted, float dt)
@@ -148,6 +163,19 @@ namespace Why.UI
             small.Text.textWrappingMode = TextWrappingModes.Normal;
             small.Text.alignment = TextAlignmentOptions.TopLeft;
             small.Text.lineSpacing = 4;
+            unforeseen = FrontierUi.Bare(HudKit.Line(content, "Not foreseen", "", 15, FrontierUi.Bright));
+            unforeseen.textWrappingMode = TextWrappingModes.Normal;
+            unforeseen.raycastTarget = true;
+            Button source = unforeseen.gameObject.AddComponent<Button>();
+            source.transition = Selectable.Transition.None;
+            source.navigation = new Navigation { mode = Navigation.Mode.None };
+            source.onClick.AddListener(() =>
+            {
+                HudKit.ReleaseSelection();
+                NextYear.OpenSource();
+            });
+            FrontierUi.Clickable(unforeseen.gameObject, on => unforeseen.fontStyle = on ? FontStyles.Underline : FontStyles.Normal);
+            unforeseen.gameObject.SetActive(false);
             tests = new FrontierWord(tray, "Tests", "Tests of the past", FrontierUi.Small, FrontierUi.Quiet, () => List(false));
             stops = new FrontierWord(tray, "Stops", "What if it stopped?", FrontierUi.Small, FrontierUi.Quiet, () => List(true));
             for (int i = 0; i < Many; i++)
@@ -163,6 +191,7 @@ namespace Why.UI
             LabelSystem.KeepClear(row);
             LabelSystem.KeepClear(pill);
             LabelSystem.KeepClear(column);
+            LabelSystem.KeepClear(unforeseen.rectTransform);
             LabelSystem.KeepClear(tray);
             LabelSystem.KeepClear(head);
             fade = new UiFade(content.gameObject, 0, 2.6f, true);
@@ -606,7 +635,21 @@ namespace Why.UI
                 told = note.Length > 0 && honest.Length > 0 ? note + "\n" + honest : note + honest;
             }
 
-            bool changed = small.Tick(told, dt);
+            bool changed = NextState.Yearly ? small.Set(told) : small.Tick(told, dt);
+            string missed = NextState.Yearly && (alone || !ScreenLayout.IsPortrait) ? NextYear.NotForeseen : "";
+            if (unforeseen.text != missed)
+            {
+                unforeseen.text = missed;
+                changed = true;
+            }
+
+            if (unforeseen.gameObject.activeSelf != missed.Length > 0) unforeseen.gameObject.SetActive(missed.Length > 0);
+            if (unforeseen.alpha != noteFade.Alpha) unforeseen.alpha = noteFade.Alpha;
+            if (widely != NextState.Yearly)
+            {
+                widely = NextState.Yearly;
+                changed = true;
+            }
             if (version != NextState.Version)
             {
                 version = NextState.Version;
@@ -683,8 +726,10 @@ namespace Why.UI
         {
             bool portrait = ScreenLayout.IsPortrait;
             columnTop = Top;
-            float width = portrait ? laidOut.x - 2 * HudKit.PortraitMargin : Column;
+            float width = portrait ? laidOut.x - 2 * HudKit.PortraitMargin : NextState.Yearly ? Mathf.Min(YearColumn, laidOut.x - 2 * FrontierWalk.RowAt.x) : Column;
             Vector2 s = small.Text.text.Length > 0 ? FrontierUi.Balanced(small.Text, width) : Vector2.zero;
+            if (unforeseen.text.Length > 0)
+                HudKit.PlaceTopLeft(unforeseen.rectTransform, FrontierWalk.RowAt.x, columnTop + (s.y > 0 ? s.y + 5 : 0), FrontierUi.Balanced(unforeseen, width));
             HudKit.PlaceTopLeft(small.Text.rectTransform, 0, 0, s);
             HudKit.PlaceTopLeft(column, FrontierWalk.RowAt.x, columnTop, s); // no wider than its words: names keep out of it
 

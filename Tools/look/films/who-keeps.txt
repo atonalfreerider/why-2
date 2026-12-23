@@ -10,5 +10,5 @@ e film=12 cue=0.3:person=giant-founder
 #| 0.6 5.4 Where does the money stay? Where it is gold
 #| 6.8 13.4 Not where most people work, but at a few places others cannot go round
 #| 14.4 24.4 How long would it take to push them out? That is the depth of the moat
-#| 25.4 29.6 And who owns such a place
-#| 31.4 41.4 has the work of thousands running through one mind
+#| 25.4 29.6 And who owns such a place?
+#| 31.4 41.4 Many do the work. One owns 8 of 100 parts of it

@@ -135,6 +135,29 @@ namespace Why.Frontier
             p2.y = Mathf.Max(p2.y, Mathf.Min(head + over - 0.05f, p3.y));
         }
 
+        // past somebody who owns a slice of the firm: the middle of the round it runs behind, and how broad it is there
+        static bool by;
+        static Vector3 behind;
+        static float narrow, looks;
+
+        /// <summary>Metres over which it goes off behind the round, the way it goes there (away from the eye, to the left and up), and is gone.</summary>
+        const float Off = 1.2f;
+
+        /// <summary>Drawn together behind the round its strands lie on one another and would add up to white: there each gives so much light.</summary>
+        const float Squeezed = 0.4f;
+
+        static readonly Vector3 Away = new Vector3(-0.78f, 0.16f, 0.45f).normalized;
+
+        /// <summary>The river does not run into this head: it comes from the Tree, runs behind the round at this place and goes off behind it.</summary>
+        public static void By(bool on, Vector3 disc, float radius, float breadth)
+        {
+            by = on;
+            if (!on) return;
+            looks = PersonRoot.Door(Lens.Future);
+            behind = disc + (disc - PersonRoot.Eye).normalized * 0.55f;
+            narrow = Mathf.Clamp(1.5f * radius / Mathf.Max(0.1f, breadth), 0.05f, 1);
+        }
+
         static Vector3 Bezier(float t)
         {
             float s = 1 - t;
@@ -144,6 +167,30 @@ namespace Why.Frontier
         /// <summary>The middle of the river so many metres upstream of the person, what is to the right there, how broad it still is, and how bright.</summary>
         public static void Way(float u, float x, float bend, out Vector3 at, out Vector3 right, out float wide, out float light)
         {
+            if (by && u <= 2.6f)
+            {
+                right = Vector3.right;
+                float near = Mathf.Min(behind.z, 2.2f);
+                if (u >= near)
+                {
+                    float s = Mathf.SmoothStep(0, 1, (u - near) / (2.6f - near));
+                    at = new Vector3(Mathf.Lerp(behind.x, x, s), Mathf.Lerp(behind.y, level + rise, s), u);
+                    wide = Mathf.Lerp(narrow, 1, s);
+                    light = Mathf.Lerp(Squeezed, 1, s);
+                }
+                else
+                {
+                    float gone = near - u;
+                    at = new Vector3(behind.x, behind.y, near) + Away * gone;
+                    wide = narrow * (1 - 0.25f * Mathf.Clamp01(gone / Off));
+                    light = Squeezed * (1 - Mathf.SmoothStep(0, 1, gone / Off));
+                }
+
+                // where one looks ahead the round is put away, and the river ends well before where it stood
+                light *= 1 - looks;
+                return;
+            }
+
             if (u <= 2.6f)
             {
                 float d = -u - 0.45f, side = d > 0 ? -0.16f * Mathf.Pow(d, 1.8f) * bend : 0;
@@ -166,6 +213,7 @@ namespace Why.Frontier
             wide = Mathf.Lerp(1, endWide, Mathf.SmoothStep(0, 1, Mathf.Pow(t, 0.72f)));
             at = Bezier(t) + right * (x * wide);
             light = dark ? 1 - Mathf.SmoothStep(0, 1, (t - 0.06f) / 0.70f) : 1 - Mathf.SmoothStep(0, 1, (t - 0.97f) / 0.03f);
+            if (by) light *= Mathf.Lerp(1, Mathf.SmoothStep(0, 1, (u - 2.6f) / 5), looks);
         }
 
         public override void Tick(GraphContext ctx, CameraRig rig)
@@ -200,9 +248,13 @@ namespace Why.Frontier
                 r.Spring = i == 0 && PersonState.Beside == null && o.Self.Work.Person ? PersonRoot.Door(Lens.Power) : 0;
                 r.Rocks = o.Self.Work.id == "giant-founder" ? PersonCast.Now.Rocks : null;
                 r.Rise = o.Self.Owns ? o.Up.At(PersonJoint.Head).y - r.Shift.y : 0;
+                // beside the gold band it is half as bright, and never white
+                if (o.Sliced) r.Rest *= 0.5f;
+                By(o.Sliced, o.Disc, o.DiscRadius, r.Breadth);
                 r.Tick(o.Body, mine, dt, first);
                 Aim(r.Breadth, i, r.Shift.y, r.Rise);
                 r.Lay(tall ? 0.3f : 1);
+                by = false;
             }
         }
 

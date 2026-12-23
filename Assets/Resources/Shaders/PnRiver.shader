@@ -8,7 +8,7 @@ Shader "Why/PnRiver"
 {
     Properties
     {
-        _River ("Breadth, thickness of a strand, metres ahead where it draws together, whether it runs through a ring of blades", Vector) = (1.66, 0.0021, 1.5, 0)
+        _River ("Breadth, thickness of a strand, metres ahead where it draws together, whether it runs through a ring of blades (-1: it only runs by)", Vector) = (1.66, 0.0021, 1.5, 0)
         _Ring ("How far ahead the ring is, its radius, how high its middle is over the river's", Vector) = (1.4, 0.4, 0, 0)
         _Fade ("Behind the head: gone at, whole at; metres to a third far off; light", Vector) = (-1.5, -0.2, 22, 0.6)
         _Spring ("Springs from the heads of those who pay: from, to, how much; 1: whoever stands hides what goes on behind the head", Vector) = (2.2, 3.6, 0, 1)
@@ -98,7 +98,12 @@ Shader "Why/PnRiver"
                 float s = a.x * _River.x, ring = _River.w;
                 float2 at = float2(s, 0), own = Cord(a.x, a.z) * PN_CORD;
                 gold = 0;
-                if (p >= 0)
+                if (ring < -0.5)
+                {
+                    // past somebody who owns a slice of the firm it only runs by: its way says where (PersonRiverLayer), nothing is drawn together
+                    cord = 0;
+                }
+                else if (p >= 0)
                 {
                     float2 middle = float2(0, _Ring.z);
                     if (ring > 0.5)
@@ -274,6 +279,8 @@ Shader "Why/PnRiver"
                 float px = PnPixels(clip), band = 0.36 * _River.x * bed.wide / 100 * (1 - 0.7 * cord), wide = max(max(2.2 * band, 3 * _River.y) * px, 1.7 * dots);
                 // what stays goes no further than the head
                 float left = lerp(1, smoothstep(-0.02, 0.10, p), a.w);
+                // where it only runs by, what stays of it is in the gold band and not here
+                if (_River.w < -0.5) left = 1 - a.w;
                 float room = clamp(px * bed.wide * _River.x / 100 / dots, 0.10, 1);
                 float fade = smoothstep(_Fade.x, _Fade.y, p) * bed.light * exp(-max(p - 2.6, 0) / _Fade.z) * lerp(1, 1 - smoothstep(_Spring.y - 0.15, _Spring.y + 0.02, p), _Spring.z);
                 // drawn together a hundred lie over one another: each gives less light there; what will stay shines a little stronger as it comes
@@ -284,10 +291,10 @@ Shader "Why/PnRiver"
                 // where it goes through the head it is seen through it
                 float u_ = p / 0.2;
                 // past the head, whoever stands hides it: drawn as if it were beyond them, from whatever side one looks
-                clip.z = PnNearer(clip, q, lerp(max(bed.near, 0.16 * exp(-u_ * u_)), -(2.4 * max(-p, 0) + 0.9), _Spring.w * smoothstep(0.05, 0.20, -p)));
+                if (_River.w > -0.5) clip.z = PnNearer(clip, q, lerp(max(bed.near, 0.16 * exp(-u_ * u_)), -(2.4 * max(-p, 0) + 0.9), _Spring.w * smoothstep(0.05, 0.20, -p)));
                 clip.xy += float2(-d.y, d.x) * v.pos.z * wide * 2 / _ScreenParams.xy * clip.w;
                 // behind the head half the light: it has been, and runs away
-                light *= lerp(1, 0.5, smoothstep(0.02, -0.30, p));
+                if (_River.w > -0.5) light *= lerp(1, 0.5, smoothstep(0.02, -0.30, p));
                 o.positionCS = clip;
                 o.at = float4(v.pos.z * wide / px, p, px, band);
                 o.light = float4(light * room, light, gold, 0);

@@ -39,10 +39,18 @@ namespace Why.Frontier
             /// <summary>The middle of their head, on the stage, standing or lying: their river runs through it.</summary>
             public Vector3 Head => Vector3.Lerp(Up.At(PersonJoint.Head), Down.At(PersonJoint.Head), Mathf.SmoothStep(0, 1, Asleep));
 
-            /// <summary>The middle of the ring of blades round their river, if they own something, and its radius.</summary>
-            public Vector3 Ring => PersonRiver.Ring(Head, PersonLaw.Breadth(Self.Flows));
+            /// <summary>The middle of what they own, if they own something: the ring of blades round their river, or the round of a hundred beside them; and its radius.</summary>
+            public Vector3 Ring => Sliced ? Disc : PersonRiver.Ring(Head, PersonLaw.Breadth(Self.Flows));
 
-            public float RingRadius => Self.Work.Parts > 0 ? PersonWheel.Dial : PersonRiver.RingRadius(PersonLaw.Breadth(Self.Flows));
+            public float RingRadius => Sliced ? DiscRadius : PersonRiver.RingRadius(PersonLaw.Breadth(Self.Flows));
+
+            /// <summary>It is said of how many parts in a hundred of their firm they own: a round with their slice says it (<see cref="PersonWheel.Cake"/>).</summary>
+            public bool Sliced => Self != null && Self.Work.Parts > 0;
+
+            /// <summary>The middle and the radius of that round as it stands now, metres of the stage.</summary>
+            public Vector3 Disc;
+
+            public float DiscRadius = 0.4f;
 
             /// <summary>How far they have lain down, 0 to 1; how far a hand is lifted to send something off; how much of them is there.</summary>
             public float Asleep, Sends, There;
@@ -129,7 +137,7 @@ namespace Why.Frontier
                 waiting[i].Apart = 0.05f;
             }
 
-            for (int n = 0; n < Working; n++) working[n] = Someone("Working", 60 + n, PersonPose.Work0 + n % 4);
+            for (int n = 0; n < Working; n++) working[n] = Someone("Working", 60 + n, Stances[n]);
 
             PersonNet net = PersonState.Net;
             names = net.Outputs.Count;
@@ -152,7 +160,8 @@ namespace Why.Frontier
             m.SetTriangles(t, 0, false);
             m.bounds = new Bounds(Vector3.zero, new Vector3(60, 30, 60));
             m.UploadMeshData(true);
-            light = new Material(Shader.Find("Why/PnLight"));
+            // over the veil of the chart of all work (PersonChooser), whose lights are among these
+            light = new Material(Shader.Find("Why/PnLight")) { renderQueue = PersonChooser.Veiled + 1 };
             GameObject go = new GameObject("Lights");
             go.transform.SetParent(stage, false);
             go.AddComponent<MeshFilter>().sharedMesh = m;
@@ -221,6 +230,8 @@ namespace Why.Frontier
             child.Write(0.002f * Mathf.Sin(FlowClock.Wrapped * Mathf.PI * 0.6f));
             Air();
             PersonSeen.Now?.Draw(this);
+            // before the chart of all work nothing of the stage is left
+            if (PersonChooser.Shown > 0.98f) lights = 0;
             PersonChooser.Now?.Draw(this);
             for (int i = lights; i < Lights; i++) at[i] = Vector4.zero;
             light.SetVectorArray(AtId, at);
@@ -285,6 +296,9 @@ namespace Why.Frontier
             up.Place = o.Shift + new Vector3(0, -PersonLaw.Belt, 0);
             up.Yaw = 0;
             Vector2 r = PersonLaw.Heart(o.Keeps, PersonState.Net.GoldFrom);
+            // round the head of whoever owns a slice the light of billions is a target: at the first glance it stays inside the stone
+            float inside = o.Sliced ? Mathf.Min(1, PersonMind.Radius * 1.1f / Mathf.Max(1e-4f, r.x)) : 1;
+            r *= Mathf.Lerp(inside, 1, PersonRoot.At(0, 1, 1, 1, 1));
             up.Pool = down.Pool = r.x;
             up.Gold = down.Gold = r.y;
             up.Inner = down.Inner = PersonRoot.Came(2.5f, 3.2f);
@@ -351,7 +365,7 @@ namespace Why.Frontier
             for (int w = 0; w < 2; w++)
             {
                 One o = Two[w];
-                if (o.Self == null || o.There <= 0.01f || !o.Self.Owns) wheels[w].Stand(default, 0, 0, null, null);
+                if (o.Self == null || o.There <= 0.01f || !o.Self.Owns && !o.Sliced) wheels[w].Stand(default, 0, 0, null, null);
                 if (o.Self == null || o.There <= 0.01f) continue;
                 PersonSelf s = o.Self;
                 float broad = PersonLaw.Breadth(s.Flows), there = o.There;
@@ -361,7 +375,8 @@ namespace Why.Frontier
                 float want = Mathf.Max(w == 0 ? power : 0, PersonRoot.Two * room) * there;
                 if (w == line && want > 0.01f && s.Work.Person && !s.Owns) Wait(o, broad, want, dt);
                 if (s.Work.id == "giant-founder") Work(o, there);
-                if (s.Owns) Catches(o, wheels[w], w == 0 ? PersonRiverLayer.Now?.Own : PersonRiverLayer.Now?.Other, there);
+                if (o.Sliced) Cuts(o, wheels[w], there, dt);
+                else if (s.Owns) Catches(o, wheels[w], w == 0 ? PersonRiverLayer.Now?.Own : PersonRiverLayer.Now?.Other, there);
             }
 
             if (Mine.On > 0.01f && Two[0].Self != null && Two[0].Self.Work.id != "giant-founder" && !PersonRoot.Upright)
@@ -458,6 +473,9 @@ namespace Why.Frontier
         /// <summary>Where each of those who work stands, in their one row: metres to the right and ahead.</summary>
         static readonly Vector2[] Row = { new Vector2(1.6f, 1.9f), new Vector2(2.0f, 3.4f), new Vector2(2.45f, 5.2f), new Vector2(3.0f, 7.5f), new Vector2(3.6f, 10.6f) };
 
+        /// <summary>Each of them in another stance, so that they are five people and not one five times.</summary>
+        static readonly PersonPose[] Stances = { PersonPose.Work0, PersonPose.Work1, PersonPose.Work2, PersonPose.Send, PersonPose.Work3 };
+
         /// <summary>
         /// Those who work in an owner's river: in one row on its near bank that runs back to the Tree, each a little further off and quieter
         /// than the one before, none standing through another.
@@ -479,11 +497,36 @@ namespace Why.Frontier
                 float x = PersonRoot.Upright ? 0.55f + 0.14f * z : Row[i].x;
                 f.Place = o.Shift + new Vector3(x, -PersonLaw.Belt, z);
                 f.Yaw = -18 + 9 * Mathf.Sin(i * 2.7f);
-                f.Light = 0.58f * Mathf.Pow(0.76f, i);
+                // half the light of the one they work for, as the eye sees it, a little less with every step toward the Tree
+                f.Light = 0.36f * Mathf.Pow(0.90f, i) * PersonRoot.Ground;
                 f.Here = on * stays;
                 f.Pool = PersonLaw.Pool(42000);
                 f.Inner = 0.8f;
             }
+        }
+
+        /// <summary>
+        /// The round of a hundred beside the head of whoever owns so many of them: toward those who work, a fifth of the picture high wherever
+        /// the camera has gone, their slice pointing back at them.
+        /// </summary>
+        void Cuts(One o, PersonWheel wheel, float on, float dt)
+        {
+            Camera cam = GraphRoot.Instance.Rig.Cam;
+            Transform stage = PersonRoot.Stage;
+            bool tall = PersonRoot.Upright;
+            float ahead = PersonRoot.Door(Lens.Future), two = PersonRoot.Two, metre = Mathf.Max(1e-5f, stage.lossyScale.x);
+            Vector3 head = o.Head, seen = cam.WorldToScreenPoint(stage.TransformPoint(head));
+            if (seen.z <= 0) return;
+            // beside the head and a little over it, in parts of the picture's height
+            Vector2 by = tall ? new Vector2(0.125f, 0.140f) : new Vector2(0.27f, 0.095f);
+            by *= Mathf.Lerp(1, 0.6f, two);
+            // where one looks ahead the roads are the one thing, and where one asks who sees them, the crowd: it is drawn in and gone
+            on *= 1 - Mathf.SmoothStep(0, 1, 1.6f * Mathf.Max(ahead, PersonRoot.Door(Lens.Attention)));
+            float depth = seen.z + 0.65f * metre;
+            o.Disc = stage.InverseTransformPoint(cam.ScreenToWorldPoint(new Vector3(seen.x + by.x * cam.pixelHeight, seen.y + by.y * cam.pixelHeight, depth)));
+            float high = 2 * depth * Mathf.Tan(0.5f * cam.fieldOfView * Mathf.Deg2Rad) / metre;
+            o.DiscRadius = high * (tall ? 0.064f : 0.104f) * Mathf.Lerp(1, 0.65f, two);
+            wheel.Cake(o.Disc, o.DiscRadius, on * PersonRoot.Came(1.8f, 2.8f), o.Self.Work.tiers, o.Self.Work.Parts, head);
         }
 
         /// <summary>What they own stands round their river and catches by itself, by day and by night.</summary>
@@ -495,11 +538,8 @@ namespace Why.Frontier
             float over = PersonRoot.Door(Lens.Future);
             at.y += (PersonRoot.Upright ? 1.25f : 0.55f) * radius * over;
             radius *= Mathf.Lerp(1, 0.55f, over);
-            int parts = o.Self.Work.Parts;
-            wheel.Stand(at, radius, there, o.Self.Work.tiers, river, parts);
+            wheel.Stand(at, radius, there, o.Self.Work.tiers, river);
             Light(PersonGlow.Shine, at, 1.5f * radius, GraphStyle.Humans, 0.05f * there, 0.1f);
-            // a soft gold round their slice, wherever it has turned to
-            if (parts > 0) Light(PersonGlow.Shine, at + (Vector3)(PersonWheel.Slice(parts) * (1.15f * radius / PersonWheel.Dial)), 0.34f * radius, FrontierLaw.Capital, 0.22f * there, 0.12f);
         }
 
         /// <summary>
@@ -551,10 +591,11 @@ namespace Why.Frontier
         {
             PersonSelf s = PersonState.Self ?? Two[0].Self;
             PersonNet.Output o = PersonState.Net?.Out("kin-care");
-            bool has = s != null && o != null && s.Does[o.Index] && PersonState.Beside == null;
+            // beside the round of somebody's slice nobody else stands: that picture says one thing
+            bool has = s != null && o != null && s.Does[o.Index] && PersonState.Beside == null && s.Work.Parts == 0;
             float broad = s != null ? PersonLaw.Breadth(s.Flows) : 1.66f;
             kid = Mathf.MoveTowards(kid, has ? 1 : 0, dt / 0.9f);
-            child.Light = PersonRoot.At(1.15f, 0.7f, 0.35f, 0.6f, 0.8f) * (PersonState.Choosing ? 0.4f : 1);
+            float bright = PersonRoot.At(1.15f, 0.7f, 0.35f, 0.6f, 0.8f) * (PersonState.Choosing ? 0.4f : 1);
             child.Edge = 0.8f;
             // a child stands near enough to be reached by a hand (a tall screen has no room for that: there it stays on the far side of the river);
             // where one looks ahead it would only be half seen behind them
@@ -566,8 +607,11 @@ namespace Why.Frontier
             bool room = s != null && !s.Asleep && FrontierState.Lens != Lens.Money && FrontierState.Lens != Lens.Attention && FrontierState.Lens != Lens.Future && (!PersonRoot.Upright || !s.Owns && PersonRoot.Aside < 0.5f && PersonRoot.Seen(to + new Vector3(0.24f, 0.5f, 0)).x < PersonRoot.Width - 6);
             stands = Mathf.MoveTowards(stands, room ? 1 : 0, dt / 0.8f);
             Child = Mathf.SmoothStep(0, 1, kid) * Mathf.SmoothStep(0, 1, stands);
-            child.Shown = Child > 0;
-            child.Here = Mathf.Min(PersonRoot.Came(2.4f, 3.4f), Child);
+            // it comes and goes by its light and never breaks apart; only when it is as good as black are its facets taken away
+            float lit = Mathf.Min(PersonRoot.Came(2.4f, 3.4f), Child);
+            child.Shown = lit > 0;
+            child.Light = bright * lit * lit;
+            child.Here = Mathf.Clamp01(lit / 0.12f);
             child.Place = Child <= 0.01f || child.Place.y != to.y ? to : Vector3.Lerp(child.Place, to, 1 - Mathf.Exp(-5 * dt));
             // turned to the person, the face half toward the viewer
             child.Yaw = PersonRoot.Upright ? 222 : dry ? 118 : 112;

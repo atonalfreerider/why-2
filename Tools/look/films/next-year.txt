@@ -6,13 +6,13 @@ a film=7
 b film=7 cue=0.1:year=2007
 c film=8 cue=0.1:year=2008
 d film=8 cue=0.1:year=2012 cue=1.6:year=2013 cue=3.1:year=2014 cue=4.6:year=2015
-e film=9 cue=0.1:year=2026
+e film=11 cue=0.1:year=2026
 f film=8 cue=0.2:line=matter.warmth
-g film=8 cue=0.1:line=none cue=0.2:group=States
+g film=6 cue=0.2:line=none
 #| 0.6 6.6 Fifteen lines of matter, life and mind, up to 2006. At their end: what a rule said for 2007, and what came
 #| 7.6 13.4 One year on
 #| 14.6 21.4 Then a break. For 2009 the rule said 5.5 to 6.9% out of work. It became 9.3
 #| 22.6 29.4 In calm years more than eight of ten come as it said
-#| 30.6 38.4 Now 2027. Only the last plate is loose: nobody knows yet
-#| 39.6 46.4 Likely the warmest year measured
-#| 47.6 54.4 Ten years ahead there is no line any more, only roads
+#| 30.6 40.4 Now 2027. The gates stand open: nobody knows yet
+#| 41.6 48.4 Likely the warmest year measured
+#| 49.6 54.6 Fifteen gates, open until the numbers come

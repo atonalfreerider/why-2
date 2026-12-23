@@ -198,7 +198,8 @@ namespace Why.Frontier
             bool picked = ChainState.Main != null || ChainState.Land >= 0 || ChainState.Shock != null || ChainState.Told || FrontierState.Lens == Lens.Future;
             dim = Mathf.MoveTowards(dim, picked || ChainScene.Now == Scene.Stop || ChainScene.Now == Scene.Push || ChainScene.Now == Scene.Moat ? 1 : 0, 1.6f * dt);
             gone = Mathf.MoveTowards(gone, ChainScene.Now == Scene.Law || ChainScene.Now == Scene.Fate ? 1 : 0, 2 * dt);
-            float light = (1 - 0.55f * dim) * (1 - gone) * (1 - 0.6f * ChainRoot.Back);
+            // it stands behind the Tree for the eye of this view only; one who stands beside the Tree with a person would have it before the Tree
+            float light = (1 - 0.55f * dim) * (1 - gone) * (1 - Part(0, 0.3f, ChainRoot.Back)) * (1 - Part(0.05f, 0.55f, Passage.Sunk)); // and it goes into the night with a Tree that sinks
 
             float ground = ChainForm.Now.Ground, leaf = ChainTree.Whole.Leaf;
             bool upright = ChainRoot.Upright;

@@ -98,17 +98,22 @@ namespace Why.Frontier
 
         /// <summary>The name of the crown a strand was made of, while the river of work one came to from the Tree is shown.</summary>
         internal static string With(NextBook.Strand s) =>
-            now != null && now.came && s != null && now.words.TryGetValue(s.id, out string word) && !string.Equals(word, s.Word, StringComparison.OrdinalIgnoreCase) ? word : null;
+            Telling && s != null && now.words.TryGetValue(s.id, out string word) && !string.Equals(word, s.Word, StringComparison.OrdinalIgnoreCase) ? word : null;
 
         /// <summary>Names more than usual that the river may carry: those that flew there.</summary>
-        internal static int MoreNames => now != null && now.came ? 6 : 0;
+        internal static int MoreNames => Telling ? 6 : 0;
 
         /// <summary>Such a strand keeps its name on the picture.</summary>
-        internal static bool Named(NextBook.Strand s) => now != null && now.came && s != null && now.words.ContainsKey(s.id);
+        internal static bool Named(NextBook.Strand s) => Telling && s != null && now.words.ContainsKey(s.id);
 
         readonly HashSet<int> taken = new HashSet<int>();
         readonly Dictionary<string, string> words = new Dictionary<string, string>();
         bool came;
+
+        /// <summary>So long after one has landed the crowns' names stand beside the strands they became; then the river has its few names again.</summary>
+        const float Rest = 6;
+        float rested;
+        static bool Telling => now != null && now.came && now.rested < Rest;
 
         // ------------------------------------------------------------------ the system's wish for stillness
 
@@ -246,6 +251,7 @@ namespace Why.Frontier
                 words.Clear();
                 Begin(Kind.FromTree, 2.7f, 2.15f);
                 came = true;
+                rested = 0;
             }
             else if (mode == Mode.Next && was == Mode.Why && May && stoodSelf != null) FromPerson();
             else if (mode == Mode.Why && was == Mode.Next && May && went && person != null && walked.Count > 0 && FrontierState.Picked == null && !NextState.Yearly && NextState.Group?.id == Work)
@@ -411,6 +417,12 @@ namespace Why.Frontier
             {
                 came = false;
                 NextLayer.Relay();
+            }
+
+            if (came && kind == Kind.None && rested < Rest)
+            {
+                rested += Mathf.Min(GraphTime.Delta, 0.05f);
+                if (rested >= Rest) NextLayer.Relay();
             }
 
             // who stood there is remembered: their view has let go of them by the time one hears that the way of seeing changed
@@ -940,6 +952,7 @@ namespace Why.Frontier
             walker = new Tag { Strand = of, Name = road[2].P01 + new Vector3(0, 0.12f, 0), Flies = 1.5f };
             Begin(Kind.FromPerson, 2.35f, 1.75f);
             came = true;
+            rested = 0;
         }
 
         /// <summary>Their road is laid along the way their kind of work is expected to go, from the edge on; the river's strands come in beside it.</summary>

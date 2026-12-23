@@ -773,7 +773,8 @@ namespace Why.Frontier
             }
             else if (power && owns) under = 24; // upright whoever owns stands at the left, and whoever pays at the right
 
-            Who(s, cast, words && (first || ahead && !owns) && !tall && !asleep && !far, high);
+            // helpers fly where the name stands; the line under the heading has it too
+            Who(s, cast, words && (first && !PersonAgents.Speaks || ahead && !owns) && !tall && !asleep && !far, high);
             Stay(s, words && (first || power || inside), first, power, far, tall, s.Asleep, bankAt, power ? PersonRoot.Spot(under, top + stayHigh / 2) : inside && !tall && cast != null ? Hand(cast, owns) : default);
             // where it is said how much of the firm is theirs, the ring says it: beside its gold slice stands the count
             bool sliced = s.Work.Parts > 0;

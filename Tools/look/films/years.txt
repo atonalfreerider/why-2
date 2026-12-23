@@ -16,5 +16,5 @@ h film=9 cue=0.1:mode=next cue=0.2:group=industry
 #| 17.8 22.8 1980: computers, rented by the hour
 #| 23.8 28.8 2000: the internet, on telephone lines and chips
 #| 29.8 34.8 2015: the phone, and computers in the cloud
-#| 35.8 41.6 2026: machines that think. Every crown stands on what the last one built
+#| 35.8 41.6 Today, and now the whole world, not America alone. At the top: machines that think
 #| 42.8 50.4 What comes next is no line but many roads

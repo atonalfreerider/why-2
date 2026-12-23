@@ -209,7 +209,7 @@ namespace Why.Frontier
                 }
                 foreach (double[] p in l.past ?? Array.Empty<double[]>())
                 {
-                    l.Guess[(int)p[0]] = new[] { p[1], p[2], p[3] };
+                    l.Guess[(int)p[0]] = p.Length > 5 ? new[] { p[1], p[2], p[3], p[4], p[5] } : new[] { p[1], p[2], p[3] };
                     last = Math.Max(last, (int)p[0]);
                     earliest = Math.Min(earliest, (int)p[0]);
                 }
@@ -223,7 +223,7 @@ namespace Why.Frontier
             first = earliest;
             foreach (Line l in all)
             {
-                if (l.middle.HasValue && l.eighty != null) l.Guess[next] = new[] { l.middle.Value, l.eighty[0], l.eighty[1] };
+                if (l.middle.HasValue && l.eighty != null) l.Guess[next] = l.fifty != null ? new[] { l.middle.Value, l.eighty[0], l.eighty[1], l.fifty[0], l.fifty[1] } : new[] { l.middle.Value, l.eighty[0], l.eighty[1] };
                 l.Log = l.kind == "amount";
                 foreach (double v in l.Value.Values) l.Log &= v > 0;
                 // an index, a sum of money or of power made is told by how it changes; a price, a count or a share by what it is
@@ -698,11 +698,10 @@ namespace Why.Frontier
                     float In(double v) => wide > 1e-12 ? (float)((l.F(v) - low) / wide) : 0.5f;
                     g.Told = true;
                     g.Guess = In(guess[0]);
-                    // half the time is told only for the year to come: year.json has no more
-                    if (to + 1 >= next && l.fifty != null)
+                    if (guess.Length > 4)
                     {
-                        g.Low50 = In(l.fifty[0]);
-                        g.High50 = In(l.fifty[1]);
+                        g.Low50 = In(guess[3]);
+                        g.High50 = In(guess[4]);
                     }
 
                     if (to + 1 < next && l.Value.TryGetValue(to + 1, out double real))
@@ -730,7 +729,8 @@ namespace Why.Frontier
             else guess = l.name + ": \u2248 " + Words(l, g[0], prior) + ", " + Range(l, g[1], g[2], prior);
             result = guess;
             if (!told || to + 1 >= next || !l.Value.TryGetValue(to + 1, out double real)) return;
-            result = real >= g[1] && real <= g[2] ? l.name + ": came " + Words(l, real, prior) + ", inside" : l.name + ": came " + Words(l, real, prior) + ", not " + Range(l, g[1], g[2], prior);
+            string came = l.name + (l.Partial == to + 1 ? ": so far " : ": came ") + Words(l, real, prior); // a year that is not over has not come yet
+            result = real >= g[1] && real <= g[2] ? came + ", inside" : came + ", not " + Range(l, g[1], g[2], prior);
         }
 
         // ------------------------------------------------------------------ numbers
@@ -815,7 +815,7 @@ namespace Why.Frontier
             if (l.Guess.TryGetValue(then, out double[] g))
             {
                 card.Row(then.ToString(plain) + ", middle guess", "\u2248 " + Full(l, g[0]));
-                if (then == next && l.fifty != null) card.Row("Half the time", "\u2248 " + Bare(l, l.fifty[0]) + " to " + Full(l, l.fifty[1]));
+                if (g.Length > 4) card.Row("Half the time", "\u2248 " + Bare(l, g[3]) + " to " + Full(l, g[4]));
                 card.Row("8 times in 10", "\u2248 " + Bare(l, g[1]) + " to " + Full(l, g[2]));
                 if (then < next && l.Value.TryGetValue(then, out double real)) card.Row(then.ToString(plain) + ", came", "<color=#FFFFFF>" + Full(l, real) + "</color>");
             }
@@ -1662,7 +1662,7 @@ namespace Why.Frontier
             if (words)
             {
                 labels.SetText(known, year.ToString(plain));
-                labels.SetText(guessed, (year + 1).ToString(plain) + (year + 1 >= next ? ", guessed" : ", guessed and come"));
+                labels.SetText(guessed, (year + 1).ToString(plain) + (year + 1 >= next ? ", guessed" : year + 2 == next ? ", guessed and so far" : ", guessed and come"));
             }
 
             float head = room.Top + 13 * room.Unit;

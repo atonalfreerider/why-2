@@ -28,7 +28,7 @@ WORDS = [
      "On Cyber Monday 2026 AI tools sent US shops\n91% more visitors than a year before (Adobe).\nThat finding goes before paying is our rule,\nto be settled at the end of 2027.", ADOBE),
     ("bargain", "Bargaining: the stronger agent gets more,\nand nobody notices",
      "One trial with 69 staff of one firm: the stronger seller\ngot $2.68 more where the middle price was $12.\nBy Anthropic, whose model wrote this.\nNot repeated by others.", DEAL),
-    ("pay", "Paying: still yours.\nUnder 1 of 200 orders is placed by an agent",
+    ("pay", "Paying: still yours.\nUnder 1 of 200 payments comes from an agent",
      "Adyen, a payment firm, on the payments it handled\nfrom Black Friday to Cyber Monday 2026.\nIt is one firm's count.", ADYEN),
     ("know", "It must know what you want",
      "201 staff let agents swap books for them. 85 of 100\nof what was lost was lost because the agent did not\nknow what its owner wanted. By Anthropic,\nwhose model wrote this. Not repeated by others.", SWAP),

@@ -235,25 +235,25 @@ namespace Why.Frontier
             }
         }
 
-        /// <summary>The two edges the road had before, over its plates.</summary>
+        /// <summary>The breadth the road had before, as two dark lines on it as it is now; a road to a side from where it has left the broad one.</summary>
         void Old(float on)
         {
             PersonFieldLayer field = PersonFieldLayer.Now;
-            if (field == null || broader < 0 || !field.Road(PersonRoads.Main, 0.5f, out Vector3 here, out _)) return;
-            roads.At(PersonRoads.Main, 0.5f, out Vector3 mine, out _);
-            Vector3 origin = here - mine;
-            float dot = Mathf.Max(1, Screen.height / 1080f);
+            if (field == null || broader < 0) return;
+            float dot = Mathf.Max(1, Screen.height / 1080f), far = PersonLaw.Ahead(20) - PersonLaw.Ahead(0);
             Color tint = new Color(0.015f, 0.02f, 0.035f, 1);
             for (int e = 0; e < 2; e++)
             {
                 Vector3 last = default;
+                bool from = false;
                 for (int k = 0; k <= Steps; k++)
                 {
-                    // a road to a side begins where it leaves the broad one
-                    float z = Mathf.Lerp(broader == PersonRoads.Main ? 0.05f : 0.75f, 2.2f, (float)k / Steps);
-                    old.At(broader, z, out Vector3 p, out float half);
-                    Vector3 point = origin + p + new Vector3((e == 0 ? -1 : 1) * half, 0.022f, 0);
-                    if (k > 0)
+                    float z = Mathf.Lerp(0.05f, far, (float)k / Steps);
+                    if (!field.Road(broader, z, out Vector3 p, out _) || !field.Road(PersonRoads.Main, z, out Vector3 main, out float broad)) return;
+                    old.At(broader, z, out _, out float half);
+                    Vector3 point = p + new Vector3((e == 0 ? -1 : 1) * half, 0.03f, 0);
+                    bool clear = broader == PersonRoads.Main || Mathf.Abs(p.x - main.x) > broad || Mathf.Abs(p.y - main.y) > 0.08f;
+                    if (from && clear)
                     {
                         int v = Facets * 3 + (e * Steps + k - 1) * 4;
                         for (int i = 0; i < 4; i++)
@@ -266,6 +266,7 @@ namespace Why.Frontier
                     }
 
                     last = point;
+                    from = clear;
                 }
             }
         }

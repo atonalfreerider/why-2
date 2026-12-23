@@ -78,6 +78,14 @@ namespace Why.Frontier
             return n > 0 ? $"{about}{n} of 100 {(n == 1 ? "stays" : "stay")}" : $"\u22481 of {Count(1 / Math.Max(1e-12, s.Share))} stays";
         }
 
+        /// <summary>The same as <see cref="Stays"/>, said of the money: "1 of every 100 dollars that run past".</summary>
+        static string RunPast(PersonSelf s)
+        {
+            string about = s.Pulled || s.Own != null ? "\u2248" : "";
+            int n = PersonLaw.Stay(s.Share);
+            return n > 0 ? $"{about}{n} of every 100 dollars that run past" : $"\u22481 of every {Count(1 / Math.Max(1e-12, s.Share))} dollars that run past";
+        }
+
         /// <summary>What a night brings: whoever has little is not told a rounded nothing.</summary>
         static string Nightly(double dollars) => dollars < 0.15 ? "a few cents" : dollars < 0.95 ? "less than a dollar" : "\u2248" + Dollars(dollars);
 
@@ -155,7 +163,7 @@ namespace Why.Frontier
         /// <summary>What a thing they put out pays, and when.</summary>
         static string Pays(PersonNet.Output o, PersonSelf s)
         {
-            if (o.id == "kin-care") return "never paid,\nreaches furthest";
+            if (o.id == "kin-care") return "unpaid,\nlasts longest";
             if (s.Owns && o.id == s.Work.First) return "pays day and night";
             if (o.fails >= 0.999f) return "never paid";
             if (o.id == "founder-share") return "3 of 4 get nothing";
@@ -212,7 +220,18 @@ namespace Why.Frontier
         static string First => PersonRoot.Upright ? Broadly : Lines[0];
 
         static readonly string Mine = Say("Each road is a way your life could go.", "The broader it is, the likelier."), Either = Say("Each road is a way a life could go.", "The broader it is, the likelier."), Night = Say("Asleep, the mind holds nothing.", "Only what they own goes on."), Dry = Say("What is owned catches by itself.", "It pays while they sleep."), Choose = Say("Up: more money runs past.", "To the right: harder to replace."), Whom = Say("Beside whom?", "To the right: harder to replace."),
-            Firm = Say("Everyone here works with one mind.", "One owns a slice of what they all do."), Beside = Say("The same day, two rivers.", "What each mind holds, stays."), Slice = Say("One works with one mind.", "One owns a slice of what others do.");
+            Beside = Say("The same day, two rivers.", "What each mind holds, stays."), Slice = Say("One works with one mind.", "One owns a slice of what others do.");
+
+        static string firm;
+        static int firmOf = -1;
+
+        /// <summary>Of whoever owns a slice of a giant firm: how many of its parts in a hundred, from the data.</summary>
+        static string Firm(PersonSelf s)
+        {
+            int of = s.Work.Parts * 2 + (s.You ? 1 : 0);
+            if (of != firmOf) (firmOf, firm) = (of, Say("Many do the work.", $"{(s.You ? "You own" : "One owns")} {s.Work.Parts} of 100 parts of it."));
+            return firm;
+        }
 
         static readonly string[] Much = { "Who stands here?", "What stays in the mind?", "Why does so much stay?", "Who sees them?", "What may come?" },
             Little = { "Who stands here?", "What stays in the mind?", "Why does so little stay?", "Who sees them?", "What may come?" },
@@ -238,13 +257,16 @@ namespace Why.Frontier
             // after one thing more the sentence says what it changed
             if ((door == 0 || door == (int)Lens.Future) && PersonState.Beside == null && PersonMade.Says(s) is string made) return made;
             if (door == 0 && PersonState.Beside != null) return s.Owns != PersonState.Beside.Owns ? Slice : Beside;
-            if (door == 0) return s.Work.id == "giant-founder" ? Firm : s.Owns ? Dry : s.Asleep ? Night : First;
+            if (door == 0) return s.Work.Parts > 0 ? Firm(s) : s.Owns ? Dry : s.Asleep ? Night : First;
             return door != (int)Lens.Future ? Lines[door] : PersonState.Beside != null ? Either : s.You ? Mine : Lines[door];
         }
 
         static string LightIs()
         {
             if (PersonState.Choosing) return "The light is what stays in a year";
+            // at the first glance of a slice the picture is the round, and the line says how to read it
+            PersonSelf one = PersonState.Self;
+            if (one != null && one.Work.Parts > 0 && PersonState.Beside == null && FrontierState.Lens == Lens.People) return one.You ? "The disc is the firm. Gold is what you own of it." : "The disc is the firm. Gold is what they own of it.";
             switch (FrontierState.Lens)
             {
                 case Lens.Attention: return "Each point is 1,000 accounts";
@@ -452,9 +474,10 @@ namespace Why.Frontier
             float size = PersonRoot.Larger;
             whoText = Wrapped(NameOf(s), tall ? 17 : 28) + (s.Own != null ? Small + Wrapped(DoesWhat(s), tall ? 20 : 34) : "");
             string sum = $"\u2248{Dollars(s.Keeps)} a year";
-            sliceText = s.Work.Parts > 0 ? $"{(s.You ? "Your" : "Their")} slice of the firm" + Small + $"{s.Work.Parts} of 100 parts" : null;
+            sliceText = s.Work.Parts > 0 ? $"{(s.You ? "Your" : "Their")} slice" : null;
             stayText = s.Asleep && !s.Owns
                 ? Stays(s) + Small + (s.Does[net.Out("capital").Index] ? $"savings bring {Nightly(s.Saved * 0.067 / 365)} a night" : "until they wake")
+                : s.Work.Parts > 0 ? sum + "\n<size=84%>" + Wrapped(RunPast(s), tall ? 24 : 30) + "\n" + MoatOf(s, tall ? 24 : 30)
                 : Stays(s) + "\n<size=84%>" + MoatOf(s, tall ? 24 : 30) + "\n" + sum;
             stayWide = Broad(stayText, 17 * size);
             stayHigh = High(stayText, 17 * size);
@@ -754,7 +777,7 @@ namespace Why.Frontier
             Stay(s, words && (first || power || inside), first, power, far, tall, s.Asleep, bankAt, power ? PersonRoot.Spot(under, top + stayHigh / 2) : inside && !tall && cast != null ? Hand(cast, owns) : default);
             // where it is said how much of the firm is theirs, the ring says it: beside its gold slice stands the count
             bool sliced = s.Work.Parts > 0;
-            Put(thing, words && (first || inside && sliced) && owns && !aside && cast?.Two[0].Self != null, sliced ? sliceText : s.You ? "What you own" : "What they own", cast?.Two[0].Self == null ? default : sliced ? PersonRoot.Upright ? Beside_(cast.Two[0].Ring, cast.Two[0].RingRadius, 190, -1) : inside ? Beside_(cast.Two[0].Ring, 1.15f * cast.Two[0].RingRadius, 190, 1) : Over(cast.Two[0].Ring, 1.25f * cast.Two[0].RingRadius, 180) : s.Asleep ? Below(cast.Two[0].Ring, -cast.Two[0].RingRadius - 0.14f, 118) : Below(cast.Two[0].Ring, cast.Two[0].RingRadius + 0.06f, 118), Vector2.zero);
+            Put(thing, words && (first && !sliced || inside && sliced) && owns && !aside && cast?.Two[0].Self != null, sliced ? sliceText : s.You ? "What you own" : "What they own", cast?.Two[0].Self == null ? default : sliced ? PersonRoot.Upright ? Below(cast.Two[0].Ring, -cast.Two[0].RingRadius - 0.13f, 118) : Below(cast.Two[0].Ring, cast.Two[0].RingRadius + 0.04f, 118) : s.Asleep ? Below(cast.Two[0].Ring, -cast.Two[0].RingRadius - 0.14f, 118) : Below(cast.Two[0].Ring, cast.Two[0].RingRadius + 0.06f, 118), Vector2.zero);
             // what runs on stands where the river comes out behind the head
             Put(two[0].Run, words && first && !tall && !owns, runText, PersonRoot.Within(new Vector3(-(0.3f * wide + 0.42f), (cast?.Two[0].Self != null ? cast.Two[0].Head.y : 0.69f) - 0.33f, -0.75f), runWide, 0.5f), Vector2.zero);
             Vector3 crown = PersonRoot.Crown() != null && ChainGpu.Now != null ? PersonRoot.OnStage(ChainGpu.Now.At[PersonRoot.Crown().Index]) : PersonRiverLayer.Dark;
@@ -774,7 +797,7 @@ namespace Why.Frontier
             Vector2 end = names ? PersonRoot.Seen(crown) + new Vector2(apart.x, -apart.y) : default;
             source = names ? new Rect(end.x - crownWide, end.y - crownHigh / 2, crownWide, crownHigh) : default;
             Put(past, words && inside, pastText, PersonRoot.Spot(24, tall ? Head + 22 + pastHigh / 2 : 340), Vector2.zero);
-            bool kid = s.Does[PersonState.Net.Out("kin-care").Index] && alone;
+            bool kid = s.Does[PersonState.Net.Out("kin-care").Index] && alone && s.Work.Parts == 0;
             Side(child, TextAlignmentOptions.Right);
             Vector3 beside = owns ? new Vector3(-(bankAt + 1.86f), 0, 0.45f) : new Vector3(-1.30f, -0.46f, -0.12f);
             bool there = words && first && kid && cast != null && cast.Child > 0.5f;
@@ -786,7 +809,7 @@ namespace Why.Frontier
                 beside = PersonRoot.Spot(Mathf.Min(feet.x + 62, PersonRoot.Width - 24), feet.y + 46);
             }
 
-            Put(child, there, ChildText, beside, tall ? Vector2.zero : new Vector2(owns ? -4 : 4, 0));
+            Put(child, there, s.You ? YourChild : TheirChild, beside, tall ? Vector2.zero : new Vector2(owns ? -4 : 4, 0));
             // upright they come in at the left edge: their name stands over them there
             Put(causes, words && first && s.Work.Person && !owns && !asleep && !aside, tall ? s.You ? "What made\nyou" : "What made\nthem" : s.You ? CausesMine : Causes, tall ? PersonRoot.Spot(24, PersonRoot.Seen(new Vector3(-1.19f, 0.53f, 1.05f)).y - 80) : new Vector3(-2.43f, 0.22f, 0.92f), Vector2.zero);
             Side(may, aside ? TextAlignmentOptions.Right : tall ? TextAlignmentOptions.Left : TextAlignmentOptions.Center);
@@ -921,7 +944,7 @@ namespace Why.Frontier
             Shader.SetGlobalFloatArray(HushId, hush);
         }
 
-        const string ChildText = "A child" + Small + "never paid,\nreaches furthest", Causes = "What made them \u203A" + Small + "luck, schooling, genes,\nparents, birthplace", CausesMine = "What made you \u203A" + Small + "luck, schooling, genes,\nparents, birthplace";
+        const string TheirChild = "Their child" + Small + "unpaid work that\nlasts longest", YourChild = "Your child" + Small + "unpaid work that\nlasts longest", Causes = "What made them \u203A" + Small + "luck, schooling, genes,\nparents, birthplace", CausesMine = "What made you \u203A" + Small + "luck, schooling, genes,\nparents, birthplace";
 
         /// <summary>The part of the picture that those who wait for the place take up, units from the left and the top; empty where nobody does.</summary>
         static Rect Those(PersonCast cast)
@@ -979,13 +1002,6 @@ namespace Why.Frontier
             return PersonRoot.Spot(Mathf.Clamp(p.x + side * (radius * PersonRoot.PixelsPerMetre(at) / LabelSystem.UiScale + wide / 2 + 8), wide / 2 + 24, PersonRoot.Width - wide / 2 - 24), p.y + (side < 0 ? 16 : -16));
         }
 
-        /// <summary>Words in two lines over a round thing, clear of its top.</summary>
-        static Vector3 Over(Vector3 at, float radius, float wide)
-        {
-            Vector2 p = PersonRoot.Seen(at);
-            return PersonRoot.Spot(Mathf.Clamp(p.x, wide / 2 + 24, PersonRoot.Width - wide / 2 - 24), p.y - radius * PersonRoot.PixelsPerMetre(at) / LabelSystem.UiScale - 26);
-        }
-
         /// <summary>Where the words about the river stand on the picture, units from the left and the top.</summary>
         Rect source;
 
@@ -994,7 +1010,9 @@ namespace Why.Frontier
         {
             LabelSpec l = two[0].Stay;
             Side(l, power && !(tall && s.Owns) ? TextAlignmentOptions.Right : TextAlignmentOptions.Left);
-            Vector3 at = power ? column : tall ? PersonRoot.Aside > 0.5f ? PersonRoot.Spot(24, 612) : PersonRoot.Spot(s.Owns ? 304 : first ? Mathf.Min(PersonRoot.Seen(new Vector3(bankAt + 0.16f, 0, 0.05f)).x, PersonRoot.Width - stayWide - 20) : 84, Foot - stayHigh / 2)
+            // on a tall screen whoever owns a slice stands in the middle of the foot, and near to them fills it: left of them, or up under what runs past
+            bool sliced = tall && s.Work.Parts > 0 && PersonState.Beside == null && PersonRoot.Aside <= 0.5f;
+            Vector3 at = power ? column : sliced ? PersonRoot.Spot(24, FrontierState.Lens == Lens.Money ? 340 + pastHigh / 2 + 20 + stayHigh / 2 : Foot - stayHigh / 2) : tall ? PersonRoot.Aside > 0.5f ? PersonRoot.Spot(24, 612) : PersonRoot.Spot(s.Owns ? 304 : first ? Mathf.Min(PersonRoot.Seen(new Vector3(bankAt + 0.16f, 0, 0.05f)).x, PersonRoot.Width - stayWide - 20) : 84, Foot - stayHigh / 2)
                 : far && first ? PersonRoot.Spot(24, 330) : !first ? PersonRoot.Aside > 0.5f || far ? PersonRoot.Spot(24, 340 + pastHigh / 2 + 20 + stayHigh / 2) : column
                 : asleep ? new Vector3(bankAt * 0.45f + 0.55f, s.Owns ? -0.90f : -0.50f, s.Owns ? -0.35f : 0.20f) : PersonRoot.Within(new Vector3(bankAt + 0.16f, 0, 0.05f), stayWide);
             Put(l, on, stayText, at, Vector2.zero);
@@ -1010,10 +1028,10 @@ namespace Why.Frontier
             {
                 string id = PersonState.Net.Outputs[i].id;
                 bool kin = id == "kin-care", does = s.Does[i], near = i == PersonHandles.Over || i == PersonState.Touched, shown = ahead && (near || field != null && field.Moves(i) || id == s.Work.First) || first && does && !kin && Lit(id, s);
+                // beside the round of a slice nothing they put out is named until one reaches for it, and no child stands there
+                if (s.Work.Parts > 0 && !near && (first || kin)) shown = false;
                 // while helpers speak only the name one reaches for comes forward; a child's words stand beside the child and stay
                 if (PersonAgents.Speaks && !near && !(kin && does)) shown = false;
-                // their slice of the firm is named at the ring
-                if (first && !near && s.Work.Parts > 0 && id == s.Work.First) shown = false;
                 LabelSpec l = outs[i];
                 l.Color = does || near ? Name : Quiet;
                 l.Priority = near ? 9 : does ? 6 : 4;

@@ -23,6 +23,12 @@ namespace Why.Frontier
 
         const int NamesWide = 40, NamesTall = 20;
 
+        /// <summary>After a choice the chart stands so long, with the way from where one was to where one goes.</summary>
+        const float Stands = 1.5f;
+
+        /// <summary>The place in the order of drawing of the dark that hides the stage behind the chart: over everything of the graph.</summary>
+        internal const int Veiled = 3600;
+
         sealed class Spot
         {
             public PersonNet.Work Work;
@@ -43,7 +49,12 @@ namespace Why.Frontier
         readonly List<LabelSpec> all = new List<LabelSpec>();
         readonly List<float> sizes = new List<float>();
         float larger = 1;
-        Spot over;
+        Spot over, from, to;
+        float since;
+        bool beside;
+        Transform veil;
+        Material dark;
+        PersonWheel.Band way;
         int wide, high;
         bool written;
         LabelSystem labels;
@@ -68,7 +79,7 @@ namespace Why.Frontier
             all.Clear();
             sizes.Clear();
             larger = 1;
-            over = null;
+            over = from = to = null;
             wide = high = 0;
             written = false;
             if (PersonRoot.Stage == null) return;
@@ -87,7 +98,33 @@ namespace Why.Frontier
             for (int i = 0; i < 9; i++) edge[i] = Add(i < 5 ? words[i] : sums[i - 5], 15, 12, quiet);
             for (int i = 0; i < 5; i++) edge[i].Align = TextAlignmentOptions.Center;
             labels.Replace(this, all);
+            Veil(PersonRoot.Stage);
+            way = new PersonWheel.Band(PersonRoot.Stage, "Choice", 1, Veiled + 2, false);
             Now = this;
+        }
+
+        /// <summary>A sheet of dark right behind the chart: whoever stands there, what they wear, their river and road are gone behind it.</summary>
+        void Veil(Transform stage)
+        {
+            Mesh m = new Mesh { name = "PersonVeil" };
+            m.SetVertices(new[] { new Vector3(-1, -1, 0), new Vector3(1, -1, 0), new Vector3(-1, 1, 0), new Vector3(1, 1, 0) });
+            m.SetTriangles(new[] { 0, 2, 1, 1, 2, 3 }, 0, false);
+            m.bounds = new Bounds(Vector3.zero, new Vector3(400, 400, 400));
+            m.UploadMeshData(true);
+            dark = new Material(Shader.Find("Why/PnBand")) { name = "PersonVeil", renderQueue = Veiled };
+            dark.SetFloat("_Strands", 0);
+            dark.SetFloat("_Src", (float)UnityEngine.Rendering.BlendMode.SrcAlpha);
+            dark.SetFloat("_Dst", (float)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+            dark.SetFloat("_Depth", 0);
+            dark.SetFloat("_Test", (float)UnityEngine.Rendering.CompareFunction.Always);
+            GameObject go = new GameObject("Veil");
+            go.transform.SetParent(stage, false);
+            go.AddComponent<MeshFilter>().sharedMesh = m;
+            MeshRenderer r = go.AddComponent<MeshRenderer>();
+            r.sharedMaterial = dark;
+            PersonBodies.Plain(r);
+            go.SetActive(false);
+            veil = go.transform;
         }
 
         /// <summary>Whose name counts first comes first.</summary>
@@ -180,6 +217,14 @@ namespace Why.Frontier
             this.rig = rig;
             bool on = PersonState.Choosing && PersonRoot.Stage.gameObject.activeSelf && !PersonRoot.Leaving;
             Shown = Mathf.MoveTowards(Shown, on ? 1 : 0, GraphTime.Delta / 0.55f);
+            if (to != null)
+            {
+                // closed in the meantime: nothing is chosen; else, when the way has been seen, the choice is made
+                if (!PersonState.Choosing) from = to = null;
+                else if (GraphTime.Now - since >= Stands) Take(to.Work);
+            }
+
+            Drawn();
             if (Shown <= 0 && !written) return;
             if (larger != PersonRoot.Larger)
             {
@@ -191,7 +236,7 @@ namespace Why.Frontier
             bool words = on && Shown > 0.5f;
             foreach (Spot s in spots)
             {
-                bool o = s == over, seen = words && (s.Named || o || s.Work == PersonState.Self?.Work);
+                bool o = s == over, marked = s == from || s == to, seen = words && (s.Named || o || marked || s.Work == PersonState.Self?.Work);
                 s.Name.Hidden = !seen;
                 if (!seen) continue;
                 string text = o ? s.Long ??= Says(s) : s.Short;
@@ -200,7 +245,7 @@ namespace Why.Frontier
                 s.Name.Align = left ? TextAlignmentOptions.Right : TextAlignmentOptions.Left;
                 s.Name.Data = At(s.At);
                 // round the one that is pointed at, and the one who stands there now, lies a ring: their words begin beyond it
-                bool ringed = o || s.Work == PersonState.Self?.Work;
+                bool ringed = o || marked || s.Work == PersonState.Self?.Work;
                 float r = s.Size / Unit + 9 + (ringed ? 14 : 0);
                 s.Name.PixelOffset = o || !s.Named ? new Vector2(left ? -r : r, 0) : s.Off + (ringed && s.Off.y == 0 ? new Vector2(left ? -14 : 14, 0) : Vector2.zero);
                 s.Name.Priority = o ? 60 : 20;
@@ -215,6 +260,63 @@ namespace Why.Frontier
 
             if (words || written) labels.MarkDirty();
             written = words;
+        }
+
+        /// <summary>The dark behind the chart, before the eye wherever it stands; and the way from the old place to the new one.</summary>
+        void Drawn()
+        {
+            bool on = Shown > 0.001f;
+            if (veil.gameObject.activeSelf != on) veil.gameObject.SetActive(on);
+            if (!on)
+            {
+                from = to = null;
+                way.Show(false);
+                return;
+            }
+
+            Camera cam = rig.Cam;
+            Transform stage = PersonRoot.Stage;
+            float far = 0.52f * rig.Pose.Distance, high_ = far * Mathf.Tan(0.5f * cam.fieldOfView * Mathf.Deg2Rad) * 1.05f, metre = Mathf.Max(1e-5f, stage.lossyScale.x);
+            veil.position = cam.transform.position + cam.transform.forward * far;
+            veil.rotation = cam.transform.rotation;
+            veil.localScale = new Vector3(high_ * cam.aspect / metre, high_ / metre, 1);
+            dark.SetVector(HueId, new Vector4(0.0022f, 0.0028f, 0.0048f, Mathf.SmoothStep(0, 1, Shown)));
+
+            if (from == null)
+            {
+                way.Show(false);
+                return;
+            }
+
+            Spot goes = to ?? arrived;
+            if (goes == null) return;
+            Vector2 run = goes.At - from.At;
+            float length = Mathf.Max(1, run.magnitude);
+            // it ends short of the two rings
+            Vector2 a = from.At + run / length * Mathf.Min(from.Size + 13 * Unit, 0.4f * length), b = goes.At - run / length * Mathf.Min(goes.Size + 13 * Unit, 0.4f * length);
+            Vector2 lift = new Vector2(0, Mathf.Min(0.18f * length, 90 * Unit));
+            Vector3 p0 = stage.InverseTransformPoint(At(a)), p1 = stage.InverseTransformPoint(At(Vector2.Lerp(a, b, 0.33f) + lift)), p2 = stage.InverseTransformPoint(At(Vector2.Lerp(a, b, 0.67f) + lift)), p3 = stage.InverseTransformPoint(At(b));
+            float px = Mathf.Max(1e-3f, PersonRoot.PixelsPerMetre(p0)), wide_ = 4.5f * Unit / px;
+            // the stage is turned down behind the chart, and with it all that is drawn in it: make up for that
+            way.Lay(p0, p1, p2, p3, wide_, wide_, bright, 0.9f * Mathf.SmoothStep(0, 1, Shown) / Mathf.Max(0.02f, PersonRoot.Show.x), Mathf.SmoothStep(0, 1, (GraphTime.Now - since) / 0.6f), length / (260 * Unit));
+        }
+
+        static readonly int HueId = Shader.PropertyToID("_Hue");
+
+        /// <summary>Where the way led, while the chart goes away.</summary>
+        Spot arrived;
+
+        /// <summary>A kind of work has been chosen: whoever stands there does it now, or somebody who does it stands beside them.</summary>
+        void Take(PersonNet.Work w)
+        {
+            arrived = to;
+            to = null;
+            if (beside)
+            {
+                PersonState.Stand(w);
+                PersonState.Choose(false);
+            }
+            else FrontierState.Picked = PersonRoot.Does(w);
         }
 
         /// <summary>What a light says when one points at it: how much stays of what runs past, and how deep the moat is.</summary>
@@ -248,7 +350,7 @@ namespace Why.Frontier
                     cast.Light(PersonGlow.Pool, at, r / px, default, 0.95f * on * more, 0, gold, i);
                 }
 
-                if (s == over || s.Work == PersonState.Self?.Work) cast.Light(PersonGlow.Ring, at, (s.Size + 10 * Unit) / 0.82f / px, bright, 0.75f * on, 0, 0, i);
+                if (s == over || s == from || s == to || s.Work == PersonState.Self?.Work) cast.Light(PersonGlow.Ring, at, (s.Size + 10 * Unit) / 0.82f / px, bright, 0.75f * on, 0, 0, i);
             }
         }
 
@@ -257,6 +359,8 @@ namespace Why.Frontier
         /// <summary>What lies under a point of the screen, if anything; a click takes it.</summary>
         public bool Hit(Vector2 screen, bool act)
         {
+            // while the way of a choice is shown there is nothing more to choose
+            if (to != null) return true;
             Spot best = null;
             float least = float.PositiveInfinity;
             foreach (Spot s in spots)
@@ -278,13 +382,14 @@ namespace Why.Frontier
                 PersonState.Choose(false);
                 if (node != null) FrontierState.Picked = ChainLayer.PickOf(node);
             }
-            else if (PersonState.ChoosingBeside)
-            {
-                PersonState.Stand(w);
-                PersonState.Choose(false);
-            }
             else if (PersonState.Self?.Work == w) PersonState.Choose(false);
-            else FrontierState.Picked = PersonRoot.Does(w);
+            else
+            {
+                from = spots.Find(x => x.Work == PersonState.Self?.Work);
+                (to, since, beside) = (best, GraphTime.Now, PersonState.ChoosingBeside);
+                if (from == null) Take(w);
+            }
+
             return true;
         }
 

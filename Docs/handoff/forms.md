@@ -25,13 +25,13 @@ What stays as it was: what every form means, its data, its place, the meaning of
 | A person | a smooth body of specks, waist-deep in the river | a cut figure on dry ground; **the river of value runs through the mind** |
 | What stays | a light in the chest | light in the mind, that runs down the arms into the hands |
 | What protects somebody | blades at the wrists | **armour on the forearm**: the same scales as in the cup on the Tree, one row for each year a rival would need. No protection, bare arms |
-| What an owner owns | a crowd in one river | a wheel of **100 blades** between the owner and those who work; as many are gold as the owner holds of 100, and only from those gold runs into the head |
-| Helpers | a swarm | splinters of the mind; one flies at a time, the others sit round the head, and what is not needed goes dark |
+| What an owner owns | a crowd in one river | a round **cake of 100 parts** between the owner and those who work; as many are gold as the owner holds of 100, pulled out as one slice, and only from that slice gold runs into the head |
+| Helpers | a swarm | splinters of the mind, called "Helpers"; one flies at a time with its own sentence, the others sit round the head. Another mind is a head in profile |
 | The years ahead | a cloud of grains | **literal roads**: plates that fork, as broad as they are likely, that leave from between the hands; a small figure of the same person walks one after the other |
 | The Tree | tubes with strands, round leaves | limbs cut like crystals, each long face in the colour of one tier; leaves are shards; pads are cut hulls |
 | The work that is not drawn | a grey line of text | a **dark wood** behind the Tree, with as many leaves as are missing |
 | The year to come | a bundle of lines | fifteen roads that end at a cut edge; behind it a **gate** for each: as high as the range. What came flies through it or past it |
-| Many lands, many trades | bars that changed colour along the way | strands of three bands lying on each other along their whole length; at most fourteen have a road ahead, the rest is one dark bed |
+| Many lands, many trades | bars that changed colour along the way | strands of three bands lying on each other along their whole length; at most fourteen have a road ahead, the rest is one dark bed. Higher up means: grows faster than the rest |
 
 ## The mind in the river
 

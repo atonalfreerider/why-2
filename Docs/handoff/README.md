@@ -27,8 +27,8 @@ Twenty minutes, in this order. **New since the morning** is marked with a star.
 2. ★ Stay with **Life** and the people on the clock: all bodies, animals and heads are cut from flat facets now. Do you still see at once what each one is?
 3. Press **Tab**. This is the present: ★ the Tree, cut the same way. At the top the machines that think, under each thing what it needs, above all of them the golden ring of those who own it. ★ Behind it a dark wood: all the work that the Tree does not show.
 4. Press **1 to 5**: who does the work, who pays whom, who is hard to push out, who is seen, what may come. Click **NVIDIA**, then **TSMC**. On the card try "What if it stops?".
-5. ★ **Zoom into a person** (or "Place me"). The river of value runs through the head, and only through the head. What protects them they wear as armour on the forearm, one row for each year a rival would need. Look at **a founder** too: a wheel of a hundred blades, and the golden ones are his. Under "Future" a road leaves the hands; a small walker tries one way after the other.
-6. ★ In the same place press **"With agents"**: one splinter of the mind at a time flies out, looks for things, bargains with the splinter of another head and comes home. Paying they leave to the person: at one large payment firm fewer than one payment in 200 comes from a machine.
+5. ★ **Zoom into a person** (or "Place me"). The river of value runs through the head, and only through the head. What protects them they wear as armour on the forearm, one row for each year a rival would need. Look at **a founder** too: the firm is a round cake of a hundred parts, and the golden slice is theirs. Under "Future" a road leaves the hands; a small walker tries one way after the other.
+6. ★ In the same place press **"With agents"**: one helper at a time flies out, looks for things, bargains with somebody else's helper and comes home. Paying they leave to the person: at one large payment firm fewer than one payment in 200 comes from a machine.
 7. ★ Press **Space** until "What next". From the Tree the crowns come loose and lie down as the strands of work. First tab **"Next year"**: fifteen lines on three terraces, a gate for what is expected of 2027, and the same for every year since 1980. Pull the year back to 2009 or 2021 and see it miss; one line says what nobody had foreseen. The other tabs are roads now too.
 8. Press **L** for the laws of survival, **W** for the pushes. Pull the year back to **1900** and let it run to today.
 9. **Space** once more, *Where*: the lands, as large as their power.
@@ -38,12 +38,12 @@ Twenty minutes, in this order. **New since the morning** is marked with a star.
 
 ### Known, no need to report
 
-- *Clock:* zoomed into Rome the key speaks of matter; some streams carry a name from a later time; nothing says which side of a stream is women and which is men; six portraits are cut at the head; the tour describes a few things that cannot be seen; in "Early Earth" on a wide screen the village stands across the line of life.
+- *Clock:* zoomed into Rome the key speaks of matter; some streams carry a name from a later time; nothing says which side of a stream is women and which is men; six portraits are cut at the head; the tour describes a few things that cannot be seen; in "Early Earth" on a wide screen the village stands across the line of life; at a stop between two sizes three times "× 10" stands beside "5,000 times wider".
 - *Famous lives* follow a typical curve for the age, not that person's own story.
 - *Map:* past years show the gates of today; a press on a person sometimes picks the neighbour. Upright, as on a phone, the map is small and picking a land loses the panel.
 - *Tree:* upright, the wood behind is a thicket; some steel collars beside the open rings are left over; upright, words overlap under "What may come?".
-- *A person:* the near hand's small slabs lie loose; helpers do not dim the Tree while they are out; the other head they bargain with can look like a chess piece; on a phone the child stands far off.
-- *What next:* on the way from "Next year" to another tab the edge glides a little to the left instead of standing still.
+- *A person:* the near hand's small slabs lie loose; on a phone the child stands far off, and the founder's cake hides some of those who work.
+- *What next:* on the way from "Next year" to another tab the edge glides a little to the left instead of standing still; in tests of the past the steepest roads run under the search box.
 - *Headset:* not tried on a device since the redesign.
 - *Voice:* none for the present yet. The tour's words are the recorded ones and no longer fit in five places.
 

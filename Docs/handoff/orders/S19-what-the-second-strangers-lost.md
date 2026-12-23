@@ -65,3 +65,15 @@ The founder was the worst picture for all three: "a ring of slats, a yellow broo
 5. The film `next-year`: 2027 stands two seconds longer before the card of "Warmth" opens; the last picture ("States") is left out, for it is another question; it ends on 2027 as a whole.
 
 **Pictures:** 2009, 2021, 2027, with a card open, wide and upright; "States", "Work". **Good enough:** the line of the card touches the name of its lane at each of the fifteen lines.
+
+## Answer
+
+Built on 22 December 2026 and merged the same night (A `488bb11`, B `3a25430`, C `da726cd`, D `6694ae3`, E `ac1169b`). All four suites on the merged build: 290 pictures, 0 problems; race check without a new entry.
+
+- **A.** At a stop the heading says "Sizes of space", two blades are lit, the line of time sleeps, the ribs light up with "× 10". In flight there are no names, and no wedge crosses the peoples or the map. *Left over:* the line of life still runs under the wedge from Sun to Earth; three times "× 10" beside "5,000 times wider" is not exact; "The stars around us" lies across its stars at its stop.
+- **B.** The name of the land comes first, large and white, then the Tree changes under "Now the whole world, not America alone." The wood names who is in it. The gold is splinters that point up. *Left over:* the thin streaks of loans and new shares still run down; with motion switched off the Tree still glides from year to year.
+- **C.** The founder is a round cake of a hundred parts with eight of gold pulled out, and one golden band into the head. The rings, the hoop, the thread and "Posts" are gone at "People". The child goes dark without splinters. *Left over:* upright the cake hides some of those who work.
+- **D.** Helpers have a name, their sentence flies with them, the other mind is a head ("somebody else"), paying waits for light from the teacher's own hand. The thing made is "one app, book or song". *Left over:* copies cross a road's label now and then. While a helper speaks the person's name steps aside (done when merging).
+- **E.** "It missed by ≈29% less than "nothing changes", and by ≈8% less than "the usual pace"." The card's line ends at its own lane. In the other tabs higher up now means: grows faster than the rest, and it says so; for that the roads ahead gave up the order matter, life, mind, while the river behind them keeps it. *Left over:* in tests of the past the steepest roads reach under the search box.
+
+**Found on the way:** the check `space-sight` failed now and then and was blamed on a busy computer. It was right: the room of a facet was read off without perspective (up to 2^0.7 wrong for a facet that runs away from the eye), and beside an edge it compared two different facets. Both mended; it is now off by 2^0.04 at most, and its limit went from 0.6 to 0.25.

@@ -379,8 +379,7 @@ namespace Why.Matter
 
         /// <summary>
         /// Lays a place on the screen on the drawn facets of a blade, lip and all. True where it falls on one: then the nearest such, how far off it is,
-        /// and the room down it (px at 1080p): how far its one corner stands from the side that lies along a row, which is how far apart the shader finds
-        /// two rows. False where it passes beside them all: then the room of the nearest facet.
+        /// and the room down it (px at 1080p): how far apart the shader finds two rows right there, seen from where the eye is. False where it passes beside them all: then the room of the nearest facet.
         /// </summary>
         bool Facets(Camera cam, int wall, Vector2 at, out float depth, out float room)
         {
@@ -414,11 +413,18 @@ namespace Why.Matter
                 if (Mathf.Abs(area) < 1e-4f || length < 1e-4f) return;
                 float v = (here.x * across.y - here.y * across.x) / area, w = (side.x * here.y - side.y * here.x) / area;
                 bool inside = v >= 0 && w >= 0 && v + w <= 1;
-                float off = inside ? 0 : (at - ((Vector2)from + (Vector2)to + (Vector2)other) / 3).magnitude, deep = from.z + v * (to.z - from.z) + w * (other.z - from.z);
+                // what lies straight on the facet lies bent on the screen: evenly spread there is one over how far off a place is
+                float near0 = 1 / from.z, toward1 = 1 / to.z - near0, toward2 = 1 / other.z - near0, over = near0 + v * toward1 + w * toward2;
+                float off = inside ? 0 : (at - ((Vector2)from + (Vector2)to + (Vector2)other) / 3).magnitude, deep = 1 / Mathf.Max(over, 1e-6f);
                 if (off > nearest || inside && nearest <= 0 && deep >= far) return;
                 nearest = off;
                 far = inside ? deep : float.MaxValue;
                 found = Mathf.Abs(area) / length;
+                if (!inside) return;
+                // how fast the row changes from pixel to pixel right here, as the shader sees it
+                Vector2 risesV = new Vector2(across.y, -across.x) / area, risesW = new Vector2(-side.y, side.x) / area;
+                Vector2 rises = (risesW * over - w * (risesV * toward1 + risesW * toward2)) / (other.z * over * over);
+                found = 1 / Mathf.Max(rises.magnitude, 1e-6f);
             }
         }
 

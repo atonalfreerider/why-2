@@ -284,6 +284,14 @@ Three helpers who knew nothing of the project saw six films without captions, fi
 6. **A switch of the picture is a new film.** Something known must go along: the flight from the Tree to a person was good, the cut from the Tree to the roads was not.
 7. **The question behind the forecast is always "What did it not see coming?"** The answer now stands in the year itself (`events` in `Tools/frontier/predict/year/words.json`).
 
+**The second round**, the same evening, three other strangers, the films made from the mended build (order [S19](orders/S19-what-the-second-strangers-lost.md)). Of the forms they named they were sure of 54 in 100, after 49 in the first round (the helpers 44 after 28). That is little, and with three people each time it proves nothing.
+What did change is *what* gets lost: in the first round the forms themselves, now mostly a missing name or an unannounced jump. Four more lessons:
+
+8. **What is new in the picture is named when it comes.** Six splinters round a head can be birds, ideas or broken glass. One word settles it.
+9. **When the subject changes, say so before the picture changes.** From 2015 to today the Tree goes from America to the world. All three believed that farms and builders had come back.
+10. **Two measures in one picture: one of them sleeps.** Along the red line runs time, along the blades runs size. Whoever is shown sizes must not read dates.
+11. **For a share, take the sign everybody knows.** A wheel of a hundred blades with a golden handle was a broom to all three. A round cake with one slice pulled out needs no word.
+
 Test every new picture like this before the owner sees it. It takes two minutes; captions off, three strangers, "say so if a form tells you nothing".
 
 ### One world instead of three: tried, and the answer is no

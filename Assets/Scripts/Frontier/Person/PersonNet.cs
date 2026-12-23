@@ -44,6 +44,9 @@ namespace Why.Frontier
             /// <summary>Who pays, many of them, which people of the map they may stand for, which output is their own work, and how that is called.</summary>
             [JsonIgnore] public string Payer, Many, Stands, First = "hours", Called = "Work";
 
+            /// <summary>Of a hundred parts of what the river runs through, how many they own (a founder's slice of the firm); 0: not said.</summary>
+            [JsonIgnore] public int Parts;
+
             /// <summary>What keeps others from this place, how long a newcomer would need, and what wears it down: judged, as for everything on the Tree.</summary>
             [JsonIgnore] public ChainField.Moat Moat;
 
@@ -197,6 +200,7 @@ namespace Why.Frontier
         sealed class Said
         {
             public string id, title, @short, payer, many, stands, first, called, source;
+            public int parts;
         }
 
         sealed class Growth
@@ -236,6 +240,7 @@ namespace Why.Frontier
                 k.Stands = x.stands;
                 k.First = x.first ?? "hours";
                 k.Called = x.called ?? "Work";
+                k.Parts = x.parts;
                 k.source = x.source ?? k.source;
             }
 

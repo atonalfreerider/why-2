@@ -21,7 +21,7 @@ namespace Why.Frontier
 
         public static PersonCast Now { get; private set; }
 
-        const int Lights = 256, Payers = 10, Working = 23;
+        const int Lights = 256, Payers = 10, Working = 5;
         internal const int Waiting = 6;
 
         /// <summary>One of the two who can stand there.</summary>
@@ -42,7 +42,7 @@ namespace Why.Frontier
             /// <summary>The middle of the ring of blades round their river, if they own something, and its radius.</summary>
             public Vector3 Ring => PersonRiver.Ring(Head, PersonLaw.Breadth(Self.Flows));
 
-            public float RingRadius => PersonRiver.RingRadius(PersonLaw.Breadth(Self.Flows));
+            public float RingRadius => Self.Work.Parts > 0 ? PersonWheel.Dial : PersonRiver.RingRadius(PersonLaw.Breadth(Self.Flows));
 
             /// <summary>How far they have lain down, 0 to 1; how far a hand is lifted to send something off; how much of them is there.</summary>
             public float Asleep, Sends, There;
@@ -81,14 +81,22 @@ namespace Why.Frontier
         /// <summary>Where those who work stand in their owner's river: across and along, metres, how much of them is there, how high their head is; the river runs through it.</summary>
         public readonly Vector4[] Rocks = new Vector4[32];
 
-        readonly float[] acrossWork = new float[Working], alongWork = new float[Working], yawWork = new float[Working];
 
         readonly Vector4[] at = new Vector4[Lights], hue = new Vector4[Lights], more = new Vector4[Lights];
         int lights;
         Material light;
         static readonly int AtId = Shader.PropertyToID("_PnAt"), HueId = Shader.PropertyToID("_PnHue"), MoreId = Shader.PropertyToID("_PnMore");
 
-        public override void Prepare(GraphContext ctx) { }
+        LifeRates rates;
+
+        /// <summary>What one did differently, seen.</summary>
+        PersonMade made;
+
+        public override void Prepare(GraphContext ctx)
+        {
+            string text = ctx.Text(LifeRates.Path);
+            if (text != null) rates = LifeRates.Load(text);
+        }
 
         public override void Upload(GraphContext ctx)
         {
@@ -121,24 +129,14 @@ namespace Why.Frontier
                 waiting[i].Apart = 0.05f;
             }
 
-            int most = PersonRoot.Phone ? 14 : Working, n = 0;
-            for (int row = 0; row < 4 && n < most; row++)
-            {
-                int many = row == 0 ? 5 : 6;
-                for (int k = 0; k < many && n < most; k++, n++)
-                {
-                    working[n] = Someone("Working", 60 + n, PersonPose.Work0 + n % 4);
-                    acrossWork[n] = ((k + 0.5f + 0.30f * (row % 2) - 0.15f) / many - 0.5f) * 0.94f;
-                    alongWork[n] = (row == 0 ? 2.6f : row == 1 ? 4.0f : row == 2 ? 5.8f : 8.0f) + 0.26f * PersonLaw.Bell(PersonLaw.Chance(n, 71));
-                    yawWork[n] = 28 * PersonLaw.Chance(n, 72) - 14;
-                }
-            }
+            for (int n = 0; n < Working; n++) working[n] = Someone("Working", 60 + n, PersonPose.Work0 + n % 4);
 
             PersonNet net = PersonState.Net;
             names = net.Outputs.Count;
             hues = new Color[names];
             for (int i = 0; i < names; i++) hues[i] = Color.Lerp(PersonFieldLayer.Hue(net.Outputs[i]), Color.white, 0.12f);
             lifted = new float[names];
+            written = new float[names];
 
             Mesh m = new Mesh { name = "PersonLights" };
             Vector3[] v = new Vector3[Lights * 4];
@@ -162,6 +160,7 @@ namespace Why.Frontier
             r.sharedMaterial = light;
             r.shadowCastingMode = ShadowCastingMode.Off;
             r.receiveShadows = false;
+            made = new PersonMade(stage, rates);
             Now = this;
         }
 
@@ -180,6 +179,9 @@ namespace Why.Frontier
 
         Color[] hues;
         float[] lifted;
+
+        /// <summary>How far each light's name is written.</summary>
+        float[] written;
 
         /// <summary>One more light for this frame. gold: the radius of the gold in its middle, a part of its own.</summary>
         public void Light(PersonGlow what, Vector3 place, float radius, Color colour, float on, float nearer = 0, float gold = 0, float chance = 0)
@@ -208,6 +210,7 @@ namespace Why.Frontier
             Children(dt);
             Others(dt);
             Outputs(dt);
+            made.Tick(this, dt);
             float breath = 0.003f * Mathf.Sin(FlowClock.Wrapped * Mathf.PI * 0.5f);
             for (int i = 0; i < 2; i++)
             {
@@ -357,7 +360,7 @@ namespace Why.Frontier
                 // the easier to replace, the more stand in line
                 float want = Mathf.Max(w == 0 ? power : 0, PersonRoot.Two * room) * there;
                 if (w == line && want > 0.01f && s.Work.Person && !s.Owns) Wait(o, broad, want, dt);
-                if (s.Work.id == "giant-founder") Work(o, broad, there);
+                if (s.Work.id == "giant-founder") Work(o, there);
                 if (s.Owns) Catches(o, wheels[w], w == 0 ? PersonRiverLayer.Now?.Own : PersonRiverLayer.Now?.Other, there);
             }
 
@@ -452,37 +455,35 @@ namespace Why.Frontier
             }
         }
 
-        /// <summary>Those who work in an owner's river, which runs through every head of theirs: from every pair of hands a thin way of gold runs to one mind.</summary>
-        void Work(One o, float broad, float on)
+        /// <summary>Where each of those who work stands, in their one row: metres to the right and ahead.</summary>
+        static readonly Vector2[] Row = { new Vector2(1.6f, 1.9f), new Vector2(2.0f, 3.4f), new Vector2(2.45f, 5.2f), new Vector2(3.0f, 7.5f), new Vector2(3.6f, 10.6f) };
+
+        /// <summary>
+        /// Those who work in an owner's river: in one row on its near bank that runs back to the Tree, each a little further off and quieter
+        /// than the one before, none standing through another.
+        /// </summary>
+        void Work(One o, float on)
         {
-            Vector3 mind = o.Head;
-            PersonThreads ways = PersonThreads.Now;
-            float come = PersonRoot.Came(2.6f, 4.2f) * 1.05f, ahead = PersonRoot.Door(Lens.Future), power = PersonRoot.Door(Lens.Power);
-            for (int i = 0; i < Working; i++)
+            // where one looks into the mind or at the roads ahead, the others step out of the picture
+            float ahead = PersonRoot.Door(Lens.Future), power = PersonRoot.Door(Lens.Power), gone = Mathf.Max(ahead, PersonRoot.Door(Lens.Money));
+            int many = PersonRoot.Upright ? 4 : Working;
+            for (int i = 0; i < many; i++)
             {
                 PersonFigure f = working[i];
-                if (f == null) continue;
                 // where the river rises from the one who pays, nobody stands behind that place
-                float z = alongWork[i], light = Mathf.Lerp(0.62f, 0.16f, ahead) * Mathf.Pow(0.90f, z - 2.6f), stays = 1 - power * Mathf.SmoothStep(0, 1, Mathf.InverseLerp(2.7f, 3.4f, z));
-                Rocks[i] = default;
+                float z = Row[i].y, stays = (1 - power * Mathf.SmoothStep(0, 1, Mathf.InverseLerp(2.7f, 3.4f, z))) * (1 - Mathf.SmoothStep(0, 1, gone * 1.3f));
                 f.Shown = stays > 0.01f;
                 if (!f.Shown) continue;
-                f.Size = 1 + 0.04f * Mathf.Sin(i * 1.9f);
-                // where the roads ahead are looked at, those who work make room to their right
-                f.Place = o.Shift + new Vector3(Mathf.Lerp(acrossWork[i] * broad, 1.25f + (acrossWork[i] + 0.47f) * 0.75f * broad, ahead), -PersonLaw.Belt, z);
-                Vector3 their = f.At(PersonJoint.Head);
-                Rocks[i] = new Vector4(their.x, their.z, on * stays, their.y);
-                f.Yaw = yawWork[i];
-                f.Light = light;
+                f.Size = 1 - 0.01f * i + 0.03f * Mathf.Sin(i * 1.9f);
+                // on a tall screen there is no room at the side: they stand closer to the river
+                float x = PersonRoot.Upright ? 0.55f + 0.14f * z : Row[i].x;
+                f.Place = o.Shift + new Vector3(x, -PersonLaw.Belt, z);
+                f.Yaw = -18 + 9 * Mathf.Sin(i * 2.7f);
+                f.Light = 0.58f * Mathf.Pow(0.76f, i);
                 f.Here = on * stays;
                 f.Pool = PersonLaw.Pool(42000);
                 f.Inner = 0.8f;
-                Vector3 h = 0.5f * (f.At(PersonJoint.LeftPalm) + f.At(PersonJoint.RightPalm));
-                ways?.Way(h, h + new Vector3(0, 0.42f, 0.05f), new Vector3(Mathf.Lerp(h.x, mind.x, 0.66f), 1.05f + 0.03f * z, 0.7f + 0.28f * z), mind, FrontierLaw.Capital, 0.55f * on * stays * (1 - 0.5f * ahead), 0.0017f, PersonLaw.Chance(i, 85), come);
             }
-
-            Rocks[31].w = Working;
-            Rocks[31].x = o == Two[0] ? 0 : 1;
         }
 
         /// <summary>What they own stands round their river and catches by itself, by day and by night.</summary>
@@ -494,11 +495,17 @@ namespace Why.Frontier
             float over = PersonRoot.Door(Lens.Future);
             at.y += (PersonRoot.Upright ? 1.25f : 0.55f) * radius * over;
             radius *= Mathf.Lerp(1, 0.55f, over);
-            wheel.Stand(at, radius, there, o.Self.Work.tiers, river);
+            int parts = o.Self.Work.Parts;
+            wheel.Stand(at, radius, there, o.Self.Work.tiers, river, parts);
             Light(PersonGlow.Shine, at, 1.5f * radius, GraphStyle.Humans, 0.05f * there, 0.1f);
+            // a soft gold round their slice, wherever it has turned to
+            if (parts > 0) Light(PersonGlow.Shine, at + (Vector3)(PersonWheel.Slice(parts) * (1.15f * radius / PersonWheel.Dial)), 0.34f * radius, FrontierLaw.Capital, 0.22f * there, 0.12f);
         }
 
-        /// <summary>The fourteen things a person can put out, as small lights over the water: those in use shine, the others are rings one could fill.</summary>
+        /// <summary>
+        /// The fourteen things a person can put out, as small lights over the water, each only where its name is written: those in use shine,
+        /// and where one asks what may come the few chances that would change most are rings one could fill. A light without a name says nothing.
+        /// </summary>
         void Outputs(float dt)
         {
             PersonSelf s = PersonState.Self;
@@ -512,10 +519,13 @@ namespace Why.Frontier
                 bool works = !s.Asleep || PersonState.Net.Outputs[i].asleep, lit = PersonWords.Lit(PersonState.Net.Outputs[i].id, s);
                 float beat = 1 + 0.12f * Mathf.Sin(FlowClock.Wrapped * Mathf.PI * 0.5f + i * 1.7f), touched = PersonState.Touched == i ? 1.5f : 1;
                 Vector3 at = PersonWords.Light(i);
+                bool named = PersonWords.Now != null && PersonWords.Now.Written(i);
+                written[i] = Mathf.MoveTowards(written[i], named ? 1 : 0, dt / 0.4f);
+                if (written[i] <= 0) continue;
                 // on a tall screen the sentence stands over the highest of them
                 if (PersonRoot.Upright && all < 0.5f && PersonRoot.Seen(at).y < 300) continue;
-                Light(PersonGlow.Point, at, 0.075f, hues[i], 0.95f * seen * (lit ? 1 : all) * lifted[i] * beat * touched * (works ? 1 : 0.25f), 0, 0, i);
-                Light(PersonGlow.Ring, at, 0.021f, hues[i], 0.46f * seen * all * (1 - lifted[i]), 0, 0, i);
+                Light(PersonGlow.Point, at, 0.075f, hues[i], 0.95f * written[i] * seen * (lit ? 1 : all) * lifted[i] * beat * touched * (works ? 1 : 0.25f), 0, 0, i);
+                Light(PersonGlow.Ring, at, 0.024f, hues[i], 0.70f * written[i] * seen * all * (1 - lifted[i]), 0, 0, i);
             }
         }
 

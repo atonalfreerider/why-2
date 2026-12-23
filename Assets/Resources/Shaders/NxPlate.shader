@@ -66,6 +66,11 @@ Shader "Why/NxPlate"
             static const float3 PALE = float3(0.80, 0.86, 1);
             // what holds a thing back: without colour
             static const float3 ASH = float3(0.30, 0.34, 0.42);
+            // the lands run on as one quiet dark bed; some leave it on roads of their own
+            static const float3 BED = float3(0.11, 0.14, 0.21);
+
+            // a strand thinner than this on the screen (in pixels of 1080 lines) shows one colour, not three bands
+            #define BANDED 11.0
 
             // one plate lights as the last goes out, as on a circuit (1229 times in the clock's round)
             float Runs(float phase)
@@ -135,6 +140,26 @@ Shader "Why/NxPlate"
                 float3 bands;
                 float ends;                 // how bright the two ends of a plate are against its long sides
             };
+
+            // the colour that weighs most in a strand, from where its bands reach
+            float3 Most(float3 to)
+            {
+                float a = saturate(to.x), b = saturate(to.y), c = saturate(to.z);
+                float4 share = float4(a, max(0.0, b - a), max(0.0, c - max(a, b)), 1.0 - max(c, max(a, b)));
+                float most = max(share.x, max(share.y, max(share.z, share.w)));
+                return share.x >= most ? NX_MATTER : share.y >= most ? NX_LIFE : share.z >= most ? NX_MIND : NX_GOLD;
+            }
+
+            // a thin strand of the known river in three bands is striped cloth: it has its strongest colour only, at half the light.
+            // high: how high it stands, at the place in the river
+            void Narrow(float high, float3 at, inout Cut o)
+            {
+                float pixels = high * _NxShow.z / max(TransformObjectToHClip(at).w, 1e-4) / NxDots();
+                if (pixels >= BANDED || o.bands.x < -5.0) return;
+                o.tier = Most(o.bands);
+                o.bands = float3(-9, -9, -9);
+                o.bright *= 0.5;
+            }
 
             // Plates of a year as far as a year has room: further back than forty-five years, ten years to a plate, and west of the
             // first measured year loose squares. A plate of the unknown west, then the tens, then the years (NextGpu counts the same).
@@ -210,6 +235,7 @@ Shader "Why/NxPlate"
                 o.edges = 0.22 + 0.78 * outer;
                 // where every year has its plate the ends are hardly lit: a fence of bright ticks would say nothing
                 o.ends = flat_ ? 0.6 : 0.15;
+                Narrow(m.radius * (sin(am.y) - sin(am.x)), float3(mx, _NxEnds.z + m.bed.x, m.bed.y - m.radius), o);
                 return true;
             }
 
@@ -232,6 +258,7 @@ Shader "Why/NxPlate"
                 o.lit = 0.35 + 0.5 * Runs(NxHash(float2(s, 9.1)));
                 o.bright = _NxRun.w * NxThin(x) * (0.20 + 0.80 * saturate(k.glow));
                 o.edges = 0.9;
+                Narrow(r.radius * (sin(a.y) - sin(a.x)), float3(x, _NxEnds.z + r.bed.x, r.bed.y - r.radius), o);
                 return true;
             }
 
@@ -245,8 +272,11 @@ Shader "Why/NxPlate"
                 NxStrand k = NxLoad(s);
                 float asked = Asked(k), tried = Tried(s), shown = max(asked, tried);
                 // what held is no news: its loose plates go as reality arrives
+                // a land without a road of its own has only its share of the bed (Bed)
+                float way = saturate(k.road);
                 float stays = Stays(k) * k.there * (1.0 - NxHeld(k));
                 bool middle = road == 2;
+                if (way < 0.02 || !middle && way < 0.6) return false;
                 // at rest a strand is one road, all its ways together
                 if (stays <= 0.02 || !middle && shown <= 0.02) return false;
                 // plates stand further apart with the years; past the year that is told only single small ones go on
@@ -286,6 +316,15 @@ Shader "Why/NxPlate"
                 float z = 0.035 * abs(road - 2) + 0.0017 * s - 0.30 * tried;
                 a.z += z;
                 b.z += z;
+                if (way < 0.999)
+                {
+                    // a road that is just coming leaves the bed: from the height its land has in the river
+                    float2 bed = NxBed(_NxTime.x);
+                    float3 a0 = float3(a.x, _NxEnds.z + bed.x + k.y, bed.y + 0.4), b0 = float3(b.x, a0.y, a0.z);
+                    a = lerp(a0, a, way);
+                    b = lerp(b0, b, way);
+                    wide = lerp(2.0 * k.high, wide, way);
+                }
 
                 float3 h = float3(NxHash(float2(31 * s + road, i + 0.3)), NxHash(float2(31 * s + road, i + 0.7)), NxHash(float2(31 * s + road, i + 1.9)));
                 float loose = smoothstep(0.08, 0.95, tm) * (middle ? 0.65 : 1.0);
@@ -336,6 +375,17 @@ Shader "Why/NxPlate"
                     // while the roads of one are open the others wait
                     * (1.0 - 0.68 * _NxTrying * (1.0 - saturate(2.0 * tried)));
                 o.edges = middle ? 0.75 : 0.65;
+                if (way < 0.5)
+                {
+                    // one quiet dark body, of no colour, that goes out to the east
+                    o.tier = BED;
+                    o.bands = float3(-9, -9, -9);
+                    o.dark = 0;
+                    o.own = 0.5;
+                    o.lit = 0.15 * Runs(on * 1.2 + 0.11 * ((uint)s % 3u));
+                    o.bright = _NxRun.w * NxThin(o.p.x) * min(1.0, k.glow) * (1.0 - 0.75 * tm);
+                    o.edges = 0.05;
+                }
                 return true;
             }
 
@@ -347,7 +397,7 @@ Shader "Why/NxPlate"
                 if (s >= (int)(_NxRun.z + 0.5) || i >= most) return false;
                 NxStrand k = NxLoad(s);
                 float front = NxFront(k) / _NxTime.w, asked = Asked(k), held = NxHeld(k);
-                float stays = Stays(k) * k.there * (k.fate < -1.5 ? 1.0 - held : 1.0);
+                float stays = Stays(k) * k.there * (k.fate < -1.5 ? 1.0 - held : 1.0) * smoothstep(0.3, 0.8, saturate(k.road));
                 float t0 = i * each_ / _NxTime.w;
                 if (front < 0.004 || stays <= 0.02 || t0 >= front) return false;
                 float next = min(1.0, (i + 1) * each_ / _NxTime.w);
@@ -377,6 +427,33 @@ Shader "Why/NxPlate"
                 return true;
             }
 
+            // Lands: the river runs on as one quiet dark body of no colour, round as the river is, every land at the height it has in it.
+            // It narrows, and goes into the dark before the years that are told end. Drawn with the strokes' plates.
+            bool Bed(int s, int i, NxStrand k, float3 pos, inout Cut o)
+            {
+                float stays = Stays(k);
+                // (by plate, never by corner, the brightness too: a plate with a corner left out is a black wedge over the picture)
+                if (stays <= 0.02 || i > 26) return false;
+                NxRiver r = NxRiverAt(_NxTime.x);
+                float round_ = clamp(k.y / r.radius, -1.0, 1.0), bow = sqrt(1.0 - round_ * round_);
+                // the joints bow as the rings of the river do
+                float t = (i + pos.x * 0.985) / 28.0 + 0.022 * bow, along = saturate((i + 0.5) / 28.0 + 0.022 * bow);
+                float2 bed = NxBed(_NxTime.x);
+                float thins = lerp(1.0, 0.62, smoothstep(0.0, 0.9, along));
+                o.p = float3(clamp(_NxTime.x + t * _NxTime.w * _NxTime.y, _NxShow.y, _NxShow.x), _NxEnds.z + bed.x + (k.y + pos.y * (k.high + 0.004)) * thins,
+                    bed.y + 0.55 + 0.0004 * s);
+                o.tier = BED;
+                o.bands = float3(-9, -9, -9);
+                o.up = 0.5;
+                // cut once a year, hardly told apart: all lands of one year have one tone
+                o.own = 0.4 + 0.2 * NxHash(float2(i, 3.7));
+                o.lit = 0.20 * Runs(along * 1.4);
+                // lit from above, dark at its belly: a round body
+                o.bright = _NxRun.w * NxThin(_NxTime.x + along * _NxTime.w * _NxTime.y) * stays * (0.10 + 0.85 * bow * saturate(0.55 + 0.75 * round_)) * (1.0 - smoothstep(0.15, 0.95, along));
+                o.edges = 0.0;
+                return true;
+            }
+
             // where the arm would run if nothing changed: small steel strokes, for what one asks about
             bool Level(Attributes v, inout Cut o)
             {
@@ -384,7 +461,7 @@ Shader "Why/NxPlate"
                 if (s >= (int)(_NxRun.z + 0.5)) return false;
                 NxStrand k = NxLoad(s);
                 float asked = Asked(k) * k.there;
-                if (asked <= 0.05) return false;
+                if (asked <= 0.05) return k.road < 1.5 && Bed(s, i, k, v.pos, o);
                 float t0 = 0.22 + 0.78 * i / 28.0, part;
                 float3 a = NxLaneAt(k, t0, part), b = NxLaneAt(k, t0 + 0.011, part);
                 a.z += 0.14;

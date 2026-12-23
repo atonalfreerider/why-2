@@ -763,6 +763,7 @@ namespace Why.Frontier
             }
 
             Spread(NextStage.Upright ? MostNamesUpright : MostNames);
+            if (!alone) gpu.Roads(ranked); // of the lands only these have a road ahead
             // a card at the right has that part of the screen; one column, right of the last arm; what is asked about alone has its name at its end
             float right = cam.pixelWidth - (FrontierState.Picked != null && !NextStage.Upright ? CardWide * unit : 0), line = 0, step = 1.1f * Line;
             foreach ((int s, float _) in ranked) line = Mathf.Max(line, alone ? 0 : ends[s].x);

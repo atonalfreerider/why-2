@@ -76,7 +76,7 @@ Shader "Why/Passage"
                 corner.xy = float2(corner.x * co - corner.y * si, corner.x * si + corner.y * co);
                 float3 mid = lerp(v.from, v.b.xyz, e) + v.h.xyz * fly;
                 // one that would pass close by the eye is small while it does: it would fill the screen as a long sliver
-                float near = smoothstep(0.3, 0.7, -TransformWorldToView(TransformObjectToWorld(mid)).z / max(0.0001, _PsLook));
+                float near = smoothstep(0.14, 0.42, -TransformWorldToView(TransformObjectToWorld(mid)).z / max(0.0001, _PsLook));
                 float3 p = mid + corner * lerp(1.0, near, saturate(3.0 * fly));
                 float3 world = TransformObjectToWorld(p), view = TransformWorldToView(world);
                 o.positionCS = TransformWorldToHClip(world);

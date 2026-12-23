@@ -40,7 +40,7 @@ namespace Why.Frontier
                     on = true;
                     world = goes;
                     // with motion switched off it is a cut
-                    since = Passage.Still ? First : 0;
+                    since = Passage.Still ? First + Shrinks : 0;
                 }
 
                 return since < First;

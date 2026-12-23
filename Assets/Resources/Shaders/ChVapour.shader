@@ -308,9 +308,9 @@ Shader "Why/ChVapour"
                     float2 going = (b.xy / b.w - a.xy / a.w) * _ScreenParams.xy, upward = float2(0, _ProjectionParams.x > 0 ? 1 : -1);
                     float2 way = normalize(upward + 0.55 * float2(going.x / max(length(going), 1e-4), 0)), side = float2(way.y, -way.x) * upward.y;
                     float one = max(1, min(_ScreenParams.x, _ScreenParams.y) / 1080), size = saturate((v.more.w - 0.5) / 1.1);
-                    float long_ = max(6.0 * one, 0.052 * px) * lerp(0.75, 1.30, size) * lerp(0.30, 1, rising);
-                    a.xy += (way * c.x * long_ + side * c.y * long_ * 0.46) * 2 / _ScreenParams.xy * a.w;
-                    light *= 0.62 * _ChShow.x;
+                    float long_ = max(6.0 * one, 0.050 * px) * lerp(0.75, 1.30, size) * lerp(0.30, 1, rising);
+                    a.xy += (way * c.x * long_ + side * c.y * long_ * 0.38) * 2 / _ScreenParams.xy * a.w;
+                    light *= 0.50 * _ChShow.x;
                     if (light > 0.002 && a.w > 0.01) o.positionCS = a;
                     o.on = float4(c.x, c.y, 0, 1);
                     o.light = colour * light * _Boost;

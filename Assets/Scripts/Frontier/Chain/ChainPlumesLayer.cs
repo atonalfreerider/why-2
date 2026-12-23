@@ -25,7 +25,7 @@ namespace Why.Frontier
         const int Grains = 2400;
 
         /// <summary>The splinters there are in all: few and large enough that one sees which way each of them points.</summary>
-        const int Splinters = 420;
+        const int Splinters = 220;
 
         const float PerLeaf = 1.05f, PerLeafUpright = 0.70f;
 

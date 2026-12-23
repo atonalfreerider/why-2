@@ -25,6 +25,7 @@ Shader "Why/Passage"
             #include "WhyFacet.hlsl"
 
             float _PsT;     // seconds since the passage began
+            float _PsLook;  // how far from the eye the place is that it looks at
 
             struct Attributes
             {
@@ -73,7 +74,10 @@ Shader "Why/Passage"
                 // on the way it rolls over once: a plate come loose, not a picture that slides
                 float roll = v.c.w * fly, co = cos(roll), si = sin(roll);
                 corner.xy = float2(corner.x * co - corner.y * si, corner.x * si + corner.y * co);
-                float3 p = lerp(v.from, v.b.xyz, e) + v.h.xyz * fly + corner;
+                float3 mid = lerp(v.from, v.b.xyz, e) + v.h.xyz * fly;
+                // one that would pass close by the eye is small while it does: it would fill the screen as a long sliver
+                float near = smoothstep(0.3, 0.7, -TransformWorldToView(TransformObjectToWorld(mid)).z / max(0.0001, _PsLook));
+                float3 p = mid + corner * lerp(1.0, near, saturate(3.0 * fly));
                 float3 world = TransformObjectToWorld(p), view = TransformWorldToView(world);
                 o.positionCS = TransformWorldToHClip(world);
                 o.at = float3(view.x, view.y, -view.z);

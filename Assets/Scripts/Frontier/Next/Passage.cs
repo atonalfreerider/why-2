@@ -81,6 +81,9 @@ namespace Why.Frontier
         /// <summary>The Tree is held where it stands while it sinks or rises.</summary>
         internal static bool HoldsTree => Active && (now.kind == Kind.FromTree || now.kind == Kind.ToTree);
 
+        /// <summary>The lanes of the next year have not yet left: nothing of the river's is written over them.</summary>
+        internal static bool OverLanes => Active && now.kind == Kind.FromYear && now.t < 0.7f;
+
         /// <summary>How much of the Tree may still stand: behind a person who is left for "What next" it draws back at once, not in their long leaving.</summary>
         internal static float TreeMost => Active && now.kind == Kind.FromPerson ? 1 - Smooth(0.15f, 0.9f, now.t) : 1;
 
@@ -444,6 +447,7 @@ namespace Why.Frontier
             }
 
             material.SetFloat(TimeId, t);
+            material.SetFloat(LookId, rig.Pose.Distance);
             // the roads of a kind of work open where the plates of a person's road have come to lie: those stay until they have
             mesh.enabled = shaped && (t < lands || stood || kind == Kind.FromPerson) && !(Back && t < Draws);
             if (kind == Kind.FromYear || kind == Kind.ToYear)
@@ -462,6 +466,8 @@ namespace Why.Frontier
         }
 
         static readonly int TimeId = Shader.PropertyToID("_PsT");
+
+        static readonly int LookId = Shader.PropertyToID("_PsLook");
 
         float ComeNow()
         {

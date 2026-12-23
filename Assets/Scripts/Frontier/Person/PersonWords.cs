@@ -89,7 +89,9 @@ namespace Why.Frontier
         {
             string says = s.Work.Moat.says;
             if (Mathf.Abs(s.Rarer) > 0.25f && PersonState.Net.RareIs.Length > 4) says = Could(s.Rare, "could stand here");
-            return $"<alpha=#FF>{Moat(s.MoatIs, s.MoatYears)}{Soft}\n{Wrapped(says, most)}";
+            // the words of the cup on the Tree: the scales on their arms are read the same way
+            string rows = s.MoatIs == "none" || s.Work.id == "giant-founder" ? "" : "\n" + Wrapped("each row is a year a rival would need", most);
+            return $"<alpha=#FF>{Moat(s.MoatIs, s.MoatYears)}{Soft}{rows}\n{Wrapped(says, most)}";
         }
 
         /// <summary>Years that were judged, as the whole app says them: whole ones from two on.</summary>
@@ -319,7 +321,7 @@ namespace Why.Frontier
             }
 
             child = Add(16, 5, TextAlignmentOptions.Left);
-            causes = Add(15, 3, TextAlignmentOptions.Left);
+            causes = Add(15, 3, TextAlignmentOptions.Left, () => PersonThreads.Now?.Press());
             may = Add(16, 7, TextAlignmentOptions.Center, () => FrontierState.Lens = Lens.Future);
             wear = Add(15, 6, TextAlignmentOptions.Left);
             past = Add(18, 8, TextAlignmentOptions.Left);
@@ -755,8 +757,8 @@ namespace Why.Frontier
             source = names ? new Rect(end.x - crownWide, end.y - crownHigh / 2, crownWide, crownHigh) : default;
             Put(past, words && inside, pastText, PersonRoot.Spot(24, tall ? Head + 22 + pastHigh / 2 : 340), Vector2.zero);
             bool kid = s.Does[PersonState.Net.Out("kin-care").Index] && alone;
-            Side(child, owns && !tall || tall ? TextAlignmentOptions.Right : TextAlignmentOptions.Left);
-            Vector3 beside = owns ? new Vector3(-(bankAt + 1.86f), 0, 0.45f) : new Vector3(bankAt + 1.02f + 0.12f * Mathf.Max(0, wide - 2), -0.30f, 2.3f);
+            Side(child, TextAlignmentOptions.Right);
+            Vector3 beside = owns ? new Vector3(-(bankAt + 1.86f), 0, 0.45f) : new Vector3(-1.30f, -0.46f, -0.12f);
             bool there = words && first && kid && cast != null && cast.Child > 0.5f;
             if (tall)
             {
@@ -891,7 +893,7 @@ namespace Why.Frontier
             Shader.SetGlobalFloatArray(HushId, hush);
         }
 
-        const string ChildText = "A child" + Small + "never paid,\nreaches furthest", Causes = "What made them" + Small + "luck, schooling, genes,\nparents, birthplace", CausesMine = "What made you" + Small + "luck, schooling, genes,\nparents, birthplace";
+        const string ChildText = "A child" + Small + "never paid,\nreaches furthest", Causes = "What made them \u203A" + Small + "luck, schooling, genes,\nparents, birthplace", CausesMine = "What made you \u203A" + Small + "luck, schooling, genes,\nparents, birthplace";
 
         /// <summary>The part of the picture that those who wait for the place take up, units from the left and the top; empty where nobody does.</summary>
         static Rect Those(PersonCast cast)
@@ -929,7 +931,8 @@ namespace Why.Frontier
         {
             bool cup = cast.Moat.Stands(0);
             Vector3 at = owns ? cast.Two[0].Ring : cup ? cast.Moat.Rim(0, 1) : cast.Mine.On > 0.5f ? cast.Mine.Out(1, new Vector3(0, -0.006f, -0.082f)) : cast.Two[0].Up.At(PersonJoint.RightWrist);
-            float broad = cup ? cast.Moat.Breadth(0, owns ? 0 : 1) : owns ? cast.Two[0].RingRadius : 0.045f;
+            // the hand goes on beyond the scales at its wrist
+            float broad = cup ? cast.Moat.Breadth(0, owns ? 0 : 1) + 0.09f : owns ? cast.Two[0].RingRadius : 0.045f;
             Vector2 p = PersonRoot.Seen(at);
             return PersonRoot.Spot(Mathf.Min(p.x + broad * PersonRoot.PixelsPerMetre(at) / LabelSystem.UiScale + 20, PersonRoot.Width - stayWide - 24), p.y);
         }

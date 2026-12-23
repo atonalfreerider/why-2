@@ -546,18 +546,21 @@ namespace Why.Frontier
             kid = Mathf.MoveTowards(kid, has ? 1 : 0, dt / 0.9f);
             child.Light = PersonRoot.At(1.15f, 0.7f, 0.35f, 0.6f, 0.8f) * (PersonState.Choosing ? 0.4f : 1);
             child.Edge = 0.8f;
-            Vector3 to = PersonRoot.Upright ? new Vector3(broad / 2 + 0.28f, -PersonLaw.Belt, 2.2f) : new Vector3(broad / 2 + 0.72f + 0.12f * Mathf.Max(0, broad - 2), -PersonLaw.Belt, 2.3f);
+            // a child stands near enough to be reached by a hand (a tall screen has no room for that: there it stays on the far side of the river);
+            // where one looks ahead it would only be half seen behind them
+            Vector3 to = PersonRoot.Upright ? new Vector3(broad / 2 + 0.28f, -PersonLaw.Belt, 2.2f) : new Vector3(-1.02f, -PersonLaw.Belt, -0.12f);
             // whoever owns stands on the left bank and has them there
             bool dry = s != null && s.Owns && !PersonRoot.Upright;
             if (dry) to = new Vector3(-(broad / 2 + 1.62f), -PersonLaw.Belt, 0.45f);
             // at night they sleep too; where one looks into the hands or at the sky nobody else stands; and never is half of one at the edge of the picture
-            bool room = s != null && !s.Asleep && FrontierState.Lens != Lens.Money && FrontierState.Lens != Lens.Attention && (!PersonRoot.Upright || !s.Owns && PersonRoot.Aside < 0.5f && PersonRoot.Seen(to + new Vector3(0.24f, 0.5f, 0)).x < PersonRoot.Width - 6);
+            bool room = s != null && !s.Asleep && FrontierState.Lens != Lens.Money && FrontierState.Lens != Lens.Attention && FrontierState.Lens != Lens.Future && (!PersonRoot.Upright || !s.Owns && PersonRoot.Aside < 0.5f && PersonRoot.Seen(to + new Vector3(0.24f, 0.5f, 0)).x < PersonRoot.Width - 6);
             stands = Mathf.MoveTowards(stands, room ? 1 : 0, dt / 0.8f);
             Child = Mathf.SmoothStep(0, 1, kid) * Mathf.SmoothStep(0, 1, stands);
             child.Shown = Child > 0;
             child.Here = Mathf.Min(PersonRoot.Came(2.4f, 3.4f), Child);
             child.Place = Child <= 0.01f || child.Place.y != to.y ? to : Vector3.Lerp(child.Place, to, 1 - Mathf.Exp(-5 * dt));
-            child.Yaw = PersonRoot.Upright ? 222 : dry ? 118 : 212;
+            // turned to the person, the face half toward the viewer
+            child.Yaw = PersonRoot.Upright ? 222 : dry ? 118 : 112;
         }
 
         float kid, stands = 1;

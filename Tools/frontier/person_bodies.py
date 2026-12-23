@@ -81,6 +81,24 @@ def rigid(rest, now):
 
 # ---------------------------------------------------------------------------------------------------------------- the skeleton of a pose
 
+# Which way the forearm points, elbow to wrist, where the sketch had it point straight away from whoever looks from behind: there the rows of
+# scales on it (PersonMoat) lay one behind the other and could not be counted. Right arm and left arm.
+FOREARM = {'open': ((0.70, 0.02, 0.71), (-0.80, 0.50, -0.33))}
+
+
+def turned_arm(at, h, to):
+    """The joints of one forearm and its hand, turned about the elbow so that the forearm points that way. Done twice it changes nothing."""
+    elbow = np.array(at[f'elbow{h}'], float)
+    u, v = unit(np.array(at[f'wrist{h}'], float) - elbow), unit(to)
+    axis, c = np.cross(u, v), float(np.dot(u, v))
+    k = np.array([[0, -axis[2], axis[1]], [axis[2], 0, -axis[0]], [-axis[1], axis[0], 0]])
+    turn = np.eye(3) + k + k @ k / (1 + c)
+    out = dict(at)
+    for name in [f'wrist{h}', f'palm{h}'] + [f'tip{h}{f}' for f in range(5)] + [f'knuckle{h}{f}' for f in range(4)]:
+        out[name] = [round(float(x), 4) for x in elbow + turn @ (np.array(at[name], float) - elbow)]
+    out[f'normal{h}'] = [round(float(x), 4) for x in turn @ np.array(at[f'normal{h}'], float)]
+    return out
+
 class Grown:
     """Where the joints of each pose of the grown body lie. Those the file does not name are the middles of bands of the smooth skin."""
 
@@ -106,6 +124,9 @@ class Grown:
         name = self.poses[pose]
         if name == 'asleep':
             return self.lying()[0]
+        if name in FOREARM:
+            right, left = FOREARM[name]
+            self.places[name] = turned_arm(turned_arm(self.places[name], 1, right), 0, left)
         p, at = self.pos[pose], {k: np.array(v, float) for k, v in self.places[name].items()}
         s = {k: p[v].mean(0) for k, v in self.bands.items()}
         s['head'] = rigid(self.rest[self.head], p[self.head])
@@ -213,7 +234,8 @@ class Small:
             s['tips' + side] = [at[f'tip{h}{i}'] for i in range(5)]
             s['knuckles' + side] = [at[f'knuckle{h}{i}'] for i in range(4)]
         top = at['head']
-        s['head'] = lambda q, c=top: (np.asarray(q, float) - np.array([0, 1.634, 0.054])) * (f * 1.13) + c      # the skull lies round the joint, where the mind is
+        # a child's head is large for its body; the skull lies round the joint, where the mind is
+        s['head'] = lambda q, c=top + np.array([0, 0.022 * f, 0]): (np.asarray(q, float) - np.array([0, 1.634, 0.054])) * (f * 1.38) + c
         s['feet'] = [(lambda q, a=s['ankle' + side], sign=sign: (np.asarray(q, float) - np.array([sign * 0.122, 0.115, 0.01])) * f + a) for side, sign in (('L', -1), ('R', 1))]
         return s
 

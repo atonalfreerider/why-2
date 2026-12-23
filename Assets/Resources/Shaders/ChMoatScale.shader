@@ -30,7 +30,7 @@ Shader "Why/ChMoatScale"
             float4 _MoSize;     // half its breadth at the rim and at the foot, what it is made of, how many rows are gone where it is worn
             float4 _MoMore;     // where that is, its own number, how bright the wood is, how bright the rim
             float4 _MoLook;     // whose it is (-1: nobody's), how grey, how much of a new row is laid, how loose its rim sits
-            float4 _MoCount;    // the row a light runs over just now, seconds
+            float4 _MoCount;    // the row a light runs over just now, seconds, how bright the lip of every row is (small cups: PersonMoat)
 
             struct Attributes
             {
@@ -142,6 +142,7 @@ Shader "Why/ChMoatScale"
                 // each lip is lit a little; those that nothing covers are the rim, the one bright line
                 float line_ = exp(-max(0, edge) / 0.055), rim = i.which.z * line_;
                 c *= 1 + 1.3 * line_;
+                c = lerp(c, lip * _MoCount.z, exp(-max(0, edge) / 0.11) * saturate(_MoCount.z));
                 c = lerp(c, lip * _MoMore.w * (inside ? 0.5 : 0.55 + 0.45 * saturate(dot(n, eye) + 0.3)), saturate(rim * 1.1) * 0.9);
                 c = ChFaded(c, 1 - _MoLook.y);
                 return half4(ChInk(c) + 0.0016, a);

@@ -38,6 +38,9 @@ namespace Why.Frontier
 
         public bool Asleep;
 
+        /// <summary>Scales lie round their forearms (<see cref="PersonMoat"/>): what runs down the arms runs under them.</summary>
+        public bool Armoured;
+
         /// <summary>Those who work for this owner and stand in the river: across and along, how much of them is there, how high their head is, all in metres of the river. Null: nobody.</summary>
         public Vector4[] Rocks;
 
@@ -77,7 +80,7 @@ namespace Why.Frontier
 
         static readonly int RiverId = Shader.PropertyToID("_River"), RingId = Shader.PropertyToID("_Ring"), FadeId = Shader.PropertyToID("_Fade"), SpringId = Shader.PropertyToID("_Spring"),
             MixId = Shader.PropertyToID("_Mix"), KeptId = Shader.PropertyToID("_Kept"), CalmId = Shader.PropertyToID("_Calm"), StrandId = Shader.PropertyToID("_PnStrand"),
-            CourseId = Shader.PropertyToID("_PnCourse"), ArmId = Shader.PropertyToID("_PnArm"), RockId = Shader.PropertyToID("_PnRock"), RocksId = Shader.PropertyToID("_PnRocks");
+            CourseId = Shader.PropertyToID("_PnCourse"), ArmId = Shader.PropertyToID("_PnArm"), RockId = Shader.PropertyToID("_PnRock"), RocksId = Shader.PropertyToID("_PnRocks"), ArmourId = Shader.PropertyToID("_Armour");
 
         public PersonRiver(string name, Transform under, Mesh strands)
         {
@@ -387,6 +390,7 @@ namespace Why.Frontier
             // somebody who lies is under their river and hides nothing of it
             m.SetVector(SpringId, new Vector4(Source - 1.35f, Source, Spring, Asleep ? 0 : 1));
             m.SetVector(MixId, mix);
+            m.SetFloat(ArmourId, Armoured ? 1 : 0);
             m.SetVector(KeptId, new Vector4(Kept, Broad * (single ? 0.7f : 1), Up, Mathf.Min(1, Mathf.Pow(11f / Mathf.Max(1, Staying), 0.8f))));
             int count = 0;
             if (Rocks != null)

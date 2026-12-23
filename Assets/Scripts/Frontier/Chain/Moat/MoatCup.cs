@@ -36,6 +36,9 @@ namespace Why.Frontier
         /// <summary>How much of a new row is laid on it, 0 to 1; how loose its rim sits, 0 to 1; the row a light runs over (far off: none).</summary>
         public float Laid, Loose, Count = -100;
 
+        /// <summary>How bright the lip of every row is, not of the rim alone: where a cup is small and its rows are to be counted. 0 on the Tree.</summary>
+        public float Lips;
+
         /// <summary>Whose it is: some fibres have the colours of what that works on. -1: nobody's.</summary>
         public int Node = -1;
 
@@ -74,7 +77,7 @@ namespace Why.Frontier
             material.SetVector(SizeId, new Vector4(Form.Wide, Form.Neck, Form.Kinds, Form.Worn));
             material.SetVector(MoreId, new Vector4(Form.Side, Form.Seed, Light, Rim));
             material.SetVector(LookId, new Vector4(Node, Grey, Laid, Loose));
-            material.SetVector(CountId, new Vector4(Count, Time.time % 600));
+            material.SetVector(CountId, new Vector4(Count, Time.time % 600, Lips));
         }
 
         /// <summary>The cup of a moat with the middle of its rim there: how broad it is at the rim and at the foot (half of it), how high a row is, how many rows there are of it now, how bright it is.</summary>

@@ -23,7 +23,8 @@ namespace Why.Frontier
         /// <summary>The middle of every shard, parts of the radius, before the stone is turned.</summary>
         static Vector3[] middles;
 
-        static readonly int ShardsId = Shader.PropertyToID("_Shards"), ShineId = Shader.PropertyToID("_Shine"), LooksId = Shader.PropertyToID("_Looks");
+        static readonly int ShardsId = Shader.PropertyToID("_Shards"), ShineId = Shader.PropertyToID("_Shine"), LooksId = Shader.PropertyToID("_Looks"),
+            BrowId = Shader.PropertyToID("_Brow"), FallLId = Shader.PropertyToID("_FallL"), FallRId = Shader.PropertyToID("_FallR");
 
         readonly Transform stands;
         readonly GameObject go;
@@ -39,13 +40,14 @@ namespace Why.Frontier
         Quaternion faced;
         bool glows, told;
 
-        /// <summary>How much light falls ahead of the brow, 0 to 1.</summary>
+        /// <summary>How much light falls ahead of the brow, 0 to 1, and on what: the two ends of the line it lands on, metres of the stage.</summary>
         public float Looks;
+
+        public Vector3 FallLeft, FallRight;
 
         readonly Transform falls;
         readonly MeshRenderer fallen;
         readonly MaterialPropertyBlock beamBlock = new MaterialPropertyBlock();
-        float shown = -1;
 
         internal PersonMind(Transform figure)
         {
@@ -111,16 +113,19 @@ namespace Why.Frontier
                 large = radius;
                 t.localPosition = head;
                 t.localScale = new Vector3(radius, radius, radius);
-                falls.localPosition = head;
-                falls.localScale = t.localScale;
             }
 
-            float falling = Looks * light;
-            if (falling != shown)
+            // from the brow to where the mind looks: it lands there and nowhere ends in the air
+            float falling = Looks * Mathf.Min(1, light * 1.3f);
+            fallen.enabled = falling > 0.01f;
+            if (fallen.enabled)
             {
-                shown = falling;
-                fallen.enabled = falling > 0.01f;
+                Transform stage = PersonRoot.Stage;
+                Vector3 brow = head + looks * (new Vector3(0, 0.50f, 1.05f) * radius);
                 beamBlock.SetFloat(LooksId, falling);
+                beamBlock.SetVector(BrowId, brow);
+                beamBlock.SetVector(FallLId, falls.InverseTransformPoint(stage.TransformPoint(FallLeft)));
+                beamBlock.SetVector(FallRId, falls.InverseTransformPoint(stage.TransformPoint(FallRight)));
                 fallen.SetPropertyBlock(beamBlock);
             }
 
@@ -131,9 +136,6 @@ namespace Why.Frontier
                 turned = turn;
                 faced = looks;
                 t.localRotation = looks * Quaternion.Euler(0, 0, turn);
-                // level ahead: the rays have their own fall, whatever way the chin is held
-                Vector3 ahead_ = looks * Vector3.forward;
-                falls.localRotation = Quaternion.Euler(0, Mathf.Atan2(ahead_.x, ahead_.z) * Mathf.Rad2Deg, 0);
             }
 
             float dt = GraphTime.Delta;
@@ -278,41 +280,30 @@ namespace Why.Frontier
         }
 
         /// <summary>
-        /// The light ahead of a brow: three soft rays that fall almost as far down as ahead, toward where the roads are, and break up
-        /// toward their ends, like everything that has not happened yet. A vertex: a place on its ray (parts of the stone's radius), the
-        /// ray's way, how far across, how far along.
+        /// The light ahead of a brow: a wide faint fan from the brow to the line it falls on (PnMind.shader places it). A vertex: how far
+        /// across the fan (-1 to 1) and how far from the brow to where it lands (0 to 1).
         /// </summary>
         static void Falls()
         {
-            List<Vector3> v = new List<Vector3>(), way = new List<Vector3>();
+            const int across = 12, along = 10;
+            List<Vector3> v = new List<Vector3>();
             List<Vector4> about = new List<Vector4>();
             List<int> tri = new List<int>();
-            Vector3 brow = new Vector3(0, 0.56f, 1.12f);
-            const int pieces = 10;
-            for (int ray = -1; ray <= 1; ray++)
+            for (int i = 0; i <= along; i++)
             {
-                Vector3 to = new Vector3(ray * 0.17f, -0.90f, 1).normalized;
-                float length = ray == 0 ? 7.2f : 5.4f, broad = ray == 0 ? 0.52f : 0.34f;
-                for (int i = 0; i <= pieces; i++)
+                for (int k = 0; k <= across; k++)
                 {
-                    float t = i / (float)pieces;
-                    for (int side = -1; side <= 1; side += 2)
-                    {
-                        v.Add(brow + to * (0.1f + length * t));
-                        way.Add(to);
-                        about.Add(new Vector4(ray + 1, side * Mathf.Lerp(0.09f, broad, t), t, side));
-                    }
-
-                    if (i == pieces) continue;
-                    int n = v.Count - 2;
-                    tri.AddRange(new[] { n, n + 1, n + 2, n + 2, n + 1, n + 3 });
+                    v.Add(Vector3.zero);
+                    about.Add(new Vector4(2f * k / across - 1, i / (float)along, 0, 0));
+                    if (i == along || k == across) continue;
+                    int n = i * (across + 1) + k, m = n + across + 1;
+                    tri.AddRange(new[] { n, m, n + 1, n + 1, m, m + 1 });
                 }
             }
 
             beam = new Mesh { name = "PersonLooks" };
             beam.SetVertices(v);
             beam.SetUVs(0, about);
-            beam.SetUVs(1, way);
             beam.SetTriangles(tri, 0, false);
             beam.bounds = new Bounds(Vector3.zero, new Vector3(16, 16, 16));
             beam.UploadMeshData(true);

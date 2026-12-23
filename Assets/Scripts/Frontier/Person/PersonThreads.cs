@@ -6,6 +6,7 @@ namespace Why.Frontier
     /// <summary>
     /// Ways of light outside the river, drawn as thin strips (PN_THREADS in PnRiver.shader): what made somebody, five bundles that come from
     /// behind and end in the nape, one fibre a part of a hundred; and money that goes its own way to a heart, or out of a machine to many.
+    /// What made somebody is not water of the river: it is not there at the first glance and comes with a press on its name.
     /// </summary>
     public sealed class PersonThreads : GraphLayer
     {
@@ -30,6 +31,14 @@ namespace Why.Frontier
         internal readonly Vector3[] Middle = new Vector3[4];
 
         internal float Shows { get; private set; }
+
+        /// <summary>Whether what made them was asked for, how far it has come, and for whom it was asked.</summary>
+        bool asked;
+        float shown;
+        PersonSelf whose;
+
+        /// <summary>A press on the name of what made them: it comes, or goes again.</summary>
+        public void Press() => asked = !asked;
 
         public override void Prepare(GraphContext ctx)
         {
@@ -81,6 +90,10 @@ namespace Why.Frontier
             drawn.sharedMaterial = material;
             drawn.shadowCastingMode = ShadowCastingMode.Off;
             drawn.receiveShadows = false;
+            asked = false;
+            shown = 0;
+            // for pictures: causes=1 is a press on the name
+            FrontierShots.Setting("causes", v => (asked, whose) = (v != "0", PersonState.Self));
             Now = this;
         }
 
@@ -112,7 +125,7 @@ namespace Why.Frontier
         {
             Vector3 nape = PersonCast.Now.Two[0].Up.At(PersonJoint.Nape);
             Vector3[] from = PersonRoot.Upright ? upright : glance;
-            float turned = PersonRoot.Door(Lens.Future), come = PersonRoot.Came(3.0f, 4.6f) * 1.05f;
+            float turned = PersonRoot.Door(Lens.Future), come = Mathf.SmoothStep(0, 1, shown) * 1.05f;
             Vector3 w0 = Vector3.Lerp(from[0], behind[0], turned), w1 = Vector3.Lerp(from[1], behind[1], turned), w2 = Vector3.Lerp(from[2], behind[2], turned);
             Vector3 deep = Vector3.Lerp(Vector3.forward, Vector3.right, turned);
             // whoever owns stands beside the river: what made them comes to them there
@@ -136,7 +149,10 @@ namespace Why.Frontier
         {
             if (Now == null || PersonCast.Now == null || !PersonRoot.Stage.gameObject.activeSelf) return;
             PersonCast.One o = PersonCast.Now.Two[0];
-            float on = o.Self == null || !o.Self.Work.Person ? 0 : PersonRoot.At(1, 0.25f, 0, 0.12f, 1.0f) * (1 - Mathf.SmoothStep(0, 1, o.Asleep * 2)) * (1 - PersonRoot.Two) * (1 - Mathf.SmoothStep(0, 1, PersonRoot.Near * 1.4f));
+            // another one stands there: nothing has been asked about them
+            if (whose != PersonState.Self) (asked, whose) = (false, PersonState.Self);
+            shown = Mathf.MoveTowards(shown, asked ? 1 : 0, GraphTime.Delta / 1.2f);
+            float on = o.Self == null || !o.Self.Work.Person || shown <= 0 ? 0 : PersonRoot.At(1, 0.25f, 0, 0.12f, 1.0f) * (1 - Mathf.SmoothStep(0, 1, o.Asleep * 2)) * (1 - PersonRoot.Two) * (1 - Mathf.SmoothStep(0, 1, PersonRoot.Near * 1.4f));
             Shows = on;
             bool any = on > 0.002f || ways > 0;
             if (drawn.enabled != any) drawn.enabled = any;

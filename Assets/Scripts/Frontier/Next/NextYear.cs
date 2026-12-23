@@ -38,7 +38,7 @@ namespace Why.Frontier
 
         sealed class File
         {
-            public string score = "", first = "";
+            public string score = "", missed = "", first = "";
             public Line[] lines;
 
             /// <summary>For some years, what nobody could have known from the numbers: its words, its source, its page.</summary>
@@ -115,8 +115,8 @@ namespace Why.Frontier
         static int scored = -1;
         static Pick noted;
 
-        /// <summary>The grey line under the heading: for a year of the past what it was reckoned from and how much came inside, for the year
-        /// to come how the whole test came out.</summary>
+        /// <summary>The grey words under the heading: for a year of the past what it was reckoned from and how much came inside; for the year
+        /// to come how the whole test came out, and under that how much nearer it came than the plain guesses.</summary>
         public static string Score
         {
             get
@@ -171,7 +171,13 @@ namespace Why.Frontier
                 noted = new Pick { Kind = Kind, Name = "Not foreseen", Data = h, Stand = BehindTheEye };
             }
 
-            if (then >= now.next) return;
+            if (then >= now.next)
+            {
+                // "is 81 of 100 good?": against what one could say without any rule
+                if (!string.IsNullOrEmpty(now.file.missed)) score += "\n" + now.file.missed;
+                return;
+            }
+
             int came = 0, inside = 0;
             bool part = false;
             foreach (Line l in now.lines)
@@ -527,6 +533,7 @@ namespace Why.Frontier
                     OnClick = () => FrontierState.Picked = picks[k]
                 });
                 picks[i] = new Pick { Kind = Kind, Id = l.id, Name = l.name, Data = l, Stand = () => Near(k), Reach = () => 0.4f * room.Lane * Px };
+                picks[i].AtName = () => AtName(k);
                 FrontierPicks.Add(this, picks[i], 20, 0, float.PositiveInfinity, () => Open && NextStage.Alone && Shows(lines[k]), Mode.Next);
             }
 
@@ -609,6 +616,29 @@ namespace Why.Frontier
             }
 
             return best;
+        }
+
+        // ------------------------------------------------------------------ where a name stands
+
+        /// <summary>Where a lane's name begins: on a phone over its road, else right of its gate, closer where nothing lies past it.</summary>
+        float NameX => year + 1 >= next ? room.Close : room.Names;
+
+        float NameY(Line l) => upright ? LaneY(l) + 0.5f * room.Lane - 0.6f * room.Name : LaneY(l);
+
+        float NameEnd(int index) => NameX + NextLayer.Em(names[index].Text) * room.Name + 7 * room.Unit;
+
+        /// <summary>The end of a lane's name, for the card's line; and on a phone, where the line comes from below, a place to the right of
+        /// every name under it.</summary>
+        (Vector3 end, Vector3 clear) AtName(int index)
+        {
+            Line l = lines[index];
+            float end = NameEnd(index), clear = end;
+            for (int i = 0; upright && i < lines.Length; i++)
+            {
+                if (Shows(lines[i]) && LaneY(lines[i]) < LaneY(l)) clear = Mathf.Max(clear, NameEnd(i));
+            }
+
+            return (World(end, NameY(l)), World(clear + 5 * room.Unit, NameY(l)));
         }
 
         // ------------------------------------------------------------------ what a lane is at a year
@@ -1696,8 +1726,7 @@ namespace Why.Frontier
                 label.Color = me || wrong ? Color.white : picked != null ? new Color(0.60f, 0.63f, 0.69f) : new Color(0.67f, 0.70f, 0.77f);
                 label.Priority = 220 + (me ? 100 : 0) + (wrong ? 40 : 0) - i;
                 label.Hidden = !Shows(l);
-                // on a phone over its road, else right of its gate
-                label.Data = World(year + 1 >= next ? room.Close : room.Names, upright ? LaneY(l) + 0.5f * room.Lane - 0.6f * room.Name : LaneY(l));
+                label.Data = World(NameX, NameY(l));
                 label.PixelOffset = Vector2.zero;
             }
 

@@ -55,6 +55,10 @@ namespace Why.Frontier
         /// <summary>Its name stands in the picture this moment: the pointer need not say it again (null: it does not).</summary>
         public Func<bool> Named;
 
+        /// <summary>For a thing whose name stands apart from it: the card's line ends at the name, not at the thing, and is seen all the way.
+        /// Gives the place just past the name, and one level with it from which the line runs in without crossing words (null: to the thing).</summary>
+        public Func<(Vector3 end, Vector3 clear)> AtName;
+
         public Vector3 World => Stand != null ? Stand() : Tile < 0 ? Vector3.zero
             : float.IsNaN(Steps) ? FrontierRoot.WorldGround(Tile, U, V) : FrontierRoot.WorldAt(Tile, U, V, Steps);
     }

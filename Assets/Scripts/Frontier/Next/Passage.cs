@@ -416,6 +416,8 @@ namespace Why.Frontier
             if (!warm && kind == Kind.None && ChainState.Net != null && ChainForm.Now != null && NextStage.Ready) Warm();
             if (kind == Kind.None) return;
             float dt = Mathf.Min(GraphTime.Delta, 0.05f);
+            // the camera is there before the plates are, or they would lie down on something far off
+            if (kind == Kind.FromTree && t == 0) rig.FlyTo(NextStage.Opening(), 1.9f);
             // the river asked before this frame: where it still waited, the plates stand for it once more, or a frame would be empty
             bool stood = HidesRiver;
             t += dt;

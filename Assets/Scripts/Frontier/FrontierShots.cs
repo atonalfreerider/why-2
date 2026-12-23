@@ -238,6 +238,8 @@ namespace Why.Frontier
                     }
                 }
 
+                // the Tree and the river open in their own first view (FrontierMode.Come): the pose of the lands would show them from the wrong place
+                if (whole && FrontierMode.Now != Mode.Where) placed = whole = false;
                 if (ground) at.y = FrontierRoot.Land.GroundAt(new Vector2(at.x, at.z));
                 pose.Target = FrontierRoot.ToWorld(at);
                 if (whole) FrontierRoot.Return(root.Rig, pose, 0);  // the view of all lands is no place in one of them, which would move with it in another year

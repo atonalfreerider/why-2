@@ -208,6 +208,8 @@ Shader "Why/Strand"
                 }
 
                 o.color = float4(tint * v.q.x * glow * revealGlow, a);
+                // stepped back (WhyReveal), a strand brighter than white would hardly show it: it goes down from white
+                o.color.rgb /= lerp(1.0, max(1.0, max(o.color.r, max(o.color.g, o.color.b))), saturate(_WhyHush * 1.2));
 
                 bool path = v.q.y >= 2.0;
                 float beat = _BeatRho > 0 ? v.pos.z * _BeatRho : frac(v.p.w * 0.6180339887);

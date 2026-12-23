@@ -142,6 +142,16 @@ namespace Why.Matter
         }
 
         readonly Wedge[] wedges = new Wedge[Most + 4];
+
+        /// <summary>Beside each rib of the wedge the camera is at: that it is ten times.</summary>
+        readonly LabelSpec[] tens = new LabelSpec[MostRibs];
+        readonly Vector2[] tenAt = new Vector2[MostRibs];
+        int tenRank = -1, tenSide = -1;
+
+        const float TenPx = 14;
+
+        /// <summary>Seconds from one rib's light to the next one's (Why/SpaceWedge's own).</summary>
+        const float RibEach = 0.6f;
         Sheet under, over;
         Material glass, lines;
         static readonly int BeatId = Shader.PropertyToID("_Beat");
@@ -190,6 +200,149 @@ namespace Why.Matter
                 wedges[gap.Rank] = wedge;
                 ctx.Labels.Add(wedge.Label);
             }
+
+            for (int k = 0; k < tens.Length; k++)
+            {
+                tens[k] = new LabelSpec
+                {
+                    Text = "\u00D7 10", Priority = WordsPriority + 2, SizePx = TenPx, Color = Measure, Fixed = true, Align = TextAlignmentOptions.Center,
+                    Ids = SpaceShells.Ids, Hidden = true
+                };
+                ctx.Labels.Add(tens[k]);
+            }
+        }
+
+        /// <summary>The count of a gap in words, or null.</summary>
+        public string WordsOf(int rank) => rank >= 0 && rank < wedges.Length && wedges[rank] != null ? wedges[rank].Label.Text : null;
+
+        /// <summary>
+        /// The wedge the camera is at, of those that are laid (-1: none): both its ends well in the picture, long enough to be what one
+        /// looks at, its middle nearest the middle of the screen. <paramref name="now"/> keeps it while another is hardly better.
+        /// </summary>
+        public int Looked(int now)
+        {
+            if (cam == null) return -1;
+            float wide = cam.pixelWidth, high = cam.pixelHeight, small = Mathf.Min(wide, high), best = float.MaxValue;
+            int found = -1;
+            Rect inside = Rect.MinMaxRect(-0.02f * wide, -0.02f * high, 1.02f * wide, 1.02f * high), middle = Rect.MinMaxRect(0.22f * wide, 0.2f * high, 0.78f * wide, 0.8f * high);
+            for (int rank = 0; rank < wedges.Length; rank++)
+            {
+                Wedge wedge = wedges[rank];
+                if (wedge == null || !wedge.Laid || wedge.There <= 0.05f) continue;
+                Vector2 apex = wedge.Left[0], end = 0.5f * (wedge.Left[Steps] + wedge.Right[Steps]), half = 0.5f * (apex + end);
+                if (!inside.Contains(apex) || !inside.Contains(end) || !middle.Contains(half) || (end - apex).magnitude < 0.24f * small) continue;
+                float off = (half - new Vector2(0.5f * wide, 0.5f * high)).magnitude - (rank == now ? 0.12f * small : 0);
+                if (off >= best) continue;
+                best = off;
+                found = rank;
+            }
+
+            return found;
+        }
+
+        /// <summary>The count and the tens of the stop may stand there; nothing else of the wedges.</summary>
+        public void Keep(int rank)
+        {
+            if (rank < 0 || rank >= wedges.Length || wedges[rank] == null) return;
+            SpaceStop.Keep(wedges[rank].Label);
+            foreach (LabelSpec ten in tens) SpaceStop.Keep(ten);
+        }
+
+        /// <summary>
+        /// "Ten times" beside each rib of the wedge at the stop, one after the other from the small spot outward, as their light goes:
+        /// all on one side of the wedge, the one where most find room (the lower one, where both do), and the count stands across.
+        /// </summary>
+        bool Tens(GraphContext ctx)
+        {
+            int rank = SpaceStop.Rank;
+            Wedge wedge = rank >= 0 && rank < wedges.Length ? wedges[rank] : null;
+            if (rank != tenRank || SpaceStop.Since < 0)
+            {
+                tenRank = rank;
+                tenSide = -1;
+            }
+
+            float ui = Mathf.Max(LabelSystem.UiScale, 0.1f);
+            bool on = wedge != null && wedge.Laid && wedge.There > 0.5f && SpaceStop.Since >= 0;
+            // (chosen anew until the first rib lights: the camera is still settling)
+            if (on && (tenSide < 0 || SpaceStop.Since < RibEach))
+            {
+                int left = 0, right = 0;
+                Vector2 across = default;
+                for (int k = 0; k < wedge.Planks; k++)
+                {
+                    if (Ten(ctx.Labels, wedge, k, 0, ui, 0, out Vector2 _)) left++;
+                    if (Ten(ctx.Labels, wedge, k, 1, ui, 0, out Vector2 _)) right++;
+                    across += wedge.Plank[4 * k + 2] - wedge.Plank[4 * k];
+                }
+
+                // where the ribs lie level: the side to the right
+                int lower = Mathf.Abs(across.y) > 0.5f * Mathf.Abs(across.x) ? across.y < 0 ? 1 : 0 : across.x > 0 ? 1 : 0;
+                tenSide = left > right ? 0 : right > left ? 1 : lower;
+            }
+
+            bool moved = false;
+            for (int k = 0; k < tens.Length; k++)
+            {
+                LabelSpec label = tens[k];
+                Vector2 at = default;
+                bool found = on && k < wedge.Planks && SpaceStop.Since >= RibEach * (k + 1) && Ten(ctx.Labels, wedge, k, tenSide, ui, k, out at);
+                if (label.Hidden == found)
+                {
+                    label.Hidden = !found;
+                    moved = true;
+                }
+
+                if (!found) continue;
+                tenAt[k] = at;
+                if (!moved && ((Vector2)cam.WorldToScreenPoint(label.Data) - at).sqrMagnitude <= 1) continue;
+                label.Data = cam.ScreenToWorldPoint(new Vector3(at.x, at.y, wedge.Near * Forward));
+                moved = true;
+            }
+
+            return moved;
+        }
+
+        /// <summary>The place of a "ten times" off one pointed end of rib <paramref name="k"/>, clear of those of the first <paramref name="others"/> ribs.</summary>
+        bool Ten(LabelSystem labels, Wedge wedge, int k, int side, float ui, int others, out Vector2 at)
+        {
+            LabelSpec label = tens[k];
+            Vector2 half = new Vector2(0.5f * (label.Width > 0 ? label.Width : 0.55f * TenPx * 4), 0.5f * LineEm * TenPx) * ui;
+            Vector2 p = wedge.Plank[4 * k], q = wedge.Plank[4 * k + 2], tip = side == 0 ? p : q, out1 = (tip - 0.5f * (p + q)).normalized;
+            float off = 0.45f * TenPx * ui + Mathf.Abs(out1.x) * half.x + Mathf.Abs(out1.y) * half.y;
+            // on out along the rib, or else a line beside it
+            Vector2 beside = new Vector2(-out1.y, out1.x) * (2.4f * half.y);
+            for (int n = 0; n < 9; n++)
+            for (int m = 0; m < 3; m++)
+            {
+                at = tip + out1 * (off + 10 * px * n) + beside * (m == 2 ? -1 : m);
+                if (Clear(labels, new Rect(at - half, 2 * half), others)) return true;
+            }
+
+            at = default;
+            return false;
+        }
+
+
+        /// <summary>True where a "ten times" meets no body, no other word and no panel.</summary>
+        bool Clear(LabelSystem labels, Rect box, int k)
+        {
+            if (box.xMin < 0 || box.yMin < 0 || box.xMax > cam.pixelWidth || box.yMax > cam.pixelHeight || labels.UnderHud(box)) return false;
+            foreach ((Vector2 middle, Vector2 reach) in discs)
+            {
+                float x = (Mathf.Clamp(middle.x, box.xMin, box.xMax) - middle.x) / reach.x, y = (Mathf.Clamp(middle.y, box.yMin, box.yMax) - middle.y) / reach.y;
+                if (x * x + y * y < 1) return false;
+            }
+
+            float air = 4 * px;
+            Rect wide = Rect.MinMaxRect(box.xMin - air, box.yMin - air, box.xMax + air, box.yMax + air);
+            foreach (Rect word in before)
+                if (word.Overlaps(wide)) return false;
+            // (the labels' layout pads each by four pixels: closer than that, one of two would not be drawn)
+            Rect padded = Rect.MinMaxRect(box.xMin - 9, box.yMin - 9, box.xMax + 9, box.yMax + 9);
+            for (int i = 0; i < k; i++)
+                if (!tens[i].Hidden && new Rect(tenAt[i] - 0.5f * box.size, box.size).Overlaps(padded)) return false;
+            return true;
         }
 
         /// <summary>Which gaps a view counts in words: all of them, but not where the whole wheel is small on the screen.</summary>
@@ -239,7 +392,9 @@ namespace Why.Matter
                 End small = rank < ends.Length ? ends[rank] : null, large = rank + 1 < ends.Length ? ends[rank + 1] : null;
                 bool both = small != null && large != null && small.Here && large.Here && drawn < Most;
                 wedge.Alpha = Mathf.MoveTowards(wedge.Alpha, both ? 1 : 0, GraphTime.Delta * FadeSpeed);
-                wedge.There = there = small != null && large != null ? wedge.Alpha * Mathf.Min(small.Alpha, large.Alpha) : 0;
+                wedge.There = small != null && large != null ? wedge.Alpha * Mathf.Min(small.Alpha, large.Alpha) : 0;
+                // at a stop the other wedges go dim with their blades
+                there = wedge.There * Mathf.Lerp(1, Mathf.Lerp(0.22f, 1, SpaceStop.WedgeLight(rank)), SpaceStop.Shown);
                 wedge.Laid = there > 0.01f && drawn < Most && Lay(wedge, large, small);
                 if (!wedge.Laid) continue;
                 drawn++;
@@ -248,10 +403,13 @@ namespace Why.Matter
 
             under.Write();
             over.Write();
-            float beat = (float)(FlowClock.Seconds % CountSeconds);
+            // at a stop the light starts from the spot as one arrives, and each rib gets its "ten times" as it lights
+            float beat = SpaceStop.Rank < 0 ? (float)(FlowClock.Seconds % CountSeconds)
+                : SpaceStop.Since < 0 ? (float)CountSeconds - 0.1f : (float)(SpaceStop.Since % CountSeconds);
             glass.SetFloat(BeatId, beat);
             lines.SetFloat(BeatId, beat);
-            if (Say(ctx, ends, glare)) ctx.Labels.MarkDirty();
+            bool said = Say(ctx, ends, glare);
+            if (Tens(ctx) | said) ctx.Labels.MarkDirty();
             covers.Clear();
         }
 
@@ -497,7 +655,8 @@ namespace Why.Matter
             {
                 if (!end.Here) continue;
                 Vector2 middle = Screen(end.Centre, out float depth);
-                if (depth <= 0) continue;
+                // a body far off the screen and almost beside the eye looks as large as the whole picture: it is not in it
+                if (depth <= 0 || middle.x < -cam.pixelWidth || middle.x > 2 * cam.pixelWidth || middle.y < -cam.pixelHeight || middle.y > 2 * cam.pixelHeight) continue;
                 Vector2 half = default;
                 for (int i = 0; i < OutlinePoints; i += 2)
                 {
@@ -560,7 +719,8 @@ namespace Why.Matter
             before.Clear();
             after.Clear();
             foreach ((LabelSpec spec, Rect letters, float _) in shown)
-                if (spec.Priority > WordsPriority) before.Add(letters);
+                if (System.Array.IndexOf(tens, spec) >= 0) continue; // where they will stand, not where the last layout had them
+                else if (spec.Priority > WordsPriority) before.Add(letters);
                 else if (spec.Priority < WordsPriority) after.Add(letters);
 
             float ui = Mathf.Max(LabelSystem.UiScale, 0.1f);
@@ -610,7 +770,7 @@ namespace Why.Matter
             foreach (Wedge wedge in wedges)
             {
                 if (wedge == null) continue;
-                bool may = wedge.Laid && wedge.Said && wedge.There > 0.6f && wedge.Dark >= 0;
+                bool may = wedge.Laid && wedge.Said && wedge.There > 0.6f && wedge.Dark >= 0 && (SpaceStop.Rank < 0 || wedges[SpaceStop.Rank] == wedge);
                 Vector2 at = default;
                 bool found = may && Room(ctx.Labels, wedge, ui, out at);
                 LabelSpec label = wedge.Label;
@@ -673,12 +833,14 @@ namespace Why.Matter
             float gap = GapEm * WordsPx * ui, middle = Middle(wedge);
             float best = float.MaxValue;
             int chosen = -1;
+            // at a stop the count stands across the wedge from the ribs' "ten times"
+            int first = SpaceStop.Rank >= 0 && tenSide >= 0 ? 1 - tenSide : wedge.Dark;
             for (int n = 0; n < 2; n++)
             for (int far = 0; far < Farther.Length; far++)
             for (int k = 0; k <= AlongAt.Length; k++)
             {
-                int side = n == 0 ? wedge.Dark : 1 - wedge.Dark, key = 100 * side + 10 * far + k;
-                float cost = 100 * n + 8 * far + k - (key == wedge.Choice ? 12 : 0);
+                int side = n == 0 ? first : 1 - first, key = 100 * side + 10 * far + k;
+                float cost = 100 * n + 8 * far + k - (key == wedge.Choice && n == 0 ? 12 : 0);
                 if (cost >= best) continue;
                 float s = k == 0 ? middle : Mathf.Lerp(wedge.From, wedge.To, AlongAt[k - 1]);
                 Vector2 centre = Beside(wedge, side, s, half, gap + Farther[far] * px);

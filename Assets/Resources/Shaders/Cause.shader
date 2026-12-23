@@ -73,6 +73,7 @@ Shader "Why/Cause"
                 float2 scr = _ScreenParams.xy;
                 float unit = max(_CauseHead.w, 0.25);
                 OUT.color = IN.color;
+                OUT.color.a *= 1.0 - _WhyHush;   // at a stop among the sizes of space the line of time steps back
                 OUT.along = IN.b;
                 if (c.w < 1e-3)
                 {

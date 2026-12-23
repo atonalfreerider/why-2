@@ -162,6 +162,13 @@ namespace Why.UI
         /// <summary>The track's block, the full width of the canvas along its bottom edge.</summary>
         public RectTransform Rect { get; }
 
+        /// <summary>How far the track steps back (0 to 1): at a stop among the sizes of space its line keeps a sixth of its light and its
+        /// words go, until the pointer comes to it.</summary>
+        public float Hush { get; set; }
+
+        CanvasGroup drawnLight;
+        float hushed;
+
         /// <summary>The moment nearest the middle of the screen (0 the Big Bang .. 1 now), and how much of the line is on it.</summary>
         public float Centre { get; private set; } = 0.5f;
 
@@ -183,6 +190,7 @@ namespace Why.UI
             // the lines are redrawn while anything moves: on a canvas of their own, so the words are not laid out again with them
             RectTransform drawn = UiFactory.Rect(Rect, "Drawn").Fill();
             drawn.gameObject.AddComponent<Canvas>();
+            drawnLight = drawn.gameObject.AddComponent<CanvasGroup>();
             line = TrackMesh.Add(drawn, "Line", DrawLine);
             light = TrackMesh.Add(drawn, "Light", DrawLight);
 
@@ -437,9 +445,23 @@ namespace Why.UI
 
             foreach ((string scene, Word word) in scenes) Light(word, 1, hovering && over.Scene == scene ? 1 : 0, SceneColor, dt);
             TickMoment(dt);
+            StepBack(dt);
             if (lineDirty) line.SetVerticesDirty();
             lineDirty = false;
             light.SetVerticesDirty();
+        }
+
+        void StepBack(float dt)
+        {
+            float want = hovering || dragging ? 0 : Hush, now = Mathf.MoveTowards(hushed, want, dt * 4);
+            if (now == hushed && now <= 0) return;
+            hushed = now;
+            drawnLight.alpha = 1 - now * 5 / 6;
+            foreach (Word word in words)
+            {
+                word.Text.canvasRenderer.SetAlpha(1 - now);
+                word.Plate.canvasRenderer.SetAlpha(1 - now);
+            }
         }
 
         void Ease(ref float value, float want, float share)

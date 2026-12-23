@@ -390,6 +390,8 @@ namespace Why.Matter
             for (int rank = 0; rank < light.Length; rank++)
             {
                 float target = Mathf.Lerp(1, Mathf.Lerp(Bare, 1, rank < carried.Length ? carried[rank] : 0), any);
+                // at a stop only the two blades of its wedge are lit
+                target = Mathf.Lerp(target, SpaceStop.BladeLight(rank), SpaceStop.Shown);
                 float next = lit ? Mathf.MoveTowards(light[rank], target, GraphTime.Delta * LightSpeed) : target;
                 moved |= next != light[rank];
                 light[rank] = next;
@@ -505,6 +507,7 @@ namespace Why.Matter
             to = to + (Math.Min(to, half) - to) * warp.FadeAmount;
             float at = (float)(FlowClock.Seconds / RunSeconds % 1), way = (float)(to - from);
             float strength = GraphReveal.On ? 0 : Mathf.SmoothStep(0, 1, at / RunComes) * Mathf.SmoothStep(0, 1, (1 - at) / RunGoes) * Mathf.Lerp(1, QuietRun, quiet);
+            strength *= 1 - SpaceStop.Shown * 5 / 6; // the light that runs is time: it steps back with the line
             Vector4 run = new Vector4((float)(from + (to - from) * at), Mathf.Max(RunTail * way, 1e-3f), strength, Mathf.Max(RunHead * way, 1e-3f));
             shells.SetVector(RunId, run);
             rims.SetVector(RunId, run);

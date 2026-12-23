@@ -23,13 +23,13 @@ What the owner asked for, word for word, and what is allowed: [direction.md](dir
 
 Twenty minutes, in this order. **New since the morning** is marked with a star.
 
-1. ★ **Let the opening run**, or press any key to skip it. The red below is now a compressor wheel: every blade is a size of space, it peels off our own line and grows as it goes. Fly in with "Cosmos", "Stars" and "Early Earth" (**C** lists all ways to see) and look at the small fins between two blades: one for every ten times wider.
+1. ★ **Let the opening run**, or press any key to skip it. The red below is now a compressor wheel: every blade is a size of space, it peels off our own line and grows as it goes. Fly in with "Cosmos", "Stars" and "Early Earth" (**C** lists all ways to see). On one blade a small bright spot; from it a wedge opens to the next blade: that spot is this, enlarged. Each rib across the wedge is ten times wider.
 2. ★ Stay with **Life** and the people on the clock: all bodies, animals and heads are cut from flat facets now. Do you still see at once what each one is?
-3. Press **Tab**. This is the present: ★ the Tree, cut the same way. At the top the machines that think, under each thing what it needs, above all of them the golden ring of those who own it.
+3. Press **Tab**. This is the present: ★ the Tree, cut the same way. At the top the machines that think, under each thing what it needs, above all of them the golden ring of those who own it. ★ Behind it a dark wood: all the work that the Tree does not show.
 4. Press **1 to 5**: who does the work, who pays whom, who is hard to push out, who is seen, what may come. Click **NVIDIA**, then **TSMC**. On the card try "What if it stops?".
-5. ★ **Zoom into a person** (or "Place me"). The river of value runs through the head, and only through the head. Under "Future" roads leave the hands; the mind looks along one after the other, and a small walker tries it.
-6. ★ In the same place press **"With agents"**: splinters of the mind fly out, look for things, bargain with the splinters of others and come home. Paying they leave to the person: at one large payment firm fewer than one payment in 200 comes from a machine.
-7. ★ Press **Space** until "What next", first tab **"Next year"**: fifteen lines on three terraces, their forecast for 2027, and what the same rule said for every year since 1980. Pull the year back to 2008 or 2019 and see it miss. The other tabs are roads now too.
+5. ★ **Zoom into a person** (or "Place me"). The river of value runs through the head, and only through the head. What protects them they wear as armour on the forearm, one row for each year a rival would need. Look at **a founder** too: a wheel of a hundred blades, and the golden ones are his. Under "Future" a road leaves the hands; a small walker tries one way after the other.
+6. ★ In the same place press **"With agents"**: one splinter of the mind at a time flies out, looks for things, bargains with the splinter of another head and comes home. Paying they leave to the person: at one large payment firm fewer than one payment in 200 comes from a machine.
+7. ★ Press **Space** until "What next". From the Tree the crowns come loose and lie down as the strands of work. First tab **"Next year"**: fifteen lines on three terraces, a gate for what is expected of 2027, and the same for every year since 1980. Pull the year back to 2009 or 2021 and see it miss; one line says what nobody had foreseen. The other tabs are roads now too.
 8. Press **L** for the laws of survival, **W** for the pushes. Pull the year back to **1900** and let it run to today.
 9. **Space** once more, *Where*: the lands, as large as their power.
 10. **T** shows the steps a stranger is shown, **H** the help.
@@ -38,10 +38,12 @@ Twenty minutes, in this order. **New since the morning** is marked with a star.
 
 ### Known, no need to report
 
-- *Clock:* zoomed into Rome the key speaks of matter; some streams carry a name from a later time; nothing says which side of a stream is women and which is men; six portraits are cut at the head; the tour describes a few things that cannot be seen; space inside space is not clear while the picture rests.
+- *Clock:* zoomed into Rome the key speaks of matter; some streams carry a name from a later time; nothing says which side of a stream is women and which is men; six portraits are cut at the head; the tour describes a few things that cannot be seen; in "Early Earth" on a wide screen the village stands across the line of life.
 - *Famous lives* follow a typical curve for the age, not that person's own story.
 - *Map:* past years show the gates of today; a press on a person sometimes picks the neighbour. Upright, as on a phone, the map is small and picking a land loses the panel.
-- *Tree:* some steel collars beside the open rings are left over; upright, words overlap under "What may come?".
+- *Tree:* upright, the wood behind is a thicket; some steel collars beside the open rings are left over; upright, words overlap under "What may come?".
+- *A person:* the near hand's small slabs lie loose; helpers do not dim the Tree while they are out; the other head they bargain with can look like a chess piece; on a phone the child stands far off.
+- *What next:* on the way from "Next year" to another tab the edge glides a little to the left instead of standing still.
 - *Headset:* not tried on a device since the redesign.
 - *Voice:* none for the present yet. The tour's words are the recorded ones and no longer fit in five places.
 
@@ -148,7 +150,7 @@ Write down the first click, the first question, every place where somebody stops
 | Why things change, across matter, life and mind; rules that can lose | [THEORY-3.md](../theory/THEORY-3.md), as a page: [why/index.html](../theory/why/index.html) |
 | One year ahead: 46 old years forecast from older data, then 2027 | [YEAR.md](../theory/YEAR.md), [year/index.html](../theory/year/index.html), `Tools/frontier/predict/year/` |
 | What the forecasts can and cannot do | [PREDICTION.md](../frontier-review/PREDICTION.md) |
-| The language of forms: facets, blades, planks, where a river may run | [forms.md](forms.md), orders S1 to S10 |
+| The language of forms: facets, blades, planks, where a river may run | [forms.md](forms.md), orders S1 to S18; what strangers read in it: [1-theory.md](1-theory.md), part 6 |
 | Why the present looks as it does, and what was tried | [REVIEW.md](../frontier-review/REVIEW.md), [design/](design/) |
 | What is still wrong, part by part | [findings/](findings/) |
 | The eye of every session: check, build, pictures, test | `python3 Tools/look/look.py --help` |

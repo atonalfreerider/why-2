@@ -11,6 +11,6 @@ f film=12 cue=0.3:door=future cue=3.5:output=made-once
 #| 0.6 4.6 A teacher. All that their work is worth runs through one mind
 #| 5.8 13.4 Now this mind sends helpers out. They look for what is wanted, and come back with it
 #| 14.6 22.4 Half way they meet somebody else's helper, and bargain. The stronger one gets more
-#| 23.6 30.4 What they hardly do yet is pay: less than one order in 200 is placed by a machine
+#| 23.6 30.4 What they hardly do yet is pay: under 1 of 200 payments comes from a machine
 #| 31.8 39.4 They help to make more than ever. Few things are seen, most fall back into the dark
 #| 40.8 51.4 Do they lift a person? Nobody has followed a life yet. What moves the roads is what one makes with them

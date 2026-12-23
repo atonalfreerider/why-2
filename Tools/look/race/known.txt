@@ -71,8 +71,7 @@ STATIC Why.Frontier.ChainLeavesLayer.crowds
 STATIC Why.Frontier.FrontierLaw.<GroundEnd>k__BackingField
 STATIC Why.Frontier.FrontierSky.Bodies
 STATIC Why.Frontier.FrontierTiers.<Now>k__BackingField
-STATIC Why.Frontier.NextGpu.arms
-STATIC Why.Frontier.NextGpu.likes
+STATIC Why.Frontier.NextGpu.eachStrand
 STATIC Why.GraphStyle.handoffFadeStartArc
 STATIC Why.GraphWarp.solved
 STATIC Why.Highlighter.active

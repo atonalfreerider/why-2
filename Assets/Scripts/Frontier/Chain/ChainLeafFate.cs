@@ -219,7 +219,7 @@ namespace Why.Frontier
         {
             ChainNet.Node node = net.Nodes[i];
             if (node.Here || node.kind == "company") return false;
-            if (node.id == "farmers" || node.id == "shops" || node.id == "builders" || node.id == "hospitals" || node.id == "schools" || node.id == "banks") return true;
+            if (ChainWoodlandLayer.Everybody(node)) return true;
             bool before = false, after = false;
             for (int m = 0; m < net.Moments.Count; m++)
             {

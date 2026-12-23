@@ -81,6 +81,21 @@ namespace Why.Frontier
         /// <summary>The trades everybody knows, by their names on the Tree and in a sentence: those of them that have no crown in a year stand in its wood.</summary>
         static readonly (string id, string word)[] Known = { ("farmers", "farms"), ("shops", "shops"), ("builders", "builders"), ("hospitals", "hospitals"), ("schools", "schools"), ("banks", "banks") };
 
+        /// <summary>A crown is a trade's own by its id or by its name: "Supermarkets and food shops" are shops.</summary>
+        static bool Is(ChainNet.Node a, string id, string word)
+        {
+            if (a.id == id) return true;
+            string name = " " + a.name.ToLowerInvariant() + " ";
+            return name.Contains(" " + word + " ") || name.Contains(" " + id + " ");
+        }
+
+        internal static bool Everybody(ChainNet.Node a)
+        {
+            foreach ((string id, string word) in Known)
+                if (Is(a, id, word)) return true;
+            return false;
+        }
+
         Mesh mesh;
         Material paint;
         MeshRenderer wood;
@@ -157,8 +172,10 @@ namespace Why.Frontier
                 List<string> here = new List<string>();
                 foreach ((string id, string word) in Known)
                 {
-                    ChainNet.Node a = net.Of(id) is ChainNet.Node n ? net.Moments[m].Facts[n.Index] : null;
-                    if (here.Count < 3 && (a == null || ChainTreeLaw.Leaves(a) < 0.5)) here.Add(word);
+                    bool crowned = false;
+                    foreach (ChainNet.Node a in net.Moments[m].Facts)
+                        crowned |= a != null && ChainTreeLaw.Leaves(a) >= 0.5 && Is(a, id, word);
+                    if (here.Count < 3 && !crowned) here.Add(word);
                 }
 
                 who[m] = here.Count == 0 ? null : string.Join(", ", here) + " and more";

@@ -1,7 +1,8 @@
 // What is in the air over the tree: gold that rises from the crowns where money turns gold and runs along the ring to those who own,
 // loans and new shares that rain back, the threads by which someone who steers holds firms (ChainPlumesLayer.cs), and the white
 // vapour of being seen (ChainSeenLayer.cs). Everything is a short streak of light on a way that is worked out here, from the nodes'
-// table and the ring.
+// table and the ring; but the rising gold is cut: a splinter of two flat faces that points up, brighter the nearer it is to the ring,
+// so that a still picture says which way it goes.
 Shader "Why/ChVapour"
 {
     Properties
@@ -56,7 +57,7 @@ Shader "Why/ChVapour"
             struct Varyings
             {
                 float4 positionCS : SV_POSITION;
-                float4 on : TEXCOORD0;      // along the streak and across it, in sizes; its length; how far apart its dots stand (0: one stroke, below 0: a breath of mist)
+                float4 on : TEXCOORD0;      // along the streak and across it, in sizes; its length; 0: one stroke, below 0: a breath of mist, above 0: a splinter
                 nointerpolation half3 light : TEXCOORD1;
                 UNITY_VERTEX_OUTPUT_STEREO
             };
@@ -195,7 +196,8 @@ Shader "Why/ChVapour"
                 int code = (int)(v.at.x + 0.5), kind = code >> 2, corner = code & 3, whose = (int)(v.at.y + 0.5);
                 float2 c = float2(corner >> 1, corner & 1) * 2 - 1;   // tail or head, left or right
                 float3 own = v.more.xyz, colour = HA_FLAME, head = 0, tail = 0;
-                float light = v.more.w, u = v.at.z, thin = 0.0068, dots = 0, chance = frac(u * 1013.7);
+                float light = v.more.w, u = v.at.z, thin = 0.0068, dots = 0, chance = frac(u * 1013.7), rising = 0;
+                float3 ahead = 0;
                 if (kind == 0)
                 {
                     // whose grain it is: every golden leaf sends up as many
@@ -206,8 +208,12 @@ Shader "Why/ChVapour"
                     chance = frac(chance * 7919);
                     float q = HaWay(u, 10 + 5 * chance), left = n.made * n.paid;
                     head = tail = Rise(n, own, chance, q);
+                    ahead = Rise(n, own, chance, min(1, q + 0.02));
+                    // on the ring it is a grain again among the grains of the ring
+                    rising = 1 - smoothstep(HA_JOINS - 0.02, HA_JOINS + 0.16, q);
                     float up = saturate(q / HA_JOINS), on = saturate((q - HA_JOINS) / (1 - HA_JOINS));
-                    light *= smoothstep(0, 0.04, q) * (q < HA_JOINS ? 0.36 + 0.75 * pow(1 - up, 1.1) + 0.40 * smoothstep(0.7, 1, up) : lerp(0.76, 1.1, on) * smoothstep(1, 0.86, on)) * _HaAir.x;
+                    // faint where it leaves its crown, the brighter the nearer it comes to the ring
+                    light = (0.80 + 0.20 * light) * smoothstep(0, 0.06, q) * (q < HA_JOINS ? 0.22 + 1.05 * pow(up, 1.4) : lerp(1.27, 1.1, on) * smoothstep(1, 0.86, on)) * _HaAir.x;
                     // what is no longer earned does not rise; and in a year nobody looked up nothing arrives
                     light *= (frac(chance * 31) < left ? 1 : 0) * (1 - smoothstep(_HaAir2.x - 0.20, _HaAir2.x, q - 0.3 * smoothstep(0.75, 1, _HaAir2.x)));
                 }
@@ -294,6 +300,23 @@ Shader "Why/ChVapour"
                 float4 a = ChainClip(head, px), z = ChainClip(tail, back);
                 // but for the lights of the watched, beside which their own names stand
                 [branch] if (kind != 7) light *= Beside(a);
+                [branch] if (kind == 0)
+                {
+                    // a splinter: it points up, and leans a little the way it goes
+                    float further;
+                    float4 b = ChainClip(ahead, further);
+                    float2 going = (b.xy / b.w - a.xy / a.w) * _ScreenParams.xy, upward = float2(0, _ProjectionParams.x > 0 ? 1 : -1);
+                    float2 way = normalize(upward + 0.55 * float2(going.x / max(length(going), 1e-4), 0)), side = float2(way.y, -way.x) * upward.y;
+                    float one = max(1, min(_ScreenParams.x, _ScreenParams.y) / 1080), size = saturate((v.more.w - 0.5) / 1.1);
+                    float long_ = max(6.0 * one, 0.052 * px) * lerp(0.75, 1.30, size) * lerp(0.30, 1, rising);
+                    a.xy += (way * c.x * long_ + side * c.y * long_ * 0.46) * 2 / _ScreenParams.xy * a.w;
+                    light *= 0.62 * _ChShow.x;
+                    if (light > 0.002 && a.w > 0.01) o.positionCS = a;
+                    o.on = float4(c.x, c.y, 0, 1);
+                    o.light = colour * light * _Boost;
+                    return o;
+                }
+
                 float least = v.at.w * max(1, min(_ScreenParams.x, _ScreenParams.y) / 1080), size = v.at.w * thin * px;
                 light *= min(1, pow(abs(size / least), 1.2)) * _ChShow.x;
                 size = max(size, least);
@@ -313,6 +336,16 @@ Shader "Why/ChVapour"
 
             half4 Frag(Varyings i) : SV_Target
             {
+                [branch] if (i.on.w > 0.5)
+                {
+                    // cut as the head of an arrow: a long point above, two barbs below with a notch between them, and two flat faces, the
+                    // left one turned to the light (a drop, round below, would read as falling)
+                    float x = i.on.x, y = abs(i.on.y), inside = min(0.5 * (1 - x) - y, x + 0.45 + 0.55 * y);
+                    float there = saturate(inside / max(fwidth(inside), 1e-4) + 0.5);
+                    clip(there - 0.01);
+                    return half4(i.light * there * (i.on.y < 0 ? 1.0 : 0.48), 0);
+                }
+
                 float at = clamp(i.on.x, 0, i.on.z);
                 float2 d = float2(i.on.x - at, i.on.y);
                 float a = (exp(-2.6 * dot(d, d)) - 0.03) * (i.on.z > 0 ? lerp(0.25, 1, saturate(at / max(i.on.z, 1e-3))) : 1);

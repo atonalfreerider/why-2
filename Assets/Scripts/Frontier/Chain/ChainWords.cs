@@ -72,6 +72,12 @@ namespace Why.Frontier
                 return ChainRoot.Upright ? RoomTall : Room;
             }
 
+            // from one land to the world, or back, its first line says so for a moment
+            return ChainCrossing.Heading(OfTheYear());
+        }
+
+        static string OfTheYear()
+        {
             if (!ChainState.Net.Today)
             {
                 if (pastOf != ChainState.Net.Now) past = Past(ChainState.Net.Moments[pastOf = ChainState.Net.Now]);

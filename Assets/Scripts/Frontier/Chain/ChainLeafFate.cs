@@ -12,7 +12,7 @@ namespace Why.Frontier
     internal sealed class ChainLeafFate
     {
         /// <summary>The rows of _ChCount, as in WhyLeaf.hlsl.</summary>
-        const int Gone = 0, Falls = 2, Hang = 4, Heap = 5, Stopped = 6, Fill = 7, Fly = 8, Rows = 9;
+        const int Gone = 0, Falls = 2, Hang = 4, Heap = 5, Stopped = 6, Fill = 7, Fly = 8, Back = 9, Rows = 11;
 
         /// <summary>The leaves of a thing come loose in so many steps, each when it is its turn (ChTurn); between two of them the shader works it out.</summary>
         const int Steps = 32;
@@ -190,6 +190,8 @@ namespace Why.Frontier
                     if (rows[(Falls + k) * n + i].w >= 0) continue;
                     rows[(Gone + k) * n + i] = new Vector4(gpu.At[i].x, gpu.At[i].y, gpu.At[i].z, gpu.Reach[i]);
                     rows[(Falls + k) * n + i] = new Vector4(gpu.Tall[i], want, had, 0);
+                    // a crown that goes though its work is still done: a part of its leaves goes back into the wood (ChBack)
+                    rows[(Back + k) * n + i] = LivesOn(i) ? ChainWoodlandLayer.Into(gpu.At[i]) : Vector4.zero;
                     front[i] = want;
                 }
 
@@ -207,6 +209,26 @@ namespace Why.Frontier
             Turning = seen;
             if (!seen) Rest();
             dirty = true;
+        }
+
+        /// <summary>
+        /// A trade that is not drawn in the year shown, though its work was done then: one of those everybody knows, or one that was
+        /// counted before that year and after it, or, going on in time, is counted later. Not a firm: what goes of it is its own.
+        /// </summary>
+        bool LivesOn(int i)
+        {
+            ChainNet.Node node = net.Nodes[i];
+            if (node.Here || node.kind == "company") return false;
+            if (node.id == "farmers" || node.id == "shops" || node.id == "builders" || node.id == "hospitals" || node.id == "schools" || node.id == "banks") return true;
+            bool before = false, after = false;
+            for (int m = 0; m < net.Moments.Count; m++)
+            {
+                if (net.Moments[m].Facts[i] == null) continue;
+                if (m < net.Now) before = true;
+                else after = true;
+            }
+
+            return before && after;
         }
 
         /// <summary>Nobody looks: every leaf is where it belongs.</summary>

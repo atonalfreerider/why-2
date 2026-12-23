@@ -76,8 +76,9 @@ Shader "Why/ChLeaf"
                 float3 c = f.at;
                 ChainClip(c, px);
                 float down = saturate(f.loose * 1.02 - 0.02), air = f.loose > 0 ? 1 - smoothstep(0.92, 1, down) : 0;
-                // in the air one sees that it is a leaf, from however far
-                size *= 1 + 0.45 * air * smoothstep(6, 2, size * px);
+                // in the air one sees that it is a leaf, from however far; on its way into the wood too
+                float away = f.back > 0 ? sin(3.14159265 * min(f.back, 0.9)) : 0;
+                size *= 1 + 0.45 * max(air, away) * smoothstep(6, 2, size * px);
                 float near = max(smoothstep(1.2, 3.6, size * px), smoothstep(0, 0.06, down) * (f.loose > 0 ? 1 : 0)), grains = 1 - smoothstep(2, 4, size * px);
                 float3 eye = normalize(TransformWorldToObject(_WorldSpaceCameraPos) - c);
 
@@ -155,6 +156,10 @@ Shader "Why/ChLeaf"
                     strength = lerp(0.56 * tumble + 0.10 * f.year, (0.20 + 0.20 * own) * (0.55 + 0.75 * saturate(dot(normalize(f.bed), CH_LAMP))) * (1 + 0.8 * f.year), lies) * (root ? 0.5 : 1) * lerp(0.35, 1, _ChCrown.y);
                     col = lerp(col, dot(col, float3(0.30, 0.45, 0.25)) * float3(1.0, 0.86, 0.72) * 1.2, (0.50 - 0.30 * f.year) * lies);
                 }
+
+                // back in the wood it takes the wood's steel grey and goes out
+                col = lerp(col, dot(col, float3(0.30, 0.45, 0.25)) * float3(0.85, 0.95, 1.2), 0.75 * smoothstep(0.55, 1, f.back));
+                strength *= 1 - 0.75 * smoothstep(0.45, 1, f.back);
 
                 col = ChFaded(col, ChHue(light, reached));
                 o.colour.rgb = ChInk(col * ChKept(strength * light * ChAir(o.positionCS.w))) + 0.0016;

@@ -56,6 +56,7 @@ namespace Why.Frontier
         public override void Upload(GraphContext ctx)
         {
             ChainState.Reset(net);
+            ChainCrossing.Forget();
             ChainGpu.Now = null;
             now = null;
             if (net == null) return;
@@ -261,7 +262,10 @@ namespace Why.Frontier
         {
             int want = net.Nearest(FrontierState.Year);
             float dt = GraphTime.Delta;
-            if (want != net.Now)
+            // from one land to the world, and back, the new name is said before anything moves
+            if (!seen) ChainCrossing.Forget();
+            bool waits = seen && ChainCrossing.Waits(net, want, dt);
+            if (want != net.Now && !waits)
             {
                 if (seen && ChainShift.Holds(want)) return;
                 dried = seen ? Mathf.MoveTowards(dried, 1, dt / Dry) : 1;
@@ -386,6 +390,7 @@ namespace Why.Frontier
             ChainForm form = ChainForm.Now;
             bool on = ChainRoot.Shown > 0.002f && form != null;
             if (form != null && FrontierMode.Now == Mode.Why) Turn(on && came);
+            else ChainCrossing.Forget();
             if (!on)
             {
                 came = false;

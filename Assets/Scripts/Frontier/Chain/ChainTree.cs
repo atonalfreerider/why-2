@@ -300,7 +300,9 @@ namespace Why.Frontier
         }
 
         /// <summary>Of whom the Tree of the year speaks: from 2015 to today it changes from one land to the whole world, and that is said as large as the year.</summary>
-        internal static string Land => ChainState.Net == null ? "" : ChainState.Net.Today ? "The world" : ChainState.Net.Moments[ChainState.Net.Now].land == "USA" ? "United States" : ChainWords.Place(ChainState.Net);
+        internal static string Land => ChainCrossing.Name ?? Standing;
+
+        static string Standing => ChainState.Net == null ? "" : ChainState.Net.Today ? "The world" : ChainState.Net.Moments[ChainState.Net.Now].land == "USA" ? "United States" : ChainWords.Place(ChainState.Net);
 
         string light = "";
         int told = -1;

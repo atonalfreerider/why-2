@@ -401,7 +401,8 @@ namespace Why.Frontier
             bool stands = playing && ChainLawStage.Play != null && ChainLawStage.Shown > 0.3f;
             if (stale || ChainState.Picked != leadsFrom) From(ChainState.Picked);
             bool leaves = ChainScene.Resting || ChainScene.Now == Scene.None && ChainState.Net.Today && leadsFrom != null && !ReferenceEquals(enter.Text.text, All);
-            doorFade.Show(here && leaves && !FrontierWalk.Running && !FrontierState.Placing && !ChainGuide.Running && !ChainRing.Near && ChainRoot.Shown > 0.97f);
+            // (on a wide screen the line under the land's name has this place while a new land is being said)
+            doorFade.Show(here && leaves && !(ChainCrossing.On && !ScreenLayout.IsPortrait) && !FrontierWalk.Running && !FrontierState.Placing && !ChainGuide.Running && !ChainRing.Near && ChainRoot.Shown > 0.97f);
             // what was said of the last law, or of the tree, goes before anything is said of the next one
             bool turns = playing && laidFor >= 0 && laidFor != ChainLaws.Now && (headFade.Alpha > 0 || treeFade.Alpha > 0);
             headFade.Speed = treeFade.Speed = turns ? 10 : 3;

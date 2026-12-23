@@ -58,7 +58,7 @@ Shader "Why/ChStalk"
                 float4 leaves = ChainLeaves(i);
                 float3 luck = ChLuck(v.rank.z);
                 ChFate f = ChFateOf(i, n, v.of.y, v.at, way, v.rank.z, luck, leaf, leaves.w > 0.5);
-                float there = f.loose > 0 ? 0 : f.whole * ChGrown(n.level) * near * smoothstep(0.9, 1, ChainSure(i, v.rank.y, leaves));
+                float there = f.loose > 0 || f.back > 0 ? 0 : f.whole * ChGrown(n.level) * near * smoothstep(0.9, 1, ChainSure(i, v.rank.y, leaves));
                 if (there <= 0.02) return o;
                 float size = leaf * 1.02 * sqrt(f.whole * _ChCrown.x), wind = ChWind(f.at), turn = ChSway(luck.x, floor(4 + 5 * luck.y)) * wind;
                 float3 eye = normalize(TransformWorldToObject(_WorldSpaceCameraPos) - f.at), a, b, look;

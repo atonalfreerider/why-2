@@ -75,7 +75,11 @@ namespace Why.Frontier
         // of each year: how many leaves each crown has, what part of all work is missing, and of what the drawn work is made
         float[][] leaves;
         int[] share;
+        string[] who;
         Vector3 works;
+
+        /// <summary>The trades everybody knows, by their names on the Tree and in a sentence: those of them that have no crown in a year stand in its wood.</summary>
+        static readonly (string id, string word)[] Known = { ("farmers", "farms"), ("shops", "shops"), ("builders", "builders"), ("hospitals", "hospitals"), ("schools", "schools"), ("banks", "banks") };
 
         Mesh mesh;
         Material paint;
@@ -94,6 +98,41 @@ namespace Why.Frontier
         /// <summary>The name is pointed at: the line at the foot says what the wood is.</summary>
         bool Pointed => labels != null && labels.Hovered == label && !label.Hidden;
 
+        static ChainWoodlandLayer standing;
+
+        /// <summary>
+        /// The crown of the wood, of the year shown, into which what was drawn at a place of the Tree goes back: a point before it, and
+        /// half its breadth (w). The nearest one as the eye sees them, rather one above, so that one sees them go up and back while the
+        /// others fall; w 0: there is no wood.
+        /// </summary>
+        internal static Vector4 Into(Vector3 from)
+        {
+            ChainWoodlandLayer w = standing;
+            if (w == null || w.wood == null || ChainTree.Whole == null) return Vector4.zero;
+            bool upright = ChainRoot.Upright;
+            float ground = ChainForm.Now.Ground, leaf = ChainTree.Whole.Leaf, nearest = float.MaxValue;
+            Vector3 eye = ChainRoot.EyeOf(ChainRoot.Opening());
+            Vector4 into = Vector4.zero;
+            for (int k = 0; k < Crowns; k++)
+            {
+                float n = w.leaves[w.net.Now][k];
+                if (n <= 1) continue;
+                ChainTreeLaw.Pad(leaf, n, Largest, 0, out float wide, out float high);
+                Vector3 spot = (upright ? Tall : Wide)[k];
+                float tall = Mathf.Sqrt(wide * high) * Higher[Kind[k]], broad = Mathf.Sqrt(wide * high) * Broader[Kind[k]];
+                Vector2 seen = new Vector2(spot.x, Mathf.Max(spot.y, ground + (upright ? 0.80f : 0.42f) + tall));
+                float off = (seen - (Vector2)from - new Vector2(0, 1.2f)).sqrMagnitude;
+                if (off >= nearest) continue;
+                nearest = off;
+                float far = (spot.z - eye.z) / -eye.z;
+                Vector3 centre = eye + far * (new Vector3(seen.x, seen.y, 0) - eye);
+                // before its front, or one would not see it arrive
+                into = new Vector4(centre.x, centre.y, centre.z - broad * far, broad * far);
+            }
+
+            return into;
+        }
+
         public override void Prepare(GraphContext ctx)
         {
             net = ctx.Shared<ChainNet>(ChainNet.SharedKey);
@@ -101,6 +140,7 @@ namespace Why.Frontier
             double all = net.Moments[net.Moments.Count - 1].gdp;
             leaves = new float[net.Moments.Count][];
             share = new int[net.Moments.Count];
+            who = new string[net.Moments.Count];
             double[] of = new double[3];
             for (int m = 0; m < net.Moments.Count; m++)
             {
@@ -114,6 +154,14 @@ namespace Why.Frontier
                 }
 
                 // a leaf of a year is as large a part of all that was made then as one of today, so what is missing is counted in the same leaves
+                List<string> here = new List<string>();
+                foreach ((string id, string word) in Known)
+                {
+                    ChainNet.Node a = net.Of(id) is ChainNet.Node n ? net.Moments[m].Facts[n.Index] : null;
+                    if (here.Count < 3 && (a == null || ChainTreeLaw.Leaves(a) < 0.5)) here.Add(word);
+                }
+
+                who[m] = here.Count == 0 ? null : string.Join(", ", here) + " and more";
                 double missing = Math.Max(0, all - drawn);
                 share[m] = (int)Math.Round(100 * missing / all);
                 int crowns = Mathf.Clamp(Mathf.RoundToInt((float)missing / Each), Fewest, Crowns);
@@ -148,6 +196,7 @@ namespace Why.Frontier
 
             for (int k = 0; k < Crowns; k++) from[k] = to[k] = shown[k] = leaves[net.Now][k];
             ChainState.Turned += Turn;
+            standing = this;
         }
 
         /// <summary>
@@ -290,7 +339,8 @@ namespace Why.Frontier
             {
                 said = net.Now;
                 string all = net.Today ? "All other work in the world" : "All other work";
-                labels.SetText(label, $"{all}:\n\u2248 {share[net.Now]} of 100 dollars");
+                string sum = $"{all}:\n\u2248 {share[net.Now]} of 100 dollars";
+                labels.SetText(label, who[net.Now] == null ? sum : $"{sum}\n<size=88%>{who[net.Now]}</size>");
                 labels.MarkDirty();
             }
 
@@ -494,6 +544,7 @@ namespace Why.Frontier
         void OnDestroy()
         {
             ChainState.Turned -= Turn;
+            if (standing == this) standing = null;
             if (mesh) Destroy(mesh);
             if (paint) Destroy(paint);
         }

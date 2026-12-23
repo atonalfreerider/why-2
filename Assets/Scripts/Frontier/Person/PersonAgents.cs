@@ -1448,6 +1448,11 @@ namespace Why.Frontier
 
         const string Small = "\n<size=84%><color=#B8C4E0>";
 
+        /// <summary>The name of them all with what they are under it; put together once.</summary>
+        string Them => them ??= data.helpers + Small + data.helpersAre + "</size>";
+
+        string them;
+
         /// <summary>A place so many units of the interface over another on the picture.</summary>
         static Vector3 Above(Vector3 at, float units)
         {
@@ -1475,7 +1480,7 @@ namespace Why.Frontier
                 }
             }
 
-            Put(pointed, which >= 0, data.helpers + Small + data.helpersAre + "</size>", which >= 0 ? Above(drawnAt[which], 48) : default, Vector2.zero);
+            Put(pointed, which >= 0, Them, which >= 0 ? Above(drawnAt[which], 48) : default, Vector2.zero);
         }
 
         /// <summary>Half the length of the one that is out, where it is seen, in units of the interface.</summary>
@@ -1566,7 +1571,7 @@ namespace Why.Frontier
                 return;
             }
 
-            string text = data.helpers + Small + data.helpersAre + "</size>";
+            string text = Them;
             float size = helpers.SizePx, wide = PersonWords.Broad(text, size) + 8, deep = 2.4f * size;
             Vector2 low = new Vector2(1e5f, 1e5f), most = new Vector2(-1e5f, -1e5f);
             for (int k = 0; k < many; k++)

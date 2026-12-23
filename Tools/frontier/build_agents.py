@@ -42,9 +42,23 @@ OTHER = {
 }
 
 
+# the names of what is seen: no number in any, so no source of its own
+NAMES = {"helpers": "Helpers", "helpersAre": "programs that work for them", "other": "somebody else", "together": "What they make together"}
+WEB = os.path.join(ROOT, "Assets", "Resources", "Data", "frontier", "web.json")
+
+
+def made():
+    """The thing made once, in the words the network of work calls this output by."""
+    name = next(o["name"] for o in json.load(open(WEB, encoding="utf-8"))["outputs"] if o["id"] == "made-once")
+    assert "made once and sold many times" in name and "(an app, a book, a song)" in name, "made-once is called otherwise now: " + name
+    return {"madeOne": "one app, book or song", "madeMany": "sold many times"}
+
+
 def main():
     data = {"asOf": "2026-12-22", "carries": CARRIES, "carried": "agents can carry this",
             "words": [dict(id=i, says=s, card=c, source=u) for i, s, c, u in WORDS]}
+    data.update(NAMES)
+    data.update(made())
     for k, (s, c, u) in OTHER.items():
         data[k] = {"id": k, "says": s, "card": c, "source": u}
     for w in data["words"] + [data["life"], data["seen"]]:

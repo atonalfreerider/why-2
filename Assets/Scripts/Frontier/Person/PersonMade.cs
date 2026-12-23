@@ -20,6 +20,13 @@ namespace Why.Frontier
         /// <summary>How long the old edge stays, seconds.</summary>
         const float Edge = 3.0f;
 
+        /// <summary>For whoever names it (PersonAgents): the thing stands by the hand, how far it has left it, and a place on the way of its copies.</summary>
+        internal static bool Stands, Copied;
+
+        internal static Vector3 At, CopyAt;
+
+        internal static float Grown;
+
         /// <summary>The output that was switched on, and of 100 who keep twice as much after ten years, with it and without; -1: not worked out.</summary>
         static int added = -1, with_ = -1, without = -1, saidWith, saidWithout;
 
@@ -84,6 +91,7 @@ namespace Why.Frontier
         {
             this.rates = rates;
             added = with_ = without = -1;
+            Stands = Copied = false;
             said = null;
             Stone();
             int[] solid = new int[Facets * 3], lines = new int[Lines * 6];
@@ -165,6 +173,8 @@ namespace Why.Frontier
             if (edged >= 0) edged += dt;
             if (edged > Edge) edged = -1;
             float line = edged < 0 || !alone ? 0 : PersonRoot.Door(Lens.Future) * Mathf.Clamp01(edged / 0.2f) * Mathf.Clamp01((Edge - edged) / 0.5f);
+            Stands = stands;
+            if (!stands) Copied = false;
             bool any = stands || line > 0.01f;
             if (go.activeSelf != any) go.SetActive(any);
             if (!any) return;
@@ -189,22 +199,28 @@ namespace Why.Frontier
             Vector3 at = Vector3.Lerp(hand + new Vector3(0, 0.05f, 0), stand, out_) + new Vector3(0, 0.08f * Mathf.Sin(Mathf.PI * out_), 0);
             // lit from within, or a grey thing by a hand would be a stone
             Color white = Color.Lerp(GraphStyle.Humans, Color.white, 0.35f) * 1.35f;
+            At = at;
+            Grown = out_;
+            // the first copy has to be well away before the copies are named
+            Copied = since > Leaves + 0.3f * Way;
             Body(0, at, Half * (0.35f + 0.65f * out_), turn, white, door);
             cast.Light(PersonGlow.Shine, at, 0.26f, GraphStyle.Humans, 0.16f * door * out_, -0.1f);
             Vector3 head = o.Head;
+            Vector3 River(float u)
+            {
+                PersonRiverLayer.Way(u, head.x, 0, out Vector3 p, out _, out _, out _);
+                p.z += head.z * (1 - Mathf.Clamp01((u - 2.6f) / 8));
+                p.y += 0.20f;
+                return p;
+            }
+
+            CopyAt = River(3.6f);
             for (int k = 0; k < Copies; k++)
             {
                 float t = since - Leaves - Apart * k;
                 if (t < 0) continue;
                 t = Mathf.Repeat(t, Way) / Way;
                 Vector3 where;
-                Vector3 River(float u)
-                {
-                    PersonRiverLayer.Way(u, head.x, 0, out Vector3 p, out _, out _, out _);
-                    p.z += head.z * (1 - Mathf.Clamp01((u - 2.6f) / 8));
-                    p.y += 0.20f;
-                    return p;
-                }
 
                 if (t < 0.22f)
                 {

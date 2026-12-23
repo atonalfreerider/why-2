@@ -3,19 +3,21 @@ using System.Collections.Generic;
 using Newtonsoft.Json;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 
 namespace Why.Frontier
 {
     /// <summary>
     /// The agents of one person's mind (<see cref="PersonState.Agents"/>): small splinters of the stone in the head, cut from fourteen facets, that
-    /// run errands and deal with each other; they are not people. They come loose one after the other and sit round the head like birds; one at a
-    /// time flies, twice as large, while the rest of the picture goes down to a third, and when it is home the picture returns:
-    /// one flies up the river to the leaves of the Tree this work deals with and comes back with a thread of light; one meets the paler splinter
-    /// of somebody else half way, they circle in steps, flashes go to and fro, and then it waits at the palm until the hand's light answers (a
-    /// payment stays with the person); one lays facets on the way from the hands to what is put out, and while posts are made it flies on to where
-    /// the seen are and mostly falls back dark. What is said of them stands in Data/frontier/agents.json (Tools/frontier/build_agents.py), one
-    /// sentence at a time, at the splinter that does it; a press on it says where it comes from. PnAgent.shader draws all of it from two meshes.
+    /// run errands and deal with each other; they are not people, and a name over them says so: helpers, programs that work for them. They come
+    /// loose one after the other and sit round the head like birds; one at a time flies, four times as large, while the rest of the picture goes
+    /// down to a third, and when it is home the picture returns: one flies up the river to the crown of the Tree this work hangs on, which lights,
+    /// and brings home a small piece of the same shape and colours; one meets the splinter of somebody else half way, they circle in steps and
+    /// flashes go to and fro; one stops before the open hand with what it has found, and only when light has run from the head down the arm into the
+    /// hand does it go on (a payment stays with the person); one brings a slice for the ball they make together, and a whole ball leaves the hand.
+    /// What is said of them stands in Data/frontier/agents.json (Tools/frontier/build_agents.py), one sentence at a time, beside the splinter that
+    /// does it; a press on it says where it comes from. PnAgent.shader draws all of it from two meshes.
     /// </summary>
     public sealed class PersonAgents : GraphLayer
     {
@@ -38,6 +40,9 @@ namespace Why.Frontier
             public string carried;
             public Said[] words;
             public Said life, seen;
+
+            /// <summary>Names: of the splinters, of whoever they deal with, of the ball they make, and of the thing made once and its copies.</summary>
+            public string helpers, helpersAre, other, together, madeOne, madeMany;
         }
 
         Words data;
@@ -48,13 +53,21 @@ namespace Why.Frontier
         /// <summary>Before the first sets out, and how long the picture stands as it was between two errands, seconds.</summary>
         const float Begins = 1.8f, Rests = 2.6f;
 
-        /// <summary>The thing in the hand has so many facets at first; each errand of a maker lays one more.</summary>
-        const int Laid = 10;
+        /// <summary>The ball they make together has so many slices, each of four facets.</summary>
+        const int Slices = 6;
 
-        /// <summary>Which one is out (-1: none yet), how far into its errand it is (above 1: home, and the picture has returned), and which time it is its turn.</summary>
-        int out_ = -1, rounds, makes;
+        /// <summary>Which splinter is out (-1: none yet), on which kind of errand, how far into it it is (above 1: home, and the picture has returned), and which time.</summary>
+        int out_ = -1, kind_, rounds;
 
         float way_;
+
+        /// <summary>Which errand this is, counted through; how many slices have been brought to the ball, and at which errand the last one was.</summary>
+        int errand_ = -1, brought, broughtAt = -1;
+
+        /// <summary>The errand a shot list asked for (-1: they take turns), and when on their own clock it began.</summary>
+        int ordered = -1;
+
+        float orderedAt = -1;
 
         /// <summary>Whether agents can do a good part of the work of this output (judged).</summary>
         public static bool Carries(string output) => Now != null && Array.IndexOf(Now.data.carries, output) >= 0;
@@ -72,10 +85,12 @@ namespace Why.Frontier
             }
         }
 
-        /// <summary>The kinds of errand, and how long one round of each takes, seconds.</summary>
-        const int Find = 0, Bargain = 1, Make = 2, Kinds = 3, Most = 6;
+        /// <summary>The kinds of errand, in the order of their sentences, and how long one round of each takes, seconds.</summary>
+        const int Find = 0, Bargain = 1, Pay = 2, Make = 3, Kinds = 4, Most = 6;
 
-        static readonly float[] period = { 8.4f, 7.6f, 6.6f };
+        static readonly float[] period = { 8.4f, 7.6f, 8.8f, 7.4f };
+
+        static readonly string[] errands = { "find", "bargain", "pay", "make" };
 
         /// <summary>A round with posts in it goes on to the sky of the seen.</summary>
         const float PostPeriod = 8.8f;
@@ -88,11 +103,11 @@ namespace Why.Frontier
         };
 
         /// <summary>On a screen held upright they rest higher and further out, over the dark, not in the river.</summary>
-        static readonly Vector3[] tallHomes = { new Vector3(-0.52f, 0.50f, 0), new Vector3(-0.20f, 0.76f, 0), new Vector3(0.24f, 0.90f, 0) };
+        static readonly Vector3[] tallHomes = { new Vector3(-0.52f, 0.50f, 0), new Vector3(-0.20f, 0.76f, 0), new Vector3(0.24f, 0.90f, 0), new Vector3(-0.62f, 0.22f, 0) };
 
         // ---- the meshes: facets that write depth, and light (threads and soft shines) that is added
 
-        const int Facets = 1100, Lights = 1400;
+        const int Facets = 1300, Lights = 1700;
 
         Mesh mesh;
         GameObject go;
@@ -104,8 +119,23 @@ namespace Why.Frontier
         // ---- where things are in this frame, metres of the stage
 
         Vector3 head, mind, right, up, toEye;
-        readonly Vector3[] palm = new Vector3[2], leaf = new Vector3[4], meet = new Vector3[2], far = new Vector3[2], post = new Vector3[16];
-        readonly float[] leafWide = new float[4];
+        readonly Vector3[] palm = new Vector3[2], post = new Vector3[16];
+
+        /// <summary>Where they meet the other one's, the other head, and the crown of the Tree that a finder goes to.</summary>
+        Vector3 meet, far, crown;
+
+        float crownWide;
+
+        /// <summary>The colours of that crown, as shares of matter, life and knowledge.</summary>
+        float[] crownTiers = { 0, 0, 1 };
+
+        /// <summary>The joints the light of a payment runs along: head, nape, shoulder, elbow, wrist, palm.</summary>
+        readonly Vector3[] arm = new Vector3[6];
+
+        /// <summary>Where each splinter was drawn in this frame, and how large, for a finger that points at one.</summary>
+        readonly Vector3[] drawnAt = new Vector3[Most];
+
+        readonly bool[] drawn_ = new bool[Most];
         int posts;
         readonly int[] made = new int[16];
         bool posting, asleep;
@@ -123,14 +153,19 @@ namespace Why.Frontier
 
         // ---- the words
 
-        LabelSpec say, card, life, seen;
-        readonly Stand saidAt = new Stand(), cardAt = new Stand(), lifeAt = new Stand(), seenAt = new Stand();
+        LabelSpec say, card, life, seen, helpers, pointed, other, together, madeOne, madeMany;
+        readonly Stand saidAt = new Stand(), cardAt = new Stand(), lifeAt = new Stand(), seenAt = new Stand(), helpersAt = new Stand();
+
+        /// <summary>Where the sentence stands from what it follows, in units of the interface; chosen once for each errand.</summary>
+        Vector2 aside, followed;
+
+        int asideOf = -1;
         readonly List<LabelSpec> all = new List<LabelSpec>();
         readonly List<float> sizes = new List<float>();
         LabelSystem labels;
         float larger = 1;
         bool dirty, shown;
-        int word, pinned = -1, carded;
+        int word, carded;
         float wordFor = -1;
         static readonly Color Bright = new Color(0.94f, 0.96f, 1f), Quiet = new Color(0.72f, 0.77f, 0.88f);
 
@@ -148,11 +183,15 @@ namespace Why.Frontier
             larger = 1;
             there = clock = much = 0;
             word = carded = 0;
-            pinned = -1;
             wordFor = -1;
             shown = false;
             Dims = 1;
             out_ = -1;
+            errand_ = broughtAt = -1;
+            brought = 0;
+            ordered = -1;
+            orderedAt = -1;
+            asideOf = -1;
             facetsWere = lightsWere = 0;
             if (PersonRoot.Stage == null || data == null) return;
 
@@ -202,10 +241,16 @@ namespace Why.Frontier
             card = Add(14, 9.5f, TextAlignmentOptions.Center, Quiet, () => carded = 0);
             life = Add(16, 7.5f, TextAlignmentOptions.Center, Bright, () => carded = carded == 2 ? 0 : 2);
             seen = Add(17, 7.5f, TextAlignmentOptions.Center, Bright, () => carded = carded == 3 ? 0 : 3);
+            helpers = Add(17, 8.2f, TextAlignmentOptions.Center, Bright, null);
+            pointed = Add(17, 8.8f, TextAlignmentOptions.Center, Bright, null);
+            other = Add(15, 8.0f, TextAlignmentOptions.Center, Quiet, null);
+            together = Add(15, 8.1f, TextAlignmentOptions.Center, Bright, null);
+            madeOne = Add(16, 8.3f, TextAlignmentOptions.Center, Bright, null);
+            madeMany = Add(15, 8.0f, TextAlignmentOptions.Center, Quiet, null);
             labels.Replace(this, all);
             Now = this;
             FrontierShots.Setting("agents", v => PersonState.SetAgents(v != "0"));
-            FrontierShots.Setting("agentword", v => pinned = int.TryParse(v, out int n) ? n - 1 : -1);
+            FrontierShots.Setting("errand", Order_);
             FrontierShots.Setting("agentcard", v => carded = int.TryParse(v, out int n) ? n : 0);
         }
 
@@ -218,7 +263,43 @@ namespace Why.Frontier
         }
 
         /// <summary>One of the words of the agents: what lies behind it gives less light.</summary>
-        internal static bool Says(LabelSpec s) => Now != null && Now.shown && Now.all.Contains(s);
+        internal static bool Says(LabelSpec s) => Now != null && !s.Hidden && Now.all.Contains(s);
+
+        /// <summary>Starts one errand at once, and only that one until another is ordered; anything else lets them take turns again.</summary>
+        void Order_(string v)
+        {
+            ordered = Array.IndexOf(errands, v);
+            orderedAt = -1;
+            if (ordered >= 0) PersonState.SetAgents(true);
+        }
+
+        /// <summary>The names of what is not a helper stand where no helper is out: the thing made once, where it leaves the hand, and its copies.</summary>
+        void NameMade(bool stage)
+        {
+            bool stands = stage && PersonMade.Stands && !PersonState.Choosing && PersonRoot.Since > 1;
+            Beneath(madeOne, stands && PersonMade.Grown > 0.9f, data.madeOne, PersonMade.At, 0.13f);
+            bool copies = stands && PersonMade.Copied;
+            Put(madeMany, copies, data.madeMany, copies ? Above(PersonMade.CopyAt, 46) : default, Vector2.zero);
+        }
+
+        /// <summary>A name by what it names: beside it where the screen is wide, under it where it is upright; so far from its middle, metres.</summary>
+        void Beneath(LabelSpec s, bool on, string text, Vector3 of, float reach)
+        {
+            if (!on)
+            {
+                Put(s, false, null, default, Vector2.zero);
+                return;
+            }
+
+            float size = s.SizePx, wide = PersonWords.Broad(text, size), out_ = reach * PersonRoot.PixelsPerMetre(of) / LabelSystem.UiScale;
+            Vector2 p = PersonRoot.Seen(of);
+            Vector2 at = PersonRoot.Upright ? new Vector2(p.x, p.y + out_ + 1.2f * size) : new Vector2(p.x + out_ + 0.5f * wide + 22, p.y);
+            at.x = Mathf.Clamp(at.x, 0.5f * wide + 16, Mathf.Max(0.5f * wide + 16, PersonRoot.Width - 0.5f * wide - 16));
+            Put(s, true, text, PersonRoot.Spot(at.x, at.y), Vector2.zero);
+        }
+
+        /// <summary>A name that gets a free place when the picture is at rest, and keeps it.</summary>
+        void Name(LabelSpec s, Stand at, bool on, string text, Vector2 want) => Say(s, at, on, text, want, FrontierState.Lens);
 
         // ---------------------------------------------------------------- every frame
 
@@ -249,25 +330,42 @@ namespace Why.Frontier
                 if (shown)
                 {
                     shown = false;
-                    foreach (LabelSpec l in all) l.Hidden = true;
+                    foreach (LabelSpec l in all)
+                    {
+                        if (l != madeOne && l != madeMany) l.Hidden = true;
+                    }
+
                     labels.MarkDirty();
                 }
 
+                dirty = false;
+                if (stage)
+                {
+                    many = PersonRoot.Phone || PersonRoot.Upright ? Kinds : Most;
+                    out_ = -1;
+                    Around(cast, s, rig);
+                    Settle(dt);
+                }
+
+                NameMade(stage);
+                if (dirty) labels.MarkDirty();
                 return;
             }
 
             if (!go.activeSelf) go.SetActive(true);
             if (!PersonState.Choosing && PersonRoot.Since > 3.4f) clock += dt;
             many = PersonRoot.Phone || PersonRoot.Upright ? Kinds : Most;
+            Turns();
             Around(cast, s, rig);
 
             facets = lights = 0;
-            Turns();
+            Array.Clear(drawn_, 0, drawn_.Length);
             Lens door = FrontierState.Lens;
             // only at People: at the other doors the river and the roads are what is looked at
-            bool flies = out_ >= 0 && way_ < (out_ % Kinds == Find ? 1.26f : 0.98f) && much > 0.6f && PersonRoot.Door(Lens.Money) < 0.5f && door != Lens.Attention && door != Lens.Power && PersonRoot.Door(Lens.Future) < 0.5f && !PersonState.Choosing;
+            bool flies = out_ >= 0 && way_ < (kind_ == Find ? 1.26f : 0.98f) && much > 0.6f && PersonRoot.Door(Lens.Money) < 0.5f && door != Lens.Attention && door != Lens.Power && PersonRoot.Door(Lens.Future) < 0.5f && !PersonState.Choosing;
             Dims = Mathf.MoveTowards(Dims, flies ? 0.34f : 1, dt * 1.5f);
             for (int k = 0; k < many; k++) Errand(k, cast);
+            Goal();
             InHand();
             Brought();
             if (on) Beside(s);
@@ -310,14 +408,22 @@ namespace Why.Frontier
             least = Mathf.Min(upright ? 74 : 46, 0.11f * tallAs);
             above = PersonRoot.Door(Lens.Attention);
 
-            Leaves();
+            Crown();
 
             // half way to whoever they deal with: up and to the left of the head, where the dark is; the other one comes from the far side of it
-            Vector3 m = head + (PersonRoot.Upright ? new Vector3(-0.50f, 0.56f, 0) : new Vector3(-0.98f, 0.46f, 0));
-            meet[0] = meet[1] = Inside(m, 330);
+            Vector3 m = head + (PersonRoot.Upright ? new Vector3(-0.50f, 0.56f, 0) : new Vector3(-0.86f, 0.46f, 0));
+            meet = Inside(m, upright ? 170 : 360);
+            // and under the heading, however near one has come
+            Vector2 seenM = PersonRoot.Seen(meet);
+            float lowest = upright ? PersonWords.Head + 130 : 250;
+            if (seenM.y < lowest) meet = PersonRoot.Spot(seenM.x, lowest);
             // the other one comes out of another head at the edge of the picture: nobody's name, two minds and two helpers
-            Vector2 seenMeet = PersonRoot.Seen(meet[0]);
-            far[0] = far[1] = PersonRoot.Spot(upright ? 96 : 128, seenMeet.y - (upright ? 100 : 20));
+            Vector2 seenMeet = PersonRoot.Seen(meet);
+            far = PersonRoot.Spot(upright ? 110 : 140, seenMeet.y - (upright ? 120 : 20));
+            int side = pays;
+            PersonJoint[] joints = side == 0 ? leftArm : rightArm;
+            for (int i = 0; i < arm.Length; i++) arm[i] = o.Body.At(joints[i]);
+            arm[arm.Length - 1] = palm[side];
 
             posts = 0;
             posting = false;
@@ -331,6 +437,9 @@ namespace Why.Frontier
             }
         }
 
+        static readonly PersonJoint[] leftArm = { PersonJoint.Head, PersonJoint.Nape, PersonJoint.LeftShoulder, PersonJoint.LeftElbow, PersonJoint.LeftWrist, PersonJoint.LeftPalm };
+        static readonly PersonJoint[] rightArm = { PersonJoint.Head, PersonJoint.Nape, PersonJoint.RightShoulder, PersonJoint.RightElbow, PersonJoint.RightWrist, PersonJoint.RightPalm };
+
         /// <summary>A place that is seen at least so many units of the interface inside the picture.</summary>
         static Vector3 Inside(Vector3 at, float keep)
         {
@@ -339,42 +448,20 @@ namespace Why.Frontier
             return Mathf.Abs(x - p.x) < 0.5f ? at : PersonRoot.Spot(x, p.y);
         }
 
-        /// <summary>The leaves that are touched: on the crown this work hangs on, and on the places it reaches, as far as those are seen.</summary>
-        void Leaves()
+        /// <summary>The crown of the Tree this work hangs on: its middle, how wide it is and what it is made of.</summary>
+        void Crown()
         {
-            int n = 0;
-            PersonFieldLayer field = PersonFieldLayer.Now;
             ChainNet.Node own = PersonRoot.Crown();
-            for (int k = -1; k < 3 && n < 4 && ChainGpu.Now != null; k++)
+            if (own == null || ChainGpu.Now == null)
             {
-                ChainNet.Node at = k < 0 ? own : field?.Place(k);
-                if (at == null || k >= 0 && at == own) continue;
-                Vector3 middle = PersonRoot.OnStage(ChainGpu.Now.At[at.Index]);
-                Vector2 p = PersonRoot.Seen(middle);
-                if (k >= 0 && (p.x < 30 || p.x > PersonRoot.Width - 30 || p.y < 60)) continue;
-                leafWide[n] = Mathf.Max(0.05f, 0.8f * ChainGpu.Now.Reach[at.Index] * PersonRoot.Scale);
-                leaf[n++] = middle;
+                crown = PersonRiverLayer.Dark;
+                crownWide = 0.4f;
+                return;
             }
 
-            if (n == 0)
-            {
-                leaf[0] = PersonRiverLayer.Dark;
-                leafWide[0] = 0.4f;
-                n = 1;
-            }
-
-            // fewer than four places: more leaves of the same crowns
-            for (int k = n; k < 4; k++)
-            {
-                leaf[k] = leaf[k % n];
-                leafWide[k] = leafWide[k % n];
-            }
-
-            for (int k = 0; k < 4; k++)
-            {
-                float a = 2.4f * k + 0.7f;
-                leaf[k] += (right * Mathf.Cos(a) + up * (0.35f + 0.4f * Mathf.Sin(a))) * leafWide[k];
-            }
+            crown = PersonRoot.OnStage(ChainGpu.Now.At[own.Index]);
+            crownWide = Mathf.Max(0.08f, ChainGpu.Now.Reach[own.Index] * PersonRoot.Scale);
+            crownTiers = own.works;
         }
 
         // ---------------------------------------------------------------- the errands
@@ -395,30 +482,46 @@ namespace Why.Frontier
             return k == out_ && way_ < 1;
         }
 
-        /// <summary>One errand at a time, in turn: who is out and how far, and how many times one has laid a facet on the thing.</summary>
+        /// <summary>One errand at a time, in turn, or the one that was ordered over and over: who is out, and how far.</summary>
         void Turns()
         {
-            float t = clock - Begins, cycle = 0;
-            for (int kind = 0; kind < Kinds; kind++) cycle += Period(kind) + Rests;
             out_ = -1;
-            makes = 0;
-            if (t < 0) return;
-            int c = Mathf.FloorToInt(t / cycle);
-            float r = t - c * cycle;
-            for (int kind = 0; kind < Kinds; kind++)
+            int errand;
+            if (ordered >= 0)
             {
-                float long_ = Period(kind) + Rests;
-                if (r < long_ || kind == Kinds - 1)
-                {
-                    int turn = c * Kinds + kind;
-                    out_ = turn % many;
-                    rounds = turn / many;
-                    way_ = r / Period(kind);
-                    makes = c + (kind == Make && way_ > 0.5f ? 1 : 0);
-                    return;
-                }
+                // at once: they do not wait for the first of their turns
+                if (orderedAt < 0 || clock < orderedAt) orderedAt = clock = Mathf.Max(clock, Begins);
+                float long_ = Period(ordered) + Rests, t = clock - orderedAt;
+                int n = Mathf.FloorToInt(t / long_);
+                kind_ = ordered;
+                out_ = ordered;
+                rounds = n;
+                way_ = (t - n * long_) / Period(ordered);
+                errand = 1000 * (ordered + 1) + n;
+            }
+            else
+            {
+                float t = clock - Begins, cycle = 0;
+                for (int kind = 0; kind < Kinds; kind++) cycle += Period(kind) + Rests;
+                if (t < 0) return;
+                int c = Mathf.FloorToInt(t / cycle);
+                float r = t - c * cycle;
+                int kind_of = 0;
+                while (kind_of < Kinds - 1 && r >= Period(kind_of) + Rests) r -= Period(kind_of++) + Rests;
+                int turn = c * Kinds + kind_of;
+                kind_ = kind_of;
+                out_ = turn % many;
+                rounds = turn / many;
+                way_ = r / Period(kind_of);
+                errand = turn;
+            }
 
-                r -= long_;
+            if (errand != errand_) errand_ = errand;
+            // the slice is in its place
+            if (kind_ == Make && posts > 0 && way_ >= Set && broughtAt != errand)
+            {
+                broughtAt = errand;
+                brought++;
             }
         }
 
@@ -452,6 +555,9 @@ namespace Why.Frontier
         /// <summary>A hand's breadth over the river of money, metres; and how far up it a finder's way bends off to the crown.</summary>
         const float HandOver = 0.08f, Upriver = 12;
 
+        /// <summary>Over the crown and to one side of it, where a finder looks: the crown stays in sight under it.</summary>
+        Vector3 Over => crown + up * (1.1f * crownWide + Metres(crown, 0.55f * least * Out, 0)) - right * Metres(crown, 0.4f * least * Out, 0);
+
         /// <summary>Where a finder is so far into its round.</summary>
         Vector3 Finding(int k, float f)
         {
@@ -460,17 +566,14 @@ namespace Why.Frontier
             if (f < 0.30f)
             {
                 float t = Ease(Part(f, 0.07f, 0.30f));
-                return Vector3.Lerp(River(Mathf.Lerp(1.2f, Upriver, t), HandOver + 0.22f * Mathf.Sin(Mathf.PI * t)), leaf[0], Ease(Part(t, 0.7f, 1)));
+                return Vector3.Lerp(River(Mathf.Lerp(1.2f, Upriver, t), HandOver + 0.22f * Mathf.Sin(Mathf.PI * t)), Over, Ease(Part(t, 0.7f, 1)));
             }
 
             if (f < 0.56f)
             {
-                // four leaves, one after the other: over to it, and a moment at it
-                float t = Part(f, 0.30f, 0.56f) * 4;
-                int j = Mathf.Min(3, (int)t);
-                if (j == 0) return leaf[0] + up * (0.02f * Mathf.Sin(t * 9));
-                float go_ = Ease(Part(t - j, 0, 0.6f));
-                return Arc(leaf[j - 1], leaf[j], up * 0.35f * leafWide[j], go_);
+                // it looks about the crown, from one side to the other, and takes what it wants
+                float t = Part(f, 0.30f, 0.56f);
+                return Over + (right * (0.7f * Mathf.Sin(t * Mathf.PI * 3)) + up * (0.18f * Mathf.Sin(t * Mathf.PI * 6))) * (crownWide * (1 - Ease(Part(t, 0.8f, 1))));
             }
 
             // back down along the river of money, a hand's breadth over it all the way, and only at the end across to its place
@@ -478,48 +581,56 @@ namespace Why.Frontier
             // near the head it lifts over it
             float u = Mathf.Lerp(Upriver, 0.3f, Mathf.Lerp(back, Ease(back), 0.5f));
             Vector3 on = River(u, HandOver + 0.12f * (1 - Ease(Part(u, 0.3f, 1.2f))));
-            on = Vector3.Lerp(leaf[3], on, Ease(Part(back, 0, 0.24f)));
+            on = Vector3.Lerp(Over, on, Ease(Part(back, 0, 0.24f)));
             return Vector3.Lerp(on, home, Ease(Part(back, 0.92f, 1)));
         }
 
         /// <summary>Where one that bargains is; theirs: the splinter of the other one, which comes from the far side.</summary>
         Vector3 Bargaining(int k, float f, bool theirs)
         {
-            int which = k / Kinds;
-            Vector3 m = meet[which];
-            const float round = 0.15f;
-            float turn = (theirs ? Mathf.PI : 0) + Mathf.PI * (which == 0 ? 0 : 0.5f);
+            // the two circle each other widely enough that both are seen
+            float round = Mathf.Max(0.16f, Metres(meet, 0.9f * least * Out, 0));
+            float turn = theirs ? Mathf.PI : 0;
             if (f >= 0.24f)
             {
                 // they circle each other in steps of a sixth
-                float t = Part(f, 0.24f, 0.62f) * 6;
+                float t = Part(f, 0.24f, 0.66f) * 6;
                 int step = Mathf.Min(5, (int)t);
                 turn += Mathf.PI / 3 * (step + (t >= 6 ? 1 : Ease(Part(t - step, 0, 0.55f))));
             }
 
-            Vector3 at = m + (right * Mathf.Cos(turn) + up * (0.75f * Mathf.Sin(turn))) * round;
+            Vector3 at = meet + (right * Mathf.Cos(turn) + up * (0.75f * Mathf.Sin(turn))) * round;
             if (f < 0.24f)
             {
-                Vector3 from = theirs ? far[which] : Home(k);
+                Vector3 from = theirs ? far : Home(k);
                 return Arc(from, at, up * (theirs ? -0.10f : 0.16f), Ease(f / 0.24f));
             }
 
-            if (f < 0.70f) return at;
-            if (theirs) return Arc(at, far[which], up * 0.12f, Ease(Part(f, 0.70f, 0.90f)));
-            Vector3 wait = Waiting(which);
-            if (f < 0.78f) return Arc(at, wait, up * 0.20f, Ease(Part(f, 0.70f, 0.78f)));
-            if (f < 0.94f) return wait + up * (0.008f * Mathf.Sin(clock * 3));
-            return Arc(wait, Home(k), up * 0.14f, Ease(Part(f, 0.94f, 1)));
+            if (f < 0.72f) return at;
+            if (theirs) return Arc(at, far, up * 0.12f, Ease(Part(f, 0.72f, 0.90f)));
+            return Arc(at, Home(k), up * 0.14f, Ease(Part(f, 0.72f, 0.95f)));
         }
 
-        /// <summary>Where it waits for the hand: short of the palm, and not on it.</summary>
-        Vector3 Waiting(int which) => palm[pays] + Vector3.up * (0.15f + 0.10f * which) + toEye * 0.10f + right * (0.20f * outward[pays]);
+        /// <summary>Where one that pays stops: before the open hand, short of it and not on it, clear of whoever stands beside.</summary>
+        Vector3 Waiting => Inside(palm[pays] + up * Metres(palm[pays], 2.4f * least, 0.3f) + toEye * 0.14f + right * (outward[pays] * Metres(palm[pays], 1.6f * least, 0.15f)), upright ? 100 : 120);
+
+        /// <summary>Where one that pays is: down from the head, waiting before the hand, and on its way again only when the light has arrived.</summary>
+        Vector3 Paying(int k, float f)
+        {
+            Vector3 wait = Waiting;
+            if (f < 0.20f) return Arc(Home(k), wait, right * (0.30f * outward[pays]) + up * 0.1f, Ease(f / 0.20f));
+            // asleep the hand never answers, and it goes back as it came
+            float goes = asleep ? 0.88f : 0.80f;
+            if (f < goes) return wait + up * (0.008f * Mathf.Sin(clock * 3));
+            return Arc(wait, Home(k), right * (0.30f * outward[pays]) + up * 0.2f, Ease(Part(f, goes, 1)));
+        }
 
         // ---------------------------------------------------------------- the thing that is made
 
         /// <summary>
         /// The thing of their work: one closed cut stone of twenty four facets, a point below, a girdle of six, a smaller ring above it and a low
-        /// cap. Listed from the point upward, which is the order they are laid in; its height is 1.
+        /// cap; its height is 1. A slice is a sixth of it, from the point to the cap: what a helper brings. Pressed flat it is a crown of the
+        /// Tree, and the piece a finder takes home from one.
         /// </summary>
         const int Cuts = 24;
 
@@ -553,95 +664,245 @@ namespace Why.Frontier
 
         static Vector3 Round(float degrees, float out_, float high) => new Vector3(Mathf.Sin(degrees * Mathf.Deg2Rad) * out_, high, Mathf.Cos(degrees * Mathf.Deg2Rad) * out_);
 
-        /// <summary>How high the finished thing is, metres: seen as a thing, and never larger than a hand holds well.</summary>
-        float Whole(Vector3 at) => Metres(at, 1.45f * least, 0.15f);
+        /// <summary>The facets of a slice: at the point, two round the girdle and one of the cap.</summary>
+        static int Facet_(int slice, int i) => i == 0 ? slice : i == 1 ? 6 + 2 * slice : i == 2 ? 7 + 2 * slice : 18 + slice;
 
-        /// <summary>Where the thing is begun: just over the hand.</summary>
+        /// <summary>When in a maker's round its slice is in place.</summary>
+        const float Set = 0.55f;
+
+        /// <summary>How high the finished thing is, metres: seen as a thing, and never larger than a hand holds well.</summary>
+        float Whole(Vector3 at) => Metres(at, 1.6f * least, 0.17f);
+
+        /// <summary>Where the thing is held: just over the hand.</summary>
         Vector3 Seat(int h) => palm[h] + Vector3.up * (0.04f + 0.55f * Whole(palm[h])) + toEye * 0.07f + right * (0.06f * outward[h]);
 
-        /// <summary>The output whose thing is made in this round, or null where nothing is put out.</summary>
-        PersonNet.Output Made(int k, int round)
+        /// <summary>The ball is made in the other hand than the one that pays.</summary>
+        const int Holds = 1;
+
+        /// <summary>How many slices the ball has that are in place before the errand under way brings one.</summary>
+        static int Before(int brought) => brought % 2 == 0 ? Slices - 1 : Slices - 2;
+
+        /// <summary>How the ball stands: the next gap toward the eye, rocking a little.</summary>
+        Quaternion Turned(int gap)
         {
-            if (posts == 0) return null;
-            return PersonState.Net.Outputs[made[((round + k / Kinds) % posts + posts) % posts]];
+            float yaw = Mathf.Atan2(toEye.x, toEye.z) * Mathf.Rad2Deg - (gap * 60 + 30) + 16 + 7 * Mathf.Sin(0.8f * clock);
+            return Quaternion.AngleAxis(-18, right) * Quaternion.AngleAxis(yaw, Vector3.up);
         }
 
-        /// <summary>The thing that stays in the hand: each errand of a maker adds one facet to it, and one sees which.</summary>
+        static Color Tier(int j, float[] tiers)
+        {
+            float share = Mathf.Repeat(0.6180340f * (j + 1), 1);
+            return share < tiers[0] ? GraphStyle.Matter : share < tiers[0] + tiers[1] ? GraphStyle.Life : Mind;
+        }
+
+        /// <summary>One facet of a stone at a place, so high, turned so, pressed by so much.</summary>
+        void Cut(int j, Vector3 middle, Quaternion turned, float tall, float flat, Color colour_, float light, float edge = 0.7f)
+        {
+            Vector3 On(Vector3 p) => middle + turned * new Vector3(p.x, p.y * flat, p.z) * tall;
+            Vector3 a = On(stone[3 * j]), b = On(stone[3 * j + 1]), c = On(stone[3 * j + 2]);
+            // one seen from inside, through a gap, lies in shadow: or a ball with a slice missing would look whole
+            Vector3 n = Vector3.Cross(b - a, c - a);
+            if (Vector3.Dot(n, (a + b + c) / 3 - middle) < 0) n = -n;
+            if (Vector3.Dot(n, toEye) < 0)
+            {
+                light *= 0.22f;
+                edge = 0;
+            }
+
+            Facet(a, b, c, colour_, light, lit[j] * edge, PersonLaw.Chance(j, 97), true);
+        }
+
+        /// <summary>A crown of the Tree as a cut hull, and the piece taken from one: the same shape, the same colours.</summary>
+        void Hull(Vector3 middle, float tall, float light, float white)
+        {
+            Quaternion turned = Quaternion.AngleAxis(-26, right) * Quaternion.AngleAxis(20, Vector3.up);
+            const float flat = 0.30f;
+            for (int j = 0; j < Cuts; j++) Cut(j, middle, turned, tall, flat, Color.Lerp(Tier(j, crownTiers), White, white), light, 1);
+            // its rim: six corners, so that the pad and the piece off it are seen to be one shape
+            Vector3 Corner(int i) => middle + turned * Round(i * 60, 0.57f, (i % 2 == 0 ? 0.04f : -0.04f) * flat) * tall + toEye * (0.02f * tall);
+            float thick = Mathf.Clamp(0.02f * tall * PersonRoot.PixelsPerMetre(middle) / dot, 1.2f, 2.6f);
+            for (int i = 0; i < 6; i++) Strip(Corner(i), Corner(i + 1), thick, Color.Lerp(Mind, White, 0.7f), 0.8f * light, 0.8f * light);
+        }
+
+        /// <summary>
+        /// The thing in the hand that they make together: some slices are in place and the rest are a gap; a maker brings the next. A ball that
+        /// is whole leaves the hand, up and on to those who pay, and the next is begun.
+        /// </summary>
         void InHand()
         {
-            if (out_ < 0 || posts == 0 && !posting) return;
-            const int h = 1;
-            bool laying = out_ % Kinds == Make && way_ < 0.95f;
-            int closed = Laid + makes % (Cuts - Laid + 1);
-            // the one being laid comes in from outside while its maker flies round
-            float come = laying && way_ > 0.28f && way_ <= 0.5f ? Part(way_, 0.28f, 0.5f) : 0;
-            // it comes by growing, not by getting light: a cut body without light would be a black hole in the hand
-            float grown = Mathf.Min(much, Ease(way_ * 8 + makes)), whole = Whole(palm[h]), tall = whole * grown;
+            if (posts == 0) return;
+            const int h = Holds;
+            bool making = out_ >= 0 && kind_ == Make && way_ < 1;
+            // while the maker of this errand is out, its slice is counted only when it is in place
+            bool placed = making && broughtAt == errand_;
+            int of_ = placed ? brought - 1 : brought, closed = Before(of_) + (placed ? 1 : 0);
+            float leaves = placed && closed == Slices ? Part(way_, 0.64f, 0.97f) : out_ >= 0 && broughtAt == errand_ && kind_ == Make && closed == Slices ? 1 : 0;
+            // a whole one that has left: the next is there, begun
+            if (broughtAt >= 0 && !making && Before(brought - 1) + 1 == Slices) closed = Before(brought);
+            float born = Ease((clock - 0.9f) / 0.9f), grown = Mathf.Min(much, born), whole = Whole(palm[h]);
             if (grown < 0.02f) return;
-            Vector3 middle = Seat(h);
-            Quaternion turned = Quaternion.AngleAxis(-22, right) * Quaternion.AngleAxis(14 * clock, Vector3.up);
-            float[] tiers = self.Work.tiers;
+            Vector3 seat = Seat(h);
             float light = Mathf.Min(1, 1.5f * much);
-            float fresh = laying && way_ > 0.5f ? 1 - Ease(Part(way_, 0.62f, 0.95f)) : 0;
-            for (int j = 0; j < Cuts; j++)
+            if (leaves >= 1)
             {
-                Vector3 a = turned * stone[3 * j], b = turned * stone[3 * j + 1], c = turned * stone[3 * j + 2];
-                float share = Mathf.Repeat(0.6180340f * (j + 1), 1);
-                Color tier = share < tiers[0] ? GraphStyle.Matter : share < tiers[0] + tiers[1] ? GraphStyle.Life : Mind;
-                if (j < closed)
-                {
-                    bool newest = j == closed - 1 && fresh > 0;
-                    Facet(middle + a * tall, middle + b * tall, middle + c * tall, newest ? Color.Lerp(tier, White, fresh) : tier, light * (newest ? 0.9f + 1.4f * fresh : 0.9f), lit[j] * 0.7f, PersonLaw.Chance(j, 97), true);
-                    continue;
-                }
-
-                // closed from the first: what is not yet laid is dim
-                Facet(middle + a * tall, middle + b * tall, middle + c * tall, tier, 0.28f * light, Vector3.zero, 0.5f, true);
-                if (j != closed || come <= 0) continue;
-                Vector3 flies = (a + b + c).normalized * (1.6f * (1 - Ease(come)));
-                Facet(middle + (a + flies) * tall, middle + (b + flies) * tall, middle + (c + flies) * tall, White, light * 1.6f, lit[j], 0.5f, true);
-                Strip(Where(out_, way_, rounds), middle + (a + b + c) / 3 * tall + flies * tall, 1.6f, White, 0.6f * light, 0.9f * light);
+                closed = Before(brought);
+                grown *= Ease(Part(way_, 0.97f, 1.25f));
+                leaves = 0;
+                if (grown < 0.02f) return;
             }
 
-            if (fresh > 0) Glow(middle, 1.1f * tall * PersonRoot.PixelsPerMetre(middle) / dot, White, 0.35f * fresh * light);
+            Vector3 middle = seat;
+            float tall = whole * grown;
+            if (leaves > 0)
+            {
+                // away: up out of the hand and along the river to those who pay
+                Vector3 to = River(3.2f, 0.35f), over = seat + up * 0.55f + right * (0.15f * outward[h]);
+                middle = Vector3.Lerp(Vector3.Lerp(seat, over, Ease(leaves)), Vector3.Lerp(over, to, Ease(leaves)), Ease(leaves));
+                tall *= Mathf.Lerp(1, 0.55f, leaves);
+                light *= 1 - Ease(Part(leaves, 0.82f, 1));
+                Vector3 was = seat;
+                for (int i = 1; i <= 10; i++)
+                {
+                    float t = Ease(leaves) * i / 10;
+                    Vector3 p = Vector3.Lerp(Vector3.Lerp(seat, over, t), Vector3.Lerp(over, to, t), t);
+                    Strip(was, p, 2.2f, White, 0.5f * light * (i - 1) / 10, 0.5f * light * i / 10);
+                    was = p;
+                }
+            }
+
+            int gap = Mathf.Min(Slices - 1, closed);
+            Quaternion turned = leaves > 0 ? Turned(Slices - 1) * Quaternion.AngleAxis(300 * leaves, Vector3.up) : Turned(gap);
+            float[] tiers = self.Work.tiers;
+            float fresh = placed && leaves <= 0 ? 1 - Ease(Part(way_, Set + 0.02f, Set + 0.25f)) : 0;
+            for (int s = 0; s < closed; s++)
+            {
+                bool newest = s == closed - 1 && fresh > 0;
+                for (int i = 0; i < 4; i++)
+                {
+                    int j = Facet_(s, i);
+                    Color tier = Tier(j, tiers);
+                    Cut(j, middle, turned, tall, 1, newest ? Color.Lerp(tier, White, fresh) : tier, light * (newest ? 0.95f + 1.3f * fresh : 0.95f), leaves > 0 ? 1 : 0.7f);
+                }
+            }
+
+            // what is still to come: only its edges, so that the gap is seen
+            for (int s = closed; s < Slices; s++)
+            {
+                for (int i = 0; i < 4; i++)
+                {
+                    int j = Facet_(s, i);
+                    for (int e = 0; e < 3; e++)
+                    {
+                        Vector3 a = middle + turned * stone[3 * j + e] * tall, b = middle + turned * stone[3 * j + (e + 1) % 3] * tall;
+                        Strip(a, b, 1.3f, Mind, 0.34f * light, 0.34f * light);
+                    }
+                }
+            }
+
+            float wide = tall * PersonRoot.PixelsPerMetre(middle) / dot;
+            Glow(middle, 0.8f * wide, Mind, (making ? 0.3f : 0.12f) * light);
+            if (fresh > 0) Glow(middle, 0.9f * wide, White, 0.32f * fresh * light);
         }
 
-        /// <summary>Where one that makes is: round the thing while it lays it, under it while it rises.</summary>
+        /// <summary>Where one that makes is: from the head with a slice, round the ball, and home; while posts are made it goes on to the seen.</summary>
         Vector3 Making(int k, float f, int round)
         {
-            int which = k / Kinds, h = 1 - which;
-            Vector3 seat = Seat(h), to = Post(k, round, h);
-            float wide = 0.62f * Whole(palm[h]);
+            const int h = Holds;
+            Vector3 seat = Seat(h);
+            float wide = 0.6f * Whole(palm[h]) + 0.5f * Metres(palm[h], least * Out, 0);
             Vector3 Circling(float t)
             {
-                float a = 1.6f + Mathf.PI * 2.4f * t * outward[h];
-                return seat + (right * (1.15f * Mathf.Cos(a)) + up * (0.45f + 0.55f * Mathf.Sin(a)) + toEye * 0.3f) * wide;
+                float a = 2.0f - Mathf.PI * 1.5f * t * outward[h];
+                return seat + (right * (1.2f * Mathf.Cos(a)) + up * (0.45f + 0.65f * Mathf.Sin(a)) + toEye * 0.3f) * wide;
             }
 
-            if (f < 0.16f) return Arc(Home(k), Circling(0), right * (h == 0 ? -0.14f : 0.14f), Ease(f / 0.16f));
-            if (f < 0.62f) return Circling(Part(f, 0.16f, 0.62f));
+            if (f < 0.28f) return Arc(Home(k), Circling(0), up * 0.22f, Ease(f / 0.28f));
+            if (f < 0.66f) return Circling(Part(f, 0.28f, 0.66f));
             Vector3 from = Circling(1);
-            if (!Sends)
-            {
-                Vector3 under = to - up * (1.1f * wide);
-                return f < 0.86f ? Vector3.Lerp(from, under, Ease(Part(f, 0.62f, 0.86f))) : Arc(under, Home(k), up * 0.16f, Ease(Part(f, 0.86f, 0.99f)));
-            }
+            if (!Sends) return Arc(from, Home(k), up * 0.20f, Ease(Part(f, 0.66f, 0.96f)));
 
             // up to where the seen are; most come back dark, straight down
-            Vector3 high = High(which, to);
-            if (f < 0.78f) return Arc(from, high, right * -0.18f, Ease(Part(f, 0.62f, 0.78f)));
-            float t = Part(f, 0.78f, 1);
+            Vector3 high = High(Post(seat, round, h));
+            if (f < 0.80f) return Arc(from, high, right * -0.18f, Ease(Part(f, 0.66f, 0.80f)));
+            float t = Part(f, 0.80f, 1);
             return Vector3.Lerp(high, Home(k), t * t) + right * (0.05f * Mathf.Sin(9 * t + k) * (1 - t));
         }
 
-        /// <summary>Where the finished thing rises to: up from the hand, a little out on the side of that hand and toward the light of what it
-        /// is, so that nothing is carried across the face.</summary>
-        Vector3 Post(int k, int round, int h)
+        /// <summary>The slice on its way: with the one that brings it, the same facets in the same colours, then over into its gap.</summary>
+        void Bringing(Vector3 at, float f, float light)
         {
-            Vector3 from = Seat(h), way = up * 0.9f + right * (0.45f * outward[h]);
+            if (posts == 0 || f >= Set) return;
+            const int h = Holds;
+            int gap = Before(brought);
+            Vector3 seat = Seat(h);
+            float tall = Whole(palm[h]), slot = Ease(Part(f, 0.40f, Set));
+            Quaternion turned = Turned(gap);
+            // the middle of the slice, seen from the middle of the ball
+            float middle_ = (gap * 60 + 30) * Mathf.Deg2Rad;
+            Vector3 within = turned * new Vector3(Mathf.Sin(middle_), 0, Mathf.Cos(middle_)) * (0.34f * tall);
+            // held under it, on the side of the ball
+            Vector3 held = at + (seat - at).normalized * Mathf.Min((seat - at).magnitude, Metres(at, 0.55f * least * Out, 0)) - within;
+            Vector3 middle = Vector3.Lerp(held, seat, slot);
+            float born = Ease(Part(f, 0.01f, 0.10f));
+            for (int i = 0; i < 4; i++)
+            {
+                int j = Facet_(gap, i);
+                Cut(j, middle + within * (1 - born), turned, tall * born, 1, Color.Lerp(Tier(j, self.Work.tiers), White, 0.18f), 1.25f * light, 1);
+            }
+
+            Glow(middle + within, 0.45f * tall * PersonRoot.PixelsPerMetre(seat) / dot, White, 0.22f * light * born);
+        }
+
+        /// <summary>The goal of the errand under way, marked by light: the crown, the other one's splinter, the hand.</summary>
+        void Goal()
+        {
+            if (out_ < 0 || way_ >= 1 || much <= 0.3f) return;
+            float f = way_;
+            if (kind_ == Find) Crowned(f);
+            else if (kind_ == Bargain)
+            {
+                float on = Ease(Part(f, 0.10f, 0.24f)) * (1 - Ease(Part(f, 0.70f, 0.82f)));
+                if (on > 0.01f) Glow(Bargaining(out_, f, true), 90, Theirs, 0.32f * much * on);
+            }
+            else if (kind_ == Pay)
+            {
+                float on = Ease(Part(f, 0.16f, 0.24f)) * (1 - Ease(Part(f, 0.50f, 0.60f)));
+                if (on > 0.01f) Glow(palm[pays] + toEye * 0.12f, 34, Mind, (0.45f + 0.15f * Mathf.Sin(4 * clock)) * much * on);
+            }
+        }
+
+        /// <summary>The crown this work hangs on lights up; a piece of the same shape comes off it and goes home with the finder, into the mind.</summary>
+        void Crowned(float f)
+        {
+            float on = Ease(Part(f, 0.22f, 0.32f)) * (1 - Ease(Part(f, 0.60f, 0.74f)));
+            float tall = 2.2f * crownWide;
+            if (on > 0.01f)
+            {
+                Hull(crown + toEye * (0.4f * crownWide), tall * Mathf.Lerp(0.7f, 1, on), 1.35f * much * on, 0);
+                Glow(crown, 1.7f * crownWide * PersonRoot.PixelsPerMetre(crown) / dot, Mind, 0.34f * much * on);
+            }
+
+            if (f < 0.38f) return;
+            Vector3 at = Finding(out_, f);
+            float taken = Ease(Part(f, 0.38f, 0.52f)), home = Ease(Part(f, 0.93f, 1));
+            float small = Metres(at, 1.2f * least, 0);
+            Vector3 held = at - up * Metres(at, 0.62f * least * Out, 0);
+            Vector3 piece = Arc(crown, held, up * (0.4f * crownWide), taken);
+            piece = Vector3.Lerp(piece, mind, home);
+            float size = Mathf.Lerp(Mathf.Lerp(tall, small, taken), 0.3f * small, home);
+            Hull(piece, size, 1.25f * much * (1 - 0.6f * home), 0.05f);
+            Glow(piece, 0.6f * size * PersonRoot.PixelsPerMetre(piece) / dot, Color.Lerp(Mind, White, 0.5f), 0.3f * much * taken);
+            if (f > 0.95f) PersonCast.Now.Two[0].Body.Mind.Light(Shard(out_), White, much * Part(f, 0.95f, 1));
+        }
+
+        /// <summary>Where a finished thing rises to: up from the hand, a little out on the side of that hand and toward the light of what it
+        /// is, so that nothing is carried across the face.</summary>
+        Vector3 Post(Vector3 from, int round, int h)
+        {
+            Vector3 way = up * 0.9f + right * (0.45f * outward[h]);
             if (posts > 0)
             {
-                Vector3 p = post[((round + k / Kinds) % posts + posts) % posts] - from;
+                Vector3 p = post[(round % posts + posts) % posts] - from;
                 if (Vector3.Dot(p.normalized, right) * outward[h] >= 0.15f) way = way.normalized * 0.65f + p.normalized * 0.35f;
             }
 
@@ -649,26 +910,24 @@ namespace Why.Frontier
         }
 
         /// <summary>Where one that goes to be seen turns back: over the person, and behind the door to attention well up among the points.</summary>
-        Vector3 High(int which, Vector3 to)
+        Vector3 High(Vector3 to)
         {
-            Vector3 near = to + new Vector3(-0.15f + 0.3f * which, 1.3f, 0.3f);
+            Vector3 near = to + new Vector3(-0.15f, 1.3f, 0.3f);
             if (above < 0.01f) return near;
             Vector2 p = PersonRoot.Seen(head);
-            return Vector3.Lerp(near, PersonRoot.Spot(p.x + 70 + 190 * which, 560 + 70 * which), above);
+            return Vector3.Lerp(near, PersonRoot.Spot(p.x + 70, 560), above);
         }
 
-        Vector3 Where(int k, float f, int round)
-        {
-            int kind = k % Kinds;
-            return kind == Find ? Finding(k, f) : kind == Bargain ? Bargaining(k, f, false) : Making(k, f, round);
-        }
+        Vector3 Where(int k, float f, int round) => kind_ == Find ? Finding(k, f) : kind_ == Bargain ? Bargaining(k, f, false) : kind_ == Pay ? Paying(k, f) : Making(k, f, round);
+
+        /// <summary>How much larger the one that is out is than those that wait.</summary>
+        const float Out = 3.3f;
 
         static readonly Color Mind = new Color(0.22f, 0.45f, 1.0f), Theirs = new Color(0.56f, 0.66f, 0.95f), White = new Color(0.90f, 0.94f, 1f);
 
         /// <summary>One splinter of the mind on its errand: it, the thread it draws and what it leaves.</summary>
         void Errand(int k, PersonCast cast)
         {
-            int kind = k % Kinds;
             float born = (clock - Loose(k)) / 0.7f;
             if (born < 0)
             {
@@ -684,8 +943,12 @@ namespace Why.Frontier
                 if (born < 1) sits = Vector3.Lerp(cast.Two[0].Body.Mind.Shard(Shard(k)), sits, Ease(born));
                 Vector3 looks = (up + right * (homes[k].x < 0 ? -0.6f : 0.6f) + toEye * 0.2f + right * (0.15f * Mathf.Sin(0.7f * clock + 2 * k))).normalized;
                 Splinter(sits, looks, 0.9f * clock + 2.1f * k, 1, Mind, 0.8f * much * Mathf.Min(1, born), 0);
+                drawnAt[k] = sits;
+                drawn_[k] = true;
                 return;
             }
+
+            int kind = kind_;
 
             Vector3 at = Where(k, f, round), ahead = Where(k, Mathf.Min(1, f + 0.012f), round) - Where(k, Mathf.Max(0, f - 0.012f), round);
             float light = 1, white = 0;
@@ -699,7 +962,7 @@ namespace Why.Frontier
 
             // as it sets out the stone tells it what is wanted: a thread to it, the stronger while that is what is said
             float tells = born >= 1 ? 1 - Ease(Part(f * Period(kind), 0.25f, 0.9f)) : 1 - Ease(Part(born, 0.7f, 1));
-            float knows = word == 3 && wordFor >= 0 ? Ease(wordFor / 0.6f) : 0;
+            float knows = kind == Make && wordFor >= 0 ? Ease(wordFor / 0.6f) : 0;
             // a finder's thread lets go of it early: its way is seen behind it, and no string
             float reaches = (at - mind).magnitude;
             if (kind == Find) tells *= 1 - Ease(Part(reaches, 0.30f, 0.55f));
@@ -718,39 +981,30 @@ namespace Why.Frontier
                 if (knows > 0) cast.Two[0].Body.Mind.Light(Shard(k), White, much * knows);
             }
 
-            // the one that is out is twice as large as those that wait, and grows and shrinks as it leaves and comes home
-            float size = 1 + Ease(f / 0.08f) * (1 - Ease(Part(f, 0.92f, 1)));
+            // the one that is out is far larger than those that wait, and grows and shrinks as it leaves and comes home
+            float size = 1 + (Out - 1) * Ease(f / 0.08f) * (1 - Ease(Part(f, 0.92f, 1)));
             // one on its way to be seen behind the door to attention: large enough to be found among the points, white edged, a trail behind it
             float rises = kind == Make && Sends ? above * Ease(Part(f, 0.62f, 0.70f)) * (1 - Ease(Part(f, 0.95f, 1))) : 0;
             if (rises > 0.01f)
             {
-                size = Mathf.Max(size, 1 + 1.3f * rises);
-                Vector3 was = Where(k, 0.62f, round);
+                size = Mathf.Min(size, Mathf.Lerp(Out, 2.3f, rises));
+                Vector3 was = Where(k, 0.66f, round);
                 const int pieces = 16;
                 for (int i = 1; i <= pieces; i++)
                 {
-                    Vector3 p = Where(k, Mathf.Lerp(0.62f, Mathf.Min(f, 0.78f), i / (float)pieces), round);
+                    Vector3 p = Where(k, Mathf.Lerp(0.66f, Mathf.Min(f, 0.80f), i / (float)pieces), round);
                     float fades = 1 - Ease(Part(f, 0.80f, 0.92f));
                     Strip(was, p, 1.6f, Color.Lerp(Mind, White, 0.4f), much * rises * fades * (i - 1) / pieces, much * rises * fades * i / pieces);
                     was = p;
                 }
             }
 
-            // the way it has flown from the person, or back to them, stays a moment in the air
+            // the way it has flown from the person, or back to them, stays a moment in the air; not where it pays, there nothing comes apart
             if (kind == Bargain) Wake(k, f, round, 0, 0.24f);
             if (kind == Find)
             {
                 Wake(k, f, round, 0.07f, 0.30f);
                 Wake(k, f, round, 0.56f, 0.93f);
-                // the leaf it touches lights for a moment
-                for (int j = 0; j < 4; j++)
-                {
-                    float since = (f - 0.30f - 0.065f * j - (j == 0 ? 0 : 0.035f)) * Period(Find);
-                    if (since < 0 || since > 1.1f) continue;
-                    float lit_ = Mathf.Min(1, since / 0.12f) * (1 - Ease(Part(since, 0.45f, 1.1f)));
-                    Leaf(leaf[j], lit_ * much, k + 7 * j);
-                }
-
                 // the thread runs into the stone
                 if (f > 0.93f)
                 {
@@ -761,14 +1015,16 @@ namespace Why.Frontier
                 }
             }
             else if (kind == Bargain) light *= Dealing(k, f, round, at, cast);
+            else if (kind == Pay) Payment(k, f, at, cast);
             else
             {
-                if (Sends && f > 0.62f)
+                Bringing(at, f, much * light);
+                if (Sends && f > 0.66f)
                 {
                     bool stays = (round + k) % 5 == 2;
-                    float fallen = stays ? 0 : Ease(Part(f, 0.76f, 0.88f));
+                    float fallen = stays ? 0 : Ease(Part(f, 0.78f, 0.90f));
                     light *= 1 - 0.85f * fallen;
-                    white = stays ? Ease(Part(f, 0.72f, 0.80f)) * (1 - Ease(Part(f, 0.93f, 1))) : 0.25f * (1 - fallen) * Ease(Part(f, 0.62f, 0.74f));
+                    white = stays ? Ease(Part(f, 0.74f, 0.82f)) * (1 - Ease(Part(f, 0.93f, 1))) : 0.25f * (1 - fallen) * Ease(Part(f, 0.66f, 0.76f));
                     // it goes out on the way down and comes back into being at home
                     light *= 1 - Part(f, 0.97f, 1);
                 }
@@ -776,14 +1032,14 @@ namespace Why.Frontier
 
             // what flies leaves a short wake
             float speed = ahead.magnitude / Mathf.Max(1e-4f, 0.024f * Period(kind));
-            if (speed > 0.12f && born >= 1)
+            if (speed > 0.12f && born >= 1 && kind != Pay)
             {
                 Vector3 was = at;
                 for (int i = 1; i <= 5; i++)
                 {
                     Vector3 p = Where(k, Mathf.Max(0, f - 0.011f * i), round);
                     // never longer than a short tail, however fast it flies
-                    p = at + Vector3.ClampMagnitude(p - at, Tail * i / 5f);
+                    p = at + Vector3.ClampMagnitude(p - at, Tail * size * i / 5f);
                     float a = 0.55f * (1 - (i - 1) / 5f), b = 0.55f * (1 - i / 5f);
                     Strip(was, p, 2.4f * (1 - i / 6f), Mind, a * much * light, b * much * light);
                     was = p;
@@ -794,21 +1050,24 @@ namespace Why.Frontier
             // at rest it looks up and out, and turns slowly
             way = Vector3.Slerp((up + right * (homes[k].x < 0 ? -0.6f : 0.6f) + toEye * 0.2f).normalized, way, Ease(speed / 0.35f));
             Splinter(at, way, 0.9f * clock + 2.1f * k, size, Color.Lerp(Mind, White, 0.6f * white), much * light, white);
-            if (born >= 1) Trail(cast, k, at, 1);
+            drawnAt[k] = at;
+            drawn_[k] = true;
+            if (born >= 1) Trail(cast, k, at, size);
         }
 
         /// <summary>Whose it is, also in a still picture: a short trail of shards from it back toward the brow.</summary>
-        void Trail(PersonCast cast, int k, Vector3 at, float born)
+        void Trail(PersonCast cast, int k, Vector3 at, float size_)
         {
             Vector3 back = cast.Two[0].Brow - at;
-            float far = back.magnitude;
-            if (far < 0.05f || born < 1) return;
-            back /= far;
+            float far_ = back.magnitude;
+            if (far_ < 0.05f) return;
+            back /= far_;
             Vector3 side = Vector3.Cross(back, toEye).normalized;
             for (int i = 0; i < 4; i++)
             {
-                float step = Metres(at, 30 + 19 * i, 0);
-                if (step > far - 0.04f) break;
+                // behind its tail, however large it is
+                float step = Metres(at, 8 + 0.45f * least * size_ + 19 * i, 0);
+                if (step > far_ - 0.04f) break;
                 float size = Metres(at, 9 - 1.5f * i, 0), c = PersonLaw.Chance(4 * k + i, 61);
                 Vector3 p = at + back * step + side * (Metres(at, 4, 0) * Mathf.Sin(2.2f * clock + 1.7f * i + k));
                 Facet(p - back * (1.3f * size), p + side * (0.8f * size), p - side * (0.8f * size) + back * (0.5f * size), Color.Lerp(Mind, White, 0.2f), 0.62f * much * (1 - 0.18f * i), new Vector3(0, 0.6f, 0), c);
@@ -818,7 +1077,7 @@ namespace Why.Frontier
         /// <summary>What one brought home is seen: after a finder, the strand it flew along is brighter for a while.</summary>
         void Brought()
         {
-            if (out_ < 0 || out_ % Kinds != Find || way_ < 0.9f) return;
+            if (out_ < 0 || kind_ != Find || way_ < 0.9f) return;
             float since = (way_ - 0.9f) * Period(Find), on = Ease(since / 0.4f) * (1 - Ease(Part(since, 2.6f, Rests + 0.1f * Period(Find))));
             if (on <= 0.01f) return;
             Vector3 was = River(0.25f, 0.015f);
@@ -840,8 +1099,8 @@ namespace Why.Frontier
         /// <summary>The way it flew between two moments of its round, seen and no string: small shards that drift apart, sink and go out.</summary>
         void Wake(int k, float f, int round, float from, float to)
         {
-            if (f <= from || f > to + Lasts / Period(k % Kinds)) return;
-            float period_ = Period(k % Kinds);
+            if (f <= from || f > to + Lasts / Period(kind_)) return;
+            float period_ = Period(kind_);
             Vector3 head_ = Where(k, Mathf.Clamp(f, from, to), round);
             float since = Mathf.Max(from, f - Lasts / period_), until = Mathf.Min(f, to);
             for (int j = Mathf.CeilToInt(since / Shed); j * Shed <= until; j++)
@@ -885,78 +1144,111 @@ namespace Why.Frontier
             foreach ((Vector3 a, Vector3 b, Vector3 c, Vector3 lit) in NextYear.NearSide) Facet(On(a), On(b), On(c), dim, on, lit, PersonLaw.Chance(n++, 62), true);
         }
 
-        /// <summary>What goes on between two that bargain, and between one of them and the hand. Returns how brightly ours shines.</summary>
+        /// <summary>What goes on between two that bargain. Returns how brightly ours shines.</summary>
         float Dealing(int k, float f, int round, Vector3 ours, PersonCast cast)
         {
-            int which = k / Kinds, h = pays;
-            bool wins = (round + which) % 2 == 0;
-            float after = Ease(Part(f, 0.62f, 0.68f));
-            Vector3 other = Bargaining(k, f, true), ahead = Bargaining(k, Mathf.Min(1, f + 0.012f), true) - Bargaining(k, Mathf.Max(0, f - 0.012f), true);
-            float shows = Ease(Part(f, 0.04f, 0.18f)) * (1 - Ease(Part(f, 0.72f, 0.86f)));
+            bool wins = round % 2 == 0;
+            float after = Ease(Part(f, 0.66f, 0.72f));
+            Vector3 theirsAt = Bargaining(k, f, true), ahead = Bargaining(k, Mathf.Min(1, f + 0.012f), true) - Bargaining(k, Mathf.Max(0, f - 0.012f), true);
+            float shows = Ease(Part(f, 0.04f, 0.18f)) * (1 - Ease(Part(f, 0.76f, 0.88f)));
             float theirs = 0.85f * Mathf.Lerp(1, wins ? 0.65f : 1.25f, after), mine = Mathf.Lerp(1, wins ? 1.3f : 0.75f, after);
             float head_ = much * Ease(Part(f, 0.02f, 0.12f)) * (1 - Ease(Part(f, 0.90f, 0.99f)));
-            Other(far[which], head_);
+            Other(far, head_);
             if (shows > 0.01f)
             {
-                Vector3 way = ahead.sqrMagnitude > 1e-8f && (f < 0.24f || f > 0.70f) ? ahead.normalized : (ours - other).normalized;
-                Splinter(other, way, -0.8f * clock + k, 1.7f, Theirs, much * shows * theirs, 0);
+                Vector3 way = ahead.sqrMagnitude > 1e-8f && (f < 0.24f || f > 0.72f) ? ahead.normalized : (ours - theirsAt).normalized;
+                Splinter(theirsAt, way, -0.8f * clock + k, 0.85f * Out, Theirs, much * shows * theirs, 0);
             }
 
             // while they deal a faint line holds the two together
-            if (f > 0.24f && f < 0.70f)
+            if (f > 0.24f && f < 0.74f)
             {
-                float tie = Ease(Part(f, 0.24f, 0.30f)) * (1 - Ease(Part(f, 0.64f, 0.70f)));
-                Strip(ours, other, 1.3f, White, 0.28f * much * tie, 0.28f * much * tie);
-                Glow(0.5f * (ours + other), 58, Mind, 0.16f * much * tie);
+                float tie = Ease(Part(f, 0.24f, 0.30f)) * (1 - Ease(Part(f, 0.68f, 0.74f)));
+                Strip(ours, theirsAt, 1.3f, White, 0.28f * much * tie, 0.28f * much * tie);
+                Glow(0.5f * (ours + theirsAt), 58, Mind, 0.16f * much * tie);
             }
 
             // short flashes to and fro
             for (int i = 0; i < 4; i++)
             {
-                float t = Part(f, 0.28f + 0.085f * i, 0.28f + 0.085f * i + 0.05f);
+                float t = Part(f, 0.28f + 0.092f * i, 0.28f + 0.092f * i + 0.055f);
                 if (t <= 0 || t >= 1) continue;
-                Vector3 a = i % 2 == 0 ? ours : other, b = i % 2 == 0 ? other : ours;
-                Strip(Vector3.Lerp(a, b, Mathf.Max(0, t - 0.45f)), Vector3.Lerp(a, b, t), 3.4f, White, 0.15f * much, much);
-                Glow(Vector3.Lerp(a, b, t), 12, White, 0.9f * much);
+                Vector3 a = i % 2 == 0 ? ours : theirsAt, b = i % 2 == 0 ? theirsAt : ours;
+                Strip(Vector3.Lerp(a, b, Mathf.Max(0, t - 0.45f)), Vector3.Lerp(a, b, t), 4.2f, White, 0.15f * much, much);
+                Glow(Vector3.Lerp(a, b, t), 16, White, 0.9f * much);
             }
 
             // a little more light stays with the brighter one
-            if (f > 0.62f && f < 0.96f) Glow(wins ? ours : other, 30, Mind, 0.5f * much * after * (wins ? 1 : shows));
-
-            // the thread waits at the palm until the hand's light answers; asleep it does not answer
-            if (f > 0.74f && f < 0.99f)
-            {
-                Vector3 tip = palm[h] + Vector3.up * 0.015f;
-                bool answers = !asleep;
-                float reach = 0.66f * Ease(Part(f, 0.76f, 0.82f)) + (answers ? 0.34f * Ease(Part(f, 0.90f, 0.93f)) : 0);
-                float gone = answers ? Ease(Part(f, 0.95f, 0.99f)) : Ease(Part(f, 0.95f, 0.99f));
-                Vector3 end = Vector3.Lerp(ours, tip, reach);
-                Strip(ours, end, 1.8f, White, much * (1 - gone), much * (1 - gone));
-                Glow(end, 7 + 2 * Mathf.Sin(clock * 6), White, 0.9f * much * (1 - gone));
-                if (answers && f > 0.88f)
-                {
-                    float lit = Ease(Part(f, 0.88f, 0.92f)) * (1 - Ease(Part(f, 0.94f, 0.99f)));
-                    Glow(tip, 38, Mind, 1.1f * much * lit);
-                    Glow(tip, 14, White, 0.8f * much * lit);
-                }
-            }
-
+            if (f > 0.66f && f < 0.96f) Glow(wins ? ours : theirsAt, 44, Mind, 0.5f * much * after * (wins ? 1 : shows));
             return mine;
         }
 
-        /// <summary>A leaf that lights: three shards and a soft shine.</summary>
-        void Leaf(Vector3 at, float on, int chance)
+        /// <summary>Where the light of a payment is so far along the arm, 0 at the head, 1 in the palm; a little before the body.</summary>
+        Vector3 Along(float t)
         {
-            if (on <= 0.01f) return;
-            for (int i = 0; i < 3; i++)
+            float whole = 0;
+            for (int i = 1; i < arm.Length; i++) whole += (arm[i] - arm[i - 1]).magnitude;
+            float left = Mathf.Clamp01(t) * whole;
+            for (int i = 1; i < arm.Length; i++)
             {
-                float a = 2.1f * i + chance;
-                Vector3 way = right * Mathf.Cos(a) + up * Mathf.Sin(a), side = Vector3.Cross(way, toEye).normalized;
-                float l = Metres(at, 13, 0) * (0.6f + 0.4f * on);
-                Facet(at + way * (0.25f * l), at + way * (0.65f * l) + side * (0.3f * l) + toEye * (0.1f * l), at + way * (1.15f * l), Color.Lerp(Mind, White, 0.6f), 1.7f * on, new Vector3(0, 1, 0), 0.7f);
+                float piece = (arm[i] - arm[i - 1]).magnitude;
+                if (left <= piece || i == arm.Length - 1) return Vector3.Lerp(arm[i - 1], arm[i], left / Mathf.Max(1e-4f, piece)) + toEye * 0.13f;
+                left -= piece;
             }
 
-            Glow(at, 24, Mind, 0.75f * on);
+            return arm[arm.Length - 1];
+        }
+
+        /// <summary>
+        /// Paying. It waits before the hand with what it has found, and nothing happens, until light runs from the head down the arm into the
+        /// hand; only then the hand gives it on, and it goes home with what is bought.
+        /// </summary>
+        void Payment(int k, float f, Vector3 at, PersonCast cast)
+        {
+            bool answers = !asleep;
+            // what it has found: the piece of the crown, held before it
+            float bought = answers ? Ease(Part(f, 0.74f, 0.80f)) : 0;
+            float home = Ease(Part(f, 0.93f, 1));
+            // held out toward the hand
+            Vector3 held = at + (palm[pays] + toEye * 0.14f - at).normalized * Metres(at, 0.72f * least * Out, 0);
+            float size = Metres(at, 1.2f * least, 0) * Ease(Part(f, 0.03f, 0.12f)) * (answers ? 1 : 1 - Ease(Part(f, 0.90f, 0.98f)));
+            if (size > 0.001f)
+            {
+                Vector3 piece = Vector3.Lerp(held, mind, home);
+                Hull(piece, size * (1 - 0.7f * home), much * (0.8f + 0.55f * bought), 0.3f * bought);
+                if (bought > 0) Glow(piece, 0.7f * size * PersonRoot.PixelsPerMetre(piece) / dot, White, 0.35f * much * bought * (1 - home));
+            }
+
+            if (!answers) return;
+            float run = Part(f, 0.48f, 0.68f), stays = 1 - Ease(Part(f, 0.80f, 0.90f));
+            if (run > 0 && stays > 0)
+            {
+                // the whole way it has come stays lit until the hand has answered
+                const int pieces = 24;
+                Vector3 was = Along(0);
+                for (int i = 1; i <= pieces; i++)
+                {
+                    float t = run * i / pieces;
+                    Vector3 p = Along(t);
+                    float near = 0.45f + 0.55f * Mathf.Clamp01(1 - (run - t) * 3);
+                    Strip(was, p, 5.5f, Color.Lerp(Mind, White, 0.75f), much * stays * near, much * stays * near);
+                    was = p;
+                }
+
+                if (run < 1) Glow(Along(run), 30, White, 1.2f * much);
+            }
+
+            float palmLit = Ease(Part(f, 0.66f, 0.70f)) * stays;
+            if (palmLit > 0.01f)
+            {
+                Vector3 tip = palm[pays] + toEye * 0.13f;
+                Glow(tip, 46, Mind, 1.0f * much * palmLit);
+                Glow(tip, 18, White, 0.9f * much * palmLit);
+                // and from the hand on to what waits
+                float over = Ease(Part(f, 0.68f, 0.76f));
+                Strip(tip, Vector3.Lerp(tip, held, over), 5.0f, White, much * palmLit, much * palmLit);
+                Glow(Vector3.Lerp(tip, held, over), 22, White, much * palmLit);
+            }
         }
 
         /// <summary>Beside the name of what agents can carry, a splinter.</summary>
@@ -1015,7 +1307,7 @@ namespace Why.Frontier
             float broad = Mathf.Clamp(0.035f * l * PersonRoot.PixelsPerMetre(at) / dot, 0.8f, 1.8f);
             Strip(tip + near, ring[0] + near, broad, edge, 0.55f * light, 0.95f * light);
             Strip(ring[0] + near, tail + near, broad, edge, 0.95f * light, 0.45f * light);
-            Glow(at, 0.62f * l * PersonRoot.PixelsPerMetre(at) / dot, tier, 0.24f * light);
+            Glow(at, Mathf.Min(64, 0.62f * l * PersonRoot.PixelsPerMetre(at) / dot), tier, 0.24f * light);
         }
 
         /// <summary>One facet: turns says which sides are lit (the side opposite each corner).</summary>
@@ -1084,11 +1376,6 @@ namespace Why.Frontier
 
         // ---------------------------------------------------------------- what is said
 
-        /// <summary>Which of two that bargain is at it.</summary>
-        int Dealer() => out_ >= 0 && out_ % Kinds == Bargain ? out_ / Kinds : 0;
-
-        int dealer;
-
         void Speak(float dt)
         {
             if (larger != PersonRoot.Larger)
@@ -1100,37 +1387,23 @@ namespace Why.Frontier
             dirty = false;
             Lens door = FrontierState.Lens;
             bool words = much > 0.6f && clock > 1 && !PersonState.Choosing, tall = PersonRoot.Upright;
-            int count = data.words.Length;
             Settle(dt);
 
-            // one sentence at a time, the one that tells of the errand that is flown
-            if (pinned >= 0)
+            // one sentence, and it belongs to the errand that is flown; at Attention and Future what stands there is said of all of them
+            bool flying = out_ >= 0 && way_ > 0.04f && way_ < 0.97f;
+            if (words && flying && door != Lens.Attention && door != Lens.Future)
             {
-                if (word != pinned || wordFor < 0)
-                {
-                    word = pinned % count;
-                    wordFor = 0;
-                    dealer = Dealer();
-                }
-            }
-            else if (words)
-            {
-                int tells = out_ < 0 || way_ > 1 ? -1 : out_ % Kinds == Find ? 0 : out_ % Kinds == Make ? 3 : way_ < 0.70f ? 1 : 2;
-                if (tells < 0 || tells >= count)
-                {
-                    if (carded != 1) wordFor = -1;
-                }
-                else if (wordFor < 0 || word != tells && carded != 1)
+                int tells = Mathf.Min(kind_, data.words.Length - 1);
+                if (wordFor < 0 || word != tells && carded != 1)
                 {
                     word = tells;
                     wordFor = 0;
-                    dealer = Dealer();
                 }
                 else wordFor += dt;
             }
+            else if (carded != 1 || door == Lens.Attention || door == Lens.Future) wordFor = -1;
 
-            float high_ = high, width = PersonRoot.Width;
-            Vector2 headSeen = PersonRoot.Seen(head);
+            float width = PersonRoot.Width;
 
             // under the roads' head: what has been counted of people with such a tool
             bool lives = words && door == Lens.Future && PersonRoot.Door(Lens.Future) > 0.6f;
@@ -1139,18 +1412,18 @@ namespace Why.Frontier
             bool famous = words && door == Lens.Attention && posting && PersonRoot.Door(Lens.Attention) > 0.9f;
             Say(seen, seenAt, famous, data.seen.says, new Vector2(width * (tall ? 0.5f : 0.27f), tall ? 430 : 215), door);
 
-            // the sentence stands near what it tells of, in the nearest place that is free
-            bool speaks = words && wordFor >= 0 && door != Lens.Attention;
-            Vector2 want = default;
-            if (speaks && !saidAt.Held)
-            {
-                if (word == 0) want = PersonRoot.Seen(leaf[0]) + new Vector2(-330, -30);
-                else if (word == 1) want = PersonRoot.Seen(meet[dealer]) + new Vector2(20, -100);
-                else if (word == 2) want = PersonRoot.Seen(palm[pays]) + new Vector2(outward[pays] * 230, 90);
-                else want = PersonRoot.Seen(palm[1]) + new Vector2(outward[1] * 260, -120);
-            }
+            bool speaks = words && wordFor >= 0;
+            Follow(speaks, dt, door);
 
-            Say(say, saidAt, speaks, data.words[word].says, want, door);
+            // the names of what is in the picture, for as long as no errand speaks
+            Vector2 over = PersonRoot.Seen(head + up * 0.62f - right * 0.2f);
+            Name(helpers, helpersAt, words && !speaks && there > 0.9f && clock > 1.6f && door != Lens.Attention && door != Lens.Future, data.helpers + Small + data.helpersAre + "</size>", over + new Vector2(0, -52));
+            Point(words);
+            bool theirs = words && out_ >= 0 && kind_ == Bargain && way_ > 0.14f && way_ < 0.86f && door != Lens.Attention && door != Lens.Future;
+            Put(other, theirs, data.other, theirs ? Above(far, upright ? -52 : -68) : default, Vector2.zero);
+            bool ball = words && posts > 0 && clock > 1.9f && door != Lens.Attention && door != Lens.Future;
+            Beneath(together, ball, data.together, Seat(Holds), 0.7f * Whole(palm[Holds]));
+            NameMade(true);
 
             // where it comes from, under what was pressed
             Said of = carded == 1 ? data.words[word] : carded == 2 ? data.life : data.seen;
@@ -1160,6 +1433,95 @@ namespace Why.Frontier
             Say(card, cardAt, opened, opened ? of.card : null, opened ? by.At + new Vector2(0, by.Deep / 2 + 50 * larger) : default, door);
 
             if (dirty) labels.MarkDirty();
+        }
+
+        const string Small = "\n<size=84%><color=#B8C4E0>";
+
+        /// <summary>A place so many units of the interface over another on the picture.</summary>
+        static Vector3 Above(Vector3 at, float units)
+        {
+            Vector2 p = PersonRoot.Seen(at);
+            return PersonRoot.Spot(p.x, p.y - units);
+        }
+
+        /// <summary>A pointer on one of them says what it is, whatever else is being said.</summary>
+        void Point(bool on)
+        {
+            Mouse mouse = Mouse.current;
+            int which = -1;
+            if (on && mouse != null)
+            {
+                Vector2 p = mouse.position.ReadValue() / LabelSystem.UiScale;
+                p.y = high - p.y;
+                float near = 46;
+                for (int k = 0; k < many; k++)
+                {
+                    if (!drawn_[k]) continue;
+                    float d = (PersonRoot.Seen(drawnAt[k]) - p).magnitude;
+                    if (d >= near) continue;
+                    near = d;
+                    which = k;
+                }
+            }
+
+            Put(pointed, which >= 0, data.helpers + Small + data.helpersAre + "</size>", which >= 0 ? Above(drawnAt[which], 48) : default, Vector2.zero);
+        }
+
+        /// <summary>
+        /// The sentence goes with the splinter that is out: where its errand stands still, beside that place, else beside the splinter. Where it
+        /// stands from that is chosen once, in the freest place that is near enough.
+        /// </summary>
+        void Follow(bool on, float dt, Lens door)
+        {
+            if (!on)
+            {
+                saidAt.Held = false;
+                asideOf = -1;
+                Put(say, false, null, default, Vector2.zero);
+                return;
+            }
+
+            string text = data.words[word].says;
+            float size = say.SizePx, width = PersonRoot.Width;
+            int lines = 1;
+            foreach (char c in text)
+            {
+                if (c == '\n') lines++;
+            }
+
+            float wide = 1.04f * PersonWords.Broad(text, size) + 8, deep = 1.25f * size * lines + 6;
+            bool flies = out_ >= 0 && way_ < 1;
+            Vector2 splinter = flies ? PersonRoot.Seen(drawnAt[out_]) : followed;
+            Vector3 station = kind_ == Find ? Over : kind_ == Bargain ? meet : kind_ == Pay ? Waiting : Seat(Holds);
+            Vector2 stands = PersonRoot.Seen(station);
+            // near its station it speaks from there, and does not circle with the splinter
+            float there_at = kind_ == Find ? 0 : 1 - Mathf.Clamp01(((splinter - stands).magnitude - 90) / 160);
+            Vector2 anchor = Vector2.Lerp(splinter, stands, there_at);
+            if (asideOf != errand_ || saidAt.Screen != width || saidAt.Door != door || saidAt.Text != text)
+            {
+                asideOf = errand_;
+                followed = anchor;
+                Vector2 want = kind_ == Find ? new Vector2(-260, 10) : kind_ == Bargain ? new Vector2(250, -80) : kind_ == Pay ? new Vector2(0, -120) : new Vector2(outward[Holds] * 190, -110);
+                if (upright) want = kind_ == Find ? new Vector2(-190, 120) : new Vector2(0, -130);
+                Look(say);
+                aside = Free(stands + want, wide, deep) - stands;
+                // never further from it than the eye joins
+                float from = new Vector2(Mathf.Max(0, Mathf.Abs(aside.x) - wide / 2), Mathf.Max(0, Mathf.Abs(aside.y) - deep / 2)).magnitude;
+                if (from > 150) aside *= 150 / from;
+            }
+
+            followed = Vector2.Lerp(followed, anchor, 1 - Mathf.Exp(-dt / 0.16f));
+            Vector2 at = followed + aside;
+            at.x = Mathf.Clamp(at.x, wide / 2 + 16, Mathf.Max(wide / 2 + 16, width - wide / 2 - 16));
+            at.y = Mathf.Clamp(at.y, deep / 2 + (upright ? PersonWords.Head : 70), high - deep / 2 - 150);
+            saidAt.Held = true;
+            saidAt.At = at;
+            saidAt.Wide = wide;
+            saidAt.Deep = deep;
+            saidAt.Screen = width;
+            saidAt.Door = door;
+            saidAt.Text = text;
+            Put(say, true, text, PersonRoot.Spot(at.x, at.y), Vector2.zero);
         }
 
         // ---------------------------------------------------------------- where words may stand
@@ -1198,7 +1560,7 @@ namespace Why.Frontier
             if (at.Held && (at.Door != door || at.Text != text || at.Screen != PersonRoot.Width || (PersonRoot.Seen(head) - at.Head).sqrMagnitude > 45 * 45)) at.Held = false;
             if (!at.Held && still > 0.25f)
             {
-                float size = (s == card ? 14 : s == life ? 16 : 17) * larger;
+                float size = s.SizePx;
                 int lines = 1;
                 foreach (char c in text)
                 {
@@ -1324,9 +1686,12 @@ namespace Why.Frontier
             }
 
             // where the helpers meet and rest, what they make, and the small lights of what is put out
-            for (int i = 0; i < 2; i++) Limb(meet[i], meet[i], 0.20f, 3 * Soft);
-            for (int k = 0; k < many; k++) Limb(Home(k), Home(k), 0.09f, Soft);
-            for (int h = 0; h < 2; h++) Limb(Seat(h), Seat(h) + up * 0.28f, 0.6f * Whole(palm[h]), 1);
+            // the whole room in which the two circle
+            float circle = out_ >= 0 && kind_ == Bargain ? Mathf.Max(0.16f, Metres(meet, 0.9f * least * Out, 0)) + Metres(meet, 0.4f * least * Out, 0) : 0.20f;
+            Limb(meet, meet, circle, out_ >= 0 && kind_ == Bargain ? 1 : 3 * Soft);
+            if (out_ >= 0 && kind_ == Bargain) Limb(far, far, Metres(far, 62, 0), 1);
+            for (int k = 0; k < many; k++) Limb(Home(k), Home(k), 0.09f, 0.3f);
+            if (posts > 0) Limb(Seat(Holds), Seat(Holds), 0.62f * Whole(palm[Holds]), 1);
             Lens now_ = FrontierState.Lens;
             for (int i = 0; i < self.Does.Length; i++)
             {
@@ -1350,6 +1715,7 @@ namespace Why.Frontier
             Block(lifeAt, life, own);
             Block(seenAt, seen, own);
             Block(cardAt, card, own);
+            Block(helpersAt, helpers, own);
 
             // summed up once, so that any place is weighed at once
             for (int y = 0; y < rows; y++)

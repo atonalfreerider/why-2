@@ -1,19 +1,26 @@
-# The agents of a mind (order S7): the errands of the small splinters, their words and where they come from.
+# The helpers of a mind (orders S7, S16, S19 D): each errand by itself as six stills, their names, and the thing made once.
+# errand=find|bargain|pay|make starts that errand at once and only that one; errand=0 lets them take turns again.
 A0map view=frontier wait=1
-A1nurse mode=why person=hospital-nurse agents=1 wait=9
-A2film mode=why film=40,.25 wait=.2
-A3nurseFuture door=future wait=7
-A4nurseSeen door=attention wait=7
-A5pay door=people agentword=3 wait=8
-A6payCard agentcard=1 wait=3
+A1rest mode=why person=school-teacher agents=1 wait=8
+A2find errand=find film=6,1.4 wait=.3
+A3bargain errand=bargain film=6,1.25 wait=.3
+A4pay errand=pay film=6,1.45 wait=.3
+A5make errand=make film=6,1.2 wait=.3
+A6point errand=0 wait=.5 mouse=.29,.33 then=1
 
 B0map view=frontier wait=1
-B1teacher mode=why person=school-teacher agents=1 wait=12
-B2teacherFuture door=future wait=7
-B3software person=none person=software-engineer door=people agents=1 wait=11
-B4madeOnce output=made-once wait=8
+B1teacher mode=why person=school-teacher wait=8
+B2made output=made-once wait=7
+B3madeLater wait=3.4
+B4madeFuture door=future wait=7
+B5nurseSeen door=attention person=hospital-nurse agents=1 wait=9
+B6nurseFuture door=future errand=pay wait=6
 
 @1080x2160
 P0map view=frontier wait=1
-P1nurse mode=why person=hospital-nurse agents=1 wait=10
-P2nurseFuture door=future wait=7
+P1teacher mode=why person=school-teacher agents=1 wait=9
+P2find errand=find film=3,2.4 wait=.3
+P3bargain errand=bargain wait=4
+P4pay errand=pay wait=5.6
+P5make errand=make wait=3.4
+P6made errand=0 agents=0 output=made-once wait=7

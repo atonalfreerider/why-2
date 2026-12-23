@@ -730,7 +730,16 @@ namespace Why.Frontier
             result = guess;
             if (!told || to + 1 >= next || !l.Value.TryGetValue(to + 1, out double real)) return;
             string came = l.name + (l.Partial == to + 1 ? ": so far " : ": came ") + Words(l, real, prior); // a year that is not over has not come yet
-            result = real >= g[1] && real <= g[2] ? came + ", inside" : came + ", not " + Range(l, g[1], g[2], prior);
+            if (real >= g[1] && real <= g[2])
+            {
+                result = came + ", inside";
+                return;
+            }
+
+            // a near miss may read like the end of the range it missed: "came 69.8, not 69.2 to 69.8" would be nonsense
+            double end = real < g[1] ? g[1] : g[2];
+            bool same = l.Change && !double.IsNaN(prior) && prior != 0 ? Signed(real, prior) == Signed(end, prior) : Bare(l, real) == Bare(l, end);
+            result = came + (same ? ", just outside " : ", not ") + Range(l, g[1], g[2], prior);
         }
 
         // ------------------------------------------------------------------ numbers
@@ -1330,16 +1339,49 @@ namespace Why.Frontier
             return At(x, y, near) - At(room.Head, room.HeadAt);
         }
 
-        /// <summary>The head for this shape of screen.</summary>
-        void Head()
+        /// <summary>Which edges of the panes are lit, and how much.</summary>
+        static Dictionary<string, float> Edges()
         {
-            if (skin == null) return;
             Dictionary<string, float> light = new Dictionary<string, float>(StringComparer.Ordinal);
             void Light(string a, string b, float how) => light[string.CompareOrdinal(a, b) < 0 ? a + " " + b : b + " " + a] = how;
             string[] round = Outline.Split(' ');
             for (int i = 1; i < round.Length; i++) Light(round[i - 1], round[i], 1);
             Light("neckf", "neckb", 0.3f);
             foreach ((string a, string b, float how) in Ridges) Light(a, b, how);
+            return light;
+        }
+
+        static (Vector3 a, Vector3 b, Vector3 c, Vector3 lit)[] near;
+
+        /// <summary>
+        /// The near side of the same head for others who need one (the other mind that helpers bargain with): the corners of each pane, z ahead,
+        /// y up, x toward the viewer, round the point it turns about, one from crown to chin; and how much the edge opposite each corner is lit.
+        /// </summary>
+        internal static (Vector3 a, Vector3 b, Vector3 c, Vector3 lit)[] NearSide
+        {
+            get
+            {
+                if (near != null) return near;
+                Dictionary<string, float> light = Edges();
+                float Lit(string a, string b) => light.TryGetValue(string.CompareOrdinal(a, b) < 0 ? a + " " + b : b + " " + a, out float how) ? how : 0;
+                Vector3 Place(string n) => new Vector3(Deep * Profile[n].x, Profile[n].y - TurnsAt, Profile[n].z - Middling);
+                string[] panes = Panes.Split(',');
+                near = new (Vector3, Vector3, Vector3, Vector3)[panes.Length];
+                for (int i = 0; i < panes.Length; i++)
+                {
+                    string[] n = panes[i].Split(' ');
+                    near[i] = (Place(n[0]), Place(n[1]), Place(n[2]), new Vector3(Lit(n[1], n[2]), Lit(n[2], n[0]), Lit(n[0], n[1])));
+                }
+
+                return near;
+            }
+        }
+
+        /// <summary>The head for this shape of screen.</summary>
+        void Head()
+        {
+            if (skin == null) return;
+            Dictionary<string, float> light = Edges();
 
             float s = room.HeadHigh / SkullLong;
             List<Vector3> v = new List<Vector3>(), lit = new List<Vector3>();

@@ -1027,7 +1027,7 @@ namespace Why.Frontier
                 // in their row over the roads each name stands right of its light
                 if (ahead && !tall && !there && Chance(i, s, out _)) left = false;
                 if (shown) Side(l, left ? TextAlignmentOptions.Right : TextAlignmentOptions.Left);
-                Put(l, shown, near || kin || !does ? outText[i] : outName[i], at, new Vector2(there && tall ? -50 : left ? -14 : 14, 0));
+                Put(l, shown, near || kin || !does ? outText[i] : outName[i], at, new Vector2(there && tall ? -50 : (left ? -1 : 1) * (ahead && !does ? 24 : 14), 0));
             }
         }
 

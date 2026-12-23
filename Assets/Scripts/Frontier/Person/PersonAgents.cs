@@ -868,7 +868,7 @@ namespace Why.Frontier
             }
         }
 
-        /// <summary>The other mind: somebody's head and shoulders cut from facets, dim, seen from the side as it looks toward whoever it deals with.</summary>
+        /// <summary>The other mind: somebody's head cut from facets, dim, seen from the side as it looks toward whoever it deals with.</summary>
         void Other(Vector3 at, float on)
         {
             if (on <= 0.05f) return;
@@ -876,42 +876,13 @@ namespace Why.Frontier
             float r = Metres(at, upright ? 34 : 44, 0) * Mathf.Lerp(0.3f, 1, on);
             on = Mathf.Min(1, 2.5f * on);
             Color dim = GraphStyle.Humans * 0.6f;
+            // the head in profile of "Next year", so that a mind looks the same wherever one meets it
             Vector3 toward = right, side = Vector3.Cross(Vector3.up, toward).normalized;
-            Vector3 On(float round, float high, float out__) => at + (toward * Mathf.Cos(round) + side * Mathf.Sin(round)) * (out__ * r) + Vector3.up * (high * r);
+            if (Vector3.Dot(side, toEye) < 0) side = -side;
+            float s = 2.5f * r;
+            Vector3 On(Vector3 p) => at + toward * (p.z * s) + Vector3.up * (p.y * s) + side * (p.x * s);
             int n = 0;
-            void F(Vector3 a, Vector3 b, Vector3 c, float light, bool edged) => Facet(a, b, c, dim, on * light, edged ? new Vector3(1, 0, 0) : Vector3.zero, PersonLaw.Chance(n++, 62), true);
-            Vector3 crown = at + Vector3.up * (1.2f * r), chin = at + toward * (0.62f * r) - Vector3.up * (0.95f * r), nape = at - Vector3.up * (0.7f * r) - toward * (0.45f * r), nose = at + toward * (1.32f * r) - Vector3.up * (0.08f * r);
-            const int round_ = 8;
-            for (int i = 0; i < round_; i++)
-            {
-                float a = 2 * Mathf.PI * i / round_, b = 2 * Mathf.PI * (i + 1) / round_;
-                F(crown, On(b, 0.60f, 0.86f), On(a, 0.60f, 0.86f), 1, true);
-                F(On(a, 0.60f, 0.86f), On(b, 0.60f, 0.86f), On(a, -0.20f, 0.90f), 0.95f, false);
-                F(On(b, 0.60f, 0.86f), On(b, -0.20f, 0.90f), On(a, -0.20f, 0.90f), 0.95f, false);
-                // below the cheeks it closes to the chin in front and to the nape behind
-                F(On(a, -0.20f, 0.90f), On(b, -0.20f, 0.90f), i < 2 || i >= round_ - 2 ? chin : nape, 0.85f, true);
-                // the neck
-                F(On(a, -0.45f, 0.46f), On(b, -0.45f, 0.46f), On(a, -1.25f, 0.52f), 0.7f, false);
-                F(On(b, -0.45f, 0.46f), On(b, -1.25f, 0.52f), On(a, -1.25f, 0.52f), 0.7f, false);
-            }
-
-            // the nose says which way it looks, the shoulders that it is somebody
-            F(On(0, 0.34f, 0.86f), nose, On(0.6f, -0.10f, 0.86f), 1.2f, true);
-            F(On(0, 0.34f, 0.86f), On(-0.6f, -0.10f, 0.86f), nose, 1.2f, true);
-            F(nose, On(-0.6f, -0.10f, 0.86f), On(0.6f, -0.10f, 0.86f), 0.8f, false);
-            Vector3 front = at + toward * (0.75f * r) - Vector3.up * (1.55f * r), back = at - toward * (0.7f * r) - Vector3.up * (1.45f * r);
-            for (int k = 0; k < 2; k++)
-            {
-                float way = k == 0 ? 1 : -1;
-                Vector3 shoulder = at + side * (way * 1.7f * r) - Vector3.up * (1.65f * r), foot = shoulder - Vector3.up * (1.0f * r) - side * (way * 0.3f * r);
-                Vector3 neck = at + side * (way * 0.5f * r) - Vector3.up * (1.1f * r), under = at - Vector3.up * (2.7f * r);
-                F(neck, front, shoulder, 0.9f, true);
-                F(neck, shoulder, back, 0.9f, true);
-                F(front, foot, shoulder, 0.6f, false);
-                F(front, under, foot, 0.55f, true);
-                F(back, shoulder, foot, 0.5f, false);
-                F(back, foot, under, 0.5f, true);
-            }
+            foreach ((Vector3 a, Vector3 b, Vector3 c, Vector3 lit) in NextYear.NearSide) Facet(On(a), On(b), On(c), dim, on, lit, PersonLaw.Chance(n++, 62), true);
         }
 
         /// <summary>What goes on between two that bargain, and between one of them and the hand. Returns how brightly ours shines.</summary>

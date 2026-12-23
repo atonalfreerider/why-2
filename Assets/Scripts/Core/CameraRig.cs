@@ -59,6 +59,10 @@ namespace Why
         bool userActivePending;
         public bool Flying => flightT < 1;
 
+        /// <summary>How much of the flight's time is up (0 to 1) and how long it takes.</summary>
+        public float FlightShare => flightT;
+        public float FlightSeconds => flightDuration;
+
         /// <summary>
         /// The camera is on its way to another view. Until it is there, or a hand takes it, nothing it leaves behind can call it back: what
         /// stood on the stage goes now, and would fly home as it always does.

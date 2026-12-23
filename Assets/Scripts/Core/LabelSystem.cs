@@ -429,6 +429,9 @@ namespace Why
         /// </summary>
         public static Func<string, float> PartAlpha { get; set; }
 
+        /// <summary>Labels that may not stand just now (SpaceStop). Null: all may.</summary>
+        public static Func<LabelSpec, bool> Silenced { get; set; }
+
         /// <summary>
         /// Main thread: adds the screen rects (pixels, origin bottom-left, as the camera projects) of the HUD's blocks shown now
         /// to a list, every frame; role labels keep their letters out from under them, as from the blocks of
@@ -1068,7 +1071,7 @@ namespace Why
                     continue;
                 }
 
-                if (s.Hidden || (dataLabelsHidden && !s.Fixed)) continue;
+                if (s.Hidden || (dataLabelsHidden && !s.Fixed) || (Silenced != null && Silenced(s))) continue;
                 if (s.Fixed && s.FixedRange > 0 && (rig.Pose.Target - s.Data).sqrMagnitude > s.FixedRange * s.FixedRange) continue;
                 Vector3 world = s.Data;
                 float fade = 1f;

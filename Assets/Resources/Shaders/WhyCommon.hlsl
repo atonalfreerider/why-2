@@ -39,6 +39,9 @@ float4 _WhyReveal2;
 // How far the clock steps back while the camera is down among the frontier's lands (FrontierRoot.Back; 0: not at all).
 float _WhyBack;
 
+// How much of its light the line of time and all that lives along it gives up at a stop among the sizes of space (SpaceStop).
+float _WhyHush;
+
 #define WHY_TWO_PI 6.28318530718
 
 float WhyYearsAgo(float u)
@@ -146,7 +149,7 @@ float WhyReveal(float u, float rho, float id, float raw, out float glow)
 {
     glow = 1.0;
     if (raw > 0.5) return 1.0;
-    if (_WhyReveal.w < 0.5) return 1.0 - _WhyBack;
+    if (_WhyReveal.w < 0.5) return (1.0 - _WhyBack) * (1.0 - _WhyHush);
     float uu = max(u, 1e-4);
     float branch = frac(fmod(max(id, 0.0), 1024.0) * 0.6180339887);  // golden-ratio spread, exact for integer ids
     float lag = _WhyReveal2.x * max(rho, 0.0) + _WhyReveal2.y * (id > 0.5 ? branch : 0.0);

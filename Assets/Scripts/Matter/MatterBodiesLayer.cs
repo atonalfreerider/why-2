@@ -162,7 +162,9 @@ namespace Why.Matter
 
         void OnDestroy()
         {
-            if (current == this) current = null;
+            if (current != this) return;
+            current = null;
+            SpaceStop.Reset();
         }
 
         /// <summary>The views in which a body stands for an item of the red layer: the item's own name stays away there.</summary>
@@ -259,8 +261,10 @@ namespace Why.Matter
 
         const float Ease = 2.6f, FadeSpeed = 2f;
 
-        /// <summary>On the way to a view a body is already where it will be seen from there, and one that was there before glides over in so many seconds.</summary>
-        const float GlideSeconds = 0.9f;
+        /// <summary>On a flight from one view to another, as shares of its time: the old view's bodies go out where they stand, then nothing
+        /// of the chain is there while the picture moves under it, and the new ones come up one after the other, each growing out of its
+        /// blade, the last as the camera arrives.</summary>
+        const float GoneBy = 0.2f, ComesFrom = 0.6f, ComesOver = 0.26f, Grows = 0.14f;
 
         /// <summary>While the graph grows: a body kindles in the soft light ahead of the growing edge (at this share of its width) and rides out so far behind the
         /// edge of its shell (units of the path), swelling with the shell's distance from our line; just born it has this share of its size, once the edge
@@ -298,10 +302,14 @@ namespace Why.Matter
             public Spot? Now;
             public float ToU, ToRadius;
 
-            /// <summary>Where the view's own camera sees it (pixels, depth) and how large; on the way there it comes from where it was.</summary>
+            /// <summary>Where the view's own camera sees it (pixels, depth) and how large.</summary>
             public Vector3 Seen;
-            public float SeenPx, FromPx;
-            public Vector2 From;
+            public float SeenPx;
+
+            /// <summary>At the start of a flight: how much of it was there, where on the screen and how large (pixels, depth); and its place
+            /// in the order in which the new view's come up.</summary>
+            public float Was, WasPx, Turnup;
+            public Vector3 From;
 
             /// <summary>The side its name goes (0 under it, 1 right, 2 left, 3 over).</summary>
             public int Side;
@@ -322,8 +330,10 @@ namespace Why.Matter
         /// <summary>Where along their blades the bodies of a view stand, by look, for a screen (NaN: its blade is not in the picture).</summary>
         readonly Dictionary<(string, int, int), float[]> chains = new Dictionary<(string, int, int), float[]>();
         string lastView;
-        bool arriving;
-        float glide, onWay, viewDistance;
+        bool travels;
+        float viewDistance, fromDistance;
+        int framed = -1;
+        CameraPose framedPose;
         readonly ViewNames names = new ViewNames();
         ViewWatch watch;
         readonly Vector4[] tips = new Vector4[12];
@@ -450,6 +460,7 @@ namespace Why.Matter
             GraphRoot root = GraphRoot.Instance;
             glare = at => ExpansionGridLayer.Current != null && root.Rig != null ? ExpansionGridLayer.Current.Glare(root.Rig.Cam, at) : 0;
             current = this;
+            SpaceStop.Reset();
         }
 
         /// <summary>
@@ -477,6 +488,39 @@ namespace Why.Matter
             pose.Target = Vector3.Lerp(a, b, 0.5f);
             pose.Distance *= closer;
             rig.FlyTo(pose, FrameSeconds);
+            framed = small.Rank;
+            framedPose = pose;
+        }
+
+        /// <summary>A person who has come this close (a share of the view's distance) and has one wedge before the eye is at a stop.</summary>
+        const float CloseBy = 0.72f;
+
+        /// <summary>The wedge the camera is at: the one it was sent to while it stays about there, else the one a hand has brought it to.</summary>
+        int Stop(CameraRig rig)
+        {
+            GraphRoot root = GraphRoot.Instance;
+            if (travels || GraphReveal.On || Xr.XrSession.Active || root == null || root.TourActive || root.CurrentPreset == null) return -1;
+            if (lastView == null || !HasWedges(lastView) || ViewNames.Like(root.CurrentPreset) != lastView) return -1;
+            CameraPose goal = rig.Goal;
+            if (framed >= 0)
+            {
+                bool there = (goal.Target - framedPose.Target).magnitude < 0.3f * framedPose.Distance &&
+                             Mathf.Abs(Mathf.Log(goal.Distance / framedPose.Distance)) < 0.3f;
+                if (there) return framed;
+                framed = -1;
+            }
+
+            return goal.Distance < CloseBy * viewDistance && !rig.Flying ? wedges.Looked(SpaceStop.Rank) : -1;
+        }
+
+        /// <summary>What may still be read at a stop: the names of its two bodies, its count and its tens.</summary>
+        void Keep(int stop)
+        {
+            if (stop < 0) return;
+            foreach (Body body in bodies)
+                if (body.Now.HasValue && body.Name != null && (body.Rank == stop || body.Rank == stop + 1) && body.Look is not (Look.Moon or Look.FirstEarth))
+                    SpaceStop.Keep(body.Name);
+            wedges.Keep(stop);
         }
 
         const float FrameSeconds = 1.8f;
@@ -567,16 +611,22 @@ namespace Why.Matter
 
             Camera cam = GraphRoot.Instance != null && GraphRoot.Instance.Rig != null ? GraphRoot.Instance.Rig.Cam : null;
             int wide = cam != null ? cam.pixelWidth : Screen.width, high = cam != null ? cam.pixelHeight : Screen.height;
-            // a way to another view: what stays glides over on the screen, what is new is there at once
-            bool travels = lastView != null && view != lastView && preset.Id != "lens" && cam != null && !Xr.XrSession.Active;
+            // a flight to another view: the old chain goes out where it stands, the new one grows as the camera arrives
+            CameraRig flight = GraphRoot.Instance != null ? GraphRoot.Instance.Rig : null;
+            travels = lastView != null && view != lastView && preset.Id != "lens" && cam != null && !Xr.XrSession.Active && flight != null && flight.Flying;
             if (travels)
             {
-                arriving = true;
-                glide = 0;
-                onWay = 1;
+                fromDistance = flight.Pose.Distance;
+                foreach (Body body in bodies)
+                {
+                    body.Was = body.Renderer != null ? body.Alpha : 0;
+                    if (body.Was <= 0) continue;
+                    body.From = cam.WorldToScreenPoint(body.Place.position);
+                    body.WasPx = body.Drawn * flight.PixelsPerUnit(body.Place.position);
+                }
             }
-            else if (preset.Id == "lens") arriving = false;
 
+            if (view != lastView) framed = -1;
             lastView = view;
             viewDistance = pose.Distance;
             float[] chain = Chain(preset, view, wide, high);
@@ -585,13 +635,6 @@ namespace Why.Matter
                 if (body.Thing != null) body.Thing.Fixed = null;
             foreach (Body body in bodies)
             {
-                if (travels)
-                {
-                    bool was = body.Alpha > 0;
-                    body.From = was ? (Vector2)cam.WorldToScreenPoint(body.Place.position) : new Vector2(float.NaN, 0);
-                    body.FromPx = was ? body.SeenPx : 0;
-                }
-
                 body.Now = null;
                 if (body.Name != null) body.Name.Hidden = true;
                 body.Names.TryGetValue(view, out body.Name);
@@ -617,6 +660,18 @@ namespace Why.Matter
                     if (tour && body.Thing != null) body.Thing.Fixed = at; // what the tour speaks of is seen there, not on our line where it was born
                     break;
                 }
+            }
+
+            // the largest first, as they are made
+            int stand = 0;
+            foreach (Body body in bodies)
+                if (body.Now.HasValue && body.Look is not (Look.Moon or Look.FirstEarth)) stand++;
+            int turn = 0;
+            foreach (Body body in bodies)
+            {
+                if (!body.Now.HasValue) continue;
+                body.Turnup = stand > 1 ? Mathf.Min(turn, stand - 1) / (float)(stand - 1) : 0;
+                if (body.Look is not (Look.Moon or Look.FirstEarth)) turn++;
             }
 
             if (moon?.Now != null && earth != null) moon.ToRadius = earth.ToRadius * moon.Now.Value.Px / earth.Now.Value.Px;
@@ -742,43 +797,77 @@ namespace Why.Matter
             Vector4 front = grows ? Shader.GetGlobalVector(FrontId) : default;
             int count = 0;
 
-            // on the way to a view its bodies are already where they will be seen from there
-            bool way = arriving && !grows && (rig.Flying || GraphWarp.Animating || glide < GlideSeconds);
-            glide += dt;
-            onWay = way ? 1 : Mathf.MoveTowards(onWay, 0, 2.5f * dt);
-            if (onWay <= 0) arriving = false;
-            float held = arriving && !grows ? Mathf.SmoothStep(0, 1, onWay) : 0, over = Mathf.SmoothStep(0, 1, glide / GlideSeconds);
+            // how much of a flight's time is up; while it is under way the chain goes out and comes up by that
+            float share = travels ? rig.FlightShare : 1;
+            if (share >= 1 || grows) travels = false;
+            bool leaving = travels && share < GoneBy;
             Camera cam = rig.Cam;
             float tan = 2 * Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad) / Mathf.Max(cam.pixelHeight, 1);
             foreach (Body body in bodies)
             {
                 bool here = body.Now.HasValue && (body.Look != Look.Moon || earth != null), lights = here && body.Alpha <= 0;
+                float alpha, grown = 1;
                 if (grows && here)
                 {
                     if (body.Look != Look.Moon) Ride(body, front.x, front.y);
                     else body.Alpha = earth.Alpha > 0 && front.x - RidesBehind > Comes(DeepTime.Arc(MoonYa), earth.Band.Size) ? Mathf.MoveTowards(body.Alpha, 1, dt * FadeSpeed) : 0;
                     moved = true;
+                    alpha = body.Alpha;
                 }
-                else if (lights || way && here)
+                else if (leaving)
                 {
-                    // it lights up where it belongs instead of sliding in from the last view
-                    body.U = body.ToU;
-                    body.Radius = body.ToRadius;
+                    alpha = body.Was * (1 - Mathf.SmoothStep(0, 1, share / GoneBy));
+                    moved = true;
+                }
+                else if (travels)
+                {
+                    float from = ComesFrom + ComesOver * body.Turnup;
+                    grown = here ? Mathf.SmoothStep(0, 1, (share - from) / Grows) : 0;
+                    alpha = Mathf.Clamp01(3 * grown);
+                    if (here)
+                    {
+                        body.U = body.ToU;
+                        body.Radius = body.ToRadius * grown;
+                    }
+
+                    moved = true;
+                }
+                else
+                {
+                    if (lights)
+                    {
+                        // it lights up where it belongs instead of sliding in from the last view
+                        body.U = body.ToU;
+                        body.Radius = body.ToRadius;
+                    }
+
+                    alpha = Mathf.MoveTowards(body.Alpha, here ? 1 : 0, dt * FadeSpeed);
                 }
 
-                float alpha = grows && here ? body.Alpha : Mathf.MoveTowards(body.Alpha, here ? 1 : 0, dt * FadeSpeed);
-                moved |= alpha != body.Alpha || held > 0;
+                moved |= alpha != body.Alpha;
                 body.Alpha = alpha;
-                bool shown = alpha > 0;
+                bool shown = alpha > 0.002f;
                 if (body.Renderer.enabled != shown) body.Renderer.enabled = shown;
-                if (body.Name != null && body.Name.Hidden == (here && alpha > 0.5f && names.There && !(moonHid && body == moon) && !Said(body)))
+                if (body.Name != null && body.Name.Hidden == (here && !leaving && alpha > 0.5f && names.There && !(moonHid && body == moon) && !Said(body)))
                 {
                     body.Name.Hidden = !body.Name.Hidden;
                     moved = true;
                 }
 
                 if (!shown) continue;
-                if (here && !grows && body.Look != Look.Moon)
+                if (leaving)
+                {
+                    // where it stood on the screen, as deep as it lay
+                    float depth = body.From.z * rig.Pose.Distance / Mathf.Max(fromDistance, 1e-3f);
+                    Vector3 held = cam.ScreenToWorldPoint(new Vector3(body.From.x, body.From.y, depth));
+                    body.Drawn = body.WasPx * depth * tan;
+                    Set(body, held, cam);
+                    body.Material.SetVector(AtId, new Vector4(body.U, GraphStyle.MatterY, body.Rho, -1));
+                    GraphMaterials.SetAlpha(body.Material, alpha);
+                    continue;
+                }
+
+                if (here && !grows && !travels && body.Look != Look.Moon)
                 {
                     float u = Mathf.Abs(body.ToU - body.U) < 1e-6f ? body.ToU : Mathf.Lerp(body.U, body.ToU, k);
                     float r = Mathf.Abs(body.ToRadius - body.Radius) < 1e-5f * body.ToRadius ? body.ToRadius : Mathf.Lerp(body.Radius, body.ToRadius, k);
@@ -789,23 +878,9 @@ namespace Why.Matter
 
                 if (body.Look == Look.Moon) continue;
                 body.Rho = SpaceLaw.Now.Rho(body.U, body.Shell.Size);
-                Vector3 at = GraphWarp.ToWorld(body.U, GraphStyle.MatterY, body.Rho), from = eye, up = head;
+                Vector3 at = GraphWarp.ToWorld(body.U, GraphStyle.MatterY, body.Rho);
                 body.Drawn = body.Radius;
-                if (here && held > 0)
-                {
-                    // held on the screen where the view will show it, as deep as it will lie there
-                    bool was = !float.IsNaN(body.From.x);
-                    Vector2 screen = was ? Vector2.Lerp(body.From, body.Seen, over) : (Vector2)body.Seen;
-                    float depth = body.Seen.z * rig.Pose.Distance / Mathf.Max(viewDistance, 1e-3f);
-                    Vector3 there = cam.ScreenToWorldPoint(new Vector3(screen.x, screen.y, depth));
-                    float px = was && body.FromPx > 0 ? Mathf.Lerp(body.FromPx, body.SeenPx, over) : body.SeenPx;
-                    at = Vector3.Lerp(at, there, held);
-                    body.Drawn = Mathf.Lerp(body.Radius, px * depth * tan, held);
-                    from = Vector3.Lerp(eye, cam.transform.position, held);
-                    up = Vector3.Slerp(head, cam.transform.up, held);
-                }
-
-                if (here) body.Turn = Quaternion.Slerp(body.Turn, Standing.Facing(at - from, up, body.Now.Value.Above, body.Now.Value.Roll), lights || way ? 1 : k);
+                if (here) body.Turn = Quaternion.Slerp(body.Turn, Standing.Facing(at - eye, head, body.Now.Value.Above, body.Now.Value.Roll), lights || travels ? 1 : k);
                 Set(body, at, rig.Cam);
                 if (body.Fine != null)
                 {
@@ -822,7 +897,7 @@ namespace Why.Matter
                     tips[count++] = new Vector4(body.Band.Id, body.U, LetGoArc, Mathf.Lerp(1, RunsOn, alpha));
             }
 
-            if (earth != null && earth.Alpha > 0)
+            if (!leaving && earth != null && earth.Alpha > 0)
             {
                 // daylight from the Sun where it is on the graph, or from the upper left
                 Vector3 light = sun != null && sun.Alpha > 0
@@ -848,14 +923,17 @@ namespace Why.Matter
             }
 
             MoteMaterials.SetTips(tips, count);
-            Ends(rig);
+            Ends(rig, leaving);
             wedges.Tick(ctx, rig, ends, glare);
+            int stop = Stop(rig);
+            Keep(stop);
+            SpaceStop.Tick(ctx, rig, stop, wedges.WordsOf(stop));
             Names(ctx, rig, moved);
             names.Tick(ctx, rig);
         }
 
         /// <summary>What the wedges are drawn between: each body as it stands now, by the rank of its blade.</summary>
-        void Ends(CameraRig rig)
+        void Ends(CameraRig rig, bool leaving)
         {
             foreach (SpaceWedges.End end in ends)
             {
@@ -877,10 +955,12 @@ namespace Why.Matter
                 }
 
                 SpaceWedges.End end = ends[body.Rank];
-                // of the Earths only one is there at a time; one that goes does not push away one that stands
-                if (end.Here && !body.Now.HasValue) continue;
-                if (!end.Here && end.Alpha > body.Alpha && !body.Now.HasValue) continue;
-                end.Here = body.Now.HasValue;
+                // of the Earths only one is there at a time; one that goes does not push away one that stands. The bodies of the view one
+                // is leaving keep their wedges while they go out
+                bool stands = leaving || body.Now.HasValue;
+                if (end.Here && !stands) continue;
+                if (!end.Here && end.Alpha > body.Alpha && !stands) continue;
+                end.Here = stands;
                 end.Alpha = body.Alpha;
                 end.Rank = body.Rank;
                 end.U = body.U;

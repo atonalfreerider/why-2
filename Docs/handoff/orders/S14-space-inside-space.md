@@ -39,3 +39,9 @@ and nothing says they are.
 **Yours:** `Assets/Scripts/Matter/*`, their shaders, `MatterScaleTests.cs`, `DeepTime.cs` and the lines that show its labels, the film list.
 **Pictures:** `overview`, `cosmos`, `stars`, `earth`, `life`, wide and `@1080x2160`; the new film.
 **Good enough:** a stranger who sees "Cosmos" without the sentence says: "that little spot in the galaxy is this, enlarged, a thousand times".
+
+## Answer
+
+Built on 22 December 2026 (`1d105fd`, `8267890`), polished by S18 (`7dacff5`, `3762aaa`, `7e1e1d0`), merged the same day. On every blade lies a body; a bright spot on it is the whole of the next, and a wedge of dark glass opens from the one to the other with a rib for every ten times wider. Dates are words ("4.5 bn years ago"). The film goes down the sizes with a stop at each wedge.
+
+Left over: nothing of this order; what S18 left stands there.

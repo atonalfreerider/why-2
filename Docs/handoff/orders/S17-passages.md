@@ -33,3 +33,13 @@ Three strangers saw the films on 22 December 2026. The flight from the Tree to a
 **Pictures:** each passage as a film of 20 frames a second, looked at frame by frame; no frame may be empty or show both pictures through each other.
 **Cost:** no hitch over 25 ms on the desktop.
 **Good enough:** shown ten frames of passage 1, a stranger says "the crowns turned into those bands".
+
+## Answer
+
+Built on 22 December 2026 (A: `0759ad4`, `ea59639`, `5b0e23c`, `4b54156`, `479da4b`, `2a26c97`; B: `4e38a65`, `843f511`, `3cfe307`), merged the same day. Crowns of the Tree fly to the river and lie down as strands; the fifteen roads draw together into the river; a person's road becomes the road of their kind of work, and home again; with motion switched off all of it is a cut. "Next year" says how past guesses fared and what nobody foresaw. "States": fourteen lands with a road, the rest one dark bed. A test checks that each pair of crown and strand is there (`43e9d92`).
+
+Point 13: a tab pressed and the year turned at once now show the year that was turned to.
+
+Changed when merging: the names that flew along stand for six seconds beside their strands, then the river has its fourteen names again.
+
+Left over: from "Next year" to another tab the edge glides from 880 to 690 pixels instead of standing still; with motion switched off the way from the Tree leads to "Next year", otherwise to "Work".

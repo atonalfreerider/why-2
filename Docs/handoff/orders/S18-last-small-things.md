@@ -20,3 +20,9 @@
 **Truth:** nothing about numbers changes. **Light and speed** as before: the wood stays under a third of the Tree's light; under 11 ms a frame.
 
 **Good enough when** the pictures of S14 and S15, taken again, show no stray line, no count on a rib and three kinds of trees, and all four test suites pass.
+
+## Answer
+
+Built on 22 December 2026 (A: `7dacff5`, `3762aaa`, `7e1e1d0`; B: `dee4b4b`), merged the same day. `MatterScaleTests`: 14 of 14. All four suites on the merged build: 290 pictures, 0 problems. Race check: one new entry, looked at, harmless, now known.
+
+Left over: in "Early Earth" on a wide screen the village stands across the line of life, beside "3.8 bn years ago"; on an upright screen the wood is a thicket.

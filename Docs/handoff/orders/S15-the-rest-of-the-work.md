@@ -33,3 +33,9 @@ In every year one leaf stands for the same part of all that was made, but the tr
 **Pictures:** `mode=why year=1900`, 1929, 1980, 2015, today, wide and upright; `lens=money`; a chosen firm (the wood goes darker still); films of 2000 → 2015 and 2015 → today, looked at frame by frame.
 **Cost:** under 1.5 ms a frame more on the desktop, nothing on the phone but one mesh.
 **Good enough:** a stranger who sees 1929 and 2015 side by side says: "in 2015 most of the work is somewhere else, not in this tree".
+
+## Answer
+
+Built on 22 December 2026 (`599c781`, `3c70b87`, `2fc16f1`), polished by S18 (`dee4b4b`), merged the same day. A dark wood holds the work that is not drawn, with its share in words, worked out from the data: in 2015 95 of 100 dollars, today 58. A change of year grows from the ground up in two seconds. "The world" or "United States" stands beside the year. The ring's flame and thread follow the shares of the year.
+
+Found when merging and mended: the wood stood before the Tree for somebody who stands beside a person; it now goes dark there, and with a Tree that sinks (`413d9aa`).

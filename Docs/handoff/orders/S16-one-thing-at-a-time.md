@@ -45,3 +45,9 @@ all ("a treasure, well guarded, and the others try and fail").
 **Yours:** `Assets/Scripts/Frontier/Person/*`, their shaders, `person_bodies.py`, `person_hand.py`.
 **Pictures:** nurse, truck driver, cashier, teacher, founder, sleeper at `door=people`, `money`, `future`; before and after `output=made-once`; helpers for the teacher; the phone. Films of People → Future and of one errand.
 **Good enough:** of the founder a stranger says "this slice of the wheel is his"; of the nurse "her arm is armoured, five rows"; of the helpers "that one is fetching something".
+
+## Answer
+
+Built on 22 December 2026 (A: `ce67e09`, `6a2db7d`, `a7e098d`, `a2f49dc`; B: `ca1e31c`, `29898a9`, `4627195`), merged the same day. Armour in rows on the forearm; a founder's wheel of a hundred blades with eight of gold; roads only where one asks for them; one errand at a time with the rest dark; a child that is a child; the thing made leaves the hand and its copies go out.
+
+Left over: the near hand's small slabs lie loose; the Tree and the golden river are not dimmed during an errand; the other head can look like a chess piece; on a phone the child stands far off; the light from the brow may still read as a torch.

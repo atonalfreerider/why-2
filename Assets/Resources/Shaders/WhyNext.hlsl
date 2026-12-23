@@ -8,7 +8,7 @@
 TEXTURE2D_FLOAT(_NxPast);     // a row per strand, a column per year: the angles it runs between; the last row: the river's radius
 TEXTURE2D_FLOAT(_NxArm);      // two rows per strand, from the curtain to the year that is told, as heights over its lane (below 0: under it): the ends of the
                               // ranges (80 low, 50 low, 50 high, 80 high); what came, the arm's radius as expected (0: no forecast) and as it came, the middle
-TEXTURE2D_FLOAT(_NxStrand);   // a column per strand: where it leaves the river (up from its middle, half height, half depth), how much it is there;
+TEXTURE2D_FLOAT(_NxStrand);   // a column per strand: where it lies in the river (up from its middle, half height), where its road leaves it, how much it is there;
                               // its lane, how far back, its light, years reality is known; its tiers, and how far it has a road of its own (0: only its share of the bed; 2: no lands, no bed);
                               // threads side by side in its layer, how it ends (1 it leaves its cloud, -1 it held, 0 neither is told), the year it
                               // leaves its cloud, how far its middle can be told (a share of the way; 0: not at all; below 0: nor its range from there on)
@@ -89,7 +89,7 @@ NxRiver NxRiverAt(float x)
 
 struct NxStrand
 {
-    float y, high, deep, there;
+    float y, high, start, there;     // start: where its road ahead leaves the river, as y is where it lies in it
     float lane, back, glow, known;
     float3 works;
     float road, layer;   // road: of lands, 1 it has a road of its own ahead, 0 it runs on in the dark bed with the others; 2 no lands
@@ -102,7 +102,7 @@ NxStrand NxLoad(int s)
 {
     float4 a = LOAD_TEXTURE2D_LOD(_NxStrand, int2(s, 0), 0), b = LOAD_TEXTURE2D_LOD(_NxStrand, int2(s, 1), 0), c = LOAD_TEXTURE2D_LOD(_NxStrand, int2(s, 2), 0);
     NxStrand k;
-    k.y = a.x; k.high = a.y; k.deep = a.z; k.there = a.w;
+    k.y = a.x; k.high = a.y; k.start = a.z; k.there = a.w;
     k.lane = b.x; k.back = b.y; k.glow = b.z; k.known = b.w;
     k.works = c.xyz;
     k.road = c.w;
@@ -128,7 +128,7 @@ float3 NxLaneAt(NxStrand k, float ahead, out float part)
 {
     part = NxPart(ahead);
     float2 bed = NxBed(_NxTime.x);
-    return float3(_NxTime.x + ahead * _NxTime.w * _NxTime.y, lerp(_NxEnds.z + bed.x + k.y, k.lane, part), lerp(bed.y, k.back, part));
+    return float3(_NxTime.x + ahead * _NxTime.w * _NxTime.y, lerp(_NxEnds.z + bed.x + k.start, k.lane, part), lerp(bed.y, k.back, part));
 }
 
 // years up to which reality is drawn for a strand

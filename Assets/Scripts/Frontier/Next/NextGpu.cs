@@ -38,6 +38,9 @@ namespace Why.Frontier
             /// <summary>The height an arm keeps to if nothing changes, how far back it runs, the room over and under it.</summary>
             public readonly float[] Lane = new float[Most], Back = new float[Most], Over = new float[Most], Under = new float[Most];
 
+            /// <summary>The arms of this forecast, the one that ends lowest first.</summary>
+            public int[] Order;
+
             /// <summary>The arms as they are drawn, two rows each, for so many years told.</summary>
             public Vector4[] Rows;
 
@@ -65,7 +68,7 @@ namespace Why.Frontier
         /// <summary>The thickness every arm would have by its own amount in its newest forecast.</summary>
         readonly float[] wide = new float[Most];
 
-        /// <summary>Where each strand leaves the river at the curtain (from the river's middle), and half its height and depth there.</summary>
+        /// <summary>Where each strand lies in the river at the curtain (from the river's middle), half its height there, and where its road leaves.</summary>
         readonly Vector3[] root = new Vector3[Most];
 
         /// <summary>
@@ -185,22 +188,24 @@ namespace Why.Frontier
         const float MostRise = 4.2f;
 
         /// <summary>
-        /// The lanes of one forecast lie close together, matter below, life over it, mind on top; inside each of them they are ordered by
-        /// what was foretold, so that the arms part and do not cross. How wide the delta gets is up to the forecasts.
+        /// The lanes of one forecast lie close together, ordered by what was foretold and by nothing else, so that a road that ends higher
+        /// grows faster than one that ends lower (the line at the foot says so). Ordered by tier first, as the layers of the river are, a
+        /// thing of the lowest tier that grows ran downward. How wide the delta gets is up to the forecasts.
         /// </summary>
         Fan Lanes(NextBook.Group g, int cast)
         {
             Fan f = new Fan();
             List<NextBook.Strand> there = g.Strands.FindAll(s => s.At[cast] != null);
             float Grows(NextBook.Strand s) => s.At[cast].Mid[Mathf.Min(g.Told, Mathf.Min(s.At[cast].Sure, s.At[cast].Ahead))];
-            there.Sort((a, b) => a.Tier != b.Tier ? a.Tier.CompareTo(b.Tier) : Grows(a) != Grows(b) ? Grows(a).CompareTo(Grows(b)) : a.Index.CompareTo(b.Index));
-            int n = there.Count, tiers = 0;
-            for (int i = 1; i < n; i++) tiers += there[i].Tier != there[i - 1].Tier ? 1 : 0;
-            float wide01 = n > 1 ? 1.2f * Mathf.Pow(n - 1, 0.25f) * (NextStage.Upright ? 1.05f : 1) : 0, gap = n > 1 ? wide01 / (n - 1 + tiers) : 0, y = NextStage.River - 0.5f * wide01;
+            there.Sort((a, b) => Grows(a) != Grows(b) ? Grows(a).CompareTo(Grows(b)) : a.Index.CompareTo(b.Index));
+            int n = there.Count;
+            f.Order = new int[n];
+            for (int i = 0; i < n; i++) f.Order[i] = there[i].Index;
+            float wide01 = n > 1 ? 1.2f * Mathf.Pow(n - 1, 0.25f) * (NextStage.Upright ? 1.05f : 1) : 0, gap = n > 1 ? wide01 / (n - 1) : 0, y = NextStage.River - 0.5f * wide01;
             for (int i = 0; i < n; i++)
             {
                 int s = there[i].Index;
-                if (i > 0) y += there[i].Tier != there[i - 1].Tier ? 2 * gap : gap;
+                if (i > 0) y += gap;
                 f.Lane[s] = y;
                 // the arms open like the bell of a horn: the middle ones come toward the viewer; neighbours run one behind the other
                 float v = n > 1 ? (y - NextStage.River) / (0.5f * wide01) : 0, weave = (i * 2 % 5 - 2) * 0.5f;
@@ -259,6 +264,24 @@ namespace Why.Frontier
         /// <summary>Half the breadth of the thinnest arm: below it its bands could not be told apart.</summary>
         const float Thinnest = 0.032f;
 
+        readonly float[] leave = new float[Most], leaveNext = new float[Most];
+
+        /// <summary>
+        /// Where the roads of one forecast leave the river: stacked as the layers are, but in the order in which they end, so that they
+        /// part without crossing one another just past the curtain. An arm that has no road keeps the height of its layer.
+        /// </summary>
+        void Leave(Fan f, float[] into)
+        {
+            float y = float.MaxValue;
+            for (int s = 0; s < Most; s++) into[s] = root[s].x;
+            foreach (int s in f.Order) y = Mathf.Min(y, root[s].x - root[s].y);
+            foreach (int s in f.Order)
+            {
+                into[s] = y + root[s].y;
+                y += 2 * root[s].y;
+            }
+        }
+
         void Arms(NextBook.Group g)
         {
             float year = NextState.Turned;
@@ -269,14 +292,24 @@ namespace Why.Frontier
             int i0 = (int)past, i1 = Mathf.Min(i0 + 1, g.Last - g.First);
             float f = past - i0, radius = Mathf.Max(0.10f, NextStage.Radius * Mathf.Lerp(g.Thick[i0], g.Thick[i1], f));
             Fan first = Of(g, a), second = t > 0 ? Of(g, b) : first;
+            // the layers first: where each lies in the river in this year
+            for (int s = 0; s < g.Strands.Count; s++)
+            {
+                NextBook.Strand k = g.Strands[s];
+                float lo = Mathf.Lerp(k.From[i0], k.From[i1], f), hi = Mathf.Lerp(k.To[i0], k.To[i1], f);
+                float y = 0.5f * radius * (Mathf.Sin(lo) + Mathf.Sin(hi)), hy = Mathf.Max(0.012f, 0.5f * radius * (Mathf.Sin(hi) - Mathf.Sin(lo)));
+                root[s] = new Vector3(y, hy, y);
+            }
+
+            Leave(first, leave);
+            Leave(second, leaveNext);
             for (int s = 0; s < g.Strands.Count; s++)
             {
                 NextBook.Strand k = g.Strands[s];
                 bool ina = k.At[a] != null, inb = t > 0 ? k.At[b] != null : ina;
                 float there = ina && inb ? 1 : ina ? 1 - t : inb ? t : 0, u = !ina ? 1 : !inb ? 0 : t;
-                float lo = Mathf.Lerp(k.From[i0], k.From[i1], f), hi = Mathf.Lerp(k.To[i0], k.To[i1], f);
-                float y = 0.5f * radius * (Mathf.Sin(lo) + Mathf.Sin(hi)), hy = Mathf.Max(0.012f, 0.5f * radius * (Mathf.Sin(hi) - Mathf.Sin(lo)));
-                root[s] = new Vector3(y, hy, radius * Mathf.Cos(Mathf.Clamp(Mathf.Asin(Mathf.Clamp(y / radius, -1, 1)), -1.5f, 1.5f)));
+                // where its road leaves the river; one that is asked about alone runs straight on from its layer
+                root[s].z = Mathf.Lerp(Mathf.Lerp(leave[s], leaveNext[s], u), root[s].x, Mathf.SmoothStep(0, 1, asked[s]));
                 strandRow[s] = new Vector4(root[s].x, root[s].y, root[s].z, there);
                 step[s] = rise;
                 if (ina || inb)
@@ -779,7 +812,7 @@ namespace Why.Frontier
         {
             Vector2 bed = NextStage.Bed(Curtain);
             float part = NextStage.Part(h / Mathf.Max(0.5f, ahead));
-            return new Vector3(Curtain + h * PerYear, Mathf.Lerp(NextStage.River + bed.x + root[s].x, lane[s], part) + above, Mathf.Lerp(bed.y, back[s], part));
+            return new Vector3(Curtain + h * PerYear, Mathf.Lerp(NextStage.River + bed.x + root[s].z, lane[s], part) + above, Mathf.Lerp(bed.y, back[s], part));
         }
 
         Vector4 Row(int row, float h)

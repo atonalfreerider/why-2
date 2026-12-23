@@ -1,5 +1,5 @@
 @1600x900
-# The American Tree in six years, 1900 to 2015, and what may come of its work. One country all the way, so that one can compare.
+# The American Tree in six years, 1900 to 2015, and what a rule said in 2015 about its work. One country all the way, so that one can compare.
 set view=frontier wait=1
 set2 mode=why year=1900 wait=8
 a film=5
@@ -15,4 +15,4 @@ g film=10 cue=0.1:mode=next cue=0.2:group=industry
 #| 17.8 22.8 1980: computers, rented by the hour
 #| 23.8 28.8 2000: the internet, on telephone lines and chips
 #| 29.8 35.8 2015: the phone, and computers in the cloud. Shops and farms still stand, in the wood behind
-#| 37.0 44.4 America from today: no line but many roads
+#| 37.0 44.4 Reckoned from 2015, with nothing later: no line but many roads. The button shows what came

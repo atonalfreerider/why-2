@@ -34,7 +34,7 @@ Twenty minutes, in this order. **New since the morning** is marked with a star.
 9. **Space** once more, *Where*: the lands, as large as their power.
 10. **T** shows the steps a stranger is shown, **H** the help.
 
-**Without the build:** the silent films in `Captures/films/` (made on this computer, not in Git; `python3 Tools/look/film.py` makes them anew) and the page of results, [One year ahead](../theory/year/index.html).
+**Without the build:** the seven silent films in `Captures/films/` (space, years, who-keeps, one-life, helpers, seen, next-year; each asks one question; made on this computer, not in Git; `python3 Tools/look/film.py` makes them anew) and the page of results, [One year ahead](../theory/year/index.html).
 
 ### Known, no need to report
 

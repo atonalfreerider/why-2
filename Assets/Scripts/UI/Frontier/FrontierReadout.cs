@@ -445,7 +445,8 @@ namespace Why.UI
             y += portrait ? 25 : 32;
             Vector2 s = FrontierUi.Balanced(sentence.Text, width);
             HudKit.PlaceTopLeft(sentence.Rect, 0, y, s);
-            s.y = Mathf.Max(s.y, block);
+            // on a wide screen nothing stands under the next year's one line but its grey words: they come close
+            if (!(FrontierMode.Now == Mode.Next && NextState.Yearly && !portrait && !FrontierWalk.Running)) s.y = Mathf.Max(s.y, block);
             y += s.y + (portrait ? 12 : 18);
             // the walk's buttons stand under its sentence, in the path's place
             FrontierWalk.RowAt = new Vector2(head.anchoredPosition.x, s.y + 14 - head.anchoredPosition.y - sentence.Rect.anchoredPosition.y);
@@ -653,7 +654,14 @@ namespace Why.UI
             if (FrontierMode.Now != Mode.Where)
             {
                 string says = Mine?.Light?.Invoke() ?? "";
-                if (light.text != says) light.text = says;
+                if (light.text != says)
+                {
+                    // a second line grows upward: the colours under it stay where they are
+                    light.text = says;
+                    bool two = says.IndexOf('\n') >= 0;
+                    HudKit.PlaceTopLeft(light.rectTransform, 0, two ? -19 : 0, new Vector2(two ? 430 : 330, two ? 39 : 20));
+                }
+
                 lightLevel = -1;
                 return;
             }

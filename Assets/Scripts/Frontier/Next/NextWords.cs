@@ -411,8 +411,11 @@ namespace Why.Frontier
             return key = list.ToArray();
         }
 
+        /// <summary>What a road's breadth means, and, where all roads are there to be compared, what the height it ends at does.</summary>
+        const string Broader = "The broader the road, the more ways go there", Higher = "Higher up: grows faster than the rest";
+
         internal static string Light() => Covered || NextState.Yearly ? "" : NextState.Stop != null ? "Loose: what was foretold. Solid: what happened"
-            : !NextState.Happened || NextState.Open ? "The broader the road, the more ways go there" : Surprised ? "Loose: what could have come. White: a surprise" : "Loose: what could have come. Solid: what came";
+            : !NextState.Happened || NextState.Open ? NextState.Picked != null || NextState.Example != null ? Broader : Higher + "\n" + Broader : Surprised ? "Loose: what could have come. White: a surprise" : "Loose: what could have come. Solid: what came";
 
         static int looked = -1;
         static bool surprised;

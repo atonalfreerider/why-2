@@ -48,7 +48,7 @@ namespace Why.UI
         }
 
         readonly RectTransform panel, inside, buttons;
-        readonly Image accent, edge, thread, ends, ring;
+        readonly Image accent, edge, thread, ends, ring, along, upward; // the last two: the line to a name, in two straight pieces
         readonly TextMeshProUGUI title, subtitle, text, source, called;
         readonly FrontierWord close, more, others;
         readonly List<Row> rows = new List<Row>();
@@ -94,6 +94,8 @@ namespace Why.UI
             thread = FrontierUi.Picture(ties, "Tie", FrontierMark.Thread, FrontierUi.Plain, 6);
             ends = FrontierUi.Picture(ties, "Far tie", FrontierMark.Ends, FrontierUi.Plain, 6);
             ring = FrontierUi.Picture(ties, "Tied", FrontierMark.Ring, FrontierUi.Bright, 22);
+            along = Piece(ties, "To its name");
+            upward = Piece(ties, "Past the names");
             called = FrontierUi.Bare(HudKit.Line(ties, "Called", "", 17, FrontierUi.Bright, FontStyles.Normal, TextAlignmentOptions.Center));
             panel = FrontierUi.Glass(parent, "Card");
             group = panel.gameObject.AddComponent<CanvasGroup>();
@@ -118,7 +120,50 @@ namespace Why.UI
             Untie();
         }
 
-        void Untie() => edge.enabled = thread.enabled = ends.enabled = ring.enabled = called.enabled = false;
+        void Untie() => edge.enabled = thread.enabled = ends.enabled = ring.enabled = called.enabled = along.enabled = upward.enabled = false;
+
+        static Image Piece(RectTransform parent, string name)
+        {
+            Image line = UiFactory.Rect(parent, name).gameObject.AddComponent<Image>();
+            line.raycastTarget = false;
+            return line;
+        }
+
+        /// <summary>
+        /// The line from the card to a thing's name: level where the name stands beside the card, else down past the ends of all names
+        /// (on a phone up past them) and then level to its own. Straight pieces, bright all the way.
+        /// </summary>
+        void TieName(float dt, CameraRig rig, float scale, Rect at)
+        {
+            (Vector3 end, Vector3 clear) = pick.AtName();
+            Vector3 p = rig.Cam.WorldToScreenPoint(end), q = rig.Cam.WorldToScreenPoint(clear);
+            Vector2 name = new Vector2(p.x, p.y) / Mathf.Max(scale, 1e-4f);
+            bool free = p.z > 0 && name.x > 0 && name.y > 0 && name.x < canvas.x && name.y < canvas.y && (portrait ? name.y > at.yMax + 14 : name.x < at.xMin - 20);
+            tie = Mathf.MoveTowards(tie, free && open ? 1 : 0, dt * (free ? 3 : 8));
+            edge.enabled = thread.enabled = ends.enabled = ring.enabled = called.enabled = false;
+            along.enabled = tie > 0;
+            bool level = !portrait && name.y > at.yMin + 24 && name.y < at.yMax - 26;
+            upward.enabled = tie > 0 && !level;
+            if (tie <= 0) return;
+
+            Vector2 from = portrait ? new Vector2(Mathf.Clamp(q.x / Mathf.Max(scale, 1e-4f), at.xMin + 24, at.xMax - 24), at.yMax)
+                : level ? new Vector2(at.xMin, name.y) : new Vector2(at.xMin + 24, name.y < at.yMin ? at.yMin : at.yMax);
+            Vector2 corner = new Vector2(from.x, name.y);
+            float first = (corner - from).magnitude, whole = first + Mathf.Abs(corner.x - name.x), drawn = whole * tie;
+            Color c = FrontierUi.Plain;
+            c.a = 0.8f * tie;
+            const float Thick = 1.5f;
+            if (upward.enabled)
+            {
+                float y = Mathf.MoveTowards(from.y, corner.y, drawn);
+                upward.color = c;
+                upward.rectTransform.Place(Vector2.zero, Vector2.zero, new Vector2(from.x - 0.5f * Thick, Mathf.Min(from.y, y)), new Vector2(Thick, Mathf.Abs(y - from.y)));
+            }
+
+            float x = Mathf.MoveTowards(corner.x, name.x, Mathf.Max(0, drawn - first));
+            along.color = c;
+            along.rectTransform.Place(Vector2.zero, Vector2.zero, new Vector2(Mathf.Min(x, corner.x), corner.y - 0.5f * Thick), new Vector2(Mathf.Abs(x - corner.x), Thick));
+        }
 
         TextMeshProUGUI Text(string name, float size, Color color) => UiFactory.Text(inside, name, "", size, color);
 
@@ -478,6 +523,13 @@ namespace Why.UI
         /// <summary>The hairline from the card to the thing, level where the thing stands beside the card.</summary>
         void Tie(float dt, CameraRig rig, float scale, Rect at)
         {
+            if (pick?.AtName != null)
+            {
+                TieName(dt, rig, scale, at);
+                return;
+            }
+
+            along.enabled = upward.enabled = false;
             Vector3 p = pick != null ? rig.Cam.WorldToScreenPoint(pick.World) : Vector3.back;
             Vector2 thing = new Vector2(p.x, p.y) / Mathf.Max(scale, 1e-4f);
             bool seen = p.z > 0 && thing.x > 8 && thing.y > 8 && thing.x < canvas.x - 8 && thing.y < canvas.y - 8;

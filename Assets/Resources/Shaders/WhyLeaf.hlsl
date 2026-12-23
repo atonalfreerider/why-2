@@ -20,6 +20,7 @@ TEXTURE2D_FLOAT(_ChFall);  // for each thing, by the turn of a leaf: the month i
 #define CH_STOP 6   // how much the stop holds it; which part of its leaves never falls; which part hangs again at the end; from where on, to the sides, new ones open
 #define CH_FILL 7   // what part of its room its leaves fill this moment, while the year turns and as they fall; the same if nothing had stopped
 #define CH_FLY 8    // the way from where its crown goes to where it was, and how far it has come (1: it stands)
+#define CH_BACK 9   // and two, for those of two years that are gone and still done: the crown of the wood their leaves go back to (before it), its breadth (0: none do)
 #define CH_STEPS 32 // so many steps _ChFall has, the closer together the less is lost (Level in ChainLeafFate.cs)
 
 #define CH_LOBE_BROAD 1.08 // a lobe is broader than tall, as in ChainPad.cs
@@ -138,6 +139,7 @@ struct ChFate
     float fresh;    // it has just opened
     float3 bed;     // where the ground looks on which it lies
     float year;     // 1: it falls, or lies, because the year turned
+    float back;     // more than 0: it is on its way back into the wood; 1: it has gone out there
 };
 
 // Down through the air from its twig: slowly at first, to and fro, turning; s from 0 to 1.
@@ -229,6 +231,23 @@ void ChLeaves(inout ChFate f, float since, float high, float3 luck, float leaf, 
     f.whole *= 1 - smoothstep(1.55, 2.05, since);
 }
 
+// The crown is not drawn any more, but the work is done all the same: a part of its leaves goes back into the wood behind, up and
+// away, and goes out in the crown of the wood that takes it.
+void ChBack(inout ChFate f, float since, float4 into, float3 luck)
+{
+    float wait = 0.05 + 0.40 * frac(luck.y * 5.3 + luck.x), lasts = 1.05 + 0.55 * frac(luck.x * 7.7 + luck.z), s = saturate((since - wait) / lasts);
+    f.year = 1;
+    if (s <= 0) return;
+    float3 aim = into.xyz + into.w * float3(0.9 * (luck.x + luck.z - 1), 0.6 * (frac(luck.y * 3.7) - 0.3), 0);
+    // slowly off its twig, and slowly into the dark
+    float t = s * s * (3 - 2 * s);
+    float3 p = lerp(f.at, aim, t);
+    p.y += (0.25 + 0.55 * frac(luck.z * 9.1)) * sin(3.14159265 * t);
+    f.at = p;
+    f.back = max(0.01, s);
+    f.whole *= 1 - smoothstep(0.80, 1, s);
+}
+
 // The thing lives on and its crown goes to another place: each of its leaves flies there in its own time, in an arc, so that the leaves
 // are seen to go from the old crown to the new one. The crown itself stands where its thing is this moment.
 void ChFlies(inout ChFate f, int i, float3 luck)
@@ -305,6 +324,8 @@ ChFate ChFateOf(int i, ChNode n, float before, float4 at, float3 way, float chan
     f.loose = 0;
     f.bed = float3(0, 1, 0);
     f.year = 0;
+    f.back = 0;
+    float4 into = 0;
     // a leaf that falls with a year belongs to one of two such years
     bool gone = false;
     float since = 0;
@@ -320,6 +341,7 @@ ChFate ChFateOf(int i, ChNode n, float before, float4 at, float3 way, float chan
             f.whole = saturate(falls.z - before);
             f.fresh = 0;
             since = falls.w;
+            into = LOAD_TEXTURE2D_LOD(_ChCount, int2(i, first ? CH_BACK : CH_BACK + 1), 0);
         }
     }
 
@@ -332,6 +354,8 @@ ChFate ChFateOf(int i, ChNode n, float before, float4 at, float3 way, float chan
     }
     // what a stop has taken already goes from where it lies
     else if (down) f.whole *= f.loose > 0 ? saturate(1 - 1.4 * since) : 0;
+    // half of them, of a trade that is still done, go back into the wood; the others fall
+    else if (into.w > 0 && !root && frac(luck.y * 13.7 + luck.z * 3.1) < 0.5) ChBack(f, since, into, luck);
     else ChLeaves(f, since, at.y, luck, leaf, root);
     return f;
 }

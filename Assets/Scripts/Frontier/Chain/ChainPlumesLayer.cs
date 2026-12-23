@@ -6,8 +6,8 @@ using UnityEngine.Rendering;
 namespace Why.Frontier
 {
     /// <summary>
-    /// Wealth in the air: gold rises as loose grain from every crown where money turns gold, as many grains as it has golden leaves,
-    /// up to the ring and along it to those who own; loans and new shares rain back from there, most of it on the peak. Of one who
+    /// Wealth in the air: gold rises from every crown where money turns gold in small cut splinters that point up, as much of it as
+    /// the crown has golden leaves, up to the ring and along it to those who own; loans and new shares rain back from there, most of it on the peak. Of one who
     /// steers and is picked, threads of light run down to the firms they hold. Drawn by Why/ChVapour; how bright each of it is says
     /// <see cref="ChainRing"/>.
     /// </summary>
@@ -18,8 +18,14 @@ namespace Why.Frontier
         /// <summary>From how many crowns gold rises at most, the richest first, and how many of them are spoken of.</summary>
         const int Sources = 16, Spoken = 3;
 
-        /// <summary>The grains there are in all, and how many rise for a golden leaf, on a wide screen and on one held upright.</summary>
+        /// <summary>
+        /// The measure of the gold in the air, and how much of it rises for a golden leaf, on a wide screen and on one held upright:
+        /// a crown has of all splinters as large a part as its golden leaves are of so many.
+        /// </summary>
         const int Grains = 2400;
+
+        /// <summary>The splinters there are in all: few and large enough that one sees which way each of them points.</summary>
+        const int Splinters = 220;
 
         const float PerLeaf = 1.05f, PerLeafUpright = 0.70f;
 
@@ -86,7 +92,7 @@ namespace Why.Frontier
             if (net == null) return;
             ChainVapour v = new ChainVapour();
             int fewer = Application.isMobilePlatform ? 3 : 1;
-            for (int i = 0; i < Grains / fewer; i++)
+            for (int i = 0; i < Splinters / fewer; i++)
             {
                 // which dollar of the year's profit it is, on which side of the ring: with whom that arrives says the year's table
                 float dollar = (v.U < 0.5f ? -1 : 1) * Mathf.Max(1e-5f, v.U);

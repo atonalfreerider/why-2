@@ -297,6 +297,8 @@ namespace Why.UI
             string where = sent ? "" : FrontierMode.Words[(int)FrontierMode.Now]?.YearPlace?.Invoke() ?? "";
             if (ScreenLayout.IsPortrait && where == "United States") where = "U.S.";
             if (place.text != where) place.text = where;
+            // a line under the name (a new land) needs room on a phone, or it would lie on the button below
+            if (ScreenLayout.IsPortrait) large.anchoredPosition = new Vector2(large.anchoredPosition.x, foot + (where.IndexOf('\n') >= 0 ? 24 : 0));
             // today the year is not written over it: the row's own word says it, and a law's way in stands there
             figure.enabled = note.enabled = !now || where.Length == 0;
             figureFade.Show(fits && FrontierMode.Now != Mode.Next && !low && (!now || stir > 0 || where.Length > 0));

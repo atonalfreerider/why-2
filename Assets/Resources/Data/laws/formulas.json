@@ -1,0 +1,2119 @@
+{
+ "size": 4096,
+ "pictures": 2,
+ "letters": 64,
+ "items": {
+  "light-cone": {
+   "tex": "ds^2 = -c^2 \\, dt^2 + dx^2",
+   "n": 1,
+   "x": 1988,
+   "y": 1112,
+   "w": 693,
+   "h": 75
+  },
+  "noether": {
+   "tex": "\\partial_\\mu j^\\mu = 0",
+   "n": 0,
+   "x": 3778,
+   "y": 3972,
+   "w": 280,
+   "h": 93
+  },
+  "least-action": {
+   "tex": "\\delta S = \\delta \\int L \\, dt = 0",
+   "n": 0,
+   "x": 592,
+   "y": 3972,
+   "w": 553,
+   "h": 105
+  },
+  "einstein-field": {
+   "tex": "G_{\\mu\\nu} + \\Lambda g_{\\mu\\nu} = \\frac{8 \\pi G}{c^4} T_{\\mu\\nu}",
+   "n": 0,
+   "x": 389,
+   "y": 3238,
+   "w": 756,
+   "h": 148
+  },
+  "quantum-wave": {
+   "tex": "i \\hbar \\frac{\\partial \\psi}{\\partial t} = H \\psi",
+   "n": 0,
+   "x": 3226,
+   "y": 3686,
+   "w": 388,
+   "h": 138
+  },
+  "uncertainty": {
+   "tex": "\\Delta x \\, \\Delta p \\ge \\frac{\\hbar}{2}",
+   "n": 0,
+   "x": 2863,
+   "y": 3830,
+   "w": 345,
+   "h": 137
+  },
+  "dirac-qed": {
+   "tex": "(i \\gamma^\\mu D_\\mu - m) \\psi = 0",
+   "n": 1,
+   "x": 3050,
+   "y": 670,
+   "w": 576,
+   "h": 88
+  },
+  "standard-model": {
+   "tex": "M_W^2 \\left( 1 - \\frac{M_W^2}{M_Z^2} \\right) = \\frac{\\pi \\alpha}{\\sqrt{2} \\, G_F} (1 + \\Delta r)",
+   "n": 0,
+   "x": 0,
+   "y": 463,
+   "w": 1055,
+   "h": 198
+  },
+  "entropy": {
+   "tex": "S = k \\ln W",
+   "n": 1,
+   "x": 405,
+   "y": 1417,
+   "w": 334,
+   "h": 58
+  },
+  "planck-radiation": {
+   "tex": "B_\\nu = \\frac{2 h \\nu^3}{c^2} \\frac{1}{e^{h\\nu/kT} - 1}",
+   "n": 0,
+   "x": 547,
+   "y": 2109,
+   "w": 714,
+   "h": 164
+  },
+  "horizon-entropy": {
+   "tex": "S = \\frac{k A}{4 l_P^2}",
+   "n": 0,
+   "x": 3800,
+   "y": 239,
+   "w": 256,
+   "h": 177
+  },
+  "inflation": {
+   "tex": "n_s \\approx 1 - \\frac{2}{N}",
+   "n": 0,
+   "x": 3618,
+   "y": 3686,
+   "w": 361,
+   "h": 138
+  },
+  "baryon-surplus": {
+   "tex": "\\eta = \\frac{n_B - n_{\\bar{B}}}{n_\\gamma}",
+   "n": 0,
+   "x": 3624,
+   "y": 1937,
+   "w": 393,
+   "h": 164
+  },
+  "universe-models": {
+   "tex": "\\Psi[h] = \\int \\mathcal{D}g \\; e^{-S_E[g]/\\hbar}",
+   "n": 1,
+   "x": 1766,
+   "y": 140,
+   "w": 750,
+   "h": 106
+  },
+  "e8-symmetry": {
+   "tex": "\\frac{m_2}{m_1} = 2 \\cos \\frac{\\pi}{5}",
+   "n": 0,
+   "x": 794,
+   "y": 3391,
+   "w": 424,
+   "h": 146
+  },
+  "holofractal": {
+   "tex": "r = \\frac{4 \\hbar}{m c}",
+   "n": 0,
+   "x": 3857,
+   "y": 1762,
+   "w": 238,
+   "h": 139
+  },
+  "maxwell-light": {
+   "tex": "c = \\frac{1}{\\sqrt{\\varepsilon_0 \\mu_0}}",
+   "n": 0,
+   "x": 2108,
+   "y": 1762,
+   "w": 342,
+   "h": 169
+  },
+  "bell-test": {
+   "tex": "S_{max} = 2 \\sqrt{2} > 2",
+   "n": 1,
+   "x": 1038,
+   "y": 856,
+   "w": 512,
+   "h": 83
+  },
+  "coulomb": {
+   "tex": "F = \\frac{q_1 q_2}{4\\pi\\epsilon_0 r^2}",
+   "n": 0,
+   "x": 3654,
+   "y": 2280,
+   "w": 397,
+   "h": 161
+  },
+  "strong-coupling": {
+   "tex": "\\alpha_s(Q^2) \\approx \\frac{12\\pi}{(33 - 2 n_f) \\ln (Q^2/\\Lambda^2)}",
+   "n": 0,
+   "x": 0,
+   "y": 864,
+   "w": 1041,
+   "h": 186
+  },
+  "confinement": {
+   "tex": "V(r) = -\\frac{4}{3}\\frac{\\alpha_s \\hbar c}{r} + \\sigma r",
+   "n": 0,
+   "x": 1222,
+   "y": 3391,
+   "w": 721,
+   "h": 144
+  },
+  "mass-from-energy": {
+   "tex": "m = \\frac{E}{c^2}",
+   "n": 0,
+   "x": 3836,
+   "y": 1054,
+   "w": 234,
+   "h": 147
+  },
+  "residual-strong-force": {
+   "tex": "V(r) = -g^2 \\frac{e^{-r/R}}{r}, \\quad R = \\frac{\\hbar}{m_\\pi c}",
+   "n": 0,
+   "x": 2454,
+   "y": 1762,
+   "w": 1037,
+   "h": 168
+  },
+  "nuclear-binding": {
+   "tex": "B = a_V A - a_S A^{2/3} - a_C \\frac{Z(Z-1)}{A^{1/3}} - a_A \\frac{(N-Z)^2}{A} + \\delta",
+   "n": 0,
+   "x": 0,
+   "y": 1054,
+   "w": 1690,
+   "h": 175
+  },
+  "atom-size": {
+   "tex": "a_0 = \\frac{4\\pi\\epsilon_0 \\hbar^2}{m_e e^2}",
+   "n": 0,
+   "x": 2572,
+   "y": 665,
+   "w": 421,
+   "h": 192
+  },
+  "time-temperature": {
+   "tex": "t = \\sqrt{\\frac{3 c^2}{32 \\pi G \\rho}} \\approx \\frac{2.4}{\\sqrt{g}} \\left(\\frac{\\text{MeV}}{k T}\\right)^2 \\text{s}",
+   "n": 0,
+   "x": 1306,
+   "y": 239,
+   "w": 923,
+   "h": 210
+  },
+  "helium-fraction": {
+   "tex": "Y_p = \\frac{2 (n/p)}{1 + n/p}",
+   "n": 0,
+   "x": 2090,
+   "y": 2929,
+   "w": 456,
+   "h": 151
+  },
+  "deuterium-left": {
+   "tex": "\\frac{D}{H} \\approx 2.6 \\times 10^{-5} \\left(\\frac{\\eta_{10}}{6.1}\\right)^{-1.6}",
+   "n": 0,
+   "x": 2813,
+   "y": 1937,
+   "w": 807,
+   "h": 167
+  },
+  "lithium-seven": {
+   "tex": "\\frac{{}^{7}\\text{Li}}{H} \\approx 4.7 \\times 10^{-10} \\left(\\frac{\\eta_{10}}{6.1}\\right)^{2.1}",
+   "n": 0,
+   "x": 1983,
+   "y": 1937,
+   "w": 826,
+   "h": 167
+  },
+  "matter-radiation": {
+   "tex": "1 + z_{eq} = \\frac{\\Omega_m}{\\Omega_r}",
+   "n": 0,
+   "x": 594,
+   "y": 2446,
+   "w": 436,
+   "h": 160
+  },
+  "recombination": {
+   "tex": "\\frac{x^2}{1-x} = \\frac{1}{n} \\left(\\frac{2\\pi m_e k T}{h^2}\\right)^{3/2} e^{-13.6 \\text{eV}/kT}",
+   "n": 0,
+   "x": 1847,
+   "y": 463,
+   "w": 1194,
+   "h": 195
+  },
+  "sound-horizon": {
+   "tex": "r_s = \\int_{z_d}^{\\infty} \\frac{c_s}{H(z)} dz",
+   "n": 0,
+   "x": 1947,
+   "y": 3391,
+   "w": 562,
+   "h": 144
+  },
+  "friedmann": {
+   "tex": "H^2 = \\frac{8\\pi G}{3}\\rho - \\frac{k c^2}{a^2} + \\frac{\\Lambda c^2}{3}",
+   "n": 0,
+   "x": 3262,
+   "y": 2109,
+   "w": 831,
+   "h": 162
+  },
+  "redshift-temperature": {
+   "tex": "T(z) = T_0 (1 + z)",
+   "n": 1,
+   "x": 3349,
+   "y": 1112,
+   "w": 542,
+   "h": 75
+  },
+  "hubble-lemaitre": {
+   "tex": "v = H_0 d",
+   "n": 1,
+   "x": 0,
+   "y": 1112,
+   "w": 278,
+   "h": 76
+  },
+  "acceleration": {
+   "tex": "\\frac{\\ddot{a}}{a} = -\\frac{4\\pi G}{3}\\left(\\rho + \\frac{3p}{c^2}\\right)",
+   "n": 0,
+   "x": 838,
+   "y": 1233,
+   "w": 676,
+   "h": 175
+  },
+  "light-horizon": {
+   "tex": "D = c \\int_0^t \\frac{dt'}{a(t')}",
+   "n": 0,
+   "x": 1041,
+   "y": 3084,
+   "w": 441,
+   "h": 150
+  },
+  "structure-growth": {
+   "tex": "\\ddot{\\delta} + 2 H \\dot{\\delta} = 4\\pi G \\rho_m \\delta",
+   "n": 1,
+   "x": 1381,
+   "y": 270,
+   "w": 655,
+   "h": 98
+  },
+  "event-horizon": {
+   "tex": "d_e = c \\int_{t_0}^{\\infty} \\frac{dt}{a(t)}",
+   "n": 0,
+   "x": 2334,
+   "y": 2770,
+   "w": 468,
+   "h": 153
+  },
+  "time-stretch": {
+   "tex": "\\Delta t_{obs} = (1 + z) \\Delta t_{em}",
+   "n": 1,
+   "x": 2685,
+   "y": 1112,
+   "w": 660,
+   "h": 75
+  },
+  "sky-dipole": {
+   "tex": "D = \\left[2 + x (1 + \\alpha)\\right] \\frac{v}{c}",
+   "n": 1,
+   "x": 551,
+   "y": 140,
+   "w": 654,
+   "h": 123
+  },
+  "jeans-mass": {
+   "tex": "\\lambda_J = c_s\\sqrt{\\frac{\\pi}{G\\rho}}, \\qquad M_J \\approx \\rho\\,\\lambda_J^3",
+   "n": 0,
+   "x": 3002,
+   "y": 3084,
+   "w": 924,
+   "h": 149
+  },
+  "free-fall": {
+   "tex": "t_{ff} = \\sqrt{\\frac{3\\pi}{32\\,G\\rho}}",
+   "n": 0,
+   "x": 3613,
+   "y": 1587,
+   "w": 454,
+   "h": 171
+  },
+  "halo-numbers": {
+   "tex": "f(\\nu) = A\\sqrt{\\frac{2a\\nu^2}{\\pi}}\\left(1+(a\\nu^2)^{-p}\\right)e^{-a\\nu^2/2}, \\quad \\nu = \\frac{\\delta_c}{\\sigma(M)}",
+   "n": 0,
+   "x": 0,
+   "y": 1412,
+   "w": 1638,
+   "h": 171
+  },
+  "virial": {
+   "tex": "2\\langle K\\rangle + \\langle U\\rangle = 0",
+   "n": 1,
+   "x": 3237,
+   "y": 944,
+   "w": 517,
+   "h": 79
+  },
+  "gas-cooling": {
+   "tex": "t_{cool} = \\frac{\\frac{3}{2}\\,n k T}{n_e n_H \\Lambda(T)} < t_{ff}",
+   "n": 0,
+   "x": 2997,
+   "y": 665,
+   "w": 794,
+   "h": 188
+  },
+  "rotation-curve": {
+   "tex": "v^2 = \\frac{G\\,M(<r)}{r}, \\qquad M_b = A\\,v_f^4",
+   "n": 0,
+   "x": 364,
+   "y": 3830,
+   "w": 1033,
+   "h": 137
+  },
+  "star-formation-law": {
+   "tex": "\\Sigma_{SFR} = a\\,\\Sigma_{gas}^{1.4}",
+   "n": 0,
+   "x": 1699,
+   "y": 3972,
+   "w": 472,
+   "h": 105
+  },
+  "cosmic-star-history": {
+   "tex": "\\psi(z) = 0.015\\,\\frac{(1+z)^{2.7}}{1+\\left(\\frac{1+z}{2.9}\\right)^{5.6}}",
+   "n": 0,
+   "x": 2276,
+   "y": 0,
+   "w": 865,
+   "h": 226
+  },
+  "black-hole-sigma": {
+   "tex": "M_{BH} = 3.1\\times 10^8\\,M_{\\odot}\\left(\\frac{\\sigma}{200\\,\\text{km/s}}\\right)^{4.4}",
+   "n": 0,
+   "x": 842,
+   "y": 1937,
+   "w": 1137,
+   "h": 167
+  },
+  "galaxy-merger": {
+   "tex": "t = \\sqrt{\\frac{a^3}{G M}}\\,(\\eta - e\\sin\\eta), \\qquad r = a\\,(1 - e\\cos\\eta)",
+   "n": 0,
+   "x": 1642,
+   "y": 1412,
+   "w": 1414,
+   "h": 171
+  },
+  "cloud-collapse": {
+   "tex": "M_{BE} = 1.18\\,\\frac{c_s^4}{\\sqrt{G^3 P_{ext}}}",
+   "n": 0,
+   "x": 0,
+   "y": 0,
+   "w": 711,
+   "h": 235
+  },
+  "hydrostatic-balance": {
+   "tex": "\\frac{dP}{dr} = -\\frac{G\\,M(<r)\\,\\rho}{r^2}",
+   "n": 0,
+   "x": 1149,
+   "y": 3238,
+   "w": 669,
+   "h": 148
+  },
+  "stefan-boltzmann": {
+   "tex": "L = 4\\pi R^2\\,\\sigma T^4",
+   "n": 1,
+   "x": 2608,
+   "y": 1029,
+   "w": 473,
+   "h": 76
+  },
+  "fusion-energy": {
+   "tex": "E = \\Delta m\\,c^2",
+   "n": 1,
+   "x": 2548,
+   "y": 1271,
+   "w": 340,
+   "h": 71
+  },
+  "gamow-tunnel": {
+   "tex": "P \\approx \\exp\\left(-\\frac{2}{\\hbar}\\int_R^b \\sqrt{2m(V(r)-E)}\\,dr\\right)",
+   "n": 0,
+   "x": 1694,
+   "y": 1054,
+   "w": 1144,
+   "h": 175
+  },
+  "mass-luminosity": {
+   "tex": "\\frac{L}{L_{\\odot}} \\approx \\left(\\frac{M}{M_{\\odot}}\\right)^{3.5}",
+   "n": 0,
+   "x": 3315,
+   "y": 239,
+   "w": 481,
+   "h": 195
+  },
+  "star-numbers": {
+   "tex": "\\frac{dN}{dM} \\propto M^{-2.35}",
+   "n": 0,
+   "x": 3039,
+   "y": 3542,
+   "w": 443,
+   "h": 140
+  },
+  "eddington-limit": {
+   "tex": "L_{Edd} = \\frac{4\\pi G M m_p c}{\\sigma_T} \\cdot \\frac{2}{1 + X}",
+   "n": 0,
+   "x": 3060,
+   "y": 1412,
+   "w": 874,
+   "h": 171
+  },
+  "chandrasekhar": {
+   "tex": "M_{Ch} \\approx \\frac{5.83}{\\mu_e^2}\\,M_{\\odot}",
+   "n": 0,
+   "x": 1576,
+   "y": 1762,
+   "w": 528,
+   "h": 170
+  },
+  "core-collapse": {
+   "tex": "E \\approx \\frac{3\\,G M^2}{5\\,R}",
+   "n": 0,
+   "x": 2079,
+   "y": 2446,
+   "w": 372,
+   "h": 158
+  },
+  "neutron-star-limit": {
+   "tex": "\\frac{dP}{dr} = -\\frac{G\\,(\\rho + P/c^2)\\,(M + 4\\pi r^3 P/c^2)}{r^2\\left(1 - \\frac{2GM}{r c^2}\\right)}",
+   "n": 0,
+   "x": 0,
+   "y": 239,
+   "w": 1302,
+   "h": 220
+  },
+  "schwarzschild": {
+   "tex": "r_s = \\frac{2GM}{c^2}",
+   "n": 0,
+   "x": 3232,
+   "y": 3238,
+   "w": 343,
+   "h": 148
+  },
+  "hoyle-state": {
+   "tex": "r_{3\\alpha} \\propto \\frac{\\rho^2}{T^3}\\,e^{-E_r/kT}",
+   "n": 0,
+   "x": 416,
+   "y": 1762,
+   "w": 579,
+   "h": 170
+  },
+  "disk-spin": {
+   "tex": "r_d = \\frac{j^2}{G M}",
+   "n": 0,
+   "x": 1034,
+   "y": 2446,
+   "w": 308,
+   "h": 159
+  },
+  "kepler-newton": {
+   "tex": "P^2 = \\frac{4 \\pi^2}{G M} a^3",
+   "n": 0,
+   "x": 2806,
+   "y": 2770,
+   "w": 395,
+   "h": 153
+  },
+  "chaos-horizon": {
+   "tex": "H = \\tau \\ln \\frac{\\Delta}{\\delta_0}",
+   "n": 0,
+   "x": 0,
+   "y": 2770,
+   "w": 366,
+   "h": 155
+  },
+  "snow-line": {
+   "tex": "r = \\sqrt{\\frac{L}{16 \\pi \\sigma T^4}}",
+   "n": 0,
+   "x": 3144,
+   "y": 1587,
+   "w": 465,
+   "h": 171
+  },
+  "hill-radius": {
+   "tex": "r_H = a \\left( \\frac{m}{3 M} \\right)^{1/3}",
+   "n": 0,
+   "x": 0,
+   "y": 2109,
+   "w": 543,
+   "h": 167
+  },
+  "radioactive-clock": {
+   "tex": "t = \\frac{1}{\\lambda} \\ln \\left( 1 + \\frac{D}{P} \\right)",
+   "n": 0,
+   "x": 2117,
+   "y": 1233,
+   "w": 521,
+   "h": 175
+  },
+  "moon-tides": {
+   "tex": "\\frac{da}{dt} = k a^{-11/2}",
+   "n": 0,
+   "x": 2582,
+   "y": 3542,
+   "w": 453,
+   "h": 140
+  },
+  "planet-temperature": {
+   "tex": "T = T_\\star \\sqrt{\\frac{R_\\star}{a}} \\left( f (1 - A) \\right)^{1/4}",
+   "n": 0,
+   "x": 1290,
+   "y": 1587,
+   "w": 849,
+   "h": 171
+  },
+  "greenhouse": {
+   "tex": "\\Delta T = S \\log_2 \\frac{C}{C_0}",
+   "n": 0,
+   "x": 1698,
+   "y": 2610,
+   "w": 494,
+   "h": 156
+  },
+  "young-sun": {
+   "tex": "\\frac{L(t)}{L_\\odot} = \\frac{1}{1 + \\frac{2}{5} \\left( 1 - \\frac{t}{t_\\odot} \\right)}",
+   "n": 0,
+   "x": 715,
+   "y": 0,
+   "w": 676,
+   "h": 228
+  },
+  "rock-thermostat": {
+   "tex": "\\frac{W}{W_0} = \\left( \\frac{p}{p_0} \\right)^{0.3} \\exp \\frac{T - 285}{13.7}",
+   "n": 0,
+   "x": 3045,
+   "y": 463,
+   "w": 861,
+   "h": 195
+  },
+  "air-escape": {
+   "tex": "\\Phi = \\frac{n v}{2 \\sqrt{\\pi}} (1 + \\lambda) e^{-\\lambda}",
+   "n": 0,
+   "x": 2513,
+   "y": 3391,
+   "w": 637,
+   "h": 141
+  },
+  "impact-rate": {
+   "tex": "N = 3.7 E^{-0.9}",
+   "n": 1,
+   "x": 3085,
+   "y": 1029,
+   "w": 436,
+   "h": 76
+  },
+  "earth-cooling": {
+   "tex": "t = \\frac{T_0^2}{\\pi \\kappa \\gamma^2}",
+   "n": 0,
+   "x": 1474,
+   "y": 864,
+   "w": 310,
+   "h": 184
+  },
+  "sea-floor": {
+   "tex": "d = d_0 + C \\sqrt{t}",
+   "n": 1,
+   "x": 507,
+   "y": 1029,
+   "w": 429,
+   "h": 79
+  },
+  "orbit-ice-ages": {
+   "tex": "P = \\frac{\\text{1,296,000}}{p + s}",
+   "n": 0,
+   "x": 3575,
+   "y": 2770,
+   "w": 475,
+   "h": 151
+  },
+  "warm-air-water": {
+   "tex": "\\frac{e_2}{e_1} = \\exp \\left( \\frac{L}{R_v} \\left( \\frac{1}{T_1} - \\frac{1}{T_2} \\right) \\right)",
+   "n": 0,
+   "x": 0,
+   "y": 1233,
+   "w": 834,
+   "h": 175
+  },
+  "plate-motion": {
+   "tex": "v = \\omega R \\sin \\theta",
+   "n": 1,
+   "x": 0,
+   "y": 1417,
+   "w": 401,
+   "h": 58
+  },
+  "cell-doubling": {
+   "tex": "N = N_0\\, 2^{t/T}",
+   "n": 1,
+   "x": 906,
+   "y": 572,
+   "w": 426,
+   "h": 94
+  },
+  "monod": {
+   "tex": "\\mu = \\mu_{max}\\,\\frac{S}{K_s + S}",
+   "n": 0,
+   "x": 3534,
+   "y": 2446,
+   "w": 544,
+   "h": 156
+  },
+  "logistic-yeast": {
+   "tex": "N(t) = \\frac{K}{1 + e^{-r(t - t_0)}}",
+   "n": 0,
+   "x": 2455,
+   "y": 2446,
+   "w": 675,
+   "h": 157
+  },
+  "michaelis-menten": {
+   "tex": "v = \\frac{k_{cat}\\,S}{K_M + S}",
+   "n": 0,
+   "x": 969,
+   "y": 2280,
+   "w": 393,
+   "h": 162
+  },
+  "ph-buffer": {
+   "tex": "pH = pK_a + \\log_{10}\\frac{[A^-]}{[HA]}",
+   "n": 0,
+   "x": 0,
+   "y": 3391,
+   "w": 790,
+   "h": 147
+  },
+  "ph-growth": {
+   "tex": "\\mu = \\mu_{opt}\\,\\frac{(pH - a)(pH - b)}{(pH - a)(pH - b) - (pH - o)^2}",
+   "n": 0,
+   "x": 0,
+   "y": 1587,
+   "w": 1286,
+   "h": 171
+  },
+  "homeostasis": {
+   "tex": "\\frac{du}{dt} = k\\,(y_0 - y), \\quad y = u - s",
+   "n": 0,
+   "x": 3154,
+   "y": 3391,
+   "w": 897,
+   "h": 140
+  },
+  "diffusion-time": {
+   "tex": "\\langle x^2 \\rangle = 2 n D t, \\quad D = \\frac{k_B T}{6 \\pi \\eta r}",
+   "n": 0,
+   "x": 0,
+   "y": 1937,
+   "w": 838,
+   "h": 168
+  },
+  "surface-volume": {
+   "tex": "\\frac{S}{V} = \\frac{3}{r}",
+   "n": 0,
+   "x": 3864,
+   "y": 2610,
+   "w": 205,
+   "h": 137
+  },
+  "nernst": {
+   "tex": "E = \\frac{R T}{z F} \\ln \\frac{c_{out}}{c_{in}}",
+   "n": 0,
+   "x": 370,
+   "y": 2770,
+   "w": 495,
+   "h": 154
+  },
+  "growth-law": {
+   "tex": "\\frac{R}{P} = r_0 + \\frac{\\lambda}{\\kappa_t}",
+   "n": 0,
+   "x": 3134,
+   "y": 2446,
+   "w": 396,
+   "h": 157
+  },
+  "luria-delbruck": {
+   "tex": "p_0 = e^{-m}, \\quad p_n = \\frac{m}{n} \\sum_{j=0}^{n-1} \\frac{p_j}{n-j+1}",
+   "n": 0,
+   "x": 2233,
+   "y": 239,
+   "w": 1078,
+   "h": 205
+  },
+  "endosymbiosis-energy": {
+   "tex": "\\epsilon = \\frac{P_g\\, M}{N}",
+   "n": 0,
+   "x": 869,
+   "y": 2770,
+   "w": 318,
+   "h": 154
+  },
+  "hardy-weinberg": {
+   "tex": "p^2 + 2 p q + q^2 = 1",
+   "n": 1,
+   "x": 3269,
+   "y": 765,
+   "w": 569,
+   "h": 84
+  },
+  "selection-step": {
+   "tex": "p' = \\frac{p (1+s)}{1 + p s}",
+   "n": 0,
+   "x": 2550,
+   "y": 2929,
+   "w": 422,
+   "h": 151
+  },
+  "breeders-equation": {
+   "tex": "R = h^2 S",
+   "n": 1,
+   "x": 3707,
+   "y": 856,
+   "w": 268,
+   "h": 78
+  },
+  "price-equation": {
+   "tex": "\\Delta \\bar{z} = \\frac{\\text{cov}(w, z)}{\\bar{w}} + \\frac{E(w \\Delta z)}{\\bar{w}}",
+   "n": 1,
+   "x": 1276,
+   "y": 0,
+   "w": 850,
+   "h": 136
+  },
+  "fixation": {
+   "tex": "u = \\frac{1 - e^{-4 N s p}}{1 - e^{-4 N s}}",
+   "n": 0,
+   "x": 1265,
+   "y": 2109,
+   "w": 500,
+   "h": 163
+  },
+  "molecular-clock": {
+   "tex": "k = \\frac{\\mu}{g}",
+   "n": 0,
+   "x": 3910,
+   "y": 463,
+   "w": 184,
+   "h": 136
+  },
+  "drift-coalescent": {
+   "tex": "H_t = H_0 \\left(1 - \\frac{1}{2N}\\right)^t",
+   "n": 0,
+   "x": 1938,
+   "y": 665,
+   "w": 630,
+   "h": 192
+  },
+  "mutation-balance": {
+   "tex": "\\hat{q} = \\frac{u}{h s}",
+   "n": 1,
+   "x": 3835,
+   "y": 0,
+   "w": 230,
+   "h": 124
+  },
+  "sex-cost-red-queen": {
+   "tex": "q' = \\frac{c q}{1 + q (c-1)}",
+   "n": 0,
+   "x": 2324,
+   "y": 3830,
+   "w": 535,
+   "h": 137
+  },
+  "sex-ratio": {
+   "tex": "r = \\frac{c_d}{c_s + c_d}",
+   "n": 0,
+   "x": 2855,
+   "y": 3238,
+   "w": 373,
+   "h": 148
+  },
+  "runaway-choice": {
+   "tex": "\\Delta P = \\frac{G_{tp}}{G_t} \\Delta T",
+   "n": 0,
+   "x": 3105,
+   "y": 1233,
+   "w": 428,
+   "h": 172
+  },
+  "costly-signal": {
+   "tex": "c_{\\text{strong}} < b < c_{\\text{weak}}",
+   "n": 1,
+   "x": 0,
+   "y": 765,
+   "w": 611,
+   "h": 87
+  },
+  "bateman": {
+   "tex": "\\beta = \\frac{\\text{cov}(m, n)}{\\text{var}(m)}",
+   "n": 0,
+   "x": 2410,
+   "y": 3238,
+   "w": 441,
+   "h": 148
+  },
+  "fitness-power-law": {
+   "tex": "w(t) = (b t + 1)^a",
+   "n": 1,
+   "x": 2087,
+   "y": 1029,
+   "w": 517,
+   "h": 76
+  },
+  "diversity-recovery": {
+   "tex": "M(t) = K e^{-\\ln(K/M_0) e^{-a t}}",
+   "n": 1,
+   "x": 2530,
+   "y": 270,
+   "w": 797,
+   "h": 97
+  },
+  "fossil-mirror": {
+   "tex": "T \\approx a + b E",
+   "n": 1,
+   "x": 3597,
+   "y": 1346,
+   "w": 360,
+   "h": 60
+  },
+  "predicted-forms": {
+   "tex": "L_t \\ge D_s - h_n",
+   "n": 1,
+   "x": 3525,
+   "y": 1029,
+   "w": 414,
+   "h": 76
+  },
+  "shared-walls": {
+   "tex": "\\frac{A_{shared}}{A_{alone}} = \\frac{n+1}{2n}",
+   "n": 0,
+   "x": 2141,
+   "y": 2280,
+   "w": 531,
+   "h": 161
+  },
+  "cell-packing": {
+   "tex": "p = p\\,T, \\quad i \\to 5 + \\mathrm{Bin}(i-4, \\frac{1}{2})",
+   "n": 0,
+   "x": 2842,
+   "y": 1054,
+   "w": 990,
+   "h": 175
+  },
+  "kleiber": {
+   "tex": "B = B_0\\, M^{3/4}",
+   "n": 1,
+   "x": 471,
+   "y": 572,
+   "w": 431,
+   "h": 94
+  },
+  "division-of-labour": {
+   "tex": "\\frac{W_{spec}}{W_{all}} = 4^{a-1}",
+   "n": 0,
+   "x": 2661,
+   "y": 1587,
+   "w": 479,
+   "h": 171
+  },
+  "clone-cooperation": {
+   "tex": "r\\,b > c",
+   "n": 1,
+   "x": 3842,
+   "y": 765,
+   "w": 222,
+   "h": 58
+  },
+  "multistage-cancer": {
+   "tex": "I(t) \\approx \\frac{\\mu_1 \\mu_2 \\cdots \\mu_k\\, t^{k-1}}{(k-1)!}",
+   "n": 0,
+   "x": 2886,
+   "y": 864,
+   "w": 733,
+   "h": 176
+  },
+  "gompertz-ageing": {
+   "tex": "\\mu(x) = a\\, e^{b x}",
+   "n": 1,
+   "x": 3672,
+   "y": 473,
+   "w": 397,
+   "h": 85
+  },
+  "square-cube": {
+   "tex": "F \\propto M^{2/3}",
+   "n": 1,
+   "x": 778,
+   "y": 1192,
+   "w": 321,
+   "h": 75
+  },
+  "oxygen-size": {
+   "tex": "r_{max} = \\sqrt{\\frac{6\\,D\\,p_0}{Q}}",
+   "n": 0,
+   "x": 2143,
+   "y": 1587,
+   "w": 514,
+   "h": 171
+  },
+  "turing-pattern": {
+   "tex": "\\partial_t u = f(u,v) + D_u \\nabla^2 u, \\quad \\partial_t v = g(u,v) + D_v \\nabla^2 v",
+   "n": 1,
+   "x": 1336,
+   "y": 572,
+   "w": 1554,
+   "h": 93
+  },
+  "lotka-volterra": {
+   "tex": "\\dot{x} = x (a - b y), \\quad \\dot{y} = y (c x - d)",
+   "n": 1,
+   "x": 0,
+   "y": 1271,
+   "w": 989,
+   "h": 71
+  },
+  "functional-response": {
+   "tex": "f = \\frac{a N}{1 + a h N}",
+   "n": 0,
+   "x": 3486,
+   "y": 3542,
+   "w": 415,
+   "h": 140
+  },
+  "trophic-tenth": {
+   "tex": "P_n = P_1 \\epsilon^{n-1}",
+   "n": 1,
+   "x": 3630,
+   "y": 670,
+   "w": 433,
+   "h": 88
+  },
+  "predator-prey-mass": {
+   "tex": "Y \\approx 0.009 X",
+   "n": 1,
+   "x": 2290,
+   "y": 1417,
+   "w": 384,
+   "h": 57
+  },
+  "competitive-exclusion": {
+   "tex": "R^{*} = \\frac{K m}{\\mu - m}",
+   "n": 0,
+   "x": 3680,
+   "y": 2929,
+   "w": 379,
+   "h": 150
+  },
+  "epidemic": {
+   "tex": "z = 1 - e^{-R_0 z}, \\quad p = 1 - \\frac{1}{R_0}",
+   "n": 0,
+   "x": 0,
+   "y": 2610,
+   "w": 894,
+   "h": 156
+  },
+  "species-area": {
+   "tex": "S = c A^{z}",
+   "n": 1,
+   "x": 3609,
+   "y": 1271,
+   "w": 271,
+   "h": 66
+  },
+  "abundance-size": {
+   "tex": "D \\propto M^{-3/4}",
+   "n": 1,
+   "x": 409,
+   "y": 1192,
+   "w": 365,
+   "h": 75
+  },
+  "metabolic-temperature": {
+   "tex": "B = b_0 M^{3/4} e^{-E / (k T)}",
+   "n": 1,
+   "x": 2258,
+   "y": 473,
+   "w": 704,
+   "h": 94
+  },
+  "pace-of-life": {
+   "tex": "r_{max} \\propto M^{-1/4}",
+   "n": 1,
+   "x": 0,
+   "y": 572,
+   "w": 467,
+   "h": 94
+  },
+  "patch-leaving": {
+   "tex": "g'(t) = \\frac{g(t)}{t + T}",
+   "n": 0,
+   "x": 0,
+   "y": 3686,
+   "w": 412,
+   "h": 140
+  },
+  "stability-complexity": {
+   "tex": "\\sigma \\sqrt{S C} < d",
+   "n": 1,
+   "x": 3042,
+   "y": 856,
+   "w": 338,
+   "h": 81
+  },
+  "human-share": {
+   "tex": "s(t) = 13 (\\frac{25}{13})^{(t - 1910)/95}",
+   "n": 0,
+   "x": 0,
+   "y": 665,
+   "w": 838,
+   "h": 195
+  },
+  "nerve-speed": {
+   "tex": "C \\frac{\\partial V}{\\partial t} = \\frac{a}{2 R_i} \\frac{\\partial^2 V}{\\partial x^2} - \\sum_k g_k (V - E_k)",
+   "n": 0,
+   "x": 842,
+   "y": 665,
+   "w": 1092,
+   "h": 193
+  },
+  "speed-diameter": {
+   "tex": "v_{\\text{myelin}} \\approx k d, \\quad v_{\\text{bare}} \\propto \\sqrt{d}",
+   "n": 1,
+   "x": 0,
+   "y": 473,
+   "w": 824,
+   "h": 95
+  },
+  "short-wires": {
+   "tex": "\\min L = \\sum_{i<j} w_{ij} \\left| x_i - x_j \\right|",
+   "n": 0,
+   "x": 1366,
+   "y": 2280,
+   "w": 771,
+   "h": 161
+  },
+  "brain-allometry": {
+   "tex": "M_{\\text{brain}} = k M_{\\text{body}}^{b}",
+   "n": 1,
+   "x": 1209,
+   "y": 140,
+   "w": 553,
+   "h": 107
+  },
+  "neuron-count": {
+   "tex": "M = a N^{b}",
+   "n": 1,
+   "x": 3758,
+   "y": 944,
+   "w": 310,
+   "h": 77
+  },
+  "brain-energy": {
+   "tex": "E = e N",
+   "n": 1,
+   "x": 2678,
+   "y": 1417,
+   "w": 253,
+   "h": 56
+  },
+  "eye-steps": {
+   "tex": "n = \\frac{\\ln X}{\\ln (1 + h^2 i V)}",
+   "n": 0,
+   "x": 3537,
+   "y": 1233,
+   "w": 542,
+   "h": 171
+  },
+  "eye-sharpness": {
+   "tex": "\\theta = \\max\\left( \\frac{\\lambda}{2 D}, \\frac{\\sqrt{3}}{2} s \\right)",
+   "n": 0,
+   "x": 2224,
+   "y": 864,
+   "w": 658,
+   "h": 182
+  },
+  "photon-noise": {
+   "tex": "\\Delta I = k \\sqrt{I + I_d}",
+   "n": 0,
+   "x": 2175,
+   "y": 3972,
+   "w": 460,
+   "h": 105
+  },
+  "weber-fechner": {
+   "tex": "\\frac{\\Delta I}{I} = k",
+   "n": 0,
+   "x": 3797,
+   "y": 3830,
+   "w": 227,
+   "h": 136
+  },
+  "signal-detection": {
+   "tex": "\\text{say yes if} \\; \\frac{p(x \\mid s)}{p(x \\mid n)} > \\frac{1 - p}{p} \\cdot \\frac{c_f}{c_m}",
+   "n": 0,
+   "x": 2196,
+   "y": 2610,
+   "w": 977,
+   "h": 155
+  },
+  "cue-combination": {
+   "tex": "\\frac{1}{\\sigma^2} = \\frac{1}{\\sigma_1^2} + \\frac{1}{\\sigma_2^2}",
+   "n": 0,
+   "x": 2642,
+   "y": 1233,
+   "w": 459,
+   "h": 172
+  },
+  "reward-learning": {
+   "tex": "\\Delta V = \\alpha \\left( \\lambda - \\sum V \\right)",
+   "n": 1,
+   "x": 3158,
+   "y": 140,
+   "w": 601,
+   "h": 106
+  },
+  "choice-time": {
+   "tex": "T = a + b \\log_2 n",
+   "n": 1,
+   "x": 2732,
+   "y": 944,
+   "w": 501,
+   "h": 80
+  },
+  "pursuit": {
+   "tex": "\\dot{\\gamma} = N \\dot{\\lambda}",
+   "n": 1,
+   "x": 3831,
+   "y": 572,
+   "w": 243,
+   "h": 82
+  },
+  "forgetting": {
+   "tex": "Q = \\frac{k}{(\\log_{10} t)^{c} + k}",
+   "n": 0,
+   "x": 999,
+   "y": 1762,
+   "w": 573,
+   "h": 170
+  },
+  "hamilton": {
+   "tex": "r b > c",
+   "n": 1,
+   "x": 3884,
+   "y": 1271,
+   "w": 211,
+   "h": 58
+  },
+  "haplodiploid": {
+   "tex": "\\frac{F}{M} = \\frac{3/4}{1/4} = 3",
+   "n": 0,
+   "x": 3579,
+   "y": 3238,
+   "w": 450,
+   "h": 146
+  },
+  "caste-pareto": {
+   "tex": "v = \\sum_i w_i a_i, \\quad w_i \\ge 0, \\quad \\sum_i w_i = 1",
+   "n": 0,
+   "x": 1918,
+   "y": 3084,
+   "w": 1080,
+   "h": 149
+  },
+  "size-number": {
+   "tex": "N = \\frac{R}{m}, \\quad \\frac{d s}{d m} = \\frac{s(m)}{m}",
+   "n": 0,
+   "x": 755,
+   "y": 3542,
+   "w": 718,
+   "h": 140
+  },
+  "parent-offspring": {
+   "tex": "B < C \\quad \\text{vs.} \\quad B < r C",
+   "n": 1,
+   "x": 1226,
+   "y": 1417,
+   "w": 647,
+   "h": 57
+  },
+  "harem-skew": {
+   "tex": "p_{top} = \\langle \\frac{1}{n} \\rangle",
+   "n": 0,
+   "x": 3495,
+   "y": 1762,
+   "w": 358,
+   "h": 168
+  },
+  "hawk-dove": {
+   "tex": "p^{*} = \\frac{V}{C}",
+   "n": 0,
+   "x": 3552,
+   "y": 3830,
+   "w": 241,
+   "h": 137
+  },
+  "rank-order": {
+   "tex": "P_{chance} = \\frac{n!}{2^{n(n-1)/2}}",
+   "n": 0,
+   "x": 3177,
+   "y": 2610,
+   "w": 683,
+   "h": 155
+  },
+  "reciprocity": {
+   "tex": "\\delta \\ge \\frac{T - R}{T - P}",
+   "n": 1,
+   "x": 2635,
+   "y": 0,
+   "w": 329,
+   "h": 136
+  },
+  "safety-in-numbers": {
+   "tex": "p_N = \\frac{p_1}{N}",
+   "n": 1,
+   "x": 3549,
+   "y": 0,
+   "w": 282,
+   "h": 133
+  },
+  "social-brain": {
+   "tex": "\\log N = 0.093 + 3.389 \\log C_R",
+   "n": 1,
+   "x": 282,
+   "y": 1112,
+   "w": 933,
+   "h": 75
+  },
+  "life-history-pace": {
+   "tex": "\\alpha M \\approx k",
+   "n": 1,
+   "x": 743,
+   "y": 1417,
+   "w": 255,
+   "h": 58
+  },
+  "heritable-temper": {
+   "tex": "r_{\\mathrm{rel}} = s\\, h^2, \\quad h^2 = 2 (r_{MZ} - r_{DZ})",
+   "n": 1,
+   "x": 1264,
+   "y": 373,
+   "w": 1042,
+   "h": 96
+  },
+  "rank-two-ways": {
+   "tex": "I = \\beta_D D + \\beta_P P",
+   "n": 1,
+   "x": 0,
+   "y": 1029,
+   "w": 503,
+   "h": 79
+  },
+  "four-tempers": {
+   "tex": "k = (\\mathrm{sgn}\\, x,\\; \\mathrm{sgn}\\, y), \\quad x, y \\sim \\mathcal{N}",
+   "n": 1,
+   "x": 993,
+   "y": 1271,
+   "w": 954,
+   "h": 71
+  },
+  "matching-market": {
+   "tex": "\\text{no pair } i, j \\text{ with } \\; u_i(j) > u_i(\\mu_i) \\; \\text{ and } \\; u_j(i) > u_j(\\mu_j)",
+   "n": 1,
+   "x": 0,
+   "y": 670,
+   "w": 1608,
+   "h": 91
+  },
+  "value-by-age": {
+   "tex": "a_{\\mathrm{wanted}} = a_{\\mathrm{own}} + d",
+   "n": 1,
+   "x": 940,
+   "y": 1029,
+   "w": 598,
+   "h": 76
+  },
+  "mate-reach": {
+   "tex": "\\overline{g} = \\overline{r_{\\mathrm{sought}} - r_{\\mathrm{own}}} \\approx 0.25, \\quad \\frac{dp}{dg} < 0",
+   "n": 0,
+   "x": 1191,
+   "y": 2770,
+   "w": 1139,
+   "h": 153
+  },
+  "men-few-women-many": {
+   "tex": "\\frac{N_{\\mathrm{mothers}}}{N_{\\mathrm{fathers}}} \\approx \\frac{T_{\\mathrm{mt}}}{T_{\\mathrm{Y}}}",
+   "n": 0,
+   "x": 2676,
+   "y": 2280,
+   "w": 516,
+   "h": 161
+  },
+  "circles-of-friends": {
+   "tex": "n_k \\approx 5 \\cdot 3^{k}",
+   "n": 1,
+   "x": 3763,
+   "y": 140,
+   "w": 320,
+   "h": 95
+  },
+  "reputation": {
+   "tex": "q > \\frac{c}{b}",
+   "n": 0,
+   "x": 3905,
+   "y": 3542,
+   "w": 182,
+   "h": 125
+  },
+  "tribal-copying": {
+   "tex": "P = (1 - s)\\, e + s\\, \\frac{p^{a}}{p^{a} + (1 - p)^{a}}",
+   "n": 0,
+   "x": 0,
+   "y": 2280,
+   "w": 965,
+   "h": 162
+  },
+  "culture-size": {
+   "tex": "\\ln T = k + b\\, \\ln N",
+   "n": 1,
+   "x": 3064,
+   "y": 1346,
+   "w": 529,
+   "h": 60
+  },
+  "group-against-group": {
+   "tex": "\\beta_G\\, \\mathrm{var}_{\\mathrm{between}} > c\\, \\mathrm{var}_{\\mathrm{within}}",
+   "n": 1,
+   "x": 1327,
+   "y": 944,
+   "w": 842,
+   "h": 80
+  },
+  "punishment": {
+   "tex": "f\\, E[p] > (1 - m)\\, g",
+   "n": 1,
+   "x": 1951,
+   "y": 1271,
+   "w": 593,
+   "h": 71
+  },
+  "food-sharing": {
+   "tex": "P_{\\mathrm{nothing}} = (1 - p)^{n d}",
+   "n": 1,
+   "x": 2520,
+   "y": 140,
+   "w": 634,
+   "h": 106
+  },
+  "out-of-africa": {
+   "tex": "H(d) = H_0 - \\lambda\\, d",
+   "n": 1,
+   "x": 1542,
+   "y": 1029,
+   "w": 541,
+   "h": 76
+  },
+  "word-lifetime": {
+   "tex": "N(t) = N_0\\, e^{-r t}, \\quad T_{1/2} \\propto \\sqrt{f}",
+   "n": 1,
+   "x": 2894,
+   "y": 572,
+   "w": 933,
+   "h": 92
+  },
+  "farming-wave": {
+   "tex": "v = 2 \\sqrt{a D}",
+   "n": 1,
+   "x": 3384,
+   "y": 856,
+   "w": 319,
+   "h": 81
+  },
+  "malthus": {
+   "tex": "\\frac{w_1}{w_0} = \\left( \\frac{N_0}{N_1} \\right)^{\\alpha}",
+   "n": 0,
+   "x": 1045,
+   "y": 864,
+   "w": 425,
+   "h": 184
+  },
+  "people-make-ideas": {
+   "tex": "\\frac{\\dot{N}}{N} = g N",
+   "n": 0,
+   "x": 3795,
+   "y": 665,
+   "w": 280,
+   "h": 151
+  },
+  "doomsday-growth": {
+   "tex": "N = \\frac{K}{(t_0 - t)^{k}}",
+   "n": 0,
+   "x": 3623,
+   "y": 864,
+   "w": 434,
+   "h": 175
+  },
+  "city-scaling": {
+   "tex": "Y = Y_0 N^{\\beta}",
+   "n": 1,
+   "x": 1175,
+   "y": 473,
+   "w": 336,
+   "h": 95
+  },
+  "city-ranks": {
+   "tex": "P_r = \\frac{P_1}{r^{1/\\alpha}}",
+   "n": 0,
+   "x": 3333,
+   "y": 2929,
+   "w": 343,
+   "h": 151
+  },
+  "chain-of-command": {
+   "tex": "L = \\frac{\\ln N}{\\ln s}",
+   "n": 0,
+   "x": 740,
+   "y": 3686,
+   "w": 285,
+   "h": 140
+  },
+  "empire-lifetime": {
+   "tex": "P(T > t) = e^{-t/\\tau}",
+   "n": 1,
+   "x": 2173,
+   "y": 944,
+   "w": 555,
+   "h": 80
+  },
+  "empire-cycles": {
+   "tex": "\\Psi = M \\cdot E \\cdot S",
+   "n": 1,
+   "x": 1877,
+   "y": 1417,
+   "w": 409,
+   "h": 57
+  },
+  "lanchester": {
+   "tex": "\\dot{x} = -r y, \\quad \\dot{y} = -b x",
+   "n": 1,
+   "x": 3208,
+   "y": 1192,
+   "w": 696,
+   "h": 71
+  },
+  "war-sizes": {
+   "tex": "P(X \\ge x) \\propto x^{1 - \\alpha}",
+   "n": 1,
+   "x": 2481,
+   "y": 856,
+   "w": 557,
+   "h": 82
+  },
+  "arms-race": {
+   "tex": "\\dot{x} = k y - a x + g, \\quad \\dot{y} = l x - b y + h",
+   "n": 1,
+   "x": 1103,
+   "y": 1192,
+   "w": 1108,
+   "h": 71
+  },
+  "moral-equilibrium": {
+   "tex": "\\delta \\ge \\delta^{*} = \\frac{T - R}{T - P}",
+   "n": 1,
+   "x": 2130,
+   "y": 0,
+   "w": 501,
+   "h": 136
+  },
+  "inequality-frontier": {
+   "tex": "G^{*} = \\frac{\\alpha - 1}{\\alpha}",
+   "n": 0,
+   "x": 0,
+   "y": 3830,
+   "w": 360,
+   "h": 138
+  },
+  "one-complexity": {
+   "tex": "\\frac{\\lambda_1}{\\sum_i \\lambda_i} \\approx 0.77",
+   "n": 0,
+   "x": 0,
+   "y": 1762,
+   "w": 412,
+   "h": 171
+  },
+  "supply-demand": {
+   "tex": "\\frac{p'}{p} = \\left(1 - s\\right)^{-1/(\\varepsilon_s + \\varepsilon_d)}",
+   "n": 0,
+   "x": 0,
+   "y": 2929,
+   "w": 749,
+   "h": 151
+  },
+  "nash": {
+   "tex": "p = \\frac{c - d}{(c - d) + (b - a)}",
+   "n": 0,
+   "x": 1423,
+   "y": 2929,
+   "w": 663,
+   "h": 151
+  },
+  "hidden-knowledge": {
+   "tex": "\\max_p \\Pr\\left(\\beta Q \\le p\\right) \\left(\\gamma + \\delta\\, E\\left[Q \\mid \\beta Q \\le p\\right] - p\\right)",
+   "n": 1,
+   "x": 1612,
+   "y": 670,
+   "w": 1434,
+   "h": 89
+  },
+  "signalling": {
+   "tex": "c_H < w_H - w_L < c_L",
+   "n": 1,
+   "x": 1808,
+   "y": 1346,
+   "w": 652,
+   "h": 61
+  },
+  "agent-owner": {
+   "tex": "b = \\frac{1}{1 + r c \\sigma^{2}}",
+   "n": 0,
+   "x": 1486,
+   "y": 3084,
+   "w": 428,
+   "h": 150
+  },
+  "firm-boundary": {
+   "tex": "c_{\\mathrm{in}} < p + \\tau",
+   "n": 1,
+   "x": 1457,
+   "y": 1346,
+   "w": 347,
+   "h": 64
+  },
+  "few-sellers": {
+   "tex": "Q = \\frac{n}{n + 1}\\left(a - c\\right)",
+   "n": 1,
+   "x": 0,
+   "y": 140,
+   "w": 547,
+   "h": 126
+  },
+  "production-growth": {
+   "tex": "g_{y} = \\frac{g_{A}}{1 - \\alpha}",
+   "n": 1,
+   "x": 3193,
+   "y": 0,
+   "w": 352,
+   "h": 134
+  },
+  "ideas-harder": {
+   "tex": "\\frac{\\dot A}{A} = \\alpha_0\\, e^{-k t}\\, S",
+   "n": 0,
+   "x": 583,
+   "y": 3084,
+   "w": 454,
+   "h": 150
+  },
+  "learning-curve": {
+   "tex": "C(x) = C_0 \\left(\\frac{x}{x_0}\\right)^{\\log_2 (1 - r)}",
+   "n": 0,
+   "x": 1059,
+   "y": 463,
+   "w": 784,
+   "h": 196
+  },
+  "adoption-curve": {
+   "tex": "\\frac{dF}{dt} = \\left(p + q F\\right) \\left(1 - F\\right)",
+   "n": 0,
+   "x": 0,
+   "y": 3542,
+   "w": 751,
+   "h": 140
+  },
+  "gravity-trade": {
+   "tex": "T = G \\frac{Y_i Y_j}{D}",
+   "n": 0,
+   "x": 3205,
+   "y": 2770,
+   "w": 366,
+   "h": 153
+  },
+  "money-prices": {
+   "tex": "M V = P Y",
+   "n": 1,
+   "x": 2935,
+   "y": 1417,
+   "w": 330,
+   "h": 55
+  },
+  "cost-disease": {
+   "tex": "\\frac{p_1}{p_0} = \\frac{w_1 / w_0}{A_1 / A_0}",
+   "n": 0,
+   "x": 1769,
+   "y": 2109,
+   "w": 435,
+   "h": 163
+  },
+  "firm-sizes": {
+   "tex": "N(\\ge s) \\propto s^{-\\zeta}",
+   "n": 1,
+   "x": 2035,
+   "y": 856,
+   "w": 442,
+   "h": 83
+  },
+  "wealth-tail": {
+   "tex": "S(q) \\propto q^{1 - 1/\\alpha}",
+   "n": 1,
+   "x": 1554,
+   "y": 856,
+   "w": 477,
+   "h": 83
+  },
+  "compounding-luck": {
+   "tex": "g \\approx \\mu - \\frac{\\sigma^{2}}{2}",
+   "n": 0,
+   "x": 2976,
+   "y": 2929,
+   "w": 353,
+   "h": 151
+  },
+  "network-value": {
+   "tex": "V \\propto n^{2}",
+   "n": 1,
+   "x": 3869,
+   "y": 373,
+   "w": 208,
+   "h": 70
+  },
+  "choke-point": {
+   "tex": "\\Delta \\ln Y \\approx \\lambda\\, \\Delta \\ln x + \\frac{\\theta - 1}{2 \\theta} \\lambda \\left(1 - \\lambda\\right) \\left(\\Delta \\ln x\\right)^{2}",
+   "n": 0,
+   "x": 1274,
+   "y": 3686,
+   "w": 1342,
+   "h": 139
+  },
+  "stars-and-luck": {
+   "tex": "w \\propto S_{\\mathrm{ref}}^{\\beta / \\alpha}\\, S^{\\gamma - \\beta / \\alpha}",
+   "n": 0,
+   "x": 0,
+   "y": 3972,
+   "w": 588,
+   "h": 106
+  },
+  "random-walk-prices": {
+   "tex": "\\mathrm{var}\\left(p_{t+h} - p_{t}\\right) = h\\, \\sigma^{2}",
+   "n": 1,
+   "x": 1515,
+   "y": 473,
+   "w": 739,
+   "h": 94
+  },
+  "debt-spiral": {
+   "tex": "d_{t+1} = \\frac{1 + r}{1 + g}\\, d_{t} - s_{t}",
+   "n": 0,
+   "x": 753,
+   "y": 2929,
+   "w": 666,
+   "h": 151
+  },
+  "comparative-advantage": {
+   "tex": "\\sum_{i} p_{i}^{a} m_{i} > 0",
+   "n": 0,
+   "x": 0,
+   "y": 3238,
+   "w": 385,
+   "h": 149
+  },
+  "people-by-age": {
+   "tex": "N_{a+h}(t+h) = N_a(t)\\,\\frac{L_{a+h}}{L_a} + M",
+   "n": 0,
+   "x": 2208,
+   "y": 2109,
+   "w": 1050,
+   "h": 162
+  },
+  "earnings-by-school": {
+   "tex": "\\ln Y = a + r S + b t - c t^2",
+   "n": 1,
+   "x": 1219,
+   "y": 1112,
+   "w": 765,
+   "h": 75
+  },
+  "career-steps": {
+   "tex": "\\mathrm{var}(\\ln y_{t+h} - \\ln y_t) = h\\,s^2 + 2 e^2",
+   "n": 1,
+   "x": 2819,
+   "y": 373,
+   "w": 1046,
+   "h": 95
+  },
+  "ladder-of-income": {
+   "tex": "\\beta_n \\approx \\beta^n",
+   "n": 1,
+   "x": 3790,
+   "y": 270,
+   "w": 248,
+   "h": 87
+  },
+  "success-by-luck": {
+   "tex": "\\Pr(\\text{best still ahead}) = \\frac{N-n}{N}",
+   "n": 0,
+   "x": 1401,
+   "y": 3830,
+   "w": 919,
+   "h": 137
+  },
+  "weak-ties": {
+   "tex": "\\Pr(\\text{weak}) = \\frac{n_{\\text{weak}}}{n_{\\text{all}}}",
+   "n": 0,
+   "x": 1822,
+   "y": 3238,
+   "w": 584,
+   "h": 148
+  },
+  "brokers": {
+   "tex": "C_i = \\sum_j \\left(p_{ij} + \\sum_q p_{iq}\\,p_{qj}\\right)^2",
+   "n": 0,
+   "x": 1395,
+   "y": 0,
+   "w": 877,
+   "h": 226
+  },
+  "follower-growth": {
+   "tex": "\\frac{dk}{dt} \\propto k^{\\alpha}, \\quad \\alpha = 1",
+   "n": 0,
+   "x": 2052,
+   "y": 3542,
+   "w": 526,
+   "h": 140
+  },
+  "firm-survival": {
+   "tex": "S(a) = e^{-(a/\\tau)^k}, \\quad k < 1",
+   "n": 0,
+   "x": 3011,
+   "y": 3972,
+   "w": 763,
+   "h": 99
+  },
+  "sales-fade": {
+   "tex": "\\Pr(\\text{above the middle } n \\text{ years}) = \\tfrac12 q^{\\,n-1}",
+   "n": 1,
+   "x": 0,
+   "y": 0,
+   "w": 1272,
+   "h": 136
+  },
+  "margin-fade": {
+   "tex": "x_{t+h} - \\bar{x} \\approx (1-\\lambda)^h (x_t - \\bar{x}), \\quad \\lambda = 0.38",
+   "n": 1,
+   "x": 0,
+   "y": 373,
+   "w": 1260,
+   "h": 96
+  },
+  "leader-survival": {
+   "tex": "\\Pr(T > a+h \\mid T > a) = e^{(a/\\tau)^k - ((a+h)/\\tau)^k}",
+   "n": 1,
+   "x": 0,
+   "y": 270,
+   "w": 1377,
+   "h": 99
+  },
+  "incumbent-vote": {
+   "tex": "v_{t+1} = v_t - c + \\varepsilon",
+   "n": 1,
+   "x": 889,
+   "y": 1346,
+   "w": 564,
+   "h": 66
+  },
+  "democracy-survival": {
+   "tex": "h(y) = A\\,y^{-b}, \\quad b \\approx 0.9",
+   "n": 1,
+   "x": 2133,
+   "y": 765,
+   "w": 755,
+   "h": 85
+  },
+  "war-onset": {
+   "tex": "\\ln\\frac{p}{1-p} = b_0 + \\sum_i b_i x_i",
+   "n": 0,
+   "x": 1346,
+   "y": 2446,
+   "w": 729,
+   "h": 158
+  },
+  "coup-risk": {
+   "tex": "\\Pr(\\text{attempt within } h) = 1 - e^{-r h}",
+   "n": 1,
+   "x": 0,
+   "y": 856,
+   "w": 1034,
+   "h": 84
+  },
+  "growth-fade": {
+   "tex": "g_{next} = \\bar{g} + \\beta\\,(g_{last} - \\bar{g}), \\quad \\beta \\approx 0.2 \\text{ to } 0.4",
+   "n": 1,
+   "x": 0,
+   "y": 944,
+   "w": 1323,
+   "h": 81
+  },
+  "power-shares": {
+   "tex": "s_i(t+h) = \\frac{s_i(t)\\,(1+g_i)^h}{\\sum_j s_j(t)\\,(1+g_j)^h}",
+   "n": 0,
+   "x": 3145,
+   "y": 0,
+   "w": 936,
+   "h": 224
+  },
+  "crowd-forecast": {
+   "tex": "\\frac{\\mathrm{MSE}_{k}}{\\mathrm{MSE}_{1}} = \\rho + \\frac{1-\\rho}{k}",
+   "n": 0,
+   "x": 0,
+   "y": 2446,
+   "w": 590,
+   "h": 160
+  },
+  "moore": {
+   "tex": "N(t) = N_0 \\cdot 2^{(t - t_0)/T}",
+   "n": 1,
+   "x": 2966,
+   "y": 473,
+   "w": 702,
+   "h": 94
+  },
+  "scaling-laws": {
+   "tex": "L(N, D) = E + \\frac{A}{N^{\\alpha}} + \\frac{B}{D^{\\beta}}",
+   "n": 0,
+   "x": 898,
+   "y": 2610,
+   "w": 796,
+   "h": 156
+  },
+  "task-length": {
+   "tex": "T(t) = T_0 \\cdot 2^{t/d}",
+   "n": 1,
+   "x": 2310,
+   "y": 373,
+   "w": 505,
+   "h": 96
+  },
+  "price-of-thought": {
+   "tex": "p(t) = p_0 \\cdot f^{-t}",
+   "n": 1,
+   "x": 3331,
+   "y": 270,
+   "w": 455,
+   "h": 97
+  },
+  "landauer": {
+   "tex": "Q \\ge k_B T \\ln 2",
+   "n": 1,
+   "x": 0,
+   "y": 1192,
+   "w": 405,
+   "h": 75
+  },
+  "rebound": {
+   "tex": "\\frac{Q}{Q_0} = \\left( \\frac{p}{p_0} \\right)^{-\\epsilon}",
+   "n": 0,
+   "x": 1788,
+   "y": 864,
+   "w": 432,
+   "h": 183
+  },
+  "weak-link": {
+   "tex": "S = \\frac{1}{(1 - q) + q / s}",
+   "n": 0,
+   "x": 0,
+   "y": 3084,
+   "w": 579,
+   "h": 150
+  },
+  "task-automation": {
+   "tex": "\\Delta \\ln L = P - D + R",
+   "n": 1,
+   "x": 2464,
+   "y": 1346,
+   "w": 596,
+   "h": 60
+  },
+  "agent-bargain": {
+   "tex": "x_1 = \\frac{1 - \\delta_2}{1 - \\delta_1 \\delta_2}",
+   "n": 0,
+   "x": 3196,
+   "y": 2280,
+   "w": 454,
+   "h": 161
+  },
+  "power-queue": {
+   "tex": "W = \\frac{L}{\\lambda}",
+   "n": 1,
+   "x": 2968,
+   "y": 0,
+   "w": 221,
+   "h": 136
+  },
+  "goodhart": {
+   "tex": "E[v \\mid u] = \\mu + r (u - \\mu)",
+   "n": 1,
+   "x": 2892,
+   "y": 1271,
+   "w": 713,
+   "h": 69
+  },
+  "koomey": {
+   "tex": "\\eta(t) = \\eta_0 \\cdot 2^{t/T}",
+   "n": 1,
+   "x": 2040,
+   "y": 270,
+   "w": 486,
+   "h": 98
+  },
+  "compute-growth": {
+   "tex": "C(t) = C_0 \\cdot g^{t}",
+   "n": 1,
+   "x": 1700,
+   "y": 765,
+   "w": 429,
+   "h": 86
+  },
+  "form:symmetry": {
+   "tex": "\\frac{dQ}{dt} = 0",
+   "n": 0,
+   "x": 1029,
+   "y": 3686,
+   "w": 241,
+   "h": 140
+  },
+  "form:least": {
+   "tex": "\\delta S = 0",
+   "n": 1,
+   "x": 1002,
+   "y": 1417,
+   "w": 220,
+   "h": 58
+  },
+  "form:disorder": {
+   "tex": "p \\propto e^{-E/kT}",
+   "n": 1,
+   "x": 2892,
+   "y": 765,
+   "w": 373,
+   "h": 85
+  },
+  "form:growth": {
+   "tex": "\\frac{dN}{dt} = r N",
+   "n": 0,
+   "x": 416,
+   "y": 3686,
+   "w": 320,
+   "h": 140
+  },
+  "form:limit": {
+   "tex": "\\frac{dN}{dt} = r N \\left(1 - \\frac{N}{K}\\right)",
+   "n": 0,
+   "x": 1518,
+   "y": 1233,
+   "w": 595,
+   "h": 175
+  },
+  "form:spread": {
+   "tex": "\\frac{\\partial u}{\\partial t} = D \\nabla^2 u + f(u)",
+   "n": 0,
+   "x": 2620,
+   "y": 3686,
+   "w": 602,
+   "h": 138
+  },
+  "form:pull": {
+   "tex": "F \\propto \\frac{m_1 m_2}{r^2}",
+   "n": 0,
+   "x": 3212,
+   "y": 3830,
+   "w": 336,
+   "h": 137
+  },
+  "form:scaling": {
+   "tex": "Y = Y_0 M^b",
+   "n": 1,
+   "x": 828,
+   "y": 473,
+   "w": 343,
+   "h": 95
+  },
+  "form:chase": {
+   "tex": "\\dot{x} = x (a - b y), \\quad \\dot{y} = y (c x - d)",
+   "n": 1,
+   "x": 2215,
+   "y": 1192,
+   "w": 989,
+   "h": 71
+  },
+  "form:selection": {
+   "tex": "\\bar{w} \\Delta \\bar{z} = \\mathrm{cov}(w, z) + E(w \\Delta z)",
+   "n": 1,
+   "x": 0,
+   "y": 1346,
+   "w": 885,
+   "h": 67
+  },
+  "form:game": {
+   "tex": "u_i(s^*) \\ge u_i(s_i, s^*_{-i})",
+   "n": 1,
+   "x": 615,
+   "y": 765,
+   "w": 596,
+   "h": 87
+  },
+  "form:network": {
+   "tex": "x = (I - A)^{-1} d",
+   "n": 1,
+   "x": 1215,
+   "y": 765,
+   "w": 481,
+   "h": 87
+  },
+  "form:balance": {
+   "tex": "\\frac{dx}{dt} = -k (x - x^*)",
+   "n": 0,
+   "x": 1477,
+   "y": 3542,
+   "w": 571,
+   "h": 140
+  },
+  "form:information": {
+   "tex": "H = -\\sum p \\log p",
+   "n": 0,
+   "x": 1149,
+   "y": 3972,
+   "w": 546,
+   "h": 105
+  },
+  "form:chance": {
+   "tex": "\\langle x^2 \\rangle = 2 D t",
+   "n": 0,
+   "x": 2639,
+   "y": 3972,
+   "w": 368,
+   "h": 101
+  }
+ }
+}

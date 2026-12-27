@@ -26,6 +26,7 @@ BIG = {"sum": "∑", "prod": "∏", "int": "∫", "oint": "∮"}
 MARKS = {"dot": "˙", "ddot": "¨", "bar": "¯", "overline": "¯", "hat": "^", "vec": "→", "tilde": "~"}
 SPACES = {",": "0.17em", ":": "0.22em", ";": "0.28em", "!": "-0.17em", " ": "0.25em", "quad": "1em", "qquad": "2em"}
 CAL = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "𝒜ℬ𝒞𝒟ℰℱ𝒢ℋℐ𝒥𝒦ℒℳ𝒩𝒪𝒫𝒬ℛ𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵"))
+WORD_GAP = '<mspace width="0.14em"/>'
 TOKEN = re.compile(r"\\[A-Za-z]+|\\.|[A-Za-z]|[0-9]+(?:\.[0-9]+)?|\s+|.", re.S)
 
 
@@ -75,12 +76,19 @@ class _Reader:
             row = self.row("}")
             self.next()
             return row
+        x = self.peek()
+        if x is not None and len(x) > 1 and x.isdigit():                 # as TeX reads it: \tfrac12 is one half, x^23 is x² and then 3
+            self.t[self.i:self.i + 1] = [x[0], x[1:]]
         return self.atom()
 
     def row(self, end=None):
         parts = []
         while self.peek() is not None and self.peek() != end and not (end == "\\right" and self.peek() == "\\right"):
-            parts.append(self.scripted())
+            word = (self.peek() or "")[1:] in WORDS
+            part = self.scripted()
+            if word and parts and not parts[-1].startswith(("<mo>", "<mo ", "<mspace")):     # "k ln W", not "kln W"
+                parts.append('<mspace width="0.17em"/>')
+            parts.append(part)
         if end is not None and self.peek() is None:
             raise Unknown(f"a {end} is missing: " + self.raw)
         return parts[0] if len(parts) == 1 else "<mrow>" + "".join(parts) + "</mrow>"
@@ -90,6 +98,9 @@ class _Reader:
         base = self.atom()
         sub = sup = None
         primes = 0
+        gap = WORD_GAP if base.endswith(WORD_GAP + "</mrow>") and self.peek() in ("^", "_", "'") else ""
+        if gap:                                              # log₁₀ x: the room of the word comes after its index
+            base = base.replace(gap, "")
         while self.peek() in ("^", "_", "'"):
             k = self.next()
             if k == "'":
@@ -98,6 +109,8 @@ class _Reader:
                 sup = self.group()
             else:
                 sub = self.group()
+        if primes and sup is None and sub is None:           # the sign ′ stands high by itself: not raised once more
+            return f'<mrow>{base}<mo lspace="0" rspace="0" form="postfix">{"′" * primes}</mo></mrow>'
         if primes:
             p = "<mo>" + "′" * primes + "</mo>"
             sup = p if sup is None else f"<mrow>{p}{sup}</mrow>"
@@ -105,10 +118,12 @@ class _Reader:
             return base
         a, b, ab = ("munder", "mover", "munderover") if big else ("msub", "msup", "msubsup")
         if sup is None:
-            return f"<{a}>{base}{sub}</{a}>"
-        if sub is None:
-            return f"<{b}>{base}{sup}</{b}>"
-        return f"<{ab}>{base}{sub}{sup}</{ab}>"
+            out = f"<{a}>{base}{sub}</{a}>"
+        elif sub is None:
+            out = f"<{b}>{base}{sup}</{b}>"
+        else:
+            out = f"<{ab}>{base}{sub}{sup}</{ab}>"
+        return f"<mrow>{out}{gap}</mrow>" if gap else out
 
     def fence(self):
         x = self.next()
@@ -145,7 +160,7 @@ class _Reader:
         if n in LETTERS:
             return f"<mi>{LETTERS[n]}</mi>"
         if n in WORDS:
-            return f"<mi>{n}</mi><mspace width='0.12em'/>" if False else f"<mrow><mi>{n}</mi><mspace width=\"0.14em\"/></mrow>"
+            return f"<mrow><mi>{n}</mi>{WORD_GAP}</mrow>"
         if n in BIG:
             return f'<mo largeop="true">{BIG[n]}</mo>'
         if n in SIGNS:

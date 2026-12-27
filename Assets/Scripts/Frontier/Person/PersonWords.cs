@@ -525,7 +525,9 @@ namespace Why.Frontier
                 : Big(Stays(s)) + "\n" + sum + "\n<size=86%>" + MoatOf(s, tall ? 24 : 30);
             stayWide = Broad(stayText, 17 * size);
             stayHigh = High(stayText, 17 * size);
-            shortText = s.Asleep && !s.Owns || s.Work.Parts > 0 || s.Owns ? null : Wrapped(NameOf(s), 20) + "\n" + Big(Stays(s)) + $"\n{sum}\n<size=86%>{Moat(s.MoatIs, s.MoatYears)}";
+            // of the owner of a slice only what it pays: at the foot the long block would lie on the roots
+            shortText = s.Asleep && !s.Owns ? null : s.Work.Parts > 0 ? Big(sum) + $"\n<size=86%>{Moat(s.MoatIs, s.MoatYears)}"
+                : s.Owns ? null : Wrapped(NameOf(s), 20) + "\n" + Big(Stays(s)) + $"\n{sum}\n<size=86%>{Moat(s.MoatIs, s.MoatYears)}";
             shortWide = shortText != null ? Broad(shortText, 17 * size) : 0;
             shortHigh = shortText != null ? High(shortText, 17 * size) : 0;
             int n = PersonLaw.Stay(s.Share);
@@ -874,13 +876,13 @@ namespace Why.Frontier
                 Put(rootNames[i], rooted, rooted ? PersonThreads.Cause(i) : null, at, Vector2.zero);
             }
 
-            Side(may, aside ? TextAlignmentOptions.Right : tall ? TextAlignmentOptions.Left : TextAlignmentOptions.Center);
+            Side(may, aside ? TextAlignmentOptions.Right : tall && !(first && !ahead) ? TextAlignmentOptions.Left : TextAlignmentOptions.Center);
             // where helpers speak, what is counted of the ten years ahead steps back, and so do the small names in the sky
             bool helpers = PersonAgents.Speaks;
             bool say = later && (first && s.Work.Parts == 0 || ahead) && mayText != null && !helpers;
             Vector3 over = default;
             if (!say) this.beside = 0;
-            else if (tall) over = aside ? PersonRoot.Spot(-24, 612) : ahead ? PersonRoot.Spot(300, Foot - mayHigh / 2) : PersonRoot.Spot(Clear(s, asleep ? 24 : 210, Head + 48, mayWide, mayHigh, false), Head + 48);
+            else if (tall) over = aside ? PersonRoot.Spot(-24, 612) : ahead ? PersonRoot.Spot(300, Foot - mayHigh / 2) : first ? PersonRoot.Spot(PersonRoot.Width - 94, 762) : PersonRoot.Spot(Clear(s, asleep ? 24 : 210, Head + 48, mayWide, mayHigh, false), Head + 48);
             else
             {
                 // over the lives themselves, and beside every light that stands there
@@ -893,7 +895,7 @@ namespace Why.Frontier
 
             // where the roads are walked, their own words count them: here stands only what is counted
             // at the first glance it only names the road; what is counted comes when one asks
-            Put(may, say, ahead ? roadsText : first && !tall ? "What may come \u203A" : mayText, over, Vector2.zero);
+            Put(may, say, ahead ? roadsText : first ? "What may come \u203A" : mayText, over, Vector2.zero);
             // the one the river rises from, and those who could stand here as well
             bool asked = words && power && alone && cast != null && !aside;
             // upright the path stands right over them: beside the head there is room

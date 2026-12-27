@@ -422,10 +422,8 @@ namespace Why.Economy.Layers
             Put("atom:person", "Synthetic person #" + life.Person, "A synthetic person (" + life.Why + ") at age " + (int)now.Age + " on the hillside: household income rank " + PersonLife.Pct(now.IncomeRank) + ".", PersonFocus.Place + Vector3.up * 1.2f);
             Put("atom:mind", "The mind · " + life.Year, "Five desire and five fear drives feed a deliberation gate (reason " + PersonLife.Pct(now.Reason) + ") and a choice; fear is " + PersonLife.Pct(now.FearShare) + " of the motive.", PersonFocus.Mind);
             Put("ladder:path", "The ladder · " + life.Years[0] + "-" + life.Year, life.Records.Length + " adult years across the wave, " + life.Events.Count + " events.", PersonFocus.LadderCenter);
-            // a little under the arena's floor: the tour names the point beside its ring on a dark plate, which at the floor's
-            // center covered the nearest seat's rule (its label's third line, HillDilemmaLayer); here the ring falls between that
-            // label and the person's under the arena (framing the point, the camera follows it most of the way)
-            Put("dilemma:arena", "Tit for tat · " + life.Year, "Repeated encounters with five counterparts.", PersonFocus.Arena + Vector3.down * .8f);
+            // (the dilemma view moves this to a free place of its own picture once it stands)
+            Put("dilemma:arena", "Tit for tat · " + life.Year, "Repeated encounters with five counterparts.", PersonFocus.Arena);
         }
 
         // ------------------------------------------------------------------ plumbing

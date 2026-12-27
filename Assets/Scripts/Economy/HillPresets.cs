@@ -187,7 +187,7 @@ namespace Why.Economy
                     return Make(id, "One person, up close", who + ": the wants that pull their spending, the fears that push it, and where their income comes from.",
                         KeyCode.None, (ready ? PersonFocus.Mind : place + Vector3.up * 8.5f) + Vector3.down * 3.2f, 150, 12, 30);
                 case "dilemma":
-                    return Make(id, "Cooperate or cheat?", name + " keeps meeting a spouse, a coworker, a neighbor, a boss and a political rival; each time both choose: blue to cooperate, red to cheat.",
+                    return Make(id, "Cooperate or cheat?", name + ": each round both sides choose, blue to cooperate, red to cheat.",
                         KeyCode.None, (ready ? PersonFocus.Arena : place + new Vector3(-12, 5.5f, -5)) + Vector3.up * 2.4f, 155, 24, 27);
                 default:
                     float span = ready ? PersonFocus.LadderSpan : 90;
@@ -363,7 +363,7 @@ namespace Why.Economy
             ["atom"] = new ViewKey(new (string, Color)[] { ("Wants", EconomyStyle.Desire), ("Fears", EconomyStyle.Fear), ("Pay from work", EconomyStyle.Wages), ("Income from owning", EconomyStyle.Capital), ("Help from the state", EconomyStyle.Government) },
                 "Rose lines pull toward what the person buys; ice lines push away from threats."),
             ["dilemma"] = new ViewKey(new (string, Color)[] { ("Cooperates", EconomyStyle.Wages), ("Cheats", EconomyStyle.Defect) },
-                "In each round both sides choose. After one mistake in round 9, see who strikes back and who forgives. Above: the groups play the same game."),
+                "In each round both sides choose. After one mistake in round 9, see who strikes back and who forgives. The two rings: the groups play the same game."),
             ["ladder"] = new ViewKey(new (string, Color)[] { ("Living on wages", EconomyStyle.Wages), ("Living on savings and investments", EconomyStyle.Capital), ("Their parents' level", White) },
                 "The line follows one life, year by year; the higher it is, the more the household earns compared with others on its hill."),
             ["you"] = new ViewKey(new (string, Color)[] { ("Your spending on wants", EconomyStyle.Desire), ("Your spending on fears", EconomyStyle.Fear), ("Income that goes to people ranked above you", EconomyStyle.Capital) },

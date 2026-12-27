@@ -140,6 +140,7 @@ namespace Why.Economy.Layers
 
         const int Numbers = 16;
 
+        ScreenStage stage;
         GameObject content;
         Head head;
         HeadShape shape;
@@ -148,7 +149,6 @@ namespace Why.Economy.Layers
         readonly Cut cut = new Cut();
         readonly TextMeshPro[] item = new TextMeshPro[10];
         TextMeshPro title, small, sentence, wantHead, fearHead, saves, spends, borrows, owns, owes, unit;
-        Material ink;
         readonly int[] shards = new int[HeadShapes.Shards];
         readonly float[] flash = new float[HeadShapes.Shards];
         Transform[] texts;
@@ -163,8 +163,7 @@ namespace Why.Economy.Layers
         // what the picture was made from
         LandSnapshot seenLand;
         int seenPerson = -2, seenPlayer = -2, seenRevision = -2, iceShown = -1;
-        float fit = -1, seenAlpha = -1;
-        Vector2 offset;
+        float seenAlpha = -1;
         int hover = -1, hoverShown = -2, lastEvent = -1, event_ = -1;
         readonly bool[] dirtyRoads = new bool[5];
 
@@ -179,7 +178,7 @@ namespace Why.Economy.Layers
             if (!open && alpha <= .001f)
             {
                 if (content != null && content.activeSelf) content.SetActive(false);
-                fit = -1;
+                stage?.Reset();
                 return;
             }
 
@@ -187,7 +186,7 @@ namespace Why.Economy.Layers
             if (snapshot?.Players?.Players == null || LandService.Model?.Lives == null) return;
             if (content == null) Build();
             if (content == null || head == null) return;
-            bool first = !content.activeSelf || fit < 0;
+            bool first = !content.activeSelf;
             content.SetActive(true);
             cam = rig.Cam;
 
@@ -205,7 +204,9 @@ namespace Why.Economy.Layers
             Layout want = Screen.height > Screen.width ? Tall : Wide;
             bool turned = want != layout;
             layout = want;
-            Place(first || turned);
+            preset ??= ViewPresets.Get("mind");
+            if (first || turned) stage.Reset();
+            stage.Place(preset.Pose(), layout.Size, layout.Bounds);
             if (turned)
             {
                 PlaceHead();
@@ -321,8 +322,8 @@ namespace Why.Economy.Layers
         {
             shape = HeadShapes.Get(HeadShapes.Anyone);
             if (shape == null || Cut.Material() == null) return;
-            content = new GameObject("The mind that decides");
-            content.transform.SetParent(transform, false);
+            stage = new ScreenStage(transform, "The mind that decides");
+            content = stage.Root;
             head = new Head(content.transform, HeadShapes.Anyone, PeoplesData.Blue, 3300, "Mind head") { Run = .7f };
 
             // the shards behind belong to fear, those ahead to the wants
@@ -352,22 +353,22 @@ namespace Why.Economy.Layers
             money.Mesh.MarkDynamic();
             piles = new CutPiece(content.transform, "Owned and owed");
 
-            for (int k = 0; k < 10; k++) item[k] = Label(k < 5 ? "Want words" : "Fear words", 26, Words, TextAlignmentOptions.Center);
-            title = Label("Who", 32, Words, TextAlignmentOptions.Center);
-            small = Label("Reason", 23, Grey, TextAlignmentOptions.Center);
-            sentence = Label("Sentence", 22, Words, TextAlignmentOptions.Top);
+            for (int k = 0; k < 10; k++) item[k] = stage.Label(k < 5 ? "Want words" : "Fear words", 26, Words, TextAlignmentOptions.Center);
+            title = stage.Label("Who", 32, Words, TextAlignmentOptions.Center);
+            small = stage.Label("Reason", 23, Grey, TextAlignmentOptions.Center);
+            sentence = stage.Label("Sentence", 22, Words, TextAlignmentOptions.Top);
             sentence.textWrappingMode = TextWrappingModes.Normal;
             sentence.rectTransform.pivot = new Vector2(.5f, 1);
-            wantHead = Label("What they want", 30, RoseWords, TextAlignmentOptions.Center);
-            fearHead = Label("What they fear", 30, IceWords, TextAlignmentOptions.Center);
+            wantHead = stage.Label("What they want", 30, RoseWords, TextAlignmentOptions.Center);
+            fearHead = stage.Label("What they fear", 30, IceWords, TextAlignmentOptions.Center);
             wantHead.text = "What they want";
             fearHead.text = "What they fear";
-            saves = Label("Saves", 23, GoldWords, TextAlignmentOptions.Left);
-            spends = Label("Spends", 23, Words, TextAlignmentOptions.Center);
-            borrows = Label("Borrows", 23, RoseWords, TextAlignmentOptions.Center);
-            owns = Label("Owns", 23, GoldWords, TextAlignmentOptions.Left);
-            owes = Label("Owes", 23, RoseWords, TextAlignmentOptions.Right);
-            unit = Label("Plate", 21, Grey, TextAlignmentOptions.Center);
+            saves = stage.Label("Saves", 23, GoldWords, TextAlignmentOptions.Left);
+            spends = stage.Label("Spends", 23, Words, TextAlignmentOptions.Center);
+            borrows = stage.Label("Borrows", 23, RoseWords, TextAlignmentOptions.Center);
+            owns = stage.Label("Owns", 23, GoldWords, TextAlignmentOptions.Left);
+            owes = stage.Label("Owes", 23, RoseWords, TextAlignmentOptions.Right);
+            unit = stage.Label("Plate", 21, Grey, TextAlignmentOptions.Center);
             var all = content.GetComponentsInChildren<TextMeshPro>(true);
             texts = new Transform[all.Length];
             for (int i = 0; i < all.Length; i++) texts[i] = all[i].transform;
@@ -384,25 +385,6 @@ namespace Why.Economy.Layers
             return mesh;
         }
 
-        TextMeshPro Label(string name, float pixels, Color colour, TextAlignmentOptions align)
-        {
-            var go = new GameObject(name);
-            go.transform.SetParent(content.transform, false);
-            var t = go.AddComponent<TextMeshPro>();
-            // TextMeshPro sets .1 units a point of font size: ten points a pixel of the layout
-            t.fontSize = pixels * 10;
-            t.alignment = align;
-            t.color = colour;
-            t.textWrappingMode = TextWrappingModes.NoWrap;
-            t.overflowMode = TextOverflowModes.Overflow;
-            float side = align == TextAlignmentOptions.Left ? 0 : align == TextAlignmentOptions.Right ? 1 : .5f;
-            t.rectTransform.pivot = new Vector2(side, .5f);
-            t.rectTransform.sizeDelta = new Vector2(900, pixels * 1.5f);
-            if (ink == null) ink = new Material(t.fontSharedMaterial) { name = "Mind words", renderQueue = 3320 };
-            t.fontSharedMaterial = ink;
-            return t;
-        }
-
         /// <summary>A line that would be wider than its room is set smaller, never under 21 pixels.</summary>
         static void Fit(TextMeshPro t, float pixels, Layout l)
         {
@@ -413,57 +395,7 @@ namespace Why.Economy.Layers
 
         // ------------------------------------------------------------------ places
 
-        static Vector3 V(Vector2 p, float z = 0) => new Vector3(p.x, -p.y, z);
-
-        /// <summary>Where the stage stands: facing the view's own pose, its pixels on the screen's, moved and made smaller
-        /// where the tour's card stands.</summary>
-        void Place(bool at)
-        {
-            preset ??= ViewPresets.Get("mind");
-            CameraPose pose = preset.Pose();
-            float wide = Screen.width, high = Screen.height;
-            float scale = Mathf.Min(wide / layout.Size.x, high / layout.Size.y);
-            var shift = new Vector2(.5f * (wide - scale * layout.Size.x), .5f * (high - scale * layout.Size.y));
-
-            var director = DirectorMode.Current;
-            if (director != null && director.TourRunning && director.TryGetCardRect(out Rect card))
-            {
-                float k = UiFactory.CanvasScale;
-                // in pixels from the top left
-                Rect held = Rect.MinMaxRect(card.xMin * k, high - card.yMax * k, card.xMax * k, high - card.yMin * k);
-                Rect b = layout.Bounds, free = new Rect(0, 0, wide, high);
-                if (held.width < .7f * wide)
-                {
-                    if (held.center.x < .5f * wide) free.xMin = held.xMax + 12 * scale;
-                    else free.xMax = held.xMin - 12 * scale;
-                }
-                else if (held.center.y > .5f * high) free.yMax = held.yMin - 8 * scale;
-                else free.yMin = held.yMax + 8 * scale;
-
-                scale = Mathf.Min(scale, free.width / b.width, free.height / b.height);
-                shift = free.center - scale * b.center;
-            }
-
-            if (at || fit < 0)
-            {
-                fit = scale;
-                offset = shift;
-            }
-            else
-            {
-                float ease = 1 - Mathf.Exp(-GraphTime.Delta * 7);
-                fit = Mathf.Abs(fit - scale) < 1e-4f ? scale : Mathf.Lerp(fit, scale, ease);
-                offset = (offset - shift).sqrMagnitude < .05f ? shift : Vector2.Lerp(offset, shift, ease);
-            }
-
-            float unit = 2 * pose.Distance * Mathf.Tan(CameraRig.FieldOfView * .5f * Mathf.Deg2Rad) / high;
-            Quaternion facing = Quaternion.Euler(pose.Pitch, pose.Yaw, 0);
-            Vector3 corner = pose.Target + facing * new Vector3((offset.x - .5f * wide) * unit, (.5f * high - offset.y) * unit, 0);
-            content.transform.SetPositionAndRotation(corner, facing);
-            float s = fit * unit;
-            Vector3 size = new Vector3(s, s, s);
-            if (content.transform.localScale != size) content.transform.localScale = size;
-        }
+        static Vector3 V(Vector2 p, float z = 0) => ScreenStage.V(p, z);
 
         float headSize;
 
@@ -535,12 +467,7 @@ namespace Why.Economy.Layers
                 Vector2 foot = layout.Tip[k] + toward * (length + 12);
                 bool above = layout == Tall || k == 1;
                 TextMeshPro word = item[5 + k];
-                float side = above ? .5f : 1;
-                if (word.rectTransform.pivot.x != side)
-                {
-                    word.rectTransform.pivot = new Vector2(side, .5f);
-                    word.alignment = above ? TextAlignmentOptions.Center : TextAlignmentOptions.Right;
-                }
+                ScreenStage.Align(word, above ? TextAlignmentOptions.Center : TextAlignmentOptions.Right);
 
                 Vector2 at = above ? foot + new Vector2(0, toward.y > .1f ? .16f * length + 8 : -.16f * length - 8) : foot;
                 if (above)
@@ -766,7 +693,7 @@ namespace Why.Economy.Layers
 
                 // inside the head it flies in the middle of it, where the mind is
                 // before the face, where the same place on the screen is
-                flying.At.localPosition = Before(at, -240);
+                flying.At.localPosition = stage.Before(cam, at, -240);
                 flying.At.localRotation = Quaternion.Euler(0, 0, Mathf.Atan2(-ahead.y, ahead.x) * Mathf.Rad2Deg);
                 flying.At.localScale = new Vector3(48, 48, 48);
             }
@@ -787,14 +714,6 @@ namespace Why.Economy.Layers
             for (int i = 0; i < texts.Length; i++) texts[i].rotation = facing;
         }
 
-        /// <summary>The point at depth <paramref name="z"/> that the eye sees where it sees the stage's point
-        /// <paramref name="at"/>.</summary>
-        Vector3 Before(Vector2 at, float z)
-        {
-            Vector3 eye = content.transform.InverseTransformPoint(cam.transform.position), on = V(at);
-            return eye.z < z ? eye + (on - eye) * ((z - eye.z) / -eye.z) : on;
-        }
-
         // ------------------------------------------------------------------ pointing
 
         /// <summary>The want or fear under the pointer gives its sentence and the others step back.</summary>
@@ -803,12 +722,8 @@ namespace Why.Economy.Layers
             int on = -1;
             if (PointerInput.Available && (DirectorMode.Current == null || !DirectorMode.Current.TourRunning))
             {
-                Ray ray = PointerInput.WorldRay(cam);
-                var plane = new Plane(content.transform.forward, content.transform.position);
-                if (plane.Raycast(ray, out float d))
+                if (stage.Pointed(PointerInput.WorldRay(cam), out Vector2 p))
                 {
-                    Vector3 local = content.transform.InverseTransformPoint(ray.GetPoint(d));
-                    var p = new Vector2(local.x, -local.y);
                     for (int k = 0; k < 10 && on < 0; k++)
                     {
                         Vector3 word = item[k].transform.localPosition;
@@ -874,10 +789,9 @@ namespace Why.Economy.Layers
 
         void OnDestroy()
         {
-            if (content != null) Destroy(content);
+            stage?.Destroy();
             foreach (Mesh m in meshes) Destroy(m);
             meshes.Clear();
-            if (ink != null) Destroy(ink);
         }
     }
 }

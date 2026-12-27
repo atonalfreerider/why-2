@@ -27,6 +27,7 @@ namespace Why.Frontier
 
         readonly Names[] two = { new Names(), new Names() };
         LabelSpec child, causes, may, wear, compare, past, thing, payer, queue;
+        readonly LabelSpec[] rootNames = new LabelSpec[PersonThreads.Causes];
         LabelSpec[] outs, years, places;
         readonly List<LabelSpec> all = new List<LabelSpec>();
         readonly List<float> sizes = new List<float>();
@@ -98,7 +99,7 @@ namespace Why.Frontier
             string says = s.Work.Moat.says;
             if (Mathf.Abs(s.Rarer) > 0.25f && PersonState.Net.RareIs.Length > 4) says = Could(s.Rare, "could stand here");
             // the words of the cup on the Tree: the scales on their arms are read the same way
-            string rows = s.MoatIs == "none" || s.Work.id == "giant-founder" ? "" : "\n" + Wrapped("each row is a year a rival would need", most);
+            string rows = s.MoatIs == "none" || s.Work.id == "giant-founder" ? "" : "\n" + Wrapped("each ring is a year a rival would need", most);
             return $"<alpha=#FF>{Moat(s.MoatIs, s.MoatYears)}{Soft}{rows}\n{Wrapped(says, most)}";
         }
 
@@ -210,7 +211,7 @@ namespace Why.Frontier
         static readonly string[] Lines =
         {
             Say("Money runs through every mind.", "The harder to replace,\nthe more stays."), Say("What a mind holds, stays.", "The rest runs on and pays everyone else."),
-            Say("Pull the bank, the fingers or the night.", "See what stays."), Say("Each step up, ten times the followers.", "Who stops, sinks."),
+            Say("Pull the bank, the rings or the night.", "See what stays."), Say("Each step up, ten times the followers.", "Who stops, sinks."),
             Say("Each road is a way their life could go.", "The broader it is, the likelier.")
         };
 
@@ -274,7 +275,7 @@ namespace Why.Frontier
             {
                 case Lens.Attention: return "Each point is 1,000 accounts";
                 case Lens.Future: return "Worked out from many Americans' lives. One person can be far off.";
-                case Lens.Power: return PersonState.Self != null && PersonState.Self.Pulled ? "Worked out from 42 kinds of work. One person can be four times off." : "The river, the fingers and the land explain 86 of 100 of the differences.";
+                case Lens.Power: return PersonState.Self != null && PersonState.Self.Pulled ? "Worked out from 42 kinds of work. One person can be four times off." : "The river, rarity and the land explain 86 of 100 of the differences.";
                 default:
                     if (PersonState.Self == null || PersonLaw.Points(PersonState.Self.Keeps) <= 0) return "Each strand is one of a hundred";
                     return "Each golden point overhead is what a cashier keeps in a year";
@@ -337,6 +338,7 @@ namespace Why.Frontier
 
             child = Add(16, 5, TextAlignmentOptions.Left);
             causes = Add(15, 3, TextAlignmentOptions.Left, () => PersonThreads.Now?.Press());
+            for (int i = 0; i < rootNames.Length; i++) rootNames[i] = Add(14, 3, TextAlignmentOptions.Right);
             may = Add(16, 7, TextAlignmentOptions.Center, () => FrontierState.Lens = Lens.Future);
             wear = Add(15, 6, TextAlignmentOptions.Left);
             past = Add(18, 8, TextAlignmentOptions.Left);
@@ -448,7 +450,7 @@ namespace Why.Frontier
             PersonSelf s = PersonState.Self;
             Vector2 d = PersonLaw.Direction(o.id) * Mathf.Deg2Rad;
             // whoever owns stands beside the river, not in it: half way between them and its middle
-            Vector3 at = new Vector3(s != null && s.Owns ? -0.5f * (0.5f * PersonLaw.Breadth(s.Flows) + 0.5f) : 0, 0.27f, 0.16f) + 1.9f * new Vector3(Mathf.Sin(d.x) * Mathf.Sin(d.y), Mathf.Sin(d.x) * Mathf.Cos(d.y), Mathf.Cos(d.x));
+            Vector3 at = new Vector3(0, 0.45f, 0.55f) + 1.4f * new Vector3(Mathf.Sin(d.x) * Mathf.Sin(d.y), Mathf.Sin(d.x) * Mathf.Cos(d.y), Mathf.Cos(d.x));
             // where the roads ahead are looked at, whatever would hang in their way goes up over them
             // (on an upright screen the roads stand higher in the picture)
             float over = PersonRoot.Upright ? 1.80f : 1.45f;
@@ -763,11 +765,9 @@ namespace Why.Frontier
             float under = -24, top = Head + (owns ? 13 : 24);
             if (power && !tall)
             {
-                Vector2 p = PersonRoot.Seen(new Vector3(column, 0, -1.9f));
-                float widest = Mathf.Max(stayWide, Mathf.Max(wears ? wearWide : 0, alike ? compareWide : 0));
-                // those who wait for the place stand beside the river too: these words end well before the first of them
-                Rect line0 = Those(cast);
-                under = Mathf.Max(line0.width > 0 ? Mathf.Min(p.x, line0.xMin - 34) : p.x, 24 + widest);
+                // the river and those who wait for the place stand behind, at the left: these words stand at the right edge
+                Vector2 p = PersonRoot.Seen(new Vector3(0, 1.0f, 0.9f));
+                under = -24;
                 top = Mathf.Max(150, p.y - stayHigh / 2);
                 float all = stayHigh + (wears ? wearHigh + 14 : 0) + (alike ? compareHigh + 14 : 0);
                 // beside the owner of a giant all is full: there they stand at the other edge; over any other owner they end before the ring round the head
@@ -803,19 +803,18 @@ namespace Why.Frontier
             Put(past, words && inside, pastText, PersonRoot.Spot(24, tall ? Head + 22 + pastHigh / 2 : 340), Vector2.zero);
             bool kid = s.Does[PersonState.Net.Out("kin-care").Index] && alone && s.Work.Parts == 0;
             Side(child, TextAlignmentOptions.Right);
-            Vector3 beside = cast != null ? cast.Small + new Vector3(0, -0.34f, -0.10f) : default;
+            Vector3 beside = cast != null ? PersonRoot.Within(cast.Small + new Vector3(0.20f, -0.08f, -0.36f), tall ? 120 : 150, 1) : default;
             bool there = words && first && kid && cast != null && cast.Child > 0.5f;
-            if (tall)
-            {
-                // under its feet, and never over the edge of the picture; beside a broad river it stands outside of it
-                Vector2 feet = PersonRoot.Seen(cast.Small + new Vector3(0, -0.35f, 0));
-                there &= feet.x < PersonRoot.Width - 12;
-                beside = PersonRoot.Spot(Mathf.Min(feet.x + 62, PersonRoot.Width - 24), feet.y + 46);
-            }
-
-            Put(child, there, s.You ? YourChild : TheirChild, beside, tall ? Vector2.zero : new Vector2(owns ? -4 : 4, 0));
+            // at the far side of the child, toward the Tree: under it lie the rings, over it the river
+            Put(child, there, s.You ? YourChild : TheirChild, beside, new Vector2(-4, 0));
             // upright they come in at the left edge: their name stands over them there
             Put(causes, words && first && s.Work.Person && !owns && !asleep && !aside, tall ? s.You ? "What made\nyou" : "What made\nthem" : s.You ? CausesMine : Causes, tall ? PersonRoot.Spot(24, PersonRoot.Seen(new Vector3(0, -0.20f, -1.0f)).y + 20) : new Vector3(0, -0.20f, -1.45f), Vector2.zero);
+            PersonThreads roots = PersonThreads.Now;
+            for (int i = 0; i < rootNames.Length; i++)
+            {
+                bool named = words && roots != null && roots.Asked > 0.6f && roots.Shows > 0.2f && cast != null;
+                Put(rootNames[i], named, named ? PersonThreads.Cause(i) : null, named ? PersonRoot.Within(cast.Two[0].Head + roots.End[i], 92, 1) : default, new Vector2(-8, 0));
+            }
             Side(may, aside ? TextAlignmentOptions.Right : tall ? TextAlignmentOptions.Left : TextAlignmentOptions.Center);
             // where helpers speak, what is counted of the ten years ahead steps back, and so do the small names in the sky
             bool helpers = PersonAgents.Speaks;
@@ -970,15 +969,10 @@ namespace Why.Frontier
         void Who(PersonSelf s, PersonCast cast, bool on, float high)
         {
             LabelSpec l = two[0].Who;
-            Vector3 at = new Vector3(-0.115f, high - 0.02f, 0);
-            if (s.Owns && cast?.Two[0].Self != null)
-            {
-                // whoever owns stands at the left of the picture, with what made them coming in there: the name is over all that
-                at = cast.Two[0].Body.Top + new Vector3(-0.06f, 0.20f, 0);
-            }
-
-            Side(l, TextAlignmentOptions.Right);
-            Put(l, on, whoText, at, new Vector2(-10, 0));
+            // over the head, never on the face
+            Vector3 at = cast?.Two[0].Self != null ? cast.Two[0].Body.Top + new Vector3(0, 0.09f, 0) : new Vector3(0, high + 0.22f, 0);
+            Side(l, TextAlignmentOptions.Center);
+            Put(l, on, whoText, at, new Vector2(0, 8));
         }
 
         /// <summary>Beside the rings round the neck, toward the viewer, or beside the thing they own.</summary>
@@ -1017,7 +1011,7 @@ namespace Why.Frontier
             bool sliced = tall && s.Work.Parts > 0 && PersonState.Beside == null && PersonRoot.Aside <= 0.5f;
             Vector3 at = power ? column : sliced ? PersonRoot.Spot(24, FrontierState.Lens == Lens.Money ? 340 + pastHigh / 2 + 20 + stayHigh / 2 : Foot - stayHigh / 2) : tall ? PersonRoot.Aside > 0.5f ? PersonRoot.Spot(24, 612) : PersonRoot.Spot(s.Owns ? 304 : first ? Mathf.Min(PersonRoot.Seen(new Vector3(bankAt + 0.16f, 0, 0.05f)).x, PersonRoot.Width - stayWide - 20) : 84, Foot - stayHigh / 2)
                 : far && first ? PersonRoot.Spot(24, 330) : !first ? PersonRoot.Aside > 0.5f || far ? PersonRoot.Spot(24, 340 + pastHigh / 2 + 20 + stayHigh / 2) : column
-                : asleep ? new Vector3(bankAt * 0.45f + 0.55f, s.Owns ? -0.90f : -0.50f, s.Owns ? -0.35f : 0.20f) : PersonRoot.Within(new Vector3(bankAt + 0.16f, 0, 0.05f), stayWide);
+                : asleep ? new Vector3(bankAt * 0.45f + 0.55f, s.Owns ? -0.90f : -0.50f, s.Owns ? -0.35f : 0.20f) : PersonRoot.Within(new Vector3(0, 0.86f, 0.78f), stayWide);
             Put(l, on, stayText, at, Vector2.zero);
         }
 

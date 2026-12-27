@@ -1738,7 +1738,7 @@ namespace Why.Frontier
 
             // what made them, which comes in from the far side
             PersonThreads threads = PersonThreads.Now;
-            for (int i = 0; threads != null && threads.Shows > 0.2f && i < 3; i++) Limb(threads.Middle[i], threads.Middle[i + 1], 0.20f - 0.05f * i, 1);
+            for (int i = 0; threads != null && threads.Shows > 0.2f && i < PersonThreads.Causes; i++) Limb(o.Head + threads.End[i], b.Neck, 0.06f, 1);
 
             // the splinters themselves, and the Tree, which is further off
             for (int k = 0; k < many; k++)

@@ -13,6 +13,6 @@ f film=12 cue=0.1:errand=0 cue=0.3:door=future cue=3.5:output=made-once
 #| 3.8 7.0 Now it sends out helpers: programs that work for them
 #| 7.6 14.8 One goes to look and compare, and brings home a piece of what it found
 #| 15.6 22.4 One meets somebody else's helper, and they bargain. The stronger one gets more
-#| 23.2 31.2 Paying waits. Only when the teacher's own hand answers does it go on
-#| 32.0 39.2 They make something together. A helper brings the last piece, and it leaves the hand
+#| 23.2 31.2 Paying waits before their brow. Only when the teacher says yes does it go on
+#| 32.0 39.2 They make something together. A helper brings the last piece, and it leaves the brow
 #| 40.4 51.0 Do they lift a person? Nobody has followed a life yet. What moves the roads is what one makes with them

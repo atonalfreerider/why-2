@@ -475,7 +475,7 @@ namespace Why.Frontier
             Vector3 hand = held.Owns ? one.Ring + new Vector3(one.RingRadius, 0.04f, 0) : cast.Moat.Rim(held == PersonState.Beside ? 1 : 0) + new Vector3(0, -0.05f, 0);
             fingers.Show((!tall || fingers.Held) && !held.Asleep, OnCanvas(hand, out before), PersonWords.RareSays(held), before, dt);
             Vector3 top = one.Body.Top;
-            night.Show(true, OnCanvas(top + new Vector3(0, held.Asleep ? 0.04f : 0.10f, 0), out before), PersonWords.NightSays(held), before, dt, 0, tall && held.Owns && PersonState.Beside == null && PersonRoot.High < 1400);
+            night.Show(true, OnCanvas(top + new Vector3(0, held.Asleep ? 0.04f : 0.08f, 0.30f), out before), PersonWords.NightSays(held), before, dt, 0, tall && held.Owns && PersonState.Beside == null && PersonRoot.High < 1400);
         }
 
         void OnDestroy()

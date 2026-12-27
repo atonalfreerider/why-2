@@ -385,7 +385,7 @@ namespace Why.Frontier
         }
 
         /// <summary>Where each of those who work stands, in their one row: metres to the right and behind.</summary>
-        static readonly Vector2[] Row = { new Vector2(1.0f, 1.5f), new Vector2(1.15f, 2.4f), new Vector2(1.3f, 3.4f), new Vector2(1.45f, 4.5f), new Vector2(1.6f, 5.7f) };
+        static readonly Vector2[] Row = { new Vector2(0.55f, 1.35f), new Vector2(0.62f, 2.05f), new Vector2(0.72f, 2.75f), new Vector2(0.84f, 3.5f), new Vector2(0.98f, 4.3f) };
 
         /// <summary>
         /// Those who work in an owner's river: smaller heads in one row that runs back to the Tree, darker the further off, all looking the
@@ -403,7 +403,7 @@ namespace Why.Frontier
                 f.Shown = stays > 0.01f;
                 if (!f.Shown) continue;
                 f.Size = 0.50f + 0.02f * Mathf.Sin(i * 1.9f);
-                float x = PersonRoot.Upright ? 0.55f + 0.08f * Row[i].y : Row[i].x;
+                float x = PersonRoot.Upright ? 0.35f + 0.08f * Row[i].y : Row[i].x;
                 f.Place = o.Shift + new Vector3(x, 0.40f * PersonRiver.MindHigh, -Row[i].y);
                 f.Yaw = 4 * Mathf.Sin(i * 2.7f);
                 // half the light of the one they work for, a little less with every step toward the Tree
@@ -435,7 +435,7 @@ namespace Why.Frontier
             o.Disc = stage.InverseTransformPoint(cam.ScreenToWorldPoint(new Vector3(seen.x + by.x * cam.pixelHeight, seen.y + by.y * cam.pixelHeight, depth)));
             float high = 2 * depth * Mathf.Tan(0.5f * cam.fieldOfView * Mathf.Deg2Rad) / metre;
             o.DiscRadius = high * (tall ? 0.064f : 0.104f) * Mathf.Lerp(1, 0.65f, two);
-            wheel.Cake(o.Disc, o.DiscRadius, on * PersonRoot.Came(1.8f, 2.8f), o.Self.Work.tiers, o.Self.Work.Parts, head);
+            wheel.Cake(o.Disc, o.DiscRadius, on * PersonRoot.Came(1.8f, 2.8f), o.Self.Work.tiers, o.Self.Work.Parts, o.Up.Nape);
         }
 
         /// <summary>What they own stands round their river and catches by itself, by day and by night.</summary>

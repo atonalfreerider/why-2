@@ -13,7 +13,7 @@ namespace Why.Frontier
     /// What may come, as roads (<see cref="PersonRoads"/>, PnRoad.shader): they begin at the brow, with small plates that grow into the first
     /// plate, and part at places to choose. Their ways are the lives of <see cref="PersonLives"/>, run again by a worker whenever a handle is
     /// pulled or something else is put out; the old roads glide into the new ones within a second. Of two who stand beside each other each has
-    /// their own, once one asks what may come. A small figure of the same person walks one road after the other, as often as it is likely: it
+    /// their own, once one asks what may come. A splinter of the mind runs along one road after the other, as often as it is likely: it
     /// stops where the road parts, looks, and goes one way. Now and then a shard leaves the brow and lies down as a plate ahead of it.
     /// </summary>
     public sealed class PersonFieldLayer : GraphLayer
@@ -402,7 +402,7 @@ namespace Why.Frontier
             f.Origin = new Vector3(o.Up.Place.x, 0, o.Up.Place.z) + PersonRoads.Start;
             // anywhere but where one asks what may come they are a hint: three slabs in each hand, dark. They unfold from there, plate after
             // plate, when one asks: that is the passage from the one view to the other
-            f.Unfold = Mathf.MoveTowards(f.Unfold, PersonRoot.Door(Lens.Future) > 0.35f ? 1 : 0, dt / 1.9f);
+            f.Unfold = Mathf.MoveTowards(f.Unfold, PersonRoot.Door(Lens.Future) > 0.35f ? 1 : 0.62f, dt / 1.9f);
             // of two each has them only where one asks what may come: anywhere else it would be a crowd
             float two = Mathf.SmoothStep(0, 1, PersonRoot.Two), ahead = PersonRoot.Door(Lens.Future), soft = PersonState.Choosing ? 0.1f : 1, there = which == 0 ? 1 : o.There;
             float much = Mathf.Lerp(PersonRoot.At(0.75f, 0.30f, 0.30f, 0.06f, 1.0f), ahead, two) * there * soft, open = PersonRoot.Came(3.1f, 5.2f) * 1.16f;

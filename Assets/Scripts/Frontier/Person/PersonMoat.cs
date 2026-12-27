@@ -12,7 +12,7 @@ namespace Why.Frontier
         const int MostYears = 15, Panels = 12;
 
         /// <summary>Of a grown one, metres: how far from the middle of the neck the first ring begins, and how far the last may reach beyond it.</summary>
-        const float Inner = 0.25f, Reach = 0.56f;
+        const float Inner = 0.235f, Reach = 0.40f;
 
         /// <summary>Under the chin, in the middle of the neck (a place of the head's shape, metres of a real head).</summary>
         static readonly Vector3 Neck = new Vector3(0, -0.024f, -0.012f);
@@ -100,12 +100,12 @@ namespace Why.Frontier
                 }
 
                 int all = MoatRings.Rings(rows[who]);
-                float step = Mathf.Min(0.115f, Reach / all) * size;
+                float step = Mathf.Min(0.090f, Reach / all) * size;
                 MoatRings.Shape shape = new MoatRings.Shape
                 {
                     Middle = middle[who], Inner = Inner * size, Step = step, Broad = 0.76f * step, Thick = 0.020f * size, Years = rows[who], Kinds = code[who],
                     Worn = bite[who], Side = Toward, Open = there, Seed = 1.3f + 0.7f * who,
-                    Light = 2.2f * (1 - 0.65f * PersonRoot.Door(Lens.Attention)) * (1 - 0.45f * Mathf.SmoothStep(0, 1, o.Asleep)) * PersonRoot.Ground * PersonRoot.Show.x,
+                    Light = 1.8f * (1 - 0.65f * PersonRoot.Door(Lens.Attention)) * (1 - 0.45f * Mathf.SmoothStep(0, 1, o.Asleep)) * PersonRoot.Ground * PersonRoot.Show.x,
                     // a light runs over them from the outermost inward, and then a rest
                     Count = all - 1 - Mathf.Repeat(clock * 2.2f + 2 * who, all + 6)
                 };

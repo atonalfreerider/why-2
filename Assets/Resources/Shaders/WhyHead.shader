@@ -44,7 +44,8 @@ Shader "Why/Head"
             float _HdId;
             float4 _HdShards[28];  // colour of what passes through, how brightly
 
-            #define HD_MIND float3(0.20, 0.45, 1.0)
+            // (the picture's curve of light draws strong colour toward white, so the mind's own colour has little red and green)
+            #define HD_MIND float3(0.035, 0.24, 1.0)
             #define HD_PALE float3(0.50, 0.76, 1.0)
             #define HD_GOLD float3(1.0, 0.68, 0.22)
 
@@ -118,7 +119,7 @@ Shader "Why/Head"
                 edge = max(edge, max(kept.x, max(kept.y, kept.z)));
                 float3 tier = _HdTier.rgb;
                 // blue gives the eye less light than green
-                float give = lerp(1.0, 1.5, saturate(tier.b - tier.g));
+                float give = lerp(1.0, 1.8, saturate(tier.b - tier.g));
 
                 // it breathes light
                 float breath = 1.0 + 0.07 * sin(WHY_TWO_PI * (WhyFlowCycles(0.11) + _HdTier.w));
@@ -131,12 +132,13 @@ Shader "Why/Head"
                     int shard = (int)(i.face.y + 0.5);
                     float wall = i.face.z;
                     float deep = frac(shard * 0.6180339 + 0.21), t = WhyFacetTone(n, i.at, float3(0, 0, 0), frac(chance * 7.3), 0.7);
-                    float3 c = HD_MIND * (0.55 + 1.6 * t) * (0.55 + 1.0 * deep * deep) + HD_PALE * (0.10 + 0.9 * t * t) * deep;
+                    // deep shards and clear ones, as in the stone of one person (PnMind.shader), and brighter: a few are nearly white with light
+                    float3 c = WhyFacetLight(HD_MIND, (0.55 + 2.0 * t) * (0.80 + 2.6 * deep * deep), edge * 2.4, 0);
+                    c += float3(0.30, 0.75, 1.0) * 0.9 * t * smoothstep(0.75, 0.98, deep) + float3(0.0, 0.025, 0.14);
                     float awake = _HdLook.w;
                     float quiet = pow(saturate(sin(WHY_TWO_PI * (WhyFlowCycles(lerp(0.05, 0.16, awake)) + chance * 7.3 + _HdTier.w))), 10);
                     c = lerp(c * 0.45, c, awake) + HD_PALE * quiet * lerp(0.35, 0.85, awake);
-                    c += HD_PALE * edge * 0.45;
-                    if (wall > 0.5) c *= 0.28;
+                    if (wall > 0.5) c *= 0.22;
 
                     // what stays: everything within so far of the middle, seen from the eye
                     if (_HdKept.x > 0.001)
@@ -160,8 +162,8 @@ Shader "Why/Head"
                     // the glass of the vault: its near panes about a tenth, their edges lit; the far side faint behind the mind
                     if (front > 0.5)
                     {
-                        float3 c = tier * give * (0.035 + 0.10 * tone) + WhyFacetLight(tier * give, 0, edge, lit) * 0.9;
-                        return half4(c * _HdLook.y * breath * a, 0.09 * a);
+                        float3 c = tier * give * (0.02 + 0.08 * tone) + WhyFacetLight(tier * give, 0, edge, lit) * 0.9;
+                        return half4(c * _HdLook.y * breath * a, 0.05 * a);
                     }
 
                     float3 behind = tier * give * (0.012 + 0.045 * tone) + tier * edge * 0.12;
@@ -183,7 +185,9 @@ Shader "Why/Head"
 
                 // the face; neck and ears quieter
                 float quietness = kind == 3 ? 0.78 : kind == 4 ? 0.7 : 1.0;
-                float3 col = WhyFacetLight(tier * give * quietness, (0.20 + 0.85 * tone) * _HdLook.y, edge * _HdLook.y, lit) * breath;
+                // facets that look different ways must read as different: the dark ones darker, the lit ones clearly lit
+                float side = WhyFacetTone(n, i.at, float3(0, 0, 0), chance, 0.7);
+                float3 col = WhyFacetLight(tier * give * quietness, (0.06 + 1.15 * side) * _HdLook.y, edge * 1.25 * _HdLook.y, lit) * breath;
                 return half4(col * a, a);
             }
             ENDHLSL

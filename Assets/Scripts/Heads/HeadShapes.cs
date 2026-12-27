@@ -32,6 +32,9 @@ namespace Why
         internal int[][] Facets;
         internal int[] Kinds;
         internal HashSet<long> Hard;
+
+        /// <summary>The side between two points, whichever way round.</summary>
+        internal static long Between(int a, int b) => a < b ? ((long)a << 32) | (uint)b : ((long)b << 32) | (uint)a;
     }
 
     /// <summary>
@@ -100,8 +103,6 @@ namespace Why
 
         static Vector3 V(float[] a) => new Vector3(a[0], a[1], a[2]);
 
-        internal static long Side(int a, int b) => a < b ? ((long)a << 32) | (uint)b : ((long)b << 32) | (uint)a;
-
         static HeadShape Make(Entry e)
         {
             HeadShape s = new HeadShape
@@ -110,7 +111,7 @@ namespace Why
                 Chin = V(e.marks["chin"]), Crown = V(e.marks["crown"]), Neck = V(e.marks["neck"]), EyeL = V(e.marks["eyeL"]), EyeR = V(e.marks["eyeR"]),
                 Points = new Vector3[e.points.Length], Hard = new HashSet<long>()
             };
-            foreach (int[] h in file.hard) s.Hard.Add(Side(h[0], h[1]));
+            foreach (int[] h in file.hard) s.Hard.Add(HeadShape.Between(h[0], h[1]));
             for (int i = 0; i < e.points.Length; i++)
             {
                 Vector3 p = V(e.points[i]);
@@ -137,7 +138,7 @@ namespace Why
                 normals[t] = Vector3.Cross(s.Points[f[1]] - s.Points[f[0]], s.Points[f[2]] - s.Points[f[0]]).normalized;
                 for (int k = 0; k < 3; k++)
                 {
-                    long key = Side(f[(k + 1) % 3], f[(k + 2) % 3]);
+                    long key = HeadShape.Between(f[(k + 1) % 3], f[(k + 2) % 3]);
                     beside[key] = beside.TryGetValue(key, out (int first, int second) b) ? (b.first, t) : (t, -1);
                 }
             }
@@ -152,7 +153,7 @@ namespace Why
                 Vector3[] beyond = new Vector3[3];
                 for (int k = 0; k < 3; k++)
                 {
-                    long key = Side(f[(k + 1) % 3], f[(k + 2) % 3]);
+                    long key = HeadShape.Between(f[(k + 1) % 3], f[(k + 2) % 3]);
                     hard[k] = s.Hard.Contains(key) ? 1 : 0;
                     (int first, int second) = beside[key];
                     int other = first == t ? second : first;
@@ -244,29 +245,27 @@ namespace Why
         }
 
         /// <summary>
-        /// The stone of the mind, the one of Frontier/Person/PersonMind: pointed to where one looks, twenty-eight shards that stop short of one
-        /// another, seven round the blunt end behind, fourteen round its middle, seven that meet in the point; drawn out to fill an ellipsoid of
-        /// radius one, so that a head scales it to its own vault.
+        /// The stone of the mind: twenty-eight shards that stop short of one another, seven round each end, fourteen round the middle, as in
+        /// Frontier/Person/PersonMind, but its corners lie on an ellipsoid of radius one, so that a head scales it to its own vault and it
+        /// fills it.
         /// </summary>
         public static Mesh Stone()
         {
             if (stone != null) return stone;
             const int Round = 7;
-            Vector3 Cut(float along, float around, float broad, float high, int which)
+            // cut by hand, not turned: every corner stands out as far as it likes, the same for all shards that meet there
+            Vector3 Cut(float along, float around, int which)
             {
-                float a = 2 * Mathf.PI * around / Round, rough = 0.90f + 0.20f * Frontier.PersonLaw.Chance(which, 61);
-                return new Vector3(broad * rough * Mathf.Sin(a), high * rough * Mathf.Cos(a), along + 0.16f * (Frontier.PersonLaw.Chance(which, 62) - 0.5f));
+                float a = 2 * Mathf.PI * around / Round, broad = Mathf.Sqrt(1 - along * along) * (0.93f + 0.14f * Frontier.PersonLaw.Chance(which, 61));
+                return new Vector3(broad * Mathf.Sin(a), broad * Mathf.Cos(a), along + 0.10f * (Frontier.PersonLaw.Chance(which, 62) - 0.5f));
             }
 
-            // drawn out: the plain stone is longer than broad, an ellipsoid of a skull is less so
-            Vector3 Fill(Vector3 p) => new Vector3(p.x / 0.66f, p.y / 0.72f, (p.z - 0.09f) / 1.27f);
-
-            Vector3 behind = new Vector3(0, -0.03f, -1.22f), point = new Vector3(0, 0.10f, 1.40f);
+            Vector3 behind = new Vector3(0, -0.05f, -1.06f), point = new Vector3(0, 0.08f, 1.08f);
             Vector3[] back = new Vector3[Round], front = new Vector3[Round];
             for (int i = 0; i < Round; i++)
             {
-                back[i] = Cut(-0.72f, i, 0.56f, 0.62f, i);
-                front[i] = Cut(-0.04f, i + 0.5f, 0.66f, 0.74f, Round + i);
+                back[i] = Cut(-0.48f, i, i);
+                front[i] = Cut(0.42f, i + 0.5f, Round + i);
             }
 
             Builder mesh = new Builder();
@@ -275,7 +274,7 @@ namespace Why
             int shard = 0;
             void Wedge(Vector3 x, Vector3 y, Vector3 z)
             {
-                Vector3[] face = { Fill(x), Fill(y), Fill(z) }, low = new Vector3[3];
+                Vector3[] face = { x, y, z }, low = new Vector3[3];
                 Vector3 middle = (face[0] + face[1] + face[2]) / 3;
                 for (int k = 0; k < 3; k++)
                 {

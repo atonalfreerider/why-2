@@ -115,6 +115,12 @@ namespace Why
             }
         }
 
+        /// <summary>Not drawn for now, without giving up whether it is shown.</summary>
+        public bool Off
+        {
+            set => skin.forceRenderingOff = stone.forceRenderingOff = value;
+        }
+
         /// <param name="position">In the parent: the point under the chin on the neck's axis (the file's zero).</param>
         /// <param name="facing">In the parent: where the face looks is +z.</param>
         /// <param name="size">Units of the parent for a metre of head.</param>

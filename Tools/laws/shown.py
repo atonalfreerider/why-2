@@ -1,12 +1,12 @@
 """What of the book of laws is shown where in the app: chosen by hand, read by export.py.
 
 VIEWS     for each view and each picture of the present, three to five laws that rule what one sees there, the strongest first
+          ("The rules" shows all of them and "Old clocks" names its own: those two have none here)
 KIN       for each form one well-known law of matter, of life and of mind: "the same shape elsewhere" on the card of a law
 """
 
 VIEWS = {
     # the clock
-    "rules": ["least-action", "entropy", "light-cone", "einstein-field", "quantum-wave"],
     "overview": ["einstein-field", "entropy", "selection-step", "people-make-ideas", "compute-growth"],
     "cosmos": ["residual-strong-force", "coulomb", "friedmann", "structure-growth", "virial"],
     "stars": ["cloud-collapse", "hydrostatic-balance", "mass-luminosity", "chandrasekhar", "schwarzschild"],
@@ -26,7 +26,9 @@ VIEWS = {
     # the present: Where, Why, What next
     "where": ["city-scaling", "gravity-trade", "firm-sizes", "wealth-tail", "comparative-advantage"],
     "why": ["choke-point", "supply-demand", "margin-fade", "learning-curve", "hidden-knowledge"],
-    "next": ["growth-fade", "people-by-age", "sales-fade", "leader-survival", "crowd-forecast"],
+    "next": ["growth-fade", "people-by-age", "sales-fade", "power-shares", "crowd-forecast"],
+    "next-year": ["greenhouse", "learning-curve", "people-by-age", "money-prices", "growth-fade"],
+    "stays": ["leader-survival", "incumbent-vote", "wealth-tail"],
     "person": ["earnings-by-school", "career-steps", "weak-ties", "success-by-luck", "compounding-luck"],
     "machines": ["scaling-laws", "compute-growth", "price-of-thought", "task-length", "agent-bargain"],
 }

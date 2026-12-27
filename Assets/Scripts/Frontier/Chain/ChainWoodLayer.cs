@@ -31,7 +31,7 @@ namespace Why.Frontier
         float reach, broad;
         Material part, soil;
         List<Vector3> places;
-        List<Vector4> of, more, cut;
+        List<Vector4> of, more, cut, on;
         List<int> index;
 
         /// <summary>A phone, or any screen as small, cuts each limb into fewer pieces and draws no air.</summary>
@@ -45,14 +45,15 @@ namespace Why.Frontier
             of = new List<Vector4>();
             more = new List<Vector4>();
             cut = new List<Vector4>();
+            on = new List<Vector4>();
             index = new List<int>();
         }
 
         // ---- knots, twigs, roots, rings
 
         /// <summary>
-        /// The knot of a thing, where its limbs meet, a twig for each lobe of its leaves, and the fingers of its root: many for what comes out
-        /// of the earth today, a few for any other, should it stand on nothing else in some year or in some part of the tree.
+        /// The knot of a thing, where its limbs meet, the limbs into which that parts under its plates, and the fingers of its root: many for what
+        /// comes out of the earth today, a few for any other, should it stand on nothing else in some year or in some part of the tree.
         /// </summary>
         void Parts(ChainTree form, int i)
         {
@@ -67,11 +68,11 @@ namespace Why.Frontier
             }
 
             ChainPad pad = earth ? null : ChainLeavesLayer.PadOf(net, i);
-            for (int j = 0; pad != null && j < pad.Lobe.Length; j++) Tube(i, 1, pad.Lobe[j], new Vector4(j, pad.Lobe.Length, pad.Share[j], j), 4, 4);
+            for (int j = 0; pad != null && j < pad.Limbs.Length; j++) Tube(i, 1, pad.Limbs[j].To, new Vector4(j, pad.Limbs.Length, pad.Limbs[j].Share, j), 3, 5, pad.Limbs[j].On);
         }
 
         /// <summary>A small body of flat faces along a way: rings times round it, each face two triangles of its own.</summary>
-        void Tube(int node, int what, Vector3 at, Vector4 which, int rings, int sides)
+        void Tube(int node, int what, Vector3 at, Vector4 which, int rings, int sides, Vector4 from = default)
         {
             for (int r = 0; r < rings - 1; r++)
             {
@@ -85,13 +86,14 @@ namespace Why.Frontier
                         of.Add(new Vector4(node, what, (r + b) / (rings - 1f), (k + a) / (float)sides));
                         more.Add(which);
                         cut.Add(new Vector4(k, sides, code, r));
+                        on.Add(from);
                     }
                 }
             }
         }
 
         /// <summary>Which side of its face (0, 1) and which end a corner is, as ChCorner in WhyChain.hlsl has them.</summary>
-        static void Corner(int code, out int a, out int b)
+        internal static void Corner(int code, out int a, out int b)
         {
             int tri = code / 3, c = code % 3;
             a = tri == 0 ? (c == 1 ? 1 : 0) : (c == 2 ? 0 : 1);
@@ -142,7 +144,7 @@ namespace Why.Frontier
             goods.EnableKeyword("CH_GOODS");
             Add("Goods", goods);
             places = null;
-            of = more = cut = null;
+            of = more = cut = on = null;
             index = null;
             Soil();
             Behind();
@@ -163,6 +165,7 @@ namespace Why.Frontier
             if (of.Count > 0) mesh.SetUVs(0, of);
             if (more.Count > 0) mesh.SetUVs(1, more);
             if (cut.Count > 0) mesh.SetUVs(2, cut);
+            if (on.Count > 0) mesh.SetUVs(3, on);
             mesh.SetIndices(index, MeshTopology.Triangles, 0, false);
             mesh.bounds = ChainGpu.Stage;
             made.Add(mesh);
@@ -171,6 +174,7 @@ namespace Why.Frontier
             of.Clear();
             more.Clear();
             cut.Clear();
+            on.Clear();
             index.Clear();
         }
 

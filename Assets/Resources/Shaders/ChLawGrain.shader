@@ -1,4 +1,4 @@
-// What is light on a law's stage: the grains of its ground, what falls through the air as money or rain, and the glow round gold.
+// What is light on a law's stage: what falls through the air as money or rain, and the glow round gold.
 Shader "Why/ChLawGrain"
 {
     SubShader
@@ -23,7 +23,7 @@ Shader "Why/ChLawGrain"
             #include "ChLaw.hlsl"
 
             float4 _ClWords; // where the words at the top left end on the screen, to the right and below: nothing falls over them
-            float4 _ClGrain; // how many grains the ground has, how many fall, how many glows there are, the first column of the glows
+            float4 _ClGrain; // nothing, how many grains fall, how many glows there are, the first column of the glows
 
             struct Attributes
             {
@@ -55,80 +55,7 @@ Shader "Why/ChLawGrain"
                 float h1 = ChHash(float2(i, 1.1)), h2 = ChHash(float2(i, 2.3)), h3 = ChHash(float2(i, 3.7)), h4 = ChHash(float2(i, 5.9));
                 float flip = _ProjectionParams.x < 0 ? -1 : 1;
                 o.at.xy = corner;
-                int feet = (int)_ClFeet.y;
-                if (i < feet)
-                {
-                    // grass and crumbs of earth along the roots of everything large that stands here
-                    int large = max(1, (int)_ClFeet.x), who = (int)((uint)i % (uint)large);
-                    ClPlant p = ClPlantOf(who);
-                    if (_ClEarth.z <= 0 || p.there <= 0.01 || h4 * feet > 4600 * p.r0 * large) return o;
-                    float a = 3.14159 * (1.5 + 1.3 * (h1 - 0.5)), own = frac(h4 * 50), more = frac(h3 * 50);
-                    bool grass = more < 0.66;
-                    float high = grass ? 0.008 + 0.030 * h3 * h3 : 0.002;
-                    float3 at = p.foot + ClSide(a) * float3(1, 1, 0.5) * ClBroad(p, who, 0, a) * min(1, p.there) * (1.0 + 0.8 * h2 * h2 * h2) + float3(0, high, -0.012);
-                    float strength = (0.16 + 0.80 * own * own) * p.there * (1 - 0.6 * ClShade(at)) * (1 - 0.5 * h2 * h2 * h2) * ClDeep(at.y);
-                    o.colour = ((grass ? CH_LIFE * 0.8 : CH_MATTER) * strength + CH_GLEAM_GOLD * ClGolden(at, float3(0, 1, 0)) * (0.10 + 0.6 * own) * ClDeep(at.y)) * show;
-                    float4 clip = ChainClip(at, px);
-                    clip.xy += corner.yx * (scale * (0.75 + 0.5 * own) + float2(0, high * px)) * 2 / _ScreenParams.xy * float2(1, flip) * clip.w;
-                    o.positionCS = clip;
-                    return o;
-                }
-
-                i -= feet;
-                if (i < (int)_ClGrain.x)
-                {
-                    // the ground: a green skin over red earth that lies in layers, cut open toward the viewer
-                    float side = 2 * h1 - 1, edge = 1 - smoothstep(0.62, 1, abs(side)), wide = 1;
-                    bool skin = h3 < 0.20, under = h3 > 0.58;
-                    float3 at = float3(side * _ClEarth.x, 0, 0);
-                    float strength, own = frac(h3 * 50);
-                    if (skin)
-                    {
-                        at.z = -0.24 + 0.03 * h2;
-                        at.y = 0.007 * (h4 - 0.4) + 0.004 * sin(at.x * 7);
-                        strength = (0.45 + 0.75 * own) * edge;
-                    }
-                    else if (under)
-                    {
-                        // the deeper, the thinner and darker
-                        float layer = floor(pow(h2, 1.35) * 7), deep = layer / 7;
-                        at.z = -0.24;
-                        at.y = -0.018 - 0.245 * deep + (0.006 + 0.007 * deep) * sin(at.x * (3.1 + layer) + layer * 9) + 0.007 * (h4 - 0.5) + (own > 0.8 ? 0.03 * (h4 - 0.5) : 0);
-                        strength = (0.16 + 0.75 * own * own) * edge * (1 - 0.80 * deep);
-                        wide = 2.2 + 2.6 * h4;
-                    }
-                    else
-                    {
-                        at.z = lerp(-0.22, _ClEarth.y, h2 * h2 * 0.5 + h2 * 0.5);
-                        at.y = 0.010 * own + 0.004 * sin(at.x * 7 + at.z * 5);
-                        strength = (0.13 + 0.50 * h4 * h4) * edge * (1 - 0.6 * h2);
-                    }
-
-                    // where the wood grows and one goes up with it the ground is left behind
-                    strength *= _ClEarth.z * smoothstep(-0.45, 0, _ClMoves.x);
-                    bool green = skin || !under && own < 0.55;
-                    if (_ClRift.y > 0)
-                    {
-                        float off = at.x - _ClRift.x;
-                        at.x += sign(off) * _ClRift.y * exp(-abs(off) / (3 * _ClRift.y));
-                        at.y -= 0.5 * _ClRift.y * exp(-abs(off) / (0.8 * _ClRift.y)) * (under ? 0.2 : 1);
-                        strength *= 1 + 2.4 * exp(-abs(off) / (1.6 * _ClRift.y)) * saturate(_ClRift.y * 30);
-                    }
-
-                    at.y += ClGround(at.x).x * (under ? exp(at.y * 5) : 1) + _ClMoves.x;
-                    if (strength <= 0.01) return o;
-                    float golden = ClGolden(at, float3(0, 1, 0)) * (under ? 0.25 : 1);
-                    strength *= 1 - 0.75 * ClShade(at) * (under ? 0.4 : 1);
-                    float3 col = green ? CH_LIFE * 0.8 : CH_MATTER;
-                    o.colour = (col * strength + CH_GLEAM_GOLD * golden * (0.25 + 1.3 * h4)) * show;
-                    float4 clip = ChainClip(at, px);
-                    float size = scale * (0.80 + 0.55 * h4) + 0.0012 * px * h4;
-                    clip.xy += corner.yx * float2(wide, 1) * size * 2 / _ScreenParams.xy * float2(1, flip) * clip.w;
-                    o.positionCS = clip;
-                    return o;
-                }
-
-                i -= (int)_ClGrain.x;
+                // the ground is facets (Why/ChLawGround): no grains of it are drawn any more
                 if (i < (int)_ClGrain.y)
                 {
                     int many = (int)_ClEarth.w;

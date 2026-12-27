@@ -22,7 +22,7 @@ namespace Why.Frontier
 
         static readonly int FolkId = Shader.PropertyToID("_ChFolk");
 
-        /// <summary>Just before the shade within the crowns (Why/ChHollow).</summary>
+        /// <summary>Just after the lights of the crowns: the bodies of those who are near enough to be seen as people.</summary>
         const int Bodies = (int)RenderQueue.Transparent - 71;
 
         /// <summary>What is said while they stand in front: the line of the question itself, which else waits until something was picked.</summary>
@@ -81,7 +81,8 @@ namespace Why.Frontier
                         if (ground || pad.Out[k].y > 0.05f) break;
                     }
 
-                    float own = (float)chance.NextDouble(), out01 = leaves != null ? 0.16f * (float)(chance.NextDouble() * chance.NextDouble()) : -1;
+                    // on its plate: what stands out past the rim would fray the shell
+                    float own = (float)chance.NextDouble(), out01 = leaves != null ? 0 : -1;
                     for (int c = 0; c < 3; c++)
                     {
                         places.Add(pad.At[k]);
@@ -136,12 +137,13 @@ namespace Why.Frontier
             if (saidOf != net.Now)
             {
                 saidOf = net.Now;
-                string worth = net.Today ? $"One leaf is ${few} billion" : $"One leaf is ${ChainWords.Count(few * 1e9 * net.Moments[net.Now].gdp / net.Moments[net.Moments.Count - 1].gdp)}";
+                string worth = net.Today ? $"One plate is ${few} billion" : $"One plate is ${ChainWords.Count(few * 1e9 * net.Moments[net.Now].gdp / net.Moments[net.Moments.Count - 1].gdp)}";
                 several = worth + (net.Today ? " that stays there in a year" : " that stayed there in the year");
                 both = worth + " a year, one figure 1 million people at work";
             }
 
-            return figures ? both : several;
+            // over one moat from near only the plates are drawn
+            return figures && ChainScene.Now != Scene.Moat ? both : several;
         }
 
         static void Ask(Lens lens) => Asked |= !FrontierWalk.Running; // the walk asks for itself

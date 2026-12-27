@@ -1,4 +1,4 @@
-// The work that is not drawn (ChainWoodland.cs): a wood in the dusk behind the Tree. Dark cut crowns on dark stems, flat faces of steel
+// The work that is not drawn (ChainWoodland.cs): a wood in the dusk behind the Tree. Bare forked stems with a few dark plates, of steel
 // grey with only a trace of the three tiers, a soft light on the outline where a crown turns away, and nothing on it brighter than a
 // quarter of the Tree. It sinks into the dark towards the sides of the picture and at its feet, and farther back it is darker. A slow
 // light goes from face to face, so that it is never quite still.
@@ -35,9 +35,7 @@ Shader "Why/ChWoodland"
             {
                 float3 at : POSITION;       // a crown: a place in it, within 1 of its middle. A stem: round it, and which place of its way (0 to 2)
                 float4 of : TEXCOORD0;      // which crown, 0 a crown or 1 a stem, a chance of the face, its corner
-                float4 side0 : TEXCOORD1;   // a crown: where the face beyond the side opposite each corner looks; .w of the first: its tier.
-                float4 side1 : TEXCOORD2;   // A stem: where in the crown its limb ends, its tier
-                float4 side2 : TEXCOORD3;
+                float4 side0 : TEXCOORD1;   // a plate: where it looks; .w: its tier. A stem: where in the crown its limb ends, its tier
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -70,18 +68,17 @@ Shader "Why/ChWoodland"
                     if (u.w <= 0.02) return o;
                     at = a.xyz + v.at * room;
                     float3 eye = TransformWorldToObject(_WorldSpaceCameraPos) - at;
-                    // the outline is where the face beyond a side looks away
-                    float3 turns = float3(dot(v.side0.xyz / room, eye), dot(v.side1.xyz / room, eye), dot(v.side2.xyz / room, eye));
-                    o.turns = turns <= 0 ? 1.0 : 0.10;
+                    // a soft light on its sides, a little more where it is seen nearly edge on
+                    o.turns = 0.22 + 0.5 * pow(1 - abs(dot(normalize(v.side0.xyz / room), normalize(eye))), 2);
                 }
                 else
                 {
                     if (u.z <= 0.01) return o;
                     float3 foot = base.xyz, middle = a.xyz;
                     float3 fork = lerp(foot, middle, _WdFork[c]);
-                    fork.y = min(fork.y, middle.y - 1.15 * u.x);
-                    // the limbs end inside the crown, and open with it
-                    float3 tip = lerp(fork, middle + float3(v.side0.x * a.w, v.side0.y * u.x, 0), saturate(2.5 * u.w));
+                    fork.y = min(fork.y, middle.y - 0.95 * u.x);
+                    // the limbs end under the plates, and open with them
+                    float3 tip = lerp(fork, middle + v.side0.xyz * float3(a.w, u.x, a.w), saturate(2.5 * u.w));
                     // it grows from the ground up
                     float grown = u.z * 2.0, s = min(v.at.y, grown);
                     float3 p = s < 1 ? lerp(foot, fork, s) : lerp(fork, tip, s - 1);
@@ -122,7 +119,8 @@ Shader "Why/ChWoodland"
                 int tier = (int)(i.face.x + 0.5);
                 float3 colour = lerp(float3(0.34, 0.41, 0.54), tier == 0 ? float3(0.75, 0.20, 0.16) : tier == 1 ? float3(0.18, 0.62, 0.30) : float3(0.22, 0.38, 0.90), 0.26);
                 float strength = 0.018 + 0.058 * tone + 0.014 * i.face.z + 0.085 * edge;
-                if (i.face.w > 0.5) strength *= 0.85;
+                // the forks are what one sees of it; the plates are few and darker
+                strength *= i.face.w > 0.5 ? 1.3 : 0.8;
                 return half4(ChInk(colour * strength * i.fade) + 0.0012 * i.fade, 1);
             }
             ENDHLSL

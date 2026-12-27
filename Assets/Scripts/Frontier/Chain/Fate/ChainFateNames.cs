@@ -244,7 +244,7 @@ namespace Why.Frontier
 
         // ---------------------------------------------------------------- where they stand
 
-        /// <summary>Where all crowns are on the screen, with their cups, and what else stands there.</summary>
+        /// <summary>Where all crowns are on the screen, with their rings, and what else stands there.</summary>
         void Measure(CameraRig rig)
         {
             ChainGpu gpu = ChainGpu.Now;
@@ -260,7 +260,7 @@ namespace Why.Frontier
                 Vector2 half = new Vector2(gpu.Reach[i], gpu.Tall[i]) * (0.96f * Wider(i) * size);
                 // round a small crown whose future is open the field is as wide as one can see (Why/ChFate)
                 if (years > 0 && fates[i] != null && net.Nodes[i].kind == "company") half = Vector2.Max(half, Vector2.one * (15 * LabelSystem.UiScale));
-                // its cup hangs below it
+                // the front of its rings hangs below it
                 crowns[i] = Rect.MinMaxRect(at.x - half.x, at.y - half.y - 0.5f * gpu.Reach[i] * size, at.x + half.x, at.y + half.y);
             }
 

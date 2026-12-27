@@ -17,8 +17,12 @@ float4 _ClHeave;  // a wave through the ground: where it begins, how far it has 
 float4 _ClMore;   // how strongly the wind blows here, the shade under a great crown (where its middle is, how broad, how dark)
 
 float4 _ClRift;   // where the ground breaks open and how wide; the height under which it is dusk, and how dark
-float4 _ClFeet;   // how many of the plants are so large that grass stands round their feet, how many grains there are for it
 float4 _ClMoves;  // how far the ground lies above its place (below it: less than 0); over how much of the height the light goes out under the canopy
+
+// the bowl the plates of a crown lie in, as in LawPlay.cs
+#define CL_TIP 0.46
+#define CL_HOLLOW 0.26
+#define CL_DEEP 0.90
 
 struct ClPlant
 {
@@ -93,8 +97,9 @@ float3 ClSide(float a) { return float3(0.98, 0, -0.20) * cos(a) + float3(0.20, 0
 // half its breadth there, on the side that lies at the turn a: it goes into the ground in a few strong roots, and narrows under its crown
 float ClBroad(ClPlant p, int i, float u, float a)
 {
-    float tall = max(p.top.y - p.foot.y, 1e-3), root = 0.5 + 0.5 * cos(5 * a + 2.3 * i + 0.8 * sin(2 * a + i));
-    return lerp(p.r0, p.r1, smoothstep(0, 1, u)) * (1 + (0.18 + 1.25 * root * root) * exp(-u * tall / max(1.7 * p.r0, 0.02))) * (1 + 0.05 * sin(3 * a + 7 * u + i)) * lerp(1, 0.80, smoothstep(0.86, 1, u)) * (1 + p.flare * exp(-(1 - u) * tall / 0.080));
+    float tall = max(p.top.y - p.foot.y, 1e-3);
+    // a cut limb, as those of the tree: broader where it leaves the ground, and no bark
+    return 0.70 * lerp(p.r0, p.r1, smoothstep(0, 1, u)) * (1 + 0.55 * exp(-u * tall / max(2.2 * p.r0, 0.03))) * lerp(1, 0.86, smoothstep(0.86, 1, u)) * (1 + p.flare * exp(-(1 - u) * tall / 0.080));
 }
 
 // the light that gold throws on a surface that looks along n

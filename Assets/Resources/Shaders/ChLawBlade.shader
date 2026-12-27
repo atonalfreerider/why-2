@@ -1,5 +1,5 @@
-// What a law's plants wear: leaves with a rib and veins, the scales of a cup, the thorns that states throw at each other, a coin. Where a
-// blade is follows from the moment of the play alone: on its twig, on its way to the ground or to another's crown, or lying there.
+// What a law's plants wear: flat triangle plates, the scales of a cup, the thorns that states throw at each other, a coin. Where a piece is
+// follows from the moment of the play alone: on its twig, on its way to the ground or to another's crown, or lying there.
 Shader "Why/ChLawBlade"
 {
     SubShader
@@ -60,10 +60,14 @@ Shader "Why/ChLawBlade"
                 if (d.w > 0) there *= 1 - smoothstep(d.w, d.w + 0.05, t);
                 float s = d.y > 1.5 ? 0 : saturate((t - d.y) / max(d.z - d.y, 1e-3));
                 // a leaf of a heap lies on the others until it goes
-                bool scale = shape == 1, thorn = shape == 2, coin = shape == 3, rests = shape == 4, flies = e.w > -0.5;
+                // a panel of a moat's ring stands where it is put, as a scale does
+                bool panel = shape == 5, scale = shape == 1 || panel, thorn = shape == 2, coin = shape == 3, rests = shape == 4, plate = shape == 6, flies = e.w > -0.5;
                 if (rests) shape = 0;
                 float3 at = coin ? a.xyz : Home(p, a.xyz, scale), to = at, ahead = 0;
-                float light = p.light, dry = p.dry, size = f.x * (scale ? 1 : p.leaf);
+                // a plate of a crown is as large as its share of the bowl, so that the plates lie edge to edge however broad the crown is
+                float light = p.light, dry = p.dry, size = f.x * (scale ? 1 : plate ? p.wide : p.leaf);
+                // where on its bowl it lies: there it is turned as the bowl is
+                float2 bowl = a.xz * float2(1, 0.944444);
                 there *= s > 0 ? 1 : p.there * step(1e-4, scale ? 1 : p.wide);
                 if (s > 0)
                 {
@@ -74,7 +78,8 @@ Shader "Why/ChLawBlade"
                         to = Home(q, e.xyz, thorn);
                         light = lerp(light, q.light, s);
                         dry = lerp(dry, q.dry, s);
-                        size = lerp(size, f.x * q.leaf, s);
+                        size = lerp(size, f.x * (plate ? q.wide : q.leaf), s);
+                        bowl = lerp(bowl, e.xz * float2(1, 0.944444), s);
                     }
                     else
                     {
@@ -105,13 +110,29 @@ Shader "Why/ChLawBlade"
                 float air = s > 0 ? (1 - smoothstep(0.90, 1, s)) * smoothstep(0, 0.08, s) : 0, lies = s > 0 && !flies ? smoothstep(0.88, 1, s) : rests ? max(1 - smoothstep(0, 0.12, s), smoothstep(0.88, 1, s)) : 0;
                 float3 eye = normalize(TransformWorldToObject(_WorldSpaceCameraPos) - at), look, along, across;
                 float wind = ChWind(at), turn = ChSway(luck.x, floor(4 + 5 * luck.y)) * wind, high = f.w;
-                if (scale)
+                if (panel)
+                {
+                    // flat, its length outward in the plane of its ring, which is tipped by as much as f.w says
+                    look = normalize(float3(0, 1, -high));
+                    along = way;
+                    across = normalize(cross(look, along));
+                }
+                else if (scale)
                 {
                     // up along the wall of the cup, which runs nearly level at its foot
                     look = way;
                     along = normalize(float3(normalize(a.xz + 1e-5) * -way.y, max(length(way.xz), 1e-3)).xzy + 0.20 * way);
                     across = normalize(cross(look, along));
                     look = cross(along, across);
+                }
+                else if (plate)
+                {
+                    // flat in its bowl, its point to the back or to the front, as the plates of the tree lie (Why/ChLeaf)
+                    // a crown much broader than high lies in a shallower bowl (Flattest in LawPlay.cs)
+                    float2 rise = float2(2 * CL_HOLLOW * bowl.x, (CL_TIP + 2 * CL_HOLLOW * bowl.y) / CL_DEEP) * saturate(2.4 * p.high / max(p.wide, 1e-4));
+                    look = normalize(float3(-rise.x, 1, -rise.y));
+                    along = high * normalize(float3(0, rise.y, 1));
+                    across = normalize(cross(look, along));
                 }
                 else ChBlade(way, eye, luck, turn, along, across, look);
                 if (thorn)
@@ -149,17 +170,21 @@ Shader "Why/ChLawBlade"
 
                 light *= coin ? 1 : ClDusk(at.y);
                 float half_ = 0.5 * size, u = v.pos.y, w = v.pos.z, px;
-                if (!thorn && !coin && !rests && s <= 0) at += (along * turn + across * ChSway(luck.z, floor(3 + 4 * luck.x)) * wind) * size * (scale ? 0 : 0.09);
-                float broad = scale ? f.z : thorn ? 0.155 : coin ? 1 : 0.50;
+                if (!thorn && !coin && !rests && s <= 0) at += (along * turn + across * ChSway(luck.z, floor(3 + 4 * luck.x)) * wind) * size * (scale || plate ? 0 : 0.09);
+                float broad = scale ? f.z : thorn ? 0.155 : coin ? 1 : 0.866;
                 float3 q = at + along * (u * half_) + across * (w * broad * (scale ? size * 0.5 : half_));
-                q += look * (scale ? -0.07 * w * w * broad * size : thorn || coin ? 0 : (-0.26 * u * u + 0.20 * abs(w) * broad) * half_);
+                // a plate is flat; a scale is bent round
+                if (scale && !panel) q += look * (-0.07 * w * w * broad * size);
                 if (thorn) q += across * (0.07 * (1 - u * u) * half_ * (luck.x < 0.5 ? -1 : 1));
                 o.positionCS = ChainClip(q, px);
                 o.at = float4(u, w, luck.x, half_ * px);
 
                 // the light
                 float own = frac(c.w * 13.7), day;
-                if (scale) day = 0.10 + 1.15 * pow(max(0, dot(look, CH_LAMP)), 1.4) + 0.42 * pow(max(0, 1 - abs(dot(look, eye))), 3);
+                if (panel) day = 0.40 + 0.30 * abs(dot(look, CH_LAMP));
+                // one tone for each plate, by how it faces the lamp and a chance of its own
+                else if (plate && s <= 0) day = 0.16 + 0.55 * pow(saturate(dot(normalize(look + 0.45 * (luck - 0.5)), CH_LAMP)), 2);
+                else if (scale) day = 0.10 + 1.15 * pow(max(0, dot(look, CH_LAMP)), 1.4) + 0.42 * pow(max(0, 1 - abs(dot(look, eye))), 3);
                 else day = ChLight(way, lerp(b.w, 0.9, p.open), lerp(high, 0.3, p.open));
                 float falls = abs(dot(look, CH_LAMP));
                 day = lerp(lerp(day, 0.34 + 0.30 * falls, air), 0.10 + 0.66 * falls * falls, lies) * (0.72 + 0.56 * own);
@@ -192,15 +217,22 @@ Shader "Why/ChLawBlade"
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
                 float u = i.at.x, v = i.at.y, px = i.at.w, d, tone, shape = i.shine.z;
                 float2 mirror = float2(v > 0 ? 1 : -1, abs(v));
-                if (shape < 0.5)
+                if (shape > 5.5)
                 {
-                    float x = 0.5 * v, w = 0.48 * (1 - pow(min(abs(u), 1), 2.1)) * (1 - 0.30 * u), a = abs(x), q = a / max(w, 1e-3);
-                    d = min(w - a, 1 - abs(u));
-                    float rib = x / max(0.040, 0.9 / px), fine = smoothstep(9, 24, px);
-                    tone = 0.50 + 0.42 * exp(-rib * rib) + 0.26 * lerp(0.5, 0.5 + 0.5 * cos((a * 1.5 + u) * 26), fine) + 0.24 * pow(saturate(q), 5) + 0.05 * (u + 1);
-                    tone *= 1 + 0.40 * i.colour.a * mirror.x;
-                    // grain: a leaf is made of points, as everything here
-                    tone *= lerp(1, 0.78 + 0.44 * ChHash(floor(float2(u * 0.5, x) * 46) + i.at.z * 97), smoothstep(14, 34, px));
+                    // a plate: flat, one tone, a fine light on its sides
+                    float x = 0.866 * v;
+                    d = 0.5 - max(-u, 0.5 * u + 0.866 * abs(x));
+                    tone = 0.86 + 0.42 * exp(-max(0, d) / max(fwidth(d), 1e-4) * 0.9) * smoothstep(3.0, 8.0, px);
+                    float across = (0.75 * u + 1.7 * x - i.shine.y) * 3.0;
+                    tone = lerp(tone, tone * (0.72 + 0.62 * exp(-across * across)), i.shine.x);
+                }
+                else if (shape < 0.5)
+                {
+                    // a triangle in one tone, its point the way it points, with a fine light on its sides
+                    float x = 0.866 * v;
+                    d = 0.5 - max(-u, 0.5 * u + 0.866 * abs(x));
+                    tone = 0.80 + 0.55 * exp(-max(0, d) / max(fwidth(d), 1e-4) * 0.8) + 0.06 * u;
+                    tone *= 1 + 0.30 * i.colour.a;
                     float across = (0.75 * u + 1.7 * x - i.shine.y) * 3.0;
                     tone = lerp(tone, tone * (0.78 + 0.62 * exp(-across * across)), i.shine.x);
                 }
@@ -213,15 +245,23 @@ Shader "Why/ChLawBlade"
                     tone = (0.62 + 0.45 * lerp(0.5, fibre, smoothstep(9, 20, px))) * (0.08 + 0.92 * deep) * (1 - 0.62 * v * v) + 1.05 * deep * exp(-off / max(0.10, 1.7 / px)) + 0.18 * deep * exp(-v * v * 60);
                     tone *= 1 + 0.40 * i.colour.a * v;
                 }
+                else if (shape > 4.5)
+                {
+                    // a panel: one tone, a fine light on its edges where there is room for it
+                    float broad = i.shine.w;
+                    float2 from = float2(1 - abs(u), 1 - abs(v)) / max(fwidth(i.at.xy), 1e-5);
+                    d = min(1 - abs(u), (1 - abs(v)) * broad);
+                    tone = 0.74 + 0.9 * (1 - smoothstep(0.4, 1.6, min(from.x, from.y))) * smoothstep(2.0, 5.0, px);
+                }
                 else if (shape > 2.5)
                 {
-                    // a coin: a raised rim, and a small leaf struck into its face
+                    // a coin: a raised rim, and a small triangle struck into its face
                     float r = length(float2(u, v)), lit = dot(float2(v, u), float2(-0.46, 0.89)) / max(r, 1e-3), fine = smoothstep(6, 12, px);
                     float2 q = float2(0.82 * v + 0.57 * u, 0.82 * u - 0.57 * v);
-                    float l = clamp(q.y / 0.55, -1, 1), leaf = smoothstep(-0.03, 0.05, 0.27 * (1 - l * l) * (1 - 0.35 * l) - abs(q.x)) * step(abs(l), 0.99);
+                    float struck = smoothstep(-0.03, 0.05, 0.22 - max(-q.y, 0.5 * q.y + 0.866 * abs(q.x)));
                     d = 1 - r;
                     tone = lerp(0.66 + 0.26 * u - 0.14 * v, 0.95 + 0.75 * lit, smoothstep(0.74, 0.82, r)) - 0.34 * fine * exp(-pow((r - 0.75) / 0.05, 2));
-                    tone += fine * leaf * ((q.x < 0 ? 0.62 : 0.16) + 0.45 * exp(-q.x * q.x * 1200));
+                    tone += fine * struck * (q.x < 0 ? 0.62 : 0.16);
                 }
                 else
                 {

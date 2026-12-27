@@ -94,7 +94,7 @@ void ShLeaves(int i, float3 way, float chance, float3 luck, float leaf, bool roo
             float x = t - 0.2 - 3.0 * luck.y;
             x -= SH_FALLS * max(0, floor(x / SH_FALLS));
             if (x < 0 || ends >= 0 && x < ends) continue;
-            float takes = clamp((at.y - _ChLeaf.x) / 1.15, 1.2, 4.6) * (0.85 + 0.3 * luck.x), lies = takes + 13 + 3 * luck.z;
+            float takes = 1.6 + 0.8 * luck.x, lies = takes + 13 + 3 * luck.z;
             if (root)
             {
                 // in the ground nothing falls: it crumbles where it is
@@ -109,15 +109,14 @@ void ShLeaves(int i, float3 way, float chance, float3 luck, float leaf, bool roo
                 continue;
             }
 
-            float s01 = saturate(x / takes), far = smoothstep(6, 2, leaf * _ChShow.z / _ChShow.y), air = 1 - smoothstep(0.92, 1, s01);
-            float3 to = float3(at.x + 0.8 * (luck.x - 0.5), 0, 0.6 * at.z - 0.22 + 0.5 * (luck.z - 0.5));
-            if (when.w > 1.5 && when.w < 2.5) to.x -= _ShBreak[s].x * (0.25 + 0.75 * luck.x);
-            to.y = min(at.y, _ChLeaf.x + 0.012 + 0.045 * luck.z * luck.z + ShSoil(to.x, to.z) + ShHeave(to.x));
-            float swing = (0.10 + 0.16 * luck.x) * smoothstep(0, 0.25, s01) * (1 - s01 * s01), turn = 6.2831853 * (luck.y + (1.1 + 0.6 * luck.z) * s01 * takes / 2.4);
-            at = lerp(at, to, float3(s01, s01 * (0.35 + 0.65 * s01), s01));
+            // it loosens, sinks and goes out before it would lie anywhere
+            float s01 = saturate(x / takes), swing = (0.04 + 0.08 * luck.x) * smoothstep(0, 0.25, s01), turn = 6.2831853 * (luck.y + (1.1 + 0.6 * luck.z) * s01);
+            float3 to = at + float3(0.25 * (luck.x - 0.5), -(0.18 + 0.30 * luck.z), 0.15 * (luck.z - 0.5));
+            if (when.w > 1.5 && when.w < 2.5) to.x -= _ShBreak[s].x * 0.12 * luck.x;
+            at = lerp(at, to, float3(s01, s01 * s01, s01));
             at.x += swing * sin(turn);
             at.z += 0.6 * swing * cos(turn);
-            whole *= saturate((lies + 0.7 - x) / 0.7) * saturate(5 * when.z) * (1 + far * (0.5 + 1.6 * air));
+            whole *= (1 - smoothstep(0.45, 1, s01)) * saturate(5 * when.z);
             loose = max(0.01, s01);
         }
     }

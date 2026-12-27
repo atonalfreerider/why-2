@@ -12,7 +12,7 @@ namespace Why.Frontier
     internal sealed class ChainLeafFate
     {
         /// <summary>The rows of _ChCount, as in WhyLeaf.hlsl.</summary>
-        const int Gone = 0, Falls = 2, Hang = 4, Heap = 5, Stopped = 6, Fill = 7, Fly = 8, Back = 9, Rows = 11;
+        const int Gone = 0, Falls = 2, Hang = 4, Stopped = 6, Fill = 7, Fly = 8, Back = 9, Rows = 11;
 
         /// <summary>The leaves of a thing come loose in so many steps, each when it is its turn (ChTurn); between two of them the shader works it out.</summary>
         const int Steps = 32;
@@ -45,9 +45,6 @@ namespace Why.Frontier
         /// <summary>Seconds in which all is as before when a stop ends, and when another begins; in which the quiet field comes, and goes.</summary>
         const float Returns = 1.4f, Clears = 0.35f, Calms = 1.5f, Hurries = 0.3f;
 
-        /// <summary>How broad a heap is, in leaves, for the root of their number, and how deep for its breadth: as in ChStop.</summary>
-        const float Spread = 1.3f, Deep = 0.62f;
-
         static readonly int CountId = Shader.PropertyToID("_ChCount"), FallId = Shader.PropertyToID("_ChFall"), FallenId = Shader.PropertyToID("_ChFallen"), FieldId = Shader.PropertyToID("_ChField");
 
         readonly ChainNet net;
@@ -62,12 +59,7 @@ namespace Why.Frontier
         // of each thing: how far the stop holds it, the most it ever did, and what part of its leaves is down in the month shown
         readonly float[] held, peak, lost;
 
-        // where each thing goes, how far its light may go there, and the things in the order in which their heaps look for a place
-        readonly ChainForm.Body[] body;
-        readonly float[] gap, broad;
-        readonly int[] order;
         float fell, most, quiet, month, turned = Passes;
-        int laid = -1;
         bool due, on, dirty = true;
 
         public ChainLeafFate(ChainNet net, int few)
@@ -86,13 +78,8 @@ namespace Why.Frontier
             held = new float[n];
             peak = new float[n];
             lost = new float[n];
-            body = new ChainForm.Body[n];
-            gap = new float[n];
-            broad = new float[n];
-            order = new int[n];
             for (int i = 0; i < n; i++)
             {
-                rows[Stopped * n + i].w = ChainLeavesLayer.PadOf(net, i)?.Rim ?? 0;
                 rows[Hang * n + i].w = 1;
                 goal[i] = Wants(i);
             }
@@ -241,14 +228,13 @@ namespace Why.Frontier
                 since[i] = Passes;
                 held[i] = 0;
                 rows[Fly * n + i] = new Vector4(0, 0, 0, 1);
-                rows[Fill * n + i] = net.Nodes[i].Here ? new Vector4(1, 1, 0, 0) : Vector4.zero;
+                rows[Fill * n + i] = net.Nodes[i].Here ? new Vector4(1, 1, goal[i], 0) : Vector4.zero;
             }
 
             turned = Passes;
             Turning = on = false;
             due = ChainState.Shock != null;
             fell = most = quiet = 0;
-            laid = -1;
             dirty = true;
         }
 
@@ -297,7 +283,9 @@ namespace Why.Frontier
                 else if (fallen > 0) fill = falling / fallen;
                 // a crowd without leaves comes with its thing, not before
                 else fill = Mathf.MoveTowards(fill, net.Nodes[i].Here && (fill > 0.01f || gpu.Glided[i] > 0.9f) ? 1 : 0, 3 * dt);
-                rows[Fill * n + i] = new Vector4(left * fill, fill, 0, 0);
+                // the shell is laid out for as many plates as the year shown has, and grows or shrinks with its thing on the way there
+                float many = goal[i] > 0 ? Mathf.Lerp(from[i] > 0 ? from[i] : goal[i], goal[i], gpu.Glided[i]) : from[i];
+                rows[Fill * n + i] = new Vector4(left * fill, fill, many, 0);
                 rows[Hang * n + i] = new Vector4(front[i], soft, hang * left * few, rows[Hang * n + i].w);
             }
 
@@ -426,100 +414,12 @@ namespace Why.Frontier
                     months[k * n + i] = new Vector4(loose[k], last[k], 0, 0);
                 }
 
-                rows[Stopped * n + i] = new Vector4(held[i], falls ? least : 1, falls ? end : 1, rows[Stopped * n + i].w);
+                rows[Stopped * n + i] = new Vector4(held[i], falls ? least : 1, falls ? end : 1, 0);
                 // what the stop passes by steps back, and what falls there with it
                 rows[Hang * n + i].w = shock.Least(i) < 0.97f ? 1 : 0.1f;
             }
 
             Upload(fall, months);
-            laid = -1;
-        }
-
-        // ---- the room round each crown
-
-        /// <summary>Everything has found another place: how far the light of each crown may go before it meets the next, and where on the ground its leaves come to lie.</summary>
-        void Lay()
-        {
-            bool first = laid < 0 && !on;
-            laid = ChainRoot.Version;
-            for (int i = 0; i < n; i++)
-            {
-                body[i] = net.Nodes[i].Here ? ChainForm.Now.Of(net.Nodes[i]) : default;
-                gap[i] = 4;
-            }
-
-            for (int i = 0; i < n; i++)
-            {
-                for (int j = i + 1; j < n && body[i].Broad > 1e-4f; j++)
-                {
-                    if (body[j].Broad <= 1e-4f) continue;
-                    Vector3 to = body[j].At - body[i].At;
-                    float wide = body[i].Broad + body[j].Broad, tall = body[i].Tall + body[j].Tall, off = Mathf.Sqrt((to.x * to.x + to.z * to.z) / (wide * wide) + to.y * to.y / (tall * tall));
-                    float free = off > 1 ? to.magnitude * (1 - 1 / off) : 0;
-                    gap[i] = Mathf.Min(gap[i], free);
-                    gap[j] = Mathf.Min(gap[j], free);
-                }
-
-                if (first) rows[Heap * n + i].w = gap[i];
-            }
-
-            Heaps();
-            dirty = true;
-        }
-
-        /// <summary>
-        /// A heap lies under its crown; where another crown stands on the ground, or a larger heap lies already, beside that. As large as it
-        /// becomes in the worst month: so it never moves.
-        /// </summary>
-        void Heaps()
-        {
-            for (int i = 0; i < n; i++)
-            {
-                float least = rows[Stopped * n + i].y, own = few * goal[i];
-                bool falls = on && least < 1 && body[i].Broad > 1e-4f;
-                order[i] = i;
-                broad[i] = falls ? -Spread * body[i].Leaf * Mathf.Sqrt((1 - least) * own + 3) : 0;
-                rows[Heap * n + i] = new Vector4(body[i].At.x, body[i].At.z, own, rows[Heap * n + i].w);
-            }
-
-            Array.Sort(broad, order);
-            for (int k = 0; k < n && broad[k] < 0; k++)
-            {
-                int i = order[k];
-                float reach = -broad[k], best = float.MaxValue, step = Mathf.Max(0.10f, 0.4f * reach);
-                Vector2 under = new Vector2(body[i].At.x, body[i].At.z), place = under;
-                for (int ring = 0; ring <= 6 && best > 0.02f * ring; ring++)
-                {
-                    for (int a = 0; a < (ring == 0 ? 1 : 10); a++)
-                    {
-                        float turn = 0.6283185f * a + ring;
-                        Vector2 there = under + ring * step * new Vector2(Mathf.Cos(turn), 0.7f * Mathf.Sin(turn));
-                        float bad = 0.02f * ring + Crowd(i, k, there, reach);
-                        if (bad < best) (best, place) = (bad, there);
-                    }
-                }
-
-                (rows[Heap * n + i].x, rows[Heap * n + i].y) = (place.x, place.y);
-            }
-        }
-
-        /// <summary>How far a heap would lie in what stands or lies there already.</summary>
-        float Crowd(int i, int before, Vector2 there, float reach)
-        {
-            float bad = 0, ground = ChainForm.Now.Ground;
-            for (int j = 0; j < n; j++)
-            {
-                if (j == i || body[j].Broad <= 1e-4f || body[j].At.y - body[j].Tall > ground + 0.2f || body[j].At.y < ground) continue;
-                bad += Mathf.Max(0, 0.9f * (body[j].Broad + reach) - Vector2.Distance(there, new Vector2(body[j].At.x, body[j].At.z)));
-            }
-
-            for (int k = 0; k < before; k++)
-            {
-                Vector4 other = rows[Heap * n + order[k]];
-                bad += Mathf.Max(0, 0.9f * (reach - broad[k]) - new Vector2(there.x - other.x, (there.y - other.y) / Deep).magnitude);
-            }
-
-            return bad;
         }
 
         // ---- every frame
@@ -528,18 +428,8 @@ namespace Why.Frontier
         {
             Shocked(dt);
             Go(dt);
-            if (laid != ChainRoot.Version) Lay();
             bool busy = Turning || on || due;
             quiet = Mathf.MoveTowards(quiet, busy ? 0 : 1, dt / (busy ? Hurries : Calms));
-            float near = 1 - Mathf.Exp(-3.5f * dt);
-            for (int i = 0; i < n; i++)
-            {
-                int at = Heap * n + i;
-                if (Mathf.Abs(rows[at].w - gap[i]) < 1e-3f) continue;
-                rows[at].w = Mathf.Lerp(rows[at].w, gap[i], near);
-                dirty = true;
-            }
-
             if (dirty) Upload(count, rows);
             dirty = false;
             Shader.SetGlobalTexture(CountId, count);

@@ -139,7 +139,7 @@ namespace Why.Frontier
         }
 
         /// <summary>The two lines at the top left while someone holds a push: its name, and what happens.</summary>
-        internal static string Head(ChainField.Push p) => p == ChainShift.Year ? Say(p.name, $"\u2248 {Round(ChainShift.Moves.moved, 100)} of {Round(ChainShift.Moves.all, 1000)} leaves changed their place.") : Say(p.name, Reworded(string.IsNullOrEmpty(p.says) ? p.did : p.says));
+        internal static string Head(ChainField.Push p) => p == ChainShift.Year ? Say(p.name, $"\u2248 {Round(ChainShift.Moves.moved, 100)} of {Round(ChainShift.Moves.all, 1000)} plates changed their place.") : Say(p.name, Reworded(string.IsNullOrEmpty(p.says) ? p.did : p.says));
 
         static string Round(float x, int to) => (to * Math.Round(x / to)).ToString("#,0", CultureInfo.InvariantCulture);
 

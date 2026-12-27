@@ -6,8 +6,9 @@ using UnityEngine.Rendering;
 namespace Why.Frontier
 {
     /// <summary>
-    /// What a crown seen from near is made of, for one who looks ahead: its leaves, the grains they crumble into, the leaves it may still get, today's
-    /// edge, the leaves on the ground and its stem; and where its cup stands. All of it is measured from the middle of the crown. Any thread.
+    /// What a crown seen from near is made of, for one who looks ahead: its plates (a "leaf" in the names here), the grains they crumble into,
+    /// the ones it may still get, today's edge, the ones that are lost and its stem; and its limbs. All of it is measured from the
+    /// middle of the crown. Any thread.
     /// </summary>
     internal sealed class ChainFateCrown
     {
@@ -25,7 +26,7 @@ namespace Why.Frontier
             new VertexAttributeDescriptor(VertexAttribute.TexCoord1, VertexAttributeFormat.Float32, 4)
         };
 
-        enum Part { Leaf, Grain, Rim, Fallen, Stalk }
+        enum Part { Leaf, Grain, Rim, Fallen }
 
         /// <summary>
         /// Grains that all leaves crumble into, the least and the most for one of them; grains for each leaf that may still come; and the most of
@@ -47,9 +48,6 @@ namespace Why.Frontier
         public readonly int Leaves;
         public readonly float Broad, Tall, Leaf;
 
-        /// <summary>Its cup: a row of scales for each year of its moat. It has none where there are no rows.</summary>
-        public readonly MoatForm Cup;
-
         /// <summary>Where the stem ends under the crown, and half its breadth there; where the ground is; how thick the stem is.</summary>
         public readonly float Foot, Neck, Ground, Stem;
 
@@ -61,9 +59,7 @@ namespace Why.Frontier
 
         /// <param name="radius">How large a round crown with as many leaves would be.</param>
         /// <param name="ground">How far the ground is below its middle.</param>
-        /// <param name="cup">How many rows its cup has, one a year, what they are made of and where they are worn; its place and breadth are worked out here.</param>
-        /// <param name="row">How high a row is.</param>
-        public ChainFateCrown(int seed, int leaves, float radius, float ground, MoatForm cup, float row, bool held)
+        public ChainFateCrown(int seed, int leaves, float radius, float ground, bool held)
         {
             this.seed = seed;
             Held = held;
@@ -74,22 +70,9 @@ namespace Why.Frontier
             Leaf = radius / Mathf.Sqrt(leaves);
             Ground = -ground;
             Stem = Mathf.Max((held ? 0.08f : 0.19f) * radius, held ? 0.004f : 0.0085f);
-            Cup = cup;
-            if (cup.Rows > 0)
-            {
-                // the lowest leaves hang over its rim
-                Foot = -0.18f * Tall - cup.Rows * row;
-                Cup.Foot = new Vector3(0, Foot, 0);
-                Cup.Row = row;
-                Cup.Wide = MoatForm.Broad(0.92f * Broad, cup.Rows, row);
-                Cup.Neck = Neck = Mathf.Max(0.24f * Cup.Wide, 1.12f * Stem);
-            }
-            else
-            {
-                // it divides into its twigs
-                Neck = Stem;
-                Foot = -0.50f * Tall;
-            }
+            // it divides into its limbs
+            Neck = Stem;
+            Foot = -0.50f * Tall;
         }
 
         float Next() => (float)chance.NextDouble();
@@ -109,16 +92,12 @@ namespace Why.Frontier
             ChainFateLobes lobes = new ChainFateLobes(pad);
             for (int j = 0; j < Leaves; j++)
             {
-                Vector3 at = pad.At[j], way = pad.Out[j], middle = pad.Lobe[pad.On[j]];
-                Vector2 light = pad.Light(at, way, pad.On[j]);
+                Vector3 at = pad.At[j], way = pad.Out[j];
+                Vector2 light = ChainPad.Light(way);
                 Corner c = Leafed(Part.Leaf, at, pad.Near[j], way, light.x, pad.High[j], pad.Near[j], own[j], light.y);
+                // where it lies in the mosaic of the shell
+                (c.Of.y, c.Of.z) = (pad.Cell[j].x, pad.Cell[j].y);
                 Add(to, c);
-                // its stalk comes from the middle of its lobe
-                Corner s = c;
-                s.Of.x = 4 * (int)Part.Stalk;
-                s.Way = Vector3.Lerp(middle, new Vector3(0.12f * middle.x, -0.5f, 0.12f * middle.z), 0.45f);
-                s.Way.w = light.x;
-                Add(to, s);
                 for (int g = 0; g < grains; g++)
                 {
                     float u = Between(-0.8f, 0.8f), w = 0.5f * (1 - Mathf.Pow(Mathf.Abs(u), 1.7f));
@@ -135,8 +114,10 @@ namespace Why.Frontier
             for (int j = 0, n = Mathf.RoundToInt(Mathf.Min((end - 1) * Leaves, MostNew) / (fewer > 1 ? 2 : 1)); j < n; j++)
             {
                 float x = 1 + (end - 1) * (j + Next()) / n;
-                Vector3 at = Beyond(lobes, x, out Vector3 way, out float high);
-                Add(to, Leafed(Part.Leaf, at, x, way, 0.55f + 0.45f * Mathf.Max(0, way.y), high, Next(), Next(), Between(0.45f, 0.95f)));
+                Vector3 at = Beyond(x, out Vector2 cell);
+                Corner k = Leafed(Part.Leaf, at, x, Up, 0.9f, 0, Next(), Next(), Between(0.45f, 0.95f));
+                (k.Of.y, k.Of.z) = (cell.x, cell.y);
+                Add(to, k);
             }
 
             float far = 1, all = 0;
@@ -152,8 +133,8 @@ namespace Why.Frontier
             {
                 float x = 1 + (far - 1) * (j + Next()) / tries, needs = Next(), kind = Next();
                 if (needs >= most(x, kind < gold)) continue;
-                Vector3 at = Beyond(lobes, x, out Vector3 way, out float high);
-                Corner k = Leafed(Part.Grain, at, x, way, 0.8f, high, kind, Next(), needs);
+                Vector3 at = Beyond(x, out _);
+                Corner k = Leafed(Part.Grain, at, x, Up, 0.8f, 0, kind, Next(), needs);
                 k.Of.w = Next();
                 Add(to, k);
             }
@@ -174,6 +155,7 @@ namespace Why.Frontier
             {
                 int of = chance.Next(Leaves);
                 Corner k = Leafed(Part.Fallen, pad.At[of], pad.Near[of], pad.Out[of], 0.9f, pad.High[of], Next(), Next(), 0.9f);
+                (k.Of.y, k.Of.z) = (pad.Cell[of].x, pad.Cell[of].y);
                 k.Of.w = (j + 0.5f) / Fallen;
                 Add(to, k);
             }
@@ -181,14 +163,19 @@ namespace Why.Frontier
             Crown = to.ToArray();
         }
 
-        /// <summary>The place of a leaf that comes after the last of today: round the crown, not before it, and none where the stem is.</summary>
-        Vector3 Beyond(ChainFateLobes lobes, float x, out Vector3 way, out float high)
+        /// <summary>The way the plates that may still come look.</summary>
+        static readonly Vector3 Up = new Vector3(0, 0.8f, -0.6f);
+
+        /// <summary>
+        /// The place of a plate that comes after the last of today: round the shell, on the same slope, the later the further out. cell: where
+        /// that is in the mosaic.
+        /// </summary>
+        Vector3 Beyond(float x, out Vector2 cell)
         {
-            do way = ChainFateLayer.Around(Next(), Next());
-            while (way.y < -0.26f);
-            Vector3 edge = lobes.Edge(way);
-            high = Mathf.Clamp01(lobes.Pad.Ranks(edge * 0.95f).x + Between(-0.14f, 0.14f));
-            return edge * (Mathf.Sqrt(x) * Between(0.94f, 1.05f));
+            float turn = 2 * Mathf.PI * Next(), far = Mathf.Sqrt(x) * Between(0.99f, 1.07f);
+            Vector2 disc = far * new Vector2(Mathf.Cos(turn), Mathf.Sin(turn));
+            cell = disc * (ChainPad.Reach * Mathf.Sqrt(Leaves));
+            return ChainPad.Dish(disc);
         }
 
         static Corner Leafed(Part part, Vector3 at, float number, Vector3 way, float sky, float high, float gold, float own, float lamp) => new Corner
@@ -207,13 +194,13 @@ namespace Why.Frontier
 
         // ---------------------------------------------------------------- the stem
 
-        /// <summary>The stem from the ground up to the cup, spread where it goes into the ground, and what goes on within the cup to the lobes of the crown.</summary>
+        /// <summary>The stem from the ground up to under the crown, spread where it goes into the ground, and its limbs from there to the shell.</summary>
         public void Stand(int fewer)
         {
             List<Corner> to = new List<Corner>();
             List<int> index = new List<int>();
-            float high = Foot - Ground, bend = Between(-0.20f, 0.20f) * Stem, phase = 6.28f * Next(), low = 0.55f * Stem + 0.012f, neck = Cup.Rows > 0 ? 0.94f * Neck : 0.10f * Stem;
-            bool bare = Cup.Rows <= 0 && !Held;
+            float high = Foot - Ground, bend = Between(-0.20f, 0.20f) * Stem, phase = 6.28f * Next(), low = 0.55f * Stem + 0.012f, neck = 0.10f * Stem;
+            bool bare = !Held;
             int toes = 5 + chance.Next(3);
             if (!Held) Tube(t => new Vector3(bend * Mathf.Sin(Mathf.PI * t), Ground - 0.012f + t * (high + 0.012f), 0.10f * Stem), (t, turn) =>
             {
@@ -222,22 +209,35 @@ namespace Why.Frontier
                 return Mathf.Lerp(Stem * (0.94f + 0.06f * Mathf.Cos(5 * t + phase)), neck, top) * (1 + spread * (0.30f + 1.05f * toe * toe * toe) + 0.05f * Mathf.Cos(2 * Mathf.PI * 3 * turn + 3 * t));
             }, fewer > 1 ? 7 : 10, 8, Stem, false, 1, to, index);
 
-            // from the bottom of the cup to every lobe; without one the stem itself divides, and they begin within it, as thick together as it is
+            // the stem itself divides, and the limbs begin within it, as thick together as it is
             ChainPad pad = new ChainPad(700 + seed, Leaves, false);
-            for (int k = 0; k < pad.Lobe.Length; k++)
+            Vector3 room = new Vector3(Broad, Tall, Broad);
+            for (int k = 0; k < pad.Limbs.Length; k++)
             {
-                Vector3 end = Vector3.Scale(pad.Lobe[k], new Vector3(Broad, Tall, Broad)), from = new Vector3(0.45f * Neck * Mathf.Cos(k * 2.4f), Foot, 0.35f * Neck * Mathf.Sin(k * 2.4f)), over = new Vector3(0.30f * end.x, Mathf.Lerp(Foot, end.y, 0.55f), 0.30f * end.z);
-                float thick = 0.62f * Mathf.Max(0.19f * Broad / 1.16f, 0.0085f) * pad.Share[k] + 0.0012f, root = 1.25f * thick;
+                ChainPad.Limb limb = pad.Limbs[k];
+                bool second = limb.On.w > 0.5f, parts = limb.On.w < -0.5f;
+                Vector3 end = Vector3.Scale(limb.To, room), from = new Vector3(0.45f * Neck * Mathf.Cos(k * 2.4f), Foot, 0.35f * Neck * Mathf.Sin(k * 2.4f));
+                float thick = 0.62f * Mathf.Max(0.19f * Broad / 1.16f, 0.0085f) * limb.Share + 0.0012f, root = 1.25f * thick;
                 if (bare)
                 {
-                    // on the side of its lobe, and at first wholly within the stem
+                    // at first wholly within the stem
                     Vector2 side = new Vector2(end.x, end.z).normalized * (0.36f * Stem);
                     from = new Vector3(side.x, Foot - 2.2f * Stem, side.y);
-                    over = new Vector3(0.22f * end.x + side.x, Mathf.Lerp(Foot, end.y, 0.42f), 0.22f * end.z + side.y);
-                    root = Mathf.Lerp(0.40f, 0.52f, Mathf.Clamp01(1.6f * pad.Share[k])) * Stem;
+                    root = Mathf.Lerp(0.40f, 0.52f, Mathf.Clamp01(1.6f * limb.Share)) * Stem;
                 }
 
-                Tube(t => Vector3.Lerp(Vector3.Lerp(from, over, t), Vector3.Lerp(over, end, t), t), (t, turn) => Mathf.Lerp(root, 0.45f * thick, bare ? Mathf.SmoothStep(0, 1, Mathf.Sqrt(t)) : t), bare ? 8 : 4, 8, bare ? root : thick, true, bare ? 1 : 0.75f, to, index, bare);
+                // one that others grow out of ends on its way to the shell, where they begin
+                Vector3 begin = from;
+                if (parts) end = Vector3.Lerp(begin, end, 0.68f);
+                if (second)
+                {
+                    from = Vector3.Lerp(begin, Vector3.Scale(limb.On, room), 0.68f);
+                    root = thick;
+                }
+
+                // low and then up: a straight limb would come through the hollow of the shell
+                Vector3 over = new Vector3(Mathf.Lerp(from.x, end.x, 0.55f), Mathf.Lerp(from.y, end.y, 0.12f), Mathf.Lerp(from.z, end.z, 0.55f));
+                Tube(t => Vector3.Lerp(Vector3.Lerp(from, over, t), Vector3.Lerp(over, end, t), t), (t, turn) => Mathf.Lerp(root, (parts ? 0.8f : 0.45f) * thick, t), 4, 8, thick, true, bare ? 1 : 0.75f, to, index, bare);
             }
 
             Wood = to.ToArray();

@@ -22,7 +22,7 @@ namespace Why.Frontier
         public float Slide;
 
         /// <summary>
-        /// How much broader the stem is at its top, where it carries a cup; units from one knot in its bark to the next (0: none); how far
+        /// How much broader the stem is at its top, where it carries something broad; units from one knot in its bark to the next (0: none); how far
         /// the light comes into its crown (1: no leaf stands in the shade of another, as long as it is young).
         /// </summary>
         public float Flare, Knots, Open;
@@ -251,180 +251,73 @@ namespace Why.Frontier
             return new Vector2(k * Mathf.Sqrt(leaves * flat), k * Mathf.Sqrt(leaves / flat));
         }
 
-        /// <summary>
-        /// A full head of leaves, spread evenly and gathered in tufts, each leaf as light as the others over it let it be. Gold lies
-        /// toward the viewer; the rest is what it works on, from below up. What becomes of a leaf says <paramref name="fate"/>, which
-        /// is asked with its number, counted in the order in which leaves go: the outermost first. Twigs: every so many-th leaf has one.
-        /// </summary>
-        protected List<int> Crown(int plant, int leaves, int gold, float leaf, Vector3 works, Func<int, LawBlade, LawBlade> fate = null, float flat = 1.35f, float below = 0.25f, int twigs = 1)
+        /// <summary>The bowl the plates of a crown lie in, as Why/ChLawBlade has it: its back so far up, its rim so much higher than its middle, and so far to the back.</summary>
+        const float DishTip = 0.46f, DishHollow = 0.26f, DishDeep = 0.90f;
+
+        /// <summary>A crown that is much broader than high lies in a shallower bowl: from this breadth for each height on.</summary>
+        const float Flattest = 2.4f;
+
+        /// <summary>A place of the flat mosaic (1: the rim) on the bowl, in the room of a crown that is so much broader than high.</summary>
+        protected static Vector3 Dish(Vector2 p, float flat) => new Vector3(p.x, Mathf.Min(flat, Flattest) * (DishTip * p.y + DishHollow * p.sqrMagnitude), DishDeep / 0.85f * p.y);
+
+        static Vector3 Faces(Vector2 p) => new Vector3(-2 * DishHollow * p.x, 1, -(DishTip + 2 * DishHollow * p.y) / DishDeep).normalized;
+
+        /// <summary>A flat plate that lies in the bowl of its crown; up: whether its point is to the back. Its side is so much of half the breadth of the crown.</summary>
+        protected static LawBlade Plate(int plant, Vector2 disc, bool up, float side, float flat, LawInk ink, float chance) => new LawBlade
         {
-            Vector2 size = Size(leaves, leaf, flat);
-            int tufts = Mathf.Clamp(Mathf.RoundToInt(3 + Mathf.Pow(leaves, 0.42f)), 3, 12);
-            Vector3[] tuft = new Vector3[tufts];
-            for (int k = 0; k < tufts; k++)
-            {
-                Vector3 best = Vector3.up;
-                float far = -1;
-                for (int c = 0; c < 12; c++)
-                {
-                    Vector3 d = Ball().normalized;
-                    d.y = Mathf.Abs(d.y) * 0.9f - 0.12f;
-                    d.Normalize();
-                    float near = 9;
-                    for (int j = 0; j < k; j++) near = Mathf.Min(near, (tuft[j] - d).sqrMagnitude);
-                    if (near > far) (best, far) = (d, near);
-                }
+            Plant = plant, At = Dish(disc, flat), Way = Faces(disc), Sun = 1, High = up ? 1 : -1, Chance = chance, Is = ink, Turns = ink, When = 9, Opens = -1, Loose = 2, Lands = 3,
+            Into = -1, Long = 0.90f * side / 0.866f, Shape = 6
+        };
 
-                tuft[k] = best;
-            }
+        /// <summary>Whether the plate whose middle lies there, in sides of a plate, has its point to the back; as in Why/ChLeaf.</summary>
+        static bool Points(Vector2 cell) => Mathf.Repeat(cell.y / 0.8660254f + 0.1f, 1) < 0.25f;
 
-            Vector3 scale = new Vector3(size.x, size.y, 0.85f * size.x);
-            Vector3[] at = new Vector3[leaves], way = new Vector3[leaves];
-            for (int i = 0; i < leaves; i++)
-            {
-                float far = -1;
-                for (int c = 0; c < 10; c++)
-                {
-                    Vector3 d = Ball().normalized;
-                    if (d.y < -below && Rand() < 0.85f) d.y = -d.y;
-                    float bump = -1;
-                    foreach (Vector3 l in tuft) bump = Mathf.Max(bump, Vector3.Dot(l, d));
-                    Vector3 p = d * (Mathf.Pow(Rand(), 0.42f) * (0.82f + 0.22f * Step(0.45f, 1, bump)));
-                    float near = 9;
-                    for (int j = 0; j < i; j++) near = Mathf.Min(near, Vector3.Scale(at[j] - p, scale).sqrMagnitude);
-                    if (near > far) (at[i], way[i], far) = (p, d, near);
-                }
-            }
-
-            float[] sun = Sun(at, scale, leaf);
-            int[] face = Order(leaves, i => 0.45f * way[i].z - 0.40f * at[i].y + 0.10f * Rand());
-            bool[] golden = new bool[leaves];
-            for (int k = 0; k < Mathf.Min(gold, leaves); k++) golden[face[k]] = true;
-            int[] low = Order(leaves, i => at[i].y + 0.12f * (Rand() - 0.5f));
-            LawInk[] ink = new LawInk[leaves];
-            int plain = 0, all = leaves - Mathf.Min(gold, leaves);
-            foreach (int i in low) ink[i] = golden[i] ? LawInk.Gold : TierOf(works, (plain++ + 0.5f) / Mathf.Max(1, all));
-
-            int[] goes = Order(leaves, i => -at[i].sqrMagnitude + 0.5f * Rand());
+        /// <summary>
+        /// A crown as on the tree: flat plates laid edge to edge into one thin bowl, gold innermost, round it what one knows, life round
+        /// that and matter at the rim, and under it the limb parted into cut limbs. What becomes of a plate says <paramref name="fate"/>,
+        /// which is asked with its number, counted in the order in which plates go: the rim first.
+        /// </summary>
+        protected List<int> Crown(int plant, int leaves, int gold, float leaf, Vector3 works, Func<int, LawBlade, LawBlade> fate = null, float flat = 1.35f)
+        {
+            ChainPad pad = new ChainPad(plant + 41, leaves, false);
+            float reach = ChainPad.Reach * Mathf.Sqrt(leaves), side = 1 / reach;
+            int golden = Mathf.Min(gold, leaves);
+            int[] goes = Order(leaves, j => -pad.Cell[j].magnitude - 0.6f * Rand());
             List<int> made = new List<int>(leaves);
             for (int k = 0; k < leaves; k++)
             {
-                int i = goes[k];
-                LawBlade b = new LawBlade
-                {
-                    Plant = plant, At = at[i], Way = way[i], Sun = sun[i], High = at[i].y, Chance = Rand(), Is = ink[i], Turns = ink[i], When = 9, Opens = -1, Loose = 2, Lands = 3,
-                    Into = -1, Long = leaf * Rand(0.86f, 1.14f)
-                };
+                int j = goes[k];
+                float part = (j - golden + 0.5f) / Mathf.Max(1, leaves - golden);
+                LawInk ink = j < golden ? LawInk.Gold : part < works.z ? LawInk.Mind : part < works.z + works.y ? LawInk.Life : LawInk.Matter;
+                LawBlade b = Plate(plant, pad.Cell[j] / reach, Points(pad.Cell[j]), side, flat, ink, Rand());
                 made.Add(Blades.Count);
                 Blades.Add(fate != null ? fate(k, b) : b);
             }
 
-            Wood(plant, at, tuft, scale, twigs);
+            Limbs(plant, leaves, flat);
             return made;
         }
 
-        /// <summary>How much of the light the others leave each of these leaves.</summary>
-        protected static float[] Sun(Vector3[] at, Vector3 scale, float leaf)
+        /// <summary>The limbs under a bowl: from the top of the stem, and each parts once more where the crown is large. Their ends reach it.</summary>
+        void Limbs(int plant, int plates, float flat)
         {
-            float[] sun = new float[at.Length];
-            Vector3 lamp = new Vector3(-0.3211f, 0.8027f, -0.5017f);
-            float wide = 0.62f * leaf;
-            for (int i = 0; i < at.Length; i++)
+            int main = Mathf.Clamp(Mathf.RoundToInt(2 + 0.4f * Mathf.Sqrt(plates)), 3, 7), each = plates < 50 ? 1 : 2;
+            float from = Rand(0, 1);
+            Vector3 Under(float turn, float out01) => Dish(out01 * new Vector2(Mathf.Cos(turn), Mathf.Sin(turn)), flat) - new Vector3(0, 0.10f * Mathf.Min(flat, Flattest), 0);
+            for (int m = 0; m < main; m++)
             {
-                float over = 0;
-                for (int j = 0; j < at.Length; j++)
+                float turn = 2 * Mathf.PI * (m + from + Rand(-0.12f, 0.12f)) / main;
+                int bough = Twigs.Count;
+                Twigs.Add(new LawTwig { Plant = plant, End = Under(turn, each == 1 ? 0.62f : 0.40f), Thick = 0.55f, Thin = 0.26f, On = -1 });
+                for (int c = 0; each > 1 && c < each; c++)
                 {
-                    Vector3 to = Vector3.Scale(at[j] - at[i], scale);
-                    float along = Vector3.Dot(to, lamp);
-                    if (along <= 0.2f * leaf) continue;
-                    over += Mathf.Clamp01(1.4f - (to - along * lamp).magnitude / wide);
-                }
-
-                sun[i] = 0.20f + 0.80f * Mathf.Exp(-0.55f * over);
-            }
-
-            return sun;
-        }
-
-        /// <summary>The wood of a crown: boughs from the stem, each forks into branches, and on them hang the twigs with the leaves.</summary>
-        void Wood(int plant, Vector3[] at, Vector3[] tuft, Vector3 scale, int each)
-        {
-            Vector3 stem = new Vector3(0, -0.75f, 0);
-            List<int> mine = new List<int>();
-            for (int k = 0; k < tuft.Length; k++)
-            {
-                mine.Clear();
-                Vector3 middle = Vector3.zero;
-                for (int i = 0; i < at.Length; i++)
-                {
-                    int next = 0;
-                    for (int j = 1; j < tuft.Length; j++)
-                    {
-                        if (Vector3.Dot(tuft[j], at[i]) > Vector3.Dot(tuft[next], at[i])) next = j;
-                    }
-
-                    if (next != k) continue;
-                    mine.Add(i);
-                    middle += at[i];
-                }
-
-                if (mine.Count == 0) continue;
-                Vector3 end = 0.80f * Vector3.Lerp(tuft[k], middle / mine.Count, 0.6f);
-                int bough = Twigs.Count, parts = Mathf.Clamp(Mathf.RoundToInt(mine.Count / 5.5f), 1, 7);
-                Twigs.Add(new LawTwig { Plant = plant, End = end, Thick = 0.44f, Thin = 0.15f, On = -1 });
-                if (parts < 2)
-                {
-                    Hang(plant, bough, stem, end, mine, null, 0, at, scale, each);
-                    continue;
-                }
-
-                // the leaves of a bough in groups that lie together
-                Vector3[] of = new Vector3[parts];
-                int[] group = new int[at.Length];
-                for (int g = 0; g < parts; g++) of[g] = at[mine[(int)((g + 0.5f) * mine.Count / parts)]];
-                for (int round = 0; round < 6; round++)
-                {
-                    Vector3[] sum = new Vector3[parts];
-                    int[] many = new int[parts];
-                    foreach (int i in mine)
-                    {
-                        int best = 0;
-                        for (int g = 1; g < parts; g++)
-                        {
-                            if (Vector3.Scale(of[g] - at[i], scale).sqrMagnitude < Vector3.Scale(of[best] - at[i], scale).sqrMagnitude) best = g;
-                        }
-
-                        group[i] = best;
-                        sum[best] += at[i];
-                        many[best]++;
-                    }
-
-                    for (int g = 0; g < parts; g++)
-                    {
-                        if (many[g] > 0) of[g] = sum[g] / many[g];
-                    }
-                }
-
-                for (int g = 0; g < parts; g++)
-                {
-                    float from = Mathf.Clamp(Along(stem, end, of[g], scale) - Rand(0.25f, 0.45f), 0.22f, 0.92f);
-                    int branch = Twigs.Count;
-                    Twigs.Add(new LawTwig { Plant = plant, End = of[g] * 0.94f, Thick = 0.21f, Thin = 0.075f, On = bough, From = from });
-                    Hang(plant, branch, Vector3.Lerp(stem, end, from), of[g] * 0.94f, mine, group, g, at, scale, each);
+                    float aside = turn + (c - 0.5f) * (2 * Mathf.PI / main) * 0.75f;
+                    Twigs.Add(new LawTwig { Plant = plant, End = Under(aside, Rand(0.68f, 0.82f)), Thick = 0.26f, Thin = 0.11f, On = bough, From = 1 });
                 }
             }
         }
 
-        void Hang(int plant, int on, Vector3 from, Vector3 to, List<int> mine, int[] group, int g, Vector3[] at, Vector3 scale, int each)
-        {
-            foreach (int i in mine)
-            {
-                if (group != null && group[i] != g || each > 1 && i % each != 0) continue;
-                Twigs.Add(new LawTwig { Plant = plant, End = at[i] * 0.975f, Thick = 0.085f, Thin = 0.022f, On = on, From = Mathf.Clamp(Along(from, to, at[i], scale) - Rand(0.12f, 0.40f), 0.20f, 0.97f) });
-            }
-        }
-
-        /// <summary>A small bare head: a few boughs that fork once or twice. Gives the places where they end, in the crown of the plant.</summary>
+        /// <summary>A small bare head: three cut limbs that fork once. Gives the places where they end, in the crown of the plant.</summary>
         protected Vector3[] Bare(int plant, int boughs)
         {
             List<Vector3> ends = new List<Vector3>();
@@ -434,25 +327,18 @@ namespace Why.Frontier
                 float turn = from + 6.2832f * (k + Rand(-0.2f, 0.2f)) / boughs, wide = Rand(0.55f, 0.95f);
                 Vector3 end = new Vector3(wide * Mathf.Cos(turn), Rand(0.25f, 0.95f), wide * Mathf.Sin(turn));
                 int bough = Twigs.Count;
-                Twigs.Add(new LawTwig { Plant = plant, End = end, Thick = 0.52f, Thin = 0.12f, On = -1 });
+                Twigs.Add(new LawTwig { Plant = plant, End = end, Thick = 0.70f, Thin = 0.34f, On = -1 });
                 ends.Add(end);
                 for (int j = 0; j < 2; j++)
                 {
                     float side = turn + (j == 0 ? 1 : -1) * Rand(0.5f, 0.9f);
                     Vector3 fork = new Vector3(wide * 0.95f * Mathf.Cos(side), end.y * Rand(0.55f, 1.0f) + 0.10f, wide * 0.95f * Mathf.Sin(side));
-                    Twigs.Add(new LawTwig { Plant = plant, End = fork, Thick = 0.22f, Thin = 0.05f, On = bough, From = Rand(0.35f, 0.70f) });
+                    Twigs.Add(new LawTwig { Plant = plant, End = fork, Thick = 0.34f, Thin = 0.20f, On = bough, From = Rand(0.55f, 0.90f) });
                     ends.Add(fork);
                 }
             }
 
             return ends.ToArray();
-        }
-
-        /// <summary>How far along the way from a to b the place next to p lies.</summary>
-        static float Along(Vector3 a, Vector3 b, Vector3 p, Vector3 scale)
-        {
-            Vector3 way = Vector3.Scale(b - a, scale), to = Vector3.Scale(p - a, scale);
-            return Mathf.Clamp01(Vector3.Dot(way, to) / Mathf.Max(1e-5f, way.sqrMagnitude));
         }
 
         protected static int[] Order(int n, Func<int, float> by)
@@ -489,46 +375,39 @@ namespace Why.Frontier
         }
 
         /// <summary>
-        /// The cup of a moat (Chain/Moat draws the real one; this is the stage's own): rows of scales round the foot of a crown, one row
-        /// for each year a rival would need, the strongest kind on top. The stem's top is the bottom of the cup, and widens into it
-        /// (<see cref="Carries"/>).
+        /// The rings of a moat (Chain/Moat draws the real one; this is the stage's own, of blades, so that they can fall): flat panels
+        /// lying round a crown, one ring for each year a rival would need, the strongest kind nearest. <paramref name="high"/>: how far
+        /// above the top of the stem the middle of the rings lies; <paramref name="inner"/>: where the first begins; step: from ring to ring.
         /// </summary>
-        protected void MoatCup(int plant, string[] kinds, int rows, float radius, float deep, Func<int, float, LawBlade, LawBlade> fate = null)
+        protected void MoatRound(int plant, string[] kinds, int rows, float high, float inner, float step, Func<int, float, LawBlade, LawBlade> fate = null)
         {
-            float row = deep / rows;
-            int round = Mathf.Clamp(Mathf.RoundToInt(2 * Mathf.PI * radius / (1.45f * row)), 11, 34);
-            float foot = Foot * radius;
-            float Wall(float g) => foot + (radius - foot) * Mathf.Sin(0.5f * Mathf.PI * Mathf.Pow(Mathf.Clamp01(g), 0.95f));
             float[] cum = kinds.Length == 1 ? new[] { 1f } : kinds.Length == 2 ? new[] { 0.6f, 1 } : new[] { 0.5f, 0.8f, 1 };
             for (int k = 0; k < rows; k++)
             {
-                float down = (rows - 1 - k + 0.5f) / rows;
+                float far = (k + 0.5f) / rows, radius = inner + (k + 0.5f) * step;
                 int of = 0;
-                while (of < cum.Length - 1 && down > cum[of]) of++;
+                while (of < cum.Length - 1 && far > cum[of]) of++;
                 LawInk ink = InkOf(kinds[of]);
-                float g0 = k / (float)rows, g1 = (k + 1.45f) / rows, y0 = g0 * deep, y1 = g1 * deep, r0 = Wall(g0), r1 = g1 > 1 ? radius * (1 + 0.05f * (g1 - 1) * rows) : Wall(g1);
-                Vector2 along = new Vector2(r1 - r0, y1 - y0);
-                float length = along.magnitude;
-                along /= length;
-                for (int j = 0; j < round; j++)
+                for (int j = 0; j < MoatPanels; j++)
                 {
-                    float turn = 2 * Mathf.PI * (j + 0.5f * (k % 2) + 0.12f * (Rand() - 0.5f)) / round;
-                    Vector3 side = new Vector3(Mathf.Cos(turn), 0, Mathf.Sin(turn));
+                    float turn = 2 * Mathf.PI * (j + 0.5f * (k % 2)) / MoatPanels, x = Mathf.Cos(turn), z = Mathf.Sin(turn), length = 0.68f * step;
                     LawBlade b = new LawBlade
                     {
-                        Plant = plant, At = side * (0.5f * (r0 + r1) + 0.05f * row) + Vector3.up * (0.5f * (y0 + y1)), Way = side * along.y - Vector3.up * along.x, Sun = 1, High = 0, Chance = Rand(),
-                        Is = ink, Turns = ink, When = 9, Opens = -1, Loose = 2, Lands = 3, Into = -1, Long = length * 1.04f, Shape = 1, Arc = 2 * Mathf.PI * Mathf.Max(0.5f * (r0 + r1), 0.6f * r1) / round * 1.42f / length
+                        Plant = plant, At = new Vector3(radius * x, high + radius * z * MoatTip, radius * z), Way = new Vector3(x, z * MoatTip, z).normalized, Sun = 1, High = MoatTip, Chance = Rand(),
+                        Is = ink, Turns = ink, When = 9, Opens = -1, Loose = 2, Lands = 3, Into = -1, Long = length, Shape = 5, Arc = 2 * Mathf.PI * radius / MoatPanels * 0.88f / length
                     };
                     Blades.Add(fate != null ? fate(k, turn, b) : b);
                 }
             }
         }
 
-        /// <summary>How broad a cup is at its bottom, of its rim.</summary>
-        const float Foot = 0.40f;
+        /// <summary>So many panels a ring is cut into here; and how much the rings are tipped toward who looks: level they would be lines.</summary>
+        const int MoatPanels = 16;
 
-        /// <summary>How much a stem widens that carries a cup of that breadth.</summary>
-        protected static float Carries(float radius, float r1) => Foot * radius / (0.8f * r1) - 1;
+        const float MoatTip = 0.40f;
+
+        /// <summary>How far under the rim of its crown the stem of one with a moat ends.</summary>
+        protected const float MoatNeck = 0.14f;
 
         /// <summary>Places on the ground that keep clear of each other: x and z.</summary>
         protected Vector3[] Meadow(int count, Rect where, Func<Vector3, bool> free = null)
@@ -555,19 +434,16 @@ namespace Why.Frontier
             return at;
         }
 
-        /// <summary>The three or four leaves of a seedling.</summary>
+        /// <summary>The few plates of a seedling, laid into one small flat piece.</summary>
         protected void Seedling(int plant, int leaves, float leaf, LawInk ink, Func<int, LawBlade, LawBlade> fate = null)
         {
-            float from = Rand(0, 6.28f);
+            const float side = 1.15f;
             for (int k = 0; k < leaves; k++)
             {
-                float turn = from + 6.2832f * k / leaves + Rand(-0.3f, 0.3f);
-                Vector3 way = new Vector3(Mathf.Cos(turn), k == 0 ? 1.2f : 0.45f, Mathf.Sin(turn)).normalized;
-                LawBlade b = new LawBlade
-                {
-                    Plant = plant, At = new Vector3(way.x * 0.8f, k == 0 ? 0.7f : 0.1f * k, way.z * 0.8f), Way = way, Sun = 0.9f, High = 0.5f, Chance = Rand(), Is = ink, Turns = ink, When = 9, Opens = -1,
-                    Loose = 2, Lands = 3, Into = -1, Long = leaf * Rand(0.85f, 1.15f)
-                };
+                // one in the middle and one on each of its sides
+                float turn = 6.2832f * (k - 1) / 3 - 1.5708f;
+                Vector2 at = k == 0 && leaves > 3 || leaves < 2 ? Vector2.zero : side / 1.732f * new Vector2(Mathf.Cos(turn), Mathf.Sin(turn));
+                LawBlade b = Plate(plant, at, at == Vector2.zero, side, 1, ink, Rand());
                 Blades.Add(fate != null ? fate(k, b) : b);
             }
         }

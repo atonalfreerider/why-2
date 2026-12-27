@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Why.Frontier
 {
-    /// <summary>The way to a moat seen from near, for whoever leads there: a cup that is clicked, a name, a line of words, a search.</summary>
+    /// <summary>The way to a moat seen from near, for whoever leads there: its rings when they are clicked, a name, a line of words, a search.</summary>
     public static class ChainMoat
     {
         /// <summary>A pick of this kind is no thing of its own: it means the moat of the thing it carries.</summary>

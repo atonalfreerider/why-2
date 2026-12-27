@@ -8,8 +8,8 @@ namespace Why.Frontier
 {
     /// <summary>
     /// The work that is not drawn. In every year the Tree shows only the trades somebody counted, and one leaf stands for the same part
-    /// of all that was made; so the rest of that year's work stands behind it as a wood in the dusk: 8 to 16 dark cut crowns, flat,
-    /// round or narrow and tall, each on one thick stem that forks once, without names, that together have as many leaves as are
+    /// of all that was made; so the rest of that year's work stands behind it as a wood in the dusk: 8 to 16 crowns, broad to narrow,
+    /// each a bare forked stem that holds up a few dark plates, without names, that together have as many billions as are
     /// missing, by the same law of size as the crowns of the Tree (<see cref="ChainTreeLaw.Pad"/>). One name in it says how much that
     /// is. In 1900 it is a small wood, in 2015 a large one, and the Tree never looks as if the economy had shrunk. One mesh, drawn by
     /// Why/ChWoodland. Main thread after <see cref="Prepare"/>.
@@ -27,10 +27,13 @@ namespace Why.Frontier
         const float Largest = 1.3f;
 
         /// <summary>
-        /// The three kinds of tree: flat, round, and narrow and tall. Half their breadth and height for a crown of the same leaves,
-        /// whose product is about the same for all three; and where their stem forks, as a part of the way from the ground to the crown.
+        /// The three kinds of tree: broad, middling and narrow. Half their breadth and height for a crown of the same size, whose
+        /// product is about the same for all three; and where their stem forks, as a part of the way from the ground to the crown.
         /// </summary>
-        static readonly float[] Broader = { 1.60f, 1.08f, 0.66f }, Higher = { 0.66f, 1.00f, 1.55f }, Forks = { 0.50f, 0.40f, 0.28f };
+        static readonly float[] Broader = { 1.55f, 1.20f, 0.95f }, Higher = { 0.70f, 0.90f, 1.10f }, Forks = { 0.52f, 0.44f, 0.34f };
+
+        /// <summary>For how many plates the shell of each kind is laid out; only some of them are there.</summary>
+        static readonly int[] Plates = { 42, 30, 20 };
 
         /// <summary>
         /// Which kind each place has. It follows from the place alone, so that a tree is the same tree in every year; the first eight
@@ -225,7 +228,7 @@ namespace Why.Frontier
             if (hooked || !(FrontierMode.Words[(int)Mode.Why] is ModeWords words)) return;
             hooked = true;
             Func<string> light = words.Light;
-            words.Light = () => Pointed ? "The dark wood: the trades not drawn here, leaf for leaf" : light?.Invoke();
+            words.Light = () => Pointed ? "The dark wood: the trades not drawn here, plate for plate" : light?.Invoke();
         }
 
         /// <summary>Another year: each crown goes from where it is this moment to what it has then.</summary>
@@ -373,56 +376,7 @@ namespace Why.Frontier
             }
         }
 
-        // ---- the mesh: every crown a few cut bodies on one stem that forks once, each vertex told which crown it is of
-
-        /// <summary>
-        /// One body of a crown: how many sides it has; its rings from the top down, each how high and how wide in parts of its half
-        /// height and breadth; how high its point stands below. Few and large faces.
-        /// </summary>
-        struct Body
-        {
-            public Vector3 Middle, Half;
-            public int Sides;
-            public Vector2[] Rings;
-            public float Under;
-        }
-
-        /// <summary>
-        /// The bodies of a crown of one kind, in a crown that reaches about 1 to every side and up: a flat one is a broad shallow cap with
-        /// a smaller one below its side, a round one a ball of few faces, a tall one a spindle.
-        /// </summary>
-        static Body[] Bodies(int kind, float side)
-        {
-            if (kind == 0)
-            {
-                Vector2[] cap = { new Vector2(0.62f, 0.62f), new Vector2(-0.22f, 1.00f) };
-                return new[]
-                {
-                    new Body { Middle = new Vector3(side * -0.04f, 0.14f, 0), Half = new Vector3(0.96f, 0.90f, 0.86f), Sides = 7, Rings = cap, Under = -0.62f },
-                    new Body { Middle = new Vector3(side * 0.50f, -0.52f, -0.20f), Half = new Vector3(0.52f, 0.58f, 0.50f), Sides = 6, Rings = cap, Under = -0.56f }
-                };
-            }
-
-            if (kind == 1)
-            {
-                Vector2[] ball = { new Vector2(0.64f, 0.72f), new Vector2(0.00f, 1.00f), new Vector2(-0.62f, 0.72f) };
-                return new[]
-                {
-                    new Body { Middle = new Vector3(side * -0.12f, 0.12f, 0), Half = new Vector3(0.88f, 0.88f, 0.80f), Sides = 7, Rings = ball, Under = -0.94f },
-                    new Body { Middle = new Vector3(side * 0.66f, -0.38f, -0.24f), Half = new Vector3(0.52f, 0.54f, 0.48f), Sides = 6, Rings = ball, Under = -0.94f }
-                };
-            }
-
-            // as a cypress: broadest low down, drawn out to a point at the top
-            return new[]
-            {
-                new Body
-                {
-                    Middle = new Vector3(0, 0, 0), Half = new Vector3(1.0f, 1.0f, 0.9f), Sides = 6, Under = -1.0f,
-                    Rings = new[] { new Vector2(0.46f, 0.46f), new Vector2(-0.10f, 0.86f), new Vector2(-0.58f, 1.00f), new Vector2(-0.88f, 0.66f) }
-                }
-            };
-        }
+        // ---- the mesh: every crown a bare forked stem with a few dark plates, each vertex told which crown it is of
 
         Mesh Cut()
         {
@@ -440,91 +394,49 @@ namespace Why.Frontier
                 side2.Add(c);
             }
 
-            // which tier a face is of: as many of each as the drawn work has
-            int Tier() => U() is float t && t < works.x ? 0 : t < works.x + works.y ? 1 : 2;
+            // the tiers lie in a crown as they do in those of the Tree: what one knows in the middle, then life, matter at the rim
+            int Tier(float rank) => rank < works.z ? 2 : rank < works.z + works.y ? 1 : 0;
 
             for (int crown = 0; crown < Crowns; crown++)
             {
-                float turned = U();
-                float aside = crown % 2 == 0 ? -1 : 1;
-                foreach (Body body in Bodies(Kind[crown], aside))
+                int kind = Kind[crown], many = Plates[kind];
+                ChainPad pad = new ChainPad(900 + crown, many, false);
+                float spread = ChainPad.Reach * Mathf.Sqrt(many);
+                for (int j = 0; j < many; j++)
                 {
-                    // a point on top, the rings, a point below
-                    int round = body.Sides, rings = body.Rings.Length;
-                    Vector3 middle = body.Middle, half = body.Half;
-                    List<Vector3> v = new List<Vector3> { middle + new Vector3((U() - 0.5f) * 0.24f * half.x, half.y, 0) };
-                    for (int r = 0; r < rings; r++)
+                    float rank = (j + 0.5f) / many;
+                    // only a few are there: the further out, the more are missing, so that the forks under them are seen
+                    if (U() < 0.34f + 0.50f * rank) continue;
+                    Vector2 cell = pad.Cell[j];
+                    float up = Mathf.Repeat(cell.y / 0.8660254f + 0.1f, 1) < 0.25f ? 1 : -1, own = U();
+                    // no two lie quite alike: it was built, not turned on a wheel
+                    Vector3 lift = new Vector3(0, 0.14f * (U() - 0.5f), 0);
+                    float lean = 0.5f * (U() - 0.5f);
+                    Vector3[] at = new Vector3[3];
+                    for (int k = 0; k < 3; k++)
                     {
-                        for (int i = 0; i < round; i++)
-                        {
-                            float a = 2 * Mathf.PI * (i + 0.5f * (r % 2) + turned + 0.22f * (U() - 0.5f)) / round, jag = 0.90f + 0.20f * U();
-                            float wide = body.Rings[r].y * jag;
-                            v.Add(middle + new Vector3(half.x * wide * Mathf.Cos(a), half.y * (body.Rings[r].x + 0.12f * (U() - 0.5f)), half.z * wide * Mathf.Sin(a)));
-                        }
+                        float angle = 0.5f * Mathf.PI + 2 * Mathf.PI * k / 3;
+                        at[k] = ChainPad.Dish((cell + 0.57735f * 0.88f * up * new Vector2(Mathf.Cos(angle), Mathf.Sin(angle))) / spread)
+                                + lift + new Vector3(0, lean * 0.12f * Mathf.Cos(angle), 0);
                     }
 
-                    v.Add(middle + new Vector3(0, body.Under * half.y, 0));
-                    List<int> face = new List<int>();
-                    int Ring(int r, int i) => 1 + r * round + (i % round + round) % round;
-                    for (int i = 0; i < round; i++)
-                    {
-                        face.AddRange(new[] { 0, Ring(0, i + 1), Ring(0, i) });
-                        for (int r = 0; r < rings - 1; r++)
-                        {
-                            // every second ring is turned by half a step, one way or the other
-                            int shift = r % 2 == 0 ? 0 : 1;
-                            face.AddRange(new[] { Ring(r, i), Ring(r, i + 1), Ring(r + 1, i + shift) });
-                            face.AddRange(new[] { Ring(r, i + 1 - shift), Ring(r + 1, i + 1), Ring(r + 1, i) });
-                        }
-
-                        face.AddRange(new[] { v.Count - 1, Ring(rings - 1, i), Ring(rings - 1, i + 1) });
-                    }
-
-                    // each face looks out, and knows where the one beyond each side looks
-                    int faces = face.Count / 3;
-                    Vector3[] looks = new Vector3[faces];
-                    Vector3 heart = middle + new Vector3(0, 0.05f * half.y, 0);
-                    Dictionary<(int, int), (int one, int two)> meet = new Dictionary<(int, int), (int, int)>();
-                    (int, int) Side(int f, int k)
-                    {
-                        int p = face[3 * f + (k + 1) % 3], q = face[3 * f + (k + 2) % 3];
-                        return p < q ? (p, q) : (q, p);
-                    }
-
-                    for (int f = 0; f < faces; f++)
-                    {
-                        Vector3 a = v[face[3 * f]], b = v[face[3 * f + 1]], c = v[face[3 * f + 2]], n = Vector3.Cross(b - a, c - a).normalized;
-                        looks[f] = Vector3.Dot(n, (a + b + c) / 3 - heart) < 0 ? -n : n;
-                        for (int k = 0; k < 3; k++) meet[Side(f, k)] = meet.TryGetValue(Side(f, k), out (int one, int two) m) ? (m.one, f) : (f, f);
-                    }
-
-                    for (int f = 0; f < faces; f++)
-                    {
-                        Vector4[] beyond = new Vector4[3];
-                        for (int k = 0; k < 3; k++)
-                        {
-                            (int one, int two) = meet[Side(f, k)];
-                            Vector3 n = looks[one == f ? two : one];
-                            beyond[k] = new Vector4(n.x, n.y, n.z, 0);
-                        }
-
-                        float own = U();
-                        beyond[0].w = Tier();
-                        for (int k = 0; k < 3; k++) Corner(v[face[3 * f + k]], crown, 0, own, k, beyond[0], beyond[1], beyond[2]);
-                    }
+                    Vector3 n = Vector3.Cross(at[1] - at[0], at[2] - at[0]).normalized;
+                    Vector4 look = n.y < 0 ? -n : n;
+                    look.w = Tier(rank);
+                    for (int k = 0; k < 3; k++) Corner(at[k], crown, 0, own, k, look, look, look);
                 }
 
-                // the stem: one trunk from the ground to a fork, and there two limbs into the crown. A vertex says which place of that way
-                // it is (0 the foot, 1 the fork, 2 the end of a limb), and where round the stem it stands; the shader puts it there
-                void Piece(Vector2 into, int lower, int sides, float thin0, float thin1)
+                // the stem: one trunk from the ground to a fork, and from there the limbs of the crown, to the shell. A vertex says which
+                // place of that way it is (0 the foot, 1 the fork, 2 the end of a limb), and where round the stem it stands
+                void Piece(Vector3 into, int lower, int sides, float thin0, float thin1)
                 {
                     float twist = U();
                     for (int i = 0; i < sides; i++)
                     {
-                        float a = 2 * Mathf.PI * (i + twist) / sides, b = 2 * Mathf.PI * (i + 1 + twist) / sides, own = U(), tier = Tier();
+                        float a = 2 * Mathf.PI * (i + twist) / sides, b = 2 * Mathf.PI * (i + 1 + twist) / sides, own = U();
                         Vector3 p = new Vector3(Mathf.Cos(a) * thin0, lower, Mathf.Sin(a) * thin0), q = new Vector3(Mathf.Cos(b) * thin0, lower, Mathf.Sin(b) * thin0);
                         Vector3 r = new Vector3(Mathf.Cos(a) * thin1, lower + 1, Mathf.Sin(a) * thin1), s = new Vector3(Mathf.Cos(b) * thin1, lower + 1, Mathf.Sin(b) * thin1);
-                        Vector4 rest = new Vector4(into.x, into.y, 0, tier);
+                        Vector4 rest = new Vector4(into.x, into.y, into.z, Tier(0.5f));
                         // only the long edges are lit, softly: where a face begins and ends along the stem
                         Corner(p, crown, 1, own, 0, rest, default, default);
                         Corner(q, crown, 1, own, 1, rest, default, default);
@@ -535,13 +447,10 @@ namespace Why.Frontier
                     }
                 }
 
-                // where the two limbs end in the crown, in parts of its half breadth and height: the second goes into the body at the side
-                (Vector2 up0, Vector2 out0) = Kind[crown] == 0 ? (new Vector2(-0.46f * aside, 0.06f), new Vector2(0.56f * aside, -0.50f))
-                    : Kind[crown] == 1 ? (new Vector2(-0.40f * aside, 0.14f), new Vector2(0.68f * aside, -0.40f))
-                    : (new Vector2(-0.30f, -0.46f), new Vector2(0.22f, 0.02f));
-                Piece(Vector2.zero, 0, 5, 1.00f, 0.74f);
-                Piece(up0, 1, 5, 0.64f, 0.24f);
-                Piece(out0, 1, 5, 0.58f, 0.22f);
+                Piece(Vector3.zero, 0, 5, 1.00f, 0.74f);
+                foreach (ChainPad.Limb limb in pad.Limbs)
+                    if (limb.On.w <= 0.5f) Piece(limb.To, 1, 4, 0.55f * limb.Share + 0.16f, 0.14f);
+                    else Piece(limb.To, 1, 3, 0.22f, 0.10f);
             }
 
             Mesh cut = new Mesh { name = "Chain woodland", indexFormat = IndexFormat.UInt32 };

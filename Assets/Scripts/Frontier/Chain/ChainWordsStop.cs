@@ -35,7 +35,7 @@ namespace Why.Frontier
             if (ChainState.Shock == null) return null;
             ChainNet net = ChainState.Net;
             // in a past year it is the same part of all that was made then
-            return $"A fallen leaf is ${(net.Today ? "1 billion" : Count(1e9 * net.Moments[net.Now].gdp / net.Moments[net.Moments.Count - 1].gdp))} a year that no longer comes";
+            return $"A lost plate is ${(net.Today ? "1 billion" : Count(1e9 * net.Moments[net.Now].gdp / net.Moments[net.Moments.Count - 1].gdp))} a year that no longer comes";
         }
 
         /// <summary>What the rings of steel are, where one asks for power and sees the most of them; else null.</summary>
@@ -616,7 +616,7 @@ namespace Why.Frontier
                 return;
             }
 
-            Add(0, who + $" Those {They} paid lose leaves at once.");
+            Add(0, who + $" Those {They} paid lose plates at once.");
             ChainNet.Node most = Below[0];
             if (shock.LeftAfter(most.Index, ChainShock.Months) - shock.LeftAfter(most.Index, 1) > 0.05f) Add(3, $"Those {They} paid find other buyers, slowly.");
         }

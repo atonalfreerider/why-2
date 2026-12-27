@@ -393,9 +393,20 @@ namespace Why.Frontier
             labels.SetText(s, " ");
         }
 
+        /// <summary>Whether a place is seen on the face. No name lies there: turned to the front by hand, what stands behind the head would.</summary>
+        static bool OnFace(Vector3 stage)
+        {
+            PersonCast cast = PersonCast.Now;
+            if (cast?.Two[0].Self == null) return false;
+            PersonHead head = cast.Two[0].Body;
+            Vector2 p = PersonRoot.Seen(stage), top = PersonRoot.Seen(head.Top), chin = PersonRoot.Seen(head.Chin);
+            float high = chin.y - top.y, middle = 0.5f * (top.x + PersonRoot.Seen(head.Eyes).x);
+            return p.y > top.y + 0.1f * high && p.y < chin.y && Mathf.Abs(p.x - middle) < 0.36f * high;
+        }
+
         void Put(LabelSpec s, bool on, string text, Vector3 stage, Vector2 off)
         {
-            on &= !string.IsNullOrEmpty(text);
+            on &= !string.IsNullOrEmpty(text) && !OnFace(stage);
             Vector3 at = PersonRoot.Stage.TransformPoint(stage);
             if (s.Hidden == on)
             {

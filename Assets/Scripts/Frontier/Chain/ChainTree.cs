@@ -32,6 +32,10 @@ namespace Why.Frontier
 
         public override IEnumerable<string> RequiredTexts => new[] { ChainPlaces.Path };
 
+        static readonly string[] needs = { ChainNet.SharedKey };
+
+        public override string[] Needs => needs;
+
         public override void Prepare(GraphContext ctx)
         {
             net = ctx.Shared<ChainNet>(ChainNet.SharedKey);

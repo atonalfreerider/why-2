@@ -16,6 +16,7 @@ namespace Why.Frontier
     public sealed class FrontierOwnersLayer : GraphLayer
     {
         public override int Order => 60;
+        public override string[] Needs => FrontierLand.Alone;
 
         public override IEnumerable<string> RequiredTexts => new[] { FrontierSky.Path };
 

@@ -39,7 +39,7 @@ In a worktree everything works as in the main folder; `look.py build` uses one s
 ## 3. How this code is made
 
 - **Everything is built at runtime.** The scenes are nearly empty. A `GraphLayer` draws, a `GraphModule` does the rest; both are found by reflection, so a new class is enough.
-- **`Order` decides the tier** (`Order / 10`). `Prepare` runs on worker threads: no Unity objects there. `Upload` runs on the main thread while the next tier prepares: it may read only what its own or lower tiers have prepared.
+- **`Order` decides the tier** (`Order / 10`). `Prepare` runs on worker threads: no Unity objects there. `Upload` runs on the main thread while higher tiers prepare: it may read only what its own or lower tiers have prepared. A layer with `Needs` begins as soon as those keys are shared, and may read nothing else.
   `look.py race` finds breaches.
 - **Data space and warp**: positions are (u, y, rho); the shader bends them, `GraphWarp.ToWorld` does the same on the CPU. Never keep world positions over a change of view.
 - **Data come from `Assets/Resources/Data`**, written by `Tools/`. Never type a number of the world into C#. The order in which data are built is in [FRONTIER.md](../FRONTIER.md) and [CHAIN.md](../CHAIN.md); after a change of `chain.json` run the Editor menu

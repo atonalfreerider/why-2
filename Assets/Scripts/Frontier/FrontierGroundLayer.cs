@@ -13,6 +13,7 @@ namespace Why.Frontier
     public sealed class FrontierGroundLayer : GraphLayer
     {
         public override int Order => 40;
+        public override string[] Needs => Nothing;
 
         public override IEnumerable<string> RequiredTexts => new[] { FrontierLand.LandPath, FrontierLand.WorldPath, PowerShares.Path, FrontierTiers.Path };
         public override IEnumerable<string> RequiredBytes => new[] { FrontierLand.FieldPath };
@@ -107,8 +108,8 @@ namespace Why.Frontier
         public override void Prepare(GraphContext ctx)
         {
             land = FrontierLand.Load(ctx.Text(FrontierLand.LandPath), ctx.Text(FrontierLand.WorldPath), ctx.Text(PowerShares.Path), ctx.Bytes(FrontierLand.FieldPath));
-            ctx.Share(FrontierLand.SharedKey, land);
             tiers = FrontierTiers.Load(ctx.Text(FrontierTiers.Path), land);
+            ctx.Share(FrontierLand.SharedKey, land);        // last: who needs the land begins now, and reads the tiers too
             BuildFar();
         }
 

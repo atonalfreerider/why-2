@@ -24,6 +24,9 @@ namespace Why.Frontier
     public sealed class FrontierLand
     {
         public const string SharedKey = "frontier.land";
+
+        /// <summary>What a layer <see cref="GraphLayer.Needs"/> that reads nothing of others but the land, and with it the tiers of its people.</summary>
+        public static readonly string[] Alone = { SharedKey };
         public const string LandPath = "Data/frontier/land", WorldPath = "Data/frontier/world", FieldPath = "Data/frontier/ground";
 
         /// <summary>Ranks a wealth curve covers: from everyone (0) to the richest of a billion (9).</summary>

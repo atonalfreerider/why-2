@@ -18,6 +18,7 @@ namespace Why.Laws
     {
         /// <summary>After the river, whose stage this stands on, and after "Next year".</summary>
         public override int Order => 58;
+        public override string[] Needs => Nothing;
 
         public override IEnumerable<string> RequiredTexts => new[] { ClockBook.Path };
 

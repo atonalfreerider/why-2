@@ -4,9 +4,9 @@
     python3 Tools/look/look.py race [--project DIR]          (about a minute; prints only what is new)
     python3 Tools/look/race/race.py --project DIR --accept   writes today's list to known.txt, after somebody has looked at every new line
 
-While the app loads, the layers of one tier run Upload on the main thread and at the same time the next tier runs Prepare on worker threads (GraphRoot.LoadGraph).
-So an Upload may only read what its own tier or a lower one has prepared, and nothing static may be written on one side and used on the other. The compiler does not
-see that, and a run shows it only now and then. Race.cs follows the calls of every layer through the code and lists what both sides touch.
+While the app loads, the layers of one tier run Upload on the main thread and at the same time higher tiers run Prepare on worker threads (GraphRoot.Start).
+So an Upload may only read what its own tier or a lower one has prepared, and nothing static may be written on one side and used on the other. A layer that names what it
+needs (GraphLayer.Needs) begins as soon as that stands, so its Prepare may read nothing else that is shared. The compiler does not see that, and a run shows it only now and then. Race.cs follows the calls of every layer through the code and lists what both sides touch.
 
 It follows names, not values, so most lines are harmless (both scenes' layers in one list, fields behind a lock, a cache that is written once). known.txt holds the 86 that
 stood there on 22 December 2026, when the app had loaded some hundred times without a fault; they were taken over as they were, not each of them was looked at. A line that is

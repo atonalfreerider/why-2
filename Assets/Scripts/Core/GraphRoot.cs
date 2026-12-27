@@ -1,6 +1,5 @@
 using System;
 using System.Collections;
-using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
@@ -98,6 +97,7 @@ namespace Why
             GraphScene.Set(scene);
             Anchors.Clear();
             Highlighter.Reset();
+            Humans.HumansLod.Publish(0, "");        // what one line stands for is said anew by the layers of this scene, if at all
             GraphWarp.Set(WarpState.Polar);
             QualitySettings.vSyncCount = 1;
             Application.targetFrameRate = -1;
@@ -156,7 +156,7 @@ namespace Why
             Stopwatch sw = Stopwatch.StartNew();
 
             // 1. text assets (main thread)
-            LoadStatus = "Reading data";
+            LoadStatus = "Reading";
             HashSet<string> paths = new HashSet<string>();
             foreach (GraphLayer layer in layers)
             {
@@ -191,49 +191,39 @@ namespace Why
 
             double read = sw.Elapsed.TotalSeconds;
             LoadProgress = 0.1f;
-            yield return null;
 
-            // 2. prepare layers concurrently on worker threads in dependency tiers: everything below Order 30
-            // (axis, matter, life, the human world model) is independent; above that, each ten is a tier. A tier that stands
-            // ready goes to the graphics card while the next one prepares, a few milliseconds a frame
-            int uploaded = 0, ready = 0;
-            foreach (IGrouping<int, GraphLayer> group in layers.GroupBy(l => l.Order < 30 ? 0 : l.Order / 10).OrderBy(g => g.Key))
+            // 2. prepare the layers on worker threads. One that says what it needs starts as soon as that stands; any other waits for
+            // all of the tens below its own (below Order 30, axis, matter, life and the human world, none waits). A ten that stands
+            // ready goes to the graphics card meanwhile, for a share of every frame
+            LoadStatus = "Working out the paths";
+            int uploaded = 0, count = layers.Count;
+            work = new Work[count];
+            Context.OnShared = () => Begin(sw);
+            Begin(sw);
+            while (true)
             {
-                LoadStatus = "Building " + string.Join(", ", group.Select(l => l.GetType().Name));
-                double from = sw.Elapsed.TotalSeconds;
-                ConcurrentDictionary<GraphLayer, double> took = new ConcurrentDictionary<GraphLayer, double>();
-                List<(GraphLayer layer, Task task)> tasks = group.Select(l => (l, Task.Run(() =>
+                int done = 0, open = int.MaxValue;
+                for (int i = 0; i < count; i++)
                 {
-                    double start = sw.Elapsed.TotalSeconds;
-                    l.Prepare(Context);
-                    took[l] = sw.Elapsed.TotalSeconds - start;
-                }))).ToList();
-                while (tasks.Any(t => !t.task.IsCompleted))
-                {
-                    uploaded = UploadSome(uploaded, ready);
-                    yield return null;
+                    if (work[i].Done) done++;
+                    else open = Mathf.Min(open, Ten(layers[i]));
                 }
 
-                ready += tasks.Count;
-                tiers.Add($"tier {group.Key} {sw.Elapsed.TotalSeconds - from:0.00} s ({string.Join(", ", took.OrderByDescending(t => t.Value).Take(4).Select(t => $"{t.Key.GetType().Name} {1000 * t.Value:0}"))})");
-
-                foreach ((GraphLayer layer, Task task) in tasks)
-                {
-                    if (task.IsFaulted)
-                    {
-                        Debug.LogError($"[Why] {layer.GetType().Name}.Prepare failed: {task.Exception?.GetBaseException()}");
-                    }
-                }
-
-                LoadProgress = Mathf.Min(0.85f, LoadProgress + 0.7f / Mathf.Max(1, layers.Count));
+                if (done == count) break;
+                uploaded = UploadSome(uploaded, layers.TakeWhile(l => Ten(l) < open).Count());
+                LoadProgress = 0.1f + 0.85f * (done + uploaded) / (2 * count);
+                yield return null;
             }
+
+            Context.OnShared = null;
 
             // 3. upload what is left (main thread)
             double prepared = sw.Elapsed.TotalSeconds;
-            while (uploaded < layers.Count)
+            LoadStatus = "Drawing";
+            while (uploaded < count)
             {
-                LoadStatus = "Uploading " + layers[uploaded].GetType().Name;
-                uploaded = UploadSome(uploaded, layers.Count);
+                uploaded = UploadSome(uploaded, count);
+                LoadProgress = 0.1f + 0.85f * (count + uploaded) / (2 * count);
                 yield return null;
             }
 
@@ -244,7 +234,9 @@ namespace Why
             Debug.Log($"[Why] graph loaded in {LoadSeconds:0.00} s ({layers.Count} layers, {Anchors.All().Count} anchors)");
             Debug.Log($"[Why] loading: read after {read:0.00} s, prepared after {prepared:0.00} s, {uploadMs / 1000:0.00} s of uploads; the longest: " +
                       string.Join(", ", uploads.OrderByDescending(u => u.ms).Take(24).Select(u => $"{u.name} {u.ms:0}")));
-            Debug.Log("[Why] preparing: " + string.Join("; ", tiers));
+            Debug.Log("[Why] preparing: " + string.Join(", ", Enumerable.Range(0, count).OrderByDescending(i => work[i].To - work[i].From).Take(24)
+                .Select(i => $"{layers[i].GetType().Name} {1000 * (work[i].To - work[i].From):0} from {work[i].From:0.00}")));
+            work = null;
 
             Labels.MarkDirty();
             foreach (GraphModule m in modules)
@@ -262,19 +254,74 @@ namespace Why
             }
             Loaded?.Invoke();
             // the first view was chosen before the layers stood: tell them now
-            if (CurrentPreset != null) foreach (GraphLayer layer in layers) layer.OnFocus(CurrentPreset);
+            if (CurrentPreset != null) foreach (GraphLayer layer in layers.Except(broken)) layer.OnFocus(CurrentPreset);
         }
 
-        /// <summary>Main-thread time a frame of the loading gives to uploads (ms); a layer that takes longer has a frame of its own.</summary>
-        const double UploadMs = 8;
+        /// <summary>
+        /// Layers that failed while they were built, for want of a data file, say. They stay dark, and the rest goes on: one that throws
+        /// in every frame would stop all that come after it, and the keys.
+        /// </summary>
+        readonly HashSet<GraphLayer> broken = new HashSet<GraphLayer>();
+
+        /// <summary>
+        /// Main-thread time a frame of the loading gives to uploads (ms); a layer that takes longer has a frame of its own. Before the
+        /// eyes stands a still card with a thin bar, so it may be long, except in a headset, where the card has to follow the head.
+        /// </summary>
+        double UploadMs => Rig.XrOrigin != null ? 8 : 40;
 
         /// <summary>How long each layer's Upload took, for the line in the log.</summary>
         readonly List<(string name, double ms)> uploads = new List<(string name, double ms)>();
 
-        /// <summary>How long each tier of Prepare took and what in it took longest, for the log.</summary>
-        readonly List<string> tiers = new List<string>();
-
         double uploadMs;
+
+        /// <summary>A layer's Prepare: whether it has begun, whether it is done, and when (seconds of the loading).</summary>
+        struct Work
+        {
+            public bool Begun;
+            public volatile bool Done;
+            public double From, To;
+        }
+
+        /// <summary>One for each of the layers, while they are prepared.</summary>
+        Work[] work;
+
+        static int Ten(GraphLayer l) => l.Order < 30 ? 0 : l.Order / 10;
+
+        /// <summary>Starts every layer that waits for nothing any more. Called at first, and on any thread when something new stands.</summary>
+        void Begin(Stopwatch sw)
+        {
+            Work[] all = work;
+            if (all == null) return;
+            lock (all)
+            {
+                int open = int.MaxValue;
+                for (int i = 0; i < all.Length; i++) if (!all[i].Done) open = Mathf.Min(open, Ten(layers[i]));
+                for (int i = 0; i < all.Length; i++)
+                {
+                    GraphLayer layer = layers[i];
+                    if (all[i].Begun || Ten(layer) > open && !(layer.Needs is string[] keys && keys.All(Context.Has))) continue;
+                    int at = i;
+                    all[i].Begun = true;
+                    Task.Run(() =>
+                    {
+                        all[at].From = sw.Elapsed.TotalSeconds;
+                        try
+                        {
+                            layer.Prepare(Context);
+                        }
+                        catch (Exception e)
+                        {
+                            lock (broken) broken.Add(layer);
+                            Debug.LogError($"[Why] {layer.GetType().Name}.Prepare failed: {e}");
+                        }
+
+                        all[at].To = sw.Elapsed.TotalSeconds;
+                        all[at].Done = true;
+                        Begin(sw);
+                    });
+                }
+            }
+        }
 
         /// <summary>
         /// Uploads prepared layers in their order, from <paramref name="next"/> up to <paramref name="end"/>, for one frame's share of
@@ -293,6 +340,7 @@ namespace Why
                 }
                 catch (Exception e)
                 {
+                    lock (broken) broken.Add(layer);
                     Debug.LogError($"[Why] {layer.GetType().Name}.Upload failed: {e}");
                 }
 
@@ -319,13 +367,16 @@ namespace Why
                 foreach (GraphLayer layer in layers)
                 {
                     long t0 = Stopwatch.GetTimestamp();
-                    layer.Tick(Context, Rig);
+                    if (!broken.Contains(layer)) layer.Tick(Context, Rig);
                     LayerClock.AddLayer(layer.GetType().Name, Stopwatch.GetTimestamp() - t0);
                 }
             }
             else if (IsLoaded)
             {
-                foreach (GraphLayer layer in layers) layer.Tick(Context, Rig);
+                foreach (GraphLayer layer in layers)
+                {
+                    if (!broken.Contains(layer)) layer.Tick(Context, Rig);
+                }
             }
 
             LayerClock.EndFrame();
@@ -376,7 +427,7 @@ namespace Why
             {
                 GraphWarp.AnimateTo(CurrentPreset.Warp(), ReframeSeconds);
                 Rig.FlyTo(CurrentPreset.Pose(), ReframeSeconds);
-                foreach (GraphLayer layer in layers) layer.OnFocus(CurrentPreset);
+                foreach (GraphLayer layer in layers.Except(broken)) layer.OnFocus(CurrentPreset);
             }
 
             OrientationChanged?.Invoke();
@@ -487,7 +538,7 @@ namespace Why
             GraphWarp.AnimateTo(preset.Warp(), seconds);
             Rig.Leaving = false;
             Rig.FlyTo(preset.Pose(), seconds);
-            foreach (GraphLayer layer in layers) layer.OnFocus(preset);
+            foreach (GraphLayer layer in layers.Except(broken)) layer.OnFocus(preset);
             FocusChanged?.Invoke(preset);
         }
 

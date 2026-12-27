@@ -31,6 +31,7 @@ namespace Why.Frontier
 
         /// <summary>After the river, whose stage this stands on.</summary>
         public override int Order => 57;
+        public override string[] Needs => Nothing;
 
         public override IEnumerable<string> RequiredTexts => new[] { Path };
 

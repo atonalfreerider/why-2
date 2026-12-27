@@ -14,6 +14,7 @@ namespace Why.Frontier
     {
         /// <summary>After the future's lens has said how loose the ground is.</summary>
         public override int Order => 63;
+        public override string[] Needs => FrontierLand.Alone;
 
         /// <summary>Distances from the coast the chances are kept for, from so far inside to so far outside (at the 2025 size).</summary>
         const int Steps = 128;

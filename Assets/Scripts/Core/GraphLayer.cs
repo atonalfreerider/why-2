@@ -34,10 +34,22 @@ namespace Why
         /// <summary>Content of a binary Resources path requested through <see cref="GraphLayer.RequiredBytes"/>.</summary>
         public byte[] Bytes(string resourcePath) => Shared<byte[]>("bytes:" + resourcePath);
 
-        /// <summary>Publish data for other layers (e.g. world population) - thread safe.</summary>
+        /// <summary>
+        /// Publish data for other layers (e.g. world population) - thread safe. Share it when it is whole: a layer that
+        /// <see cref="GraphLayer.Needs"/> it starts at once.
+        /// </summary>
         public void Share(string key, object value)
         {
             lock (gate) shared[key] = value;
+            OnShared?.Invoke();
+        }
+
+        /// <summary>Called on the thread that shares, when something new stands (while the layers are prepared).</summary>
+        internal System.Action OnShared;
+
+        public bool Has(string key)
+        {
+            lock (gate) return shared.ContainsKey(key);
         }
 
         public T Shared<T>(string key) where T : class
@@ -63,6 +75,15 @@ namespace Why
 
         /// <summary>Resources paths (without extension) of binary assets (.bytes) this layer needs.</summary>
         public virtual IEnumerable<string> RequiredBytes => System.Array.Empty<string>();
+
+        /// <summary>
+        /// Everything of other layers that <see cref="Prepare"/> reads, by the keys it is shared under: the layer then starts as soon as
+        /// that stands. Null, as here, lets it wait until all layers of the tens below its own are done.
+        /// </summary>
+        public virtual string[] Needs => null;
+
+        /// <summary>For a layer whose <see cref="Prepare"/> reads nothing of others.</summary>
+        protected static readonly string[] Nothing = System.Array.Empty<string>();
 
         /// <summary>Worker thread: parse, lay out, and fill mesh builders. Register anchors and labels.</summary>
         public abstract void Prepare(GraphContext ctx);

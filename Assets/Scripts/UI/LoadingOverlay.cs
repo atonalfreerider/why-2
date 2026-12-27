@@ -1,5 +1,3 @@
-using System.Globalization;
-using System.Text.RegularExpressions;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -7,8 +5,8 @@ using UnityEngine.UI;
 namespace Why.UI
 {
     /// <summary>
-    /// Full-screen title card shown while the graph builds: "WHY", a subtitle, a thin progress bar and the
-    /// loader's status. When loading completes it shows the build time, fades out and disables itself.
+    /// Full-screen title card shown while the graph builds: "WHY", a subtitle, a thin progress bar and what the loader is at.
+    /// When loading completes it fades out and disables itself.
     /// </summary>
     [GraphScenes(GraphScene.Why, GraphScene.Economy, GraphScene.Personal)]
     public sealed class LoadingOverlay : GraphModule
@@ -21,19 +19,12 @@ namespace Why.UI
         /// <summary>Width of the title card and its lines; narrower on a portrait canvas (500 units wide) to fit it.</summary>
         const float CardWidth = 640f;
 
-        const float HoldSeconds = 0.55f;
-        const float FadeSeconds = 0.8f;
+        /// <summary>The full bar stands for a moment, and the picture behind it has time for its first frames.</summary>
+        const float HoldSeconds = 0.25f;
+        const float FadeSeconds = 0.6f;
 
         /// <summary>Longest step the animations take per frame, so a long frame cannot skip the fade.</summary>
         const float MaxStep = 1f / 30f;
-
-        /// <summary>
-        /// Layer class names in the loader status ("CivBandsLayer", "HumanWorldLoader") read as words
-        /// ("civ bands", "human world").
-        /// </summary>
-        static readonly Regex LayerName = new Regex(@"\b([A-Z][A-Za-z]*?)(?:Layer|Loader)\b");
-
-        static readonly Regex CamelHump = new Regex("(?<=[a-z])(?=[A-Z])");
 
         GraphRoot root;
         Canvas canvas;
@@ -60,7 +51,7 @@ namespace Why.UI
             // the hold starts on the next frame: this runs at the end of the (long) upload frame
             loaded = true;
             group.blocksRaycasts = false;
-            status.text = "built in " + root.LoadSeconds.ToString("0.0", CultureInfo.InvariantCulture) + " s";
+            status.text = "";
         }
 
         void Build()
@@ -147,20 +138,11 @@ namespace Why.UI
             enabled = false;
         }
 
-        /// <summary>Show the loader's status in words, re-formatting only when it changes.</summary>
+        /// <summary>Shows what the loader is at, touching the words only when they change.</summary>
         void FollowLoaderStatus()
         {
-            string raw = root.LoadStatus;
-            if (raw == loaderStatus) return;
-            loaderStatus = raw;
-            status.text = Pretty(raw);
-        }
-
-        /// <summary>"Building LifeLayer, HumanWorldLoader" -> "Building life, human world".</summary>
-        static string Pretty(string raw)
-        {
-            if (string.IsNullOrEmpty(raw)) return "";
-            return LayerName.Replace(raw, m => CamelHump.Replace(m.Groups[1].Value, " ").ToLowerInvariant());
+            if (root.LoadStatus == loaderStatus) return;
+            status.text = loaderStatus = root.LoadStatus;
         }
     }
 }

@@ -328,6 +328,7 @@ namespace Why.Frontier
     public sealed class FrontierPowerLayer : GraphLayer
     {
         public override int Order => 62;
+        public override string[] Needs => FrontierLand.Alone;
 
         public override IEnumerable<string> RequiredTexts => new[] { PowerFacts.Path };
 

@@ -349,6 +349,8 @@ Get the land with `ctx.Shared<FrontierLand>(FrontierLand.SharedKey)`.
 
 **Order.** `Prepare` runs on worker threads in tiers: everything below 30 together, and above that each ten is one tier (30 to 39, 40
 to 49, …). A layer that reads what another shares must stand in a later ten. What two layers of the same ten both touch needs a lock.
+One that reads nothing of others but the land says so, `Needs => FrontierLand.Alone`, and begins the moment the land stands, instead of
+waiting for all lower tens. Files that need nothing of the land are read beside it (`FrontierReading`).
 A layer whose `RequiredTexts` are missing is simply not there, and the rest works without it.
 
 **The sea is a dark mirror** of what is on the screen (`GraphRoot.Mirror`, URP's screen-space reflections, on `Why/FrSea`). It costs a

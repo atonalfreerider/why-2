@@ -17,6 +17,7 @@ namespace Why.Frontier
     public sealed class FrontierCompaniesLayer : GraphLayer
     {
         public override int Order => 62;
+        public override string[] Needs => FrontierLand.Alone;
 
         public const string Kind = "company";
         const string DataPath = "Data/frontier/companies";

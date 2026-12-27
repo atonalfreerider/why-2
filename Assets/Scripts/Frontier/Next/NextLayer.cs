@@ -16,6 +16,9 @@ namespace Why.Frontier
     public sealed class NextLayer : GraphLayer
     {
         public override int Order => 56;
+        static readonly string[] needs = { FrontierLand.SharedKey, NextBook.ReadKey };
+
+        public override string[] Needs => needs;
 
         public override IEnumerable<string> RequiredTexts => new[] { NextBook.Path };
 
@@ -99,9 +102,9 @@ namespace Why.Frontier
 
         public override void Prepare(GraphContext ctx)
         {
-            string text = ctx.Text(NextBook.Path);
-            if (string.IsNullOrEmpty(text)) return;
-            book = NextBook.Load(text, ctx.Shared<FrontierLand>(FrontierLand.SharedKey));
+            object read = ctx.Shared<object>(NextBook.ReadKey);
+            if (read == null) return;
+            book = NextBook.Load(read, ctx.Shared<FrontierLand>(FrontierLand.SharedKey));
             plates = NextGpu.Plates(part > 1);
             sheet = NextGpu.Veil(Dust / part);
             small = NextStreams.Facets(part > 1);
@@ -495,7 +498,7 @@ namespace Why.Frontier
             tuftsHidden = hide;
             if (tufts == null)
             {
-                PopularCloudsLayer popular = FindFirstObjectByType<PopularCloudsLayer>();
+                PopularCloudsLayer popular = FindAnyObjectByType<PopularCloudsLayer>();
                 tufts = popular != null ? popular.GetComponentsInChildren<Renderer>(true) : System.Array.Empty<Renderer>();
             }
 

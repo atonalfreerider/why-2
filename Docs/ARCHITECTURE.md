@@ -174,13 +174,19 @@ Each layer derives from `GraphLayer` and builds in two steps so loading never bl
    No Unity object APIs here (math structs are fine).
 2. `Upload(GraphContext)` - main thread: create meshes/renderers from the builders, register labels.
 
-`GraphRoot` loads text assets on the main thread and prepares the layers on worker threads, tier by tier: everything
-below `Order` 30 together, above that each ten is a tier. While one tier prepares, the one before it is uploaded, a few
-milliseconds a frame, so the picture never stands still for long. Two rules follow:
+`GraphRoot` loads text assets on the main thread and prepares the layers on worker threads. Everything below `Order` 30
+begins at once; above that each ten is a tier, and a layer waits until all lower tiers are done. One that names what it
+reads of others (`Needs`: the keys it is shared under) waits for that alone. What lower tiers have prepared is uploaded
+meanwhile, for a share of every frame. Three rules follow:
 
-* A layer's `Prepare` may read what lower tiers have shared (`GraphContext.Shared`), never what its own tier shares.
+* A layer's `Prepare` may read what lower tiers have shared (`GraphContext.Shared`), never what its own tier shares; and
+  if it has `Needs`, only what stands there. Share a thing when it is whole: whoever needs it begins that very moment.
 * Its `Upload` may read what its own and lower tiers have prepared. What a higher tier fills is there when
   `GraphRoot.Loaded` is raised.
+* A layer whose `Prepare` or `Upload` throws stays dark and is not ticked; the rest goes on, and the log names it.
+
+`look.py race` finds breaches of the first two. The log says after every start what took how long: `[Why] loading:` and
+`[Why] preparing:`.
 
 ## View presets
 

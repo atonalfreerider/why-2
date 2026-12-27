@@ -752,7 +752,11 @@ namespace Why.Frontier
         /// <summary>A thing by its id, or by the end of it that tells it from others: then in the first river of the row that has it.</summary>
         public Strand Of(string id) => id == null ? null : strands.TryGetValue(id, out Strand s) || keys.TryGetValue(id, out s) ? s : null;
 
-        public static NextBook Load(string json, FrontierLand land)
+        /// <summary>What <see cref="Read"/> gives is shared under this key.</summary>
+        public const string ReadKey = "next.read";
+
+        /// <summary>Reads the file. It is by far the longest of the present, and nothing in it needs the land: so it is read first.</summary>
+        internal static object Read(string json)
         {
             // a field that comes in another form than it used to is left out: the rest of the book still opens
             string odd = null;
@@ -766,6 +770,12 @@ namespace Why.Frontier
                 }
             }) ?? new File();
             if (odd != null) Debug.LogWarning($"[Why] {Path}: '{odd}' is not in the form expected and was left out");
+            return f;
+        }
+
+        internal static NextBook Load(object read, FrontierLand land)
+        {
+            File f = (File)read;
             NextBook book = new NextBook { AsOf = f.asOf, OfStops = f.shockScore };
             Dictionary<string, Group> groups = new Dictionary<string, Group>(StringComparer.Ordinal);
             f.groups = Array.FindAll(f.groups ?? Array.Empty<Group>(), g => g?.id != null);

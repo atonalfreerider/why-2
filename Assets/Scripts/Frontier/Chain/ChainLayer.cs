@@ -16,6 +16,7 @@ namespace Why.Frontier
     public sealed class ChainLayer : GraphLayer
     {
         public override int Order => 50;
+        public override string[] Needs => FrontierLand.Alone;
 
         public override IEnumerable<string> RequiredTexts => new[] { ChainNet.Path, ChainNet.PastPath };
 

@@ -19,6 +19,7 @@ namespace Why.Frontier
     public sealed class FrontierFutureLayer : GraphLayer
     {
         public override int Order => 62;
+        public override string[] Needs => FrontierLand.Alone;
 
         const string CompaniesPath = "Data/frontier/companies";
 
@@ -254,21 +255,22 @@ namespace Why.Frontier
         /// <summary>1 on the line of a crest, 0 a little below it.</summary>
         float Crest(int k) => Mathf.Clamp01((land.Crest[2 * k] / 255f - 0.70f) / 0.27f);
 
-        /// <summary>Sows the grains of the whole world, a mesh for each tile.</summary>
+        /// <summary>Sows the grains of the whole world, a mesh for each tile. No tile needs another, so all are sown at once.</summary>
         void Sow()
         {
-            int n = land.Size;
-            float[] weight = new float[land.Tiles.Count * n * n], lit = new float[weight.Length];
+            int n = land.Size, tiles = land.Tiles.Count;
+            float[] weight = new float[tiles * n * n], lit = new float[weight.Length];
+            double[] of = new double[tiles];
+            System.Threading.Tasks.Parallel.For(0, tiles, i => of[i] = Weigh(i, weight, lit, i * n * n, false));
             double total = 0;
-            for (int t = 0; t < land.Tiles.Count; t++) total += Weigh(t, weight, lit, t * n * n, false);
-            farGrains = new Grain[land.Tiles.Count][];
-            List<Vector4> at = new List<Vector4>();
-            List<Vector2> light = new List<Vector2>();
+            foreach (double w in of) total += w;
+            farGrains = new Grain[tiles][];
             float per = (float)(FarGrains * share / total);
-            foreach (FrontierLand.Tile t in land.Tiles)
+            System.Threading.Tasks.Parallel.For(0, tiles, tile =>
             {
-                at.Clear();
-                light.Clear();
+                FrontierLand.Tile t = land.Tiles[tile];
+                List<Vector4> at = new List<Vector4>();
+                List<Vector2> light = new List<Vector2>();
                 float cell = 2 * t.half / n;
                 for (int y = 0, k = t.Index * n * n; y < n; y++)
                 {
@@ -287,7 +289,7 @@ namespace Why.Frontier
 
                 Grain[] grains = farGrains[t.Index] = new Grain[3 * at.Count];
                 for (int i = 0; i < at.Count; i++) Put(grains, i, at[i], light[i].x, light[i].y);
-            }
+            });
         }
 
         /// <summary>The grains of one land seen close by, sown on a worker when the camera comes near.</summary>

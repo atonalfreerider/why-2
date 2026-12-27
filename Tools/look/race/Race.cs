@@ -30,6 +30,8 @@ static class Race
         Console.WriteLine($"layers {L.Count}, tiers {string.Join(" ", L.GroupBy(x => x.tier).OrderBy(g => g.Key).Select(g => $"{g.Key}:{g.Count()}"))}, unreadable orders {L.Count(x => x.order == int.MinValue)}");
         // the context's keys: who shares one while preparing or uploading, who reads it while uploading
         var give = new Dictionary<string, List<(string t, int tier, bool up)>>(); var take = new Dictionary<string, List<(string t, int tier)>>();
+        // a layer that says what it needs starts as soon as that stands: whatever else it reads while preparing may not be there yet
+        var asks = new Dictionary<string, List<(string t, int tier)>>(); var needs = L.Select(x => (x.t.Name, keys: Needs(x.t))).Where(x => x.keys != null).ToDictionary(x => x.Name, x => x.keys);
         foreach (var tree in comp.SyntaxTrees)
         {
             var sm = comp.GetSemanticModel(tree);
@@ -40,12 +42,14 @@ static class Race
                 foreach (var x in L)
                 {
                     if (m.Name == "Share") { if (x.pr.from.ContainsKey(own)) Put(give, key, (x.t.Name, x.tier, false)); else if (x.up.from.ContainsKey(own)) Put(give, key, (x.t.Name, x.tier, true)); }
-                    else if (x.up.from.ContainsKey(own)) Put(take, key, (x.t.Name, x.tier));
+                    else { if (x.up.from.ContainsKey(own)) Put(take, key, (x.t.Name, x.tier)); if (needs.ContainsKey(x.t.Name) && x.pr.from.ContainsKey(own)) Put(asks, key, (x.t.Name, x.tier)); }
                 }
             }
         }
         static void Put<V>(Dictionary<string, List<V>> d, string k, V v) { if (!d.TryGetValue(k, out var l)) d[k] = l = new(); if (!l.Contains(v)) l.Add(v); }
         int bad = 0; foreach (var (k, readers) in take) if (give.TryGetValue(k, out var gs)) foreach (var r in readers) foreach (var g in gs.Where(g => !g.up && g.tier > r.tier)) { bad++; Console.WriteLine($"KEY {k}: {r.t} (tier {r.tier}) reads it while uploading, {g.t} (tier {g.tier}) shares it while preparing"); }
+        foreach (var (k, readers) in asks) foreach (var r in readers) if (!needs[r.t].Contains(k) && give.TryGetValue(k, out var gs) && !gs.Any(g => g.t == r.t) && gs.Any(g => !g.up)) Console.WriteLine($"KEY {k}: {r.t} (tier {r.tier}) reads it while preparing, and does not name it in Needs");
+        Console.WriteLine($"layers that say what they need: {needs.Count}");
         Console.WriteLine($"keys shared {give.Count}, read in an upload {take.Count}, read below the tier that shares them {bad}, read but never shared: {string.Join(" ", take.Keys.Where(k => !give.ContainsKey(k)))}");
         var found = new SortedDictionary<string, (int pairs, string ex)>();
         foreach (var A in L) foreach (var B in L.Where(b => b.tier > A.tier))
@@ -93,6 +97,18 @@ static class Race
             var v = comp.GetSemanticModel(e.SyntaxTree).GetConstantValue(e); if (v.HasValue && v.Value is int i) return i; return int.MinValue;
         }
         return int.MinValue;
+    }
+    /// <summary>The keys a layer names in Needs, read from the code: a list written there, or in a static field; null when it names none.</summary>
+    static HashSet<string> Needs(INamedTypeSymbol t)
+    {
+        foreach (var b in Bases(t)) foreach (var p in b.GetMembers("Needs").OfType<IPropertySymbol>())
+        {
+            if (p.DeclaringSyntaxReferences.FirstOrDefault()?.GetSyntax() is not PropertyDeclarationSyntax s || s.ExpressionBody?.Expression is not { } e || e.ToString() == "null") return null;
+            if (comp.GetSemanticModel(e.SyntaxTree).GetSymbolInfo(e).Symbol is IFieldSymbol f && f.DeclaringSyntaxReferences.FirstOrDefault()?.GetSyntax() is VariableDeclaratorSyntax { Initializer.Value: { } v }) e = v;
+            var sm = comp.GetSemanticModel(e.SyntaxTree); var list = (e as InitializerExpressionSyntax) ?? e.DescendantNodes().OfType<InitializerExpressionSyntax>().FirstOrDefault();
+            return new HashSet<string>(list == null ? Enumerable.Empty<string>() : list.Expressions.Select(x => sm.GetConstantValue(x) is { HasValue: true } c ? c.Value.ToString() : x.ToString()));
+        }
+        return null;
     }
     static void Collect(INamespaceOrTypeSymbol n, List<INamedTypeSymbol> to) { foreach (var m in n.GetMembers()) { if (m is INamespaceSymbol ns) Collect(ns, to); else if (m is INamedTypeSymbol t) { to.Add(t); Collect(t, to); } } }
     static void Read(SyntaxTree tree)

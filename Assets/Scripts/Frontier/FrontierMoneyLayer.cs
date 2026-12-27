@@ -16,6 +16,7 @@ namespace Why.Frontier
     public sealed class FrontierMoneyLayer : GraphLayer
     {
         public override int Order => 60;
+        public override string[] Needs => FrontierLand.Alone;
 
         const string MoneyPath = "Data/frontier/money", CompaniesPath = "Data/frontier/companies";
 

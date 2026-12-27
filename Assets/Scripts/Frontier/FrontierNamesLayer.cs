@@ -14,6 +14,7 @@ namespace Why.Frontier
     public sealed class FrontierNamesLayer : GraphLayer
     {
         public override int Order => 60;
+        public override string[] Needs => FrontierLand.Alone;
 
         // ---------------------------------------------------------------- the lands
 

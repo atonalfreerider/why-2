@@ -14,6 +14,7 @@ namespace Why.Frontier
     public sealed class FrontierPeopleLayer : GraphLayer
     {
         public override int Order => 50;
+        public override string[] Needs => FrontierLand.Alone;
 
         /// <summary>The level of the mesh over all lands: 4^8 = 65,536 people a light.</summary>
         const int FarLevel = 8;

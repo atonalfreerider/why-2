@@ -22,6 +22,7 @@ namespace Why.Laws
     {
         /// <summary>After the book (LawsLayer) and after whatever else sets the camera or silences names each frame.</summary>
         public override int Order => 63;
+        public override string[] Needs => Nothing;
 
         public override IEnumerable<string> RequiredTexts => new[] { RootsData.Path };
 

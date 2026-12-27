@@ -15,6 +15,9 @@ namespace Why.Laws
         public sealed class Word
         {
             public TextMeshProUGUI Text;
+
+            /// <summary>Fades the word whole: a sign from a second font is drawn by a child of its own, which the word's alpha would miss.</summary>
+            public CanvasGroup Whole;
             public Vector2 At, Pivot, Size;
 
             /// <summary>Stands on the screen where it is said, not over a place of the picture.</summary>
@@ -56,7 +59,7 @@ namespace Why.Laws
             if (used == words.Count)
             {
                 TextMeshProUGUI made = FrontierUi.Bare(HudKit.Line(sheet, "Word", "", size, color, FontStyles.Normal, align));
-                words.Add(new Word { Text = made });
+                words.Add(new Word { Text = made, Whole = made.gameObject.AddComponent<CanvasGroup>() });
             }
 
             Word w = words[used++];
@@ -110,7 +113,8 @@ namespace Why.Laws
         }
 
         /// <summary>Each word as strong as its moment says.</summary>
-        public void Fade(float time, float show, int hot, bool covered = false)
+        /// <param name="under">Where on the screen something lies over the picture, from the lower left; nothing when it has no width.</param>
+        public void Fade(float time, float show, int hot, Rect under = default)
         {
             for (int i = 0; i < used; i++)
             {
@@ -119,10 +123,11 @@ namespace Why.Laws
                 if (time > w.Until) a = Mathf.Clamp01(1 - (time - w.Until) / 0.3f);
                 a = Mathf.Max(a, w.Floor) * w.Alpha;
                 if (hot >= 0 && w.Id >= 0 && w.Id != hot) a *= 0.45f;
-                a *= covered && w.Fixed ? 0 : show;
+                bool covered = under.width > 0 && (w.Fixed || new Rect(w.Text.rectTransform.anchoredPosition - Vector2.Scale(w.Pivot, w.Size), w.Size).Overlaps(under));
+                a *= covered ? 0 : show;
                 if (Mathf.Abs(a - w.Shown) < 0.004f && !(a <= 0 && w.Shown > 0)) continue;
                 w.Shown = a;
-                w.Text.canvasRenderer.SetAlpha(a);
+                w.Whole.alpha = a;
             }
         }
     }

@@ -64,7 +64,10 @@ namespace Why.Laws
                     plank.Move = ClockMesh.Move.Grow;
                     plank.At = begins + each * k + 0.05f * i;
                     plank.Lasts = rise;
-                    plank.From = new Vector2(0, up * 0.6f);
+                    // it rises out of its rail
+                    plank.From = new Vector2(0, up - 4);
+                    plank.Foot = ground;
+                    plank.Hidden = true;
                     // flat to the eye, or the rows above and below the middle would seem to stand off their rails
                     oneMesh.Slab(new Vector2(x, ground - up), new Vector2(x, ground), wide, plank, 4, 7);
                     ClockWords.Word said = oneWords.Say((string)r.at[k][1], tall ? 13 : 16, best ? Bright : Quietly, new Vector2(x, ground - up - 4), new Vector2(0.5f, 0),

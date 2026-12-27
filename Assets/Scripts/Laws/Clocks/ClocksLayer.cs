@@ -446,7 +446,7 @@ namespace Why.Laws
             if (tipGlass.gameObject.activeSelf != glass > 0) tipGlass.gameObject.SetActive(glass > 0);
             if (glass > 0 && tipFade.alpha != glass) tipFade.alpha = glass;
             // what is unfolded lies over the words under the picture
-            oneWords.Fade(tOne, single, hot, unfolded);
+            oneWords.Fade(tOne, single, hot, unfolded ? panelAt : default);
         }
     }
 }

@@ -456,19 +456,22 @@ def roots(have):
 
 def others():
     """Universes that could have been: how their size would have gone (a over a today), each a line that leaves the Big Bang on the far side of ours.
-    da/dt = H0 sqrt(m/a + k + L a^2), worked out in steps; the two that fall back run home the way they came."""
+    da/dt = H0 sqrt(m/a + k + L a^(-1 - 3w)), worked out in steps; the one that falls back runs home the way it came. In the last one the dark energy grows
+    as space does (w = -1.5): it pulls everything apart in a finite time, the "big rip" (Caldwell, Kamionkowski and Weinberg 2003)."""
     out = []
-    for name, m, L in (("falls back together", 3.2, 0.0), ("only just escapes", 1.0, 0.0), ("empty, runs on for ever", .02, 0.0), ("torn apart by its own space", .06, 2.6)):
+    for name, m, L, w in (("falls back together", 3.2, 0.0, -1), ("only just escapes", 1.0, 0.0, -1), ("empty, runs on for ever", .02, 0.0, -1), ("torn apart by its own space", .3, .7, -1.5)):
         k = 1 - m - L
         a, t, pts, way = 1e-3, 0.0, [], 1
         while t < 3.2 and 0 < a < 3.2 and len(pts) < 4000:
-            v = m / a + k + L * a * a
+            v = m / a + k + L * a ** (-1 - 3 * w)
             if v <= 1e-4 and way > 0:
                 way = -1
             a += way * math.sqrt(max(v, 1e-4)) * .002
             t += .002
             pts.append((t, a))
-        pick = [pts[int(round(i))] for i in np.linspace(0, len(pts) - 1, 26)]
+        flat = np.array([(1.55 * t, .62 * a) for t, a in pts])
+        run = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(flat, axis=0).T))])  # 26 points at the same distance from each other along the line
+        pick = [pts[int(np.searchsorted(run, d))] for d in np.linspace(0, run[-1], 26)]
         out.append(dict(name=name, points=[[round(.25 + 1.55 * t, 3), round(.05 + .62 * a, 3), round(-.35 - .30 * len(out), 3)] for t, a in pick]))
     return out
 

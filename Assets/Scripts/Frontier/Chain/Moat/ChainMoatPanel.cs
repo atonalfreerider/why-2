@@ -7,9 +7,9 @@ using Why.UI;
 namespace Why.Frontier
 {
     /// <summary>
-    /// What stands at the edge of the screen while a moat is seen from near: at the top what a row of scales is (<see cref="ChainWords.Before"/>)
+    /// What stands at the edge of the screen while a moat is seen from near: at the top what a ring is (<see cref="ChainWords.Before"/>)
     /// and the way back; beside those who try what trying has cost so far, and where that is known from; at the foot the two next to it in
-    /// the stream, who buys from it and what it needs, so that one cup can be held against another without going back.
+    /// the stream, who buys from it and what it needs, so that one moat can be held against another without going back.
     /// </summary>
     public sealed class ChainMoatPanel : GraphModule
     {
@@ -23,7 +23,7 @@ namespace Why.Frontier
         /// <summary>How far up the screen the words at its foot reach where it is held upright, 0 to 1: there the stems are dark.</summary>
         internal static float Reaches { get; private set; } = 0.30f;
 
-        const string Rule = "Each row of scales is a year that a rival with enough money would need.", Open = "Without a moat many others can stand just as high.";
+        const string Rule = "Each ring is a year that a rival with enough money would need.", Open = "Without a moat many others can stand just as high.";
 
         GraphRoot root;
         Canvas canvas;
@@ -136,7 +136,7 @@ namespace Why.Frontier
             tried.fontSize = upright ? 14 : 17;
             if (upright)
             {
-                // over the key to the leaves: what trying cost, and under it the two next to it
+                // over the key to the plates: what trying cost, and under it the two next to it
                 float left = HudKit.PortraitMargin, wide = all.x - 2 * left, foot = all.y - 224 - safeFoot, text = foot - 34;
                 line = FrontierUi.Balanced(tried, wide - 34);
                 HudKit.PlaceTopLeft(tried.rectTransform, left, text - line.y, line);
@@ -177,7 +177,7 @@ namespace Why.Frontier
 
             if (float.IsPositiveInfinity(x))
             {
-                Vector3 p = cam.WorldToScreenPoint(ChainRoot.ToWorld(stage.Form.Rim - Vector3.right * stage.Form.Wide));
+                Vector3 p = cam.WorldToScreenPoint(ChainRoot.ToWorld(stage.Centre - Vector3.right * MoatRings.Outer(stage.Ring)));
                 x = p.x - 200 * k;
                 y = p.y;
             }

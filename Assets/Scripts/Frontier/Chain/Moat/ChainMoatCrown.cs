@@ -15,19 +15,8 @@ namespace Why.Frontier
         readonly Mesh leaves, wood;
         ChainPad pad;
 
-        /// <summary>How many leaves it has, and where each is: as parts of its breadth, its height and its breadth again.</summary>
+        /// <summary>How many plates it has.</summary>
         public int Count { get; private set; }
-
-        public Vector3 Leaf(int j) => pad.Unit(j, Count);
-
-        /// <summary>
-        /// About how far they reach to the left (x) and to the right (y) in each of so many layers from the lowest to the highest place where
-        /// one is seen (<see cref="Over"/>), as parts of its breadth. In a layer without leaves the left is right of the right.
-        /// </summary>
-        public readonly Vector2[] Sides = new Vector2[20];
-
-        /// <summary>So far over and under its middle leaves are seen, as a part of its height: the near ones hang lower, for one looks down at them.</summary>
-        public float Over { get; private set; } = 1;
 
         /// <param name="add">Makes a mesh a part of the layer.</param>
         /// <param name="queue">Three numbers from here on: wood, then the plates two further.</param>
@@ -50,16 +39,6 @@ namespace Why.Frontier
             foreach (MeshRenderer r in drawn) r.enabled = on;
         }
 
-        /// <summary>All of it is drawn so much smaller, round a place that stays.</summary>
-        public void Place(Vector3 round, float size)
-        {
-            foreach (MeshRenderer r in drawn)
-            {
-                r.transform.localPosition = (1 - size) * round;
-                r.transform.localScale = new Vector3(size, size, size);
-            }
-        }
-
         public void Clear()
         {
             Object.Destroy(leaves);
@@ -71,20 +50,11 @@ namespace Why.Frontier
         {
             pad = ChainLeavesLayer.PadOf(net, node.Index);
             int few = ChainLeavesLayer.Few, n = Count = pad == null ? 0 : Mathf.Min(pad.At.Length, Mathf.CeilToInt((float)ChainTreeLaw.Leaves(node) / few));
-            ChainForm.Body body = ChainForm.Now.Of(node);
-            float leans = 0.15f * body.Broad / Mathf.Max(1e-4f, body.Tall);
-            Over = 1 + leans;
             ChainLeavesLayer.Corner[] corners = new ChainLeavesLayer.Corner[3 * n];
             int[] index = new int[3 * n];
             System.Random chance = new System.Random(800 + node.Index);
-            for (int l = 0; l < Sides.Length; l++) Sides[l] = new Vector2(1, -1);
             for (int j = 0; j < n; j++)
             {
-                // what is nearer is seen lower and further out
-                Vector3 at = Leaf(j);
-                ref Vector2 side = ref Sides[Mathf.Clamp((int)(0.5f * ((at.y + leans * at.z) / Over + 1) * Sides.Length), 0, Sides.Length - 1)];
-                float x = at.x / (1 + 0.15f * at.z);
-                side = new Vector2(Mathf.Min(side.x, x), Mathf.Max(side.y, x));
                 ChainLeavesLayer.Corner c = new ChainLeavesLayer.Corner { Cell = pad.Cell[j], Before = j, Chance = (float)chance.NextDouble() };
                 for (int k = 0; k < 3; k++)
                 {

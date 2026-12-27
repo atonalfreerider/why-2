@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Why.Frontier
 {
     /// <summary>
-    /// The names of those whose moat is told of on the whole tree, each with its word beside its cup, on dark ground: on the side where
+    /// The names of those whose moat is told of on the whole tree, each with its word beside its rings, on dark ground: on the side where
     /// there is room, and where all of it shines a little way off, with a hairline back. Two at the top whose names would stand together
     /// share one word. For as long as they stand here the tree's own names leave them out.
     /// </summary>
@@ -559,13 +559,13 @@ namespace Why.Frontier
             if (side == 2) return g.At[i] + new Vector3(0, 1.02f * g.Tall[i], 0);
             Vector3 middle = g.At[i];
             float wide = 0.9f * g.Reach[i], high = 0.5f * g.Tall[i];
-            bool dish = !ChainField.Now.Of(net.Nodes[i]).IsDeep;
-            if (ChainMoatLayer.FormOf(net.Nodes[i]) is MoatForm f)
+            if (ChainMoatLayer.FormOf(net.Nodes[i]) is MoatRings.Shape f)
             {
-                // a thin dish and the few leaves in it are one; at a deep cup the word stands at the cup
-                middle = dish ? Vector3.Lerp(f.Rim, middle, 0.5f) : Vector3.Lerp(f.Foot, f.Rim, 0.5f);
-                wide = dish ? Mathf.Max(f.Wide, wide) : f.Wide;
-                high = dish ? high : 0.5f * f.Deep;
+                // beside its rings, not on them
+                float outer = MoatRings.Outer(f);
+                middle = f.Middle;
+                wide = Mathf.Max(outer, wide);
+                high = Mathf.Max(high, outer * Mathf.Max(0.3f, f.Rise));
             }
 
             half = new Vector2(wide, high) * (ChainRoot.PixelsAtOne / Mathf.Max(1e-3f, cam.WorldToScreenPoint(ChainRoot.ToWorld(middle)).z) / scale);
@@ -616,7 +616,7 @@ namespace Why.Frontier
             {
                 if (!net.Nodes[i].Here || g.Reach[i] <= 0.008f) continue;
                 Body(cam, i, g.At[i], g.Reach[i], g.Tall[i]);
-                if (ChainMoatLayer.Seen(i) is MoatForm f) Body(cam, i, Vector3.Lerp(f.Foot, f.Rim, 0.55f), 0.95f * f.Wide, 0.45f * f.Deep);
+                if (ChainMoatLayer.Seen(i) is MoatRings.Shape f) Body(cam, i, f.Middle, MoatRings.Outer(f), 0.4f * MoatRings.Outer(f));
             }
 
             // two at the top that stand side by side share a word

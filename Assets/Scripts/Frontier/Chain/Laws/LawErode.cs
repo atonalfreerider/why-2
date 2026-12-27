@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Why.Frontier
 {
     /// <summary>
-    /// Gold draws rivals: NVIDIA's crown shines in its cup, and from all sides others climb toward the light. Leaf by leaf the gold
+    /// Gold draws rivals: NVIDIA's crown shines within its rings, and from all sides others climb toward the light. Leaf by leaf the gold
     /// goes over to them and turns into plain leaf: as fast as it went from others who led, most of it in the first years, and more
     /// than half of the lead is still there after ten. What becomes of NVIDIA nobody knows: so every year has its sign.
     /// </summary>
@@ -21,7 +21,7 @@ namespace Why.Frontier
 
         Vector3 works;
         Vector2 crown, small;
-        float rim, deep, radius;
+        float rim;
         Vector3[] foot, low, high, theirs;
         float[][] lead;
         string[] years, left;
@@ -43,8 +43,6 @@ namespace Why.Frontier
             int rows = moat != null ? Mathf.Clamp(Mathf.RoundToInt(moat.years), 2, 12) : 8;
             string[] kinds = moat != null && moat.kinds.Length > 0 ? moat.kinds : new[] { "leaving", "know-how" };
             float leaf = Tall ? 0.142f : 0.146f;
-            radius = Tall ? 0.56f : 0.62f;
-            deep = 0.066f * rows;
             rim = H * (Tall ? 0.51f : 0.61f);
             crown = Size(Leaves, leaf);
             theirs = new Vector3[4];
@@ -71,8 +69,8 @@ namespace Why.Frontier
                 b.Arc = Rand(0.05f, 0.16f);
                 return b;
             });
-            MoatCup(0, kinds, rows, radius, deep);
-            low[0] = high[0] = new Vector3(0, rim - deep, 0);
+            MoatRound(0, kinds, rows, MoatNeck + 0.10f * crown.y, 1.08f * crown.x, 0.034f);
+            low[0] = high[0] = new Vector3(0, rim - MoatNeck, 0);
             small = Size(30, leaf * 0.86f);
             for (int j = 1; j <= 4; j++)
             {
@@ -102,7 +100,7 @@ namespace Why.Frontier
             p.Wide = crown.x;
             p.High = crown.y;
             p.Lift = middle - high[0].y;
-            p.Flare = Carries(radius, p.R1);
+            p.Flare = 0;
             for (int j = 1; j <= 4; j++)
             {
                 ref LawPlant q = ref Plants[j];

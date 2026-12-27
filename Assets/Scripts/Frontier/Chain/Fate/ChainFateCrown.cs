@@ -7,7 +7,7 @@ namespace Why.Frontier
 {
     /// <summary>
     /// What a crown seen from near is made of, for one who looks ahead: its plates (a "leaf" in the names here), the grains they crumble into,
-    /// the ones it may still get, today's edge, the ones that are lost and its stem; and where its cup stands. All of it is measured from the
+    /// the ones it may still get, today's edge, the ones that are lost and its stem; and its limbs. All of it is measured from the
     /// middle of the crown. Any thread.
     /// </summary>
     internal sealed class ChainFateCrown
@@ -48,9 +48,6 @@ namespace Why.Frontier
         public readonly int Leaves;
         public readonly float Broad, Tall, Leaf;
 
-        /// <summary>Its cup: a row of scales for each year of its moat. It has none where there are no rows.</summary>
-        public readonly MoatForm Cup;
-
         /// <summary>Where the stem ends under the crown, and half its breadth there; where the ground is; how thick the stem is.</summary>
         public readonly float Foot, Neck, Ground, Stem;
 
@@ -62,9 +59,7 @@ namespace Why.Frontier
 
         /// <param name="radius">How large a round crown with as many leaves would be.</param>
         /// <param name="ground">How far the ground is below its middle.</param>
-        /// <param name="cup">How many rows its cup has, one a year, what they are made of and where they are worn; its place and breadth are worked out here.</param>
-        /// <param name="row">How high a row is.</param>
-        public ChainFateCrown(int seed, int leaves, float radius, float ground, MoatForm cup, float row, bool held)
+        public ChainFateCrown(int seed, int leaves, float radius, float ground, bool held)
         {
             this.seed = seed;
             Held = held;
@@ -75,22 +70,9 @@ namespace Why.Frontier
             Leaf = radius / Mathf.Sqrt(leaves);
             Ground = -ground;
             Stem = Mathf.Max((held ? 0.08f : 0.19f) * radius, held ? 0.004f : 0.0085f);
-            Cup = cup;
-            if (cup.Rows > 0)
-            {
-                // the lowest leaves hang over its rim
-                Foot = -0.18f * Tall - cup.Rows * row;
-                Cup.Foot = new Vector3(0, Foot, 0);
-                Cup.Row = row;
-                Cup.Wide = MoatForm.Broad(0.92f * Broad, cup.Rows, row);
-                Cup.Neck = Neck = Mathf.Max(0.24f * Cup.Wide, 1.12f * Stem);
-            }
-            else
-            {
-                // it divides into its twigs
-                Neck = Stem;
-                Foot = -0.50f * Tall;
-            }
+            // it divides into its limbs
+            Neck = Stem;
+            Foot = -0.50f * Tall;
         }
 
         float Next() => (float)chance.NextDouble();
@@ -212,13 +194,13 @@ namespace Why.Frontier
 
         // ---------------------------------------------------------------- the stem
 
-        /// <summary>The stem from the ground up to the cup, spread where it goes into the ground, and what goes on within the cup to the lobes of the crown.</summary>
+        /// <summary>The stem from the ground up to under the crown, spread where it goes into the ground, and its limbs from there to the shell.</summary>
         public void Stand(int fewer)
         {
             List<Corner> to = new List<Corner>();
             List<int> index = new List<int>();
-            float high = Foot - Ground, bend = Between(-0.20f, 0.20f) * Stem, phase = 6.28f * Next(), low = 0.55f * Stem + 0.012f, neck = Cup.Rows > 0 ? 0.94f * Neck : 0.10f * Stem;
-            bool bare = Cup.Rows <= 0 && !Held;
+            float high = Foot - Ground, bend = Between(-0.20f, 0.20f) * Stem, phase = 6.28f * Next(), low = 0.55f * Stem + 0.012f, neck = 0.10f * Stem;
+            bool bare = !Held;
             int toes = 5 + chance.Next(3);
             if (!Held) Tube(t => new Vector3(bend * Mathf.Sin(Mathf.PI * t), Ground - 0.012f + t * (high + 0.012f), 0.10f * Stem), (t, turn) =>
             {
@@ -227,7 +209,7 @@ namespace Why.Frontier
                 return Mathf.Lerp(Stem * (0.94f + 0.06f * Mathf.Cos(5 * t + phase)), neck, top) * (1 + spread * (0.30f + 1.05f * toe * toe * toe) + 0.05f * Mathf.Cos(2 * Mathf.PI * 3 * turn + 3 * t));
             }, fewer > 1 ? 7 : 10, 8, Stem, false, 1, to, index);
 
-            // from the bottom of the cup up to the shell; without one the stem itself divides, and the limbs begin within it, as thick together as it is
+            // the stem itself divides, and the limbs begin within it, as thick together as it is
             ChainPad pad = new ChainPad(700 + seed, Leaves, false);
             Vector3 room = new Vector3(Broad, Tall, Broad);
             for (int k = 0; k < pad.Limbs.Length; k++)

@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Why.Frontier
 {
     /// <summary>
-    /// When the ground moves, all move: a wood stands quiet, one of its trees in the deepest cup. The ground breaks open in the
+    /// When the ground moves, all move: a wood stands quiet, one of its trees within the most rings. The ground breaks open in the
     /// middle, waves run out from there, and everyone on it is thrown about. The leaves hold on for a year, as American factories did
     /// after the oil stop of 1973; then so many of a hundred fall as those lost, and grow again as long after.
     /// </summary>
@@ -61,7 +61,7 @@ namespace Why.Frontier
                     b.Ends = Mathf.Lerp(b.Lands, When(Back), Rand(0.6f, 1));
                     return b;
                 });
-                if (deep) MoatCup(i, new[] { "know-how" }, 7, 1.06f * tree.Crown.x, 0.46f);
+                if (deep) MoatRound(i, new[] { "know-how" }, 7, 0.55f * tree.Crown.y, 1.08f * tree.Crown.x, 0.032f);
             }
         }
 
@@ -91,8 +91,8 @@ namespace Why.Frontier
                 p.Shake = 0.34f * tree.Tall * shake;
                 p.Wide = tree.Crown.x;
                 p.High = tree.Crown.y;
-                p.Lift = (i == cup ? 0.46f + 0.45f * tree.Crown.y : 0.72f * tree.Crown.y);
-                p.Flare = i == cup ? Carries(1.06f * tree.Crown.x, tree.R1) : 0;
+                p.Lift = 0.72f * tree.Crown.y;
+                p.Flare = 0;
             }
 
             More = new Vector4(0.012f + 0.030f * Step(Breaks, Breaks + 0.05f, t) * (1 - Step(0.35f, 0.55f, t)), 0, 1, 0);

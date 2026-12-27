@@ -22,7 +22,7 @@ namespace Why.Frontier
         public float Slide;
 
         /// <summary>
-        /// How much broader the stem is at its top, where it carries a cup; units from one knot in its bark to the next (0: none); how far
+        /// How much broader the stem is at its top, where it carries something broad; units from one knot in its bark to the next (0: none); how far
         /// the light comes into its crown (1: no leaf stands in the shade of another, as long as it is young).
         /// </summary>
         public float Flare, Knots, Open;
@@ -489,46 +489,39 @@ namespace Why.Frontier
         }
 
         /// <summary>
-        /// The cup of a moat (Chain/Moat draws the real one; this is the stage's own): rows of scales round the foot of a crown, one row
-        /// for each year a rival would need, the strongest kind on top. The stem's top is the bottom of the cup, and widens into it
-        /// (<see cref="Carries"/>).
+        /// The rings of a moat (Chain/Moat draws the real one; this is the stage's own, of blades, so that they can fall): flat panels
+        /// lying round a crown, one ring for each year a rival would need, the strongest kind nearest. <paramref name="high"/>: how far
+        /// above the top of the stem the middle of the rings lies; <paramref name="inner"/>: where the first begins; step: from ring to ring.
         /// </summary>
-        protected void MoatCup(int plant, string[] kinds, int rows, float radius, float deep, Func<int, float, LawBlade, LawBlade> fate = null)
+        protected void MoatRound(int plant, string[] kinds, int rows, float high, float inner, float step, Func<int, float, LawBlade, LawBlade> fate = null)
         {
-            float row = deep / rows;
-            int round = Mathf.Clamp(Mathf.RoundToInt(2 * Mathf.PI * radius / (1.45f * row)), 11, 34);
-            float foot = Foot * radius;
-            float Wall(float g) => foot + (radius - foot) * Mathf.Sin(0.5f * Mathf.PI * Mathf.Pow(Mathf.Clamp01(g), 0.95f));
             float[] cum = kinds.Length == 1 ? new[] { 1f } : kinds.Length == 2 ? new[] { 0.6f, 1 } : new[] { 0.5f, 0.8f, 1 };
             for (int k = 0; k < rows; k++)
             {
-                float down = (rows - 1 - k + 0.5f) / rows;
+                float far = (k + 0.5f) / rows, radius = inner + (k + 0.5f) * step;
                 int of = 0;
-                while (of < cum.Length - 1 && down > cum[of]) of++;
+                while (of < cum.Length - 1 && far > cum[of]) of++;
                 LawInk ink = InkOf(kinds[of]);
-                float g0 = k / (float)rows, g1 = (k + 1.45f) / rows, y0 = g0 * deep, y1 = g1 * deep, r0 = Wall(g0), r1 = g1 > 1 ? radius * (1 + 0.05f * (g1 - 1) * rows) : Wall(g1);
-                Vector2 along = new Vector2(r1 - r0, y1 - y0);
-                float length = along.magnitude;
-                along /= length;
-                for (int j = 0; j < round; j++)
+                for (int j = 0; j < MoatPanels; j++)
                 {
-                    float turn = 2 * Mathf.PI * (j + 0.5f * (k % 2) + 0.12f * (Rand() - 0.5f)) / round;
-                    Vector3 side = new Vector3(Mathf.Cos(turn), 0, Mathf.Sin(turn));
+                    float turn = 2 * Mathf.PI * (j + 0.5f * (k % 2)) / MoatPanels, x = Mathf.Cos(turn), z = Mathf.Sin(turn), length = 0.68f * step;
                     LawBlade b = new LawBlade
                     {
-                        Plant = plant, At = side * (0.5f * (r0 + r1) + 0.05f * row) + Vector3.up * (0.5f * (y0 + y1)), Way = side * along.y - Vector3.up * along.x, Sun = 1, High = 0, Chance = Rand(),
-                        Is = ink, Turns = ink, When = 9, Opens = -1, Loose = 2, Lands = 3, Into = -1, Long = length * 1.04f, Shape = 1, Arc = 2 * Mathf.PI * Mathf.Max(0.5f * (r0 + r1), 0.6f * r1) / round * 1.42f / length
+                        Plant = plant, At = new Vector3(radius * x, high + radius * z * MoatTip, radius * z), Way = new Vector3(x, z * MoatTip, z).normalized, Sun = 1, High = MoatTip, Chance = Rand(),
+                        Is = ink, Turns = ink, When = 9, Opens = -1, Loose = 2, Lands = 3, Into = -1, Long = length, Shape = 5, Arc = 2 * Mathf.PI * radius / MoatPanels * 0.88f / length
                     };
                     Blades.Add(fate != null ? fate(k, turn, b) : b);
                 }
             }
         }
 
-        /// <summary>How broad a cup is at its bottom, of its rim.</summary>
-        const float Foot = 0.40f;
+        /// <summary>So many panels a ring is cut into here; and how much the rings are tipped toward who looks: level they would be lines.</summary>
+        const int MoatPanels = 16;
 
-        /// <summary>How much a stem widens that carries a cup of that breadth.</summary>
-        protected static float Carries(float radius, float r1) => Foot * radius / (0.8f * r1) - 1;
+        const float MoatTip = 0.40f;
+
+        /// <summary>How far under the rim of its crown the stem of one with a moat ends.</summary>
+        protected const float MoatNeck = 0.14f;
 
         /// <summary>Places on the ground that keep clear of each other: x and z.</summary>
         protected Vector3[] Meadow(int count, Rect where, Func<Vector3, bool> free = null)

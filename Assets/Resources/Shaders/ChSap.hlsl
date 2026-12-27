@@ -30,7 +30,6 @@ struct ChSapOf
     float goods;        // how much is seen of the goods that climb along it
     float tone;         // how bright its bark is: in the crown of the tree brighter than below
     float grown;        // how far it has grown, from who is paid up to who pays, 0 to 1
-    float sink;         // the cup of who pays reaches down so far over it: only under that it is drawn together
     float key;          // the chance its strands and drops are made from: the same for as long as it stands, also from year to year
 };
 
@@ -43,7 +42,6 @@ ChSapOf ChainSap(int i)
     o.flow = LOAD_TEXTURE2D_LOD(_ChSap, int2(i, 1), 0);
     o.hold = c.xyz; o.neck = c.w;
     o.gate = d.x; o.under = d.y; o.dry = d.zw;
-    o.sink = ChainMore((int)LOAD_TEXTURE2D_LOD(_ChLink, int2(i, 1), 0).w).x;
     o.wood = e.xyz; o.goods = e.w;
     float4 f = LOAD_TEXTURE2D_LOD(_ChSap, int2(i, 5), 0), g = LOAD_TEXTURE2D_LOD(_ChSap, int2(i, 6), 0);
     o.sap = f.xyz; o.tone = f.w;
@@ -52,7 +50,6 @@ ChSapOf ChainSap(int i)
     float4 h = LOAD_TEXTURE2D_LOD(_ChSap, int2(i, 10), 0);
     o.grown = h.x; o.root = h.y; o.key = h.w;
     o.fallen += h.z * _ChSapSince;
-    o.sink = ChainMore((int)LOAD_TEXTURE2D_LOD(_ChLink, int2(i, 1), 0).w).x;
     return o;
 }
 
@@ -115,7 +112,7 @@ float ChSpanAt(ChSapOf o, int link, float s)
 // slowly upward and only a little downward (ChainSap.Narrow); and toward the top of a limb under a thing that nobody can go round itself.
 float ChWrist(ChSapOf o, float s)
 {
-    float a = (s - o.neck) / o.low, b = max(0, o.whole - s - o.sink) / o.high;
+    float a = (s - o.neck) / o.low, b = max(0, o.whole - s) / o.high;
     return (1 - 0.78 * o.gate * (a < 0 ? lerp(0.6, 1, exp(-a * a)) : exp(-0.28 * a * a))) * (1 - 0.38 * o.under * exp(-b * b));
 }
 

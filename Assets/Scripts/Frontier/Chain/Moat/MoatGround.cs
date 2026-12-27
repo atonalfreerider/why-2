@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Why.Frontier
 {
     /// <summary>
-    /// A coarse picture of what shines on the screen just now, leaves, twigs, cups and wood, so that a name finds dark ground without
+    /// A coarse picture of what shines on the screen just now, plates, twigs, rings and wood, so that a name finds dark ground without
     /// asking the screen. All in its pixels, from the lower left corner.
     /// </summary>
     sealed class MoatGround
@@ -14,6 +14,9 @@ namespace Why.Frontier
 
         /// <summary>Of the places stored along a limb every so many-th is enough.</summary>
         const int Skip = 2;
+
+        /// <summary>So many places of a ring stand for all of it.</summary>
+        const int Round = 32;
 
         float[] light = Array.Empty<float>();
         double[] sums = Array.Empty<double>();
@@ -84,12 +87,15 @@ namespace Why.Frontier
                     Fill(x - open, foot.y + t * high, x + open, foot.y + t * high, 0.5f * much);
                 }
 
-                if (ChainMoatLayer.Seen(i) is not MoatForm f) continue;
-                Vector3 low = On(f.Foot), rim = On(f.Rim);
-                for (float t = 0; low.z > 0 && t <= 1; t += cell / Mathf.Max(cell, rim.y - low.y))
+                if (ChainMoatLayer.Seen(i) is not MoatRings.Shape f) continue;
+                // round its crown lie the rings of its moat
+                for (int ring = 0; ring < MoatRings.Rings(f.Years); ring += 2)
                 {
-                    float x = Mathf.Lerp(low.x, rim.x, t), open = f.Wall(t) * low.z;
-                    Fill(x - open, Mathf.Lerp(low.y, rim.y, t), x + open, Mathf.Lerp(low.y, rim.y, t), 1);
+                    for (int k = 0; k < Round; k++)
+                    {
+                        Vector3 p = On(MoatRings.Place(f, ring, k * 2 * Mathf.PI / Round));
+                        if (p.z > 0) Fill(p.x - 0.5f * cell, p.y - 0.5f * cell, p.x + 0.5f * cell, p.y + 0.5f * cell, much);
+                    }
                 }
             }
 

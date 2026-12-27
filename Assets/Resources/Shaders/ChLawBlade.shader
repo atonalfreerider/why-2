@@ -60,7 +60,8 @@ Shader "Why/ChLawBlade"
                 if (d.w > 0) there *= 1 - smoothstep(d.w, d.w + 0.05, t);
                 float s = d.y > 1.5 ? 0 : saturate((t - d.y) / max(d.z - d.y, 1e-3));
                 // a leaf of a heap lies on the others until it goes
-                bool scale = shape == 1, thorn = shape == 2, coin = shape == 3, rests = shape == 4, flies = e.w > -0.5;
+                // a panel of a moat's ring stands where it is put, as a scale does
+                bool panel = shape == 5, scale = shape == 1 || panel, thorn = shape == 2, coin = shape == 3, rests = shape == 4, flies = e.w > -0.5;
                 if (rests) shape = 0;
                 float3 at = coin ? a.xyz : Home(p, a.xyz, scale), to = at, ahead = 0;
                 float light = p.light, dry = p.dry, size = f.x * (scale ? 1 : p.leaf);
@@ -105,7 +106,14 @@ Shader "Why/ChLawBlade"
                 float air = s > 0 ? (1 - smoothstep(0.90, 1, s)) * smoothstep(0, 0.08, s) : 0, lies = s > 0 && !flies ? smoothstep(0.88, 1, s) : rests ? max(1 - smoothstep(0, 0.12, s), smoothstep(0.88, 1, s)) : 0;
                 float3 eye = normalize(TransformWorldToObject(_WorldSpaceCameraPos) - at), look, along, across;
                 float wind = ChWind(at), turn = ChSway(luck.x, floor(4 + 5 * luck.y)) * wind, high = f.w;
-                if (scale)
+                if (panel)
+                {
+                    // flat, its length outward in the plane of its ring, which is tipped by as much as f.w says
+                    look = normalize(float3(0, 1, -high));
+                    along = way;
+                    across = normalize(cross(look, along));
+                }
+                else if (scale)
                 {
                     // up along the wall of the cup, which runs nearly level at its foot
                     look = way;
@@ -153,14 +161,15 @@ Shader "Why/ChLawBlade"
                 float broad = scale ? f.z : thorn ? 0.155 : coin ? 1 : 0.866;
                 float3 q = at + along * (u * half_) + across * (w * broad * (scale ? size * 0.5 : half_));
                 // a plate is flat; a scale is bent round
-                if (scale) q += look * (-0.07 * w * w * broad * size);
+                if (scale && !panel) q += look * (-0.07 * w * w * broad * size);
                 if (thorn) q += across * (0.07 * (1 - u * u) * half_ * (luck.x < 0.5 ? -1 : 1));
                 o.positionCS = ChainClip(q, px);
                 o.at = float4(u, w, luck.x, half_ * px);
 
                 // the light
                 float own = frac(c.w * 13.7), day;
-                if (scale) day = 0.10 + 1.15 * pow(max(0, dot(look, CH_LAMP)), 1.4) + 0.42 * pow(max(0, 1 - abs(dot(look, eye))), 3);
+                if (panel) day = 0.40 + 0.30 * abs(dot(look, CH_LAMP));
+                else if (scale) day = 0.10 + 1.15 * pow(max(0, dot(look, CH_LAMP)), 1.4) + 0.42 * pow(max(0, 1 - abs(dot(look, eye))), 3);
                 else day = ChLight(way, lerp(b.w, 0.9, p.open), lerp(high, 0.3, p.open));
                 float falls = abs(dot(look, CH_LAMP));
                 day = lerp(lerp(day, 0.34 + 0.30 * falls, air), 0.10 + 0.66 * falls * falls, lies) * (0.72 + 0.56 * own);
@@ -211,6 +220,14 @@ Shader "Why/ChLawBlade"
                     float deep = smoothstep(-0.75, 0.70, u + 0.20 * mirror.y), off = max(0, min(up, 1.5 * (1 - mirror.y)));
                     tone = (0.62 + 0.45 * lerp(0.5, fibre, smoothstep(9, 20, px))) * (0.08 + 0.92 * deep) * (1 - 0.62 * v * v) + 1.05 * deep * exp(-off / max(0.10, 1.7 / px)) + 0.18 * deep * exp(-v * v * 60);
                     tone *= 1 + 0.40 * i.colour.a * v;
+                }
+                else if (shape > 4.5)
+                {
+                    // a panel: one tone, a fine light on its edges where there is room for it
+                    float broad = i.shine.w;
+                    float2 from = float2(1 - abs(u), 1 - abs(v)) / max(fwidth(i.at.xy), 1e-5);
+                    d = min(1 - abs(u), (1 - abs(v)) * broad);
+                    tone = 0.74 + 0.9 * (1 - smoothstep(0.4, 1.6, min(from.x, from.y))) * smoothstep(2.0, 5.0, px);
                 }
                 else if (shape > 2.5)
                 {

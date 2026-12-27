@@ -335,7 +335,7 @@ Shader "Why/ChShift"
                 o.own = float2(Gauss(b.y, b.z), 2 * b.x - 1);
                 float since = T - (passes ? 0.6 + 0.115 * abs(n.at.x - side * hand.z) : of.w);
                 o.r = clamp(1.75 * foot.w, 0.05, max(0.05, 0.5 * n.reach)) * (1 + 0.8 * exp(-1.8 * max(0, since)));
-                o.neck = foot.xyz - float3(0, ChainMore((int)(of.x + 0.5)).x + 0.2 * o.r, 0);
+                o.neck = foot.xyz - float3(0, 0.2 * o.r, 0);
                 o.lane = (floor(3 * a.w) - 1) * clamp(0.42 * o.r, 0.026, 0.036) + 0.006 * o.own.x;
                 o.before = o.sinks ? (b.x < 0.5 ? -1 : 1) : lerp(-0.85, 0.55, b.x);
                 float reach = max(n.reach, 0.075), to = o.sinks ? 4.6 * o.r : 1.15 * reach + 0.12;

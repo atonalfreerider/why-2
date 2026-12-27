@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Why.Frontier
 {
     /// <summary>
-    /// Where all can do it, the price falls to the cost: a medicine with one maker, a cup full of gold that the law keeps closed. The
+    /// Where all can do it, the price falls to the cost: a medicine with one maker, a crown full of gold within the rings of its licence. The
     /// patent ends, six others come up beside it, and with each of them so much of the gold falls as the price did.
     /// </summary>
     sealed class CompetePlay : LawPlay
@@ -19,7 +19,7 @@ namespace Why.Frontier
         public override string Light => "One plate of gold is one dollar of a price of $100";
 
         static readonly Vector3 made = new Vector3(0.12f, 0.70f, 0.18f);
-        float rim, radius;
+        float rim;
         Vector2 crown;
         Vector3[] foot, top;
         float[][] price;
@@ -29,8 +29,7 @@ namespace Why.Frontier
         protected override void Build()
         {
             price = Law.curve ?? new[] { new[] { 0f, 1f }, new[] { 6f, 0.05f } };
-            float leaf = Tall ? 0.150f : 0.146f, deep = Tall ? 0.62f : 0.54f;
-            radius = Tall ? 0.52f : 0.50f;
+            float leaf = Tall ? 0.150f : 0.146f, lower = Tall ? 0.62f : 0.54f;
             rim = H * (Tall ? 0.50f : 0.60f);
             crown = Size(Leaves, leaf);
             PlantCount = 1 + Copies;
@@ -45,7 +44,7 @@ namespace Why.Frontier
                 b.To = Heap(0, -0.02f, Tall ? 0.80f : 1.05f, 0.24f);
                 return b;
             });
-            MoatCup(0, new[] { "licence" }, 9, radius, deep, (row, turn, b) =>
+            MoatRound(0, new[] { "licence" }, 9, MoatNeck + 0.10f * crown.y, 1.08f * crown.x, 0.036f, (row, turn, b) =>
             {
                 b.Loose = Opens + 0.05f * Mathf.Repeat(turn / 6.2832f + 0.25f, 1) + 0.006f * (8 - row) + Rand(0, 0.02f);
                 b.Lands = b.Loose + Rand(0.08f, 0.12f);
@@ -56,12 +55,12 @@ namespace Why.Frontier
             foot = new Vector3[PlantCount];
             top = new Vector3[PlantCount];
             foot[0] = Vector3.zero;
-            top[0] = new Vector3(0, rim - deep, 0);
+            top[0] = new Vector3(0, rim - MoatNeck, 0);
             float[] aside = Tall ? new[] { -0.44f, 0.46f, -0.80f, 0.82f, -1.13f, 1.14f } : new[] { -0.62f, 0.66f, -1.12f, 1.16f, -1.62f, 1.66f };
             for (int k = 1; k <= Copies; k++)
             {
                 foot[k] = new Vector3(aside[k - 1], 0, Rand(-0.06f, 0.14f));
-                top[k] = foot[k] + new Vector3(Rand(-0.05f, 0.05f), (rim - deep) * Rand(0.86f, 1.06f), 0);
+                top[k] = foot[k] + new Vector3(Rand(-0.05f, 0.05f), (rim - lower) * Rand(0.86f, 1.06f), 0);
                 LawInk ink = k == 2 ? LawInk.Mind : k == 5 ? LawInk.Matter : LawInk.Life;
                 // hardly more than the bare wood: what is left to live on
                 Vector3[] ends = Bare(k, 5);
@@ -95,7 +94,7 @@ namespace Why.Frontier
             p.Wide = crown.x;
             p.High = crown.y;
             p.Lift = middle - top[0].y;
-            p.Flare = Carries(radius, p.R1) * (1 - Step(Opens, Opens + 0.08f, t));
+            p.Flare = 0;
             for (int k = 1; k <= Copies; k++)
             {
                 float grown = Step(Comes(k) - Grows, Comes(k), t);

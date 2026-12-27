@@ -45,7 +45,7 @@ const holds = (tests, s) => {
     k === "steady" ? s.steady >= x : k === "steadyBelow" ? s.steady < x : k === "built" ? s.built === x : false)) return false;
   return true;
 };
-const WAYS = ["search", "help", "circle", "product", "stipend"];
+const WAYS = ["search", "help", "circle", "product", "stipend", "meet"];
 
 /** The rows of a plan, made ready for quick reading: the first row whose conditions hold is what one does in a month. */
 const ready = plan => plan.rows.map(r => ({ tests: Object.entries(r.when ?? {}), share: WAYS.map(k => r.hours?.[k] ?? 0), quit: r.quit, least: r.least ?? 0, ships: r.ships ?? 1, spends: r.spends ?? 0 }));
@@ -84,7 +84,10 @@ export function life(set, plan, n, months, seed, rows = ready(plan)) {
     for (let i = 0; i < WAYS.length; i++) { h[i] = i === 0 && job ? 0 : row.share[i]; if (h[i] > 0) { open++; sum += h[i]; } }
     const usable = Math.max(0, hours - open * P.perWay);                             // each open way costs hours before anything is done on it
     for (let i = 0; i < WAYS.length; i++) h[i] = sum ? usable * h[i] / sum : 0;
-    const [search, help, circle, product, other] = h;
+    const [search, help, circle, product, other, meet] = h;
+
+    // going among people: some of them know afterwards what one does and can be asked; this is where influence begins
+    if (meet) { const met = meet * (Y.help.meets ?? 0); warm += met; doors += met; }
 
     if (search) {
       const rate = Y.job.offers * Math.pow(search / (20 * WEEKS), 0.7) * (bad ? W.slumpAsks : 1);
@@ -102,7 +105,8 @@ export function life(set, plan, n, months, seed, rows = ready(plan)) {
       due = due.filter(o => o.hours > 0);
       if (help) {
         asking = work * Y.help.asksPerHour;
-        const near = Math.min(asking, warm), far = asking - near; warm -= near;
+        const near = Math.min(asking, warm); let far = asking - near; warm -= near;
+        if (Y.help.meets) { const met = far / Y.help.asksPerHour * Y.help.meets; warm += met; doors += met; far = 0; }   // when all who know one are asked: meet new ones, not cold mails
         const n1 = d.poisson((near * yesWarm + far * yesCold) * (bad ? W.slumpAsks : 1));
         for (let i = 0; i < n1; i++) { const size = Y.help.size * Math.exp(Y.help.sizeSpread * d.normal()) * price; due.push({ size, hours: size / Y.help.rate }); }
       }
@@ -151,8 +155,16 @@ export function life(set, plan, n, months, seed, rows = ready(plan)) {
 
 export const at = (sorted, p) => sorted.length ? sorted[Math.min(sorted.length - 1, Math.max(0, Math.round(p * (sorted.length - 1))))] : NaN;
 
-/** All lives under one plan, summed up. */
+/** The same bare numbers with some of them multiplied: {"ways.job.hours": 0.6} is a job of three days. */
+export function times(set, by) {
+  const copy = structuredClone(set);
+  for (const [path, x] of Object.entries(by)) { let o = copy; const p = path.split("."); for (const k of p.slice(0, -1)) o = o[k]; if (typeof o[p.at(-1)] !== "number") throw new Error("no such number: " + path); o[p.at(-1)] *= x; }
+  return copy;
+}
+
+/** All lives under one plan, summed up. A plan may carry `times`: what is different in it from what all plans share. */
 export function walk(set, plan, { lives = 2000, months = 60, seed = 3 } = {}) {
+  if (plan.times) set = times(set, plan.times);
   const free = new Float64Array(months), cols = Array.from({ length: months }, () => []), nets = Array.from({ length: months }, () => []), known = Array.from({ length: months }, () => []);
   const first = [], left = [], end = [], ends = [], from = {}, rows = ready(plan); let back = 0, lean = 0;
   for (let n = 0; n < lives; n++) {

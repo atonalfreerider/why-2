@@ -1,7 +1,10 @@
 // node Tools/personal/test.mjs     does the engine do what it says?
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { compare, decides, dice, kept, learnt, life, plain, robust, walk } from "./paths.mjs";
+import { decides, dice, kept, learnt, life, plain, robust, times, walk } from "./paths.mjs";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 
 const file = JSON.parse(readFileSync(new URL("./sample.json", import.meta.url)));
 const set = (path, v, f = file) => { const c = structuredClone(f); let o = c; const p = path.split("."); for (const k of p.slice(0, -1)) o = o[k]; o[p.at(-1)] = { ...o[p.at(-1)], v }; return c; };
@@ -22,6 +25,17 @@ const tests = {
   "scattering costs": () => { const f = set("person.perWay", 0); assert(go(f, "scattered").end[2] >= go(file, "scattered").end[2]); },
   "what decides is sorted and moves something": () => { const [d] = decides(file, "help", [x => x.free[23]], { lives: 300 }); assert(d.length > 20); assert(d[0].moves >= d.at(-1).moves); assert(d[0].moves > 0.05); },
   "drawing the unsure numbers anew gives shares that add up to one": () => { const [r] = robust(file, [x => x.free[23]], { worlds: 20, lives: 40 }); assert(Math.abs(Object.values(r).reduce((a, x) => a + x.wins, 0) - 1) < 1e-9); },
+  "who meets nobody new runs out of people to ask": () => { const late = m => { const s = plain(set("ways.help.meets", m)); s.ways.help.yesCold = 0; let a = 0; for (let n = 0; n < 400; n++) a += life(s, { rows: [{ hours: { help: 1 } }] }, n, 60, 3).net.slice(48).reduce((p, q) => p + q, 0) / 400; return a - 12 * s.person.income; }; assert(late(0) < 3000, late(0)); assert(late(0.2) > 15000, late(0.2)); },
+  "helping firms full time ends where the counts put it: at most 20 in 100 take in 100,000 dollars a year": () => {
+    const s = plain(file); s.world.tax = [[1e12, 0]]; s.person.income = 0; s.person.hours = 35; const y = [];
+    for (let n = 0; n < 1500; n++) y.push(life(s, { rows: [{ hours: { help: 1 } }] }, n, 36, 3).net.slice(24).reduce((p, q) => p + q, 0));
+    y.sort((a, b) => a - b); const high = y.filter(x => x >= 1e5).length / y.length; assert(high > 0.06 && high < 0.2, high); assert(y[750] > 25000 && y[750] < 75000, y[750]); },
+  "going among people makes one known": () => { const s = plain(file), f = h => walk(s, { rows: [{ hours: h }] }, { lives: 300 }).known[59]; assert(f({ product: .5, meet: .5 }) > f({ product: 1 }) + 300); },
+  "times changes only what it names": () => { const s = plain(file), t = times(s, { "ways.job.pay": 0.5 }); assert.equal(t.ways.job.pay, s.ways.job.pay / 2); t.ways.job.pay = s.ways.job.pay; assert.deepEqual(t, s); assert.throws(() => times(s, { "ways.job.nothing": 2 })); },
+  "a plan may carry its own times": () => { const s = plain(file); assert(walk(s, { ...s.plans.job, times: { "ways.job.pay": 0.5 } }, { lives: 600 }).from.job < 0.6 * walk(s, s.plans.job, { lives: 600 }).from.job); },
+  "the register scores what came and names what is due": () => {
+    const f = mkdtempSync(tmpdir() + "/register-") + "/r.json"; writeFileSync(f, JSON.stringify({ written: "2026-01-01", questions: [{ id: "a", q: "A", by: "2026-02-01", chance: 0.8, came: true }, { id: "b", q: "B", by: "2026-02-01", chance: 0.4, came: false }, { id: "c", q: "C", by: "2026-03-01", chance: 0.5, came: null }, { id: "d", q: "D", by: "2027-01-01", chance: null, came: null }] }));
+    const out = execFileSync("node", [new URL("./register.mjs", import.meta.url).pathname, f, "2026-06-01"], { encoding: "utf8" }); assert(out.includes("2 scored, 1 due, 1 open"), out); assert(out.includes("Mean squared miss 0.100"), out); },
   "one's own count moves the usual share, slowly at first": () => { const a = learnt(0.06, 20, 0, 0).mean, b = learnt(0.06, 20, 20, 0).mean, c = learnt(0.06, 20, 20, 5).mean; assert(Math.abs(a - 0.06) < 1e-9); assert(b < a && b > 0.02); assert(c > 0.12); },
 };
 let bad = 0;

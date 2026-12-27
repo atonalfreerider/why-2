@@ -1,0 +1,22 @@
+# One person's next sixty months
+
+What the laws and the public counts of this project say for one person: which ways are open, what each brings in thousands of lived-through lives, what decides, what a narrow place is worth.
+
+```
+node Tools/personal/page.mjs Tools/personal/sample.json /tmp/alex.html     one file in, one page out; works offline
+node Tools/personal/try.mjs [FILE.json]                                    the plans as numbers
+node Tools/personal/register.mjs FILE.json                                 one's own forecasts: what is due, how good they were
+node Tools/personal/test.mjs                                               19 tests
+```
+
+**A file about a real person belongs into `LocalPersonal/`**, which git ignores, and is never sent to a model or a server. `sample.json` is about Alex Mercer, who does not exist.
+
+| Part | What it does |
+| --- | --- |
+| `paths.mjs` | the engine: one life month by month (slumps, illness, asking, offers, orders, launches, products, moving out and having to go back), `walk` for many lives, `decides` for which number matters most, `robust` for which plan holds when all unsure numbers are drawn anew, `learnt` for how one's own count moves the usual share |
+| `sample.json` | the form of a file: `person`, `world`, `ways`, `plans`, `page`. Each number says whether it is counted, told or judged, and its range |
+| `page.mjs` | the page: plans, floor and ceiling, what decides, narrow places, what they are worth, circles, next steps, register, own tally, laws, weak points. Each part shows only if the file has it |
+
+The counted numbers come from [what became of those who tried](../laws/ways/README.md). Two were set so that lives come out as others' did: how far products lie apart (17 of 100 above 1,000 dollars a month, 5 above 10,000) and how many new people one meets in an hour (at most 20 of 100 who help firms full time take in 100,000 dollars a year). `test.mjs` holds the engine to both.
+
+**What it cannot do.** It knows nothing of joy, family or meaning; it leaves out shares, houses and coins; nobody has counted how many of those who know one say yes. It is no advice on investments, law or health.

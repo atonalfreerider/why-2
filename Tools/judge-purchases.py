@@ -16,7 +16,8 @@ import os
 import subprocess
 import sys
 import tempfile
-from concurrent.futures import ThreadPoolExecutor
+
+import jev
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SPENDING = os.path.join(ROOT, "Assets", "Resources", "Data", "economy", "spending.json")
@@ -116,12 +117,7 @@ def main():
         jobs = [j for j in jobs if j[1] in pick] or jobs[:6]
         out_path = os.path.join(tempfile.gettempdir(), "purchase-judgments-sample.json")
     print(f"{len(jobs)} items x {len(QUESTIONS)} questions", flush=True)
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        results = list(pool.map(judge, jobs))
-    failed = [j[1] for j, r in zip(jobs, results) if r is None]
-    if failed:
-        print("failed: " + ", ".join(failed), file=sys.stderr)
-        sys.exit(1)
+    results = jev.ask_whole(judge, jobs, 6, lambda j: j[1], lambda j: [j[3], QUESTIONS], out_path)
     items, model, tokens = {}, None, 0
     for (cat, iid, name, _), answer in zip(jobs, results):
         model = answer.get("model", model)

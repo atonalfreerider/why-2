@@ -7,7 +7,6 @@ or, where nearly every trade needs the same (power, water, a phone line, a bank)
   python3 Tools/frontier/judge_needs.py [--chain=FILE] [--dry]     asks what was not asked yet, writes Tools/frontier/needs-judged.json, prints the list
 """
 import json, os, sys, time
-from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path[:0] = [HERE, os.path.join(ROOT, "Tools")]
 OUT = os.path.join(HERE, "needs-judged.json"); DATA = os.path.join(ROOT, "Assets", "Resources", "Data", "frontier", "chain.json")
@@ -43,14 +42,15 @@ def main():
         for k, s in enumerate(some): q[f"own{k}"], q[f"stops{k}"] = own(s), stops(s)
         for wait in (2, 6, 15, None):
             try: a = jev.call_jev({"buyer": {"name": b["name"], "what_it_does": b["does"]}}, q); break
-            except RuntimeError as e:
-                if wait is None: print("not answered:", b["id"], e); return {}
+            except RuntimeError:
+                if wait is None: raise
                 time.sleep(wait)
         return {f"{s['id']}>{b['id']}": [round(a[f"own{k}"]["noul"], 3), round(a[f"stops{k}"]["score"], 3)] for k, s in enumerate(some)}
 
-    with ThreadPoolExecutor(16) as pool:
-        for r in pool.map(ask, todo): done.update(r)
+    failed = []
+    for r in jev.ask_each(ask, todo, 16, lambda j: f"{j[0]['id']} ({len(j[1])} suppliers from {j[1][0]['id']} on)", failed): done.update(r)
     json.dump(done, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
+    jev.stop_if_failed(failed, len(todo), OUT)
     name = {n["id"]: n for n in N}
     found = sorted(((o * s, k, o, s) for k, (o, s) in done.items() if o >= .7 and s >= 1.8), reverse=True)
     for w, k, o, s in found:

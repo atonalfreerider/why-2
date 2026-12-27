@@ -5,7 +5,6 @@ keep can be set against judgments that did not know it. One plain question at a 
   python3 Tools/frontier/judge_web.py [FILE]     judges what is not judged yet, writes Tools/frontier/web-judged.json
 """
 import json, os, sys
-from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path[:0] = [HERE, os.path.join(ROOT, "Tools")]
 from zones import NAMES
@@ -109,9 +108,10 @@ def main():
         def one(t):
             k, state, ask = t; a = jev.call(state, ask)["answers"]
             return k, {q: round(float(a[q]["score"]) if v["type"] == "score" else noul(a[q]), 3) for q, v in ask.items()}
-        with ThreadPoolExecutor(8) as pool:
-            for k, v in pool.map(one, todo): done.setdefault(k, {}).update(v)
+        failed = []
+        for k, v in jev.ask_each(one, todo, 8, lambda t: f"{t[0]} ({', '.join(t[2])})", failed): done.setdefault(k, {}).update(v)
         json.dump(done, open(OUT, "w", encoding="utf-8"), indent=0, ensure_ascii=False, sort_keys=True)
+        jev.stop_if_failed(failed, len(todo), OUT)
     print(len(todo), "asked now,", len(done), "things in all")
 
 

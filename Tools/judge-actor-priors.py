@@ -15,7 +15,6 @@ Generates Jev (TypeSafe System One) structured judgments for the Individual Acto
 Reads credentials via Tools/jev.py (never printed or stored). The Unity scene reads the output JSON
 locally and never calls the API at runtime.
 """
-import concurrent.futures
 import datetime
 import json
 import os
@@ -299,14 +298,12 @@ def main():
     archetypes_out = []
     results = {}
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
-        futs = [ex.submit(run_job, k, item, qs) for k, item, qs in jobs]
-        for fut in concurrent.futures.as_completed(futs):
-            k, iid, resp = fut.result()
-            results[(k, iid)] = resp["answers"]
-            model_name = resp.get("model") or model_name
-            usage = resp.get("usage") or {}
-            total_tokens += int(usage.get("total_tokens", 0) or (usage.get("input_tokens", 0) + usage.get("output_tokens", 0)))
+    answered = jev.ask_whole(lambda j: run_job(*j), jobs, 4, lambda j: f"{j[0]} {j[1]['id']}", list, OUT)
+    for k, iid, resp in answered:
+        results[(k, iid)] = resp["answers"]
+        model_name = resp.get("model") or model_name
+        usage = resp.get("usage") or {}
+        total_tokens += int(usage.get("total_tokens", 0) or (usage.get("input_tokens", 0) + usage.get("output_tokens", 0)))
 
     for c in CHANNELS:
         ans = results[("channel", c["id"])]

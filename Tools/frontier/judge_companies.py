@@ -8,7 +8,6 @@ income that comes from desire is computed here from two separate probabilities. 
 import json
 import os
 import sys
-from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -60,9 +59,10 @@ def main():
     done = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {}
     todo = [c for c in items if c["id"] not in done]
     if todo and not jev.available(): sys.exit("no Jev credential")
-    with ThreadPoolExecutor(10) as pool:
-        for key, out in pool.map(ask, todo): done[key] = out
+    failed = []
+    for key, out in jev.ask_each(ask, todo, 10, lambda c: c["id"], failed): done[key] = out
     json.dump(done, open(OUT, "w", encoding="utf-8"), indent=0, ensure_ascii=False)
+    jev.stop_if_failed(failed, len(todo), OUT)
     print(f"{len(done)} companies judged ({len(todo)} new)")
     for c in sorted(items, key=lambda c: -done[c["id"]]["desire"]):
         d = done[c["id"]]

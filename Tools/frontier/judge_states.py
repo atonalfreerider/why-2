@@ -9,7 +9,6 @@ Answers are cached in purposes-judged.json; build_rivers.py applies them to what
 import json
 import os
 import sys
-from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -51,9 +50,10 @@ def main():
     done = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {}
     todo = [i for i in PURPOSES.items() if i[0] not in done]
     if todo and not jev.available(): sys.exit("no Jev credential")
-    with ThreadPoolExecutor(6) as pool:
-        for key, out in pool.map(ask, todo): done[key] = out
+    failed = []
+    for key, out in jev.ask_each(ask, todo, 6, lambda i: i[0], failed): done[key] = out
     json.dump(done, open(OUT, "w", encoding="utf-8"), indent=0, ensure_ascii=False)
+    jev.stop_if_failed(failed, len(todo), OUT)
     print(f"{len(done)} purposes judged ({len(todo)} new)")
     for k in sorted(done, key=lambda k: -done[k]["desire"]):
         d = done[k]

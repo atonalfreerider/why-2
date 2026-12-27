@@ -8,13 +8,17 @@ REQUEST.json holds {"state": ..., "questions": {...}} (see Tools/jev-smoke.json)
 
 The key comes from $TYPESAFE_API_KEY (a direct key, "apikey_..." -> api.typesafe.ai), $AI_GATEWAY_API_KEY
 (Vercel AI Gateway), or the first line of ~/Desktop/jev-key.txt (routed by its prefix). It is never printed.
-Other tools import call_jev() from here.
+Other tools import call_jev() from here, and ask_each() to ask many things: one request that fails must not
+throw away the answers to the others, which are paid for.
 """
+import hashlib
+import http.client
 import json
 import os
 import sys
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 KEY_FILES = (
     os.path.expanduser("~/Desktop/jev-key.txt"),
@@ -61,7 +65,8 @@ def call_jev(state, questions, timeout=90):
 
 
 def call(state, questions, timeout=90):
-    """Returns the whole response (answers, model, usage). Raises RuntimeError without leaking the key or the state."""
+    """Returns the whole response (answers, model, usage). Raises RuntimeError, for a network fault or a timeout as for a
+    refusal, without leaking the key or the state."""
     validate({"state": state, "questions": questions})
     key, direct = _key()
     if key is None:
@@ -75,9 +80,68 @@ def call(state, questions, timeout=90):
             result = json.load(resp)
     except urllib.error.HTTPError as e:
         raise RuntimeError(f"Jev request failed (HTTP {e.code}). Check the key, balance and provider availability.") from None
+    except (OSError, http.client.HTTPException, ValueError) as e:   # URLError, TimeoutError, a cut line, a body not JSON
+        raise RuntimeError(f"Jev request failed ({type(e).__name__}).") from None
     if "answers" not in result:
         raise RuntimeError("Jev returned no answers.")
     return result
+
+
+def ask_each(ask, jobs, workers, name, failed):
+    """ask(job) for every job, `workers` at a time; yields the answers in the order of the jobs. A job that fails loses
+    only its own answer: it is noted in `failed` as "name(job): why", and the other answers keep coming."""
+    def one(job):
+        try:
+            return ask(job)
+        except Exception as e:  # noqa: BLE001  (whatever went wrong, it is this job's alone)
+            why = str(e) if isinstance(e, (RuntimeError, KeyError)) else type(e).__name__   # others may quote headers
+            failed.append(f"{name(job)}: {why}")
+
+    with ThreadPoolExecutor(workers) as pool:
+        for answer in pool.map(one, jobs):
+            if answer is not None:
+                yield answer
+
+
+def stop_if_failed(failed, asked, path):
+    """To be called once the answers are written: ends the run and names what was not answered."""
+    if not failed:
+        return
+    repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    more = f"\n  and {len(failed) - 20} more" if len(failed) > 20 else ""
+    sys.exit(f"{len(failed)} of {asked} requests failed. The other answers are saved in {os.path.relpath(path, repo)}; "
+             "run again to ask only for what is missing.\n  " + "\n  ".join(failed[:20]) + more)
+
+
+def ask_whole(ask, jobs, workers, name, mark, out):
+    """For a file that is written whole or not at all (`out`): returns the answer to every job, in their order, or ends
+    the run. The answers of a run that ended so wait in Tools/.jev-kept/, each under its request (mark(job) is what was
+    sent), and the next run asks only for the others. ask(job) returns None or raises where it got no answer."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".jev-kept", os.path.basename(out))
+    kept = {}
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            kept = json.load(f)
+    keys = [hashlib.sha256(json.dumps(mark(j), sort_keys=True).encode("utf-8")).hexdigest() for j in jobs]
+    todo = [(k, j) for k, j in zip(keys, jobs) if k not in kept]
+
+    def one(t):
+        answer = ask(t[1])
+        if answer is None:
+            raise RuntimeError("no answer")
+        return t[0], answer
+
+    failed = []
+    for k, answer in ask_each(one, todo, workers, lambda t: name(t[1]), failed):
+        kept[k] = answer
+    if failed:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(kept, f)
+        stop_if_failed(failed, len(todo), path)
+    if os.path.exists(path):
+        os.remove(path)
+    return [kept[k] for k in keys]
 
 
 def main():

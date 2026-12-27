@@ -9,7 +9,6 @@ rate moved, and which way, is in the numbers (build_power.py). Answers are cache
 import json
 import os
 import sys
-from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -69,10 +68,11 @@ def main():
     done = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {}
     todo = [e for e in events if e["id"] not in done]
     if todo and not jev.available(): sys.exit("no Jev credential")
-    with ThreadPoolExecutor(8) as pool:
-        for key, out in pool.map(ask, todo): done[key] = out
+    failed = []
+    for key, out in jev.ask_each(ask, todo, 8, lambda e: e["id"], failed): done[key] = out
     for j in done.values(): j["move"], j["inKind"] = decide(j)
     json.dump(done, open(OUT, "w", encoding="utf-8"), indent=0, ensure_ascii=False)
+    jev.stop_if_failed(failed, len(todo), OUT)
     print(f"{len(done)} moves judged ({len(todo)} new)")
     for e in events:
         d = done[e["id"]]

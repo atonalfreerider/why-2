@@ -449,8 +449,9 @@ opens anybody's own file. Its pictures are `view=ways`, `narrow`, `came` and `be
 
 `Tools/frontier/build_hegemony.py` turns the gathered shares of power into `hegemony.json` and tests the rule for the years ahead.
 `Tools/frontier/land.py` cuts the lands out of NASA's night picture (public domain), sizes them by those shares, lets neighbours
-pull and coasts push until every year and every lever has its layout, and writes `ground.bytes` and `land.json` (seven minutes);
-`--fields` remakes only the ranks, `--shapes` only the outlines and the ground, `--layout` only where the lands lie. Whatever has places is made again after it: `build.py`,
+pull and coasts push until every year and every lever has its layout, and writes `ground.bytes` and `land.json`. The layout is
+not found twice alike, so a plain run keeps the places that `land.json` has and remakes the outlines and the ground; `--fields` remakes only the ranks,
+and `--layout` looks for new places (seven minutes). Whatever has places is made again after it: `build.py`,
 `build_rivers.py`, `build_companies.py`, `build_sky.py`, `build_future.py`, `build_power.py`. `Tools/frontier/build.py` assembles `world.json` from
 `research/*.json` (each value with source, date and link), `wealth-curves.json` (World Inequality Database) and what Jev judged.
 Each other file of `Assets/Resources/Data/frontier` has the script of its name: `build_companies.py`, `build_money.py`,

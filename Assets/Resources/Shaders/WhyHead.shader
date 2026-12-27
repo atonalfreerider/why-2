@@ -40,7 +40,7 @@ Shader "Why/Head"
             float4 _HdTier;        // the tier's colour, a chance of the head's own
             float4 _HdLook;        // how much of it is there, the light of the face, of the mind, awake
             float4 _HdKept;        // what stays: its radius and that of its gold (parts of the mind's), how much it shines; the light that climbs
-            float4 _HdGaze;        // where the pupils go, metres of the head
+            float4 _HdGaze;        // where the pupils go, metres of the head; how much smoother it is than a grown one (0 not)
             float _HdId;
             float4 _HdShards[28];  // colour of what passes through, how brightly
 
@@ -113,9 +113,10 @@ Shader "Why/Head"
                 float one = max(1.0, min(_ScreenParams.x, _ScreenParams.y) / 1080.0);
                 float3 away = i.corner / max(fwidth(i.corner), 1e-6) / one, near3 = exp(-away * away / 1.3);
                 float3 outline = saturate(i.outline.xyz * front * 1.3), hard = i.hard.xyz * front;
-                float3 turns = max(outline, hard * 0.75);
+                float smoother = _HdGaze.w;
+                float3 turns = max(outline, hard * 0.75 * (1.0 - smoother));
                 float edge = WhyFacetEdge(i.corner, turns, 1.15, 0.07);
-                float3 kept = near3 * max(outline, hard * 0.50);
+                float3 kept = near3 * max(outline, hard * 0.50 * (1.0 - smoother));
                 edge = max(edge, max(kept.x, max(kept.y, kept.z)));
                 float3 tier = _HdTier.rgb;
                 // blue gives the eye less light than green
@@ -133,8 +134,9 @@ Shader "Why/Head"
                     float wall = i.face.z;
                     float deep = frac(shard * 0.6180339 + 0.21), t = WhyFacetTone(n, i.at, float3(0, 0, 0), frac(chance * 7.3), 0.7);
                     // deep shards and clear ones, as in the stone of one person (PnMind.shader), and brighter: a few are nearly white with light
-                    float3 c = WhyFacetLight(HD_MIND, (0.55 + 2.0 * t) * (0.80 + 2.6 * deep * deep), edge * 2.4, 0);
-                    c += float3(0.30, 0.75, 1.0) * 0.9 * t * smoothstep(0.75, 0.98, deep) + float3(0.0, 0.025, 0.14);
+                    // a jewel, not a cap: most shards dark and deep, some full of the mind's colour, a few pale with light, side by side
+                    float3 c = WhyFacetLight(lerp(HD_MIND, HD_PALE, smoothstep(0.66, 0.9, deep)), (0.25 + 1.7 * t) * (0.30 + 4.2 * deep * deep * deep), edge * 1.7, 0);
+                    c += float3(0.30, 0.75, 1.0) * (0.35 + 0.9 * t) * smoothstep(0.78, 0.98, deep) + float3(0.0, 0.012, 0.07);
                     float awake = _HdLook.w;
                     float quiet = pow(saturate(sin(WHY_TWO_PI * (WhyFlowCycles(lerp(0.05, 0.16, awake)) + chance * 7.3 + _HdTier.w))), 10);
                     c = lerp(c * 0.45, c, awake) + HD_PALE * quiet * lerp(0.35, 0.85, awake);
@@ -170,24 +172,24 @@ Shader "Why/Head"
                     return half4(behind * _HdLook.y * a, 0);
                 }
 
-                if (kind == 2)
-                {
-                    // the eyes: the light of the mind, never white; dark when asleep
-                    float3 c = HD_MIND * (0.12 + 0.9 * tone * tone + 0.35 * chance) * _HdLook.w * breath + HD_PALE * edge * 0.3 * _HdLook.w + tier * 0.05;
-                    return half4(c * a, a);
-                }
-
                 if (front < 0.5)
                 {
                     // seen from inside, through the vault: dark, so that the mind stands out
                     return half4(tier * (0.012 + 0.05 * tone) * a, a);
                 }
 
-                // the face; neck and ears quieter
+                // the face; neck and ears quieter. It stays dark beside the mind
                 float quietness = kind == 3 ? 0.78 : kind == 4 ? 0.7 : 1.0;
                 // facets that look different ways must read as different: the dark ones darker, the lit ones clearly lit
-                float side = WhyFacetTone(n, i.at, float3(0, 0, 0), chance, 0.7);
-                float3 col = WhyFacetLight(tier * give * quietness, (0.06 + 1.15 * side) * _HdLook.y, edge * 1.25 * _HdLook.y, lit) * breath;
+                float side = lerp(WhyFacetTone(n, i.at, float3(0, 0, 0), chance, 0.7), 0.5, 0.6 * smoother);
+                float3 col = WhyFacetLight(tier * give * quietness, (0.05 + 0.95 * side) * _HdLook.y, edge * 1.25 * _HdLook.y, lit) * breath;
+                if (kind == 2)
+                {
+                    // the eyes: the light of the mind, never white; asleep the lids are closed over them, as the face
+                    float3 open = HD_MIND * (0.12 + 0.9 * tone * tone + 0.35 * chance) * breath + HD_PALE * edge * 0.3 + tier * 0.05;
+                    col = lerp(col * 1.1, open, _HdLook.w);
+                }
+
                 return half4(col * a, a);
             }
             ENDHLSL

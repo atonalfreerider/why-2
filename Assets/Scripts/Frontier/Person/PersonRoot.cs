@@ -452,7 +452,7 @@ namespace Why.Frontier
 
         static readonly Look[] tall =
         {
-            new Look(0, 0.47f, 0.10f, 2.95f, 11, -130), new Look(0, 0.60f, 0.10f, 2.75f, 12, -124), new Look(0, 0.66f, 0.08f, 2.05f, 9, -136),
+            new Look(0, 0.36f, -0.06f, 3.40f, 11, -128), new Look(0, 0.60f, 0.10f, 2.75f, 12, -124), new Look(0, 0.66f, 0.08f, 2.05f, 9, -136),
             new Look(0, 0.25f, -0.05f, 4.6f, 24, -126), new Look(1.0f, 2.55f, -0.37f, 13.2f, -5, -1.1f), new Look(0, 0.40f, 1.20f, 6.4f, 26, -130), new Look(0, 0.55f, 0.15f, 7.0f, 14, -130)
         };
 
@@ -709,7 +709,7 @@ namespace Why.Frontier
         /// <summary>Metres one unit of the Tree measures behind them, where the foot of its trunk stands, and where it stands from above.</summary>
         static float Behind => Upright ? 0.36f : 0.52f;
 
-        static Vector3 Foot => Upright ? new Vector3(-9.6f, At(-2.6f, -3.0f, -2.6f, -1.6f, -1.0f), -9.4f) : new Vector3(-7.6f, -2.0f, -12.4f);
+        static Vector3 Foot => Upright ? new Vector3(-9.6f, At(-1.3f, -3.0f, -2.6f, -1.6f, -1.0f), -9.4f) : new Vector3(-7.6f, -2.0f, -12.4f);
 
         /// <summary>Which way the crown of their work looks from the trunk, degrees: toward them and a little to the side, so the river crosses nothing else.</summary>
         const float Side = 45;
@@ -763,7 +763,7 @@ namespace Why.Frontier
             Vector3 foot = Vector3.Lerp(round * Foot, Quaternion.Euler(0, swung + (Upright ? tall : wide)[6].Yaw, 0) * new Vector3(middle - 3.5f, -1.05f, 14.2f), Mathf.SmoothStep(0, 1, Two));
             foot.y -= lowered;
             float k = Stage.localScale.x, size = Behind * k;
-            float quiet = At(0.95f, 0.45f, 0.30f, 0, Upright ? 0.55f : 0.72f) * (1 - PersonChooser.Shown);
+            float quiet = At(0.50f, 0.36f, 0.26f, 0, Upright ? 0.50f : 0.62f) * (1 - PersonChooser.Shown);
             bright = Mathf.Lerp(bright, !open || Since < 0.8f ? 1 : Since < 1.7f ? 0.30f : quiet, 1 - Mathf.Exp(-5 * dt));
             Vector3 stands = Stage.localPosition + foot * k;
             ChainRoot.Behind(stands, size, looks, much, bright);

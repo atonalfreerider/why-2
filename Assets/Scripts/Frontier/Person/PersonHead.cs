@@ -73,7 +73,7 @@ namespace Why.Frontier
             Quaternion turn = Quaternion.Euler(0, Yaw, 0);
             Head.Place(Place - turn * (Shape.MindAt * Scale), turn, Scale);
             Head.Alpha = Here;
-            Head.Bright = Light * Mathf.Lerp(1, 0.6f, Asleep) * show;
+            Head.Bright = Light * Mathf.Lerp(1, 0.42f, Asleep) * show;
             Head.MindBright = Light * Mathf.Lerp(1, 0.7f + 0.3f * Mathf.Sin(FlowClock.Wrapped * Mathf.PI * 0.25f), Asleep) * show;
             Head.Awake = 1 - Asleep;
             Head.Keep(Mathf.Min(1.3f, Pool / Stone), Mathf.Min(1.3f, Gold / Stone), Inner);

@@ -78,6 +78,9 @@ namespace Why.Frontier
         /// </summary>
         public int More, Same, Less, Gone;
 
+        /// <summary>Of those in <see cref="More"/>, how many of 100 keep five times as much and more.</summary>
+        public int Five;
+
         const int Few = 5;
 
         /// <summary>Whether a life is no longer alive so many years on.</summary>
@@ -407,7 +410,7 @@ namespace Why.Frontier
             today = Math.Max(1, sort[Lives / 2]);
             double least = Math.Max(a.Keeps, 1);
             if (!work) today = Math.Max(today, 0.05 * least);
-            int more = 0, less = 0, count = 0;
+            int more = 0, five = 0, less = 0, count = 0;
             for (int i = 0; i < Lives; i++)
             {
                 double first = pay[i * Row], side = Bell(i, 20), drift = 0;
@@ -434,6 +437,7 @@ namespace Why.Frontier
                 count++;
                 double ten = Tenth(i);
                 sort[count - 1] = ten / today;
+                if (ten >= 5 * today) five++;
                 if (ten >= 2 * today) more++;
                 else if (ten < today / 1.5) less++;
             }
@@ -444,6 +448,7 @@ namespace Why.Frontier
             if (Gone < Few) Gone = 0;
             double all = Gone > 0 ? Lives : Math.Max(1, count);
             More = (int)Math.Round(100 * more / all);
+            Five = (int)Math.Round(100 * five / all);
             Less = (int)Math.Round(100 * less / all);
             Same = Math.Max(0, 100 - More - Less - Gone);
         }

@@ -46,6 +46,9 @@ namespace Why
         /// <summary>1 awake; 0 asleep: the eyes are dark and the mind glows slowly.</summary>
         public float Awake = 1;
 
+        /// <summary>How much of its inner lines and of the difference between its facets it shows: less for a small smooth head, a child's.</summary>
+        public float Fine = 1;
+
         /// <summary>The light that climbs over the face from the neck to the crown, 0 none.</summary>
         public float Run = 1;
 
@@ -235,7 +238,7 @@ namespace Why
             Vector4 look = new Vector4(Alpha, Bright, MindBright, Awake),
                 kept = new Vector4(keptRadius, keptGold, keptMuch, Run),
                 tier = new Vector4(Tier.r, Tier.g, Tier.b, seed),
-                gaze = new Vector4(Mathf.Clamp(ahead.x, -0.004f, 0.004f), Mathf.Clamp(ahead.y, -0.002f, 0.002f), 0, 0);
+                gaze = new Vector4(Mathf.Clamp(ahead.x, -0.004f, 0.004f), Mathf.Clamp(ahead.y, -0.002f, 0.002f), 0, 1 - Fine);
             if (told && look == toldLook && kept == toldKept && tier == toldTier && gaze == toldGaze && Id == toldId) return;
             told = true;
             toldLook = look;

@@ -516,6 +516,8 @@ namespace Why.Frontier
             float lit = Mathf.Min(PersonRoot.Came(2.4f, 3.4f), Child);
             child.Shown = lit > 0;
             child.Size = 0.66f;
+            // small, so smoother: with all its lines a small face looks old and drawn
+            child.Head.Fine = 0.3f;
             child.Light = bright * lit;
             child.Here = Mathf.Clamp01(lit / 0.12f);
             child.Pool = PersonLaw.Pool(20000);
@@ -555,6 +557,9 @@ namespace Why.Frontier
             head = there ? waiting[i].Top : default;
             return there;
         }
+
+        /// <summary>The crown of the one who pays in the middle, where their name stands.</summary>
+        public Vector3 PayerTop => payers[5].Top;
 
         /// <summary>The head of the child.</summary>
         public Vector3 Small => child.Place;

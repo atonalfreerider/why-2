@@ -392,10 +392,11 @@ namespace Why.Matter
             left = wedge.Left;
             right = wedge.Right;
             Vector2 apex = Screen(large.Diamond, out depthFrom), middle = Screen(small.Centre, out depthTo), home = Screen(large.Centre, out float depthHome);
-            if (depthFrom <= 0 || depthTo <= 0 || depthHome <= 0) return false;
+            // (written so that a place that is no number, seen once in a flight on a loaded machine, lays nothing)
+            if (!(depthFrom > 0 && depthTo > 0 && depthHome > 0)) return false;
             Vector2 axis = middle - apex;
             float length = axis.magnitude;
-            if (length < 1) return false;
+            if (!(length >= 1)) return false;
             Vector2 ahead = axis / length, aside = new Vector2(-ahead.y, ahead.x);
 
             // the rim of the smaller body, and the two places where lines from the spot just touch it
@@ -465,7 +466,8 @@ namespace Why.Matter
             float sag = Vector2.Dot(m - 0.5f * (a + b), normal) * Mathf.Min(length / chord.magnitude, 1);
             Vector2 way = normal * sag;
             // across the wedge only, and never far enough to make a hook of it
-            return aside * Mathf.Clamp(2 * Vector2.Dot(way, aside), -0.22f * length, 0.22f * length);
+            float over = Mathf.Clamp(2 * Vector2.Dot(way, aside), -0.22f * length, 0.22f * length);
+            return float.IsNaN(over) ? default : aside * over;
         }
 
         static Vector2 At(Vector2[] line, float s)

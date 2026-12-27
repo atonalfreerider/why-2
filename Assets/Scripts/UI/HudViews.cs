@@ -59,7 +59,7 @@ namespace Why.UI
         /// The least and the greatest width of a picture (which holds 512 pixels), tried one after the other until the whole sheet is
         /// on the screen at once.
         /// </summary>
-        static readonly (float least, float most)[] Widths = { (190, 256), (190, 226), (176, 200), (156, 178), (128, 156) };
+        static readonly (float least, float most)[] Widths = { (190, 256), (190, 226), (176, 192), (156, 178), (128, 156) };
 
         readonly GraphRoot root;
         readonly UiFade fade;

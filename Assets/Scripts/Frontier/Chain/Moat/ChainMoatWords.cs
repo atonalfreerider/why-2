@@ -127,7 +127,7 @@ namespace Why.Frontier
             }
         }
 
-        /// <summary>What the cups show today, worked out: "Of the nine at the top, three have a deep moat. Of the 17 that feed them, 15."</summary>
+        /// <summary>What the moats show today, worked out: "Of the nine at the top, three have a deep moat. Of the 17 that feed them, 15."</summary>
         public static string Now
         {
             get

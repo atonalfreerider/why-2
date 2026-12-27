@@ -33,7 +33,7 @@ namespace Why.Frontier
         const string Says = "The more rings, the longer rivals need to get in.";
 
         /// <summary>One thing with a moat, or with none, and how much is seen of it now.</summary>
-        sealed class Cup
+        sealed class Ringed
         {
             public ChainNet.Node Node;
             public ChainField.Moat Moat;
@@ -45,14 +45,14 @@ namespace Why.Frontier
         }
 
         ChainNet net;
-        readonly List<Cup> cups = new List<Cup>();
-        Cup[] of;
+        readonly List<Ringed> ringed = new List<Ringed>();
+        Ringed[] of;
         MoatRings drawn;
         float size = 1, asks, still;
         (int version, int moment, Lens lens, ChainNet.Node main, ChainNet.Node pointed, int land, Scene scene, int more) was;
         ChainMoatNames names;
 
-        /// <summary>Those who try to push out the one that is pointed at: their cups rise with its own.</summary>
+        /// <summary>Those who try to push out the one that is pointed at: their rings rise with its own.</summary>
         readonly HashSet<ChainNet.Node> tries = new HashSet<ChainNet.Node>();
         ChainNet.Node tried;
 
@@ -65,11 +65,11 @@ namespace Why.Frontier
             if (net == null || ChainField.Now == null || !(ChainForm.Now is ChainTree)) return;
             transform.SetParent(ChainRoot.Transform, false);
             ChainMoatWords.Forget();
-            of = new Cup[net.Nodes.Count];
+            of = new Ringed[net.Nodes.Count];
             foreach (ChainNet.Node n in net.Nodes)
             {
                 if (ChainField.Now.Of(n) is not ChainField.Moat m) continue;
-                Cup c = new Cup { Node = n, Moat = m, Rows = ChainMoatWords.Rows(m), Root = ChainLeavesLayer.InGround(net, n.Index) };
+                Ringed c = new Ringed { Node = n, Moat = m, Rows = ChainMoatWords.Rows(m), Root = ChainLeavesLayer.InGround(net, n.Index) };
                 c.Rest = n.kind == "company" && m.IsDeep && ChainTreeLaw.Leaves(n) >= Large;
                 // the count is right: as many rings as years, the half of one for half a year
                 float all = MoatRings.Rings(c.Rows), seen = all - (all - c.Rows > 0.25f ? 0.5f : 0);
@@ -84,19 +84,19 @@ namespace Why.Frontier
                     Years = c.Rows, Kinds = ChainMoatWords.Code(m.kinds), Seed = n.Index % 17 * 0.61f, Count = -100, Worn = MoatRings.Bite(m), Loose = m.trend < 0 ? 1 : 0,
                     Side = -0.5f * Mathf.PI + (n.Index % 2 == 0 ? 1 : -1) * (0.3f + 0.4f * (n.Index * 7 % 10) / 10f)
                 };
-                cups.Add(of[n.Index] = c);
+                ringed.Add(of[n.Index] = c);
                 FrontierPicks.Add(this, c.Pick, 9, 0, float.PositiveInfinity, () => c.Open > 0.5f && ChainScene.Now == Scene.None && (!ChainRoot.Upright || FrontierState.Lens == Lens.Power || ChainState.Picked == c.Node), Mode.Why);
             }
 
             // what is asked of the lens: the firms at the top, whatever they stand on, the firms with a deep moat, and the largest of all else
             foreach (ChainNet.Node n in ChainMoatWords.Top(net)) of[n.Index].Asked = true;
-            List<Cup> trades = cups.FindAll(c => c.Node.kind != "company" && c.Moat.Any && !c.Root);
+            List<Ringed> trades = ringed.FindAll(c => c.Node.kind != "company" && c.Moat.Any && !c.Root);
             trades.Sort((a, b) => ChainTreeLaw.Leaves(b.Node).CompareTo(ChainTreeLaw.Leaves(a.Node)));
             for (int i = 0; i < trades.Count && i < Trades; i++) trades[i].Asked = true;
-            foreach (Cup c in cups) c.Asked |= c.Node.kind == "company" && c.Moat.Any && ChainTreeLaw.Leaves(c.Node) >= Large;
+            foreach (Ringed c in ringed) c.Asked |= c.Node.kind == "company" && c.Moat.Any && ChainTreeLaw.Leaves(c.Node) >= Large;
 
             int ringsAsked = 0;
-            foreach (Cup c in cups) ringsAsked += c.Asked && c.Moat.Any ? MoatRings.Rings(c.Rows) : 0;
+            foreach (Ringed c in ringed) ringsAsked += c.Asked && c.Moat.Any ? MoatRings.Rings(c.Rows) : 0;
             if (ringsAsked > MostRings) Debug.LogError($"[Why] the moats ask for {ringsAsked} rings, and there is room for {MostRings}");
             drawn = new MoatRings(transform, "Rings", Panels, MostRings);
             now = this;
@@ -109,7 +109,7 @@ namespace Why.Frontier
             if (FrontierMode.Words[(int)Mode.Why] is ModeWords words)
             {
                 Func<string> leaf = words.Light;
-                // while somebody points at a cup; else that line tells what a leaf is
+                // while somebody points at rings; else that line tells what a leaf is
                 words.Light = () => First && FrontierPicks.Hovered?.Kind == ChainMoat.Kind ? Says : leaf?.Invoke();
             }
         }
@@ -119,7 +119,7 @@ namespace Why.Frontier
 
         string asked, askedTall;
 
-        /// <summary>What the sentence at the top is while one asks: what a cup means, and what they show today.</summary>
+        /// <summary>What the sentence at the top is while one asks: what a ring means, and what they show today.</summary>
         static string Sentence(bool tall) => ChainMoatWords.Now is not string shows ? null : $"{Says}\n<b><color=#FFFFFF>{(tall ? shows : shows.Replace(". ", ".\n"))}</color></b>";
 
         /// <summary>One asks who is hard to push out, of today, and no scene has the stage.</summary>
@@ -129,10 +129,10 @@ namespace Why.Frontier
         internal static float Asks => now != null ? now.asks : 0;
 
         /// <summary>The rings of a thing as they lie now, or null: all of them, however many have come.</summary>
-        internal static MoatRings.Shape? FormOf(ChainNet.Node n) => now != null && now.of != null && n != null && now.of[n.Index] is Cup c && c.Open > 0 && c.Moat.Any ? c.Form : (MoatRings.Shape?)null;
+        internal static MoatRings.Shape? FormOf(ChainNet.Node n) => now != null && now.of != null && n != null && now.of[n.Index] is Ringed c && c.Open > 0 && c.Moat.Any ? c.Form : (MoatRings.Shape?)null;
 
         /// <summary>The same if they are seen now.</summary>
-        internal static MoatRings.Shape? Seen(int node) => now != null && now.of != null && now.of[node] is Cup c && c.Open > 0.5f && c.Moat.Any ? c.Form : (MoatRings.Shape?)null;
+        internal static MoatRings.Shape? Seen(int node) => now != null && now.of != null && now.of[node] is Ringed c && c.Open > 0.5f && c.Moat.Any ? c.Form : (MoatRings.Shape?)null;
 
         static ChainMoatLayer now;
 
@@ -140,12 +140,6 @@ namespace Why.Frontier
         public static IReadOnlyList<Rect> Written => now?.names?.Written ?? (IReadOnlyList<Rect>)Array.Empty<Rect>();
 
         public static IReadOnlyList<(Vector2 from, Vector2 to)> Lines => now?.names?.Lines ?? (IReadOnlyList<(Vector2, Vector2)>)Array.Empty<(Vector2, Vector2)>();
-
-        static float Smooth(float a, float b, float x)
-        {
-            x = Mathf.Clamp01((x - a) / (b - a));
-            return x * x * (3 - 2 * x);
-        }
 
         /// <summary>
         /// Where the rings of a thing lie: round its crown, in the plane of its rim. The crown is tipped toward who looks
@@ -202,7 +196,7 @@ namespace Why.Frontier
             // what one thing stands on is drawn close together: there they are smaller, all of them
             size = Mathf.Lerp(size, picked ? 0.55f : 1, near);
             drawn.Clear();
-            foreach (Cup c in cups)
+            foreach (Ringed c in ringed)
             {
                 int i = c.Node.Index;
                 bool own = ChainState.Main == c.Node, over = pointed == c.Node, against = tries.Count > 0 && tries.Contains(c.Node), told = !picked && ((List<ChainNet.Node>)ChainMoatWords.Told).Contains(c.Node);

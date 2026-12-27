@@ -24,7 +24,7 @@ namespace Why.Frontier
         const float Freer = 320;
 
         /// <summary>
-        /// The places a name may have: to the right of its cup (0), to the left (1), over its crown (2); so many lines higher or lower, and
+        /// The places a name may have: to the right of its rings (0), to the left (1), over its crown (2); so many lines higher or lower, and
         /// so far off (px of a screen 1080 high; over the crown: aside of its middle); and what it costs to be there and not at the first. A
         /// broad crown bears its name on its top (<see cref="Broad"/>): beside it nobody would know whose it is.
         /// </summary>
@@ -65,7 +65,7 @@ namespace Why.Frontier
 
         /// <summary>
         /// Up to so much light under the letters (<see cref="MoatGround.Under"/>) one reads them well; what each px squared costs beyond
-        /// that, and before; that a hairline runs over leaves and wood; that it strikes out a name; that it crosses another line; that it
+        /// that, and before; that a hairline runs over plates and wood; that it strikes out a name; that it crosses another line; that it
         /// meets another thing on its way, where whoever follows it stops, and up to how much that is where the thing is broader than so
         /// many px; and that a name of the tree has to go for it.
         /// </summary>
@@ -142,7 +142,7 @@ namespace Why.Frontier
         readonly List<LabelSpec> specs = new List<LabelSpec>();
         readonly List<int> held = new List<int>();
 
-        /// <summary>What lies on the screen just now: the middle of each crown and cup, how far it reaches, and whose it is.</summary>
+        /// <summary>What lies on the screen just now: the middle of each crown and its rings, how far it reaches, and whose it is.</summary>
         readonly List<(Vector4 at, int node)> bodies = new List<(Vector4, int)>();
 
         /// <summary>For the name that is being placed: its own, and how broad the broadest of them is; and what of others it could meet, things and names.</summary>
@@ -162,7 +162,7 @@ namespace Why.Frontier
         public readonly List<(Vector2, Vector2)> Lines = new List<(Vector2, Vector2)>();
 
         /// <summary>The hairlines: for each name four corners at the place it speaks of, with both ends of the line from there.</summary>
-        readonly Mesh hairs = new Mesh { name = "Hairlines of cups" };
+        readonly Mesh hairs = new Mesh { name = "Hairlines of moats" };
         readonly MeshRenderer hair;
         readonly Vector3[] corners = new Vector3[4 * Wide];
         readonly Vector4[] ends = new Vector4[4 * Wide];
@@ -197,7 +197,7 @@ namespace Why.Frontier
             Hairs(null, 1);
             hairs.SetIndices(index, MeshTopology.Triangles, 0, false);
             hairs.bounds = ChainGpu.Stage;
-            hair = add("MoatHairlines", hairs, new Material(Shader.Find("Why/ChMoatHair")) { name = "Hairlines of cups", renderQueue = 3950 });
+            hair = add("MoatHairlines", hairs, new Material(Shader.Find("Why/ChMoatHair")) { name = "Hairlines of moats", renderQueue = 3950 });
             hair.enabled = false;
             foreach (ChainNet.Node n in ChainMoatWords.Told) rest.Add(Make(n, rest.Count));
             foreach (ChainNet.Node n in Telling()) asked.Add(rest.Find(s => s.Node == n) ?? Make(n, asked.Count));
@@ -840,7 +840,7 @@ namespace Why.Frontier
         }
 
         /// <summary>
-        /// What it costs to stand at a place, beside what that costs of itself: leaves and wood under the letters; that it could be taken for
+        /// What it costs to stand at a place, beside what that costs of itself: plates and wood under the letters; that it could be taken for
         /// another one's; what its hairline runs over; the names of others. As soon as that is more than is of any use it is enough.
         /// </summary>
         Try Cost(Said s, int place, float high, float scale, float cost, float least)

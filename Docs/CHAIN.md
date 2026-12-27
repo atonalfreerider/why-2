@@ -32,9 +32,9 @@ record of the choice is in [frontier-review/REVIEW.md](frontier-review/REVIEW.md
 | A neck in the wood | Nobody else could do this soon. The narrower, the longer it would take | need × months, judged |
 | Drops falling under the bark | What a buyer pays a supplier | measured or estimated |
 | Grains climbing at the edge | What was made, on its way to who needs it | the same link |
-| A cup of scales under a crown | The moat: what keeps rivals out. One row of scales is one year, its colour is the kind | see below |
-| Stems that climb toward a cup | The rivals nearest to getting in, as many rows below its rim as they still need years | researched, judged |
-| A bite in the rim | What wears the moat down, where it gets shallower today | researched |
+| Rings of panels round a crown | The moat: what keeps rivals out. One ring is one year, its colour is the kind, the strongest nearest | see below |
+| Small crowns outside the rings | Those who try to get in, at the size of their share | researched, judged |
+| Panels gone from the outermost ring | What wears the moat down, where it gets shallower today. A dim ring coming round: it gets deeper | researched |
 | A leaf that opens, a leaf that comes loose | One billion dollars a year won or lost. One second on the screen is one day in the world | measured growth, see below |
 | Blue light from above, a wave in the ground, a pale band from the side | What pushes the field: technology, the environment, a rule made by a state | researched |
 | A leaf that is there only part of the time | It may be there in so many years, with that chance | counted, see below |
@@ -88,10 +88,11 @@ had no rival at all.
 A person has a moat too, by the same rule: how long a newcomer needs to learn the work, and how few others could do it. Anyone learns the till in days;
 a surgeon takes thirteen years.
 
-**How it looks.** A cup of scales holds a crown the way a calyx holds a flower, one row for each year. A bowl of fifteen rows is the most that is drawn.
-At rest thirty companies with a deep moat wear a small quiet cup, and two with a shallow one that everybody knows. The word "Power" shows all of them. A
-click comes close: the rivals stand round the cup as bare stems, each as far below its rim as it still needs years, and one sentence names who tried
-last and what came of it. Where there is no moat they all stand at the same height.
+**How it looks.** A moat is what one has to cross: rings of flat panels lie round a crown, one for each year, a half year half a ring, no moat no
+ring. On the whole tree they are thin and quiet, at rest only round the large firms with a deep moat and the few that have a word; "Power" lights all
+of them up. A click comes close: one looks down on the rings, the words at the right point at the rings they speak of, and the rivals stand outside
+the last ring, each with a small crown of its own, and one sends a plate toward the middle as far as the moat lets it. One sentence names who tried last
+and what came of it. Where there is no moat the others stand at the same height, close by.
 
 ![TSMC: a deep moat, about eleven years](images/moat.jpg)
 

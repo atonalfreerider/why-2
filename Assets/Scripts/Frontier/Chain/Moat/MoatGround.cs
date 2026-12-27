@@ -70,7 +70,7 @@ namespace Why.Frontier
                 if (!net.Nodes[i].Here || g.Reach[i] <= 1e-4f) continue;
                 Vector3 s = On(g.At[i]), foot = On(g.Foot[i]);
                 if (s.z <= 0) continue;
-                // from above one sees more of its leaves, and a few stand out of it
+                // from above one sees more of its plates, and a few stand out of it
                 float much = Shine(ChainState.Glow[i]), wide = g.Reach[i] * s.z + 0.5f * cell, tall = (g.Tall[i] * level + 0.9f * g.Reach[i] * steep) * s.z + 0.5f * cell;
                 for (float y = -tall; y < tall; y += cell)
                 {
@@ -135,7 +135,7 @@ namespace Why.Frontier
 
         /// <summary>
         /// How much light lies under a part of the screen, 0 to 1 on average; and by how much its eighths have more than one still reads
-        /// well on: a word half of which lies on leaves cannot be read, however dark the rest is.
+        /// well on: a word half of which lies on plates cannot be read, however dark the rest is.
         /// </summary>
         public float Under(in Rect r, float fair, out float more)
         {

@@ -139,7 +139,7 @@ namespace Why.Frontier
             return s.ToString();
         }
 
-        /// <summary>The name of one of those who try as it stands over its leaves: in short lines, and with a sign if one can go there.</summary>
+        /// <summary>The name of one of those who try as it stands over its crown: in short lines, and with a sign if one can go there.</summary>
         static string Called(ChainMoatStage.Rival r, int named) => Broken(r.Name, !ChainRoot.Upright || named < 2 ? 14 : r.Name.Length > 18 ? 12 : 9) + (Leads(r) ? " \u203A" : "");
 
         static bool Leads(ChainMoatStage.Rival r) => r.Node != null && ChainMoat.Known(r.Node);

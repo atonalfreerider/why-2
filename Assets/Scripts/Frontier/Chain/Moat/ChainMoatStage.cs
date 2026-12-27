@@ -160,8 +160,6 @@ namespace Why.Frontier
         /// <summary>What it spends beyond what comes in, a drop for each two billion or less, if that is enough to be seen: so much its owners pour in.</summary>
         static int Pours(ChainNet.Node n) => n.kind == "company" && n.kept < -8 ? Mathf.Min(Drops, Mathf.RoundToInt((float)(-0.6 * n.kept))) : 0;
 
-        static bool Handheld => SystemInfo.deviceType == DeviceType.Handheld;
-
         public override void Prepare(GraphContext ctx) => net = ctx.Shared<ChainNet>(ChainNet.SharedKey);
 
         public override void Upload(GraphContext ctx)
@@ -272,7 +270,7 @@ namespace Why.Frontier
                 }
             }
 
-            return Mesh("Loose leaves and scales", at, index);
+            return Mesh("Loose plates and panels", at, index);
         }
 
         static Mesh Mesh(string name, List<Vector3> at, List<int> index)
@@ -653,7 +651,7 @@ namespace Why.Frontier
             else if (tall)
             {
                 // there is no room beside the rings: they stand in a row under them and under the words
-                float x = (k - 0.5f * (named - 1)) * (named > 3 ? 235 : 300), drop = 0.62f * MoatRings.Outer(ring) / unit + 470 + 26 * (k % 2);
+                float x = (k - 0.5f * (named - 1)) * (named > 3 ? 235 : 300), drop = 0.62f * MoatRings.Outer(ring) / unit + 488 + 26 * (k % 2);
                 r.Angle = -0.5f * Mathf.PI + x / 900;
                 r.Rest = ring.Middle + new Vector3(x * unit, -drop * unit / 0.866f, 0);
                 r.Root = r.Rest + new Vector3(0.1f * x * unit, -520 * unit, 0);
@@ -869,7 +867,7 @@ namespace Why.Frontier
             r.Dip = 170 * (1 - Smooth((time - 0.15f - 0.2f * k) / 1.4f));
             if (turn != k)
             {
-                // the one before still has its leaf for a while
+                // the one before still has its plate for a while
                 r.Carries = gate == Gate.Enter && round > 0 && (round - 1) % rivals.Count == k && p < 0.6f;
                 return;
             }
@@ -907,7 +905,7 @@ namespace Why.Frontier
         /// <summary>How far it gets this time.</summary>
         static float Best(int round, int k) => Mathf.Lerp(0.72f, 1, Hash(round, k));
 
-        // ---------------------------------------------------------------- leaves and scales
+        // ---------------------------------------------------------------- plates, drops and panels
 
         /// <summary>A panel of a ring (1), a drop (2) or a plate (3). One that has shrunk to a speck is not drawn.</summary>
         void Bit(Vector3 at, float size, Vector3 along, Vector3 looks, int what, float light, int colour, float own)

@@ -130,7 +130,7 @@ namespace Why.UI
         bool aside;
 
         /// <summary>What the earlier drawing's bar and key leave free at the foot for the four words.</summary>
-        static float Lift => GraphScene.IsPersonal ? 40 : 0;
+        static float Lift => GraphScene.IsPersonal ? ScreenLayout.IsPortrait ? 58 : 40 : 0;
 
         public override void Init(GraphRoot graphRoot)
         {

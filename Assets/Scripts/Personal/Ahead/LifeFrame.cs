@@ -250,7 +250,8 @@ namespace Why.Personal
             }
 
             bool two = total > size.x - 2 * margin;
-            float wordsY = mine ? foot : bottom + (upright ? 14 : 8);
+            // under the earlier drawing they stand lower and smaller, whole above the edge
+            float wordsY = mine ? foot : bottom + 22;
             for (int i = 0; i < words.Length;)
             {
                 int end = two && i < 2 ? 2 : words.Length;

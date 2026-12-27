@@ -1,0 +1,166 @@
+using System;
+using UnityEngine;
+using Why.Frontier;
+using Why.UI;
+
+namespace Why.Laws
+{
+    /// <summary>
+    /// The coming years of a firm and of a state, from the forecasts locked on 27 December 2026 (<see cref="TodayBook"/>). With a year ahead on
+    /// the time bar, the card of a firm or a state that has such a forecast shows it; its other card (as firms like it went, the lands' incomes)
+    /// is one button away, and on today's card one button leads here. It draws nothing on the map and does nothing while no card is asked for.
+    /// </summary>
+    [GraphScenes(GraphScene.Why)]
+    public sealed class ComingLayer : GraphLayer
+    {
+        public override int Order => 64;
+
+        readonly ComingFirm firm = new ComingFirm();
+        readonly ComingState state = new ComingState();
+
+        // the pick whose card the viewer turned to its other side
+        static Pick turned;
+
+        // upright: whose card shows its second side
+        static Pick second;
+
+        public override void Prepare(GraphContext ctx)
+        {
+        }
+
+        public override void Upload(GraphContext ctx)
+        {
+            turned = second = claimed = null;
+            FrontierCards.RegisterComing(Write);
+            FrontierShots.Setting("coming", Choose);
+            FrontierShots.Setting("side", v =>
+            {
+                second = v == "2" ? FrontierState.Picked : null;
+                FrontierCards.AskAgain();
+            });
+            FrontierShots.Setting("about", v =>
+            {
+                turned = v == "1" ? FrontierState.Picked : null;
+                FrontierCards.AskAgain();
+            });
+        }
+
+        /// <summary>The year on the time bar has not come.</summary>
+        static bool Ahead => FrontierState.Year > FrontierState.Today + 0.5f;
+
+        // the last pick asked about below, and whether anything was locked for it: asked every frame, so not looked up anew
+        static Pick claimed;
+        static bool locked;
+
+        /// <summary>Whether the card of this pick shows the coming years now: then other marks of its future stay away.</summary>
+        public static bool Claims(Pick pick)
+        {
+            if (!Here || !Ahead || ReferenceEquals(pick, turned)) return false;
+            if (!ReferenceEquals(pick, claimed))
+            {
+                claimed = pick;
+                locked = FirmOf(pick) != null || StateOf(pick) != null;
+            }
+
+            return locked;
+        }
+
+        static bool Here => LawDesk.Today != null && FrontierMode.Now == Mode.Where && !FrontierWalk.Running && (GraphRoot.Instance == null || !GraphRoot.Instance.TourActive);
+
+        static TodayBook.Firm FirmOf(Pick pick) => pick != null && pick.Kind == "company" && pick.Id != null ? LawDesk.Today?.FirmOf(pick.Id) : null;
+
+        /// <summary>A land that is a state, or a country of one of the lands that was looked up by its name.</summary>
+        static TodayBook.State StateOf(Pick pick)
+        {
+            if (pick == null || pick.Kind != "zone" || pick.Zone < 0 || LawDesk.Today == null) return null;
+            if (!ReferenceEquals(pick, FrontierPlaces.Called)) return LawDesk.Today.StateOf(FrontierRoot.Land.Zones[pick.Zone].id);
+            string name = FrontierPlaces.CalledName;
+            return Array.Find(LawDesk.Today.states, s => s.name == name || s.name == "Democratic Republic of the Congo" && name == "Democratic Republic of Congo");
+        }
+
+        static TodayBook.Group Group(string id) => Array.Find(LawDesk.Today.groups, g => g.id == id);
+
+        Card Write(Pick pick, Card usual)
+        {
+            if (!Here) return usual;
+            TodayBook.Firm f = FirmOf(pick);
+            TodayBook.State s = f == null ? StateOf(pick) : null;
+            if (f == null && s == null) return usual;
+            TodayBook.Group group = Group(f != null ? "firms" : "states");
+            if (!Ahead)
+            {
+                // on to the first date of a firm's forecast, or to the last one of a state's
+                float to = f != null ? (f.sales.Length > 0 ? f.sales[0].at : group.dates[1].at - 1) : group.dates[group.dates.Length - 1].at - 1;
+                return usual?.Button("Coming years", () => FrontierState.Year = Mathf.Floor(to));
+            }
+
+            if (ReferenceEquals(pick, turned) && usual != null)
+            {
+                return usual.Button("Its coming years", () =>
+                {
+                    turned = null;
+                    FrontierCards.AskAgain();
+                });
+            }
+
+            Card card = new Card { Title = f != null ? f.name : s.name, Subtitle = "Its coming years" };
+            if (f != null)
+            {
+                card.Text = f.salesNow;
+                card.Accent = FrontierTiers.Color(FrontierTiers.Now.CompanyTier(f.id));
+                card.Source = group.foot;
+                firm.Firm = f;
+                firm.Tier = card.Accent;
+                firm.Year = FrontierState.Year;
+                card.Part = firm;
+            }
+            else
+            {
+                card.Accent = FrontierLaw.State;
+                card.Source = ScreenLayout.IsPortrait && !ReferenceEquals(pick, second) ? group.foot : group.foot + " " + LawDesk.Today.readerIs;
+                state.State = s;
+                card.Part = state;
+            }
+
+            bool other = ReferenceEquals(pick, second);
+            (f != null ? (ComingPart)firm : state).Side = other ? 1 : 0;
+            card.Button("Today", () => FrontierState.Year = FrontierState.Today);
+            if (ScreenLayout.IsPortrait && (f != null ? f.sales.Length > 0 && (f.keeps != null || f.ten.Length > 0) : state.HasYes))
+            {
+                card.Button(f != null ? other ? "Its sales" : "Keeps and rank" : other ? "People and growth" : "Votes and war", () =>
+                {
+                    second = other ? null : pick;
+                    FrontierCards.AskAgain();
+                });
+            }
+
+            if (usual != null)
+            {
+                card.Button(f == null ? "About the land" : FrontierState.Lens == Frontier.Lens.Future ? "In ten years" : "About the firm", () =>
+                {
+                    turned = pick;
+                    FrontierCards.AskAgain();
+                });
+            }
+
+            return card;
+        }
+
+        // ---------------------------------------------------------------- for a list of pictures
+
+        /// <summary>coming=nvidia, coming=CHN, coming=Germany (a country inside a land, spaces as underscores), coming=none.</summary>
+        static void Choose(string v)
+        {
+            turned = second = null;
+            string name = v.Replace('_', ' ');
+            if (v == "none") FrontierState.Picked = null;
+            else if (FrontierCompaniesLayer.Find(v, out Pick p)) FrontierState.Picked = p;
+            else if (FrontierRoot.Land.ZoneOf(v) >= 0) FrontierState.Picked = FrontierPlaces.Land(FrontierRoot.Land.ZoneOf(v));
+            else
+            {
+                TodayBook.State s = LawDesk.Today?.StateOf(v);
+                if (!FrontierSearch.Visit(s != null ? s.name : name)) Debug.LogError($"[Why] coming: nobody knows '{v}'");
+            }
+        }
+    }
+}

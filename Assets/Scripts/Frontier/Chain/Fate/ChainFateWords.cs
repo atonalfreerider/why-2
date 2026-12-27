@@ -83,7 +83,7 @@ namespace Why.Frontier
                 a.Each == b.Each ? $"One plate is {Worth(a.Each)} a year" : $"One plate is {Worth(a.Each)} a year at the left, {Worth(b.Each)} at the right";
             Brief = (b == null ? Like(a).Replace(" a year, ", " a year,\n") : "") + "Counted from " + Counted(a, false) + (b == null || Kin(a) == Kin(b) ? "" : " and " + Counted(b, false)) + ".";
             Source = b == null ? Like(a) + "Counted from " + Counted(a, true) + "." : (Moats ? "Of firms of every size \u2248 15 of 100 behind a deep moat are gone or bought in ten years, \u2248 29 without one.\n" : "") + Brief;
-            Sentence = years == 0 ? Today : b == null ? One(a) : Say(Rule, "Whose plates are surer?");
+            Sentence = years == 0 ? Today : b == null ? One(a) + Laws.ComingUnder.Line(a.Node, Name(a), years) : Say(Rule, "Whose plates are surer?");
             played = -1;
             Story();
         }

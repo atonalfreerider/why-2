@@ -15,10 +15,10 @@ namespace Why
     public sealed class HomininLayer : GraphLayer
     {
         /// <summary>World units a metre of head takes, one scale for all; heads are drawn larger than the bodies they stand for were.</summary>
-        const float MetresToWorld = 2.1f;
+        const float MetresToWorld = 2.6f;
 
         /// <summary>A tall screen's heads stand closer together, and are drawn this much smaller.</summary>
-        const float TallScale = 0.66f;
+        const float TallScale = 0.62f;
 
         /// <summary>World units a unit of the hearth and the hand axe takes.</summary>
         const float ThingSize = 0.80f;
@@ -102,6 +102,8 @@ namespace Why
                 if (m.on != "trunk") continue;
                 Vector3 at = At(m.at, data.TrunkHeight(m.at), 0);
                 LabelSpec name = things.Add(m, at, (m.id == "hearth" ? 0.44f : 0.36f) * ThingSize, PeoplesData.Green, PeoplesData.MarkIdBase + i);
+                // the flame stands higher than the stone: its name over the tips of it
+                if (m.id == "hearth") name.PixelOffset += new Vector2(0, 14);
                 labels.Add(name);
                 stones.Add((at, name, m.id == "hearth" ? 1.2f : 0.6f));
                 // where heads stand close, it goes under our line, clear of them
@@ -158,11 +160,15 @@ namespace Why
                 name.Fixed = volume.Fixed = true;
                 Sign(name, s, id, labels);
                 Sign(volume, s, id, labels);
+                // over its crown the splinters run: the name stands clear above them
+                if (s.id == "habilis") name.PixelOffset = new Vector2(0, 42);
                 // on a tall screen the last two stand side by side at the frame's edge, and lines end over the first of Homo
-                float right = ours ? 34 : s.id == "neanderthal" ? 22 : s.id == "habilis" ? 10 : 0;
+                float right = ours ? 34 : s.id == "neanderthal" ? 22 : s.id == "floresiensis" ? 30 : s.id == "habilis" ? 10 : 0;
                 if (right > 0) tallPlaces.Add((name, new Vector2(right, 15), TextAlignmentOptions.Right, name.PixelOffset, name.Align));
+                // over their crowns the splinters run: the name stands clear above them
+                if (s.id == "erectus") tallPlaces.Add((name, new Vector2(26, 42), TextAlignmentOptions.Right, name.PixelOffset, name.Align));
                 // on a tall screen two heads stand earlier on their lines: there they would hide the hand axe and the hearth, or be hidden
-                double earlier = s.id == "habilis" ? 2.38e6 : s.id == "erectus" ? 1.28e6 : 0;
+                double earlier = s.id == "afarensis" ? 3.75e6 : s.id == "habilis" ? 2.3e6 : s.id == "erectus" ? 1.28e6 : 0;
                 Vector3 tallAt = earlier > 0 ? At(earlier, data.TrunkHeight(earlier), 0) : at;
                 walkers.Add(new Kin { Species = s.name, Id = s.id, Highlight = id, Ours = ours, Small = s.small > 0, Data = at, Wide = at, Tall = tallAt, Name = name, Volume = volume });
             }
@@ -267,8 +273,9 @@ namespace Why
             embers.Upload("Family embers", transform, GraphMaterials.QueueHumans + 5);
             things.Upload(transform, GraphMaterials.QueueHumans + 24);
 
+            // the mind is what grows along the line: brighter than the face, so that one sees it from afar
             foreach (Kin w in walkers)
-                w.Head = new Head(transform, w.Id, w.Ours ? PeoplesData.Blue : PeoplesData.Green, GraphMaterials.QueueHumans + 20, w.Species) { Id = w.Highlight };
+                w.Head = new Head(transform, w.Id, w.Ours ? PeoplesData.Blue : PeoplesData.Green, GraphMaterials.QueueHumans + 20, w.Species) { Id = w.Highlight, MindBright = 1.7f };
 
             stands = new Rect[walkers.Count];
             wayWorld = new Vector3[way.Count];
@@ -373,6 +380,8 @@ namespace Why
                 // beside the vault, above the name, left of the name, before the face, higher up and to the left, under the neck
                 for (int place = 0; wanted && place < 6; place++)
                 {
+                    // where heads stand close a size set further off reads as another head's
+                    if (tall && (place == 2 || place == 4 || place == 5)) continue;
                     l.Data = place == 0 ? w.Behind : place == 3 ? w.Before : place == 5 ? GraphWarp.ToWorld(w.Data) : w.Top;
                     l.Align = place == 1 ? TextAlignmentOptions.Center : place == 3 || place == 5 ? TextAlignmentOptions.Left : TextAlignmentOptions.Right;
                     l.PixelOffset = place == 0 ? new Vector2(-6, -2) : place == 1 ? new Vector2(0, 2 * w.Name.SizePx + 16) : place == 3 ? new Vector2(7, -2) :

@@ -5,7 +5,7 @@ namespace Why.Frontier
 {
     /// <summary>
     /// What rises from somebody and is counted in points (PnVapour.shader): money no body can hold, as golden points in a ring over the head;
-    /// what they post, as vapour that climbs to its views and rains back; and, where one asks who sees them, the sky of everybody who is seen.
+    /// a post they send, as vapour that climbs to its views and rains back; and, where one asks who sees them, the sky of everybody who is seen.
     /// </summary>
     public sealed class PersonSkyLayer : GraphLayer
     {
@@ -40,7 +40,7 @@ namespace Why.Frontier
         readonly Vector4[] tips = new Vector4[10];
 
         readonly Part[] gold = new Part[2 * GoldParts], sky = new Part[SkyParts];
-        Part plume, post, wear, haze;
+        Part post, wear, haze;
         Mesh mesh;
         int points;
         float many;
@@ -63,7 +63,6 @@ namespace Why.Frontier
             mesh = Loose(points);
             for (int i = 0; i < gold.Length; i++) gold[i] = Make("Gold", "PN_RING");
             for (int i = 0; i < sky.Length; i++) sky[i] = Make("Seen", "PN_STARS");
-            plume = Make("Posts", "PN_POST");
             post = Make("Post", "PN_POST");
             wear = Make("Wear", "PN_WEAR");
             wear.Drawn.GetComponent<MeshFilter>().sharedMesh = Loose(PersonRoot.Phone ? WornPhone : Worn);
@@ -202,26 +201,11 @@ namespace Why.Frontier
             }
         }
 
-        /// <summary>Where a cloud of their posts stands: over the light of that output.</summary>
+        /// <summary>A post one sends, climbing to its views and raining back. Nothing rises unasked: unnamed, it read as a leaking head.</summary>
         void Posts()
         {
             PersonSelf s = PersonState.Self;
-            PersonNet.Output o = PersonState.Net.Out("content");
             PersonCast.One one = PersonCast.Now.Two[0];
-            // vapour rises all the time only where posts are what this person makes; elsewhere one sees it where one sends one (at Attention)
-            bool does = s != null && o != null && s.Does[o.Index] && one.Self != null && PersonState.Beside == null && s.Work.First == o.id;
-            float small = does ? PersonRoot.At(0.85f, 0, 0, 0, 0.5f) * PersonRoot.Came(4.4f, 6.0f) * (1 - Mathf.SmoothStep(0, 1, PersonRoot.Near * 1.6f)) * (PersonState.Choosing ? 0.1f : 1) : 0;
-            if (small > 0.01f)
-            {
-                // a little of it all the time: out of the head, up over its own light, and back as rain
-                Vector3 from = one.Head, at = PersonWords.Light(o.Index);
-                plume.At = new Vector4(at.x - from.x, 0, at.z - from.z, at.y + 0.24f);
-                plume.Src = new Vector4(from.x, from.y + 0.20f, from.z, 0.40f);
-                plume.Look = new Vector4(0.0016f, 0.115f * small * (1 - 0.8f * one.Asleep), 1, 0);
-                plume.More = new Vector4(-1, 13, 0.50f, 0);
-            }
-
-            plume.Show(small > 0.01f);
             Part p = post;
             float since = GraphTime.Now - PersonState.PostedAt;
             float lasts = PersonSeen.Lasts;

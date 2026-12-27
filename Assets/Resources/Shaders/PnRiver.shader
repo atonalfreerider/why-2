@@ -257,14 +257,13 @@ Shader "Why/PnRiver"
                 float light = fade * _Fade.w * _Calm[(int)(a.y + 0.5)] * lerp(0.75, 1.2, c.y) * _PnShow.x * left * lerp(1, 0.30, cord) * stronger * PnUnder(clip, 0.55);
                 // over the roads ahead it gives a third (PersonFieldLayer): nothing competes with them
                 light *= lerp(1, 0.33, _PnRoadOver * smoothstep(0.15, 0.55, p) * (1 - smoothstep(3.6, 5.2, p)));
-                // where it goes through the head it is seen through it
-                float u_ = p / 0.34;
-                // it comes in at the nape, seen through the neck; in the throat the face hides it, until it has come out under the chin
+                // it comes in at the nape and ends at the mind, seen only through the glass of the vault: nothing of it is drawn over the skin;
+                // in the throat the face hides it, until it has come out under the chin
                 float inside = _Spring.w * smoothstep(0.08, 0.20, -p) * (1 - smoothstep(0.75, 1.05, -p));
-                if (_River.w > -0.5) clip.z = PnNearer(clip, q, lerp(max(bed.near, 0.42 * exp(-u_ * u_)), -0.55, inside));
+                if (_River.w > -0.5) clip.z = PnNearer(clip, q, lerp(bed.near, -0.55, inside));
                 clip.xy += float2(-d.y, d.x) * v.pos.z * wide * 2 / _ScreenParams.xy * clip.w;
                 // behind the head half the light: it has been, and runs away
-                if (_River.w > -0.5) light *= lerp(1, 0.5, smoothstep(0.02, -0.30, p));
+                if (_River.w > -0.5) light *= lerp(1, 0.5, smoothstep(0.02, -0.30, p)) * lerp(1, smoothstep(0.35, 0.70, -p), _Spring.w * smoothstep(0.0, 0.10, -p));
                 o.positionCS = clip;
                 o.at = float4(v.pos.z * wide / px, p, px, band);
                 o.light = float4(light * room, light, gold, 0);

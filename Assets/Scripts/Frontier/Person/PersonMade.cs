@@ -44,7 +44,7 @@ namespace Why.Frontier
             {
                 saidWith = with_;
                 saidWithout = without;
-                said = Words(PersonState.Net.Outputs[i].id) + "\n<b><color=#FFFFFF>" + (with_ == without ? $"Twice as much: still \u2248 {with_} of 100." : $"Twice as much:{(PersonRoot.Upright ? " " : "\n")}\u2248 {with_} of 100, not {without}.") + "</color></b>";
+                said = Words(PersonState.Net.Outputs[i].id) + "\n<b><color=#FFFFFF>" + (with_ == without ? $"Sell twice as much: still \u2248 {with_} of 100 stay." : $"Sell twice as much, and{(PersonRoot.Upright ? " " : "\n")}\u2248 {with_} of 100 would stay, not {without}.") + "</color></b>";
             }
 
             return said;
@@ -194,23 +194,23 @@ namespace Why.Frontier
             float future = PersonRoot.Door(Lens.Future);
             Vector3 hand = o.Brow;
             // it leaves the brow and stands ahead of it and a little over it; where one asks what may come, higher, clear of the roads
-            Vector3 stand = hand + new Vector3(0.10f, 0.34f + 0.30f * future, 0.34f);
+            Vector3 stand = hand + new Vector3(0.10f, 0.12f + 0.42f * future, 0.40f);
             float out_ = Mathf.SmoothStep(0, 1, since / Leaves), turn = FlowClock.Wrapped * 0.5f;
             Vector3 at = Vector3.Lerp(hand + new Vector3(0, 0.05f, 0), stand, out_) + new Vector3(0, 0.08f * Mathf.Sin(Mathf.PI * out_), 0);
-            // lit from within, or a grey thing would be a stone
-            Color white = Color.Lerp(GraphStyle.Humans, Color.white, 0.35f) * 1.35f;
+            // a thing of the mind, in its blue: paler or larger it reads as lumps of stone or ice over the head
+            Color white = Color.Lerp(GraphStyle.Humans, Color.white, 0.08f) * 1.15f;
             At = at;
             Grown = out_;
             // the first copy has to be well away before the copies are named
             Copied = since > Leaves + 0.3f * Way;
-            Body(0, at, Half * (0.35f + 0.65f * out_), turn, white, door);
+            Body(0, at, 0.8f * Half * (0.35f + 0.65f * out_), turn, white, door);
             cast.Light(PersonGlow.Shine, at, 0.26f, GraphStyle.Humans, 0.16f * door * out_, -0.1f);
             Vector3 head = o.Head;
             Vector3 River(float u)
             {
                 PersonRiverLayer.Way(u, head.x, 0, out Vector3 p, out _, out _, out _);
                 p = PersonRiverLayer.OnStage(p, u, head.z);
-                p.y += 0.20f;
+                p.y += 0.04f;
                 return p;
             }
 
@@ -226,12 +226,12 @@ namespace Why.Frontier
                 if (t < 0.22f)
                 {
                     float a = t / 0.22f;
-                    Vector3 to = River(1.8f), over = 0.5f * (stand + to) + new Vector3(0.25f, 0.45f, 0);
+                    Vector3 to = River(1.8f), over = 0.5f * (stand + to) + new Vector3(0.20f, 0.22f, 0);
                     where = Vector3.Lerp(Vector3.Lerp(stand, over, a), Vector3.Lerp(over, to, a), a);
                 }
                 else where = River(Mathf.Lerp(1.8f, 13, (t - 0.22f) / 0.78f));
 
-                Body(k + 1, where, Half * 0.92f * Mathf.Clamp01((1 - t) / 0.12f), turn + 1.3f * k, white, door * Mathf.Lerp(1, 0.6f, t));
+                Body(k + 1, where, Half * 0.45f * Mathf.Clamp01((1 - t) / 0.12f), turn + 1.3f * k, white, door * Mathf.Lerp(0.85f, 0.5f, t));
             }
         }
 

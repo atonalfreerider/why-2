@@ -403,7 +403,7 @@ namespace Why.Frontier
             f.Unfold = Mathf.MoveTowards(f.Unfold, PersonRoot.Door(Lens.Future) > 0.35f ? 1 : 0.62f, dt / 1.9f);
             // of two each has them only where one asks what may come: anywhere else it would be a crowd
             float two = Mathf.SmoothStep(0, 1, PersonRoot.Two), ahead = PersonRoot.Door(Lens.Future), soft = PersonState.Choosing ? 0.1f : 1, there = which == 0 ? 1 : o.There;
-            float much = Mathf.Lerp(PersonRoot.At(0.75f, 0.30f, 0.30f, 0.06f, 1.0f), ahead, two) * there * soft, open = PersonRoot.Came(3.1f, 5.2f) * 1.16f;
+            float much = Mathf.Lerp(PersonRoot.At(0.46f, 0.26f, 0.0f, 0.06f, 1.0f), ahead, two) * there * soft, open = PersonRoot.Came(3.1f, 5.2f) * 1.16f;
             // of whoever owns the firm there are none before one asks: there is enough to look at
             if (o.Self.Work.id == "giant-founder") much *= f.Unfold;
             float lean = 0;
@@ -623,9 +623,9 @@ namespace Why.Frontier
                 said[1] = l.Same > 0 ? $"\u2248{l.Same} of 100: about as much" : null;
                 said[2] = l.Less > 0 ? $"\u2248{l.Less} of 100: less" : null;
                 if (l.Gone > 0) said[2] = (said[2] == null ? "" : said[2] + "\n") + $"\u2248{l.Gone} of 100: no longer alive";
-                said[3] = "five times and more";
+                said[3] = l.Five > 0 ? $"\u2248{l.Five} of 100: five times and more" : null;
                 // where the screen stands upright they are parted in two lines, to stand above or under their road
-                for (int i = 0; i < 4; i++) narrow[i] = said[i]?.Replace(": ", ":\n").Replace("five times and", "five times\nand").Replace("twice as much and", "twice as much\nand");
+                for (int i = 0; i < 4; i++) narrow[i] = said[i]?.Replace(": ", ":\n").Replace("twice as much and", "twice as much\nand");
             }
 
             bool dirty = false;

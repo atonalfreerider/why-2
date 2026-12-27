@@ -9,7 +9,7 @@ namespace Why.Frontier
     /// </summary>
     public sealed class PersonMoat
     {
-        const int MostYears = 15, Panels = 12;
+        const int MostYears = 24, Panels = 12;
 
         /// <summary>Of a grown one, metres: how far from the middle of the neck the first ring begins, and how far the last may reach beyond it.</summary>
         const float Inner = 0.235f, Reach = 0.40f;
@@ -84,7 +84,7 @@ namespace Why.Frontier
             {
                 PersonCast.One o = cast.Two[who];
                 PersonSelf s = o.Self;
-                bool has = s != null && s.MoatIs != "none" && s.Work.id != "giant-founder";
+                bool has = s != null && s.MoatIs != "none";
                 float want = has ? RowsOf(s.MoatYears) : 0;
                 rows[who] = Mathf.Abs(want - rows[who]) < 0.02f ? want : Mathf.Lerp(rows[who], want, 1 - Mathf.Exp(-4 * dt));
                 if (s != null && of[who] != s.Work.Moat) Colour(who, s.Work.Moat);

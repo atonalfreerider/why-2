@@ -120,8 +120,10 @@ namespace Why.Frontier
                 float share = made[i].part / 96f, thick = 0.012f + 0.21f * share * 0.72f;
                 float down = Mathf.Deg2Rad * (2 + 14 * i), reach = i % 2 == 0 ? 1.12f : 0.90f;
                 Vector3 far = Into + reach * (Mathf.Cos(down) * Back + Mathf.Sin(down) * Vector3.down);
-                Vector3 near = Into + new Vector3(0.015f * (i - 2), -0.26f, -0.05f - 0.012f * i), middle = Vector3.Lerp(far, Into, 0.42f) + new Vector3(0, -0.04f, 0);
-                Limb(far, middle, near, Into + new Vector3(0.022f * (i - 2), 0.02f * (i % 2), 0.012f * (2 - i)), thick, 0.25f * thick, 9, i);
+                // each ends just under the cut of the neck, coming up to it: no end of one bulges out behind the neck
+                Vector3 end = Into + new Vector3(0.022f * (i - 2), -thick - 0.02f * (i % 2), 0.012f * (2 - i));
+                Vector3 near = end + new Vector3(0, -0.22f, -0.03f), middle = Vector3.Lerp(far, Into, 0.42f) + new Vector3(0, -0.08f, 0);
+                Limb(far, middle, near, end, 0.8f * thick, 0.25f * thick, 9, i);
                 // one rootlet off each
                 Vector3 off = Vector3.Lerp(far, middle, 0.75f);
                 Limb(off + new Vector3(0, -0.13f, 0) + 0.22f * Back, off + new Vector3(0, -0.08f, 0) + 0.12f * Back, off + new Vector3(0, -0.03f, 0), off, 0.50f * thick, 0.10f * thick, 5, i + 11);
@@ -256,7 +258,7 @@ namespace Why.Frontier
                 * (1 - PersonRoot.Two) * PersonRoot.Ground * PersonRoot.Show.x;
             Shows = on * shown;
             if (roots.gameObject.activeSelf != on > 0.01f) roots.gameObject.SetActive(on > 0.01f);
-            if (on > 0.01f) Roots(o, on, 0.34f);
+            if (on > 0.01f) Roots(o, on, 0.22f);
             if (drawn.enabled != ways > 0) drawn.enabled = ways > 0;
             if (ways > 0 || used > 0)
             {

@@ -184,13 +184,14 @@ namespace Why.Frontier
         {
             next -= dt;
             float here = Mathf.Clamp01(Rest / 0.6f * Arrived);
+            // a few at a time, or the whole mind is lit at once and reads as a pale cap
             for (int k = 0; k < 4 && next <= 0; k++)
             {
-                next += 0.10f;
+                next += 0.36f;
                 turn = (turn + 37) % N;
                 float x = Mathf.Clamp(all[turn].Rest * 2, -0.98f, 0.98f), y = (all[turn].Chance * 2 - 1) * Mathf.Sqrt(1 - x * x);
                 bool stay = kept[turn] > 0.5f;
-                Color c = stay || Self.Work.Parts > 0 ? Self.Owns ? new Color(1.0f, 0.68f, 0.22f) : GraphStyle.Humans + new Color(0.10f, 0.10f, 0.10f) : all[turn].Tier == 0 ? GraphStyle.Matter : all[turn].Tier == 1 ? GraphStyle.Life : GraphStyle.Humans;
+                Color c = stay || Self.Work.Parts > 0 ? Self.Owns ? new Color(1.0f, 0.68f, 0.22f) : GraphStyle.Humans : all[turn].Tier == 0 ? GraphStyle.Matter : all[turn].Tier == 1 ? GraphStyle.Life : GraphStyle.Humans;
                 Mind?.Light(stage.TransformDirection(new Vector3(x, y, -1)), c, here);
                 // what goes on lights the shard it leaves by as well
                 if (!stay) Mind?.Light(stage.TransformDirection(new Vector3(x, y - 1, 1)), c, 0.8f * here);

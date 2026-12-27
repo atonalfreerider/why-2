@@ -45,7 +45,7 @@ is a picture of the book and no measurement of nature.
 | `eras/<era>.json`, `eras/<era>.py` | the words and sources; the functions |
 | [check.py](check.py), [results.json](results.json) | works everything out anew; what came out last |
 | [CHECKS.md](CHECKS.md) | what a second reader changed in each era, and what nobody could verify |
-| [clock/](clock/RESULT.md) | the clock set back 39 times, and 3,893 lines of thirteen kinds: which law would have foretold what came, and why ([scores](clock/SCORES.md), [plan](clock/PLAN.md)) |
+| [clock/](clock/RESULT.md) | the clock set back 39 times, and 3,893 lines of thirteen kinds: which law would have foretold what came, and why ([scores](clock/SCORES.md), [plan](clock/PLAN.md); as a page with every clock to pull and the forecasts from today: [clocks/index.html](../../Docs/theory/clocks/index.html), its data by `clock/page.py`) |
 | [reads/](reads/RESULT.md) | does a model that reads know more than the numbers? No, in none of four questions |
 | [today/](today/README.md) | what the tested laws say from today on about states, firms and the people at their head ([plan](today/PLAN.md)) |
 | [ways/](ways/README.md) | what became of others who went each of sixteen ways, what one ask brings, which places are narrow: the usual shares for [one person](../personal/README.md) |

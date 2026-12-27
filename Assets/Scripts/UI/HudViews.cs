@@ -55,11 +55,11 @@ namespace Why.UI
         const string Folder = "UI/views/";
         const float Side = 88, TallSide = HudKit.PortraitMargin, Between = 18, Apart = 72, HeadHeight = 36, NameHeight = 25, AskLine = 18.5f, GroupGap = 26;
 
-        /// <summary>The least widths of a picture, tried one after the other until the whole sheet is on the screen at once.</summary>
-        static readonly float[] Least = { 190, 156, 128 };
-
-        /// <summary>The widest a picture gets: it holds 512 pixels.</summary>
-        const float Widest = 256;
+        /// <summary>
+        /// The least and the greatest width of a picture (which holds 512 pixels), tried one after the other until the whole sheet is
+        /// on the screen at once.
+        /// </summary>
+        static readonly (float least, float most)[] Widths = { (190, 256), (190, 226), (176, 200), (156, 178), (128, 156) };
 
         readonly GraphRoot root;
         readonly UiFade fade;
@@ -299,9 +299,9 @@ namespace Why.UI
             scroll.viewport.Fill(0, below, 0, top + (tall ? 44 : 62));
 
             float y = 0, room = size.y - below - top - 62;
-            for (int i = 0; i < Least.Length; i++)
+            foreach ((float least, float most) in Widths)
             {
-                y = Lay(side, inner, Least[i]);
+                y = Lay(side, inner, least, most);
                 if (tall || y - GroupGap <= room) break;
             }
 
@@ -312,8 +312,8 @@ namespace Why.UI
             content.anchoredPosition = Vector2.zero;
         }
 
-        /// <summary>Lays the groups out with pictures no narrower than this; how high that is.</summary>
-        float Lay(float side, float inner, float least)
+        /// <summary>Lays the groups out with pictures no narrower and no wider than this; how high that is.</summary>
+        float Lay(float side, float inner, float least, float most)
         {
             float y = 0;
             for (int g = 0; g < groups.Count;)
@@ -323,7 +323,7 @@ namespace Why.UI
                 while (!tall && last < groups.Count && groups[last].Beside && tiles + groups[last].Tiles.Count <= Fit(inner, last - g, least)) tiles += groups[last++].Tiles.Count;
                 float gaps = (last - g - 1) * (Apart - Between);
                 int columns = tall ? 2 : Mathf.Max(1, Mathf.Min(tiles, Fit(inner, last - g - 1, least)));
-                float width = Mathf.Min((inner - gaps + Between) / columns - Between, Widest), high = width * 9 / 16, asks = AskLine * (width < 170 ? 3 : 2) + 1, step = high + NameHeight + asks + 12, x = side;
+                float width = Mathf.Min((inner - gaps + Between) / columns - Between, most), high = width * 9 / 16, asks = AskLine * (width < 170 ? 3 : 2) + 1, step = high + NameHeight + asks + 12, x = side;
                 int at = 0;
                 for (; g < last; g++)
                 {

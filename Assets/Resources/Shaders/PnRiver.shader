@@ -1,7 +1,7 @@
 // The river of value: a hundred strands of light, each a part of a hundred of the money that runs past somebody in a year. It comes from the
-// crown at the height of the head, as broad as the money is, bright, its packets of light running to the head; ahead of the person the strands
-// draw together into a cord, go through the head, open again behind it half as broad and half as bright, run away and are gone. So one sees
-// what comes in and what goes on. Those that stay end in the mind and run from there down the arms into the hands, under the scales of a moat. A strand is a strip
+// crown of the Tree behind them at the height of the head, as broad as the money is, bright, its packets of light running to the head; the
+// strands draw together into a cord, enter at the nape and pass the mind. What runs on leaves under the chin and falls away ahead and down,
+// half as bright, and is gone. So one sees what comes in and what goes on. Those that stay end in the mind. A strand is a strip
 // turned to the eye, made of straight pieces; its way is worked out here from a few numbers, so a handle moves it at once. The same strips,
 // each with four places of its own (PN_THREADS), are what made somebody, running into the nape, and the ways of money outside the river.
 Shader "Why/PnRiver"
@@ -13,9 +13,8 @@ Shader "Why/PnRiver"
         _Fade ("Behind the head: gone at, whole at; metres to a third far off; light", Vector) = (-1.5, -0.2, 22, 0.6)
         _Spring ("Springs from the heads of those who pay: from, to, how much; 1: whoever stands hides what goes on behind the head", Vector) = (2.2, 3.6, 0, 1)
         _Mix ("Colour before it is sorted", Vector) = (0.5, 0.5, 0.5, 0)
-        _Kept ("Light of what stays, its thickness, how far it has come down the arm, how bright one of many is there", Vector) = (1, 1.35, 1, 1)
+        _Kept ("Light of what stays, its thickness, unused, how bright one of many is there", Vector) = (1, 1.35, 0, 1)
         _Calm ("Light of the three tiers", Vector) = (0.70, 1.0, 1.05, 0)
-        _Armour ("1: scales lie round the forearms", Float) = 0
     }
 
     SubShader
@@ -40,12 +39,11 @@ Shader "Why/PnRiver"
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _River, _Ring, _Fade, _Spring, _Mix, _Kept, _Calm;
-                float _Armour;
             CBUFFER_END
 
             struct Attributes
             {
-                float3 pos : POSITION;      // strand, place along it (metres upstream of the head; from 100 on a part of the far way; below -50 a part of the arm), side
+                float3 pos : POSITION;      // strand, place along it (metres upstream of the head; from 100 on a part of the far way), side
                 float4 more : TEXCOORD0;    // x is the step to the next place
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
@@ -54,7 +52,7 @@ Shader "Why/PnRiver"
             {
                 float4 positionCS : SV_POSITION;
                 float4 at : TEXCOORD0;                      // across it in metres, along it in metres, pixels of a metre, breadth of its glow
-                float4 light : TEXCOORD1;                   // of the strand, of its band, how much it is gold, place along the arm
+                float4 light : TEXCOORD1;                   // of the strand, of its band, how much it is gold
                 nointerpolation float4 own : TEXCOORD2;     // tier, chance, chance, which strand
                 float mixed : TEXCOORD3;
                 UNITY_VERTEX_OUTPUT_STEREO
@@ -62,9 +60,8 @@ Shader "Why/PnRiver"
 
             #define NOWHERE float4(2, 2, 2, 1)
             #define PN_CORD 0.07        // metres: the radius of the cord that goes through a head
-            #define PN_CLEAR 0.27       // metres from the middle that the river keeps free behind the head, as broad as shoulders
             #define PN_PIECE 0.36       // metres of one straight piece of a strand
-            #define PN_BACK 1.68        // the first place behind the head; places lie a third of a piece apart
+            #define PN_BACK 1.68        // the first place past the head; places lie a third of a piece apart
 
             float _PnRoadOver;    // 1 while the roads ahead are looked at
             TEXTURE2D_FLOAT(_PnThread); // a column a way: 0 to 3 its four places, 4 colour and light, 5 thickness, kind (0 a cause, 1 money), chance, how far it has come
@@ -122,17 +119,13 @@ Shader "Why/PnRiver"
                 }
                 else
                 {
-                    // behind the head it leaves level, parted into two that pass beside the neck and only sink beyond the shoulders:
-                    // seen from anywhere it is the head it runs through, never the trunk
-                    float back = -p, parted = smoothstep(0.0, 0.55, back);
-                    // the two go on apart from each other: straight back they would come to lie over the breast for whoever looks a little from the side
-                    // no corner anywhere behind the head: what begins at a distance begins round
-                    float beyond = 0.5 * (back - 0.22 + sqrt((back - 0.22) * (back - 0.22) + 0.06));
-                    // and no more than half as broad as it came: what goes on is not to be taken for what comes in
-                    float wide = 0.72 * PN_CLEAR + 0.09 * beyond + abs(a.x) * lerp(0.08, 0.22 * _River.x, smoothstep(0.10, 1.6, back));
-                    float2 gone = float2((a.x < 0 ? -1 : 1) * wide, own.y * 0.9 + 0.05 * smoothstep(0.1, 0.5, back) - 0.34 * smoothstep(0.35, 1.5, back));
-                    at = lerp(own, gone, parted);
-                    cord = 1 - parted;
+                    // past the mind it falls: down through the throat, out under the chin and in a wide curve ahead and down, spreading a little;
+                    // never across the face, nor into the roads
+                    float back = saturate(-p / PN_BACK);
+                    cord = 1 - smoothstep(0.0, 0.55, back);
+                    float3 fall = Bend(float3(0, 0, 0), float3(0, -0.50, 0.04), float3(0, -0.86, -0.22), float3(0, -1.45, -1.30), back);
+                    float wide = lerp(own.x, a.x * min(_River.x, 2.4) * 0.45, smoothstep(0.15, 1.0, back));
+                    return PnCourseAt(0).at + fall + float3(wide, own.y * (1 - back), 0);
                 }
 
                 // straight pieces with small kinks, not in the cord and not far off; behind the head smooth curves
@@ -245,30 +238,6 @@ Shader "Why/PnRiver"
                 float4 a = LOAD_TEXTURE2D_LOD(_PnStrand, int2(i, 0), 0), b = LOAD_TEXTURE2D_LOD(_PnStrand, int2(i, 1), 0), c = LOAD_TEXTURE2D_LOD(_PnStrand, int2(i, 2), 0), e = LOAD_TEXTURE2D_LOD(_PnStrand, int2(i, 3), 0);
                 float dots = PnDot();
                 o.own = float4(a.y, a.z, c.y, i);
-                if (v.pos.y < -50)
-                {
-                    // the way of a strand that stays: out of the mind, down the nape, over shoulder, elbow and wrist into the palm
-                    if (a.w < 0.004) return o;
-                    float r = v.pos.y + 100, on = a.w * _Kept.x * _Kept.w * _PnShow.x * (1 - smoothstep(_Kept.z - 0.08, _Kept.z + 0.001, r)) * smoothstep(0.0, 0.04, r);
-                    int hand = (int)(c.x + 0.5);
-                    float3 start = float3(Cord(a.x, a.z) * PN_CORD, 0);
-                    float3 q = PnArmAt(r, hand, b.w, i, start), n = PnArmAt(r + 0.011, hand, b.w, i, start), m = PnArmAt(r - 0.011, hand, b.w, i, start);
-                    float4 clip = TransformObjectToHClip(q), c1 = TransformObjectToHClip(n), c0 = TransformObjectToHClip(m);
-                    float2 d = (c1.xy / c1.w - c0.xy / c0.w) * _ScreenParams.xy;
-                    d /= max(length(d), 1e-4);
-                    float px = PnPixels(clip), thick = _River.y * max(1, _Kept.y * 0.9) * lerp(0.5, 1, _Kept.w), wide = max(3 * thick * px, 1.7 * dots);
-                    // seen through the glass of the head and through arms and hands, not through the trunk: down the nape it lies just under the back.
-                    // On the forearm it runs under the scales where there are any, and comes out in the palm
-                    float fore = _Armour > 0.5 ? 0.030 : lerp(0.09, 0.048, smoothstep(0.62, 0.80, r));
-                    clip.z = PnNearer(clip, q, r < 0.42 ? lerp(0.15, 0.062, smoothstep(0.06, 0.16, r)) : r < 0.57 ? 0.09 : fore);
-                    clip.xy += float2(-d.y, d.x) * v.pos.z * wide * 2 / _ScreenParams.xy * clip.w;
-                    o.positionCS = clip;
-                    o.at = float4(v.pos.z * wide / px, 0, px, 0);
-                    o.light = float4(on, 0, 2, r);
-                    o.mixed = smoothstep(0.0, 0.12, r);
-                    return o;
-                }
-
                 float p = v.pos.y < 99 ? v.pos.y : 2.6 + (v.pos.y - 100) * (_PnShow.z - 2.6), step_ = max(0.012, 0.3 * v.more.x);
                 PnBed bed, other;
                 float cord, cord1, gold, gold1;
@@ -289,9 +258,10 @@ Shader "Why/PnRiver"
                 // over the roads ahead it gives a third (PersonFieldLayer): nothing competes with them
                 light *= lerp(1, 0.33, _PnRoadOver * smoothstep(0.15, 0.55, p) * (1 - smoothstep(3.6, 5.2, p)));
                 // where it goes through the head it is seen through it
-                float u_ = p / 0.2;
-                // past the head, whoever stands hides it: drawn as if it were beyond them, from whatever side one looks
-                if (_River.w > -0.5) clip.z = PnNearer(clip, q, lerp(max(bed.near, 0.16 * exp(-u_ * u_)), -(2.4 * max(-p, 0) + 0.9), _Spring.w * smoothstep(0.05, 0.20, -p)));
+                float u_ = p / 0.34;
+                // it comes in at the nape, seen through the neck; in the throat the face hides it, until it has come out under the chin
+                float inside = _Spring.w * smoothstep(0.08, 0.20, -p) * (1 - smoothstep(0.75, 1.05, -p));
+                if (_River.w > -0.5) clip.z = PnNearer(clip, q, lerp(max(bed.near, 0.42 * exp(-u_ * u_)), -0.55, inside));
                 clip.xy += float2(-d.y, d.x) * v.pos.z * wide * 2 / _ScreenParams.xy * clip.w;
                 // behind the head half the light: it has been, and runs away
                 if (_River.w > -0.5) light *= lerp(1, 0.5, smoothstep(0.02, -0.30, p));
@@ -309,35 +279,12 @@ Shader "Why/PnRiver"
                 return exp(-0.5 * x * x / (s * s)) * sigma / s;
             }
 
-            // what stays, from close to the eye: a ribbon of fine ones
-            float Ribbon(float x, float along, float chance, float sigma, float px)
-            {
-                float close = saturate((px - 520) / 500), one = Line(x, sigma, px), many = 0;
-                if (close <= 0) return one;
-                for (int k = 0; k < 5; k++)
-                {
-                    float h = PnHash(float2(chance * 97, k + 3));
-                    many += Line(x - ((k + 0.5) / 5 - 0.5) * 3.6 * sigma, 0.30 * sigma, px) * (0.5 + 1.0 * h);
-                }
-
-                return lerp(one, many, close);
-            }
-
             // a packet of light: it comes on over one piece and goes out over the next two
             float Packet(float q) { return smoothstep(0, 0.14, q) * (1 - smoothstep(0.14, 0.52, q)); }
 
             half4 Frag(Varyings i) : SV_Target
             {
                 float x = i.at.x, u = i.at.y, px = i.at.z, sigma = min(_River.y, 0.0042), broad = min(1, 1.7 / _River.x);
-                if (i.light.z > 1.5)
-                {
-                    // down the arm the packets run outward
-                    float k = floor(i.light.w * 24 + i.own.z), pulse = Packet(frac(PnRun(0.62) - k / 7 + i.own.y * 0.3));
-                    float thick = sigma * max(1, _Kept.y * 0.9) * lerp(0.5, 1, _Kept.w), on = i.light.x * (0.26 + 0.95 * pulse) * (1 - 0.55 * saturate((px - 520) / 500));
-                    float3 hue = lerp(PnTier(i.own.x) * 0.95 + 0.02, PN_KEPT, i.mixed);
-                    return half4(hue * Ribbon(x, i.light.w * 0.6, i.own.y, thick, px) * on + (PN_MIND * 0.60 + 0.32) * Line(x, sigma * 0.4, px) * on * 0.45 * (1 - 0.7 * saturate((px - 520) / 500)), 0);
-                }
-
                 // straight pieces, each of one tone, parted by a notch
                 float f = (u + PN_BACK) / PN_PIECE + floor(i.own.y * 3) / 3, piece = floor(f), in_ = f - piece;
                 float tone = 0.45 + 1.1 * PnHash(float2(i.own.w, piece + 3)), notch = lerp(1, smoothstep(0.0, 0.085, min(in_, 1 - in_)), saturate(px * 0.012 - 0.6));

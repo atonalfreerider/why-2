@@ -1370,18 +1370,17 @@ namespace Why.Frontier
         {
             if (now == null || !now.built || now.head == null) return;
             bool gone = away >= 1;
-            now.headR.forceRenderingOff = now.gemR.forceRenderingOff = gone;
-            if (!now.headR.enabled && !gone && away > 0) now.headR.enabled = now.gemR.enabled = true;
+            now.head.Off = gone;
+            if (!now.head.Shown && !gone && away > 0) now.head.Shown = true;
             if (!gone)
             {
-                now.head.localPosition = now.At(now.room.Head - away * (now.room.Head + 0.9f * now.room.HeadHigh), now.room.HeadAt);
+                now.Stand(now.room.Head - away * (now.room.Head + 0.9f * now.room.HeadHigh), 0);
                 // as bright as at rest while it goes, though the words of the picture are held back
-                float show = NextStage.Shown * NextStage.Shown;
-                now.glass.SetFloat(ShowId, show);
-                now.behind.SetFloat(ShowId, show);
+                now.head.Alpha = NextStage.Shown * NextStage.Shown;
+                now.head.Tick();
                 now.shown = -1;
             }
-            else if (!NextState.Yearly) now.headR.enabled = now.gemR.enabled = false;
+            else if (!NextState.Yearly) now.head.Shown = false;
         }
     }
 }

@@ -190,11 +190,9 @@ namespace Why.Economy.Layers
             // The spine: from the head up into the memory at the mind's base.
             MindDiagram.Thread(b, place + Vector3.up * 1.9f, PersonFocus.Mind + MindDiagram.Memory(1) + Vector3.down * .3f, WithAlpha(White, .6f), 1.6f, Glow, 0);
             Lines(b, Part.Atom, true, "Atom mind");
-            // The figure (moves): body, head, the gold ring of one in control, its balance-sheet rings.
+            // The person (moves): a head with the mind in it, the gold ring of one in control, its balance-sheet rings.
             var f = new LineMeshBuilder(); Color body = now.InControl ? Gold : White;
-            f.AddSegment(Vector3.zero, Vector3.up * 1.25f, body, 3, .05f, Id(Part.Atom), Glow);
-            f.AddSegment(Vector3.up * .95f + Vector3.left * .45f, Vector3.up * .95f + Vector3.right * .45f, body, 2.2f, .04f, Id(Part.Atom), Glow);
-            MindDiagram.Sphere(f, Vector3.up * 1.55f, .25f, body, 2.2f, Glow);
+            MindDiagram.Head(f, Vector3.up * .15f, 1.7f, body, 2.4f, Id(Part.Atom), Glow);
             MindDiagram.Ring(f, Vector3.up * .02f, .55f, body, 2, Glow, false);
             MindDiagram.Ring(f, Vector3.up * .06f, .45f + Mathf.Log10(1 + Math.Max(0, now.Wealth)) * .09f, Gold, 1.6f, Glow, false);
             if (now.Debt > 0) MindDiagram.Ring(f, Vector3.up * .12f, .4f + Mathf.Log10(1 + now.Debt) * .08f, Rose, 1.6f, Glow, false);
@@ -401,7 +399,7 @@ namespace Why.Economy.Layers
             path = walk.ToArray(); pathRecord = records.ToArray(); pathLength = new float[path.Length];
             for (int k = 1; k < path.Length; k++) pathLength[k] = pathLength[k - 1] + Vector3.Distance(path[k - 1], path[k]);
             var w = new LineMeshBuilder();
-            w.AddSegment(Vector3.zero, Vector3.up * 1.4f, White, 3, .06f, Id(Part.Ladder), Glow); MindDiagram.Sphere(w, Vector3.up * 1.75f, .3f, White, 2.4f, Glow);
+            MindDiagram.Head(w, Vector3.up * .15f, 1.9f, White, 2.4f, Id(Part.Ladder), Glow);
             MindDiagram.Ring(w, Vector3.up * .03f, .7f, Gold, 2.4f, Glow, false);
             walker = Lines(w, Part.Ladder, false, "Ladder walker"); walker.transform.localPosition = path[0];
             // drawn after every line of the view (queue 3252): the path, the hills' outlines, the wave's ribs and the gold lines

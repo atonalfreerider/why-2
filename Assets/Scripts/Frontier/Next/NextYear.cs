@@ -16,7 +16,7 @@ namespace Why.Frontier
     /// every line, fills its lane and stands for "eight of ten". A road whose publisher has no newer figure ends in a small cut piece, and
     /// dots lead on from there. In a year of the past what came flies in: through the gate, or past it, and then it lies
     /// outside, dark, beside the post it passed, tied to its gate. For the year to come the gates stand open and empty, and loose plates
-    /// breathe in them. At the left a head in profile, the mind lying lengthwise in it, looks along the lanes. Every number is read from
+    /// breathe in them. At the left a head (Heads/Head.cs), the mind in it, looks along the lanes. Every number is read from
     /// year.json (Tools/frontier/predict/year); what was worked out carries its sign.
     /// </summary>
     public sealed partial class NextYear : GraphLayer
@@ -332,10 +332,10 @@ namespace Why.Frontier
         }
 
         bool built;
-        Material solid, glass, behind, beam;
-        Mesh roads, ray, skin;
-        Transform head, gem;
-        MeshRenderer roadsR, headR, gemR, rayR;
+        Material solid, beam;
+        Mesh roads, ray;
+        Head head;
+        MeshRenderer roadsR, rayR;
         LabelSystem labels;
         readonly List<LabelSpec> specs = new List<LabelSpec>();
         LabelSpec[] names;
@@ -458,7 +458,6 @@ namespace Why.Frontier
             float name = upright ? 1.2f * r.Name : 0;
             r.Travel = Mathf.Max(2, 0.5f * (r.Lane - name) - r.Plate - 2.5f * u);
             room = r;
-            Head();
         }
 
         /// <summary>Half the length of what lies past a gate on a wide screen, a part of the gate's breadth.</summary>
@@ -498,8 +497,6 @@ namespace Why.Frontier
             }
 
             solid = new Material(shader) { name = "Next year", renderQueue = 2100 };
-            glass = Glass("Next year glass", 3100, UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha, UnityEngine.Rendering.CullMode.Back);
-            behind = Glass("Next year glass, far side", 3095, UnityEngine.Rendering.BlendMode.One, UnityEngine.Rendering.CullMode.Front);
             beam = Glass("Next year beam", 3090, UnityEngine.Rendering.BlendMode.One, UnityEngine.Rendering.CullMode.Off);
 
             picture = new GameObject("Year picture").transform;
@@ -513,13 +510,7 @@ namespace Why.Frontier
             ray.MarkDynamic();
             roadsR = Under(AddMesh("Year lanes", roads, solid));
             rayR = Under(AddMesh("Year beam", ray, beam));
-            skin = new Mesh { name = "Year head" };
-            headR = Under(AddMesh("Year head", skin, glass));
-            headR.sharedMaterials = new[] { glass, behind };
-            gemR = Under(AddMesh("Year mind", StoneMesh(), solid));
-            head = headR.transform;
-            gem = gemR.transform;
-            gem.SetParent(head, false);
+            head = new Head(picture, "sapiens", PeoplesData.Blue, 3100, "Year head") { Bright = 1.1f };
 
             names = new LabelSpec[lines.Length];
             picks = new Pick[lines.Length];
@@ -877,7 +868,7 @@ namespace Why.Frontier
         // ------------------------------------------------------------------ plates
 
         /// <summary>What a corner is part of, as the shader knows it.</summary>
-        const int Plate = 1, Loose = 2, Run = 3, Real = 4, Missed = 5, HeadGlass = 6, Gem = 7, Beam = 8, Frame = 9, Blade = 10, Tie = 11;
+        const int Plate = 1, Loose = 2, Run = 3, Real = 4, Missed = 5, Beam = 8, Frame = 9, Blade = 10, Tie = 11;
 
         /// <summary>The tier of what belongs to none: the blade.</summary>
         const int Pale = 3;
@@ -1316,194 +1307,51 @@ namespace Why.Frontier
 
         // ------------------------------------------------------------------ the head
 
-        /// <summary>
-        /// The head in profile, few panes of glass, looking to the right: the places of its corners, z ahead (to the right), y up, x
-        /// toward the viewer, the crown about one over the chin. First its outline, from the nape over the crown, down the brow, the nose,
-        /// the lips and the chin and round the neck; then what lies within and gives the panes their lean.
-        /// </summary>
-        static readonly Dictionary<string, Vector3> Profile = new Dictionary<string, Vector3>
+        /// <summary>How far the head turns from the side toward the viewer, degrees.</summary>
+        const float Toward = 24f;
+
+        /// <summary>The point of the head (metres of its shape) that stands at its place in the picture and that it nods about.</summary>
+        static readonly Vector3 Turns = new Vector3(0, 0.103f, 0.007f);
+
+        /// <summary>Units of the picture for a metre of head: from the back of the skull to the tip of the nose it is HeadHigh pixels long.</summary>
+        float HeadSize => room.HeadHigh * Px / (head.Shape.Front - head.Shape.Back);
+
+        /// <summary>Puts the head at its place, turned to the right of the picture and a little to the viewer, nodded by so many degrees.</summary>
+        void Stand(float x, float nodded)
         {
-            { "nape", P(-0.215f, 0.235f) }, { "low", P(-0.355f, 0.375f) }, { "occ", P(-0.455f, 0.565f) }, { "back", P(-0.430f, 0.775f) }, { "topb", P(-0.270f, 0.945f) },
-            { "crown", P(0.020f, 1.020f) }, { "fore1", P(0.275f, 0.935f) }, { "fore", P(0.385f, 0.800f) }, { "brow", P(0.430f, 0.655f) }, { "nasion", P(0.388f, 0.588f) },
-            { "bridge", P(0.462f, 0.500f) }, { "tip", P(0.555f, 0.392f) }, { "under", P(0.432f, 0.345f) }, { "phil", P(0.422f, 0.308f) }, { "ulip", P(0.466f, 0.264f) },
-            { "mouth", P(0.400f, 0.224f) }, { "llip", P(0.450f, 0.182f) }, { "fold", P(0.385f, 0.128f) }, { "chin", P(0.432f, 0.062f) }, { "chinb", P(0.362f, -0.012f) },
-            { "uchin", P(0.205f, -0.005f) }, { "throat", P(0.075f, -0.035f) }, { "neckf", P(0.165f, -0.320f) }, { "neckb", P(-0.335f, -0.285f) },
-            { "eye", P(0.265f, 0.580f, 0.10f) }, { "wing", P(0.355f, 0.378f, 0.07f) }, { "lips", P(0.295f, 0.224f, 0.09f) }, { "cheek", P(0.165f, 0.415f, 0.30f) },
-            { "jaw", P(-0.045f, 0.165f, 0.24f) }, { "side", P(0.180f, 0.070f, 0.17f) }, { "ear", P(-0.075f, 0.470f, 0.40f) }, { "temple", P(0.135f, 0.745f, 0.32f) },
-            { "skull", P(-0.200f, 0.720f, 0.32f) }, { "neck", P(-0.085f, -0.070f, 0.20f) }
-        };
-
-        static Vector3 P(float ahead, float up, float near = 0) => new Vector3(near, up, ahead);
-
-        /// <summary>The panes of the side one sees; the far side is its mirror.</summary>
-        const string Panes =
-            "crown fore1 temple,fore1 fore temple,fore brow temple,brow eye temple,brow nasion eye,nasion bridge eye,bridge wing eye,bridge tip wing,tip under wing," +
-            "under phil wing,phil lips wing,phil ulip lips,ulip mouth lips,mouth llip lips,llip fold lips,fold side lips,fold chin side,chin chinb side,chinb uchin side," +
-            "uchin throat side,throat jaw side,side jaw lips,lips jaw cheek,lips cheek wing,wing cheek eye,eye cheek ear,eye ear temple,temple ear skull,crown temple skull," +
-            "crown skull topb,topb skull back,back skull occ,occ skull ear,occ ear low,low ear jaw,low jaw nape,cheek jaw ear,nape jaw neck,jaw throat neck," +
-            "throat neckf neck,neckf neckb neck,neckb nape neck";
-
-        const string Outline = "nape low occ back topb crown fore1 fore brow nasion bridge tip under phil ulip mouth llip fold chin chinb uchin throat neckf neckb nape";
-
-        /// <summary>The ridges within that catch light: the brow, the line of the lips, the wing of the nose, the jaw.</summary>
-        static readonly (string a, string b, float light)[] Ridges =
-            { ("brow", "eye", 0.8f), ("mouth", "lips", 1f), ("under", "wing", 0.6f), ("chinb", "side", 0.55f), ("side", "jaw", 0.7f), ("jaw", "low", 0.35f) };
-
-        /// <summary>From the back of the skull to the tip of the nose; the middle of that, and the height the head turns about.</summary>
-        const float SkullLong = 1.01f, Middling = 0.05f, TurnsAt = 0.47f;
-
-        /// <summary>How far the panes come toward the viewer, against how broad they are.</summary>
-        const float Deep = 0.55f;
-
-        /// <summary>Where the mind lies, how long it is, where the look starts: at the brow.</summary>
-        static readonly Vector3 Within = P(-0.015f, 0.665f), Brow = P(0.445f, 0.652f, 0.05f);
-
-        /// <summary>A place of the head from the point it turns about, in the picture's own measure.</summary>
-        Vector3 OnHead(Vector3 p, float near)
-        {
-            float s = room.HeadHigh / SkullLong, x = room.Head + (p.z - Middling) * s, y = room.HeadAt + (p.y - TurnsAt) * s;
-            // the eye would push what stands out of the picture away from its middle: it is drawn in by as much, so that the profile keeps its lines
-            float eye = 0.5f * room.High / Mathf.Tan(CameraRig.FieldOfView * Mathf.Deg2Rad * 0.5f), far = (eye - near) / eye;
-            x = 0.5f * room.Wide + (x - 0.5f * room.Wide) * far;
-            y = 0.5f * room.High + (y - 0.5f * room.High) * far;
-            return At(x, y, near) - At(room.Head, room.HeadAt);
-        }
-
-        /// <summary>Which edges of the panes are lit, and how much.</summary>
-        static Dictionary<string, float> Edges()
-        {
-            Dictionary<string, float> light = new Dictionary<string, float>(StringComparer.Ordinal);
-            void Light(string a, string b, float how) => light[string.CompareOrdinal(a, b) < 0 ? a + " " + b : b + " " + a] = how;
-            string[] round = Outline.Split(' ');
-            for (int i = 1; i < round.Length; i++) Light(round[i - 1], round[i], 1);
-            Light("neckf", "neckb", 0.3f);
-            foreach ((string a, string b, float how) in Ridges) Light(a, b, how);
-            return light;
+            float a = Toward * Mathf.Deg2Rad, size = HeadSize;
+            Quaternion look = Quaternion.Euler(0, 0, nodded) * Quaternion.LookRotation(new Vector3(Mathf.Cos(a), 0, -Mathf.Sin(a)), Vector3.up);
+            head.Place(At(x, room.HeadAt) - look * (Turns * size), look, size);
         }
 
         static (Vector3 a, Vector3 b, Vector3 c, Vector3 lit)[] near;
 
         /// <summary>
-        /// The near side of the same head for others who need one (the other mind that helpers bargain with): the corners of each pane, z ahead,
-        /// y up, x toward the viewer, round the point it turns about, one from crown to chin; and how much the edge opposite each corner is lit.
+        /// The near side of the same head for others who draw one themselves (the other mind that helpers bargain with): the corners of each
+        /// facet, z ahead, y up, x toward the viewer, round the point it turns about, one from crown to chin; and how much the edge opposite
+        /// each corner is lit.
         /// </summary>
         internal static (Vector3 a, Vector3 b, Vector3 c, Vector3 lit)[] NearSide
         {
             get
             {
                 if (near != null) return near;
-                Dictionary<string, float> light = Edges();
-                float Lit(string a, string b) => light.TryGetValue(string.CompareOrdinal(a, b) < 0 ? a + " " + b : b + " " + a, out float how) ? how : 0;
-                Vector3 Place(string n) => new Vector3(Deep * Profile[n].x, Profile[n].y - TurnsAt, Profile[n].z - Middling);
-                string[] panes = Panes.Split(',');
-                near = new (Vector3, Vector3, Vector3, Vector3)[panes.Length];
-                for (int i = 0; i < panes.Length; i++)
+                HeadShape s = HeadShapes.Get("man");
+                float one = s.Crown.y - s.Chin.y;
+                Vector3 Place(Vector3 p) => new Vector3(0.55f * p.x, p.y - Turns.y, p.z - Turns.z) / one;
+                List<(Vector3, Vector3, Vector3, Vector3)> half = new List<(Vector3, Vector3, Vector3, Vector3)>();
+                foreach (int[] f in s.Facets)
                 {
-                    string[] n = panes[i].Split(' ');
-                    near[i] = (Place(n[0]), Place(n[1]), Place(n[2]), new Vector3(Lit(n[1], n[2]), Lit(n[2], n[0]), Lit(n[0], n[1])));
+                    Vector3 p = s.Points[f[0]], q = s.Points[f[1]], r = s.Points[f[2]];
+                    if (p.x + q.x + r.x <= 0.001f) continue;
+                    // the hard sides, and those on the middle line, which make the profile
+                    float Lit(int i, int j) => s.Hard.Contains(HeadShape.Between(i, j)) ? 1 : Mathf.Abs(s.Points[i].x) + Mathf.Abs(s.Points[j].x) < 0.001f ? 1 : 0;
+                    half.Add((Place(p), Place(q), Place(r), new Vector3(Lit(f[1], f[2]), Lit(f[2], f[0]), Lit(f[0], f[1]))));
                 }
 
+                near = half.ToArray();
                 return near;
             }
-        }
-
-        /// <summary>The head for this shape of screen.</summary>
-        void Head()
-        {
-            if (skin == null) return;
-            Dictionary<string, float> light = Edges();
-
-            float s = room.HeadHigh / SkullLong;
-            List<Vector3> v = new List<Vector3>(), lit = new List<Vector3>();
-            foreach (string pane in Panes.Split(','))
-            {
-                string[] n = pane.Split(' ');
-                for (int side = 1; side >= -1; side -= 2)
-                {
-                    // clockwise as one sees it on this side, the other way round on the far one
-                    string[] c = side > 0 ? n : new[] { n[0], n[2], n[1] };
-                    Vector3 l = Vector3.zero;
-                    for (int k = 0; k < 3; k++)
-                    {
-                        v.Add(OnHead(Profile[c[k]], side * Deep * Profile[c[k]].x * s));
-                        string a = c[(k + 1) % 3], b = c[(k + 2) % 3];
-                        light.TryGetValue(string.CompareOrdinal(a, b) < 0 ? a + " " + b : b + " " + a, out float how);
-                        l[k] = how;
-                    }
-
-                    for (int k = 0; k < 3; k++) lit.Add(l);
-                }
-            }
-
-            skin.Clear();
-            Facets(v.ToArray(), lit.ToArray(), HeadGlass, skin);
-        }
-
-        static Mesh Facets(Vector3[] v, Vector3[] lit, int kind, Mesh mesh)
-        {
-            int count = v.Length;
-            Vector4[] corner = new Vector4[count], turn = new Vector4[count], about = new Vector4[count];
-            int[] order = new int[count];
-            for (int t = 0; t < count; t += 3)
-            {
-                for (int k = 0; k < 3; k++)
-                {
-                    corner[t + k] = new Vector4(k == 0 ? 1 : 0, k == 1 ? 1 : 0, k == 2 ? 1 : 0, kind);
-                    turn[t + k] = new Vector4(lit[t].x, lit[t].y, lit[t].z, 15);
-                    // (the head's inner sides are all but dark: with all edges lit it would be a net of wires)
-                    about[t + k] = new Vector4(Mathf.Repeat(t / 3 * 0.618034f, 1), 0, kind == HeadGlass ? 2.002f : 2.008f, 1);
-                    order[t + k] = t + k;
-                }
-            }
-
-            mesh.SetVertices(v);
-            mesh.SetUVs(0, corner);
-            mesh.SetUVs(1, turn);
-            mesh.SetUVs(2, about);
-            mesh.SetTriangles(order, 0);
-            mesh.bounds = new Bounds(Vector3.zero, new Vector3(6, 6, 6));
-            return mesh;
-        }
-
-        /// <summary>
-        /// The mind, the long stone of "Why" (PersonMind.cs): pointed to where the head looks, twenty-eight shards that stop short of one
-        /// another, seven round the blunt end behind, fourteen round its middle, seven that meet in the point. Parts of its radius.
-        /// </summary>
-        static Mesh StoneMesh()
-        {
-            const int Round = 7;
-            Vector3 Corner(float along, float around, float broad, float high, int which)
-            {
-                float a = 2 * Mathf.PI * around / Round, rough = 0.90f + 0.20f * PersonLaw.Chance(which, 61);
-                return new Vector3(broad * rough * Mathf.Sin(a), high * rough * Mathf.Cos(a), along + 0.16f * (PersonLaw.Chance(which, 62) - 0.5f));
-            }
-
-            Vector3 rear = new Vector3(0, -0.03f, -1.22f), point = new Vector3(0, 0.10f, 1.40f);
-            Vector3[] back = new Vector3[Round], front = new Vector3[Round];
-            for (int i = 0; i < Round; i++)
-            {
-                back[i] = Corner(-0.72f, i, 0.52f, 0.58f, i);
-                front[i] = Corner(-0.08f, i + 0.5f, 0.64f, 0.72f, Round + i);
-            }
-
-            List<Vector3> v = new List<Vector3>(), lit = new List<Vector3>();
-            void Wedge(Vector3 x, Vector3 y, Vector3 z)
-            {
-                Vector3 middle = (x + y + z) / 3;
-                for (int k = 0; k < 3; k++) v.Add(Vector3.Lerp(k == 0 ? x : k == 1 ? y : z, middle, 0.07f));
-                for (int k = 0; k < 3; k++) lit.Add(Vector3.one);
-            }
-
-            for (int i = 0; i < Round; i++)
-            {
-                int j = (i + 1) % Round;
-                Wedge(rear, back[j], back[i]);
-                Wedge(back[i], back[j], front[i]);
-                Wedge(front[i], back[j], front[j]);
-                Wedge(front[i], front[j], point);
-            }
-
-            return Facets(v.ToArray(), lit.ToArray(), Gem, new Mesh { name = "Year mind" });
         }
 
         // ------------------------------------------------------------------ a frame
@@ -1530,7 +1378,7 @@ namespace Why.Frontier
 
         void Show(bool on)
         {
-            roadsR.enabled = headR.enabled = gemR.enabled = rayR.enabled = on;
+            roadsR.enabled = rayR.enabled = head.Shown = on;
             if (on || !shownLabels) return;
             shownLabels = false;
             foreach (LabelSpec l in specs) l.Hidden = true;
@@ -1632,8 +1480,6 @@ namespace Why.Frontier
             {
                 shown = show;
                 solid.SetFloat(ShowId, show);
-                glass.SetFloat(ShowId, show);
-                behind.SetFloat(ShowId, show);
                 beam.SetFloat(ShowId, show);
             }
 
@@ -1643,26 +1489,17 @@ namespace Why.Frontier
 
         bool wasOpen, everOpen;
 
-        /// <summary>The head turns toward the lane it looks at; the beam runs from its brow to where that road begins.</summary>
+        /// <summary>The head nods toward the lane it looks at; the beam runs from its brow to where that road begins.</summary>
         void Look(float dt)
         {
             Line l = lines[beamAt];
             float px = Px, x = room.Head, y = room.HeadAt, gx = room.Start - 5 * room.Unit, gy = Shows(l) ? RoadY(l) : y;
             float want = Mathf.Clamp(Mathf.Atan2(gy - y, gx - x + room.HeadHigh) * Mathf.Rad2Deg * 0.4f, -8, 8);
             nod = Mathf.Lerp(nod, want, 1 - Mathf.Exp(-4 * dt));
-            Vector3 at = At(x, y);
-            Quaternion look = Quaternion.Euler(0, 0, nod);
-            head.localPosition = at;
-            head.localRotation = look;
-            float s = room.HeadHigh / SkullLong;
-            gem.localPosition = OnHead(Within, 0);
-            // long ahead, as the head looks: its length is 2.62 of its radius
-            float stone = 0.60f / 2.62f * s * px;
-            gem.localScale = new Vector3(stone, stone, stone);
-            // never quite still: it turns about its own length, so that the point stays where the head looks
-            gem.localRotation = Quaternion.Euler(0, 90, 0) * Quaternion.Euler(0, 0, FlowClock.Wrapped * (102f / 4096) * 360);
-
-            Vector3 eye = at + look * OnHead(Brow, Deep * Brow.x * s), goal = At(gx, gy);
+            Stand(x, nod);
+            head.Alpha = appear * NextStage.Shown * NextStage.Shown;
+            head.Tick();
+            Vector3 eye = picture.InverseTransformPoint(head.Brow), goal = At(gx, gy);
             float grow = Mathf.Clamp01(rested / 0.45f);
             grow = 1 - (1 - grow) * (1 - grow);
             Vector3 tip = Vector3.Lerp(eye, goal, grow), wide = new Vector3(0, 0.16f * room.Lane * px, 0);

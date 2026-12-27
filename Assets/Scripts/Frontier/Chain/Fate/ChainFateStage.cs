@@ -33,7 +33,8 @@ namespace Why.Frontier
         internal sealed class Stand
         {
             public Transform Place;
-            public MeshRenderer Crown, Wood, Body, One;
+            public MeshRenderer Crown, Wood, One;
+            public Head Holds;   // who holds the crown up, where a person stands and not a thing
             public MoatRings Rings;
 
             /// <summary>Where it stands on the stage; where it comes from, and how large it is there.</summary>
@@ -115,8 +116,7 @@ namespace Why.Frontier
         static ChainFateStage now;
 
         ChainField field;
-        Material crown, wood, body;
-        Mesh somebody;
+        Material crown, wood;
         MeshRenderer ground, veil;
         Texture2D table;
         readonly float[] rows = new float[4 * ChainFate.Row];
@@ -156,7 +156,6 @@ namespace Why.Frontier
             Root.gameObject.SetActive(false);
             crown = new Material(Shader.Find("Why/ChFateCrown")) { name = "Fate crown" };
             wood = new Material(Shader.Find("Why/ChFateWood")) { name = "Fate stem" };
-            body = new Material(Shader.Find("Why/ChFateBody")) { name = "Fate body" };
             // the veil is drawn after all that shines on the tree
             Material soil = new Material(Shader.Find("Why/ChFateGround")) { name = "Fate ground" }, dark = new Material(soil) { name = "Fate veil", renderQueue = (int)RenderQueue.Transparent + 300 };
             dark.EnableKeyword("CH_VEIL");
@@ -505,7 +504,6 @@ namespace Why.Frontier
                     return most;
                 }, gold, fate.gone[fate.gone.Length - 1], fewer);
                 made.Stand(fewer);
-                if (made.Held) ChainFateBody.Skin(fewer > 1 ? 0.0145f : 0.0095f);
             });
         }
 
@@ -736,29 +734,31 @@ namespace Why.Frontier
                 s.Wood = Renderer("FateStem", s.Place, t.Wood, wood);
                 if (t.Moats.Years > 0) s.Rings = new MoatRings(s.Place, "FateRings", 22, MostRings, (int)RenderQueue.AlphaTest + 19);
 
-                if (t.Made.Held) s.Body = BodyOfPerson(s.Place, t.Made);
+                if (t.Made.Held) s.Holds = HeadOfPerson(s.Place, t);
             }
 
             t.Made.Crown = t.Made.Wood = null;
         }
 
         /// <summary>
-        /// Who holds the crown up: the body of the *Person* view, drawn simply until that lends its own. Its raised hand is under the crown, its feet
-        /// are on the ground.
+        /// Who holds the crown up: a head with the mind in it (Heads/Head.cs; no bodies), from the ground to the cup, which rests
+        /// over its vault.
         /// </summary>
-        MeshRenderer BodyOfPerson(Transform place, ChainFateCrown made)
+        static Head HeadOfPerson(Transform place, Thing t)
         {
-            if (somebody == null)
-            {
-                (ChainFateCrown.Corner[] corners, int[] index) = ChainFateBody.Skin(0);
-                somebody = ChainFateCrown.MeshOf("Fate body", corners, index);
-            }
+            Head head = new Head(place, t.Node.Index % 2 == 0 ? "woman" : "man", PeoplesData.Blue, 2470, "FateHead");
+            float size = 1.07f * (t.Made.Foot - t.Made.Ground) / (head.Shape.Crown.y - head.Shape.Neck.y);
+            head.Place(new Vector3(0, t.Made.Ground - head.Shape.Neck.y * size, 0), Quaternion.identity, size);
+            return head;
+        }
 
-            MeshRenderer r = Renderer("FateBody", place, somebody, body);
-            float tall = (made.Foot - made.Ground) / ChainFateBody.Hand;
-            r.transform.localPosition = new Vector3(0, made.Ground, 0);
-            r.transform.localScale = new Vector3(tall, tall, tall);
-            return r;
+        /// <summary>The head is turned to where the years run, to the right, and a little to the viewer, and lives.</summary>
+        static void Hold(Head head, float light)
+        {
+            Transform eye = GraphRoot.Instance.Rig.Cam.transform;
+            head.Root.rotation = PeoplesView.Profile(head.Root.position, eye.position, Vector3.up, 24);
+            head.Alpha = light;
+            head.Tick();
         }
 
         void Draw(Thing t, Stand s, bool then, float dt)
@@ -774,8 +774,9 @@ namespace Why.Frontier
             bool there = light > 0;
             if (s.Crown.enabled != there) s.Crown.enabled = s.Wood.enabled = there;
             if (s.Rings != null) s.Rings.Shown = there && (grown > 0 || s.Bare);
-            if (s.Body != null && s.Body.enabled != there) s.Body.enabled = there;
+            if (s.Holds != null) s.Holds.Shown = there && grown > 0;
             if (!there) return;
+            if (s.Holds != null) Hold(s.Holds, light * grown);
             ChainFateCrown made = t.Made;
             float turned = view.Turned * Mathf.Deg2Rad;
             s.Place.localRotation = Quaternion.Euler(0, view.Turned, 0);
@@ -808,7 +809,6 @@ namespace Why.Frontier
             props.SetVector(ShowId, new Vector4(grown, light, s.Bare ? 1 : 0, 0));
             props.SetVector(IsId, stands);
             s.Wood.SetPropertyBlock(props);
-            if (s.Body != null) s.Body.SetPropertyBlock(props);
             if (s.Rings == null) return;
             // what grows here spreads from the middle; and once it stands a light runs out over its rings and counts them, now and then again
             MoatRings.Shape ring = t.Moats;
@@ -975,7 +975,6 @@ namespace Why.Frontier
             Play.Stop();
             if (now == this) now = null;
             if (table != null) Destroy(table);
-            if (somebody != null) Destroy(somebody);
         }
     }
 }

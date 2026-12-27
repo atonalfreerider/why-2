@@ -9,13 +9,16 @@ namespace Why
     /// <summary>
     /// How our species spread, the last three hundred thousand years: one blue line in Africa beside the other humans' green ones,
     /// which end in embers; then it opens like a fan (<see cref="PeoplesFan"/>) into the peoples of the world, each leaving at its
-    /// date for its place from west to east, a line for every million of them. Small figures walk out along the lanes. Where two
+    /// date for its place from west to east, a line for every million of them. Small heads travel out along the lanes. Where two
     /// kinds of humans met, their lines touch, and a green thread runs on beside ours.
     /// </summary>
     public sealed class MigrationLayer : GraphLayer
     {
-        /// <summary>World units a metre of body takes: the ones who stand for their kind, and the travellers.</summary>
-        const float PortraitScale = 0.35f, TravellerScale = 0.12f;
+        /// <summary>World units a metre of head takes: the ones who stand for their kind, and the travellers.</summary>
+        const float PortraitScale = 1.15f, TravellerScale = 0.60f;
+
+        /// <summary>How far a head turns from the side toward the viewer, degrees.</summary>
+        const float Toward = 24f;
 
         /// <summary>Our line comes in from far beyond the left edge, the way it climbs in the view of the family.</summary>
         const double Long = 9e6;
@@ -23,12 +26,12 @@ namespace Why
         /// <summary>World units a unit of <see cref="PeoplesFan.X"/> takes in this view (its length over its log span).</summary>
         const float UnitsPerX = 2.17f;
 
-        /// <summary>Travellers take quicker steps than a body at ease, and set out when the first people left for good.</summary>
-        const float Brisk = 1.6f;
+        /// <summary>World units a traveller moves in a second, and the time when the first people left for good, when they set out.</summary>
+        const float Speed = 0.11f;
         const double SetOut = 6.4e4;
 
         /// <summary>Pixels (1080p) a world unit takes in this view, across and out from our line, and a traveller's height in them.</summary>
-        const float Across = 186, Outward = 150, TravellerPx = 40;
+        const float Across = 186, Outward = 150, TravellerPx = 36;
 
         /// <summary>What is left of a traveller while it passes behind a name.</summary>
         const float Behind = 0.10f;
@@ -51,8 +54,6 @@ namespace Why
         PeoplesFan fan;
         Material lineMat, softMat;
         MeshRenderer lineRenderer, softRenderer;
-        FigureMaterials theirSkin, ourSkin, travellerSkin;
-        HomininBody travellerBody;
         bool shown, wordsShown, phone, tall;
 
         /// <summary>A label and where it stands: on a wide screen, and on a tall one, where time runs down.</summary>
@@ -81,20 +82,23 @@ namespace Why
             }
         }
 
-        /// <summary>A body that walks in place on its line.</summary>
+        /// <summary>A head that stands for its kind on its line.</summary>
         sealed class Portrait
         {
-            public string Name;
-            public HomininFigure Figure;
+            public string Name, Id;
+            public bool Theirs;
+            public int Highlight;
+            public Head Head;
             public Vector3 Data;
-            public float Phase;
             public LabelSpec Label;
         }
 
-        /// <summary>A small figure on its way from Africa to where its people live, again and again.</summary>
+        /// <summary>A small head on its way from Africa to where its people live, again and again.</summary>
         sealed class Traveller
         {
-            public HomininFigure Figure;
+            public Head Head;
+            public int Highlight;
+            public string Id;
             public Vector3[] Way;
 
             /// <summary>How clear of names it is at each point of its way (0..1).</summary>
@@ -136,7 +140,7 @@ namespace Why
                 words.Add(w);
             }
 
-            Bodies();
+            Heads();
             foreach (Word w in words) ctx.Labels.Add(w.Label);
         }
 
@@ -277,17 +281,16 @@ namespace Why
             if (!string.IsNullOrEmpty(t.name)) Text(t.name, end, new Vector2(11, 1), TextAlignmentOptions.Left, 14.5f, 6, BlueText, id, "try:" + t.id).WideOnly = true;
         }
 
-        void Bodies()
+        void Heads()
         {
-            PeoplesData.Species ours = Array.Find(data.species, s => s.id == "sapiens"), theirs = Array.Find(data.species, s => s.id == "neanderthal");
+            PeoplesData.Species theirs = Array.Find(data.species, s => s.id == "neanderthal");
             int africa = fan.Find("africa"), ourId = PeoplesData.PeopleIdBase + africa, theirId = PeoplesData.IdBase + 1 + Array.IndexOf(data.species, theirs);
-            float gap = phone ? 0.070f : 0.041f, edge = 0.0062f / PortraitScale;
 
-            // a man, a woman and a child of five: their mean heights
-            Stand("Homo sapiens", Person(ours, 171, 0), Place(africa, 2.55e5), PeoplesData.Blue, ourId);
-            Stand("Homo sapiens (woman)", Person(ours, 159, 0.35f), Place(africa, 2.23e5), PeoplesData.Blue, ourId);
-            Stand("Homo sapiens (child)", Person(ours, 110, 0), Place(africa, 1.99e5), PeoplesData.Blue, ourId);
-            Portrait other = Stand("Neanderthal", theirs, At(1.42e5, data.HeightOf(theirs.brain), fan.Middle(africa, 1.42e5) + theirs.aside), PeoplesData.Green, theirId);
+            // a man, a woman and a child, as they are (Data/frontier/heads.json)
+            Stand("Homo sapiens", "man", Place(africa, 2.55e5), false, ourId);
+            Stand("Homo sapiens (woman)", "woman", Place(africa, 2.23e5), false, ourId);
+            Stand("Homo sapiens (child)", "child", Place(africa, 1.99e5), false, ourId);
+            Portrait other = Stand("Neanderthal", "neanderthal", At(1.42e5, data.HeightOf(theirs.brain), fan.Middle(africa, 1.42e5) + theirs.aside), true, theirId);
             Word theirName = Text("Neanderthal", other.Data, new Vector2(0, 14), TextAlignmentOptions.Center, 15.5f, 8, GreenText, theirId, "hominin:" + theirs.id);
             theirName.WideOnly = true;
             other.Label = theirName.Label;
@@ -298,36 +301,22 @@ namespace Why
             Text("EAST", Place(data.peoples.Length - 1, PeoplesFan.End), new Vector2(9, 39), TextAlignmentOptions.Left, 14.5f, 8, SideText, ourId, null).WideOnly = true;
             Text("WEST", Place(0, PeoplesFan.End), new Vector2(9, -28), TextAlignmentOptions.Left, 14.5f, 8, SideText, ourId, null).WideOnly = true;
 
-            travellerBody = HomininBody.Sculpt(ours, PeoplesData.Blue, ourId, phone ? 0.16f : 0.105f, 0.0062f / TravellerScale);
             for (int i = 0; i < data.peoples.Length; i++)
             {
                 if (phone && i % 2 == 1) continue;
                 Vector3[] way = Way(i);
-                travellers.Add(new Traveller { Figure = new HomininFigure(travellerBody, TravellerScale), Way = way, Clear = ClearOfNames(way), Phase = Mathf.Repeat(i * 0.618f + 0.15f, 1) });
+                travellers.Add(new Traveller
+                {
+                    Id = i % 2 == 0 ? "man" : "woman", Highlight = PeoplesData.PeopleIdBase + africa, Way = way, Clear = ClearOfNames(way), Phase = Mathf.Repeat(i * 0.618f + 0.15f, 1)
+                });
             }
 
-            Portrait Stand(string name, PeoplesData.Species s, Vector3 at, Color tint, int id)
+            Portrait Stand(string name, string head, Vector3 at, bool theirs1, int id)
             {
-                var p = new Portrait { Name = name, Data = at, Phase = Mathf.Repeat(portraits.Count * 0.31f, 1), Figure = new HomininFigure(HomininBody.Sculpt(s, tint, id, gap, edge), PortraitScale) };
+                var p = new Portrait { Name = name, Id = head, Data = at, Theirs = theirs1, Highlight = id };
                 portraits.Add(p);
                 return p;
             }
-        }
-
-        /// <summary>One of our species, of another height; a woman's hips are wider than her chest (<paramref name="funnel"/>).</summary>
-        static PeoplesData.Species Person(PeoplesData.Species s, float height, float funnel)
-        {
-            PeoplesData.Body b = s.body;
-            float small = Mathf.InverseLerp(160, 110, height);
-            return new PeoplesData.Species
-            {
-                id = s.id, name = s.name, brain = s.brain, height = height,
-                body = new PeoplesData.Body
-                {
-                    head = b.head, hip = b.hip - 0.03f * small, arms = b.arms, girth = b.girth * (funnel > 0 ? 0.93f : 1), lean = b.lean, crouch = b.crouch, belly = b.belly + 0.25f * small,
-                    funnel = Mathf.Max(b.funnel, funnel), neck = b.neck, hand = b.hand, foot = b.foot, grip = b.grip
-                }
-            };
         }
 
         /// <summary>The way from Africa to a people's place, in points that are even on screen.</summary>
@@ -422,28 +411,20 @@ namespace Why
             lineMat = GraphMaterials.Line(Color.white, 1, GraphMaterials.QueueHumans + 4, true, 0, 1);
             lineMat.SetFloat("_FlowFreq", 95);
             lineMat.SetFloat("_FlowSpeed", 0.22f);
-            int count = lines.VertexCount + soft.VertexCount, bodies = 0;
+            int count = lines.VertexCount + soft.VertexCount;
             softRenderer = AddMesh("Peoples glow", soft.ToMesh("Peoples glow"), softMat);
             lineRenderer = AddMesh("Peoples", lines.ToMesh("Peoples"), lineMat);
             softRenderer.enabled = lineRenderer.enabled = false;
             embers.Upload("Peoples embers", transform, GraphMaterials.QueueHumans + 5);
             things.Upload(transform, GraphMaterials.QueueHumans + 14);
 
-            theirSkin = new FigureMaterials(GraphMaterials.QueueHumans + 20, 1.3f, 1.6f, 1.9f);
-            ourSkin = new FigureMaterials(GraphMaterials.QueueHumans + 20, 2.0f, 5, 2.9f);   // blue gives the eye less light than green
             foreach (Portrait p in portraits)
-            {
-                p.Figure.Raise(p.Name, transform, p.Label == null ? ourSkin : theirSkin, p.Figure.Mesh(p.Name), null);
-                bodies += p.Figure.VertexCount;
-            }
-
-            travellerSkin = new FigureMaterials(GraphMaterials.QueueHumans + 16, 1.9f, 7, 2.6f);
-            Mesh small = travellers.Count > 0 ? travellers[0].Figure.Mesh("Traveller") : null;
-            foreach (Traveller t in travellers) t.Figure.Raise("Traveller", transform, travellerSkin, small, null);
+                p.Head = new Head(transform, p.Id, p.Theirs ? PeoplesData.Green : PeoplesData.Blue, GraphMaterials.QueueHumans + 20, p.Name) { Id = p.Highlight };
+            foreach (Traveller t in travellers)
+                t.Head = new Head(transform, t.Id, PeoplesData.Blue, GraphMaterials.QueueHumans + 16, "Traveller") { Id = t.Highlight, Lives = false, Bright = 1.35f };
             events.Add("out_of_africa", ya => new Vector2(GraphStyle.HumansY, fan.Middle(fan.Find("africa"), ya)));
             events.Add("agriculture", ya => new Vector2(GraphStyle.HumansY, fan.Middle(fan.Find("near_east"), ya)));
-            Debug.Log($"[Why] MigrationLayer: {data.peoples.Length} peoples, {count} line vertices, {portraits.Count} bodies ({bodies} vertices), " +
-                      $"{travellers.Count} travellers ({travellerBody.VertexCount} vertices each)");
+            Debug.Log($"[Why] MigrationLayer: {data.peoples.Length} peoples, {count} line vertices, {portraits.Count} heads, {travellers.Count} travellers");
         }
 
         public override void OnFocus(ViewPreset preset) => events.Move(preset.Id == "prehistory");
@@ -465,7 +446,7 @@ namespace Why
 
             if (!shown)
             {
-                ShowBodies(false);
+                ShowHeads(false);
                 return;
             }
 
@@ -478,46 +459,53 @@ namespace Why
             Undimming.Set(lineMat, undim);
             Undimming.Set(softMat, undim);
 
-            // where time runs down the screen nobody can walk along it
+            // where time runs down the screen nobody can travel along it
             bool walking = open > 0.003f && !tall;
-            ShowBodies(walking);
+            ShowHeads(walking);
             if (walking)
             {
-                theirSkin.SetAlpha(open, undim);
-                ourSkin.SetAlpha(open, undim);
-                travellerSkin.SetAlpha(open, undim);
                 Vector3 eye = rig.transform.position, up = Upright.For(rig);
-                foreach (Portrait p in portraits) moved |= Walk(p, eye, up);
-                foreach (Traveller t in travellers) Travel(t, open, eye, up);
+                foreach (Portrait p in portraits) moved |= Stand(p, eye, up, open * undim);
+                foreach (Traveller t in travellers) Travel(t, open * undim, eye, up);
             }
 
             if (moved) ctx.Labels.MarkDirty();
         }
 
-        void ShowBodies(bool on)
+        void ShowHeads(bool on)
         {
-            foreach (Portrait p in portraits) p.Figure.Shown = on;
-            foreach (Traveller t in travellers) t.Figure.Shown = on;
+            foreach (Portrait p in portraits) p.Head.Shown = on;
+            foreach (Traveller t in travellers) t.Head.Shown = on;
         }
 
-        static bool Walk(Portrait p, Vector3 eye, Vector3 up)
+        /// <summary>A head with its neck's cut on its line; true when its name has to move with it.</summary>
+        static bool Stand(Portrait p, Vector3 eye, Vector3 up, float alpha)
         {
-            Vector3 top = p.Figure.Stand(GraphWarp.ToWorld(p.Data), (float)((FlowClock.Seconds * p.Figure.Pace + p.Phase) % 1), eye, up);
-            if (p.Label == null || (p.Label.Data - top).sqrMagnitude < 1e-7f) return false;
+            Vector3 at = GraphWarp.ToWorld(p.Data);
+            Quaternion facing = PeoplesView.Profile(at, eye, up, Toward);
+            Vector3 origin = at - facing * new Vector3(0, p.Head.Shape.Foot * PortraitScale, 0);
+            p.Head.Place(origin, facing, PortraitScale);
+            p.Head.Alpha = alpha;
+            p.Head.Tick();
+            if (p.Label == null) return false;
+            Vector3 top = origin + facing * new Vector3(0, p.Head.Shape.Top * PortraitScale, 0);
+            if ((p.Label.Data - top).sqrMagnitude < 1e-7f) return false;
             p.Label.Data = top;
             return true;
         }
 
-        /// <summary>A traveller's moment: its steps are as long as the way it makes, and it fades at the ends and behind names.</summary>
+        /// <summary>A traveller's moment: it goes at an even pace and fades at the ends and behind names.</summary>
         static void Travel(Traveller t, float alpha, Vector3 eye, Vector3 up)
         {
-            HomininFigure f = t.Figure;
             float length = (float)(PeoplesFan.X(SetOut) - PeoplesFan.X(5.4e3)) * UnitsPerX;
-            double cycles = FlowClock.Seconds * f.Pace * Brisk, rounds = cycles * f.Stride / length + t.Phase;
+            double rounds = FlowClock.Seconds * Speed / length + t.Phase;
             float along = (float)(rounds - Math.Floor(rounds)), k = along * (t.Way.Length - 1);
             int i = Mathf.Min((int)k, t.Way.Length - 2);
-            f.Fade(alpha * Mathf.Clamp01(along * 14) * Mathf.Clamp01((1 - along) * 14) * Mathf.Lerp(Behind, 1, Mathf.Lerp(t.Clear[i], t.Clear[i + 1], k - i)));
-            f.Stand(GraphWarp.ToWorld(Vector3.Lerp(t.Way[i], t.Way[i + 1], k - i)), (float)((cycles + t.Phase * 7) % 1), eye, up);
+            Vector3 at = GraphWarp.ToWorld(Vector3.Lerp(t.Way[i], t.Way[i + 1], k - i));
+            Quaternion facing = PeoplesView.Profile(at, eye, up, Toward);
+            t.Head.Place(at - facing * new Vector3(0, t.Head.Shape.Foot * TravellerScale, 0), facing, TravellerScale);
+            t.Head.Alpha = alpha * Mathf.Clamp01(along * 14) * Mathf.Clamp01((1 - along) * 14) * Mathf.Lerp(Behind, 1, Mathf.Lerp(t.Clear[i], t.Clear[i + 1], k - i));
+            t.Head.Tick();
         }
 
         void Words(GraphContext ctx, bool on)

@@ -143,8 +143,15 @@ namespace Why.Frontier
         /// <summary>How far from the middle the outermost ring reaches.</summary>
         public static float Outer(in Shape s) => s.Years <= 0 ? s.Inner : s.Inner + (Rings(s.Years) - 1) * s.Step + s.Broad;
 
+        /// <summary>How many of its years are being worn away: the faster it wears the more, of a shallow one never more than two thirds.</summary>
+        static float WornYears(ChainField.Moat m)
+        {
+            if (m == null || !m.Any || m.by == null || m.by == "nothing" || string.IsNullOrEmpty(m.wears)) return 0;
+            return Mathf.Min(0.30f + 0.45f * m.wear, 0.62f * ChainMoatWords.Rows(m));
+        }
+
         /// <summary>The part of the outermost ring that what wears it has taken: the faster it wears the more, never the half.</summary>
-        public static float Bite(ChainField.Moat m) => MoatForm.Bite(m) <= 0 ? 0 : Mathf.Clamp(0.09f + 0.10f * m.wear, 0.1f, 0.4f);
+        public static float Bite(ChainField.Moat m) => WornYears(m) <= 0 ? 0 : Mathf.Clamp(0.09f + 0.10f * m.wear, 0.1f, 0.4f);
 
         public void Add(in Shape s)
         {

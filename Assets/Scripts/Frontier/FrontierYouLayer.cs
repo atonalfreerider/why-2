@@ -557,7 +557,7 @@ namespace Why.Frontier
     }
 
     /// <summary>
-    /// The viewer on the land, from the moment they place themselves. Today: one white figure under a thin beam with the lantern of those who
+    /// The viewer on the land, from the moment they place themselves. Today: one white head, its mind blue, under a thin beam with the lantern of those who
     /// follow them, their life so far behind them and three ways up before them, each shaped by its price. When the year is ahead: a hundred
     /// of them gone their ways over the real ground of that year (<see cref="FrontierLife"/>), each as high as what it owns. The sea stands at
     /// the figure's feet, so who fares better stands dry.
@@ -2283,7 +2283,7 @@ namespace Why.Frontier
             return (r.transform, r, light);
         }
 
-        static Texture2D Picture(string name, int w, int h, Func<float, float, float> alpha, Func<float, float, float> shade = null)
+        static Texture2D Picture(string name, int w, int h, Func<float, float, float> alpha, Func<float, float, float> shade = null, Func<float, float, float> blue = null)
         {
             Texture2D t = new Texture2D(w, h, TextureFormat.RGBA32, true) { name = name, wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Trilinear };
             Color32[] px = new Color32[w * h];
@@ -2292,8 +2292,9 @@ namespace Why.Frontier
                 for (int x = 0; x < w; x++)
                 {
                     float at = (x + 0.5f) / w, up = (y + 0.5f) / h;
-                    byte white = (byte)(255 * Mathf.Clamp01(1 - (shade?.Invoke(at, up) ?? 0)) + 0.5f);
-                    px[y * w + x] = new Color32(white, white, white, (byte)(255 * Mathf.Clamp01(alpha(at, up)) + 0.5f));
+                    float light = Mathf.Clamp01(1 - (shade?.Invoke(at, up) ?? 0)), mind = blue?.Invoke(at, up) ?? 0;
+                    px[y * w + x] = new Color32((byte)(255 * light * (1 - 0.82f * mind) + 0.5f), (byte)(255 * light * (1 - 0.52f * mind) + 0.5f), (byte)(255 * light + 0.5f),
+                        (byte)(255 * Mathf.Clamp01(alpha(at, up)) + 0.5f));
                 }
             }
 
@@ -2305,29 +2306,44 @@ namespace Why.Frontier
         /// <summary>Someone standing: a body of fine points inside a bright outline, in a glow of its own. The body fills the middle half of the square.</summary>
         static Texture2D FigurePicture()
         {
-            float Rod(Vector2 p, Vector2 a, Vector2 b, float ra, float rb)
+            // the viewer's head from the side, looking the way time runs, the mind in it; its neck's cut where the card holds the feet
+            HeadShape head = HeadShapes.Get("man");
+            head.MindSide(out Vector2 mind, out Vector2 half);
+            const int Rows = 24;
+            const float High = 0.36f, Foot = 0.25f;   // of the card, which is square
+            List<Vector2> outline = new List<Vector2>();
+            for (int i = 0; i <= Rows; i++)
             {
-                Vector2 ab = b - a;
-                float k = Mathf.Clamp01(Vector2.Dot(p - a, ab) / ab.sqrMagnitude);
-                return (p - a - k * ab).magnitude - Mathf.Lerp(ra, rb, k);
+                head.Reaches(i / (float)Rows, out _, out float ahead);
+                outline.Add(new Vector2(ahead, i / (float)Rows));
             }
 
-            float Join(float a, float b, float r)
+            for (int i = Rows; i >= 0; i--)
             {
-                float k = Mathf.Clamp01(0.5f + 0.5f * (b - a) / r);
-                return Mathf.Lerp(b, a, k) - r * k * (1 - k);
+                head.Reaches(i / (float)Rows, out float back, out _);
+                outline.Add(new Vector2(back, i / (float)Rows));
             }
 
-            // two units high, feet at 0: how far a point of the picture is from the body
+            // in the card's measure: how far a point is from the outline, below zero inside
             float Off(float x, float y)
             {
-                Vector2 p = new Vector2(Mathf.Abs(x - 0.5f) * 4, (y - 0.25f) * 4);
-                float head = (p - new Vector2(0, 1.72f)).magnitude - 0.165f;
-                float body = Rod(p, new Vector2(0, 1.32f), new Vector2(0, 1.00f), 0.185f, 0.14f);
-                body = Join(body, Rod(p, new Vector2(0.14f, 1.38f), new Vector2(0.25f, 0.86f), 0.08f, 0.05f), 0.05f);
-                body = Join(body, Rod(p, new Vector2(0.085f, 0.95f), new Vector2(0.115f, 0.10f), 0.10f, 0.06f), 0.05f);
-                return Join(head, body, 0.03f);
+                Vector2 p = new Vector2((x - 0.5f) / High, (y - Foot) / High);
+                float near = float.MaxValue;
+                bool inside = false;
+                for (int i = 0, j = outline.Count - 1; i < outline.Count; j = i++)
+                {
+                    Vector2 a = outline[i], e = outline[j] - a, w = p - a;
+                    near = Mathf.Min(near, (w - e * Mathf.Clamp01(Vector2.Dot(w, e) / Mathf.Max(1e-9f, e.sqrMagnitude))).sqrMagnitude);
+                    if (a.y > p.y != outline[j].y > p.y && p.x < a.x + (p.y - a.y) / (outline[j].y - a.y) * e.x) inside = !inside;
+                }
+
+                return (inside ? -1 : 1) * Mathf.Sqrt(near) * High * 4;
             }
+
+            bool InMind(float x, float y) => new Vector2(((x - 0.5f) / High - mind.x) / half.x, ((y - Foot) / High - mind.y) / half.y).sqrMagnitude < 1;
+            // how blue a point of it is: the mind alone
+            Vector2 eye = new Vector2((head.EyeL.z - 0.5f * (head.Front + head.Back)) / (head.Crown.y - head.Neck.y) - 0.04f, (head.EyeL.y - head.Neck.y) / (head.Crown.y - head.Neck.y));
+            float Deep(float x, float y) => InMind(x, y) && Off(x, y) < -0.03f || (new Vector2((x - 0.5f) / High, (y - Foot) / High) - eye).sqrMagnitude < 0.04f * 0.04f ? 1 : 0;
 
             // a dark rim sets it off from gold and from the shore's light
             float Rim(float d) => d < 0.02f ? 0 : 0.85f * Mathf.Exp(-Mathf.Pow((d - 0.08f) / 0.06f, 2));
@@ -2340,13 +2356,13 @@ namespace Why.Frontier
             return Picture("YouFigure", 256, 256, (x, y) =>
             {
                 float d = Off(x, y), edge = Mathf.Exp(-Mathf.Pow(d / 0.022f, 2));
-                if (d < 0) return Mathf.Max(edge, FrontierLand.Hash((int)(x * 128), (int)(y * 128), 9u) < 0.6f ? 0.97f : 0.76f);
+                if (d < 0) return InMind(x, y) ? 1 : Mathf.Max(edge, FrontierLand.Hash((int)(x * 128), (int)(y * 128), 9u) < 0.6f ? 0.86f : 0.66f);
                 return Mathf.Max(edge, 1 - (1 - Glow(x, y, d)) * (1 - Rim(d)));
             }, (x, y) =>
             {
                 float d = Off(x, y), rim = Rim(d);
                 return d < 0 ? 0 : rim / Mathf.Max(1e-3f, rim + 0.5f * Glow(x, y, d) + Mathf.Exp(-Mathf.Pow(d / 0.022f, 2)));
-            });
+            }, Deep);
         }
 
         /// <summary>A thread of light that thins out upward.</summary>

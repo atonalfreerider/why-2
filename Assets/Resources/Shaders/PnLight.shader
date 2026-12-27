@@ -1,4 +1,4 @@
-// Single lights of the person's stage: the round light of what stays, whose area is the money; what lies in the hollow of a hand; the small
+// Single lights of the person's stage: the round light of what stays, whose area is the money; what stays in a mind; the small
 // lights of what else they put out; soft halos. One mesh, a light a corner row; where and what each is stands in three rows of numbers.
 Shader "Why/PnLight"
 {
@@ -23,7 +23,7 @@ Shader "Why/PnLight"
 
             #define PN_LIGHTS 256
             float4 _PnAt[PN_LIGHTS];   // place, radius in metres
-            float4 _PnHue[PN_LIGHTS];  // colour, or for what lies in a hand the way that faces; what it is: 0 a pool, 1 in a hand, 2 a shine, 3 a small light, 4 a ring, 5 a wave on the water
+            float4 _PnHue[PN_LIGHTS];  // colour; what it is (PersonGlow): 0 a pool, 2 a shine, 3 a small light, 4 a ring, 6 a machine, 7 a flat ring of grain
             float4 _PnMore[PN_LIGHTS]; // light, how much of it is gold (radius, a part of its own), nearer to the eye by, chance
 
             struct Attributes
@@ -62,22 +62,12 @@ Shader "Why/PnLight"
                 o.more = _PnMore[i];
                 if (a.w <= 0 || o.more.x <= 0.001) return o;
                 float4 clip = TransformObjectToHClip(a.xyz);
-                float px = PnPixels(clip), kind = o.hue.w, more = kind < 1.5 ? 1.7 : 1.0, radius = max(a.w, 1.2 * PnDot() / px);
+                float px = PnPixels(clip), kind = o.hue.w, more = kind < 0.5 ? 1.7 : 1.0, radius = max(a.w, 1.2 * PnDot() / px);
                 float2 q = v.pos.yz;
-                if (kind > 0.5 && kind < 1.5 || kind > 4.5 && kind < 5.5)
-                {
-                    // it lies in the hand, or on the water round somebody
-                    float3 n = kind > 4.5 ? float3(0, 1, 0) : normalize(o.hue.xyz), x = normalize(cross(float3(0, 0, 1), n)), z = cross(n, x);
-                    clip = TransformObjectToHClip(a.xyz + (x * q.x + z * q.y * (kind > 4.5 ? o.more.w : 1)) * radius * more);
-                    clip.z = PnNearer(clip, a.xyz, o.more.z);
-                }
-                else
-                {
-                    clip.z = PnNearer(clip, a.xyz, o.more.z);
-                    float2 off = q * float2(1, kind > 6.5 ? 0.42 : 1) * radius * more * px * 2 / _ScreenParams.xy * clip.w;
-                    off.y *= sign(_ProjectionParams.x);
-                    clip.xy += off;
-                }
+                clip.z = PnNearer(clip, a.xyz, o.more.z);
+                float2 off = q * float2(1, kind > 6.5 ? 0.42 : 1) * radius * more * px * 2 / _ScreenParams.xy * clip.w;
+                off.y *= sign(_ProjectionParams.x);
+                clip.xy += off;
 
                 o.positionCS = clip;
                 o.at = float4(q * more, radius, px);
@@ -87,7 +77,7 @@ Shader "Why/PnLight"
             half4 Frag(Varyings i) : SV_Target
             {
                 float q = length(i.at.xy), kind = i.hue.w, on = i.more.x;
-                if (kind < 1.5)
+                if (kind < 0.5)
                 {
                     // what stays: a ball of round grains; beyond the line of gold the rest lies in its middle as gold.
                     // The grains keep their size on the screen: when one comes nearer there are more of them.
@@ -132,12 +122,6 @@ Shader "Why/PnLight"
 
                 if (kind < 2.5) a = max(0, exp(-4 * q * q) - 0.02);                                   // a soft glow
                 else if (kind < 3.5) a = exp(-24 * q * q) + 0.10 * max(0, exp(-3.2 * q * q) - 0.05);  // a small light with its shine
-                else if (kind > 4.5)
-                {
-                    // a ring that runs out over the water from where somebody stands in it
-                    float w = max(0.022, 1.0 * PnDot() / max(i.at.z * i.at.w, 1)), r = (q - 0.93) / w;
-                    a = exp(-r * r) * (0.45 + 0.55 * PnHash(floor(float2(atan2(i.at.y, i.at.x) * 34, 3))));
-                }
                 else
                 {
                     // a ring one can take hold of, or that stands for what could be

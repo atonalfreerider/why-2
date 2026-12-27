@@ -376,57 +376,48 @@ namespace Why.Frontier
         }
     }
 
-    /// <summary>What a figure is: its height in patches, and how much of a woman, a child, an old one.</summary>
+    /// <summary>What somebody's head is: its height in patches, whose shape of Data/frontier/heads.json it has, and which way it looks.</summary>
     internal struct Build
     {
-        public float Height, Woman, Child, Old;
-        public bool Dress, Long;
+        public float Height, Face;   // Face: 1 looks to the right of the screen, -1 to the left
+        public string Shape;
 
-        /// <summary>The figure of one of the people, <paramref name="size"/> patches tall when grown; <paramref name="x"/> and <paramref name="y"/> decide what is left to chance.</summary>
+        /// <summary>A head stands so high where a person stood <paramref name="size"/> patches tall.</summary>
+        const float Head = 0.56f;
+
+        /// <summary>The head of one of the people; <paramref name="x"/> and <paramref name="y"/> decide what is left to chance.</summary>
         public static Build Of(FrontierPerson p, float size, int x, int y)
         {
-            float chance = FrontierLand.Hash(x, y, 61u);
-            float grown = p.Age >= 18 ? 1 : Mathf.Lerp(0.46f, 0.97f, Mathf.Sqrt(p.Age / 18f));
-            Build b = new Build { Woman = p.Woman ? 1 : 0, Child = p.Age >= 16 ? 0 : 1 - p.Age / 22f, Old = Mathf.Clamp01((p.Age - 62) / 20f) };
-            b.Dress = p.Woman && chance < 0.42f;
-            b.Long = p.Woman && FrontierLand.Hash(x, y, 62u) < 0.72f;
-            b.Height = size * grown * (p.Woman ? 0.955f : 1) * Mathf.Lerp(1, 0.95f, b.Old) * Mathf.Lerp(0.95f, 1.05f, FrontierLand.Hash(x, y, 63u));
-            return b;
+            float grown = p.Age >= 18 ? 1 : Mathf.Lerp(0.64f, 0.96f, Mathf.Sqrt(p.Age / 18f));
+            return new Build
+            {
+                Face = 1, Shape = p.Age < 16 ? "child" : p.Age > 62 ? "old" : p.Woman ? "woman" : "man",
+                Height = size * Head * grown * (p.Woman ? 0.955f : 1) * Mathf.Lerp(0.95f, 1.05f, FrontierLand.Hash(x, y, 63u))
+            };
         }
     }
 
-    /// <summary>How a figure stands: angles in radians, the rest in shares of its height.</summary>
+    /// <summary>How a head is held: how far it leans forward and to the side, in heights of it, and where it looks (-1 back to 1 ahead).</summary>
     internal struct Pose
     {
-        public float Lean, Sway, ArmL, ArmR, BendL, BendR, StepL, StepR, LiftL, LiftR, Look;
+        public float Lean, Sway, Look;
 
-        /// <summary>Standing at ease, in one of many ways.</summary>
+        /// <summary>At ease, in one of many ways.</summary>
         public static Pose Rest(int x, int y)
         {
             float H(uint k) => FrontierLand.Hash(x, y, 70u + k);
-            Pose p = new Pose
-            {
-                Sway = (H(0) - 0.5f) * 0.05f, ArmL = 0.14f + 0.2f * H(1), ArmR = 0.14f + 0.2f * H(2), BendL = 0.12f + 0.4f * H(3), BendR = 0.12f + 0.4f * H(4),
-                StepL = -0.015f * H(5), StepR = 0.02f * H(6), Look = H(7) * 2 - 1
-            };
-            if (H(8) < 0.13f)
-            {
-                p.ArmL = 0.62f;    // a hand on the hip
-                p.BendL = 1.75f;
-            }
-
-            return p;
+            return new Pose { Sway = (H(0) - 0.5f) * 0.05f, Look = H(7) * 2 - 1 };
         }
     }
 
     /// <summary>
-    /// A human figure as strokes with a width profile (legs, trunk, arms, head): all drawn a little wider in light first, then
-    /// again in the colour of the body, so only the outline of the whole stays; inside, narrower light that makes it round, and
-    /// grains.
+    /// A head from the side as strokes with a width profile, the mind in it (no bodies: Docs/handoff/orders/S21-heads.md): all drawn a
+    /// little wider in light first, then again in the colour of its owner, so only the outline of the whole stays; inside, narrower light
+    /// that makes it round, and grains. The mind is blue in every one.
     /// </summary>
     internal static class Body
     {
-        // the body last posed: points (across, up, radius) in shares of its height
+        // the head last posed: points (across, up, radius) in shares of its height
         static readonly Vector3[] p = new Vector3[96];
         static readonly int[] end = new int[8];
         static int strokes, points;
@@ -434,104 +425,60 @@ namespace Why.Frontier
         static void Put(float across, float up, float radius) => p[points++] = new Vector3(across, up, radius);
         static void Done() => end[strokes++] = points;
 
-        /// <summary>Poses a body; <paramref name="fine"/> gives it all its points, else those that count at a small size.</summary>
+        /// <summary>The second and third strokes of a head.</summary>
+        const int Mind = 1, Eye = 2;
+
+        /// <summary>One looks down on the land, so a head stands taller than it is broad by this much to read as it is.</summary>
+        internal const float Seen = 1.3f;
+
+        /// <summary>The outline of one shape, row by row from the neck's cut to the crown, and its mind.</summary>
+        sealed class Outline
+        {
+            public const int Rows = 33;
+            public readonly float[] Back = new float[Rows], Ahead = new float[Rows];
+            public Vector2 At, Half, Eye;
+        }
+
+        static readonly Dictionary<string, Outline> outlines = new Dictionary<string, Outline>();
+
+        static Outline Of(string shape)
+        {
+            if (outlines.TryGetValue(shape, out Outline o)) return o;
+            HeadShape head = HeadShapes.Get(shape);
+            o = new Outline();
+            head.MindSide(out o.At, out o.Half);
+            float high = head.Crown.y - head.Neck.y;
+            o.Eye = new Vector2((head.EyeL.z - 0.5f * (head.Front + head.Back)) / high - 0.04f, (head.EyeL.y - head.Neck.y) / high);
+            for (int i = 0; i < Outline.Rows; i++) head.Reaches(i / (Outline.Rows - 1f), out o.Back[i], out o.Ahead[i]);
+            return outlines[shape] = o;
+        }
+
+        /// <summary>Poses a head; <paramref name="fine"/> gives it all its points, else those that count at a small size.</summary>
         static void Take(in Build b, in Pose q, bool fine)
         {
             points = strokes = 0;
-            float w = b.Woman, ch = b.Child;
-            float head = Mathf.Lerp(0.0635f, 0.088f, ch);
-            float shoulder = Mathf.Lerp(Mathf.Lerp(0.118f, 0.103f, w), 0.106f, ch);
-            float waist = Mathf.Lerp(Mathf.Lerp(0.084f, 0.068f, w), 0.084f, ch), hip = Mathf.Lerp(Mathf.Lerp(0.086f, 0.094f, w), 0.088f, ch);
-            float hipY = Mathf.Lerp(0.5f, 0.44f, ch), chin = 1 - 2 * head, shoulderY = chin - Mathf.Lerp(0.05f, 0.035f, ch);
-            float lean = q.Lean + 0.07f * b.Old, sway = q.Sway;
-            float Spine(float y)
+            Outline o = Of(b.Shape);
+            // it turns a little where it looks, the higher the more
+            float sway = q.Sway, lean = q.Lean * b.Face, turns = 0.02f * q.Look * b.Face;
+            float Held(float up) => (sway + lean + turns * up) * up;
+            int every = fine ? 2 : 4;
+            for (int i = 0; i < Outline.Rows; i += every)
             {
-                float k = Mathf.Max(0, y - hipY) / (1 - hipY);
-                return sway * (1 - 1.45f * k) + lean * k * k;
-            }
-
-            float hipX = Spine(hipY);
-            for (int s = -1; s <= 1; s += 2)
-            {
-                float x0 = s * hip * 0.52f + hipX, x2 = s * 0.052f + (s < 0 ? q.StepL : q.StepR), lift = s < 0 ? q.LiftL : q.LiftR;
-                float x1 = Mathf.Lerp(x0, x2, 0.48f) + s * 0.006f, y1 = hipY * 0.52f + lift * 0.3f, y2 = 0.022f + lift;
-                float r = Mathf.Lerp(0.047f, 0.05f, ch) * (1 + 0.06f * w);
-                Put(x0, hipY + 0.012f, r * 1.1f);
-                if (fine) Put(Mathf.Lerp(x0, x1, 0.5f), Mathf.Lerp(hipY, y1, 0.5f), r * 0.98f);
-                Put(x1, y1, r * 0.7f);
-                if (fine) Put(Mathf.Lerp(x1, x2, 0.32f), Mathf.Lerp(y1, y2, 0.32f), r * 0.74f);
-                Put(Mathf.Lerp(x1, x2, 0.8f), Mathf.Lerp(y1, y2, 0.8f), r * 0.46f);
-                if (fine) Put(x2, y2 + 0.01f, r * 0.44f);
-                Put(x2 + s * 0.016f, y2 - 0.012f, r * 0.42f);
-                Put(x2 + s * 0.026f, y2 - 0.018f, r * 0.18f);
-                Done();
-            }
-
-            if (b.Long)
-            {
-                // hair behind the head, down to the shoulders
-                float x = Spine(1) + q.Look * 0.012f, y = 1 - head;
-                Put(x, 1.006f, 0.012f);
-                Put(x, y + head * 0.62f, head * 0.8f);
-                if (fine) Put(x, y + head * 0.1f, head * 0.96f);
-                Put(x, y - head * 0.6f, head * 0.98f);
-                if (fine) Put(x, chin - 0.012f, head * 0.92f);
-                Put(x, shoulderY + 0.012f, head * 0.7f);
-                Put(x, shoulderY - 0.004f, head * 0.35f);
-                Done();
-            }
-
-            void Trunk(float y, float r) => Put(Spine(y), y, r);
-            Trunk(chin + 0.012f, 0.024f);
-            if (fine) Trunk(shoulderY + 0.034f, 0.028f);
-            Trunk(shoulderY + 0.016f, 0.05f);
-            Trunk(shoulderY, shoulder * 0.74f);
-            if (fine) Trunk(shoulderY - 0.018f, shoulder * 0.92f);
-            Trunk(shoulderY - 0.055f, shoulder * 0.9f);
-            if (fine) Trunk(Mathf.Lerp(shoulderY, hipY, 0.42f), Mathf.Lerp(shoulder * 0.84f, waist, 0.62f));
-            Trunk(Mathf.Lerp(shoulderY, hipY, 0.64f), waist);
-            if (fine) Trunk(Mathf.Lerp(shoulderY, hipY, 0.84f), Mathf.Lerp(waist, hip, 0.72f));
-            Trunk(hipY, hip);
-            if (b.Dress)
-            {
-                Trunk(hipY - 0.06f, hip * 1.12f);
-                if (fine) Trunk(hipY - 0.15f, hip * 1.24f);
-                Trunk(hipY - 0.235f, hip * 1.34f);
-                Trunk(hipY - 0.245f, hip * 1.1f);
-            }
-            else
-            {
-                Trunk(hipY - 0.03f, hip * 0.92f);
-                Trunk(hipY - 0.052f, hip * 0.55f);
+                float up = i / (Outline.Rows - 1f), back = o.Back[i] * b.Face, ahead = o.Ahead[i] * b.Face;
+                Put(0.5f * (back + ahead) + Held(up), up, 0.5f * Mathf.Abs(ahead - back));
             }
 
             Done();
-            for (int s = -1; s <= 1; s += 2)
+            for (int k = 0, m = fine ? 9 : 6; k < m; k++)
             {
-                float a = s < 0 ? q.ArmL : q.ArmR, c = a - (s < 0 ? q.BendL : q.BendR);
-                float r = Mathf.Lerp(0.029f, 0.031f, ch) * (1 - 0.1f * w), l = Mathf.Lerp(1, 0.84f, ch);
-                float x0 = Spine(shoulderY) + s * (shoulder * 0.92f - r * 0.8f), y0 = shoulderY - 0.022f;
-                float x1 = x0 + s * Mathf.Sin(a) * 0.172f * l, y1 = y0 - Mathf.Cos(a) * 0.172f * l;
-                float dx = s * Mathf.Sin(c), dy = -Mathf.Cos(c);
-                float x2 = x1 + dx * 0.15f * l, y2 = y1 + dy * 0.15f * l;
-                if (fine) Put(x0 - s * 0.004f, y0 + 0.022f, r * 0.55f);
-                Put(x0, y0 + 0.006f, r * 1.06f);
-                if (fine) Put(Mathf.Lerp(x0, x1, 0.45f), Mathf.Lerp(y0, y1, 0.45f), r * 0.98f);
-                Put(x1, y1, r * 0.76f);
-                if (fine) Put(Mathf.Lerp(x1, x2, 0.35f), Mathf.Lerp(y1, y2, 0.35f), r * 0.78f);
-                Put(x2, y2, r * 0.52f);
-                if (fine) Put(x2 + dx * 0.028f, y2 + dy * 0.028f, r * 0.64f);
-                Put(x2 + dx * 0.05f, y2 + dy * 0.05f, r * 0.26f);
-                Done();
+                float t = -Mathf.Cos(Mathf.PI * k / (m - 1)), up = o.At.y + o.Half.y * t;
+                Put(o.At.x * b.Face + Held(up), up, Mathf.Max(0.004f, o.Half.x * 0.82f * Mathf.Sqrt(Mathf.Max(0, 1 - t * t))));
             }
 
-            float hx = Spine(1) + q.Look * 0.012f, hy = 1 - head;
-            for (int k = 0, m = fine ? 8 : 6; k < m; k++)
-            {
-                float t = -Mathf.Cos(Mathf.PI * k / (m - 1));
-                Put(hx, hy + head * t, Mathf.Max(0.001f, head * 0.8f * Mathf.Sqrt(Mathf.Max(0, 1 - t * t)) * (t > 0 ? 1 : 1 + 0.14f * t)));
-            }
-
+            Done();
+            // the eye, which says which way they look
+            Put(o.Eye.x * b.Face + Held(o.Eye.y), o.Eye.y - 0.025f, 0.035f);
+            Put(o.Eye.x * b.Face + Held(o.Eye.y), o.Eye.y + 0.025f, 0.035f);
             Done();
         }
 
@@ -564,11 +511,16 @@ namespace Why.Frontier
                 float light = pass < 0 ? look.Power : pass == 0 ? look.Dark : look.Heart;
                 for (int s = 0, i = 0; s < strokes; s++)
                 {
+                    bool mind = s == Mind || s == Eye;
+                    Color32 its = ink;
+                    // the mind and the eye are blue in everyone, and the brightest things in a head; the layers within leave them as they are
+                    if (mind) its = new Color32(MindInk.r, MindInk.g, MindInk.b, ink.a);
                     for (; i < end[s]; i++)
                     {
                         Vector3 at = p[i];
-                        // brightest at the heart, faint toward the ground
-                        m.Point(new Vector3(feet.x + rx * at.x, feet.y + h * at.y, feet.z + rz * at.x), wide * at.z, px, ink, pass < 0 ? light : light * (1.25f - 0.9f * Mathf.Abs(at.y - 0.72f)));
+                        // the face brighter toward the crown, faint at the neck
+                        float much = !mind ? pass < 0 ? light : light * (0.55f + 0.55f * at.y) : pass < 0 ? light * 0.3f : pass == 0 ? 0.55f * look.Heart : 0.6f * look.Heart;
+                        m.Point(new Vector3(feet.x + rx * at.x, feet.y + h * Seen * at.y, feet.z + rz * at.x), wide * at.z, mind && pass >= 0 ? 0 : px, its, much);
                     }
 
                     m.Stroke();
@@ -580,21 +532,22 @@ namespace Why.Frontier
                 Vector2 at = Speck(seed, g, out float bright);
                 Color32 light = look.Grain;
                 light.a = (byte)(light.a * bright);
-                for (int k = 0; k < 2; k++, at.x += Dot) m.Point(new Vector3(feet.x + rx * at.x, feet.y + h * at.y, feet.z + rz * at.x), 0, look.GrainPx, light, look.Power * 0.8f);
+                for (int k = 0; k < 2; k++, at.x += Dot) m.Point(new Vector3(feet.x + rx * at.x, feet.y + h * Seen * at.y, feet.z + rz * at.x), 0, look.GrainPx, light, look.Power * 0.8f);
                 m.Stroke();
             }
         }
 
-        const float Dot = 0.006f;
+        const float Dot = 0.012f;
 
-        /// <summary>Where one of the grains lies on the body as it is posed, more on the trunk than on a limb.</summary>
+        static readonly Color32 MindInk = new Color32(46, 118, 255, 255);
+
+        /// <summary>Where one of the grains lies on the head as it is posed.</summary>
         static Vector2 Speck(uint seed, int g, out float bright)
         {
             Vector4 d = dice[(int)((seed * 37 + g) & 511)];
-            int s = d.x < 0.42f ? strokes - 4 : Mathf.Min((int)((d.x - 0.42f) / 0.58f * strokes), strokes - 1);
-            int from = s == 0 ? 0 : end[s - 1], length = end[s] - from;
+            int length = end[0];
             float along = d.y * (length - 1.001f);
-            int i = from + (int)along;
+            int i = (int)along;
             along -= (int)along;
             Vector3 a = p[i], b = p[i + 1];
             bright = 0.25f + 0.75f * d.w;
@@ -615,7 +568,7 @@ namespace Why.Frontier
                 for (; i < end[s]; i++)
                 {
                     Vector3 at = p[i];
-                    m.Step(feet.x + rx * at.x + bx * at.y, feet.y + h * at.y, feet.z + rz * at.x + bz * at.y);
+                    m.Step(feet.x + rx * at.x + bx * at.y, feet.y + h * Seen * at.y, feet.z + rz * at.x + bz * at.y);
                 }
 
                 m.Move(ref vertex);
@@ -625,7 +578,7 @@ namespace Why.Frontier
             for (int g = 0; g < look.Grains; g++)
             {
                 Vector2 at = Speck(seed, g, out _);
-                for (int k = 0; k < 2; k++, at.x += Dot) m.Step(feet.x + rx * at.x + bx * at.y, feet.y + h * at.y, feet.z + rz * at.x + bz * at.y);
+                for (int k = 0; k < 2; k++, at.x += Dot) m.Step(feet.x + rx * at.x + bx * at.y, feet.y + h * Seen * at.y, feet.z + rz * at.x + bz * at.y);
                 m.Move(ref vertex);
             }
         }
@@ -847,6 +800,8 @@ namespace Why.Frontier
             {
                 ref Member m = ref members[i];
                 LightMesh mesh = i == 0 ? self : figures;
+                // the person looks the way time runs, everybody else at the person
+                m.Build.Face = i > 0 && Vector3.Dot(m.Feet - members[0].Feet, across) > 0 ? -1 : 1;
                 m.Vertex = mesh.Vertices;
                 m.Index = mesh.Indices;
                 Body.Draw(mesh, m.Build, m.Pose, m.Look, m.Feet, across, m.Seed);
@@ -971,7 +926,7 @@ namespace Why.Frontier
         void Put(Crowding room, int i, Vector2 near, float one, float most)
         {
             ref Member m = ref members[i];
-            float tall = m.Build.Height, kept = m.Ring < 3 ? 1 : 0.62f;
+            float tall = m.Build.Height * Body.Seen, kept = m.Ring < 3 ? 1 : 0.62f;
             for (int k = 0; k < 240; k++)
             {
                 float a = 2.4f * k + m.Phase, r = 0.34f * tall * one * Mathf.Sqrt(k + 0.3f);
@@ -980,7 +935,7 @@ namespace Why.Frontier
                 Vector3 feet = ground.On(spot, 0.05f);
                 if (view.Deep(feet) < FrontierPersonLayer.Clear * fold) continue;
                 float px = view.Pixels(feet) * tall;
-                Vector2 foot = view.OnScreen(feet), head = view.OnScreen(feet + Vector3.up * tall), half = new Vector2(0.16f * px, 0);
+                Vector2 foot = view.OnScreen(feet), head = view.OnScreen(feet + Vector3.up * tall), half = new Vector2(0.34f * px, 0);
                 if (!room.Free(head - half, foot + half, Crowding.Scene | Crowding.People)) continue;
                 room.Box(Vector2.Lerp(foot, head, kept) - half, foot + half, Crowding.People);
                 m.Feet = feet;
@@ -1381,31 +1336,15 @@ namespace Why.Frontier
                 Pose q = m.Pose;
                 float slow = time * (0.32f + 0.05f * (i % 4)) + m.Phase, breath = Mathf.Sin(time * 1.5f + m.Phase), gaze = Gaze(age, m.Ring), toward = Toward(m.Feet, side);
                 q.Sway += 0.017f * Mathf.Sin(slow);
-                q.Look = Mathf.Lerp(1.6f * Mathf.Sin(0.7f * slow + 1.3f * Mathf.Sin(0.31f * slow)), 2.2f * toward, gaze);
-                q.ArmL += 0.014f * breath;
-                q.ArmR += 0.014f * breath;
-                q.Lean += 0.004f * breath + 0.05f * gaze * toward;
-                if (i == 0)
-                {
-                    // to those who are to be seen
-                    Hold(ref q.ArmL, ref q.BendL, left * weight);
-                    Hold(ref q.ArmR, ref q.BendR, rightward * weight);
-                }
-                else if (Vector3.Dot(m.Feet, side) > 0)
-                {
-                    Hold(ref q.ArmL, ref q.BendL, partners[i].Return);   // the arm toward the person
-                }
-                else
-                {
-                    Hold(ref q.ArmR, ref q.BendR, partners[i].Return);
-                }
+                q.Look = Mathf.Lerp(Mathf.Sin(0.7f * slow + 1.3f * Mathf.Sin(0.31f * slow)), 1.4f * toward * m.Build.Face, gaze);
+                q.Lean += 0.004f * breath + 0.02f * gaze * toward * m.Build.Face;
+                // who helps bows a little toward who is helped
+                if (i == 0) q.Lean += 0.07f * Mathf.SmoothStep(0, 1, weight * Mathf.Max(left, rightward)) * (left > rightward ? -1 : 1);
+                else q.Lean += 0.09f * Mathf.SmoothStep(0, 1, partners[i].Return);
 
                 // the bold wander wider, everybody a little
                 float wide = i == 0 ? Mathf.Lerp(0.05f, 0.36f, temper.Bold) : 0.07f;
                 Vector3 feet = m.Feet + side * (wide * Mathf.Sin(0.41f * slow)) + away * (0.5f * wide * Mathf.Sin(0.29f * slow + 1));
-                float step = 0.03f * Mathf.Clamp01(wide * 4) * Mathf.Sin(3.2f * slow) * Mathf.Abs(Mathf.Cos(0.41f * slow));
-                q.LiftL = Mathf.Max(0, step);
-                q.LiftR = Mathf.Max(0, -step);
                 vertex = m.Vertex;
                 Body.Move(mesh, m.Build, q, m.Look, feet, side, back, m.Seed, ref vertex);
             }
@@ -1413,14 +1352,6 @@ namespace Why.Frontier
 
         /// <summary>Which side the star is on for somebody: -1 left to 1 right.</summary>
         float Toward(Vector3 feet, Vector3 side) => Mathf.Clamp(Vector3.Dot(star - feet, side) / 6, -1, 1);
-
-        /// <summary>An arm held out, the hand open.</summary>
-        static void Hold(ref float arm, ref float bend, float k)
-        {
-            k = Mathf.SmoothStep(0, 1, k);
-            arm = Mathf.Lerp(arm, 0.52f, k);
-            bend = Mathf.Lerp(bend, -0.85f, k);
-        }
 
         void Shine(bool me, bool others, float age, int fifteen, Vector3 eye, Vector3 ahead)
         {

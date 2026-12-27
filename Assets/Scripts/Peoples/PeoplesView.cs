@@ -99,6 +99,23 @@ namespace Why
         public static Vector3 For(CameraRig rig) => Xr.XrSession.Active ? Vector3.up : rig.transform.up;
     }
 
+    /// <summary>How a head that stands on the graph is turned.</summary>
+    public static class PeoplesView
+    {
+        /// <summary>
+        /// The turn of a head at <paramref name="at"/> that looks to the right of the screen, the way time runs, turned by so many degrees
+        /// toward the viewer, upright.
+        /// </summary>
+        public static Quaternion Profile(Vector3 at, Vector3 eye, Vector3 up, float toward)
+        {
+            Vector3 to = eye - at;
+            to = Vector3.ProjectOnPlane(to, up).normalized;
+            Vector3 right = Vector3.Cross(to, up).normalized;
+            float a = toward * Mathf.Deg2Rad;
+            return Quaternion.LookRotation(right * Mathf.Cos(a) + to * Mathf.Sin(a), up);
+        }
+    }
+
     /// <summary>The soft light round a line: bands so many and so faint that no step shows.</summary>
     public static class Halo
     {

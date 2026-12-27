@@ -184,6 +184,37 @@ namespace Why.Economy.Layers
             b.AddPolyline(pts, WithAlpha(color, color.a * .8f), width * .8f, 0, 0, intensity * .8f);
         }
 
+        static readonly Color Within = new Color(.30f, .55f, 1f);
+
+        /// <summary>
+        /// A person in lines: the head from the side (no bodies: Docs/handoff/orders/S21-heads.md), its neck's cut at
+        /// <paramref name="foot"/>, <paramref name="high"/> units to the crown, facing +x, with the mind in it, blue in everyone.
+        /// </summary>
+        public static void Head(LineMeshBuilder b, Vector3 foot, float high, Color color, float width, float id, float intensity)
+        {
+            HeadShape head = HeadShapes.Get("man");
+            const int rows = 24;
+            var outline = new Vector3[2 * rows + 3];
+            for (int i = 0; i <= rows; i++)
+            {
+                head.Reaches(i / (float)rows, out float back, out float ahead);
+                outline[i] = foot + new Vector3(ahead, i / (float)rows) * high;
+                outline[2 * rows + 1 - i] = foot + new Vector3(back, i / (float)rows) * high;
+            }
+
+            outline[outline.Length - 1] = outline[0];
+            b.AddPolyline(outline, color, width, 0, id, intensity);
+            head.MindSide(out Vector2 at, out Vector2 half);
+            var mind = new Vector3[29];
+            for (int i = 0; i < mind.Length; i++)
+            {
+                float a = i * Mathf.PI / 14;
+                mind[i] = foot + new Vector3(at.x + half.x * Mathf.Cos(a), at.y + half.y * Mathf.Sin(a)) * high;
+            }
+
+            b.AddPolyline(mind, Within, width, 0, id, intensity);
+        }
+
         public static void Ring(LineMeshBuilder b, Vector3 c, float r, Color color, float width, float intensity, bool vertical)
         {
             var pts = new Vector3[41];

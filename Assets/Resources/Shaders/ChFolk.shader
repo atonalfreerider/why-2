@@ -1,6 +1,6 @@
 // The people in the tree: one light for each million at work, on the leaves of what they work at, in its colours but whiter. From close by
-// a light is somebody standing on a leaf. Asked who does the work, they come forward. They are drawn twice: the firm part of a body
-// before the shade within the crowns, which covers it as much as it is there, the light round it and the feet after it.
+// a light is somebody's head on a leaf, the mind in it. Asked who does the work, they come forward. They are drawn twice: the firm part of a body
+// before the shade within the crowns, which covers it as much as it is there, the light round it after it.
 Shader "Why/ChFolk"
 {
     Properties
@@ -29,6 +29,7 @@ Shader "Why/ChFolk"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "WhyLeaf.hlsl"
             #include "WhyFate.hlsl"
+            #include "WhyHeadSide.hlsl"
 
             float4 _ChFolk;    // people behind one light, how far they have come forward
             float _ChFirm;
@@ -45,7 +46,7 @@ Shader "Why/ChFolk"
             {
                 float4 positionCS : SV_POSITION;
                 float4 at : TEXCOORD0;                      // in the light: across, up; how much it is a person; pixels of half its height
-                nointerpolation half4 colour : TEXCOORD1;   // and how high it lifts an arm, to the one side or the other
+                nointerpolation half4 colour : TEXCOORD1;   // and, below zero or above, which way it looks
                 nointerpolation half firm : TEXCOORD2;      // how firm its body is
                 UNITY_VERTEX_OUTPUT_STEREO
             };
@@ -97,7 +98,7 @@ Shader "Why/ChFolk"
                 // when the year turns they come and go with the leaves
                 strength *= smoothstep(0.1, 0.9, LOAD_TEXTURE2D_LOD(_ChCount, int2(i, CH_FILL), 0).y);
                 float3 tint = ChLeafTier(ChWhich(n.works, min(own, 0.9999)));
-                o.colour = float4(lerp(tint * 0.75 + 0.25, tint * 0.52 + 0.48, crowd ? max(before, 0.5) : before) * strength * ChHaze(clip.w), luck.y < 0.55 ? 0.10 * (luck.z - 0.5) : (luck.z < 0.5 ? -1 : 1) * (0.5 + 1.9 * luck.x));
+                o.colour = float4(lerp(tint * 0.75 + 0.25, tint * 0.52 + 0.48, crowd ? max(before, 0.5) : before) * strength * ChHaze(clip.w), luck.z - 0.5);
                 o.firm = saturate(2 * there);
                 return o;
             }
@@ -107,32 +108,27 @@ Shader "Why/ChFolk"
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
                 float r = dot(i.at.xy, i.at.xy) * 10.24, person = i.at.z;
                 float far = exp(-1.6 * r) + 0.10 * _ChFolk.y * exp(-0.35 * r);
-                float cover = 0, body = 0;
+                float cover = 0, body = 0, within = 0;
                 if (person > 0)
                 {
-                    // a head over shoulders, two legs, arms at the sides or one of them at work; lit from above
-                    float2 q = float2(i.at.x, i.at.y - 0.02) * 1.12, p = float2(abs(q.x), q.y);
-                    float edge = 1.3 / max(i.at.w, 1), fine = smoothstep(26, 60, i.at.w), lift = i.colour.a;
-                    float head = length((p - float2(0, 0.67)) * float2(1.06, 0.90)) - 0.150, top = saturate((p.y - 0.16) / 0.24);
-                    float wide = (0.105 + 0.060 * smoothstep(-0.96, -0.25, p.y) + 0.050 * smoothstep(-0.10, 0.20, p.y)) * sqrt(1 - top * top);
-                    float trunk = max(p.x - wide, max(-0.96 - p.y, p.y - 0.40));
-                    trunk = max(trunk, fine * (0.045 * saturate((-0.30 - p.y) / 0.66) - 0.10 * saturate((p.y + 0.36) / 0.06)) - p.x - 0.10 * (1 - fine));
-                    // an arm from each shoulder: the upper half, and the lower one from the elbow
-                    float side = q.x * lift > 0 ? min(abs(lift), 2.4) : 0.12, s, k;
-                    sincos(side, s, k);
-                    float2 elbow = float2(0.185 + 0.21 * s, 0.29 - 0.21 * k), hand = elbow + float2(sin(1.35 * side), -cos(1.35 * side)) * 0.21;
-                    float2 e = p - float2(0.185, 0.29), ab = elbow - float2(0.185, 0.29), h = p - elbow, ac = hand - elbow;
-                    float arm = min(length(e - ab * saturate(dot(e, ab) / dot(ab, ab))) - 0.050, length(h - ac * saturate(dot(h, ac) / dot(ac, ac))) - 0.040);
-                    trunk = min(trunk, arm);
-                    // the legs are lost among the leaves; a narrow light goes round the rest
-                    float among = smoothstep(-0.98, -0.42, p.y), away = max(0, min(head, trunk));
+                    // a head, the mind in it, one looking this way and one that; its neck is lost among the leaves; lit from above
+                    float2 q = float2(i.at.x, i.at.y - 0.02) * 1.12;
+                    float edge = 1.3 / max(i.at.w, 1);
+                    const float high = 1.55, foot = -0.92;
+                    float2 h = float2(q.x * (i.colour.a < 0 ? -1 : 1), q.y - foot) / high;
+                    float head = WhyHeadSide(h) * high;
+                    float among = smoothstep(-0.98, -0.42, q.y), away = max(0, head);
                     head = 1 - smoothstep(-edge, edge, head);
-                    trunk = 1 - smoothstep(-edge, edge, trunk);
-                    cover = max(head, trunk) * lerp(0.12, 1, among);
-                    body = cover * lerp(0.30, 1.15, saturate((p.y + 0.96) / 1.55)) + 0.07 * exp(-11 * away) * among;
+                    float mind = head * (1 - smoothstep(-edge, edge, WhyHeadMind(h) * high));
+                    cover = head * lerp(0.12, 1, among);
+                    // a narrow light goes round the rest
+                    body = cover * lerp(0.30, 0.85, saturate(h.y)) + 0.07 * exp(-11 * away) * among;
+                    within = mind * among;
                 }
 
                 float3 c = i.colour.rgb * lerp(far, body, person);
+                // the mind is blue in everyone
+                c = lerp(c, float3(0.22, 0.52, 1.0) * max(i.colour.r, max(i.colour.g, i.colour.b)) * 1.25, within * person);
                 float shade = person * cover * 0.92 * i.firm;
                 clip(max(c.r, max(c.g, c.b)) + shade - 0.003);
                 clip(_ChFirm > 0.5 ? shade - 0.5 : 0.5 - shade);

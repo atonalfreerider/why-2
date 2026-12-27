@@ -1,0 +1,3759 @@
+{
+ "order": "R25",
+ "part": "firms",
+ "read": "2026-12-27",
+ "rows": [
+  {
+   "id": "new-firm-own-money",
+   "name": "A new firm with one's own money",
+   "what": "Start a business without venture investors, paid for by one's own savings, earnings and borrowing.",
+   "tries": [
+    {
+     "value": 5675631,
+     "unit": "applications for a tax number",
+     "year": 2025,
+     "how": "sum of 12 seasonally adjusted months; not all are meant to become firms; includes venture-backed ones",
+     "source": "Census Business Formation Statistics, applications, monthly, via FRED (BABATOTALSAUS)",
+     "url": "https://fred.stlouisfed.org/data/BABATOTALSAUS",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "where": "US"
+    },
+    {
+     "value": 291775,
+     "unit": "new employer firms within 4 quarters",
+     "year": "applications of 2023",
+     "how": "sum of 12 months, latest full year of actual counts",
+     "source": "Census BFS, employer formations within 4 quarters, via FRED (BFBF4QTOTALSAUS)",
+     "url": "https://fred.stlouisfed.org/data/BFBF4QTOTALSAUS",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "where": "US"
+    },
+    {
+     "value": 976437,
+     "unit": "new establishments (work places)",
+     "year": "year to March 2025",
+     "how": "counted births with paid staff; new branches of old firms are among them, so not all are new firms",
+     "source": "BLS Business Employment Dynamics, table 7 (survival by opening year, total private)",
+     "url": "https://www.bls.gov/bdm/us_age_naics_00_table7.txt",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "where": "US private",
+     "note": "mended by the second reader: new branches of old firms count as births too (BLS says so in its questions and answers)"
+    },
+    {
+     "value": 317000,
+     "unit": "business births",
+     "year": 2024,
+     "how": "register count",
+     "source": "ONS Business demography, UK: 2024",
+     "url": "https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/bulletins/businessdemography/2024",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "where": "UK"
+    },
+    {
+     "value": 4365000,
+     "unit": "new firms of every kind, with and without staff",
+     "year": 2012,
+     "how": "from tax records: the first year with sales or payroll; 4,387,000 in 2011; hobby and side work is in it",
+     "source": "Robb and Diagne, Census working paper CES-WP-25-26, April 2025",
+     "url": "https://www2.census.gov/ces/wp/2025/CES-WP-25-26.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "where": "US",
+     "note": "added by the second reader"
+    },
+    {
+     "value": 508777,
+     "unit": "new firms with paid staff",
+     "year": "year to March 2023",
+     "how": "firms, not work places; those that opened and closed between two Marches are missed",
+     "source": "Census Business Dynamics Statistics 2023, firms by age",
+     "url": "https://www2.census.gov/programs-surveys/bds/tables/time-series/2023/bds2023_fa.csv",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "where": "US",
+     "note": "added by the second reader"
+    },
+    {
+     "value": 326000,
+     "unit": "business births",
+     "year": 2025,
+     "how": "register count of tax registrations (VAT or PAYE); newest edition, 19 November 2026",
+     "source": "ONS Business demography, UK: 2025",
+     "url": "https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/bulletins/businessdemography/2025",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "where": "UK",
+     "note": "added by the second reader"
+    },
+    {
+     "value": 399000,
+     "unit": "new one-person firms under the small regime (micro-entrepreneurs)",
+     "year": 2018,
+     "how": "of 750,000 new firms in all; registered, not all began to sell",
+     "source": "Insee Première 2069, September 2025, one-person firms of 2018 (micro-entrepreneurs)",
+     "url": "https://www.insee.fr/fr/statistiques/8634000",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "where": "France",
+     "note": "added by the second reader"
+    }
+   ],
+   "reach": [
+    {
+     "mark": "an application becomes a firm with payroll",
+     "after_years": 1,
+     "counted": "all applications",
+     "value": 5.3,
+     "unit": "percent",
+     "year": 2023,
+     "how": "291775 formations over 5490866 applications",
+     "source": "Census BFS, employer formations within 4 quarters, via FRED (BFBF4QTOTALSAUS)",
+     "url": "https://fred.stlouisfed.org/data/BFBF4QTOTALSAUS",
+     "read": "2026-12-27",
+     "basis": "derived"
+    },
+    {
+     "mark": "an application becomes a firm with payroll",
+     "after_years": 2,
+     "counted": "all applications",
+     "value": 7.5,
+     "unit": "percent",
+     "year": 2022,
+     "how": "380602 formations over 5084454 applications",
+     "source": "Census BFS, employer formations within 8 quarters, via FRED (BFBF8QTOTALSAUS)",
+     "url": "https://fred.stlouisfed.org/data/BFBF8QTOTALSAUS",
+     "read": "2026-12-27",
+     "basis": "derived"
+    },
+    {
+     "mark": "still open",
+     "after_years": 1,
+     "counted": "establishments (work places, also new branches of old firms), all private US, those that began with paid staff",
+     "value": 79.6,
+     "unit": "percent",
+     "year": "born March 1994",
+     "how": "table value",
+     "source": "BLS Business Employment Dynamics, table 7 (survival by opening year, total private)",
+     "url": "https://www.bls.gov/bdm/us_age_naics_00_table7.txt",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "mark": "still open",
+     "after_years": 1,
+     "counted": "establishments (work places, also new branches of old firms), all private US, those that began with paid staff",
+     "value": 78.9,
+     "unit": "percent",
+     "year": "born March 2025",
+     "how": "table value",
+     "source": "BLS Business Employment Dynamics, table 7 (survival by opening year, total private)",
+     "url": "https://www.bls.gov/bdm/us_age_naics_00_table7.txt",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "mark": "still open",
+     "after_years": 5,
+     "counted": "establishments (work places, also new branches of old firms), all private US, those that began with paid staff",
+     "value": 49.6,
+     "unit": "percent",
+     "year": "born March 1994",
+     "how": "table value March 1999",
+     "source": "BLS Business Employment Dynamics, table 7 (survival by opening year, total private)",
+     "url": "https://www.bls.gov/bdm/us_age_naics_00_table7.txt",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "mark": "still open",
+     "after_years": 5,
+     "counted": "establishments (work places, also new branches of old firms), all private US, those that began with paid staff",
+     "value": 50.2,
+     "unit": "percent",
+     "year": "born March 2015",
+     "how": "table value March 2020",
+     "source": "BLS Business Employment Dynamics, table 7 (survival by opening year, total private)",
+     "url": "https://www.bls.gov/bdm/us_age_naics_00_table7.txt",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "mark": "still open",
+     "after_years": 5,
+     "counted": "UK businesses born 2019 with a tax registration (VAT or PAYE); the smallest are missing",
+     "value": 38.4,
+     "unit": "percent",
+     "year": "born 2019",
+     "how": "still active 2024",
+     "source": "ONS Business demography, UK: 2024",
+     "url": "https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/bulletins/businessdemography/2024",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "mended by the second reader: who was counted is put in; the newer edition is added below"
+    },
+    {
+     "mark": "still open",
+     "after_years": 10,
+     "counted": "establishments (work places, also new branches of old firms), all private US, those that began with paid staff",
+     "value": 33.6,
+     "unit": "percent",
+     "year": "born March 1994",
+     "how": "table value March 2004",
+     "source": "BLS Business Employment Dynamics, table 7 (survival by opening year, total private)",
+     "url": "https://www.bls.gov/bdm/us_age_naics_00_table7.txt",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "mark": "still open",
+     "after_years": 10,
+     "counted": "establishments (work places, also new branches of old firms), all private US, those that began with paid staff",
+     "value": 34.7,
+     "unit": "percent",
+     "year": "born March 2013",
+     "how": "published value",
+     "source": "BLS The Economics Daily 2024, establishments born 2013",
+     "url": "https://www.bls.gov/opub/ted/2024/34-7-percent-of-business-establishments-born-in-2013-were-still-operating-in-2023.htm",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "mark": "still open",
+     "after_years": 10,
+     "counted": "establishments (work places, also new branches of old firms), all private US, those that began with paid staff",
+     "value": 34.2,
+     "unit": "percent",
+     "year": "born March 2016",
+     "how": "table value March 2026",
+     "source": "BLS Business Employment Dynamics, table 7 (survival by opening year, total private)",
+     "url": "https://www.bls.gov/bdm/us_age_naics_00_table7.txt",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "mark": "still open",
+     "after_years": 20,
+     "counted": "establishments (work places, also new branches of old firms), all private US, those that began with paid staff",
+     "value": 20.3,
+     "unit": "percent",
+     "year": "born March 1994",
+     "how": "table value March 2014",
+     "source": "BLS Business Employment Dynamics, table 7 (survival by opening year, total private)",
+     "url": "https://www.bls.gov/bdm/us_age_naics_00_table7.txt",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "mark": "still open",
+     "after_years": 32,
+     "counted": "establishments (work places, also new branches of old firms), all private US, those that began with paid staff",
+     "value": 12.0,
+     "unit": "percent",
+     "year": "born March 1994",
+     "how": "table value March 2026",
+     "source": "BLS Business Employment Dynamics, table 7 (survival by opening year, total private)",
+     "url": "https://www.bls.gov/bdm/us_age_naics_00_table7.txt",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "mark": "made a profit in the year (employer firms aged 0 to 2)",
+     "after_years": 2,
+     "counted": "only firms still operating and answering; convenience sample; those who gave up are missing",
+     "value": 25,
+     "unit": "percent",
+     "year": 2022,
+     "how": "survey of 2023; only 300 new firms with staff stand behind it (6,131 is the number of employer firms of all ages); 55 per cent ran at a loss, 20 per cent broke even",
+     "source": "Federal Reserve Banks, 2024 Report on Startup Firms (survey of 2023)",
+     "url": "https://www.fedsmallbusiness.org/-/media/project/clevelandfedtenant/fsbsite/reports/2024/2024-report-on-startup-firms_sbcs.pdf",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "mended by the second reader: 6,131 stood here as if they were the new firms; it is the number of all ages"
+    },
+    {
+     "mark": "made a profit in the year (firms with no staff, aged 0 to 2)",
+     "after_years": 2,
+     "counted": "only firms still operating and answering; convenience sample; those who gave up are missing",
+     "value": 21,
+     "unit": "percent",
+     "year": 2022,
+     "how": "survey of 2023; only 693 new firms without staff stand behind it (4,859 is the number of all ages); 57 per cent ran at a loss, 22 per cent broke even",
+     "source": "Federal Reserve Banks, 2024 Report on Startup Firms (survey of 2023)",
+     "url": "https://www.fedsmallbusiness.org/-/media/project/clevelandfedtenant/fsbsite/reports/2024/2024-report-on-startup-firms_sbcs.pdf",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "mended by the second reader: 4,859 stood here as if they were the new firms; it is the number of all ages"
+    },
+    {
+     "mark": "still active, all new firms with and without staff",
+     "after_years": 7,
+     "counted": "all 8,752,000 US firms that began in 2011 and 2012, counted from tax records; side work and hobbies too; nobody is left out for giving up",
+     "value": 28.9,
+     "unit": "percent",
+     "year": "begun 2011 and 2012",
+     "how": "followed for seven years after the year of the start",
+     "source": "Robb and Diagne, Census working paper CES-WP-25-26, April 2025",
+     "url": "https://www2.census.gov/ces/wp/2025/CES-WP-25-26.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "still active, begun without staff",
+     "after_years": 7,
+     "counted": "all 8,752,000 US firms that began in 2011 and 2012, counted from tax records; side work and hobbies too; nobody is left out for giving up",
+     "value": 27.0,
+     "unit": "percent",
+     "year": "begun 2011 and 2012",
+     "how": "followed for seven years after the year of the start",
+     "source": "Robb and Diagne, Census working paper CES-WP-25-26, April 2025",
+     "url": "https://www2.census.gov/ces/wp/2025/CES-WP-25-26.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "still active, begun with staff",
+     "after_years": 7,
+     "counted": "all 8,752,000 US firms that began in 2011 and 2012, counted from tax records; side work and hobbies too; nobody is left out for giving up",
+     "value": 48.8,
+     "unit": "percent",
+     "year": "begun 2011 and 2012",
+     "how": "followed for seven years after the year of the start; only 9 in 100 firms begin with staff",
+     "source": "Robb and Diagne, Census working paper CES-WP-25-26, April 2025",
+     "url": "https://www2.census.gov/ces/wp/2025/CES-WP-25-26.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "begun without staff, has hired somebody since",
+     "after_years": 7,
+     "counted": "all 8,752,000 US firms that began in 2011 and 2012, counted from tax records; side work and hobbies too; nobody is left out for giving up",
+     "value": 2.0,
+     "unit": "percent",
+     "year": "begun 2011 and 2012",
+     "how": "159,400 of 7,960,400 firms begun without staff",
+     "source": "Robb and Diagne, Census working paper CES-WP-25-26, April 2025",
+     "url": "https://www2.census.gov/ces/wp/2025/CES-WP-25-26.pdf",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "firm with staff still alive",
+     "after_years": 1,
+     "counted": "firms with paid staff in all private US trades (firms, not work places); a firm that was bought and taken in may also count as gone",
+     "value": 76.9,
+     "unit": "percent",
+     "year": "born in the year to March 2022",
+     "how": "400,710 of 521,312",
+     "source": "Census Business Dynamics Statistics 2023, firms by age",
+     "url": "https://www2.census.gov/programs-surveys/bds/tables/time-series/2023/bds2023_fa.csv",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "firm with staff still alive",
+     "after_years": 5,
+     "counted": "firms with paid staff in all private US trades (firms, not work places); a firm that was bought and taken in may also count as gone",
+     "value": 54.1,
+     "unit": "percent",
+     "year": "born in the year to March 2018",
+     "how": "239,052 of 442,078; the best of 41 birth years",
+     "source": "Census Business Dynamics Statistics 2023, firms by age",
+     "url": "https://www2.census.gov/programs-surveys/bds/tables/time-series/2023/bds2023_fa.csv",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "firm with staff still alive, long series",
+     "after_years": 5,
+     "counted": "firms with paid staff in all private US trades (firms, not work places); a firm that was bought and taken in may also count as gone",
+     "value": 47.3,
+     "unit": "percent",
+     "year": "born 1978 to 2018",
+     "how": "plain mean of 41 birth years; lowest 42.5 (born 1979), highest 54.1 (born 2018)",
+     "source": "Census Business Dynamics Statistics 2023, firms by age",
+     "url": "https://www2.census.gov/programs-surveys/bds/tables/time-series/2023/bds2023_fa.csv",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "still open",
+     "after_years": 1,
+     "counted": "UK businesses born 2020 with a tax registration (VAT or PAYE); the smallest are missing; active in any part of the year counts as alive, so the first year looks kind",
+     "value": 92.9,
+     "unit": "percent",
+     "year": "born 2020",
+     "how": "newest edition, figure 2",
+     "source": "ONS Business demography, UK: 2025",
+     "url": "https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/bulletins/businessdemography/2025",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "still open",
+     "after_years": 3,
+     "counted": "UK businesses born 2020 with a tax registration (VAT or PAYE); the smallest are missing; active in any part of the year counts as alive, so the first year looks kind",
+     "value": 53.0,
+     "unit": "percent",
+     "year": "born 2020",
+     "how": "newest edition, figure 2",
+     "source": "ONS Business demography, UK: 2025",
+     "url": "https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/bulletins/businessdemography/2025",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "still open",
+     "after_years": 5,
+     "counted": "UK businesses born 2020 with a tax registration (VAT or PAYE); the smallest are missing; active in any part of the year counts as alive, so the first year looks kind",
+     "value": 37.6,
+     "unit": "percent",
+     "year": "born 2020",
+     "how": "newest edition, figure 2",
+     "source": "ONS Business demography, UK: 2025",
+     "url": "https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/bulletins/businessdemography/2025",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "ever sells anything, one-person firms in France",
+     "after_years": 2,
+     "counted": "France, 214,000 one-person firms registered under the small regime in the first half of 2018, all who registered; 3 to 5 per cent moved to another legal form and count as gone",
+     "value": 70,
+     "unit": "percent",
+     "year": "registered 2018",
+     "how": "at least one sale told to the social security office in the first eight quarters",
+     "source": "Insee Première 2069, September 2025, one-person firms of 2018 (micro-entrepreneurs)",
+     "url": "https://www.insee.fr/fr/statistiques/8634000",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "still selling, one-person firms in France, of all who registered",
+     "after_years": 5,
+     "counted": "France, 214,000 one-person firms registered under the small regime in the first half of 2018, all who registered; 3 to 5 per cent moved to another legal form and count as gone",
+     "value": 28,
+     "unit": "percent",
+     "year": "registered 2018",
+     "how": "39.3 per cent of the 70 per cent who began to sell; 22 per cent among those of 2014",
+     "source": "Insee Première 2069, September 2025, one-person firms of 2018 (micro-entrepreneurs)",
+     "url": "https://www.insee.fr/fr/statistiques/8634000",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "still selling, one-person firms in France, of those who ever sold",
+     "after_years": 1,
+     "counted": "France, the 70 per cent of one-person firms registered in the first half of 2018 that ever sold anything",
+     "value": 82.6,
+     "unit": "percent",
+     "year": "registered 2018",
+     "how": "survey and social security records, figure 1",
+     "source": "Insee Première 2069, September 2025, one-person firms of 2018 (micro-entrepreneurs)",
+     "url": "https://www.insee.fr/fr/statistiques/8634000",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "still selling, one-person firms in France, of those who ever sold",
+     "after_years": 3,
+     "counted": "France, the 70 per cent of one-person firms registered in the first half of 2018 that ever sold anything",
+     "value": 54.0,
+     "unit": "percent",
+     "year": "registered 2018",
+     "how": "survey and social security records, figure 1",
+     "source": "Insee Première 2069, September 2025, one-person firms of 2018 (micro-entrepreneurs)",
+     "url": "https://www.insee.fr/fr/statistiques/8634000",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "still selling, one-person firms in France, of those who ever sold",
+     "after_years": 5,
+     "counted": "France, the 70 per cent of one-person firms registered in the first half of 2018 that ever sold anything",
+     "value": 39.3,
+     "unit": "percent",
+     "year": "registered 2018",
+     "how": "survey and social security records, figure 1",
+     "source": "Insee Première 2069, September 2025, one-person firms of 2018 (micro-entrepreneurs)",
+     "url": "https://www.insee.fr/fr/statistiques/8634000",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "still active, firms in France outside the small regime",
+     "after_years": 1,
+     "counted": "France, just under 120,000 firms born in the first half of 2018, small one-person regime left out",
+     "value": 94.6,
+     "unit": "percent",
+     "year": "born 2018",
+     "how": "figure 1; companies 70.6 and sole owners 63.3 after five years",
+     "source": "Insee Première 2070, September 2025, other firms of 2018",
+     "url": "https://www.insee.fr/fr/statistiques/8634190",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "still active, firms in France outside the small regime",
+     "after_years": 3,
+     "counted": "France, just under 120,000 firms born in the first half of 2018, small one-person regime left out",
+     "value": 81.3,
+     "unit": "percent",
+     "year": "born 2018",
+     "how": "figure 1; companies 70.6 and sole owners 63.3 after five years",
+     "source": "Insee Première 2070, September 2025, other firms of 2018",
+     "url": "https://www.insee.fr/fr/statistiques/8634190",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "still active, firms in France outside the small regime",
+     "after_years": 5,
+     "counted": "France, just under 120,000 firms born in the first half of 2018, small one-person regime left out",
+     "value": 69.0,
+     "unit": "percent",
+     "year": "born 2018",
+     "how": "figure 1; companies 70.6 and sole owners 63.3 after five years",
+     "source": "Insee Première 2070, September 2025, other firms of 2018",
+     "url": "https://www.insee.fr/fr/statistiques/8634190",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "sales above 12,348 EUR a year, one-person firms in France, of all who registered",
+     "after_years": 5,
+     "counted": "France, 214,000 one-person firms registered under the small regime in the first half of 2018, all who registered; 3 to 5 per cent moved to another legal form and count as gone",
+     "value": 14.0,
+     "unit": "percent",
+     "year": 2023,
+     "how": "28 per cent still selling, times half of them above this mark; sales, not pay",
+     "source": "Insee Première 2069, September 2025, one-person firms of 2018 (micro-entrepreneurs)",
+     "url": "https://www.insee.fr/fr/statistiques/8634000",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "sales above 28,275 EUR a year, one-person firms in France, of all who registered",
+     "after_years": 5,
+     "counted": "France, 214,000 one-person firms registered under the small regime in the first half of 2018, all who registered; 3 to 5 per cent moved to another legal form and count as gone",
+     "value": 7.0,
+     "unit": "percent",
+     "year": 2023,
+     "how": "28 per cent still selling, times a quarter of them above this mark; sales, not pay",
+     "source": "Insee Première 2069, September 2025, one-person firms of 2018 (micro-entrepreneurs)",
+     "url": "https://www.insee.fr/fr/statistiques/8634000",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "sales above 47,666 EUR a year, one-person firms in France, of all who registered",
+     "after_years": 5,
+     "counted": "France, 214,000 one-person firms registered under the small regime in the first half of 2018, all who registered; 3 to 5 per cent moved to another legal form and count as gone",
+     "value": 2.8,
+     "unit": "percent",
+     "year": 2023,
+     "how": "28 per cent still selling, times a tenth of them above this mark; sales, not pay",
+     "source": "Insee Première 2069, September 2025, one-person firms of 2018 (micro-entrepreneurs)",
+     "url": "https://www.insee.fr/fr/statistiques/8634000",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "still among the customers of one large bank in the fourth year",
+     "after_years": 3,
+     "counted": "138,000 US firms that opened an account at the bank in 2013, 95 per cent without staff; a change of bank may count as an end",
+     "value": 66.7,
+     "unit": "percent",
+     "year": "opened 2013",
+     "how": "yearly shares of going and changing between staff and no staff, chained over three years; 66 for those begun without staff, 77 with",
+     "source": "JPMorgan Chase Institute, Growth, Vitality, and Cash Flows",
+     "url": "https://www.jpmorganchase.com/institute/all-topics/business-growth-and-entrepreneurship/report-growth-vitality-cash-flows",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "sales above 100,000 USD in the year (firms with no staff, aged 0 to 2)",
+     "after_years": 2,
+     "counted": "only firms still operating and answering; those who gave up are missing; sales, not pay; 749 firms",
+     "value": 9,
+     "unit": "percent",
+     "year": 2022,
+     "how": "survey of 2023, page 39, bands added up",
+     "source": "Federal Reserve Banks, 2024 Report on Startup Firms (survey of 2023)",
+     "url": "https://www.fedsmallbusiness.org/-/media/project/clevelandfedtenant/fsbsite/reports/2024/2024-report-on-startup-firms_sbcs.pdf",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "sales above 100,000 USD in the year (employer firms, aged 0 to 2)",
+     "after_years": 2,
+     "counted": "only firms still operating and answering; those who gave up are missing; sales, not pay; 301 firms",
+     "value": 51,
+     "unit": "percent",
+     "year": 2022,
+     "how": "survey of 2023, page 39, bands added up",
+     "source": "Federal Reserve Banks, 2024 Report on Startup Firms (survey of 2023)",
+     "url": "https://www.fedsmallbusiness.org/-/media/project/clevelandfedtenant/fsbsite/reports/2024/2024-report-on-startup-firms_sbcs.pdf",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "sales above 1 million USD in the year (firms with no staff, aged 0 to 2)",
+     "after_years": 2,
+     "counted": "only firms still operating and answering; those who gave up are missing; sales, not pay; 749 firms",
+     "value": 1,
+     "unit": "percent",
+     "year": 2022,
+     "how": "survey of 2023, page 39, bands added up",
+     "source": "Federal Reserve Banks, 2024 Report on Startup Firms (survey of 2023)",
+     "url": "https://www.fedsmallbusiness.org/-/media/project/clevelandfedtenant/fsbsite/reports/2024/2024-report-on-startup-firms_sbcs.pdf",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "sales above 1 million USD in the year (employer firms, aged 0 to 2)",
+     "after_years": 2,
+     "counted": "only firms still operating and answering; those who gave up are missing; sales, not pay; 301 firms",
+     "value": 9,
+     "unit": "percent",
+     "year": 2022,
+     "how": "survey of 2023, page 39, bands added up",
+     "source": "Federal Reserve Banks, 2024 Report on Startup Firms (survey of 2023)",
+     "url": "https://www.fedsmallbusiness.org/-/media/project/clevelandfedtenant/fsbsite/reports/2024/2024-report-on-startup-firms_sbcs.pdf",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "added by the second reader"
+    }
+   ],
+   "spread": {
+    "who": "people now self-employed in their own business, any age of business; those who gave up are missing; not only new firms",
+    "year": 2024,
+    "lowest_tenth": null,
+    "best_tenth": null,
+    "best_hundredth": null,
+    "middle": {
+     "value": 32830,
+     "unit": "USD a year, median earnings",
+     "year": 2024,
+     "how": "own business not incorporated, with unpaid family workers",
+     "source": "Census ACS 2024 1-year, table B24081, via Census Reporter",
+     "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B24081&geo_ids=01000US",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    "middle_incorporated": {
+     "value": 60509,
+     "unit": "USD a year, median earnings",
+     "year": 2024,
+     "how": "own incorporated business",
+     "source": "Census ACS 2024 1-year, table B24081, via Census Reporter",
+     "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B24081&geo_ids=01000US",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    "compare": [
+     {
+      "value": 48508,
+      "unit": "USD a year, median earnings",
+      "year": 2024,
+      "how": "employees of private companies (B24081003), without the incorporated owners",
+      "source": "Census ACS 2024 1-year, table B24081, via Census Reporter",
+      "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B24081&geo_ids=01000US",
+      "read": "2026-12-27",
+      "basis": "measured",
+      "note": "mended by the second reader: 49,385 stood here; that group holds the incorporated owners themselves"
+     }
+    ],
+    "note": "added by the second reader: the US publishes no tenths here. The self-employed tell surveys about a quarter less than they earn (Hurst, Li, Pugsley 2014), so both middles are likely too low. What tax returns show, and the only tenths found for new owners, stand below.",
+    "tax_returns": {
+     "who": "all 30,983,810 US tax returns with a business of a sole owner, any age of business, side work too; farms, companies and partnerships are missing; those who gave up in earlier years are missing",
+     "year": 2022,
+     "no_profit": {
+      "value": 29.1,
+      "unit": "percent of returns without a profit",
+      "year": 2022,
+      "how": "9,016,357 returns; their average loss was 14,777 USD; returns, not persons; before income tax; as told to the tax office",
+      "source": "IRS Statistics of Income Bulletin, Spring 2025, sole proprietorship returns, tax year 2022, table 3",
+      "url": "https://www.irs.gov/pub/irs-soi/soi-a-insp-id2502.pdf",
+      "read": "2026-12-27",
+      "basis": "derived"
+     },
+     "mean": {
+      "value": 13254,
+      "unit": "USD a year, average profit over all returns",
+      "year": 2022,
+      "how": "410.7 billion USD over all returns; returns, not persons; before income tax; as told to the tax office",
+      "source": "IRS Statistics of Income Bulletin, Spring 2025, sole proprietorship returns, tax year 2022, table 3",
+      "url": "https://www.irs.gov/pub/irs-soi/soi-a-insp-id2502.pdf",
+      "read": "2026-12-27",
+      "basis": "derived"
+     },
+     "mean_of_those_with_profit": {
+      "value": 24759,
+      "unit": "USD a year, average profit",
+      "year": 2022,
+      "how": "21,967,453 returns with a profit; returns, not persons; before income tax; as told to the tax office",
+      "source": "IRS Statistics of Income Bulletin, Spring 2025, sole proprietorship returns, tax year 2022, table 3",
+      "url": "https://www.irs.gov/pub/irs-soi/soi-a-insp-id2502.pdf",
+      "read": "2026-12-27",
+      "basis": "derived"
+     },
+     "sales_100000_or_more": {
+      "value": 11.3,
+      "unit": "percent of returns with sales of 100,000 USD or more",
+      "year": 2022,
+      "how": "their average profit was 81,808 USD, and they had 69.9 per cent of all profit; returns, not persons; before income tax; as told to the tax office",
+      "source": "IRS Statistics of Income Bulletin, Spring 2025, sole proprietorship returns, tax year 2022, table 3",
+      "url": "https://www.irs.gov/pub/irs-soi/soi-a-insp-id2502.pdf",
+      "read": "2026-12-27",
+      "basis": "derived"
+     },
+     "sales_1000000_or_more": {
+      "value": 0.77,
+      "unit": "percent of returns with sales of 1 million USD or more",
+      "year": 2022,
+      "how": "their average profit was 273,195 USD; returns, not persons; before income tax; as told to the tax office",
+      "source": "IRS Statistics of Income Bulletin, Spring 2025, sole proprietorship returns, tax year 2022, table 3",
+      "url": "https://www.irs.gov/pub/irs-soi/soi-a-insp-id2502.pdf",
+      "read": "2026-12-27",
+      "basis": "derived"
+     },
+     "by_sales": [
+      {
+       "sales_usd": "under 2,500",
+       "percent_of_returns": 23.1,
+       "average_profit_usd": -5944
+      },
+      {
+       "sales_usd": "2,500 to 5,000",
+       "percent_of_returns": 10.1,
+       "average_profit_usd": -2869
+      },
+      {
+       "sales_usd": "5,000 to 10,000",
+       "percent_of_returns": 12.2,
+       "average_profit_usd": -164
+      },
+      {
+       "sales_usd": "10,000 to 25,000",
+       "percent_of_returns": 20.6,
+       "average_profit_usd": 6424
+      },
+      {
+       "sales_usd": "25,000 to 50,000",
+       "percent_of_returns": 13.0,
+       "average_profit_usd": 13411
+      },
+      {
+       "sales_usd": "50,000 to 100,000",
+       "percent_of_returns": 9.7,
+       "average_profit_usd": 26851
+      },
+      {
+       "sales_usd": "100,000 to 200,000",
+       "percent_of_returns": 5.7,
+       "average_profit_usd": 48565
+      },
+      {
+       "sales_usd": "200,000 to 500,000",
+       "percent_of_returns": 3.7,
+       "average_profit_usd": 78717
+      },
+      {
+       "sales_usd": "500,000 to 1 million",
+       "percent_of_returns": 1.1,
+       "average_profit_usd": 128204
+      },
+      {
+       "sales_usd": "1 to 2.5 million",
+       "percent_of_returns": 0.6,
+       "average_profit_usd": 200556
+      },
+      {
+       "sales_usd": "2.5 to 5 million",
+       "percent_of_returns": 0.1,
+       "average_profit_usd": 313267
+      },
+      {
+       "sales_usd": "5 million or more",
+       "percent_of_returns": 0.1,
+       "average_profit_usd": 794312
+      }
+     ],
+     "by_sales_note": "The middle return by sales lies between 10,000 and 25,000 USD of sales. Shares and averages worked out from the counts and sums of the table.",
+     "source": "IRS Statistics of Income Bulletin, Spring 2025, sole proprietorship returns, tax year 2022, table 3",
+     "url": "https://www.irs.gov/pub/irs-soi/soi-a-insp-id2502.pdf",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "note": "added by the second reader"
+    },
+    "new_owners_france": {
+     "who": "France, one-person firms registered under the small regime in the first half of 2018 and still selling at the end of 2023, so only 28 in 100 of those who registered; for 62 per cent it is their main work",
+     "year": 2023,
+     "lowest_tenth": {
+      "value": 750,
+      "unit": "EUR of sales in the year; sales, not pay",
+      "year": 2023,
+      "how": "figure 3; about 53 per cent of sales are left as income on average by the tax office's own rule, so 10,000 EUR a year on average",
+      "source": "Insee Première 2069, September 2025, one-person firms of 2018 (micro-entrepreneurs)",
+      "url": "https://www.insee.fr/fr/statistiques/8634000",
+      "read": "2026-12-27",
+      "basis": "measured"
+     },
+     "lowest_quarter": {
+      "value": 3490,
+      "unit": "EUR of sales in the year; sales, not pay",
+      "year": 2023,
+      "how": "figure 3; about 53 per cent of sales are left as income on average by the tax office's own rule, so 10,000 EUR a year on average",
+      "source": "Insee Première 2069, September 2025, one-person firms of 2018 (micro-entrepreneurs)",
+      "url": "https://www.insee.fr/fr/statistiques/8634000",
+      "read": "2026-12-27",
+      "basis": "measured"
+     },
+     "middle": {
+      "value": 12348,
+      "unit": "EUR of sales in the year; sales, not pay",
+      "year": 2023,
+      "how": "figure 3; about 53 per cent of sales are left as income on average by the tax office's own rule, so 10,000 EUR a year on average",
+      "source": "Insee Première 2069, September 2025, one-person firms of 2018 (micro-entrepreneurs)",
+      "url": "https://www.insee.fr/fr/statistiques/8634000",
+      "read": "2026-12-27",
+      "basis": "measured"
+     },
+     "best_quarter": {
+      "value": 28275,
+      "unit": "EUR of sales in the year; sales, not pay",
+      "year": 2023,
+      "how": "figure 3; about 53 per cent of sales are left as income on average by the tax office's own rule, so 10,000 EUR a year on average",
+      "source": "Insee Première 2069, September 2025, one-person firms of 2018 (micro-entrepreneurs)",
+      "url": "https://www.insee.fr/fr/statistiques/8634000",
+      "read": "2026-12-27",
+      "basis": "measured"
+     },
+     "best_tenth": {
+      "value": 47666,
+      "unit": "EUR of sales in the year; sales, not pay",
+      "year": 2023,
+      "how": "figure 3; about 53 per cent of sales are left as income on average by the tax office's own rule, so 10,000 EUR a year on average",
+      "source": "Insee Première 2069, September 2025, one-person firms of 2018 (micro-entrepreneurs)",
+      "url": "https://www.insee.fr/fr/statistiques/8634000",
+      "read": "2026-12-27",
+      "basis": "measured"
+     },
+     "mean": {
+      "value": 19571,
+      "unit": "EUR of sales in the year; sales, not pay",
+      "year": 2023,
+      "how": "figure 3; about 53 per cent of sales are left as income on average by the tax office's own rule, so 10,000 EUR a year on average",
+      "source": "Insee Première 2069, September 2025, one-person firms of 2018 (micro-entrepreneurs)",
+      "url": "https://www.insee.fr/fr/statistiques/8634000",
+      "read": "2026-12-27",
+      "basis": "measured"
+     },
+     "note": "added by the second reader"
+    }
+   },
+   "first_money": {
+    "middle": {
+     "value": 4.2,
+     "unit": "months from application to first payroll (average, not median)",
+     "year": 2023,
+     "how": "mean of 12 monthly values (1.40 quarters) times 3; only those that hired within 4 quarters; a first payroll, not first sales",
+     "source": "Census BFS, quarters from application to first payroll, via FRED (BFDUR4QTOTALNSAUS)",
+     "url": "https://fred.stlouisfed.org/data/BFDUR4QTOTALNSAUS",
+     "read": "2026-12-27",
+     "basis": "derived"
+    },
+    "slowest_tenth": null
+   },
+   "needs": {
+    "money": {
+     "value": 25000,
+     "unit": "USD or less to start or buy the firm, for half of the firms with staff that knew the sum",
+     "year": 2017,
+     "how": "firms of every age that were still there; 35.5 per cent under 10,000; 24.6 per cent 25,000 to 99,999; 3.1 per cent 1 million or more; counted by a loan broker from the Census table, which was not opened itself",
+     "source": "The Broker Shop, counted from Census table AB1700CSCB01 (Annual Business Survey 2017)",
+     "url": "https://thebrokershopinc.com/small-business-startup-cost-statistics.html",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "added by the second reader"
+    },
+    "time": null,
+    "starting_money": [
+     {
+      "value": 20.8,
+      "unit": "percent of firms that used no starting money at all",
+      "year": 2007,
+      "how": "firms of every age that answered; sample of 2.3 million",
+      "source": "Census Bureau news release of 14 June 2011 on the 2007 Survey of Business Owners, via PR Newswire",
+      "url": "https://www.prnewswire.com/news-releases/census-bureau-news-----2007-survey-of-business-owners-characteristics-of-businesses-and-characteristics-of-owners-2007-123829734.html",
+      "read": "2026-12-27",
+      "basis": "measured",
+      "note": "added by the second reader"
+     },
+     {
+      "value": 30.6,
+      "unit": "percent of the firms that needed starting money and used less than 5,000 USD",
+      "year": 2007,
+      "how": "17.5 per cent of those with staff, 35.8 per cent of those without; 1.5 per cent of them all used 1 million or more",
+      "source": "Census Bureau news release of 14 June 2011 on the 2007 Survey of Business Owners, via PR Newswire",
+      "url": "https://www.prnewswire.com/news-releases/census-bureau-news-----2007-survey-of-business-owners-characteristics-of-businesses-and-characteristics-of-owners-2007-123829734.html",
+      "read": "2026-12-27",
+      "basis": "measured",
+      "note": "added by the second reader"
+     },
+     {
+      "value": 50,
+      "unit": "percent that began with no money at all, one-person firms in France",
+      "year": 2018,
+      "how": "another 14 per cent put in less than 500 EUR",
+      "source": "Insee Première 2069, September 2025, one-person firms of 2018 (micro-entrepreneurs)",
+      "url": "https://www.insee.fr/fr/statistiques/8634000",
+      "read": "2026-12-27",
+      "basis": "measured",
+      "note": "added by the second reader"
+     }
+    ],
+    "alive_by_starting_money": {
+     "what": "Share still alive after seven years by the money put in at the start. Mere going together: people with more money differ in other ways too.",
+     "counted": "US firms begun in 2011 and 2012 that had sales of 1,000 USD or more and answered the Census survey of 2012; 41 per cent of them lived on, against 28.9 per cent of all new firms",
+     "percent_alive": [
+      {
+       "starting_money_usd": "none",
+       "percent": 32.4
+      },
+      {
+       "starting_money_usd": "under 5,000",
+       "percent": 40.6
+      },
+      {
+       "starting_money_usd": "5,000 to 10,000",
+       "percent": 48.0
+      },
+      {
+       "starting_money_usd": "10,000 to 25,000",
+       "percent": 48.7
+      },
+      {
+       "starting_money_usd": "25,000 to 50,000",
+       "percent": 50.1
+      },
+      {
+       "starting_money_usd": "50,000 to 100,000",
+       "percent": 55.0
+      },
+      {
+       "starting_money_usd": "100,000 to 250,000",
+       "percent": 56.7
+      },
+      {
+       "starting_money_usd": "250,000 to 1 million",
+       "percent": 64.3
+      },
+      {
+       "starting_money_usd": "more than 1 million",
+       "percent": 67.0
+      }
+     ],
+     "year": "begun 2011 and 2012",
+     "source": "Robb and Diagne, Census working paper CES-WP-25-26, April 2025, table 10",
+     "url": "https://www2.census.gov/ces/wp/2025/CES-WP-25-26.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    },
+    "note": "mended by the second reader: starting money stood here as not found. Usual time until a living: still not found."
+   },
+   "raises": [
+    {
+     "what": "Founder aged 50 against 30: about 1.8 times the odds of a firm in the fastest-growing 0.1 per cent (tech firms)",
+     "size": "1.8 times",
+     "how_found": "mere going together; tech firms out of linked US registers of 2.7 million founders who hired somebody",
+     "year": "2007 to 2014",
+     "source": "Kellogg Insight on Azoulay, Jones, Kim, Miranda (AER Insights 2020)",
+     "url": "https://insight.kellogg.northwestern.edu/article/younger-older-tech-entrepreneurs",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "mended by the second reader: who was counted is put in"
+    },
+    {
+     "what": "Three or more years in the same trade: twice as likely to found a 1-in-1,000 fast-growing firm",
+     "size": "2 times",
+     "how_found": "mere going together, same registers and firms",
+     "year": "2007 to 2014",
+     "source": "Kellogg Insight on Azoulay, Jones, Kim, Miranda (AER Insights 2020)",
+     "url": "https://insight.kellogg.northwestern.edu/article/younger-older-tech-entrepreneurs",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "mended by the second reader: who was counted is put in"
+    },
+    {
+     "what": "Grant of about 50,000 USD to plan-competition winners in Nigeria (not US): over 20 points more likely to have 10 or more workers after 5 years; also more survival, sales and profit",
+     "size": "over +20 points",
+     "how_found": "trial with chance",
+     "year": null,
+     "source": "McKenzie, business plan competition in Nigeria, AER 2017 (abstract via OpenAlex)",
+     "url": "https://api.openalex.org/works/doi:10.1257/aer.20151404",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "mended by the second reader: the abstract says over 20 points"
+    },
+    {
+     "what": "Subsidised start-up training in the US: more business owners for a short while among the unemployed, no lasting effect, none on sales or earnings",
+     "size": "about nought",
+     "how_found": "trial with chance",
+     "year": null,
+     "source": "Fairlie, Karlan, Zinman, Behind the GATE Experiment, AEJ Policy 2015 (abstract via OpenAlex)",
+     "url": "https://api.openalex.org/works/doi:10.1257/pol.20120337",
+     "read": "2026-12-27",
+     "basis": "study"
+    },
+    {
+     "what": "Teaching founders to test ideas like a scientist (759 firms): more ideas dropped, and a few changes of course instead of none or many. The abstract names no gain in earnings. The first trial, with 116 Italian start-ups, had found better results",
+     "size": null,
+     "how_found": "four trials with chance",
+     "year": null,
+     "source": "Camuffo and others, replication with 759 firms, SMJ 2024 (abstract via OpenAlex)",
+     "url": "https://api.openalex.org/works/doi:10.1002/smj.3580",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "mended by the second reader: \"not US alone\" is not in the abstract; that the larger try names no gain in earnings is now said"
+    }
+   ],
+   "takes": [],
+   "drift": [
+    {
+     "value": 3517596,
+     "unit": "applications",
+     "year": 2019,
+     "how": "sum of 12 months",
+     "source": "Census Business Formation Statistics, applications, monthly, via FRED (BABATOTALSAUS)",
+     "url": "https://fred.stlouisfed.org/data/BABATOTALSAUS",
+     "read": "2026-12-27",
+     "basis": "derived"
+    },
+    {
+     "value": 5084454,
+     "unit": "applications",
+     "year": 2022,
+     "how": "sum of 12 months",
+     "source": "Census Business Formation Statistics, applications, monthly, via FRED (BABATOTALSAUS)",
+     "url": "https://fred.stlouisfed.org/data/BABATOTALSAUS",
+     "read": "2026-12-27",
+     "basis": "derived"
+    },
+    {
+     "value": 5675631,
+     "unit": "applications",
+     "year": 2025,
+     "how": "sum of 12 months",
+     "source": "Census Business Formation Statistics, applications, monthly, via FRED (BABATOTALSAUS)",
+     "url": "https://fred.stlouisfed.org/data/BABATOTALSAUS",
+     "read": "2026-12-27",
+     "basis": "derived"
+    },
+    {
+     "value": 11.0,
+     "unit": "percent more applications, January to November 2026 against the same months of 2025",
+     "year": 2026,
+     "how": "sum of 11 months each",
+     "source": "Census Business Formation Statistics, applications, monthly, via FRED (BABATOTALSAUS)",
+     "url": "https://fred.stlouisfed.org/data/BABATOTALSAUS",
+     "read": "2026-12-27",
+     "basis": "derived"
+    },
+    {
+     "value": 8.0,
+     "unit": "percent of applications with payroll within 4 quarters",
+     "year": 2019,
+     "how": "formations over applications",
+     "source": "Census BFS, employer formations within 4 quarters, via FRED (BFBF4QTOTALSAUS)",
+     "url": "https://fred.stlouisfed.org/data/BFBF4QTOTALSAUS",
+     "read": "2026-12-27",
+     "basis": "derived"
+    },
+    {
+     "value": 5.3,
+     "unit": "percent of applications with payroll within 4 quarters",
+     "year": 2023,
+     "how": "formations over applications",
+     "source": "Census BFS, employer formations within 4 quarters, via FRED (BFBF4QTOTALSAUS)",
+     "url": "https://fred.stlouisfed.org/data/BFBF4QTOTALSAUS",
+     "read": "2026-12-27",
+     "basis": "derived"
+    },
+    {
+     "value": 79.6,
+     "unit": "percent of establishments open after 1 year",
+     "year": "born March 2015",
+     "how": "table",
+     "source": "BLS Business Employment Dynamics, table 7 (survival by opening year, total private)",
+     "url": "https://www.bls.gov/bdm/us_age_naics_00_table7.txt",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 77.7,
+     "unit": "percent of establishments open after 1 year",
+     "year": "born March 2024",
+     "how": "table",
+     "source": "BLS Business Employment Dynamics, table 7 (survival by opening year, total private)",
+     "url": "https://www.bls.gov/bdm/us_age_naics_00_table7.txt",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": -8.1,
+     "unit": "percent change in the profit of all US sole owners, 2023 against 2022",
+     "year": 2023,
+     "how": "377.2 billion USD on about 31.1 million returns, after 410.7 billion; prices not taken out",
+     "source": "IRS Statistics of Income, page on the Bulletin of Fall 2026 (tax year 2023)",
+     "url": "https://www.irs.gov/node/168291",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "added by the second reader"
+    },
+    {
+     "value": 37.6,
+     "unit": "percent of UK businesses open after five years, born 2020",
+     "year": 2025,
+     "how": "38.4 for those born 2019",
+     "source": "ONS Business demography, UK: 2025",
+     "url": "https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/bulletins/businessdemography/2025",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "added by the second reader"
+    }
+   ],
+   "alike": "Somewhat. In Texas retail (1990 to 2011) an owner's earlier business made the next one live longer, also when the same person is compared with himself or herself. In Denmark (2001 to 2013) people who opened more than one firm sold 67 per cent more than one-time founders. But among US firms begun in 2011 and 2012 earlier business experience did not go with longer life once other things were held equal. For venture-backed founders see the venture row.",
+   "alike_numbers": [
+    {
+     "value": 25.6,
+     "unit": "percent of businesses run by people who had opened one before",
+     "year": "1990 to 2011",
+     "how": "all shops and services for consumers in Texas; earlier experience lengthens the life of the next one",
+     "source": "Lafontaine and Shaw, Journal of Labor Economics 2016 (abstract via OpenAlex)",
+     "url": "https://api.openalex.org/works/doi:10.1086/683820",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    },
+    {
+     "value": 67,
+     "unit": "percent higher sales of people who opened more than one firm, against those with one",
+     "year": "2001 to 2013",
+     "how": "Denmark; also 39 per cent more productive; mere going together",
+     "source": "Shaw and Sørensen, NBER working paper 23320, 2017 (abstract page)",
+     "url": "https://ideas.repec.org/p/nbr/nberwo/23320.html",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    },
+    {
+     "value": 0.024,
+     "unit": "logit coefficient of earlier business experience on being alive after seven years; standard error 0.016, so not told from nought",
+     "year": "begun 2011 and 2012",
+     "how": "table 18, other things held equal, all firms",
+     "source": "Robb and Diagne, Census working paper CES-WP-25-26, April 2025",
+     "url": "https://www2.census.gov/ces/wp/2025/CES-WP-25-26.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    }
+   ],
+   "earnings_studies": [
+    {
+     "value": 35,
+     "unit": "percent lower median earnings than in paid work after 10 years in business",
+     "year": "published 2000",
+     "how": "abstract; the middle person, not the average; fringe benefits not counted, which widens the gap",
+     "source": "Hamilton, Does Entrepreneurship Pay?, JPE 2000 (abstract via OpenAlex)",
+     "url": "https://api.openalex.org/works/doi:10.1086/262131",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "mended by the second reader: it holds for the middle person only; tax records tried it again, see the added rows"
+    },
+    {
+     "value": "no higher",
+     "unit": "return on private against public shares",
+     "year": "published 2002",
+     "how": "households' unlisted equity; no extra pay for the risk",
+     "source": "Moskowitz and Vissing-Jorgensen, AER 2002 (abstract page)",
+     "url": "https://ideas.repec.org/a/aea/aecrev/v92y2002i4p745-778.html",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "mended by the second reader: the abstract says no higher; for later years it did not hold, see Kartashova"
+    },
+    {
+     "value": "private above public",
+     "unit": "return on private against public shares",
+     "year": "1999 to 2007",
+     "how": "later survey data; from 2008 to 2010 the two came much closer",
+     "source": "Kartashova, AER 2014 (abstract via OpenAlex)",
+     "url": "https://api.openalex.org/works/doi:10.1257/aer.104.10.3297",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "mended by the second reader: \"gap nearly closed\" said more than the abstract"
+    },
+    {
+     "value": null,
+     "unit": "no number; worth of being able to try and stop",
+     "year": 2016,
+     "how": "argues that older studies measure the return wrongly, because they leave out the worth of trying new ideas; with data over time the return looks better than in them",
+     "source": "Manso, Review of Financial Studies 2016 (abstract via OpenAlex)",
+     "url": "https://api.openalex.org/works/doi:10.1093/rfs/hhw019",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "mended by the second reader: \"those who fail go back to paid work\" is not in the abstract"
+    },
+    {
+     "value": 60,
+     "unit": "percent higher average income of the self-employed than of employees (almost)",
+     "year": "2000 to 2015",
+     "how": "tax records; people of 25 to 65 with at least 5,000 USD of such income; about equal at 25, 134,000 against 79,000 USD at 55 (dollars of 2012). But most of them earn less than employees of like schooling and skill",
+     "source": "Minneapolis Fed article on Bhandari, Kass, May, McGrattan, Schulz, On the Nature of Entrepreneurship, JPE June 2026",
+     "url": "https://www.minneapolisfed.org/article/2025/tax-data-reveal-rewards-and-risks-of-self-employment",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    },
+    {
+     "value": 80,
+     "unit": "percent of all self-employment income that goes to people above 100,000 USD a year",
+     "year": "2000 to 2015",
+     "how": "tax records; so the average says little about the usual owner",
+     "source": "Minneapolis Fed article on Bhandari, Kass, May, McGrattan, Schulz, On the Nature of Entrepreneurship, JPE June 2026",
+     "url": "https://www.minneapolisfed.org/article/2025/tax-data-reveal-rewards-and-risks-of-self-employment",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    },
+    {
+     "value": 25,
+     "unit": "percent that the self-employed leave out when they tell a survey their income (about)",
+     "year": "published 2014",
+     "how": "found from what they spend",
+     "source": "Hurst, Li, Pugsley, Review of Economics and Statistics 2014 (abstract via OpenAlex)",
+     "url": "https://api.openalex.org/works/doi:10.1162/rest_a_00363",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    },
+    {
+     "value": null,
+     "unit": "no number in the abstract",
+     "year": "published 2016",
+     "how": "people who start an incorporated firm earn more than before, at each tenth of the spread; the not incorporated are another group with other work",
+     "source": "Levine and Rubinstein, Quarterly Journal of Economics 2016 (abstract via OpenAlex)",
+     "url": "https://api.openalex.org/works/doi:10.1093/qje/qjw044",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    }
+   ],
+   "weak": "The series from 79.6 to 12.0 per cent counts work places that began with paid staff; the added rows count firms, also those without staff, and nobody is left out for giving up. A closed firm is not always a failed one. The US gives middles and averages of owners' income but no tenths; the only tenths found are sales of French one-person firms still selling after five years. The Federal Reserve shares are from a few hundred survivors. Starting money comes from firms of every age still there (2007, 2017), not from new ones alone. Months until the owner can live from it: nobody has counted.",
+   "mended": "mended by the second reader: nothing was wrong in the counts themselves. Who was counted was put right in the Federal Reserve rows (300 and 693 new firms, not 6,131 and 4,859) and in the pay of employees (48,508, not 49,385). The old 35 per cent finding is now marked as true for the middle person only. \"Nobody has counted\" was wrong for second firms. Firms with and without staff, tax returns, starting money, France and the newer UK edition were added.",
+   "sources": [
+    {
+     "source": "BLS Business Employment Dynamics, table 7 (survival by opening year, total private)",
+     "url": "https://www.bls.gov/bdm/us_age_naics_00_table7.txt",
+     "read": "2026-12-27",
+     "licence": "US federal work, public domain"
+    },
+    {
+     "source": "BLS The Economics Daily 2024, establishments born 2013",
+     "url": "https://www.bls.gov/opub/ted/2024/34-7-percent-of-business-establishments-born-in-2013-were-still-operating-in-2023.htm",
+     "read": "2026-12-27",
+     "licence": "US federal work, public domain"
+    },
+    {
+     "source": "ONS Business demography, UK: 2024",
+     "url": "https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/bulletins/businessdemography/2024",
+     "read": "2026-12-27",
+     "licence": "Open Government Licence v3.0"
+    },
+    {
+     "source": "Census Business Formation Statistics, applications, monthly, via FRED (BABATOTALSAUS)",
+     "url": "https://fred.stlouisfed.org/data/BABATOTALSAUS",
+     "read": "2026-12-27",
+     "licence": "US federal work, public domain"
+    },
+    {
+     "source": "Census BFS, employer formations within 4 quarters, via FRED (BFBF4QTOTALSAUS)",
+     "url": "https://fred.stlouisfed.org/data/BFBF4QTOTALSAUS",
+     "read": "2026-12-27",
+     "licence": "US federal work, public domain"
+    },
+    {
+     "source": "Census BFS, employer formations within 8 quarters, via FRED (BFBF8QTOTALSAUS)",
+     "url": "https://fred.stlouisfed.org/data/BFBF8QTOTALSAUS",
+     "read": "2026-12-27",
+     "licence": "US federal work, public domain"
+    },
+    {
+     "source": "Census BFS, quarters from application to first payroll, via FRED (BFDUR4QTOTALNSAUS)",
+     "url": "https://fred.stlouisfed.org/data/BFDUR4QTOTALNSAUS",
+     "read": "2026-12-27",
+     "licence": "US federal work, public domain"
+    },
+    {
+     "source": "Census ACS 2024 1-year, table B24081, via Census Reporter",
+     "url": "https://api.censusreporter.org/1.0/data/show/latest?table_ids=B24081&geo_ids=01000US",
+     "read": "2026-12-27",
+     "licence": "US federal work, public domain"
+    },
+    {
+     "source": "Federal Reserve Banks, 2024 Report on Startup Firms (survey of 2023)",
+     "url": "https://www.fedsmallbusiness.org/-/media/project/clevelandfedtenant/fsbsite/reports/2024/2024-report-on-startup-firms_sbcs.pdf",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Hamilton, Does Entrepreneurship Pay?, JPE 2000 (abstract via OpenAlex)",
+     "url": "https://api.openalex.org/works/doi:10.1086/262131",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Moskowitz and Vissing-Jorgensen, AER 2002 (abstract page)",
+     "url": "https://ideas.repec.org/a/aea/aecrev/v92y2002i4p745-778.html",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Kartashova, AER 2014 (abstract via OpenAlex)",
+     "url": "https://api.openalex.org/works/doi:10.1257/aer.104.10.3297",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Manso, Review of Financial Studies 2016 (abstract via OpenAlex)",
+     "url": "https://api.openalex.org/works/doi:10.1093/rfs/hhw019",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Kellogg Insight on Azoulay, Jones, Kim, Miranda (AER Insights 2020)",
+     "url": "https://insight.kellogg.northwestern.edu/article/younger-older-tech-entrepreneurs",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Fairlie, Karlan, Zinman, Behind the GATE Experiment, AEJ Policy 2015 (abstract via OpenAlex)",
+     "url": "https://api.openalex.org/works/doi:10.1257/pol.20120337",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "McKenzie, business plan competition in Nigeria, AER 2017 (abstract via OpenAlex)",
+     "url": "https://api.openalex.org/works/doi:10.1257/aer.20151404",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Camuffo and others, replication with 759 firms, SMJ 2024 (abstract via OpenAlex)",
+     "url": "https://api.openalex.org/works/doi:10.1002/smj.3580",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Robb and Diagne, Census working paper CES-WP-25-26, April 2025",
+     "url": "https://www2.census.gov/ces/wp/2025/CES-WP-25-26.pdf",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Census Business Dynamics Statistics 2023, firms by age",
+     "url": "https://www2.census.gov/programs-surveys/bds/tables/time-series/2023/bds2023_fa.csv",
+     "read": "2026-12-27",
+     "licence": "US federal work, public domain"
+    },
+    {
+     "source": "ONS Business demography, UK: 2025",
+     "url": "https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/bulletins/businessdemography/2025",
+     "read": "2026-12-27",
+     "licence": "Open Government Licence v3.0"
+    },
+    {
+     "source": "Insee Première 2069, September 2025, one-person firms of 2018 (micro-entrepreneurs)",
+     "url": "https://www.insee.fr/fr/statistiques/8634000",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Insee Première 2070, September 2025, other firms of 2018",
+     "url": "https://www.insee.fr/fr/statistiques/8634190",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "JPMorgan Chase Institute, Growth, Vitality, and Cash Flows",
+     "url": "https://www.jpmorganchase.com/institute/all-topics/business-growth-and-entrepreneurship/report-growth-vitality-cash-flows",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "IRS Statistics of Income Bulletin, Spring 2025, sole proprietorship returns, tax year 2022, table 3",
+     "url": "https://www.irs.gov/pub/irs-soi/soi-a-insp-id2502.pdf",
+     "read": "2026-12-27",
+     "licence": "US federal work, public domain"
+    },
+    {
+     "source": "IRS Statistics of Income, page on the Bulletin of Fall 2026 (tax year 2023)",
+     "url": "https://www.irs.gov/node/168291",
+     "read": "2026-12-27",
+     "licence": "US federal work, public domain"
+    },
+    {
+     "source": "Census Bureau news release of 14 June 2011 on the 2007 Survey of Business Owners, via PR Newswire",
+     "url": "https://www.prnewswire.com/news-releases/census-bureau-news-----2007-survey-of-business-owners-characteristics-of-businesses-and-characteristics-of-owners-2007-123829734.html",
+     "read": "2026-12-27",
+     "licence": "US federal work, public domain"
+    },
+    {
+     "source": "The Broker Shop, counted from Census table AB1700CSCB01 (Annual Business Survey 2017)",
+     "url": "https://thebrokershopinc.com/small-business-startup-cost-statistics.html",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "BLS, frequently asked questions on business employment dynamics by age and size",
+     "url": "https://www.bls.gov/bdm/bdagefaq.htm",
+     "read": "2026-12-27",
+     "licence": "US federal work, public domain"
+    },
+    {
+     "source": "Minneapolis Fed article on Bhandari, Kass, May, McGrattan, Schulz, On the Nature of Entrepreneurship, JPE June 2026",
+     "url": "https://www.minneapolisfed.org/article/2025/tax-data-reveal-rewards-and-risks-of-self-employment",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Hurst, Li, Pugsley, Review of Economics and Statistics 2014 (abstract via OpenAlex)",
+     "url": "https://api.openalex.org/works/doi:10.1162/rest_a_00363",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Levine and Rubinstein, Quarterly Journal of Economics 2016 (abstract via OpenAlex)",
+     "url": "https://api.openalex.org/works/doi:10.1093/qje/qjw044",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Lafontaine and Shaw, Journal of Labor Economics 2016 (abstract via OpenAlex)",
+     "url": "https://api.openalex.org/works/doi:10.1086/683820",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Shaw and Sørensen, NBER working paper 23320, 2017 (abstract page)",
+     "url": "https://ideas.repec.org/p/nbr/nberwo/23320.html",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Camuffo and others, first trial, Management Science 2020 (abstract via OpenAlex)",
+     "url": "https://api.openalex.org/works/doi:10.1287/mnsc.2018.3249",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    }
+   ]
+  },
+  {
+   "id": "new-firm-venture",
+   "name": "A new firm with venture money",
+   "what": "Found a firm and sell shares in it to venture investors in order to grow fast.",
+   "tries": [
+    {
+     "value": 4222,
+     "unit": "first-round venture deals",
+     "year": 2024,
+     "how": "sum of the sector table 'First-Round VC in 2024'; counts firms, not founders, and only those that got money, not those who asked",
+     "source": "NVCA 2025 Yearbook (data by PitchBook)",
+     "url": "https://nvca.org/wp-content/uploads/2025/03/2025-NVCA-Yearbook.pdf",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "where": "US"
+    },
+    {
+     "value": 5049,
+     "unit": "pre-seed and seed deals",
+     "year": 2025,
+     "how": "22.3 billion USD in all; deals, not only first ones, so not the same as the 4,222 above",
+     "source": "NVCA, page on the 2026 Yearbook (data by PitchBook)",
+     "url": "https://nvca.org/2026-nvca-yearbook/",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "where": "US",
+     "note": "added by the second reader"
+    }
+   ],
+   "reach": [
+    {
+     "mark": "seed firm raises a priced Series A",
+     "after_years": 3.75,
+     "counted": "firms on Carta that raised seed in 2022",
+     "value": 26.7,
+     "unit": "percent",
+     "year": 2022,
+     "how": "after 15 quarters",
+     "source": "SaaStr quoting Carta's Q3 2026 data",
+     "url": "https://www.saastr.com/5-interesting-learnings-from-cartas-q3-2026-data-100b-raised-in-six-months-21-fewer-deals-and-1-in-3-series-a-rounds-is-a-bridge/",
+     "read": "2026-12-27",
+     "basis": "reported"
+    },
+    {
+     "mark": "seed firm raises a priced Series A",
+     "after_years": 1.75,
+     "counted": "firms on Carta that raised seed in 2022",
+     "value": 13.1,
+     "unit": "percent",
+     "year": 2022,
+     "how": "after 7 quarters",
+     "source": "SaaStr quoting Carta's Q3 2026 data",
+     "url": "https://www.saastr.com/5-interesting-learnings-from-cartas-q3-2026-data-100b-raised-in-six-months-21-fewer-deals-and-1-in-3-series-a-rounds-is-a-bridge/",
+     "read": "2026-12-27",
+     "basis": "reported"
+    },
+    {
+     "mark": "seed firm raises Series A or later, or is sold",
+     "after_years": 2.5,
+     "counted": "US first seed rounds of 1 million USD or more, Crunchbase",
+     "value": 20,
+     "unit": "percent",
+     "year": "2022 class",
+     "how": "measured in January 2025, after two to three years; the youngest class counted",
+     "source": "Crunchbase News, 30 January 2025, US seed classes",
+     "url": "https://news.crunchbase.com/seed/funding-startups-timeline-series-a-venture/",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "mended by the second reader: the source is now the one who counted; 20 is only the youngest class, the older ones are added"
+    },
+    {
+     "mark": "firm goes public or files to (the study's 'success'), first-time founders",
+     "after_years": null,
+     "counted": "8,753 founders in VentureSource who joined a venture-backed firm from 1986 to 2000; years of a boom; the authors warn that the base may know more about firms that did well",
+     "value": 25.3,
+     "unit": "percent",
+     "year": "1986 to 2000",
+     "how": "outcomes to December 2007; sales and mergers not counted; raw share over founders; counted by firm and with other things held equal it is 17.1",
+     "source": "Gompers, Kovner, Lerner, Scharfstein, Performance Persistence in Entrepreneurship, draft of January 2009",
+     "url": "https://www.newyorkfed.org/medialibrary/media/research/economists/kovner/performance_persistence",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "mended by the second reader: who was counted is put in: founders, years of a boom, and the authors' own warning"
+    },
+    {
+     "mark": "founder receives anything at exit",
+     "after_years": null,
+     "counted": "US venture-backed founders",
+     "value": 25,
+     "unit": "percent",
+     "year": "about 1987 to 2008",
+     "how": "'nearly three-quarters receive nothing'; so about 25 or a little more",
+     "source": "Hall and Woodward, AER 2010 (abstract page)",
+     "url": "https://ideas.repec.org/a/aea/aecrev/v100y2010i3p1163-94.html",
+     "read": "2026-12-27",
+     "basis": "study"
+    },
+    {
+     "mark": "management team together makes 1 million USD or more when the firm ends",
+     "after_years": null,
+     "counted": "over 11,000 firms that ended by sale, listing or closing from 2008 to 2018; founders and top managers of a firm added together, not one founder; firms still going are missing",
+     "value": 34,
+     "unit": "percent",
+     "year": "2008 to 2018",
+     "how": "100 minus 66 per cent below 1 million",
+     "source": "Levine 2019, quoting Correlation Ventures on over 11,000 exits 2008 to 2018",
+     "url": "https://sethlevine.com/archives/2019/09/how-well-do-founders-to-in-venture-backed-exits.html",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "mended by the second reader: the money is for the whole team together, not for one founder"
+    },
+    {
+     "mark": "management team together makes over 25 million USD when the firm ends",
+     "after_years": null,
+     "counted": "over 11,000 firms that ended by sale, listing or closing from 2008 to 2018; founders and top managers of a firm added together, not one founder; firms still going are missing",
+     "value": 20,
+     "unit": "percent",
+     "year": "2008 to 2018",
+     "how": "as told",
+     "source": "Levine 2019, quoting Correlation Ventures on over 11,000 exits 2008 to 2018",
+     "url": "https://sethlevine.com/archives/2019/09/how-well-do-founders-to-in-venture-backed-exits.html",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "mended by the second reader: the money is for the whole team together, not for one founder"
+    },
+    {
+     "mark": "management team together makes over 100 million USD when the firm ends",
+     "after_years": null,
+     "counted": "over 11,000 firms that ended by sale, listing or closing from 2008 to 2018; founders and top managers of a firm added together, not one founder; firms still going are missing",
+     "value": 7,
+     "unit": "percent",
+     "year": "2008 to 2018",
+     "how": "as told",
+     "source": "Levine 2019, quoting Correlation Ventures on over 11,000 exits 2008 to 2018",
+     "url": "https://sethlevine.com/archives/2019/09/how-well-do-founders-to-in-venture-backed-exits.html",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "mended by the second reader: the money is for the whole team together, not for one founder"
+    },
+    {
+     "mark": "seed firm raises Series A or later, or is sold",
+     "after_years": 3.5,
+     "counted": "US first seed rounds of 1 million USD or more, Crunchbase",
+     "value": 36,
+     "unit": "percent",
+     "year": "2021 class",
+     "how": "measured in January 2025, after three to four years",
+     "source": "Crunchbase News, 30 January 2025, US seed classes",
+     "url": "https://news.crunchbase.com/seed/funding-startups-timeline-series-a-venture/",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "seed firm raises Series A or later, or is sold",
+     "after_years": null,
+     "counted": "US first seed rounds of 1 million USD or more, Crunchbase",
+     "value": 51,
+     "unit": "percent",
+     "year": "classes before 2021",
+     "how": "51 to 61 per cent by class; the lowest is given here",
+     "source": "Crunchbase News, 30 January 2025, US seed classes",
+     "url": "https://news.crunchbase.com/seed/funding-startups-timeline-series-a-venture/",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "start-up that came before one fund gets money from it",
+     "after_years": null,
+     "counted": "8,815 start-ups that came before one early-stage fund in Chicago from August 2015 to December 2021; more than half had been looked up by the fund itself",
+     "value": 1.3,
+     "unit": "percent",
+     "year": "2015 to 2021",
+     "how": "114 of 8,815; 366 were looked at closely",
+     "source": "Jang and Kaplan, Venture Capital Start-up Selection, February 2025",
+     "url": "https://bfi.uchicago.edu/wp-content/uploads/2025/03/BFI_WP_2025-38.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "start-up that came before one fund gets venture money from anybody, before or after",
+     "after_years": null,
+     "counted": "7,929 start-ups that came before one early-stage fund in Chicago from August 2015 to December 2021 and were not looked at closely; more than half had been looked up by the fund itself, so not all had asked; followed in PitchBook to March 2024; not found there counts as nothing raised; the authors say this fund may have seen better ones than most",
+     "value": 47,
+     "unit": "percent",
+     "year": "2015 to 2021",
+     "how": "table 3 of the paper; in the Midwest alone the shares are lower (any money 40, 1 million or more 24)",
+     "source": "Jang and Kaplan, Venture Capital Start-up Selection, February 2025",
+     "url": "https://bfi.uchicago.edu/wp-content/uploads/2025/03/BFI_WP_2025-38.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "start-up that came before one fund raises 1 million USD or more in all",
+     "after_years": null,
+     "counted": "7,929 start-ups that came before one early-stage fund in Chicago from August 2015 to December 2021 and were not looked at closely; more than half had been looked up by the fund itself, so not all had asked; followed in PitchBook to March 2024; not found there counts as nothing raised; the authors say this fund may have seen better ones than most",
+     "value": 30,
+     "unit": "percent",
+     "year": "2015 to 2021",
+     "how": "table 3 of the paper",
+     "source": "Jang and Kaplan, Venture Capital Start-up Selection, February 2025",
+     "url": "https://bfi.uchicago.edu/wp-content/uploads/2025/03/BFI_WP_2025-38.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "start-up that came before one fund raises 10 million USD or more in all",
+     "after_years": null,
+     "counted": "7,929 start-ups that came before one early-stage fund in Chicago from August 2015 to December 2021 and were not looked at closely; more than half had been looked up by the fund itself, so not all had asked; followed in PitchBook to March 2024; not found there counts as nothing raised; the authors say this fund may have seen better ones than most",
+     "value": 10,
+     "unit": "percent",
+     "year": "2015 to 2021",
+     "how": "table 3 of the paper",
+     "source": "Jang and Kaplan, Venture Capital Start-up Selection, February 2025",
+     "url": "https://bfi.uchicago.edu/wp-content/uploads/2025/03/BFI_WP_2025-38.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "start-up that came before one fund raises 50 million USD or more in all",
+     "after_years": null,
+     "counted": "7,929 start-ups that came before one early-stage fund in Chicago from August 2015 to December 2021 and were not looked at closely; more than half had been looked up by the fund itself, so not all had asked; followed in PitchBook to March 2024; not found there counts as nothing raised; the authors say this fund may have seen better ones than most",
+     "value": 2,
+     "unit": "percent",
+     "year": "2015 to 2021",
+     "how": "table 3 of the paper",
+     "source": "Jang and Kaplan, Venture Capital Start-up Selection, February 2025",
+     "url": "https://bfi.uchicago.edu/wp-content/uploads/2025/03/BFI_WP_2025-38.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "start-up that came before one fund is bought by somebody",
+     "after_years": null,
+     "counted": "7,929 start-ups that came before one early-stage fund in Chicago from August 2015 to December 2021 and were not looked at closely; more than half had been looked up by the fund itself, so not all had asked; followed in PitchBook to March 2024; not found there counts as nothing raised; the authors say this fund may have seen better ones than most",
+     "value": 7,
+     "unit": "percent",
+     "year": "2015 to 2021",
+     "how": "table 3 of the paper",
+     "source": "Jang and Kaplan, Venture Capital Start-up Selection, February 2025",
+     "url": "https://bfi.uchicago.edu/wp-content/uploads/2025/03/BFI_WP_2025-38.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "start-up that came before one fund is still going",
+     "after_years": null,
+     "counted": "7,929 start-ups that came before one early-stage fund in Chicago from August 2015 to December 2021 and were not looked at closely; more than half had been looked up by the fund itself, so not all had asked; followed in PitchBook to March 2024; not found there counts as nothing raised; the authors say this fund may have seen better ones than most",
+     "value": 42,
+     "unit": "percent",
+     "year": "2015 to 2021",
+     "how": "table 3 of the paper",
+     "source": "Jang and Kaplan, Venture Capital Start-up Selection, February 2025",
+     "url": "https://bfi.uchicago.edu/wp-content/uploads/2025/03/BFI_WP_2025-38.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "new firm with staff ever gets venture money",
+     "after_years": null,
+     "counted": "all new US firms with staff from 1981 to 2001",
+     "value": 0.1,
+     "unit": "percent",
+     "year": "born 1981 to 2001",
+     "how": "0.2 per cent in the late 1990s",
+     "source": "Puri and Zarutskie, Census working paper CES-WP-08-13, May 2008, table V",
+     "url": "https://www2.census.gov/ces/wp/2008/CES-WP-08-13.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "firm with venture money has closed",
+     "after_years": 5,
+     "counted": "all new US firms with staff from 1981 to 2001 that ever got venture money; counted from birth, so they had to live long enough to get it",
+     "value": 19.0,
+     "unit": "percent",
+     "year": "born 1981 to 2001",
+     "how": "table V",
+     "source": "Puri and Zarutskie, Census working paper CES-WP-08-13, May 2008, table V",
+     "url": "https://www2.census.gov/ces/wp/2008/CES-WP-08-13.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "firm with venture money has been bought",
+     "after_years": 5,
+     "counted": "all new US firms with staff from 1981 to 2001 that ever got venture money; counted from birth, so they had to live long enough to get it",
+     "value": 4.1,
+     "unit": "percent",
+     "year": "born 1981 to 2001",
+     "how": "table V",
+     "source": "Puri and Zarutskie, Census working paper CES-WP-08-13, May 2008, table V",
+     "url": "https://www2.census.gov/ces/wp/2008/CES-WP-08-13.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "firm with venture money has gone public",
+     "after_years": 5,
+     "counted": "all new US firms with staff from 1981 to 2001 that ever got venture money; counted from birth, so they had to live long enough to get it",
+     "value": 7.6,
+     "unit": "percent",
+     "year": "born 1981 to 2001",
+     "how": "table V",
+     "source": "Puri and Zarutskie, Census working paper CES-WP-08-13, May 2008, table V",
+     "url": "https://www2.census.gov/ces/wp/2008/CES-WP-08-13.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "firm with venture money has closed",
+     "after_years": 10,
+     "counted": "all new US firms with staff from 1981 to 2001 that ever got venture money; counted from birth, so they had to live long enough to get it",
+     "value": 26.9,
+     "unit": "percent",
+     "year": "born 1981 to 2001",
+     "how": "table V; for firms born 1981 to 1987 alone it is 50 with and 56 without venture money",
+     "source": "Puri and Zarutskie, Census working paper CES-WP-08-13, May 2008, table V",
+     "url": "https://www2.census.gov/ces/wp/2008/CES-WP-08-13.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "firm with venture money has been bought",
+     "after_years": 10,
+     "counted": "all new US firms with staff from 1981 to 2001 that ever got venture money; counted from birth, so they had to live long enough to get it",
+     "value": 6.0,
+     "unit": "percent",
+     "year": "born 1981 to 2001",
+     "how": "table V",
+     "source": "Puri and Zarutskie, Census working paper CES-WP-08-13, May 2008, table V",
+     "url": "https://www2.census.gov/ces/wp/2008/CES-WP-08-13.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "firm with venture money has gone public",
+     "after_years": 10,
+     "counted": "all new US firms with staff from 1981 to 2001 that ever got venture money; counted from birth, so they had to live long enough to get it",
+     "value": 10.8,
+     "unit": "percent",
+     "year": "born 1981 to 2001",
+     "how": "table V",
+     "source": "Puri and Zarutskie, Census working paper CES-WP-08-13, May 2008, table V",
+     "url": "https://www2.census.gov/ces/wp/2008/CES-WP-08-13.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "firm without venture money has closed",
+     "after_years": 10,
+     "counted": "all other new US firms with staff from 1981 to 2001",
+     "value": 62.4,
+     "unit": "percent",
+     "year": "born 1981 to 2001",
+     "how": "table V",
+     "source": "Puri and Zarutskie, Census working paper CES-WP-08-13, May 2008, table V",
+     "url": "https://www2.census.gov/ces/wp/2008/CES-WP-08-13.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "firm without venture money has been bought",
+     "after_years": 10,
+     "counted": "all other new US firms with staff from 1981 to 2001",
+     "value": 0.46,
+     "unit": "percent",
+     "year": "born 1981 to 2001",
+     "how": "table V",
+     "source": "Puri and Zarutskie, Census working paper CES-WP-08-13, May 2008, table V",
+     "url": "https://www2.census.gov/ces/wp/2008/CES-WP-08-13.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "firm without venture money has gone public",
+     "after_years": 10,
+     "counted": "all other new US firms with staff from 1981 to 2001",
+     "value": 0.03,
+     "unit": "percent",
+     "year": "born 1981 to 2001",
+     "how": "table V",
+     "source": "Puri and Zarutskie, Census working paper CES-WP-08-13, May 2008, table V",
+     "url": "https://www2.census.gov/ces/wp/2008/CES-WP-08-13.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "firm goes public, rough check for today",
+     "after_years": null,
+     "counted": "US venture-backed firms",
+     "value": 1.0,
+     "unit": "listings for each 100 first venture rounds of the same year",
+     "year": 2024,
+     "how": "42 listings over 4,222 first rounds; not the same firms; a rough check that 25 in 100 belongs to a boom",
+     "source": "NVCA 2025 Yearbook (data by PitchBook)",
+     "url": "https://nvca.org/wp-content/uploads/2025/03/2025-NVCA-Yearbook.pdf",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "note": "added by the second reader"
+    }
+   ],
+   "investor_outcomes": [
+    {
+     "value": 65,
+     "unit": "percent of financings that return less than the money put in",
+     "year": "2004 to 2013",
+     "how": "over 21,000 financings, not firms",
+     "source": "Levine 2014, quoting Correlation Ventures on over 21,000 financings 2004 to 2013",
+     "url": "https://sethlevine.com/archives/2014/08/venture-outcomes-are-even-more-skewed-than-you-think.html",
+     "read": "2026-12-27",
+     "basis": "reported"
+    },
+    {
+     "value": 4,
+     "unit": "percent of financings that return 10 times or more",
+     "year": "2004 to 2013",
+     "how": "over 21,000 financings",
+     "source": "Levine 2014, quoting Correlation Ventures on over 21,000 financings 2004 to 2013",
+     "url": "https://sethlevine.com/archives/2014/08/venture-outcomes-are-even-more-skewed-than-you-think.html",
+     "read": "2026-12-27",
+     "basis": "reported"
+    }
+   ],
+   "spread": {
+    "who": "venture-backed founders; money at exit in all, not pay in a year",
+    "year": "exits to about 2008",
+    "lowest_tenth": {
+     "value": 0,
+     "unit": "USD at exit, in all",
+     "year": "about 1987 to 2008",
+     "how": "since nearly three quarters receive nothing; salary not counted",
+     "source": "Hall and Woodward, AER 2010 (abstract page)",
+     "url": "https://ideas.repec.org/a/aea/aecrev/v100y2010i3p1163-94.html",
+     "read": "2026-12-27",
+     "basis": "derived"
+    },
+    "middle": {
+     "value": 0,
+     "unit": "USD at exit, in all",
+     "year": "about 1987 to 2008",
+     "how": "since nearly three quarters receive nothing; salary not counted",
+     "source": "Hall and Woodward, AER 2010 (abstract page)",
+     "url": "https://ideas.repec.org/a/aea/aecrev/v100y2010i3p1163-94.html",
+     "read": "2026-12-27",
+     "basis": "derived"
+    },
+    "best_tenth": null,
+    "best_hundredth": null,
+    "mean": {
+     "value": 5800000,
+     "unit": "USD at exit, average per founder",
+     "year": "about 1987 to 2008",
+     "how": "pulled up by a few very large ones; the abstract does not say which year's dollars",
+     "source": "Hall and Woodward, AER 2010 (abstract page)",
+     "url": "https://ideas.repec.org/a/aea/aecrev/v100y2010i3p1163-94.html",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "mended by the second reader: the abstract does not say which year's dollars these are"
+    },
+    "note": "mended by the second reader: 20 per cent and 7 per cent stood here as if they were founders. They are whole management teams together (over 25 million and over 100 million USD, firms that ended from 2008 to 2018). So one founder's best tenth is not known.",
+    "pay_a_year": [
+     {
+      "value": 159000,
+      "unit": "USD a year, middle pay of chief executives of venture-backed start-ups",
+      "year": 2026,
+      "how": "payrolls of one accounting firm's clients in the US; average 165,000; at seed 153,000 on average, after Series A 203,000, after Series B 216,000; middle in 2024 was 147,000; only firms alive that pay",
+      "source": "Kruze Consulting, start-up CEO salaries 2026",
+      "url": "https://kruzeconsulting.com/blog/startup-ceo-salary-report/",
+      "read": "2026-12-27",
+      "basis": "reported",
+      "note": "added by the second reader"
+     },
+     {
+      "value": 118000,
+      "unit": "USD a year, average pay of founders",
+      "year": 2026,
+      "how": "asked; over 1,600 founders with and without investors; 98,000 in 2025 and 142,000 in 2024; with fewer than five staff 75,000; 9.1 per cent pay themselves nothing",
+      "source": "Pilot, founder salary report 2026 (blog text; the report is behind a form)",
+      "url": "https://pilot.com/blog/what-should-founders-pay-themselves-in-2026",
+      "read": "2026-12-27",
+      "basis": "reported",
+      "note": "added by the second reader"
+     }
+    ]
+   },
+   "first_money": {
+    "middle": null,
+    "slowest_tenth": null,
+    "note": "months to first pay not counted. Median time from seed to Series A about 1.9 years, among those that got there (reported, see drift)."
+   },
+   "needs": {
+    "money": {
+     "value": 2600000,
+     "unit": "USD in a pre-seed or seed round, middle one",
+     "year": 2024,
+     "how": "yearbook page 84; 1.1 million in 2017, 2.0 in 2021, 2.2 in 2022, 2.5 in 2023; what investors put in, not what the founder needs",
+     "source": "NVCA 2025 Yearbook (data by PitchBook)",
+     "url": "https://nvca.org/wp-content/uploads/2025/03/2025-NVCA-Yearbook.pdf",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "added by the second reader"
+    },
+    "money_average": {
+     "value": 4690000,
+     "unit": "USD raised per first round, average not median",
+     "year": 2024,
+     "how": "19,796 million over 4,222 deals, sector table",
+     "source": "NVCA 2025 Yearbook (data by PitchBook)",
+     "url": "https://nvca.org/wp-content/uploads/2025/03/2025-NVCA-Yearbook.pdf",
+     "read": "2026-12-27",
+     "basis": "derived"
+    },
+    "time": {
+     "value": 5.0,
+     "unit": "years from the first venture money to the sale of the firm, middle one",
+     "year": 2024,
+     "how": "only the 1,083 firms that were sold; 5.7 years for the 42 that went public",
+     "source": "NVCA 2025 Yearbook (data by PitchBook)",
+     "url": "https://nvca.org/wp-content/uploads/2025/03/2025-NVCA-Yearbook.pdf",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "added by the second reader"
+    },
+    "note": "mended by the second reader: the average of first rounds stood here alone; it is pulled up by a few large ones, so the middle one now stands first."
+   },
+   "raises": [
+    {
+     "what": "A founder who succeeded before: predicted success 30.3 per cent, against 21.8 for one who failed before and 20.9 for a first-timer",
+     "size": "+9.4 points",
+     "how_found": "mere going together, with controls; 8,753 founders, 1986 to 2000",
+     "year": null,
+     "source": "Gompers, Kovner, Lerner, Scharfstein, Performance Persistence in Entrepreneurship, draft of January 2009",
+     "url": "https://www.newyorkfed.org/medialibrary/media/research/economists/kovner/performance_persistence",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "mended by the second reader: who was counted is put in"
+    },
+    {
+     "what": "Investor visits made easier by a new direct flight: more patents and more successful exits; size not in the abstract",
+     "size": null,
+     "how_found": "a break in the rules",
+     "year": null,
+     "source": "Bernstein, Giroud, Townsend, The Impact of Venture Capital Monitoring, JF 2016 (abstract via OpenAlex)",
+     "url": "https://api.openalex.org/works/doi:10.1111/jofi.12370",
+     "read": "2026-12-27",
+     "basis": "study"
+    },
+    {
+     "what": "Angel money just above the groups' cut-off against just below: the firm works better; only weak support for more sales of firms; no better access to later money; size not in the abstract",
+     "size": null,
+     "how_found": "a break in the rules",
+     "year": null,
+     "source": "Kerr, Lerner, Schoar, angel financings, RFS (abstract via OpenAlex)",
+     "url": "https://api.openalex.org/works/doi:10.1093/rfs/hhr098",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "mended by the second reader: better survival, exits and staff were found against all refused firms, not at the cut-off"
+    },
+    {
+     "what": "Accelerator with schooling (Start-Up Chile): better venture results; money and desk alone showed none",
+     "size": null,
+     "how_found": "a break in the rules",
+     "year": null,
+     "source": "Gonzalez-Uribe and Leatherbee, Start-Up Chile, RFS 2018 (abstract via OpenAlex)",
+     "url": "https://api.openalex.org/works/doi:10.1093/rfs/hhx103",
+     "read": "2026-12-27",
+     "basis": "study"
+    },
+    {
+     "what": "Age and years in the trade, as in the row for own money",
+     "size": "1.8 to 2 times",
+     "how_found": "mere going together",
+     "year": null,
+     "source": "Kellogg Insight on Azoulay, Jones, Kim, Miranda (AER Insights 2020)",
+     "url": "https://insight.kellogg.northwestern.edu/article/younger-older-tech-entrepreneurs",
+     "read": "2026-12-27",
+     "basis": "reported"
+    }
+   ],
+   "takes": [
+    {
+     "value": 53,
+     "unit": "percent of the firm sold or set aside from seed to Series D at median dilution",
+     "year": 2026,
+     "how": "medians of each round chained",
+     "source": "SaaStr quoting Carta's Q3 2026 data",
+     "url": "https://www.saastr.com/5-interesting-learnings-from-cartas-q3-2026-data-100b-raised-in-six-months-21-fewer-deals-and-1-in-3-series-a-rounds-is-a-bridge/",
+     "read": "2026-12-27",
+     "basis": "reported"
+    },
+    {
+     "value": 66,
+     "unit": "percent of the firm, the same at 2019 medians",
+     "year": 2019,
+     "how": "medians of each round chained",
+     "source": "SaaStr quoting Carta's Q3 2026 data",
+     "url": "https://www.saastr.com/5-interesting-learnings-from-cartas-q3-2026-data-100b-raised-in-six-months-21-fewer-deals-and-1-in-3-series-a-rounds-is-a-bridge/",
+     "read": "2026-12-27",
+     "basis": "reported"
+    }
+   ],
+   "drift": [
+    {
+     "value": 13.1,
+     "unit": "percent of 2022 seed firms with Series A after 7 quarters",
+     "year": 2022,
+     "how": "Carta",
+     "source": "SaaStr quoting Carta's Q3 2026 data",
+     "url": "https://www.saastr.com/5-interesting-learnings-from-cartas-q3-2026-data-100b-raised-in-six-months-21-fewer-deals-and-1-in-3-series-a-rounds-is-a-bridge/",
+     "read": "2026-12-27",
+     "basis": "reported"
+    },
+    {
+     "value": 18.7,
+     "unit": "percent of 2024 seed firms with Series A after 7 quarters",
+     "year": 2024,
+     "how": "Carta",
+     "source": "SaaStr quoting Carta's Q3 2026 data",
+     "url": "https://www.saastr.com/5-interesting-learnings-from-cartas-q3-2026-data-100b-raised-in-six-months-21-fewer-deals-and-1-in-3-series-a-rounds-is-a-bridge/",
+     "read": "2026-12-27",
+     "basis": "reported"
+    },
+    {
+     "value": 36,
+     "unit": "percent of 2021 seed class gone beyond seed",
+     "year": "2021 class",
+     "how": "Crunchbase, to early 2025",
+     "source": "Crunchbase News, 30 January 2025, US seed classes",
+     "url": "https://news.crunchbase.com/seed/funding-startups-timeline-series-a-venture/",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "mended by the second reader: the source is now the one who counted"
+    },
+    {
+     "value": 20,
+     "unit": "percent of 2022 seed class gone beyond seed",
+     "year": "2022 class",
+     "how": "Crunchbase, to early 2025; younger class, less time",
+     "source": "Crunchbase News, 30 January 2025, US seed classes",
+     "url": "https://news.crunchbase.com/seed/funding-startups-timeline-series-a-venture/",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "mended by the second reader: the source is now the one who counted"
+    },
+    {
+     "value": 7,
+     "unit": "percent of 2022 Series A firms with Series B after 5 quarters",
+     "year": 2022,
+     "how": "Carta",
+     "source": "SaaStr quoting Carta's Q3 2026 data",
+     "url": "https://www.saastr.com/5-interesting-learnings-from-cartas-q3-2026-data-100b-raised-in-six-months-21-fewer-deals-and-1-in-3-series-a-rounds-is-a-bridge/",
+     "read": "2026-12-27",
+     "basis": "reported"
+    },
+    {
+     "value": 12.2,
+     "unit": "percent of 2024 Series A firms with Series B after 5 quarters",
+     "year": 2024,
+     "how": "Carta",
+     "source": "SaaStr quoting Carta's Q3 2026 data",
+     "url": "https://www.saastr.com/5-interesting-learnings-from-cartas-q3-2026-data-100b-raised-in-six-months-21-fewer-deals-and-1-in-3-series-a-rounds-is-a-bridge/",
+     "read": "2026-12-27",
+     "basis": "reported"
+    },
+    {
+     "value": 1.9,
+     "unit": "years, median seed to Series A",
+     "year": "second half of 2025",
+     "how": "Carta, among those that got there",
+     "source": "venturecapitalcareers.com quoting Carta and Crunchbase",
+     "url": "https://venturecapitalcareers.com/blog/seed-to-series-a-graduation-rate",
+     "read": "2026-12-27",
+     "basis": "reported"
+    },
+    {
+     "value": 14,
+     "unit": "percent of recent seed firms with Series A after two years (14 to 17 by class)",
+     "year": "classes after 2021",
+     "how": "Carta, as quoted; about 30 for the classes of 2018 to 2020",
+     "source": "venturecapitalcareers.com quoting Carta and Crunchbase",
+     "url": "https://venturecapitalcareers.com/blog/seed-to-series-a-graduation-rate",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "added by the second reader"
+    },
+    {
+     "value": 664,
+     "unit": "days from seed to Series A, middle one",
+     "year": "third quarter of 2026",
+     "how": "Carta, as quoted; only those that got there; 869 in early 2025",
+     "source": "SaaStr quoting Carta's Q3 2026 data",
+     "url": "https://www.saastr.com/5-interesting-learnings-from-cartas-q3-2026-data-100b-raised-in-six-months-21-fewer-deals-and-1-in-3-series-a-rounds-is-a-bridge/",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "added by the second reader"
+    },
+    {
+     "value": 27,
+     "unit": "percent fewer seed rounds than a year before",
+     "year": "third quarter of 2026",
+     "how": "Carta, as quoted; 426 rounds; the money rose by 21 per cent",
+     "source": "SaaStr quoting Carta's Q3 2026 data",
+     "url": "https://www.saastr.com/5-interesting-learnings-from-cartas-q3-2026-data-100b-raised-in-six-months-21-fewer-deals-and-1-in-3-series-a-rounds-is-a-bridge/",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "added by the second reader"
+    }
+   ],
+   "alike": "A first success foretells something, a failure teaches little: founders whose earlier firm went public succeeded again in 30 of 100 cases, against 22 after a failure and 21 for first-timers (venture-backed, 1986 to 2000, other things held equal).",
+   "weak": "One founder's money rests on one study that ends about 2008. The newer count (2008 to 2018) is for whole management teams, so the two cannot be set against each other. Nobody has counted all who ask for venture money. The nearest is one fund in Chicago that followed the start-ups it saw; the authors know of no other. Carta and Correlation figures are second-hand. Pay is known only from firms alive that pay it. Firms with venture money are counted from birth, which hides those that died before they could ask. The share that goes public (25 in 100) belongs to the boom before 2000.",
+   "mended": "mended by the second reader: the values agree with their sources. Wrong were who got the money (management teams, not founders), the words \"18 to 22\" (it is 22 and 21), what the cut-off study found, and the claim that nothing at all counts those who got none: one fund's list comes near. Added: that list, what became of all new firms with and without venture money, pay, the middle round.",
+   "sources": [
+    {
+     "source": "NVCA 2025 Yearbook (data by PitchBook)",
+     "url": "https://nvca.org/wp-content/uploads/2025/03/2025-NVCA-Yearbook.pdf",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Hall and Woodward, AER 2010 (abstract page)",
+     "url": "https://ideas.repec.org/a/aea/aecrev/v100y2010i3p1163-94.html",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Levine 2019, quoting Correlation Ventures on over 11,000 exits 2008 to 2018",
+     "url": "https://sethlevine.com/archives/2019/09/how-well-do-founders-to-in-venture-backed-exits.html",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Levine 2014, quoting Correlation Ventures on over 21,000 financings 2004 to 2013",
+     "url": "https://sethlevine.com/archives/2014/08/venture-outcomes-are-even-more-skewed-than-you-think.html",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Gompers, Kovner, Lerner, Scharfstein, Performance Persistence in Entrepreneurship, draft of January 2009",
+     "url": "https://www.newyorkfed.org/medialibrary/media/research/economists/kovner/performance_persistence",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "SaaStr quoting Carta's Q3 2026 data",
+     "url": "https://www.saastr.com/5-interesting-learnings-from-cartas-q3-2026-data-100b-raised-in-six-months-21-fewer-deals-and-1-in-3-series-a-rounds-is-a-bridge/",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "venturecapitalcareers.com quoting Carta and Crunchbase",
+     "url": "https://venturecapitalcareers.com/blog/seed-to-series-a-graduation-rate",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Bernstein, Giroud, Townsend, The Impact of Venture Capital Monitoring, JF 2016 (abstract via OpenAlex)",
+     "url": "https://api.openalex.org/works/doi:10.1111/jofi.12370",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Kerr, Lerner, Schoar, angel financings, RFS (abstract via OpenAlex)",
+     "url": "https://api.openalex.org/works/doi:10.1093/rfs/hhr098",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Gonzalez-Uribe and Leatherbee, Start-Up Chile, RFS 2018 (abstract via OpenAlex)",
+     "url": "https://api.openalex.org/works/doi:10.1093/rfs/hhx103",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Kellogg Insight on Azoulay, Jones, Kim, Miranda (AER Insights 2020)",
+     "url": "https://insight.kellogg.northwestern.edu/article/younger-older-tech-entrepreneurs",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Jang and Kaplan, Venture Capital Start-up Selection, February 2025",
+     "url": "https://bfi.uchicago.edu/wp-content/uploads/2025/03/BFI_WP_2025-38.pdf",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Puri and Zarutskie, Census working paper CES-WP-08-13, May 2008, table V",
+     "url": "https://www2.census.gov/ces/wp/2008/CES-WP-08-13.pdf",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Crunchbase News, 30 January 2025, US seed classes",
+     "url": "https://news.crunchbase.com/seed/funding-startups-timeline-series-a-venture/",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Kruze Consulting, start-up CEO salaries 2026",
+     "url": "https://kruzeconsulting.com/blog/startup-ceo-salary-report/",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Pilot, founder salary report 2026 (blog text; the report is behind a form)",
+     "url": "https://pilot.com/blog/what-should-founders-pay-themselves-in-2026",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "NVCA, page on the 2026 Yearbook (data by PitchBook)",
+     "url": "https://nvca.org/2026-nvca-yearbook/",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    }
+   ]
+  },
+  {
+   "id": "software-subscription-small",
+   "name": "A software product by one to three people, sold by the month",
+   "what": "Build one software product with at most three people and sell it by subscription.",
+   "tries": [
+    {
+     "value": 14700,
+     "unit": "new subscription apps a month (or more)",
+     "year": "January 2026",
+     "how": "Appfigures count as given by RevenueCat; all makers, not only small ones",
+     "source": "RevenueCat, State of Subscription Apps 2026",
+     "url": "https://www.revenuecat.com/state-of-subscription-apps/",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "where": "app stores, world"
+    },
+    {
+     "value": 2000,
+     "unit": "new subscription apps a month",
+     "year": "January 2022",
+     "how": "as above",
+     "source": "RevenueCat, State of Subscription Apps 2026",
+     "url": "https://www.revenuecat.com/state-of-subscription-apps/",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "where": "app stores, world"
+    },
+    {
+     "value": 10150,
+     "unit": "products put on one public list of proven revenue in its first ten months",
+     "year": "31 October 2025 to 4 September 2026",
+     "how": "put there by their makers by their own choice; about 35 per cent were founded before the list began",
+     "source": "Mifanr, count of all 10,150 products on TrustMRR, 4 September 2026",
+     "url": "https://mifanr.com/en/posts/trustmrr-census/",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "where": "world",
+     "note": "added by the second reader"
+    },
+    {
+     "value": 23000,
+     "unit": "firms set up through Stripe Atlas",
+     "year": 2025,
+     "how": "all trades and team sizes; how many sell software is not said",
+     "source": "Stripe, Atlas start-ups in 2025, 18 December 2025",
+     "url": "https://stripe.com/blog/stripe-atlas-startups-in-2025-year-in-review",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "where": "world, 56 per cent of them in the US",
+     "note": "added by the second reader"
+    }
+   ],
+   "reach": [
+    {
+     "mark": "1,000 USD in a month",
+     "after_years": 2,
+     "counted": "apps on RevenueCat that pass an install or revenue floor, large publishers included; not only one to three people; apps without revenue are missing",
+     "value": 17.3,
+     "unit": "percent",
+     "year": 2025,
+     "how": "monthly trailing revenue, newly launched apps",
+     "source": "RevenueCat, State of Subscription Apps 2026",
+     "url": "https://www.revenuecat.com/state-of-subscription-apps/",
+     "read": "2026-12-27",
+     "basis": "reported"
+    },
+    {
+     "mark": "10,000 USD in a month",
+     "after_years": 2,
+     "counted": "apps on RevenueCat that pass an install or revenue floor, large publishers included; not only one to three people; apps without revenue are missing",
+     "value": 4.6,
+     "unit": "percent",
+     "year": 2025,
+     "how": "monthly trailing revenue",
+     "source": "RevenueCat, State of Subscription Apps 2026",
+     "url": "https://www.revenuecat.com/state-of-subscription-apps/",
+     "read": "2026-12-27",
+     "basis": "reported"
+    },
+    {
+     "mark": "1 million USD a year of repeating revenue",
+     "after_years": 1,
+     "counted": "6,525 software firms on ChartMogul, clock from first revenue; funded and larger firms included",
+     "value": 3.3,
+     "unit": "percent",
+     "year": "over ten years",
+     "how": "cohorts",
+     "source": "ChartMogul, SaaS growth: the odds of making it (6,525 firms)",
+     "url": "https://chartmogul.com/reports/saas-growth-the-odds-of-making-it/",
+     "read": "2026-12-27",
+     "basis": "reported"
+    },
+    {
+     "mark": "1 million USD a year of repeating revenue",
+     "after_years": 3,
+     "counted": "same",
+     "value": 13.4,
+     "unit": "percent",
+     "year": "over ten years",
+     "how": "cohorts",
+     "source": "ChartMogul, SaaS growth: the odds of making it (6,525 firms)",
+     "url": "https://chartmogul.com/reports/saas-growth-the-odds-of-making-it/",
+     "read": "2026-12-27",
+     "basis": "reported"
+    },
+    {
+     "mark": "1 million USD a year of repeating revenue",
+     "after_years": 5,
+     "counted": "same",
+     "value": 25.1,
+     "unit": "percent",
+     "year": "over ten years",
+     "how": "cohorts",
+     "source": "ChartMogul, SaaS growth: the odds of making it (6,525 firms)",
+     "url": "https://chartmogul.com/reports/saas-growth-the-odds-of-making-it/",
+     "read": "2026-12-27",
+     "basis": "reported"
+    },
+    {
+     "mark": "10 million USD a year of repeating revenue",
+     "after_years": 10,
+     "counted": "same",
+     "value": 10,
+     "unit": "percent",
+     "year": "over ten years",
+     "how": "'about 1 in 10'",
+     "source": "ChartMogul, SaaS growth: the odds of making it (6,525 firms)",
+     "url": "https://chartmogul.com/reports/saas-growth-the-odds-of-making-it/",
+     "read": "2026-12-27",
+     "basis": "reported"
+    },
+    {
+     "mark": "listed product with more than 1,000 USD of revenue in all since its start",
+     "after_years": null,
+     "counted": "about 14,500 products that makers put on TrustMRR by their own choice (number worked out from the exact shares in the page); about 27 in 100 took nothing so far; those that died before the list began in October 2025 are missing",
+     "value": 31.4,
+     "unit": "percent",
+     "year": 2026,
+     "how": "sum of buckets; all money since the start: the same page speaks of all-time revenue and adds it up to 2.04 billion USD",
+     "source": "TrustMRR statistics page",
+     "url": "https://trustmrr.com/stats",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "note": "mended by the second reader: it is all the money since the start of the product, not a month"
+    },
+    {
+     "mark": "listed product with more than 10,000 USD of revenue in all since its start",
+     "after_years": null,
+     "counted": "about 14,500 products that makers put on TrustMRR by their own choice (number worked out from the exact shares in the page); about 27 in 100 took nothing so far; those that died before the list began in October 2025 are missing",
+     "value": 14.8,
+     "unit": "percent",
+     "year": 2026,
+     "how": "sum of buckets; all money since the start: the same page speaks of all-time revenue and adds it up to 2.04 billion USD",
+     "source": "TrustMRR statistics page",
+     "url": "https://trustmrr.com/stats",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "note": "mended by the second reader: it is all the money since the start of the product, not a month"
+    },
+    {
+     "mark": "listed product with more than 100,000 USD of revenue in all since its start",
+     "after_years": null,
+     "counted": "about 14,500 products that makers put on TrustMRR by their own choice (number worked out from the exact shares in the page); about 27 in 100 took nothing so far; those that died before the list began in October 2025 are missing",
+     "value": 4.8,
+     "unit": "percent",
+     "year": 2026,
+     "how": "sum of buckets; all money since the start: the same page speaks of all-time revenue and adds it up to 2.04 billion USD",
+     "source": "TrustMRR statistics page",
+     "url": "https://trustmrr.com/stats",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "note": "mended by the second reader: it is all the money since the start of the product, not a month"
+    },
+    {
+     "mark": "listed product with more than 1,000,000 USD of revenue in all since its start",
+     "after_years": null,
+     "counted": "about 14,500 products that makers put on TrustMRR by their own choice (number worked out from the exact shares in the page); about 27 in 100 took nothing so far; those that died before the list began in October 2025 are missing",
+     "value": 1.0,
+     "unit": "percent",
+     "year": 2026,
+     "how": "bucket; all money since the start: the same page speaks of all-time revenue and adds it up to 2.04 billion USD",
+     "source": "TrustMRR statistics page",
+     "url": "https://trustmrr.com/stats",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "mended by the second reader: it is all the money since the start of the product, not a month"
+    },
+    {
+     "mark": "listed product has ever taken any money",
+     "after_years": null,
+     "counted": "all 10,150 products that makers had put on TrustMRR by 4 September 2026; those that died before the list began are missing, so these are shares of survivors, not chances",
+     "value": 72.9,
+     "unit": "percent",
+     "year": 2026,
+     "how": "26.1 per cent never took any money, 0.9 per cent of the entries do not add up",
+     "source": "Mifanr, count of all 10,150 products on TrustMRR, 4 September 2026",
+     "url": "https://mifanr.com/en/posts/trustmrr-census/",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "listed product took money in the last 30 days",
+     "after_years": null,
+     "counted": "all 10,150 products that makers had put on TrustMRR by 4 September 2026; those that died before the list began are missing, so these are shares of survivors, not chances",
+     "value": 49.1,
+     "unit": "percent",
+     "year": 2026,
+     "how": "4,987 products; the middle one of these took 169 USD in the 30 days",
+     "source": "Mifanr, count of all 10,150 products on TrustMRR, 4 September 2026",
+     "url": "https://mifanr.com/en/posts/trustmrr-census/",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "listed product takes 5,000 USD a month or more in subscriptions",
+     "after_years": 0.25,
+     "counted": "all 10,150 products that makers had put on TrustMRR by 4 September 2026; those that died before the list began are missing, so these are shares of survivors, not chances",
+     "value": 1,
+     "unit": "percent",
+     "year": 2026,
+     "how": "products under 3 months old, 1,048 of them; one look at all ages, nobody was followed",
+     "source": "Mifanr, count of all 10,150 products on TrustMRR, 4 September 2026",
+     "url": "https://mifanr.com/en/posts/trustmrr-census/",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "listed product takes 5,000 USD a month or more in subscriptions",
+     "after_years": 1.5,
+     "counted": "all 10,150 products that makers had put on TrustMRR by 4 September 2026; those that died before the list began are missing, so these are shares of survivors, not chances",
+     "value": 7,
+     "unit": "percent",
+     "year": 2026,
+     "how": "products 1 to 2 years old, 1,768 of them; one look at all ages, nobody was followed",
+     "source": "Mifanr, count of all 10,150 products on TrustMRR, 4 September 2026",
+     "url": "https://mifanr.com/en/posts/trustmrr-census/",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "listed product takes 5,000 USD a month or more in subscriptions",
+     "after_years": 3,
+     "counted": "all 10,150 products that makers had put on TrustMRR by 4 September 2026; those that died before the list began are missing, so these are shares of survivors, not chances",
+     "value": 11,
+     "unit": "percent",
+     "year": 2026,
+     "how": "products 2 to 4 years old, 851 of them; one look at all ages, nobody was followed",
+     "source": "Mifanr, count of all 10,150 products on TrustMRR, 4 September 2026",
+     "url": "https://mifanr.com/en/posts/trustmrr-census/",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "listed product takes 5,000 USD a month or more in subscriptions",
+     "after_years": 4,
+     "counted": "all 10,150 products that makers had put on TrustMRR by 4 September 2026; those that died before the list began are missing, so these are shares of survivors, not chances",
+     "value": 19,
+     "unit": "percent",
+     "year": 2026,
+     "how": "products over 4 years old, 449 of them; one look at all ages, nobody was followed",
+     "source": "Mifanr, count of all 10,150 products on TrustMRR, 4 September 2026",
+     "url": "https://mifanr.com/en/posts/trustmrr-census/",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "listed product takes 5,000 USD a month or more in subscriptions, all ages",
+     "after_years": null,
+     "counted": "all 10,150 products that makers had put on TrustMRR by 4 September 2026; those that died before the list began are missing, so these are shares of survivors, not chances",
+     "value": 3.5,
+     "unit": "percent",
+     "year": 2026,
+     "how": "353 products, middle age 18 months; at 8,333 USD a month (100,000 a year) it is 2.4 per cent by another count of the same list",
+     "source": "Mifanr, count of all 10,150 products on TrustMRR, 4 September 2026",
+     "url": "https://mifanr.com/en/posts/trustmrr-census/",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "product on Indie Hackers with proven revenue takes any money at all",
+     "after_years": null,
+     "counted": "1,786 products whose makers let the site read their revenue; self-chosen",
+     "value": 55.0,
+     "unit": "percent",
+     "year": 2019,
+     "how": "804 take nothing; about 30 more at nought were left out by the page; the middle one takes 25.5 USD a month",
+     "source": "Neotokio, count of Indie Hackers products, April 2019",
+     "url": "https://neotokio.github.io/2019/04/18/Indiehackers-statistics-dataset-exploration-case-study.html",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "product on Indie Hackers with proven revenue takes any money at all",
+     "after_years": null,
+     "counted": "937 products whose makers let the site read their revenue; self-chosen",
+     "value": 46,
+     "unit": "percent",
+     "year": 2022,
+     "how": "more than 54 per cent take nothing; about 5 per cent take more than 8,333 USD a month",
+     "source": "Buda, count of Indie Hackers products, July 2022",
+     "url": "https://dev.to/mateusz_buda_4d53f15c8429/only-5-indie-hackers-products-make-100kyear-22oo",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "firm charges its first customer within 30 days of being set up",
+     "after_years": 0.08,
+     "counted": "firms set up through Stripe Atlas in 2025, all trades and team sizes",
+     "value": 20,
+     "unit": "percent",
+     "year": 2025,
+     "how": "8 per cent in 2020",
+     "source": "Stripe, Atlas start-ups in 2025, 18 December 2025",
+     "url": "https://stripe.com/blog/stripe-atlas-startups-in-2025-year-in-review",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "added by the second reader"
+    }
+   ],
+   "spread": {
+    "who": "apps on RevenueCat that pass an install or revenue floor, large publishers included; not only one to three people; apps without revenue are missing",
+    "year": 2025,
+    "lowest_tenth": null,
+    "lowest_quarter": {
+     "value": 192,
+     "unit": "USD a year of app revenue (monthly figure times 12), before store and tax; not the person's income",
+     "year": 2025,
+     "how": "16 USD a month one year after launch, times 12",
+     "source": "RevenueCat, State of Subscription Apps 2026",
+     "url": "https://www.revenuecat.com/state-of-subscription-apps/",
+     "read": "2026-12-27",
+     "basis": "derived"
+    },
+    "middle": {
+     "value": 864,
+     "unit": "USD a year of app revenue (monthly figure times 12), before store and tax; not the person's income",
+     "year": 2025,
+     "how": "72 USD a month one year after launch, times 12",
+     "source": "RevenueCat, State of Subscription Apps 2026",
+     "url": "https://www.revenuecat.com/state-of-subscription-apps/",
+     "read": "2026-12-27",
+     "basis": "derived"
+    },
+    "best_quarter": {
+     "value": 5148,
+     "unit": "USD a year of app revenue (monthly figure times 12), before store and tax; not the person's income",
+     "year": 2025,
+     "how": "429 USD a month one year after launch, times 12",
+     "source": "RevenueCat, State of Subscription Apps 2026",
+     "url": "https://www.revenuecat.com/state-of-subscription-apps/",
+     "read": "2026-12-27",
+     "basis": "derived"
+    },
+    "best_tenth": {
+     "value": 30888,
+     "unit": "USD a year of app revenue (monthly figure times 12), before store and tax; not the person's income",
+     "year": 2025,
+     "how": "2574 USD a month one year after launch, times 12",
+     "source": "RevenueCat, State of Subscription Apps 2026",
+     "url": "https://www.revenuecat.com/state-of-subscription-apps/",
+     "read": "2026-12-27",
+     "basis": "derived"
+    },
+    "best_hundredth": null,
+    "listed_products": {
+     "who": "all 10,150 products that makers had put on TrustMRR by 4 September 2026; those that died before the list began are missing, so these are shares of survivors, not chances",
+     "year": 2026,
+     "middle": {
+      "value": 0,
+      "unit": "USD in the last 30 days, all kinds of sales",
+      "year": 2026,
+      "how": "50.9 per cent took nothing in the last 30 days",
+      "source": "Mifanr, count of all 10,150 products on TrustMRR, 4 September 2026",
+      "url": "https://mifanr.com/en/posts/trustmrr-census/",
+      "read": "2026-12-27",
+      "basis": "derived"
+     },
+     "middle_of_those_that_took_money": {
+      "value": 169,
+      "unit": "USD in the last 30 days",
+      "year": 2026,
+      "how": "4,987 products",
+      "source": "Mifanr, count of all 10,150 products on TrustMRR, 4 September 2026",
+      "url": "https://mifanr.com/en/posts/trustmrr-census/",
+      "read": "2026-12-27",
+      "basis": "measured"
+     },
+     "best_hundredth_share": {
+      "value": 76.1,
+      "unit": "percent of all the money of the last 30 days, taken by the best 102 products",
+      "year": 2026,
+      "how": "share of money, not of makers",
+      "source": "Mifanr, count of all 10,150 products on TrustMRR, 4 September 2026",
+      "url": "https://mifanr.com/en/posts/trustmrr-census/",
+      "read": "2026-12-27",
+      "basis": "measured"
+     },
+     "note": "added by the second reader"
+    },
+    "lone_founders": {
+     "who": "lone founders who set up a firm through Stripe Atlas and took money; all trades",
+     "year": 2025,
+     "best_tenth_against_middle": {
+      "value": 61,
+      "unit": "times the middle one's revenue in the first six months, at the best tenth",
+      "year": 2025,
+      "how": "34 times four years before; the sums themselves are not given",
+      "source": "Stripe, what top lone founders have in common, 28 May 2026",
+      "url": "https://stripe.com/blog/top-solo-founder-traits",
+      "read": "2026-12-27",
+      "basis": "reported"
+     },
+     "note": "added by the second reader"
+    }
+   },
+   "first_money": {
+    "middle": null,
+    "slowest_tenth": null,
+    "to_1000_a_month": {
+     "value": 58,
+     "unit": "days, median from launch to 1,000 USD a month",
+     "year": 2025,
+     "how": "only among apps that reached it",
+     "source": "RevenueCat, State of Subscription Apps 2026",
+     "url": "https://www.revenuecat.com/state-of-subscription-apps/",
+     "read": "2026-12-27",
+     "basis": "reported"
+    },
+    "to_first_payment": {
+     "value": 34,
+     "unit": "days, middle one, from setting up the firm to the first payment",
+     "year": 2025,
+     "how": "only firms that were paid within three months; 38 the year before; all trades",
+     "source": "Stripe, Atlas start-ups in 2025, 18 December 2025",
+     "url": "https://stripe.com/blog/stripe-atlas-startups-in-2025-year-in-review",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "added by the second reader"
+    },
+    "to_first_dollar_listed": {
+     "value": 5,
+     "unit": "months from the start to the first dollar",
+     "year": 2026,
+     "how": "only products on the list that got there; then 5 more months to 1,000 USD in all and 6 more to 10,000; the page does not say whether middle or average",
+     "source": "TrustMRR statistics page",
+     "url": "https://trustmrr.com/stats",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "added by the second reader"
+    }
+   },
+   "needs": {
+    "money": null,
+    "time": null,
+    "note": "usual starting money: not found, by both readers"
+   },
+   "raises": [
+    {
+     "what": "More followers of the founder go with more revenue since the start: correlation 0.24 over 6,886 listed start-ups (on a log scale)",
+     "size": "r = 0.24",
+     "how_found": "mere going together, self-listed",
+     "year": 2026,
+     "source": "TrustMRR statistics page",
+     "url": "https://trustmrr.com/stats",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "mended by the second reader: said that the revenue is all money since the start"
+    },
+    {
+     "what": "Older products show more revenue: correlation 0.45 over 8,727 (on a log scale). It is partly built in, since revenue is added up over the life of the product; survivors only",
+     "size": "r = 0.45",
+     "how_found": "mere going together, survivors",
+     "year": 2026,
+     "source": "TrustMRR statistics page",
+     "url": "https://trustmrr.com/stats",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "mended by the second reader: part of it is built in, since the revenue is added up over the whole life of the product"
+    },
+    {
+     "what": "Firms in the San Francisco Bay Area: 70 per cent more likely to reach 1 million a year within 3 years",
+     "size": "+70 per cent",
+     "how_found": "mere going together",
+     "year": null,
+     "source": "ChartMogul, SaaS growth: the odds of making it (6,525 firms)",
+     "url": "https://chartmogul.com/reports/saas-growth-the-odds-of-making-it/",
+     "read": "2026-12-27",
+     "basis": "reported"
+    },
+    {
+     "what": "Two founders or more against one: at the best tenth the teams take 53 per cent more after 24 months; at the very best without investors the gap is 5 per cent",
+     "size": "+53 per cent at the best tenth",
+     "how_found": "mere going together; early on lone founders took more",
+     "year": "set up 2022 and 2023",
+     "source": "Stripe, what top lone founders have in common, 28 May 2026",
+     "url": "https://stripe.com/blog/top-solo-founder-traits",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "added by the second reader"
+    },
+    {
+     "what": "Makers with four or more listed products: 14.1 per cent have one above 5,000 USD a month, against 5.0 per cent of makers with one; but each single product does worse (under 3.5 per cent)",
+     "size": "2.8 times for the maker, 0.7 times for the product",
+     "how_found": "mere going together; such makers have most likely been at it longer",
+     "year": 2026,
+     "source": "Mifanr, count of all 10,150 products on TrustMRR, 4 September 2026",
+     "url": "https://mifanr.com/en/posts/trustmrr-census/",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "added by the second reader"
+    }
+   ],
+   "takes": [
+    {
+     "value": 15,
+     "unit": "percent of sales kept by Apple up to 1 million USD of proceeds a year",
+     "year": 2026,
+     "how": "Small Business Program; the higher standard rate is not on this page",
+     "source": "Apple App Store Small Business Program",
+     "url": "https://developer.apple.com/app-store/small-business-program/",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": "2.9 percent + 0.30",
+     "unit": "USD per card payment",
+     "year": 2026,
+     "how": "Stripe list price, domestic cards",
+     "source": "Stripe pricing",
+     "url": "https://stripe.com/pricing",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 0.7,
+     "unit": "percent of subscription volume for Stripe's billing",
+     "year": 2026,
+     "how": "pay as you go",
+     "source": "Stripe pricing",
+     "url": "https://stripe.com/pricing",
+     "read": "2026-12-27",
+     "basis": "measured"
+    }
+   ],
+   "drift": [
+    {
+     "value": 7,
+     "unit": "times as many new subscription apps a month, January 2026 against January 2022",
+     "year": "2022 to 2026",
+     "how": "about 2,000 to 14,700",
+     "source": "RevenueCat, State of Subscription Apps 2026",
+     "url": "https://www.revenuecat.com/state-of-subscription-apps/",
+     "read": "2026-12-27",
+     "basis": "reported"
+    },
+    {
+     "value": 27.1,
+     "unit": "percent of apps that are AI apps",
+     "year": 2025,
+     "how": "RevenueCat's own sorting",
+     "source": "RevenueCat, State of Subscription Apps 2026",
+     "url": "https://www.revenuecat.com/state-of-subscription-apps/",
+     "read": "2026-12-27",
+     "basis": "reported"
+    },
+    {
+     "value": 6.1,
+     "unit": "percent of monthly subscriptions still paid after 12 months, AI apps",
+     "year": 2025,
+     "how": "against 9.5 for other apps; the page does not say whether middle or average",
+     "source": "RevenueCat, State of Subscription Apps 2026",
+     "url": "https://www.revenuecat.com/state-of-subscription-apps/",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "mended by the second reader: subscriptions, not people; \"median\" is not said on the page for this number"
+    },
+    {
+     "value": 9.5,
+     "unit": "percent of monthly subscriptions still paid after 12 months, other apps",
+     "year": 2025,
+     "how": "against 6.1 for AI apps; the page does not say whether middle or average",
+     "source": "RevenueCat, State of Subscription Apps 2026",
+     "url": "https://www.revenuecat.com/state-of-subscription-apps/",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "mended by the second reader: subscriptions, not people; \"median\" is not said on the page for this number"
+    },
+    {
+     "value": 10.1,
+     "unit": "percent reaching 1 million a year within 3 years, firms of 2021",
+     "year": 2021,
+     "how": "against about 15 for 2016 to 2019",
+     "source": "ChartMogul, SaaS growth: the odds of making it (6,525 firms)",
+     "url": "https://chartmogul.com/reports/saas-growth-the-odds-of-making-it/",
+     "read": "2026-12-27",
+     "basis": "reported"
+    },
+    {
+     "value": 63,
+     "unit": "percent of new companies on Stripe Atlas with one founder",
+     "year": "second quarter of 2026",
+     "how": "C corporations; the highest so far",
+     "source": "Stripe, what top lone founders have in common, 28 May 2026",
+     "url": "https://stripe.com/blog/top-solo-founder-traits",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "added by the second reader"
+    },
+    {
+     "value": -23,
+     "unit": "percent change in the middle lone founder's revenue of the first six months, 2025 against 2024",
+     "year": 2025,
+     "how": "at the best tenth it rose by 19 per cent",
+     "source": "Stripe, what top lone founders have in common, 28 May 2026",
+     "url": "https://stripe.com/blog/top-solo-founder-traits",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "added by the second reader"
+    },
+    {
+     "value": 3,
+     "unit": "times as likely to reach 1 million USD a year within six months, firms built on AI against others",
+     "year": 2025,
+     "how": "fewer than 1 per cent of them reach 10 million within 12 months",
+     "source": "ChartMogul, SaaS growth: the odds of making it (6,525 firms)",
+     "url": "https://chartmogul.com/reports/saas-growth-the-odds-of-making-it/",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "added by the second reader"
+    }
+   ],
+   "alike": "A little. Of 243 makers with a listed product above 5,000 USD a month, 11 (4.5 per cent) have a second one like it. Their other products take some money in 73 of 100 cases, against 49 of 100 on the whole list. Self-listed, one look, age not held equal.",
+   "other": [
+    {
+     "value": 50,
+     "unit": "percent of independent software products with one founder",
+     "year": "before 2025",
+     "how": "MicroConf survey, about, as quoted; those still going only",
+     "source": "Freemius, State of Micro-SaaS 2025 (quotes others)",
+     "url": "https://freemius.com/blog/state-of-micro-saas-2025/",
+     "read": "2026-12-27",
+     "basis": "reported"
+    }
+   ],
+   "weak": "No count follows the makers of one to three people from start to end. The app counts are of apps, not people, and only subscription apps on one vendor's tool, large publishers included. The lists of proven revenue show those who chose to show, and most of the dead are missing. Shares by age come from one look, so they are not chances. The firms of Stripe Atlas and ChartMogul are not all small, and not all of Atlas sell software. What is left for the maker as income: nobody has counted.",
+   "mended": "mended by the second reader: the four TrustMRR shares stood without a word on the time; it is all money since the start, not a month. Subscriptions had been called subscribers. \"Nobody has counted\" was wrong for the second product. Added: the full count of one public list by age, older counts of another list, first money, lone founders.",
+   "sources": [
+    {
+     "source": "RevenueCat, State of Subscription Apps 2026",
+     "url": "https://www.revenuecat.com/state-of-subscription-apps/",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "ChartMogul, SaaS growth: the odds of making it (6,525 firms)",
+     "url": "https://chartmogul.com/reports/saas-growth-the-odds-of-making-it/",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "TrustMRR statistics page",
+     "url": "https://trustmrr.com/stats",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Freemius, State of Micro-SaaS 2025 (quotes others)",
+     "url": "https://freemius.com/blog/state-of-micro-saas-2025/",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Apple App Store Small Business Program",
+     "url": "https://developer.apple.com/app-store/small-business-program/",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Stripe pricing",
+     "url": "https://stripe.com/pricing",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Mifanr, count of all 10,150 products on TrustMRR, 4 September 2026",
+     "url": "https://mifanr.com/en/posts/trustmrr-census/",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Tech Startups, 28 September 2026, count on TrustMRR",
+     "url": "https://techstartups.com/2026/09/28/what-percentage-of-indie-hacker-products-make-100k-in-arr/",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Buda, count of Indie Hackers products, July 2022",
+     "url": "https://dev.to/mateusz_buda_4d53f15c8429/only-5-indie-hackers-products-make-100kyear-22oo",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Neotokio, count of Indie Hackers products, April 2019",
+     "url": "https://neotokio.github.io/2019/04/18/Indiehackers-statistics-dataset-exploration-case-study.html",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Stripe, Atlas start-ups in 2025, 18 December 2025",
+     "url": "https://stripe.com/blog/stripe-atlas-startups-in-2025-year-in-review",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Stripe, what top lone founders have in common, 28 May 2026",
+     "url": "https://stripe.com/blog/top-solo-founder-traits",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    }
+   ]
+  },
+  {
+   "id": "buy-small-firm",
+   "name": "Buying a small firm that exists",
+   "what": "Find a small going firm, buy it with investors' money or a loan (often state-guaranteed) and run it.",
+   "tries": [
+    {
+     "value": 96,
+     "unit": "new international search funds",
+     "year": 2024,
+     "how": "outside the US and Canada",
+     "source": "IESE Insight 2026, international search funds (data to 31 December 2025)",
+     "url": "https://www.iese.edu/insight/articles/search-funds-record-expansion/",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "where": "outside US and Canada"
+    },
+    {
+     "value": 850,
+     "unit": "search funds tracked (or more)",
+     "year": "1996 to 2025",
+     "how": "US and Canada, all years together; no count per year opened",
+     "source": "Stanford GSB article on the 2026 Search Fund Study (data to 31 December 2025)",
+     "url": "https://www.gsb.stanford.edu/insights/search-funds-keep-offering-proven-path-ownership",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "where": "US and Canada"
+    },
+    {
+     "value": 51856,
+     "unit": "SBA 7(a) loans approved, all uses (buying a firm is only one)",
+     "year": "fiscal 2021",
+     "how": "approvals before cancellations; 17.06 per cent of the money lent in fiscal 2017 went to buying a business (money, not loans); fees were waived in part of 2021; 42,298 in 2020",
+     "source": "Congressional Research Service R41146, SBA 7(a) program",
+     "url": "https://www.everycrsreport.com/reports/R41146.html",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "where": "US",
+     "note": "mended by the second reader: the share for buying a firm stood here as not found; it is on page 15 of the same report"
+    },
+    {
+     "value": 7533,
+     "unit": "SBA 7(a) loans approved for a change of owner",
+     "year": "fiscal 2025",
+     "how": "9.65 per cent of all such loans, 23.7 per cent of the money; 665 of them were cancelled later; 6,141 in 2019, 4,983 in 2022, 6,054 in 2024",
+     "source": "ClauseAudit, counted from SBA's open 7(a) loan table (state of 30 June 2026)",
+     "url": "https://clauseaudit.com/data/sba-acquisition-loan-statistics",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "where": "US",
+     "note": "added by the second reader"
+    },
+    {
+     "value": 94,
+     "unit": "new search funds with investors' money",
+     "year": 2023,
+     "how": "Stanford study of 2024, as quoted by Yale; 29 firms were bought in the same year",
+     "source": "Yale School of Management, How Are Search Fund Investors Really Faring?, 27 October 2025",
+     "url": "https://som.yale.edu/sites/default/files/2025-10/How%20are%20Search%20Fund%20Investors%20Really%20Faring.pdf",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "where": "US and Canada",
+     "note": "added by the second reader"
+    },
+    {
+     "value": 2132,
+     "unit": "small firms sold in a quarter",
+     "year": "third quarter of 2026",
+     "how": "told by brokers of their own free will; sales without a broker are missing",
+     "source": "BizBuySell press text on the third quarter of 2026, via Finviz",
+     "url": "https://finviz.com/news/404656/bizbuysell-releases-q3-2026-insight-report",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "where": "US",
+     "note": "added by the second reader"
+    }
+   ],
+   "reach": [
+    {
+     "mark": "search fund buys a firm",
+     "after_years": null,
+     "counted": "search funds in the US and Canada since 1996 whose search has ended, as IESE reads it; those still searching seem to be left out; the study of 2024 said 63",
+     "value": 58,
+     "unit": "percent",
+     "year": "1996 to 2025",
+     "how": "aggregate acquisition rate; typically within about 20 months",
+     "source": "Stanford GSB article on the 2026 Search Fund Study (data to 31 December 2025)",
+     "url": "https://www.gsb.stanford.edu/insights/search-funds-keep-offering-proven-path-ownership",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "mended by the second reader: IESE sets this share beside its own share of ended searches, so those still searching seem to be left out"
+    },
+    {
+     "mark": "search fund buys a firm",
+     "after_years": null,
+     "counted": "funds launched 2021 to 2024, some may still be searching",
+     "value": 50,
+     "unit": "percent",
+     "year": "2021 to 2024",
+     "how": "'about half'",
+     "source": "Stanford GSB article on the 2026 Search Fund Study (data to 31 December 2025)",
+     "url": "https://www.gsb.stanford.edu/insights/search-funds-keep-offering-proven-path-ownership",
+     "read": "2026-12-27",
+     "basis": "study"
+    },
+    {
+     "mark": "search fund buys a firm (of searches that have ended)",
+     "after_years": null,
+     "counted": "international funds",
+     "value": 73,
+     "unit": "percent",
+     "year": "to 2025",
+     "how": "216 acquired, 80 gave up",
+     "source": "IESE Insight 2026, international search funds (data to 31 December 2025)",
+     "url": "https://www.iese.edu/insight/articles/search-funds-record-expansion/",
+     "read": "2026-12-27",
+     "basis": "study"
+    },
+    {
+     "mark": "search fund buys a firm (of all launched, some still searching)",
+     "after_years": null,
+     "counted": "492 international funds",
+     "value": 43.9,
+     "unit": "percent",
+     "year": "to 2025",
+     "how": "216 over 492",
+     "source": "IESE Insight 2026, international search funds (data to 31 December 2025)",
+     "url": "https://www.iese.edu/insight/articles/search-funds-record-expansion/",
+     "read": "2026-12-27",
+     "basis": "derived"
+    },
+    {
+     "mark": "sold with a gain (of all launched, so far)",
+     "after_years": null,
+     "counted": "492 international funds, most bought firms still held",
+     "value": 7.7,
+     "unit": "percent",
+     "year": "to 2025",
+     "how": "38 over 492",
+     "source": "IESE Insight 2026, international search funds (data to 31 December 2025)",
+     "url": "https://www.iese.edu/insight/articles/search-funds-record-expansion/",
+     "read": "2026-12-27",
+     "basis": "derived"
+    },
+    {
+     "mark": "bought and later sold at a loss (of those that bought)",
+     "after_years": null,
+     "counted": "216 international funds that bought",
+     "value": 5.1,
+     "unit": "percent",
+     "year": "to 2025",
+     "how": "11 over 216; 167 still run the firm",
+     "source": "IESE Insight 2026, international search funds (data to 31 December 2025)",
+     "url": "https://www.iese.edu/insight/articles/search-funds-record-expansion/",
+     "read": "2026-12-27",
+     "basis": "derived"
+    },
+    {
+     "mark": "search fund buys a firm and gives its investors a gain, of all ended searches",
+     "after_years": null,
+     "counted": "search funds in the US and Canada that have ended their search, Stanford study of 2024 as quoted by Yale",
+     "value": 43,
+     "unit": "percent",
+     "year": "study of 2024",
+     "how": "63 per cent bought, 69 per cent of those with a known end gained; the study of 2026 comes to the same (58 times 74 per cent)",
+     "source": "Yale School of Management, How Are Search Fund Investors Really Faring?, 27 October 2025",
+     "url": "https://som.yale.edu/sites/default/files/2025-10/How%20are%20Search%20Fund%20Investors%20Really%20Faring.pdf",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "search fund buys a firm and gives its investors ten times their money, of all ended searches",
+     "after_years": null,
+     "counted": "search funds in the US and Canada that have ended their search, Stanford study of 2024 as quoted by Yale",
+     "value": 4.8,
+     "unit": "percent",
+     "year": "study of 2024",
+     "how": "0.63 times 0.69 times 0.11; Yale's table prints 7, because it takes 11 per cent of 63 and not of 43; the study of 2026 gives 4.7",
+     "source": "Yale School of Management, How Are Search Fund Investors Really Faring?, 27 October 2025",
+     "url": "https://som.yale.edu/sites/default/files/2025-10/How%20are%20Search%20Fund%20Investors%20Really%20Faring.pdf",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "searcher backed by investors gives them at least their money back",
+     "after_years": null,
+     "counted": "1,192 choices of a searcher by 12 investors, from their own books; some searchers stand there more than once",
+     "value": 51,
+     "unit": "percent",
+     "year": "to 2025",
+     "how": "612 of 1,192; 768 bought a firm; running firms at the value the investors put on them",
+     "source": "Yale School of Management, How Are Search Fund Investors Really Faring?, 27 October 2025",
+     "url": "https://som.yale.edu/sites/default/files/2025-10/How%20are%20Search%20Fund%20Investors%20Really%20Faring.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "head of a bought firm gets 10 million USD or more at the sale",
+     "after_years": null,
+     "counted": "heads of bought search-fund firms in the US and Canada who have sold; Stanford study of 2026 as quoted by Yale; those who never bought are left out",
+     "value": 22,
+     "unit": "percent",
+     "year": "to 2025",
+     "how": "another 22 per cent got nothing",
+     "source": "Yale School of Management, How Are ETA CEOs Really Faring?, 11 August 2026",
+     "url": "https://som.yale.edu/sites/default/files/2026-08/How%20Are%20ETA%20CEOs%20Really%20Faring.pdf",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "bought firm ends with a loss for its investors",
+     "after_years": null,
+     "counted": "bought search-fund firms in the US and Canada with a known end; Stanford study of 2026 as quoted by Yale",
+     "value": 26,
+     "unit": "percent",
+     "year": "to 2025",
+     "how": "39 per cent of these lost all of it; the other 74 per cent gained",
+     "source": "Yale School of Management, How Are ETA CEOs Really Faring?, 11 August 2026",
+     "url": "https://som.yale.edu/sites/default/files/2026-08/How%20Are%20ETA%20CEOs%20Really%20Faring.pdf",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "bought firm is sold at a loss, of those sold",
+     "after_years": null,
+     "counted": "49 international funds that had bought and sold; 167 still run the firm",
+     "value": 22.4,
+     "unit": "percent",
+     "year": "to 2025",
+     "how": "11 of the 49 that had sold",
+     "source": "IESE Insight 2026, international search funds (data to 31 December 2025)",
+     "url": "https://www.iese.edu/insight/articles/search-funds-record-expansion/",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "state-guaranteed loan to buy a firm is written off, loans of 2019",
+     "after_years": 7,
+     "counted": "US SBA 7(a) loans for a change of owner, cancelled ones left out; a loan written off is not the same as a buyer who failed; state aid in 2020 and 2021 held losses down",
+     "value": 4.12,
+     "unit": "percent",
+     "year": "fiscal 2019",
+     "how": "232 of 5,634, to 30 June 2026; other loans of the same year 7.05",
+     "source": "ClauseAudit, counted from SBA's open 7(a) loan table (state of 30 June 2026)",
+     "url": "https://clauseaudit.com/data/sba-acquisition-loan-statistics",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "state-guaranteed loan to buy a firm is written off, loans of 2020",
+     "after_years": 6,
+     "counted": "US SBA 7(a) loans for a change of owner, cancelled ones left out; a loan written off is not the same as a buyer who failed; state aid in 2020 and 2021 held losses down",
+     "value": 2.45,
+     "unit": "percent",
+     "year": "fiscal 2020",
+     "how": "121 of 4,945, to 30 June 2026; other loans of the same year 4.25",
+     "source": "ClauseAudit, counted from SBA's open 7(a) loan table (state of 30 June 2026)",
+     "url": "https://clauseaudit.com/data/sba-acquisition-loan-statistics",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "state-guaranteed loan to buy a firm is written off, loans of 2022",
+     "after_years": 4,
+     "counted": "US SBA 7(a) loans for a change of owner, cancelled ones left out; a loan written off is not the same as a buyer who failed; state aid in 2020 and 2021 held losses down",
+     "value": 1.47,
+     "unit": "percent",
+     "year": "fiscal 2022",
+     "how": "68 of 4,612, to 30 June 2026; other loans of the same year 4.35",
+     "source": "ClauseAudit, counted from SBA's open 7(a) loan table (state of 30 June 2026)",
+     "url": "https://clauseaudit.com/data/sba-acquisition-loan-statistics",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "added by the second reader"
+    }
+   ],
+   "spread": {
+    "who": "heads of bought search-fund firms in the US and Canada who have sold: money from their own shares, in all, not in a year; those who never bought (about 4 in 10 searchers) and those still running the firm are left out",
+    "year": "studies of 2024 and 2026",
+    "lowest_tenth": {
+     "value": 0,
+     "unit": "USD at the sale from the own shares, in all, before tax",
+     "year": "to 2025",
+     "how": "22 per cent of the heads who sold got nothing (Stanford 2026, as quoted)",
+     "source": "Yale School of Management, How Are ETA CEOs Really Faring?, 11 August 2026",
+     "url": "https://som.yale.edu/sites/default/files/2026-08/How%20Are%20ETA%20CEOs%20Really%20Faring.pdf",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "note": "added by the second reader"
+    },
+    "middle": {
+     "value": 2250000,
+     "unit": "USD at the sale from the own shares, in all, before tax",
+     "year": "study of 2024",
+     "how": "Stanford 2024, as quoted; average 5.70 million; for those still running the firm the middle is 1.98 million; the study of 2020 had 3.25 million for those who had sold",
+     "source": "Yale School of Management, How Are ETA CEOs Really Faring?, 11 August 2026",
+     "url": "https://som.yale.edu/sites/default/files/2026-08/How%20Are%20ETA%20CEOs%20Really%20Faring.pdf",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "added by the second reader"
+    },
+    "best_tenth": {
+     "value": 10000000,
+     "unit": "USD at the sale from the own shares, in all, before tax, or more",
+     "year": "to 2025",
+     "how": "22 per cent got 10 million or more, so the best tenth begins above it (Stanford 2026, as quoted)",
+     "source": "Yale School of Management, How Are ETA CEOs Really Faring?, 11 August 2026",
+     "url": "https://som.yale.edu/sites/default/files/2026-08/How%20Are%20ETA%20CEOs%20Really%20Faring.pdf",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "note": "added by the second reader"
+    },
+    "best_hundredth": null,
+    "pay_a_year": [
+     {
+      "value": 256000,
+      "unit": "USD a year, pay of new heads of bought firms",
+      "year": 2025,
+      "how": "325,000 after five or more years; Stanford 2026, as quoted; middle or average not said",
+      "source": "Yale School of Management, How Are ETA CEOs Really Faring?, 11 August 2026",
+      "url": "https://som.yale.edu/sites/default/files/2026-08/How%20Are%20ETA%20CEOs%20Really%20Faring.pdf",
+      "read": "2026-12-27",
+      "basis": "reported",
+      "note": "added by the second reader"
+     },
+     {
+      "value": 200000,
+      "unit": "USD a year, middle pay over the time as head",
+      "year": 2026,
+      "how": "survey of people who sold, 143 answers; the middle half from 162,000 to 250,000; 31 per cent more than before, but 28 per cent took a cut",
+      "source": "Yale School of Management, How Are ETA CEOs Really Faring?, 11 August 2026",
+      "url": "https://som.yale.edu/sites/default/files/2026-08/How%20Are%20ETA%20CEOs%20Really%20Faring.pdf",
+      "read": "2026-12-27",
+      "basis": "study",
+      "note": "added by the second reader"
+     },
+     {
+      "value": 123000,
+      "unit": "USD a year, middle cash flow of an ordinary small firm sold for under 1 million USD",
+      "year": "third quarter of 2026",
+      "how": "before the payments on the loan and before the buyer's own pay; middle price 250,000",
+      "source": "Small Business Trends on the BizBuySell report for the third quarter of 2026",
+      "url": "https://smallbiztrends.com/small-business-sales-fall-7-as-median-sale-prices-jump-17/",
+      "read": "2026-12-27",
+      "basis": "reported",
+      "note": "added by the second reader"
+     }
+    ],
+    "share_of_the_firm": {
+     "value": 20,
+     "unit": "percent of the firm that is the head's own, middle one",
+     "year": 2026,
+     "how": "survey of people who sold; 18.5 with investors from the start, 75 when the search was paid by oneself; alone 22.7, with a partner 15.0",
+     "source": "Yale School of Management, How Are ETA CEOs Really Faring?, 11 August 2026",
+     "url": "https://som.yale.edu/sites/default/files/2026-08/How%20Are%20ETA%20CEOs%20Really%20Faring.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    },
+    "winners": {
+     "value": 6000000,
+     "unit": "USD at the sale from the own shares, in all, before tax, middle one",
+     "year": 2026,
+     "how": "survey of people who sold, 101 answers; Yale calls them a circle of winners; average 7.7 million; 9 got nothing, 28 got 10 million or more",
+     "source": "Yale School of Management, How Are ETA CEOs Really Faring?, 11 August 2026",
+     "url": "https://som.yale.edu/sites/default/files/2026-08/How%20Are%20ETA%20CEOs%20Really%20Faring.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    },
+    "note": "mended by the second reader: it stood here that nothing says what the buyer earns."
+   },
+   "investor_returns": [
+    {
+     "value": 4.75,
+     "unit": "times money back, all US and Canadian search funds pooled",
+     "year": 2025,
+     "how": "pooled, pulled up by a few; investors' return, not the buyer's pay",
+     "source": "Stanford GSB article on the 2026 Search Fund Study (data to 31 December 2025)",
+     "url": "https://www.gsb.stanford.edu/insights/search-funds-keep-offering-proven-path-ownership",
+     "read": "2026-12-27",
+     "basis": "study"
+    },
+    {
+     "value": 33.9,
+     "unit": "percent a year (pooled internal rate of return)",
+     "year": 2025,
+     "how": "as above",
+     "source": "Stanford GSB article on the 2026 Search Fund Study (data to 31 December 2025)",
+     "url": "https://www.gsb.stanford.edu/insights/search-funds-keep-offering-proven-path-ownership",
+     "read": "2026-12-27",
+     "basis": "study"
+    },
+    {
+     "value": 2.8,
+     "unit": "times money back, international",
+     "year": 2025,
+     "how": "IRR 30 per cent",
+     "source": "IESE Insight 2026, international search funds (data to 31 December 2025)",
+     "url": "https://www.iese.edu/insight/articles/search-funds-record-expansion/",
+     "read": "2026-12-27",
+     "basis": "study"
+    }
+   ],
+   "first_money": {
+    "middle": {
+     "value": 20,
+     "unit": "months of search before buying",
+     "year": "to 2025",
+     "how": "'around 20 months'; searchers with investors' money can draw pay meanwhile (Yale 2026), how much is not given",
+     "source": "Stanford GSB article on the 2026 Search Fund Study (data to 31 December 2025)",
+     "url": "https://www.gsb.stanford.edu/insights/search-funds-keep-offering-proven-path-ownership",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "mended by the second reader: that searchers draw pay meanwhile is now checked"
+    },
+    "slowest_tenth": null,
+    "from_start_to_sale": {
+     "value": 7.4,
+     "unit": "years from the start of the search to the sale of the firm, middle one",
+     "year": 2026,
+     "how": "survey of people who sold; only those who got there",
+     "source": "Yale School of Management, How Are ETA CEOs Really Faring?, 11 August 2026",
+     "url": "https://som.yale.edu/sites/default/files/2026-08/How%20Are%20ETA%20CEOs%20Really%20Faring.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    }
+   },
+   "needs": {
+    "money": {
+     "value": 16000000,
+     "unit": "USD median purchase price of the firm (search funds; mostly investors' and lenders' money)",
+     "year": "2024 to 2025",
+     "how": "",
+     "source": "Stanford GSB article on the 2026 Search Fund Study (data to 31 December 2025)",
+     "url": "https://www.gsb.stanford.edu/insights/search-funds-keep-offering-proven-path-ownership",
+     "read": "2026-12-27",
+     "basis": "study"
+    },
+    "time": null,
+    "loan_ceiling": {
+     "value": 5000000,
+     "unit": "USD, largest SBA 7(a) loan",
+     "year": 2026,
+     "how": "may be used for change of ownership",
+     "source": "SBA 7(a) loans page",
+     "url": "https://www.sba.gov/funding-programs/loans/7a-loans",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    "price_ordinary": {
+     "value": 350000,
+     "unit": "USD, middle price of a small firm sold through a broker",
+     "year": "third quarter of 2026",
+     "how": "told by brokers; under 1 million the middle is 250,000, on average 2.3 times a year's cash flow; above 1 million (22 per cent of sales) 1.8 million and 3.7 times",
+     "source": "Small Business Trends on the BizBuySell report for the third quarter of 2026",
+     "url": "https://smallbiztrends.com/small-business-sales-fall-7-as-median-sale-prices-jump-17/",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "added by the second reader"
+    },
+    "loan_middle": {
+     "value": 700000,
+     "unit": "USD, middle SBA 7(a) loan to buy a firm",
+     "year": "fiscal 2025",
+     "how": "average 1.17 million; 500,000 in 2019",
+     "source": "ClauseAudit, counted from SBA's open 7(a) loan table (state of 30 June 2026)",
+     "url": "https://clauseaudit.com/data/sba-acquisition-loan-statistics",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "added by the second reader"
+    }
+   },
+   "raises": [
+    {
+     "what": "Two partners against one searcher (international): bought 77.5 against 69.9 per cent; lost capital 12 against 27 per cent",
+     "size": "+7.6 points to buy",
+     "how_found": "mere going together",
+     "year": "to 2025",
+     "source": "IESE Insight 2026, international search funds (data to 31 December 2025)",
+     "url": "https://www.iese.edu/insight/articles/search-funds-record-expansion/",
+     "read": "2026-12-27",
+     "basis": "study"
+    },
+    {
+     "what": "Loans to buy a going firm are written off less often than like loans for other ends",
+     "size": "0.72 times the odds (0.56 to 0.93)",
+     "how_found": "mere going together, a dozen other features held equal; 3,938 loans",
+     "year": "fiscal 2018",
+     "source": "Hyperresearch, counted from SBA's open 7(a) loan table (state of 30 September 2026)",
+     "url": "https://hyperresearch.ai/guides/sba-7a-loan-default-rates",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "added by the second reader"
+    }
+   ],
+   "takes": [
+    {
+     "value": 10,
+     "unit": "percent of the price that a broker takes (10 to 15) for firms of 100,000 to 1 million USD",
+     "year": 2026,
+     "how": "as a market place for such firms says, not a count; the seller pays; least fees of 10,000 to 15,000 USD weigh more on small sales",
+     "source": "Investors Club, guide to business brokers' fees 2026",
+     "url": "https://investors.club/how-much-do-business-brokers-charge/",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "added by the second reader"
+    }
+   ],
+   "drift": [
+    {
+     "value": 50,
+     "unit": "percent of funds launched 2021 to 2024 that bought a firm (against 58 over all years)",
+     "year": "2021 to 2024",
+     "how": "younger funds have had less time",
+     "source": "Stanford GSB article on the 2026 Search Fund Study (data to 31 December 2025)",
+     "url": "https://www.gsb.stanford.edu/insights/search-funds-keep-offering-proven-path-ownership",
+     "read": "2026-12-27",
+     "basis": "study"
+    },
+    {
+     "value": 16.3,
+     "unit": "percent of all international funds that closed without buying a firm",
+     "year": 2025,
+     "how": "80 of 492",
+     "source": "IESE Insight 2026, international search funds (data to 31 December 2025)",
+     "url": "https://www.iese.edu/insight/articles/search-funds-record-expansion/",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "note": "mended by the second reader: 23 per cent are all funds that have ended in any way, sold or closed (14 in the study before); without buying it is 16.3"
+    },
+    {
+     "value": 73,
+     "unit": "percent of ended searches that bought a firm, international",
+     "year": 2025,
+     "how": "79 in the study before",
+     "source": "IESE Insight 2026, international search funds (data to 31 December 2025)",
+     "url": "https://www.iese.edu/insight/articles/search-funds-record-expansion/",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    },
+    {
+     "value": 7533,
+     "unit": "SBA 7(a) loans for a change of owner",
+     "year": "fiscal 2025",
+     "how": "4,983 in fiscal 2022, so half as many again",
+     "source": "ClauseAudit, counted from SBA's open 7(a) loan table (state of 30 June 2026)",
+     "url": "https://clauseaudit.com/data/sba-acquisition-loan-statistics",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "added by the second reader"
+    },
+    {
+     "value": -7,
+     "unit": "percent change in small firms sold through brokers, third quarter of 2026 against the year before",
+     "year": 2026,
+     "how": "the middle price rose by 17 per cent",
+     "source": "BizBuySell press text on the third quarter of 2026, via Finviz",
+     "url": "https://finviz.com/news/404656/bizbuysell-releases-q3-2026-insight-report",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "added by the second reader"
+    }
+   ],
+   "alike": "Nobody has counted whether a buyer's first firm foretells a second.",
+   "other": [
+    {
+     "value": 15.8,
+     "unit": "percent of owners who had bought their firm",
+     "year": 2007,
+     "how": "77.1 per cent had founded it, 7.3 per cent got it from family or as a gift; owners of all US firms that answered",
+     "source": "Census Bureau news release of 14 June 2011 on the 2007 Survey of Business Owners, via PR Newswire",
+     "url": "https://www.prnewswire.com/news-releases/census-bureau-news-----2007-survey-of-business-owners-characteristics-of-businesses-and-characteristics-of-owners-2007-123829734.html",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "added by the second reader"
+    },
+    {
+     "value": 49,
+     "unit": "percent of buyers of firms under 500,000 USD who buy for the first time",
+     "year": "second quarter of 2026",
+     "how": "asked of 255 brokers, who told of 181 sales of all sizes; 43 per cent of them wanted to buy themselves a job",
+     "source": "IBBA and M&A Source, Market Pulse, second quarter of 2026, summary",
+     "url": "https://www.ibba.org/wp-content/uploads/2026/08/mp-executive-courtesy-q2-2026.pdf",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "added by the second reader"
+    }
+   ],
+   "weak": "Search funds are a small, chosen group (often business-school graduates), and the money at the sale leaves out those who never bought. Stanford's own studies were read only as quoted by Yale and IESE. Yale's survey is of people who sold and chose to answer. For the ordinary buyer of a shop or workshop there are now prices, loans and loans written off, but nobody has counted what such buyers earn or how many give up. Brokers' fees are what a market place says, not a count.",
+   "mended": "mended by the second reader: one number was wrong: 23 per cent are all ended funds, and 16.3 per cent closed without buying. Three \"not found\" were wrong or are now filled: the share of loan money for buying a firm, loans written off, and what the buyer earns and owns. Added: loans for a change of owner, ordinary small firms sold through brokers, prices.",
+   "sources": [
+    {
+     "source": "Stanford GSB article on the 2026 Search Fund Study (data to 31 December 2025)",
+     "url": "https://www.gsb.stanford.edu/insights/search-funds-keep-offering-proven-path-ownership",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "IESE Insight 2026, international search funds (data to 31 December 2025)",
+     "url": "https://www.iese.edu/insight/articles/search-funds-record-expansion/",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Congressional Research Service R41146, SBA 7(a) program",
+     "url": "https://www.everycrsreport.com/reports/R41146.html",
+     "read": "2026-12-27",
+     "licence": "US federal work, public domain"
+    },
+    {
+     "source": "SBA 7(a) loans page",
+     "url": "https://www.sba.gov/funding-programs/loans/7a-loans",
+     "read": "2026-12-27",
+     "licence": "US federal work, public domain"
+    },
+    {
+     "source": "ClauseAudit, counted from SBA's open 7(a) loan table (state of 30 June 2026)",
+     "url": "https://clauseaudit.com/data/sba-acquisition-loan-statistics",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Hyperresearch, counted from SBA's open 7(a) loan table (state of 30 September 2026)",
+     "url": "https://hyperresearch.ai/guides/sba-7a-loan-default-rates",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Yale School of Management, How Are ETA CEOs Really Faring?, 11 August 2026",
+     "url": "https://som.yale.edu/sites/default/files/2026-08/How%20Are%20ETA%20CEOs%20Really%20Faring.pdf",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Yale School of Management, How Are Search Fund Investors Really Faring?, 27 October 2025",
+     "url": "https://som.yale.edu/sites/default/files/2025-10/How%20are%20Search%20Fund%20Investors%20Really%20Faring.pdf",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "BizBuySell press text on the third quarter of 2026, via Finviz",
+     "url": "https://finviz.com/news/404656/bizbuysell-releases-q3-2026-insight-report",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Small Business Trends on the BizBuySell report for the third quarter of 2026",
+     "url": "https://smallbiztrends.com/small-business-sales-fall-7-as-median-sale-prices-jump-17/",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Census Bureau news release of 14 June 2011 on the 2007 Survey of Business Owners, via PR Newswire",
+     "url": "https://www.prnewswire.com/news-releases/census-bureau-news-----2007-survey-of-business-owners-characteristics-of-businesses-and-characteristics-of-owners-2007-123829734.html",
+     "read": "2026-12-27",
+     "licence": "US federal work, public domain"
+    },
+    {
+     "source": "IBBA and M&A Source, Market Pulse, second quarter of 2026, summary",
+     "url": "https://www.ibba.org/wp-content/uploads/2026/08/mp-executive-courtesy-q2-2026.pdf",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    },
+    {
+     "source": "Investors Club, guide to business brokers' fees 2026",
+     "url": "https://investors.club/how-much-do-business-brokers-charge/",
+     "read": "2026-12-27",
+     "licence": "facts and link only, no licence for copying"
+    }
+   ]
+  }
+ ],
+ "thin": [
+  "State-guaranteed loans: loans to buy a firm and those written off are now in, as counted by two others from SBA's open table. The table itself was not downloaded; that needs the owner's yes. A loan written off is not a buyer who failed.",
+  "Search funds: pay, share of the firm and money at the sale are now in. Stanford's own studies are free downloads and were not taken; they were read as quoted by Yale and IESE.",
+  "Own-money firms: no tenths of owners' income for the US. The only tenths found are sales of French one-person firms still selling after five years. Starting money comes from firms of every age still there, not from new ones alone. Months until a living: nobody has counted.",
+  "Venture: one founder's money rests on a study that ends about 2008. The count for 2008 to 2018 is for whole management teams. Carta, NBER, Medium and CB Insights pages refused (403), so Carta's figures come second-hand.",
+  "Venture: nobody has counted all who ask for venture money. The nearest is one fund in Chicago that followed the 8,815 start-ups it saw; it had looked up more than half of these by itself.",
+  "Software by one to three people: nobody has followed makers from start to end. The new count is of one public list where makers show themselves. MicroConf's report is behind a form. Starting money: not found.",
+  "Buying an ordinary small firm: prices and loans are in, but what the buyer earns and how many give up: nobody has counted. Brokers' fees: only what a market place says; BizBuySell refused (403), IBBA's open summary does not name fees.",
+  "Europe: the UK and France are in. Eurostat's page was closed until 4 January. Search funds outside the US are in through IESE.",
+  "Most studies were read as abstracts, through OpenAlex or RePEc. Read as full texts: Gompers, the Federal Reserve report, Jang and Kaplan, Puri and Zarutskie, Robb and Diagne, the IRS tables, both Yale papers. The full text of the tax record study (Bhandari and others) and the IRS article for 2023 were not read."
+ ],
+ "second_reading": {
+  "read": "2026-12-27",
+  "numbers_in_file": 110,
+  "numbers_compared": 110,
+  "value_wrong": 2,
+  "year_group_or_basis_wrong": 34,
+  "numbers_added": 134,
+  "most_easily_misused": "buy-small-firm, the money at the sale (middle 2.25 million USD): it counts only heads who bought a firm and sold it again; about 4 in 10 searchers never buy. Next: the shares of listed software products, which are shares of those still there, not chances.",
+  "note": "Every number was set against its source, not only every third; all 37 sources were opened. Wrong values: 23 per cent for 16.3 (international search funds that closed without buying) and \"18 to 22\" for 21 to 22 (founders after a failure and first-timers). A third value was changed because its group was wrong: pay of employees, 48,508 and not 49,385 USD. The other mends put right who was counted, what the unit means, or what the study says. What was mended says so in its note; what was put in is marked added."
+ }
+}

@@ -1,0 +1,2973 @@
+{
+ "order": "R25",
+ "part": "hired",
+ "read": "2026-12-27",
+ "rows": [
+  {
+   "id": "hired-specialist",
+   "name": "Hired specialist",
+   "what": "Train in software, health or a trade and take a paid job with an employer.",
+   "tries": [
+    {
+     "value": 108503,
+     "unit": "bachelor's degrees in computer and information sciences",
+     "year": 2022,
+     "how": "US degrees conferred 2021-22",
+     "source": "NCES Digest 2023, table 322.10",
+     "url": "https://nces.ed.gov/programs/digest/d23/tables/dt23_322.10.asp",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 192916,
+     "unit": "first-time US-educated candidates for the registered nurse exam",
+     "year": 2025,
+     "how": "all who sat the NCLEX-RN for the first time",
+     "source": "NCSBN, 2025 NCLEX Examination Statistics, table 1",
+     "url": "https://ncsbn.org/public-files/2025_NCLEXExamStats_Final.pdf",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 241849,
+     "unit": "new registered apprentices (all trades)",
+     "year": 2021,
+     "how": "US fiscal year 2021, newest year on the page",
+     "source": "US Department of Labor, Registered Apprenticeship statistics",
+     "url": "https://www.dol.gov/agencies/eta/apprenticeship/about/statistics",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 1185000,
+     "unit": "people aged 20 to 29 who earned a bachelor's degree (any subject)",
+     "year": 2025,
+     "how": "Current Population Survey, table 3; 831,000 of them had a job in December 2025",
+     "source": "BLS College Enrollment and Work Activity of Recent Graduates, 2025 graduates",
+     "url": "https://www.bls.gov/news.release/hsgec.htm",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mended": "mended by the second reader: stood as 1,200,000, the rounded figure in the text of the release; the table gives 1,185 thousand"
+    }
+   ],
+   "reach": [
+    {
+     "mark": "a job in the year of the degree",
+     "after_years": 0.6,
+     "share": 0.701,
+     "population": "all US bachelor's degree earners of 2025 aged 20 to 29, any subject",
+     "how": "employed in December 2025; unemployment rate 13.8%. Survey collected in December, not October",
+     "year": 2025,
+     "unit": "share",
+     "source": "BLS College Enrollment and Work Activity of Recent Graduates, 2025 graduates",
+     "url": "https://www.bls.gov/news.release/hsgec.htm",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "mark": "a job that asks for a degree",
+     "after_years": null,
+     "share": 0.75,
+     "population": "US computer science graduates aged 22 to 27 who work or look for work and are not at school",
+     "how": "7.0 percent had no work; of those in work 19.1 percent sat in a job that needs no degree. If the page means 19.1 percent of all these graduates, the share is 0.74. All who hold the degree are counted, whatever trade they work in",
+     "year": 2024,
+     "unit": "share",
+     "source": "Federal Reserve Bank of New York, The Labor Market for Recent College Graduates, outcomes by major in 2024 (release of 4 February 2026)",
+     "url": "https://www.newyorkfed.org/research/college-labor-market#--:explore:outcomes-by-major",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "added": "second reader"
+    },
+    {
+     "mark": "a job that asks for a degree",
+     "after_years": null,
+     "share": 0.85,
+     "population": "US nursing graduates aged 22 to 27 who work or look for work and are not at school",
+     "how": "2.1 percent had no work; of those in work 12.8 percent sat in a job that needs no degree",
+     "year": 2024,
+     "unit": "share",
+     "source": "Federal Reserve Bank of New York, The Labor Market for Recent College Graduates, outcomes by major in 2024 (release of 4 February 2026)",
+     "url": "https://www.newyorkfed.org/research/college-labor-market#--:explore:outcomes-by-major",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "added": "second reader"
+    },
+    {
+     "mark": "a job that asks for a degree",
+     "after_years": null,
+     "share": 0.58,
+     "population": "US graduates of all subjects aged 22 to 27 who work or look for work and are not at school, for comparison",
+     "how": "4.2 percent had no work; of those in work 39.4 percent sat in a job that needs no degree. If the page means 39.4 percent of all these graduates, the share is 0.56",
+     "year": 2024,
+     "unit": "share",
+     "source": "Federal Reserve Bank of New York, The Labor Market for Recent College Graduates, outcomes by major in 2024 (release of 4 February 2026)",
+     "url": "https://www.newyorkfed.org/research/college-labor-market#--:explore:outcomes-by-major",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "added": "second reader"
+    },
+    {
+     "mark": "licence: pass the nurse exam at the first try",
+     "after_years": 0,
+     "share": 0.867,
+     "population": "first-time US-educated NCLEX-RN candidates",
+     "how": "167,272 of 192,916. Those who left nursing school before the exam are not counted",
+     "year": 2025,
+     "unit": "share",
+     "source": "NCSBN, 2025 NCLEX Examination Statistics, table 1",
+     "url": "https://ncsbn.org/public-files/2025_NCLEXExamStats_Final.pdf",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "mark": "finish a registered apprenticeship",
+     "after_years": 6,
+     "share": 0.468,
+     "population": "all who began a registered apprenticeship in the US in 2017 (about 167,000), all trades; military and federal prison schemes left out",
+     "how": "about 78,000 finished within six years. Counted by Social Finance, a private body, from the Labor Department's register. The rough ratio that stood here before gave the same 47 percent",
+     "year": 2023,
+     "unit": "share",
+     "source": "Social Finance, 7 November 2025, from the Labor Department's apprenticeship register (RAPIDS)",
+     "url": "https://socialfinance.org/insight/reaching-one-million-active-apprentices-starts-with-retention-and-investments-in-the-right-supports/",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "mended": "mended by the second reader: stood as 0.47 after five years, an estimate that set the finishers of 2021 against the starters of 2016, two different groups; now one year's starters are followed"
+    },
+    {
+     "mark": "82460 dollars a year",
+     "after_years": null,
+     "share": 0.9,
+     "population": "employed software developers, May 2025",
+     "how": "10th percentile. share of employed software developers paid at least this, read off the BLS percentiles; a bound, not a count of those who began. Only those holding the job on the survey date; those who gave up or never got in are left out.",
+     "year": 2025,
+     "unit": "share",
+     "source": "BLS Occupational Outlook Handbook, software developers",
+     "url": "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "ladder": "software developers"
+    },
+    {
+     "mark": "135980 dollars a year",
+     "after_years": null,
+     "share": 0.5,
+     "population": "employed software developers, May 2025",
+     "how": "median. Only those holding the job on the survey date; those who gave up or never got in are left out.",
+     "year": 2025,
+     "unit": "share",
+     "source": "BLS Occupational Outlook Handbook, software developers",
+     "url": "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "ladder": "software developers"
+    },
+    {
+     "mark": "214670 dollars a year",
+     "after_years": null,
+     "share": 0.1,
+     "population": "employed software developers, May 2025",
+     "how": "90th percentile. Only those holding the job on the survey date; those who gave up or never got in are left out.",
+     "year": 2025,
+     "unit": "share",
+     "source": "BLS Occupational Outlook Handbook, software developers",
+     "url": "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "ladder": "software developers"
+    },
+    {
+     "mark": "68940 dollars a year",
+     "after_years": null,
+     "share": 0.9,
+     "population": "employed registered nurses, May 2025",
+     "how": "10th percentile. share of employed registered nurses paid at least this, read off the BLS percentiles; a bound, not a count of those who began. Only those holding the job on the survey date; those who gave up or never got in are left out.",
+     "year": 2025,
+     "unit": "share",
+     "source": "BLS Occupational Outlook Handbook, registered nurses",
+     "url": "https://www.bls.gov/ooh/healthcare/registered-nurses.htm",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "ladder": "registered nurses"
+    },
+    {
+     "mark": "97550 dollars a year",
+     "after_years": null,
+     "share": 0.5,
+     "population": "employed registered nurses, May 2025",
+     "how": "median. Only those holding the job on the survey date; those who gave up or never got in are left out.",
+     "year": 2025,
+     "unit": "share",
+     "source": "BLS Occupational Outlook Handbook, registered nurses",
+     "url": "https://www.bls.gov/ooh/healthcare/registered-nurses.htm",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "ladder": "registered nurses"
+    },
+    {
+     "mark": "137470 dollars a year",
+     "after_years": null,
+     "share": 0.1,
+     "population": "employed registered nurses, May 2025",
+     "how": "90th percentile. Only those holding the job on the survey date; those who gave up or never got in are left out.",
+     "year": 2025,
+     "unit": "share",
+     "source": "BLS Occupational Outlook Handbook, registered nurses",
+     "url": "https://www.bls.gov/ooh/healthcare/registered-nurses.htm",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "ladder": "registered nurses"
+    },
+    {
+     "mark": "42640 dollars a year",
+     "after_years": null,
+     "share": 0.9,
+     "population": "employed electricians, May 2025",
+     "how": "10th percentile. share of employed electricians paid at least this, read off the BLS percentiles; a bound, not a count of those who began. Only those holding the job on the survey date; those who gave up or never got in are left out.",
+     "year": 2025,
+     "unit": "share",
+     "source": "BLS Occupational Outlook Handbook, electricians",
+     "url": "https://www.bls.gov/ooh/construction-and-extraction/electricians.htm",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "ladder": "electricians"
+    },
+    {
+     "mark": "63190 dollars a year",
+     "after_years": null,
+     "share": 0.5,
+     "population": "employed electricians, May 2025",
+     "how": "median. Only those holding the job on the survey date; those who gave up or never got in are left out.",
+     "year": 2025,
+     "unit": "share",
+     "source": "BLS Occupational Outlook Handbook, electricians",
+     "url": "https://www.bls.gov/ooh/construction-and-extraction/electricians.htm",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "ladder": "electricians"
+    },
+    {
+     "mark": "108510 dollars a year",
+     "after_years": null,
+     "share": 0.1,
+     "population": "employed electricians, May 2025",
+     "how": "90th percentile. Only those holding the job on the survey date; those who gave up or never got in are left out.",
+     "year": 2025,
+     "unit": "share",
+     "source": "BLS Occupational Outlook Handbook, electricians",
+     "url": "https://www.bls.gov/ooh/construction-and-extraction/electricians.htm",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "ladder": "electricians"
+    },
+    {
+     "mark": "back in work after losing a job held 3 years or more",
+     "after_years": null,
+     "share": 0.661,
+     "population": "3.3 million long-tenured displaced workers, all trades, lost 2023-2025",
+     "how": "employed in January 2026, between one month and three years after the loss",
+     "year": 2026,
+     "unit": "share",
+     "source": "BLS Worker Displacement news release, 2026",
+     "url": "https://www.bls.gov/news.release/archives/disp_08272026.htm",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "mark": "a million a year",
+     "after_years": null,
+     "share": null,
+     "population": "hired specialists",
+     "how": "nobody has counted in these sources; OEWS publishes no such mark",
+     "year": 2025,
+     "unit": "share",
+     "source": "BLS Occupational Outlook Handbook, software developers",
+     "url": "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
+     "read": "2026-12-27",
+     "basis": "estimate"
+    }
+   ],
+   "spread": [
+    {
+     "who": "software developers in jobs",
+     "year": 2025,
+     "unit": "dollars a year",
+     "p10": 82460,
+     "p50": 135980,
+     "p90": 214670,
+     "p99": null,
+     "how": "OEWS wage percentiles, excludes self-employed; Only those holding the job on the survey date; those who gave up or never got in are left out.",
+     "source": "BLS Occupational Outlook Handbook, software developers",
+     "url": "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "who": "registered nurses in jobs",
+     "year": 2025,
+     "unit": "dollars a year",
+     "p10": 68940,
+     "p50": 97550,
+     "p90": 137470,
+     "p99": null,
+     "how": "OEWS wage percentiles; Only those holding the job on the survey date; those who gave up or never got in are left out.",
+     "source": "BLS Occupational Outlook Handbook, registered nurses",
+     "url": "https://www.bls.gov/ooh/healthcare/registered-nurses.htm",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "who": "electricians in jobs",
+     "year": 2025,
+     "unit": "dollars a year",
+     "p10": 42640,
+     "p50": 63190,
+     "p90": 108510,
+     "p99": null,
+     "how": "OEWS wage percentiles; Only those holding the job on the survey date; those who gave up or never got in are left out.",
+     "source": "BLS Occupational Outlook Handbook, electricians",
+     "url": "https://www.bls.gov/ooh/construction-and-extraction/electricians.htm",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "who": "plumbers, pipefitters and steamfitters in jobs",
+     "year": 2025,
+     "unit": "dollars a year",
+     "p10": 44150,
+     "p50": 63800,
+     "p90": 108420,
+     "p99": null,
+     "how": "OEWS wage percentiles; Only those holding the job on the survey date; those who gave up or never got in are left out.",
+     "source": "BLS Occupational Outlook Handbook, plumbers, pipefitters and steamfitters",
+     "url": "https://www.bls.gov/ooh/construction-and-extraction/plumbers-pipefitters-and-steamfitters.htm",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "who": "computer science graduates aged 22 to 27 in full-time work, bachelor's degree only",
+     "year": 2024,
+     "unit": "dollars a year",
+     "p10": null,
+     "p50": 87000,
+     "p90": null,
+     "p99": null,
+     "how": "middle wage only. Computer engineering 90,000, nursing 70,000, all subjects 58,000. At 35 to 45: computer science 120,000, nursing 87,000, all subjects 87,000. Those without full-time work are left out",
+     "source": "Federal Reserve Bank of New York, The Labor Market for Recent College Graduates, outcomes by major in 2024 (release of 4 February 2026)",
+     "url": "https://www.newyorkfed.org/research/college-labor-market#--:explore:outcomes-by-major",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "added": "second reader"
+    },
+    {
+     "who": "those who finished a registered apprenticeship, in the first year after (more than half of those who begin never finish)",
+     "year": 2023,
+     "unit": "dollars a year",
+     "p10": null,
+     "p50": null,
+     "p90": null,
+     "p99": null,
+     "how": "average only, about 80,000; finished between April 2022 and March 2023",
+     "source": "US Government Accountability Office, GAO-25-107040 (a Labor Department figure)",
+     "url": "https://www.gao.gov/products/gao-25-107040",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "mean": 80000,
+     "added": "second reader"
+    }
+   ],
+   "first_money": {
+    "middle": null,
+    "slowest_tenth": null,
+    "note": "Months to the first pay are not counted in these sources. Of 2025 bachelor's earners 70.1% had a job by December."
+   },
+   "needs": {
+    "money": null,
+    "money_note": "Tuition not collected.",
+    "time": [
+     "bachelor's degree for software developers (BLS); associate's or bachelor's for nurses",
+     "4 or 5 year apprenticeship for most electricians"
+    ],
+    "source": "BLS Occupational Outlook Handbook, electricians",
+    "url": "https://www.bls.gov/ooh/construction-and-extraction/electricians.htm",
+    "read": "2026-12-27"
+   },
+   "raises": [
+    {
+     "value": "12 to 34",
+     "unit": "percent higher earnings",
+     "year": 2022,
+     "how": "randomised trials of sector training programmes in the US for low-wage adults; those in the trials had applied and been screened. Tried more widely, most of it was gone: see the next row",
+     "source": "Katz, Roth, Hendra, Schaberg, Journal of Labor Economics (abstract)",
+     "url": "https://ideas.repec.org/a/ucp/jlabec/doi10.1086-717932.html",
+     "read": "2026-12-27",
+     "basis": "study",
+     "what": "sector-focused job training",
+     "strength": "trial with chance",
+     "mended": "mended by the second reader: the wider trials that mostly failed were not named; they stand in the next row"
+    },
+    {
+     "value": "1 of 10",
+     "unit": "training programmes that still raised earnings after six years",
+     "year": 2022,
+     "how": "ten US programmes, each set against a control group; only Year Up still paid. One of them trained for health jobs in 23 places: 37 against 32 percent worked in a health job, but both groups earned about 6,000 dollars a quarter. The pages read speak of an experiment with a control group and do not say in words that lots were drawn; three tries for a page that does failed",
+     "source": "Abt Global, Impacts of 10 PACE and HPOG 1.0 Occupational Training Programs, 1 December 2022",
+     "url": "https://www.abtglobal.com/insights/publications/report/impacts-of-10-pace-and-hpog-10-occupational-training-programs",
+     "read": "2026-12-27",
+     "basis": "study",
+     "what": "job training of this kind, tried more widely",
+     "strength": "trial with chance",
+     "source2": "https://www.abtglobal.com/insights/publications/report/health-profession-opportunity-grants-hpog-10-impact-study-six-year",
+     "added": "second reader"
+    },
+    {
+     "value": "large differences",
+     "unit": "earnings payoff by field of study",
+     "year": 2016,
+     "how": "Norway admission cut-offs; field mattered much more than how selective the school was. No single number in the abstract",
+     "source": "Kirkeboen, Leuven, Mogstad, QJE 2016 (abstract)",
+     "url": "https://ideas.repec.org/a/oup/qjecon/v131y2016i3p1057-1111..html",
+     "read": "2026-12-27",
+     "basis": "study",
+     "what": "choice of field",
+     "strength": "break in the rules"
+    }
+   ],
+   "takes": "The employer keeps the margin; no counted share.",
+   "drift": [
+    {
+     "value": 127260,
+     "unit": "dollars, median software developer wage",
+     "year": 2022,
+     "how": "then 135,980 in May 2025: up 6.9% in money of the day, but down 2.8% after prices, which rose 10.0%. The survey pools three years and BLS warns against reading it as a series",
+     "source": "BLS OEWS May 2022, 15-1252",
+     "url": "https://www.bls.gov/oes/2022/may/oes151252.htm",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "source2": "https://www.bls.gov/regions/mid-atlantic/data/consumerpriceindexhistorical_us_table.htm",
+     "mended": "mended by the second reader: the change after prices was missing (US consumer price index 292.296 in May 2022, 321.465 in May 2025)"
+    },
+    {
+     "value": 71280,
+     "unit": "dollars, 10th percentile software developer wage",
+     "year": 2022,
+     "how": "then 82,460 in May 2025: up 15.7% in money of the day, 5.2% after prices",
+     "source": "BLS OEWS May 2022, 15-1252",
+     "url": "https://www.bls.gov/oes/2022/may/oes151252.htm",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "source2": "https://www.bls.gov/regions/mid-atlantic/data/consumerpriceindexhistorical_us_table.htm",
+     "mended": "mended by the second reader: the change after prices was missing (US consumer price index 292.296 in May 2022, 321.465 in May 2025)"
+    },
+    {
+     "value": 81220,
+     "unit": "dollars, median registered nurse wage",
+     "year": 2022,
+     "how": "then 97,550 in May 2025: up 20.1% in money of the day, 9.2% after prices",
+     "source": "BLS OEWS May 2022, 29-1141",
+     "url": "https://www.bls.gov/oes/2022/may/oes291141.htm",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "source2": "https://www.bls.gov/regions/mid-atlantic/data/consumerpriceindexhistorical_us_table.htm",
+     "mended": "mended by the second reader: the change after prices was missing (US consumer price index 292.296 in May 2022, 321.465 in May 2025)"
+    },
+    {
+     "value": 60240,
+     "unit": "dollars, median electrician wage",
+     "year": 2022,
+     "how": "then 63,190 in May 2025: up 4.9% in money of the day, but down 4.6% after prices",
+     "source": "BLS OEWS May 2022, 47-2111",
+     "url": "https://www.bls.gov/oes/2022/may/oes472111.htm",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "source2": "https://www.bls.gov/regions/mid-atlantic/data/consumerpriceindexhistorical_us_table.htm",
+     "mended": "mended by the second reader: the change after prices was missing (US consumer price index 292.296 in May 2022, 321.465 in May 2025)"
+    },
+    {
+     "value": 19,
+     "unit": "percent below expected employment, ages 22-25 in occupations most exposed to AI",
+     "year": 2026,
+     "how": "relative to less exposed peers, US payroll data; experienced workers show no such gap. The authors call it early and descriptive, not proof of a cause. The gap is smaller when schooling is held equal, it began partly before the tools came, and it is larger in this sample than in national surveys",
+     "source": "Stanford Digital Economy Lab, Canaries in the Coal Mine, revised 12 August 2026",
+     "url": "https://digitaleconomy.stanford.edu/publications/canaries-in-the-coal-mine/",
+     "read": "2026-12-27",
+     "basis": "study",
+     "mended": "mended by the second reader: the authors' own warnings were missing"
+    },
+    {
+     "value": 81,
+     "unit": "thousand job openings, information industry",
+     "year": 2026,
+     "how": "October 2026, preliminary; 117 thousand in October 2025",
+     "source": "BLS JOLTS table 1, October 2026",
+     "url": "https://www.bls.gov/news.release/jolts.t01.htm",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 1534,
+     "unit": "thousand job openings, health care and social assistance",
+     "year": 2026,
+     "how": "October 2026, preliminary; 1,349 thousand a year before",
+     "source": "BLS JOLTS table 1, October 2026",
+     "url": "https://www.bls.gov/news.release/jolts.t01.htm",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 259,
+     "unit": "thousand job openings, construction",
+     "year": 2026,
+     "how": "October 2026, preliminary; 196 thousand a year before",
+     "source": "BLS JOLTS table 1, October 2026",
+     "url": "https://www.bls.gov/news.release/jolts.t01.htm",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": -7,
+     "unit": "percent projected change in computer programmer jobs",
+     "year": 2025,
+     "how": "BLS projection 2025-35; software developers are projected to grow by 174,700 jobs",
+     "source": "BLS Occupational Outlook Handbook, computer programmers",
+     "url": "https://www.bls.gov/ooh/computer-and-information-technology/computer-programmers.htm",
+     "read": "2026-12-27",
+     "basis": "estimate",
+     "source2": "https://www.bls.gov/ooh/most-new-jobs.htm",
+     "mended": "mended by the second reader: the page that prints the 174,700 was added"
+    },
+    {
+     "value": 106100,
+     "unit": "openings a year for software developers, testers",
+     "year": 2025,
+     "how": "BLS projection 2025-35, includes replacing leavers",
+     "source": "BLS Occupational Outlook Handbook, software developers",
+     "url": "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
+     "read": "2026-12-27",
+     "basis": "estimate"
+    },
+    {
+     "value": 180800,
+     "unit": "openings a year for registered nurses",
+     "year": 2025,
+     "how": "BLS projection 2025-35",
+     "source": "BLS Occupational Outlook Handbook, registered nurses",
+     "url": "https://www.bls.gov/ooh/healthcare/registered-nurses.htm",
+     "read": "2026-12-27",
+     "basis": "estimate"
+    },
+    {
+     "value": 72700,
+     "unit": "openings a year for electricians",
+     "year": 2025,
+     "how": "BLS projection 2025-35",
+     "source": "BLS Occupational Outlook Handbook, electricians",
+     "url": "https://www.bls.gov/ooh/construction-and-extraction/electricians.htm",
+     "read": "2026-12-27",
+     "basis": "estimate"
+    },
+    {
+     "value": 70,
+     "unit": "percent of long-tenured displaced workers back in work",
+     "year": 2020,
+     "how": "January 2020",
+     "source": "BLS Worker Displacement news release, 2022",
+     "url": "https://www.bls.gov/news.release/archives/disp_08262022.htm",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 65.2,
+     "unit": "percent back in work",
+     "year": 2022,
+     "how": "January 2022",
+     "source": "BLS Worker Displacement news release, 2024",
+     "url": "https://www.bls.gov/news.release/archives/disp_08292024.htm",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 65.7,
+     "unit": "percent back in work",
+     "year": 2024,
+     "how": "January 2024",
+     "source": "BLS Worker Displacement news release, 2024",
+     "url": "https://www.bls.gov/news.release/archives/disp_08292024.htm",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 66.1,
+     "unit": "percent back in work",
+     "year": 2026,
+     "how": "January 2026",
+     "source": "BLS Worker Displacement news release, 2026",
+     "url": "https://www.bls.gov/news.release/archives/disp_08272026.htm",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 63,
+     "unit": "percent of re-employed full-time who earned as much as before or more",
+     "year": 2022,
+     "how": "January 2022",
+     "source": "BLS Worker Displacement news release, 2022",
+     "url": "https://www.bls.gov/news.release/archives/disp_08262022.htm",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 62,
+     "unit": "percent earning as much or more",
+     "year": 2024,
+     "how": "January 2024",
+     "source": "BLS Worker Displacement news release, 2024",
+     "url": "https://www.bls.gov/news.release/archives/disp_08292024.htm",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 49,
+     "unit": "percent earning as much or more",
+     "year": 2026,
+     "how": "January 2026",
+     "source": "BLS Worker Displacement news release, 2026",
+     "url": "https://www.bls.gov/news.release/archives/disp_08272026.htm",
+     "read": "2026-12-27",
+     "basis": "measured"
+    }
+   ],
+   "alike": "Mended by the second reader. A poor start lingers: people who left college in a recession earned less for ten years (Oreopoulos, von Wachter, Heisz 2012, abstract, which gives no size). How well one person's first pay foretells the next was not counted in the sources read.",
+   "weak": [
+    "Percentiles describe those who hold the job, not all who trained for it.",
+    "Computer science graduates are now read at the New York Fed (2024). It tells who has work and whether the job asks for a degree, not whether it is a software job.",
+    "The apprenticeship count is of one year's starters (2017), made by a private body from the official register. The Labor Department's own page on completion refused the reader.",
+    "The newest count of computer science degrees that could be opened is for 2021-22.",
+    "The wage survey pools three years and is not made for comparing years; BLS says so itself."
+   ],
+   "mended": "mended by the second reader: all 19 sources were opened and the wages, exam, displacement and vacancy figures stood. The apprenticeship share now follows one year's starters. Graduates by subject, which the first reader could not open, were read and added. The famous training gains now stand beside the wider trials, where 9 of 10 programmes no longer raised pay after six years. Wage changes are now given after prices: the middle developer wage fell 2.8 percent from 2022 to 2025.",
+   "sources": [
+    {
+     "source": "BLS Occupational Outlook Handbook, software developers",
+     "url": "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "BLS Occupational Outlook Handbook, registered nurses",
+     "url": "https://www.bls.gov/ooh/healthcare/registered-nurses.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "BLS Occupational Outlook Handbook, electricians",
+     "url": "https://www.bls.gov/ooh/construction-and-extraction/electricians.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "BLS Occupational Outlook Handbook, plumbers, pipefitters and steamfitters",
+     "url": "https://www.bls.gov/ooh/construction-and-extraction/plumbers-pipefitters-and-steamfitters.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "BLS Occupational Outlook Handbook, computer programmers",
+     "url": "https://www.bls.gov/ooh/computer-and-information-technology/computer-programmers.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "BLS OEWS May 2022, 15-1252",
+     "url": "https://www.bls.gov/oes/2022/may/oes151252.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "BLS OEWS May 2022, 29-1141",
+     "url": "https://www.bls.gov/oes/2022/may/oes291141.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "BLS OEWS May 2022, 47-2111",
+     "url": "https://www.bls.gov/oes/2022/may/oes472111.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "BLS Worker Displacement news release, 2022",
+     "url": "https://www.bls.gov/news.release/archives/disp_08262022.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "BLS Worker Displacement news release, 2024",
+     "url": "https://www.bls.gov/news.release/archives/disp_08292024.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "BLS Worker Displacement news release, 2026",
+     "url": "https://www.bls.gov/news.release/archives/disp_08272026.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "BLS JOLTS table 1, October 2026",
+     "url": "https://www.bls.gov/news.release/jolts.t01.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "BLS College Enrollment and Work Activity of Recent Graduates, 2025 graduates",
+     "url": "https://www.bls.gov/news.release/hsgec.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "NCSBN, 2025 NCLEX Examination Statistics, table 1",
+     "url": "https://ncsbn.org/public-files/2025_NCLEXExamStats_Final.pdf",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "US Department of Labor, Registered Apprenticeship statistics",
+     "url": "https://www.dol.gov/agencies/eta/apprenticeship/about/statistics",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "NCES Digest 2023, table 322.10",
+     "url": "https://nces.ed.gov/programs/digest/d23/tables/dt23_322.10.asp",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Stanford Digital Economy Lab, Canaries in the Coal Mine, revised 12 August 2026",
+     "url": "https://digitaleconomy.stanford.edu/publications/canaries-in-the-coal-mine/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Katz, Roth, Hendra, Schaberg, Journal of Labor Economics (abstract)",
+     "url": "https://ideas.repec.org/a/ucp/jlabec/doi10.1086-717932.html",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Kirkeboen, Leuven, Mogstad, QJE 2016 (abstract)",
+     "url": "https://ideas.repec.org/a/oup/qjecon/v131y2016i3p1057-1111..html",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Federal Reserve Bank of New York, The Labor Market for Recent College Graduates, outcomes by major in 2024 (release of 4 February 2026)",
+     "url": "https://www.newyorkfed.org/research/college-labor-market#--:explore:outcomes-by-major",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Social Finance, 7 November 2025, from the Labor Department's apprenticeship register (RAPIDS)",
+     "url": "https://socialfinance.org/insight/reaching-one-million-active-apprentices-starts-with-retention-and-investments-in-the-right-supports/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "US Government Accountability Office, GAO-25-107040 (a Labor Department figure)",
+     "url": "https://www.gao.gov/products/gao-25-107040",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Abt Global, Impacts of 10 PACE and HPOG 1.0 Occupational Training Programs, 1 December 2022",
+     "url": "https://www.abtglobal.com/insights/publications/report/impacts-of-10-pace-and-hpog-10-occupational-training-programs",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Abt Global, HPOG 1.0 Impact Study, six-year report, 31 March 2022",
+     "url": "https://www.abtglobal.com/insights/publications/report/health-profession-opportunity-grants-hpog-10-impact-study-six-year",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "BLS, Consumer Price Index, US city average, all items, historical table",
+     "url": "https://www.bls.gov/regions/mid-atlantic/data/consumerpriceindexhistorical_us_table.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "BLS Occupational Outlook Handbook, most new jobs",
+     "url": "https://www.bls.gov/ooh/most-new-jobs.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "BLS OEWS, questions and answers (on comparing years)",
+     "url": "https://www.bls.gov/oes/oes_ques.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Oreopoulos, von Wachter, Heisz, American Economic Journal: Applied Economics 2012 (abstract)",
+     "url": "https://www.aeaweb.org/articles?id=10.1257/app.4.1.1",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "specialist-for-hire",
+   "name": "Specialist for hire",
+   "what": "Sell your own skilled work by the job or the day, without a lasting employer.",
+   "tries": [
+    {
+     "value": 11900000,
+     "unit": "people who were independent contractors on their main job",
+     "year": 2023,
+     "how": "a stock, not starters; BLS household survey",
+     "source": "BLS Contingent and Alternative Employment Arrangements, July 2023",
+     "url": "https://www.bls.gov/news.release/conemp.nr0.htm",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 72900000,
+     "unit": "Americans who earned any independent income",
+     "year": 2025,
+     "how": "online survey by a firm that sells to independents; counts side work",
+     "source": "MBO Partners, State of Independence 2025 (a seller of services to independents)",
+     "url": "https://www.mbopartners.com/state-of-independence/2025-report/",
+     "read": "2026-12-27",
+     "basis": "reported"
+    },
+    {
+     "value": 503214,
+     "unit": "new firms without staff in professional, scientific and technical work, European Union",
+     "year": 2024,
+     "how": "firms born in the year with no employee; 492,997 in 2022. In the same year 442,128 closed (provisional) and 4,088,982 were at work. Software work is counted apart: 115,323 new ones. Some countries leave out the very small",
+     "source": "Eurostat, dataset bd_size, EU27, professional firms with no employees: births, deaths, number (data API, updated 23 October 2026)",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bd_size?format=JSON&geo=EU27_2020&nace_r2=M&sizeclas=0&indic_sbs=ENT_BRTH_NR&indic_sbs=ENT_NR&indic_sbs=ENT_DTH_NR",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mended": "mended by the second reader: stood as 'nobody has counted'; Eurostat counts them from the registers"
+    },
+    {
+     "value": 748088,
+     "unit": "applications for a tax number by would-be firms in professional services, United States",
+     "year": 2025,
+     "how": "sum of 12 months, seasonally adjusted; 458,909 in 2019, 611,376 in 2022. Applications, not firms. A person who works alone in their own name can often do without such a number, so freelancers are undercounted",
+     "source": "Census Business Formation Statistics, professional services, applications, monthly, via FRED (BABANAICS54SAUS)",
+     "url": "https://fred.stlouisfed.org/data/BABANAICS54SAUS",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "added": "second reader"
+    }
+   ],
+   "reach": [
+    {
+     "mark": "100,000 dollars a year",
+     "after_years": null,
+     "share": 0.077,
+     "population": "all who say they earned anything from independent work in the year and still do it; half of them only now and then",
+     "how": "derived: 5.6 million of 72.9 million. Only 27.6 million did it full-time, which here begins at 15 hours a week; 7.9 million part-time, 37.4 million now and then. If all the 5.6 million were full-time they would be 20 percent of those, at most. Survivors only. In 2026 it was almost 6 of 74.9 million, 8 percent",
+     "year": 2025,
+     "unit": "share",
+     "source": "MBO Partners, State of Independence 2025 (a seller of services to independents)",
+     "url": "https://www.mbopartners.com/state-of-independence/2025-report/",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "source2": "https://www.staffingindustry.com/news/global-daily-news/number-of-independent-workers-rises-again-mbo-partners",
+     "mended": "mended by the second reader: who was counted was not said: half of them do it only now and then"
+    },
+    {
+     "mark": "5,000 dollars of receipts a year",
+     "after_years": null,
+     "share": 0.774,
+     "population": "US firms without staff in professional, scientific and technical work that took in 1,000 dollars or more (4,233,838)",
+     "how": "tax records: receipts before costs, not income. Side work is included, so many never meant to live from it. Those who gave up or took in less than 1,000 dollars are missing. Computer services alone (334,886 firms): 0.785",
+     "year": 2024,
+     "unit": "share",
+     "source": "US Census Bureau, Nonemployer Statistics 2024, NAICS 54 and 5415 (data.census.gov, table NS00NONEMP)",
+     "url": "https://data.census.gov/table/NONEMP2024.NS00NONEMP?q=NS00NONEMP&codeset=naics~54:5415",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "ladder": "nes54",
+     "added": "second reader"
+    },
+    {
+     "mark": "50,000 dollars of receipts a year",
+     "after_years": null,
+     "share": 0.263,
+     "population": "US firms without staff in professional, scientific and technical work that took in 1,000 dollars or more (4,233,838)",
+     "how": "same count; computer services alone 0.290",
+     "year": 2024,
+     "unit": "share",
+     "source": "US Census Bureau, Nonemployer Statistics 2024, NAICS 54 and 5415 (data.census.gov, table NS00NONEMP)",
+     "url": "https://data.census.gov/table/NONEMP2024.NS00NONEMP?q=NS00NONEMP&codeset=naics~54:5415",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "ladder": "nes54",
+     "added": "second reader"
+    },
+    {
+     "mark": "100,000 dollars of receipts a year",
+     "after_years": null,
+     "share": 0.14,
+     "population": "US firms without staff in professional, scientific and technical work that took in 1,000 dollars or more (4,233,838)",
+     "how": "same count, 594,122 firms; computer services alone 0.162",
+     "year": 2024,
+     "unit": "share",
+     "source": "US Census Bureau, Nonemployer Statistics 2024, NAICS 54 and 5415 (data.census.gov, table NS00NONEMP)",
+     "url": "https://data.census.gov/table/NONEMP2024.NS00NONEMP?q=NS00NONEMP&codeset=naics~54:5415",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "ladder": "nes54",
+     "added": "second reader"
+    },
+    {
+     "mark": "a million dollars of receipts a year",
+     "after_years": null,
+     "share": 0.005,
+     "population": "US firms without staff in professional, scientific and technical work that took in 1,000 dollars or more (4,233,838)",
+     "how": "same count, 21,175 firms; computer services alone 0.0054. A floor: firms above a size limit are taken for firms with staff and left out. Receipts before costs, by people who hire nobody",
+     "year": 2024,
+     "unit": "share",
+     "source": "US Census Bureau, Nonemployer Statistics 2024, NAICS 54 and 5415 (data.census.gov, table NS00NONEMP)",
+     "url": "https://data.census.gov/table/NONEMP2024.NS00NONEMP?q=NS00NONEMP&codeset=naics~54:5415",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "ladder": "nes54",
+     "mended": "mended by the second reader: stood as 'nobody has counted'; the Census counts it"
+    },
+    {
+     "mark": "first paying customer",
+     "after_years": null,
+     "share": null,
+     "population": "people who try to freelance",
+     "how": "nobody has counted",
+     "year": 2025,
+     "unit": "share",
+     "source": "Upwork Inc., Form 10-K for 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/1627475/000162747526000012/upwk-20251231.htm",
+     "read": "2026-12-27",
+     "basis": "estimate"
+    },
+    {
+     "mark": "still at work",
+     "after_years": 1,
+     "share": 0.811,
+     "population": "all firms without staff born in the EU in 2021 in professional, scientific and technical work (490,019)",
+     "how": "registers of 27 countries. A firm counts as alive while it has sales, staff or investment, and it stays in the count if it later hires. Those born in 2023: 0.799. Software work alone: 0.835",
+     "year": 2022,
+     "unit": "share",
+     "source": "Eurostat, dataset bd_size, EU27, professional firms with no employees: survival (data API, updated 23 October 2026)",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bd_size?format=JSON&geo=EU27_2020&nace_r2=M&sizeclas=0&indic_sbs=ENT_SRVLR_BRTH_PC",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "ladder": "eu-alone-2021",
+     "added": "second reader"
+    },
+    {
+     "mark": "still at work",
+     "after_years": 2,
+     "share": 0.66,
+     "population": "all firms without staff born in the EU in 2021 in professional, scientific and technical work (490,019)",
+     "how": "same count, 2023. Software work alone: 0.690",
+     "year": 2023,
+     "unit": "share",
+     "source": "Eurostat, dataset bd_size, EU27, professional firms with no employees: survival (data API, updated 23 October 2026)",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bd_size?format=JSON&geo=EU27_2020&nace_r2=M&sizeclas=0&indic_sbs=ENT_SRVLR_BRTH_PC",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "ladder": "eu-alone-2021",
+     "added": "second reader"
+    },
+    {
+     "mark": "still at work",
+     "after_years": 3,
+     "share": 0.571,
+     "population": "all firms without staff born in the EU in 2021 in professional, scientific and technical work (490,019)",
+     "how": "same count, 2024. Software work alone: 0.602. From 0.45 in France and 0.49 in Germany to 0.60 in Italy and 0.80 in the Netherlands, which may be the registers as much as the people",
+     "year": 2024,
+     "unit": "share",
+     "source": "Eurostat, dataset bd_size, EU27, professional firms with no employees: survival (data API, updated 23 October 2026)",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bd_size?format=JSON&geo=EU27_2020&nace_r2=M&sizeclas=0&indic_sbs=ENT_SRVLR_BRTH_PC",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "ladder": "eu-alone-2021",
+     "source2": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bd_size?format=JSON&nace_r2=M&sizeclas=0&indic_sbs=ENT_SRVLR_BRTH_PC&age=Y5&age=Y1&age=Y3&time=2024&geo=DE&geo=FR&geo=NL&geo=IT&geo=ES&geo=PL&geo=SE&geo=EU27_2020",
+     "added": "second reader"
+    },
+    {
+     "mark": "still at work",
+     "after_years": 5,
+     "share": 0.477,
+     "population": "all firms without staff born in the EU in 2015 in professional, scientific and technical work",
+     "how": "older series, which ends in 2020",
+     "year": 2020,
+     "unit": "share",
+     "source": "Eurostat, older dataset bd_9bd_sz_cl_r2 (2004 to 2020), EU27, professional firms with no employees, five year survival (data API)",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bd_9bd_sz_cl_r2?format=JSON&geo=EU27_2020&nace_r2=M&sizeclas=0&indic_sb=V97045&time=2020",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "added": "second reader"
+    }
+   ],
+   "spread": [
+    {
+     "who": "full-time independent contractors, main job (those still at it)",
+     "year": 2023,
+     "unit": "dollars a year",
+     "p10": null,
+     "p50": 49348,
+     "p90": null,
+     "p99": null,
+     "how": "median weekly 949 dollars times 52",
+     "source": "BLS Contingent and Alternative Employment Arrangements, July 2023",
+     "url": "https://www.bls.gov/news.release/conemp.nr0.htm",
+     "read": "2026-12-27",
+     "basis": "derived"
+    },
+    {
+     "who": "UK contract adverts naming AI (asked rates, not paid)",
+     "year": 2026,
+     "unit": "pounds a day",
+     "p10": 400,
+     "p50": 575,
+     "p90": 775,
+     "p99": null,
+     "how": "six months to 27 December 2026, 3,627 adverts with a rate",
+     "source": "IT Jobs Watch, UK contract adverts naming AI",
+     "url": "https://www.itjobswatch.co.uk/contracts/uk/artificial%20intelligence.do",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "p25": 468,
+     "p75": 675
+    },
+    {
+     "who": "UK contract adverts for developers (asked rates)",
+     "year": 2026,
+     "unit": "pounds a day",
+     "p10": 381,
+     "p50": 512,
+     "p90": 700,
+     "p99": null,
+     "how": "six months to 27 December 2026, 3,437 adverts with a rate",
+     "source": "IT Jobs Watch, UK contract adverts for developers",
+     "url": "https://www.itjobswatch.co.uk/contracts/uk/developer.do",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "p25": 425,
+     "p75": 600
+    },
+    {
+     "who": "US firms without staff in professional, scientific and technical work (4,233,838), side work included",
+     "year": 2024,
+     "unit": "dollars a year of receipts, before costs; not income",
+     "p10": 2000,
+     "p50": 17000,
+     "p90": 150000,
+     "p99": 720000,
+     "how": "read between class limits and rounded: the lowest tenth lies between 1,000 and 5,000, the middle between 10,000 and 25,000, the best tenth between 100,000 and 250,000, the best hundredth between 500,000 and a million. Firms under 1,000 dollars are left out",
+     "source": "US Census Bureau, Nonemployer Statistics 2024, NAICS 54 and 5415 (data.census.gov, table NS00NONEMP)",
+     "url": "https://data.census.gov/table/NONEMP2024.NS00NONEMP?q=NS00NONEMP&codeset=naics~54:5415",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mean": 58928,
+     "added": "second reader"
+    },
+    {
+     "who": "US firms without staff in computer services (334,886), side work included",
+     "year": 2024,
+     "unit": "dollars a year of receipts, before costs; not income",
+     "p10": 2100,
+     "p50": 19000,
+     "p90": 170000,
+     "p99": 770000,
+     "how": "read between class limits and rounded: the lowest tenth lies between 1,000 and 5,000, the middle between 10,000 and 25,000, the best tenth between 100,000 and 250,000, the best hundredth between 500,000 and a million. Firms under 1,000 dollars are left out",
+     "source": "US Census Bureau, Nonemployer Statistics 2024, NAICS 54 and 5415 (data.census.gov, table NS00NONEMP)",
+     "url": "https://data.census.gov/table/NONEMP2024.NS00NONEMP?q=NS00NONEMP&codeset=naics~54:5415",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mean": 62902,
+     "added": "second reader"
+    }
+   ],
+   "first_money": {
+    "middle": null,
+    "slowest_tenth": null,
+    "note": "Nobody has counted it for people who work alone. For professional firms that hire, the first payroll came after 4.1 months on average (see the adviser row; added by the second reader)."
+   },
+   "needs": {
+    "money": {
+     "value": 5000,
+     "unit": "dollars: two in three began with less, or with nothing",
+     "year": 2012,
+     "how": "29.0 percent needed no money, 38.5 percent less than 5,000, 5.2 percent 50,000 or more, 8.5 percent did not know. US professional firms with or without staff alive in 2012, founded in any year before; those that had closed are missing. The newest count that takes in firms without staff",
+     "source": "US Census Bureau, Survey of Business Owners 2012, table SB1200CSCB16, starting money, NAICS 54 (data.census.gov)",
+     "url": "https://data.census.gov/table?q=SB1200CSCB16&codeset=naics~54",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "added": "second reader"
+    },
+    "time": null,
+    "note": "Time to get ready: not counted in the sources read."
+   },
+   "raises": [
+    {
+     "value": "substantial",
+     "unit": "better later hiring and pay after one paid job with a detailed public rating",
+     "year": 2014,
+     "how": "952 randomly picked newcomers on an online marketplace were hired by the researcher; the abstract gives no size, and the full text refused the reader",
+     "source": "Pallais, American Economic Review 2014 (abstract)",
+     "url": "https://www.aeaweb.org/articles?id=10.1257/aer.104.11.3565",
+     "read": "2026-12-27",
+     "basis": "study",
+     "what": "a first job and a detailed public review",
+     "strength": "trial with chance",
+     "mended": "mended by the second reader: why no size is given is now said"
+    },
+    {
+     "value": "none found",
+     "unit": "gain in sales, earnings or staff",
+     "year": 2015,
+     "how": "large US trial of subsidised training. More of those without work owned a firm for a while, then it faded. All trades together",
+     "source": "Fairlie, Karlan, Zinman, Behind the GATE Experiment, American Economic Journal: Economic Policy 2015 (abstract)",
+     "url": "https://www.aeaweb.org/articles?id=10.1257/pol.20120337",
+     "read": "2026-12-27",
+     "basis": "study",
+     "what": "subsidised training in how to start a firm",
+     "strength": "trial with chance",
+     "added": "second reader"
+    }
+   ],
+   "takes": [
+    {
+     "value": 18.7,
+     "unit": "percent, Upwork marketplace take rate",
+     "year": 2025,
+     "how": "marketplace revenue over money paid through the site; 15.4 in 2023, 18.0 in 2024",
+     "source": "Upwork Inc., Form 10-K for 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/1627475/000162747526000012/upwk-20251231.htm",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": "0 to 15",
+     "unit": "percent of earnings, Upwork fee to the freelancer",
+     "year": 2025,
+     "how": "new contracts since May 2025; a flat 10 before",
+     "source": "Upwork Inc., Form 10-K for 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/1627475/000162747526000012/upwk-20251231.htm",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 27.7,
+     "unit": "percent, Fiverr marketplace take rate",
+     "year": 2025,
+     "how": "27.6 in 2024",
+     "source": "Fiverr International, Form 20-F for 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/1762301/000117891326000858/zk2634486.htm",
+     "read": "2026-12-27",
+     "basis": "measured"
+    }
+   ],
+   "drift": [
+    {
+     "value": 851,
+     "unit": "thousand active clients on Upwork",
+     "year": 2023,
+     "how": "832 in 2024, 785 in 2025",
+     "source": "Upwork Inc., Form 10-K for 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/1627475/000162747526000012/upwk-20251231.htm",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 4.14,
+     "unit": "billion dollars paid through Upwork",
+     "year": 2023,
+     "how": "4.01 in 2024, 4.03 in 2025",
+     "source": "Upwork Inc., Form 10-K for 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/1627475/000162747526000012/upwk-20251231.htm",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 4027,
+     "unit": "thousand active buyers on Fiverr",
+     "year": 2023,
+     "how": "3,630 in 2024, 3,135 in 2025",
+     "source": "Fiverr International, Form 20-F for 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/1762301/000117891326000858/zk2634486.htm",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 342,
+     "unit": "dollars spent per Fiverr buyer a year",
+     "year": 2025,
+     "how": "278 in 2023, 302 in 2024",
+     "source": "Fiverr International, Form 20-F for 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/1762301/000117891326000858/zk2634486.htm",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": -2,
+     "unit": "percent monthly contracts for freelancers in AI-exposed work on Upwork",
+     "year": 2023,
+     "how": "first six to eight months after the 2022 tools, against less exposed work. Experienced and highly rated freelancers lost more, not less",
+     "source": "Hui and Reshef, Brookings summary of their Upwork study",
+     "url": "https://www.brookings.edu/articles/is-generative-ai-a-job-killer-evidence-from-the-freelance-market/",
+     "read": "2026-12-27",
+     "basis": "study",
+     "mended": "mended by the second reader: that the best lost most was missing"
+    },
+    {
+     "value": -5,
+     "unit": "percent monthly earnings on the platform, same group",
+     "year": 2023,
+     "how": "same study",
+     "source": "Hui and Reshef, Brookings summary of their Upwork study",
+     "url": "https://www.brookings.edu/articles/is-generative-ai-a-job-killer-evidence-from-the-freelance-market/",
+     "read": "2026-12-27",
+     "basis": "study"
+    },
+    {
+     "value": 3000000,
+     "unit": "independents earning over 100,000 dollars",
+     "year": 2020,
+     "how": "4.7 million in 2024, 5.6 million in 2025",
+     "source": "MBO Partners, State of Independence 2025 (a seller of services to independents)",
+     "url": "https://www.mbopartners.com/state-of-independence/2025-report/",
+     "read": "2026-12-27",
+     "basis": "reported"
+    },
+    {
+     "value": 6000000,
+     "unit": "independents earning over 100,000 dollars (\"almost\")",
+     "year": 2026,
+     "how": "MBO 2026",
+     "source": "MBO Partners, State of Independence 2026",
+     "url": "https://www.mbopartners.com/state-of-independence/",
+     "read": "2026-12-27",
+     "basis": "reported"
+    },
+    {
+     "value": 5781,
+     "unit": "UK contract adverts naming AI in six months",
+     "year": 2026,
+     "how": "913 in the same months of 2024, 2,201 in 2025",
+     "source": "IT Jobs Watch, UK contract adverts naming AI",
+     "url": "https://www.itjobswatch.co.uk/contracts/uk/artificial%20intelligence.do",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 600,
+     "unit": "pounds median asked day rate, AI contracts",
+     "year": 2024,
+     "how": "550 in 2025, 575 in 2026",
+     "source": "IT Jobs Watch, UK contract adverts naming AI",
+     "url": "https://www.itjobswatch.co.uk/contracts/uk/artificial%20intelligence.do",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 867115,
+     "unit": "applications for a tax number in US professional services, January to November",
+     "year": 2026,
+     "how": "674,715 in the same months of 2025: up 28.5 percent. More people try; whether more succeed is not known yet",
+     "source": "Census Business Formation Statistics, professional services, applications, monthly, via FRED (BABANAICS54SAUS)",
+     "url": "https://fred.stlouisfed.org/data/BABANAICS54SAUS",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "added": "second reader"
+    },
+    {
+     "value": 334886,
+     "unit": "US firms without staff in computer services",
+     "year": 2024,
+     "how": "342,033 in 2022: down 2.1 percent in two years, while all professional firms without staff grew 5.5 percent. The count does not say why. Before: 339,113 in 2019, 305,845 in 2012, not quite alike, since the size limits were changed in 2022",
+     "source": "US Census Bureau, Nonemployer Statistics 2024, NAICS 54 and 5415 (data.census.gov, table NS00NONEMP)",
+     "url": "https://data.census.gov/table/NONEMP2024.NS00NONEMP?q=NS00NONEMP&codeset=naics~54:5415",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "source2": "https://data.census.gov/table/NONEMP2022.NS00NONEMP?q=NS00NONEMP&codeset=naics~54:5415:5416",
+     "added": "second reader"
+    },
+    {
+     "value": 115323,
+     "unit": "new software firms without staff in the EU",
+     "year": 2024,
+     "how": "119,063 in 2022, 118,675 in 2023: down 3.1 percent in two years, while all new professional firms without staff rose 2.1 percent",
+     "source": "Eurostat, dataset bd_size, EU27, advice (M702) and software (J62) firms with no employees: births and survival (data API, updated 23 October 2026)",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bd_size?format=JSON&geo=EU27_2020&sizeclas=0&nace_r2=M702&nace_r2=M70&nace_r2=J62&nace_r2=P&nace_r2=F43&nace_r2=B-S_X_O_S94&nace_r2=B-S_X_K642&indic_sbs=ENT_SRVLR_BRTH_PC&indic_sbs=ENT_BRTH_NR&sinceTimePeriod=2021",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "added": "second reader"
+    },
+    {
+     "value": 14.0,
+     "unit": "percent of US professional firms without staff with 100,000 dollars or more of receipts",
+     "year": 2024,
+     "how": "13.6 in 2022, 11.9 in 2019, 10.8 in 2012. In money of the day, so part of the rise is prices; the size limits were changed in 2022, so the years before are not quite alike",
+     "source": "US Census Bureau, Nonemployer Statistics 2024, NAICS 54 and 5415 (data.census.gov, table NS00NONEMP)",
+     "url": "https://data.census.gov/table/NONEMP2024.NS00NONEMP?q=NS00NONEMP&codeset=naics~54:5415",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "source2": "https://data.census.gov/table/NONEMP2012.NS1200NONEMP?q=NS1200NONEMP&codeset=naics~54:5415:5416",
+     "added": "second reader"
+    }
+   ],
+   "alike": "Mended by the second reader. Of firms without staff born in the EU in 2021, 19 in 100 stopped in the first year, 19 in 100 of the rest in the second and 14 in 100 of the rest in the third (Eurostat, derived). Pallais shows that a first rated job raises later hiring. Whether one good year of income foretells the next: not found.",
+   "weak": [
+    "The spread is of receipts before costs, for each firm and with side work in it. What is left for the person nobody has counted in the sources read.",
+    "MBO is an interested firm; its 72.9 million against the BLS 11.9 million shows how far definitions lie apart.",
+    "Day rates are asked rates in British adverts, not money received.",
+    "Falling buyer numbers have more than one cause: both platforms say they turn to larger clients or dearer work, and Fiverr's own filing names weak demand from small firms as well as the new tools, which take the simple work.",
+    "The first customer and the months to the first money: nobody has counted.",
+    "Starting money is from 2012, and only firms still alive then were asked."
+   ],
+   "mended": "mended by the second reader: three things that 'nobody has counted' are counted: new firms without staff in the EU, how many of them last, and how much US firms without staff take in, with the best tenth and the best hundredth. The 7.7 percent over 100,000 dollars now says that half of those counted do it only now and then. Since 2022 fewer US firms without staff do computer work, and fewer new software firms without staff begin in the EU, while other professional work alone grows.",
+   "sources": [
+    {
+     "source": "BLS Contingent and Alternative Employment Arrangements, July 2023",
+     "url": "https://www.bls.gov/news.release/conemp.nr0.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "MBO Partners, State of Independence 2025 (a seller of services to independents)",
+     "url": "https://www.mbopartners.com/state-of-independence/2025-report/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "MBO Partners, State of Independence 2026",
+     "url": "https://www.mbopartners.com/state-of-independence/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Upwork Inc., Form 10-K for 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/1627475/000162747526000012/upwk-20251231.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Fiverr International, Form 20-F for 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/1762301/000117891326000858/zk2634486.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Hui and Reshef, Brookings summary of their Upwork study",
+     "url": "https://www.brookings.edu/articles/is-generative-ai-a-job-killer-evidence-from-the-freelance-market/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Pallais, American Economic Review 2014 (abstract)",
+     "url": "https://www.aeaweb.org/articles?id=10.1257/aer.104.11.3565",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "IT Jobs Watch, UK contract adverts naming AI",
+     "url": "https://www.itjobswatch.co.uk/contracts/uk/artificial%20intelligence.do",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "IT Jobs Watch, UK contract adverts for developers",
+     "url": "https://www.itjobswatch.co.uk/contracts/uk/developer.do",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Eurostat, dataset bd_size, EU27, professional firms with no employees: births, deaths, number (data API, updated 23 October 2026)",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bd_size?format=JSON&geo=EU27_2020&nace_r2=M&sizeclas=0&indic_sbs=ENT_BRTH_NR&indic_sbs=ENT_NR&indic_sbs=ENT_DTH_NR",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Census Business Formation Statistics, professional services, applications, monthly, via FRED (BABANAICS54SAUS)",
+     "url": "https://fred.stlouisfed.org/data/BABANAICS54SAUS",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Staffing Industry Analysts, on MBO Partners' survey of 2025",
+     "url": "https://www.staffingindustry.com/news/global-daily-news/number-of-independent-workers-rises-again-mbo-partners",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "US Census Bureau, Nonemployer Statistics 2024, NAICS 54 and 5415 (data.census.gov, table NS00NONEMP)",
+     "url": "https://data.census.gov/table/NONEMP2024.NS00NONEMP?q=NS00NONEMP&codeset=naics~54:5415",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Eurostat, dataset bd_size, EU27, professional firms with no employees: survival (data API, updated 23 October 2026)",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bd_size?format=JSON&geo=EU27_2020&nace_r2=M&sizeclas=0&indic_sbs=ENT_SRVLR_BRTH_PC",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Eurostat, dataset bd_size, survival after one and three years by country, 2024 (data API)",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bd_size?format=JSON&nace_r2=M&sizeclas=0&indic_sbs=ENT_SRVLR_BRTH_PC&age=Y5&age=Y1&age=Y3&time=2024&geo=DE&geo=FR&geo=NL&geo=IT&geo=ES&geo=PL&geo=SE&geo=EU27_2020",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Eurostat, older dataset bd_9bd_sz_cl_r2 (2004 to 2020), EU27, professional firms with no employees, five year survival (data API)",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bd_9bd_sz_cl_r2?format=JSON&geo=EU27_2020&nace_r2=M&sizeclas=0&indic_sb=V97045&time=2020",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "US Census Bureau, Survey of Business Owners 2012, table SB1200CSCB16, starting money, NAICS 54 (data.census.gov)",
+     "url": "https://data.census.gov/table?q=SB1200CSCB16&codeset=naics~54",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Fairlie, Karlan, Zinman, Behind the GATE Experiment, American Economic Journal: Economic Policy 2015 (abstract)",
+     "url": "https://www.aeaweb.org/articles?id=10.1257/pol.20120337",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "US Census Bureau, Nonemployer Statistics 2022, NAICS 54, 5415 and 5416 (data.census.gov)",
+     "url": "https://data.census.gov/table/NONEMP2022.NS00NONEMP?q=NS00NONEMP&codeset=naics~54:5415:5416",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Eurostat, dataset bd_size, EU27, advice (M702) and software (J62) firms with no employees: births and survival (data API, updated 23 October 2026)",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bd_size?format=JSON&geo=EU27_2020&sizeclas=0&nace_r2=M702&nace_r2=M70&nace_r2=J62&nace_r2=P&nace_r2=F43&nace_r2=B-S_X_O_S94&nace_r2=B-S_X_K642&indic_sbs=ENT_SRVLR_BRTH_PC&indic_sbs=ENT_BRTH_NR&sinceTimePeriod=2021",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "US Census Bureau, Nonemployer Statistics 2012, NAICS 54, 5415 and 5416 (data.census.gov)",
+     "url": "https://data.census.gov/table/NONEMP2012.NS1200NONEMP?q=NS1200NONEMP&codeset=naics~54:5415:5416",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "US Census Bureau, Nonemployer Statistics, what is counted",
+     "url": "https://www.census.gov/programs-surveys/nonemployer-statistics/about.html",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "US Census Bureau, Nonemployer Statistics, methods",
+     "url": "https://www.census.gov/programs-surveys/nonemployer-statistics/technical-documentation/methodology.html",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "US tax office, who needs an employer identification number",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Eurostat, business demography, methods (size class is that of the year of birth)",
+     "url": "https://ec.europa.eu/eurostat/cache/metadata/EN/bd_sims.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "US Census Bureau, Nonemployer Statistics 2019, NAICS 54, 5415 and 5416 (data.census.gov)",
+     "url": "https://data.census.gov/table/NONEMP2019.NS1900NONEMP?q=NS1900NONEMP&codeset=naics~54:5415:5416",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "adviser-to-firms",
+   "name": "Adviser and trainer to firms",
+   "what": "Open a small office of one to five that advises and trains firms, now above all on thinking machines.",
+   "tries": [
+    {
+     "value": 159398,
+     "unit": "new establishments with staff in professional, scientific and technical services",
+     "year": 2026,
+     "how": "year to March 2026; the whole sector, not only advisers; workplaces, not firms. Down each year from the peak: 194,919 in 2022, 192,820, 175,321, 172,474",
+     "source": "BLS Business Employment Dynamics, table 7, NAICS 54",
+     "url": "https://www.bls.gov/bdm/us_age_naics_54_table7.txt",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mended": "mended by the second reader: stood as 194,919 for the year to March 2022, which was the peak and not the newest count"
+    },
+    {
+     "value": 61904,
+     "unit": "new establishments with staff in professional, scientific and technical services",
+     "year": 1994,
+     "how": "year to March 1994",
+     "source": "BLS Business Employment Dynamics, table 7, NAICS 54",
+     "url": "https://www.bls.gov/bdm/us_age_naics_54_table7.txt",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mended": "mended by the second reader: the unit stood as 'same'"
+    },
+    {
+     "value": 14,
+     "unit": "percent of management analysts who are self-employed",
+     "year": 2025,
+     "how": "of 1,077,100 jobs",
+     "source": "BLS Occupational Outlook Handbook, management analysts",
+     "url": "https://www.bls.gov/ooh/business-and-financial/management-analysts.htm",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 1187781,
+     "unit": "firms without staff in management, scientific and technical consulting, United States",
+     "year": 2024,
+     "how": "a stock, not starters; tax records, 1,000 dollars or more of receipts, side work included",
+     "source": "US Census Bureau, Nonemployer Statistics 2024, NAICS 5416, consulting (data.census.gov, table NS00NONEMP)",
+     "url": "https://data.census.gov/table/NONEMP2024.NS00NONEMP?q=NS00NONEMP&codeset=naics~5416",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "added": "second reader"
+    },
+    {
+     "value": 748088,
+     "unit": "applications for a tax number by would-be firms in professional services, United States",
+     "year": 2025,
+     "how": "sum of 12 months, seasonally adjusted; 458,909 in 2019, 611,376 in 2022. Applications, not firms; the whole sector, not only advisers",
+     "source": "Census Business Formation Statistics, professional services, applications, monthly, via FRED (BABANAICS54SAUS)",
+     "url": "https://fred.stlouisfed.org/data/BABANAICS54SAUS",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "added": "second reader"
+    },
+    {
+     "value": 150000,
+     "unit": "new management consulting firms without staff, European Union",
+     "year": 2024,
+     "how": "Eurostat's own estimate, rounded; the same figure stands for 2021, 2022 and 2023",
+     "source": "Eurostat, dataset bd_size, EU27, advice (M702) and software (J62) firms with no employees: births and survival (data API, updated 23 October 2026)",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bd_size?format=JSON&geo=EU27_2020&sizeclas=0&nace_r2=M702&nace_r2=M70&nace_r2=J62&nace_r2=P&nace_r2=F43&nace_r2=B-S_X_O_S94&nace_r2=B-S_X_K642&indic_sbs=ENT_SRVLR_BRTH_PC&indic_sbs=ENT_BRTH_NR&sinceTimePeriod=2021",
+     "read": "2026-12-27",
+     "basis": "estimate",
+     "added": "second reader"
+    }
+   ],
+   "reach": [
+    {
+     "mark": "still open",
+     "after_years": 1,
+     "share": 0.747,
+     "population": "US professional, scientific and technical establishments with staff, born in year to March 2025 (172,474)",
+     "how": "register count; a closed site is not always a failure. Firms without staff are not in it. The newest count, and the lowest first year since those born in the year to March 2008 (0.741)",
+     "year": 2025,
+     "unit": "share",
+     "source": "BLS Business Employment Dynamics, table 7, NAICS 54",
+     "url": "https://www.bls.gov/bdm/us_age_naics_54_table7.txt",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "ladder": "bdm542025",
+     "added": "second reader"
+    },
+    {
+     "mark": "still open",
+     "after_years": 1,
+     "share": 0.787,
+     "population": "same, born in year to March 2023 (192,820)",
+     "how": "register count; a closed site is not always a failure. Firms without staff are not in it",
+     "year": 2023,
+     "unit": "share",
+     "source": "BLS Business Employment Dynamics, table 7, NAICS 54",
+     "url": "https://www.bls.gov/bdm/us_age_naics_54_table7.txt",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "ladder": "bdm542023",
+     "added": "second reader"
+    },
+    {
+     "mark": "still open",
+     "after_years": 3,
+     "share": 0.548,
+     "population": "same, born in year to March 2023 (192,820)",
+     "how": "register count; a closed site is not always a failure. Firms without staff are not in it",
+     "year": 2023,
+     "unit": "share",
+     "source": "BLS Business Employment Dynamics, table 7, NAICS 54",
+     "url": "https://www.bls.gov/bdm/us_age_naics_54_table7.txt",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "ladder": "bdm542023",
+     "added": "second reader"
+    },
+    {
+     "mark": "still open",
+     "after_years": 1,
+     "share": 0.789,
+     "population": "all private US establishments born in year to March 2025 (976,437), for comparison",
+     "how": "register count; a closed site is not always a failure. Firms without staff are not in it",
+     "year": 2025,
+     "unit": "share",
+     "source": "BLS Business Employment Dynamics, table 7, total private",
+     "url": "https://www.bls.gov/bdm/us_age_naics_00_table7.txt",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "ladder": "bdm002025",
+     "added": "second reader"
+    },
+    {
+     "mark": "still open",
+     "after_years": 1,
+     "share": 0.816,
+     "population": "US professional, scientific and technical establishments with staff, born in year to March 2015 (95,879)",
+     "how": "register count; a closed site is not always a failure. Firms without staff are not in it",
+     "year": 2015,
+     "unit": "share",
+     "source": "BLS Business Employment Dynamics, table 7, NAICS 54",
+     "url": "https://www.bls.gov/bdm/us_age_naics_54_table7.txt",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "ladder": "bdm542015"
+    },
+    {
+     "mark": "still open",
+     "after_years": 3,
+     "share": 0.63,
+     "population": "US professional, scientific and technical establishments with staff, born in year to March 2015 (95,879)",
+     "how": "register count; a closed site is not always a failure. Firms without staff are not in it",
+     "year": 2015,
+     "unit": "share",
+     "source": "BLS Business Employment Dynamics, table 7, NAICS 54",
+     "url": "https://www.bls.gov/bdm/us_age_naics_54_table7.txt",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "ladder": "bdm542015"
+    },
+    {
+     "mark": "still open",
+     "after_years": 5,
+     "share": 0.503,
+     "population": "US professional, scientific and technical establishments with staff, born in year to March 2015 (95,879)",
+     "how": "register count; a closed site is not always a failure. Firms without staff are not in it",
+     "year": 2015,
+     "unit": "share",
+     "source": "BLS Business Employment Dynamics, table 7, NAICS 54",
+     "url": "https://www.bls.gov/bdm/us_age_naics_54_table7.txt",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "ladder": "bdm542015"
+    },
+    {
+     "mark": "still open",
+     "after_years": 10,
+     "share": 0.343,
+     "population": "US professional, scientific and technical establishments with staff, born in year to March 2015 (95,879)",
+     "how": "register count; a closed site is not always a failure. Firms without staff are not in it",
+     "year": 2015,
+     "unit": "share",
+     "source": "BLS Business Employment Dynamics, table 7, NAICS 54",
+     "url": "https://www.bls.gov/bdm/us_age_naics_54_table7.txt",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "ladder": "bdm542015"
+    },
+    {
+     "mark": "still open",
+     "after_years": 1,
+     "share": 0.771,
+     "population": "same, born in year to March 2021 (149,725)",
+     "how": "register count; a closed site is not always a failure. Firms without staff are not in it",
+     "year": 2021,
+     "unit": "share",
+     "source": "BLS Business Employment Dynamics, table 7, NAICS 54",
+     "url": "https://www.bls.gov/bdm/us_age_naics_54_table7.txt",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "ladder": "bdm542021"
+    },
+    {
+     "mark": "still open",
+     "after_years": 3,
+     "share": 0.582,
+     "population": "same, born in year to March 2021 (149,725)",
+     "how": "register count; a closed site is not always a failure. Firms without staff are not in it",
+     "year": 2021,
+     "unit": "share",
+     "source": "BLS Business Employment Dynamics, table 7, NAICS 54",
+     "url": "https://www.bls.gov/bdm/us_age_naics_54_table7.txt",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "ladder": "bdm542021"
+    },
+    {
+     "mark": "still open",
+     "after_years": 5,
+     "share": 0.447,
+     "population": "same, born in year to March 2021 (149,725)",
+     "how": "register count; a closed site is not always a failure. Firms without staff are not in it",
+     "year": 2021,
+     "unit": "share",
+     "source": "BLS Business Employment Dynamics, table 7, NAICS 54",
+     "url": "https://www.bls.gov/bdm/us_age_naics_54_table7.txt",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "ladder": "bdm542021"
+    },
+    {
+     "mark": "still open",
+     "after_years": 1,
+     "share": 0.779,
+     "population": "same, born in year to March 2022 (194,919)",
+     "how": "register count; a closed site is not always a failure. Firms without staff are not in it",
+     "year": 2022,
+     "unit": "share",
+     "source": "BLS Business Employment Dynamics, table 7, NAICS 54",
+     "url": "https://www.bls.gov/bdm/us_age_naics_54_table7.txt",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "ladder": "bdm542022"
+    },
+    {
+     "mark": "still open",
+     "after_years": 3,
+     "share": 0.562,
+     "population": "same, born in year to March 2022 (194,919)",
+     "how": "register count; a closed site is not always a failure. Firms without staff are not in it",
+     "year": 2022,
+     "unit": "share",
+     "source": "BLS Business Employment Dynamics, table 7, NAICS 54",
+     "url": "https://www.bls.gov/bdm/us_age_naics_54_table7.txt",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "ladder": "bdm542022"
+    },
+    {
+     "mark": "still open",
+     "after_years": 1,
+     "share": 0.806,
+     "population": "same, born in year to March 1994 (61,904)",
+     "how": "register count; a closed site is not always a failure. Firms without staff are not in it",
+     "year": 1994,
+     "unit": "share",
+     "source": "BLS Business Employment Dynamics, table 7, NAICS 54",
+     "url": "https://www.bls.gov/bdm/us_age_naics_54_table7.txt",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "ladder": "bdm541994"
+    },
+    {
+     "mark": "still open",
+     "after_years": 3,
+     "share": 0.621,
+     "population": "same, born in year to March 1994 (61,904)",
+     "how": "register count; a closed site is not always a failure. Firms without staff are not in it",
+     "year": 1994,
+     "unit": "share",
+     "source": "BLS Business Employment Dynamics, table 7, NAICS 54",
+     "url": "https://www.bls.gov/bdm/us_age_naics_54_table7.txt",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "ladder": "bdm541994"
+    },
+    {
+     "mark": "still open",
+     "after_years": 5,
+     "share": 0.513,
+     "population": "same, born in year to March 1994 (61,904)",
+     "how": "register count; a closed site is not always a failure. Firms without staff are not in it",
+     "year": 1994,
+     "unit": "share",
+     "source": "BLS Business Employment Dynamics, table 7, NAICS 54",
+     "url": "https://www.bls.gov/bdm/us_age_naics_54_table7.txt",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "ladder": "bdm541994"
+    },
+    {
+     "mark": "still open",
+     "after_years": 10,
+     "share": 0.34,
+     "population": "same, born in year to March 1994 (61,904)",
+     "how": "register count; a closed site is not always a failure. Firms without staff are not in it",
+     "year": 1994,
+     "unit": "share",
+     "source": "BLS Business Employment Dynamics, table 7, NAICS 54",
+     "url": "https://www.bls.gov/bdm/us_age_naics_54_table7.txt",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "ladder": "bdm541994"
+    },
+    {
+     "mark": "still open",
+     "after_years": 1,
+     "share": 0.791,
+     "population": "all private US establishments born in year to March 2021, for comparison",
+     "how": "register count; a closed site is not always a failure. Firms without staff are not in it",
+     "year": 2021,
+     "unit": "share",
+     "source": "BLS Business Employment Dynamics, table 7, total private",
+     "url": "https://www.bls.gov/bdm/us_age_naics_00_table7.txt",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "ladder": "bdm002021"
+    },
+    {
+     "mark": "still open",
+     "after_years": 3,
+     "share": 0.591,
+     "population": "all private US establishments born in year to March 2021, for comparison",
+     "how": "register count; a closed site is not always a failure. Firms without staff are not in it",
+     "year": 2021,
+     "unit": "share",
+     "source": "BLS Business Employment Dynamics, table 7, total private",
+     "url": "https://www.bls.gov/bdm/us_age_naics_00_table7.txt",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "ladder": "bdm002021"
+    },
+    {
+     "mark": "still open",
+     "after_years": 5,
+     "share": 0.472,
+     "population": "all private US establishments born in year to March 2021, for comparison",
+     "how": "register count; a closed site is not always a failure. Firms without staff are not in it",
+     "year": 2021,
+     "unit": "share",
+     "source": "BLS Business Employment Dynamics, table 7, total private",
+     "url": "https://www.bls.gov/bdm/us_age_naics_00_table7.txt",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "ladder": "bdm002021"
+    },
+    {
+     "mark": "5,000 dollars of receipts a year",
+     "after_years": null,
+     "share": 0.773,
+     "population": "US consulting firms without staff that took in 1,000 dollars or more (1,187,781)",
+     "how": "same count as the next rows",
+     "year": 2024,
+     "unit": "share",
+     "source": "US Census Bureau, Nonemployer Statistics 2024, NAICS 5416, consulting (data.census.gov, table NS00NONEMP)",
+     "url": "https://data.census.gov/table/NONEMP2024.NS00NONEMP?q=NS00NONEMP&codeset=naics~5416",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "ladder": "nes5416",
+     "added": "second reader"
+    },
+    {
+     "mark": "50,000 dollars of receipts a year",
+     "after_years": null,
+     "share": 0.263,
+     "population": "US consulting firms without staff that took in 1,000 dollars or more (1,187,781)",
+     "how": "same count",
+     "year": 2024,
+     "unit": "share",
+     "source": "US Census Bureau, Nonemployer Statistics 2024, NAICS 5416, consulting (data.census.gov, table NS00NONEMP)",
+     "url": "https://data.census.gov/table/NONEMP2024.NS00NONEMP?q=NS00NONEMP&codeset=naics~5416",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "ladder": "nes5416",
+     "added": "second reader"
+    },
+    {
+     "mark": "100,000 dollars of receipts a year",
+     "after_years": null,
+     "share": 0.141,
+     "population": "US consulting firms without staff that took in 1,000 dollars or more (1,187,781)",
+     "how": "168,041 firms; tax records: receipts before costs, not income. Side work is included, so many never meant to live from it. Those who gave up are missing. An office with one to five staff is not in it",
+     "year": 2024,
+     "unit": "share",
+     "source": "US Census Bureau, Nonemployer Statistics 2024, NAICS 5416, consulting (data.census.gov, table NS00NONEMP)",
+     "url": "https://data.census.gov/table/NONEMP2024.NS00NONEMP?q=NS00NONEMP&codeset=naics~5416",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "ladder": "nes5416",
+     "mended": "mended by the second reader: stood as 'nobody has counted'; the Census counts it for advisers without staff"
+    },
+    {
+     "mark": "a million dollars of receipts a year",
+     "after_years": null,
+     "share": 0.0055,
+     "population": "US consulting firms without staff that took in 1,000 dollars or more (1,187,781)",
+     "how": "same count, 6,476 firms. A floor: firms above a size limit are taken for firms with staff and left out",
+     "year": 2024,
+     "unit": "share",
+     "source": "US Census Bureau, Nonemployer Statistics 2024, NAICS 5416, consulting (data.census.gov, table NS00NONEMP)",
+     "url": "https://data.census.gov/table/NONEMP2024.NS00NONEMP?q=NS00NONEMP&codeset=naics~5416",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "ladder": "nes5416",
+     "added": "second reader"
+    },
+    {
+     "mark": "hires: a first payroll",
+     "after_years": 2,
+     "share": 0.093,
+     "population": "all 611,376 applications for a tax number by would-be firms in professional services, US, 2022; those who never opened are counted too",
+     "how": "56,942 had a payroll within eight quarters, 44,755 (0.073) within four. Applicants of 2019: 0.112 and 0.088; of 2023: 0.066 within four. An adviser who works alone and hires nobody counts as a no, so the rest is not failure",
+     "year": 2022,
+     "unit": "share",
+     "source": "Census Business Formation Statistics, professional services, firms with a payroll within eight quarters, via FRED (BFBF8QNAICS54SAUS)",
+     "url": "https://fred.stlouisfed.org/data/BFBF8QNAICS54SAUS",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "source2": "https://fred.stlouisfed.org/data/BABANAICS54SAUS",
+     "added": "second reader"
+    },
+    {
+     "mark": "still at work",
+     "after_years": 1,
+     "share": 0.8,
+     "population": "all management consulting firms without staff born in the EU in 2021 (about 150,000)",
+     "how": "registers of 27 countries; Eurostat marks these rates as its own estimates",
+     "year": 2022,
+     "unit": "share",
+     "source": "Eurostat, dataset bd_size, EU27, advice (M702) and software (J62) firms with no employees: births and survival (data API, updated 23 October 2026)",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bd_size?format=JSON&geo=EU27_2020&sizeclas=0&nace_r2=M702&nace_r2=M70&nace_r2=J62&nace_r2=P&nace_r2=F43&nace_r2=B-S_X_O_S94&nace_r2=B-S_X_K642&indic_sbs=ENT_SRVLR_BRTH_PC&indic_sbs=ENT_BRTH_NR&sinceTimePeriod=2021",
+     "read": "2026-12-27",
+     "basis": "estimate",
+     "ladder": "eu-advice-alone-2021",
+     "added": "second reader"
+    },
+    {
+     "mark": "still at work",
+     "after_years": 2,
+     "share": 0.615,
+     "population": "all management consulting firms without staff born in the EU in 2021 (about 150,000)",
+     "how": "same count, 2023",
+     "year": 2023,
+     "unit": "share",
+     "source": "Eurostat, dataset bd_size, EU27, advice (M702) and software (J62) firms with no employees: births and survival (data API, updated 23 October 2026)",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bd_size?format=JSON&geo=EU27_2020&sizeclas=0&nace_r2=M702&nace_r2=M70&nace_r2=J62&nace_r2=P&nace_r2=F43&nace_r2=B-S_X_O_S94&nace_r2=B-S_X_K642&indic_sbs=ENT_SRVLR_BRTH_PC&indic_sbs=ENT_BRTH_NR&sinceTimePeriod=2021",
+     "read": "2026-12-27",
+     "basis": "estimate",
+     "ladder": "eu-advice-alone-2021",
+     "added": "second reader"
+    },
+    {
+     "mark": "still at work",
+     "after_years": 3,
+     "share": 0.522,
+     "population": "all management consulting firms without staff born in the EU in 2021 (about 150,000)",
+     "how": "same count, 2024",
+     "year": 2024,
+     "unit": "share",
+     "source": "Eurostat, dataset bd_size, EU27, advice (M702) and software (J62) firms with no employees: births and survival (data API, updated 23 October 2026)",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bd_size?format=JSON&geo=EU27_2020&sizeclas=0&nace_r2=M702&nace_r2=M70&nace_r2=J62&nace_r2=P&nace_r2=F43&nace_r2=B-S_X_O_S94&nace_r2=B-S_X_K642&indic_sbs=ENT_SRVLR_BRTH_PC&indic_sbs=ENT_BRTH_NR&sinceTimePeriod=2021",
+     "read": "2026-12-27",
+     "basis": "estimate",
+     "ladder": "eu-advice-alone-2021",
+     "added": "second reader"
+    },
+    {
+     "mark": "still at work",
+     "after_years": 5,
+     "share": 0.46,
+     "population": "all management consulting firms without staff born in the EU in 2015",
+     "how": "older series, which ends in 2020; Eurostat marks it as its own estimate",
+     "year": 2020,
+     "unit": "share",
+     "source": "Eurostat, older dataset bd_9bd_sz_cl_r2 (2004 to 2020), EU27, advice and software firms with no employees, survival (data API)",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bd_9bd_sz_cl_r2?format=JSON&geo=EU27_2020&sizeclas=0&nace_r2=M702&nace_r2=M70&nace_r2=J62&nace_r2=F43&nace_r2=M&indic_sb=V97041&indic_sb=V97043&indic_sb=V97045&indic_sb=V11920&sinceTimePeriod=2018",
+     "read": "2026-12-27",
+     "basis": "estimate",
+     "added": "second reader"
+    }
+   ],
+   "spread": [
+    {
+     "who": "management analysts in jobs (employees, a stand-in, not own offices)",
+     "year": 2025,
+     "unit": "dollars a year",
+     "p10": 60640,
+     "p50": 101860,
+     "p90": 171640,
+     "p99": null,
+     "how": "OEWS percentiles; Only those holding the job on the survey date; those who gave up or never got in are left out.",
+     "source": "BLS Occupational Outlook Handbook, management analysts",
+     "url": "https://www.bls.gov/ooh/business-and-financial/management-analysts.htm",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "who": "UK contract adverts for consultants (asked rates, IT)",
+     "year": 2026,
+     "unit": "pounds a day",
+     "p10": 413,
+     "p50": 550,
+     "p90": 775,
+     "p99": null,
+     "how": "six months to 27 December 2026, 1,903 adverts with a rate",
+     "source": "IT Jobs Watch, UK contract adverts for consultants",
+     "url": "https://www.itjobswatch.co.uk/contracts/uk/consultant.do",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "p25": 475,
+     "p75": 663
+    },
+    {
+     "who": "US consulting firms without staff (1,187,781), side work included",
+     "year": 2024,
+     "unit": "dollars a year of receipts, before costs; not income",
+     "p10": 2000,
+     "p50": 17000,
+     "p90": 150000,
+     "p99": 730000,
+     "how": "read between class limits and rounded: the lowest tenth lies between 1,000 and 5,000, the middle between 10,000 and 25,000, the best tenth between 100,000 and 250,000, the best hundredth between 500,000 and a million. Firms under 1,000 dollars are left out",
+     "source": "US Census Bureau, Nonemployer Statistics 2024, NAICS 5416, consulting (data.census.gov, table NS00NONEMP)",
+     "url": "https://data.census.gov/table/NONEMP2024.NS00NONEMP?q=NS00NONEMP&codeset=naics~5416",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mean": 60339,
+     "added": "second reader"
+    }
+   ],
+   "first_money": {
+    "middle": {
+     "value": 4.1,
+     "unit": "months from application for a tax number to the first payroll (average, not median)",
+     "year": 2023,
+     "how": "mean of 12 monthly values (1.38 quarters) times 3; US professional services; only the 6.6 percent who had a payroll within a year. Among those who had one within two years (applicants of 2022): 6.9 months. A first wage paid, not a first customer",
+     "source": "Census Business Formation Statistics, professional services, quarters from application to first payroll, via FRED (BFDUR4QNAICS54NSAUS)",
+     "url": "https://fred.stlouisfed.org/data/BFDUR4QNAICS54NSAUS",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "source2": "https://fred.stlouisfed.org/data/BFDUR8QNAICS54NSAUS",
+     "added": "second reader"
+    },
+    "slowest_tenth": null,
+    "note": "Months to the first customer: nobody has counted."
+   },
+   "needs": {
+    "money": {
+     "value": 10000,
+     "unit": "dollars: about half began with less, or with nothing",
+     "year": 2016,
+     "how": "49 percent of all firms that answered, 57 percent of those that knew. 11.8 percent needed nothing, 16.2 percent put in 50,000 or more, 13.6 percent did not know. US professional firms with staff alive in 2016, founded in any year before; those that had closed are missing. With or without staff, in 2012, two in three began with less than 5,000",
+     "source": "US Census Bureau, Annual Survey of Entrepreneurs 2016, table SE1600CSCB08, starting money, NAICS 54 (data.census.gov)",
+     "url": "https://data.census.gov/table?q=SE1600CSCB08&codeset=naics~54",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "source2": "https://data.census.gov/table?q=SB1200CSCB16&codeset=naics~54",
+     "added": "second reader"
+    },
+    "time": "bachelor's degree and some years in related work for management analysts (BLS)",
+    "source": "BLS Occupational Outlook Handbook, management analysts",
+    "url": "https://www.bls.gov/ooh/business-and-financial/management-analysts.htm",
+    "read": "2026-12-27"
+   },
+   "raises": [
+    {
+     "value": "none found",
+     "unit": "gain in sales, earnings or staff",
+     "year": 2015,
+     "how": "large US trial of subsidised training. More of those without work owned a firm for a while, then it faded. All trades together",
+     "source": "Fairlie, Karlan, Zinman, Behind the GATE Experiment, American Economic Journal: Economic Policy 2015 (abstract)",
+     "url": "https://www.aeaweb.org/articles?id=10.1257/pol.20120337",
+     "read": "2026-12-27",
+     "basis": "study",
+     "what": "subsidised training in how to start a firm",
+     "strength": "trial with chance",
+     "added": "second reader"
+    }
+   ],
+   "takes": "No counted middleman share for advisers.",
+   "drift": [
+    {
+     "value": 18,
+     "unit": "percent of US firms using AI in a business function",
+     "year": 2026,
+     "how": "November 2025 to January 2026; 32 weighted by employment",
+     "source": "US Census Bureau working paper CES 26-25 (April 2026), BTOS AI supplement",
+     "url": "https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-25.pdf",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 3.75,
+     "unit": "percent of AI-using firms that used vendors or consultants to install or integrate AI",
+     "year": 2026,
+     "how": "measured off figure 18: 3.7 to 3.8, counted by firms; 9.4 to 9.5 weighted by employment. Asked for the last six months",
+     "source": "US Census Bureau working paper CES 26-25 (April 2026), BTOS AI supplement",
+     "url": "https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-25.pdf",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mended": "mended by the second reader: stood as 4, read by eye; the bars were measured"
+    },
+    {
+     "value": 0.7,
+     "unit": "percent of all US firms that used vendors or consultants for AI",
+     "year": 2026,
+     "how": "derived: 18% times 3.75%. A low guess: the 18% used AI in the last two weeks, the 3.75% is a share of those who used it in the last six months, who are more",
+     "source": "US Census Bureau working paper CES 26-25 (April 2026), BTOS AI supplement",
+     "url": "https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-25.pdf",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mended": "mended by the second reader: it mixes two spans of time, which was not said"
+    },
+    {
+     "value": 15,
+     "unit": "percent of AI-using firms that trained current staff",
+     "year": 2026,
+     "how": "read off figure 18; about 37 weighted by employment",
+     "source": "US Census Bureau working paper CES 26-25 (April 2026), BTOS AI supplement",
+     "url": "https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-25.pdf",
+     "read": "2026-12-27",
+     "basis": "derived"
+    },
+    {
+     "value": 2.68,
+     "unit": "percent of EU firms whose AI was developed or changed by outside providers",
+     "year": 2021,
+     "how": "of all firms with 10 or more persons; 7.65 used AI",
+     "source": "Eurostat, dataset isoc_eb_ai, EU27, enterprises with 10 or more persons (data API, updated 15 June 2026)",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ai?format=JSON&geo=EU27_2020&size_emp=GE10&unit=PC_ENT&nace_r2=C10-S951_X_K",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 3.63,
+     "unit": "percent of EU firms, same",
+     "year": 2024,
+     "how": "13.48 used AI, so outside providers served 27 of 100 users, down from 35 of 100 in 2021 (derived)",
+     "source": "Eurostat, dataset isoc_eb_ai, EU27, enterprises with 10 or more persons (data API, updated 15 June 2026)",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ai?format=JSON&geo=EU27_2020&size_emp=GE10&unit=PC_ENT&nace_r2=C10-S951_X_K",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 7.35,
+     "unit": "percent of EU firms using ready-made commercial AI software",
+     "year": 2024,
+     "how": "3.75 in 2021",
+     "source": "Eurostat, dataset isoc_eb_ai, EU27, enterprises with 10 or more persons (data API, updated 15 June 2026)",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ai?format=JSON&geo=EU27_2020&size_emp=GE10&unit=PC_ENT&nace_r2=C10-S951_X_K",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 19.95,
+     "unit": "percent of EU firms using AI",
+     "year": 2025,
+     "how": "13.48 in 2024, 8.06 in 2023",
+     "source": "Eurostat, dataset isoc_eb_ai, EU27, enterprises with 10 or more persons (data API, updated 15 June 2026)",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ai?format=JSON&geo=EU27_2020&size_emp=GE10&unit=PC_ENT&nace_r2=C10-S951_X_K",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 7.76,
+     "unit": "percent of EU firms not using AI for lack of expertise",
+     "year": 2025,
+     "how": "of all firms with 10 or more persons; 4.45 in 2023",
+     "source": "Eurostat, dataset isoc_eb_ai, EU27, enterprises with 10 or more persons (data API, updated 15 June 2026)",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ai?format=JSON&geo=EU27_2020&size_emp=GE10&unit=PC_ENT&nace_r2=C10-S951_X_K",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 57.8,
+     "unit": "percent of US businesses on Ramp that paid for AI",
+     "year": 2026,
+     "how": "November 2026; customers of one card firm",
+     "source": "Ramp AI Index (card and bill data of Ramp's own customers)",
+     "url": "https://ramp.com/data/ai-index",
+     "read": "2026-12-27",
+     "basis": "reported"
+    },
+    {
+     "value": 16.1,
+     "unit": "dollars a month per employee, median AI spend of paying firms",
+     "year": 2026,
+     "how": "mostly software, not advice",
+     "source": "Ramp AI Index (card and bill data of Ramp's own customers)",
+     "url": "https://ramp.com/data/ai-index",
+     "read": "2026-12-27",
+     "basis": "reported"
+    },
+    {
+     "value": 1441,
+     "unit": "thousand job openings, professional and business services",
+     "year": 2026,
+     "how": "October 2026; 1,268 a year before",
+     "source": "BLS JOLTS table 1, October 2026",
+     "url": "https://www.bls.gov/news.release/jolts.t01.htm",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 95290,
+     "unit": "dollars, median management analyst wage",
+     "year": 2022,
+     "how": "then 101,860 in May 2025: up 6.9% in money of the day, but down 2.8% after prices",
+     "source": "BLS OEWS May 2022, 13-1111",
+     "url": "https://www.bls.gov/oes/2022/may/oes131111.htm",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "source2": "https://www.bls.gov/regions/mid-atlantic/data/consumerpriceindexhistorical_us_table.htm",
+     "mended": "mended by the second reader: the change after prices was missing (US consumer price index 292.296 in May 2022, 321.465 in May 2025)"
+    },
+    {
+     "value": 64,
+     "unit": "percent of AI-using US firms that changed nothing to use it: no training, no new staff, no outside help",
+     "year": 2026,
+     "how": "same survey, counted by firms. Not needing help is the common case",
+     "source": "US Census Bureau working paper CES 26-25 (April 2026), BTOS AI supplement",
+     "url": "https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-25.pdf",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "added": "second reader"
+    },
+    {
+     "value": 74.7,
+     "unit": "percent of new US professional establishments with staff still open after one year",
+     "year": 2026,
+     "how": "born in the year to March 2025. For those born in the year to March 2015 it was 81.6. All private: 78.9 against 79.6, so this trade fell from above the average to below it",
+     "source": "BLS Business Employment Dynamics, table 7, NAICS 54",
+     "url": "https://www.bls.gov/bdm/us_age_naics_54_table7.txt",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "source2": "https://www.bls.gov/bdm/us_age_naics_00_table7.txt",
+     "added": "second reader"
+    },
+    {
+     "value": 1187781,
+     "unit": "US consulting firms without staff",
+     "year": 2024,
+     "how": "1,036,353 in 2022: up 14.6 percent in two years, while the share with 100,000 dollars or more of receipts stayed at 14.1 percent. Before: 920,324 firms in 2019 (12.3 percent), 660,640 in 2012 (12.2 percent), not quite alike, since the size limits were changed in 2022",
+     "source": "US Census Bureau, Nonemployer Statistics 2024, NAICS 5416, consulting (data.census.gov, table NS00NONEMP)",
+     "url": "https://data.census.gov/table/NONEMP2024.NS00NONEMP?q=NS00NONEMP&codeset=naics~5416",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "source2": "https://data.census.gov/table/NONEMP2022.NS00NONEMP?q=NS00NONEMP&codeset=naics~54:5415:5416",
+     "added": "second reader"
+    },
+    {
+     "value": 867115,
+     "unit": "applications for a tax number in US professional services, January to November",
+     "year": 2026,
+     "how": "674,715 in the same months of 2025: up 28.5 percent, while fewer establishments with staff open",
+     "source": "Census Business Formation Statistics, professional services, applications, monthly, via FRED (BABANAICS54SAUS)",
+     "url": "https://fred.stlouisfed.org/data/BABANAICS54SAUS",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "added": "second reader"
+    }
+   ],
+   "alike": "Mended by the second reader. Each year survived makes the next likelier: of US professional establishments with staff born in the year to March 2016, 18 in 100 closed in the first year and 8 in 100 of those left in the tenth (BLS, table 7). Whether a first client foretells a second: not found.",
+   "weak": [
+    "US survival is for the whole trade with staff; offices of one to five are not separated. The European count is for advisers without staff, but Eurostat marks it as its own estimate.",
+    "Establishments are workplaces, not firms: a new branch of an old firm counts as a new one.",
+    "Consulting firms without staff are now counted by receipts (Census 2024), before costs. What an office with one to five staff leaves for its owner is in no source that was opened.",
+    "What firms paid for outside help in dollars: not found.",
+    "No counted day rate for AI advisers in the United States.",
+    "The first customer: nobody has counted."
+   ],
+   "mended": "mended by the second reader: all 16 survival shares stood, but the count of starters was the peak of 2022 and not the newest: 159,398 in the year to March 2026, down 18 percent. The newest starters also last less long. The Census count of consulting firms without staff, which the first reader could not open, was read and added, as were starting money, the time to a first payroll and the share of all applicants who ever hire.",
+   "sources": [
+    {
+     "source": "BLS Business Employment Dynamics, table 7, NAICS 54",
+     "url": "https://www.bls.gov/bdm/us_age_naics_54_table7.txt",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "BLS Business Employment Dynamics, table 7, total private",
+     "url": "https://www.bls.gov/bdm/us_age_naics_00_table7.txt",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "BLS Occupational Outlook Handbook, management analysts",
+     "url": "https://www.bls.gov/ooh/business-and-financial/management-analysts.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "BLS OEWS May 2022, 13-1111",
+     "url": "https://www.bls.gov/oes/2022/may/oes131111.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "IT Jobs Watch, UK contract adverts for consultants",
+     "url": "https://www.itjobswatch.co.uk/contracts/uk/consultant.do",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "US Census Bureau working paper CES 26-25 (April 2026), BTOS AI supplement",
+     "url": "https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-25.pdf",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Eurostat, dataset isoc_eb_ai, EU27, enterprises with 10 or more persons (data API, updated 15 June 2026)",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ai?format=JSON&geo=EU27_2020&size_emp=GE10&unit=PC_ENT&nace_r2=C10-S951_X_K",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Ramp AI Index (card and bill data of Ramp's own customers)",
+     "url": "https://ramp.com/data/ai-index",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "BLS JOLTS table 1, October 2026",
+     "url": "https://www.bls.gov/news.release/jolts.t01.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "US Census Bureau, Nonemployer Statistics 2024, NAICS 5416, consulting (data.census.gov, table NS00NONEMP)",
+     "url": "https://data.census.gov/table/NONEMP2024.NS00NONEMP?q=NS00NONEMP&codeset=naics~5416",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Census Business Formation Statistics, professional services, applications, monthly, via FRED (BABANAICS54SAUS)",
+     "url": "https://fred.stlouisfed.org/data/BABANAICS54SAUS",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Eurostat, dataset bd_size, EU27, advice (M702) and software (J62) firms with no employees: births and survival (data API, updated 23 October 2026)",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bd_size?format=JSON&geo=EU27_2020&sizeclas=0&nace_r2=M702&nace_r2=M70&nace_r2=J62&nace_r2=P&nace_r2=F43&nace_r2=B-S_X_O_S94&nace_r2=B-S_X_K642&indic_sbs=ENT_SRVLR_BRTH_PC&indic_sbs=ENT_BRTH_NR&sinceTimePeriod=2021",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Census Business Formation Statistics, professional services, firms with a payroll within eight quarters, via FRED (BFBF8QNAICS54SAUS)",
+     "url": "https://fred.stlouisfed.org/data/BFBF8QNAICS54SAUS",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Eurostat, older dataset bd_9bd_sz_cl_r2 (2004 to 2020), EU27, advice and software firms with no employees, survival (data API)",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/bd_9bd_sz_cl_r2?format=JSON&geo=EU27_2020&sizeclas=0&nace_r2=M702&nace_r2=M70&nace_r2=J62&nace_r2=F43&nace_r2=M&indic_sb=V97041&indic_sb=V97043&indic_sb=V97045&indic_sb=V11920&sinceTimePeriod=2018",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Census Business Formation Statistics, professional services, quarters from application to first payroll, via FRED (BFDUR4QNAICS54NSAUS)",
+     "url": "https://fred.stlouisfed.org/data/BFDUR4QNAICS54NSAUS",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Census Business Formation Statistics, professional services, quarters to first payroll within eight quarters, via FRED (BFDUR8QNAICS54NSAUS)",
+     "url": "https://fred.stlouisfed.org/data/BFDUR8QNAICS54NSAUS",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "US Census Bureau, Annual Survey of Entrepreneurs 2016, table SE1600CSCB08, starting money, NAICS 54 (data.census.gov)",
+     "url": "https://data.census.gov/table?q=SE1600CSCB08&codeset=naics~54",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "US Census Bureau, Survey of Business Owners 2012, table SB1200CSCB16, starting money, NAICS 54 (data.census.gov)",
+     "url": "https://data.census.gov/table?q=SB1200CSCB16&codeset=naics~54",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Fairlie, Karlan, Zinman, Behind the GATE Experiment, American Economic Journal: Economic Policy 2015 (abstract)",
+     "url": "https://www.aeaweb.org/articles?id=10.1257/pol.20120337",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "BLS, Consumer Price Index, US city average, all items, historical table",
+     "url": "https://www.bls.gov/regions/mid-atlantic/data/consumerpriceindexhistorical_us_table.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "US Census Bureau, Nonemployer Statistics 2022, NAICS 54, 5415 and 5416 (data.census.gov)",
+     "url": "https://data.census.gov/table/NONEMP2022.NS00NONEMP?q=NS00NONEMP&codeset=naics~54:5415:5416",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "US Census Bureau, Nonemployer Statistics, what is counted",
+     "url": "https://www.census.gov/programs-surveys/nonemployer-statistics/about.html",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "US Census Bureau, Nonemployer Statistics, methods",
+     "url": "https://www.census.gov/programs-surveys/nonemployer-statistics/technical-documentation/methodology.html",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "US Census Bureau, Nonemployer Statistics 2019, NAICS 54, 5415 and 5416 (data.census.gov)",
+     "url": "https://data.census.gov/table/NONEMP2019.NS1900NONEMP?q=NS1900NONEMP&codeset=naics~54:5415:5416",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "US Census Bureau, Nonemployer Statistics 2012, NAICS 54, 5415 and 5416 (data.census.gov)",
+     "url": "https://data.census.gov/table/NONEMP2012.NS1200NONEMP?q=NS1200NONEMP&codeset=naics~54:5415:5416",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Eurostat, business demography, methods (size class is that of the year of birth)",
+     "url": "https://ec.europa.eu/eurostat/cache/metadata/EN/bd_sims.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Census Business Formation Statistics, professional services, firms with a payroll within four quarters, via FRED (BFBF4QNAICS54SAUS)",
+     "url": "https://fred.stlouisfed.org/data/BFBF4QNAICS54SAUS",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "public-grants",
+   "name": "Public research money and prizes",
+   "what": "Apply to a public office for money for a small firm, a piece of science or a work in the arts or humanities.",
+   "tries": [
+    {
+     "value": 62592,
+     "unit": "applications for NIH research project grants",
+     "year": 2025,
+     "how": "applications, not people; 55,418 in 2024",
+     "source": "NIH Extramural Nexus, fiscal year 2025 by the numbers",
+     "url": "https://www.grants.nih.gov/news-events/nih-extramural-nexus-news/2026/03/fiscal-year-2025-by-the-numbers-extramural-grant-investments-in-research",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 49609,
+     "unit": "persons who applied for NIH research project grants",
+     "year": 2025,
+     "how": "persons, not applications; 45,555 in 2024",
+     "source": "NIH Data Book, report 164, persons funded in the year",
+     "url": "https://report.nih.gov/nihdatabook/report/164",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "added": "second reader"
+    },
+    {
+     "value": 37145,
+     "unit": "proposals NSF evaluated",
+     "year": 2026,
+     "how": "all programmes, fiscal 2026; 43,491 in 2025, 40,434 in 2024, 49,421 in 2017",
+     "source": "US National Science Foundation, NSF by Numbers, funding trends (dashboard)",
+     "url": "https://tableau.external.nsf.gov/views/NSFbyNumbers/Trends",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "source2": "https://www.nsf.gov/about/about-nsf-by-the-numbers",
+     "mended": "mended by the second reader: stood as 43,532 for 2025, second hand from a university page; NSF's own dashboard gives 43,491 for that year and a newer one"
+    },
+    {
+     "value": 4468,
+     "unit": "applications for NIH SBIR Phase I",
+     "year": 2025,
+     "how": "first stage; 3,718 in 2024, 3,014 in 2023, 2,503 in 1998",
+     "source": "NIH Data Book, report 115, first stage small firm grants (SBIR)",
+     "url": "https://report.nih.gov/nihdatabook/report/115",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mended": "mended by the second reader: stood as reported by a consultant; NIH's own table gives the same number"
+    },
+    {
+     "value": 923,
+     "unit": "full applications to the EIC Accelerator, one cut-off",
+     "year": 2025,
+     "how": "1 October 2025; short proposals before that are not counted. Since 2026 there are four cut-offs a year and not two, so the 453 of May to July 2026 are not a fall by half",
+     "source": "European Innovation Council news, 17 October 2025",
+     "url": "https://eic.ec.europa.eu/news/strong-interest-eic-accelerator-funding-923-companies-applying-final-2025-cut-2025-10-17_en",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mended": "mended by the second reader: that later rounds are of another kind was not said"
+    },
+    {
+     "value": 1033,
+     "unit": "applications a year for NEH Fellowships",
+     "year": 2026,
+     "how": "average of the last five competitions, page read 2026",
+     "source": "NEH Fellowships program page",
+     "url": "https://www.neh.gov/grants/research/fellowships",
+     "read": "2026-12-27",
+     "basis": "measured"
+    }
+   ],
+   "reach": [
+    {
+     "mark": "funded: NIH research project grant",
+     "after_years": null,
+     "share": 0.185,
+     "population": "applications, fiscal year 2024",
+     "how": "NIH success rate",
+     "year": 2024,
+     "unit": "share",
+     "source": "NIH Extramural Nexus, fiscal year 2025 by the numbers",
+     "url": "https://www.grants.nih.gov/news-events/nih-extramural-nexus-news/2026/03/fiscal-year-2025-by-the-numbers-extramural-grant-investments-in-research",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "ladder": null
+    },
+    {
+     "mark": "funded: NIH research project grant",
+     "after_years": null,
+     "share": 0.13,
+     "population": "applications, not persons, fiscal year 2025",
+     "how": "8,161 awards; NIH's own success rate. NIH says part of the fall comes from paying more grants up front for several years",
+     "year": 2025,
+     "unit": "share",
+     "source": "NIH Extramural Nexus, fiscal year 2025 by the numbers",
+     "url": "https://www.grants.nih.gov/news-events/nih-extramural-nexus-news/2026/03/fiscal-year-2025-by-the-numbers-extramural-grant-investments-in-research",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "ladder": null,
+     "mended": "mended by the second reader: that these are applications and not persons is now said, with the reason for the fall"
+    },
+    {
+     "mark": "funded: NIH research project grant, counted by person, in the same year",
+     "after_years": null,
+     "share": 0.203,
+     "population": "all 49,609 persons who applied in fiscal year 2025",
+     "how": "10,090 were funded; 0.28 in 2024, 0.37 in 1999",
+     "year": 2025,
+     "unit": "share",
+     "source": "NIH Data Book, report 164, persons funded in the year",
+     "url": "https://report.nih.gov/nihdatabook/report/164",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "added": "second reader"
+    },
+    {
+     "mark": "holds an NIH research project grant in the year, new or running",
+     "after_years": null,
+     "share": 0.385,
+     "population": "all 95,859 persons who applied for one or held one in fiscal years 2021 to 2025",
+     "how": "36,911 held one in fiscal 2025. A share at one moment, not the chance of being funded within five years. 0.408 in 2024, 0.313 in 2014, 0.449 in 2003",
+     "year": 2025,
+     "unit": "share",
+     "source": "NIH Data Book, report 303, persons who hold a grant, of all who applied or held one in five years",
+     "url": "https://report.nih.gov/nihdatabook/report/303",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "added": "second reader"
+    },
+    {
+     "mark": "funded: NIH SBIR Phase I",
+     "after_years": null,
+     "share": 0.078,
+     "population": "small firm applications",
+     "how": "349 of 4,468. It was 0.10 in 2024, 0.16 in 2023, 0.28 in 2008 and 0.28 in 1998. Of those who then asked for the second stage 0.15 got it in 2025 (274 of 1,875), 0.26 in 2023",
+     "year": 2025,
+     "unit": "share",
+     "source": "NIH Data Book, report 115, first stage small firm grants (SBIR)",
+     "url": "https://report.nih.gov/nihdatabook/report/115",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "ladder": "sbir",
+     "source2": "https://report.nih.gov/nihdatabook/report/116",
+     "mended": "mended by the second reader: stood as reported by a consultant; now from NIH's own table, with earlier years"
+    },
+    {
+     "mark": "funded: NSF, any programme",
+     "after_years": null,
+     "share": 0.163,
+     "population": "proposals, not persons, fiscal year 2026",
+     "how": "6,067 of 37,145. It was 0.19 in 2025 (8,336 of 43,491), 0.26 in 2024 (10,573 of 40,434) and 0.23 in 2017 (11,453 of 49,421)",
+     "year": 2026,
+     "unit": "share",
+     "source": "US National Science Foundation, NSF by Numbers, funding trends (dashboard)",
+     "url": "https://tableau.external.nsf.gov/views/NSFbyNumbers/Trends",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "ladder": null,
+     "source2": "https://www.nsf.gov/about/about-nsf-by-the-numbers",
+     "mended": "mended by the second reader: stood as 0.19 for 2025, second hand from a university page; NSF's own newest count is lower"
+    },
+    {
+     "mark": "funded: NSF SBIR Phase I, lower end",
+     "after_years": null,
+     "share": 0.1,
+     "population": "proposals over past years",
+     "how": "NSF says between 10% and 20%",
+     "year": 2026,
+     "unit": "share",
+     "source": "NSF America's Seed Fund, review and decision",
+     "url": "https://seedfund.nsf.gov/apply/review-decision",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "ladder": null,
+     "share_high": 0.2
+    },
+    {
+     "mark": "invited to interview: EIC Accelerator",
+     "after_years": null,
+     "share": 0.356,
+     "population": "1,211 full applications, October 2024 cut-off",
+     "how": "431 of 1,211",
+     "year": 2025,
+     "unit": "share",
+     "source": "European Innovation Council news, 17 February 2025",
+     "url": "https://eic.ec.europa.eu/news/eic-accelerator-71-companies-selected-most-competitive-funding-round-so-far-2025-02-17_en",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "ladder": "eic24"
+    },
+    {
+     "mark": "funded: EIC Accelerator",
+     "after_years": null,
+     "share": 0.059,
+     "population": "1,211 full applications, October 2024 cut-off",
+     "how": "71 of 1,211",
+     "year": 2025,
+     "unit": "share",
+     "source": "European Innovation Council news, 17 February 2025",
+     "url": "https://eic.ec.europa.eu/news/eic-accelerator-71-companies-selected-most-competitive-funding-round-so-far-2025-02-17_en",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "ladder": "eic24"
+    },
+    {
+     "mark": "invited to interview: EIC Accelerator",
+     "after_years": null,
+     "share": 0.131,
+     "population": "923 full applications, October 2025 cut-off",
+     "how": "121 of 923; the two counts are from two EIC pages, and the first announced the dates of the second",
+     "year": 2026,
+     "unit": "share",
+     "source": "European Innovation Council news, 17 February 2026",
+     "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "ladder": "eic25",
+     "source2": "https://eic.ec.europa.eu/news/strong-interest-eic-accelerator-funding-923-companies-applying-final-2025-cut-2025-10-17_en",
+     "mended": "mended by the second reader: that the two pages belong together was inferred; the October page itself announced the juries of January 2026 and decisions by the end of February"
+    },
+    {
+     "mark": "funded: EIC Accelerator",
+     "after_years": null,
+     "share": 0.066,
+     "population": "923 full applications, October 2025 cut-off",
+     "how": "61 of 923; the two counts are from two EIC pages, and the first announced the dates of the second",
+     "year": 2026,
+     "unit": "share",
+     "source": "European Innovation Council news, 17 February 2026",
+     "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "ladder": "eic25",
+     "source2": "https://eic.ec.europa.eu/news/strong-interest-eic-accelerator-funding-923-companies-applying-final-2025-cut-2025-10-17_en",
+     "mended": "mended by the second reader: that the two pages belong together was inferred; the October page itself announced the juries of January 2026 and decisions by the end of February"
+    },
+    {
+     "mark": "invited to interview: EIC Accelerator",
+     "after_years": null,
+     "share": 0.194,
+     "population": "453 full applications, cut-off of May to July 2026",
+     "how": "88 of 453",
+     "year": 2026,
+     "unit": "share",
+     "source": "European Innovation Council news, 16 November 2026",
+     "url": "https://eic.ec.europa.eu/news/european-innovation-council-selects-35-deep-tech-companies-its-accelerator-support-2026-11-16_en",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "ladder": "eic26",
+     "mended": "mended by the second reader: which of the 2026 rounds it is was not said"
+    },
+    {
+     "mark": "funded: EIC Accelerator",
+     "after_years": null,
+     "share": 0.077,
+     "population": "453 full applications, cut-off of May to July 2026",
+     "how": "35 of 453",
+     "year": 2026,
+     "unit": "share",
+     "source": "European Innovation Council news, 16 November 2026",
+     "url": "https://eic.ec.europa.eu/news/european-innovation-council-selects-35-deep-tech-companies-its-accelerator-support-2026-11-16_en",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "ladder": "eic26",
+     "mended": "mended by the second reader: which of the 2026 rounds it is was not said"
+    },
+    {
+     "mark": "funded: NEH Fellowship",
+     "after_years": null,
+     "share": 0.07,
+     "population": "applications, five competitions",
+     "how": "about 69 of 1,033; NEH prints 7%",
+     "year": 2026,
+     "unit": "share",
+     "source": "NEH Fellowships program page",
+     "url": "https://www.neh.gov/grants/research/fellowships",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "ladder": null
+    }
+   ],
+   "spread": [
+    {
+     "who": "size of one award, not a person's income: NEH Fellowship (maximum)",
+     "year": 2026,
+     "unit": "dollars",
+     "p10": null,
+     "p50": null,
+     "p90": null,
+     "p99": null,
+     "how": "maximum 60,000 dollars, 5,000 a month, 6 to 12 months",
+     "source": "NEH Fellowships program page",
+     "url": "https://www.neh.gov/grants/research/fellowships",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "maximum": 60000
+    },
+    {
+     "who": "size of one award: NIH research project grant (average)",
+     "year": 2025,
+     "unit": "dollars",
+     "p10": null,
+     "p50": null,
+     "p90": null,
+     "p99": null,
+     "how": "620,265 in 2024",
+     "source": "NIH Extramural Nexus, fiscal year 2025 by the numbers",
+     "url": "https://www.grants.nih.gov/news-events/nih-extramural-nexus-news/2026/03/fiscal-year-2025-by-the-numbers-extramural-grant-investments-in-research",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mean": 675426
+    }
+   ],
+   "first_money": {
+    "middle": null,
+    "slowest_tenth": null,
+    "note": "NSF SBIR: decision 5 to 7 months after the deadline (NSF's own page). Time to first payment not counted.",
+    "source": "NSF America's Seed Fund, review and decision",
+    "url": "https://seedfund.nsf.gov/apply/review-decision",
+    "read": "2026-12-27"
+   },
+   "needs": {
+    "money": null,
+    "time": {
+     "value": 116,
+     "unit": "hours of the leader's time for one application",
+     "year": 2015,
+     "how": "average; fellow applicants spent 55 hours more. 195 US academics who had applied to NASA, NIH or NSF since 2009, 113 in astronomy and 82 in psychology; who did not answer is not known",
+     "source": "von Hippel and von Hippel, To Apply or Not to Apply, PLOS ONE 2015",
+     "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0118494",
+     "read": "2026-12-27",
+     "basis": "study",
+     "added": "second reader"
+    },
+    "note": "For small firms and for the arts the time is not counted."
+   },
+   "raises": [
+    {
+     "value": 28,
+     "unit": "percent full professors 10 to 16 years later for near winners of a Dutch early grant, against 19 for near losers",
+     "year": 2018,
+     "how": "applicants just above and below the funding line. Near winners also won a mid-career grant more often, 26 against 10 percent, in part because more of them applied, 59 against 40 percent. After eight years they had about 180,000 euros more",
+     "source": "Bol, de Vaan, van de Rijt, PNAS 2018",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5948972/",
+     "read": "2026-12-27",
+     "basis": "study",
+     "what": "winning the first grant",
+     "strength": "break in the rules",
+     "mended": "mended by the second reader: two rows are now one: the second called applying again the cause, but what was tested is winning; applying again is part of how it works"
+    },
+    {
+     "value": 2,
+     "unit": "times the chance of later venture money",
+     "year": 2017,
+     "how": "firms ranked just above and below the line for a small grant of the Energy Department; also more patents, and stronger for firms short of money. The author's report of 2019 (over 4,500 firms, 1995 to 2013, a grant of 150,000 dollars) adds about 19 percent more staff, 29 percent more payroll and 15 percent more sales than without it. The founder's own pay rose about 47 percent, but that is sure only at the 10 percent level. For the larger second grant no effect on staff, payroll, sales or pay was found",
+     "source": "Howell, American Economic Review 2017 (abstract)",
+     "url": "https://ideas.repec.org/a/aea/aecrev/v107y2017i4p1136-64.html",
+     "read": "2026-12-27",
+     "basis": "study",
+     "what": "winning a small-firm Phase I grant",
+     "strength": "break in the rules",
+     "source2": "https://www.energy.gov/sites/prod/files/2019/03/f60/sbir-eere-fe-analysis-howell-report-2019.pdf",
+     "mended": "mended by the second reader: the sizes for staff, pay and sales were missing"
+    },
+    {
+     "value": 12,
+     "unit": "points more chance of later venture money, if the call was open to any idea",
+     "year": 2025,
+     "how": "2,283 firms that applied to the Air Force from 2017 to 2019 and had never won such a grant, just above and below the line. Also 11 points more chance of a military contract outside the scheme and 9 points more of a patent. Where the office had named what it wanted, winning brought none of these, only more grants of the same kind. So the doubling found at the Energy Department does not hold everywhere",
+     "source": "Howell, Rathje, Van Reenen, Wong, Journal of Political Economy 2025 (open version at LSE)",
+     "url": "https://researchonline.lse.ac.uk/id/eprint/128343/3/AF_SBIR_paper.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "what": "a small-firm grant in an open call, not in a narrow one",
+     "strength": "break in the rules",
+     "added": "second reader"
+    },
+    {
+     "value": 1,
+     "unit": "additional publication in five years (7% more) from an NIH grant",
+     "year": 2011,
+     "how": "all NIH R01 applications 1980-2000; losers found other money",
+     "source": "Jacob and Lefgren, Journal of Public Economics 2011 (abstract)",
+     "url": "https://ideas.repec.org/a/eee/pubeco/v95y2011i9p1168-1177.html",
+     "read": "2026-12-27",
+     "basis": "study",
+     "what": "winning an R01",
+     "strength": "break in the rules"
+    },
+    {
+     "value": 6.1,
+     "unit": "points more chance that a paper is among the top 5 percent by citations, for near losers who stayed",
+     "year": 2019,
+     "how": "NIH applicants early in their career, 1990 to 2005, 623 just below and 561 just above the line; over ten years. In the first five years 16.1 against 13.3 percent of papers were hits. Only those who stayed are compared: a near miss also made it 12.6 points likelier to vanish from NIH for good within ten years",
+     "source": "Wang, Jones, Wang, arXiv 1903.06958",
+     "url": "https://arxiv.org/abs/1903.06958",
+     "read": "2026-12-27",
+     "basis": "study",
+     "what": "staying after a near miss",
+     "strength": "break in the rules",
+     "mended": "mended by the second reader: a 'more than 10 percent' stood among the reach shares as if it were a share of starters; it is an added chance against near winners and belongs here. The size of the gain was missing"
+    }
+   ],
+   "takes": "No middleman share counted. In Europe 74% of October 2025 applicants asked for money with equity, which the public fund takes.",
+   "drift": [
+    {
+     "value": 10265,
+     "unit": "competing NIH research project awards (new and renewed)",
+     "year": 2024,
+     "how": "8,161 in 2025, down 20.5%, while applications rose 12.9%. NIH says part of the fall comes from paying more grants up front for several years",
+     "source": "NIH Extramural Nexus, fiscal year 2025 by the numbers",
+     "url": "https://www.grants.nih.gov/news-events/nih-extramural-nexus-news/2026/03/fiscal-year-2025-by-the-numbers-extramural-grant-investments-in-research",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mended": "mended by the second reader: the unit said new awards; NIH counts new and renewed ones, and gives a reason for the fall"
+    },
+    {
+     "value": 18.5,
+     "unit": "percent NIH success rate",
+     "year": 2024,
+     "how": "13.0 in 2025. Before: 27 in 1995, 32 in 2000, 17 in 2013, 21 in 2023. Shares of applications",
+     "source": "NIH Extramural Nexus, fiscal year 2025 by the numbers",
+     "url": "https://www.grants.nih.gov/news-events/nih-extramural-nexus-news/2026/03/fiscal-year-2025-by-the-numbers-extramural-grant-investments-in-research",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "source2": "https://report.nih.gov/nihdatabook/report/20",
+     "mended": "mended by the second reader: the long series was missing"
+    },
+    {
+     "value": 1211,
+     "unit": "EIC full applications in one round",
+     "year": 2025,
+     "how": "October 2024 cut-off; 923 in October 2025. The 453 of May to July 2026 are not to be compared: since 2026 there are four cut-offs a year and not two",
+     "source": "European Innovation Council news, 17 February 2025",
+     "url": "https://eic.ec.europa.eu/news/eic-accelerator-71-companies-selected-most-competitive-funding-round-so-far-2025-02-17_en",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mended": "mended by the second reader: the three counts were set side by side as if they were alike"
+    },
+    {
+     "value": 74,
+     "unit": "percent of EIC applicants seeking grant with equity",
+     "year": 2025,
+     "how": "683 of 923",
+     "source": "European Innovation Council news, 17 October 2025",
+     "url": "https://eic.ec.europa.eu/news/strong-interest-eic-accelerator-funding-923-companies-applying-final-2025-cut-2025-10-17_en",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 26,
+     "unit": "percent of NSF proposals funded",
+     "year": 2024,
+     "how": "19 in 2025, 16 in 2026; 23 in 2017",
+     "source": "US National Science Foundation, NSF by Numbers, funding trends (dashboard)",
+     "url": "https://tableau.external.nsf.gov/views/NSFbyNumbers/Trends",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "source2": "https://www.nsf.gov/about/about-nsf-by-the-numbers",
+     "added": "second reader"
+    },
+    {
+     "value": 8,
+     "unit": "percent of first stage small firm applications funded by NIH",
+     "year": 2025,
+     "how": "10 in 2024, 16 in 2023, 28 in 2008 and in 1998; applications rose from 3,014 in 2023 to 4,468",
+     "source": "NIH Data Book, report 115, first stage small firm grants (SBIR)",
+     "url": "https://report.nih.gov/nihdatabook/report/115",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "added": "second reader"
+    }
+   ],
+   "alike": "A first grant foretells the next: 26% of near winners got a mid-career grant against 10% of near losers, much of it because they applied again (Bol and others 2018). Most small firms try only once: 71 percent of those that applied to two offices of the Energy Department from 1995 to 2013 (Howell 2019; added by the second reader).",
+   "weak": [
+    "NIH and NSF rates are shares of applications unless the row says persons; one person can send several.",
+    "NSF SBIR FY2025, DoE SBIR applications and the NEA's share were not found (403, 404, no counts on the page).",
+    "Science and arts prizes: nobody has counted here who entered.",
+    "The founder's own pay after a small-firm grant is known from one study only, and only weakly.",
+    "EIC shares are of full applications; most drop out at the short proposal, which is not counted.",
+    "Hours for one application are from a survey of 195 academics who chose to answer."
+   ],
+   "mended": "mended by the second reader: the greatest fault of the file: a tenth who 'disappear after a near miss' stood as a share of starters, but it is an added chance against near winners; it was moved to what raises the chance. NSF and NIH small-firm rates now come from the offices themselves, with the newest year: NSF 16 percent in 2026. Shares for persons were added beside those for applications. The famous doubling of venture money after a small grant did not hold in the Air Force's ordinary calls; that study was added.",
+   "sources": [
+    {
+     "source": "NIH Extramural Nexus, fiscal year 2025 by the numbers",
+     "url": "https://www.grants.nih.gov/news-events/nih-extramural-nexus-news/2026/03/fiscal-year-2025-by-the-numbers-extramural-grant-investments-in-research",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "NSF America's Seed Fund, review and decision",
+     "url": "https://seedfund.nsf.gov/apply/review-decision",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "European Innovation Council news, 17 February 2025",
+     "url": "https://eic.ec.europa.eu/news/eic-accelerator-71-companies-selected-most-competitive-funding-round-so-far-2025-02-17_en",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "European Innovation Council news, 17 October 2025",
+     "url": "https://eic.ec.europa.eu/news/strong-interest-eic-accelerator-funding-923-companies-applying-final-2025-cut-2025-10-17_en",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "European Innovation Council news, 17 February 2026",
+     "url": "https://eic.ec.europa.eu/news/61-start-ups-and-smes-secure-eic-support-latest-round-eic-accelerator-2026-02-17_en",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "European Innovation Council news, 16 November 2026",
+     "url": "https://eic.ec.europa.eu/news/european-innovation-council-selects-35-deep-tech-companies-its-accelerator-support-2026-11-16_en",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "NEH Fellowships program page",
+     "url": "https://www.neh.gov/grants/research/fellowships",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Howell, American Economic Review 2017 (abstract)",
+     "url": "https://ideas.repec.org/a/aea/aecrev/v107y2017i4p1136-64.html",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Jacob and Lefgren, Journal of Public Economics 2011 (abstract)",
+     "url": "https://ideas.repec.org/a/eee/pubeco/v95y2011i9p1168-1177.html",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Bol, de Vaan, van de Rijt, PNAS 2018",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5948972/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Wang, Jones, Wang, arXiv 1903.06958",
+     "url": "https://arxiv.org/abs/1903.06958",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "NIH Data Book, report 164, persons funded in the year",
+     "url": "https://report.nih.gov/nihdatabook/report/164",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "US National Science Foundation, NSF by Numbers, funding trends (dashboard)",
+     "url": "https://tableau.external.nsf.gov/views/NSFbyNumbers/Trends",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "US National Science Foundation, NSF by the Numbers (page that leads to the dashboard)",
+     "url": "https://www.nsf.gov/about/about-nsf-by-the-numbers",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "NIH Data Book, report 115, first stage small firm grants (SBIR)",
+     "url": "https://report.nih.gov/nihdatabook/report/115",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "NIH Data Book, report 303, persons who hold a grant, of all who applied or held one in five years",
+     "url": "https://report.nih.gov/nihdatabook/report/303",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "NIH Data Book, report 116, second stage small firm grants (SBIR)",
+     "url": "https://report.nih.gov/nihdatabook/report/116",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "von Hippel and von Hippel, To Apply or Not to Apply, PLOS ONE 2015",
+     "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0118494",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Howell, report to the US Department of Energy on its small firm grants, February 2019",
+     "url": "https://www.energy.gov/sites/prod/files/2019/03/f60/sbir-eere-fe-analysis-howell-report-2019.pdf",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Howell, Rathje, Van Reenen, Wong, Journal of Political Economy 2025 (open version at LSE)",
+     "url": "https://researchonline.lse.ac.uk/id/eprint/128343/3/AF_SBIR_paper.pdf",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "NIH Data Book, report 20, research project grants, success rate by year",
+     "url": "https://report.nih.gov/nihdatabook/report/20",
+     "read": "2026-12-27"
+    }
+   ]
+  }
+ ],
+ "thin": [
+  "Web search budget ran out more than once, so several sources were not looked for.",
+  "BLS refuses a script client; its pages were read with the ordinary page reader. NBER, PNAS, SBIR review chapters and some agency pages refused, and were left.",
+  "Numbers were taken through a page reader that summarises. The second reader opened all 49 sources again; the figures that carry most were read on the page itself or in its full text.",
+  "Starters are now counted as applications for a tax number (US) and as new firms without staff (EU). Neither is a count of persons.",
+  "The best hundredth is now there for firms without staff, as receipts before costs, read between class limits. For wages and for grants it is still missing.",
+  "Two public PDFs (Census CES 26-25, NCSBN 2025 statistics) were saved by the page reader to its own cache when opened; nothing was put in the repository.",
+  "Still open after the second reading: months to the first customer, the income of an office of one to five, what firms paid for outside AI help and at what day rate in the US, who entered for prizes, applications to the Energy Department's small firm grants, the size of the gain in Pallais.",
+  "Refused the second reader and left alone: apprenticeship.gov, nber.org, two Harvard author pages, the Social Security wage tables, one page of the Labor Department, one of the health department on the ten training trials. The full text of the Norwegian study on fields of study did not load.",
+  "A bulk file of the Census (nonemployers by trade, 2024) was not downloaded, since that needs the owner's yes; the same table was read as a page."
+ ],
+ "second_reading": {
+  "read": "2026-12-27",
+  "sources_in_first_version": 49,
+  "sources_opened": 49,
+  "new_sources_opened": 43,
+  "value_wrong_or_out_of_date": 10,
+  "who_year_how_or_basis_mended": 26,
+  "numbers_added": 52,
+  "note": "Every source of the first version was opened, not only every third. What was mended says so in its entry under mended; what is new is marked added. Two second-hand sources were replaced by the offices they cite."
+ }
+}

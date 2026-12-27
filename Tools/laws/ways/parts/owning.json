@@ -1,0 +1,3149 @@
+{
+ "order": "R25",
+ "part": "owning",
+ "read": "2026-12-27",
+ "rows": [
+  {
+   "id": "shares-broad-or-single",
+   "group": 4,
+   "name": "Owning shares broadly against choosing single ones",
+   "what": "Put savings into shares, either spread over the whole market or into shares that one picks, directly or through a paid picker.",
+   "tries": [
+    {
+     "value": 19.0,
+     "unit": "percent of US families holding single shares directly",
+     "year": 2025,
+     "how": "household survey of 4,367 families; a stock of holders, not starters; 21.0 in 2022, 15.2 in 2019; those who sold and left are not seen",
+     "source": "Federal Reserve, Changes in U.S. Family Finances from 2022 to 2025 (Survey of Consumer Finances)",
+     "url": "https://www.federalreserve.gov/publications/october-2026-changes-in-us-family-finances-from-2022-to-2025.htm",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mended": "second reader: stood as 21.0 for 2022"
+    },
+    {
+     "value": 56,
+     "unit": "percent of US families holding shares directly or indirectly",
+     "year": 2025,
+     "how": "survey, includes retirement accounts and funds; 58 in 2022, 53 in 2019; bottom half by income 31, the next 40 percent 77, the top tenth 97",
+     "source": "Federal Reserve, Changes in U.S. Family Finances from 2022 to 2025 (Survey of Consumer Finances)",
+     "url": "https://www.federalreserve.gov/publications/october-2026-changes-in-us-family-finances-from-2022-to-2025.htm",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mended": "second reader: stood as 58 for 2022"
+    },
+    {
+     "value": 62,
+     "unit": "percent of US adults who say they own shares in any form",
+     "year": 2025,
+     "how": "opinion poll, self-told",
+     "source": "Gallup, What percentage of Americans own stock (2025)",
+     "url": "https://news.gallup.com/poll/266807/percentage-americans-owns-stock.aspx",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 360000,
+     "unit": "people day trading in an average year, Taiwan",
+     "year": "1992-2006",
+     "how": "all trades on the exchange; includes those who later gave up, per year",
+     "source": "Barber, Lee, Liu, Odean, The Cross-Section of Speculator Skill (2011 draft)",
+     "url": "https://faculty.haas.berkeley.edu/odean/papers/day%20traders/Day%20Trading%20Skill%20110523.pdf",
+     "read": "2026-12-27",
+     "basis": "study"
+    },
+    {
+     "value": 6890000,
+     "unit": "persons who bought and sold shares within the same day, India",
+     "year": "April 2022 to March 2023",
+     "how": "clients of the ten largest brokers, about 86 percent of all individuals in that market; 1,490,000 in the year to March 2019; all who took part in the year, not starters",
+     "source": "SEBI, Analysis of Intraday Trading by Individuals in Equity Cash Segment (July 2024)",
+     "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2024/1721818140715.pdf",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "added": "second reader"
+    },
+    {
+     "value": 2077000,
+     "unit": "persons who traded futures or options on Indian shares for the first time",
+     "year": "April 2025 to March 2026",
+     "how": "starters, whole market; 3,426,000 the year before, 4,305,000 the year before that; bets on share prices, not ownership",
+     "source": "SEBI, Trading Behaviour of Individual Traders in the Equity Derivatives Segment, FY25 to FY26 (August 2026)",
+     "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787233601328.pdf",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "added": "second reader"
+    }
+   ],
+   "tries_note": "Only the last line counts people who begin. How many people in the US buy their first share in a year was not found.",
+   "reach": [
+    {
+     "value": 48.22,
+     "unit": "percent",
+     "year": "1926-2025",
+     "how": "buy and hold with dividends reinvested",
+     "source": "Morningstar Australia on Bessembinder, One Hundred Years in the U.S. Stock Markets (2026)",
+     "url": "https://www.morningstar.com.au/personal-finance/unconventional-wisdom-lessons-century-returns",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "mark": "single share: ends with more money than put in (whole listed life)",
+     "after_years": null,
+     "counted": "29,754 US common stocks, the dead ones included; counts shares, not persons",
+     "share": 48.22
+    },
+    {
+     "value": 41.17,
+     "unit": "percent",
+     "year": "1926-2025",
+     "how": "buy and hold against bills over the same months",
+     "source": "Morningstar Australia on Bessembinder, One Hundred Years in the U.S. Stock Markets (2026)",
+     "url": "https://www.morningstar.com.au/personal-finance/unconventional-wisdom-lessons-century-returns",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "mark": "single share: beats one-month Treasury bills (whole listed life)",
+     "after_years": null,
+     "counted": "as above; median listed life 6.8 years",
+     "share": 41.17
+    },
+    {
+     "value": 44.8,
+     "unit": "percent",
+     "year": "1990-2020",
+     "how": "100 minus 55.2 percent that did worse",
+     "source": "Bessembinder, Chen, Choi, Wei, Financial Analysts Journal 2023 (publisher's abstract page)",
+     "url": "https://rpc.cfainstitute.org/research/financial-analysts-journal/2023/long-term-shareholder-returns-evidence-from-64000-global-stocks",
+     "read": "2026-12-27",
+     "basis": "study",
+     "mark": "single share: beats Treasury bills, US",
+     "after_years": null,
+     "counted": "US common stocks, dead ones included",
+     "share": 44.8
+    },
+    {
+     "value": 42.6,
+     "unit": "percent",
+     "year": "1990-2020",
+     "how": "100 minus 57.4 percent",
+     "source": "Bessembinder, Chen, Choi, Wei, Financial Analysts Journal 2023 (publisher's abstract page)",
+     "url": "https://rpc.cfainstitute.org/research/financial-analysts-journal/2023/long-term-shareholder-returns-evidence-from-64000-global-stocks",
+     "read": "2026-12-27",
+     "basis": "study",
+     "mark": "single share: beats Treasury bills, outside the US",
+     "after_years": null,
+     "counted": "non-US common stocks",
+     "share": 42.6
+    },
+    {
+     "value": 49.3,
+     "unit": "percent",
+     "year": "1991-1996",
+     "how": "share with mean monthly market-adjusted return above zero",
+     "source": "Barber and Odean, Trading Is Hazardous to Your Wealth, Journal of Finance 2000",
+     "url": "https://faculty.haas.berkeley.edu/odean/Papers%20current%20versions/Individual_Investor_Performance_Final.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "mark": "household picking single shares: beats the market before costs",
+     "after_years": null,
+     "counted": "62,439 households at one US discount broker with 12 months or more of holdings; accounts shorter than that left out",
+     "share": 49.3
+    },
+    {
+     "value": 43.4,
+     "unit": "percent",
+     "year": "1991-1996",
+     "how": "as above, after trading costs",
+     "source": "Barber and Odean, Trading Is Hazardous to Your Wealth, Journal of Finance 2000",
+     "url": "https://faculty.haas.berkeley.edu/odean/Papers%20current%20versions/Individual_Investor_Performance_Final.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "mark": "household picking single shares: beats the market after costs",
+     "after_years": null,
+     "counted": "as above",
+     "share": 43.4
+    },
+    {
+     "value": 15,
+     "unit": "percent",
+     "year": "1992-2006",
+     "how": "abnormal return net of commissions and tax",
+     "source": "Barber, Lee, Liu, Odean, The Cross-Section of Speculator Skill (2011 draft)",
+     "url": "https://faculty.haas.berkeley.edu/odean/papers/day%20traders/Day%20Trading%20Skill%20110523.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "mark": "day trader: earns more than the market after fees in a year",
+     "after_years": 1,
+     "counted": "about 360,000 day traders a year in Taiwan",
+     "share": 15
+    },
+    {
+     "value": 0.28,
+     "unit": "percent",
+     "year": "1992-2006",
+     "how": "1,000 of about 360,000: only the best 1,000 of a year still beat the market after costs in the next; the text says 'less than 1 percent'",
+     "source": "Barber, Lee, Liu, Odean, The Cross-Section of Speculator Skill (2011 draft)",
+     "url": "https://faculty.haas.berkeley.edu/odean/papers/day%20traders/Day%20Trading%20Skill%20110523.pdf",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mark": "day trader: beats costs reliably, again and again",
+     "after_years": 2,
+     "counted": "as above",
+     "share": 0.28,
+     "mended": "second reader: stood as 1, which is only the bound the abstract gives"
+    },
+    {
+     "value": 29,
+     "unit": "percent",
+     "year": "April 2022 to March 2023",
+     "how": "71 percent lost; 69 in the year to March 2022, 65 in the year to March 2019; with more than 500 trades a year 80 lost, under 30 years of age 76; mean gain 5,989 rupees, mean loss 5,371",
+     "source": "SEBI, Analysis of Intraday Trading by Individuals in Equity Cash Segment (July 2024)",
+     "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2024/1721818140715.pdf",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mark": "same-day trader in shares, India: ahead after costs",
+     "after_years": 1,
+     "counted": "6.89 million clients of the ten largest brokers; those who gave up within the year are in",
+     "share": 29,
+     "added": "second reader"
+    },
+    {
+     "value": 12.3,
+     "unit": "percent",
+     "year": "April 2025 to March 2026",
+     "how": "964,604 of 7,859,612; 9.1 the year before; 4.9 percent gained more than 10,000 rupees, 1.6 more than 100,000; 52.0 lost more than 10,000 and 20.1 more than 100,000 (the 59.3 and 22.9 in the study are shares of the losers alone)",
+     "source": "SEBI, Profitability of Individual Traders in the Equity Derivatives Segment, FY25 to FY26 (August 2026)",
+     "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787233506209.pdf",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mark": "bets on share prices (futures and options), India: ahead after costs",
+     "after_years": 1,
+     "counted": "everybody who traded at least once at the 15 largest brokers, about 90 percent of individual traders; those who gave up are in; bets on share prices, not ownership",
+     "share": 12.3,
+     "added": "second reader"
+    },
+    {
+     "value": 9.0,
+     "unit": "percent",
+     "year": "April 2024 to March 2026, both years summed",
+     "how": "1,106,703 of 12,262,270",
+     "source": "SEBI, Profitability of Individual Traders in the Equity Derivatives Segment, FY25 to FY26 (August 2026)",
+     "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787233506209.pdf",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mark": "bets on share prices (futures and options), India: ahead after costs",
+     "after_years": 2,
+     "counted": "everybody who traded at least once at the 15 largest brokers, about 90 percent of individual traders; those who gave up are in; bets on share prices, not ownership",
+     "share": 9.0,
+     "added": "second reader"
+    },
+    {
+     "value": 1.1,
+     "unit": "percent",
+     "year": "April 2024 to March 2026, both years summed",
+     "how": "137,038 of 12,262,270; 17 to 21 lost between 100,000 and 10 million rupees for each one who gained as much",
+     "source": "SEBI, Profitability of Individual Traders in the Equity Derivatives Segment, FY25 to FY26 (August 2026)",
+     "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787233506209.pdf",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mark": "the same: ahead by more than 100,000 rupees",
+     "after_years": 2,
+     "counted": "everybody who traded at least once at the 15 largest brokers, about 90 percent of individual traders; those who gave up are in; bets on share prices, not ownership",
+     "share": 1.1,
+     "added": "second reader"
+    },
+    {
+     "value": 44.1,
+     "unit": "percent",
+     "year": "to March 2026",
+     "how": "whole market; each length of time is another year of starters, so the line is not smooth: 37.4 after 2 years, 37.9 after 5",
+     "source": "SEBI, Trading Behaviour of Individual Traders in the Equity Derivatives Segment, FY25 to FY26 (August 2026)",
+     "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787233601328.pdf",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mark": "bets on share prices, India: still trading",
+     "after_years": 1,
+     "counted": "all 3,426,000 who began in the year to March 2025",
+     "share": 44.1,
+     "added": "second reader"
+    },
+    {
+     "value": 37.2,
+     "unit": "percent",
+     "year": "to March 2026",
+     "how": "as above",
+     "source": "SEBI, Trading Behaviour of Individual Traders in the Equity Derivatives Segment, FY25 to FY26 (August 2026)",
+     "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787233601328.pdf",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mark": "bets on share prices, India: still trading",
+     "after_years": 3,
+     "counted": "all 2,964,000 who began in the year to March 2023",
+     "share": 37.2,
+     "added": "second reader"
+    },
+    {
+     "value": 27.0,
+     "unit": "percent",
+     "year": "to March 2026",
+     "how": "as above",
+     "source": "SEBI, Trading Behaviour of Individual Traders in the Equity Derivatives Segment, FY25 to FY26 (August 2026)",
+     "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787233601328.pdf",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mark": "bets on share prices, India: still trading",
+     "after_years": 10,
+     "counted": "all 294,000 who began in the year to March 2016",
+     "share": 27.0,
+     "added": "second reader"
+    },
+    {
+     "value": 3,
+     "unit": "percent",
+     "year": "2013-2015 starters",
+     "how": "100 minus 97 percent; 0.4 percent earned more than a bank teller (54 US dollars a day)",
+     "source": "Chague, De-Losso, Giovannetti, Day trading for a living?, University of Sao Paulo working paper 2019_47 (abstract)",
+     "url": "https://ideas.repec.org/p/spa/wpaper/2019wpecon47.html",
+     "read": "2026-12-27",
+     "basis": "study",
+     "mark": "same-day trader in share futures, Brazil: makes any money",
+     "after_years": null,
+     "counted": "only those who began in 2013 to 2015 and kept on for at least 300 days; those who gave up sooner are left out",
+     "share": 3,
+     "added": "second reader"
+    },
+    {
+     "value": 73.5,
+     "unit": "percent",
+     "year": "1928-2025",
+     "how": "share of windows with total return above zero",
+     "source": "Damodaran (NYU), historical returns 1928-2025",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mark": "broad market (S&P 500): money back after 1 year, in money of the day",
+     "after_years": 1,
+     "counted": "98 calendar start years, not persons; before price rises, costs and tax",
+     "share": 73.5,
+     "mended": "second reader: the mark now says that prices had not been taken out"
+    },
+    {
+     "value": 88.3,
+     "unit": "percent",
+     "year": "1928-2025",
+     "how": "as above",
+     "source": "Damodaran (NYU), historical returns 1928-2025",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mark": "broad market: money back after 5 years, in money of the day",
+     "after_years": 5,
+     "counted": "94 overlapping windows",
+     "share": 88.3
+    },
+    {
+     "value": 94.4,
+     "unit": "percent",
+     "year": "1928-2025",
+     "how": "as above",
+     "source": "Damodaran (NYU), historical returns 1928-2025",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mark": "broad market: money back after 10 years, in money of the day",
+     "after_years": 10,
+     "counted": "89 overlapping windows",
+     "share": 94.4
+    },
+    {
+     "value": 100,
+     "unit": "percent",
+     "year": "1928-2025",
+     "how": "as above",
+     "source": "Damodaran (NYU), historical returns 1928-2025",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mark": "broad market: money back after 20 years, in money of the day",
+     "after_years": 20,
+     "counted": "79 overlapping windows; US only, a country that did well",
+     "share": 100
+    },
+    {
+     "value": 67.3,
+     "unit": "percent",
+     "year": "1928-2025",
+     "how": "66 of 98 windows of the S&P 500 with dividends, after price rises; price level at the end of a year is the mean of the two neighbouring yearly means; Treasury bills 56.1",
+     "source": "Damodaran (NYU), historical returns 1928-2025",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "also": "https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator/consumer-price-index-1913-",
+     "mark": "broad market (S&P 500): money back after 1 year, after price rises",
+     "after_years": 1,
+     "counted": "98 calendar start years, not persons; before costs and tax",
+     "share": 67.3,
+     "added": "second reader"
+    },
+    {
+     "value": 76.6,
+     "unit": "percent",
+     "year": "1928-2025",
+     "how": "72 of 94, as above; Treasury bills 52.1",
+     "source": "Damodaran (NYU), historical returns 1928-2025",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "also": "https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator/consumer-price-index-1913-",
+     "mark": "broad market: money back after 5 years, after price rises",
+     "after_years": 5,
+     "counted": "94 overlapping windows",
+     "share": 76.6,
+     "added": "second reader"
+    },
+    {
+     "value": 87.6,
+     "unit": "percent",
+     "year": "1928-2025",
+     "how": "78 of 89, as above; 92.9 after 15 years; Treasury bills 52.8",
+     "source": "Damodaran (NYU), historical returns 1928-2025",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "also": "https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator/consumer-price-index-1913-",
+     "mark": "broad market: money back after 10 years, after price rises",
+     "after_years": 10,
+     "counted": "89 overlapping windows; the losers began in 1937, in most years from 1965 to 1973 and in 1999 to 2001",
+     "share": 87.6,
+     "added": "second reader"
+    },
+    {
+     "value": 100,
+     "unit": "percent",
+     "year": "1928-2025",
+     "how": "79 of 79, as above; Treasury bills 63.3",
+     "source": "Damodaran (NYU), historical returns 1928-2025",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "also": "https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator/consumer-price-index-1913-",
+     "mark": "broad market: money back after 20 years, after price rises",
+     "after_years": 20,
+     "counted": "79 overlapping windows; US only, a country that did well",
+     "share": 100,
+     "added": "second reader"
+    },
+    {
+     "value": 67.3,
+     "unit": "percent",
+     "year": "1928-2025",
+     "how": "windows of compounded S&P against compounded bills",
+     "source": "Damodaran (NYU), historical returns 1928-2025",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mark": "broad market: beats Treasury bills after 1 year",
+     "after_years": 1,
+     "counted": "98 start years",
+     "share": 67.3
+    },
+    {
+     "value": 85.4,
+     "unit": "percent",
+     "year": "1928-2025",
+     "how": "as above",
+     "source": "Damodaran (NYU), historical returns 1928-2025",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mark": "broad market: beats Treasury bills after 10 years",
+     "after_years": 10,
+     "counted": "89 windows",
+     "share": 85.4
+    },
+    {
+     "value": 100,
+     "unit": "percent",
+     "year": "1928-2025",
+     "how": "as above",
+     "source": "Damodaran (NYU), historical returns 1928-2025",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mark": "broad market: beats Treasury bills after 20 years",
+     "after_years": 20,
+     "counted": "79 windows",
+     "share": 100
+    },
+    {
+     "value": 35,
+     "unit": "percent",
+     "year": "2001-2025",
+     "how": "the middle of 25 single years, read from S&P's own chart shown there: 65 percent behind in the middle year and on average; best for funds 2007 (55 ahead), worst 2014 (13 ahead); 2025: 21 ahead",
+     "source": "The Idea Farm on SPIVA U.S. Mid-Year 2026",
+     "url": "https://theideafarm.com/portfolio-management/spiva-u-s-mid-year-2026/",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mark": "paid picker: large-company fund ends ahead of the S&P 500",
+     "after_years": 1,
+     "counted": "US large-cap funds, merged and closed ones counted (SPIVA method)",
+     "share": 35,
+     "mended": "second reader: stood as 21, which is the year 2025 alone and the fourth worst of 25"
+    },
+    {
+     "value": 11,
+     "unit": "percent",
+     "year": "to 2025",
+     "how": "100 minus 'about 89'; windows differ, so shares need not fall smoothly",
+     "source": "Kalanne Studio blog quoting SPIVA U.S. Year-End 2025 and Persistence Scorecard",
+     "url": "https://www.kalannestudio.com/blog/spiva-most-active-funds-lose-to-index",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "mark": "paid picker: large-company fund ends ahead of the S&P 500",
+     "after_years": 5,
+     "counted": "as above",
+     "share": 11
+    },
+    {
+     "value": 14,
+     "unit": "percent",
+     "year": "to 2025",
+     "how": "100 minus 'about 86'",
+     "source": "Kalanne Studio blog quoting SPIVA U.S. Year-End 2025 and Persistence Scorecard",
+     "url": "https://www.kalannestudio.com/blog/spiva-most-active-funds-lose-to-index",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "mark": "paid picker: large-company fund ends ahead of the S&P 500",
+     "after_years": 10,
+     "counted": "as above",
+     "share": 14
+    },
+    {
+     "value": 10,
+     "unit": "percent",
+     "year": "to 2025",
+     "how": "100 minus 'about 90'",
+     "source": "Kalanne Studio blog quoting SPIVA U.S. Year-End 2025 and Persistence Scorecard",
+     "url": "https://www.kalannestudio.com/blog/spiva-most-active-funds-lose-to-index",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "mark": "paid picker: large-company fund ends ahead of the S&P 500",
+     "after_years": 15,
+     "counted": "as above",
+     "share": 10
+    },
+    {
+     "value": 7,
+     "unit": "percent",
+     "year": "to 2025",
+     "how": "100 minus 'about 93'; once risk is allowed for the share is 2.2, see the next line",
+     "source": "Kalanne Studio blog quoting SPIVA U.S. Year-End 2025 and Persistence Scorecard",
+     "url": "https://www.kalannestudio.com/blog/spiva-most-active-funds-lose-to-index",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "mark": "paid picker: large-company fund ends ahead of the S&P 500",
+     "after_years": 20,
+     "counted": "as above",
+     "share": 7
+    },
+    {
+     "value": 2.2,
+     "unit": "percent",
+     "year": "2006-2025",
+     "how": "97.76 percent behind; return divided by its swings; read off a chart",
+     "source": "Index Fund Advisors, chart of SPIVA U.S. Year-End 2025, 20 years, risk-adjusted",
+     "url": "https://data.ifa.com/content/charts/452/8824/package/index.html",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "mark": "paid picker: large-company fund ends ahead of the S&P 500 once risk is allowed for",
+     "after_years": 20,
+     "counted": "US large-company funds, merged and closed ones counted (SPIVA method)",
+     "share": 2.2,
+     "added": "second reader"
+    }
+   ],
+   "spread": [
+    {
+     "who": "US households holding single shares at one broker; market-adjusted return a month, after costs; not dollars",
+     "unit": "percent a month against the market",
+     "year": "1991-1996",
+     "p10": -1.6,
+     "p50": -0.14,
+     "p90": 1.4,
+     "p99": 4.44,
+     "how": "Table IV percentiles of household means; minus signs read from the PDF text",
+     "source": "Barber and Odean, Trading Is Hazardous to Your Wealth, Journal of Finance 2000",
+     "url": "https://faculty.haas.berkeley.edu/odean/Papers%20current%20versions/Individual_Investor_Performance_Final.pdf",
+     "read": "2026-12-27",
+     "basis": "study"
+    },
+    {
+     "who": "years, not persons: yearly total return of the S&P 500, in money of the day",
+     "unit": "percent a year",
+     "year": "1928-2025",
+     "p10": -11.0,
+     "p50": 15.2,
+     "p90": 32.3,
+     "p99": 50.1,
+     "how": "percentiles of 98 calendar years; 26 years lost money",
+     "source": "Damodaran (NYU), historical returns 1928-2025",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+     "read": "2026-12-27",
+     "basis": "derived"
+    },
+    {
+     "who": "years, not persons: yearly total return of the S&P 500 after price rises",
+     "unit": "percent a year",
+     "year": "1928-2025",
+     "p10": -15.0,
+     "p50": 11.1,
+     "p90": 29.5,
+     "p99": 51.2,
+     "how": "percentiles of 98 calendar years; 32 years lost",
+     "source": "Damodaran (NYU), historical returns 1928-2025",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "also": "https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator/consumer-price-index-1913-",
+     "added": "second reader"
+    },
+    {
+     "who": "persons: everybody in India who bet on share prices with futures and options in the year, net result after costs, those who gave up included; not ownership of shares",
+     "unit": "rupees a year",
+     "year": "April 2025 to March 2026",
+     "p10": -372000,
+     "p50": -11600,
+     "p90": 900,
+     "p99": 278000,
+     "how": "worked out from the bands of gain and loss of 7,859,612 persons; the place inside a band is estimated, and the 900 is rough (it lies between 0 and 10,000); mean -116,654; the year before -337,000, -10,100, about 0 and 94,000",
+     "source": "SEBI, Profitability of Individual Traders in the Equity Derivatives Segment, FY25 to FY26 (August 2026)",
+     "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787233506209.pdf",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "added": "second reader"
+    }
+   ],
+   "spread_note": "No counted spread of yearly gains in money was found for people who simply own shares. The last line is the nearest: money for each person, but for bets on share prices in India.",
+   "first_money": {
+    "middle": null,
+    "slowest_tenth": null,
+    "note": "Not counted. Dividends and price gains can begin at once or never."
+   },
+   "needs": {
+    "money": null,
+    "time": null,
+    "note": "No counted usual starting sum. The median direct holding was 30,000 dollars in 2025 (all holders, not starters).",
+    "median_direct_holding": {
+     "value": 30000,
+     "unit": "dollars, median direct share holding",
+     "year": 2025,
+     "how": "families that hold single shares; 16,400 in 2022 in dollars of 2025; mean 524,300",
+     "source": "Federal Reserve, Changes in U.S. Family Finances from 2022 to 2025 (Survey of Consumer Finances)",
+     "url": "https://www.federalreserve.gov/publications/october-2026-changes-in-us-family-finances-from-2022-to-2025.htm",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mended": "second reader: stood as 15,000 for 2022"
+    }
+   },
+   "raises": [
+    {
+     "value": 0.67,
+     "unit": "percent of market value a year",
+     "year": "1980-2006",
+     "how": "what investors as a whole pay to try to beat the market; the typical investor would gain this by holding the market",
+     "source": "French, The Cost of Active Investing, Journal of Finance 2008 (abstract)",
+     "url": "https://ideas.repec.org/a/bla/jfinan/v63y2008i4p1537-1573.html",
+     "read": "2026-12-27",
+     "basis": "study",
+     "what": "Holding the whole market passively",
+     "size": "0.67 points a year",
+     "how_found": "sum of fees and costs, not a trial",
+     "strength": "accounting"
+    },
+    {
+     "value": "18.5 against 11.4",
+     "unit": "percent a year, households that trade least against most",
+     "year": "1991-1996",
+     "how": "net geometric mean returns; gross returns hardly differ; the same in India: of same-day traders with more than 500 trades a year 80 percent lost, of all 71 (SEBI 2024)",
+     "source": "Barber and Odean, Trading Is Hazardous to Your Wealth, Journal of Finance 2000",
+     "url": "https://faculty.haas.berkeley.edu/odean/Papers%20current%20versions/Individual_Investor_Performance_Final.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "what": "Trading little",
+     "size": "7.1 points a year",
+     "how_found": "mere going together",
+     "strength": "going together"
+    },
+    {
+     "value": 6.7,
+     "unit": "percentage points more chance of a profitable year",
+     "year": "1994-2006",
+     "how": "moving from 25th to 75th percentile of past profit record; base chance 13 percent among heavier day traders",
+     "source": "Barber, Lee, Liu, Odean, The Cross-Section of Speculator Skill (2011 draft)",
+     "url": "https://faculty.haas.berkeley.edu/odean/papers/day%20traders/Day%20Trading%20Skill%20110523.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "what": "A record of past profit (day traders)",
+     "size": "+6.7 points",
+     "how_found": "mere going together",
+     "strength": "going together"
+    },
+    {
+     "value": "91.0 to 95.3",
+     "unit": "percent with a loss in sum, by years traded in a row, one to five",
+     "year": "to March 2026",
+     "how": "94.4 after two years, 96.0 after three, 96.5 after four; of those active in all five years 0.5 percent gained every year and 65.6 lost every year; bets on share prices, India",
+     "source": "SEBI, Trading Behaviour of Individual Traders in the Equity Derivatives Segment, FY25 to FY26 (August 2026)",
+     "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787233601328.pdf",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "what": "More years of practice (does NOT raise)",
+     "size": "none; the share of losers grows",
+     "how_found": "mere going together",
+     "strength": "going together",
+     "added": "second reader"
+    }
+   ],
+   "takes": [
+    {
+     "value": 0.67,
+     "unit": "percent of market value a year",
+     "year": "1980-2006",
+     "how": "fees, expenses and trading costs above passive",
+     "source": "French, The Cost of Active Investing, Journal of Finance 2008 (abstract)",
+     "url": "https://ideas.repec.org/a/bla/jfinan/v63y2008i4p1537-1573.html",
+     "read": "2026-12-27",
+     "basis": "study"
+    },
+    {
+     "value": 2.3,
+     "unit": "percentage points a year",
+     "year": "1991-1996",
+     "how": "average household gross 18.7 less net 16.4: spread and commissions; the market earned 17.9",
+     "source": "Barber and Odean, Trading Is Hazardous to Your Wealth, Journal of Finance 2000",
+     "url": "https://faculty.haas.berkeley.edu/odean/Papers%20current%20versions/Individual_Investor_Performance_Final.pdf",
+     "read": "2026-12-27",
+     "basis": "study"
+    },
+    {
+     "value": 57,
+     "unit": "percent added by trading costs to the losses of losing same-day traders, India",
+     "year": "April 2022 to March 2023",
+     "how": "fees, taxes and charges on top of the loss from trading itself",
+     "source": "SEBI, Analysis of Intraday Trading by Individuals in Equity Cash Segment (July 2024)",
+     "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2024/1721818140715.pdf",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "added": "second reader"
+    }
+   ],
+   "drift": [
+    {
+     "value": 19.0,
+     "unit": "percent of families with direct shares",
+     "year": 2025,
+     "how": "21.0 in 2022, after the largest rise the survey has seen (15.2 in 2019); median holding 30,000 dollars against 16,400 in 2022, both in dollars of 2025",
+     "source": "Federal Reserve, Changes in U.S. Family Finances from 2022 to 2025 (Survey of Consumer Finances)",
+     "url": "https://www.federalreserve.gov/publications/october-2026-changes-in-us-family-finances-from-2022-to-2025.htm",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mended": "second reader: stood as 21.0 for 2022"
+    },
+    {
+     "value": 55,
+     "unit": "percent of adults owning shares",
+     "year": 2020,
+     "how": "then 62 in 2024 and 2025",
+     "source": "Gallup, What percentage of Americans own stock (2025)",
+     "url": "https://news.gallup.com/poll/266807/percentage-americans-owns-stock.aspx",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 79,
+     "unit": "percent of large-cap funds behind the S&P 500",
+     "year": 2025,
+     "how": "65 percent in 2024, and 65 in the middle of the 25 years since 2001",
+     "source": "InvestmentNews on SPIVA U.S. Year-End 2025",
+     "url": "https://investmentnews.com/equities/active-managers-stumble-again-in-2025-as-large-caps-dominate/265541",
+     "read": "2026-12-27",
+     "basis": "reported"
+    },
+    {
+     "value": 67,
+     "unit": "percent of large-cap funds behind the S&P 500",
+     "year": "first half 2026",
+     "how": "half year only",
+     "source": "The Idea Farm on SPIVA U.S. Mid-Year 2026",
+     "url": "https://theideafarm.com/portfolio-management/spiva-u-s-mid-year-2026/",
+     "read": "2026-12-27",
+     "basis": "reported"
+    },
+    {
+     "value": 46.8,
+     "unit": "percent of all shares and fund shares held by the richest 1 percent",
+     "year": "2026 Q3",
+     "how": "47.1 a year earlier; next 9 percent 41.6, 50-90 11.2, bottom half 0.4",
+     "source": "Federal Reserve Distributional Financial Accounts via FRED, equities, top 1%",
+     "url": "https://fred.stlouisfed.org/series/WFRBST01122",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 41.6,
+     "unit": "percent held by next 9 percent",
+     "year": "2026 Q3",
+     "how": "same table",
+     "source": "Federal Reserve Distributional Financial Accounts via FRED, equities, next 9%",
+     "url": "https://fred.stlouisfed.org/series/WFRBSN09149",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 11.2,
+     "unit": "percent held by 50th to 90th percentile",
+     "year": "2026 Q3",
+     "how": "same table",
+     "source": "Federal Reserve Distributional Financial Accounts via FRED, equities, 50-90%",
+     "url": "https://fred.stlouisfed.org/series/WFRBSN40176",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 0.4,
+     "unit": "percent held by the bottom half",
+     "year": "2026 Q3",
+     "how": "same table",
+     "source": "Federal Reserve Distributional Financial Accounts via FRED, equities, bottom half",
+     "url": "https://fred.stlouisfed.org/series/WFRBSB50203",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 7859612,
+     "unit": "persons in India who bet on share prices with futures and options",
+     "year": "April 2025 to March 2026",
+     "how": "9,813,432 the year before, at the same 15 brokers; first-timers in the whole market fell from 3,426,000 to 2,077,000",
+     "source": "SEBI, Profitability of Individual Traders in the Equity Derivatives Segment, FY25 to FY26 (August 2026)",
+     "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787233506209.pdf",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "added": "second reader"
+    },
+    {
+     "value": 99,
+     "unit": "percent of the profits of foreign funds and of houses trading for themselves in Indian share futures and options that went to those who trade by program",
+     "year": "April 2025 to March 2026",
+     "how": "by program means at least one such order in the year; private persons as a body lost 917 billion rupees after costs",
+     "source": "SEBI, press release 50/2026 on the two studies (20 August 2026)",
+     "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787236407005.pdf",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "added": "second reader"
+    }
+   ],
+   "drift_note": "Nothing counted was found on what thinking machines changed for private share owners. The nearest is the last line, on trading by program in India.",
+   "alike": "Weak for funds: about 4.5 percent of large-cap funds above the median stayed above it in each following year (SPIVA persistence, year-end 2025, quoted by a blog). Day traders in Taiwan: the best 1,000 of one year keep earning the next; the rest do not. Bets on share prices in India: of those who had gained more than a million rupees in the three years before, 48.3 percent gained again in the next two; of those who had lost as much, 4.7 percent. Of those who lost two years running and went on, 90 percent lost again.",
+   "alike_numbers": [
+    {
+     "value": 4.5,
+     "unit": "percent of above-median large-cap funds that stayed above the median each following year",
+     "year": 2025,
+     "how": "window length cut off in the quote read",
+     "source": "Kalanne Studio blog quoting SPIVA U.S. Year-End 2025 and Persistence Scorecard",
+     "url": "https://www.kalannestudio.com/blog/spiva-most-active-funds-lose-to-index",
+     "read": "2026-12-27",
+     "basis": "reported"
+    },
+    {
+     "value": 28.1,
+     "unit": "basis points a day after fees, on their day trades alone, earned next year by last year's top 500",
+     "year": "1992-2006",
+     "how": "all they held together earned 2.0 basis points a day, about 5 points a year; the bottom ranked lose 34.2 a day on day trades",
+     "source": "Barber, Lee, Liu, Odean, The Cross-Section of Speculator Skill (2011 draft)",
+     "url": "https://faculty.haas.berkeley.edu/odean/papers/day%20traders/Day%20Trading%20Skill%20110523.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "mended": "second reader: did not say that the number is for the day trades alone"
+    },
+    {
+     "value": 48.3,
+     "unit": "percent ahead in April 2024 to March 2026 among those who had gained more than a million rupees in the three years before, India",
+     "year": "to March 2026",
+     "how": "had gained 100,000 to a million: 35.3; less: 16.7; had lost less than 100,000: 8.8; up to a million: 6.7; more: 4.7; only those who went on trading",
+     "source": "SEBI, Trading Behaviour of Individual Traders in the Equity Derivatives Segment, FY25 to FY26 (August 2026)",
+     "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787233601328.pdf",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "added": "second reader"
+    },
+    {
+     "value": 90.0,
+     "unit": "percent who lost again among those who had lost two years running and went on, India",
+     "year": "April 2025 to March 2026",
+     "how": "2,781,000 of 3,091,000; 92.0 the year before",
+     "source": "SEBI, Trading Behaviour of Individual Traders in the Equity Derivatives Segment, FY25 to FY26 (August 2026)",
+     "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787233601328.pdf",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "added": "second reader"
+    }
+   ],
+   "context": [
+    {
+     "value": 608000,
+     "unit": "dollars held, median of share owners in the top tenth by income",
+     "year": 2022,
+     "how": "bottom half 12,600, 50th to 90th 53,200; a holding, not a yearly gain; the 2025 report gives no such medians by income in its text",
+     "source": "Federal Reserve, Changes in U.S. Family Finances from 2019 to 2022 (Survey of Consumer Finances)",
+     "url": "https://www.federalreserve.gov/publications/files/scf23.pdf",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 77400,
+     "unit": "dollars held, median of all US families with shares in any form",
+     "year": 2025,
+     "how": "56,900 in 2022 in dollars of 2025; a holding, not a yearly gain",
+     "source": "Federal Reserve, Changes in U.S. Family Finances from 2022 to 2025 (Survey of Consumer Finances)",
+     "url": "https://www.federalreserve.gov/publications/october-2026-changes-in-us-family-finances-from-2022-to-2025.htm",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "added": "second reader"
+    },
+    {
+     "value": -6.87,
+     "unit": "percent, median lifetime buy-and-hold return of a US share",
+     "year": "1926-2025",
+     "how": "half of all shares did worse",
+     "source": "Morningstar Australia on Bessembinder, One Hundred Years in the U.S. Stock Markets (2026)",
+     "url": "https://www.morningstar.com.au/personal-finance/unconventional-wisdom-lessons-century-returns",
+     "read": "2026-12-27",
+     "basis": "reported"
+    },
+    {
+     "value": 46,
+     "unit": "firms that made half of all net wealth creation (91 trillion dollars)",
+     "year": "1926-2025",
+     "how": "out of 29,081 firms; 89 firms in the data to 2016",
+     "source": "Unaffiliated companion page to Bessembinder's 2026 working paper",
+     "url": "https://cgodlewski.github.io/100-US-stock-markets/",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "mended": "second reader: the unit said shares; the paper counts firms"
+    },
+    {
+     "value": 3.72,
+     "unit": "percent of firms that account for all net wealth creation (1,082 firms)",
+     "year": "1926-2025",
+     "how": "companion page, not the paper",
+     "source": "Unaffiliated companion page to Bessembinder's 2026 working paper",
+     "url": "https://cgodlewski.github.io/100-US-stock-markets/",
+     "read": "2026-12-27",
+     "basis": "reported"
+    },
+    {
+     "value": 4,
+     "unit": "percent of shares that account for all wealth creation over bills",
+     "year": "1926-2016",
+     "how": "earlier edition: the other 96 percent together matched bills; half from 86 shares in the first count, 89 firms when the data to 2016 were counted again",
+     "source": "Arizona State University, Do stocks outperform Treasury bills (Bessembinder, 2018 edition)",
+     "url": "https://wpcarey.asu.edu/department-finance/faculty-research/do-stocks-outperform-treasury-bills",
+     "read": "2026-12-27",
+     "basis": "study",
+     "mended": "second reader: the 86 shares belong to the first count, which ended in 2015"
+    },
+    {
+     "value": 2.4,
+     "unit": "percent of firms with all global net wealth creation",
+     "year": "1990-2020",
+     "how": "64,000 shares",
+     "source": "Bessembinder, Chen, Choi, Wei, Financial Analysts Journal 2023 (publisher's abstract page)",
+     "url": "https://rpc.cfainstitute.org/research/financial-analysts-journal/2023/long-term-shareholder-returns-evidence-from-64000-global-stocks",
+     "read": "2026-12-27",
+     "basis": "study"
+    },
+    {
+     "value": 6.89,
+     "unit": "percent a year, mean real return on shares, 16 countries",
+     "year": "1870-2015",
+     "how": "arithmetic mean; geometric 4.64",
+     "source": "Jorda, Knoll, Kuvshinov, Schularick, Taylor, The Rate of Return on Everything, FRBSF WP 2017-25",
+     "url": "https://www.frbsf.org/wp-content/uploads/sites/4/wp2017-25.pdf",
+     "read": "2026-12-27",
+     "basis": "study"
+    },
+    {
+     "value": 8.39,
+     "unit": "percent a year, mean real return on US shares",
+     "year": "1870-2015",
+     "how": "Table 5; France 3.25, Portugal 4.37, Finland 9.98",
+     "source": "Jorda, Knoll, Kuvshinov, Schularick, Taylor, The Rate of Return on Everything, FRBSF WP 2017-25",
+     "url": "https://www.frbsf.org/wp-content/uploads/sites/4/wp2017-25.pdf",
+     "read": "2026-12-27",
+     "basis": "study"
+    },
+    {
+     "value": 14751,
+     "unit": "dollars from 1 dollar in US large shares",
+     "year": "1926-2025",
+     "how": "inflation alone made 18",
+     "source": "CFA Institute Research Foundation, The past 100 years of US markets (2026)",
+     "url": "https://rpc.cfainstitute.org/research/foundation/2026/past-100-years-us-markets",
+     "read": "2026-12-27",
+     "basis": "reported"
+    },
+    {
+     "value": "lower",
+     "unit": "dollar-weighted against buy-and-hold returns",
+     "year": "to 2004 or so",
+     "how": "owners as a body earn less than the shares themselves, because of when money goes in; the US gap was 1.3 points a year, the mean abroad 1.5. NOT upheld when tried again, see the next line",
+     "source": "Dichev, What are stock investors' actual historical returns, AER 2007 (abstract)",
+     "url": "https://ideas.repec.org/a/aea/aecrev/v97y2007i1p386-401.html",
+     "read": "2026-12-27",
+     "basis": "study",
+     "mended": "second reader: did not say that others tried it again and did not uphold it"
+    },
+    {
+     "value": -1.3,
+     "unit": "points a year, gap between shares and their owners in the UK with a fuller price base (1.1 with the old one)",
+     "year": "to 2002 or so",
+     "how": "owners did better, not worse; the US gap turns round too in the last two thirds of 1926 to 2002",
+     "source": "Keswani and Stolin, Dollar-weighted returns to stock investors, Finance Research Letters 2008 (abstract)",
+     "url": "https://ideas.repec.org/a/eee/finlet/v5y2008i4p228-235.html",
+     "read": "2026-12-27",
+     "basis": "study",
+     "added": "second reader"
+    },
+    {
+     "value": 64,
+     "unit": "percent of US stock funds merged or closed",
+     "year": "20 years to 2025",
+     "how": "survivors alone would flatter",
+     "source": "Index Fund Advisors on SPIVA U.S. Year-End 2025",
+     "url": "https://www.ifa.com/articles/spiva-report-active-vs-passive",
+     "read": "2026-12-27",
+     "basis": "reported"
+    },
+    {
+     "value": 6.77,
+     "unit": "percent a year, S&P 500 with dividends above price rises, compounded",
+     "year": "1928-2025",
+     "how": "before costs and tax; the mean of single years is higher",
+     "source": "Damodaran (NYU), historical returns 1928-2025",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "also": "https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator/consumer-price-index-1913-",
+     "added": "second reader"
+    }
+   ],
+   "weak": "Fund shares over 5, 10 and 15 years rest on one blog: S&P's own pages refused both readers (403). Single years are read from S&P's chart on another page, 20 years also from an adviser's chart. The yearbook of Dimson, Marsh and Staunton was not opened. Household trading data are from the 1990s at one broker and from Taiwan to 2006; the newer counts from India are about same-day trading and bets on prices, not about owning. Broad-market windows are for the US only and overlap.",
+   "mended": "mended by the second reader: the survey of 2025 takes the place of that of 2022; the windows of the broad market were in money of the day, so the same windows after price rises now stand beside them; the one-year share of funds was the year 2025 alone, now it is the middle of 25 years; 'less than 1 percent' of day traders is 0.28; the 28.1 points a day are for day trades alone; 46 firms, not shares; the lag of owners behind their shares (Dichev) was not upheld when others tried it again. Added: what became of all private traders in India, those who gave up included, by the regulator's count, and of those who kept on in Brazil.",
+   "sources": [
+    {
+     "source": "Morningstar Australia on Bessembinder, One Hundred Years in the U.S. Stock Markets (2026)",
+     "url": "https://www.morningstar.com.au/personal-finance/unconventional-wisdom-lessons-century-returns",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Arizona State University, Do stocks outperform Treasury bills (Bessembinder, 2018 edition)",
+     "url": "https://wpcarey.asu.edu/department-finance/faculty-research/do-stocks-outperform-treasury-bills",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Morningstar Indexes, Why most stocks aren't worth owning (2026)",
+     "url": "https://indexes.morningstar.com/insights/perspective/blt1a0584197b381618/why-most-stocks-arent-worth-owning",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Unaffiliated companion page to Bessembinder's 2026 working paper",
+     "url": "https://cgodlewski.github.io/100-US-stock-markets/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Barber and Odean, Trading Is Hazardous to Your Wealth, Journal of Finance 2000",
+     "url": "https://faculty.haas.berkeley.edu/odean/Papers%20current%20versions/Individual_Investor_Performance_Final.pdf",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Damodaran (NYU), historical returns 1928-2025",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Barber, Lee, Liu, Odean, The Cross-Section of Speculator Skill (2011 draft)",
+     "url": "https://faculty.haas.berkeley.edu/odean/papers/day%20traders/Day%20Trading%20Skill%20110523.pdf",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Dichev, What are stock investors' actual historical returns, AER 2007 (abstract)",
+     "url": "https://ideas.repec.org/a/aea/aecrev/v97y2007i1p386-401.html",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Federal Reserve Distributional Financial Accounts via FRED, equities, top 1%",
+     "url": "https://fred.stlouisfed.org/series/WFRBST01122",
+     "read": "2026-12-27",
+     "licence": "US federal work"
+    },
+    {
+     "source": "Federal Reserve Distributional Financial Accounts via FRED, equities, 50-90%",
+     "url": "https://fred.stlouisfed.org/series/WFRBSN40176",
+     "read": "2026-12-27",
+     "licence": "US federal work"
+    },
+    {
+     "source": "Federal Reserve Distributional Financial Accounts via FRED, equities, bottom half",
+     "url": "https://fred.stlouisfed.org/series/WFRBSB50203",
+     "read": "2026-12-27",
+     "licence": "US federal work"
+    },
+    {
+     "source": "Federal Reserve Distributional Financial Accounts via FRED, equities, next 9%",
+     "url": "https://fred.stlouisfed.org/series/WFRBSN09149",
+     "read": "2026-12-27",
+     "licence": "US federal work"
+    },
+    {
+     "source": "Bessembinder, Chen, Choi, Wei, Financial Analysts Journal 2023 (publisher's abstract page)",
+     "url": "https://rpc.cfainstitute.org/research/financial-analysts-journal/2023/long-term-shareholder-returns-evidence-from-64000-global-stocks",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "The Idea Farm on SPIVA U.S. Mid-Year 2026",
+     "url": "https://theideafarm.com/portfolio-management/spiva-u-s-mid-year-2026/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "French, The Cost of Active Investing, Journal of Finance 2008 (abstract)",
+     "url": "https://ideas.repec.org/a/bla/jfinan/v63y2008i4p1537-1573.html",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Gallup, What percentage of Americans own stock (2025)",
+     "url": "https://news.gallup.com/poll/266807/percentage-americans-owns-stock.aspx",
+     "read": "2026-12-27",
+     "licence": "copyright Gallup, numbers quoted"
+    },
+    {
+     "source": "CFA Institute Research Foundation, The past 100 years of US markets (2026)",
+     "url": "https://rpc.cfainstitute.org/research/foundation/2026/past-100-years-us-markets",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Index Fund Advisors on SPIVA U.S. Year-End 2025",
+     "url": "https://www.ifa.com/articles/spiva-report-active-vs-passive",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "InvestmentNews on SPIVA U.S. Year-End 2025",
+     "url": "https://investmentnews.com/equities/active-managers-stumble-again-in-2025-as-large-caps-dominate/265541",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Jorda, Knoll, Kuvshinov, Schularick, Taylor, The Rate of Return on Everything, FRBSF WP 2017-25",
+     "url": "https://www.frbsf.org/wp-content/uploads/sites/4/wp2017-25.pdf",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Kalanne Studio blog quoting SPIVA U.S. Year-End 2025 and Persistence Scorecard",
+     "url": "https://www.kalannestudio.com/blog/spiva-most-active-funds-lose-to-index",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Federal Reserve, Changes in U.S. Family Finances from 2019 to 2022 (Survey of Consumer Finances)",
+     "url": "https://www.federalreserve.gov/publications/files/scf23.pdf",
+     "read": "2026-12-27",
+     "licence": "US federal work"
+    },
+    {
+     "source": "Federal Reserve, Changes in U.S. Family Finances from 2022 to 2025 (Survey of Consumer Finances)",
+     "url": "https://www.federalreserve.gov/publications/october-2026-changes-in-us-family-finances-from-2022-to-2025.htm",
+     "read": "2026-12-27",
+     "licence": "US federal work",
+     "added": "second reader"
+    },
+    {
+     "source": "SEBI, Analysis of Intraday Trading by Individuals in Equity Cash Segment (July 2024)",
+     "url": "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2024/1721818140715.pdf",
+     "read": "2026-12-27",
+     "licence": "Indian regulator, numbers quoted",
+     "added": "second reader"
+    },
+    {
+     "source": "SEBI, Trading Behaviour of Individual Traders in the Equity Derivatives Segment, FY25 to FY26 (August 2026)",
+     "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787233601328.pdf",
+     "read": "2026-12-27",
+     "licence": "Indian regulator, numbers quoted",
+     "added": "second reader"
+    },
+    {
+     "source": "Federal Reserve Bank of Minneapolis, Consumer Price Index from 1913",
+     "url": "https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator/consumer-price-index-1913-",
+     "read": "2026-12-27",
+     "licence": "numbers quoted",
+     "added": "second reader"
+    },
+    {
+     "source": "Index Fund Advisors, chart of SPIVA U.S. Year-End 2025, 20 years, risk-adjusted",
+     "url": "https://data.ifa.com/content/charts/452/8824/package/index.html",
+     "read": "2026-12-27",
+     "licence": "numbers quoted",
+     "added": "second reader"
+    },
+    {
+     "source": "SEBI, Profitability of Individual Traders in the Equity Derivatives Segment, FY25 to FY26 (August 2026)",
+     "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787233506209.pdf",
+     "read": "2026-12-27",
+     "licence": "Indian regulator, numbers quoted",
+     "added": "second reader"
+    },
+    {
+     "source": "Chague, De-Losso, Giovannetti, Day trading for a living?, University of Sao Paulo working paper 2019_47 (abstract)",
+     "url": "https://ideas.repec.org/p/spa/wpaper/2019wpecon47.html",
+     "read": "2026-12-27",
+     "added": "second reader"
+    },
+    {
+     "source": "SEBI, press release 50/2026 on the two studies (20 August 2026)",
+     "url": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787236407005.pdf",
+     "read": "2026-12-27",
+     "licence": "Indian regulator, numbers quoted",
+     "added": "second reader"
+    },
+    {
+     "source": "Keswani and Stolin, Dollar-weighted returns to stock investors, Finance Research Letters 2008 (abstract)",
+     "url": "https://ideas.repec.org/a/eee/finlet/v5y2008i4p228-235.html",
+     "read": "2026-12-27",
+     "added": "second reader"
+    }
+   ]
+  },
+  {
+   "id": "homes-and-land",
+   "group": 4,
+   "name": "Owning homes and land",
+   "what": "Buy a home, a second property or land, usually with a loan, to live in, let or sell.",
+   "tries": [
+    {
+     "value": 22,
+     "unit": "percent of home buyers who bought for the first time",
+     "year": "July 2025 to June 2026",
+     "how": "survey of buyers by the agents' trade body; 7,125 answers to 228,250 letters, 3.1 percent answered; homes to live in only; 21 the year before was the lowest on record",
+     "source": "NAR, release on the 2026 Profile of Home Buyers and Sellers (5 November 2026)",
+     "url": "https://www.nar.realtor/newsroom/first-time-home-buyer-share-inches-up-to-22-median-age-remains-at-record-high-of-40",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mended": "second reader: the rate of answers was not said"
+    },
+    {
+     "value": 65.6,
+     "unit": "percent of US families owning their home",
+     "year": 2025,
+     "how": "stock of owners, not starters; 66.1 in 2022",
+     "source": "Federal Reserve, Changes in U.S. Family Finances from 2022 to 2025 (Survey of Consumer Finances)",
+     "url": "https://www.federalreserve.gov/publications/october-2026-changes-in-us-family-finances-from-2022-to-2025.htm",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mended": "second reader: stood as 66.1 for 2022"
+    },
+    {
+     "value": 13.8,
+     "unit": "percent of US families owning other residential property",
+     "year": 2025,
+     "how": "second homes, time shares, rentals of one to four units; 12.9 in 2022",
+     "source": "Federal Reserve, Changes in U.S. Family Finances from 2022 to 2025 (Survey of Consumer Finances)",
+     "url": "https://www.federalreserve.gov/publications/october-2026-changes-in-us-family-finances-from-2022-to-2025.htm",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mended": "second reader: stood as 12.9 for 2022"
+    },
+    {
+     "value": 7.1,
+     "unit": "percent of US families owning equity in non-residential property",
+     "year": 2025,
+     "how": "includes land; 5.9 in 2022",
+     "source": "Federal Reserve, Changes in U.S. Family Finances from 2022 to 2025 (Survey of Consumer Finances)",
+     "url": "https://www.federalreserve.gov/publications/october-2026-changes-in-us-family-finances-from-2022-to-2025.htm",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mended": "second reader: stood as 5.9 for 2022"
+    },
+    {
+     "value": 865000,
+     "unit": "households that bought a first home to live in, US",
+     "year": 2025,
+     "how": "worked out: 22 percent (year to June 2026) of 83 percent (homes to live in) of 4,739,000 homes sold, of which 678,000 new; too low if the 22 is too low, see the next line",
+     "source": "NAR, release on the 2026 Profile of Home Buyers and Sellers (5 November 2026)",
+     "url": "https://www.nar.realtor/newsroom/first-time-home-buyer-share-inches-up-to-22-median-age-remains-at-record-high-of-40",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "also": "https://www.census.gov/construction/nrs/pdf/newressales.pdf",
+     "added": "second reader"
+    },
+    {
+     "value": 46,
+     "unit": "percent of loans to buy a home that went to first-time buyers",
+     "year": 2016,
+     "how": "credit files of a 5 percent sample; 11 points above the trade body's share for that year; 44 in 2001, 40 in 2005, more than 50 in 2010; buyers who pay cash are not seen",
+     "source": "Lee and Tracy, A Better Measure of First-Time Homebuyers, New York Fed (April 2019)",
+     "url": "https://libertystreeteconomics.newyorkfed.org/2019/04/a-better-measure-of-first-time-homebuyers/",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "added": "second reader"
+    }
+   ],
+   "tries_note": "First-time buyers in a year are worked out, not counted. The two sources differ because one asks buyers by letter and few answer, while the other reads credit files and sees no cash buyers.",
+   "reach": [
+    {
+     "value": 65.6,
+     "unit": "percent",
+     "year": 2025,
+     "how": "survey",
+     "source": "Federal Reserve, Changes in U.S. Family Finances from 2022 to 2025 (Survey of Consumer Finances)",
+     "url": "https://www.federalreserve.gov/publications/october-2026-changes-in-us-family-finances-from-2022-to-2025.htm",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mark": "owns the home one lives in",
+     "after_years": null,
+     "counted": "all US families",
+     "share": 65.6,
+     "mended": "second reader: stood as 66.1 for 2022"
+    },
+    {
+     "value": 65.5,
+     "unit": "percent",
+     "year": "2026 Q3",
+     "how": "Census survey",
+     "source": "Census Housing Vacancy Survey, current release",
+     "url": "https://www.census.gov/housing/hvs/current/index.html",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mark": "owns the home one lives in (household rate)",
+     "after_years": null,
+     "counted": "all US households",
+     "share": 65.5
+    },
+    {
+     "value": 13.8,
+     "unit": "percent",
+     "year": 2025,
+     "how": "survey",
+     "source": "Federal Reserve, Changes in U.S. Family Finances from 2022 to 2025 (Survey of Consumer Finances)",
+     "url": "https://www.federalreserve.gov/publications/october-2026-changes-in-us-family-finances-from-2022-to-2025.htm",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mark": "owns further residential property",
+     "after_years": null,
+     "counted": "all US families",
+     "share": 13.8,
+     "mended": "second reader: stood as 12.9 for 2022"
+    },
+    {
+     "value": 80.0,
+     "unit": "percent",
+     "year": "bought in 2000",
+     "how": "61.4 percent in the first home, 18.6 in another; 8.0 defaulted, 12.0 rented again for three years or more",
+     "source": "New York Fed, chart data to The Sustainability of First-Time Homeownership (small open table)",
+     "url": "https://www.newyorkfed.org/medialibrary/media/research/blog/2019/LSE_2019_sustainability-of-first-time-home-ownership",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "also": "https://libertystreeteconomics.newyorkfed.org/2019/04/the-sustainability-of-first-time-homeownership/",
+     "mark": "first-time buyer with a loan: still an owner",
+     "after_years": null,
+     "counted": "first-time buyers with a loan in a 5 percent sample of US credit files, followed for at least six years, the older ones longer; cash buyers are not seen",
+     "share": 80.0,
+     "added": "second reader"
+    },
+    {
+     "value": 66.3,
+     "unit": "percent",
+     "year": "bought in 2006",
+     "how": "the worst year; 24.8 percent defaulted, 8.9 rented again",
+     "source": "New York Fed, chart data to The Sustainability of First-Time Homeownership (small open table)",
+     "url": "https://www.newyorkfed.org/medialibrary/media/research/blog/2019/LSE_2019_sustainability-of-first-time-home-ownership",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "also": "https://libertystreeteconomics.newyorkfed.org/2019/04/the-sustainability-of-first-time-homeownership/",
+     "mark": "first-time buyer with a loan: still an owner",
+     "after_years": null,
+     "counted": "first-time buyers with a loan in a 5 percent sample of US credit files, followed for at least six years, the older ones longer; cash buyers are not seen",
+     "share": 66.3,
+     "added": "second reader"
+    },
+    {
+     "value": 89.0,
+     "unit": "percent",
+     "year": "bought in 2011",
+     "how": "the best year, but followed for the shortest time; 3.2 percent defaulted, 7.8 rented again",
+     "source": "New York Fed, chart data to The Sustainability of First-Time Homeownership (small open table)",
+     "url": "https://www.newyorkfed.org/medialibrary/media/research/blog/2019/LSE_2019_sustainability-of-first-time-home-ownership",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "also": "https://libertystreeteconomics.newyorkfed.org/2019/04/the-sustainability-of-first-time-homeownership/",
+     "mark": "first-time buyer with a loan: still an owner",
+     "after_years": null,
+     "counted": "first-time buyers with a loan in a 5 percent sample of US credit files, followed for at least six years, the older ones longer; cash buyers are not seen",
+     "share": 89.0,
+     "added": "second reader"
+    },
+    {
+     "value": 24.8,
+     "unit": "percent",
+     "year": "bought in 2006",
+     "how": "by year of purchase: 2000 8.0, 2002 6.9, 2004 10.4, 2005 15.9, 2006 24.8, 2007 23.3, 2008 15.0, 2009 7.5, 2010 6.4, 2011 3.2; loans insured by the state 31.8 for 2006",
+     "source": "New York Fed, chart data to The Sustainability of First-Time Homeownership (small open table)",
+     "url": "https://www.newyorkfed.org/medialibrary/media/research/blog/2019/LSE_2019_sustainability-of-first-time-home-ownership",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "also": "https://libertystreeteconomics.newyorkfed.org/2019/04/the-sustainability-of-first-time-homeownership/",
+     "mark": "first-time buyer with a loan: defaulted on it",
+     "after_years": null,
+     "counted": "first-time buyers with a loan in a 5 percent sample of US credit files, followed for at least six years, the older ones longer; cash buyers are not seen",
+     "share": 24.8,
+     "added": "second reader"
+    },
+    {
+     "value": 83.7,
+     "unit": "percent",
+     "year": "1928-2025",
+     "how": "share of windows above zero, prices not taken out",
+     "source": "Damodaran (NYU), historical returns 1928-2025",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mark": "US house price index: money back after 1 year, in money of the day",
+     "after_years": 1,
+     "counted": "98 start years; a price index, no rent, costs, loan or tax",
+     "share": 83.7,
+     "mended": "second reader: the mark now says that prices had not been taken out"
+    },
+    {
+     "value": 89.4,
+     "unit": "percent",
+     "year": "1928-2025",
+     "how": "as above",
+     "source": "Damodaran (NYU), historical returns 1928-2025",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mark": "US house price index: money back after 5 years, in money of the day",
+     "after_years": 5,
+     "counted": "94 overlapping windows",
+     "share": 89.4
+    },
+    {
+     "value": 93.3,
+     "unit": "percent",
+     "year": "1928-2025",
+     "how": "as above",
+     "source": "Damodaran (NYU), historical returns 1928-2025",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mark": "US house price index: money back after 10 years, in money of the day",
+     "after_years": 10,
+     "counted": "89 windows",
+     "share": 93.3
+    },
+    {
+     "value": 100,
+     "unit": "percent",
+     "year": "1928-2025",
+     "how": "as above",
+     "source": "Damodaran (NYU), historical returns 1928-2025",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mark": "US house price index: money back after 20 years, in money of the day",
+     "after_years": 20,
+     "counted": "79 windows; one house can do far worse than the index",
+     "share": 100
+    },
+    {
+     "value": 54.1,
+     "unit": "percent",
+     "year": "1928-2025",
+     "how": "53 of 98 windows of the house price index after price rises; price level at the end of a year is the mean of the two neighbouring yearly means",
+     "source": "Damodaran (NYU), historical returns 1928-2025",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "also": "https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator/consumer-price-index-1913-",
+     "mark": "US house price index: money back after 1 year, after price rises",
+     "after_years": 1,
+     "counted": "98 start years; a price index, no rent, costs, loan or tax",
+     "share": 54.1,
+     "added": "second reader"
+    },
+    {
+     "value": 59.6,
+     "unit": "percent",
+     "year": "1928-2025",
+     "how": "56 of 94, as above",
+     "source": "Damodaran (NYU), historical returns 1928-2025",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "also": "https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator/consumer-price-index-1913-",
+     "mark": "US house price index: money back after 5 years, after price rises",
+     "after_years": 5,
+     "counted": "94 overlapping windows",
+     "share": 59.6,
+     "added": "second reader"
+    },
+    {
+     "value": 67.4,
+     "unit": "percent",
+     "year": "1928-2025",
+     "how": "60 of 89, as above; 81.0 after 15 years",
+     "source": "Damodaran (NYU), historical returns 1928-2025",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "also": "https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator/consumer-price-index-1913-",
+     "mark": "US house price index: money back after 10 years, after price rises",
+     "after_years": 10,
+     "counted": "89 overlapping windows",
+     "share": 67.4,
+     "added": "second reader"
+    },
+    {
+     "value": 89.9,
+     "unit": "percent",
+     "year": "1928-2025",
+     "how": "71 of 79, as above",
+     "source": "Damodaran (NYU), historical returns 1928-2025",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "also": "https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator/consumer-price-index-1913-",
+     "mark": "US house price index: money back after 20 years, after price rises",
+     "after_years": 20,
+     "counted": "79 overlapping windows; one house can do far worse than the index",
+     "share": 89.9,
+     "added": "second reader"
+    },
+    {
+     "value": 50.6,
+     "unit": "percent",
+     "year": "1928-2025",
+     "how": "compounded price against compounded bills",
+     "source": "Damodaran (NYU), historical returns 1928-2025",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mark": "US house price index alone beats Treasury bills after 10 years",
+     "after_years": 10,
+     "counted": "89 windows; rent not counted",
+     "share": 50.6
+    }
+   ],
+   "spread": [
+    {
+     "who": "years, not persons: yearly change of US house prices, in money of the day",
+     "unit": "percent a year",
+     "year": "1928-2025",
+     "p10": -2.6,
+     "p50": 3.8,
+     "p90": 11.6,
+     "p99": 21.3,
+     "how": "percentiles of 98 years; 15 years fell",
+     "source": "Damodaran (NYU), historical returns 1928-2025",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+     "read": "2026-12-27",
+     "basis": "derived"
+    },
+    {
+     "who": "years, not persons: yearly change of US house prices after price rises",
+     "unit": "percent a year",
+     "year": "1928-2025",
+     "p10": -3.9,
+     "p50": 0.7,
+     "p90": 7.4,
+     "p99": 11.8,
+     "how": "percentiles of 98 years; 45 years fell; 1.12 percent a year compounded",
+     "source": "Damodaran (NYU), historical returns 1928-2025",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "also": "https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator/consumer-price-index-1913-",
+     "added": "second reader"
+    }
+   ],
+   "spread_note": "No counted spread of yearly gains for each owner was found. The price of one house swings about twice as much as the whole market (Jorda and others). A paper on this named by the first reader (Giacoletti, 2021) was not opened by either.",
+   "first_money": {
+    "middle": null,
+    "slowest_tenth": null,
+    "note": "Not counted. Rent can start within months; a gain only at sale."
+   },
+   "needs": {
+    "money": {
+     "value": 18,
+     "unit": "percent of price, median down payment",
+     "year": "July 2025 to June 2026",
+     "how": "all buyers, not only first-time",
+     "source": "NAR, 2026 Profile of Home Buyers and Sellers, highlights",
+     "url": "https://www.nar.realtor/research-and-statistics/research-reports/highlights-from-the-profile-of-home-buyers-and-sellers",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    "time": null,
+    "note": "The sum in dollars is worked out, not counted. Fees, taxes and moving come on top and were not found.",
+    "first_time_buyers": {
+     "value": 9,
+     "unit": "percent of price, median down payment of first-time buyers",
+     "year": "July 2025 to June 2026",
+     "how": "repeat buyers 19; one first-time buyer in ten paid all in cash",
+     "source": "NAR, release on the 2026 Profile of Home Buyers and Sellers (5 November 2026)",
+     "url": "https://www.nar.realtor/newsroom/first-time-home-buyer-share-inches-up-to-22-median-age-remains-at-record-high-of-40",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "added": "second reader"
+    },
+    "in_dollars": {
+     "value": 73700,
+     "unit": "dollars, 18 percent of the median price of an existing home",
+     "year": "November 2026",
+     "how": "worked out: 18 percent of 409,400; 9 percent of the same price is 36,800, and less for a cheaper home",
+     "source": "NAR, existing-home sales, November 2026",
+     "url": "https://www.nar.realtor/research-and-statistics/housing-statistics/existing-home-sales",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "added": "second reader"
+    }
+   },
+   "raises": [
+    {
+     "value": "wealth, spending and moves all up",
+     "unit": "direction only",
+     "year": "2023 paper",
+     "how": "Swedish buildings turned from rented to owned by near-chance decisions",
+     "source": "Sodini et al., Identifying the benefits from homeownership: a Swedish experiment, AER 2023 (abstract)",
+     "url": "https://ideas.repec.org/a/aea/aecrev/v113y2023i12p3173-3212.html",
+     "read": "2026-12-27",
+     "basis": "study",
+     "what": "Becoming an owner",
+     "size": "no number in the abstract read",
+     "how_found": "break in rules (quasi-random privatisation)",
+     "strength": "break in rules"
+    },
+    {
+     "value": 6.03,
+     "unit": "percent a year, mean real return on US housing with rent",
+     "year": "1870-2015",
+     "how": "index of the whole stock, after running costs",
+     "source": "Jorda, Knoll, Kuvshinov, Schularick, Taylor, The Rate of Return on Everything, FRBSF WP 2017-25",
+     "url": "https://www.frbsf.org/wp-content/uploads/sites/4/wp2017-25.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "what": "Rent or saved rent counted",
+     "size": "6.03 real total against price alone, which is near bills half the time",
+     "how_found": "long national accounts",
+     "strength": "long series"
+    },
+    {
+     "value": "24.8 against 3.2",
+     "unit": "percent of first-time buyers with a loan who defaulted, bought in 2006 against 2011",
+     "year": "2006 and 2011",
+     "how": "another year, and not the same people; those of 2011 were followed for a shorter time",
+     "source": "New York Fed, chart data to The Sustainability of First-Time Homeownership (small open table)",
+     "url": "https://www.newyorkfed.org/medialibrary/media/research/blog/2019/LSE_2019_sustainability-of-first-time-home-ownership",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "also": "https://libertystreeteconomics.newyorkfed.org/2019/04/the-sustainability-of-first-time-homeownership/",
+     "what": "Buying after a fall in prices instead of before it",
+     "size": "about 8 times fewer defaults",
+     "how_found": "mere going together",
+     "strength": "going together",
+     "added": "second reader"
+    },
+    {
+     "value": "458,900 against 10,600",
+     "unit": "dollars of 2025, median net worth of owners against renters and others",
+     "year": 2025,
+     "how": "owners are older and earn more; not an effect",
+     "source": "Federal Reserve, Changes in U.S. Family Finances from 2022 to 2025 (Survey of Consumer Finances)",
+     "url": "https://www.federalreserve.gov/publications/october-2026-changes-in-us-family-finances-from-2022-to-2025.htm",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "what": "Owning (raw comparison)",
+     "size": "43 times",
+     "how_found": "mere going together",
+     "strength": "going together",
+     "mended": "second reader: stood as 396,200 against 10,400 for 2022"
+    }
+   ],
+   "takes": [
+    {
+     "value": 92,
+     "unit": "percent of sellers who used an agent",
+     "year": "July 2025 to June 2026",
+     "how": "90 percent of all buyers used one too; what the agents take stands in the next lines",
+     "source": "NAR, 2026 Profile of Home Buyers and Sellers, highlights",
+     "url": "https://www.nar.realtor/research-and-statistics/research-reports/highlights-from-the-profile-of-home-buyers-and-sellers",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 2.7,
+     "unit": "percent of the price, mean rate offered to the buyer's agent",
+     "year": "to 2022 or so",
+     "how": "about 3 in the late 1990s; 3 is still the most common; listings covering about half of the US; the seller's agent is not seen, and if he takes the same, both take about 5.4",
+     "source": "Federal Reserve, FEDS Notes, Commissions and Omissions (12 May 2025)",
+     "url": "https://www.federalreserve.gov/econres/notes/feds-notes/commissions-and-omissions-trends-in-real-estate-broker-compensation-20250512.html",
+     "read": "2026-12-27",
+     "basis": "study",
+     "added": "second reader"
+    },
+    {
+     "value": 2.42,
+     "unit": "percent of the price, mean paid to the buyer's agent on closed sales",
+     "year": "2025 Q3",
+     "how": "2.36 a year before; sales of one broker and its partners only",
+     "source": "Redfin, buyer's agent commissions, third quarter 2025",
+     "url": "https://www.redfin.com/news/commissions-q3-2025/",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "added": "second reader"
+    }
+   ],
+   "drift": [
+    {
+     "value": 65.5,
+     "unit": "percent home ownership",
+     "year": "2026 Q3",
+     "how": "65.3 a year before; not a real change",
+     "source": "Census Housing Vacancy Survey, current release",
+     "url": "https://www.census.gov/housing/hvs/current/index.html",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 367460,
+     "unit": "properties with a foreclosure filing",
+     "year": 2025,
+     "how": "0.26 percent of housing units; 14 percent above 2024; peak 2.23 percent in 2010",
+     "source": "ATTOM Year-End 2025 U.S. Foreclosure Market Report",
+     "url": "https://www.attomdata.com/news/market-trends/foreclosures/2025-year-end-foreclosure-market-report/",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 46439,
+     "unit": "homes repossessed by lenders",
+     "year": 2025,
+     "how": "peak 1,050,500 in 2010",
+     "source": "ATTOM Year-End 2025 U.S. Foreclosure Market Report",
+     "url": "https://www.attomdata.com/news/market-trends/foreclosures/2025-year-end-foreclosure-market-report/",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 62000,
+     "unit": "people with a new foreclosure on their credit report",
+     "year": "2026 Q3",
+     "how": "rose from the quarter before",
+     "source": "New York Fed, Household Debt and Credit Report 2026 Q3",
+     "url": "https://www.newyorkfed.org/medialibrary/interactives/householdcredit/data/pdf/HHDC_2026Q3",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 1.81,
+     "unit": "percent of bank home loans overdue",
+     "year": "2026 Q3",
+     "how": "1.79 a year before",
+     "source": "Federal Reserve delinquency rate on single-family mortgages via FRED",
+     "url": "https://fred.stlouisfed.org/series/DRSFRMACBS",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 4500,
+     "unit": "dollars per acre of US farmland",
+     "year": 2026,
+     "how": "up 3.4 percent on 2025, 0.4 after price rises; 2020 to 2025 6.8 percent a year in money of the day, 2.6 after price rises",
+     "source": "USDA Economic Research Service, farmland value (updated 2026)",
+     "url": "https://www.ers.usda.gov/topics/farm-economy/land-use-land-value-tenure/farmland-value",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mended": "second reader: the rise after price rises was left out"
+    },
+    {
+     "value": 65.6,
+     "unit": "percent home ownership in the survey",
+     "year": 2025,
+     "how": "66.1 in 2022, 64.9 in 2019, lowest 63.7 in 2016, highest 69.1 in 2004, 63.9 in 1989 (older years from the 2022 report)",
+     "source": "Federal Reserve, Changes in U.S. Family Finances from 2022 to 2025 (Survey of Consumer Finances)",
+     "url": "https://www.federalreserve.gov/publications/october-2026-changes-in-us-family-finances-from-2022-to-2025.htm",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mended": "second reader: stood as 64.9 for 2019, with 66.1 for 2022 beside it",
+     "also": "https://www.federalreserve.gov/publications/files/scf23.pdf"
+    }
+   ],
+   "drift_note": "No counted effect of thinking machines on home or land owners was found.",
+   "alike": "Not found: how well a first home foretells the next. The New York Fed says without a number that a buyer who defaulted will hardly own again for many years.",
+   "context": [
+    {
+     "value": 230000,
+     "unit": "dollars, median net housing value of owning families",
+     "year": 2025,
+     "how": "mean 380,400; 218,900 in 2022 in dollars of 2025; a holding, not a yearly gain",
+     "source": "Federal Reserve, Changes in U.S. Family Finances from 2022 to 2025 (Survey of Consumer Finances)",
+     "url": "https://www.federalreserve.gov/publications/october-2026-changes-in-us-family-finances-from-2022-to-2025.htm",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mended": "second reader: stood as 200,000 for 2022"
+    },
+    {
+     "value": 8000000,
+     "unit": "homes foreclosed, about",
+     "year": "financial crisis and after",
+     "how": "with about 7 trillion dollars of home equity wiped out; these owners are missing from surveys of owners",
+     "source": "Goodman and Mayer, Homeownership and the American Dream, JEP 2018 (abstract)",
+     "url": "https://www.aeaweb.org/articles?id=10.1257/jep.32.1.31",
+     "read": "2026-12-27",
+     "basis": "study"
+    },
+    {
+     "value": 7.05,
+     "unit": "percent a year, mean real total return on housing, 16 countries",
+     "year": "1870-2015",
+     "how": "shares 6.89; standard deviation 10 against 22; after upkeep and running costs, before tax, loans and the cost of buying and selling; single houses did less well, see the last lines",
+     "source": "Jorda, Knoll, Kuvshinov, Schularick, Taylor, The Rate of Return on Everything, FRBSF WP 2017-25",
+     "url": "https://www.frbsf.org/wp-content/uploads/sites/4/wp2017-25.pdf",
+     "read": "2026-12-27",
+     "basis": "study"
+    },
+    {
+     "value": 11.6,
+     "unit": "percent of nonfinancial assets (mostly property) held by the richest 1 percent",
+     "year": "2026 Q3",
+     "how": "includes durable goods",
+     "source": "Federal Reserve Distributional Financial Accounts via FRED, nonfinancial assets, top 1%",
+     "url": "https://fred.stlouisfed.org/series/WFRBST01109",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 13.3,
+     "unit": "percent of nonfinancial assets held by the bottom half",
+     "year": "2026 Q3",
+     "how": "includes durable goods",
+     "source": "Federal Reserve Distributional Financial Accounts via FRED, nonfinancial assets, bottom half",
+     "url": "https://fred.stlouisfed.org/series/WFRBSB50190",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 69,
+     "unit": "percent of people in the EU who live in a home that their household owns",
+     "year": 2025,
+     "how": "Slovakia 94, Romania 93, Croatia 91, Hungary 90; tenants are 53 percent in Germany (so about 47 own), 46 in Austria, 42 in Denmark; people are counted here, families in the US",
+     "source": "Eurostat, Housing in Europe, 2026 edition",
+     "url": "https://ec.europa.eu/eurostat/web/interactive-publications/housing-2026",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mended": "second reader: stood as 47.6 percent for Germany in 2023, from an open list on Wikipedia"
+    },
+    {
+     "value": 2.3,
+     "unit": "percent a year above price rises, homes owned by four Oxford and Cambridge colleges",
+     "year": "1901-1983",
+     "how": "after costs; farm land 4.5; from the accounts of single buildings",
+     "source": "Chambers, Spaenjers, Steiner, The Rate of Return on Real Estate, Review of Financial Studies 2021 (abstract)",
+     "url": "https://ideas.repec.org/a/oup/rfinst/v34y2021i8p3572-3607..html",
+     "read": "2026-12-27",
+     "basis": "study",
+     "added": "second reader"
+    },
+    {
+     "value": 4.0,
+     "unit": "percent a year above price rises, single rented houses in Paris",
+     "year": "1809-1943",
+     "how": "after costs and taxes; Amsterdam 4.8 for 1900 to 1979; all of it from rent, none from price",
+     "source": "Eichholtz and others, The Total Return and Risk to Residential Real Estate, Review of Financial Studies 2021 (abstract)",
+     "url": "https://ideas.repec.org/a/oup/rfinst/v34y2021i8p3608-3646..html",
+     "read": "2026-12-27",
+     "basis": "study",
+     "added": "second reader"
+    },
+    {
+     "value": 5.7,
+     "unit": "percent of homes on sale that were expected to fetch less than had been paid",
+     "year": "May 2025",
+     "how": "bought after July 2022 16.4, in the two years before that 10.1, earlier 1.9; about half in the early 2010s; homes offered, not sold; selling costs left out",
+     "source": "Redfin, home sellers at risk of a loss (June 2025)",
+     "url": "https://www.redfin.com/news/selling-at-a-loss-2025/",
+     "read": "2026-12-27",
+     "basis": "estimate",
+     "added": "second reader"
+    }
+   ],
+   "weak": "Returns are for indexes or whole portfolios, not for one house with a loan. What became of buyers is counted only for first-time buyers with a loan who bought in 2000 to 2011. Sales at a loss by year of purchase: one estimate for homes on offer. The first-time share rests on a survey that 3.1 percent answered. Land beyond farmland not looked up.",
+   "mended": "mended by the second reader: the survey of 2025 takes the place of that of 2022; the windows of house prices were in money of the day, and after price rises only 67.4 percent of ten-year windows gave the money back, not 93.3; farmland rose 0.4 percent, not 3.4, once prices are taken out; Europe now comes from Eurostat and not from an open list; the survey behind the 22 percent was answered by 3.1 percent. Added: what became of first-time buyers by year of purchase, the agents' share of the price, the down payment in dollars, returns of single houses.",
+   "sources": [
+    {
+     "source": "ATTOM Year-End 2025 U.S. Foreclosure Market Report",
+     "url": "https://www.attomdata.com/news/market-trends/foreclosures/2025-year-end-foreclosure-market-report/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Damodaran (NYU), historical returns 1928-2025",
+     "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Federal Reserve delinquency rate on single-family mortgages via FRED",
+     "url": "https://fred.stlouisfed.org/series/DRSFRMACBS",
+     "read": "2026-12-27",
+     "licence": "US federal work"
+    },
+    {
+     "source": "USDA Economic Research Service, farmland value (updated 2026)",
+     "url": "https://www.ers.usda.gov/topics/farm-economy/land-use-land-value-tenure/farmland-value",
+     "read": "2026-12-27",
+     "licence": "US federal work"
+    },
+    {
+     "source": "Goodman and Mayer, Homeownership and the American Dream, JEP 2018 (abstract)",
+     "url": "https://www.aeaweb.org/articles?id=10.1257/jep.32.1.31",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Census Housing Vacancy Survey, current release",
+     "url": "https://www.census.gov/housing/hvs/current/index.html",
+     "read": "2026-12-27",
+     "licence": "US federal work"
+    },
+    {
+     "source": "Jorda, Knoll, Kuvshinov, Schularick, Taylor, The Rate of Return on Everything, FRBSF WP 2017-25",
+     "url": "https://www.frbsf.org/wp-content/uploads/sites/4/wp2017-25.pdf",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "NAR, 2026 Profile of Home Buyers and Sellers, highlights",
+     "url": "https://www.nar.realtor/research-and-statistics/research-reports/highlights-from-the-profile-of-home-buyers-and-sellers",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Federal Reserve Distributional Financial Accounts via FRED, nonfinancial assets, top 1%",
+     "url": "https://fred.stlouisfed.org/series/WFRBST01109",
+     "read": "2026-12-27",
+     "licence": "US federal work"
+    },
+    {
+     "source": "Federal Reserve Distributional Financial Accounts via FRED, nonfinancial assets, bottom half",
+     "url": "https://fred.stlouisfed.org/series/WFRBSB50190",
+     "read": "2026-12-27",
+     "licence": "US federal work"
+    },
+    {
+     "source": "New York Fed, Household Debt and Credit Report 2026 Q3",
+     "url": "https://www.newyorkfed.org/medialibrary/interactives/householdcredit/data/pdf/HHDC_2026Q3",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Federal Reserve, Changes in U.S. Family Finances from 2019 to 2022 (Survey of Consumer Finances)",
+     "url": "https://www.federalreserve.gov/publications/files/scf23.pdf",
+     "read": "2026-12-27",
+     "licence": "US federal work"
+    },
+    {
+     "source": "Sodini et al., Identifying the benefits from homeownership: a Swedish experiment, AER 2023 (abstract)",
+     "url": "https://ideas.repec.org/a/aea/aecrev/v113y2023i12p3173-3212.html",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "NAR, release on the 2026 Profile of Home Buyers and Sellers (5 November 2026)",
+     "url": "https://www.nar.realtor/newsroom/first-time-home-buyer-share-inches-up-to-22-median-age-remains-at-record-high-of-40",
+     "read": "2026-12-27",
+     "licence": "numbers quoted",
+     "added": "second reader"
+    },
+    {
+     "source": "Federal Reserve, Changes in U.S. Family Finances from 2022 to 2025 (Survey of Consumer Finances)",
+     "url": "https://www.federalreserve.gov/publications/october-2026-changes-in-us-family-finances-from-2022-to-2025.htm",
+     "read": "2026-12-27",
+     "licence": "US federal work",
+     "added": "second reader"
+    },
+    {
+     "source": "Census Bureau and HUD, New Residential Sales, November 2026",
+     "url": "https://www.census.gov/construction/nrs/pdf/newressales.pdf",
+     "read": "2026-12-27",
+     "licence": "US federal work",
+     "added": "second reader"
+    },
+    {
+     "source": "Lee and Tracy, A Better Measure of First-Time Homebuyers, New York Fed (April 2019)",
+     "url": "https://libertystreeteconomics.newyorkfed.org/2019/04/a-better-measure-of-first-time-homebuyers/",
+     "read": "2026-12-27",
+     "licence": "numbers quoted",
+     "added": "second reader"
+    },
+    {
+     "source": "Federal Reserve Bank of Minneapolis, Consumer Price Index from 1913",
+     "url": "https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator/consumer-price-index-1913-",
+     "read": "2026-12-27",
+     "licence": "numbers quoted",
+     "added": "second reader"
+    },
+    {
+     "source": "New York Fed, chart data to The Sustainability of First-Time Homeownership (small open table)",
+     "url": "https://www.newyorkfed.org/medialibrary/media/research/blog/2019/LSE_2019_sustainability-of-first-time-home-ownership",
+     "read": "2026-12-27",
+     "licence": "numbers quoted",
+     "added": "second reader"
+    },
+    {
+     "source": "Lee and Tracy, The Sustainability of First-Time Homeownership, New York Fed (April 2019), and its chart data",
+     "url": "https://libertystreeteconomics.newyorkfed.org/2019/04/the-sustainability-of-first-time-homeownership/",
+     "read": "2026-12-27",
+     "licence": "numbers quoted",
+     "added": "second reader"
+    },
+    {
+     "source": "NAR, existing-home sales, November 2026",
+     "url": "https://www.nar.realtor/research-and-statistics/housing-statistics/existing-home-sales",
+     "read": "2026-12-27",
+     "licence": "numbers quoted",
+     "added": "second reader"
+    },
+    {
+     "source": "Federal Reserve, FEDS Notes, Commissions and Omissions (12 May 2025)",
+     "url": "https://www.federalreserve.gov/econres/notes/feds-notes/commissions-and-omissions-trends-in-real-estate-broker-compensation-20250512.html",
+     "read": "2026-12-27",
+     "licence": "US federal work",
+     "added": "second reader"
+    },
+    {
+     "source": "Redfin, buyer's agent commissions, third quarter 2025",
+     "url": "https://www.redfin.com/news/commissions-q3-2025/",
+     "read": "2026-12-27",
+     "licence": "numbers quoted",
+     "added": "second reader"
+    },
+    {
+     "source": "Eurostat, Housing in Europe, 2026 edition",
+     "url": "https://ec.europa.eu/eurostat/web/interactive-publications/housing-2026",
+     "read": "2026-12-27",
+     "licence": "free to use with credit to Eurostat",
+     "added": "second reader"
+    },
+    {
+     "source": "Chambers, Spaenjers, Steiner, The Rate of Return on Real Estate, Review of Financial Studies 2021 (abstract)",
+     "url": "https://ideas.repec.org/a/oup/rfinst/v34y2021i8p3572-3607..html",
+     "read": "2026-12-27",
+     "added": "second reader"
+    },
+    {
+     "source": "Eichholtz and others, The Total Return and Risk to Residential Real Estate, Review of Financial Studies 2021 (abstract)",
+     "url": "https://ideas.repec.org/a/oup/rfinst/v34y2021i8p3608-3646..html",
+     "read": "2026-12-27",
+     "added": "second reader"
+    },
+    {
+     "source": "Redfin, home sellers at risk of a loss (June 2025)",
+     "url": "https://www.redfin.com/news/selling-at-a-loss-2025/",
+     "read": "2026-12-27",
+     "licence": "numbers quoted",
+     "added": "second reader"
+    }
+   ]
+  },
+  {
+   "id": "patents-and-licences",
+   "group": 4,
+   "name": "Patents and licences",
+   "what": "Protect an invention by patent and earn from it by making the thing, selling the patent or licensing it.",
+   "tries": [
+    {
+     "value": 489766,
+     "unit": "patent applications by US applicants worldwide",
+     "year": 2025,
+     "how": "applications, mostly by firms; not inventors and not first-timers; 503,283 in 2024 (first printed as 501,831)",
+     "source": "WIPO, World Intellectual Property Indicators 2026",
+     "url": "https://www.wipo.int/edocs/pubdocs/en/wipo-pub-941-2026-en-world-intellectual-property-indicators-2026.pdf",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mended": "second reader: stood as 501,831 for 2024"
+    },
+    {
+     "value": 3948900,
+     "unit": "patent applications worldwide",
+     "year": 2025,
+     "how": "applications filed; 3,724,900 in 2024",
+     "source": "WIPO, World Intellectual Property Indicators 2026",
+     "url": "https://www.wipo.int/edocs/pubdocs/en/wipo-pub-941-2026-en-world-intellectual-property-indicators-2026.pdf",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mended": "second reader: stood as 3,725,000 for 2024"
+    },
+    {
+     "value": 521382,
+     "unit": "patent applications by US applicants",
+     "year": 2023,
+     "how": "two years earlier",
+     "source": "WIPO, World Intellectual Property Indicators 2025",
+     "url": "https://www.wipo.int/edocs/pubdocs/en/wipo-pub-941-2025-en-world-intellectual-property-indicators-2025.pdf",
+     "read": "2026-12-27",
+     "basis": "measured"
+    }
+   ],
+   "tries_note": "How many private persons file a first patent in a year was not found. Some offices see a rising share of applications from individuals in 2025, but WIPO prints no count.",
+   "reach": [
+    {
+     "value": 8,
+     "unit": "percent",
+     "year": "2003 paper",
+     "how": "abstract says 7 to 9 percent; middle given",
+     "source": "Astebro, The return to independent invention, Economic Journal 2003 (abstract)",
+     "url": "https://ideas.repec.org/a/ecj/econjl/v113y2003i484p226-239.html",
+     "read": "2026-12-27",
+     "basis": "study",
+     "mark": "invention by an independent inventor reaches the market",
+     "after_years": null,
+     "counted": "1,091 inventions whose owners asked for an appraisal (Canada); not all inventors",
+     "share": 8
+    },
+    {
+     "value": 3.2,
+     "unit": "percent",
+     "year": "2003 paper",
+     "how": "40 percent of the 7-9 percent (60 percent of the 75 marketed lost money); 2.8 to 3.6",
+     "source": "Astebro, The return to independent invention, Economic Journal 2003 (abstract)",
+     "url": "https://ideas.repec.org/a/ecj/econjl/v113y2003i484p226-239.html",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mark": "that invention earns back its cost",
+     "after_years": null,
+     "counted": "as above",
+     "share": 3.2
+    },
+    {
+     "value": 0.55,
+     "unit": "percent",
+     "year": "2003 paper",
+     "how": "six inventions with returns above 1,400 percent out of 1,091",
+     "source": "Astebro, The return to independent invention, Economic Journal 2003 (abstract)",
+     "url": "https://ideas.repec.org/a/ecj/econjl/v113y2003i484p226-239.html",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mark": "that invention returns more than fifteenfold",
+     "after_years": null,
+     "counted": "as above",
+     "share": 0.55
+    },
+    {
+     "value": 50.7,
+     "unit": "percent",
+     "year": "granted 1998, asked 2003 to 2004",
+     "how": "207 of 408; firms of 2 to 1,000 staff 66 to 74 percent; far above the 8 percent on top because these had a patent, while those were ideas sent in for appraisal",
+     "source": "Svensson, The Scientific Output of a Database on Commercialized Patents, IFN Working Paper 1349 (2020)",
+     "url": "https://www.ifn.se/media/unzdc0gw/wp1349.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "mark": "private inventor's patent reaches the market",
+     "after_years": 6,
+     "counted": "patents granted in Sweden in 1998 and owned by private inventors, 408 of them; 80 percent of all owners asked had answered; those who never got a patent are left out",
+     "share": 50.7,
+     "added": "second reader"
+    },
+    {
+     "value": 12.3,
+     "unit": "percent",
+     "year": "granted 1998, asked 2003 to 2004",
+     "how": "13 sold and 37 licensed of 408; 23 more later, after another first step",
+     "source": "Svensson, The Scientific Output of a Database on Commercialized Patents, IFN Working Paper 1349 (2020)",
+     "url": "https://www.ifn.se/media/unzdc0gw/wp1349.pdf",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mark": "that patent is sold or licensed as its first step",
+     "after_years": 6,
+     "counted": "patents granted in Sweden in 1998 and owned by private inventors, 408 of them; 80 percent of all owners asked had answered; those who never got a patent are left out",
+     "share": 12.3,
+     "added": "second reader"
+    },
+    {
+     "value": 28.4,
+     "unit": "percent",
+     "year": "granted 1998, results settled by 2009",
+     "how": "69 made a profit and 47 broke even of 408; 87 lost, 4 not known, 201 never reached the market; told by the owners",
+     "source": "Svensson, The Scientific Output of a Database on Commercialized Patents, IFN Working Paper 1349 (2020)",
+     "url": "https://www.ifn.se/media/unzdc0gw/wp1349.pdf",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mark": "that patent at least earns back its cost",
+     "after_years": 11,
+     "counted": "patents granted in Sweden in 1998 and owned by private inventors, 408 of them; 80 percent of all owners asked had answered; those who never got a patent are left out",
+     "share": 28.4,
+     "added": "second reader"
+    },
+    {
+     "value": 16.9,
+     "unit": "percent",
+     "year": "granted 1998, results settled by 2009",
+     "how": "69 of 408",
+     "source": "Svensson, The Scientific Output of a Database on Commercialized Patents, IFN Working Paper 1349 (2020)",
+     "url": "https://www.ifn.se/media/unzdc0gw/wp1349.pdf",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mark": "that patent makes a profit",
+     "after_years": 11,
+     "counted": "patents granted in Sweden in 1998 and owned by private inventors, 408 of them; 80 percent of all owners asked had answered; those who never got a patent are left out",
+     "share": 16.9,
+     "added": "second reader"
+    },
+    {
+     "value": 55,
+     "unit": "percent",
+     "year": "survey published 2016",
+     "how": "commercialised share",
+     "source": "Walsh, Lee, Jung, Win, lose or draw, Research Policy 2016 (abstract)",
+     "url": "https://ideas.repec.org/a/eee/respol/v45y2016i7p1362-1373.html",
+     "read": "2026-12-27",
+     "basis": "study",
+     "mark": "patent is used in a product or process",
+     "after_years": null,
+     "counted": "US inventors' patents filed in the US, Europe and Japan (the better ones), mostly owned by firms; answers, not accounts",
+     "share": 55
+    },
+    {
+     "value": 11.4,
+     "unit": "percent",
+     "year": "patents granted at the European office 1993-1998",
+     "how": "small firms 25.3, large firms 9.0; another 7 percent the owner offered in vain",
+     "source": "Gambardella, Giuri, Luzzi, The Market for Patents in Europe (LEM working paper 2006/04)",
+     "url": "https://www.lem.sssup.it/WPLem/files/2006-04.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "mark": "a firm's patent is licensed to someone",
+     "after_years": null,
+     "counted": "7,105 patents of firms in six European countries, told by their inventors; universities and public bodies left out",
+     "share": 11.4,
+     "mended": "second reader: did not say that only firms' patents were counted; they were granted, not filed, in those years"
+    },
+    {
+     "value": 33.8,
+     "unit": "percent",
+     "year": "in force 2025",
+     "how": "paying renewal is a sign of worth, not of earnings",
+     "source": "WIPO, World Intellectual Property Indicators 2026",
+     "url": "https://www.wipo.int/edocs/pubdocs/en/wipo-pub-941-2026-en-world-intellectual-property-indicators-2026.pdf",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mark": "patent still kept alive 10 years after filing",
+     "after_years": 10,
+     "counted": "85 offices; patents that were granted",
+     "share": 33.8,
+     "mended": "second reader: stood as 35.3 (2025 edition)"
+    },
+    {
+     "value": 16.3,
+     "unit": "percent",
+     "year": "in force 2025",
+     "how": "as above",
+     "source": "WIPO, World Intellectual Property Indicators 2026",
+     "url": "https://www.wipo.int/edocs/pubdocs/en/wipo-pub-941-2026-en-world-intellectual-property-indicators-2026.pdf",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mark": "patent kept for the full 20 years",
+     "after_years": 20,
+     "counted": "as above",
+     "share": 16.3,
+     "mended": "second reader: stood as 17 (2025 edition)"
+    }
+   ],
+   "spread": [
+    {
+     "who": "independent inventions that reached the market: return on the money spent; only the middle is told as 'negative'",
+     "unit": "percent return",
+     "year": "2003 paper",
+     "p10": null,
+     "p50": null,
+     "p90": null,
+     "p99": null,
+     "how": "median negative; six of 75 above 1,400 percent; portfolio IRR 11.4 percent before tax",
+     "source": "Astebro, The return to independent invention, Economic Journal 2003 (abstract)",
+     "url": "https://ideas.repec.org/a/ecj/econjl/v113y2003i484p226-239.html",
+     "read": "2026-12-27",
+     "basis": "study"
+    },
+    {
+     "who": "US inventors born 1959 to 1962: mean yearly income at ages 40 to 50 from tax records; all income, not only from patents",
+     "unit": "dollars of 2012 a year",
+     "year": "1999-2012",
+     "p10": null,
+     "p50": 114000,
+     "p90": null,
+     "p99": 1600000,
+     "how": "mean 192,000; people named on a patent granted 1996 to 2014 or on an application of 2001 to 2012; staff of firms are in, and those who never applied are not",
+     "source": "Bell, Chetty, Jaravel, Petkova, Van Reenen, Who Becomes an Inventor in America, QJE 2019 (open copy)",
+     "url": "https://opportunityinsights.org/wp-content/uploads/2019/01/patents_paper.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "added": "second reader"
+    }
+   ],
+   "spread_note": "No counted spread of yearly money from patents for a person was found. The second line is all income of inventors, not what their patents brought. The Swedish survey asked for profit or loss only; its writer says that amounts could not be collected.",
+   "first_money": {
+    "middle": null,
+    "slowest_tenth": null,
+    "note": "Months to the first licence or sale were not found. In an earlier Swedish survey most patents that reached the market did so within five years of the grant (Svensson 2020)."
+   },
+   "needs": {
+    "money": {
+     "value": 3290,
+     "unit": "dollars, US office fees to file and be granted, full rate",
+     "year": "2026",
+     "how": "350 filing + 770 search + 880 examination + 1,290 issue; 1,316 for a small entity, 658 micro; no lawyer counted",
+     "source": "USPTO fee schedule",
+     "url": "https://www.uspto.gov/learning-and-resources/fees-and-payment/uspto-fee-schedule",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    "time": null,
+    "renewal": {
+     "value": 14470,
+     "unit": "dollars, the three renewal fees, full rate",
+     "year": "2026",
+     "how": "2,150 + 4,040 + 8,280; small entity 5,788, micro 2,894",
+     "source": "USPTO fee schedule",
+     "url": "https://www.uspto.gov/learning-and-resources/fees-and-payment/uspto-fee-schedule",
+     "read": "2026-12-27",
+     "basis": "measured"
+    }
+   },
+   "raises": [
+    {
+     "value": 80,
+     "unit": "percent higher sales growth of a start-up five years later",
+     "year": "applications since 2001",
+     "how": "first patent granted against refused by the luck of a lenient or strict examiner; 55 percent higher job growth; disputed, because examiners specialise and files do not reach them by pure chance (Righi and Simcoe 2019)",
+     "source": "Farre-Mensa, Hegde, Ljungqvist, What is a patent worth, Journal of Finance 2020 (abstract)",
+     "url": "https://ideas.repec.org/a/bla/jfinan/v75y2020i2p639-682.html",
+     "read": "2026-12-27",
+     "basis": "study",
+     "what": "Winning the first patent (young firms)",
+     "size": "+80 percent sales growth",
+     "how_found": "near-chance assignment of examiners",
+     "strength": "break in rules",
+     "also": "https://ideas.repec.org/a/eee/respol/v48y2019i1p137-148.html",
+     "mended": "second reader: stood as a trial with chance and as '55 percent more jobs'"
+    },
+    {
+     "value": 30,
+     "unit": "cents of each dollar of patent gain that go to workers",
+     "year": "QJE 2019",
+     "how": "firms with a granted against a refused application; only for valuable patents",
+     "source": "Kline et al., Who profits from patents, QJE 2019 (abstract)",
+     "url": "https://ideas.repec.org/a/oup/qjecon/v134y2019i3p1343-1404..html",
+     "read": "2026-12-27",
+     "basis": "study",
+     "what": "Working where a valuable patent is granted",
+     "size": "30 cents per dollar of surplus",
+     "how_found": "break in rules (grant against refusal)",
+     "strength": "break in rules"
+    },
+    {
+     "value": "25.3 against 9.0",
+     "unit": "percent licensed, small firms against large",
+     "year": "1993-1998",
+     "how": "being large lowers the chance by 14.4 points when the rest is held equal; broader and more valuable patents are licensed more too",
+     "source": "Gambardella, Giuri, Luzzi, The Market for Patents in Europe (LEM working paper 2006/04)",
+     "url": "https://www.lem.sssup.it/WPLem/files/2006-04.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "what": "Being small and holding a broad patent (for licensing)",
+     "size": "25.3 against 9.0 percent",
+     "how_found": "mere going together",
+     "strength": "going together",
+     "mended": "second reader: the size was left out"
+    },
+    {
+     "value": "44 against 52",
+     "unit": "percent of private inventors' patents that reached the market, with a soft loan of the state against without money from outside",
+     "year": "granted 1998",
+     "how": "the writer blames the terms of the loan more than the choice of projects",
+     "source": "Svensson, The Scientific Output of a Database on Commercialized Patents, IFN Working Paper 1349 (2020)",
+     "url": "https://www.ifn.se/media/unzdc0gw/wp1349.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "what": "A soft loan of the state (does NOT raise)",
+     "size": "8 points lower",
+     "how_found": "mere going together",
+     "strength": "going together",
+     "added": "second reader"
+    }
+   ],
+   "takes": [],
+   "takes_note": "The cut of brokers, universities and contingency lawyers was not found on an opened page.",
+   "drift": [
+    {
+     "value": 489766,
+     "unit": "US applications",
+     "year": 2025,
+     "how": "down 2.7 percent, after a fall in 2024 too, while the world rose 6.0 percent",
+     "source": "WIPO, World Intellectual Property Indicators 2026",
+     "url": "https://www.wipo.int/edocs/pubdocs/en/wipo-pub-941-2026-en-world-intellectual-property-indicators-2026.pdf",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mended": "second reader: stood as 501,831 for 2024"
+    },
+    {
+     "value": 21400000,
+     "unit": "patents in force worldwide",
+     "year": 2025,
+     "how": "up 6.5 percent; US 3.6 million, China 6.3 million",
+     "source": "WIPO, World Intellectual Property Indicators 2026",
+     "url": "https://www.wipo.int/edocs/pubdocs/en/wipo-pub-941-2026-en-world-intellectual-property-indicators-2026.pdf",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mended": "second reader: stood as 19,700,000 for 2024"
+    },
+    {
+     "value": 7,
+     "unit": "percent more university licences, more than",
+     "year": "fiscal 2025",
+     "how": "US universities; disclosures up nearly 8 percent, new US applications down 4",
+     "source": "AUTM Licensing Activity Survey FY2025, summary page",
+     "url": "https://autm.net/surveys-and-tools/surveys/licensing-survey/2025-licensing-survey",
+     "read": "2026-12-27",
+     "basis": "reported"
+    },
+    {
+     "value": 2000000,
+     "unit": "patents granted worldwide, about",
+     "year": 2025,
+     "how": "down 4.4 percent, the first fall since 2000",
+     "source": "WIPO, World Intellectual Property Indicators 2026",
+     "url": "https://www.wipo.int/edocs/pubdocs/en/wipo-pub-941-2026-en-world-intellectual-property-indicators-2026.pdf",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "added": "second reader"
+    },
+    {
+     "value": 39.1,
+     "unit": "percent of the applications finished by the US office that were granted",
+     "year": 2025,
+     "how": "47 percent refused, the rest given up; not the chance of one year of applications",
+     "source": "WIPO, World Intellectual Property Indicators 2026",
+     "url": "https://www.wipo.int/edocs/pubdocs/en/wipo-pub-941-2026-en-world-intellectual-property-indicators-2026.pdf",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "added": "second reader"
+    }
+   ],
+   "drift_note": "Hearsay, not a count: some offices tell WIPO of a rising share of applications from individuals in 2025 and of more texts that seem written by machines (press release, 18 November 2026). Nothing counted was found on private inventors' earnings.",
+   "alike": "Not found: how well a first patent's earnings foretell the next.",
+   "weak": "What becomes of patents is counted from old ones: Canada before 2003, Sweden (granted 1998), Europe (granted 1993 to 1998), and by asking the inventors. No count of money for each private inventor, of months to the first payment or of the cut of the middleman. The spread is of all income of inventors. The first reader could not open the statistics pages of the US patent office.",
+   "mended": "mended by the second reader: the WIPO edition of 2026 takes the place of that of 2025; the 11 percent licensed are firms' patents only, small firms 25.3 and large 9.0; the examiner study is a break in the rules and not a trial with chance, others dispute it, and it found 55 percent higher job growth, not 55 percent more jobs. Added: a second count of private inventors (Sweden: half reached the market, 28 percent at least earned the cost back) and the income of US inventors.",
+   "sources": [
+    {
+     "source": "Astebro, The return to independent invention, Economic Journal 2003 (abstract)",
+     "url": "https://ideas.repec.org/a/ecj/econjl/v113y2003i484p226-239.html",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "AUTM Licensing Activity Survey FY2025, summary page",
+     "url": "https://autm.net/surveys-and-tools/surveys/licensing-survey/2025-licensing-survey",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "USPTO fee schedule",
+     "url": "https://www.uspto.gov/learning-and-resources/fees-and-payment/uspto-fee-schedule",
+     "read": "2026-12-27",
+     "licence": "US federal work"
+    },
+    {
+     "source": "Kline et al., Who profits from patents, QJE 2019 (abstract)",
+     "url": "https://ideas.repec.org/a/oup/qjecon/v134y2019i3p1343-1404..html",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Farre-Mensa, Hegde, Ljungqvist, What is a patent worth, Journal of Finance 2020 (abstract)",
+     "url": "https://ideas.repec.org/a/bla/jfinan/v75y2020i2p639-682.html",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Gambardella, Giuri, Luzzi, The Market for Patents in Europe (LEM working paper 2006/04)",
+     "url": "https://www.lem.sssup.it/WPLem/files/2006-04.pdf",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Walsh, Lee, Jung, Win, lose or draw, Research Policy 2016 (abstract)",
+     "url": "https://ideas.repec.org/a/eee/respol/v45y2016i7p1362-1373.html",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "WIPO, World Intellectual Property Indicators 2025",
+     "url": "https://www.wipo.int/edocs/pubdocs/en/wipo-pub-941-2025-en-world-intellectual-property-indicators-2025.pdf",
+     "read": "2026-12-27",
+     "licence": "CC BY 4.0"
+    },
+    {
+     "source": "WIPO, World Intellectual Property Indicators 2026",
+     "url": "https://www.wipo.int/edocs/pubdocs/en/wipo-pub-941-2026-en-world-intellectual-property-indicators-2026.pdf",
+     "read": "2026-12-27",
+     "licence": "CC BY 4.0",
+     "added": "second reader"
+    },
+    {
+     "source": "Svensson, The Scientific Output of a Database on Commercialized Patents, IFN Working Paper 1349 (2020)",
+     "url": "https://www.ifn.se/media/unzdc0gw/wp1349.pdf",
+     "read": "2026-12-27",
+     "added": "second reader"
+    },
+    {
+     "source": "Bell, Chetty, Jaravel, Petkova, Van Reenen, Who Becomes an Inventor in America, QJE 2019 (open copy)",
+     "url": "https://opportunityinsights.org/wp-content/uploads/2019/01/patents_paper.pdf",
+     "read": "2026-12-27",
+     "added": "second reader"
+    },
+    {
+     "source": "Righi and Simcoe, Patent examiner specialization, Research Policy 2019 (abstract)",
+     "url": "https://ideas.repec.org/a/eee/respol/v48y2019i1p137-148.html",
+     "read": "2026-12-27",
+     "added": "second reader"
+    },
+    {
+     "source": "WIPO, press release on World Intellectual Property Indicators 2026 (18 November 2026)",
+     "url": "https://www.wipo.int/pressroom/en/articles/2026/article_0017.html",
+     "read": "2026-12-27",
+     "licence": "numbers quoted",
+     "added": "second reader"
+    }
+   ]
+  },
+  {
+   "id": "public-office-and-civic-posts",
+   "group": 4,
+   "name": "Public office and civic posts",
+   "what": "Stand for election or seek appointment to a public or civic post.",
+   "tries": [
+    {
+     "value": 2152,
+     "unit": "candidates for US Congress who reported money",
+     "year": 2024,
+     "how": "filers with financial activity, primaries included; those who never filed are missing; 2,656 in 2022, 2,371 in 2020, 2,491 in 2018, 1,617 in 2016, 1,678 in 2014",
+     "source": "FEC statistical summary of congressional campaigns, 2023-2024",
+     "url": "https://www.fec.gov/updates/statistical-summary-of-24-month-campaign-activity-of-the-2023-2024-election-cycle/",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 2656,
+     "unit": "candidates for US Congress who reported money",
+     "year": 2022,
+     "how": "same count",
+     "source": "FEC statistical summary of congressional campaigns, 2023-2024",
+     "url": "https://www.fec.gov/updates/statistical-summary-of-24-month-campaign-activity-of-the-2023-2024-election-cycle/",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 4515,
+     "unit": "candidates for the UK House of Commons",
+     "year": 2024,
+     "how": "for 650 seats",
+     "source": "Wikipedia, 2024 United Kingdom general election",
+     "url": "https://en.wikipedia.org/wiki/2024_United_Kingdom_general_election",
+     "read": "2026-12-27",
+     "basis": "reported"
+    },
+    {
+     "value": 1677,
+     "unit": "newcomers who stood for the US Congress and reported money",
+     "year": 2024,
+     "how": "1,445 for the House, 232 for the Senate, primaries included; those who never reported money are missing",
+     "source": "FEC, Congressional Candidate Table 3, House candidates 2010 to 2024 (small open table)",
+     "url": "https://www.fec.gov/resources/campaign-finance-statistics/2024/tables/congressional/ConCand3_2024_24m.xlsx",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "also": "https://www.fec.gov/resources/campaign-finance-statistics/2024/tables/congressional/ConCand2_2024_24m.xlsx",
+     "added": "second reader"
+    },
+    {
+     "value": 77853,
+     "unit": "different candidates in 57,139 local contests, US",
+     "year": "1989-2021",
+     "how": "1,747 cities, counties and school districts of 50,000 people or more; not every contest is in it",
+     "source": "de Benedictis-Kessner and others, American Local Government Elections Database, Scientific Data 2023",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730720/",
+     "read": "2026-12-27",
+     "basis": "study",
+     "added": "second reader"
+    }
+   ],
+   "tries_note": "How many people stand for local or state office in one year was not found, nor how many seek an appointed or civic post.",
+   "reach": [
+    {
+     "value": 4.5,
+     "unit": "percent",
+     "year": 2024,
+     "how": "76 of 1,677; with sitting members counted in it is 21.8 (469 of 2,152)",
+     "source": "FEC, Congressional Candidate Table 3, House candidates 2010 to 2024 (small open table)",
+     "url": "https://www.fec.gov/resources/campaign-finance-statistics/2024/tables/congressional/ConCand3_2024_24m.xlsx",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mark": "newcomer wins a seat in the US Congress",
+     "after_years": null,
+     "counted": "candidates who were not sitting members and who reported money, primaries included; those who never reported money are missing, so the true share is lower",
+     "share": 4.5,
+     "also": "https://www.fec.gov/resources/campaign-finance-statistics/2024/tables/congressional/ConCand2_2024_24m.xlsx",
+     "mended": "second reader: stood as 21.8, which mixes sitting members with newcomers"
+    },
+    {
+     "value": 4.4,
+     "unit": "percent",
+     "year": 2024,
+     "how": "64 of 1,445; 2010 6.5, 2012 6.5, 2014 5.8, 2016 5.5, 2018 5.2, 2020 3.8, 2022 4.0; winners worked out from Brookings, table 2-7",
+     "source": "FEC, Congressional Candidate Table 3, House candidates 2010 to 2024 (small open table)",
+     "url": "https://www.fec.gov/resources/campaign-finance-statistics/2024/tables/congressional/ConCand3_2024_24m.xlsx",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mark": "newcomer wins a seat in the US House",
+     "after_years": null,
+     "counted": "1,445 candidates who were not sitting members",
+     "share": 4.4,
+     "added": "second reader"
+    },
+    {
+     "value": 1.5,
+     "unit": "percent",
+     "year": 2024,
+     "how": "15 sitting members lost, 4 in primaries and 11 in the general election; 5.0 in 2010",
+     "source": "FEC, Congressional Candidate Table 3, House candidates 2010 to 2024 (small open table)",
+     "url": "https://www.fec.gov/resources/campaign-finance-statistics/2024/tables/congressional/ConCand3_2024_24m.xlsx",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mark": "challenger beats a sitting House member, at most",
+     "after_years": null,
+     "counted": "980 challengers with money reports, primaries included",
+     "share": 1.5,
+     "added": "second reader"
+    },
+    {
+     "value": 10.5,
+     "unit": "percent",
+     "year": 2024,
+     "how": "49 of 465; 11.6 in 2010",
+     "source": "FEC, Congressional Candidate Table 3, House candidates 2010 to 2024 (small open table)",
+     "url": "https://www.fec.gov/resources/campaign-finance-statistics/2024/tables/congressional/ConCand3_2024_24m.xlsx",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mark": "candidate for a House seat without a sitting member wins",
+     "after_years": null,
+     "counted": "465 candidates with money reports, primaries included",
+     "share": 10.5,
+     "added": "second reader"
+    },
+    {
+     "value": 8.8,
+     "unit": "percent",
+     "year": 2024,
+     "how": "350 of 3,997: 335 new and 15 former members; with sitting members counted in it is 14.4 (650 of 4,515)",
+     "source": "Wikipedia, List of MPs elected in the 2024 United Kingdom general election",
+     "url": "https://en.wikipedia.org/wiki/List_of_MPs_elected_in_the_2024_United_Kingdom_general_election",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mark": "wins a seat in the UK Commons without sitting there already",
+     "after_years": null,
+     "counted": "4,515 candidates less the 518 sitting members who stood again",
+     "share": 8.8,
+     "mended": "second reader: stood as 14.4, sitting members counted in"
+    },
+    {
+     "value": 95.9,
+     "unit": "percent",
+     "year": 2024,
+     "how": "371 reelected; 4 lost primaries, 11 the general",
+     "source": "Brookings, Vital Statistics on Congress, table 2-7",
+     "url": "https://www.brookings.edu/wp-content/uploads/2026/04/2-7-Full.pdf",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "mark": "House member who runs again wins, 2024",
+     "after_years": 2,
+     "counted": "387 members seeking re-election; 46 retired",
+     "share": 95.9
+    },
+    {
+     "value": 85.4,
+     "unit": "percent",
+     "year": 2010,
+     "how": "a bad year for sitting members",
+     "source": "Brookings, Vital Statistics on Congress, table 2-7",
+     "url": "https://www.brookings.edu/wp-content/uploads/2026/04/2-7-Full.pdf",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "mark": "House member who runs again wins, 2010",
+     "after_years": 2,
+     "counted": "397 seeking",
+     "share": 85.4
+    },
+    {
+     "value": 82.4,
+     "unit": "percent",
+     "year": 1946,
+     "how": "start of the long series; 1980: 90.7",
+     "source": "Brookings, Vital Statistics on Congress, table 2-7",
+     "url": "https://www.brookings.edu/wp-content/uploads/2026/04/2-7-Full.pdf",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "mark": "House member who runs again wins, 1946",
+     "after_years": 2,
+     "counted": "398 seeking",
+     "share": 82.4
+    },
+    {
+     "value": 57.9,
+     "unit": "percent",
+     "year": 2024,
+     "how": "300 of 518; a year in which the government changed",
+     "source": "Wikipedia, List of MPs elected in the 2024 United Kingdom general election",
+     "url": "https://en.wikipedia.org/wiki/List_of_MPs_elected_in_the_2024_United_Kingdom_general_election",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mark": "UK member who stands again wins, 2024",
+     "after_years": 5,
+     "counted": "518 sitting members who stood again; 132 did not stand",
+     "share": 57.9,
+     "added": "second reader"
+    },
+    {
+     "value": 88.0,
+     "unit": "percent",
+     "year": 2024,
+     "how": "22 reelected",
+     "source": "Brookings, Vital Statistics on Congress, table 2-8",
+     "url": "https://www.brookings.edu/wp-content/uploads/2026/04/2-8-Full.pdf",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "mark": "senator who runs again wins, 2024",
+     "after_years": 6,
+     "counted": "25 seeking",
+     "share": 88.0
+    },
+    {
+     "value": 56.7,
+     "unit": "percent",
+     "year": 1946,
+     "how": "17 reelected; 2022: all 28",
+     "source": "Brookings, Vital Statistics on Congress, table 2-8",
+     "url": "https://www.brookings.edu/wp-content/uploads/2026/04/2-8-Full.pdf",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "mark": "senator who runs again wins, 1946",
+     "after_years": 6,
+     "counted": "30 seeking",
+     "share": 56.7
+    },
+    {
+     "value": 3.9,
+     "unit": "percent",
+     "year": 2024,
+     "how": "15 of 387",
+     "source": "Brookings, Vital Statistics on Congress, table 2-7",
+     "url": "https://www.brookings.edu/wp-content/uploads/2026/04/2-7-Full.pdf",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mark": "challenger side: share of sitting House members beaten",
+     "after_years": null,
+     "counted": "387 sitting members seeking; NOT a challenger's chance, which stands above",
+     "share": 3.9
+    },
+    {
+     "value": 70,
+     "unit": "percent",
+     "year": "January to November 2024",
+     "how": "53,428 races; 58 on average 2018 to 2023, lowest 50 in 2021, highest 64 in 2020",
+     "source": "Ballotpedia News, uncontested elections (4 December 2024)",
+     "url": "https://news.ballotpedia.org/2024/12/04/65-of-general-elections-held-on-nov-5-were-uncontested/",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mark": "race where whoever files wins (no more candidates than seats), US",
+     "after_years": null,
+     "counted": "races, not persons: 76,780 primaries and general elections at all levels in the places covered",
+     "share": 70,
+     "added": "second reader"
+    }
+   ],
+   "spread": [
+    {
+     "who": "members of the US Congress: the same salary for nearly all",
+     "unit": "dollars a year",
+     "year": "2026",
+     "p10": 174000,
+     "p50": 174000,
+     "p90": 174000,
+     "p99": null,
+     "how": "174,000 since 2009; leaders more; losers get nothing",
+     "source": "US Senate, Senate salaries since 1789",
+     "url": "https://www.senate.gov/senators/SenateSalariesSince1789.htm",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "who": "US state legislators with an annual salary: states, not persons",
+     "unit": "dollars a year",
+     "year": "2025",
+     "p10": null,
+     "p50": null,
+     "p90": null,
+     "p99": null,
+     "how": "100 (New Hampshire) to 142,000 (New York); average of states 46,279; New Mexico pays none",
+     "source": "NCSL, 2025 legislator compensation",
+     "url": "https://www.ncsl.org/about-state-legislatures/2025-legislator-compensation",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mended": "second reader: the old text spoke of a lowest and a highest column, but both are empty"
+    },
+    {
+     "who": "US judges and magistrates",
+     "unit": "dollars a year",
+     "year": "May 2025",
+     "p10": 46950,
+     "p50": 153990,
+     "p90": 221710,
+     "p99": null,
+     "how": "hearing officers 61,110, 117,860 and 207,480",
+     "source": "BLS Occupational Outlook Handbook, judges and hearing officers",
+     "url": "https://www.bls.gov/ooh/legal/judges-and-hearing-officers.htm",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mended": "second reader: the lowest and the best tenth were left out"
+    }
+   ],
+   "spread_note": "Earnings of those who ran and lost are not counted.",
+   "first_money": {
+    "middle": null,
+    "slowest_tenth": null,
+    "note": "Not counted. Salary begins with the term, only for winners."
+   },
+   "needs": {
+    "money": {
+     "value": 2092822,
+     "unit": "dollars, mean campaign spending of a House winner",
+     "year": 2018,
+     "how": "359,577 in 1986 in money of the day (823,835 in 2018 dollars); Senate winner 14,863,228",
+     "source": "Brookings, Vital Statistics on Congress, table 3-1 (Campaign Finance Institute)",
+     "url": "https://www.brookings.edu/wp-content/uploads/2017/01/vitalstats_ch3_tbl1.pdf",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    "time": null,
+    "note": "The cost of winning is a mean and from 2018; newer cost by the same count not opened; OpenSecrets refused the reader. What challengers raise stands beside it.",
+    "challenger": {
+     "value": 75213,
+     "unit": "dollars raised, median Democratic challenger for the US House",
+     "year": "2023-2024",
+     "how": "Republican 67,275; sitting members 1.92 and 2.00 million; open seats 144,920 and 168,558; 406 challengers raised 100,000 or more; primaries included",
+     "source": "FEC, Congressional Candidate Table 4, median receipts 2023 to 2024 (small open table)",
+     "url": "https://www.fec.gov/resources/campaign-finance-statistics/2024/tables/congressional/ConCand4_2024_24m.xlsx",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "added": "second reader"
+    }
+   },
+   "raises": [
+    {
+     "value": 0,
+     "unit": "average effect of campaign contact and advertising on general election choice",
+     "year": "meta-analysis, 2018",
+     "how": "40 field experiments plus nine new ones; exceptions: unpopular positions with heavy targeting, or early contact with effect that fades. Television differs: it moves votes, more in lower races than for president (Sides, Vavreck, Warshaw 2022, not a trial)",
+     "source": "Kalla and Broockman, Minimal persuasive effects of campaign contact, APSR 2018 (abstract)",
+     "url": "https://ideas.repec.org/a/cup/apsrev/v112y2018i01p148-166_00.html",
+     "read": "2026-12-27",
+     "basis": "study",
+     "what": "More contact and advertising in US general elections (does NOT raise)",
+     "size": "zero on average",
+     "how_found": "field experiments",
+     "strength": "trial with chance",
+     "also": "https://ideas.repec.org/a/cup/apsrev/v116y2022i2p702-718_22.html",
+     "mended": "second reader: did not say that television differs"
+    },
+    {
+     "value": "40 to 45",
+     "unit": "points more chance to win the next time after a narrow win",
+     "year": "1946-1998",
+     "how": "close races for the US House; disputed, because narrow winners there had more money and experience beforehand (Caughey and Sekhon 2011); in over 40,000 close races no other setting showed that fault (Eggers and others 2015)",
+     "source": "Lee, The Electoral Advantage to Incumbency, NBER working paper 8441 (2001, abstract)",
+     "url": "https://www.nber.org/papers/w8441",
+     "read": "2026-12-27",
+     "basis": "study",
+     "also": "https://ideas.repec.org/a/wly/amposc/v59y2015i1p259-274.html",
+     "what": "Having won once, however narrowly",
+     "size": "+40 to 45 points",
+     "how_found": "break in rules (close races)",
+     "strength": "break in rules",
+     "added": "second reader"
+    },
+    {
+     "value": "almost doubled",
+     "unit": "estate at death of Conservative MPs against narrow losers",
+     "year": "British politicians who have since died",
+     "how": "no gain for Labour MPs; came through directorships",
+     "source": "Eggers and Hainmueller, MPs for Sale, APSR 2009 (abstract)",
+     "url": "https://ideas.repec.org/a/cup/apsrev/v103y2009i04p513-533_99.html",
+     "read": "2026-12-27",
+     "basis": "study",
+     "what": "Winning office, for later wealth",
+     "size": "about 2 times (Conservatives only)",
+     "how_found": "break in rules (close races)",
+     "strength": "break in rules"
+    },
+    {
+     "value": 95.9,
+     "unit": "percent of House members seeking again who won",
+     "year": 2024,
+     "how": "against 4.4 percent for newcomers",
+     "source": "Brookings, Vital Statistics on Congress, table 2-7",
+     "url": "https://www.brookings.edu/wp-content/uploads/2026/04/2-7-Full.pdf",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "what": "Already holding the seat",
+     "size": "95.9 against 4.4 percent",
+     "how_found": "mere going together",
+     "strength": "going together",
+     "mended": "second reader: stood against 21.8 percent, which held the sitting members too"
+    }
+   ],
+   "takes": [],
+   "takes_note": "No middleman share counted; parties and consultants not looked up.",
+   "drift": [
+    {
+     "value": 3704.2,
+     "unit": "million dollars spent by congressional candidates",
+     "year": "2023-2024",
+     "how": "3,726.7 in 2021-2022, 3,765.2 in 2019-2020, 1,615.0 in 2013-2014",
+     "source": "FEC statistical summary of congressional campaigns, 2023-2024",
+     "url": "https://www.fec.gov/updates/statistical-summary-of-24-month-campaign-activity-of-the-2023-2024-election-cycle/",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 94.0,
+     "unit": "percent of House members seeking again who won",
+     "year": 2022,
+     "how": "95.9 in 2024",
+     "source": "Brookings, Vital Statistics on Congress, table 2-7",
+     "url": "https://www.brookings.edu/wp-content/uploads/2026/04/2-7-Full.pdf",
+     "read": "2026-12-27",
+     "basis": "reported"
+    },
+    {
+     "value": 42700,
+     "unit": "jobs as judge or hearing officer",
+     "year": 2025,
+     "how": "about 1,300 openings a year, growth 2 percent to 2035",
+     "source": "BLS Occupational Outlook Handbook, judges and hearing officers",
+     "url": "https://www.bls.gov/ooh/legal/judges-and-hearing-officers.htm",
+     "read": "2026-12-27",
+     "basis": "measured"
+    }
+   ],
+   "drift_note": "Nothing counted on thinking machines and candidates was found.",
+   "alike": "In the US House those who won mostly win again if they run (95.9 percent, 2024), and most run (387 of 433 counted). In the UK in 2024 only 57.9 percent of the members who stood again kept their seat. Those who lose try again less often than those who win. How often losers who run again win was not found.",
+   "alike_numbers": [
+    {
+     "value": 51,
+     "unit": "points by which winners are likelier to run again than losers, US state legislatures",
+     "year": "1950-2018",
+     "how": "local races in California 18, mayors 47; 213,966 candidates in 22,519 places",
+     "source": "Bernhard and de Benedictis-Kessner, Men and women candidates are similarly persistent after losing elections, PNAS 2021",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8255777/",
+     "read": "2026-12-27",
+     "basis": "study",
+     "also": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436355/",
+     "added": "second reader"
+    },
+    {
+     "value": 38,
+     "unit": "points by which a narrow loss lowers running again, US state legislatures",
+     "year": "1950-2018",
+     "how": "local races in California 13 (14 before the correction of 2022); men and women alike",
+     "source": "Bernhard and de Benedictis-Kessner, Men and women candidates are similarly persistent after losing elections, PNAS 2021",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8255777/",
+     "read": "2026-12-27",
+     "basis": "study",
+     "also": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436355/",
+     "added": "second reader"
+    }
+   ],
+   "context": [
+    {
+     "value": 78,
+     "unit": "percent of city council races with more than one candidate, larger US places",
+     "year": "1989-2021",
+     "how": "mayor 80, county executive 78, county legislature 63, sheriff 50, prosecutor 26, school board 89; places of 50,000 people or more, so more contests than in the 70 percent above",
+     "source": "de Benedictis-Kessner and others, American Local Government Elections Database, Scientific Data 2023",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730720/",
+     "read": "2026-12-27",
+     "basis": "study",
+     "added": "second reader"
+    }
+   ],
+   "weak": "Chances are counted for two national legislatures only. For local and state office the share of races without a contest is known, not the share of candidates who win. Appointed and civic posts: nothing counted was found. The American shares mix primaries with general elections and leave out those who never reported money. The UK numbers come from Wikipedia, because the Commons Library refused the reader.",
+   "mended": "mended by the second reader: 21.8 percent mixed sitting members with newcomers; a newcomer's chance for Congress is 4.5, against a sitting House member at most 1.5, for a free House seat 10.5; likewise 14.4 for the UK is 8.8 for those who did not sit there already. The advantage of the seat is 95.9 against 4.4. Television was left out of the finding that advertising does nothing. Added: UK members who stood again (57.9 percent won in 2024), races without a contest, what challengers raise, what a narrow win does, who tries again, the lowest and best tenth of judges' pay.",
+   "sources": [
+    {
+     "source": "BLS Occupational Outlook Handbook, judges and hearing officers",
+     "url": "https://www.bls.gov/ooh/legal/judges-and-hearing-officers.htm",
+     "read": "2026-12-27",
+     "licence": "US federal work"
+    },
+    {
+     "source": "Brookings, Vital Statistics on Congress, table 3-1 (Campaign Finance Institute)",
+     "url": "https://www.brookings.edu/wp-content/uploads/2017/01/vitalstats_ch3_tbl1.pdf",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Eggers and Hainmueller, MPs for Sale, APSR 2009 (abstract)",
+     "url": "https://ideas.repec.org/a/cup/apsrev/v103y2009i04p513-533_99.html",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "FEC statistical summary of congressional campaigns, 2023-2024",
+     "url": "https://www.fec.gov/updates/statistical-summary-of-24-month-campaign-activity-of-the-2023-2024-election-cycle/",
+     "read": "2026-12-27",
+     "licence": "US federal work"
+    },
+    {
+     "source": "Brookings, Vital Statistics on Congress, table 2-7",
+     "url": "https://www.brookings.edu/wp-content/uploads/2026/04/2-7-Full.pdf",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Kalla and Broockman, Minimal persuasive effects of campaign contact, APSR 2018 (abstract)",
+     "url": "https://ideas.repec.org/a/cup/apsrev/v112y2018i01p148-166_00.html",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "NCSL, 2025 legislator compensation",
+     "url": "https://www.ncsl.org/about-state-legislatures/2025-legislator-compensation",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "US Senate, Senate salaries since 1789",
+     "url": "https://www.senate.gov/senators/SenateSalariesSince1789.htm",
+     "read": "2026-12-27",
+     "licence": "US federal work"
+    },
+    {
+     "source": "Brookings, Vital Statistics on Congress, table 2-8",
+     "url": "https://www.brookings.edu/wp-content/uploads/2026/04/2-8-Full.pdf",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Wikipedia, 2024 United Kingdom general election",
+     "url": "https://en.wikipedia.org/wiki/2024_United_Kingdom_general_election",
+     "read": "2026-12-27",
+     "licence": "CC BY-SA"
+    },
+    {
+     "source": "FEC, Congressional Candidate Table 3, House candidates 2010 to 2024 (small open table)",
+     "url": "https://www.fec.gov/resources/campaign-finance-statistics/2024/tables/congressional/ConCand3_2024_24m.xlsx",
+     "read": "2026-12-27",
+     "licence": "US federal work",
+     "added": "second reader"
+    },
+    {
+     "source": "FEC, Congressional Candidate Table 2, Senate candidates 2010 to 2024 (small open table)",
+     "url": "https://www.fec.gov/resources/campaign-finance-statistics/2024/tables/congressional/ConCand2_2024_24m.xlsx",
+     "read": "2026-12-27",
+     "licence": "US federal work",
+     "added": "second reader"
+    },
+    {
+     "source": "de Benedictis-Kessner and others, American Local Government Elections Database, Scientific Data 2023",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730720/",
+     "read": "2026-12-27",
+     "licence": "CC BY 4.0",
+     "added": "second reader"
+    },
+    {
+     "source": "Wikipedia, List of MPs elected in the 2024 United Kingdom general election",
+     "url": "https://en.wikipedia.org/wiki/List_of_MPs_elected_in_the_2024_United_Kingdom_general_election",
+     "read": "2026-12-27",
+     "licence": "CC BY-SA",
+     "added": "second reader"
+    },
+    {
+     "source": "Ballotpedia News, uncontested elections (4 December 2024)",
+     "url": "https://news.ballotpedia.org/2024/12/04/65-of-general-elections-held-on-nov-5-were-uncontested/",
+     "read": "2026-12-27",
+     "licence": "numbers quoted",
+     "added": "second reader"
+    },
+    {
+     "source": "FEC, Congressional Candidate Table 4, median receipts 2023 to 2024 (small open table)",
+     "url": "https://www.fec.gov/resources/campaign-finance-statistics/2024/tables/congressional/ConCand4_2024_24m.xlsx",
+     "read": "2026-12-27",
+     "licence": "US federal work",
+     "added": "second reader"
+    },
+    {
+     "source": "Sides, Vavreck, Warshaw, The Effect of Television Advertising in United States Elections, APSR 2022 (abstract)",
+     "url": "https://ideas.repec.org/a/cup/apsrev/v116y2022i2p702-718_22.html",
+     "read": "2026-12-27",
+     "added": "second reader"
+    },
+    {
+     "source": "Lee, The Electoral Advantage to Incumbency, NBER working paper 8441 (2001, abstract)",
+     "url": "https://www.nber.org/papers/w8441",
+     "read": "2026-12-27",
+     "added": "second reader"
+    },
+    {
+     "source": "Eggers and others, New Evidence from Over 40,000 Close Races, American Journal of Political Science 2015 (abstract)",
+     "url": "https://ideas.repec.org/a/wly/amposc/v59y2015i1p259-274.html",
+     "read": "2026-12-27",
+     "added": "second reader"
+    },
+    {
+     "source": "Caughey and Sekhon, Elections and the Regression Discontinuity Design, Political Analysis 2011 (abstract)",
+     "url": "https://ideas.repec.org/a/cup/polals/v19y2011i04p385-408_01.html",
+     "read": "2026-12-27",
+     "added": "second reader"
+    },
+    {
+     "source": "Bernhard and de Benedictis-Kessner, Men and women candidates are similarly persistent after losing elections, PNAS 2021",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8255777/",
+     "read": "2026-12-27",
+     "licence": "CC BY-NC-ND 4.0, numbers quoted",
+     "added": "second reader"
+    },
+    {
+     "source": "Correction to Bernhard and de Benedictis-Kessner, PNAS 2022",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436355/",
+     "read": "2026-12-27",
+     "licence": "CC BY-NC-ND 4.0, numbers quoted",
+     "added": "second reader"
+    }
+   ]
+  }
+ ],
+ "thin": [
+  "S&P's own SPIVA and persistence pages refused both readers (403). Fund shares over 5, 10 and 15 years rest on one blog. Single years are read from S&P's chart shown by The Idea Farm, 20 years also from an adviser's chart of returns after risk.",
+  "Dimson, Marsh and Staunton's yearbook was not opened; long returns by country come from Jorda and others (to 2015) instead.",
+  "No counted spread of yearly gains in money for people who simply own shares, homes or patents. The nearest: all private bettors on share prices in India, all income of US inventors, pay in office.",
+  "Months to the first money are counted nowhere for these four ways.",
+  "What became of home buyers is counted for first-time buyers with a loan who bought in 2000 to 2011. Sales at a loss by year of purchase: only an estimate for homes on offer in May 2025.",
+  "Private inventors: one old Canadian and one old Swedish sample. Licensing shares are from patents of the 1990s. The cut of the middleman was not found.",
+  "Local office: only the share of races without a contest, not the share of candidates who win. Appointed and civic posts: nothing counted.",
+  "The counts from India are about same-day trading and bets on share prices, not about owning shares.",
+  "Several figures come from PDFs turned into text, two from pictures of charts; FRED and BLS values were read through a page reader that summarises.",
+  "Numbers marked added were put in by the second reader and have been read by one person only."
+ ],
+ "second_reading": {
+  "read": "2026-12-27",
+  "numbers_in_file": 124,
+  "numbers_compared": 124,
+  "value_wrong": 5,
+  "year_group_or_basis_wrong": 14,
+  "newer_count_put_in": 19,
+  "numbers_added": 65,
+  "note": "Every number was set against its source, not only every third. No number had been copied wrongly from its page. The wrong values were right counts put to the wrong claim: one bad year for the usual year, a bound for the count, sitting members among newcomers. Whole families of windows stood in money of the day. What was mended says what stood before; what was put in is marked added."
+ }
+}

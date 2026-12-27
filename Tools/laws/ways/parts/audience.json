@@ -1,0 +1,2938 @@
+{
+ "order": "R25",
+ "part": "audience",
+ "read": "2026-12-27",
+ "rows": [
+  {
+   "id": "teach_online",
+   "name": "Teaching online to a narrow circle",
+   "what": "One person makes a course, membership or workshop and sells it to a limited group.",
+   "tries": [
+    {
+     "value": 14600,
+     "unit": "instructors more on Udemy each year, net",
+     "year": "2020-2022",
+     "how": "a third party's own average since 2020, from 25,000 instructors in 2019 to 70,000 by 2022 (7,200 in 2019). Net growth: those who left are already taken off, so more than this began",
+     "source": "Sell Courses Online, Udemy earnings study (third party scrape, 2023)",
+     "url": "https://sellcoursesonline.com/udemy-earnings-study",
+     "read": "2026-12-27",
+     "basis": "estimate",
+     "note": "mended by the second reader: was put down to the growth of the catalogue"
+    },
+    {
+     "value": 70000,
+     "unit": "instructors with a course on Udemy at the end of the year (a stock, free courses included, not one year's starters)",
+     "year": 2022,
+     "how": "company's own count, 'more than'; those who left are not in it",
+     "source": "Udemy 10-K for 2022",
+     "url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793923000034/udmy-20221231.htm",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "mended by the second reader: was called 'all ever'; the report counts those it has relations with on 31 December"
+    },
+    {
+     "value": 75000,
+     "unit": "instructors with a course on Udemy at the end of the year (a stock, free courses included, not one year's starters)",
+     "year": 2023,
+     "how": "company's own count, given without 'more than'; those who left are not in it",
+     "source": "Udemy 10-K for 2023",
+     "url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793924000037/udmy-20231231.htm",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "mended by the second reader: was called 'all ever'; the report counts those it has relations with on 31 December"
+    },
+    {
+     "value": 80000,
+     "unit": "instructors with a course on Udemy at the end of the year (a stock, free courses included, not one year's starters)",
+     "year": 2024,
+     "how": "company's own count, 'over'; those who left are not in it",
+     "source": "Udemy 10-K for 2024",
+     "url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793925000011/udmy-20241231.htm",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "mended by the second reader: was called 'all ever'; the report counts those it has relations with on 31 December"
+    },
+    {
+     "value": 91000,
+     "unit": "instructors with a course on Udemy at the end of the year (a stock, free courses included, not one year's starters)",
+     "year": 2025,
+     "how": "company's own count, 'more than'; those who left are not in it",
+     "source": "Udemy 10-K for 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793926000034/udmy-20251231.htm",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "mended by the second reader: was called 'all ever'; the report counts those it has relations with on 31 December"
+    },
+    {
+     "value": 11000,
+     "unit": "instructors more on Udemy than a year before, about, net of those who left (5,000 in 2023 and 5,000 in 2024)",
+     "year": 2025,
+     "how": "91,000 less 80,000; rounded figures of the yearly reports",
+     "source": "Udemy 10-K for 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793926000034/udmy-20251231.htm",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "compare": [
+      5000,
+      5000
+     ],
+     "note": "added by the second reader"
+    },
+    {
+     "value": 862502,
+     "unit": "US tax returns of sole proprietors in teaching of every kind, online or not (stock)",
+     "year": 2023,
+     "how": "educational services, estimate of the tax office from a large sample; table read, no file kept",
+     "source": "US tax office (IRS), sole proprietorship returns by trade, 2023",
+     "url": "https://www.irs.gov/pub/irs-soi/23sp01br.xls",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "added by the second reader"
+    }
+   ],
+   "reach": [
+    {
+     "mark": "earns more than the average yearly income of the home country",
+     "after_years": null,
+     "share": 2.29,
+     "count": 1600,
+     "year": 2022,
+     "how": "'nearly 1600' of 70000+ instructors; stock of all instructors, years since start not counted",
+     "source": "Udemy 10-K for 2022",
+     "url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793923000034/udmy-20221231.htm",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "platform": "Udemy"
+    },
+    {
+     "mark": "more than 1 million dollars in the year",
+     "after_years": null,
+     "share": 0.027,
+     "count": 19,
+     "year": 2022,
+     "how": "19 of 70000+ instructors",
+     "source": "Udemy 10-K for 2022",
+     "url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793923000034/udmy-20221231.htm",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "platform": "Udemy"
+    },
+    {
+     "mark": "earns more than the average yearly income of the home country",
+     "after_years": null,
+     "share": 2.27,
+     "count": 1700,
+     "year": 2023,
+     "how": "'nearly 1700' of 75000 instructors; stock of all instructors, years since start not counted",
+     "source": "Udemy 10-K for 2023",
+     "url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793924000037/udmy-20231231.htm",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "platform": "Udemy",
+     "note": "mended by the second reader: was 75000+; the report gives 75,000"
+    },
+    {
+     "mark": "more than 1 million dollars in the year",
+     "after_years": null,
+     "share": 0.024,
+     "count": 18,
+     "year": 2023,
+     "how": "18 of 75000 instructors",
+     "source": "Udemy 10-K for 2023",
+     "url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793924000037/udmy-20231231.htm",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "platform": "Udemy",
+     "note": "mended by the second reader: was 75000+; the report gives 75,000"
+    },
+    {
+     "mark": "earns more than the average yearly income of the home country",
+     "after_years": null,
+     "share": 2.12,
+     "count": 1700,
+     "year": 2024,
+     "how": "'nearly 1700' of 80000+ instructors; stock of all instructors, years since start not counted",
+     "source": "Udemy 10-K for 2024",
+     "url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793925000011/udmy-20241231.htm",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "platform": "Udemy"
+    },
+    {
+     "mark": "more than 1 million dollars in the year",
+     "after_years": null,
+     "share": 0.016,
+     "count": 13,
+     "year": 2024,
+     "how": "13 of 80000+ instructors",
+     "source": "Udemy 10-K for 2024",
+     "url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793925000011/udmy-20241231.htm",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "platform": "Udemy"
+    },
+    {
+     "mark": "earns more than the average yearly income of the home country",
+     "after_years": null,
+     "share": 1.76,
+     "count": 1600,
+     "year": 2025,
+     "how": "'nearly 1600' of 91000+ instructors; stock of all instructors, years since start not counted",
+     "source": "Udemy 10-K for 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793926000034/udmy-20251231.htm",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "platform": "Udemy"
+    },
+    {
+     "mark": "more than 1 million dollars in the year",
+     "after_years": null,
+     "share": 0.012,
+     "count": 11,
+     "year": 2025,
+     "how": "11 of 91000+ instructors",
+     "source": "Udemy 10-K for 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793926000034/udmy-20251231.htm",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "platform": "Udemy"
+    },
+    {
+     "mark": "at least 1,000 dollars a year",
+     "after_years": null,
+     "share": 25,
+     "count": null,
+     "year": 2023,
+     "how": "75 in 100 earn under 1,000; a model: enrolments read off the site from February to April 2023, each priced at the mean payout of 2021. Free enrolments are priced the same, so the low end is guessed too high",
+     "source": "Sell Courses Online, Udemy earnings study (third party scrape, 2023)",
+     "url": "https://sellcoursesonline.com/udemy-earnings-study",
+     "read": "2026-12-27",
+     "basis": "estimate",
+     "platform": "Udemy",
+     "note": "mended by the second reader: how the model was made"
+    },
+    {
+     "mark": "above the US poverty line (14,500 dollars)",
+     "after_years": null,
+     "share": 4,
+     "count": null,
+     "year": 2023,
+     "how": "same model, same weakness",
+     "source": "Sell Courses Online, Udemy earnings study (third party scrape, 2023)",
+     "url": "https://sellcoursesonline.com/udemy-earnings-study",
+     "read": "2026-12-27",
+     "basis": "estimate",
+     "platform": "Udemy",
+     "note": "mended by the second reader: how the model was made"
+    },
+    {
+     "mark": "over 50,000 dollars a year",
+     "after_years": null,
+     "share": 1,
+     "count": null,
+     "year": 2023,
+     "how": "same model, same weakness",
+     "source": "Sell Courses Online, Udemy earnings study (third party scrape, 2023)",
+     "url": "https://sellcoursesonline.com/udemy-earnings-study",
+     "read": "2026-12-27",
+     "basis": "estimate",
+     "platform": "Udemy",
+     "note": "mended by the second reader: how the model was made"
+    },
+    {
+     "mark": "100,000 dollars of sales since the start (not a year)",
+     "after_years": null,
+     "share": 14,
+     "count": null,
+     "year": 2026,
+     "how": "the firm's own count of payments since 2010, printed in its sales blog; every kind of offer, not courses alone. Only sellers with at least one sale: those who signed up and never sold are left out, so the share of all who began is lower",
+     "source": "Kajabi, is selling online courses profitable (August 2026)",
+     "url": "https://www.kajabi.com/blog/is-selling-online-courses-profitable",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "platform": "Kajabi, sellers with a sale",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "1 million dollars of sales since the start (not a year)",
+     "after_years": null,
+     "share": 2.4,
+     "count": null,
+     "year": 2026,
+     "how": "same count, same gap",
+     "source": "Kajabi, is selling online courses profitable (August 2026)",
+     "url": "https://www.kajabi.com/blog/is-selling-online-courses-profitable",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "platform": "Kajabi, sellers with a sale",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "any net profit in the year, teaching of every kind on one's own account",
+     "after_years": null,
+     "share": 76.1,
+     "count": 656164,
+     "year": 2023,
+     "how": "656,164 of 862,502 tax returns; those in loss are counted, those who gave up earlier are not",
+     "source": "US tax office (IRS), sole proprietorship returns by trade, 2023",
+     "url": "https://www.irs.gov/pub/irs-soi/23sp01br.xls",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "platform": "US tax returns",
+     "note": "added by the second reader"
+    }
+   ],
+   "spread": [
+    {
+     "who": "all Udemy instructors, mean only",
+     "unit": "dollars a year, mean (no percentiles published)",
+     "year": 2022,
+     "p10": null,
+     "p50": null,
+     "p90": null,
+     "p99": null,
+     "how": "mean = 192.0 million / 70000 = 2743 dollars",
+     "source": "Udemy 10-K for 2022",
+     "url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793923000034/udmy-20221231.htm",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mean": 2743
+    },
+    {
+     "who": "all Udemy instructors, mean only",
+     "unit": "dollars a year, mean (no percentiles published)",
+     "year": 2023,
+     "p10": null,
+     "p50": null,
+     "p90": null,
+     "p99": null,
+     "how": "mean = 208.2 million / 75000 = 2776 dollars",
+     "source": "Udemy 10-K for 2023",
+     "url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793924000037/udmy-20231231.htm",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mean": 2776
+    },
+    {
+     "who": "all Udemy instructors, mean only",
+     "unit": "dollars a year, mean (no percentiles published)",
+     "year": 2024,
+     "p10": null,
+     "p50": null,
+     "p90": null,
+     "p99": null,
+     "how": "mean = 190.6 million / 80000 = 2382 dollars",
+     "source": "Udemy 10-K for 2024",
+     "url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793925000011/udmy-20241231.htm",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mean": 2382
+    },
+    {
+     "who": "all Udemy instructors, mean only",
+     "unit": "dollars a year, mean (no percentiles published)",
+     "year": 2025,
+     "p10": null,
+     "p50": null,
+     "p90": null,
+     "p99": null,
+     "how": "mean = 168.0 million / 91000 = 1846 dollars",
+     "source": "Udemy 10-K for 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793926000034/udmy-20251231.htm",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mean": 1846
+    },
+    {
+     "who": "all Udemy instructors, a third party's model",
+     "unit": "dollars a year",
+     "year": 2023,
+     "p10": null,
+     "p50": null,
+     "p90": null,
+     "p99": 50000,
+     "how": "75 in 100 under 1,000; 4 in 100 above 14,500; 1 in 100 above 50,000. The lower half shares under 1 in 100 of the money, which is under about 66 dollars each",
+     "source": "Sell Courses Online, Udemy earnings study (third party scrape, 2023)",
+     "url": "https://sellcoursesonline.com/udemy-earnings-study",
+     "read": "2026-12-27",
+     "basis": "estimate",
+     "mean": 3306,
+     "note": "added by the second reader"
+    },
+    {
+     "who": "sellers on Kajabi with at least one sale; those who never sold are left out",
+     "unit": "dollars of sales since the start (not a year, before costs)",
+     "year": 2026,
+     "p10": null,
+     "p50": 3653,
+     "p90": null,
+     "p99": null,
+     "how": "14 in 100 stand above 100,000 and 2.4 in 100 above a million, so the best tenth begins above 100,000 and the best hundredth above a million. The top 1 in 100 has 44.3 in 100 of the money",
+     "source": "Kajabi, is selling online courses profitable (August 2026)",
+     "url": "https://www.kajabi.com/blog/is-selling-online-courses-profitable",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "mean": 122047,
+     "note": "added by the second reader"
+    },
+    {
+     "who": "all US sole proprietors in teaching of every kind, those in loss included",
+     "unit": "dollars of net profit a year, mean",
+     "year": 2023,
+     "p10": null,
+     "p50": null,
+     "p90": null,
+     "p99": null,
+     "how": "4,942.9 million / 862,502 returns; no percentiles printed",
+     "source": "US tax office (IRS), sole proprietorship returns by trade, 2023",
+     "url": "https://www.irs.gov/pub/irs-soi/23sp01br.xls",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mean": 5731,
+     "note": "added by the second reader"
+    }
+   ],
+   "first_money": [
+    {
+     "value": 67,
+     "unit": "days from signing up to the first sale, median, only those who ever sold",
+     "year": 2026,
+     "how": "30 in 100 of them within 30 days, 58 in 100 within 90; slowest tenth not given; the firm's own count of payments",
+     "source": "Kajabi, is selling online courses profitable (August 2026)",
+     "url": "https://www.kajabi.com/blog/is-selling-online-courses-profitable",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "added by the second reader"
+    },
+    {
+     "value": 5.16,
+     "unit": "months from the first sale to 10,000 dollars of sales in all, median, only those who got there (16.91 months to 100,000)",
+     "year": 2026,
+     "how": "same count; winners only",
+     "source": "Kajabi, is selling online courses profitable (August 2026)",
+     "url": "https://www.kajabi.com/blog/is-selling-online-courses-profitable",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "added by the second reader"
+    }
+   ],
+   "needs": [
+    {
+     "value": 39,
+     "unit": "dollars a month, smallest Teachable plan",
+     "year": 2026,
+     "how": "list price; 29 if paid yearly",
+     "source": "Teachable pricing page",
+     "url": "https://teachable.com/pricing",
+     "read": "2026-12-27",
+     "basis": "measured"
+    }
+   ],
+   "raises": [
+    {
+     "value": 16.0,
+     "unit": "percent past 100,000 dollars of sales, sellers who signed up with 50,000 to 100,000 followers (2.7 with fewer than 1,000)",
+     "year": 2026,
+     "how": "5.6 with 1,000 to 10,000, then 11.8, then 16.0, then flat: 18.5, and 17.5 above a million (few people, give or take four). Followers as told at the start, so known before the result; only sellers with a sale. The nearest thing found to a narrow against a broad circle",
+     "source": "Kajabi, how many followers do you need (August 2026)",
+     "url": "https://www.kajabi.com/blog/million-followers-same-odds",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "strength": "going together, known beforehand",
+     "compare": 2.7,
+     "note": "added by the second reader"
+    },
+    {
+     "value": 563,
+     "unit": "different buyers since the start, median, of sellers past 100,000 dollars (about 10 below that line)",
+     "year": 2026,
+     "how": "2.67 purchases for each buyer against 1.22; 53.8 in 100 of all money came with a second or later purchase. A small circle that buys again can pay. A release of August 2025 said 309 paying customers, mean",
+     "source": "Kajabi, is selling online courses profitable (August 2026)",
+     "url": "https://www.kajabi.com/blog/is-selling-online-courses-profitable",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "strength": "going together",
+     "compare": 10,
+     "note": "mended by the second reader: was 309, winners only, from a blog quoting a release; the firm's own later count stands here now"
+    },
+    {
+     "value": 82212,
+     "unit": "dollars of sales since the start, median, sellers with ten or more offers (180 with one)",
+     "year": 2026,
+     "how": "the firm says itself that it cannot tell which causes which: those who last add offers",
+     "source": "Kajabi, is selling online courses profitable (August 2026)",
+     "url": "https://www.kajabi.com/blog/is-selling-online-courses-profitable",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "strength": "going together, survivors",
+     "compare": 180,
+     "note": "added by the second reader"
+    },
+    {
+     "value": 5400,
+     "unit": "dollars a year, mean, instructors who joined before 2020 (against 2,100 for later ones)",
+     "year": "2023",
+     "how": "mere going together; older courses and a less crowded shop",
+     "source": "Sell Courses Online, Udemy earnings study (third party scrape, 2023)",
+     "url": "https://sellcoursesonline.com/udemy-earnings-study",
+     "read": "2026-12-27",
+     "basis": "estimate",
+     "strength": "going together",
+     "compare": 2100
+    },
+    {
+     "value": 53.4,
+     "unit": "percent completion in scheduled cohort courses (against 41.9 self-paced)",
+     "year": 2026,
+     "how": "across 1.3 million enrolments on one platform; completion, not pay",
+     "source": "Ruzuku, State of online courses 2026",
+     "url": "https://www.ruzuku.com/learn/articles/state-of-online-courses-2026",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "strength": "going together",
+     "compare": 41.9,
+     "note": "mended by the second reader: the 26,632 courses belong to another comparison (with and without discussions, 50.9 against 37.3)"
+    }
+   ],
+   "takes": [
+    {
+     "value": 7.5,
+     "unit": "percent sales fee, Teachable smallest plan (0 on dearer plans, plus 2.9% and 30 cents card fee)",
+     "year": 2026,
+     "how": "list price",
+     "source": "Teachable pricing page",
+     "url": "https://teachable.com/pricing",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 85,
+     "unit": "percent of subscription income that Udemy does not pass on to instructors since January 2026 (75 until 2023, 80 in 2024, 82.5 in 2025)",
+     "year": 2026,
+     "how": "instructors share 15 percent; it was 25, 20 and 17.5",
+     "source": "Udemy 10-K for 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793926000034/udmy-20251231.htm",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "compare": [
+      75,
+      80,
+      82.5
+     ],
+     "note": "added by the second reader"
+    },
+    {
+     "value": 78.7,
+     "unit": "percent of all its income that Udemy kept (69.5 in 2022, 71.4 in 2023, 75.8 in 2024)",
+     "year": 2025,
+     "how": "1 less 168.0 million paid to instructors / 789.8 million of income; same sum for the other years",
+     "source": "Udemy 10-K for 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793926000034/udmy-20251231.htm",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "compare": [
+      69.5,
+      71.4,
+      75.8
+     ],
+     "note": "added by the second reader"
+    }
+   ],
+   "drift": [
+    {
+     "value": 192.0,
+     "unit": "million dollars paid to Udemy instructors",
+     "year": 2022,
+     "how": "company's accounts",
+     "source": "Udemy 10-K for 2022",
+     "url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793923000034/udmy-20221231.htm",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 208.2,
+     "unit": "million dollars paid to Udemy instructors",
+     "year": 2023,
+     "how": "company's accounts",
+     "source": "Udemy 10-K for 2023",
+     "url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793924000037/udmy-20231231.htm",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 190.6,
+     "unit": "million dollars paid to Udemy instructors",
+     "year": 2024,
+     "how": "company's accounts",
+     "source": "Udemy 10-K for 2024",
+     "url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793925000011/udmy-20241231.htm",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 168.0,
+     "unit": "million dollars paid to Udemy instructors",
+     "year": 2025,
+     "how": "company's accounts",
+     "source": "Udemy 10-K for 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793926000034/udmy-20251231.htm",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 460.0,
+     "unit": "million dollars of sales through Thinkific, flat on 2024",
+     "year": 2025,
+     "how": "the firm's own measure, not audited; more than 35,000 customers, firms included",
+     "source": "Thinkific, results for 2025",
+     "url": "https://investors.thinkific.com/2026-03-05-Thinkific-Announces-Fourth-Quarter-and-Full-Year-2025-Financial-Results",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "mended by the second reader: was 'company's accounts'; it is the firm's own measure outside the audited accounts"
+    },
+    {
+     "value": 1846,
+     "unit": "dollars paid out for each Udemy instructor in the year, mean (2,743 in 2022, which is about 3,020 in money of 2025)",
+     "year": 2025,
+     "how": "minus 39 in 100 after prices, minus 33 before; price index 292.655 and 321.943",
+     "source": "Udemy 10-K for 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793926000034/udmy-20251231.htm",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "compare": 3020,
+     "note": "added by the second reader"
+    },
+    {
+     "value": 6300,
+     "unit": "new courses a month on Udemy, more than (4,700 in 2022, 5,000 in 2023 and 2024)",
+     "year": 2025,
+     "how": "company's own count",
+     "source": "Udemy 10-K for 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793926000034/udmy-20251231.htm",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "compare": [
+      4700,
+      5000,
+      5000
+     ],
+     "note": "added by the second reader"
+    },
+    {
+     "value": 5731,
+     "unit": "dollars of net profit, mean, US sole proprietors in teaching (4,039 in 2005, which is about 6,300 in money of 2023)",
+     "year": 2023,
+     "how": "long series of the tax office: 552,218 returns in 2005, 757,762 in 2013, 964,906 in 2019, 862,502 in 2023",
+     "source": "US tax office (IRS), yearly tables on sole proprietorships",
+     "url": "https://www.irs.gov/statistics/soi-tax-stats-nonfarm-sole-proprietorship-statistics",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "compare": 6300,
+     "note": "added by the second reader"
+    }
+   ],
+   "alike": [],
+   "weak": "Udemy counts those with a course on the site at the end of the year, free courses included. Who left is missing, so it is neither everybody who ever tried nor one year's starters. Kajabi counts only those who sold at least once, and prints it in its own sales blog. Nobody was found who counts how many sign up and never sell. A scrape that says 89 in 100 products on Gumroad never sold was read and set aside: it does not say how it knew the sales. Narrow against broad: only the number of followers at the start was counted, not how narrow the subject is. Nothing on a first course against a second. Live workshops were not counted.",
+   "sources": [
+    {
+     "source": "Kajabi, how many followers do you need (August 2026)",
+     "url": "https://www.kajabi.com/blog/million-followers-same-odds",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Kajabi, is selling online courses profitable (August 2026)",
+     "url": "https://www.kajabi.com/blog/is-selling-online-courses-profitable",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Ruzuku, State of online courses 2026",
+     "url": "https://www.ruzuku.com/learn/articles/state-of-online-courses-2026",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Sell Courses Online, Udemy earnings study (third party scrape, 2023)",
+     "url": "https://sellcoursesonline.com/udemy-earnings-study",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Teachable pricing page",
+     "url": "https://teachable.com/pricing",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Thinkific, results for 2025",
+     "url": "https://investors.thinkific.com/2026-03-05-Thinkific-Announces-Fourth-Quarter-and-Full-Year-2025-Financial-Results",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "US Inflation Calculator, consumer price index of the Bureau of Labor Statistics",
+     "url": "https://www.usinflationcalculator.com/inflation/consumer-price-index-and-annual-percent-changes-from-1913-to-2008/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "US tax office (IRS), sole proprietorship returns by trade, 2005",
+     "url": "https://www.irs.gov/pub/irs-soi/05sp01br.xls",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "US tax office (IRS), sole proprietorship returns by trade, 2023",
+     "url": "https://www.irs.gov/pub/irs-soi/23sp01br.xls",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "US tax office (IRS), yearly tables on sole proprietorships",
+     "url": "https://www.irs.gov/statistics/soi-tax-stats-nonfarm-sole-proprietorship-statistics",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Udemy 10-K for 2022",
+     "url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793923000034/udmy-20221231.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Udemy 10-K for 2023",
+     "url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793924000037/udmy-20231231.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Udemy 10-K for 2024",
+     "url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793925000011/udmy-20241231.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Udemy 10-K for 2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/1607939/000160793926000034/udmy-20251231.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "WithMe, quoting Kajabi release of August 2025",
+     "url": "https://withme.so/blog/how-much-do-course-creators-make/",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "own_audience",
+   "name": "An audience of one's own",
+   "what": "One person publishes video, live streams, letters or pictures and is paid by or through those who follow.",
+   "tries": [
+    {
+     "value": 61186246,
+     "unit": "YouTube channels with at least one public subscriber (stock)",
+     "year": 2026,
+     "how": "a vendor's index, not a census",
+     "source": "vidIQ Research, subscriber benchmarks 2026",
+     "url": "https://vidiq.com/research/youtube-subscriber-benchmarks-2026/",
+     "read": "2026-12-27",
+     "basis": "study"
+    },
+    {
+     "value": 4900000,
+     "unit": "Twitch accounts in the leaked payout data, about",
+     "year": 2021,
+     "how": "July 2019 to September 2021 per the report; almost 900,000 with nothing left out",
+     "source": "Mein-MMO, quoting Wall Street Journal analysis of the Twitch leak",
+     "url": "https://mein-mmo.de/en/how-much-money-do-normal-twitch-streamers-earn-who-can-live-well-from-twitch,749818",
+     "read": "2026-12-27",
+     "basis": "reported"
+    },
+    {
+     "value": 352260,
+     "unit": "Patreon creators with at least one paying member (stock)",
+     "year": 2026,
+     "how": "Graphtreon, public pages",
+     "source": "Graphtreon, Patreon statistics",
+     "url": "https://graphtreon.com/patreon-stats",
+     "read": "2026-12-27",
+     "basis": "study"
+    },
+    {
+     "value": 9510000,
+     "unit": "people who streamed on Twitch for the first time in the year (nine million in 2025)",
+     "year": 2024,
+     "how": "Twitch's own count, told by the press; a true count of starters",
+     "source": "Tubefilter, quoting Twitch's review of 2024",
+     "url": "https://www.tubefilter.com/2024/12/11/twitch-recap-data-new-streamers/",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "added by the second reader"
+    },
+    {
+     "value": 4800000,
+     "unit": "podcasts in one index, everything ever begun that is still listed (stock), about",
+     "year": 2026,
+     "how": "public feeds; most but not all podcasts",
+     "source": "CastFox Research, how often podcasts publish (October 2026)",
+     "url": "https://www.castfox.net/research/how-often-podcasts-publish-2026",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    }
+   ],
+   "reach": [
+    {
+     "mark": "1,000 subscribers (entry to YouTube's money programme also needs watch time)",
+     "after_years": null,
+     "share": 1.52,
+     "count": 500409,
+     "year": 2026,
+     "how": "500,409 of 32,926,088 channels of any age that stood below 1,000 and had a video; 360 days later they stood at 1,000 or more. Dead channels are in. Not a year since the start",
+     "source": "vidIQ Research, uploads and 1,000 subscribers",
+     "url": "https://vidiq.com/research/youtube-uploads-1000-subscribers/",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "platform": "YouTube, channels under 1,000 over 360 days",
+     "note": "mended by the second reader: was 'after 1 year'; the channels were of any age, watched for 360 days"
+    },
+    {
+     "mark": "1,000 subscribers, channels that added 52 or more videos",
+     "after_years": null,
+     "share": 30.77,
+     "count": 271792,
+     "year": 2026,
+     "how": "271,792 of 883,403; net rise of the number of videos. Those who keep going differ from those who stop, and the groups did not start level",
+     "source": "vidIQ Research, uploads and 1,000 subscribers",
+     "url": "https://vidiq.com/research/youtube-uploads-1000-subscribers/",
+     "read": "2026-12-27",
+     "basis": "study",
+     "platform": "YouTube, channels under 1,000 over 360 days",
+     "note": "mended by the second reader: was 'after 1 year'; the channels were of any age, watched for 360 days"
+    },
+    {
+     "mark": "100 subscribers",
+     "after_years": null,
+     "share": 68.2,
+     "count": 41748268,
+     "year": 2026,
+     "how": "an index of tracked channels with at least one subscriber; 1,391,713 with none are left out. Not a random sample, so not a share of all who began. The middle channel has 508",
+     "source": "vidIQ Research, subscriber benchmarks 2026",
+     "url": "https://vidiq.com/research/youtube-subscriber-benchmarks-2026/",
+     "read": "2026-12-27",
+     "basis": "study",
+     "platform": "YouTube",
+     "note": "mended by the second reader: count added, and that it is no share of those who began"
+    },
+    {
+     "mark": "1,000 subscribers",
+     "after_years": null,
+     "share": 40.6,
+     "count": 24813187,
+     "year": 2026,
+     "how": "same index, same limits",
+     "source": "vidIQ Research, subscriber benchmarks 2026",
+     "url": "https://vidiq.com/research/youtube-subscriber-benchmarks-2026/",
+     "read": "2026-12-27",
+     "basis": "study",
+     "platform": "YouTube",
+     "note": "mended by the second reader: count added, and that it is no share of those who began"
+    },
+    {
+     "mark": "10,000 subscribers",
+     "after_years": null,
+     "share": 7.9,
+     "count": 4836743,
+     "year": 2026,
+     "how": "same index, same limits",
+     "source": "vidIQ Research, subscriber benchmarks 2026",
+     "url": "https://vidiq.com/research/youtube-subscriber-benchmarks-2026/",
+     "read": "2026-12-27",
+     "basis": "study",
+     "platform": "YouTube",
+     "note": "mended by the second reader: count added, and that it is no share of those who began"
+    },
+    {
+     "mark": "100,000 subscribers",
+     "after_years": null,
+     "share": 1.3,
+     "count": 792376,
+     "year": 2026,
+     "how": "same index, same limits",
+     "source": "vidIQ Research, subscriber benchmarks 2026",
+     "url": "https://vidiq.com/research/youtube-subscriber-benchmarks-2026/",
+     "read": "2026-12-27",
+     "basis": "study",
+     "platform": "YouTube",
+     "note": "mended by the second reader: count added, and that it is no share of those who began"
+    },
+    {
+     "mark": "1 million subscribers",
+     "after_years": null,
+     "share": 0.13,
+     "count": 79570,
+     "year": 2026,
+     "how": "same index, same limits",
+     "source": "vidIQ Research, subscriber benchmarks 2026",
+     "url": "https://vidiq.com/research/youtube-subscriber-benchmarks-2026/",
+     "read": "2026-12-27",
+     "basis": "study",
+     "platform": "YouTube",
+     "note": "mended by the second reader: count added, and that it is no share of those who began"
+    },
+    {
+     "mark": "120 dollars of payouts (Twitch pays out from 100)",
+     "after_years": null,
+     "share": 20,
+     "count": null,
+     "year": 2021,
+     "how": "25 in 100 of the accounts that earned something, January to September 2021; about 20 to 21 in 100 when the nearly 900,000 accounts that earned nothing are put back",
+     "source": "Mein-MMO, quoting Wall Street Journal analysis of the Twitch leak",
+     "url": "https://mein-mmo.de/en/how-much-money-do-normal-twitch-streamers-earn-who-can-live-well-from-twitch,749818",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "platform": "Twitch",
+     "note": "mended by the second reader: was 25, which counts only accounts that earned something"
+    },
+    {
+     "mark": "1,000 dollars",
+     "after_years": null,
+     "share": 5,
+     "count": null,
+     "year": 2021,
+     "how": "top 5 in 100 of the accounts that were paid something, January to September 2021; a little over 4 in 100 with the empty accounts put back",
+     "source": "GIGAZINE on the Twitch leak",
+     "url": "https://gigazine.net/gsc_news/en/20211012-many-twitch-streamer-dont-minimum-wage/",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "platform": "Twitch",
+     "note": "mended by the second reader: who was counted"
+    },
+    {
+     "mark": "67,521 dollars (US middle household income)",
+     "after_years": null,
+     "share": 0.06,
+     "count": null,
+     "year": 2021,
+     "how": "of about 4.9 million accounts, about 2,900; payouts of Twitch only, no sponsors or gifts outside. PC Gamer counts fewer, see the next row",
+     "source": "Mein-MMO, quoting Wall Street Journal analysis of the Twitch leak",
+     "url": "https://mein-mmo.de/en/how-much-money-do-normal-twitch-streamers-earn-who-can-live-well-from-twitch,749818",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "platform": "Twitch",
+     "note": "mended by the second reader: who was counted"
+    },
+    {
+     "mark": "67,521 dollars a year from Twitch itself",
+     "after_years": null,
+     "share": 0.015,
+     "count": 1322,
+     "year": 2021,
+     "how": "1,322 streamers at a yearly rate, of about 8.8 million who were active. Fewer than the row above: another base, and a year's rate in place of all payouts of the period",
+     "source": "PC Gamer on the Twitch leak",
+     "url": "https://www.pcgamer.com/twitch-streamer-income-leak/",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "platform": "Twitch, active streamers",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "let into the programme that pays (affiliate)",
+     "after_years": null,
+     "share": 5.3,
+     "count": 502000,
+     "year": "2023-2024",
+     "how": "502,000 joined in 2023, against 9.51 million who began in 2024; two years mixed, so rough",
+     "source": "Tubefilter, quoting Twitch's review of 2024",
+     "url": "https://www.tubefilter.com/2024/12/11/twitch-recap-data-new-streamers/",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "platform": "Twitch, one year's flow",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "partner",
+     "after_years": null,
+     "share": 0.07,
+     "count": 6363,
+     "year": "2023-2024",
+     "how": "6,363 in 2023 against the same 9.51 million; rough",
+     "source": "Tubefilter, quoting Twitch's review of 2024",
+     "url": "https://www.tubefilter.com/2024/12/11/twitch-recap-data-new-streamers/",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "platform": "Twitch, one year's flow",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "any gift through the site (one cheer, one cent)",
+     "after_years": 2,
+     "share": 55,
+     "count": null,
+     "year": "2016-2018",
+     "how": "17,682 who began in 2016 and streamed at least every second month for a year: those who stopped are left out. Data from Twitch; subscriptions not counted. The paper gives the same share after one year",
+     "source": "Netzorg and others, PopFactor: live-streamer behaviour and popularity (arXiv 2018)",
+     "url": "https://arxiv.org/pdf/1812.03379",
+     "read": "2026-12-27",
+     "basis": "study",
+     "platform": "Twitch, began 2016 and lasted a year",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "100 dollars of gifts through the site, all in all",
+     "after_years": 2,
+     "share": 19,
+     "count": null,
+     "year": "2016-2018",
+     "how": "same people",
+     "source": "Netzorg and others, PopFactor: live-streamer behaviour and popularity (arXiv 2018)",
+     "url": "https://arxiv.org/pdf/1812.03379",
+     "read": "2026-12-27",
+     "basis": "study",
+     "platform": "Twitch, began 2016 and lasted a year",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "1,000 dollars of gifts through the site, all in all",
+     "after_years": 2,
+     "share": 4,
+     "count": null,
+     "year": "2016-2018",
+     "how": "same people",
+     "source": "Netzorg and others, PopFactor: live-streamer behaviour and popularity (arXiv 2018)",
+     "url": "https://arxiv.org/pdf/1812.03379",
+     "read": "2026-12-27",
+     "basis": "study",
+     "platform": "Twitch, began 2016 and lasted a year",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "a second episode",
+     "after_years": null,
+     "share": 77.2,
+     "count": null,
+     "year": 2026,
+     "how": "100,000 feeds taken at evenly spaced points from 4.8 million; 22.8 in 100 have one episode only. Those who gave up are in, because their feeds stay; the youngest had little time",
+     "source": "CastFox Research, how often podcasts publish (October 2026)",
+     "url": "https://www.castfox.net/research/how-often-podcasts-publish-2026",
+     "read": "2026-12-27",
+     "basis": "study",
+     "platform": "podcasts, all ever begun",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "more than 10 episodes",
+     "after_years": null,
+     "share": 35.3,
+     "count": null,
+     "year": 2026,
+     "how": "23.5 + 5.6 + 6.2; the middle podcast has 6. An older count of Apple's list (2021) gives 36 in 100 with ten or more",
+     "source": "CastFox Research, how often podcasts publish (October 2026)",
+     "url": "https://www.castfox.net/research/how-often-podcasts-publish-2026",
+     "read": "2026-12-27",
+     "basis": "study",
+     "platform": "podcasts, all ever begun",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "100 episodes",
+     "after_years": null,
+     "share": 6.9,
+     "count": null,
+     "year": 2026,
+     "how": "same sample",
+     "source": "CastFox Research, how often podcasts publish (October 2026)",
+     "url": "https://www.castfox.net/research/how-often-podcasts-publish-2026",
+     "read": "2026-12-27",
+     "basis": "study",
+     "platform": "podcasts, all ever begun",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "an episode in 2026 (still going)",
+     "after_years": null,
+     "share": 11.1,
+     "count": 530000,
+     "year": 2026,
+     "how": "at least this many: not every feed was looked at again; of those looked at in 2026, 32.5 in 100",
+     "source": "CastFox Research, how often podcasts publish (October 2026)",
+     "url": "https://www.castfox.net/research/how-often-podcasts-publish-2026",
+     "read": "2026-12-27",
+     "basis": "study",
+     "platform": "podcasts, still going",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "1,000 views in 30 days for the best of the first ten long videos",
+     "after_years": null,
+     "share": 57.8,
+     "count": null,
+     "year": 2025,
+     "how": "137,355 channels made January to June 2025 that put out ten long videos within 90 days; those who stopped earlier are left out",
+     "source": "vidIQ Research, first ten videos",
+     "url": "https://vidiq.com/research/youtube-first-10-videos-study/",
+     "read": "2026-12-27",
+     "basis": "study",
+     "platform": "YouTube, first ten long videos",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "10,000 views in 30 days for the best of the first ten long videos",
+     "after_years": null,
+     "share": 30.8,
+     "count": null,
+     "year": 2025,
+     "how": "same channels",
+     "source": "vidIQ Research, first ten videos",
+     "url": "https://vidiq.com/research/youtube-first-10-videos-study/",
+     "read": "2026-12-27",
+     "basis": "study",
+     "platform": "YouTube, first ten long videos",
+     "note": "added by the second reader"
+    }
+   ],
+   "spread": [
+    {
+     "who": "Twitch accounts that earned something from the site; nearly 900,000 that earned nothing are left out",
+     "unit": "dollars from January to September 2021 (nine months, not a year)",
+     "year": 2021,
+     "p10": null,
+     "p50": 28,
+     "p90": null,
+     "p99": null,
+     "how": "half earned less than 28 dollars, 75 in 100 less than 120; the best twentieth about 1,000 or more (GIGAZINE)",
+     "source": "Mein-MMO, quoting Wall Street Journal analysis of the Twitch leak",
+     "url": "https://mein-mmo.de/en/how-much-money-do-normal-twitch-streamers-earn-who-can-live-well-from-twitch,749818",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "mended by the second reader: was 'all accounts', 2019 to 2021"
+    },
+    {
+     "who": "creators paid through CreatorIQ by brands (those already hired)",
+     "unit": "dollars of brand payments a year",
+     "year": 2025,
+     "p10": null,
+     "p50": 3000,
+     "p90": null,
+     "p99": null,
+     "how": "median 3,000, mean 11,400; top 10 in 100 got 62 in 100 of the money",
+     "source": "CreatorIQ, creator compensation report",
+     "url": "https://www.creatoriq.com/blog/creator-compensation-report-hbbip",
+     "read": "2026-12-27",
+     "basis": "study"
+    },
+    {
+     "who": "Patreon creators with a paying member",
+     "unit": "dollars paid out in a year, mean",
+     "year": 2026,
+     "p10": null,
+     "p50": null,
+     "p90": null,
+     "p99": null,
+     "how": "the last billion dollars took about five months, so 2.4 billion a year / 352,260 creators with a paying member (Graphtreon) = about 6,800. Cross-check: more than 2 billion a year (August 2025) / 300,000 = about 6,700. The middle is far lower and nobody prints it",
+     "source": "Net Influencer, quoting Patreon's chief (December 2026)",
+     "url": "https://www.netinfluencer.com/patreon-tops-13b-usd-in-creator-payouts-after-july-layoffs-ceo-says/",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mean": 6800,
+     "note": "mended by the second reader: was 866, about eight times too low: 25,433,758 dollars a month leaves out creators who hide their income, but the count of 352,260 creators does not"
+    },
+    {
+     "who": "long YouTube videos put up 15 August to 5 September 2026, 38.2 million tracked by one vendor",
+     "unit": "views in the first seven days for each video (not money, not persons)",
+     "year": 2026,
+     "p10": null,
+     "p50": 234,
+     "p90": 8154,
+     "p99": 109778,
+     "how": "the top 1 in 100 got 54.1 in 100 of all views, the lower half 0.5",
+     "source": "vidIQ Research, first-week views",
+     "url": "https://vidiq.com/research/youtube-first-week-views/",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    },
+    {
+     "who": "new episodes of the 111,005 podcasts alive on one host",
+     "unit": "downloads in the first seven days for each episode (not money, not persons)",
+     "year": "2026-11",
+     "p10": null,
+     "p50": 25,
+     "p90": 422,
+     "p99": 4676,
+     "how": "upper edges of the host's own bands; 75 in 100 have at most 97; podcasts that stopped are not in",
+     "source": "Buzzsprout, podcast statistics for November 2026",
+     "url": "https://www.buzzsprout.com/stats",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "added by the second reader"
+    }
+   ],
+   "first_money": [
+    {
+     "value": 4.9,
+     "unit": "months to the first dollar (18.4 until it carries one person)",
+     "year": 2023,
+     "how": "survey by a firm that sells to creators; those who gave up are not asked",
+     "source": "Digital Information World on The Tilt's survey of creators (June 2023)",
+     "url": "https://www.digitalinformationworld.com/2023/06/how-long-does-it-take-for-creators-to.html",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "added by the second reader"
+    },
+    {
+     "value": 6,
+     "unit": "months to the first dollar, just over, full-time creators (17 until it carries one person)",
+     "year": 2022,
+     "how": "over 1,000 creators asked February to April 2022; those who gave up are not asked",
+     "source": "MediaPost on The Tilt's survey of creators (June 2022)",
+     "url": "https://www.mediapost.com/publications/article/375272/study-offers-revealing-stats-about-independent-con.html",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "added by the second reader"
+    },
+    {
+     "value": 9,
+     "unit": "months to the first dollar, about (26 until it carries one person)",
+     "year": 2021,
+     "how": "first survey of the same firm; those who gave up are not asked",
+     "source": "Simon Owens, quoting The Tilt's survey of creators (August 2021)",
+     "url": "https://simonowens.substack.com/p/how-long-it-takes-for-a-creator-to",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "added by the second reader"
+    }
+   ],
+   "needs": [
+    {
+     "value": 0,
+     "unit": "dollars of platform fee to start (Substack and Patreon take a share only)",
+     "year": 2026,
+     "how": "no fixed fee",
+     "source": "Substack, about page",
+     "url": "https://substack.com/about",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 10700,
+     "unit": "dollars to get started, mean",
+     "year": 2023,
+     "how": "survey of creators still at it; two in three paid it from savings",
+     "source": "Digital Information World on The Tilt's survey of creators (June 2023)",
+     "url": "https://www.digitalinformationworld.com/2023/06/how-long-does-it-take-for-creators-to.html",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "added by the second reader"
+    }
+   ],
+   "raises": [
+    {
+     "value": 30.77,
+     "unit": "percent at 1,000 subscribers or more after 360 days, channels whose count of videos rose by 52 or more (0.20 where it did not rise)",
+     "year": 2026,
+     "how": "32.9 million channels of any age, two snapshots; the groups did not start level",
+     "source": "vidIQ Research, uploads and 1,000 subscribers",
+     "url": "https://vidiq.com/research/youtube-uploads-1000-subscribers/",
+     "read": "2026-12-27",
+     "basis": "study",
+     "strength": "going together",
+     "compare": 0.2,
+     "note": "mended by the second reader: what was compared"
+    },
+    {
+     "value": 8.65,
+     "unit": "percent with 12 to 51 videos added (1.86 with 1 to 11)",
+     "year": 2026,
+     "how": "same",
+     "source": "vidIQ Research, uploads and 1,000 subscribers",
+     "url": "https://vidiq.com/research/youtube-uploads-1000-subscribers/",
+     "read": "2026-12-27",
+     "basis": "study",
+     "strength": "going together",
+     "compare": 1.86
+    },
+    {
+     "value": 30,
+     "unit": "percent and more of paid Substack subscriptions come from the platform's own network",
+     "year": 2026,
+     "how": "company's claim",
+     "source": "Substack, about page",
+     "url": "https://substack.com/about",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "strength": "seller's claim"
+    }
+   ],
+   "takes": [
+    {
+     "value": 45,
+     "unit": "percent of allotted ad money kept by YouTube on long videos",
+     "year": 2026,
+     "how": "partner gets 55",
+     "source": "YouTube Help, partner earnings",
+     "url": "https://support.google.com/youtube/answer/72902",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 55,
+     "unit": "percent kept by YouTube on Shorts pool",
+     "year": 2026,
+     "how": "partner gets 45",
+     "source": "YouTube Help, partner earnings",
+     "url": "https://support.google.com/youtube/answer/72902",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 30,
+     "unit": "percent kept by YouTube on memberships and gifts",
+     "year": 2026,
+     "how": "partner gets 70",
+     "source": "YouTube Help, partner earnings",
+     "url": "https://support.google.com/youtube/answer/72902",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 10,
+     "unit": "percent kept by Patreon, plus payment fees",
+     "year": 2026,
+     "how": "list price",
+     "source": "Patreon pricing page",
+     "url": "https://www.patreon.com/pricing",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 10,
+     "unit": "percent kept by Substack, plus card fees",
+     "year": 2026,
+     "how": "writers keep 90",
+     "source": "Substack, about page",
+     "url": "https://substack.com/about",
+     "read": "2026-12-27",
+     "basis": "measured"
+    }
+   ],
+   "drift": [
+    {
+     "value": 62,
+     "unit": "percent of CreatorIQ brand money to the top 10 in 100 (53 in 2023)",
+     "year": 2025,
+     "how": "payments through one firm; the top 1 in 100 got 15, 18 and 21 in 2023, 2024 and 2025",
+     "source": "CreatorIQ, creator compensation report",
+     "url": "https://www.creatoriq.com/blog/creator-compensation-report-hbbip",
+     "read": "2026-12-27",
+     "basis": "study",
+     "compare": 53,
+     "note": "mended by the second reader: the top hundredth added"
+    },
+    {
+     "value": 5000000,
+     "unit": "paid subscriptions on Substack",
+     "year": 2026,
+     "how": "company's standing claim on its own page, without a date",
+     "source": "Substack, about page",
+     "url": "https://substack.com/about",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "mended by the second reader: the claim bears no date"
+    },
+    {
+     "value": 6.9,
+     "unit": "million channels live on Twitch in a month (3.64 in 2019, 6.9 in 2020, 8.5 in 2021, 7.6 in 2022, 7.3 in 2023, 7.34 in 2024)",
+     "year": 2025,
+     "how": "long series of an outside counter; nine million new ones come each year and the number does not grow, so about as many stop",
+     "source": "TwitchTracker, statistics",
+     "url": "https://twitchtracker.com/statistics",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "compare": [
+      3.64,
+      6.9,
+      8.5,
+      7.6,
+      7.3,
+      7.34
+     ],
+     "note": "added by the second reader"
+    }
+   ],
+   "alike": [
+    {
+     "value": 55,
+     "unit": "percent of those in the top tenth for followers after their first month who stand in the top tenth at the end of the year (chance would be 10)",
+     "year": "2016-2017",
+     "how": "17,682 Twitch streamers who lasted a year; for money the same models did little better than chance",
+     "source": "Netzorg and others, PopFactor: live-streamer behaviour and popularity (arXiv 2018)",
+     "url": "https://arxiv.org/pdf/1812.03379",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    },
+    {
+     "value": 10.8,
+     "unit": "times the views of the first long video for the best of the first ten, in the middle (1,948 against 180)",
+     "year": 2025,
+     "how": "the first says little; ten tries each. Channels that stopped before ten are left out",
+     "source": "vidIQ Research, first ten videos",
+     "url": "https://vidiq.com/research/youtube-first-10-videos-study/",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    }
+   ],
+   "weak": "YouTube numbers are a vendor's index with no money in them, and no share of all who began. Twitch's money is from the leak of 2021, most of it for nine months. Patreon prints no spread, so only a mean can be worked out. No count for Substack writers. The months to the first money come from surveys of those still at it. Only the podcast sample and the count of new Twitch streamers include those who gave up.",
+   "sources": [
+    {
+     "source": "Blogging Wizard, quoting the Wall Street Journal on the Twitch leak",
+     "url": "https://bloggingwizard.com/how-much-money-twitch-streamers-make/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Buzzsprout, podcast statistics for November 2026",
+     "url": "https://www.buzzsprout.com/stats",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "CastFox Research, how often podcasts publish (October 2026)",
+     "url": "https://www.castfox.net/research/how-often-podcasts-publish-2026",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "CreatorIQ, creator compensation report",
+     "url": "https://www.creatoriq.com/blog/creator-compensation-report-hbbip",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Digital Information World on The Tilt's survey of creators (June 2023)",
+     "url": "https://www.digitalinformationworld.com/2023/06/how-long-does-it-take-for-creators-to.html",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "GIGAZINE on the Twitch leak",
+     "url": "https://gigazine.net/gsc_news/en/20211012-many-twitch-streamer-dont-minimum-wage/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Graphtreon, Patreon statistics",
+     "url": "https://graphtreon.com/patreon-stats",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "MediaPost on The Tilt's survey of creators (June 2022)",
+     "url": "https://www.mediapost.com/publications/article/375272/study-offers-revealing-stats-about-independent-con.html",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Mein-MMO, quoting Wall Street Journal analysis of the Twitch leak",
+     "url": "https://mein-mmo.de/en/how-much-money-do-normal-twitch-streamers-earn-who-can-live-well-from-twitch,749818",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Net Influencer, quoting Patreon's chief (December 2026)",
+     "url": "https://www.netinfluencer.com/patreon-tops-13b-usd-in-creator-payouts-after-july-layoffs-ceo-says/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Netzorg and others, PopFactor: live-streamer behaviour and popularity (arXiv 2018)",
+     "url": "https://arxiv.org/pdf/1812.03379",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "PC Gamer on the Twitch leak",
+     "url": "https://www.pcgamer.com/twitch-streamer-income-leak/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Patreon pricing page",
+     "url": "https://www.patreon.com/pricing",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Simon Owens, quoting The Tilt's survey of creators (August 2021)",
+     "url": "https://simonowens.substack.com/p/how-long-it-takes-for-a-creator-to",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Substack, about page",
+     "url": "https://substack.com/about",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Tubefilter, quoting Twitch's review of 2024",
+     "url": "https://www.tubefilter.com/2024/12/11/twitch-recap-data-new-streamers/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Tubefilter, quoting Twitch's review of 2025",
+     "url": "https://www.tubefilter.com/2025/12/03/twitch-year-end-recap-2025-900-million-hours-watch-time/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "TwitchTracker, statistics",
+     "url": "https://twitchtracker.com/statistics",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "YouTube Help, partner earnings",
+     "url": "https://support.google.com/youtube/answer/72902",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "vidIQ Research, first ten videos",
+     "url": "https://vidiq.com/research/youtube-first-10-videos-study/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "vidIQ Research, first-week views",
+     "url": "https://vidiq.com/research/youtube-first-week-views/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "vidIQ Research, subscriber benchmarks 2026",
+     "url": "https://vidiq.com/research/youtube-subscriber-benchmarks-2026/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "vidIQ Research, uploads and 1,000 subscribers",
+     "url": "https://vidiq.com/research/youtube-uploads-1000-subscribers/",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "works",
+   "name": "Making films, music, books, games",
+   "what": "One person or a small team makes a work at their own risk and sells it or earns royalties.",
+   "tries": [
+    {
+     "value": 1767,
+     "unit": "independent US feature films a year, about",
+     "year": "1999-2018",
+     "how": "37,472 features x 94.3% independent / 20 years",
+     "source": "Stephen Follows, share of independent films that are profitable (2019)",
+     "url": "https://stephenfollows.com/what-percentage-of-independent-films-are-profitable/",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "kind": "film"
+    },
+    {
+     "value": 20008,
+     "unit": "new games on Steam",
+     "year": 2025,
+     "how": "In The Indie quoting Gamalytic; SteamDB has 21,137 for the whole year",
+     "source": "In The Indie, quoting Gamalytic's 2026 report",
+     "url": "https://intheindie.com/articles/gamalytic-2026-steam-indie-revenue-report",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "kind": "games",
+     "note": "mended by the second reader: the second count was 'more than 19,000', taken before the year was over"
+    },
+    {
+     "value": 5699,
+     "unit": "published authors answering (a survey, not a count of those who tried)",
+     "year": 2022,
+     "how": "Authors Guild",
+     "source": "Authors Guild, 2023 Author Income Study report",
+     "url": "https://authorsguild.org/app/uploads/2026/11/Income-Survey-2023-Report.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "kind": "books"
+    },
+    {
+     "value": 13000000,
+     "unit": "people who ever put at least one track on Spotify, about",
+     "year": 2025,
+     "how": "12 million a year before; about half of those who uploaded in 2025 did it for the first time; nearly 8 million have fewer than ten songs. Spotify guesses that 250,000 live from it or want to",
+     "source": "Music Business Worldwide, Spotify Loud & Clear tiers",
+     "url": "https://musicbusinessworldwide.com/80-artists-generated-10m-each-from-spotify-last-year-1500-generated-1m-heres-the-full-breakdown",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "kind": "music",
+     "note": "mended by the second reader: was 303,200 artists over 1,000 dollars, with 'the number who uploaded was not found'; it stands on the same page"
+    },
+    {
+     "value": 651000,
+     "unit": "Kickstarter projects launched since 2009, more than",
+     "year": "2009-2025",
+     "how": "as of January 2025",
+     "source": "companieshistory.com, quoting Kickstarter's statistics as of January 2025",
+     "url": "https://companieshistory.com/?p=51851",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "kind": "crowdfunding"
+    },
+    {
+     "value": 1000000,
+     "unit": "people who put their first track on Spotify in the year, about",
+     "year": 2025,
+     "how": "13 million less 12 million; both rounded",
+     "source": "Music Business Worldwide, Spotify Loud & Clear tiers",
+     "url": "https://musicbusinessworldwide.com/80-artists-generated-10m-each-from-spotify-last-year-1500-generated-1m-heres-the-full-breakdown",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "kind": "music",
+     "note": "added by the second reader"
+    },
+    {
+     "value": 34823,
+     "unit": "new games on Steam up to 21 December (13,992 in 2023, 18,398 in 2024, 21,137 in 2025)",
+     "year": 2026,
+     "how": "SteamDB through In The Indie; another counter, GameSensor, has 31,739 up to 15 December because it filters its list",
+     "source": "In The Indie, quoting SteamDB on 2026 (December 2026)",
+     "url": "https://intheindie.com/articles/steam-34823-releases-2026-record",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "kind": "games",
+     "compare": [
+      13992,
+      18398,
+      21137
+     ],
+     "note": "added by the second reader"
+    },
+    {
+     "value": 10600,
+     "unit": "people who directed a first feature film in the year, whole world, over (about 1,350 in 1990)",
+     "year": 2018,
+     "how": "credits in a film database, documentaries included",
+     "source": "Stephen Follows, what gets a director a second film (August 2026)",
+     "url": "https://stephenfollows.com/p/what-gets-a-director-a-second-film",
+     "read": "2026-12-27",
+     "basis": "study",
+     "kind": "film",
+     "compare": 1350,
+     "note": "added by the second reader"
+    },
+    {
+     "value": 14345,
+     "unit": "fiction feature films made in the year, whole world (4,097 in 2000)",
+     "year": 2024,
+     "how": "listed on IMDb",
+     "source": "Stephen Follows, films that never sign with a sales agent (August 2026)",
+     "url": "https://stephenfollows.com/p/how-many-feature-films-never-sign-with-a-sales-agent",
+     "read": "2026-12-27",
+     "basis": "study",
+     "kind": "film",
+     "compare": 4097,
+     "note": "added by the second reader"
+    },
+    {
+     "value": 1597621,
+     "unit": "US tax returns of sole proprietors in performing arts, writing, sport and related trades (stock; 971,069 in 2005)",
+     "year": 2023,
+     "how": "estimate of the tax office from a large sample; table read, no file kept",
+     "source": "US tax office (IRS), sole proprietorship returns by trade, 2023",
+     "url": "https://www.irs.gov/pub/irs-soi/23sp01br.xls",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "kind": "arts, all",
+     "compare": 971069,
+     "note": "added by the second reader"
+    }
+   ],
+   "reach": [
+    {
+     "mark": "film: a profit for the producer, random independent US film",
+     "after_years": null,
+     "share": 3.4,
+     "count": null,
+     "year": "1999-2018",
+     "how": "a model: most have no cinema release and are taken to lose. The author warns that a profit for the producer does not mean that all investors have their money back",
+     "source": "Stephen Follows, share of independent films that are profitable (2019)",
+     "url": "https://stephenfollows.com/what-percentage-of-independent-films-are-profitable/",
+     "read": "2026-12-27",
+     "basis": "estimate",
+     "kind": "film",
+     "note": "mended by the second reader: was 'money back', 2018; the films are of 1999 to 2018 and the measure is the producer's profit"
+    },
+    {
+     "mark": "film: a profit for the producer, independent film that reached cinemas",
+     "after_years": null,
+     "share": 33,
+     "count": null,
+     "year": "1999-2018",
+     "how": "'just under a third', so 33 is the upper edge; almost 60 in 100 did not, the rest is unclear. Reached cinemas means at least one dollar taken in the US or Canada",
+     "source": "Stephen Follows, share of independent films that are profitable (2019)",
+     "url": "https://stephenfollows.com/what-percentage-of-independent-films-are-profitable/",
+     "read": "2026-12-27",
+     "basis": "estimate",
+     "kind": "film",
+     "note": "mended by the second reader: was 32 and 'money back'; the page says only 'just under a third'"
+    },
+    {
+     "mark": "film: very likely profitable, US releases with a published budget, studios included",
+     "after_years": null,
+     "share": 37,
+     "count": null,
+     "year": "1990-2015",
+     "how": "4,526 releases, rule of twice the budget, which was right for 72 to 75 in 100 films it was tried on; 50 in 100 almost surely lost",
+     "source": "Stephen Follows, do Hollywood movies make a profit",
+     "url": "https://stephenfollows.com/hollywood-movies-make-a-profit/",
+     "read": "2026-12-27",
+     "basis": "estimate",
+     "kind": "film",
+     "note": "mended by the second reader: was 2015 and 'study'; the films are of 1990 to 2015 and it is a rule of thumb"
+    },
+    {
+     "mark": "game: 100 dollars gross, lifetime to date",
+     "after_years": 1,
+     "share": 60,
+     "count": null,
+     "year": 2025,
+     "how": "about 40 in 100 earned under 100; told in December 2026, so the games had been out one to two years. Free games are in the base and pull the low end down",
+     "source": "In The Indie, quoting Gamalytic's 2026 report",
+     "url": "https://intheindie.com/articles/gamalytic-2026-steam-indie-revenue-report",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "kind": "games",
+     "note": "mended by the second reader: free games are counted too"
+    },
+    {
+     "mark": "game: 100,000 dollars gross",
+     "after_years": 1,
+     "share": 8,
+     "count": null,
+     "year": 2025,
+     "how": "about 8 in 100, same base; before Steam's cut",
+     "source": "In The Indie, quoting Gamalytic's 2026 report",
+     "url": "https://intheindie.com/articles/gamalytic-2026-steam-indie-revenue-report",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "kind": "games",
+     "note": "mended by the second reader: free games are counted too"
+    },
+    {
+     "mark": "game: more than 500 reviews (a sign of real sales)",
+     "after_years": null,
+     "share": 6.2,
+     "count": 1200,
+     "year": 2025,
+     "how": "about 1,200 of more than 19,000, the youngest only days old; 7.2 in 100 of the games of 2024",
+     "source": "80 Level, SteamDB and Alinea counts",
+     "url": "https://80.lv/articles/steam-earned-usd16b-in-2025-but-nearly-half-of-19-000-games-got-under-10-reviews",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "kind": "games",
+     "note": "mended by the second reader: was 'after 1 year'; it was counted on 15 December 2025, before the year was over"
+    },
+    {
+     "mark": "music: 1,000 dollars from Spotify in the year",
+     "after_years": null,
+     "share": 2.33,
+     "count": 303200,
+     "year": 2025,
+     "how": "303,200 of about 13 million who ever uploaded a track; all holders of rights together, before label and distributor",
+     "source": "Music Business Worldwide, Spotify Loud & Clear tiers",
+     "url": "https://musicbusinessworldwide.com/80-artists-generated-10m-each-from-spotify-last-year-1500-generated-1m-heres-the-full-breakdown",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "kind": "music",
+     "note": "mended by the second reader: was without a share; the page gives the number of uploaders"
+    },
+    {
+     "mark": "music: 10,000 dollars",
+     "after_years": null,
+     "share": 0.62,
+     "count": 81100,
+     "year": 2025,
+     "how": "81,100 of about 13 million who ever uploaded a track; same",
+     "source": "Music Business Worldwide, Spotify Loud & Clear tiers",
+     "url": "https://musicbusinessworldwide.com/80-artists-generated-10m-each-from-spotify-last-year-1500-generated-1m-heres-the-full-breakdown",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "kind": "music",
+     "note": "mended by the second reader: was without a share; the page gives the number of uploaders"
+    },
+    {
+     "mark": "music: 100,000 dollars",
+     "after_years": null,
+     "share": 0.11,
+     "count": 13800,
+     "year": 2025,
+     "how": "13,800 of about 13 million who ever uploaded a track; same",
+     "source": "Music Business Worldwide, Spotify Loud & Clear tiers",
+     "url": "https://musicbusinessworldwide.com/80-artists-generated-10m-each-from-spotify-last-year-1500-generated-1m-heres-the-full-breakdown",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "kind": "music",
+     "note": "mended by the second reader: was without a share; the page gives the number of uploaders"
+    },
+    {
+     "mark": "music: 1 million dollars",
+     "after_years": null,
+     "share": 0.012,
+     "count": 1540,
+     "year": 2025,
+     "how": "1,540 of about 13 million who ever uploaded a track; same",
+     "source": "Music Business Worldwide, Spotify Loud & Clear tiers",
+     "url": "https://musicbusinessworldwide.com/80-artists-generated-10m-each-from-spotify-last-year-1500-generated-1m-heres-the-full-breakdown",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "kind": "music",
+     "note": "mended by the second reader: was without a share; the page gives the number of uploaders"
+    },
+    {
+     "mark": "books: writing gives all of one's income (authors who write as main work, UK)",
+     "after_years": null,
+     "share": 19,
+     "count": null,
+     "year": 2022,
+     "how": "survey of those still writing, 2,759 answers to 58,260 letters; 40 in 2006 and 28 in 2018",
+     "source": "CREATe / Creative PEC, Authors' Earnings in the UK (2023)",
+     "url": "https://pec.ac.uk/wp-content/uploads/2023/12/Authors-Earnings-in-the-UK-Creative-PEC-Policy-Brief-August-2023-Designed-v2.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "kind": "books",
+     "note": "mended by the second reader: who answered"
+    },
+    {
+     "mark": "crowdfunding: goal reached",
+     "after_years": null,
+     "share": 42.0,
+     "count": null,
+     "year": "2009 to January 2025",
+     "how": "41.98 percent of launched all-or-nothing projects",
+     "source": "companieshistory.com, quoting Kickstarter's statistics as of January 2025",
+     "url": "https://companieshistory.com/?p=51851",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "kind": "crowdfunding",
+     "note": "mended by the second reader: was 2025; it is the whole life of the site"
+    },
+    {
+     "mark": "crowdfunding: 100,000 dollars raised or more",
+     "after_years": null,
+     "share": 1.9,
+     "count": null,
+     "year": "2009 to January 2025",
+     "how": "11,866 from 100,000 to a million plus fewer than 1,000 above, over 651,000; upper bound about 2.0",
+     "source": "companieshistory.com, quoting Kickstarter's statistics as of January 2025",
+     "url": "https://companieshistory.com/?p=51851",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "kind": "crowdfunding",
+     "note": "mended by the second reader: was 2025; it is the whole life of the site"
+    },
+    {
+     "mark": "film: a distributor that is a separate firm",
+     "after_years": null,
+     "share": 48.3,
+     "count": null,
+     "year": "2000-2024",
+     "how": "224,914 fiction features made in the whole world; 95.3 in 100 were shown or sold somewhere at least once",
+     "source": "Stephen Follows, films that never sign with a sales agent (August 2026)",
+     "url": "https://stephenfollows.com/p/how-many-feature-films-never-sign-with-a-sales-agent",
+     "read": "2026-12-27",
+     "basis": "study",
+     "kind": "film, on its way to market",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "film: a professional sales agent",
+     "after_years": null,
+     "share": 10.6,
+     "count": 23943,
+     "year": "2000-2024",
+     "how": "same films; 14.2 at the height in 2009, 8.9 for 2024 so far",
+     "source": "Stephen Follows, films that never sign with a sales agent (August 2026)",
+     "url": "https://stephenfollows.com/p/how-many-feature-films-never-sign-with-a-sales-agent",
+     "read": "2026-12-27",
+     "basis": "study",
+     "kind": "film, on its way to market",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "film: at least one pound paid back to the public fund",
+     "after_years": null,
+     "share": 29.4,
+     "count": null,
+     "year": "2002-2014",
+     "how": "1,181 features with money of the UK Film Council or the BFI, by their accounts; the fund got 37.6 in 100 of its money back in all",
+     "source": "Stephen Follows, which BFI funded films returned the most money (2015)",
+     "url": "https://stephenfollows.com/p/bfi-funded-films-returned-money",
+     "read": "2026-12-27",
+     "basis": "study",
+     "kind": "film with public money, UK",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "film: the whole award paid back to the public fund",
+     "after_years": null,
+     "share": 5.8,
+     "count": 68,
+     "year": "2002-2014",
+     "how": "68 of 1,181; young films had had little time",
+     "source": "Stephen Follows, which BFI funded films returned the most money (2015)",
+     "url": "https://stephenfollows.com/p/bfi-funded-films-returned-money",
+     "read": "2026-12-27",
+     "basis": "study",
+     "kind": "film with public money, UK",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "film: the director makes a second feature",
+     "after_years": 5,
+     "share": 25.3,
+     "count": null,
+     "year": "1990-2018",
+     "how": "146,603 people whose first feature came out in these years, whole world. Counts features only: some went on to television or shorts",
+     "source": "Stephen Follows, what gets a director a second film (August 2026)",
+     "url": "https://stephenfollows.com/p/what-gets-a-director-a-second-film",
+     "read": "2026-12-27",
+     "basis": "study",
+     "kind": "film, the director",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "film: the director makes a second feature",
+     "after_years": 10,
+     "share": 38,
+     "count": null,
+     "year": "1990-2013",
+     "how": "first features up to 2013, so that ten years can be seen",
+     "source": "Stephen Follows, what gets a director a second film (August 2026)",
+     "url": "https://stephenfollows.com/p/what-gets-a-director-a-second-film",
+     "read": "2026-12-27",
+     "basis": "study",
+     "kind": "film, the director",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "game maker: 1,000 dollars gross with all games together",
+     "after_years": null,
+     "share": 43,
+     "count": null,
+     "year": 2022,
+     "how": "57 in 100 of 44,000 makers had not; a model, and makers who had only announced a game are in. 75 in 100 have one game only",
+     "source": "Game Developer, VG Insights on 44,000 Steam developers (March 2022)",
+     "url": "https://www.gamedeveloper.com/game-platforms/there-are-44-000-game-developers-on-steam-who-are-they-",
+     "read": "2026-12-27",
+     "basis": "estimate",
+     "kind": "games, the maker",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "game maker: 1 million dollars gross with all games together",
+     "after_years": null,
+     "share": 3.6,
+     "count": 1600,
+     "year": 2022,
+     "how": "1,600 of 44,000, about 600 of them large studios",
+     "source": "Game Developer, VG Insights on 44,000 Steam developers (March 2022)",
+     "url": "https://www.gamedeveloper.com/game-platforms/there-are-44-000-game-developers-on-steam-who-are-they-",
+     "read": "2026-12-27",
+     "basis": "estimate",
+     "kind": "games, the maker",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "music: more than 1,000 listeners a month on Spotify",
+     "after_years": null,
+     "share": 5.3,
+     "count": 585000,
+     "year": 2024,
+     "how": "of about 11 million profiles followed by Chartmetric; 14 in 100 have more than ten listeners",
+     "source": "Dynamoi, quoting Chartmetric's report for 2024",
+     "url": "https://dynamoi.com/learn/statistics/spotify-artist-monthly-listeners-distribution",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "kind": "music, listeners",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "music: one track played more than 1,000 times in the year, all services",
+     "after_years": null,
+     "share": 12,
+     "count": null,
+     "year": 2025,
+     "how": "88 in 100 of 253 million tracks were not; 73 in 100 had under 100 plays. For each track, not person",
+     "source": "Music Business Worldwide, quoting Luminate's report for 2025",
+     "url": "https://www.musicbusinessworldwide.com/quarter-of-a-billion-tracks-now-sit-on-music-streaming-services-where-does-it-end",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "kind": "music, the track",
+     "note": "added by the second reader"
+    },
+    {
+     "mark": "arts, writing and sport on one's own account: any net profit in the year",
+     "after_years": null,
+     "share": 64.4,
+     "count": 1028211,
+     "year": 2023,
+     "how": "1,028,211 of 1,597,621 tax returns; those in loss are counted, those who gave up earlier are not",
+     "source": "US tax office (IRS), sole proprietorship returns by trade, 2023",
+     "url": "https://www.irs.gov/pub/irs-soi/23sp01br.xls",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "kind": "arts, all",
+     "note": "added by the second reader"
+    }
+   ],
+   "spread": [
+    {
+     "who": "US authors in the survey with any book income, part-time included; 17 in 100 had none and are left out, and those who gave up are missing",
+     "unit": "dollars of book income a year",
+     "year": 2022,
+     "p10": null,
+     "p50": 2000,
+     "p90": null,
+     "p99": null,
+     "how": "median of 4,744; with other author work 5,000",
+     "source": "Authors Guild, 2023 Author Income Study report",
+     "url": "https://authorsguild.org/app/uploads/2026/11/Income-Survey-2023-Report.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "mended by the second reader: those without book income are left out"
+    },
+    {
+     "who": "full-time US authors with any book income; 11 in 100 had none and are left out",
+     "unit": "dollars of book income a year",
+     "year": 2022,
+     "p10": null,
+     "p50": 10000,
+     "p90": null,
+     "p99": null,
+     "how": "median of 1,779; with other author work 20,000",
+     "source": "Authors Guild, summary page of the 2023 author income survey",
+     "url": "https://authorsguild.org/news/2023-author-income-survey/",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "mended by the second reader: this number does not stand in the report that was cited"
+    },
+    {
+     "who": "full-time US authors with a first book in 2018 or before",
+     "unit": "dollars of book income a year",
+     "year": 2022,
+     "p10": null,
+     "p50": null,
+     "p90": null,
+     "p99": null,
+     "how": "1,459 authors in ten groups; middle book income of each from the top: 275,000, 80,000, 40,000, 25,000, 10,000, 7,500, 3,000, 1,200, 700, 100; lower half 1,300. No percentile points: some without book income stand in every group, so the groups were ranked by something else",
+     "source": "Authors Guild, slides of the 2023 author income study",
+     "url": "https://authorsguild.org/app/uploads/2025/09/Authors-Guild-2022-U.S.-Published-Author-Income-Study-slides-for-website.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "mended by the second reader: was 'US authors publishing since 2018 or earlier'; it is full-time authors only"
+    },
+    {
+     "who": "UK authors who write as main work",
+     "unit": "pounds of self-employed writing income a year",
+     "year": 2022,
+     "p10": null,
+     "p50": 7000,
+     "p90": null,
+     "p99": null,
+     "how": "top 10 in 100 get about 47 in 100 of the money; in pounds; under 5 in 100 of those asked answered",
+     "source": "CREATe / Creative PEC, Authors' Earnings in the UK (2023)",
+     "url": "https://pec.ac.uk/wp-content/uploads/2023/12/Authors-Earnings-in-the-UK-Creative-PEC-Policy-Brief-August-2023-Designed-v2.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "mended by the second reader: who answered"
+    },
+    {
+     "who": "Steam indie games",
+     "unit": "dollars gross over lifetime to date per game, not per person or year",
+     "year": 2025,
+     "p10": null,
+     "p50": 347,
+     "p90": 33000,
+     "p99": 1200000,
+     "how": "model estimates; about 77 in 100 within 30 percent; free games are in and pull the low end down",
+     "source": "In The Indie, quoting Gamalytic's 2026 report",
+     "url": "https://intheindie.com/articles/gamalytic-2026-steam-indie-revenue-report",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "mended by the second reader: free games are counted too"
+    },
+    {
+     "who": "all US sole proprietors in performing arts, writing, sport and related trades, those in loss included",
+     "unit": "dollars of net profit a year, mean",
+     "year": 2023,
+     "p10": null,
+     "p50": null,
+     "p90": null,
+     "p99": null,
+     "how": "12,564.6 million / 1,597,621 returns; 18,150 for the 64 in 100 with a profit; no percentiles printed. Side income is in",
+     "source": "US tax office (IRS), sole proprietorship returns by trade, 2023",
+     "url": "https://www.irs.gov/pub/irs-soi/23sp01br.xls",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "mean": 7865,
+     "note": "added by the second reader"
+    }
+   ],
+   "first_money": [
+    {
+     "value": 1000,
+     "unit": "dollars of sales before Steam's 100 dollar fee comes back",
+     "year": 2026,
+     "how": "Valve's rule",
+     "source": "Steamworks documentation, app fee",
+     "url": "https://partner.steamgames.com/doc/gettingstarted/appfee",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 48,
+     "unit": "months, in which 89 in 100 of all money that comes back from a film has come, counted from the first payment",
+     "year": 2020,
+     "how": "published April 2020; 241 films with money of the BFI or its forerunner, fifteen years of accounts, first and last year not named. Just over a third comes in the first year. How long until the first payment is not told",
+     "source": "Stephen Follows, how long does a film take to recoup (2020)",
+     "url": "https://stephenfollows.com/p/how-long-does-a-film-take-to-recoup",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    }
+   ],
+   "needs": [
+    {
+     "value": 100,
+     "unit": "dollars fee for each game on Steam",
+     "year": 2026,
+     "how": "Valve's rule; development cost and time not counted",
+     "source": "Steamworks documentation, app fee",
+     "url": "https://partner.steamgames.com/doc/gettingstarted/appfee",
+     "read": "2026-12-27",
+     "basis": "measured"
+    }
+   ],
+   "raises": [
+    {
+     "value": 70,
+     "unit": "percent of new Kickstarter projects that got later gifts after a first gift given by lot (39 without)",
+     "year": "2012-2014",
+     "how": "200 projects without any money, 100 drawn by lot got a small part of their goal; later gifts 2.49 against 1.11 on average. A second round: 32 without, 74 with one giver, 87 with four. Any later gift counts, not the goal reached",
+     "source": "van de Rijt and others, field experiments on success that breeds success (PNAS 2014)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4024896/",
+     "read": "2026-12-27",
+     "basis": "study",
+     "strength": "trial with chance",
+     "compare": 39,
+     "note": "added by the second reader"
+    },
+    {
+     "value": 14341,
+     "unit": "participants in the trial: showing download counts made success more unequal and less predictable; quality only partly decides",
+     "year": 2006,
+     "how": "random assignment to eight worlds against none; teenagers, free songs",
+     "source": "Salganik, Dodds and Watts, Science 2006",
+     "url": "https://www.princeton.edu/~mjs3/salganik_dodds_watts06_full.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "strength": "trial with chance; size of effect only in figures"
+    },
+    {
+     "value": 91,
+     "unit": "percent of films with a Metascore over 90 profitable (29 under 20)",
+     "year": "2000-2015",
+     "how": "3,715 US films; better films and reviews go together",
+     "source": "American Film Market, reviews and profit (Follows)",
+     "url": "https://americanfilmmarket.com/do-good-reviews-lead-to-a-higher-chance-of-financial-success/",
+     "read": "2026-12-27",
+     "basis": "study",
+     "strength": "going together",
+     "compare": 29
+    },
+    {
+     "value": 31725,
+     "unit": "dollars median book income of full-time romance authors (10,000 all full-time)",
+     "year": 2022,
+     "how": "genre; survey",
+     "source": "Authors Guild, 2023 Author Income Study report",
+     "url": "https://authorsguild.org/app/uploads/2026/11/Income-Survey-2023-Report.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "strength": "going together",
+     "compare": 10000
+    },
+    {
+     "value": 18000,
+     "unit": "dollars median book income, full-time authors with a first book in 2019 to 2022, trade publisher (1,500 self-published)",
+     "year": 2022,
+     "how": "101 and 138 people. Among those who began by 2018 it is the other way round: 15,000 against 19,000. Who chose which way differs",
+     "source": "Authors Guild, slides of the 2023 author income study",
+     "url": "https://authorsguild.org/app/uploads/2025/09/Authors-Guild-2022-U.S.-Published-Author-Income-Study-slides-for-website.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "strength": "going together, small groups",
+     "compare": 1500,
+     "note": "mended by the second reader: was 24,000 against 13,700 as a gain for self-publishing: that is all writing income of those who stayed since 2018, and stands under drift now"
+    }
+   ],
+   "takes": [
+    {
+     "value": 30,
+     "unit": "percent kept by Steam (usual rate)",
+     "year": 2025,
+     "how": "as used in the article's sum. Valve's own notice names only the lower steps beyond 10 and 50 million, see the next row",
+     "source": "In The Indie, quoting Gamalytic's 2026 report",
+     "url": "https://intheindie.com/articles/gamalytic-2026-steam-indie-revenue-report",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "mended by the second reader: said that Valve's terms were not read; its notice of 2018 has been read now"
+    },
+    {
+     "value": 25,
+     "unit": "percent kept by Steam on what a game makes beyond 10 million dollars (20 beyond 50 million)",
+     "year": 2018,
+     "how": "Valve's notice, since October 2018",
+     "source": "Valve, new revenue share tiers (2018)",
+     "url": "https://steamcommunity.com/groups/steamworks/announcements/detail/1697191267930157838",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "added by the second reader"
+    },
+    {
+     "value": 5,
+     "unit": "percent Kickstarter fee on funded projects",
+     "year": 2026,
+     "how": "about 3 to 5 more for the payment firm; nothing if the goal is missed",
+     "source": "Kickstarter help, what are the fees",
+     "url": "https://help.kickstarter.com/en-us/articles/16236674-what-are-the-fees",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "mended by the second reader: was second hand from an encyclopedia; now from Kickstarter itself"
+    }
+   ],
+   "drift": [
+    {
+     "value": 5000,
+     "unit": "dollars median author-related income, all authors, in money of each year (6,080 in 2017, 10,500 in 2009)",
+     "year": 2022,
+     "how": "in money of 2022 about 7,260 and 14,320. Other people answered each time. Like for like, authors who began by 2018 had 7 in 100 more in 2022 than in 2018 after prices (7,910 to 8,500)",
+     "source": "Authors Guild, 2023 Author Income Study report",
+     "url": "https://authorsguild.org/app/uploads/2026/11/Income-Survey-2023-Report.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "compare": [
+      10500,
+      6080
+     ],
+     "note": "mended by the second reader: was compared in money of different years and with other people each time; the 6,080 is income of 2017, not 2018"
+    },
+    {
+     "value": 16000,
+     "unit": "pounds median of authors who live wholly from writing (27,500 in 2006, 28,000 in 2018)",
+     "year": 2022,
+     "how": "survey; in money of each year, so the fall after prices is larger; the last answers come from the years of the pandemic",
+     "source": "CREATe / Creative PEC, Authors' Earnings in the UK (2023)",
+     "url": "https://pec.ac.uk/wp-content/uploads/2023/12/Authors-Earnings-in-the-UK-Creative-PEC-Policy-Brief-August-2023-Designed-v2.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "compare": [
+      27500,
+      28000
+     ],
+     "note": "mended by the second reader: money of each year"
+    },
+    {
+     "value": 347,
+     "unit": "dollars median lifetime revenue of a Steam indie game, down about 44 percent since 2021",
+     "year": 2025,
+     "how": "model estimate, not after prices. The page does not say whether games of 2021 were given the same time to sell; if they were not, the true fall is smaller",
+     "source": "In The Indie, quoting Gamalytic's 2026 report",
+     "url": "https://intheindie.com/articles/gamalytic-2026-steam-indie-revenue-report",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "mended by the second reader: older games have had longer to sell"
+    },
+    {
+     "value": 1000,
+     "unit": "streams in 12 months before a track earns recording royalties on Spotify (since April 2024)",
+     "year": 2024,
+     "how": "company rule",
+     "source": "Spotify for Artists, track monetisation eligibility",
+     "url": "https://support.spotify.com/us/artists/article/track-monetization-eligibility/",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 7300,
+     "unit": "dollars earned by the 100,000th artist on Spotify (about 350 in 2015)",
+     "year": 2025,
+     "how": "company",
+     "source": "Spotify Loud & Clear, takeaways for 2025",
+     "url": "https://loudandclear.byspotify.com/takeaways/",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "compare": 350
+    },
+    {
+     "value": 24000,
+     "unit": "dollars median of all writing income, full-time self-published authors with a first book by 2018 (13,700 in 2018)",
+     "year": 2022,
+     "how": "633 authors, both in money of 2022; only those who stayed. Those at trade publishers fell from 26,216 to 24,500",
+     "source": "Authors Guild, slides of the 2023 author income study",
+     "url": "https://authorsguild.org/app/uploads/2025/09/Authors-Guild-2022-U.S.-Published-Author-Income-Study-slides-for-website.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "compare": 13700,
+     "note": "added by the second reader"
+    },
+    {
+     "value": 43.7,
+     "unit": "percent of the games released on Steam that say they used machines that generate",
+     "year": 2026,
+     "how": "15,220 of 34,823 up to 21 December, told by the makers; more than three times the number of 2025",
+     "source": "In The Indie, quoting SteamDB on 2026 (December 2026)",
+     "url": "https://intheindie.com/articles/steam-34823-releases-2026-record",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "added by the second reader"
+    },
+    {
+     "value": 34,
+     "unit": "percent of the tracks sent to Deezer each day that were made wholly by machines (50,000 a day)",
+     "year": "2025-11",
+     "how": "the service's own finding, told by the press",
+     "source": "Music Business Worldwide, quoting Luminate's report for 2025",
+     "url": "https://www.musicbusinessworldwide.com/quarter-of-a-billion-tracks-now-sit-on-music-streaming-services-where-does-it-end",
+     "read": "2026-12-27",
+     "basis": "reported",
+     "note": "added by the second reader"
+    },
+    {
+     "value": 22,
+     "unit": "percent of directors with a second feature within five years, first film in 2018 (32 for 1990)",
+     "year": 2018,
+     "how": "long series, one per year; eight times as many begin as in 1990",
+     "source": "Stephen Follows, what gets a director a second film (August 2026)",
+     "url": "https://stephenfollows.com/p/what-gets-a-director-a-second-film",
+     "read": "2026-12-27",
+     "basis": "study",
+     "compare": 32,
+     "note": "added by the second reader"
+    },
+    {
+     "value": 53.5,
+     "unit": "percent of Kickstarter projects that reached their goal, December 2019 to January 2025, about (37.45 from 2009 to December 2019)",
+     "year": 2025,
+     "how": "worked out from two totals: 469,286 launched at 37.45 and 651,000 at 41.98; about 35,600 launched a year",
+     "source": "Wikipedia, Kickstarter (quoting its statistics of December 2019)",
+     "url": "https://en.wikipedia.org/wiki/Kickstarter",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "compare": 37.45,
+     "note": "added by the second reader"
+    },
+    {
+     "value": 7865,
+     "unit": "dollars of net profit, mean, US sole proprietors in arts, writing and sport (5,985 in 2005, which is about 9,340 in money of 2023)",
+     "year": 2023,
+     "how": "long series of the tax office: 971,069 returns in 2005, 1,222,431 in 2013, 1,522,850 in 2019, 1,597,621 in 2023; minus 16 in 100 for each after prices",
+     "source": "US tax office (IRS), yearly tables on sole proprietorships",
+     "url": "https://www.irs.gov/statistics/soi-tax-stats-nonfarm-sole-proprietorship-statistics",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "compare": 9340,
+     "note": "added by the second reader"
+    }
+   ],
+   "alike": [
+    {
+     "value": 80,
+     "unit": "percent: eight in ten artists over 100,000 dollars in 2022 stayed over it every year since",
+     "year": 2025,
+     "how": "Spotify's own, winners only",
+     "source": "Spotify Loud & Clear, takeaways for 2025",
+     "url": "https://loudandclear.byspotify.com/takeaways/",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 5.7,
+     "unit": "years, typical length of a hot streak for artists (directors 5.2, scientists 3.7); most have only one",
+     "year": "to 2018",
+     "how": "peak of the distribution",
+     "source": "Liu and others, Hot streaks in artistic, cultural and scientific careers (Nature 2018, arXiv copy)",
+     "url": "https://arxiv.org/pdf/1712.01804",
+     "read": "2026-12-27",
+     "basis": "study"
+    },
+    {
+     "value": 91,
+     "unit": "percent of artists with at least one hot streak (directors 82, scientists 90); it starts at random within the career",
+     "year": "to 2018",
+     "how": "3,480 artists, 6,233 directors, 20,040 scientists with long careers: survivors",
+     "source": "Liu and others, Hot streaks in artistic, cultural and scientific careers (Nature 2018, arXiv copy)",
+     "url": "https://arxiv.org/pdf/1712.01804",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "mended by the second reader: stood under 'raises', but it raises nothing: it tells how good work bunches"
+    },
+    {
+     "value": 70,
+     "unit": "percent of second film campaigns on Kickstarter that reached their goal after a first that did (33 after a first that failed)",
+     "year": "2009-2015",
+     "how": "4,332 people with at least two film campaigns; those who failed also asked for less the second time. Those who never came back are left out",
+     "source": "Stephen Follows, filmmakers with several crowdfunding campaigns (2016)",
+     "url": "https://stephenfollows.com/p/multiple-crowdfunding-campaigns",
+     "read": "2026-12-27",
+     "basis": "study",
+     "compare": 33,
+     "note": "added by the second reader"
+    },
+    {
+     "value": 45,
+     "unit": "percent of directors with a second feature within five years when the first had 1,000 votes or more on IMDb (20 when it had none)",
+     "year": "1990-2018",
+     "how": "being seen counted, a top rating alone did not; 42 after a nomination and 52 after a prize. Votes also come in later, so part of it runs backwards",
+     "source": "Stephen Follows, what gets a director a second film (August 2026)",
+     "url": "https://stephenfollows.com/p/what-gets-a-director-a-second-film",
+     "read": "2026-12-27",
+     "basis": "study",
+     "compare": 20,
+     "note": "added by the second reader"
+    },
+    {
+     "value": 3,
+     "unit": "times the income of the first week by the end of the first year, median, games on Steam",
+     "year": "2019-2020",
+     "how": "makers sent in figures for more than 75 games, not drawn by lot; most lie between 2 and 4.5; games with under 1,000 dollars in the first week left out",
+     "source": "Game Developer, GameDiscoverCo on first week and first year (September 2021)",
+     "url": "https://www.gamedeveloper.com/game-platforms/analyst-your-first-week-and-first-year-s-steam-sales-might-be-correlating",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "added by the second reader"
+    }
+   ],
+   "weak": "Film shares are models ending 2018. What independent films were sold for was not found. Games revenue is an outside estimate, for each game and not each person. Author surveys reach those still writing, and leave out those with no book income. Only the tax returns, the count of directors and the count of Spotify uploaders include those who earned nothing or gave up. Tax returns mix writers, musicians, actors and athletes.",
+   "sources": [
+    {
+     "source": "80 Level, SteamDB and Alinea counts",
+     "url": "https://80.lv/articles/steam-earned-usd16b-in-2025-but-nearly-half-of-19-000-games-got-under-10-reviews",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "American Film Market, reviews and profit (Follows)",
+     "url": "https://americanfilmmarket.com/do-good-reviews-lead-to-a-higher-chance-of-financial-success/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Authors Guild, 2023 Author Income Study report",
+     "url": "https://authorsguild.org/app/uploads/2026/11/Income-Survey-2023-Report.pdf",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Authors Guild, slides of the 2023 author income study",
+     "url": "https://authorsguild.org/app/uploads/2025/09/Authors-Guild-2022-U.S.-Published-Author-Income-Study-slides-for-website.pdf",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Authors Guild, summary page of the 2023 author income survey",
+     "url": "https://authorsguild.org/news/2023-author-income-survey/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "CREATe / Creative PEC, Authors' Earnings in the UK (2023)",
+     "url": "https://pec.ac.uk/wp-content/uploads/2023/12/Authors-Earnings-in-the-UK-Creative-PEC-Policy-Brief-August-2023-Designed-v2.pdf",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Dynamoi, quoting Chartmetric's report for 2024",
+     "url": "https://dynamoi.com/learn/statistics/spotify-artist-monthly-listeners-distribution",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Game Developer, GameDiscoverCo on first week and first year (September 2021)",
+     "url": "https://www.gamedeveloper.com/game-platforms/analyst-your-first-week-and-first-year-s-steam-sales-might-be-correlating",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Game Developer, VG Insights on 44,000 Steam developers (March 2022)",
+     "url": "https://www.gamedeveloper.com/game-platforms/there-are-44-000-game-developers-on-steam-who-are-they-",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "In The Indie, quoting Gamalytic's 2026 report",
+     "url": "https://intheindie.com/articles/gamalytic-2026-steam-indie-revenue-report",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "In The Indie, quoting SteamDB on 2026 (December 2026)",
+     "url": "https://intheindie.com/articles/steam-34823-releases-2026-record",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Kickstarter help, what are the fees",
+     "url": "https://help.kickstarter.com/en-us/articles/16236674-what-are-the-fees",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Liu and others, Hot streaks in artistic, cultural and scientific careers (Nature 2018, arXiv copy)",
+     "url": "https://arxiv.org/pdf/1712.01804",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Music Business Worldwide, Spotify Loud & Clear tiers",
+     "url": "https://musicbusinessworldwide.com/80-artists-generated-10m-each-from-spotify-last-year-1500-generated-1m-heres-the-full-breakdown",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Music Business Worldwide, quoting Luminate's report for 2025",
+     "url": "https://www.musicbusinessworldwide.com/quarter-of-a-billion-tracks-now-sit-on-music-streaming-services-where-does-it-end",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Salganik, Dodds and Watts, Science 2006",
+     "url": "https://www.princeton.edu/~mjs3/salganik_dodds_watts06_full.pdf",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Spotify Loud & Clear, takeaways for 2025",
+     "url": "https://loudandclear.byspotify.com/takeaways/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Spotify for Artists, track monetisation eligibility",
+     "url": "https://support.spotify.com/us/artists/article/track-monetization-eligibility/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Steamworks documentation, app fee",
+     "url": "https://partner.steamgames.com/doc/gettingstarted/appfee",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Stephen Follows, do Hollywood movies make a profit",
+     "url": "https://stephenfollows.com/hollywood-movies-make-a-profit/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Stephen Follows, filmmakers with several crowdfunding campaigns (2016)",
+     "url": "https://stephenfollows.com/p/multiple-crowdfunding-campaigns",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Stephen Follows, films that never sign with a sales agent (August 2026)",
+     "url": "https://stephenfollows.com/p/how-many-feature-films-never-sign-with-a-sales-agent",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Stephen Follows, how long does a film take to recoup (2020)",
+     "url": "https://stephenfollows.com/p/how-long-does-a-film-take-to-recoup",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Stephen Follows, share of independent films that are profitable (2019)",
+     "url": "https://stephenfollows.com/what-percentage-of-independent-films-are-profitable/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Stephen Follows, what gets a director a second film (August 2026)",
+     "url": "https://stephenfollows.com/p/what-gets-a-director-a-second-film",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Stephen Follows, which BFI funded films returned the most money (2015)",
+     "url": "https://stephenfollows.com/p/bfi-funded-films-returned-money",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "US Inflation Calculator, consumer price index of the Bureau of Labor Statistics",
+     "url": "https://www.usinflationcalculator.com/inflation/consumer-price-index-and-annual-percent-changes-from-1913-to-2008/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "US tax office (IRS), sole proprietorship returns by trade, 2005",
+     "url": "https://www.irs.gov/pub/irs-soi/05sp01br.xls",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "US tax office (IRS), sole proprietorship returns by trade, 2023",
+     "url": "https://www.irs.gov/pub/irs-soi/23sp01br.xls",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "US tax office (IRS), yearly tables on sole proprietorships",
+     "url": "https://www.irs.gov/statistics/soi-tax-stats-nonfarm-sole-proprietorship-statistics",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Valve, new revenue share tiers (2018)",
+     "url": "https://steamcommunity.com/groups/steamworks/announcements/detail/1697191267930157838",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Wikipedia, Kickstarter (quoting its statistics of December 2019)",
+     "url": "https://en.wikipedia.org/wiki/Kickstarter",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "companieshistory.com, quoting Kickstarter's statistics as of January 2025",
+     "url": "https://companieshistory.com/?p=51851",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "van de Rijt and others, field experiments on success that breeds success (PNAS 2014)",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4024896/",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "tools_free_few_pay",
+   "name": "Tools given away, paid by few",
+   "what": "One person or a few publish software free (open source or a free app) and a small part of the users pay.",
+   "tries": [
+    {
+     "value": 14700,
+     "unit": "new subscription apps launched in one month (iOS and Android)",
+     "year": "2026-01",
+     "how": "Appfigures via RevenueCat; about 2,000 in January 2022",
+     "source": "RevenueCat, State of Subscription Apps 2026",
+     "url": "https://www.revenuecat.com/state-of-subscription-apps/",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "compare": 2000
+    },
+    {
+     "value": 9363,
+     "unit": "developers in one sample who offered to be sponsored on GitHub",
+     "year": 2021,
+     "how": "3,697 had a sponsor, 5,666 had none; drawn in July 2021 from 1,695,015 people who gave code to repositories with ten stars or more, so 0.55 in 100 offered themselves and 0.22 in 100 had a sponsor",
+     "source": "Shimada and others, GitHub Sponsors (ICSE 2022)",
+     "url": "https://arxiv.org/pdf/2202.05751",
+     "read": "2026-12-27",
+     "basis": "study",
+     "note": "mended by the second reader: the base added"
+    },
+    {
+     "value": 51766243,
+     "unit": "registered Apple developer accounts (whole stock, not all sell anything)",
+     "year": 2024,
+     "how": "Apple",
+     "source": "Apple, App Store Transparency Report 2024",
+     "url": "https://www.apple.com/legal/more-resources/docs/2024-App-Store-Transparency-Report.pdf",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "mended by the second reader: stood under 'alike'"
+    }
+   ],
+   "reach": [
+    {
+     "mark": "app: 1,000 dollars in a month",
+     "after_years": 2,
+     "share": 17.3,
+     "count": null,
+     "year": 2026,
+     "how": "of the new apps in RevenueCat's data within their first two years; only apps that already take subscription money and passed a smallest number of installs or income. Apps that earned nothing are left out, so the share of all who began is lower",
+     "source": "RevenueCat, State of Subscription Apps 2026",
+     "url": "https://www.revenuecat.com/state-of-subscription-apps/",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "platform": "apps",
+     "note": "mended by the second reader: apps without any income are not in the base"
+    },
+    {
+     "mark": "app: 10,000 dollars in a month",
+     "after_years": 2,
+     "share": 4.6,
+     "count": null,
+     "year": 2026,
+     "how": "same data, same gap",
+     "source": "RevenueCat, State of Subscription Apps 2026",
+     "url": "https://www.revenuecat.com/state-of-subscription-apps/",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "platform": "apps",
+     "note": "mended by the second reader: apps without any income are not in the base"
+    },
+    {
+     "mark": "open source: at least one sponsor",
+     "after_years": null,
+     "share": 39.5,
+     "count": 3697,
+     "year": 2021,
+     "how": "3,697 of 9,363 who offered themselves",
+     "source": "Shimada and others, GitHub Sponsors (ICSE 2022)",
+     "url": "https://arxiv.org/pdf/2202.05751",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "platform": "GitHub Sponsors"
+    },
+    {
+     "mark": "open source: more than eight sponsors",
+     "after_years": null,
+     "share": 7.9,
+     "count": null,
+     "year": 2021,
+     "how": "20 in 100 of the 3,697 with a sponsor, set against all 9,363 who offered themselves; median 2 sponsors, 36 in 100 had exactly one",
+     "source": "Shimada and others, GitHub Sponsors (ICSE 2022)",
+     "url": "https://arxiv.org/pdf/2202.05751",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "platform": "GitHub Sponsors",
+     "note": "mended by the second reader: stood under 'alike' as '80 percent had eight or fewer'"
+    },
+    {
+     "mark": "open source: earns at least something from it",
+     "after_years": null,
+     "share": 36,
+     "count": null,
+     "year": 2024,
+     "how": "12 most or all of their income and 24 a part; 60 in 100 are unpaid. Survey of 437 still active, asked by a firm that pays maintainers",
+     "source": "Tidelift / Sonar, 2024 maintainer impact report",
+     "url": "https://www.sonarsource.com/the-2024-tidelift-maintainer-impact-report.pdf",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "platform": "Tidelift survey",
+     "note": "mended by the second reader: stood under 'alike' as '60 percent are unpaid hobbyists'"
+    },
+    {
+     "mark": "open source: earns most or all income from it",
+     "after_years": null,
+     "share": 12,
+     "count": null,
+     "year": 2024,
+     "how": "survey of 437 maintainers still active",
+     "source": "Tidelift / Sonar, 2024 maintainer impact report",
+     "url": "https://www.sonarsource.com/the-2024-tidelift-maintainer-impact-report.pdf",
+     "read": "2026-12-27",
+     "basis": "study",
+     "platform": "Tidelift survey",
+     "note": "mended by the second reader: how many were asked"
+    }
+   ],
+   "spread": [
+    {
+     "who": "new subscription apps with some income, one year after launch (per app, not per person); apps that earned nothing are left out",
+     "unit": "dollars a month",
+     "year": 2026,
+     "p10": null,
+     "p50": 72,
+     "p90": 2574,
+     "p99": null,
+     "how": "quartiles 16 and 429; top tenth above 2,574. Times 12: about 860 and 30,900 a year",
+     "source": "RevenueCat, State of Subscription Apps 2026",
+     "url": "https://www.revenuecat.com/state-of-subscription-apps/",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "mended by the second reader: apps without any income are not in the base"
+    }
+   ],
+   "first_money": [
+    {
+     "value": 58,
+     "unit": "days from launch to the first month of 1,000 dollars, median, only apps that got there",
+     "year": 2026,
+     "how": "109 days to 10,000 a month; slowest tenth not given",
+     "source": "RevenueCat, State of Subscription Apps 2026",
+     "url": "https://www.revenuecat.com/state-of-subscription-apps/",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "mended by the second reader: the next mark added"
+    },
+    {
+     "value": 60,
+     "unit": "days, same, a year before",
+     "year": 2025,
+     "how": "same",
+     "source": "RevenueCat, State of Subscription Apps 2025",
+     "url": "https://www.revenuecat.com/state-of-subscription-apps-2025/",
+     "read": "2026-12-27",
+     "basis": "measured"
+    }
+   ],
+   "needs": [],
+   "raises": [
+    {
+     "value": 0.94,
+     "unit": "dollars of revenue per install after 60 days, high-priced apps (0.11 low-priced)",
+     "year": 2026,
+     "how": "median; narrow dear against broad cheap; price is not set by chance",
+     "source": "RevenueCat, State of Subscription Apps 2026",
+     "url": "https://www.revenuecat.com/state-of-subscription-apps/",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "strength": "going together",
+     "compare": 0.11
+    },
+    {
+     "value": 62.19,
+     "unit": "dollars from each payer in a year, high-priced (10.69 low-priced)",
+     "year": 2026,
+     "how": "median",
+     "source": "RevenueCat, State of Subscription Apps 2026",
+     "url": "https://www.revenuecat.com/state-of-subscription-apps/",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "strength": "going together",
+     "compare": 10.69
+    },
+    {
+     "value": 2.8,
+     "unit": "percent of downloads paying by day 35, high-priced (1.4 low-priced)",
+     "year": 2026,
+     "how": "median",
+     "source": "RevenueCat, State of Subscription Apps 2026",
+     "url": "https://www.revenuecat.com/state-of-subscription-apps/",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "strength": "going together",
+     "compare": 1.4
+    },
+    {
+     "value": 3.09,
+     "unit": "dollars of revenue per install after 60 days, apps that ask for money before use (0.38 with a free start)",
+     "year": 2026,
+     "how": "median; the makers choose the way themselves",
+     "source": "RevenueCat, State of Subscription Apps 2026",
+     "url": "https://www.revenuecat.com/state-of-subscription-apps/",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "strength": "going together",
+     "compare": 0.38,
+     "note": "added by the second reader"
+    }
+   ],
+   "takes": [
+    {
+     "value": 15,
+     "unit": "percent Apple commission under 1 million dollars a year of proceeds",
+     "year": 2026,
+     "how": "Small Business Program",
+     "source": "Apple, App Store Small Business Program",
+     "url": "https://developer.apple.com/app-store/small-business-program/",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 0,
+     "unit": "percent fee on GitHub sponsorships from persons (up to 6 from organisations)",
+     "year": 2026,
+     "how": "GitHub",
+     "source": "GitHub Docs, about GitHub Sponsors",
+     "url": "https://docs.github.com/en/sponsors/getting-started-with-github-sponsors/about-github-sponsors",
+     "read": "2026-12-27",
+     "basis": "measured"
+    },
+    {
+     "value": 5,
+     "unit": "percent Open Collective fee on money raised if tips are off",
+     "year": 2026,
+     "how": "list price",
+     "source": "Open Collective pricing",
+     "url": "https://opencollective.com/pricing",
+     "read": "2026-12-27",
+     "basis": "measured"
+    }
+   ],
+   "drift": [
+    {
+     "value": 17.3,
+     "unit": "percent of new apps reaching 1,000 dollars a month within two years (about 20 in the 2025 report, about 17 in 2024)",
+     "year": 2026,
+     "how": "three yearly reports; samples and definitions differ",
+     "source": "RevenueCat, State of Subscription Apps 2026",
+     "url": "https://www.revenuecat.com/state-of-subscription-apps/",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "compare": [
+      17,
+      20
+     ]
+    },
+    {
+     "value": 50,
+     "unit": "dollars a month, median app 12 months after launch, just under (72 in 2026)",
+     "year": 2024,
+     "how": "RevenueCat 2024",
+     "source": "RevenueCat, State of Subscription Apps 2024",
+     "url": "https://www.revenuecat.com/state-of-subscription-apps-2024/",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "compare": 72
+    },
+    {
+     "value": 27.1,
+     "unit": "percent of subscription apps that are AI-powered",
+     "year": 2026,
+     "how": "they earn about 41 percent more per payer and keep fewer of them",
+     "source": "RevenueCat, State of Subscription Apps 2026",
+     "url": "https://www.revenuecat.com/state-of-subscription-apps/",
+     "read": "2026-12-27",
+     "basis": "measured"
+    }
+   ],
+   "alike": [
+    {
+     "value": 27,
+     "unit": "percent of apps that reach 1,000 dollars in a month which also reach 10,000, within two years",
+     "year": 2026,
+     "how": "4.6 / 17.3; against 4.6 for all apps in the data",
+     "source": "RevenueCat, State of Subscription Apps 2026",
+     "url": "https://www.revenuecat.com/state-of-subscription-apps/",
+     "read": "2026-12-27",
+     "basis": "derived",
+     "note": "added by the second reader"
+    },
+    {
+     "value": 59,
+     "unit": "percent of apps that reach 1,000 dollars in a month which also reach 2,500 (60 of those reach 5,000)",
+     "year": 2024,
+     "how": "same firm, two reports earlier",
+     "source": "RevenueCat, State of Subscription Apps 2024",
+     "url": "https://www.revenuecat.com/state-of-subscription-apps-2024/",
+     "read": "2026-12-27",
+     "basis": "measured",
+     "note": "added by the second reader"
+    }
+   ],
+   "weak": "App data cover apps that use one billing tool and already have some income; how many never earn a cent is not told. No count over time of open source projects that asked for money and got none. Totals of Open Collective and Tidelift not found. Nothing on a first app against a second: the numbers under 'alike' follow the same app.",
+   "sources": [
+    {
+     "source": "Apple, App Store Small Business Program",
+     "url": "https://developer.apple.com/app-store/small-business-program/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Apple, App Store Transparency Report 2024",
+     "url": "https://www.apple.com/legal/more-resources/docs/2024-App-Store-Transparency-Report.pdf",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "GitHub Docs, about GitHub Sponsors",
+     "url": "https://docs.github.com/en/sponsors/getting-started-with-github-sponsors/about-github-sponsors",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Open Collective pricing",
+     "url": "https://opencollective.com/pricing",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "RevenueCat, State of Subscription Apps 2024",
+     "url": "https://www.revenuecat.com/state-of-subscription-apps-2024/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "RevenueCat, State of Subscription Apps 2025",
+     "url": "https://www.revenuecat.com/state-of-subscription-apps-2025/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "RevenueCat, State of Subscription Apps 2026",
+     "url": "https://www.revenuecat.com/state-of-subscription-apps/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Shimada and others, GitHub Sponsors (ICSE 2022)",
+     "url": "https://arxiv.org/pdf/2202.05751",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Tidelift / Sonar, 2024 maintainer impact report",
+     "url": "https://www.sonarsource.com/the-2024-tidelift-maintainer-impact-report.pdf",
+     "read": "2026-12-27"
+    }
+   ]
+  }
+ ],
+ "thin": [
+  "Second reader, 2026-12-27: opened all 43 sources of the first reader as raw text and compared all 117 numbers. Most values stood; the faults were mostly in who was counted. Mended and new rows carry a note.",
+  "The 72 rows marked 'added by the second reader' were checked against their sources by that reader only. Nobody else has opened them yet.",
+  "Could not be opened: Wall Street Journal and Axios (closed), Kickstarter's own fee and statistics pages (its help page was read instead), Business Wire's copy of the Kajabi release. Gamalytic's report on 2026 was read only through In The Indie.",
+  "Narrow circles against broad ones: counted only by followers at the start (Kajabi) and by price (RevenueCat), both mere going together. Nobody counted how narrow the subject is.",
+  "Those who never sell: no platform for courses prints them. Kajabi leaves them out and says so. RevenueCat leaves out apps without income.",
+  "What independent films were sold for: not found.",
+  "Substack writers and live workshops: no count of how many tried and how far they got.",
+  "Months to first money: counted for courses (Kajabi) and apps (RevenueCat), only among those who got there; for audiences only asked in surveys; for films only from the first payment on.",
+  "A first course against a second, and a first app against a second: nobody has counted.",
+  "YouTube counts come from a vendor's index; Twitch's money is from the leak of 2021, most of it for nine months; games revenue is an outside model; the UK author survey was answered by under 5 in 100 of those asked.",
+  "Trials with chance: two, both on works (Salganik 2006, van de Rijt 2014). For teaching, audiences and tools everything under 'raises' is mere going together.",
+  "The Census Bureau's count of firms without staff (NAICS 7115) is a file of 20 MB and was not taken. The tax office's table was read instead; it mixes artists, writers and athletes."
+ ]
+}

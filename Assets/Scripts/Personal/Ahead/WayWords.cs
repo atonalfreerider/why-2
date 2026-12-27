@@ -33,6 +33,7 @@ namespace Why.Personal
         int labelHover = -1, writtenDate = -1, writtenWay = -1, seenCamera = -1;
         bool wordsDirty = true;
         Vector2 dateBox, countBox;
+        float aside;
 
         void BuildWords()
         {
@@ -302,7 +303,7 @@ namespace Why.Personal
             dateWord.alpha = alpha;
             countWord.alpha = alpha;
             Vector2 size = ((RectTransform)canvas.transform).rect.size;
-            Vector2 p = LifeBits.OnCanvas(cam, canvas, new Vector3(Mathf.Max(FlockX, map.X(map.Upright ? 0 : 1.6f)), BeamHigh, 0));
+            Vector2 p = LifeBits.OnCanvas(cam, canvas, new Vector3(Mathf.Max(LightX, map.X(map.Upright ? 0 : 1.6f)), BeamHigh, 0));
             Vector2 a = dateBox, b = countBox;
             float half = Mathf.Max(a.x, b.x) * 0.5f, highestUp = size.y - (map.Upright ? 150 : 70);
             // where one of the hundred climbs to the top of the screen, the words stand aside to the left of them all
@@ -316,6 +317,21 @@ namespace Why.Personal
                 Vector2 t = LifeBits.OnCanvas(cam, canvas, TrunkAt(brow, RoadAt(chosen, 0), i / 40f));
                 if (t.y > p.y - 24 && t.y < p.y + a.y + b.y + 24) p.x = Mathf.Max(p.x, t.x + half + 22);
             }
+
+            // no line of height runs through them: they stand just over the one that would, or under it where there is no room
+            float tall = a.y + b.y - 2, wanted = 0;
+            for (int i = 0; i < heights.Length; i++)
+            {
+                float up = map.Y(book.heights[i].money);
+                Vector2 from = LifeBits.OnCanvas(cam, canvas, new Vector3(map.X0, up, 0)), to = LifeBits.OnCanvas(cam, canvas, new Vector3(map.X1, up, 0));
+                float line = Mathf.LerpUnclamped(from.y, to.y, (p.x - from.x) / Mathf.Max(1, to.x - from.x));
+                if (line < p.y - 3 || line > p.y + tall + 3) continue;
+                wanted = (line + 5 + tall < size.y - (map.Upright ? 120 : 14) ? line + 5 : line - tall - 5) - p.y;
+                break;
+            }
+
+            aside = Mathf.Lerp(aside, wanted, 1 - Mathf.Exp(-9 * GraphTime.Delta));
+            p.y += aside;
 
             LifeBits.Put(countWord, new Vector2(0.5f, 0), p, b);
             LifeBits.Put(dateWord, new Vector2(0.5f, 0), p + new Vector2(0, b.y - 2), a);

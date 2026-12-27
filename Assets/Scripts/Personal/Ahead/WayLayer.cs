@@ -543,7 +543,7 @@ namespace Why.Personal
 
         bool OnLight(Camera cam, Vector2 screen)
         {
-            Vector3 low = cam.WorldToScreenPoint(new Vector3(FlockX, BeamLow, 0)), high = cam.WorldToScreenPoint(new Vector3(FlockX, BeamHigh, 0));
+            Vector3 low = cam.WorldToScreenPoint(new Vector3(LightX, BeamLow, 0)), high = cam.WorldToScreenPoint(new Vector3(LightX, BeamHigh, 0));
             float x = Mathf.Lerp(low.x, high.x, Mathf.InverseLerp(low.y, high.y, screen.y));
             return Mathf.Abs(screen.x - x) < 22 * LabelSystem.UiScale && screen.y > low.y && screen.y < high.y + 60 * LabelSystem.UiScale;
         }

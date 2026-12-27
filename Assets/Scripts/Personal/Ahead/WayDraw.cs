@@ -19,8 +19,8 @@ namespace Why.Personal
 
         float BeamHigh => highest + 1.8f;
 
-        /// <summary>Where the light stands: in the middle of the hundred, who trail a little behind the date.</summary>
-        float FlockX => map.X(date) - 3.4f * Mathf.Min(1, date);
+        /// <summary>Where the light stands: at the date it tells. The hundred follow it.</summary>
+        float LightX => map.X(date);
 
         static double Middle(AheadBook.Way way, float date)
         {
@@ -230,15 +230,16 @@ namespace Why.Personal
 
                 AheadBook.Life life = way.lives[i];
                 float c1 = LifeBits.Chance(i, 1), c2 = LifeBits.Chance(i, 2), c3 = LifeBits.Chance(i, 3), c4 = LifeBits.Chance(i, 4), c5 = LifeBits.Chance(i, 5);
-                // a little beside and before the others, so that each can be seen
-                float day = Mathf.Clamp(date + (c1 - 0.5f) * 0.42f * together, 0, end);
+                // each a little behind the light, none by more than one step of time, and with the money of that very day: no one stands
+                // where the money was another
+                float day = Mathf.Clamp(date - c1 * together, 0, end);
                 int a = Mathf.Min((int)day, life.m.Length - 1), b = Mathf.Min(a + 1, life.m.Length - 1);
                 float money = Mathf.Lerp(life.m[a], life.m[b], day - a);
-                // before they have gone anywhere they are a cloud before the brow; on the way each trails a little behind the light
+                // before they have gone anywhere they are a cloud before the brow
                 float setOut = Mathf.Min(1, date);
                 float y = map.Y(money) + (c3 - 0.5f) * Mathf.Lerp(3.6f, 1.1f, setOut) + 0.16f * Mathf.Sin(time * (0.5f + c4) + 6.283f * c1);
-                // at the end the last of them stop short of the roads' ends, where the names begin
-                float x = map.X(day) + Mathf.Lerp((c2 - 0.15f) * 3.6f, (c2 - 1.34f) * 5.2f, setOut) + 0.14f * Mathf.Sin(time * (0.4f + 0.5f * c5) + 6.283f * c2);
+                // a hair's breadth of play, to the left alone: at the end the names begin to the right of the light
+                float x = map.X(day) + Mathf.Lerp((c2 - 0.15f) * 3.6f, (c2 - 1.1f) * 0.9f, setOut) + 0.14f * Mathf.Sin(time * (0.4f + 0.5f * c5) + 6.283f * c2);
                 // in front of their road, never inside it
                 float z = depth[chosen] * map.Fan(day) - map.Half(Share(way, day)) - 0.3f - 2.4f * c5;
                 Vector3 p = map.Back(new Vector3(x, y, 0), z);
@@ -249,7 +250,8 @@ namespace Why.Personal
                 float away = going ? LifeBits.Smooth(gone * 1.6f - c2 * 0.6f) : 0;
                 p += new Vector3((c1 - 0.5f) * 1.6f, (c3 - 0.3f) * 1.8f, 0) * away;
 
-                bool paying = life.Feet(Mathf.Clamp(Mathf.RoundToInt(day), 0, end));
+                // bright or dark as at the date the light tells, like the count above it
+                bool paying = life.Feet(Mathf.Clamp(Mathf.RoundToInt(date), 0, end));
                 pays[i] = Mathf.MoveTowards(pays[i], paying ? 1 : 0, dt * 3);
                 float size = (0.78f + 0.2f * c3) * Mathf.Lerp(0.86f, 1, pays[i]) * Mathf.Min(1, out_ * 3) * (1 - away);
                 if (map.Upright) size *= 1.05f;
@@ -265,7 +267,7 @@ namespace Why.Personal
             shardsR.SetPropertyBlock(block);
 
             Transform light = beamR.transform;
-            light.localPosition = new Vector3(FlockX, BeamLow, 0);
+            light.localPosition = new Vector3(LightX, BeamLow, 0);
             light.localScale = new Vector3(1, Mathf.Max(1, BeamHigh - BeamLow), 1);
         }
     }

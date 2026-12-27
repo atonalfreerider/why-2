@@ -52,7 +52,7 @@ namespace Why.Personal
         bool loaded, dragging;
         int layout = -1, written = -1, seenCamera = -1;
         LifePicture shown = (LifePicture)(-1);
-        float from, to, lineY, knobAt = -1, underlineX, underlineWide;
+        float from, to, middle, lineY, knobAt = -1, underlineX, underlineWide;
         readonly float[] taken = new float[32];
         string[] dates;
 
@@ -193,7 +193,20 @@ namespace Why.Personal
             if (view?.Dates == null || to <= from) return;
             dragging = true;
             float x = screen.x / Mathf.Max(1e-4f, canvas.scaleFactor);
-            view.Hold(Mathf.Clamp01((x - from) / (to - from)) * (view.Dates.Length - 1));
+            view.Hold(DateAt(x));
+        }
+
+        /// <summary>The date that stands at a place of the line; between two marks while it is pulled.</summary>
+        float DateAt(float x)
+        {
+            int n = dates == null ? 0 : Mathf.Min(dates.Length, ticks.Length);
+            for (int i = 0; i + 1 < n; i++)
+            {
+                float p = ticks[i].rectTransform.anchoredPosition.x, q = ticks[i + 1].rectTransform.anchoredPosition.x;
+                if (x < q) return i + Mathf.Clamp01((x - p) / Mathf.Max(1, q - p));
+            }
+
+            return Mathf.Max(0, n - 1);
         }
 
         void Dropped()
@@ -201,13 +214,13 @@ namespace Why.Personal
             dragging = false;
             ILifeView view = LifeDesk.Now;
             // let go of, it rests on the nearest date
-            if (view?.Dates != null) view.Hold(Mathf.Round(Under(view)));
+            if (view?.Dates != null) view.Hold(Mathf.Round(Under()));
         }
 
-        float Under(ILifeView view)
+        float Under()
         {
             float x = (PointerInput.Available ? PointerInput.Position.x : 0) / Mathf.Max(1e-4f, canvas.scaleFactor);
-            return Mathf.Clamp01((x - from) / Mathf.Max(1, to - from)) * (view.Dates.Length - 1);
+            return DateAt(x);
         }
 
         // ------------------------------------------------------------------ what stands there
@@ -386,6 +399,7 @@ namespace Why.Personal
             int n = Mathf.Min(dates.Length, ticks.Length);
             float a = size.x * 0.28f, b = size.x * 0.72f;
             bool upright = ScreenLayout.IsPortrait;
+            ILifeLine under = null;
             if (upright)
             {
                 a = 34;
@@ -399,19 +413,31 @@ namespace Why.Personal
                 {
                     a = Mathf.Max(x0, HudKit.Margin + 200);
                     b = Mathf.Min(x1, size.x - HudKit.Margin - 40);
+                    if (a == x0 && b == x1) under = own;
                 }
+            }
+
+            // every date under its own place in the picture, which the eye sees at a slant; evenly spaced where the ends had to give way
+            float Place(float day)
+            {
+                int k = Mathf.Clamp((int)day, 0, Mathf.Max(0, n - 2));
+                if (under == null) return Mathf.Lerp(a, b, n > 1 ? day / (n - 1) : 0);
+                float scale = Mathf.Max(1e-4f, canvas.scaleFactor);
+                return Mathf.Lerp(under.DateX(root.Rig.Cam, k), under.DateX(root.Rig.Cam, Mathf.Min(k + 1, n - 1)), day - k) / scale;
             }
 
             // the knob follows the date; where the date leaps (the walk begins anew) it glides back instead
             if (knobAt < 0 || dragging || Mathf.Abs(view.At - knobShown) < 0.3f) knobShown = view.At;
             else knobShown = Mathf.MoveTowards(knobShown, view.At, GraphTime.Delta * 14);
             float at = knobShown;
-            bool laid = Mathf.Abs(a - from) < 0.5f && Mathf.Abs(b - to) < 0.5f;
+            float half = Place((n - 1) / 2);
+            bool laid = Mathf.Abs(a - from) < 0.5f && Mathf.Abs(b - to) < 0.5f && Mathf.Abs(half - middle) < 0.5f;
             if (laid && Mathf.Abs(at - knobAt) < 0.001f) return;
             if (!laid)
             {
                 from = a;
                 to = b;
+                middle = half;
                 line.anchoredPosition = new Vector2(a, lineY);
                 line.sizeDelta = new Vector2(b - a, 2);
                 grab.pivot = new Vector2(0, 0.5f);
@@ -421,7 +447,7 @@ namespace Why.Personal
                 int count = 0;
                 for (int i = 0; i < n; i++)
                 {
-                    ticks[i].rectTransform.anchoredPosition = new Vector2(Mathf.Lerp(a, b, (float)i / (n - 1)), lineY);
+                    ticks[i].rectTransform.anchoredPosition = new Vector2(Place(i), lineY);
                     dateWords[i].text = dates[i];
                     dateWords[i].enabled = false;
                 }
@@ -432,7 +458,7 @@ namespace Why.Personal
                     {
                         bool mine = pass == 0 ? i == 0 || i == n - 1 : pass == 1 ? i % 2 == 0 : true;
                         if (!mine || dateWords[i].enabled) continue;
-                        float x = Mathf.Lerp(a, b, (float)i / (n - 1));
+                        float x = Place(i);
                         Vector2 box = HudKit.Measure(dateWords[i], dates[i]);
                         float centre = Mathf.Clamp(x, box.x * 0.5f + 8, size.x - box.x * 0.5f - 8);
                         float left = centre - box.x * 0.5f, right = centre + box.x * 0.5f;
@@ -451,7 +477,7 @@ namespace Why.Personal
             }
 
             knobAt = at;
-            float x2 = Mathf.Lerp(a, b, n > 1 ? at / (n - 1) : 0);
+            float x2 = Place(at);
             knob.anchoredPosition = new Vector2(x2, lineY);
             lived.anchoredPosition = new Vector2(a, lineY);
             lived.sizeDelta = new Vector2(x2 - a, 3);

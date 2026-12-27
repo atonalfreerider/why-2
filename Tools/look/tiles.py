@@ -5,10 +5,11 @@
     python3 Tools/look/tiles.py --player ... --try DIR                      into DIR, to look at them first
 
 The lists are lists/tiles.txt and, for the scene "Your life", lists/tiles-life.txt: that one shows the made-up person, since a run
-that takes pictures never opens anybody's own file. "futures" is laid together from two: what stands today, and what of it may
-stand in ten years. "economy", the first drawing, keeps the picture it has. A new picture needs a new build before it is seen.
+that takes pictures never opens anybody's own file. "economy", the first drawing, keeps the picture it has. A new picture needs
+a new build before it is seen.
 """
 import argparse
+import concurrent.futures
 import pathlib
 import subprocess
 import sys
@@ -38,19 +39,15 @@ def main():
     to.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="tiles-", dir=pathlib.Path.home() / ".cache") as tmp:
         tmp = pathlib.Path(tmp)
-        shots = {}
+        shots, runs = {}, []
         if not only or only - {"life-story"}:
-            shots.update(shoot("tiles.txt", args.player, tmp / "why"))
+            runs.append(("tiles.txt", args.player, tmp / "why"))
         if not only or "life-story" in only:
-            shots.update(shoot("tiles-life.txt", args.player, tmp / "life", "--scene", "personal"))
+            runs.append(("tiles-life.txt", args.player, tmp / "life", "--scene", "personal"))
+        with concurrent.futures.ThreadPoolExecutor() as pool:  # both lists at the same time
+            for taken in pool.map(lambda r: shoot(*r), runs):
+                shots.update(taken)
         pictures = {n: Image.open(p).convert("RGB") for n, p in shots.items() if n[0] != "z"}
-        now, then = pictures.pop("futures-1", None), pictures.pop("futures-2", None)
-        if now and then:
-            w, h = now.size
-            both = Image.new("RGB", (w, h))
-            both.paste(now.crop((w // 4, 0, w * 3 // 4, h)), (0, 0))
-            both.paste(then.crop((w // 4, 0, w * 3 // 4, h)), (w // 2, 0))
-            pictures["futures"] = both
         made = []
         for name, picture in sorted(pictures.items()):
             if only and name not in only:
@@ -59,7 +56,6 @@ def main():
             made.append(name)
     print(len(made), "pictures in", to, ":", ", ".join(made))
     asked = {l.split()[0] for f in ("tiles.txt", "tiles-life.txt") for l in (HERE / "lists" / f).read_text().splitlines() if l.strip() and l[0] not in "@#z"}
-    asked = {"futures" if a.startswith("futures-") else a for a in asked}
     missing = sorted((only or asked) - set(made))
     if missing:
         print("NOT TAKEN:", ", ".join(missing))

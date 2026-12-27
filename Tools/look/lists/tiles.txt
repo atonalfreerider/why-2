@@ -14,7 +14,8 @@ where view=frontier bare=1 wait=2.5
 money view=frontier lens=money bare=1 wait=3
 power view=frontier lens=power bare=1 wait=2.5
 seen view=frontier lens=attention bare=1 wait=3
-me view=frontier lens=people you=USA,35,40000,800 ahead=10 way=build bare=1 wait=5
+z2 view=frontier lens=people you=USA,35,40000,800 ahead=10 way=build bare=1 wait=4
+me closer=1 bare=1 wait=7
 
 @1024x576
 z0 view=frontier bare=1 wait=1
@@ -23,8 +24,7 @@ moats moat=tsmc bare=1 wait=9
 laws moat=none law=erode bare=1 lawtime=.75 wait=6
 pushes law=none push=ai-work pushtime=4 bare=1 wait=6
 person push=none person=hospital-nurse bare=1 wait=7
-futures-1 person=none node=nvidia bare=1 wait=7
-futures-2 fate=10 bare=1 wait=8
+futures person=none node=nvidia fate=10 bare=1 wait=9
 
 @1024x576
 z1 view=frontier bare=1 wait=1

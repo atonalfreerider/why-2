@@ -18,6 +18,16 @@ namespace Why.Laws
         /// <summary>The same for letters on a dark ground: a little lighter, so that red and blue can be read.</summary>
         public static Color Ink(GraphLevel level) => Color.Lerp(GraphStyle.Level(level), Color.white, level == GraphLevel.Life ? 0.12f : 0.34f);
 
+        /// <summary>
+        /// The book's raised and lowered figures, larger than the font's own: at the size of small text its superscript was too small
+        /// for the minus of an exponent to show at all.
+        /// </summary>
+        public static string Rich(string s) => s == null || s.IndexOf('<') < 0 ? s : s.Replace("<sup>", "<voffset=0.38em><size=74%>")
+            .Replace("<sub>", "<voffset=-0.16em><size=74%>").Replace("</sup>", "</size></voffset>").Replace("</sub>", "</size></voffset>");
+
+        /// <summary>The same words without their raising, for where tags are not read.</summary>
+        public static string Plain(string s) => s == null || s.IndexOf('<') < 0 ? s : s.Replace("<sup>", "").Replace("<sub>", "").Replace("</sup>", "").Replace("</sub>", "");
+
         /// <summary>Steel: frames, axes and what is a state.</summary>
         public static readonly Color Steel = new Color(0.46f, 0.54f, 0.66f);
 

@@ -31,8 +31,7 @@ def cases_that_fit():
 @curve("hamilton")
 def how_much_good():
     return dict(x="kinship between helper and helped", xunit="r", y="young the helped must gain for each young lost", yunit="b/c", logy=True,
-                line=[(r, 1 / r) for r in linspace(0.03, 1.0, 40)],
-                points=[(0.5, 2.0), (0.25, 4.0), (0.125, 8.0)], source="the rule itself at full siblings, half siblings and first cousins")
+                line=[(r, 1 / r) for r in linspace(0.03, 1.0, 40)])   # no points: nothing of it was measured
 
 
 # --- haplodiploid ---------------------------------------------------------------------------------------------------------------

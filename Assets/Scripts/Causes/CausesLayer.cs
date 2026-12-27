@@ -125,6 +125,9 @@ namespace Why.Causes
             public Vector3 Low;
             public Vector2 LowAt;
 
+            /// <summary>Its way over the screen as it was last drawn, from cause to effect: what stands beside it keeps off it.</summary>
+            public readonly List<Vector2> Way = new List<Vector2>(MaxSegments + 1);
+
             /// <summary>The law of the book that carries it, once sought.</summary>
             public Law Law;
             public bool Sought;
@@ -511,8 +514,10 @@ namespace Why.Causes
             foreach (CauseLink l in Walked) Light(l, unrolled ? 0.9f : back ? 0.3f : 1.3f, unrolled ? 2.2f : back ? 1.7f : 2.8f, 0, back ? 0.35f : 1);
             if (touched != null)
             {
-                foreach (CauseLink l in touched.Causes) Light(l, pointed == null || pointed == l ? LitAlpha : 0.4f, pointed == l ? 3f : 2.2f, 1);
-                foreach (CauseLink l in touched.Effects) Light(l, pointed == null || pointed == l ? LitAlpha : 0.4f, pointed == l ? 3f : 2.2f, 2);
+                // while the card of a law stands, the link it is at work on stands out as under the pointer
+                CauseLink stress = pointed ?? Carrier(touched, LawDesk.Shown);
+                foreach (CauseLink l in touched.Causes) Light(l, stress == null || stress == l ? LitAlpha : 0.4f, stress == l ? 3f : 2.2f, 1);
+                foreach (CauseLink l in touched.Effects) Light(l, stress == null || stress == l ? LitAlpha : 0.4f, stress == l ? 3f : 2.2f, 2);
                 dots[touched.Index].Want = 1;
                 dots[touched.Index].WantSize = 5.2f;
             }
@@ -526,6 +531,16 @@ namespace Why.Causes
                     if (!Carries(arc, lit)) continue;
                     arc.Want = LitAlpha;
                     arc.WantWidth = 3f;
+                }
+
+                // and the arcs beside the chain that carry it: many a law works only there
+                LawBook book = LawDesk.Book;
+                foreach (TurningPoint p in Web.Points)
+                {
+                    foreach (CauseLink l in p.Causes)
+                    {
+                        if (book != null && book.Between(l.From.Id, l.To.Id) == lit && (dots[l.From.Index].InView || dots[l.To.Index].InView)) Light(l, LitAlpha, 3f, 0);
+                    }
                 }
             }
 
@@ -807,6 +822,7 @@ namespace Why.Causes
             bool crossing = arc.From.Level != arc.To.Level;
             WarpState warp = GraphWarp.Current;
             int start = v;
+            arc.Way.Clear();
             float along = 0;
             Vector2 last = s0;
             Vector3 before = p0, here = p0;
@@ -815,6 +831,7 @@ namespace Why.Causes
                 float k = i / (float)n;
                 Vector3 after = i < n ? Bezier(p0, p1, p2, p3, (i + 1) / (float)n) : p3;
                 Screen(m, here, w, h, out Vector2 at);
+                arc.Way.Add(at);
                 along += (at - last).magnitude;
                 last = at;
                 float fade = 1;

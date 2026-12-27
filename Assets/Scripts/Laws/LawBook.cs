@@ -35,6 +35,9 @@ namespace Why.Laws
 
         /// <summary>Its numbers were fitted to the same measurements it is checked against.</summary>
         public bool fitted;
+
+        /// <summary>Right on it, or within a tenth of what was measured.</summary>
+        public bool near;
     }
 
     /// <summary>The law drawn: a line and what was measured, both in 0..1 from the left and from the bottom; the ends of both axes as text.</summary>
@@ -92,6 +95,9 @@ namespace Why.Laws
 
         /// <summary>When it began to rule: years after the Big Bang (matter), or years before 2026; one of the two is there.</summary>
         public double? from, ago;
+
+        /// <summary>For a law that fell, the one line that says why.</summary>
+        public string fell = "";
 
         /// <summary>It rules to this day.</summary>
         public bool still = true;

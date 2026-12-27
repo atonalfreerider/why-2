@@ -425,8 +425,11 @@ def check_of(i, entry):
     cut, put = QUESTIONS.get(i, ("", ""))
     if cut and cut not in c["question"]:
         sys.exit(f"{i}: its question has changed: see QUESTIONS")
+    words = miss(i, p, m, scale, unit)
+    # right on it, or within a tenth of what was measured: told from the two numbers, as the words may count in points
+    near = words.startswith("right on it") or bool(p and m and p * m > 0 and abs(p - m) <= 0.1 * abs(m))
     return dict(question=screen(c["question"].replace(cut, put) if cut else c["question"]), said=said, measured=measured, error=error, unit=screen(unit), basis=c["basis"], fitted=bool(c["fitted"]),
-                miss=miss(i, p, m, scale, unit), source=screen(c["source"], lowered=False), url=c.get("url", ""))
+                miss=words, near=near, source=screen(c["source"], lowered=False), url=c.get("url", ""))
 
 
 # ------------------------------------------------------------------------------------------------ curves
@@ -589,6 +592,10 @@ def build():
             law.update(still=bool(x["still"]), check=check_of(i, x), curve=curve_of(i), kin=kin, formula=rect(i))
             if i in clocks:
                 law["clocks"] = clocks.pop(i)
+            if x["grade"] == "fell":
+                if i not in shown.FELL:
+                    sys.exit(f"{i} fell: say why in one line in shown.FELL")
+                law["fell"] = shown.FELL[i]
             laws.append(law)
 
     if clocks:

@@ -39,6 +39,14 @@ namespace Why.UI
         /// <summary>A land is reached a little before it fills the picture, be it as wide as India.</summary>
         const float LandFrom = 1.12f;
 
+        const string Soldiery = "The lights on the wall are soldiers.";
+
+        /// <summary>
+        /// So far down the shade behind the words reaches on a screen held upright; over the map further, for there the clock's strands
+        /// run under the sentence. Elsewhere the deeper shade would dim what stands at the top, as the tree's ring.
+        /// </summary>
+        const float PortraitShade = 236, MapShade = 380;
+
         static readonly string[] Jumps = { "USA", "EU27", "CHN", "IND", "AFR" };
 
         /// <summary>A word in the colour it is about: the wealth that spikes.</summary>
@@ -63,7 +71,7 @@ namespace Why.UI
             },
             {
                 "Walls are as high as what each state spends per person. Moving lights are goods.",
-                "Gates open wide where people vote.\nThe lights on the wall are soldiers.",
+                "Gates open wide where people vote.\n" + Soldiery,
                 "Everyone here lives behind their state's wall, and pays for it.",
                 "Everyone here lives behind their state's wall, and pays for it.",
                 "Everyone here lives behind their state's wall, and pays for it."
@@ -267,7 +275,7 @@ namespace Why.UI
             float top = portrait ? m + safeTop + 76 : m - 4; // and on a phone the ways to see take the second row
             width = portrait ? size.x - 2 * m : Width;
             HudKit.PlaceTopLeft(head, m, top, new Vector2(width, 10));
-            shade.rectTransform.Place(new Vector2(0, 1), new Vector2(0, 1), Vector2.zero, portrait ? new Vector2(size.x * 1.5f, 236) : new Vector2(900, 330));
+            shade.rectTransform.Place(new Vector2(0, 1), new Vector2(0, 1), Vector2.zero, portrait ? new Vector2(size.x * 1.5f, PortraitShade) : new Vector2(900, 330));
             float bottom = portrait ? safeBottom + 148 : size.x < 1640 ? 142 : HudKit.Margin;
             across = size.x - 2 * m;
             over = !portrait && bottom > HudKit.Margin;
@@ -325,6 +333,9 @@ namespace Why.UI
             footFade.Show(!(portrait && (cardOpen || FrontierState.Placing || ChainScene.Now == Scene.Push || FrontierMode.Now == Mode.Next && NextState.Away)));
             footFade.Tick(dt);
             shade.enabled = !(FrontierMode.Now == Mode.Next && NextState.Away); // nothing lies under the words there, and the top lane runs through the corner
+            float deep = FrontierMode.Now == Mode.Where ? MapShade : PortraitShade;
+            Vector2 cover = shade.rectTransform.sizeDelta;
+            if (portrait && cover.y != deep) shade.rectTransform.sizeDelta = new Vector2(cover.x, deep);
             back.Tick(dt);
             sentence.Tick(dt);
             foreach (FrontierWord c in crumbs) c.Tick(dt);
@@ -403,6 +414,8 @@ namespace Why.UI
 
             // the two rivers run from whoever is picked
             if (FrontierState.Lens == Lens.Money && Reach == Reach.Person && !someone && !oneself) return Whose;
+            // how the gates stand is counted near today only: in other years they fade away, and what is said of them with them
+            if (FrontierState.Lens == Lens.Power && Reach == Reach.Land && FrontierRoot.Known < 0.5f) return Soldiery;
             return Sentences[(int)FrontierState.Lens, (int)Reach];
         }
 
@@ -661,8 +674,12 @@ namespace Why.UI
 
         const int Soldiers = 1000; // no level of people
 
-        /// <summary>The lands lie as they do by power or by arms, and are near enough: only then do walls, soldiers and goods stand between them.</summary>
-        static bool Walled => (FrontierRoot.Measure == Measure.Power || FrontierRoot.Measure == Measure.Fight) && FrontierRoot.Between > 0.5f;
+        /// <summary>
+        /// The lands lie as they do by power or by arms, and are near enough: only then do walls, soldiers and goods stand between them.
+        /// What has not happened yet has none, nor has the flat land of true height (FrontierPowerLayer): then the key says nothing of them.
+        /// </summary>
+        static bool Walled => (FrontierRoot.Measure == Measure.Power || FrontierRoot.Measure == Measure.Fight) && FrontierRoot.Between > 0.5f &&
+                              FrontierRoot.Firm * (1 - FrontierRoot.True) > 0.5f;
 
         void Light()
         {

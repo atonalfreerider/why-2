@@ -116,15 +116,16 @@ namespace Why.UI
                 Clock("life", "Life", "Who grew out of whom?"), Clock("hominins", "Hominins", "Which ape became us?"), Clock("prehistory", "Peoples", "How did we fill the Earth?"),
                 Clock("civilizations", "Civilizations", "Who held power, from west to east?"), Clock("smv", "Lives of women and men", "Who was sought after, and when?", "Women and men"),
                 Clock("footprint", "Human footprint", "What do we take from life and matter?"));
-            Add("Why it is as it is", Tree("why", "The Tree", "What stands on what, and who is paid?", Subject.People), Tree("moats", "Moats", "Who is hard to push out?", Subject.Power),
+            Add("Why it is as it is", Clock("rules", "The rules", "What has held since the first moment?"), Tree("why", "The Tree", "What stands on what, and who is paid?", Subject.People), Tree("moats", "Moats", "Who is hard to push out?", Subject.Power),
                 Told("laws", "The laws", "What holds in every trade?", "law", "erode", () => ChainScene.Now == ChainShow.Law), Told("pushes", "The shifting field", "What pushes it right now?", "push", "ai-work", () => ChainScene.Now == ChainShow.Push),
-                Told("person", "One person", "What stays in one pair of hands?", "person", "hospital-nurse", () => ChainRoot.Back > 0));
-            Add("What could come", Present("next", "What next", "What would we have predicted, and what happened?", Mode.Next, null), Tree("futures", "Futures", "Who may be gone in ten years?", Subject.Future),
-                Present("me", "Your ways up", "Where could you stand in ten years?", Mode.Where, Subject.People, () => FrontierState.Placing = true));
-            groups[groups.Count - 1].Beside = true;
+                Told("person", "One person", "What stays in one mind?", "person", "hospital-nurse", () => ChainRoot.Back > 0));
+            Add("What could come", Next("next", "Next year", "What would we have foreseen, and what came?", NextPicture.Year), Next("clocks", "Old clocks", "Which law saw it coming, and why?", NextPicture.Clocks),
+                Next("stays", "Who stays", "Who will still be there in 2030?", NextPicture.Stays), Tree("futures", "Futures", "Who may be gone in ten years?", Subject.Future),
+                Present("me", "Your ways up", "Where could you stand in ten years?", Mode.Where, Subject.People, () => FrontierState.Placing = true),
+                Scene("life-story", "Your life", "Where do your next five years lead?", GraphScene.Personal));
             Add("Where everyone stands", Present("where", "The lands", "Who stands where, and how high?", Mode.Where, Subject.People), Present("money", "The two rivers", "Where does each dollar go?", Mode.Where, Subject.Money),
                 Present("power", "Power", "Which land leads, and by what?", Mode.Where, Subject.Power), Present("seen", "Being seen", "Who is watched, and by how many?", Mode.Where, Subject.Attention));
-            Add("Earlier drawings", Scene("economy", "The American economy", "The first drawing: 22 views of one country", GraphScene.Economy), Scene("life-story", "Your life", "Your own years, kept on this machine", GraphScene.Personal));
+            Add("An earlier drawing", Scene("economy", "The American economy", "The first drawing: 22 views of one country", GraphScene.Economy));
             groups[groups.Count - 1].Beside = true;
         }
 
@@ -156,6 +157,23 @@ namespace Why.UI
                 then?.Invoke();
             }
         };
+
+        /// <summary>One of the pictures under "What next" that are no river.</summary>
+        View Next(string id, string name, string asks, NextPicture which)
+        {
+            View v = Present(id, name, asks, Mode.Next, null);
+            Action go = v.Go;
+            v.There = () => FrontierMode.Has(Mode.Next) && NextPictures.Of(which) != null;
+            v.Here = () => Hud.FrontierShown && FrontierMode.Now == Mode.Next && NextState.Picture == which;
+            v.Go = () =>
+            {
+                bool here = FrontierRoot.Here;
+                go();
+                then = () => NextState.OpenPicture(which);
+                if (here) Then();
+            };
+            return v;
+        }
 
         /// <summary>The tree as it is today, with one of its questions asked.</summary>
         View Tree(string id, string name, string asks, Subject lens)

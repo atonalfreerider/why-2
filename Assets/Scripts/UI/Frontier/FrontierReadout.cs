@@ -307,9 +307,9 @@ namespace Why.UI
             pathFade.Tick(dt);
             // on a phone a card, or the panel for placing, lies over them
             // (the next year has no keys: an empty block would still take a name's place on a phone)
-            footFade.Show(!(portrait && (cardOpen || FrontierState.Placing || ChainScene.Now == Scene.Push || FrontierMode.Now == Mode.Next && NextState.Yearly)));
+            footFade.Show(!(portrait && (cardOpen || FrontierState.Placing || ChainScene.Now == Scene.Push || FrontierMode.Now == Mode.Next && NextState.Away)));
             footFade.Tick(dt);
-            shade.enabled = !(FrontierMode.Now == Mode.Next && NextState.Yearly); // nothing lies under the words there, and the top lane runs through the corner
+            shade.enabled = !(FrontierMode.Now == Mode.Next && NextState.Away); // nothing lies under the words there, and the top lane runs through the corner
             back.Tick(dt);
             sentence.Tick(dt);
             foreach (FrontierWord c in crumbs) c.Tick(dt);
@@ -446,7 +446,7 @@ namespace Why.UI
             Vector2 s = FrontierUi.Balanced(sentence.Text, width);
             HudKit.PlaceTopLeft(sentence.Rect, 0, y, s);
             // on a wide screen nothing stands under the next year's one line but its grey words: they come close
-            if (!(FrontierMode.Now == Mode.Next && NextState.Yearly && !portrait && !FrontierWalk.Running)) s.y = Mathf.Max(s.y, block);
+            if (!(FrontierMode.Now == Mode.Next && NextState.Away && !portrait && !FrontierWalk.Running)) s.y = Mathf.Max(s.y, block);
             y += s.y + (portrait ? 12 : 18);
             // the walk's buttons stand under its sentence, in the path's place
             FrontierWalk.RowAt = new Vector2(head.anchoredPosition.x, s.y + 14 - head.anchoredPosition.y - sentence.Rect.anchoredPosition.y);

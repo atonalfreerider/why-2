@@ -58,11 +58,11 @@ namespace Why.Frontier
 
         static void Look()
         {
-            if (NextState.Yearly)
+            if (NextState.Away)
             {
-                // the next year has its own two lines: its name, and how the test on the past came out
-                sentence = NextYear.Sentence;
-                honest = NextYear.Score;
+                // a picture that is no river has its own two lines; the next year: its name, and how the test on the past came out
+                sentence = NextPictures.Now.Sentence;
+                honest = NextPictures.Now.Score;
                 note = "";
                 said = -1;
                 return;
@@ -388,7 +388,7 @@ namespace Why.Frontier
         /// <summary>The tiers this river has, or the stop that is told, and what loose light means.</summary>
         internal static (string word, Color color, bool loose)[] Key()
         {
-            if (Covered || NextState.Yearly) return noKey;
+            if (Covered || NextState.Away) return noKey;
             NextBook.Group g = NextState.Group;
             object of = NextState.Stop != null ? NextState.Stop : g;
             if (of == keyed && key != null) return key;
@@ -414,7 +414,7 @@ namespace Why.Frontier
         /// <summary>What a road's breadth means, and, where all roads are there to be compared, what the height it ends at does.</summary>
         const string Broader = "The broader the road, the more ways go there", Higher = "Higher up: grows faster than the rest";
 
-        internal static string Light() => Covered || NextState.Yearly ? "" : NextState.Stop != null ? "Loose: what was foretold. Solid: what happened"
+        internal static string Light() => Covered || NextState.Away ? "" : NextState.Stop != null ? "Loose: what was foretold. Solid: what happened"
             : !NextState.Happened || NextState.Open ? NextState.Picked != null || NextState.Example != null ? Broader : Higher + "\n" + Broader : Surprised ? "Loose: what could have come. White: a surprise" : "Loose: what could have come. Solid: what came";
 
         static int looked = -1;

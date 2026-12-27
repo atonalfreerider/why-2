@@ -19,7 +19,7 @@ namespace Why.Frontier
     /// breathe in them. At the left a head (Heads/Head.cs), the mind in it, looks along the lanes. Every number is read from
     /// year.json (Tools/frontier/predict/year); what was worked out carries its sign.
     /// </summary>
-    public sealed partial class NextYear : GraphLayer
+    public sealed partial class NextYear : GraphLayer, INextView
     {
         public const string Path = "Data/frontier/year";
 
@@ -92,6 +92,22 @@ namespace Why.Frontier
 
         /// <summary>The tab is the one that is open.</summary>
         public static bool Open => Ready && NextState.Yearly;
+
+        bool INextView.Ready => built;
+
+        string INextView.Word => "Next year";
+
+        CameraPose INextView.Pose() => Pose();
+
+        string INextView.Sentence => Sentence;
+
+        string INextView.Score => Score;
+
+        (int first, int last) INextView.Years => Span;
+
+        int INextView.Pace => 1;
+
+        bool INextView.OwnLine => false;
 
         /// <summary>The years the year line runs over here: the roads end at one of them, the loose plate is the year after.</summary>
         public static (int first, int last) Span => now == null ? (1980, 2026) : (now.first, now.next - 1);
@@ -538,6 +554,8 @@ namespace Why.Frontier
             FrontierShots.Setting("tab", v =>
             {
                 if (v == "year") NextState.OpenYear();
+                else if (v == "stays") NextState.OpenPicture(NextPicture.Stays);
+                else if (v == "clocks") NextState.OpenPicture(NextPicture.Clocks);
                 else NextState.Choose(NextState.Chosen ?? NextState.Group);
             });
             FrontierShots.Setting("line", v =>
@@ -551,8 +569,9 @@ namespace Why.Frontier
             now = this;
             built = true;
             first = Mathf.Min(first, next - 1);
+            NextPictures.Stand(NextPicture.Year, this);
             NextState.OpenYear();
-            FrontierMode.Opening[(int)Mode.Next] = () => NextState.Yearly ? Pose() : NextStage.Opening();
+            FrontierMode.Opening[(int)Mode.Next] = () => NextState.Away ? NextPictures.Now.Pose() : NextStage.Opening();
             beamAt = Mathf.Max(0, Array.FindIndex(lines, l => l.id == file.first));
             Show(false);
         }

@@ -159,7 +159,7 @@ namespace Why.Frontier
         }
 
         /// <summary>The first view of the tab that is open.</summary>
-        static CameraPose View() => NextState.Yearly ? NextYear.Pose() : Opening();
+        static CameraPose View() => NextState.Away ? NextPictures.Now.Pose() : Opening();
 
         static void Limit(CameraRig rig, bool on)
         {

@@ -43,8 +43,16 @@ namespace Why.Frontier
         /// <summary>So many of those who try are shown.</summary>
         static int Most => ChainRoot.Upright ? 3 : 4;
 
-        /// <summary>How the camera looks down on the rings.</summary>
-        const float Pitch = 30;
+        /// <summary>How the camera looks down on the rings; and on a crown that has none, less, so that one sees into the bowl and under it.</summary>
+        const float Pitch = 30, Lower = 14;
+
+        /// <summary>The crown stands so much higher over the end of its stem than in the tree, in its own heights: its limbs are seen.</summary>
+        internal const float Lift = 0.6f;
+
+        /// <summary>The middle of the crown in the middle.</summary>
+        internal Vector3 Crown => Raised(ChainGpu.Now.At[node.Index], ChainGpu.Now.Tall[node.Index]);
+
+        static Vector3 Raised(Vector3 at, float tall) => at + Vector3.up * (Lift * tall);
 
         /// <summary>
         /// On a screen 1080 high: half the breadth of its crown; how far out the last ring may lie; and from one ring to the next at most.
@@ -141,7 +149,7 @@ namespace Why.Frontier
         internal float Middle => Mathf.Max(crowned ? ChainGpu.Now.Reach[node.Index] : 0, Bare);
 
         /// <summary>The middle of the rings; where nothing keeps others out, that of its crown.</summary>
-        internal Vector3 Centre => moat.Any ? ring.Middle : ChainGpu.Now.At[node.Index];
+        internal Vector3 Centre => moat.Any ? ring.Middle : Crown;
 
         /// <summary>Half the breadth of its own stem where no crown hides the end of it: what carries no crown is as thin as one of many.</summary>
         float Bare => Mathf.Clamp(0.9f * ChainGpu.Now.Knot[node.Index], 3.2f * unit, Mathf.Max(8 * unit, 0.25f * ChainGpu.Now.Reach[node.Index]));
@@ -340,8 +348,8 @@ namespace Why.Frontier
             float wide = rig.Cam.pixelWidth, high = rig.Cam.pixelHeight, scale = Mathf.Min(wide, high) / 1080f;
             float reach = Mathf.Max(1e-4f, ChainGpu.Now.Reach[n.Index]), row = 0.019f * b.Leaf / Mathf.Max(1e-6f, ChainTree.Whole.Leaf);
             float px = m.Any ? Across(n) / reach : Mathf.Min(1.1f * 26 / row, (tall ? 110 : 200) / reach);
-            Vector3 middle = m.Any ? Lie(n, px).Middle : b.At;
-            float outer = m.Any ? MoatRings.Outer(Lie(n, px)) * px : reach * px, over = (b.At.y + b.Tall - middle.y) * px;
+            Vector3 middle = m.Any ? Lie(n, px).Middle : Raised(b.At, b.Tall);
+            float outer = m.Any ? MoatRings.Outer(Lie(n, px)) * px : reach * px, over = (Raised(b.At, b.Tall).y + b.Tall - middle.y) * px;
             px *= scale;
             // all of it in the middle of what is free, from the front of the outermost ring to the end of the words over the crown
             float low = (Span.x - 0.5f) * high / scale, most = (Span.y - 0.5f) * high / scale, up = tall && m.Any ? 0.12f * high / scale : low;
@@ -352,10 +360,11 @@ namespace Why.Frontier
             }
 
             float axis = tall ? 0.5f : m.Any ? 0.47f : 0.505f;
-            Quaternion look = Quaternion.Euler(Pitch, 0, 0);
+            float pitch = m.Any ? Pitch : Lower;
+            Quaternion look = Quaternion.Euler(pitch, 0, 0);
             middle -= look * Vector3.up * (up * scale / px);
             middle -= look * Vector3.right * ((axis - 0.5f) * wide / px);
-            return new CameraPose { Target = ChainRoot.Still(middle), Yaw = 0, Pitch = Pitch, Distance = ChainRoot.PixelsAtOne / px };
+            return new CameraPose { Target = ChainRoot.Still(middle), Yaw = 0, Pitch = pitch, Distance = ChainRoot.PixelsAtOne / px };
         }
 
         /// <summary>
@@ -370,7 +379,7 @@ namespace Why.Frontier
             float years = ChainMoatWords.Rows(m), inner = 1.3f * Mathf.Max(Across(n), 0.6f * CrownHalf), step = Mathf.Min(Apart, (Farthest - inner) / Mathf.Max(1, MoatRings.Rings(years)));
             return new MoatRings.Shape
             {
-                Middle = g.At[i] + Vector3.up * ((ChainPad.Middle - 0.16f) * g.Tall[i]), Inner = inner / px, Step = step / px, Broad = 0.66f * step / px,
+                Middle = Raised(g.At[i], g.Tall[i]) + Vector3.up * ((ChainPad.Middle - 0.16f) * g.Tall[i]), Inner = inner / px, Step = step / px, Broad = 0.66f * step / px,
                 Thick = Mathf.Max(3.5f, 0.3f * step) / px, Years = years, Kinds = ChainMoatWords.Code(m.kinds), Seed = i % 17 * 0.61f, Count = -100,
                 Worn = MoatRings.Bite(m), Side = -0.27f * Mathf.PI, Loose = m.trend < 0 ? 1 : 0
             };
@@ -403,7 +412,7 @@ namespace Why.Frontier
             {
                 ChainGpu g = ChainGpu.Now;
                 int i = node.Index;
-                float crownTop = 0.866f * (g.At[i].y + 0.64f * g.Tall[i] - Centre.y) + 0.45f * g.Reach[i];
+                float crownTop = 0.866f * (Crown.y + 0.64f * g.Tall[i] - Centre.y) + 0.45f * g.Reach[i];
                 return Mathf.Max(crownTop, moat.Any ? 0.45f * MoatRings.Outer(ring) : 0.866f * g.Tall[i] * 0.4f) / unit;
             }
         }
@@ -626,7 +635,7 @@ namespace Why.Frontier
             float reach = Mathf.Max(1e-4f, g.Reach[i]), row = 0.019f * ChainForm.Now.Of(node).Leaf / Mathf.Max(1e-6f, ChainTree.Whole.Leaf);
             float px = moat.Any ? Across(node) / reach : Mathf.Min(1.1f * 26 / row, (ChainRoot.Upright ? 110 : 200) / reach);
             unit = 1 / Mathf.Max(1e-3f, px);
-            ring = moat.Any ? Lie(node, px) : new MoatRings.Shape { Middle = g.At[i] };
+            ring = moat.Any ? Lie(node, px) : new MoatRings.Shape { Middle = Crown };
             int shape = (ChainRoot.Upright ? 1 : 0) + 2 * i;
             if (laid == shape && (laidAt - Centre).sqrMagnitude < 1e-8f * row && Mathf.Abs(laidSize / px - 1) < 1e-3f) return;
             laid = shape;
@@ -645,7 +654,7 @@ namespace Why.Frontier
                 // many beside it, as high as itself: every other one to the other side
                 int side = k % 2 == 0 ? -1 : 1, n = k / 2;
                 float reach = Middle / unit, step = tall ? 44 : reach > 140 ? 46 : 54;
-                r.Rest = g.At[i] + new Vector3(side * (reach + (tall ? 46 : 62) + step * n + 9 * (Hash(k, 3) - 0.5f)), (Hash(k, 5) - 0.5f) * 34 - 4, (Hash(k, 7) - 0.3f) * 60) * unit;
+                r.Rest = Crown + new Vector3(side * (reach + (tall ? 46 : 62) + step * n + 9 * (Hash(k, 3) - 0.5f)), (Hash(k, 5) - 0.5f) * 34 - 4, (Hash(k, 7) - 0.3f) * 60) * unit;
                 r.Root = new Vector3(r.Rest.x + side * 14 * unit, r.Rest.y - 640 * unit, r.Rest.z);
             }
             else if (tall)
@@ -681,7 +690,8 @@ namespace Why.Frontier
             {
                 int most = 1;
                 foreach (Rival r in rivals) most = Mathf.Max(most, r.Leaves);
-                return Mathf.Min(Side, Broadest * unit / (ChainPad.Reach * Mathf.Sqrt(most)));
+                // where the plates of the one in the middle are very small, theirs are not: they would be lost
+                return Mathf.Min(Mathf.Max(Side, 17 * unit), Broadest * unit / (ChainPad.Reach * Mathf.Sqrt(most)));
             }
         }
 
@@ -705,7 +715,7 @@ namespace Why.Frontier
             int i = node.Index, all = MoatRings.Rings(ring.Years);
             Vector3 goal;
             // over the rings, onto the crown
-            if (gate == Gate.Enter) goal = g.At[i] + new Vector3(0.55f * g.Reach[i] * Mathf.Cos(r.Angle), 0.3f * g.Tall[i], 0.55f * g.Reach[i] * Mathf.Sin(r.Angle));
+            if (gate == Gate.Enter) goal = Crown + new Vector3(0.55f * g.Reach[i] * Mathf.Cos(r.Angle), 0.3f * g.Tall[i], 0.55f * g.Reach[i] * Mathf.Sin(r.Angle));
             // to the innermost ring, or well short of it
             else goal = MoatRings.Place(ring, gate == Gate.Look ? 0 : 0.2f * all, r.Angle, 14 * unit);
             float q = Mathf.Clamp01(got);
@@ -773,14 +783,15 @@ namespace Why.Frontier
             Vector4 tiers = new Vector4(works[0], works[1], works[2], i * 0.37f);
             float thin = crowned ? Mathf.Clamp(0.9f * g.Knot[i], 3.2f * unit, Mathf.Max(8 * unit, 0.3f * g.Reach[i])) : Bare;
             float thick = Mathf.Clamp(g.Knot[i], thin, crowned ? Mathf.Max(thin, 46 * unit) : 1.6f * thin);
-            Vector3 from = g.Foot[i] + Vector3.up * (0.6f * thin);
+            Vector3 from = g.Foot[i] + Vector3.up * (crowned ? 0 : 0.6f * thin);
             for (int k = 0; k < Steps; k++)
             {
                 float d = (1 - k / (Steps - 1f)) * 640 * unit;
                 Vector3 p = from - Vector3.up * d + new Vector3(Mathf.Sin(d / (190 * unit) + i) - Mathf.Sin(i), 0, 0) * (13 * unit * Mathf.Clamp01(d / (200 * unit)));
                 Vector4 q = p;
                 float end = Mathf.Clamp01(1 - d / thin);
-                q.w = Mathf.Lerp(thin, thick, Smooth(d / (420 * unit))) * Mathf.Sqrt(Mathf.Max(0.001f, 1 - end * end));
+                // under a crown it narrows to where its limbs part; a bare one ends in a round
+                q.w = Mathf.Lerp(thin, thick, Smooth(d / (420 * unit))) * (crowned ? Mathf.Lerp(0.45f, 1, Smooth(d / (110 * unit))) : Mathf.Sqrt(Mathf.Max(0.001f, 1 - end * end)));
                 stemTexel[k] = q;
             }
 
@@ -1002,8 +1013,17 @@ namespace Why.Frontier
                 float spin = f * (1.6f + 1.4f * luck) + 0.25f * Mathf.Sin(t * 9) * Mathf.Clamp01(1 - f), c = Mathf.Cos(spin), s = Mathf.Sin(spin);
                 Vector3 tangent = new Vector3(-out_.z, 0, out_.x), way = (tangent * c + Vector3.up * s).normalized, looks = (Vector3.up * c - tangent * s).normalized;
                 float left = Mathf.Clamp01((330 - fell) / 130) * Mathf.Clamp01(t / 0.3f) * Mathf.InverseLerp(foot, foot + 60, See(at).y);
-                Bit(at, half * left, way, looks, 1, 2.1f * shown, kind, 2 + k + 0.3f * round);
+                if (!Worded(at, half)) Bit(at, half * left, way, looks, 1, 2.1f * shown, kind, 2 + k + 0.3f * round);
             }
+        }
+
+        /// <summary>Whether something so large at this place would lie on the words beside.</summary>
+        bool Worded(Vector3 at, float size)
+        {
+            Rect r = said.Beside;
+            float by = size / unit * zoom + 8;
+            Vector2 p = See(at);
+            return p.x > r.xMin - by && p.x < r.xMax + by && p.y > r.yMin - by && p.y < r.yMax + by;
         }
 
         /// <summary>Gold that falls into its crown from above, from right under the words.</summary>

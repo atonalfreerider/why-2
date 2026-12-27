@@ -295,7 +295,8 @@ namespace Why.Frontier
                 {
                     int k = Column[j];
                     if (high[k] <= 0) continue;
-                    side[k] = m.Any ? mid.x : top.x;
+                    // beside the stem, so that none of it lies on the wood
+                    side[k] = m.Any ? mid.x + 58 * z : top.x;
                     at[k] = low - 0.3f * line - 0.5f * high[k];
                     low = at[k] - 0.5f * high[k];
                 }
@@ -318,8 +319,9 @@ namespace Why.Frontier
             {
                 Put(ctx, right[k], on && high[k] > 0, centre, new Vector2(side[k], at[k]) - mid);
                 if (high[k] <= 0) continue;
-                from = Vector2.Min(from, new Vector2(side[k] - (column ? 0.5f * right[k].Width : 0), at[k] - 0.5f * high[k]));
-                to = Vector2.Max(to, new Vector2(side[k] + (column ? 0.5f : 1) * right[k].Width, at[k] + 0.5f * high[k]));
+                bool middled = column && !m.Any;
+                from = Vector2.Min(from, new Vector2(side[k] - (middled ? 0.5f * right[k].Width : 0), at[k] - 0.5f * high[k]));
+                to = Vector2.Max(to, new Vector2(side[k] + (middled ? 0.5f : 1) * right[k].Width, at[k] + 0.5f * high[k]));
             }
 
             Beside = Rect.MinMaxRect(from.x, from.y, to.x, to.y);

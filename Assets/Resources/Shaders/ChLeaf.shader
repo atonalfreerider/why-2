@@ -29,6 +29,9 @@ Shader "Why/ChLeaf"
             #include "WhyFate.hlsl"
             #include "WhyRing.hlsl"
 
+            // on the stage of one moat (ChainMoatCrown): 1, and how far the shell is lifted off the end of its stem, in heights of the crown
+            float _ChStage, _ChLift;
+
             struct Attributes
             {
                 float3 at : POSITION;       // its place in the flat mosaic, in sides of a plate; chance
@@ -64,7 +67,10 @@ Shader "Why/ChLeaf"
                 // the way the shell looks there, and on which of its large faces that is
                 float3 facet;
                 float2 slope;
-                ChFold(f.disc, facet, slope);
+                float fold = ChFold(f.disc, facet, slope), flat = 0.75 * _ChStage;
+                // there the crown is one bowl of plates over its limbs: lifted, so that they are seen, and hardly folded
+                slope *= 1 - flat;
+                f.at.y += (_ChLift - flat * fold) * f.room.y;
                 float hx = (2 * CH_DISH_HOLLOW * f.disc.x + slope.x) * f.room.y, hz = (CH_DISH_TIP + 2 * CH_DISH_HOLLOW * f.disc.y + slope.y) * f.room.y;
                 float3 way = normalize(float3(-CH_DISH_DEEP * hx, CH_DISH_DEEP * f.room.x, -hz) + float3(0, 1e-6, 0));
                 bool gold = f.rank * max(leaves.x, 1e-3) < leaves.y;
@@ -82,11 +88,17 @@ Shader "Why/ChLeaf"
                 float px, side = f.room.x / (CH_DISH_REACH * sqrt(f.many));
                 ChainClip(f.at, px);
                 // from where one tells the plates apart; farther off they close into one face
-                float apart = smoothstep(5, 15, side * px), gap = lerp(1, 0.86, apart);
+                // (on the stage they stay apart as long as a gap can be seen at all)
+                float apart = lerp(smoothstep(5, 15, side * px), smoothstep(2.5, 6, side * px), _ChStage), gap = lerp(1, 0.86, apart);
+                // under the plates there are limbs now: a gap that is finer than a pixel or two would let them through
+                gap = lerp(gap, lerp(1, 0.86, smoothstep(5, 11, side * px)), _ChStage);
                 float up = frac(v.at.y / 0.8660254 + 0.1) < 0.25 ? 1 : -1, angle = 1.5707963 + 2.0943951 * corner, s_, c_;
                 sincos(angle, s_, c_);
                 float2 p = (v.at.xy + 0.57735 * gap * up * float2(c_, s_)) / (CH_DISH_REACH * sqrt(f.many));
                 float3 d = (ChDish(p) - ChDish(f.disc)) * f.room;
+                float3 face_;
+                float2 slope_;
+                d.y -= flat * (ChFold(p, face_, slope_) - fold) * f.room.y;
                 d *= min(sqrt(f.whole), 1.2);
                 float down = saturate(f.loose), away = max(down, f.back);
                 if (away > 0)

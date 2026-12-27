@@ -142,7 +142,8 @@ namespace Why.Frontier
                 both = worth + " a year, one figure 1 million people at work";
             }
 
-            return figures ? both : several;
+            // over one moat from near only the plates are drawn
+            return figures && ChainScene.Now != Scene.Moat ? both : several;
         }
 
         static void Ask(Lens lens) => Asked |= !FrontierWalk.Running; // the walk asks for itself

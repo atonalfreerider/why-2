@@ -93,7 +93,7 @@ namespace Why.Frontier
         }
 
         /// <summary>Which side of its face (0, 1) and which end a corner is, as ChCorner in WhyChain.hlsl has them.</summary>
-        static void Corner(int code, out int a, out int b)
+        internal static void Corner(int code, out int a, out int b)
         {
             int tri = code / 3, c = code % 3;
             a = tri == 0 ? (c == 1 ? 1 : 0) : (c == 2 ? 0 : 1);

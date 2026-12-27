@@ -26,10 +26,14 @@ namespace Why.Frontier
             wood = new Mesh { name = "Wood of one", indexFormat = IndexFormat.UInt32 };
             Material parts = new Material(Shader.Find("Why/ChWood")) { name = "Wood of one", renderQueue = queue };
             parts.EnableKeyword("CH_PARTS");
+            parts.SetFloat("_ChLift", ChainMoatStage.Lift);
+            Material plates = new Material(Shader.Find("Why/ChLeaf")) { name = "Plates of one", renderQueue = queue + 2 };
+            plates.SetFloat("_ChStage", 1);
+            plates.SetFloat("_ChLift", ChainMoatStage.Lift);
             if (SystemInfo.deviceType == DeviceType.Handheld) parts.EnableKeyword("CH_LITE");
             drawn = new[]
             {
-                add("MoatWood", wood, parts), add("MoatLeaves", leaves, new Material(Shader.Find("Why/ChLeaf")) { name = "Plates of one", renderQueue = queue + 2 })
+                add("MoatWood", wood, parts), add("MoatLeaves", leaves, plates)
             };
             Show(false);
         }
@@ -76,35 +80,27 @@ namespace Why.Frontier
         void Twigs(int i)
         {
             List<Vector3> at = new List<Vector3>();
-            List<Vector4> of = new List<Vector4>(), more = new List<Vector4>(), on = new List<Vector4>();
+            List<Vector4> of = new List<Vector4>(), more = new List<Vector4>(), cut = new List<Vector4>(), on = new List<Vector4>();
             List<int> index = new List<int>();
-            const int rings = 9, sides = 7;
+            // as ChainWoodLayer cuts them, only finer, for one sees them from near: each flat face two triangles of its own
+            const int rings = 7, sides = 6;
             for (int j = 0; pad != null && j < pad.Limbs.Length; j++)
             {
                 ChainPad.Limb limb = pad.Limbs[j];
-                int first = at.Count;
-                for (int r = 0; r < rings; r++)
-                {
-                    for (int s = 0; s <= sides; s++)
-                    {
-                        at.Add(limb.To);
-                        of.Add(new Vector4(i, 1, r / (rings - 1f), s / (float)sides));
-                        more.Add(new Vector4(j, pad.Limbs.Length, limb.Share, j));
-                        on.Add(limb.On);
-                    }
-                }
-
                 for (int r = 0; r < rings - 1; r++)
                 {
-                    for (int s = 0; s < sides; s++)
+                    for (int k = 0; k < sides; k++)
                     {
-                        int a = first + r * (sides + 1) + s, b = a + sides + 1;
-                        index.Add(a);
-                        index.Add(b);
-                        index.Add(a + 1);
-                        index.Add(a + 1);
-                        index.Add(b);
-                        index.Add(b + 1);
+                        for (int code = 0; code < 6; code++)
+                        {
+                            ChainWoodLayer.Corner(code, out int a, out int b);
+                            index.Add(at.Count);
+                            at.Add(limb.To);
+                            of.Add(new Vector4(i, 1, (r + b) / (rings - 1f), (k + a) / (float)sides));
+                            more.Add(new Vector4(j, pad.Limbs.Length, limb.Share, j));
+                            cut.Add(new Vector4(k, sides, code, r));
+                            on.Add(limb.On);
+                        }
                     }
                 }
             }
@@ -113,6 +109,7 @@ namespace Why.Frontier
             wood.SetVertices(at);
             wood.SetUVs(0, of);
             wood.SetUVs(1, more);
+            wood.SetUVs(2, cut);
             wood.SetUVs(3, on);
             wood.SetIndices(index, MeshTopology.Triangles, 0, false);
             wood.bounds = ChainGpu.Stage;

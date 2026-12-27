@@ -30,7 +30,7 @@ namespace Why.Laws
 
         public override void Upload(GraphContext ctx)
         {
-            turned = second = null;
+            turned = second = claimed = null;
             FrontierCards.RegisterComing(Write);
             FrontierShots.Setting("coming", Choose);
             FrontierShots.Setting("side", v =>
@@ -48,8 +48,22 @@ namespace Why.Laws
         /// <summary>The year on the time bar has not come.</summary>
         static bool Ahead => FrontierState.Year > FrontierState.Today + 0.5f;
 
+        // the last pick asked about below, and whether anything was locked for it: asked every frame, so not looked up anew
+        static Pick claimed;
+        static bool locked;
+
         /// <summary>Whether the card of this pick shows the coming years now: then other marks of its future stay away.</summary>
-        public static bool Claims(Pick pick) => Here && Ahead && !ReferenceEquals(pick, turned) && (FirmOf(pick) != null || StateOf(pick) != null);
+        public static bool Claims(Pick pick)
+        {
+            if (!Here || !Ahead || ReferenceEquals(pick, turned)) return false;
+            if (!ReferenceEquals(pick, claimed))
+            {
+                claimed = pick;
+                locked = FirmOf(pick) != null || StateOf(pick) != null;
+            }
+
+            return locked;
+        }
 
         static bool Here => LawDesk.Today != null && FrontierMode.Now == Mode.Where && !FrontierWalk.Running && (GraphRoot.Instance == null || !GraphRoot.Instance.TourActive);
 

@@ -103,7 +103,7 @@ namespace Why.Laws
             // the front is cut in two facets of tones a little apart
             Face(tl, split, bl, bl, Tone(tier, 0.82f * light));
             Face(split, tr, br, bl, Tone(tier, 0.68f * light));
-            if (lit) Face(tl, tr, tr + 1.6f * (br - tr).normalized, tl + 1.6f * (bl - tl).normalized, Tone(tier, light, 0.55f));
+            if (lit) Face(tl, tr, tr + 1.6f * (br - tr).normalized, tl + 1.6f * (bl - tl).normalized, Tone(tier, light, 0.3f));
         }
 
         protected override void OnPopulateMesh(VertexHelper vh)

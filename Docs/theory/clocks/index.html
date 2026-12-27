@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>39 old clocks</title>
+<meta name="claude:search" content="Interactive report on predictive experiments: 39 times a clock was set back, from one second after the Big Bang to 2025, several laws forecast what would come and what came is shown beside them, with the reason why the nearest law was nearest. Then the same laws set to today: which leaders and chiefs of firms stay, and ranges for 29 states and 44 large firms. A person picks a clock, pulls its date, or picks a head. Falling plates in red, green and blue.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#07080c);--panel:light-dark(#f1f1f4,#10131b);--ink:light-dark(#14151a,#f1f2f6);--soft:light-dark(#555a66,#a3a9b8);--rule:light-dark(#d5d7de,#262b38);
+--matter:light-dark(#d3231f,#ff4b3e);--life:light-dark(#14862f,#35c75a);--mind:light-dark(#2457d6,#5b93ff);--gold:light-dark(#9a6a00,#e2b24a);--steel:light-dark(#5d6a80,#93a3bf);--hush:light-dark(#a9aebc,#4d566b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:28px 18px 90px}
+h1{font-size:clamp(33px,5.2vw,54px);line-height:1.05;margin:0 0 12px;font-weight:600;letter-spacing:-.02em;max-width:22ch}
+h2{font-size:clamp(25px,3.2vw,34px);line-height:1.15;margin:76px 0 10px;font-weight:600;max-width:30ch}
+h3{font-size:clamp(21px,2.6vw,27px);line-height:1.2;margin:0 0 6px;font-weight:600;max-width:34ch}
+p{max-width:66ch;margin:0 0 14px}.lead{font-size:19px;color:var(--soft);max-width:62ch}.small{font-size:14px;color:var(--soft)}
+a{color:inherit}svg{display:block;width:100%}svg text{font:13px "Space Grotesk",system-ui,sans-serif;fill:var(--soft);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}svg .ink{fill:var(--ink)}svg .strong{font-weight:600;fill:var(--ink)}
+select,button{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:8px;min-height:44px;padding:8px 13px;max-width:100%}
+button{cursor:pointer}button[aria-pressed=true]{border-color:var(--ink);background:var(--bg)}
+:focus-visible{outline:2px solid var(--mind);outline-offset:2px}
+input[type=range]{width:100%;height:44px;accent-color:var(--now,var(--mind));margin:0}
+.pick{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px;align-items:center}
+.pick.one{display:grid;grid-template-columns:auto minmax(0,460px) auto;justify-content:start}.plate{cursor:pointer}.plate:hover .top,.plate:focus-visible .top,.plate.on .top{fill:var(--ink)}.plate:focus{outline:none}
+.tiers{display:grid;grid-template-columns:11fr 12fr 16fr;gap:0;font-size:15px;text-align:center;color:var(--soft)}.tiers b{display:block;font-weight:600;font-size:18px}
+#case{border-top:3px solid var(--now);margin-top:26px;padding-top:18px}
+.two{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:26px 40px;align-items:start}
+.pull{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center}.pull output{font-weight:600;font-size:18px}
+.law{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;font-size:15px;padding:7px 0;border-bottom:1px solid var(--rule)}.law .bar{grid-column:1/-1;height:7px;margin-top:4px;background:var(--panel);position:relative}
+.law .bar i{position:absolute;inset:0 auto 0 0;background:var(--hush)}.law.best .bar i{background:var(--now)}.law.best{font-weight:600}.law .bar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}.law small{color:var(--soft);font-weight:400}
+.why{font-size:clamp(19px,2.2vw,23px);line-height:1.35;margin:18px 0 8px;max-width:44ch}.why b{font-weight:600}
+details{margin:10px 0;color:var(--soft);font-size:15px;max-width:76ch}summary{cursor:pointer;min-height:32px;color:var(--ink)}
+.pair{padding:10px 0 12px;border-bottom:1px solid var(--rule);font-size:15px}.axis{position:relative;height:26px;margin:6px 0 2px;background:linear-gradient(var(--rule),var(--rule)) 0 12px/100% 2px no-repeat}
+.axis i{position:absolute;top:0;width:4px;height:26px;margin-left:-2px;background:var(--ink)}.axis b{position:absolute;top:5px;width:16px;height:16px;margin-left:-8px;background:var(--now);transform:rotate(45deg) scale(.72)}.axis u{position:absolute;top:7px;width:12px;height:12px;margin-left:-6px;border:2px solid var(--hush)}
+.of{display:grid;grid-template-columns:7.5rem minmax(0,1fr) 3.4rem;gap:4px 12px;align-items:center;font-size:15px;margin:3px 0}.of i{display:block;height:15px;background:var(--ink)}.of.said i{background:var(--now)}
+.key{display:flex;gap:6px 20px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin:8px 0}.key i{display:inline-block;width:18px;height:4px;margin-right:7px;vertical-align:middle}
+.big{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 34px;margin:24px 0}.big b{display:block;font-size:clamp(34px,4vw,46px);line-height:1.05;font-weight:600;letter-spacing:-.02em;margin-bottom:6px}.big div{border-top:2px solid var(--rule);padding-top:12px;font-size:15.5px;line-height:1.45}.big .fell{border-color:var(--matter)}.big .held{border-color:var(--ink)}
+.heads{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:14px 8px;margin:18px 0;align-items:start}
+.heads button{background:none;border:1px solid transparent;border-radius:8px;padding:6px 4px 8px;text-align:center;line-height:1.25;font-size:14px;display:block}.heads button svg{height:76px;width:62px;margin:0 auto 6px}.heads button[aria-pressed=true]{border-color:var(--ink)}.heads b{display:block;font-size:19px;font-weight:600}.heads span{color:var(--soft);display:block;overflow-wrap:anywhere}
+#who{border-left:0;padding:14px 0 0;min-height:128px;border-top:1px solid var(--rule)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;vertical-align:top}th:first-child,td:first-child{text-align:left}th{font-weight:600;color:var(--soft)}td:first-child{font-weight:600}td small{display:block;color:var(--soft);font-weight:400;font-size:13px}
+li{margin:0 0 8px;max-width:70ch}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13.5px;line-height:1.4;padding:7px 10px;border-radius:7px;max-width:270px;display:none;z-index:5;white-space:pre-line}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.big{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;padding:12px 0;border-bottom:1px solid var(--rule)}.stack td{display:grid;grid-template-columns:9.5rem minmax(0,1fr);border:0;padding:3px 0;text-align:left}.stack td:first-child{display:block;font-size:17px}.stack td:not(:first-child)::before{content:attr(data-l);color:var(--soft)}
+.tiers{font-size:13px}.tiers b{font-size:16px}.of{grid-template-columns:5rem minmax(0,1fr) 3.2rem}}
+@media(prefers-reduced-motion:no-preference){.plate{transition:transform .9s cubic-bezier(.3,.1,.2,1)}.heads svg{transition:opacity .4s}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap">
+</head>
+<body>
+<main>
+<h1>The nearer to us, the less our laws help</h1>
+<p class="lead">39 times the clock was set back. Several laws said what would come, then came what came. Each plate is one clock: the deeper it falls, the nearer its best law came. Press one.</p>
+<svg id="shelves" height="400" role="group" aria-label="39 plates between two shelves: as before, and what came"></svg>
+<div class="tiers" id="tiers"></div>
+
+<section id="case" aria-live="polite">
+<div class="pick one"><button id="prev" aria-label="The clock before">‹</button><select id="which" aria-label="A clock"></select><button id="next" aria-label="The next clock">›</button></div>
+<h3 id="title"></h3>
+<p class="small" id="moment"></p>
+<div class="two"><div><div id="plot"></div><div class="pull" id="pull"><output id="at" for="run"></output><input type="range" id="run" min="0" value="0" step="1" aria-label="Set the clock"></div></div>
+<div><div id="laws"></div><p class="small" id="lawsNote"></p></div></div>
+<p class="why" id="why"></p>
+<details><summary>More about this clock</summary><p id="more"></p><p id="note"></p><p id="sources"></p></details>
+</section>
+
+<h2>Why some laws see further than others</h2>
+<p>All rules, programs and guesses were locked before the first score. Two of these say what held, two what fell.</p>
+<div class="big">
+<div class="held"><b>67 to 27</b>A number known from somewhere else beats a better look at the curve. The best law with such a number beat the simple guess in 67 of 100 clocks, the best law fitted to the curve alone in 27.</div>
+<div class="held"><b>13 of 13</b>Others of its kind teach more than its own past. That held in every kind of line, on 3,893 lines and 50,627 forecasts that nobody had chosen by hand.</div>
+<div class="fell"><b>23 of 39</b>I did not know the winner well enough beforehand. My own sureness had promised 26. Nor can one see the right law in the line itself.</div>
+<div class="fell"><b>Nothing</b>is what reading added. A language model that read the record of a leader or a report of a firm did no better than the count, on 1,281 past cases.</div>
+</div>
+
+<h2>The same laws, with the clock at today</h2>
+<p>Locked on 27 December 2026. A head is as solid as its chance to be in the same seat still. Health, scandals and plans are not in the count: this is about the seat, not about the person, and the head is nobody's portrait.</p>
+<div class="pick" id="groups"></div>
+<div class="pick" id="dates"></div>
+<div class="heads" id="heads"></div>
+<div id="who" aria-live="polite"></div>
+
+<h2>29 states in five years</h2>
+<p>Growth is of all that a country makes in a year, after rising prices. The range should hold eight times of ten. A new war against another state by 2031 has one number for all of them, about 2 of 100: no other count did better on the past.</p>
+<table class="stack" id="states"><thead></thead><tbody></tbody></table>
+
+<h2>44 large firms</h2>
+<p>Sales in billions of dollars over four quarters. For the 29 with a star the past knows hardly any firm like them: read the range, not the middle.</p>
+<table class="stack" id="firms"><thead></thead><tbody></tbody></table>
+
+<h2>What this does not show</h2>
+<ul>
+<li>Near to us the best law is mostly "nearly as before". In 4 of the 16 clocks about people a law was clearly nearer than the best simple guess, 8 were too near to tell, in 4 the simple guess was nearer.</li>
+<li>A small number is a count of the past, not a promise. Two of 100 for each of 29 states is still nearly one in two that at least one of them goes to war, if each stood for itself.</li>
+<li>The word of the reading model ("reader") stands beside the law's number. It has no weight, because reading added nothing on past cases.</li>
+<li>One clock alone says little. Some hold thousands of forecasts, two of them (the first helium, the ring in the galaxies) just one.</li>
+<li>These are counts, not advice on what to buy or sell.</li>
+</ul>
+<p class="small">Every number comes from the files <code>Tools/laws/clock</code> and <code>Tools/laws/today</code> of the project; sources stand with each clock.</p>
+</main>
+<div id="tip" role="status"></div>
+<script src="data.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

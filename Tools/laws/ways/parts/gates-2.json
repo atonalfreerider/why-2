@@ -1,0 +1,1573 @@
+{
+ "order": "R26",
+ "part": "gates-2",
+ "read": "2026-12-27",
+ "rows": [
+  {
+   "id": "archive-licences",
+   "gate": 7,
+   "name": "Licences for archives and collections as learning material for machines",
+   "what": "Gather the rights in a collection (books, pictures, sound, records), clean and describe it, and license it to those who train models.",
+   "who_pays": [
+    "Makers of general models, and firms training their own. Nobody has counted the buyers.",
+    {
+     "value": 1,
+     "unit": "duty: every provider of a general model in the EU must keep a copyright policy, respect opt-outs and publish a summary of training content",
+     "year": "from 2025-08-02",
+     "how": "law text; this is why a buyer may want clean rights. Makers of models that were on the market before 2025-08-02 have until 2027-08-02 (article 111)",
+     "source": "EU AI Act, article 53",
+     "url": "https://artificialintelligenceact.eu/article/53/",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Duty and day right. Added the longer time for older models.",
+     "also": [
+      "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111"
+     ]
+    }
+   ],
+   "price": [
+    {
+     "value": 5000,
+     "unit": "US dollars a book title for three years of use, split half to the author and half to the publisher",
+     "year": 2024,
+     "how": "one publisher's offer for nonfiction titles, as told by a writers' body (published 19 November 2024); reported. The three years are told by a trade paper of the same day",
+     "source": "Authors Guild, HarperCollins licensing deal",
+     "url": "https://authorsguild.org/news/harpercollins-ai-licensing-deal/",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Sum, split and year right. Added that it buys three years and was offered for nonfiction only.",
+     "also": [
+      "https://www.publishersweekly.com/pw/print/20241125/96533-agents-authors-question-harpercollins-ai-deal.html"
+     ]
+    },
+    {
+     "value": 3000,
+     "unit": "US dollars a work, about (a court settlement for pirated copies, not a licence price)",
+     "year": 2026,
+     "how": "told by a writers' body; first payment 2,203.56, about 0.70 of the whole. The sum is for each work, shared by author and publisher, half each as a rule",
+     "source": "Authors Guild, on the Anthropic settlement",
+     "url": "https://authorsguild.org/advocacy/artificial-intelligence/what-authors-need-to-know-about-the-anthropic-settlement/",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Sum right. Added that author and publisher share it."
+    },
+    {
+     "value": 482460,
+     "unit": "works eligible in that settlement",
+     "year": 2026,
+     "how": "count of the works list, as told",
+     "source": "Authors Guild, on the Anthropic settlement",
+     "url": "https://authorsguild.org/advocacy/artificial-intelligence/what-authors-need-to-know-about-the-anthropic-settlement/",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 0.913,
+     "unit": "share of eligible works claimed",
+     "year": 2026,
+     "how": "440,490 claimed of 482,460",
+     "source": "Authors Guild, on the Anthropic settlement",
+     "url": "https://authorsguild.org/advocacy/artificial-intelligence/what-authors-need-to-know-about-the-anthropic-settlement/",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 104000000,
+     "unit": "US dollars of one picture library's sales from AI licensing",
+     "year": 2023,
+     "how": "reported by a seller: told by the firm's head in an interview (news story of 4 June 2024, quoted in footnote 390 of the Copyright Office report); the firm's filing was not opened. The library also holds film, sound and 3D models",
+     "source": "US Copyright Office, AI report part 3",
+     "url": "https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-3-Generative-AI-Training-Report-Pre-Publication-Version.pdf",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Sum and year right. Added who told it and what the library holds.",
+     "also": [
+      "https://finance.yahoo.com/news/shutterstock-ai-licensing-business-generated-120000890.html"
+     ]
+    }
+   ],
+   "how_many_stand_there": [
+    "Nobody has counted the people or firms who broker such licences.",
+    {
+     "value": 0.39,
+     "unit": "share of members of a UK independent publishers' body who had licensed to AI firms or were talking about it",
+     "year": 2025,
+     "how": "the body's own consultation answer, quoted by the government; reported; how many members were asked is not said",
+     "source": "UK government report on copyright and AI",
+     "url": "https://www.gov.uk/government/publications/report-and-impact-assessment-on-copyright-and-artificial-intelligence/report-on-copyright-and-artificial-intelligence",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Share and year right. Added that the base is missing."
+    }
+   ],
+   "rules": [
+    {
+     "value": 1,
+     "unit": "EU: copyright policy and training summary required of general-model providers",
+     "year": "from 2025-08-02",
+     "how": "law. Makers of models that were on the market before 2025-08-02 have until 2027-08-02 (article 111)",
+     "source": "EU AI Act, article 53",
+     "url": "https://artificialintelligenceact.eu/article/53/",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Duty and day right. Added the longer time for older models.",
+     "also": [
+      "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111"
+     ]
+    },
+    {
+     "value": 1,
+     "unit": "US: a court held training on lawfully got copies to be fair use in one case; keeping pirated copies was not covered",
+     "year": "2025-06-23",
+     "how": "one district court, not binding elsewhere; read from an encyclopaedia",
+     "source": "Wikipedia, Bartz v. Anthropic",
+     "url": "https://en.wikipedia.org/wiki/Bartz_v._Anthropic",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 1,
+     "unit": "US: the first appeals ruling on training held that copying a law publisher's summaries to train a rival search tool was not fair use; training of models that write new text is left open",
+     "year": "2026-09-29",
+     "how": "federal appeals court for the third circuit, as told by two law firms; the opinion itself was not opened",
+     "source": "Ballard Spahr, note on the third circuit's ruling",
+     "url": "https://www.ballardspahr.com/insights/alerts-and-articles/2026/10/third-circuit-addresses-fair-use-in-ai-training-but-leaves-generative-ai-questions-unresolved",
+     "read": "2026-12-27",
+     "added_by_second_reader": "2026-12-27",
+     "also": [
+      "https://www.haynesboone.com/news/alerts/third-circuit-rejects-fair-use-for-rosss-copying-of-westlaw-headnotes"
+     ]
+    },
+    {
+     "value": 1,
+     "unit": "US settlement in that case finally approved",
+     "year": "2026-07-20",
+     "how": "court order as told by the settlement administrator",
+     "source": "Settlement website",
+     "url": "https://www.anthropiccopyrightsettlement.com/",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 1,
+     "unit": "UK government proposes not to step into the licensing market at this stage",
+     "year": "2026-03-18",
+     "how": "government report",
+     "source": "UK government report on copyright and AI",
+     "url": "https://www.gov.uk/government/publications/report-and-impact-assessment-on-copyright-and-artificial-intelligence/report-on-copyright-and-artificial-intelligence",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 1,
+     "unit": "US Copyright Office: part 3 (training) out as a pre-publication version",
+     "year": "2025-05-09",
+     "how": "office page",
+     "source": "US Copyright Office",
+     "url": "https://www.copyright.gov/ai/",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    }
+   ],
+   "until_when": "≈ judged: courts decide wide fair use (buyers need no licence) or a collective or statutory licence sets one low price (the broker adds little). The UK government proposes not to step into the licensing market at this stage.",
+   "need": "≈ judged: copyright knowledge, the owners' signed consent for each collection, data cleaning. No licence to act as agent was looked up.",
+   "against": "≈ judged: Where courts call training fair use, a lawfully bought copy is enough and no licence is sold. Large deals go between large holders and large buyers; the single small collection has little to bargain with. US courts do not agree yet: a district court found fair use on 2025-06-23, the first appeals court found none on 2026-09-29, for a tool of another kind.",
+   "trend": [
+    {
+     "value": 1500000000,
+     "unit": "US dollars, settlement agreed",
+     "year": "2025-09",
+     "how": "as told",
+     "source": "Wikipedia, Bartz v. Anthropic",
+     "url": "https://en.wikipedia.org/wiki/Bartz_v._Anthropic",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    "No full series of licensing deals was found; the UK government itself says public information on deals is limited. A list of known deals between news publishers and makers of models has been kept since December 2025 (Tow Center, Columbia University). Its keepers call every figure in it a floor, because many deals are never told. No yearly total was read."
+   ],
+   "reach": "Books only for the per-work prices; one library of pictures, film, sound and 3D models for the sales. No price for archives of offices, museums or firms was found.",
+   "sources": [
+    {
+     "source": "EU AI Act, article 53",
+     "url": "https://artificialintelligenceact.eu/article/53/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Authors Guild, HarperCollins licensing deal",
+     "url": "https://authorsguild.org/news/harpercollins-ai-licensing-deal/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Authors Guild, on the Anthropic settlement",
+     "url": "https://authorsguild.org/advocacy/artificial-intelligence/what-authors-need-to-know-about-the-anthropic-settlement/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "US Copyright Office, AI report part 3",
+     "url": "https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-3-Generative-AI-Training-Report-Pre-Publication-Version.pdf",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "UK government report on copyright and AI",
+     "url": "https://www.gov.uk/government/publications/report-and-impact-assessment-on-copyright-and-artificial-intelligence/report-on-copyright-and-artificial-intelligence",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Wikipedia, Bartz v. Anthropic",
+     "url": "https://en.wikipedia.org/wiki/Bartz_v._Anthropic",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Settlement website",
+     "url": "https://www.anthropiccopyrightsettlement.com/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "US Copyright Office",
+     "url": "https://www.copyright.gov/ai/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "AI Act Service Desk, article 111",
+     "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Publishers Weekly, on the same offer",
+     "url": "https://www.publishersweekly.com/pw/print/20241125/96533-agents-authors-question-harpercollins-ai-deal.html",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "News story on the picture library's sales",
+     "url": "https://finance.yahoo.com/news/shutterstock-ai-licensing-business-generated-120000890.html",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Ballard Spahr, note on the third circuit's ruling",
+     "url": "https://www.ballardspahr.com/insights/alerts-and-articles/2026/10/third-circuit-addresses-fair-use-in-ai-training-but-leaves-generative-ai-questions-unresolved",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Haynes Boone, note on the third circuit's ruling",
+     "url": "https://www.haynesboone.com/news/alerts/third-circuit-rejects-fair-use-for-rosss-copying-of-westlaw-headnotes",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Tow Center, on its list of deals and lawsuits",
+     "url": "https://cjr.org/tow_center/who-wins-who-sues-who-pays-the-price-tow-ai-deals-tracker-lawsuits-complex-geographic-inequities.php",
+     "read": "2026-12-27"
+    }
+   ],
+   "second_reader": "2026-12-27"
+  },
+  {
+   "id": "power-permits",
+   "gate": 8,
+   "name": "Permits and paperwork for power, grid places and data centres",
+   "what": "Prepare and steer requests to connect generators and large users to the grid, and the permits around them.",
+   "who_pays": [
+    "Developers of power plants and storage, and builders of data centres and other large loads. Nobody has counted them as buyers of this work.",
+    {
+     "value": 10000,
+     "unit": "active requests to connect in US queues, more than",
+     "year": "end of 2022",
+     "how": "count of requests, not of firms, by Berkeley Lab, quoted by the regulator; more than 0.70 of the requests of 2000 to 2017 were withdrawn",
+     "source": "FERC Order 2023 (Federal Register)",
+     "url": "https://www.federalregister.gov/documents/full_text/text/2023/09/06/2023-16628.txt",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Number and year right. Added who counted and how many requests come to nothing."
+    }
+   ],
+   "price": [
+    {
+     "value": 5000,
+     "unit": "US dollars application fee for a large generator (pro forma rules)",
+     "year": 2023,
+     "how": "rule text; paid to the grid operator, not to a helper",
+     "source": "FERC Order 2023 (Federal Register)",
+     "url": "https://www.federalregister.gov/documents/full_text/text/2023/09/06/2023-16628.txt",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 35000,
+     "unit": "US dollars of study deposit plus 1,000 a megawatt, lowest size band of large generators (above 20 and under 80 megawatts); what the study does not use is paid back",
+     "year": 2023,
+     "how": "rule text; 150,000 from 80 megawatts and 250,000 from 200",
+     "source": "FERC Order 2023 (Federal Register)",
+     "url": "https://www.federalregister.gov/documents/full_text/text/2023/09/06/2023-16628.txt",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Sum right. Size bands added; only the unused part comes back."
+    },
+    {
+     "value": 100000,
+     "unit": "US dollars, least flat study fee the law allows for a large load in Texas",
+     "year": 2025,
+     "how": "law text; paid to the grid company, not to a helper. The state commission's rule, voted on 2026-09-18, set it at exactly this sum for loads of every size",
+     "source": "Texas Senate Bill 6",
+     "url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00006F.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Sum right. Added the rule that has since put the law to work.",
+     "also": [
+      "https://utilitydive.com/news/texas-puc-adopts-data-center-interconnection-rules/830899"
+     ]
+    },
+    {
+     "value": 123.7,
+     "unit": "US dollars an hour, median ceiling rate (10th to 90th percentile 72.03 to 174.16)",
+     "year": 2026,
+     "how": "median of 56 rates listed in US federal schedule contracts for labour titles matching 'environmental planner'; a ceiling a vendor may charge an office, not what one person earns; overhead and profit are in it",
+     "source": "GSA CALC ceiling rates",
+     "url": "https://api.gsa.gov/acquisition/calc/v3/api/ceilingrates/?keyword=environmental%20planner&page=1&page_size=1",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Right. Added that overhead and profit are in the rate.",
+     "also": [
+      "https://www.acquisition.gov/far/16.601"
+     ]
+    },
+    {
+     "value": 136.14,
+     "unit": "US dollars an hour, median ceiling rate (10th to 90th percentile 82.52 to 213.66)",
+     "year": 2026,
+     "how": "median of 393 rates listed in US federal schedule contracts for labour titles matching 'electrical engineer'; a ceiling a vendor may charge an office, not what one person earns; overhead and profit are in it",
+     "source": "GSA CALC ceiling rates",
+     "url": "https://api.gsa.gov/acquisition/calc/v3/api/ceilingrates/?keyword=electrical%20engineer&page=1&page_size=1",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Right within the service's own rounding: asked again the same day it gave 135.97 and 136.22.",
+     "also": [
+      "https://www.acquisition.gov/far/16.601"
+     ]
+    }
+   ],
+   "how_many_stand_there": [
+    "Nobody has counted permit and grid-connection specialists. Nearest counted neighbour below.",
+    {
+     "value": 199700,
+     "unit": "electrical engineers employed in the US (all kinds of work)",
+     "year": 2025,
+     "how": "office count of jobs, the self-employed included",
+     "source": "BLS Occupational Outlook Handbook",
+     "url": "https://www.bls.gov/ooh/architecture-and-engineering/electrical-and-electronics-engineers.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Number and year right. Added what was counted."
+    }
+   ],
+   "rules": [
+    {
+     "value": 1,
+     "unit": "US: Order 2023 replaces first come first served with cluster studies, deposits and study penalties",
+     "year": "published 2023-09-06, in force 2023-11-06",
+     "how": "published rule",
+     "source": "FERC Order 2023 (Federal Register)",
+     "url": "https://www.federalregister.gov/documents/full_text/text/2023/09/06/2023-16628.txt",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "The day was only the day of printing; day in force added.",
+     "also": [
+      "https://www.federalregister.gov/api/v1/documents/2023-16628.json"
+     ]
+    },
+    {
+     "value": 75,
+     "unit": "megawatts: threshold of the Texas large-load rules; the state commission may set it lower",
+     "year": "signed and in force 2025-06-20",
+     "how": "law text; the day from the legislature's own page on the bill",
+     "source": "Texas Senate Bill 6",
+     "url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00006F.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Threshold and day right. The day does not stand in the source named; the page that gives it is added.",
+     "also": [
+      "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB6"
+     ]
+    },
+    {
+     "value": 1,
+     "unit": "US: the federal commission made no general rule for large loads on the interstate grid; it sent six orders telling each regional grid operator to justify or mend its own rules, answers due by 2026-08-17 (docket RM26-4 stays open)",
+     "year": "2026-06-18",
+     "how": "told by the energy department the same day; dockets EL26-67 to EL26-72 and the due day from a law firm's note; neither the orders nor the answers were opened",
+     "source": "US Department of Energy, on the federal commission's action",
+     "url": "https://www.energy.gov/articles/department-energy-applauds-fercs-action-large-load-interconnection-reform",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Was only an item on a meeting's agenda, with the outcome not opened. Now says what was done that day.",
+     "also": [
+      "https://www.mcguirewoods.com/client-resources/alerts/2026/6/ferc-issues-section-206-show-cause-orders-directing-all-six-rtos-isos-to-justify-or-reform-large-load-integration-rules/",
+      "https://www.federalregister.gov/documents/2026/06/16/2026-12079/sunshine-act-meeting-notice"
+     ]
+    },
+    {
+     "value": 1,
+     "unit": "Great Britain: the regulator approved reform of the connection queue",
+     "year": "2025-04-15",
+     "how": "operator's page for the month, the regulator's own page for the day",
+     "source": "NESO connections reform results",
+     "url": "https://www.neso.energy/industry-information/connections-reform/connections-reform-results",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Month right; day added.",
+     "also": [
+      "https://www.ofgem.gov.uk/decision/decision-connections-reform-package-tm04"
+     ]
+    },
+    {
+     "value": 75,
+     "unit": "megawatts and more: large loads in Texas go through a first joint study (Batch Zero); last day to withdraw, reduce or change a load in it",
+     "year": "2027-01-29",
+     "how": "operator's notice of 2026-12-18. Permission to switch on data centres had been paused after the governor's letter of 2026-08-03; it is given again to loads that need no further study. Results are planned for 2027-10-08, says a trade page",
+     "source": "ERCOT market notice M-E121826-01",
+     "url": "https://www.ercot.com/services/comm/mkt_notices/M-E121826-01",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Wrong: the day was given as the end of approvals. It is the last day to withdraw or change a load.",
+     "also": [
+      "https://www.ercot.com/services/rq/large-load-integration",
+      "https://baxtel.com/news/ercot-delays-texas-batch-zero-grid-study-results-to-october-8-2027"
+     ]
+    }
+   ],
+   "until_when": "≈ judged: the queue clears (cluster studies, the British reordering) or far more grid is built; then knowing the way is worth less. The British operator says its old queue was about four times what 2030 needs and that it is reordering it.",
+   "need": "≈ judged: power engineering or planning law; years of local practice. US engineers need no licence to start; a Professional Engineer licence is state-given and takes exam and experience.",
+   "against": "≈ judged: It is mostly engineering and law done by engineering firms and lawyers; a lone person without local record or licence is unlikely to be hired for it. Rule reforms are meant to make the paperwork shorter. Most requests to connect are withdrawn and never built, so the size of the queue does not show how much work will be paid for.",
+   "trend": [
+    {
+     "value": 2000,
+     "unit": "gigawatts of generation and storage waiting in US queues, more than",
+     "year": "end of 2022",
+     "how": "counted by Berkeley Lab, quoted by the regulator; asked for, not built",
+     "source": "FERC Order 2023 (Federal Register)",
+     "url": "https://www.federalregister.gov/documents/full_text/text/2023/09/06/2023-16628.txt",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Number and year right. Added who counted."
+    },
+    {
+     "value": 2061,
+     "unit": "gigawatts waiting in US queues, same count, 0.10 less than a year before",
+     "year": "end of 2025",
+     "how": "reported: a trade body quoting Berkeley Lab on 1 July 2026; the lab's own page with the numbers refused the request. Of the capacity asked for from 2000 to 2020, 0.13 was running by the end of 2025 and 0.75 had been withdrawn",
+     "source": "American Public Power Association, on Berkeley Lab's queue count",
+     "url": "https://www.publicpower.org/periodical/article/backlog-power-plants-seeking-transmission-grid-connection-eased-somewhat-2025-lbnl",
+     "read": "2026-12-27",
+     "added_by_second_reader": "2026-12-27",
+     "also": [
+      "https://eta-publications.lbl.gov/publications/queued-2026-edition-characteristics"
+     ]
+    },
+    {
+     "value": 700,
+     "unit": "gigawatts in the old British queue, more than",
+     "year": 2025,
+     "how": "operator's own words",
+     "source": "NESO connections reform results",
+     "url": "https://www.neso.energy/industry-information/connections-reform/connections-reform-results",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 8,
+     "unit": "per cent growth of electrical and electronics engineering jobs projected 2025 to 2035",
+     "year": 2025,
+     "how": "office projection; electrical engineers alone 10",
+     "source": "BLS Occupational Outlook Handbook",
+     "url": "https://www.bls.gov/ooh/architecture-and-engineering/electrical-and-electronics-engineers.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Right. Added the figure for electrical engineers alone."
+    }
+   ],
+   "reach": "The Berkeley Lab queue pages and the IEA data-centre pages refused the request (403). For the US queue only the ends of 2022 and 2025 are in hand, the second at second hand, so there is no year by year series.",
+   "sources": [
+    {
+     "source": "FERC Order 2023 (Federal Register)",
+     "url": "https://www.federalregister.gov/documents/full_text/text/2023/09/06/2023-16628.txt",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Texas Senate Bill 6",
+     "url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00006F.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "GSA CALC ceiling rates",
+     "url": "https://api.gsa.gov/acquisition/calc/v3/api/ceilingrates/?keyword=environmental%20planner&page=1&page_size=1",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "GSA CALC ceiling rates",
+     "url": "https://api.gsa.gov/acquisition/calc/v3/api/ceilingrates/?keyword=electrical%20engineer&page=1&page_size=1",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "BLS Occupational Outlook Handbook",
+     "url": "https://www.bls.gov/ooh/architecture-and-engineering/electrical-and-electronics-engineers.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Federal Register",
+     "url": "https://www.federalregister.gov/documents/2026/06/16/2026-12079/sunshine-act-meeting-notice",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "NESO connections reform results",
+     "url": "https://www.neso.energy/industry-information/connections-reform/connections-reform-results",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "ERCOT large load integration",
+     "url": "https://www.ercot.com/services/rq/large-load-integration",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Utility Dive, on the Texas commission's rule",
+     "url": "https://utilitydive.com/news/texas-puc-adopts-data-center-interconnection-rules/830899",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Texas Legislature, history of Senate Bill 6",
+     "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB6",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "US Department of Energy, on the federal commission's action",
+     "url": "https://www.energy.gov/articles/department-energy-applauds-fercs-action-large-load-interconnection-reform",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "McGuireWoods, on the six orders",
+     "url": "https://www.mcguirewoods.com/client-resources/alerts/2026/6/ferc-issues-section-206-show-cause-orders-directing-all-six-rtos-isos-to-justify-or-reform-large-load-integration-rules/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Ofgem, decision on the connections reform",
+     "url": "https://www.ofgem.gov.uk/decision/decision-connections-reform-package-tm04",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "ERCOT market notice M-E121826-01",
+     "url": "https://www.ercot.com/services/comm/mkt_notices/M-E121826-01",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Baxtel, on the timetable of the Texas study",
+     "url": "https://baxtel.com/news/ercot-delays-texas-batch-zero-grid-study-results-to-october-8-2027",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "American Public Power Association, on Berkeley Lab's queue count",
+     "url": "https://www.publicpower.org/periodical/article/backlog-power-plants-seeking-transmission-grid-connection-eased-somewhat-2025-lbnl",
+     "read": "2026-12-27"
+    }
+   ],
+   "second_reader": "2026-12-27"
+  },
+  {
+   "id": "teaching-hands",
+   "gate": 9,
+   "name": "Teaching skilled hands (electricians, welders, nurses) with new tools",
+   "what": "Teach a licensed or hand trade, in a school, a firm or an apprenticeship, with simulators and machine tutors.",
+   "who_pays": [
+    "Public school systems, community and technical colleges, nursing schools, employers and unions with apprenticeships. Nobody has counted their spending on outside teachers.",
+    {
+     "value": 863,
+     "unit": "nursing schools that answered a survey on empty faculty posts (0.803 of about 1,075 asked)",
+     "year": 2025,
+     "how": "survey of schools with bachelor's or graduate courses",
+     "source": "AACN fact sheet",
+     "url": "https://www.aacnnursing.org/news-data/fact-sheets/nursing-faculty-shortage",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Wrong group: 863 is the number of schools that answered, not the number asked. The body's own report says 1,075 asked and 863 answered; it is a file and was seen only as a search result. 0.803 of 1,075 is 863.",
+     "also": [
+      "https://www.aacnnursing.org/news-data/all-news/article/latest-data-on-the-nurse-faculty-vacancy-rate"
+     ]
+    }
+   ],
+   "price": [
+    {
+     "value": 65150,
+     "unit": "US dollars a year, median pay of career and technical education teachers",
+     "year": 2025,
+     "how": "office count of employees, May 2025; teachers of all technical subjects together (car repair, health care, cooking and others), not of electricians or welders alone",
+     "source": "BLS Occupational Outlook Handbook",
+     "url": "https://www.bls.gov/ooh/education-training-and-library/career-and-technical-education-teachers.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Sum and year right. Added who was counted."
+    },
+    {
+     "value": 63190,
+     "unit": "US dollars a year, median pay of electricians, for comparison",
+     "year": 2025,
+     "how": "office count of employees, May 2025; the self-employed (0.07 of electricians) are left out",
+     "source": "BLS Occupational Outlook Handbook",
+     "url": "https://www.bls.gov/ooh/construction-and-extraction/electricians.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Sum and year right. Added who was counted."
+    },
+    {
+     "value": 53750,
+     "unit": "US dollars a year, median pay of welders, for comparison",
+     "year": 2025,
+     "how": "office count of employees, May 2025; the self-employed are left out",
+     "source": "BLS Occupational Outlook Handbook",
+     "url": "https://www.bls.gov/ooh/production/welders-cutters-solderers-and-brazers.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Sum and year right. Added who was counted."
+    },
+    {
+     "value": 80250,
+     "unit": "US dollars a year, median pay of postsecondary nursing teachers",
+     "year": 2025,
+     "how": "office count of employees, May 2025; the self-employed are left out",
+     "source": "BLS Occupational Outlook Handbook",
+     "url": "https://www.bls.gov/ooh/education-training-and-library/postsecondary-teachers.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Sum and year right. Added who was counted."
+    },
+    {
+     "value": 134920,
+     "unit": "US dollars a year, median salary across advanced practice nurse roles",
+     "year": 2025,
+     "how": "office count of employees, May 2025; nurse anaesthetists, midwives and practitioners together",
+     "source": "BLS Occupational Outlook Handbook",
+     "url": "https://www.bls.gov/ooh/healthcare/nurse-anesthetists-nurse-midwives-and-nurse-practitioners.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Sum right, year wrong: it was given as 2026. The source is now the office itself, not the fact sheet that quotes it.",
+     "also": [
+      "https://www.aacnnursing.org/news-data/fact-sheets/nursing-faculty-shortage"
+     ]
+    },
+    {
+     "value": 82762,
+     "unit": "US dollars a year, average salary of a master's-prepared nursing professor",
+     "year": 2026,
+     "how": "body's own survey, told in May 2026; an average, where the office's figures are middles",
+     "source": "AACN fact sheet",
+     "url": "https://www.aacnnursing.org/news-data/fact-sheets/nursing-faculty-shortage",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Sum right. Added that it is an average."
+    },
+    {
+     "value": 103.58,
+     "unit": "US dollars an hour, median ceiling rate (10th to 90th percentile 60.42 to 185.57)",
+     "year": 2026,
+     "how": "median of 1242 rates listed in US federal schedule contracts for labour titles matching 'instructor' (general, technical, language and flying instructors; none of the forty most common titles names a hand trade or nursing); a ceiling a vendor may charge an office, not what one person earns; overhead and profit are in it",
+     "source": "GSA CALC ceiling rates",
+     "url": "https://api.gsa.gov/acquisition/calc/v3/api/ceilingrates/?keyword=instructor&page=1&page_size=1",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Right within the service's own rounding: asked again the same day it gave 103.40 and 103.58. Added what the titles are.",
+     "also": [
+      "https://www.acquisition.gov/far/16.601"
+     ]
+    }
+   ],
+   "how_many_stand_there": [
+    {
+     "value": 250200,
+     "unit": "career and technical education teachers, US",
+     "year": 2025,
+     "how": "office count of jobs, the self-employed included",
+     "source": "BLS Occupational Outlook Handbook",
+     "url": "https://www.bls.gov/ooh/education-training-and-library/career-and-technical-education-teachers.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Number and year right. Added what was counted."
+    },
+    {
+     "value": 96100,
+     "unit": "postsecondary nursing teachers, US",
+     "year": 2025,
+     "how": "office count of jobs, the self-employed included",
+     "source": "BLS Occupational Outlook Handbook",
+     "url": "https://www.bls.gov/ooh/education-training-and-library/postsecondary-teachers.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Number and year right. Added what was counted."
+    },
+    {
+     "value": 593690,
+     "unit": "registered apprentices active, all trades (the learners; old figure)",
+     "year": "fiscal year 2021",
+     "how": "office register, count on 30 September 2021",
+     "source": "US Department of Labor, apprenticeship statistics",
+     "url": "https://www.dol.gov/agencies/eta/apprenticeship/about/statistics",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Number and year right; day and trades added. Newer counts exist (a search result speaks of about 700,000 in 2025), but the department's newer site refused the request."
+    }
+   ],
+   "rules": [
+    {
+     "value": 1,
+     "unit": "Public school technical teachers may need a state certificate, and the trade's own licence where the trade is licensed",
+     "year": 2025,
+     "how": "office summary; differs by state",
+     "source": "BLS Occupational Outlook Handbook",
+     "url": "https://www.bls.gov/ooh/education-training-and-library/career-and-technical-education-teachers.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 1,
+     "unit": "US: rules for Workforce Pell grants (short programmes) published",
+     "year": "published 2026-05-19, in force 2026-07-20",
+     "how": "federal rule, document 2026-10013; two small parts in force on the day of printing",
+     "source": "Federal Register, document 2026-10013",
+     "url": "https://www.federalregister.gov/api/v1/documents/2026-10013.json",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Day of printing right; day in force added, which had not been read.",
+     "also": [
+      "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Workforce+Pell%22&conditions%5Btype%5D%5B%5D=RULE&order=newest&per_page=5"
+     ]
+    }
+   ],
+   "until_when": "≈ judged: schools pay teachers what the trade pays and drop extra certificates, or machine tutors and simulators let one teacher take far more learners. Hands-on supervision rules limit the second.",
+   "need": "Experience in the trade, the trade licence where there is one, often a state teaching certificate; for university nursing posts usually a graduate degree (a doctorate was wanted or preferred for 0.809 of empty posts in the 2025 survey and for 0.63 in the 2026 survey).",
+   "against": "≈ judged: The gate is narrow in money, not in places: technical teaching, all subjects together, pays about what the trade pays, and the office projects no growth for technical teachers (0 per cent, 2025 to 2035), while a nursing professor with a master's degree averages less than advanced practice nurses earn (82,762, an average, against 134,920, a middle).",
+   "trend": [
+    {
+     "value": 0,
+     "unit": "per cent growth of career and technical education teacher jobs projected 2025 to 2035",
+     "year": 2025,
+     "how": "office projection",
+     "source": "BLS Occupational Outlook Handbook",
+     "url": "https://www.bls.gov/ooh/education-training-and-library/career-and-technical-education-teachers.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 17,
+     "unit": "per cent growth of postsecondary nursing teacher jobs projected 2025 to 2035",
+     "year": 2025,
+     "how": "office projection",
+     "source": "BLS Occupational Outlook Handbook",
+     "url": "https://www.bls.gov/ooh/education-training-and-library/postsecondary-teachers.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 9,
+     "unit": "per cent growth of electrician jobs projected 2025 to 2035",
+     "year": 2025,
+     "how": "office projection",
+     "source": "BLS Occupational Outlook Handbook",
+     "url": "https://www.bls.gov/ooh/construction-and-extraction/electricians.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 0.072,
+     "unit": "share of full-time nursing faculty posts empty",
+     "year": 2025,
+     "how": "school survey, released October 2025; schools with bachelor's or graduate courses",
+     "source": "AACN fact sheet",
+     "url": "https://www.aacnnursing.org/news-data/fact-sheets/nursing-faculty-shortage",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Share and year right. Added which posts and schools."
+    },
+    {
+     "value": 0.073,
+     "unit": "same share, a year on",
+     "year": 2026,
+     "how": "school survey, 931 schools (0.80 of those asked), published 2026-12-01; still below the ten-year average",
+     "source": "AACN, latest data on the nurse faculty vacancy rate",
+     "url": "https://www.aacnnursing.org/news-data/all-news/article/latest-data-on-the-nurse-faculty-vacancy-rate",
+     "read": "2026-12-27",
+     "added_by_second_reader": "2026-12-27"
+    },
+    {
+     "value": 0.0764,
+     "unit": "ten-year average of the same share",
+     "year": "2015-2024",
+     "how": "study in a nursing journal, quoted on the same page",
+     "source": "AACN fact sheet",
+     "url": "https://www.aacnnursing.org/news-data/fact-sheets/nursing-faculty-shortage",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 92672,
+     "unit": "qualified applications turned away from bachelor's and graduate nursing programmes, for teachers, places, rooms and money together",
+     "year": 2025,
+     "how": "school survey; applications, not people",
+     "source": "AACN fact sheet",
+     "url": "https://www.aacnnursing.org/news-data/fact-sheets/nursing-faculty-shortage",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Number and year right. Added which programmes."
+    }
+   ],
+   "reach": "US only. Nothing found on pay for teaching with simulators or machine tutors: nobody has counted.",
+   "sources": [
+    {
+     "source": "AACN fact sheet",
+     "url": "https://www.aacnnursing.org/news-data/fact-sheets/nursing-faculty-shortage",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "BLS Occupational Outlook Handbook",
+     "url": "https://www.bls.gov/ooh/education-training-and-library/career-and-technical-education-teachers.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "BLS Occupational Outlook Handbook",
+     "url": "https://www.bls.gov/ooh/construction-and-extraction/electricians.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "BLS Occupational Outlook Handbook",
+     "url": "https://www.bls.gov/ooh/production/welders-cutters-solderers-and-brazers.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "BLS Occupational Outlook Handbook",
+     "url": "https://www.bls.gov/ooh/education-training-and-library/postsecondary-teachers.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "GSA CALC ceiling rates",
+     "url": "https://api.gsa.gov/acquisition/calc/v3/api/ceilingrates/?keyword=instructor&page=1&page_size=1",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "US Department of Labor, apprenticeship statistics",
+     "url": "https://www.dol.gov/agencies/eta/apprenticeship/about/statistics",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Federal Register search",
+     "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Workforce+Pell%22&conditions%5Btype%5D%5B%5D=RULE&order=newest&per_page=5",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "BLS Occupational Outlook Handbook",
+     "url": "https://www.bls.gov/ooh/healthcare/nurse-anesthetists-nurse-midwives-and-nurse-practitioners.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "AACN, latest data on the nurse faculty vacancy rate",
+     "url": "https://www.aacnnursing.org/news-data/all-news/article/latest-data-on-the-nurse-faculty-vacancy-rate",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Federal Register, document 2026-10013",
+     "url": "https://www.federalregister.gov/api/v1/documents/2026-10013.json",
+     "read": "2026-12-27"
+    }
+   ],
+   "second_reader": "2026-12-27"
+  },
+  {
+   "id": "live-gatherings",
+   "gate": 10,
+   "name": "Live gatherings for narrow circles",
+   "what": "Run a meeting, workshop, fair or show for one trade, craft or interest, small enough that the host knows who belongs.",
+   "who_pays": [
+    "Attendees, their employers, sponsors and exhibitors. Nobody has counted the buyers of narrow-circle gatherings."
+   ],
+   "price": [
+    {
+     "value": 469,
+     "unit": "US dollars, individual ticket of one programming-language conference (corporate 899, student 139, tutorial 150 extra)",
+     "year": 2026,
+     "how": "public price page; one example, not a middle",
+     "source": "PyCon US 2026",
+     "url": "https://us.pycon.org/2026/attend/information/",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 899,
+     "unit": "US dollars, corporate ticket at the same event",
+     "year": 2026,
+     "how": "public price page",
+     "source": "PyCon US 2026",
+     "url": "https://us.pycon.org/2026/attend/information/",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 103.89,
+     "unit": "US dollars an hour, median ceiling rate (10th to 90th percentile 73.13 to 138.72)",
+     "year": 2026,
+     "how": "median of 18 rates listed in US federal schedule contracts for labour titles matching 'conference planner'; a ceiling a vendor may charge an office, not what one person earns; overhead and profit are in it",
+     "source": "GSA CALC ceiling rates",
+     "url": "https://api.gsa.gov/acquisition/calc/v3/api/ceilingrates/?keyword=conference%20planner&page=1&page_size=1",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Right. Added that overhead and profit are in the rate.",
+     "also": [
+      "https://www.acquisition.gov/far/16.601"
+     ]
+    }
+   ],
+   "how_many_stand_there": [
+    {
+     "value": 8207,
+     "unit": "private establishments of convention and trade show organisers, US",
+     "year": 2025,
+     "how": "register count, average of the year; large and small, not only narrow circles; hosts without employees are left out",
+     "source": "BLS Quarterly Census of Employment and Wages, NAICS 561920",
+     "url": "https://data.bls.gov/cew/data/api/2025/a/industry/561920.csv",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Number and year right. Added who is left out."
+    },
+    {
+     "value": 59337,
+     "unit": "jobs in them",
+     "year": 2025,
+     "how": "register count, average of the year; owners and the self-employed are left out",
+     "source": "BLS QCEW, NAICS 561920",
+     "url": "https://data.bls.gov/cew/data/api/2025/a/industry/561920.csv",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Number and year right; it counts jobs on a payroll, not people."
+    },
+    {
+     "value": 172100,
+     "unit": "meeting, convention and event planners, US",
+     "year": 2025,
+     "how": "office count of jobs, the self-employed (0.10) included",
+     "source": "BLS Occupational Outlook Handbook",
+     "url": "https://www.bls.gov/ooh/business-and-financial/meeting-convention-and-event-planners.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Number and year right. Added what was counted."
+    },
+    {
+     "value": 61160,
+     "unit": "US dollars a year, their median pay",
+     "year": 2025,
+     "how": "office count of employees, May 2025; the self-employed are left out",
+     "source": "BLS Occupational Outlook Handbook",
+     "url": "https://www.bls.gov/ooh/business-and-financial/meeting-convention-and-event-planners.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Sum and year right. Added who was counted."
+    }
+   ],
+   "rules": [
+    {
+     "value": 1,
+     "unit": "US: total price must be shown up front for live-event tickets (concerts, sport, theatre and other live performances; a trade conference may fall outside)",
+     "year": "from 2025-05-12",
+     "how": "agency guidance",
+     "source": "FTC fee rule questions and answers",
+     "url": "https://www.ftc.gov/business-guidance/resources/rule-unfair-or-deceptive-fees-frequently-asked-questions",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    }
+   ],
+   "until_when": "No licence gate. ≈ judged: it closes where the circle already has its yearly meeting; it opens wide to anyone, so what holds it is being known inside the circle. Recessions, pandemics and travel rules shut it from outside.",
+   "need": "Money at risk for a room before tickets sell, standing inside the circle, organising skill. A bachelor's degree is usual for employed planners, not required to host.",
+   "against": "≈ judged: Anyone may rent a room, so there is no gate at all; the trade's sales fell by almost half in 2020 and had not regained 2019 by 2022.",
+   "trend": [
+    {
+     "value": 18606,
+     "unit": "million US dollars of revenue, convention and trade show organisers",
+     "year": 2019,
+     "how": "Census services survey, employer firms, via FRED; not corrected for prices",
+     "source": "FRED REVEF56192ALLEST",
+     "url": "https://fred.stlouisfed.org/data/REVEF56192ALLEST",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 10129,
+     "unit": "million US dollars, same",
+     "year": 2020,
+     "how": "same",
+     "source": "FRED REVEF56192ALLEST",
+     "url": "https://fred.stlouisfed.org/data/REVEF56192ALLEST",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 17175,
+     "unit": "million US dollars, same",
+     "year": 2022,
+     "how": "same; latest year in the series read",
+     "source": "FRED REVEF56192ALLEST",
+     "url": "https://fred.stlouisfed.org/data/REVEF56192ALLEST",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 6,
+     "unit": "per cent growth of event planner jobs projected 2025 to 2035",
+     "year": 2025,
+     "how": "office projection",
+     "source": "BLS Occupational Outlook Handbook",
+     "url": "https://www.bls.gov/ooh/business-and-financial/meeting-convention-and-event-planners.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    }
+   ],
+   "reach": "Nothing on 2023 to 2026 revenue and nothing on small gatherings alone.",
+   "sources": [
+    {
+     "source": "PyCon US 2026",
+     "url": "https://us.pycon.org/2026/attend/information/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "GSA CALC ceiling rates",
+     "url": "https://api.gsa.gov/acquisition/calc/v3/api/ceilingrates/?keyword=conference%20planner&page=1&page_size=1",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "BLS Quarterly Census of Employment and Wages, NAICS 561920",
+     "url": "https://data.bls.gov/cew/data/api/2025/a/industry/561920.csv",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "BLS Occupational Outlook Handbook",
+     "url": "https://www.bls.gov/ooh/business-and-financial/meeting-convention-and-event-planners.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "FTC fee rule questions and answers",
+     "url": "https://www.ftc.gov/business-guidance/resources/rule-unfair-or-deceptive-fees-frequently-asked-questions",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "FRED REVEF56192ALLEST",
+     "url": "https://fred.stlouisfed.org/data/REVEF56192ALLEST",
+     "read": "2026-12-27"
+    }
+   ],
+   "second_reader": "2026-12-27"
+  },
+  {
+   "id": "explaining-with-pictures",
+   "gate": 11,
+   "name": "Explaining hard matters with pictures for institutions",
+   "what": "Turn hard subjects into drawings, charts, films and plain layouts for museums, schools, public offices and courts.",
+   "who_pays": [
+    {
+     "value": 35144,
+     "unit": "museums in the US (old count)",
+     "year": 2014,
+     "how": "agency list of May 2014; 0.48 of them historical societies and historic preservation bodies",
+     "source": "IMLS news release",
+     "url": "https://www.imls.gov/news/government-doubles-official-estimate-there-are-35000-active-museums-us",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Number and year right. Added what kinds were counted."
+    },
+    {
+     "value": 98577,
+     "unit": "public schools in the US",
+     "year": "school year 2020-21",
+     "how": "office count",
+     "source": "NCES fast facts",
+     "url": "https://nces.ed.gov/fastfacts/display.asp?id=84",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    "Public offices and courts buy too; how much any of them spends on this work: nobody has counted."
+   ],
+   "price": [
+    {
+     "value": 103.81,
+     "unit": "US dollars an hour, median ceiling rate (10th to 90th percentile 68.01 to 155.85)",
+     "year": 2026,
+     "how": "median of 815 rates listed in US federal schedule contracts for labour titles matching 'graphic designer'; a ceiling a vendor may charge an office, not what one person earns; overhead and profit are in it",
+     "source": "GSA CALC ceiling rates",
+     "url": "https://api.gsa.gov/acquisition/calc/v3/api/ceilingrates/?keyword=graphic%20designer&page=1&page_size=1",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Right within the service's own rounding: asked again the same day it gave 103.85.",
+     "also": [
+      "https://www.acquisition.gov/far/16.601"
+     ]
+    },
+    {
+     "value": 74.31,
+     "unit": "US dollars an hour, median ceiling rate (10th to 90th percentile 46.4 to 125.51)",
+     "year": 2026,
+     "how": "median of 322 rates listed in US federal schedule contracts for labour titles matching 'illustrator'; a ceiling a vendor may charge an office, not what one person earns; overhead and profit are in it",
+     "source": "GSA CALC ceiling rates",
+     "url": "https://api.gsa.gov/acquisition/calc/v3/api/ceilingrates/?keyword=illustrator&page=1&page_size=1",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Right. Added that overhead and profit are in the rate.",
+     "also": [
+      "https://www.acquisition.gov/far/16.601"
+     ]
+    },
+    {
+     "value": 96.21,
+     "unit": "US dollars an hour, median ceiling rate (10th to 90th percentile 63.3 to 146.42)",
+     "year": 2026,
+     "how": "median of 5749 rates listed in US federal schedule contracts for labour titles matching 'technical writer'; a ceiling a vendor may charge an office, not what one person earns; overhead and profit are in it",
+     "source": "GSA CALC ceiling rates",
+     "url": "https://api.gsa.gov/acquisition/calc/v3/api/ceilingrates/?keyword=technical%20writer&page=1&page_size=1",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Right within the service's own rounding: asked again the same day it gave 96.17.",
+     "also": [
+      "https://www.acquisition.gov/far/16.601"
+     ]
+    },
+    {
+     "value": 91.59,
+     "unit": "US dollars an hour, median ceiling rate (10th to 90th percentile 79.24 to 144.58)",
+     "year": 2026,
+     "how": "median of 10 rates listed in US federal schedule contracts for labour titles matching 'exhibit designer'; a ceiling a vendor may charge an office, not what one person earns; overhead and profit are in it",
+     "source": "GSA CALC ceiling rates",
+     "url": "https://api.gsa.gov/acquisition/calc/v3/api/ceilingrates/?keyword=exhibit%20designer&page=1&page_size=1",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Right. Added that overhead and profit are in the rate.",
+     "also": [
+      "https://www.acquisition.gov/far/16.601"
+     ]
+    },
+    {
+     "value": 62960,
+     "unit": "US dollars a year, median pay of graphic designers",
+     "year": 2025,
+     "how": "office count of employees, May 2025; the self-employed (0.20 of designers) are left out",
+     "source": "BLS Occupational Outlook Handbook",
+     "url": "https://www.bls.gov/ooh/arts-and-design/graphic-designers.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Sum and year right. Added who was counted."
+    },
+    {
+     "value": 90390,
+     "unit": "US dollars a year, median pay of technical writers",
+     "year": 2025,
+     "how": "office count of employees, May 2025; the self-employed are left out",
+     "source": "BLS Occupational Outlook Handbook",
+     "url": "https://www.bls.gov/ooh/media-and-communication/technical-writers.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Sum and year right. Added who was counted."
+    }
+   ],
+   "how_many_stand_there": [
+    {
+     "value": 253100,
+     "unit": "graphic designers employed, US",
+     "year": 2025,
+     "how": "office count of jobs, the self-employed included; all kinds of design",
+     "source": "BLS Occupational Outlook Handbook",
+     "url": "https://www.bls.gov/ooh/arts-and-design/graphic-designers.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Number and year right. Added what was counted."
+    },
+    {
+     "value": 0.2,
+     "unit": "share of them self-employed",
+     "year": 2025,
+     "how": "office count",
+     "source": "BLS Occupational Outlook Handbook",
+     "url": "https://www.bls.gov/ooh/arts-and-design/graphic-designers.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 46400,
+     "unit": "technical writers employed, US",
+     "year": 2025,
+     "how": "office count of jobs, the self-employed included",
+     "source": "BLS Occupational Outlook Handbook",
+     "url": "https://www.bls.gov/ooh/media-and-communication/technical-writers.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Number and year right. Added what was counted."
+    },
+    "Nobody has counted those who explain with pictures for institutions."
+   ],
+   "rules": [
+    {
+     "value": 1,
+     "unit": "US states and local bodies of 50,000 people or more: web content and apps must be accessible (date moved a year by an interim rule)",
+     "year": "by 2027-04-26",
+     "how": "agency page",
+     "source": "ADA.gov, Title II web rule",
+     "url": "https://www.ada.gov/resources/2024-03-08-web-rule/",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 1,
+     "unit": "Smaller bodies and special districts: same duty",
+     "year": "by 2028-04-26",
+     "how": "agency page",
+     "source": "ADA.gov, Title II web rule",
+     "url": "https://www.ada.gov/resources/2024-03-08-web-rule/",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 1,
+     "unit": "EU: the Accessibility Act had to be in national law, and its duties then apply; it covers named products and services, not all institutions",
+     "year": "in law by 2022-06-28, applies from 2025-06-28",
+     "how": "Commission page for the month, the directive itself (article 31) for both days; the smallest firms that sell services (under 10 staff and at most 2 million euros of sales or assets) are exempt",
+     "source": "European Commission, Accessibility Act",
+     "url": "https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/disability/european-accessibility-act-eaa_en",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Month right; both days added, among them the day from which it applies, which had not been read.",
+     "also": [
+      "https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng"
+     ]
+    }
+   ],
+   "until_when": "≈ judged: it is already open. Machine drawing tools widen it further; what stays scarce is being trusted to get a hard subject right.",
+   "need": "Drawing or design skill, grasp of the subject, patience with buying rules. No licence for design work was looked for or found.",
+   "against": "≈ judged: The office projects fewer graphic design jobs (-2 per cent, 2025 to 2035) with every opening a replacement; there is no law or guild that keeps anyone out, and machines now make pictures. Warning, the number here most easily misused: the hourly ceiling rate is not income. 103.81 dollars times 2,080 hours would be about 216,000 dollars a year, while the middle designer on a payroll earned 62,960. The rate is the most a firm may ask of a federal office, with overhead and profit in it, and how many hours are ever ordered at it was not found. The same holds for every ceiling rate in the other gates.",
+   "trend": [
+    {
+     "value": -2,
+     "unit": "per cent change of graphic designer jobs projected 2025 to 2035",
+     "year": 2025,
+     "how": "office projection",
+     "source": "BLS Occupational Outlook Handbook",
+     "url": "https://www.bls.gov/ooh/arts-and-design/graphic-designers.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 1,
+     "unit": "per cent growth of technical writer jobs projected 2025 to 2035",
+     "year": 2025,
+     "how": "office projection",
+     "source": "BLS Occupational Outlook Handbook",
+     "url": "https://www.bls.gov/ooh/media-and-communication/technical-writers.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    }
+   ],
+   "reach": "The hourly rates are one day's listing, with no series for 2023 to 2026.",
+   "sources": [
+    {
+     "source": "IMLS news release",
+     "url": "https://www.imls.gov/news/government-doubles-official-estimate-there-are-35000-active-museums-us",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "NCES fast facts",
+     "url": "https://nces.ed.gov/fastfacts/display.asp?id=84",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "GSA CALC ceiling rates",
+     "url": "https://api.gsa.gov/acquisition/calc/v3/api/ceilingrates/?keyword=graphic%20designer&page=1&page_size=1",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "GSA CALC ceiling rates",
+     "url": "https://api.gsa.gov/acquisition/calc/v3/api/ceilingrates/?keyword=illustrator&page=1&page_size=1",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "GSA CALC ceiling rates",
+     "url": "https://api.gsa.gov/acquisition/calc/v3/api/ceilingrates/?keyword=technical%20writer&page=1&page_size=1",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "GSA CALC ceiling rates",
+     "url": "https://api.gsa.gov/acquisition/calc/v3/api/ceilingrates/?keyword=exhibit%20designer&page=1&page_size=1",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "BLS Occupational Outlook Handbook",
+     "url": "https://www.bls.gov/ooh/arts-and-design/graphic-designers.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "BLS Occupational Outlook Handbook",
+     "url": "https://www.bls.gov/ooh/media-and-communication/technical-writers.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "ADA.gov, Title II web rule",
+     "url": "https://www.ada.gov/resources/2024-03-08-web-rule/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "European Commission, Accessibility Act",
+     "url": "https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/disability/european-accessibility-act-eaa_en",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Directive (EU) 2019/882, article 31",
+     "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng",
+     "read": "2026-12-27"
+    }
+   ],
+   "second_reader": "2026-12-27"
+  },
+  {
+   "id": "proving-real",
+   "gate": 12,
+   "name": "Proving that a thing, a person or a picture is real",
+   "what": "Check and vouch: origin marks on files, identity checks, expert examination of pictures, documents and objects.",
+   "who_pays": [
+    "Banks, platforms, insurers, courts, collectors, newsrooms and private people. Nobody has counted their spending in one place.",
+    {
+     "value": 22364,
+     "unit": "complaints to the FBI's internet crime centre that mention AI",
+     "year": 2025,
+     "how": "complaints filed; only what was reported; a mention, not proof that AI was used",
+     "source": "FBI IC3 annual report 2025",
+     "url": "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Number and year right. The report counts complaints that contain a reference to AI."
+    },
+    {
+     "value": 893346472,
+     "unit": "US dollars of loss in those complaints",
+     "year": 2025,
+     "how": "complainants' stated losses, adjusted; 0.71 of it is investment fraud",
+     "source": "FBI IC3 annual report 2025",
+     "url": "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Sum and year right. Added how much of it is investment fraud."
+    }
+   ],
+   "price": [
+    {
+     "value": 187.43,
+     "unit": "US dollars an hour, median ceiling rate (10th to 90th percentile 78.75 to 260.66)",
+     "year": 2026,
+     "how": "median of 18 rates listed in US federal schedule contracts for labour titles matching 'forensic examiner' (forensic and digital forensic examiners; none of the titles names pictures or objects); a ceiling a vendor may charge an office, not what one person earns; overhead and profit are in it",
+     "source": "GSA CALC ceiling rates",
+     "url": "https://api.gsa.gov/acquisition/calc/v3/api/ceilingrates/?keyword=forensic%20examiner&page=1&page_size=1",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Right. Added what the titles are and that overhead and profit are in the rate.",
+     "also": [
+      "https://www.acquisition.gov/far/16.601"
+     ]
+    },
+    {
+     "value": 72060,
+     "unit": "US dollars a year, median pay of forensic science technicians",
+     "year": 2025,
+     "how": "office count of employees, May 2025; the self-employed are left out",
+     "source": "BLS Occupational Outlook Handbook",
+     "url": "https://www.bls.gov/ooh/life-physical-and-social-science/forensic-science-technicians.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Sum and year right. Added who was counted."
+    },
+    {
+     "value": 1.5,
+     "unit": "US dollars, one check by machine of a person's identity paper and face",
+     "year": 2026,
+     "how": "reported by a seller: public list price of one payment firm for US customers; one example, not a middle",
+     "source": "Stripe Identity, price page",
+     "url": "https://stripe.com/identity",
+     "read": "2026-12-27",
+     "added_by_second_reader": "2026-12-27"
+    },
+    "Price of one check of a picture or an object: not found. Public price pages for grading objects refused the request or were only in files not opened."
+   ],
+   "how_many_stand_there": [
+    {
+     "value": 20100,
+     "unit": "forensic science technicians, US (0.64 in local and 0.27 in state government; at crime scenes and in laboratories)",
+     "year": 2025,
+     "how": "office count of jobs, the self-employed included",
+     "source": "BLS Occupational Outlook Handbook",
+     "url": "https://www.bls.gov/ooh/life-physical-and-social-science/forensic-science-technicians.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Number and year right. That they are mostly in police laboratories does not stand in the source; it gives the employers."
+    },
+    {
+     "value": 190,
+     "unit": "organisations, about, that had signed the EU code on marking machine-made content",
+     "year": "end of July 2026",
+     "how": "Commission's own page",
+     "source": "European Commission, code of practice on transparency",
+     "url": "https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    }
+   ],
+   "rules": [
+    {
+     "value": 1,
+     "unit": "EU: machine-made sound, pictures, video and text must be marked and detectable; deep fakes labelled",
+     "year": "from 2026-08-02",
+     "how": "law and Commission page",
+     "source": "European Commission, code of practice on transparency",
+     "url": "https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 1,
+     "unit": "EU: makers whose systems were on the market before 2026-08-02 have until this day to mark what the systems produce",
+     "year": "by 2026-12-02",
+     "how": "law, article 111(4); the duty to mark, not the duty to label",
+     "source": "AI Act Service Desk, article 111",
+     "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Day right. Added that it concerns marking only."
+    },
+    {
+     "value": 0.03,
+     "unit": "share of worldwide yearly turnover: ceiling of the fine for breaking the transparency duty (or 15 million euros, whichever is higher; for small firms whichever is lower)",
+     "year": "from 2026-08-02",
+     "how": "law text; the article on fines applies from 2025-08-02, the duty itself from 2026-08-02",
+     "source": "EU AI Act, article 99",
+     "url": "https://artificialintelligenceact.eu/article/99/",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Share right. 'In force' gave no day: day added, and the milder rule for small firms."
+    }
+   ],
+   "until_when": "≈ judged: origin marks built into cameras and software become usual and accepted by courts and banks, so checking becomes a button. An open standard for this exists (C2PA); how widely it is used was not found.",
+   "need": "≈ judged: for courts, forensic training and a record as witness; for marking and checking, software skill. Licences differ by field and were not looked up.",
+   "against": "≈ judged: Losses in complaints that mention AI are a small part of all reported loss (0.043 in 2025; a count of mentions, which can err both ways), and the law puts marking on the makers of the tools, who do it in software. Checking a person is already sold as a machine service, by one seller at 1.50 dollars a check. Proof that a thing is real tends to sit with trusted institutions, not with single persons.",
+   "trend": [
+    {
+     "value": 12500000000,
+     "unit": "US dollars of all losses reported to the centre",
+     "year": 2023,
+     "how": "complaints; all kinds of crime",
+     "source": "FBI IC3 annual report 2025",
+     "url": "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 16600000000,
+     "unit": "US dollars, same",
+     "year": 2024,
+     "how": "same",
+     "source": "FBI IC3 annual report 2025",
+     "url": "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 20877000000,
+     "unit": "US dollars, same",
+     "year": 2025,
+     "how": "same",
+     "source": "FBI IC3 annual report 2025",
+     "url": "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 0.043,
+     "unit": "share of 2025 losses in complaints that mention AI (derived: 893 of 20,877 million)",
+     "year": 2025,
+     "how": "derived; it can err both ways: a mention is not proof that AI was used, and the report itself says many victims do not see it",
+     "source": "FBI IC3 annual report 2025",
+     "url": "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27",
+     "mended": "Share right. The report counts complaints that contain a reference to AI."
+    },
+    {
+     "value": 13,
+     "unit": "per cent growth of forensic technician jobs projected 2025 to 2035",
+     "year": 2025,
+     "how": "office projection",
+     "source": "BLS Occupational Outlook Handbook",
+     "url": "https://www.bls.gov/ooh/life-physical-and-social-science/forensic-science-technicians.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    }
+   ],
+   "reach": "AI is counted only where the complainant said so; no earlier year of the AI count was read.",
+   "sources": [
+    {
+     "source": "FBI IC3 annual report 2025",
+     "url": "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "GSA CALC ceiling rates",
+     "url": "https://api.gsa.gov/acquisition/calc/v3/api/ceilingrates/?keyword=forensic%20examiner&page=1&page_size=1",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "BLS Occupational Outlook Handbook",
+     "url": "https://www.bls.gov/ooh/life-physical-and-social-science/forensic-science-technicians.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "European Commission, code of practice on transparency",
+     "url": "https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "AI Act Service Desk, article 111",
+     "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "EU AI Act, article 99",
+     "url": "https://artificialintelligenceact.eu/article/99/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "C2PA home page",
+     "url": "https://c2pa.org/",
+     "read": "2026-12-27"
+    },
+    {
+     "source": "Stripe Identity, price page",
+     "url": "https://stripe.com/identity",
+     "read": "2026-12-27"
+    }
+   ],
+   "second_reader": "2026-12-27"
+  }
+ ],
+ "thin": [
+  "The web search budget of the run was used up before this part began: the first reader read only pages at addresses already known or listed by an office. The second reader could search, but only tested what stood here; no full search for counter-evidence was made.",
+  "Refused (403 or not found) and not worked round: Berkeley Lab queue data, IEA, parts of FERC and SEC, Copyright Clearance Center, California legislature, State Department, price pages for object grading; for the second reader also the apprenticeship office's newer site and the Texas Register.",
+  "Who stands at the gate and what one person earns there: nobody has counted for any of the six; the figures are neighbouring occupations.",
+  "GSA rates are ceiling rates for firms selling to the US government on one day, not earnings and not a series; the service works its middles out roughly, so they move by up to 0.3 dollars from one call to the next.",
+  "Gate 7: prices only for books and one picture library; the 104 million dollars is second hand; no buyer count.",
+  "Gate 8: for the US queue only the ends of 2022 and 2025, the second at second hand; the six federal orders of June 2026 and the operators' answers were not opened; the text of the Texas commission's rule was not opened.",
+  "Gate 9: apprentice count is from fiscal 2021; the nursing schools' own survey reports are files and were not opened.",
+  "Gate 10: revenue series ends 2022.",
+  "Gates 11 and 12: no price for one finished piece of work or for checking one picture; for checking one person only one seller's list price.",
+  "Outside the US almost nothing; EU and UK only for rules.",
+  "Most pages were read, by both readers, through a fetch tool that returns extracted answers, not the raw page; only the FBI report and the Copyright Office report were read as raw text the second time.",
+  "Four entries marked added_by_second_reader (an appeals ruling, the queue at the end of 2025, the nursing vacancy rate of 2026, the price of an identity check) have been read by one person only."
+ ],
+ "second_reading": {
+  "read": "2026-12-27",
+  "numbers_in_file": 93,
+  "numbers_compared": 89,
+  "added": 4,
+  "value_wrong": 0,
+  "year_group_or_meaning_wrong": 5,
+  "most_easily_misused": "explaining-with-pictures, 103.81 dollars an hour, and with it every ceiling rate",
+  "note": "All 89 numbers were set against their source, not only every third. Every value stood there. Five were wrong in what they mean: the Texas day 2027-01-29 (last day to withdraw a load, not the end of approvals), the 863 nursing schools (they answered, they were not asked), the year of 134,920 dollars (2025, not 2026), where forensic technicians work, and a fine 'in force' without a day. Four sentences said nobody had counted or nothing was found where something was, or put it too strongly: licensing deals, the US queue after 2022, the price of checking a person, the UK government's words. The other notes under mended make plainer who was counted; also lists further pages opened."
+ }
+}

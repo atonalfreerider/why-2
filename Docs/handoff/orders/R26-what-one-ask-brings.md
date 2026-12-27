@@ -38,4 +38,22 @@ Every number has a source that was opened, with the day; files parse; a second r
 
 ## Answer
 
-*(filled in when the work is done)*
+*In [steps.json](../../../Tools/laws/ways/steps.json) (93 rows) and [gates.json](../../../Tools/laws/ways/gates.json) (12 gates). All read 2026-12-27.*
+
+**Against the usual advice.** A reply is not a sale. A monthly layoff rate is not one person's chance: chained over 60 months, 0.0131 gives 0.55, while the household survey points to about 0.0013 a month. A running gap cost call-backs up to about eight months, not further (test letters, average age 27). "0.02 of a list buys" is a planning assumption. ≈ None of the twelve is shown to be a gate where one person can stand and others cannot.
+
+**Ten numbers.**
+1. Half of unemployed searchers have a first offer after about 2.1 months, three quarters after 4.2 (New York Fed survey 2013-15, 108 people; constant chance assumed).
+2. Offers per application: 0.046 unemployed, 0.092 employed and looking (same survey; part of the gap is the way of counting).
+3. Lost a job of 3 years or more in 2023-25, in work in January 2026: 0.661 (BLS household survey).
+4. Months in US recession since 1980: 0.103 (NBER dates).
+5. Cold email: 0.00016 meetings each, one for about 6,300 (one agency, 7.5 million, 2025).
+6. Work platforms: 0.013 of profiles ever hired on the middle one of seven; mean 0.086 (Kässi and others, 2020).
+7. German-speaking freelancers' stated rate: 103 euros an hour in 2026, 104 in 2025 (freelancermap, about 1,310 and 3,210 people).
+8. Their unpaid hours per paid hour: 0.14, at the low end (same, 2026).
+9. Monthly app subscriptions still there after a year: 0.08 (RevenueCat, a seller, 2025).
+10. EU firms of 10 or more using AI: 0.325 in 2026, 0.135 in 2024 (Eurostat): gate 5 fills fast.
+
+**Second readers.** Jobs: 5 values and 11 more rows (year or group) wrong. Selling: 7 of 38 wrong; 7 empty rows got a number, read once, mostly from sellers. Gates 1-6: values copied rightly, 14 of 83 entries stale or misleading, most in export rules; the authors of "0.19 slower with AI" call it out of date. Gates 7-12: 5 meanings wrong; the first appeals ruling on training (2026-09-29) went against fair use.
+
+**Thin.** Selling rests on sellers' reports. Nobody has counted answers to warm introductions, a one-person office's returning customers, a partner's cut, who stands at the gates, or a price for a gate as a service. No share of people aged 40 to 50 unable to work three months. Gate 6 is a layman's reading of law. Two addresses opened carried a person's name, against the rule. BLS refused plain requests and was read through the fetch tool: the owner's to judge.

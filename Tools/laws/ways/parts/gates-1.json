@@ -1,0 +1,2453 @@
+{
+ "order": "R26",
+ "part": "gates-1",
+ "read": "2026-12-27",
+ "rows": [
+  {
+   "id": "gate-01",
+   "name": "Clearing the rights to a face or a voice",
+   "what": "Getting and recording the consent and the pay terms before a film, advert or model picture made with machines uses a real face or voice, and saying when a figure is made by machine.",
+   "who_pays": [
+    {
+     "value": "nobody has counted",
+     "unit": "kinds of buyers: studios, advertisers, model agencies and their clients, game and dubbing firms",
+     "year": 2026,
+     "how": "no count of buyers found; the kinds follow from the laws below",
+     "source": "New York Senate, S9832 (Fashion Workers Act)",
+     "url": "https://www.nysenate.gov/legislation/bills/2023/S9832",
+     "read": "2026-12-27"
+    }
+   ],
+   "price": [
+    {
+     "value": 1.1,
+     "unit": "US cents per 1,000 characters, default rate to a voice owner (up to 3)",
+     "year": 2024,
+     "how": "reported by a seller about its own market; paid only when the seller's paying subscribers use the voice; page of March 2024, last changed 2026-12-07",
+     "where_it_fails": "a rate for lending a copied voice on one seller's market, not a price for clearing rights; without the number of characters used it says nothing about income",
+     "source": "ElevenLabs, How much do voice actors make",
+     "url": "https://elevenlabs.io/blog/how-much-do-voice-actors-make",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 4000,
+     "unit": "US dollars a month, the best paid voice on that market (about)",
+     "year": 2024,
+     "how": "reported by a seller; the top earner, not the usual one; March 2024",
+     "where_it_fails": "the top earner of a whole market; the page gives no middle, so this must never stand for what a voice brings",
+     "source": "ElevenLabs, How much do voice actors make",
+     "url": "https://elevenlabs.io/blog/how-much-do-voice-actors-make",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "nobody has counted",
+     "unit": "price of a clearance as a service",
+     "year": 2026,
+     "how": "no public price list opened",
+     "source": "ElevenLabs, How much do voice actors make",
+     "url": "https://elevenlabs.io/blog/how-much-do-voice-actors-make",
+     "read": "2026-12-27"
+    }
+   ],
+   "how_many_stand_there": [
+    {
+     "value": 26900,
+     "unit": "agents and business managers of artists, performers and athletes, United States (all their work, not only clearing)",
+     "year": 2025,
+     "how": "BLS employment as shown by O*NET",
+     "source": "O*NET OnLine 13-1011.00",
+     "url": "https://www.onetonline.org/link/summary/13-1011.00",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 101,
+     "unit": "model management firms with a certificate in the public register of New York State (97 companies, 3 groups, 1 entered without a kind)",
+     "year": 2026,
+     "how": "added by the second reader: count of the state's own register on the day read; all of them active; first certificate 2026-01-12, last 2026-12-24; 85 have their address in New York State",
+     "where_it_fails": "firms that manage models, not people who clear replicas for films or games; firms that ought to be registered and are not do not show",
+     "source": "New York State, Model Management Registry",
+     "url": "https://data.ny.gov/resource/hder-iq9y.json?$select=model_management_business_type,status,count(*)&$group=model_management_business_type,status",
+     "read": "2026-12-27"
+    }
+   ],
+   "rules": [
+    {
+     "value": "2024-07-01",
+     "unit": "day in force, Tennessee ELVIS Act (voice and likeness), Public Chapter 588",
+     "year": 2024,
+     "how": "signed 2024-03-21",
+     "source": "Tennessee General Assembly, HB2091",
+     "url": "https://wapp.capitol.tn.gov/apps/BillInfo/default.aspx?BillNumber=HB2091&GA=113",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "2024-09-17",
+     "unit": "day signed, California AB 2602 (a contract clause on a digital replica cannot be enforced if it does not describe the uses and was made without a lawyer or a union) and AB 1836 (replicas of dead performers need the estate)",
+     "year": 2024,
+     "how": "day of signing on the governor's page; the clause as described in the state senate committee's analysis of 2024-07-02, written before the last text; the state's law site refused to open; day in force: see the entry 2025-01-01",
+     "source": "Office of the Governor of California",
+     "url": "https://www.gov.ca.gov/2024/09/17/governor-newsom-signs-bills-to-protect-digital-likeness-of-performers/",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "2025-06-19",
+     "unit": "day in force, New York Fashion Workers Act: separate written consent for a model's digital replica",
+     "year": 2024,
+     "how": "stated by the state's labour office; signed 2024-12-21 (chapter 676), changed by chapter 66 of 2025, signed 2025-02-14; the consent must name scope, purpose, pay and length of use, and a power of attorney may not cover a replica",
+     "source": "New York State Department of Labor, Fashion Workers Act",
+     "url": "https://dol.ny.gov/fashion",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "2026-06-09",
+     "unit": "day in force, New York duty to disclose a synthetic performer in adverts; 1,000 dollars first breach, 5,000 after",
+     "year": 2025,
+     "how": "derived: signed 2025-12-11 (chapter 617), in force 180 days later; a law firm's notice of December 2026 gives the same day. Left out: sound adverts, pure translation, adverts for films, games and other expressive works that use the figure themselves, and media that only carry the advert; it binds only whoever knows of the figure",
+     "source": "New York Senate, S8420A",
+     "url": "https://www.nysenate.gov/legislation/bills/2025/S8420/amendment/A",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "2026-08-02",
+     "unit": "day in force, EU AI Act Article 50(4): whoever shows a deep fake must say so",
+     "year": 2024,
+     "how": "general date of application; artistic and fictional works need only a fitting notice",
+     "source": "Regulation (EU) 2024/1689",
+     "url": "http://publications.europa.eu/resource/celex/32024R1689",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "2026-12-02",
+     "unit": "last day for makers of older generating tools to mark output by machine (Article 50(2))",
+     "year": 2026,
+     "how": "for systems on the market before 2026-08-02",
+     "source": "Regulation (EU) 2026/1744",
+     "url": "http://publications.europa.eu/resource/celex/32026R1744",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "2025-12-11",
+     "unit": "day of US Executive Order 14365, which sets out to challenge state AI laws",
+     "year": 2025,
+     "how": "reach over likeness laws not judged here",
+     "source": "The White House",
+     "url": "https://www.whitehouse.gov/presidential-actions/2025/12/eliminating-state-law-obstruction-of-national-artificial-intelligence-policy/",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "2024-07-31",
+     "unit": "day the US Copyright Office recommended a federal digital replica law",
+     "year": 2024,
+     "how": "a recommendation, not a law; the federal bill was not law on the day read, see the entry 2026-06-18",
+     "source": "US Copyright Office, AI page",
+     "url": "https://www.copyright.gov/ai/",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "2025-01-01",
+     "unit": "day in force, California AB 2602 and AB 1836; the first holds for new performances fixed from that day on",
+     "year": 2024,
+     "how": "added by the second reader: stated by two law firms (Manatt; Fenwick for the new performances); the state's law site refused to open",
+     "source": "Manatt, notice on California's AI and digital replica laws",
+     "url": "https://www.manatt.com/insights/newsletters/client-alert/california-enacts-a-host-of-new-ai-and-digital-rep",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "2025-12-21",
+     "unit": "day from which model management firms that do business in New York must register with the state: 500 US dollars with five or fewer staff there, 700 with more, and a bond of 50,000 above five; valid for two years; 3,000 for a first failure to register, 5,000 after that",
+     "year": 2025,
+     "how": "added by the second reader: the labour office's own pages; whether an agency for social media falls under it depends on what it does",
+     "source": "New York State Department of Labor, questions on the Fashion Workers Act",
+     "url": "https://dol.ny.gov/new-york-state-fashion-workers-act-faqs",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "2026-06-18",
+     "unit": "day the US Senate Judiciary Committee sent on the NO FAKES bill (S.4591), a federal right to one's own voice and likeness that can be licensed; not a law",
+     "year": 2026,
+     "how": "added by the second reader: law firm's notice; a search on the day read found no vote in either house since; a headline of 2026-10-07 called the bill dead for now, that article was not opened",
+     "source": "Holland & Knight, notice of 2026-06-22",
+     "url": "https://hklaw.com/en/insights/publications/2026/06/senate-judiciary-committee-advances-legislation-to-protect-name",
+     "read": "2026-12-27"
+    }
+   ],
+   "until_when": [
+    {
+     "value": "2030",
+     "unit": "year until which the union cannot strike over synthetic performers under the new agreement",
+     "year": 2026,
+     "how": "four-year agreement with the studios",
+     "source": "Variety Australia, SAG-AFTRA ratification",
+     "url": "https://au.variety.com/2026/film/news/sag-aftra-ratification-ai-pension-merger-37340/",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    }
+   ],
+   "need": "Contract law in the relevant state or country, records of consent, and the trust of performers. A model management firm that does business in New York must register with the state: 500 US dollars with five or fewer staff there, 700 with more, and a bond of 50,000 above five, for two years. No licence to give legal advice comes with this; drafting terms for others may be reserved to lawyers (not checked).",
+   "against": "The strongest reason against: unions, agencies, lawyers and the voice market itself already hold the consent and the payment, so a newcomer has no seat that the law gives him. California's law itself brings a lawyer or a union to the table; in New York the model must give a separate written consent to a replica, and a power of attorney may not cover it. A performer who is invented and resembles nobody has no person whose consent is needed under the laws opened, though union producers are bound by limits. Warning: the 4,000 dollars a month are the top of one market in March 2024, not usual pay.",
+   "trend": [
+    {
+     "value": 0.914,
+     "unit": "share of votes cast for the SAG-AFTRA agreement with AI terms",
+     "year": 2026,
+     "how": "union ballot",
+     "where_it_fails": "share of the votes cast, not of the members: with a turnout of 0.193 about 0.18 of the eligible members voted for it",
+     "source": "Variety Australia, SAG-AFTRA ratification",
+     "url": "https://au.variety.com/2026/film/news/sag-aftra-ratification-ai-pension-merger-37340/",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 0.193,
+     "unit": "turnout in that ballot, share of eligible members",
+     "year": 2026,
+     "how": "union ballot",
+     "source": "Variety Australia, SAG-AFTRA ratification",
+     "url": "https://au.variety.com/2026/film/news/sag-aftra-ratification-ai-pension-merger-37340/",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    }
+   ],
+   "sources": [
+    {
+     "value": "New York Senate, S9832 (Fashion Workers Act)",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "New York Senate, S9832 (Fashion Workers Act)",
+     "url": "https://www.nysenate.gov/legislation/bills/2023/S9832",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "ElevenLabs, How much do voice actors make",
+     "unit": "source",
+     "year": 2024,
+     "how": "opened and read",
+     "source": "ElevenLabs, How much do voice actors make",
+     "url": "https://elevenlabs.io/blog/how-much-do-voice-actors-make",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "O*NET OnLine 13-1011.00",
+     "unit": "source",
+     "year": 2025,
+     "how": "opened and read",
+     "source": "O*NET OnLine 13-1011.00",
+     "url": "https://www.onetonline.org/link/summary/13-1011.00",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Tennessee General Assembly, HB2091",
+     "unit": "source",
+     "year": 2024,
+     "how": "opened and read",
+     "source": "Tennessee General Assembly, HB2091",
+     "url": "https://wapp.capitol.tn.gov/apps/BillInfo/default.aspx?BillNumber=HB2091&GA=113",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Office of the Governor of California",
+     "unit": "source",
+     "year": 2024,
+     "how": "opened and read",
+     "source": "Office of the Governor of California",
+     "url": "https://www.gov.ca.gov/2024/09/17/governor-newsom-signs-bills-to-protect-digital-likeness-of-performers/",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "New York Senate, S8420A",
+     "unit": "source",
+     "year": 2025,
+     "how": "opened and read",
+     "source": "New York Senate, S8420A",
+     "url": "https://www.nysenate.gov/legislation/bills/2025/S8420/amendment/A",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Regulation (EU) 2024/1689",
+     "unit": "source",
+     "year": 2024,
+     "how": "opened and read",
+     "source": "Regulation (EU) 2024/1689",
+     "url": "http://publications.europa.eu/resource/celex/32024R1689",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Regulation (EU) 2026/1744",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "Regulation (EU) 2026/1744",
+     "url": "http://publications.europa.eu/resource/celex/32026R1744",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "The White House",
+     "unit": "source",
+     "year": 2025,
+     "how": "opened and read",
+     "source": "The White House",
+     "url": "https://www.whitehouse.gov/presidential-actions/2025/12/eliminating-state-law-obstruction-of-national-artificial-intelligence-policy/",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "US Copyright Office, AI page",
+     "unit": "source",
+     "year": 2024,
+     "how": "opened and read",
+     "source": "US Copyright Office, AI page",
+     "url": "https://www.copyright.gov/ai/",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Variety Australia, SAG-AFTRA ratification",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "Variety Australia, SAG-AFTRA ratification",
+     "url": "https://au.variety.com/2026/film/news/sag-aftra-ratification-ai-pension-merger-37340/",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "New York State, Model Management Registry",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read by the second reader",
+     "source": "New York State, Model Management Registry",
+     "url": "https://data.ny.gov/resource/hder-iq9y.json?$select=model_management_business_type,status,count(*)&$group=model_management_business_type,status",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "California Senate Judiciary Committee, analysis of 2024-07-02",
+     "unit": "source",
+     "year": 2024,
+     "how": "opened and read by the second reader",
+     "source": "California Senate Judiciary Committee, analysis of 2024-07-02",
+     "url": "https://sjud.senate.ca.gov/media/1529",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "New York State Department of Labor, Fashion Workers Act",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read by the second reader",
+     "source": "New York State Department of Labor, Fashion Workers Act",
+     "url": "https://dol.ny.gov/fashion",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "New York Senate, S823 (change of the Fashion Workers Act, chapter 66 of 2025)",
+     "unit": "source",
+     "year": 2025,
+     "how": "opened and read by the second reader",
+     "source": "New York Senate, S823 (change of the Fashion Workers Act, chapter 66 of 2025)",
+     "url": "https://www.nysenate.gov/legislation/bills/2025/S823",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Morgan Lewis, notice of December 2026 on New York's rule for digital performers",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read by the second reader",
+     "source": "Morgan Lewis, notice of December 2026 on New York's rule for digital performers",
+     "url": "https://www.morganlewis.com/pubs/2026/12/digitally-created-performers-in-ads-new-yorks-new-disclosure-rule",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Manatt, notice on California's AI and digital replica laws",
+     "unit": "source",
+     "year": 2024,
+     "how": "opened and read by the second reader",
+     "source": "Manatt, notice on California's AI and digital replica laws",
+     "url": "https://www.manatt.com/insights/newsletters/client-alert/california-enacts-a-host-of-new-ai-and-digital-rep",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Fenwick, notice on California's likeness laws",
+     "unit": "source",
+     "year": 2024,
+     "how": "opened and read by the second reader",
+     "source": "Fenwick, notice on California's likeness laws",
+     "url": "https://www.fenwick.com/insights/publications/californias-new-ai-laws-limit-uses-of-digital-likeness",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "New York State Department of Labor, questions on the Fashion Workers Act",
+     "unit": "source",
+     "year": 2025,
+     "how": "opened and read by the second reader",
+     "source": "New York State Department of Labor, questions on the Fashion Workers Act",
+     "url": "https://dol.ny.gov/new-york-state-fashion-workers-act-faqs",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Holland & Knight, notice of 2026-06-22",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read by the second reader",
+     "source": "Holland & Knight, notice of 2026-06-22",
+     "url": "https://hklaw.com/en/insights/publications/2026/06/senate-judiciary-committee-advances-legislation-to-protect-name",
+     "read": "2026-12-27"
+    }
+   ],
+   "second_reader": "2026-12-27"
+  },
+  {
+   "id": "gate-02",
+   "name": "Checking and signing for work that machines made",
+   "what": "A person looks over code, figures or text that a machine produced and answers for it with a name. A protected gate only where law reserves the signature; elsewhere it is ordinary review.",
+   "who_pays": [
+    {
+     "value": "nobody has counted",
+     "unit": "buyers of signed checks of machine work",
+     "year": 2026,
+     "how": "no count found; kinds: software makers who carry product liability, law firms, audited firms",
+     "source": "Directive (EU) 2024/2853, product liability",
+     "url": "http://publications.europa.eu/resource/celex/32024L2853",
+     "read": "2026-12-27"
+    }
+   ],
+   "price": [
+    {
+     "value": "nobody has counted",
+     "unit": "price for checking and signing machine work",
+     "year": 2026,
+     "how": "no public price found",
+     "source": "BLS Occupational Outlook, software developers and testers",
+     "url": "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "value": 104300,
+     "unit": "US dollars, median yearly pay of software quality testers (nearest counted pay)",
+     "year": 2025,
+     "how": "May 2025",
+     "source": "BLS Occupational Outlook, software developers and testers",
+     "url": "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 83680,
+     "unit": "US dollars, median yearly pay of accountants and auditors",
+     "year": 2025,
+     "how": "May 2025",
+     "source": "BLS Occupational Outlook, accountants and auditors",
+     "url": "https://www.bls.gov/ooh/business-and-financial/accountants-and-auditors.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    }
+   ],
+   "how_many_stand_there": [
+    {
+     "value": 1595200,
+     "unit": "accountants and auditors, US jobs",
+     "year": 2025,
+     "how": "BLS count",
+     "source": "BLS Occupational Outlook, accountants and auditors",
+     "url": "https://www.bls.gov/ooh/business-and-financial/accountants-and-auditors.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 187600,
+     "unit": "software quality analysts and testers, US jobs",
+     "year": 2025,
+     "how": "BLS count",
+     "source": "BLS Occupational Outlook, software developers and testers",
+     "url": "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 1717800,
+     "unit": "software developers, US jobs",
+     "year": 2025,
+     "how": "BLS count",
+     "source": "BLS Occupational Outlook, software developers and testers",
+     "url": "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    }
+   ],
+   "rules": [
+    {
+     "value": "2007-12-01",
+     "unit": "day in force of the present wording, US federal courts, civil cases: whoever hands in a paper certifies it after a reasonable inquiry, and it must be signed by a lawyer of record, or by the party itself if it has none (Rule 11)",
+     "year": 2007,
+     "how": "day from the history note under the rule; the duty in this form dates from 1993-12-01; state courts have their own rules, which were not opened",
+     "where_it_fails": "this signature belongs to the lawyer or the party in the case; nobody else can sell it",
+     "source": "Federal Rules of Civil Procedure, Rule 11",
+     "url": "https://www.law.cornell.edu/rules/frcp/rule_11",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "2026-09-11",
+     "unit": "day in force, EU Cyber Resilience Act reporting duty for makers",
+     "year": 2024,
+     "how": "Article 14",
+     "source": "Regulation (EU) 2024/2847",
+     "url": "http://publications.europa.eu/resource/celex/32024R2847",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "2026-12-09",
+     "unit": "day from which the new EU product liability rules apply; software counts as a product",
+     "year": 2024,
+     "how": "products placed on the market after this day; a directive, so it works through national laws due by the same day, which were not checked country by country; free open-source software outside commerce is left out",
+     "source": "Directive (EU) 2024/2853",
+     "url": "http://publications.europa.eu/resource/celex/32024L2853",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "2027-12-02",
+     "unit": "day the AI Act duties for high-risk uses of Annex III apply, human oversight among them",
+     "year": 2026,
+     "how": "moved from 2026-08-02; the firm that uses the system must give the oversight to people with the competence, training and authority for it (Article 26(2)), and a match found by remote biometric identification must as a rule be confirmed by two people (Article 14(5)); neither asks for an outsider",
+     "source": "Regulation (EU) 2026/1744",
+     "url": "http://publications.europa.eu/resource/celex/32026R1744",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "2027-12-11",
+     "unit": "day in force, the whole Cyber Resilience Act",
+     "year": 2024,
+     "how": "application date",
+     "source": "Regulation (EU) 2024/2847",
+     "url": "http://publications.europa.eu/resource/celex/32024R2847",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "2028-08-02",
+     "unit": "day high-risk duties apply to AI in regulated products (Annex I)",
+     "year": 2026,
+     "how": "moved",
+     "source": "Regulation (EU) 2026/1744",
+     "url": "http://publications.europa.eu/resource/celex/32026R1744",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "2026-08-02",
+     "unit": "day from which a machine-made text that informs the public on matters of public interest must be marked as such, unless it went through human review or editorial control and a person or firm holds editorial responsibility (EU AI Act, Article 50(4), second paragraph)",
+     "year": 2024,
+     "how": "added by the second reader: text of the regulation; the nearest thing found to a named human check that the law rewards; not moved by Regulation (EU) 2026/1744",
+     "source": "Regulation (EU) 2024/1689",
+     "url": "http://publications.europa.eu/resource/celex/32024R1689",
+     "read": "2026-12-27"
+    }
+   ],
+   "until_when": [
+    {
+     "value": "nobody has counted",
+     "unit": "what would open the gate wide",
+     "year": 2026,
+     "how": "no office or trade body statement on a reserved signature for machine work was opened; the American Bar Association page refused the fetch",
+     "source": "Regulation (EU) 2026/1744",
+     "url": "http://publications.europa.eu/resource/celex/32026R1744",
+     "read": "2026-12-27"
+    }
+   ],
+   "need": "The licence that the trade already asks for (lawyer, auditor, engineer), or for code and text a record of skill and liability cover. Time: years for the licensed trades.",
+   "against": "The strongest reason against: none of the rules opened reserves a signature on machine work for a new kind of person. The duties fall on the firm that makes or files the thing, which gives the check to staff it already has. The nearest the law comes is the EU AI Act, Article 50(4): since 2026-08-02 a machine-made text for the public needs no label if a human reviewed it and a person or firm answers for it as editor; that rewards a named check, but it can be done in the house. Warning: the number most easily misused here is the 0.19 of the 2025 trial (experienced developers slower with AI). Its authors now call it out of date, and their later trial points the other way, weakly; it is no argument for a paid human check.",
+   "trend": [
+    {
+     "value": 0.46,
+     "unit": "share of developers who distrust the accuracy of AI tools",
+     "year": 2025,
+     "how": "self-selected online survey, 2025-05-29 to 2025-06-23, reached mostly through Stack Overflow's own channels; 33,244 answers to this question",
+     "where_it_fails": "the survey of 2026 asks this in other words, so 2025 and 2026 make no series",
+     "source": "Stack Overflow Developer Survey 2025, AI",
+     "url": "https://survey.stackoverflow.co/2025/ai",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 0.33,
+     "unit": "share of developers who trust it",
+     "year": 2025,
+     "how": "same question",
+     "where_it_fails": "the survey of 2026 asks this in other words, so 2025 and 2026 make no series",
+     "source": "Stack Overflow Developer Survey 2025, AI",
+     "url": "https://survey.stackoverflow.co/2025/ai",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 2479,
+     "unit": "court decisions, worldwide, that address material a party took from AI without it being real",
+     "year": 2026,
+     "how": "running count by one researcher, as shown on the day read; his own words: work in progress",
+     "where_it_fails": "a count of the decisions one researcher found: it grows with the search as well as with the habit, and it says nothing on the share of court papers that are false. Not compared with its source by the second reader, because the address carries a person's name; a press report of 2025-12-29 gave 712 for the same list, so the size is plausible",
+     "source": "Charlotin, AI Hallucination Cases",
+     "url": "https://www.damiencharlotin.com/hallucinations/",
+     "read": "2026-12-27"
+    },
+    {
+     "value": 0.19,
+     "unit": "share by which tasks took longer with AI tools, 16 experienced developers, 246 tasks",
+     "year": 2025,
+     "how": "trial with chance, early 2025 tools; small and may not carry over",
+     "where_it_fails": "OUT OF DATE by the word of its own authors: the page now says that these results no longer reflect what AI does for developers. Tools of early 2025, 16 people, interval 0.02 to 0.39. Never quote it as today's effect; the later trial (0.18 and 0.04 less time) points the other way, weakly",
+     "source": "METR study",
+     "url": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 0.18,
+     "unit": "share by which tasks took less time with AI tools, 10 developers who had been in the first trial",
+     "year": 2026,
+     "how": "added by the second reader: trial with chance, tasks from August 2025 on; interval from 0.38 less to 0.09 more; 57 developers and more than 800 tasks in the whole trial",
+     "where_it_fails": "both intervals include no effect; METR calls its own data only very weak evidence, because 30 to 50 in 100 developers held back tasks they did not want to do without AI, and thinks the true gain is larger",
+     "source": "METR, follow-up of 2026-02-24",
+     "url": "https://metr.org/blog/2026-02-24-uplift-update/",
+     "read": "2026-12-27"
+    },
+    {
+     "value": 0.04,
+     "unit": "share by which tasks took less time with AI tools, 47 newly found developers",
+     "year": 2026,
+     "how": "added by the second reader: same trial; interval from 0.15 less to 0.09 more",
+     "where_it_fails": "both intervals include no effect; METR calls its own data only very weak evidence, because 30 to 50 in 100 developers held back tasks they did not want to do without AI, and thinks the true gain is larger",
+     "source": "METR, follow-up of 2026-02-24",
+     "url": "https://metr.org/blog/2026-02-24-uplift-update/",
+     "read": "2026-12-27"
+    },
+    {
+     "value": 0.48,
+     "unit": "share of developers who trust what AI gives them when they can easily check it",
+     "year": 2026,
+     "how": "added by the second reader: self-selected online survey, 2026-06-23 to 2026-08-05; 14,304 answers to this question",
+     "where_it_fails": "the survey of 2026 asks this in other words, so 2025 and 2026 make no series",
+     "source": "Stack Overflow Developer Survey 2026, AI",
+     "url": "https://survey.stackoverflow.co/2026/ai/data",
+     "read": "2026-12-27"
+    },
+    {
+     "value": 0.066,
+     "unit": "share of developers who trust it for many tasks, important decisions at work among them",
+     "year": 2026,
+     "how": "added by the second reader: same question",
+     "where_it_fails": "the survey of 2026 asks this in other words, so 2025 and 2026 make no series",
+     "source": "Stack Overflow Developer Survey 2026, AI",
+     "url": "https://survey.stackoverflow.co/2026/ai/data",
+     "read": "2026-12-27"
+    },
+    {
+     "value": 0.765,
+     "unit": "share of developers who run what AI gave them on their own machine before they use it",
+     "year": 2026,
+     "how": "added by the second reader: self-selected online survey, 2026-06-23 to 2026-08-05; 13,162 answers, several answers allowed; 0.096 use it as it is",
+     "where_it_fails": "what people say they do, not what was seen; the check is made by the user, not by an outsider",
+     "source": "Stack Overflow Developer Survey 2026, AI",
+     "url": "https://survey.stackoverflow.co/2026/ai/data",
+     "read": "2026-12-27"
+    },
+    {
+     "value": 712,
+     "unit": "court decisions, worldwide, on the same list of invented material a year before",
+     "year": 2025,
+     "how": "added by the second reader: as quoted in a press report of 2025-12-29; about 0.9 of them were written in 2025",
+     "where_it_fails": "same limits as the count of 2026",
+     "source": "Stanford Center for Internet and Society, press page of 2025-12-29",
+     "url": "https://cyberlaw.stanford.edu/press/ai-faked-cases-become-core-issue-irritating-overworked-judges",
+     "read": "2026-12-27"
+    }
+   ],
+   "sources": [
+    {
+     "value": "Directive (EU) 2024/2853, product liability",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "Directive (EU) 2024/2853, product liability",
+     "url": "http://publications.europa.eu/resource/celex/32024L2853",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "BLS Occupational Outlook, software developers and testers",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "BLS Occupational Outlook, software developers and testers",
+     "url": "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "BLS Occupational Outlook, accountants and auditors",
+     "unit": "source",
+     "year": 2025,
+     "how": "opened and read",
+     "source": "BLS Occupational Outlook, accountants and auditors",
+     "url": "https://www.bls.gov/ooh/business-and-financial/accountants-and-auditors.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Federal Rules of Civil Procedure, Rule 11",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "Federal Rules of Civil Procedure, Rule 11",
+     "url": "https://www.law.cornell.edu/rules/frcp/rule_11",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Regulation (EU) 2024/2847",
+     "unit": "source",
+     "year": 2024,
+     "how": "opened and read",
+     "source": "Regulation (EU) 2024/2847",
+     "url": "http://publications.europa.eu/resource/celex/32024R2847",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Regulation (EU) 2026/1744",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "Regulation (EU) 2026/1744",
+     "url": "http://publications.europa.eu/resource/celex/32026R1744",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Stack Overflow Developer Survey 2025, AI",
+     "unit": "source",
+     "year": 2025,
+     "how": "opened and read",
+     "source": "Stack Overflow Developer Survey 2025, AI",
+     "url": "https://survey.stackoverflow.co/2025/ai",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Charlotin, AI Hallucination Cases",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "Charlotin, AI Hallucination Cases",
+     "url": "https://www.damiencharlotin.com/hallucinations/",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "METR study",
+     "unit": "source",
+     "year": 2025,
+     "how": "opened and read",
+     "source": "METR study",
+     "url": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Regulation (EU) 2024/1689",
+     "unit": "source",
+     "year": 2024,
+     "how": "opened and read by the second reader",
+     "source": "Regulation (EU) 2024/1689",
+     "url": "http://publications.europa.eu/resource/celex/32024R1689",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "METR, follow-up of 2026-02-24",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read by the second reader",
+     "source": "METR, follow-up of 2026-02-24",
+     "url": "https://metr.org/blog/2026-02-24-uplift-update/",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Stack Overflow Developer Survey 2026, AI",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read by the second reader",
+     "source": "Stack Overflow Developer Survey 2026, AI",
+     "url": "https://survey.stackoverflow.co/2026/ai/data",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Stanford Center for Internet and Society, press page of 2025-12-29",
+     "unit": "source",
+     "year": 2025,
+     "how": "opened and read by the second reader",
+     "source": "Stanford Center for Internet and Society, press page of 2025-12-29",
+     "url": "https://cyberlaw.stanford.edu/press/ai-faked-cases-become-core-issue-irritating-overworked-judges",
+     "read": "2026-12-27"
+    }
+   ],
+   "second_reader": "2026-12-27"
+  },
+  {
+   "id": "gate-03",
+   "name": "Watching over many software helpers at work",
+   "what": "Setting limits for AI agents, reading their logs, stopping them, and answering for what they did.",
+   "who_pays": [
+    {
+     "value": 15,
+     "unit": "US federal contracts found with the words agentic AI",
+     "year": 2026,
+     "how": "keyword search of contracts with action from 2024-01-01 to 2026-12-27; counts words, not watching work",
+     "where_it_fails": "a contract can carry these words and buy no watching at all; of the two opened here, one builds helpers and one buys licences",
+     "source": "USAspending.gov award search",
+     "url": "https://api.usaspending.gov/api/v2/search/spending_by_award_count/",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "nobody has counted",
+     "unit": "private buyers of oversight work",
+     "year": 2026,
+     "how": "no count found",
+     "source": "USAspending.gov award search",
+     "url": "https://api.usaspending.gov/api/v2/search/spending_by_award_count/",
+     "read": "2026-12-27"
+    }
+   ],
+   "price": [
+    {
+     "value": 39,
+     "unit": "US dollars a seat a month, one tracing tool for agents, plus use",
+     "year": 2026,
+     "how": "list price of the seller; a free plan with one seat exists",
+     "source": "LangSmith pricing",
+     "url": "https://www.langchain.com/pricing",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 4899521.5,
+     "unit": "US dollars obligated (nominal)",
+     "year": 2026,
+     "how": "building and putting to work AI helpers for the tax office, signed 2026-11-05, for four months; the record names governance but no watching, so it is no price for this gate; one public buyer, not a market price",
+     "source": "USAspending.gov award record",
+     "url": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_205AE927F00003_2050_205AE926A00004_2050/",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 1400000.0,
+     "unit": "US dollars obligated (nominal)",
+     "year": 2026,
+     "how": "licences for agent software for the army, one offer received; 4,400,000 with all options; one public buyer, not a market price",
+     "source": "USAspending.gov award record",
+     "url": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_W91CRB26CA015_9700_-NONE-_-NONE-/",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    }
+   ],
+   "how_many_stand_there": [
+    {
+     "value": "nobody has counted",
+     "unit": "people whose job is watching agents",
+     "year": 2026,
+     "how": "no occupation code found; the nearest counted trade follows",
+     "source": "BLS Occupational Outlook, information security analysts",
+     "url": "https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "value": 192900,
+     "unit": "information security analysts, US jobs (nearest trade)",
+     "year": 2025,
+     "how": "BLS count",
+     "source": "BLS Occupational Outlook, information security analysts",
+     "url": "https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    }
+   ],
+   "rules": [
+    {
+     "value": "2025-12-09",
+     "unit": "day of the OWASP top 10 risks for agent systems (guild guidance, not law)",
+     "year": 2025,
+     "how": "publication day",
+     "source": "OWASP GenAI project",
+     "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "2026-02-17",
+     "unit": "day the NIST page on its agent standards work was made (voluntary guidance)",
+     "year": 2026,
+     "how": "page dates: created 2026-02-17, updated 2026-11-09; the page is now headed SI Agent Standards Initiative, its address still says AI",
+     "source": "NIST CAISI, AI Agent Standards Initiative",
+     "url": "https://www.nist.gov/caisi/ai-agent-standards-initiative",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "2027-12-02",
+     "unit": "day the human oversight duties of the AI Act apply to high-risk uses of Annex III",
+     "year": 2026,
+     "how": "only for high-risk uses; the firm that uses the system names the people (Article 26(2) of Regulation (EU) 2024/1689), and no article read asks for an outsider",
+     "source": "Regulation (EU) 2026/1744",
+     "url": "http://publications.europa.eu/resource/celex/32026R1744",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    }
+   ],
+   "until_when": [
+    {
+     "value": "nobody has counted",
+     "unit": "what would open the gate wide",
+     "year": 2026,
+     "how": "standards are still being drafted",
+     "source": "NIST CAISI, AI Agent Standards Initiative",
+     "url": "https://www.nist.gov/caisi/ai-agent-standards-initiative",
+     "read": "2026-12-27"
+    }
+   ],
+   "need": "Security and software skill. No licence found. Money small to start; access to a firm's systems takes trust and time.",
+   "against": "The strongest reason against: it is a task of the firm's own security and operations staff, the tool sellers build the watching into the product, and no rule reserves it for anybody.",
+   "trend": [
+    {
+     "value": 0.52,
+     "unit": "share of developers who use no agents or only simpler AI tools",
+     "year": 2025,
+     "how": "self-selected online survey, 31,877 answers to this question",
+     "where_it_fails": "one answer joins people who use no agents with people who use simpler tools; the survey of 2026 asks something else, so there is no series",
+     "source": "Stack Overflow Developer Survey 2025, AI",
+     "url": "https://survey.stackoverflow.co/2025/ai",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 0.87,
+     "unit": "share of respondents concerned about the accuracy of agents",
+     "year": 2025,
+     "how": "same survey, 28,930 answers to this question",
+     "source": "Stack Overflow Developer Survey 2025, AI",
+     "url": "https://survey.stackoverflow.co/2025/ai",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 0.21,
+     "unit": "projected growth of information security analyst jobs, 2025 to 2035",
+     "year": 2025,
+     "how": "BLS projection",
+     "source": "BLS Occupational Outlook, information security analysts",
+     "url": "https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 0.262,
+     "unit": "share of respondents who use AI agents or automated workflows in their work",
+     "year": 2026,
+     "how": "added by the second reader: self-selected online survey, 2026-06-23 to 2026-08-05; 17,464 answers, several answers allowed",
+     "where_it_fails": "agents and plain automated workflows are one answer; not the question of 2025",
+     "source": "Stack Overflow Developer Survey 2026, AI",
+     "url": "https://survey.stackoverflow.co/2026/ai/data",
+     "read": "2026-12-27"
+    },
+    {
+     "value": 0.01,
+     "unit": "share of Polish firms with 10 or more persons that check what AI gives them for bias against persons",
+     "year": 2026,
+     "how": "added by the second reader: EU survey; 0.002 in 2024; the only official count of oversight found, with no figure for the EU as a whole or for Germany",
+     "where_it_fails": "one narrow kind of check; who does it was not asked, so it is no count of buyers",
+     "source": "Eurostat isoc_e_aigs",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_e_aigs?unit=PC_ENT&sizeclas=GE10&sizeclas=50-249",
+     "read": "2026-12-27"
+    }
+   ],
+   "sources": [
+    {
+     "value": "USAspending.gov award search",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "USAspending.gov award search",
+     "url": "https://api.usaspending.gov/api/v2/search/spending_by_award_count/",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "LangSmith pricing",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "LangSmith pricing",
+     "url": "https://www.langchain.com/pricing",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "USAspending.gov award record",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "USAspending.gov award record",
+     "url": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_205AE927F00003_2050_205AE926A00004_2050/",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "USAspending.gov award record",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "USAspending.gov award record",
+     "url": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_W91CRB26CA015_9700_-NONE-_-NONE-/",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "BLS Occupational Outlook, information security analysts",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "BLS Occupational Outlook, information security analysts",
+     "url": "https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "OWASP GenAI project",
+     "unit": "source",
+     "year": 2025,
+     "how": "opened and read",
+     "source": "OWASP GenAI project",
+     "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "NIST CAISI, AI Agent Standards Initiative",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "NIST CAISI, AI Agent Standards Initiative",
+     "url": "https://www.nist.gov/caisi/ai-agent-standards-initiative",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Regulation (EU) 2026/1744",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "Regulation (EU) 2026/1744",
+     "url": "http://publications.europa.eu/resource/celex/32026R1744",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Stack Overflow Developer Survey 2025, AI",
+     "unit": "source",
+     "year": 2025,
+     "how": "opened and read",
+     "source": "Stack Overflow Developer Survey 2025, AI",
+     "url": "https://survey.stackoverflow.co/2025/ai",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Regulation (EU) 2024/1689",
+     "unit": "source",
+     "year": 2024,
+     "how": "opened and read by the second reader",
+     "source": "Regulation (EU) 2024/1689",
+     "url": "http://publications.europa.eu/resource/celex/32024R1689",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Stack Overflow Developer Survey 2026, AI",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read by the second reader",
+     "source": "Stack Overflow Developer Survey 2026, AI",
+     "url": "https://survey.stackoverflow.co/2026/ai/data",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Eurostat isoc_e_aigs",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read by the second reader",
+     "source": "Eurostat isoc_e_aigs",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_e_aigs?unit=PC_ENT&sizeclas=GE10&sizeclas=50-249",
+     "read": "2026-12-27"
+    }
+   ],
+   "second_reader": "2026-12-27"
+  },
+  {
+   "id": "gate-04",
+   "name": "Recording masters of a skill in three dimensions",
+   "what": "Capturing how a dancer, craftsman, surgeon or athlete moves, and teaching from the recording.",
+   "who_pays": [
+    {
+     "value": 24,
+     "unit": "US federal contracts found with the words motion capture (mostly laboratories buying equipment)",
+     "year": 2026,
+     "how": "keyword search, contracts with action from 2024-01-01 to 2026-12-27",
+     "source": "USAspending.gov award search",
+     "url": "https://api.usaspending.gov/api/v2/search/spending_by_award_count/",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "nobody has counted",
+     "unit": "buyers of recorded mastery for teaching",
+     "year": 2026,
+     "how": "no count found",
+     "source": "USAspending.gov award search",
+     "url": "https://api.usaspending.gov/api/v2/search/spending_by_award_count/",
+     "read": "2026-12-27"
+    }
+   ],
+   "price": [
+    {
+     "value": 192765.8,
+     "unit": "US dollars obligated (nominal)",
+     "year": 2026,
+     "how": "motion capture system for the veterans health department, one offer: equipment, not a recording; one public buyer, not a market price",
+     "source": "USAspending.gov award record",
+     "url": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_36C24226P0954_3600_-NONE-_-NONE-/",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 852620.0,
+     "unit": "US dollars obligated (nominal)",
+     "year": 2026,
+     "how": "motion capture cameras for the navy, bought without competition from one source: equipment, not a recording; one public buyer, not a market price",
+     "source": "USAspending.gov award record",
+     "url": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_N6893626P5276_9700_-NONE-_-NONE-/",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "nobody has counted",
+     "unit": "price paid to a master for being recorded",
+     "year": 2026,
+     "how": "not found",
+     "source": "USAspending.gov award search",
+     "url": "https://api.usaspending.gov/api/v2/search/spending_by_award_count/",
+     "read": "2026-12-27"
+    }
+   ],
+   "how_many_stand_there": [
+    {
+     "value": "nobody has counted",
+     "unit": "people who record and teach this way",
+     "year": 2026,
+     "how": "no count found; the number of dancers follows as one pool of subjects",
+     "source": "BLS Occupational Outlook, dancers and choreographers",
+     "url": "https://www.bls.gov/ooh/entertainment-and-sports/dancers-and-choreographers.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "value": 18600,
+     "unit": "dancers and choreographers, US jobs",
+     "year": 2025,
+     "how": "BLS count: 13,800 dancers and 4,700 choreographers, rounded",
+     "where_it_fails": "one pool of people who could be recorded, not people who record or teach this way",
+     "source": "BLS Occupational Outlook, dancers and choreographers",
+     "url": "https://www.bls.gov/ooh/entertainment-and-sports/dancers-and-choreographers.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    }
+   ],
+   "rules": [
+    {
+     "value": "1978-01-01",
+     "unit": "day in force, US copyright act: it covers choreographic works but not a procedure, process or method of operation (17 USC 102): a way of welding or cutting is not owned by recording it",
+     "year": 1976,
+     "how": "statute text; day from section 102 of the act's closing provisions",
+     "source": "17 USC 102",
+     "url": "https://www.law.cornell.edu/uscode/text/17/102",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "2024-09-17",
+     "unit": "day California signed its two replica laws",
+     "year": 2024,
+     "how": "in force 2025-01-01 (see gate-01). They are not for performers only: the first (AB 2602) is written for any contract for personal or professional services, so a craftsman or surgeon whose voice or likeness is copied in place of his own work may fall under it; it guards voice and likeness, not the method. The second (AB 1836) covers the dead. Read in the state senate committee's analysis of 2024-07-02; the state's law site refused to open",
+     "source": "Office of the Governor of California",
+     "url": "https://www.gov.ca.gov/2024/09/17/governor-newsom-signs-bills-to-protect-digital-likeness-of-performers/",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    }
+   ],
+   "until_when": [
+    {
+     "value": "nobody has counted",
+     "unit": "what would open the gate wide",
+     "year": 2026,
+     "how": "no office or trade body statement found",
+     "source": "17 USC 102",
+     "url": "https://www.law.cornell.edu/uscode/text/17/102",
+     "read": "2026-12-27"
+    }
+   ],
+   "need": "Cameras or suits, software, skill at teaching, and a written release from the person recorded. Patient pictures in surgery fall under health privacy law (not opened).",
+   "against": "The strongest reason against: the method itself belongs to nobody, so whoever watches can copy it, and no counted market for such recordings was found. The value stays with the master's name or the school that certifies.",
+   "trend": [
+    {
+     "value": 25.4,
+     "unit": "US dollars an hour, median pay of dancers and choreographers",
+     "year": 2025,
+     "how": "May 2025; dancers 24.80, choreographers 26.59; no series for 2023 to 2026 was built",
+     "source": "BLS Occupational Outlook, dancers and choreographers",
+     "url": "https://www.bls.gov/ooh/entertainment-and-sports/dancers-and-choreographers.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "nobody has counted",
+     "unit": "change of demand for skill recordings 2023 to 2026",
+     "year": 2026,
+     "how": "not found",
+     "source": "BLS Occupational Outlook, dancers and choreographers",
+     "url": "https://www.bls.gov/ooh/entertainment-and-sports/dancers-and-choreographers.htm",
+     "read": "2026-12-27"
+    }
+   ],
+   "sources": [
+    {
+     "value": "USAspending.gov award search",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "USAspending.gov award search",
+     "url": "https://api.usaspending.gov/api/v2/search/spending_by_award_count/",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "USAspending.gov award record",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "USAspending.gov award record",
+     "url": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_36C24226P0954_3600_-NONE-_-NONE-/",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "USAspending.gov award record",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "USAspending.gov award record",
+     "url": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_N6893626P5276_9700_-NONE-_-NONE-/",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "BLS Occupational Outlook, dancers and choreographers",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "BLS Occupational Outlook, dancers and choreographers",
+     "url": "https://www.bls.gov/ooh/entertainment-and-sports/dancers-and-choreographers.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "17 USC 102",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "17 USC 102",
+     "url": "https://www.law.cornell.edu/uscode/text/17/102",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Office of the Governor of California",
+     "unit": "source",
+     "year": 2024,
+     "how": "opened and read",
+     "source": "Office of the Governor of California",
+     "url": "https://www.gov.ca.gov/2024/09/17/governor-newsom-signs-bills-to-protect-digital-likeness-of-performers/",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "US Copyright Office, Title 17, Appendix A",
+     "unit": "source",
+     "year": 1976,
+     "how": "opened and read by the second reader",
+     "source": "US Copyright Office, Title 17, Appendix A",
+     "url": "https://www.copyright.gov/title17/92appa.html",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "California Senate Judiciary Committee, analysis of 2024-07-02",
+     "unit": "source",
+     "year": 2024,
+     "how": "opened and read by the second reader",
+     "source": "California Senate Judiciary Committee, analysis of 2024-07-02",
+     "url": "https://sjud.senate.ca.gov/media/1529",
+     "read": "2026-12-27"
+    }
+   ],
+   "second_reader": "2026-12-27"
+  },
+  {
+   "id": "gate-05",
+   "name": "Bringing machine helpers into firms of 20 to 500 people",
+   "what": "Finding the tasks, setting up the tools, training the staff and keeping it running in small and middle firms.",
+   "who_pays": [
+    {
+     "value": 685000,
+     "unit": "US private firms with 20 to 499 employees (433,000 + 142,000 + 84,000 + 26,000)",
+     "year": 2026,
+     "how": "first quarter 2026, not seasonally adjusted; sum of four size classes, rounded to thousands, read through the fetch tool; the same sum was 690,000 in the first quarter of 2023, 694,000 in 2024 and 692,000 in 2025",
+     "source": "BLS Business Employment Dynamics, table G",
+     "url": "https://www.bls.gov/web/cewbd/table_g.txt",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 552826,
+     "unit": "EU enterprises with 20 to 49 persons employed",
+     "year": 2024,
+     "how": "industry, construction and market services",
+     "source": "Eurostat sbs_sc_ovw",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?geo=EU27_2020&size_emp=20-49&size_emp=50-249&nace_r2=B-S_X_O_S94&indic_sbs=ENT_NR&lastTimePeriod=1",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 250765,
+     "unit": "EU enterprises with 50 to 249 persons employed",
+     "year": 2024,
+     "how": "same",
+     "source": "Eurostat sbs_sc_ovw",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?geo=EU27_2020&size_emp=20-49&size_emp=50-249&nace_r2=B-S_X_O_S94&indic_sbs=ENT_NR&lastTimePeriod=1",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 0.171,
+     "unit": "share of all EU firms with 50 to 249 persons that have AI software or systems made by an outside provider (0.078 for 10 to 49 persons, 0.10 for all with 10 or more)",
+     "year": 2026,
+     "how": "added by the second reader: EU survey, published 2026-12-15, first year of this question in this form; counted only among firms that use AI it is 0.368, 0.273 and 0.308",
+     "where_it_fails": "it says that an outsider made the system, not what was paid and not how large the outsider is; big software houses count too",
+     "source": "Eurostat isoc_e_aias",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_e_aias?geo=EU27_2020&geo=DE&geo=PL",
+     "read": "2026-12-27"
+    }
+   ],
+   "price": [
+    {
+     "value": "nobody has counted",
+     "unit": "what a firm of this size pays for bringing AI in",
+     "year": 2026,
+     "how": "no public price series found",
+     "source": "Eurostat news, AI in enterprises",
+     "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2",
+     "read": "2026-12-27"
+    },
+    {
+     "value": 140000.0,
+     "unit": "US dollars obligated (nominal)",
+     "year": 2025,
+     "how": "an AI training course for senior officials of the navy, given by a state university, two offers, signed 2025-12-04; not a small firm; one public buyer, not a market price",
+     "source": "USAspending.gov award record",
+     "url": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_N0018926FZ025_9700_N0018925DZ015_9700/",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 101860,
+     "unit": "US dollars, median yearly pay of management analysts (nearest trade)",
+     "year": 2025,
+     "how": "May 2025",
+     "source": "BLS Occupational Outlook, management analysts",
+     "url": "https://www.bls.gov/ooh/business-and-financial/management-analysts.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 3500,
+     "unit": "euros, the most that the German state counts of the bill for one consultation of up to 40 hours by an independent adviser; it pays back 0.80 of it in most of the east, 0.50 in most of the west",
+     "year": 2026,
+     "how": "added by the second reader: terms of a public grant for firms with fewer than 250 people; help with bringing in new IT systems is named as a subject; group courses, and advice that leads to buying the adviser's own goods, are left out; rates by region from the chamber of commerce in Regensburg",
+     "where_it_fails": "a cap on what is counted for a grant, not a price that was paid; firms of 250 to 500 people get nothing",
+     "source": "Federal funding database, Germany",
+     "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/BMWi/rahmenrichtlinie-zur-foerderung-unternehmerischen.html",
+     "read": "2026-12-27"
+    }
+   ],
+   "how_many_stand_there": [
+    {
+     "value": 1077100,
+     "unit": "management analysts, US jobs (nearest trade; software and IT firms do this too and are not counted here)",
+     "year": 2025,
+     "how": "BLS count",
+     "source": "BLS Occupational Outlook, management analysts",
+     "url": "https://www.bls.gov/ooh/business-and-financial/management-analysts.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 0.14,
+     "unit": "share of them self-employed",
+     "year": 2025,
+     "how": "BLS",
+     "source": "BLS Occupational Outlook, management analysts",
+     "url": "https://www.bls.gov/ooh/business-and-financial/management-analysts.htm",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    }
+   ],
+   "rules": [
+    {
+     "value": "2025-02-02",
+     "unit": "day the AI literacy duty of the AI Act began to apply",
+     "year": 2024,
+     "how": "Chapters I and II",
+     "source": "Regulation (EU) 2024/1689",
+     "url": "http://publications.europa.eu/resource/celex/32024R1689",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "2026-07-27",
+     "unit": "day the changed literacy duty came into force: firms take measures to support literacy and need not guarantee a level",
+     "year": 2026,
+     "how": "derived: published 2026-07-24, in force on the third day after",
+     "source": "Regulation (EU) 2026/1744",
+     "url": "http://publications.europa.eu/resource/celex/32026R1744",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "2028-12-31",
+     "unit": "end of the extended German grant for consulting to small and middle firms (changed terms from 2027-01-01)",
+     "year": 2026,
+     "how": "rates and cap: see price; at most five consultations a firm until the end, two a year; from 2027-01-01 a firm can ask for it only through an Elster account or BundID",
+     "source": "BAFA, Unternehmensberatung",
+     "url": "https://www.bafa.de/DE/Wirtschaft/Beratung_Finanzierung/Unternehmensberatung/unternehmensberatung_node.html",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    }
+   ],
+   "until_when": [
+    {
+     "value": 0.708,
+     "unit": "share of EU firms with 250 or more persons already using AI, against 0.464 for 50 to 249 and 0.288 for 10 to 49: the gap is the room, and it is filling fast",
+     "year": 2026,
+     "how": "EU survey, published 2026-12-15; a year before it was 0.55, 0.304 and 0.17",
+     "where_it_fails": "a firm counts as soon as it uses any one AI tool, so the share says nothing about how well or how widely; farming, mining and finance are left out; the classes of trades changed in 2026, so 2025 under the new ones is an estimate",
+     "source": "Eurostat isoc_e_aits",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_e_aits?geo=EU27_2020&geo=PL&geo=DE&ai_tech=ANY&unit=PC_ENT",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    }
+   ],
+   "need": "Knowledge of the trade of the client, some software skill, time to earn trust. No licence found. Little money. For work paid through the German grant an adviser must be independent and show proof of quality, a recognised certificate or a written quality handbook.",
+   "against": "The strongest reason against: the seats are not few. Anybody may offer this, the sellers of the software offer it themselves, and it gets easier as the tools do; it is a market of service, not a gate. The room also fills fast: 0.325 of EU firms with ten or more people used AI in 2026, against 0.135 two years before, and most take ready software: of firms with 50 to 249 people 0.384 use such software and 0.171 had something made by an outsider.",
+   "trend": [
+    {
+     "value": 0.135,
+     "unit": "share of EU firms with 10 or more persons using AI",
+     "year": 2024,
+     "how": "EU survey",
+     "source": "Eurostat news",
+     "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 0.2,
+     "unit": "share of EU firms with 10 or more persons using AI",
+     "year": 2025,
+     "how": "EU survey",
+     "source": "Eurostat news",
+     "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 0.3036,
+     "unit": "share of EU firms with 50 to 249 persons using AI",
+     "year": 2025,
+     "how": "EU survey",
+     "source": "Eurostat isoc_eb_ai",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ai?geo=EU27_2020&indic_is=E_AI_TANY&unit=PC_ENT&lastTimePeriod=1",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 0.17,
+     "unit": "share of EU firms with 10 to 49 persons using AI",
+     "year": 2025,
+     "how": "EU survey",
+     "source": "Eurostat isoc_eb_ai",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ai?geo=EU27_2020&indic_is=E_AI_TANY&unit=PC_ENT&lastTimePeriod=1",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 0.084,
+     "unit": "share of Polish firms with 10 or more persons using AI",
+     "year": 2025,
+     "how": "EU survey",
+     "source": "Eurostat news",
+     "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 0.55,
+     "unit": "share of EU firms with 250 or more persons using AI",
+     "year": 2025,
+     "how": "EU survey",
+     "source": "Eurostat isoc_eb_ai",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ai?geo=EU27_2020&indic_is=E_AI_TANY&unit=PC_ENT&lastTimePeriod=1",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 0.081,
+     "unit": "share of EU firms with 10 or more persons using AI",
+     "year": 2023,
+     "how": "added by the second reader: EU survey",
+     "source": "Eurostat isoc_e_aits",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_e_aits?geo=EU27_2020&geo=PL&geo=DE&ai_tech=ANY&unit=PC_ENT",
+     "read": "2026-12-27"
+    },
+    {
+     "value": 0.325,
+     "unit": "share of EU firms with 10 or more persons using AI",
+     "year": 2026,
+     "how": "added by the second reader: EU survey, published 2026-12-15",
+     "where_it_fails": "any one AI tool counts as using AI; it does not show that somebody was paid to bring it in",
+     "source": "Eurostat news of 2026-12-15",
+     "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2",
+     "read": "2026-12-27"
+    },
+    {
+     "value": 0.464,
+     "unit": "share of EU firms with 50 to 249 persons using AI",
+     "year": 2026,
+     "how": "added by the second reader: same survey",
+     "source": "Eurostat isoc_e_aits",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_e_aits?geo=EU27_2020&geo=PL&geo=DE&ai_tech=ANY&unit=PC_ENT",
+     "read": "2026-12-27"
+    },
+    {
+     "value": 0.288,
+     "unit": "share of EU firms with 10 to 49 persons using AI",
+     "year": 2026,
+     "how": "added by the second reader: same survey",
+     "source": "Eurostat isoc_e_aits",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_e_aits?geo=EU27_2020&geo=PL&geo=DE&ai_tech=ANY&unit=PC_ENT",
+     "read": "2026-12-27"
+    },
+    {
+     "value": 0.175,
+     "unit": "share of Polish firms with 10 or more persons using AI",
+     "year": 2026,
+     "how": "added by the second reader: same survey",
+     "source": "Eurostat isoc_e_aits",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_e_aits?geo=EU27_2020&geo=PL&geo=DE&ai_tech=ANY&unit=PC_ENT",
+     "read": "2026-12-27"
+    },
+    {
+     "value": 0.369,
+     "unit": "share of German firms with 10 or more persons using AI",
+     "year": 2026,
+     "how": "added by the second reader: same survey; 0.198 in 2024 and 0.26 in 2025",
+     "source": "Eurostat isoc_e_aits",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_e_aits?geo=EU27_2020&geo=PL&geo=DE&ai_tech=ANY&unit=PC_ENT",
+     "read": "2026-12-27"
+    },
+    {
+     "value": 0.069,
+     "unit": "share of EU firms with 10 or more persons that have thought about AI and do not use it because they lack the skill",
+     "year": 2026,
+     "how": "added by the second reader: same survey; 0.071 in 2024 and 0.078 in 2025; for 50 to 249 persons 0.086, after 0.108 and 0.105",
+     "where_it_fails": "one of several reasons a firm could name; it is the nearest count of firms that wait for help",
+     "source": "Eurostat isoc_e_airnus",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_e_airnus?geo=EU27_2020&unit=PC_ENT&sinceTimePeriod=2024",
+     "read": "2026-12-27"
+    }
+   ],
+   "sources": [
+    {
+     "value": "BLS Business Employment Dynamics, table G",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "BLS Business Employment Dynamics, table G",
+     "url": "https://www.bls.gov/web/cewbd/table_g.txt",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Eurostat sbs_sc_ovw",
+     "unit": "source",
+     "year": 2024,
+     "how": "opened and read",
+     "source": "Eurostat sbs_sc_ovw",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sbs_sc_ovw?geo=EU27_2020&size_emp=20-49&size_emp=50-249&nace_r2=B-S_X_O_S94&indic_sbs=ENT_NR&lastTimePeriod=1",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Eurostat news, AI in enterprises",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "Eurostat news, AI in enterprises",
+     "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20251211-2",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "USAspending.gov award record",
+     "unit": "source",
+     "year": 2025,
+     "how": "opened and read",
+     "source": "USAspending.gov award record",
+     "url": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_N0018926FZ025_9700_N0018925DZ015_9700/",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "BLS Occupational Outlook, management analysts",
+     "unit": "source",
+     "year": 2025,
+     "how": "opened and read",
+     "source": "BLS Occupational Outlook, management analysts",
+     "url": "https://www.bls.gov/ooh/business-and-financial/management-analysts.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Regulation (EU) 2024/1689",
+     "unit": "source",
+     "year": 2024,
+     "how": "opened and read",
+     "source": "Regulation (EU) 2024/1689",
+     "url": "http://publications.europa.eu/resource/celex/32024R1689",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Regulation (EU) 2026/1744",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "Regulation (EU) 2026/1744",
+     "url": "http://publications.europa.eu/resource/celex/32026R1744",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "BAFA, Unternehmensberatung",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "BAFA, Unternehmensberatung",
+     "url": "https://www.bafa.de/DE/Wirtschaft/Beratung_Finanzierung/Unternehmensberatung/unternehmensberatung_node.html",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Eurostat isoc_eb_ai",
+     "unit": "source",
+     "year": 2025,
+     "how": "opened and read",
+     "source": "Eurostat isoc_eb_ai",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ai?geo=EU27_2020&indic_is=E_AI_TANY&unit=PC_ENT&lastTimePeriod=1",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Eurostat isoc_e_aias",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read by the second reader",
+     "source": "Eurostat isoc_e_aias",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_e_aias?geo=EU27_2020&geo=DE&geo=PL",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Federal funding database, Germany",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read by the second reader",
+     "source": "Federal funding database, Germany",
+     "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/BMWi/rahmenrichtlinie-zur-foerderung-unternehmerischen.html",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Chamber of commerce Regensburg, consulting grant",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read by the second reader",
+     "source": "Chamber of commerce Regensburg, consulting grant",
+     "url": "https://www.ihk.de/regensburg/fachthemen/finanzierung-und-krisenmanagement/finanzierung/beratungsfoerderung-fuer-den-mittelstand-3496712",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Eurostat isoc_e_aits",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read by the second reader",
+     "source": "Eurostat isoc_e_aits",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_e_aits?geo=EU27_2020&geo=PL&geo=DE&ai_tech=ANY&unit=PC_ENT",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Eurostat news of 2026-12-15",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read by the second reader",
+     "source": "Eurostat news of 2026-12-15",
+     "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261215-2",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Eurostat isoc_e_airnus",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read by the second reader",
+     "source": "Eurostat isoc_e_airnus",
+     "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_e_airnus?geo=EU27_2020&unit=PC_ENT&sinceTimePeriod=2024",
+     "read": "2026-12-27"
+    }
+   ],
+   "second_reader": "2026-12-27"
+  },
+  {
+   "id": "gate-06",
+   "name": "Carrying tested know-how from Ukraine to Europe",
+   "what": "Taking what was learned under war, civil or defence, into European firms, services and forces. This row is no legal advice; a person who means to do any of the defence part needs an export lawyer first.",
+   "who_pays": [
+    {
+     "value": 150000000000,
+     "unit": "euros, ceiling of EU SAFE loans to member states for joint defence buying",
+     "year": 2025,
+     "how": "loans, to be paid out until 2030-12-31; not money for know-how as such",
+     "where_it_fails": "a ceiling for loans with which states buy arms together; it is no market for know-how, and no share of it was found to go there",
+     "source": "Regulation (EU) 2025/1106",
+     "url": "http://publications.europa.eu/resource/celex/32025R1106",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": 300000000,
+     "unit": "euros, EU Ukraine Support Instrument inside EDIP, 2025-12-30 to 2027-12-31",
+     "year": 2025,
+     "how": "current prices; its aims name technical assistance and exchange of personnel beside factories and joint buying (Article 22(2)); it does not pay for the arms themselves (Article 3(3)); only legal entities set up and managed in the EU or Ukraine may receive it, one controlled from any other outside country only with guarantees approved by its member state (Article 26), and Ukraine or a Ukrainian firm must take part (Article 27(7))",
+     "source": "Regulation (EU) 2025/2643",
+     "url": "http://publications.europa.eu/resource/celex/32025R2643",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "nobody has counted",
+     "unit": "civil buyers of Ukrainian know-how (energy repair, mine clearing and the like)",
+     "year": 2026,
+     "how": "not searched to the end: the search budget was used up",
+     "source": "Regulation (EU) 2025/2643",
+     "url": "http://publications.europa.eu/resource/celex/32025R2643",
+     "read": "2026-12-27"
+    }
+   ],
+   "price": [
+    {
+     "value": "nobody has counted",
+     "unit": "price paid for passing on know-how",
+     "year": 2026,
+     "how": "no public award found",
+     "source": "USAspending.gov award search",
+     "url": "https://api.usaspending.gov/api/v2/search/spending_by_award_count/",
+     "read": "2026-12-27"
+    },
+    {
+     "value": 3000,
+     "unit": "US dollars a year, the lowest fee for registration with the Directorate of Defense Trade Controls (every new registrant)",
+     "year": 2026,
+     "how": "added by the second reader: text of the rule; 4,000 at renewal with one to five approvals in the year before, more above that",
+     "where_it_fails": "what it costs to be allowed to ask, not what know-how brings",
+     "source": "22 CFR 122.3",
+     "url": "https://www.law.cornell.edu/cfr/text/22/122.3",
+     "read": "2026-12-27"
+    }
+   ],
+   "how_many_stand_there": [
+    {
+     "value": "nobody has counted",
+     "unit": "people or firms doing this",
+     "year": 2026,
+     "how": "no count found; arms brokers register with the US State Department but no number was opened",
+     "source": "22 CFR 129.3",
+     "url": "https://www.law.cornell.edu/cfr/text/22/129.3",
+     "read": "2026-12-27"
+    }
+   ],
+   "rules": [
+    {
+     "value": "May hand on information that is already published: it is outside both US rule books as technical data or technology (ITAR public domain; EAR published).",
+     "unit": "may, US rules",
+     "year": 2026,
+     "how": "but see the first may-not: published information does not make tailored help with defence articles free; the ITAR list of public places does not name the internet, and putting out controlled data oneself needs approval first (120.34(a)(7)); the EAR does name the internet (734.7)",
+     "source": "22 CFR 120.34 and 15 CFR 734.7",
+     "url": "https://www.law.cornell.edu/cfr/text/22/120.34",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "Same for EAR: unclassified technology or software made public without restriction is not subject to the EAR (exceptions in paragraphs b and c).",
+     "unit": "may, US rules",
+     "year": 2026,
+     "how": "text of the rule",
+     "source": "15 CFR 734.7",
+     "url": "https://www.law.cornell.edu/cfr/text/15/734.7",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "May give civil help outside the listed matters. The US-person bans of the EAR that hold without any listing of goods are: nuclear explosive devices in any country not named in supplement 3 to part 744 (Germany is named there; Poland and Ukraine are not, so the ban holds for them); chemical and biological weapons anywhere in the world; missiles in Country Groups D:4 and E:2 and whole plants for chemical weapon precursors outside Country Group A:3 (none of the three countries is caught); military intelligence of Belarus, Burma, Cambodia, China, Russia, Venezuela and Country Groups E:1 and E:2; and help with advanced chips for Macau and Country Group D:5, with exceptions. Items and technology that are on the Commerce Control List can still need a licence; this was not checked item by item.",
+     "unit": "may, US rules",
+     "year": 2026,
+     "how": "reading of 744.6(b) and (c), supplement 3 to part 744 and the country groups in supplement 1 to part 740; the Commerce Country Chart was not opened",
+     "source": "15 CFR 744.6",
+     "url": "https://www.law.cornell.edu/cfr/text/15/744.6",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "May train a recipient in basic operation and maintenance of a US defence article lawfully exported to that same recipient, without a technical assistance agreement (not intermediate or depot maintenance); wider maintenance training in NATO countries only under the conditions of 124.2(c).",
+     "unit": "may, US rules",
+     "year": 2026,
+     "how": "narrow exemption",
+     "source": "22 CFR 124.2",
+     "url": "https://www.law.cornell.edu/cfr/text/22/124.2",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "May do plain administrative services that are not brokering: office space, hospitality, translation, visa help, collecting product and price information for a request for proposal, general goodwill at trade shows, advice by a lawyer.",
+     "unit": "may, US rules",
+     "year": 2026,
+     "how": "this list is an exclusion from brokering only; a translation that carries controlled technical data is another matter",
+     "source": "22 CFR 129.2(b)(2)(iv)",
+     "url": "https://www.law.cornell.edu/cfr/text/22/129.2",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "May not without State Department approval give assistance or training to foreign persons, at home or abroad, in design, development, manufacture, assembly, testing, repair, maintenance, operation or use of defence articles, or military training of foreign forces. This holds even if everything used is in the public domain. Poles, Germans and Ukrainians are foreign persons.",
+     "unit": "may not without approval, US rules",
+     "year": 2026,
+     "how": "defence article means what the US Munitions List designates; holders of US permanent residence and protected persons count as US persons, everybody else is a foreign person (120.62, 120.63); to get approval the US person hands in a proposed agreement (124.1(a))",
+     "source": "22 CFR 120.32 and 124.1(a)",
+     "url": "https://www.law.cornell.edu/cfr/text/22/124.1",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "Whoever engages in the United States in the business of making or exporting defence articles or furnishing defence services must register with the Directorate of Defense Trade Controls; one single occasion counts as being in the business. For a US citizen abroad the duty comes by another door: registration is as a rule needed before any approval is given (122.1(c)), and approval is needed everywhere (124.1).",
+     "unit": "may not without registration",
+     "year": 2026,
+     "how": "exemptions in 122.1(b)",
+     "source": "22 CFR 122.1(a) and (c)",
+     "url": "https://www.law.cornell.edu/cfr/text/22/122.1",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "May not broker defence articles or services (arranging, negotiating, promoting a sale) without registering, wherever in the world he lives; one single occasion is enough. Brokering of a foreign defence article arranged wholly within and only for NATO, its members, Australia, Israel, Japan, New Zealand or South Korea is free of the approval step, though not of registration; Ukraine is not on that list.",
+     "unit": "may not without registration or approval",
+     "year": 2026,
+     "how": "129.2(a) and (c), 129.3(a), 129.5(b); listed US-origin goods in 129.4(a)(2), drones and night vision among them, need approval in any case",
+     "source": "22 CFR 129.2, 129.4, 129.5",
+     "url": "https://www.law.cornell.edu/cfr/text/22/129.5",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "Penalty for wilful breach of the arms export law: up to 1,000,000 dollars or up to 20 years in prison, or both, for each breach.",
+     "unit": "penalty",
+     "year": 2026,
+     "how": "statute",
+     "source": "22 USC 2778(c)",
+     "url": "https://www.law.cornell.edu/uscode/text/22/2778",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "2021-09-09: EU dual-use rules in force; sending listed technology out of the EU by any means, telephone included, is an export and needs an authorisation (Articles 2 and 3). This binds him while he does it from Poland or Germany.",
+     "unit": "EU rule",
+     "year": 2021,
+     "how": "day derived: published 2021-06-11, in force on the ninetieth day after; duties",
+     "source": "Regulation (EU) 2021/821",
+     "url": "http://publications.europa.eu/resource/celex/32021R0821",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "EU technical assistance on listed dual-use items needs an authorisation when the authority has told the helper that they may serve weapons of mass destruction or their missiles, a military end use in a country under an arms embargo, or as parts for arms that were taken out without a permit (Article 4(1)). A helper who knows this himself must tell the authority, and the authority decides. Free are public domain information, basic research, help in or for the United States and the other countries of Annex II A part 2, and help for the armed forces of a member state.",
+     "unit": "EU rule",
+     "year": 2021,
+     "how": "Article 8; it means help given from the EU into a third country, or by an EU resident in a third country or to its residents (Article 2(10)), so bringing know-how from Ukraine into the EU is not this case; member states may go further (Article 8(4) and (5))",
+     "source": "Regulation (EU) 2021/821",
+     "url": "http://publications.europa.eu/resource/celex/32021R0821",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "Germany: a resident US citizen counts as Inlaender. Technical assistance outside the EU or to foreigners needs a licence only when the export office (BAFA) has told the helper that it serves nuclear, chemical or biological weapons or their missiles, a military end use in a country under an arms embargo, or nuclear plants in certain countries; if he knows it himself he must tell the office and wait for its decision (AWV 49 to 52). Sending listed military goods and technology out of Germany, to other EU states too, needs a licence (AWV 8 and 11).",
+     "unit": "German rule",
+     "year": 2026,
+     "how": "AWG 2(15) and (16); AWV 8, 11, 49 to 52; generally open information and basic research are free; the general licences that may ease transfers and the war weapons act were not read",
+     "source": "Aussenwirtschaftsverordnung",
+     "url": "https://www.gesetze-im-internet.de/awv_2013/__50.html",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "Germany, list goods: export of goods of Part I of the export list needs a licence.",
+     "unit": "German rule",
+     "year": 2026,
+     "how": "AWV 8(1)",
+     "source": "Aussenwirtschaftsverordnung 8",
+     "url": "https://www.gesetze-im-internet.de/awv_2013/__8.html",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "Germany, definition of resident: natural persons with home or usual stay in Germany.",
+     "unit": "German rule",
+     "year": 2026,
+     "how": "AWG 2(15)",
+     "source": "Aussenwirtschaftsgesetz 2",
+     "url": "https://www.gesetze-im-internet.de/awg_2013/__2.html",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "Poland: making or trading military goods, or trading military technology, as a business needs a concession (art. 7); technical assistance that passes on technology data counts as technology.",
+     "unit": "Polish rule",
+     "year": 2019,
+     "how": "read in the text of 2019 (in force 2019-08-01) and in the consolidated text of 2023 (Dz.U. 2023 poz. 1743), where article 7 says the same; the act of 13 March 2026 (Dz.U. 2026 poz. 471) changes only the marking of weapons in it, from 2026-04-08; a second change (Dz.U. 2026 poz. 646, in force 2026-05-29) was not read",
+     "source": "Ustawa z 13 czerwca 2019 r. (Dz.U. 2019 poz. 1214)",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2019/1214/text.html",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "2027-02-22",
+     "unit": "day in force of the new US rule easing reexport and retransfer and adding general licences",
+     "year": 2026,
+     "how": "interim final rule published 2026-12-22, comments until 2027-02-05; full text read, not only the abstract: section 126.8 frees only US-origin parts and components built into foreign arms that go to NATO, its member governments, Australia, Israel, Japan, New Zealand or South Korea; section 126.10 lets the State Department issue general licences, for defence services and brokering too; nobody can apply for one, a US person must be registered to use one, and this rule issues none",
+     "source": "Federal Register 2026-26072, full text",
+     "url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26072.txt",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "2027-06-01",
+     "unit": "day in force of changes to US Munitions List categories IV and XV",
+     "year": 2026,
+     "how": "interim final rule of 2026-12-21",
+     "source": "Federal Register 2026-25902",
+     "url": "https://www.federalregister.gov/api/v1/documents/2026-25902.json",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "Poland, trade control act of 29 November 2000: dealing in arms with other countries, technical help and the bringing in of listed arms technology among it, is allowed only under a permit (articles 3 and 6a). For arms, technical help means any technical support, instruction, training, passing on of knowledge and skills or consulting. Free: bringing dual-use goods into Poland (article 6c), and help with dual-use goods outside the cases of Article 8 of Regulation (EU) 2021/821 (article 6(3)).",
+     "unit": "Polish rule",
+     "year": 2026,
+     "how": "added by the second reader: in force since 2001-01-01, wording of 2026 in force since 2026-04-22; consolidated text of 2023 read together with the changing act; the permit is asked for by somebody who lives or is seated in Poland (article 9(1)); a single permit for arms holds for one year at most, a global one for three; the list of arms itself was not opened",
+     "where_it_fails": "own reading of a Polish text, not legal advice",
+     "source": "Ustawa z 29 listopada 2000 r. (Dz.U. 2023 poz. 1582)",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2023/1582/text.html",
+     "read": "2026-12-27"
+    }
+   ],
+   "what_a_us_citizen_may_do": [
+    {
+     "value": "May hand on information that is already published: it is outside both US rule books as technical data or technology (ITAR public domain; EAR published).",
+     "unit": "may, US rules",
+     "year": 2026,
+     "how": "but see the first may-not: published information does not make tailored help with defence articles free; the ITAR list of public places does not name the internet, and putting out controlled data oneself needs approval first (120.34(a)(7)); the EAR does name the internet (734.7)",
+     "source": "22 CFR 120.34 and 15 CFR 734.7",
+     "url": "https://www.law.cornell.edu/cfr/text/22/120.34",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "Same for EAR: unclassified technology or software made public without restriction is not subject to the EAR (exceptions in paragraphs b and c).",
+     "unit": "may, US rules",
+     "year": 2026,
+     "how": "text of the rule",
+     "source": "15 CFR 734.7",
+     "url": "https://www.law.cornell.edu/cfr/text/15/734.7",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "May give civil help outside the listed matters. The US-person bans of the EAR that hold without any listing of goods are: nuclear explosive devices in any country not named in supplement 3 to part 744 (Germany is named there; Poland and Ukraine are not, so the ban holds for them); chemical and biological weapons anywhere in the world; missiles in Country Groups D:4 and E:2 and whole plants for chemical weapon precursors outside Country Group A:3 (none of the three countries is caught); military intelligence of Belarus, Burma, Cambodia, China, Russia, Venezuela and Country Groups E:1 and E:2; and help with advanced chips for Macau and Country Group D:5, with exceptions. Items and technology that are on the Commerce Control List can still need a licence; this was not checked item by item.",
+     "unit": "may, US rules",
+     "year": 2026,
+     "how": "reading of 744.6(b) and (c), supplement 3 to part 744 and the country groups in supplement 1 to part 740; the Commerce Country Chart was not opened",
+     "source": "15 CFR 744.6",
+     "url": "https://www.law.cornell.edu/cfr/text/15/744.6",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "May train a recipient in basic operation and maintenance of a US defence article lawfully exported to that same recipient, without a technical assistance agreement (not intermediate or depot maintenance); wider maintenance training in NATO countries only under the conditions of 124.2(c).",
+     "unit": "may, US rules",
+     "year": 2026,
+     "how": "narrow exemption",
+     "source": "22 CFR 124.2",
+     "url": "https://www.law.cornell.edu/cfr/text/22/124.2",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "May do plain administrative services that are not brokering: office space, hospitality, translation, visa help, collecting product and price information for a request for proposal, general goodwill at trade shows, advice by a lawyer.",
+     "unit": "may, US rules",
+     "year": 2026,
+     "how": "this list is an exclusion from brokering only; a translation that carries controlled technical data is another matter",
+     "source": "22 CFR 129.2(b)(2)(iv)",
+     "url": "https://www.law.cornell.edu/cfr/text/22/129.2",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "May not without State Department approval give assistance or training to foreign persons, at home or abroad, in design, development, manufacture, assembly, testing, repair, maintenance, operation or use of defence articles, or military training of foreign forces. This holds even if everything used is in the public domain. Poles, Germans and Ukrainians are foreign persons.",
+     "unit": "may not without approval, US rules",
+     "year": 2026,
+     "how": "defence article means what the US Munitions List designates; holders of US permanent residence and protected persons count as US persons, everybody else is a foreign person (120.62, 120.63); to get approval the US person hands in a proposed agreement (124.1(a))",
+     "source": "22 CFR 120.32 and 124.1(a)",
+     "url": "https://www.law.cornell.edu/cfr/text/22/124.1",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "Whoever engages in the United States in the business of making or exporting defence articles or furnishing defence services must register with the Directorate of Defense Trade Controls; one single occasion counts as being in the business. For a US citizen abroad the duty comes by another door: registration is as a rule needed before any approval is given (122.1(c)), and approval is needed everywhere (124.1).",
+     "unit": "may not without registration",
+     "year": 2026,
+     "how": "exemptions in 122.1(b)",
+     "source": "22 CFR 122.1(a) and (c)",
+     "url": "https://www.law.cornell.edu/cfr/text/22/122.1",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "May not broker defence articles or services (arranging, negotiating, promoting a sale) without registering, wherever in the world he lives; one single occasion is enough. Brokering of a foreign defence article arranged wholly within and only for NATO, its members, Australia, Israel, Japan, New Zealand or South Korea is free of the approval step, though not of registration; Ukraine is not on that list.",
+     "unit": "may not without registration or approval",
+     "year": 2026,
+     "how": "129.2(a) and (c), 129.3(a), 129.5(b); listed US-origin goods in 129.4(a)(2), drones and night vision among them, need approval in any case",
+     "source": "22 CFR 129.2, 129.4, 129.5",
+     "url": "https://www.law.cornell.edu/cfr/text/22/129.5",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "Penalty for wilful breach of the arms export law: up to 1,000,000 dollars or up to 20 years in prison, or both, for each breach.",
+     "unit": "penalty",
+     "year": 2026,
+     "how": "statute",
+     "source": "22 USC 2778(c)",
+     "url": "https://www.law.cornell.edu/uscode/text/22/2778",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    }
+   ],
+   "until_when": [
+    {
+     "value": "2026-11-30",
+     "unit": "end of comments on a proposed US rule that would take items off the Munitions List and change definitions and exemptions",
+     "year": 2026,
+     "how": "proposed rule of 2026-10-01, no day in force; full text read: for defence services it only points to a new section 120.35, which leaves out plain descriptions of what a thing does and can do and holds nothing on help or training, so no new freedom there",
+     "source": "Federal Register 2026-20079, full text",
+     "url": "https://www.federalregister.gov/documents/full_text/text/2026/10/01/2026-20079.txt",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "2027-02-22",
+     "unit": "day from which the US State Department may issue general licences that cover defence services and brokering (22 CFR 126.10): the nearest thing found to what would open the gate wide for one person",
+     "year": 2026,
+     "how": "added by the second reader: from the text of the rule; it issues none itself, nobody can apply for one, and a US person must be registered to use one",
+     "source": "Federal Register 2026-26072, full text",
+     "url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26072.txt",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    }
+   ],
+   "need": "For defence: a US citizen needs an agreement approved by the State Department before any defence service, and as a rule registration before that (3,000 US dollars a year at the lowest); the rule speaks of the US person, not of a company. In Poland a concession to trade military technology as a business, and a permit for arms help to other countries and for bringing listed arms technology in; in Germany a licence to send listed technology out. For civil know-how: the skill itself, a check that nothing is on a control list, and a Ukrainian partner. Ukraine's own export rules were not opened.",
+   "against": "The strongest reason against: for one person the defence part stays shut until the State Department approves; that duty follows a US citizen everywhere and is not lifted by the information being public. The law does not ask for a company, but the EU money goes to established legal entities. The civil part is open but is then no gate. Warning: the 150 billion euros are a ceiling for loans with which states buy arms, not a market for know-how.",
+   "trend": [
+    {
+     "value": 150000000000,
+     "unit": "euros, SAFE ceiling set",
+     "year": 2025,
+     "how": "one decision, not a series",
+     "where_it_fails": "a ceiling for loans to states for arms, not money for know-how",
+     "source": "Regulation (EU) 2025/1106",
+     "url": "http://publications.europa.eu/resource/celex/32025R1106",
+     "read": "2026-12-27",
+     "second_reader": "2026-12-27"
+    },
+    {
+     "value": "nobody has counted",
+     "unit": "volume of know-how carried, 2023 to 2026",
+     "year": 2026,
+     "how": "not found",
+     "source": "Regulation (EU) 2025/2643",
+     "url": "http://publications.europa.eu/resource/celex/32025R2643",
+     "read": "2026-12-27"
+    }
+   ],
+   "sources": [
+    {
+     "value": "Regulation (EU) 2025/1106",
+     "unit": "source",
+     "year": 2025,
+     "how": "opened and read",
+     "source": "Regulation (EU) 2025/1106",
+     "url": "http://publications.europa.eu/resource/celex/32025R1106",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Regulation (EU) 2025/2643",
+     "unit": "source",
+     "year": 2025,
+     "how": "opened and read",
+     "source": "Regulation (EU) 2025/2643",
+     "url": "http://publications.europa.eu/resource/celex/32025R2643",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "USAspending.gov award search",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "USAspending.gov award search",
+     "url": "https://api.usaspending.gov/api/v2/search/spending_by_award_count/",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "22 CFR 129.3",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "22 CFR 129.3",
+     "url": "https://www.law.cornell.edu/cfr/text/22/129.3",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "22 CFR 120.34 and 15 CFR 734.7",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "22 CFR 120.34 and 15 CFR 734.7",
+     "url": "https://www.law.cornell.edu/cfr/text/22/120.34",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "15 CFR 734.7",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "15 CFR 734.7",
+     "url": "https://www.law.cornell.edu/cfr/text/15/734.7",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "15 CFR 744.6",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "15 CFR 744.6",
+     "url": "https://www.law.cornell.edu/cfr/text/15/744.6",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "22 CFR 124.2",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "22 CFR 124.2",
+     "url": "https://www.law.cornell.edu/cfr/text/22/124.2",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "22 CFR 129.2(b)(2)(iv)",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "22 CFR 129.2(b)(2)(iv)",
+     "url": "https://www.law.cornell.edu/cfr/text/22/129.2",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "22 CFR 120.32 and 124.1(a)",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "22 CFR 120.32 and 124.1(a)",
+     "url": "https://www.law.cornell.edu/cfr/text/22/124.1",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "22 CFR 122.1(a)",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "22 CFR 122.1(a)",
+     "url": "https://www.law.cornell.edu/cfr/text/22/122.1",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "22 CFR 129.2, 129.4, 129.5",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "22 CFR 129.2, 129.4, 129.5",
+     "url": "https://www.law.cornell.edu/cfr/text/22/129.5",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "22 USC 2778(c)",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "22 USC 2778(c)",
+     "url": "https://www.law.cornell.edu/uscode/text/22/2778",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Regulation (EU) 2021/821",
+     "unit": "source",
+     "year": 2021,
+     "how": "opened and read",
+     "source": "Regulation (EU) 2021/821",
+     "url": "http://publications.europa.eu/resource/celex/32021R0821",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Aussenwirtschaftsverordnung",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "Aussenwirtschaftsverordnung",
+     "url": "https://www.gesetze-im-internet.de/awv_2013/__50.html",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Aussenwirtschaftsverordnung 8",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "Aussenwirtschaftsverordnung 8",
+     "url": "https://www.gesetze-im-internet.de/awv_2013/__8.html",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Aussenwirtschaftsgesetz 2",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "Aussenwirtschaftsgesetz 2",
+     "url": "https://www.gesetze-im-internet.de/awg_2013/__2.html",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Ustawa z 13 czerwca 2019 r. (Dz.U. 2019 poz. 1214)",
+     "unit": "source",
+     "year": 2019,
+     "how": "opened and read",
+     "source": "Ustawa z 13 czerwca 2019 r. (Dz.U. 2019 poz. 1214)",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2019/1214/text.html",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Federal Register 2026-26072",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "Federal Register 2026-26072",
+     "url": "https://www.federalregister.gov/api/v1/documents/2026-26072.json",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Federal Register 2026-25902",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "Federal Register 2026-25902",
+     "url": "https://www.federalregister.gov/api/v1/documents/2026-25902.json",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Federal Register 2026-20079",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read",
+     "source": "Federal Register 2026-20079",
+     "url": "https://www.federalregister.gov/api/v1/documents/2026-20079.json",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "22 CFR 122.3",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read by the second reader",
+     "source": "22 CFR 122.3",
+     "url": "https://www.law.cornell.edu/cfr/text/22/122.3",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Consolidated text of the act of 2019 (Dz.U. 2023 poz. 1743)",
+     "unit": "source",
+     "year": 2023,
+     "how": "opened and read by the second reader",
+     "source": "Consolidated text of the act of 2019 (Dz.U. 2023 poz. 1743)",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2023/1743/text.html",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Federal Register 2026-26072, full text",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read by the second reader",
+     "source": "Federal Register 2026-26072, full text",
+     "url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26072.txt",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Ustawa z 29 listopada 2000 r. (Dz.U. 2023 poz. 1582)",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read by the second reader",
+     "source": "Ustawa z 29 listopada 2000 r. (Dz.U. 2023 poz. 1582)",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2023/1582/text.html",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Ustawa z 13 marca 2026 r. (Dz.U. 2026 poz. 471)",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read by the second reader",
+     "source": "Ustawa z 13 marca 2026 r. (Dz.U. 2026 poz. 471)",
+     "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/471/text.pdf",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Federal Register 2026-20079, full text",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read by the second reader",
+     "source": "Federal Register 2026-20079, full text",
+     "url": "https://www.federalregister.gov/documents/full_text/text/2026/10/01/2026-20079.txt",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "22 CFR 120.32",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read by the second reader",
+     "source": "22 CFR 120.32",
+     "url": "https://www.law.cornell.edu/cfr/text/22/120.32",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "22 CFR 120.62",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read by the second reader",
+     "source": "22 CFR 120.62",
+     "url": "https://www.law.cornell.edu/cfr/text/22/120.62",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "22 CFR 120.63",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read by the second reader",
+     "source": "22 CFR 120.63",
+     "url": "https://www.law.cornell.edu/cfr/text/22/120.63",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "22 CFR 129.4",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read by the second reader",
+     "source": "22 CFR 129.4",
+     "url": "https://www.law.cornell.edu/cfr/text/22/129.4",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Supplement 3 to 15 CFR part 744",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read by the second reader",
+     "source": "Supplement 3 to 15 CFR part 744",
+     "url": "https://www.law.cornell.edu/cfr/text/15/appendix-Supplement_No_3_to_part_744",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Supplement 1 to 15 CFR part 740, country groups",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read by the second reader",
+     "source": "Supplement 1 to 15 CFR part 740, country groups",
+     "url": "https://www.law.cornell.edu/cfr/text/15/appendix-Supplement_No_1_to_part_740",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Aussenwirtschaftsverordnung 11",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read by the second reader",
+     "source": "Aussenwirtschaftsverordnung 11",
+     "url": "https://www.gesetze-im-internet.de/awv_2013/__11.html",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Aussenwirtschaftsverordnung 49",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read by the second reader",
+     "source": "Aussenwirtschaftsverordnung 49",
+     "url": "https://www.gesetze-im-internet.de/awv_2013/__49.html",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Aussenwirtschaftsverordnung 51",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read by the second reader",
+     "source": "Aussenwirtschaftsverordnung 51",
+     "url": "https://www.gesetze-im-internet.de/awv_2013/__51.html",
+     "read": "2026-12-27"
+    },
+    {
+     "value": "Aussenwirtschaftsverordnung 52",
+     "unit": "source",
+     "year": 2026,
+     "how": "opened and read by the second reader",
+     "source": "Aussenwirtschaftsverordnung 52",
+     "url": "https://www.gesetze-im-internet.de/awv_2013/__52.html",
+     "read": "2026-12-27"
+    }
+   ],
+   "second_reader": "2026-12-27"
+  }
+ ],
+ "thin": [
+  "No price for any of the six gates as a service was found; prices given are tool list prices, one seller's payout rates, equipment awards, a grant's cost cap, a registration fee and nearest median pay.",
+  "No count of people standing in gates 2 to 6 as such; the counts are of neighbouring trades. For gate 1 the second reader found one count: the model firms in New York's register.",
+  "The web search budget ran out after the first searches; later pages were opened by known addresses, so trade body statements on what would open each gate are mostly missing.",
+  "Pages that refused (403 or empty) and were not forced: sagaftra.org, leginfo.legislature.ca.gov, americanbar.org, gartner.com, courtlistener.com, EUR-Lex (EU acts read instead through the Publications Office at publications.europa.eu); for the second reader also legiscan.com and law.justia.com. bls.gov and nysenate.gov refused plain requests and were read through the fetch tool.",
+  "SAG-AFTRA terms rest on a trade paper; California's day in force on law firms' notices, because the state's law site refused; the last step of the NO FAKES bill found is of June 2026, and it was not law.",
+  "US rules were read at Cornell LII (unofficial copy of the CFR and US Code), not at ecfr.gov.",
+  "Gate 6: the second reader has read the Polish acts of 2000 and 2019 with the change of March 2026 and the US country groups. Still not read: the Polish list of arms, a second change of the act of 2019 (Dz.U. 2026 poz. 646), German general licences and the war weapons act, the Commerce Country Chart and Ukraine's export rules. No legal advice.",
+  "Trend 2023 to 2026 has a real series only for EU firms using AI, and for the number of US firms with 20 to 499 employees; the share of US firms using AI by size was not looked up.",
+  "Second reader, 2026-12-27: every number and every day of a law was compared with its source but one, the 2,479 court decisions in gate 2, because the address of that page carries a person's name. Entries whose how begins with the words added by the second reader were read by one person only."
+ ]
+}

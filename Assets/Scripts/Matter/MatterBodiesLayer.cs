@@ -106,7 +106,6 @@ namespace Why.Matter
             new Spot("earth", Look.YoungEarth, 86, 22, 16),
             new Spot("earth", Look.Country, 80, 46),
             new Spot("earth", Look.Village, 66, 38),
-            new Spot("earth", Look.You, 44, 8),
             new Spot("earth", Look.FirstEarth, 20, 22, 16, 4.508e9),
             new Spot("earth", Look.Moon, 30, 12),
         };

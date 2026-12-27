@@ -190,18 +190,37 @@ def relax(P, home, r, high, steps=1500):
 
 
 def checked():
-    """The figures said of owners against the file they come from: says every one it cannot find there, rounded as it is said."""
-    held = collections.defaultdict(list)
+    """
+    Every stake of a holder typed into this file, drawn (STATE, RING) or said (CHIEF, RING), against control.json: prints each one that is not
+    there. A figure is there if it is one holder's shares or votes there, the sum of two, or the sum of what all states hold (Airbus: three).
+    "over 84%" and "more than 84%" (SpaceX) hold, for the words and for the ring, where the file has more.
+    """
+    held, states = collections.defaultdict(list), collections.defaultdict(float)
     same = {"google": "alphabet", "eli-lilly": "lilly", "exxon-mobil": "exxon", "johnson-and-johnson": "jnj"}
     control = build.load("research/chain/control.json")
-    for h in control["holds"]: held[same.get(h["of"], h["of"])] += [100 * h[k] for k in ("owns", "votes") if h.get(k)]
+    kind = {n["id"]: n.get("kind") for n in control["nodes"]}
+    for h in control["holds"]:
+        c = same.get(h["of"], h["of"])
+        held[c] += [100 * h[k] for k in ("owns", "votes") if h.get(k)]
+        if kind.get(h["who"]) == "state": states[c] += 100 * (h.get("owns") or 0)
     for s in control["steers"]:
         if s.get("votes"): [held[same.get(o, o)].append(100 * s["votes"]) for o in s["of"]]
-    for c, own in held.items():
-        sums = own + [a + b for i, a in enumerate(own) for b in own[i + 1:]] + ([100 * STATE[c][0]] if c in STATE and STATE[c][0] is not None else [])
-        for part in re.findall(r"([0-9.]+)%", CHIEF.get(c, "") + RING.get(c, (0, "", ""))[2]):
-            step = 10 ** -len(part.split(".")[1]) if "." in part else 1
-            if not any(abs(v - float(part)) <= step * .51 for v in sums) and not (c == "spacex" and part == "84"): print("not in control.json:", c, part + "%")
+    missing = []
+    for c in sorted(set(STATE) | set(RING) | set(CHIEF)):
+        own = held.get(c, [])
+        there = own + [a + b for i, a in enumerate(own) for b in own[i + 1:]] + ([states[c]] if c in states else [])
+        words = CHIEF.get(c, "") + " " + RING.get(c, (0, "", ""))[2]
+        over = re.search(r"(?:over|more than) [0-9.]+%", words)
+        typed = []                                                      # where, the figure in percent, how far off it may be, at least that much
+        if STATE.get(c, (None,))[0] is not None: typed.append(("STATE", 100 * STATE[c][0], .006, False))
+        if c in RING: typed.append(("RING", 100 * RING[c][0], .006, bool(over)))
+        for more, part in re.findall(r"(over |more than )?([0-9.]+)%", words):
+            typed.append(("said", float(part), .51 * (10 ** -len(part.split(".")[1]) if "." in part else 1), bool(more)))
+        for where, figure, off, least in typed:
+            if not any(abs(v - figure) <= off or (least and v >= figure) for v in there):
+                m = f"not in control.json: {c} {where} {round(figure, 2):g}%" + ("" if own else " (no holder of it there)")
+                if m not in missing: missing.append(m)
+    for m in missing: print(m)
     for (a, b), n in STAKES.items():
         if b in held and n and not any(abs(v - n) <= .51 for v in held[b]): print("stake not in control.json:", a, b, n)
 

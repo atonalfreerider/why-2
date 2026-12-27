@@ -7,8 +7,8 @@ namespace Why.Frontier
     /// <summary>
     /// What somebody owns, as it stands in their river: a ring of blades cut from facets, round the stream like the wheel of a turbine
     /// (PnRing.shader). The river runs through it and the blades catch their share; it turns by day and by night. Where it is said of how
-    /// many parts in a hundred they own, it is the thing everybody knows instead: a round cut into a hundred parts that faces whoever
-    /// looks, their parts side by side as one gold slice pulled out toward them, and from that slice alone a gold band into their head.
+    /// many parts in a hundred they own, it is the firm as it stands in the Tree instead: a crown, here of a hundred plates, that opens
+    /// toward whoever looks, their plates side by side in gold and a little out of it, and from these alone a gold band into their head.
     /// </summary>
     public sealed class PersonWheel
     {
@@ -17,8 +17,8 @@ namespace Why.Frontier
         /// <summary>Turns in a second.</summary>
         const float Turns = 0.035f;
 
-        /// <summary>The disc: how far its slice is pulled out and how thick it is (parts of its radius), how far its top leans back and how far it sways (degrees).</summary>
-        const float Pulled = 1f / 6, Thick = 0.20f, Leans = 24, Sways = 4;
+        /// <summary>The crown: how far their plates stand out of it (parts of its radius), how far its top leans back and how far it sways (degrees).</summary>
+        const float Pulled = 1f / 6, Leans = 33, Sways = 4;
 
         /// <summary>The gold band into the head: its strands, and its breadth where it leaves the slice and where it goes in, metres.</summary>
         const int Banded = 8;
@@ -97,8 +97,8 @@ namespace Why.Frontier
         }
 
         /// <summary>
-        /// The round of a hundred stands with its middle at this place of the stage, so large, its face toward the eye and leaning back a
-        /// little, the slice of so many parts toward the head, and the band from it into the head. here: how much of it is there, 0 to 1.
+        /// The crown of a hundred stands with its middle at this place of the stage, so large, open toward the eye and leaning back a little,
+        /// the plates that are theirs toward the head, and the band from these into the head. here: how much of it is there, 0 to 1.
         /// </summary>
         public void Cake(Vector3 middle, float radius, float here, float[] of, int parts, Vector3 head)
         {
@@ -113,7 +113,7 @@ namespace Why.Frontier
             if (dialOf != parts)
             {
                 if (dial != null) Object.Destroy(dial);
-                dial = Disc(dialOf = parts);
+                dial = Crown(dialOf = parts);
             }
 
             if (filter.sharedMesh != dial) filter.sharedMesh = dial;
@@ -134,8 +134,8 @@ namespace Why.Frontier
             tr.localRotation = turned;
             tr.localScale = Vector3.one * (radius * grown);
 
-            // from the middle of the slice's rim, the part nearest to them, into the middle of their head
-            Vector3 from = middle + turned * (new Vector3(0, 1 + Pulled - 0.03f, -0.5f * Thick) * (radius * grown)), way = head - from;
+            // from the rim of their plates, the part nearest to them, into the middle of their head
+            Vector3 from = middle + turned * (new Vector3(0, 1 + Pulled - 0.03f, -0.06f) * (radius * grown)), way = head - from;
             float far = way.magnitude;
             band.Lay(from, from + toward * (0.40f * far), head - way.normalized * (0.30f * far) + new Vector3(0, 0.05f * far, 0), head, BandWide * grown, BandIn, BandGold, grown, Mathf.Clamp01(here * 1.5f - 0.5f), far);
         }
@@ -182,53 +182,62 @@ namespace Why.Frontier
         }
 
         /// <summary>
-        /// The round cut into a hundred: radius 1 in its own plane, its face toward -z, as thick as a cake. The first so many parts, round +y,
-        /// are theirs: one slice, pulled out by a sixth of the radius. Each part is a face, a piece of the rim and, where the cut goes, a wall.
-        /// A corner knows where it lies before the slice is pulled, what it is part of (0 face, 1 rim, 2 wall of a cut) and whether it is theirs.
+        /// A firm as it stands in the Tree: a crown, a flat bowl of cut plates, here of a hundred, all of one size: radius 1, its opening toward
+        /// -z. So many of them, side by side round +y, are theirs and stand a little out of it. Each plate is a face and the four slants
+        /// round it; the outermost have an outside too. A corner knows where in its facet it is; a plate has its own place in the order of colours.
         /// </summary>
-        static Mesh Disc(int gold)
+        static Mesh Crown(int gold)
         {
             v.Clear();
             corner.Clear();
             turns.Clear();
             t.Clear();
-            const float part = 2 * Mathf.PI / 100, h = 0.5f * Thick;
-            for (int k = 0; k < 100; k++)
+            // as many plates in each ring as its area asks for
+            int[] round = { 8, 14, 20, 26, 32 };
+            List<(float off, int ring, int k)> order = new List<(float, int, int)>();
+            for (int j = 0; j < round.Length; j++)
+            for (int k = 0; k < round[j]; k++)
+                order.Add((Mathf.Abs(Mathf.DeltaAngle(0, 360f * k / round[j])) + 0.01f * j + (k > round[j] / 2 ? 0.001f : 0), j, k));
+            order.Sort((x, y) => x.off.CompareTo(y.off));
+            HashSet<(int, int)> own = new HashSet<(int, int)>();
+            for (int i = 0; i < gold && i < order.Count; i++) own.Add((order[i].ring, order[i].k));
+
+            const float gap = 0.013f, slant = 0.030f, high = 0.040f;
+            int before = 0, plate = 0;
+            for (int j = 0; j < round.Length; j++)
             {
-                bool theirs = k < gold;
-                float a = (k - 0.5f * gold) * part, b = a + part;
-                Vector3 pull = theirs ? new Vector3(0, Pulled, -0.03f) : Vector3.zero;
-                Vector3 On(float r, float at, float z) => new Vector3(r * Mathf.Sin(at), r * Mathf.Cos(at), z);
-                Vector3 c0 = On(0, a, -h), c1 = On(0, a, h), a0 = On(1, a, -h), a1 = On(1, a, h), b0 = On(1, b, -h), b1 = On(1, b, h);
-                void Piece(Vector3 x, Vector3 y, Vector3 z, int what)
+                float inner = j == 0 ? 0.075f : Mathf.Sqrt(before / 100f), outer = Mathf.Sqrt((before + round[j]) / 100f);
+                before += round[j];
+                for (int k = 0; k < round[j]; k++)
                 {
-                    foreach (Vector3 p in new[] { x, y, z })
+                    bool theirs = own.Contains((j, k));
+                    float mid = 2 * Mathf.PI * k / round[j], half = Mathf.PI / round[j], share = Mathf.Repeat(plate++ * 0.618034f, 1);
+                    Vector3 pull = theirs ? new Vector3(0, Pulled, -0.05f) : Vector3.zero;
+                    // a bowl: deepest in the middle. Within is how far a corner is drawn in from the edge of its plate, up how far it stands toward the eye
+                    Vector3 On(float r, float side, float within, float up)
                     {
-                        t.Add(v.Count);
-                        v.Add(p + pull);
-                        corner.Add(new Vector4(p.x, p.y, p.z, what));
-                        turns.Add(new Vector4(0, 0, 0, theirs ? 3 : 2));
+                        r += r < 0.5f * (inner + outer) ? within : -within;
+                        float at = mid + side * Mathf.Max(0.02f, half - within / Mathf.Max(r, 0.05f));
+                        return new Vector3(r * Mathf.Sin(at), r * Mathf.Cos(at), 0.40f * (1 - r * r) - up) + pull;
                     }
-                }
 
-                Piece(c0, a0, b0, 0);
-                Piece(a0, a1, b0, 1);
-                Piece(b0, a1, b1, 1);
-                // the walls of the cut: at both sides of the slice, and at both sides of the gap it leaves
-                if (k == 0 || k == gold)
-                {
-                    Piece(c0, c1, a1, 2);
-                    Piece(c0, a1, a0, 2);
-                }
-
-                if (k == gold - 1 || k == 99)
-                {
-                    Piece(c0, b0, b1, 2);
-                    Piece(c0, b1, c1, 2);
+                    float g = 0.5f * gap, w = g + slant;
+                    Vector3 a = On(inner, -1, g, 0), b = On(outer, -1, g, 0), c = On(outer, 1, g, 0), d = On(inner, 1, g, 0);
+                    Vector3 e = On(inner, -1, w, high), f = On(outer, -1, w, high), h = On(outer, 1, w, high), i = On(inner, 1, w, high);
+                    float what = theirs ? 3 : 2;
+                    Piece(e, f, h, i, share, what);
+                    Piece(a, b, f, e, share, what);
+                    Piece(b, c, h, f, share, what);
+                    Piece(c, d, i, h, share, what);
+                    Piece(d, a, e, i, share, what);
+                    if (j < round.Length - 1 && !theirs) continue;
+                    // the outside of the bowl, and of what stands out of it
+                    Vector3 back = new Vector3(0, 0, 0.09f), b1 = Vector3.Scale(b - pull, new Vector3(0.93f, 0.93f, 1)) + pull + back, c1 = Vector3.Scale(c - pull, new Vector3(0.93f, 0.93f, 1)) + pull + back;
+                    Piece(b1, c1, c, b, share, what);
                 }
             }
 
-            Mesh m = new Mesh { name = "PersonDial" };
+            Mesh m = new Mesh { name = "PersonCrown" };
             m.SetVertices(v);
             m.SetUVs(0, corner);
             m.SetUVs(1, turns);
@@ -236,6 +245,25 @@ namespace Why.Frontier
             m.bounds = new Bounds(Vector3.zero, new Vector3(20, 20, 20));
             m.UploadMeshData(true);
             return m;
+        }
+
+        /// <summary>A four-sided facet of the crown: two triangles, whose shared side is no edge.</summary>
+        static void Piece(Vector3 a, Vector3 b, Vector3 c, Vector3 d, float share, float what)
+        {
+            void Half(Vector3 x, Vector3 y, Vector3 z, Vector3 turned)
+            {
+                for (int k = 0; k < 3; k++)
+                {
+                    t.Add(v.Count);
+                    v.Add(k == 0 ? x : k == 1 ? y : z);
+                    corner.Add(new Vector4(k == 0 ? 1 : 0, k == 1 ? 1 : 0, k == 2 ? 1 : 0, share));
+                    turns.Add(new Vector4(turned.x, turned.y, turned.z, what));
+                }
+            }
+
+            // the side opposite its corner: a-c is the shared one
+            Half(a, b, c, new Vector3(1, 0, 1));
+            Half(a, c, d, new Vector3(1, 1, 0));
         }
 
         /// <summary>A thin band of the shape of a roof, so many straight pieces round.</summary>

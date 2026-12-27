@@ -34,7 +34,7 @@
 | **A narrow place** | the throat between two blades in a ring round the head: a flood presses from outside, and where few can pass it runs fast and bright | S26 |
 | **The year to come** | fifteen roads that end at a cut edge; behind it a gate for each, as high as the range. What came flies through it or past it | S8, S11 |
 | **Lands, trades** | strands of three bands lying on each other along their whole length; at most fourteen have a road ahead, the rest is one dark bed. Higher up means: grows faster than the rest | S4, S10 |
-| **What an owner owns** | a round cake of 100 parts beside the head, as many gold as the owner holds; those who work for them are a row of darker heads | S21 |
+| **What an owner owns** | the firm's crown as in the Tree, here of 100 cut plates and open toward the viewer, beside the head: as many gold as the owner holds, standing a little out of it; those who work for them are a row of darker heads | S21 |
 | **Helpers** | splinters of the mind; one flies at a time with its own sentence | S7 |
 | **Sun, planets, living things** | cut stones of few large facets; animals as small sculptures with a lit back line | S1, S2 |
 

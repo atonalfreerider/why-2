@@ -295,7 +295,7 @@ namespace Why.Frontier
             if (PersonState.Choosing) return "The light is what stays in a year";
             // at the first glance of a slice the picture is the round, and the line says how to read it
             PersonSelf one = PersonState.Self;
-            if (one != null && one.Work.Parts > 0 && PersonState.Beside == null && FrontierState.Lens == Lens.People) return one.You ? "The disc is the firm. Gold is what you own of it." : "The disc is the firm. Gold is what they own of it.";
+            if (one != null && one.Work.Parts > 0 && PersonState.Beside == null && FrontierState.Lens == Lens.People) return one.You ? "The crown is the firm. Gold is what you own of it." : "The crown is the firm. Gold is what they own of it.";
             switch (FrontierState.Lens)
             {
                 case Lens.Attention: return "Each point is 1,000 accounts";

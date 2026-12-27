@@ -2,7 +2,7 @@
 
 *Track 1, 27 December 2026. It goes on from [THEORY-3.md](THEORY-3.md) (four kinds of cause, three tiers). What is new: 249 equations written down and worked out ([book of laws](../../Tools/laws/README.md)), the clock set back 39 times ([scores](../../Tools/laws/clock/SCORES.md)), a machine that reads tried on 1,281 old cases ([result](../../Tools/laws/reads/RESULT.md)). Parts 1 to 6 were written before the last run, the thousands of lines of part 7.*
 
-**In one sentence:** the same fifteen kinds of law rule atoms, animals and people, but the nearer one comes to us, the less a law adds to the plain guess "as before", and what helps most is not a better curve but a number known from somewhere else.
+**In one sentence:** the same fifteen kinds of law rule atoms, animals and people, but the nearer one comes to us, the less the laws in our book add to the plain guess "as before", and what helps most is not a better curve but a number known from somewhere else.
 
 **The misses first.** I named the winner in 23 of 39 clocks and had hoped for 26. A machine that reads added nothing to the numbers, in none of four questions. For people, states, firms and machines a law was clearly better than the best simple guess in 4 of 16 clocks. 39 of the 106 steps from the Big Bang to now have no law at all.
 
@@ -22,7 +22,7 @@ Nearly every equation in the book is one of fifteen kinds, and the kinds answer 
 
 One kind appears late: a *game* needs somebody who reckons with the other, so matter has none. And exact laws, never seen to fail where they apply, thin out: 23 of the 27 in the book rule matter, 3 life, and the one in mind is again physics (forgetting costs heat).
 
-## 2. The nearer to us, the less a law adds
+## 2. The nearer to us, the less the laws in our book add
 
 | | Matter | Life | People, states, firms, machines |
 | --- | ---: | ---: | ---: |
@@ -81,7 +81,7 @@ What the 39 clocks teach. The first point was fixed as a question before the sco
 8. Take the width of the range from past misses, wider where past ranges were too narrow.
 9. Lock it, wait, count, and say the misses first.
 
-The forecasts of people, firms and states ([today](../../Tools/laws/today/PLAN.md)) are made this way.
+The forecasts of people, firms and states ([part 10](#10-from-today-on)) are made this way.
 
 ## 5. What a law does not do
 
@@ -140,3 +140,16 @@ The message of 27 December named laws and ideas. What became of each when it was
 - If in the next round laws with numbers from elsewhere do no better than fitted ones, the main sentence of part 3 falls.
 - If a machine that reads beats the count on questions locked today and settled in 2027 to 2031, part 3 loses a paragraph.
 - If the ranges for firms, states and leaders locked on 27 December 2026 hold far less than 8 of 10 truths, the recipe of part 4 is no good.
+
+## 10. From today on
+
+*522 forecasts, locked on 27 December 2026 ([what they say](../../Tools/laws/today/README.md), [plan](../../Tools/laws/today/PLAN.md)); each is settled by a number or a day.*
+
+The recipe was tried on past clocks first, and most of what I hoped to add fell on the way. For wars between states nothing beat the plain share. The law of growth is six in a hundred better than "as fast as in the last five years", and not since 1995. What firms keep of a dollar can be told better only for those that lose money. What is left is modest and can be counted:
+
+- **Heads of state.** Rules of the office and the usual share of its kind: of 29 leaders about 24 are still there at the end of 2027, 19 at the end of 2028, 10 or 11 at the end of 2030.
+- **States.** Growth is drawn back to the usual: India 4.1 a year to 2031, where the International Monetary Fund says 6.8 for 2031.
+- **Firms.** Large ones stay large: about eight of today's ten are among the ten at the end of 2031. How much one sells is wide open: NVIDIA between 252 and 748 billion dollars three years on.
+- **The machine that reads** gave its word beside every yes-or-no question. In 26 of 338 it is 25 points or more away from the count. From the end of 2027 on we see who was nearer.
+
+**One person** is the same recipe once more. What became of others who went [each of sixteen ways](../../Tools/laws/ways/README.md) is the class; one's own counts move it, slowly at first; [the engine](../../Tools/personal/README.md) lives five years a few thousand times. Two things I did not expect. Of twelve narrow places looked at for one person none is kept for anybody by law or custom: what one can hold is a seat beside it, for a time. And whether a place is narrow can be asked for cheaply, though not surely: if ten in a hundred say yes instead of five, four or more of forty do so in 58 of 100 tries, at the usual place in 14 (plain counting of chances). How well the engine foretells a life nobody has tested; it is held to counts, not to lives followed.

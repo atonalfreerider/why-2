@@ -1,59 +1,67 @@
 # The forms: cut from facets
 
-*Track 1, 22 December 2026. The owner asked for figures, Tree, space and hands that are "more digital, simple aesthetic and more accented polygonal, like future punk, techno, polygonal", so that one has "the idea of what the shape is representing, but it is edging more towards artistic rather than a literal 3D model". This page is the one language all forms share. The orders [S1 to S19](orders/) say what each builder makes.*
+*Track 1, 22 December 2026, written anew on 27 December after the owner's words of that day. First wish: figures, Tree and space "more digital, simple aesthetic and more accented polygonal, like future punk, techno, polygonal", so that one has "the idea of what the shape is representing, but it is edging more towards artistic rather than actual". Second wish: "I think we should just focus on the mind and the face of humans as actors in this causal universe"; leaves and husks "a little bit more abstract"; "the root and branching system is a very useful visual metaphor"; the blades of the compressor with "3 orders of magnitude between each fan blade".*
 
 ## The language
 
 1. **Solid faces out of the dark.** A form is a closed body of flat facets, each in one tone, lit from the upper left behind the viewer. It hides what is behind it. No haze of grains for a body, no smooth gradients over it.
-2. **Light only on the edges where the form turns**: the outline, the ridge of a back, the brow, the rim of a blade. Edges that only divide a face stay at a tenth of that. If all edges shine it is a wireframe, and the owner has turned wireframes down more than once.
-3. **Few facets, and each one meant.** An animal 80 to 250, a person 500 to 900, a hand 120, a planet 320. Test: at 60 pixels high a stranger still says what it is; at 600 pixels it looks cut on purpose, not badly loaded.
-4. **One facet, one colour.** Matter red, life green, mind blue. A thing of two tiers has some facets of the one and some of the other, in its true share. Never a blend, never a gradient between two.
-5. **Solid has happened, loose may come.** What is past and present is closed. What may come is the same facets, apart from each other: the further ahead, the wider the gaps, the smaller and the more tilted the plates.
+2. **Light only on the edges where the form turns**: the outline, the brow, the rim of a blade. Edges that only divide a face stay at a tenth of that. If all edges shine it is a wireframe, and the owner has turned wireframes down more than once.
+3. **Few facets, and each one meant.** A head 268, an animal 80 to 250, a planet 320. Test: at 60 pixels high a stranger still says what it is; at 600 pixels it looks cut on purpose, not badly loaded.
+4. **One facet, one colour.** Matter red, life green, mind blue, never blended. Steel for states, frames and what holds things. Gold only for unusual wealth. White only for being seen, or for what was measured.
+5. **Solid has happened or is proven, loose may come.** What may come is the same facets, apart from each other: the further ahead or the less likely, the wider the gaps, the smaller and the more tilted the plates.
 6. **It moves in steps.** Light runs from facet to facet, one lights as the last goes out, as on a circuit. Nothing on the screen is quite still, nothing flickers: a facet changes its tone over a third of a second or slower.
 7. **Same look everywhere**: `Assets/Resources/Shaders/WhyFacet.hlsl` holds the light, the tones and the edge. Use it, do not write another.
 
-What stays as it was: what every form means, its data, its place, the meaning of colour, height and area, the names, the number of names.
+**Gone for good, not to come back:** bodies, arms and hands, scales on a forearm, small walking figures, leaves, cups and husks, hulls under a crown, crosses and rings of wire for people.
 
 ## What each form is
 
-| Form | Was | Becomes |
+| Form | What one sees | Order |
 | --- | --- | --- |
-| Space | shells with a grid | **the wheel of a radial compressor**: every size we know by name is a blade that peels off our own line and sweeps outward, growing by the same factor as it goes. On a blade lies the body of that size; **a small bright spot on it is the whole of the next**, and a wedge of dark glass opens from that spot to the next body. Each rib across the wedge is ten times wider; words beside it say how many times |
-| Sun, planets | dotted spheres | cut stones: few large facets, seas and lands as facets of two tones |
-| Living things | outlines filled with grains | small sculptures of 80 to 250 facets with a lit back line |
-| Early humans, brains | dotted solids | the same walking bodies with 8 sides instead of 16, flat; the brain a cut stone inside the head |
-| A person | a smooth body of specks, waist-deep in the river | a cut figure on dry ground; **the river of value runs through the mind** |
-| What stays | a light in the chest | light in the mind, that runs down the arms into the hands |
-| What protects somebody | blades at the wrists | **armour on the forearm**: the same scales as in the cup on the Tree, one row for each year a rival would need. No protection, bare arms |
-| What an owner owns | a crowd in one river | a round **cake of 100 parts** between the owner and those who work; as many are gold as the owner holds of 100, pulled out as one slice, and only from that slice gold runs into the head |
-| Helpers | a swarm | splinters of the mind, called "Helpers"; one flies at a time with its own sentence, the others sit round the head. Another mind is a head in profile |
-| The years ahead | a cloud of grains | **literal roads**: plates that fork, as broad as they are likely, that leave from between the hands; a small figure of the same person walks one after the other |
-| The Tree | tubes with strands, round leaves | limbs cut like crystals, each long face in the colour of one tier; leaves are shards; pads are cut hulls |
-| The work that is not drawn | a grey line of text | a **dark wood** behind the Tree, with as many leaves as are missing |
-| The year to come | a bundle of lines | fifteen roads that end at a cut edge; behind it a **gate** for each: as high as the range. What came flies through it or past it |
-| Many lands, many trades | bars that changed colour along the way | strands of three bands lying on each other along their whole length; at most fourteen have a road ahead, the rest is one dark bed. Higher up means: grows faster than the rest |
+| **A person** | a head: a face, solid and dark with light on its hard sides, and a vault of glass, full of **the mind**, a stone of 28 shards. It looks about by itself, eyes first. Nobody's portrait. `Why.Head`, one mesh for everybody; `HeadShapes.Anyone` for whoever the viewer is | [S21](orders/S21-heads.md) |
+| **What made them** | five cut roots from below into the neck, as thick as their share | S21 |
+| **The forebears** | the same net of a head, in green, each with its own mind at its true size | S21 |
+| **Who will still be there** | a head as solid as its chance: at 73 of 100, 73 of 100 facets sit in place, the others hang loose round it | [S25](orders/S25-set-the-clock.md) |
+| **A moat** | flat rings lying level, round a crown or a neck, one for each year a rival would need. No moat, no ring | [S22](orders/S22-plates-and-rings.md) |
+| **The Tree** | roots, trunk and branches cut like crystals, each long face in the colour of one tier; a crown is a thin shell of triangles that its forks hold up, one plate for each billion dollars that stayed | S22 |
+| **The work that is not drawn** | a dark wood behind the Tree: bare forks with a few dark plates | S22 |
+| **Space** | the wheel of a compressor: ten blades that peel off our own line, each **a thousand times wider** than the next; the bright spot on a blade is the whole of the next, three ribs between them, each ten times wider | [S23](orders/S23-a-thousand-times.md) |
+| **The laws** | roots under the Big Bang: five questions, fifteen figures, each plate a law. Laws and rules sit in place, models a little loose, guesses hover, the fallen lie dark on the ground | [S24](orders/S24-the-roots.md) |
+| **A law at work** | its formula on the arc from cause to effect, and one quiet line in every view: "5 rules at work here" | S24 |
+| **A clock set back** | what was known in cut planks up to a curtain of steel; behind it loose planks, one road for each law; what came grows on, solid, with white edges | S25 |
+| **The years ahead of one person** | roads of loose plates from the brow, as broad as they are likely; a splinter of the mind runs along them | S21 |
+| **One's own next years** | roads as high as what is kept and as broad as the share that pays its own way; a hundred shards, each a life, walk along the chosen one | [S26](orders/S26-your-ways.md) |
+| **A narrow place** | the throat between two blades in a ring round the head: a flood presses from outside, and where few can pass it runs fast and bright | S26 |
+| **The year to come** | fifteen roads that end at a cut edge; behind it a gate for each, as high as the range. What came flies through it or past it | S8, S11 |
+| **Lands, trades** | strands of three bands lying on each other along their whole length; at most fourteen have a road ahead, the rest is one dark bed. Higher up means: grows faster than the rest | S4, S10 |
+| **What an owner owns** | a round cake of 100 parts beside the head, as many gold as the owner holds; those who work for them are a row of darker heads | S21 |
+| **Helpers** | splinters of the mind; one flies at a time with its own sentence | S7 |
+| **Sun, planets, living things** | cut stones of few large facets; animals as small sculptures with a lit back line | S1, S2 |
 
 ## The mind in the river
 
-Everything of value that runs past a person runs through their mind first; the hands are where it goes out again. So:
+A person is **a tree lying on its side**: roots from the past into the neck, the mind where everything passes through, branches ahead of the brow. Past on the left, future on the right, as on the bar of time.
 
-- The river comes from its crown on the Tree at the height of the head, as broad as the money is. In the last metre and a half before the person its hundred strands draw together, pass **through the head**, open again behind it and fade within a metre and a half.
-- Inside the head is the **mind**: a cut stone of 20 to 80 shards. Each strand that passes lights the shard it goes through in its own colour, one after the other. What stays makes the stone shine; the area of that light is the money, as everywhere.
-- The strands that stay turn to the light of what stays *in the mind* and run down: nape, shoulders, elbows, wrists, into the palms. The old way (hand to heart) is reversed.
-- From the hands the web goes out: thin struts to the first plates of the roads.
-- Nobody stands in water any more. Those who work for an owner have the owner's river running through their heads, one after the other: that is what an owner owns.
+- The river comes from its crown on the Tree, draws together, enters **at the nape** and passes the mind. Each strand lights the shard it goes through in its own colour, one after the other.
+- What stays, stays in the mind and makes it shine; the area of that light is the money, as everywhere. What runs on leaves under the chin and falls away.
+- The years ahead begin **at the brow**.
+- Those who work for an owner have the owner's river running through their heads, one after the other: that is what an owner owns.
 
 ## The roads ahead
 
-The eight hundred lives that were always worked out are drawn as roads. At the years 1, 2, 3, 5, 7, 10, 14 and 20 the lives are sorted by what they keep against today: less than a third, up to two thirds, about the same, twice and more, five times and more, thirty times and more; and those who lost their work or died. Each lane is a road; where lives change lanes, a narrower road crosses. **Breadth is how many of the lives go there.** Up is money, one metre for ten times as much, as before. A road turns gold beyond the line where nine of ten earn less, and its edges turn white where that life is widely known (over 10,000 followers): so both ladders can be seen, that of money and that of being seen.
+Hundreds of lives are worked out and drawn as roads. **Breadth is how many of the lives go there.** Up is money, on a scale where ten times as much is one step, with room for debt. A road turns gold beyond the line where nine of ten earn less, and its edges turn white where that life is widely known (over 10,000 followers).
 
-The mind tries the roads: one lights up at a time, a small cut figure of the same person walks it from today to its last year in about four seconds, and its words stand there ("10 of 100: twice as much and more"). The likely ones come round as often as they are likely.
+One road lights up at a time and its words stand there ("10 of 100: twice as much and more"). The likely ones come round as often as they are likely.
 
 ## From one picture to the next
 
 *Added after three strangers had seen the first films: "that felt like another film; nothing carries me over."*
 
-- No picture fades out while another fades in. **Something the viewer knows goes along and becomes something in the next picture**: the crowns of the Tree lie down as strands, with their names; the plates of the fifteen roads draw together into the river; a person's broad road turns into the road of their kind of work.
+- No picture fades out while another fades in. **Something the viewer knows goes along and becomes something in the next picture**: the crowns of the Tree lie down as strands, with their names; the plates of the fifteen roads draw together into the river; a person's broad road turns into the road of their kind of work; in one's own life the one head never leaves the screen.
 - The edge between known and possible is one thing in every tab and stays in sight.
 - The camera is there before the plates are. What is new comes by growing out of something that stands, never out of the air.
 - Whoever has switched motion off gets a cut.
+
+## Words
+
+At most fourteen names at first glance. Letters never under 14 px at 1080p. Plain words, few of them, no name over a face or over another name. What a number is stands beside it: measured, worked out, or a guess with "≈". What a sentence may not claim: [must-not-say.md](must-not-say.md).

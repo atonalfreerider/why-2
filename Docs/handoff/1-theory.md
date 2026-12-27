@@ -1,7 +1,7 @@
 # Track 1: theory, prediction, and the design as a whole
 
 *For the deep session (Opus 5.6, effort xhigh; max for a single hard question). It thinks, tests and decides; it writes no app code, no narration and gathers no data itself. What it needs from
-the others it orders (see "Orders" in [README.md](README.md)). State of 22 December 2026, night: two sessions of this track are done. What it did and what comes next: [part 8](#8-where-to-start).*
+the others it orders (see "Orders" in [README.md](README.md)). State of 27 December 2026: three sessions of this track are done. What they did and what comes next: [part 8](#8-where-to-start).*
 
 What this track is for: **turn a picture that explains the present into a theory that can be wrong.** The app now shows a hierarchy of causes, moats, laws, a
 shifting field and fields of chances. Only a part of that has been tested, and the tests were humbling. The next step is not more pictures. It is to find which
@@ -45,6 +45,8 @@ The theory in one page, eight rules and what each forbids: [THEORY-2.md](../theo
 
 **Why things change**, across all three tiers, with seven rules that can lose and the day on which each is settled: [THEORY-3.md](../theory/THEORY-3.md). What the test one year ahead said, and 2027: [YEAR.md](../theory/YEAR.md).
 
+**The laws themselves, era by era, and how far each one sees:** [THEORY-4.md](../theory/THEORY-4.md), with 249 equations worked out ([book of laws](../../Tools/laws/README.md)), the clock set back 39 times and 522 forecasts from today. It is the newest page and the one to read first.
+
 The older theory of the economy scene is in [THEORY.md](../hills-design/THEORY.md): every actor runs one program (money in → a mind weighs desire against fear →
 money out → the next balance sheet). Two things in it are not yet in the new present: **the two rivers of desire and fear for every actor**, and **temper**
 (how far one looks ahead, how much one stakes, how much one guards), which today only moves the bodies on the map.
@@ -66,6 +68,9 @@ Tested means: against what really happened, by a rule fixed before the scores. T
 | Next year = where it stands + four fifths of its usual pace (the mean of five and of thirty years): off by 0.93 of a usual year's change, the best simple guess 1.02; 185 lines, 46 years; built anew by a second reader ([YEAR.md](../theory/YEAR.md)) | proven, but small: twenty lines carry nearly all of it, none of it shows on lines never revised |
 | The mean of a plain pace and of professionals beats the professionals | on five of eight American lines, and for growth in 155 countries |
 | The rule of the stop tells *whether* something falls: right in 18 of 21 real stops | counted, but it hangs on where one says that harm begins |
+| A law whose numbers were measured somewhere else beats the best simple guess in 67 of 100 clocks, one fitted to the curve in 27 ([RESULT.md](../../Tools/laws/clock/RESULT.md), Q1) | proven on 39 clocks that I chose, in all three tiers |
+| What the others of its kind did teaches more than a thing's own past: a miss of 0.86 against 0.97, 3,893 lines, 13 of 13 kinds (Q4) | proven, on lines that nobody chose |
+| The calendar of elections and the rules of the office tell who is still there: 83 of 100 of the next best count in democracies | counted, 11,279 cases since 1980; nothing gained elsewhere |
 
 | Fell | What the past said |
 | --- | --- |
@@ -86,6 +91,11 @@ Tested means: against what really happened, by a rule fixed before the scores. T
 | 26 causes written down beforehand (interest, oil, permits, profits …) make next year's forecast better | 2 of 100, not proven; for consumer prices they did harm |
 | Matter and life foretell mind at ten years, not the reverse | true by its own measure (+6.8 against −0.9 of 100), and gone once a country's output is known |
 | Gap to the richest, investment, schooling, trade explain a land's growth | fine stories; without them the forecast was no worse |
+| One can see in the line which law it follows (Q2) | 3 in 100 worse than one plain law for all |
+| I know beforehand which law wins (Q5) | 23 of 39, where my own sureness said 26 |
+| A model that reads the page knows more than the numbers ([reads](../../Tools/laws/reads/RESULT.md)) | in none of four questions, 1,281 cases |
+| Something foretells a new war between states better than the plain share | nothing did |
+| Alpha, beta, gamma, delta are four kinds of people; E8 is the law of all particles; the holofractal sum gives sizes | each fell on a number ([THEORY-4.md](../theory/THEORY-4.md), part 6) |
 
 Sentences that must not come back to the screen are collected in [must-not-say.md](must-not-say.md).
 
@@ -104,7 +114,8 @@ And one lesson about ourselves: we gave the seven promises 46 of 100 on average,
 The weak points:
 
 1. **Everything judged by a language model has seen the end of history.** Needs, months, moats, gates and the stop rule cannot be tested on the past: whoever judged them
-   knows how it went. Only the future is free of that. **The clock started on 22 December 2026**: 106 questions are locked ([register](../../Tools/frontier/predict/register/README.md)). Five can be read in 2027, three of four not before 2031.
+   knows how it went. Only the future is free of that. **The clock started on 22 December 2026**: 106 questions are locked ([register](../../Tools/frontier/predict/register/README.md)). Five can be read in 2027, three of four not before 2031. Since 27 December a second set
+   is locked that is settled sooner: 522 forecasts of 29 states, 44 firms and their heads, 338 of them with a reading model's word beside the count ([today](../../Tools/laws/today/README.md)); many are due at the end of 2027.
 2. **The engine cannot see a turn.** Every voice looks at the last years and draws them on. Of 38 falling things, 20 stood higher ten years later; we cannot say which.
 3. **It cannot see a newcomer.** It forecasts only what already exists. The crown of 2036 may be something that has no name today.
 4. **What travels along a need?** The stop rule knows quantities only: what is missing, how long the stock lasts, who steps in. In 22 real disruptions a small engine of the same kind told harm from no harm 19 times, but only 12 times once every guess made by
@@ -341,7 +352,9 @@ Judge it by the five questions in `design/why.md`, against the three modes as th
 - *Decided on 22 December 2026:* the register is public ([direction.md](direction.md), message 5). The yes was given for the edition 2026-12; say so again when the next one is locked.
 - What becomes of the older economy scene.
 - Whether real people beyond Elon Musk, Donald Trump and Oprah Winfrey may be told as lives. Today others appear only with public figures' public data: the richest, the most followed, heads and owners of firms.
-- When narration may be recorded again (not approved at present).
+- When narration may be recorded again (not approved at present), and when films are made again (not now: the word of 27 December 2026).
+- **Chemistry in the book of laws.** A safeguard stopped the helper that wrote the era of chemistry on 27 December 2026. Fifteen laws had been written before the notice came; they lie on the owner's computer, are in no commit and in no picture. Whether they go in, are written anew in another session, or stay out is the owner's to say. Until then nobody works on them.
+- **The terms of the Correlates of War data.** Two clocks (new wars, the strength of the great powers) and nothing else wait for them. The page says that by downloading one agrees: no commercial use, name every data set, hand it to no third party without written leave. Copies lie on the owner's computer only, unread by any result; nothing of them is in the repository. With a yes the two clocks are run and shown; with a no the copies are deleted.
 
 ## 8. Where to start
 
@@ -350,12 +363,15 @@ with the accounts of others, and a wrong conclusion about the chain; all mended,
 
 **Done in the second session (22 December 2026):** why things change ([THEORY-3.md](../theory/THEORY-3.md), 122 findings each opened twice, 50 objections worked in); 200 lines of public data fetched and checked; the forecast one year ahead on 46 years, locked first, then built anew by one reader and attacked by another; 2027; a small world of who climbs; the language of facets for all forms ([forms.md](forms.md)) with ten orders built by helpers; silent films.
 
+**Done in the third session (27 December 2026):** 249 equations from before the Big Bang to this year, each with a function that runs and a number that somebody measured ([book of laws](../../Tools/laws/README.md)); the clock set back 39 times and tried on 3,893 lines ([clock](../../Tools/laws/clock/RESULT.md)); a reading model tried on 1,281 hidden cases ([reads](../../Tools/laws/reads/RESULT.md)); 522 forecasts of leaders, firms, chiefs and the richest, locked ([today](../../Tools/laws/today/README.md)); what became of others who went each of sixteen ways ([ways](../../Tools/laws/ways/README.md)) and an engine for one person's next sixty months ([personal](../../Tools/personal/README.md)); people as heads only, the Tree more abstract, blades of space a thousand times apart; orders S20 to S26 and R20 to R26.
+
 **Next session, in this order:**
 
-1. Read this page, then [THEORY-3.md](../theory/THEORY-3.md), parts 3 and 6.
-2. **Breaks.** A pace holds in calm years and fails in 2009, 2020, 2021. The next question is not when a break comes, but what then falls and how far: rule R2 on the breaks since 1970, with the plan written first.
-3. **Experiment 6**, who is not here yet. It needs nothing new, and "one bud without a name" may be the most honest thing we could draw.
-4. **The hint about causes**: they helped for unemployment, output and jobs in building, and were picked out afterwards. A new plan, other countries' data, the same signs.
-5. Look at what research has brought in [orders/](orders/): R3 opens 5b, R12 the chain, R11 the peak, R13 the shelves.
-6. **Experiment 4**, the thousand Trees: a pace is now four fifths of the usual one.
-7. Every quarter a new edition of the register (the next in March 2027), and `python3 Tools/frontier/predict/register/score.py 2026-12 due`.
+1. Read this page, then [THEORY-4.md](../theory/THEORY-4.md), then [THEORY-3.md](../theory/THEORY-3.md), parts 3 and 6.
+2. **Numbers from elsewhere** (the best lead now). Q1 and Q4 say the same from two sides. Next: for each line, find beforehand the nearest lines that are not of its own kind, and see whether the gain grows with their number. The plan first, on lines that were in none of the tests.
+3. **Breaks.** A pace holds in calm years and fails in 2009, 2020, 2021. The next question is not when a break comes, but what then falls and how far: rule R2 on the breaks since 1970, with the plan written first.
+4. **Experiment 6**, who is not here yet. It needs nothing new, and "one bud without a name" may be the most honest thing we could draw.
+5. **The hint about causes**: they helped for unemployment, output and jobs in building, and were picked out afterwards. A new plan, other countries' data, the same signs.
+6. Look at what research has brought in [orders/](orders/): R3 opens 5b, R12 the chain, R11 the peak, R13 the shelves.
+7. **Experiment 4**, the thousand Trees: a pace is now four fifths of the usual one.
+8. In January 2028 `python3 Tools/laws/today/settle.py --due 2027` counts the first of the 522. Every quarter a new edition of the register (the next in March 2027), and `python3 Tools/frontier/predict/register/score.py 2026-12 due`.

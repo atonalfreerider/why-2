@@ -1,0 +1,214 @@
+{
+ "items": [
+  {
+   "name": "Planck clusters z=0.037",
+   "z": 0.037,
+   "truth": 2.888
+  },
+  {
+   "name": "Planck clusters z=0.072",
+   "z": 0.072,
+   "truth": 2.931
+  },
+  {
+   "name": "Planck clusters z=0.125",
+   "z": 0.125,
+   "truth": 3.059
+  },
+  {
+   "name": "Planck clusters z=0.171",
+   "z": 0.171,
+   "truth": 3.197
+  },
+  {
+   "name": "Planck clusters z=0.22",
+   "z": 0.22,
+   "truth": 3.288
+  },
+  {
+   "name": "Planck clusters z=0.273",
+   "z": 0.273,
+   "truth": 3.416
+  },
+  {
+   "name": "Planck clusters z=0.322",
+   "z": 0.322,
+   "truth": 3.562
+  },
+  {
+   "name": "Planck clusters z=0.377",
+   "z": 0.377,
+   "truth": 3.717
+  },
+  {
+   "name": "Planck clusters z=0.428",
+   "z": 0.428,
+   "truth": 3.971
+  },
+  {
+   "name": "Planck clusters z=0.471",
+   "z": 0.471,
+   "truth": 3.943
+  },
+  {
+   "name": "Planck clusters z=0.525",
+   "z": 0.525,
+   "truth": 4.38
+  },
+  {
+   "name": "Planck clusters z=0.565",
+   "z": 0.565,
+   "truth": 4.075
+  },
+  {
+   "name": "Planck clusters z=0.619",
+   "z": 0.619,
+   "truth": 4.404
+  },
+  {
+   "name": "Planck clusters z=0.676",
+   "z": 0.676,
+   "truth": 4.779
+  },
+  {
+   "name": "Planck clusters z=0.718",
+   "z": 0.718,
+   "truth": 4.933
+  },
+  {
+   "name": "Planck clusters z=0.783",
+   "z": 0.783,
+   "truth": 4.515
+  },
+  {
+   "name": "Planck clusters z=0.87",
+   "z": 0.87,
+   "truth": 5.356
+  },
+  {
+   "name": "Planck clusters z=0.972",
+   "z": 0.972,
+   "truth": 5.813
+  },
+  {
+   "name": "SPT clusters z=0.129",
+   "z": 0.129,
+   "truth": 3.01
+  },
+  {
+   "name": "SPT clusters z=0.265",
+   "z": 0.265,
+   "truth": 3.44
+  },
+  {
+   "name": "SPT clusters z=0.371",
+   "z": 0.371,
+   "truth": 3.53
+  },
+  {
+   "name": "SPT clusters z=0.416",
+   "z": 0.416,
+   "truth": 3.82
+  },
+  {
+   "name": "SPT clusters z=0.447",
+   "z": 0.447,
+   "truth": 4.09
+  },
+  {
+   "name": "SPT clusters z=0.499",
+   "z": 0.499,
+   "truth": 4.16
+  },
+  {
+   "name": "SPT clusters z=0.59",
+   "z": 0.59,
+   "truth": 4.62
+  },
+  {
+   "name": "SPT clusters z=0.628",
+   "z": 0.628,
+   "truth": 4.45
+  },
+  {
+   "name": "SPT clusters z=0.681",
+   "z": 0.681,
+   "truth": 4.72
+  },
+  {
+   "name": "SPT clusters z=0.742",
+   "z": 0.742,
+   "truth": 5.01
+  },
+  {
+   "name": "SPT clusters z=0.887",
+   "z": 0.887,
+   "truth": 4.97
+  },
+  {
+   "name": "SPT clusters z=1.022",
+   "z": 1.022,
+   "truth": 5.37
+  },
+  {
+   "name": "cloud J085726+185524",
+   "z": 1.7293,
+   "truth": 7.9
+  },
+  {
+   "name": "cloud J104705+205734",
+   "z": 1.7738,
+   "truth": 6.6
+  },
+  {
+   "name": "cloud Q1331+170",
+   "z": 1.7765,
+   "truth": 7.2
+  },
+  {
+   "name": "cloud Q0013-004",
+   "z": 1.9731,
+   "truth": 7.9
+  },
+  {
+   "name": "cloud J170542+354340",
+   "z": 2.0377,
+   "truth": 8.6
+  },
+  {
+   "name": "cloud J143912+111740",
+   "z": 2.4184,
+   "truth": 9.0
+  },
+  {
+   "name": "cloud J000015+004833",
+   "z": 2.5255,
+   "truth": 9.8
+  },
+  {
+   "name": "cloud J0812+3208",
+   "z": 2.6263,
+   "truth": 10.8
+  },
+  {
+   "name": "cloud J123714+064759",
+   "z": 2.6896,
+   "truth": 10.4
+  },
+  {
+   "name": "cloud Q0347-3819",
+   "z": 3.025,
+   "truth": 12.1
+  },
+  {
+   "name": "cloud J2100-0641",
+   "z": 3.0915,
+   "truth": 12.9
+  },
+  {
+   "name": "cloud J0816+1446",
+   "z": 3.2874,
+   "truth": 15.2
+  }
+ ]
+}

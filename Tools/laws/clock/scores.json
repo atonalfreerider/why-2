@@ -1,0 +1,3369 @@
+{
+ "helium": {
+  "name": "One second after the start",
+  "tier": "matter",
+  "asks": "How much of all ordinary stuff will be helium twenty minutes later?",
+  "kind": "table",
+  "unit": "share by weight",
+  "forecasts": 1,
+  "expected": "race",
+  "sure": 97,
+  "won": "race",
+  "best_simple": "as-it-stands",
+  "best_law": "race",
+  "ratio": 0.018,
+  "verdict": "better",
+  "turned": "known",
+  "held": "yes",
+  "moment": "One second after the start. All matter is a hot soup of loose particles.",
+  "why": "It knows when the balance between two particles breaks, and how fast one of them decays.",
+  "more": "Both speeds were measured in the laboratory. Of 100 heavy particles 24 are neutrons after a second, 12 when helium forms. Those make 24 in 100 by weight; 24.6 were found.",
+  "laws": {
+   "as-it-stands": {
+    "ratio": 1.0,
+    "miss": 0.3921,
+    "by": {}
+   },
+   "balance-kept": {
+    "ratio": 7.651,
+    "miss": 3.0,
+    "by": {}
+   },
+   "race": {
+    "ratio": 0.018,
+    "miss": 0.007228,
+    "by": {}
+   }
+  },
+  "note": "One measured number, so this case can only say how far off each reckoning is, not how often. 'race' is the book's full reckoning (helium-fraction: rates of neutron and proton followed step by step), which the book says comes out 1 in 100 below the full codes. Its 700 steps flatter it a little: with 5,600 it gives 0.2434 instead of 0.2440 (an own reckoning in the check: 0.2432). The light for each particle is not from the laboratory: it is read from the first light, which set out 380,000 years after this clock.",
+  "sources": [
+   {
+    "what": "share of helium in the first gas",
+    "source": "Aver and others 2026, LBT Yp Project IV",
+    "url": "https://arxiv.org/abs/2601.22238",
+    "licence": "a number from a paper (fact)",
+    "read": "2026-12-27"
+   },
+   {
+    "what": "the law's numbers: life of the neutron, neutrinos, nucleons for each particle of light",
+    "source": "Particle Data Group 2025, Big Bang Nucleosynthesis",
+    "url": "https://pdg.lbl.gov/2025/reviews/rpp2025-rev-bbang-nucleosynthesis.pdf",
+    "licence": "numbers from a review (facts)",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "sky-warmth": {
+  "name": "Looking back along the light",
+  "tier": "matter",
+  "asks": "How warm was the sky, seen from far galaxies, when their light set out?",
+  "kind": "table",
+  "unit": "kelvin",
+  "forecasts": 42,
+  "expected": "stretch",
+  "sure": 98,
+  "won": "stretch",
+  "best_simple": "stays",
+  "best_law": "stretch",
+  "ratio": 0.069,
+  "verdict": "better",
+  "turned": "known",
+  "held": "yes",
+  "moment": "Light sets out from galaxies far away, up to almost twelve billion years ago.",
+  "why": "Space stretches the light on its way, and nothing else happens to it.",
+  "more": "It needs two numbers: how warm the sky is here, and how far each light was stretched. Both are read off elsewhere.",
+  "laws": {
+   "stays": {
+    "ratio": 1.0,
+    "miss": 0.6403,
+    "by": {}
+   },
+   "stretch": {
+    "ratio": 0.069,
+    "miss": 0.04431,
+    "by": {}
+   }
+  },
+  "note": "42 values: 30 from the shadow of galaxy clusters (z below 1.1) and 12 from gas in front of quasars. The clouds lean on a correction for collisions that two groups make differently: with the other group's numbers for six of them the ratio is 0.09. Planck and SPT clusters partly overlap.",
+  "sources": [
+   {
+    "what": "measured warmth of the sky at other times (Extended Data Table 1)",
+    "source": "Riechers and others 2022, Nature 602, 58",
+    "url": "https://arxiv.org/abs/2202.00693",
+    "licence": "numbers from a paper's table (facts)",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "galaxy-ring": {
+  "name": "380,000 years after the start",
+  "tier": "matter",
+  "asks": "How far apart will galaxies like to stand today?",
+  "kind": "table",
+  "unit": "million parsecs, times h",
+  "forecasts": 1,
+  "expected": "sound",
+  "sure": 97,
+  "won": "sound",
+  "best_simple": "light",
+  "best_law": "sound",
+  "ratio": 0.04,
+  "verdict": "better",
+  "turned": "known",
+  "held": "yes",
+  "moment": "380,000 years after the start. The soup clears, and the last sound wave stops where it is.",
+  "why": "The distance was fixed in that one moment and has only been stretched since.",
+  "more": "Take the dark matter out and the same law misses by a third. A small rest of 2.5 in 100 is not explained.",
+  "laws": {
+   "light": {
+    "ratio": 1.0,
+    "miss": 0.6406,
+    "by": {}
+   },
+   "sound": {
+    "ratio": 0.04,
+    "miss": 0.0255,
+    "by": {}
+   },
+   "without-dark-matter": {
+    "ratio": 0.438,
+    "miss": 0.2806,
+    "by": {}
+   }
+  },
+  "note": "One measured number. It comes from the galaxies alone (no first light in it), so the test is fair; it is read under the usual model of space (flat, dark energy constant), which DESI itself now doubts a little. 'sound' is 2.5 in 100 too short, 3.5 times DESI's own error (0.73): nearest by far, but not exact. Its h and its matter are read from the same ripple in the first light, under the same model.",
+  "sources": [
+   {
+    "what": "h times the length of the ring, from galaxies and quasars alone",
+    "source": "DESI DR2 (arXiv:2503.14738), equation 17",
+    "url": "https://arxiv.org/abs/2503.14738",
+    "licence": "a number from a paper (fact)",
+    "read": "2026-12-27"
+   },
+   {
+    "what": "the laws' numbers: h, matter, ordinary matter, the moment of the ring",
+    "source": "Planck 2018 results VI, Table 2",
+    "url": "https://arxiv.org/abs/1807.06209",
+    "licence": "numbers from a paper's table (facts)",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "elements": {
+  "name": "Mendeleev's table, 1871",
+  "tier": "matter",
+  "asks": "What does an element weigh, how dense is it, at what warmth does it melt, if it is hidden and only its neighbours are known?",
+  "kind": "table",
+  "unit": "",
+  "forecasts": 231,
+  "expected": "table",
+  "sure": 80,
+  "won": "by-weight",
+  "best_simple": "by-weight",
+  "best_law": "table",
+  "ratio": 1.132,
+  "verdict": "worse",
+  "turned": "form",
+  "held": "half",
+  "moment": "1871. Mendeleev lays out his cards; some places stay empty.",
+  "why": "Weight climbs step by step, so the two next in weight tell more than the table.",
+  "more": "The table wins only where a property comes round again: the warmth at which an element melts. I had thought that it would win everywhere.",
+  "laws": {
+   "by-weight": {
+    "ratio": 1.0,
+    "miss": 0.1703,
+    "by": {}
+   },
+   "table": {
+    "ratio": 1.132,
+    "miss": 0.1928,
+    "by": {}
+   },
+   "usual": {
+    "ratio": 4.48,
+    "miss": 0.7629,
+    "by": {}
+   }
+  },
+  "note": "A table case, so no clock: 1871 is only the name. Elements that do not last carry the weight of one long-lived kind of atom, and those beyond lead stand as neighbours below. 'table' wins at the melting point (0.27 against 0.38), not at density or weight; without the weights it would win over all (0.88). For weights the mean of the four lies too high, because the rows grow longer downward: 11 for lithium, which weighs 7. 'by-weight' uses the hidden weight to find the element's place in the order, but that does not decide the case: tried in the check with the order of proton numbers, which gives nothing away, it does even better (0.148 instead of 0.170).",
+  "sources": [
+   {
+    "what": "atomic weight, density, melting point",
+    "source": "PubChem periodic table (NIH)",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/periodic-table/",
+    "licence": "public domain",
+    "read": "2026-12-27"
+   },
+   {
+    "what": "density of the liquid at its boiling point, for the elements that are gases",
+    "source": "Wikipedia element infoboxes",
+    "url": "https://en.wikipedia.org/wiki/Template:Infobox_nitrogen",
+    "licence": "bare facts (the pages are CC BY-SA 4.0)",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "comet": {
+  "name": "Halley's comet, run backward",
+  "tier": "matter",
+  "asks": "When did the comet come before, back to 240 BC?",
+  "kind": "line",
+  "unit": "days before 9 February 1986",
+  "forecasts": 19,
+  "expected": "gravity",
+  "sure": 97,
+  "won": "gravity",
+  "best_simple": "last-pace",
+  "best_law": "gravity",
+  "ratio": 0.053,
+  "verdict": "better",
+  "turned": "known",
+  "held": "half",
+  "moment": "1986. The comet has just passed. We run the pull of the Sun and the planets backward.",
+  "why": "Its year swings between 74 and 79 years with the pull of the planets, and only this law knows where they stood.",
+  "more": "It misses by 65 days on average over 2,200 years. Most of that is the push of the comet's own gas, which it leaves out.",
+  "laws": {
+   "gravity": {
+    "ratio": 0.053,
+    "miss": 65.49,
+    "by": {
+     "1": 38.83,
+     "2": 39.15,
+     "5": 90.72,
+     "10": 100.2
+    }
+   },
+   "last-pace": {
+    "ratio": 1.0,
+    "miss": 1245.0,
+    "by": {
+     "1": 615.2,
+     "2": 288.3,
+     "5": 837.9,
+     "10": 3737.0
+    }
+   },
+   "last-three": {
+    "ratio": 1.119,
+    "miss": 1394.0,
+    "by": {
+     "1": 216.3,
+     "2": 388.2,
+     "5": 1459.0,
+     "10": 4040.0
+    }
+   },
+   "stays": {
+    "ratio": 95.086,
+    "miss": 118400.0,
+    "by": {
+     "1": 28080.0,
+     "2": 56220.0,
+     "5": 140300.0,
+     "10": 281500.0
+    }
+   },
+   "usual-level": {
+    "ratio": 206.427,
+    "miss": 257000.0,
+    "by": {
+     "1": 173800.0,
+     "2": 202000.0,
+     "5": 286100.0,
+     "10": 393300.0
+    }
+   },
+   "usual-pace": {
+    "ratio": 1.219,
+    "miss": 1517.0,
+    "by": {
+     "1": 290.4,
+     "2": 755.7,
+     "5": 1387.0,
+     "10": 4165.0
+    }
+   }
+  },
+  "note": "The dates of 1531 and before are themselves a reckoning with Newton's pull and a push by the gas (from the sightings of 1607 to 1759, set right by Chinese records of 837, 374 and 141). They lie 2 days on average, at most 9, from the days seen in China, so a miss of 65 days is the law's. Back to 837 it comes from the gas left out: tried in the check with its push and JPL's full places of the planets, the miss is at most 2.3 days. In April of 837 the comet passed close by the Earth, and one return earlier even that fuller reckoning is 35 days off. The orbit of 1986 was fitted to sightings of 1835 to 1994; the returns of 1835 and 1910 are known at the first clock.",
+  "sources": [
+   {
+    "what": "dates of the earlier returns (orbits SAO/-239 to SAO/1910) and the orbit of 1986 (solution 75)",
+    "source": "NASA/JPL Horizons",
+    "url": "https://ssd.jpl.nasa.gov/horizons/",
+    "licence": "public domain (US government)",
+    "read": "2026-12-27"
+   },
+   {
+    "what": "the planets' ellipses, 3000 BC to 3000 AD (Tables 2a and 2b)",
+    "source": "JPL, Approximate positions of the planets",
+    "url": "https://ssd.jpl.nasa.gov/planets/approx_pos.html",
+    "licence": "public domain (US government)",
+    "read": "2026-12-27"
+   },
+   {
+    "what": "GM of the Sun and the planets (DE440)",
+    "source": "JPL, astrodynamic parameters",
+    "url": "https://ssd.jpl.nasa.gov/astro_par.html",
+    "licence": "public domain (US government)",
+    "read": "2026-12-27"
+   },
+   {
+    "what": "only to compare: 22 of the dates, and how far they lie from those seen in China (Table 5)",
+    "source": "Yeomans and Kiang 1981, Mon. Not. R. astr. Soc. 197, 633",
+    "url": "https://articles.adsabs.harvard.edu/pdf/1981MNRAS.197..633Y",
+    "licence": "numbers from a paper's table (facts)",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "tides": {
+  "name": "The harbour of San Francisco",
+  "tier": "matter",
+  "asks": "How high will the water stand, one month to a hundred years later?",
+  "kind": "line",
+  "unit": "metres",
+  "forecasts": 120,
+  "expected": "moon-and-sun",
+  "sure": 97,
+  "won": "moon-and-sun",
+  "best_simple": "stays",
+  "best_law": "moon-and-sun",
+  "ratio": 0.242,
+  "verdict": "better",
+  "turned": "known",
+  "held": "yes",
+  "moment": "San Francisco. One year of water levels is known.",
+  "why": "The beats of its waves come from the sky, not from the harbour.",
+  "more": "A hundred years on it misses by 19 cm, nearly all of it because the sea itself rose. A wave read off the water alone is half a turn wrong after fifty years.",
+  "laws": {
+   "last-pace": {
+    "ratio": 21.917,
+    "miss": 9.837,
+    "by": {
+     "30": 0.1476,
+     "365": 0.7937,
+     "3650": 3.136,
+     "18262": 15.01,
+     "36524": 30.1
+    }
+   },
+   "moon-and-sun": {
+    "ratio": 0.242,
+    "miss": 0.1088,
+    "by": {
+     "30": 0.0734,
+     "365": 0.07006,
+     "3650": 0.07979,
+     "18262": 0.1333,
+     "36524": 0.1875
+    }
+   },
+   "one-wave": {
+    "ratio": 0.969,
+    "miss": 0.435,
+    "by": {
+     "30": 0.3197,
+     "365": 0.275,
+     "3650": 0.437,
+     "18262": 0.7361,
+     "36524": 0.407
+    }
+   },
+   "stays": {
+    "ratio": 1.0,
+    "miss": 0.4488,
+    "by": {
+     "30": 0.1715,
+     "365": 0.5322,
+     "3650": 0.4204,
+     "18262": 0.4574,
+     "36524": 0.6627
+    }
+   },
+   "usual-level": {
+    "ratio": 1.045,
+    "miss": 0.4688,
+    "by": {
+     "30": 0.4457,
+     "365": 0.4165,
+     "3650": 0.4892,
+     "18262": 0.472,
+     "36524": 0.5206
+    }
+   },
+   "usual-pace": {
+    "ratio": 21.905,
+    "miss": 9.831,
+    "by": {
+     "30": 0.1825,
+     "365": 0.7305,
+     "3650": 3.136,
+     "18262": 15.01,
+     "36524": 30.1
+    }
+   }
+  },
+  "note": "The 37 waves fitted to 1898 alone come near to NOAA's own constants of today (the main lunar wave 0.55 against 0.58 m). The miss grows from 7 cm after a month to 19 cm after a hundred years, and what grows is the sea: after fifty years the water stands 13 cm higher than said, after a hundred 19, and without this shift the miss is 8 to 9 cm from the tenth year on. The program does not peek at this case (its clocks hang on its line); nonsense put after each of the 24 clocks changed no forecast.",
+  "sources": [
+   {
+    "what": "hourly water height at San Francisco, station 9414290, above mean sea level of 1983 to 2001",
+    "source": "NOAA CO-OPS, Tides and Currents",
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=9414290&product=hourly_height",
+    "licence": "public domain (United States government)",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "weather": {
+  "name": "Twelve towns",
+  "tier": "matter",
+  "asks": "How warm will the day be, one day to two weeks ahead?",
+  "kind": "line",
+  "unit": "kelvin",
+  "forecasts": 3156,
+  "expected": "fades-back",
+  "sure": 90,
+  "won": "fades-back",
+  "best_simple": "stays",
+  "best_law": "fades-back",
+  "ratio": 0.81,
+  "verdict": "better",
+  "turned": "form",
+  "held": "half",
+  "moment": "Twelve towns, any day since 1950.",
+  "why": "It joins two true things: the seasons come back, and today's odd warmth lives on for a while.",
+  "more": "It helps for about three days, not a week as I had said. From the fifth day on nothing beats the usual for the date.",
+  "laws": {
+   "fades-back": {
+    "ratio": 0.81,
+    "miss": 2.652,
+    "by": {
+     "1": 1.879,
+     "2": 2.464,
+     "3": 2.77,
+     "5": 2.775,
+     "7": 2.762,
+     "10": 2.854,
+     "14": 3.067
+    }
+   },
+   "last-pace": {
+    "ratio": 1.673,
+    "miss": 5.475,
+    "by": {
+     "1": 2.643,
+     "2": 4.505,
+     "3": 5.489,
+     "5": 6.2,
+     "7": 6.559,
+     "10": 6.436,
+     "14": 6.506
+    }
+   },
+   "stays": {
+    "ratio": 1.0,
+    "miss": 3.272,
+    "by": {
+     "1": 1.889,
+     "2": 2.805,
+     "3": 3.292,
+     "5": 3.596,
+     "7": 3.601,
+     "10": 3.648,
+     "14": 4.088
+    }
+   },
+   "usual-for-the-date": {
+    "ratio": 0.896,
+    "miss": 2.93,
+    "by": {
+     "1": 3.163,
+     "2": 2.929,
+     "3": 2.925,
+     "5": 2.8,
+     "7": 2.776,
+     "10": 2.866,
+     "14": 3.061
+    }
+   },
+   "usual-level": {
+    "ratio": 2.093,
+    "miss": 6.846,
+    "by": {
+     "1": 6.977,
+     "2": 6.786,
+     "3": 6.782,
+     "5": 6.834,
+     "7": 6.614,
+     "10": 6.904,
+     "14": 7.037
+    }
+   },
+   "usual-pace": {
+    "ratio": 1.0,
+    "miss": 3.273,
+    "by": {
+     "1": 1.889,
+     "2": 2.806,
+     "3": 3.292,
+     "5": 3.597,
+     "7": 3.603,
+     "10": 3.65,
+     "14": 4.09
+    }
+   }
+  },
+  "note": "No comparison with a great computing centre was made. Four stations have only 81 to 83 of 100 days, so 204 of 3,360 forecasts have no truth and Moscow has no clock after April 2013. The days themselves were on average 0.4 K warmer than the usual of the 30 years before. The program does not peek at this case; nonsense put after each of the 480 clocks changed no forecast.",
+  "sources": [
+   {
+    "what": "highest and lowest warmth of each day at eleven places",
+    "source": "NOAA NCEI, GHCN-Daily (Menne et al. 2012)",
+    "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/",
+    "licence": "CC0 1.0, so NOAA gives out this collection (registry.opendata.aws/noaa-ghcn); values from ECA&D, which may not be passed on, are left out",
+    "read": "2026-12-27"
+   },
+   {
+    "what": "highest and lowest warmth of each day at De Bilt (station 260)",
+    "source": "KNMI, daily values",
+    "url": "https://cdn.knmi.nl/knmi/map/page/klimatologie/gegevens/daggegevens/etmgeg_260.zip",
+    "licence": "CC BY 4.0",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "sunspots": {
+  "name": "Spots on the Sun",
+  "tier": "matter",
+  "asks": "How many spots will the Sun have?",
+  "kind": "line",
+  "unit": "yearly mean number",
+  "forecasts": 112,
+  "expected": "memory",
+  "sure": 60,
+  "won": "memory",
+  "best_simple": "usual-level",
+  "best_law": "memory",
+  "ratio": 0.691,
+  "verdict": "better",
+  "turned": "form",
+  "held": "half",
+  "moment": "Some year since 1800. We know how many spots the Sun has had since 1700.",
+  "why": "The spots come and go in rounds of about eleven years; nine remembered years tell where in the round we stand.",
+  "more": "That holds for five years. Farther on, 'the same as eleven years ago' is better. The rounds keep no strict time, so a fixed wave fails.",
+  "laws": {
+   "eleven-years-ago": {
+    "ratio": 0.77,
+    "miss": 31.49,
+    "by": {
+     "1": 34.91,
+     "3": 29.17,
+     "5": 24.23,
+     "11": 32.27,
+     "22": 37.44
+    }
+   },
+   "last-pace": {
+    "ratio": 2.058,
+    "miss": 84.12,
+    "by": {
+     "1": 30.83,
+     "3": 99.62,
+     "5": 163.4,
+     "11": 56.44,
+     "22": 67.72
+    }
+   },
+   "memory": {
+    "ratio": 0.691,
+    "miss": 28.26,
+    "by": {
+     "1": 18.73,
+     "3": 25.5,
+     "5": 17.01,
+     "11": 39.28,
+     "22": 42.53
+    }
+   },
+   "one-wave": {
+    "ratio": 0.951,
+    "miss": 38.87,
+    "by": {
+     "1": 42.97,
+     "3": 37.43,
+     "5": 24.63,
+     "11": 45.78,
+     "22": 44.32
+    }
+   },
+   "stays": {
+    "ratio": 1.29,
+    "miss": 52.73,
+    "by": {
+     "1": 29.48,
+     "3": 78.05,
+     "5": 84.21,
+     "11": 32.27,
+     "22": 37.44
+    }
+   },
+   "usual-level": {
+    "ratio": 1.0,
+    "miss": 40.88,
+    "by": {
+     "1": 46.26,
+     "3": 37.77,
+     "5": 28.39,
+     "11": 48.05,
+     "22": 44.56
+    }
+   },
+   "usual-pace": {
+    "ratio": 1.349,
+    "miss": 55.15,
+    "by": {
+     "1": 29.81,
+     "3": 79.21,
+     "5": 85.86,
+     "11": 34.19,
+     "22": 44.84
+    }
+   }
+  },
+  "note": "Version 2.0 was set anew in 2015, so the early clocks see numbers that nobody had then. At 11 and at 22 years 'eleven years ago' is by its recipe the same as 'it stays', and both are nearer than the memory and the mean. The numbers may not be passed on: without the fetch script this case does not run.",
+  "sources": [
+   {
+    "what": "yearly mean total sunspot number, version 2.0, 1700 to 2025",
+    "source": "WDC-SILSO, Royal Observatory of Belgium, Brussels",
+    "url": "https://www.sidc.be/SILSO/DATA/SN_y_tot_V2.0.txt",
+    "licence": "CC BY-NC 4.0, so it is not in the repository",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "quakes": {
+  "name": "Great earthquakes",
+  "tier": "matter",
+  "asks": "How many quakes of size 7 or more will there be in a year?",
+  "kind": "line",
+  "unit": "quakes a year",
+  "forecasts": 72,
+  "expected": "usual-level",
+  "sure": 80,
+  "won": "last-decade",
+  "best_simple": "usual-level",
+  "best_law": "last-decade",
+  "ratio": 0.967,
+  "verdict": "draw",
+  "turned": "chance",
+  "held": "half",
+  "moment": "New Year in any year since 1930. How often will the Earth shake?",
+  "why": "A draw. Great quakes come nearly by chance; only their usual number drifts a little.",
+  "more": "Nothing is owed: after quiet years there are not more quakes. The last ten years are as good a guide as all years together.",
+  "laws": {
+   "last-decade": {
+    "ratio": 0.967,
+    "miss": 3.653,
+    "by": {
+     "1": 2.417,
+     "3": 3.339,
+     "5": 4.561,
+     "10": 4.294
+    }
+   },
+   "last-pace": {
+    "ratio": 2.275,
+    "miss": 8.597,
+    "by": {
+     "1": 8.611,
+     "3": 7.778,
+     "5": 7.778,
+     "10": 10.22
+    }
+   },
+   "owed": {
+    "ratio": 1.172,
+    "miss": 4.429,
+    "by": {
+     "1": 3.9,
+     "3": 4.535,
+     "5": 4.571,
+     "10": 4.708
+    }
+   },
+   "stays": {
+    "ratio": 1.312,
+    "miss": 4.958,
+    "by": {
+     "1": 3.889,
+     "3": 4.778,
+     "5": 5.278,
+     "10": 5.889
+    }
+   },
+   "usual-level": {
+    "ratio": 1.0,
+    "miss": 3.779,
+    "by": {
+     "1": 2.755,
+     "3": 3.615,
+     "5": 4.371,
+     "10": 4.375
+    }
+   },
+   "usual-pace": {
+    "ratio": 1.421,
+    "miss": 5.371,
+    "by": {
+     "1": 3.988,
+     "3": 5.033,
+     "5": 5.608,
+     "10": 6.856
+    }
+   }
+  },
+  "note": "Sizes before the 1960s are less sure and were reckoned in several ways, which the counts carry along. The last ten years and the usual level lie within 4 of 100 of each other: by the plan's own rule a draw. The usual level was nearer at the clocks up to 1985, the last ten years from 1990 on, when the yearly number in this catalogue rose from about 11 to about 15.",
+  "sources": [
+   {
+    "what": "earthquakes of magnitude 7 or more in each year, 1918 to 2025",
+    "source": "USGS, ANSS Comprehensive Earthquake Catalog",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/count?minmagnitude=7&eventtype=earthquake",
+    "licence": "public domain (United States government)",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "ice-ages": {
+  "name": "Ice ages",
+  "tier": "matter",
+  "asks": "How much ice will lie on the land?",
+  "kind": "line",
+  "unit": "oxygen-18, parts in a thousand",
+  "forecasts": 75,
+  "expected": "orbit",
+  "sure": 55,
+  "won": "orbit",
+  "best_simple": "usual-level",
+  "best_law": "orbit",
+  "ratio": 0.783,
+  "verdict": "better",
+  "turned": "known",
+  "held": "yes",
+  "moment": "Up to 800,000 years ago. The ice comes and goes.",
+  "why": "One thing about the future is known: how high the summer Sun will stand.",
+  "more": "Take that away and the law loses. It leads ten and twenty thousand years ahead. How the ice answers the Sun is only half known.",
+  "laws": {
+   "last-pace": {
+    "ratio": 1.854,
+    "miss": 0.7404,
+    "by": {
+     "5": 0.2219,
+     "10": 0.4453,
+     "20": 0.8753,
+     "40": 1.503,
+     "80": 0.656
+    }
+   },
+   "memory": {
+    "ratio": 0.834,
+    "miss": 0.3333,
+    "by": {
+     "5": 0.1964,
+     "10": 0.3093,
+     "20": 0.3759,
+     "40": 0.4065,
+     "80": 0.3784
+    }
+   },
+   "one-wave": {
+    "ratio": 0.88,
+    "miss": 0.3515,
+    "by": {
+     "5": 0.4007,
+     "10": 0.3701,
+     "20": 0.4032,
+     "40": 0.274,
+     "80": 0.3093
+    }
+   },
+   "orbit": {
+    "ratio": 0.783,
+    "miss": 0.3126,
+    "by": {
+     "5": 0.2453,
+     "10": 0.2904,
+     "20": 0.2893,
+     "40": 0.3741,
+     "80": 0.3642
+    }
+   },
+   "stays": {
+    "ratio": 1.073,
+    "miss": 0.4285,
+    "by": {
+     "5": 0.1453,
+     "10": 0.32,
+     "20": 0.5673,
+     "40": 0.8033,
+     "80": 0.3067
+    }
+   },
+   "usual-level": {
+    "ratio": 1.0,
+    "miss": 0.3994,
+    "by": {
+     "5": 0.4427,
+     "10": 0.3985,
+     "20": 0.3671,
+     "40": 0.4117,
+     "80": 0.377
+    }
+   },
+   "usual-pace": {
+    "ratio": 1.11,
+    "miss": 0.4434,
+    "by": {
+     "5": 0.1462,
+     "10": 0.3197,
+     "20": 0.572,
+     "40": 0.8221,
+     "80": 0.3571
+    }
+   }
+  },
+  "note": "LR04 set its ages by matching an ice model of this very kind to the summer Sun at 65 north (b 0.6, T 15 thousand years; read in the paper), so the data lean towards the orbit law. On a record whose ages come from the depth of the mud alone (Huybers 2006, NOAA) it wins too, by less: 0.277 against 0.284 for the memory. The win hangs on the start: begun from the model's own ice and not from the measured one, it would lose to the memory (0.86 against 0.83 of the usual level's miss). The fit takes a quick and very lopsided answer (b 0.85 to 0.9, T 2 to 4), not the 0.6 and 17 of Imbrie and Imbrie, and explains only a third of the ups and downs.",
+  "sources": [
+   {
+    "what": "stack of 57 records of oxygen-18 in deep-sea shells, the last 1.6 million years",
+    "source": "Lisiecki and Raymo 2005, Paleoceanography 20, PA1003",
+    "url": "https://lorraine-lisiecki.com/LR04stack.txt",
+    "licence": "CC BY 3.0 (so PANGAEA gives out the same data, doi 10.1594/PANGAEA.704257)",
+    "read": "2026-12-27"
+   },
+   {
+    "what": "insolation at 65 degrees north, middle of July, one value a thousand years",
+    "source": "Berger and Loutre 1991, NOAA Paleoclimatology",
+    "url": "https://www.ncei.noaa.gov/pub/data/paleo/climate_forcing/orbital_variations/insolation/orbit91",
+    "licence": "open data of NOAA, to be cited",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "warming": {
+  "name": "The warmth of the Earth",
+  "tier": "matter",
+  "asks": "How warm will the Earth be?",
+  "kind": "line",
+  "unit": "kelvin above 1951 to 1980",
+  "forecasts": 34,
+  "expected": "blanket",
+  "sure": 75,
+  "won": "blanket",
+  "best_simple": "usual-pace",
+  "best_law": "blanket",
+  "ratio": 0.54,
+  "verdict": "better",
+  "turned": "known",
+  "held": "half",
+  "moment": "1940 to 2010. How warm will the Earth be?",
+  "why": "How much a doubling of the gas warms was reckoned from physics, before the warming could be seen.",
+  "more": "What it had wrong was how fast the gas would rise. With the gas that really came the miss is a third of the simple guess's; without it, half.",
+  "laws": {
+   "blanket": {
+    "ratio": 0.54,
+    "miss": 0.1336,
+    "by": {
+     "5": 0.1021,
+     "10": 0.09629,
+     "20": 0.1011,
+     "30": 0.1415,
+     "40": 0.2796
+    }
+   },
+   "blanket-given-gas": {
+    "ratio": 0.313,
+    "miss": 0.07738,
+    "by": {
+     "5": 0.1059,
+     "10": 0.07978,
+     "20": 0.08015,
+     "30": 0.04556,
+     "40": 0.06218
+    }
+   },
+   "last-pace": {
+    "ratio": 1.192,
+    "miss": 0.295,
+    "by": {
+     "5": 0.28,
+     "10": 0.255,
+     "20": 0.3086,
+     "30": 0.3133,
+     "40": 0.342
+    }
+   },
+   "stays": {
+    "ratio": 1.123,
+    "miss": 0.2779,
+    "by": {
+     "5": 0.09875,
+     "10": 0.1988,
+     "20": 0.2957,
+     "30": 0.3967,
+     "40": 0.524
+    }
+   },
+   "thirty-year-line": {
+    "ratio": 0.956,
+    "miss": 0.2366,
+    "by": {
+     "5": 0.1059,
+     "10": 0.1722,
+     "20": 0.2473,
+     "30": 0.3371,
+     "40": 0.4133
+    }
+   },
+   "usual-level": {
+    "ratio": 2.198,
+    "miss": 0.5439,
+    "by": {
+     "5": 0.3862,
+     "10": 0.4737,
+     "20": 0.5638,
+     "30": 0.6503,
+     "40": 0.7533
+    }
+   },
+   "usual-pace": {
+    "ratio": 1.0,
+    "miss": 0.2475,
+    "by": {
+     "5": 0.1033,
+     "10": 0.1869,
+     "20": 0.2561,
+     "30": 0.3507,
+     "40": 0.4395
+    }
+   }
+  },
+  "note": "The early clocks see carbon dioxide from ice that was measured only decades later, and temperatures as NASA has adjusted them today; a forecaster of 1940 had neither. The gas from ice is a smoothed line and knows a little of the years after the clock; with the single ice points up to the clock alone the blanket would miss 0.14 instead of 0.13 K. What it had wrong was the pace of the gas, not the warmth for each doubling.",
+  "sources": [
+   {
+    "what": "yearly warmth of land and sea above 1951 to 1980",
+    "source": "NASA GISS, GISTEMP v4",
+    "url": "https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv",
+    "licence": "public domain (United States government)",
+    "read": "2026-12-27"
+   },
+   {
+    "what": "carbon dioxide in the air 1850 to 1958, from ice (smoothed)",
+    "source": "Law Dome, MacFarling Meure et al. 2006, NOAA Paleoclimatology",
+    "url": "https://www.ncei.noaa.gov/pub/data/paleo/icecore/antarctica/law/law2006.txt",
+    "licence": "open data of NOAA, to be cited",
+    "read": "2026-12-27"
+   },
+   {
+    "what": "carbon dioxide at Mauna Loa, yearly means from 1959",
+    "source": "NOAA Global Monitoring Laboratory",
+    "url": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_mlo.txt",
+    "licence": "public domain (United States government)",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "amino": {
+  "name": "What was in the dust of Bennu",
+  "tier": "life",
+  "asks": "How much of each amino acid is there for each glycine?",
+  "kind": "table",
+  "unit": "glycine = 1",
+  "forecasts": 7,
+  "expected": "older-stones",
+  "sure": 55,
+  "won": "older-stones",
+  "best_simple": "older-stones",
+  "best_law": "cost",
+  "ratio": 1.382,
+  "verdict": "worse",
+  "turned": "known",
+  "held": "yes",
+  "moment": "2023. A capsule brings home dust from the small planet Bennu.",
+  "why": "Bennu is a stone like others, so older stones are the best guide.",
+  "more": "A law of what each building block costs gets the order right but says too much of the heavy ones. With the amounts counted another way it would win.",
+  "laws": {
+   "cost": {
+    "ratio": 1.382,
+    "miss": 1.196,
+    "by": {}
+   },
+   "equal": {
+    "ratio": 3.216,
+    "miss": 2.785,
+    "by": {}
+   },
+   "older-stones": {
+    "ratio": 1.0,
+    "miss": 0.866,
+    "by": {}
+   }
+  },
+  "note": "Seven items only, and the older stones are three meteorites (for leucine and isoleucine only Murchison). The cost law gets the order of all seven right but stands too high for every one. The winner hangs on how the amounts are read: with both halves added up, the limits taken as values, the cost law is the nearer one (mean miss 0.73 against 1.11). Twice the D half is kept because four of Bennu's seven L halves are only limits.",
+  "sources": [
+   {
+    "what": "amino acids in Bennu, Murchison, Tarda and Orgueil",
+    "source": "Glavin and others 2025, Nature Astronomy, Extended Data Table 3",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11842271/",
+    "licence": "CC BY 4.0",
+    "read": "2026-12-27"
+   },
+   {
+    "what": "free energy of making each amino acid, and the fall of 31.3 kJ",
+    "source": "Higgs and Pudritz 2009, table 2 (after Amend and Shock 1998)",
+    "url": "https://arxiv.org/abs/0904.0402",
+    "licence": "bare facts",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "yeast": {
+  "name": "Yeast in a flask, 1913",
+  "tier": "life",
+  "asks": "How much yeast will there be, hours ahead?",
+  "kind": "line",
+  "unit": "amount",
+  "forecasts": 17,
+  "expected": "limit",
+  "sure": 65,
+  "won": "limit",
+  "best_simple": "stays",
+  "best_law": "limit",
+  "ratio": 0.341,
+  "verdict": "better",
+  "turned": "form",
+  "held": "half",
+  "moment": "1913. Yeast grows in a flask of sugar water.",
+  "why": "The slowing down is in the curve early, and the ceiling it points to held.",
+  "more": "At a quarter of the way it already saw the ceiling. Doubling went on and on: 8,700 where 660 came. The numbers were smoothed before they were printed.",
+  "laws": {
+   "doubling": {
+    "ratio": 2.319,
+    "miss": 1.355,
+    "by": {
+     "2": 0.7764,
+     "4": 1.38,
+     "6": 2.018
+    }
+   },
+   "last-pace": {
+    "ratio": 1.207,
+    "miss": 0.7051,
+    "by": {
+     "2": 0.1461,
+     "4": 0.6112,
+     "6": 1.488
+    }
+   },
+   "limit": {
+    "ratio": 0.341,
+    "miss": 0.1991,
+    "by": {
+     "2": 0.102,
+     "4": 0.2037,
+     "6": 0.3102
+    }
+   },
+   "stays": {
+    "ratio": 1.0,
+    "miss": 0.5843,
+    "by": {
+     "2": 0.3703,
+     "4": 0.5924,
+     "6": 0.8314
+    }
+   },
+   "usual-level": {
+    "ratio": 3.437,
+    "miss": 2.008,
+    "by": {
+     "2": 1.793,
+     "4": 2.015,
+     "6": 2.259
+    }
+   },
+   "usual-pace": {
+    "ratio": 1.809,
+    "miss": 1.057,
+    "by": {
+     "2": 0.4549,
+     "4": 1.058,
+     "6": 1.779
+    }
+   }
+  },
+  "note": "Not one flask and no raw counts: Carlson evened out three like runs (about 150 measurements) into one curve and read these values off it. So a point before the clock was smoothed together with points after it; the raw values are not printed. With noise of 5 or 10 in 100 put on the known points the limit still wins. Pearl's table calls the hours days. At hour 4 the ceiling looked for in the curve is 156 (it ended near 662); from hour 6 on it lies between 538 and 728.",
+  "sources": [
+   {
+    "what": "quantity of yeast, hours 0 to 18",
+    "source": "Carlson 1913 as printed by Pearl 1925, The biology of population growth, table 4",
+    "url": "https://archive.org/details/biologyofpopulat0000raym",
+    "licence": "public domain (printed 1925); bare facts",
+    "read": "2026-12-27"
+   },
+   {
+    "what": "the same 19 figures in the original, with the hours and how they were made",
+    "source": "Carlson 1913, Biochemische Zeitschrift 57, pages 321 to 326, table VIII",
+    "url": "https://archive.org/details/sim_biochemische-zeitschrift-beitraege-zur-chemischen_1913_57",
+    "licence": "bare facts from a paper's table",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "reindeer": {
+  "name": "Reindeer on an island, 1911",
+  "tier": "life",
+  "asks": "How many reindeer will there be on St Paul?",
+  "kind": "line",
+  "unit": "reindeer",
+  "forecasts": 18,
+  "expected": "doubling",
+  "sure": 40,
+  "won": "stays",
+  "best_simple": "stays",
+  "best_law": "limit",
+  "ratio": 1.073,
+  "verdict": "draw",
+  "turned": "drift",
+  "held": "half",
+  "moment": "1911. Twenty-five reindeer are set down on an island in the Bering Sea.",
+  "why": "Nobody won. The herd stood still, leapt to 2,046 and starved, and none of it could be read in the counts.",
+  "more": "What decided was the lichen they ate. It is not in the curve, so no curve could know.",
+  "laws": {
+   "doubling": {
+    "ratio": 1.28,
+    "miss": 1.162,
+    "by": {
+     "3": 0.541,
+     "5": 1.075,
+     "9": 1.868
+    }
+   },
+   "last-pace": {
+    "ratio": 1.0,
+    "miss": 0.9079,
+    "by": {
+     "3": 0.2757,
+     "5": 0.6723,
+     "9": 1.776
+    }
+   },
+   "limit": {
+    "ratio": 1.073,
+    "miss": 0.974,
+    "by": {
+     "3": 0.4625,
+     "5": 0.8759,
+     "9": 1.584
+    }
+   },
+   "stays": {
+    "ratio": 1.0,
+    "miss": 0.9075,
+    "by": {
+     "3": 0.4602,
+     "5": 0.7029,
+     "9": 1.559
+    }
+   },
+   "usual-level": {
+    "ratio": 1.619,
+    "miss": 1.47,
+    "by": {
+     "3": 1.396,
+     "5": 1.259,
+     "9": 1.754
+    }
+   },
+   "usual-pace": {
+    "ratio": 1.003,
+    "miss": 0.9106,
+    "by": {
+     "3": 0.3746,
+     "5": 0.8195,
+     "9": 1.538
+    }
+   }
+  },
+  "note": "Counts are good to about a tenth (Scheffer). No counts for 1942 to 1945, so no forecast is scored there. Nobody won: three simple guesses are level (0.908, 0.908, 0.911), the better law is 7 in 100 behind, and neither law can make the fall after 1938. For 1950 (8 animals) every guess runs into the cap.",
+  "sources": [
+   {
+    "what": "reindeer on St Paul, 1911 to 1941 and 1946 to 1950",
+    "source": "Scheffer 1951, Scientific Monthly 73, table 1",
+    "url": "https://archive.org/details/sim_scientific-monthly_1951-12_73_6",
+    "licence": "bare facts from a paper's table",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "flu-school": {
+  "name": "Influenza in a school, 1978",
+  "tier": "life",
+  "asks": "How many boys will lie in bed?",
+  "kind": "line",
+  "unit": "boys",
+  "forecasts": 20,
+  "expected": "epidemic",
+  "sure": 85,
+  "won": "epidemic",
+  "best_simple": "stays",
+  "best_law": "epidemic",
+  "ratio": 0.772,
+  "verdict": "better",
+  "turned": "form",
+  "held": "half",
+  "moment": "January 1978. Three boys of 763 lie in bed.",
+  "why": "It is the only law that can turn round: whoever has had it does not get it again.",
+  "more": "The number of boys tells it that the fever must end, not when. On the fourth and fifth day it was wrong; after the top it was right.",
+  "laws": {
+   "doubling": {
+    "ratio": 2.351,
+    "miss": 2.35,
+    "by": {
+     "1": 1.183,
+     "2": 2.219,
+     "4": 3.0,
+     "6": 3.0
+    }
+   },
+   "epidemic": {
+    "ratio": 0.772,
+    "miss": 0.7718,
+    "by": {
+     "1": 0.1946,
+     "2": 0.3295,
+     "4": 0.8073,
+     "6": 1.756
+    }
+   },
+   "last-pace": {
+    "ratio": 1.836,
+    "miss": 1.836,
+    "by": {
+     "1": 0.2784,
+     "2": 1.064,
+     "4": 3.0,
+     "6": 3.0
+    }
+   },
+   "limit": {
+    "ratio": 1.618,
+    "miss": 1.618,
+    "by": {
+     "1": 0.4043,
+     "2": 0.9446,
+     "4": 2.169,
+     "6": 2.955
+    }
+   },
+   "stays": {
+    "ratio": 1.0,
+    "miss": 1.0,
+    "by": {
+     "1": 0.3643,
+     "2": 0.5319,
+     "4": 1.111,
+     "6": 1.992
+    }
+   },
+   "usual-level": {
+    "ratio": 1.669,
+    "miss": 1.669,
+    "by": {
+     "1": 1.951,
+     "2": 1.837,
+     "4": 1.403,
+     "6": 1.485
+    }
+   },
+   "usual-pace": {
+    "ratio": 2.104,
+    "miss": 2.104,
+    "by": {
+     "1": 0.7091,
+     "2": 1.707,
+     "4": 3.0,
+     "6": 3.0
+    }
+   }
+  },
+  "note": "The counts were read off a printed figure, so copies differ a little. The plan does not say whether the first day is 0 or 1; it is 1 here, and all 20 forecasts have a truth. On days 4 and 5 the best fit is that nobody gets well (g = 0), so the law puts nearly all 763 to bed; from day 6 it bends. In the end 512 of the 763 fell ill, not nearly all, as the law has it at every clock, and the beds emptied faster than it says.",
+  "sources": [
+   {
+    "what": "boys in bed, day by day, 22 January to 4 February 1978",
+    "source": "Anonymous, Influenza in a boarding school, British Medical Journal, 4 March 1978, read off its figure by De Vries and others, A Course in Mathematical Biology (2006); table influenza_england_1978_school of the R package outbreaks",
+    "url": "https://github.com/reconhub/outbreaks/blob/master/data/influenza_england_1978_school.RData",
+    "licence": "package MIT; bare counts",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "measles": {
+  "name": "Measles in England, 1944 to 1966",
+  "tier": "life",
+  "asks": "How many cases will there be, a month to two years ahead?",
+  "kind": "line",
+  "unit": "cases in two weeks",
+  "forecasts": 69,
+  "expected": "two-years-ago",
+  "sure": 55,
+  "won": "births-and-school",
+  "best_simple": "stays",
+  "best_law": "births-and-school",
+  "ratio": 0.617,
+  "verdict": "better",
+  "turned": "form",
+  "held": "half",
+  "moment": "England, 1953 to 1965. Every other winter is a bad one.",
+  "why": "A draw of two: 'the same as two years ago', and a law of how children are used up and born again.",
+  "more": "A great year uses up the children, the next one is quiet. The law that reckons this saw the first years better, the copy the later ones.",
+  "laws": {
+   "births-and-school": {
+    "ratio": 0.617,
+    "miss": 0.449,
+    "by": {
+     "2": 0.2381,
+     "6": 0.5744,
+     "13": 0.6199,
+     "26": 0.3374,
+     "52": 0.4771
+    }
+   },
+   "last-pace": {
+    "ratio": 1.722,
+    "miss": 1.253,
+    "by": {
+     "2": 0.2331,
+     "6": 0.5801,
+     "13": 1.794,
+     "26": 2.813,
+     "52": 0.8142
+    }
+   },
+   "one-year-ago": {
+    "ratio": 2.044,
+    "miss": 1.487,
+    "by": {
+     "2": 2.008,
+     "6": 2.072,
+     "13": 1.098,
+     "26": 1.76,
+     "52": 0.4213
+    }
+   },
+   "stays": {
+    "ratio": 1.0,
+    "miss": 0.7277,
+    "by": {
+     "2": 0.1778,
+     "6": 0.608,
+     "13": 0.6497,
+     "26": 1.76,
+     "52": 0.4213
+    }
+   },
+   "two-years-ago": {
+    "ratio": 0.63,
+    "miss": 0.4583,
+    "by": {
+     "2": 0.4672,
+     "6": 0.4623,
+     "13": 0.4807,
+     "26": 0.4573,
+     "52": 0.4213
+    }
+   },
+   "usual-level": {
+    "ratio": 1.221,
+    "miss": 0.8883,
+    "by": {
+     "2": 1.015,
+     "6": 1.08,
+     "13": 0.6682,
+     "26": 0.8508,
+     "52": 0.8235
+    }
+   },
+   "usual-pace": {
+    "ratio": 1.056,
+    "miss": 0.7685,
+    "by": {
+     "2": 0.1724,
+     "6": 0.6114,
+     "13": 0.672,
+     "26": 1.831,
+     "52": 0.5396
+    }
+   }
+  },
+  "note": "The two best laws are a draw: leave out one clock and their order can turn. births-and-school is far ahead in 1953 to 1955 (0.28 against 0.76) and behind afterwards (0.50 against 0.37): its recipe lets the newborn catch it at once, but children catch it at school, and births rose from 1956 on. The plan's exponent 0.97 was learned in 2000 from this same record, the years after the clocks included; fitted before each clock (0.97 to 0.99) this law would miss by 0.49 and lose. On the sum over 954 towns from 1944 on, with the first clock in 1949, two-years-ago is clearly nearer (0.46 against 0.67). The numbers of 1948 to 1957 are multiples of one step a year (28 to 133 cases), as read off a drawing.",
+  "sources": [
+   {
+    "what": "weekly reports of measles, England and Wales, 1948 to 1966",
+    "source": "the Registrar General's weekly reports, entered by hand by various people and kept by B. Bolker, McMaster University; 1948 to 1957 look read off drawings (see NOTE)",
+    "url": "https://math.mcmaster.ca/~bolker/measdata.html",
+    "licence": "bare counts of official reports; no licence stated on the page",
+    "read": "2026-12-27"
+   },
+   {
+    "what": "live births by month of occurrence, England and Wales, 1948 to 1966",
+    "source": "Office for National Statistics, birth summary tables 2022, table 4",
+    "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/livebirths/datasets/birthsummarytables",
+    "licence": "Open Government Licence v3.0",
+    "read": "2026-12-27"
+   },
+   {
+    "what": "notifications of measles by year, to hold the weekly file against",
+    "source": "UK Health Security Agency, gov.uk",
+    "url": "https://www.gov.uk/government/publications/measles-historic-confirmed-cases-notifications-and-deaths",
+    "licence": "Open Government Licence v3.0",
+    "read": "2026-12-27"
+   },
+   {
+    "what": "weekly reports of 954 towns, 1944 to 1964: only looked at to test the weekly file, nothing of it is kept here",
+    "source": "Lau and others, Nature Ecology and Evolution, 2020, raw data",
+    "url": "https://github.com/msylau/measles_competing_risks",
+    "licence": "none stated",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "lynx": {
+  "name": "Lynx in Canada, 1821 to 1934",
+  "tier": "life",
+  "asks": "How many lynx skins will be brought in?",
+  "kind": "line",
+  "unit": "skins a year",
+  "forecasts": 82,
+  "expected": "memory",
+  "sure": 60,
+  "won": "memory",
+  "best_simple": "usual-level",
+  "best_law": "memory",
+  "ratio": 0.684,
+  "verdict": "better",
+  "turned": "form",
+  "held": "yes",
+  "moment": "Canada, 1850 to 1930. Trappers bring in the skins of the lynx.",
+  "why": "The numbers go up and down in rounds of ten years, and the line itself shows where we stand.",
+  "more": "Remembering two years is best for two years ahead, the steady wave is best after that. The height of the next peak nobody knew.",
+  "laws": {
+   "last-pace": {
+    "ratio": 1.622,
+    "miss": 1.774,
+    "by": {
+     "1": 0.516,
+     "2": 1.436,
+     "3": 2.74,
+     "5": 2.933,
+     "10": 1.252
+    }
+   },
+   "memory": {
+    "ratio": 0.684,
+    "miss": 0.7483,
+    "by": {
+     "1": 0.3753,
+     "2": 0.6103,
+     "3": 0.8431,
+     "5": 0.9259,
+     "10": 1.031
+    }
+   },
+   "one-wave": {
+    "ratio": 0.684,
+    "miss": 0.7487,
+    "by": {
+     "1": 0.8093,
+     "2": 0.7442,
+     "3": 0.7673,
+     "5": 0.7132,
+     "10": 0.7016
+    }
+   },
+   "stays": {
+    "ratio": 1.18,
+    "miss": 1.291,
+    "by": {
+     "1": 0.4216,
+     "2": 1.066,
+     "3": 1.836,
+     "5": 2.285,
+     "10": 0.8521
+    }
+   },
+   "ten-years-ago": {
+    "ratio": 0.853,
+    "miss": 0.933,
+    "by": {
+     "1": 0.8962,
+     "2": 0.9831,
+     "3": 1.053,
+     "5": 0.8675,
+     "10": 0.8521
+    }
+   },
+   "usual-level": {
+    "ratio": 1.0,
+    "miss": 1.094,
+    "by": {
+     "1": 1.128,
+     "2": 0.759,
+     "3": 1.069,
+     "5": 1.261,
+     "10": 1.285
+    }
+   },
+   "usual-pace": {
+    "ratio": 1.205,
+    "miss": 1.318,
+    "by": {
+     "1": 0.4253,
+     "2": 1.079,
+     "3": 1.854,
+     "5": 2.35,
+     "10": 0.89
+    }
+   }
+  },
+  "note": "Skins brought in, not lynx alive: trade and trapping are in the numbers too. The company's books have no figures for 1892 to 1896 and 1914; those come from a private list (Elton and Nicholson, page 226). The memory law and the one wave are level (mean miss 0.7483 and 0.7487), and which is first hangs on the grid on which fits.beat looks for the period: with 1,600 steps instead of 400 the wave is first (0.7469). The memory is far the better one year ahead, the wave from three years on.",
+  "sources": [
+   {
+    "what": "lynx skins a year, 1821 to 1934",
+    "source": "Elton and Nicholson 1942, as the R data set `lynx` (Rdatasets copy)",
+    "url": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/lynx.csv",
+    "licence": "bare facts (R data sets, GPL)",
+    "read": "2026-12-27"
+   },
+   {
+    "what": "the same in the original, all 114 years compared",
+    "source": "Elton and Nicholson 1942, Journal of Animal Ecology 11, table 4",
+    "url": "https://archive.org/details/journal-of-animal-ecology_1942-11_11_2",
+    "licence": "bare facts from a paper's table",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "wolves": {
+  "name": "Wolves and moose on Isle Royale",
+  "tier": "life",
+  "asks": "How many wolves, how many moose?",
+  "kind": "line",
+  "unit": "animals",
+  "forecasts": 64,
+  "expected": "own-memory",
+  "sure": 45,
+  "won": "chase",
+  "best_simple": "usual-level",
+  "best_law": "chase",
+  "ratio": 0.97,
+  "verdict": "draw",
+  "turned": "chance",
+  "held": "half",
+  "moment": "An island in Lake Superior with wolves and moose, counted since 1959.",
+  "why": "Nobody really won. The great swings came from outside: a sickness, a hard winter, wolves brought in by people.",
+  "more": "Knowing the moose helps a little to foretell the wolves, not the other way round.",
+  "laws": {
+   "chase": {
+    "ratio": 0.97,
+    "miss": 0.4904,
+    "by": {
+     "1": 0.2146,
+     "3": 0.4246,
+     "5": 0.5677,
+     "10": 0.7546
+    }
+   },
+   "last-pace": {
+    "ratio": 1.47,
+    "miss": 0.7433,
+    "by": {
+     "1": 0.2167,
+     "3": 0.5599,
+     "5": 0.7514,
+     "10": 1.445
+    }
+   },
+   "own-memory": {
+    "ratio": 0.984,
+    "miss": 0.4973,
+    "by": {
+     "1": 0.1958,
+     "3": 0.4019,
+     "5": 0.5913,
+     "10": 0.8002
+    }
+   },
+   "stays": {
+    "ratio": 1.017,
+    "miss": 0.5142,
+    "by": {
+     "1": 0.1738,
+     "3": 0.3795,
+     "5": 0.5813,
+     "10": 0.9222
+    }
+   },
+   "usual-level": {
+    "ratio": 1.0,
+    "miss": 0.5056,
+    "by": {
+     "1": 0.4803,
+     "3": 0.4728,
+     "5": 0.5144,
+     "10": 0.5551
+    }
+   },
+   "usual-pace": {
+    "ratio": 1.077,
+    "miss": 0.5446,
+    "by": {
+     "1": 0.1692,
+     "3": 0.377,
+     "5": 0.6031,
+     "10": 1.029
+    }
+   }
+  },
+  "note": "There was no count in 2021 and 2025: what is scored for 2025 (ten years after 2015) is the straight line between 2024 and 2026. Moose before 2002 were reckoned back from the bones of the dead, so with hindsight; 19 wolves were brought in in 2018-19, which no law could know. The winner is a coin's toss: chase, own-memory and the usual level lie within 3 of 100, and leaving out one clock can change which of them wins.",
+  "sources": [
+   {
+    "what": "wolves and moose 1959-2019",
+    "source": "Wolf-Moose Project, Data_wolves_moose_Isle_Royale_June2019.xlsx (Internet Archive)",
+    "url": "https://web.archive.org/web/20231225063259/https://isleroyalewolf.org/sites/default/files/documents/Data_wolves_moose_Isle_Royale_June2019.xlsx",
+    "licence": "no licence stated; bare yearly counts",
+    "read": "2026-12-27"
+   },
+   {
+    "what": "wolves and moose 2020, 2022-2024, 2026",
+    "source": "Wolf-Moose Project, yearly reports 2019-20 to 2025-26",
+    "url": "https://isleroyalewolf.org/annual-reports",
+    "licence": "no licence stated; bare yearly counts",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "bacteria": {
+  "name": "Fifty thousand generations in a flask",
+  "tier": "life",
+  "asks": "How much faster than their ancestor will the bacteria grow?",
+  "kind": "line",
+  "unit": "times the ancestor",
+  "forecasts": 16,
+  "expected": "no-ceiling",
+  "sure": 88,
+  "won": "no-ceiling",
+  "best_simple": "stays",
+  "best_law": "no-ceiling",
+  "ratio": 0.158,
+  "verdict": "better",
+  "turned": "form",
+  "held": "yes",
+  "moment": "A flask in a laboratory, 5,000 generations after the start.",
+  "why": "Better can always be bettered a little: each gain makes the next one smaller, but there is no last one.",
+  "more": "The rival law named a best form four times, and four times the bacteria went past it. At two clocks it had fitted the past better.",
+  "laws": {
+   "ceiling": {
+    "ratio": 0.74,
+    "miss": 0.06325,
+    "by": {
+     "5000": 0.0306,
+     "10000": 0.04215,
+     "20000": 0.08,
+     "30000": 0.1002
+    }
+   },
+   "last-pace": {
+    "ratio": 5.923,
+    "miss": 0.5064,
+    "by": {
+     "5000": 0.07495,
+     "10000": 0.2432,
+     "20000": 0.6715,
+     "30000": 1.036
+    }
+   },
+   "no-ceiling": {
+    "ratio": 0.158,
+    "miss": 0.01352,
+    "by": {
+     "5000": 0.005135,
+     "10000": 0.01011,
+     "20000": 0.02869,
+     "30000": 0.01016
+    }
+   },
+   "stays": {
+    "ratio": 1.0,
+    "miss": 0.0855,
+    "by": {
+     "5000": 0.03948,
+     "10000": 0.06052,
+     "20000": 0.1083,
+     "30000": 0.1337
+    }
+   },
+   "usual-level": {
+    "ratio": 2.292,
+    "miss": 0.196,
+    "by": {
+     "5000": 0.15,
+     "10000": 0.171,
+     "20000": 0.2187,
+     "30000": 0.2442
+    }
+   },
+   "usual-pace": {
+    "ratio": 6.41,
+    "miss": 0.5481,
+    "by": {
+     "5000": 0.1555,
+     "10000": 0.3294,
+     "20000": 0.6715,
+     "30000": 1.036
+    }
+   }
+  },
+  "note": "Means of the lines that have a value: twelve up to 4,000 generations, eleven from 4,500, ten at 32,000, nine from 34,000 on. So the late truths speak of fewer lines than the known part; with the nine complete lines alone the laws stand in the same order (0.21 and 0.69 of the best simple guess's miss). The truths between measured generations are the straight line between neighbours.",
+  "sources": [
+   {
+    "what": "fitness against the ancestor, mean of the lines on record, generations 0 to 50,000",
+    "source": "Wiser, Ribeck and Lenski 2013, Science",
+    "url": "https://zenodo.org/records/4983175",
+    "licence": "CC0",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "finches": {
+  "name": "Beaks after the drought",
+  "tier": "life",
+  "asks": "How far do the young differ from the parents' generation, in beak, wing and weight?",
+  "kind": "table",
+  "unit": "spreads (standard deviations)",
+  "forecasts": 10,
+  "expected": "breeder",
+  "sure": 85,
+  "won": "breeder",
+  "best_simple": "all-of-it",
+  "best_law": "breeder",
+  "ratio": 0.876,
+  "verdict": "better",
+  "turned": "known",
+  "held": "half",
+  "moment": "Two islands in the Galápagos, after a drought. Only some finches are left.",
+  "why": "How much the survivors differed, and how much of it is passed on, was known before the young hatched.",
+  "more": "It shows in the great changes only. Leave one drought out, and it is a draw.",
+  "laws": {
+   "all-of-it": {
+    "ratio": 1.0,
+    "miss": 0.177,
+    "by": {}
+   },
+   "breeder": {
+    "ratio": 0.876,
+    "miss": 0.155,
+    "by": {}
+   },
+   "stays": {
+    "ratio": 1.61,
+    "miss": 0.285,
+    "by": {}
+   }
+  },
+  "note": "The foretold values are the authors' own, published in 2002 beside the seen ones: this shows how the law did in their hands, not a forecast made here. That it beats all-of-it hangs on one episode, scandens after 1976 and 1977 (without it 1.00). For fortis in 1985 the foretold value is larger than the printed lead, so the authors may have added the small leads of 1984; then the ratio is 0.91, a draw.",
+  "sources": [
+   {
+    "what": "lead, foretold and seen response of beak size and shape, ten episodes",
+    "source": "Grant and Grant 2002, Science 296: 707, figures 2 and 3",
+    "url": "https://faculty.sites.iastate.edu/fjanzen/files/inline-files/Grant.pdf",
+    "licence": "bare numbers read from a paper's figures",
+    "read": "2026-12-27"
+   },
+   {
+    "what": "foretold and seen for thirteen episodes, only to check the readings",
+    "source": "Grant and Grant, 40 Years of Evolution, data of figure 7.5",
+    "url": "https://doi.org/10.5061/dryad.g6g3h",
+    "licence": "CC0",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "moths": {
+  "name": "The dark moth fades away",
+  "tier": "life",
+  "asks": "Which share of the moths will be dark?",
+  "kind": "line",
+  "unit": "of 100",
+  "forecasts": 17,
+  "expected": "selection",
+  "sure": 65,
+  "won": "last-pace",
+  "best_simple": "last-pace",
+  "best_law": "selection",
+  "ratio": 1.138,
+  "verdict": "worse",
+  "turned": "drift",
+  "held": "half",
+  "moment": "England, about 1970. The air grows clean, the dark moth stands out.",
+  "why": "The last few years were the best guide, because the force itself was growing.",
+  "more": "The law of selection has the right form. But the yearly loss went from 4 to 19 in 100, and a fit over fifteen years mixes the old force with the new.",
+  "laws": {
+   "last-pace": {
+    "ratio": 1.0,
+    "miss": 13.76,
+    "by": {
+     "3": 1.913,
+     "5": 5.9,
+     "10": 17.86,
+     "15": 41.12
+    }
+   },
+   "selection": {
+    "ratio": 1.138,
+    "miss": 15.65,
+    "by": {
+     "3": 5.364,
+     "5": 8.758,
+     "10": 19.97,
+     "15": 38.54
+    }
+   },
+   "stays": {
+    "ratio": 1.658,
+    "miss": 22.8,
+    "by": {
+     "3": 7.791,
+     "5": 14.64,
+     "10": 31.67,
+     "15": 49.62
+    }
+   },
+   "straight": {
+    "ratio": 1.396,
+    "miss": 19.21,
+    "by": {
+     "3": 6.98,
+     "5": 11.79,
+     "10": 25.2,
+     "15": 43.96
+    }
+   },
+   "usual-level": {
+    "ratio": 2.747,
+    "miss": 37.79,
+    "by": {
+     "3": 26.48,
+     "5": 33.33,
+     "10": 44.02,
+     "15": 55.78
+    }
+   },
+   "usual-pace": {
+    "ratio": 1.264,
+    "miss": 17.39,
+    "by": {
+     "3": 4.819,
+     "5": 9.682,
+     "10": 24.14,
+     "15": 42.21
+    }
+   }
+  },
+  "note": "One place only. Before 1975 the share had hardly moved, so no curve through fifteen years could see the fall; the best simple guess is chosen afterwards. The yearly factor of the odds did not stay one number, 0.96 around 1970 and 0.81 in the eighties, so the fifteen years before a clock mix the old force with the new.",
+  "sources": [
+   {
+    "what": "black and other peppered moths caught at Caldy Common 1959-1998",
+    "source": "Grant and Clarke 1999, J. Lepid. Soc. 53: 99, table 1",
+    "url": "https://images.peabody.yale.edu/lepsoc/jls/1990s/1999/1999-53(3)99-Grant.pdf",
+    "licence": "bare counts from a paper's table",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "sea-life": {
+  "name": "Kinds of animals in the sea",
+  "tier": "life",
+  "asks": "How many genera will there be?",
+  "kind": "line",
+  "unit": "genera",
+  "forecasts": 27,
+  "expected": "stays",
+  "sure": 40,
+  "won": "stays",
+  "best_simple": "stays",
+  "best_law": "limit",
+  "ratio": 1.592,
+  "verdict": "worse",
+  "turned": "drift",
+  "held": "half",
+  "moment": "Some moment in the last 450 million years. The seas are full of shells.",
+  "why": "For ages the number hardly moved, and every curve through the whole past was off on the first day.",
+  "more": "Growth that feeds itself fits the whole past best and foretells worst. Great deaths hit all laws alike.",
+  "laws": {
+   "doubling": {
+    "ratio": 1.975,
+    "miss": 0.6405,
+    "by": {
+     "10": 0.4446,
+     "25": 0.5764,
+     "50": 0.9007
+    }
+   },
+   "feeds-itself": {
+    "ratio": 2.664,
+    "miss": 0.8639,
+    "by": {
+     "10": 0.8849,
+     "25": 0.6649,
+     "50": 1.042
+    }
+   },
+   "last-pace": {
+    "ratio": 1.424,
+    "miss": 0.4617,
+    "by": {
+     "10": 0.4612,
+     "25": 0.4531,
+     "50": 0.4707
+    }
+   },
+   "limit": {
+    "ratio": 1.592,
+    "miss": 0.5161,
+    "by": {
+     "10": 0.36,
+     "25": 0.4607,
+     "50": 0.7278
+    }
+   },
+   "stays": {
+    "ratio": 1.0,
+    "miss": 0.3243,
+    "by": {
+     "10": 0.3328,
+     "25": 0.2233,
+     "50": 0.4168
+    }
+   },
+   "usual-level": {
+    "ratio": 1.712,
+    "miss": 0.5551,
+    "by": {
+     "10": 0.4687,
+     "25": 0.487,
+     "50": 0.7097
+    }
+   },
+   "usual-pace": {
+    "ratio": 1.552,
+    "miss": 0.5032,
+    "by": {
+     "10": 0.3952,
+     "25": 0.3878,
+     "50": 0.7268
+    }
+   }
+  },
+  "note": "Counted by range from the package's list of genera, so a gap in the finds is filled with the help of later ones. The package's own total_counts are not used: they count a genus also in the stage after its end; with them stays wins as well. Old ages that are broader than today's stages are spread over both, which lifts the early points.",
+  "sources": [
+   {
+    "what": "marine genera alive in each of 102 stages",
+    "source": "Sepkoski 2002, compendium of marine animal genera, as the R package sepkoski 0.0.1 (L. A. Jones)",
+    "url": "https://cran.r-project.org/package=sepkoski",
+    "licence": "package GPL-3 or later; here only counts made from it",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "genera": {
+  "name": "Who dies out",
+  "tier": "life",
+  "asks": "Is this genus still there ten million years later?",
+  "kind": "chance",
+  "unit": "chance",
+  "forecasts": 1003,
+  "expected": "by-spread",
+  "sure": 85,
+  "won": "by-age",
+  "best_simple": "base-rate",
+  "best_law": "by-age",
+  "ratio": 0.94,
+  "verdict": "better",
+  "turned": "known",
+  "held": "no",
+  "moment": "1,500 kinds of shells and ammonites. Which will still be there in ten million years?",
+  "why": "Those that are old mostly belong to groups that last long.",
+  "more": "Not age protects, but the family. I had said that the widely spread last; the way 'still there' has to be counted hides whether that is true.",
+  "laws": {
+   "base-rate": {
+    "ratio": 1.0,
+    "miss": 0.1831,
+    "by": {}
+   },
+   "by-age": {
+    "ratio": 0.94,
+    "miss": 0.1721,
+    "by": {}
+   },
+   "by-spread": {
+    "ratio": 0.977,
+    "miss": 0.1788,
+    "by": {}
+   }
+  },
+  "note": "A genus counts as there at the clock if it is found again later, so one without any find just before the clock is there only because it comes back: the class with the fewest finds lasts best, which is this bias and not a gain from being rare. Among those found at least once in the last ten million years the widely found do last better (83 against 73 of 100).",
+  "sources": [
+   {
+    "what": "ranges and dated finds of 1,500 genera of brachiopods, bivalves, ammonoids and trilobites",
+    "source": "Paleobiology Database",
+    "url": "https://paleobiodb.org/data1.2/occs/list.csv?base_name=Brachiopoda&show=class",
+    "licence": "CC BY 4.0",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "farming": {
+  "name": "Fields move into Europe",
+  "tier": "mind",
+  "asks": "How far from the first fields has farming come?",
+  "kind": "line",
+  "unit": "kilometres",
+  "forecasts": 24,
+  "expected": "wave",
+  "sure": 50,
+  "won": "wave",
+  "best_simple": "usual-pace",
+  "best_law": "wave",
+  "ratio": 0.959,
+  "verdict": "draw",
+  "turned": "chance",
+  "held": "half",
+  "moment": "8500 BCE. The first fields lie in the Near East.",
+  "why": "A draw. One kilometre a year is right while the fields are on the move, and wrong before and after.",
+  "more": "The wave needs new land. When it reached the sea it had nowhere to go, and nobody had told the law.",
+  "laws": {
+   "last-pace": {
+    "ratio": 1.302,
+    "miss": 847.0,
+    "by": {
+     "500": 461.7,
+     "1000": 725.1,
+     "2000": 1354.0
+    }
+   },
+   "stays": {
+    "ratio": 1.158,
+    "miss": 753.4,
+    "by": {
+     "500": 304.1,
+     "1000": 617.2,
+     "2000": 1339.0
+    }
+   },
+   "usual-level": {
+    "ratio": 2.18,
+    "miss": 1418.0,
+    "by": {
+     "500": 969.1,
+     "1000": 1282.0,
+     "2000": 2004.0
+    }
+   },
+   "usual-pace": {
+    "ratio": 1.0,
+    "miss": 650.7,
+    "by": {
+     "500": 274.3,
+     "1000": 569.3,
+     "2000": 1109.0
+    }
+   },
+   "wave": {
+    "ratio": 0.959,
+    "miss": 624.2,
+    "by": {
+     "500": 436.6,
+     "1000": 661.3,
+     "2000": 774.7
+    }
+   }
+  },
+  "note": "The measure stays at 150 to 260 km until 7000 BC, runs to 2,600 km by 5000 BC and crawls after that; it tells what was dug and dated as much as how farming moved, and the centres were picked in 2005, knowing all the dates. The plan calls one kilometre a year a number from peoples of today, but the paper of 1971 measured it on 53 dated sites of Europe; births and moves of peoples of today give 0.6 to 1.1 (Pinhasi and others 2005). The lead of the wave is not firm: with one clock left out it stands anywhere from 0.81 to 1.19 of the best simple guess.",
+  "sources": [
+   {
+    "what": "735 Neolithic sites with calibrated radiocarbon dates, and ten probable centres of origin (Table S1; its 30 Arabian rows left out)",
+    "source": "Pinhasi, Fort and Ammerman (2005), Tracing the origin and spread of agriculture in Europe, PLoS Biology 3(12) e410",
+    "url": "https://doi.org/10.1371/journal.pbio.0030410",
+    "licence": "CC BY",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "people-long": {
+  "name": "People of the world, 1700 to 1950",
+  "tier": "mind",
+  "asks": "How many people will there be?",
+  "kind": "line",
+  "unit": "millions",
+  "forecasts": 24,
+  "expected": "feeds-itself",
+  "sure": 45,
+  "won": "last-pace",
+  "best_simple": "last-pace",
+  "best_law": "feeds-itself",
+  "ratio": 3.4,
+  "verdict": "worse",
+  "turned": "drift",
+  "held": "no",
+  "moment": "1700 to 1950. There are more people every year.",
+  "why": "Growth changed slowly, so the last pace was the best guide.",
+  "more": "The famous curves were held back by a thousand slow years: for 1950 they said 1.3 billion, 2.5 billion came.",
+  "laws": {
+   "feeds-itself": {
+    "ratio": 3.4,
+    "miss": 0.6466,
+    "by": {
+     "25": 0.4722,
+     "50": 0.6571,
+     "70": 0.8105
+    }
+   },
+   "last-pace": {
+    "ratio": 1.0,
+    "miss": 0.1902,
+    "by": {
+     "25": 0.0741,
+     "50": 0.1785,
+     "70": 0.318
+    }
+   },
+   "limit": {
+    "ratio": 4.056,
+    "miss": 0.7714,
+    "by": {
+     "25": 0.5688,
+     "50": 0.7831,
+     "70": 0.9622
+    }
+   },
+   "stays": {
+    "ratio": 2.228,
+    "miss": 0.4237,
+    "by": {
+     "25": 0.2011,
+     "50": 0.4369,
+     "70": 0.6332
+    }
+   },
+   "usual-level": {
+    "ratio": 6.999,
+    "miss": 1.331,
+    "by": {
+     "25": 1.109,
+     "50": 1.344,
+     "70": 1.541
+    }
+   },
+   "usual-pace": {
+    "ratio": 1.992,
+    "miss": 0.3788,
+    "by": {
+     "25": 0.1773,
+     "50": 0.3905,
+     "70": 0.5687
+    }
+   }
+  },
+  "note": "The past of 'the year 0 on' is a reconstruction made in 2023 (HYDE, Gapminder), smoothed with knowledge no clock had. Both curves lie far behind the simple guess of the last pace.",
+  "sources": [
+   {
+    "what": "World population, years 0 to 2020: HYDE 3.3 to 1799, Gapminder 7 to 1949, UN World Population Prospects 2024 from 1950",
+    "source": "Our World in Data, grapher 'population'",
+    "url": "https://ourworldindata.org/grapher/population",
+    "licence": "CC BY 4.0",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "people-now": {
+  "name": "People of the world since 1950",
+  "tier": "mind",
+  "asks": "How many people will there be?",
+  "kind": "line",
+  "unit": "millions",
+  "forecasts": 34,
+  "expected": "by-age",
+  "sure": 75,
+  "won": "last-pace",
+  "best_simple": "last-pace",
+  "best_law": "by-age",
+  "ratio": 1.81,
+  "verdict": "worse",
+  "turned": "drift",
+  "held": "half",
+  "moment": "1960 to 2010. The United Nations count by age.",
+  "why": "The last pace wins the count, because the reckoning by age is silent twice.",
+  "more": "Where the reckoning by age speaks it is three times nearer after twenty years and seven times after thirty: whoever will be grown up is born already.",
+  "laws": {
+   "by-age": {
+    "ratio": 1.81,
+    "miss": 0.0819,
+    "by": {
+     "5": 0.01822,
+     "10": 0.02352,
+     "20": 0.02439,
+     "30": 0.362
+    }
+   },
+   "feeds-itself": {
+    "ratio": 6.627,
+    "miss": 0.2998,
+    "by": {
+     "5": 0.1631,
+     "10": 0.2587,
+     "20": 0.3755,
+     "30": 0.4953
+    }
+   },
+   "last-pace": {
+    "ratio": 1.0,
+    "miss": 0.04524,
+    "by": {
+     "5": 0.004935,
+     "10": 0.01734,
+     "20": 0.07335,
+     "30": 0.1215
+    }
+   },
+   "limit": {
+    "ratio": 3.463,
+    "miss": 0.1567,
+    "by": {
+     "5": 0.1161,
+     "10": 0.1301,
+     "20": 0.18,
+     "30": 0.2376
+    }
+   },
+   "stays": {
+    "ratio": 5.023,
+    "miss": 0.2273,
+    "by": {
+     "5": 0.08046,
+     "10": 0.1569,
+     "20": 0.3141,
+     "30": 0.4734
+    }
+   },
+   "usual-level": {
+    "ratio": 18.917,
+    "miss": 0.8559,
+    "by": {
+     "5": 0.7347,
+     "10": 0.8111,
+     "20": 0.9275,
+     "30": 1.037
+    }
+   },
+   "usual-pace": {
+    "ratio": 1.166,
+    "miss": 0.05277,
+    "by": {
+     "5": 0.01915,
+     "10": 0.03641,
+     "20": 0.07219,
+     "30": 0.1101
+    }
+   }
+  },
+  "note": "The forecasts printed in 1973 and 1979 stop at 2000, so by-age is silent for 1975 and 1980 thirty years ahead and is given the miss of the worst simple guess; those two rows of 34 decide the case, for where by-age speaks it misses by half as much as the last pace (0.021 against 0.043). Past and truth are today's revised counts: the simple guesses and the curves start from a number nobody had at the clock, when the United Nations counted up to 3.6 of 100 fewer people than are counted today for the same year.",
+  "sources": [
+   {
+    "what": "World population 1900 to 2023",
+    "source": "Our World in Data (HYDE 3.3, Gapminder 7, UN World Population Prospects 2024)",
+    "url": "https://ourworldindata.org/grapher/population",
+    "licence": "CC BY 4.0",
+    "read": "2026-12-27"
+   },
+   {
+    "what": "Medium forecasts of the United Nations, revisions 1957 to 1982, 1994 and 1998 (bare numbers from the volumes themselves; table and page of each in fetch/people_now.py)",
+    "source": "United Nations: The Future Growth of World Population (1958); World Population Prospects as Assessed in 1963, 1968, 1973 and 1982; World Population Trends and Prospects by Country (1979); World Population Prospects, the 1994 and 1998 Revisions",
+    "url": "https://digitallibrary.un.org/record/3926201",
+    "licence": "bare facts",
+    "read": "2026-12-27"
+   },
+   {
+    "what": "The 1988 Revision: 1990 and 2025 (table 18 of the volume of 1990); 2000, 2010 and 2020 (table 1 of a later paper)",
+    "source": "United Nations, World Population Prospects 1990; Duncan and Wilson, Global Population Projections: Is the UN Getting it Wrong?",
+    "url": "https://digitallibrary.un.org/record/109656",
+    "licence": "bare facts",
+    "read": "2026-12-27"
+   },
+   {
+    "what": "World Population Prospects, the 2004 Revision, Highlights, table VIII.2 (bare numbers)",
+    "source": "United Nations (2005)",
+    "url": "https://web.archive.org/web/2006id_/http://www.un.org/esa/population/publications/WPP2004/2004Highlights_finalrevised.pdf",
+    "licence": "bare facts",
+    "read": "2026-12-27"
+   },
+   {
+    "what": "World Population Prospects, the 2008 Revision, Highlights, tables A.2 and I.6 (bare numbers)",
+    "source": "United Nations (2009)",
+    "url": "https://digitallibrary.un.org/record/3924414/files/wpp2008_highlights.pdf",
+    "licence": "bare facts",
+    "read": "2026-12-27"
+   },
+   {
+    "what": "Years in which the revisions were printed",
+    "source": "Buettner (2020), World Population Prospects: a long view, annex",
+    "url": "https://www.insee.fr/en/statistiques/fichier/4997857/ES-520-521_Buettner_Online_Appendices.pdf",
+    "licence": "bare facts",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "empires": {
+  "name": "Empires",
+  "tier": "mind",
+  "asks": "Is this empire still there 50 or 100 years on?",
+  "kind": "chance",
+  "unit": "chance",
+  "forecasts": 248,
+  "expected": "base-rate",
+  "sure": 55,
+  "won": "base-rate",
+  "best_simple": "base-rate",
+  "best_law": "by-age",
+  "ratio": 1.012,
+  "verdict": "draw",
+  "turned": "chance",
+  "held": "yes",
+  "moment": "600 BCE to 1500. 168 empires.",
+  "why": "A draw. Age says nothing; about 30 of 100 end in any hundred years.",
+  "more": "Ends come in bunches. Of the 26 empires of 1200 both laws expected 20 to last a hundred years; 12 did. The Mongols came.",
+  "laws": {
+   "base-rate": {
+    "ratio": 1.0,
+    "miss": 0.1898,
+    "by": {
+     "50": 0.1428,
+     "100": 0.2368
+    }
+   },
+   "by-age": {
+    "ratio": 1.012,
+    "miss": 0.192,
+    "by": {
+     "50": 0.1431,
+     "100": 0.2408
+    }
+   }
+  },
+  "note": "The list was drawn up in 2020 by people who knew every end, with rough years, and it takes whole dynasties and colonial empires as one. It counts each from its small beginnings (Rome from -800, Venice from 697) and leaves out those that never grew: that flatters the chance to last, for the law and for the base rate alike.",
+  "sources": [
+   {
+    "what": "168 empires with their first and last year, 2500 BC on",
+    "source": "Gokmen, Vermeulen and Vezina (2020), Imperial Roots of Global Trade, empire and country dataset, version 20200107",
+    "url": "https://www.wnvermeulen.com/empires/",
+    "licence": "CC BY-SA 4.0 (the extract, names and two years each, is passed on under the same)",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "incomes": {
+  "name": "Incomes of countries",
+  "tier": "mind",
+  "asks": "What will a head earn in ten and twenty years?",
+  "kind": "line",
+  "unit": "dollars of 2011",
+  "forecasts": 1818,
+  "expected": "own-and-all",
+  "sure": 50,
+  "won": "pace-of-all",
+  "best_simple": "usual-pace",
+  "best_law": "pace-of-all",
+  "ratio": 0.932,
+  "verdict": "draw",
+  "turned": "chance",
+  "held": "half",
+  "moment": "1900 to 2012. What will people earn in twenty years?",
+  "why": "Close to a draw. A country's own lead mostly fades, so the pace of all is as good as its own.",
+  "more": "Of a lead held for twenty years about a tenth lasted. Catching up was the best law at twenty years, and one wrong clock, 2010, sank it.",
+  "laws": {
+   "catching-up": {
+    "ratio": 1.076,
+    "miss": 0.352,
+    "by": {
+     "10": 0.3347,
+     "20": 0.3728
+    }
+   },
+   "last-pace": {
+    "ratio": 1.085,
+    "miss": 0.3548,
+    "by": {
+     "10": 0.2734,
+     "20": 0.4528
+    }
+   },
+   "own-and-all": {
+    "ratio": 0.936,
+    "miss": 0.3063,
+    "by": {
+     "10": 0.2341,
+     "20": 0.3931
+    }
+   },
+   "pace-of-all": {
+    "ratio": 0.932,
+    "miss": 0.3049,
+    "by": {
+     "10": 0.2365,
+     "20": 0.3872
+    }
+   },
+   "stays": {
+    "ratio": 1.14,
+    "miss": 0.3731,
+    "by": {
+     "10": 0.2771,
+     "20": 0.4887
+    }
+   },
+   "usual-level": {
+    "ratio": 3.128,
+    "miss": 1.023,
+    "by": {
+     "10": 0.9561,
+     "20": 1.104
+    }
+   },
+   "usual-pace": {
+    "ratio": 1.0,
+    "miss": 0.3272,
+    "by": {
+     "10": 0.247,
+     "20": 0.4236
+    }
+   }
+  },
+  "note": "Former states and their parts both stand in the table (Former USSR beside Russia), and few lines reach back far (37 countries at the clock of 1900). 7 of 1818 years asked for were filled from their neighbours. The first two laws lie 4 thousandths apart: with each state counted once their order turns. catching-up loses by one clock: in 2010 the richest four were Qatar, Norway, Kuwait and the Emirates, and it carries their 8 of 100 a year on for everybody; without 2010 it is the best of all.",
+  "sources": [
+   {
+    "what": "output for each head by country and year, dollars of 2011",
+    "source": "Maddison Project Database 2023 (Bolt and van Zanden 2024)",
+    "url": "https://doi.org/10.34894/INZBF2",
+    "licence": "CC BY 4.0",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "democracies": {
+  "name": "Democracies",
+  "tier": "mind",
+  "asks": "Is this democracy still one in five or ten years?",
+  "kind": "chance",
+  "unit": "chance",
+  "forecasts": 1030,
+  "expected": "by-both",
+  "sure": 55,
+  "won": "by-income",
+  "best_simple": "base-rate",
+  "best_law": "by-income",
+  "ratio": 0.893,
+  "verdict": "better",
+  "turned": "known",
+  "held": "half",
+  "moment": "1920 to 2010. Which democracies will last?",
+  "why": "Rich ones last: of 100 rich ones 96 were still there ten years on, of 100 poor ones 61.",
+  "more": "How old a democracy is adds almost nothing once its income is known.",
+  "laws": {
+   "base-rate": {
+    "ratio": 1.0,
+    "miss": 0.0911,
+    "by": {
+     "5": 0.06605,
+     "10": 0.1161
+    }
+   },
+   "by-age": {
+    "ratio": 0.96,
+    "miss": 0.08742,
+    "by": {
+     "5": 0.06404,
+     "10": 0.1108
+    }
+   },
+   "by-both": {
+    "ratio": 0.909,
+    "miss": 0.0828,
+    "by": {
+     "5": 0.06201,
+     "10": 0.1036
+    }
+   },
+   "by-income": {
+    "ratio": 0.893,
+    "miss": 0.08138,
+    "by": {
+     "5": 0.06151,
+     "10": 0.1013
+    }
+   }
+  },
+  "note": "150 of 1030 forecasts have no income (small states that Maddison leaves out): by-income and by-both are silent there and get the miss of the base rate; where there is an income, by-income stands at 0.88. Age adds next to nothing once the income is known. The coding ends in 2020, and occupations in war are filled in as if the rule went on.",
+  "sources": [
+   {
+    "what": "democracy or not, by state and year, 1800 to 2020",
+    "source": "Boix, Miller and Rosato, dichotomous coding of democracy, version 4.0",
+    "url": "https://sites.google.com/site/mkmtwo/data",
+    "licence": "none stated: the extract stays in the cache",
+    "read": "2026-12-27"
+   },
+   {
+    "what": "output for each head, dollars of 2011",
+    "source": "Maddison Project Database 2023",
+    "url": "https://doi.org/10.34894/INZBF2",
+    "licence": "CC BY 4.0",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "leaders": {
+  "name": "Leaders of states",
+  "tier": "mind",
+  "asks": "Is this leader still in office in one or five years?",
+  "kind": "chance",
+  "unit": "chance",
+  "forecasts": 2546,
+  "expected": "by-rules",
+  "sure": 80,
+  "won": "by-rules",
+  "best_simple": "base-rate",
+  "best_law": "by-rules",
+  "ratio": 0.913,
+  "verdict": "better",
+  "turned": "known",
+  "held": "half",
+  "moment": "New Year, 1900 to 2010. Who will still be in office?",
+  "why": "It asks which office it is, not who holds it.",
+  "more": "Whoever is not voted out and has lasted five years is there five years later in 65 of 100 cases. In democracies it is 20 to 26 of 100, whatever they did.",
+  "laws": {
+   "base-rate": {
+    "ratio": 1.0,
+    "miss": 0.2052,
+    "by": {
+     "1": 0.1638,
+     "5": 0.2467
+    }
+   },
+   "by-age": {
+    "ratio": 0.992,
+    "miss": 0.2035,
+    "by": {
+     "1": 0.1643,
+     "5": 0.2427
+    }
+   },
+   "by-rules": {
+    "ratio": 0.913,
+    "miss": 0.1874,
+    "by": {
+     "1": 0.1595,
+     "5": 0.2152
+    }
+   },
+   "by-years": {
+    "ratio": 0.946,
+    "miss": 0.1942,
+    "by": {
+     "1": 0.1578,
+     "5": 0.2306
+    }
+   }
+  },
+  "note": "by-rules leans on democracy by whole years from another book; 43 of 3409 spells have no code there and count among the others. Spells of a few days are units of their own, which weighs on the law of ending. The 55 spells begun before 1875 are in the file only because they lasted till then, so early moments look too steady; without them the order of the laws is the same.",
+  "sources": [
+   {
+    "what": "spells of leaders of states in office, 1875 to 2015, with year of birth",
+    "source": "Archigos 4.1 (Goemans, Gleditsch and Chiozza 2009)",
+    "url": "https://www.rochester.edu/college/faculty/hgoemans/data.htm",
+    "licence": "none stated: the extract stays in the cache",
+    "read": "2026-12-27"
+   },
+   {
+    "what": "democracy or not, by state and year",
+    "source": "Boix, Miller and Rosato, version 4.0",
+    "url": "https://sites.google.com/site/mkmtwo/data",
+    "licence": "none stated: the extract stays in the cache",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "chiefs": {
+  "name": "Heads of large firms",
+  "tier": "mind",
+  "asks": "Is this chief still there in one, three or five years?",
+  "kind": "chance",
+  "unit": "chance",
+  "forecasts": 19131,
+  "expected": "by-class",
+  "sure": 55,
+  "won": "by-class",
+  "best_simple": "base-rate",
+  "best_law": "by-class",
+  "ratio": 0.992,
+  "verdict": "draw",
+  "turned": "chance",
+  "held": "no",
+  "moment": "2000 to 2016. Who will still lead the firm?",
+  "why": "Nobody won. The chance is the same in the first year and in the tenth.",
+  "more": "Three of four are said to be there after five years, but many ends were never noted. These data are too weak for more.",
+  "laws": {
+   "base-rate": {
+    "ratio": 1.0,
+    "miss": 0.103,
+    "by": {
+     "1": 0.03733,
+     "3": 0.1107,
+     "5": 0.1611
+    }
+   },
+   "by-class": {
+    "ratio": 0.992,
+    "miss": 0.1022,
+    "by": {
+     "1": 0.0374,
+     "3": 0.1103,
+     "5": 0.1587
+    }
+   },
+   "by-years": {
+    "ratio": 0.995,
+    "miss": 0.1026,
+    "by": {
+     "1": 0.03727,
+     "3": 0.1103,
+     "5": 0.1601
+    }
+   }
+  },
+  "note": "The truth is weak. Four of five bodies have a single entry, and nobody may have written down that its holder left: such chiefs stay five years in 94 of 100 forecasts, those at bodies with three or more entries in 46. So the case measures who notes a leaving, not how long chiefs last; its law of ending says nothing about chiefs. 148 of the 4424 who count as still there are dead or their body is closed.",
+  "sources": [
+   {
+    "what": "chief executives with a first day (P169, P580, P582) and how exact each day is",
+    "source": "Wikidata, query service",
+    "url": "https://query.wikidata.org/",
+    "licence": "CC0",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "firms": {
+  "name": "Sales of firms",
+  "tier": "mind",
+  "asks": "What will a firm sell?",
+  "kind": "line",
+  "unit": "dollars",
+  "forecasts": 5908,
+  "expected": "fade",
+  "sure": 60,
+  "won": "pace-of-all",
+  "best_simple": "stays",
+  "best_law": "pace-of-all",
+  "ratio": 0.939,
+  "verdict": "draw",
+  "turned": "chance",
+  "held": "half",
+  "moment": "2010 to 2022. 5,900 American firms.",
+  "why": "A firm's own last growth says little; all firms together say a bit more.",
+  "more": "The fastest fifth grew by 37 in 100 in one year, by 18 the next, by 9 the year after. The middle firm grows by 5.",
+  "laws": {
+   "fade": {
+    "ratio": 0.942,
+    "miss": 0.4055,
+    "by": {
+     "1": 0.2554,
+     "3": 0.4419,
+     "5": 0.5613
+    }
+   },
+   "last-pace": {
+    "ratio": 1.272,
+    "miss": 0.5473,
+    "by": {
+     "1": 0.3416,
+     "3": 0.5916,
+     "5": 0.7675
+    }
+   },
+   "pace-of-all": {
+    "ratio": 0.939,
+    "miss": 0.404,
+    "by": {
+     "1": 0.2533,
+     "3": 0.4408,
+     "5": 0.5601
+    }
+   },
+   "stays": {
+    "ratio": 1.0,
+    "miss": 0.4302,
+    "by": {
+     "1": 0.2623,
+     "3": 0.4669,
+     "5": 0.6093
+    }
+   },
+   "usual-level": {
+    "ratio": 1.599,
+    "miss": 0.6878,
+    "by": {
+     "1": 0.5645,
+     "3": 0.713,
+     "5": 0.8212
+    }
+   },
+   "usual-pace": {
+    "ratio": 1.205,
+    "miss": 0.5183,
+    "by": {
+     "1": 0.2868,
+     "3": 0.568,
+     "5": 0.766
+    }
+   }
+  },
+  "note": "800 firms that file in the USA, drawn once; a firm counts at a clock if it has sales for that year and the three before. A firm that was bought or left the register is missing afterwards, and the figures are as last restated, so both laws and truths lean to the survivors. For a few firms our accounts hold only a part of the sales (a hotel trust's food); without the 18 firms that show more income than sales or one almost empty year the ratios of the laws stay the same, here and in margins. Least squares over all firms gives r of about -0.05, because the wildest firms settle it, so fade is here pace-of-all under another name. Looked at after the score: among firms whose sales changed by less than a factor of two r is 0.16 to 0.25, and fade does no better with it.",
+  "sources": [
+   {
+    "what": "yearly accounts of firms that file in the USA, 2007 to 2025 (Tools/frontier/predict/laws/data/firms-accounts.csv.gz)",
+    "source": "US Securities and Exchange Commission, data.sec.gov XBRL frames, read 21 December 2026",
+    "url": "https://data.sec.gov/api/xbrl/frames/",
+    "licence": "public data of a US office; may be used freely",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "margins": {
+  "name": "What firms keep",
+  "tier": "mind",
+  "asks": "How much of a dollar of sales will a firm keep before tax?",
+  "kind": "line",
+  "unit": "cents",
+  "forecasts": 4878,
+  "expected": "fade",
+  "sure": 65,
+  "won": "stays",
+  "best_simple": "stays",
+  "best_law": "three-year-mean",
+  "ratio": 1.02,
+  "verdict": "draw",
+  "turned": "drift",
+  "held": "no",
+  "moment": "2010 to 2022. What does a firm keep of a dollar?",
+  "why": "Every firm keeps to a level of its own.",
+  "more": "The best fifth kept 26 cents, and 21 five years later. I had thought that rivals would take it back to the usual. They hardly did.",
+  "laws": {
+   "fade": {
+    "ratio": 1.166,
+    "miss": 18.21,
+    "by": {
+     "1": 16.46,
+     "3": 19.22,
+     "5": 19.4
+    }
+   },
+   "last-pace": {
+    "ratio": 1.332,
+    "miss": 20.8,
+    "by": {
+     "1": 17.41,
+     "3": 21.75,
+     "5": 24.27
+    }
+   },
+   "stays": {
+    "ratio": 1.0,
+    "miss": 15.62,
+    "by": {
+     "1": 13.61,
+     "3": 16.51,
+     "5": 17.3
+    }
+   },
+   "three-year-mean": {
+    "ratio": 1.02,
+    "miss": 15.93,
+    "by": {
+     "1": 14.13,
+     "3": 16.62,
+     "5": 17.55
+    }
+   },
+   "usual-level": {
+    "ratio": 1.14,
+    "miss": 17.8,
+    "by": {
+     "1": 16.48,
+     "3": 18.42,
+     "5": 18.87
+    }
+   },
+   "usual-pace": {
+    "ratio": 1.291,
+    "miss": 20.16,
+    "by": {
+     "1": 16.19,
+     "3": 21.31,
+     "5": 24.2
+    }
+   }
+  },
+  "note": "Margins here are before interest and tax (operating income). Some firms have almost no sales and lose hundreds or thousands of times as much; nothing was trimmed, so they settle the share that fade learns by least squares: the part kept each year is 0.36, 0.99, 0.24, 0.19 and 0.20 at the five clocks. Looked at after the score: among firms with margins between -100 and 100 cents it is 0.7, and with that fade loses to stays at every clock. 417 of the 4878 forecasts are about firms that lost more than their sales; they make 31 of 100 of the miss of stays, although the cap of 60 cents bounds them.",
+  "sources": [
+   {
+    "what": "yearly accounts of firms that file in the USA, 2007 to 2025 (Tools/frontier/predict/laws/data/firms-accounts.csv.gz)",
+    "source": "US Securities and Exchange Commission, data.sec.gov XBRL frames, read 21 December 2026",
+    "url": "https://data.sec.gov/api/xbrl/frames/",
+    "licence": "public data of a US office; may be used freely",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "homes": {
+  "name": "New things in homes",
+  "tier": "mind",
+  "asks": "Which share of American homes will have it?",
+  "kind": "line",
+  "unit": "of 100",
+  "forecasts": 297,
+  "expected": "like-those-before",
+  "sure": 45,
+  "won": "limit-all-homes",
+  "best_simple": "usual-pace",
+  "best_law": "limit-all-homes",
+  "ratio": 0.965,
+  "verdict": "draw",
+  "turned": "form",
+  "held": "half",
+  "moment": "Radio, fridge, telephone, internet: 45 things come into American homes.",
+  "why": "Close to a draw. 'In the end every home has it' is right far ahead, wrong near by.",
+  "more": "A ceiling read off the beginning of a curve comes out too low. A ceiling of 100 comes out too high for one in three things.",
+  "laws": {
+   "last-pace": {
+    "ratio": 1.003,
+    "miss": 14.4,
+    "by": {
+     "3": 8.179,
+     "5": 12.08,
+     "10": 14.32,
+     "20": 29.09
+    }
+   },
+   "like-those-before": {
+    "ratio": 1.196,
+    "miss": 17.17,
+    "by": {
+     "3": 9.927,
+     "5": 12.89,
+     "10": 17.06,
+     "20": 36.92
+    }
+   },
+   "limit": {
+    "ratio": 1.193,
+    "miss": 17.13,
+    "by": {
+     "3": 10.69,
+     "5": 15.63,
+     "10": 19.54,
+     "20": 26.95
+    }
+   },
+   "limit-all-homes": {
+    "ratio": 0.965,
+    "miss": 13.85,
+    "by": {
+     "3": 11.71,
+     "5": 14.97,
+     "10": 14.9,
+     "20": 14.04
+    }
+   },
+   "stays": {
+    "ratio": 1.72,
+    "miss": 24.69,
+    "by": {
+     "3": 14.84,
+     "5": 21.08,
+     "10": 29.22,
+     "20": 40.55
+    }
+   },
+   "usual-level": {
+    "ratio": 2.946,
+    "miss": 42.29,
+    "by": {
+     "3": 32.81,
+     "5": 38.84,
+     "10": 46.58,
+     "20": 57.62
+    }
+   },
+   "usual-pace": {
+    "ratio": 1.0,
+    "miss": 14.35,
+    "by": {
+     "3": 8.73,
+     "5": 12.16,
+     "10": 14.22,
+     "20": 27.89
+    }
+   }
+  },
+  "note": "The table is wider than its title: 8 lines are no homes at all (parts of new cars, port cranes, boilers, payment systems of central banks), 6 count persons, and some things stand in it twice; all were kept, as the plan says. The result hangs on those 8: without their 69 forecasts usual-pace is best and limit-all-homes has 1.04. Where like-those-before speaks (258 of 297) it has the smallest miss of all, by a hair; its silence costs it the case. Several lines have gaps of decades, where no truth is taken.",
+  "sources": [
+   {
+    "what": "share that has each of 45 things, 1860 to 2019: US households for 31, US persons for 6, new cars for 5, boilers, ports, central banks",
+    "source": "Our World in Data, from Comin and Hobijn (2004) and others",
+    "url": "https://ourworldindata.org/grapher/technology-adoption-by-households-in-the-united-states",
+    "licence": "CC BY 4.0 (Our World in Data)",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "learning": {
+  "name": "What is made in great numbers gets cheaper",
+  "tier": "mind",
+  "asks": "What will it cost?",
+  "kind": "line",
+  "unit": "dollars after inflation",
+  "forecasts": 84,
+  "expected": "by-years",
+  "sure": 45,
+  "won": "by-doublings",
+  "best_simple": "usual-pace",
+  "best_law": "by-doublings",
+  "ratio": 0.882,
+  "verdict": "better",
+  "turned": "form",
+  "held": "no",
+  "moment": "Solar panels, chips, beer: what is made more often gets cheaper.",
+  "why": "Prices keep better time with how much was made than with the calendar.",
+  "more": "Solar grew faster after 2000, and only the law that counts what is made could know it. Without solar it is a draw.",
+  "laws": {
+   "by-doublings": {
+    "ratio": 0.882,
+    "miss": 0.3518,
+    "by": {
+     "3": 0.2354,
+     "5": 0.3408,
+     "10": 0.5661
+    }
+   },
+   "by-years": {
+    "ratio": 1.084,
+    "miss": 0.4327,
+    "by": {
+     "3": 0.2944,
+     "5": 0.401,
+     "10": 0.7152
+    }
+   },
+   "last-pace": {
+    "ratio": 1.083,
+    "miss": 0.4322,
+    "by": {
+     "3": 0.3215,
+     "5": 0.3957,
+     "10": 0.6752
+    }
+   },
+   "stays": {
+    "ratio": 2.2,
+    "miss": 0.8778,
+    "by": {
+     "3": 0.555,
+     "5": 0.8952,
+     "10": 1.401
+    }
+   },
+   "usual-level": {
+    "ratio": 4.167,
+    "miss": 1.663,
+    "by": {
+     "3": 1.477,
+     "5": 1.695,
+     "10": 1.931
+    }
+   },
+   "usual-pace": {
+    "ratio": 1.0,
+    "miss": 0.3991,
+    "by": {
+     "3": 0.2696,
+     "5": 0.3848,
+     "10": 0.6406
+    }
+   }
+  },
+  "note": "Most curves of the database end before 1990 or soon after: only 12 things meet a clock, and from 2010 on solar modules stand alone. 29 of the 84 forecasts are solar (20 for a watt of module, 9 for a kWh, Photovoltaics_2), and the lead of by-doublings comes from them: without both lines it has 0.98. Batteries are missing: the series behind a study of 2021 lie in an open archive under terms of their own (doi 10.7910/DVN/9FEJ7C), which could not be opened from here.",
+  "sources": [
+   {
+    "what": "price and amount made of 38 technologies, 1930 to 2009",
+    "source": "Performance Curve Database, Santa Fe Institute (Nagy and others 2013); public copy of 29 August 2020, all 831 points the same as in the files the site itself gives out",
+    "url": "https://github.com/noanabeshima/performance-curve-database (from http://pcdb.santafe.edu)",
+    "licence": "CC BY 3.0",
+    "read": "2026-12-27"
+   },
+   {
+    "what": "price of a watt of solar module and all capacity installed, 1975 to 2025",
+    "source": "Our World in Data from IRENA, Nemet and others",
+    "url": "https://ourworldindata.org/grapher/solar-pv-prices-vs-cumulative-capacity",
+    "licence": "CC BY 4.0",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "chips": {
+  "name": "Transistors on a chip",
+  "tier": "mind",
+  "asks": "How many transistors will the largest processor have?",
+  "kind": "line",
+  "unit": "transistors",
+  "forecasts": 17,
+  "expected": "two-years",
+  "sure": 55,
+  "won": "two-years",
+  "best_simple": "usual-pace",
+  "best_law": "two-years",
+  "ratio": 0.88,
+  "verdict": "better",
+  "turned": "known",
+  "held": "yes",
+  "moment": "1976 to 2015. How many switches will fit on a chip?",
+  "why": "A number set down in 1975, 'twice as many every two years', stayed true for forty-five years.",
+  "more": "A whole trade worked to keep it. The S-curve saw an end in every pause: in 2000 it said 69 million for 2010, and 2.3 billion came.",
+  "laws": {
+   "doubling": {
+    "ratio": 0.934,
+    "miss": 0.3243,
+    "by": {
+     "5": 0.3695,
+     "10": 0.2735
+    }
+   },
+   "last-pace": {
+    "ratio": 1.376,
+    "miss": 0.478,
+    "by": {
+     "5": 0.5802,
+     "10": 0.3629
+    }
+   },
+   "limit": {
+    "ratio": 2.605,
+    "miss": 0.9047,
+    "by": {
+     "5": 0.7314,
+     "10": 1.1
+    }
+   },
+   "stays": {
+    "ratio": 6.936,
+    "miss": 2.408,
+    "by": {
+     "5": 1.9,
+     "10": 2.98
+    }
+   },
+   "two-years": {
+    "ratio": 0.88,
+    "miss": 0.3056,
+    "by": {
+     "5": 0.3292,
+     "10": 0.2791
+    }
+   },
+   "usual-level": {
+    "ratio": 8.64,
+    "miss": 3.0,
+    "by": {
+     "5": 3.0,
+     "10": 3.0
+    }
+   },
+   "usual-pace": {
+    "ratio": 1.0,
+    "miss": 0.3472,
+    "by": {
+     "5": 0.3817,
+     "10": 0.3085
+    }
+   }
+  },
+  "note": "The free table ends in 2021, so the clock 2015 ten years on has no truth. It is a choice of known processors: 12 of its 51 years have no row, and one chip stands for 1985 to 1988. two-years wins however one reads the holes, but by 12 of 100 with the rows as they are and by 37 of 100 with the holes filled.",
+  "sources": [
+   {
+    "what": "transistors per microprocessor, 1971 to 2021",
+    "source": "Karl Rupp, Microprocessor Trend Data, through Our World in Data",
+    "url": "https://ourworldindata.org/grapher/transistors-per-microprocessor",
+    "licence": "CC BY 4.0",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "thinking": {
+  "name": "How long a task a machine can do",
+  "tier": "mind",
+  "asks": "How long a task (for a person) will the best machine manage half of the time?",
+  "kind": "line",
+  "unit": "minutes",
+  "forecasts": 15,
+  "expected": "doubling-lately",
+  "sure": 60,
+  "won": "last-pace",
+  "best_simple": "last-pace",
+  "best_law": "doubling-lately",
+  "ratio": 1.198,
+  "verdict": "worse",
+  "turned": "drift",
+  "held": "half",
+  "moment": "2023 to 2026. How long a task can a machine do alone?",
+  "why": "The pace itself quickened, so the newest number with the newest pace came closest.",
+  "more": "Every steady doubling was too slow at first, then once too fast. Only eleven truths: this decides nothing yet.",
+  "laws": {
+   "doubling": {
+    "ratio": 1.846,
+    "miss": 0.836,
+    "by": {
+     "0.25": 0.6797,
+     "0.5": 0.808,
+     "1.0": 1.105
+    }
+   },
+   "doubling-lately": {
+    "ratio": 1.198,
+    "miss": 0.5422,
+    "by": {
+     "0.25": 0.4139,
+     "0.5": 0.5597,
+     "1.0": 0.7128
+    }
+   },
+   "feeds-itself": {
+    "ratio": 6.587,
+    "miss": 2.982,
+    "by": {
+     "0.25": 2.955,
+     "0.5": 3.0,
+     "1.0": 3.0
+    }
+   },
+   "last-pace": {
+    "ratio": 1.0,
+    "miss": 0.4528,
+    "by": {
+     "0.25": 0.166,
+     "0.5": 0.6479,
+     "1.0": 0.639
+    }
+   },
+   "limit": {
+    "ratio": 1.859,
+    "miss": 0.8415,
+    "by": {
+     "0.25": 0.6797,
+     "0.5": 0.8118,
+     "1.0": 1.121
+    }
+   },
+   "stays": {
+    "ratio": 2.152,
+    "miss": 0.9741,
+    "by": {
+     "0.25": 0.3769,
+     "0.5": 0.8963,
+     "1.0": 1.967
+    }
+   },
+   "usual-level": {
+    "ratio": 6.587,
+    "miss": 2.982,
+    "by": {
+     "0.25": 2.955,
+     "0.5": 3.0,
+     "1.0": 3.0
+    }
+   },
+   "usual-pace": {
+    "ratio": 1.216,
+    "miss": 0.5504,
+    "by": {
+     "0.25": 0.2625,
+     "0.5": 0.5657,
+     "1.0": 0.963
+    }
+   }
+  },
+  "note": "Only 15 forecasts can be checked, on 11 truths, and who wins hangs on how the line is read (see CHANGES): this case does not decide between last-pace and doubling-lately. The line through 1/x hangs on the tiny first records, so feeds-itself has its endless day before every clock and says nothing anywhere. METR no longer adds to the table; its last value (17 hours, April 2026) lies after the last truth. Old models were measured later than their clock.",
+  "sources": [
+   {
+    "what": "release date and 50% time horizon of 26 models, 2019 to April 2026",
+    "source": "METR, time horizons, version 1.1",
+    "url": "https://metr.org/assets/benchmark_results_1_1.yaml",
+    "licence": "CC BY 4.0",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "prices": {
+  "name": "Raw stuffs",
+  "tier": "mind",
+  "asks": "What will it cost after inflation?",
+  "kind": "line",
+  "unit": "index",
+  "forecasts": 2244,
+  "expected": "stays",
+  "sure": 60,
+  "won": "stays",
+  "best_simple": "stays",
+  "best_law": "return",
+  "ratio": 1.136,
+  "verdict": "worse",
+  "turned": "chance",
+  "held": "half",
+  "moment": "1970 to 2015. What will copper, wheat and oil cost?",
+  "why": "What everybody can know is in the price already.",
+  "more": "The usual level itself moves: the middle price fell by 34 in 100 in the ten years after 1980 and rose by 82 after 2000. Who bet on 'back to normal' lost.",
+  "laws": {
+   "half-the-pace": {
+    "ratio": 1.212,
+    "miss": 0.3088,
+    "by": {
+     "1": 0.1697,
+     "3": 0.2802,
+     "5": 0.3328,
+     "10": 0.4708
+    }
+   },
+   "last-pace": {
+    "ratio": 1.561,
+    "miss": 0.3977,
+    "by": {
+     "1": 0.2099,
+     "3": 0.3535,
+     "5": 0.4265,
+     "10": 0.6269
+    }
+   },
+   "return": {
+    "ratio": 1.136,
+    "miss": 0.2893,
+    "by": {
+     "1": 0.1768,
+     "3": 0.2739,
+     "5": 0.3105,
+     "10": 0.4097
+    }
+   },
+   "stays": {
+    "ratio": 1.0,
+    "miss": 0.2548,
+    "by": {
+     "1": 0.1572,
+     "3": 0.2363,
+     "5": 0.2797,
+     "10": 0.3575
+    }
+   },
+   "usual-level": {
+    "ratio": 1.466,
+    "miss": 0.3734,
+    "by": {
+     "1": 0.3598,
+     "3": 0.3804,
+     "5": 0.3591,
+     "10": 0.3971
+    }
+   },
+   "usual-pace": {
+    "ratio": 1.137,
+    "miss": 0.2897,
+    "by": {
+     "1": 0.1591,
+     "3": 0.2513,
+     "5": 0.312,
+     "10": 0.4552
+    }
+   }
+  },
+  "note": "Some goods are near copies of one another (three crude oils and their average, three teas and their average), so there are fewer independent lines than 68. return says nothing in 13 forecasts: 12 at holes in the Bank's table (Cameroon sawnwood, Thai rice), one where a line through four years runs away (Japanese gas, 1980). The prices are deflated with the Bank's latest index, not the one known at the clock.",
+  "sources": [
+   {
+    "what": "yearly prices of 68 goods in 2010 US dollars, 1960 to 2025",
+    "source": "World Bank, Commodity Price Data (The Pink Sheet), 2 September 2026",
+    "url": "https://www.worldbank.org/en/research/commodity-markets",
+    "licence": "CC BY 4.0 (World Bank data)",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "elections": {
+  "name": "Those who govern",
+  "tier": "mind",
+  "asks": "Which share of the votes will the governing parties get next time?",
+  "kind": "table",
+  "unit": "of 100",
+  "forecasts": 496,
+  "expected": "cost-of-ruling",
+  "sure": 85,
+  "won": "cost-of-ruling",
+  "best_simple": "stays",
+  "best_law": "cost-of-ruling",
+  "ratio": 0.914,
+  "verdict": "draw",
+  "turned": "known",
+  "held": "yes",
+  "moment": "1950 to 2020. The governing parties stand again.",
+  "why": "Whoever governs loses a little, nearly everywhere.",
+  "more": "71 of 100 lost votes, 4.5 points on average. The rule says 2.25, which is too little by now.",
+  "laws": {
+   "cost-of-ruling": {
+    "ratio": 0.914,
+    "miss": 5.845,
+    "by": {}
+   },
+   "stays": {
+    "ratio": 1.0,
+    "miss": 6.398,
+    "by": {}
+   },
+   "usual": {
+    "ratio": 1.616,
+    "miss": 10.34,
+    "by": {}
+   }
+  },
+  "note": "The 2.25 points were measured on 282 elections from 1948 to 1997 in 19 old democracies: for the older items they come from the same elections, not from earlier ones. On the 198 elections since 1998 the ratio is 0.90, so the number holds there too. 110 elections since 1950 are left out because a governing party has no share under the same number both times (19 of Israel, 9 of Italy, 9 of France), so countries with stable parties weigh most. In 25 a governing party stood in another joint list than last time, or in none (Cyprus 1981); without them the ratio is 0.92.",
+  "sources": [
+   {
+    "what": "elections, votes by party, cabinets",
+    "source": "ParlGov (Doring, Huber and Manow), tables as served",
+    "url": "https://parlgov.fly.dev/data/",
+    "licence": "none stated: the extract stays in the cache",
+    "read": "2026-12-27"
+   }
+  ]
+ }
+}

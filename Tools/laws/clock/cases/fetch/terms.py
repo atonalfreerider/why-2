@@ -3,7 +3,7 @@
     python3 Tools/laws/clock/cases/fetch/terms.py
 
 Fetches the table from the bank's own page and keeps, for each state (Gleditsch and Ward's number) and 1 January: years left, month of the election that
-chooses the chief if one was held that year, and whether no further term is allowed. The spells of leaders (Archigos) stay in the cache: see leaders.py.
+chooses the chief if one was held that year, whether no further term is allowed, and whether the chief hangs on a parliament. The spells of leaders (Archigos) stay in the cache: see leaders.py.
 """
 import collections
 import csv
@@ -41,7 +41,7 @@ if __name__ == "__main__":
                 month = whole(r["dateleg"])                                                  # the assembly that chooses him
             if month == 13:                                                                  # held, month unknown
                 month = 6.5
-            states.setdefault(str(code), {})[year] = [left, month, int(fixed and whole(r["multpl"]) == 0)]
+            states.setdefault(str(code), {})[year] = [left, month, int(fixed and whole(r["multpl"]) == 0), int(r["system"] == "Parliamentary")]
             seen["rows"] += 1
             seen["with years left"] += left is not None
             seen["with an election"] += month is not None

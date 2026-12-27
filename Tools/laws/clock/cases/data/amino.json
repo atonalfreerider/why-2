@@ -1,0 +1,1 @@
+{"unit": "nmol per gram, total extract", "stones": ["Bennu", "Murchison", "Tarda", "Orgueil"], "glycine": [44.0, 80.0, 11.2, 11.5], "d_half": {"Ala": [4.0, 8.5, 0.93, 0.9], "Asp": [1.35, 2.4, 0.42, 0.41], "Glu": [0.79, 3.5, 0.79, 0.32], "Ser": [0.18, 0.54, 0.21, null], "Val": [0.16, 1.64, 0.05, 0.19], "Leu": [0.09, 0.9, null, null], "Ile": [0.069, 0.4, null, null]}}

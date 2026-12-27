@@ -1,0 +1,1014 @@
+{
+ "q1": {
+  "outside": 66.66666666666667,
+  "curve": 27.272727272727273,
+  "tiers": {
+   "matter": [
+    83.33333333333333,
+    33.333333333333336,
+    true
+   ],
+   "life": [
+    66.66666666666667,
+    37.5,
+    true
+   ],
+   "mind": [
+    25.0,
+    12.5,
+    true
+   ]
+  },
+  "stands": true
+ },
+ "q1_turns": [],
+ "best": {
+  "helium": {
+   "outside": [
+    "race",
+    0.018432464611863323,
+    true
+   ]
+  },
+  "sky-warmth": {
+   "outside": [
+    "stretch",
+    0.06921183589680996,
+    true
+   ]
+  },
+  "galaxy-ring": {
+   "outside": [
+    "sound",
+    0.03980773612421367,
+    true
+   ]
+  },
+  "elements": {
+   "others": [
+    "table",
+    1.1323549780921829,
+    false
+   ]
+  },
+  "comet": {
+   "outside": [
+    "gravity",
+    0.052606806135716604,
+    true
+   ],
+   "curve": [
+    "last-three",
+    1.1194694751011014,
+    false
+   ]
+  },
+  "tides": {
+   "half": [
+    "moon-and-sun",
+    0.24244280976829596,
+    true
+   ],
+   "curve": [
+    "one-wave",
+    0.9691180573579594,
+    false
+   ]
+  },
+  "weather": {
+   "half": [
+    "fades-back",
+    0.8104563926011841,
+    true
+   ]
+  },
+  "sunspots": {
+   "curve": [
+    "memory",
+    0.6913890664972269,
+    true
+   ],
+   "half": [
+    "eleven-years-ago",
+    0.7703572683097223,
+    true
+   ]
+  },
+  "quakes": {
+   "curve": [
+    "last-decade",
+    0.9665978436260615,
+    false
+   ]
+  },
+  "ice-ages": {
+   "half": [
+    "orbit",
+    0.7827903745306295,
+    true
+   ],
+   "curve": [
+    "memory",
+    0.8344758091383184,
+    true
+   ]
+  },
+  "warming": {
+   "outside": [
+    "blanket",
+    0.5397782051798315,
+    true
+   ],
+   "curve": [
+    "thirty-year-line",
+    0.955972886077639,
+    false
+   ]
+  },
+  "amino": {
+   "others": [
+    "cost",
+    1.3815811670617844,
+    false
+   ]
+  },
+  "yeast": {
+   "curve": [
+    "limit",
+    0.3407640603750759,
+    true
+   ]
+  },
+  "reindeer": {
+   "curve": [
+    "limit",
+    1.073285297950095,
+    false
+   ]
+  },
+  "flu-school": {
+   "curve": [
+    "limit",
+    1.6182999398533842,
+    false
+   ],
+   "half": [
+    "epidemic",
+    0.7718145940650618,
+    true
+   ]
+  },
+  "measles": {
+   "half": [
+    "births-and-school",
+    0.6170195802087756,
+    true
+   ]
+  },
+  "lynx": {
+   "curve": [
+    "memory",
+    0.6840446629521205,
+    true
+   ],
+   "half": [
+    "ten-years-ago",
+    0.8528174245135504,
+    true
+   ]
+  },
+  "wolves": {
+   "curve": [
+    "chase",
+    0.9698349278777567,
+    false
+   ]
+  },
+  "bacteria": {
+   "curve": [
+    "no-ceiling",
+    0.15817393753289152,
+    true
+   ]
+  },
+  "finches": {
+   "outside": [
+    "breeder",
+    0.8757062146892655,
+    true
+   ]
+  },
+  "moths": {
+   "curve": [
+    "selection",
+    1.137798649110774,
+    false
+   ]
+  },
+  "sea-life": {
+   "curve": [
+    "limit",
+    1.5915764031319595,
+    false
+   ]
+  },
+  "genera": {
+   "others": [
+    "by-age",
+    0.9401415659274598,
+    true
+   ]
+  },
+  "farming": {
+   "outside": [
+    "wave",
+    0.9592852583118854,
+    false
+   ]
+  },
+  "people-long": {
+   "curve": [
+    "feeds-itself",
+    3.3995158975865016,
+    false
+   ]
+  },
+  "people-now": {
+   "outside": [
+    "by-age",
+    1.8101589068243258,
+    false
+   ],
+   "curve": [
+    "limit",
+    3.462931220576894,
+    false
+   ]
+  },
+  "empires": {
+   "others": [
+    "by-age",
+    1.0116555184381917,
+    false
+   ]
+  },
+  "incomes": {
+   "others": [
+    "pace-of-all",
+    0.9318711670149246,
+    false
+   ]
+  },
+  "democracies": {
+   "others": [
+    "by-income",
+    0.8933484827054169,
+    true
+   ]
+  },
+  "leaders": {
+   "others": [
+    "by-rules",
+    0.9128128944963537,
+    true
+   ]
+  },
+  "chiefs": {
+   "others": [
+    "by-class",
+    0.9915535282591129,
+    false
+   ]
+  },
+  "firms": {
+   "others": [
+    "pace-of-all",
+    0.938960186993849,
+    false
+   ]
+  },
+  "margins": {
+   "others": [
+    "fade",
+    1.1659928198363756,
+    false
+   ],
+   "curve": [
+    "three-year-mean",
+    1.0198495057891581,
+    false
+   ]
+  },
+  "homes": {
+   "curve": [
+    "limit",
+    1.1934631291571443,
+    false
+   ],
+   "half": [
+    "limit-all-homes",
+    0.9649298509356258,
+    false
+   ],
+   "others": [
+    "like-those-before",
+    1.1963182549302989,
+    false
+   ]
+  },
+  "learning": {
+   "curve": [
+    "by-doublings",
+    0.8815134917338348,
+    true
+   ]
+  },
+  "chips": {
+   "others": [
+    "two-years",
+    0.8800737496666781,
+    true
+   ],
+   "curve": [
+    "doubling",
+    0.9340267844309799,
+    false
+   ]
+  },
+  "thinking": {
+   "curve": [
+    "doubling-lately",
+    1.197640482705747,
+    false
+   ]
+  },
+  "prices": {
+   "curve": [
+    "return",
+    1.1355015092821008,
+    false
+   ],
+   "half": [
+    "half-the-pace",
+    1.2118761818444084,
+    false
+   ]
+  },
+  "elections": {
+   "outside": [
+    "cost-of-ruling",
+    0.913665527977714,
+    false
+   ]
+  }
+ },
+ "q5": {
+  "hits": 23,
+  "of": 39,
+  "hoped": 26.34,
+  "brier": 0.21483076923076924,
+  "surest": [
+   11,
+   14
+  ],
+  "rows": [
+   [
+    "helium",
+    "race",
+    97,
+    "race",
+    true
+   ],
+   [
+    "sky-warmth",
+    "stretch",
+    98,
+    "stretch",
+    true
+   ],
+   [
+    "galaxy-ring",
+    "sound",
+    97,
+    "sound",
+    true
+   ],
+   [
+    "elements",
+    "table",
+    80,
+    "by-weight",
+    false
+   ],
+   [
+    "comet",
+    "gravity",
+    97,
+    "gravity",
+    true
+   ],
+   [
+    "tides",
+    "moon-and-sun",
+    97,
+    "moon-and-sun",
+    true
+   ],
+   [
+    "weather",
+    "fades-back",
+    90,
+    "fades-back",
+    true
+   ],
+   [
+    "sunspots",
+    "memory",
+    60,
+    "memory",
+    true
+   ],
+   [
+    "quakes",
+    "usual-level",
+    80,
+    "last-decade",
+    false
+   ],
+   [
+    "ice-ages",
+    "orbit",
+    55,
+    "orbit",
+    true
+   ],
+   [
+    "warming",
+    "blanket",
+    75,
+    "blanket",
+    true
+   ],
+   [
+    "amino",
+    "older-stones",
+    55,
+    "older-stones",
+    true
+   ],
+   [
+    "yeast",
+    "limit",
+    65,
+    "limit",
+    true
+   ],
+   [
+    "reindeer",
+    "doubling",
+    40,
+    "stays",
+    false
+   ],
+   [
+    "flu-school",
+    "epidemic",
+    85,
+    "epidemic",
+    true
+   ],
+   [
+    "measles",
+    "two-years-ago",
+    55,
+    "births-and-school",
+    false
+   ],
+   [
+    "lynx",
+    "memory",
+    60,
+    "memory",
+    true
+   ],
+   [
+    "wolves",
+    "own-memory",
+    45,
+    "chase",
+    false
+   ],
+   [
+    "bacteria",
+    "no-ceiling",
+    88,
+    "no-ceiling",
+    true
+   ],
+   [
+    "finches",
+    "breeder",
+    85,
+    "breeder",
+    true
+   ],
+   [
+    "moths",
+    "selection",
+    65,
+    "last-pace",
+    false
+   ],
+   [
+    "sea-life",
+    "stays",
+    40,
+    "stays",
+    true
+   ],
+   [
+    "genera",
+    "by-spread",
+    85,
+    "by-age",
+    false
+   ],
+   [
+    "farming",
+    "wave",
+    50,
+    "wave",
+    true
+   ],
+   [
+    "people-long",
+    "feeds-itself",
+    45,
+    "last-pace",
+    false
+   ],
+   [
+    "people-now",
+    "by-age",
+    75,
+    "last-pace",
+    false
+   ],
+   [
+    "empires",
+    "base-rate",
+    55,
+    "base-rate",
+    true
+   ],
+   [
+    "incomes",
+    "own-and-all",
+    50,
+    "pace-of-all",
+    false
+   ],
+   [
+    "democracies",
+    "by-both",
+    55,
+    "by-income",
+    false
+   ],
+   [
+    "leaders",
+    "by-rules",
+    80,
+    "by-rules",
+    true
+   ],
+   [
+    "chiefs",
+    "by-class",
+    55,
+    "by-class",
+    true
+   ],
+   [
+    "firms",
+    "fade",
+    60,
+    "pace-of-all",
+    false
+   ],
+   [
+    "margins",
+    "fade",
+    65,
+    "stays",
+    false
+   ],
+   [
+    "homes",
+    "like-those-before",
+    45,
+    "limit-all-homes",
+    false
+   ],
+   [
+    "learning",
+    "by-years",
+    45,
+    "by-doublings",
+    false
+   ],
+   [
+    "chips",
+    "two-years",
+    55,
+    "two-years",
+    true
+   ],
+   [
+    "thinking",
+    "doubling-lately",
+    60,
+    "last-pace",
+    false
+   ],
+   [
+    "prices",
+    "stays",
+    60,
+    "stays",
+    true
+   ],
+   [
+    "elections",
+    "cost-of-ruling",
+    85,
+    "cost-of-ruling",
+    true
+   ]
+  ]
+ },
+ "q6": {
+  "genera": {
+   "k": 0.8591756536291206,
+   "b": 24.877230844591445,
+   "lies": true,
+   "units": 1500
+  },
+  "empires": {
+   "k": 1.0494734293211274,
+   "b": 304.4124124130242,
+   "lies": true,
+   "units": 168
+  },
+  "democracies": {
+   "k": 0.6835648031633579,
+   "b": 79.4647985086603,
+   "lies": true,
+   "units": 218
+  },
+  "leaders": {
+   "k": 0.7237778032165489,
+   "b": 3.692694956615821,
+   "lies": true,
+   "units": 3409
+  },
+  "chiefs": {
+   "k": 0.9632368672959709,
+   "b": 24.215246375463757,
+   "lies": false,
+   "units": 7420
+  }
+ },
+ "sight": {
+  "comet/gravity": [
+   "outside",
+   10.0,
+   10.0
+  ],
+  "comet/last-three": [
+   "curve",
+   1.0,
+   10.0
+  ],
+  "tides/moon-and-sun": [
+   "half",
+   73048.0,
+   73048.0
+  ],
+  "tides/one-wave": [
+   "curve",
+   0.0,
+   73048.0
+  ],
+  "weather/usual-for-the-date": [
+   "half",
+   0.0,
+   3.5
+  ],
+  "weather/fades-back": [
+   "half",
+   0.0,
+   3.5
+  ],
+  "sunspots/memory": [
+   "curve",
+   0.45454545454545453,
+   2.0
+  ],
+  "sunspots/eleven-years-ago": [
+   "half",
+   0.0,
+   2.0
+  ],
+  "sunspots/one-wave": [
+   "curve",
+   0.0,
+   2.0
+  ],
+  "quakes/last-decade": [
+   "curve",
+   1.0,
+   10.0
+  ],
+  "quakes/owed": [
+   "curve",
+   0.0,
+   10.0
+  ],
+  "ice-ages/orbit": [
+   "half",
+   0.0,
+   1.951219512195122
+  ],
+  "ice-ages/one-wave": [
+   "curve",
+   0.0,
+   1.951219512195122
+  ],
+  "ice-ages/memory": [
+   "curve",
+   0.0,
+   1.951219512195122
+  ],
+  "warming/blanket": [
+   "outside",
+   0.0,
+   1.3333333333333333
+  ],
+  "warming/blanket-given-gas": [
+   "given",
+   0.0,
+   1.3333333333333333
+  ],
+  "warming/thirty-year-line": [
+   "curve",
+   0.0,
+   1.3333333333333333
+  ],
+  "yeast/doubling": [
+   "curve",
+   0.0,
+   3.0
+  ],
+  "yeast/limit": [
+   "curve",
+   3.0,
+   3.0
+  ],
+  "reindeer/doubling": [
+   "curve",
+   0.0,
+   1.8
+  ],
+  "reindeer/limit": [
+   "curve",
+   0.0,
+   1.8
+  ],
+  "flu-school/doubling": [
+   "curve",
+   0.0,
+   4.0
+  ],
+  "flu-school/epidemic": [
+   "half",
+   2.6666666666666665,
+   4.0
+  ],
+  "flu-school/limit": [
+   "curve",
+   0.0,
+   4.0
+  ],
+  "measles/two-years-ago": [
+   "half",
+   0.0,
+   1.0
+  ],
+  "measles/one-year-ago": [
+   "half",
+   0.0,
+   1.0
+  ],
+  "measles/births-and-school": [
+   "half",
+   0.0,
+   1.0
+  ],
+  "lynx/memory": [
+   "curve",
+   0.5,
+   1.0
+  ],
+  "lynx/one-wave": [
+   "curve",
+   0.0,
+   1.0
+  ],
+  "lynx/ten-years-ago": [
+   "half",
+   0.0,
+   1.0
+  ],
+  "wolves/chase": [
+   "curve",
+   0.0,
+   1.0
+  ],
+  "wolves/own-memory": [
+   "curve",
+   0.0,
+   1.0
+  ],
+  "bacteria/no-ceiling": [
+   "curve",
+   6.0,
+   6.0
+  ],
+  "bacteria/ceiling": [
+   "curve",
+   6.0,
+   6.0
+  ],
+  "moths/selection": [
+   "curve",
+   0.0,
+   1.5
+  ],
+  "moths/straight": [
+   "curve",
+   0.0,
+   1.5
+  ],
+  "sea-life/doubling": [
+   "curve",
+   0.0,
+   0.8333333333333334
+  ],
+  "sea-life/limit": [
+   "curve",
+   0.0,
+   0.8333333333333334
+  ],
+  "sea-life/feeds-itself": [
+   "curve",
+   0.0,
+   0.8333333333333334
+  ],
+  "farming/wave": [
+   "outside",
+   0.0,
+   80.0
+  ],
+  "people-long/limit": [
+   "curve",
+   0.0,
+   0.7
+  ],
+  "people-long/feeds-itself": [
+   "curve",
+   0.0,
+   0.7
+  ],
+  "people-now/by-age": [
+   "outside",
+   0.0,
+   1.2
+  ],
+  "people-now/limit": [
+   "curve",
+   0.0,
+   1.2
+  ],
+  "people-now/feeds-itself": [
+   "curve",
+   0.0,
+   1.2
+  ],
+  "incomes/pace-of-all": [
+   "others",
+   0.0,
+   0.6666666666666666
+  ],
+  "incomes/own-and-all": [
+   "others",
+   0.0,
+   0.6666666666666666
+  ],
+  "incomes/catching-up": [
+   "others",
+   0.0,
+   0.6666666666666666
+  ],
+  "firms/fade": [
+   "others",
+   0.0,
+   1.0
+  ],
+  "firms/pace-of-all": [
+   "others",
+   0.0,
+   1.0
+  ],
+  "margins/fade": [
+   "others",
+   0.0,
+   1.0
+  ],
+  "margins/three-year-mean": [
+   "curve",
+   0.0,
+   1.0
+  ],
+  "homes/limit": [
+   "curve",
+   0.0,
+   2.0
+  ],
+  "homes/limit-all-homes": [
+   "half",
+   0.0,
+   2.0
+  ],
+  "homes/like-those-before": [
+   "others",
+   0.0,
+   2.0
+  ],
+  "learning/by-years": [
+   "curve",
+   0.0,
+   1.0
+  ],
+  "learning/by-doublings": [
+   "curve",
+   1.0,
+   1.0
+  ],
+  "chips/two-years": [
+   "others",
+   2.5,
+   5.0
+  ],
+  "chips/doubling": [
+   "curve",
+   0.0,
+   5.0
+  ],
+  "chips/limit": [
+   "curve",
+   0.0,
+   5.0
+  ],
+  "thinking/doubling": [
+   "curve",
+   0.0,
+   2.0
+  ],
+  "thinking/doubling-lately": [
+   "curve",
+   0.0,
+   2.0
+  ],
+  "thinking/feeds-itself": [
+   "curve",
+   0.0,
+   2.0
+  ],
+  "thinking/limit": [
+   "curve",
+   0.0,
+   2.0
+  ],
+  "prices/return": [
+   "curve",
+   0.0,
+   2.0
+  ],
+  "prices/half-the-pace": [
+   "half",
+   0.0,
+   2.0
+  ]
+ }
+}

@@ -134,3 +134,6 @@ Build/
 Library/
 Temp/
 Logs/
+
+# The old clocks: every forecast with its truth, 12 MB, some of it from books that may not be passed on (Tools/laws/clock/clock.py makes it; scores.json is the public short form)
+/Tools/laws/clock/results.json

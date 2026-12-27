@@ -82,14 +82,13 @@ namespace Why.UI
         {
             HudViews me = current;
             if (me == null) return;
-            if (me.groups.Count == 0) me.Build();
-            foreach (Group g in me.groups)
+            foreach ((string _, View[] views) in me.Ways())
             {
-                foreach (Tile t in g.Tiles)
+                foreach (View v in views)
                 {
-                    if (t.View.Id != id) continue;
+                    if (v.Id != id || !v.There()) continue;
                     me.then = null;
-                    t.View.Go();
+                    v.Go();
                     if (me.then == null)
                     {
                         more?.Invoke();
@@ -142,23 +141,44 @@ namespace Why.UI
 
         // ------------------------------------------------------------------ the ways
 
+        /// <summary>All of them, in the groups they stand in.</summary>
+        (string head, View[] views)[] Ways() => new[]
+        {
+            ("How it came to be", new[]
+            {
+                Clock("overview", "Everything", "How did it get from the Big Bang to us?"), Clock("cosmos", "Cosmos", "Where does matter come from?"),
+                Clock("life", "Life", "Who grew out of whom?"), Clock("hominins", "Hominins", "Which ape became us?"), Clock("prehistory", "Peoples", "How did we fill the Earth?"),
+                Clock("civilizations", "Civilizations", "Who held power, from west to east?"), Clock("smv", "Lives of women and men", "Who was sought after, and when?", "Women and men"),
+                Clock("footprint", "Human footprint", "What do we take from life and matter?")
+            }),
+            ("Why it is as it is", new[]
+            {
+                Clock("rules", "The rules", "What has held since the first moment?"), Tree("why", "The Tree", "What stands on what, and who is paid?", Subject.People), Tree("moats", "Moats", "Who is hard to push out?", Subject.Power),
+                Told("laws", "The laws", "What holds in every trade?", "law", "erode", () => ChainScene.Now == ChainShow.Law), Told("pushes", "The shifting field", "What pushes it right now?", "push", "ai-work", () => ChainScene.Now == ChainShow.Push),
+                Told("person", "One person", "What stays in one mind?", "person", "hospital-nurse", () => ChainRoot.Back > 0)
+            }),
+            ("What could come", new[]
+            {
+                Next("next", "Next year", "What would we have foreseen, and what came?", NextPicture.Year), Next("clocks", "Old clocks", "Which law saw it coming, and why?", NextPicture.Clocks),
+                Next("stays", "Who stays", "Who will still be there in 2030?", NextPicture.Stays), Tree("futures", "Futures", "Who may be gone in ten years?", Subject.Future),
+                Present("me", "Your ways up", "Where could you stand in ten years?", Mode.Where, Subject.People, () => FrontierState.Placing = true),
+                Scene("life-story", "Your life", "Where do your next five years lead?", GraphScene.Personal)
+            }),
+            ("Where everyone stands", new[]
+            {
+                Present("where", "The lands", "Who stands where, and how high?", Mode.Where, Subject.People), Present("money", "The two rivers", "Where does each dollar go?", Mode.Where, Subject.Money),
+                Present("power", "Power", "Which land leads, and by what?", Mode.Where, Subject.Power), Present("seen", "Being seen", "Who is watched, and by how many?", Mode.Where, Subject.Attention)
+            }),
+            ("An earlier drawing", new[]
+            {
+                Scene("economy", "The American economy", "The first drawing: 22 views of one country", GraphScene.Economy)
+            })
+        };
+
         /// <summary>Made when it is first opened: by then every part has said whether it is there.</summary>
         void Build()
         {
-            Add("How it came to be", Clock("overview", "Everything", "How did it get from the Big Bang to us?"), Clock("cosmos", "Cosmos", "Where does matter come from?"),
-                Clock("life", "Life", "Who grew out of whom?"), Clock("hominins", "Hominins", "Which ape became us?"), Clock("prehistory", "Peoples", "How did we fill the Earth?"),
-                Clock("civilizations", "Civilizations", "Who held power, from west to east?"), Clock("smv", "Lives of women and men", "Who was sought after, and when?", "Women and men"),
-                Clock("footprint", "Human footprint", "What do we take from life and matter?"));
-            Add("Why it is as it is", Clock("rules", "The rules", "What has held since the first moment?"), Tree("why", "The Tree", "What stands on what, and who is paid?", Subject.People), Tree("moats", "Moats", "Who is hard to push out?", Subject.Power),
-                Told("laws", "The laws", "What holds in every trade?", "law", "erode", () => ChainScene.Now == ChainShow.Law), Told("pushes", "The shifting field", "What pushes it right now?", "push", "ai-work", () => ChainScene.Now == ChainShow.Push),
-                Told("person", "One person", "What stays in one mind?", "person", "hospital-nurse", () => ChainRoot.Back > 0));
-            Add("What could come", Next("next", "Next year", "What would we have foreseen, and what came?", NextPicture.Year), Next("clocks", "Old clocks", "Which law saw it coming, and why?", NextPicture.Clocks),
-                Next("stays", "Who stays", "Who will still be there in 2030?", NextPicture.Stays), Tree("futures", "Futures", "Who may be gone in ten years?", Subject.Future),
-                Present("me", "Your ways up", "Where could you stand in ten years?", Mode.Where, Subject.People, () => FrontierState.Placing = true),
-                Scene("life-story", "Your life", "Where do your next five years lead?", GraphScene.Personal));
-            Add("Where everyone stands", Present("where", "The lands", "Who stands where, and how high?", Mode.Where, Subject.People), Present("money", "The two rivers", "Where does each dollar go?", Mode.Where, Subject.Money),
-                Present("power", "Power", "Which land leads, and by what?", Mode.Where, Subject.Power), Present("seen", "Being seen", "Who is watched, and by how many?", Mode.Where, Subject.Attention));
-            Add("An earlier drawing", Scene("economy", "The American economy", "The first drawing: 22 views of one country", GraphScene.Economy));
+            foreach ((string head, View[] views) in Ways()) Add(head, views);
             groups[groups.Count - 1].Beside = true;
         }
 
@@ -247,7 +267,7 @@ namespace Why.UI
             now?.Invoke();
         }
 
-        void Add(string head, params View[] views)
+        void Add(string head, View[] views)
         {
             Group g = new Group { Head = HudKit.Line(content, head, head, 17, Color.Lerp(GraphStyle.TextDim, GraphStyle.Text, 0.45f)) };
             foreach (View v in views)

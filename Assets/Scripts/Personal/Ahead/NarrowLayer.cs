@@ -70,7 +70,7 @@ namespace Why.Personal
             float half = Mathf.Tan(CameraRig.FieldOfView * 0.5f * Mathf.Deg2Rad);
             if (screen >= 1.25f) return new CameraPose { Target = new Vector3(0, -12, 0), Yaw = 0, Pitch = 40, Distance = 75 * Mathf.Max(1, 1.62f / screen) };
             // upright and narrow: the ring fills the width
-            return new CameraPose { Target = new Vector3(0, -13, 0), Yaw = 0, Pitch = 44, Distance = 27.5f / (half * screen) + 6 };
+            return new CameraPose { Target = new Vector3(0, -13, 0), Yaw = 0, Pitch = 44, Distance = Mathf.Max(75, 27.5f / (half * screen) + 6) };
         }
 
         public void Open()
@@ -81,6 +81,7 @@ namespace Why.Personal
             built.gameObject.SetActive(true);
             words.Shown = true;
             Restart();
+            Tell();
             CameraRig rig = GraphRoot.Instance.Rig;
             // what stands in the middle is looked at from all sides
             rig.Turns = new Vector2(16, 72);
@@ -147,7 +148,7 @@ namespace Why.Personal
             bool phone = SystemInfo.deviceType == DeviceType.Handheld;
             blades = new NarrowMesh.Blades(shape, open);
             Stand("Blades", blades.Mesh, "Why/LfNarrowBlade");
-            Stand("Flood", NarrowMesh.Flood(phone ? 1000 : 2400), "Why/LfNarrowFlood");
+            Stand("Flood", NarrowMesh.Flood(phone ? 900 : 1800), "Why/LfNarrowFlood");
             Stand("Jets", NarrowMesh.Jets(shape.Count, phone ? 12 : 18), "Why/LfNarrowJet");
             Vector3 neck = head != null && head.Shape != null ? head.World(head.Shape.Neck) : new Vector3(0, -9, 0);
             Stand("Roots", NarrowMesh.Roots(shape, places, neck), "Why/LfNarrowRoot");
@@ -306,15 +307,7 @@ namespace Why.Personal
             }
 
             Streams(dt);
-            for (int i = 0; i < shape.Count; i++)
-            {
-                told[i] = new Vector4(shape.At[i], shape.Throat(open[i]), open[i], shape.Reach[i] ? 1 : 0);
-                now[i] = new Vector4(light[i], 1 - open[i], lift[i], phase[i]);
-            }
-
-            Shader.SetGlobalVectorArray(PlaceId, told);
-            Shader.SetGlobalVectorArray(NowId, now);
-            Shader.SetGlobalVector(RingId, new Vector4(shape.Half, shape.Count, NarrowShape.Outer, NarrowShape.Inner));
+            Tell();
             Head head = LifeDesk.Head;
             if (head != null)
             {
@@ -324,6 +317,20 @@ namespace Why.Personal
             }
 
             words.Tick(dt, rig, at, open, picked, hovered);
+        }
+
+        /// <summary>What the shaders know of every place.</summary>
+        void Tell()
+        {
+            for (int i = 0; i < shape.Count; i++)
+            {
+                told[i] = new Vector4(shape.At[i], shape.Throat(open[i]), open[i], shape.Reach[i] ? 1 : 0);
+                now[i] = new Vector4(light[i], 1 - open[i], lift[i], phase[i]);
+            }
+
+            Shader.SetGlobalVectorArray(PlaceId, told);
+            Shader.SetGlobalVectorArray(NowId, now);
+            Shader.SetGlobalVector(RingId, new Vector4(shape.Half, shape.Count, NarrowShape.Outer, NarrowShape.Inner));
         }
 
         /// <summary>The streams run on, and where a plate arrives a shard of the mind lights up.</summary>

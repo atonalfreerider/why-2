@@ -93,7 +93,7 @@ Shader "Why/LfNarrowJet"
                 // small and faint far out, full where it is squeezed through the throat
                 float near = smoothstep(0.02, 0.45, s);
                 float there = smoothstep(0.0, 0.12, s) * (1.0 - smoothstep(0.94, 1.0, s)) * lerp(0.55, 1.0, near);
-                float length_ = (0.75 + 0.75 * narrow) * (reach ? 1.0 : 0.7), width = (0.85 + 0.9 * open) * (reach ? 1.0 : 0.65);
+                float length_ = (0.75 + 0.75 * narrow) * (reach ? 1.0 : 0.7), width = (0.85 + 0.9 * open) * (reach ? 1.0 : 0.72);
                 float3 w = at + (across * v.pos.x * width + up * v.pos.y * width + along * v.pos.z * length_) * there * runs;
                 o.at = TransformObjectToWorld(w);
                 o.positionCS = TransformWorldToHClip(o.at);
@@ -110,7 +110,7 @@ Shader "Why/LfNarrowJet"
                 float edge = WhyFacetEdge(i.bary, float3(1, 1, 1), 1.0, 0);
                 float bright = lerp(0.30, 1.0, smoothstep(0.1, 0.85, i.face.y));
                 float3 c = i.face.z > 0.5 ? LF_PALE * (0.34 + 0.75 * tone + 0.35 * edge) * bright * 1.25
-                    : LF_STEEL * (0.22 + 0.45 * tone + 0.2 * edge) * bright;
+                    : LF_STEEL * (0.34 + 0.65 * tone + 0.3 * edge) * bright;
                 return half4(c * i.face.x, 1);
             }
             ENDHLSL

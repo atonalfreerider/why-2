@@ -93,6 +93,14 @@ namespace Why.Personal
             open = false;
         }
 
+        /// <summary>Gone at once, with its picture.</summary>
+        public void Drop()
+        {
+            open = false;
+            shown = 0;
+            panel.gameObject.SetActive(false);
+        }
+
         public void Unfold(bool on)
         {
             unfolded = on;

@@ -36,6 +36,7 @@ namespace Why.Personal
         readonly Name[] names, who;
         readonly TextMeshProUGUI held;
         readonly Name tip;
+        readonly Image tipShade;
         readonly NarrowCard card;
 
         // on the screen, canvas units: where the things of each place are, for the pointer, and what no name may cover
@@ -81,6 +82,8 @@ namespace Why.Personal
             held = FrontierUi.Bare(HudKit.Line(page, "Held", "held by others", WordSize, Color.Lerp(FrontierUi.Quiet, new Color(0.45f, 0.58f, 0.8f), 0.5f),
                 FontStyles.Normal, TextAlignmentOptions.Center));
             tip = Make("Pointer", 16, FrontierUi.Bright);
+            tipShade = FrontierUi.Patch(tip.Rect);
+            tipShade.transform.SetAsFirstSibling();
             tip.Rect.gameObject.SetActive(false);
             card = new NarrowCard((RectTransform)canvas.transform, () => pick(-1));
             Shown = false;
@@ -101,8 +104,10 @@ namespace Why.Personal
             set
             {
                 shown = value;
-                canvas.enabled = value;
+                // the words show with their first places, never a frame before
+                canvas.enabled = false;
                 version = -1;
+                if (!value) card.Drop();
             }
         }
 
@@ -138,15 +143,23 @@ namespace Why.Personal
                 float d = (p - throat[i]).magnitude - 16;
                 d = Mathf.Min(d, (p - vane[i, 0]).magnitude - 8);
                 d = Mathf.Min(d, (p - vane[i, 1]).magnitude - 8);
-                for (int k = 1; k < 12; k++)
-                {
-                    d = Mathf.Min(d, Segment(p, jet[i, k - 1], jet[i, k]) + 12);
-                    if (shape.Reach[i]) d = Mathf.Min(d, Segment(p, root[i, k - 1], root[i, k]) + 12);
-                }
+                // not where all streams and roots come together at the head
+                for (int k = 1; k < 8; k++) d = Mathf.Min(d, Segment(p, jet[i, k - 1], jet[i, k]) + 12);
+                for (int k = 3; shape.Reach[i] && k < 12; k++) d = Mathf.Min(d, Segment(p, root[i, k - 1], root[i, k]) + 12);
 
                 if (d >= most) continue;
                 most = d;
                 best = i;
+            }
+
+            // nothing fine near by: the face of a blade, four boxes of twelve triangles to a place
+            for (int b = 0; best < 0 && b < wallBoxes.Count; b++)
+            {
+                if (!wallBoxes[b].Contains(p)) continue;
+                for (int k = b * 36; k < b * 36 + 36; k += 3)
+                {
+                    if (Meets(new Rect(p.x, p.y, 0, 0), walls[k], walls[k + 1], walls[k + 2])) best = b / 4;
+                }
             }
 
             return best;
@@ -174,6 +187,7 @@ namespace Why.Personal
                 still = anew ? 1 : 0;
                 if (anew) Lay(rig.Cam, scale);
                 else Follow(rig.Cam, scale);
+                canvas.enabled = true;
                 toldAt = -1;
             }
             else if (still < 0.12f)
@@ -223,14 +237,30 @@ namespace Why.Personal
                     tip.Text.text = shape.Reach[of] ? (string.IsNullOrEmpty(p.who) ? p.name : p.who) : p.name;
                     tip.Word.text = shape.Reach[of] ? p.how : p.how + "\n" + p.word;
                     Measure(tip, 0);
+                    tipShade.rectTransform.Fill(-18, -12, -18, -12);
                 }
             }
 
             if (of < 0) return;
             Vector2 at = PointerInput.Position / scale + new Vector2(18, -18 - tip.At.height);
             at.x = Mathf.Clamp(at.x, 12, size.x - tip.At.width - 12);
-            if (at.y < 12) at.y += tip.At.height + 36;
+            // never over a name that stands: below it then
+            for (int k = 0; k < 2; k++)
+            {
+                for (int i = 0; i < shape.Count; i++)
+                {
+                    Covered(names[i], ref at);
+                    Covered(who[i], ref at);
+                }
+            }
+
+            if (at.y < 12) at.y = PointerInput.Position.y / scale + 18;
             Put(tip, at);
+        }
+
+        void Covered(Name n, ref Vector2 at)
+        {
+            if (n != null && n.On && n.At.Overlaps(new Rect(at.x, at.y, tip.At.width, tip.At.height))) at.y = n.At.yMin - tip.At.height - 6;
         }
 
         /// <summary>Sizes the two lines of a word; a name too long for its room goes on two.</summary>
@@ -297,14 +327,14 @@ namespace Why.Personal
                 if (who[i] != null && who[i].On) Put(who[i], Anchor(cam, scale, i, true) + offset[16 + i]);
             }
 
-            Vector2 size_ = held.rectTransform.sizeDelta, at = Behind(cam, scale);
-            held.rectTransform.anchoredPosition = new Vector2(at.x - size_.x / 2, at.y + 8);
+            headBox = HeadBox(cam, scale);
+            if (held.gameObject.activeSelf) held.rectTransform.anchoredPosition = HeldAt(cam, scale, held.rectTransform.sizeDelta);
         }
 
-        /// <summary>Above the middle of the blades that others hold.</summary>
-        Vector2 Behind(Camera cam, float scale)
+        /// <summary>The middle, the top and the bottom of the blades that others hold.</summary>
+        Vector4 Behind(Camera cam, float scale)
         {
-            float top = float.NegativeInfinity, x = 0;
+            float top = float.NegativeInfinity, bottom = float.PositiveInfinity, x = 0;
             int count = 0;
             for (int i = 0; i < shape.Count; i++)
             {
@@ -315,13 +345,38 @@ namespace Why.Personal
                     {
                         Vector2 p = Project(cam, scale, shape.Blade(i, side, k / 4f, 1, -1, 0.12f));
                         top = Mathf.Max(top, p.y);
+                        bottom = Mathf.Min(bottom, Project(cam, scale, shape.Blade(i, side, k / 4f, 0, -1, 0.12f)).y);
                         x += p.x;
                         count++;
                     }
                 }
             }
 
-            return count == 0 ? new Vector2(float.NaN, float.NaN) : new Vector2(x / count, top);
+            return count == 0 ? new Vector4(float.NaN, 0, 0) : new Vector4(x / count, top, bottom);
+        }
+
+        Rect HeadBox(Camera cam, float scale)
+        {
+            Vector2 h0 = Vector2.positiveInfinity, h1 = Vector2.negativeInfinity;
+            for (int i = 0; i < HeadPoints.Length; i++)
+            {
+                Vector2 p = Project(cam, scale, HeadPoints[i]);
+                h0 = Vector2.Min(h0, p);
+                h1 = Vector2.Max(h1, p);
+            }
+
+            return Rect.MinMaxRect(h0.x, h0.y, h1.x, h1.y);
+        }
+
+        static readonly Vector3[] HeadPoints = { new Vector3(-4.6f, 0, 0), new Vector3(4.8f, 0, 0), new Vector3(0, 3.6f, 0), new Vector3(0, -9.5f, 0), new Vector3(0, -4, -4), new Vector3(4, -7, 0) };
+
+        /// <summary>"held by others" stands over the blades it speaks of; looked at from behind, their tops come before the head, and it goes under them.</summary>
+        Vector2 HeldAt(Camera cam, float scale, Vector2 of)
+        {
+            Vector4 b = Behind(cam, scale);
+            Vector2 at = new Vector2(b.x - of.x / 2, Mathf.Min(b.y + 8, size.y - of.y - 8));
+            if (new Rect(at, of).Overlaps(headBox)) at.y = Mathf.Max(b.z - of.y - 8, 8);
+            return at;
         }
 
         /// <summary>Places every word anew.</summary>
@@ -375,15 +430,7 @@ namespace Why.Personal
                 }
             }
 
-            Vector2 h0 = Vector2.positiveInfinity, h1 = Vector2.negativeInfinity;
-            foreach (Vector3 w in new[] { new Vector3(-4.6f, 0, 0), new Vector3(4.8f, 0, 0), new Vector3(0, 3.6f, 0), new Vector3(0, -9.5f, 0), new Vector3(0, -4, -4), new Vector3(4, -7, 0) })
-            {
-                Vector2 p = Project(cam, scale, w);
-                h0 = Vector2.Min(h0, p);
-                h1 = Vector2.Max(h1, p);
-            }
-
-            headBox = Rect.MinMaxRect(h0.x, h0.y, h1.x, h1.y);
+            headBox = HeadBox(cam, scale);
             taken.Clear();
             taken.Add(headBox);
             // the heading at the top left, the line of time and the four words at the foot, the card at the right
@@ -392,6 +439,7 @@ namespace Why.Personal
             taken.Add(new Rect(0, 0, size.x, foot));
             if (card.Shows) taken.Add(card.Covers(size));
 
+            LayHeld(cam, scale);
             if (tall) LayUnder();
             else
             // the outermost first: they have the fewest places to go
@@ -415,7 +463,6 @@ namespace Why.Personal
                 LayName(cam, scale, i);
             }
 
-            LayHeld(cam, scale);
             for (int i = 0; i < shape.Count; i++)
             {
                 if (who[i] != null) LayWho(cam, scale, i);
@@ -532,12 +579,10 @@ namespace Why.Personal
 
         void LayHeld(Camera cam, float scale)
         {
-            Vector2 over = Behind(cam, scale);
-            bool any = !float.IsNaN(over.x);
+            bool any = !float.IsNaN(Behind(cam, scale).x);
             held.gameObject.SetActive(any);
             if (!any) return;
-            Vector2 size_ = held.GetPreferredValues("held by others");
-            Vector2 at = new Vector2(over.x - size_.x / 2, Mathf.Min(over.y + 8, size.y - size_.y - 8));
+            Vector2 size_ = held.GetPreferredValues("held by others"), at = HeldAt(cam, scale, size_);
             held.rectTransform.Place(Vector2.zero, Vector2.zero, at, size_);
             taken.Add(new Rect(at, size_));
         }

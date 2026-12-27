@@ -101,7 +101,7 @@ namespace Why.UI
             else if (GraphScene.IsPersonal) leftHeight = Column(leftColumn, new[] { navigate, Section("Views", ViewRows()) });
             else
             {
-                leftHeight = Column(leftColumn, new[] { navigate, Section("Views", ViewRows()) });
+                leftHeight = Column(leftColumn, new[] { navigate, Section("Views", ViewRows()), SpaceSection() });
                 thirdColumn = ColumnRect("PresentColumn");
                 thirdHeight = Column(thirdColumn, PresentSections());
             }
@@ -129,13 +129,11 @@ namespace Why.UI
                     Row("G", "scale probe: point at the red layer to read metres from us and metres per unit"),
                     Row("F3", "frame rate and build stats"),
                 }),
-                Section("Space inside space (red)", new[]
+                Section("The rules, under the Big Bang", new[]
                 {
-                    Row("A blade", "space up to a size we know, from all we can see down to you"),
-                    Row("A wedge", "the small bright spot on one thing is the whole of the next, enlarged"),
-                    Row("A rib", "three across each wedge, each ten times wider: a thousand from blade to blade"),
-                    Row("Swings out", "our own zooming in: tenfold every 7 degrees of the clock until the Earth forms, then every 17"),
-                    Row("Grows", "space itself: 1,100 times since the first light, now a tenth more every 1.4 billion years"),
+                    Row("A question", "a click goes near it, to the shapes that answer it and their formulas"),
+                    Row("A piece", "one law: a click opens its card, with what it said and what was measured"),
+                    Row("Go there", "on that card: to the place on the clock where the law began to rule"),
                 }),
             });
 
@@ -145,6 +143,16 @@ namespace Why.UI
             fade = new UiFade(root.gameObject, 0, 7f, true);
         }
 
+        /// <summary>What the red blades and wedges of the clock are.</summary>
+        static (string heading, (string key, string action)[] rows) SpaceSection() => Section("Space inside space (red)", new[]
+        {
+            Row("A blade", "space up to a size we know, from all we can see down to you"),
+            Row("A wedge", "the small bright spot on one thing is the whole of the next, enlarged"),
+            Row("A rib", "three across each wedge, each ten times wider: a thousand from blade to blade"),
+            Row("Swings out", "our own zooming in: tenfold every 7 degrees of the clock until the Earth forms, then every 17"),
+            Row("Grows", "space itself: 1,100 times since the first light, now a tenth more every 1.4 billion years"),
+        });
+
         /// <summary>The third column of the universe: the present and its three ways to see.</summary>
         static (string heading, (string key, string action)[] rows)[] PresentSections()
         {
@@ -153,7 +161,7 @@ namespace Why.UI
                 Section("In the present", new[]
                 {
                     Row("Space", "the next way to see it: where, why, what next"),
-                    Row("T", "show me around, in thirteen short stops"),
+                    Row("T", "show me around, in fifteen short stops"),
                     Row("1 – 5", "one question each: people, money, power, attention, future"),
                     Row("Click", "who or what it is; twice to go there"),
                     Row("Esc", "let go of it; with nothing picked, the whole of it again"),
@@ -167,6 +175,7 @@ namespace Why.UI
                     Row("As large as", "their share of the world's power; under Power also by one lever alone, or by their people"),
                     Row("Drag the ring", "the sea rises to an amount of money: whoever is still dry owns more"),
                     Row("The years", "1980 to today, then as many futures as grains"),
+                    Row("Coming years", "on the card of a firm or a state: what was forecast for it, and locked"),
                 }),
                 Section("Why: the tree", new[]
                 {
@@ -179,6 +188,8 @@ namespace Why.UI
                 Section("What next: the river of forecasts", new[]
                 {
                     Row("Drag the light", "back to any year: what one would have said then, and what came"),
+                    Row("Who stays", "a head is as solid as its chance to stay; drag the date along"),
+                    Row("Old clocks", "39 times the clock was set back: click a plate to see which law came nearest, and why"),
                 }),
             };
         }

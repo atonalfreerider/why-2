@@ -510,7 +510,7 @@ namespace Why.Matter
             {
                 if (band.IsRootHome) continue;
                 string density = MatterLayout.DensityText(band.OwnDensity, false);
-                string blurb = density == null ? band.Item.Blurb : (band.Item.Blurb + " Average density here: about " + density + ".").TrimStart();
+                string blurb = density == null ? band.Item.Blurb : (band.Item.Blurb + " Average density here: about " + density.TrimStart('~') + ".").TrimStart();
                 Register(ctx, layout, band.Item, band.Ids, IdRange.Single(band.Id), blurb, band.InPath ? 1 : 2, band.IsHomeNow ? 46 : band.InPath ? 36 : 16);
             }
 

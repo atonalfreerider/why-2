@@ -60,7 +60,7 @@ Shader "Why/FrSea"
                 float a = FrNoise(i.p * 3.1 + float2(t * 0.020, t * 0.013), 5) * saturate(0.10 / max(px, 1e-6) - 1);
                 float b = FrNoise(i.p * 13.0 + float2(-t * 0.05, t * 0.04), 6) * saturate(0.024 / max(px, 1e-6) - 1);
                 float swell = saturate(0.5 + 0.8 * a + 0.5 * b);
-                float3 c = lerp(float3(0.0035, 0.0065, 0.0165), float3(0.0085, 0.0165, 0.0400), swell * swell);
+                float3 c = lerp(float3(0.0045, 0.0066, 0.0131), float3(0.0112, 0.0166, 0.0315), swell * swell);
                 float3 eye = normalize(GetCameraPositionWS() - i.posWS);
                 half4 mirror = GetScreenSpaceReflection(GetNormalizedScreenSpaceUV(i.posCS), i.posWS, ROUGH);
                 c += mirror.rgb * (mirror.a * lerp(FROM_ABOVE, FROM_LOW, pow(1 - saturate(eye.y), 3)));

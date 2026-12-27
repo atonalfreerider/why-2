@@ -168,8 +168,13 @@ namespace Why
         /// </summary>
         public double TargetYear = double.NaN;
 
+        /// <summary>A warp worked out by its owner instead of the window's own (null: the window's).</summary>
+        public WarpState? Unrolled;
+
         public WarpState Warp()
         {
+            if (Unrolled is WarpState own) return own;
+
             if (Polar)
             {
                 WarpState s = WarpState.Polar;
@@ -522,6 +527,14 @@ namespace Why
                     Key = KeyCode.Alpha0, Polar = true, FixedTarget = new Vector3(5.45f, 0.1f, -11.7f), FixedYaw = 0,
                     Pitch = 46, Distance = 11.1f, FitWidth = true, StrataEmphasis = 0.1f, MatterEmphasis = 0.7f,
                     PortraitWidth = 15.6f, PortraitTarget = new Vector3(4.05f, 0.1f, -11.7f) // the ruler stands at the left
+                },
+                new ViewPreset
+                {
+                    // under the Big Bang the rules that have held ever since, as roots (Laws/Roots); everything that came later is out of the picture
+                    Id = Laws.RootsFrame.View, Title = "The rules", Subtitle = "There was no before. In its place stand the rules that have held ever since.",
+                    YaOld = 13.8e9, YaNew = 12.4e9, Unrolled = Laws.RootsFrame.Warp(), FitWidth = true, StrataEmphasis = 0,
+                    FixedTarget = Laws.RootsFrame.Target(false), PortraitTarget = Laws.RootsFrame.Target(true), FixedYaw = Laws.RootsFrame.Yaw,
+                    Pitch = Laws.RootsFrame.Pitch, Distance = Laws.RootsFrame.Distance, PortraitWidth = Laws.RootsFrame.PortraitWidth
                 },
             };
         }

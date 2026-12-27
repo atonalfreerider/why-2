@@ -37,7 +37,7 @@ namespace Why.Economy
             Add("capture", "Who keeps the money", "Where each household dollar goes at the market: to wages, to owners, to upkeep, to imports and to taxes.", KeyCode.Alpha4, new Vector3(120, 40, crest - 14), 150, 28, 150);
             Add("people", "Class is height on the hill that pays you", "Groups of households stand on the hill of the industry that pays them, higher with more income; the top 1% float above.", KeyCode.Alpha5, new Vector3(80, 20, crest - 14), 152, 34, 135);
             Add("rivers", "Rivers of desire and fear", "Household spending flows to the industries that sell what it buys, in two colors: rose for wants, ice blue for fears.", KeyCode.Alpha6, new Vector3(100, 24, crest - 18), 150, 42, 175);
-            Add("mind", "Inside one decision", "One group of households deciding: what it wants (left), what it fears (right), and what it chooses to spend.", KeyCode.Alpha7, HillLandscapeLayer.MindOrigin + new Vector3(0, 1, 0), 0, 20, 15);
+            Add("mind", "Inside one decision", "One group of households deciding: what it wants ahead, what it fears behind, and what it does with its money.", KeyCode.Alpha7, HillLandscapeLayer.MindOrigin + new Vector3(0, 1, 0), 0, 4, 15);
             Add("society", "Repeated encounters", "Groups of households meet again and again and choose to cooperate or cheat; most copy what the other did last time.", KeyCode.Alpha8, new Vector3(90, 20, crest - 14), 150, 46, 150);
             Add("foundation", "Government, the bedrock", "Federal spending as the bedrock under every hill, in layers by what it pays for; taxes flow in, and programs flow out to people.", KeyCode.Alpha9, new Vector3(100, -6, crest - 16), 168, 9, 205);
             Add("companies", "Companies live and die", "Each line is a company's life on its industry's ridge, rising with its market value; × marks a failure, ○ a takeover.", KeyCode.Alpha0, new Vector3(95, 16, axis - 78), 104, 14, 235);
@@ -339,8 +339,8 @@ namespace Why.Economy
                 "Height: each group's income rank on the hill that pays it; the top 1% float in the clouds. Arrows: where the group's members stood ten years ago. Each moving dot is a fifth of a group."),
             ["rivers"] = new ViewKey(new (string, Color)[] { ("Spent toward a want", EconomyStyle.Desire), ("Spent away from a fear", EconomyStyle.Fear), ("Wages", EconomyStyle.Wages), ("Owners", EconomyStyle.Capital) },
                 "Each river carries household money to the industries that sell what it buys; the wider, the more money a year; the moving dots are the money on its way. Which purchases are driven by fear was judged item by item by an AI model."),
-            ["mind"] = new ViewKey(new (string, Color)[] { ("Wants", EconomyStyle.Desire), ("Fears", EconomyStyle.Fear) },
-                "The rose spheres (wants) and blue spheres (fears) on either side are the drives: the bigger the sphere, the larger the drive's share of the motive. The white sphere at the center (deliberation) weighs them with reason into the choice below it: spend, save or borrow. Memory (what is owned and owed) carries the result into next year."),
+            ["mind"] = new ViewKey(new (string, Color)[] { ("Wants", EconomyStyle.Desire), ("Fears", EconomyStyle.Fear), ("Saved", EconomyStyle.Capital) },
+                "Bowls and blades are as large as their share of the motive. Money comes in at the nape."),
             ["society"] = Encounters,
             ["betrayal"] = Encounters,
             ["foundation"] = new ViewKey(new (string, Color)[] { ("Taxes", EconomyStyle.Government), ("Pensions and health", EconomyStyle.Fear), ("Schools, police, roads", EconomyStyle.Wages), ("Interest on the debt", EconomyStyle.Capital) },

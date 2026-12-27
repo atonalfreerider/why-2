@@ -178,18 +178,6 @@ namespace Why.Economy.Layers
             if (mind == null) return;
             int player = snapshot.Players.PlayerOfPerson != null && life.Person < snapshot.Players.PlayerOfPerson.Length ? snapshot.Players.PlayerOfPerson[life.Person] : -1;
             string cohort = player >= 0 ? HillLandscapeLayer.PlayerTitle(snapshot.Players.Players[player]) : "";
-            mind.Title = "SYNTHETIC PERSON #" + life.Person + " · " + life.Why + " · " + life.Year;
-            mind.Note = "age " + (int)now.Age + (cohort.Length > 0 ? " · " + cohort : "") + " · one line = 100,000 people · drives are model assumptions";
-            var b = new LineMeshBuilder();
-            // The drives go unnamed here: the atom view sees the mind nearly edge-on from 30 units, where their names piled into
-            // one another a few pixels tall. The pulls in the landscape name the drives that move the person, with their shares,
-            // and the mind view (key 7) names all ten. Its words are drawn after the person's lines (queue 3252) on dark plates:
-            // from the atom's poses the thick pulls cross the mind's base, and hid MEMORY's runway where gold ran over gold, and
-            // the save thread cut CHOICE.
-            MindDiagram.Build(b, PersonFocus.Mind, mind, (t, at, size, c) => Plate(Raised(Label(t, at, size, c, Part.Atom))), drives: false);
-            // The spine: from the head up into the memory at the mind's base.
-            MindDiagram.Thread(b, place + Vector3.up * 1.9f, PersonFocus.Mind + MindDiagram.Memory(1) + Vector3.down * .3f, WithAlpha(White, .6f), 1.6f, Glow, 0);
-            Lines(b, Part.Atom, true, "Atom mind");
             // The person (moves): a head with the mind in it, the gold ring of one in control, its balance-sheet rings.
             var f = new LineMeshBuilder(); Color body = now.InControl ? Gold : White;
             MindDiagram.Head(f, Vector3.up * .15f, 1.7f, body, 2.4f, Id(Part.Atom), Glow);

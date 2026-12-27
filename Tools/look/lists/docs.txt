@@ -26,8 +26,8 @@ cosmos lawcard=none view=cosmos wait=6
 life view=life wait=6
 hominins view=hominins wait=6
 civilizations view=civilizations wait=6
-figure press=.713,.721 then=5
-z4 key=Escape then=2
+figure figure=isaac_newton wait=7
+z4 figure=none wait=2
 smv view=smv wait=6
 footprint view=footprint wait=6
 

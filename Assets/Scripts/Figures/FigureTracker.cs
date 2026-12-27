@@ -157,6 +157,11 @@ namespace Why.Figures
             followed = new FollowedLife(canvas.transform, graphRoot.Labels, drawn);
             // only the people whose lives are drawn can be followed
             figures = (ctx.Shared<List<Figure>>(FigureLinksLayer.SharedKey) ?? new List<Figure>()).Where(f => lives.ContainsKey(f.id)).ToList();
+            Frontier.FrontierShots.Setting("figure", id =>
+            {
+                if (figures.Find(f => f.id == id) is { } one) Follow(one);
+                else StopFollowing();
+            });
         }
 
         void BuildUi()

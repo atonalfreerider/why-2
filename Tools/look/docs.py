@@ -30,7 +30,7 @@ def economy(player, out):
     subprocess.run([str(player), "-logFile", str(out / "player.log"), "-screen-width", str(SIZE[0]), "-screen-height", str(SIZE[1]), "-screen-fullscreen", "0", "-smoketest",
                     "-screenshots", str(out), "-smokescene", "economy", "-smokenotour", "-smokeonly", ",".join(ECONOMY)],
                    env=look.display(), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300, check=False)
-    return {"economy-" + v: p for v in ECONOMY for p in sorted(out.glob(f"economy-{v}*.png"))[:1]}
+    return {"economy-" + v: out / f"economy-view-{v}.png" for v in ECONOMY if (out / f"economy-view-{v}.png").exists()}
 
 
 def main():

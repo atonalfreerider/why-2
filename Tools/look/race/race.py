@@ -13,6 +13,7 @@ stood there on 22 December 2026, when the app had loaded some hundred times with
 not in it needs a look: who writes, who reads, can it happen in one tier's Upload and a higher tier's Prepare?
 """
 import argparse
+import fcntl
 import glob
 import os
 import re
@@ -91,4 +92,8 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    # all runs work in one folder: one at a time, or a second run would take away what the first is compiling
+    os.makedirs(WORK, exist_ok=True)
+    with open(os.path.join(WORK, "one-at-a-time"), "w") as place:
+        fcntl.flock(place, fcntl.LOCK_EX)
+        sys.exit(main())

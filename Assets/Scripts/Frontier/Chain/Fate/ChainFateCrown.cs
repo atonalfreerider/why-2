@@ -253,7 +253,8 @@ namespace Why.Frontier
                     root = thick;
                 }
 
-                Vector3 over = new Vector3(Mathf.Lerp(from.x, end.x, 0.45f), Mathf.Lerp(from.y, end.y, 0.55f), Mathf.Lerp(from.z, end.z, 0.45f));
+                // low and then up: a straight limb would come through the hollow of the shell
+                Vector3 over = new Vector3(Mathf.Lerp(from.x, end.x, 0.55f), Mathf.Lerp(from.y, end.y, 0.12f), Mathf.Lerp(from.z, end.z, 0.55f));
                 Tube(t => Vector3.Lerp(Vector3.Lerp(from, over, t), Vector3.Lerp(over, end, t), t), (t, turn) => Mathf.Lerp(root, (parts ? 0.8f : 0.45f) * thick, t), 4, 8, thick, true, bare ? 1 : 0.75f, to, index, bare);
             }
 

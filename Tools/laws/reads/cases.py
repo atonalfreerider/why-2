@@ -3,6 +3,12 @@
     python3 -I Tools/laws/reads/cases.py [firms|states|leaders]      without a word: all three
 
 Raw files lie in ~/.cache/why2-laws/raw/reads, the cases in ~/.cache/why2-laws/reads. No text goes into the repository.
+
+Known fault, found on 27 December 2026 after the test had been scored, and left as it was so that the cases stay the ones that were
+asked: leaders() looks the kind of government up by the bare number of the state. The book of leaders gives Germany 260 for all
+years and the Soviet Union 365; the book of democracies gives Germany 255 after 1990 and the Soviet Union 364. So no leader of
+united Germany or of the Soviet Union is among the cases or in the shares they are compared with. Clock/terms.py and
+today/heads.py join the two by state and year (number() in clock/cases/fetch/leaders.py) and are not touched by this.
 """
 import collections
 import csv

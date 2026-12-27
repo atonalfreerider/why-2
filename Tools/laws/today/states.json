@@ -1,0 +1,3549 @@
+{
+ "order": "R23",
+ "part": "A",
+ "question": "Who stands where today: states and their leaders, as on 27 December 2026",
+ "rule": "the 20 states with most people in 2026 (UN WPP 2024, median) and the 20 with the largest GDP at purchasing power in 2026 (IMF WEO October 2026), plus Taiwan and the Netherlands",
+ "read": "2026-12-27",
+ "units": {
+  "people": "million, mid-2026",
+  "output": "billion current international dollars (ppp) / US dollars, 2026; six states for business years, see years",
+  "growth": "percent, real; 2026 onward IMF estimate or forecast",
+  "years": "calendar years, but business years for six states, as the IMF prints them: July to June for BGD, EGY, ETH and PAK, April to March for IND and IRN. For April to March the figure under 2025 is the year that began in spring 2025 (the IMF says so for India; for Iran inferred); on calendar years the IMF gives India 7.4 for 2026 and 7.0 for 2027. For July to June it is the year that ended in June 2025 (Egypt's 4.4 under 2025 is the ministry's figure for 2024/25; for the other three inferred)"
+ },
+ "top20_people": [
+  "IND",
+  "CHN",
+  "USA",
+  "IDN",
+  "PAK",
+  "NGA",
+  "BRA",
+  "BGD",
+  "RUS",
+  "ETH",
+  "MEX",
+  "JPN",
+  "EGY",
+  "PHL",
+  "COD",
+  "VNM",
+  "IRN",
+  "TUR",
+  "DEU",
+  "TZA"
+ ],
+ "top20_output_ppp": [
+  "CHN",
+  "USA",
+  "IND",
+  "RUS",
+  "JPN",
+  "DEU",
+  "IDN",
+  "BRA",
+  "GBR",
+  "FRA",
+  "TUR",
+  "ITA",
+  "KOR",
+  "MEX",
+  "ESP",
+  "CAN",
+  "SAU",
+  "EGY",
+  "NGA",
+  "TWN"
+ ],
+ "together": [
+  "BGD",
+  "BRA",
+  "CAN",
+  "CHN",
+  "COD",
+  "DEU",
+  "EGY",
+  "ESP",
+  "ETH",
+  "FRA",
+  "GBR",
+  "IDN",
+  "IND",
+  "IRN",
+  "ITA",
+  "JPN",
+  "KOR",
+  "MEX",
+  "NGA",
+  "NLD",
+  "PAK",
+  "PHL",
+  "RUS",
+  "SAU",
+  "TUR",
+  "TWN",
+  "TZA",
+  "USA",
+  "VNM"
+ ],
+ "rows": [
+  {
+   "id": "IND",
+   "name": "India",
+   "people": 1476.626,
+   "people_2031": {
+    "low": 1511.258,
+    "middle": 1536.541,
+    "high": 1563.227
+   },
+   "output_ppp": 19192.617,
+   "output_usd": 4060.207,
+   "growth": {
+    "2016": 8.3,
+    "2017": 6.8,
+    "2018": 6.5,
+    "2019": 3.9,
+    "2020": -5.8,
+    "2021": 9.7,
+    "2022": 7.6,
+    "2023": 7.3,
+    "2024": 7.2,
+    "2025": 7.8,
+    "2026": 7.0,
+    "2027": 7.0,
+    "2031": 6.8
+   },
+   "rule": "electoral autocracy",
+   "rule_year": 2025,
+   "democracy": false,
+   "leader": "Narendra Modi",
+   "office": "Prime Minister",
+   "since": "2014-05-26",
+   "born": 1950,
+   "came": "regular",
+   "before": 0,
+   "next_election": {
+    "day": "2029-06-23",
+    "what": "general election to the Lok Sabha"
+   },
+   "can_stand": "yes",
+   "can_stand_why": "no term limit found",
+   "ends": null,
+   "announced": [],
+   "note": "next_election derived: first sitting 24 June 2024 plus five years, less one day",
+   "sources": [
+    {
+     "for": "people, people_2031",
+     "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_TotalPopulationBySex.csv.gz",
+     "source": "UN World Population Prospects 2024, open table of all variants (Median PI, Lower and Upper 80 PI); the Data Portal gives the same",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "output_ppp, output_usd, growth",
+     "url": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH",
+     "source": "IMF World Economic Outlook, October 2026 (DataMapper: NGDP_RPCH, PPPGDP, NGDPD)",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "output_ppp, output_usd, growth: business year April to March",
+     "url": "https://www.imf.org/-/media/files/publications/weo/2026/october/english/statsappendix.pdf",
+     "source": "IMF World Economic Outlook, October 2026, Online Table F",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "rule",
+     "url": "https://ourworldindata.org/grapher/political-regime?tab=table&time=2025&tableFilter=all",
+     "source": "V-Dem 2026, Regimes of the World, via Our World in Data",
+     "basis": "judged",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office",
+     "url": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office, since",
+     "url": "https://www.cidob.org/sites/default/files/2026-10/Dirigentes_02_10_26.pdf",
+     "source": "CIDOB, Dirigentes mundiales, 2 October 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "since, born",
+     "url": "https://en.wikipedia.org/wiki/Narendra_Modi",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election, can_stand",
+     "url": "https://en.wikipedia.org/wiki/18th_Lok_Sabha",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://en.wikipedia.org/wiki/List_of_next_general_elections",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://www.newsonair.gov.in/first-session-of-18th-lok-sabha-to-begin-today-with-oath-taking-ceremony-of-newly-elected-members",
+     "source": "first sitting on 24 June 2024",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://www.constitutionofindia.net/articles/article-83/",
+     "source": "Constitution, article 83: five years from the first sitting",
+     "basis": "reported",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "CHN",
+   "name": "China",
+   "people": 1412.914,
+   "people_2031": {
+    "low": 1378.877,
+    "middle": 1393.749,
+    "high": 1408.093
+   },
+   "output_ppp": 44554.951,
+   "output_usd": 21546.403,
+   "growth": {
+    "2016": 6.8,
+    "2017": 6.9,
+    "2018": 6.8,
+    "2019": 6.1,
+    "2020": 2.3,
+    "2021": 8.6,
+    "2022": 3.1,
+    "2023": 5.4,
+    "2024": 5.0,
+    "2025": 5.0,
+    "2026": 4.5,
+    "2027": 4.0,
+    "2031": 3.3
+   },
+   "rule": "closed autocracy",
+   "rule_year": 2025,
+   "democracy": false,
+   "leader": "Xi Jinping",
+   "office": "General Secretary of the Communist Party (also President)",
+   "since": "2012-11-15",
+   "born": 1953,
+   "came": "regular",
+   "before": 0,
+   "next_election": {
+    "day": "2027-12-31",
+    "what": "21st National Congress of the Party, due in the second half of 2027; not a popular election"
+   },
+   "can_stand": "yes",
+   "can_stand_why": "no limit found for the party post, which counts here; the limit for the presidency was removed in 2018",
+   "ends": null,
+   "announced": [],
+   "note": "day is the end of the half year in which the congress is due; no date set. By April 2026 he had not said whether he wants a fourth term in the party",
+   "sources": [
+    {
+     "for": "people, people_2031",
+     "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_TotalPopulationBySex.csv.gz",
+     "source": "UN World Population Prospects 2024, open table of all variants (Median PI, Lower and Upper 80 PI); the Data Portal gives the same",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "output_ppp, output_usd, growth",
+     "url": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH",
+     "source": "IMF World Economic Outlook, October 2026 (DataMapper: NGDP_RPCH, PPPGDP, NGDPD)",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "rule",
+     "url": "https://ourworldindata.org/grapher/political-regime?tab=table&time=2025&tableFilter=all",
+     "source": "V-Dem 2026, Regimes of the World, via Our World in Data",
+     "basis": "judged",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office",
+     "url": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office, since",
+     "url": "https://www.cidob.org/sites/default/files/2026-10/Dirigentes_02_10_26.pdf",
+     "source": "CIDOB, Dirigentes mundiales, 2 October 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "since, born",
+     "url": "https://en.wikipedia.org/wiki/Xi_Jinping",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election, can_stand",
+     "url": "https://en.wikipedia.org/wiki/21st_National_Congress_of_the_Chinese_Communist_Party",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://en.wikipedia.org/wiki/List_of_next_general_elections",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://en.people.cn/n3/2026/1107/c90000-20516765.html",
+     "source": "decision of the Central Committee, October 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "note, ends or announced",
+     "url": "https://www.everycrsreport.com/files/2026-04-27_IF12505_12aec3dcdfa1de1d7d4375205c8be04d3b4ba945.pdf",
+     "source": "Congressional Research Service, China Primer, 27 April 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "USA",
+   "name": "United States",
+   "people": 349.035,
+   "people_2031": {
+    "low": 352.553,
+    "middle": 357.223,
+    "high": 361.914
+   },
+   "output_ppp": 32642.373,
+   "output_usd": 32642.373,
+   "growth": {
+    "2016": 1.8,
+    "2017": 2.5,
+    "2018": 3.0,
+    "2019": 2.6,
+    "2020": -2.1,
+    "2021": 6.3,
+    "2022": 2.4,
+    "2023": 2.9,
+    "2024": 3.0,
+    "2025": 2.3,
+    "2026": 2.3,
+    "2027": 2.3,
+    "2031": 1.8
+   },
+   "rule": "electoral democracy",
+   "rule_year": 2025,
+   "democracy": true,
+   "leader": "Donald Trump",
+   "office": "President",
+   "since": "2025-01-20",
+   "born": 1946,
+   "came": "regular",
+   "before": 1,
+   "next_election": {
+    "day": "2028-11-07",
+    "what": "presidential election"
+   },
+   "can_stand": "no",
+   "can_stand_why": "22nd Amendment: not elected more than twice",
+   "ends": "2029-01-20",
+   "announced": [],
+   "note": "",
+   "sources": [
+    {
+     "for": "people, people_2031",
+     "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_TotalPopulationBySex.csv.gz",
+     "source": "UN World Population Prospects 2024, open table of all variants (Median PI, Lower and Upper 80 PI); the Data Portal gives the same",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "output_ppp, output_usd, growth",
+     "url": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH",
+     "source": "IMF World Economic Outlook, October 2026 (DataMapper: NGDP_RPCH, PPPGDP, NGDPD)",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "rule",
+     "url": "https://ourworldindata.org/grapher/political-regime?tab=table&time=2025&tableFilter=all",
+     "source": "V-Dem 2026, Regimes of the World, via Our World in Data",
+     "basis": "judged",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office",
+     "url": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office, since",
+     "url": "https://www.cidob.org/sites/default/files/2026-10/Dirigentes_02_10_26.pdf",
+     "source": "CIDOB, Dirigentes mundiales, 2 October 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "since, born",
+     "url": "https://en.wikipedia.org/wiki/Donald_Trump",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election, can_stand",
+     "url": "https://en.wikipedia.org/wiki/2028_United_States_presidential_election",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://en.wikipedia.org/wiki/List_of_next_general_elections",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://www.law.cornell.edu/uscode/text/3/21",
+     "source": "3 U.S. Code, section 21: Tuesday after the first Monday in November",
+     "basis": "reported",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "IDN",
+   "name": "Indonesia",
+   "people": 287.887,
+   "people_2031": {
+    "low": 292.722,
+    "middle": 297.72,
+    "high": 302.888
+   },
+   "output_ppp": 5483.042,
+   "output_usd": 1479.954,
+   "growth": {
+    "2016": 5.0,
+    "2017": 5.1,
+    "2018": 5.2,
+    "2019": 5.0,
+    "2020": -2.1,
+    "2021": 3.7,
+    "2022": 5.3,
+    "2023": 5.0,
+    "2024": 5.0,
+    "2025": 5.1,
+    "2026": 5.1,
+    "2027": 5.1,
+    "2031": 5.2
+   },
+   "rule": "electoral autocracy",
+   "rule_year": 2025,
+   "democracy": false,
+   "leader": "Prabowo Subianto",
+   "office": "President",
+   "since": "2024-10-20",
+   "born": 1951,
+   "came": "regular",
+   "before": 0,
+   "next_election": {
+    "day": "2029-10-20",
+    "what": "presidential election (held with the general election)"
+   },
+   "can_stand": "yes",
+   "can_stand_why": "one re-election allowed",
+   "ends": null,
+   "announced": [],
+   "note": "next_election is the end of the term; the polling day will be earlier, is set by the election commission and was not found; an election watchdog reckons with February 2029 as an example",
+   "sources": [
+    {
+     "for": "people, people_2031",
+     "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_TotalPopulationBySex.csv.gz",
+     "source": "UN World Population Prospects 2024, open table of all variants (Median PI, Lower and Upper 80 PI); the Data Portal gives the same",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "output_ppp, output_usd, growth",
+     "url": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH",
+     "source": "IMF World Economic Outlook, October 2026 (DataMapper: NGDP_RPCH, PPPGDP, NGDPD)",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "rule",
+     "url": "https://ourworldindata.org/grapher/political-regime?tab=table&time=2025&tableFilter=all",
+     "source": "V-Dem 2026, Regimes of the World, via Our World in Data",
+     "basis": "judged",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office",
+     "url": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office, since",
+     "url": "https://www.cidob.org/sites/default/files/2026-10/Dirigentes_02_10_26.pdf",
+     "source": "CIDOB, Dirigentes mundiales, 2 October 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "since, born",
+     "url": "https://en.wikipedia.org/wiki/Prabowo_Subianto",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election, can_stand",
+     "url": "https://en.wikipedia.org/wiki/List_of_next_general_elections",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "note, ends or announced",
+     "url": "https://en.wikipedia.org/wiki/President_of_Indonesia",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://kuningankab.bawaslu.go.id/berita/kapan-pemilu-2029-dimulai-memahami-jadwal-tahapan-pemilu-dan-perkembangan-perubahan-undang",
+     "source": "election watchdog of Kuningan, 21 December 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "PAK",
+   "name": "Pakistan",
+   "people": 259.3,
+   "people_2031": {
+    "low": 272.596,
+    "middle": 281.528,
+    "high": 290.846
+   },
+   "output_ppp": 1806.861,
+   "output_usd": 450.134,
+   "growth": {
+    "2016": 4.1,
+    "2017": 4.6,
+    "2018": 6.1,
+    "2019": 3.1,
+    "2020": -0.9,
+    "2021": 5.8,
+    "2022": 6.2,
+    "2023": -0.2,
+    "2024": 2.6,
+    "2025": 3.2,
+    "2026": 3.6,
+    "2027": 3.5,
+    "2031": 4.5
+   },
+   "rule": "electoral autocracy",
+   "rule_year": 2025,
+   "democracy": false,
+   "leader": "Shehbaz Sharif",
+   "office": "Prime Minister",
+   "since": "2024-03-04",
+   "born": 1951,
+   "came": "regular",
+   "before": 1,
+   "next_election": {
+    "day": "2029-04-29",
+    "what": "general election to the National Assembly"
+   },
+   "can_stand": "yes",
+   "can_stand_why": "no term limit found",
+   "ends": null,
+   "announced": [],
+   "note": "DISPUTED who rules: many accounts give the dominant power to army chief Field Marshal Asim Munir; kept the head of government as Archigos would in a parliamentary state. next_election derived: term ends 28 February 2029 plus the 60 days of Article 224(1); Wikipedia prints 28 February 2029",
+   "sources": [
+    {
+     "for": "people, people_2031",
+     "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_TotalPopulationBySex.csv.gz",
+     "source": "UN World Population Prospects 2024, open table of all variants (Median PI, Lower and Upper 80 PI); the Data Portal gives the same",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "output_ppp, output_usd, growth",
+     "url": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH",
+     "source": "IMF World Economic Outlook, October 2026 (DataMapper: NGDP_RPCH, PPPGDP, NGDPD)",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "output_ppp, output_usd, growth: business year July to June",
+     "url": "https://www.imf.org/-/media/files/publications/weo/2026/october/english/statsappendix.pdf",
+     "source": "IMF World Economic Outlook, October 2026, Online Table F",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "rule",
+     "url": "https://ourworldindata.org/grapher/political-regime?tab=table&time=2025&tableFilter=all",
+     "source": "V-Dem 2026, Regimes of the World, via Our World in Data",
+     "basis": "judged",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office",
+     "url": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office, since",
+     "url": "https://www.cidob.org/sites/default/files/2026-10/Dirigentes_02_10_26.pdf",
+     "source": "CIDOB, Dirigentes mundiales, 2 October 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "since, born",
+     "url": "https://en.wikipedia.org/wiki/Shehbaz_Sharif",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election, can_stand",
+     "url": "https://en.wikipedia.org/wiki/Next_Pakistani_general_election",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://en.wikipedia.org/wiki/List_of_next_general_elections",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "note, ends or announced",
+     "url": "https://carnegieendowment.org/research/2026/05/pakistans-military-consolidation-under-munir-faces-critical-challenges",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "note, ends or announced",
+     "url": "https://pakistani.org/pakistan/constitution/part8.ch2.html",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://www.dawn.com/news/1818028",
+     "source": "first sitting on 29 February 2024",
+     "basis": "reported",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "NGA",
+   "name": "Nigeria",
+   "people": 242.432,
+   "people_2031": {
+    "low": 257.711,
+    "middle": 267.421,
+    "high": 276.39
+   },
+   "output_ppp": 2438.18,
+   "output_usd": 386.671,
+   "growth": {
+    "2016": -1.6,
+    "2017": 0.8,
+    "2018": 1.9,
+    "2019": 2.2,
+    "2020": -6.4,
+    "2021": 1.1,
+    "2022": 4.3,
+    "2023": 3.3,
+    "2024": 4.1,
+    "2025": 4.0,
+    "2026": 4.2,
+    "2027": 4.3,
+    "2031": 4.2
+   },
+   "rule": "electoral democracy",
+   "rule_year": 2025,
+   "democracy": true,
+   "leader": "Bola Tinubu",
+   "office": "President",
+   "since": "2023-05-29",
+   "born": 1952,
+   "came": "regular",
+   "before": 0,
+   "next_election": {
+    "day": "2027-01-16",
+    "what": "presidential election"
+   },
+   "can_stand": "yes",
+   "can_stand_why": "second term allowed",
+   "ends": null,
+   "announced": [],
+   "note": "",
+   "sources": [
+    {
+     "for": "people, people_2031",
+     "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_TotalPopulationBySex.csv.gz",
+     "source": "UN World Population Prospects 2024, open table of all variants (Median PI, Lower and Upper 80 PI); the Data Portal gives the same",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "output_ppp, output_usd, growth",
+     "url": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH",
+     "source": "IMF World Economic Outlook, October 2026 (DataMapper: NGDP_RPCH, PPPGDP, NGDPD)",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "rule",
+     "url": "https://ourworldindata.org/grapher/political-regime?tab=table&time=2025&tableFilter=all",
+     "source": "V-Dem 2026, Regimes of the World, via Our World in Data",
+     "basis": "judged",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office",
+     "url": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office, since",
+     "url": "https://www.cidob.org/sites/default/files/2026-10/Dirigentes_02_10_26.pdf",
+     "source": "CIDOB, Dirigentes mundiales, 2 October 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "since, born",
+     "url": "https://en.wikipedia.org/wiki/Bola_Tinubu",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election, can_stand",
+     "url": "https://en.wikipedia.org/wiki/2027_Nigerian_presidential_election",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://en.wikipedia.org/wiki/List_of_next_general_elections",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://www.icirnigeria.org/inec-parties-intensify-preparations-amid-logistical-legal-concerns-one-month-to-2027-polls/",
+     "source": "16 December 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "BRA",
+   "name": "Brazil",
+   "people": 213.563,
+   "people_2031": {
+    "low": 213.688,
+    "middle": 216.587,
+    "high": 219.298
+   },
+   "output_ppp": 5266.506,
+   "output_usd": 2654.761,
+   "growth": {
+    "2016": -3.3,
+    "2017": 1.3,
+    "2018": 1.8,
+    "2019": 1.2,
+    "2020": -3.3,
+    "2021": 4.8,
+    "2022": 3.0,
+    "2023": 3.2,
+    "2024": 3.4,
+    "2025": 2.3,
+    "2026": 2.2,
+    "2027": 1.9,
+    "2031": 2.5
+   },
+   "rule": "electoral democracy",
+   "rule_year": 2025,
+   "democracy": true,
+   "leader": "Luiz Inácio Lula da Silva",
+   "office": "President",
+   "since": "2023-01-01",
+   "born": 1945,
+   "came": "regular",
+   "before": 1,
+   "next_election": {
+    "day": "2030-10-06",
+    "what": "presidential election"
+   },
+   "can_stand": "no",
+   "can_stand_why": "re-elected 25 October 2026; no third consecutive term",
+   "ends": "2031-01-05",
+   "announced": [
+    {
+     "what": "re-elected for the term that begins 5 January 2027",
+     "made_public": "2026-10-25",
+     "url": "https://bpmoney.com.br/politica/lula-posse-quarto-mandato-5-janeiro-2027/"
+    }
+   ],
+   "note": "ends derived: four years from 5 January 2027 (Amendment 111 of 2021, which moved the oath from 1 January); next_election is the first Sunday of October 2030, derived",
+   "sources": [
+    {
+     "for": "people, people_2031",
+     "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_TotalPopulationBySex.csv.gz",
+     "source": "UN World Population Prospects 2024, open table of all variants (Median PI, Lower and Upper 80 PI); the Data Portal gives the same",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "output_ppp, output_usd, growth",
+     "url": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH",
+     "source": "IMF World Economic Outlook, October 2026 (DataMapper: NGDP_RPCH, PPPGDP, NGDPD)",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "rule",
+     "url": "https://ourworldindata.org/grapher/political-regime?tab=table&time=2025&tableFilter=all",
+     "source": "V-Dem 2026, Regimes of the World, via Our World in Data",
+     "basis": "judged",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office",
+     "url": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office, since",
+     "url": "https://www.cidob.org/sites/default/files/2026-10/Dirigentes_02_10_26.pdf",
+     "source": "CIDOB, Dirigentes mundiales, 2 October 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "since, born",
+     "url": "https://en.wikipedia.org/wiki/Luiz_Inácio_Lula_da_Silva",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election, can_stand",
+     "url": "https://en.wikipedia.org/wiki/2026_Brazilian_presidential_election",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://en.wikipedia.org/wiki/List_of_next_general_elections",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "note, ends or announced",
+     "url": "https://en.wikipedia.org/wiki/President_of_Brazil",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "note, ends or announced",
+     "url": "https://en.wikipedia.org/wiki/Fourth_inauguration_of_Luiz_Inácio_Lula_da_Silva",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "announced",
+     "url": "https://bpmoney.com.br/politica/lula-posse-quarto-mandato-5-janeiro-2027/",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "ends",
+     "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc111.htm",
+     "source": "Amendment 111 of 2021, articles 1, 4 and 5",
+     "basis": "reported",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "BGD",
+   "name": "Bangladesh",
+   "people": 177.818,
+   "people_2031": {
+    "low": 184.347,
+    "middle": 188.025,
+    "high": 192.037
+   },
+   "output_ppp": 1909.362,
+   "output_usd": 506.357,
+   "growth": {
+    "2016": 7.1,
+    "2017": 6.6,
+    "2018": 7.3,
+    "2019": 7.9,
+    "2020": 3.4,
+    "2021": 6.9,
+    "2022": 7.1,
+    "2023": 5.8,
+    "2024": 4.2,
+    "2025": 3.5,
+    "2026": 3.6,
+    "2027": 3.2,
+    "2031": 3.0
+   },
+   "rule": "closed autocracy",
+   "rule_year": 2025,
+   "democracy": false,
+   "leader": "Tarique Rahman",
+   "office": "Prime Minister",
+   "since": "2026-02-17",
+   "born": 1968,
+   "came": "regular",
+   "before": 0,
+   "next_election": {
+    "day": "2031-03-11",
+    "what": "general election"
+   },
+   "can_stand": "yes",
+   "can_stand_why": "no limit in force: the ten years of the July Charter (referendum of 12 February 2026) are not in the constitution yet and would not bar a next term",
+   "ends": null,
+   "announced": [],
+   "note": "next_election derived: parliament first sat on 12 March 2026 and is dissolved after five years (article 72). By the printed constitution the vote falls in the 90 days before; but the Supreme Court brought back the caretaker government from the 14th election on (20 November 2025): then the prime minister hands over at the dissolution and the vote comes after it. born: 1968 by his affidavit for the election and CIDOB, 1967 by his tax return, 1965 in Prothom Alo",
+   "sources": [
+    {
+     "for": "people, people_2031",
+     "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_TotalPopulationBySex.csv.gz",
+     "source": "UN World Population Prospects 2024, open table of all variants (Median PI, Lower and Upper 80 PI); the Data Portal gives the same",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "output_ppp, output_usd, growth",
+     "url": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH",
+     "source": "IMF World Economic Outlook, October 2026 (DataMapper: NGDP_RPCH, PPPGDP, NGDPD)",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "output_ppp, output_usd, growth: business year July to June",
+     "url": "https://www.imf.org/-/media/files/publications/weo/2026/october/english/statsappendix.pdf",
+     "source": "IMF World Economic Outlook, October 2026, Online Table F",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "rule",
+     "url": "https://ourworldindata.org/grapher/political-regime?tab=table&time=2025&tableFilter=all",
+     "source": "V-Dem 2026, Regimes of the World, via Our World in Data",
+     "basis": "judged",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office",
+     "url": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office, since",
+     "url": "https://www.cidob.org/sites/default/files/2026-10/Dirigentes_02_10_26.pdf",
+     "source": "CIDOB, Dirigentes mundiales, 2 October 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "since, born",
+     "url": "https://en.wikipedia.org/wiki/Tarique_Rahman",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election, can_stand",
+     "url": "https://en.wikipedia.org/wiki/List_of_next_general_elections",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "note, ends or announced",
+     "url": "https://en.wikipedia.org/wiki/2026_Bangladeshi_constitutional_referendum",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://en.prothomalo.com/bangladesh/parliament/up4cx7nzbb",
+     "source": "first sitting of the 13th parliament",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://www.constituteproject.org/constitution/Bangladesh_2014",
+     "source": "Constitution, articles 72 and 123",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://bdnews24.com/bangladesh/19e86ac6e964",
+     "source": "the caretaker government comes back from the 14th election on",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "can_stand",
+     "url": "https://thefinancialexpress.com.bd/national/a-year-after-july-charter-signing-key-reforms-lie-in-limbo",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "born",
+     "url": "https://bdnews24.com/politics/27e39eb85035",
+     "source": "affidavit and tax return",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "born",
+     "url": "https://en.prothomalo.com/bangladesh/aqx4stkw93",
+     "basis": "reported",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "RUS",
+   "name": "Russia",
+   "people": 143.394,
+   "people_2031": {
+    "low": 139.133,
+    "middle": 141.475,
+    "high": 143.937
+   },
+   "output_ppp": 7542.897,
+   "output_usd": 2861.156,
+   "growth": {
+    "2016": 0.2,
+    "2017": 1.8,
+    "2018": 2.8,
+    "2019": 2.2,
+    "2020": -2.7,
+    "2021": 5.9,
+    "2022": -1.4,
+    "2023": 4.1,
+    "2024": 4.9,
+    "2025": 1.0,
+    "2026": 0.9,
+    "2027": 0.9,
+    "2031": 1.0
+   },
+   "rule": "electoral autocracy",
+   "rule_year": 2025,
+   "democracy": false,
+   "leader": "Vladimir Putin",
+   "office": "President",
+   "since": "1999-12-31",
+   "born": 1952,
+   "came": "regular",
+   "before": 0,
+   "next_election": {
+    "day": "2030-03-17",
+    "what": "presidential election"
+   },
+   "can_stand": "yes",
+   "can_stand_why": "2020 amendment reset the count; he may serve one more term",
+   "ends": null,
+   "announced": [],
+   "note": "DISPUTED: president 2000-2008 and since 2012, prime minister 2008-2012 while (in the usual reading) still ruling; counted as unbroken, as Archigos 4.1 does. By formal office since 2012-05-07 with 1 earlier spell. next_election derived: second Sunday of March, but a week later if that week has a public holiday (8 March 2030 is a Friday), as in 2024",
+   "sources": [
+    {
+     "for": "people, people_2031",
+     "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_TotalPopulationBySex.csv.gz",
+     "source": "UN World Population Prospects 2024, open table of all variants (Median PI, Lower and Upper 80 PI); the Data Portal gives the same",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "output_ppp, output_usd, growth",
+     "url": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH",
+     "source": "IMF World Economic Outlook, October 2026 (DataMapper: NGDP_RPCH, PPPGDP, NGDPD)",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "rule",
+     "url": "https://ourworldindata.org/grapher/political-regime?tab=table&time=2025&tableFilter=all",
+     "source": "V-Dem 2026, Regimes of the World, via Our World in Data",
+     "basis": "judged",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office",
+     "url": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office",
+     "url": "https://www.cidob.org/sites/default/files/2026-10/Dirigentes_02_10_26.pdf",
+     "source": "CIDOB, Dirigentes mundiales, 2 October 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "since, born",
+     "url": "https://en.wikipedia.org/wiki/Vladimir_Putin",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election, can_stand",
+     "url": "https://en.wikipedia.org/wiki/President_of_Russia",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://en.wikipedia.org/wiki/List_of_next_general_elections",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://www.consultant.ru/document/cons_doc_LAW_40445/c3b8b1b1845f4b4bcb6bfc2a1514d8cc0baccc74/",
+     "source": "Federal law 19-FZ on the election of the president, article 5, points 2 and 7",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://www.garant.ru/news/1662067",
+     "source": "how the rule moved the vote of 2024 to 17 March",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "since, note",
+     "url": "https://www.rochester.edu/college/faculty/hgoemans/Archigos_4.1.pdf",
+     "source": "Archigos 4.1, case descriptions",
+     "basis": "reported",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "ETH",
+   "name": "Ethiopia",
+   "people": 138.902,
+   "people_2031": {
+    "low": 149.869,
+    "middle": 156.382,
+    "high": 163.078
+   },
+   "output_ppp": 561.348,
+   "output_usd": 127.145,
+   "growth": {
+    "2016": 8.0,
+    "2017": 10.2,
+    "2018": 7.7,
+    "2019": 9.0,
+    "2020": 6.1,
+    "2021": 6.3,
+    "2022": 6.4,
+    "2023": 7.2,
+    "2024": 8.1,
+    "2025": 9.2,
+    "2026": 9.2,
+    "2027": 7.8,
+    "2031": 7.7
+   },
+   "rule": "electoral autocracy",
+   "rule_year": 2025,
+   "democracy": false,
+   "leader": "Abiy Ahmed",
+   "office": "Prime Minister (President from 9 April 2027)",
+   "since": "2018-04-02",
+   "born": 1976,
+   "came": "regular",
+   "before": 0,
+   "next_election": {
+    "day": "2033-04-09",
+    "what": "the House of Peoples' Representatives elects the president (not a popular election)"
+   },
+   "can_stand": "yes",
+   "can_stand_why": "new amendment: two six-year terms; the first is given to him without this election",
+   "ends": null,
+   "announced": [
+    {
+     "what": "constitution amended; Abiy to be sworn in as executive president on 9 April 2027 for six years",
+     "made_public": "2026-12-03",
+     "url": "https://www.aljazeera.com/news/2026/12/3/ethiopias-pm-abiy-ahmed-to-become-president-amid-constitutional-overhaul"
+    }
+   ],
+   "note": "next_election derived: six years after 9 April 2027, when the lengthened term of parliament ends too. The amendment is in force only when it is printed in the federal gazette, which was not seen; until then the text of 1995 holds. Outlets disagree whether the system stays parliamentary",
+   "sources": [
+    {
+     "for": "people, people_2031",
+     "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_TotalPopulationBySex.csv.gz",
+     "source": "UN World Population Prospects 2024, open table of all variants (Median PI, Lower and Upper 80 PI); the Data Portal gives the same",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "output_ppp, output_usd, growth",
+     "url": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH",
+     "source": "IMF World Economic Outlook, October 2026 (DataMapper: NGDP_RPCH, PPPGDP, NGDPD)",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "output_ppp, output_usd, growth: business year July to June",
+     "url": "https://www.imf.org/-/media/files/publications/weo/2026/october/english/statsappendix.pdf",
+     "source": "IMF World Economic Outlook, October 2026, Online Table F",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "rule",
+     "url": "https://ourworldindata.org/grapher/political-regime?tab=table&time=2025&tableFilter=all",
+     "source": "V-Dem 2026, Regimes of the World, via Our World in Data",
+     "basis": "judged",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office",
+     "url": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office, since",
+     "url": "https://www.cidob.org/sites/default/files/2026-10/Dirigentes_02_10_26.pdf",
+     "source": "CIDOB, Dirigentes mundiales, 2 October 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "since, born",
+     "url": "https://en.wikipedia.org/wiki/Abiy_Ahmed",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election, can_stand",
+     "url": "https://en.wikipedia.org/wiki/President_of_Ethiopia",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://en.wikipedia.org/wiki/List_of_next_general_elections",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "note, ends or announced",
+     "url": "https://www.ethiopia-insight.com/2026/12/09/ethiopias-constitutional-overhaul-bypassed-the-people-it-claims-to-represent/",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "announced",
+     "url": "https://www.aljazeera.com/news/2026/12/3/ethiopias-pm-abiy-ahmed-to-become-president-amid-constitutional-overhaul",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "note, ends or announced",
+     "url": "https://hornreview.org/wp-content/uploads/2026/12/Ethiopia-2026-Constitutional-Amendment-1.pdf",
+     "source": "Horn Review on the amendment, December 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "MEX",
+   "name": "Mexico",
+   "people": 132.998,
+   "people_2031": {
+    "low": 135.2,
+    "middle": 137.811,
+    "high": 140.519
+   },
+   "output_ppp": 3594.397,
+   "output_usd": 2176.236,
+   "growth": {
+    "2016": 1.8,
+    "2017": 1.9,
+    "2018": 2.0,
+    "2019": -0.4,
+    "2020": -8.4,
+    "2021": 6.0,
+    "2022": 3.7,
+    "2023": 3.1,
+    "2024": 1.5,
+    "2025": 0.5,
+    "2026": 1.5,
+    "2027": 1.8,
+    "2031": 2.1
+   },
+   "rule": "electoral autocracy",
+   "rule_year": 2025,
+   "democracy": false,
+   "leader": "Claudia Sheinbaum",
+   "office": "President",
+   "since": "2024-10-01",
+   "born": 1962,
+   "came": "regular",
+   "before": 0,
+   "next_election": {
+    "day": "2030-06-02",
+    "what": "presidential election"
+   },
+   "can_stand": "no",
+   "can_stand_why": "one six-year term, no re-election",
+   "ends": "2030-09-30",
+   "announced": [],
+   "note": "next_election (first Sunday of June 2030) and ends (six years from 1 October 2024) derived; Expansión prints 30 September 2030 too. If citizens gather the signatures (October to December 2027), a recall vote falls on 4 June 2028 (constitution, article 35, as changed on 2 June 2026): not a regular election, not called",
+   "sources": [
+    {
+     "for": "people, people_2031",
+     "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_TotalPopulationBySex.csv.gz",
+     "source": "UN World Population Prospects 2024, open table of all variants (Median PI, Lower and Upper 80 PI); the Data Portal gives the same",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "output_ppp, output_usd, growth",
+     "url": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH",
+     "source": "IMF World Economic Outlook, October 2026 (DataMapper: NGDP_RPCH, PPPGDP, NGDPD)",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "rule",
+     "url": "https://ourworldindata.org/grapher/political-regime?tab=table&time=2025&tableFilter=all",
+     "source": "V-Dem 2026, Regimes of the World, via Our World in Data",
+     "basis": "judged",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office",
+     "url": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office, since",
+     "url": "https://www.cidob.org/sites/default/files/2026-10/Dirigentes_02_10_26.pdf",
+     "source": "CIDOB, Dirigentes mundiales, 2 October 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "since, born",
+     "url": "https://en.wikipedia.org/wiki/Claudia_Sheinbaum",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election, can_stand",
+     "url": "https://en.wikipedia.org/wiki/President_of_Mexico",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://en.wikipedia.org/wiki/List_of_next_general_elections",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "ends",
+     "url": "https://politica.expansion.mx/mexico/2025/11/05/cuando-termina-sexenio-de-claudia-sheinbaum",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "note, ends or announced",
+     "url": "https://mayacomunicacion.com.mx/revocacion-de-mandato-2028-cuando-es/",
+     "source": "recall vote, 22 October 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "note, ends or announced",
+     "url": "https://www.milenio.com/politica/elecciones-judiciales-2028-cambios-y-fechas-confirmadas",
+     "source": "recall vote on the day of the election of judges, 4 June 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "JPN",
+   "name": "Japan",
+   "people": 122.428,
+   "people_2031": {
+    "low": 117.502,
+    "middle": 118.852,
+    "high": 120.307
+   },
+   "output_ppp": 7324.055,
+   "output_usd": 4341.986,
+   "growth": {
+    "2016": 0.7,
+    "2017": 1.6,
+    "2018": 0.8,
+    "2019": -0.3,
+    "2020": -4.3,
+    "2021": 3.6,
+    "2022": 1.2,
+    "2023": 0.9,
+    "2024": 0.1,
+    "2025": 1.2,
+    "2026": 0.7,
+    "2027": 0.7,
+    "2031": 0.6
+   },
+   "rule": "liberal democracy",
+   "rule_year": 2025,
+   "democracy": true,
+   "leader": "Sanae Takaichi",
+   "office": "Prime Minister",
+   "since": "2025-10-21",
+   "born": 1961,
+   "came": "regular",
+   "before": 0,
+   "next_election": {
+    "day": "2030-02-07",
+    "what": "general election to the House of Representatives"
+   },
+   "can_stand": "yes",
+   "can_stand_why": "no term limit for the office",
+   "ends": null,
+   "announced": [
+    {
+     "what": "her term as president of the governing party ends in September 2027; the party votes before that, no day set",
+     "made_public": "2025-09-19",
+     "url": "https://go2senkyo.com/articles/2025/09/19/121150.html/amp"
+    }
+   ],
+   "note": "next_election derived: four years from the election of 8 February 2026, less one day (the election offices count the house before it from 27 October 2024 to 26 October 2028)",
+   "sources": [
+    {
+     "for": "people, people_2031",
+     "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_TotalPopulationBySex.csv.gz",
+     "source": "UN World Population Prospects 2024, open table of all variants (Median PI, Lower and Upper 80 PI); the Data Portal gives the same",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "output_ppp, output_usd, growth",
+     "url": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH",
+     "source": "IMF World Economic Outlook, October 2026 (DataMapper: NGDP_RPCH, PPPGDP, NGDPD)",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "rule",
+     "url": "https://ourworldindata.org/grapher/political-regime?tab=table&time=2025&tableFilter=all",
+     "source": "V-Dem 2026, Regimes of the World, via Our World in Data",
+     "basis": "judged",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office",
+     "url": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office, since",
+     "url": "https://www.cidob.org/sites/default/files/2026-10/Dirigentes_02_10_26.pdf",
+     "source": "CIDOB, Dirigentes mundiales, 2 October 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "since, born",
+     "url": "https://en.wikipedia.org/wiki/Sanae_Takaichi",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election, can_stand",
+     "url": "https://en.wikipedia.org/wiki/Next_Japanese_general_election",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://en.wikipedia.org/wiki/List_of_next_general_elections",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://www.pref.tottori.lg.jp/178443.htm",
+     "source": "Election commission of Tottori: how the four years are counted",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "announced",
+     "url": "https://go2senkyo.com/articles/2025/09/19/121150.html/amp",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election, announced",
+     "url": "https://newtalk.tw/news/view/2026-11-27/1073983",
+     "source": "lower house to February 2030; vote of the party expected in autumn 2027",
+     "basis": "reported",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "EGY",
+   "name": "Egypt",
+   "people": 120.101,
+   "people_2031": {
+    "low": 126.144,
+    "middle": 128.912,
+    "high": 132.116
+   },
+   "output_ppp": 2600.028,
+   "output_usd": 442.886,
+   "growth": {
+    "2016": 4.3,
+    "2017": 4.2,
+    "2018": 5.3,
+    "2019": 5.5,
+    "2020": 3.6,
+    "2021": 3.3,
+    "2022": 6.7,
+    "2023": 3.8,
+    "2024": 2.4,
+    "2025": 4.4,
+    "2026": 5.1,
+    "2027": 4.7,
+    "2031": 4.8
+   },
+   "rule": "electoral autocracy",
+   "rule_year": 2025,
+   "democracy": false,
+   "leader": "Abdel Fattah el-Sisi",
+   "office": "President",
+   "since": "2014-06-08",
+   "born": 1954,
+   "came": "regular",
+   "before": 0,
+   "next_election": {
+    "day": "2030-03-03",
+    "what": "presidential election"
+   },
+   "can_stand": "no",
+   "can_stand_why": "current term is the last one the constitution (articles 140 and 241 bis, amended 2019) allows",
+   "ends": "2030-04-02",
+   "announced": [
+    {
+     "what": "says he will step down in 2030 when the term ends",
+     "made_public": "2026-10-17",
+     "url": "https://www.timeslive.co.za/news/world/2026-10-17-egypts-sisi-says-his-presidency-will-end-in-2030-outlines-plan-to-prepare-future-leaders/"
+    }
+   ],
+   "note": "took power from the elected president as army chief in July 2013 behind an interim president; counted from the presidency, as Archigos 4.1 does. next_election derived: the last day, for article 140 wants the result 30 days before the term ends; Wikipedia's list guesses December 2029. ends derived: six years from 2 April 2024",
+   "sources": [
+    {
+     "for": "people, people_2031",
+     "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_TotalPopulationBySex.csv.gz",
+     "source": "UN World Population Prospects 2024, open table of all variants (Median PI, Lower and Upper 80 PI); the Data Portal gives the same",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "output_ppp, output_usd, growth",
+     "url": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH",
+     "source": "IMF World Economic Outlook, October 2026 (DataMapper: NGDP_RPCH, PPPGDP, NGDPD)",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "output_ppp, output_usd, growth: business year July to June",
+     "url": "https://www.imf.org/-/media/files/publications/weo/2026/october/english/statsappendix.pdf",
+     "source": "IMF World Economic Outlook, October 2026, Online Table F",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "rule",
+     "url": "https://ourworldindata.org/grapher/political-regime?tab=table&time=2025&tableFilter=all",
+     "source": "V-Dem 2026, Regimes of the World, via Our World in Data",
+     "basis": "judged",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office",
+     "url": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office, since",
+     "url": "https://www.cidob.org/sites/default/files/2026-10/Dirigentes_02_10_26.pdf",
+     "source": "CIDOB, Dirigentes mundiales, 2 October 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "since, born",
+     "url": "https://en.wikipedia.org/wiki/Abdel_Fattah_el-Sisi",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election, can_stand",
+     "url": "https://en.wikipedia.org/wiki/List_of_next_general_elections",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "note, ends or announced",
+     "url": "https://en.wikipedia.org/wiki/2023_Egyptian_presidential_election",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "announced",
+     "url": "https://www.timeslive.co.za/news/world/2026-10-17-egypts-sisi-says-his-presidency-will-end-in-2030-outlines-plan-to-prepare-future-leaders/",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election, can_stand, ends",
+     "url": "https://www.constituteproject.org/constitution/Egypt_2019",
+     "source": "Constitution, articles 140 and 241 bis",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "note, ends or announced",
+     "url": "https://aljazeera.com/opinions/2026/10/28/the-next-phase-of-military-rule-in-egypt-is-here",
+     "source": "term ends in April 2030",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "since, note",
+     "url": "https://www.rochester.edu/college/faculty/hgoemans/Archigos_4.1.pdf",
+     "source": "Archigos 4.1, case descriptions",
+     "basis": "reported",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "PHL",
+   "name": "Philippines",
+   "people": 117.724,
+   "people_2031": {
+    "low": 119.017,
+    "middle": 122.302,
+    "high": 125.834
+   },
+   "output_ppp": 1569.841,
+   "output_usd": 501.692,
+   "growth": {
+    "2016": 7.1,
+    "2017": 6.9,
+    "2018": 6.3,
+    "2019": 6.1,
+    "2020": -9.5,
+    "2021": 5.7,
+    "2022": 7.6,
+    "2023": 5.5,
+    "2024": 5.7,
+    "2025": 4.4,
+    "2026": 3.4,
+    "2027": 5.1,
+    "2031": 5.8
+   },
+   "rule": "electoral autocracy",
+   "rule_year": 2025,
+   "democracy": false,
+   "leader": "Ferdinand Marcos Jr.",
+   "office": "President",
+   "since": "2022-06-30",
+   "born": 1957,
+   "came": "regular",
+   "before": 0,
+   "next_election": {
+    "day": "2028-05-08",
+    "what": "presidential election"
+   },
+   "can_stand": "no",
+   "can_stand_why": "one six-year term",
+   "ends": "2028-06-30",
+   "announced": [],
+   "note": "ends derived: six years from 30 June 2022",
+   "sources": [
+    {
+     "for": "people, people_2031",
+     "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_TotalPopulationBySex.csv.gz",
+     "source": "UN World Population Prospects 2024, open table of all variants (Median PI, Lower and Upper 80 PI); the Data Portal gives the same",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "output_ppp, output_usd, growth",
+     "url": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH",
+     "source": "IMF World Economic Outlook, October 2026 (DataMapper: NGDP_RPCH, PPPGDP, NGDPD)",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "rule",
+     "url": "https://ourworldindata.org/grapher/political-regime?tab=table&time=2025&tableFilter=all",
+     "source": "V-Dem 2026, Regimes of the World, via Our World in Data",
+     "basis": "judged",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office",
+     "url": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office, since",
+     "url": "https://www.cidob.org/sites/default/files/2026-10/Dirigentes_02_10_26.pdf",
+     "source": "CIDOB, Dirigentes mundiales, 2 October 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "since, born",
+     "url": "https://en.wikipedia.org/wiki/Bongbong_Marcos",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election, can_stand",
+     "url": "https://en.wikipedia.org/wiki/2028_Philippine_presidential_election",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://en.wikipedia.org/wiki/List_of_next_general_elections",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://www.philstar.com/headlines/2026/12/19/2577792/comelec-sets-september-20-26-coc-filing-nominations/amp/",
+     "source": "Commission on Elections, 19 December 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "COD",
+   "name": "Democratic Republic of the Congo",
+   "people": 116.452,
+   "people_2031": {
+    "low": 128.588,
+    "middle": 135.447,
+    "high": 141.076
+   },
+   "output_ppp": 235.277,
+   "output_usd": 122.281,
+   "growth": {
+    "2016": 0.4,
+    "2017": 4.2,
+    "2018": 6.1,
+    "2019": 0.6,
+    "2020": 0.8,
+    "2021": 6.4,
+    "2022": 9.3,
+    "2023": 8.5,
+    "2024": 6.1,
+    "2025": 5.7,
+    "2026": 5.2,
+    "2027": 5.7,
+    "2031": 5.5
+   },
+   "rule": "electoral autocracy",
+   "rule_year": 2025,
+   "democracy": false,
+   "leader": "Félix Tshisekedi",
+   "office": "President",
+   "since": "2019-01-24",
+   "born": 1963,
+   "came": "regular",
+   "before": 0,
+   "next_election": {
+    "day": "2028-12-16",
+    "what": "presidential election"
+   },
+   "can_stand": "no",
+   "can_stand_why": "constitution in force (article 70): five years, renewable once; a referendum law of November 2026 opens a way to change it",
+   "ends": "2029-01-20",
+   "announced": [
+    {
+     "what": "signed on 9 November a law that allows a referendum on a new constitution, which the opposition sees as a way to a third term; no referendum called",
+     "made_public": "2026-11-10",
+     "url": "https://www.africactu.com/politique/rdc-loi-referendum-promulguee/"
+    }
+   ],
+   "note": "next_election: road map of the election commission of April 2025, with result and oath in January 2029; in April 2026 the commission called a vote in December 2028 almost impossible. ends derived: five years from the oath of 20 January 2024; by article 70 he stays until the elected successor is installed. since: the day of the oath, CIDOB gives the day after. Election result of 2018 was widely doubted",
+   "sources": [
+    {
+     "for": "people, people_2031",
+     "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_TotalPopulationBySex.csv.gz",
+     "source": "UN World Population Prospects 2024, open table of all variants (Median PI, Lower and Upper 80 PI); the Data Portal gives the same",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "output_ppp, output_usd, growth",
+     "url": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH",
+     "source": "IMF World Economic Outlook, October 2026 (DataMapper: NGDP_RPCH, PPPGDP, NGDPD)",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "rule",
+     "url": "https://ourworldindata.org/grapher/political-regime?tab=table&time=2025&tableFilter=all",
+     "source": "V-Dem 2026, Regimes of the World, via Our World in Data",
+     "basis": "judged",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office",
+     "url": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office",
+     "url": "https://www.cidob.org/sites/default/files/2026-10/Dirigentes_02_10_26.pdf",
+     "source": "CIDOB, Dirigentes mundiales, 2 October 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "since, born",
+     "url": "https://en.wikipedia.org/wiki/Félix_Tshisekedi",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election, can_stand",
+     "url": "https://en.wikipedia.org/wiki/List_of_next_general_elections",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "announced",
+     "url": "https://www.africactu.com/politique/rdc-loi-referendum-promulguee/",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "announced",
+     "url": "https://actualite.cd/2026/12/17/referendum-en-rdc-la-ceni-adopte-les-mesures-dapplication-de-la-loi-promulguee",
+     "source": "the election commission adopted the rules for applying the law on 16 December 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://actualite.cd/2025/04/05/pour-denis-kadima-la-feuille-de-route-2025-2029-sert-de-repere-aux-parties-prenantes-en",
+     "source": "road map of the election commission",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://www.mediacongo.net/article-actualite-163148_2028_la_ceni_envisage_deja_le_glissement.html",
+     "source": "the commission doubts the day, 28 April 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "can_stand, ends",
+     "url": "https://mjp.univ-perp.fr/constit/cd2006i.htm",
+     "source": "Constitution of 2006, article 70",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "ends",
+     "url": "https://www.aljazeera.com/news/2024/1/20/dr-congos-president-tshisekedi-sworn-in-for-second-term-amid-disputes",
+     "source": "oath of 20 January 2024",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "since",
+     "url": "https://www.koaci.com/article/2019/01/24/congo-rdc/politique/rdc-felix-antoine-tschisekedi-intronise-president_127249.html",
+     "source": "oath of 24 January 2019",
+     "basis": "reported",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "VNM",
+   "name": "Vietnam",
+   "people": 102.177,
+   "people_2031": {
+    "low": 102.822,
+    "middle": 104.738,
+    "high": 106.672
+   },
+   "output_ppp": 2058.905,
+   "output_usd": 542.13,
+   "growth": {
+    "2016": 6.7,
+    "2017": 6.9,
+    "2018": 7.5,
+    "2019": 7.4,
+    "2020": 2.9,
+    "2021": 2.6,
+    "2022": 8.5,
+    "2023": 5.1,
+    "2024": 7.0,
+    "2025": 8.0,
+    "2026": 8.4,
+    "2027": 7.5,
+    "2031": 5.7
+   },
+   "rule": "closed autocracy",
+   "rule_year": 2025,
+   "democracy": false,
+   "leader": "Tô Lâm",
+   "office": "General Secretary of the Communist Party (also President since April 2026)",
+   "since": "2024-07-18",
+   "born": 1957,
+   "came": "regular",
+   "before": 0,
+   "next_election": {
+    "day": "2031-01-31",
+    "what": "15th congress of the Communist Party, which chooses the general secretary; not a popular election"
+   },
+   "can_stand": "unclear",
+   "can_stand_why": "party charter, article 17: not more than two terms in a row; whether the rest of a term he served from 2024 to 2026 counts as one is not said there",
+   "ends": null,
+   "announced": [],
+   "note": "since: led the party from 18 July 2024 as acting head, elected general secretary on 3 August 2024. next_election derived: five years after the 14th congress, which closed on 23 January 2026; the charter allows a year earlier or later. Wikipedia's list gives March 2031, but that is the National Assembly",
+   "sources": [
+    {
+     "for": "people, people_2031",
+     "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_TotalPopulationBySex.csv.gz",
+     "source": "UN World Population Prospects 2024, open table of all variants (Median PI, Lower and Upper 80 PI); the Data Portal gives the same",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "output_ppp, output_usd, growth",
+     "url": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH",
+     "source": "IMF World Economic Outlook, October 2026 (DataMapper: NGDP_RPCH, PPPGDP, NGDPD)",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "rule",
+     "url": "https://ourworldindata.org/grapher/political-regime?tab=table&time=2025&tableFilter=all",
+     "source": "V-Dem 2026, Regimes of the World, via Our World in Data",
+     "basis": "judged",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office",
+     "url": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office, since",
+     "url": "https://www.cidob.org/sites/default/files/2026-10/Dirigentes_02_10_26.pdf",
+     "source": "CIDOB, Dirigentes mundiales, 2 October 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "since, born",
+     "url": "https://en.wikipedia.org/wiki/Tô_Lâm",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election, can_stand",
+     "url": "https://en.wikipedia.org/wiki/List_of_next_general_elections",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election, can_stand",
+     "url": "https://luatvietnam.vn/co-cau-to-chuc/dieu-le-dang-175476-d6.html",
+     "source": "Charter of the Party, articles 15 and 17",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election, can_stand",
+     "url": "https://www.vcci.com.vn/tin-tuc/trung-uong-thong-nhat-de-nghi-chua-bo-sung-sua-doi-dieu-le-dang-tai-dai-hoi-xiv",
+     "source": "the charter was not to be changed in January 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://www.aljazeera.com/news/2026/1/23/vietnams-to-lam-wins-second-term-extends-top-position-for-5-more-years",
+     "basis": "reported",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "IRN",
+   "name": "Iran",
+   "people": 93.168,
+   "people_2031": {
+    "low": 92.639,
+    "middle": 95.961,
+    "high": 99.068
+   },
+   "output_ppp": 1772.668,
+   "output_usd": 311.95,
+   "growth": {
+    "2016": 6.5,
+    "2017": 3.0,
+    "2018": -3.7,
+    "2019": -2.4,
+    "2020": 4.4,
+    "2021": 4.1,
+    "2022": 4.4,
+    "2023": 5.3,
+    "2024": 3.7,
+    "2025": -0.9,
+    "2026": -7.6,
+    "2027": 3.6,
+    "2031": 2.0
+   },
+   "rule": "electoral autocracy",
+   "rule_year": 2025,
+   "democracy": false,
+   "leader": "Mojtaba Khamenei",
+   "office": "Supreme Leader",
+   "since": "2026-03-08",
+   "born": 1969,
+   "came": "regular",
+   "before": 0,
+   "next_election": {
+    "day": null,
+    "what": "none: held for life, chosen by the Assembly of Experts"
+   },
+   "can_stand": "unclear",
+   "can_stand_why": "no term and no election",
+   "ends": null,
+   "announced": [],
+   "note": "DISPUTED: counted is the Supreme Leader, who stands above the president by articles 57, 110 and 113 of the constitution. Archigos 4.1, the yardstick of this table, counts the presidents of Iran since August 1989: by it the row would be Masoud Pezeshkian, President, since 2024-07-28, born 1954, next presidential election June or July 2028, one re-election in a row allowed. The press of December 2026 calls the Revolutionary Guard the strongest force",
+   "sources": [
+    {
+     "for": "people, people_2031",
+     "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_TotalPopulationBySex.csv.gz",
+     "source": "UN World Population Prospects 2024, open table of all variants (Median PI, Lower and Upper 80 PI); the Data Portal gives the same",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "output_ppp, output_usd, growth",
+     "url": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH",
+     "source": "IMF World Economic Outlook, October 2026 (DataMapper: NGDP_RPCH, PPPGDP, NGDPD)",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "output_ppp, output_usd, growth: business year April to March",
+     "url": "https://www.imf.org/-/media/files/publications/weo/2026/october/english/statsappendix.pdf",
+     "source": "IMF World Economic Outlook, October 2026, Online Table F",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "rule",
+     "url": "https://ourworldindata.org/grapher/political-regime?tab=table&time=2025&tableFilter=all",
+     "source": "V-Dem 2026, Regimes of the World, via Our World in Data",
+     "basis": "judged",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office",
+     "url": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office, since",
+     "url": "https://www.cidob.org/sites/default/files/2026-10/Dirigentes_02_10_26.pdf",
+     "source": "CIDOB, Dirigentes mundiales, 2 October 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "since, born",
+     "url": "https://en.wikipedia.org/wiki/Mojtaba_Khamenei",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election, can_stand",
+     "url": "https://en.wikipedia.org/wiki/Supreme_Leader_of_Iran",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://en.wikipedia.org/wiki/List_of_next_general_elections",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "note, ends or announced",
+     "url": "https://www.rochester.edu/college/faculty/hgoemans/Archigos_4.1.pdf",
+     "source": "Archigos 4.1, case descriptions",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "note, ends or announced",
+     "url": "https://www.constituteproject.org/constitution/Iran_1989",
+     "source": "Constitution, articles 57, 110, 113 and 114",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "note, ends or announced",
+     "url": "https://www.cidob.org/lider-politico/masoud-pezeshkian",
+     "source": "the president",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "note, ends or announced",
+     "url": "https://www.tasnimnews.ir/en/news/2026/09/19/3700321/iran-mulls-simultaneous-parliamentary-presidential-elections",
+     "source": "next presidential election",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "note, ends or announced",
+     "url": "https://www.aljazeera.com/news/2026/12/14/irans-supreme-leader-rejects-top-clerical-rank-amid-power-consolidation",
+     "basis": "reported",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "TUR",
+   "name": "Turkey",
+   "people": 87.926,
+   "people_2031": {
+    "low": 86.79,
+    "middle": 89.293,
+    "high": 91.855
+   },
+   "output_ppp": 4025.804,
+   "output_usd": 1817.987,
+   "growth": {
+    "2016": 3.3,
+    "2017": 7.8,
+    "2018": 3.5,
+    "2019": 1.3,
+    "2020": 1.8,
+    "2021": 11.8,
+    "2022": 5.4,
+    "2023": 5.0,
+    "2024": 3.5,
+    "2025": 3.7,
+    "2026": 2.7,
+    "2027": 3.6,
+    "2031": 4.0
+   },
+   "rule": "electoral autocracy",
+   "rule_year": 2025,
+   "democracy": false,
+   "leader": "Recep Tayyip Erdoğan",
+   "office": "President",
+   "since": "2003-03-14",
+   "born": 1954,
+   "came": "regular",
+   "before": 0,
+   "next_election": {
+    "day": "2028-05-07",
+    "what": "presidential election"
+   },
+   "can_stand": "unclear",
+   "can_stand_why": "law 6271, article 3: elected at most twice; a third time only if parliament itself calls a new election in the second term (360 of 600 votes)",
+   "ends": null,
+   "announced": [
+    {
+     "what": "chief adviser says that Erdogan will run again in an early election on 16 April 2028 if 360 members of parliament vote for it; parliament has not voted",
+     "made_public": "2026-09-17",
+     "url": "https://www.cp24.com/news/world/2026/09/17/top-adviser-says-erdogan-to-run-again-for-turkiye-presidency-in-2028-vote-media/"
+    }
+   ],
+   "note": "since counts from the day as prime minister, unbroken as in Archigos 4.1; president from 28 August 2014. next_election derived: the last Sunday before the five years since 14 May 2023 are over (law 6271, article 3); Wikipedia's list gives 14 May for the president and 7 May for parliament, but both are elected on one day",
+   "sources": [
+    {
+     "for": "people, people_2031",
+     "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_TotalPopulationBySex.csv.gz",
+     "source": "UN World Population Prospects 2024, open table of all variants (Median PI, Lower and Upper 80 PI); the Data Portal gives the same",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "output_ppp, output_usd, growth",
+     "url": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH",
+     "source": "IMF World Economic Outlook, October 2026 (DataMapper: NGDP_RPCH, PPPGDP, NGDPD)",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "rule",
+     "url": "https://ourworldindata.org/grapher/political-regime?tab=table&time=2025&tableFilter=all",
+     "source": "V-Dem 2026, Regimes of the World, via Our World in Data",
+     "basis": "judged",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office",
+     "url": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office",
+     "url": "https://www.cidob.org/sites/default/files/2026-10/Dirigentes_02_10_26.pdf",
+     "source": "CIDOB, Dirigentes mundiales, 2 October 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "since, born",
+     "url": "https://en.wikipedia.org/wiki/Recep_Tayyip_Erdoğan",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election, can_stand",
+     "url": "https://en.wikipedia.org/wiki/Next_Turkish_presidential_election",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://en.wikipedia.org/wiki/List_of_next_general_elections",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "announced",
+     "url": "https://www.cp24.com/news/world/2026/09/17/top-adviser-says-erdogan-to-run-again-for-turkiye-presidency-in-2028-vote-media/",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election, can_stand",
+     "url": "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6271.pdf",
+     "source": "Law 6271 on the election of the president, article 3",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "since, note",
+     "url": "https://www.rochester.edu/college/faculty/hgoemans/Archigos_4.1.pdf",
+     "source": "Archigos 4.1, case descriptions",
+     "basis": "reported",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "DEU",
+   "name": "Germany",
+   "people": 83.644,
+   "people_2031": {
+    "low": 80.35,
+    "middle": 82.552,
+    "high": 84.987
+   },
+   "output_ppp": 6550.995,
+   "output_usd": 5471.299,
+   "growth": {
+    "2016": 2.3,
+    "2017": 2.9,
+    "2018": 1.2,
+    "2019": 1.1,
+    "2020": -4.0,
+    "2021": 4.0,
+    "2022": 1.9,
+    "2023": -1.0,
+    "2024": 0.0,
+    "2025": 0.2,
+    "2026": 1.3,
+    "2027": 1.1,
+    "2031": 0.6
+   },
+   "rule": "liberal democracy",
+   "rule_year": 2025,
+   "democracy": true,
+   "leader": "Friedrich Merz",
+   "office": "Chancellor",
+   "since": "2025-05-06",
+   "born": 1955,
+   "came": "regular",
+   "before": 0,
+   "next_election": {
+    "day": "2029-03-25",
+    "what": "federal election to the Bundestag"
+   },
+   "can_stand": "yes",
+   "can_stand_why": "no term limit found",
+   "ends": null,
+   "announced": [],
+   "note": "last possible day: the vote must fall between 26 January and 25 March 2029",
+   "sources": [
+    {
+     "for": "people, people_2031",
+     "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_TotalPopulationBySex.csv.gz",
+     "source": "UN World Population Prospects 2024, open table of all variants (Median PI, Lower and Upper 80 PI); the Data Portal gives the same",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "output_ppp, output_usd, growth",
+     "url": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH",
+     "source": "IMF World Economic Outlook, October 2026 (DataMapper: NGDP_RPCH, PPPGDP, NGDPD)",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "rule",
+     "url": "https://ourworldindata.org/grapher/political-regime?tab=table&time=2025&tableFilter=all",
+     "source": "V-Dem 2026, Regimes of the World, via Our World in Data",
+     "basis": "judged",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office",
+     "url": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office, since",
+     "url": "https://www.cidob.org/sites/default/files/2026-10/Dirigentes_02_10_26.pdf",
+     "source": "CIDOB, Dirigentes mundiales, 2 October 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "since, born",
+     "url": "https://en.wikipedia.org/wiki/Friedrich_Merz",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election, can_stand",
+     "url": "https://en.wikipedia.org/wiki/Next_German_federal_election",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://en.wikipedia.org/wiki/List_of_next_general_elections",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://bundeswahlleiterin.de/en/bundestagswahlen/2029.html",
+     "source": "Federal returning officer",
+     "basis": "reported",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "TZA",
+   "name": "Tanzania",
+   "people": 72.564,
+   "people_2031": {
+    "low": 80.259,
+    "middle": 83.088,
+    "high": 85.655
+   },
+   "output_ppp": 322.693,
+   "output_usd": 96.181,
+   "growth": {
+    "2016": 6.9,
+    "2017": 6.7,
+    "2018": 7.0,
+    "2019": 6.9,
+    "2020": 4.5,
+    "2021": 4.8,
+    "2022": 4.7,
+    "2023": 5.1,
+    "2024": 5.5,
+    "2025": 5.9,
+    "2026": 6.0,
+    "2027": 5.9,
+    "2031": 6.0
+   },
+   "rule": "electoral autocracy",
+   "rule_year": 2025,
+   "democracy": false,
+   "leader": "Samia Suluhu Hassan",
+   "office": "President",
+   "since": "2021-03-19",
+   "born": 1960,
+   "came": "regular",
+   "before": 0,
+   "next_election": {
+    "day": "2030-10-29",
+    "what": "presidential election"
+   },
+   "can_stand": "no",
+   "can_stand_why": "constitution, article 40: a vice president who took over and served three years or more may be elected only once, and she was in 2025",
+   "ends": "2030-11-01",
+   "announced": [
+    {
+     "what": "wants a new constitution by 2029; an outlet names longer terms or the end of the two-term limit among the possible changes",
+     "made_public": "2026-11-24",
+     "url": "https://www.koaci.com/article/2026/11/24/tanzanie/politique/tanzanie-samia-suluhu-hassan-promet-une-nouvelle-constitution-dici-2029_202975.html"
+    }
+   ],
+   "note": "next_election: 29 October 2030 stands only in Wikipedia's list; no page that was opened says that the day is set. ends derived: five years from the day she was declared elected, 1 November 2025 (article 42); she stays until the successor takes the oath, at most seven days after the result",
+   "sources": [
+    {
+     "for": "people, people_2031",
+     "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_TotalPopulationBySex.csv.gz",
+     "source": "UN World Population Prospects 2024, open table of all variants (Median PI, Lower and Upper 80 PI); the Data Portal gives the same",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "output_ppp, output_usd, growth",
+     "url": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH",
+     "source": "IMF World Economic Outlook, October 2026 (DataMapper: NGDP_RPCH, PPPGDP, NGDPD)",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "rule",
+     "url": "https://ourworldindata.org/grapher/political-regime?tab=table&time=2025&tableFilter=all",
+     "source": "V-Dem 2026, Regimes of the World, via Our World in Data",
+     "basis": "judged",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office",
+     "url": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office, since",
+     "url": "https://www.cidob.org/sites/default/files/2026-10/Dirigentes_02_10_26.pdf",
+     "source": "CIDOB, Dirigentes mundiales, 2 October 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "since, born",
+     "url": "https://en.wikipedia.org/wiki/Samia_Suluhu_Hassan",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election, can_stand",
+     "url": "https://en.wikipedia.org/wiki/List_of_next_general_elections",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "can_stand, ends",
+     "url": "https://www.constituteproject.org/constitution/Tanzania_2005",
+     "source": "Constitution, articles 40 and 42",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "ends",
+     "url": "https://www.aljazeera.com/news/2025/11/3/president-hassan-sworn-in-following-deadly-tanzania-election",
+     "source": "declared elected on 1 November 2025",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "announced",
+     "url": "https://www.koaci.com/article/2026/11/24/tanzanie/politique/tanzanie-samia-suluhu-hassan-promet-une-nouvelle-constitution-dici-2029_202975.html",
+     "basis": "reported",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "GBR",
+   "name": "United Kingdom",
+   "people": 69.932,
+   "people_2031": {
+    "low": 70.196,
+    "middle": 71.587,
+    "high": 73.125
+   },
+   "output_ppp": 4783.102,
+   "output_usd": 4268.446,
+   "growth": {
+    "2016": 2.2,
+    "2017": 3.3,
+    "2018": 1.6,
+    "2019": 1.4,
+    "2020": -10.0,
+    "2021": 8.5,
+    "2022": 5.0,
+    "2023": 0.4,
+    "2024": 1.1,
+    "2025": 1.2,
+    "2026": 1.3,
+    "2027": 1.2,
+    "2031": 1.4
+   },
+   "rule": "electoral democracy",
+   "rule_year": 2025,
+   "democracy": true,
+   "leader": "Andy Burnham",
+   "office": "Prime Minister",
+   "since": "2026-07-20",
+   "born": 1970,
+   "came": "regular",
+   "before": 0,
+   "next_election": {
+    "day": "2029-08-15",
+    "what": "general election to the House of Commons"
+   },
+   "can_stand": "yes",
+   "can_stand_why": "no term limit",
+   "ends": null,
+   "announced": [],
+   "note": "last possible day; the prime minister may call it earlier",
+   "sources": [
+    {
+     "for": "people, people_2031",
+     "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_TotalPopulationBySex.csv.gz",
+     "source": "UN World Population Prospects 2024, open table of all variants (Median PI, Lower and Upper 80 PI); the Data Portal gives the same",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "output_ppp, output_usd, growth",
+     "url": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH",
+     "source": "IMF World Economic Outlook, October 2026 (DataMapper: NGDP_RPCH, PPPGDP, NGDPD)",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "rule",
+     "url": "https://ourworldindata.org/grapher/political-regime?tab=table&time=2025&tableFilter=all",
+     "source": "V-Dem 2026, Regimes of the World, via Our World in Data",
+     "basis": "judged",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office",
+     "url": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office, since",
+     "url": "https://www.cidob.org/sites/default/files/2026-10/Dirigentes_02_10_26.pdf",
+     "source": "CIDOB, Dirigentes mundiales, 2 October 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "since, born",
+     "url": "https://en.wikipedia.org/wiki/Andy_Burnham",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election, can_stand",
+     "url": "https://en.wikipedia.org/wiki/Next_United_Kingdom_general_election",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://en.wikipedia.org/wiki/List_of_next_general_elections",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://www.instituteforgovernment.org.uk/explainer/calling-general-election",
+     "basis": "reported",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "FRA",
+   "name": "France",
+   "people": 66.746,
+   "people_2031": {
+    "low": 66.393,
+    "middle": 67.195,
+    "high": 67.933
+   },
+   "output_ppp": 4756.403,
+   "output_usd": 3554.155,
+   "growth": {
+    "2016": 0.7,
+    "2017": 2.3,
+    "2018": 1.6,
+    "2019": 2.1,
+    "2020": -7.6,
+    "2021": 6.8,
+    "2022": 2.8,
+    "2023": 1.8,
+    "2024": 1.4,
+    "2025": 0.9,
+    "2026": 0.4,
+    "2027": 0.7,
+    "2031": 1.1
+   },
+   "rule": "liberal democracy",
+   "rule_year": 2025,
+   "democracy": true,
+   "leader": "Emmanuel Macron",
+   "office": "President",
+   "since": "2017-05-14",
+   "born": 1977,
+   "came": "regular",
+   "before": 0,
+   "next_election": {
+    "day": "2027-04-11",
+    "what": "presidential election, first round (second round 25 April)"
+   },
+   "can_stand": "no",
+   "can_stand_why": "not more than two consecutive terms",
+   "ends": "2027-05-13",
+   "announced": [
+    {
+     "what": "election brought forward one week to 11 and 25 April 2027",
+     "made_public": "2026-12-23",
+     "url": "https://www.elysee.fr/emmanuel-macron/2026/12/23/communique-de-presse-1"
+    }
+   ],
+   "note": "the decree that calls the vote is due by 31 January 2027",
+   "sources": [
+    {
+     "for": "people, people_2031",
+     "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_TotalPopulationBySex.csv.gz",
+     "source": "UN World Population Prospects 2024, open table of all variants (Median PI, Lower and Upper 80 PI); the Data Portal gives the same",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "output_ppp, output_usd, growth",
+     "url": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH",
+     "source": "IMF World Economic Outlook, October 2026 (DataMapper: NGDP_RPCH, PPPGDP, NGDPD)",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "rule",
+     "url": "https://ourworldindata.org/grapher/political-regime?tab=table&time=2025&tableFilter=all",
+     "source": "V-Dem 2026, Regimes of the World, via Our World in Data",
+     "basis": "judged",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office",
+     "url": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office, since",
+     "url": "https://www.cidob.org/sites/default/files/2026-10/Dirigentes_02_10_26.pdf",
+     "source": "CIDOB, Dirigentes mundiales, 2 October 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "since, born",
+     "url": "https://en.wikipedia.org/wiki/Emmanuel_Macron",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election, can_stand",
+     "url": "https://en.wikipedia.org/wiki/2027_French_presidential_election",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://en.wikipedia.org/wiki/List_of_next_general_elections",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "announced",
+     "url": "https://www.elysee.fr/emmanuel-macron/2026/12/23/communique-de-presse-1",
+     "source": "Office of the president, 23 December 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election, ends",
+     "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-fin-des-incertitudes-sur-le-calendrier-le-scrutin-se-tiendra-les-11-et-25-avril/",
+     "basis": "reported",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "ITA",
+   "name": "Italy",
+   "people": 58.926,
+   "people_2031": {
+    "low": 56.566,
+    "middle": 57.68,
+    "high": 58.791
+   },
+   "output_ppp": 3898.99,
+   "output_usd": 2701.737,
+   "growth": {
+    "2016": 1.2,
+    "2017": 1.6,
+    "2018": 0.8,
+    "2019": 0.4,
+    "2020": -8.9,
+    "2021": 8.9,
+    "2022": 4.8,
+    "2023": 0.9,
+    "2024": 0.8,
+    "2025": 0.5,
+    "2026": 0.8,
+    "2027": 0.6,
+    "2031": 0.6
+   },
+   "rule": "liberal democracy",
+   "rule_year": 2025,
+   "democracy": true,
+   "leader": "Giorgia Meloni",
+   "office": "Prime Minister",
+   "since": "2022-10-22",
+   "born": 1977,
+   "came": "regular",
+   "before": 0,
+   "next_election": {
+    "day": "2027-12-22",
+    "what": "general election"
+   },
+   "can_stand": "yes",
+   "can_stand_why": "no term limit found",
+   "ends": null,
+   "announced": [],
+   "note": "last possible day: parliament's term ends on 13 October 2027 and the vote follows within 70 days; no decree yet, an earlier vote is talked of",
+   "sources": [
+    {
+     "for": "people, people_2031",
+     "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_TotalPopulationBySex.csv.gz",
+     "source": "UN World Population Prospects 2024, open table of all variants (Median PI, Lower and Upper 80 PI); the Data Portal gives the same",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "output_ppp, output_usd, growth",
+     "url": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH",
+     "source": "IMF World Economic Outlook, October 2026 (DataMapper: NGDP_RPCH, PPPGDP, NGDPD)",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "rule",
+     "url": "https://ourworldindata.org/grapher/political-regime?tab=table&time=2025&tableFilter=all",
+     "source": "V-Dem 2026, Regimes of the World, via Our World in Data",
+     "basis": "judged",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office",
+     "url": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office, since",
+     "url": "https://www.cidob.org/sites/default/files/2026-10/Dirigentes_02_10_26.pdf",
+     "source": "CIDOB, Dirigentes mundiales, 2 October 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "since, born",
+     "url": "https://en.wikipedia.org/wiki/Giorgia_Meloni",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election, can_stand",
+     "url": "https://en.wikipedia.org/wiki/2027_Italian_general_election",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://en.wikipedia.org/wiki/List_of_next_general_elections",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://www.politicare.it/elezioni-politiche-2027-quando-si-vota/",
+     "basis": "reported",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "KOR",
+   "name": "South Korea",
+   "people": 51.6,
+   "people_2031": {
+    "low": 49.852,
+    "middle": 51.048,
+    "high": 52.327
+   },
+   "output_ppp": 3625.973,
+   "output_usd": 2245.847,
+   "growth": {
+    "2016": 3.2,
+    "2017": 3.4,
+    "2018": 3.2,
+    "2019": 2.3,
+    "2020": -0.7,
+    "2021": 4.7,
+    "2022": 2.9,
+    "2023": 1.5,
+    "2024": 2.2,
+    "2025": 1.1,
+    "2026": 3.3,
+    "2027": 2.8,
+    "2031": 1.9
+   },
+   "rule": "liberal democracy",
+   "rule_year": 2025,
+   "democracy": true,
+   "leader": "Lee Jae Myung",
+   "office": "President",
+   "since": "2025-06-04",
+   "born": 1963,
+   "came": "regular",
+   "before": 0,
+   "next_election": {
+    "day": "2030-03-27",
+    "what": "presidential election"
+   },
+   "can_stand": "no",
+   "can_stand_why": "single five-year term",
+   "ends": "2030-06-03",
+   "announced": [],
+   "note": "birth year marked 'circa' in the infobox; ends derived. A change of the constitution is wanted for 2027; the speaker of parliament says that it would not let the sitting president stand again",
+   "sources": [
+    {
+     "for": "people, people_2031",
+     "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_TotalPopulationBySex.csv.gz",
+     "source": "UN World Population Prospects 2024, open table of all variants (Median PI, Lower and Upper 80 PI); the Data Portal gives the same",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "output_ppp, output_usd, growth",
+     "url": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH",
+     "source": "IMF World Economic Outlook, October 2026 (DataMapper: NGDP_RPCH, PPPGDP, NGDPD)",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "rule",
+     "url": "https://ourworldindata.org/grapher/political-regime?tab=table&time=2025&tableFilter=all",
+     "source": "V-Dem 2026, Regimes of the World, via Our World in Data",
+     "basis": "judged",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office",
+     "url": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office, since",
+     "url": "https://www.cidob.org/sites/default/files/2026-10/Dirigentes_02_10_26.pdf",
+     "source": "CIDOB, Dirigentes mundiales, 2 October 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "since, born",
+     "url": "https://en.wikipedia.org/wiki/Lee_Jae_Myung",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election, can_stand",
+     "url": "https://en.wikipedia.org/wiki/2030_South_Korean_presidential_election",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://en.wikipedia.org/wiki/List_of_next_general_elections",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "can_stand",
+     "url": "https://www.fnnews.com/news/202611161109047290",
+     "source": "speaker of parliament, 16 November 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "ESP",
+   "name": "Spain",
+   "people": 47.851,
+   "people_2031": {
+    "low": 45.873,
+    "middle": 47.523,
+    "high": 49.121
+   },
+   "output_ppp": 3001.678,
+   "output_usd": 2085.276,
+   "growth": {
+    "2016": 2.9,
+    "2017": 2.9,
+    "2018": 2.4,
+    "2019": 2.0,
+    "2020": -10.9,
+    "2021": 6.7,
+    "2022": 6.4,
+    "2023": 2.4,
+    "2024": 3.7,
+    "2025": 2.6,
+    "2026": 2.5,
+    "2027": 1.8,
+    "2031": 1.7
+   },
+   "rule": "liberal democracy",
+   "rule_year": 2025,
+   "democracy": true,
+   "leader": "Pedro Sánchez",
+   "office": "Prime Minister (caretaker)",
+   "since": "2018-06-02",
+   "born": 1972,
+   "came": "regular",
+   "before": 0,
+   "next_election": {
+    "day": "2030-12-29",
+    "what": "general election"
+   },
+   "can_stand": "yes",
+   "can_stand_why": "no term limit",
+   "ends": null,
+   "announced": [
+    {
+     "what": "lost the election of 29 November 2026; People's Party and Vox hold a majority",
+     "made_public": "2026-11-29",
+     "url": "https://www.cidob.org/lider-politico/pedro-sanchez-perez-castejon"
+    },
+    {
+     "what": "King hears the parties 28 and 29 December before naming a candidate, expected to be Feijóo; no day set for the vote",
+     "made_public": "2026-12-23",
+     "url": "https://www.democrata.es/en/politics/felipe-vi-will-receive-the-parties-on-28-and-29-december-before-proposing-a-candidate/"
+    },
+    {
+     "what": "no day set for the vote on the new prime minister; the People's Party hopes for the week of 11 January 2027",
+     "made_public": "2026-12-27",
+     "url": "https://www.telecinco.es/noticias/espana/20261227/cuenta-atras-investidura-feijoo-rey-ronda-consultas_18_021055471.html"
+    }
+   ],
+   "note": "CARETAKER about to leave: he lost the election and gave up the lead of his party on 30 November 2026, so the chance that he stays must not be read from next_election. next_election derived: by the election law the decree comes 25 days before parliament's four years end and the vote 54 days after it is printed; a newspaper counted 10 December 2023 that way for the house of November 2019",
+   "sources": [
+    {
+     "for": "people, people_2031",
+     "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_TotalPopulationBySex.csv.gz",
+     "source": "UN World Population Prospects 2024, open table of all variants (Median PI, Lower and Upper 80 PI); the Data Portal gives the same",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "output_ppp, output_usd, growth",
+     "url": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH",
+     "source": "IMF World Economic Outlook, October 2026 (DataMapper: NGDP_RPCH, PPPGDP, NGDPD)",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "rule",
+     "url": "https://ourworldindata.org/grapher/political-regime?tab=table&time=2025&tableFilter=all",
+     "source": "V-Dem 2026, Regimes of the World, via Our World in Data",
+     "basis": "judged",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office",
+     "url": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office, since",
+     "url": "https://www.cidob.org/sites/default/files/2026-10/Dirigentes_02_10_26.pdf",
+     "source": "CIDOB, Dirigentes mundiales, 2 October 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "since, born",
+     "url": "https://en.wikipedia.org/wiki/Pedro_Sánchez",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election, can_stand",
+     "url": "https://en.wikipedia.org/wiki/Next_Spanish_general_election",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://en.wikipedia.org/wiki/List_of_next_general_elections",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "announced",
+     "url": "https://www.cidob.org/lider-politico/pedro-sanchez-perez-castejon",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "announced",
+     "url": "https://www.democrata.es/en/politics/felipe-vi-will-receive-the-parties-on-28-and-29-december-before-proposing-a-candidate/",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "announced",
+     "url": "https://www.telecinco.es/noticias/espana/20261227/cuenta-atras-investidura-feijoo-rey-ronda-consultas_18_021055471.html",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://www.elindependiente.com/espana/2022/02/05/sanchez-se-fija-como-limite-para-las-elecciones-el-10-de-diciembre-de-2023/amp/",
+     "source": "how the last day is counted (election law, article 42)",
+     "basis": "reported",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "CAN",
+   "name": "Canada",
+   "people": 40.468,
+   "people_2031": {
+    "low": 40.954,
+    "middle": 41.929,
+    "high": 43.086
+   },
+   "output_ppp": 2915.715,
+   "output_usd": 2490.256,
+   "growth": {
+    "2016": 1.0,
+    "2017": 3.0,
+    "2018": 2.7,
+    "2019": 1.9,
+    "2020": -5.0,
+    "2021": 6.0,
+    "2022": 4.7,
+    "2023": 2.0,
+    "2024": 2.0,
+    "2025": 1.9,
+    "2026": 1.1,
+    "2027": 1.7,
+    "2031": 1.8
+   },
+   "rule": "electoral democracy",
+   "rule_year": 2025,
+   "democracy": true,
+   "leader": "Mark Carney",
+   "office": "Prime Minister",
+   "since": "2025-03-14",
+   "born": 1965,
+   "came": "regular",
+   "before": 0,
+   "next_election": {
+    "day": "2029-10-15",
+    "what": "federal election (fixed date, may be earlier)"
+   },
+   "can_stand": "yes",
+   "can_stand_why": "no term limit",
+   "ends": null,
+   "announced": [],
+   "note": "",
+   "sources": [
+    {
+     "for": "people, people_2031",
+     "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_TotalPopulationBySex.csv.gz",
+     "source": "UN World Population Prospects 2024, open table of all variants (Median PI, Lower and Upper 80 PI); the Data Portal gives the same",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "output_ppp, output_usd, growth",
+     "url": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH",
+     "source": "IMF World Economic Outlook, October 2026 (DataMapper: NGDP_RPCH, PPPGDP, NGDPD)",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "rule",
+     "url": "https://ourworldindata.org/grapher/political-regime?tab=table&time=2025&tableFilter=all",
+     "source": "V-Dem 2026, Regimes of the World, via Our World in Data",
+     "basis": "judged",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office",
+     "url": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office, since",
+     "url": "https://www.cidob.org/sites/default/files/2026-10/Dirigentes_02_10_26.pdf",
+     "source": "CIDOB, Dirigentes mundiales, 2 October 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "since, born",
+     "url": "https://en.wikipedia.org/wiki/Mark_Carney",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election, can_stand",
+     "url": "https://en.wikipedia.org/wiki/Next_Canadian_federal_election",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://en.wikipedia.org/wiki/List_of_next_general_elections",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://www.338canada.ca/p/the-numbers-majority-means-no-election",
+     "basis": "reported",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "SAU",
+   "name": "Saudi Arabia",
+   "people": 35.166,
+   "people_2031": {
+    "low": 35.269,
+    "middle": 37.956,
+    "high": 40.51
+   },
+   "output_ppp": 2728.584,
+   "output_usd": 1343.346,
+   "growth": {
+    "2016": 1.7,
+    "2017": 1.2,
+    "2018": 3.2,
+    "2019": 1.7,
+    "2020": -3.8,
+    "2021": 6.5,
+    "2022": 12.0,
+    "2023": 0.5,
+    "2024": 2.6,
+    "2025": 4.6,
+    "2026": -3.3,
+    "2027": 7.9,
+    "2031": 3.6
+   },
+   "rule": "closed autocracy",
+   "rule_year": 2025,
+   "democracy": false,
+   "leader": "Mohammed bin Salman",
+   "office": "Crown Prince and Prime Minister",
+   "since": "2017-06-21",
+   "born": 1985,
+   "came": "regular",
+   "before": 0,
+   "next_election": {
+    "day": null,
+    "what": "none: no national election"
+   },
+   "can_stand": "yes",
+   "can_stand_why": "no term",
+   "ends": null,
+   "announced": [],
+   "note": "DISPUTED in form: King Salman is head of state; the crown prince is described as de facto ruler, as Archigos 4.1 counts Crown Prince Abdullah from 1996. since = day he became crown prince; prime minister from 27 September 2022",
+   "sources": [
+    {
+     "for": "people, people_2031",
+     "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_TotalPopulationBySex.csv.gz",
+     "source": "UN World Population Prospects 2024, open table of all variants (Median PI, Lower and Upper 80 PI); the Data Portal gives the same",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "output_ppp, output_usd, growth",
+     "url": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH",
+     "source": "IMF World Economic Outlook, October 2026 (DataMapper: NGDP_RPCH, PPPGDP, NGDPD)",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "rule",
+     "url": "https://ourworldindata.org/grapher/political-regime?tab=table&time=2025&tableFilter=all",
+     "source": "V-Dem 2026, Regimes of the World, via Our World in Data",
+     "basis": "judged",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office",
+     "url": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office, since",
+     "url": "https://www.cidob.org/sites/default/files/2026-10/Dirigentes_02_10_26.pdf",
+     "source": "CIDOB, Dirigentes mundiales, 2 October 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "since, born",
+     "url": "https://en.wikipedia.org/wiki/Mohammed_bin_Salman",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election, can_stand",
+     "url": "https://en.wikipedia.org/wiki/Salman_of_Saudi_Arabia",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://en.wikipedia.org/wiki/List_of_next_general_elections",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "note, ends or announced",
+     "url": "https://www.rochester.edu/college/faculty/hgoemans/Archigos_4.1.pdf",
+     "source": "Archigos 4.1, case descriptions",
+     "basis": "reported",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "TWN",
+   "name": "Taiwan",
+   "people": 23.011,
+   "people_2031": {
+    "low": 21.914,
+    "middle": 22.477,
+    "high": 22.999
+   },
+   "output_ppp": 2406.687,
+   "output_usd": 1019.596,
+   "growth": {
+    "2016": 2.2,
+    "2017": 3.7,
+    "2018": 2.9,
+    "2019": 3.1,
+    "2020": 3.4,
+    "2021": 6.7,
+    "2022": 2.7,
+    "2023": 1.1,
+    "2024": 5.3,
+    "2025": 8.8,
+    "2026": 10.7,
+    "2027": 4.3,
+    "2031": 1.9
+   },
+   "rule": "liberal democracy",
+   "rule_year": 2025,
+   "democracy": true,
+   "leader": "Lai Ching-te",
+   "office": "President",
+   "since": "2024-05-20",
+   "born": 1959,
+   "came": "regular",
+   "before": 0,
+   "next_election": {
+    "day": "2028-01-15",
+    "what": "presidential election"
+   },
+   "can_stand": "yes",
+   "can_stand_why": "two terms allowed; this is the first",
+   "ends": null,
+   "announced": [],
+   "note": "next_election: expected in January 2028, but the election commission has not set the day; 15 January stands only in Wikipedia's list. By article 35 of the election act the vote must be over 30 days before the term ends on 19 May 2028. born: 1959 by his own office, 1958 by CIDOB",
+   "sources": [
+    {
+     "for": "people, people_2031",
+     "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_TotalPopulationBySex.csv.gz",
+     "source": "UN World Population Prospects 2024, open table of all variants (Median PI, Lower and Upper 80 PI); the Data Portal gives the same",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "output_ppp, output_usd, growth",
+     "url": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH",
+     "source": "IMF World Economic Outlook, October 2026 (DataMapper: NGDP_RPCH, PPPGDP, NGDPD)",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "rule",
+     "url": "https://ourworldindata.org/grapher/political-regime?tab=table&time=2025&tableFilter=all",
+     "source": "V-Dem 2026, Regimes of the World, via Our World in Data",
+     "basis": "judged",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office",
+     "url": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office, since",
+     "url": "https://www.cidob.org/sites/default/files/2026-10/Dirigentes_02_10_26.pdf",
+     "source": "CIDOB, Dirigentes mundiales, 2 October 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "since, born",
+     "url": "https://en.wikipedia.org/wiki/Lai_Ching-te",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election, can_stand",
+     "url": "https://en.wikipedia.org/wiki/2028_Taiwanese_presidential_election",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://en.wikipedia.org/wiki/List_of_next_general_elections",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "born",
+     "url": "https://english.president.gov.tw/Page/644",
+     "source": "Office of the President",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0020053",
+     "source": "Election act for president and vice president, article 35",
+     "basis": "reported",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "NLD",
+   "name": "Netherlands",
+   "people": 18.449,
+   "people_2031": {
+    "low": 18.404,
+    "middle": 18.814,
+    "high": 19.278
+   },
+   "output_ppp": 1599.125,
+   "output_usd": 1423.856,
+   "growth": {
+    "2016": 2.4,
+    "2017": 2.8,
+    "2018": 2.3,
+    "2019": 2.3,
+    "2020": -3.9,
+    "2021": 6.3,
+    "2022": 5.0,
+    "2023": -0.6,
+    "2024": 1.1,
+    "2025": 1.6,
+    "2026": 1.5,
+    "2027": 1.3,
+    "2031": 1.2
+   },
+   "rule": "liberal democracy",
+   "rule_year": 2025,
+   "democracy": true,
+   "leader": "Rob Jetten",
+   "office": "Prime Minister",
+   "since": "2026-02-23",
+   "born": 1987,
+   "came": "regular",
+   "before": 0,
+   "next_election": {
+    "day": "2030-05-15",
+    "what": "general election to the House of Representatives"
+   },
+   "can_stand": "yes",
+   "can_stand_why": "no term limit",
+   "ends": null,
+   "announced": [],
+   "note": "",
+   "sources": [
+    {
+     "for": "people, people_2031",
+     "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_TotalPopulationBySex.csv.gz",
+     "source": "UN World Population Prospects 2024, open table of all variants (Median PI, Lower and Upper 80 PI); the Data Portal gives the same",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "output_ppp, output_usd, growth",
+     "url": "https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH",
+     "source": "IMF World Economic Outlook, October 2026 (DataMapper: NGDP_RPCH, PPPGDP, NGDPD)",
+     "basis": "study",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "rule",
+     "url": "https://ourworldindata.org/grapher/political-regime?tab=table&time=2025&tableFilter=all",
+     "source": "V-Dem 2026, Regimes of the World, via Our World in Data",
+     "basis": "judged",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office",
+     "url": "https://en.wikipedia.org/wiki/List_of_current_heads_of_state_and_government",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "leader, office, since",
+     "url": "https://www.cidob.org/sites/default/files/2026-10/Dirigentes_02_10_26.pdf",
+     "source": "CIDOB, Dirigentes mundiales, 2 October 2026",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "since, born",
+     "url": "https://en.wikipedia.org/wiki/Rob_Jetten",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election, can_stand",
+     "url": "https://en.wikipedia.org/wiki/Next_Dutch_general_election",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://en.wikipedia.org/wiki/List_of_next_general_elections",
+     "basis": "reported",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "next_election",
+     "url": "https://www.kiesraad.nl/verkiezingen/tweede-kamer",
+     "source": "Electoral Council",
+     "basis": "reported",
+     "read": "2026-12-27"
+    }
+   ]
+  }
+ ],
+ "thin": [
+  "read a second time on 27 December 2026 by a helper who had not gathered it: all leaders and first days against CIDOB's list of 2 October 2026 and the log of changes of rulers.org up to 27 December, all days of elections and ends of terms, and people, output, growth and class of all 29 rows; most web pages were read through a small model's answer, not word by word",
+  "born was compared with a second page in all rows, mostly CIDOB's biographies; the pages differ for BGD (three different years) and TWN (two)",
+  "can_stand was read in the law itself only for COD, EGY, TZA, TUR and VNM (party charter); for the others it is Wikipedia, and 'no term limit found' means none was seen, not that the law was read",
+  "can_stand is the rule of today; a change of the constitution is under way or talked of in COD, TZA, EGY, ETH, BGD and KOR",
+  "several election days and end days are derived; not set by anybody yet: CHN, IDN, TWN, TZA, VNM; doubted by the election commission itself: COD",
+  "rule is V-Dem's class for 2025 and predates changes of 2026 (Ethiopia, Bangladesh, Iran); V-Dem counts Indonesia and Mexico (autocracies that could be democracies) and Nigeria (a democracy that could be an autocracy) to its grey zone, so `democracy` could as well be the other way there",
+  "Iran: Archigos counts the president, this table the Supreme Leader; see the note",
+  "Archigos was opened as version 4.1, which ends with 2015; version 5.0 (to 2025) is announced, but its files did not open",
+  "Ethiopia: only accounts of the amendment were read, not its text",
+  "IMF figures for 2025 and 2026 are partly estimates; six states are on business years, see units",
+  "UN 2031 bounds are from the 2024 revision; the next revision is due July 2027; middle, low and high of all 29 rows were compared with the UN's open table and agree"
+ ]
+}

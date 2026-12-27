@@ -1,0 +1,516 @@
+{
+ "growth": {
+  "plain": "stays-as-fast",
+  "won": "own-and-all",
+  "miss": {
+   "stays-as-fast": 0.02505,
+   "own-ten": 0.02525,
+   "pace-of-all": 0.02578,
+   "own-and-all": 0.02363,
+   "fade": 0.02403
+  },
+  "of_plain": {
+   "stays-as-fast": 1.0,
+   "own-ten": 1.008,
+   "pace-of-all": 1.029,
+   "own-and-all": 0.943,
+   "fade": 0.959
+  },
+  "since_1995": {
+   "stays-as-fast": 0.02409,
+   "own-ten": 0.02617,
+   "pace-of-all": 0.02667,
+   "own-and-all": 0.02435,
+   "fade": 0.02488
+  },
+  "rows": 3872,
+  "countries": 93,
+  "b": 0.398,
+  "held": 0.668,
+  "held_and_widened_by_wealth": {
+   "under 8,000": [
+    0.677,
+    1.5
+   ],
+   "8,000 to 20,000": [
+    0.599,
+    1.75
+   ],
+   "over 20,000": [
+    0.736,
+    1.0
+   ]
+  },
+  "unit": "share a year"
+ },
+ "regimes": {
+  "plain": "share",
+  "won": "by-class-and-age",
+  "miss": {
+   "share": 0.26334,
+   "by-class": 0.07912,
+   "by-class-and-age": 0.07618
+  },
+  "of_plain": {
+   "share": 1.0,
+   "by-class": 0.3,
+   "by-class-and-age": 0.289
+  },
+  "rows": 1895,
+  "shares": {
+   "by-class: 0": 0.044,
+   "by-class: 1": 0.112,
+   "by-class: 2": 0.873,
+   "by-class: 3": 0.997,
+   "by-class-and-age: (0, False)": 0.039,
+   "by-class-and-age: (0, True)": 0.264,
+   "by-class-and-age: (1, False)": 0.085,
+   "by-class-and-age: (1, True)": 0.383,
+   "by-class-and-age: (2, False)": 0.907,
+   "by-class-and-age: (2, True)": 0.832,
+   "by-class-and-age: (3, False)": 0.998,
+   "by-class-and-age: (3, True)": 0.983,
+   "share: 0": 0.356
+  }
+ },
+ "wars": {
+  "plain": "share",
+  "won": "share",
+  "miss": {
+   "share": 0.01417,
+   "by-size": 0.01424,
+   "by-past": 0.01404
+  },
+  "of_plain": {
+   "share": 1.0,
+   "by-size": 1.005,
+   "by-past": 0.99
+  },
+  "rows": 1998,
+  "wars_seen": 28,
+  "shares": {
+   "share: 0": 0.0215,
+   "by-size: True": 0.0813,
+   "by-past: False": 0.0146,
+   "by-size: False": 0.0178,
+   "by-past: True": 0.1117
+  },
+  "seen": {
+   "share: 0": [
+    53,
+    2510
+   ],
+   "by-size: True": [
+    12,
+    158
+   ],
+   "by-past: False": [
+    33,
+    2324
+   ],
+   "by-size: False": [
+    41,
+    2352
+   ],
+   "by-past: True": [
+    20,
+    186
+   ]
+  },
+  "largest": [
+   2,
+   140,
+   200,
+   220,
+   260,
+   365,
+   710,
+   740,
+   750,
+   850
+  ],
+  "largest_year": 2022
+ },
+ "ten": {
+  "1": {
+   "plain": "share",
+   "won": "walk",
+   "miss": {
+    "share": 0.19369,
+    "by-rank": 0.15657,
+    "walk": 0.1505
+   },
+   "of_plain": {
+    "share": 1.0,
+    "by-rank": 0.808,
+    "walk": 0.777
+   },
+   "rows": 190,
+   "years": 19,
+   "stayed_of_ten": 7.42,
+   "by_rank": [
+    0.966,
+    0.797,
+    0.513
+   ],
+   "sigma": 0.3,
+   "dense": 0.35,
+   "sigmas_used": [
+    [
+     0.25,
+     0.45
+    ],
+    [
+     0.3,
+     0.35
+    ],
+    [
+     0.3,
+     0.45
+    ]
+   ],
+   "walk_said_and_came": {
+    "0 to 0.4": [
+     10,
+     0.35,
+     0.6
+    ],
+    "0.4 to 0.6": [
+     57,
+     0.52,
+     0.51
+    ],
+    "0.6 to 0.8": [
+     41,
+     0.7,
+     0.63
+    ],
+    "0.8 to 1": [
+     82,
+     0.96,
+     0.98
+    ]
+   }
+  },
+  "5": {
+   "plain": "share",
+   "won": "walk",
+   "miss": {
+    "share": 0.26594,
+    "by-rank": 0.22735,
+    "walk": 0.18889
+   },
+   "of_plain": {
+    "share": 1.0,
+    "by-rank": 0.855,
+    "walk": 0.71
+   },
+   "rows": 150,
+   "years": 15,
+   "stayed_of_ten": 5.2,
+   "by_rank": [
+    0.787,
+    0.574,
+    0.274
+   ],
+   "sigma": 0.2,
+   "dense": 0.65,
+   "sigmas_used": [
+    [
+     0.15,
+     0.65
+    ],
+    [
+     0.2,
+     0.45
+    ],
+    [
+     0.2,
+     0.55
+    ],
+    [
+     0.2,
+     0.65
+    ],
+    [
+     0.25,
+     0.45
+    ],
+    [
+     0.25,
+     0.55
+    ]
+   ],
+   "walk_said_and_came": {
+    "0 to 0.4": [
+     56,
+     0.34,
+     0.32
+    ],
+    "0.4 to 0.6": [
+     39,
+     0.47,
+     0.36
+    ],
+    "0.6 to 0.8": [
+     23,
+     0.69,
+     0.74
+    ],
+    "0.8 to 1": [
+     32,
+     0.89,
+     0.91
+    ]
+   }
+  }
+ },
+ "chiefs": {
+  "1": {
+   "plain": "share",
+   "won": "share",
+   "miss": {
+    "share": 0.11641,
+    "by-years": 0.1162,
+    "by-age": 0.11412,
+    "by-both": 0.11481
+   },
+   "of_plain": {
+    "share": 1.0,
+    "by-years": 0.998,
+    "by-age": 0.98,
+    "by-both": 0.986
+   },
+   "rows": 1467,
+   "shares": {
+    "by-age: 0": [
+     0.899,
+     4446
+    ],
+    "by-age: 1": [
+     0.876,
+     2892
+    ],
+    "by-age: 2": [
+     0.79,
+     1743
+    ],
+    "by-age: None": [
+     0.865,
+     1654
+    ],
+    "by-years: 0": [
+     0.902,
+     3121
+    ],
+    "by-years: 1": [
+     0.857,
+     3231
+    ],
+    "by-years: 2": [
+     0.84,
+     2502
+    ],
+    "by-years: 3": [
+     0.879,
+     1881
+    ],
+    "share: 0": [
+     0.87,
+     10735
+    ]
+   }
+  },
+  "3": {
+   "plain": "share",
+   "won": "by-age",
+   "miss": {
+    "share": 0.24014,
+    "by-years": 0.23991,
+    "by-age": 0.23105,
+    "by-both": 0.2331
+   },
+   "of_plain": {
+    "share": 1.0,
+    "by-years": 0.999,
+    "by-age": 0.962,
+    "by-both": 0.971
+   },
+   "rows": 1467,
+   "shares": {
+    "by-age: 0": [
+     0.714,
+     4247
+    ],
+    "by-age: 1": [
+     0.643,
+     2695
+    ],
+    "by-age: 2": [
+     0.455,
+     1586
+    ],
+    "by-age: None": [
+     0.64,
+     1436
+    ],
+    "by-years: 0": [
+     0.683,
+     2888
+    ],
+    "by-years: 1": [
+     0.612,
+     2997
+    ],
+    "by-years: 2": [
+     0.606,
+     2306
+    ],
+    "by-years: 3": [
+     0.677,
+     1773
+    ],
+    "share: 0": [
+     0.643,
+     9964
+    ]
+   }
+  }
+ },
+ "richest": {
+  "1": {
+   "plain": "share",
+   "won": "by-rank",
+   "miss": {
+    "share": 0.18803,
+    "by-rank": 0.16135
+   },
+   "of_plain": {
+    "share": 1.0,
+    "by-rank": 0.858
+   },
+   "rows": 390,
+   "years": 39,
+   "share": 0.75,
+   "by_rank": [
+    0.966,
+    0.765,
+    0.57
+   ]
+  },
+  "5": {
+   "plain": "share",
+   "won": "by-rank",
+   "miss": {
+    "share": 0.2505,
+    "by-rank": 0.18442
+   },
+   "of_plain": {
+    "share": 1.0,
+    "by-rank": 0.736
+   },
+   "rows": 350,
+   "years": 35,
+   "share": 0.469,
+   "by_rank": [
+    0.86,
+    0.327,
+    0.282
+   ]
+  }
+ },
+ "white_house": {
+  "kept_of_seen": {
+   "one term": [
+    7,
+    10
+   ],
+   "two terms or more": [
+    2,
+    10
+   ]
+  },
+  "by_year": {
+   "1948": [
+    4,
+    true
+   ],
+   "1952": [
+    5,
+    false
+   ],
+   "1956": [
+    1,
+    true
+   ],
+   "1960": [
+    2,
+    false
+   ],
+   "1964": [
+    1,
+    true
+   ],
+   "1968": [
+    2,
+    false
+   ],
+   "1972": [
+    1,
+    true
+   ],
+   "1976": [
+    2,
+    false
+   ],
+   "1980": [
+    1,
+    false
+   ],
+   "1984": [
+    1,
+    true
+   ],
+   "1988": [
+    2,
+    true
+   ],
+   "1992": [
+    3,
+    false
+   ],
+   "1996": [
+    1,
+    true
+   ],
+   "2000": [
+    2,
+    false
+   ],
+   "2004": [
+    1,
+    true
+   ],
+   "2008": [
+    2,
+    false
+   ],
+   "2012": [
+    1,
+    true
+   ],
+   "2016": [
+    2,
+    false
+   ],
+   "2020": [
+    1,
+    false
+   ],
+   "2024": [
+    1,
+    false
+   ]
+  }
+ }
+}

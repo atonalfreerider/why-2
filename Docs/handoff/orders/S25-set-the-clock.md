@@ -15,7 +15,7 @@ Two new words at the end of the row under "What next": **Who stays** and **Old c
   - **share**: at most three groups by the class the best law uses (rich third and poor third; democracies and the rest; empires by age), said and came as whole plates of a hundred, and how many there were.
   - **miss**: for each distance the miss of at most four laws.
   - **What may not be passed on** (sources with "none stated" or NC in `scores.json`: sunspots, democracies, leaders, elections) goes in as own sums only: no single year, land or person.
-- `Tools/laws/today/export.py` writes `Assets/Resources/Data/laws/today.json` from the locked `forecasts-2026-12.json`: heads (name, land or firm, office, since, chance at each date, class and share of the class in words, ends of term), firms and states (now, then low, middle, high at each date, chance to be among the ten), and for each kind one sentence how such forecasts did in the past. Only from the locked file; the date of the lock goes in.
+- `Tools/laws/today/export.py` writes `Assets/Resources/Data/laws/today.json` from the locked `forecasts-2026-12.json`, only while the lock holds: `groups` (the three words, each with its own dates, from how many cases it is counted, how it did), `heads` (id, group, front, seat, name, office, since, size, `chance` for each date after today, `reader`: the word of the reading model for the same dates, `why`, `such`: one sentence for each date), `states` (people, growth, makes, voters, war) and `firms` (sales at two dates, what it keeps, place among the ten; ids are those of `companies.json`). All sentences are ready made.
 - A second reader takes ten cases and ten heads and works them out anew from the sources of the export.
 
 ## B · Old clocks
@@ -28,11 +28,11 @@ Two new words at the end of the row under "What next": **Who stays** and **Old c
 
 ## C · Who stays
 
-- **Heads** (sketch) from `Assets/Resources/Data/frontier/heads.json`, facet by facet: with a chance of 73 in 100, 73 of 100 facets sit in place; the others hang loose around it, drift outward and down, the smaller the farther. The same facets leave in the same order whenever one looks. No portraits: `man` or `woman` of the file, a cut of their own by a seed, nothing taken from a real face; names below are offices ("Leader of Brazil"), the person's name stands in the card.
+- **Heads** (sketch) from `Assets/Resources/Data/frontier/heads.json`, facet by facet: with a chance of 73 in 100, 73 of 100 facets sit in place; the others hang loose around it, drift outward and down, the smaller the farther. The same facets leave in the same order whenever one looks. **No portraits and no sex**: one neutral head for all, the middle between `man` and `woman` of the file point by point (all heads there have the same net), each cut a little differently by a seed from its `id`. The count knows the seat, not the person, and the picture must not say more than the count. Names below are offices (`seat`: "Leader of Brazil"), the person's name stands in the card.
 - Three words above the row: **Leaders of states** (steel; the 14 largest states in front, the others in a dim row behind), **Chiefs of large firms** (blue), **The richest** (gold; still among the ten?).
-- Time bar: today, end of 2027, of 2028, of 2030. Moving it lets the facets go or return. Order: by chance at the last date, most solid first; it does not change while one moves the bar.
+- Time bar: the `dates` of the group (states: today, end of 2027, of 2028, of 2030; firms: today, end of 2027, of 2029; the richest: today, spring 2027, spring 2031). Moving it lets the facets go or return. Order: by chance at the last date, most solid first; it does not change while one moves the bar.
 - Sentence under the title: *A head is as solid as its chance.* Then from how many cases it is counted, and "Locked on 27 December 2026. The date will tell."
-- **Card** of a head: name, office, since when; the four chances; the class ("Voted out if the voters wish it. Has governed for two years. No vote before 2029."); what became of such cases ("Of 100 such, 29 were still there."); what is not known to the count (age, illness, scandals: "This is not about the person.").
+- **Card** of a head: name, office, since when; the four chances; the class ("Voted out if the voters wish it. Has governed for two years. No vote before 2029."); what became of such cases ("Of 100 such, 29 were still there."); what is not known to the count (`never`); and, small, the word of the reading model beside it ("A reading model that knows the names says 62") with `readerIs` behind it.
 
 ## D · A firm's and a state's coming years
 

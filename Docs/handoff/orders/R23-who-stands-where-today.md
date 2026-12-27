@@ -54,4 +54,16 @@ Every field has a source and the day it was read (`sources` in the row, short). 
 
 ## Answer
 
-*(filled in when the work is done)*
+*27 December 2026. Three helpers gathered, four others read a second time, and the owner's model set the UN's table beside all 29 states: they agree.*
+
+**Made:** [states.json](../../../Tools/laws/today/states.json) (29 states), [firms.json](../../../Tools/laws/today/firms.json) (44 firms), [lists.json](../../../Tools/laws/today/lists.json) (31 lists of the ten most valuable firms, 40 of the ten richest, 40 elections), the last four quarters of every firm ([quarters-by-hand.json](../../../Tools/laws/today/data/quarters-by-hand.json) where no open filing exists), and three small programs that look for gaps (`check_states.py`, `check_firms.py`, `check_lists.py`).
+
+**What the second readers found:**
+
+- *States:* eleven rows mended, most of them days of elections that an encyclopaedia had guessed (Egypt, Congo, Turkey, Russia, Vietnam). Each leader and first day was set beside a second list; no change of 2026 was missed.
+- *Firms:* the first helper's yearly figures came from a data house that sorts profits its own way. They are now the lines the firms print themselves. Ten starting values moved, the most at ICBC and Roche.
+- *Lists:* BHP never stood fourth in 2012: both halves of the firm had been counted at the dearer price. In six of the twenty year ends a giant was missing (Google, Facebook, PetroChina), because the table counts only listed classes of shares. The ten richest of 1988 and 1989 had only five names each.
+
+**What is weak:** first days and birth years rest mostly on encyclopaedias and one yearbook of leaders. SpaceX, OpenAI and ByteDance print little; part of their numbers are estimates by the press. Aramco's operating profit is worked back, not read. The richest of 1988, 1989 and 1992 to 1995 rest on one table each. Vietnam's rule on further terms is unclear.
+
+**What was made of it:** 522 forecasts, locked the same day: [Tools/laws/today](../../../Tools/laws/today/README.md).

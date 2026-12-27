@@ -50,7 +50,7 @@ namespace Why.Frontier
         /// <summary>The same for all while one has not yet looked ahead.</summary>
         internal static readonly string Today = Say("Today every plate is there.", "How sure is it in ten years?");
 
-        internal static string Say(string plain, string bright) => $"{plain}\n<b><color=#FFFFFF>{bright}</color></b>";
+        internal static string Say(string plain, string bright) => $"{plain}\n<b><cspace=-0.04em><color=#FFFFFF>{bright}</color></cspace></b>";
 
         /// <summary>Looks whether there is anything new to say.</summary>
         internal static void Tick()

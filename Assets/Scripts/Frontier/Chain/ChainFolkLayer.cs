@@ -26,7 +26,7 @@ namespace Why.Frontier
         const int Bodies = (int)RenderQueue.Transparent - 71;
 
         /// <summary>What is said while they stand in front: the line of the question itself, which else waits until something was picked.</summary>
-        const string Line = "Somebody does every piece of this work.\n<b><color=#FFFFFF>Where would you stand?</color></b>";
+        const string Line = "Somebody does every piece of this work.\n<b><cspace=-0.04em><color=#FFFFFF>Where would you stand?</color></cspace></b>";
 
         /// <summary>Somebody asked who does the work: at the first glance, which has the same question, the tree is there as a whole.</summary>
         public static bool Asked { get; private set; }

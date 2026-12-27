@@ -317,7 +317,7 @@ namespace Why.Frontier
             saidFor = years;
             if (top.Count == 0) Gather();
             if (years == 0 || top.Count == 0) return said = ChainFateWords.Today;
-            return said = $"<b><color=#FFFFFF>\u2248 {ChainFate.OneIn(Gone(top, years))} of the firms at the top are gone or bought {ChainFate.In(years)}.</color></b>" +
+            return said = $"<b><cspace=-0.04em><color=#FFFFFF>\u2248 {ChainFate.OneIn(Gone(top, years))} of the firms at the top are gone or bought {ChainFate.In(years)}.</color></cspace></b>" +
                           (feed.Count == 0 ? "" : $"\nOf those that feed them \u2248 {ChainFate.OneIn(Gone(feed, years))}.");
         }
 

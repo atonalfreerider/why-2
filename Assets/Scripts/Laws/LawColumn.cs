@@ -275,6 +275,8 @@ namespace Why.Laws
                 // without the present's words to mind, the column is what it is
                 if (!present && i > 0) break;
                 if (portrait) wide = Mathf.Min(Wide, screen.x - 16);
+                // beside the year's strands, which begin close by
+                else if (next && columns == 1) wide = Wide - 6;
                 Vector2 size = Fill(most, columns, wide, tight);
                 for (int side = 0; side < 2 && !found; side++)
                 {

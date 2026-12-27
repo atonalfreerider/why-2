@@ -1,0 +1,53 @@
+# The book of laws
+
+*Track 1, 27 December 2026. 249 equations, from what was fixed before time began to the machines of this year, each with a function that runs, one number it says and the number that somebody measured.*
+
+```bash
+python3 Tools/laws/check.py                 # works every check out anew (about six seconds)
+python3 Tools/laws/check.py planets --all   # one era, law by law
+```
+
+| Era | Laws | Tested and held (law, rule) | Weaker | Middle miss in 100 |
+| --- | ---: | ---: | --- | ---: |
+| Before time: the space of equations | 18 | 13 | 2 + 1 untried + 2 fell | 0 |
+| The first minutes: why atoms hold | 14 | 13 | 0 + 1 fell | 2 |
+| Space grows | 9 | 6 | 2 + 1 untried | 3 |
+| Galaxies gather | 10 | 7 | 3 | 56 |
+| Stars live and die | 13 | 11 | 2 | 18 |
+| A sun, planets, an Earth | 18 | 11 | 6 + 1 fell | 7 |
+| Chemistry that keeps a memory | | | | *waits, see below* |
+| Cells | 13 | 9 | 4 | 8 |
+| Genes, sex and selection | 17 | 9 | 7 + 1 untried | 19 |
+| Many cells, one body | 10 | 5 | 5 | 14 |
+| Eater and eaten | 13 | 9 | 4 | 22 |
+| Nerves, eyes, brains | 16 | 10 | 6 | 21 |
+| Kin, queens and drones | 12 | 7 | 4 + 1 fell | 14 |
+| Tribes and tempers | 16 | 4 | 10 + 1 untried + 1 fell | 32 |
+| Farms, cities, states | 15 | 5 | 9 + 1 fell | 27 |
+| Trade and markets | 23 | 13 | 9 + 1 fell | 15 |
+| People, firms and states today | 19 | 10 | 8 + 1 fell | 15 |
+| Machines that think | 13 | 5 | 7 + 1 fell | 76 |
+
+**The middle miss** is taken over the numbers a law was *not* fitted to: half the checks of that era missed by less. Over all of matter it is **3 in 100**, over all of life **20**, over all of mind **28**; within a tenth of the truth came 65, 37 and 30 of 100. The checks were picked by the people who wrote the entries, one for each law, so this
+is a picture of the book and no measurement of nature.
+
+**What a grade means:** *law* tested to the last digit and never seen to fail where it applies (27) · *rule* holds on the whole, with a known miss, also on cases it was not made from (120) · *model* explains what was seen, its forecasts are mixed or untried (88) · *conjecture* nobody could test it (4) · *fell* tested and failed, kept because the failure teaches something (10).
+
+**Fell:** Why anything is left at all; A proton as a tiny black hole; The lithium that is not there; Kelvin's age of the Earth; A brain for about 150 friends; Alpha, beta, gamma, delta; The day numbers were to be endless; Worth of a network; How often coups are tried; More computing for the same power.
+
+**Fifteen forms.** Nearly every equation here is one of fifteen kinds, listed in [plan.py](plan.py) (`FORMS`): something is kept, pulled back, grows, meets a wall, spreads, is chased, chosen, played, linked, told apart, or left to luck. The kinds are there from the beginning; what changes is what they rule.
+
+**What lies where**
+
+| | |
+| --- | --- |
+| [plan.py](plan.py) | the fifteen forms, the eighteen eras, the ids |
+| `eras/<era>.json`, `eras/<era>.py` | the words and sources; the functions |
+| [check.py](check.py), [results.json](results.json) | works everything out anew; what came out last |
+| [CHECKS.md](CHECKS.md) | what a second reader changed in each era, and what nobody could verify |
+| [clock/](clock/PLAN.md) | the clock set back 41 times: which law would have foretold what came? |
+| [reads/](reads/PLAN.md) | does a model that reads know more than the numbers? |
+
+**Not in the book yet:** chemistry: a safeguard stopped the helper that wrote this era on 27 December 2026; whether and how it comes in is for the owner to say.
+
+The order it was written from: [R20](../../Docs/handoff/orders/R20-the-book-of-laws.md).

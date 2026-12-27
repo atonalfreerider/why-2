@@ -1,0 +1,1333 @@
+{"era": "first-minutes", "left_out": {}, "laws": [
+ {
+ "id": "coulomb",
+ "name": "How charges push and pull",
+ "title": "Coulomb's law",
+ "who": "Coulomb 1785; Cavendish before him",
+ "forms": [
+  "pull"
+ ],
+ "grade": "law",
+ "why_grade": "The power of the distance is 2 to within a few parts in ten thousand million million (1971), and it gives hydrogen's binding to 1 part in 90,000; what is left is relativity and the electron's own field.",
+ "tex": "F = \\frac{q_1 q_2}{4\\pi\\epsilon_0 r^2}",
+ "line": "F = q₁ q₂ / (4π ε₀ r²)",
+ "says": "Like charges push apart, unlike ones pull, and twice as far away means a quarter as strong.",
+ "symbols": [
+  [
+   "F",
+   "push between them (a pull if negative)",
+   "N"
+  ],
+  [
+   "q_1",
+   "first charge",
+   "C"
+  ],
+  [
+   "q_2",
+   "second charge",
+   "C"
+  ],
+  [
+   "r",
+   "distance between them",
+   "m"
+  ],
+  [
+   "π",
+   "the circle number",
+   "1"
+  ],
+  [
+   "ϵ_0",
+   "constant of the electric field",
+   "F/m"
+  ]
+ ],
+ "starts": {
+  "after_bang_years": 3e-19
+ },
+ "still": true,
+ "foretells": "The force between charges at rest and, with quantum theory, the colours of atoms, the shape of molecules and why solid things do not fall through each other.",
+ "sees": {
+  "how_far": "for ever",
+  "what_ends_it": "nothing seen so far; for many moving charges the difficulty is the working out, not the law"
+ },
+ "holds": "Charges at rest, from far below the size of an atom to any distance tried.",
+ "breaks": "Moving charges also make magnetism and light; closer than about 10⁻¹³ m empty space itself changes the strength a little.",
+ "needs": [
+  "noether",
+  "dirac-qed"
+ ],
+ "hands_on": [
+  "atom-size",
+  "nuclear-binding",
+  "recombination",
+  "gamow-tunnel"
+ ],
+ "check": {
+  "question": "By how much does the power of the distance differ from 2, in units of 10⁻¹⁶?",
+  "measured": 2.7,
+  "error": 3.1,
+  "unit": "1e-16",
+  "basis": "reported",
+  "fitted": false,
+  "source": "Williams, Faller and Hill 1971, as quoted in arXiv:hep-th/0309108",
+  "url": "https://arxiv.org/pdf/hep-th/0309108",
+  "read": "2026-12-27",
+  "note": "The law says 0. The 1971 paper itself was not opened; the value is read from a later paper that quotes it. The test was made at a distance of centimetres. The binding of hydrogen named above is a weaker test: the electron's mass in kg is itself worked out from hydrogen's lines. A re-analysis of 1986 (Fulcher) is said to make the bound tighter and was not opened."
+ },
+ "sources": [
+  {
+   "what": "the law",
+   "source": "Coulomb, Mémoires de l'Académie Royale des Sciences, 1785",
+   "url": ""
+  },
+  {
+   "what": "the test of the exponent",
+   "source": "hep-th/0309108, quoting Williams, Faller and Hill, Phys. Rev. Lett. 26, 721 (1971)",
+   "url": "https://arxiv.org/pdf/hep-th/0309108"
+  },
+  {
+   "what": "review naming it the landmark test",
+   "source": "Goldhaber and Nieto, Photon and graviton mass limits, arXiv:0809.1003",
+   "url": "https://arxiv.org/pdf/0809.1003"
+  },
+  {
+   "what": "hydrogen's measured binding, 13.598434599702 eV",
+   "source": "NIST Atomic Spectra Database, ionisation energies",
+   "url": "https://physics.nist.gov/cgi-bin/ASD/ie.pl?spectra=H-He&units=1&format=0&order=0&at_num_out=on&sp_name_out=on&e_out=0&unc_out=on&biblio=on&submit=Retrieve+Data"
+  }
+ ]
+},
+ {
+ "id": "strong-coupling",
+ "name": "The strong force weakens up close",
+ "title": "The running of the strong coupling (asymptotic freedom)",
+ "who": "Gross and Wilczek; Politzer, 1973",
+ "forms": [
+  "scaling"
+ ],
+ "grade": "law",
+ "why_grade": "Carried from the tau lepton up to the Z particle, a factor of 51 in energy, it lands within 1 part in 200 of a separate measurement there. Both numbers are only good to about 1 in 100, so no finer test is possible yet.",
+ "tex": "\\alpha_s(Q^2) \\approx \\frac{12\\pi}{(33 - 2 n_f) \\ln (Q^2/\\Lambda^2)}",
+ "line": "αs(Q²) ≈ 12π / ((33 − 2n) ln(Q²/Λ²))",
+ "says": "The force between quarks grows weaker the harder they hit each other, and stronger as they move apart.",
+ "symbols": [
+  [
+   "α_s",
+   "strength of the strong force",
+   "1"
+  ],
+  [
+   "Q",
+   "energy of the collision",
+   "GeV"
+  ],
+  [
+   "n_f",
+   "number of kinds of quark light enough to appear",
+   "1"
+  ],
+  [
+   "Λ",
+   "energy where the force grows too strong for this formula",
+   "GeV"
+  ],
+  [
+   "π",
+   "the circle number",
+   "1"
+  ]
+ ],
+ "starts": {
+  "after_bang_years": 3e-19
+ },
+ "still": true,
+ "foretells": "The strength of the strong force at an energy no machine has yet reached, and so how often new collisions will make jets of particles.",
+ "sees": {
+  "how_far": "for ever; upwards in energy to where new kinds of particle would change the count",
+  "what_ends_it": "a limit out of sight: unknown heavy particles would bend the curve"
+ },
+ "holds": "Energies above about 1 GeV, up to the several thousand reached at CERN.",
+ "breaks": "Below about 1 GeV the force is too strong for the series that gives the formula; there one must compute on a lattice.",
+ "needs": [
+  "standard-model"
+ ],
+ "hands_on": [
+  "confinement"
+ ],
+ "check": {
+  "question": "How strong is the strong force at the energy of the Z particle, carried there from the tau lepton?",
+  "measured": 0.1183,
+  "error": 0.0009,
+  "unit": "(a pure number)",
+  "basis": "study",
+  "fitted": false,
+  "source": "ATLAS, from the recoil of Z bosons at 8 TeV (arXiv:2309.12986)",
+  "url": "https://arxiv.org/abs/2309.12986",
+  "read": "2026-12-27",
+  "note": "Input: 0.320 ± 0.012 at the tau mass, given for 3 kinds of quark (fixed-order fit, arXiv:1605.06830); its error alone moves the forecast by 0.0015. The mean of two methods in the same paper, 0.328 ± 0.013, would give 0.1198; the Particle Data Group now uses fixed-order fits only. The function uses the four-loop running, which is longer than the one-loop formula shown."
+ },
+ "sources": [
+  {
+   "what": "the law",
+   "source": "Gross and Wilczek, Phys. Rev. Lett. 30, 1343; Politzer, Phys. Rev. Lett. 30, 1346 (1973)",
+   "url": ""
+  },
+  {
+   "what": "value at the tau mass",
+   "source": "Pich and Rodriguez-Sanchez 2016",
+   "url": "https://arxiv.org/pdf/1605.06830"
+  },
+  {
+   "what": "measured value at the Z",
+   "source": "ATLAS 2023",
+   "url": "https://arxiv.org/abs/2309.12986"
+  },
+  {
+   "what": "world average 0.1180 ± 0.0009",
+   "source": "Particle Data Group 2026, Quantum Chromodynamics",
+   "url": "https://pdg.lbl.gov/2026/reviews/rpp2026-rev-qcd.pdf"
+  }
+ ]
+},
+ {
+ "id": "confinement",
+ "name": "Why a quark is never alone",
+ "title": "The Cornell potential: confinement of quarks",
+ "who": "Eichten and others 1975-1980; Wilson 1974",
+ "forms": [
+  "pull"
+ ],
+ "grade": "rule",
+ "why_grade": "Set on charm quarks, it foretells the first step of bottom quarks within 5 in 100, and no free quark has ever been seen. But it is a simple stand-in: it misses by 29 MeV, and nobody has proved confinement from the theory.",
+ "tex": "V(r) = -\\frac{4}{3}\\frac{\\alpha_s \\hbar c}{r} + \\sigma r",
+ "line": "V(r) = −(4/3) αs ħc / r + σ r",
+ "says": "Pull two quarks apart and the energy between them keeps rising, until it makes a new pair instead.",
+ "symbols": [
+  [
+   "V",
+   "energy of the pair",
+   "J"
+  ],
+  [
+   "r",
+   "distance between the quarks",
+   "m"
+  ],
+  [
+   "α_s",
+   "strength of the strong force",
+   "1"
+  ],
+  [
+   "ℏ",
+   "quantum of action",
+   "J s"
+  ],
+  [
+   "c",
+   "speed of light",
+   "m/s"
+  ],
+  [
+   "σ",
+   "tension of the string of glue",
+   "N"
+  ]
+ ],
+ "starts": {
+  "after_bang_years": 3.2e-13
+ },
+ "still": true,
+ "foretells": "Where the levels of a heavy quark and its antiquark will lie before they are found, and that hitting a proton harder gives a spray of new particles, never one bare quark.",
+ "sees": {
+  "how_far": "for ever",
+  "what_ends_it": "not enough known: the string breaks into new pairs, which this simple curve leaves out"
+ },
+ "holds": "Heavy quarks (charm, bottom) below the energy at which the pair can break into two new particles.",
+ "breaks": "Light quarks move nearly as fast as light; above the breaking point the levels shift; and in very hot matter, as in the first 10 millionths of a second, quarks roam free.",
+ "needs": [
+  "strong-coupling",
+  "quantum-wave"
+ ],
+ "hands_on": [
+  "residual-strong-force"
+ ],
+ "check": {
+  "question": "How much energy lies between the lowest and the next level of a bottom quark and antiquark?",
+  "measured": 562.81,
+  "error": 0.11,
+  "unit": "MeV",
+  "basis": "measured",
+  "fitted": false,
+  "source": "Particle Data Group 2025, Υ(2S), m(2S) − m(1S)",
+  "url": "https://pdg.lbl.gov/2025/listings/rpp2025-list-upsilon-2S.pdf",
+  "read": "2026-12-27",
+  "note": "The strength and the string tension were fitted to charm; the bottom mass 5.18 GeV to the bottom family's position, not to this step. The same function gives 591 MeV for charm too: this potential makes the step nearly the same for both, so the test is chiefly of that sameness. Parameters as printed by Eichten and Quigg 1995."
+ },
+ "sources": [
+  {
+   "what": "the potential and its numbers",
+   "source": "Eichten and Quigg, Quarkonium wave functions at the origin (1995), crediting Eichten and others",
+   "url": "https://arxiv.org/pdf/hep-ph/9503356"
+  },
+  {
+   "what": "measured step",
+   "source": "Particle Data Group 2025",
+   "url": "https://pdg.lbl.gov/2025/listings/rpp2025-list-upsilon-2S.pdf"
+  },
+  {
+   "what": "the idea of confinement on a lattice",
+   "source": "Wilson, Phys. Rev. D 10, 2445 (1974)",
+   "url": ""
+  }
+ ]
+},
+ {
+ "id": "mass-from-energy",
+ "name": "Mass is energy held together",
+ "title": "Mass-energy equivalence",
+ "who": "Einstein 1905",
+ "forms": [
+  "symmetry"
+ ],
+ "grade": "law",
+ "why_grade": "Tested directly to 4 parts in ten million (2005). The quarks in a proton weigh about 9 of its 938 MeV; computer calculations from the strong force give the rest and agree with the measured mass.",
+ "tex": "m = \\frac{E}{c^2}",
+ "line": "m = E / c²",
+ "says": "Energy shut inside a thing weighs: nearly all your weight is the motion of quarks and glue, not their own.",
+ "symbols": [
+  [
+   "m",
+   "mass of the thing at rest",
+   "kg"
+  ],
+  [
+   "E",
+   "energy held inside it",
+   "J"
+  ],
+  [
+   "c",
+   "speed of light",
+   "m/s"
+  ]
+ ],
+ "starts": {
+  "after_bang_years": 3.2e-13
+ },
+ "still": true,
+ "foretells": "How much energy a nuclear reaction will set free, from weighing what goes in and what comes out.",
+ "sees": {
+  "how_far": "for ever",
+  "what_ends_it": "nothing seen"
+ },
+ "holds": "Anything at rest as a whole, from an electron to a star.",
+ "breaks": "No known limit. For a thing in motion the full rule is E² = (mc²)² + (pc)².",
+ "needs": [
+  "light-cone",
+  "noether"
+ ],
+ "hands_on": [
+  "nuclear-binding",
+  "fusion-energy",
+  "schwarzschild"
+ ],
+ "check": {
+  "question": "Mass lost times c², divided by the energy of the gamma ray given off in catching a neutron?",
+  "measured": 1.00000014,
+  "error": 4.4e-07,
+  "unit": "ratio",
+  "basis": "study",
+  "fitted": false,
+  "source": "Rainville and others, A direct test of E = mc², Nature 438, 1096 (2005), abstract",
+  "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:16371997%20AND%20SRC:MED&resultType=core&format=json",
+  "read": "2026-12-27",
+  "note": "The abstract gives 1 − Δmc²/E = (−1.4 ± 4.4) × 10⁻⁷, combined for silicon and sulphur. The law says the ratio is exactly 1."
+ },
+ "sources": [
+  {
+   "what": "the law",
+   "source": "Einstein, Annalen der Physik 18, 639 (1905)",
+   "url": ""
+  },
+  {
+   "what": "the direct test",
+   "source": "Rainville and others 2005 (abstract at Europe PMC)",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:16371997%20AND%20SRC:MED&resultType=core&format=json"
+  },
+  {
+   "what": "quark masses: up 2.16, down 4.70 MeV",
+   "source": "Particle Data Group 2025, quark summary table",
+   "url": "https://pdg.lbl.gov/2025/tables/rpp2025-sum-quarks.pdf"
+  },
+  {
+   "what": "proton mass worked out on a lattice",
+   "source": "Dürr and others (BMW), Science 322, 1224 (2008)",
+   "url": "https://arxiv.org/abs/0906.3599"
+  }
+ ]
+},
+ {
+ "id": "residual-strong-force",
+ "name": "How far the nuclear glue reaches",
+ "title": "Yukawa's law: force carried by the pion",
+ "who": "Yukawa 1935",
+ "forms": [
+  "pull"
+ ],
+ "grade": "rule",
+ "why_grade": "Yukawa foretold a new particle from the reach of the force, and the pion was found in 1947. The reach read from proton collisions gives its mass within 1 in 200. Closer than about 1.5 fm the simple law fails.",
+ "tex": "V(r) = -g^2 \\frac{e^{-r/R}}{r}, \\quad R = \\frac{\\hbar}{m_\\pi c}",
+ "line": "V = −g² e^(−r/R) / r,  R = ħ / (m c)",
+ "says": "Protons and neutrons hold each other only when they nearly touch; a little further apart the pull is gone.",
+ "symbols": [
+  [
+   "V",
+   "energy of the pull",
+   "J"
+  ],
+  [
+   "g",
+   "strength of the coupling",
+   "(J m)^(1/2)"
+  ],
+  [
+   "r",
+   "distance between the two",
+   "m"
+  ],
+  [
+   "e",
+   "the number 2.718",
+   "1"
+  ],
+  [
+   "R",
+   "reach of the force",
+   "m"
+  ],
+  [
+   "ℏ",
+   "quantum of action",
+   "J s"
+  ],
+  [
+   "m_π",
+   "mass of the pion",
+   "kg"
+  ],
+  [
+   "c",
+   "speed of light",
+   "m/s"
+  ]
+ ],
+ "starts": {
+  "after_bang_years": 3.2e-13
+ },
+ "still": true,
+ "foretells": "Why nuclei hold: at 2 fm two protons push with only 0.7 MeV, far less than neighbours pull; and why none grows without limit: the pull is short, the push reaches right across.",
+ "sees": {
+  "how_far": "for ever",
+  "what_ends_it": "a break: at short range other particles and the quarks themselves take over"
+ },
+ "holds": "The outer part of the force, beyond about 1.5 fm (1 fm is 10⁻¹⁵ m).",
+ "breaks": "At short range the force turns into a hard push; there the exchange of one pion says little. The pull also depends on how the spins point, which this short form leaves out.",
+ "needs": [
+  "confinement",
+  "uncertainty"
+ ],
+ "hands_on": [
+  "nuclear-binding"
+ ],
+ "check": {
+  "question": "What mass of carrier does the reach of the force between two protons point to?",
+  "measured": 135.6,
+  "error": 1.0,
+  "unit": "MeV",
+  "basis": "study",
+  "fitted": false,
+  "source": "Rentmeester, Timmermans, Friar and de Swart, (nucl-th/9901054), quoting the earlier Nijmegen analysis of proton scattering",
+  "url": "https://ar5iv.labs.arxiv.org/html/nucl-th/9901054",
+  "read": "2026-12-27",
+  "note": "The law says: the mass of the neutral pion, 134.977 MeV, found in its own decays. The analysis let the mass in the force be free and fitted it to the scattering data; the charged pion came out at 139.6 ± 1.3. The earlier analysis itself was not opened."
+ },
+ "sources": [
+  {
+   "what": "the law",
+   "source": "Yukawa, Proc. Phys.-Math. Soc. Japan 17, 48 (1935)",
+   "url": ""
+  },
+  {
+   "what": "pion mass read from scattering",
+   "source": "Rentmeester and others 1999",
+   "url": "https://ar5iv.labs.arxiv.org/html/nucl-th/9901054"
+  }
+ ]
+},
+ {
+ "id": "nuclear-binding",
+ "name": "What holds a nucleus, and when not",
+ "title": "The liquid-drop mass formula",
+ "who": "Weizsäcker 1935; Bethe and Bacher 1936",
+ "forms": [
+  "balance",
+  "scaling"
+ ],
+ "grade": "rule",
+ "why_grade": "Fitted to nuclei known by 1969, it gives the decay of element 118, made after 2000, within 2 in 100. But total binding is off by up to 15 MeV (uranium), and other printed fits do worse on element 118, so part of this is luck.",
+ "tex": "B = a_V A - a_S A^{2/3} - a_C \\frac{Z(Z-1)}{A^{1/3}} - a_A \\frac{(N-Z)^2}{A} + \\delta",
+ "line": "B = aV A − aS A^⅔ − aC Z(Z−1)/A^⅓ − aA (N−Z)²/A + δ",
+ "says": "A nucleus is like a drop: neighbours hold it, the surface and the protons' push weaken it.",
+ "symbols": [
+  [
+   "B",
+   "energy that holds the nucleus together",
+   "MeV"
+  ],
+  [
+   "A",
+   "number of protons and neutrons",
+   "1"
+  ],
+  [
+   "Z",
+   "number of protons",
+   "1"
+  ],
+  [
+   "N",
+   "number of neutrons",
+   "1"
+  ],
+  [
+   "a_V",
+   "gain per particle",
+   "MeV"
+  ],
+  [
+   "a_S",
+   "loss at the surface",
+   "MeV"
+  ],
+  [
+   "a_C",
+   "loss from the protons' push",
+   "MeV"
+  ],
+  [
+   "a_A",
+   "loss when protons and neutrons are unequal",
+   "MeV"
+  ],
+  [
+   "δ",
+   "small gain for pairs",
+   "MeV"
+  ]
+ ],
+ "starts": {
+  "after_bang_years": 5.7e-06
+ },
+ "still": true,
+ "foretells": "Which nuclei hold, how they decay, how much energy splitting or joining gives, and that iron and nickel are the most tightly bound.",
+ "sees": {
+  "how_far": "for ever for the energy; a single decay can only be given as a chance",
+  "what_ends_it": "not enough known: the shells inside the nucleus, which the drop leaves out, decide the edge of the chart"
+ },
+ "holds": "Middle and heavy nuclei, roughly from 20 particles upwards.",
+ "breaks": "Very light nuclei; full shells; and the heaviest elements, which live only thanks to shell effects the drop does not have.",
+ "needs": [
+  "residual-strong-force",
+  "coulomb",
+  "mass-from-energy"
+ ],
+ "hands_on": [
+  "fusion-energy",
+  "hoyle-state",
+  "radioactive-clock"
+ ],
+ "check": {
+  "question": "How much energy does oganesson-294, element 118, set free when it throws out a helium nucleus?",
+  "measured": 11.8,
+  "error": 0.06,
+  "unit": "MeV",
+  "basis": "study",
+  "fitted": false,
+  "source": "Table of measured values in Poenaru and Gherghescu 2017 (arXiv:1706.04068)",
+  "url": "https://arxiv.org/pdf/1706.04068",
+  "read": "2026-12-27",
+  "note": "Coefficients 15.76, 17.81, 0.711, 23.702, 34 (Alonso and Finn 1969), printed decades before element 118 was made. Other printed fits give 12.0 (Rohlf 1994) and 10.4 (Evans 1955). The error is from the measured particle energy 11.65 ± 0.06."
+ },
+ "sources": [
+  {
+   "what": "the formula and printed coefficient sets",
+   "source": "Semi-empirical mass formula, table of fits",
+   "url": "https://en.wikipedia.org/wiki/Semi-empirical_mass_formula"
+  },
+  {
+   "what": "measured decay energy of element 118",
+   "source": "Poenaru and Gherghescu 2017",
+   "url": "https://arxiv.org/pdf/1706.04068"
+  },
+  {
+   "what": "atomic masses for the measured points of the curve",
+   "source": "NIST Atomic Weights and Isotopic Compositions",
+   "url": "https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=&ascii=ascii2&isotype=some"
+  },
+  {
+   "what": "the idea",
+   "source": "Weizsäcker, Z. Physik 96, 431 (1935)",
+   "url": ""
+  }
+ ]
+},
+ {
+ "id": "atom-size",
+ "name": "Why electrons do not fall in",
+ "title": "The size of an atom: uncertainty against attraction",
+ "who": "Bohr 1913; Heisenberg 1927; Pauli 1925",
+ "forms": [
+  "least",
+  "balance"
+ ],
+ "grade": "rule",
+ "why_grade": "The full quantum theory of one and two electrons agrees with experiment to many digits. The short balance used here is near exact only for hydrogen and gives helium's binding 2 in 100 too low, because the two electrons avoid each other.",
+ "tex": "a_0 = \\frac{4\\pi\\epsilon_0 \\hbar^2}{m_e e^2}",
+ "line": "a₀ = 4π ε₀ ħ² / (mₑ e²)",
+ "says": "Squeezing an electron into a small space costs more energy than it gains there, so atoms keep their size.",
+ "symbols": [
+  [
+   "a_0",
+   "size of the hydrogen atom",
+   "m"
+  ],
+  [
+   "π",
+   "the circle number",
+   "1"
+  ],
+  [
+   "ϵ_0",
+   "constant of the electric field",
+   "F/m"
+  ],
+  [
+   "ℏ",
+   "quantum of action",
+   "J s"
+  ],
+  [
+   "m_e",
+   "mass of the electron",
+   "kg"
+  ],
+  [
+   "e",
+   "charge of the electron",
+   "C"
+  ]
+ ],
+ "starts": {
+  "after_bang_years": 380000.0
+ },
+ "still": true,
+ "foretells": "How big atoms are, how much energy it takes to strip them, and with Pauli's rule why a table does not shrink into a speck.",
+ "sees": {
+  "how_far": "for ever",
+  "what_ends_it": "nothing for a lone atom; inside dead stars gravity can overcome it"
+ },
+ "holds": "Ordinary atoms; with other numbers put in, also exotic ones, such as an electron bound to its own antiparticle.",
+ "breaks": "Heavy atoms need relativity and many electrons; under the weight of a white dwarf the electrons give way to a new balance.",
+ "needs": [
+  "uncertainty",
+  "coulomb",
+  "quantum-wave"
+ ],
+ "hands_on": [
+  "recombination",
+  "chandrasekhar",
+  "gibbs"
+ ],
+ "check": {
+  "question": "How much energy is needed to take both electrons from a helium atom?",
+  "measured": 79.00515,
+  "error": 1e-06,
+  "unit": "eV",
+  "basis": "measured",
+  "fitted": false,
+  "source": "NIST Atomic Spectra Database: He I 24.587389 eV plus He II 54.417766 eV",
+  "url": "https://physics.nist.gov/cgi-bin/ASD/ie.pl?spectra=H-He&units=1&format=0&order=0&at_num_out=on&sp_name_out=on&e_out=0&unc_out=on&biblio=on&submit=Retrieve+Data",
+  "read": "2026-12-27",
+  "note": "One trial size for both electrons (charge 27/16). The miss is real: the estimate is rough, the exact theory is not."
+ },
+ "sources": [
+  {
+   "what": "the size of hydrogen",
+   "source": "Bohr, Phil. Mag. 26, 1 (1913)",
+   "url": ""
+  },
+  {
+   "what": "measured helium energies",
+   "source": "NIST Atomic Spectra Database",
+   "url": "https://physics.nist.gov/cgi-bin/ASD/ie.pl?spectra=H-He&units=1&format=0&order=0&at_num_out=on&sp_name_out=on&e_out=0&unc_out=on&biblio=on&submit=Retrieve+Data"
+  },
+  {
+   "what": "why bulk matter is stable (with Pauli's rule)",
+   "source": "Lieb and Thirring, Phys. Rev. Lett. 35, 687 (1975)",
+   "url": ""
+  }
+ ]
+},
+ {
+ "id": "time-temperature",
+ "name": "How fast the young universe cooled",
+ "title": "Time and temperature in the age of radiation",
+ "who": "Gamow, Alpher and Herman, 1948",
+ "forms": [
+  "pull",
+  "scaling"
+ ],
+ "grade": "rule",
+ "why_grade": "Nothing from that second can be seen directly. But the count of light particles that sets the pace, read from the sky and from the first elements, is 2.99 ± 0.07 where particle physics says about 3.04.",
+ "tex": "t = \\sqrt{\\frac{3 c^2}{32 \\pi G \\rho}} \\approx \\frac{2.4}{\\sqrt{g}} \\left(\\frac{\\text{MeV}}{k T}\\right)^2 \\text{s}",
+ "line": "t ≈ 2.4 s / √g × (MeV / kT)²",
+ "says": "One second after the start it was ten thousand million degrees; four times as long, and it was half as hot.",
+ "symbols": [
+  [
+   "t",
+   "time since the start",
+   "s"
+  ],
+  [
+   "c",
+   "speed of light",
+   "m/s"
+  ],
+  [
+   "π",
+   "the circle number",
+   "1"
+  ],
+  [
+   "G",
+   "strength of gravity",
+   "m³/(kg s²)"
+  ],
+  [
+   "ρ",
+   "energy in each volume",
+   "J/m³"
+  ],
+  [
+   "g",
+   "how many kinds of light particle share the heat",
+   "1"
+  ],
+  [
+   "k",
+   "Boltzmann's constant",
+   "J/K"
+  ],
+  [
+   "T",
+   "temperature",
+   "K"
+  ],
+  [
+   "MeV",
+   "a unit of energy",
+   "J"
+  ],
+  [
+   "s",
+   "second",
+   "s"
+  ]
+ ],
+ "starts": {
+  "after_bang_years": 3.2e-08
+ },
+ "still": false,
+ "foretells": "How hot and dense it was at any early moment, and so what could form then: protons, then helium, then atoms.",
+ "sees": {
+  "how_far": "from the first millionth of a second to about 50,000 years",
+  "what_ends_it": "matter takes over from radiation and the formula changes"
+ },
+ "holds": "While light and other fast particles carry most of the energy.",
+ "breaks": "After about 50,000 years matter dominates; before about a trillionth of a second nobody has tested what there was.",
+ "needs": [
+  "friedmann",
+  "planck-radiation"
+ ],
+ "hands_on": [
+  "helium-fraction",
+  "matter-radiation",
+  "deuterium-left"
+ ],
+ "check": {
+  "question": "How many kinds of neutrino does the expansion of the young universe feel?",
+  "measured": 2.99,
+  "error": 0.07,
+  "unit": "kinds",
+  "basis": "study",
+  "fitted": false,
+  "source": "Goldstein and Hill 2026, from the CMB, DESI, helium and deuterium (arXiv:2603.13226)",
+  "url": "https://arxiv.org/abs/2603.13226",
+  "read": "2026-12-27",
+  "note": "Predicted from a collider count: 2.9963 kinds at LEP (arXiv:1912.02067) times 3.044/3. ACT alone gives 2.86 ± 0.13 (arXiv:2503.14454). The measured value uses the helium of the next law."
+ },
+ "sources": [
+  {
+   "what": "the idea",
+   "source": "Alpher and Herman, Nature 162, 774 (1948)",
+   "url": ""
+  },
+  {
+   "what": "expansion-rate count",
+   "source": "Goldstein and Hill 2026",
+   "url": "https://arxiv.org/abs/2603.13226"
+  },
+  {
+   "what": "collider count",
+   "source": "Janot and Jadach 2019",
+   "url": "https://arxiv.org/abs/1912.02067"
+  },
+  {
+   "what": "ACT DR6 extended models",
+   "source": "ACT collaboration 2025",
+   "url": "https://arxiv.org/abs/2503.14454"
+  }
+ ]
+},
+ {
+ "id": "helium-fraction",
+ "name": "A quarter of it became helium",
+ "title": "Big Bang nucleosynthesis of helium-4",
+ "who": "Alpher, Bethe, Gamow 1948; Peebles 1966",
+ "forms": [
+  "disorder",
+  "chase"
+ ],
+ "grade": "rule",
+ "why_grade": "Foretold from the matter count of the oldest light and the neutron's lifetime in the laboratory, and found in far-off gas to half a part in 100: the best early test. The same reckoning misses lithium threefold.",
+ "tex": "Y_p = \\frac{2 (n/p)}{1 + n/p}",
+ "line": "Yp = 2(n/p) / (1 + n/p)",
+ "says": "When the first three minutes ended, a quarter of all ordinary matter was helium and the rest hydrogen.",
+ "symbols": [
+  [
+   "Y_p",
+   "share of the mass that is helium",
+   "1"
+  ],
+  [
+   "n",
+   "number of neutrons",
+   "1"
+  ],
+  [
+   "p",
+   "number of protons",
+   "1"
+  ]
+ ],
+ "starts": {
+  "after_bang_years": 6e-06
+ },
+ "still": false,
+ "foretells": "How much helium the oldest gas must hold: a count of neutrino kinds or a new light particle would change the answer.",
+ "sees": {
+  "how_far": "over in about 5 minutes; the result still stands 13.8 billion years on",
+  "what_ends_it": "stars have since added helium, so only nearly untouched gas shows the old value"
+ },
+ "holds": "The mixture of the universe before the first stars.",
+ "breaks": "Inside stars and in gas they have enriched. The short calculation here leaves out small corrections and comes out 1 in 100 below the full codes (0.2467).",
+ "needs": [
+  "time-temperature",
+  "residual-strong-force",
+  "mass-from-energy"
+ ],
+ "hands_on": [
+  "recombination",
+  "fusion-energy",
+  "deuterium-left",
+  "lithium-seven"
+ ],
+ "check": {
+  "question": "What share of the mass of the first gas was helium-4?",
+  "measured": 0.2458,
+  "error": 0.0013,
+  "unit": "share of mass",
+  "basis": "study",
+  "fitted": false,
+  "source": "LBT Yp Project IV, Aver and others 2026 (arXiv:2601.22238)",
+  "url": "https://arxiv.org/abs/2601.22238",
+  "read": "2026-12-27",
+  "note": "Worked through from 10 MeV downwards with measured rates, nucleon count 6.104e-10 per photon (Planck) and neutron lifetime 878.4 s. Nothing is tuned to helium."
+ },
+ "sources": [
+  {
+   "what": "the law and its test",
+   "source": "Particle Data Group 2025, Big Bang Nucleosynthesis",
+   "url": "https://pdg.lbl.gov/2025/reviews/rpp2025-rev-bbang-nucleosynthesis.pdf"
+  },
+  {
+   "what": "newest helium measurement",
+   "source": "Aver and others 2026",
+   "url": "https://arxiv.org/abs/2601.22238"
+  }
+ ]
+},
+ {
+ "id": "deuterium-left",
+ "name": "The heavy hydrogen that was left",
+ "title": "Primordial deuterium",
+ "who": "Wagoner, Fowler, Hoyle 1967; Reeves and others 1973",
+ "forms": [
+  "chase",
+  "disorder"
+ ],
+ "grade": "rule",
+ "why_grade": "The nucleon count from the oldest light gives the deuterium seen in quasar clouds within 3 in 100, a test across 380,000 years. The gap, 2.3 times the error of the measurement, lies within the doubt of two nuclear rates.",
+ "tex": "\\frac{D}{H} \\approx 2.6 \\times 10^{-5} \\left(\\frac{\\eta_{10}}{6.1}\\right)^{-1.6}",
+ "line": "D/H ≈ 2.6·10⁻⁵ (η₁₀ / 6.1)^(−1.6)",
+ "says": "The more matter there was, the less heavy hydrogen survived the first minutes: so it weighs that matter.",
+ "symbols": [
+  [
+   "D",
+   "number of deuterium nuclei",
+   "1"
+  ],
+  [
+   "H",
+   "number of hydrogen nuclei",
+   "1"
+  ],
+  [
+   "η_{10}",
+   "nucleons for every ten billion photons",
+   "1"
+  ]
+ ],
+ "starts": {
+  "after_bang_years": 6e-06
+ },
+ "still": false,
+ "foretells": "The amount of ordinary matter in the whole universe, from one absorption line in a far gas cloud.",
+ "sees": {
+  "how_far": "fixed after a few minutes; readable today",
+  "what_ends_it": "stars destroy deuterium, so only clean gas counts"
+ },
+ "holds": "Gas that stars have hardly touched.",
+ "breaks": "Anything processed by stars; on Earth water has been enriched in deuterium by chemistry.",
+ "needs": [
+  "helium-fraction",
+  "time-temperature"
+ ],
+ "hands_on": [
+  "water-origin"
+ ],
+ "check": {
+  "question": "How many deuterium nuclei are there per 100,000 hydrogen nuclei in the oldest gas?",
+  "measured": 2.508,
+  "error": 0.029,
+  "unit": "per 100,000",
+  "basis": "study",
+  "fitted": false,
+  "source": "Particle Data Group 2025, weighted mean of 12 quasar absorbers",
+  "url": "https://pdg.lbl.gov/2025/reviews/rpp2025-rev-bbang-nucleosynthesis.pdf",
+  "read": "2026-12-27",
+  "note": "Scaling of a network code (Fields and others 2020) at the Planck nucleon count 6.104. The error is the review's recommended one, widened by 1.08 because the clouds scatter. Another widely used code gives a value about 5 in 100 lower."
+ },
+ "sources": [
+  {
+   "what": "scaling with the matter count",
+   "source": "Fields, Olive, Yeh and Young 2020",
+   "url": "https://arxiv.org/abs/1912.01132"
+  },
+  {
+   "what": "measured mean",
+   "source": "Particle Data Group 2025",
+   "url": "https://pdg.lbl.gov/2025/reviews/rpp2025-rev-bbang-nucleosynthesis.pdf"
+  }
+ ]
+},
+ {
+ "id": "lithium-seven",
+ "name": "The lithium that is not there",
+ "title": "The primordial lithium problem",
+ "who": "Spite and Spite 1982; Cyburt, Fields, Olive 2008",
+ "forms": [
+  "chase",
+  "disorder"
+ ],
+ "grade": "fell",
+ "why_grade": "The forecast is three times what old stars show, about 4 standard errors once the doubt of the sum is counted. Either the stars have destroyed some or the reckoning lacks something; it is not settled after forty years.",
+ "tex": "\\frac{{}^{7}\\text{Li}}{H} \\approx 4.7 \\times 10^{-10} \\left(\\frac{\\eta_{10}}{6.1}\\right)^{2.1}",
+ "line": "⁷Li/H ≈ 4.7·10⁻¹⁰ (η₁₀ / 6.1)^2.1",
+ "says": "The same sum that gets helium right says there should be three times more lithium than old stars show.",
+ "symbols": [
+  [
+   "Li",
+   "number of lithium nuclei",
+   "1"
+  ],
+  [
+   "H",
+   "number of hydrogen nuclei",
+   "1"
+  ],
+  [
+   "η_{10}",
+   "nucleons for every ten billion photons",
+   "1"
+  ]
+ ],
+ "starts": {
+  "after_bang_years": 6e-06
+ },
+ "still": false,
+ "foretells": "The lithium the first gas should have held; the miss tells where to look: inside old stars, in nuclear rates, or in new physics.",
+ "sees": {
+  "how_far": "fixed after a few minutes",
+  "what_ends_it": "not enough known: what old stars do to their own lithium"
+ },
+ "holds": "As a forecast of what left the first minutes, if nothing unknown happened.",
+ "breaks": "At the surface of old stars, the only place it can be read, where it is one third of the forecast.",
+ "needs": [
+  "helium-fraction",
+  "deuterium-left"
+ ],
+ "hands_on": [],
+ "check": {
+  "question": "How many lithium-7 nuclei are there per ten billion hydrogen nuclei in the oldest stars?",
+  "measured": 1.45,
+  "error": 0.25,
+  "unit": "per 1e10",
+  "basis": "study",
+  "fitted": false,
+  "source": "Particle Data Group 2025, halo stars, eq. 24.4",
+  "url": "https://pdg.lbl.gov/2025/reviews/rpp2025-rev-bbang-nucleosynthesis.pdf",
+  "read": "2026-12-27",
+  "note": "The review calls the stellar value rather a lower bound."
+ },
+ "sources": [
+  {
+   "what": "the problem",
+   "source": "Particle Data Group 2025, The lithium problem",
+   "url": "https://pdg.lbl.gov/2025/reviews/rpp2025-rev-bbang-nucleosynthesis.pdf"
+  },
+  {
+   "what": "scaling with the matter count",
+   "source": "Fields and others 2020",
+   "url": "https://arxiv.org/abs/1912.01132"
+  }
+ ]
+},
+ {
+ "id": "matter-radiation",
+ "name": "When matter began to outweigh light",
+ "title": "Matter-radiation equality",
+ "who": "Standard hot Big Bang model",
+ "forms": [
+  "scaling"
+ ],
+ "grade": "rule",
+ "why_grade": "Forecast from galaxy surveys and the matter count of the first elements, without the oldest light, it lands within 2 to 3 in 100 of what that light shows. Galaxy clustering alone sees the same moment, but only to 30 in 100.",
+ "tex": "1 + z_{eq} = \\frac{\\Omega_m}{\\Omega_r}",
+ "line": "1 + z_eq = Ωm / Ωr",
+ "says": "For 50,000 years light weighed more than matter; only after that could clumps grow fast under their own pull.",
+ "symbols": [
+  [
+   "z_{eq}",
+   "stretch of space since that moment, less one",
+   "1"
+  ],
+  [
+   "Ω_m",
+   "share of matter today",
+   "1"
+  ],
+  [
+   "Ω_r",
+   "share of light and neutrinos today",
+   "1"
+  ]
+ ],
+ "starts": {
+  "after_bang_years": 51000.0
+ },
+ "still": false,
+ "foretells": "The size at which the pattern of galaxies turns over, and when the first clumps could begin to grow.",
+ "sees": {
+  "how_far": "one moment, about 50,000 years after the start",
+  "what_ends_it": "nothing: it is over"
+ },
+ "holds": "A universe of matter, light and neutrinos as we know them.",
+ "breaks": "If there were unknown light particles the moment would come later.",
+ "needs": [
+  "friedmann",
+  "redshift-temperature",
+  "time-temperature"
+ ],
+ "hands_on": [
+  "structure-growth",
+  "sound-horizon",
+  "halo-numbers"
+ ],
+ "check": {
+  "question": "At what stretch z (distances 1 + z times smaller) did matter draw level with radiation?",
+  "measured": 3402,
+  "error": 26,
+  "unit": "z",
+  "basis": "derived",
+  "fitted": false,
+  "source": "Planck 2018 results VI, table 2 (arXiv:1807.06209)",
+  "url": "https://arxiv.org/pdf/1807.06209",
+  "read": "2026-12-27",
+  "note": "Forecast: Ωm 0.2977 and H0 68.51 from DESI DR2 with the BBN matter count (arXiv:2503.14738). Its own error is about ±100, so the gap of 80 is within it. Turnover of galaxy clustering gives Ωm h² 0.139 +0.036 −0.046 (arXiv:2505.16153)."
+ },
+ "sources": [
+  {
+   "what": "value from the oldest light",
+   "source": "Planck 2018 VI",
+   "url": "https://arxiv.org/pdf/1807.06209"
+  },
+  {
+   "what": "independent matter share",
+   "source": "DESI DR2 cosmology",
+   "url": "https://arxiv.org/html/2503.14738v3"
+  },
+  {
+   "what": "turnover measurement",
+   "source": "Bahr-Kalus and others 2025",
+   "url": "https://arxiv.org/abs/2505.16153"
+  }
+ ]
+},
+ {
+ "id": "recombination",
+ "name": "When the first atoms formed",
+ "title": "Saha's equation and Peebles' recombination",
+ "who": "Saha 1920; Peebles 1968; Zeldovich and others 1968",
+ "forms": [
+  "disorder",
+  "balance"
+ ],
+ "grade": "rule",
+ "why_grade": "Saha's balance alone clears the fog at z = 1291, far too early. With Peebles' slow step it clears at 1089, and measurements of the oldest light agree with the width of that moment to 1 part in 300.",
+ "tex": "\\frac{x^2}{1-x} = \\frac{1}{n} \\left(\\frac{2\\pi m_e k T}{h^2}\\right)^{3/2} e^{-13.6 \\text{eV}/kT}",
+ "line": "x²/(1−x) = (2π mₑ kT/h²)^(3/2) e^(−13.6 eV/kT) / n",
+ "says": "At about 3,000 degrees electrons settled on protons, the fog cleared and light has flown free ever since.",
+ "symbols": [
+  [
+   "x",
+   "share of hydrogen still ionised",
+   "1"
+  ],
+  [
+   "n",
+   "number of hydrogen nuclei in each volume",
+   "1/m³"
+  ],
+  [
+   "π",
+   "the circle number",
+   "1"
+  ],
+  [
+   "m_e",
+   "mass of the electron",
+   "kg"
+  ],
+  [
+   "k",
+   "Boltzmann's constant",
+   "J/K"
+  ],
+  [
+   "T",
+   "temperature",
+   "K"
+  ],
+  [
+   "h",
+   "Planck's constant",
+   "J s"
+  ],
+  [
+   "e",
+   "the number 2.718",
+   "1"
+  ],
+  [
+   "eV",
+   "a unit of energy",
+   "J"
+  ]
+ ],
+ "starts": {
+  "after_bang_years": 373000.0
+ },
+ "still": false,
+ "foretells": "When a cooling gas turns clear, and when a heated one begins to glow and conduct; the same balance reads the spectra of stars.",
+ "sees": {
+  "how_far": "one passage of about 100,000 years",
+  "what_ends_it": "a break: the balance lags behind the cooling, and one must follow the rates"
+ },
+ "holds": "Saha: gas with time to reach balance, as in the outer layers of stars. The early universe needs Peebles' rates.",
+ "breaks": "Where collisions and light are too rare to keep balance, as in the last stage of recombination or in thin gas between stars.",
+ "needs": [
+  "atom-size",
+  "time-temperature",
+  "gibbs"
+ ],
+ "hands_on": [
+  "sound-horizon",
+  "jeans-mass",
+  "gas-cooling"
+ ],
+ "check": {
+  "question": "At what stretch z (distances 1 + z times smaller) did the fog clear, so that light met one electron on average since?",
+  "measured": 1089.92,
+  "error": 0.25,
+  "unit": "z",
+  "basis": "derived",
+  "fitted": false,
+  "source": "Planck 2018 results VI (arXiv:1807.06209)",
+  "url": "https://arxiv.org/pdf/1807.06209",
+  "read": "2026-12-27",
+  "note": "Peebles' 1968 scheme with no tuned factor. The Planck number is read from the data with a far finer recombination code, so it tests this short scheme more than it tests nature. Planck defines z* as the point of optical depth 1 (arXiv:1303.5076), and so does the function. Data on the width of last scattering: 0.9974 ± 0.0034 of theory (arXiv:1808.04083)."
+ },
+ "sources": [
+  {
+   "what": "the balance",
+   "source": "Saha, Phil. Mag. 40, 472 (1920)",
+   "url": ""
+  },
+  {
+   "what": "the slow step",
+   "source": "Peebles, Astrophys. J. 153, 1 (1968)",
+   "url": ""
+  },
+  {
+   "what": "redshift of last scattering",
+   "source": "Planck 2018 VI",
+   "url": "https://arxiv.org/pdf/1807.06209"
+  },
+  {
+   "what": "width of last scattering against theory",
+   "source": "Hadzhiyska and Spergel 2018",
+   "url": "https://arxiv.org/pdf/1808.04083"
+  }
+ ]
+},
+ {
+ "id": "sound-horizon",
+ "name": "The ripple left in the galaxies",
+ "title": "The sound horizon (baryon acoustic oscillations)",
+ "who": "Peebles and Yu 1970; Sunyaev and Zeldovich 1970",
+ "forms": [
+  "spread"
+ ],
+ "grade": "rule",
+ "why_grade": "Foretold in 1970, found in the oldest light and in 2005 among galaxies. From Planck's numbers the later DESI distances come out within 1 to 2 in 100, but at one distance that is nearly 3 standard errors off.",
+ "tex": "r_s = \\int_{z_d}^{\\infty} \\frac{c_s}{H(z)} dz",
+ "line": "rs = ∫ cs dz / H(z), from the drag epoch back",
+ "says": "Sound in the young hot gas froze: galaxies still sit a bit more often 480 million light-years apart.",
+ "symbols": [
+  [
+   "r_s",
+   "how far sound had run, in today's measure",
+   "m"
+  ],
+  [
+   "z",
+   "stretch of space since then, less one",
+   "1"
+  ],
+  [
+   "z_d",
+   "stretch when the gas let go of the light",
+   "1"
+  ],
+  [
+   "∞",
+   "the very beginning",
+   "1"
+  ],
+  [
+   "c_s",
+   "speed of sound in the hot gas",
+   "m/s"
+  ],
+  [
+   "H",
+   "rate of expansion at that time",
+   "1/s"
+  ],
+  [
+   "d",
+   "a small step",
+   "1"
+  ]
+ ],
+ "starts": {
+  "after_bang_years": 380000.0
+ },
+ "still": true,
+ "foretells": "The spacing of the ripples in the oldest light and, billions of years on, the extra pairs of galaxies at one set distance: a ruler for the universe.",
+ "sees": {
+  "how_far": "for ever: the ruler only stretches with space",
+  "what_ends_it": "not enough known: if dark energy changes, the distances it is compared with change"
+ },
+ "holds": "The clustering of matter on scales of hundreds of millions of light-years.",
+ "breaks": "Inside galaxies and clusters, where local pull has long erased the pattern.",
+ "needs": [
+  "recombination",
+  "matter-radiation",
+  "friedmann"
+ ],
+ "hands_on": [
+  "acceleration",
+  "hubble-lemaitre"
+ ],
+ "check": {
+  "question": "How many ripple lengths away are galaxies whose light was stretched 1.934 times?",
+  "measured": 21.576,
+  "error": 0.152,
+  "unit": "D_M / r_d",
+  "basis": "measured",
+  "fitted": false,
+  "source": "DESI DR2 BAO, table 4, z = 0.934 (arXiv:2503.14738)",
+  "url": "https://arxiv.org/html/2503.14738v3",
+  "read": "2026-12-27",
+  "note": "Forecast with Planck 2018 numbers only (h 0.6736, Ωm h² 0.1430, Ωb h² 0.02237), flat, constant dark energy. DESI itself reports a 2.3 sigma tension with that model. The same numbers put the first peak of the oldest light near 220."
+ },
+ "sources": [
+  {
+   "what": "the idea",
+   "source": "Peebles and Yu, Astrophys. J. 162, 815 (1970)",
+   "url": ""
+  },
+  {
+   "what": "first seen among galaxies",
+   "source": "Eisenstein and others, Astrophys. J. 633, 560 (2005)",
+   "url": ""
+  },
+  {
+   "what": "measured distances",
+   "source": "DESI DR2",
+   "url": "https://arxiv.org/html/2503.14738v3"
+  },
+  {
+   "what": "parameters",
+   "source": "Planck 2018 VI",
+   "url": "https://arxiv.org/pdf/1807.06209"
+  }
+ ]
+}
+]}

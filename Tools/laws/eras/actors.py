@@ -1,0 +1,645 @@
+"""People, firms and states today.
+
+The functions under @law are meant to be used for forecasts: they take the state now and the years ahead and give a number
+or a chance between 0 and 1. Every fitted constant is a default, with a comment that says who fitted it to what. Almost
+nothing here is a law of nature: these are averages over many people, firms or states, and one case can do anything.
+"""
+from core import *
+
+
+def _phi(z):
+    """Density of the bell curve."""
+    return exp(-z * z / 2) / sqrt(2 * pi)
+
+
+def _upper(z):
+    """Chance that a bell-curve number lies above z."""
+    return 0.5 * erfc(z / sqrt(2))
+
+
+# ---------------------------------------------------------------------------------------------- people by age
+
+# Survivors out of 100,000 born, United States, both sexes, life table for 2000 (NCHS, National Vital Statistics Reports 51-3).
+US2000_LX = {0: 100000, 1: 99307, 5: 99177, 10: 99095, 15: 98992, 20: 98654, 25: 98181, 30: 97696, 35: 97132, 40: 96349,
+             45: 95210, 50: 93522, 55: 91113, 60: 87498, 65: 82131, 70: 74561, 75: 64244, 80: 51037, 85: 34959, 90: 18839,
+             95: 7252, 100: 1781}
+US2000_T65, US2000_T85 = 1467498, 221293    # years still to be lived by all who reach 65 and 85 (thousands)
+
+
+def survivors(age, lx=US2000_LX):
+    """The life table between its printed ages (straight line in the logarithm). Past the last age the number falls
+    e-fold every 2.6 years, the table's life expectancy at 100."""
+    ages = sorted(lx)
+    if age <= ages[0]:
+        return lx[ages[0]]
+    for a, b in zip(ages, ages[1:]):
+        if age <= b:
+            f = (age - a) / (b - a)
+            return lx[a] * (lx[b] / lx[a]) ** f
+    return lx[ages[-1]] * exp(-(age - ages[-1]) / 2.6)
+
+
+@law("people-by-age")
+def people_later(count_now, age_from, years, width=5, lx=US2000_LX, newcomers=0.0):
+    """How many of the count_now people aged age_from to age_from+width are alive after `years`, plus newcomers.
+
+    lx: a life table {age: survivors}. The default is that of the United States in 2000, frozen.
+    """
+    now = survivors(age_from, lx) + survivors(age_from + width, lx)
+    then = survivors(age_from + years, lx) + survivors(age_from + width + years, lx)
+    return count_now * then / now + newcomers
+
+
+@check("people-by-age")
+def americans_65_in_2020():
+    """Millions aged 65 and over in the United States in 2020, from the count of 2000 by age."""
+    census2000 = {45: 20092404, 50: 17585548, 55: 13469237, 60: 10805447}
+    n = sum(people_later(v, a, 20) for a, v in census2000.items())
+    n += 34991753 * US2000_T85 / US2000_T65          # those already 65 or more in 2000 who are then 85 or more
+    return n / 1e6
+
+
+@curve("people-by-age")
+def cohort():
+    years = linspace(0, 35, 36)
+    return dict(x="years later", xunit="years", y="still alive of 100 aged 45 to 49", yunit="people",
+                line=[(t, people_later(100, 45, t)) for t in years])
+
+
+# ---------------------------------------------------------------------------------------------- earnings by school
+
+# Mincer (1974), 1960 US census, white men (as given by Polachek, IZA 3181, eq. 26a): ln(yearly pay) = 6.20 + .107 S + .081 t - .0012 t^2
+MINCER = dict(a=6.20, school=0.107, x1=0.081, x2=0.0012)
+
+
+@law("earnings-by-school")
+def pay_later(pay_now, experience_now, years, x1=MINCER["x1"], x2=MINCER["x2"]):
+    """The usual pay after `years` more years of work, for somebody who now has experience_now years (prices and the
+    general rise of pay held still)."""
+    t0, t1 = experience_now, experience_now + years
+    return pay_now * exp(x1 * (t1 - t0) - x2 * (t1**2 - t0**2))
+
+
+def school_premium(extra_years, b=MINCER["school"]):
+    """How many times the pay, for extra_years more of school and the same experience."""
+    return exp(b * extra_years)
+
+
+@check("earnings-by-school")
+def bachelor_over_high_school():
+    return school_premium(4)
+
+
+@curve("earnings-by-school")
+def path():
+    m = MINCER
+    return dict(x="years of work", xunit="years", y="yearly pay after 12 years of school (1959 dollars)", yunit="dollars",
+                line=[(t, exp(m["a"] + m["school"] * 12 + m["x1"] * t - m["x2"] * t * t)) for t in linspace(0, 45, 46)])
+
+
+# ---------------------------------------------------------------------------------------------- career steps
+
+# The two variances are fitted by us to two numbers for US men aged 25 to 60 in 1997 (Guvenen, Karahan, Ozkan, Song,
+# NY Fed Staff Report 710): the standard deviation of the change in log earnings over 1 year 0.51 and over 5 years 0.78.
+CAREER = dict(lasting=(0.78**2 - 0.51**2) / 4, passing=(0.51**2 - (0.78**2 - 0.51**2) / 4) / 2)
+
+
+def pay_spread(years, lasting=CAREER["lasting"], passing=CAREER["passing"]):
+    """Standard deviation of the change in the logarithm of one person's yearly earnings over `years`."""
+    return sqrt(years * lasting + 2 * passing) if years > 0 else 0.0
+
+
+@law("career-steps")
+def chance_pay_up_by(share, years, drift=0.0, lasting=CAREER["lasting"], passing=CAREER["passing"]):
+    """Chance that yearly pay is more than `share` higher (0.2 = a fifth) after `years`, drift = usual rise per year in logs.
+
+    A bell curve is assumed. Real pay changes have far more very small and very large ones: use it only roughly.
+    """
+    s = pay_spread(years, lasting, passing)
+    if s == 0:
+        return 0.0
+    return _upper((log(1 + share) - drift * years) / s)
+
+
+@check("career-steps")
+def norway_five_years():
+    return pay_spread(5)
+
+
+@curve("career-steps")
+def spread():
+    return dict(x="years between", xunit="years", y="spread of the change in log pay", yunit="standard deviation",
+                line=[(t, pay_spread(t)) for t in linspace(1, 20, 40)],
+                points=[(1, 0.51), (5, 0.78)], source="Guvenen et al., NY Fed Staff Report 710, US men 1997 (the two numbers used to fit it)")
+
+
+# ---------------------------------------------------------------------------------------------- ladder of income
+
+# Rank-rank slopes: how many ranks a child gains for one rank of the parents (Chetty, Hendren, Kline, Saez 2014).
+RANK_SLOPE = {"United States": 0.341, "Denmark": 0.180, "Canada": 0.174}
+
+
+@law("ladder-of-income")
+def chance_bottom_to_top(slope=RANK_SLOPE["United States"], generations=1):
+    """Chance that a descendant of a family in the lowest fifth is in the highest fifth, `generations` later.
+
+    Each generation keeps the share `slope` of the family's distance from the middle (in ranks), so after n it is slope**n.
+    The joint distribution is taken as a Gaussian copula.
+    """
+    if generations <= 0:
+        return 0.0
+    r = min(2 * sin(pi * slope**generations / 6), 0.999999)   # correlation of the bell-curve numbers behind the ranks
+    cut = 0.8416212335729143                          # one fifth lies beyond this
+    return integrate(lambda z: _phi(z) * _upper((cut - r * z) / sqrt(1 - r * r)), -8.0, -cut, 400) / 0.2
+
+
+@check("ladder-of-income")
+def three_generations():
+    """Grandfather to grandson in Malmo: the product of the two one-step elasticities."""
+    return 0.356 * 0.303
+
+
+@curve("ladder-of-income")
+def generations():
+    return dict(x="generations", xunit="generations", y="chance: lowest fifth to highest fifth, United States", yunit="percent",
+                line=[(n, 100 * chance_bottom_to_top(RANK_SLOPE["United States"], n)) for n in linspace(1, 5, 33)],
+                points=[(1, 7.5)], source="Chetty, Hendren, Kline, Saez, QJE 2014")
+
+
+# ---------------------------------------------------------------------------------------------- success by luck
+
+@law("success-by-luck")
+def chance_best_still_ahead(works_done, more_to_come):
+    """Chance that the most successful work of a career is one of those still to come (random impact rule)."""
+    total = works_done + more_to_come
+    return more_to_come / total if total > 0 else 0.0
+
+
+# The mean place under an exact lot over the true career lengths, worked out by Ibrahim and Zaki (0.562). They do not print the
+# lengths; the law's (N+1)/(2N) equals this average for the harmonic mean of the lengths, N = 1/(2 * 0.562 - 1) = 8.06 works.
+HARMONIC_WORKS = 1 / (2 * 0.562 - 1)
+
+
+def mean_place_of_best(works):
+    """(place of the best work) / (number of works), averaged over all places, each equally likely."""
+    return (works + 1) / (2 * works)
+
+
+@check("success-by-luck")
+def software_careers():
+    return mean_place_of_best(HARMONIC_WORKS)
+
+
+@curve("success-by-luck")
+def ahead():
+    return dict(x="works done, out of 40", xunit="works", y="chance the best is still to come", yunit="percent",
+                line=[(n, 100 * chance_best_still_ahead(n, 40 - n)) for n in range(0, 41)])
+
+
+# ---------------------------------------------------------------------------------------------- weak ties
+
+@law("weak-ties")
+def chance_help_came_by_weak_tie(often=16.7, sometimes=55.6, rarely=27.8):
+    """Chance that the contact who led to a job was not somebody seen often (Granovetter 1973, shares of 54 people)."""
+    return (sometimes + rarely) / (often + sometimes + rarely)
+
+
+@check("weak-ties")
+def facebook():
+    return 100 * chance_help_came_by_weak_tie()
+
+
+@curve("weak-ties")
+def shares():
+    return dict(x="how often the contact was seen (1 often, 2 sometimes, 3 rarely)", xunit="class", y="share of jobs found", yunit="percent",
+                line=[(x, y) for x, y in [(0.6, 16.7), (0.8, 16.7), (1.0, 16.7), (1.4, 16.7), (1.6, 55.6), (2.0, 55.6), (2.4, 55.6),
+                                          (2.6, 27.8), (3.0, 27.8), (3.4, 27.8)]],
+                points=[(1, 16.7), (2, 55.6), (3, 27.8)], source="Granovetter 1973, 54 job changers near Boston")
+
+
+# ---------------------------------------------------------------------------------------------- brokers
+
+def constraint(weights, i):
+    """Burt's network constraint of person i; weights[a][b] >= 0 is the strength of the tie (square, symmetric)."""
+    n = len(weights)
+
+    def p(a, b):
+        total = sum(weights[a][k] for k in range(n) if k != a)
+        return weights[a][b] / total if total and a != b else 0.0
+
+    return sum((p(i, j) + sum(p(i, q) * p(q, j) for q in range(n) if q not in (i, j)))**2
+               for j in range(n) if j != i and weights[i][j] > 0)
+
+
+# Burt (2004): correlation between constraint and pay relative to peers, managers of one American electronics firm.
+BURT_R = -0.41
+
+
+@law("brokers")
+def chance_paid_above_peers(constraint_z, r=BURT_R):
+    """Chance of pay above the middle of one's peers, for a constraint that lies constraint_z standard deviations from the
+    mean (negative: more of a broker). r: the correlation Burt (2004) found in one American electronics firm.
+    A link seen in the data, not a proof that brokering causes it.
+    """
+    return _upper(-r * constraint_z / sqrt(1 - r * r))
+
+
+@check("brokers")
+def firms_and_innovation():
+    """Size of the correlation the law expects between brokerage and success."""
+    return abs(BURT_R)
+
+
+@curve("brokers")
+def by_constraint():
+    return dict(x="constraint, in standard deviations from the mean", xunit="sd", y="chance of pay above the peers' middle", yunit="percent",
+                line=[(z, 100 * chance_paid_above_peers(z)) for z in linspace(-2.5, 2.5, 41)])
+
+
+# ---------------------------------------------------------------------------------------------- follower growth
+
+@law("follower-growth")
+def followers_later(now, gained_last_year, years, alpha=1.0):
+    """Followers (or links) after `years`, if new ones arrive in proportion to now**alpha.
+
+    alpha = 1 is Barabasi and Albert's rule; measured values are mostly a little below 1. The speed is taken from the
+    account's own last year. With alpha = 1 this is steady compound growth, which no account keeps up for long.
+    """
+    if now <= 0:
+        return 0.0
+    speed = gained_last_year / now**alpha
+    if alpha == 1:
+        return now * exp(speed * years)
+    return max(now**(1 - alpha) + (1 - alpha) * speed * years, 0.0) ** (1 / (1 - alpha))
+
+
+@check("follower-growth")
+def attachment_exponent():
+    """By how many times does the rate of new links grow when the links double? As a power of two."""
+    rate = lambda k: followers_later(k, k**1.0, 1e-9) - k
+    return log(rate(2000.0) / rate(1000.0)) / log(2)
+
+
+@curve("follower-growth")
+def two_exponents():
+    return dict(x="years", xunit="years", y="followers, starting at 1000 and gaining 200 a year at the start, exponent 0.8", yunit="followers",
+                line=[(t, followers_later(1000, 200, t, 0.8)) for t in linspace(0, 10, 41)])
+
+
+# ---------------------------------------------------------------------------------------------- firm survival
+
+# Fitted by us to US private-sector establishments opened in the year to March 1994: 79.6 % alive after 1 year, 49.6 % after 5,
+# 33.6 % after 10 (BLS Business Employment Dynamics, table 7).
+_PTS = [(log(t), log(-log(s))) for t, s in ((1, 0.796), (5, 0.496), (10, 0.336))]
+_MX, _MY = sum(x for x, _ in _PTS) / 3, sum(y for _, y in _PTS) / 3
+FIRM_K = sum((x - _MX) * (y - _MY) for x, y in _PTS) / sum((x - _MX)**2 for x, _ in _PTS)
+FIRM_TAU = exp(_MX - _MY / FIRM_K)
+
+
+def alive(age, k=FIRM_K, tau=FIRM_TAU):
+    return exp(-(age / tau)**k) if age > 0 else 1.0
+
+
+@law("firm-survival")
+def chance_firm_survives(age_now, years, k=FIRM_K, tau=FIRM_TAU):
+    """Chance that a US establishment of age_now years is still open after `years` more."""
+    return alive(age_now + years, k, tau) / alive(age_now, k, tau)
+
+
+@check("firm-survival")
+def cohort_2021():
+    return 100 * chance_firm_survives(0, 5)
+
+
+@curve("firm-survival")
+def survival():
+    return dict(x="age", xunit="years", y="still open", yunit="percent",
+                line=[(t, 100 * alive(t)) for t in linspace(0, 30, 61)],
+                points=[(1, 79.6), (5, 49.6), (10, 33.6)], source="BLS Business Employment Dynamics, establishments of March 1994 (used to fit)")
+
+
+# ---------------------------------------------------------------------------------------------- sales fade
+
+# q fitted to one number of Chan, Karceski, Lakonishok (2003), US listed firms 1951-1998: 6.3 % of firms grew faster than the
+# middle five years running (chance would give 3.1 %).
+SALES_Q = (0.063 / 0.5) ** 0.25
+# Kept share of a firm's distance from the usual growth after 1 year and later: fitted by us to SEC accounts 2011-2025.
+SALES_KEEP = (0.23, 0.07)
+
+
+@law("sales-fade")
+def chance_above_middle_every_year(years, q=SALES_Q):
+    """Chance that a firm grows its sales faster than the middle firm in each of the next `years` years."""
+    return 0.5 * q ** (years - 1) if years >= 1 else 1.0
+
+
+def sales_growth_in_year(growth_now, years, usual=0.055, keep=SALES_KEEP):
+    """Expected sales growth of a firm in the year `years` ahead, from this year's growth."""
+    if years <= 0:
+        return growth_now
+    return usual + (keep[0] if years <= 1 else keep[1]) * (growth_now - usual)
+
+
+@check("sales-fade")
+def five_years_running():
+    return 100 * chance_above_middle_every_year(5)
+
+
+@curve("sales-fade")
+def runs():
+    return dict(x="years running", xunit="years", y="firms still above the middle every year", yunit="percent", logy=True,
+                line=[(t, 100 * chance_above_middle_every_year(t)) for t in linspace(1, 10, 37)],
+                points=[(1, 50.0), (2, 31.8), (3, 20.6), (5, 10.1), (8, 4.1), (10, 2.3)],
+                source="our count in SEC accounts (XBRL frames), firms with sales over 10 million dollars, 2011-2025")
+
+
+# ---------------------------------------------------------------------------------------------- margin fade
+
+def gap_left(years, speed=0.38):
+    """Share of a firm's gap to the usual profitability that is left after `years` (Fama and French 2000: 38 % a year)."""
+    return (1 - speed) ** years
+
+
+@law("margin-fade")
+def profit_later(profit_now, usual, years, head=0.86, per_year=0.953):
+    """Expected operating profit over assets after `years`. head and per_year are fitted by us to SEC accounts 2011-2025
+    (the share of the gap left after h years is about head * per_year**h)."""
+    if years <= 0:
+        return profit_now
+    return usual + (profit_now - usual) * head * per_year**years
+
+
+@check("margin-fade")
+def closed_after_one_year():
+    return 100 * (1 - gap_left(1))
+
+
+@curve("margin-fade")
+def fade():
+    return dict(x="years later", xunit="years", y="share of the gap still open", yunit="percent",
+                line=[(t, 100 * gap_left(t)) for t in linspace(0, 10, 41)],
+                points=[(1, 81.9), (3, 70.8), (5, 65.2), (10, 52.5)], source="our count in SEC accounts (XBRL frames), 2011-2025")
+
+
+# ---------------------------------------------------------------------------------------------- leader survival
+
+# Weibull curve fitted by us to the median (729 days) and mean (1523.24 days) time in office of the leaders in Archigos
+# (Goemans, Gleditsch, Chiozza 2009; leaders 1875-2004).
+_MEDIAN, _MEAN = 729.0, 1523.24
+LEADER_K = solve(lambda k: gamma(1 + 1 / k) / log(2) ** (1 / k) - _MEAN / _MEDIAN, 0.3, 3.0)
+LEADER_TAU = _MEDIAN / 365.25 / log(2) ** (1 / LEADER_K)
+
+
+@law("leader-survival")
+def chance_leader_stays(years_served, years, k=LEADER_K, tau=LEADER_TAU):
+    """Chance that a leader who has held office for years_served still holds it `years` later.
+
+    It knows nothing of election dates, term limits or age: where those are known, they beat this curve.
+    """
+    return exp((max(years_served, 0) / tau)**k - (max(years_served + years, 0) / tau)**k)
+
+
+@check("leader-survival")
+def g20_of_2019():
+    """Of the 19 national leaders at the G20 summit of June 2019, the share expected still to hold office, without a break,
+    on 27 December 2026. Years already served on 28 June 2019 from the day each took office.
+    Order: Argentina, Australia, Brazil, Canada, China, France, Germany, India, Indonesia, Italy, Japan, Mexico, Russia,
+    Saudi Arabia (King Salman, since 23 January 2015), South Africa, South Korea, Turkey, United Kingdom, United States."""
+    served = [3.55, 0.84, 0.49, 3.65, 6.29, 2.12, 13.60, 5.09, 4.69, 1.07, 6.50, 0.57, 7.14, 4.43, 1.37, 2.13, 16.29, 2.96, 2.44]
+    ahead_years = 7.5
+    return sum(chance_leader_stays(a, ahead_years) for a in served) / len(served)
+
+
+@curve("leader-survival")
+def staying():
+    return dict(x="years after taking office", xunit="years", y="still in office", yunit="percent",
+                line=[(t, 100 * chance_leader_stays(0, t)) for t in linspace(0, 20, 81)],
+                points=[(1.996, 50.0)], source="Archigos, median time in office (used to fit)")
+
+
+# ---------------------------------------------------------------------------------------------- incumbent vote
+
+# Nannestad and Paldam (1999), 282 elections in 19 democracies 1948-1997: change of the government's share of the vote.
+COST_OF_RULING, SWING_SD = 2.54, 5.97      # mean loss and standard deviation, points (table 3)
+
+
+@law("incumbent-vote")
+def chance_government_keeps(share_now, share_needed, terms=1, loss=COST_OF_RULING, sd=SWING_SD):
+    """Chance that the governing side still gets at least share_needed per cent of the vote after `terms` more elections."""
+    if terms <= 0:
+        return 1.0 if share_now >= share_needed else 0.0
+    mean = share_now - loss * terms
+    return _upper((share_needed - mean) / (sd * sqrt(terms)))
+
+
+def vote_next(share_now, loss=2.25):
+    """The share to expect at the next election (the paper's round figure of 2 1/4 points per term)."""
+    return share_now - loss
+
+
+@check("incumbent-vote")
+def us_house_2026():
+    return vote_next(50.15)
+
+
+@curve("incumbent-vote")
+def loss_odds():
+    return dict(x="share of the vote now", xunit="percent", y="chance of 50 % or more next time", yunit="percent",
+                line=[(s, 100 * chance_government_keeps(s, 50)) for s in linspace(35, 65, 41)])
+
+
+# ---------------------------------------------------------------------------------------------- democracy survival
+
+# Przeworski and Limongi, democracies 1950-1990: yearly chance of death by income per head (1985 PPP dollars):
+# under 1000: .0845; 1001-3000: .0362; 3001-6055: .0166; above 6055: none. A smooth curve is fitted by us to the first
+# three, taking the geometric middle of each band (700 for the open lowest one).
+_D = [(log(700), log(0.0845)), (log(1732), log(0.0362)), (log(4262), log(0.0166))]
+_DX, _DY = sum(x for x, _ in _D) / 3, sum(y for _, y in _D) / 3
+DEM_B = -sum((x - _DX) * (y - _DY) for x, y in _D) / sum((x - _DX)**2 for x, _ in _D)
+DEM_A = exp(_DY + DEM_B * _DX)
+
+
+def death_rate(income_1985):
+    return min(DEM_A * income_1985 ** -DEM_B, 1.0)
+
+
+@law("democracy-survival")
+def chance_democracy_dies(income_2011, years, growth=0.0, price=1.8):
+    """Chance that a democracy with this income per head (2011 PPP dollars) breaks down within `years`.
+
+    price: rise of US prices from 1985 to 2011 (BEA GDP deflator 50.8 to 91.5), to bring the income into the dollars of the fit. Age of the democracy
+    is left out, so the chance for an old rich one comes out too high.
+    """
+    stay = 1.0
+    for i in range(int(years * 4 + 0.5)):
+        y = income_2011 / price * (1 + growth) ** (i / 4)
+        stay *= (1 - death_rate(y)) ** 0.25
+    return 1 - stay
+
+
+@check("democracy-survival")
+def ratio_per_log_of_income():
+    """By what factor the yearly risk changes when income per head is e times as large."""
+    return death_rate(5000 * exp(1)) / death_rate(5000)
+
+
+@curve("democracy-survival")
+def risk():
+    return dict(x="income per head, 1985 PPP dollars", xunit="dollars", y="chance of breakdown in a year", yunit="percent",
+                logx=True, logy=True, line=[(y, 100 * death_rate(y)) for y in logspace(600, 20000, 40)],
+                points=[(700, 8.45), (1732, 3.62), (4262, 1.66)], source="Przeworski and Limongi, 1950-1990 (used to fit)")
+
+
+# ---------------------------------------------------------------------------------------------- war onset
+
+# Fearon and Laitin, preprint of August 2002 of their paper of 2003, table 1, model 1: logit for the start of a civil war in a country-year, 1945-1999.
+FL = dict(prior=-0.898, gdp=-0.377, pop=0.247, mountain=0.222, apart=0.411, oil=0.957, new=1.740, unstable=0.643,
+          polity=0.028, ethnic=0.044, religion=0.315, constant=-6.527)
+
+
+def onset_in_a_year(gdp_thousands, people, mountain_share=10.0, prior=0, apart=0, oil=0, new=0, unstable=0, polity=0,
+                    ethnic=0.4, religion=0.37, b=FL):
+    """Chance that a civil war starts in this country in one year. gdp_thousands: income per head in thousands of 1985
+    dollars; people: number of people (the model takes thousands, our reading); mountain_share: percent of the land (logarithm
+    of share+1, our reading)."""
+    z = (b["constant"] + b["prior"] * prior + b["gdp"] * gdp_thousands + b["pop"] * log(people / 1000)
+         + b["mountain"] * log(mountain_share + 1) + b["apart"] * apart + b["oil"] * oil + b["new"] * new
+         + b["unstable"] * unstable + b["polity"] * polity + b["ethnic"] * ethnic + b["religion"] * religion)
+    return 1 / (1 + exp(-z))
+
+
+@law("war-onset")
+def chance_civil_war_starts(gdp_thousands, people, years, **traits):
+    """Chance that at least one civil war starts within `years`, the traits of the country held as they are now."""
+    return 1 - (1 - onset_in_a_year(gdp_thousands, people, **traits)) ** years
+
+
+@check("war-onset")
+def onsets_2000_to_2009():
+    """The average rate of 1945-99 (122 onsets in 6,610 country-years) for 161 countries over ten years."""
+    return 122 / 6610 * 161 * 10
+
+
+@curve("war-onset")
+def by_income():
+    return dict(x="income per head, thousands of 1985 dollars", xunit="thousand dollars",
+                y="chance of a start within 10 years, 10 million people", yunit="percent",
+                line=[(y, 100 * chance_civil_war_starts(y, 10e6, 10)) for y in linspace(0.3, 20, 50)])
+
+
+# ---------------------------------------------------------------------------------------------- coup risk
+
+# Powell and Thyne, Global Instances of Coups (version of 29 August 2026).
+COUPS_1950_2009 = 60 + 123 + 102 + 78 + 61 + 30      # attempts, by decade
+COUPS_SINCE_2010 = 22 + 21                            # attempts January 2010 to August 2026
+YEARS_SINCE_2010 = 16 + 8 / 12
+
+
+@law("coup-risk")
+def chance_of_coup_attempt(years, rate=COUPS_SINCE_2010 / YEARS_SINCE_2010, states=195, times_usual=1.0):
+    """Chance of at least one coup attempt in one state within `years`. rate: attempts a year in the whole world, default
+    the average of January 2010 to August 2026. times_usual: how many times more exposed this state is than the average
+    one (poor states, and those with a recent coup, are far more exposed); left to the user, 1 if nothing is known.
+    """
+    return 1 - exp(-rate / states * times_usual * years)
+
+
+@check("coup-risk")
+def attempts_2020s():
+    """Attempts from January 2020 to August 2026, if the yearly rate of 1950-2009 had held."""
+    return COUPS_1950_2009 / 60 * (6 + 8 / 12)
+
+
+@curve("coup-risk")
+def per_decade():
+    return dict(x="decade from", xunit="year", y="coup attempts in the world, per year", yunit="attempts",
+                line=[(x, COUPS_1950_2009 / 60) for x in linspace(1955, 2025, 15)],
+                points=[(1955, 6.0), (1965, 12.3), (1975, 10.2), (1985, 7.8), (1995, 6.1), (2005, 3.0), (2015, 2.2), (2023, 3.15)],
+                source="Powell and Thyne, through DataHub core/coups")
+
+
+# ---------------------------------------------------------------------------------------------- growth fade
+
+@law("growth-fade")
+def growth_next(growth_last_decade, years, world=0.02, keep=0.3):
+    """Expected yearly growth of output per head over the next `years`, from that of the last ten.
+
+    keep: share of the distance from the world's growth that is kept per decade. 0.3 is our choice, between Pritchett and
+    Summers' newest pair of decades (0.205) and their older ones (0.29 to 0.38). Our count for 2005-15 to 2015-25 gave 0.42.
+    """
+    if years <= 0:
+        return growth_last_decade
+    return world + keep ** max(years / 10, 1.0) * (growth_last_decade - world)
+
+
+@check("growth-fade")
+def slope_of_last_two_decades():
+    """Pritchett and Summers' slope of one decade's growth on the decade before (2000-10 on 1990-2000)."""
+    w = 0.02
+    return (growth_next(0.05, 10, w, 0.205) - growth_next(0.03, 10, w, 0.205)) / 0.02
+
+
+@curve("growth-fade")
+def back_to_the_middle():
+    return dict(x="growth over the last ten years", xunit="percent a year", y="expected over the next ten", yunit="percent a year",
+                line=[(g, 100 * growth_next(g / 100, 10)) for g in linspace(-3, 10, 27)])
+
+
+# ---------------------------------------------------------------------------------------------- power shares
+
+@law("power-shares")
+def shares_later(shares, growth, years, world=None, keep=0.3):
+    """Shares of world output after `years`. shares and growth: lists over all the actors (growth: of total output, per year,
+    over the last ten years). Each growth rate fades toward the world's; keep is the share of the gap that lasts a decade:
+    0.3 is our choice, as in growth-fade (the check uses Pritchett and Summers' 0.205, known before 2015). Returns a list
+    of shares that sums to 1.
+    """
+    if world is None:
+        world = sum(s * g for s, g in zip(shares, growth)) / sum(shares)
+    k = keep ** max(years / 10, 1.0)
+    grown = [s * (1 + world + k * (g - world)) ** years for s, g in zip(shares, growth)]
+    total = sum(grown)
+    return [x / total for x in grown]
+
+
+@check("power-shares")
+def china_2025():
+    """China's share of world output in 2025, percent, from the state of 2015 (market prices, constant 2015 dollars, 151
+    countries): China .1508 growing 9.58 % a year 2005-15, the rest 2.13 %, the world 2.94 %."""
+    return 100 * shares_later([0.1508, 0.8492], [0.0958, 0.0213], 10, world=0.0294, keep=0.205)[0]
+
+
+@curve("power-shares")
+def china_path():
+    return dict(x="year", xunit="year", y="China's share of world output, from the state of 2015", yunit="percent",
+                line=[(2015 + t, 100 * shares_later([0.1508, 0.8492], [0.0958, 0.0213], t, world=0.0294)[0]) for t in range(0, 26)],
+                points=[(2005, 8.05), (2015, 15.08), (2025, 19.70)], source="World Bank GDP per person and population, our sum")
+
+
+# ---------------------------------------------------------------------------------------------- crowd forecast
+
+# How strongly the errors of two forecasters go together. 0.801 (growth) and 0.580 (inflation), one step ahead, US Survey of
+# Professional Forecasters, as fitted in arXiv 2503.09287.
+RHO = (0.801 + 0.580) / 2
+
+
+def error_left(k, rho=RHO):
+    """Root mean square error of the average of k forecasts, as a share of that of one typical forecaster."""
+    return sqrt(rho + (1 - rho) / k)
+
+
+@law("crowd-forecast")
+def pooled_chance(chances):
+    """The plain average of several people's chances for the same event."""
+    return sum(chances) / len(chances)
+
+
+@check("crowd-forecast")
+def gain_of_four():
+    return 100 * (1 - error_left(4))
+
+
+@curve("crowd-forecast")
+def floor():
+    return dict(x="forecasts averaged", xunit="number", y="error left, against one forecaster", yunit="percent", logx=True,
+                line=[(k, 100 * error_left(k)) for k in logspace(1, 100, 40)])

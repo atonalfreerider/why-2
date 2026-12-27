@@ -1,0 +1,893 @@
+{
+ "era": "galaxies",
+ "left_out": {},
+ "laws": [
+  {
+   "id": "jeans-mass",
+   "name": "The smallest cloud that can fall in",
+   "title": "Jeans's criterion for collapse",
+   "who": "James Jeans 1902",
+   "forms": [
+    "pull",
+    "balance"
+   ],
+   "grade": "rule",
+   "why_grade": "Sets the right scale where gas pressure fights gravity. In the thin gas between galaxies 11 billion years ago the measured smoothing length is 2.4 times shorter than the warmth then gives, partly because that gas had been colder before.",
+   "tex": "\\lambda_J = c_s\\sqrt{\\frac{\\pi}{G\\rho}}, \\qquad M_J \\approx \\rho\\,\\lambda_J^3",
+   "line": "λ = c √(π/Gρ); smaller clouds do not fall in",
+   "says": "A cloud of gas falls together only if it is big enough for its own pull to beat its pressure.",
+   "symbols": [
+    [
+     "\\lambda_J",
+     "smallest length that can collapse",
+     "m"
+    ],
+    [
+     "c_s",
+     "speed of sound in the gas",
+     "m/s"
+    ],
+    [
+     "G",
+     "strength of gravity",
+     "m³/(kg s²)"
+    ],
+    [
+     "\\rho",
+     "density of all matter there",
+     "kg/m³"
+    ],
+    [
+     "M_J",
+     "smallest mass that can collapse",
+     "kg"
+    ]
+   ],
+   "starts": {
+    "after_bang_years": 380000
+   },
+   "still": true,
+   "foretells": "Which clumps of gas will fall together and which will only ring like sound, and so the smallest thing that can form at a given time.",
+   "sees": {
+    "how_far": "about the time a cloud needs to fall together",
+    "what_ends_it": "gas that warms or cools and moves the limit; stirring and magnetic fields, which the law leaves out"
+   },
+   "holds": "Gas of even warmth, nearly at rest, held by its own pull and that of the matter it lies in.",
+   "breaks": "Stirred or magnetised gas, and gas that still remembers being colder. The textbook derivation also assumes an even, still background that cannot exist.",
+   "needs": [
+    "recombination",
+    "free-fall"
+   ],
+   "hands_on": [
+    "halo-numbers",
+    "cloud-collapse"
+   ],
+   "check": {
+    "question": "Below what length, in today's measure, is the thin gas between galaxies smoothed out, 11 billion years ago?",
+    "measured": 72.5,
+    "error": 20,
+    "unit": "thousand parsecs",
+    "basis": "study",
+    "source": "Rorai and others 2017, Science 356, 418: pairs of quasars close together on the sky",
+    "url": "https://arxiv.org/abs/1704.08366",
+    "fitted": false,
+    "note": "Redshift 2.4, table S2 (+23, -17). The forecast is 1/k = c_s/√(4πGρ), with ρ all matter and gas at 10,000 K; this is λ_J divided by 2π. At 15,000 K, the middle of what the paper allows, it would be 217, a larger miss. Simulations that follow the gas's whole warmth history match the data.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "the law",
+     "source": "J. H. Jeans, The stability of a spherical nebula, Phil. Trans. A 199, 1902",
+     "url": ""
+    },
+    {
+     "what": "measured length",
+     "source": "Rorai and others 2017",
+     "url": "https://arxiv.org/abs/1704.08366"
+    }
+   ]
+  },
+  {
+   "id": "free-fall",
+   "name": "How fast a cloud can fall together",
+   "title": "The free-fall time",
+   "who": "Follows from Newton's gravity of 1687",
+   "forms": [
+    "pull"
+   ],
+   "grade": "rule",
+   "why_grade": "A floor that holds: nothing falls together faster under its own pull. As a clock it is poor: cold clumps of gas in Aquila live four to five free-fall times before a star forms, held up by pressure, stirring and magnetic fields.",
+   "tex": "t_{ff} = \\sqrt{\\frac{3\\pi}{32\\,G\\rho}}",
+   "line": "t = √(3π / 32Gρ)",
+   "says": "The denser a cloud, the faster it can fall in: a hundred times denser means ten times faster.",
+   "symbols": [
+    [
+     "t_{ff}",
+     "time to fall together",
+     "s"
+    ],
+    [
+     "G",
+     "strength of gravity",
+     "m³/(kg s²)"
+    ],
+    [
+     "\\rho",
+     "mean density at the start",
+     "kg/m³"
+    ]
+   ],
+   "starts": {
+    "years_ago": 13700000000
+   },
+   "still": true,
+   "foretells": "The shortest time in which a cloud, a galaxy or the core of a dying star can collapse.",
+   "sees": {
+    "how_far": "one fall: under a second in a dying star, hundreds of thousands of years in a clump of gas, billions of years for a cluster of galaxies",
+    "what_ends_it": "anything that pushes back: pressure, spin, stirring, magnetic fields"
+   },
+   "holds": "A round ball at rest, even inside, with nothing holding it up.",
+   "breaks": "Any support slows it, and an uneven ball falls unevenly, its dense middle first.",
+   "needs": [
+    "kepler-newton"
+   ],
+   "hands_on": [
+    "jeans-mass",
+    "cloud-collapse",
+    "star-formation-law",
+    "core-collapse",
+    "gas-cooling"
+   ],
+   "check": {
+    "question": "How long does a dense cold clump in the Aquila clouds live before a star forms in it?",
+    "measured": 0.75,
+    "error": 0,
+    "unit": "million years",
+    "basis": "study",
+    "source": "Könyves and others 2015, A&A 584, A91: Herschel census of dense cores",
+    "url": "https://arxiv.org/abs/1507.05926",
+    "fitted": false,
+    "note": "Lifetime at the median density of 40,000 molecules per cm³, from counts of clumps and young stars (section 5.1, where it is called about 4 to 5 free-fall times). The densest clumps, over a million per cm³, do live only about one.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "the law",
+     "source": "Newtonian dynamics of a pressureless sphere; textbook result",
+     "url": ""
+    },
+    {
+     "what": "measured lifetime",
+     "source": "Könyves and others 2015",
+     "url": "https://arxiv.org/abs/1507.05926"
+    }
+   ]
+  },
+  {
+   "id": "halo-numbers",
+   "name": "How many dark clumps of each size form",
+   "title": "Halo mass function of Press-Schechter and Sheth-Tormen",
+   "who": "Press and Schechter 1974; Sheth and Tormen 1999",
+   "forms": [
+    "disorder",
+    "chance"
+   ],
+   "grade": "rule",
+   "why_grade": "Matches computer universes well. Fed only with the oldest light, it puts 6 per cent of all matter in big clusters; X-ray counts give 4.4. Weighing clusters is the weak side: an older count found less than half of the forecast.",
+   "tex": "f(\\nu) = A\\sqrt{\\frac{2a\\nu^2}{\\pi}}\\left(1+(a\\nu^2)^{-p}\\right)e^{-a\\nu^2/2}, \\quad \\nu = \\frac{\\delta_c}{\\sigma(M)}",
+   "line": "share ∝ ν e^(−aν²/2) (1+(aν²)^−p), ν = 1.686/σ(M)",
+   "says": "From how lumpy the first light was follows how many dark clumps of each weight the universe holds.",
+   "symbols": [
+    [
+     "f(\\nu)",
+     "share of matter in clumps, per step in ln ν",
+     ""
+    ],
+    [
+     "\\nu",
+     "how rare a clump of this mass is",
+     ""
+    ],
+    [
+     "\\delta_c",
+     "unevenness needed to collapse, 1.686",
+     ""
+    ],
+    [
+     "\\sigma(M)",
+     "typical unevenness on the scale of mass M",
+     ""
+    ],
+    [
+     "a",
+     "0.707, fitted to computer runs",
+     ""
+    ],
+    [
+     "p",
+     "0.3, fitted to computer runs",
+     ""
+    ],
+    [
+     "A",
+     "0.322, makes all shares add to one",
+     ""
+    ]
+   ],
+   "starts": {
+    "years_ago": 13700000000
+   },
+   "still": true,
+   "foretells": "How many dark clumps of each weight, and so roughly how many galaxies and clusters, there will be in a large patch of space, at any age of the universe.",
+   "sees": {
+    "how_far": "for dark clumps, as long as gravity alone rules",
+    "what_ends_it": "what gas, stars and black holes do inside the clumps, and the unknown future of dark energy"
+   },
+   "holds": "Dark matter moving under gravity alone, from the first ripples to today.",
+   "breaks": "It counts dark clumps, not galaxies: what shines inside them needs the physics of gas. The rarest early giants test it to its limit.",
+   "needs": [
+    "jeans-mass",
+    "structure-growth"
+   ],
+   "hands_on": [
+    "gas-cooling",
+    "cosmic-star-history"
+   ],
+   "check": {
+    "question": "What share of all matter lies inside galaxy clusters heavier than 100 million million Suns?",
+    "measured": 4.4,
+    "error": 0.44,
+    "unit": "per cent",
+    "basis": "study",
+    "source": "Böhringer, Chon and Fukugita 2017, A&A: REFLEX II, the mass function of galaxy clusters",
+    "url": "https://arxiv.org/abs/1708.02449",
+    "fitted": false,
+    "note": "Within r200. The abstract says the mass function is good to better than 10 per cent (taken as the error). Their curve was fitted to X-ray counts using formulas of this family, so the measured side is not free of theory. Inputs here are Planck's; masses converted with a usual clump profile.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "the law",
+     "source": "Sheth and Tormen 1999, MNRAS 308, 119",
+     "url": ""
+    },
+    {
+     "what": "measured share",
+     "source": "Böhringer, Chon and Fukugita 2017",
+     "url": "https://arxiv.org/abs/1708.02449"
+    },
+    {
+     "what": "the older, lower count",
+     "source": "Reiprich and Böhringer 2002",
+     "url": "https://arxiv.org/abs/astro-ph/0111285"
+    }
+   ]
+  },
+  {
+   "id": "virial",
+   "name": "Weighing a swarm by its speeds",
+   "title": "The virial theorem",
+   "who": "Clausius 1870; Zwicky 1933 for the Coma cluster",
+   "forms": [
+    "balance",
+    "pull"
+   ],
+   "grade": "rule",
+   "why_grade": "For the Coma cluster the speeds give within 3 per cent of the newest weighing by bent light. The two roads share only the scale of distances. Clusters still merging can be far off. In 1933 it showed Zwicky that most of the mass there is unseen.",
+   "tex": "2\\langle K\\rangle + \\langle U\\rangle = 0",
+   "line": "2 × energy of motion = − energy of the pull",
+   "says": "In a settled swarm the speeds tell the weight: the faster its members fly, the more mass holds them.",
+   "symbols": [
+    [
+     "K",
+     "energy of motion, on average",
+     "J"
+    ],
+    [
+     "U",
+     "energy of the mutual pull, on average",
+     "J"
+    ]
+   ],
+   "starts": {
+    "years_ago": 13600000000
+   },
+   "still": true,
+   "foretells": "The weight of a star cluster, galaxy or cluster of galaxies from how fast its members move, and so whether it will hold together.",
+   "sees": {
+    "how_far": "as long as the swarm stays settled, billions of years for a cluster",
+    "what_ends_it": "something large falling in, which shakes the swarm out of balance"
+   },
+   "holds": "A bound swarm that has had time to settle, seen out to its edge.",
+   "breaks": "Swarms still falling together or being torn apart, and cases where only the bright middle is seen.",
+   "needs": [
+    "kepler-newton"
+   ],
+   "hands_on": [
+    "rotation-curve",
+    "black-hole-sigma",
+    "gas-cooling"
+   ],
+   "check": {
+    "question": "What does the Coma cluster of galaxies weigh?",
+    "measured": 8.2,
+    "error": 0.7,
+    "unit": "10^14 solar masses",
+    "basis": "study",
+    "source": "HyeongHan and others 2026, weak gravitational lensing of Coma (M200)",
+    "url": "https://arxiv.org/abs/2606.12523",
+    "fitted": false,
+    "note": "Speed spread 947 ± 31 km/s (Sohn and others 2017); weight taken as V³/(10GH) with V = √2 σ and H = 70, the virial balance of a ball with flat circling speed. The error of the speeds alone moves the forecast by 10 per cent. Earlier lensing values for Coma spread widely, so a 3 per cent match is partly luck.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "the law",
+     "source": "Zwicky 1933, in English translation",
+     "url": "https://arxiv.org/abs/1711.01693"
+    },
+    {
+     "what": "speeds of Coma's galaxies",
+     "source": "Sohn and others 2017",
+     "url": "https://arxiv.org/abs/1612.06428"
+    },
+    {
+     "what": "weight by bent light",
+     "source": "HyeongHan and others 2026",
+     "url": "https://arxiv.org/abs/2606.12523"
+    }
+   ]
+  },
+  {
+   "id": "gas-cooling",
+   "name": "Why galaxies stop growing",
+   "title": "The cooling criterion for galaxy formation",
+   "who": "Rees and Ostriker 1977; Silk 1977; White and Rees 1978",
+   "forms": [
+    "limit"
+   ],
+   "grade": "model",
+   "why_grade": "It lands 30 per cent below the clump weight that makes stars best, but ten times more or less of heavy elements moves it about threefold. Cooling alone builds far too many giants; gas blown out by black holes seems to be needed too.",
+   "tex": "t_{cool} = \\frac{\\frac{3}{2}\\,n k T}{n_e n_H \\Lambda(T)} < t_{ff}",
+   "line": "galaxy grows if cooling time < falling time",
+   "says": "A galaxy grows only while its gas loses heat faster than it would fall; the heaviest clumps stay hot.",
+   "symbols": [
+    [
+     "t_{cool}",
+     "time for the gas to lose its heat",
+     "s"
+    ],
+    [
+     "n",
+     "particles of gas per volume",
+     "1/m³"
+    ],
+    [
+     "k",
+     "Boltzmann's constant",
+     "J/K"
+    ],
+    [
+     "T",
+     "warmth of the fallen gas",
+     "K"
+    ],
+    [
+     "n_e",
+     "electrons per volume",
+     "1/m³"
+    ],
+    [
+     "n_H",
+     "hydrogen nuclei per volume",
+     "1/m³"
+    ],
+    [
+     "\\Lambda",
+     "how well the gas radiates",
+     "W m³"
+    ],
+    [
+     "t_{ff}",
+     "free-fall time",
+     "s"
+    ]
+   ],
+   "starts": {
+    "years_ago": 13600000000
+   },
+   "still": true,
+   "foretells": "Which dark clumps will grow a large galaxy and which will keep their gas as a hot cloud, as clusters do.",
+   "sees": {
+    "how_far": "billions of years",
+    "what_ends_it": "black holes and exploding stars that reheat the gas, and mergers"
+   },
+   "holds": "Gas that fell into a dark clump and was heated by the fall.",
+   "breaks": "Cold streams that pour straight in at early times, and reheating by stars and black holes.",
+   "needs": [
+    "virial",
+    "free-fall",
+    "halo-numbers"
+   ],
+   "hands_on": [
+    "star-formation-law",
+    "cosmic-star-history"
+   ],
+   "check": {
+    "question": "At what weight of dark clump is gas turned into stars most efficiently?",
+    "measured": 1.0,
+    "error": 0,
+    "unit": "10^12 solar masses",
+    "basis": "study",
+    "source": "Behroozi, Wechsler and Conroy 2013, ApJ 770, 57",
+    "url": "https://arxiv.org/abs/1207.6105",
+    "fitted": false,
+    "note": "Forecast: cooling time equal to free-fall time at redshift 2, with a tenth of the Sun's heavy elements (usual values); with 3 hundredths it gives 0.38, with the Sun's share 2.3. Cooling fit: Dekel and Birnboim 2006. The measured value is found by matching galaxy counts to dark clumps.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "the law",
+     "source": "Rees and Ostriker 1977, MNRAS 179, 541",
+     "url": ""
+    },
+    {
+     "what": "cooling fit",
+     "source": "Dekel and Birnboim 2006",
+     "url": "https://arxiv.org/abs/astro-ph/0412300"
+    },
+    {
+     "what": "measured weight",
+     "source": "Behroozi, Wechsler and Conroy 2013",
+     "url": "https://arxiv.org/abs/1207.6105"
+    }
+   ]
+  },
+  {
+   "id": "rotation-curve",
+   "name": "How fast a galaxy turns",
+   "title": "Rotation curves and the baryonic Tully-Fisher rule",
+   "who": "Rubin and Ford 1970; Tully and Fisher 1977; McGaugh and others 2000",
+   "forms": [
+    "pull",
+    "scaling"
+   ],
+   "grade": "rule",
+   "why_grade": "With only the seen matter Newton gives Andromeda about 140 km/s far out; 230 are measured, so something is unseen or gravity differs. The rule from seen mass to outer speed holds widely, but Andromeda has two flat parts, so one must be chosen.",
+   "tex": "v^2 = \\frac{G\\,M(<r)}{r}, \\qquad M_b = A\\,v_f^4",
+   "line": "seen mass in Suns = 47 × (outer speed in km/s)⁴",
+   "says": "Far out, a galaxy turns at a speed set by its stars and gas, but faster than their pull explains.",
+   "symbols": [
+    [
+     "v",
+     "speed of circling at distance r",
+     "m/s"
+    ],
+    [
+     "G",
+     "strength of gravity",
+     "m³/(kg s²)"
+    ],
+    [
+     "M(<r)",
+     "all mass inside r, seen or not",
+     "kg"
+    ],
+    [
+     "r",
+     "distance from the middle",
+     "m"
+    ],
+    [
+     "M_b",
+     "mass in stars and gas",
+     "solar masses"
+    ],
+    [
+     "A",
+     "47 ± 6, fitted to gas-rich galaxies",
+     "solar masses s⁴/km⁴"
+    ],
+    [
+     "v_f",
+     "flat outer speed",
+     "km/s"
+    ]
+   ],
+   "starts": {
+    "years_ago": 13400000000
+   },
+   "still": true,
+   "foretells": "The outer speed of a galaxy from its stars and gas alone and, turned round, how bright and so how far a galaxy is from how fast it turns.",
+   "sees": {
+    "how_far": "as long as the galaxy is left alone",
+    "what_ends_it": "a close pass or a merger that stirs the disc"
+   },
+   "holds": "Discs of gas and stars that turn in order, far from their middle.",
+   "breaks": "Galaxies shaken by neighbours, a few that seem to lack dark matter, and inner parts where the shape of the matter counts.",
+   "needs": [
+    "kepler-newton",
+    "virial"
+   ],
+   "hands_on": [
+    "galaxy-merger"
+   ],
+   "check": {
+    "question": "How fast does gas circle the Andromeda galaxy in its outer flat part?",
+    "measured": 230,
+    "error": 4,
+    "unit": "km/s",
+    "basis": "study",
+    "source": "Chemin, Carignan and Foster 2009, ApJ 705, 1395",
+    "url": "https://arxiv.org/abs/0909.3846",
+    "fitted": false,
+    "note": "Chemin finds flat parts at 264 ± 4 and 230 ± 4 km/s and a rise to 275 in the outermost gas; the outer flat part is taken. Stars 1.25 (1.0 to 1.5) × 10^11 Suns (Tamm 2012), gas 4.23 × 10^9 of hydrogen, times 1.36 for helium. The range of star mass moves the forecast from about 218 to 240.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "the rule and A",
+     "source": "McGaugh 2012",
+     "url": "https://arxiv.org/abs/1107.2934"
+    },
+    {
+     "what": "measured speeds and gas",
+     "source": "Chemin, Carignan and Foster 2009",
+     "url": "https://arxiv.org/abs/0909.3846"
+    },
+    {
+     "what": "star mass of Andromeda",
+     "source": "Tamm and others 2012",
+     "url": "https://arxiv.org/abs/1208.5712"
+    }
+   ]
+  },
+  {
+   "id": "star-formation-law",
+   "name": "How fast gas turns into stars",
+   "title": "The Kennicutt-Schmidt law",
+   "who": "Maarten Schmidt 1959; Robert Kennicutt 1998",
+   "forms": [
+    "scaling"
+   ],
+   "grade": "rule",
+   "why_grade": "Holds over a wide range of galaxies, with wide scatter. For the Sun's neighbourhood it gives 3.4 where the stars suggest 2.4. Measured in small patches for molecular gas alone, the power is 1.0, not 1.4.",
+   "tex": "\\Sigma_{SFR} = a\\,\\Sigma_{gas}^{1.4}",
+   "line": "new stars ∝ gas^1.4, both per area of disc",
+   "says": "Where gas lies twice as thick on a galaxy's disc, stars form about two and a half times as fast.",
+   "symbols": [
+    [
+     "\\Sigma_{SFR}",
+     "stars formed per time and area",
+     "solar masses/yr/kpc²"
+    ],
+    [
+     "\\Sigma_{gas}",
+     "gas per area of disc",
+     "solar masses/pc²"
+    ],
+    [
+     "a",
+     "0.00025, fitted to 97 galaxies",
+     "solar masses/yr/kpc²"
+    ]
+   ],
+   "starts": {
+    "years_ago": 13600000000
+   },
+   "still": true,
+   "foretells": "How quickly a galaxy will use up its gas and how many young stars it will have.",
+   "sees": {
+    "how_far": "about as long as the gas lasts, one to a few billion years",
+    "what_ends_it": "new gas falling in, or gas being blown out"
+   },
+   "holds": "Whole discs of galaxies, or large regions of them.",
+   "breaks": "Single clouds, and thin outer discs where stars form far less than the rule says.",
+   "needs": [
+    "free-fall",
+    "gas-cooling"
+   ],
+   "hands_on": [
+    "cosmic-star-history"
+   ],
+   "check": {
+    "question": "How many solar masses of stars form in a billion years on a square parsec of disc near the Sun?",
+    "measured": 2.4,
+    "error": 0,
+    "unit": "solar masses per pc² per billion years",
+    "basis": "derived",
+    "source": "Fuchs, Jahreiss and Flynn 2008: a Schmidt-Kennicutt law in the Milky Way disk",
+    "url": "https://arxiv.org/abs/0810.1656",
+    "fitted": false,
+    "note": "Gas of 6.5 solar masses per pc² (Dame 1993, as used there). The paper calls its rate a rough estimate, from how much the disc of stars grew in 3 billion years, and on its graph the point lies right on the rule: 40 per cent is within the scatter. The Milky Way is not among Kennicutt's galaxies. The forecast goes as gas^1.4, so the gas figure matters much.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "the law",
+     "source": "Kennicutt 1998",
+     "url": "https://arxiv.org/abs/astro-ph/9712213"
+    },
+    {
+     "what": "local gas and star making",
+     "source": "Fuchs, Jahreiss and Flynn 2008",
+     "url": "https://arxiv.org/abs/0810.1656"
+    },
+    {
+     "what": "power 1.0 in small patches",
+     "source": "Bigiel and others 2008",
+     "url": "https://arxiv.org/abs/0810.2541"
+    }
+   ]
+  },
+  {
+   "id": "cosmic-star-history",
+   "name": "When the universe made its stars",
+   "title": "Cosmic star-formation history",
+   "who": "Lilly and Madau and others 1996; Madau and Dickinson 2014",
+   "forms": [
+    "limit",
+    "growth"
+   ],
+   "grade": "model",
+   "why_grade": "A curve fitted to counts up to redshift 8; newer Webb counts up to redshift 6 broadly agree. Run on to redshift 13.5, about 300 million years after the start, it gives eight times more star making than Webb counts there.",
+   "tex": "\\psi(z) = 0.015\\,\\frac{(1+z)^{2.7}}{1+\\left(\\frac{1+z}{2.9}\\right)^{5.6}}",
+   "line": "ψ = 0.015 (1+z)^2.7 / (1 + ((1+z)/2.9)^5.6)",
+   "says": "Star making rose, peaked 3.5 billion years after the start, and has since fallen about ninefold.",
+   "symbols": [
+    [
+     "\\psi",
+     "stars formed per year in a cubic megaparsec",
+     "solar masses/yr/Mpc³"
+    ],
+    [
+     "z",
+     "redshift: how far back one looks",
+     ""
+    ]
+   ],
+   "starts": {
+    "years_ago": 13600000000
+   },
+   "still": true,
+   "foretells": "How many stars, and with them heavy elements, the universe had made by any age, and that star making will go on fading.",
+   "sees": {
+    "how_far": "a few billion years ahead, if the decline of today holds",
+    "what_ends_it": "it is a fit with no mechanism inside: beyond the counted years it can be badly wrong"
+   },
+   "holds": "Averages over very large volumes, from about redshift 8 to today.",
+   "breaks": "Before redshift 8, and for any single galaxy.",
+   "needs": [
+    "gas-cooling",
+    "star-formation-law",
+    "halo-numbers",
+    "star-numbers"
+   ],
+   "hands_on": [
+    "how-many-others"
+   ],
+   "check": {
+    "question": "How many solar masses of stars formed per year in a cubic megaparsec about 300 million years after the start?",
+    "measured": 0.000296,
+    "error": 0.00011,
+    "unit": "solar masses per year per Mpc³",
+    "basis": "derived",
+    "source": "McLeod and others 2026, James Webb, table 4 (redshift 13.5)",
+    "url": "https://arxiv.org/abs/2604.16666",
+    "fitted": false,
+    "note": "Ultraviolet light density, log 24.41 (+0.15, -0.16) down to brightness -17, times 1.15e-28 (Madau and Dickinson's own factor and mix of star weights). Ultraviolet misses stars hidden by dust, thought to be few so early.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "the curve",
+     "source": "Madau and Dickinson 2014, equation 15",
+     "url": "https://arxiv.org/abs/1403.0007"
+    },
+    {
+     "what": "measured at the dawn",
+     "source": "McLeod and others 2026",
+     "url": "https://arxiv.org/abs/2604.16666"
+    },
+    {
+     "what": "newer counts to redshift 6 agree",
+     "source": "Hydrogen lines with Webb, 2026",
+     "url": "https://arxiv.org/abs/2610.19318"
+    }
+   ]
+  },
+  {
+   "id": "black-hole-sigma",
+   "name": "How big a galaxy's black hole is",
+   "title": "The M-sigma relation",
+   "who": "Ferrarese and Merritt 2000; Gebhardt and others 2000",
+   "forms": [
+    "scaling"
+   ],
+   "grade": "rule",
+   "why_grade": "Tight for elliptical galaxies, with a scatter near a factor of two. Tried on our own galaxy, which was left out of the fit, it gives four times too much. Galaxies with flat, disc-grown middles follow it badly.",
+   "tex": "M_{BH} = 3.1\\times 10^8\\,M_{\\odot}\\left(\\frac{\\sigma}{200\\,\\text{km/s}}\\right)^{4.4}",
+   "line": "black hole = 3.1×10⁸ Suns × (σ / 200 km/s)^4.4",
+   "says": "The faster the stars swarm in a galaxy's middle, the heavier the black hole that sits there.",
+   "symbols": [
+    [
+     "M_{BH}",
+     "mass of the central black hole",
+     "kg"
+    ],
+    [
+     "M_{\\odot}",
+     "mass of the Sun",
+     "kg"
+    ],
+    [
+     "\\sigma",
+     "spread of star speeds in the bulge",
+     "km/s"
+    ]
+   ],
+   "starts": {
+    "years_ago": 13300000000
+   },
+   "still": true,
+   "foretells": "Roughly how heavy an unseen black hole is, from starlight alone.",
+   "sees": {
+    "how_far": "billions of years for a galaxy left alone",
+    "what_ends_it": "mergers and long feeding, which move hole and bulge at different paces"
+   },
+   "holds": "Elliptical galaxies and classical bulges near us.",
+   "breaks": "Disc-grown bulges and small galaxies. In the early universe Webb finds holes far too heavy for their galaxies' stars.",
+   "needs": [
+    "virial",
+    "eddington-limit"
+   ],
+   "hands_on": [],
+   "check": {
+    "question": "How heavy is the black hole at the centre of the Milky Way?",
+    "measured": 4.297,
+    "error": 0.042,
+    "unit": "million solar masses",
+    "basis": "measured",
+    "source": "GRAVITY Collaboration 2022, from the orbits of stars",
+    "url": "https://arxiv.org/abs/2112.07478",
+    "fitted": false,
+    "note": "σ = 105 km/s from Kormendy and Ho 2013, table 1. Error 0.012 statistical and 0.040 systematic. The Milky Way's middle counts as a disc-grown bulge, which the relation does not claim to cover.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "the relation, equation 7",
+     "source": "Kormendy and Ho 2013",
+     "url": "https://arxiv.org/abs/1304.7762"
+    },
+    {
+     "what": "measured mass",
+     "source": "GRAVITY Collaboration 2022",
+     "url": "https://arxiv.org/abs/2112.07478"
+    },
+    {
+     "what": "early heavy holes",
+     "source": "Pacucci and others 2023",
+     "url": "https://arxiv.org/abs/2308.12331"
+    }
+   ]
+  },
+  {
+   "id": "galaxy-merger",
+   "name": "When we may meet Andromeda",
+   "title": "The timing argument and the fate of the Local Group",
+   "who": "Kahn and Woltjer 1959; van der Marel 2012; Sawala 2025",
+   "forms": [
+    "pull",
+    "chance"
+   ],
+   "grade": "model",
+   "why_grade": "This old reckoning gives the pair 4.1 million million Suns; the flight of nearby galaxies gives 2.5. The merger forecast moved from expected (2012) to even odds (2025) to 94 per cent (a Gaia preprint, December 2026, not yet checked by others).",
+   "tex": "t = \\sqrt{\\frac{a^3}{G M}}\\,(\\eta - e\\sin\\eta), \\qquad r = a\\,(1 - e\\cos\\eta)",
+   "line": "t = √(a³/GM) (η − e sin η), r = a (1 − e cos η)",
+   "says": "Andromeda and our galaxy fall towards each other; whether they merge hangs on a small sideways speed.",
+   "symbols": [
+    [
+     "t",
+     "time since the two were together",
+     "s"
+    ],
+    [
+     "a",
+     "half the long axis of the path",
+     "m"
+    ],
+    [
+     "G",
+     "strength of gravity",
+     "m³/(kg s²)"
+    ],
+    [
+     "M",
+     "mass of both together",
+     "kg"
+    ],
+    [
+     "\\eta",
+     "angle that marks the place on the path",
+     ""
+    ],
+    [
+     "e",
+     "how long drawn the path is",
+     ""
+    ],
+    [
+     "r",
+     "distance between the two",
+     "m"
+    ]
+   ],
+   "starts": {
+    "years_ago": 13500000000
+   },
+   "still": true,
+   "foretells": "Whether and roughly when two galaxies will meet, and how much unseen mass they must hold.",
+   "sees": {
+    "how_far": "about one passing, a few billion years; beyond that only odds",
+    "what_ends_it": "errors in the sideways speed, the pull of smaller neighbours, and friction between the dark halos"
+   },
+   "holds": "Two bound galaxies with little else pulling on them.",
+   "breaks": "Third galaxies, and dark halos that overlap and drag on each other.",
+   "needs": [
+    "kepler-newton",
+    "rotation-curve"
+   ],
+   "hands_on": [],
+   "check": {
+    "question": "What do the Milky Way and Andromeda together weigh?",
+    "measured": 2.47,
+    "error": 0.15,
+    "unit": "10^12 solar masses",
+    "basis": "study",
+    "source": "Makarov and others 2025, from how nearby galaxies fly outward",
+    "url": "https://arxiv.org/abs/2505.06642",
+    "fitted": false,
+    "note": "Timing argument with distance 761 kpc (Li 2021), approach 109.3 km/s (van der Marel 2012), sideways 19.4 km/s (Wu 2026) and age 13.8 billion years. Adding the push of dark energy raises it to 4.7 with these numbers (Strigari 2025 finds about 5), so leaving it out is not the cause of the miss.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "the argument",
+     "source": "Kahn and Woltjer 1959, ApJ 130, 705",
+     "url": ""
+    },
+    {
+     "what": "approach speed, 2012 forecast",
+     "source": "van der Marel and others 2012",
+     "url": "https://arxiv.org/abs/1205.6864"
+    },
+    {
+     "what": "even odds",
+     "source": "Sawala and others 2025",
+     "url": "https://arxiv.org/abs/2408.00064"
+    },
+    {
+     "what": "94 per cent, preprint",
+     "source": "Wu, Huang and Zhang 2026, Gaia DR4",
+     "url": "https://arxiv.org/abs/2612.10982"
+    },
+    {
+     "what": "distance",
+     "source": "Li and others 2021",
+     "url": "https://arxiv.org/abs/2107.08029"
+    },
+    {
+     "what": "independent mass",
+     "source": "Makarov and others 2025",
+     "url": "https://arxiv.org/abs/2505.06642"
+    },
+    {
+     "what": "timing mass with dark energy",
+     "source": "Strigari 2025",
+     "url": "https://arxiv.org/abs/2508.18061"
+    }
+   ]
+  }
+ ]
+}

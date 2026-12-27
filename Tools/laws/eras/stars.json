@@ -1,0 +1,1154 @@
+{
+ "era": "stars",
+ "left_out": {},
+ "laws": [
+  {
+   "id": "cloud-collapse",
+   "name": "How heavy a cold cloud can grow",
+   "title": "The Bonnor-Ebert mass",
+   "who": "Ebert 1955 and Bonnor 1956, after Jeans 1902",
+   "forms": [
+    "pull",
+    "balance"
+   ],
+   "grade": "rule",
+   "why_grade": "Gets the scale right. Fed the outside pressure of the Pipe Nebula it gives 1.2 Suns where about 2 are seen; fed the cores' own density it gives 2. That outside pressure is known only to a factor of about two.",
+   "tex": "M_{BE} = 1.18\\,\\frac{c_s^4}{\\sqrt{G^3 P_{ext}}}",
+   "line": "M = 1.18 c⁴ / √(G³ P)",
+   "says": "A cold cloud holds itself up until it outweighs a limit; beyond that it falls in and makes stars.",
+   "symbols": [
+    [
+     "M_{BE}",
+     "heaviest mass that can hold itself up",
+     "kg"
+    ],
+    [
+     "c_s",
+     "speed of sound in the cloud",
+     "m/s"
+    ],
+    [
+     "G",
+     "strength of gravity",
+     "m³/(kg s²)"
+    ],
+    [
+     "P_{ext}",
+     "pressure from the gas around",
+     "Pa"
+    ]
+   ],
+   "starts": {
+    "years_ago": 13600000000
+   },
+   "still": true,
+   "foretells": "Which dark clumps in a cloud will make stars and which will drift apart, and roughly how heavy the stars can be.",
+   "sees": {
+    "how_far": "a few free-fall times, some hundred thousand years",
+    "what_ends_it": "stirred gas, magnetic fields, and jets from young stars next door"
+   },
+   "holds": "Round cold clumps of even warmth, pressed by the gas around them.",
+   "breaks": "Clumps held up by magnetic fields or stirring, long threads of gas, and clumps that never were in balance.",
+   "needs": [
+    "jeans-mass",
+    "free-fall"
+   ],
+   "hands_on": [
+    "star-numbers"
+   ],
+   "check": {
+    "question": "At what weight do the dense cores of the Pipe Nebula start to hold together by their own pull?",
+    "measured": 2.0,
+    "error": 0,
+    "unit": "solar masses",
+    "basis": "study",
+    "source": "Lada and others 2008, ApJ 672, 410: thermal cores under pressure",
+    "url": "https://arxiv.org/abs/0709.1164",
+    "fitted": false,
+    "note": "The paper finds one critical mass of about 2 Suns (the data cross it at 2 to 3). Forecast: gas at 10 K, pressure 100,000 K per cm³ from the weight of the Pipe cloud, which does not use the masses of the cores.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "the law",
+     "source": "Bonnor 1956, MNRAS 116, 351",
+     "url": ""
+    },
+    {
+     "what": "measured cores",
+     "source": "Lada and others 2008",
+     "url": "https://arxiv.org/abs/0709.1164"
+    }
+   ]
+  },
+  {
+   "id": "hydrostatic-balance",
+   "name": "How hot the middle of a star is",
+   "title": "Hydrostatic balance",
+   "who": "Lane 1870; Emden 1907; Eddington 1926",
+   "forms": [
+    "balance",
+    "pull"
+   ],
+   "grade": "law",
+   "why_grade": "The balance is part of every model of the Sun that fits the neutrinos counted. The check uses an old textbook filling and the Sun's surface mix and lands 24 per cent low: the true middle is richer in helium and needs more warmth.",
+   "tex": "\\frac{dP}{dr} = -\\frac{G\\,M(<r)\\,\\rho}{r^2}",
+   "line": "dP/dr = −G M(<r) ρ / r²",
+   "says": "Each layer of a star rests: the push of the hot gas below just carries the weight above.",
+   "symbols": [
+    [
+     "P",
+     "pressure",
+     "Pa"
+    ],
+    [
+     "r",
+     "distance from the middle",
+     "m"
+    ],
+    [
+     "G",
+     "strength of gravity",
+     "m³/(kg s²)"
+    ],
+    [
+     "M(<r)",
+     "mass inside r",
+     "kg"
+    ],
+    [
+     "\\rho",
+     "density at r",
+     "kg/m³"
+    ]
+   ],
+   "starts": {
+    "years_ago": 13600000000
+   },
+   "still": true,
+   "foretells": "The pressure and warmth inside a star or planet at rest, and so what can burn there.",
+   "sees": {
+    "how_far": "as long as the star changes slowly, billions of years for the Sun",
+    "what_ends_it": "the fuel running out, when the core shrinks or bursts"
+   },
+   "holds": "Stars, planets and the air above them, where nothing moves fast.",
+   "breaks": "Exploding, pulsing or fast-spinning bodies, where motion or spin carries part of the weight.",
+   "needs": [
+    "kepler-newton"
+   ],
+   "hands_on": [
+    "fusion-energy",
+    "mass-luminosity",
+    "chandrasekhar",
+    "neutron-star-limit",
+    "eddington-limit"
+   ],
+   "check": {
+    "question": "How warm is the middle of the Sun?",
+    "measured": 15.7,
+    "error": 0.16,
+    "unit": "million kelvin",
+    "basis": "derived",
+    "source": "Fiorentini, Villante and Ricci 2001, from the boron neutrinos caught by SNO and Super-Kamiokande",
+    "url": "https://arxiv.org/abs/hep-ph/0109275",
+    "fitted": false,
+    "note": "Simple forecast: pressure going as density to the power 4/3 (Eddington's filling), particles of 0.61 hydrogen masses. The measured value leans on a solar model's link between these neutrinos and warmth.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "the law",
+     "source": "Eddington 1926, The Internal Constitution of the Stars",
+     "url": ""
+    },
+    {
+     "what": "measured warmth",
+     "source": "Fiorentini, Villante and Ricci 2001",
+     "url": "https://arxiv.org/abs/hep-ph/0109275"
+    }
+   ]
+  },
+  {
+   "id": "stefan-boltzmann",
+   "name": "How much a warm ball glows",
+   "title": "The Stefan-Boltzmann law",
+   "who": "Josef Stefan 1879; Ludwig Boltzmann 1884",
+   "forms": [
+    "disorder",
+    "scaling"
+   ],
+   "grade": "law",
+   "why_grade": "It follows from Planck's law of glowing bodies, well tested in the laboratory. From Betelgeuse's colour and light it gives a width 2 per cent under the measured one, inside the errors of what goes in. No real star is perfectly black.",
+   "tex": "L = 4\\pi R^2\\,\\sigma T^4",
+   "line": "L = 4π R² σ T⁴",
+   "says": "The hotter a body, the brighter it glows: twice as hot, it gives 16 times the light from the same surface.",
+   "symbols": [
+    [
+     "L",
+     "light given out",
+     "W"
+    ],
+    [
+     "R",
+     "radius",
+     "m"
+    ],
+    [
+     "\\sigma",
+     "a constant of nature, 5.67×10⁻⁸",
+     "W/(m² K⁴)"
+    ],
+    [
+     "T",
+     "surface warmth",
+     "K"
+    ]
+   ],
+   "starts": {
+    "years_ago": 13600000000
+   },
+   "still": true,
+   "foretells": "The size of a star from its colour and brightness, and the warmth of a planet from the light it gets.",
+   "sees": {
+    "how_far": "as long as size and warmth stay as they are",
+    "what_ends_it": "the body changing its size or warmth"
+   },
+   "holds": "Bodies that soak up all light that falls on them; stars come close enough.",
+   "breaks": "Shiny or see-through bodies, thin gas that glows in single colours, and things smaller than the waves they send out.",
+   "needs": [
+    "planck-radiation"
+   ],
+   "hands_on": [
+    "planet-temperature",
+    "mass-luminosity"
+   ],
+   "check": {
+    "question": "How wide does the star Betelgeuse look, in thousandths of a second of arc?",
+    "measured": 44.28,
+    "error": 0.15,
+    "unit": "milliarcseconds",
+    "basis": "measured",
+    "source": "Haubois and others 2009, interferometer at 2 micrometres",
+    "url": "https://arxiv.org/abs/0910.4167",
+    "fitted": false,
+    "note": "Light received 111.67 ± 6.49 × 10⁻¹³ W/cm² (Perrin 2004, as used there); warmth 3650 K from the star's spectrum (Levesque 2005), which does not use the width. The width differs by a few units from one colour to another. The inputs are good to a few per cent, far more than the width's error, so the 5 sigma is no failure.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "the law",
+     "source": "Stefan 1879; Boltzmann 1884, Annalen der Physik 22",
+     "url": ""
+    },
+    {
+     "what": "measured width",
+     "source": "Haubois and others 2009",
+     "url": "https://arxiv.org/abs/0910.4167"
+    },
+    {
+     "what": "warmth from the spectrum",
+     "source": "Levesque and others 2005",
+     "url": "https://arxiv.org/abs/astro-ph/0504337"
+    },
+    {
+     "what": "history: Eddington forecast the width before its first measurement in 1920",
+     "source": "Francis G. Pease, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Francis_G._Pease"
+    }
+   ]
+  },
+  {
+   "id": "fusion-energy",
+   "name": "Why the Sun can shine so long",
+   "title": "Mass becomes energy: hydrogen fusion",
+   "who": "Einstein 1905; Eddington 1920; Bethe 1939",
+   "forms": [
+    "symmetry"
+   ],
+   "grade": "law",
+   "why_grade": "The neutrinos this burning must send out were caught at the Earth: 6.7 against 6.5 forecast from sunlight alone, well within the error. That energy and lost mass match has been checked to better than one part in a million.",
+   "tex": "E = \\Delta m\\,c^2",
+   "line": "E = Δm c²; 4 H → He sets free 0.7 % of the mass",
+   "says": "When hydrogen turns into helium, 7 parts in 1000 become light; so a star can shine for billions of years.",
+   "symbols": [
+    [
+     "E",
+     "energy set free",
+     "J"
+    ],
+    [
+     "\\Delta m",
+     "mass that is gone",
+     "kg"
+    ],
+    [
+     "c",
+     "speed of light",
+     "m/s"
+    ]
+   ],
+   "starts": {
+    "years_ago": 13600000000
+   },
+   "still": true,
+   "foretells": "How long a star can shine, and how many neutrinos must stream from it today.",
+   "sees": {
+    "how_far": "about 10 billion years for the Sun on the hydrogen of its core",
+    "what_ends_it": "the core running out of hydrogen, after which the star swells"
+   },
+   "holds": "Every reaction that changes mass; the share of 0.7 per cent is for hydrogen into helium.",
+   "breaks": "The energy rule has no known exception; the lifetime needs to know how much of a star can reach the fire.",
+   "needs": [
+    "mass-from-energy",
+    "gamow-tunnel",
+    "hydrostatic-balance"
+   ],
+   "hands_on": [
+    "mass-luminosity",
+    "young-sun"
+   ],
+   "check": {
+    "question": "How many neutrinos from the Sun cross each square centimetre at the Earth each second, in tens of billions?",
+    "measured": 6.68,
+    "error": 0.6,
+    "unit": "10^10 per cm² per second",
+    "basis": "study",
+    "source": "Borexino collaboration's fluxes added up, as tabled in a 2025 review",
+    "url": "https://arxiv.org/html/2501.09971v1",
+    "fitted": false,
+    "note": "pp 6.1 (±0.5, +0.3, -0.5) × 10^10, beryllium-7 4.99 × 10^9, pep 1.27 × 10^8, CNO 6.7 × 10^8. The forecast uses only sunlight, 1360.8 W/m², and 26.73 MeV per helium less 0.59 MeV carried by the neutrinos.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "the law",
+     "source": "Einstein 1905, Annalen der Physik 18",
+     "url": ""
+    },
+    {
+     "what": "measured neutrinos",
+     "source": "Borexino, in a 2025 review",
+     "url": "https://arxiv.org/html/2501.09971v1"
+    },
+    {
+     "what": "measured sunlight",
+     "source": "Kopp and Lean 2011, total solar irradiance",
+     "url": "https://spot.colorado.edu/~koppg/TSI/"
+    },
+    {
+     "what": "mass and energy checked",
+     "source": "MIT news on Rainville and others 2005",
+     "url": "https://news.mit.edu/2005/emc2"
+    }
+   ]
+  },
+  {
+   "id": "gamow-tunnel",
+   "name": "How particles slip through a wall",
+   "title": "Gamow's tunnelling",
+   "who": "George Gamow 1928; Gurney and Condon 1928",
+   "forms": [
+    "chance"
+   ],
+   "grade": "rule",
+   "why_grade": "One formula spans half-lives from under a millionth of a second to billions of years: uranium-238 comes out 4.6 billion years against 4.5. The heaviest nucleus made, element 118, comes out 16 times too short, as the forming of the helium lump is left out.",
+   "tex": "P \\approx \\exp\\left(-\\frac{2}{\\hbar}\\int_R^b \\sqrt{2m(V(r)-E)}\\,dr\\right)",
+   "line": "chance ∝ exp(−2/ħ ∫ √(2m(V−E)) dr)",
+   "says": "A particle can get through a wall it has not the energy to climb, rarely, and rarer for a thicker wall.",
+   "symbols": [
+    [
+     "P",
+     "chance of getting through at one knock",
+     ""
+    ],
+    [
+     "\\hbar",
+     "Planck's constant over 2π",
+     "J s"
+    ],
+    [
+     "R",
+     "where the wall begins",
+     "m"
+    ],
+    [
+     "b",
+     "where the wall ends",
+     "m"
+    ],
+    [
+     "m",
+     "mass of the particle",
+     "kg"
+    ],
+    [
+     "V(r)",
+     "height of the wall at r",
+     "J"
+    ],
+    [
+     "E",
+     "energy of the particle",
+     "J"
+    ]
+   ],
+   "starts": {
+    "years_ago": 13600000000
+   },
+   "still": true,
+   "foretells": "How fast a kind of nucleus decays, and how fast nuclei can fuse in a star at far less energy than their push asks for.",
+   "sees": {
+    "how_far": "half-lives hold as odds for any time",
+    "what_ends_it": "which single nucleus goes next is pure chance"
+   },
+   "holds": "Particles held in or kept out by a wall of force: alpha decay and fusion.",
+   "breaks": "It is only as good as the shape of the wall; factors of ten remain from what happens inside the nucleus.",
+   "needs": [
+    "quantum-wave",
+    "coulomb"
+   ],
+   "hands_on": [
+    "fusion-energy",
+    "radioactive-clock",
+    "hoyle-state"
+   ],
+   "check": {
+    "question": "How long until half of a sample of element 118 (oganesson-294) has decayed?",
+    "measured": 0.89,
+    "error": 0.31,
+    "unit": "milliseconds",
+    "basis": "measured",
+    "source": "Oganessian and others 2006, Phys. Rev. C 74, 044602",
+    "url": "https://www.osti.gov/biblio/936490",
+    "fitted": false,
+    "note": "0.89 (+1.07, -0.31) ms from three decay chains. Energy from the measured helium energy of 11.65 MeV; wall at the touching of the two pieces, each of radius 1.2 A^(1/3) fm. The forecast leaves out how often the helium lump is ready formed. The same function gives polonium-212 63 ns (measured 294) and uranium-238 4.6 billion years (measured 4.46). With later decay chains the tables now give 0.7 ± 0.3 ms for element 118, which makes the miss 12 times.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "the law",
+     "source": "Gamow 1928, Zeitschrift für Physik 51, 204",
+     "url": ""
+    },
+    {
+     "what": "measured half-life of element 118",
+     "source": "Oganessian and others 2006",
+     "url": "https://www.osti.gov/biblio/936490"
+    },
+    {
+     "what": "uranium-238",
+     "source": "Isotopes of uranium, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Isotopes_of_uranium"
+    },
+    {
+     "what": "polonium-212",
+     "source": "Isotopes of polonium, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Isotopes_of_polonium"
+    },
+    {
+     "what": "later value for element 118, 0.7 ms",
+     "source": "Isotopes of oganesson, Wikipedia (after NUBASE 2020)",
+     "url": "https://en.wikipedia.org/wiki/Isotopes_of_oganesson"
+    }
+   ]
+  },
+  {
+   "id": "mass-luminosity",
+   "name": "Heavy stars shine more and die young",
+   "title": "The mass-luminosity relation",
+   "who": "Hertzsprung and Russell; Eddington 1924",
+   "forms": [
+    "scaling"
+   ],
+   "grade": "rule",
+   "why_grade": "Light rises steeply with mass along the whole main row of stars, but the power is not one number: it changes with mass. For Sirius, the brightest star of the night, 3.5 gives 12.6 Suns of light where 24.7 are measured.",
+   "tex": "\\frac{L}{L_{\\odot}} \\approx \\left(\\frac{M}{M_{\\odot}}\\right)^{3.5}",
+   "line": "light ∝ mass^3.5; life ∝ mass^−2.5",
+   "says": "A star twice as heavy as the Sun shines ten to twenty times brighter, and so burns out far sooner.",
+   "symbols": [
+    [
+     "L",
+     "light of the star",
+     "W"
+    ],
+    [
+     "L_{\\odot}",
+     "light of the Sun",
+     "W"
+    ],
+    [
+     "M",
+     "mass of the star",
+     "kg"
+    ],
+    [
+     "M_{\\odot}",
+     "mass of the Sun",
+     "kg"
+    ]
+   ],
+   "starts": {
+    "years_ago": 13600000000
+   },
+   "still": true,
+   "foretells": "A star's light and length of life from its mass alone, and so when the Sun and other stars leave their calm life.",
+   "sees": {
+    "how_far": "the whole calm life of a star, millions to trillions of years",
+    "what_ends_it": "a close partner that feeds it or takes mass from it"
+   },
+   "holds": "Stars burning hydrogen in their middle.",
+   "breaks": "Giants, white dwarfs and fed stars; below half a Sun and above about 20 the power is quite different.",
+   "needs": [
+    "hydrostatic-balance",
+    "fusion-energy"
+   ],
+   "hands_on": [
+    "star-numbers",
+    "young-sun",
+    "core-collapse"
+   ],
+   "check": {
+    "question": "How much light does Sirius give, counted in Suns?",
+    "measured": 24.74,
+    "error": 0.7,
+    "unit": "solar luminosities",
+    "basis": "measured",
+    "source": "Bond and others 2017, the Sirius system (radius and warmth from Davis and others 2011)",
+    "url": "https://arxiv.org/abs/1703.10625",
+    "fitted": false,
+    "note": "Mass 2.063 ± 0.023 Suns from the orbit of its companion. Sirius was taken as the brightest star of the night, not because it fits. A power of 4, often used near this mass, gives 18: still low.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "the law",
+     "source": "Eddington 1924, MNRAS 84, 308",
+     "url": ""
+    },
+    {
+     "what": "mass and light of Sirius",
+     "source": "Bond and others 2017",
+     "url": "https://arxiv.org/abs/1703.10625"
+    }
+   ]
+  },
+  {
+   "id": "star-numbers",
+   "name": "How many stars of each weight form",
+   "title": "The initial mass function",
+   "who": "Edwin Salpeter 1955; Kroupa 2001; Chabrier 2003",
+   "forms": [
+    "scaling",
+    "chance"
+   ],
+   "grade": "rule",
+   "why_grade": "Salpeter's power fits most young clusters above a few Suns. In the great nursery 30 Doradus it is flatter, 1.90 (2.05 in a second reading): more giants than forecast. Below half a Sun the curve bends over, which Salpeter did not claim.",
+   "tex": "\\frac{dN}{dM} \\propto M^{-2.35}",
+   "line": "number per step of mass ∝ M^−2.35",
+   "says": "Of stars twice as heavy, about five times fewer are born in each equal step of mass.",
+   "symbols": [
+    [
+     "N",
+     "number of newborn stars",
+     ""
+    ],
+    [
+     "M",
+     "mass of a star",
+     "solar masses"
+    ]
+   ],
+   "starts": {
+    "years_ago": 13600000000
+   },
+   "still": true,
+   "foretells": "From a new cloud of stars, how many small ones and how many that will explode, and so how much of which elements.",
+   "sees": {
+    "how_far": "the lives of the stars born, up to billions of years",
+    "what_ends_it": "a cloud in unusual conditions, very early or very dense"
+   },
+   "holds": "Groups of young stars, above about half a Sun.",
+   "breaks": "Below half a Sun, in some dense bursts of star making, and unknown for the first stars.",
+   "needs": [
+    "cloud-collapse",
+    "mass-luminosity"
+   ],
+   "hands_on": [
+    "core-collapse",
+    "cosmic-star-history"
+   ],
+   "check": {
+    "question": "With what power do the newborn stars from 15 to 200 Suns in the 30 Doradus nursery thin out?",
+    "measured": 1.9,
+    "error": 0.32,
+    "unit": "exponent",
+    "basis": "study",
+    "source": "Schneider and others 2018, Science 359, 69",
+    "url": "https://arxiv.org/abs/1807.03821",
+    "fitted": false,
+    "note": "1.90 (+0.37, -0.26), the mean of the two taken as error. Farr and Mandel read the same stars as 2.05 (+0.13, -0.14). Salpeter found 2.35 from stars near the Sun between 0.4 and 10 Suns.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "the law",
+     "source": "Salpeter 1955, ApJ 121, 161",
+     "url": ""
+    },
+    {
+     "what": "30 Doradus",
+     "source": "Schneider and others 2018",
+     "url": "https://arxiv.org/abs/1807.03821"
+    },
+    {
+     "what": "second reading",
+     "source": "Farr and Mandel 2018",
+     "url": "https://arxiv.org/abs/1807.09772"
+    },
+    {
+     "what": "review: mostly the same everywhere",
+     "source": "Bastian, Covey and Meyer 2010",
+     "url": "https://arxiv.org/abs/1001.2965"
+    }
+   ]
+  },
+  {
+   "id": "eddington-limit",
+   "name": "The brightest a body can steadily be",
+   "title": "The Eddington limit",
+   "who": "Arthur Eddington, 1920s",
+   "forms": [
+    "balance"
+   ],
+   "grade": "rule",
+   "why_grade": "Bursts on neutron stars peak 8 per cent above it, or a third above once gravity's reddening of light is counted. One X-ray pulsar shines about a hundred times above it, so some flows get round it.",
+   "tex": "L_{Edd} = \\frac{4\\pi G M m_p c}{\\sigma_T}",
+   "line": "L = 4π G M mₚ c / σ, times 2/(1+X)",
+   "says": "Shine harder than this and the light itself blows the gas away; the limit grows with the weight.",
+   "symbols": [
+    [
+     "L_{Edd}",
+     "greatest steady light, for pure hydrogen",
+     "W"
+    ],
+    [
+     "G",
+     "strength of gravity",
+     "m³/(kg s²)"
+    ],
+    [
+     "M",
+     "mass of the body",
+     "kg"
+    ],
+    [
+     "m_p",
+     "mass of a proton",
+     "kg"
+    ],
+    [
+     "c",
+     "speed of light",
+     "m/s"
+    ],
+    [
+     "\\sigma_T",
+     "target an electron offers to light",
+     "m²"
+    ],
+    [
+     "X",
+     "share of hydrogen in the gas",
+     ""
+    ]
+   ],
+   "starts": {
+    "years_ago": 13600000000
+   },
+   "still": true,
+   "foretells": "The most a star or a feeding black hole can steadily shine, and so roughly how fast a black hole can grow.",
+   "sees": {
+    "how_far": "as long as flow and light stay steady and round",
+    "what_ends_it": "lopsided flows, strong magnetic fields, explosions"
+   },
+   "holds": "Steady round bodies whose hot gas is held only by gravity.",
+   "breaks": "Exploding stars, discs seen down their axis, and strongly magnetic neutron stars.",
+   "needs": [
+    "hydrostatic-balance"
+   ],
+   "hands_on": [
+    "black-hole-sigma",
+    "mass-luminosity"
+   ],
+   "check": {
+    "question": "How bright are the strongest bursts on neutron stars in globular clusters?",
+    "measured": 3.79,
+    "error": 0.15,
+    "unit": "10^31 watts",
+    "basis": "measured",
+    "source": "Kuulkers and others 2003: photospheric radius expansion bursts in globular clusters",
+    "url": "https://arxiv.org/abs/astro-ph/0212028",
+    "fitted": false,
+    "note": "The distances of the clusters turn flux into light. Forecast for a neutron star of 1.4 Suns and gas without hydrogen. Allowing for gravity reddening the light at a radius of 12 km would lower it to about 2.9.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "the law",
+     "source": "Eddington 1921, Zeitschrift für Physik 7, 351",
+     "url": ""
+    },
+    {
+     "what": "measured bursts",
+     "source": "Kuulkers and others 2003",
+     "url": "https://arxiv.org/abs/astro-ph/0212028"
+    },
+    {
+     "what": "a pulsar 100 times above",
+     "source": "Bachetti and others 2014",
+     "url": "https://arxiv.org/abs/1410.3590"
+    }
+   ]
+  },
+  {
+   "id": "chandrasekhar",
+   "name": "The heaviest white dwarf",
+   "title": "The Chandrasekhar limit",
+   "who": "Subrahmanyan Chandrasekhar 1931",
+   "forms": [
+    "balance"
+   ],
+   "grade": "law",
+   "why_grade": "Sirius B's size comes out within 1 per cent of the measured one, and the heaviest white dwarf in our sources has about 1.3 Suns, below the limit of 1.46. A few exploding stars seem to have needed more, perhaps because they spun or two had merged.",
+   "tex": "M_{Ch} \\approx \\frac{5.83}{\\mu_e^2}\\,M_{\\odot}",
+   "line": "M ≤ 5.83 / μ² Suns, about 1.46 Suns",
+   "says": "A dead star held up by its electrons is smaller the heavier it is, and above 1.46 Suns cannot hold.",
+   "symbols": [
+    [
+     "M_{Ch}",
+     "greatest mass of a white dwarf",
+     "kg"
+    ],
+    [
+     "\\mu_e",
+     "particles of the nucleus per electron, about 2",
+     ""
+    ],
+    [
+     "M_{\\odot}",
+     "mass of the Sun",
+     "kg"
+    ]
+   ],
+   "starts": {
+    "years_ago": 13500000000
+   },
+   "still": true,
+   "foretells": "The size of a white dwarf from its mass, and that one fed past the limit must collapse or explode.",
+   "sees": {
+    "how_far": "for ever for a lone white dwarf",
+    "what_ends_it": "gas from a partner, or a merger, that pushes it over the limit"
+   },
+   "holds": "Cold white dwarfs that turn slowly.",
+   "breaks": "Very hot or fast-spinning ones; near the limit Einstein's gravity and reactions in the nuclei lower it a little.",
+   "needs": [
+    "hydrostatic-balance",
+    "uncertainty"
+   ],
+   "hands_on": [
+    "core-collapse",
+    "neutron-star-limit"
+   ],
+   "check": {
+    "question": "How large is Sirius B, the white dwarf beside Sirius, counted in Sun radii?",
+    "measured": 0.008098,
+    "error": 4.6e-05,
+    "unit": "solar radii",
+    "basis": "measured",
+    "source": "Bond and others 2017, the Sirius system",
+    "url": "https://arxiv.org/abs/1703.10625",
+    "fitted": false,
+    "note": "Mass 1.018 Suns from the orbit; size from the star's spectrum and distance. Forecast: Chandrasekhar's cold electron gas with two particles of the nucleus per electron. The error given is that of the fit only.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "the law",
+     "source": "Chandrasekhar 1931, ApJ 74, 81",
+     "url": ""
+    },
+    {
+     "what": "measured size",
+     "source": "Bond and others 2017",
+     "url": "https://arxiv.org/abs/1703.10625"
+    },
+    {
+     "what": "a very heavy white dwarf",
+     "source": "UBC on ZTF J1901+1458",
+     "url": "https://science.ubc.ca/news/astronomers-discover-smallest-white-dwarf-ever"
+    },
+    {
+     "what": "a supernova that needed more",
+     "source": "Howell and others 2006",
+     "url": "https://arxiv.org/abs/astro-ph/0609616"
+    }
+   ]
+  },
+  {
+   "id": "core-collapse",
+   "name": "When a star's heart falls in",
+   "title": "Core-collapse supernova",
+   "who": "Baade and Zwicky 1934; Colgate and White 1966",
+   "forms": [
+    "pull",
+    "symmetry"
+   ],
+   "grade": "model",
+   "why_grade": "The flood of neutrinos it foretold came from supernova 1987A, with an energy near the forecast: one case. Which stars will burst and which fall silently into black holes is still forecast poorly.",
+   "tex": "E \\approx \\frac{3\\,G M^2}{5\\,R}",
+   "line": "E ≈ 3 G M² / (5 R), nearly all as neutrinos",
+   "says": "When a heavy star's core can hold no longer it falls within a second, and neutrinos carry off the energy.",
+   "symbols": [
+    [
+     "E",
+     "energy set free",
+     "J"
+    ],
+    [
+     "G",
+     "strength of gravity",
+     "m³/(kg s²)"
+    ],
+    [
+     "M",
+     "mass of the new neutron star",
+     "kg"
+    ],
+    [
+     "R",
+     "its radius",
+     "m"
+    ]
+   ],
+   "starts": {
+    "years_ago": 13600000000
+   },
+   "still": true,
+   "foretells": "That the death of a heavy star sends out a flood of neutrinos before its light is seen, and how much.",
+   "sees": {
+    "how_far": "the burst lasts seconds; neutrinos lead the light by hours",
+    "what_ends_it": "which star goes next, and whether it bursts, cannot be read from outside"
+   },
+   "holds": "Cores of stars born with more than about 8 Suns.",
+   "breaks": "It does not say whether the star blows apart or swallows itself.",
+   "needs": [
+    "chandrasekhar",
+    "free-fall"
+   ],
+   "hands_on": [
+    "neutron-star-limit",
+    "schwarzschild"
+   ],
+   "check": {
+    "question": "How much energy did supernova 1987A send out as neutrinos?",
+    "measured": 2.2,
+    "error": 0,
+    "unit": "10^46 joules",
+    "basis": "study",
+    "source": "Pagliaroli and others 2009: improved analysis of the SN1987A neutrinos",
+    "url": "https://arxiv.org/abs/0810.0466",
+    "fitted": false,
+    "note": "2.2 × 10^53 erg, worked out from the particles caught. Fits with a simpler shape of the source give 3.55 to 5.02. Forecast for a neutron star of 1.4 Suns and 12 km.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "the forecast",
+     "source": "Colgate and White 1966, ApJ 143, 626",
+     "url": ""
+    },
+    {
+     "what": "measured energy",
+     "source": "Pagliaroli and others 2009",
+     "url": "https://arxiv.org/abs/0810.0466"
+    }
+   ]
+  },
+  {
+   "id": "neutron-star-limit",
+   "name": "The heaviest neutron star",
+   "title": "The Tolman-Oppenheimer-Volkoff limit",
+   "who": "Tolman, Oppenheimer and Volkoff 1939",
+   "forms": [
+    "balance",
+    "pull"
+   ],
+   "grade": "model",
+   "why_grade": "Einstein's balance is sound but the matter inside is unknown. For neutrons that do not touch it gives 0.71 Suns; stars of 2.08 and perhaps 2.35 have been weighed. So forces between neutrons must hold them up, and how far is not known.",
+   "tex": "\\frac{dP}{dr} = -\\frac{G\\,(\\rho + P/c^2)\\,(M + 4\\pi r^3 P/c^2)}{r^2\\left(1 - \\frac{2GM}{r c^2}\\right)}",
+   "line": "dP/dr = −G(ρ+P/c²)(M+4πr³P/c²) / (r²(1−2GM/rc²))",
+   "says": "Above some weight no pressure can hold a dead star up, and it must become a black hole.",
+   "symbols": [
+    [
+     "P",
+     "pressure",
+     "Pa"
+    ],
+    [
+     "r",
+     "distance from the middle",
+     "m"
+    ],
+    [
+     "\\rho",
+     "mass density, with the mass of its energy",
+     "kg/m³"
+    ],
+    [
+     "M",
+     "mass inside r",
+     "kg"
+    ],
+    [
+     "G",
+     "strength of gravity",
+     "m³/(kg s²)"
+    ],
+    [
+     "c",
+     "speed of light",
+     "m/s"
+    ]
+   ],
+   "starts": {
+    "years_ago": 13600000000
+   },
+   "still": true,
+   "foretells": "Which dead cores stay stars and which become black holes, if what their matter does is known.",
+   "sees": {
+    "how_far": "for ever for a lone neutron star",
+    "what_ends_it": "how matter behaves at that density is not known"
+   },
+   "holds": "Cold, slowly turning stars in balance; the equation itself in any strong gravity.",
+   "breaks": "Fast spin and great warmth raise the limit for a while.",
+   "needs": [
+    "hydrostatic-balance",
+    "einstein-field"
+   ],
+   "hands_on": [
+    "schwarzschild"
+   ],
+   "check": {
+    "question": "How heavy is the heaviest precisely weighed neutron star?",
+    "measured": 2.08,
+    "error": 0.07,
+    "unit": "solar masses",
+    "basis": "measured",
+    "source": "Fonseca and others 2021: PSR J0740+6620, weighed by the delay of its pulses",
+    "url": "https://arxiv.org/abs/2104.00880",
+    "fitted": false,
+    "note": "The forecast is the 1939 case of neutrons that do not touch (they found about 3/4 Sun), a true miss. A pulsar that is eating its partner is put at 2.35 ± 0.11 (2025), by a method with more assumptions.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "the 1939 result",
+     "source": "Oppenheimer and Volkoff 1939, On massive neutron cores (reprint)",
+     "url": "https://jila.colorado.edu/~ajsh/courses/astr1120_03/text/chapter7/oppenheimer.html"
+    },
+    {
+     "what": "measured mass",
+     "source": "Fonseca and others 2021",
+     "url": "https://arxiv.org/abs/2104.00880"
+    },
+    {
+     "what": "the 2.35 case",
+     "source": "PSR J0952-0607, 2025",
+     "url": "https://arxiv.org/abs/2512.05099"
+    }
+   ]
+  },
+  {
+   "id": "schwarzschild",
+   "name": "When nothing gets out any more",
+   "title": "The Schwarzschild radius and the shadow",
+   "who": "Karl Schwarzschild 1916",
+   "forms": [
+    "pull"
+   ],
+   "grade": "law",
+   "why_grade": "The dark disc at our galaxy's centre is as wide as the mass from star orbits asks. For M87 a 2026 Webb weighing gives 5.4 thousand million Suns where the ring picture said 6.5 ± 0.7. At holes themselves tests are good to about 10 per cent; none has failed.",
+   "tex": "r_s = \\frac{2GM}{c^2}",
+   "line": "r = 2GM/c²; shadow width = √27 × r",
+   "says": "Squeeze a mass inside this radius and not even light gets out; for the Sun it is 3 km.",
+   "symbols": [
+    [
+     "r_s",
+     "radius of no return",
+     "m"
+    ],
+    [
+     "G",
+     "strength of gravity",
+     "m³/(kg s²)"
+    ],
+    [
+     "M",
+     "mass",
+     "kg"
+    ],
+    [
+     "c",
+     "speed of light",
+     "m/s"
+    ]
+   ],
+   "starts": {
+    "years_ago": 13600000000
+   },
+   "still": true,
+   "foretells": "The size of a black hole from its mass, and how wide its shadow must look from here.",
+   "sees": {
+    "how_far": "for ever, while nothing falls in",
+    "what_ends_it": "the hole feeding or merging"
+   },
+   "holds": "A mass that neither spins nor carries charge; a spinning hole has a smaller edge, down to half.",
+   "breaks": "At the very centre, and for the tiniest holes, where quantum theory is needed.",
+   "needs": [
+    "einstein-field"
+   ],
+   "hands_on": [
+    "horizon-entropy",
+    "black-hole-sigma"
+   ],
+   "check": {
+    "question": "How wide is the dark disc of the black hole at our galaxy's centre, in millionths of a second of arc?",
+    "measured": 48.7,
+    "error": 7.0,
+    "unit": "microarcseconds",
+    "basis": "study",
+    "source": "Event Horizon Telescope Collaboration 2022, paper I on Sagittarius A*",
+    "url": "https://arxiv.org/abs/2311.08680",
+    "fitted": false,
+    "note": "Mass 4.297 million Suns and distance 8277 parsecs from star orbits (GRAVITY). Width √27 × r_s for no spin; spin lowers it by a few per cent. The bright ring seen around the disc is 51.8 ± 2.3 across.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "the law",
+     "source": "Schwarzschild 1916, Sitzungsberichte der Preussischen Akademie",
+     "url": ""
+    },
+    {
+     "what": "shadow seen",
+     "source": "EHT Collaboration 2022",
+     "url": "https://arxiv.org/abs/2311.08680"
+    },
+    {
+     "what": "mass from star orbits",
+     "source": "GRAVITY Collaboration 2022",
+     "url": "https://arxiv.org/abs/2112.07478"
+    },
+    {
+     "what": "M87 by its ring",
+     "source": "EHT Collaboration 2019",
+     "url": "https://arxiv.org/abs/1906.11238"
+    },
+    {
+     "what": "M87 by its stars",
+     "source": "Liepold and others 2026",
+     "url": "https://arxiv.org/abs/2611.05486"
+    }
+   ]
+  },
+  {
+   "id": "hoyle-state",
+   "name": "The rung that carbon needed",
+   "title": "The Hoyle state of carbon-12",
+   "who": "Fred Hoyle 1953; found by Ward Whaling's group",
+   "forms": [
+    "disorder",
+    "chance"
+   ],
+   "grade": "rule",
+   "why_grade": "A nuclear level forecast from the stars, found where Hoyle put it: 7.65 MeV against his 7.68. The tale that he argued from our own existence is later: a historian finds no such argument in 1953. The sum here is only as sharp as the core warmth put in.",
+   "tex": "r_{3\\alpha} \\propto \\frac{\\rho^2}{T^3}\\,e^{-E_r/kT}",
+   "line": "rate ∝ ρ² T⁻³ e^(−E/kT)",
+   "says": "Stars make carbon thanks to a level of the carbon nucleus just where three helium nuclei can reach it.",
+   "symbols": [
+    [
+     "r_{3\\alpha}",
+     "rate of carbon making per helium nucleus",
+     "1/s"
+    ],
+    [
+     "\\rho",
+     "density of helium",
+     "kg/m³"
+    ],
+    [
+     "T",
+     "warmth of the core",
+     "K"
+    ],
+    [
+     "E_r",
+     "height of the level above three helium nuclei",
+     "J"
+    ],
+    [
+     "k",
+     "Boltzmann's constant",
+     "J/K"
+    ]
+   ],
+   "starts": {
+    "years_ago": 13600000000
+   },
+   "still": true,
+   "foretells": "That a nuclear level must exist where the stars need it, and how fast a red giant turns helium into carbon.",
+   "sees": {
+    "how_far": "the level is fixed for ever",
+    "what_ends_it": "nothing for the level; the rate moves with the warmth of the core"
+   },
+   "holds": "Helium cores of giant stars, at some 100 to 200 million K.",
+   "breaks": "In far hotter explosions, or very cold dense matter, the reaction goes by other roads.",
+   "needs": [
+    "gamow-tunnel",
+    "quantum-wave"
+   ],
+   "hands_on": [
+    "how-many-others"
+   ],
+   "check": {
+    "question": "How far above three helium nuclei lies the level of carbon through which stars make it?",
+    "measured": 0.379,
+    "error": 0.0002,
+    "unit": "MeV",
+    "basis": "derived",
+    "source": "NNDC level tables (7.654 MeV), less 7.275 MeV for three helium nuclei",
+    "url": "https://www.nndc.bnl.gov/ensnds/12/C/12c_12c_3a.pdf",
+    "fitted": false,
+    "note": "Forecast: helium at 120 million K and 10,000 g/cm³ must burn in 100 million years (not Hoyle's own road, which used the shares of the elements). At 100 or 150 million K it gives 0.35 or 0.50, so the 8 per cent miss lies within what goes in. Hoyle said 7.68 MeV, that is 0.41.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "the forecast",
+     "source": "Physics World, The secret of life",
+     "url": "https://physicsworld.com/a/the-secret-of-life/"
+    },
+    {
+     "what": "the level",
+     "source": "NNDC, carbon-12",
+     "url": "https://www.nndc.bnl.gov/ensnds/12/C/12c_12c_3a.pdf"
+    },
+    {
+     "what": "how the tale of life came later (seen as a summary only)",
+     "source": "Kragh 2010, Archive for History of Exact Sciences",
+     "url": "https://link.springer.com/doi/10.1007/s00407-010-0068-8"
+    }
+   ]
+  }
+ ]
+}

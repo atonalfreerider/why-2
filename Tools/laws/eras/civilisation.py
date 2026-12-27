@@ -1,0 +1,373 @@
+"""Farms, cities, states.
+
+Numbers that somebody fitted stand as defaults, each with a word on who fitted it to what. Every number a curve shows as
+measured comes from a page named in civilisation.json or in the curve itself, read on 27 December 2026.
+"""
+import numpy as np
+
+from core import *
+
+
+# ---------------------------------------------------------------------------------------------- farming-wave
+# Forest people who still farmed by hand (Majangir, Ethiopia): how far from their parents people settle, and how often.
+# Taken by Isern and Fort (2019) as the mobility of the first Bantu farmers.
+MOVES = (0.40, 0.17, 0.17, 0.26)
+KM = (2.4, 14.5, 36.2, 60.4)
+
+
+@law("farming-wave")
+def front_speed(a=0.028, T=29.0, share=MOVES, km=KM):
+    """Speed (km a year) of a wave of settlers (Fort's form of Fisher and Skellam, with the generation gap).
+
+    a  growth of a farming people on empty land, a year. 0.023 to 0.033, fitted by Isern and others (2008) to farming
+       colonists of the last centuries, not to any Neolithic date.
+    T  years between one generation and the next (23 to 35).
+    share, km  how many settle how far from where they were born (Majangir).
+    """
+    best = inf
+    for l in logspace(1e-3, 1.0, 250):
+        s = sum(p * float(np.i0(l * r)) for p, r in zip(share, km))
+        best = min(best, (a * T + log(s)) / (l * T))
+    return best
+
+
+@check("farming-wave")
+def bantu():
+    return front_speed()
+
+
+@curve("farming-wave")
+def farming_speeds():
+    return dict(x="growth of the farming people", xunit="% a year", y="speed of the front", yunit="km a year",
+                line=[(100 * a, front_speed(a)) for a in linspace(0.005, 0.05, 20)],
+                points=[(2.8, 1.885), (2.8, 0.93)],
+                source="Isern and Fort 2019, PLOS ONE: southern and eastern Bantu routes, midpoints of their ranges")
+
+
+# ---------------------------------------------------------------------------------------------- malthus
+@law("malthus")
+def wage_ratio(people_before, people_after, not_labour=0.451):
+    """By how many times the wage changes when the people change and land and tools stay.
+
+    not_labour  the share of income that does not go to work. 0.451 is Clark's (2009) own figure for England in the
+                1340s (wages took 0.549), worked out from rents and returns.
+    """
+    return (people_before / people_after) ** not_labour
+
+
+@check("malthus")
+def after_the_plague():
+    # England, millions, 1348 and 1450, counted from manors (Broadberry and others 2010, table 16). Not Clark's own count: he
+    # worked it out partly from wages, which are the thing to be foretold.
+    return wage_ratio(4.81, 1.90)
+
+
+@curve("malthus")
+def wages_and_people():
+    # (people, real wage) of England by decade from Clark's tables, both divided by the values of the 1340s
+    seen = [(5.32, 41.9), (5.61, 36.6), (4.39, 47.1), (3.54, 61.8), (2.81, 82.3), (2.64, 81.6), (2.28, 96.6), (2.56, 84.3),
+            (3.24, 59.1), (4.40, 49.5)]
+    return dict(x="people, 1340s = 1", xunit="times", y="real wage, 1340s = 1", yunit="times",
+                line=[(n, wage_ratio(1.0, n)) for n in linspace(0.45, 1.4, 40)],
+                points=[(round(n / 4.39, 3), round(w / 47.1, 3)) for n, w in seen],
+                source="Clark 2009, macroeconomic aggregates for England, tables 7, 28 (1300-1600; his people before 1540 lean on wages)")
+
+
+# ---------------------------------------------------------------------------------------------- people-make-ideas
+@law("people-make-ideas")
+def growth_percent(billions, g=0.524, c0=-0.00226):
+    """Growth of the world's people, % a year, from their number in billions.
+
+    g, c0  fitted by Kremer (1993), table II column 1, to 37 estimates from one million BC to 1990.
+    """
+    return c0 + g * billions
+
+
+@check("people-make-ideas")
+def growth_2024():
+    return growth_percent(8.142)                    # World Bank: 8,142 million people in 2024
+
+
+@curve("people-make-ideas")
+def growth_against_people():
+    seen = [(0.17, 0.056), (0.265, 0.189), (0.425, 0.249), (0.9, 0.575), (1.625, 0.831), (2.516, 1.82), (3.693, 1.86),
+            (8.142, 0.962)]
+    return dict(x="people in the world", xunit="billion", y="growth", yunit="% a year",
+                line=[(n, growth_percent(n)) for n in linspace(0.1, 8.5, 40)],
+                points=seen, source="Kremer 1993, table I (1 AD to 1970); World Bank (2024)")
+
+
+# ---------------------------------------------------------------------------------------------- doomsday-growth
+@law("doomsday-growth")
+def people(t, K=1.79e11, t0=2026.87, k=0.99):
+    """Number of people in year t by von Foerster, Mora and Amiot.
+
+    K = (1.79 +- 0.14)e11, t0 = 2026.87 +- 5.50, k = 0.990 +- 0.009: fitted by them (1960) to 24 estimates of the world's
+    people from the year 0 to 1958.
+    """
+    return K / (t0 - t) ** k if t < t0 else inf
+
+
+@check("doomsday-growth")
+def people_2025():
+    return people(2025.5) / 1e9
+
+
+@curve("doomsday-growth")
+def toward_the_wall():
+    seen = [(1000, 0.265), (1500, 0.425), (1800, 0.9), (1900, 1.625), (1950, 2.516), (1975, 4.062), (1990, 5.333),
+            (2025, 8.216)]
+    years = linspace(1000, 1900, 20) + linspace(1920, 2020, 20) + [2022, 2024, 2025, 2026, 2026.5]
+    return dict(x="year", xunit="", y="people", yunit="billion", logy=True,
+                line=[(t, people(t) / 1e9) for t in years], points=seen,
+                source="Kremer 1993, table I (to 1950 and 1990); World Bank (1975, 2025)")
+
+
+# ---------------------------------------------------------------------------------------------- city-scaling
+@law("city-scaling")
+def output(N, beta=1 + 1 / 6, Y0=1.0):
+    """What a settlement of N people makes. beta = 7/6 is Bettencourt's (2013) value from a theory of streets and meetings,
+    not a fit; infrastructure and ground go with the power 5/6."""
+    return Y0 * N ** beta
+
+
+@check("city-scaling")
+def mexico_houses():
+    return log(output(2000) / output(1000)) / log(2)
+
+
+@curve("city-scaling")
+def output_by_size():
+    return dict(x="people", xunit="", y="made, against a town of 1,000", yunit="times", logx=True, logy=True,
+                line=[(n, output(n) / output(1000)) for n in logspace(100, 1e7, 30)])
+
+
+# ---------------------------------------------------------------------------------------------- city-ranks
+@law("city-ranks")
+def city_size(rank, largest, alpha=1.0):
+    """People in the city of a given rank. alpha = 1 is Zipf's rule."""
+    return largest / rank ** (1 / alpha)
+
+
+@check("city-ranks")
+def zipf_exponent():
+    return log(10) / log(city_size(1, 1e7) / city_size(10, 1e7))
+
+
+@curve("city-ranks")
+def rank_and_size():
+    return dict(x="rank of the city", xunit="", y="size, largest = 1", yunit="share", logx=True, logy=True,
+                line=[(r, city_size(r, 1.0)) for r in logspace(1, 1000, 30)])
+
+
+# ---------------------------------------------------------------------------------------------- chain-of-command
+@law("chain-of-command")
+def levels(N, span=3.77):
+    """Levels above one person when each level holds `span` units of the level below.
+
+    span  3.77 (3.68 to 3.86) is the ratio between the sizes of nested groups that Hamilton and others (2007) fitted to
+          339 societies of hunters and gatherers. No army went into it.
+    """
+    return log(N) / log(span)
+
+
+@check("chain-of-command")
+def field_army():
+    return levels(1e5)
+
+
+@curve("chain-of-command")
+def ranks_and_heads():
+    seen = [(10, 1), (40, 2), (175, 3), (700, 4), (1500, 5), (4500, 6), (15000, 7), (30000, 8), (100000, 9)]
+    return dict(x="people in the unit", xunit="", y="levels above one of them", yunit="levels", logx=True,
+                line=[(n, levels(n)) for n in logspace(5, 1e6, 30)], points=seen,
+                source="US Army unit sizes, late 20th century (VA table, unit_size)")
+
+
+# ---------------------------------------------------------------------------------------------- empire-lifetime
+@law("empire-lifetime")
+def still_standing(t, mean=220.0):
+    """Chance that an empire lasts more than t years, if the risk of falling is the same at every age.
+
+    mean  220 years, fitted by Arbesman (2011) to 41 empires from 3000 BC to 600 AD (Taagepera's list).
+    """
+    return exp(-t / mean)
+
+
+@check("empire-lifetime")
+def mean_life():
+    return integrate(still_standing, 0, 6000, 4000)
+
+
+@curve("empire-lifetime")
+def survivors():
+    return dict(x="age of the empire", xunit="years", y="still standing", yunit="share",
+                line=[(t, still_standing(t)) for t in linspace(0, 1000, 41)],
+                points=[(210, 0.5)], source="Ciliberti 2025, Cliodynamics: median of 168 empires")
+
+
+# ---------------------------------------------------------------------------------------------- empire-cycles
+@law("empire-cycles")
+def stress(M, E, S):
+    """Turchin's and Goldstone's political stress: need of the many, times crowding of the elites, times weakness of the
+    state. Each is an index made from records; the product has no unit and no threshold."""
+    return M * E * S
+
+
+def next_peak(last_peak, beat=50.0):
+    """The next burst of political violence, if the beat of two generations goes on. beat = 50 years, fitted by Turchin
+    (2012) to the peaks of about 1870, 1920 and 1970 in the United States."""
+    return last_peak + beat
+
+
+@check("empire-cycles")
+def american_beat():
+    return next_peak(1970) - 1970
+
+
+# ---------------------------------------------------------------------------------------------- lanchester
+@law("lanchester")
+def left_over(x0, y0, r_over_b=1.0, power=2.0):
+    """How many of the larger side are left when the smaller side is gone.
+
+    power 2 is Lanchester's square law (all can reach all), power 1 his linear law (duels). r_over_b is how much deadlier
+    one y is than one x.
+    """
+    rest = x0 ** power - r_over_b * y0 ** power
+    return max(rest, 0.0) ** (1 / power)
+
+
+def strength(n, power=2.0):
+    return n ** power
+
+
+@check("lanchester")
+def ant_power():
+    return log(strength(200) / strength(100)) / log(2)
+
+
+@curve("lanchester")
+def square_against_linear():
+    return dict(x="enemy at the start (own side 1000)", xunit="", y="own side left", yunit="",
+                line=[(n, left_over(1000, n)) for n in linspace(0, 1000, 51)])
+
+
+# ---------------------------------------------------------------------------------------------- war-sizes
+@law("war-sizes")
+def share_at_least(deaths, alpha=1.53, smallest=7061):
+    """Share of wars (of those with at least `smallest` battle deaths) that kill at least `deaths`.
+
+    alpha 1.53 +- 0.07 and smallest 7,061: fitted by Clauset (2018) to wars between states, 1823 to 2003. Richardson
+    proposed the form from his own list.
+    """
+    return min(1.0, (deaths / smallest) ** (1 - alpha))
+
+
+@check("war-sizes")
+def density_power():
+    return 1 - log(share_at_least(1e7) / share_at_least(1e6)) / log(10)
+
+
+@curve("war-sizes")
+def war_tail():
+    return dict(x="battle deaths", xunit="", y="share of wars at least so large", yunit="share", logx=True, logy=True,
+                line=[(d, share_at_least(d)) for d in logspace(7061, 1e8, 30)])
+
+
+# ---------------------------------------------------------------------------------------------- arms-race
+# World Bank / SIPRI military spending, billion US$ of each year, 1995 to 2025 (India, Pakistan)
+INDIA = (9.75, 9.90, 11.46, 11.92, 13.90, 14.29, 14.60, 14.75, 16.33, 20.24, 23.07, 23.95, 28.25, 33.00, 38.72, 46.09, 49.63,
+         47.22, 47.40, 50.91, 51.30, 56.64, 64.64, 66.23, 71.43, 72.82, 76.25, 79.89, 82.26, 85.60, 92.06)
+PAKISTAN = (3.67, 3.55, 3.32, 3.22, 3.08, 2.97, 2.84, 3.27, 3.72, 4.13, 4.59, 4.97, 5.34, 5.23, 5.27, 5.97, 6.95,
+            7.48, 7.66, 8.68, 9.51, 10.01, 11.34, 11.54, 10.23, 10.24, 11.62, 10.34, 8.63, 10.30, 11.87)
+
+
+@law("arms-race")
+def arms(x, y, years, mine=(3.0893, 1.10677, -0.79583), theirs=(0.015413, 0.030484, 0.89069)):
+    """Richardson's two sides, one year at a time: next = constant + a * own + b * other.
+
+    mine (India) and theirs (Pakistan): (constant, weight of India, weight of Pakistan), fitted for this book by least
+    squares to the World Bank / SIPRI figures of 1995 to 2015. Pakistan's weight on India came out below nought, and India's
+    own weight above one, which is not what Richardson's story says.
+    """
+    for _ in range(int(years)):
+        x, y = mine[0] + mine[1] * x + mine[2] * y, theirs[0] + theirs[1] * x + theirs[2] * y
+    return x, y
+
+
+@check("arms-race")
+def india_2025():
+    return arms(INDIA[20], PAKISTAN[20], 10)[0]      # from the state of 2015, ten years ahead
+
+
+@curve("arms-race")
+def forecast_and_spending():
+    return dict(x="year", xunit="", y="India's arms spending", yunit="billion US$",
+                line=[(2015 + n, arms(INDIA[20], PAKISTAN[20], n)[0]) for n in range(0, 11)],
+                points=[(1995 + i, v) for i, v in enumerate(INDIA)], source="World Bank (SIPRI), MS.MIL.XPND.CD")
+
+
+# ---------------------------------------------------------------------------------------------- moral-equilibrium
+@law("moral-equilibrium")
+def patience_needed(T, R, P):
+    """The least chance of meeting again at which keeping one's word can pay (against 'once cheated, never again').
+
+    T  gain from cheating a partner who trusts, R gain when both keep their word, P gain when both cheat.
+    """
+    return (T - R) / (T - P)
+
+
+@check("moral-equilibrium")
+def when_it_cannot_pay():
+    delta = 0.5                                      # Dal Bo and Frechette: T 50, R 32, P 25, chance of going on 1/2
+    return 0.0 if delta < patience_needed(50, 32, 25) else 100.0
+
+
+@curve("moral-equilibrium")
+def threshold_by_reward():
+    return dict(x="gain when both keep their word (cheat 50, both cheat 25)", xunit="points",
+                y="chance of meeting again that is needed", yunit="share",
+                line=[(r, patience_needed(50, r, 25)) for r in linspace(26, 49, 24)])
+
+
+# ---------------------------------------------------------------------------------------------- inequality-frontier
+@law("inequality-frontier")
+def gini(mean_over_need, taken=0.768):
+    """Gini (0 to 100) of a society whose mean income is `mean_over_need` times what one needs to live, when its rulers take
+    the share `taken` of the most that could be taken. taken = 1 is the frontier itself.
+
+    taken  0.768, the average of 28 old societies in Milanovic, Lindert and Williamson (2011); the Aztecs are not among them.
+    """
+    return 100 * taken * (mean_over_need - 1) / mean_over_need
+
+
+@check("inequality-frontier")
+def aztec():
+    return gini(690 / 300)                           # mean income 690 against need 300 (1990 dollars), Alfani and Carballo
+
+
+@curve("inequality-frontier")
+def frontier():
+    # all 28 old societies of table 2 in its order (Gini2, or Gini1 where there is only that), then the Aztecs
+    seen = [(2.1, 39.4), (1.8, 41.1), (2.1, 36.7), (3.3, 46.1), (3.8, 56.0), (4.7, 45.0), (6.8, 61.1), (1.8, 48.9), (2.5, 52.5),
+            (5.9, 45.9), (3.8, 55.9), (2.5, 63.5), (6.7, 51.5), (1.8, 33.5), (6.0, 57.0), (2.2, 28.4), (4.3, 63.7), (2.4, 43.3),
+            (2.2, 42.2), (2.2, 39.7), (1.8, 24.5), (2.3, 57.1), (3.1, 39.5), (1.5, 33.2), (3.0, 32.1), (1.9, 46.2), (2.6, 48.5),
+            (2.1, 49.7), (2.3, 50.4)]
+    return dict(x="mean income, in times what one needs to live", xunit="times", y="largest possible Gini", yunit="of 100",
+                line=[(a, gini(a, 1.0)) for a in linspace(1.05, 7.0, 40)], points=seen,
+                source="Milanovic, Lindert, Williamson 2011, table 2 (measured Ginis); Aztecs: Alfani and Carballo 2023")
+
+
+# ---------------------------------------------------------------------------------------------- one-complexity
+TURCHIN = 77.2      # % of variance in the first component: Turchin and others (2018), 414 societies of the Seshat databank
+
+
+@law("one-complexity")
+def first_share(eigenvalues):
+    """Share (%) of all differences that one combined number holds: the largest eigenvalue over their sum."""
+    return 100 * max(eigenvalues) / sum(eigenvalues)
+
+
+@check("one-complexity")
+def seshat_share():
+    return first_share([TURCHIN, 100 - TURCHIN])

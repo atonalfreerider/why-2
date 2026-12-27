@@ -1,16 +1,1544 @@
-{"era": "planets", "left_out": {}, "laws": [
- {"id": "kepler-newton", "name": "How long a round trip takes", "title": "Kepler's third law, by Newton's gravity", "who": "Kepler 1619; Newton 1687",
-  "forms": ["pull"], "grade": "law",
-  "why_grade": "It foretold where to look for Neptune in 1846 and the return of Halley's comet to within a month. The tiny rest at Mercury is Einstein's.",
-  "tex": "P^2 = \\frac{4\\pi^2}{G M}\\,a^3", "line": "P² = 4π² a³ / (G M)",
-  "says": "The further out a planet is, the longer its round, and by how much is fixed.",
-  "symbols": [["P", "time for one round", "s"], ["a", "half the long axis of the path", "m"], ["M", "mass in the middle", "kg"], ["G", "strength of gravity", "m³/(kg s²)"]],
-  "starts": {"years_ago": 4568000000}, "still": true,
-  "foretells": "Where a planet, a moon or a satellite will be, and how heavy the thing is that it goes round.",
-  "sees": {"how_far": "about 5 million years for the inner planets", "what_ends_it": "chaos: a small error in where they are now grows tenfold every 10 million years or so"},
-  "holds": "Two bodies, slow against light, far from very heavy things.", "breaks": "Close to black holes and, by a hair, at Mercury; and where a third heavy body pulls too.",
-  "needs": ["einstein-field"], "hands_on": ["planet-temperature", "orbit-ice-ages"],
-  "check": {"question": "How long does Neptune take to go round the Sun once?", "measured": 164.79, "error": 0.1, "unit": "years", "basis": "measured", "fitted": false,
-            "source": "NASA planetary fact sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/", "read": "2026-12-27", "note": "example entry, to be checked"},
-  "sources": [{"what": "the law", "source": "Newton, Principia, book III", "url": ""}]}
-]}
+{
+ "era": "planets",
+ "left_out": {},
+ "laws": [
+  {
+   "id": "disk-spin",
+   "name": "A spinning cloud ends up flat",
+   "title": "Conservation of angular momentum: the centrifugal radius",
+   "who": "Laplace 1796; Ulrich 1976; Terebey, Shu and Cassen 1984",
+   "forms": [
+    "symmetry"
+   ],
+   "grade": "model",
+   "why_grade": "Spin is never lost, and the spin of gas near a young star gives its disk size, here 28 per cent too large with an assumed star mass. From the spin of the whole cloud it comes out far too large: most spin is carried off on the way in.",
+   "tex": "r_d = \\frac{j^2}{G M}",
+   "line": "r = j² / (G M)",
+   "says": "Gas cannot fall further in than its spin allows, so a turning cloud settles into a flat disk.",
+   "symbols": [
+    [
+     "r_d",
+     "radius out to which the disk reaches",
+     "m"
+    ],
+    [
+     "j",
+     "spin of each kilogram of the arriving gas",
+     "m²/s"
+    ],
+    [
+     "M",
+     "mass of the star in the middle",
+     "kg"
+    ],
+    [
+     "G",
+     "strength of gravity",
+     "m³/(kg s²)"
+    ]
+   ],
+   "starts": {
+    "years_ago": 4568000000
+   },
+   "still": true,
+   "foretells": "How wide the disk round a newborn star will be, and so where planets can form, once the spin of the gas close to it is known.",
+   "sees": {
+    "how_far": "some 100,000 years, the time the cloud takes to fall in",
+    "what_ends_it": "not enough known at the start: how much spin magnetic fields and outflows carry off"
+   },
+   "holds": "Gas that keeps its own spin while it falls, inside about 1,000 AU of a young star.",
+   "breaks": "Farther out the gas moves with ten times more spin or more, if that motion is rotation at all. Magnetic braking and outflows take much away, so the core's spin alone gives disks far too large.",
+   "needs": [
+    "noether",
+    "cloud-collapse"
+   ],
+   "hands_on": [
+    "kepler-newton",
+    "snow-line"
+   ],
+   "check": {
+    "question": "How large, on average, is the dust disk of the youngest protostars in Orion?",
+    "measured": 44.9,
+    "error": 4.6,
+    "unit": "AU",
+    "basis": "measured",
+    "fitted": false,
+    "source": "Tobin and others 2020, VANDAM survey of Orion protostars (class 0 mean dust radius 44.9 +5.8 -3.4 au)",
+    "url": "https://arxiv.org/abs/2001.04468",
+    "read": "2026-12-27",
+    "note": "Spin from another survey (Gaudel and others 2020, other clouds): j = 6e-4 km/s pc inside 1,600 au. Mass of 0.3 Suns assumed (value found for L1527 by Ohashi and others 2014); the radius goes as 1/M, so 0.45 Suns would give 38 au. Dust disks tend to be smaller than gas disks."
+   },
+   "sources": [
+    {
+     "what": "spin of 12 young envelopes",
+     "source": "Gaudel and others 2020, A&A 637, A92",
+     "url": "https://arxiv.org/abs/2001.10004"
+    },
+    {
+     "what": "disk radii of Orion protostars",
+     "source": "Tobin and others 2020, ApJ 890, 130",
+     "url": "https://arxiv.org/abs/2001.04468"
+    },
+    {
+     "what": "a typical young star mass",
+     "source": "Ohashi and others 2014, L1527 IRS",
+     "url": "https://arxiv.org/abs/1410.0172"
+    }
+   ]
+  },
+  {
+   "id": "kepler-newton",
+   "name": "How long a round trip takes",
+   "title": "Kepler's third law, by Newton's gravity",
+   "who": "Kepler 1619; Newton 1687",
+   "forms": [
+    "pull"
+   ],
+   "grade": "law",
+   "why_grade": "It gave the paths of planets, moons and spacecraft for three centuries and was used to find Neptune in 1846. The small rest at Mercury is Einstein's, and near very heavy things his law takes over.",
+   "tex": "P^2 = \\frac{4 \\pi^2}{G M} a^3",
+   "line": "P² = 4π² a³ / (G M)",
+   "says": "The further out a planet is, the longer its round, and by how much is fixed.",
+   "symbols": [
+    [
+     "P",
+     "time for one round",
+     "s"
+    ],
+    [
+     "a",
+     "half the long axis of the path",
+     "m"
+    ],
+    [
+     "M",
+     "mass in the middle",
+     "kg"
+    ],
+    [
+     "G",
+     "strength of gravity",
+     "m³/(kg s²)"
+    ],
+    [
+     "π",
+     "circle number",
+     ""
+    ]
+   ],
+   "starts": {
+    "years_ago": 4568000000
+   },
+   "still": true,
+   "foretells": "Where a planet, a moon or a satellite will be, and how heavy the thing is that it goes round.",
+   "sees": {
+    "how_far": "some 50 million years for the path of the Earth, when all planets are counted",
+    "what_ends_it": "chaos: tiny errors grow until computed paths are of no use after some tens of millions of years"
+   },
+   "holds": "Two bodies, slow against light, far from very heavy things.",
+   "breaks": "Close to black holes and, by a hair, at Mercury; and wherever a third body pulls noticeably too.",
+   "needs": [
+    "einstein-field"
+   ],
+   "hands_on": [
+    "planet-temperature",
+    "orbit-ice-ages",
+    "hill-radius"
+   ],
+   "check": {
+    "question": "How long does Neptune take to go round the Sun once?",
+    "measured": 164.79,
+    "error": 0,
+    "unit": "years",
+    "basis": "measured",
+    "fitted": false,
+    "source": "NASA planetary fact sheet, Neptune (60,189 days)",
+    "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
+    "read": "2026-12-27",
+    "note": "Neptune was unknown when Kepler made the law. Distance 30.0699 AU from the JPL mean elements. The fact sheet's own distance, 30.18 AU, would give 165.8 years: paths wobble a little under the other planets. That distance is itself taken from a computed path fitted to sightings, so the test shows that distance and time agree; it is no blind forecast."
+   },
+   "sources": [
+    {
+     "what": "the law",
+     "source": "Newton 1687, Principia, book III",
+     "url": ""
+    },
+    {
+     "what": "distance of Neptune",
+     "source": "JPL, Approximate positions of the planets",
+     "url": "https://ssd.jpl.nasa.gov/planets/approx_pos.html"
+    },
+    {
+     "what": "period of Neptune",
+     "source": "NASA planetary fact sheet",
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html"
+    },
+    {
+     "what": "how far the paths can be computed",
+     "source": "Laskar and others 2011, A&A 532, A89 (La2010: not beyond 60 million years)",
+     "url": "https://hal.sorbonne-universite.fr/hal-00622971/document"
+    }
+   ]
+  },
+  {
+   "id": "chaos-horizon",
+   "name": "How far ahead anything can be told",
+   "title": "The Lyapunov horizon of a chaotic system",
+   "who": "Poincaré 1890; Lorenz 1963 and 1969; Laskar 1989",
+   "forms": [
+    "chance",
+    "information"
+   ],
+   "grade": "rule",
+   "why_grade": "Small errors grow by a steady factor in weather and planet paths alike, and a model study of the weather agrees with the formula. Growth slows as errors get large, so it gives gains better than whole horizons.",
+   "tex": "H = \\tau \\ln \\frac{\\Delta}{\\delta_0}",
+   "line": "H = τ ln(Δ / δ₀)",
+   "says": "Small errors grow by a steady factor, so a ten times better start buys only a fixed stretch of time.",
+   "symbols": [
+    [
+     "H",
+     "how far ahead the forecast is of use",
+     "s"
+    ],
+    [
+     "τ",
+     "time in which a small miss grows 2.7 times",
+     "s"
+    ],
+    [
+     "Δ",
+     "largest miss one can accept",
+     "as δ₀"
+    ],
+    [
+     "δ_0",
+     "miss at the start",
+     "any"
+    ]
+   ],
+   "starts": {
+    "years_ago": 4500000000
+   },
+   "still": true,
+   "foretells": "How long a forecast will stay useful, and how little is gained by measuring the start better: each tenfold gain adds the same stretch.",
+   "sees": {
+    "how_far": "about 2 weeks for the weather, tens of millions of years for the planets",
+    "what_ends_it": "chaos"
+   },
+   "holds": "Systems that feel their starting point strongly, while the miss is still small against the whole range of what can happen.",
+   "breaks": "Where the miss nears its ceiling growth slows; where nothing is chaotic the error grows only in proportion to time; and fast small swirls can overtake the slow ones.",
+   "needs": [],
+   "hands_on": [
+    "orbit-ice-ages"
+   ],
+   "check": {
+    "question": "By how many days can a ten times better start lengthen a weather forecast?",
+    "measured": 5.0,
+    "error": 0,
+    "unit": "days",
+    "basis": "study",
+    "fitted": false,
+    "source": "Zhang and others 2019, J. Atmos. Sci. 76, 1077 (perturbed runs of two world-class weather models: up to 5 days)",
+    "url": "https://adapt.psu.edu/ZHANG/papers/Zhangetal2019JAS.pdf",
+    "read": "2026-12-27",
+    "note": "The growth rate comes from an older, separate source: doubling in about 1.4 days, day-2 values of 2000 and 2001 in Simmons and Hollingsworth 2002. The check is a model experiment, not a measurement of the sky, and 'up to 5' is an upper figure."
+   },
+   "sources": [
+    {
+     "what": "how fast small forecast errors double",
+     "source": "Simmons and Hollingsworth 2002, ECMWF Technical Memorandum 342, table 1",
+     "url": "https://www.ecmwf.int/sites/default/files/elibrary/2001/12238-some-aspects-improvement-skill-numerical-weather-prediction.pdf"
+    },
+    {
+     "what": "what a ten times better start gains",
+     "source": "Zhang and others 2019",
+     "url": "https://adapt.psu.edu/ZHANG/papers/Zhangetal2019JAS.pdf"
+    }
+   ]
+  },
+  {
+   "id": "snow-line",
+   "name": "Where water freezes round a star",
+   "title": "The water snow line of a disk",
+   "who": "Hayashi 1981; Sasselov and Lecar 2000",
+   "forms": [
+    "balance"
+   ],
+   "grade": "model",
+   "why_grade": "The standard first estimate, 2.7 AU for our Sun. In the disk of V883 Ori, where water gas was traced, it gives only half the measured radius.",
+   "tex": "r = \\sqrt{\\frac{L}{16 \\pi \\sigma T^4}}",
+   "line": "r = √( L / (16 π σ T⁴) ),  T = 170 K",
+   "says": "Far enough from a star water is ice, and there planets have much more solid stuff to grow from.",
+   "symbols": [
+    [
+     "r",
+     "distance where water ice survives",
+     "m"
+    ],
+    [
+     "L",
+     "brightness of the star",
+     "W"
+    ],
+    [
+     "σ",
+     "constant of heat radiation",
+     "W/(m² K⁴)"
+    ],
+    [
+     "T",
+     "warmth at which ice turns to vapour there, about 170 K",
+     "K"
+    ]
+   ],
+   "starts": {
+    "years_ago": 4567000000
+   },
+   "still": true,
+   "foretells": "Where round a star of known brightness icy bodies and giant planets can form, and where only rock and metal.",
+   "sees": {
+    "how_far": "as long as the star shines steadily",
+    "what_ends_it": "not enough known: how thick the dust is and how much the disk heats itself; young stars flare"
+   },
+   "holds": "A thin, calm disk where grains are warmed by the star's light alone.",
+   "breaks": "In dense young disks, which trap heat and are warmed by the gas rubbing, and during outbursts. The line then moves by a factor of two or more.",
+   "needs": [
+    "stefan-boltzmann",
+    "disk-spin"
+   ],
+   "hands_on": [
+    "hill-radius"
+   ],
+   "check": {
+    "question": "How far from the flaring young star V883 Ori does water freeze?",
+    "measured": 80.0,
+    "error": 0,
+    "unit": "AU",
+    "basis": "measured",
+    "fitted": false,
+    "source": "Tobin and others 2023, Nature 615, 227 (midplane water snow line about 80 au, from water gas)",
+    "url": "https://doi.org/10.1038/s41586-022-05676-z",
+    "read": "2026-12-27",
+    "note": "Brightness about 200 Suns as quoted in the same paper. Cieza and others 2016 saw a break in the dust light at 42 au and read that as the snow line (and quoted 400 Suns, which gives 54 au). The two readings disagree by a factor of two."
+   },
+   "sources": [
+    {
+     "what": "170 K and 2.7 AU",
+     "source": "Sasselov and Lecar 2000, on Hayashi's nebula",
+     "url": "https://arxiv.org/abs/astro-ph/9911390"
+    },
+    {
+     "what": "water gas in V883 Ori",
+     "source": "Tobin and others 2023",
+     "url": "https://doi.org/10.1038/s41586-022-05676-z"
+    },
+    {
+     "what": "the earlier reading, 42 au",
+     "source": "Cieza and others 2016, Nature 535, 258",
+     "url": "https://arxiv.org/abs/1607.03757"
+    }
+   ]
+  },
+  {
+   "id": "hill-radius",
+   "name": "How far a planet's grip reaches",
+   "title": "The Hill radius",
+   "who": "Hill 1878; Gladman 1993",
+   "forms": [
+    "pull"
+   ],
+   "grade": "rule",
+   "why_grade": "Moons stay well inside it, and the little moon Daphnis keeps a gap near the width it gives (32 against about 37 km). Pan's gap is more than twice as wide as the rule says, because a ring is not a few lone stones.",
+   "tex": "r_H = a \\left( \\frac{m}{3 M} \\right)^{1/3}",
+   "line": "r = a (m / 3M)^(1/3)",
+   "says": "Round every planet is a ball of space in which it can keep moons, although the Sun tugs at them too.",
+   "symbols": [
+    [
+     "r_H",
+     "radius of the ball of grip",
+     "m"
+    ],
+    [
+     "a",
+     "half the long axis of the body's path",
+     "m"
+    ],
+    [
+     "m",
+     "mass of the body",
+     "kg"
+    ],
+    [
+     "M",
+     "mass of the thing it goes round",
+     "kg"
+    ]
+   ],
+   "starts": {
+    "years_ago": 4560000000
+   },
+   "still": true,
+   "foretells": "Which moons a planet can keep, how close two planets may run without throwing each other out, and how wide a lane a body sweeps clean.",
+   "sees": {
+    "how_far": "as long as the paths stay as they are",
+    "what_ends_it": "chaos and slow tides move bodies; in discs, gas and crowds push them"
+   },
+   "holds": "A small body in a nearly round path; moons inside about half the radius (more if they run backwards).",
+   "breaks": "For very eccentric paths, for two bodies of like mass, and in dense rings and gas discs where other forces widen the lane.",
+   "needs": [
+    "kepler-newton"
+   ],
+   "hands_on": [
+    "impact-rate"
+   ],
+   "check": {
+    "question": "How wide is the gap the little moon Daphnis keeps open in Saturn's ring?",
+    "measured": 37.0,
+    "error": 0,
+    "unit": "km",
+    "basis": "measured",
+    "fitted": false,
+    "source": "Tajeddine and others 2017, arXiv 1709.01974, on Cassini images (Keeler gap about 37 km; local width 35 to 40 km by Cooke 1991)",
+    "url": "https://arxiv.org/abs/1709.01974",
+    "read": "2026-12-27",
+    "note": "Law: the gap is 2 x 2√3 Hill radii wide, a figure from orbit theory, not fitted to rings. Daphnis mass 6.8e13 kg (Thomas and Helfenstein 2020, as quoted by Wikipedia). A NASA picture caption gives the gap as 42 km, outside the 35 to 40 km of the ring studies. For Pan the same rule gives about 125 km where the Encke gap is 322 km."
+   },
+   "sources": [
+    {
+     "what": "the two-body stability limit of 2√3 Hill radii",
+     "source": "Gladman 1993, Icarus 106, 247, as quoted",
+     "url": "https://arxiv.org/abs/1405.1667"
+    },
+    {
+     "what": "gap width",
+     "source": "Tajeddine and others 2017, arXiv 1709.01974, on Cassini images",
+     "url": "https://arxiv.org/abs/1709.01974"
+    },
+    {
+     "what": "the other figure for the gap, 42 km",
+     "source": "NASA/JPL, picture caption",
+     "url": "https://www.jpl.nasa.gov/images/daphnis-up-close"
+    },
+    {
+     "what": "mass and path of Daphnis",
+     "source": "Wikipedia, Daphnis",
+     "url": "https://en.wikipedia.org/wiki/Daphnis_(moon)"
+    },
+    {
+     "what": "Pan and the Encke gap",
+     "source": "Wikipedia, Pan",
+     "url": "https://en.wikipedia.org/wiki/Pan_(moon)"
+    }
+   ]
+  },
+  {
+   "id": "radioactive-clock",
+   "name": "Atoms that keep time",
+   "title": "Radioactive decay and radiometric dating",
+   "who": "Rutherford and Soddy 1902; Patterson 1956",
+   "forms": [
+    "chance"
+   ],
+   "grade": "law",
+   "why_grade": "Different atom clocks agree with one another, and the age they give the meteorites matches the age of the Sun read from its ringing. Decay rates have not been seen to change in any way that matters for dating.",
+   "tex": "t = \\frac{1}{\\lambda} \\ln \\left( 1 + \\frac{D}{P} \\right)",
+   "line": "t = ln(1 + D/P) / λ",
+   "says": "Unstable atoms change at a steady rate, so counting old and new ones tells how long ago a stone set.",
+   "symbols": [
+    [
+     "t",
+     "time since the stone set",
+     "s"
+    ],
+    [
+     "λ",
+     "share that changes each second",
+     "1/s"
+    ],
+    [
+     "D",
+     "new atoms made",
+     "count"
+    ],
+    [
+     "P",
+     "old atoms left",
+     "count"
+    ]
+   ],
+   "starts": {
+    "years_ago": 4567000000
+   },
+   "still": true,
+   "foretells": "The age of stones, bones and water, and how much of a radioactive waste will be left after any length of time.",
+   "sees": {
+    "how_far": "for ever for a crowd of atoms",
+    "what_ends_it": "luck for single atoms: when one atom will change cannot be told"
+   },
+   "holds": "Large numbers of atoms in something that has let nothing in or out since it formed.",
+   "breaks": "When a stone was heated or washed and atoms moved, or the starting share is unknown; a few kinds of atom change at another rate when stripped of their electrons.",
+   "needs": [
+    "quantum-wave"
+   ],
+   "hands_on": [
+    "sea-floor",
+    "moon-tides"
+   ],
+   "check": {
+    "question": "How old is the Sun, told by its ringing alone?",
+    "measured": 4.57,
+    "error": 0.11,
+    "unit": "billion years",
+    "basis": "study",
+    "fitted": false,
+    "source": "Bonanno, Schlattl and Paternò 2002, A&A 390, 1115 (helioseismology: 4.57 ± 0.11 billion years)",
+    "url": "https://arxiv.org/abs/astro-ph/0204331",
+    "read": "2026-12-27",
+    "note": "The law's answer: the age from Patterson's 1956 lead ratios of five meteorites, with today's decay rates and uranium ratio. Patterson got 4.55; today's best, from the oldest grains, is 4.5673 (Connelly and others 2012). The sun-ringing models do not use meteorite lead."
+   },
+   "sources": [
+    {
+     "what": "lead in five meteorites",
+     "source": "Patterson 1956, Geochim. Cosmochim. Acta 10, 230",
+     "url": "https://meteorites.asu.edu/wp-content/uploads/Patterson1956.pdf"
+    },
+    {
+     "what": "today's uranium ratio",
+     "source": "Hiess and others 2012, Science 335, 1610",
+     "url": "https://doi.org/10.1126/science.1215507"
+    },
+    {
+     "what": "half-lives of the two uraniums",
+     "source": "Wikipedia, Uranium-238 and Uranium-235",
+     "url": "https://en.wikipedia.org/wiki/Uranium-238"
+    },
+    {
+     "what": "oldest grains",
+     "source": "Connelly and others 2012, Science 338, 651",
+     "url": "https://doi.org/10.1126/science.1226919"
+    },
+    {
+     "what": "age of the Sun from its ringing",
+     "source": "Bonanno and others 2002",
+     "url": "https://arxiv.org/abs/astro-ph/0204331"
+    }
+   ]
+  },
+  {
+   "id": "moon-tides",
+   "name": "The Moon creeps away",
+   "title": "Tidal recession of the Moon",
+   "who": "G. H. Darwin 1879; MacDonald 1964",
+   "forms": [
+    "pull"
+   ],
+   "grade": "model",
+   "why_grade": "From today's rate alone it gets the 400-day year of Devonian corals. Far back it fails: it puts the Moon into the Earth about 1.5 billion years ago, because today's oceans slosh unusually strongly.",
+   "tex": "\\frac{da}{dt} = k a^{-11/2}",
+   "line": "da/dt = k / a^(11/2)",
+   "says": "Tides brake the Earth's spin and push the Moon outward, so days grow longer.",
+   "symbols": [
+    [
+     "a",
+     "distance of the Moon",
+     "m"
+    ],
+    [
+     "t",
+     "time",
+     "s"
+    ],
+    [
+     "k",
+     "strength of the tidal rubbing, set from today's rate",
+     "m^(13/2)/s"
+    ]
+   ],
+   "starts": {
+    "years_ago": 4500000000
+   },
+   "still": true,
+   "foretells": "How far the Moon will be, how long the day will be and how many days a year will have, some hundred million years either way.",
+   "sees": {
+    "how_far": "a few hundred million years",
+    "what_ends_it": "a break: the oceans change shape as continents move, and with them the strength of the rubbing"
+   },
+   "holds": "The last few hundred million years, with oceans much like today's.",
+   "breaks": "In the deep past: rocks show the Moon at 340,900 km 1.4 billion years ago and 321,800 km 2.46 billion years ago, where this rule gives 267,000 km and no Moon at all.",
+   "needs": [
+    "noether",
+    "kepler-newton"
+   ],
+   "hands_on": [
+    "orbit-ice-ages"
+   ],
+   "check": {
+    "question": "How many days did a year have in the Middle Devonian, 385 million years ago?",
+    "measured": 400.0,
+    "error": 0,
+    "unit": "days",
+    "basis": "measured",
+    "fitted": false,
+    "source": "Wells 1963, Nature 197, 948: daily ridges on fossil corals, usually about 400, range 385 to 410",
+    "url": "https://courses.cit.cornell.edu/physics4481-7681_2020fa/197948a0.pdf",
+    "read": "2026-12-27",
+    "note": "The rule uses only today's recession of 38.30 mm a year from laser ranging and the conservation of spin; the Sun's tides are left out; counted roughly (a fifth of the Moon's braking today) they would make it about 411 days. Corals are a rough clock: spread 385 to 410."
+   },
+   "sources": [
+    {
+     "what": "today's recession rate, 38.30 mm a year",
+     "source": "Williams and Boggs 2016, quoted in arXiv 2110.09037",
+     "url": "https://arxiv.org/abs/2110.09037"
+    },
+    {
+     "what": "daily ridges on corals",
+     "source": "Wells 1963",
+     "url": "https://courses.cit.cornell.edu/physics4481-7681_2020fa/197948a0.pdf"
+    },
+    {
+     "what": "the collision that the present rate would mean",
+     "source": "Daher and others 2021, JGR Planets",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9285098"
+    },
+    {
+     "what": "1.4 billion years ago",
+     "source": "Meyers and Malinverno 2018, PNAS",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6016783"
+    },
+    {
+     "what": "2.46 billion years ago",
+     "source": "Lantink and others 2022, PNAS",
+     "url": "https://www.uu.nl/en/news/distance-to-the-moon"
+    }
+   ]
+  },
+  {
+   "id": "planet-temperature",
+   "name": "How warm a bare planet is",
+   "title": "Radiative equilibrium temperature",
+   "who": "Stefan 1879; Poynting 1903",
+   "forms": [
+    "balance"
+   ],
+   "grade": "rule",
+   "why_grade": "It gave the day side of the rocky planet TRAPPIST-1 b within 4 to 9 per cent, depending on how the data are read. Planets with air, such as Venus and Earth, are far warmer than it says.",
+   "tex": "T = T_\\star \\sqrt{\\frac{R_\\star}{a}} \\left( f (1 - A) \\right)^{1/4}",
+   "line": "T = T★ √(R★/a) (f (1−A))^(1/4)",
+   "says": "A planet is as warm as it takes to send back into space all the starlight it soaks up.",
+   "symbols": [
+    [
+     "T",
+     "warmth of the planet",
+     "K"
+    ],
+    [
+     "T_\\star",
+     "warmth of the star's surface",
+     "K"
+    ],
+    [
+     "R_\\star",
+     "radius of the star",
+     "m"
+    ],
+    [
+     "a",
+     "distance from the star",
+     "m"
+    ],
+    [
+     "A",
+     "share of light thrown back",
+     ""
+    ],
+    [
+     "f",
+     "1/4 if the heat spreads all round, 2/3 for a day side that keeps it",
+     ""
+    ]
+   ],
+   "starts": {
+    "years_ago": 4540000000
+   },
+   "still": true,
+   "foretells": "How hot a planet or asteroid without air will be, before anyone has measured it; and by the difference, whether it has air.",
+   "sees": {
+    "how_far": "as long as star and path stay as they are",
+    "what_ends_it": "not enough known: how much light the surface throws back and how heat is moved"
+   },
+   "holds": "Bodies with little or no air, averaged over the surface.",
+   "breaks": "Air traps heat (Venus is 737 K where this gives 327 K), and inner heat or tides can add to it.",
+   "needs": [
+    "stefan-boltzmann",
+    "kepler-newton"
+   ],
+   "hands_on": [
+    "greenhouse",
+    "snow-line"
+   ],
+   "check": {
+    "question": "How hot is the day side of the planet TRAPPIST-1 b?",
+    "measured": 490.0,
+    "error": 17.0,
+    "unit": "K",
+    "basis": "measured",
+    "fitted": false,
+    "source": "Gillon, Ducrot, Bell and others, JWST phase curve at 15 micrometres (2025; Nature Astronomy 2026)",
+    "url": "https://arxiv.org/abs/2509.02128",
+    "read": "2026-12-27",
+    "note": "Star 2566 K, 0.1192 Sun radii, planet at 0.011513 AU, black surface, no heat moved. The same paper's two other ways of reading give 469 and 473 K; the first JWST eclipses (Greene and others 2023) gave 503 ± 27 K. Measured in one colour of infrared light."
+   },
+   "sources": [
+    {
+     "what": "the planet's day side",
+     "source": "Gillon and others, arXiv 2509.02128",
+     "url": "https://arxiv.org/abs/2509.02128"
+    },
+    {
+     "what": "first measurement and the 508 K foreseen",
+     "source": "Greene and others 2023, Nature",
+     "url": "https://ntrs.nasa.gov/api/citations/20230004235/downloads/TRAPPIST_F1500W_accepted_preprint.pdf"
+    },
+    {
+     "what": "warmth of the planets with air",
+     "source": "NASA planetary fact sheet",
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+    }
+   ]
+  },
+  {
+   "id": "greenhouse",
+   "name": "Each doubling of CO2 warms the same",
+   "title": "Climate sensitivity to carbon dioxide",
+   "who": "Arrhenius 1896; Manabe and Wetherald 1967; Charney 1979",
+   "forms": [
+    "balance"
+   ],
+   "grade": "rule",
+   "why_grade": "The 3 K a panel set in 1979 is still the best estimate (IPCC 2021). Worked from CO2 alone the figure for today is a quarter high: the sea is still catching up, and other gases and dust push both ways.",
+   "tex": "\\Delta T = S \\log_2 \\frac{C}{C_0}",
+   "line": "ΔT = S log₂(C / C₀)",
+   "says": "Every doubling of carbon dioxide in the air warms the ground by about the same number of degrees.",
+   "symbols": [
+    [
+     "\\Delta T",
+     "warming once all has settled",
+     "K"
+    ],
+    [
+     "S",
+     "warming for one doubling, about 3",
+     "K"
+    ],
+    [
+     "C",
+     "carbon dioxide in the air",
+     "ppm"
+    ],
+    [
+     "C_0",
+     "carbon dioxide at the start, 285.5 in 1850",
+     "ppm"
+    ]
+   ],
+   "starts": {
+    "years_ago": 4400000000
+   },
+   "still": true,
+   "foretells": "How warm the Earth will become for a given amount of carbon dioxide, decades ahead.",
+   "sees": {
+    "how_far": "centuries, once the path of emissions is given",
+    "what_ends_it": "people react to the forecast, so the gas itself cannot be told; ice sheets and clouds may shift S"
+   },
+   "holds": "Changes of a few degrees round today's climate, after the deep ocean has had time to follow.",
+   "breaks": "In the first decades the sea lags behind; S is only known to lie between about 2.5 and 4 K; and it can change for very different climates.",
+   "needs": [
+    "planet-temperature",
+    "planck-radiation",
+    "warm-air-water"
+   ],
+   "hands_on": [
+    "rock-thermostat",
+    "orbit-ice-ages"
+   ],
+   "check": {
+    "question": "How much has mankind warmed the Earth between 1850-1900 and 2025?",
+    "measured": 1.37,
+    "error": 0.18,
+    "unit": "K",
+    "basis": "study",
+    "fitted": false,
+    "source": "Forster and others 2026, Indicators of Global Climate Change 2025, ESSD 18, 3889 (human-induced 1.37, range 1.1 to 1.7; CO2 425.6 ppm)",
+    "url": "https://essd.copernicus.org/articles/18/3889/2026/",
+    "read": "2026-12-27",
+    "note": "S = 3 K was set in 1979, before most of the warming. The law gives the settled value; the sea has not yet settled. With Manabe and Wetherald's 2 K of 1967 it would give 1.15 K. Error: 90 per cent range divided by 3.3."
+   },
+   "sources": [
+    {
+     "what": "3 K for a doubling",
+     "source": "Charney and others 1979, Carbon Dioxide and Climate",
+     "url": "https://courses.washington.edu/efuture/Charney_climate_1979.pdf"
+    },
+    {
+     "what": "3 K still best, likely 2.5 to 4 K",
+     "source": "IPCC AR6 WG1, Summary for Policymakers, A.4.4",
+     "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SPM.pdf"
+    },
+    {
+     "what": "CO2 in 1850",
+     "source": "IPCC AR6 WG1, Annex III",
+     "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Annex_III.pdf"
+    },
+    {
+     "what": "warming and CO2 in 2025",
+     "source": "Forster and others 2026",
+     "url": "https://essd.copernicus.org/articles/18/3889/2026/"
+    },
+    {
+     "what": "the 1967 estimate of about 2 K",
+     "source": "Manabe and Wetherald 1967",
+     "url": "https://doi.org/10.1175/1520-0469(1967)024<0241:TEOTAW>2.0.CO;2"
+    }
+   ]
+  },
+  {
+   "id": "young-sun",
+   "name": "The Sun grows brighter",
+   "title": "Luminosity evolution of the Sun",
+   "who": "Gough 1981",
+   "forms": [
+    "balance"
+   ],
+   "grade": "model",
+   "why_grade": "It follows from well tested models of the Sun's inside. Its test on a young Sun-like star is not independent: the star's weight was read from its brightness. If the young Sun lost much mass it was brighter.",
+   "tex": "\\frac{L(t)}{L_\\odot} = \\frac{1}{1 + \\frac{2}{5} \\left( 1 - \\frac{t}{t_\\odot} \\right)}",
+   "line": "L(t)/L☉ = 1 / (1 + 0.4 (1 − t/t☉))",
+   "says": "The Sun was some 30 per cent dimmer at birth and brightens slowly all its life.",
+   "symbols": [
+    [
+     "L(t)",
+     "brightness at age t",
+     "W"
+    ],
+    [
+     "L_\\odot",
+     "brightness today",
+     "W"
+    ],
+    [
+     "t",
+     "age of the Sun",
+     "s"
+    ],
+    [
+     "t_\\odot",
+     "its age today, 4.57 billion years",
+     "s"
+    ]
+   ],
+   "starts": {
+    "years_ago": 4567000000
+   },
+   "still": true,
+   "foretells": "How bright the Sun was and will be, and so roughly when the Earth will become too hot for oceans.",
+   "sees": {
+    "how_far": "several billion years, until the Sun leaves its middle age",
+    "what_ends_it": "a limit: near the end of its hydrogen the Sun swells and the simple formula ends"
+   },
+   "holds": "From about 0.2 billion years after birth to the end of the Sun's steady life.",
+   "breaks": "In the first 0.2 billion years, and near the end. Early Earth had liquid water although the Sun was dim, which needs more greenhouse gas or another explanation.",
+   "needs": [
+    "fusion-energy",
+    "hydrostatic-balance"
+   ],
+   "hands_on": [
+    "rock-thermostat",
+    "planet-temperature"
+   ],
+   "check": {
+    "question": "How bright is the Sun-like star kappa Ceti, about 600 million years old?",
+    "measured": 0.851,
+    "error": 0.031,
+    "unit": "Suns",
+    "basis": "study",
+    "fitted": true,
+    "source": "Ribas and others 2010, ApJ 714, 384: log L/Lsun = -0.070 ± 0.016",
+    "url": "https://arxiv.org/abs/1003.3561",
+    "read": "2026-12-27",
+    "note": "Law applied with the star's mass of 1.04 Suns (brightness as mass^4); without that it gives 0.74. The mass was itself read from star models using this brightness, so this is marked as fitted: it shows that the numbers hang together, not that the law foretold them. Age 0.6 ± 0.2 billion years from spin, activity and lithium."
+   },
+   "sources": [
+    {
+     "what": "the formula and how well it matches solar models",
+     "source": "Feulner 2012, Reviews of Geophysics 50, RG2006",
+     "url": "https://arxiv.org/abs/1204.4449"
+    },
+    {
+     "what": "first given",
+     "source": "Gough 1981, Solar Physics 74, 21",
+     "url": "https://doi.org/10.1007/BF00151270"
+    },
+    {
+     "what": "kappa Ceti",
+     "source": "Ribas and others 2010",
+     "url": "https://arxiv.org/abs/1003.3561"
+    }
+   ]
+  },
+  {
+   "id": "rock-thermostat",
+   "name": "Rock weathering as a thermostat",
+   "title": "The silicate weathering feedback",
+   "who": "Walker, Hays and Kasting 1981; Brantley and others 2023",
+   "forms": [
+    "balance"
+   ],
+   "grade": "model",
+   "why_grade": "The usual explanation of why the oceans stayed liquid while the Sun brightened. The speed-up with warmth that it assumed is about twice what a 2023 study of soils and rivers finds for the whole Earth.",
+   "tex": "\\frac{W}{W_0} = \\left( \\frac{p}{p_0} \\right)^{0.3} \\exp \\frac{T - 285}{13.7}",
+   "line": "W/W₀ = (p/p₀)^0.3 e^((T−285)/13.7)",
+   "says": "Warmth and rain make rocks soak up more carbon dioxide, which cools the planet again.",
+   "symbols": [
+    [
+     "W",
+     "how fast rock takes up carbon dioxide",
+     "mol/s"
+    ],
+    [
+     "W_0",
+     "that speed today",
+     "mol/s"
+    ],
+    [
+     "p",
+     "carbon dioxide in the air",
+     "Pa"
+    ],
+    [
+     "p_0",
+     "carbon dioxide today",
+     "Pa"
+    ],
+    [
+     "T",
+     "mean warmth at the ground",
+     "K"
+    ]
+   ],
+   "starts": {
+    "years_ago": 4000000000
+   },
+   "still": true,
+   "foretells": "That after a sudden release of carbon dioxide the climate will slowly return, over some hundred thousand years.",
+   "sees": {
+    "how_far": "hundreds of thousands of years for the return",
+    "what_ends_it": "not enough known: mountains, plants and the drift of continents change how strong the brake is"
+   },
+   "holds": "A wet planet with rock at the surface, over times much longer than the ocean takes to mix.",
+   "breaks": "Where erosion brings no fresh rock or there is no rain the brake hardly works, and it is far too slow to undo warming within centuries. A planet can still freeze over.",
+   "needs": [
+    "greenhouse",
+    "arrhenius"
+   ],
+   "hands_on": [],
+   "check": {
+    "question": "By what activation energy does the whole Earth's rock weathering speed up with warmth?",
+    "measured": 22.0,
+    "error": 0,
+    "unit": "kJ/mol",
+    "basis": "study",
+    "fitted": false,
+    "source": "Brantley and others 2023, Science 379, 382 (upscaled to the globe: about 22 kJ/mol)",
+    "url": "https://doi.org/10.1126/science.add2922",
+    "read": "2026-12-27",
+    "note": "Walker's e-folding of 13.7 K at 285 K is the same as 49 kJ/mol. Walker drew it from feldspar in the laboratory, river silica and runoff, and called the details speculative. The 22 is itself a scaling-up, not a direct measurement of the globe."
+   },
+   "sources": [
+    {
+     "what": "the law and 13.7 K",
+     "source": "Walker, Hays and Kasting 1981, JGR 86, 9776",
+     "url": "https://sseh.uchicago.edu/doc/Walker_et_al-1981-Journal_of_Geophysical_Research-_Solid_Earth_(1978-2012).pdf"
+    },
+    {
+     "what": "the global sensitivity",
+     "source": "Brantley and others 2023",
+     "url": "https://doi.org/10.1126/science.add2922"
+    }
+   ]
+  },
+  {
+   "id": "air-escape",
+   "name": "Why some worlds lose their air",
+   "title": "Jeans escape",
+   "who": "Waterston 1846; Jeans 1904",
+   "forms": [
+    "disorder"
+   ],
+   "grade": "model",
+   "why_grade": "It explains which worlds hold which gases. For the Earth's hydrogen, heat alone gives only about a sixth of the whole loss; charged particles carry off most of the rest. The escape itself cannot be watched directly.",
+   "tex": "\\Phi = \\frac{n v}{2 \\sqrt{\\pi}} (1 + \\lambda) e^{-\\lambda}",
+   "line": "Φ = n v (1+λ) e^(−λ) / (2√π)",
+   "says": "At the top of the air the fastest atoms fly off, the light and warm ones far more than the heavy and cold.",
+   "symbols": [
+    [
+     "\\Phi",
+     "particles leaving per square metre and second",
+     "1/(m² s)"
+    ],
+    [
+     "n",
+     "particles per cubic metre at the top",
+     "1/m³"
+    ],
+    [
+     "v",
+     "usual speed of a particle, √(2kT/m)",
+     "m/s"
+    ],
+    [
+     "\\lambda",
+     "pull of the planet against heat, GMm/(kTr)",
+     ""
+    ]
+   ],
+   "starts": {
+    "years_ago": 4500000000
+   },
+   "still": true,
+   "foretells": "Whether a moon or planet of given weight and warmth can keep a given gas for billions of years.",
+   "sees": {
+    "how_far": "billions of years, for a rough yes or no",
+    "what_ends_it": "not enough known: the Sun was fiercer when young, and other ways of escape add to this one"
+   },
+   "holds": "Thin gas at the very top of an atmosphere in slow, heat-driven loss, when λ is well above 2.",
+   "breaks": "When the top of the air streams off as a whole, is struck by the solar wind or ultraviolet light, or is hit by large impacts. The loss is very sensitive to the warmth at the top.",
+   "needs": [
+    "entropy"
+   ],
+   "hands_on": [
+    "rock-thermostat"
+   ],
+   "check": {
+    "question": "How much hydrogen does the Earth lose to space in all, by heat and by every other way?",
+    "measured": 350.0,
+    "error": 0,
+    "unit": "million atoms per cm2 and s",
+    "basis": "derived",
+    "fitted": false,
+    "source": "Catling and Kasting, Atmospheric Evolution, chapter 5: 3.5e8 atoms per cm2 and s, from the hydrogen measured in the stratosphere and how fast it can rise",
+    "url": "https://sseh.uchicago.edu/doc/Catling_and_Kasting_ch_5.pdf",
+    "read": "2026-12-27",
+    "note": "The law counts only what leaves by heat, so the miss is the share of the other ways. Published heat shares (a quarter in Yung and others 1989, 10 to 40 per cent in the book) come from models that use this same formula, so they are no test of it. Density at 500 km from a satellite of 1969-70 (Vidal-Madjar and others 1973: 5e4 by day, 9e4 by night per cm3), warmth 1000 K; across that spread the law gives 41 to 73."
+   },
+   "sources": [
+    {
+     "what": "a quarter of the loss is by heat (model)",
+     "source": "Yung and others 1989",
+     "url": "https://authors.library.caltech.edu/49944"
+    },
+    {
+     "what": "hydrogen at 500 km",
+     "source": "Vidal-Madjar, Blamont and Phissamay 1973",
+     "url": "https://hal-insu.archives-ouvertes.fr/insu-03590190v1"
+    },
+    {
+     "what": "Jeans escape, warmth at the top, the whole loss",
+     "source": "Catling and Kasting, Atmospheric Evolution, chapter 5",
+     "url": "https://sseh.uchicago.edu/doc/Catling_and_Kasting_ch_5.pdf"
+    },
+    {
+     "what": "10 to 40 per cent of the loss is Jeans escape",
+     "source": "Catling and Zahnle 2009, Scientific American",
+     "url": "https://faculty.washington.edu/dcatling/Catling2009_SciAm.pdf"
+    }
+   ]
+  },
+  {
+   "id": "impact-rate",
+   "name": "How often rocks from space hit",
+   "title": "The size-frequency law of impactors",
+   "who": "Shoemaker 1983; Brown and others 2002",
+   "forms": [
+    "chance",
+    "scaling"
+   ],
+   "grade": "rule",
+   "why_grade": "A law fitted to satellite records of 1994 to 2002 foretold the number of bursts of the next 23 years within a tenth. For large and rare bodies it rests on telescopes and is less sure.",
+   "tex": "N = 3.7 E^{-0.9}",
+   "line": "N(≥E) = 3.7 E^(−0.9) a year, E in kilotons",
+   "says": "Small rocks hit often and large ones rarely, by a steady rule.",
+   "symbols": [
+    [
+     "N",
+     "bursts a year of at least this strength",
+     "1/year"
+    ],
+    [
+     "E",
+     "energy of the burst",
+     "kilotons of TNT"
+    ]
+   ],
+   "starts": {
+    "years_ago": 4500000000
+   },
+   "still": true,
+   "foretells": "How many strikes of a given size to expect in a century, though not when or where.",
+   "sees": {
+    "how_far": "millions of years as a rate",
+    "what_ends_it": "luck: when the next one comes cannot be told from the rate, only from seeing it coming"
+   },
+   "holds": "Bursts of roughly 0.1 to 10 kilotons, bodies of a few metres; averaged over long times.",
+   "breaks": "Early in the Sun's life the rate was far higher; showers after break-ups; and well above 10 kilotons the fit is a stretch.",
+   "needs": [
+    "kepler-newton"
+   ],
+   "hands_on": [
+    "space-delivery",
+    "water-origin"
+   ],
+   "check": {
+    "question": "How many bursts of 1 kiloton or more did US government sensors record from 2003 to 2025?",
+    "measured": 93.0,
+    "error": 9.6,
+    "unit": "bursts",
+    "basis": "measured",
+    "fitted": false,
+    "source": "NASA/JPL Fireball Data API, events with impact energy of 1 kt or more, 1 January 2003 to 31 December 2025, counted 27 December 2026",
+    "url": "https://ssd-api.jpl.nasa.gov/fireball.api",
+    "read": "2026-12-27",
+    "note": "All events in the window, none chosen. The law was fitted to 1994-2002. Error: counting noise (root of 93). The sensors may miss some; the largest was Chelyabinsk, 441 kt."
+   },
+   "sources": [
+    {
+     "what": "the power law",
+     "source": "Brown and others 2002, Nature 420, 294 (equation as quoted in a 2015 aerospace conference paper)",
+     "url": "https://www.osti.gov/servlets/purl/1648733"
+    },
+    {
+     "what": "the paper's abstract",
+     "source": "Brown and others 2002",
+     "url": "https://doi.org/10.1038/nature01238"
+    },
+    {
+     "what": "the counted bursts",
+     "source": "NASA/JPL Center for Near-Earth Object Studies",
+     "url": "https://cneos.jpl.nasa.gov/fireballs/"
+    }
+   ]
+  },
+  {
+   "id": "earth-cooling",
+   "name": "Kelvin's age of the Earth",
+   "title": "Cooling of the Earth by conduction",
+   "who": "Fourier 1822; Kelvin 1862; Perry 1895",
+   "forms": [
+    "spread"
+   ],
+   "grade": "fell",
+   "why_grade": "Sound mathematics, wrong by a factor of nearly 50. It took the inside as still rock, but the deep rock creeps and carries heat. Radioactive heat, not yet known then, would have changed the answer little.",
+   "tex": "t = \\frac{T_0^2}{\\pi \\kappa \\gamma^2}",
+   "line": "t = T₀² / (π κ γ²)",
+   "says": "A hot ball of still rock cools from outside in, so how fast it warms downward gives its age. It failed.",
+   "symbols": [
+    [
+     "t",
+     "age",
+     "s"
+    ],
+    [
+     "T_0",
+     "how much hotter the rock was at the start",
+     "K"
+    ],
+    [
+     "\\kappa",
+     "how fast heat seeps through rock",
+     "m²/s"
+    ],
+    [
+     "\\gamma",
+     "rise of warmth with depth near the surface",
+     "K/m"
+    ],
+    [
+     "\\pi",
+     "circle number",
+     ""
+    ]
+   ],
+   "starts": {
+    "years_ago": 4540000000
+   },
+   "still": false,
+   "foretells": "For a body that cools only by conduction, such as a cooling slab or a lava flow, how long it has been cooling.",
+   "sees": {
+    "how_far": "not at all for the age of the whole Earth",
+    "what_ends_it": "a break: an assumption about the inside was false and could not be seen from the surface"
+   },
+   "holds": "Cooling of solid layers that do not churn, such as the young plates of the sea floor and lava flows.",
+   "breaks": "Where the hot material flows, as in the Earth's mantle. The lesson: a right equation and careful numbers still fail if one way of carrying heat is left out.",
+   "needs": [
+    "entropy"
+   ],
+   "hands_on": [
+    "sea-floor"
+   ],
+   "check": {
+    "question": "How old is the Earth?",
+    "measured": 4540.0,
+    "error": 45.0,
+    "unit": "million years",
+    "basis": "measured",
+    "fitted": false,
+    "source": "US Geological Survey, Age of the Earth: 4.54 billion years, uncertainty under 1 per cent",
+    "url": "https://pubs.usgs.gov/gip/geotime/age.html",
+    "read": "2026-12-27",
+    "note": "The law's answer with Kelvin's own numbers: 7000 degrees F at the start, 1 F for every 50 feet, diffusivity 1.2e-6 m2/s, giving 96 million years (he allowed 24 to 400)."
+   },
+   "sources": [
+    {
+     "what": "Kelvin's numbers, Perry's objection and why radioactivity was not the main flaw",
+     "source": "England, Molnar and Richter 2007, GSA Today 17(1)",
+     "url": "https://rock.geosociety.org/gsatoday/archive/17/1/pdf/gt0701.pdf"
+    },
+    {
+     "what": "the paper itself",
+     "source": "Kelvin 1862, On the secular cooling of the Earth",
+     "url": "https://zenodo.org/records/2202654"
+    },
+    {
+     "what": "today's age",
+     "source": "US Geological Survey",
+     "url": "https://pubs.usgs.gov/gip/geotime/age.html"
+    }
+   ]
+  },
+  {
+   "id": "sea-floor",
+   "name": "Old sea floor lies deeper",
+   "title": "Age-depth law of the ocean floor",
+   "who": "Parker and Oldenburg 1973; Parsons and Sclater 1977",
+   "forms": [
+    "spread"
+   ],
+   "grade": "rule",
+   "why_grade": "Depth follows the root of age over most young ocean floor. A later global study puts the rate a tenth lower, single regions vary widely, and floor older than some 80 million years stops sinking as fast.",
+   "tex": "d = d_0 + C \\sqrt{t}",
+   "line": "d = 2500 m + 350 m × √(age in Myr)",
+   "says": "New sea floor is hot and stands high; as it cools it shrinks and sinks with the root of its age.",
+   "symbols": [
+    [
+     "d",
+     "depth of the sea",
+     "m"
+    ],
+    [
+     "d_0",
+     "depth at the ridge, about 2,500",
+     "m"
+    ],
+    [
+     "C",
+     "sinking rate, about 350",
+     "m per √Myr"
+    ],
+    [
+     "t",
+     "age of the floor",
+     "million years"
+    ]
+   ],
+   "starts": {
+    "years_ago": 3000000000
+   },
+   "still": true,
+   "foretells": "How deep the sea is from the age of its floor, and so how the sea level stood when ridges grew faster or slower.",
+   "sees": {
+    "how_far": "about 70 million years of cooling",
+    "what_ends_it": "a limit: old floor is warmed from below and by hot spots and flattens"
+   },
+   "holds": "Open ocean floor younger than about 70 million years, away from hot spots and thick piles of sediment.",
+   "breaks": "Old floor flattens near 6 km; hot spots and plateaus lift it; regions differ from about 150 to 430 m per root million years.",
+   "needs": [
+    "earth-cooling"
+   ],
+   "hands_on": [
+    "plate-motion"
+   ],
+   "check": {
+    "question": "By how many metres per root of a million years does ordinary sea floor sink?",
+    "measured": 320.0,
+    "error": 0,
+    "unit": "m per root Myr",
+    "basis": "study",
+    "fitted": true,
+    "source": "Korenaga and Korenaga 2008, EPSL 268, 41: about 320 for normal sea floor worldwide",
+    "url": "https://people.earth.yale.edu/sites/default/files/korenaga08b.pdf",
+    "read": "2026-12-27",
+    "note": "Marked fitted: the 350 of 1977 was fitted to the North Pacific and North Atlantic, which are part of the later world-wide data. It is a re-test with more data and hot spots removed, not a new ocean."
+   },
+   "sources": [
+    {
+     "what": "the root-of-age law",
+     "source": "Parsons and Sclater 1977, JGR 82, 803",
+     "url": "https://topex.ucsd.edu/geodynamics/parsons_sclater77.pdf"
+    },
+    {
+     "what": "the later global rate",
+     "source": "Korenaga and Korenaga 2008",
+     "url": "https://people.earth.yale.edu/sites/default/files/korenaga08b.pdf"
+    },
+    {
+     "what": "spread between regions",
+     "source": "Korenaga 2021, quoting Marty and Cazenave 1989",
+     "url": "https://par.nsf.gov/servlets/purl/10317139"
+    }
+   ]
+  },
+  {
+   "id": "orbit-ice-ages",
+   "name": "The orbit sets the beat of ice ages",
+   "title": "Milankovitch forcing",
+   "who": "Adhémar 1842; Croll 1864; Milankovitch 1941; Hays, Imbrie, Shackleton 1976",
+   "forms": [
+    "pull",
+    "balance"
+   ],
+   "grade": "rule",
+   "why_grade": "The tilt and wobble periods worked out from the sky were found in sea cores, within a few per cent. The strongest beat of the last million years, 100,000 years, does not follow simply from the sunlight.",
+   "tex": "P = \\frac{1296000}{p + s}",
+   "line": "P = 1 296 000″ / (p + s) years",
+   "says": "Slow swings of the Earth's tilt and orbit shift the sunlight, and the ice grows and melts to that beat.",
+   "symbols": [
+    [
+     "P",
+     "length of the cycle",
+     "years"
+    ],
+    [
+     "p",
+     "turning of the Earth's axis, about 50.29 a year",
+     "arc seconds per year"
+    ],
+    [
+     "s",
+     "slow swing of the orbit, for the tilt -18.85",
+     "arc seconds per year"
+    ]
+   ],
+   "starts": {
+    "years_ago": 2600000
+   },
+   "still": true,
+   "foretells": "When summers in the far north get weaker or stronger, tens of thousands of years ahead, and with that when ice would return if people had not added carbon dioxide.",
+   "sees": {
+    "how_far": "millions of years for the sunlight; one glacial cycle for the ice",
+    "what_ends_it": "chaos in the orbits for the far past; people and ice itself for the climate ahead"
+   },
+   "holds": "Periods of about 19,000 to 23,000 and 41,000 years in the climate of the last millions of years.",
+   "breaks": "The size of the answer: a small shift in sunlight gives huge ice only through feedbacks, and the 100,000-year beat since about a million years ago is still debated.",
+   "needs": [
+    "kepler-newton",
+    "moon-tides",
+    "chaos-horizon"
+   ],
+   "hands_on": [
+    "out-of-africa"
+   ],
+   "check": {
+    "question": "What cycle of the Earth's tilt did two sea cores of 450,000 years show?",
+    "measured": 42.0,
+    "error": 0,
+    "unit": "thousand years",
+    "basis": "measured",
+    "fitted": false,
+    "source": "Hays, Imbrie and Shackleton 1976, Science 194, 1121 (spectral peaks at 23,000, 42,000 and about 100,000 years)",
+    "url": "https://www2.atmos.umd.edu/~nigam/AOSC617/Hays.Imbrie.Shackelton.Orbital.theory.ice.age.Science.1976.pdf",
+    "read": "2026-12-27",
+    "note": "The law's 41,200 years come from the turning of the axis today and the orbit swing s3 of Laskar's solution, both from astronomy, not from sea cores."
+   },
+   "sources": [
+    {
+     "what": "the cycles found in sea cores",
+     "source": "Hays, Imbrie and Shackleton 1976",
+     "url": "https://www2.atmos.umd.edu/~nigam/AOSC617/Hays.Imbrie.Shackelton.Orbital.theory.ice.age.Science.1976.pdf"
+    },
+    {
+     "what": "the orbit's slow swings",
+     "source": "Laskar and others 2011, A&A 532, A89, table of frequencies",
+     "url": "https://hal.sorbonne-universite.fr/hal-00622971/document"
+    },
+    {
+     "what": "turning of the axis today",
+     "source": "Wikipedia, Axial precession (IAU value 50.288 arc seconds a year)",
+     "url": "https://en.wikipedia.org/wiki/Axial_precession"
+    },
+    {
+     "what": "newest reading of which swing does what",
+     "source": "Barker and others 2025, Science 387, eadp3491",
+     "url": "https://doi.org/10.1126/science.adp3491"
+    }
+   ]
+  },
+  {
+   "id": "warm-air-water",
+   "name": "Warm air carries more water",
+   "title": "The Clausius-Clapeyron relation",
+   "who": "Clapeyron 1834; Clausius 1850",
+   "forms": [
+    "disorder"
+   ],
+   "grade": "rule",
+   "why_grade": "The law for vapour is exact to a high degree, and the heaviest daily rains measured at 8,326 stations grew as it says. Short downpours and dry regions can do otherwise.",
+   "tex": "\\frac{e_2}{e_1} = \\exp \\left( \\frac{L}{R_v} \\left( \\frac{1}{T_1} - \\frac{1}{T_2} \\right) \\right)",
+   "line": "e₂/e₁ = exp( L/Rv (1/T₁ − 1/T₂) )",
+   "says": "Each degree of warming lets air hold about 7 per cent more water, so heavy rain can grow heavier.",
+   "symbols": [
+    [
+     "e_1",
+     "most vapour pressure the air can hold, before",
+     "Pa"
+    ],
+    [
+     "e_2",
+     "the same after warming",
+     "Pa"
+    ],
+    [
+     "L",
+     "heat to turn water into vapour",
+     "J/kg"
+    ],
+    [
+     "R_v",
+     "gas constant of water vapour, 461.5",
+     "J/(kg K)"
+    ],
+    [
+     "T_1",
+     "warmth before",
+     "K"
+    ],
+    [
+     "T_2",
+     "warmth after",
+     "K"
+    ]
+   ],
+   "starts": {
+    "years_ago": 4000000000
+   },
+   "still": true,
+   "foretells": "How much heavier extreme rain and how much moister the air will be in a warmer climate.",
+   "sees": {
+    "how_far": "as far as the warming itself can be told",
+    "what_ends_it": "people react to the forecast; wind patterns, which also steer rain, are less well known"
+   },
+   "holds": "The most water air can hold, anywhere; extreme daily rain averaged over the globe.",
+   "breaks": "Mean rain grows much more slowly, because the sky must also shed the heat; single places can go either way.",
+   "needs": [
+    "entropy"
+   ],
+   "hands_on": [
+    "greenhouse"
+   ],
+   "check": {
+    "question": "By how much do the heaviest daily rains of a year grow per degree of global warming?",
+    "measured": 6.8,
+    "error": 0.9,
+    "unit": "per cent per K",
+    "basis": "measured",
+    "fitted": false,
+    "source": "Westra, Alexander and Zwiers 2013, J. Climate 26, 3904: 5.9 to 7.7 per cent per K, 8,326 stations, 1900-2009",
+    "url": "https://doi.org/10.1175/JCLI-D-12-00502.1",
+    "read": "2026-12-27",
+    "note": "The value is the middle of the range from two methods; the half width is given as error. Law at 15 degrees C. Nothing in it was fitted to rain."
+   },
+   "sources": [
+    {
+     "what": "rain extremes against warming",
+     "source": "Westra and others 2013",
+     "url": "https://doi.org/10.1175/JCLI-D-12-00502.1"
+    },
+    {
+     "what": "the relation",
+     "source": "Clausius 1850, Annalen der Physik 79",
+     "url": ""
+    }
+   ]
+  },
+  {
+   "id": "plate-motion",
+   "name": "Where the continents are going",
+   "title": "Plate tectonics: rotation of rigid plates",
+   "who": "Wegener 1912; McKenzie and Parker 1967; DeMets and others 1990",
+   "forms": [
+    "symmetry"
+   ],
+   "grade": "rule",
+   "why_grade": "Turning points read from three million years of sea floor agree well with five years of satellite measurement for most plate pairs. Some pairs that involve the Pacific plate differ clearly.",
+   "tex": "v = \\omega R \\sin \\theta",
+   "line": "v = ω R sin θ",
+   "says": "Each plate of the Earth's shell turns slowly about a point, and keeps its speed for millions of years.",
+   "symbols": [
+    [
+     "v",
+     "speed of one plate past another at a place",
+     "m/s"
+    ],
+    [
+     "\\omega",
+     "rate of turning",
+     "rad/s"
+    ],
+    [
+     "R",
+     "radius of the Earth",
+     "m"
+    ],
+    [
+     "\\theta",
+     "angle from the turning point to the place",
+     "rad"
+    ]
+   ],
+   "starts": {
+    "years_ago": 3000000000
+   },
+   "still": true,
+   "foretells": "Where coasts, mountains and oceans will lie millions of years ahead, and where strain builds up along faults.",
+   "sees": {
+    "how_far": "some 10 million years; rougher guesses to 100 million",
+    "what_ends_it": "a break: plates collide, split or start to sink, and the forces on them change"
+   },
+   "holds": "The rigid insides of the large plates over thousands to millions of years.",
+   "breaks": "At plate edges, which creep and jump in earthquakes, and when the set of plates changes. It does not say when an earthquake comes.",
+   "needs": [
+    "sea-floor"
+   ],
+   "hands_on": [
+    "rock-thermostat"
+   ],
+   "check": {
+    "question": "How fast did satellites find Europe and North America moving apart at Iceland?",
+    "measured": 18.7,
+    "error": 1.5,
+    "unit": "mm per year",
+    "basis": "derived",
+    "fitted": false,
+    "source": "Larson, Freymueller and Philipsen 1997, JGR 102, 9961, table 6: GPS 1991-1996, pole 68.1 N 126.6 E, 0.24 deg/Myr",
+    "url": "https://www.kristinelarson.net/wp-content/uploads/2015/10/Larsonplates_etal_1997.pdf",
+    "read": "2026-12-27",
+    "note": "Law run with the sea-floor model NUVEL-1A (62.4 N 135.8 E, 0.21 deg/Myr, same table) at 65 N 18 W. The measured figure is worked out the same way from the GPS pole. The paper's VLBI pole gives 17.4 mm a year. Error from the GPS turning rate, 0.24 ± 0.02."
+   },
+   "sources": [
+    {
+     "what": "sea-floor, GPS and VLBI turning points",
+     "source": "Larson and others 1997",
+     "url": "https://www.kristinelarson.net/wp-content/uploads/2015/10/Larsonplates_etal_1997.pdf"
+    }
+   ]
+  }
+ ]
+}

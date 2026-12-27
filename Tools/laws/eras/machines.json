@@ -1,0 +1,1158 @@
+{
+ "era": "machines",
+ "left_out": {},
+ "laws": [
+  {
+   "id": "moore",
+   "name": "Chips double every two years",
+   "title": "Moore's law",
+   "who": "G. Moore 1965; revised 1975",
+   "forms": [
+    "growth"
+   ],
+   "grade": "rule",
+   "why_grade": "Set in 1975, it is within 30% for 2026 after a rise of some 150 million times. It overshoots, and only holds that well because two dies are counted as one chip; per die it would miss by far more.",
+   "tex": "N(t) = N_0 \\cdot 2^{(t - t_0)/T}",
+   "line": "N = N₀ · 2^((t − t₀) / 2 years)",
+   "says": "For over fifty years the number of parts on the largest chips doubled about every two years.",
+   "symbols": [
+    [
+     "N",
+     "parts (transistors) on one chip",
+     "1"
+    ],
+    [
+     "N_0",
+     "parts in the first year taken",
+     "1"
+    ],
+    [
+     "t",
+     "year",
+     "year"
+    ],
+    [
+     "t_0",
+     "first year taken",
+     "year"
+    ],
+    [
+     "T",
+     "time for one doubling, about 2",
+     "years"
+    ]
+   ],
+   "starts": {
+    "years_ago": 61
+   },
+   "still": true,
+   "foretells": "About how many parts the large chips of a coming year will hold, and so roughly what machines can be built.",
+   "sees": {
+    "how_far": "a few decades, as it turned out",
+    "what_ends_it": "a limit out of sight: parts near the size of atoms, and the cost of ever finer factories"
+   },
+   "holds": "Chips made of silicon from 1959 until now, counted as the largest that are sold.",
+   "breaks": "It says nothing about speed or price. Today's gain comes partly from putting several dies in one package, and whole-wafer chips hold far more, so what counts as one chip decides the answer.",
+   "needs": [
+    "quantum-wave",
+    "learning-curve"
+   ],
+   "hands_on": [
+    "scaling-laws",
+    "koomey",
+    "compute-growth",
+    "price-of-thought"
+   ],
+   "check": {
+    "question": "How many transistors are on NVIDIA's Rubin GPU, shown in January 2026?",
+    "measured": 336,
+    "error": 0,
+    "unit": "billions of transistors",
+    "basis": "reported",
+    "source": "NVIDIA technical blog, Inside the NVIDIA Rubin platform, 5 January 2026",
+    "url": "https://developer.nvidia.com/blog/inside-the-nvidia-rubin-platform-six-new-chips-one-ai-supercomputer/",
+    "read": "2026-12-27",
+    "fitted": false,
+    "note": "Carried on from the Intel 4004 (2,300 in 1971) at the pace Moore gave in 1975. Rubin is two compute dies in one package. A firm's own count."
+   },
+   "sources": [
+    {
+     "what": "the two-year pace",
+     "source": "G. Moore, Progress in digital integrated electronics, 1975 (reprint: the slope might approximate a doubling every two years)",
+     "url": "https://uio.no/studier/emner/matnat/ifi/IN3030/v23/teaching-materials/gordon_moore_1975_speech-w-highlights.pdf"
+    },
+    {
+     "what": "the 4004 had 2,300 transistors",
+     "source": "IEEE Spectrum, Chip Hall of Fame: Intel 4004",
+     "url": "https://spectrum.ieee.org/chip-hall-of-fame-intel-4004-microprocessor"
+    },
+    {
+     "what": "counts for the curve, 1978 to 2006",
+     "source": "Wikipedia, Transistor count",
+     "url": "https://en.wikipedia.org/wiki/Transistor_count"
+    },
+    {
+     "what": "Rubin 336 billion, Blackwell 208 billion",
+     "source": "NVIDIA technical blog, 2026",
+     "url": "https://developer.nvidia.com/blog/inside-the-nvidia-rubin-platform-six-new-chips-one-ai-supercomputer/"
+    }
+   ]
+  },
+  {
+   "id": "scaling-laws",
+   "name": "Bigger models err less, by a curve",
+   "title": "Neural scaling laws",
+   "who": "Hestness 2017; Kaplan 2020; Hoffmann and others 2022",
+   "forms": [
+    "scaling"
+   ],
+   "grade": "model",
+   "why_grade": "Errors fall smoothly with size and text over many tenfolds, but the constants disagree: the 2020 split of a budget was overturned in 2022, a 2022 fit was found faulty, and Meta's 2024 runs wanted 1.8 times the text the refit gives.",
+   "tex": "L(N, D) = E + \\frac{A}{N^{\\alpha}} + \\frac{B}{D^{\\beta}}",
+   "line": "L = E + A / N^α + B / D^β",
+   "says": "A language model's error falls smoothly as the model grows and reads more, each by a fixed power.",
+   "symbols": [
+    [
+     "L",
+     "error on new text (loss)",
+     "nats per token"
+    ],
+    [
+     "N",
+     "number of parameters",
+     "1"
+    ],
+    [
+     "D",
+     "tokens of text read in training",
+     "tokens"
+    ],
+    [
+     "E",
+     "error that no size removes",
+     "nats per token"
+    ],
+    [
+     "A",
+     "constant of model size",
+     "nats per token"
+    ],
+    [
+     "B",
+     "constant of text",
+     "nats per token"
+    ],
+    [
+     "α",
+     "how fast size helps",
+     "1"
+    ],
+    [
+     "β",
+     "how fast text helps",
+     "1"
+    ]
+   ],
+   "starts": {
+    "years_ago": 6
+   },
+   "still": true,
+   "foretells": "Before the money is spent: about how good a larger model will be, and how to split a budget between size and text.",
+   "sees": {
+    "how_far": "one or two tenfolds beyond the runs it was fitted on",
+    "what_ends_it": "new kinds of data, model or training that move the constants; a limit of good text"
+   },
+   "holds": "One family of model and one mix of text, with everything else set as in the runs that were fitted.",
+   "breaks": "It foretells error on text, not what the model can do. The constants change with data, tokeniser and recipe, so numbers from one firm do not carry over exactly, and later stages of training lie outside it.",
+   "needs": [
+    "compute-growth",
+    "entropy"
+   ],
+   "hands_on": [
+    "task-length",
+    "price-of-thought"
+   ],
+   "check": {
+    "question": "For its budget of 3.8 × 10^25 operations, how many tokens of text did Meta's own scaling runs call best?",
+    "measured": 16.55,
+    "error": 0,
+    "unit": "trillion tokens",
+    "basis": "study",
+    "source": "Meta, The Llama 3 herd of models, section 3.2.1",
+    "url": "https://arxiv.org/html/2407.21783v3",
+    "read": "2026-12-27",
+    "fitted": false,
+    "note": "Another firm, other text, two years later. The split uses the refit of DeepMind's 2022 data: about 14 tokens per parameter here, where Meta found about 41. The forecast is loose: rounding the two powers to two places alone moves it between 7 and 14 trillion, and the refit's authors allow 4 to 40 tokens per parameter for the largest runs. The plain rule of 20 gives 11 trillion. Meta's figure is itself read off a fit."
+   },
+   "sources": [
+    {
+     "what": "the form and DeepMind's runs",
+     "source": "Hoffmann and others, Training compute-optimal large language models, 2022",
+     "url": "https://arxiv.org/abs/2203.15556"
+    },
+    {
+     "what": "the constants used here",
+     "source": "Besiroglu and others, Chinchilla scaling: a replication attempt, 2024, Table 1",
+     "url": "https://arxiv.org/html/2404.10102v1"
+    },
+    {
+     "what": "Meta's 402B parameters on 16.55T tokens",
+     "source": "Meta, The Llama 3 herd of models",
+     "url": "https://arxiv.org/html/2407.21783v3"
+    }
+   ]
+  },
+  {
+   "id": "task-length",
+   "name": "Machines manage ever longer tasks",
+   "title": "The time-horizon trend (METR)",
+   "who": "Kwa, West and others (METR) 2025",
+   "forms": [
+    "growth"
+   ],
+   "grade": "model",
+   "why_grade": "The best model's tasks have kept getting longer, but the pace given in March 2025 (seven months) fell far short a year later. METR's fit of November 2026 is 3.6 months (2.1 to 4.9), and its longest values are hard to measure.",
+   "tex": "T(t) = T_0 \\cdot 2^{t/d}",
+   "line": "T = T₀ · 2^(t / d)",
+   "says": "The length of task that the best models get right half of the time has doubled every few months.",
+   "symbols": [
+    [
+     "T",
+     "length, in a skilled person's time, of a task done half of the time",
+     "minutes"
+    ],
+    [
+     "T_0",
+     "that length now",
+     "minutes"
+    ],
+    [
+     "t",
+     "time from now",
+     "months"
+    ],
+    [
+     "d",
+     "time for one doubling",
+     "months"
+    ]
+   ],
+   "starts": {
+    "years_ago": 7
+   },
+   "still": true,
+   "foretells": "Roughly how long a piece of software work the best model of next year may manage alone, as a wide range.",
+   "sees": {
+    "how_far": "about a year; already there the pace itself has been wrong",
+    "what_ends_it": "a break in pace, and tasks too long for anyone to test"
+   },
+   "holds": "Software and research tasks with a clear score, for the best public models since 2019.",
+   "breaks": "Half of the time is not reliably. Work judged by taste, talk with others or unclear aims goes more slowly; above some 16 hours METR called its older tests unreliable. A trend, with no reason why it must go on.",
+   "needs": [
+    "scaling-laws",
+    "compute-growth"
+   ],
+   "hands_on": [
+    "task-automation",
+    "agent-bargain"
+   ],
+   "check": {
+    "question": "What length of task did Claude Opus 4.6 (February 2026) manage half of the time?",
+    "measured": 719,
+    "error": 205,
+    "unit": "minutes",
+    "basis": "study",
+    "source": "METR, benchmark_results_1_1.yaml (suite TH1.1)",
+    "url": "https://metr.org/assets/benchmark_results_1_1.yaml",
+    "read": "2026-12-27",
+    "fitted": false,
+    "note": "Carried on 11.4 months from Claude 3.7 Sonnet (60 minutes on the same suite) at seven months a doubling. 95% interval 317 to 3,634 minutes; the error given is the lower side over 1.96. With November 2026's 3.6 months it would have been about 9 hours."
+   },
+   "sources": [
+    {
+     "what": "seven months a doubling, 2019 to 2025",
+     "source": "METR, Measuring AI ability to complete long tasks, March 2025",
+     "url": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/"
+    },
+    {
+     "what": "new suite: 131 days from 2023",
+     "source": "METR, Time Horizon 1.1, January 2026",
+     "url": "https://metr.org/blog/2026-1-29-time-horizon-1-1"
+    },
+    {
+     "what": "3.61 months; GPT-6 Astra 40 hours (13 to 2,645)",
+     "source": "METR, Q4 2026 capability update, 20 November 2026",
+     "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
+    },
+    {
+     "what": "values of single models",
+     "source": "METR, TH1.1 results file",
+     "url": "https://metr.org/assets/benchmark_results_1_1.yaml"
+    },
+    {
+     "what": "above 16 hours the older tests are unreliable",
+     "source": "METR, Task-completion time horizons, note of May 2026",
+     "url": "https://metr.org/time-horizons/"
+    }
+   ]
+  },
+  {
+   "id": "price-of-thought",
+   "name": "The same answer gets ever cheaper",
+   "title": "The falling price of a level of AI",
+   "who": "Epoch AI and others, 2024 to 2026",
+   "forms": [
+    "growth"
+   ],
+   "grade": "model",
+   "why_grade": "The fall is found on every test and by several counters, but its speed spreads from 9 to 900 times a year and slows as a level ages. A pace named in March 2025 foretold 250 times in 18 months; on a harder level 725 came.",
+   "tex": "p(t) = p_0 \\cdot f^{-t}",
+   "line": "p = p₀ / f^t",
+   "says": "What it costs to get an answer of a given quality has fallen many times over each year.",
+   "symbols": [
+    [
+     "p",
+     "price of a given level of answer",
+     "$"
+    ],
+    [
+     "p_0",
+     "price when first taken",
+     "$"
+    ],
+    [
+     "f",
+     "times cheaper each year",
+     "1/year"
+    ],
+    [
+     "t",
+     "time since then",
+     "years"
+    ]
+   ],
+   "starts": {
+    "years_ago": 4
+   },
+   "still": true,
+   "foretells": "What a level of answer that is dear today will cost in a year or two, as a range of many times.",
+   "sees": {
+    "how_far": "one or two years, and only as an order of size",
+    "what_ends_it": "a break in pace; and the question shifts, since buyers move to better answers"
+   },
+   "holds": "A fixed score on a fixed test, taking the cheapest model that reaches it, since about 2022.",
+   "breaks": "It is not the bill: buyers move to better models. On one market the mean price paid fell only from 2.28 to 1.33 dollars a million tokens in 2024 to 2026. Tests can be trained for, and old levels get cheaper more slowly.",
+   "needs": [
+    "moore",
+    "scaling-laws",
+    "learning-curve"
+   ],
+   "hands_on": [
+    "rebound",
+    "task-automation"
+   ],
+   "check": {
+    "question": "How many times cheaper did a score of 75 on GPQA Diamond get in the 18 months from January 2025?",
+    "measured": 725,
+    "error": 0,
+    "unit": "times cheaper",
+    "basis": "study",
+    "source": "Epoch AI, The plunging price of thought, September 2026",
+    "url": "https://epoch.ai/publications/the-plunging-price-of-thought",
+    "read": "2026-12-27",
+    "fitted": false,
+    "note": "Foretold with the 40 times a year that Epoch gave in March 2025 for the GPT-4 level of the same test (a lower level, counted per token). Newer levels fall fastest, which explains much of the miss. Epoch names o3 as the first model; what OpenAI released on that day, 31 January 2025, was o3-mini. The function's default is the 13 a year of September 2026."
+   },
+   "sources": [
+    {
+     "what": "9 to 900 times a year; 40 for one level of GPQA",
+     "source": "Epoch AI, LLM inference prices have fallen rapidly but unequally, March 2025",
+     "url": "https://epoch.ai/data-insights/llm-inference-price-trends"
+    },
+    {
+     "what": "13 times a year since 2023; 725-fold in 18 months",
+     "source": "Epoch AI, The plunging price of thought, 2026",
+     "url": "https://epoch.ai/publications/the-plunging-price-of-thought"
+    },
+    {
+     "what": "price actually paid on OpenRouter",
+     "source": "What is a new model worth?, arXiv 2612.22049, 2026",
+     "url": "https://arxiv.org/html/2612.22049"
+    }
+   ]
+  },
+  {
+   "id": "landauer",
+   "name": "Forgetting costs heat",
+   "title": "Landauer's principle",
+   "who": "R. Landauer 1961",
+   "forms": [
+    "information",
+    "disorder"
+   ],
+   "grade": "law",
+   "why_grade": "It follows from the second law, and experiments on single small beads reach it within a few per cent and on average not below. The direct tests are few and small; single runs can fall below by luck, as theory allows.",
+   "tex": "Q \\ge k_B T \\ln 2",
+   "line": "Q ≥ k_B T ln 2",
+   "says": "Wiping one bit of memory must give off at least a small fixed amount of heat.",
+   "symbols": [
+    [
+     "Q",
+     "heat given off for one erased bit",
+     "J"
+    ],
+    [
+     "k_B",
+     "Boltzmann's constant",
+     "J/K"
+    ],
+    [
+     "T",
+     "warmth of the surroundings",
+     "K"
+    ]
+   ],
+   "starts": {
+    "years_ago": 65
+   },
+   "still": true,
+   "foretells": "The least power that any computer which throws bits away must use, however it is built.",
+   "sees": {
+    "how_far": "for ever",
+    "what_ends_it": "nothing, for erasing; computing that erases nothing is not bound by it"
+   },
+   "holds": "Erasing a bit while in touch with surroundings of one warmth, on average over many runs.",
+   "breaks": "Computing that can be run backwards need not erase and so is not bound. Today's chips work very far above this floor, so it does not yet limit anyone.",
+   "needs": [
+    "entropy"
+   ],
+   "hands_on": [],
+   "check": {
+    "question": "How much work, in units of kT, does the slow erasure of one bit need at least?",
+    "measured": 0.71,
+    "error": 0.03,
+    "unit": "kT per erased bit",
+    "basis": "measured",
+    "source": "Jun, Gavrilov, Bechhoefer, High-precision test of Landauer's principle, PRL 2014",
+    "url": "https://ar5iv.arxiv.org/html/1408.5089",
+    "read": "2026-12-27",
+    "fitted": false,
+    "note": "A bead in a feedback trap. The number is the limit for slow cycles from a fit of a constant plus a part that falls with the cycle time. The foretold ln 2 = 0.693 comes from theory alone."
+   },
+   "sources": [
+    {
+     "what": "the principle",
+     "source": "R. Landauer, Irreversibility and heat generation in the computing process, IBM J. 1961",
+     "url": ""
+    },
+    {
+     "what": "the measurement",
+     "source": "Jun, Gavrilov, Bechhoefer, arXiv 1408.5089",
+     "url": "https://ar5iv.arxiv.org/html/1408.5089"
+    }
+   ]
+  },
+  {
+   "id": "rebound",
+   "name": "Cheaper to use, so more is used",
+   "title": "Jevons' rebound effect",
+   "who": "W. S. Jevons 1865",
+   "forms": [
+    "scaling",
+    "balance"
+   ],
+   "grade": "model",
+   "why_grade": "That some of a saving is eaten is common; whether all of it is depends on one number that studies disagree on. For AI tokens a 2025 estimate just above 1 (about as much spent as before) was met by 0.32 in 2026, though 1.44 where closed models were repriced.",
+   "tex": "\\frac{Q}{Q_0} = \\left( \\frac{p}{p_0} \\right)^{-\\epsilon}",
+   "line": "Q / Q₀ = (p / p₀)^(−ε)",
+   "says": "When something gets cheaper to use, people use more of it, which eats part or all of what was saved.",
+   "symbols": [
+    [
+     "Q",
+     "amount used",
+     "units"
+    ],
+    [
+     "Q_0",
+     "amount used before",
+     "units"
+    ],
+    [
+     "p",
+     "price of one use",
+     "$"
+    ],
+    [
+     "p_0",
+     "price before",
+     "$"
+    ],
+    [
+     "ϵ",
+     "how strongly use answers price (elasticity)",
+     "1"
+    ]
+   ],
+   "starts": {
+    "years_ago": 161
+   },
+   "still": true,
+   "foretells": "Whether a saving will be kept or eaten: with ε under 1 less of the resource is used in the end, with ε over 1 more.",
+   "sees": {
+    "how_far": "months to a few years",
+    "what_ends_it": "not enough known: the elasticity, and demand that moves for other reasons"
+   },
+   "holds": "One good or service whose price changes while wishes and other prices stay much the same.",
+   "breaks": "Use of thinking machines also grows because they get better and find new uses, often far more than price explains. Then the formula gives only the part that price moved, and says little about the total.",
+   "needs": [
+    "supply-demand",
+    "price-of-thought"
+   ],
+   "hands_on": [
+    "power-queue"
+   ],
+   "check": {
+    "question": "When the price of one AI model halves, how many times more of its tokens are used (mean by tokens, one market, 2024 to 2026)?",
+    "measured": 1.25,
+    "error": 0.11,
+    "unit": "times the old use",
+    "basis": "derived",
+    "source": "What is a new model worth?, arXiv 2612.22049 (October 2026 data)",
+    "url": "https://arxiv.org/html/2612.22049",
+    "read": "2026-12-27",
+    "fitted": false,
+    "note": "This tests the number a forecast needs more than the formula. From the paper's token-weighted elasticity of 0.32 (2^0.32). The error is worked out here from the standard error of its price coefficient. Forecast: 1.1, our reading of 'just above one'. Both are for single models, so they include buyers who switch from a rival; use of all models together should answer less. The same paper finds a median of 1.44 for proprietary models where prices were changed."
+   },
+   "sources": [
+    {
+     "what": "the idea",
+     "source": "W. S. Jevons, The coal question, 1865",
+     "url": ""
+    },
+    {
+     "what": "elasticity just above one, 2025",
+     "source": "Demirer, Fradkin, Tadelis, Peng, NBER WP 34608, abstract",
+     "url": "https://ideas.repec.org/p/nbr/nberwo/34608.html"
+    },
+    {
+     "what": "the later estimate",
+     "source": "arXiv 2612.22049",
+     "url": "https://arxiv.org/html/2612.22049"
+    }
+   ]
+  },
+  {
+   "id": "weak-link",
+   "name": "The slow part decides",
+   "title": "Amdahl's law; weak links",
+   "who": "G. Amdahl 1967; Aghion, Jones, Jones 2017",
+   "forms": [
+    "limit"
+   ],
+   "grade": "rule",
+   "why_grade": "The arithmetic cannot fail once the share is known. The share is the trouble: with coding as 11% of a developer's week it gave 8% more releases, and could never give more than 12%, where 30% came. More than coding sped up, or the share is wrong.",
+   "tex": "S = \\frac{1}{(1 - q) + q / s}",
+   "line": "S = 1 / ((1 − q) + q / s)",
+   "says": "Speed up one part of a job, and the parts that stayed slow set the limit for the whole.",
+   "symbols": [
+    [
+     "S",
+     "how many times faster the whole gets",
+     "1"
+    ],
+    [
+     "q",
+     "share of the old time that is sped up",
+     "1"
+    ],
+    [
+     "s",
+     "how many times faster that part gets",
+     "1"
+    ]
+   ],
+   "starts": {
+    "years_ago": 59
+   },
+   "still": true,
+   "foretells": "The most that a faster tool can bring: if a tenth of the work is left to people, the whole gets at most ten times faster.",
+   "sees": {
+    "how_far": "as long as the job stays the same",
+    "what_ends_it": "the job itself changes: slow steps are dropped or remade, or people take on bigger work"
+   },
+   "holds": "A fixed job whose parts follow one another and whose shares of time are known.",
+   "breaks": "If the work grows with the tool (Gustafson 1988) or a slow step can be left out, the limit moves. Parts that run side by side, and people who work round a bottleneck, escape the simple formula.",
+   "needs": [],
+   "hands_on": [
+    "task-automation",
+    "cost-disease"
+   ],
+   "check": {
+    "question": "Autonomous coding agents raised developers' commits by 240%. By how many per cent did software releases rise?",
+    "measured": 30,
+    "error": 0,
+    "unit": "per cent more releases",
+    "basis": "study",
+    "source": "Demirer, Musolff, Yang, Writing code vs. shipping code, NBER WP 35275, abstract",
+    "url": "https://ideas.repec.org/p/nbr/nberwo/35275.html",
+    "read": "2026-12-27",
+    "fitted": false,
+    "note": "q = 0.11 is the share of the week Microsoft developers gave to coding; s = 3.4 from the commits. Other people than the study's GitHub users, so q is carried over. With debugging, design and reviews counted too (31%) the formula would give 28%."
+   },
+   "sources": [
+    {
+     "what": "the law",
+     "source": "G. Amdahl, Validity of the single processor approach, 1967",
+     "url": ""
+    },
+    {
+     "what": "where the work grows with the tool",
+     "source": "J. Gustafson, Reevaluating Amdahl's law, CACM 1988",
+     "url": ""
+    },
+    {
+     "what": "coding about 11% of the week",
+     "source": "Kumar and others, Time Warp, 2025",
+     "url": "https://arxiv.org/html/2502.15287v1"
+    },
+    {
+     "what": "commits up 240%, releases up 30%",
+     "source": "Demirer, Musolff, Yang, NBER WP 35275",
+     "url": "https://ideas.repec.org/p/nbr/nberwo/35275.html"
+    }
+   ]
+  },
+  {
+   "id": "task-automation",
+   "name": "Which work the machines take over",
+   "title": "The task model of automation",
+   "who": "Zeira 1998; Acemoglu and Restrepo 2018",
+   "forms": [
+    "least",
+    "balance"
+   ],
+   "grade": "model",
+   "why_grade": "It sorts the forces well, but their sum can have either sign. The US estimate for robots (0.2 points off the employment rate per robot per thousand workers) did not carry to Germany, where the effect was 0.01 points, give or take 0.06.",
+   "tex": "\\Delta \\ln L = P - D + R",
+   "line": "Δ ln L = cheaper output − tasks taken + new tasks",
+   "says": "Machines take over tasks; whether jobs fall or rise depends on lower costs and on new tasks.",
+   "symbols": [
+    [
+     "L",
+     "demand for people's work",
+     "hours"
+    ],
+    [
+     "P",
+     "more demand because output got cheaper",
+     "1"
+    ],
+    [
+     "D",
+     "work moved from people to machines",
+     "1"
+    ],
+    [
+     "R",
+     "new tasks that people do",
+     "1"
+    ]
+   ],
+   "starts": {
+    "years_ago": 260
+   },
+   "still": true,
+   "foretells": "Where the pressure falls first: on those whose tasks a machine does more cheaply; and that new tasks decide the rest.",
+   "sees": {
+    "how_far": "a decade at most, for one kind of machine",
+    "what_ends_it": "not enough known: which tasks come next, and which new ones appear"
+   },
+   "holds": "Sorting the forces one by one for a given machine, trade, place and time.",
+   "breaks": "As one number carried to another country or another machine it fails. Germany's factories lost jobs to robots but services made up for it; for thinking machines the list of tasks changes from month to month.",
+   "needs": [
+    "weak-link",
+    "supply-demand",
+    "task-length"
+   ],
+   "hands_on": [
+    "earnings-by-school",
+    "career-steps"
+   ],
+   "check": {
+    "question": "In Germany 1994 to 2014, by how many points did the employment rate change for each added robot per thousand workers?",
+    "measured": 0.008,
+    "error": 0.062,
+    "unit": "points of the employment rate",
+    "basis": "study",
+    "source": "Dauth, Findeisen, Südekum, Wößner, The adjustment of labor markets to robots, JEEA 2021 (draft of the authors), Table 4, panel B",
+    "url": "https://sebastian-findeisen.com/papers/adjustmentslaborrobots.pdf",
+    "read": "2026-12-27",
+    "fitted": false,
+    "note": "Foretold with the US figure. The error is clustered by region; the paper's other way of counting gives 0.031. Each robot took about two factory jobs and services made up for them. The German rate leaves out civil servants and the self-employed, so the two are not quite the same measure. In the US itself the fit was 0.18 to 0.34 in the first paper, 0.2 in the printed one."
+   },
+   "sources": [
+    {
+     "what": "the model",
+     "source": "Acemoglu and Restrepo, Robots and jobs (theory and US estimate)",
+     "url": "https://dspace.mit.edu/handle/1721.1/130324"
+    },
+    {
+     "what": "earlier range 0.18 to 0.34 points",
+     "source": "Acemoglu and Restrepo, NBER WP 23285",
+     "url": "https://ideas.repec.org/p/nbr/nberwo/23285.html"
+    },
+    {
+     "what": "Germany, first version",
+     "source": "Dauth and others, IAB DP 30/2017",
+     "url": "https://ideas.repec.org/p/iab/iabdpa/201730.html"
+    },
+    {
+     "what": "Germany, the number and its error",
+     "source": "Dauth and others, JEEA 2021, authors' draft",
+     "url": "https://sebastian-findeisen.com/papers/adjustmentslaborrobots.pdf"
+    }
+   ]
+  },
+  {
+   "id": "agent-bargain",
+   "name": "How two bargainers split the gain",
+   "title": "Alternating-offers bargaining",
+   "who": "Nash 1950; Rubinstein 1982",
+   "forms": [
+    "game"
+   ],
+   "grade": "model",
+   "why_grade": "It says rightly which side gets more, but overstates by how much: nine language models bargaining with each other pulled towards even halves (71% where about 90% was due), and the split moved by some 30 points with the maker.",
+   "tex": "x_1 = \\frac{1 - \\delta_2}{1 - \\delta_1 \\delta_2}",
+   "line": "x₁ = (1 − δ₂) / (1 − δ₁ δ₂)",
+   "says": "In a deal, whoever can better afford to wait gets the larger share of what it is worth to both.",
+   "symbols": [
+    [
+     "x_1",
+     "share of the gain for the one who offers first",
+     "1"
+    ],
+    [
+     "δ_1",
+     "what the first still has after waiting one round",
+     "1"
+    ],
+    [
+     "δ_2",
+     "the same for the second",
+     "1"
+    ]
+   ],
+   "starts": {
+    "years_ago": 1
+   },
+   "still": true,
+   "foretells": "Which side of a deal will get more: the one with more time, more other offers or, between agents, the stronger one.",
+   "sees": {
+    "how_far": "one deal at a time",
+    "what_ends_it": "people and agents who do not play it through, and whoever writes their instructions"
+   },
+   "holds": "Two sides, offers in turn, each knows what the deal is worth and what waiting costs.",
+   "breaks": "Agents drift to even splits, take more rounds than needed, and weak ones at times accept a losing deal. In one trial a stronger model got $2.68 more for the same thing, and the losing side did not notice.",
+   "needs": [
+    "nash",
+    "agent-owner"
+   ],
+   "hands_on": [
+    "firm-boundary"
+   ],
+   "check": {
+    "question": "A buyer keeps 0.9 and a seller 0.4 of the gain after each round of waiting. What share does a language-model buyer get?",
+    "measured": 70.9,
+    "error": 0,
+    "unit": "per cent of the gain",
+    "basis": "study",
+    "source": "Liang and Xu, When LLM agents negotiate, arXiv 2608.07538",
+    "url": "https://arxiv.org/html/2608.07538",
+    "read": "2026-12-27",
+    "fitted": false,
+    "note": "Foretold: the mean over who speaks first, 89. The paper's own benchmark, with hidden demand, is about 91. Nine models of three makers; single deals spread widely (standard deviation 30 points). The mirror case misses more: about 11 foretold for an impatient buyer against a patient seller, 40 found."
+   },
+   "sources": [
+    {
+     "what": "the law",
+     "source": "A. Rubinstein, Perfect equilibrium in a bargaining model, Econometrica 1982",
+     "url": ""
+    },
+    {
+     "what": "agents against the benchmark",
+     "source": "Liang and Xu, arXiv 2608.07538",
+     "url": "https://arxiv.org/html/2608.07538"
+    },
+    {
+     "what": "stronger agent, better price (by Anthropic, whose model wrote this entry)",
+     "source": "Anthropic, Project Deal, 2026",
+     "url": "https://www.anthropic.com/features/project-deal"
+    }
+   ]
+  },
+  {
+   "id": "power-queue",
+   "name": "How long a line takes",
+   "title": "Little's law",
+   "who": "J. Little 1961",
+   "forms": [
+    "limit"
+   ],
+   "grade": "rule",
+   "why_grade": "A theorem for a steady line. One turbine maker's 122 GW on order over 20 GW shipped a year gives 6 years, against almost 5 in a market survey. Grid lines are not steady: they swell and shrink, and most who join give up.",
+   "tex": "W = \\frac{L}{\\lambda}",
+   "line": "W = L / λ",
+   "says": "The mean wait in a steady line is what stands in it, divided by what leaves it each year.",
+   "symbols": [
+    [
+     "W",
+     "mean time in the line",
+     "years"
+    ],
+    [
+     "L",
+     "how much stands in the line",
+     "GW, orders or people"
+    ],
+    [
+     "λ",
+     "how much leaves the line in a year",
+     "per year"
+    ]
+   ],
+   "starts": {
+    "years_ago": 3
+   },
+   "still": true,
+   "foretells": "When power for a new data centre can come: from the turbines on order and the yearly output, or from the grid's line and its flow.",
+   "sees": {
+    "how_far": "a few years",
+    "what_ends_it": "new factories and new rules change how fast the line empties; orders are dropped"
+   },
+   "holds": "A line that is about steady, counted over long enough, where all that joins later leaves.",
+   "breaks": "US grid: only 13 in 100 of the capacity asking in 2000 to 2020 ran by end 2025, and plants built in 2025 had waited over five years. In a line that grows or sheds, the mean is not the wait of those who get through.",
+   "needs": [],
+   "hands_on": [
+    "compute-growth",
+    "price-of-thought"
+   ],
+   "check": {
+    "question": "How many years after ordering was a new gas turbine delivered, on average, in 2025?",
+    "measured": 5,
+    "error": 0,
+    "unit": "years",
+    "basis": "study",
+    "source": "Wood Mackenzie, Supply chain constraints limit the growth of gas-fired generation, 20 February 2026",
+    "url": "https://www.woodmac.com/blogs/energy-pulse/supply-chain-constraints-limit-the-growth-of-gas/",
+    "read": "2026-12-27",
+    "fitted": false,
+    "note": "The page says almost five years. Foretold from GE Vernova at the end of September 2026: 122 GW of orders and reserved slots, 5 GW shipped in the quarter. One maker against the whole market, a year apart; output is being raised, which shortens the wait."
+   },
+   "sources": [
+    {
+     "what": "the theorem",
+     "source": "J. Little, A proof for the queuing formula L = λW, 1961",
+     "url": ""
+    },
+    {
+     "what": "122 GW under contract, 5 GW shipped",
+     "source": "GE Vernova, results for the third quarter of 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/0001996810/000199681026000162/gevpressrelease3q26.htm"
+    },
+    {
+     "what": "waits for a turbine",
+     "source": "Wood Mackenzie, 2026",
+     "url": "https://www.woodmac.com/blogs/energy-pulse/supply-chain-constraints-limit-the-growth-of-gas/"
+    },
+    {
+     "what": "US grid line: 13% built, over five years",
+     "source": "Lawrence Berkeley Lab, Queued Up, 2026 edition, summary",
+     "url": "https://eta-publications.lbl.gov/publications/us-interconnection-queue-data-0"
+    }
+   ]
+  },
+  {
+   "id": "goodhart",
+   "name": "Picked by a score, it falls back",
+   "title": "Goodhart's law, its regression kind",
+   "who": "Galton 1886; Goodhart 1975",
+   "forms": [
+    "selection",
+    "information"
+   ],
+   "grade": "rule",
+   "why_grade": "Falling back towards the mean is found wherever scores are noisy, and the baseball case comes out within 1%. The harder kinds of Goodhart, where the one who is scored works on the score, have no tested equation here.",
+   "tex": "E[v \\mid u] = \\mu + r (u - \\mu)",
+   "line": "expected = mean + r · (score − mean)",
+   "says": "Whoever is picked for a high score will on average do less well when measured again.",
+   "symbols": [
+    [
+     "E",
+     "what to expect",
+     ""
+    ],
+    [
+     "v",
+     "the thing itself, or a second score",
+     "score"
+    ],
+    [
+     "u",
+     "the score it was picked for",
+     "score"
+    ],
+    [
+     "μ",
+     "mean of all",
+     "score"
+    ],
+    [
+     "r",
+     "share of the spread that is real, 0 to 1",
+     "1"
+    ]
+   ],
+   "starts": {
+    "years_ago": 51
+   },
+   "still": true,
+   "foretells": "How much of a lead will be gone at the second look, for models on tests, schools, funds or players.",
+   "sees": {
+    "how_far": "the next measurement",
+    "what_ends_it": "people and machines who react to being scored"
+   },
+   "holds": "Two noisy measurements of the same unchanged thing, with a known share of noise.",
+   "breaks": "When what is scored is changed to fit the score (teaching to the test, a model that games its test) the drop can be far larger than noise explains, and the score can lose its tie to the aim altogether.",
+   "needs": [
+    "signal-detection",
+    "selection-step"
+   ],
+   "hands_on": [
+    "success-by-luck",
+    "agent-owner"
+   ],
+   "check": {
+    "question": "Of 18 batters after 45 tries in 1970, what did the best four average over the rest of the season?",
+    "measured": 0.2855,
+    "error": 0.011,
+    "unit": "batting average",
+    "basis": "measured",
+    "source": "Efron and Morris, Data analysis using Stein's estimator, JASA 1975, Table 1",
+    "url": "https://faculty.ucmerced.edu/jvevea/classes/290_21/readings/week%204/Efron%20and%20Morris.pdf",
+    "read": "2026-12-27",
+    "fitted": false,
+    "note": "The four had averaged .367 in the first 45. r = .209 was worked out by the authors from those first tries alone, on a stretched scale; used here on the plain averages. Their own way gives .2835. The error is the chance spread of the four over about 1,600 later tries, so a miss this small is partly luck."
+   },
+   "sources": [
+    {
+     "what": "the law as first put",
+     "source": "C. Goodhart, Problems of monetary management, 1975",
+     "url": ""
+    },
+    {
+     "what": "the four kinds of Goodhart",
+     "source": "Manheim and Garrabrant, arXiv 1803.04585, 2018",
+     "url": "https://arxiv.org/abs/1803.04585"
+    },
+    {
+     "what": "the players and the estimate",
+     "source": "Efron and Morris 1975",
+     "url": "https://faculty.ucmerced.edu/jvevea/classes/290_21/readings/week%204/Efron%20and%20Morris.pdf"
+    }
+   ]
+  },
+  {
+   "id": "koomey",
+   "name": "More computing for the same power",
+   "title": "Koomey's law",
+   "who": "Koomey, Berard, Sanchez, Wong 2011",
+   "forms": [
+    "growth"
+   ],
+   "grade": "fell",
+   "why_grade": "It held from 1946 to 2009 in its own data. Carried on from the most frugal machine of 2010 it gives 27 times what the best of 2026 does. Its authors found in 2016 a slower pace after 2000, 2.6 years a doubling, still 60% too high here.",
+   "tex": "\\eta(t) = \\eta_0 \\cdot 2^{t/T}",
+   "line": "η = η₀ · 2^(t / 1.57 years)",
+   "says": "The computing done with one unit of electricity doubled about every year and a half, then slowed.",
+   "symbols": [
+    [
+     "η",
+     "computing per joule",
+     "operations/J"
+    ],
+    [
+     "η_0",
+     "computing per joule at the start",
+     "operations/J"
+    ],
+    [
+     "t",
+     "time since the start",
+     "years"
+    ],
+    [
+     "T",
+     "time for one doubling",
+     "years"
+    ]
+   ],
+   "starts": {
+    "years_ago": 80
+   },
+   "still": false,
+   "foretells": "How much power a given amount of computing would need, while a pace holds.",
+   "sees": {
+    "how_far": "about ten years, as it turned out",
+    "what_ends_it": "a limit in the chips: smaller parts stopped saving power as before"
+   },
+   "holds": "Computers from 1946 to about 2000, working at full load; the later ones only at a slower pace.",
+   "breaks": "It broke as a forecast: the doubling slowed after 2000. The machine ranking used here counts exact 64-digit sums, and chips built for thinking machines may have gained more on coarser ones.",
+   "needs": [
+    "moore"
+   ],
+   "hands_on": [
+    "price-of-thought",
+    "compute-growth"
+   ],
+   "check": {
+    "question": "How many billion operations a second per watt does the most frugal large computer do in November 2026?",
+    "measured": 73.28,
+    "error": 0,
+    "unit": "GFlop/s per watt",
+    "basis": "measured",
+    "source": "TOP500, Green500 list of November 2026 (KAIROS)",
+    "url": "https://top500.org/lists/green500/2026/11/",
+    "read": "2026-12-27",
+    "fitted": false,
+    "note": "Foretold from the first of November 2010 (1.684, an IBM Blue Gene/Q prototype) at 1.57 years a doubling."
+   },
+   "sources": [
+    {
+     "what": "1.57 years, 1946 to 2009",
+     "source": "Koomey and others, IEEE Annals of the History of Computing, 2011",
+     "url": "https://www.gwern.net/doc/cs/hardware/2011-koomey.pdf"
+    },
+    {
+     "what": "slowing to 2.6 years after 2000",
+     "source": "J. Koomey, blog on Koomey and Naffziger, Electronic Design, 29 November 2016",
+     "url": "https://www.koomey.com/koomey_blog/our-latest-on-energy-efficiency-of-computing-over-time--now-out-in-electronic-design"
+    },
+    {
+     "what": "first of the Green500, November 2010",
+     "source": "The Register, 22 November 2010",
+     "url": "https://tollbit.theregister.com/2010/11/22/green500_supercomputer_efficiency_rankings/"
+    },
+    {
+     "what": "June 2011",
+     "source": "Virginia Tech news",
+     "url": "https://news.vt.edu/articles/2011/07/071311-engineering-green500.html"
+    },
+    {
+     "what": "November 2026",
+     "source": "TOP500, Green500",
+     "url": "https://top500.org/lists/green500/2026/11/"
+    }
+   ]
+  },
+  {
+   "id": "compute-growth",
+   "name": "Training runs grow severalfold a year",
+   "title": "Growth of training compute",
+   "who": "Sevilla and others 2022; Epoch AI 2024",
+   "forms": [
+    "growth"
+   ],
+   "grade": "model",
+   "why_grade": "A pace given in May 2024 landed within 10% of the largest known run of July 2025, but is over three times too high for that of September 2026. Both sizes are outside estimates, and larger runs may be kept quiet. It must bend when money or power runs short.",
+   "tex": "C(t) = C_0 \\cdot g^{t}",
+   "line": "C = C₀ · g^t",
+   "says": "Up to 2024 the computing spent on the largest training runs of AI grew four to five times a year.",
+   "symbols": [
+    [
+     "C",
+     "operations spent on the largest training run",
+     "operations"
+    ],
+    [
+     "C_0",
+     "the same at the start",
+     "operations"
+    ],
+    [
+     "g",
+     "growth factor each year",
+     "1/year"
+    ],
+    [
+     "t",
+     "time",
+     "years"
+    ]
+   ],
+   "starts": {
+    "years_ago": 16
+   },
+   "still": true,
+   "foretells": "About how large the next largest training runs will be, and with it what chips and power they need.",
+   "sees": {
+    "how_far": "a year or two; by the third year it was three times too high",
+    "what_ends_it": "money, power lines and chips; and effort moving to work this count leaves out"
+   },
+   "holds": "Notable models from 2010 to about 2025, as far as their size is known.",
+   "breaks": "It is a trend in spending, with no law of nature behind it. The largest runs known since the end of 2023 grew only about threefold a year. Firms no longer tell sizes, and work moves to later practice runs and to use.",
+   "needs": [
+    "moore",
+    "koomey"
+   ],
+   "hands_on": [
+    "scaling-laws",
+    "task-length"
+   ],
+   "check": {
+    "question": "How large was the largest known training run by the end of 2026 (GPT-6 Astra, September 2026)?",
+    "measured": 9.4,
+    "error": 0,
+    "unit": "10^26 operations",
+    "basis": "study",
+    "source": "Epoch AI, model page of GPT-6 Astra",
+    "url": "https://epoch.ai/models/gpt-6-astra",
+    "read": "2026-12-27",
+    "fitted": false,
+    "note": "Foretold from Gemini Ultra (5 × 10^25, December 2023) at 4.5 times a year, the middle of the range; at 4 it would be 22. An outside estimate from the number of chips; a tracker that read Epoch's notes gives 5 to 20. For Grok 4 (July 2025, 5 × 10^26) the same sum gives 5.5, a good hit; one test sooner would have flattered the law."
+   },
+   "sources": [
+    {
+     "what": "4 to 5 times a year, 2010 to May 2024; GPT-4 2e25, Gemini Ultra 5e25",
+     "source": "Epoch AI, Training compute of frontier AI models grows by 4-5x per year, 2024",
+     "url": "https://epoch.ai/publications/training-compute-of-frontier-ai-models-grows-by-4-5x-per-year"
+    },
+    {
+     "what": "doubling every 6 months since the early 2010s",
+     "source": "Sevilla and others, arXiv 2202.05924, 2022",
+     "url": "https://arxiv.org/abs/2202.05924"
+    },
+    {
+     "what": "Grok 4 about 5e26",
+     "source": "Epoch AI, model page of Grok 4",
+     "url": "https://epoch.ai/models/grok-4"
+    },
+    {
+     "what": "how uncertain the size of Grok 4 is",
+     "source": "Epoch AI, Grok 4 training resources",
+     "url": "https://epoch.ai/data-insights/grok-4-training-resources"
+    },
+    {
+     "what": "GPT-6 Astra 9.4e26",
+     "source": "Epoch AI, model page",
+     "url": "https://epoch.ai/models/gpt-6-astra"
+    },
+    {
+     "what": "its range, 5e26 to 2e27, and that it is the largest known",
+     "source": "AI 2027 Tracker, training compute, citing Epoch's notes",
+     "url": "https://ai2027-tracker.com/predictions/training-compute/"
+    }
+   ]
+  }
+ ]
+}

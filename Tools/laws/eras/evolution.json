@@ -1,0 +1,1338 @@
+{
+ "era": "evolution",
+ "left_out": {},
+ "laws": [
+  {
+   "id": "hardy-weinberg",
+   "name": "Genes mixed blindly keep their shares",
+   "title": "The Hardy-Weinberg proportions",
+   "who": "Hardy 1908; Weinberg 1908",
+   "forms": [
+    "chance",
+    "symmetry"
+   ],
+   "grade": "rule",
+   "why_grade": "The standard yardstick, close for most genes in large mixed populations. In UK Biobank 6 in 100 more people have two copies of an iron gene than blind mixing gives, so carriers foretold from them come out 3 in 100 high.",
+   "tex": "p^2 + 2 p q + q^2 = 1",
+   "line": "shares of AA, Aa, aa = p², 2pq, q² (q = 1 - p)",
+   "says": "With blind mating, the shares of the gene pairs follow from the share of the gene and then stay put.",
+   "symbols": [
+    [
+     "p",
+     "share of one form of the gene",
+     ""
+    ],
+    [
+     "q",
+     "share of the other form, 1 - p",
+     ""
+    ]
+   ],
+   "starts": {
+    "years_ago": 1200000000
+   },
+   "still": true,
+   "foretells": "How many people carry one hidden copy of a gene, from the number who have two; and that mixing alone never changes the share of a gene.",
+   "sees": {
+    "how_far": "one generation for the pair shares; the gene share itself for as long as nothing pushes it",
+    "what_ends_it": "selection, chance in small populations, newcomers, mating between relatives or like with like"
+   },
+   "holds": "Large populations that mate without regard to the gene, over one generation or many if nothing else acts.",
+   "breaks": "Small or divided populations, inbreeding, mating by likeness, strong selection, many newcomers, genes on the sex chromosome in the first generations.",
+   "needs": [],
+   "hands_on": [
+    "mutation-balance",
+    "drift-coalescent"
+   ],
+   "check": {
+    "question": "From the number with two copies of the iron gene C282Y alone, how many of 451,243 people carry one copy?",
+    "measured": 64444,
+    "error": 254,
+    "unit": "people",
+    "basis": "study",
+    "source": "Pilling and others 2019, BMJ, table 1: 2,890 with two copies, 64,444 with one",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6334179/",
+    "read": "2026-12-27",
+    "fitted": false,
+    "note": "Error is the counting error of 64,444; the forecast's own, from only 2,890 people, is about 560, so the miss is some 3 joint standard errors. The authors call the gene in balance (P above 0.05); their printed counts give P near 0.001. People of European descent in the UK."
+   },
+   "sources": [
+    {
+     "what": "counts of C282Y in 451,243 people",
+     "source": "Pilling and others 2019, BMJ 364, k5222",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6334179/"
+    }
+   ]
+  },
+  {
+   "id": "selection-step",
+   "name": "A better type spreads by compounding",
+   "title": "One step of selection (discrete replicator step)",
+   "who": "Fisher 1922; Haldane 1924",
+   "forms": [
+    "selection",
+    "growth"
+   ],
+   "grade": "rule",
+   "why_grade": "An advantage counted in England put Alpha at half of US cases 10 days early (79 against 89), inside the 68 to 92 that its rough inputs allow. It fails when the advantage itself changes: black moths spread in sooty air and fell back in clean air.",
+   "tex": "p' = \\frac{p (1+s)}{1 + p s}",
+   "line": "new share = p(1+s) / (1 + p s)",
+   "says": "A type that leaves more young gains share each generation: slowly at first, then fast, then slowly again.",
+   "symbols": [
+    [
+     "p'",
+     "share in the next generation",
+     ""
+    ],
+    [
+     "p",
+     "share now",
+     ""
+    ],
+    [
+     "s",
+     "extra young compared with the rest, per generation",
+     ""
+    ]
+   ],
+   "starts": {
+    "years_ago": 3800000000
+   },
+   "still": true,
+   "foretells": "When a new variant of a virus will be half of all cases, or how fast a gene spreads, once its advantage has been measured somewhere.",
+   "sees": {
+    "how_far": "as long as the advantage stays the same: weeks for a virus, tens of generations for moths or finches",
+    "what_ends_it": "a break: the world changes, or a new competitor or defence appears"
+   },
+   "holds": "A steady advantage, a large population, copying without mixing (or a single gene with its pairs taken into account).",
+   "breaks": "When the advantage depends on how common the type is, when the weather or the soot changes, or when the type is so rare that luck decides.",
+   "needs": [
+    "replicator-growth"
+   ],
+   "hands_on": [
+    "breeders-equation",
+    "fixation",
+    "sex-cost-red-queen",
+    "fitness-power-law"
+   ],
+   "check": {
+    "question": "How many days from late December 2020 until the Alpha variant was half of all US infections?",
+    "measured": 89,
+    "error": 3,
+    "unit": "days",
+    "basis": "derived",
+    "source": "CDC, MMWR 70(23): weighted shares 0.2 (Dec 20 to Jan 2), 44.6 (Mar 14 to 27), 59.5 (Mar 28 to Apr 10); half interpolated at about 25 March",
+    "url": "https://www.cdc.gov/mmwr/volumes/70/wr/mm7023a3.htm",
+    "read": "2026-12-27",
+    "fitted": false,
+    "note": "England's odds of Alpha grew by e^0.49 to e^0.53 per 6.5 days (posted 30 December 2020 as +49% to 53% per generation, their s times time), so 1+s here is e^0.51 = 1.67. Start share and date from the CDC table; a start of 0.1 to 0.4 per 100 gives 68 to 92 days. Error from the confidence range of the shares."
+   },
+   "sources": [
+    {
+     "what": "advantage of the Alpha variant in England",
+     "source": "Volz and others, virological.org, 30 December 2020",
+     "url": "https://virological.org/t/transmission-of-sars-cov-2-lineage-b-1-1-7-in-england-insights-from-linking-epidemiological-and-genetic-data/576"
+    },
+    {
+     "what": "shares of variants in the US by fortnight",
+     "source": "CDC, MMWR 70(23), 2021",
+     "url": "https://www.cdc.gov/mmwr/volumes/70/wr/mm7023a3.htm"
+    },
+    {
+     "what": "black peppered moths at Caldy Common, 1959 to 1998",
+     "source": "Grant and Clarke 1999, J. Lepidopterists' Society 53(3): 99",
+     "url": "https://images.peabody.yale.edu/lepsoc/jls/1990s/1999/1999-53(3)99-Grant.pdf"
+    },
+    {
+     "what": "birds take the more visible moths",
+     "source": "Cook and others 2012, Biology Letters 8: 609",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3391436/"
+    },
+    {
+     "what": "the rise and fall of the black moth",
+     "source": "Cook and Saccheri 2013, review in Heredity",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3668657"
+    }
+   ]
+  },
+  {
+   "id": "breeders-equation",
+   "name": "What the chosen parents pass on",
+   "title": "The breeder's equation",
+   "who": "Lush 1937; Lande 1979",
+   "forms": [
+    "selection"
+   ],
+   "grade": "rule",
+   "why_grade": "Gave the drop in beak size of Darwin's finches after the drought of 2004 inside its stated range, and serves breeders daily. In wild animals it often fails when food or weather drive both the trait and survival.",
+   "tex": "R = h^2 S",
+   "line": "response = heritability × selection",
+   "says": "The young differ from the crowd by their parents' lead times the share of it that is inherited.",
+   "symbols": [
+    [
+     "R",
+     "change of the mean in the next generation",
+     "units of the trait"
+    ],
+    [
+     "h^2",
+     "share of the differences that is passed on",
+     ""
+    ],
+    [
+     "S",
+     "lead of those that bred over all",
+     "units of the trait"
+    ]
+   ],
+   "starts": {
+    "years_ago": 3800000000
+   },
+   "still": true,
+   "foretells": "How much a herd, a crop or a wild population will change in the next generation, from who bred and how strongly the trait runs in families.",
+   "sees": {
+    "how_far": "one or a few generations",
+    "what_ends_it": "not enough known: heritability and the pull on other, linked traits change with the surroundings"
+   },
+   "holds": "A trait shaped by many genes, one generation ahead, heritability measured in the same surroundings.",
+   "breaks": "When the trait that seems favoured is only a sign of good food, when linked traits are pulled the other way, or over many generations as the genetic variety is used up.",
+   "needs": [
+    "selection-step",
+    "price-equation"
+   ],
+   "hands_on": [
+    "runaway-choice"
+   ],
+   "check": {
+    "question": "By how many standard deviations did the beaks of medium ground finches shrink from the 2004 birds to their young?",
+    "measured": 0.7,
+    "error": 0.145,
+    "unit": "standard deviations",
+    "basis": "study",
+    "source": "Grant and Grant 2006, Science 313: 224 (0.70 SD, t = 4.84; forecast range 0.66 to 1.00)",
+    "url": "http://agrilife.org/eeb2/files/2015/01/Science-2006-Grant-224-6.pdf",
+    "read": "2026-12-27",
+    "fitted": false,
+    "note": "Lead of the survivors 0.97 SD (mean of the sexes, table 2). Heritability is not printed; 0.855 is the middle of the limits worked back from the authors' own range. Error from the t value."
+   },
+   "sources": [
+    {
+     "what": "finch selection of 2004 and the response",
+     "source": "Grant and Grant 2006, Science 313: 224",
+     "url": "http://agrilife.org/eeb2/files/2015/01/Science-2006-Grant-224-6.pdf"
+    },
+    {
+     "what": "thirty years: short runs foreseen, long ones not",
+     "source": "Grant and Grant 2002, Science 296: 707",
+     "url": "https://faculty.sites.iastate.edu/fjanzen/files/inline-files/Grant.pdf"
+    }
+   ]
+  },
+  {
+   "id": "price-equation",
+   "name": "The bookkeeping of any change",
+   "title": "The Price equation",
+   "who": "Price 1970, 1972",
+   "forms": [
+    "balance",
+    "selection"
+   ],
+   "grade": "law",
+   "why_grade": "Exact arithmetic for any list of parents and young, so no case can break it, and it foretells nothing until each term is foretold. The check is 15 in 100 off only because one small term is not printed.",
+   "tex": "\\Delta \\bar{z} = \\frac{\\text{cov}(w, z)}{\\bar{w}} + \\frac{E(w \\Delta z)}{\\bar{w}}",
+   "line": "change of mean = selection part + passing-on part",
+   "says": "A mean changes because some leave more young than others, and because young differ from their parents.",
+   "symbols": [
+    [
+     "\\Delta \\bar{z}",
+     "change of the mean of a trait",
+     "units of the trait"
+    ],
+    [
+     "w",
+     "number of young of each",
+     ""
+    ],
+    [
+     "z",
+     "trait of each",
+     "units of the trait"
+    ],
+    [
+     "\\bar{w}",
+     "mean number of young",
+     ""
+    ],
+    [
+     "E(w \\Delta z)",
+     "mean of young times change from parent to young",
+     "units of the trait"
+    ]
+   ],
+   "starts": {
+    "years_ago": 3800000000
+   },
+   "still": true,
+   "foretells": "Nothing by itself: it shows which part of a change came from selection and which from growth, age or inheritance.",
+   "sees": {
+    "how_far": "one step at a time; no forecast without forecasts of its parts",
+    "what_ends_it": "not enough known: each term has to be measured or foretold by other laws"
+   },
+   "holds": "Always, for genes, animals, firms or ideas, as long as every new item can be traced to a parent.",
+   "breaks": "It cannot be wrong; it misleads when the covariance is read as cause, or when the second term is dropped.",
+   "needs": [],
+   "hands_on": [
+    "hamilton",
+    "group-against-group",
+    "breeders-equation"
+   ],
+   "check": {
+    "question": "Yearly change in August body weight of female Soay sheep, from the printed parts of the change",
+    "measured": -81,
+    "error": 0,
+    "unit": "grams per year",
+    "basis": "study",
+    "source": "Ozgul and others 2009, Science 325: 464",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5652310",
+    "read": "2026-12-27",
+    "fitted": true,
+    "note": "Same sheep, so only the bookkeeping is checked. Six printed parts give -69; the seventh (litter size with young-mother difference) has no number of its own, but the paper's sum of all negative parts, -2,232, leaves -12 for it. Selection alone was +185: the sheep still shrank."
+   },
+   "sources": [
+    {
+     "what": "the parts of the change in weight of Soay sheep",
+     "source": "Ozgul and others 2009, Science 325: 464",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5652310"
+    }
+   ]
+  },
+  {
+   "id": "fixation",
+   "name": "The odds that a new gene wins",
+   "title": "Probability of fixation",
+   "who": "Haldane 1927; Kimura 1962",
+   "forms": [
+    "chance",
+    "selection"
+   ],
+   "grade": "rule",
+   "why_grade": "In worms rare helpful genes were often lost, as foretold; in a fungus the classic formula fitted at one crowding and failed at another. In Buri's flies, taken as neutral, one gene won in 30 of 43 ended cultures, not half: a weak advantage or bad luck.",
+   "tex": "u = \\frac{1 - e^{-4 N s p}}{1 - e^{-4 N s}}",
+   "line": "u = (1 - e^(-4Nsp)) / (1 - e^(-4Ns)); s=0: u=p",
+   "says": "Most good new genes are lost by bad luck; a neutral one wins with a chance equal to its share.",
+   "symbols": [
+    [
+     "u",
+     "chance that the form takes over",
+     ""
+    ],
+    [
+     "N",
+     "breeding population (effective size)",
+     "individuals"
+    ],
+    [
+     "s",
+     "advantage per copy",
+     ""
+    ],
+    [
+     "p",
+     "share of the form now",
+     ""
+    ]
+   ],
+   "starts": {
+    "years_ago": 3800000000
+   },
+   "still": true,
+   "foretells": "Of many new mutations, the share that will spread to everybody; and that a single new good one mostly disappears, with chance to win about twice its advantage.",
+   "sees": {
+    "how_far": "about 4N generations for a neutral gene to take over",
+    "what_ends_it": "chance: only the odds are given, never which one wins"
+   },
+   "holds": "A steady advantage and population size, one gene at a time, no new supply of the same form.",
+   "breaks": "When genes are linked and compete with each other, when the advantage changes with time or with how common the form is, or when the population is split.",
+   "needs": [
+    "drift-coalescent",
+    "selection-step"
+   ],
+   "hands_on": [
+    "molecular-clock"
+   ],
+   "check": {
+    "question": "Of the fly cultures that ended with one eye-colour gene only, what share kept the gene bw75, started at one half?",
+    "measured": 0.698,
+    "error": 0.07,
+    "unit": "share",
+    "basis": "derived",
+    "source": "Buri 1956, series II: at generation 19, 30 of 104 cultures fixed bw75 and 13 fixed bw (read from the bars in Birkner 2013)",
+    "url": "https://www.staff.uni-mainz.de/birkner/SMPB13/folien_Buri-Experiment1956_25.4.2013.pdf",
+    "read": "2026-12-27",
+    "fitted": false,
+    "note": "Error is the sampling error of 30 of 43. The forecast takes the two genes as alike. A weak advantage of 3 to 4 per 100 would explain the miss; over all 104 cultures the mean share of bw75 rose only from 0.50 to 0.57, about 2 standard errors."
+   },
+   "sources": [
+    {
+     "what": "Buri's counts of 1956, as a picture of bars",
+     "source": "Birkner 2013, lecture slides, University of Mainz",
+     "url": "https://www.staff.uni-mainz.de/birkner/SMPB13/folien_Buri-Experiment1956_25.4.2013.pdf"
+    },
+    {
+     "what": "invaders in worm populations are often lost early",
+     "source": "Chelo and others 2013, Nature Communications 4: 2417",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3778522"
+    },
+    {
+     "what": "survival of new mutants against luck in a fungus: the classic formula fits at one density only",
+     "source": "Gifford, de Visser and Wahl 2013, Biology Letters 9: 20120310",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3565475/"
+    }
+   ]
+  },
+  {
+   "id": "molecular-clock",
+   "name": "Genes tick like a slow clock",
+   "title": "The neutral molecular clock",
+   "who": "Zuckerkandl and Pauling 1962; Kimura 1968",
+   "forms": [
+    "chance"
+   ],
+   "grade": "rule",
+   "why_grade": "The rate from parents and children fits one reading of a 45,000-year-old genome within a tenth, but lies just under the other (0.44 to 0.63). Across far relatives the clock runs at unequal speeds, and calibrations from fossil dates give faster rates.",
+   "tex": "k = \\frac{\\mu}{g}",
+   "line": "neutral changes per year = mutations per generation / g",
+   "says": "Changes that do neither good nor harm pile up at the rate at which new mutations arise.",
+   "symbols": [
+    [
+     "k",
+     "changes per site and year along one line",
+     "1/year"
+    ],
+    [
+     "\\mu",
+     "new mutations per site per generation",
+     ""
+    ],
+    [
+     "g",
+     "years per generation",
+     "years"
+    ]
+   ],
+   "starts": {
+    "years_ago": 3800000000
+   },
+   "still": true,
+   "foretells": "When two lines split, or how old an ancient genome is, from the number of differences.",
+   "sees": {
+    "how_far": "millions of years, until the same site has changed twice too often",
+    "what_ends_it": "a break: generation length and mutation rate differ between lines and over time"
+   },
+   "holds": "Neutral sites, lines with like generation times and repair, splits not so old that changes hide each other.",
+   "breaks": "Sites under selection; comparing mice with people; recent human pedigrees against fossil calibrations; very old splits.",
+   "needs": [
+    "fixation"
+   ],
+   "hands_on": [
+    "out-of-africa"
+   ],
+   "check": {
+    "question": "How many changes per billion sites per year does an ancient human genome of 45,000 years show?",
+    "measured": 0.43,
+    "error": 0.028,
+    "unit": "per billion sites per year",
+    "basis": "study",
+    "source": "Fu and others 2014, Nature 514: 445 (Ust'-Ishim; 0.38 to 0.49, 95%)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4753769/",
+    "read": "2026-12-27",
+    "fitted": false,
+    "note": "Forecast uses only Icelandic families (1.20e-8 per generation, fathers 29.7 years). The same paper's count of missing changes gives 0.44 to 0.63; the forecast of 0.40 lies below that."
+   },
+   "sources": [
+    {
+     "what": "mutation rate from families",
+     "source": "Kong and others 2012, Nature 488: 471",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3548427/"
+    },
+    {
+     "what": "rate from an ancient genome",
+     "source": "Fu and others 2014, Nature 514: 445",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4753769/"
+    }
+   ]
+  },
+  {
+   "id": "drift-coalescent",
+   "name": "Chance wears away variety",
+   "title": "Genetic drift and the coalescent",
+   "who": "Wright 1931; Kingman 1982",
+   "forms": [
+    "chance",
+    "spread"
+   ],
+   "grade": "rule",
+   "why_grade": "The decay has the foretold shape in Buri's flies, but it ran faster than the head count says: these 16 flies behaved like about 11. With the breeding size measured or fitted it is good; with the head count alone it is not.",
+   "tex": "H_t = H_0 \\left(1 - \\frac{1}{2N}\\right)^t",
+   "line": "H_t = H_0 (1 - 1/(2N))^t",
+   "says": "In a small population, luck alone removes variety, until all copies of a gene come from one ancestor.",
+   "symbols": [
+    [
+     "H_t",
+     "chance that two gene copies differ after t generations",
+     ""
+    ],
+    [
+     "H_0",
+     "the same at the start",
+     ""
+    ],
+    [
+     "N",
+     "number of breeding individuals (effective)",
+     ""
+    ],
+    [
+     "t",
+     "time",
+     "generations"
+    ]
+   ],
+   "starts": {
+    "years_ago": 3800000000
+   },
+   "still": true,
+   "foretells": "How fast a small herd or island population loses variety, and about how many generations ago two gene copies had one ancestor (on average 2N).",
+   "sees": {
+    "how_far": "of the order of the population size in generations",
+    "what_ends_it": "chance: single genes can go either way"
+   },
+   "holds": "Isolated populations of steady size, genes without selection, no new mutations or newcomers over the time looked at.",
+   "breaks": "When the breeding number is far below the head count (few sires, changing size), with selection on linked genes, or with newcomers.",
+   "needs": [
+    "hardy-weinberg"
+   ],
+   "hands_on": [
+    "fixation",
+    "molecular-clock",
+    "out-of-africa"
+   ],
+   "check": {
+    "question": "Mean chance that two gene copies differ in 104 fly cultures of 16 after 19 generations, started at one half",
+    "measured": 0.204,
+    "error": 0.02,
+    "unit": "share",
+    "basis": "derived",
+    "source": "Buri 1956, series II, counts at generation 19 (read from the bars in Birkner 2013)",
+    "url": "https://www.staff.uni-mainz.de/birkner/SMPB13/folien_Buri-Experiment1956_25.4.2013.pdf",
+    "read": "2026-12-27",
+    "fitted": false,
+    "note": "Worked out as the mean of 2p(1-p) over all 104 cultures. The census forecast is 34% too high: a true miss. An effective size of about 11 would give the measured value; Birkner draws his curve with 11.5."
+   },
+   "sources": [
+    {
+     "what": "Buri's counts of 1956, as a picture of bars",
+     "source": "Birkner 2013, lecture slides, University of Mainz",
+     "url": "https://www.staff.uni-mainz.de/birkner/SMPB13/folien_Buri-Experiment1956_25.4.2013.pdf"
+    }
+   ]
+  },
+  {
+   "id": "mutation-balance",
+   "name": "Bad genes keep coming back",
+   "title": "Mutation-selection balance",
+   "who": "Haldane 1927, 1937; Crow",
+   "forms": [
+    "balance",
+    "selection"
+   ],
+   "grade": "model",
+   "why_grade": "Laboratory rates give 21 lethal chromosomes per 100 in fruit flies; the middle of wild surveys is 25, but they run from 9 to 50. Reviewers doubt that the balance alone explains it. Known human lethal genes are mostly commoner than foretold.",
+   "tex": "\\hat{q} = \\frac{u}{h s}",
+   "line": "share of harmful gene = u / (h s)",
+   "says": "A harmful gene stays at the share where new mutations arrive as fast as selection removes them.",
+   "symbols": [
+    [
+     "\\hat{q}",
+     "share of the harmful form at rest",
+     ""
+    ],
+    [
+     "u",
+     "new harmful mutations per generation",
+     ""
+    ],
+    [
+     "h",
+     "part of the harm felt with one copy",
+     ""
+    ],
+    [
+     "s",
+     "harm with two copies (1 for a lethal)",
+     ""
+    ]
+   ],
+   "starts": {
+    "years_ago": 3800000000
+   },
+   "still": true,
+   "foretells": "How common a harmful gene form stays in a population, and how much hidden harm a population carries.",
+   "sees": {
+    "how_far": "as long as mutation rate and harm stay the same",
+    "what_ends_it": "a break: medicine or new surroundings change the harm"
+   },
+   "holds": "Large random-mating populations, harm felt a little in carriers, many generations at rest.",
+   "breaks": "Small populations where luck rules, gene forms that help their carriers (sickle cell), populations that changed size recently, or newly harmless conditions.",
+   "needs": [
+    "hardy-weinberg"
+   ],
+   "hands_on": [
+    "error-threshold",
+    "sex-cost-red-queen"
+   ],
+   "check": {
+    "question": "Of 100 second chromosomes of wild fruit flies, how many carry a lethal mutation?",
+    "measured": 25,
+    "error": 0,
+    "unit": "per 100",
+    "basis": "reported",
+    "source": "median of published surveys (9 to 50), as given in Marion and others 2026, PLOS Biology",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12974806/",
+    "read": "2026-12-27",
+    "fitted": false,
+    "note": "Lethal mutation rate 0.0060 per chromosome per generation (Mukai 1972) and h of 0.02 to 0.03 (Hiraizumi and Crow 1960), both laboratory; that range gives 18 to 26. The newest count, by the same authors, is 47 of 100 (262 of 555). No standard error given for the median."
+   },
+   "sources": [
+    {
+     "what": "lethal mutation rate and carrier loss; doubts that the balance is enough",
+     "source": "Marion and Noor 2023, Annual Review of Animal Biosciences 11",
+     "url": "https://par.nsf.gov/servlets/purl/10381994"
+    },
+    {
+     "what": "lethals in wild populations",
+     "source": "Marion and others 2026, PLOS Biology 24: e3003467",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12974806/"
+    },
+    {
+     "what": "human lethal genes: close to the forecast for one kind of change, ten times commoner for the rest, perhaps because rare ones go unnoticed",
+     "source": "Amorim and others 2017, PLOS Genetics 13: e1006915",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5619689/"
+    }
+   ]
+  },
+  {
+   "id": "sex-cost-red-queen",
+   "name": "Why sex must pay for itself",
+   "title": "The twofold cost of sex and the Red Queen",
+   "who": "Maynard Smith 1971; Van Valen 1973; Hamilton 1980",
+   "forms": [
+    "game",
+    "chase"
+   ],
+   "grade": "model",
+   "why_grade": "The cost is measured: clonal snails gained as foretold. That parasites are what keeps sex alive (the Red Queen) has good cases in snails and worms, but no general test says how much.",
+   "tex": "q' = \\frac{c q}{1 + q (c-1)}",
+   "line": "clones next = c q / (1 + q(c - 1)), c about 2",
+   "says": "Mothers who clone only daughters should double their share fast, so sex needs a large gain to survive.",
+   "symbols": [
+    [
+     "q",
+     "share of females that clone",
+     ""
+    ],
+    [
+     "q'",
+     "share in the next generation",
+     ""
+    ],
+    [
+     "c",
+     "daughters of a cloner per daughter of a sexual female",
+     ""
+    ]
+   ],
+   "starts": {
+    "years_ago": 1200000000
+   },
+   "still": true,
+   "foretells": "That a clone set among sexual females of the same kind will spread fast unless something, such as parasites, hits common types harder.",
+   "sees": {
+    "how_far": "a few generations",
+    "what_ends_it": "people or parasites react: the common clone is the one that gets attacked"
+   },
+   "holds": "Species with separate males that give nothing but genes, clones as fit as sexual females.",
+   "breaks": "Where fathers feed or guard the young, where clones are less fit, or where disease and changing surroundings favour mixing.",
+   "needs": [
+    "selection-step"
+   ],
+   "hands_on": [
+    "runaway-choice",
+    "sex-ratio"
+   ],
+   "check": {
+    "question": "In tanks of snails with 29 clones in 100 mothers, how many of 100 young were clones?",
+    "measured": 46.4,
+    "error": 1.9,
+    "unit": "per 100",
+    "basis": "study",
+    "source": "Gibson, Delph and Lively 2017: 1.60-fold rise (1.48 to 1.73) from 29 per 100",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6089407",
+    "read": "2026-12-27",
+    "fitted": false,
+    "note": "Forecast with c = 2 from theory. The authors estimate c = 2.14 (1.81 to 2.55); clonal broods held 21% more embryos."
+   },
+   "sources": [
+    {
+     "what": "cost of sex measured in snails",
+     "source": "Gibson, Delph and Lively 2017, Evolution Letters 1: 6",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6089407"
+    },
+    {
+     "what": "worms with a coevolving germ mate with males more",
+     "source": "Morran and others 2011, Science 333: 216",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3402160"
+    }
+   ]
+  },
+  {
+   "id": "sex-ratio",
+   "name": "Why sons and daughters come even",
+   "title": "Fisher's principle of the sex ratio",
+   "who": "Darwin 1871; Fisher 1930; Hamilton 1967",
+   "forms": [
+    "game",
+    "balance"
+   ],
+   "grade": "rule",
+   "why_grade": "Flies and fish pushed off half move back towards it, and wasps lay more daughters when brothers will compete. People are born 51 boys in 100, a sure small miss that fits boys dying more; germs and selfish chromosomes can break it.",
+   "tex": "r = \\frac{c_d}{c_s + c_d}",
+   "line": "share of sons = cost daughter / (cost son + daughter)",
+   "says": "Whoever is rarer is worth more as a child, so parents settle at equal spending on sons and daughters.",
+   "symbols": [
+    [
+     "r",
+     "share of sons among young",
+     ""
+    ],
+    [
+     "c_s",
+     "cost of rearing a son",
+     ""
+    ],
+    [
+     "c_d",
+     "cost of rearing a daughter",
+     ""
+    ]
+   ],
+   "starts": {
+    "years_ago": 1200000000
+   },
+   "still": true,
+   "foretells": "The share of sons at rest, and the direction of change when it has been pushed away from there; near (n-1)/(2n) when n mothers' young mate among themselves.",
+   "sees": {
+    "how_far": "a few generations to return in some fish, hundreds in some flies",
+    "what_ends_it": "a break: genes on one sex chromosome or germs that pass only through mothers distort the ratio"
+   },
+   "holds": "Species that mate at large, sons and daughters costing alike or counted by cost, sex set by many genes.",
+   "breaks": "Brothers competing for sisters, relatives helping one sex, germs that kill males, selfish sex chromosomes; in people a small male excess at birth.",
+   "needs": [
+    "selection-step"
+   ],
+   "hands_on": [
+    "haplodiploid",
+    "parent-offspring"
+   ],
+   "check": {
+    "question": "Boys among 100 babies born in the United States in 2024",
+    "measured": 51.1,
+    "error": 0.026,
+    "unit": "per 100",
+    "basis": "measured",
+    "source": "CDC, National Vital Statistics Reports 75(2): 1,045 boys per 1,000 girls",
+    "url": "https://www.cdc.gov/nchs/data/nvsr/nvsr75/nvsr75-02.pdf",
+    "read": "2026-12-27",
+    "fitted": false,
+    "note": "The law speaks of spending over the whole time of care; boys die somewhat more often, which fits a small excess at birth. The miss is 2%, far beyond counting error."
+   },
+   "sources": [
+    {
+     "what": "births of boys and girls",
+     "source": "CDC, NVSR 75(2), Births: final data for 2024",
+     "url": "https://www.cdc.gov/nchs/data/nvsr/nvsr75/nvsr75-02.pdf"
+    },
+    {
+     "what": "flies bred to 16% males were at 32% after 49 generations",
+     "source": "Carvalho and others 1998, Genetics 148: 723",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1459813"
+    },
+    {
+     "what": "silverside fish: five populations back to balance",
+     "source": "Conover and Van Voorhees 1992, Evolution 46: 1722",
+     "url": "https://academic.oup.com/evolut/article/46/6/1722/6870451"
+    },
+    {
+     "what": "wasps shift the ratio with the number of mothers",
+     "source": "Shuker and West 2004, PNAS 101",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC478577"
+    },
+    {
+     "what": "at conception the ratio is near half",
+     "source": "Orzack and others 2015, PNAS 112: E2102",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4413259"
+    }
+   ]
+  },
+  {
+   "id": "runaway-choice",
+   "name": "Choosing what others choose",
+   "title": "Fisherian runaway selection",
+   "who": "Fisher 1915, 1930; Lande 1981; Kirkpatrick 1982",
+   "forms": [
+    "chase",
+    "selection"
+   ],
+   "grade": "conjecture",
+   "why_grade": "Models show that taste and ornament can push each other on without use. When males were bred for long or short eye stalks, the females' taste followed in flies; in guppies it did so mainly in the low lines. Nobody has yet watched a runaway start and run.",
+   "tex": "\\Delta P = \\frac{G_{tp}}{G_t} \\Delta T",
+   "line": "change of taste = (shared / trait variety) × ΔT",
+   "says": "If choosers and chosen ones pass on linked genes, a taste and an ornament can grow together and run away.",
+   "symbols": [
+    [
+     "\\Delta P",
+     "shift of the females' preference",
+     "units of preference"
+    ],
+    [
+     "\\Delta T",
+     "shift of the male trait",
+     "units of the trait"
+    ],
+    [
+     "G_{tp}",
+     "shared heritable variety of trait and taste",
+     ""
+    ],
+    [
+     "G_t",
+     "heritable variety of the trait",
+     ""
+    ]
+   ],
+   "starts": {
+    "years_ago": 540000000
+   },
+   "still": true,
+   "foretells": "That when an ornament is bred up, the taste for it should drift the same way, if the two share genes.",
+   "sees": {
+    "how_far": "a few generations for the linked shift; no forecast for a runaway",
+    "what_ends_it": "not enough known: the shared heritable variety is rarely measured and often small"
+   },
+   "holds": "Species where females choose males and get only genes, with heritable ornament and taste.",
+   "breaks": "When choosing is costly (the runaway then stops or never starts), when males give food or care, or when trait and taste share no genes.",
+   "needs": [
+    "selection-step",
+    "breeders-equation"
+   ],
+   "hands_on": [
+    "costly-signal"
+   ],
+   "why_no_check": "No study found that measured the shared heritable variety, foretold the shift of taste as a number and then counted it.",
+   "sources": [
+    {
+     "what": "guppies bred for orange males and for keen females: taste fell in the low line, did not rise in the high one",
+     "source": "Sato and Kawata 2020, BMC Research Notes 13: 49",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6993340/"
+    },
+    {
+     "what": "guppies: taste followed in the low lines only",
+     "source": "Herdegen-Radwan and others 2021, Evolution 75: 3037",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9299167/"
+    },
+    {
+     "what": "stalk-eyed flies: taste followed the trait after 13 generations (abstract)",
+     "source": "Wilkinson and Reillo 1994, Proc R Soc B 255: 1",
+     "url": "https://discovery.fiu.edu/display/pub116111"
+    }
+   ]
+  },
+  {
+   "id": "costly-signal",
+   "name": "Why honest signals can be trusted",
+   "title": "Costly signalling (handicap and after)",
+   "who": "Zahavi 1975; Grafen 1990",
+   "forms": [
+    "game",
+    "information"
+   ],
+   "grade": "model",
+   "why_grade": "Honest signals can be stable when faking costs the weak more. The older idea that waste itself makes honesty is strongly disputed and did not show in a human game, where unequal costs helped by less than half what was foretold.",
+   "tex": "c_{\\text{strong}} < b < c_{\\text{weak}}",
+   "line": "honest if cost(strong) < gain < cost(weak)",
+   "says": "A signal can be believed if cheating costs more than it pays, even when honest senders pay nothing.",
+   "symbols": [
+    [
+     "b",
+     "gain from being believed",
+     "fitness or money"
+    ],
+    [
+     "c_{\\text{strong}}",
+     "cost of the signal to the strong",
+     "same unit"
+    ],
+    [
+     "c_{\\text{weak}}",
+     "cost of the signal to the weak",
+     "same unit"
+    ]
+   ],
+   "starts": {
+    "years_ago": 540000000
+   },
+   "still": true,
+   "foretells": "Which signals stay honest: those whose faking is dearer than its gain for the ones who would fake.",
+   "sees": {
+    "how_far": "as long as costs and gains stay as they are",
+    "what_ends_it": "people and animals react: a cheap way to fake is found"
+   },
+   "holds": "Repeated dealings between signallers and receivers with clashing interests, where faking costs depend on the sender's state.",
+   "breaks": "When interests agree (cheap words suffice), when the cost is the same for all, or when fakers are rare enough that receivers go on believing anyway.",
+   "needs": [
+    "hawk-dove"
+   ],
+   "hands_on": [
+    "signalling",
+    "reputation"
+   ],
+   "check": {
+    "question": "In a two-choice signalling game with 196 students, how many points of honesty did unequal costs add?",
+    "measured": 21.9,
+    "error": 0,
+    "unit": "points of 100",
+    "basis": "study",
+    "source": "Számadó, Samu and Takács 2022, table 2: honest choices 70.97 with unequal cost against 49.08 without trade-off",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9532995",
+    "read": "2026-12-27",
+    "fitted": false,
+    "note": "Forecast: from guessing (50) to full honesty (100). The direction is right, the size less than half: a true miss. No standard error is printed for the difference."
+   },
+   "sources": [
+    {
+     "what": "signalling game",
+     "source": "Számadó, Samu and Takács 2022, Royal Society Open Science 9: 220235",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9532995"
+    },
+    {
+     "what": "the case against the handicap principle",
+     "source": "Penn and Számadó 2020, Biological Reviews 95: 267",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7004190"
+    }
+   ]
+  },
+  {
+   "id": "bateman",
+   "name": "Who gains more from more mates",
+   "title": "Bateman's principle (the Bateman gradient)",
+   "who": "Bateman 1948; Arnold 1994",
+   "forms": [
+    "selection"
+   ],
+   "grade": "rule",
+   "why_grade": "Across 66 animal species males on average gain more from extra mates than females. The sharp textbook claim that females gain nothing fell, some species reverse the sexes, and Bateman's own fly experiment failed when repeated.",
+   "tex": "\\beta = \\frac{\\text{cov}(m, n)}{\\text{var}(m)}",
+   "line": "males: slope of young on mates usually steeper",
+   "says": "A male's number of young usually rises faster with each extra mate than a female's does.",
+   "symbols": [
+    [
+     "\\beta",
+     "gain in young for each extra mate",
+     "young per mate"
+    ],
+    [
+     "m",
+     "number of mates",
+     ""
+    ],
+    [
+     "n",
+     "number of young",
+     ""
+    ]
+   ],
+   "starts": {
+    "years_ago": 600000000
+   },
+   "still": true,
+   "foretells": "Which sex will more often compete and show off: the one whose young rise more with each mate.",
+   "sees": {
+    "how_far": "for the life of a mating system",
+    "what_ends_it": "a break: where males carry or raise the young, the roles can turn round"
+   },
+   "holds": "Animals where males give little more than sperm and females few, costly eggs.",
+   "breaks": "Species with the roles reversed (pipefish), females that gain food or better genes from more mates, and false slopes when bigger, more fertile females also have more mates.",
+   "needs": [
+    "sex-ratio"
+   ],
+   "hands_on": [
+    "runaway-choice",
+    "harem-skew",
+    "value-by-age"
+   ],
+   "check": {
+    "question": "Across species, how closely does a female's number of young rise with her number of mates (0 = not at all)?",
+    "measured": 0.38,
+    "error": 0.12,
+    "unit": "correlation",
+    "basis": "study",
+    "source": "Fromonteil and others 2023, PLOS Biology: r = 0.38 (0.14 to 0.61), 77 species",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9831318",
+    "read": "2026-12-27",
+    "fitted": false,
+    "note": "The forecast is the textbook picture drawn from Bateman: females gain nothing. It fell. Error from the 95% range."
+   },
+   "sources": [
+    {
+     "what": "female gains from mates across 77 species",
+     "source": "Fromonteil and others 2023, PLOS Biology 21: e3001916",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9831318"
+    },
+    {
+     "what": "males steeper than females across 66 species",
+     "source": "Janicke and others 2016, Science Advances 2: e1500983",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4758741/"
+    },
+    {
+     "what": "Bateman's flies repeated",
+     "source": "Gowaty, Kim and Anderson 2012, PNAS 109: 11740",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3406809"
+    },
+    {
+     "what": "how other traits can bend a gradient",
+     "source": "Sanghvi and others 2025, Evolution 79: 1937",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12499857/"
+    }
+   ]
+  },
+  {
+   "id": "fitness-power-law",
+   "name": "Improvement slows but does not stop",
+   "title": "Power law of fitness gain",
+   "who": "Wiser, Ribeck and Lenski 2013",
+   "forms": [
+    "growth",
+    "selection"
+   ],
+   "grade": "model",
+   "why_grade": "Fitted to the first 20,000 generations of twelve bacteria lines it foretold the next 30,000 well. From 50,000 to 60,000 they gained half as much again as foretold. One experiment, and the form was chosen with the data.",
+   "tex": "w(t) = (b t + 1)^a",
+   "line": "growth speed = (b t + 1)^a",
+   "says": "In unchanging surroundings, a population keeps getting better, ever more slowly, without a top in sight.",
+   "symbols": [
+    [
+     "w",
+     "growth speed against the ancestor",
+     "times"
+    ],
+    [
+     "t",
+     "time",
+     "generations"
+    ],
+    [
+     "a",
+     "how strongly the gains pile up (fitted 0.095)",
+     ""
+    ],
+    [
+     "b",
+     "speed of the early gains (fitted 0.00515)",
+     "1/generation"
+    ]
+   ],
+   "starts": {
+    "years_ago": 3800000000
+   },
+   "still": true,
+   "foretells": "How much fitter a population will be many thousand generations on, if its surroundings stay the same.",
+   "sees": {
+    "how_far": "tens of thousands of generations in the laboratory",
+    "what_ends_it": "a break: a new way of feeding arises, or the mutation rate changes (both happened in the lines)"
+   },
+   "holds": "Large asexual populations in a steady, simple surrounding.",
+   "breaks": "Changing surroundings, new niches, hypermutator lines, populations near a real optimum.",
+   "needs": [
+    "selection-step",
+    "fixation"
+   ],
+   "hands_on": [],
+   "check": {
+    "question": "How many per cent did the bacteria gain in growth speed from 50,000 to 60,000 generations?",
+    "measured": 2.7,
+    "error": 0.48,
+    "unit": "per cent",
+    "basis": "measured",
+    "source": "Lenski and others 2015, Proc R Soc B 282: 20152292 (2.70%, SD 1.43 over 9 lines)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4707762",
+    "read": "2026-12-27",
+    "fitted": false,
+    "note": "Constants fitted up to 50,000 generations. The newer competitions give 2.70; the forecast 1.74 is 36% low (about 2 standard errors). The hyperbolic curve with a top did worse."
+   },
+   "sources": [
+    {
+     "what": "test of the power law to 60,000 generations",
+     "source": "Lenski and others 2015, Proc R Soc B",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4707762"
+    },
+    {
+     "what": "the fit and its test from 20,000 generations",
+     "source": "Wiser, Ribeck and Lenski 2013, Science 342: 1364",
+     "url": "https://doi.org/10.1126/science.1243357"
+    }
+   ]
+  },
+  {
+   "id": "diversity-recovery",
+   "name": "Life grows back into empty room",
+   "title": "Recovery after a mass extinction (Gompertz)",
+   "who": "Smith and others 2010",
+   "forms": [
+    "growth",
+    "limit"
+   ],
+   "grade": "model",
+   "why_grade": "A smooth curve with a top fits the largest land mammals over 65 million years. It is weak early: counted from the disaster it gives 10 kg after 700,000 years; 47 kg was found. Begun 3 million years earlier, as its turning point suggests, it gives 42.",
+   "tex": "M(t) = K e^{-\\ln(K/M_0) e^{-a t}}",
+   "line": "M = K exp(-ln(K/M0) exp(-a t))",
+   "says": "After a mass death the survivors grow and branch into the free room, fast at first, then ever slower.",
+   "symbols": [
+    [
+     "M",
+     "largest body mass of a land mammal",
+     "kg"
+    ],
+    [
+     "M_0",
+     "the same at the start of the curve (fitted 6.92)",
+     "kg"
+    ],
+    [
+     "K",
+     "ceiling, perhaps set by land area and warmth (fitted 13,183)",
+     "kg"
+    ],
+    [
+     "a",
+     "rate of approach (fitted 0.08)",
+     "per million years"
+    ],
+    [
+     "t",
+     "time since the start, here taken as the event",
+     "million years"
+    ]
+   ],
+   "starts": {
+    "years_ago": 540000000
+   },
+   "still": true,
+   "foretells": "The rough pace and top of regrowth after a mass death: millions of years, not thousands.",
+   "sees": {
+    "how_far": "millions of years",
+    "what_ends_it": "a break: another catastrophe, or a new kind of body opens new room"
+   },
+   "holds": "Land mammals in the long run; the shape of a filling-up also fits other groups and places.",
+   "breaks": "Early bursts, local records, and diversity rather than size; some find recovery of diversity lagging about 10 million years.",
+   "needs": [
+    "logistic-yeast"
+   ],
+   "hands_on": [],
+   "check": {
+    "question": "How heavy was the largest mammal 700,000 years after the dinosaurs died?",
+    "measured": 47,
+    "error": 0,
+    "unit": "kg",
+    "basis": "study",
+    "source": "Lyson and others 2019, Science 366: 977, Denver Basin (Eoconodon, about 47 kg), as given by Science in the Classroom",
+    "url": "https://www.scienceintheclassroom.org/node/2477",
+    "read": "2026-12-27",
+    "fitted": false,
+    "note": "The curve was fitted to one value per sub-epoch, so early times are coarse. The paper does not say where t begins. Counted from the event the curve misses even its own first point (about 54 kg, some 2 million years after). Its printed turning point (42.9 million years ago, 4,850 kg) fits a start near 68 million years ago, which gives 42 kg here. So part of this miss is the reading of the curve."
+   },
+   "sources": [
+    {
+     "what": "the curve and its constants",
+     "source": "Smith and others 2010, Science 330: 1216",
+     "url": "https://smithpaleo.org/wp-content/uploads/2022/01/Smith-et-al.-2010-Science.pdf"
+    },
+    {
+     "what": "mammals of the first million years",
+     "source": "Science in the Classroom, annotated Lyson and others 2019",
+     "url": "https://www.scienceintheclassroom.org/node/2477"
+    },
+    {
+     "what": "delayed recovery of diversity",
+     "source": "Kirchner and Weil 2000, Nature 404: 177",
+     "url": "https://ideas.repec.org/a/nat/nature/v404y2000i6774d10.1038_35004564.html"
+    }
+   ]
+  },
+  {
+   "id": "fossil-mirror",
+   "name": "A body is a print of its world",
+   "title": "Reading the environment from bodies",
+   "who": "Wolfe 1979; Dawkins 2024",
+   "forms": [
+    "information"
+   ],
+   "grade": "model",
+   "why_grade": "Leaf edges agree with oxygen in teeth and scales within about 2 degrees in most beds, but differ by 10 in one warm spell. Both are uncertain by several degrees, and another set of living forests turns 16 into 20. Reading a whole body this way is untested.",
+   "tex": "T \\approx a + b E",
+   "line": "warmth = 1.14 + 0.306 × smooth-edged per 100",
+   "says": "Living things are shaped to their world, so an old body tells what that world was like.",
+   "symbols": [
+    [
+     "T",
+     "mean warmth of the year",
+     "°C"
+    ],
+    [
+     "E",
+     "species with smooth-edged leaves",
+     "per 100"
+    ],
+    [
+     "a",
+     "fitted to living forests (1.14)",
+     "°C"
+    ],
+    [
+     "b",
+     "fitted to living forests (0.306)",
+     "°C per 1 in 100"
+    ]
+   ],
+   "starts": {
+    "years_ago": 3800000000
+   },
+   "still": true,
+   "foretells": "What climate, food or enemies an unknown world had, from the build of a body or a leaf found there.",
+   "sees": {
+    "how_far": "backwards in time, not forwards; as far as fossils last",
+    "what_ends_it": "not enough known: other causes shape the same feature, and the living sample is small"
+   },
+   "holds": "Features with a tight, well-measured tie to one thing in living species, in places like those the tie was fitted on.",
+   "breaks": "Other continents, wet soils, plant groups with fixed leaf forms, features that lag behind a fast change.",
+   "needs": [
+    "selection-step"
+   ],
+   "hands_on": [],
+   "check": {
+    "question": "Mean yearly warmth in Wyoming 53 million years ago, from leaf edges, checked against oxygen in teeth and fish scales",
+    "measured": 18.3,
+    "error": 5.5,
+    "unit": "°C",
+    "basis": "study",
+    "source": "Fricke and Wing 2004, Am J Sci 304: 612, table 2 (Bighorn basin, 53.0 million years)",
+    "url": "https://ajsonline.org/article/61728.pdf",
+    "read": "2026-12-27",
+    "fitted": false,
+    "note": "Leaf flora from the neighbouring Green River basin, nearest in age (17 species, half smooth). The thermometer compared with is itself weak (1 standard error 5.5 degrees). Lines fitted to American wetland forests give 20.4 for the same leaves. Oxygen from the Green River basin itself gives 15.5, but from older beds."
+   },
+   "sources": [
+    {
+     "what": "leaf edges and isotopes side by side",
+     "source": "Fricke and Wing 2004, Am J Sci 304: 612",
+     "url": "https://ajsonline.org/article/61728.pdf"
+    },
+    {
+     "what": "the idea of the body as a book of its past worlds",
+     "source": "Dawkins 2024, The Genetic Book of the Dead",
+     "url": "https://en.wikipedia.org/wiki/The_Genetic_Book_of_the_Dead"
+    }
+   ]
+  },
+  {
+   "id": "predicted-forms",
+   "name": "Foretelling creatures not yet seen",
+   "title": "Predicted forms (Darwin's moth, Tiktaalik)",
+   "who": "Darwin 1862; Wallace 1867; Daeschler, Shubin and Jenkins 2006",
+   "forms": [
+    "balance"
+   ],
+   "grade": "model",
+   "why_grade": "Darwin's long-tongued moth was found 41 years later, and Tiktaalik turned up in rocks of the foretold kind. But the moth's mean tongue is a fifth shorter than he said, and older, disputed tracks question Tiktaalik's place.",
+   "tex": "L_t \\ge D_s - h_n",
+   "line": "tongue ≥ spur depth - height of nectar",
+   "says": "If creatures fit each other and descend from earlier ones, we can say what must exist before anyone sees it.",
+   "symbols": [
+    [
+     "L_t",
+     "length of the moth's tongue",
+     "cm"
+    ],
+    [
+     "D_s",
+     "depth of the flower's spur",
+     "cm"
+    ],
+    [
+     "h_n",
+     "height to which nectar stands",
+     "cm"
+    ]
+   ],
+   "starts": {
+    "years_ago": 3800000000
+   },
+   "still": true,
+   "foretells": "That an unknown pollinator or a missing in-between form exists, roughly what it looks like, and where to dig or watch.",
+   "sees": {
+    "how_far": "until the creature or fossil is found: 41 years for Darwin's moth",
+    "what_ends_it": "not enough known: the fit is one of several that would work"
+   },
+   "holds": "Tight partners and well-dated rock layers, where few forms could fill the gap.",
+   "breaks": "Loose partnerships (many visitors serve), forms that left no fossils, and groups far older than the first fossil found of them.",
+   "needs": [
+    "selection-step",
+    "radioactive-clock"
+   ],
+   "hands_on": [],
+   "check": {
+    "question": "How long, in cm, is the tongue of the moth that Darwin foretold for the orchid Angraecum sesquipedale?",
+    "measured": 20.8,
+    "error": 0,
+    "unit": "cm",
+    "basis": "study",
+    "source": "Minet and others 2021: mean of 77 Xanthopan praedicta (15.2 to 28.5 cm), as given in Zenodo",
+    "url": "https://zenodo.org/records/5856146",
+    "read": "2026-12-27",
+    "fitted": false,
+    "note": "Darwin in 1862 wrote 10 to 11 inches from spurs of 11.5 inches. A true miss on the average moth; the longest tongues reach it. The moth was found in 1903."
+   },
+   "sources": [
+    {
+     "what": "Darwin's and Wallace's prediction",
+     "source": "Beccaloni 2017, Wallace's moth and Darwin's orchid",
+     "url": "https://wallacefund.myspecies.info/sites/wallacefund.myspecies.info/files/Beccaloni.2017.WallacesMoth%26DarwinsOrchid.pdf"
+    },
+    {
+     "what": "tongue lengths of the moth",
+     "source": "Minet and others 2021 (treatment on Zenodo)",
+     "url": "https://zenodo.org/records/5856146"
+    },
+    {
+     "what": "Tiktaalik looked for in rocks of the right age and kind",
+     "source": "Understanding Evolution, University of California",
+     "url": "https://evolution.berkeley.edu/evolibrary/news/060501_tiktaalik"
+    },
+    {
+     "what": "tetrapod tracks older than Tiktaalik",
+     "source": "Zachelmie trackways, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Zachelmie_trackways"
+    }
+   ]
+  }
+ ]
+}

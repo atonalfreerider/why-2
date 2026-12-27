@@ -121,4 +121,9 @@ The hints say what to look for. They come from memory and may be wrong: check th
 - `moore`, `scaling-laws` (Kaplan, Hoffmann), `task-length` (METR; both the older and the newer pace), `price-of-thought` (Epoch AI), `landauer`, `rebound`, `weak-link` (Amdahl; the slow part decides), `task-automation` (Acemoglu and Restrepo), `agent-bargain`, `power-queue` how long a line to the grid takes, `goodhart`.
 
 ## Answer
-(written by whoever did it: what came out, where it lies, what is thin)
+
+*27 December 2026.* 249 laws in 17 of the 18 eras (27 law, 120 rule, 88 model, 4 conjecture, 10 fell); all but 4 have a check, and `check.py` finds no problem. Overview: [Tools/laws/README.md](../../../Tools/laws/README.md). Every era was read by a second helper who tried to refute it: 210 places were changed, 115 of them in a number or in the meaning ([CHECKS.md](../../../Tools/laws/CHECKS.md), with what could not be verified).
+
+- **The nearer to us, the wider the miss.** The middle miss on numbers that were not fitted: 3 in 100 for matter, 20 for life, 28 for mind.
+- **What second readers found most often:** a "measured" number that had come out of the very same equation (the Nernst slope, the count of England's people before 1540, the entropy of the sky); a check on cases the law had been made from (the walk out of Africa); one error counted where two belong; and sentences wider than their source.
+- **Waiting:** the era *chemistry*. A safeguard stopped the helper that wrote it; whether and how it comes in is for the owner to say.

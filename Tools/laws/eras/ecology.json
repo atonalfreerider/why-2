@@ -1,0 +1,1028 @@
+{
+ "era": "ecology",
+ "left_out": {},
+ "laws": [
+  {
+   "id": "lotka-volterra",
+   "name": "Hunter and hunted go round",
+   "title": "Predator and prey cycles (Lotka-Volterra equations)",
+   "who": "Lotka 1925; Volterra 1926",
+   "forms": [
+    "chase"
+   ],
+   "grade": "model",
+   "why_grade": "The lag of a quarter round was seen in a long experiment. The equations themselves give swings that keep whatever size they started with, which real animals do not do, and cycles in the wild often have other causes.",
+   "tex": "\\dot{x} = x (a - b y), \\quad \\dot{y} = y (c x - d)",
+   "line": "x' = x(a - by),  y' = y(cx - d)",
+   "says": "More prey feeds more hunters, more hunters thin the prey, and so both rise and fall, the hunters behind.",
+   "symbols": [
+    [
+     "x",
+     "number of prey",
+     "animals"
+    ],
+    [
+     "y",
+     "number of hunters",
+     "animals"
+    ],
+    [
+     "a",
+     "growth of the prey alone",
+     "1/time"
+    ],
+    [
+     "b",
+     "kills per hunter and prey",
+     "1/(animal time)"
+    ],
+    [
+     "c",
+     "young hunters per prey and hunter",
+     "1/(animal time)"
+    ],
+    [
+     "d",
+     "death of hunters alone",
+     "1/time"
+    ]
+   ],
+   "starts": {
+    "years_ago": 750000000
+   },
+   "still": true,
+   "foretells": "That hunter numbers will peak about a quarter of a round after prey numbers, and that killing both kinds alike favours the prey.",
+   "sees": {
+    "how_far": "a few rounds ahead",
+    "what_ends_it": "small chance events shift the round; a long experiment fell out of step for stretches"
+   },
+   "holds": "One hunter and one prey in a well mixed place, with swings that are not too wide.",
+   "breaks": "The model has no crowding, no full stomachs and no other species. Add them and the swings die away or lock to one size. The famous hare and lynx records also carry the weather, the food of the hares and trapping.",
+   "needs": [
+    "cell-doubling"
+   ],
+   "hands_on": [
+    "functional-response",
+    "stability-complexity"
+   ],
+   "check": {
+    "question": "How far behind its prey does the hunter's number peak, in degrees of one round?",
+    "measured": 93,
+    "error": 21,
+    "unit": "degrees",
+    "basis": "study",
+    "source": "Blasius and others 2020: predator density followed prey density by 93 degrees, spread 21",
+    "url": "https://www.uni-potsdam.de/fileadmin/projects/dynatrait/PDF/2020_Blasius_et_al_Nature_reduced_size.pdf",
+    "fitted": false,
+    "note": "Rotifers eating green algae in stirred tanks, more than 50 rounds, mean round 6.7 days. The model gives 90 for small swings and less for wide ones (74 when the prey start half above rest). The spread given is that of the runs, not a standard error.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "the experiment with algae and rotifers",
+     "source": "Blasius and others 2020, Nature 577, 226",
+     "url": "https://www.uni-potsdam.de/fileadmin/projects/dynatrait/PDF/2020_Blasius_et_al_Nature_reduced_size.pdf"
+    }
+   ]
+  },
+  {
+   "id": "functional-response",
+   "name": "A hunter can only eat so fast",
+   "title": "Holling's type II functional response",
+   "who": "Holling 1959",
+   "forms": [
+    "limit"
+   ],
+   "grade": "model",
+   "why_grade": "The curve that rises and levels off is found very widely. Its stated reason, time spent handling each prey, often fails: shorebirds at the ceiling spend only about half their foraging time on attacking and handling.",
+   "tex": "f = \\frac{a N}{1 + a h N}",
+   "line": "eaten = aN / (1 + ahN)",
+   "says": "A hunter eats more when prey is thicker, but never faster than it can catch, open and swallow them one by one.",
+   "symbols": [
+    [
+     "f",
+     "prey eaten by one hunter",
+     "1/time"
+    ],
+    [
+     "N",
+     "prey around",
+     "per area"
+    ],
+    [
+     "a",
+     "area searched",
+     "area/time"
+    ],
+    [
+     "h",
+     "time to handle one prey",
+     "time"
+    ]
+   ],
+   "starts": {
+    "years_ago": 750000000
+   },
+   "still": true,
+   "foretells": "The most one hunter can eat in a day from the time one meal takes, and how much a thicker crop of prey will add.",
+   "sees": {
+    "how_far": "within the range of prey numbers that were measured",
+    "what_ends_it": "the hunter switches to other prey, learns, or is disturbed by other hunters"
+   },
+   "holds": "A single hunter taking one kind of prey, one at a time, over a short while.",
+   "breaks": "Where hunters squabble or help each other, ignore rare prey, or stop for digestion or caution and not for handling. In a review of shorebirds only about half the foraging time went on attack and handling.",
+   "needs": [
+    "michaelis-menten"
+   ],
+   "hands_on": [
+    "patch-leaving",
+    "stability-complexity"
+   ],
+   "check": {
+    "question": "How much of its foraging time does a hunter spend handling prey when its intake has levelled off?",
+    "measured": 50,
+    "error": 0,
+    "unit": "per 100",
+    "basis": "study",
+    "source": "Goss-Custard and others 2006, Biological Reviews: only about half the foraging time is spent attacking and handling",
+    "url": "https://doi.org/10.1017/S1464793106007093",
+    "fitted": false,
+    "note": "Read in the abstract: 30 functional responses of shorebirds. The disc equation needs all of the time. Another reading (Gross and others 1993, 12 grazing mammals) found the ceiling close to what cropping and chewing allow, so for grazers the law does better.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "shorebirds: what sets the ceiling",
+     "source": "Goss-Custard and others 2006, Biological Reviews 81, 501",
+     "url": "https://doi.org/10.1017/S1464793106007093"
+    },
+    {
+     "what": "grazing mammals: intake and bite size",
+     "source": "Gross and others 1993, Ecology 74, 778",
+     "url": "https://doi.org/10.2307/1940805"
+    }
+   ]
+  },
+  {
+   "id": "trophic-tenth",
+   "name": "Each step up keeps about a tenth",
+   "title": "Trophic transfer efficiency (the ten per cent rule)",
+   "who": "Lindeman 1942; Pauly and Christensen 1995",
+   "forms": [
+    "limit",
+    "balance"
+   ],
+   "grade": "rule",
+   "why_grade": "Most of the energy is always lost at each step, as it must be. The tenth is only a round middle value: measured shares differ many times over between places, and the mean for coastal seas came out near 8.",
+   "tex": "P_n = P_1 \\epsilon^{n-1}",
+   "line": "production at step n = plants x 0.1^(n-1)",
+   "says": "Of what one level of a food web builds, only about a tenth turns up as new flesh one level higher.",
+   "symbols": [
+    [
+     "P_n",
+     "new growth per year at step n",
+     "energy/(area time)"
+    ],
+    [
+     "P_1",
+     "new growth of the plants",
+     "energy/(area time)"
+    ],
+    [
+     "ε",
+     "share handed up each step",
+     "none"
+    ],
+    [
+     "n",
+     "step of the chain, plants = 1",
+     "none"
+    ]
+   ],
+   "starts": {
+    "years_ago": 750000000
+   },
+   "still": true,
+   "foretells": "How little is left for the top: with a tenth a step, the fourth eater gets one part in ten thousand. So chains stay short and great hunters rare.",
+   "sees": {
+    "how_far": "as long as the web keeps its shape",
+    "what_ends_it": "warming, fishing and new species change the share handed up"
+   },
+   "holds": "As a first guess for whole food webs averaged over many species and years.",
+   "breaks": "Single links range from below 1 to far above 10. In warm blooded animals much less gets through, in microbes much more. Measured chain length is not explained by energy alone.",
+   "needs": [
+    "entropy"
+   ],
+   "hands_on": [
+    "predator-prey-mass",
+    "human-share"
+   ],
+   "check": {
+    "question": "Of 100 units of new growth at one step of a coastal sea, how many reach the next?",
+    "measured": 7.7,
+    "error": 0,
+    "unit": "per 100",
+    "basis": "study",
+    "source": "du Pontavice and others 2020, Global Change Biology: mean transfer efficiency of coastal waters 7.7 per cent in 2010",
+    "url": "https://doi.org/10.1111/gcb.14944",
+    "fitted": false,
+    "note": "A model estimate built on catch and temperature data, read in the abstract, not a direct count. The round tenth came from Pauly and Christensen's 48 models of seas, so this is a later, different set.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "coastal and world food webs",
+     "source": "du Pontavice and others 2020, Global Change Biology 26, 1306",
+     "url": "https://doi.org/10.1111/gcb.14944"
+    },
+    {
+     "what": "how much the share varies",
+     "source": "Eddy and others 2021, Trends in Ecology and Evolution 36, 76",
+     "url": "https://doi.org/10.1016/j.tree.2020.09.006"
+    }
+   ]
+  },
+  {
+   "id": "predator-prey-mass",
+   "name": "Prey weight sets the hunters",
+   "title": "Carnivore abundance per prey biomass",
+   "who": "Carbone and Gittleman 2002",
+   "forms": [
+    "scaling",
+    "balance"
+   ],
+   "grade": "rule",
+   "why_grade": "Across carnivore species, 10 tonnes of prey keep about 90 kg of hunters. Across 2,260 whole communities the hunters grew with about the three quarter power of the prey, so rich places hold fewer hunters than the straight rule says.",
+   "tex": "Y \\approx 0.009 X",
+   "line": "hunters (kg) = 90 per 10,000 kg of prey",
+   "says": "Ten tonnes of prey can feed about 90 kg of one kind of hunter, whether many small ones or a few big ones.",
+   "symbols": [
+    [
+     "Y",
+     "weight of one kind of hunter",
+     "kg"
+    ],
+    [
+     "X",
+     "weight of its prey on the same ground",
+     "kg"
+    ]
+   ],
+   "starts": {
+    "years_ago": 540000000
+   },
+   "still": true,
+   "foretells": "How many tigers or weasels a reserve can keep, from a count of what they eat.",
+   "sees": {
+    "how_far": "as long as the prey stay as they are",
+    "what_ends_it": "disease, people or a loss of prey"
+   },
+   "holds": "Comparing one kind of carnivore with another, over wide ground and many years.",
+   "breaks": "Where prey are very dense the hunters do not keep pace: across whole communities a doubling of prey gives about 1.7 times the hunters. Single parks scatter widely about the line.",
+   "needs": [
+    "trophic-tenth",
+    "kleiber",
+    "abundance-size"
+   ],
+   "hands_on": [],
+   "check": {
+    "question": "With what power of the prey's weight does the hunters' weight grow from one place to another?",
+    "measured": 0.75,
+    "error": 0,
+    "unit": "power",
+    "basis": "study",
+    "source": "Hatton and others 2015, Science: exponents consistently near three quarters in 2260 communities",
+    "url": "https://doi.org/10.1126/science.aac6284",
+    "fitted": false,
+    "note": "The rule was made from species averages (25 carnivores); the check is on differences between places. Taken straight, the rule says power 1. Read in the abstract.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "the rule",
+     "source": "Carbone and Gittleman 2002, Science 295, 2273",
+     "url": "https://doi.org/10.1126/science.1067994"
+    },
+    {
+     "what": "the power law across communities",
+     "source": "Hatton and others 2015, Science 349, aac6284",
+     "url": "https://doi.org/10.1126/science.aac6284"
+    },
+    {
+     "what": "tigers and their prey",
+     "source": "Karanth and others 2004, PNAS 101, 4854",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC387338/"
+    }
+   ]
+  },
+  {
+   "id": "competitive-exclusion",
+   "name": "The one that needs least wins",
+   "title": "Competitive exclusion and the R* rule",
+   "who": "Gause 1934; Tilman 1982",
+   "forms": [
+    "selection",
+    "limit"
+   ],
+   "grade": "rule",
+   "why_grade": "In tanks with one scarce food the rule came true in most published tests, though the authors who count them disagree on how many. In the wild, kinds that share one need often live side by side.",
+   "tex": "R^{*} = \\frac{K m}{\\mu - m}",
+   "line": "R* = K m / (mu - m); lowest R* wins",
+   "says": "Of two kinds living on one scarce food, the one that can still grow on less drives out the other.",
+   "symbols": [
+    [
+     "R*",
+     "food level at which a kind just holds on",
+     "food/volume"
+    ],
+    [
+     "K",
+     "food level for half of full growth",
+     "food/volume"
+    ],
+    [
+     "m",
+     "losses",
+     "1/day"
+    ],
+    [
+     "μ",
+     "fastest growth",
+     "1/day"
+    ]
+   ],
+   "starts": {
+    "years_ago": 3500000000
+   },
+   "still": true,
+   "foretells": "Which of two microbes or water plants will be left in a tank, from each one grown alone.",
+   "sees": {
+    "how_far": "until one kind is gone, weeks to months in a tank",
+    "what_ends_it": "a new mutant, a second food, or a changing supply"
+   },
+   "holds": "One limiting food, steady supply, well mixed water.",
+   "breaks": "With several foods, ups and downs of season, hunters that pick the commonest, or patchy ground, many kinds share one place. Ecologists call the puzzle of the many plankton species in one lake the paradox of the plankton.",
+   "needs": [
+    "monod"
+   ],
+   "hands_on": [
+    "stability-complexity"
+   ],
+   "check": {
+    "question": "Of 13 published test articles, what share bore out that the kind with the lowest R* wins?",
+    "measured": 92.3,
+    "error": 0,
+    "unit": "per 100",
+    "basis": "study",
+    "source": "Wilson, Spijkerman and Huisman 2007, American Naturalist: 12 of the 13 articles support the prediction",
+    "url": "https://dare.uva.nl/id/4e4f2eef-d963-420b-ab63-0c2003be61f3",
+    "fitted": false,
+    "note": "The thirteenth article did not meet the conditions for a proper test, so by this count none spoke against the rule. Sources disagree. Miller and others 2005 counted 8 for and 5 against, and in their wider count of 42 tests of resource ratio theory 75 per cent supported it. Wilson and others read the same papers again.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "the second count",
+     "source": "Wilson, Spijkerman and Huisman 2007, Am Nat 169, 700",
+     "url": "https://doi.org/10.1086/513113"
+    },
+    {
+     "what": "the first count",
+     "source": "Miller and others 2005, Am Nat 165, 439",
+     "url": "https://doi.org/10.1086/428681"
+    }
+   ]
+  },
+  {
+   "id": "epidemic",
+   "name": "Who must be immune",
+   "title": "SIR epidemic model and the herd threshold",
+   "who": "Kermack and McKendrick 1927",
+   "forms": [
+    "network",
+    "growth"
+   ],
+   "grade": "rule",
+   "why_grade": "The threshold idea works: outbreaks fade when each case gives less than one new one. The size is foretold too large when people mix unevenly or some are already protected, as in the school of 1978.",
+   "tex": "z = 1 - e^{-R_0 z}, \\quad p = 1 - \\frac{1}{R_0}",
+   "line": "ill in the end: z = 1 - exp(-R0 z)",
+   "says": "An illness spreads only while each sick person infects more than one other; enough immune people stop it.",
+   "symbols": [
+    [
+     "R_0",
+     "new cases from the first case among the unprotected",
+     "none"
+    ],
+    [
+     "z",
+     "share that falls ill in the end",
+     "none"
+    ],
+    [
+     "p",
+     "share that must be immune to stop spread",
+     "none"
+    ]
+   ],
+   "starts": {
+    "years_ago": 3500000000
+   },
+   "still": true,
+   "foretells": "From the first days of an outbreak, how many will fall ill if nothing changes, and what share must be immune to stop it.",
+   "sees": {
+    "how_far": "one outbreak, weeks to months",
+    "what_ends_it": "people change what they do, and the germ changes"
+   },
+   "holds": "Germs passed from person to person in groups that mix well. The idea of a threshold carries further than the foretold size.",
+   "breaks": "Households, schools and a few very busy people make contact uneven, so real outbreaks often end smaller. Immunity that fades or a changed germ lets it come back.",
+   "needs": [
+    "logistic-yeast"
+   ],
+   "hands_on": [
+    "adoption-curve"
+   ],
+   "check": {
+    "question": "In a boarding school of 763 boys struck by influenza in 1978, how many fell ill?",
+    "measured": 512,
+    "error": 0,
+    "unit": "boys",
+    "basis": "study",
+    "source": "Avilov and others 2024, J R Soc Interface: 512 of 763 boys fell ill",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11576841/",
+    "fitted": false,
+    "note": "R0 of 5 is the low end of the 5 to 10 that the authors estimate from the daily counts of the same outbreak; the total was not used. Working back from 512 of 763, the plain model would need an R0 of only about 1.7. 630 boys had had a vaccine without this strain a few months before; it may still have protected some.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "the school outbreak looked at again",
+     "source": "Avilov and others 2024, J R Soc Interface 21, 20240394",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11576841/"
+    },
+    {
+     "what": "the model",
+     "source": "Kermack and McKendrick 1927, Proc R Soc A 115, 700",
+     "url": "https://doi.org/10.1098/rspa.1927.0118"
+    }
+   ]
+  },
+  {
+   "id": "species-area",
+   "name": "Bigger islands hold more kinds",
+   "title": "The species-area power law",
+   "who": "Arrhenius 1921; Preston 1962; MacArthur and Wilson 1967",
+   "forms": [
+    "scaling",
+    "spread"
+   ],
+   "grade": "rule",
+   "why_grade": "Kinds rise as a small power of area almost everywhere. The power is not one number: for plants on 1,262 islands it was 0.32, not the 0.26 that Preston worked out, and it shifts with scale and distance from shore.",
+   "tex": "S = c A^{z}",
+   "line": "species = c x area^z",
+   "says": "Make an island ten times larger and you find not ten times but about twice as many kinds on it.",
+   "symbols": [
+    [
+     "S",
+     "number of species",
+     "species"
+    ],
+    [
+     "A",
+     "area",
+     "km²"
+    ],
+    [
+     "c",
+     "species on one unit of area",
+     "species"
+    ],
+    [
+     "z",
+     "power, about a quarter to a third",
+     "none"
+    ]
+   ],
+   "starts": {
+    "years_ago": 540000000
+   },
+   "still": true,
+   "foretells": "How many kinds an unexplored island should hold, and roughly how many a shrunken forest will keep in the end.",
+   "sees": {
+    "how_far": "as long as climate and links to other land stay",
+    "what_ends_it": "new arrivals, new species or cleared ground"
+   },
+   "holds": "Islands and isolated patches of one kind of country, over many orders of size.",
+   "breaks": "Running the curve backwards overstates how many die when ground is lost, at times by more than 160 per cent (forests and birds, He and Hubbell). In some groups of very small islands size stops mattering.",
+   "needs": [],
+   "hands_on": [],
+   "check": {
+    "question": "By what power of an island's area does the number of its plant species grow?",
+    "measured": 0.32,
+    "error": 0.01,
+    "unit": "power",
+    "basis": "study",
+    "source": "Matthews and others 2026, PNAS: z = 0.32, standard error 0.01, 1262 islands",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12933073/",
+    "fitted": false,
+    "note": "Preston's 0.262 follows from his assumed spread of abundances, not from island counts. The fit explains 66 per cent of the spread between islands.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "plants on islands, world wide",
+     "source": "Matthews and others 2026, PNAS",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12933073/"
+    },
+    {
+     "what": "the 0.262",
+     "source": "Preston 1962, Ecology 43, 185",
+     "url": "https://doi.org/10.2307/1931976"
+    },
+    {
+     "what": "why it overstates loss",
+     "source": "He and Hubbell 2011, Nature 473, 368",
+     "url": "https://doi.org/10.1038/nature09985"
+    }
+   ]
+  },
+  {
+   "id": "abundance-size",
+   "name": "Big animals are few",
+   "title": "Damuth's rule of abundance and body size",
+   "who": "Damuth 1981",
+   "forms": [
+    "scaling",
+    "balance"
+   ],
+   "grade": "rule",
+   "why_grade": "Within plant eating mammals the three quarter power holds well. Across all life with a cell nucleus the fall is steeper, near the power -1, and within birds there is hardly a line at all.",
+   "tex": "D \\propto M^{-3/4}",
+   "line": "animals per area = c x weight^(-3/4)",
+   "says": "A kind ten times heavier lives about six times more thinly, so each kind uses a like share of the food.",
+   "symbols": [
+    [
+     "D",
+     "individuals on a unit of ground",
+     "1/km²"
+    ],
+    [
+     "M",
+     "body weight",
+     "kg"
+    ]
+   ],
+   "starts": {
+    "years_ago": 540000000
+   },
+   "still": true,
+   "foretells": "Roughly how many of an unknown animal live on a square kilometre, from its weight alone.",
+   "sees": {
+    "how_far": "good to within about ten times for a single kind",
+    "what_ends_it": "the kind's own food, enemies and history"
+   },
+   "holds": "Mean values over many species of plant eating mammals, and other single groups.",
+   "breaks": "Single species miss by ten times and more. Birds hardly follow it. From single cells to whales the power is about -0.95; but there the use of food rises almost in step with weight, so the like share still holds.",
+   "needs": [
+    "kleiber"
+   ],
+   "hands_on": [
+    "predator-prey-mass"
+   ],
+   "check": {
+    "question": "Across all life with a cell nucleus, with what power of body weight does abundance change?",
+    "measured": -0.95,
+    "error": 0.008,
+    "unit": "power",
+    "basis": "study",
+    "source": "Hatton and others 2019, PNAS: abundance across eukaryotes scales as mass to the -0.95",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6815163/",
+    "fitted": false,
+    "note": "Damuth made the rule from mammals; this asks it to hold far outside them. The same study finds values near -3/4 within some large groups. Error: half of the 95 per cent range of 0.016 given there. The same table has use of energy rising with the power 0.96, so energy per kind stays nearly level.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "abundance across eukaryotes",
+     "source": "Hatton and others 2019, PNAS 116, 21616",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6815163/"
+    },
+    {
+     "what": "the rule",
+     "source": "Damuth 1981, Nature 290, 699",
+     "url": "https://doi.org/10.1038/290699a0"
+    }
+   ]
+  },
+  {
+   "id": "metabolic-temperature",
+   "name": "Warmer bodies live faster",
+   "title": "Metabolic theory: the Boltzmann-Arrhenius factor",
+   "who": "Gillooly, Brown, West, Savage and Charnov 2001",
+   "forms": [
+    "scaling",
+    "chance"
+   ],
+   "grade": "rule",
+   "why_grade": "Rates rise with warmth much as one energy barrier would give. The barrier is not one number: across 374 measured rises the middle one was 0.55, though their mean was 0.66, and every curve turns down when too hot.",
+   "tex": "B = b_0 M^{3/4} e^{-E / (k T)}",
+   "line": "B = b0 M^(3/4) exp(-E / kT)",
+   "says": "The speed of living rises with body size by one rule and with warmth like the speed of a chemical reaction.",
+   "symbols": [
+    [
+     "B",
+     "energy used per second",
+     "W"
+    ],
+    [
+     "M",
+     "body weight",
+     "kg"
+    ],
+    [
+     "T",
+     "body temperature",
+     "K"
+    ],
+    [
+     "E",
+     "energy barrier",
+     "eV"
+    ],
+    [
+     "k",
+     "Boltzmann's constant",
+     "eV/K"
+    ],
+    [
+     "b_0",
+     "constant for the group",
+     "W/kg^(3/4)"
+    ]
+   ],
+   "starts": {
+    "years_ago": 3500000000
+   },
+   "still": true,
+   "foretells": "How much faster a fish or a fly will use food, grow and age in water a few degrees warmer.",
+   "sees": {
+    "how_far": "within the range of warmth the animal stands",
+    "what_ends_it": "past its best temperature, or after its kind adapts"
+   },
+   "holds": "Animals, plants and microbes between the cold limit and the best temperature.",
+   "breaks": "Above the best temperature rates collapse. Flight and defence rise much less steeply, at about 0.4, and in the cold prey keep up better than hunters.",
+   "needs": [
+    "arrhenius",
+    "kleiber"
+   ],
+   "hands_on": [
+    "pace-of-life"
+   ],
+   "check": {
+    "question": "What energy barrier does the middle one of many measured warmth responses show?",
+    "measured": 0.55,
+    "error": 0,
+    "unit": "eV",
+    "basis": "study",
+    "source": "Dell, Pawar and Savage 2011, PNAS: 374 rises within species, median 0.55 eV, mean 0.66 (95 per cent range 0.05 either side)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3127911/",
+    "fitted": false,
+    "note": "The law's 0.65 agrees with the mean and misses the median; the values are skewed. 87 per cent of the 374 rises fit the form. They come from a collection of 1,072 responses of all shapes.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "1,072 temperature responses, 374 of them clean rises",
+     "source": "Dell, Pawar and Savage 2011, PNAS 108, 10591",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3127911/"
+    },
+    {
+     "what": "the theory",
+     "source": "Gillooly and others 2001, Science 293, 2248",
+     "url": "https://doi.org/10.1126/science.1061967"
+    }
+   ]
+  },
+  {
+   "id": "pace-of-life",
+   "name": "Small breeds fast, big breeds slow",
+   "title": "Maximum growth rate and body size",
+   "who": "Fenchel 1974; Pianka 1970 (r and K)",
+   "forms": [
+    "scaling",
+    "growth"
+   ],
+   "grade": "rule",
+   "why_grade": "The quarter power holds well for the average of many species. The old story of two kinds of life, many young in empty places against few in full ones, did not hold up as a general theory and was replaced.",
+   "tex": "r_{max} \\propto M^{-1/4}",
+   "line": "top growth rate = c x weight^(-1/4)",
+   "says": "A body sixteen times heavier can multiply at most about half as fast.",
+   "symbols": [
+    [
+     "r_max",
+     "fastest rate of increase",
+     "1/year"
+    ],
+    [
+     "M",
+     "body weight",
+     "kg"
+    ]
+   ],
+   "starts": {
+    "years_ago": 540000000
+   },
+   "still": true,
+   "foretells": "How fast a rare animal can come back when left alone, and how fast a pest can swarm.",
+   "sees": {
+    "how_far": "a few generations",
+    "what_ends_it": "crowding, hunger or enemies end the free growth"
+   },
+   "holds": "Averages over many species, from single cells to large mammals, each great group with its own constant.",
+   "breaks": "Kinds of the same weight differ many times over: bats and primates breed far slower than rodents of their size.",
+   "needs": [
+    "kleiber"
+   ],
+   "hands_on": [
+    "life-history-pace"
+   ],
+   "check": {
+    "question": "With what power of body weight does the top rate of increase fall among mammals?",
+    "measured": -0.2622,
+    "error": 0,
+    "unit": "power",
+    "basis": "study",
+    "source": "Hennemann 1983, Oecologia: slope -0.2622 over 44 mammal species",
+    "url": "https://doi.org/10.1007/BF00378224",
+    "fitted": false,
+    "note": "Read in the abstract. Fenchel himself found about -0.275, alike for single cells, cold blooded and warm blooded animals; the round quarter is the value of theory. This is a set of mammals. Some of the underlying records may be shared.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "mammals",
+     "source": "Hennemann 1983, Oecologia 56, 104",
+     "url": "https://doi.org/10.1007/BF00378224"
+    },
+    {
+     "what": "the quarter power",
+     "source": "Fenchel 1974, Oecologia 14, 317",
+     "url": "https://doi.org/10.1007/BF00384576"
+    },
+    {
+     "what": "1,197 mammals",
+     "source": "Duncan, Forsyth and Hone 2007, Ecology 88, 324",
+     "url": "https://doi.org/10.1890/0012-9658(2007)88[324:TTMTOE]2.0.CO;2"
+    },
+    {
+     "what": "what became of r and K",
+     "source": "Reznick, Bryant and Bashey 2002, Ecology 83, 1509",
+     "url": "https://doi.org/10.1890/0012-9658(2002)083[1509:RAKSRT]2.0.CO;2"
+    }
+   ]
+  },
+  {
+   "id": "patch-leaving",
+   "name": "When to move on",
+   "title": "Charnov's marginal value theorem",
+   "who": "Charnov 1976",
+   "forms": [
+    "least",
+    "balance"
+   ],
+   "grade": "rule",
+   "why_grade": "Foragers stay longer where the way to the next patch is longer, as it says. In a survey of 26 studies they nearly all stayed too long, though the food lost by it can be small.",
+   "tex": "g'(t) = \\frac{g(t)}{t + T}",
+   "line": "leave when g'(t) = g(t) / (t + T)",
+   "says": "Leave a thinning patch when it gives less per minute than you could average by moving on.",
+   "symbols": [
+    [
+     "g",
+     "food taken from a patch after time t",
+     "food"
+    ],
+    [
+     "t",
+     "time spent in the patch",
+     "s"
+    ],
+    [
+     "T",
+     "time to get to the next patch",
+     "s"
+    ]
+   ],
+   "starts": {
+    "years_ago": 540000000
+   },
+   "still": true,
+   "foretells": "How long a bee stays at a flower head or a bird at a bush, and that longer journeys mean longer stays.",
+   "sees": {
+    "how_far": "as long as the forager's picture of the land is right",
+    "what_ends_it": "the land changes faster than it can learn"
+   },
+   "holds": "Patches that run down as they are used, where the forager knows the average journey.",
+   "breaks": "Animals overstay, as if they preferred food now to the best rate, or had to learn the average. Danger, rivals and a need for other food also change the time.",
+   "needs": [
+    "functional-response"
+   ],
+   "hands_on": [],
+   "check": {
+    "question": "Of the best rate of juice it could have had, how much did a monkey get in a patch task?",
+    "measured": 97.2,
+    "error": 0,
+    "unit": "per 100",
+    "basis": "study",
+    "source": "Hayden, Pearson and Platt 2011, Nature Neuroscience: 97.2 per cent of the reward of the best strategy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3553855/",
+    "fitted": false,
+    "note": "Two monkeys on a screen task, not a wild forage. They stayed 2.2 s longer than the best.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "the monkey task",
+     "source": "Hayden, Pearson and Platt 2011, Nat Neurosci 14, 933",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3553855/"
+    },
+    {
+     "what": "the theorem",
+     "source": "Charnov 1976, Theoretical Population Biology 9, 129",
+     "url": "https://doi.org/10.1016/0040-5809(76)90040-X"
+    },
+    {
+     "what": "staying too long",
+     "source": "Nonacs 2001, Behavioral Ecology 12, 71",
+     "url": "https://doi.org/10.1093/oxfordjournals.beheco.a000381"
+    }
+   ]
+  },
+  {
+   "id": "stability-complexity",
+   "name": "Big tangled webs should break",
+   "title": "May's stability criterion for random webs",
+   "who": "May 1972",
+   "forms": [
+    "network",
+    "chance"
+   ],
+   "grade": "model",
+   "why_grade": "True for webs wired at random. Real food webs are not wired at random: in 116 of them May's measure said almost nothing about which were stable. Experiments with microbes in dishes do show the three states the random theory foretells.",
+   "tex": "\\sigma \\sqrt{S C} < d",
+   "line": "stable if sigma x root(S C) < d",
+   "says": "In a web wired by chance, more kinds, more links or stronger links make a collapse or wild swings more likely.",
+   "symbols": [
+    [
+     "S",
+     "number of species",
+     "species"
+    ],
+    [
+     "C",
+     "share of possible links present",
+     "none"
+    ],
+    [
+     "σ",
+     "typical strength of a link",
+     "1/time"
+    ],
+    [
+     "d",
+     "how strongly each kind damps itself",
+     "1/time"
+    ]
+   ],
+   "starts": {
+    "years_ago": 3500000000
+   },
+   "still": true,
+   "foretells": "Which mixtures of microbes will settle and which will swing or lose kinds, as the mixture is made richer or its links stronger.",
+   "sees": {
+    "how_far": "a statement about chances over many webs, not about one web",
+    "what_ends_it": "the web rewires itself as kinds adapt and are lost"
+   },
+   "holds": "Random webs, and laboratory mixtures whose links come close to random.",
+   "breaks": "Nature's webs have structure: many weak links, modules, body size order. These let rich webs stay steady. The measure is for one web near rest and says nothing of large shocks.",
+   "needs": [
+    "lotka-volterra"
+   ],
+   "hands_on": [],
+   "check": {
+    "question": "How much of the difference in stability between 116 real food webs does May's measure account for?",
+    "measured": 4,
+    "error": 0,
+    "unit": "per 100",
+    "basis": "study",
+    "source": "Jacquet and others 2016, Nature Communications: May's measure, R squared 0.04",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4999500/",
+    "fitted": false,
+    "note": "The law's figure comes from 116 webs drawn at random with a fixed seed, ranges chosen here. It is what May's theory would lead one to expect, not a number May gave.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "116 real food webs",
+     "source": "Jacquet and others 2016, Nat Commun 7, 12573",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4999500/"
+    },
+    {
+     "what": "microbes in dishes",
+     "source": "Hu and others 2022, Science 378, 85",
+     "url": "https://doi.org/10.1126/science.abm7841"
+    },
+    {
+     "what": "the theorem",
+     "source": "May 1972, Nature 238, 413",
+     "url": "https://doi.org/10.1038/238413a0"
+    }
+   ]
+  },
+  {
+   "id": "human-share",
+   "name": "Our share of all that grows",
+   "title": "Human appropriation of net primary production",
+   "who": "Vitousek and others 1986; Haberl and others 2007",
+   "forms": [
+    "growth"
+   ],
+   "grade": "model",
+   "why_grade": "A smooth rise drawn through two years. Other studies with other methods give 20 per cent for about 1995 and 19 for 2020, so the level depends on what is counted and the steady growth has no law behind it.",
+   "tex": "s(t) = 13 (\\frac{25}{13})^{(t - 1910)/95}",
+   "line": "share(t) = 13 x (25/13)^((t-1910)/95) per 100",
+   "says": "By 2005 people took or prevented about a quarter of the plant growth on land, up from an eighth in 1910.",
+   "symbols": [
+    [
+     "s",
+     "share of the land's possible plant growth that people take",
+     "per 100"
+    ],
+    [
+     "t",
+     "year",
+     "year"
+    ]
+   ],
+   "starts": {
+    "years_ago": 12000
+   },
+   "still": true,
+   "foretells": "How much of the land's growth people will claim later, if farming gains and demand go on as before. The authors of the series expect 27 to 29 per cent by 2050, or 44 with much fuel from plants.",
+   "sees": {
+    "how_far": "some decades",
+    "what_ends_it": "new farming, new diets or fuel grown on land"
+   },
+   "holds": "The twentieth century, when the people grew fourfold and the share only about twofold.",
+   "breaks": "It cannot pass 100 and bends long before. Better yields broke the link to head count. Weight tells it more sharply: wild land mammals weigh about a fiftieth of people and stock.",
+   "needs": [
+    "trophic-tenth"
+   ],
+   "hands_on": [
+    "malthus"
+   ],
+   "check": {
+    "question": "What share of the land's yearly plant growth did people require around 1995?",
+    "measured": 20,
+    "error": 0,
+    "unit": "per 100",
+    "basis": "reported",
+    "source": "NASA Earth Observatory on Imhoff and others 2004: humans require 20 per cent of the NPP generated on land every year",
+    "url": "https://science.nasa.gov/earth/earth-observatory/human-consumption-of-net-primary-production-4600",
+    "fitted": false,
+    "note": "Another team and another way of counting (from what people consume), with a wide range of its own. Haberl and others give 23.8 for 2000, close to the line. The NASA page gives 1982-98 for the satellite data; the year 1995 stands in the catalogue entry of the authors' data set (SEDAC, Columbia University).",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "1910 to 2005",
+     "source": "Krausmann and others 2013, PNAS 110, 10324",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3690849/"
+    },
+    {
+     "what": "the year 2000",
+     "source": "Haberl and others 2007, PNAS 104, 12942",
+     "url": "https://doi.org/10.1073/pnas.0704243104"
+    },
+    {
+     "what": "20 per cent",
+     "source": "NASA Earth Observatory",
+     "url": "https://science.nasa.gov/earth/earth-observatory/human-consumption-of-net-primary-production-4600"
+    },
+    {
+     "what": "that the 20 per cent stands for 1995",
+     "source": "US data catalogue, HANPP Collection (Imhoff and others 2004): time covered 1995",
+     "url": "https://catalog.data.gov/dataset/hanpp-collection-global-patterns-in-human-appropriation-of-net-primary-productivity-hanpp"
+    },
+    {
+     "what": "2020",
+     "source": "Matej and others 2025, Scientific Data",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11950351/"
+    },
+    {
+     "what": "weight of wild mammals",
+     "source": "Greenspoon and others 2023, PNAS 120",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10013851/"
+    }
+   ]
+  }
+ ]
+}

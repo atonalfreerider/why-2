@@ -1,0 +1,457 @@
+"""Nerves, eyes, brains."""
+import numpy as np
+
+from core import *
+
+
+# ---------------------------------------------------------------- nerve-speed
+
+@law("nerve-speed")
+def nerve_speed(radius_um=238.0, ri_ohm_cm=35.4, celsius=18.5, g_na=120.0, g_k=36.0, g_leak=0.3, cm_uF=1.0,
+                dx_cm=0.05, dt_s=2e-6):
+    """Metres a second of a nerve pulse along a bare axon: the cable equation with Hodgkin and Huxley's channels, solved.
+
+    g_na, g_k, g_leak (mS/cm2), cm_uF (uF/cm2) and the rate formulas below were fitted by Hodgkin and Huxley (1952) to
+    voltage-clamp currents of squid axons, not to the speed of a travelling pulse. radius_um, ri_ohm_cm and cm_uF were
+    measured on the axon whose speed they compared (their page 528). Volts are counted from rest, in mV.
+    """
+    e_na, e_k, e_leak = 115.0, -12.0, 10.613        # mV from rest (Hodgkin and Huxley 1952)
+    warm = 3.0 ** ((celsius - 6.3) / 10)            # the channels work three times as fast for every 10 degrees more
+    n = int(round(10.0 / dx_cm))                    # ten centimetres of axon
+
+    def rates(v):
+        def ratio(x):                               # x / (e^x - 1), safe at nought
+            x = np.where(np.abs(x) < 1e-7, 1e-7, x)
+            return x / np.expm1(x)
+        return (0.1 * ratio((10 - v) / 10), 0.125 * np.exp(-v / 80),
+                ratio((25 - v) / 10), 4 * np.exp(-v / 18),
+                0.07 * np.exp(-v / 20), 1 / (np.exp((30 - v) / 10) + 1))
+
+    v = np.zeros(n)
+    an, bn, am, bm, ah, bh = rates(v)
+    gate_n, gate_m, gate_h = an / (an + bn), am / (am + bm), ah / (ah + bh)
+    v[:int(round(0.5 / dx_cm))] = 60.0              # a push at one end
+    spread_cm2_s = radius_um * 1e-4 / (2 * ri_ohm_cm * cm_uF * 1e-6)
+    k = spread_cm2_s * dt_s / dx_cm**2
+    step_ms = dt_s * 1000 * warm
+    at1, at2, t1 = int(n * 0.4), int(n * 0.7), None
+    for i in range(int(0.02 / dt_s)):
+        an, bn, am, bm, ah, bh = rates(v)
+        gate_n += step_ms * (an * (1 - gate_n) - bn * gate_n)
+        gate_m += step_ms * (am * (1 - gate_m) - bm * gate_m)
+        gate_h += step_ms * (ah * (1 - gate_h) - bh * gate_h)
+        current = (g_na * gate_m**3 * gate_h * (v - e_na) + g_k * gate_n**4 * (v - e_k) + g_leak * (v - e_leak))   # uA/cm2
+        bend = np.empty_like(v)
+        bend[1:-1] = v[2:] - 2 * v[1:-1] + v[:-2]
+        bend[0], bend[-1] = v[1] - v[0], v[-2] - v[-1]
+        v = v + k * bend - 1000 * dt_s * current / cm_uF          # uA/uF = V/s = 1000 mV/s
+        if t1 is None and v[at1] > 50:
+            t1 = i * dt_s
+        if v[at2] > 50:
+            return (at2 - at1) * dx_cm / 100 / (i * dt_s - t1)
+    return 0.0                                      # the pulse died
+
+
+@check("nerve-speed")
+def squid_axon():
+    return nerve_speed(238.0, 35.4, 18.5)
+
+
+@curve("nerve-speed")
+def speed_and_warmth():
+    line = [(t, nerve_speed(celsius=t, dx_cm=0.1, dt_s=5e-6)) for t in linspace(6, 30, 20)]
+    return dict(x="warmth of the water", xunit="°C", y="speed of the pulse", yunit="m/s", line=line,
+                points=[(18.5, 21.2)], source="Hodgkin and Huxley 1952, page 528")
+
+
+# ---------------------------------------------------------------- speed-diameter
+
+@law("speed-diameter")
+def fibre_speed(d_um, myelinated=True, k=None):
+    """Metres a second of a nerve fibre d micrometres thick (outside measure).
+
+    Wrapped in myelin: k times d, with k = 5.7 m/s per um, fitted by Boyd and Kalu (1979) to the largest sense and motor
+    fibres of the cat's hind leg. Bare: k times the root of d, with k set here on Hodgkin and Huxley's squid axon
+    (21.2 m/s at 476 um).
+    """
+    if myelinated:
+        return (5.7 if k is None else k) * d_um
+    return (21.2 / sqrt(476.0) if k is None else k) * sqrt(d_um)
+
+
+@check("speed-diameter")
+def elephant_nerve():
+    return fibre_speed(15.0)
+
+
+@curve("speed-diameter")
+def thickness_and_speed():
+    return dict(x="thickness of the fibre", xunit="µm", y="speed of the pulse", yunit="m/s",
+                line=[(d, fibre_speed(d)) for d in linspace(1, 20, 40)],
+                points=[(7, 42), (15, 70)], source="More and others 2010: shrew and elephant")
+
+
+# ---------------------------------------------------------------- short-wires
+
+def mean_distance(volume, shape="ball", cell=1.0):
+    """Mean distance between two points taken at random in a lump of this volume (ball) or in a string of cells (chain)."""
+    if shape == "ball":
+        return 36 / 35 * (3 * volume / (4 * pi)) ** (1 / 3)
+    return volume / cell**2 / 3                     # a chain of cells of width `cell`
+
+
+@law("short-wires")
+def wire_length(links, volume, shape="ball", cell=1.0):
+    """Length of wire that `links` connections between random places need, in the same unit as the cube root of volume."""
+    return links * mean_distance(volume, shape, cell)
+
+
+def white_matter(grey, thickness=1.0):
+    """Volume of long wires for a sheet of grey matter: wires in step with its area, each as long as the lump is wide."""
+    return wire_length(grey / thickness, grey)
+
+
+@check("short-wires")
+def white_against_grey():
+    return log(white_matter(2000.0) / white_matter(1000.0)) / log(2)
+
+
+@curve("short-wires")
+def lump_or_string():
+    cells = logspace(10, 1e5, 40)
+    return dict(x="nerve cells", xunit="number", y="less wire in a ball than in a string", yunit="times", logx=True, logy=True,
+                line=[(n, wire_length(n, n, "chain") / wire_length(n, n, "ball")) for n in cells])
+
+
+# ---------------------------------------------------------------- brain-allometry
+
+@law("brain-allometry")
+def brain_mass(body_g, k=0.12, b=2 / 3):
+    """Grams of brain an average mammal of this body mass has. k and b: Jerison (1973), fitted by him to mammals."""
+    return k * body_g**b
+
+
+# ten African elephants, grams: (brain, body), Benoit and others 2013 as listed by Benoit and others 2019, table 1
+ELEPHANTS = [(5250, 6654000), (8274, 4380000), (3676, 5174400), (3722, 1793300), (4062, 3505000), (4871, 5550000),
+             (4117, 2750000), (3869, 4000000), (3768, 2160000), (3676, 2537000)]
+
+
+@check("brain-allometry")
+def elephant_brain():
+    return exp(sum(log(brain_mass(body)) for _, body in ELEPHANTS) / len(ELEPHANTS))
+
+
+@curve("brain-allometry")
+def brains_and_bodies():
+    return dict(x="body", xunit="g", y="brain", yunit="g", logx=True, logy=True,
+                line=[(m, brain_mass(m)) for m in logspace(10, 1e7, 40)],
+                points=[(body, brain) for brain, body in ELEPHANTS], source="Benoit and others 2019, table 1 (African elephants)")
+
+
+# ---------------------------------------------------------------- neuron-count
+
+@law("neuron-count")
+def neurons_in_primate_brain(brain_g, a=3.7e-9, b=1.054):
+    """Nerve cells in a primate brain of this mass. brain = a N^b was fitted by Herculano-Houzel and others (2007) to six
+    primate species and a tree shrew, brains of 3 to 87 g; no ape and no human among them."""
+    return (brain_g / a) ** (1 / b)
+
+
+@check("neuron-count")
+def human_neurons():
+    return neurons_in_primate_brain(1508.0) / 1e9
+
+
+@curve("neuron-count")
+def cells_and_brain():
+    return dict(x="brain", xunit="g", y="nerve cells", yunit="billions", logx=True, logy=True,
+                line=[(m, neurons_in_primate_brain(m) / 1e9) for m in logspace(2, 2000, 40)],
+                points=[(1508, 86.1)], source="Azevedo and others 2009 (human)")
+
+
+# ---------------------------------------------------------------- brain-energy
+
+@law("brain-energy")
+def brain_glucose(neurons, per_neuron=5.79e-9):
+    """Micromoles of glucose a brain burns in a minute. per_neuron is the mean over mouse, rat, squirrel, macaque, baboon
+    and human (Herculano-Houzel 2011)."""
+    return neurons * per_neuron
+
+
+def brain_kcal_per_day(neurons):
+    return brain_glucose(neurons) * 1440 * 1e-6 * 2805e3 / kcal      # 2805 kJ for a mole of glucose
+
+
+@check("brain-energy")
+def pigeon_neuron():
+    return brain_glucose(1e9) / 1e9 / 1e-9          # in billionths of a micromole a minute, for one nerve cell
+
+
+@curve("brain-energy")
+def cells_and_cost():
+    return dict(x="nerve cells", xunit="billions", y="burnt in a day", yunit="kcal", logx=True, logy=True,
+                line=[(n, brain_kcal_per_day(n * 1e9)) for n in logspace(0.05, 300, 40)])
+
+
+# ---------------------------------------------------------------- eye-steps
+
+@law("eye-steps")
+def eye_generations(total_change=80129540.0, h2=0.50, i=0.01, spread=0.01):
+    """Generations to change a shape by `total_change` times when each generation moves it by h2 * i * spread of itself.
+    h2 (share that is inherited), i (strength of selection) and spread (coefficient of variation) are the values Nilsson and
+    Pelger (1994) chose on purpose as low; 80 129 540 = 1.01^1829 is the change in all their steps together."""
+    return log(total_change) / log(1 + h2 * i * spread)
+
+
+@check("eye-steps")
+def change_each_generation():
+    spread = 0.01
+    per_generation = exp(log(80129540.0) / eye_generations(spread=spread)) - 1
+    return per_generation / spread                  # in standard deviations of the trait (haldanes)
+
+
+@curve("eye-steps")
+def generations_and_change():
+    return dict(x="change of shape in all", xunit="times", y="generations needed", yunit="generations", logx=True,
+                line=[(r, eye_generations(r)) for r in logspace(1.01, 80129540.0, 40)])
+
+
+# ---------------------------------------------------------------- eye-sharpness
+
+@law("eye-sharpness")
+def finest_gap(cones_per_deg2, pupil_m=None, wavelength_m=555e-9):
+    """Seconds of arc of the finest stripe an eye can tell from its neighbour: the worse of what the cone grid can sample
+    (rows of a six-sided grid) and what a hole of this width lets through (no pupil given: optics corrected)."""
+    spacing_deg = sqrt(2 / (sqrt(3) * cones_per_deg2))
+    grid = sqrt(3) / 2 * spacing_deg * 3600
+    if pupil_m is None:
+        return grid
+    light = degrees(wavelength_m / (2 * pupil_m)) * 3600
+    return max(grid, light)
+
+
+@check("eye-sharpness")
+def living_fovea():
+    return finest_gap(13149.0)                      # mean cone density where the 16 eyes of Witten and others looked
+
+
+@curve("eye-sharpness")
+def pupil_and_sharpness():
+    cones = 199000 * 0.28**2                        # Curcio and others 1990: 199,000 /mm2; 0.35 mm = 1.25 degrees
+    return dict(x="width of the pupil", xunit="mm", y="finest stripe", yunit="seconds of arc", logy=True,
+                line=[(d, finest_gap(cones, d * 1e-3)) for d in linspace(0.5, 8, 60)])
+
+
+# ---------------------------------------------------------------- photon-noise
+
+@law("photon-noise")
+def least_visible_step(background, dark=1.0, k=1.0):
+    """The smallest extra light that stands out from the chance scatter of the light already there (Rose, de Vries).
+    background and dark in quanta caught in one patch and one glance; k is how many times the scatter is asked for."""
+    return k * sqrt(background + dark)
+
+
+@check("photon-noise")
+def rod_slope():
+    a, b = 1e4, 1e6                                 # backgrounds far above the dark light
+    return log(least_visible_step(b) / least_visible_step(a)) / log(b / a)
+
+
+@curve("photon-noise")
+def threshold_and_background():
+    return dict(x="background light", xunit="quanta, dark light = 1", y="smallest step seen", yunit="quanta", logx=True, logy=True,
+                line=[(x, least_visible_step(x)) for x in logspace(0.01, 1e5, 40)])
+
+
+# ---------------------------------------------------------------- weber-fechner
+
+@law("weber-fechner")
+def noticeable_step(strength, k):
+    """The smallest change noticed at this strength: always the same share k of it."""
+    return k * strength
+
+
+@check("weber-fechner")
+def louder_tone():
+    # k read at 40 dB above the threshold from the tones of Jesteadt, Wier and Green (1977), then carried to 80 dB
+    k = 0.463 * (10 ** (40 / 10)) ** -0.072
+    loud = 10 ** (80 / 10)
+    return noticeable_step(loud, k) / loud
+
+
+@curve("weber-fechner")
+def steps_of_loudness():
+    k = 0.463 * (10 ** (40 / 10)) ** -0.072
+    return dict(x="level above the faintest heard", xunit="dB", y="noticeable steps climbed (Fechner)", yunit="steps",
+                line=[(db, log(10 ** (db / 10)) / log(1 + k)) for db in linspace(0, 90, 40)])
+
+
+# ---------------------------------------------------------------- signal-detection
+
+def normal_below(z):
+    return 0.5 * (1 + erf(z / sqrt(2)))
+
+
+@law("signal-detection")
+def ideal_miss_rate(d_prime, how_often, worth=1.0):
+    """Share of real dangers an ideal watcher lets pass. d_prime: how far apart danger and calm look, in widths of the
+    scatter; how_often: share of cases that are dangers; worth: what a false alarm costs against a miss,
+    each counted from the right answer (a right no, a hit)."""
+    ln_beta = log((1 - how_often) / how_often * worth)
+    line = d_prime / 2 + ln_beta / d_prime          # where "danger" begins, counted from the middle of calm
+    return normal_below(line - d_prime)
+
+
+# points in the game of Wolfe and others 2007: false alarm -75, right no +5, miss -150, hit +25
+GAME = (75 + 5) / (150 + 25)
+
+
+@check("signal-detection")
+def rare_threats():
+    return ideal_miss_rate(1.97, 0.02, GAME)        # d' = 1.97 from the run in which half the bags held a target
+
+
+@curve("signal-detection")
+def rarity_and_misses():
+    return dict(x="share of cases that are targets", xunit="share", y="targets missed", yunit="share", logx=True,
+                line=[(p, ideal_miss_rate(1.97, p, GAME)) for p in logspace(0.01, 0.9, 40)],
+                points=[(0.02, 0.46), (0.5, 0.20)], source="Wolfe and others 2007, experiment 1a")
+
+
+# ---------------------------------------------------------------- cue-combination
+
+@law("cue-combination")
+def combined_scatter(a, b):
+    """Scatter of the best guess from two senses whose errors are a and b and do not depend on each other."""
+    return sqrt(a**2 * b**2 / (a**2 + b**2))
+
+
+@check("cue-combination")
+def monkey_heading():
+    return combined_scatter(3.2, 3.1)               # monkey C: by sight alone, by balance alone
+
+
+@curve("cue-combination")
+def two_senses():
+    return dict(x="scatter of the second sense against the first", xunit="times", y="scatter of both against the first", yunit="times",
+                logx=True, line=[(r, combined_scatter(1.0, r)) for r in logspace(0.1, 10, 40)],
+                points=[(3.1 / 3.2, 2.1 / 3.2)], source="Gu, Angelaki and DeAngelis 2008, monkey C")
+
+
+# ---------------------------------------------------------------- reward-learning
+
+@law("reward-learning")
+def learn(trials, rate=0.2, start=None):
+    """Rescorla and Wagner: trials is a list of (cues, reward). Each cue there moves by rate times the surprise.
+    rate is free; no result below depends on it beyond how fast things happen."""
+    value = dict(start or {})
+    for cues, reward in trials:
+        surprise = reward - sum(value.get(c, 0.0) for c in cues)
+        for c in cues:
+            value[c] = value.get(c, 0.0) + rate * surprise
+    return value
+
+
+@check("reward-learning")
+def blocking_experiments():
+    blocked = learn([("A", 1.0)] * 40 + [("AB", 1.0)] * 20)["B"]
+    control = learn([("AB", 1.0)] * 20)["B"]
+    return 0 if blocked < 0.5 * control else 15     # experiments of 15 without blocking: the law foretells none
+
+
+@curve("reward-learning")
+def learning_curve_of_a_cue():
+    return dict(x="rewarded trials", xunit="trials", y="what the cue is worth", yunit="share of the reward",
+                line=[(n, learn([("A", 1.0)] * n).get("A", 0.0)) for n in range(0, 31)])
+
+
+# ---------------------------------------------------------------- choice-time
+
+@law("choice-time")
+def choice_time(choices, base_ms, per_doubling_ms):
+    """Milliseconds to answer when one of `choices` equally likely signals comes (Hick, Hyman). The two constants are
+    measured anew for each kind of task."""
+    return base_ms + per_doubling_ms * log2(choices)
+
+
+@check("choice-time")
+def second_experiment():
+    # per_doubling_ms from experiment 1 of Wright and others (key presses), tried on experiment 2
+    return (choice_time(6, 0, 89.7) - choice_time(2, 0, 89.7)) / log2(3)
+
+
+@curve("choice-time")
+def choices_and_time():
+    return dict(x="choices", xunit="number", y="longer than with two", yunit="ms", logx=True,
+                line=[(n, choice_time(n, 0, 89.7) - choice_time(2, 0, 89.7)) for n in logspace(2, 16, 30)],
+                points=[(6, 91.2 * log2(3)), (6, 3.3 * log2(3))],
+                source="Wright and others 2011, experiment 2: keys (upper), pointing (lower)")
+
+
+# ---------------------------------------------------------------- pursuit
+
+@law("pursuit")
+def turn_rate(sight_line_rate, n=3.0):
+    """Proportional navigation: turn n times as fast as the line of sight to the prey turns (radians a second)."""
+    return n * sight_line_rate
+
+
+def steering_effort(n):
+    """Total squared sideways push needed to hit a target that flies straight, near a straight chase (n above 1.5)."""
+    return n**2 / (2 * n - 3)
+
+
+@check("pursuit")
+def cheapest_gain():
+    lo, hi = 1.6, 10.0
+    for _ in range(100):
+        a, b = lo + (hi - lo) / 3, hi - (hi - lo) / 3
+        if steering_effort(a) < steering_effort(b):
+            hi = b
+        else:
+            lo = a
+    return (lo + hi) / 2
+
+
+@curve("pursuit")
+def a_chase():
+    # hunter at 30 m/s from the origin, prey starting 60 m ahead and 40 m up, crossing at 12 m/s
+    x, y, head = 0.0, 0.0, atan2(40, 60)
+    px, py = 60.0, 40.0
+    dt, path = 0.01, [(0.0, 0.0)]
+    old = atan2(py - y, px - x)
+    for _ in range(400):
+        px -= 12.0 * dt
+        new = atan2(py - y, px - x)
+        head += turn_rate((new - old) / dt) * dt
+        old = new
+        x += 30.0 * cos(head) * dt
+        y += 30.0 * sin(head) * dt
+        path.append((x, y))
+        if hypot(px - x, py - y) < 0.4:
+            break
+    return dict(x="across", xunit="m", y="the hunter's path", yunit="m", line=path)
+
+
+# ---------------------------------------------------------------- forgetting
+
+@law("forgetting")
+def saved(minutes, k=1.84, c=1.25):
+    """Share of the learning work still saved after this time (Ebbinghaus 1885; k and c fitted by him to his own lists)."""
+    return k / (log10(minutes) ** c + k)
+
+
+INTERVALS = [20, 60, 540, 1440, 2880, 8640, 44640]       # minutes
+
+
+@check("forgetting")
+def replication():
+    return sum(saved(t) for t in INTERVALS) / len(INTERVALS)
+
+
+@curve("forgetting")
+def what_is_left():
+    return dict(x="time since learning", xunit="minutes", y="learning work saved", yunit="share", logx=True,
+                line=[(t, saved(t)) for t in logspace(10, 50000, 40)],
+                points=list(zip(INTERVALS, [0.472, 0.373, 0.276, 0.317, 0.230, 0.168, 0.041])),
+                source="Murre and Dros 2015, table 3 (subject Dros)")

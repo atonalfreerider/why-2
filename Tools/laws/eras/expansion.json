@@ -1,0 +1,809 @@
+{"era": "expansion", "left_out": {}, "laws": [
+ {
+ "id": "friedmann",
+ "name": "How fast space grows, and how old",
+ "title": "The Friedmann equation",
+ "who": "Friedmann 1922; Lemaître 1927",
+ "forms": [
+  "pull",
+  "symmetry"
+ ],
+ "grade": "rule",
+ "why_grade": "With the shares read from the oldest light it gives 13.8 thousand million years, and the oldest star clusters say 13.6 ± 0.3. But distances measured later disagree with it by 2 in 100 and the rate today by 8, so something may be missing.",
+ "tex": "H^2 = \\frac{8\\pi G}{3}\\rho - \\frac{k c^2}{a^2} + \\frac{\\Lambda c^2}{3}",
+ "line": "H² = 8πGρ/3 − kc²/a² + Λc²/3",
+ "says": "What fills space decides how fast it grows: more matter meant faster growth then, and harder braking.",
+ "symbols": [
+  [
+   "H",
+   "rate at which distances grow",
+   "1/s"
+  ],
+  [
+   "π",
+   "the circle number",
+   "1"
+  ],
+  [
+   "G",
+   "strength of gravity",
+   "m³/(kg s²)"
+  ],
+  [
+   "ρ",
+   "mass of matter and light in each volume",
+   "kg/m³"
+  ],
+  [
+   "k",
+   "curvature of space",
+   "1/m²"
+  ],
+  [
+   "c",
+   "speed of light",
+   "m/s"
+  ],
+  [
+   "a",
+   "size of space, today 1",
+   "1"
+  ],
+  [
+   "Λ",
+   "the constant of empty space",
+   "1/m²"
+  ]
+ ],
+ "starts": {
+  "after_bang_years": 0
+ },
+ "still": true,
+ "foretells": "How large and how dense the universe will be at any later time, and from the shares of its contents, how long ago it all began.",
+ "sees": {
+  "how_far": "tens of thousands of millions of years, if the contents stay what they are",
+  "what_ends_it": "not enough known: what dark energy is, and whether it stays constant"
+ },
+ "holds": "The universe as a whole, on scales where it looks the same everywhere.",
+ "breaks": "At the very beginning, where the theory of gravity itself stops; on small scales, where clumps do not share in the growth.",
+ "needs": [
+  "einstein-field"
+ ],
+ "hands_on": [
+  "time-temperature",
+  "redshift-temperature",
+  "hubble-lemaitre",
+  "acceleration",
+  "light-horizon",
+  "structure-growth",
+  "event-horizon"
+ ],
+ "check": {
+  "question": "How long ago did it all begin, judged from the oldest star clusters?",
+  "measured": 13.57,
+  "error": 0.28,
+  "unit": "thousand million years",
+  "basis": "study",
+  "fitted": false,
+  "source": "Valcin, Jimenez, Seljak and Verde 2025, globular clusters III (arXiv:2503.19481)",
+  "url": "https://arxiv.org/abs/2503.19481",
+  "read": "2026-12-27",
+  "note": "13.57 +0.16 −0.14 (statistics) ± 0.23 (systematics), added in quadrature. A 2026 follow-up with mixed stellar populations gives 13.81 ± 0.34 (arXiv:2603.04872). Forecast with Planck 2018 shares."
+ },
+ "sources": [
+  {
+   "what": "the equation",
+   "source": "Friedmann, Z. Physik 10, 377 (1922)",
+   "url": ""
+  },
+  {
+   "what": "shares used",
+   "source": "Planck 2018 VI",
+   "url": "https://arxiv.org/pdf/1807.06209"
+  },
+  {
+   "what": "cluster ages",
+   "source": "Valcin and others 2025",
+   "url": "https://arxiv.org/abs/2503.19481"
+  },
+  {
+   "what": "follow-up ages",
+   "source": "arXiv:2603.04872",
+   "url": "https://arxiv.org/abs/2603.04872"
+  }
+ ]
+},
+ {
+ "id": "redshift-temperature",
+ "name": "How warm space was then",
+ "title": "The temperature of the background radiation with redshift",
+ "who": "Tolman 1934; Gamow, Alpher and Herman 1948",
+ "forms": [
+  "scaling",
+  "symmetry"
+ ],
+ "grade": "law",
+ "why_grade": "Molecules in far gas clouds act as thermometers: some 7,500 million years back they read 5.13 ± 0.06 where 5.14 is due. No failure is known; further back the readings are far rougher.",
+ "tex": "T(z) = T_0 (1 + z)",
+ "line": "T(z) = T₀ (1 + z)",
+ "says": "When distances were half as large, empty space was twice as warm.",
+ "symbols": [
+  [
+   "T",
+   "warmth of space at that time",
+   "K"
+  ],
+  [
+   "T_0",
+   "warmth of space today, 2.7255",
+   "K"
+  ],
+  [
+   "z",
+   "stretch of space since then, less one",
+   "1"
+  ]
+ ],
+ "starts": {
+  "after_bang_years": 380000.0
+ },
+ "still": true,
+ "foretells": "The warmth that molecules in any distant cloud will show, and the warmth of space in the far future.",
+ "sees": {
+  "how_far": "for ever",
+  "what_ends_it": "nothing seen"
+ },
+ "holds": "The radiation left from the beginning, after it stopped being made and destroyed.",
+ "breaks": "It would fail if light were lost or added on the way, or if growth heated or cooled it in some other way.",
+ "needs": [
+  "planck-radiation",
+  "friedmann"
+ ],
+ "hands_on": [
+  "matter-radiation",
+  "recombination",
+  "jeans-mass"
+ ],
+ "check": {
+  "question": "How warm was space when distances were 1.886 times smaller than today?",
+  "measured": 5.13,
+  "error": 0.06,
+  "unit": "K",
+  "basis": "study",
+  "fitted": false,
+  "source": "Kotani and others 2025, HCN lines toward PKS 1830-211 (arXiv:2509.20760)",
+  "url": "https://arxiv.org/html/2509.20760v1",
+  "read": "2026-12-27",
+  "note": "z = 0.88582. Today's value 2.7255 ± 0.0006 K (arXiv:0911.1955) is the only number put in."
+ },
+ "sources": [
+  {
+   "what": "measurement in a far galaxy",
+   "source": "Kotani and others 2025",
+   "url": "https://arxiv.org/html/2509.20760v1"
+  },
+  {
+   "what": "today's temperature",
+   "source": "Fixsen 2009",
+   "url": "https://arxiv.org/abs/0911.1955"
+  }
+ ]
+},
+ {
+ "id": "hubble-lemaitre",
+ "name": "The further, the faster away",
+ "title": "The Hubble-Lemaître law",
+ "who": "Lemaître 1927; Hubble 1929",
+ "forms": [
+  "growth"
+ ],
+ "grade": "rule",
+ "why_grade": "That far galaxies recede in step with distance is beyond doubt. The rate is not: the first light gives about 67, nearby galaxies 73.5 ± 0.8, some 7 standard errors apart; one team with other stars gets 70.4.",
+ "tex": "v = H_0 d",
+ "line": "v = H₀ d",
+ "says": "A galaxy twice as far away is moving off twice as fast, because the space between grows.",
+ "symbols": [
+  [
+   "v",
+   "speed away from us",
+   "km/s"
+  ],
+  [
+   "H_0",
+   "rate of growth today",
+   "km/s per Mpc"
+  ],
+  [
+   "d",
+   "distance",
+   "Mpc"
+  ]
+ ],
+ "starts": {
+  "after_bang_years": 0
+ },
+ "still": true,
+ "foretells": "From a galaxy's reddened light, roughly how far away it is; and from the rate, roughly the age of everything.",
+ "sees": {
+  "how_far": "thousands of millions of years for the run of the galaxies",
+  "what_ends_it": "not enough known: two good ways of measuring the rate disagree"
+ },
+ "holds": "Galaxies far enough for space to outrun their own motion, and near enough for the rate not to have changed on the way.",
+ "breaks": "Within a group of galaxies gravity wins (Andromeda comes towards us); at great distances one needs the whole history of the rate.",
+ "needs": [
+  "friedmann"
+ ],
+ "hands_on": [
+  "acceleration",
+  "galaxy-merger"
+ ],
+ "check": {
+  "question": "How fast does space grow today, in km/s for each Mpc? (foretold from the oldest light)",
+  "measured": 73.5,
+  "error": 0.81,
+  "unit": "km/s/Mpc",
+  "basis": "study",
+  "fitted": false,
+  "source": "H0 Distance Network, community report, A&A 708, A166 (2026) (arXiv:2510.23823)",
+  "url": "https://arxiv.org/abs/2510.23823",
+  "read": "2026-12-27",
+  "note": "The function finds the rate that puts the ripple of the first light at the measured angle (Planck 2018, flat, constant dark energy): about 67.6, a shade above Planck's own 67.4. The miss is real and unexplained at the end of 2026. Other first-light values: ACT with other data 68.22 ± 0.36, SPT-3G alone 66.66 ± 0.60."
+ },
+ "sources": [
+  {
+   "what": "the law",
+   "source": "Lemaître, Ann. Soc. Sci. Bruxelles A47, 49 (1927); Hubble, PNAS 15, 168 (1929)",
+   "url": ""
+  },
+  {
+   "what": "nearby rate",
+   "source": "H0DN collaboration",
+   "url": "https://arxiv.org/abs/2510.23823"
+  },
+  {
+   "what": "a lower nearby rate from red giants",
+   "source": "Freedman and others 2024/2025",
+   "url": "https://arxiv.org/abs/2408.06153"
+  },
+  {
+   "what": "first-light rate, ACT DR6",
+   "source": "Louis and others 2025",
+   "url": "https://arxiv.org/abs/2503.14452"
+  },
+  {
+   "what": "first-light rate, SPT-3G D1",
+   "source": "Camphuis and others 2025",
+   "url": "https://arxiv.org/abs/2506.20707"
+  }
+ ]
+},
+ {
+ "id": "acceleration",
+ "name": "When the growth began to speed up",
+ "title": "The acceleration equation",
+ "who": "Friedmann 1922; Riess, Schmidt, Perlmutter 1998",
+ "forms": [
+  "pull",
+  "growth"
+ ],
+ "grade": "model",
+ "why_grade": "Speeding up was found in 1998 and the constant kind of dark energy fits supernovae. Since 2024 galaxy distances hint that the push is weakening, at 3 to 4 standard errors depending on the supernovae used; it is unsettled.",
+ "tex": "\\frac{\\ddot{a}}{a} = -\\frac{4\\pi G}{3}\\left(\\rho + \\frac{3p}{c^2}\\right)",
+ "line": "ä/a = −(4πG/3) (ρ + 3p/c²)",
+ "says": "Matter slows the growth of space; something else drives it and has had the upper hand for 6,000 million years.",
+ "symbols": [
+  [
+   "a",
+   "size of space, today 1",
+   "1"
+  ],
+  [
+   "π",
+   "the circle number",
+   "1"
+  ],
+  [
+   "G",
+   "strength of gravity",
+   "m³/(kg s²)"
+  ],
+  [
+   "ρ",
+   "mass of the contents in each volume",
+   "kg/m³"
+  ],
+  [
+   "p",
+   "pressure of the contents",
+   "Pa"
+  ],
+  [
+   "c",
+   "speed of light",
+   "m/s"
+  ]
+ ],
+ "starts": {
+  "years_ago": 6100000000.0
+ },
+ "still": true,
+ "foretells": "Whether far galaxies will go ever faster out of sight, or slow and even return: it all hangs on what the pushing stuff does next.",
+ "sees": {
+  "how_far": "for ever if the push is constant; nobody knows if it is",
+  "what_ends_it": "a limit out of sight: the nature of dark energy"
+ },
+ "holds": "The universe as a whole. With a constant push the change from braking to speeding up came about 7,700 million years after the start.",
+ "breaks": "If dark energy changes with time, as DESI's 2025 results suggest, the forecast of the far future changes with it.",
+ "needs": [
+  "friedmann",
+  "einstein-field"
+ ],
+ "hands_on": [
+  "event-horizon",
+  "structure-growth"
+ ],
+ "check": {
+  "question": "How strongly does space brake today? (negative: it speeds up)",
+  "measured": -0.51,
+  "error": 0.024,
+  "unit": "q0",
+  "basis": "study",
+  "fitted": false,
+  "source": "Riess and others 2022 (SH0ES), with distant supernovae (arXiv:2112.04510)",
+  "url": "https://arxiv.org/abs/2112.04510",
+  "read": "2026-12-27",
+  "note": "Forecast from the Planck shares, not from supernovae. DESI DR2 with the oldest light and the DES supernovae favours w0 = −0.75, wa = −0.86, which would give q0 near −0.27 (arXiv:2503.14738); a recalibration lowers that case from 4.2 to 3.2 sigma (arXiv:2511.07517)."
+ },
+ "sources": [
+  {
+   "what": "discovery",
+   "source": "Riess and others, Astron. J. 116, 1009 (1998); Perlmutter and others, Astrophys. J. 517, 565 (1999)",
+   "url": ""
+  },
+  {
+   "what": "braking today",
+   "source": "Riess and others 2022",
+   "url": "https://arxiv.org/abs/2112.04510"
+  },
+  {
+   "what": "changing dark energy",
+   "source": "DESI DR2",
+   "url": "https://arxiv.org/html/2503.14738v3"
+  },
+  {
+   "what": "recalibrated supernovae",
+   "source": "DES-Dovekie 2025",
+   "url": "https://arxiv.org/abs/2511.07517"
+  }
+ ]
+},
+ {
+ "id": "light-horizon",
+ "name": "How far we can see",
+ "title": "Comoving distance and the particle horizon",
+ "who": "Rindler 1956",
+ "forms": [
+  "least"
+ ],
+ "grade": "rule",
+ "why_grade": "Its integral gives the distance to gas seen 11,000 million years back within half a part in 100. The edge itself, about 46 thousand million light-years, cannot be measured: it follows from the same sum carried to the start.",
+ "tex": "D = c \\int_0^t \\frac{dt'}{a(t')}",
+ "line": "D = c ∫ dt / a(t)",
+ "says": "We see things now 46 thousand million light-years off, by light sent under 14 thousand million years ago.",
+ "symbols": [
+  [
+   "D",
+   "distance today of what the light came from",
+   "m"
+  ],
+  [
+   "c",
+   "speed of light",
+   "m/s"
+  ],
+  [
+   "t",
+   "time since the start",
+   "s"
+  ],
+  [
+   "t'",
+   "a moment on the way",
+   "s"
+  ],
+  [
+   "d",
+   "a small step",
+   "1"
+  ],
+  [
+   "a",
+   "size of space at that moment, today 1",
+   "1"
+  ]
+ ],
+ "starts": {
+  "after_bang_years": 0
+ },
+ "still": true,
+ "foretells": "How far away any source is from its reddening, and how much of the universe could ever have sent us a sign.",
+ "sees": {
+  "how_far": "the edge moves outwards for as long as we care to wait",
+  "what_ends_it": "a limit: what lies beyond cannot be known"
+ },
+ "holds": "A smooth expanding universe whose contents are known.",
+ "breaks": "Before the first 380,000 years light could not travel freely; a time of very fast growth at the start would change what 'the start' means here.",
+ "needs": [
+  "friedmann",
+  "light-cone"
+ ],
+ "hands_on": [
+  "event-horizon"
+ ],
+ "check": {
+  "question": "How many ripple lengths away is the gas seen at a stretch of 3.33 (z = 2.33)?",
+  "measured": 38.988,
+  "error": 0.531,
+  "unit": "D_M / r_d",
+  "basis": "measured",
+  "fitted": false,
+  "source": "DESI DR2 BAO, table 4, Lyman-alpha forest (arXiv:2503.14738)",
+  "url": "https://arxiv.org/html/2503.14738v3",
+  "read": "2026-12-27",
+  "note": "Ripple length 147.09 Mpc and shares from Planck 2018, so the forecast is older than the measurement."
+ },
+ "sources": [
+  {
+   "what": "horizons",
+   "source": "Rindler, Mon. Not. R. Astron. Soc. 116, 662 (1956)",
+   "url": ""
+  },
+  {
+   "what": "measured distance",
+   "source": "DESI DR2",
+   "url": "https://arxiv.org/html/2503.14738v3"
+  },
+  {
+   "what": "parameters",
+   "source": "Planck 2018 VI",
+   "url": "https://arxiv.org/pdf/1807.06209"
+  }
+ ]
+},
+ {
+ "id": "structure-growth",
+ "name": "How the lumps grew",
+ "title": "The linear growth of density ripples",
+ "who": "Jeans 1902; Lifshitz 1946; Peebles",
+ "forms": [
+  "growth",
+  "pull"
+ ],
+ "grade": "rule",
+ "why_grade": "From faint ripples in the first light it gives today's lumpiness within 3 to 7 in 100. Galaxy lensing finds 0.79 to 0.815 where about 0.83 is foretold; the newest large survey is about 2.6 standard errors low.",
+ "tex": "\\ddot{\\delta} + 2 H \\dot{\\delta} = 4\\pi G \\rho_m \\delta",
+ "line": "δ̈ + 2H δ̇ = 4πG ρm δ",
+ "says": "Where there was a little more matter it pulled in more, so faint ripples grew into galaxies.",
+ "symbols": [
+  [
+   "δ",
+   "how much denser than average, as a share",
+   "1"
+  ],
+  [
+   "H",
+   "rate at which distances grow",
+   "1/s"
+  ],
+  [
+   "π",
+   "the circle number",
+   "1"
+  ],
+  [
+   "G",
+   "strength of gravity",
+   "m³/(kg s²)"
+  ],
+  [
+   "ρ_m",
+   "mean mass of matter in each volume",
+   "kg/m³"
+  ]
+ ],
+ "starts": {
+  "after_bang_years": 51000.0
+ },
+ "still": true,
+ "foretells": "How many clusters of galaxies there will be at any time, how much their pull bends passing light, and when growth all but stops.",
+ "sees": {
+  "how_far": "tens of thousands of millions of years on average; no single galaxy",
+  "what_ends_it": "chaos on small scales once clumps collapse; dark energy, which stops the growth"
+ },
+ "holds": "Large scales where the unevenness is still small, above some 10 million light-years.",
+ "breaks": "In galaxies and clusters, where the unevenness is large and gas pushes back.",
+ "needs": [
+  "friedmann",
+  "matter-radiation",
+  "acceleration"
+ ],
+ "hands_on": [
+  "halo-numbers",
+  "jeans-mass",
+  "virial"
+ ],
+ "check": {
+  "question": "How lumpy is matter today (S8)? (foretold from the first light)",
+  "measured": 0.789,
+  "error": 0.012,
+  "unit": "S8",
+  "basis": "study",
+  "fitted": false,
+  "source": "Dark Energy Survey Year 6, clustering and lensing (arXiv:2601.14559)",
+  "url": "https://arxiv.org/abs/2601.14559",
+  "read": "2026-12-27",
+  "note": "This short calculation gives 0.84; Planck's full code gives 0.832 ± 0.013, so about 1 in 100 of the gap is ours. KiDS-Legacy gives 0.815 +0.016 −0.021 (arXiv:2503.19441), which agrees with the forecast."
+ },
+ "sources": [
+  {
+   "what": "growth of ripples",
+   "source": "Peebles, The Large-Scale Structure of the Universe (1980)",
+   "url": ""
+  },
+  {
+   "what": "newest survey",
+   "source": "DES Year 6",
+   "url": "https://arxiv.org/abs/2601.14559"
+  },
+  {
+   "what": "a survey that agrees",
+   "source": "KiDS-Legacy",
+   "url": "https://arxiv.org/abs/2503.19441"
+  },
+  {
+   "what": "forecast of the full code",
+   "source": "Planck 2018 VI",
+   "url": "https://arxiv.org/pdf/1807.06209"
+  }
+ ]
+},
+ {
+ "id": "event-horizon",
+ "name": "What we will never reach",
+ "title": "The cosmic event horizon",
+ "who": "Rindler 1956",
+ "forms": [
+  "growth"
+ ],
+ "grade": "conjecture",
+ "why_grade": "It rests on a sound equation, but also on dark energy staying as it is for ever, which nobody can test and which recent measurements question.",
+ "tex": "d_e = c \\int_{t_0}^{\\infty} \\frac{dt}{a(t)}",
+ "line": "d = c ∫ dt / a(t), from now for ever",
+ "says": "Light sent today can never reach anything now more than about 17 thousand million light-years away.",
+ "symbols": [
+  [
+   "d_e",
+   "distance (today) beyond which our light never arrives",
+   "m"
+  ],
+  [
+   "c",
+   "speed of light",
+   "m/s"
+  ],
+  [
+   "t",
+   "time since the start",
+   "s"
+  ],
+  [
+   "t_0",
+   "today",
+   "s"
+  ],
+  [
+   "∞",
+   "for ever",
+   "1"
+  ],
+  [
+   "d",
+   "a small step",
+   "1"
+  ],
+  [
+   "a",
+   "size of space, today 1",
+   "1"
+  ]
+ ],
+ "starts": {
+  "years_ago": 6100000000.0
+ },
+ "still": true,
+ "foretells": "That most galaxies we can see are already out of reach for ever, and that the far sky will empty.",
+ "sees": {
+  "how_far": "for ever, if dark energy is constant",
+  "what_ends_it": "a limit out of sight: a push that weakens would move or remove the horizon"
+ },
+ "holds": "A universe that goes on speeding up.",
+ "breaks": "If dark energy fades away there is no such edge; if it grows, the edge closes in.",
+ "needs": [
+  "acceleration",
+  "light-horizon"
+ ],
+ "hands_on": [],
+ "why_no_check": "It speaks of signals that have not yet arrived and of the whole future; no measurement can settle it.",
+ "sources": [
+  {
+   "what": "horizons",
+   "source": "Rindler, Mon. Not. R. Astron. Soc. 116, 662 (1956)",
+   "url": ""
+  },
+  {
+   "what": "that dark energy may change",
+   "source": "DESI DR2",
+   "url": "https://arxiv.org/html/2503.14738v3"
+  }
+ ]
+},
+ {
+ "id": "time-stretch",
+ "name": "Far-off clocks run slow",
+ "title": "Cosmological time dilation",
+ "who": "Wilson 1939; Goldhaber and others 2001",
+ "forms": [
+  "scaling",
+  "symmetry"
+ ],
+ "grade": "law",
+ "why_grade": "1,500 far exploding stars take longer just as foretold: the power is 1.003 ± 0.011 where 1 is due. This also rules out the idea that light merely tires on the way.",
+ "tex": "\\Delta t_{obs} = (1 + z) \\Delta t_{em}",
+ "line": "Δt seen = (1 + z) Δt there",
+ "says": "What took a day long ago in a far galaxy takes longer to watch from here, by as much as space has grown.",
+ "symbols": [
+  [
+   "Δ",
+   "a span",
+   "1"
+  ],
+  [
+   "t_{obs}",
+   "time as we see it",
+   "s"
+  ],
+  [
+   "t_{em}",
+   "time as it passed there",
+   "s"
+  ],
+  [
+   "z",
+   "stretch of space since then, less one",
+   "1"
+  ]
+ ],
+ "starts": {
+  "after_bang_years": 380000.0
+ },
+ "still": true,
+ "foretells": "How slowly any distant flash will rise and fade, before it has been watched.",
+ "sees": {
+  "how_far": "for ever",
+  "what_ends_it": "nothing seen"
+ },
+ "holds": "Any signal crossing expanding space.",
+ "breaks": "It would fail if the reddening of far light had another cause than the growth of space.",
+ "needs": [
+  "friedmann",
+  "light-cone"
+ ],
+ "hands_on": [
+  "acceleration"
+ ],
+ "check": {
+  "question": "To what power of (1 + z) do distant supernovae last longer?",
+  "measured": 1.003,
+  "error": 0.011,
+  "unit": "power",
+  "basis": "study",
+  "fitted": false,
+  "source": "White and others 2024, Dark Energy Survey supernovae (arXiv:2406.05050)",
+  "url": "https://arxiv.org/abs/2406.05050",
+  "read": "2026-12-27",
+  "note": "1.003 ± 0.005 (statistics) ± 0.010 (systematics), added in quadrature. The law says exactly 1."
+ },
+ "sources": [
+  {
+   "what": "measurement",
+   "source": "White and others 2024",
+   "url": "https://arxiv.org/abs/2406.05050"
+  },
+  {
+   "what": "the idea",
+   "source": "Wilson, Astrophys. J. 90, 634 (1939)",
+   "url": ""
+  }
+ ]
+},
+ {
+ "id": "sky-dipole",
+ "name": "The sky should be a little lopsided",
+ "title": "The Ellis-Baldwin test of the same-everywhere rule",
+ "who": "Ellis and Baldwin 1984",
+ "forms": [
+  "symmetry"
+ ],
+ "grade": "model",
+ "why_grade": "A plain forecast that fails: radio sources are crowded ahead of us 3.7 times more than our motion allows, at 5.4 standard errors. It may be hidden faults in the surveys, or the universe may be less even than assumed.",
+ "tex": "D = \\left[2 + x (1 + \\alpha)\\right] \\frac{v}{c}",
+ "line": "D = [2 + x(1 + α)] v/c",
+ "says": "Because we move, distant galaxies should look slightly more crowded ahead; they look far more so.",
+ "symbols": [
+  [
+   "D",
+   "extra crowding ahead, as a share",
+   "1"
+  ],
+  [
+   "x",
+   "how steeply faint sources outnumber bright ones",
+   "1"
+  ],
+  [
+   "α",
+   "how steeply their radio brightness falls with pitch",
+   "1"
+  ],
+  [
+   "v",
+   "our speed against the oldest light",
+   "m/s"
+  ],
+  [
+   "c",
+   "speed of light",
+   "m/s"
+  ]
+ ],
+ "starts": {
+  "after_bang_years": 380000.0
+ },
+ "still": true,
+ "foretells": "From our speed, measured in the oldest light, the lopsidedness that any deep count of far sources must show.",
+ "sees": {
+  "how_far": "for any survey of far sources",
+  "what_ends_it": "not enough known: the cause of the excess is open"
+ },
+ "holds": "Far sources spread evenly, counted alike over the whole sky.",
+ "breaks": "Near sources, which cluster on their own; surveys whose sensitivity differs across the sky.",
+ "needs": [
+  "friedmann"
+ ],
+ "hands_on": [],
+ "check": {
+  "question": "By how much are radio sources more crowded ahead of us than on average, per 100?",
+  "measured": 1.6,
+  "error": 0.21,
+  "unit": "per 100",
+  "basis": "derived",
+  "fitted": false,
+  "source": "Böhme and others, Phys. Rev. Lett. 135, 201001 (2025) (arXiv:2509.16732)",
+  "url": "https://arxiv.org/html/2509.16732v1",
+  "read": "2026-12-27",
+  "note": "Derived here: the measured 3.67 ± 0.49 times the expected value, times the expected 0.435 per 100 for one of the surveys (NVSS). The function uses the values the paper measured for NVSS, x = 0.88 and α = 0.73. NVSS taken alone shows 1.54 ± 0.36; one other survey, VLASS, shows 0.55 and agrees with our motion."
+ },
+ "sources": [
+  {
+   "what": "the test",
+   "source": "Ellis and Baldwin, Mon. Not. R. Astron. Soc. 206, 377 (1984)",
+   "url": ""
+  },
+  {
+   "what": "newest radio measurement",
+   "source": "Böhme and others 2025",
+   "url": "https://arxiv.org/html/2509.16732v1"
+  }
+ ]
+}
+]}

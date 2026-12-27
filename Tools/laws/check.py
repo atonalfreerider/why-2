@@ -209,11 +209,14 @@ if __name__ == "__main__":
     for a in args:
         if a not in every:
             sys.exit(f"no era '{a}'. There are: {', '.join(every)}")
-    entries, results, problems = run(args or every, "--all" in sys.argv)
+    entries, results, problems = run(args or [e for e in every if e not in plan.WAITING], "--all" in sys.argv)
     n = sum(len(x) for x in entries.values())
     checked = [r for r in results.values() if "predicted" in r]
     print(f"\n{n} laws, {len(checked)} with a check, {sum(1 for r in checked if not r['fitted'])} of them on a number the law was not fitted to, "
           f"{sum(1 for r in results.values() if r.get('curve'))} with a picture")
+    for era, why in plan.WAITING.items():
+        if era not in args:
+            print(f"not in the book yet: {era} ({why})")
     if problems:
         print(f"\n{len(problems)} problems")
         for p in problems[:200]:

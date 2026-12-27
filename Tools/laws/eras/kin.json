@@ -1,0 +1,916 @@
+{
+ "era": "kin",
+ "left_out": {},
+ "laws": [
+  {
+   "id": "hamilton",
+   "name": "Help your own blood",
+   "title": "Hamilton's rule of kin selection",
+   "who": "Hamilton 1964",
+   "forms": [
+    "selection",
+    "game"
+   ],
+   "grade": "rule",
+   "why_grade": "In tests, helping goes to relatives and rises with b and falls with c. All three numbers have rarely been measured in the wild: in ten studies of true altruism the full rule came out right in five, and in three more in some settings only.",
+   "tex": "r b > c",
+   "line": "help spreads if r b > c",
+   "says": "A gene for helping spreads if the good done to a relative, weighted by kinship, is more than the cost.",
+   "symbols": [
+    [
+     "r",
+     "kinship: chance beyond the average of sharing the gene",
+     "none"
+    ],
+    [
+     "b",
+     "extra young of the one helped",
+     "young"
+    ],
+    [
+     "c",
+     "young the helper gives up",
+     "young"
+    ]
+   ],
+   "starts": {
+    "years_ago": 3500000000
+   },
+   "still": true,
+   "foretells": "Who will help whom, and when: more help among close kin, when it costs little and does much.",
+   "sees": {
+    "how_far": "one generation for who helps; many for what spreads",
+    "what_ends_it": "kin no longer live side by side, or the pay-off of helping changes"
+   },
+   "holds": "Animals, plants and microbes where relatives stay near or can be told apart.",
+   "breaks": "Some helping goes to strangers for a return, or by force. Where kin also compete for the same food, kinship may bring no help at all.",
+   "needs": [
+    "price-equation"
+   ],
+   "hands_on": [
+    "haplodiploid",
+    "parent-offspring"
+   ],
+   "check": {
+    "question": "Of ten studies of helping that costs young for life, in how many did the measured rb - c come out clearly above nought?",
+    "measured": 5,
+    "error": 0,
+    "unit": "studies",
+    "basis": "study",
+    "source": "Bourke 2014, Phil Trans R Soc B: 5 of 10 clearly, 3 more in some contexts",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3982664/",
+    "fitted": false,
+    "note": "Of the last two, one came out at nought and one below. A miss here may be a miss of measuring: b and c are very hard to get, and many studies count only one year.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "the tally of tests",
+     "source": "Bourke 2014, Phil Trans R Soc B 369, 20130362",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3982664/"
+    },
+    {
+     "what": "squirrels that adopt orphans",
+     "source": "Gorrell and others 2010, Nat Commun 1, 22",
+     "url": "https://doi.org/10.1038/ncomms1022"
+    },
+    {
+     "what": "turkeys that court for a brother",
+     "source": "Krakauer 2005, Nature 434, 69",
+     "url": "https://doi.org/10.1038/nature03325"
+    },
+    {
+     "what": "the rule",
+     "source": "Hamilton 1964, J Theor Biol 7, 1",
+     "url": "https://doi.org/10.1016/0022-5193(64)90038-4"
+    }
+   ]
+  },
+  {
+   "id": "haplodiploid",
+   "name": "Sisters closer than daughters",
+   "title": "The haplodiploidy hypothesis and three to one",
+   "who": "Hamilton 1964; Trivers and Hare 1976",
+   "forms": [
+    "selection",
+    "game"
+   ],
+   "grade": "rule",
+   "why_grade": "Workers do tilt the young toward females where their kinship says so, but by about two to one on average, not three. As a reason why workers exist at all, three quarters kinship is no longer thought enough.",
+   "tex": "\\frac{F}{M} = \\frac{3/4}{1/4} = 3",
+   "line": "females : males = 3 : 1",
+   "says": "In ants, bees and wasps a full sister shares 3/4 of a worker's genes by descent, a brother only 1/4.",
+   "symbols": [
+    [
+     "F",
+     "what the colony spends on young queens",
+     "dry weight"
+    ],
+    [
+     "M",
+     "what it spends on males",
+     "dry weight"
+    ]
+   ],
+   "starts": {
+    "years_ago": 280000000
+   },
+   "still": true,
+   "foretells": "That ant colonies spend more on new queens than on males, and less so where the queen mated with several males or there are several queens.",
+   "sees": {
+    "how_far": "one breeding season of a colony",
+    "what_ends_it": "the queen, not the workers, gets the last word, or food runs short"
+   },
+   "holds": "Ants, bees and wasps with one queen that mated once, and workers that raise the young.",
+   "breaks": "Queens can limit the female eggs, many queens or many fathers lower the kinship, and stingless and honey bees breed by swarms, which changes the count.",
+   "needs": [
+    "hamilton",
+    "sex-ratio"
+   ],
+   "hands_on": [],
+   "check": {
+    "question": "In ant species with one queen, how many units go into young queens for each unit into males?",
+    "measured": 1.82,
+    "error": 0,
+    "unit": "to one",
+    "basis": "study",
+    "source": "Boomsma 1989, American Naturalist: adjusted geometric mean 1.82 to 1, different from both 1 and 3",
+    "url": "https://doi.org/10.1086/284933",
+    "fitted": false,
+    "note": "Read in the abstract. Earlier counts had claimed 3 to 1; Boomsma corrected for how energy per gram differs between the sexes.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "the recount",
+     "source": "Boomsma 1989, Am Nat 133, 517",
+     "url": "https://doi.org/10.1086/284933"
+    },
+    {
+     "what": "the claim of 3 to 1",
+     "source": "Trivers and Hare 1976, Science 191, 249",
+     "url": "https://doi.org/10.1126/science.1108197"
+    }
+   ]
+  },
+  {
+   "id": "caste-pareto",
+   "name": "Shapes lie between the specialists",
+   "title": "Pareto optimality and archetypes",
+   "who": "Shoval, Alon and others 2012",
+   "forms": [
+    "least",
+    "network"
+   ],
+   "grade": "model",
+   "why_grade": "Bodies often do lie near lines and triangles between a few extremes. The statistics used to find such shapes give false hits often, and relatedness between species can make them; the tasks at the corners are not always shown.",
+   "tex": "v = \\sum_i w_i a_i, \\quad w_i \\ge 0, \\quad \\sum_i w_i = 1",
+   "line": "design = mix of the best design for each task",
+   "says": "If a body must do two or three jobs, the best bodies lie on a line or triangle between the specialists.",
+   "symbols": [
+    [
+     "v",
+     "traits of one design",
+     "several"
+    ],
+    [
+     "a_i",
+     "best design for task i alone",
+     "several"
+    ],
+    [
+     "w_i",
+     "how much task i matters",
+     "none"
+    ]
+   ],
+   "starts": {
+    "years_ago": 600000000
+   },
+   "still": true,
+   "foretells": "Which shapes will be found and which never, and that castes of an ant or forms after a mass death fill the same corners again.",
+   "sees": {
+    "how_far": "while the jobs stay the same",
+    "what_ends_it": "a new way of living adds a corner or removes one"
+   },
+   "holds": "Where a few tasks matter and each has one best design that falls off the same way in all directions.",
+   "breaks": "Many tasks, rugged fitness, or shared history give other shapes or none. Critics showed the usual test finds triangles in random trees far too often.",
+   "needs": [
+    "division-of-labour"
+   ],
+   "hands_on": [],
+   "check": {
+    "question": "How much do the triangles of ammonoid shell shapes before and after mass extinctions overlap?",
+    "measured": 0.763,
+    "error": 0,
+    "unit": "shared / joint",
+    "basis": "derived",
+    "source": "Tendler, Mayo and Alon 2015: overlaps 0.84, 0.74 and 0.71 between the triangles of three ages parted by two mass extinctions; mean taken here",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4404009/",
+    "fitted": false,
+    "note": "The authors test the overlap against chance (p < 0.0001). Ammonoids are one clade, chosen after the triangle was known.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "shells before and after mass death",
+     "source": "Tendler, Mayo and Alon 2015, BMC Syst Biol 9, 12",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4404009/"
+    },
+    {
+     "what": "the theory",
+     "source": "Shoval and others 2012, Science 336, 1157",
+     "url": "https://doi.org/10.1126/science.1217405"
+    },
+    {
+     "what": "how often the test is fooled",
+     "source": "Sun and Zhang 2021, Mol Biol Evol 38",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8042732/"
+    }
+   ]
+  },
+  {
+   "id": "size-number",
+   "name": "Many small or few large",
+   "title": "The size-number trade-off (Smith-Fretwell)",
+   "who": "Lack 1947; Smith and Fretwell 1974",
+   "forms": [
+    "limit",
+    "selection"
+   ],
+   "grade": "rule",
+   "why_grade": "The trade is real everywhere a mother has a fixed store. Across primates the number falls more slowly with size than one for one: either bigger young cost less than their weight says, or the store is not fixed.",
+   "tex": "N = \\frac{R}{m}, \\quad \\frac{d s}{d m} = \\frac{s(m)}{m}",
+   "line": "N = R / m, best m where s'(m) = s(m) / m",
+   "says": "A mother with a fixed store can make many small young or few large ones; one size gives the most survivors.",
+   "symbols": [
+    [
+     "N",
+     "number of young",
+     "young"
+    ],
+    [
+     "R",
+     "store given to young",
+     "g"
+    ],
+    [
+     "m",
+     "size of each",
+     "g"
+    ],
+    [
+     "s",
+     "chance that a young of size m survives",
+     "none"
+    ]
+   ],
+   "starts": {
+    "years_ago": 600000000
+   },
+   "still": true,
+   "foretells": "That eggs of fish in hard waters grow larger and fewer, and that a mother with more food makes more young, not bigger ones.",
+   "sees": {
+    "how_far": "a few generations",
+    "what_ends_it": "the mother tends the young, so her store is not fixed"
+   },
+   "holds": "Within a kind and across close kin, where care ends early and the store is fixed.",
+   "breaks": "Parents that feed their young, or gain skill with age, change the size and number together, and the two can then rise or fall as one.",
+   "needs": [
+    "pace-of-life"
+   ],
+   "hands_on": [
+    "parent-offspring",
+    "life-history-pace"
+   ],
+   "check": {
+    "question": "Across primates, with what power of size at weaning does the birth rate change, allowing for the mother's energy?",
+    "measured": -0.71,
+    "error": 0.1,
+    "unit": "power",
+    "basis": "study",
+    "source": "Walker and others 2008, Proc R Soc B: independent contrasts -0.71, 95 per cent range about 0.20 either side",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2596903/",
+    "fitted": false,
+    "note": "Without one outlying contrast the same data give -0.94, close to the rule.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "primates",
+     "source": "Walker and others 2008, Proc R Soc B 275, 889",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2596903/"
+    },
+    {
+     "what": "salmon eggs near the best size",
+     "source": "Einum and Fleming 2000, Nature 405, 565",
+     "url": "https://doi.org/10.1038/35014600"
+    },
+    {
+     "what": "the model",
+     "source": "Smith and Fretwell 1974, Am Nat 108, 499",
+     "url": "https://doi.org/10.1086/282929"
+    }
+   ]
+  },
+  {
+   "id": "parent-offspring",
+   "name": "The child wants more than is given",
+   "title": "Trivers's parent-offspring conflict",
+   "who": "Trivers 1974; Trivers and Hare 1976",
+   "forms": [
+    "game",
+    "selection"
+   ],
+   "grade": "model",
+   "why_grade": "Weaning quarrels and begging fit the idea, but how much each side gets is seldom measurable. The check here is one ant picked because the queen wins there; across ants the outcome lies between her wish and her daughters'.",
+   "tex": "B < C \\quad \\text{vs.} \\quad B < r C",
+   "line": "parent stops at C > B; young only at C > B / r",
+   "says": "A young one gains from taking more care than it pays the parent to give, so the two pull against each other.",
+   "symbols": [
+    [
+     "B",
+     "gain to this young",
+     "young"
+    ],
+    [
+     "C",
+     "loss to later young",
+     "young"
+    ],
+    [
+     "r",
+     "kinship of this young to the later ones",
+     "none"
+    ]
+   ],
+   "starts": {
+    "years_ago": 600000000
+   },
+   "still": true,
+   "foretells": "That weaning is a quarrel, that young beg more loudly where brothers are only half brothers, and that queen and workers clash over sons and daughters.",
+   "sees": {
+    "how_far": "one brood",
+    "what_ends_it": "whoever holds the food or lays the eggs takes the decision"
+   },
+   "holds": "Sexual kinds where parents feed young one after another.",
+   "breaks": "Where one side has full control there is no open fight, only its wish. Begging can be an honest sign of hunger that both sides gain from.",
+   "needs": [
+    "hamilton"
+   ],
+   "hands_on": [],
+   "check": {
+    "question": "In the ant Pheidole desertorum, how much goes into young queens for each unit into males?",
+    "measured": 1.01,
+    "error": 0,
+    "unit": "to one",
+    "basis": "study",
+    "source": "Helms 1999, Evolution: investment sex ratio 1.01 females to males, consistent with queen control",
+    "url": "https://doi.org/10.1111/j.1558-5646.1999.tb05411.x",
+    "fitted": false,
+    "note": "Read in the abstract. Workers there are nearly three times more closely related to the females. One species, chosen as a case of the parent winning, so it shows that this can happen and not how often.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "a case of the queen winning",
+     "source": "Helms 1999, Evolution 53, 1470",
+     "url": "https://doi.org/10.1111/j.1558-5646.1999.tb05411.x"
+    },
+    {
+     "what": "the theory",
+     "source": "Trivers 1974, American Zoologist 14, 249",
+     "url": "https://doi.org/10.1093/icb/14.1.249"
+    },
+    {
+     "what": "begging and kinship",
+     "source": "Briskie, Naugler and Leech 1994, Proc R Soc B 258, 73",
+     "url": "https://doi.org/10.1098/rspb.1994.0144"
+    }
+   ]
+  },
+  {
+   "id": "harem-skew",
+   "name": "The top male takes a large share",
+   "title": "Priority-of-access model of male reproductive skew",
+   "who": "Altmann 1962",
+   "forms": [
+    "game",
+    "limit"
+   ],
+   "grade": "rule",
+   "why_grade": "Rank matters as it says, and the top male's share falls when many females are ready at once. But he gets less than the model gives, since females choose, kin are avoided and others slip in.",
+   "tex": "p_{top} = \\langle \\frac{1}{n} \\rangle",
+   "line": "top male's share = average of 1/n",
+   "says": "If the top male can guard one fertile female at a time, his share of young is one over how many are ready.",
+   "symbols": [
+    [
+     "p_top",
+     "share of young fathered by the top male",
+     "none"
+    ],
+    [
+     "n",
+     "females fertile at the same time",
+     "females"
+    ]
+   ],
+   "starts": {
+    "years_ago": 500000000
+   },
+   "still": true,
+   "foretells": "How unevenly fatherhood will be shared in a troop, from how many females come into season together.",
+   "sees": {
+    "how_far": "one breeding season",
+    "what_ends_it": "a change of the top male, or females that hide their season"
+   },
+   "holds": "Groups where males fight for guard of females and fertile days can be told.",
+   "breaks": "Allies overturn single strength, females mate with several, and young males steal. In seals and deer one male can hold many females at once.",
+   "needs": [
+    "bateman",
+    "rank-order"
+   ],
+   "hands_on": [
+    "mate-reach"
+   ],
+   "check": {
+    "question": "What share of the young of Gombe chimpanzees did the top male father?",
+    "measured": 30.3,
+    "error": 0,
+    "unit": "per 100",
+    "basis": "study",
+    "source": "Wroblewski and others 2009, Animal Behaviour: alpha males sired 30.3 per cent",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2689943/",
+    "fitted": false,
+    "note": "The law's figure is worked from the paper's table of how many females were in season at each of 33 conceptions; the authors' own version gives 36.8.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "Gombe fathers",
+     "source": "Wroblewski and others 2009, Animal Behaviour 77, 873",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2689943/"
+    }
+   ]
+  },
+  {
+   "id": "hawk-dove",
+   "name": "Fighters and yielders",
+   "title": "The hawk-dove game and the evolutionarily stable strategy",
+   "who": "Maynard Smith and Price 1973",
+   "forms": [
+    "game",
+    "balance"
+   ],
+   "grade": "model",
+   "why_grade": "People playing the game for money settle close to the foretold share when they meet others at random in one group. In animals the prize and the wound are hardly ever measured in the same unit, so it is mostly untested.",
+   "tex": "p^{*} = \\frac{V}{C}",
+   "line": "share of hawks = V / C",
+   "says": "When a wound costs more than the prize is worth, a population settles with only a part that fights.",
+   "symbols": [
+    [
+     "p*",
+     "share that fights",
+     "none"
+    ],
+    [
+     "V",
+     "worth of the prize",
+     "young"
+    ],
+    [
+     "C",
+     "cost of a lost fight",
+     "young"
+    ]
+   ],
+   "starts": {
+    "years_ago": 600000000
+   },
+   "still": true,
+   "foretells": "Why most contests end in display, and that the deadlier the weapon, the rarer the real fight.",
+   "sees": {
+    "how_far": "as long as prize and danger stay the same",
+    "what_ends_it": "a way of judging the other's strength, or of owning a place, appears"
+   },
+   "holds": "Many random meetings between like fighters with two ways to act.",
+   "breaks": "Real fighters size each other up, respect who was there first, and fight harder when old. With two kinds of role the outcome moves away from V/C.",
+   "needs": [
+    "selection-step"
+   ],
+   "hands_on": [
+    "rank-order",
+    "reciprocity"
+   ],
+   "check": {
+    "question": "With a prize of 12 and a cost of 18, what share of players played hawk by the end of a period?",
+    "measured": 69.06,
+    "error": 0,
+    "unit": "per 100",
+    "basis": "study",
+    "source": "Oprea, Henwood and Friedman 2011, Journal of Economic Theory: 69.06 per cent hawk at 120 seconds",
+    "url": "https://leeps.ucsc.edu/files/2023/08/Manuscript7Aug11.pdf",
+    "fitted": false,
+    "note": "People at screens, one population treatment. In their two population treatment play moved toward one half, as theory for roles says.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "the laboratory test",
+     "source": "Oprea, Henwood and Friedman 2011, J Econ Theory 146, 2206",
+     "url": "https://leeps.ucsc.edu/files/2023/08/Manuscript7Aug11.pdf"
+    },
+    {
+     "what": "the game",
+     "source": "Maynard Smith and Price 1973, Nature 246, 15",
+     "url": "https://doi.org/10.1038/246015a0"
+    }
+   ]
+  },
+  {
+   "id": "rank-order",
+   "name": "Pecking orders run in a line",
+   "title": "Linear dominance hierarchies",
+   "who": "Schjelderup-Ebbe 1922; Landau 1951",
+   "forms": [
+    "network",
+    "chance"
+   ],
+   "grade": "rule",
+   "why_grade": "Small groups form a straight order far more often than coin tosses would. Why is another matter: the same fish put together again often ended in a different order, so fixed strength alone does not make it.",
+   "tex": "P_{chance} = \\frac{n!}{2^{n(n-1)/2}}",
+   "line": "A>B, B>C gives A>C; by coin only n!/2^(n(n-1)/2)",
+   "says": "Animals living together sort into an order in which each one gives way to all above it.",
+   "symbols": [
+    [
+     "P_chance",
+     "chance of a straight order if coins decided",
+     "none"
+    ],
+    [
+     "n",
+     "animals in the group",
+     "animals"
+    ]
+   ],
+   "starts": {
+    "years_ago": 500000000
+   },
+   "still": true,
+   "foretells": "That once two pairs are settled the third follows, and that a newcomer's place can be read from a few meetings.",
+   "sees": {
+    "how_far": "weeks to months in a settled group",
+    "what_ends_it": "new members, age, illness or allies"
+   },
+   "holds": "Small stable groups of hens, fish, deer, monkeys and children.",
+   "breaks": "Large groups are less straight, loops of three occur, and among monkeys kin and friends decide rank more than strength.",
+   "needs": [
+    "hawk-dove"
+   ],
+   "hands_on": [
+    "chain-of-command",
+    "harem-skew"
+   ],
+   "check": {
+    "question": "Of groups of four fish, what share formed a straight pecking order?",
+    "measured": 93.2,
+    "error": 0,
+    "unit": "per 100",
+    "basis": "derived",
+    "source": "Chase and others 2002, PNAS: straight orders in 90.9 and 95.5 per cent of 22 groups; mean taken here",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC122842/",
+    "fitted": false,
+    "note": "Coins would give 37.5. On meeting a second time only 27.3 per cent of groups had the same order. When the pairs met apart from the group, only 56.2 per cent of 16 sets of four were straight.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "fish met twice",
+     "source": "Chase and others 2002, PNAS 99, 5744",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC122842/"
+    },
+    {
+     "what": "172 groups compared",
+     "source": "Shizuka and McDonald 2015, J R Soc Interface 12",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4387537/"
+    }
+   ]
+  },
+  {
+   "id": "reciprocity",
+   "name": "I help you if you help me",
+   "title": "Direct reciprocity and the shadow of the future",
+   "who": "Trivers 1971; Axelrod and Hamilton 1981",
+   "forms": [
+    "game",
+    "information"
+   ],
+   "grade": "rule",
+   "why_grade": "Needed but not enough. Where another round is too unlikely, help nearly dies out after practice. Where faith could pay, many people still cheat, and among animals clear cases are few.",
+   "tex": "\\delta \\ge \\frac{T - R}{T - P}",
+   "line": "keep faith only if the next round is likely enough",
+   "says": "Helping a stranger pays only if you are likely enough to meet again and can answer cheating with cheating.",
+   "symbols": [
+    [
+     "δ",
+     "chance of another round",
+     "none"
+    ],
+    [
+     "T",
+     "gain from cheating a helper",
+     "points"
+    ],
+    [
+     "R",
+     "gain each when both help",
+     "points"
+    ],
+    [
+     "P",
+     "gain each when neither does",
+     "points"
+    ]
+   ],
+   "starts": {
+    "years_ago": 60000000
+   },
+   "still": true,
+   "foretells": "When trade and mutual help will hold and when they will break down: near the known end of a partnership, cheating rises.",
+   "sees": {
+    "how_far": "as long as partners expect to meet",
+    "what_ends_it": "one side learns the last meeting is coming"
+   },
+   "holds": "Pairs that meet again and can see what the other did, in people, and in some bats and fish.",
+   "breaks": "Mistakes set off chains of revenge; large groups hide cheaters; people help with no prospect of return.",
+   "needs": [
+    "hawk-dove"
+   ],
+   "hands_on": [
+    "reputation",
+    "food-sharing"
+   ],
+   "check": {
+    "question": "When keeping faith cannot pay (another round one time in two, pay 32 for helping), how many of 100 late first moves were cheating?",
+    "measured": 94.5,
+    "error": 0,
+    "unit": "per 100",
+    "basis": "study",
+    "source": "Dal Bo and Frechette, working paper 2007-7 (published 2011): 5.50 per cent cooperated in the first rounds of games that began within interactions 111 to 120",
+    "url": "https://economics.brown.edu/sites/g/files/dprerj726/files/papers/2007-7_paper.pdf",
+    "fitted": false,
+    "note": "Students for money. In the same study, where faith could pay (chance one half, pay 48) about 39 of 100 first moves over all games were help.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "repeated games in the laboratory",
+     "source": "Dal Bo and Frechette 2011, American Economic Review 101, 411",
+     "url": "https://economics.brown.edu/sites/g/files/dprerj726/files/papers/2007-7_paper.pdf"
+    },
+    {
+     "what": "the theory",
+     "source": "Axelrod and Hamilton 1981, Science 211, 1390",
+     "url": "https://doi.org/10.1126/science.7466396"
+    }
+   ]
+  },
+  {
+   "id": "safety-in-numbers",
+   "name": "Lost in the crowd",
+   "title": "The dilution effect and the selfish herd",
+   "who": "Hamilton 1971; Foster and Treherne 1981",
+   "forms": [
+    "chance",
+    "network"
+   ],
+   "grade": "rule",
+   "why_grade": "Risk per head often falls with group size, in a fish experiment close to one over the number. It fails where big groups draw many more hunters or one hunter can take many, as wasps did from a cricket band.",
+   "tex": "p_N = \\frac{p_1}{N}",
+   "line": "risk for each = risk alone / group size",
+   "says": "If a hunter takes only one, standing in a group of N cuts your chance of being it to one in N.",
+   "symbols": [
+    [
+     "p_N",
+     "risk for one member",
+     "none"
+    ],
+    [
+     "p_1",
+     "risk for a lone animal at the same attack",
+     "none"
+    ],
+    [
+     "N",
+     "group size",
+     "animals"
+    ]
+   ],
+   "starts": {
+    "years_ago": 500000000
+   },
+   "still": true,
+   "foretells": "That prey bunch up when a hunter is near and that those on the edge press inwards.",
+   "sees": {
+    "how_far": "while hunters cannot take more than a few",
+    "what_ends_it": "hunters that learn to seek out crowds or take many at once"
+   },
+   "holds": "Groups that are no easier to find than one animal, facing hunters that stop after a few.",
+   "breaks": "Crowds are easier to see, breed disease and draw hunters. In one band wasps took a quarter of the marked crickets in a day, about the loss of crickets left alone.",
+   "needs": [],
+   "hands_on": [
+    "social-brain"
+   ],
+   "check": {
+    "question": "Of 100 Mormon crickets that stayed in their marching band, how many were still alive after two days?",
+    "measured": 100,
+    "error": 0,
+    "unit": "per 100",
+    "basis": "reported",
+    "source": "US Agricultural Research Service on Sword, Lorch and Gwynne 2005: none of those staying with the band were eaten; 50 to 60 of 100 alone were killed",
+    "url": "https://www.ars.usda.gov/news-events/news/research-news/2005/for-some-insects-its-smart-to-run-with-the-crowd/",
+    "fitted": false,
+    "note": "An easy test, passed. A later study of another band found wasps taking about 25 per cent a day from within it (Srygley and Lorch), where the law fails.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "crickets alone and in the band",
+     "source": "US Agricultural Research Service news on Sword and others 2005, Nature 433, 703",
+     "url": "https://www.ars.usda.gov/news-events/news/research-news/2005/for-some-insects-its-smart-to-run-with-the-crowd/"
+    },
+    {
+     "what": "when the crowd fails",
+     "source": "Srygley and Lorch 2016, on wasps and a Mormon cricket band",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4892453/"
+    },
+    {
+     "what": "fish and perch: close to 1/N",
+     "source": "Morgan and Godin 1985, Ethology 70, 236",
+     "url": "https://doi.org/10.1111/j.1439-0310.1985.tb00515.x"
+    }
+   ]
+  },
+  {
+   "id": "social-brain",
+   "name": "A brain for about 150 friends",
+   "title": "Dunbar's number and the social brain hypothesis",
+   "who": "Dunbar 1992, 1993",
+   "forms": [
+    "scaling",
+    "information"
+   ],
+   "grade": "fell",
+   "why_grade": "Many studies find larger groups with more cortex across primates; some find none once diet and descent are allowed for. The single number for people does not stand: newer methods give anything from 16 to 109, with ranges from 2 to 520.",
+   "tex": "\\log N = 0.093 + 3.389 \\log C_R",
+   "line": "log N = 0.093 + 3.389 log(cortex ratio)",
+   "says": "The bigger the newest part of a primate brain against the rest, the bigger the groups it lives in.",
+   "symbols": [
+    [
+     "N",
+     "group size",
+     "animals"
+    ],
+    [
+     "C_R",
+     "neocortex volume over the rest of the brain",
+     "none"
+    ]
+   ],
+   "starts": {
+    "years_ago": 60000000
+   },
+   "still": true,
+   "foretells": "That a primate with more cortex keeps a larger group. From this line the human group was put at 148.",
+   "sees": {
+    "how_far": "a rough guide across species",
+    "what_ends_it": "people use writing, ranks and money, which carry what memory cannot"
+   },
+   "holds": "As a loose rising trend across monkeys and apes.",
+   "breaks": "Diet explains brain size at least as well in later studies, and the human figure is far outside the data the line was drawn through.",
+   "needs": [
+    "brain-allometry"
+   ],
+   "hands_on": [
+    "circles-of-friends",
+    "culture-size"
+   ],
+   "check": {
+    "question": "How many people does an American know, on average?",
+    "measured": 291,
+    "error": 0,
+    "unit": "people",
+    "basis": "study",
+    "source": "McCarty and others 2001, Human Organization: average personal network about 291",
+    "url": "https://doi.org/10.17730/humo.60.1.efx5t9gjtgmga73y",
+    "fitted": false,
+    "note": "This counts everyone known, not the stable ties Dunbar meant. Counted by Christmas cards (Hill and Dunbar 2003) the mean was 153.5, close to the line. What is counted decides the number, so the grade rests on the reanalysis of 2021 and not on this miss.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "people known",
+     "source": "McCarty and others 2001, Human Organization 60, 28",
+     "url": "https://doi.org/10.17730/humo.60.1.efx5t9gjtgmga73y"
+    },
+    {
+     "what": "the count that fits: Christmas cards, 153.5",
+     "source": "Hill and Dunbar 2003, Human Nature 14, 53",
+     "url": "https://doi.org/10.1007/s12110-003-1016-y"
+    },
+    {
+     "what": "the line and the 147.8",
+     "source": "Dunbar 1993, Behavioral and Brain Sciences 16, 681 (preprint)",
+     "url": "https://mnytud.arts.unideb.hu/tananyag/dunbar.htm"
+    },
+    {
+     "what": "the number taken apart",
+     "source": "Lindenfors, Wartel and Lind 2021, Biology Letters 17",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8103230/"
+    },
+    {
+     "what": "diet against group size",
+     "source": "DeCasien, Williams and Higham 2017, Nature Ecology and Evolution 1, 0112",
+     "url": "https://doi.org/10.1038/s41559-017-0112"
+    }
+   ]
+  },
+  {
+   "id": "life-history-pace",
+   "name": "Die late, grow up late",
+   "title": "Charnov's life-history invariants",
+   "who": "Charnov 1993",
+   "forms": [
+    "scaling",
+    "balance"
+   ],
+   "grade": "model",
+   "why_grade": "Within mammals, age at maturity and length of adult life rise together. Whether their ratio is a true constant is disputed: some of it can come from how the numbers are built, and it differs between great groups.",
+   "tex": "\\alpha M \\approx k",
+   "line": "years to grow up x death rate = a constant",
+   "says": "Animals that are likely to live long as adults take long to grow up, in about the same proportion.",
+   "symbols": [
+    [
+     "α",
+     "years from weaning to maturity (first birth less the pregnancy)",
+     "years"
+    ],
+    [
+     "M",
+     "adult death rate",
+     "1/year"
+    ],
+    [
+     "k",
+     "constant of the group",
+     "none"
+    ]
+   ],
+   "starts": {
+    "years_ago": 500000000
+   },
+   "still": true,
+   "foretells": "When a kind will start breeding from how fast its adults die, and that heavy killing of adults will make them mature younger.",
+   "sees": {
+    "how_far": "some generations",
+    "what_ends_it": "a new hunter or a safer home changes the death rate, and selection needs time to follow"
+   },
+   "holds": "Among close relatives, such as great apes, or one order of fish or lizards.",
+   "breaks": "The constant differs between mammals, birds, reptiles and fish. Nee and others showed that such ratios can look constant for plain statistical reasons.",
+   "needs": [
+    "pace-of-life",
+    "gompertz-ageing"
+   ],
+   "hands_on": [],
+   "check": {
+    "question": "How many years pass from weaning to maturity in forager women, whose adult life averages 32.9 years?",
+    "measured": 14.5,
+    "error": 0,
+    "unit": "years",
+    "basis": "study",
+    "source": "Hawkes and others 1998, PNAS, table 1: 14.5 years",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC18762/",
+    "fitted": false,
+    "note": "The constant (about 0.46) is taken from orang-utans, gorillas and chimpanzees in the same table; people were not used. Adult lifespan was worked out from the oldest people seen.",
+    "read": "2026-12-27"
+   },
+   "sources": [
+    {
+     "what": "apes and foragers",
+     "source": "Hawkes and others 1998, PNAS 95, 1336",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC18762/"
+    },
+    {
+     "what": "the doubt",
+     "source": "Nee and others 2005, Science 309, 1236",
+     "url": "https://doi.org/10.1126/science.1114488"
+    },
+    {
+     "what": "the answer to the doubt",
+     "source": "Savage and others 2006, Science 312, 198",
+     "url": "https://doi.org/10.1126/science.312.5771.198a"
+    }
+   ]
+  }
+ ]
+}

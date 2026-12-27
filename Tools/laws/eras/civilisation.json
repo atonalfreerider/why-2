@@ -1,0 +1,1279 @@
+{
+ "era": "civilisation",
+ "left_out": {},
+ "laws": [
+  {
+   "id": "farming-wave",
+   "name": "How fast farming spreads",
+   "title": "Wave of advance of early farmers",
+   "who": "Fisher and Skellam; Ammerman and Cavalli-Sforza 1971; Fort",
+   "forms": [
+    "spread",
+    "growth"
+   ],
+   "grade": "rule",
+   "why_grade": "Fed with births and moves counted among living farmers, it gives about 1.1 km a year, inside the range dated in Europe (0.6 to 1.3). In Africa it fits the eastern Bantu route and is too slow for the southern one and for herding.",
+   "tex": "v = 2 \\sqrt{a D}",
+   "line": "v = 2 √(a D)",
+   "says": "Farming crept outward about a kilometre a year, as farmers had children and the children settled further on.",
+   "symbols": [
+    [
+     "v",
+     "speed of the front",
+     "km a year"
+    ],
+    [
+     "a",
+     "growth of the farming people on empty land",
+     "a year"
+    ],
+    [
+     "D",
+     "how fast families wander (mean square distance divided by four generation times)",
+     "km² a year"
+    ]
+   ],
+   "starts": {
+    "years_ago": 11000
+   },
+   "still": false,
+   "foretells": "From the birth rate of farmers and how far children settle from their parents, roughly when farming reaches a place.",
+   "sees": {
+    "how_far": "thousands of years across a continent, to within some centuries at one place",
+    "what_ends_it": "a break: mountains, deserts, climate, neighbours who take up farming themselves, or the end of free land"
+   },
+   "holds": "Farming carried by people into thinly settled country.",
+   "breaks": "Where crops or herds pass mainly by learning: herding in southern Africa moved about 2.4 km a year.",
+   "needs": [
+    "diffusion-time",
+    "logistic-yeast"
+   ],
+   "hands_on": [
+    "malthus",
+    "people-make-ideas"
+   ],
+   "check": {
+    "question": "How fast did farming spread with Bantu speakers, as the mean of the southern and eastern routes?",
+    "measured": 1.41,
+    "error": 0.2,
+    "unit": "km a year",
+    "basis": "derived",
+    "fitted": false,
+    "source": "Isern and Fort 2019, PLOS ONE (64 dated sites)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6506142",
+    "read": "2026-12-27",
+    "note": "Mean of the midpoints of 1.50 to 2.27 (south) and 0.59 to 1.27 (east), 80% ranges; error worked out from them. The mean hides a split: the eastern route is met (0.7 errors off), the southern is not (2.6 errors too slow). The function computes Fort's form of the law, with the generation gap and the Majangir moves, not the short form shown. The authors put the rest of the southern speed down to learning."
+   },
+   "sources": [
+    {
+     "what": "the law and its test in Europe, 0.6 to 1.3 km a year",
+     "source": "Pinhasi, Fort and Ammerman 2005, PLOS Biology",
+     "url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.0030410"
+    },
+    {
+     "what": "the check, growth, generation time and moves",
+     "source": "Isern and Fort 2019, PLOS ONE",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6506142"
+    },
+    {
+     "what": "herding in southern Africa, where it is too slow",
+     "source": "Jerardino and others 2014, PLOS ONE",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4269434"
+    }
+   ]
+  },
+  {
+   "id": "malthus",
+   "name": "More mouths, less for each",
+   "title": "Malthusian trap",
+   "who": "Malthus 1798; Clark 2007",
+   "forms": [
+    "limit",
+    "balance"
+   ],
+   "grade": "model",
+   "why_grade": "After the plague England's wage rose as it says, but it doubled, where the loss of people alone gives half as much again. Italy followed it too; Spain's wages fell. After about 1800 people and incomes rose together.",
+   "tex": "\\frac{w_1}{w_0} = \\left( \\frac{N_0}{N_1} \\right)^{\\alpha}",
+   "line": "w₁/w₀ = (N₀/N₁)^α",
+   "says": "Where land is all there is, fewer people each earn more, and more people each earn less.",
+   "symbols": [
+    [
+     "w_0",
+     "real wage before",
+     "goods a day"
+    ],
+    [
+     "w_1",
+     "real wage after",
+     "goods a day"
+    ],
+    [
+     "N_0",
+     "people before",
+     "people"
+    ],
+    [
+     "N_1",
+     "people after",
+     "people"
+    ],
+    [
+     "\\alpha",
+     "share of income that does not go to work",
+     "share"
+    ]
+   ],
+   "starts": {
+    "years_ago": 11000
+   },
+   "still": false,
+   "foretells": "Which way wages move after a plague, a famine or a long rise in numbers on the same land.",
+   "sees": {
+    "how_far": "one or two centuries, as long as tools and fields stay much the same",
+    "what_ends_it": "new tools that come faster than new mouths, and people who choose to have fewer children"
+   },
+   "holds": "Farming societies before modern growth, over generations.",
+   "breaks": "Where wages are held by law or custom, where trade collapses with the people, and everywhere that output grows faster than numbers.",
+   "needs": [
+    "logistic-yeast"
+   ],
+   "hands_on": [
+    "people-make-ideas",
+    "inequality-frontier"
+   ],
+   "check": {
+    "question": "By how many times did England's real wage rise from the 1340s to the 1440s and 1450s, after the plague?",
+    "measured": 2.06,
+    "error": 0,
+    "unit": "times",
+    "basis": "derived",
+    "fitted": false,
+    "source": "Clark 2009, The macroeconomic aggregates for England, table 28 (wages)",
+    "url": "https://faculty.econ.ucdavis.edu/faculty/gclark/papers/Macroagg2009.pdf",
+    "read": "2026-12-27",
+    "note": "Wage 47.1 in the 1340s, 97.1 and 96.6 after. People 4.81 million in 1348 and 1.90 in 1450, counted from manors (Broadberry); share 0.451 (Clark, table 13). Clark's own count of people (4.39 to 2.28) would give 1.35, but he worked it out partly from wages, so it is no test. Land alone as the fixed share: 1.23."
+   },
+   "sources": [
+    {
+     "what": "the law",
+     "source": "Malthus, An Essay on the Principle of Population, 1798",
+     "url": ""
+    },
+    {
+     "what": "wages and shares of England",
+     "source": "Clark 2009",
+     "url": "https://faculty.econ.ucdavis.edu/faculty/gclark/papers/Macroagg2009.pdf"
+    },
+    {
+     "what": "what happened in England, Italy and Spain after 1348",
+     "source": "Jedwab, Johnson and Koyama 2022, Journal of Economic Literature (working copy)",
+     "url": "https://assets.aeaweb.org/asset-server/files/12804.pdf"
+    },
+    {
+     "what": "England's people, 1348 and 1450 (table 16)",
+     "source": "Broadberry and others 2010, British economic growth 1270-1870",
+     "url": "https://warwick.ac.uk/fac/soc/economics/research/centres/cage/manage/publications/21.2010_broadberry_complete.pdf"
+    },
+    {
+     "what": "that Clark's count of people before 1540 leans on wages",
+     "source": "Clark 2005, The long march of history (working paper of the article of 2007)",
+     "url": "https://repec.dss.ucdavis.edu/files/L71LS9GZM8M3dbFqAwNMpP9h/05-40.pdf"
+    }
+   ]
+  },
+  {
+   "id": "people-make-ideas",
+   "name": "More people, more new ideas",
+   "title": "Population and technological change",
+   "who": "Kuznets; Simon; Kremer 1993",
+   "forms": [
+    "growth"
+   ],
+   "grade": "model",
+   "why_grade": "Lands cut apart after the ice age stood in 1500 roughly in the order of their size, as it says. But the straight line drawn to 1990 gives 4.3% growth for 2024; it was about 1%. Kremer's longer model allows the turn but dates it only loosely.",
+   "tex": "\\frac{\\dot{N}}{N} = g N",
+   "line": "growth rate of people = g × number of people",
+   "says": "More people find more new things, so for ages a fuller world also grew faster.",
+   "symbols": [
+    [
+     "N",
+     "people in the world",
+     "billion"
+    ],
+    [
+     "\\dot{N}",
+     "change of that number",
+     "billion a year"
+    ],
+    [
+     "g",
+     "how much one more billion adds to the growth rate",
+     "% a year per billion"
+    ]
+   ],
+   "starts": {
+    "years_ago": 300000
+   },
+   "still": false,
+   "foretells": "That a larger joined-up land ends with more people on each square kilometre than a small cut-off one.",
+   "sees": {
+    "how_far": "thousands of years, until the 1960s",
+    "what_ends_it": "people who have fewer children as they grow richer"
+   },
+   "holds": "From the stone age to about 1960, for the world as a whole and for lands with no contact.",
+   "breaks": "Since the 1960s the growth rate has fallen while numbers rose. Small lands that trade or borrow need no crowd of their own.",
+   "needs": [
+    "malthus"
+   ],
+   "hands_on": [
+    "doomsday-growth",
+    "city-scaling",
+    "ideas-harder"
+   ],
+   "check": {
+    "question": "How fast did the world's population grow in 2024, by the line fitted to the data up to 1990?",
+    "measured": 0.96,
+    "error": 0,
+    "unit": "% a year",
+    "basis": "measured",
+    "fitted": false,
+    "source": "World Bank, population growth (annual %), world",
+    "url": "https://api.worldbank.org/v2/country/WLD/indicator/SP.POP.GROW?format=json&date=2024",
+    "read": "2026-12-27",
+    "note": "Line: -0.0023 + 0.524 x billions (table II, column 1), with 8.142 billion in 2024 from the same source. A true miss of the simple line."
+   },
+   "sources": [
+    {
+     "what": "the law, its fit, and the islands (table VII)",
+     "source": "Kremer 1993, Quarterly Journal of Economics 108",
+     "url": "https://gwern.net/doc/economics/1993-kremer.pdf"
+    },
+    {
+     "what": "growth in 2024",
+     "source": "World Bank",
+     "url": "https://api.worldbank.org/v2/country/WLD/indicator/SP.POP.GROW?format=json&date=2024"
+    },
+    {
+     "what": "people in 2024",
+     "source": "World Bank",
+     "url": "https://api.worldbank.org/v2/country/WLD/indicator/SP.POP.TOTL?format=json&date=2024:2025"
+    }
+   ]
+  },
+  {
+   "id": "doomsday-growth",
+   "name": "The day numbers were to be endless",
+   "title": "Hyperbolic growth of world population",
+   "who": "von Foerster, Mora and Amiot 1960",
+   "forms": [
+    "growth"
+   ],
+   "grade": "fell",
+   "why_grade": "It fitted two thousand years and stayed within about 14% of the count until 2000. Its end date, 13 November 2026, has passed; for mid 2025 it had said 131 billion, and 8 lived. Growth turned in the 1960s as families grew smaller.",
+   "tex": "N = \\frac{K}{(t_0 - t)^{k}}",
+   "line": "N = K / (t₀ − t)^k",
+   "says": "If each new person speeds the next, numbers become endless on a set day. They did not.",
+   "symbols": [
+    [
+     "N",
+     "people in the world",
+     "people"
+    ],
+    [
+     "K",
+     "a fitted size, 179 billion",
+     "people × year^k"
+    ],
+    [
+     "t_0",
+     "the year of the endless number, 2026.87",
+     "year"
+    ],
+    [
+     "t",
+     "the year",
+     "year"
+    ],
+    [
+     "k",
+     "a fitted power, 0.99",
+     ""
+    ]
+   ],
+   "starts": {
+    "years_ago": 2000
+   },
+   "still": false,
+   "foretells": "Nothing today. Written in 1960, it gave the number of people to within about 14% for forty years, and then ran away.",
+   "sees": {
+    "how_far": "about forty years past its data, to within about 14%",
+    "what_ends_it": "a limit out of sight: people who react, with later marriage, fewer children and birth control"
+   },
+   "holds": "World population from about the year 0 to the 1960s; the number, though no longer the pace, until about 2000.",
+   "breaks": "The pace of growth left it in the 1970s, the number after 2000. No real quantity can become endless.",
+   "needs": [
+    "people-make-ideas"
+   ],
+   "hands_on": [],
+   "check": {
+    "question": "How many people lived in the middle of 2025, by the formula of 1960?",
+    "measured": 8.22,
+    "error": 0,
+    "unit": "billion",
+    "basis": "measured",
+    "fitted": false,
+    "source": "World Bank, total population, world, 2025",
+    "url": "https://api.worldbank.org/v2/country/WLD/indicator/SP.POP.TOTL?format=json&date=2024:2025",
+    "read": "2026-12-27",
+    "note": "A true and total miss. For 1975 the formula gives 3.6 billion against 4.06 counted, for 2000 it gives 7.0 against 6.16: first a little low, then too high."
+   },
+   "sources": [
+    {
+     "what": "the formula and its constants",
+     "source": "von Foerster, Mora, Amiot 1960, Science 132, 1291",
+     "url": "https://www-ee.stanford.edu/~acfs/vonFoersterArticle.pdf"
+    },
+    {
+     "what": "people in 2025",
+     "source": "World Bank",
+     "url": "https://api.worldbank.org/v2/country/WLD/indicator/SP.POP.TOTL?format=json&date=2024:2025"
+    },
+    {
+     "what": "people from 1960 to 2025",
+     "source": "World Bank",
+     "url": "https://api.worldbank.org/v2/country/WLD/indicator/SP.POP.TOTL?format=json&date=1960:2025&per_page=100"
+    }
+   ]
+  },
+  {
+   "id": "city-scaling",
+   "name": "Twice the city, more than twice made",
+   "title": "Urban and settlement scaling",
+   "who": "Bettencourt and others 2007; Ortman and others 2015",
+   "forms": [
+    "scaling"
+   ],
+   "grade": "model",
+   "why_grade": "A power foretold from modern theory held for house floor in ancient Mexico (1.19 against 1.17). In England and Wales most measures grew just in step with size, wherever the city borders were drawn; for the rest the power swung with the borders.",
+   "tex": "Y = Y_0 N^{\\beta}",
+   "line": "Y = Y₀ N^β, β near 7/6 for output",
+   "says": "A town twice as large often makes more than twice as much, and needs less than twice the ground and pipe.",
+   "symbols": [
+    [
+     "Y",
+     "total of what is made or built",
+     "its own unit"
+    ],
+    [
+     "Y_0",
+     "the same for a town of one",
+     "its own unit"
+    ],
+    [
+     "N",
+     "people in the settlement",
+     "people"
+    ],
+    [
+     "\\beta",
+     "the power: about 7/6 for output, 5/6 for pipes and ground",
+     ""
+    ]
+   ],
+   "starts": {
+    "years_ago": 9000
+   },
+   "still": true,
+   "foretells": "How much a whole settlement makes or builds, and how much ground it takes, from its number of people.",
+   "sees": {
+    "how_far": "across sizes at one time; not a forecast for one town",
+    "what_ends_it": "not enough known: where a city ends, and what kind of town it is"
+   },
+   "holds": "Sets of settlements in one land and time, on average.",
+   "breaks": "For one town alone; where borders are drawn otherwise; for towns that live on one mine, port or court.",
+   "needs": [
+    "kleiber"
+   ],
+   "hands_on": [
+    "one-complexity"
+   ],
+   "check": {
+    "question": "With what power did the total floor of houses grow with people, in villages and towns of the old Basin of Mexico?",
+    "measured": 1.19,
+    "error": 0.055,
+    "unit": "power",
+    "basis": "study",
+    "fitted": false,
+    "source": "Ortman, Cabaniss, Sturm and Bettencourt 2015, Science Advances, table 2 (80 settlements)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4644079",
+    "read": "2026-12-27",
+    "note": "95% range 1.08 to 1.30. The foretold 7/6 comes from a theory made with modern cities in mind. Two of the testers also made the theory."
+   },
+   "sources": [
+    {
+     "what": "powers of modern cities: GDP 1.13 to 1.26, roads 0.83",
+     "source": "Bettencourt and others 2007, PNAS",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1852329/"
+    },
+    {
+     "what": "the check",
+     "source": "Ortman and others 2015, Science Advances",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4644079"
+    },
+    {
+     "what": "the objection from England and Wales",
+     "source": "Arcaute and others 2015, J. R. Soc. Interface",
+     "url": "https://arxiv.org/abs/1301.1674"
+    }
+   ]
+  },
+  {
+   "id": "city-ranks",
+   "name": "The second city is about half",
+   "title": "Zipf's law for cities",
+   "who": "Auerbach 1913; Zipf 1949; Gabaix 1999",
+   "forms": [
+    "scaling",
+    "chance"
+   ],
+   "grade": "rule",
+   "why_grade": "Across 73 countries the power averages 1.11, not 1: sizes are more even than it says, in Europe still more so (1.23). Tested country by country, 1 is rejected in 53 of 73. Counted by whole built-up areas it falls below 1. A rough pattern.",
+   "tex": "P_r = \\frac{P_1}{r^{1/\\alpha}}",
+   "line": "P(rank r) = P(largest) / r^(1/α), α near 1",
+   "says": "In many countries the second city is about half the largest and the tenth about a tenth, but only roughly.",
+   "symbols": [
+    [
+     "P_r",
+     "people in the city of rank r",
+     "people"
+    ],
+    [
+     "P_1",
+     "people in the largest city",
+     "people"
+    ],
+    [
+     "r",
+     "rank, 1 for the largest",
+     ""
+    ],
+    [
+     "\\alpha",
+     "the Pareto power; Zipf's rule says 1",
+     ""
+    ]
+   ],
+   "starts": {
+    "years_ago": 5000
+   },
+   "still": true,
+   "foretells": "About how large the city of a given rank is, once the largest is known.",
+   "sees": {
+    "how_far": "decades: the pattern stays while single cities move in it",
+    "what_ends_it": "borders redrawn, and capitals that dwarf all the rest"
+   },
+   "holds": "The upper tail of the cities of a large country.",
+   "breaks": "Small towns, small countries, and lands with one giant capital.",
+   "needs": [
+    "compounding-luck"
+   ],
+   "hands_on": [],
+   "check": {
+    "question": "What is the mean power of city sizes over 73 countries?",
+    "measured": 1.111,
+    "error": 0.024,
+    "unit": "power",
+    "basis": "study",
+    "fitted": false,
+    "source": "Soo 2005, Zipf's law for cities: a cross country investigation, table 3",
+    "url": "https://researchonline.lse.ac.uk/id/eprint/19947/1/Zipf%27s_Law_for_Cities_A_Cross_Country_Investigation.pdf",
+    "read": "2026-12-27",
+    "note": "Mean of the least squares estimates, standard deviation 0.204 over 73 countries, so standard error 0.024. A second method gives 1.17. A true miss."
+   },
+   "sources": [
+    {
+     "what": "the law",
+     "source": "Zipf, Human Behavior and the Principle of Least Effort, 1949",
+     "url": ""
+    },
+    {
+     "what": "the check",
+     "source": "Soo 2005, Regional Science and Urban Economics 35",
+     "url": "https://researchonline.lse.ac.uk/id/eprint/19947/1/Zipf%27s_Law_for_Cities_A_Cross_Country_Investigation.pdf"
+    }
+   ]
+  },
+  {
+   "id": "chain-of-command",
+   "name": "Ranks grow slowly with heads",
+   "title": "Hierarchy depth and span of control",
+   "who": "Simon 1957; Hamilton and others 2007",
+   "forms": [
+    "network",
+    "scaling"
+   ],
+   "grade": "model",
+   "why_grade": "A ratio of 3.8 taken from hunters and gatherers gives 8.7 levels for an army of 100,000, where a US table names 9. But the ratio is not fixed: firms and offices choose wider or narrower spans.",
+   "tex": "L = \\frac{\\ln N}{\\ln s}",
+   "line": "L = ln N / ln s",
+   "says": "Ten times as many people need only a couple of ranks more between the bottom and the top.",
+   "symbols": [
+    [
+     "L",
+     "levels above one person",
+     "levels"
+    ],
+    [
+     "N",
+     "people in the whole",
+     "people"
+    ],
+    [
+     "s",
+     "how many units each level gathers into one",
+     "units"
+    ]
+   ],
+   "starts": {
+    "years_ago": 5500
+   },
+   "still": true,
+   "foretells": "About how many levels a body of people will have, from its size.",
+   "sees": {
+    "how_far": "as long as the way of organising stays",
+    "what_ends_it": "a break: new tools for passing orders let spans widen and layers go"
+   },
+   "holds": "Armies, offices and nested groups where each boss has a few reports.",
+   "breaks": "Flat networks, markets and teams without a boss; bodies whose spans are very uneven.",
+   "needs": [
+    "circles-of-friends"
+   ],
+   "hands_on": [
+    "one-complexity"
+   ],
+   "check": {
+    "question": "How many levels of unit does a US field army of 100,000 have above the single soldier?",
+    "measured": 9,
+    "error": 0,
+    "unit": "levels",
+    "basis": "reported",
+    "fitted": false,
+    "source": "US Department of Veterans Affairs, table of US Army unit sizes in the late 20th century",
+    "url": "https://mirecc.va.gov/docs/visn6/8_US_Military_Unit_Size.pdf",
+    "read": "2026-12-27",
+    "note": "Squad, platoon, company, battalion, regiment, brigade, division, corps, army. Without the regiment, which the army has largely folded into brigades, it is 8. The close hit is partly luck: a squad gathers ten, higher units two to four."
+   },
+   "sources": [
+    {
+     "what": "the law in firms",
+     "source": "Simon 1957, The compensation of executives, Sociometry 20",
+     "url": ""
+    },
+    {
+     "what": "the ratio 3.77 between nested groups",
+     "source": "Hamilton and others 2007, Proc. R. Soc. B 274",
+     "url": "https://www.unm.edu/%7Erobwal/complex.pdf"
+    },
+    {
+     "what": "unit sizes",
+     "source": "US Department of Veterans Affairs",
+     "url": "https://mirecc.va.gov/docs/visn6/8_US_Military_Unit_Size.pdf"
+    }
+   ]
+  },
+  {
+   "id": "empire-lifetime",
+   "name": "How long empires last",
+   "title": "Exponential lifetimes of empires",
+   "who": "Taagepera 1978; Arbesman 2011",
+   "forms": [
+    "chance"
+   ],
+   "grade": "model",
+   "why_grade": "A later list of 168 empires has the same shape but a mean of 298 years, not 220. A study of 324 states finds the risk rising over the first two centuries, so age does matter.",
+   "tex": "P(T > t) = e^{-t/\\tau}",
+   "line": "chance of lasting more than t years = e^(−t/τ)",
+   "says": "Empires last a few centuries on average, and how long any one has left is very hard to tell.",
+   "symbols": [
+    [
+     "T",
+     "lifetime of an empire",
+     "years"
+    ],
+    [
+     "t",
+     "a span of time",
+     "years"
+    ],
+    [
+     "\\tau",
+     "mean lifetime",
+     "years"
+    ],
+    [
+     "e",
+     "the number 2.718",
+     ""
+    ],
+    [
+     "P",
+     "chance",
+     ""
+    ]
+   ],
+   "starts": {
+    "years_ago": 4500
+   },
+   "still": true,
+   "foretells": "What share of a set of empires is still standing after so many years, not which one falls.",
+   "sees": {
+    "how_far": "centuries for the whole set; nothing for one state",
+    "what_ends_it": "not enough known: wars, rulers and harvests decide the single case"
+   },
+   "holds": "Large past empires as a set, with dates as historians give them.",
+   "breaks": "Young states, where risk rises with age; modern states; and any one case. When an empire begins and ends is often a matter of choice.",
+   "needs": [],
+   "hands_on": [
+    "empire-cycles"
+   ],
+   "check": {
+    "question": "How long does an empire last on average, in a list four times as long as the one the 220 years came from?",
+    "measured": 298,
+    "error": 24,
+    "unit": "years",
+    "basis": "study",
+    "fitted": false,
+    "source": "Ciliberti 2025, Cliodynamics (168 empires from Gokmen and others 2020)",
+    "url": "https://escholarship.org/content/qt8p0176zr/qt8p0176zr.pdf",
+    "read": "2026-12-27",
+    "note": "Standard deviation 310 years over 168, so standard error 24; median 210. The 220 years rest on 41 empires and have an error of about 34 themselves, so the two are about 1.9 joint errors apart. The lists very likely share many empires. The number misses; the shape holds in that list."
+   },
+   "sources": [
+    {
+     "what": "the law and the 220 years",
+     "source": "Arbesman 2011, Historical Methods 44",
+     "url": "https://www.gwern.net/doc/history/2011-arbesman.pdf"
+    },
+    {
+     "what": "the check",
+     "source": "Ciliberti 2025, Cliodynamics",
+     "url": "https://escholarship.org/content/qt8p0176zr/qt8p0176zr.pdf"
+    },
+    {
+     "what": "risk that rises with age",
+     "source": "Scheffer and others 2023, PNAS",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10691336/"
+    }
+   ]
+  },
+  {
+   "id": "empire-cycles",
+   "name": "Calm and turmoil come in waves",
+   "title": "Structural-demographic cycles",
+   "who": "Goldstone 1991; Turchin and Nefedov 2009; Turchin 2012",
+   "forms": [
+    "chase"
+   ],
+   "grade": "model",
+   "why_grade": "Turchin foresaw a burst of US violence about 2020, and by one count of attacks and plots it came, though few died. Threats against Congress stood higher in 2025. One hit on a 50-year beat drawn from three peaks is thin proof.",
+   "tex": "\\Psi = M \\cdot E \\cdot S",
+   "line": "Ψ = M × E × S (need, elite crowding, weak state)",
+   "says": "When pay falls, too many chase the top posts and the state is weak, years of turmoil tend to follow.",
+   "symbols": [
+    [
+     "\\Psi",
+     "political stress",
+     "index"
+    ],
+    [
+     "M",
+     "need and readiness of the many",
+     "index"
+    ],
+    [
+     "E",
+     "crowding and rivalry among elites",
+     "index"
+    ],
+    [
+     "S",
+     "weakness of the state",
+     "index"
+    ]
+   ],
+   "starts": {
+    "years_ago": 5000
+   },
+   "still": true,
+   "foretells": "That unrest is likelier in coming years where these three rise together, not the day, the place or the deed.",
+   "sees": {
+    "how_far": "about ten years",
+    "what_ends_it": "people who react to the warning, reforms, wars and other shocks from outside"
+   },
+   "holds": "Large farming states of the past, and as a trial the United States and western Europe today.",
+   "breaks": "No threshold says when stress turns into violence. Most tests were made by those who built the model.",
+   "needs": [
+    "malthus",
+    "lotka-volterra"
+   ],
+   "hands_on": [],
+   "check": {
+    "question": "How many years after the American violence peak of about 1970 did the next one come?",
+    "measured": 50,
+    "error": 0,
+    "unit": "years",
+    "basis": "reported",
+    "fitted": false,
+    "source": "CSIS testimony to the US Senate, August 2021: attacks and plots in 2020 the most since at least 1994",
+    "url": "https://www.hsgac.senate.gov/imo/media/doc/Testimony-Jones-2021-08-03.pdf",
+    "read": "2026-12-27",
+    "note": "The number tested is the beat of the forecast, not the stress index, and 'about 2020' was never sharper than some years. The count starts in 1994, so it cannot show the whole gap. It had 110 attacks and plots in 2020 with 5 dead, against 35 dead in 2019; a later report has 73 for 2021."
+   },
+   "sources": [
+    {
+     "what": "the 50-year beat from peaks of 1870, 1920 and 1970",
+     "source": "Turchin 2012, Journal of Peace Research 49 (abstract)",
+     "url": "https://peterturchin.com/publications/dynamics-of-political-instability-in-the-united-states-1780-2010/"
+    },
+    {
+     "what": "that the beat was due about 2020, and what the authors say came true",
+     "source": "Turchin and Korotayev 2020, PLOS ONE",
+     "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0237458"
+    },
+    {
+     "what": "the count of 2020",
+     "source": "Jones, CSIS, testimony of 3 August 2021",
+     "url": "https://www.hsgac.senate.gov/imo/media/doc/Testimony-Jones-2021-08-03.pdf"
+    },
+    {
+     "what": "the count of 2021",
+     "source": "Jones, CSIS, testimony of 17 February 2022",
+     "url": "https://docs.house.gov/meetings/JU/JU08/20220217/114425/HHRG-117-JU08-Wstate-JonesS-20220217.pdf"
+    },
+    {
+     "what": "the count that disagrees: 8,613 cases in 2020, 14,938 in 2025",
+     "source": "US Capitol Police, threat assessment cases",
+     "url": "https://www.uscp.gov/media-center/press-releases/uscp-threat-assessment-cases-2025"
+    }
+   ]
+  },
+  {
+   "id": "lanchester",
+   "name": "Numbers in a fight",
+   "title": "Lanchester's square law",
+   "who": "Lanchester 1916; Osipov 1915",
+   "forms": [
+    "chase"
+   ],
+   "grade": "model",
+   "why_grade": "With its numbers fitted it traced the American losses on Iwo Jima in 1945. Elsewhere it did badly: fire ants fought in step with their numbers, not the square, and neither the Battle of Britain nor land battles from 1618 to 1905 followed it.",
+   "tex": "\\dot{x} = -r y, \\quad \\dot{y} = -b x",
+   "line": "dx/dt = −r y, dy/dt = −b x",
+   "says": "If every fighter could reach every foe, an army twice as large would be four times as strong.",
+   "symbols": [
+    [
+     "x",
+     "fighters on one side",
+     "fighters"
+    ],
+    [
+     "y",
+     "fighters on the other",
+     "fighters"
+    ],
+    [
+     "r",
+     "foes felled by one y each unit of time",
+     "per unit of time"
+    ],
+    [
+     "b",
+     "foes felled by one x each unit of time",
+     "per unit of time"
+    ],
+    [
+     "\\dot{x}",
+     "change of x",
+     "fighters per unit of time"
+    ],
+    [
+     "\\dot{y}",
+     "change of y",
+     "fighters per unit of time"
+    ]
+   ],
+   "starts": {
+    "years_ago": 5000
+   },
+   "still": false,
+   "foretells": "Who is left after a fight in the open where all can aim at all; in real fights it has not been reliable.",
+   "sees": {
+    "how_far": "one battle",
+    "what_ends_it": "too little of its picture is true: ground, cover, morale, supplies and surprise"
+   },
+   "holds": "An ideal fight with aimed fire and no cover, and games and models built that way.",
+   "breaks": "Duels and narrow places, where only the front fights; large battles made of many small ones; air battles; the ant battles tested.",
+   "needs": [],
+   "hands_on": [],
+   "check": {
+    "question": "With what power of their number did the fighting strength of fire ants grow?",
+    "measured": 1.04,
+    "error": 0.08,
+    "unit": "power",
+    "basis": "derived",
+    "fitted": false,
+    "source": "Plowes and Adams 2005, Proc. R. Soc. B 272",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1559866/",
+    "read": "2026-12-27",
+    "note": "Plain mean of nine estimates from 0.71 to 1.35; error from their spread. The square law says 2, the law of duels 1."
+   },
+   "sources": [
+    {
+     "what": "the law",
+     "source": "Lanchester, Aircraft in Warfare, 1916",
+     "url": ""
+    },
+    {
+     "what": "the check",
+     "source": "Plowes and Adams 2005",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1559866/"
+    },
+    {
+     "what": "meat ants and complex ground",
+     "source": "Lymbery, Webber and Didham 2023, PNAS",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10500280/"
+    },
+    {
+     "what": "air battle of 1940",
+     "source": "Johnson and MacKay 2011, Naval Research Logistics 58 (abstract)",
+     "url": "https://econpapers.repec.org/RePEc:wly:navres:v:58:y:2011:i:3:p:210-222"
+    },
+    {
+     "what": "Iwo Jima, where it fitted",
+     "source": "Engel 1954, Operations Research 2 (abstract)",
+     "url": "https://econpapers.repec.org/RePEc:inm:oropre:v:2:y:1954:i:2:p:163-171"
+    },
+    {
+     "what": "land battles of 1618 to 1905 (Willard) and of 1943 to 1944",
+     "source": "The Dupuy Institute, The Lanchester equations and historical warfare",
+     "url": "https://dupuyinstitute.org/2018/05/02/the-lanchester-equations-and-historical-warfare"
+    }
+   ]
+  },
+  {
+   "id": "war-sizes",
+   "name": "Huge wars are rare, never ruled out",
+   "title": "Richardson's law of war sizes",
+   "who": "Richardson 1948 and 1960; Clauset 2018",
+   "forms": [
+    "chance",
+    "scaling"
+   ],
+   "grade": "rule",
+   "why_grade": "The power found for wars since 1823 (1.53) is close to the one in another list reaching back 2,000 years (1.67). It says how often sizes come, not when. Old death counts are rough and the lists overlap.",
+   "tex": "P(X \\ge x) \\propto x^{1 - \\alpha}",
+   "line": "share of wars with at least x dead ∝ x^(1−α), α ≈ 1.5",
+   "says": "A war ten times as deadly is only some three to five times as rare, so even the largest sizes can come.",
+   "symbols": [
+    [
+     "X",
+     "battle deaths of a war",
+     "people"
+    ],
+    [
+     "x",
+     "a number of deaths",
+     "people"
+    ],
+    [
+     "\\alpha",
+     "the power, about 1.5",
+     ""
+    ],
+    [
+     "P",
+     "share or chance",
+     ""
+    ]
+   ],
+   "starts": {
+    "years_ago": 5000
+   },
+   "still": true,
+   "foretells": "How many of the next hundred wars will pass a given size, and the chance of a very large one in a long span.",
+   "sees": {
+    "how_far": "a century or more for the odds; nothing for the next war",
+    "what_ends_it": "not enough known at the start, and perhaps a change in how wars begin that the data cannot yet show"
+   },
+   "holds": "Wars between states above a few thousand battle deaths.",
+   "breaks": "Small fights, which are counted badly; sizes near all of humanity; and any claim about which war or when.",
+   "needs": [],
+   "hands_on": [
+    "war-onset"
+   ],
+   "check": {
+    "question": "What power do the sizes of 565 conflicts from the year 1 to 2015 follow?",
+    "measured": 1.667,
+    "error": 0.055,
+    "unit": "power",
+    "basis": "derived",
+    "fitted": false,
+    "source": "Cirillo and Taleb 2016, Physica A, table III (shape 1.4985, error 0.1233)",
+    "url": "https://arxiv.org/pdf/1505.04722",
+    "read": "2026-12-27",
+    "note": "Power = 1 + 1/shape. Their deaths include civilians and their list overlaps the wars of 1823 to 2003. Clauset's own error is 0.07; with both errors the two powers are 1.5 joint errors apart."
+   },
+   "sources": [
+    {
+     "what": "the power 1.53 and the odds of a war like 1939 to 1945",
+     "source": "Clauset 2018, Science Advances",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5834001"
+    },
+    {
+     "what": "the check",
+     "source": "Cirillo and Taleb 2016",
+     "url": "https://arxiv.org/pdf/1505.04722"
+    }
+   ]
+  },
+  {
+   "id": "arms-race",
+   "name": "Two sides arm against each other",
+   "title": "Richardson's arms race equations",
+   "who": "Richardson 1919 and 1960",
+   "forms": [
+    "chase",
+    "balance"
+   ],
+   "grade": "model",
+   "why_grade": "It tells well how fear can feed fear. As a forecast for India and Pakistan it failed: fitted to 1995-2015 it gives India half of what was spent in 2025, and other fitting years give wildly other numbers.",
+   "tex": "\\dot{x} = k y - a x + g, \\quad \\dot{y} = l x - b y + h",
+   "line": "dx/dt = k y − a x + g, and the same for y",
+   "says": "Each side arms because the other does, and the cost of its own arms holds it back.",
+   "symbols": [
+    [
+     "x",
+     "arms spending of one side",
+     "money a year"
+    ],
+    [
+     "y",
+     "arms spending of the other",
+     "money a year"
+    ],
+    [
+     "k",
+     "how hard the first answers the second",
+     "a year"
+    ],
+    [
+     "l",
+     "how hard the second answers the first",
+     "a year"
+    ],
+    [
+     "a",
+     "drag of cost on the first",
+     "a year"
+    ],
+    [
+     "b",
+     "drag of cost on the second",
+     "a year"
+    ],
+    [
+     "g",
+     "grudge of the first",
+     "money a year²"
+    ],
+    [
+     "h",
+     "grudge of the second",
+     "money a year²"
+    ],
+    [
+     "\\dot{x}",
+     "change of x",
+     "money a year²"
+    ],
+    [
+     "\\dot{y}",
+     "change of y",
+     "money a year²"
+    ]
+   ],
+   "starts": {
+    "years_ago": 5000
+   },
+   "still": true,
+   "foretells": "Whether two sides that only answer each other settle down or spiral, if their habits stay.",
+   "sees": {
+    "how_far": "a few years at best",
+    "what_ends_it": "people who react: new governments, new friends and foes, treaties, crises"
+   },
+   "holds": "A tense pair that watches mostly each other, for as long as their habits stay.",
+   "breaks": "Where either side watches a third power, pays from a fast or slow economy, or changes course. The weights do not stay fixed.",
+   "needs": [],
+   "hands_on": [
+    "war-onset"
+   ],
+   "check": {
+    "question": "From India's and Pakistan's spending up to 2015, what does India spend on arms in 2025?",
+    "measured": 92.1,
+    "error": 0,
+    "unit": "billion US$",
+    "basis": "measured",
+    "fitted": false,
+    "source": "World Bank indicator MS.MIL.XPND.CD (SIPRI), India and Pakistan",
+    "url": "https://api.worldbank.org/v2/country/IND;PAK/indicator/MS.MIL.XPND.CD?format=json&date=1995:2025&per_page=100",
+    "read": "2026-12-27",
+    "note": "Fitted for this book on 1995-2015, run ten years on. The fit itself speaks against the story: Pakistan's weight on India came out below nought, and India's own arms do not hold it back. Fitted to 1995-2010 it gives 766, to 1995-2012 it gives 118. India's growth of 1995-2015 simply carried on gives 118 too. Current dollars, so prices and exchange rates are in the figures."
+   },
+   "sources": [
+    {
+     "what": "the law",
+     "source": "Richardson, Arms and Insecurity, 1960",
+     "url": ""
+    },
+    {
+     "what": "that the weights seldom stay fixed",
+     "source": "Dunne and Smith 2007, Handbook of Defense Economics, ch. 28 (abstract)",
+     "url": "https://econpapers.repec.org/bookchap/eeehdechp/2-28.htm"
+    },
+    {
+     "what": "spending",
+     "source": "World Bank (SIPRI)",
+     "url": "https://api.worldbank.org/v2/country/IND;PAK/indicator/MS.MIL.XPND.CD?format=json&date=1995:2025&per_page=100"
+    }
+   ]
+  },
+  {
+   "id": "moral-equilibrium",
+   "name": "When keeping one's word pays",
+   "title": "Cooperation in repeated games",
+   "who": "Trivers 1971; Friedman 1971; Dal Bó and Fréchette 2011",
+   "forms": [
+    "game"
+   ],
+   "grade": "rule",
+   "why_grade": "Where it says keeping one's word cannot pay, all but 5.5 of 100 players stop with practice. Above the line it only says it can pay: in some such games cooperation still died, and risk matters as well.",
+   "tex": "\\delta \\ge \\delta^{*} = \\frac{T - R}{T - P}",
+   "line": "meet again with chance δ ≥ (T − R)/(T − P)",
+   "says": "Keeping one's word can pay only when the two are likely enough to meet again.",
+   "symbols": [
+    [
+     "\\delta",
+     "chance of meeting again",
+     ""
+    ],
+    [
+     "\\delta^{*}",
+     "the least chance that will do",
+     ""
+    ],
+    [
+     "T",
+     "gain from cheating one who trusts",
+     "points"
+    ],
+    [
+     "R",
+     "gain when both keep their word",
+     "points"
+    ],
+    [
+     "P",
+     "gain when both cheat",
+     "points"
+    ]
+   ],
+   "starts": {
+    "years_ago": 300000
+   },
+   "still": true,
+   "foretells": "That cooperation between two people who seek their own gain fades where they are too unlikely to meet again.",
+   "sees": {
+    "how_far": "a relationship, as long as its stakes and chance of going on stay",
+    "what_ends_it": "people who react: they may still not trust, however much it would pay"
+   },
+   "holds": "Two parties who can see what the other did and answer it.",
+   "breaks": "Where people care for each other or their name, they cooperate below the line; where signals are noisy or many share a good, the line moves.",
+   "needs": [
+    "nash",
+    "reciprocity"
+   ],
+   "hands_on": [
+    "punishment",
+    "agent-bargain"
+   ],
+   "check": {
+    "question": "Where it can never pay, how many of 100 players still begin by cooperating after long practice?",
+    "measured": 5.5,
+    "error": 0,
+    "unit": "of 100 first moves",
+    "basis": "study",
+    "fitted": false,
+    "source": "Dal Bó and Fréchette, The evolution of cooperation in infinitely repeated games, working paper 2007, table 6",
+    "url": "https://economics.brown.edu/sites/g/files/dprerj726/files/papers/2007-7_paper.pdf",
+    "read": "2026-12-27",
+    "note": "Cheat 50, both keep 32, both cheat 25, chance of going on 1/2, below the needed 0.72. The law says 0; interactions 111 to 120 gave 5.5, down from 29 at the start. From the 71st on it moved between 4.7 and 8.3."
+   },
+   "sources": [
+    {
+     "what": "the threshold",
+     "source": "Friedman 1971, Review of Economic Studies 38",
+     "url": ""
+    },
+    {
+     "what": "the check",
+     "source": "Dal Bó and Fréchette, working paper (published 2011, American Economic Review 101)",
+     "url": "https://economics.brown.edu/sites/g/files/dprerj726/files/papers/2007-7_paper.pdf"
+    },
+    {
+     "what": "seen again in another lab",
+     "source": "Ghidoni and Suetens, The effect of sequentiality on cooperation in repeated games",
+     "url": "http://www.aeaweb.org/content/file?id=14033"
+    }
+   ]
+  },
+  {
+   "id": "inequality-frontier",
+   "name": "How unequal a poor land can be",
+   "title": "Inequality possibility frontier",
+   "who": "Milanovic, Lindert and Williamson 2011",
+   "forms": [
+    "limit"
+   ],
+   "grade": "rule",
+   "why_grade": "The ceiling is arithmetic. That old rulers took about three quarters of it gives 43 for the Aztecs, who were found at 50, or 89% of the ceiling. Some old tables even lie above it, a sign of rough incomes.",
+   "tex": "G^{*} = \\frac{\\alpha - 1}{\\alpha}",
+   "line": "largest Gini = (α − 1)/α, α = mean income / need",
+   "says": "A poor land cannot stay very unequal, for what people need to live cannot be taken from them for long.",
+   "symbols": [
+    [
+     "G^{*}",
+     "largest Gini the land can bear",
+     "0 to 1"
+    ],
+    [
+     "\\alpha",
+     "mean income divided by what one needs to live",
+     ""
+    ]
+   ],
+   "starts": {
+    "years_ago": 10000
+   },
+   "still": true,
+   "foretells": "The most unequal a land of a given income can be while its people stay alive.",
+   "sees": {
+    "how_far": "for as long as mean income is known",
+    "what_ends_it": "not enough known: incomes of old societies are estimates"
+   },
+   "holds": "Any society; it bites only where the mean is close to bare need.",
+   "breaks": "Rich lands, where the ceiling is near 100 and says little; and shorter spells where people are pushed below what they need.",
+   "needs": [
+    "malthus"
+   ],
+   "hands_on": [
+    "wealth-tail"
+   ],
+   "check": {
+    "question": "What was the Gini of incomes in the Aztec empire, if it took the usual share of what old societies could take?",
+    "measured": 50.4,
+    "error": 0,
+    "unit": "Gini, 0 to 100",
+    "basis": "study",
+    "fitted": false,
+    "source": "Alfani and Carballo 2023, Nature Human Behaviour",
+    "url": "https://gwern.net/doc/economics/2023-alfani.pdf",
+    "read": "2026-12-27",
+    "note": "Mean income 690 and need 300 (1990 dollars); usual share 0.768. With incomes 10% lower the authors get 45.4. A miss: the Aztecs took more than usual."
+   },
+   "sources": [
+    {
+     "what": "the law and the average share 76.8%",
+     "source": "Milanovic, Lindert, Williamson 2011, Economic Journal 121",
+     "url": "https://stonecenter.gc.cuny.edu/files/2011/03/Milanovic-pre-industrial-inequality-2011.pdf"
+    },
+    {
+     "what": "the check",
+     "source": "Alfani and Carballo 2023",
+     "url": "https://gwern.net/doc/economics/2023-alfani.pdf"
+    }
+   ]
+  },
+  {
+   "id": "one-complexity",
+   "name": "Societies grow on many sides at once",
+   "title": "A single dimension of social complexity",
+   "who": "Murdock and Provost 1973; Turchin and others 2018",
+   "forms": [
+    "scaling",
+    "information"
+   ],
+   "grade": "model",
+   "why_grade": "Others cleaned the same records and filled the gaps anew, and got 68% where the first study had 77%. One number still holds most of it, but they also found a second that counts (13%). The records overlap and their coding is disputed.",
+   "tex": "\\frac{\\lambda_1}{\\sum_i \\lambda_i} \\approx 0.77",
+   "line": "one combined number holds about 3/4 of the differences",
+   "says": "Size, ranks, officials, money and writing tend to rise together, so one number says much about a society.",
+   "symbols": [
+    [
+     "\\lambda_1",
+     "spread held by the first combined number",
+     ""
+    ],
+    [
+     "\\lambda_i",
+     "spread held by the i-th combined number",
+     ""
+    ],
+    [
+     "i",
+     "counts the combined numbers",
+     ""
+    ]
+   ],
+   "starts": {
+    "years_ago": 10000
+   },
+   "still": true,
+   "foretells": "From a few traits of a past society, roughly how far along its other traits will be.",
+   "sees": {
+    "how_far": "a reading across societies, not a forecast in time",
+    "what_ends_it": "not enough known: the past is coded from thin and uneven records"
+   },
+   "holds": "Sets of past societies, compared on average.",
+   "breaks": "Single cases such as nomad empires with vast reach and little writing; it does not say what causes what.",
+   "needs": [
+    "chain-of-command",
+    "city-scaling"
+   ],
+   "hands_on": [],
+   "check": {
+    "question": "What share of the differences does the first combined number hold, when others rework the same records?",
+    "measured": 68,
+    "error": 0,
+    "unit": "% of variance",
+    "basis": "study",
+    "fitted": false,
+    "source": "Miranda and Freeman 2020, PLOS ONE (Shiny Seshat, their reworked copy of the databank)",
+    "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0232609",
+    "read": "2026-12-27",
+    "note": "Against 77.2 in Turchin and others. Other authors and another way of filling gaps, but the same databank and the same method, so only half independent."
+   },
+   "sources": [
+    {
+     "what": "the law and 77.2%",
+     "source": "Turchin and others 2018, PNAS",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5777031"
+    },
+    {
+     "what": "the check",
+     "source": "Miranda and Freeman 2020, PLOS ONE",
+     "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0232609"
+    }
+   ]
+  }
+ ]
+}

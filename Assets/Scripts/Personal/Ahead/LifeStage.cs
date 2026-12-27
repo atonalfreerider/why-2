@@ -52,6 +52,8 @@ namespace Why.Personal
         {
             LifeDesk.Set(PersonalPresets.PictureOf(preset), !begun);
             CameraRig rig = GraphRoot.Instance.Rig;
+            // round the one head a drag turns the eye; the earlier drawing is moved about as it always was
+            rig.Turns = LifeDesk.Picture == LifePicture.Before ? (Vector2?)null : new Vector2(-4, 60);
             if (LifeDesk.Now != null)
             {
                 CameraPose pose = LifeDesk.Now.Pose((float)Screen.width / Mathf.Max(1, Screen.height));

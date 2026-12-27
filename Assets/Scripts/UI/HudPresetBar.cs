@@ -72,8 +72,10 @@ namespace Why.UI
             foreach (ViewPreset preset in ViewPresets.All)
             {
                 ViewPreset p = preset;
+                // the pictures of "Your life" have their four words at the foot; this bar is the earlier drawing's own
+                if (personal && Personal.PersonalPresets.PictureOf(p) != Personal.LifePicture.Before) continue;
                 string key = HudKit.KeyName(p.Key);
-                string caption = personal ? Personal.PersonalPresets.ShortTitle(p) : Economy.HillPresets.ShortTitle(p);
+                string caption = personal ? p.Id == "before" ? "Overview" : Personal.PersonalPresets.ShortTitle(p) : Economy.HillPresets.ShortTitle(p);
                 string text = key != null ? "<color=#" + keyColor + ">" + key + "</color>  " + caption : caption;
 
                 Button button = HudKit.Button(Rect, "Preset " + p.Id, text, FontSize, () => onClick(p));

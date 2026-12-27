@@ -1,0 +1,415 @@
+using System;
+using System.Globalization;
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
+using Why.Frontier;
+using Why.UI;
+
+namespace Why.Personal
+{
+    /// <summary>
+    /// What stands round the pictures of "Your life": the way back to the clock, the picture's heading and sentence, the line of time where it
+    /// has one, and the four words at the foot, one for each picture and one for the earlier drawing, which keeps its own old interface and only
+    /// these four words. Words of a picture list: <c>date=0..10</c> (held at once), <c>card=1</c>.
+    /// </summary>
+    [GraphScenes(GraphScene.Personal)]
+    public sealed class LifeFrame : GraphModule
+    {
+        /// <summary>On an upright screen: where the sheet of a card stands above the foot.</summary>
+        public const float SheetFoot = 128;
+
+        /// <summary>Upright, the list of the ways begins this far above the foot of a canvas this high.</summary>
+        public static float ListTop(Vector2 canvas) => canvas.y * 0.34f;
+
+        static readonly string[] Names = { "Ways ahead", "Narrow places", "How you came here", "Earlier drawing" };
+
+        const float Foot = 36;
+
+        public override int Order => 80;
+
+        GraphRoot root;
+        Canvas canvas;
+        readonly FrontierWord[] words = new FrontierWord[4];
+        RectTransform underline, line, lived, knob, grab;
+        Image[] ticks;
+        TextMeshProUGUI[] dateWords;
+        FrontierWord back;
+        TextMeshProUGUI heading, sentence, small, sample, nothing, how;
+        CanvasGroup above, timeGroup;
+        bool loaded, dragging;
+        int layout = -1, written = -1, seenCamera = -1;
+        LifePicture shown = (LifePicture)(-1);
+        float from, to, lineY, knobAt = -1, underlineX, underlineWide;
+        readonly float[] taken = new float[32];
+        string[] dates;
+
+        public override void Init(GraphRoot graphRoot)
+        {
+            root = graphRoot;
+            canvas = UiFactory.CreateCanvas("Life frame", 39, transform);
+        }
+
+        public override void OnLoaded(GraphRoot graphRoot)
+        {
+            loaded = true;
+            Transform t = canvas.transform;
+            RectTransform upper = UiFactory.Rect(t, "Picture").Fill();
+            above = upper.gameObject.AddComponent<CanvasGroup>();
+
+            back = new FrontierWord(upper, "Back", "‹  Back to the clock", 15, FrontierUi.Quiet, () => GraphRoot.OpenScene(GraphScene.Why));
+            back.Reach = 6;
+            heading = FrontierUi.Bare(HudKit.Line(upper, "Heading", "", 30, Color.white));
+            sentence = FrontierUi.Bare(UiFactory.Text(upper, "Sentence", "", 16, FrontierUi.Plain));
+            small = FrontierUi.Bare(UiFactory.Text(upper, "Small", "", FrontierUi.Small, LifeBits.Steel));
+            nothing = LifeBits.Words(upper, "Nothing", 20, Color.white, TextAlignmentOptions.Center);
+            nothing.textWrappingMode = TextWrappingModes.Normal;
+            how = LifeBits.Words(upper, "How", FrontierUi.Small, LifeBits.Steel, TextAlignmentOptions.Center);
+            how.textWrappingMode = TextWrappingModes.Normal;
+            nothing.text = "Nothing is worked out yet for this file.";
+            how.text = "Tools/personal/README.md says how.";
+            sample = LifeBits.Words(upper, "Sample", FrontierUi.Small, LifeBits.Steel, TextAlignmentOptions.BottomRight);
+            sample.text = LifeDesk.Past != null && LifeDesk.Past.IsSample ? LifeDesk.Past.Identity.DisplayName.Replace(" (Sample)", "") + " does not exist." : "";
+
+            // the line of time: what is to come, loose; a small mark for every date
+            RectTransform time = UiFactory.Rect(upper, "Time").Fill();
+            timeGroup = time.gameObject.AddComponent<CanvasGroup>();
+            line = Bar(time, "Line", new Color(0.55f, 0.66f, 0.9f, 0.40f));
+            lived = Bar(time, "Passed", new Color(0.55f, 0.72f, 1f, 0.95f));
+            grab = UiFactory.Rect(time, "Grab");
+            grab.anchorMin = grab.anchorMax = Vector2.zero;
+            var hit = grab.gameObject.AddComponent<Image>();
+            hit.color = Color.clear;
+            var drag = grab.gameObject.AddComponent<FrontierDrag>();
+            drag.Moved = Dragged;
+            drag.Ended = Dropped;
+            FrontierUi.Clickable(grab.gameObject);
+            ticks = new Image[16];
+            dateWords = new TextMeshProUGUI[16];
+            for (int i = 0; i < ticks.Length; i++)
+            {
+                ticks[i] = FrontierUi.Picture(time, "Tick", FrontierMark.Disc, new Color(0.7f, 0.8f, 1f, 0.9f), 6);
+                ticks[i].rectTransform.anchorMin = ticks[i].rectTransform.anchorMax = Vector2.zero;
+                dateWords[i] = LifeBits.Words(time, "Date", FrontierUi.Small, LifeBits.Steel, TextAlignmentOptions.Top);
+            }
+
+            Image k = FrontierUi.Picture(time, "Knob", FrontierMark.Disc, Color.white, 16);
+            knob = k.rectTransform;
+            knob.anchorMin = knob.anchorMax = Vector2.zero;
+
+            for (int i = 0; i < words.Length; i++)
+            {
+                var which = (LifePicture)i;
+                words[i] = new FrontierWord(t, Names[i], Names[i], 18, FrontierUi.Quiet, () => LifeDesk.Open(which));
+                words[i].Reach = 8;
+            }
+
+            underline = Bar(t, "Chosen", Color.white);
+
+            FrontierShots.Setting("date", word =>
+            {
+                ILifeView view = LifeDesk.Now;
+                if (view?.Dates == null || !float.TryParse(word, NumberStyles.Float, CultureInfo.InvariantCulture, out float d)) return;
+                view.Hold(d);
+                (view as WayLayer)?.Jump();
+            });
+            // for a picture of what is seen while nothing is worked out for an own file
+            FrontierShots.Setting("ahead", word =>
+            {
+                if (word != "none") return;
+                LifeDesk.Ahead = null;
+                shown = (LifePicture)(-1);
+            });
+            FrontierShots.Setting("card", word =>
+            {
+                if (!(LifeDesk.Now is ILifeCard c)) return;
+                if (word == "1") c.OpenCard();
+                else c.CloseCard();
+            });
+        }
+
+        static RectTransform Bar(Transform parent, string name, Color color)
+        {
+            RectTransform r = UiFactory.Rect(parent, name);
+            var image = r.gameObject.AddComponent<Image>();
+            image.color = color;
+            image.raycastTarget = false;
+            r.anchorMin = r.anchorMax = Vector2.zero;
+            r.pivot = new Vector2(0, 0.5f);
+            return r;
+        }
+
+        // ------------------------------------------------------------------ keys and the line of time
+
+        void Update()
+        {
+            if (!loaded || root.TourActive) return;
+            Keyboard kb = Keyboard.current;
+            if (kb == null || HudKit.TypingInField()) return;
+            LifePicture picture = LifeDesk.Picture;
+            if (picture == LifePicture.Before) return;
+            ILifeView view = LifeDesk.Now;
+            if (view == null) return;
+            int last = (view.Dates?.Length ?? 0) - 1;
+            if (last > 0 && kb.rightArrowKey.wasPressedThisFrame) view.Hold(Mathf.Min(last, Mathf.Floor(view.At + 1.001f)));
+            if (last > 0 && kb.leftArrowKey.wasPressedThisFrame) view.Hold(Mathf.Max(0, Mathf.Ceil(view.At - 1.001f)));
+            // with the help open the same key only closes that
+            if (!kb.escapeKey.wasPressedThisFrame || Hud.HelpOpen) return;
+            if ((view as ILifeCard)?.CloseCard() == true) return;
+            view.Let();
+            root.Rig.FlyTo(view.Pose((float)Screen.width / Mathf.Max(1, Screen.height)), 1.2f);
+        }
+
+        void Dragged(Vector2 screen, Camera cam)
+        {
+            ILifeView view = LifeDesk.Now;
+            if (view?.Dates == null || to <= from) return;
+            dragging = true;
+            float x = screen.x / Mathf.Max(1e-4f, canvas.scaleFactor);
+            view.Hold(Mathf.Clamp01((x - from) / (to - from)) * (view.Dates.Length - 1));
+        }
+
+        void Dropped()
+        {
+            dragging = false;
+            ILifeView view = LifeDesk.Now;
+            // let go of, it rests on the nearest date
+            if (view?.Dates != null) view.Hold(Mathf.Round(Under(view)));
+        }
+
+        float Under(ILifeView view)
+        {
+            float x = (PointerInput.Available ? PointerInput.Position.x : 0) / Mathf.Max(1e-4f, canvas.scaleFactor);
+            return Mathf.Clamp01((x - from) / Mathf.Max(1, to - from)) * (view.Dates.Length - 1);
+        }
+
+        // ------------------------------------------------------------------ what stands there
+
+        void LateUpdate()
+        {
+            if (!loaded) return;
+            bool hidden = root.TourActive;
+            if (canvas.enabled == hidden) canvas.enabled = !hidden;
+            if (hidden) return;
+            float dt = GraphTime.Delta;
+            LifePicture picture = LifeDesk.Picture;
+            ILifeView view = LifeDesk.Now;
+            bool mine = picture != LifePicture.Before;
+            bool ready = view != null && view.Ready;
+            string[] now = ready ? view.Dates : null;
+            Vector2 size = ((RectTransform)canvas.transform).rect.size;
+            if (picture != shown || layout != ScreenLayout.Version || now != dates || size.x != laidOutWide)
+            {
+                bool first = shown < 0 || layout != ScreenLayout.Version;
+                shown = picture;
+                layout = ScreenLayout.Version;
+                dates = now;
+                Lay(size, view, mine, ready);
+                if (first) underline.anchoredPosition = new Vector2(underlineX, underline.anchoredPosition.y);
+            }
+
+            back.Tick(dt);
+            for (int i = 0; i < words.Length; i++) words[i].Tick(dt);
+            // the line under the chosen word glides to it
+            Vector2 at = underline.anchoredPosition;
+            if (Mathf.Abs(at.x - underlineX) > 0.1f || Mathf.Abs(underline.sizeDelta.x - underlineWide) > 0.1f)
+            {
+                float t = 1 - Mathf.Exp(-12 * dt);
+                underline.anchoredPosition = new Vector2(Mathf.Lerp(at.x, underlineX, t), at.y);
+                underline.sizeDelta = new Vector2(Mathf.Lerp(underline.sizeDelta.x, underlineWide, t), 2);
+            }
+
+            if (!mine || dates == null) return;
+            // under a picture whose own places it takes, the line waits until the camera has arrived
+            float seen = Mathf.MoveTowards(timeGroup.alpha, root.Rig.Flying && view is ILifeLine ? 0 : 1, dt * 5);
+            if (seen != timeGroup.alpha) timeGroup.alpha = seen;
+            Line(view, size);
+        }
+
+        float laidOutWide;
+
+        void Lay(Vector2 size, ILifeView view, bool mine, bool ready)
+        {
+            laidOutWide = size.x;
+            bool upright = ScreenLayout.IsPortrait;
+            HudKit.SafeInsets(UiFactory.CanvasScale, out float bottom, out float top);
+            float foot = bottom + (upright ? 26 : Foot);
+
+            // the four words, in one row; on an upright screen two rows where one is too narrow
+            float margin = upright ? HudKit.PortraitMargin : HudKit.Margin, gap = upright ? 18 : 34;
+            int font = upright ? 15 : mine ? 18 : 15;
+            float total = -gap;
+            for (int i = 0; i < words.Length; i++)
+            {
+                words[i].Text.fontSize = font;
+                words[i].Rest = i == (int)LifeDesk.Picture ? Color.white : FrontierUi.Quiet;
+                words[i].Text.color = words[i].Rest;
+                total += words[i].Fit() + gap;
+            }
+
+            bool two = total > size.x - 2 * margin;
+            float wordsY = mine ? foot : bottom + (upright ? 14 : 8);
+            for (int i = 0; i < words.Length;)
+            {
+                int end = two && i < 2 ? 2 : words.Length;
+                float wide = -gap;
+                for (int j = i; j < end; j++) wide += words[j].Fit() + gap;
+                float x = (size.x - wide) * 0.5f, y = wordsY + (two && i < 2 ? 28 : 0);
+                for (; i < end; i++)
+                {
+                    words[i].Rect.anchorMin = words[i].Rect.anchorMax = Vector2.zero;
+                    words[i].Rect.pivot = Vector2.zero;
+                    float w = words[i].Fit();
+                    words[i].Rect.anchoredPosition = new Vector2(Mathf.Round(x - 6), Mathf.Round(y - 13));
+                    if (i == (int)LifeDesk.Picture)
+                    {
+                        underlineX = x;
+                        underlineWide = w;
+                        underline.anchoredPosition = new Vector2(underline.anchoredPosition.x, y - 13);
+                        if (underline.sizeDelta.x <= 0) underline.sizeDelta = new Vector2(w, 2);
+                    }
+
+                    x += w + gap;
+                }
+            }
+
+            above.alpha = mine ? 1 : 0;
+            above.blocksRaycasts = above.interactable = mine;
+            if (!mine) return;
+
+            float head = top + (upright ? 14 : 18);
+            back.Rect.anchorMin = back.Rect.anchorMax = new Vector2(0, 1);
+            back.Rect.pivot = new Vector2(0, 1);
+            float wideBack = back.Fit();
+            back.Rect.anchoredPosition = new Vector2(margin - 6, -head + 4);
+            float y0 = head + 30;
+            heading.fontSize = upright ? 24 : 30;
+            heading.text = view?.Heading ?? "";
+            Vector2 h = HudKit.Measure(heading, heading.text);
+            HudKit.PlaceTopLeft(heading.rectTransform, margin, y0, h);
+            y0 += h.y + 4;
+            float room = upright ? size.x - 2 * margin : 430;
+            sentence.text = view?.Sentence ?? "";
+            sentence.fontSize = upright ? 14 : 16;
+            Vector2 s = sentence.text.Length > 0 ? HudKit.Measure(sentence, sentence.text, room) : Vector2.zero;
+            HudKit.PlaceTopLeft(sentence.rectTransform, margin, y0, s);
+            y0 += s.y + 6;
+            small.text = view?.Small ?? "";
+            HudKit.PlaceTopLeft(small.rectTransform, margin, y0, small.text.Length > 0 ? HudKit.Measure(small, small.text, room) : Vector2.zero);
+
+            // where nothing is worked out: one sentence in place of the roads
+            bool bare = !ready && LifeDesk.Ahead == null && (LifeDesk.Picture == LifePicture.Ways || LifeDesk.Picture == LifePicture.Narrow);
+            nothing.enabled = how.enabled = bare;
+            float centre = upright ? size.x * 0.5f : size.x * 0.64f, width = upright ? size.x - 40 : 560;
+            float ny = upright ? size.y * 0.42f : size.y * 0.52f;
+            float high = HudKit.Measure(nothing, nothing.text, width).y;
+            LifeBits.Put(nothing, new Vector2(0.5f, 0), new Vector2(centre, ny), new Vector2(width, high));
+            LifeBits.Put(how, new Vector2(0.5f, 1), new Vector2(centre, ny - 8), new Vector2(width, 40));
+
+            Vector2 sm = HudKit.Measure(sample, sample.text);
+            sample.alignment = upright ? TextAlignmentOptions.BottomRight : TextAlignmentOptions.BottomLeft;
+            if (upright) LifeBits.Put(sample, new Vector2(1, 1), new Vector2(size.x - margin, size.y - head + 2), sm);
+            else LifeBits.Put(sample, new Vector2(0, 0), new Vector2(margin, wordsY - 10), sm);
+
+            bool timed = dates != null;
+            line.gameObject.SetActive(timed);
+            lived.gameObject.SetActive(timed);
+            knob.gameObject.SetActive(timed);
+            grab.gameObject.SetActive(timed);
+            for (int i = 0; i < ticks.Length; i++)
+            {
+                bool on = timed && i < dates.Length;
+                ticks[i].enabled = on;
+                dateWords[i].enabled = on;
+            }
+
+            lineY = wordsY + (upright ? two ? 82 : 58 : 66);
+            from = to = -1;
+            knobAt = -1;
+            written = -1;
+            seenCamera = -1;
+        }
+
+        /// <summary>The line of time: under the picture's own dates where it says where they stand.</summary>
+        void Line(ILifeView view, Vector2 size)
+        {
+            int n = Mathf.Min(dates.Length, ticks.Length);
+            float a = size.x * 0.28f, b = size.x * 0.72f;
+            bool upright = ScreenLayout.IsPortrait;
+            if (upright)
+            {
+                a = 34;
+                b = size.x - 34;
+            }
+            else if (view is ILifeLine own)
+            {
+                float scale = Mathf.Max(1e-4f, canvas.scaleFactor);
+                float x0 = own.DateX(root.Rig.Cam, 0) / scale, x1 = own.DateX(root.Rig.Cam, n - 1) / scale;
+                if (x1 - x0 > size.x * 0.25f)
+                {
+                    a = Mathf.Max(x0, HudKit.Margin + 200);
+                    b = Mathf.Min(x1, size.x - HudKit.Margin - 40);
+                }
+            }
+
+            float at = view.At;
+            bool laid = Mathf.Abs(a - from) < 0.5f && Mathf.Abs(b - to) < 0.5f;
+            if (laid && Mathf.Abs(at - knobAt) < 0.001f) return;
+            if (!laid)
+            {
+                from = a;
+                to = b;
+                line.anchoredPosition = new Vector2(a, lineY);
+                line.sizeDelta = new Vector2(b - a, 2);
+                grab.pivot = new Vector2(0, 0.5f);
+                grab.anchoredPosition = new Vector2(a - 14, lineY - 4);
+                grab.sizeDelta = new Vector2(b - a + 28, 36);
+                // ends first, then every second, then the rest: whatever finds room is written
+                int count = 0;
+                for (int i = 0; i < n; i++)
+                {
+                    ticks[i].rectTransform.anchoredPosition = new Vector2(Mathf.Lerp(a, b, (float)i / (n - 1)), lineY);
+                    dateWords[i].text = dates[i];
+                    dateWords[i].enabled = false;
+                }
+
+                for (int pass = 0; pass < 3; pass++)
+                {
+                    for (int i = 0; i < n; i++)
+                    {
+                        bool mine = pass == 0 ? i == 0 || i == n - 1 : pass == 1 ? i % 2 == 0 : true;
+                        if (!mine || dateWords[i].enabled) continue;
+                        float x = Mathf.Lerp(a, b, (float)i / (n - 1));
+                        Vector2 box = HudKit.Measure(dateWords[i], dates[i]);
+                        float centre = Mathf.Clamp(x, box.x * 0.5f + 8, size.x - box.x * 0.5f - 8);
+                        float left = centre - box.x * 0.5f, right = centre + box.x * 0.5f;
+                        bool free = true;
+                        for (int k = 0; k < count; k++) free &= right + 12 < taken[2 * k] || left - 12 > taken[2 * k + 1];
+                        if (!free) continue;
+                        taken[2 * count] = left;
+                        taken[2 * count + 1] = right;
+                        count++;
+                        dateWords[i].enabled = true;
+                        // never off the screen
+                        float within = Mathf.Clamp(x, box.x * 0.5f + 8, size.x - box.x * 0.5f - 8);
+                        LifeBits.Put(dateWords[i], new Vector2(0.5f, 1), new Vector2(within, lineY - 10), box);
+                    }
+                }
+            }
+
+            knobAt = at;
+            float x2 = Mathf.Lerp(a, b, n > 1 ? at / (n - 1) : 0);
+            knob.anchoredPosition = new Vector2(x2, lineY);
+            lived.anchoredPosition = new Vector2(a, lineY);
+            lived.sizeDelta = new Vector2(x2 - a, 3);
+            int day = Mathf.RoundToInt(at);
+            if (day != written)
+            {
+                written = day;
+                for (int i = 0; i < n; i++) dateWords[i].color = i == day ? Color.white : LifeBits.Steel;
+            }
+        }
+    }
+}

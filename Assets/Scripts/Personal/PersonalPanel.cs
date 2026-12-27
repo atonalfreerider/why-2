@@ -35,10 +35,12 @@ namespace Why.Personal
         int activeTab; // 0 Overview, 1 Decisions, 2 Rivers, 3 Timeline, 4 Narrate/Load
         bool expanded = true;
 
+        Canvas canvas;
+
         public override void Init(GraphRoot graphRoot)
         {
             root = graphRoot;
-            Canvas canvas = UiFactory.CreateCanvas("PersonalPanel", SortingOrder, transform);
+            canvas = UiFactory.CreateCanvas("PersonalPanel", SortingOrder, transform);
 
             chip = (RectTransform)UiFactory.Button(canvas.transform, "OpenPersonal", "Your life ◄ (P)", 12, () => SetExpanded(true)).transform;
             chip.anchorMin = chip.anchorMax = chip.pivot = new Vector2(1, 1);
@@ -83,6 +85,8 @@ namespace Why.Personal
 
             SetExpanded(true);
             SelectTab(0);
+            // shown by Update, and only over the earlier drawing
+            canvas.gameObject.SetActive(false);
         }
 
         public override void OnLoaded(GraphRoot graphRoot)
@@ -98,6 +102,10 @@ namespace Why.Personal
         void Update()
         {
             if (!root || !root.IsLoaded) return;
+            // the drawer belongs to the earlier drawing: the new pictures show nothing of it
+            bool here = LifeDesk.Picture == LifePicture.Before;
+            if (canvas.gameObject.activeSelf != here) canvas.gameObject.SetActive(here);
+            if (!here) return;
             Keyboard kb = Keyboard.current;
             if (kb != null && !HudKit.TypingInField() && kb.pKey.wasPressedThisFrame)
                 SetExpanded(!expanded);

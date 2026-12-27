@@ -25,6 +25,10 @@ namespace Why.UI
 
         readonly UiFade fade;
         readonly RectTransform panel, window, content, leftColumn, rightColumn, thirdColumn;
+        // over the new pictures of "Your life" the sheet says four things about them and nothing about the graph
+        readonly RectTransform lifeColumn;
+        readonly float lifeHeight;
+        readonly TextMeshProUGUI title;
         readonly ScrollRect scroll;
         readonly TextMeshProUGUI hint;
         readonly Vector2 hintSize;
@@ -57,7 +61,7 @@ namespace Why.UI
             // over the universe's bright lines and names less would let them through the sheet's own words
             panel = HudKit.FramedPanel(root, "Panel", GraphScene.IsEconomy || GraphScene.IsPersonal ? 0.94f : 1f, true);
 
-            TextMeshProUGUI title = HudKit.Line(panel, "Title", "Exploring the graph", HudKit.SizeTitle,
+            title = HudKit.Line(panel, "Title", "Exploring the graph", HudKit.SizeTitle,
                 GraphStyle.Text, FontStyles.Bold);
             Vector2 titleSize = HudKit.FitText(title);
             HudKit.PlaceTopLeft(title.rectTransform, PanelPad, PanelPad - 4, titleSize);
@@ -138,6 +142,12 @@ namespace Why.UI
                 }),
             });
 
+            if (GraphScene.IsPersonal)
+            {
+                lifeColumn = ColumnRect("LifeColumn");
+                lifeHeight = Column(lifeColumn, LifeSections());
+            }
+
             Layout(new Vector2(UiFactory.LandscapeReference.x, UiFactory.LandscapeReference.y), false);
 
             // created last: a hidden fade deactivates the sheet, and text must be measured while active
@@ -182,6 +192,20 @@ namespace Why.UI
         }
 
         /// <summary>The right column of the personal life-story scene.</summary>
+        static (string heading, (string key, string action)[] rows)[] LifeSections()
+        {
+            return new[]
+            {
+                Section("The pictures of your life", new[]
+                {
+                    Row("1 – 4", "ways ahead, narrow places, how you came here, the earlier drawing (the words at the foot)"),
+                    Row("Click", "a way, its name or a plate: it comes forward and its card says what it is; Esc closes the card"),
+                    Row("↑ ↓   ← →", "another way; an earlier or later date (or drag the line of time), let go by clicking the light"),
+                    Row("Drag, wheel", "turn about the head, come closer; H closes this"),
+                }),
+            };
+        }
+
         static (string heading, (string key, string action)[] rows)[] PersonalSections()
         {
             return new[]
@@ -189,7 +213,7 @@ namespace Why.UI
                 Section("Personal causality", new[]
                 {
                     Row("P", "show / hide the Life Intelligence & Narrate drawer"),
-                    Row("1 – 4", "Overview, Life Timeline, 2026–27 Mobility & Rivers, Global Fame Cloud"),
+                    Row("4", "this earlier drawing; 1 – 3 the pictures: ways ahead, narrow places, how you came here"),
                     Row("Narrate tab", "paste unpunctuated transcripts to map live into 3D or load any local JSON profile"),
                     Row("CLI analyzer", "python3 Tools/personal/analyze.py --input <folder> for full Jev + Calendar + IG analysis"),
                 }),
@@ -317,7 +341,24 @@ namespace Why.UI
         {
             (canvas, upright) = (canvasSize, portrait);
             float width, tall, fit;
-            if (portrait)
+            bool life = lifeColumn != null && Personal.LifeDesk.Picture != Personal.LifePicture.Before;
+            if (lifeColumn != null)
+            {
+                lifeColumn.gameObject.SetActive(life);
+                leftColumn.gameObject.SetActive(!life);
+                rightColumn.gameObject.SetActive(!life);
+                title.text = life ? "What one can do here" : "Exploring the graph";
+                HudKit.FitText(title);
+            }
+
+            if (life)
+            {
+                width = ColumnWidth;
+                tall = lifeHeight - SectionGap;
+                lifeColumn.anchoredPosition = Vector2.zero;
+                fit = Mathf.Min(1f, (canvasSize.x - 2 * HudKit.Gap) / (width + 2 * PanelPad), (canvasSize.y - 2 * HudKit.Gap) / (columnsTop + tall + PanelPad));
+            }
+            else if (portrait)
             {
                 // the views' list of the economy would be long, and its bar lists them
                 bool third = thirdColumn != null && !GraphScene.IsEconomy, first = third && Hud.FrontierShown;

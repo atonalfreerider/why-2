@@ -6,7 +6,6 @@ company has one colour on the map and in the network of causes. Jev judges (one 
   python3 Tools/frontier/judge_tiers.py            judges what is not judged yet, writes Tools/frontier/tiers-judged.json
 """
 import json, os, sys
-from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path[:0] = [HERE, os.path.join(ROOT, "Tools")]
 from build_chain import TIERS
@@ -102,6 +101,7 @@ def main():
         same = chain.get(actor["name"]) if k.startswith("company/") else None
         if same: done[k] = dict(same, of="chain")
         elif k not in done or done[k].get("of") == "chain": todo[k] = actor
+    failed = []
     if todo:
         if not jev.available(): sys.exit("no Jev credential: live judgments are not available")
 
@@ -109,9 +109,9 @@ def main():
             k, actor = item
             a = jev.call({"actor": {f: v for f, v in actor.items() if v}}, {t: {"type": "score", "instructions": q, "criteria": c} for t, (q, c) in TIERS.items()})["answers"]
             return k, {t: round(float(a[t]["score"]), 4) for t in TIERS}
-        with ThreadPoolExecutor(8) as pool:
-            for k, v in pool.map(one, todo.items()): done[k] = v
+        for k, v in jev.ask_each(one, todo.items(), 8, lambda t: t[0], failed): done[k] = v
     json.dump(done, open(OUT, "w", encoding="utf-8"), indent=0, ensure_ascii=False, sort_keys=True)
+    jev.stop_if_failed(failed, len(todo), OUT)
     print(len(todo), "judged now,", len(done), "in all")
 
 

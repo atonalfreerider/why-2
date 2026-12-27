@@ -33,7 +33,6 @@ import math
 import os
 import re
 import sys
-from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 
@@ -432,9 +431,10 @@ def judge(nodes, ask):
             state = {"actor": {"name": n["name"], "is_a": n["kind"], "does": n.get("does", ""), "part_of": f"{n.get('chain', '')}: {n.get('step', '')}"}}
             a = jev.call(state, {t: {"type": "score", "instructions": q, "criteria": c} for t, (q, c) in TIERS.items()})["answers"]
             return k, {t: round(float(a[t]["score"]), 4) for t in TIERS}
-        with ThreadPoolExecutor(8) as pool:
-            for k, v in pool.map(one, todo.items()): done[k] = v
+        failed = []
+        for k, v in jev.ask_each(one, todo.items(), 8, lambda t: t[1]["name"], failed): done[k] = v
         json.dump(done, open(JUDGED, "w", encoding="utf-8"), indent=0, ensure_ascii=False, sort_keys=True)
+        jev.stop_if_failed(failed, len(todo), JUDGED)
         todo = {}
     guess = {"energy": (1, .03, .08), "matter": (1, .02, .05), "food": (.2, 1, .1), "health": (.1, 1, .5), "shelter": (.9, .15, .15), "movement": (1, .03, .25), "defence": (.8, .05, .5), "goods": (.8, .1, .25)}
     out, missing = {}, 0

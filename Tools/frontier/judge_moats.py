@@ -7,7 +7,6 @@ in code (build_moats.py).
   python3 Tools/frontier/judge_moats.py [--dry]     judges what is not judged yet, writes Tools/frontier/moats-judged.json
 """
 import glob, hashlib, json, os, re, sys
-from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path[:0] = [HERE, os.path.join(ROOT, "Tools")]
 OUT = os.path.join(HERE, "moats-judged.json"); RESEARCH = os.path.join(HERE, "research", "moat")
@@ -156,9 +155,10 @@ def main():
                 if i in a: v[i] = round(float(a[i]["score"]), 3)
             if "by" in a: v["by"] = a["by"].get("choice") or a["by"].get("answer")
             return k, v
-        with ThreadPoolExecutor(8) as pool:
-            for k, v in pool.map(one, todo): done[k] = v
+        failed = []
+        for k, v in jev.ask_each(one, todo, 8, lambda t: t[0], failed): done[k] = v
         json.dump({k: done[k] for k in sorted(done) if k in seen}, open(OUT, "w", encoding="utf-8"), indent=0, ensure_ascii=False)
+        jev.stop_if_failed(failed, len(todo), OUT)
     print(len(done), "judged in all")
 
 

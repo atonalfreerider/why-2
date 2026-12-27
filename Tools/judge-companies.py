@@ -20,7 +20,8 @@ import tempfile
 import time
 import urllib.error
 import urllib.request
-from concurrent.futures import ThreadPoolExecutor
+
+import jev
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "Assets", "Resources", "Data", "economy")
@@ -142,12 +143,8 @@ def main():
 
     jobs = [(c, state_of(c)) for c in companies]
     print(f"{len(jobs)} companies x {len(questions)} questions", flush=True)
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        results = list(pool.map(lambda job: call_jev(job[1], questions), jobs))
-    failed = [c["id"] for (c, _), r in zip(jobs, results) if r is None]
-    if failed:
-        print("failed: " + ", ".join(failed), file=sys.stderr)
-        sys.exit(1)
+    results = jev.ask_whole(lambda job: call_jev(job[1], questions), jobs, 6, lambda job: job[0]["id"],
+                            lambda job: [job[1], questions], out_path)
     rows, model, tokens, disagree = {}, None, 0, []
     for (c, _), answer in zip(jobs, results):
         model = answer.get("model", model)

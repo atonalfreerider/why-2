@@ -7,7 +7,6 @@ from their public name and one-line description only. Answers are cached in peop
 import json
 import os
 import sys
-from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -57,10 +56,11 @@ def main():
     if todo and not jev.available():
         sys.exit("no Jev credential")
     parts = [todo[i:i + 24] for i in range(0, len(todo), 24)]
-    with ThreadPoolExecutor(6) as pool:
-        for got in pool.map(ask, parts):
-            done.update(got)
-            json.dump(done, open(OUT, "w", encoding="utf-8"), indent=0, ensure_ascii=False)
+    failed = []
+    for got in jev.ask_each(ask, parts, 6, lambda part: f"{len(part)} people from {part[0][1]['handle']} on", failed):
+        done.update(got)
+        json.dump(done, open(OUT, "w", encoding="utf-8"), indent=0, ensure_ascii=False)
+    jev.stop_if_failed(failed, len(parts), OUT)
     print(f"{len(done)} people judged ({len(todo)} new)")
 
 

@@ -72,6 +72,14 @@ namespace Why.Laws
         CameraPose seen;
         bool laid;
 
+        /// <summary>How far the picture of one clock has drawn in to the left, to leave room for a law's card at the right: 0 not, 1 all the way.</summary>
+        float aside;
+
+        /// <summary>So much of its width it then keeps.</summary>
+        const float Beside = 0.79f;
+
+        float Aside => 1 - (1 - Beside) * aside * aside * (3 - 2 * aside);
+
         // ------------------------------------------------------------------ what the frame asks
 
         bool INextView.Ready => built;
@@ -256,6 +264,29 @@ namespace Why.Laws
 
         void Replay() => oneTime = Mathf.Min(oneTime, ReplayFrom);
 
+        /// <summary>How far what stands in the middle of the screen moves to the left while a law's card is open.</summary>
+        float Drawn => 0.5f * UiFactory.CanvasSize.x * (1 - Aside);
+
+        /// <summary>The law of the book behind a voice of the clock that is open; null where the book has none.</summary>
+        Law Behind(string voice)
+        {
+            if (one == null || string.IsNullOrEmpty(voice) || LawDesk.Book == null) return null;
+            foreach (ClockSpoke s in one.laws)
+            {
+                if (s.id == voice) return string.IsNullOrEmpty(s.book) ? null : LawDesk.Book.Of(s.book);
+            }
+
+            return null;
+        }
+
+        /// <summary>Opens a law's card beside the clock it spoke in.</summary>
+        void Tell(Law law)
+        {
+            if (law == null) return;
+            Unfold(false);
+            LawDesk.Show(law);
+        }
+
         // ------------------------------------------------------------------ a frame
 
         public override void Tick(GraphContext ctx, CameraRig rig)
@@ -297,8 +328,16 @@ namespace Why.Laws
                 LayFrame();
             }
 
-            bool words = here && FrontierHud.Shown && !FrontierWalk.Running && !root.TourActive;
-            if (words) Keys(rig);
+            // a walk through the present has the names too, but nothing to press
+            bool words = here && FrontierHud.Shown && !root.TourActive;
+            float room = inside && LawDesk.Shown != null && !ScreenLayout.IsPortrait ? 1 : 0;
+            if (aside != room)
+            {
+                aside = inside ? Mathf.MoveTowards(aside, room, dt / 0.35f) : room;
+                laid = false;
+            }
+
+            if (words && !FrontierWalk.Running) Keys(rig);
 
             // the flight
             float to = inside ? 1 : 0;
@@ -331,7 +370,7 @@ namespace Why.Laws
             if (dirtyAll) BuildAll();
             if (dirtyOne && (inside || zoom > 0) && one != null) BuildOne();
 
-            Pointer(rig, words, tAll);
+            Pointer(rig, words && !FrontierWalk.Running, tAll);
             Flight(tAll, tOne);
             Lay(rig, words, tAll, tOne);
             TickFrame(words, tOne, dt);
@@ -378,7 +417,11 @@ namespace Why.Laws
                 if (mouse.leftButton.wasReleasedThisFrame && down)
                 {
                     down = false;
-                    if (!inside && over >= 0 && (at - pressed).magnitude <= 8 * LabelSystem.UiScale) Open(book.Sorted[over]);
+                    if (over >= 0 && (at - pressed).magnitude <= 8 * LabelSystem.UiScale)
+                    {
+                        if (!inside) Open(book.Sorted[over]);
+                        else if (Run != null && over < Run.paths.Length) Tell(Behind(Run.paths[over].law));
+                    }
                 }
             }
             else if (mouse == null || !mouse.leftButton.isPressed) down = false;
@@ -402,6 +445,13 @@ namespace Why.Laws
             allRoot.localPosition = new Vector3(pivot.x * (1 - grow), pivot.y * (1 - grow), 0);
             oneRoot.localScale = new Vector3(small, small, small);
             oneRoot.localPosition = pivot * (1 - small);
+            if (aside > 0)
+            {
+                // it draws in towards the left edge of the screen
+                Vector2 screen = UiFactory.CanvasSize;
+                oneRoot.localScale *= Aside;
+                oneRoot.localPosition += new Vector3(-0.5f * StageHigh * screen.x / Mathf.Max(1, screen.y) * (1 - Aside), 0, 0);
+            }
 
             float there = NextStage.Shown * NextStage.Shown;
             float allShow = there * (1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.15f, 0.75f, zoom)));
@@ -438,7 +488,7 @@ namespace Why.Laws
                 float scale = UiFactory.CanvasScale, high = UiFactory.CanvasSize.y;
                 allWords.Place(rig.Cam, allRoot, allMesh, scale, high);
                 tipWords.Place(rig.Cam, allRoot, allMesh, scale, high);
-                oneWords.Place(rig.Cam, oneRoot, oneMesh, scale, high);
+                oneWords.Place(rig.Cam, oneRoot, oneMesh, scale, high, Drawn);
                 BehindPointed();
                 // the camera may still be coming; the words follow it once more when it has arrived
                 if (rig.Flying) laid = false;

@@ -148,6 +148,9 @@ namespace Why.Laws
         float goal, waited, run = -1, carded, carding, since, cardTop, topped, extra;
         float runFrom, runTo;
         bool auto, dragged, wasOpen, everOpen, dirty = true;
+
+        /// <summary>Whether the walk through the present led here when the camera was last sent.</summary>
+        bool walked;
         int screen = -1, hovered = -1, called = -1;
 
         // the head whose card is open, or was until a moment ago
@@ -364,7 +367,11 @@ namespace Why.Laws
 
         CameraPose INextView.Pose() => Pose();
 
-        static CameraPose Pose() => new CameraPose { Target = NextStage.ToWorld(new Vector3(0, Middle, 0)), Yaw = 0, Pitch = 0, Distance = Distance };
+        /// <summary>In the walk through the present the heads stand a little lower: the walk's own words need more room above them.</summary>
+        static CameraPose Pose() => new CameraPose
+        {
+            Target = NextStage.ToWorld(new Vector3(0, Middle + (FrontierWalk.Running && !ScreenLayout.IsPortrait ? 0.34f : 0), 0)), Yaw = 0, Pitch = 0, Distance = Distance
+        };
 
         // ------------------------------------------------------------------ what one can do
 
@@ -460,6 +467,12 @@ namespace Why.Laws
                 everOpen = true;
                 screen = called = -1;
                 dirty = true;
+            }
+
+            if (walked != FrontierWalk.Running)
+            {
+                walked = FrontierWalk.Running;
+                if (here && since > 0) rig.FlyTo(Pose(), still ? 0 : 0.8f);
             }
 
             // the camera is there, and the words of what stood here before are gone, before the heads come
@@ -587,7 +600,7 @@ namespace Why.Laws
             float was = Pos;
             if (!auto)
             {
-                bool quiet = FrontierWalk.Running || GraphRoot.Instance.TourActive;
+                bool quiet = GraphRoot.Instance.TourActive;
                 if (quiet || !here || !NextStage.Alone || Appear < 1 || Kins[Chosen].Gather < 1)
                 {
                     // it goes on from where it stood

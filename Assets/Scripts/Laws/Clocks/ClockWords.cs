@@ -94,13 +94,14 @@ namespace Why.Laws
         public static Rect Box(Word w) => new Rect(w.At.x - w.Pivot.x * w.Size.x, w.At.y - (1 - w.Pivot.y) * w.Size.y, w.Size.x, w.Size.y);
 
         /// <summary>Lays the words over their places: a place of the picture through the picture's own transform and the camera.</summary>
-        public void Place(Camera cam, Transform picture, ClockMesh mesh, float scale, float canvasHigh)
+        /// <param name="drawn">How far those that stand on the screen itself move to the left.</param>
+        public void Place(Camera cam, Transform picture, ClockMesh mesh, float scale, float canvasHigh, float drawn = 0)
         {
             for (int i = 0; i < used; i++)
             {
                 Word w = words[i];
                 Vector2 p;
-                if (w.Fixed || cam == null) p = new Vector2(w.At.x, canvasHigh - w.At.y);
+                if (w.Fixed || cam == null) p = new Vector2(w.At.x - (w.Fixed ? drawn : 0), canvasHigh - w.At.y);
                 else
                 {
                     Vector3 s = cam.WorldToScreenPoint(picture.TransformPoint(mesh.Place(w.At.x, w.At.y)));

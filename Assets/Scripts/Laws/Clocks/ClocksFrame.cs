@@ -16,7 +16,7 @@ namespace Why.Laws
 
         RectTransform frame, line, grab, panel;
         CanvasGroup frameGroup;
-        FrontierWord before, next_, back, fold, shut;
+        FrontierWord before, next_, back, fold, rule, shut;
         Image bar, knob;
         readonly List<Image> dots = new List<Image>();
         TextMeshProUGUI firstClock, nowClock, lastClock, panelMore, panelMine, panelNote, panelSources;
@@ -25,7 +25,7 @@ namespace Why.Laws
 
         ClockCase framed;
         int framedRun = -1, framedShape = -1;
-        float lineLeft, lineWide, dragFrom = float.NaN, foldUnder = -1, foldAcross = -1;
+        float lineLeft, lineWide, dragFrom = float.NaN, foldUnder = -1, foldAcross = -1, foldDrawn;
         int dragRun;
         bool dragged;
 
@@ -68,7 +68,8 @@ namespace Why.Laws
             next_ = new FrontierWord(frame, "After", "›", 16, Quietly, () => Step(1));
             back = new FrontierWord(frame, "All", "‹ All clocks", 16, Plainly, Close);
             fold = new FrontierWord(frame, "More", "More ›", 17, Plainly, () => Unfold(!unfolded));
-            before.Reach = next_.Reach = back.Reach = fold.Reach = 8;
+            rule = new FrontierWord(frame, "Rule", "", 17, Plainly, () => Tell(leads));
+            before.Reach = next_.Reach = back.Reach = fold.Reach = rule.Reach = 8;
 
             panel = HudKit.FramedPanel(canvas.transform, "More", 0.985f, true);
             TextMeshProUGUI Text(string name, float size, Color color)
@@ -269,15 +270,31 @@ namespace Why.Laws
             // "More" stands under the why, once that is there
             float said = Mathf.Clamp01((time - underFrom) / 0.45f);
             Vector2 size = UiFactory.CanvasSize;
-            if (foldUnder != under || foldAcross != size.x)
+            float drawn = Drawn;
+            if (foldUnder != under || foldAcross != size.x || foldDrawn != drawn)
             {
                 foldUnder = under;
                 foldAcross = size.x;
-                fold.Place(0.5f * (size.x - fold.Fit()), under + 13);
+                foldDrawn = drawn;
+                // and beside it the law it leads to
+                rule.Text.text = leadWords;
+                float m = fold.Fit(), w = leads != null ? rule.Fit() + 44 : 0;
+                if (m + w > size.x - 28)
+                {
+                    // on a phone its name alone
+                    rule.Text.text = leads.name + "\u00A0\u203A";
+                    w = rule.Fit() + 44;
+                }
+
+                float x = 0.5f * (size.x - m - w) - drawn;
+                fold.Place(x, under + 13);
+                if (leads != null) rule.Place(x + m + 44, under + 13);
             }
 
             fold.Rest = new Color(Plainly.r, Plainly.g, Plainly.b, unfolded ? 0 : said);
             fold.Show(said > 0.01f && !unfolded);
+            rule.Rest = fold.Rest;
+            rule.Show(said > 0.01f && !unfolded && leads != null);
 
             if (grab.gameObject.activeSelf && root.Rig.Cam != null)
             {
@@ -292,6 +309,7 @@ namespace Why.Laws
             next_.Tick(dt);
             back.Tick(dt);
             fold.Tick(dt);
+            rule.Tick(dt);
             if (unfolded) shut.Tick(dt);
         }
     }

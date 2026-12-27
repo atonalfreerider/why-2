@@ -84,8 +84,22 @@ namespace Why.Laws
             float lift = tall ? Mathf.Max(0, y + 111 - size.y) : 0;
             for (int i = first; i < oneWords.Count; i++) oneWords[i].At.y -= lift;
             under = y - lift;
+            Lead(r);
             underFrom = from + 0.6f;
         }
+
+        /// <summary>Which law of the book the picture leads to: the one that came nearest, or else the best of those that spoke.</summary>
+        void Lead(ClockRun r)
+        {
+            string near = r != null ? r.nearest : one.won?.id;
+            Law nearest = Behind(near);
+            leads = nearest ?? Behind(one.best_law?.id);
+            leadWords = leads == null ? "" : (nearest != null ? "The rule: " : "A rule that spoke: ") + leads.name + "\u00A0\u203A";
+            foldUnder = -1;
+        }
+
+        Law leads;
+        string leadWords = "";
 
         /// <summary>Where the words under the picture end, and when they are all there.</summary>
         float under, underFrom;

@@ -260,7 +260,7 @@ namespace Why.Frontier
             },
             new Stop
             {
-                Mode = Mode.Next, Lens = Lens.People, Go = FrontierMode.Open,
+                Mode = Mode.Next, Lens = Lens.People, Go = () => See(NextPicture.Year),
                 Says = () => Say("Nobody knows next year yet, so the gates stand open.", "Turn the year back and see what came.")
             },
             new Stop
@@ -284,8 +284,9 @@ namespace Why.Frontier
         /// <summary>One of the pictures beside the rivers.</summary>
         static void See(NextPicture picture)
         {
-            FrontierMode.Open();
+            // the picture first: it says from where it is seen
             NextState.OpenPicture(picture);
+            FrontierMode.Open();
         }
 
         /// <summary>How many of the leaders of states may still be there at the last date asked: the sum of their chances; null: nothing was forecast.</summary>

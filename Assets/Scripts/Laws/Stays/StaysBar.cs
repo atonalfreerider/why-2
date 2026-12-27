@@ -115,8 +115,8 @@ namespace Why.Laws
             fade.Snap(0);
         }
 
-        /// <summary>The picture has the screen: not beside the clock, not under a walk or a tour.</summary>
-        bool Here => StaysLayer.Now != null && StaysLayer.Now.Open && FrontierHud.Shown && FrontierRoot.Here && FrontierMode.Now == Mode.Next && !FrontierWalk.Running && !root.TourActive;
+        /// <summary>The picture has the screen: not beside the clock, not under the tour. A walk through the present has the names and the line of time, not the words over it.</summary>
+        bool Here => StaysLayer.Now != null && StaysLayer.Now.Open && FrontierHud.Shown && FrontierRoot.Here && FrontierMode.Now == Mode.Next && !root.TourActive;
 
         void Drag(Vector2 screen, Camera cam)
         {
@@ -133,7 +133,7 @@ namespace Why.Laws
         {
             StaysLayer stays = StaysLayer.Now;
             Keyboard kb = Keyboard.current;
-            if (kb == null || stays == null || !stays.Open || !Here || HudKit.TypingInField()) return;
+            if (kb == null || stays == null || !stays.Open || !Here || FrontierWalk.Running || HudKit.TypingInField()) return;
             if (kb.leftArrowKey.wasPressedThisFrame) stays.Go(Mathf.CeilToInt(stays.Pos) - 1);
             if (kb.rightArrowKey.wasPressedThisFrame) stays.Go(Mathf.FloorToInt(stays.Pos) + 1);
         }
@@ -160,6 +160,7 @@ namespace Why.Laws
                 date = version = -1;
             }
 
+            if (groups.gameObject.activeSelf == FrontierWalk.Running) groups.gameObject.SetActive(!FrontierWalk.Running);
             Words(stays, dt);
             Line(stays);
             Names(stays, dt, anew);

@@ -229,14 +229,16 @@ namespace Why.Laws
                 ClockPath path = r.paths[i];
                 bool nearest = path.law == r.nearest;
                 ClockWords.Word name, miss;
+                // a sign at those that lead to a law's card
+                string called = Behind(path.law) != null ? path.name + "\u00A0<color=#8F98AC>\u203A</color>" : path.name;
                 if (!tall)
                 {
-                    name = oneWords.Say(path.name, nearest ? 20 : 18, nearest ? Bright : Quietly, new Vector2(end, y[k] - 1), new Vector2(0, 0), 0, TextAlignmentOptions.TopLeft, nearest);
+                    name = oneWords.Say(called, nearest ? 20 : 18, nearest ? Bright : Quietly, new Vector2(end, y[k] - 1), new Vector2(0, 0), 0, TextAlignmentOptions.TopLeft, nearest);
                     miss = oneWords.Say(path.miss, 16, nearest ? Plainly : Quietly, new Vector2(end, y[k] + 1), new Vector2(0, 1));
                 }
                 else
                 {
-                    name = oneWords.Say(path.name, 15, nearest ? Bright : Quietly, new Vector2(34, y[k]), new Vector2(0, 0.5f), 0, TextAlignmentOptions.TopLeft, nearest);
+                    name = oneWords.Say(called, 15, nearest ? Bright : Quietly, new Vector2(34, y[k]), new Vector2(0, 0.5f), 0, TextAlignmentOptions.TopLeft, nearest);
                     miss = oneWords.Say(path.miss, 14, nearest ? Plainly : Quietly, new Vector2(UiFactory.CanvasSize.x - 14, y[k]), new Vector2(1, 0.5f));
                 }
 

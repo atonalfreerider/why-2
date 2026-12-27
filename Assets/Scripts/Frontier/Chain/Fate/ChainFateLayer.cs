@@ -370,34 +370,10 @@ namespace Why.Frontier
     /// <summary>Where a crown ends: its lobes, and how much broader than tall they are, measured from its own leaves. Any thread.</summary>
     internal sealed class ChainFateLobes
     {
-        /// <summary>A leaf lies within so much of the breadth of its lobe, on average, squared (ChainPad: 0.84 to 1.06 of it).</summary>
-        const float Mean = 0.9065f;
-
         public readonly ChainPad Pad;
         readonly float broad = 1, tall = 1;
 
-        public ChainFateLobes(ChainPad pad)
-        {
-            Pad = pad;
-            if (pad.Lobe.Length < 2) return;
-            // the ellipsoid that fits all leaves on their lobes best: a (x x + z z) + b y y is the same for each
-            double uu = 0, uv = 0, vv = 0, u1 = 0, v1 = 0;
-            for (int i = 0; i < pad.At.Length; i++)
-            {
-                Vector3 d = (pad.At[i] - pad.Lobe[pad.On[i]]) / pad.Wide[pad.On[i]];
-                double u = d.x * d.x + d.z * d.z, v = d.y * d.y;
-                // the few that close the gaps between the lobes lie on none of them
-                if (u + v < 0.4 || u + v > 1.6) continue;
-                (uu, uv, vv, u1, v1) = (uu + u * u, uv + u * v, vv + v * v, u1 + u, v1 + v);
-            }
-
-            double all = uu * vv - uv * uv;
-            if (all < 1e-3) return;
-            double a = Mean * (u1 * vv - v1 * uv) / all, b = Mean * (v1 * uu - u1 * uv) / all;
-            if (a <= 0 || b <= 0) return;
-            broad = Mathf.Clamp((float)(1 / Math.Sqrt(a)), 0.9f, 1.2f);
-            tall = Mathf.Clamp((float)(1 / Math.Sqrt(b)), 0.7f, 1.1f);
-        }
+        public ChainFateLobes(ChainPad pad) => Pad = pad;
 
         /// <summary>Where the crown ends that way: at the outside of the lobe that reaches furthest.</summary>
         public Vector3 Edge(Vector3 way)
@@ -420,29 +396,21 @@ namespace Why.Frontier
         }
 
         /// <summary>
-        /// The outline of a crown as one sees it from the front: along every lobe where no other lies beyond it; below, where it stands on its twigs,
-        /// there is none. Points as far apart as they look, and how far that is, in half breadths. <paramref name="flat"/>: how much lower than broad
-        /// the whole crown is.
+        /// The edge of the shell, all round. Points as far apart as they look, and how far that is, in half breadths. <paramref name="flat"/>:
+        /// how much lower than broad the whole crown is.
         /// </summary>
         public List<Vector4> Rim(float flat, int points)
         {
-            const int Fine = 900;
-            const float Low = -0.05f;
-            float Step(Vector3 a, Vector3 b) => a.y < Low && b.y < Low ? 0 : new Vector2(b.x - a.x, flat * (b.y - a.y)).magnitude;
+            const int Fine = 360;
+            float Step(Vector3 a, Vector3 b) => new Vector2(b.x - a.x, flat * (b.y - a.y)).magnitude;
+            Vector3 Edged(int k) => ChainPad.Dish(new Vector2(Mathf.Cos(2 * Mathf.PI * k / Fine), Mathf.Sin(2 * Mathf.PI * k / Fine)));
             float all = 0, gone = 0;
-            Vector3 last = Outline(0);
-            for (int k = 1; k <= Fine; k++)
-            {
-                Vector3 at = Outline(2 * Mathf.PI * k / Fine);
-                all += Step(last, at);
-                last = at;
-            }
-
+            for (int k = 1; k <= Fine; k++) all += Step(Edged(k - 1), Edged(k));
             float each = all / points;
             List<Vector4> on = new List<Vector4>(points);
             for (int k = 1; k <= Fine && on.Count < points; k++)
             {
-                Vector3 at = Outline(2 * Mathf.PI * k / Fine);
+                Vector3 last = Edged(k - 1), at = Edged(k);
                 float step = Step(last, at);
                 while (step > 0 && gone + step >= (on.Count + 0.5f) * each && on.Count < points)
                 {
@@ -451,25 +419,9 @@ namespace Why.Frontier
                 }
 
                 gone += step;
-                last = at;
             }
 
             return on;
-        }
-
-        Vector3 Outline(float turn)
-        {
-            Vector3 way = new Vector3(Mathf.Cos(turn), Mathf.Sin(turn), 0), w = Round(way);
-            float most = 0.35f, deep = 0, ww = w.sqrMagnitude;
-            for (int k = 0; k < Pad.Lobe.Length; k++)
-            {
-                Vector3 lobe = Pad.Lobe[k];
-                float far = Ends(Round(new Vector3(lobe.x, lobe.y, 0)), w, ww, Pad.Wide[k]);
-                if (far <= most) continue;
-                (most, deep) = (far, lobe.z);
-            }
-
-            return new Vector3(way.x * most, way.y * most, deep);
         }
     }
 }

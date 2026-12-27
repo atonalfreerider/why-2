@@ -289,7 +289,7 @@ namespace Why.Causes
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
             float dt = GraphTime.Delta;
-            bool show = !root.TourActive && !GraphReveal.On && !AtFrontier(rig);
+            bool show = !root.TourActive && !GraphReveal.On && !AtFrontier(rig) && root.CurrentPreset?.Id != Laws.RootsFrame.View;
             float shown = Mathf.MoveTowards(Shown, show ? 1 : 0, dt * (show ? 1.8f : 4f));
             if (shown != Shown)
             {

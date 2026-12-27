@@ -83,6 +83,7 @@ namespace Why.UI
         static readonly Dictionary<string, (string name, double at, string when)> Known = new Dictionary<string, (string, double, string)>
         {
             { "overview", ("Everything", 0, "all 13.8 billion years") },
+            { Laws.RootsFrame.View, ("The rules", DeepTime.AgeU, null) },
             { "cosmos", ("Cosmos", 1.03e10, "the first ten billion years") },
             { "stars", ("Stars", 4.8e9, "4.6 billion years ago") },
             { "earth", ("Early Earth", 4.0e9, "4.5 billion years ago") },
@@ -216,7 +217,12 @@ namespace Why.UI
         {
             if (!Known.TryGetValue(view.Id, out (string name, double at, string when) known)) return;
             Stop stop = new Stop { View = view, When = known.when, At = Along(known.at), From = Along(view.YaOld), To = Along(view.YaNew) };
-            if (view.Id == "overview")
+            // the rules stand before the beginning: a stub of their own, of no stretch of time
+            if (view.Id == Laws.RootsFrame.View)
+            {
+                (stop.Chapter, stop.From, stop.To) = (-1, 0, 0);
+            }
+            else if (view.Id == "overview")
             {
                 (stop.Chapter, stop.From, stop.To) = (-1, 0, 1);
             }
@@ -326,6 +332,10 @@ namespace Why.UI
                 if (!tall) left += everything.Width + 28;
             }
 
+            // room before the bar's beginning for the stub of the rules
+            Word rules = stops.Find(s => s.View.Id == Laws.RootsFrame.View)?.Word;
+            if (rules != null) left += StubLong;
+
             if (tall)
             {
                 x0 = left + 2;
@@ -341,6 +351,7 @@ namespace Why.UI
 
             // the chapters under their stretches, the views of each over their marks
             List<Word> row = new List<Word>();
+            if (rules != null) Place(rules, x0 - StubLong * 0.5f, namesY, row);
             for (int c = 0; c < NowChapter; c++) Place(chapterWords[c], X((bounds[c] + bounds[c + 1]) * 0.5f), namesY, row);
             Place(now, nowX, namesY, row);
             Spread(row, gap, margin, canvas.x - margin);
@@ -594,6 +605,12 @@ namespace Why.UI
                 return hit;
             }
 
+            if (Mathf.Abs(p.y - lineY) <= LineReach && p.x >= x0 - StubLong && p.x < x0 - 6)
+            {
+                hit.Stop = stops.Find(s => s.View.Id == Laws.RootsFrame.View);
+                if (hit.Stop != null) return hit;
+            }
+
             if (Mathf.Abs(p.y - lineY) > LineReach || p.x < x0 - 6 || p.x > nowX + 16) return hit;
             hit.OnLine = true;
             hit.At = Mathf.Clamp01((p.x - x0) / (x1 - x0));
@@ -625,7 +642,7 @@ namespace Why.UI
             Stop best = null;
             foreach (Stop s in stops)
             {
-                if (s.Chapter == NowChapter && s.Main || at < s.From - 1e-4f || at > s.To + 1e-4f) continue;
+                if (s.Chapter == NowChapter && s.Main || s.To <= 0 || at < s.From - 1e-4f || at > s.To + 1e-4f) continue;
                 if (best == null || s.To - s.From < best.To - best.From - 1e-4f) best = s;
             }
 
@@ -782,6 +799,7 @@ namespace Why.UI
                 Stretch(vh, xa, xb, a, b, Mathf.Lerp(1.4f, 1.8f, part));
             }
 
+            Stub(vh);
             foreach (Stop s in stops)
             {
                 if (s.Main || s.Chapter < 0) continue;
@@ -838,6 +856,24 @@ namespace Why.UI
         }
 
         /// <summary>A stretch of the line in its tier's colour: thin and dim, thicker and bright inside the window.</summary>
+        const float StubLong = 36;
+
+        /// <summary>Before the beginning a short steel stub that forks like a root: the first stop, "The rules".</summary>
+        void Stub(VertexHelper vh)
+        {
+            Stop rules = stops.Find(s => s.View.Id == Laws.RootsFrame.View);
+            if (rules == null) return;
+            float lit = rules.Word.Lit, fork = x0 - 19;
+            Color steel = Color.Lerp(new Color(0.58f, 0.64f, 0.72f), Color.white, lit * 0.6f);
+            UiStroke.Triangle(vh, new Vector2(x0 - 7, lineY + 2.6f + lit), new Vector2(fork, lineY + 3.6f + lit), new Vector2(fork, lineY - 3.6f - lit), steel);
+            UiStroke.Triangle(vh, new Vector2(x0 - 7, lineY + 2.6f + lit), new Vector2(fork, lineY - 3.6f - lit), new Vector2(x0 - 7, lineY - 2.6f - lit), steel);
+            for (int k = -1; k <= 1; k++)
+            {
+                Vector2 tip = new Vector2(x0 - StubLong + 3 + Mathf.Abs(k) * 2, lineY + k * 9);
+                UiStroke.Triangle(vh, new Vector2(fork + 1, lineY + k * 1.2f + 2.6f), tip, new Vector2(fork + 1, lineY + k * 1.2f - 2.6f), steel);
+            }
+        }
+
         void Stretch(VertexHelper vh, float xa, float xb, float a, float b, float thick)
         {
             int start = vh.currentVertCount;

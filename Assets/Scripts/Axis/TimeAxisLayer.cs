@@ -281,8 +281,9 @@ namespace Why.Axis
                     AnchorKey = "time:" + t.YearsAgo.ToString("R", CultureInfo.InvariantCulture),
                     Fallbacks = new Vector2[1], // set with the offset in PlaceLabel
                     Tier = GlanceTier.Line,
-                    // the first glance's three years: how old all is, and two dates everybody can place
-                    Glance = (byte)(t.YearsAgo >= DeepTime.AgeU ? 8 : t.Text == "1000 BCE" ? 9 : t.Text == "2000" ? 10 : 0)
+                    // the first glance's two years: how old all is, and one date everybody can place ("The present" names the line's other
+                    // end; its year comes to whoever comes nearer: the roots' name has its place among the fourteen)
+                    Glance = (byte)(t.YearsAgo >= DeepTime.AgeU ? 8 : t.Text == "1000 BCE" ? 9 : 0)
                 };
                 nudge[i] = t.YearsAgo >= DeepTime.AgeU;
                 ctx.Labels.Add(labels[i]);

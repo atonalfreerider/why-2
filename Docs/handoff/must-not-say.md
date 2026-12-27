@@ -19,6 +19,7 @@ reads this page first; whoever refutes another one adds it here.
 | The laws of competition, or averaging several guesses, make forecasts better. | Tested by rules fixed beforehand. One law helps by a hair; averaging passed in none of 13 groups. | "The laws tell why. They do not make the forecast better." |
 | Our forecasts beat every simple guess. | Only for the number of people. "Nothing changes" is beaten in 10 of 13 groups, the best simple guess is not. | "As good as the best simple guess, with honest ranges." |
 | A rival's rise makes forecasts better in other countries. | A made-up rival did about as well. | nothing |
+| "The AI read the firm's report (the country's page, the leader's record) and so knows more than the numbers." | Tested on 1,281 past cases by a plan locked beforehand: reading added nothing, all four questions fell ([RESULT.md](../../Tools/laws/reads/RESULT.md)). Asked outright it was better at one thing, which firms last, and that lead nearly vanished where the firm could not be told. | "Judged, with weight zero: the coming years will settle it." |
 | "Down" or "a rival takes over" beside a forecast that stands higher ten years on | The picture contradicts the word. | Name the strongest cause first: "Up, but more slowly than usual". |
 
 ## Moats

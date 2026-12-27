@@ -35,4 +35,4 @@ When all three files are there, look at five texts of each by eye: does a name s
 
 ## Answer
 
-*(filled in when the work is done)*
+*27 December 2026.* Done: 400 firms, 481 cases of states, 400 leaders; how they were drawn, what fell out and what is unsure stands in [CASES.md](../../../Tools/laws/reads/CASES.md). Jev answered all 1,281 (none failed). Scored once: **all four questions fell**, reading added nothing to the numbers ([RESULT.md](../../../Tools/laws/reads/RESULT.md)).

@@ -57,8 +57,8 @@ namespace Why.UI
         /// <summary>Something has stopped, or is still on its way back: the row of months stands where else the years are, and no press there reaches those.</summary>
         static bool Held => ChainState.Shock != null;
 
-        /// <summary>Nothing has stopped and nothing is picked, and what is to come is what is asked.</summary>
-        static bool Asks => ChainState.Net != null && ChainState.Shock == null && FrontierState.Lens == Lens.Future && FrontierState.Picked == null && ChainOffer.All.Count > 0;
+        /// <summary>Nothing has stopped and nothing is picked, and what is to come is what is asked. Upright only of today's tree: under an old one there is no room.</summary>
+        static bool Asks => ChainState.Net != null && ChainState.Shock == null && FrontierState.Lens == Lens.Future && FrontierState.Picked == null && (!ScreenLayout.IsPortrait || ChainState.Net.Today) && ChainOffer.All.Count > 0;
 
         public override void Init(GraphRoot root)
         {

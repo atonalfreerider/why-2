@@ -227,7 +227,10 @@ namespace Why.Frontier
                 float open = grown * grown * (3 - 2 * grown);
                 if (open <= 0.02f || near01 > 0.5f) continue;
                 float stands = picked ? Mathf.Clamp01((ChainState.Glow[i] - 0.085f) / 0.8f) : 1, quiet = (c.Node.chain == 0 ? 1 : 0.8f) * (c.Root ? 0.6f : 1);
-                c.Form.Light = Mathf.Lerp(0.62f * quiet, 1.7f, c.Lit) * Mathf.Lerp(0.2f, 1, stands);
+                c.Form.Light = Mathf.Lerp(0.45f * quiet, 1.7f, c.Lit) * Mathf.Lerp(0.2f, 1, stands);
+                // at rest they are thin lines round the crowns, broad only where one is asked about
+                c.Form.Broad = Mathf.Lerp(0.38f, 0.66f, c.Lit) * c.Form.Step;
+                c.Form.Thick = Mathf.Lerp(0.18f, 0.34f, c.Lit) * c.Form.Step;
                 c.Form.Open = open;
                 drawn.Add(c.Form);
             }

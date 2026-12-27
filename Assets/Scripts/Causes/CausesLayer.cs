@@ -4,6 +4,7 @@ using System.Text;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
+using Why.Laws;
 using Why.UI;
 
 namespace Why.Causes
@@ -18,7 +19,7 @@ namespace Why.Causes
     /// The arcs are one mesh in world space, written again only while the camera or the warp moves or something fades; the
     /// lights run in the shader (Why/Cause).
     /// </summary>
-    public sealed class CausesLayer : GraphLayer
+    public sealed partial class CausesLayer : GraphLayer
     {
         /// <summary>The layer of the scene shown.</summary>
         public static CausesLayer Current { get; private set; }
@@ -123,6 +124,10 @@ namespace Why.Causes
             /// <summary>Its lowest point, in the world and on screen (pixels from the bottom left).</summary>
             public Vector3 Low;
             public Vector2 LowAt;
+
+            /// <summary>The law of the book that carries it, once sought.</summary>
+            public Law Law;
+            public bool Sought;
         }
 
         GraphRoot root;
@@ -201,6 +206,7 @@ namespace Why.Causes
             material = new Material(Shader.Find("Why/Cause")) { renderQueue = GraphMaterials.QueueOverlay };
             view = AddMesh("Causes", mesh, material);
             view.enabled = false;
+            MakeFormulas();
         }
 
         void OnDestroy()
@@ -208,6 +214,7 @@ namespace Why.Causes
             if (Current == this) Current = null;
             if (mesh != null) Destroy(mesh);
             if (material != null) Destroy(material);
+            DropFormulas();
         }
 
         /// <summary>Opens the card on a turning point (null closes it).</summary>
@@ -302,6 +309,7 @@ namespace Why.Causes
                 if (view.enabled) view.enabled = false;
                 if (Hovered != null) Hovered = null;
                 if (labelsDirty) Label();
+                TickFormulas(rig, dt);
                 return;
             }
 
@@ -327,6 +335,7 @@ namespace Why.Causes
             if (easing || moved) PlaceSentences();
             dirty = false;
             if (!view.enabled) view.enabled = true;
+            TickFormulas(rig, dt);
         }
 
         /// <summary>The frontier has the screen: the clock's names are put away for it, or the camera is near in its own view.</summary>
@@ -508,6 +517,18 @@ namespace Why.Causes
                 dots[touched.Index].WantSize = 5.2f;
             }
 
+            // the pointer is on a law's name somewhere: the arc where it works stands out
+            Law lit = touched == null ? LawDesk.Pointed : null;
+            if (lit != null)
+            {
+                foreach (Arc arc in route)
+                {
+                    if (!Carries(arc, lit)) continue;
+                    arc.Want = LitAlpha;
+                    arc.WantWidth = 3f;
+                }
+            }
+
             int still = on != null ? route.IndexOf(on) : -1;
             if (still >= 0) lightArc = still;
             else FindLight(onChain);
@@ -617,6 +638,8 @@ namespace Why.Causes
             made.Width = 1.7f;
             made.Role = 0;
             made.Place = -1;
+            made.Law = null;
+            made.Sought = false;
             arcs.Add(made);
             return made;
         }

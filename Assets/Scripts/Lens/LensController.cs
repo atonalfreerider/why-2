@@ -53,9 +53,9 @@ namespace Why.Lens
             if (!lensActive && GraphWarp.Target.Unroll < 0.5f) return;
             if (kb.rightBracketKey.wasPressedThisFrame) Rescale(0.5);
             if (kb.leftBracketKey.wasPressedThisFrame) Rescale(2.0);
-            if (kb.lKey.wasPressedThisFrame)
+            // elsewhere L unfolds what rules there (Why.Laws.LawColumn)
+            if (lensActive && kb.lKey.wasPressedThisFrame)
             {
-                if (!lensActive) AdoptCurrentWindow();
                 linearity = (linearity + 1) % LinearityLevels.Length;
                 Apply(1.2f);
             }

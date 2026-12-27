@@ -346,6 +346,12 @@ namespace Why.UI
                     Entry e = Add(p.Name, Said(list.Key), p);
                     e.Late = list.Key == "event" || list.Key == "path";
                     e.Size = float.IsNaN(p.Steps) ? 0 : p.Steps;
+                    // a law is found by its name, its title and who found it, and says whose it is
+                    if (p.Data is Why.Laws.Law law)
+                    {
+                        e.Folded = Fold(law.name + " | " + law.title + " | " + law.who);
+                        e.Note = law.who.Length > 0 && law.who.Length <= 26 ? "law, " + law.who : "law";
+                    }
                 }
             }
         }
@@ -475,7 +481,23 @@ namespace Why.UI
             }
 
             nothing.gameObject.SetActive(count == 0);
+            // a law's name and whose it is are longer than a place's: the list grows for them on a wide screen
+            bool laws = false;
+            for (int i = 0; i < count; i++) laws |= found[i].Pick?.Data is Why.Laws.Law;
+            if (beside) Widen(laws ? 440 : Width);
             Size();
+        }
+
+        void Widen(float wide)
+        {
+            if (list.sizeDelta.x == wide) return;
+            list.sizeDelta = new Vector2(wide, list.sizeDelta.y);
+            for (int i = 0; i < MaxHits; i++)
+            {
+                hits[i].Rect.sizeDelta = new Vector2(wide - 12, RowHeight);
+                hits[i].Note.rectTransform.sizeDelta = new Vector2(Mathf.Max(200, wide - 200), 24);
+                if (i < count) hits[i].Name.rectTransform.sizeDelta = new Vector2(wide - 48 - HudKit.Measure(hits[i].Note, found[i].Note).x, 24);
+            }
         }
 
         void Go(int i)
@@ -509,6 +531,10 @@ namespace Why.UI
             {
                 FrontierState.Picked = FrontierPlaces.City(e.City);
                 FrontierPlaces.GoCity(e.City);
+            }
+            else if (e.Pick.Clicked != null)
+            {
+                e.Pick.Clicked(); // a law has no place: its card opens where one is
             }
             else
             {

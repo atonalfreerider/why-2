@@ -446,7 +446,7 @@ namespace Why.UI
         ChainFateStage.Thing laidFirst, laidSecond;
         int said = -1, seen = -1;
         float laidYears = -1, laidScale, laidEnd, buttons;
-        bool saidUpright;
+        bool saidUpright, held;
 
         public ChainFateLines(RectTransform parent)
         {
@@ -515,7 +515,9 @@ namespace Why.UI
             if (t.text.Length == 0) return y;
             Vector2 box = most > 0 ? FrontierUi.Balanced(t, most) : HudKit.Measure(t, t.text);
             float half = 0.5f * box.x + 12;
-            s.Clear = Mathf.Clamp01((y - box.y - floor) / 16 + 1) * Mathf.Clamp01(x / 60 + 1) * Mathf.Clamp01((size.x - x) / 60 + 1);
+            // on a screen held upright a line is there whole or not at all: half faded it cannot be read
+            float low = (y - box.y - floor) / 16 + 1;
+            s.Clear = (held ? low >= 0.75f ? 1 : 0 : Mathf.Clamp01(low)) * Mathf.Clamp01(x / 60 + 1) * Mathf.Clamp01((size.x - x) / 60 + 1);
             t.rectTransform.Place(Vector2.zero, new Vector2(0.5f, 1), new Vector2(2 * half > size.x ? 0.5f * size.x : Mathf.Clamp(x, half, size.x - half), y), box);
             return y - box.y;
         }
@@ -612,10 +614,20 @@ namespace Why.UI
         {
             // over the names of the ways to see; on a screen held upright over the buttons
             floor = portrait ? 276 : 122;
-            float low = Lay(first, ChainFateStage.First, two, portrait, Mathf.Max(buttons, offers));
-            if (two) low = Mathf.Min(low, Lay(second, ChainFateStage.Second, true, portrait, 0));
+            held = portrait;
+            float low = Lay(first, ChainFateStage.First, two, portrait, Mathf.Max(buttons, offers), out Vector2 wears);
+            Vector2 other = default;
+            if (two) low = Mathf.Min(low, Lay(second, ChainFateStage.Second, true, portrait, 0, out other));
             float middle = two || portrait ? 0.5f * size.x : 0.5f * (On(ChainFateStage.First.Today.At).x + On(ChainFateStage.First.Then.At).x);
-            Put(source, middle, low - (portrait ? 8 : 10), portrait ? size.x - 2 * HudKit.PortraitMargin : 760);
+            float most = portrait ? size.x - 2 * HudKit.PortraitMargin : 760, wide = two ? portrait ? 0.46f * size.x : 430 : most;
+            // upright there is not always room for what wears the moat and for where it was counted: then only the latter stands, right under the odds
+            bool both = !portrait || Mathf.Min(Under(first, wears.y, wide), two ? Under(second, other.y, wide) : float.MaxValue) - 8 - High(source, most) >= floor - 4;
+            // of a person it is said here that nobody counted it for nurses alone: that stays
+            float end = Wears(first, ChainFateStage.First, wears, wide, both);
+            if (two) end = Mathf.Min(end, Wears(second, ChainFateStage.Second, other, wide, both));
+            // on a small screen held upright the rule and the source have just room between the odds and what is offered
+            if (portrait) floor = 266;
+            Put(source, middle, Mathf.Min(low, end) - (!portrait ? 10 : both ? 8 : 4), most);
             if (!portrait) rule.rectTransform.Place(Vector2.zero, Vector2.zero, new Vector2(HudKit.Margin, (size.x < 1640 ? 142 : HudKit.Margin) + 47), HudKit.Measure(rule, rule.text));
 
             // the way back: in the place it has for whatever is picked
@@ -643,8 +655,24 @@ namespace Why.UI
             return Mathf.Max(Over(t) + (two ? 48 : 26), crown + 40) + (portrait ? 54 : 74);
         }
 
-        /// <summary>The words of one thing round its crowns, to the right of all that stands at the left; returns where the last of them ends.</summary>
-        float Lay(Block b, ChainFateStage.Thing t, bool two, bool portrait, float from)
+        static float High(Said s, float most) => s.Text.text.Length == 0 ? 0 : FrontierUi.Balanced(s.Text, most).y;
+
+        /// <summary>Where a thing's words would end with what wears its moat.</summary>
+        static float Under(Block b, float y, float most) => y - High(b.Wears, most);
+
+        /// <returns>Where it ends; where it was asked to stand if it is left out.</returns>
+        float Wears(Block b, ChainFateStage.Thing t, Vector2 at, float most, bool stands)
+        {
+            if (stands || t.Person) return Put(b.Wears, at.x, at.y, most);
+            b.Wears.Clear = 0;
+            return float.MaxValue;
+        }
+
+        /// <summary>
+        /// The words of one thing round its crowns, to the right of all that stands at the left; returns where its odds end, and where what wears
+        /// its moat would stand.
+        /// </summary>
+        float Lay(Block b, ChainFateStage.Thing t, bool two, bool portrait, float from, out Vector2 wears)
         {
             bool pair = !(two && portrait);
             Vector3 then = t.Then.At, today = pair ? t.Today.At : then;
@@ -653,9 +681,27 @@ namespace Why.UI
 
             // over the field: how large one in ten of them got, or the one that plays; a field that goes on past the top of the screen has them there
             Vector2 high = HudKit.Measure(b.High.Text, b.High.Text.text);
-            Put(b.High, field, Mathf.Min(Over(t) + 8 + high.y, size.y - (portrait ? 190 : 84)));
+            float over = Mathf.Min(Over(t) + 8 + high.y, size.y - (portrait ? 190 : 84));
+            bool halves = two && portrait;
+            if (!halves) Put(b.High, field, over);
 
             float w = b.Name.Fit(), above = middle, tall = 1;
+            if (halves)
+            {
+                // two side by side: each keeps to its half, a long name in two lines
+                float room = 0.5f * size.x - 24;
+                if (w > room && b.Name.Text.text.IndexOf('\n') < 0) b.Name.Text.text = Broken(b.Name.Text.text);
+                if (b.Name.Text.text.IndexOf('\n') >= 0) (w, tall) = (HudKit.Measure(b.Name.Text, b.Name.Text.text).x, 2);
+                if (w > room)
+                {
+                    b.Name.Text.fontSize *= room / w;
+                    w = room;
+                }
+
+                float left = middle < 0.5f * size.x ? 0 : 0.5f * size.x;
+                above = Mathf.Clamp(middle, left + 0.5f * w + 12, left + 0.5f * size.x - 0.5f * w - 12);
+            }
+
             if (!two && portrait)
             {
                 // to the left of what stands over the field; a long name takes two lines there
@@ -670,11 +716,15 @@ namespace Why.UI
             }
 
             float at = Mathf.Min(Top(t, two, portrait), size.y - (portrait ? 212 : 96)) + 16 * (tall - 1);
+            // upright the name stays under the line that leads back
+            if (portrait && FrontierWalk.RowAt != Vector2.zero) at = Mathf.Min(at, size.y - FrontierWalk.RowAt.y - 30 - 22 * tall);
             // beside the buttons at the left, not over them
             if (!portrait && size.y - at + 50 > Asks - 12 && size.y - at - 22 < Asks + 84)
                 above = Mathf.Max(above, from + 28 + 0.5f * Mathf.Max(w, HudKit.Measure(b.Moat.Text, b.Moat.Text.text).x));
             b.Name.Rect.Place(Vector2.zero, new Vector2(0.5f, 0.5f), new Vector2(above, at), new Vector2(w + 12, 44 * tall));
-            Put(b.Moat, above, at - (portrait ? 16 : 22) * tall);
+            float moat = Put(b.Moat, above, at - (portrait ? 16 : 22) * tall, halves ? 0.5f * size.x - 24 : 0);
+            // and the largest of them under its own moat, not across it
+            if (halves) Put(b.High, above, Mathf.Min(over, moat - 4));
             if (b.Today.Text.gameObject.activeSelf != pair) b.Today.Text.gameObject.SetActive(pair);
             float y = Mathf.Min(foot.y, feet.y) - (portrait ? 22 : 33);
             if (pair) Put(b.Today, foot.x, y);
@@ -683,7 +733,8 @@ namespace Why.UI
             Put(b.Gone, field, y);
             if (!t.Person) y -= HudKit.Measure(b.Gone.Text, "Ag").y;
             y -= portrait ? 10 : 12;
-            return Put(b.Wears, !two && portrait ? 0.5f * size.x : middle, y, two ? portrait ? 0.46f * size.x : 430 : portrait ? size.x - 2 * HudKit.PortraitMargin : 760);
+            wears = new Vector2(!two && portrait ? 0.5f * size.x : middle, y);
+            return portrait ? y + 10 : float.MaxValue;
         }
 
         /// <summary>A name in two lines, as even as its words allow.</summary>

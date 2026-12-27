@@ -94,12 +94,16 @@ namespace Why.Laws
             layout = chosen = date = version = -1;
             StaysLayer stays = StaysLayer.Now;
             if (stays == null) return;
+            // a text is measured only while it is active
+            fade.Snap(1);
             for (int i = 0; i < stays.Kins.Length; i++)
             {
                 int k = i;
                 string name = stays.Kins[i].Data.name;
                 words.Add(new FrontierWord(groups, name, name, WordSize, FrontierUi.Quiet, () => StaysLayer.Now?.Choose(k)));
             }
+
+            fade.Snap(0);
         }
 
         /// <summary>The picture has the screen: not beside the clock, not under a walk or a tour.</summary>
@@ -275,6 +279,8 @@ namespace Why.Laws
             date = stays.Date;
             seen = sees;
             float scale = Mathf.Max(1e-4f, canvas.scaleFactor);
+            // upright the rows stand close: the two lines sit right under the neck
+            float first = ScreenLayout.IsPortrait ? 13 : 25, second = ScreenLayout.IsPortrait ? 31 : 45;
             StaysLayer.Seat pointed = null;
             foreach (Under u in under)
             {
@@ -286,8 +292,8 @@ namespace Why.Laws
                 if (!moved) continue;
                 Vector3 p = cam.WorldToScreenPoint(StaysLayer.FootOf(u.Seat));
                 Vector2 at = new Vector2(p.x, p.y) / scale;
-                u.Name.Rect.Place(Vector2.zero, new Vector2(0.5f, 0.5f), new Vector2(Mathf.Round(at.x), Mathf.Round(at.y - 22)), u.Name.Rect.sizeDelta);
-                u.Number.rectTransform.Place(Vector2.zero, new Vector2(0.5f, 0.5f), new Vector2(Mathf.Round(at.x), Mathf.Round(at.y - 43)), new Vector2(160, 20));
+                u.Name.Rect.Place(Vector2.zero, new Vector2(0.5f, 0.5f), new Vector2(Mathf.Round(at.x), Mathf.Round(at.y - first)), u.Name.Rect.sizeDelta);
+                u.Number.rectTransform.Place(Vector2.zero, new Vector2(0.5f, 0.5f), new Vector2(Mathf.Round(at.x), Mathf.Round(at.y - second)), new Vector2(160, 20));
             }
 
             stays.Named = pointed;

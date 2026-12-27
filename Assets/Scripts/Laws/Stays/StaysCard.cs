@@ -19,7 +19,7 @@ namespace Why.Laws
 
             string such = p.such.Length >= last ? p.such[last - 1] : "";
             string office = Capital(p.office);
-            card.Text = Join((office.Length > 0 ? office + "." : ""), p.since) + "\n" + Join(p.why, such);
+            card.Text = Join((office.Length > 0 ? office + "." : ""), p.since) + "\n\n" + p.why + (such.Length > 0 ? "\n\n" + such : "");
 
             for (int d = 1; d <= last && d - 1 < p.chance.Length; d++)
                 card.Row(Capital(dates[d].name), seat.Says[d], p.chance[d - 1], kin.Tier);
@@ -27,7 +27,12 @@ namespace Why.Laws
             string reads = p.reader.Length >= last
                 ? $"A reading model that knows the names says {UnityEngine.Mathf.RoundToInt(100 * p.reader[last - 1]).ToString(CultureInfo.InvariantCulture)} for {(dates[last].name.StartsWith("end of", System.StringComparison.Ordinal) ? "the " : "")}{dates[last].name}."
                 : "";
-            card.Source = Join(book.never, reads) + "\n" + book.readerIs;
+            // what the reader is begins with what was just said of it: that sentence is not said twice
+            string is_ = book.readerIs;
+            const string Said = "A reading model that knows the names";
+            int stop = is_.StartsWith(Said, System.StringComparison.Ordinal) ? is_.IndexOf(". ", System.StringComparison.Ordinal) : -1;
+            if (reads.Length > 0 && stop > 0) is_ = is_.Substring(stop + 2);
+            card.Source = book.never + "\n\n" + Join(reads, is_);
             return card;
         }
 

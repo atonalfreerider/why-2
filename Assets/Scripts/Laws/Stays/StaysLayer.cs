@@ -112,6 +112,10 @@ namespace Why.Laws
         float goal, waited, run = -1, carded, carding;
         bool auto, dragged, wasOpen, everOpen, dirty = true;
         int screen = -1, hovered = -1;
+
+        // one head alone and large, with a chance told by a list of pictures
+        Seat alone;
+        float aloneAt;
         Pick picked;
         float pickedFor;
 
@@ -161,6 +165,24 @@ namespace Why.Laws
                 else Choose(k);
             });
             FrontierShots.Setting("date", v => Stand(float.Parse(v, NumberStyles.Float, plain)));
+            FrontierShots.Setting("solo", v =>
+            {
+                string[] p = v.Split(',');
+                alone = null;
+                screen = -1;
+                if (p.Length < 2) return;
+                for (int k = 0; k < Kins.Length; k++)
+                {
+                    Seat s = Array.Find(Kins[k].Seats, x => x.Who.id == p[0]);
+                    if (s == null) continue;
+                    Choose(k);
+                    alone = s;
+                    aloneAt = float.Parse(p[1], NumberStyles.Float, plain);
+                    return;
+                }
+
+                Debug.LogError($"[Why] frontier shots: nobody knows a head '{p[0]}'");
+            });
             FrontierShots.Setting("head", v =>
             {
                 if (v == "none")
@@ -194,6 +216,9 @@ namespace Why.Laws
 
         static Color Light(Color shown) => Color.Lerp(shown, shown.linear, 0.6f);
 
+        /// <summary>The steel of states, a little more blue than in words, so that a lit facet does not read as grey.</summary>
+        static readonly Color Steel = Light(new Color(0.52f, 0.66f, 0.86f));
+
         Kin Make(TodayBook.Group g)
         {
             TodayBook.Person[] all = book.In(g);
@@ -220,7 +245,7 @@ namespace Why.Laws
             Kin kin = new Kin
             {
                 Data = g,
-                Tier = g.steel ? Light(FrontierLaw.State) : rich ? Light(FrontierLaw.Capital) : PeoplesData.Blue,
+                Tier = g.steel ? Steel : rich ? Light(FrontierLaw.Capital) : PeoplesData.Blue,
                 Score = (book.title + " " + g.counted).Trim() + "\n" + g.foot,
                 Seats = new Seat[all.Length]
             };
@@ -460,6 +485,7 @@ namespace Why.Laws
         /// <summary>The chance of a head where the line stands: whole today, straight between two dates.</summary>
         float Chance(Seat s)
         {
+            if (s == alone) return aloneAt;
             int a = Mathf.Clamp((int)Pos, 0, Dates - 1), b = Mathf.Min(a + 1, Dates - 1);
             float At(int d) => d == 0 ? 1 : d - 1 < s.Who.chance.Length ? s.Who.chance[d - 1] : 0;
             return Mathf.Lerp(At(a), At(b), Pos - a);
@@ -521,13 +547,21 @@ namespace Why.Laws
             float width = page.x - (tall ? 0 : 400 * carded);
             int front = kin.Front, back = tall || phone ? 0 : kin.Seats.Length - front;
             foreach (Seat s in kin.Seats) s.Stands = false;
+            if (alone != null)
+            {
+                Set(alone, 0.5f * page.x, 0.5f * page.y - 0.3f * page.y, Mathf.Min(0.6f * page.y, 0.7f * page.x), 0, page.x);
+                return;
+            }
 
             if (tall)
             {
                 int per = front > 10 ? 3 : 2, rows = (front + per - 1) / per;
-                float bottom = 214, top = page.y - 390, pitch = (top - bottom) / rows, cell = (width - 2 * 20) / per;
-                float high = Mathf.Max(60, Mathf.Min(pitch - 76, cell * 0.80f, 280));
-                float foot = bottom + 0.5f * (pitch - high - 76) + 56;
+                // between the lines under the heading and the three words; a name and its chance take `Block` under a head
+                Why.UI.HudKit.SafeInsets(UiFactory.CanvasScale, out float under_, out float over);
+                const float Block = 42;
+                float bottom = 146 + under_, top = page.y - 272 - over, pitch = (top - bottom) / rows, cell = (width - 2 * 20) / per;
+                float high = Mathf.Max(48, Mathf.Min(pitch - Block - 6, cell * 0.80f, 280));
+                float foot = bottom + 0.5f * (pitch - high - Block) + Block;
                 for (int i = 0; i < front; i++)
                 {
                     int row = i / per, inRow = Mathf.Min(per, front - row * per);
@@ -577,7 +611,7 @@ namespace Why.Laws
             float toEye = Mathf.Atan2(-s.Foot.x, -(d + z));
             float own = Mathf.Repeat(s.Index * 0.6180339f + 0.13f, 1);
             float side = Mathf.Clamp((x - 0.5f * width) / (0.5f * width), -1, 1);
-            float off = (34 + 12 * Mathf.Abs(side) + 12 * (own - 0.5f)) * Mathf.Deg2Rad;
+            float off = (27 + 12 * Mathf.Abs(side) + 12 * (own - 0.5f)) * Mathf.Deg2Rad;
             s.Yaw = toEye + (side < -0.02f || Mathf.Abs(side) <= 0.02f && s.Index % 2 == 0 ? -off : off);
         }
 

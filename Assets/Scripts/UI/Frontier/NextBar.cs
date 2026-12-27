@@ -508,6 +508,8 @@ namespace Why.UI
             float width = words.Count > 1 ? letters + gap * (words.Count - 1) : 0, foot = portrait ? bottom + 56 : 48;
             const float height = 66;
             row.Place(new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, foot), new Vector2(width, height));
+            // more words than a narrow screen holds, even close together: the whole row is drawn a little smaller, so that none is cut
+            row.localScale = Vector3.one * (portrait && width > size.x - 8 ? (size.x - 8) / width : 1);
             float x = 0;
             foreach (FrontierWord w in words) x = w.Place(x, 46) + gap;
             shade.rectTransform.Place(new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(size.x, portrait ? 260 : 170));

@@ -127,7 +127,8 @@ namespace Why.Laws
             Vector3[] unit = HeadShapes.Faces;
             Vector3 at = U(Mid(man.MindAt, woman.MindAt)), half = Mid(man.MindHalf, woman.MindHalf) / high;
             Vector3[] shards = new Vector3[unit.Length];
-            for (int i = 0; i < unit.Length; i++) shards[i] = at + Vector3.Scale(unit[i], half);
+            // a little smaller than the brain, so that no shard stands out of the shell
+            for (int i = 0; i < unit.Length; i++) shards[i] = at + Vector3.Scale(unit[i], 0.86f * half);
             return new StaysMesh(points, facets.ToArray(), beside, edges, shards, at, half) { Reach = reach };
         }
 

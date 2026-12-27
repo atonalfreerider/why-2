@@ -97,19 +97,19 @@ Shader "Why/LwStays"
                 // how long this facet has been off, as a share of the head; its place in the cloud
                 float gone = turn.y - v.middle.w;
                 float k = smoothstep(0.0, 0.04, gone), age = saturate(gone);
-                float far = k * (0.045 + 0.30 * (1.0 - exp(-3.0 * age)) * (0.15 + 0.85 * r1) + 0.06 * r1 * r1);
+                float far = k * (0.070 + 0.26 * (1.0 - exp(-3.0 * age)) * (0.15 + 0.85 * r1) + 0.07 * r1 * r1);
                 if (kind > 4.5) far *= 0.6;
                 float slow = WHY_TWO_PI * (WhyFlowCycles(0.045) + r3), slower = WHY_TWO_PI * (WhyFlowCycles(0.029) + r2);
                 float3 axis = normalize(float3(r1 - 0.5, r2 - 0.5, r3 - 0.5) + 0.001);
                 float angle = k * (0.5 + 1.8 * r2 + 0.30 * sin(slower + r1 * 6.0));
-                float shrink = 1.0 - k * (0.18 + 0.55 * saturate(far / 0.32));
+                float shrink = 1.0 - k * (0.34 + 0.46 * saturate(far / 0.30));
 
                 float3 way = v.drift * float3(1.0, 0.55, 1.0);
                 float3 mid = v.middle.xyz + way * far;
                 mid.y -= far * (0.20 + 0.55 * r2);
                 mid += k * 0.018 * float3(sin(slow), sin(slower), cos(slow + r1 * 6.0));
                 // nothing falls far below the neck: the name stands there
-                float foot = -0.05 - 0.05 * r1;
+                float foot = -0.01 - 0.03 * r1;
                 mid.y = lerp(mid.y, max(mid.y, foot), k);
                 float3 pos = mid + About(v.pos - v.middle.xyz, axis, angle) * shrink;
 
@@ -128,8 +128,8 @@ Shader "Why/LwStays"
                 o.outline = float4(Away(Turned(v.beyondA, s, c), eye), Away(Turned(v.beyondB, s, c), eye), Away(Turned(v.beyondC, s, c), eye),
                     dot(normalize(TransformObjectToWorldNormal(n)), eye) > 0 ? 1 : 0);
                 float alpha = saturate(tint.a);
-                o.face = float4(kind, k, saturate(far / 0.34), alpha);
-                float light = lerp(1.0, 0.40, turn.z);
+                o.face = float4(kind, k, saturate(far / 0.32), alpha);
+                float light = lerp(1.0, 0.34, turn.z);
                 o.tint = float4(tint.rgb, light);
                 float x = (obj.x - _StLight.x - (WhyFlowCycles(0.06) * 2.0 - 1.0) * _StLight.w) / max(_StLight.y, 1e-3);
                 o.more = float2(exp(-x * x) * _StLight.z * (1.0 - 0.6 * turn.z), turn.w);
@@ -159,23 +159,25 @@ Shader "Why/LwStays"
                 float give = lerp(1.0, 1.7, saturate(tier.b - tier.g - 0.1));
                 float breath = 1.0 + 0.06 * sin(WHY_TWO_PI * (WhyFlowCycles(0.09) + tier.r));
                 // farther off, fainter
-                float bright = i.tint.w * lerp(1.0, lerp(0.70, 0.22, far), k) * (1.0 + 0.35 * i.more.y);
+                // what is off is faint, behind still fainter
+                float bright = i.tint.w * lerp(1.0, lerp(0.44, 0.13, far) * lerp(0.6, 1.0, i.tint.w), k) * (1.0 + 0.35 * i.more.y);
                 float lit = i.more.x * (1.0 - 0.7 * k);
-                float3 solid = WhyFacetLight(tier * give, (0.07 + 1.20 * side) * bright, edge * 1.15 * bright, lit) * breath;
+                // a facet in place is firm and lit even where it looks away
+                float3 solid = WhyFacetLight(tier * give, (0.20 + 1.25 * side) * bright, edge * 1.15 * bright, lit) * breath;
 
                 if (kind > 4.5)
                 {
                     // the mind: in the vault, dimmer than the shell; one shard after another lights
                     float quiet = pow(saturate(sin(WHY_TWO_PI * (WhyFlowCycles(0.07) + chance * 7.3 + tier.g))), 10);
-                    float3 m = ST_MIND * (0.16 + 0.55 * side + 0.45 * quiet) * bright + float3(0.0, 0.015, 0.07) * bright;
+                    float3 m = ST_MIND * (0.08 + 0.28 * side + 0.30 * quiet) * bright + float3(0.0, 0.008, 0.035) * bright;
                     return half4(m * a, a);
                 }
 
                 if (_Part > 0.5)
                 {
                     // the glass of the vault: its near panes half clear, so that the mind shows; loose, a pane is as any facet
-                    float there = front > 0.5 ? lerp(0.58, 1.0, k) : lerp(0.22, 1.0, k);
-                    float3 pane = front > 0.5 ? lerp(solid, solid * 0.9, 1.0 - k) : lerp(tier * 0.03 * bright, solid, k);
+                    float there = front > 0.5 ? lerp(0.64, 1.0, k) : lerp(0.22, 1.0, k);
+                    float3 pane = front > 0.5 ? solid : lerp(tier * 0.03 * bright, solid, k);
                     there *= a;
                     return half4(pane * there, there);
                 }

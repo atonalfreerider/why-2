@@ -1,0 +1,16 @@
+{"era": "planets", "left_out": {}, "laws": [
+ {"id": "kepler-newton", "name": "How long a round trip takes", "title": "Kepler's third law, by Newton's gravity", "who": "Kepler 1619; Newton 1687",
+  "forms": ["pull"], "grade": "law",
+  "why_grade": "It foretold where to look for Neptune in 1846 and the return of Halley's comet to within a month. The tiny rest at Mercury is Einstein's.",
+  "tex": "P^2 = \\frac{4\\pi^2}{G M}\\,a^3", "line": "P² = 4π² a³ / (G M)",
+  "says": "The further out a planet is, the longer its round, and by how much is fixed.",
+  "symbols": [["P", "time for one round", "s"], ["a", "half the long axis of the path", "m"], ["M", "mass in the middle", "kg"], ["G", "strength of gravity", "m³/(kg s²)"]],
+  "starts": {"years_ago": 4568000000}, "still": true,
+  "foretells": "Where a planet, a moon or a satellite will be, and how heavy the thing is that it goes round.",
+  "sees": {"how_far": "about 5 million years for the inner planets", "what_ends_it": "chaos: a small error in where they are now grows tenfold every 10 million years or so"},
+  "holds": "Two bodies, slow against light, far from very heavy things.", "breaks": "Close to black holes and, by a hair, at Mercury; and where a third heavy body pulls too.",
+  "needs": ["einstein-field"], "hands_on": ["planet-temperature", "orbit-ice-ages"],
+  "check": {"question": "How long does Neptune take to go round the Sun once?", "measured": 164.79, "error": 0.1, "unit": "years", "basis": "measured", "fitted": false,
+            "source": "NASA planetary fact sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/", "read": "2026-12-27", "note": "example entry, to be checked"},
+  "sources": [{"what": "the law", "source": "Newton, Principia, book III", "url": ""}]}
+]}

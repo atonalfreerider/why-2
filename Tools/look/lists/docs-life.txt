@@ -1,0 +1,3 @@
+# The picture of the scene "Your life" in README.md: the made-up person, always.
+@1600x900
+ways view=ways wait=9

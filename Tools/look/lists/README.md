@@ -11,4 +11,4 @@ What the words in a line mean: `Docs/FRONTIER.md`, section "Testing". Groups div
 | `clock.txt` | The views of the clock, on the desktop and on a phone held upright. |
 | `ways-out.txt` | From a person, a moat, a stop or a future straight to another and back out: here a stage stayed empty or black before. |
 | `docs.txt` | The pictures in README.md and Docs (1600 by 900). |
-| `tiles.txt` | The pictures on the sheet of all views (key C): 512 by 288 in Assets/Resources/UI/views. "bare=1" leaves the interface out. "futures" is laid together from two. |
+| `tiles.txt`, `tiles-life.txt` | The pictures on the sheet of all views (key C). `python3 Tools/look/tiles.py --player P` takes them and lays them where they belong. "bare=1" leaves the interface out. |

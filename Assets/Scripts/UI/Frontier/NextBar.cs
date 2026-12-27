@@ -108,6 +108,15 @@ namespace Why.UI
             }
         }
 
+        /// <summary>
+        /// By how much the row of words stands higher than one line does: upright, more words than the screen holds inside its
+        /// margins go on two lines, and what lies over the row moves up by this.
+        /// </summary>
+        internal static float RowExtra { get; private set; }
+
+        /// <summary>From one line of the row to the next.</summary>
+        const float RowStep = 24f;
+
         public override void Init(GraphRoot graphRoot)
         {
             root = graphRoot;
@@ -504,14 +513,31 @@ namespace Why.UI
             }
 
             row.gameObject.SetActive(words.Count > 1);
-            if (portrait) gap = Mathf.Clamp((size.x - 2 * HudKit.PortraitMargin - letters) / Mathf.Max(1, words.Count - 1), 6, Gap);
+            float room = size.x - 2 * HudKit.PortraitMargin;
+            if (portrait) gap = Mathf.Clamp((room - letters) / Mathf.Max(1, words.Count - 1), 6, Gap);
             float width = words.Count > 1 ? letters + gap * (words.Count - 1) : 0, foot = portrait ? bottom + 56 : 48;
             const float height = 66;
+            // more words than a narrow screen holds, even close together: two lines, so that none is cut or drawn smaller
+            bool two = portrait && words.Count > 1 && width > room + 0.5f;
+            RowExtra = two ? RowStep : 0;
+            if (two)
+            {
+                int first = 0;
+                float above = 0;
+                while (first < words.Count - 1 && above < 0.5f * letters) above += words[first++].Fit();
+                float Wide(float of, int n) => of + Mathf.Clamp((room - of) / Mathf.Max(1, n - 1), 6, Gap) * (n - 1);
+                float upper = Wide(above, first), lower = Wide(letters - above, words.Count - first);
+                width = Mathf.Max(upper, lower);
+                float at = 0.5f * (width - upper), between = (upper - above) / Mathf.Max(1, first - 1);
+                for (int i = 0; i < first; i++) at = words[i].Place(at, 46 - RowStep) + between;
+                at = 0.5f * (width - lower);
+                between = (lower - letters + above) / Mathf.Max(1, words.Count - first - 1);
+                for (int i = first; i < words.Count; i++) at = words[i].Place(at, 46) + between;
+            }
+
             row.Place(new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, foot), new Vector2(width, height));
-            // more words than a narrow screen holds, even close together: the whole row is drawn a little smaller, so that none is cut
-            row.localScale = Vector3.one * (portrait && width > size.x - 8 ? (size.x - 8) / width : 1);
             float x = 0;
-            foreach (FrontierWord w in words) x = w.Place(x, 46) + gap;
+            if (!two) foreach (FrontierWord w in words) x = w.Place(x, 46) + gap;
             shade.rectTransform.Place(new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(size.x, portrait ? 260 : 170));
             lineW = 0;
             Pill();
@@ -528,7 +554,7 @@ namespace Why.UI
             if (portrait)
             {
                 // right under the card's foot
-                float y = bottom + 100;
+                float y = bottom + 100 + RowExtra;
                 pill.Place(new Vector2(1, 0), new Vector2(1, 0), new Vector2(-HudKit.PortraitMargin, y), size);
                 hide.Rect.Place(new Vector2(1, 0), new Vector2(1, 0.5f), new Vector2(-HudKit.PortraitMargin + 6, y + 38 + 16), hide.Rect.sizeDelta);
                 return;
@@ -642,7 +668,8 @@ namespace Why.UI
                 bool there = lineW <= 0 || Mathf.Abs(x - lineX) + Mathf.Abs(w - lineW) < 0.2f;
                 lineX = there ? x : Mathf.Lerp(lineX, x, k);
                 lineW = there ? w : Mathf.Lerp(lineW, w, k);
-                HudKit.PlaceTopLeft(underline, lineX, 61, new Vector2(lineW, 2));
+                // under its word, on whichever line that stands
+                HudKit.PlaceTopLeft(underline, lineX, 28 - under.anchoredPosition.y, new Vector2(lineW, 2));
             }
 
             Step now = Next();
@@ -810,7 +837,7 @@ namespace Why.UI
             // its ground is as wide as its words: what stands beside it stays bright
             Vector2 size = new Vector2(Mathf.Min(width, longest + 6), any || stopped ? 30 + (portrait ? tabs : high) : 0);
             HudKit.SafeInsets(UiFactory.CanvasScale, out float bottom, out float _);
-            if (portrait) tray.Place(Vector2.zero, Vector2.zero, new Vector2(HudKit.PortraitMargin, bottom + 99), size);
+            if (portrait) tray.Place(Vector2.zero, Vector2.zero, new Vector2(HudKit.PortraitMargin, bottom + 99 + RowExtra), size);
             else HudKit.PlaceTopLeft(tray, FrontierWalk.RowAt.x, columnTop + (s.y > 0 ? s.y + 22 : 0), size);
             trayEnd = columnTop + (s.y > 0 ? s.y + 22 : 0) + size.y;
             // where it lies over the picture it has a dark ground

@@ -404,7 +404,7 @@ namespace Why.UI
             List<(string, string)> rows = new List<(string, string)>();
             foreach ((int order, int index, string key, string title) in numbered) rows.Add((key, title));
             rows.Add(("Time track", "every view: click a name, a mark or a moment on the line, or drag along it"));
-            rows.Add(("In the present", "1 to 5 are its own questions; the other numbers still lead back"));
+            rows.Add(("In the present", "1 to 5 are its own questions, under What next 1 to 9 its pictures; the other numbers still lead back"));
             return rows.ToArray();
         }
 

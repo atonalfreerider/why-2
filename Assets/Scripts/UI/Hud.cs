@@ -429,6 +429,8 @@ namespace Why.UI
             if (!shown || kb == null || !kb.anyKey.wasPressedThisFrame || HudKit.TypingInField()) return;
             foreach (ViewPreset p in ViewPresets.All)
             {
+                // under "What next" 6 to 9 are words of its row (NextBar): they do not also lead away
+                if (FrontierMode.Now == Mode.Next && p.Key != KeyCode.Alpha0) continue;
                 if (LateKey(kb, p.Key)) root.Focus(p);
             }
         }

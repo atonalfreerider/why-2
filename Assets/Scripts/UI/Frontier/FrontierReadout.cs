@@ -175,6 +175,8 @@ namespace Why.UI
 
         /// <summary>How wide the legend may be, how wide the screen is between its margins, how far down it ends, and since when no year is written beside it.</summary>
         float footWidth = 330, across, footEnd, alone = 10;
+        Vector2 footAt;
+        float footTall, lifted;
         readonly UiFade pathFade, placesFade, footFade;
 
         /// <summary>How near the viewer has come.</summary>
@@ -270,7 +272,10 @@ namespace Why.UI
             across = size.x - 2 * m;
             over = !portrait && bottom > HudKit.Margin;
             footEnd = size.y - bottom;
-            foot.Place(Vector2.zero, Vector2.zero, new Vector2(m, bottom), new Vector2(330, KeyRow));
+            footAt = new Vector2(m, bottom);
+            footTall = size.y;
+            lifted = 0;
+            foot.Place(Vector2.zero, Vector2.zero, footAt, new Vector2(330, KeyRow));
             HudKit.PlaceTopLeft(light.rectTransform, 0, 0, new Vector2(330, 20));
             // two lines of the larger size, however long the sentence: the path under it is there to be clicked and must not move with the lens
             sentence.Text.fontSize = portrait ? 20 : OpeningSize;
@@ -289,6 +294,16 @@ namespace Why.UI
             {
                 headed = title;
                 person = string.IsNullOrEmpty(title) ? null : char.ToLowerInvariant(title[0]) + title.Substring(1);
+            }
+
+            // under "What next" the row at the foot may stand on two lines: what lies over it moves up with it
+            float lift = portrait && FrontierMode.Now == Mode.Next ? NextBar.RowExtra : 0;
+            if (lift != lifted)
+            {
+                lifted = lift;
+                footEnd = footTall - footAt.y - lift;
+                foot.Place(Vector2.zero, Vector2.zero, footAt + new Vector2(0, lift), new Vector2(330, KeyRow));
+                laid = false;
             }
 
             Come();

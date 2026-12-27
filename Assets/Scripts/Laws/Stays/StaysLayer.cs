@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
 using Why.Frontier;
+using Why.UI;
 
 namespace Why.Laws
 {
@@ -22,14 +23,23 @@ namespace Why.Laws
         /// <summary>As many heads as one mesh of a group holds (LwStays.shader).</summary>
         const int Most = 48;
 
-        /// <summary>Seconds after the picture has the screen before the line moves by itself, and for each step of it then.</summary>
-        const float Waits = 2f, Step = 1.35f;
+        /// <summary>
+        /// Seconds after the picture has the screen before the line moves by itself, for each step of it then, and for the rest at
+        /// each date between, where the numbers can be read.
+        /// </summary>
+        const float Waits = 2f, Step = 1f, Rest = 0.8f;
+
+        /// <summary>
+        /// What a facet takes to leave is this share of a head at rest; while a head falls fast the share is wider, so that no
+        /// facet takes less than about a fifth of a second and none pops.
+        /// </summary>
+        const float Narrow = 0.04f, Widest = 0.25f, Transit = 0.2f;
 
         /// <summary>Where the middle of the picture stands on the stage, and how far the eye is from it.</summary>
         const float Middle = 3.7f;
 
         static readonly int PlaceId = Shader.PropertyToID("_StPlace"), TurnId = Shader.PropertyToID("_StTurn"), TintId = Shader.PropertyToID("_StTint"),
-            LightId = Shader.PropertyToID("_StLight");
+            MoreId = Shader.PropertyToID("_StMore"), LightId = Shader.PropertyToID("_StLight");
 
         /// <summary>After the river, whose stage this stands on, and the next year.</summary>
         public override int Order => 58;
@@ -45,8 +55,8 @@ namespace Why.Laws
             /// <summary>The seat's short name ("Brazil").</summary>
             public string Short;
 
-            /// <summary>What stands under it at each date.</summary>
-            public string[] Says;
+            /// <summary>What stands under it at each date, and what the pointer says on it then.</summary>
+            public string[] Says, Called;
 
             public Pick Pick;
 
@@ -55,6 +65,18 @@ namespace Why.Laws
 
             public float High, Yaw;
             public bool Stands;
+
+            /// <summary>The share of it that is gone as it was last drawn, and how wide the share is in which its facets leave.</summary>
+            public float Gone = 1, Wide = Narrow;
+
+            /// <summary>How much of it is there beside the others: below 1 while another is shown alone above its card.</summary>
+            public float Shows = 1;
+
+            /// <summary>
+            /// Where its name stands from the foot of its neck, in units of the canvas: the middle of the words, or their left end
+            /// by the share <see cref="Left"/> (beside the head on a narrow screen).
+            /// </summary>
+            public float NameX, NameY, Left;
         }
 
         internal sealed class Kin
@@ -66,10 +88,21 @@ namespace Why.Laws
 
             public int Front;
             public Color Tier;
+
+            /// <summary>
+            /// How much lighter the mind is than in grey and gold heads, how much the near panes cover, and whether the mind is
+            /// drawn after them, in its own colour alone.
+            /// </summary>
+            public float Mind, Pane;
+
+            public bool Over;
+
             public string Score;
             public MeshRenderer Heads;
-            public readonly Vector4[] Place = new Vector4[Most], Turn = new Vector4[Most], Tint = new Vector4[Most];
-            public float Alpha, Told = -1;
+            public readonly Vector4[] Place = new Vector4[Most], Turn = new Vector4[Most], Tint = new Vector4[Most], More = new Vector4[Most];
+
+            /// <summary>Where the line stood when the group was left; how much of its heads has come together (0 to 1).</summary>
+            public float Pos, Gather, Alpha, Told = -1;
         }
 
         internal static StaysLayer Now { get; private set; }
@@ -84,6 +117,9 @@ namespace Why.Laws
         internal float Pos { get; private set; }
 
         internal int Dates => Kins[Chosen].Data.dates.Length;
+
+        /// <summary>The line rests at a date, or is held close to one: only then the numbers under the heads say what they show.</summary>
+        internal bool Settled => Mathf.Abs(Pos - Mathf.Round(Pos)) < 0.08f && (dragged || Mathf.Abs(Pos - goal) < 0.08f);
 
         /// <summary>The date nearest to where the line stands: the numbers are always one of the data's.</summary>
         internal int Date => Mathf.Clamp(Mathf.RoundToInt(Pos), 0, Dates - 1);
@@ -106,18 +142,21 @@ namespace Why.Laws
         static readonly CultureInfo plain = CultureInfo.InvariantCulture;
 
         StaysMesh shape;
-        Material solid, glass;
+        Material solid, glass, after;
         MaterialPropertyBlock block;
         TodayBook book;
-        float goal, waited, run = -1, carded, carding;
+        float goal, waited, run = -1, carded, carding, since, cardTop, topped, extra;
+        float runFrom, runTo;
         bool auto, dragged, wasOpen, everOpen, dirty = true;
-        int screen = -1, hovered = -1;
+        int screen = -1, hovered = -1, called = -1;
+
+        // the head whose card is open, or was until a moment ago
+        Seat read;
 
         // one head alone and large, with a chance told by a list of pictures
         Seat alone;
         float aloneAt;
         Pick picked;
-        float pickedFor;
 
         public override void Prepare(GraphContext ctx) { }
 
@@ -140,9 +179,11 @@ namespace Why.Laws
             glass = new Material(shader) { name = "Stays glass", renderQueue = 3101 };
             glass.SetFloat("_Part", 1);
             glass.SetFloat("_ZWrite", 0);
+            after = new Material(solid) { name = "Stays mind", renderQueue = 3102 };
             block = new MaterialPropertyBlock();
 
             List<Kin> kins = new List<Kin>();
+            read = null;
             foreach (TodayBook.Group g in book.groups)
             {
                 Kin kin = Make(g);
@@ -246,29 +287,37 @@ namespace Why.Laws
             {
                 Data = g,
                 Tier = g.steel ? Steel : rich ? Light(FrontierLaw.Capital) : PeoplesData.Blue,
+                // the mind would sink into blue facets, and turn violet behind gold ones
+                Mind = g.steel || rich ? 0 : 1,
+                Pane = rich ? 0.75f : g.steel ? 0.64f : 0.4f,
+                Over = rich,
                 Score = (book.title + " " + g.counted).Trim() + "\n" + g.foot,
                 Seats = new Seat[all.Length]
             };
             for (int i = 0; i < all.Length; i++)
             {
                 TodayBook.Person p = all[i];
-                Seat s = new Seat { Who = p, Index = i, Short = Short(p.seat), Says = new string[g.dates.Length] };
+                Seat s = new Seat { Who = p, Index = i, Short = Short(p.seat), Says = new string[g.dates.Length], Called = new string[g.dates.Length] };
                 // today everybody is there: it has no number, only what that means
                 s.Says[0] = rich ? "among the ten" : "in office";
+                // a number somebody judged is marked as such wherever it stands
+                string judged = p.judged ? "\u2248 " : "";
                 for (int d = 1; d < g.dates.Length; d++)
-                    s.Says[d] = d - 1 < p.chance.Length ? Mathf.RoundToInt(100 * p.chance[d - 1]).ToString(plain) + " in 100" : "";
+                    s.Says[d] = d - 1 < p.chance.Length ? judged + Mathf.RoundToInt(100 * p.chance[d - 1]).ToString(plain) + " in 100" : "";
+                for (int d = 0; d < g.dates.Length; d++) s.Called[d] = s.Short + ", " + s.Says[d];
                 kin.Seats[i] = s;
                 if (p.front) kin.Front++;
                 s.Pick = new Pick
                 {
-                    Kind = Kind, Id = "stays:" + p.id, Name = p.name, Data = s, Stand = () => Heart(s), Reach = () => 0.45f * s.High,
+                    // a head is named by its seat, as everywhere in the picture; the person stands on the card
+                    Kind = Kind, Id = "stays:" + p.id, Name = s.Called[0], Data = s, Stand = () => Heart(s), Reach = () => 0.45f * s.High,
                     Named = () => s.Who.front,
                     // no line is drawn to it: it would lie across other heads, and the head itself lights
                     AtName = () => (Behind(), Behind())
                 };
                 Seat seat = s;
                 Kin own = kin;
-                FrontierPicks.Add(this, s.Pick, 16, 0, float.PositiveInfinity, () => Open && Kins[Chosen] == own && seat.Stands && NextStage.Alone, Mode.Next);
+                FrontierPicks.Add(this, s.Pick, 16, 0, float.PositiveInfinity, () => Open && Kins[Chosen] == own && seat.Stands && seat.Shows > 0.5f && NextStage.Alone, Mode.Next);
             }
 
             return kin;
@@ -304,7 +353,8 @@ namespace Why.Laws
         bool INextView.Ready => Now == this;
         string INextView.Word => "Who stays";
         string INextView.Sentence => Kins[Chosen].Data.id == "richest" ? "Who will still be among the ten?" : "Who will still be in office?";
-        string INextView.Score => Kins[Chosen].Score;
+        // the words about the picture come with its heads, not over what was there before
+        string INextView.Score => Appear > 0 ? Kins[Chosen].Score : "";
 
         /// <summary>The years of the lands: the year the river was left at stays as it was.</summary>
         (int first, int last) INextView.Years => (FrontierState.First, FrontierState.Last);
@@ -321,25 +371,34 @@ namespace Why.Laws
         internal void Choose(int k)
         {
             if (k < 0 || k >= Kins.Length || k == Chosen) return;
-            // at the last date one stays at the last date, else at the same step
+            // the group that is left keeps its date while its heads go
+            Kins[Chosen].Pos = Pos;
+            // at the last date one stays at the last date, else at the same step; before the line was ever touched or had run
+            // to its end, the new group too opens today and runs once
             bool atLast = Pos > Dates - 1.5f;
             int step = Date;
             Chosen = k;
-            Pos = goal = atLast ? Dates - 1 : Mathf.Min(step, Dates - 1);
             run = -1;
+            dragged = false;
+            if (auto) Pos = goal = atLast ? Dates - 1 : Mathf.Min(step, Dates - 1);
+            else Pos = goal = waited = 0;
             Named = null;
             if (FrontierState.Picked?.Kind == Kind) FrontierState.Picked = null;
-            screen = -1;
+            carding = 0;
+            read = null;
+            screen = called = -1;
             dirty = true;
         }
 
-        /// <summary>The line is taken to a date; it moves there.</summary>
+        /// <summary>The line is taken to a date; it moves there, or is there at once where motion is switched off.</summary>
         internal void Go(int date)
         {
             auto = true;
             run = -1;
             dragged = false;
             goal = Mathf.Clamp(date, 0, Dates - 1);
+            if (Passage.Still) Pos = goal;
+            dirty = true;
         }
 
         /// <summary>The line is held by a hand, anywhere between two dates.</summary>
@@ -372,7 +431,8 @@ namespace Why.Laws
         {
             if (p == picked) return;
             picked = p?.Kind == Kind ? p : null;
-            pickedFor = 0;
+            if (picked?.Data is Seat s) read = s;
+            screen = -1;
             dirty = true;
         }
 
@@ -385,43 +445,47 @@ namespace Why.Laws
             float dt = GraphTime.Delta;
             if (!open)
             {
-                if (Open)
-                {
-                    Open = false;
-                    wasOpen = false;
-                    Named = null;
-                    Appear = 0;
-                    foreach (Kin k in Kins)
-                    {
-                        k.Alpha = 0;
-                        if (k.Heads != null) k.Heads.enabled = false;
-                    }
-                }
-
+                if (Open) Close();
                 if (NextState.Picture != NextPicture.Stays && FrontierState.Picked?.Kind == Kind) FrontierState.Picked = null;
                 return;
             }
 
             Open = true;
-            Appear = Mathf.MoveTowards(Appear, 1, dt / 0.7f);
-            bool here = FrontierMode.Now == Mode.Next && FrontierRoot.Here;
+            bool here = FrontierMode.Now == Mode.Next && FrontierRoot.Here, still = Passage.Still;
             if (!wasOpen)
             {
                 wasOpen = true;
-                if (here) rig.FlyTo(Pose(), everOpen ? 1.1f : 0.8f);
+                since = 0;
+                if (here) rig.FlyTo(Pose(), still ? 0 : everOpen ? 1.1f : 0.8f);
                 everOpen = true;
-                screen = -1;
+                screen = called = -1;
                 dirty = true;
             }
 
+            // the camera is there, and the words of what stood here before are gone, before the heads come
+            since += dt;
+            bool arrived = still || since >= 0.6f && !rig.Flying;
+            float appear = still ? 1 : Mathf.MoveTowards(Appear, arrived || Appear > 0 ? 1 : 0, dt / 0.3f);
+            if (appear != Appear) dirty = true;
+            Appear = appear;
+
             float to = picked != null ? 1 : 0;
-            if (picked != null) pickedFor += dt;
-            carding = Mathf.MoveTowards(carding, to, dt / 0.45f);
-            float eased = ScreenLayout.IsPortrait ? 0 : carding * carding * (3 - 2 * carding);
-            if (screen != ScreenLayout.Version || eased != carded)
+            float was = carding;
+            carding = still ? to : Mathf.MoveTowards(carding, to, dt / 0.45f);
+            if (carding != was) dirty = true;
+            float eased = carding * carding * (3 - 2 * carding);
+            bool tall = ScreenLayout.IsPortrait;
+            // upright the card comes up from below and grows when more is asked of it
+            float top = FrontierCardPanel.Reaches;
+            if (tall && picked != null && top > 0) cardTop = still || cardTop <= 0 ? top : Mathf.MoveTowards(cardTop, top, dt * 1600);
+            if (carding <= 0 && picked == null) cardTop = 0;
+            float row = NextBar.RowExtra;
+            if (screen != ScreenLayout.Version || eased != carded || cardTop != topped || row != extra)
             {
                 screen = ScreenLayout.Version;
                 carded = eased;
+                topped = cardTop;
+                extra = row;
                 Arrange();
                 dirty = true;
             }
@@ -430,49 +494,109 @@ namespace Why.Laws
 
             Kin kin = Kins[Chosen];
             if (kin.Heads == null) Build(kin);
-            int under = Named != null ? Named.Index : FrontierPicks.Hovered?.Data is Seat s && Array.IndexOf(kin.Seats, s) >= 0 ? s.Index : -1;
+            if (called != Date)
+            {
+                called = Date;
+                foreach (Seat s in kin.Seats) s.Pick.Name = s.Called[called];
+            }
+
+            int under = Named != null ? Named.Index : FrontierPicks.Hovered?.Data is Seat h && Array.IndexOf(kin.Seats, h) >= 0 ? h.Index : -1;
             if (under != hovered)
             {
                 hovered = under;
                 dirty = true;
             }
 
+            // one group goes before the next comes: no head of one stands through a head of the other
+            bool others = false;
+            foreach (Kin k in Kins) others |= k != kin && k.Alpha > 0.002f;
             foreach (Kin k in Kins)
             {
-                float alpha = Mathf.MoveTowards(k.Alpha, k == kin ? Appear : 0, dt / (k == kin ? 0.5f : 0.3f));
+                bool mine = k == kin, waits = mine && others && k.Alpha <= 0.002f;
+                float alphaTo = mine && !waits ? Appear : 0, gatherTo = mine && !waits && Appear > 0 ? 1 : 0;
+                float alpha = still ? alphaTo : Mathf.MoveTowards(k.Alpha, alphaTo, dt / (mine ? 0.25f : 0.35f));
+                float gather = still ? mine ? gatherTo : k.Gather : Mathf.MoveTowards(k.Gather, gatherTo, dt / (mine ? 0.9f : 0.7f));
                 if (k.Heads == null) continue;
                 bool seen = alpha > 0.002f && NextStage.Shown > 0.002f;
                 if (k.Heads.enabled != seen) k.Heads.enabled = seen;
                 float shown = alpha * Mathf.Clamp01(NextStage.Shown * NextStage.Shown);
-                if (!dirty && shown == k.Told && alpha == k.Alpha) continue;
+                bool tell = dirty || shown != k.Told || alpha != k.Alpha || gather != k.Gather;
                 k.Alpha = alpha;
-                if (seen) Tell(k, shown);
+                k.Gather = gather;
+                if (!seen) continue;
+                tell |= Loosen(k, dt, still);
+                if (tell) Tell(k, shown);
             }
 
             dirty = false;
         }
 
-        /// <summary>The line of time: by itself once, then where it is left.</summary>
+        /// <summary>The picture has lost the screen.</summary>
+        void Close()
+        {
+            Open = false;
+            wasOpen = false;
+            Named = null;
+            Appear = carding = cardTop = 0;
+            read = null;
+            foreach (Kin k in Kins)
+            {
+                k.Alpha = k.Gather = 0;
+                foreach (Seat s in k.Seats)
+                {
+                    s.Gone = 1;
+                    s.Wide = Narrow;
+                }
+
+                if (k.Heads != null) k.Heads.enabled = false;
+            }
+
+            // a run that was not seen to its end starts again from today
+            if (auto) return;
+            Pos = goal = waited = 0;
+            run = -1;
+        }
+
+        /// <summary>How much of a group's heads has come together, eased.</summary>
+        static float Together(Kin k) => k.Gather * k.Gather * (3 - 2 * k.Gather);
+
+        /// <summary>How much of a head's name is there: it comes once the head is nearly whole.</summary>
+        internal float NameShows(Seat s) => Kins[Chosen].Alpha * Mathf.Clamp01(2.2f * Kins[Chosen].Gather - 1.2f) * s.Shows;
+
+        /// <summary>What is gone of each head now, and how wide the share is in which its facets leave. True when either has changed.</summary>
+        bool Loosen(Kin k, float dt, bool still)
+        {
+            bool changed = false;
+            float together = Together(k);
+            foreach (Seat s in k.Seats)
+            {
+                float gone = 1 - Chance(k, s) * together;
+                float want = still || dt <= 0 ? Narrow : Mathf.Clamp(Mathf.Abs(gone - s.Gone) / dt * Transit, Narrow, Widest);
+                float wide = still ? Narrow : Mathf.MoveTowards(s.Wide, want, dt * (want > s.Wide ? 3 : 0.5f));
+                changed |= gone != s.Gone || wide != s.Wide;
+                s.Gone = gone;
+                s.Wide = wide;
+            }
+
+            return changed;
+        }
+
+        /// <summary>The line of time: by itself once, date by date, then where it is left.</summary>
         void Move(float dt, bool here)
         {
             float was = Pos;
-            bool quiet = FrontierWalk.Running || GraphRoot.Instance.TourActive;
-            if (!auto && !quiet && here && NextStage.Alone && Appear >= 1)
+            if (!auto)
             {
-                waited += dt;
-                if (waited >= Waits && run < 0) run = 0;
-                if (run >= 0)
+                bool quiet = FrontierWalk.Running || GraphRoot.Instance.TourActive;
+                if (quiet || !here || !NextStage.Alone || Appear < 1 || Kins[Chosen].Gather < 1)
                 {
-                    run = Mathf.Min(1, run + dt / (Step * (Dates - 1)));
-                    Pos = goal = (Dates - 1) * run * run * (3 - 2 * run);
-                    if (run >= 1)
-                    {
-                        auto = true;
-                        run = -1;
-                    }
+                    // it goes on from where it stood
+                    run = -1;
+                    waited = Mathf.Min(waited, 1);
                 }
+                // while a card is read nothing moves under it
+                else if (picked == null) Run(dt);
             }
-            else if (!auto) run = -1;
             else if (Pos != goal)
             {
                 float speed = dragged ? Mathf.Max(3, Mathf.Abs(goal - Pos) * 14) : Mathf.Max(1.1f, Mathf.Abs(goal - Pos) * 2.2f);
@@ -482,13 +606,50 @@ namespace Why.Laws
             if (Pos != was) dirty = true;
         }
 
-        /// <summary>The chance of a head where the line stands: whole today, straight between two dates.</summary>
-        float Chance(Seat s)
+        void Run(float dt)
+        {
+            int last = Dates - 1;
+            if (run < 0)
+            {
+                waited += dt;
+                if (waited < Waits) return;
+                if (Passage.Still)
+                {
+                    Pos = goal = last;
+                    auto = true;
+                    return;
+                }
+
+                run = 0;
+                runFrom = Pos;
+                runTo = Mathf.Min(last, Mathf.Floor(Pos + 0.001f) + 1);
+            }
+
+            run += dt / Step;
+            float t = Mathf.Clamp01(run);
+            Pos = goal = Mathf.Lerp(runFrom, runTo, t * t * (3 - 2 * t));
+            if (run < 1) return;
+            if (runTo >= last)
+            {
+                auto = true;
+                run = -1;
+            }
+            else if (run >= 1 + Rest / Step)
+            {
+                run = 0;
+                runFrom = runTo;
+                runTo += 1;
+            }
+        }
+
+        /// <summary>The chance of a head where its group's line stands: whole today, straight between two dates.</summary>
+        float Chance(Kin k, Seat s)
         {
             if (s == alone) return aloneAt;
-            int a = Mathf.Clamp((int)Pos, 0, Dates - 1), b = Mathf.Min(a + 1, Dates - 1);
+            float pos = k == Kins[Chosen] ? Pos : k.Pos;
+            int dates = k.Data.dates.Length, a = Mathf.Clamp((int)pos, 0, dates - 1), b = Mathf.Min(a + 1, dates - 1);
             float At(int d) => d == 0 ? 1 : d - 1 < s.Who.chance.Length ? s.Who.chance[d - 1] : 0;
-            return Mathf.Lerp(At(a), At(b), Pos - a);
+            return Mathf.Lerp(At(a), At(b), pos - a);
         }
 
         void Build(Kin kin)
@@ -497,7 +658,7 @@ namespace Why.Laws
             // the heads are placed by the shader: the mesh reaches over all of the stage
             Mesh mesh = shape.Make("Stays " + kin.Data.id, ids, new Bounds(new Vector3(0, Middle, 0), new Vector3(60, 30, 20)));
             MeshRenderer r = AddMesh("Stays " + kin.Data.id, mesh, solid);
-            r.sharedMaterials = new[] { solid, glass };
+            r.sharedMaterials = new[] { solid, glass, kin.Over ? after : solid };
             r.transform.SetParent(NextStage.Transform, false);
             r.enabled = false;
             kin.Heads = r;
@@ -506,24 +667,27 @@ namespace Why.Laws
         void Tell(Kin kin, float shown)
         {
             kin.Told = shown;
-            bool any = picked != null;
+            bool mine = kin == Kins[Chosen], any = mine && picked != null;
             for (int i = 0; i < kin.Seats.Length; i++)
             {
                 Seat s = kin.Seats[i];
-                bool this_ = picked != null && picked.Data == s;
-                float lit = this_ ? 1 : i == hovered ? 0.8f : 0;
+                bool this_ = any && picked.Data == s, pointed = mine && i == hovered;
+                float lit = this_ ? 1 : pointed ? 0.8f : 0;
                 float behind = s.Who.front ? 0 : 1;
                 // while one head's card is open the others stand back
                 if (any && !this_) behind = Mathf.Max(behind, 0.6f * carding);
-                if (this_) behind = 0;
+                // and the one pointed at comes forward in light
+                if (this_ || pointed) behind = 0;
                 kin.Place[i] = new Vector4(s.Foot.x, s.Foot.y, s.Foot.z, s.High);
-                kin.Turn[i] = new Vector4(s.Yaw, 1 - Chance(s), behind, lit);
-                kin.Tint[i] = new Vector4(kin.Tier.r, kin.Tier.g, kin.Tier.b, s.Stands ? shown : 0);
+                kin.Turn[i] = new Vector4(s.Yaw, s.Gone, behind, lit);
+                kin.Tint[i] = new Vector4(kin.Tier.r, kin.Tier.g, kin.Tier.b, s.Stands ? shown * s.Shows : 0);
+                kin.More[i] = new Vector4(s.Wide, kin.Mind, kin.Pane, 0);
             }
 
             block.SetVectorArray(PlaceId, kin.Place);
             block.SetVectorArray(TurnId, kin.Turn);
             block.SetVectorArray(TintId, kin.Tint);
+            block.SetVectorArray(MoreId, kin.More);
             float half = 0.5f * UiFactory.CanvasSize.x * World();
             block.SetVector(LightId, new Vector4(0, 0.16f * half, 0.55f, 1.5f * half));
             kin.Heads.SetPropertyBlock(block);
@@ -546,7 +710,15 @@ namespace Why.Laws
             bool tall = ScreenLayout.IsPortrait, phone = SystemInfo.deviceType == DeviceType.Handheld;
             float width = page.x - (tall ? 0 : 400 * carded);
             int front = kin.Front, back = tall || phone ? 0 : kin.Seats.Length - front;
-            foreach (Seat s in kin.Seats) s.Stands = false;
+            foreach (Seat s in kin.Seats)
+            {
+                s.Stands = false;
+                s.Shows = 1;
+                // under the neck
+                s.NameX = s.Left = 0;
+                s.NameY = tall ? -13 : -25;
+            }
+
             if (alone != null)
             {
                 Set(alone, 0.5f * page.x, 0.5f * page.y - 0.3f * page.y, Mathf.Min(0.6f * page.y, 0.7f * page.x), 0, page.x);
@@ -555,20 +727,7 @@ namespace Why.Laws
 
             if (tall)
             {
-                int per = front > 10 ? 3 : 2, rows = (front + per - 1) / per;
-                // between the lines under the heading and the three words; a name and its chance take `Block` under a head
-                Why.UI.HudKit.SafeInsets(UiFactory.CanvasScale, out float under_, out float over);
-                const float Block = 42;
-                float bottom = 146 + under_, top = page.y - 272 - over, pitch = (top - bottom) / rows, cell = (width - 2 * 20) / per;
-                float high = Mathf.Max(48, Mathf.Min(pitch - Block - 6, cell * 0.80f, 280));
-                float foot = bottom + 0.5f * (pitch - high - Block) + Block;
-                for (int i = 0; i < front; i++)
-                {
-                    int row = i / per, inRow = Mathf.Min(per, front - row * per);
-                    float x = 0.5f * width + (i % per - 0.5f * (inRow - 1)) * cell;
-                    Set(kin.Seats[i], x, foot + (rows - 1 - row) * pitch, high, 0, width);
-                }
-
+                ArrangeTall(kin, page);
                 return;
             }
 
@@ -578,7 +737,9 @@ namespace Why.Laws
                 float cell = (width - 2 * 40) / per;
                 float high = Mathf.Min(few ? 270 : 222, cell * (few ? 0.80f : 0.94f));
                 float gap = few ? 118 : 72;
-                float foot = few ? Mathf.Max(190, 0.5f * (page.y - 170 - (rows * high + (rows - 1) * gap)) + 40) : 190;
+                // room under the lowest numbers, so that the three words are not read as a third line of names
+                const float Low = 215;
+                float foot = few ? Mathf.Max(Low, 0.5f * (page.y - 170 - (rows * high + (rows - 1) * gap)) + 50) : Low;
                 for (int i = 0; i < front; i++)
                 {
                     int row = i / per, inRow = Mathf.Min(per, front - row * per);
@@ -589,14 +750,60 @@ namespace Why.Laws
                 if (back == 0) return;
                 // the rest behind, smaller: one row, or two that stand in each other's gaps
                 int deep = back > 18 ? 2 : 1, wide = (back + deep - 1) / deep;
-                float room = (width - 2 * 40) / wide, under = foot + rows * high + (rows - 1) * gap + 40;
-                float small = Mathf.Min(deep == 1 ? 130 : 96, room * 1.12f);
+                float room = (width - 2 * 40) / wide, under = foot + rows * high + (rows - 1) * gap + 30;
+                float small = Mathf.Min(deep == 1 ? 130 : 92, room * 1.12f);
                 for (int i = 0; i < back; i++)
                 {
                     int row = i % deep, col = i / deep;
                     float x = 0.5f * width + (col - 0.5f * (wide - 1) + (deep == 1 ? 0 : 0.5f * row - 0.25f)) * room;
-                    Set(kin.Seats[front + i], x, under + 66 * row, small, 0.7f + 0.9f * row, width);
+                    Set(kin.Seats[front + i], x, under + 60 * row, small, 0.7f + 0.9f * row, width);
                 }
+            }
+        }
+
+        /// <summary>
+        /// Upright: three to a row, each with its seat and number beside it, so that the head has the whole height of its row.
+        /// With a card open the head it speaks of goes up, large, between the heading and the card, and the others go.
+        /// </summary>
+        void ArrangeTall(Kin kin, Vector2 page)
+        {
+            const int Per = 3;
+            const float Side = 8, Words = 70;
+            HudKit.SafeInsets(UiFactory.CanvasScale, out float below, out float above);
+            int front = kin.Front, rows = (front + Per - 1) / Per;
+            float bottom = 150 + below + extra, top = page.y - 262 - above, pitch = (top - bottom) / rows, cell = (page.x - 2 * Side) / Per;
+            float high = Mathf.Max(48, Mathf.Min(pitch - 8, (cell - Words - 4) / 0.78f, 220));
+            float e = carded;
+            // between the path under the heading and the top of the card, with its name under it
+            const float Under = 46;
+            float over = page.y - 296 - above, low = Mathf.Max(cardTop, bottom) + 4;
+            float large = Mathf.Clamp(over - low - Under, 48, 0.6f * page.x);
+            float largeFoot = low + Under + 0.5f * Mathf.Max(0, over - low - Under - large);
+            for (int i = 0; i < kin.Seats.Length; i++)
+            {
+                Seat s = kin.Seats[i];
+                bool one = e > 0 && s == read;
+                if (i >= front && !one) continue;
+                float x = 0.5f * page.x, y = largeFoot, h = large;
+                if (i < front)
+                {
+                    int row = i / Per, inRow = Mathf.Min(Per, front - row * Per);
+                    float left = 0.5f * page.x + (i % Per - 0.5f * inRow) * cell;
+                    float headAt = left + 0.5f * (cell - Words - 4), footAt = bottom + (rows - 1 - row) * pitch + 0.5f * (pitch - high);
+                    float t = one ? e : 0;
+                    x = Mathf.Lerp(headAt, x, t);
+                    y = Mathf.Lerp(footAt, y, t);
+                    h = Mathf.Lerp(high, h, t);
+                    s.NameX = Mathf.Lerp(0.38f * high, 0, t);
+                    s.NameY = Mathf.Lerp(0.55f * high, -13, t);
+                    s.Left = 1 - t;
+                }
+
+                // one that stood in no row comes where it is shown
+                s.Shows = one ? i < front ? 1 : e : 1 - e;
+                Set(s, x, y, h, 0, page.x);
+                // beside its name a head looks toward it
+                if (s.Left > 0.5f) s.Yaw = Mathf.Atan2(-s.Foot.x, -Distance) - (27 + 12 * (Mathf.Repeat(s.Index * 0.6180339f + 0.13f, 1) - 0.5f)) * Mathf.Deg2Rad;
             }
         }
 

@@ -14,7 +14,7 @@ namespace Why.Laws
     /// </summary>
     internal sealed class StaysMesh
     {
-        /// <summary>Share of its leaving order before which no facet of the face comes off.</summary>
+        /// <summary>Share of the shell that leaves before the first facet of the face does.</summary>
         const float FaceHolds = 0.42f;
 
         struct Facet
@@ -139,8 +139,8 @@ namespace Why.Laws
         }
 
         /// <summary>
-        /// The mesh of so many heads, in two parts: the shell and the mind, and the glass of the vault over it. A head's place
-        /// in the list is the one it has in the uniforms.
+        /// The mesh of so many heads, in three parts: the shell, the glass of its vault, and the mind, which may be drawn after
+        /// the glass. A head's place in the list is the one it has in the uniforms.
         /// </summary>
         public Mesh Make(string name, IReadOnlyList<string> ids, Bounds bounds)
         {
@@ -157,6 +157,7 @@ namespace Why.Laws
             var drift = new List<Vector3>(corners);
             var solid = new List<int>(corners);
             var glass = new List<int>(corners / 2);
+            var stone = new List<int>(corners / 4);
 
             int shell = facets.Length, mind = shards.Length / 3;
             Vector3[] p = new Vector3[points.Length], normals = new Vector3[shell];
@@ -183,7 +184,7 @@ namespace Why.Laws
                     normals[t] = Vector3.Cross(p[f.B] - p[f.A], p[f.C] - p[f.A]).normalized;
                 }
 
-                // the order in which they come off: all by chance, but the face only after many others have gone
+                // the order in which they come off: all by chance, but the first are never of the face
                 for (int t = 0; t < perHead; t++)
                 {
                     float r = seed.Next();
@@ -195,12 +196,16 @@ namespace Why.Laws
                         face = f.Kind == HeadShapes.Eye || f.Kind == HeadShapes.Face && m.z > 0.2f && m.y > 0.2f && m.y < 0.68f && Mathf.Abs(m.x) < 0.2f;
                     }
 
-                    key[t] = face ? FaceHolds + (1 - FaceHolds) * 0.92f * r : r;
+                    key[t] = face ? 1 + r : r;
                     order[t] = t;
                 }
 
                 // the mind and the shell each lose their own share: a chance of 73 leaves 73 of 100 of both in place
                 Array.Sort(order, 0, shell, Comparer<int>.Create((x, y) => key[x].CompareTo(key[y])));
+                // the first places are filled from what is not face; after them face and the rest come off mixed
+                int early = Mathf.RoundToInt(FaceHolds * shell);
+                for (int i = early; i < shell; i++) key[order[i]] = seed.Next();
+                Array.Sort(order, early, shell - early, Comparer<int>.Create((x, y) => key[x].CompareTo(key[y])));
                 Array.Sort(order, shell, mind, Comparer<int>.Create((x, y) => key[x].CompareTo(key[y])));
                 for (int i = 0; i < shell; i++) share[order[i]] = (i + 0.5f) / shell;
                 for (int i = 0; i < mind; i++) share[order[shell + i]] = (i + 0.5f) / mind;
@@ -244,7 +249,7 @@ namespace Why.Laws
                     Vector4 mid = new Vector4(m.x, m.y, m.z, share[t]);
                     float chance = seed.Next();
                     Vector4 mine = new Vector4(h, seed.Next(), seed.Next(), seed.Next());
-                    List<int> into = kind == HeadShapes.Glass ? glass : solid;
+                    List<int> into = t >= shell ? stone : kind == HeadShapes.Glass ? glass : solid;
                     for (int k = 0; k < 3; k++)
                     {
                         into.Add(pos.Count);
@@ -262,7 +267,7 @@ namespace Why.Laws
                 }
             }
 
-            Mesh mesh = new Mesh { name = name, indexFormat = IndexFormat.UInt32, subMeshCount = 2 };
+            Mesh mesh = new Mesh { name = name, indexFormat = IndexFormat.UInt32, subMeshCount = 3 };
             mesh.SetVertices(pos);
             mesh.SetNormals(normal);
             mesh.SetUVs(0, middle);
@@ -275,6 +280,7 @@ namespace Why.Laws
             mesh.SetUVs(7, drift);
             mesh.SetTriangles(solid, 0, false);
             mesh.SetTriangles(glass, 1, false);
+            mesh.SetTriangles(stone, 2, false);
             mesh.bounds = bounds;
             mesh.UploadMeshData(true);
             return mesh;

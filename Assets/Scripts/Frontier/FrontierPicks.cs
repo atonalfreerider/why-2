@@ -184,7 +184,8 @@ namespace Why.Frontier
             }
 
             FrontierState.Picked = pick;
-            if (twice) FrontierState.FlyTo(pick.World, Mathf.Max(rigClosest, FrontierRoot.Distance * (FrontierMode.Now == Mode.Where ? 0.3f : 0.45f)));
+            // "Who stays" is a page: its camera stays where it is
+            if (twice && pick.Kind != Why.Laws.StaysLayer.Kind) FrontierState.FlyTo(pick.World, Mathf.Max(rigClosest, FrontierRoot.Distance * (FrontierMode.Now == Mode.Where ? 0.3f : 0.45f)));
         }
 
         const float rigClosest = 0.0022f;

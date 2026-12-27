@@ -767,7 +767,8 @@ namespace Why.Frontier
 
             MeasureHigh = Mathf.Log(Words[best].times, 2) * up;
             MeasureWord = Words[best].word;
-            Measure = new Vector3(Curtain + 0.24f, 0.085f * NextStage.Height, NextStage.Bed(Curtain).y);
+            // on an upright screen the row of words under "What next" stands on two lines: the measure ends over them
+            Measure = new Vector3(Curtain + 0.24f, (ScreenLayout.IsPortrait ? 0.115f : 0.085f) * NextStage.Height, NextStage.Bed(Curtain).y);
             Measures = laid.Strands.TrueForAll(Doubles);
             measured = Mathf.MoveTowards(measured, Measures ? 1 : 0, dt * 2);
             Shader.SetGlobalVector(MarkId, new Vector4(Measure.x, Measure.y, Measure.y + MeasureHigh, 0.75f * there * measured));

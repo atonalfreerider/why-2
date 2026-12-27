@@ -149,9 +149,13 @@ Shader "Why/Head"
                         float d = length(i.rest - way * dot(i.rest, way));
                         float stays = smoothstep(_HdKept.x + 0.05, _HdKept.x - 0.05, d) * _HdKept.z;
                         float rich = _HdKept.y > 0.001 ? smoothstep(_HdKept.y + 0.05, _HdKept.y - 0.05, d) : 0;
-                        float3 warm = lerp(HD_MIND * 0.9 + 0.12, HD_GOLD, rich) * (0.3 + 0.7 * chance + 0.6 * t) * (wall > 0.5 ? 0.3 : 1);
-                        c = lerp(c, warm + c * 0.3, stays);
+                        // saturated, and facet by facet unlike: washed out and even it reads as a pale cap, not a stone with light in it
+                        float3 warm = lerp(HD_MIND + float3(0.0, 0.02, 0.03), HD_GOLD, rich) * (0.12 + 1.3 * chance * chance + 0.8 * t) * (wall > 0.5 ? 0.3 : 1);
+                        c = lerp(c, warm + c * 0.2, stays);
                     }
+
+                    // a few shards are nearly white with light, the jewel one sees from far
+                    c += float3(0.38, 0.72, 0.9) * (0.35 + 0.65 * t) * smoothstep(0.80, 0.86, deep) * awake * (wall > 0.5 ? 0.15 : 1);
 
                     float4 s = _HdShards[shard];
                     c = lerp(c, s.rgb * (0.6 + 1.2 * t) + 0.08, s.w);

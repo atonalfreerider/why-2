@@ -831,7 +831,7 @@ namespace Why.Frontier
             two[0].Crown.Priority = tall ? 5.5f : 6;
             bool names = words && first && !aside && (!tall || crownName != null && !(owns && wide > 3.3f));
             float leaves = PersonRoot.Crown() != null && ChainGpu.Now != null ? ChainGpu.Now.Reach[PersonRoot.Crown().Index] * PersonRoot.Scale * PersonRoot.PixelsPerMetre(crown) / LabelSystem.UiScale : 0;
-            Vector2 apart = PersonRoot.Crown() == null ? new Vector2(62, 62) : Under(crown, tall ? new Vector2(-30, 14) : new Vector2(-Mathf.Max(36, leaves + 7), 42));
+            Vector2 apart = PersonRoot.Crown() == null ? new Vector2(62, 62) : Under(crown, tall ? new Vector2(-30, 14) : new Vector2(-Mathf.Max(36, leaves + 22), 42));
             if (names && !tall && PersonRoot.Crown() != null)
             {
                 float to = Leafless(PersonRoot.Seen(crown), apart) - apart.x;
@@ -886,13 +886,15 @@ namespace Why.Frontier
             {
                 // over the lives themselves, and beside every light that stands there
                 // looked ahead, the roads fill the middle: what is counted stands over them, under the head of the picture
-                Vector2 p = ahead ? new Vector2(0.40f * PersonRoot.Width, far ? 110 : 82) : PersonRoot.Seen(new Vector3(0.75f + dry, 1.75f, 2.4f));
+                // at the first glance they name the road: over its first plates, at the right of the head
+                Vector2 p = ahead ? new Vector2(0.40f * PersonRoot.Width, far ? 110 : 82) : new Vector2(0.76f * PersonRoot.Width, 0.52f * GraphRoot.Instance.Rig.Cam.pixelHeight / LabelSystem.UiScale);
                 float y = p.y - (far ? 34 : 0);
                 over = PersonRoot.Spot(Clear(s, p.x - mayWide / 2, y, mayWide, mayHigh, ahead) + mayWide / 2, y);
             }
 
             // where the roads are walked, their own words count them: here stands only what is counted
-            Put(may, say, ahead ? roadsText : mayText, over, Vector2.zero);
+            // at the first glance it only names the road; what is counted comes when one asks
+            Put(may, say, ahead ? roadsText : first && !tall ? "What may come \u203A" : mayText, over, Vector2.zero);
             // the one the river rises from, and those who could stand here as well
             bool asked = words && power && alone && cast != null && !aside;
             // upright the path stands right over them: beside the head there is room
@@ -1135,7 +1137,7 @@ namespace Why.Frontier
             // a few points rise at the right of the head: the words end before them
             Vector3 over = PersonRoot.Within(top + new Vector3(beads ? 0.16f : 0, 0.12f, 0), broad, beads ? 1 : 0.5f);
             // on a tall screen the word of the night lies between their head and their words
-            float half = there ? High(text, 18 * larger) / 2 : 0, up = Mathf.Max(62, half + (tall && door == Lens.Power && there && (PersonState.Held ?? PersonState.Self) == o.Self ? 48 : 0));
+            float half = there ? High(text, 18 * larger) / 2 : 0, up = Mathf.Max(80, half + (tall && door == Lens.Power && there && (PersonState.Held ?? PersonState.Self) == o.Self ? 48 : 0));
             if (there && cast.Queue && cast.Line == i)
             {
                 Vector2 p0 = PersonRoot.Seen(over);

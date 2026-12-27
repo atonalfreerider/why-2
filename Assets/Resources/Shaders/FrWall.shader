@@ -374,8 +374,8 @@ Shader "Why/FrWall"
                 float power = (0.8 + 1.1 * frac(chance * 7.3)) * lerp(1.7, 1, saturate(r.z / 0.045 - 0.2)) * lerp(1, lerp(0.35, 1, v.c.x), smoothstep(0.25, 1, sent)) * lerp(0.4, 1, smoothstep(0.9, 3, hull));
                 float vis = r.w * _Show.x * way.y * Seen(TransformObjectToWorld(p));
                 if (vis <= 0.002) return Nothing(o);
-                // from afar a road runs on where the map draws its strait too narrow; near by, walls and coasts hide it
-                o.posCS = Mark(p, dir * 0.01, v.d.xy, size, lerp(6e-4, 1e-4, near));
+                // a hair toward the eye and no more: what stands before a road hides it, or the ships sail over walls and coasts
+                o.posCS = Mark(p, dir * 0.01, v.d.xy, size, 1e-4);
                 o.color = float4(FrTierLight((int)round(v.c.y)) * power, vis);
                 o.uv = float4(v.d.xy, 0, near);
                 o.more = float4(hull, chance, 0, 0);

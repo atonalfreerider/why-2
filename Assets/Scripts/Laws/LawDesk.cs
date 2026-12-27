@@ -29,6 +29,9 @@ namespace Why.Laws
 
         public static Action<Law> Go;
 
+        /// <summary>Set by the old clocks: opens one of them by its id. They have to be what is shown, or about to be.</summary>
+        public static Action<string> OpenClock;
+
         /// <summary>Opens a law's card; null closes it.</summary>
         public static void Show(Law law)
         {
@@ -58,6 +61,7 @@ namespace Why.Laws
             ShownChanged = PointedChanged = null;
             CanGo = null;
             Go = null;
+            OpenClock = null;
             for (int i = 0; i < pictures.Length; i++) pictures[i] = null;
         }
 

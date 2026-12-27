@@ -75,9 +75,42 @@ namespace Why.UI
 
         public bool Open => fade.Shown;
 
+        static HudViews current;
+
+        /// <summary>Goes to one of the ways from another part of the app, and does one thing more as soon as one is there.</summary>
+        public static void Lead(string id, Action more)
+        {
+            HudViews me = current;
+            if (me == null) return;
+            if (me.groups.Count == 0) me.Build();
+            foreach (Group g in me.groups)
+            {
+                foreach (Tile t in g.Tiles)
+                {
+                    if (t.View.Id != id) continue;
+                    me.then = null;
+                    t.View.Go();
+                    if (me.then == null)
+                    {
+                        more?.Invoke();
+                        return;
+                    }
+
+                    Action first = me.then;
+                    me.then = () =>
+                    {
+                        first();
+                        more?.Invoke();
+                    };
+                    return;
+                }
+            }
+        }
+
         public HudViews(Transform parent, GraphRoot graphRoot)
         {
             root = graphRoot;
+            current = this;
             panel = UiFactory.Rect(parent, "Views").Fill();
             Image back = panel.gameObject.AddComponent<Image>();
             back.color = new Color(0.006f, 0.008f, 0.014f); // solid: words through words are no words

@@ -48,6 +48,14 @@ namespace Why.Laws
         public string id = "", name = "";
     }
 
+    /// <summary>A law that spoke: its miss in words, its miss for the best simple guess's 1, and which law of the book it is (none: empty).</summary>
+    public sealed class ClockSpoke
+    {
+        public string id = "", name = "", miss = "", book = "";
+        public float? ratio;
+        public bool given;
+    }
+
     public sealed class ClockSource
     {
         public string what = "", source = "", url = "";
@@ -112,6 +120,7 @@ namespace Why.Laws
         public float ratio;
         public int sure, forecasts, of;
         public ClockName won, best_law, best_simple, expected;
+        public ClockSpoke[] laws = Array.Empty<ClockSpoke>();
         public ClockSource[] sources = Array.Empty<ClockSource>();
         public bool log, own, steps;
         public ClockAxis axis;

@@ -169,6 +169,11 @@ namespace Why.Laws
             FrontierShots.Setting("point", v => pointed = v == "none" ? -1 : book.Sorted.FindIndex(c => c.id == v));
 
             NextPictures.Stand(NextPicture.Clocks, this);
+            // from a law's card
+            LawDesk.OpenClock = id =>
+            {
+                if (book.Of(id) is ClockCase c) Open(c);
+            };
             built = true;
             Say();
         }

@@ -42,7 +42,7 @@ namespace Why.Laws
         Law law;
         readonly List<Law> back = new List<Law>();
         TurningPoint from;
-        bool stepping, unfolded, pressedBeside, wasQuiet;
+        bool stepping, unfolded, allClocks, pressedBeside, wasQuiet;
         Vector2 pressedAt;
         int shownAt, closeAt = -1, going, layoutVersion = -1;
         float width;
@@ -196,7 +196,7 @@ namespace Why.Laws
             }
 
             law = l;
-            unfolded = false;
+            unfolded = allClocks = false;
             fade.Show(true);
             Fill(true);
         }
@@ -387,6 +387,11 @@ namespace Why.Laws
 
             if (l.check != null) y = Test(l, y, inner, ink);
             if (l.curve != null && l.curve.line.Length > 1) y = Plot(l.curve, y, inner, hue);
+            y = LawOldClocks.Write(content, l, Pad, y, inner, ink, allClocks, () =>
+            {
+                allClocks = !allClocks;
+                Fill(false);
+            });
             y = Kin(l, y, inner);
             y = Rest(l, y, inner);
             if (LawDesk.CanGo?.Invoke(l) == true)

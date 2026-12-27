@@ -45,6 +45,20 @@ namespace Why.Laws
         public float[][] line = Array.Empty<float[]>(), points = Array.Empty<float[]>();
     }
 
+    /// <summary>One old clock a law spoke in: how far it missed, where the best simple guess missed by 100; -1 nearer than that, 0 as near, 1 farther.</summary>
+    public sealed class LawClock
+    {
+        public string clock = "", name = "";
+        public int miss, how;
+    }
+
+    /// <summary>How a law did when the clock was set back: a sentence, and the clocks it spoke in, the nearest first.</summary>
+    public sealed class LawClocks
+    {
+        public string says = "";
+        public LawClock[] rows = Array.Empty<LawClock>();
+    }
+
     /// <summary>One of the fifteen kinds of law.</summary>
     public sealed class LawForm
     {
@@ -85,6 +99,9 @@ namespace Why.Laws
         public LawCheck check;
         public LawCurve curve;
         public LawFormula formula;
+
+        /// <summary>Null where it spoke in none of the old clocks.</summary>
+        public LawClocks clocks;
 
         [JsonIgnore] public GraphLevel Level;
         [JsonIgnore] public LawGrade Grade;

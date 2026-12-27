@@ -242,6 +242,17 @@ namespace Why.Frontier
             return all;
         }
 
+        /// <summary>Whether it is one of those called by name when one asks who is hard to push out.</summary>
+        public bool Speaks(ChainNet.Node n)
+        {
+            foreach (Said s in asked)
+            {
+                if (s.Node == n || s.With == n) return true;
+            }
+
+            return false;
+        }
+
         Said Make(ChainNet.Node n, int rank)
         {
             Said s = new Said { Node = n, Word = ChainField.Now.Of(n).Name };

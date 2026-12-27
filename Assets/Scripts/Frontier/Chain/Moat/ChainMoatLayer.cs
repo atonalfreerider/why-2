@@ -38,7 +38,7 @@ namespace Why.Frontier
             public ChainNet.Node Node;
             public ChainField.Moat Moat;
             public float Rows, Open, Lit;
-            public bool Rest, Asked, Root;
+            public bool Asked, Root;
 
             public MoatRings.Shape Form;
             public Pick Pick;
@@ -70,7 +70,6 @@ namespace Why.Frontier
             {
                 if (ChainField.Now.Of(n) is not ChainField.Moat m) continue;
                 Ringed c = new Ringed { Node = n, Moat = m, Rows = ChainMoatWords.Rows(m), Root = ChainLeavesLayer.InGround(net, n.Index) };
-                c.Rest = n.kind == "company" && m.IsDeep && ChainTreeLaw.Leaves(n) >= Large;
                 // the count is right: as many rings as years, the half of one for half a year
                 float all = MoatRings.Rings(c.Rows), seen = all - (all - c.Rows > 0.25f ? 0.5f : 0);
                 if (Mathf.Abs(seen - c.Rows) > 0.01f) Debug.LogError($"[Why] {n.id} has a moat of {c.Rows} years and {seen} rings");
@@ -202,7 +201,7 @@ namespace Why.Frontier
                 bool own = ChainState.Main == c.Node, over = pointed == c.Node, against = tries.Count > 0 && tries.Contains(c.Node), told = !picked && ((List<ChainNet.Node>)ChainMoatWords.Told).Contains(c.Node);
                 // with a thing its chain: whoever stands in that shows how hard it is to push out
                 bool lit = picked && Mathf.Max(ChainState.Cause[i], ChainState.Effect[i]) > 0, asked = asking && !picked && c.Asked && asks > 0.05f * c.Node.level;
-                bool there = today && c.Moat.Any && c.Node.Here && fine > Fine && ChainState.Shock == null && (c.Rest || told || own || over || against || lit || asked);
+                bool there = today && c.Moat.Any && c.Node.Here && fine > Fine && ChainState.Shock == null && (told || own || over || against || lit || asked);
                 // new rings wait until the crown they lie round has come (by 0.8 of a change all new wood has, ChainSap), and one that goes is
                 // gone before its wood moves far
                 there &= c.Open > 0 || ChainState.Settled01 >= 0.8f;
@@ -213,7 +212,8 @@ namespace Why.Frontier
                     continue;
                 }
 
-                c.Lit = Mathf.Lerp(c.Lit, own || over ? 1 : told ? 0.85f : asked ? 0.72f : lit || against ? 0.42f : 0, over || against ? quick : near);
+                // asked, those who are named stand out; the others are only there, so that each ring can still be told apart
+                c.Lit = Mathf.Lerp(c.Lit, own || over ? 1 : asked ? names.Speaks(c.Node) ? 0.86f : 0.1f : told ? 0.45f : lit || against ? 0.42f : 0, over || against ? quick : near);
                 // seen from near they are drawn there
                 float near01 = ChainMoatStage.Now != null && ChainMoatStage.Now.Node == c.Node ? ChainMoatStage.Now.Open : 0;
                 float grown = Mathf.Clamp01(ChainRoot.Shown * 2.2f - 1.2f * c.Node.level / 14 - 0.12f) * c.Open;
@@ -221,9 +221,9 @@ namespace Why.Frontier
                 float open = grown * grown * (3 - 2 * grown);
                 if (open <= 0.02f || near01 > 0.5f) continue;
                 float stands = picked ? Mathf.Clamp01((ChainState.Glow[i] - 0.085f) / 0.8f) : 1, quiet = (c.Node.chain == 0 ? 1 : 0.8f) * (c.Root ? 0.6f : 1);
-                c.Form.Light = Mathf.Lerp(0.45f * quiet, 1.7f, c.Lit) * Mathf.Lerp(0.2f, 1, stands);
+                c.Form.Light = Mathf.Lerp(0.45f * quiet, 1.7f, c.Lit) * Mathf.Lerp(0.2f, 1, stands) * (asked && !own && !over ? Mathf.Lerp(0.5f, 1, c.Lit) : 1);
                 // at rest they are thin lines round the crowns, broad only where one is asked about
-                c.Form.Broad = Mathf.Lerp(0.38f, 0.66f, c.Lit) * c.Form.Step;
+                c.Form.Broad = Mathf.Lerp(0.26f, 0.56f, c.Lit) * c.Form.Step;
                 c.Form.Thick = Mathf.Lerp(0.18f, 0.34f, c.Lit) * c.Form.Step;
                 c.Form.Open = open;
                 drawn.Add(c.Form);

@@ -1369,6 +1369,8 @@ namespace Why.Frontier
             float least = what != null ? Says(year, d >= 5) : 0;
             // the land in the middle says how open its future is, and any other when it is asked; with the sea raised the names say enough
             int picked = LandOf(FrontierState.Picked), pointed = LandOf(FrontierPicks.Hovered), here = d < 5 && FrontierRoot.Sea <= 0.03f ? land.Tiles[FrontierRoot.FocusTile].Zone : -1;
+            // where the card says what was locked for the picked state, this app's own guess of its incomes does not stand beside it
+            int claimed = FrontierState.Picked?.Kind == "zone" && Laws.ComingLayer.Claims(FrontierState.Picked) ? picked : -1;
             for (int z = 0; z < Zones; z++)
             {
                 // under its name, where that stands; a land nobody names is named here
@@ -1380,7 +1382,7 @@ namespace Why.Frontier
                     show &= asked > arrives[z] + 0.4f && Mathf.Abs(say[z]) > least;
                     key = sayKey[z];
                 }
-                else show &= z == here || z == picked || z == pointed;
+                else show &= (z == here || z == picked || z == pointed) && z != claimed;
 
                 if (show && landText[z] != key)
                 {

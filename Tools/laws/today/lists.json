@@ -1,0 +1,5052 @@
+{
+ "order": "R23",
+ "part": "C",
+ "as_of": "2026-12-27",
+ "read": "2026-12-27",
+ "rule": {
+  "ten": "the ten most valuable listed firms with all their shares. Base: the FT-based yearly tables as printed. Where they leave out a firm or a class of shares, it is added from another source (`source` at the name), and what thereby falls out stands in `fell_out`, as does a firm whose printed value is proved wrong (BHP in 2012); `printed_bn_usd` is the printed value where another one stands. Year ends 2006-2025 from the fourth quarter; the other rows are snapshots with their own day, year_end false. Values in billion US dollars.",
+  "richest": "first ten as printed (eleven where a tie prints eleven); one entry keeps one name through all years (Mars family, Paul Reichmann & brothers, Oeri, Hoffmann & Sacher families); still_after_k counts entries of year Y with a match in year Y+k; an entry of several matches any of them; _by_family also joins members of the Walton, Albrecht, Rausing, Thomson and Mori families; null where the later list is not out yet.",
+  "houses": "house_change = seats of the president's party as elected now minus as elected two years earlier (initial results); the president's party is the winner of the last presidential election; seats of others are not counted; app_published_change is the same number as the American Presidency Project prints it, app_published_change_winner is what it prints for the party that won the presidency."
+ },
+ "sources": {
+  "wp_cap": {
+   "source": "Wikipedia EN, List of public corporations by market capitalization (cites FT Global 500 up to 2020)",
+   "url": "https://en.wikipedia.org/wiki/List_of_public_corporations_by_market_capitalization",
+   "basis": "reported",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-27"
+  },
+  "wp_cap_fr": {
+   "source": "Wikipedia FR, Liste des entreprises par capitalisation boursiere (cites FT)",
+   "url": "https://fr.wikipedia.org/wiki/Liste_des_entreprises_par_capitalisation_boursi%C3%A8re",
+   "basis": "reported",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-27"
+  },
+  "wp_cap_ar": {
+   "source": "Wikipedia AR, same list (dates of the editions 1996-2005)",
+   "url": "https://ar.wikipedia.org/wiki/قائمة_الشركات_حسب_رأس_المال_السوقي",
+   "basis": "reported",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-27"
+  },
+  "ft2000": {
+   "source": "Financial Times, Global 500, page of 4 May 2000 (web archive)",
+   "url": "https://web.archive.org/web/20100329134002/http://specials.ft.com/ln/specials/global5002a.htm",
+   "basis": "measured",
+   "licence": "FT copyright; facts only",
+   "read": "2026-12-27"
+  },
+  "ft2001": {
+   "source": "Financial Times, Global 500, page of 10 May 2001 (web archive)",
+   "url": "https://web.archive.org/web/20080114061821/http://specials.ft.com/ft500/may2001/FT36H8Z8KMC.html",
+   "basis": "measured",
+   "licence": "FT copyright; facts only",
+   "read": "2026-12-27"
+  },
+  "seoul2002": {
+   "source": "Seoul Shinmun, 11 May 2002: FT ranking priced on 28 March 2002",
+   "url": "https://www.seoul.co.kr/news/2002/05/11/20020511007007",
+   "basis": "reported",
+   "licence": "facts only",
+   "read": "2026-12-27"
+  },
+  "cmc": {
+   "source": "companiesmarketcap.com, end-of-year market cap, per firm",
+   "url": "https://companiesmarketcap.com/saudi-aramco/marketcap/",
+   "basis": "reported",
+   "licence": "facts only",
+   "read": "2026-12-27",
+   "by_firm": {
+    "Saudi Aramco": "https://companiesmarketcap.com/saudi-aramco/marketcap/",
+    "PetroChina": "https://companiesmarketcap.com/petro-china/marketcap/",
+    "Meta": "https://companiesmarketcap.com/meta-platforms/marketcap/",
+    "Alphabet": "https://companiesmarketcap.com/alphabet-google/marketcap/",
+    "ICBC": "https://companiesmarketcap.com/icbc/marketcap/",
+    "TSMC": "https://companiesmarketcap.com/tsmc/marketcap/",
+    "HSBC": "https://companiesmarketcap.com/hsbc/marketcap/",
+    "BHP": "https://companiesmarketcap.com/bhp-group/marketcap/",
+    "Shell": "https://companiesmarketcap.com/shell/marketcap/",
+    "Roche": "https://companiesmarketcap.com/roche/marketcap/",
+    "Petrobras": "https://companiesmarketcap.com/petrobras/marketcap/"
+   }
+  },
+  "app": {
+   "source": "this repository, Assets/Resources/Data/frontier/companies.json (value, 21 December 2026)",
+   "url": "Assets/Resources/Data/frontier/companies.json",
+   "basis": "derived",
+   "licence": "see file",
+   "read": "2026-12-27"
+  },
+  "wp_bil": {
+   "source": "Wikipedia EN, The World's Billionaires (top ten of each Forbes list)",
+   "url": "https://en.wikipedia.org/wiki/The_World%27s_Billionaires",
+   "basis": "reported",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-27"
+  },
+  "wp_ja": {
+   "source": "Wikipedia JA, 世界長者番付 (first place 1987-2025)",
+   "url": "https://ja.wikipedia.org/wiki/%E4%B8%96%E7%95%8C%E9%95%B7%E8%80%85%E7%95%AA%E4%BB%98",
+   "basis": "reported",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-27"
+  },
+  "des1988": {
+   "source": "Deseret News, 11 October 1988: first five of the Forbes list",
+   "url": "https://www.deseret.com/1988/10/11/18781150/is-america-amassing-billionaires-forbes-counts-2-more-this-year/",
+   "basis": "reported",
+   "licence": "facts only",
+   "read": "2026-12-27"
+  },
+  "des1989": {
+   "source": "Deseret News, 8 July 1989: first five of the Forbes list",
+   "url": "https://www.deseret.com/1989/7/8/18814766/japanese-tycoon-again-listed-as-world-s-richest-person/",
+   "basis": "reported",
+   "licence": "facts only",
+   "read": "2026-12-27"
+  },
+  "upi1991": {
+   "source": "UPI, 8 July 1991: Mori first",
+   "url": "https://www.upi.com/Archives/1991/07/08/Forbes-Japanese-real-estate-tycoon-becomes-richest-man/9326678945600/",
+   "basis": "reported",
+   "licence": "facts only",
+   "read": "2026-12-27"
+  },
+  "party": {
+   "source": "US House, Office of the Historian, Party Divisions (initial election results)",
+   "url": "https://history.house.gov/Institution/Party-Divisions/Party-Divisions/",
+   "basis": "measured",
+   "licence": "US government work",
+   "read": "2026-12-27"
+  },
+  "app_pres": {
+   "source": "The American Presidency Project, presidential elections, one page a year",
+   "url": "https://www.presidency.ucsb.edu/statistics/elections/{year}",
+   "basis": "reported",
+   "licence": "facts only",
+   "read": "2026-12-27"
+  },
+  "app_mid": {
+   "source": "The American Presidency Project, seats gained/lost by the president's party in mid-terms",
+   "url": "https://www.presidency.ucsb.edu/statistics/data/seats-congress-gainedlost-the-presidents-party-mid-term-elections",
+   "basis": "reported",
+   "licence": "facts only",
+   "read": "2026-12-27"
+  },
+  "wp_h26": {
+   "source": "Wikipedia EN, 2026 United States House of Representatives elections",
+   "url": "https://en.wikipedia.org/wiki/2026_United_States_House_of_Representatives_elections",
+   "basis": "reported",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-27"
+  },
+  "ft1999": {
+   "source": "Financial Times, FT 500, page of 28 January 1999 (web archive): the ten of 1998 with values, and the ranks of 1997",
+   "url": "https://web.archive.org/web/20100406044542/http://specials.ft.com/ln/ftsurveys/q3542.htm",
+   "basis": "measured",
+   "licence": "FT copyright; facts only",
+   "read": "2026-12-27"
+  },
+  "ft_jan2000": {
+   "source": "Financial Times, The world's top 25 companies at April 24 2000 (web archive): its column \"Rank 4 Jan\" has the ten of the list of 2000",
+   "url": "https://web.archive.org/web/20100416010910/http://specials.ft.com/ln/specials/global25.htm",
+   "basis": "measured",
+   "licence": "FT copyright; facts only",
+   "read": "2026-12-27"
+  },
+  "ft_jan2001": {
+   "source": "Financial Times, 10 May 2001 (web archive): 4 January 2001 is the day of the snapshot",
+   "url": "https://web.archive.org/web/20011215154413/http://specials.ft.com/ft500/may2001/FT3DAOGWHMC.html",
+   "basis": "measured",
+   "licence": "FT copyright; facts only",
+   "read": "2026-12-27"
+  },
+  "ft_method": {
+   "source": "Financial Times, how the FT 500 is drawn up, 19 June 2015 (web archive): only the lines of shares that are quoted count",
+   "url": "https://web.archive.org/web/20160902100616/http://www.ft.com/cms/s/2/1fda5794-169f-11e5-b07f-00144feabdc0.html",
+   "basis": "measured",
+   "licence": "FT copyright; facts only",
+   "read": "2026-12-27"
+  },
+  "prices": {
+   "source": "day found by prices: the printed values against companiesmarketcap (end of each month) and the closing prices of single days (StatMuse, one page a firm and day)",
+   "url": "https://www.statmuse.com/money/ask/ge-closing-price-on-july-31-1996",
+   "basis": "derived",
+   "licence": "facts only",
+   "read": "2026-12-27"
+  },
+  "google": {
+   "source": "Google, all shares: their number on 31 December from its yearly reports (SEC) times the last close of the year (1stock1.com)",
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001288776/us-gaap/CommonStockSharesOutstanding.json",
+   "basis": "derived",
+   "licence": "US government work; facts only",
+   "read": "2026-12-27",
+   "second_url": "https://1stock1.com/1stock1_178.htm"
+  },
+  "cmc_oct2026": {
+   "source": "companiesmarketcap.com, its ranking as caught on 1 October 2026 (web archive)",
+   "url": "https://web.archive.org/web/20261001044014/https://companiesmarketcap.com/",
+   "basis": "reported",
+   "licence": "facts only",
+   "read": "2026-12-27"
+  },
+  "petrobras": {
+   "source": "Petrobras, results of 2007, report to the SEC of 7 March 2008: market value 429,923 million reais; 1.771 reais a dollar from its yearly report",
+   "url": "https://www.sec.gov/Archives/edgar/data/1119639/000129281408000603/pbrarmfbrgaap4q07_6k.htm",
+   "basis": "measured",
+   "licence": "facts only",
+   "read": "2026-12-27",
+   "second_url": "https://www.sec.gov/Archives/edgar/data/1119639/000136231008002879/c73239e20vf.htm"
+  },
+  "bhp": {
+   "source": "BHP Billiton, yearly report for June 2013 (3,211.7 million shares of the Limited, 2,136.2 million of the Plc) and notice of 19 December 2012 (a share of the Limited at 36.55 Australian dollars on 18 December); US dollar rate of the Federal Reserve",
+   "url": "https://www.sec.gov/Archives/edgar/data/811809/000119312513376646/d572392d20f.htm",
+   "basis": "derived",
+   "licence": "facts only",
+   "read": "2026-12-27",
+   "second_url": "https://www.sec.gov/Archives/edgar/data/811809/000118143112065952/rrd364255.htm",
+   "third_url": "https://www.federalreserve.gov/releases/h10/hist/dat00_al.htm"
+  },
+  "hsbc": {
+   "source": "HSBC, yearly report for 2006: market value 212 billion dollars on 31 December 2006",
+   "url": "https://www.sec.gov/Archives/edgar/data/1089113/000115697307000367/u52004-20f.htm",
+   "basis": "measured",
+   "licence": "facts only",
+   "read": "2026-12-27"
+  },
+  "forbes": {
+   "source": "Forbes, its own list of the year, first ten (1996-2019 web archive, 2020-2025 forbes.com)",
+   "url": "https://www.forbes.com/billionaires/",
+   "basis": "measured",
+   "licence": "Forbes copyright; facts only",
+   "read": "2026-12-27",
+   "by_year": {
+    "1996": "https://web.archive.org/web/20050101091912/http://www.forbes.com/lists/home.jhtml?passListId=10&passYear=1996&passListType=Person",
+    "1997": "https://web.archive.org/web/20050308015631/http://www.forbes.com/lists/home.jhtml?passListId=10&passYear=1997&passListType=Person",
+    "1998": "https://web.archive.org/web/20050305172355/http://www.forbes.com/lists/home.jhtml?passListId=10&passYear=1998&passListType=Person",
+    "1999": "https://web.archive.org/web/20050305175318/http://www.forbes.com/lists/home.jhtml?passListId=10&passYear=1999&passListType=Person",
+    "2000": "https://web.archive.org/web/20050305175647/http://www.forbes.com/lists/home.jhtml?passListId=10&passYear=2000&passListType=Person",
+    "2001": "https://web.archive.org/web/20041107092310/http://www.forbes.com/lists/home.jhtml?passListId=10&passYear=2001&passListType=Person",
+    "2002": "https://web.archive.org/web/20060117141404/http://www.forbes.com/lists/results.jhtml?passListId=10&passYear=2002&passListType=Person&resultsStart=1&resultsHowMany=25&resultsSortProperties=%2Bnumberfield1%2C%2Bstringfield1&resultsSortCategoryName=rank",
+    "2003": "https://web.archive.org/web/20041231015237/http://www.forbes.com/2003/02/26/billionaireland.html",
+    "2004": "https://web.archive.org/web/20060721150847/http://www.forbes.com/lists/results.jhtml?passListId=10&passYear=2004&passListType=Person&searchParameter1=unset&searchParameter2=unset&resultsStart=1&resultsHowMany=25&resultsSortProperties=%2Bnumberfield1%2C%2Bstringfield2&resultsSortCategoryName=Rank&passKeyword=&category1=category&category2=category",
+    "2005": "https://web.archive.org/web/20070103032344/http://www.forbes.com/static/bill2005/rank.html?passListId=10&passYear=2005&passListType=Person&searchParameter1=unset&searchParameter2=unset&resultsStart=1&resultsHowMany=25&resultsSortProperties=%252Bnumberfield1%252C%252Bstringfield2&resultsSortCategoryName=Rank&passKeyword=&category1=category&category2=category",
+    "2006": "https://web.archive.org/web/20070102142000/http://www.forbes.com/lists/2006/10/Rank_1.html",
+    "2007": "https://web.archive.org/web/20071231111723/http://www.forbes.com/lists/2007/10/07billionaires_The-Worlds-Billionaires_Rank.html",
+    "2008": "https://web.archive.org/web/20081217002057/http://www.forbes.com/lists/2008/10/billionaires08_The-Worlds-Billionaires_Rank.html",
+    "2009": "https://web.archive.org/web/20091230101759/http://www.forbes.com/lists/2009/10/billionaires-2009-richest-people_The-Worlds-Billionaires_Rank.html",
+    "2010": "https://web.archive.org/web/20101231145625/http://www.forbes.com/lists/2010/10/billionaires-2010_The-Worlds-Billionaires_Rank.html",
+    "2011": "https://web.archive.org/web/20110530092526/http://www.forbes.com/wealth/billionaires/list",
+    "2012": "https://web.archive.org/web/20120502033102/http://www.forbes.com/billionaires/list/",
+    "2013": "https://web.archive.org/web/20130501142830/http://www.forbes.com/billionaires/list/",
+    "2014": "https://web.archive.org/web/20171205152803/http://www.forbes.com/ajax/list/data?year=2014&uri=billionaires&type=person",
+    "2015": "https://web.archive.org/web/20150509192516/http://www.forbes.com/ajax/list/data?year=2015&uri=billionaires&type=person",
+    "2016": "https://web.archive.org/web/20171005133407/https://www.forbes.com/ajax/list/data?year=2016&uri=billionaires&type=person",
+    "2017": "https://web.archive.org/web/20171024141915/https://www.forbes.com/ajax/list/data?year=2017&uri=billionaires&type=person",
+    "2018": "https://web.archive.org/web/20180315015055/https://www.forbes.com/ajax/list/data?year=2018&uri=billionaires&type=person",
+    "2019": "https://web.archive.org/web/20190805075058/https://www.forbes.com/ajax/list/data?year=2019&uri=billionaires&type=person",
+    "2020": "https://www.forbes.com/forbesapi/person/billionaires/2020/position/true.json?filter=uri,finalWorth,rank,personName",
+    "2021": "https://www.forbes.com/forbesapi/person/billionaires/2021/position/true.json?filter=uri,finalWorth,rank,personName",
+    "2022": "https://www.forbes.com/forbesapi/person/billionaires/2022/position/true.json?filter=uri,finalWorth,rank,personName",
+    "2023": "https://www.forbes.com/forbesapi/person/billionaires/2023/position/true.json?filter=uri,finalWorth,rank,personName",
+    "2024": "https://www.forbes.com/forbesapi/person/billionaires/2024/position/true.json?filter=uri,finalWorth,rank,personName",
+    "2025": "https://www.forbes.com/forbesapi/person/billionaires/2025/position/true.json?filter=uri,finalWorth,rank,personName"
+   }
+  },
+  "forbes_1987": {
+   "source": "Forbes, 21 March 2012 (web archive): the list of 1987 and a gallery of its first ten with their worth",
+   "url": "https://web.archive.org/web/20200227010730/https://www.forbes.com/sites/seankilachand/2012/03/21/forbes-history-the-original-1987-list-of-international-billionaires/",
+   "basis": "measured",
+   "licence": "Forbes copyright; facts only",
+   "read": "2026-12-27"
+  },
+  "forbes_25": {
+   "source": "Forbes, 25th anniversary timeline (web archive), one page a year 1987-2012: the richest person and the worth",
+   "url": "https://web.archive.org/web/2013/http://www.forbes.com/special-report/2012/assets/ajax/bill-timeline-data/{year}.html",
+   "basis": "measured",
+   "licence": "Forbes copyright; facts only",
+   "read": "2026-12-27"
+  },
+  "wp_bil_march": {
+   "source": "Wikipedia EN, The World's Billionaires, version of 12 March 2026: tables of 1988 and 1989, which cite AP reports of 8 July 1988 and 10 July 1989",
+   "url": "https://en.wikipedia.org/w/index.php?title=The_World%27s_Billionaires&oldid=1343048967",
+   "basis": "reported",
+   "licence": "CC BY-SA 4.0",
+   "read": "2026-12-27"
+  },
+  "des1990": {
+   "source": "Deseret News, 10 July 1990: the first 22 of the Forbes list",
+   "url": "https://www.deseret.com/1990/7/10/18870785/japan-man-is-richest-forbes-says/",
+   "basis": "reported",
+   "licence": "facts only",
+   "read": "2026-12-27"
+  },
+  "des1991": {
+   "source": "Deseret News, 8 July 1991: the first ten of the Forbes list",
+   "url": "https://www.deseret.com/1991/7/8/18929740/japanese-tycoon-is-richest-of-rich/",
+   "basis": "reported",
+   "licence": "facts only",
+   "read": "2026-12-27"
+  },
+  "scripps2026": {
+   "source": "Scripps News: the first ten of the Forbes list of 2026",
+   "url": "https://www.scrippsnews.com/world/forbes-2026-worlds-billionaires-list-is-here-some-rankings-may-surprise-you",
+   "basis": "reported",
+   "licence": "facts only",
+   "read": "2026-12-27"
+  },
+  "app_prez": {
+   "source": "The American Presidency Project, seats gained/lost by the president's party in presidential election years (it means the party that won)",
+   "url": "https://www.presidency.ucsb.edu/statistics/data/seats-congress-gained-or-lost-the-presidents-party-presidential-election-years",
+   "basis": "reported",
+   "licence": "facts only",
+   "read": "2026-12-27"
+  },
+  "bp_h26": {
+   "source": "Ballotpedia, US House elections of 2026: 260 to 175, a net gain of 45 for the Democrats",
+   "url": "https://ballotpedia.org/United_States_House_of_Representatives_elections,_2026",
+   "basis": "reported",
+   "licence": "GFDL; facts only",
+   "read": "2026-12-27"
+  },
+  "sec_names": {
+   "source": "US Securities and Exchange Commission, register of filers: former names with first and last day, one page a firm",
+   "url": "https://data.sec.gov/submissions/CIK{cik}.json",
+   "basis": "measured",
+   "licence": "US government work",
+   "read": "2026-12-27"
+  }
+ },
+ "sources_agreement": {
+  "pairs": 195,
+  "within_1_percent": 139,
+  "within_5_percent": 172,
+  "how": "printed value of the first list against companiesmarketcap, same firm, same year end 2006-2025. Of the 200 printed values five have no second one (Gazprom 2006 and 2007, China Construction Bank 2009 and 2010, Alphabet 2013). Widest apart: Shell to 2012, ICBC, BHP 2009 and 2012, TSMC 2020, Toyota 2006"
+ },
+ "ten": [
+  {
+   "year": 1996,
+   "as_of": "1996-07-31",
+   "year_end": false,
+   "complete": false,
+   "date_basis": "31 July, found by prices (General Electric, Coca-Cola and Exxon within 0.4 in 100); FR and AR print 30 September, where the values miss by up to 9 in 100",
+   "names": [
+    {
+     "rank": 1,
+     "name": "GE Aerospace",
+     "value_bn_usd": 136.515,
+     "was": "General Electric",
+     "id": "ge"
+    },
+    {
+     "rank": 2,
+     "name": "Shell",
+     "value_bn_usd": 128.206,
+     "was": "Royal Dutch Shell",
+     "id": "shell"
+    },
+    {
+     "rank": 3,
+     "name": "Coca-Cola",
+     "value_bn_usd": 117.258,
+     "was": "The Coca-Cola Company",
+     "id": "coca_cola"
+    },
+    {
+     "rank": 4,
+     "name": "NTT",
+     "value_bn_usd": 113.609,
+     "was": "Nippon Telegraph and Telephone"
+    },
+    {
+     "rank": 5,
+     "name": "ExxonMobil",
+     "value_bn_usd": 102.161,
+     "was": "Exxon",
+     "id": "exxon"
+    }
+   ],
+   "sources": [
+    "wp_cap_fr",
+    "wp_cap_ar",
+    "prices"
+   ]
+  },
+  {
+   "year": 1997,
+   "as_of": "1997-09-30",
+   "year_end": false,
+   "complete": true,
+   "date_basis": "30 September, as FR and AR print it; prices agree",
+   "names": [
+    {
+     "rank": 1,
+     "name": "GE Aerospace",
+     "value_bn_usd": 222.748,
+     "was": "General Electric",
+     "id": "ge"
+    },
+    {
+     "rank": 2,
+     "name": "Shell",
+     "value_bn_usd": 191.002,
+     "was": "Royal Dutch Shell",
+     "id": "shell"
+    },
+    {
+     "rank": 3,
+     "name": "Microsoft",
+     "value_bn_usd": 159.66,
+     "was": "Microsoft Corporation",
+     "id": "microsoft"
+    },
+    {
+     "rank": 4,
+     "name": "ExxonMobil",
+     "value_bn_usd": 157.97,
+     "was": "Exxon",
+     "id": "exxon"
+    },
+    {
+     "rank": 5,
+     "name": "Coca-Cola",
+     "value_bn_usd": 151.288,
+     "was": "The Coca-Cola Company",
+     "id": "coca_cola"
+    },
+    {
+     "rank": 6,
+     "name": "Intel",
+     "value_bn_usd": 150.838,
+     "was": "Intel Corporation",
+     "id": "intel"
+    },
+    {
+     "rank": 7,
+     "name": "NTT",
+     "value_bn_usd": 146.139,
+     "was": "Nippon Telegraph and Telephone"
+    },
+    {
+     "rank": 8,
+     "name": "Merck",
+     "value_bn_usd": 120.757,
+     "id": "merck"
+    },
+    {
+     "rank": 9,
+     "name": "Toyota",
+     "value_bn_usd": 116.585,
+     "was": "Toyota Motor Corporation",
+     "id": "toyota"
+    },
+    {
+     "rank": 10,
+     "name": "Novartis",
+     "value_bn_usd": 104.468,
+     "id": "novartis"
+    }
+   ],
+   "sources": [
+    "wp_cap_fr",
+    "wp_cap_ar",
+    "ft1999",
+    "prices"
+   ]
+  },
+  {
+   "year": 1998,
+   "as_of": "1998-09-30",
+   "year_end": false,
+   "complete": true,
+   "date_basis": "30 September, as FR and AR print it; prices agree",
+   "names": [
+    {
+     "rank": 1,
+     "name": "Microsoft",
+     "value_bn_usd": 271.854,
+     "was": "Microsoft Corporation",
+     "id": "microsoft"
+    },
+    {
+     "rank": 2,
+     "name": "GE Aerospace",
+     "value_bn_usd": 258.871,
+     "was": "General Electric",
+     "id": "ge"
+    },
+    {
+     "rank": 3,
+     "name": "ExxonMobil",
+     "value_bn_usd": 172.213,
+     "was": "Exxon",
+     "id": "exxon"
+    },
+    {
+     "rank": 4,
+     "name": "Shell",
+     "value_bn_usd": 164.157,
+     "was": "Royal Dutch Shell",
+     "id": "shell"
+    },
+    {
+     "rank": 5,
+     "name": "Merck",
+     "value_bn_usd": 154.753,
+     "id": "merck"
+    },
+    {
+     "rank": 6,
+     "name": "Pfizer",
+     "value_bn_usd": 148.074
+    },
+    {
+     "rank": 7,
+     "name": "Intel",
+     "value_bn_usd": 144.06,
+     "was": "Intel Corporation",
+     "id": "intel"
+    },
+    {
+     "rank": 8,
+     "name": "Coca-Cola",
+     "value_bn_usd": 142.164,
+     "was": "The Coca-Cola Company",
+     "id": "coca_cola"
+    },
+    {
+     "rank": 9,
+     "name": "Walmart",
+     "value_bn_usd": 123.062,
+     "was": "Wal-Mart",
+     "id": "walmart"
+    },
+    {
+     "rank": 10,
+     "name": "IBM",
+     "value_bn_usd": 121.184,
+     "id": "ibm"
+    }
+   ],
+   "sources": [
+    "wp_cap_fr",
+    "wp_cap_ar",
+    "ft1999",
+    "prices"
+   ]
+  },
+  {
+   "year": 2000,
+   "as_of": "2000-01-04",
+   "year_end": false,
+   "complete": true,
+   "date_basis": "4 January 2000: the FT prints these ranks under \"Rank 4 Jan\". EN says 31 March, FR 31 December",
+   "names": [
+    {
+     "rank": 1,
+     "name": "Microsoft",
+     "value_bn_usd": 586.197,
+     "id": "microsoft"
+    },
+    {
+     "rank": 2,
+     "name": "GE Aerospace",
+     "value_bn_usd": 474.956,
+     "was": "General Electric",
+     "id": "ge"
+    },
+    {
+     "rank": 3,
+     "name": "NTT Docomo",
+     "value_bn_usd": 366.204
+    },
+    {
+     "rank": 4,
+     "name": "Cisco",
+     "value_bn_usd": 348.965,
+     "was": "Cisco Systems",
+     "id": "cisco"
+    },
+    {
+     "rank": 5,
+     "name": "Walmart",
+     "value_bn_usd": 286.153,
+     "was": "Wal-Mart",
+     "id": "walmart"
+    },
+    {
+     "rank": 6,
+     "name": "Intel",
+     "value_bn_usd": 277.096,
+     "id": "intel"
+    },
+    {
+     "rank": 7,
+     "name": "NTT",
+     "value_bn_usd": 274.905,
+     "was": "Nippon Telegraph & Telephone"
+    },
+    {
+     "rank": 8,
+     "name": "ExxonMobil",
+     "value_bn_usd": 265.894,
+     "id": "exxon"
+    },
+    {
+     "rank": 9,
+     "name": "Lucent",
+     "value_bn_usd": 237.668
+    },
+    {
+     "rank": 10,
+     "name": "Deutsche Telekom",
+     "value_bn_usd": 209.628
+    }
+   ],
+   "sources": [
+    "ft2000",
+    "ft_jan2000",
+    "wp_cap",
+    "cmc"
+   ],
+   "note": "The turn of the year, but not a year end: on 31 December 1999 the second source has Nokia (222.31) above Deutsche Telekom (207.54)"
+  },
+  {
+   "year": 2001,
+   "as_of": "2001-01-04",
+   "year_end": false,
+   "complete": true,
+   "date_basis": "4 January 2001: the FT names it as the day of the snapshot. EN says 31 March",
+   "names": [
+    {
+     "rank": 1,
+     "name": "GE Aerospace",
+     "value_bn_usd": 477.406,
+     "was": "General Electric",
+     "id": "ge"
+    },
+    {
+     "rank": 2,
+     "name": "Cisco",
+     "value_bn_usd": 304.699,
+     "was": "Cisco Systems",
+     "id": "cisco"
+    },
+    {
+     "rank": 3,
+     "name": "ExxonMobil",
+     "value_bn_usd": 286.367,
+     "id": "exxon"
+    },
+    {
+     "rank": 4,
+     "name": "Pfizer",
+     "value_bn_usd": 263.996
+    },
+    {
+     "rank": 5,
+     "name": "Microsoft",
+     "value_bn_usd": 258.436,
+     "id": "microsoft"
+    },
+    {
+     "rank": 6,
+     "name": "Walmart",
+     "value_bn_usd": 250.955,
+     "id": "walmart"
+    },
+    {
+     "rank": 7,
+     "name": "Citigroup",
+     "value_bn_usd": 250.143
+    },
+    {
+     "rank": 8,
+     "name": "Vodafone",
+     "value_bn_usd": 227.175
+    },
+    {
+     "rank": 9,
+     "name": "Intel",
+     "value_bn_usd": 227.048,
+     "id": "intel"
+    },
+    {
+     "rank": 10,
+     "name": "Shell",
+     "value_bn_usd": 206.34,
+     "was": "Royal Dutch Shell",
+     "id": "shell"
+    }
+   ],
+   "sources": [
+    "ft2001",
+    "ft_jan2001",
+    "wp_cap",
+    "cmc"
+   ],
+   "note": "The turn of the year, but not a year end: on 31 December 2000 the second source has American International Group (229.92) and Merck (216.05) above Intel (202.05)"
+  },
+  {
+   "year": 2002,
+   "as_of": "2002-03-28",
+   "year_end": false,
+   "complete": true,
+   "date_basis": "28 March 2002 (Seoul Shinmun). EN wrongly says December 2002",
+   "names": [
+    {
+     "rank": 1,
+     "name": "GE Aerospace",
+     "value_bn_usd": 372.089,
+     "was": "General Electric",
+     "id": "ge"
+    },
+    {
+     "rank": 2,
+     "name": "Microsoft",
+     "value_bn_usd": 326.639,
+     "id": "microsoft"
+    },
+    {
+     "rank": 3,
+     "name": "ExxonMobil",
+     "value_bn_usd": 299.82,
+     "id": "exxon"
+    },
+    {
+     "rank": 4,
+     "name": "Walmart",
+     "value_bn_usd": 273.22,
+     "id": "walmart"
+    },
+    {
+     "rank": 5,
+     "name": "Citigroup",
+     "value_bn_usd": 255.299
+    },
+    {
+     "rank": 6,
+     "name": "Pfizer",
+     "value_bn_usd": 249.021
+    },
+    {
+     "rank": 7,
+     "name": "Intel",
+     "value_bn_usd": 203.838,
+     "was": "Intel Corporation",
+     "id": "intel"
+    },
+    {
+     "rank": 8,
+     "name": "BP",
+     "value_bn_usd": 200.794
+    },
+    {
+     "rank": 9,
+     "name": "Johnson & Johnson",
+     "value_bn_usd": 197.912,
+     "id": "jnj"
+    },
+    {
+     "rank": 10,
+     "name": "Shell",
+     "value_bn_usd": 189.913,
+     "was": "Royal Dutch Shell",
+     "id": "shell"
+    }
+   ],
+   "sources": [
+    "wp_cap",
+    "seoul2002",
+    "wp_cap_fr"
+   ]
+  },
+  {
+   "year": 2003,
+   "as_of": "2003-03-28",
+   "year_end": false,
+   "complete": true,
+   "date_basis": "28 March 2003, found by prices (middle miss 0.2 in 100); FR and AR print 31 March, EN December",
+   "names": [
+    {
+     "rank": 1,
+     "name": "Microsoft",
+     "value_bn_usd": 264.003,
+     "id": "microsoft"
+    },
+    {
+     "rank": 2,
+     "name": "GE Aerospace",
+     "value_bn_usd": 259.647,
+     "was": "General Electric",
+     "id": "ge"
+    },
+    {
+     "rank": 3,
+     "name": "ExxonMobil",
+     "value_bn_usd": 241.037,
+     "id": "exxon"
+    },
+    {
+     "rank": 4,
+     "name": "Walmart",
+     "value_bn_usd": 234.399,
+     "id": "walmart"
+    },
+    {
+     "rank": 5,
+     "name": "Pfizer",
+     "value_bn_usd": 195.948
+    },
+    {
+     "rank": 6,
+     "name": "Citigroup",
+     "value_bn_usd": 183.887
+    },
+    {
+     "rank": 7,
+     "name": "Johnson & Johnson",
+     "value_bn_usd": 170.417,
+     "id": "jnj"
+    },
+    {
+     "rank": 8,
+     "name": "Shell",
+     "value_bn_usd": 149.034,
+     "was": "Royal Dutch Shell",
+     "id": "shell"
+    },
+    {
+     "rank": 9,
+     "name": "BP",
+     "value_bn_usd": 144.381
+    },
+    {
+     "rank": 10,
+     "name": "IBM",
+     "value_bn_usd": 139.272,
+     "id": "ibm"
+    }
+   ],
+   "sources": [
+    "wp_cap",
+    "wp_cap_fr",
+    "wp_cap_ar",
+    "prices"
+   ]
+  },
+  {
+   "year": 2004,
+   "as_of": "2004-03-25",
+   "year_end": false,
+   "complete": true,
+   "date_basis": "25 March 2004, found by prices (middle miss 0.3 in 100, on 31 March 1.7); the tables print 31 March",
+   "names": [
+    {
+     "rank": 1,
+     "name": "GE Aerospace",
+     "value_bn_usd": 299.336,
+     "was": "General Electric",
+     "id": "ge"
+    },
+    {
+     "rank": 2,
+     "name": "Microsoft",
+     "value_bn_usd": 271.911,
+     "id": "microsoft"
+    },
+    {
+     "rank": 3,
+     "name": "ExxonMobil",
+     "value_bn_usd": 263.94,
+     "id": "exxon"
+    },
+    {
+     "rank": 4,
+     "name": "Pfizer",
+     "value_bn_usd": 261.616
+    },
+    {
+     "rank": 5,
+     "name": "Citigroup",
+     "value_bn_usd": 259.191
+    },
+    {
+     "rank": 6,
+     "name": "Walmart",
+     "value_bn_usd": 258.888,
+     "id": "walmart"
+    },
+    {
+     "rank": 7,
+     "name": "American International Group",
+     "value_bn_usd": 183.696
+    },
+    {
+     "rank": 8,
+     "name": "Intel",
+     "value_bn_usd": 179.996,
+     "was": "Intel Corporation",
+     "id": "intel"
+    },
+    {
+     "rank": 9,
+     "name": "BP",
+     "value_bn_usd": 174.648
+    },
+    {
+     "rank": 10,
+     "name": "HSBC",
+     "value_bn_usd": 163.574,
+     "id": "hsbc"
+    }
+   ],
+   "sources": [
+    "wp_cap",
+    "wp_cap_fr",
+    "prices"
+   ]
+  },
+  {
+   "year": 2005,
+   "as_of": "2005-03-31",
+   "year_end": false,
+   "complete": true,
+   "date_basis": "31 March; prices agree",
+   "names": [
+    {
+     "rank": 1,
+     "name": "GE Aerospace",
+     "value_bn_usd": 382.233,
+     "was": "General Electric",
+     "id": "ge"
+    },
+    {
+     "rank": 2,
+     "name": "ExxonMobil",
+     "value_bn_usd": 380.567,
+     "id": "exxon"
+    },
+    {
+     "rank": 3,
+     "name": "Microsoft",
+     "value_bn_usd": 262.975,
+     "id": "microsoft"
+    },
+    {
+     "rank": 4,
+     "name": "Citigroup",
+     "value_bn_usd": 234.437
+    },
+    {
+     "rank": 5,
+     "name": "BP",
+     "value_bn_usd": 221.365
+    },
+    {
+     "rank": 6,
+     "name": "Walmart",
+     "value_bn_usd": 212.209,
+     "id": "walmart"
+    },
+    {
+     "rank": 7,
+     "name": "Shell",
+     "value_bn_usd": 210.63,
+     "was": "Royal Dutch Shell",
+     "id": "shell"
+    },
+    {
+     "rank": 8,
+     "name": "Johnson & Johnson",
+     "value_bn_usd": 199.711,
+     "id": "jnj"
+    },
+    {
+     "rank": 9,
+     "name": "Pfizer",
+     "value_bn_usd": 195.945
+    },
+    {
+     "rank": 10,
+     "name": "Bank of America",
+     "value_bn_usd": 178.765,
+     "id": "bofa"
+    }
+   ],
+   "sources": [
+    "wp_cap",
+    "wp_cap_fr",
+    "prices"
+   ]
+  },
+  {
+   "year": 2006,
+   "as_of": "2006-12-31",
+   "year_end": true,
+   "complete": true,
+   "date_basis": "fourth quarter of the yearly table",
+   "names": [
+    {
+     "rank": 1,
+     "name": "ExxonMobil",
+     "value_bn_usd": 446.943,
+     "id": "exxon"
+    },
+    {
+     "rank": 2,
+     "name": "GE Aerospace",
+     "value_bn_usd": 383.564,
+     "was": "General Electric",
+     "id": "ge"
+    },
+    {
+     "rank": 3,
+     "name": "Microsoft",
+     "value_bn_usd": 293.537,
+     "id": "microsoft"
+    },
+    {
+     "rank": 4,
+     "name": "Citigroup",
+     "value_bn_usd": 273.691
+    },
+    {
+     "rank": 5,
+     "name": "Gazprom",
+     "value_bn_usd": 271.482,
+     "id": "gazprom"
+    },
+    {
+     "rank": 6,
+     "name": "ICBC",
+     "value_bn_usd": 254.592,
+     "id": "icbc"
+    },
+    {
+     "rank": 7,
+     "name": "PetroChina",
+     "value_bn_usd": 253.65,
+     "id": "petrochina",
+     "source": "cmc"
+    },
+    {
+     "rank": 8,
+     "name": "Toyota",
+     "value_bn_usd": 241.161,
+     "id": "toyota"
+    },
+    {
+     "rank": 9,
+     "name": "Bank of America",
+     "value_bn_usd": 239.758,
+     "id": "bofa"
+    },
+    {
+     "rank": 10,
+     "name": "Shell",
+     "value_bn_usd": 225.781,
+     "was": "Royal Dutch Shell",
+     "id": "shell"
+    }
+   ],
+   "sources": [
+    "wp_cap",
+    "cmc",
+    "ft_method",
+    "hsbc"
+   ],
+   "second_source_above_tenth_not_added": [
+    {
+     "name": "HSBC",
+     "value_bn_usd": 243.41,
+     "source": "cmc",
+     "why": "HSBC itself gives 212, below the tenth"
+    }
+   ],
+   "fell_out": [
+    {
+     "name": "BP",
+     "value_bn_usd": 218.643
+    }
+   ],
+   "note": "PetroChina added with all its shares (the first list counts only quoted shares); BP (218.643) thereby falls out. AT&T (223.03 by the second source) would be eleventh"
+  },
+  {
+   "year": 2007,
+   "as_of": "2007-12-31",
+   "year_end": true,
+   "complete": true,
+   "date_basis": "fourth quarter of the yearly table",
+   "names": [
+    {
+     "rank": 1,
+     "name": "PetroChina",
+     "value_bn_usd": 723.952,
+     "was": "Petrochina",
+     "id": "petrochina"
+    },
+    {
+     "rank": 2,
+     "name": "ExxonMobil",
+     "value_bn_usd": 511.887,
+     "id": "exxon"
+    },
+    {
+     "rank": 3,
+     "name": "GE Aerospace",
+     "value_bn_usd": 374.637,
+     "was": "General Electric",
+     "id": "ge"
+    },
+    {
+     "rank": 4,
+     "name": "China Mobile",
+     "value_bn_usd": 354.12
+    },
+    {
+     "rank": 5,
+     "name": "ICBC",
+     "value_bn_usd": 338.989,
+     "id": "icbc"
+    },
+    {
+     "rank": 6,
+     "name": "Microsoft",
+     "value_bn_usd": 333.054,
+     "id": "microsoft"
+    },
+    {
+     "rank": 7,
+     "name": "Gazprom",
+     "value_bn_usd": 329.591,
+     "id": "gazprom"
+    },
+    {
+     "rank": 8,
+     "name": "Shell",
+     "value_bn_usd": 269.544,
+     "was": "Royal Dutch Shell",
+     "id": "shell"
+    },
+    {
+     "rank": 9,
+     "name": "AT&T",
+     "value_bn_usd": 252.051
+    },
+    {
+     "rank": 10,
+     "name": "Sinopec",
+     "value_bn_usd": 249.645
+    }
+   ],
+   "sources": [
+    "wp_cap",
+    "petrobras",
+    "cmc"
+   ],
+   "second_source_above_tenth_not_added": [
+    {
+     "name": "Petrobras",
+     "value_bn_usd": 252.78,
+     "source": "cmc",
+     "why": "the second source prices the preferred shares like the common ones; Petrobras itself gives 242.8, below the tenth"
+    }
+   ]
+  },
+  {
+   "year": 2008,
+   "as_of": "2008-12-31",
+   "year_end": true,
+   "complete": true,
+   "date_basis": "fourth quarter of the yearly table",
+   "names": [
+    {
+     "rank": 1,
+     "name": "ExxonMobil",
+     "value_bn_usd": 406.067,
+     "id": "exxon"
+    },
+    {
+     "rank": 2,
+     "name": "PetroChina",
+     "value_bn_usd": 259.836,
+     "id": "petrochina"
+    },
+    {
+     "rank": 3,
+     "name": "Walmart",
+     "value_bn_usd": 219.898,
+     "id": "walmart"
+    },
+    {
+     "rank": 4,
+     "name": "China Mobile",
+     "value_bn_usd": 201.291
+    },
+    {
+     "rank": 5,
+     "name": "Procter & Gamble",
+     "value_bn_usd": 184.576,
+     "id": "pg"
+    },
+    {
+     "rank": 6,
+     "name": "ICBC",
+     "value_bn_usd": 173.93,
+     "id": "icbc"
+    },
+    {
+     "rank": 7,
+     "name": "Microsoft",
+     "value_bn_usd": 172.929,
+     "id": "microsoft"
+    },
+    {
+     "rank": 8,
+     "name": "AT&T",
+     "value_bn_usd": 167.95
+    },
+    {
+     "rank": 9,
+     "name": "Johnson & Johnson",
+     "value_bn_usd": 166.002,
+     "id": "jnj"
+    },
+    {
+     "rank": 10,
+     "name": "GE Aerospace",
+     "value_bn_usd": 161.278,
+     "was": "General Electric",
+     "id": "ge"
+    }
+   ],
+   "sources": [
+    "wp_cap"
+   ]
+  },
+  {
+   "year": 2009,
+   "as_of": "2009-12-31",
+   "year_end": true,
+   "complete": true,
+   "date_basis": "fourth quarter of the yearly table",
+   "names": [
+    {
+     "rank": 1,
+     "name": "PetroChina",
+     "value_bn_usd": 353.14,
+     "id": "petrochina"
+    },
+    {
+     "rank": 2,
+     "name": "ExxonMobil",
+     "value_bn_usd": 323.717,
+     "id": "exxon"
+    },
+    {
+     "rank": 3,
+     "name": "Microsoft",
+     "value_bn_usd": 270.635,
+     "id": "microsoft"
+    },
+    {
+     "rank": 4,
+     "name": "ICBC",
+     "value_bn_usd": 268.956,
+     "id": "icbc"
+    },
+    {
+     "rank": 5,
+     "name": "Walmart",
+     "value_bn_usd": 203.654,
+     "id": "walmart"
+    },
+    {
+     "rank": 6,
+     "name": "China Construction Bank",
+     "value_bn_usd": 201.436,
+     "id": "ccb"
+    },
+    {
+     "rank": 7,
+     "name": "BHP",
+     "value_bn_usd": 201.248,
+     "was": "BHP Billiton",
+     "id": "bhp"
+    },
+    {
+     "rank": 8,
+     "name": "HSBC",
+     "value_bn_usd": 199.255,
+     "id": "hsbc"
+    },
+    {
+     "rank": 9,
+     "name": "Petrobras",
+     "value_bn_usd": 199.108,
+     "id": "petrobras"
+    },
+    {
+     "rank": 10,
+     "name": "Alphabet",
+     "value_bn_usd": 197.012,
+     "was": "Google",
+     "id": "alphabet",
+     "source": "google"
+    }
+   ],
+   "sources": [
+    "wp_cap",
+    "google",
+    "ft_method"
+   ],
+   "fell_out": [
+    {
+     "name": "Apple",
+     "value_bn_usd": 189.802
+    }
+   ],
+   "note": "Alphabet added with all its shares (the first list counts only quoted shares); Apple (189.802) thereby falls out"
+  },
+  {
+   "year": 2010,
+   "as_of": "2010-12-31",
+   "year_end": true,
+   "complete": true,
+   "date_basis": "fourth quarter of the yearly table",
+   "names": [
+    {
+     "rank": 1,
+     "name": "ExxonMobil",
+     "value_bn_usd": 368.712,
+     "id": "exxon"
+    },
+    {
+     "rank": 2,
+     "name": "PetroChina",
+     "value_bn_usd": 303.274,
+     "id": "petrochina"
+    },
+    {
+     "rank": 3,
+     "name": "Apple",
+     "value_bn_usd": 295.886,
+     "id": "apple"
+    },
+    {
+     "rank": 4,
+     "name": "BHP",
+     "value_bn_usd": 243.54,
+     "was": "BHP Billiton",
+     "id": "bhp"
+    },
+    {
+     "rank": 5,
+     "name": "Microsoft",
+     "value_bn_usd": 238.785,
+     "id": "microsoft"
+    },
+    {
+     "rank": 6,
+     "name": "ICBC",
+     "value_bn_usd": 233.369,
+     "id": "icbc"
+    },
+    {
+     "rank": 7,
+     "name": "Petrobras",
+     "value_bn_usd": 229.067,
+     "id": "petrobras"
+    },
+    {
+     "rank": 8,
+     "name": "China Construction Bank",
+     "value_bn_usd": 222.245,
+     "id": "ccb"
+    },
+    {
+     "rank": 9,
+     "name": "Shell",
+     "value_bn_usd": 208.594,
+     "was": "Royal Dutch Shell",
+     "id": "shell"
+    },
+    {
+     "rank": 10,
+     "name": "Nestlé",
+     "value_bn_usd": 203.534,
+     "id": "nestle"
+    }
+   ],
+   "sources": [
+    "wp_cap"
+   ]
+  },
+  {
+   "year": 2011,
+   "as_of": "2011-12-31",
+   "year_end": true,
+   "complete": true,
+   "date_basis": "fourth quarter of the yearly table",
+   "names": [
+    {
+     "rank": 1,
+     "name": "ExxonMobil",
+     "value_bn_usd": 406.272,
+     "id": "exxon"
+    },
+    {
+     "rank": 2,
+     "name": "Apple",
+     "value_bn_usd": 376.411,
+     "id": "apple"
+    },
+    {
+     "rank": 3,
+     "name": "PetroChina",
+     "value_bn_usd": 276.845,
+     "id": "petrochina"
+    },
+    {
+     "rank": 4,
+     "name": "Shell",
+     "value_bn_usd": 236.677,
+     "was": "Royal Dutch Shell",
+     "id": "shell"
+    },
+    {
+     "rank": 5,
+     "name": "ICBC",
+     "value_bn_usd": 228.168,
+     "id": "icbc"
+    },
+    {
+     "rank": 6,
+     "name": "Microsoft",
+     "value_bn_usd": 218.38,
+     "id": "microsoft"
+    },
+    {
+     "rank": 7,
+     "name": "IBM",
+     "value_bn_usd": 216.724,
+     "id": "ibm"
+    },
+    {
+     "rank": 8,
+     "name": "Chevron",
+     "value_bn_usd": 211.894,
+     "was": "Chevron Corporation",
+     "id": "chevron"
+    },
+    {
+     "rank": 9,
+     "name": "Alphabet",
+     "value_bn_usd": 209.85,
+     "was": "Google",
+     "id": "alphabet",
+     "source": "google"
+    },
+    {
+     "rank": 10,
+     "name": "Walmart",
+     "value_bn_usd": 204.66,
+     "id": "walmart"
+    }
+   ],
+   "sources": [
+    "wp_cap",
+    "google",
+    "ft_method"
+   ],
+   "fell_out": [
+    {
+     "name": "China Mobile",
+     "value_bn_usd": 196.148
+    }
+   ],
+   "note": "Alphabet added with all its shares (the first list counts only quoted shares); China Mobile (196.148) thereby falls out"
+  },
+  {
+   "year": 2012,
+   "as_of": "2012-12-31",
+   "year_end": true,
+   "complete": true,
+   "date_basis": "fourth quarter of the yearly table",
+   "names": [
+    {
+     "rank": 1,
+     "name": "Apple",
+     "value_bn_usd": 500.611,
+     "id": "apple"
+    },
+    {
+     "rank": 2,
+     "name": "ExxonMobil",
+     "value_bn_usd": 394.611,
+     "id": "exxon"
+    },
+    {
+     "rank": 3,
+     "name": "PetroChina",
+     "value_bn_usd": 264.833,
+     "id": "petrochina"
+    },
+    {
+     "rank": 4,
+     "name": "ICBC",
+     "value_bn_usd": 236.458,
+     "id": "icbc"
+    },
+    {
+     "rank": 5,
+     "name": "China Mobile",
+     "value_bn_usd": 234.04
+    },
+    {
+     "rank": 6,
+     "name": "Alphabet",
+     "value_bn_usd": 233.421,
+     "was": "Google",
+     "id": "alphabet",
+     "source": "google"
+    },
+    {
+     "rank": 7,
+     "name": "Walmart",
+     "value_bn_usd": 228.245,
+     "id": "walmart"
+    },
+    {
+     "rank": 8,
+     "name": "Samsung Electronics",
+     "value_bn_usd": 227.582,
+     "id": "samsung"
+    },
+    {
+     "rank": 9,
+     "name": "Microsoft",
+     "value_bn_usd": 224.801,
+     "id": "microsoft"
+    },
+    {
+     "rank": 10,
+     "name": "Shell",
+     "value_bn_usd": 222.67,
+     "was": "Royal Dutch Shell",
+     "id": "shell"
+    }
+   ],
+   "sources": [
+    "wp_cap",
+    "google",
+    "bhp",
+    "ft_method",
+    "cmc"
+   ],
+   "second_source_above_tenth_not_added": [
+    {
+     "name": "Roche",
+     "value_bn_usd": 315.46,
+     "source": "cmc",
+     "why": "a jump in the second source (147.64 a year before, 238.15 a year after)"
+    }
+   ],
+   "fell_out": [
+    {
+     "name": "BHP",
+     "value_bn_usd": 247.409
+    }
+   ],
+   "note": "Alphabet added with all its shares (the first list counts only quoted shares). BHP taken out: the printed 247.409 cannot be right, for all 5,348 million shares of both BHP companies at the price of the dearer one give at most 206; the table seems to count the Australian company twice. At the tenth place Shell, Berkshire Hathaway (220.61) and General Electric (218.41, both by the second source) stand close together"
+  },
+  {
+   "year": 2013,
+   "as_of": "2013-12-31",
+   "year_end": true,
+   "complete": true,
+   "date_basis": "fourth quarter of the yearly table",
+   "names": [
+    {
+     "rank": 1,
+     "name": "Apple",
+     "value_bn_usd": 504.771,
+     "id": "apple"
+    },
+    {
+     "rank": 2,
+     "name": "ExxonMobil",
+     "value_bn_usd": 442.143,
+     "id": "exxon"
+    },
+    {
+     "rank": 3,
+     "name": "Alphabet",
+     "value_bn_usd": 376.37,
+     "was": "Google",
+     "id": "alphabet",
+     "source": "google",
+     "printed_bn_usd": 310.079
+    },
+    {
+     "rank": 4,
+     "name": "Microsoft",
+     "value_bn_usd": 312.297,
+     "id": "microsoft"
+    },
+    {
+     "rank": 5,
+     "name": "Berkshire Hathaway",
+     "value_bn_usd": 292.396,
+     "id": "berkshire"
+    },
+    {
+     "rank": 6,
+     "name": "GE Aerospace",
+     "value_bn_usd": 283.59,
+     "was": "General Electric",
+     "id": "ge"
+    },
+    {
+     "rank": 7,
+     "name": "Johnson & Johnson",
+     "value_bn_usd": 258.415,
+     "id": "jnj"
+    },
+    {
+     "rank": 8,
+     "name": "Walmart",
+     "value_bn_usd": 254.623,
+     "id": "walmart"
+    },
+    {
+     "rank": 9,
+     "name": "Roche",
+     "value_bn_usd": 241.368,
+     "was": "Hoffmann-La Roche",
+     "id": "roche"
+    },
+    {
+     "rank": 10,
+     "name": "Chevron",
+     "value_bn_usd": 240.223,
+     "was": "Chevron Corporation",
+     "id": "chevron"
+    }
+   ],
+   "sources": [
+    "wp_cap",
+    "google",
+    "ft_method",
+    "cmc"
+   ],
+   "second_source_above_tenth_not_added": [
+    {
+     "name": "ICBC",
+     "value_bn_usd": 335.12,
+     "source": "cmc",
+     "why": "the second source is a third to a half too high for ICBC in every year that both have (end of 2014: 404.02 against 271.146); the first list has it below the tenth"
+    }
+   ],
+   "note": "Alphabet with all its shares; printed 310.079 (the first list counts only quoted shares)"
+  },
+  {
+   "year": 2014,
+   "as_of": "2014-12-31",
+   "year_end": true,
+   "complete": true,
+   "date_basis": "fourth quarter of the yearly table",
+   "names": [
+    {
+     "rank": 1,
+     "name": "Apple",
+     "value_bn_usd": 647.361,
+     "id": "apple"
+    },
+    {
+     "rank": 2,
+     "name": "ExxonMobil",
+     "value_bn_usd": 391.482,
+     "id": "exxon"
+    },
+    {
+     "rank": 3,
+     "name": "Microsoft",
+     "value_bn_usd": 382.88,
+     "id": "microsoft"
+    },
+    {
+     "rank": 4,
+     "name": "Berkshire Hathaway",
+     "value_bn_usd": 370.653,
+     "id": "berkshire"
+    },
+    {
+     "rank": 5,
+     "name": "Alphabet",
+     "value_bn_usd": 359.5,
+     "was": "Google",
+     "id": "alphabet",
+     "source": "cmc",
+     "printed_bn_usd": 329.769
+    },
+    {
+     "rank": 6,
+     "name": "PetroChina",
+     "value_bn_usd": 305.536,
+     "id": "petrochina"
+    },
+    {
+     "rank": 7,
+     "name": "Johnson & Johnson",
+     "value_bn_usd": 292.703,
+     "id": "jnj"
+    },
+    {
+     "rank": 8,
+     "name": "Wells Fargo",
+     "value_bn_usd": 284.386
+    },
+    {
+     "rank": 9,
+     "name": "Walmart",
+     "value_bn_usd": 276.807,
+     "id": "walmart"
+    },
+    {
+     "rank": 10,
+     "name": "ICBC",
+     "value_bn_usd": 271.146,
+     "id": "icbc"
+    }
+   ],
+   "sources": [
+    "wp_cap",
+    "cmc",
+    "ft_method"
+   ],
+   "note": "Alphabet with all its shares; printed 329.769 (the first list counts only quoted shares)"
+  },
+  {
+   "year": 2015,
+   "as_of": "2015-12-31",
+   "year_end": true,
+   "complete": true,
+   "date_basis": "fourth quarter of the yearly table",
+   "names": [
+    {
+     "rank": 1,
+     "name": "Apple",
+     "value_bn_usd": 598.344,
+     "id": "apple"
+    },
+    {
+     "rank": 2,
+     "name": "Alphabet",
+     "value_bn_usd": 534.09,
+     "id": "alphabet"
+    },
+    {
+     "rank": 3,
+     "name": "Microsoft",
+     "value_bn_usd": 439.68,
+     "id": "microsoft"
+    },
+    {
+     "rank": 4,
+     "name": "Berkshire Hathaway",
+     "value_bn_usd": 323.75,
+     "id": "berkshire"
+    },
+    {
+     "rank": 5,
+     "name": "ExxonMobil",
+     "value_bn_usd": 325.167,
+     "id": "exxon"
+    },
+    {
+     "rank": 6,
+     "name": "Amazon",
+     "value_bn_usd": 323.009,
+     "id": "amazon"
+    },
+    {
+     "rank": 7,
+     "name": "GE Aerospace",
+     "value_bn_usd": 313.892,
+     "was": "General Electric",
+     "id": "ge"
+    },
+    {
+     "rank": 8,
+     "name": "Meta",
+     "value_bn_usd": 296.6,
+     "was": "Facebook",
+     "id": "meta",
+     "source": "cmc"
+    },
+    {
+     "rank": 9,
+     "name": "Johnson & Johnson",
+     "value_bn_usd": 287.153,
+     "id": "jnj"
+    },
+    {
+     "rank": 10,
+     "name": "Wells Fargo",
+     "value_bn_usd": 281.77
+    }
+   ],
+   "sources": [
+    "wp_cap",
+    "cmc",
+    "ft_method"
+   ],
+   "second_source_above_tenth_not_added": [
+    {
+     "name": "ICBC",
+     "value_bn_usd": 353.05,
+     "source": "cmc",
+     "why": "the second source is a third to a half too high for ICBC in every year that both have (end of 2014: 404.02 against 271.146); the first list has it below the tenth"
+    }
+   ],
+   "fell_out": [
+    {
+     "name": "JPMorgan Chase",
+     "value_bn_usd": 245.126
+    }
+   ],
+   "note": "Meta added with all its shares (the first list counts only quoted shares); JPMorgan Chase (245.126) thereby falls out"
+  },
+  {
+   "year": 2016,
+   "as_of": "2016-12-31",
+   "year_end": true,
+   "complete": true,
+   "date_basis": "fourth quarter of the yearly table",
+   "names": [
+    {
+     "rank": 1,
+     "name": "Apple",
+     "value_bn_usd": 617.588,
+     "id": "apple"
+    },
+    {
+     "rank": 2,
+     "name": "Alphabet",
+     "value_bn_usd": 531.97,
+     "id": "alphabet"
+    },
+    {
+     "rank": 3,
+     "name": "Microsoft",
+     "value_bn_usd": 483.16,
+     "id": "microsoft"
+    },
+    {
+     "rank": 4,
+     "name": "Berkshire Hathaway",
+     "value_bn_usd": 404.39,
+     "id": "berkshire"
+    },
+    {
+     "rank": 5,
+     "name": "ExxonMobil",
+     "value_bn_usd": 374.28,
+     "id": "exxon"
+    },
+    {
+     "rank": 6,
+     "name": "Amazon",
+     "value_bn_usd": 356.313,
+     "id": "amazon"
+    },
+    {
+     "rank": 7,
+     "name": "Meta",
+     "value_bn_usd": 331.59,
+     "was": "Facebook",
+     "id": "meta",
+     "source": "cmc"
+    },
+    {
+     "rank": 8,
+     "name": "Johnson & Johnson",
+     "value_bn_usd": 313.432,
+     "id": "jnj"
+    },
+    {
+     "rank": 9,
+     "name": "JPMorgan Chase",
+     "value_bn_usd": 308.768,
+     "id": "jpmorgan"
+    },
+    {
+     "rank": 10,
+     "name": "GE Aerospace",
+     "value_bn_usd": 279.546,
+     "was": "General Electric",
+     "id": "ge"
+    }
+   ],
+   "sources": [
+    "wp_cap",
+    "cmc",
+    "ft_method"
+   ],
+   "second_source_above_tenth_not_added": [
+    {
+     "name": "ICBC",
+     "value_bn_usd": 332.88,
+     "source": "cmc",
+     "why": "the second source is a third to a half too high for ICBC in every year that both have (end of 2014: 404.02 against 271.146); the first list has it below the tenth"
+    }
+   ],
+   "fell_out": [
+    {
+     "name": "Wells Fargo",
+     "value_bn_usd": 276.779
+    }
+   ],
+   "note": "Meta added with all its shares (the first list counts only quoted shares); Wells Fargo (276.779) thereby falls out"
+  },
+  {
+   "year": 2017,
+   "as_of": "2017-12-31",
+   "year_end": true,
+   "complete": true,
+   "date_basis": "fourth quarter of the yearly table",
+   "names": [
+    {
+     "rank": 1,
+     "name": "Apple",
+     "value_bn_usd": 868.88,
+     "id": "apple"
+    },
+    {
+     "rank": 2,
+     "name": "Alphabet",
+     "value_bn_usd": 727.04,
+     "id": "alphabet"
+    },
+    {
+     "rank": 3,
+     "name": "Microsoft",
+     "value_bn_usd": 659.91,
+     "id": "microsoft"
+    },
+    {
+     "rank": 4,
+     "name": "Amazon",
+     "value_bn_usd": 563.54,
+     "id": "amazon"
+    },
+    {
+     "rank": 5,
+     "name": "Meta",
+     "value_bn_usd": 512.76,
+     "was": "Facebook",
+     "id": "meta"
+    },
+    {
+     "rank": 6,
+     "name": "Tencent",
+     "value_bn_usd": 493.34,
+     "id": "tencent"
+    },
+    {
+     "rank": 7,
+     "name": "Berkshire Hathaway",
+     "value_bn_usd": 489.49,
+     "id": "berkshire"
+    },
+    {
+     "rank": 8,
+     "name": "Alibaba",
+     "value_bn_usd": 440.712,
+     "was": "Alibaba Group",
+     "id": "alibaba"
+    },
+    {
+     "rank": 9,
+     "name": "Johnson & Johnson",
+     "value_bn_usd": 375.36,
+     "id": "jnj"
+    },
+    {
+     "rank": 10,
+     "name": "JPMorgan Chase",
+     "value_bn_usd": 371.05,
+     "id": "jpmorgan"
+    }
+   ],
+   "sources": [
+    "wp_cap",
+    "cmc"
+   ],
+   "second_source_above_tenth_not_added": [
+    {
+     "name": "ICBC",
+     "value_bn_usd": 472.84,
+     "source": "cmc",
+     "why": "the second source is a third to a half too high for ICBC in every year that both have (end of 2014: 404.02 against 271.146); the first list has it below the tenth"
+    }
+   ]
+  },
+  {
+   "year": 2018,
+   "as_of": "2018-12-31",
+   "year_end": true,
+   "complete": true,
+   "date_basis": "fourth quarter of the yearly table",
+   "names": [
+    {
+     "rank": 1,
+     "name": "Microsoft",
+     "value_bn_usd": 780.52,
+     "id": "microsoft"
+    },
+    {
+     "rank": 2,
+     "name": "Apple",
+     "value_bn_usd": 748.68,
+     "id": "apple"
+    },
+    {
+     "rank": 3,
+     "name": "Amazon",
+     "value_bn_usd": 735.9,
+     "id": "amazon"
+    },
+    {
+     "rank": 4,
+     "name": "Alphabet",
+     "value_bn_usd": 728.36,
+     "id": "alphabet"
+    },
+    {
+     "rank": 5,
+     "name": "Berkshire Hathaway",
+     "value_bn_usd": 499.59,
+     "id": "berkshire"
+    },
+    {
+     "rank": 6,
+     "name": "Meta",
+     "value_bn_usd": 375.89,
+     "was": "Facebook",
+     "id": "meta"
+    },
+    {
+     "rank": 7,
+     "name": "Tencent",
+     "value_bn_usd": 375.11,
+     "id": "tencent"
+    },
+    {
+     "rank": 8,
+     "name": "Alibaba",
+     "value_bn_usd": 355.13,
+     "was": "Alibaba Group",
+     "id": "alibaba"
+    },
+    {
+     "rank": 9,
+     "name": "Johnson & Johnson",
+     "value_bn_usd": 346.11,
+     "id": "jnj"
+    },
+    {
+     "rank": 10,
+     "name": "JPMorgan Chase",
+     "value_bn_usd": 324.66,
+     "id": "jpmorgan"
+    }
+   ],
+   "sources": [
+    "wp_cap",
+    "cmc"
+   ],
+   "second_source_above_tenth_not_added": [
+    {
+     "name": "ICBC",
+     "value_bn_usd": 399.83,
+     "source": "cmc",
+     "why": "the second source is a third to a half too high for ICBC in every year that both have (end of 2014: 404.02 against 271.146); the first list has it below the tenth"
+    }
+   ]
+  },
+  {
+   "year": 2019,
+   "as_of": "2019-12-31",
+   "year_end": true,
+   "complete": true,
+   "date_basis": "fourth quarter of the yearly table",
+   "names": [
+    {
+     "rank": 1,
+     "name": "Saudi Aramco",
+     "value_bn_usd": 1880.0,
+     "id": "saudi-aramco",
+     "source": "cmc"
+    },
+    {
+     "rank": 2,
+     "name": "Apple",
+     "value_bn_usd": 1305.0,
+     "id": "apple"
+    },
+    {
+     "rank": 3,
+     "name": "Microsoft",
+     "value_bn_usd": 1203.0,
+     "id": "microsoft"
+    },
+    {
+     "rank": 4,
+     "name": "Alphabet",
+     "value_bn_usd": 922.13,
+     "id": "alphabet"
+    },
+    {
+     "rank": 5,
+     "name": "Amazon",
+     "value_bn_usd": 916.15,
+     "id": "amazon"
+    },
+    {
+     "rank": 6,
+     "name": "Meta",
+     "value_bn_usd": 585.32,
+     "was": "Facebook",
+     "id": "meta"
+    },
+    {
+     "rank": 7,
+     "name": "Alibaba",
+     "value_bn_usd": 569.01,
+     "was": "Alibaba Group",
+     "id": "alibaba"
+    },
+    {
+     "rank": 8,
+     "name": "Berkshire Hathaway",
+     "value_bn_usd": 553.53,
+     "id": "berkshire"
+    },
+    {
+     "rank": 9,
+     "name": "Tencent",
+     "value_bn_usd": 461.37,
+     "id": "tencent"
+    },
+    {
+     "rank": 10,
+     "name": "JPMorgan Chase",
+     "value_bn_usd": 437.23,
+     "id": "jpmorgan"
+    }
+   ],
+   "sources": [
+    "wp_cap",
+    "cmc"
+   ],
+   "note": "Saudi Aramco added from the second source (the first list leaves it out); Visa (416.79) thereby falls out",
+   "fell_out": [
+    {
+     "name": "Visa",
+     "value_bn_usd": 416.79
+    }
+   ]
+  },
+  {
+   "year": 2020,
+   "as_of": "2020-12-31",
+   "year_end": true,
+   "complete": true,
+   "date_basis": "fourth quarter of the yearly table",
+   "names": [
+    {
+     "rank": 1,
+     "name": "Apple",
+     "value_bn_usd": 2254.0,
+     "id": "apple"
+    },
+    {
+     "rank": 2,
+     "name": "Saudi Aramco",
+     "value_bn_usd": 2053.0,
+     "id": "saudi-aramco",
+     "source": "cmc"
+    },
+    {
+     "rank": 3,
+     "name": "Microsoft",
+     "value_bn_usd": 1682.0,
+     "id": "microsoft"
+    },
+    {
+     "rank": 4,
+     "name": "Amazon",
+     "value_bn_usd": 1634.0,
+     "id": "amazon"
+    },
+    {
+     "rank": 5,
+     "name": "Alphabet",
+     "value_bn_usd": 1185.0,
+     "id": "alphabet"
+    },
+    {
+     "rank": 6,
+     "name": "Meta",
+     "value_bn_usd": 776.59,
+     "was": "Facebook",
+     "id": "meta"
+    },
+    {
+     "rank": 7,
+     "name": "Tencent",
+     "value_bn_usd": 683.47,
+     "id": "tencent"
+    },
+    {
+     "rank": 8,
+     "name": "Tesla",
+     "value_bn_usd": 668.08,
+     "id": "tesla"
+    },
+    {
+     "rank": 9,
+     "name": "Alibaba",
+     "value_bn_usd": 628.65,
+     "was": "Alibaba Group",
+     "id": "alibaba"
+    },
+    {
+     "rank": 10,
+     "name": "TSMC",
+     "value_bn_usd": 565.28,
+     "id": "tsmc"
+    }
+   ],
+   "sources": [
+    "wp_cap",
+    "cmc"
+   ],
+   "note": "Saudi Aramco added from the second source (the first list leaves it out); Berkshire Hathaway (544.78) thereby falls out. TSMC by its price in New York; by the price in Taipei the second source has 488.12, and Berkshire Hathaway would be tenth",
+   "fell_out": [
+    {
+     "name": "Berkshire Hathaway",
+     "value_bn_usd": 544.78
+    }
+   ]
+  },
+  {
+   "year": 2021,
+   "as_of": "2021-12-31",
+   "year_end": true,
+   "complete": true,
+   "date_basis": "fourth quarter of the yearly table",
+   "names": [
+    {
+     "rank": 1,
+     "name": "Apple",
+     "value_bn_usd": 2913.0,
+     "id": "apple"
+    },
+    {
+     "rank": 2,
+     "name": "Microsoft",
+     "value_bn_usd": 2525.0,
+     "id": "microsoft"
+    },
+    {
+     "rank": 3,
+     "name": "Alphabet",
+     "value_bn_usd": 1922.0,
+     "id": "alphabet"
+    },
+    {
+     "rank": 4,
+     "name": "Saudi Aramco",
+     "value_bn_usd": 1908.0,
+     "id": "saudi-aramco",
+     "source": "cmc"
+    },
+    {
+     "rank": 5,
+     "name": "Amazon",
+     "value_bn_usd": 1691.0,
+     "id": "amazon"
+    },
+    {
+     "rank": 6,
+     "name": "Tesla",
+     "value_bn_usd": 1061.0,
+     "id": "tesla"
+    },
+    {
+     "rank": 7,
+     "name": "Meta",
+     "value_bn_usd": 935.64,
+     "id": "meta"
+    },
+    {
+     "rank": 8,
+     "name": "NVIDIA",
+     "value_bn_usd": 732.92,
+     "id": "nvidia"
+    },
+    {
+     "rank": 9,
+     "name": "Berkshire Hathaway",
+     "value_bn_usd": 668.63,
+     "id": "berkshire"
+    },
+    {
+     "rank": 10,
+     "name": "TSMC",
+     "value_bn_usd": 623.93,
+     "id": "tsmc"
+    }
+   ],
+   "sources": [
+    "wp_cap",
+    "cmc"
+   ],
+   "note": "Saudi Aramco added from the second source (the first list leaves it out); Tencent (559.9) thereby falls out",
+   "fell_out": [
+    {
+     "name": "Tencent",
+     "value_bn_usd": 559.9
+    }
+   ]
+  },
+  {
+   "year": 2022,
+   "as_of": "2022-12-31",
+   "year_end": true,
+   "complete": true,
+   "date_basis": "fourth quarter of the yearly table",
+   "names": [
+    {
+     "rank": 1,
+     "name": "Apple",
+     "value_bn_usd": 2066.0,
+     "id": "apple"
+    },
+    {
+     "rank": 2,
+     "name": "Saudi Aramco",
+     "value_bn_usd": 1881.0,
+     "id": "saudi-aramco",
+     "source": "cmc"
+    },
+    {
+     "rank": 3,
+     "name": "Microsoft",
+     "value_bn_usd": 1787.0,
+     "id": "microsoft"
+    },
+    {
+     "rank": 4,
+     "name": "Alphabet",
+     "value_bn_usd": 1145.0,
+     "id": "alphabet"
+    },
+    {
+     "rank": 5,
+     "name": "Amazon",
+     "value_bn_usd": 856.94,
+     "id": "amazon"
+    },
+    {
+     "rank": 6,
+     "name": "Berkshire Hathaway",
+     "value_bn_usd": 681.77,
+     "id": "berkshire"
+    },
+    {
+     "rank": 7,
+     "name": "UnitedHealth",
+     "value_bn_usd": 495.37,
+     "id": "unitedhealth"
+    },
+    {
+     "rank": 8,
+     "name": "Johnson & Johnson",
+     "value_bn_usd": 461.84,
+     "id": "jnj"
+    },
+    {
+     "rank": 9,
+     "name": "ExxonMobil",
+     "value_bn_usd": 454.24,
+     "id": "exxon"
+    },
+    {
+     "rank": 10,
+     "name": "Visa",
+     "value_bn_usd": 439.95,
+     "id": "visa"
+    }
+   ],
+   "sources": [
+    "wp_cap",
+    "cmc"
+   ],
+   "note": "Saudi Aramco added from the second source (the first list leaves it out); Tencent (405.09) thereby falls out",
+   "fell_out": [
+    {
+     "name": "Tencent",
+     "value_bn_usd": 405.09
+    }
+   ]
+  },
+  {
+   "year": 2023,
+   "as_of": "2023-12-31",
+   "year_end": true,
+   "complete": true,
+   "date_basis": "fourth quarter of the yearly table",
+   "names": [
+    {
+     "rank": 1,
+     "name": "Apple",
+     "value_bn_usd": 2994.0,
+     "id": "apple"
+    },
+    {
+     "rank": 2,
+     "name": "Microsoft",
+     "value_bn_usd": 2795.0,
+     "id": "microsoft"
+    },
+    {
+     "rank": 3,
+     "name": "Saudi Aramco",
+     "value_bn_usd": 2133.0,
+     "id": "saudi-aramco",
+     "source": "cmc"
+    },
+    {
+     "rank": 4,
+     "name": "Alphabet",
+     "value_bn_usd": 1764.0,
+     "id": "alphabet"
+    },
+    {
+     "rank": 5,
+     "name": "Amazon",
+     "value_bn_usd": 1570.0,
+     "id": "amazon"
+    },
+    {
+     "rank": 6,
+     "name": "NVIDIA",
+     "value_bn_usd": 1223.0,
+     "id": "nvidia"
+    },
+    {
+     "rank": 7,
+     "name": "Meta",
+     "value_bn_usd": 909.0,
+     "id": "meta"
+    },
+    {
+     "rank": 8,
+     "name": "Tesla",
+     "value_bn_usd": 789.93,
+     "id": "tesla"
+    },
+    {
+     "rank": 9,
+     "name": "Berkshire Hathaway",
+     "value_bn_usd": 783.55,
+     "id": "berkshire"
+    },
+    {
+     "rank": 10,
+     "name": "Eli Lilly",
+     "value_bn_usd": 553.37,
+     "id": "lilly"
+    }
+   ],
+   "sources": [
+    "wp_cap",
+    "cmc"
+   ],
+   "note": "Saudi Aramco added from the second source (the first list leaves it out); TSMC (539.39) thereby falls out",
+   "fell_out": [
+    {
+     "name": "TSMC",
+     "value_bn_usd": 539.39
+    }
+   ]
+  },
+  {
+   "year": 2024,
+   "as_of": "2024-12-31",
+   "year_end": true,
+   "complete": true,
+   "date_basis": "fourth quarter of the yearly table",
+   "names": [
+    {
+     "rank": 1,
+     "name": "Apple",
+     "value_bn_usd": 3785.0,
+     "id": "apple"
+    },
+    {
+     "rank": 2,
+     "name": "NVIDIA",
+     "value_bn_usd": 3289.0,
+     "id": "nvidia"
+    },
+    {
+     "rank": 3,
+     "name": "Microsoft",
+     "value_bn_usd": 3134.0,
+     "id": "microsoft"
+    },
+    {
+     "rank": 4,
+     "name": "Alphabet",
+     "value_bn_usd": 2331.0,
+     "id": "alphabet"
+    },
+    {
+     "rank": 5,
+     "name": "Amazon",
+     "value_bn_usd": 2307.0,
+     "id": "amazon"
+    },
+    {
+     "rank": 6,
+     "name": "Saudi Aramco",
+     "value_bn_usd": 1805.0,
+     "id": "saudi-aramco",
+     "source": "cmc"
+    },
+    {
+     "rank": 7,
+     "name": "Meta",
+     "value_bn_usd": 1478.0,
+     "id": "meta"
+    },
+    {
+     "rank": 8,
+     "name": "Tesla",
+     "value_bn_usd": 1296.0,
+     "id": "tesla"
+    },
+    {
+     "rank": 9,
+     "name": "Broadcom",
+     "value_bn_usd": 1087.0,
+     "id": "broadcom"
+    },
+    {
+     "rank": 10,
+     "name": "TSMC",
+     "value_bn_usd": 1024.0,
+     "id": "tsmc"
+    }
+   ],
+   "sources": [
+    "wp_cap",
+    "cmc"
+   ],
+   "note": "Saudi Aramco added from the second source (the first list leaves it out); Berkshire Hathaway (978.89) thereby falls out",
+   "fell_out": [
+    {
+     "name": "Berkshire Hathaway",
+     "value_bn_usd": 978.89
+    }
+   ]
+  },
+  {
+   "year": 2025,
+   "as_of": "2025-12-31",
+   "year_end": true,
+   "complete": true,
+   "date_basis": "fourth quarter of the yearly table",
+   "names": [
+    {
+     "rank": 1,
+     "name": "NVIDIA",
+     "value_bn_usd": 4638.0,
+     "id": "nvidia"
+    },
+    {
+     "rank": 2,
+     "name": "Apple",
+     "value_bn_usd": 4057.0,
+     "id": "apple"
+    },
+    {
+     "rank": 3,
+     "name": "Alphabet",
+     "value_bn_usd": 3802.0,
+     "id": "alphabet"
+    },
+    {
+     "rank": 4,
+     "name": "Microsoft",
+     "value_bn_usd": 3625.0,
+     "id": "microsoft"
+    },
+    {
+     "rank": 5,
+     "name": "Amazon",
+     "value_bn_usd": 2485.0,
+     "id": "amazon"
+    },
+    {
+     "rank": 6,
+     "name": "Meta",
+     "value_bn_usd": 1671.0,
+     "id": "meta"
+    },
+    {
+     "rank": 7,
+     "name": "Broadcom",
+     "value_bn_usd": 1669.0,
+     "id": "broadcom"
+    },
+    {
+     "rank": 8,
+     "name": "Tesla",
+     "value_bn_usd": 1580.0,
+     "id": "tesla"
+    },
+    {
+     "rank": 9,
+     "name": "TSMC",
+     "value_bn_usd": 1570.0,
+     "id": "tsmc"
+    },
+    {
+     "rank": 10,
+     "name": "Saudi Aramco",
+     "value_bn_usd": 1527.0,
+     "id": "saudi-aramco",
+     "source": "cmc"
+    }
+   ],
+   "sources": [
+    "wp_cap",
+    "cmc"
+   ],
+   "note": "Saudi Aramco added from the second source (the first list leaves it out); Berkshire Hathaway (1074.0) thereby falls out",
+   "fell_out": [
+    {
+     "name": "Berkshire Hathaway",
+     "value_bn_usd": 1074.0
+    }
+   ]
+  },
+  {
+   "year": 2026,
+   "as_of": "2026-09-30",
+   "year_end": false,
+   "complete": true,
+   "date_basis": "third quarter; the year is not over",
+   "names": [
+    {
+     "rank": 1,
+     "name": "NVIDIA",
+     "value_bn_usd": 5514.0,
+     "id": "nvidia"
+    },
+    {
+     "rank": 2,
+     "name": "Apple",
+     "value_bn_usd": 4860.0,
+     "id": "apple"
+    },
+    {
+     "rank": 3,
+     "name": "Alphabet",
+     "value_bn_usd": 4167.0,
+     "id": "alphabet"
+    },
+    {
+     "rank": 4,
+     "name": "Microsoft",
+     "value_bn_usd": 3808.0,
+     "id": "microsoft"
+    },
+    {
+     "rank": 5,
+     "name": "Amazon",
+     "value_bn_usd": 2687.0,
+     "id": "amazon"
+    },
+    {
+     "rank": 6,
+     "name": "TSMC",
+     "value_bn_usd": 2366.0,
+     "id": "tsmc"
+    },
+    {
+     "rank": 7,
+     "name": "SpaceX",
+     "value_bn_usd": 1987.0,
+     "id": "spacex"
+    },
+    {
+     "rank": 8,
+     "name": "Meta",
+     "value_bn_usd": 1847.0,
+     "id": "meta"
+    },
+    {
+     "rank": 9,
+     "name": "Broadcom",
+     "value_bn_usd": 1676.0,
+     "id": "broadcom"
+    },
+    {
+     "rank": 10,
+     "name": "Saudi Aramco",
+     "value_bn_usd": 1625.0,
+     "id": "saudi-aramco",
+     "source": "cmc_oct2026"
+    }
+   ],
+   "sources": [
+    "wp_cap",
+    "cmc_oct2026"
+   ],
+   "fell_out": [
+    {
+     "name": "Tesla",
+     "value_bn_usd": 1401.0
+    }
+   ],
+   "note": "Saudi Aramco added from the second source (the first list leaves it out); Tesla (1401.0) thereby falls out"
+  },
+  {
+   "year": 2026,
+   "as_of": "2026-12-21",
+   "year_end": false,
+   "complete": true,
+   "date_basis": "the app's own table, firms marked listed",
+   "names": [
+    {
+     "rank": 1,
+     "name": "Apple",
+     "value_bn_usd": 4970.0,
+     "id": "apple"
+    },
+    {
+     "rank": 2,
+     "name": "Alphabet",
+     "value_bn_usd": 3514.0,
+     "id": "alphabet"
+    },
+    {
+     "rank": 3,
+     "name": "Microsoft",
+     "value_bn_usd": 3406.0,
+     "id": "microsoft"
+    },
+    {
+     "rank": 4,
+     "name": "NVIDIA",
+     "value_bn_usd": 3394.0,
+     "id": "nvidia"
+    },
+    {
+     "rank": 5,
+     "name": "Amazon",
+     "value_bn_usd": 2915.0,
+     "id": "amazon"
+    },
+    {
+     "rank": 6,
+     "name": "SpaceX",
+     "value_bn_usd": 2061.0,
+     "id": "spacex"
+    },
+    {
+     "rank": 7,
+     "name": "Anthropic",
+     "value_bn_usd": 1984.0,
+     "id": "anthropic"
+    },
+    {
+     "rank": 8,
+     "name": "Broadcom",
+     "value_bn_usd": 1912.0,
+     "id": "broadcom"
+    },
+    {
+     "rank": 9,
+     "name": "TSMC",
+     "value_bn_usd": 1856.0,
+     "id": "tsmc"
+    },
+    {
+     "rank": 10,
+     "name": "Meta",
+     "value_bn_usd": 1846.0,
+     "id": "meta"
+    }
+   ],
+   "sources": [
+    "app"
+   ]
+  }
+ ],
+ "names": [
+  {
+   "today": "Alphabet",
+   "printed": [
+    "Alphabet",
+    "Google"
+   ],
+   "what": "Alphabet became parent of Google, 2 October 2015",
+   "url": "https://en.wikipedia.org/wiki/Alphabet_Inc.",
+   "id": "alphabet",
+   "page_checked": true,
+   "read": "2026-12-27",
+   "second_url": "https://data.sec.gov/submissions/CIK0001652044.json"
+  },
+  {
+   "today": "Meta",
+   "printed": [
+    "Facebook",
+    "Meta"
+   ],
+   "what": "Facebook renamed Meta Platforms, 28 October 2021",
+   "url": "https://en.wikipedia.org/wiki/Meta_Platforms",
+   "id": "meta",
+   "page_checked": true,
+   "read": "2026-12-27",
+   "second_url": "https://data.sec.gov/submissions/CIK0001326801.json"
+  },
+  {
+   "today": "Walmart",
+   "printed": [
+    "Wal-Mart",
+    "Walmart"
+   ],
+   "what": "Wal-Mart Stores renamed Walmart Inc., 1 February 2018",
+   "url": "https://en.wikipedia.org/wiki/Walmart_Inc.",
+   "id": "walmart",
+   "page_checked": true,
+   "read": "2026-12-27",
+   "second_url": "https://data.sec.gov/submissions/CIK0000104169.json"
+  },
+  {
+   "today": "ExxonMobil",
+   "printed": [
+    "Exxon Corp",
+    "Exxon Mobil",
+    "ExxonMobil"
+   ],
+   "what": "merger of Exxon and Mobil, closed 30 November 1999; the lists of 1996-98 are of Exxon alone (the FT page of January 1999 prints Exxon Corp, and Mobil apart)",
+   "url": "https://en.wikipedia.org/wiki/ExxonMobil",
+   "id": "exxon",
+   "page_checked": true,
+   "read": "2026-12-27",
+   "second_url": "https://data.sec.gov/submissions/CIK0000034088.json"
+  },
+  {
+   "today": "Shell",
+   "printed": [
+    "Royal Dutch/Shell",
+    "Royal Dutch Shell"
+   ],
+   "what": "name changed to Shell plc, registered 21 January 2022; Royal Dutch/Shell on the FT pages of 1999-2001",
+   "url": "https://en.wikipedia.org/wiki/Shell_plc",
+   "id": "shell",
+   "page_checked": true,
+   "read": "2026-12-27",
+   "second_url": "https://data.sec.gov/submissions/CIK0001306965.json"
+  },
+  {
+   "today": "BHP",
+   "printed": [
+    "BHP Billiton"
+   ],
+   "what": "BHP Billiton (merger of 2001) became BHP Group, 2018",
+   "url": "https://en.wikipedia.org/wiki/BHP",
+   "id": "bhp",
+   "page_checked": true,
+   "read": "2026-12-27",
+   "second_url": "https://data.sec.gov/submissions/CIK0000811809.json"
+  },
+  {
+   "today": "PetroChina",
+   "printed": [
+    "PetroChina",
+    "Petrochina"
+   ],
+   "what": "spelling only",
+   "url": "https://en.wikipedia.org/wiki/PetroChina",
+   "id": "petrochina",
+   "page_checked": true,
+   "read": "2026-12-27",
+   "second_url": "https://data.sec.gov/submissions/CIK0001108329.json"
+  },
+  {
+   "today": "Intel",
+   "printed": [
+    "Intel",
+    "Intel Corporation"
+   ],
+   "what": "same firm",
+   "url": "https://en.wikipedia.org/wiki/Intel",
+   "id": "intel",
+   "page_checked": true,
+   "read": "2026-12-27",
+   "second_url": "https://data.sec.gov/submissions/CIK0000050863.json"
+  },
+  {
+   "today": "Cisco",
+   "printed": [
+    "Cisco Systems"
+   ],
+   "what": "same firm",
+   "url": "https://en.wikipedia.org/wiki/Cisco",
+   "id": "cisco",
+   "page_checked": true,
+   "read": "2026-12-27",
+   "second_url": "https://data.sec.gov/submissions/CIK0000858877.json"
+  },
+  {
+   "today": "Chevron",
+   "printed": [
+    "Chevron Corporation"
+   ],
+   "what": "ChevronTexaco 2001-2005, then Chevron again",
+   "url": "https://en.wikipedia.org/wiki/Chevron_Corporation",
+   "id": "chevron",
+   "page_checked": true,
+   "read": "2026-12-27",
+   "second_url": "https://data.sec.gov/submissions/CIK0000093410.json"
+  },
+  {
+   "today": "Roche",
+   "printed": [
+    "Hoffmann-La Roche"
+   ],
+   "what": "listed through Roche Holding AG",
+   "url": "https://en.wikipedia.org/wiki/Roche",
+   "id": "roche",
+   "page_checked": true,
+   "read": "2026-12-27"
+  },
+  {
+   "today": "NTT",
+   "printed": [
+    "Nippon Telegraph & Telephone",
+    "Nippon Telegraph and Telephone"
+   ],
+   "what": "renamed NTT, Inc., 1 July 2025",
+   "url": "https://en.wikipedia.org/wiki/Nippon_Telegraph_and_Telephone",
+   "id": null,
+   "page_checked": true,
+   "read": "2026-12-27",
+   "second_url": "https://group.ntt/en/newsrelease/2025/05/09/250509c.html"
+  },
+  {
+   "today": "NTT Docomo",
+   "printed": [
+    "NTT DoCoMo",
+    "NTT Docomo"
+   ],
+   "what": "subsidiary of NTT; kept apart from NTT; keeps its name in the renaming of 2025",
+   "url": "https://en.wikipedia.org/wiki/NTT_Docomo",
+   "id": null,
+   "page_checked": true,
+   "read": "2026-12-27",
+   "second_url": "https://group.ntt/en/newsrelease/2025/05/09/250509c.html"
+  },
+  {
+   "today": "GE Aerospace",
+   "printed": [
+    "General Electric"
+   ],
+   "what": "General Electric split 2021-2024; GE Aerospace is the legal successor",
+   "url": "https://en.wikipedia.org/wiki/GE_Aerospace",
+   "id": "ge",
+   "page_checked": true,
+   "read": "2026-12-27",
+   "second_url": "https://data.sec.gov/submissions/CIK0000040545.json"
+  },
+  {
+   "today": "Alibaba",
+   "printed": [
+    "Alibaba Group"
+   ],
+   "what": "same firm",
+   "url": "https://en.wikipedia.org/wiki/Alibaba_Group",
+   "id": "alibaba",
+   "page_checked": true,
+   "read": "2026-12-27",
+   "second_url": "https://data.sec.gov/submissions/CIK0001577552.json"
+  },
+  {
+   "today": "Coca-Cola",
+   "printed": [
+    "The Coca-Cola Company"
+   ],
+   "what": "same firm",
+   "url": "https://en.wikipedia.org/wiki/The_Coca-Cola_Company",
+   "id": "coca_cola",
+   "page_checked": true,
+   "read": "2026-12-27",
+   "second_url": "https://data.sec.gov/submissions/CIK0000021344.json"
+  },
+  {
+   "today": "Merck",
+   "printed": [
+    "Merck"
+   ],
+   "what": "the US Merck; joined with Schering-Plough in November 2009, whose entry in the register took the name",
+   "url": "https://en.wikipedia.org/wiki/Merck_%26_Co.",
+   "id": "merck",
+   "page_checked": true,
+   "read": "2026-12-27",
+   "second_url": "https://data.sec.gov/submissions/CIK0000310158.json"
+  },
+  {
+   "today": "Toyota",
+   "printed": [
+    "Toyota",
+    "Toyota Motor Corporation"
+   ],
+   "what": "same firm",
+   "url": "https://en.wikipedia.org/wiki/Toyota",
+   "id": "toyota",
+   "page_checked": true,
+   "read": "2026-12-27",
+   "second_url": "https://data.sec.gov/submissions/CIK0001094517.json"
+  },
+  {
+   "today": "Microsoft",
+   "printed": [
+    "Microsoft",
+    "Microsoft Corporation"
+   ],
+   "what": "same firm",
+   "url": "https://en.wikipedia.org/wiki/Microsoft",
+   "id": "microsoft",
+   "page_checked": true,
+   "read": "2026-12-27",
+   "second_url": "https://data.sec.gov/submissions/CIK0000789019.json"
+  },
+  {
+   "today": "NVIDIA",
+   "printed": [
+    "Nvidia",
+    "NVIDIA"
+   ],
+   "what": "spelling only",
+   "url": "https://data.sec.gov/submissions/CIK0001045810.json",
+   "id": "nvidia",
+   "page_checked": true,
+   "read": "2026-12-27"
+  },
+  {
+   "today": "Samsung Electronics",
+   "printed": [
+    "Samsung Electronics"
+   ],
+   "what": "same firm; the app calls it Samsung",
+   "url": "https://companiesmarketcap.com/samsung/marketcap/",
+   "id": "samsung",
+   "page_checked": true,
+   "read": "2026-12-27"
+  },
+  {
+   "today": "IBM",
+   "printed": [
+    "IBM"
+   ],
+   "what": "same firm",
+   "url": "https://en.wikipedia.org/wiki/IBM",
+   "id": "ibm",
+   "page_checked": true,
+   "read": "2026-12-27",
+   "second_url": "https://data.sec.gov/submissions/CIK0000051143.json"
+  },
+  {
+   "today": "Lucent",
+   "printed": [
+    "Lucent"
+   ],
+   "what": "merged into Alcatel 1 December 2006; Alcatel-Lucent bought by Nokia 2016",
+   "url": "https://en.wikipedia.org/wiki/Lucent",
+   "id": null,
+   "page_checked": true,
+   "read": "2026-12-27",
+   "second_url": "https://data.sec.gov/submissions/CIK0000886125.json"
+  },
+  {
+   "today": "Citigroup",
+   "printed": [
+    "Citigroup"
+   ],
+   "what": "formed 8 October 1998 from Citicorp and Travelers",
+   "url": "https://en.wikipedia.org/wiki/Citigroup",
+   "id": null,
+   "page_checked": true,
+   "read": "2026-12-27",
+   "second_url": "https://data.sec.gov/submissions/CIK0000831001.json"
+  },
+  {
+   "today": "Vodafone",
+   "printed": [
+    "Vodafone"
+   ],
+   "what": "Vodafone AirTouch 1999-2000",
+   "url": "https://en.wikipedia.org/wiki/Vodafone_Group",
+   "id": null,
+   "page_checked": true,
+   "read": "2026-12-27",
+   "second_url": "https://data.sec.gov/submissions/CIK0000839923.json"
+  },
+  {
+   "today": "AT&T",
+   "printed": [
+    "AT&T"
+   ],
+   "what": "the AT&T of 2007-08 is SBC, which took the name after buying the old AT&T",
+   "url": "https://en.wikipedia.org/wiki/AT%26T",
+   "id": null,
+   "page_checked": true,
+   "read": "2026-12-27",
+   "second_url": "https://data.sec.gov/submissions/CIK0000732717.json"
+  },
+  {
+   "today": "BP",
+   "printed": [
+    "BP"
+   ],
+   "what": "BP Amoco from December 1998 (printed so on the FT page of 2000)",
+   "url": "https://en.wikipedia.org/wiki/BP",
+   "id": null,
+   "page_checked": true,
+   "read": "2026-12-27",
+   "second_url": "https://data.sec.gov/submissions/CIK0000313807.json"
+  }
+ ],
+ "richest": [
+  {
+   "year": 1987,
+   "first_entry": "Yoshiaki Tsutsumi",
+   "first_entry_bn_usd": 20.0,
+   "first_person": "Yoshiaki Tsutsumi",
+   "entries": 10,
+   "top": [
+    "Yoshiaki Tsutsumi",
+    "Taikichiro Mori",
+    "Shigeru Kobayashi",
+    "Haruhiko Yoshimoto",
+    "Salim Ahmed bin Mahfouz",
+    "Hans and Gad Rausing",
+    "Paul Reichmann & brothers",
+    "Yohachiro Iwasaki",
+    "Kenneth Thomson",
+    "Keizo Saji"
+   ],
+   "still_after_1": 4,
+   "still_after_5": 4,
+   "still_after_1_by_family": 4,
+   "still_after_5_by_family": 4,
+   "sources": [
+    "forbes_1987",
+    "forbes_25",
+    "wp_ja"
+   ],
+   "note": "Forbes kept Americans on a list of their own that year. The Wikipedia table was changed on 24 March 2026 without a source (Sam Walton third, \"Kenji Osana\" tenth) and is not used"
+  },
+  {
+   "year": 1988,
+   "first_entry": "Yoshiaki Tsutsumi",
+   "first_entry_bn_usd": 18.9,
+   "first_person": "Yoshiaki Tsutsumi",
+   "entries": 10,
+   "top": [
+    "Yoshiaki Tsutsumi",
+    "Taikichiro Mori",
+    "Paul Reichmann & brothers",
+    "Shin Kyuk-ho",
+    "Kenneth Colin Irving",
+    "Haruhiko Yoshimoto",
+    "Sam Walton",
+    "Tsai Wan-lin",
+    "Eitaro Itoyama",
+    "Kitaro Watanabe"
+   ],
+   "still_after_1": 8,
+   "still_after_5": 1,
+   "still_after_1_by_family": 8,
+   "still_after_5_by_family": 3,
+   "sources": [
+    "wp_bil_march",
+    "des1988",
+    "forbes_25",
+    "wp_ja"
+   ],
+   "note": "Deseret News agrees on Tsutsumi, Mori, Irving and Yoshimoto, but calls Walton the fifth-richest person in October 1988, which leaves no room for Shin Kyuk-ho"
+  },
+  {
+   "year": 1989,
+   "first_entry": "Yoshiaki Tsutsumi",
+   "first_entry_bn_usd": 15.0,
+   "first_person": "Yoshiaki Tsutsumi",
+   "entries": 10,
+   "top": [
+    "Yoshiaki Tsutsumi",
+    "Taikichiro Mori",
+    "Sam Walton & family",
+    "Paul Reichmann & brothers",
+    "Shin Kyuk-ho",
+    "Hirotomo Takei & family",
+    "Kitaro Watanabe",
+    "Haruhiko Yoshimoto & family",
+    "Hans and Gad Rausing",
+    "Eitaro Itoyama"
+   ],
+   "still_after_1": 7,
+   "still_after_5": 3,
+   "still_after_1_by_family": 7,
+   "still_after_5_by_family": 3,
+   "sources": [
+    "wp_bil_march",
+    "des1989",
+    "forbes_25",
+    "wp_ja"
+   ],
+   "note": "Deseret News agrees on the first five, on six Japanese and on one American among the ten"
+  },
+  {
+   "year": 1990,
+   "first_entry": "Yoshiaki Tsutsumi",
+   "first_entry_bn_usd": 16.0,
+   "first_person": "Yoshiaki Tsutsumi",
+   "entries": 10,
+   "top": [
+    "Yoshiaki Tsutsumi",
+    "Taikichiro Mori",
+    "Walton family",
+    "du Pont family",
+    "Hans and Gad Rausing",
+    "Kitaro Watanabe",
+    "Paul Reichmann & brothers",
+    "Kenkichi Nakajima",
+    "Shin Kyuk-ho",
+    "Mars family"
+   ],
+   "still_after_1": 9,
+   "still_after_5": 3,
+   "still_after_1_by_family": 9,
+   "still_after_5_by_family": 3,
+   "sources": [
+    "wp_bil",
+    "wp_ja",
+    "des1990",
+    "forbes_25"
+   ],
+   "note": "The Wikipedia table leaves out the Mars family (Forrest Mars & family, tenth with 6.0) and has Eitaro Itoyama (eleventh with 5.8) instead"
+  },
+  {
+   "year": 1991,
+   "first_entry": "Walton family",
+   "first_entry_bn_usd": 18.5,
+   "first_person": "Taikichiro Mori",
+   "entries": 10,
+   "top": [
+    "Walton family",
+    "Taikichiro Mori",
+    "Yoshiaki Tsutsumi",
+    "du Pont family",
+    "Hans and Gad Rausing",
+    "Kitaro Watanabe",
+    "Paul Reichmann & brothers",
+    "Mars family",
+    "Kenneth Thomson",
+    "Kenkichi Nakajima"
+   ],
+   "still_after_1": 5,
+   "still_after_5": 2,
+   "still_after_1_by_family": 5,
+   "still_after_5_by_family": 2,
+   "sources": [
+    "wp_bil",
+    "wp_ja",
+    "upi1991",
+    "des1991",
+    "forbes_25"
+   ],
+   "note": "Forbes' own order was Mori, Tsutsumi, Walton family. The Wikipedia table leaves out the Mars family (Forrest Mars & family, eighth with 6.8) and has Shin Kyuk-ho instead"
+  },
+  {
+   "year": 1992,
+   "first_entry": "Walton family",
+   "first_entry_bn_usd": 23.8,
+   "first_person": "Taikichiro Mori",
+   "entries": 10,
+   "top": [
+    "Walton family",
+    "Taikichiro Mori",
+    "Yoshiaki Tsutsumi",
+    "Hans and Gad Rausing",
+    "Erivan Haub",
+    "Haniel family",
+    "Bill Gates",
+    "David Sainsbury & family",
+    "Kenneth Thomson",
+    "Shin Kyuk-ho"
+   ],
+   "still_after_1": 4,
+   "still_after_5": 2,
+   "still_after_1_by_family": 5,
+   "still_after_5_by_family": 2,
+   "sources": [
+    "wp_bil",
+    "wp_ja",
+    "forbes_25"
+   ],
+   "note": "Doubtful: neither the du Pont nor the Mars family is in the Wikipedia table, though both stand in the lists of 1991 and 1993; no second source found. The counts that meet this list (1987, 1991, 1992) may be too low by one or two"
+  },
+  {
+   "year": 1993,
+   "first_entry": "Walton family",
+   "first_entry_bn_usd": 25.3,
+   "first_person": "Yoshiaki Tsutsumi",
+   "entries": 10,
+   "top": [
+    "Walton family",
+    "Mars family",
+    "Yoshiaki Tsutsumi",
+    "du Pont family",
+    "Minoru and Akira Mori",
+    "Bill Gates",
+    "Samuel and Donald Newhouse",
+    "Sid and Lee Bass & brothers",
+    "Warren Buffett",
+    "Erivan Haub"
+   ],
+   "still_after_1": 5,
+   "still_after_5": 4,
+   "still_after_1_by_family": 5,
+   "still_after_5_by_family": 4,
+   "sources": [
+    "wp_bil",
+    "wp_ja",
+    "forbes_25"
+   ]
+  },
+  {
+   "year": 1994,
+   "first_entry": "Walton family",
+   "first_entry_bn_usd": 22.6,
+   "first_person": "Yoshiaki Tsutsumi",
+   "entries": 10,
+   "top": [
+    "Walton family",
+    "du Pont family",
+    "Hans and Gad Rausing",
+    "Yoshiaki Tsutsumi",
+    "Bill Gates",
+    "Warren Buffett",
+    "Oeri, Hoffmann & Sacher families",
+    "Tsai Wan-lin & family",
+    "Karl and Theo Albrecht",
+    "Carlos Slim"
+   ],
+   "still_after_1": 7,
+   "still_after_5": 3,
+   "still_after_1_by_family": 7,
+   "still_after_5_by_family": 4,
+   "sources": [
+    "wp_bil",
+    "wp_ja",
+    "forbes_25"
+   ]
+  },
+  {
+   "year": 1995,
+   "first_entry": "Walton family",
+   "first_entry_bn_usd": 23.5,
+   "first_person": "Bill Gates",
+   "entries": 10,
+   "top": [
+    "Walton family",
+    "Bill Gates",
+    "Warren Buffett",
+    "Hans and Gad Rausing",
+    "Yoshiaki Tsutsumi",
+    "Oeri, Hoffmann & Sacher families",
+    "Tsai Wan-lin & family",
+    "Kenneth Thomson",
+    "Lee Shau-kee",
+    "Chung Ju-yung"
+   ],
+   "still_after_1": 7,
+   "still_after_5": 3,
+   "still_after_1_by_family": 7,
+   "still_after_5_by_family": 4,
+   "sources": [
+    "wp_bil",
+    "wp_ja",
+    "forbes_25"
+   ]
+  },
+  {
+   "year": 1996,
+   "first_entry": "Walton family",
+   "first_entry_bn_usd": 22.9,
+   "first_person": "Bill Gates",
+   "entries": 10,
+   "top": [
+    "Walton family",
+    "Bill Gates",
+    "Warren Buffett",
+    "Oeri, Hoffmann & Sacher families",
+    "Lee Shau-kee",
+    "Tsai Wan-lin & family",
+    "Kwok brothers",
+    "Li Ka-shing & family",
+    "Yoshiaki Tsutsumi",
+    "Karl and Theo Albrecht"
+   ],
+   "still_after_1": 7,
+   "still_after_5": 3,
+   "still_after_1_by_family": 7,
+   "still_after_5_by_family": 4,
+   "sources": [
+    "wp_bil",
+    "wp_ja",
+    "forbes_25",
+    "forbes"
+   ],
+   "note": "Forbes' own page begins with Bill Gates (18.5) and has no entry for the Walton family"
+  },
+  {
+   "year": 1997,
+   "first_entry": "Bill Gates",
+   "first_entry_bn_usd": 36.4,
+   "first_person": "Bill Gates",
+   "entries": 10,
+   "top": [
+    "Bill Gates",
+    "Walton family",
+    "Warren Buffett",
+    "Lee Shau-kee",
+    "Paul Allen",
+    "Kwok brothers",
+    "Haas family",
+    "Mars family",
+    "Karl and Theo Albrecht",
+    "Tsai Wan-lin & family"
+   ],
+   "still_after_1": 7,
+   "still_after_5": 4,
+   "still_after_1_by_family": 7,
+   "still_after_5_by_family": 5,
+   "sources": [
+    "wp_bil",
+    "wp_ja",
+    "forbes_25",
+    "forbes"
+   ],
+   "note": "From 1997 to 2000 Forbes lists only fortunes run by their owners; heirs without a hand in the business stand apart. Its web page, which mixes the lists, has the Oeri, Hoffmann & Sacher families (14.3) and the Quandt family (11.7) above the last two here"
+  },
+  {
+   "year": 1998,
+   "first_entry": "Bill Gates",
+   "first_entry_bn_usd": 51.0,
+   "first_person": "Bill Gates",
+   "entries": 10,
+   "top": [
+    "Bill Gates",
+    "Walton family",
+    "Warren Buffett",
+    "Paul Allen",
+    "Kenneth Thomson",
+    "Jay and Robert Pritzker",
+    "Mars family",
+    "Al-Waleed bin Talal",
+    "Lee Shau-kee",
+    "Karl and Theo Albrecht"
+   ],
+   "still_after_1": 5,
+   "still_after_5": 5,
+   "still_after_1_by_family": 6,
+   "still_after_5_by_family": 6,
+   "sources": [
+    "wp_bil",
+    "wp_ja",
+    "forbes_25",
+    "forbes"
+   ]
+  },
+  {
+   "year": 1999,
+   "first_entry": "Bill Gates",
+   "first_entry_bn_usd": 90.0,
+   "first_person": "Bill Gates",
+   "entries": 10,
+   "top": [
+    "Bill Gates",
+    "Warren Buffett",
+    "Paul Allen",
+    "Steve Ballmer",
+    "Philip Anschutz",
+    "Michael Dell",
+    "S. Robson Walton",
+    "Al-Waleed bin Talal",
+    "Karl and Theo Albrecht",
+    "Li Ka-shing & family"
+   ],
+   "still_after_1": 7,
+   "still_after_5": 6,
+   "still_after_1_by_family": 7,
+   "still_after_5_by_family": 6,
+   "sources": [
+    "wp_bil",
+    "wp_ja",
+    "forbes_25",
+    "forbes"
+   ],
+   "note": "Forbes' web page, which mixes its lists, has the Oeri, Hoffmann & Sacher families (17.0) and Liliane Bettencourt (13.9) above the last two here"
+  },
+  {
+   "year": 2000,
+   "first_entry": "Bill Gates",
+   "first_entry_bn_usd": 60.0,
+   "first_person": "Bill Gates",
+   "entries": 10,
+   "top": [
+    "Bill Gates",
+    "Larry Ellison",
+    "Paul Allen",
+    "Warren Buffett",
+    "Karl and Theo Albrecht",
+    "Al-Waleed bin Talal",
+    "S. Robson Walton",
+    "Masayoshi Son",
+    "Michael Dell",
+    "Kenneth Thomson"
+   ],
+   "still_after_1": 7,
+   "still_after_5": 7,
+   "still_after_1_by_family": 7,
+   "still_after_5_by_family": 7,
+   "sources": [
+    "wp_bil",
+    "wp_ja",
+    "forbes_25",
+    "forbes"
+   ]
+  },
+  {
+   "year": 2001,
+   "first_entry": "Bill Gates",
+   "first_entry_bn_usd": 58.7,
+   "first_person": "Bill Gates",
+   "entries": 11,
+   "top": [
+    "Bill Gates",
+    "Warren Buffett",
+    "Paul Allen",
+    "Larry Ellison",
+    "Karl and Theo Albrecht",
+    "Al-Waleed bin Talal",
+    "Jim Walton",
+    "John Walton",
+    "S. Robson Walton",
+    "Alice Walton",
+    "Helen Walton"
+   ],
+   "still_after_1": 10,
+   "still_after_5": 4,
+   "still_after_1_by_family": 10,
+   "still_after_5_by_family": 4,
+   "sources": [
+    "wp_bil",
+    "wp_ja",
+    "forbes_25",
+    "forbes"
+   ]
+  },
+  {
+   "year": 2002,
+   "first_entry": "Bill Gates",
+   "first_entry_bn_usd": 52.8,
+   "first_person": "Bill Gates",
+   "entries": 10,
+   "top": [
+    "Bill Gates",
+    "Warren Buffett",
+    "Karl and Theo Albrecht",
+    "Paul Allen",
+    "Larry Ellison",
+    "Jim Walton",
+    "John Walton",
+    "Alice Walton",
+    "S. Robson Walton",
+    "Helen Walton"
+   ],
+   "still_after_1": 10,
+   "still_after_5": 2,
+   "still_after_1_by_family": 10,
+   "still_after_5_by_family": 2,
+   "sources": [
+    "wp_bil",
+    "wp_ja",
+    "forbes_25",
+    "forbes"
+   ]
+  },
+  {
+   "year": 2003,
+   "first_entry": "Bill Gates",
+   "first_entry_bn_usd": 40.7,
+   "first_person": "Bill Gates",
+   "entries": 11,
+   "top": [
+    "Bill Gates",
+    "Warren Buffett",
+    "Karl and Theo Albrecht",
+    "Paul Allen",
+    "Al-Waleed bin Talal",
+    "Larry Ellison",
+    "Alice Walton",
+    "Helen Walton",
+    "Jim Walton",
+    "John Walton",
+    "S. Robson Walton"
+   ],
+   "still_after_1": 10,
+   "still_after_5": 3,
+   "still_after_1_by_family": 10,
+   "still_after_5_by_family": 3,
+   "sources": [
+    "wp_bil",
+    "wp_ja",
+    "forbes_25",
+    "forbes"
+   ]
+  },
+  {
+   "year": 2004,
+   "first_entry": "Bill Gates",
+   "first_entry_bn_usd": 46.6,
+   "first_person": "Bill Gates",
+   "entries": 10,
+   "top": [
+    "Bill Gates",
+    "Warren Buffett",
+    "Karl Albrecht",
+    "Al-Waleed bin Talal",
+    "Paul Allen",
+    "Alice Walton",
+    "Helen Walton",
+    "Jim Walton",
+    "John Walton",
+    "S. Robson Walton"
+   ],
+   "still_after_1": 6,
+   "still_after_5": 3,
+   "still_after_1_by_family": 10,
+   "still_after_5_by_family": 3,
+   "sources": [
+    "wp_bil",
+    "wp_ja",
+    "forbes_25",
+    "forbes"
+   ]
+  },
+  {
+   "year": 2005,
+   "first_entry": "Bill Gates",
+   "first_entry_bn_usd": 46.5,
+   "first_person": "Bill Gates",
+   "entries": 10,
+   "top": [
+    "Bill Gates",
+    "Warren Buffett",
+    "Lakshmi Mittal",
+    "Carlos Slim",
+    "Al-Waleed bin Talal",
+    "Ingvar Kamprad",
+    "Paul Allen",
+    "Karl Albrecht",
+    "Larry Ellison",
+    "S. Robson Walton"
+   ],
+   "still_after_1": 7,
+   "still_after_5": 6,
+   "still_after_1_by_family": 7,
+   "still_after_5_by_family": 6,
+   "sources": [
+    "wp_bil",
+    "wp_ja",
+    "forbes_25",
+    "forbes"
+   ]
+  },
+  {
+   "year": 2006,
+   "first_entry": "Bill Gates",
+   "first_entry_bn_usd": 50.0,
+   "first_person": "Bill Gates",
+   "entries": 10,
+   "top": [
+    "Bill Gates",
+    "Warren Buffett",
+    "Carlos Slim",
+    "Ingvar Kamprad",
+    "Lakshmi Mittal",
+    "Paul Allen",
+    "Bernard Arnault",
+    "Al-Waleed bin Talal",
+    "Kenneth Thomson",
+    "Li Ka-shing"
+   ],
+   "still_after_1": 7,
+   "still_after_5": 5,
+   "still_after_1_by_family": 8,
+   "still_after_5_by_family": 5,
+   "sources": [
+    "wp_bil",
+    "wp_ja",
+    "forbes_25",
+    "forbes"
+   ],
+   "note": "Wikipedia prints 52.0; the list of Forbes itself has 50.0"
+  },
+  {
+   "year": 2007,
+   "first_entry": "Bill Gates",
+   "first_entry_bn_usd": 56.0,
+   "first_person": "Bill Gates",
+   "entries": 10,
+   "top": [
+    "Bill Gates",
+    "Warren Buffett",
+    "Carlos Slim",
+    "Ingvar Kamprad",
+    "Lakshmi Mittal",
+    "Sheldon Adelson",
+    "Bernard Arnault",
+    "Amancio Ortega",
+    "Li Ka-shing",
+    "David Thomson"
+   ],
+   "still_after_1": 5,
+   "still_after_5": 6,
+   "still_after_1_by_family": 5,
+   "still_after_5_by_family": 6,
+   "sources": [
+    "wp_bil",
+    "wp_ja",
+    "forbes_25",
+    "forbes"
+   ]
+  },
+  {
+   "year": 2008,
+   "first_entry": "Warren Buffett",
+   "first_entry_bn_usd": 62.0,
+   "first_person": "Warren Buffett",
+   "entries": 10,
+   "top": [
+    "Warren Buffett",
+    "Carlos Slim",
+    "Bill Gates",
+    "Lakshmi Mittal",
+    "Mukesh Ambani",
+    "Anil Ambani",
+    "Ingvar Kamprad",
+    "Kushal Pal Singh",
+    "Oleg Deripaska",
+    "Karl Albrecht"
+   ],
+   "still_after_1": 7,
+   "still_after_5": 3,
+   "still_after_1_by_family": 7,
+   "still_after_5_by_family": 3,
+   "sources": [
+    "wp_bil",
+    "wp_ja",
+    "forbes_25",
+    "forbes"
+   ]
+  },
+  {
+   "year": 2009,
+   "first_entry": "Bill Gates",
+   "first_entry_bn_usd": 40.0,
+   "first_person": "Bill Gates",
+   "entries": 10,
+   "top": [
+    "Bill Gates",
+    "Warren Buffett",
+    "Carlos Slim",
+    "Larry Ellison",
+    "Ingvar Kamprad",
+    "Karl Albrecht",
+    "Mukesh Ambani",
+    "Lakshmi Mittal",
+    "Theo Albrecht",
+    "Amancio Ortega"
+   ],
+   "still_after_1": 8,
+   "still_after_5": 5,
+   "still_after_1_by_family": 9,
+   "still_after_5_by_family": 5,
+   "sources": [
+    "wp_bil",
+    "wp_ja",
+    "forbes_25",
+    "forbes"
+   ]
+  },
+  {
+   "year": 2010,
+   "first_entry": "Carlos Slim & family",
+   "first_entry_bn_usd": 53.5,
+   "first_person": "Carlos Slim",
+   "entries": 10,
+   "top": [
+    "Carlos Slim & family",
+    "Bill Gates",
+    "Warren Buffett",
+    "Mukesh Ambani",
+    "Lakshmi Mittal",
+    "Larry Ellison",
+    "Bernard Arnault",
+    "Eike Batista",
+    "Amancio Ortega",
+    "Karl Albrecht"
+   ],
+   "still_after_1": 9,
+   "still_after_5": 5,
+   "still_after_1_by_family": 9,
+   "still_after_5_by_family": 5,
+   "sources": [
+    "wp_bil",
+    "wp_ja",
+    "forbes_25",
+    "forbes"
+   ]
+  },
+  {
+   "year": 2011,
+   "first_entry": "Carlos Slim",
+   "first_entry_bn_usd": 74.0,
+   "first_person": "Carlos Slim",
+   "entries": 10,
+   "top": [
+    "Carlos Slim",
+    "Bill Gates",
+    "Warren Buffett",
+    "Bernard Arnault",
+    "Larry Ellison",
+    "Lakshmi Mittal",
+    "Amancio Ortega",
+    "Eike Batista",
+    "Mukesh Ambani",
+    "Christy Walton & family"
+   ],
+   "still_after_1": 7,
+   "still_after_5": 5,
+   "still_after_1_by_family": 7,
+   "still_after_5_by_family": 5,
+   "sources": [
+    "wp_bil",
+    "wp_ja",
+    "forbes_25",
+    "forbes"
+   ]
+  },
+  {
+   "year": 2012,
+   "first_entry": "Carlos Slim & family",
+   "first_entry_bn_usd": 69.0,
+   "first_person": "Carlos Slim",
+   "entries": 10,
+   "top": [
+    "Carlos Slim & family",
+    "Bill Gates",
+    "Warren Buffett",
+    "Bernard Arnault",
+    "Amancio Ortega",
+    "Larry Ellison",
+    "Eike Batista",
+    "Stefan Persson",
+    "Li Ka-shing",
+    "Karl Albrecht"
+   ],
+   "still_after_1": 7,
+   "still_after_5": 5,
+   "still_after_1_by_family": 7,
+   "still_after_5_by_family": 5,
+   "sources": [
+    "wp_bil",
+    "wp_ja",
+    "forbes_25",
+    "forbes"
+   ]
+  },
+  {
+   "year": 2013,
+   "first_entry": "Carlos Slim & family",
+   "first_entry_bn_usd": 73.0,
+   "first_person": "Carlos Slim",
+   "entries": 10,
+   "top": [
+    "Carlos Slim & family",
+    "Bill Gates",
+    "Amancio Ortega",
+    "Warren Buffett",
+    "Larry Ellison",
+    "Charles Koch",
+    "David Koch",
+    "Li Ka-shing",
+    "Liliane Bettencourt & family",
+    "Bernard Arnault"
+   ],
+   "still_after_1": 7,
+   "still_after_5": 8,
+   "still_after_1_by_family": 7,
+   "still_after_5_by_family": 8,
+   "sources": [
+    "wp_bil",
+    "wp_ja",
+    "forbes"
+   ]
+  },
+  {
+   "year": 2014,
+   "first_entry": "Bill Gates",
+   "first_entry_bn_usd": 76.0,
+   "first_person": "Bill Gates",
+   "entries": 10,
+   "top": [
+    "Bill Gates",
+    "Carlos Slim & family",
+    "Amancio Ortega",
+    "Warren Buffett",
+    "Larry Ellison",
+    "Charles Koch",
+    "David Koch",
+    "Sheldon Adelson",
+    "Christy Walton & family",
+    "Jim Walton"
+   ],
+   "still_after_1": 9,
+   "still_after_5": 5,
+   "still_after_1_by_family": 9,
+   "still_after_5_by_family": 5,
+   "sources": [
+    "wp_bil",
+    "wp_ja",
+    "forbes"
+   ]
+  },
+  {
+   "year": 2015,
+   "first_entry": "Bill Gates",
+   "first_entry_bn_usd": 79.2,
+   "first_person": "Bill Gates",
+   "entries": 10,
+   "top": [
+    "Bill Gates",
+    "Carlos Slim",
+    "Warren Buffett",
+    "Amancio Ortega",
+    "Larry Ellison",
+    "Charles Koch",
+    "David Koch",
+    "Christy Walton",
+    "Jim Walton",
+    "Liliane Bettencourt"
+   ],
+   "still_after_1": 7,
+   "still_after_5": 5,
+   "still_after_1_by_family": 7,
+   "still_after_5_by_family": 6,
+   "sources": [
+    "wp_bil",
+    "wp_ja",
+    "forbes"
+   ]
+  },
+  {
+   "year": 2016,
+   "first_entry": "Bill Gates",
+   "first_entry_bn_usd": 75.0,
+   "first_person": "Bill Gates",
+   "entries": 10,
+   "top": [
+    "Bill Gates",
+    "Amancio Ortega",
+    "Warren Buffett",
+    "Carlos Slim",
+    "Jeff Bezos",
+    "Mark Zuckerberg",
+    "Larry Ellison",
+    "Michael Bloomberg",
+    "Charles Koch",
+    "David Koch"
+   ],
+   "still_after_1": 10,
+   "still_after_5": 5,
+   "still_after_1_by_family": 10,
+   "still_after_5_by_family": 5,
+   "sources": [
+    "wp_bil",
+    "wp_ja",
+    "forbes"
+   ]
+  },
+  {
+   "year": 2017,
+   "first_entry": "Bill Gates",
+   "first_entry_bn_usd": 86.0,
+   "first_person": "Bill Gates",
+   "entries": 10,
+   "top": [
+    "Bill Gates",
+    "Warren Buffett",
+    "Jeff Bezos",
+    "Amancio Ortega",
+    "Mark Zuckerberg",
+    "Carlos Slim",
+    "Larry Ellison",
+    "Charles Koch",
+    "David Koch",
+    "Michael Bloomberg"
+   ],
+   "still_after_1": 9,
+   "still_after_5": 4,
+   "still_after_1_by_family": 9,
+   "still_after_5_by_family": 4,
+   "sources": [
+    "wp_bil",
+    "wp_ja",
+    "forbes"
+   ]
+  },
+  {
+   "year": 2018,
+   "first_entry": "Jeff Bezos",
+   "first_entry_bn_usd": 112.0,
+   "first_person": "Jeff Bezos",
+   "entries": 10,
+   "top": [
+    "Jeff Bezos",
+    "Bill Gates",
+    "Warren Buffett",
+    "Bernard Arnault",
+    "Mark Zuckerberg",
+    "Amancio Ortega",
+    "Carlos Slim",
+    "Charles Koch",
+    "David Koch",
+    "Larry Ellison"
+   ],
+   "still_after_1": 8,
+   "still_after_5": 6,
+   "still_after_1_by_family": 8,
+   "still_after_5_by_family": 6,
+   "sources": [
+    "wp_bil",
+    "wp_ja",
+    "forbes"
+   ]
+  },
+  {
+   "year": 2019,
+   "first_entry": "Jeff Bezos",
+   "first_entry_bn_usd": 131.0,
+   "first_person": "Jeff Bezos",
+   "entries": 10,
+   "top": [
+    "Jeff Bezos",
+    "Bill Gates",
+    "Warren Buffett",
+    "Bernard Arnault",
+    "Carlos Slim",
+    "Amancio Ortega",
+    "Larry Ellison",
+    "Mark Zuckerberg",
+    "Michael Bloomberg",
+    "Larry Page"
+   ],
+   "still_after_1": 7,
+   "still_after_5": 7,
+   "still_after_1_by_family": 7,
+   "still_after_5_by_family": 7,
+   "sources": [
+    "wp_bil",
+    "wp_ja",
+    "forbes"
+   ]
+  },
+  {
+   "year": 2020,
+   "first_entry": "Jeff Bezos",
+   "first_entry_bn_usd": 113.0,
+   "first_person": "Jeff Bezos",
+   "entries": 10,
+   "top": [
+    "Jeff Bezos",
+    "Bill Gates",
+    "Bernard Arnault & family",
+    "Warren Buffett",
+    "Larry Ellison",
+    "Amancio Ortega",
+    "Mark Zuckerberg",
+    "Jim Walton",
+    "Alice Walton",
+    "S. Robson Walton"
+   ],
+   "still_after_1": 6,
+   "still_after_5": 6,
+   "still_after_1_by_family": 6,
+   "still_after_5_by_family": 6,
+   "sources": [
+    "wp_bil",
+    "wp_ja",
+    "forbes"
+   ]
+  },
+  {
+   "year": 2021,
+   "first_entry": "Jeff Bezos",
+   "first_entry_bn_usd": 177.0,
+   "first_person": "Jeff Bezos",
+   "entries": 10,
+   "top": [
+    "Jeff Bezos",
+    "Elon Musk",
+    "Bernard Arnault & family",
+    "Bill Gates",
+    "Mark Zuckerberg",
+    "Warren Buffett",
+    "Larry Ellison",
+    "Larry Page",
+    "Sergey Brin",
+    "Mukesh Ambani"
+   ],
+   "still_after_1": 9,
+   "still_after_5": 8,
+   "still_after_1_by_family": 9,
+   "still_after_5_by_family": 8,
+   "sources": [
+    "wp_bil",
+    "wp_ja",
+    "forbes"
+   ]
+  },
+  {
+   "year": 2022,
+   "first_entry": "Elon Musk",
+   "first_entry_bn_usd": 219.0,
+   "first_person": "Elon Musk",
+   "entries": 10,
+   "top": [
+    "Elon Musk",
+    "Jeff Bezos",
+    "Bernard Arnault & family",
+    "Bill Gates",
+    "Warren Buffett",
+    "Larry Page",
+    "Sergey Brin",
+    "Larry Ellison",
+    "Steve Ballmer",
+    "Mukesh Ambani"
+   ],
+   "still_after_1": 8,
+   "still_after_5": null,
+   "still_after_1_by_family": 8,
+   "still_after_5_by_family": null,
+   "sources": [
+    "wp_bil",
+    "wp_ja",
+    "forbes"
+   ]
+  },
+  {
+   "year": 2023,
+   "first_entry": "Bernard Arnault & family",
+   "first_entry_bn_usd": 211.0,
+   "first_person": "Bernard Arnault",
+   "entries": 10,
+   "top": [
+    "Bernard Arnault & family",
+    "Elon Musk",
+    "Jeff Bezos",
+    "Larry Ellison",
+    "Warren Buffett",
+    "Bill Gates",
+    "Michael Bloomberg",
+    "Carlos Slim & family",
+    "Mukesh Ambani",
+    "Steve Ballmer"
+   ],
+   "still_after_1": 8,
+   "still_after_5": null,
+   "still_after_1_by_family": 8,
+   "still_after_5_by_family": null,
+   "sources": [
+    "wp_bil",
+    "wp_ja",
+    "forbes"
+   ]
+  },
+  {
+   "year": 2024,
+   "first_entry": "Bernard Arnault & family",
+   "first_entry_bn_usd": 233.0,
+   "first_person": "Bernard Arnault",
+   "entries": 10,
+   "top": [
+    "Bernard Arnault & family",
+    "Elon Musk",
+    "Jeff Bezos",
+    "Mark Zuckerberg",
+    "Larry Ellison",
+    "Warren Buffett",
+    "Bill Gates",
+    "Steve Ballmer",
+    "Mukesh Ambani",
+    "Larry Page"
+   ],
+   "still_after_1": 8,
+   "still_after_5": null,
+   "still_after_1_by_family": 8,
+   "still_after_5_by_family": null,
+   "sources": [
+    "wp_bil",
+    "wp_ja",
+    "forbes"
+   ]
+  },
+  {
+   "year": 2025,
+   "first_entry": "Elon Musk",
+   "first_entry_bn_usd": 342.0,
+   "first_person": "Elon Musk",
+   "entries": 10,
+   "top": [
+    "Elon Musk",
+    "Mark Zuckerberg",
+    "Jeff Bezos",
+    "Larry Ellison",
+    "Bernard Arnault & family",
+    "Warren Buffett",
+    "Larry Page",
+    "Sergey Brin",
+    "Amancio Ortega",
+    "Steve Ballmer"
+   ],
+   "still_after_1": 9,
+   "still_after_5": null,
+   "still_after_1_by_family": 9,
+   "still_after_5_by_family": null,
+   "sources": [
+    "wp_bil",
+    "wp_ja",
+    "forbes"
+   ]
+  },
+  {
+   "year": 2026,
+   "first_entry": "Elon Musk",
+   "first_entry_bn_usd": 839.0,
+   "first_person": "Elon Musk",
+   "entries": 10,
+   "top": [
+    "Elon Musk",
+    "Larry Page",
+    "Sergey Brin",
+    "Jeff Bezos",
+    "Mark Zuckerberg",
+    "Larry Ellison",
+    "Bernard Arnault & family",
+    "Jensen Huang",
+    "Warren Buffett",
+    "Amancio Ortega"
+   ],
+   "still_after_1": null,
+   "still_after_5": null,
+   "still_after_1_by_family": null,
+   "still_after_5_by_family": null,
+   "sources": [
+    "wp_bil",
+    "scripps2026"
+   ]
+  }
+ ],
+ "houses": [
+  {
+   "year": 1948,
+   "kind": "presidential",
+   "presidents_party": "D",
+   "seats_before": 188,
+   "seats_after": 263,
+   "house_change": 75,
+   "democrats": 263,
+   "republicans": 171,
+   "presidency": "held",
+   "winner": "Harry S Truman",
+   "sources": [
+    "party",
+    "app_pres",
+    "app_prez"
+   ],
+   "winner_party": "D",
+   "app_published_change_winner": 75
+  },
+  {
+   "year": 1950,
+   "kind": "midterm",
+   "presidents_party": "D",
+   "seats_before": 263,
+   "seats_after": 235,
+   "house_change": -28,
+   "democrats": 235,
+   "republicans": 199,
+   "presidency": null,
+   "winner": null,
+   "sources": [
+    "party",
+    "app_pres",
+    "app_mid"
+   ],
+   "app_published_change": -28
+  },
+  {
+   "year": 1952,
+   "kind": "presidential",
+   "presidents_party": "D",
+   "seats_before": 235,
+   "seats_after": 213,
+   "house_change": -22,
+   "democrats": 213,
+   "republicans": 221,
+   "presidency": "lost",
+   "winner": "Dwight D. Eisenhower",
+   "sources": [
+    "party",
+    "app_pres",
+    "app_prez"
+   ],
+   "winner_party": "R",
+   "app_published_change_winner": 22
+  },
+  {
+   "year": 1954,
+   "kind": "midterm",
+   "presidents_party": "R",
+   "seats_before": 221,
+   "seats_after": 203,
+   "house_change": -18,
+   "democrats": 232,
+   "republicans": 203,
+   "presidency": null,
+   "winner": null,
+   "sources": [
+    "party",
+    "app_pres",
+    "app_mid"
+   ],
+   "app_published_change": -18
+  },
+  {
+   "year": 1956,
+   "kind": "presidential",
+   "presidents_party": "R",
+   "seats_before": 203,
+   "seats_after": 203,
+   "house_change": 0,
+   "democrats": 232,
+   "republicans": 203,
+   "presidency": "held",
+   "winner": "Dwight D. Eisenhower",
+   "sources": [
+    "party",
+    "app_pres",
+    "app_prez"
+   ],
+   "winner_party": "R",
+   "app_published_change_winner": -2,
+   "note": "The historian gives 232 to 203 for both Congresses; the American Presidency Project prints -2, and Wikipedia has 234 to 201"
+  },
+  {
+   "year": 1958,
+   "kind": "midterm",
+   "presidents_party": "R",
+   "seats_before": 203,
+   "seats_after": 153,
+   "house_change": -50,
+   "democrats": 282,
+   "republicans": 153,
+   "presidency": null,
+   "winner": null,
+   "sources": [
+    "party",
+    "app_pres",
+    "app_mid"
+   ],
+   "app_published_change": -48,
+   "note": "The two counts differ by the same two seats as in 1956"
+  },
+  {
+   "year": 1960,
+   "kind": "presidential",
+   "presidents_party": "R",
+   "seats_before": 153,
+   "seats_after": 173,
+   "house_change": 20,
+   "democrats": 264,
+   "republicans": 173,
+   "presidency": "lost",
+   "winner": "John F. Kennedy",
+   "sources": [
+    "party",
+    "app_pres",
+    "app_prez"
+   ],
+   "winner_party": "D",
+   "app_published_change_winner": -22,
+   "note": "The House elected in 1960 had 437 seats (Alaska and Hawaii had come in). By the historian the Democrats lost 18 seats, the American Presidency Project prints 22, and Wikipedia has 262 to 175"
+  },
+  {
+   "year": 1962,
+   "kind": "midterm",
+   "presidents_party": "D",
+   "seats_before": 264,
+   "seats_after": 258,
+   "house_change": -6,
+   "democrats": 258,
+   "republicans": 176,
+   "presidency": null,
+   "winner": null,
+   "sources": [
+    "party",
+    "app_pres",
+    "app_mid"
+   ],
+   "app_published_change": -4
+  },
+  {
+   "year": 1964,
+   "kind": "presidential",
+   "presidents_party": "D",
+   "seats_before": 258,
+   "seats_after": 295,
+   "house_change": 37,
+   "democrats": 295,
+   "republicans": 140,
+   "presidency": "held",
+   "winner": "Lyndon B. Johnson",
+   "sources": [
+    "party",
+    "app_pres",
+    "app_prez"
+   ],
+   "winner_party": "D",
+   "app_published_change_winner": 37
+  },
+  {
+   "year": 1966,
+   "kind": "midterm",
+   "presidents_party": "D",
+   "seats_before": 295,
+   "seats_after": 248,
+   "house_change": -47,
+   "democrats": 248,
+   "republicans": 187,
+   "presidency": null,
+   "winner": null,
+   "sources": [
+    "party",
+    "app_pres",
+    "app_mid"
+   ],
+   "app_published_change": -47
+  },
+  {
+   "year": 1968,
+   "kind": "presidential",
+   "presidents_party": "D",
+   "seats_before": 248,
+   "seats_after": 243,
+   "house_change": -5,
+   "democrats": 243,
+   "republicans": 192,
+   "presidency": "lost",
+   "winner": "Richard Nixon",
+   "sources": [
+    "party",
+    "app_pres",
+    "app_prez"
+   ],
+   "winner_party": "R",
+   "app_published_change_winner": 5
+  },
+  {
+   "year": 1970,
+   "kind": "midterm",
+   "presidents_party": "R",
+   "seats_before": 192,
+   "seats_after": 180,
+   "house_change": -12,
+   "democrats": 255,
+   "republicans": 180,
+   "presidency": null,
+   "winner": null,
+   "sources": [
+    "party",
+    "app_pres",
+    "app_mid"
+   ],
+   "app_published_change": -12
+  },
+  {
+   "year": 1972,
+   "kind": "presidential",
+   "presidents_party": "R",
+   "seats_before": 180,
+   "seats_after": 192,
+   "house_change": 12,
+   "democrats": 243,
+   "republicans": 192,
+   "presidency": "held",
+   "winner": "Richard M. Nixon",
+   "sources": [
+    "party",
+    "app_pres",
+    "app_prez"
+   ],
+   "winner_party": "R",
+   "app_published_change_winner": 12
+  },
+  {
+   "year": 1974,
+   "kind": "midterm",
+   "presidents_party": "R",
+   "seats_before": 192,
+   "seats_after": 144,
+   "house_change": -48,
+   "democrats": 291,
+   "republicans": 144,
+   "presidency": null,
+   "winner": null,
+   "sources": [
+    "party",
+    "app_pres",
+    "app_mid"
+   ],
+   "app_published_change": -48
+  },
+  {
+   "year": 1976,
+   "kind": "presidential",
+   "presidents_party": "R",
+   "seats_before": 144,
+   "seats_after": 143,
+   "house_change": -1,
+   "democrats": 292,
+   "republicans": 143,
+   "presidency": "lost",
+   "winner": "Jimmy Carter",
+   "sources": [
+    "party",
+    "app_pres",
+    "app_prez"
+   ],
+   "winner_party": "D",
+   "app_published_change_winner": 1
+  },
+  {
+   "year": 1978,
+   "kind": "midterm",
+   "presidents_party": "D",
+   "seats_before": 292,
+   "seats_after": 278,
+   "house_change": -14,
+   "democrats": 278,
+   "republicans": 157,
+   "presidency": null,
+   "winner": null,
+   "sources": [
+    "party",
+    "app_pres",
+    "app_mid"
+   ],
+   "app_published_change": -15
+  },
+  {
+   "year": 1980,
+   "kind": "presidential",
+   "presidents_party": "D",
+   "seats_before": 278,
+   "seats_after": 243,
+   "house_change": -35,
+   "democrats": 243,
+   "republicans": 192,
+   "presidency": "lost",
+   "winner": "Ronald Reagan",
+   "sources": [
+    "party",
+    "app_pres",
+    "app_prez"
+   ],
+   "winner_party": "R",
+   "app_published_change_winner": 34
+  },
+  {
+   "year": 1982,
+   "kind": "midterm",
+   "presidents_party": "R",
+   "seats_before": 192,
+   "seats_after": 166,
+   "house_change": -26,
+   "democrats": 269,
+   "republicans": 166,
+   "presidency": null,
+   "winner": null,
+   "sources": [
+    "party",
+    "app_pres",
+    "app_mid"
+   ],
+   "app_published_change": -26
+  },
+  {
+   "year": 1984,
+   "kind": "presidential",
+   "presidents_party": "R",
+   "seats_before": 166,
+   "seats_after": 181,
+   "house_change": 15,
+   "democrats": 253,
+   "republicans": 181,
+   "presidency": "held",
+   "winner": "Ronald Reagan",
+   "sources": [
+    "party",
+    "app_pres",
+    "app_prez"
+   ],
+   "winner_party": "R",
+   "app_published_change_winner": 14
+  },
+  {
+   "year": 1986,
+   "kind": "midterm",
+   "presidents_party": "R",
+   "seats_before": 181,
+   "seats_after": 177,
+   "house_change": -4,
+   "democrats": 258,
+   "republicans": 177,
+   "presidency": null,
+   "winner": null,
+   "sources": [
+    "party",
+    "app_pres",
+    "app_mid"
+   ],
+   "app_published_change": -5
+  },
+  {
+   "year": 1988,
+   "kind": "presidential",
+   "presidents_party": "R",
+   "seats_before": 177,
+   "seats_after": 175,
+   "house_change": -2,
+   "democrats": 260,
+   "republicans": 175,
+   "presidency": "held",
+   "winner": "George Bush",
+   "sources": [
+    "party",
+    "app_pres",
+    "app_prez"
+   ],
+   "winner_party": "R",
+   "app_published_change_winner": -2
+  },
+  {
+   "year": 1990,
+   "kind": "midterm",
+   "presidents_party": "R",
+   "seats_before": 175,
+   "seats_after": 167,
+   "house_change": -8,
+   "democrats": 267,
+   "republicans": 167,
+   "presidency": null,
+   "winner": null,
+   "sources": [
+    "party",
+    "app_pres",
+    "app_mid"
+   ],
+   "app_published_change": -8
+  },
+  {
+   "year": 1992,
+   "kind": "presidential",
+   "presidents_party": "R",
+   "seats_before": 167,
+   "seats_after": 176,
+   "house_change": 9,
+   "democrats": 258,
+   "republicans": 176,
+   "presidency": "lost",
+   "winner": "William J. Clinton",
+   "sources": [
+    "party",
+    "app_pres",
+    "app_prez"
+   ],
+   "winner_party": "D",
+   "app_published_change_winner": -10
+  },
+  {
+   "year": 1994,
+   "kind": "midterm",
+   "presidents_party": "D",
+   "seats_before": 258,
+   "seats_after": 204,
+   "house_change": -54,
+   "democrats": 204,
+   "republicans": 230,
+   "presidency": null,
+   "winner": null,
+   "sources": [
+    "party",
+    "app_pres",
+    "app_mid"
+   ],
+   "app_published_change": -54
+  },
+  {
+   "year": 1996,
+   "kind": "presidential",
+   "presidents_party": "D",
+   "seats_before": 204,
+   "seats_after": 207,
+   "house_change": 3,
+   "democrats": 207,
+   "republicans": 226,
+   "presidency": "held",
+   "winner": "William J. Clinton",
+   "sources": [
+    "party",
+    "app_pres",
+    "app_prez"
+   ],
+   "winner_party": "D",
+   "app_published_change_winner": -9,
+   "note": "The American Presidency Project prints -9 for the party of the winner; by the table it names as its source the Democrats rose from 204 to 207"
+  },
+  {
+   "year": 1998,
+   "kind": "midterm",
+   "presidents_party": "D",
+   "seats_before": 207,
+   "seats_after": 211,
+   "house_change": 4,
+   "democrats": 211,
+   "republicans": 223,
+   "presidency": null,
+   "winner": null,
+   "sources": [
+    "party",
+    "app_pres",
+    "app_mid"
+   ],
+   "app_published_change": 4
+  },
+  {
+   "year": 2000,
+   "kind": "presidential",
+   "presidents_party": "D",
+   "seats_before": 211,
+   "seats_after": 212,
+   "house_change": 1,
+   "democrats": 212,
+   "republicans": 221,
+   "presidency": "lost",
+   "winner": "George W. Bush",
+   "sources": [
+    "party",
+    "app_pres",
+    "app_prez"
+   ],
+   "winner_party": "R",
+   "app_published_change_winner": -3
+  },
+  {
+   "year": 2002,
+   "kind": "midterm",
+   "presidents_party": "R",
+   "seats_before": 221,
+   "seats_after": 229,
+   "house_change": 8,
+   "democrats": 205,
+   "republicans": 229,
+   "presidency": null,
+   "winner": null,
+   "sources": [
+    "party",
+    "app_pres",
+    "app_mid"
+   ],
+   "app_published_change": 8
+  },
+  {
+   "year": 2004,
+   "kind": "presidential",
+   "presidents_party": "R",
+   "seats_before": 229,
+   "seats_after": 232,
+   "house_change": 3,
+   "democrats": 202,
+   "republicans": 232,
+   "presidency": "held",
+   "winner": "George W. Bush",
+   "sources": [
+    "party",
+    "app_pres",
+    "app_prez"
+   ],
+   "winner_party": "R",
+   "app_published_change_winner": 3
+  },
+  {
+   "year": 2006,
+   "kind": "midterm",
+   "presidents_party": "R",
+   "seats_before": 232,
+   "seats_after": 202,
+   "house_change": -30,
+   "democrats": 233,
+   "republicans": 202,
+   "presidency": null,
+   "winner": null,
+   "sources": [
+    "party",
+    "app_pres",
+    "app_mid"
+   ],
+   "app_published_change": -30
+  },
+  {
+   "year": 2008,
+   "kind": "presidential",
+   "presidents_party": "R",
+   "seats_before": 202,
+   "seats_after": 178,
+   "house_change": -24,
+   "democrats": 257,
+   "republicans": 178,
+   "presidency": "lost",
+   "winner": "Barack Obama",
+   "sources": [
+    "party",
+    "app_pres",
+    "app_prez"
+   ],
+   "winner_party": "D",
+   "app_published_change_winner": 23
+  },
+  {
+   "year": 2010,
+   "kind": "midterm",
+   "presidents_party": "D",
+   "seats_before": 257,
+   "seats_after": 193,
+   "house_change": -64,
+   "democrats": 193,
+   "republicans": 242,
+   "presidency": null,
+   "winner": null,
+   "sources": [
+    "party",
+    "app_pres",
+    "app_mid"
+   ],
+   "app_published_change": -63
+  },
+  {
+   "year": 2012,
+   "kind": "presidential",
+   "presidents_party": "D",
+   "seats_before": 193,
+   "seats_after": 201,
+   "house_change": 8,
+   "democrats": 201,
+   "republicans": 234,
+   "presidency": "held",
+   "winner": "Barack Obama",
+   "sources": [
+    "party",
+    "app_pres",
+    "app_prez"
+   ],
+   "winner_party": "D",
+   "app_published_change_winner": 8
+  },
+  {
+   "year": 2014,
+   "kind": "midterm",
+   "presidents_party": "D",
+   "seats_before": 201,
+   "seats_after": 188,
+   "house_change": -13,
+   "democrats": 188,
+   "republicans": 247,
+   "presidency": null,
+   "winner": null,
+   "sources": [
+    "party",
+    "app_pres",
+    "app_mid"
+   ],
+   "app_published_change": -13
+  },
+  {
+   "year": 2016,
+   "kind": "presidential",
+   "presidents_party": "D",
+   "seats_before": 188,
+   "seats_after": 194,
+   "house_change": 6,
+   "democrats": 194,
+   "republicans": 241,
+   "presidency": "lost",
+   "winner": "Donald Trump",
+   "sources": [
+    "party",
+    "app_pres",
+    "app_prez"
+   ],
+   "winner_party": "R",
+   "app_published_change_winner": -6
+  },
+  {
+   "year": 2018,
+   "kind": "midterm",
+   "presidents_party": "R",
+   "seats_before": 241,
+   "seats_after": 199,
+   "house_change": -42,
+   "democrats": 235,
+   "republicans": 199,
+   "presidency": null,
+   "winner": null,
+   "sources": [
+    "party",
+    "app_pres",
+    "app_mid"
+   ],
+   "app_published_change": -41
+  },
+  {
+   "year": 2020,
+   "kind": "presidential",
+   "presidents_party": "R",
+   "seats_before": 199,
+   "seats_after": 212,
+   "house_change": 13,
+   "democrats": 222,
+   "republicans": 212,
+   "presidency": "lost",
+   "winner": "Joseph R. Biden",
+   "sources": [
+    "party",
+    "app_pres",
+    "app_prez"
+   ],
+   "winner_party": "D",
+   "app_published_change_winner": -13
+  },
+  {
+   "year": 2022,
+   "kind": "midterm",
+   "presidents_party": "D",
+   "seats_before": 222,
+   "seats_after": 213,
+   "house_change": -9,
+   "democrats": 213,
+   "republicans": 222,
+   "presidency": null,
+   "winner": null,
+   "sources": [
+    "party",
+    "app_pres",
+    "app_mid"
+   ],
+   "app_published_change": -9
+  },
+  {
+   "year": 2024,
+   "kind": "presidential",
+   "presidents_party": "D",
+   "seats_before": 213,
+   "seats_after": 215,
+   "house_change": 2,
+   "democrats": 215,
+   "republicans": 220,
+   "presidency": "lost",
+   "winner": "Donald J. Trump",
+   "sources": [
+    "party",
+    "app_pres"
+   ],
+   "winner_party": "R"
+  },
+  {
+   "year": 2026,
+   "kind": "midterm",
+   "presidents_party": "R",
+   "seats_before": 220,
+   "seats_after": 175,
+   "house_change": -45,
+   "democrats": 260,
+   "republicans": 175,
+   "presidency": null,
+   "winner": null,
+   "sources": [
+    "party",
+    "app_pres",
+    "wp_h26",
+    "bp_h26"
+   ]
+  }
+ ],
+ "thin": [
+  "read a second time on 27 December 2026 by a helper who had not gathered it: all 31 lists of the ten with their values and days, all 40 first tens of Forbes (1987 and 1996-2025 at Forbes itself), all 40 elections. What was wrong is mended here, and the notes in the rows say why. The reports of BHP, HSBC and Petrobras were read through a small model's answer, the other pages as printed. The number of web searches ran out, so the last gaps were looked for at known addresses only",
+  "ten: only 2006-2025 are year ends; no list of 1999 was found; 1996 has five names; the days of 1996, 2003 and 2004 are worked out from prices, not printed",
+  "ten: the values of 2006-2025 were read in the Wikipedia table, the FT files behind it were not opened. One printed value is proved wrong (BHP 2012); others may be",
+  "ten: the FT counts all shares issued. The second source has Toyota 2006 (217.7) and Nestlé 2010 (190.81) lower, probably without the shares the firms hold themselves; so counted, AT&T and China Mobile would stand in their place. TSMC in 2020 is in the ten only by its price in New York",
+  "ten: the second source has faults of its own: ICBC a third to a half too high, Shell to 2012 at about half, HSBC 2006, Petrobras 2007, BHP 2009 and Roche 2012 too high. It was asked about 122 firms, so a firm that neither list has could be missing",
+  "richest: 1988 and 1989 rest on an older version of the Wikipedia table, whose AP reports could not be opened; Deseret News confirms four and five of the ten. 1992-1995 rest on the Wikipedia table alone, and 1992 is doubtful",
+  "richest: Forbes changed its rule: Americans apart in 1987, only fortunes run by their owners 1997-2000, persons in place of families from 2001, rulers always apart. A name can leave the list by the rule alone, so the counts across those years may run low",
+  "richest: who is 'first' 1991-1996 depends on counting a family (Walton) or a person; first_entry and first_person give both",
+  "houses: changes are between results as first elected, not between the House just before and just after; the American Presidency Project prints another number in 14 of 38 elections, mostly by one or two seats, by 12 in 1996"
+ ]
+}

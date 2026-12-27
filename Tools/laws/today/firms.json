@@ -1,0 +1,6364 @@
+{
+ "order": "R23",
+ "part": "B",
+ "question": "Who leads the large firms on 27 December 2026, and what did they sell and earn in the last five business years?",
+ "rule": "the 40 largest by value in companies.json (2026-12-21), plus those of the 17 hold.* questions not among them: airbus, arm, catl, intel",
+ "read": "2026-12-27",
+ "unit": "amount_bn: billion of the named currency; usd_bn: billion US dollars",
+ "fx": {
+  "note": "mean of the calendar year in which the business year ends; EUR is dollars per euro, the others units per dollar; SAR is the peg of 3.75",
+  "rates": {
+   "EUR": {
+    "2021": 1.183,
+    "2022": 1.0534,
+    "2023": 1.0817,
+    "2024": 1.082,
+    "2025": 1.1306
+   },
+   "CNY": {
+    "2021": 6.4508,
+    "2022": 6.729,
+    "2023": 7.0809,
+    "2024": 7.1957,
+    "2025": 7.1875
+   },
+   "KRW": {
+    "2021": 1144.8911,
+    "2022": 1291.7796,
+    "2023": 1306.7637,
+    "2024": 1363.4381,
+    "2025": 1421.3963
+   },
+   "CHF": {
+    "2021": 0.9144,
+    "2022": 0.955,
+    "2023": 0.8984,
+    "2024": 0.8808,
+    "2025": 0.8305
+   },
+   "TWD": {
+    "2021": 27.9366,
+    "2022": 29.7963,
+    "2023": 31.1525,
+    "2024": 32.1064,
+    "2025": 31.1663
+   },
+   "SAR": {
+    "2021": 3.75,
+    "2022": 3.75,
+    "2023": 3.75,
+    "2024": 3.75,
+    "2025": 3.75
+   }
+  },
+  "sources": [
+   {
+    "for": "2022-2025",
+    "url": "https://www.federalreserve.gov/releases/g5a/current/",
+    "read": "2026-12-27"
+   },
+   {
+    "for": "2021",
+    "url": "https://www.federalreserve.gov/releases/g5a/20220103/",
+    "read": "2026-12-27"
+   },
+   {
+    "for": "SAR",
+    "url": "https://en.wikipedia.org/wiki/Saudi_riyal",
+    "read": "2026-12-27"
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "apple",
+   "name": "Apple",
+   "value": 4970.0,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": false,
+   "sales": [
+    {
+     "end": "2022-09-24",
+     "currency": "USD",
+     "amount_bn": 394.328,
+     "usd_bn": 394.328,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-09-30",
+     "currency": "USD",
+     "amount_bn": 383.285,
+     "usd_bn": 383.285,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-09-28",
+     "currency": "USD",
+     "amount_bn": 391.035,
+     "usd_bn": 391.035,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-09-27",
+     "currency": "USD",
+     "amount_bn": 416.161,
+     "usd_bn": 416.161,
+     "basis": "measured"
+    },
+    {
+     "end": "2026-09-26",
+     "currency": "USD",
+     "amount_bn": 478.834,
+     "usd_bn": 478.834,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2022-09-24",
+     "currency": "USD",
+     "amount_bn": 119.437,
+     "usd_bn": 119.437,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-09-30",
+     "currency": "USD",
+     "amount_bn": 114.301,
+     "usd_bn": 114.301,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-09-28",
+     "currency": "USD",
+     "amount_bn": 123.216,
+     "usd_bn": 123.216,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-09-27",
+     "currency": "USD",
+     "amount_bn": 133.05,
+     "usd_bn": 133.05,
+     "basis": "measured"
+    },
+    {
+     "end": "2026-09-26",
+     "currency": "USD",
+     "amount_bn": 158.063,
+     "usd_bn": 158.063,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "chief": [
+    {
+     "name": "John Ternus",
+     "title": "chief executive officer",
+     "since": "2026-09-01",
+     "born": 1975,
+     "founder": false,
+     "born_basis": "reported"
+    }
+   ],
+   "chief_before": [
+    {
+     "name": "Tim Cook",
+     "first": "2011-08-24",
+     "last": "2026-08-31",
+     "url": "https://en.wikipedia.org/wiki/Tim_Cook"
+    }
+   ],
+   "founder": false,
+   "cik": 320193,
+   "announced": [],
+   "sources": [
+    {
+     "for": "sales, op",
+     "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+     "read": "2026-12-27",
+     "how": "XBRL tags RevenueFromContractWithCustomerExcludingAssessedTax and OperatingIncomeLoss, annual periods, newest filing wins"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/John_Ternus",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://en.wikipedia.org/wiki/Tim_Cook",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126015711/ef20071035_8k.htm",
+     "read": "2026-12-27",
+     "how": "8-K of April 2026: from 1 September 2026"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://www.sec.gov/Archives/edgar/data/320193/000118143111047179/rrd320651.htm",
+     "read": "2026-12-27",
+     "how": "8-K of August 2011"
+    }
+   ]
+  },
+  {
+   "id": "alphabet",
+   "name": "Alphabet (Google)",
+   "value": 3514.0,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": true,
+   "sales": [
+    {
+     "end": "2021-12-31",
+     "currency": "USD",
+     "amount_bn": 257.637,
+     "usd_bn": 257.637,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "USD",
+     "amount_bn": 282.836,
+     "usd_bn": 282.836,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "USD",
+     "amount_bn": 307.394,
+     "usd_bn": 307.394,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "USD",
+     "amount_bn": 350.018,
+     "usd_bn": 350.018,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "USD",
+     "amount_bn": 402.836,
+     "usd_bn": 402.836,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2021-12-31",
+     "currency": "USD",
+     "amount_bn": 78.714,
+     "usd_bn": 78.714,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "USD",
+     "amount_bn": 74.842,
+     "usd_bn": 74.842,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "USD",
+     "amount_bn": 84.293,
+     "usd_bn": 84.293,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "USD",
+     "amount_bn": 112.39,
+     "usd_bn": 112.39,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "USD",
+     "amount_bn": 129.039,
+     "usd_bn": 129.039,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "chief": [
+    {
+     "name": "Sundar Pichai",
+     "title": "chief executive officer of Alphabet and Google",
+     "since": "2019-12-03",
+     "born": 1972,
+     "founder": false,
+     "born_basis": "reported",
+     "note": "chief of Google since 2015"
+    }
+   ],
+   "chief_before": [
+    {
+     "name": "Larry Page",
+     "first": "2011-04-04",
+     "last": "2019-12-03",
+     "url": "https://en.wikipedia.org/wiki/Larry_Page",
+     "note": "chief of Google from April 2011, of Alphabet from its first day, 2 October 2015"
+    }
+   ],
+   "founder": false,
+   "cik": 1652044,
+   "announced": [],
+   "sources": [
+    {
+     "for": "sales, op",
+     "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+     "read": "2026-12-27",
+     "how": "XBRL tags Revenues and OperatingIncomeLoss, annual periods, newest filing wins"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/Sundar_Pichai",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://en.wikipedia.org/wiki/Larry_Page",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312519305505/d843403d8k.htm",
+     "read": "2026-12-27",
+     "how": "8-K of December 2019"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312515336577/d82837d8k12b.htm",
+     "read": "2026-12-27",
+     "how": "8-K12B of October 2015"
+    }
+   ]
+  },
+  {
+   "id": "microsoft",
+   "name": "Microsoft",
+   "value": 3406.0,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": true,
+   "sales": [
+    {
+     "end": "2022-06-30",
+     "currency": "USD",
+     "amount_bn": 198.27,
+     "usd_bn": 198.27,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-06-30",
+     "currency": "USD",
+     "amount_bn": 211.915,
+     "usd_bn": 211.915,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-06-30",
+     "currency": "USD",
+     "amount_bn": 245.122,
+     "usd_bn": 245.122,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-06-30",
+     "currency": "USD",
+     "amount_bn": 281.724,
+     "usd_bn": 281.724,
+     "basis": "measured"
+    },
+    {
+     "end": "2026-06-30",
+     "currency": "USD",
+     "amount_bn": 331.839,
+     "usd_bn": 331.839,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2022-06-30",
+     "currency": "USD",
+     "amount_bn": 83.383,
+     "usd_bn": 83.383,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-06-30",
+     "currency": "USD",
+     "amount_bn": 88.523,
+     "usd_bn": 88.523,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-06-30",
+     "currency": "USD",
+     "amount_bn": 109.433,
+     "usd_bn": 109.433,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-06-30",
+     "currency": "USD",
+     "amount_bn": 128.528,
+     "usd_bn": 128.528,
+     "basis": "measured"
+    },
+    {
+     "end": "2026-06-30",
+     "currency": "USD",
+     "amount_bn": 155.237,
+     "usd_bn": 155.237,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "chief": [
+    {
+     "name": "Satya Nadella",
+     "title": "chairman and chief executive officer",
+     "since": "2014-02-04",
+     "born": 1967,
+     "founder": false,
+     "born_basis": "reported"
+    }
+   ],
+   "chief_before": [
+    {
+     "name": "Steve Ballmer",
+     "first": "2000-01-13",
+     "last": "2014-02-04",
+     "url": "https://en.wikipedia.org/wiki/Steve_Ballmer"
+    }
+   ],
+   "founder": false,
+   "cik": 789019,
+   "announced": [],
+   "sources": [
+    {
+     "for": "sales, op",
+     "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+     "read": "2026-12-27",
+     "how": "XBRL tags RevenueFromContractWithCustomerExcludingAssessedTax and OperatingIncomeLoss, annual periods, newest filing wins"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/Satya_Nadella",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://en.wikipedia.org/wiki/Steve_Ballmer",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526427849/d61756ddef14a.htm",
+     "read": "2026-12-27",
+     "how": "proxy 2026"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312514035080/d669538d8k.htm",
+     "read": "2026-12-27",
+     "how": "8-K of 4 February 2014"
+    }
+   ]
+  },
+  {
+   "id": "nvidia",
+   "name": "NVIDIA",
+   "value": 3394.0,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": true,
+   "sales": [
+    {
+     "end": "2022-01-30",
+     "currency": "USD",
+     "amount_bn": 26.914,
+     "usd_bn": 26.914,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-01-29",
+     "currency": "USD",
+     "amount_bn": 26.974,
+     "usd_bn": 26.974,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-01-28",
+     "currency": "USD",
+     "amount_bn": 60.922,
+     "usd_bn": 60.922,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-01-26",
+     "currency": "USD",
+     "amount_bn": 130.497,
+     "usd_bn": 130.497,
+     "basis": "measured"
+    },
+    {
+     "end": "2026-01-25",
+     "currency": "USD",
+     "amount_bn": 215.938,
+     "usd_bn": 215.938,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2022-01-30",
+     "currency": "USD",
+     "amount_bn": 10.041,
+     "usd_bn": 10.041,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-01-29",
+     "currency": "USD",
+     "amount_bn": 4.224,
+     "usd_bn": 4.224,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-01-28",
+     "currency": "USD",
+     "amount_bn": 32.972,
+     "usd_bn": 32.972,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-01-26",
+     "currency": "USD",
+     "amount_bn": 81.453,
+     "usd_bn": 81.453,
+     "basis": "measured"
+    },
+    {
+     "end": "2026-01-25",
+     "currency": "USD",
+     "amount_bn": 130.387,
+     "usd_bn": 130.387,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "chief": [
+    {
+     "name": "Jensen Huang",
+     "title": "president and chief executive officer",
+     "since": "1993-04",
+     "born": 1963,
+     "founder": true,
+     "born_basis": "reported",
+     "note": "since is the first day of the whole time; not in office from 11 to 22 November 2026 (see breaks), in office again since",
+     "breaks": [
+      {
+       "from": "2026-11-11",
+       "to": "2026-11-22",
+       "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm"
+      }
+     ]
+    }
+   ],
+   "chief_before": [
+    {
+     "name": "Colette Kress (interim)",
+     "first": "2026-11-11",
+     "last": "2026-11-22",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvda-20261111.htm"
+    }
+   ],
+   "founder": true,
+   "cik": 1045810,
+   "announced": [],
+   "sources": [
+    {
+     "for": "sales, op",
+     "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json",
+     "read": "2026-12-27",
+     "how": "XBRL tags Revenues and OperatingIncomeLoss, annual periods, newest filing wins"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvda-20261111.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/Jensen_Huang",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvda-20261111.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+     "read": "2026-12-27",
+     "how": "10-K: chief since the firm began, incorporated April 1993"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/nvda-20261207.htm",
+     "read": "2026-12-27",
+     "how": "8-K of December 2026: in office"
+    }
+   ]
+  },
+  {
+   "id": "amazon",
+   "name": "Amazon",
+   "value": 2915.0,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": true,
+   "sales": [
+    {
+     "end": "2021-12-31",
+     "currency": "USD",
+     "amount_bn": 469.822,
+     "usd_bn": 469.822,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "USD",
+     "amount_bn": 513.983,
+     "usd_bn": 513.983,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "USD",
+     "amount_bn": 574.785,
+     "usd_bn": 574.785,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "USD",
+     "amount_bn": 637.959,
+     "usd_bn": 637.959,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "USD",
+     "amount_bn": 716.924,
+     "usd_bn": 716.924,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2021-12-31",
+     "currency": "USD",
+     "amount_bn": 24.879,
+     "usd_bn": 24.879,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "USD",
+     "amount_bn": 12.248,
+     "usd_bn": 12.248,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "USD",
+     "amount_bn": 36.852,
+     "usd_bn": 36.852,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "USD",
+     "amount_bn": 68.593,
+     "usd_bn": 68.593,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "USD",
+     "amount_bn": 79.975,
+     "usd_bn": 79.975,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "chief": [
+    {
+     "name": "Andy Jassy",
+     "title": "president and chief executive officer",
+     "since": "2021-07-05",
+     "born": 1968,
+     "founder": false,
+     "born_basis": "reported"
+    }
+   ],
+   "chief_before": [
+    {
+     "name": "Jeff Bezos",
+     "first": "1996-05",
+     "last": "2021-07-05",
+     "url": "https://en.wikipedia.org/wiki/Jeff_Bezos"
+    }
+   ],
+   "founder": false,
+   "cik": 1018724,
+   "announced": [],
+   "sources": [
+    {
+     "for": "sales, op",
+     "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001018724.json",
+     "read": "2026-12-27",
+     "how": "XBRL tags RevenueFromContractWithCustomerExcludingAssessedTax and OperatingIncomeLoss, annual periods, newest filing wins"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/Andy_Jassy",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://en.wikipedia.org/wiki/Jeff_Bezos",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+     "read": "2026-12-27",
+     "how": "10-K"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872421000016/amzn-20210628.htm",
+     "read": "2026-12-27",
+     "how": "8-K of 2021"
+    }
+   ]
+  },
+  {
+   "id": "spacex",
+   "name": "SpaceX",
+   "value": 2061.0,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": true,
+   "sales": [
+    {
+     "end": "2023-12-31",
+     "currency": "USD",
+     "amount_bn": 10.387,
+     "usd_bn": 10.387,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "USD",
+     "amount_bn": 14.015,
+     "usd_bn": 14.015,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "USD",
+     "amount_bn": 18.674,
+     "usd_bn": 18.674,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2023-12-31",
+     "currency": "USD",
+     "amount_bn": -3.505,
+     "usd_bn": -3.505,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "USD",
+     "amount_bn": 0.466,
+     "usd_bn": 0.466,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "USD",
+     "amount_bn": -2.589,
+     "usd_bn": -2.589,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "chief": [
+    {
+     "name": "Elon Musk",
+     "title": "chief executive officer, chief technical officer and chairman",
+     "since": "2002-05",
+     "born": 1971,
+     "founder": true,
+     "born_basis": "reported"
+    }
+   ],
+   "chief_before": [],
+   "founder": true,
+   "cik": 1181412,
+   "announced": [],
+   "note": "the prospectus recasts 2023 to 2025 to take in xAI and X Holdings, which stood under the same control",
+   "sources": [
+    {
+     "for": "sales, op",
+     "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+     "read": "2026-12-27",
+     "how": "prospectus (424B4), statements of operations"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/Elon_Musk",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "anthropic",
+   "name": "Anthropic",
+   "value": 1984.0,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": true,
+   "latest_part_year": {
+    "end": "2026-09-30",
+    "months": 9,
+    "sales_usd_bn": 33.242,
+    "op_usd_bn": -1.26
+   },
+   "sales": [
+    {
+     "end": "2023-12-31",
+     "currency": "USD",
+     "amount_bn": 0.041,
+     "usd_bn": 0.041,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "USD",
+     "amount_bn": 0.386,
+     "usd_bn": 0.386,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "USD",
+     "amount_bn": 4.585,
+     "usd_bn": 4.585,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2023-12-31",
+     "currency": "USD",
+     "amount_bn": -0.551,
+     "usd_bn": -0.551,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "USD",
+     "amount_bn": -2.98,
+     "usd_bn": -2.98,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "USD",
+     "amount_bn": -8.06,
+     "usd_bn": -8.06,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "chief": [
+    {
+     "name": "Dario Amodei",
+     "title": "chief executive officer",
+     "since": "2021-01",
+     "born": 1983,
+     "founder": true,
+     "born_basis": "reported"
+    }
+   ],
+   "chief_before": [],
+   "founder": true,
+   "cik": 2130357,
+   "announced": [],
+   "sources": [
+    {
+     "for": "sales, op",
+     "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+     "read": "2026-12-27",
+     "how": "prospectus (424B4), statements of operations"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/Dario_Amodei",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "broadcom",
+   "name": "Broadcom",
+   "value": 1912.0,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": false,
+   "sales": [
+    {
+     "end": "2022-10-30",
+     "currency": "USD",
+     "amount_bn": 33.203,
+     "usd_bn": 33.203,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-10-29",
+     "currency": "USD",
+     "amount_bn": 35.819,
+     "usd_bn": 35.819,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-11-03",
+     "currency": "USD",
+     "amount_bn": 51.574,
+     "usd_bn": 51.574,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-11-02",
+     "currency": "USD",
+     "amount_bn": 63.887,
+     "usd_bn": 63.887,
+     "basis": "measured"
+    },
+    {
+     "end": "2026-11-01",
+     "currency": "USD",
+     "amount_bn": 106.531,
+     "usd_bn": 106.531,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2022-10-30",
+     "currency": "USD",
+     "amount_bn": 14.225,
+     "usd_bn": 14.225,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-10-29",
+     "currency": "USD",
+     "amount_bn": 16.207,
+     "usd_bn": 16.207,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-11-03",
+     "currency": "USD",
+     "amount_bn": 13.463,
+     "usd_bn": 13.463,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-11-02",
+     "currency": "USD",
+     "amount_bn": 25.484,
+     "usd_bn": 25.484,
+     "basis": "measured"
+    },
+    {
+     "end": "2026-11-01",
+     "currency": "USD",
+     "amount_bn": 54.742,
+     "usd_bn": 54.742,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "chief": [
+    {
+     "name": "Hock E. Tan",
+     "title": "president and chief executive officer",
+     "since": "2006-03",
+     "born": 1951,
+     "founder": false,
+     "born_basis": "derived: year of the filing minus the age given in it"
+    }
+   ],
+   "chief_before": [],
+   "founder": false,
+   "cik": 1730168,
+   "announced": [
+    {
+     "what": "a pay award meant to keep the chief executive through business year 2030; not a fixed term",
+     "made_public": "2025-09-09",
+     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000119312525199281/d58273d8k.htm"
+    }
+   ],
+   "sources": [
+    {
+     "for": "sales, op",
+     "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001730168.json",
+     "read": "2026-12-27",
+     "how": "XBRL tags RevenueFromContractWithCustomerExcludingAssessedTax and OperatingIncomeLoss, annual periods, newest filing wins"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/Hock_Tan",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000119312526085691/d49254ddef14a.htm",
+     "read": "2026-12-27",
+     "how": "proxy 2026: since March 2006, 74 on 24 February 2026"
+    }
+   ]
+  },
+  {
+   "id": "tsmc",
+   "name": "TSMC",
+   "value": 1856.0,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": true,
+   "sales": [
+    {
+     "end": "2021-12-31",
+     "currency": "TWD",
+     "amount_bn": 1587.415,
+     "usd_bn": 56.822,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "TWD",
+     "amount_bn": 2263.891,
+     "usd_bn": 75.979,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "TWD",
+     "amount_bn": 2161.736,
+     "usd_bn": 69.392,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "TWD",
+     "amount_bn": 2894.308,
+     "usd_bn": 90.147,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "TWD",
+     "amount_bn": 3809.054,
+     "usd_bn": 122.217,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2021-12-31",
+     "currency": "TWD",
+     "amount_bn": 649.981,
+     "usd_bn": 23.266,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "TWD",
+     "amount_bn": 1121.279,
+     "usd_bn": 37.631,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "TWD",
+     "amount_bn": 921.466,
+     "usd_bn": 29.579,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "TWD",
+     "amount_bn": 1322.053,
+     "usd_bn": 41.177,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "TWD",
+     "amount_bn": 1936.092,
+     "usd_bn": 62.121,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "op_note": "income from operations as printed (IFRS)",
+   "chief": [
+    {
+     "name": "C.C. Wei",
+     "title": "chairman and chief executive officer",
+     "since": "2013-11-12",
+     "born": 1953,
+     "founder": false,
+     "born_basis": "reported",
+     "note": "co-chief executive with Mark Liu 2013-2018, alone since June 2018"
+    }
+   ],
+   "chief_before": [
+    {
+     "name": "Morris Chang",
+     "first": "2009-06",
+     "last": "2013-11-12",
+     "url": "https://en.wikipedia.org/wiki/Morris_Chang"
+    }
+   ],
+   "founder": false,
+   "cik": 1046179,
+   "announced": [],
+   "sources": [
+    {
+     "for": "sales, second look",
+     "url": "https://stockanalysis.com/quote/tpe/2330/financials/",
+     "read": "2026-12-27",
+     "how": "stockanalysis (data of S&P Global): its sales equal the firm's printed ones; its operating income is its own line and is not used"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.tsmc.com/english/aboutTSMC/executives",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/TSMC",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/C._C._Wei",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://en.wikipedia.org/wiki/Morris_Chang",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://pr.tsmc.com/english/news/1795",
+     "read": "2026-12-27",
+     "how": "resolutions of the board of 12 November 2013"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://investor.tsmc.com/static/annualReports/2013/english/c_3_8.html",
+     "read": "2026-12-27",
+     "how": "annual report 2013"
+    },
+    {
+     "for": "sales, op",
+     "url": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+     "read": "2026-12-27",
+     "how": "20-F for 2025: net revenue and income from operations 2023 to 2025"
+    },
+    {
+     "for": "sales, op",
+     "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001046179.json",
+     "read": "2026-12-27",
+     "how": "20-F values of revenue and income from operations 2021 to 2024, in TWD"
+    }
+   ]
+  },
+  {
+   "id": "meta",
+   "name": "Meta",
+   "value": 1846.0,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": false,
+   "sales": [
+    {
+     "end": "2021-12-31",
+     "currency": "USD",
+     "amount_bn": 117.929,
+     "usd_bn": 117.929,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "USD",
+     "amount_bn": 116.609,
+     "usd_bn": 116.609,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "USD",
+     "amount_bn": 134.902,
+     "usd_bn": 134.902,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "USD",
+     "amount_bn": 164.501,
+     "usd_bn": 164.501,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "USD",
+     "amount_bn": 200.966,
+     "usd_bn": 200.966,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2021-12-31",
+     "currency": "USD",
+     "amount_bn": 46.753,
+     "usd_bn": 46.753,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "USD",
+     "amount_bn": 28.944,
+     "usd_bn": 28.944,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "USD",
+     "amount_bn": 46.751,
+     "usd_bn": 46.751,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "USD",
+     "amount_bn": 69.38,
+     "usd_bn": 69.38,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "USD",
+     "amount_bn": 83.276,
+     "usd_bn": 83.276,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "chief": [
+    {
+     "name": "Mark Zuckerberg",
+     "title": "chairman and chief executive officer",
+     "since": "2004-07",
+     "born": 1984,
+     "founder": true,
+     "born_basis": "reported"
+    }
+   ],
+   "chief_before": [],
+   "founder": true,
+   "cik": 1326801,
+   "announced": [],
+   "sources": [
+    {
+     "for": "sales, op",
+     "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json",
+     "read": "2026-12-27",
+     "how": "XBRL tags RevenueFromContractWithCustomerExcludingAssessedTax and OperatingIncomeLoss, annual periods, newest filing wins"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/Mark_Zuckerberg",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/Meta_Platforms",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680116000063/a1231201510-ka.htm",
+     "read": "2026-12-27",
+     "how": "10-K/A for 2015"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026025532/meta-20260416.htm",
+     "read": "2026-12-27",
+     "how": "proxy 2026"
+    }
+   ]
+  },
+  {
+   "id": "saudi-aramco",
+   "name": "Saudi Aramco",
+   "value": 1692.0,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": false,
+   "sales": [
+    {
+     "end": "2021-12-31",
+     "currency": "SAR",
+     "amount_bn": 1501.758,
+     "usd_bn": 400.469,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "SAR",
+     "amount_bn": 2266.373,
+     "usd_bn": 604.366,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "SAR",
+     "amount_bn": 1856.373,
+     "usd_bn": 495.033,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "SAR",
+     "amount_bn": 1801.674,
+     "usd_bn": 480.446,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "SAR",
+     "amount_bn": 1671.204,
+     "usd_bn": 445.654,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2021-12-31",
+     "currency": "SAR",
+     "amount_bn": 771.918,
+     "usd_bn": 205.845,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "SAR",
+     "amount_bn": 1144.077,
+     "usd_bn": 305.087,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "SAR",
+     "amount_bn": 868.287,
+     "usd_bn": 231.543,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "SAR",
+     "amount_bn": 774.625,
+     "usd_bn": 206.567,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "SAR",
+     "amount_bn": 706.822,
+     "usd_bn": 188.486,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "op_note": "operating income as printed (IFRS)",
+   "chief": [
+    {
+     "name": "Amin H. Nasser",
+     "title": "president and chief executive officer",
+     "since": "2015-09-17",
+     "born": 1960,
+     "founder": false,
+     "born_basis": "reported",
+     "note": "acting from 1 May 2015"
+    }
+   ],
+   "chief_before": [
+    {
+     "name": "Khalid Al-Falih",
+     "first": "2009-01-01",
+     "last": "2015-04-28",
+     "url": "https://en.wikipedia.org/wiki/Khalid_A._Al-Falih"
+    }
+   ],
+   "founder": false,
+   "cik": null,
+   "announced": [],
+   "note": "sales is 'revenue and other income related to sales' as printed; revenue alone was 1346.930, 2006.955, 1653.281, 1637.299 and 1559.342 billion SAR",
+   "sources": [
+    {
+     "for": "sales, second look",
+     "url": "https://stockanalysis.com/quote/tadawul/2222/financials/",
+     "read": "2026-12-27",
+     "how": "stockanalysis (data of S&P Global): its sales equal the firm's printed ones; its operating income is its own line and is not used"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/Amin_H._Nasser",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://worldoil.com/news/2015/9/17/saudi-aramco-says-nasser-new-ceo-of-world-s-biggest-oil-firm",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.ogj.com/general-interest/companies/article/17246731/nasser-named-acting-president-ceo-of-aramco",
+     "read": "2026-12-27",
+     "how": "acting, 1 May 2015"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.aramco.com/en/who-we-are/our-corporate-governance/leadership-team",
+     "read": "2026-12-27",
+     "how": "in office"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://en.wikipedia.org/wiki/Khalid_A._Al-Falih",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "sales, op",
+     "url": "https://www.aramco.com/-/media/publications/corporate-reports/reports-and-presentations/2025/fy/sections/ara-2025-legal-english.pdf",
+     "read": "2026-12-27",
+     "how": "annual report 2025, five years side by side"
+    }
+   ]
+  },
+  {
+   "id": "tesla",
+   "name": "Tesla",
+   "value": 1547.0,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": false,
+   "sales": [
+    {
+     "end": "2021-12-31",
+     "currency": "USD",
+     "amount_bn": 53.823,
+     "usd_bn": 53.823,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "USD",
+     "amount_bn": 81.462,
+     "usd_bn": 81.462,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "USD",
+     "amount_bn": 96.773,
+     "usd_bn": 96.773,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "USD",
+     "amount_bn": 97.69,
+     "usd_bn": 97.69,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "USD",
+     "amount_bn": 94.827,
+     "usd_bn": 94.827,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2021-12-31",
+     "currency": "USD",
+     "amount_bn": 6.523,
+     "usd_bn": 6.523,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "USD",
+     "amount_bn": 13.656,
+     "usd_bn": 13.656,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "USD",
+     "amount_bn": 8.891,
+     "usd_bn": 8.891,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "USD",
+     "amount_bn": 7.076,
+     "usd_bn": 7.076,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "USD",
+     "amount_bn": 4.355,
+     "usd_bn": 4.355,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "chief": [
+    {
+     "name": "Elon Musk",
+     "title": "chief executive officer",
+     "since": "2008-10",
+     "born": 1971,
+     "founder": true,
+     "born_basis": "reported",
+     "note": "founder is disputed: not among those who set the firm up in 2003; a 2009 settlement lets him call himself a co-founder"
+    }
+   ],
+   "chief_before": [
+    {
+     "name": "Ze'ev Drori",
+     "first": "2007",
+     "last": "2008-10",
+     "url": "https://en.wikipedia.org/wiki/Ze%27ev_Drori"
+    }
+   ],
+   "founder": true,
+   "cik": 1318605,
+   "announced": [],
+   "sources": [
+    {
+     "for": "sales, op",
+     "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001318605.json",
+     "read": "2026-12-27",
+     "how": "XBRL tags Revenues and OperatingIncomeLoss, annual periods, newest filing wins"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/Tesla%2C_Inc.",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/Elon_Musk",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://en.wikipedia.org/wiki/Ze%27ev_Drori",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/1318605/000110465926116700/tm267596-1_def14a.htm",
+     "read": "2026-12-27",
+     "how": "proxy 2026"
+    }
+   ]
+  },
+  {
+   "id": "openai",
+   "name": "OpenAI",
+   "value": 1250,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "private valuation",
+   "in_top40": true,
+   "asked_hold": true,
+   "sales": [
+    {
+     "end": "2022-12-31",
+     "currency": "USD",
+     "amount_bn": 0.028,
+     "usd_bn": 0.028,
+     "basis": "reported"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "USD",
+     "amount_bn": 3.7,
+     "usd_bn": 3.7,
+     "basis": "reported"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "USD",
+     "amount_bn": 13.07,
+     "usd_bn": 13.07,
+     "basis": "reported"
+    }
+   ],
+   "op": [
+    {
+     "end": "2024-12-31",
+     "currency": "USD",
+     "amount_bn": -8.78,
+     "usd_bn": -8.78,
+     "basis": "reported"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "USD",
+     "amount_bn": -20.92,
+     "usd_bn": -20.92,
+     "basis": "reported"
+    }
+   ],
+   "sum_of_quarters": false,
+   "chief": [
+    {
+     "name": "Sam Altman",
+     "title": "chief executive officer",
+     "since": "2019-03",
+     "born": 1985,
+     "founder": true,
+     "born_basis": "reported",
+     "note": "since is the first day of the whole time; not in office from 17 to 22 November 2023 (see breaks)",
+     "breaks": [
+      {
+       "from": "2023-11-17",
+       "to": "2023-11-22",
+       "url": "https://en.wikipedia.org/wiki/Removal_of_Sam_Altman_from_OpenAI"
+      }
+     ]
+    }
+   ],
+   "chief_before": [],
+   "founder": true,
+   "cik": null,
+   "announced": [],
+   "sources": [
+    {
+     "for": "sales 2022",
+     "url": "https://fortune.com/2023/08/30/chatgpt-creator-openai-earnings-80-million-a-month-1-billion-annual-revenue-540-million-loss-sam-altman/",
+     "read": "2026-12-27",
+     "how": "The Information, told by Fortune"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/Sam_Altman",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://openai.com/index/openai-announces-leadership-transition/",
+     "read": "2026-12-27",
+     "how": "17 November 2023"
+    },
+    {
+     "for": "chief",
+     "url": "https://openai.com/index/sam-altman-returns-as-ceo-openai-has-a-new-initial-board/",
+     "read": "2026-12-27",
+     "how": "29 November 2023"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/Removal_of_Sam_Altman_from_OpenAI",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "sales, op 2024-2025",
+     "url": "https://www.wheresyoured.at/exclusive-openai-financials",
+     "read": "2026-12-27",
+     "how": "audited statements seen by the author (E. Zitron), confirmed by the Financial Times"
+    }
+   ]
+  },
+  {
+   "id": "berkshire",
+   "name": "Berkshire Hathaway",
+   "value": 1227.0,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": false,
+   "sales": [
+    {
+     "end": "2021-12-31",
+     "currency": "USD",
+     "amount_bn": 276.185,
+     "usd_bn": 276.185,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "USD",
+     "amount_bn": 302.02,
+     "usd_bn": 302.02,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "USD",
+     "amount_bn": 364.482,
+     "usd_bn": 364.482,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "USD",
+     "amount_bn": 371.433,
+     "usd_bn": 371.433,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "USD",
+     "amount_bn": 371.444,
+     "usd_bn": 371.444,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2021-12-31",
+     "currency": "USD",
+     "amount_bn": 89.937,
+     "usd_bn": 89.937,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "USD",
+     "amount_bn": -22.759,
+     "usd_bn": -22.759,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "USD",
+     "amount_bn": 96.223,
+     "usd_bn": 96.223,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "USD",
+     "amount_bn": 88.995,
+     "usd_bn": 88.995,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "USD",
+     "amount_bn": 66.968,
+     "usd_bn": 66.968,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "net": true,
+   "chief": [
+    {
+     "name": "Greg Abel",
+     "title": "president and chief executive officer",
+     "since": "2026-01-01",
+     "born": 1962,
+     "founder": false,
+     "born_basis": "reported"
+    }
+   ],
+   "chief_before": [
+    {
+     "name": "Warren Buffett",
+     "first": "1970",
+     "last": "2025-12-31",
+     "url": "https://en.wikipedia.org/wiki/Warren_Buffett"
+    }
+   ],
+   "founder": false,
+   "cik": 1067983,
+   "announced": [],
+   "sources": [
+    {
+     "for": "sales, op",
+     "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001067983.json",
+     "read": "2026-12-27",
+     "how": "XBRL tags Revenues and NetIncomeLoss, annual periods, newest filing wins"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/Greg_Abel",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://en.wikipedia.org/wiki/Warren_Buffett",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526004727/d32284d8ka.htm",
+     "read": "2026-12-27",
+     "how": "8-K/A of January 2026"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526106253/d882687ddef14a.htm",
+     "read": "2026-12-27",
+     "how": "proxy 2026: 1970 to 31 December 2025"
+    }
+   ]
+  },
+  {
+   "id": "lilly",
+   "name": "Eli Lilly",
+   "value": 1170.0,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": true,
+   "sales": [
+    {
+     "end": "2021-12-31",
+     "currency": "USD",
+     "amount_bn": 28.318,
+     "usd_bn": 28.318,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "USD",
+     "amount_bn": 28.541,
+     "usd_bn": 28.541,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "USD",
+     "amount_bn": 34.124,
+     "usd_bn": 34.124,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "USD",
+     "amount_bn": 45.043,
+     "usd_bn": 45.043,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "USD",
+     "amount_bn": 65.179,
+     "usd_bn": 65.179,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2021-12-31",
+     "currency": "USD",
+     "amount_bn": 6.155,
+     "usd_bn": 6.155,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "USD",
+     "amount_bn": 6.806,
+     "usd_bn": 6.806,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "USD",
+     "amount_bn": 6.554,
+     "usd_bn": 6.554,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "USD",
+     "amount_bn": 12.68,
+     "usd_bn": 12.68,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "USD",
+     "amount_bn": 25.731,
+     "usd_bn": 25.731,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "pretax": true,
+   "op_note": "the firm prints no operating income: income before taxes",
+   "chief": [
+    {
+     "name": "David A. Ricks",
+     "title": "chair, president and chief executive officer",
+     "since": "2017-01-01",
+     "born": 1967,
+     "founder": false,
+     "born_basis": "reported"
+    }
+   ],
+   "chief_before": [
+    {
+     "name": "John C. Lechleiter",
+     "first": "2008-04-01",
+     "last": "2016-12-31",
+     "url": "https://en.wikipedia.org/wiki/John_C._Lechleiter"
+    }
+   ],
+   "founder": false,
+   "cik": 59478,
+   "announced": [],
+   "sources": [
+    {
+     "for": "sales, op",
+     "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000059478.json",
+     "read": "2026-12-27",
+     "how": "XBRL tags Revenues and IncomeLossFromContinuingOperationsBeforeIncomeTaxes..., annual periods, newest filing wins"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/David_A._Ricks",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000013/lly-20251231.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://en.wikipedia.org/wiki/John_C._Lechleiter",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947816000395/a8-kceoannouncement2016.htm",
+     "read": "2026-12-27",
+     "how": "8-K of 2016"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://www.sec.gov/Archives/edgar/data/59478/000129993307007316/htm_24522.htm",
+     "read": "2026-12-27",
+     "how": "8-K of 2007"
+    }
+   ]
+  },
+  {
+   "id": "walmart",
+   "name": "Walmart",
+   "value": 963.36,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": false,
+   "sales": [
+    {
+     "end": "2022-01-31",
+     "currency": "USD",
+     "amount_bn": 572.754,
+     "usd_bn": 572.754,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-01-31",
+     "currency": "USD",
+     "amount_bn": 611.289,
+     "usd_bn": 611.289,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-01-31",
+     "currency": "USD",
+     "amount_bn": 648.125,
+     "usd_bn": 648.125,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-01-31",
+     "currency": "USD",
+     "amount_bn": 680.985,
+     "usd_bn": 680.985,
+     "basis": "measured"
+    },
+    {
+     "end": "2026-01-31",
+     "currency": "USD",
+     "amount_bn": 713.163,
+     "usd_bn": 713.163,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2022-01-31",
+     "currency": "USD",
+     "amount_bn": 25.942,
+     "usd_bn": 25.942,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-01-31",
+     "currency": "USD",
+     "amount_bn": 20.428,
+     "usd_bn": 20.428,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-01-31",
+     "currency": "USD",
+     "amount_bn": 27.012,
+     "usd_bn": 27.012,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-01-31",
+     "currency": "USD",
+     "amount_bn": 29.348,
+     "usd_bn": 29.348,
+     "basis": "measured"
+    },
+    {
+     "end": "2026-01-31",
+     "currency": "USD",
+     "amount_bn": 29.825,
+     "usd_bn": 29.825,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "chief": [
+    {
+     "name": "John Furner",
+     "title": "president and chief executive officer",
+     "since": "2026-02-01",
+     "born": 1974,
+     "founder": false,
+     "born_basis": "reported"
+    }
+   ],
+   "chief_before": [
+    {
+     "name": "Doug McMillon",
+     "first": "2014-02-01",
+     "last": "2026-01-31",
+     "url": "https://en.wikipedia.org/wiki/Doug_McMillon"
+    }
+   ],
+   "founder": false,
+   "cik": 104169,
+   "announced": [],
+   "sources": [
+    {
+     "for": "sales, op",
+     "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000104169.json",
+     "read": "2026-12-27",
+     "how": "XBRL tags Revenues and OperatingIncomeLoss, annual periods, newest filing wins"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/John_Furner",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://en.wikipedia.org/wiki/Doug_McMillon",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000024/wmt-20251113.htm",
+     "read": "2026-12-27",
+     "how": "8-K/A: from 1 February 2026"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416913000047/form8-kx112513.htm",
+     "read": "2026-12-27",
+     "how": "8-K"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000172/wmt-20251111.htm",
+     "read": "2026-12-27",
+     "how": "8-K of November 2025"
+    }
+   ]
+  },
+  {
+   "id": "samsung",
+   "name": "Samsung",
+   "value": 906.57,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": true,
+   "sales": [
+    {
+     "end": "2021-12-31",
+     "currency": "KRW",
+     "amount_bn": 279604.799,
+     "usd_bn": 244.22,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "KRW",
+     "amount_bn": 302231.36,
+     "usd_bn": 233.965,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "KRW",
+     "amount_bn": 258935.494,
+     "usd_bn": 198.15,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "KRW",
+     "amount_bn": 300870.903,
+     "usd_bn": 220.671,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "KRW",
+     "amount_bn": 333605.938,
+     "usd_bn": 234.703,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2021-12-31",
+     "currency": "KRW",
+     "amount_bn": 51633.856,
+     "usd_bn": 45.099,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "KRW",
+     "amount_bn": 43376.63,
+     "usd_bn": 33.579,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "KRW",
+     "amount_bn": 6566.976,
+     "usd_bn": 5.025,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "KRW",
+     "amount_bn": 32725.961,
+     "usd_bn": 24.003,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "KRW",
+     "amount_bn": 43601.051,
+     "usd_bn": 30.675,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "chief": [
+    {
+     "name": "Jun Young-hyun",
+     "title": "vice chairman and co-chief executive officer (chips)",
+     "since": "2025-03-19",
+     "born": 1960,
+     "founder": false,
+     "born_basis": "reported",
+     "note": "named chief of the chip side in November 2024; on the board and co-CEO from the meeting of 19 March 2025"
+    },
+    {
+     "name": "Roh Tae-moon",
+     "title": "president and co-chief executive officer (devices)",
+     "since": "2025-11-28",
+     "born": 1968,
+     "founder": false,
+     "born_basis": "reported",
+     "note": "named on 21 November 2025, appointed by the board on 28 November"
+    }
+   ],
+   "chief_before": [
+    {
+     "name": "Han Jong-hee",
+     "first": "2021-12",
+     "last": "2025-03-25",
+     "url": "https://en.wikipedia.org/wiki/Han_Jong-hee"
+    }
+   ],
+   "founder": false,
+   "cik": null,
+   "announced": [
+    {
+     "what": "both chief executives keep their posts in the appointments for 2027",
+     "made_public": "2026-11-20",
+     "url": "https://www.koreajoongangdaily.com/business/samsung-promotes-three-chip-veterans-in-2027-leadership-reshuffle/12983009"
+    }
+   ],
+   "sources": [
+    {
+     "for": "sales, op",
+     "url": "https://stockanalysis.com/quote/krx/005930/financials/",
+     "read": "2026-12-27",
+     "how": "stockanalysis (data of S&P Global), a second look: equal to the firm's own statements in all five years"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.samsung.com/global/ir/reports-disclosures/public-disclosure-view.84325/",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://news.samsung.com/global/samsung-electronics-announces-new-leadership-3",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.trendforce.com/news/2025/11/21/news-samsung-brings-back-dual-ceo-system-strengthens-dx-and-sait-leadership-for-the-ai-era/",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://ko.wikipedia.org/wiki/%EC%A0%84%EC%98%81%ED%98%84",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://ko.wikipedia.org/wiki/%EB%85%B8%ED%83%9C%EB%AC%B8",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://en.wikipedia.org/wiki/Han_Jong-hee",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.segye.com/newsView/20251128513040",
+     "read": "2026-12-27",
+     "how": "board of 28 November 2025"
+    },
+    {
+     "for": "chief",
+     "url": "https://biz.sbs.co.kr/amp/article/20000275344",
+     "read": "2026-12-27",
+     "how": "the same"
+    },
+    {
+     "for": "chief",
+     "url": "https://ceoscoredaily.com/page/view/2025031917495090946",
+     "read": "2026-12-27",
+     "how": "19 March 2025"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://biz.newdaily.co.kr/site/data/html/2021/12/07/2021120700102.amp.html",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "sales, op",
+     "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2022_con_quarter04_soi.pdf",
+     "read": "2026-12-27",
+     "how": "consolidated statement of profit or loss: 2021, 2022"
+    },
+    {
+     "for": "sales, op",
+     "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2025_con_quarter04_soi.pdf",
+     "read": "2026-12-27",
+     "how": "consolidated statement of profit or loss: 2025, 2024"
+    },
+    {
+     "for": "sales, op",
+     "url": "https://images.samsung.com.cn/is/content/samsung/assets/global/ir/docs/2024_con_quarter04_soi.pdf",
+     "read": "2026-12-27",
+     "how": "consolidated statement of profit or loss: 2023, 2024"
+    },
+    {
+     "for": "chief",
+     "url": "https://zdnet.co.kr/view/?no=20261120091530",
+     "read": "2026-12-27",
+     "how": "both keep office and division, 20 November 2026"
+    }
+   ]
+  },
+  {
+   "id": "micron",
+   "name": "Micron",
+   "value": 904.52,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": false,
+   "sales": [
+    {
+     "end": "2022-09-01",
+     "currency": "USD",
+     "amount_bn": 30.758,
+     "usd_bn": 30.758,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-08-31",
+     "currency": "USD",
+     "amount_bn": 15.54,
+     "usd_bn": 15.54,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-08-29",
+     "currency": "USD",
+     "amount_bn": 25.111,
+     "usd_bn": 25.111,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-08-28",
+     "currency": "USD",
+     "amount_bn": 37.378,
+     "usd_bn": 37.378,
+     "basis": "measured"
+    },
+    {
+     "end": "2026-09-03",
+     "currency": "USD",
+     "amount_bn": 133.188,
+     "usd_bn": 133.188,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2022-09-01",
+     "currency": "USD",
+     "amount_bn": 9.702,
+     "usd_bn": 9.702,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-08-31",
+     "currency": "USD",
+     "amount_bn": -5.745,
+     "usd_bn": -5.745,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-08-29",
+     "currency": "USD",
+     "amount_bn": 1.304,
+     "usd_bn": 1.304,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-08-28",
+     "currency": "USD",
+     "amount_bn": 9.77,
+     "usd_bn": 9.77,
+     "basis": "measured"
+    },
+    {
+     "end": "2026-09-03",
+     "currency": "USD",
+     "amount_bn": 99.34,
+     "usd_bn": 99.34,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "chief": [
+    {
+     "name": "Sanjay Mehrotra",
+     "title": "chairman and chief executive officer",
+     "since": "2017-05-08",
+     "born": 1958,
+     "founder": false,
+     "born_basis": "reported"
+    }
+   ],
+   "chief_before": [
+    {
+     "name": "Mark Durcan",
+     "first": "2012-02",
+     "last": "2017-05-08",
+     "url": "https://en.wikipedia.org/wiki/Mark_Durcan"
+    }
+   ],
+   "founder": false,
+   "cik": 723125,
+   "announced": [],
+   "sources": [
+    {
+     "for": "sales, op",
+     "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000723125.json",
+     "read": "2026-12-27",
+     "how": "XBRL tags RevenueFromContractWithCustomerExcludingAssessedTax and OperatingIncomeLoss, annual periods, newest filing wins"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/Sanjay_Mehrotra",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://en.wikipedia.org/wiki/Mark_Durcan",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312517000053/a20178-kmehrotraceo.htm",
+     "read": "2026-12-27",
+     "how": "8-K of 2017"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/723125/000110465926101067/tm2624017d1_8k.htm",
+     "read": "2026-12-27",
+     "how": "8-K of 2026: two others are presidents since 26 August 2026"
+    }
+   ]
+  },
+  {
+   "id": "amd",
+   "name": "AMD",
+   "value": 835.7,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": false,
+   "sales": [
+    {
+     "end": "2021-12-25",
+     "currency": "USD",
+     "amount_bn": 16.434,
+     "usd_bn": 16.434,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "USD",
+     "amount_bn": 23.601,
+     "usd_bn": 23.601,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-30",
+     "currency": "USD",
+     "amount_bn": 22.68,
+     "usd_bn": 22.68,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-28",
+     "currency": "USD",
+     "amount_bn": 25.785,
+     "usd_bn": 25.785,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-27",
+     "currency": "USD",
+     "amount_bn": 34.639,
+     "usd_bn": 34.639,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2021-12-25",
+     "currency": "USD",
+     "amount_bn": 3.648,
+     "usd_bn": 3.648,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "USD",
+     "amount_bn": 1.264,
+     "usd_bn": 1.264,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-30",
+     "currency": "USD",
+     "amount_bn": 0.401,
+     "usd_bn": 0.401,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-28",
+     "currency": "USD",
+     "amount_bn": 1.9,
+     "usd_bn": 1.9,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-27",
+     "currency": "USD",
+     "amount_bn": 3.694,
+     "usd_bn": 3.694,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "chief": [
+    {
+     "name": "Lisa Su",
+     "title": "chair and chief executive officer",
+     "since": "2014-10-08",
+     "born": 1969,
+     "founder": false,
+     "born_basis": "reported",
+     "note": "another is president of the firm since 8 December 2026 and the firm's release of that day calls her chair and CEO; her own forms of 15 and 17 December still print 'Chair, President & CEO'"
+    }
+   ],
+   "chief_before": [
+    {
+     "name": "Rory Read",
+     "first": "2011-08-25",
+     "last": "2014-10-08",
+     "url": "https://en.wikipedia.org/wiki/Rory_Read"
+    }
+   ],
+   "founder": false,
+   "cik": 2488,
+   "announced": [],
+   "sources": [
+    {
+     "for": "sales, op",
+     "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000002488.json",
+     "read": "2026-12-27",
+     "how": "XBRL tags RevenueFromContractWithCustomerExcludingAssessedTax and OperatingIncomeLoss, annual periods, newest filing wins"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/Lisa_Su",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://en.wikipedia.org/wiki/Rory_Read",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000223/amd-20261202.htm",
+     "read": "2026-12-27",
+     "how": "8-K of 8 December 2026: a new president"
+    },
+    {
+     "for": "chief",
+     "url": "https://ir.amd.com/news-events/press-releases/detail/1309/amd-announces-executive-appointments-and-leadership-transitions-to-support-next-phase-of-growth",
+     "read": "2026-12-27",
+     "how": "release of 8 December 2026"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000231/xslF345X06/wk-form4_1797542491.xml",
+     "read": "2026-12-27",
+     "how": "Form 4 of 17 December 2026: in office"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/2488/000119312514366751/d802345d8k.htm",
+     "read": "2026-12-27",
+     "how": "8-K of October 2014"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://www.sec.gov/Archives/edgar/data/2488/000119312511231889/d8k.htm",
+     "read": "2026-12-27",
+     "how": "8-K of August 2011"
+    }
+   ]
+  },
+  {
+   "id": "jpmorgan",
+   "name": "JPMorgan Chase",
+   "value": 812.43,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": false,
+   "sales": [
+    {
+     "end": "2021-12-31",
+     "currency": "USD",
+     "amount_bn": 121.649,
+     "usd_bn": 121.649,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "USD",
+     "amount_bn": 128.695,
+     "usd_bn": 128.695,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "USD",
+     "amount_bn": 158.104,
+     "usd_bn": 158.104,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "USD",
+     "amount_bn": 177.556,
+     "usd_bn": 177.556,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "USD",
+     "amount_bn": 182.447,
+     "usd_bn": 182.447,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2021-12-31",
+     "currency": "USD",
+     "amount_bn": 48.334,
+     "usd_bn": 48.334,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "USD",
+     "amount_bn": 37.676,
+     "usd_bn": 37.676,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "USD",
+     "amount_bn": 49.552,
+     "usd_bn": 49.552,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "USD",
+     "amount_bn": 58.471,
+     "usd_bn": 58.471,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "USD",
+     "amount_bn": 57.048,
+     "usd_bn": 57.048,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "net": true,
+   "chief": [
+    {
+     "name": "Jamie Dimon",
+     "title": "chairman and chief executive officer",
+     "since": "2005-12-31",
+     "born": 1956,
+     "founder": false,
+     "born_basis": "reported"
+    }
+   ],
+   "chief_before": [
+    {
+     "name": "William B. Harrison Jr.",
+     "first": "2000",
+     "last": "2005-12-31",
+     "url": "https://en.wikipedia.org/wiki/William_B._Harrison_Jr."
+    }
+   ],
+   "founder": false,
+   "cik": 19617,
+   "announced": [],
+   "sources": [
+    {
+     "for": "sales, op",
+     "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000019617.json",
+     "read": "2026-12-27",
+     "how": "XBRL tags Revenues and NetIncomeLoss, annual periods, newest filing wins"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/Jamie_Dimon",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/jpm-20251231.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://en.wikipedia.org/wiki/William_B._Harrison_Jr.",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/19617/000001961706000007/dimon8k.htm",
+     "read": "2026-12-27",
+     "how": "8-K"
+    }
+   ]
+  },
+  {
+   "id": "visa",
+   "name": "Visa",
+   "value": 806.68,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": true,
+   "sales": [
+    {
+     "end": "2022-09-30",
+     "currency": "USD",
+     "amount_bn": 29.31,
+     "usd_bn": 29.31,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-09-30",
+     "currency": "USD",
+     "amount_bn": 32.653,
+     "usd_bn": 32.653,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-09-30",
+     "currency": "USD",
+     "amount_bn": 35.926,
+     "usd_bn": 35.926,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-09-30",
+     "currency": "USD",
+     "amount_bn": 40.0,
+     "usd_bn": 40.0,
+     "basis": "measured"
+    },
+    {
+     "end": "2026-09-30",
+     "currency": "USD",
+     "amount_bn": 45.903,
+     "usd_bn": 45.903,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2022-09-30",
+     "currency": "USD",
+     "amount_bn": 18.813,
+     "usd_bn": 18.813,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-09-30",
+     "currency": "USD",
+     "amount_bn": 21.0,
+     "usd_bn": 21.0,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-09-30",
+     "currency": "USD",
+     "amount_bn": 23.595,
+     "usd_bn": 23.595,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-09-30",
+     "currency": "USD",
+     "amount_bn": 23.994,
+     "usd_bn": 23.994,
+     "basis": "measured"
+    },
+    {
+     "end": "2026-09-30",
+     "currency": "USD",
+     "amount_bn": 28.11,
+     "usd_bn": 28.11,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "chief": [
+    {
+     "name": "Ryan McInerney",
+     "title": "chief executive officer",
+     "since": "2023-02-01",
+     "born": 1975,
+     "founder": false,
+     "born_basis": "reported"
+    }
+   ],
+   "chief_before": [
+    {
+     "name": "Alfred F. Kelly Jr.",
+     "first": "2016-12-01",
+     "last": "2023-01-31",
+     "url": "https://en.wikipedia.org/wiki/Alfred_F._Kelly_Jr."
+    }
+   ],
+   "founder": false,
+   "cik": 1403161,
+   "announced": [],
+   "sources": [
+    {
+     "for": "sales, op",
+     "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001403161.json",
+     "read": "2026-12-27",
+     "how": "XBRL tags RevenueFromContractWithCustomerExcludingAssessedTax and OperatingIncomeLoss, annual periods, newest filing wins"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/Ryan_McInerney",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://en.wikipedia.org/wiki/Alfred_F._Kelly_Jr.",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316116000047/v8-kitem502.htm",
+     "read": "2026-12-27",
+     "how": "8-K"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/1403161/000089882222000008/visa8k1117.htm",
+     "read": "2026-12-27",
+     "how": "8-K of November 2022"
+    }
+   ]
+  },
+  {
+   "id": "sk-hynix",
+   "name": "SK Hynix",
+   "value": 659.59,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": true,
+   "sales": [
+    {
+     "end": "2021-12-31",
+     "currency": "KRW",
+     "amount_bn": 42997.792,
+     "usd_bn": 37.556,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "KRW",
+     "amount_bn": 44621.568,
+     "usd_bn": 34.543,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "KRW",
+     "amount_bn": 32765.719,
+     "usd_bn": 25.074,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "KRW",
+     "amount_bn": 66192.96,
+     "usd_bn": 48.549,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "KRW",
+     "amount_bn": 97146.675,
+     "usd_bn": 68.346,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2021-12-31",
+     "currency": "KRW",
+     "amount_bn": 12410.34,
+     "usd_bn": 10.84,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "KRW",
+     "amount_bn": 6809.417,
+     "usd_bn": 5.271,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "KRW",
+     "amount_bn": -7730.313,
+     "usd_bn": -5.916,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "KRW",
+     "amount_bn": 23467.319,
+     "usd_bn": 17.212,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "KRW",
+     "amount_bn": 47206.319,
+     "usd_bn": 33.211,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "chief": [
+    {
+     "name": "Kwak Noh-jung",
+     "title": "president and chief executive officer",
+     "since": "2022-03-30",
+     "born": 1965,
+     "founder": false,
+     "born_basis": "reported",
+     "note": "beside Park Jung-ho until December 2023, alone since",
+     "term_end": "2028-03"
+    }
+   ],
+   "chief_before": [
+    {
+     "name": "Lee Seok-hee",
+     "first": null,
+     "last": "2022-03-30",
+     "url": "https://news.skhynix.co.kr/noh-jung-kwak-appointed-as-independent-representation/"
+    }
+   ],
+   "founder": false,
+   "cik": 2120882,
+   "announced": [
+    {
+     "what": "the chief executive keeps his post in the group's appointments for 2027",
+     "made_public": "2026-10-30",
+     "url": "https://www.koreatimes.co.kr/business/companies/20261030/sk-group-reshuffles-energy-leadership"
+    }
+   ],
+   "sources": [
+    {
+     "for": "sales, op",
+     "url": "https://stockanalysis.com/quote/krx/000660/financials/",
+     "read": "2026-12-27",
+     "how": "stockanalysis (data of S&P Global), a second look: equal to the firm's own figures in all five years"
+    },
+    {
+     "for": "chief",
+     "url": "https://news.skhynix.co.kr/noh-jung-kwak-appointed-as-independent-representation/",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/2120882/000119312526299963/d32785d424b4.htm",
+     "read": "2026-12-27",
+     "how": "prospectus (424B4) of July 2026: first day, end of the term"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.koreatimes.co.kr/business/companies/20231207/sk-reshuffles-top-management-focusing-on-generational-shift",
+     "read": "2026-12-27",
+     "how": "alone since December 2023"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://news.skhynix.co.kr/noh-jung-kwak-appointed-as-independent-representation/",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "cik",
+     "url": "https://data.sec.gov/submissions/CIK0002120882.json",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "sales, op",
+     "url": "https://www.sec.gov/Archives/edgar/data/2120882/000119312526299963/d32785d424b4.htm",
+     "read": "2026-12-27",
+     "how": "prospectus: 2023 to 2025"
+    },
+    {
+     "for": "sales, op",
+     "url": "https://news.skhynix.com/en/sk-hynix-reports-fourth-quarter-2023-financial-results/",
+     "read": "2026-12-27",
+     "how": "2022"
+    },
+    {
+     "for": "sales, op",
+     "url": "https://news.skhynix.com/en/sk-hynix-inc-reports-fiscal-year-2021-and-fourth-quarter-results/",
+     "read": "2026-12-27",
+     "how": "2021"
+    }
+   ]
+  },
+  {
+   "id": "exxon",
+   "name": "Exxon Mobil",
+   "value": 635.95,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": false,
+   "sales": [
+    {
+     "end": "2021-12-31",
+     "currency": "USD",
+     "amount_bn": 285.64,
+     "usd_bn": 285.64,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "USD",
+     "amount_bn": 413.68,
+     "usd_bn": 413.68,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "USD",
+     "amount_bn": 344.582,
+     "usd_bn": 344.582,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "USD",
+     "amount_bn": 349.585,
+     "usd_bn": 349.585,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "USD",
+     "amount_bn": 332.238,
+     "usd_bn": 332.238,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2021-12-31",
+     "currency": "USD",
+     "amount_bn": 31.234,
+     "usd_bn": 31.234,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "USD",
+     "amount_bn": 77.753,
+     "usd_bn": 77.753,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "USD",
+     "amount_bn": 52.783,
+     "usd_bn": 52.783,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "USD",
+     "amount_bn": 48.873,
+     "usd_bn": 48.873,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "USD",
+     "amount_bn": 41.268,
+     "usd_bn": 41.268,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "pretax": true,
+   "op_note": "the firm prints no operating income: income before taxes",
+   "chief": [
+    {
+     "name": "Darren W. Woods",
+     "title": "chairman and chief executive officer",
+     "since": "2017-01-01",
+     "born": 1965,
+     "founder": false,
+     "born_basis": "reported"
+    }
+   ],
+   "chief_before": [
+    {
+     "name": "Rex Tillerson",
+     "first": "2006-01-01",
+     "last": "2016-12-31",
+     "url": "https://en.wikipedia.org/wiki/Rex_Tillerson"
+    }
+   ],
+   "founder": false,
+   "cik": 2115436,
+   "cik_before": 34088,
+   "announced": [],
+   "note": "since 1 July 2026 the listed firm is ExxonMobil Holdings Corporation (cik); the years to 2025 were filed under cik_before",
+   "sources": [
+    {
+     "for": "sales, op",
+     "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000034088.json",
+     "read": "2026-12-27",
+     "how": "XBRL tags Revenues and IncomeLossFromContinuingOperationsBeforeIncomeTaxes..., annual periods, newest filing wins"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/Darren_W._Woods",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://en.wikipedia.org/wiki/Rex_Tillerson",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408816000103/r8k121616.htm",
+     "read": "2026-12-27",
+     "how": "8-K of December 2016"
+    },
+    {
+     "for": "cik",
+     "url": "https://www.sec.gov/Archives/edgar/data/34088/000119312526291986/d70995d8k.htm",
+     "read": "2026-12-27",
+     "how": "8-K of July 2026"
+    },
+    {
+     "for": "cik",
+     "url": "https://data.sec.gov/submissions/CIK0002115436.json",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "jnj",
+   "name": "Johnson & Johnson",
+   "value": 612.49,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": false,
+   "sales": [
+    {
+     "end": "2022-01-02",
+     "currency": "USD",
+     "amount_bn": 78.74,
+     "usd_bn": 78.74,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-01-01",
+     "currency": "USD",
+     "amount_bn": 79.99,
+     "usd_bn": 79.99,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "USD",
+     "amount_bn": 85.159,
+     "usd_bn": 85.159,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-29",
+     "currency": "USD",
+     "amount_bn": 88.821,
+     "usd_bn": 88.821,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-28",
+     "currency": "USD",
+     "amount_bn": 94.193,
+     "usd_bn": 94.193,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2022-01-02",
+     "currency": "USD",
+     "amount_bn": 19.178,
+     "usd_bn": 19.178,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-01-01",
+     "currency": "USD",
+     "amount_bn": 19.359,
+     "usd_bn": 19.359,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "USD",
+     "amount_bn": 15.062,
+     "usd_bn": 15.062,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-29",
+     "currency": "USD",
+     "amount_bn": 16.687,
+     "usd_bn": 16.687,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-28",
+     "currency": "USD",
+     "amount_bn": 32.581,
+     "usd_bn": 32.581,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "pretax": true,
+   "op_note": "the firm prints no operating income: income before taxes",
+   "chief": [
+    {
+     "name": "Joaquin Duato",
+     "title": "chairman and chief executive officer",
+     "since": "2022-01-03",
+     "born": 1962,
+     "founder": false,
+     "born_basis": "reported"
+    }
+   ],
+   "chief_before": [
+    {
+     "name": "Alex Gorsky",
+     "first": "2012-04-26",
+     "last": "2022-01-03",
+     "url": "https://en.wikipedia.org/wiki/Alex_Gorsky"
+    }
+   ],
+   "founder": false,
+   "cik": 200406,
+   "announced": [],
+   "sources": [
+    {
+     "for": "sales, op",
+     "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json",
+     "read": "2026-12-27",
+     "how": "XBRL tags RevenueFromContractWithCustomerExcludingAssessedTax and IncomeLossFromContinuingOperationsBeforeIncomeTaxes..., annual periods, newest filing wins"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/Joaquin_Duato",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/jnj-20251228.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://en.wikipedia.org/wiki/Alex_Gorsky",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040621000061/jnj-20210819.htm",
+     "read": "2026-12-27",
+     "how": "8-K of 2021"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040612000041/a20120214eightk.htm",
+     "read": "2026-12-27",
+     "how": "8-K of 2012"
+    }
+   ]
+  },
+  {
+   "id": "mastercard",
+   "name": "Mastercard",
+   "value": 574.09,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": false,
+   "sales": [
+    {
+     "end": "2021-12-31",
+     "currency": "USD",
+     "amount_bn": 18.884,
+     "usd_bn": 18.884,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "USD",
+     "amount_bn": 22.237,
+     "usd_bn": 22.237,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "USD",
+     "amount_bn": 25.098,
+     "usd_bn": 25.098,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "USD",
+     "amount_bn": 28.167,
+     "usd_bn": 28.167,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "USD",
+     "amount_bn": 32.791,
+     "usd_bn": 32.791,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2021-12-31",
+     "currency": "USD",
+     "amount_bn": 10.082,
+     "usd_bn": 10.082,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "USD",
+     "amount_bn": 12.264,
+     "usd_bn": 12.264,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "USD",
+     "amount_bn": 14.008,
+     "usd_bn": 14.008,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "USD",
+     "amount_bn": 15.582,
+     "usd_bn": 15.582,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "USD",
+     "amount_bn": 18.897,
+     "usd_bn": 18.897,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "chief": [
+    {
+     "name": "Michael Miebach",
+     "title": "president and chief executive officer",
+     "since": "2021-01-01",
+     "born": 1968,
+     "founder": false,
+     "born_basis": "reported"
+    }
+   ],
+   "chief_before": [
+    {
+     "name": "Ajay Banga",
+     "first": "2010-07-01",
+     "last": "2020-12-31",
+     "url": "https://en.wikipedia.org/wiki/Ajay_Banga"
+    }
+   ],
+   "founder": false,
+   "cik": 1141391,
+   "announced": [],
+   "sources": [
+    {
+     "for": "sales, op",
+     "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
+     "read": "2026-12-27",
+     "how": "XBRL tags Revenues and OperatingIncomeLoss, annual periods, newest filing wins"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/Michael_Miebach",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/ma-20251231.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://en.wikipedia.org/wiki/Ajay_Banga",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/1141391/000095010320003209/dp121846_8k.htm",
+     "read": "2026-12-27",
+     "how": "8-K of 2020"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://www.sec.gov/Archives/edgar/data/1141391/000119312510084430/d8k.htm",
+     "read": "2026-12-27",
+     "how": "8-K of 2010"
+    }
+   ]
+  },
+  {
+   "id": "asml",
+   "name": "ASML",
+   "value": 542.88,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": true,
+   "sales": [
+    {
+     "end": "2021-12-31",
+     "currency": "EUR",
+     "amount_bn": 18.611,
+     "usd_bn": 22.017,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "EUR",
+     "amount_bn": 21.173,
+     "usd_bn": 22.304,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "EUR",
+     "amount_bn": 27.558,
+     "usd_bn": 29.81,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "EUR",
+     "amount_bn": 28.263,
+     "usd_bn": 30.58,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "EUR",
+     "amount_bn": 32.667,
+     "usd_bn": 36.934,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2021-12-31",
+     "currency": "EUR",
+     "amount_bn": 6.75,
+     "usd_bn": 7.985,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "EUR",
+     "amount_bn": 6.501,
+     "usd_bn": 6.848,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "EUR",
+     "amount_bn": 9.042,
+     "usd_bn": 9.781,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "EUR",
+     "amount_bn": 9.023,
+     "usd_bn": 9.762,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "EUR",
+     "amount_bn": 11.301,
+     "usd_bn": 12.777,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "chief": [
+    {
+     "name": "Christophe Fouquet",
+     "title": "president and chief executive officer",
+     "since": "2024-04-25",
+     "born": 1973,
+     "founder": false,
+     "born_basis": "reported",
+     "term_end": "2028",
+     "note": "appointed for four years"
+    }
+   ],
+   "chief_before": [
+    {
+     "name": "Peter Wennink",
+     "first": null,
+     "last": "2024-04-24",
+     "url": "https://www.asml.com/en/company/stories/2024/christophe-fouquet-asml-ceo"
+    }
+   ],
+   "founder": false,
+   "cik": 937966,
+   "announced": [],
+   "sources": [
+    {
+     "for": "sales, op",
+     "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000937966.json",
+     "read": "2026-12-27",
+     "how": "XBRL tags RevenueFromContractWithCustomerExcludingAssessedTax and OperatingIncomeLoss, annual periods, newest filing wins"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.asml.com/en/company/stories/2024/christophe-fouquet-asml-ceo",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://sg.news.yahoo.com/china-future-hq-asml-boss-031056907.html",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/937966/000162828026011378/asml-20251231.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.asml.com/en/company/governance/board-of-management",
+     "read": "2026-12-27",
+     "how": "born 1973, term expires in 2028"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://www.asml.com/en/company/stories/2024/christophe-fouquet-asml-ceo",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "cisco",
+   "name": "Cisco",
+   "value": 518.43,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": false,
+   "sales": [
+    {
+     "end": "2022-07-30",
+     "currency": "USD",
+     "amount_bn": 51.557,
+     "usd_bn": 51.557,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-07-29",
+     "currency": "USD",
+     "amount_bn": 56.998,
+     "usd_bn": 56.998,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-07-27",
+     "currency": "USD",
+     "amount_bn": 53.803,
+     "usd_bn": 53.803,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-07-26",
+     "currency": "USD",
+     "amount_bn": 56.654,
+     "usd_bn": 56.654,
+     "basis": "measured"
+    },
+    {
+     "end": "2026-07-25",
+     "currency": "USD",
+     "amount_bn": 63.325,
+     "usd_bn": 63.325,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2022-07-30",
+     "currency": "USD",
+     "amount_bn": 13.969,
+     "usd_bn": 13.969,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-07-29",
+     "currency": "USD",
+     "amount_bn": 15.031,
+     "usd_bn": 15.031,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-07-27",
+     "currency": "USD",
+     "amount_bn": 12.181,
+     "usd_bn": 12.181,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-07-26",
+     "currency": "USD",
+     "amount_bn": 11.76,
+     "usd_bn": 11.76,
+     "basis": "measured"
+    },
+    {
+     "end": "2026-07-25",
+     "currency": "USD",
+     "amount_bn": 15.368,
+     "usd_bn": 15.368,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "chief": [
+    {
+     "name": "Chuck Robbins",
+     "title": "chair and chief executive officer",
+     "since": "2015-07-26",
+     "born": 1966,
+     "founder": false,
+     "born_basis": "derived: 49 on 30 July 2015, 59 on 28 October 2025, so born between October 1965 and July 1966"
+    }
+   ],
+   "chief_before": [
+    {
+     "name": "John Chambers",
+     "first": "1995",
+     "last": "2015-07-26",
+     "url": "https://en.wikipedia.org/wiki/John_T._Chambers"
+    }
+   ],
+   "founder": false,
+   "cik": 858877,
+   "announced": [],
+   "sources": [
+    {
+     "for": "sales, op",
+     "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000858877.json",
+     "read": "2026-12-27",
+     "how": "XBRL tags RevenueFromContractWithCustomerExcludingAssessedTax and OperatingIncomeLoss, annual periods, newest filing wins"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/Chuck_Robbins",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://en.wikipedia.org/wiki/John_T._Chambers",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/858877/000119312515169227/d920287d8k.htm",
+     "read": "2026-12-27",
+     "how": "8-K of 2015"
+    }
+   ]
+  },
+  {
+   "id": "abbvie",
+   "name": "AbbVie",
+   "value": 507.88,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": false,
+   "sales": [
+    {
+     "end": "2021-12-31",
+     "currency": "USD",
+     "amount_bn": 56.197,
+     "usd_bn": 56.197,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "USD",
+     "amount_bn": 58.054,
+     "usd_bn": 58.054,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "USD",
+     "amount_bn": 54.318,
+     "usd_bn": 54.318,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "USD",
+     "amount_bn": 56.334,
+     "usd_bn": 56.334,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "USD",
+     "amount_bn": 61.16,
+     "usd_bn": 61.16,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2021-12-31",
+     "currency": "USD",
+     "amount_bn": 17.924,
+     "usd_bn": 17.924,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "USD",
+     "amount_bn": 18.117,
+     "usd_bn": 18.117,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "USD",
+     "amount_bn": 12.757,
+     "usd_bn": 12.757,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "USD",
+     "amount_bn": 9.137,
+     "usd_bn": 9.137,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "USD",
+     "amount_bn": 15.075,
+     "usd_bn": 15.075,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "chief": [
+    {
+     "name": "Robert A. Michael",
+     "title": "chairman and chief executive officer",
+     "since": "2024-07-01",
+     "born": 1970,
+     "founder": false,
+     "born_basis": "derived: 55 on 20 February and on 23 March 2026, so born between March 1970 and February 1971"
+    }
+   ],
+   "chief_before": [
+    {
+     "name": "Richard Gonzalez",
+     "first": "2013",
+     "last": "2024-06-30",
+     "url": "https://www.sec.gov/Archives/edgar/data/1551152/000110465924025262/tm246649d1_8k.htm"
+    }
+   ],
+   "founder": false,
+   "cik": 1551152,
+   "announced": [],
+   "sources": [
+    {
+     "for": "sales, op",
+     "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001551152.json",
+     "read": "2026-12-27",
+     "how": "XBRL tags Revenues and OperatingIncomeLoss, annual periods, newest filing wins"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/abbv-20251231.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115225000020/abbv-20241231.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/1551152/000110465924025262/tm246649d1_8k.htm",
+     "read": "2026-12-27",
+     "how": "8-K of 2024"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/1551152/000110465926033387/abbv-20260508xdef14a.htm",
+     "read": "2026-12-27",
+     "how": "proxy 2026"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://www.sec.gov/Archives/edgar/data/1551152/000110465924025262/tm246649d1_8k.htm",
+     "read": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "palantir",
+   "name": "Palantir",
+   "value": 498.86,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": false,
+   "sales": [
+    {
+     "end": "2021-12-31",
+     "currency": "USD",
+     "amount_bn": 1.542,
+     "usd_bn": 1.542,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "USD",
+     "amount_bn": 1.906,
+     "usd_bn": 1.906,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "USD",
+     "amount_bn": 2.225,
+     "usd_bn": 2.225,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "USD",
+     "amount_bn": 2.866,
+     "usd_bn": 2.866,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "USD",
+     "amount_bn": 4.475,
+     "usd_bn": 4.475,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2021-12-31",
+     "currency": "USD",
+     "amount_bn": -0.411,
+     "usd_bn": -0.411,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "USD",
+     "amount_bn": -0.161,
+     "usd_bn": -0.161,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "USD",
+     "amount_bn": 0.12,
+     "usd_bn": 0.12,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "USD",
+     "amount_bn": 0.31,
+     "usd_bn": 0.31,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "USD",
+     "amount_bn": 1.414,
+     "usd_bn": 1.414,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "chief": [
+    {
+     "name": "Alex Karp",
+     "title": "chief executive officer",
+     "since": "2005",
+     "born": 1967,
+     "founder": true,
+     "born_basis": "reported"
+    }
+   ],
+   "chief_before": [],
+   "founder": true,
+   "cik": 1321655,
+   "announced": [],
+   "sources": [
+    {
+     "for": "sales, op",
+     "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001321655.json",
+     "read": "2026-12-27",
+     "how": "XBRL tags RevenueFromContractWithCustomerExcludingAssessedTax and OperatingIncomeLoss, annual periods, newest filing wins"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/Alex_Karp",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000019/pltr-20260423.htm",
+     "read": "2026-12-27",
+     "how": "proxy 2026: chief executive since 2005, director since 2003"
+    }
+   ]
+  },
+  {
+   "id": "costco",
+   "name": "Costco",
+   "value": 457.33,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": false,
+   "sales": [
+    {
+     "end": "2022-08-28",
+     "currency": "USD",
+     "amount_bn": 226.954,
+     "usd_bn": 226.954,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-09-03",
+     "currency": "USD",
+     "amount_bn": 242.29,
+     "usd_bn": 242.29,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-09-01",
+     "currency": "USD",
+     "amount_bn": 254.453,
+     "usd_bn": 254.453,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-08-31",
+     "currency": "USD",
+     "amount_bn": 275.235,
+     "usd_bn": 275.235,
+     "basis": "measured"
+    },
+    {
+     "end": "2026-08-30",
+     "currency": "USD",
+     "amount_bn": 303.154,
+     "usd_bn": 303.154,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2022-08-28",
+     "currency": "USD",
+     "amount_bn": 7.793,
+     "usd_bn": 7.793,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-09-03",
+     "currency": "USD",
+     "amount_bn": 8.114,
+     "usd_bn": 8.114,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-09-01",
+     "currency": "USD",
+     "amount_bn": 9.285,
+     "usd_bn": 9.285,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-08-31",
+     "currency": "USD",
+     "amount_bn": 10.383,
+     "usd_bn": 10.383,
+     "basis": "measured"
+    },
+    {
+     "end": "2026-08-30",
+     "currency": "USD",
+     "amount_bn": 11.685,
+     "usd_bn": 11.685,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "chief": [
+    {
+     "name": "Ron Vachris",
+     "title": "president and chief executive officer",
+     "since": "2024-01-01",
+     "born": 1965,
+     "founder": false,
+     "born_basis": "reported"
+    }
+   ],
+   "chief_before": [
+    {
+     "name": "W. Craig Jelinek",
+     "first": "2012-01-01",
+     "last": "2023-12-31",
+     "url": "https://en.wikipedia.org/wiki/W._Craig_Jelinek"
+    }
+   ],
+   "founder": false,
+   "cik": 909832,
+   "announced": [],
+   "sources": [
+    {
+     "for": "sales, op",
+     "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000909832.json",
+     "read": "2026-12-27",
+     "how": "XBRL tags RevenueFromContractWithCustomerExcludingAssessedTax and OperatingIncomeLoss, annual periods, newest filing wins"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/Ron_Vachris",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://en.wikipedia.org/wiki/W._Craig_Jelinek",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://www.sec.gov/Archives/edgar/data/909832/000119312511239197/d8k.htm",
+     "read": "2026-12-27",
+     "how": "8-K"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000047/cost-20231018.htm",
+     "read": "2026-12-27",
+     "how": "8-K of October 2023"
+    }
+   ]
+  },
+  {
+   "id": "icbc",
+   "name": "ICBC",
+   "value": 431.38,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": false,
+   "sales": [
+    {
+     "end": "2021-12-31",
+     "currency": "CNY",
+     "amount_bn": 860.88,
+     "usd_bn": 133.453,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "CNY",
+     "amount_bn": 842.352,
+     "usd_bn": 125.182,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "CNY",
+     "amount_bn": 806.458,
+     "usd_bn": 113.892,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "CNY",
+     "amount_bn": 786.126,
+     "usd_bn": 109.249,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "CNY",
+     "amount_bn": 801.395,
+     "usd_bn": 111.498,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2021-12-31",
+     "currency": "CNY",
+     "amount_bn": 348.338,
+     "usd_bn": 53.999,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "CNY",
+     "amount_bn": 361.132,
+     "usd_bn": 53.668,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "CNY",
+     "amount_bn": 363.993,
+     "usd_bn": 51.405,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "CNY",
+     "amount_bn": 365.863,
+     "usd_bn": 50.845,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "CNY",
+     "amount_bn": 368.562,
+     "usd_bn": 51.278,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "net": true,
+   "chief": [
+    {
+     "name": "Liu Jun",
+     "title": "president (the chief executive)",
+     "since": "2024-05-22",
+     "born": 1972,
+     "founder": false,
+     "born_basis": "reported",
+     "note": "appointed by the board on 22 May 2024"
+    },
+    {
+     "name": "Liao Lin",
+     "title": "chairman",
+     "since": "2024-02",
+     "born": 1966,
+     "founder": false,
+     "born_basis": "reported",
+     "note": "president from March 2021 to February 2024"
+    }
+   ],
+   "chief_before": [
+    {
+     "name": "Liao Lin (as president)",
+     "first": "2021-03",
+     "last": "2024-02",
+     "url": "https://zh.wikipedia.org/wiki/%E5%BB%96%E6%9E%97"
+    }
+   ],
+   "founder": false,
+   "cik": null,
+   "announced": [],
+   "note": "sales is the bank's operating income as printed (IFRS, before provisions for bad loans; by Chinese rules 838.27 billion CNY in 2025); op is net profit attributable to the holders of the parent",
+   "sources": [
+    {
+     "for": "chief",
+     "url": "https://zh.wikipedia.org/wiki/%E5%88%98%E7%8F%BA",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://zh.wikipedia.org/wiki/%E5%BB%96%E6%9E%97",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/Liu_Jun_%28banker%29",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://zh.wikipedia.org/wiki/%E5%BB%96%E6%9E%97",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.nbd.com.cn/articles/2024-05-22/3399883.html",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://emweb.securities.eastmoney.com/PC_HSF10/CompanyManagement/PageAjax?code=SH601398",
+     "read": "2026-12-27",
+     "how": "resumes of the officers (in Chinese)"
+    },
+    {
+     "for": "chief",
+     "url": "https://finance.sina.cn/2026-12-21/detail-inkewuyu2991326.d.html",
+     "read": "2026-12-27",
+     "how": "both in office on 21 December 2026"
+    },
+    {
+     "for": "sales, op",
+     "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032700688.pdf",
+     "read": "2026-12-27",
+     "how": "the bank's results for 2025, five years side by side"
+    }
+   ]
+  },
+  {
+   "id": "cxmt",
+   "name": "CXMT",
+   "value": 428.32,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": false,
+   "sales": [
+    {
+     "end": "2022-12-31",
+     "currency": "CNY",
+     "amount_bn": 8.287,
+     "usd_bn": 1.232,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "CNY",
+     "amount_bn": 9.087,
+     "usd_bn": 1.283,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "CNY",
+     "amount_bn": 24.178,
+     "usd_bn": 3.36,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "CNY",
+     "amount_bn": 61.799,
+     "usd_bn": 8.598,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2022-12-31",
+     "currency": "CNY",
+     "amount_bn": -9.21,
+     "usd_bn": -1.369,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "CNY",
+     "amount_bn": -19.341,
+     "usd_bn": -2.731,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "CNY",
+     "amount_bn": -8.969,
+     "usd_bn": -1.246,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "CNY",
+     "amount_bn": 7.721,
+     "usd_bn": 1.074,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "op_note": "operating profit as printed by Chinese rules",
+   "chief": [
+    {
+     "name": "Cao Kanyu",
+     "title": "president (the chief executive)",
+     "since": "2023-04",
+     "born": 1971,
+     "founder": false,
+     "born_basis": "reported",
+     "note": "chief executive after Zhu Yiming from April 2023, later called president"
+    },
+    {
+     "name": "Zhao Lun",
+     "title": "general manager and legal representative",
+     "since": "2022-10",
+     "born": 1953,
+     "founder": false,
+     "born_basis": "reported",
+     "note": "general manager of the main plant from November 2017 to October 2022"
+    },
+    {
+     "name": "Zhu Yiming",
+     "title": "chairman",
+     "since": "2021-02",
+     "born": 1972,
+     "founder": true,
+     "born_basis": "reported",
+     "note": "chief executive until April 2023"
+    }
+   ],
+   "chief_before": [
+    {
+     "name": "Zhu Yiming (as chief executive)",
+     "first": "2020-05",
+     "last": "2023-04",
+     "url": "https://finance.sina.com.cn/roll/2026-09-08/doc-iniraite6001959.shtml",
+     "note": "of the listed firm; at the head of its main plant from 2018"
+    }
+   ],
+   "founder": true,
+   "cik": null,
+   "announced": [],
+   "sources": [
+    {
+     "for": "sales, second look",
+     "url": "https://stockanalysis.com/quote/sha/688825/financials/",
+     "read": "2026-12-27",
+     "how": "stockanalysis (data of S&P Global): its sales equal the firm's printed ones; its operating income is its own line and is not used"
+    },
+    {
+     "for": "chief",
+     "url": "https://stockanalysis.com/quote/sha/688825/company/",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://zh.wikipedia.org/wiki/%E6%9C%B1%E4%B8%80%E6%98%8E",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/Zhu_Yiming",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://emweb.securities.eastmoney.com/PC_HSF10/CompanyManagement/PageAjax?code=SH688825",
+     "read": "2026-12-27",
+     "how": "resumes of the officers (in Chinese)"
+    },
+    {
+     "for": "chief",
+     "url": "https://finance.sina.com.cn/roll/2026-09-08/doc-iniraite6001959.shtml",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://emweb.securities.eastmoney.com/PC_HSF10/CompanyManagement/PageAjax?code=SH688825",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "sales, op",
+     "url": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/lrbAjaxNew?companyType=4&reportDateType=1&reportType=1&dates=2025-12-31,2024-12-31,2023-12-31,2022-12-31,2021-12-31&code=SH688825",
+     "read": "2026-12-27",
+     "how": "printed income statements at Eastmoney"
+    }
+   ]
+  },
+  {
+   "id": "palo-alto-networks",
+   "name": "Palo Alto Networks",
+   "value": 404.96,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": false,
+   "sales": [
+    {
+     "end": "2022-07-31",
+     "currency": "USD",
+     "amount_bn": 5.502,
+     "usd_bn": 5.502,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-07-31",
+     "currency": "USD",
+     "amount_bn": 6.893,
+     "usd_bn": 6.893,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-07-31",
+     "currency": "USD",
+     "amount_bn": 8.027,
+     "usd_bn": 8.027,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-07-31",
+     "currency": "USD",
+     "amount_bn": 9.221,
+     "usd_bn": 9.221,
+     "basis": "measured"
+    },
+    {
+     "end": "2026-07-31",
+     "currency": "USD",
+     "amount_bn": 11.48,
+     "usd_bn": 11.48,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2022-07-31",
+     "currency": "USD",
+     "amount_bn": -0.189,
+     "usd_bn": -0.189,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-07-31",
+     "currency": "USD",
+     "amount_bn": 0.387,
+     "usd_bn": 0.387,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-07-31",
+     "currency": "USD",
+     "amount_bn": 0.684,
+     "usd_bn": 0.684,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-07-31",
+     "currency": "USD",
+     "amount_bn": 1.243,
+     "usd_bn": 1.243,
+     "basis": "measured"
+    },
+    {
+     "end": "2026-07-31",
+     "currency": "USD",
+     "amount_bn": 0.695,
+     "usd_bn": 0.695,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "chief": [
+    {
+     "name": "Nikesh Arora",
+     "title": "chairman and chief executive officer",
+     "since": "2018-06-06",
+     "born": 1968,
+     "founder": false,
+     "born_basis": "reported"
+    }
+   ],
+   "chief_before": [
+    {
+     "name": "Mark McLaughlin",
+     "first": "2011-08",
+     "last": "2018-06-06",
+     "url": "https://www.sec.gov/Archives/edgar/data/1327567/000119312517316597/d473502ddef14a.htm"
+    }
+   ],
+   "founder": false,
+   "cik": 1327567,
+   "announced": [],
+   "sources": [
+    {
+     "for": "sales, op",
+     "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001327567.json",
+     "read": "2026-12-27",
+     "how": "XBRL tags RevenueFromContractWithCustomerExcludingAssessedTax and OperatingIncomeLoss, annual periods, newest filing wins"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/Nikesh_Arora",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756718000011/panw-8xkxq318earningsrelea.htm",
+     "read": "2026-12-27",
+     "how": "8-K of June 2018"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://www.sec.gov/Archives/edgar/data/1327567/000119312517316597/d473502ddef14a.htm",
+     "read": "2026-12-27",
+     "how": "proxy 2017"
+    }
+   ]
+  },
+  {
+   "id": "tencent",
+   "name": "Tencent",
+   "value": 401.87,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": false,
+   "sales": [
+    {
+     "end": "2021-12-31",
+     "currency": "CNY",
+     "amount_bn": 560.118,
+     "usd_bn": 86.829,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "CNY",
+     "amount_bn": 554.552,
+     "usd_bn": 82.412,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "CNY",
+     "amount_bn": 609.015,
+     "usd_bn": 86.008,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "CNY",
+     "amount_bn": 660.257,
+     "usd_bn": 91.757,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "CNY",
+     "amount_bn": 751.766,
+     "usd_bn": 104.594,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2021-12-31",
+     "currency": "CNY",
+     "amount_bn": 122.153,
+     "usd_bn": 18.936,
+     "basis": "derived"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "CNY",
+     "amount_bn": 110.827,
+     "usd_bn": 16.47,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "CNY",
+     "amount_bn": 160.074,
+     "usd_bn": 22.606,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "CNY",
+     "amount_bn": 208.099,
+     "usd_bn": 28.92,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "CNY",
+     "amount_bn": 241.562,
+     "usd_bn": 33.609,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "op_note": "operating profit as printed (IFRS), not the firm's non-IFRS figure; 2021 is the printed 271.620 less other gains of 149.467, which later statements leave out of this line",
+   "chief": [
+    {
+     "name": "Ma Huateng (Pony Ma)",
+     "title": "chairman and chief executive officer",
+     "since": "1998-11",
+     "born": 1971,
+     "founder": true,
+     "born_basis": "reported"
+    }
+   ],
+   "chief_before": [],
+   "founder": true,
+   "cik": null,
+   "announced": [],
+   "sources": [
+    {
+     "for": "sales, second look",
+     "url": "https://stockanalysis.com/quote/hkg/0700/financials/",
+     "read": "2026-12-27",
+     "how": "stockanalysis (data of S&P Global): its sales equal the firm's printed ones; its operating income is its own line and is not used"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/Pony_Ma",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/Tencent",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "sales, op",
+     "url": "https://en.prnasia.com/releases/apac/tencent-announces-2021-fourth-quarter-and-annual-results-355589.shtml",
+     "read": "2026-12-27",
+     "how": "2021"
+    },
+    {
+     "for": "sales, op",
+     "url": "https://www.prnewswire.com/apac/news-releases/tencent-announces-2023-annual-and-fourth-quarter-results-302094552.html",
+     "read": "2026-12-27",
+     "how": "2022, 2023"
+    },
+    {
+     "for": "sales, op",
+     "url": "https://www.prnewswire.com/apac/news-releases/tencent-announces-2025-annual-and-fourth-quarter-results-302717280.html",
+     "read": "2026-12-27",
+     "how": "2024, 2025"
+    },
+    {
+     "for": "sales, op",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0318/2026031800388.pdf",
+     "read": "2026-12-27",
+     "how": "results for 2025"
+    }
+   ]
+  },
+  {
+   "id": "pg",
+   "name": "Procter & Gamble",
+   "value": 401.11,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": false,
+   "sales": [
+    {
+     "end": "2022-06-30",
+     "currency": "USD",
+     "amount_bn": 80.187,
+     "usd_bn": 80.187,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-06-30",
+     "currency": "USD",
+     "amount_bn": 82.006,
+     "usd_bn": 82.006,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-06-30",
+     "currency": "USD",
+     "amount_bn": 84.039,
+     "usd_bn": 84.039,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-06-30",
+     "currency": "USD",
+     "amount_bn": 84.284,
+     "usd_bn": 84.284,
+     "basis": "measured"
+    },
+    {
+     "end": "2026-06-30",
+     "currency": "USD",
+     "amount_bn": 87.032,
+     "usd_bn": 87.032,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2022-06-30",
+     "currency": "USD",
+     "amount_bn": 17.813,
+     "usd_bn": 17.813,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-06-30",
+     "currency": "USD",
+     "amount_bn": 18.134,
+     "usd_bn": 18.134,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-06-30",
+     "currency": "USD",
+     "amount_bn": 18.545,
+     "usd_bn": 18.545,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-06-30",
+     "currency": "USD",
+     "amount_bn": 20.451,
+     "usd_bn": 20.451,
+     "basis": "measured"
+    },
+    {
+     "end": "2026-06-30",
+     "currency": "USD",
+     "amount_bn": 19.748,
+     "usd_bn": 19.748,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "chief": [
+    {
+     "name": "Shailesh Jejurikar",
+     "title": "chairman, president and chief executive officer",
+     "since": "2026-01-01",
+     "born": 1967,
+     "founder": false,
+     "born_basis": "derived: 58 on 28 July 2025, 59 in August 2026, so born between August 1966 and July 1967"
+    }
+   ],
+   "chief_before": [
+    {
+     "name": "Jon Moeller",
+     "first": "2021-11-01",
+     "last": "2025-12-31",
+     "url": "https://en.wikipedia.org/wiki/Jon_Moeller"
+    }
+   ],
+   "founder": false,
+   "cik": 80424,
+   "announced": [],
+   "sources": [
+    {
+     "for": "sales, op",
+     "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000080424.json",
+     "read": "2026-12-27",
+     "how": "XBRL tags Revenues and OperatingIncomeLoss, annual periods, newest filing wins"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/Shailesh_Jejurikar",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000103/pg-20260630.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://en.wikipedia.org/wiki/Jon_Moeller",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042421000078/cooceoannouncement.htm",
+     "read": "2026-12-27",
+     "how": "8-K"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000061/ceotransition.htm",
+     "read": "2026-12-27",
+     "how": "8-K of July 2025"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/80424/000119312526372211/pg-20260826.htm",
+     "read": "2026-12-27",
+     "how": "proxy 2026: chairman since August 2026"
+    }
+   ]
+  },
+  {
+   "id": "bytedance",
+   "name": "ByteDance",
+   "value": 400,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "private valuation",
+   "in_top40": true,
+   "asked_hold": false,
+   "sales": [
+    {
+     "end": "2021-12-31",
+     "currency": "USD",
+     "amount_bn": 61.7,
+     "usd_bn": 61.7,
+     "basis": "reported"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "USD",
+     "amount_bn": 85,
+     "usd_bn": 85,
+     "basis": "reported"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "USD",
+     "amount_bn": 120,
+     "usd_bn": 120,
+     "basis": "reported"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "USD",
+     "amount_bn": 155,
+     "usd_bn": 155,
+     "basis": "reported"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "USD",
+     "amount_bn": 200,
+     "usd_bn": 200,
+     "basis": "reported"
+    }
+   ],
+   "op": [
+    {
+     "end": "2021-12-31",
+     "currency": "USD",
+     "amount_bn": -7.15,
+     "usd_bn": -7.15,
+     "basis": "reported"
+    }
+   ],
+   "sum_of_quarters": false,
+   "chief": [
+    {
+     "name": "Liang Rubo",
+     "title": "chief executive officer",
+     "since": "2021-05-20",
+     "born": 1983,
+     "founder": true,
+     "born_basis": "reported",
+     "note": "in office from 20 May 2021 by the firm's own resume of him; the handover took about six months"
+    }
+   ],
+   "chief_before": [
+    {
+     "name": "Zhang Yiming",
+     "first": "2012",
+     "last": "2021-05-20",
+     "url": "https://en.wikipedia.org/wiki/ByteDance"
+    }
+   ],
+   "founder": true,
+   "cik": null,
+   "announced": [],
+   "sources": [
+    {
+     "for": "sales, op 2021",
+     "url": "https://www.foxbusiness.com/technology/tiktok-parent-bytedance-sees-losses-swell-push-growth",
+     "read": "2026-12-27",
+     "how": "WSJ on a report shown to staff"
+    },
+    {
+     "for": "sales 2022",
+     "url": "https://ca.news.yahoo.com/tiktoks-chinese-owner-boosts-annual-130000764.html",
+     "read": "2026-12-27",
+     "how": "Financial Times, told by Reuters: about 85"
+    },
+    {
+     "for": "sales 2023",
+     "url": "https://ca.finance.yahoo.com/news/bytedance-profit-jumps-60-taking-065317715.html",
+     "read": "2026-12-27",
+     "how": "Bloomberg: nearly 120 (an earlier forecast said more than 110)"
+    },
+    {
+     "for": "sales 2024",
+     "url": "https://www.scmp.com/tech/big-tech/article/3306161/tiktok-owner-bytedances-overseas-sales-jump-2024-despite-us-hurdles-report",
+     "read": "2026-12-27",
+     "how": "Bloomberg, told by SCMP"
+    },
+    {
+     "for": "chief",
+     "url": "https://zh.wikipedia.org/wiki/%E6%A2%81%E6%B1%9D%E6%B3%A2",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/ByteDance",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://en.wikipedia.org/wiki/ByteDance",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.caixinglobal.com/2021-05-20/zhang-yiming-founder-of-tiktok-parent-bytedance-to-step-down-as-ceo-101715413.html",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "sales 2025",
+     "url": "https://eu.36kr.com/en/p/3986150848494343",
+     "read": "2026-12-27",
+     "how": "36Kr, 17 September 2026: about 200, up 29 percent; names no source, but the Wall Street Journal of 16 September 2026, as printed by Mint, says the same"
+    },
+    {
+     "for": "sales 2025, second look",
+     "url": "https://technode.com/2026/04/20/bytedance-2025-profit-drops-over-70-amid-surging-ai-investment",
+     "read": "2026-12-27",
+     "how": "home about +20 percent, abroad nearly +50, share abroad from 25 to over 30 percent: with 155 in 2024 this gives about 197"
+    },
+    {
+     "for": "sales 2025, second look",
+     "url": "https://sacra.com/c/bytedance/",
+     "read": "2026-12-27",
+     "how": "its own estimate is 186 (up 20 percent); confirms 155 for 2024"
+    }
+   ]
+  },
+  {
+   "id": "coca_cola",
+   "name": "Coca-Cola",
+   "value": 399.13,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": false,
+   "sales": [
+    {
+     "end": "2021-12-31",
+     "currency": "USD",
+     "amount_bn": 38.655,
+     "usd_bn": 38.655,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "USD",
+     "amount_bn": 43.004,
+     "usd_bn": 43.004,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "USD",
+     "amount_bn": 45.754,
+     "usd_bn": 45.754,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "USD",
+     "amount_bn": 47.061,
+     "usd_bn": 47.061,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "USD",
+     "amount_bn": 47.941,
+     "usd_bn": 47.941,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2021-12-31",
+     "currency": "USD",
+     "amount_bn": 10.308,
+     "usd_bn": 10.308,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "USD",
+     "amount_bn": 10.909,
+     "usd_bn": 10.909,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "USD",
+     "amount_bn": 11.311,
+     "usd_bn": 11.311,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "USD",
+     "amount_bn": 9.992,
+     "usd_bn": 9.992,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "USD",
+     "amount_bn": 13.762,
+     "usd_bn": 13.762,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "chief": [
+    {
+     "name": "Henrique Braun",
+     "title": "chief executive officer",
+     "since": "2026-03-31",
+     "born": 1968,
+     "founder": false,
+     "born_basis": "reported"
+    }
+   ],
+   "chief_before": [
+    {
+     "name": "James Quincey",
+     "first": "2017-05-01",
+     "last": "2026-03-30",
+     "url": "https://en.wikipedia.org/wiki/James_Quincey"
+    }
+   ],
+   "founder": false,
+   "cik": 21344,
+   "announced": [],
+   "sources": [
+    {
+     "for": "sales, op",
+     "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000021344.json",
+     "read": "2026-12-27",
+     "how": "XBRL tags Revenues and OperatingIncomeLoss, annual periods, newest filing wins"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/Henrique_Braun",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://en.wikipedia.org/wiki/James_Quincey",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://www.sec.gov/Archives/edgar/data/21344/000112329216003050/cocacolaco8k-12092016.htm",
+     "read": "2026-12-27",
+     "how": "8-K"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/21344/000155278125000454/e25454_ko-8k.htm",
+     "read": "2026-12-27",
+     "how": "8-K of December 2025"
+    }
+   ]
+  },
+  {
+   "id": "chevron",
+   "name": "Chevron",
+   "value": 398.62,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": false,
+   "sales": [
+    {
+     "end": "2021-12-31",
+     "currency": "USD",
+     "amount_bn": 162.465,
+     "usd_bn": 162.465,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "USD",
+     "amount_bn": 246.252,
+     "usd_bn": 246.252,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "USD",
+     "amount_bn": 200.949,
+     "usd_bn": 200.949,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "USD",
+     "amount_bn": 202.792,
+     "usd_bn": 202.792,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "USD",
+     "amount_bn": 189.031,
+     "usd_bn": 189.031,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2021-12-31",
+     "currency": "USD",
+     "amount_bn": 21.639,
+     "usd_bn": 21.639,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "USD",
+     "amount_bn": 49.674,
+     "usd_bn": 49.674,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "USD",
+     "amount_bn": 29.584,
+     "usd_bn": 29.584,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "USD",
+     "amount_bn": 27.506,
+     "usd_bn": 27.506,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "USD",
+     "amount_bn": 19.743,
+     "usd_bn": 19.743,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "pretax": true,
+   "op_note": "the firm prints no operating income: income before taxes",
+   "chief": [
+    {
+     "name": "Michael K. Wirth",
+     "title": "chairman and chief executive officer",
+     "since": "2018-02-01",
+     "born": 1960,
+     "founder": false,
+     "born_basis": "reported"
+    }
+   ],
+   "chief_before": [
+    {
+     "name": "John S. Watson",
+     "first": "2009-12-31",
+     "last": "2018-01-31",
+     "url": "https://www.sec.gov/Archives/edgar/data/93410/000095012309047342/f53657e8vk.htm"
+    }
+   ],
+   "founder": false,
+   "cik": 93410,
+   "announced": [],
+   "sources": [
+    {
+     "for": "sales, op",
+     "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000093410.json",
+     "read": "2026-12-27",
+     "how": "XBRL tags Revenues and IncomeLossFromContinuingOperationsBeforeIncomeTaxes..., annual periods, newest filing wins"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/Mike_Wirth",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341017000035/a20170927form8-k.htm",
+     "read": "2026-12-27",
+     "how": "8-K of 2017"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://www.sec.gov/Archives/edgar/data/93410/000095012309047342/f53657e8vk.htm",
+     "read": "2026-12-27",
+     "how": "8-K of 2009"
+    }
+   ]
+  },
+  {
+   "id": "oracle",
+   "name": "Oracle",
+   "value": 379.81,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": false,
+   "sales": [
+    {
+     "end": "2022-05-31",
+     "currency": "USD",
+     "amount_bn": 42.44,
+     "usd_bn": 42.44,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-05-31",
+     "currency": "USD",
+     "amount_bn": 49.954,
+     "usd_bn": 49.954,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-05-31",
+     "currency": "USD",
+     "amount_bn": 52.961,
+     "usd_bn": 52.961,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-05-31",
+     "currency": "USD",
+     "amount_bn": 57.399,
+     "usd_bn": 57.399,
+     "basis": "measured"
+    },
+    {
+     "end": "2026-05-31",
+     "currency": "USD",
+     "amount_bn": 67.357,
+     "usd_bn": 67.357,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2022-05-31",
+     "currency": "USD",
+     "amount_bn": 10.926,
+     "usd_bn": 10.926,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-05-31",
+     "currency": "USD",
+     "amount_bn": 13.093,
+     "usd_bn": 13.093,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-05-31",
+     "currency": "USD",
+     "amount_bn": 15.353,
+     "usd_bn": 15.353,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-05-31",
+     "currency": "USD",
+     "amount_bn": 17.678,
+     "usd_bn": 17.678,
+     "basis": "measured"
+    },
+    {
+     "end": "2026-05-31",
+     "currency": "USD",
+     "amount_bn": 20.606,
+     "usd_bn": 20.606,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "chief": [
+    {
+     "name": "Clay Magouyrk",
+     "title": "co-chief executive officer",
+     "since": "2025-09-22",
+     "born": 1986,
+     "founder": false,
+     "born_basis": "derived: 39 on 22 September 2025 and in June 2026, 40 on 21 September 2026, so born between June and September 1986"
+    },
+    {
+     "name": "Mike Sicilia",
+     "title": "co-chief executive officer",
+     "since": "2025-09-22",
+     "born": 1971,
+     "founder": false,
+     "born_basis": "derived: from the ages in the filings of September 2025 to September 2026, born between September 1970 and June 1971"
+    }
+   ],
+   "chief_before": [
+    {
+     "name": "Safra Catz",
+     "first": "2014-09-17",
+     "last": "2025-09-22",
+     "url": "https://en.wikipedia.org/wiki/Oracle_Corporation",
+     "note": "with Mark Hurd at first"
+    }
+   ],
+   "founder": false,
+   "cik": 1341439,
+   "announced": [],
+   "sources": [
+    {
+     "for": "sales, op",
+     "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001341439.json",
+     "read": "2026-12-27",
+     "how": "XBRL tags Revenues and OperatingIncomeLoss, annual periods, newest filing wins"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://en.wikipedia.org/wiki/Oracle_Corporation",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312525210089/d921500d8k.htm",
+     "read": "2026-12-27",
+     "how": "8-K of September 2025"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526402816/orcl-20260925.htm",
+     "read": "2026-12-27",
+     "how": "proxy 2026"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312514350215/d793532d8k.htm",
+     "read": "2026-12-27",
+     "how": "8-K of September 2014"
+    }
+   ]
+  },
+  {
+   "id": "roche",
+   "name": "Roche",
+   "value": 379.73,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": true,
+   "asked_hold": false,
+   "sales": [
+    {
+     "end": "2021-12-31",
+     "currency": "CHF",
+     "amount_bn": 62.801,
+     "usd_bn": 68.68,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "CHF",
+     "amount_bn": 63.281,
+     "usd_bn": 66.263,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "CHF",
+     "amount_bn": 58.716,
+     "usd_bn": 65.356,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "CHF",
+     "amount_bn": 60.495,
+     "usd_bn": 68.682,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "CHF",
+     "amount_bn": 61.516,
+     "usd_bn": 74.071,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2021-12-31",
+     "currency": "CHF",
+     "amount_bn": 18.155,
+     "usd_bn": 19.855,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "CHF",
+     "amount_bn": 17.476,
+     "usd_bn": 18.299,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "CHF",
+     "amount_bn": 15.395,
+     "usd_bn": 17.136,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "CHF",
+     "amount_bn": 13.417,
+     "usd_bn": 15.233,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "CHF",
+     "amount_bn": 18.476,
+     "usd_bn": 22.247,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "op_note": "operating profit as printed (IFRS), not the firm's 'core' figure (21.833 billion CHF in 2025)",
+   "chief": [
+    {
+     "name": "Thomas Schinecker",
+     "title": "chief executive officer",
+     "since": "2023-03-14",
+     "born": 1975,
+     "founder": false,
+     "born_basis": "reported"
+    }
+   ],
+   "chief_before": [
+    {
+     "name": "Severin Schwan",
+     "first": "2008-03-04",
+     "last": "2023-03-14",
+     "url": "https://en.wikipedia.org/wiki/Severin_Schwan"
+    }
+   ],
+   "founder": false,
+   "cik": null,
+   "announced": [],
+   "sources": [
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/Thomas_Schinecker",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://en.wikipedia.org/wiki/Severin_Schwan",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.roche.com/investors/updates/inv-update-2023-03-14",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.roche.com/about/leadership",
+     "read": "2026-12-27",
+     "how": "in office"
+    },
+    {
+     "for": "sales, op",
+     "url": "https://assets.roche.com/f/176343/x/537a274a55/fb22e.pdf",
+     "read": "2026-12-27",
+     "how": "finance report 2022: 2021, 2022"
+    },
+    {
+     "for": "sales, op",
+     "url": "https://assets.roche.com/f/176343/x/38d96ed8ec/fb24e.pdf",
+     "read": "2026-12-27",
+     "how": "finance report 2024: 2023, 2024"
+    },
+    {
+     "for": "sales, op",
+     "url": "https://ml-eu.globenewswire.com/Resource/Download/13538044-b40a-4924-997e-c7e1e31e3e43",
+     "read": "2026-12-27",
+     "how": "income statement 2025"
+    },
+    {
+     "for": "sales",
+     "url": "https://www.roche.com/media/releases/med-cor-2026-01-29",
+     "read": "2026-12-27",
+     "how": "release: 2025, 2024"
+    }
+   ]
+  },
+  {
+   "id": "airbus",
+   "name": "Airbus",
+   "value": 175.03,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": false,
+   "asked_hold": true,
+   "sales": [
+    {
+     "end": "2021-12-31",
+     "currency": "EUR",
+     "amount_bn": 52.149,
+     "usd_bn": 61.692,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "EUR",
+     "amount_bn": 58.763,
+     "usd_bn": 61.901,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "EUR",
+     "amount_bn": 65.446,
+     "usd_bn": 70.793,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "EUR",
+     "amount_bn": 69.23,
+     "usd_bn": 74.907,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "EUR",
+     "amount_bn": 73.42,
+     "usd_bn": 83.009,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2021-12-31",
+     "currency": "EUR",
+     "amount_bn": 5.342,
+     "usd_bn": 6.32,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "EUR",
+     "amount_bn": 5.325,
+     "usd_bn": 5.609,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "EUR",
+     "amount_bn": 4.603,
+     "usd_bn": 4.979,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "EUR",
+     "amount_bn": 5.304,
+     "usd_bn": 5.739,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "EUR",
+     "amount_bn": 6.082,
+     "usd_bn": 6.876,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "op_note": "EBIT (reported) as printed, not the adjusted figure (7.128 billion EUR in 2025)",
+   "chief": [
+    {
+     "name": "Guillaume Faury",
+     "title": "chief executive officer",
+     "since": "2019-04-10",
+     "born": 1968,
+     "founder": false,
+     "born_basis": "reported",
+     "term_end": "2028-04"
+    }
+   ],
+   "chief_before": [
+    {
+     "name": "Tom Enders",
+     "first": "2012",
+     "last": "2019-04-10",
+     "url": "https://en.wikipedia.org/wiki/Tom_Enders"
+    }
+   ],
+   "founder": false,
+   "cik": null,
+   "announced": [
+    {
+     "what": "the chief executive's term ends with the general meeting of April 2028; by press accounts the board will decide in 2027 whether to renew it; no successor named",
+     "made_public": "2026-10-05",
+     "url": "https://www.thestar.com.my/business/business-news/2026/10/05/airbus-board-appointments-herald-ceo-decision-next-year-sources-say"
+    }
+   ],
+   "sources": [
+    {
+     "for": "sales, second look",
+     "url": "https://stockanalysis.com/quote/epa/AIR/financials/",
+     "read": "2026-12-27",
+     "how": "stockanalysis (data of S&P Global): its sales equal the firm's printed ones; its operating income is its own line and is not used"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/Guillaume_Faury",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://en.wikipedia.org/wiki/Tom_Enders",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://centreforaviation.com/news/airbus-formally-appoints-guillaume-faury-as-ceo-894974",
+     "read": "2026-12-27",
+     "how": "10 April 2019, after the general meeting"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://www.aviationpros.com/aircraft-maintenance-technology/mros-repair-shops/insurance-finance/aircraft/press-release/12432655/airbus-airbus-board-of-directors-selects-guillaume-faury-future-chief-executive-officer",
+     "read": "2026-12-27",
+     "how": "the firm's release of October 2018"
+    },
+    {
+     "for": "sales, op",
+     "url": "https://www.airbus.com/en/newsroom/press-releases/2023-02-airbus-reports-full-year-fy-2022-results",
+     "read": "2026-12-27",
+     "how": "2021, 2022"
+    },
+    {
+     "for": "sales, op",
+     "url": "https://www.airbus.com/en/newsroom/press-releases/2024-02-airbus-reports-full-year-fy-2023-results",
+     "read": "2026-12-27",
+     "how": "2023"
+    },
+    {
+     "for": "sales, op",
+     "url": "https://www.airbus.com/en/newsroom/press-releases/2026-02-airbus-reports-full-year-fy-2025-results",
+     "read": "2026-12-27",
+     "how": "2024, 2025"
+    }
+   ]
+  },
+  {
+   "id": "arm",
+   "name": "Arm Holdings",
+   "value": 211.0,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": false,
+   "asked_hold": true,
+   "sales": [
+    {
+     "end": "2022-03-31",
+     "currency": "USD",
+     "amount_bn": 2.703,
+     "usd_bn": 2.703,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-03-31",
+     "currency": "USD",
+     "amount_bn": 2.679,
+     "usd_bn": 2.679,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-03-31",
+     "currency": "USD",
+     "amount_bn": 3.233,
+     "usd_bn": 3.233,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-03-31",
+     "currency": "USD",
+     "amount_bn": 4.007,
+     "usd_bn": 4.007,
+     "basis": "measured"
+    },
+    {
+     "end": "2026-03-31",
+     "currency": "USD",
+     "amount_bn": 4.92,
+     "usd_bn": 4.92,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2022-03-31",
+     "currency": "USD",
+     "amount_bn": 0.633,
+     "usd_bn": 0.633,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-03-31",
+     "currency": "USD",
+     "amount_bn": 0.671,
+     "usd_bn": 0.671,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-03-31",
+     "currency": "USD",
+     "amount_bn": 0.111,
+     "usd_bn": 0.111,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-03-31",
+     "currency": "USD",
+     "amount_bn": 0.831,
+     "usd_bn": 0.831,
+     "basis": "measured"
+    },
+    {
+     "end": "2026-03-31",
+     "currency": "USD",
+     "amount_bn": 0.9,
+     "usd_bn": 0.9,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "chief": [
+    {
+     "name": "Rene Haas",
+     "title": "chief executive officer",
+     "since": "2022-02-08",
+     "born": 1962,
+     "founder": false,
+     "born_basis": "reported"
+    }
+   ],
+   "chief_before": [
+    {
+     "name": "Simon Segars",
+     "first": "2013-07",
+     "last": "2022-02-08",
+     "url": "https://en.wikipedia.org/wiki/Simon_Segars"
+    }
+   ],
+   "founder": false,
+   "cik": 1973239,
+   "announced": [
+    {
+     "what": "the chief executive stays under a new agreement meant to run through 2033; from 1 December 2026 he is also vice chairman of SoftBank Group",
+     "made_public": "2026-11-23",
+     "url": "https://newsroom.arm.com/news/arm-ceo-rene-haas-long-term-commitment-to-lead-companys-next-phase-of-growth"
+    },
+    {
+     "what": "general meeting on 14 January 2027 votes on the pay policy that carries this agreement",
+     "made_public": "2026-12-23",
+     "url": "https://www.sec.gov/Archives/edgar/data/1973239/000197323926000161/a991armgm-noticetoshareh.htm"
+    }
+   ],
+   "sources": [
+    {
+     "for": "sales, op",
+     "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001973239.json",
+     "read": "2026-12-27",
+     "how": "XBRL tags RevenueFromContractWithCustomerExcludingAssessedTax and OperatingIncomeLoss, annual periods, newest filing wins"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/Rene_Haas",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/1973239/000197323926000097/arm-20260331.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://en.wikipedia.org/wiki/Simon_Segars",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://newsroom.arm.com/news/arm-appoints-rene-haas-as-chief-executive-officer",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "announced",
+     "url": "https://www.sec.gov/Archives/edgar/data/1973239/000197323926000155/arm-20261123.htm",
+     "read": "2026-12-27",
+     "how": "6-K"
+    }
+   ]
+  },
+  {
+   "id": "catl",
+   "name": "CATL",
+   "value": 144.29,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": false,
+   "asked_hold": true,
+   "sales": [
+    {
+     "end": "2021-12-31",
+     "currency": "CNY",
+     "amount_bn": 130.356,
+     "usd_bn": 20.208,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "CNY",
+     "amount_bn": 328.594,
+     "usd_bn": 48.833,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "CNY",
+     "amount_bn": 400.917,
+     "usd_bn": 56.619,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "CNY",
+     "amount_bn": 362.013,
+     "usd_bn": 50.31,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "CNY",
+     "amount_bn": 423.702,
+     "usd_bn": 58.95,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2021-12-31",
+     "currency": "CNY",
+     "amount_bn": 19.824,
+     "usd_bn": 3.073,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "CNY",
+     "amount_bn": 36.822,
+     "usd_bn": 5.472,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-31",
+     "currency": "CNY",
+     "amount_bn": 53.718,
+     "usd_bn": 7.586,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-31",
+     "currency": "CNY",
+     "amount_bn": 64.052,
+     "usd_bn": 8.901,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-31",
+     "currency": "CNY",
+     "amount_bn": 89.519,
+     "usd_bn": 12.455,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "op_note": "operating profit as printed by Chinese rules",
+   "chief": [
+    {
+     "name": "Robin Zeng (Zeng Yuqun)",
+     "title": "chairman and general manager",
+     "since": "2022-08-01",
+     "born": 1968,
+     "founder": true,
+     "born_basis": "reported",
+     "note": "general manager (the chief executive) since 1 August 2022; set the firm up in December 2011, on its board until May 2013, chairman since June 2017"
+    }
+   ],
+   "chief_before": [
+    {
+     "name": "Zhou Jia",
+     "first": null,
+     "last": "2022-08-01",
+     "url": "https://www.ithome.com/0/632/826.htm"
+    }
+   ],
+   "founder": true,
+   "cik": null,
+   "announced": [],
+   "sources": [
+    {
+     "for": "sales, second look",
+     "url": "https://stockanalysis.com/quote/she/300750/financials/",
+     "read": "2026-12-27",
+     "how": "stockanalysis (data of S&P Global): its sales equal the firm's printed ones; its operating income is its own line and is not used"
+    },
+    {
+     "for": "chief",
+     "url": "https://stockanalysis.com/quote/she/300750/company/",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://zh.wikipedia.org/wiki/%E6%9B%BE%E6%AF%93%E7%BE%A4",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://emweb.securities.eastmoney.com/PC_HSF10/CompanyManagement/PageAjax?code=SZ300750",
+     "read": "2026-12-27",
+     "how": "resumes of the officers (in Chinese)"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.ithome.com/0/632/826.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://www.ithome.com/0/632/826.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "sales, op",
+     "url": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/lrbAjaxNew?companyType=4&reportDateType=1&reportType=1&dates=2025-12-31,2024-12-31,2023-12-31,2022-12-31,2021-12-31&code=SZ300750",
+     "read": "2026-12-27",
+     "how": "printed income statements at Eastmoney"
+    },
+    {
+     "for": "sales, op",
+     "url": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-03-10/f019f96b-b960-410b-b88f-08838a36d81b.PDF",
+     "read": "2026-12-27",
+     "how": "annual report 2025: 2025, 2024"
+    }
+   ]
+  },
+  {
+   "id": "intel",
+   "name": "Intel",
+   "value": 314.64,
+   "value_unit": "billion USD",
+   "value_day": "2026-12-21",
+   "value_kind": "market cap",
+   "in_top40": false,
+   "asked_hold": true,
+   "sales": [
+    {
+     "end": "2021-12-25",
+     "currency": "USD",
+     "amount_bn": 79.024,
+     "usd_bn": 79.024,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "USD",
+     "amount_bn": 63.054,
+     "usd_bn": 63.054,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-30",
+     "currency": "USD",
+     "amount_bn": 54.228,
+     "usd_bn": 54.228,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-28",
+     "currency": "USD",
+     "amount_bn": 53.101,
+     "usd_bn": 53.101,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-27",
+     "currency": "USD",
+     "amount_bn": 52.853,
+     "usd_bn": 52.853,
+     "basis": "measured"
+    }
+   ],
+   "op": [
+    {
+     "end": "2021-12-25",
+     "currency": "USD",
+     "amount_bn": 19.456,
+     "usd_bn": 19.456,
+     "basis": "measured"
+    },
+    {
+     "end": "2022-12-31",
+     "currency": "USD",
+     "amount_bn": 2.334,
+     "usd_bn": 2.334,
+     "basis": "measured"
+    },
+    {
+     "end": "2023-12-30",
+     "currency": "USD",
+     "amount_bn": 0.093,
+     "usd_bn": 0.093,
+     "basis": "measured"
+    },
+    {
+     "end": "2024-12-28",
+     "currency": "USD",
+     "amount_bn": -11.678,
+     "usd_bn": -11.678,
+     "basis": "measured"
+    },
+    {
+     "end": "2025-12-27",
+     "currency": "USD",
+     "amount_bn": -2.214,
+     "usd_bn": -2.214,
+     "basis": "measured"
+    }
+   ],
+   "sum_of_quarters": false,
+   "chief": [
+    {
+     "name": "Lip-Bu Tan",
+     "title": "chief executive officer",
+     "since": "2025-03-18",
+     "born": 1959,
+     "founder": false,
+     "born_basis": "reported"
+    }
+   ],
+   "chief_before": [
+    {
+     "name": "Pat Gelsinger",
+     "first": "2021-02-15",
+     "last": "2024-12-01",
+     "url": "https://en.wikipedia.org/wiki/Pat_Gelsinger"
+    },
+    {
+     "name": "David Zinsner and Michelle Johnston Holthaus (interim)",
+     "first": "2024-12-01",
+     "last": "2025-03-18",
+     "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086324000173/intc-20241201.htm"
+    }
+   ],
+   "founder": false,
+   "cik": 50863,
+   "announced": [],
+   "sources": [
+    {
+     "for": "sales, op",
+     "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000050863.json",
+     "read": "2026-12-27",
+     "how": "XBRL tags RevenueFromContractWithCustomerExcludingAssessedTax and OperatingIncomeLoss, annual periods, newest filing wins"
+    },
+    {
+     "for": "chief",
+     "url": "https://en.wikipedia.org/wiki/Lip-Bu_Tan",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000011/intc-20251227.htm",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://en.wikipedia.org/wiki/Pat_Gelsinger",
+     "read": "2026-12-27"
+    },
+    {
+     "for": "chief",
+     "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086325000036/intc-20250310.htm",
+     "read": "2026-12-27",
+     "how": "8-K of March 2025"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://www.sec.gov/Archives/edgar/data/50863/000119312521009142/d82915d8k.htm",
+     "read": "2026-12-27",
+     "how": "8-K of January 2021"
+    },
+    {
+     "for": "chief_before",
+     "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086324000173/intc-20241201.htm",
+     "read": "2026-12-27",
+     "how": "8-K of December 2024"
+    }
+   ]
+  }
+ ],
+ "thin": [
+  "Read a second time on 27 December 2026 by a helper who had not gathered it: the list and its rule; every chief and first day, for US filers in their 8-K, proxy or 10-K; all 8-K on changes of officers in 2026; all 322 SEC figures by a second script; sales and op of the other firms against their own statements; the exchange rates. Many web pages were read through a small model's answer, not word by word.",
+  "op is not the same line everywhere: income before taxes for Lilly, J&J, Exxon and Chevron (pretax); net income for Berkshire, JPMorgan and ICBC (net); for the others operating income as the firm prints it by its own rules (op_note says which).",
+  "CATL and CXMT were read as printed at Eastmoney, CATL for 2024 and 2025 also in its annual report; Tencent's op for 2021 is worked out (op_note).",
+  "Missing years: SpaceX and Anthropic have three (prospectus), CXMT four, OpenAI three of sales and two of op, ByteDance op for 2021 only.",
+  "OpenAI and ByteDance rest on the press. ByteDance 2025 is about 200 by the Wall Street Journal of 16 September 2026, as printed by Mint; an estimate says 186, told growth rates give about 197.",
+  "First day known only to the month: NVIDIA, SpaceX, Anthropic, Broadcom, Meta, Tesla, OpenAI, Tencent, CXMT, Liao Lin; to the year: Palantir.",
+  "since is the first day of the whole time also where it was broken for some days; breaks gives those days (NVIDIA, OpenAI).",
+  "CXMT has a president (Cao Kanyu), a general manager (Zhao Lun) and a chairman (Zhu Yiming). The president stands first because his resume says he followed Zhu as chief executive in April 2023; the data vendor read first names the general manager.",
+  "term_end stands only where a page names one (Airbus, ASML, SK Hynix); for the others none was seen, which does not mean there is none.",
+  "Years of birth marked derived come from ages in filings; for Robbins, Jejurikar, Sicilia and Michael the window crosses a new year, so they may be one year off.",
+  "Tesla: whether its chief counts as a founder is disputed (note).",
+  "chief_before is mostly from Wikipedia where no filing was easily had; first days are missing for Wennink, Lee Seok-hee and Zhou Jia; none for firms still led by their first chief.",
+  "announced: looked for in every filing on changes of officers in 2026 for US filers, for the others on their own pages and in the press. An empty field means nothing was found."
+ ]
+}

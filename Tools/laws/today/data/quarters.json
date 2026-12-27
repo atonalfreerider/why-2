@@ -1,0 +1,527 @@
+{
+ "read": "2026-12-27",
+ "unit": "billion dollars",
+ "rows": {
+  "apple": {
+   "end": "2026-09-26",
+   "sales": 478.834,
+   "sales_before": 416.161,
+   "source": "SEC, data.sec.gov company facts, RevenueFromContractWithCustomerExcludingAssessedTax",
+   "kept": 158.063
+  },
+  "alphabet": {
+   "end": "2026-09-30",
+   "sales": 471.098,
+   "sales_before": 385.476,
+   "source": "SEC, data.sec.gov company facts, Revenues",
+   "kept": 156.976
+  },
+  "microsoft": {
+   "end": "2026-09-30",
+   "sales": 346.445,
+   "sales_before": 293.812,
+   "source": "SEC, data.sec.gov company facts, RevenueFromContractWithCustomerExcludingAssessedTax",
+   "kept": 163.191
+  },
+  "nvidia": {
+   "end": "2026-10-25",
+   "sales": 361.808,
+   "sales_before": 187.142,
+   "source": "SEC, data.sec.gov company facts, Revenues",
+   "kept": 239.09
+  },
+  "amazon": {
+   "end": "2026-09-30",
+   "sales": 797.455,
+   "sales_before": 691.33,
+   "source": "SEC, data.sec.gov company facts, RevenueFromContractWithCustomerExcludingAssessedTax",
+   "kept": 104.366
+  },
+  "broadcom": {
+   "end": "2026-11-01",
+   "sales": 106.531,
+   "sales_before": 63.887,
+   "source": "SEC, data.sec.gov company facts, RevenueFromContractWithCustomerExcludingAssessedTax",
+   "kept": 54.742
+  },
+  "meta": {
+   "end": "2026-09-30",
+   "sales": 241.605,
+   "sales_before": 189.458,
+   "source": "SEC, data.sec.gov company facts, RevenueFromContractWithCustomerExcludingAssessedTax",
+   "kept": 79.38
+  },
+  "tesla": {
+   "end": "2026-09-30",
+   "sales": 103.57,
+   "sales_before": 95.633,
+   "source": "SEC, data.sec.gov company facts, Revenues",
+   "kept": 3.466
+  },
+  "berkshire": {
+   "end": "2026-09-30",
+   "sales": 395.362,
+   "sales_before": 372.128,
+   "source": "SEC, data.sec.gov company facts, Revenues",
+   "kept": 77.084
+  },
+  "lilly": {
+   "end": "2026-09-30",
+   "sales": 86.462,
+   "sales_before": 59.42,
+   "source": "SEC, data.sec.gov company facts, Revenues"
+  },
+  "walmart": {
+   "end": "2026-10-31",
+   "sales": 745.179,
+   "sales_before": 703.061,
+   "source": "SEC, data.sec.gov company facts, Revenues",
+   "kept": 33.354
+  },
+  "micron": {
+   "end": "2026-12-03",
+   "sales": 183.158,
+   "sales_before": 42.312,
+   "source": "SEC, data.sec.gov company facts, RevenueFromContractWithCustomerExcludingAssessedTax",
+   "kept": 145.967
+  },
+  "amd": {
+   "end": "2026-09-26",
+   "sales": 45.436,
+   "sales_before": 32.027,
+   "source": "SEC, data.sec.gov company facts, RevenueFromContractWithCustomerExcludingAssessedTax",
+   "kept": 8.05
+  },
+  "jpmorgan": {
+   "end": "2026-09-30",
+   "sales": 203.153,
+   "sales_before": 179.417,
+   "kept": 65.979,
+   "own_money": {
+    "currency": "USD",
+    "sales": 203.153,
+    "sales_before": 179.417,
+    "kept": 65.979
+   },
+   "source": "SEC company facts: RevenuesNetOfInterestExpense and NetIncomeLoss",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000019617.json",
+   "basis": "derived",
+   "note": "Year 2025 + nine months 2026 less nine months 2025. Sales is total net revenue (same year total as firms.json); net income. Changed by the second reader: net income was 65.931, built on 57.0 for 2025, a rounded figure of the proxy statement; the yearly report says 57.048. The bank's own quarters add up to the same: 13.025 + 16.494 + 21.155 + 15.305. The second quarter of 2026 holds a gain of 4.6 billion on Visa shares and 1.0 billion on others, before tax."
+  },
+  "visa": {
+   "end": "2026-09-30",
+   "sales": 45.903,
+   "sales_before": 40.0,
+   "source": "SEC, data.sec.gov company facts, RevenueFromContractWithCustomerExcludingAssessedTax",
+   "kept": 28.11
+  },
+  "jnj": {
+   "end": "2026-09-27",
+   "sales": 99.335,
+   "sales_before": 92.149,
+   "source": "SEC, data.sec.gov company facts, RevenueFromContractWithCustomerExcludingAssessedTax"
+  },
+  "mastercard": {
+   "end": "2026-09-30",
+   "sales": 36.288,
+   "sales_before": 31.474,
+   "source": "SEC, data.sec.gov company facts, Revenues",
+   "kept": 21.266
+  },
+  "cisco": {
+   "end": "2026-10-24",
+   "sales": 66.959,
+   "sales_before": 57.696,
+   "source": "SEC, data.sec.gov company facts, RevenueFromContractWithCustomerExcludingAssessedTax",
+   "kept": 17.603
+  },
+  "abbvie": {
+   "end": "2026-09-30",
+   "sales": 66.014,
+   "sales_before": 59.644,
+   "source": "SEC, data.sec.gov company facts, Revenues",
+   "kept": 21.233
+  },
+  "palantir": {
+   "end": "2026-09-30",
+   "sales": 7.288,
+   "sales_before": 3.896,
+   "source": "SEC, data.sec.gov company facts, RevenueFromContractWithCustomerExcludingAssessedTax",
+   "kept": 3.326
+  },
+  "costco": {
+   "end": "2026-11-22",
+   "sales": 311.614,
+   "sales_before": 280.391,
+   "source": "SEC, data.sec.gov company facts, RevenueFromContractWithCustomerExcludingAssessedTax",
+   "kept": 12.142
+  },
+  "palo-alto-networks": {
+   "end": "2026-10-31",
+   "sales": 12.451,
+   "sales_before": 9.556,
+   "source": "SEC, data.sec.gov company facts, RevenueFromContractWithCustomerExcludingAssessedTax",
+   "kept": 0.482
+  },
+  "pg": {
+   "end": "2026-09-30",
+   "sales": 87.922,
+   "sales_before": 84.933,
+   "source": "SEC, data.sec.gov company facts, Revenues",
+   "kept": 19.829
+  },
+  "coca_cola": {
+   "end": "2026-10-02",
+   "sales": 51.054,
+   "sales_before": 47.663,
+   "source": "SEC, data.sec.gov company facts, Revenues",
+   "kept": 15.337
+  },
+  "chevron": {
+   "end": "2026-09-30",
+   "sales": 233.333,
+   "sales_before": 194.384,
+   "source": "SEC, data.sec.gov company facts, Revenues"
+  },
+  "oracle": {
+   "end": "2026-11-30",
+   "sales": 77.808,
+   "sales_before": 61.016,
+   "kept": 25.756,
+   "own_money": {
+    "currency": "USD",
+    "sales": 77.808,
+    "sales_before": 61.016,
+    "kept": 25.756
+   },
+   "source": "SEC company facts: RevenueFromContractWithCustomerExcludingAssessedTax and OperatingIncomeLoss",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001341439.json",
+   "basis": "derived",
+   "note": "Year to May 2026 + six months to November 2026 less the same six months a year before; holds the quarters of August and November 2026. Second reader: agrees with the firm's release of the second quarter."
+  },
+  "arm": {
+   "end": "2026-09-30",
+   "sales": 5.464,
+   "sales_before": 4.412,
+   "source": "SEC, data.sec.gov company facts, RevenueFromContractWithCustomerExcludingAssessedTax",
+   "kept": 0.915
+  },
+  "intel": {
+   "end": "2026-09-26",
+   "sales": 59.892,
+   "sales_before": 53.439,
+   "source": "SEC, data.sec.gov company facts, RevenueFromContractWithCustomerExcludingAssessedTax",
+   "kept": 1.762
+  },
+  "tsmc": {
+   "end": "2026-09-30",
+   "sales": 156.648,
+   "sales_before": 115.314,
+   "kept": 90.822,
+   "own_money": {
+    "currency": "TWD",
+    "sales": 4944.816,
+    "sales_before": 3631.425,
+    "kept": 2866.917
+   },
+   "fx": {
+    "rate": 31.5665,
+    "rate_before": 31.4917,
+    "how": "mean of the daily H.10 rates of the Federal Reserve over the same four quarters; units per dollar (SAR: the peg of 3.75)"
+   },
+   "source": "stockanalysis (data of S&P Global), quarterly table, for sales; the firm's own quarterly releases (6-K) for operating income",
+   "url": "https://stockanalysis.com/quote/tpe/2330/financials/?p=quarterly",
+   "basis": "derived",
+   "note": "Changed by the second reader: operating income is now the firm's own income from operations, as in firms.json (was 2866.026 by S&P): 564.903 + 658.966 + 766.603 + 876.445 billion Taiwan dollars, Q4 2025 to Q3 2026. Read in https://www.sec.gov/Archives/edgar/data/1046179/000104617926000199/a1q26e_withguidancexfinal.htm and https://www.sec.gov/Archives/edgar/data/1046179/000104617926000726/a3q26e_withguidancexfinal.htm . Their net sales agree with the row; in US dollars the firm itself counts 156.55."
+  },
+  "saudi-aramco": {
+   "end": "2026-09-30",
+   "sales": 515.245,
+   "sales_before": 448.935,
+   "kept": 210.686,
+   "own_money": {
+    "currency": "SAR",
+    "sales": 1932.167,
+    "sales_before": 1683.505,
+    "kept": 790.074
+   },
+   "fx": {
+    "rate": 3.75,
+    "rate_before": 3.75,
+    "how": "mean of the daily H.10 rates of the Federal Reserve over the same four quarters; units per dollar (SAR: the peg of 3.75)"
+   },
+   "source": "stockanalysis (data of S&P Global), quarterly table; operating income worked back to the line Aramco prints",
+   "url": "https://stockanalysis.com/quote/tadawul/2222/financials/?p=quarterly",
+   "basis": "derived",
+   "note": "Changed by the second reader: S&P's operating income (814.565) leaves out write-downs, Aramco's printed line, which firms.json uses, does not. So: 814.565 less write-downs 24.307 and restructuring 0.964, plus 0.780 that S&P books elsewhere at the year's end = 790.074 billion riyals. The same sum gives the printed 706.822 for 2025 and 774.625 for 2024 to the last digit. Not opened: the interim report (PDF). A gain of 25.902 on the sale of a share in the third quarter of 2026 is left out; if Aramco prints it in this line, kept is 217.594. Sales is 'revenue and other income related to sales', as in firms.json; net income of the quarters agrees with Aramco's own table."
+  },
+  "samsung": {
+   "end": "2026-09-30",
+   "sales": 407.752,
+   "sales_before": 223.96,
+   "kept": 188.065,
+   "own_money": {
+    "currency": "KRW",
+    "sales": 594432.061,
+    "sales_before": 315553.869,
+    "kept": 274166.742
+   },
+   "fx": {
+    "rate": 1457.8262,
+    "rate_before": 1408.9725,
+    "how": "mean of the daily H.10 rates of the Federal Reserve over the same four quarters; units per dollar (SAR: the peg of 3.75)"
+   },
+   "source": "stockanalysis (data of S&P Global), quarterly table, same lines as firms.json",
+   "url": "https://stockanalysis.com/quote/krx/005930/financials/?p=quarterly",
+   "basis": "reported",
+   "note": "Second reader: sales and operating profit of all eight quarters agree with Samsung's releases."
+  },
+  "sk-hynix": {
+   "end": "2026-09-30",
+   "sales": 184.753,
+   "sales_before": 59.68,
+   "kept": 137.641,
+   "own_money": {
+    "currency": "KRW",
+    "sales": 269337.169,
+    "sales_before": 84087.057,
+    "kept": 200656.283
+   },
+   "fx": {
+    "rate": 1457.8262,
+    "rate_before": 1408.9725,
+    "how": "mean of the daily H.10 rates of the Federal Reserve over the same four quarters; units per dollar (SAR: the peg of 3.75)"
+   },
+   "source": "stockanalysis (data of S&P Global), quarterly table, same lines as firms.json",
+   "url": "https://stockanalysis.com/quote/krx/000660/financials/?p=quarterly",
+   "basis": "reported",
+   "note": "Second reader: sales and operating profit of all eight quarters agree with SK hynix's releases; the third quarter of 2026 is preliminary, unaudited."
+  },
+  "tencent": {
+   "end": "2026-09-30",
+   "sales": 116.583,
+   "sales_before": 101.191,
+   "kept": 36.899,
+   "own_money": {
+    "currency": "CNY",
+    "sales": 802.95,
+    "sales_before": 729.841,
+    "kept": 254.136
+   },
+   "fx": {
+    "rate": 6.8874,
+    "rate_before": 7.2125,
+    "how": "mean of the daily H.10 rates of the Federal Reserve over the same four quarters; units per dollar (SAR: the peg of 3.75)"
+   },
+   "source": "the firm's quarterly results (IFRS) as listed by East Money, Hong Kong reports",
+   "url": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_HKF10_FN_INCOME_PC&columns=REPORT_DATE,STD_ITEM_NAME,AMOUNT&filter=(SECUCODE%3D%2200700.HK%22)(REPORT_DATE%3E%3D%272024-06-01%27)&pageSize=500&source=F10&client=PC",
+   "basis": "derived",
+   "note": "Changed by the second reader: operating profit is now the line the firm prints, as in firms.json (was 258.202 by S&P): year 2025 241.562 + nine months of 2026 193.798 less nine months of 2025 181.224 billion yuan. Sales unchanged; they agree with https://stockanalysis.com/quote/hkg/0700/financials/?p=quarterly . The third quarter (207.3 and 59.1) agrees with the firm's results call. The releases are PDF and were not opened."
+  },
+  "airbus": {
+   "end": "2026-09-30",
+   "sales": 89.035,
+   "sales_before": 79.834,
+   "kept": 8.443,
+   "own_money": {
+    "currency": "EUR",
+    "sales": 76.629,
+    "sales_before": 72.152,
+    "kept": 7.267
+   },
+   "fx": {
+    "rate": 1.1619,
+    "rate_before": 1.1065,
+    "how": "mean of the daily H.10 rates of the Federal Reserve over the same four quarters; dollars per euro"
+   },
+   "source": "Airbus's releases of results (nine months 2026, year 2025)",
+   "url": "https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-reports-nine-month-9m-2026-results",
+   "basis": "derived",
+   "note": "Changed by the second reader: kept is now EBIT (reported), as in firms.json (was 6.718 by S&P): 6.082 + 4.550 less 3.365 billion euros. Sales 73.420 + 50.645 less 47.436; before 24.716 (Q4 2024) + 47.436. Year 2025: https://www.airbus.com/en/newsroom/press-releases/2026-02-airbus-reports-full-year-fy-2025-results . Quarterly table: https://stockanalysis.com/quote/epa/AIR/financials/?p=quarterly"
+  },
+  "catl": {
+   "end": "2026-09-30",
+   "sales": 84.614,
+   "sales_before": 53.524,
+   "kept": 15.957,
+   "own_money": {
+    "currency": "CNY",
+    "sales": 582.767,
+    "sales_before": 386.04,
+    "kept": 109.899
+   },
+   "fx": {
+    "rate": 6.8874,
+    "rate_before": 7.2125,
+    "how": "mean of the daily H.10 rates of the Federal Reserve over the same four quarters; units per dollar (SAR: the peg of 3.75)"
+   },
+   "source": "the firm's reports as listed by East Money",
+   "url": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/lrbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2026-09-30,2025-12-31,2025-09-30,2024-12-31,2024-09-30&code=SZ300750",
+   "basis": "derived",
+   "note": "Changed by the second reader: kept is now the operating profit the firm prints by Chinese rules, as in firms.json (was 96.177 by S&P): 89.519 + 80.933 less 60.552 billion yuan. Sales 423.702 + 442.137 less 283.072; before 362.013 + 283.072 less 259.045; they agree with https://stockanalysis.com/quote/she/300750/financials/?p=quarterly"
+  },
+  "asml": {
+   "end": "2026-09-27",
+   "sales": 45.865,
+   "sales_before": 35.643,
+   "kept": 17.682,
+   "own_money": {
+    "currency": "EUR",
+    "sales": 39.474,
+    "sales_before": 32.213,
+    "kept": 15.218
+   },
+   "fx": {
+    "rate": 1.1619,
+    "rate_before": 1.1065,
+    "how": "mean of the daily H.10 rates of the Federal Reserve over the same four quarters; dollars per euro"
+   },
+   "source": "stockanalysis (data of S&P Global), quarterly table, same lines as firms.json",
+   "url": "https://stockanalysis.com/quote/ams/ASML/financials/?p=quarterly",
+   "basis": "reported",
+   "note": "Changed by the second reader: the last day is 27 September 2026, not the 30th. All four quarters agree with ASML's statements (US GAAP): sales 9718.1 + 8766.9 + 9326.5 + 11662.0, operating income 3431.1 + 3157.8 + 3456.1 + 5172.8 million euros. Third quarter: https://www.sec.gov/Archives/edgar/data/937966/000162828026065813/financial_statementsxusx.htm"
+  },
+  "icbc": {
+   "end": "2026-09-30",
+   "sales": 124.512,
+   "sales_before": 110.639,
+   "kept": 55.797,
+   "own_money": {
+    "currency": "CNY",
+    "sales": 857.564,
+    "sales_before": 797.987,
+    "kept": 384.294
+   },
+   "fx": {
+    "rate": 6.8874,
+    "rate_before": 7.2125,
+    "how": "mean of the daily H.10 rates of the Federal Reserve over the same four quarters; units per dollar (SAR: the peg of 3.75)"
+   },
+   "source": "the bank's reports (IFRS) as listed by East Money, Hong Kong reports",
+   "url": "https://datacenter.eastmoney.com/securities/api/data/v1/get?reportName=RPT_HKF10_FN_INCOME_PC&columns=REPORT_DATE,STD_ITEM_NAME,AMOUNT&filter=(SECUCODE%3D%2201398.HK%22)(REPORT_DATE%3E%3D%272024-06-01%27)&pageSize=500&source=F10&client=PC",
+   "basis": "derived",
+   "note": "Changed by the second reader, all three numbers, to the lines firms.json uses. Sales is operating income before provisions for bad loans: 801.395 + 667.137 less 610.968; before 786.126 + 610.968 less 599.107 billion yuan (were 699.803 and 675.053, after provisions, by S&P). Kept is net profit of the holders of the parent: 368.562 + 285.640 less 269.908 (was 372.530, S&P's net income to common holders). By Chinese rules sales would be 894.189 after 835.409."
+  },
+  "roche": {
+   "end": "2026-06-30",
+   "sales": 76.811,
+   "sales_before": 71.055,
+   "kept": 22.459,
+   "own_money": {
+    "currency": "CHF",
+    "sales": 60.936,
+    "sales_before": 61.591,
+    "kept": 17.817
+   },
+   "fx": {
+    "rate": 0.7933,
+    "rate_before": 0.8668,
+    "how": "mean of the daily H.10 rates of the Federal Reserve over the same four quarters; units per dollar (SAR: the peg of 3.75)"
+   },
+   "source": "Roche's releases of results, half-years",
+   "url": "https://www.roche.com/media/releases/med-cor-2026-07-23",
+   "basis": "derived",
+   "note": "Changed by the second reader, all three numbers, to the lines firms.json uses: group sales (were 62.959 and 63.488 by S&P, which adds royalties and other revenue) and operating profit by IFRS (was 20.835). Year 2025 + first half of 2026 less first half of 2025: sales 61.516 + 30.364 less 30.944, profit 18.476 + 9.671 less 10.330 billion francs; before 60.495 + 30.944 less 29.848. Also https://www.roche.com/media/releases/med-cor-2026-01-29 and https://www.roche.com/media/releases/med-cor-2025-07-24 . The firm's 'core' profit would be 21.679. Sales of the third quarter are out, but no profit, so they are not used."
+  },
+  "cxmt": {
+   "end": "2026-09-30",
+   "sales": 43.375,
+   "sales_before": 5.552,
+   "kept": 33.376,
+   "own_money": {
+    "currency": "CNY",
+    "sales": 298.74,
+    "sales_before": 40.041,
+    "kept": 229.873
+   },
+   "fx": {
+    "rate": 6.8874,
+    "rate_before": 7.2125,
+    "how": "mean of the daily H.10 rates of the Federal Reserve over the same four quarters; units per dollar (SAR: the peg of 3.75)"
+   },
+   "source": "the firm's reports and prospectus as listed by East Money",
+   "url": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/lrbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2026-09-30,2025-12-31,2025-09-30,2024-12-31,2024-09-30&code=SH688825",
+   "basis": "derived",
+   "note": "Changed by the second reader: kept is now the operating profit the firm prints by Chinese rules, as in firms.json (was 237.351 by S&P): 7.721 + 216.184 plus the loss of 5.969 in nine months of 2025. Sales 61.799 + 269.024 less 32.084; before 24.178 + 32.084 less 16.221 billion yuan; they agree with https://stockanalysis.com/quote/sha/688825/financials/?p=quarterly . Nine months of 2024 also in the prospectus: https://pdf.dfcfw.com/pdf/H2_AN202512301811513791_1.pdf"
+  },
+  "exxon": {
+   "end": "2026-09-30",
+   "sales": 396.627,
+   "sales_before": 333.356,
+   "kept": 55.658,
+   "own_money": {
+    "currency": "USD",
+    "sales": 396.627,
+    "sales_before": 333.356,
+    "kept": 55.658
+   },
+   "source": "SEC company facts, ExxonMobil Holdings Corp (successor, CIK 2115436) and Exxon Mobil Corp 10-K: Revenues and income before taxes",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002115436.json",
+   "basis": "derived",
+   "note": "A new holding company files since July 2026 and has no full year yet, so quarters.py finds no four quarters by itself. Income before taxes, as firms.json. Years 2024 and 2025 from https://data.sec.gov/api/xbrl/companyfacts/CIK0000034088.json . Second reader: agrees with the release of the third quarter (nine months 314.319 after 249.930, income before taxes 47.627 after 33.237). Sales is total revenues and other income, as firms.json; sales and other operating revenue alone would be 388.232."
+  },
+  "spacex": {
+   "end": "2026-09-30",
+   "sales": 32.043,
+   "sales_before": 17.437,
+   "kept": -0.668,
+   "own_money": {
+    "currency": "USD",
+    "sales": 32.043,
+    "sales_before": 17.437,
+    "kept": -0.668
+   },
+   "source": "SEC: 10-Q of September 2026 (company facts) and prospectus years",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001181412.json",
+   "basis": "derived",
+   "note": "Sales and operating income of the last four quarters are exact. SALES BEFORE IS PART ESTIMATE: no quarter of 2024 was found. Second reader: none in the first draft of the prospectus, the letters to shareholders and the quarterly reports; the final prospectus was too large to open a second time. So Q4 2024 is taken as 3.72, the share Q4 had of 2025 (26.6%) times 14.015. Perhaps off by 0.5.",
+   "basis_before": "estimate"
+  },
+  "anthropic": {
+   "end": "2026-09-30",
+   "sales": 35.282,
+   "sales_before": 2.742,
+   "kept": -4.096,
+   "own_money": {
+    "currency": "USD",
+    "sales": 35.282,
+    "sales_before": 2.742,
+    "kept": -4.096
+   },
+   "source": "prospectus (424B4), quarterly statements of operations; Q4 2024 sales from its text",
+   "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+   "basis": "derived",
+   "note": "Sum of seven quarters of the table and the 197 million of Q4 2024 named in the prospectus. Second reader: the quarters agree with stockanalysis, the 197 million with an article that quotes the prospectus; the prospectus itself was too large to open a second time."
+  },
+  "openai": {
+   "end": "2026-09-30",
+   "sales": 27.67,
+   "sales_before": 9.1,
+   "own_money": {
+    "currency": "USD",
+    "sales": 27.67,
+    "sales_before": 9.1
+   },
+   "source": "press: WSJ, The Information, Bloomberg, as told by TechCrunch and TNW",
+   "url": "https://techcrunch.com/2026/11/11/openais-quarterly-revenue-reportedly-crosses-10b-for-the-first-time/",
+   "basis": "reported",
+   "note": "Q1 to Q3 2026 = 5.7 + 6.7 + about 10. Q4 2025 = 13.07 (year) less 4.3 (H1 2025, The Information) less about 3.5 (Q3 2025, ESTIMATE from 'almost threefold'; another account says 3.9). Before = 3.7 (2024) + 4.3 + 3.5 less about 2.4 (nine months 2024, ESTIMATE, nowhere found). No operating income on the same footing, so none. 'Before' is weak. Second reader: in March 2026 the firm itself spoke of about 1 billion a quarter at the end of 2024 (told in https://www.constellationr.com/insights/news/openai-raises-122-billion-touts-2-billion-revenue-month ), so 'before' lies between about 8.7 and 9.5; number kept.",
+   "basis_before": "estimate"
+  },
+  "bytedance": {
+   "end": "2026-06-30",
+   "sales": 228,
+   "sales_before": 174,
+   "own_money": {
+    "currency": "USD",
+    "sales": 228,
+    "sales_before": 174
+   },
+   "source": "press: Wall Street Journal, printed by Mint (2025: 200; H1 2026: 120), The Information (H1 2024 about 73), Bloomberg (2024: 155)",
+   "url": "https://www.livemint.com/global/tiktok-parent-s-revenue-grows-as-ai-spending-pressures-profits-11789549975990.html",
+   "basis": "reported",
+   "note": "Half-years. H1 2025 about 92 is worked back from 'more than 30%'; the quarters told by the press (over 43 and about 48, listed at https://sacra.com/c/bytedance/ ) give 91, and then 229 after 173; numbers kept. Changed by the second reader: year 2025 now has a named source, the Wall Street Journal of 16 September 2026 (200, up 29%); before it was 36Kr, which names none: https://eu.36kr.com/en/p/3986150848494343 . H1 2024: https://www.tubefilter.com/2024/11/05/bytedance-earnings-first-half-2024-tiktok-shop-west/ . Net profit only, so no operating income.",
+   "basis_before": "estimate"
+  }
+ }
+}

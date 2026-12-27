@@ -74,8 +74,8 @@ namespace Why.Laws
             }
             else
             {
-                // a phone: one band for each tier, under each other
-                float top = 212, foot = high - 108, each = (foot - top) / 3;
+                // a phone: one band for each tier, under each other; in a walk under its words and its buttons, down to where the tabs would be
+                float top = walked ? 288 : 212, foot = high - (walked ? 64 : 108), each = (foot - top) / 3;
                 pitch = (wide - 90) / 16f;
                 for (int t = 0; t < 3; t++)
                 {

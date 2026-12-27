@@ -295,6 +295,15 @@ namespace Why.Frontier
             bool year = NextState.Yearly;
             if (NextState.Picture == was) return;
             now.picture = NextState.Picture;
+            // on the way from the tree, or from somebody, another picture was asked for: the plates have no river to lie down in
+            if (NextState.Away && (now.kind == Kind.FromTree || now.kind == Kind.FromPerson))
+            {
+                now.End();
+                now.came = false;
+                GraphRoot.Instance.Rig.FlyTo(NextPictures.Now.Pose(), 1.9f);
+                return;
+            }
+
             // plates fly only between the river and the next year: the other pictures come and go by themselves
             if (was != NextPicture.River && was != NextPicture.Year || NextState.Away && !year)
             {

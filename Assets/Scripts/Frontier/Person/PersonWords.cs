@@ -1154,6 +1154,15 @@ namespace Why.Frontier
             }
 
             Vector3 stands = over;
+            // on a tall screen both stand near the middle: the one at the right makes room for the other, or one of the two is not written
+            if (tall && there && ring <= 0)
+            {
+                float wide = Broad(ahead ? twoMay[1 - i] : twoText[1 - i], 18 * larger);
+                Vector2 mine = PersonRoot.Seen(over), theirs = PersonRoot.Seen(PersonRoot.Within(other.Body.Top + new Vector3(0, 0.12f, 0), wide, 0.5f));
+                float least = theirs.x + (broad + wide) / 2 + 12;
+                if (mine.x > theirs.x && mine.x < least) stands = PersonRoot.Spot(Mathf.Min(least, PersonRoot.Width - broad / 2 - 12), mine.y);
+            }
+
             Vector2 off = new Vector2(0, up);
             float under = 0;
             bool right = false;

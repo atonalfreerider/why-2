@@ -146,7 +146,7 @@ Nothing switches off on the way down; the light you fly to splits into the light
 
 ### One person
 
-At the bottom of the zoom stands one figure in a pool of light (`FrontierPersonLayer`). One river runs low from their feet to a wall
+At the bottom of the zoom stands one head in a pool of light (`FrontierPersonLayer`). One river runs low from their feet to a wall
 of five courses, what they fear; the other climbs to five blossoms, what they want; both are as wide as the dollars a day
 that go there, and coloured by what the money buys. What stays goes into the ground as gold roots, and where nothing stays it says so. Around them their people light up,
 nearest first, with one outline round the kin (`FrontierTribe`). Beads of help go over and come back; whoever stops giving goes dark;

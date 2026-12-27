@@ -108,7 +108,7 @@ Shader "Why/ChFolk"
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
                 float r = dot(i.at.xy, i.at.xy) * 10.24, person = i.at.z;
                 float far = exp(-1.6 * r) + 0.10 * _ChFolk.y * exp(-0.35 * r);
-                float cover = 0, body = 0;
+                float cover = 0, body = 0, within = 0;
                 if (person > 0)
                 {
                     // a head, the mind in it, one looking this way and one that; its neck is lost among the leaves; lit from above
@@ -122,10 +122,13 @@ Shader "Why/ChFolk"
                     float mind = head * (1 - smoothstep(-edge, edge, WhyHeadMind(h) * high));
                     cover = head * lerp(0.12, 1, among);
                     // a narrow light goes round the rest
-                    body = cover * (lerp(0.30, 0.85, saturate(h.y)) + 0.45 * mind) + 0.07 * exp(-11 * away) * among;
+                    body = cover * lerp(0.30, 0.85, saturate(h.y)) + 0.07 * exp(-11 * away) * among;
+                    within = mind * among;
                 }
 
                 float3 c = i.colour.rgb * lerp(far, body, person);
+                // the mind is blue in everyone
+                c = lerp(c, float3(0.22, 0.52, 1.0) * max(i.colour.r, max(i.colour.g, i.colour.b)) * 1.25, within * person);
                 float shade = person * cover * 0.92 * i.firm;
                 clip(max(c.r, max(c.g, c.b)) + shade - 0.003);
                 clip(_ChFirm > 0.5 ? shade - 0.5 : 0.5 - shade);

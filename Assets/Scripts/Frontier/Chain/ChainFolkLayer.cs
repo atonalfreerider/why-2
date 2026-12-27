@@ -126,7 +126,7 @@ namespace Why.Frontier
         }
 
         /// <summary>
-        /// What one leaf stands for, and one figure where one sees them. Where few leaves are drawn one is several billion, and the line says
+        /// What one leaf stands for, and one head where one sees them. Where few leaves are drawn one is several billion, and the line says
         /// so; in a past year it is as much of that year's money.
         /// </summary>
         string Said()
@@ -138,7 +138,7 @@ namespace Why.Frontier
                 saidOf = net.Now;
                 string worth = net.Today ? $"One leaf is ${few} billion" : $"One leaf is ${ChainWords.Count(few * 1e9 * net.Moments[net.Now].gdp / net.Moments[net.Moments.Count - 1].gdp)}";
                 several = worth + (net.Today ? " that stays there in a year" : " that stayed there in the year");
-                both = worth + " a year, one figure 1 million people at work";
+                both = worth + " a year, one head 1 million people at work";
             }
 
             return figures ? both : several;

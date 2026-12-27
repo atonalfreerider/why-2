@@ -59,6 +59,9 @@ namespace Why.Personal
         ActorPredictor.Priors actorPriors;
         GameObject content;
         bool shown;
+        float seen;
+        readonly List<(Material Material, float Full)> fading = new List<(Material, float)>();
+        readonly List<float> labelAlpha = new List<float>();
 
         public override void Prepare(GraphContext ctx)
         {
@@ -78,17 +81,38 @@ namespace Why.Personal
         public override void OnFocus(ViewPreset preset)
         {
             shown = PersonalPresets.PictureOf(preset) == LifePicture.Before;
-            if (content != null) content.SetActive(shown);
+            if (shown && content != null) content.SetActive(true);
         }
 
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
-            if (!shown || rig == null || rig.Cam == null) return;
+            // it comes and goes while the camera is on its way, not from one frame to the next
+            float to = Mathf.MoveTowards(seen, shown ? 1 : 0, GraphTime.Delta / (shown ? 1.8f : 0.8f));
+            if (to != seen)
+            {
+                seen = to;
+                Fade();
+            }
+
+            if (content == null || !content.activeSelf || rig == null || rig.Cam == null) return;
             Quaternion rot = rig.Cam.transform.rotation;
             for (int i = 0; i < worldLabels.Count; i++)
             {
                 TextMeshPro t = worldLabels[i];
                 if (t != null) t.transform.rotation = rot;
+            }
+        }
+
+        /// <summary>As much of the drawing as <see cref="seen"/> says; none of it, and nothing drawn, while the other pictures are open.</summary>
+        void Fade()
+        {
+            if (content == null) return;
+            content.SetActive(seen > 0 || shown);
+            float e = seen * seen;
+            foreach ((Material material, float full) in fading) GraphMaterials.SetAlpha(material, full * e);
+            for (int i = 0; i < worldLabels.Count && i < labelAlpha.Count; i++)
+            {
+                if (worldLabels[i] != null) worldLabels[i].alpha = labelAlpha[i] * e;
             }
         }
 
@@ -126,7 +150,16 @@ namespace Why.Personal
             AddSurfaces("PersonalSurfaces", surfaces, 3100);
             AddPackets("PersonalPackets", packets, 3220);
 
-            content.SetActive(shown);
+            fading.Clear();
+            labelAlpha.Clear();
+            foreach (Renderer r in content.GetComponentsInChildren<Renderer>(true))
+            {
+                Material m = r.sharedMaterial;
+                if (m != null && m.HasProperty("_Alpha") && !fading.Exists(f => f.Material == m)) fading.Add((m, m.GetFloat("_Alpha")));
+            }
+
+            foreach (TextMeshPro t in worldLabels) labelAlpha.Add(t.alpha);
+            Fade();
             Debug.Log($"[Why] PersonalCausalityLayer built: {(p.IsSample ? p.Identity.DisplayName : "an own file")} (sample={p.IsSample}, chapters={p.Timeline.Count}, rivers={p.Rivers.Count}, bridges={p.Fame.CloudBridges.Count})");
         }
 

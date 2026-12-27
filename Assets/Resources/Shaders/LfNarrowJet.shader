@@ -61,7 +61,8 @@ Shader "Why/LfNarrowJet"
                 }
 
                 float v = 1.0 - u, way = sin(a) < 0 ? -1.0 : 1.0;
-                float3 b0 = LfPolar(_NwRing.w, a, -7.8), b1 = LfPolar(7.0, a, -6.0), b2 = LfPolar(10.0, a - way * 0.9, 0.0), b3 = LfPolar(33.0, a - way * 1.15, 1.0);
+                // theirs turns close inside the ring and goes out over it again, to somebody else
+                float3 b0 = LfPolar(_NwRing.w, a, -7.8), b1 = LfPolar(10.5, a, -5.5), b2 = LfPolar(15.0, a - way * 0.8, 0.0), b3 = LfPolar(35.0, a - way * 1.1, 2.0);
                 return v * v * v * b0 + 3.0 * v * v * u * b1 + 3.0 * v * u * u * b2 + u * u * u * b3;
             }
 
@@ -76,7 +77,7 @@ Shader "Why/LfNarrowJet"
                 bool reach = place.w > 0.5;
                 float narrow = now.y, open = place.z;
                 // a stream that stands wide open is no jet
-                float runs = smoothstep(0.04, 0.30, narrow);
+                float runs = smoothstep(0.04, 0.30, narrow) * smoothstep(0.55, 1.0, _NwThere);
                 if (runs <= 0.0) return o;
                 float s = frac(now.w + (v.about.y + 0.35 * v.about.w) / v.about.z);
                 float3 at = Path(s, place.x, reach), ahead = Path(min(s + 0.012, 1.0), place.x, reach) - Path(max(s - 0.012, 0.0), place.x, reach);
@@ -110,7 +111,8 @@ Shader "Why/LfNarrowJet"
                 float edge = WhyFacetEdge(i.bary, float3(1, 1, 1), 1.0, 0);
                 float bright = lerp(0.30, 1.0, smoothstep(0.1, 0.85, i.face.y));
                 float3 c = i.face.z > 0.5 ? LF_PALE * (0.34 + 0.75 * tone + 0.35 * edge) * bright * 1.25
-                    : LF_STEEL * (0.34 + 0.65 * tone + 0.3 * edge) * bright;
+                    // brighter once it has turned: what goes to somebody else is to be seen
+                    : LF_STEEL * (0.34 + 0.65 * tone + 0.3 * edge) * bright * (1.0 + 1.3 * smoothstep(0.55, 0.72, i.face.w));
                 return half4(c * i.face.x, 1);
             }
             ENDHLSL

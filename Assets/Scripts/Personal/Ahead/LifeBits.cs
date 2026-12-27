@@ -5,7 +5,7 @@ using Why.UI;
 
 namespace Why.Personal
 {
-    /// <summary>A picture with a card of its own: Escape closes it first.</summary>
+    /// <summary>A picture with cards of its own: Escape closes the open one first, and the arrow keys go from one thing to the next.</summary>
     public interface ILifeCard
     {
         /// <summary>Closes it; false where none was open.</summary>
@@ -13,6 +13,12 @@ namespace Why.Personal
 
         /// <summary>Opens the card of what is chosen, for a picture list.</summary>
         void OpenCard();
+
+        /// <summary>
+        /// An arrow key: to the next thing of the picture (a way, a narrow place, a chapter). 1 is up: the way above, the place to the left,
+        /// the later chapter; -1 is down.
+        /// </summary>
+        void Step(int up);
     }
 
     /// <summary>A picture whose own axis the line of time lies under: it says where on the screen (pixels) a date stands.</summary>
@@ -147,6 +153,12 @@ namespace Why.Personal
     {
         /// <summary>Grey that can still be read on black, a little blue as the frames are.</summary>
         public static readonly Color Steel = new Color(0.60f, 0.66f, 0.76f);
+
+        /// <summary>
+        /// What every small word of these pictures is set larger by on a screen under about 900 pixels high, where a letter of 14 would
+        /// else be under 10 pixels tall: nothing at 1080 and above, and on an upright screen.
+        /// </summary>
+        public static float Extra => Mathf.Max(0, Mathf.Ceil(12 / Mathf.Max(0.01f, UiFactory.CanvasScale)) - 14);
 
         public static MeshRenderer Stand(Transform parent, string name, Mesh mesh, Material material)
         {

@@ -45,10 +45,24 @@ namespace Why.Personal
             held = Count - reach;
             float step = 2 * Mathf.PI / Mathf.Max(Count, 4);
             Half = step / 2;
+            // those in front, seen nearly end on, get a little more air between them, taken from those behind; most between the two in the
+            // middle, whose blades else read as one shield
+            float spare = held > 0 && reach > 1 ? Mathf.Min(0.09f * step * reach, 0.06f * step * held) : 0;
+            float middle = reach % 2 == 0 ? spare * 0.45f : 0, each = reach > 1 ? (spare - middle) / (reach - 1) : 0;
+            float back = held > 0 ? (2 * Mathf.PI - reach * step - spare) / held : step;
+            if (spare <= 0) back = step;
             int r = 0, h = 0;
             for (int i = 0; i < Count; i++)
             {
-                At[i] = Reach[i] ? (r++ - (reach - 1) / 2f) * step : Mathf.PI - (h++ - (held - 1) / 2f) * step;
+                if (!Reach[i])
+                {
+                    At[i] = Mathf.PI - (h++ - (held - 1) / 2f) * back;
+                    continue;
+                }
+
+                float from = r - (reach - 1) / 2f;
+                At[i] = from * (step + each) + (from < 0 ? -0.5f : 0.5f) * middle;
+                r++;
             }
         }
 
@@ -117,7 +131,7 @@ namespace Why.Personal
 
             // theirs bends away outside the head and goes back out over the ring
             float u = (s - 0.42f) / 0.58f, v = 1 - u, way = Mathf.Sin(a) < 0 ? -1 : 1;
-            Vector3 b0 = Polar(Inner, a, -7.8f), b1 = Polar(7, a, -6), b2 = Polar(10, a - way * 0.9f, 0), b3 = Polar(33, a - way * 1.15f, 1);
+            Vector3 b0 = Polar(Inner, a, -7.8f), b1 = Polar(10.5f, a, -5.5f), b2 = Polar(15, a - way * 0.8f, 0), b3 = Polar(35, a - way * 1.1f, 2);
             return v * v * v * b0 + 3 * v * v * u * b1 + 3 * v * u * u * b2 + u * u * u * b3;
         }
 

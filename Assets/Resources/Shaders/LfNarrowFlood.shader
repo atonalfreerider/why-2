@@ -83,6 +83,9 @@ Shader "Why/LfNarrowFlood"
                     }
                 }
 
+                // it rushes in as the picture comes
+                radius += (1.0 - _NwThere) * 16.0;
+
                 // it turns aside at the blades: within their walls inside the ring, and against them before it
                 float t = saturate((_NwRing.z - radius) / (_NwRing.z - _NwRing.w));
                 // (the face that looks into the throat stands a little before the wall: a shard keeps its own breadth from it)
@@ -99,6 +102,7 @@ Shader "Why/LfNarrowFlood"
 
                 float there = smoothstep(0.0, 0.09, age) * (leaks ? smoothstep(8.0, 14.0, radius) : 1.0 - smoothstep(0.90, 1.0, age));
                 if (place.w < 0.5 && radius < 16.0) there *= smoothstep(11.0, 16.0, radius);
+                there *= smoothstep(0.0, 0.6, _NwThere);
                 float size = (0.30 + 0.56 * v.luck.w * v.luck.w) * there;
 
                 // it points the way it goes, and tumbles a little

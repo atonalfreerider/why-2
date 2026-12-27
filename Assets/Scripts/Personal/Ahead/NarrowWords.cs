@@ -26,12 +26,14 @@ namespace Why.Personal
             public bool On;
         }
 
-        const float NameSize = 17, WordSize = 14;
+        static float NameSize => 17 + LifeBits.Extra;
+        static float WordSize => 14 + LifeBits.Extra;
 
         readonly NarrowShape shape;
         readonly AheadBook.Place[] places;
         readonly Vector3 neck;
         readonly Canvas canvas;
+        readonly CanvasGroup seen;
         readonly RectTransform page;
         readonly Name[] names, who;
         readonly TextMeshProUGUI held;
@@ -46,7 +48,7 @@ namespace Why.Personal
         readonly List<Rect> wallBoxes = new List<Rect>(64), taken = new List<Rect>(24);
         Rect headBox;
 
-        int version = -1, told = -1, tipFor = -1;
+        int version = -1, told = -1, tipFor = -1, frameLaid = -1;
         Vector2 size;
         float still;
         readonly Vector2[] offset = new Vector2[32];
@@ -59,6 +61,7 @@ namespace Why.Personal
             this.places = places;
             this.neck = neck;
             canvas = UiFactory.CreateCanvas("NarrowWords", 44, parent);
+            seen = canvas.gameObject.AddComponent<CanvasGroup>();
             page = UiFactory.Rect(canvas.transform, "Page").Fill();
             int n = shape.Count;
             names = new Name[n];
@@ -74,14 +77,14 @@ namespace Why.Personal
                 names[i].Text.text = places[i].name;
                 names[i].Word.text = places[i].word;
                 if (places[i].tie < 0.6f || string.IsNullOrEmpty(places[i].who)) continue;
-                who[i] = Make("Who " + i, 14, Color.Lerp(Pale, Color.white, 0.35f));
+                who[i] = Make("Who " + i, WordSize, Color.Lerp(Pale, Color.white, 0.35f));
                 who[i].Text.text = places[i].who;
                 who[i].Word.text = "";
             }
 
             held = FrontierUi.Bare(HudKit.Line(page, "Held", "held by others", WordSize, Color.Lerp(FrontierUi.Quiet, new Color(0.45f, 0.58f, 0.8f), 0.5f),
                 FontStyles.Normal, TextAlignmentOptions.Center));
-            tip = Make("Pointer", 16, FrontierUi.Bright);
+            tip = Make("Pointer", 16 + LifeBits.Extra, FrontierUi.Bright);
             tipShade = FrontierUi.Patch(tip.Rect);
             tipShade.transform.SetAsFirstSibling();
             tip.Rect.gameObject.SetActive(false);
@@ -107,8 +110,28 @@ namespace Why.Personal
                 // the words show with their first places, never a frame before
                 canvas.enabled = false;
                 version = -1;
+                seen.alpha = 0;
                 if (!value) card.Drop();
             }
+        }
+
+        /// <summary>How much of the words is seen, 0 to 1.</summary>
+        public float Seen => seen.alpha;
+
+        /// <summary>They have their places for the camera as it rests.</summary>
+        public bool Settled => still >= 0.12f;
+
+        public void See(float dt, bool on)
+        {
+            float to = Mathf.MoveTowards(seen.alpha, on ? 1 : 0, dt * (on ? 4 : 8));
+            if (to != seen.alpha) seen.alpha = to;
+        }
+
+        /// <summary>Its picture was left: words and card fade where they stand.</summary>
+        public void Linger(float dt)
+        {
+            card.Tick(dt, size);
+            See(dt, false);
         }
 
         public void Show(int place)
@@ -119,9 +142,6 @@ namespace Why.Personal
         }
 
         public void Unfold(bool on) => card.Unfold(on);
-
-        /// <summary>For a list of pictures: the canvas of these words, so that all others can be taken away.</summary>
-        public Canvas Canvas => canvas;
 
         /// <summary>The place whose name, throat, jet, root or blades lie under this point of the screen, or -1.</summary>
         public int Under(Camera cam, Vector2 screen)
@@ -178,6 +198,12 @@ namespace Why.Personal
             float scale = Mathf.Max(canvas.scaleFactor, 1e-4f);
             Vector2 now = new Vector2(Screen.width, Screen.height) / scale;
             card.Tick(dt, now);
+            if (frameLaid != LifeFrame.Laid)
+            {
+                frameLaid = LifeFrame.Laid;
+                version = -1;
+            }
+
             // while the camera moves every word goes along with its thing; when it rests each finds its place anew
             if (rig.Version != version || now != size)
             {
@@ -277,6 +303,8 @@ namespace Why.Personal
                 }
 
                 if (best > 0) text = text.Substring(0, best) + "\n" + text.Substring(best + 1);
+                // a very long one on as many lines as it needs
+                if (n.Text.GetPreferredValues(text).x > room) text = Filled(n.Text, text.Replace('\n', ' '), room);
             }
 
             if (n.Text.text != text) n.Text.text = text;
@@ -284,6 +312,23 @@ namespace Why.Personal
             n.At = new Rect(0, 0, Mathf.Ceil(Mathf.Max(a.x, b.x)) + 2, Mathf.Ceil(a.y + b.y));
             HudKit.PlaceTopLeft(n.Text.rectTransform, 0, 0, new Vector2(n.At.width, a.y));
             HudKit.PlaceTopLeft(n.Word.rectTransform, 0, a.y - 1, new Vector2(n.At.width, b.y));
+        }
+
+        static string Filled(TextMeshProUGUI measure, string text, float room)
+        {
+            string done = "", line = "";
+            foreach (string one in text.Split(' '))
+            {
+                string longer = line.Length == 0 ? one : line + " " + one;
+                if (line.Length > 0 && measure.GetPreferredValues(longer).x > room)
+                {
+                    done += line + "\n";
+                    line = one;
+                }
+                else line = longer;
+            }
+
+            return done + line;
         }
 
         static void Align(Name n, float share)
@@ -433,10 +478,8 @@ namespace Why.Personal
             headBox = HeadBox(cam, scale);
             taken.Clear();
             taken.Add(headBox);
-            // the heading at the top left, the line of time and the four words at the foot, the card at the right
-            float foot = tall ? 150 : 140;
-            taken.Add(new Rect(0, size.y - (tall ? 190 : 160), tall ? size.x : 760, 200));
-            taken.Add(new Rect(0, 0, size.x, foot));
+            // the frame's heading, line of time and words, and the card
+            taken.AddRange(LifeFrame.Taken);
             if (card.Shows) taken.Add(card.Covers(size));
 
             LayHeld(cam, scale);
@@ -483,8 +526,14 @@ namespace Why.Personal
         /// </summary>
         void LayUnder()
         {
-            float low = float.PositiveInfinity;
+            float low = float.PositiveInfinity, floor = 6;
             foreach (Rect b in wallBoxes) low = Mathf.Min(low, b.yMin);
+            // never under the line of time (the frame's foot reaches from one side to the other)
+            foreach (Rect b in LifeFrame.Taken)
+            {
+                if (b.yMin <= 0 && b.xMin <= 0) floor = Mathf.Max(floor, b.yMax + 4);
+            }
+
             int left = 0, right = 0;
             for (int pass = 0; pass < 2; pass++)
             {
@@ -515,10 +564,11 @@ namespace Why.Personal
                     Name n = names[i];
                     Measure(n, size.x / 2 - 24);
                     Vector2 at = new Vector2(size.x * (side < 0 ? 0.27f : 0.73f) - n.At.width / 2, low - below - n.At.height);
-                    at.x = Mathf.Clamp(at.x, 8, size.x - n.At.width - 8);
-                    below += n.At.height + 16;
+                    // each column keeps to its own half; a name for which there is no room is told by its card
+                    at.x = side < 0 ? Mathf.Clamp(at.x, 8, size.x / 2 - 8 - n.At.width) : Mathf.Clamp(at.x, size.x / 2 + 8, size.x - n.At.width - 8);
                     Align(n, 0.5f);
-                    if (card.Shows || at.y < 6)
+                    if (!card.Shows && at.y >= floor) below += n.At.height + (shape.Count > 10 ? 8 : 16);
+                    if (card.Shows || at.y < floor)
                     {
                         n.On = false;
                         n.Rect.gameObject.SetActive(false);
@@ -531,7 +581,7 @@ namespace Why.Personal
         void LayName(Camera cam, float scale, int i)
         {
             Name n = names[i];
-            Measure(n, 250);
+            Measure(n, 250 + 12 * LifeBits.Extra);
             float a = shape.At[i], side = Mathf.Sin(a) < -0.02f ? -1 : Mathf.Sin(a) > 0.02f ? 1 : 0;
             Vector2 foot = Project(cam, scale, NarrowShape.Polar(NarrowShape.Outer + 1.5f, a, LifeDesk.Ground));
             float w = n.At.width, h = n.At.height;
@@ -590,7 +640,7 @@ namespace Why.Personal
         void LayWho(Camera cam, float scale, int i)
         {
             Name n = who[i];
-            Measure(n, 120);
+            Measure(n, 120 + 10 * LifeBits.Extra);
             float thick = NarrowMesh.Thick(places[i].tie), w = n.At.width, h = n.At.height;
             // beside its own root, to the outside of it before the inside, and never nearer to another root: two of them must not be read for one
             int first = Mathf.Sin(shape.At[i]) < 0 ? -1 : 1;

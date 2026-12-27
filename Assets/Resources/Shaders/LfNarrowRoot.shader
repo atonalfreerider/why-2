@@ -50,7 +50,8 @@ Shader "Why/LfNarrowRoot"
                 UNITY_SETUP_INSTANCE_ID(v);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
                 o.at = TransformObjectToWorld(v.pos);
-                o.positionCS = TransformWorldToHClip(o.at);
+                // they grow out from the neck
+                o.positionCS = v.about.y <= _NwThere * _NwThere * 30.0 - 0.5 ? TransformWorldToHClip(o.at) : float4(0, 0, -10, 1);
                 o.bary = v.bary;
                 o.turns = v.turns;
                 o.face = v.about.xyz;

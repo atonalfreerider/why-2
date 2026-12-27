@@ -77,7 +77,7 @@ namespace Why.Personal
         public static ILifeView Now => views[(int)Picture];
 
         /// <summary>Opens a picture: the app goes to its view (<see cref="GraphRoot.Focus(string, float)"/>), as with its key.</summary>
-        public static void Open(LifePicture which, float seconds = 1.8f)
+        public static void Open(LifePicture which, float seconds = 2.2f)
         {
             if (GraphRoot.Instance != null) GraphRoot.Instance.Focus(PersonalPresets.IdOf(which), seconds);
         }

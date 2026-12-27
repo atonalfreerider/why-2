@@ -36,11 +36,13 @@ namespace Why.Personal
         bool expanded = true;
 
         Canvas canvas;
+        CanvasGroup group;
 
         public override void Init(GraphRoot graphRoot)
         {
             root = graphRoot;
             canvas = UiFactory.CreateCanvas("PersonalPanel", SortingOrder, transform);
+            group = canvas.gameObject.AddComponent<CanvasGroup>();
 
             chip = (RectTransform)UiFactory.Button(canvas.transform, "OpenPersonal", "Your life ◄ (P)", 12, () => SetExpanded(true)).transform;
             chip.anchorMin = chip.anchorMax = chip.pivot = new Vector2(1, 1);
@@ -104,8 +106,28 @@ namespace Why.Personal
             if (!root || !root.IsLoaded) return;
             // the drawer belongs to the earlier drawing: the new pictures show nothing of it
             bool here = LifeDesk.Picture == LifePicture.Before;
-            if (canvas.gameObject.activeSelf != here) canvas.gameObject.SetActive(here);
-            if (!here) return;
+            if (here && !canvas.gameObject.activeSelf)
+            {
+                canvas.gameObject.SetActive(true);
+                group.alpha = 0;
+                // on an upright screen the drawer would lie over the whole drawing and its heading: it waits as a button
+                if (ScreenLayout.IsPortrait)
+                {
+                    SetExpanded(false);
+                    chip.anchoredPosition = new Vector2(-18, -140);
+                }
+                else chip.anchoredPosition = new Vector2(-18, -72);
+            }
+
+            if (!canvas.gameObject.activeSelf) return;
+            float see = Mathf.MoveTowards(group.alpha, here ? 1 : 0, GraphTime.Delta * (here ? 1.5f : 4));
+            if (see != group.alpha) group.alpha = see;
+            group.blocksRaycasts = here;
+            if (!here)
+            {
+                if (see <= 0) canvas.gameObject.SetActive(false);
+                return;
+            }
             Keyboard kb = Keyboard.current;
             if (kb != null && !HudKit.TypingInField() && kb.pKey.wasPressedThisFrame)
                 SetExpanded(!expanded);

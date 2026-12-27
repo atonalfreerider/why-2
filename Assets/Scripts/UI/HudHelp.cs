@@ -199,8 +199,8 @@ namespace Why.UI
                 Section("The pictures of your life", new[]
                 {
                     Row("1 – 4", "ways ahead, narrow places, how you came here, the earlier drawing (the words at the foot)"),
-                    Row("Click", "a way, its name or a plate: it comes forward and its card says what it is; Esc closes the card"),
-                    Row("↑ ↓   ← →", "another way; an earlier or later date (or drag the line of time), let go by clicking the light"),
+                    Row("Click", "a way, a narrow place or a chapter, or its name: its card says what it is; click it again or press Esc to close"),
+                    Row("↑ ↓   ← →", "the next way, place or chapter; earlier or later in time (or drag the line of time)"),
                     Row("Drag, wheel", "turn about the head, come closer; H closes this"),
                 }),
             };

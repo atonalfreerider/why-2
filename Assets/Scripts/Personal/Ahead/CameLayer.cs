@@ -87,9 +87,9 @@ namespace Why.Personal
         {
             open = false;
             picked = hover = -1;
-            if (!built) return;
-            card.Drop();
-            canvas.gameObject.SetActive(false);
+            dirty = true;
+            // the words and an open card fade where they stand (Tick)
+            if (built) card.Hide();
         }
 
         public bool CloseCard()
@@ -104,6 +104,12 @@ namespace Why.Personal
         public void OpenCard()
         {
             if (built && chapters.Count > 0) Pick(picked < 0 ? chapters.Count - 1 : picked);
+        }
+
+        /// <summary>1 the later chapter, -1 the earlier; with none chosen yet the latest.</summary>
+        public void Step(int up)
+        {
+            if (built && chapters.Count > 0) Pick(picked < 0 ? chapters.Count - 1 : Mathf.Clamp(picked + up, 0, chapters.Count - 1));
         }
 
         public override void Prepare(GraphContext ctx)
@@ -200,12 +206,19 @@ namespace Why.Personal
             LifePicture picture = LifeDesk.Picture;
             bool here = Ready && (picture == LifePicture.Came || picture == LifePicture.Ways);
             float dt = GraphTime.Delta;
+            if (built && !open && canvas.gameObject.activeSelf)
+            {
+                card.Tick(dt);
+                arrived.alpha = Mathf.MoveTowards(arrived.alpha, 0, dt * 4);
+                if (arrived.alpha <= 0) canvas.gameObject.SetActive(false);
+            }
+
             if (!here)
             {
                 if (!built || !drawn.enabled) return;
-                // the road behind draws back into the nape; over the earlier drawing nothing of it is left at all
+                // the road behind draws back into the nape
                 there = Mathf.MoveTowards(there, 0, dt / 0.6f);
-                if (there > 0 && picture != LifePicture.Before) Lay(dt);
+                if (there > 0) Lay(dt);
                 else
                 {
                     there = 0;
@@ -229,14 +242,13 @@ namespace Why.Personal
             came = Mathf.MoveTowards(came, open ? 1 : 0, dt / 1.2f);
             if (open) Input(rig);
             Lay(dt);
-            bool words = open;
-            if (canvas.gameObject.activeSelf != words)
+            if (!open) return;
+            if (!canvas.gameObject.activeSelf)
             {
-                canvas.gameObject.SetActive(words);
+                canvas.gameObject.SetActive(true);
                 dirty = true;
             }
 
-            if (!words) return;
             card.Tick(dt);
             // the titles come when the road lies still
             float seen = Mathf.MoveTowards(arrived.alpha, rig.Flying || came < 0.98f ? 0 : 1, dt * 5);
@@ -303,7 +315,8 @@ namespace Why.Personal
                 c.Title.text = c.Of.Title;
                 bool marked = i == hover || i == picked;
                 c.Title.color = marked ? Color.white : FrontierUi.Plain;
-                c.Title.fontSize = upright ? 15 : marked ? 17 : 16;
+                c.Title.fontSize = (upright ? 15 : marked ? 17 : 16) + LifeBits.Extra;
+                c.Years.fontSize = FrontierUi.Small + LifeBits.Extra;
                 c.Years.color = marked ? FrontierUi.Plain : LifeBits.Steel;
             }
 
@@ -375,9 +388,12 @@ namespace Why.Personal
             foreach (Chapter c in chapters) left = Mathf.Max(left, LifeBits.OnCanvas(cam, canvas, c.DownB + new Vector3(1.5f, 0, 0)).x);
             left += 16;
             float wide = size.x - left - HudKit.PortraitMargin;
-            float high = Mathf.Min(58, (LifeBits.OnCanvas(cam, canvas, chapters[chapters.Count - 1].DownB).y - 110) / chapters.Count);
+            // the list begins under the head, where its neck ends
+            float ceiling = LifeBits.OnCanvas(cam, canvas, chapters[chapters.Count - 1].DownB).y;
+            Head head = LifeDesk.Head;
+            if (head?.Shape?.Mesh != null) ceiling = LifeBits.OnCanvas(cam, canvas, head.Root.TransformPoint(0, head.Shape.Mesh.bounds.min.y, 0)).y - 8;
+            float high = Mathf.Min(58, (ceiling - 110) / chapters.Count);
             bool two = high >= 52;
-            float ceiling = size.y;
             for (int i = chapters.Count - 1; i >= 0; i--)
             {
                 Chapter c = chapters[i];
@@ -459,14 +475,14 @@ namespace Why.Personal
             PersonalProfile.LifeChapter c = chapters[i].Of;
             // a list asks for it in the same frame in which the picture opens
             canvas.gameObject.SetActive(true);
+            float extra = LifeBits.Extra;
             card.Clear();
-            card.Add(c.Title, 19, Color.white, 0);
-            card.Add(string.IsNullOrEmpty(c.Location) ? Span(c) : Span(c) + " · " + c.Location, FrontierUi.Small, LifeBits.Steel, 6);
-            card.Add(c.Summary, 15, FrontierUi.Plain, 10);
-            if (c.CausalEffects.Count > 0) card.Add("What it brought", FrontierUi.Small, LifeBits.Steel, 14);
-            for (int k = 0; k < c.CausalEffects.Count && k < 4; k++) card.Add(c.CausalEffects[k], 15, FrontierUi.Plain, k == 0 ? 4 : 6);
-            if (upright) card.Show(new Vector2(0.5f, 0), new Vector2(0, LifeFrame.SheetFoot), UiFactory.CanvasSize.x - 2 * HudKit.PortraitMargin);
-            else card.Show(new Vector2(0, 1), new Vector2(HudKit.Margin, -156), 380);
+            card.Add(c.Title, LifeCard.TitleSize, Color.white, 0);
+            card.Add(string.IsNullOrEmpty(c.Location) ? Span(c) : Span(c) + " · " + c.Location, FrontierUi.Small + 1 + extra, LifeBits.Steel, 6);
+            card.Add(c.Summary, LifeCard.TextSize + extra, FrontierUi.Plain, 10);
+            if (c.CausalEffects.Count > 0) card.Add("What it brought", FrontierUi.Small + 1 + extra, LifeBits.Steel, 14);
+            for (int k = 0; k < c.CausalEffects.Count && k < 4; k++) card.Add(c.CausalEffects[k], LifeCard.TextSize + extra, FrontierUi.Plain, k == 0 ? 4 : 6);
+            card.Show();
         }
 
         void OnDestroy()

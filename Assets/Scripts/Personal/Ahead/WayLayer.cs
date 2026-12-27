@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using Why.Frontier;
 using Why.UI;
 
@@ -121,6 +120,7 @@ namespace Why.Personal
             gone = 0;
             Show(true);
             arrived.alpha = 0;
+            arrived.blocksRaycasts = true;
         }
 
         public void Close()
@@ -128,9 +128,9 @@ namespace Why.Personal
             open = false;
             if (!built) return;
             if (mix < 1) Settle();
-            card.Drop();
-            // the words go at once; the roads are drawn back into the brow while the camera turns away (Leave)
-            canvas.gameObject.SetActive(false);
+            // the words and an open card fade; the roads are drawn back into the brow while the camera turns away (Leave)
+            card.Hide();
+            arrived.blocksRaycasts = false;
         }
 
         public bool CloseCard()
@@ -144,6 +144,11 @@ namespace Why.Personal
         public void OpenCard()
         {
             if (built && Ready) ShowCard();
+        }
+
+        public void Step(int up)
+        {
+            if (built && Ready) Choose(Next(up));
         }
 
         public override void Prepare(GraphContext ctx)
@@ -290,10 +295,17 @@ namespace Why.Personal
         /// <summary>Another picture was opened: the roads draw back and the hundred dissolve, then nothing is worked on.</summary>
         void Leave(float dt)
         {
-            if (!built || !roadsR.enabled) return;
+            if (!built) return;
+            if (canvas.gameObject.activeSelf)
+            {
+                card.Tick(dt);
+                arrived.alpha = Mathf.MoveTowards(arrived.alpha, 0, dt * 4);
+                if (arrived.alpha <= 0) canvas.gameObject.SetActive(false);
+            }
+
+            if (!roadsR.enabled) return;
             reveal = Mathf.Max(0, reveal - dt / 0.6f);
-            // the earlier drawing has nothing of this round it
-            if (reveal <= 0 || LifeDesk.Picture == LifePicture.Before || !Ready)
+            if (reveal <= 0 || !Ready)
             {
                 Show(false);
                 return;
@@ -433,13 +445,6 @@ namespace Why.Personal
 
         void Input(CameraRig rig)
         {
-            Keyboard kb = Keyboard.current;
-            if (kb != null && !HudKit.TypingInField())
-            {
-                if (kb.upArrowKey.wasPressedThisFrame) Choose(Next(1));
-                if (kb.downArrowKey.wasPressedThisFrame) Choose(Next(-1));
-            }
-
             if (!PointerInput.Available) return;
             Vector2 p = PointerInput.Position;
             if (p != pointed)
@@ -538,7 +543,7 @@ namespace Why.Personal
 
         bool OnLight(Camera cam, Vector2 screen)
         {
-            Vector3 low = cam.WorldToScreenPoint(new Vector3(map.X(date), BeamLow, 0)), high = cam.WorldToScreenPoint(new Vector3(map.X(date), BeamHigh, 0));
+            Vector3 low = cam.WorldToScreenPoint(new Vector3(FlockX, BeamLow, 0)), high = cam.WorldToScreenPoint(new Vector3(FlockX, BeamHigh, 0));
             float x = Mathf.Lerp(low.x, high.x, Mathf.InverseLerp(low.y, high.y, screen.y));
             return Mathf.Abs(screen.x - x) < 22 * LabelSystem.UiScale && screen.y > low.y && screen.y < high.y + 60 * LabelSystem.UiScale;
         }

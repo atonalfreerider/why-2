@@ -14,12 +14,13 @@ namespace Why.Personal
     /// who lead there. It builds nothing before it is first opened and draws nothing while it is closed.
     /// </summary>
     [GraphScenes(GraphScene.Personal)]
-    public sealed class NarrowLayer : GraphLayer, ILifeView
+    public sealed class NarrowLayer : GraphLayer, ILifeView, ILifeCard
     {
         /// <summary>Seconds it rests at the first year, runs to the last, rests there and comes back.</summary>
         const float Rest = 2, Run = 5, Back = 1;
 
-        static readonly int PlaceId = Shader.PropertyToID("_NwPlace"), NowId = Shader.PropertyToID("_NwNow"), RingId = Shader.PropertyToID("_NwRing");
+        static readonly int PlaceId = Shader.PropertyToID("_NwPlace"), NowId = Shader.PropertyToID("_NwNow"), RingId = Shader.PropertyToID("_NwRing"),
+            ThereId = Shader.PropertyToID("_NwThere");
 
         AheadBook.Place[] places;
         NarrowShape shape;
@@ -30,8 +31,8 @@ namespace Why.Personal
         readonly Vector4[] told = new Vector4[16], now = new Vector4[16];
         readonly float[] open = new float[16], moved = new float[16], phase = new float[16], light = new float[16], lift = new float[16];
         readonly int[] arrived = new int[16];
-        bool isOpen, running, leaned;
-        float at, goal, clock, calm = 1, aspect = 1.78f;
+        bool isOpen, running, leaned, arriving;
+        float at, goal, clock, calm = 1, aspect = 1.78f, there;
         int picked = -1, hovered = -1;
         Vector2 pressedAt;
         bool pressed;
@@ -69,8 +70,8 @@ namespace Why.Personal
             aspect = screen;
             float half = Mathf.Tan(CameraRig.FieldOfView * 0.5f * Mathf.Deg2Rad);
             if (screen >= 1.25f) return new CameraPose { Target = new Vector3(0, -12, 0), Yaw = 0, Pitch = 40, Distance = 75 * Mathf.Max(1, 1.62f / screen) };
-            // upright and narrow: the ring fills the width
-            return new CameraPose { Target = new Vector3(0, -13, 0), Yaw = 0, Pitch = 44, Distance = Mathf.Max(75, 27.5f / (half * screen) + 6) };
+            // upright and narrow: the ring fills the width, looked down on more so that it also stands high
+            return new CameraPose { Target = new Vector3(0, -17, 0), Yaw = 0, Pitch = 55, Distance = Mathf.Max(75, 26f / (half * screen)) };
         }
 
         public void Open()
@@ -80,11 +81,9 @@ namespace Why.Personal
             if (built == null) Build();
             built.gameObject.SetActive(true);
             words.Shown = true;
+            arriving = true;
             Restart();
             Tell();
-            CameraRig rig = GraphRoot.Instance.Rig;
-            // what stands in the middle is looked at from all sides
-            rig.Turns = new Vector2(16, 72);
         }
 
         public void Close()
@@ -92,12 +91,38 @@ namespace Why.Personal
             isOpen = false;
             picked = hovered = -1;
             leaned = false;
+            arriving = false;
+            // the card goes with the words; the inlet sinks away while the camera turns to the next picture (Tick)
+            if (built != null) words.Show(-1);
+        }
+
+        public bool CloseCard()
+        {
+            if (picked < 0) return false;
+            Pick(-1);
+            return true;
+        }
+
+        public void OpenCard()
+        {
+            if (picked >= 0) return;
+            Step(-1);
+        }
+
+        /// <summary>To the next place within reach: down to the right, up to the left.</summary>
+        public void Step(int up)
+        {
             if (built == null) return;
-            built.gameObject.SetActive(false);
-            words.Show(-1);
-            words.Shown = false;
-            if (LifeDesk.Head != null) LifeDesk.Head.Bright = LifeDesk.Head.MindBright = 1;
-            if (GraphRoot.Instance != null) GraphRoot.Instance.Rig.Turns = null;
+            var near = new System.Collections.Generic.List<int>();
+            for (int i = 0; i < shape.Count; i++)
+            {
+                if (shape.Reach[i]) near.Add(i);
+            }
+
+            if (near.Count == 0) return;
+            int k = near.IndexOf(picked);
+            k = k < 0 ? up > 0 ? near.Count - 1 : 0 : Mathf.Clamp(k - up, 0, near.Count - 1);
+            Pick(near[k]);
         }
 
         // ------------------------------------------------------------------ building
@@ -122,14 +147,6 @@ namespace Why.Personal
             FrontierShots.Setting("place", v => Pick(v == "none" ? -1 : int.Parse(v, CultureInfo.InvariantCulture)));
             FrontierShots.Setting("unfold", v => words?.Unfold(v != "0"));
             FrontierShots.Setting("rerun", v => Restart());
-            // what the frame will take away stands on the screen until then
-            FrontierShots.Setting("alone", v =>
-            {
-                foreach (Canvas c in FindObjectsByType<Canvas>(FindObjectsInactive.Include))
-                {
-                    if (c.isRootCanvas && (words == null || c != words.Canvas)) c.enabled = v == "0";
-                }
-            });
             FrontierShots.Setting("throat", v => Near(int.Parse(v, CultureInfo.InvariantCulture)));
         }
 
@@ -214,8 +231,8 @@ namespace Why.Personal
             pose.Yaw = -Mathf.DeltaAngle(0, a * Mathf.Rad2Deg) * (shape.Reach[place] ? 0.22f : 0.08f);
             pose.Target += NarrowShape.Polar(5.5f, a, 0);
             Vector3 right = Quaternion.Euler(0, pose.Yaw, 0) * Vector3.right;
-            // the picture makes room for the card: to the left of it, or above it on an upright screen
-            if (aspect >= 1.25f) pose.Target += right * (pose.Distance * 0.13f);
+            // the picture makes room for the card: to the right of it, or above it on an upright screen
+            if (aspect >= 1.25f) pose.Target -= right * (pose.Distance * 0.13f);
             else pose.Target += Vector3.down * (pose.Distance * 0.13f);
             pose.Distance *= aspect >= 1.25f ? 0.96f : 1.08f;
             rig.FlyTo(pose, 0.9f);
@@ -235,8 +252,7 @@ namespace Why.Personal
 
         void Hands(CameraRig rig)
         {
-            Keyboard keys = Keyboard.current;
-            if (picked >= 0 && keys != null && !HudKit.TypingInField() && keys.escapeKey.wasPressedThisFrame) Pick(-1);
+            // the keys are the frame's (LifeFrame): the same in every picture
             if (!PointerInput.Available)
             {
                 hovered = -1;
@@ -256,7 +272,8 @@ namespace Why.Personal
             {
                 pressed = false;
                 // a drag turns the view, it picks nothing
-                if ((pointer - pressedAt).magnitude < 8 * Mathf.Max(1, Screen.height / 1080f)) Pick(over);
+                // the chosen one again closes its card, as everywhere
+                if ((pointer - pressedAt).magnitude < 8 * Mathf.Max(1, Screen.height / 1080f)) Pick(over == picked ? -1 : over);
             }
 
             hovered = PointerInput.Pressed ? -1 : over;
@@ -266,8 +283,16 @@ namespace Why.Personal
 
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
-            if (!isOpen || built == null) return;
+            if (built == null || !built.gameObject.activeSelf) return;
             float dt = GraphTime.Delta;
+            there = Mathf.MoveTowards(there, isOpen ? 1 : 0, dt / (isOpen ? 1.6f : 0.8f));
+            Shader.SetGlobalFloat(ThereId, there);
+            if (!isOpen)
+            {
+                Leave(dt, rig);
+                return;
+            }
+
             if (running)
             {
                 // it shows once which close to nothing, and comes back
@@ -316,7 +341,25 @@ namespace Why.Personal
                 head.MindBright = Mathf.Lerp(0.5f, 0.9f, there);
             }
 
+            if (arriving && !rig.Flying) arriving = false;
             words.Tick(dt, rig, at, open, picked, hovered);
+            words.See(dt, !arriving && words.Settled);
+        }
+
+        /// <summary>Another picture was opened: blades, flood, jets and roots sink away, the words fade, then nothing is worked on.</summary>
+        void Leave(float dt, CameraRig rig)
+        {
+            words.Linger(dt);
+            Head head = LifeDesk.Head;
+            if (head != null)
+            {
+                head.Bright = Mathf.MoveTowards(head.Bright, 1, dt);
+                head.MindBright = Mathf.MoveTowards(head.MindBright, 1, dt);
+            }
+
+            if (there > 0 || words.Seen > 0 || head != null && (head.Bright != 1 || head.MindBright != 1)) return;
+            built.gameObject.SetActive(false);
+            words.Shown = false;
         }
 
         /// <summary>What the shaders know of every place.</summary>

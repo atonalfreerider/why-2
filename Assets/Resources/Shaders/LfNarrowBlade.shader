@@ -51,8 +51,13 @@ Shader "Why/LfNarrowBlade"
                 Varyings o = (Varyings)0;
                 UNITY_SETUP_INSTANCE_ID(v);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
-                o.at = TransformObjectToWorld(v.pos);
-                o.positionCS = TransformWorldToHClip(o.at);
+                // they rise from the ground, the front ones first
+                float3 pos = v.pos;
+                float away = abs(_NwPlace[clamp((int)(v.about.x + 0.5), 0, LF_PLACES - 1)].x) / 3.14159265;
+                float up = smoothstep(0.0, 1.0, _NwThere * 1.6 - 0.6 * away);
+                pos.y = LF_GROUND + (pos.y - LF_GROUND) * up;
+                o.at = TransformObjectToWorld(pos);
+                o.positionCS = up > 0.01 ? TransformWorldToHClip(o.at) : float4(0, 0, -10, 1);
                 o.bary = v.bary.xyz;
                 o.on = float2(v.about.w, v.turns.w);
                 o.face = float4(v.about.xyz, v.bary.w);

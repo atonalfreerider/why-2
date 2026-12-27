@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using TMPro;
 using UnityEngine;
@@ -20,6 +21,15 @@ namespace Why.Personal
     {
         /// <summary>On an upright screen: where the sheet of a card stands above the foot.</summary>
         public const float SheetFoot = 128;
+
+        /// <summary>Where the frame's own words and lines lie, canvas units from the lower left: a picture's words keep off them.</summary>
+        public static readonly List<Rect> Taken = new List<Rect>();
+
+        /// <summary>Raised by one each time <see cref="Taken"/> is laid anew.</summary>
+        public static int Laid { get; private set; }
+
+        /// <summary>A card at the left begins this far under the top of the canvas: just under the heading and its sentences.</summary>
+        public static float CardTop { get; private set; } = 160;
 
         /// <summary>Upright, the list of the ways begins this far above the foot of a canvas this high.</summary>
         public static float ListTop(Vector2 canvas) => canvas.y * 0.34f;
@@ -48,6 +58,8 @@ namespace Why.Personal
 
         public override void Init(GraphRoot graphRoot)
         {
+            Taken.Clear();
+            CardTop = 160;
             root = graphRoot;
             canvas = UiFactory.CreateCanvas("Life frame", 39, transform);
         }
@@ -152,9 +164,22 @@ namespace Why.Personal
             if (picture == LifePicture.Before) return;
             ILifeView view = LifeDesk.Now;
             if (view == null) return;
+            // the arrow keys, the same everywhere: up and down to the next thing of the picture, left and right earlier and later in time
             int last = (view.Dates?.Length ?? 0) - 1;
-            if (last > 0 && kb.rightArrowKey.wasPressedThisFrame) view.Hold(Mathf.Min(last, Mathf.Floor(view.At + 1.001f)));
-            if (last > 0 && kb.leftArrowKey.wasPressedThisFrame) view.Hold(Mathf.Max(0, Mathf.Ceil(view.At - 1.001f)));
+            var card = view as ILifeCard;
+            if (kb.upArrowKey.wasPressedThisFrame) card?.Step(1);
+            if (kb.downArrowKey.wasPressedThisFrame) card?.Step(-1);
+            if (kb.rightArrowKey.wasPressedThisFrame)
+            {
+                if (last > 0) view.Hold(Mathf.Min(last, Mathf.Floor(view.At + 1.001f)));
+                else card?.Step(1);
+            }
+
+            if (kb.leftArrowKey.wasPressedThisFrame)
+            {
+                if (last > 0) view.Hold(Mathf.Max(0, Mathf.Ceil(view.At - 1.001f)));
+                else card?.Step(-1);
+            }
             // with the help open the same key only closes that
             if (!kb.escapeKey.wasPressedThisFrame || Hud.HelpOpen) return;
             if ((view as ILifeCard)?.CloseCard() == true) return;
@@ -203,12 +228,19 @@ namespace Why.Personal
             if (picture != shown || layout != ScreenLayout.Version || now != dates || size.x != laidOutWide)
             {
                 bool first = shown < 0 || layout != ScreenLayout.Version;
+                // another picture: its heading and its line come up anew, the rest of the frame stays
+                if (!first && picture != shown) fresh = 0;
                 shown = picture;
                 layout = ScreenLayout.Version;
                 dates = now;
                 Lay(size, view, mine, ready);
                 if (first) underline.anchoredPosition = new Vector2(underlineX, underline.anchoredPosition.y);
             }
+
+            fresh = Mathf.MoveTowards(fresh, 1, dt / 0.6f);
+            float see = Mathf.MoveTowards(above.alpha, mine ? 1 : 0, dt * 3);
+            if (see != above.alpha) above.alpha = see;
+            if (heading.alpha != fresh) heading.alpha = sentence.alpha = small.alpha = nothing.alpha = how.alpha = fresh;
 
             back.Tick(dt);
             for (int i = 0; i < words.Length; i++) words[i].Tick(dt);
@@ -223,12 +255,12 @@ namespace Why.Personal
 
             if (!mine || dates == null) return;
             // under a picture whose own places it takes, the line waits until the camera has arrived
-            float seen = Mathf.MoveTowards(timeGroup.alpha, root.Rig.Flying && view is ILifeLine ? 0 : 1, dt * 5);
+            float seen = Mathf.Min(fresh, Mathf.MoveTowards(timeGroup.alpha, root.Rig.Flying && view is ILifeLine ? 0 : 1, dt * 5));
             if (seen != timeGroup.alpha) timeGroup.alpha = seen;
             Line(view, size);
         }
 
-        float laidOutWide, knobShown;
+        float laidOutWide, knobShown, fresh = 1;
 
         void Lay(Vector2 size, ILifeView view, bool mine, bool ready)
         {
@@ -239,7 +271,7 @@ namespace Why.Personal
 
             // the four words, in one row; on an upright screen two rows where one is too narrow
             float margin = upright ? HudKit.PortraitMargin : HudKit.Margin, gap = upright ? 18 : 34;
-            int font = upright ? 15 : mine ? 18 : 15;
+            int font = upright ? 15 : 18;
             float total = -gap;
             for (int i = 0; i < words.Length; i++)
             {
@@ -250,8 +282,7 @@ namespace Why.Personal
             }
 
             bool two = total > size.x - 2 * margin;
-            // under the earlier drawing they stand lower and smaller, whole above the edge
-            float wordsY = mine ? foot : bottom + 22;
+            float wordsY = foot;
             for (int i = 0; i < words.Length;)
             {
                 int end = two && i < 2 ? 2 : words.Length;
@@ -276,8 +307,10 @@ namespace Why.Personal
                 }
             }
 
-            above.alpha = mine ? 1 : 0;
             above.blocksRaycasts = above.interactable = mine;
+            Taken.Clear();
+            Laid++;
+            // over the earlier drawing the picture's own things fade where they stood
             if (!mine) return;
 
             float head = top + (upright ? 14 : 18);
@@ -285,6 +318,12 @@ namespace Why.Personal
             back.Rect.pivot = new Vector2(0, 1);
             float wideBack = back.Fit();
             back.Rect.anchoredPosition = new Vector2(margin - 6, -head + 4);
+            float extra = LifeBits.Extra;
+            sentence.fontSize = (upright ? 14 : 16) + extra;
+            small.fontSize = FrontierUi.Small + extra;
+            sample.fontSize = FrontierUi.Small + extra;
+            how.fontSize = FrontierUi.Small + extra;
+            for (int i = 0; i < dateWords.Length; i++) dateWords[i].fontSize = FrontierUi.Small + extra;
             float y0 = head + 30;
             heading.fontSize = upright ? 24 : 30;
             heading.text = view?.Heading ?? "";
@@ -293,18 +332,23 @@ namespace Why.Personal
             y0 += h.y + 4;
             float room = upright ? size.x - 2 * margin : 430;
             sentence.text = view?.Sentence ?? "";
-            sentence.fontSize = upright ? 14 : 16;
             Vector2 s = sentence.text.Length > 0 ? HudKit.Measure(sentence, sentence.text, room) : Vector2.zero;
             HudKit.PlaceTopLeft(sentence.rectTransform, margin, y0, s);
             y0 += s.y + 6;
             small.text = view?.Small ?? "";
-            HudKit.PlaceTopLeft(small.rectTransform, margin, y0, small.text.Length > 0 ? HudKit.Measure(small, small.text, room) : Vector2.zero);
+            Vector2 sl = small.text.Length > 0 ? HudKit.Measure(small, small.text, room) : Vector2.zero;
+            HudKit.PlaceTopLeft(small.rectTransform, margin, y0, sl);
+            CardTop = y0 + sl.y + 14;
+            float wideHead = upright ? size.x : margin + Mathf.Max(h.x, s.x, sl.x) + 16;
+            Taken.Add(new Rect(0, size.y - CardTop, wideHead, CardTop));
 
             // where nothing is worked out: one sentence in place of the roads
             bool bare = !ready && LifeDesk.Ahead == null && (LifeDesk.Picture == LifePicture.Ways || LifeDesk.Picture == LifePicture.Narrow);
             nothing.enabled = how.enabled = bare;
-            float centre = upright ? size.x * 0.5f : size.x * 0.64f, width = upright ? size.x - 40 : 560;
-            float ny = upright ? size.y * 0.42f : size.y * 0.52f;
+            // beside the head of the ways, under the head of the narrow places, which stands in the middle
+            bool under = LifeDesk.Picture == LifePicture.Narrow;
+            float centre = upright || under ? size.x * 0.5f : size.x * 0.64f, width = upright ? size.x - 40 : 560;
+            float ny = size.y * (under ? 0.32f : upright ? 0.56f : 0.52f);
             float high = HudKit.Measure(nothing, nothing.text, width).y;
             LifeBits.Put(nothing, new Vector2(0.5f, 0), new Vector2(centre, ny), new Vector2(width, high));
             LifeBits.Put(how, new Vector2(0.5f, 1), new Vector2(centre, ny - 8), new Vector2(width, 40));
@@ -313,6 +357,7 @@ namespace Why.Personal
             sample.alignment = upright ? TextAlignmentOptions.BottomRight : TextAlignmentOptions.BottomLeft;
             if (upright) LifeBits.Put(sample, new Vector2(1, 1), new Vector2(size.x - margin, size.y - head + 2), sm);
             else LifeBits.Put(sample, new Vector2(0, 0), new Vector2(margin, wordsY - 10), sm);
+            Taken.Add(upright ? new Rect(size.x - margin - sm.x, size.y - head + 2 - sm.y, sm.x, sm.y) : new Rect(margin, wordsY - 10, sm.x, sm.y));
 
             bool timed = dates != null;
             line.gameObject.SetActive(timed);
@@ -327,6 +372,8 @@ namespace Why.Personal
             }
 
             lineY = wordsY + (upright ? two ? 82 : 58 : 66);
+            // the foot: the four words, and the line of time with its knob where there is one
+            Taken.Add(new Rect(0, 0, size.x, timed ? lineY + 16 : wordsY + (two ? 56 : 28)));
             from = to = -1;
             knobAt = -1;
             written = -1;

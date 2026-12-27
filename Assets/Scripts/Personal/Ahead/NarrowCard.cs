@@ -8,12 +8,12 @@ using Why.UI;
 namespace Why.Personal
 {
     /// <summary>
-    /// The card of one narrow place, in the look of the cards of the present: its name, how long it stays narrow, what it is, what it is worth,
-    /// then the test in three rows; "More" unfolds the rest. It stands at the right, on an upright screen below, and scrolls where it must.
+    /// The card of one narrow place, in the look and at the place of the other cards of these pictures (<see cref="LifeCard"/>): its name, how
+    /// long it stays narrow, what it is, what it is worth, then the test in three rows; "More" unfolds the rest, and it scrolls where it must.
     /// </summary>
     sealed class NarrowCard
     {
-        const float Wide = 400, Pad = 20, Column = 70;
+        const float Wide = LifeCard.Wide, Pad = LifeCard.Pad, Column = 76;
 
         readonly RectTransform panel, view, inside;
         readonly ScrollRect scroll;
@@ -24,7 +24,7 @@ namespace Why.Personal
         readonly FrontierWord more, close;
         AheadBook.Place place;
         bool reach, open, unfolded;
-        float shown, height, high;
+        float shown, height, high, top;
         Vector2 canvas;
 
         public NarrowCard(RectTransform parent, Action shut)
@@ -46,7 +46,7 @@ namespace Why.Personal
             scroll.inertia = false;
             accent = UiFactory.Rect(inside, "Accent").gameObject.AddComponent<Image>();
             accent.raycastTarget = false;
-            title = Text("Title", 22, FrontierUi.Bright);
+            title = Text("Title", LifeCard.TitleSize, FrontierUi.Bright);
             word = Text("Word", FrontierUi.Small + 1, FrontierUi.Quiet);
             text = Text("Text", 16, FrontierUi.Plain);
             worth = Text("Worth", 16, new Color(0.62f, 0.78f, 1f));
@@ -68,7 +68,7 @@ namespace Why.Personal
             below.rectTransform.anchorMax = new Vector2(1, 0);
             below.rectTransform.pivot = new Vector2(0.5f, 0);
             below.rectTransform.offsetMin = new Vector2(2, 2);
-            below.rectTransform.offsetMax = new Vector2(-2, 34);
+            below.rectTransform.offsetMax = new Vector2(-2, 56);
             below.color = new Color(0.02f, 0.022f, 0.03f, 1);
             panel.gameObject.SetActive(false);
         }
@@ -118,7 +118,7 @@ namespace Why.Personal
         static float Width(Vector2 size) => size.y > size.x ? size.x - 2 * HudKit.PortraitMargin : Wide;
 
         Vector2 Stands(Vector2 size) =>
-            size.y > size.x ? new Vector2(HudKit.PortraitMargin, 140) : new Vector2(size.x - HudKit.Margin - Wide, size.y - 90 - height);
+            size.y > size.x ? new Vector2(HudKit.PortraitMargin, LifeFrame.SheetFoot) : new Vector2(HudKit.Margin, size.y - LifeFrame.CardTop - height);
 
         float Put(TextMeshProUGUI t, string s, float x, float y, float width)
         {
@@ -134,7 +134,17 @@ namespace Why.Personal
         void Build(Vector2 size)
         {
             canvas = size;
+            top = LifeFrame.CardTop;
             if (place == null) return;
+            float extra = LifeBits.Extra;
+            word.fontSize = FrontierUi.Small + 1 + extra;
+            text.fontSize = worth.fontSize = LifeCard.TextSize + extra;
+            rows.fontSize = FrontierUi.Small + 1 + extra;
+            for (int i = 0; i < 3; i++)
+            {
+                labels[i].fontSize = FrontierUi.Small + 1 + extra;
+                values[i].fontSize = LifeCard.TextSize + extra;
+            }
             bool tall = size.y > size.x;
             float width = Width(size), inner = width - 2 * Pad;
             float y = Pad - 2;
@@ -153,8 +163,8 @@ namespace Why.Personal
                 string s = test == null ? "" : i == 0 ? test.what : i == 1 ? test.cost : test.stop;
                 bool on = !string.IsNullOrEmpty(s);
                 labels[i].gameObject.SetActive(on);
-                if (on) HudKit.PlaceTopLeft(labels[i].rectTransform, Pad, y + 1, new Vector2(Column - 6, 22));
-                float h = Put(values[i], s, Pad + Column, y, inner - Column);
+                if (on) HudKit.PlaceTopLeft(labels[i].rectTransform, Pad, y + 1, new Vector2(Column + extra * 3 - 6, 22 + extra));
+                float h = Put(values[i], s, Pad + Column + extra * 3, y, inner - Column - extra * 3);
                 if (on) y += h + 6;
             }
 
@@ -181,7 +191,7 @@ namespace Why.Personal
             y += Put(rows, all, Pad, y, inner);
             y += Pad;
             high = y;
-            float most = tall ? size.y * 0.44f : size.y - 90 - 150;
+            float most = tall ? size.y * 0.44f : size.y - top - 150;
             height = Mathf.Min(high, most);
             inside.sizeDelta = new Vector2(0, high);
             if (!unfolded) inside.anchoredPosition = Vector2.zero;
@@ -195,20 +205,17 @@ namespace Why.Personal
         {
             float to = open ? 1 : 0;
             if (!open && shown <= 0) return;
-            if (size != canvas) Build(size);
-            shown = Mathf.MoveTowards(shown, to, dt * (open ? 4.5f : 7));
+            if (size != canvas || top != LifeFrame.CardTop) Build(size);
+            shown = Mathf.MoveTowards(shown, to, dt * 6);
             if (shown <= 0)
             {
                 panel.gameObject.SetActive(false);
                 return;
             }
 
-            float e = 1 - (1 - shown) * (1 - shown);
-            group.alpha = e;
+            group.alpha = shown;
             group.blocksRaycasts = group.interactable = open;
             Vector2 at = Stands(size);
-            if (size.y > size.x) at.y -= (1 - e) * 40;
-            else at.x += (1 - e) * 36;
             panel.Place(Vector2.zero, Vector2.zero, at, new Vector2(Width(size), height));
             more.Tick(dt);
             close.Tick(dt);

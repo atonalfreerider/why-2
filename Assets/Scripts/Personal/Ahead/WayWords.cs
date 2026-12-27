@@ -103,10 +103,10 @@ namespace Why.Personal
                 bool mine = w == chosen, pointedAt = w == hover;
                 string share = ShareAtEnd(w).ToString(CultureInfo.InvariantCulture) + " of 100";
                 tag.Text.text = Short(book.ways[w]);
-                tag.Text.fontSize = mine ? upright ? 17 : 18 : 15;
+                tag.Text.fontSize = (mine ? upright ? 17 : 18 : 15) + LifeBits.Extra;
                 tag.Text.color = mine || pointedAt ? Color.white : FrontierUi.Plain;
                 tag.Share.text = mine && !upright ? share + " pay their own way" : share;
-                tag.Share.fontSize = mine && !upright ? 15 : 14;
+                tag.Share.fontSize = (mine && !upright ? 15 : 14) + LifeBits.Extra;
                 tag.Share.color = mine ? Color.white : pointedAt ? FrontierUi.Plain : LifeBits.Steel;
                 Vector2 name = HudKit.Measure(tag.Text, tag.Text.text), count = HudKit.Measure(tag.Share, tag.Share.text);
                 tag.Mark.gameObject.SetActive(mine && upright);
@@ -134,8 +134,9 @@ namespace Why.Personal
             }
 
             writtenDate = -1;
-            dateWord.fontSize = upright ? 16 : 19;
-            countWord.fontSize = upright ? 14 : 15;
+            dateWord.fontSize = (upright ? 16 : 19) + LifeBits.Extra;
+            countWord.fontSize = (upright ? 14 : 15) + LifeBits.Extra;
+            for (int i = 0; i < heights.Length; i++) heights[i].fontSize = FrontierUi.Small + LifeBits.Extra;
             wordsDirty = true;
         }
 
@@ -330,14 +331,13 @@ namespace Why.Personal
         void ShowCard()
         {
             AheadBook.Way way = book.ways[chosen];
-            bool upright = map.Upright;
             card.Clear();
-            card.Add(way.name, 19, Color.white, 0);
+            float extra = LifeBits.Extra;
+            card.Add(way.name, LifeCard.TitleSize, Color.white, 0);
             wordsDirty = true;
-            card.Add(way.what, 15, FrontierUi.Plain, 6);
-            for (int i = 0; i < way.lines.Length; i++) card.Add(way.lines[i], FrontierUi.Small, i == 0 ? FrontierUi.Plain : LifeBits.Steel, i == 0 ? 12 : 7);
-            if (upright) card.Show(new Vector2(0.5f, 0), new Vector2(0, LifeFrame.SheetFoot), UiFactory.CanvasSize.x - 2 * HudKit.PortraitMargin);
-            else card.Show(new Vector2(0, 1), new Vector2(HudKit.Margin, -156), 350);
+            card.Add(way.what, LifeCard.TextSize + extra, FrontierUi.Plain, 6);
+            for (int i = 0; i < way.lines.Length; i++) card.Add(way.lines[i], FrontierUi.Small + 1 + extra, i == 0 ? FrontierUi.Plain : LifeBits.Steel, i == 0 ? 12 : 7);
+            card.Show();
         }
     }
 }

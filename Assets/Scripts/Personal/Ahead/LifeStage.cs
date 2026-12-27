@@ -52,8 +52,10 @@ namespace Why.Personal
         {
             LifeDesk.Set(PersonalPresets.PictureOf(preset), !begun);
             CameraRig rig = GraphRoot.Instance.Rig;
-            // round the one head a drag turns the eye; the earlier drawing is moved about as it always was
-            rig.Turns = LifeDesk.Picture == LifePicture.Before ? (Vector2?)null : new Vector2(-4, 60);
+            // round the one head a drag turns the eye; the inlet, which lies flat, is also looked down on more; the earlier drawing is moved
+            // about as it always was
+            rig.Turns = LifeDesk.Picture == LifePicture.Before ? (Vector2?)null
+                : LifeDesk.Picture == LifePicture.Narrow ? new Vector2(16, 72) : new Vector2(-4, 60);
             if (LifeDesk.Now != null)
             {
                 CameraPose pose = LifeDesk.Now.Pose((float)Screen.width / Mathf.Max(1, Screen.height));
@@ -66,7 +68,9 @@ namespace Why.Personal
 
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
-            head.Shown = LifeDesk.Picture != LifePicture.Before;
+            // over the earlier drawing there is no head; it fades while the camera is on its way, both ways
+            head.Alpha = Mathf.MoveTowards(head.Alpha, LifeDesk.Picture == LifePicture.Before ? 0 : 1, GraphTime.Delta / 1.3f);
+            head.Shown = head.Alpha > 0;
             if (head.Shown) head.Tick();
         }
 

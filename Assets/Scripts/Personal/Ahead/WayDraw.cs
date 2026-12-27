@@ -237,7 +237,8 @@ namespace Why.Personal
                 // before they have gone anywhere they are a cloud before the brow; on the way each trails a little behind the light
                 float setOut = Mathf.Min(1, date);
                 float y = map.Y(money) + (c3 - 0.5f) * Mathf.Lerp(3.6f, 1.1f, setOut) + 0.16f * Mathf.Sin(time * (0.5f + c4) + 6.283f * c1);
-                float x = map.X(day) + Mathf.Lerp((c2 - 0.15f) * 3.6f, (c2 - 1.22f) * 5.2f, setOut) + 0.14f * Mathf.Sin(time * (0.4f + 0.5f * c5) + 6.283f * c2);
+                // at the end the last of them stop short of the roads' ends, where the names begin
+                float x = map.X(day) + Mathf.Lerp((c2 - 0.15f) * 3.6f, (c2 - 1.34f) * 5.2f, setOut) + 0.14f * Mathf.Sin(time * (0.4f + 0.5f * c5) + 6.283f * c2);
                 // in front of their road, never inside it
                 float z = depth[chosen] * map.Fan(day) - map.Half(Share(way, day)) - 0.3f - 2.4f * c5;
                 Vector3 p = map.Back(new Vector3(x, y, 0), z);

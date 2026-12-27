@@ -33,7 +33,7 @@ namespace Why.Laws
         readonly RawImage cardFormula;
         readonly TextMeshProUGUI[] figureName;
         readonly RawImage[] figureFormula;
-        readonly List<Rect> taken = new List<Rect>(1024);
+        readonly RootsRoom room = new RootsRoom();
         readonly List<Vector2> points = new List<Vector2>(1024);
         readonly List<int> owners = new List<int>(1024);
 
@@ -43,6 +43,7 @@ namespace Why.Laws
         int lastNear = -2;
         float lastScale, settled, whole, close;
         bool laid, tallNow;
+        int step;
         RootPart carded;
         int cardedOther = -1;
         Law begunOf;
@@ -225,16 +226,14 @@ namespace Why.Laws
                 lastNear = look;
                 lastScale = scale;
                 laid = false;
+                step = 0;
                 settled = 0;
             }
             else settled += dt;
 
             float full = layer.Full;
-            if (full > 0.01f && !laid && settled > 0.12f)
-            {
-                Lay(layer, cam, scale, look);
-                laid = true;
-            }
+            // (a place for one question with every frame: none of them is held up)
+            if (full > 0.01f && !laid && settled > 0.12f) laid = Lay(layer, cam, scale, look, step++);
 
             // until they have their places for this picture, the words are away
             bool here = laid;
@@ -266,58 +265,33 @@ namespace Why.Laws
 
         static Vector2 On(Camera cam, Vector3 world, float scale) => (Vector2)cam.WorldToScreenPoint(world) / scale;
 
-        bool Free(Rect r, Vector2 screen)
-        {
-            if (r.xMin < 8 || r.xMax > screen.x - 8 || r.yMin < 8 || r.yMax > screen.y - 8) return false;
-            foreach (Rect t in taken)
-            {
-                if (t.Overlaps(r)) return false;
-            }
-
-            return true;
-        }
-
-        /// <summary>The first free place among some: at each anchor on it, under it, over it, left and right of it.</summary>
-        bool Find(Word w, Vector2 anchor, Vector2 screen, float away, int first)
-        {
-            Vector2 s = w.Size;
-            for (int k = 0; k < 5; k++)
-            {
-                int way = (first + k) % 5;
-                Vector2 at = way == 0 ? anchor - s * 0.5f
-                    : way == 1 ? anchor + new Vector2(-s.x * 0.5f, -away - s.y)
-                    : way == 2 ? anchor + new Vector2(-s.x * 0.5f, away)
-                    : way == 3 ? anchor + new Vector2(-away - s.x, -s.y * 0.5f)
-                    : anchor + new Vector2(away, -s.y * 0.5f);
-                Rect r = new Rect(at - new Vector2(5, 3), s + new Vector2(10, 6));
-                if (!Free(r, screen)) continue;
-                taken.Add(r);
-                Put(w, at);
-                return true;
-            }
-
-            return false;
-        }
-
-        void Lay(RootsLayer layer, Camera cam, float scale, int look)
+        /// <summary>Gives the words their places. The whole fan takes several steps, one with every frame: first what is taken and the three words at the
+        /// Big Bang, then one question after the other. True with the last of them.</summary>
+        bool Lay(RootsLayer layer, Camera cam, float scale, int look, int step)
         {
             Vector2 screen = new Vector2(cam.pixelWidth, cam.pixelHeight) / scale;
             bool portrait = screen.y > screen.x;
-            Shape(portrait);
-            float unit = cam.pixelHeight / (2 * Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad)) * layer.Scale / scale;
-            taken.Clear();
+            if (step == 0) Shape(portrait);
             if (look >= 0)
             {
                 Near(layer, cam, scale, look, screen);
-                return;
+                return true;
             }
 
+            if (step > 0)
+            {
+                Question(layer, cam, scale, step - 1, screen);
+                return step == questions.Length;
+            }
+
+            float unit = cam.pixelHeight / (2 * Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad)) * layer.Scale / scale;
+            room.Clear(screen);
             // the time bar with the key over it at the left, and the view's title
-            taken.Add(new Rect(0, 0, screen.x, portrait ? 188 : 88));
-            if (!portrait) taken.Add(new Rect(0, 0, 400, 138));
-            taken.Add(portrait ? new Rect(0, screen.y - 150, screen.x, 150) : new Rect(0, screen.y - 110, 600, 110));
+            room.Take(new Rect(0, 0, screen.x, portrait ? 188 : 88));
+            if (!portrait) room.Take(new Rect(0, 0, 400, 138));
+            room.Take(portrait ? new Rect(0, screen.y - 150, screen.x, 150) : new Rect(0, screen.y - 110, 600, 110));
             // the buttons at the upper right
-            if (!portrait) taken.Add(new Rect(screen.x - 250, screen.y - 66, 250, 66));
+            if (!portrait) room.Take(new Rect(screen.x - 250, screen.y - 66, 250, 66));
 
             // the limbs: no name stands on them
             for (int l = 0; l < layer.LimbCount; l++)
@@ -328,31 +302,31 @@ namespace Why.Laws
                     Vector2 a = On(cam, from, scale), b = On(cam, layer.World(layer.LimbPoint(l, i + 1)), scale);
                     float wide = layer.LimbThick(l, i / (float)(layer.Points(l) - 1)) * unit / Mathf.Max(0.1f, cam.WorldToScreenPoint(from).z);
                     int steps = 1 + (int)((b - a).magnitude / Mathf.Max(wide, 6));
-                    for (int k = 0; k <= steps; k++) taken.Add(new Rect(Vector2.Lerp(a, b, k / (float)steps) - Vector2.one * wide, Vector2.one * wide * 2));
+                    for (int k = 0; k <= steps; k++) room.Take(new Rect(Vector2.Lerp(a, b, k / (float)steps) - Vector2.one * wide, Vector2.one * wide * 2));
                 }
             }
 
             // our own line: the lit path out of the Big Bang
-            for (int i = 0; i <= 40; i++) taken.Add(new Rect(On(cam, layer.OurLine(i / 40f), scale) - new Vector2(16, 12), new Vector2(32, 24)));
+            for (int i = 0; i <= 40; i++) room.Take(new Rect(On(cam, layer.OurLine(i / 40f), scale) - new Vector2(16, 12), new Vector2(32, 24)));
 
             for (int k = 0; k < 6; k++)
             {
                 float h = 0.5f + 0.2f * k, r = 0.2f + h * 0.62f;
                 Vector2 a = On(cam, layer.World(layer.Placed(new Vector3(-r, h, 0))), scale), b = On(cam, layer.World(layer.Placed(new Vector3(r, h, 0))), scale);
-                taken.Add(new Rect(a.x, a.y - 12, b.x - a.x, 24));
+                room.Take(new Rect(a.x, a.y - 12, b.x - a.x, 24));
             }
 
             for (int o = 0; o < data.others.Length; o++)
             {
                 Vector3[] line = data.others[o].Points;
-                for (int i = 0; i < line.Length; i += 2) taken.Add(new Rect(On(cam, layer.World(layer.Placed(line[i])), scale) - Vector2.one * 8, Vector2.one * 16));
+                for (int i = 0; i < line.Length; i += 2) room.Take(new Rect(On(cam, layer.World(layer.Placed(line[i])), scale) - Vector2.one * 8, Vector2.one * 16));
             }
 
             // the figures themselves
             for (int f = 0; f < figures.Length; f++)
             {
                 Rect box = layer.FigureBox(cam, f);
-                taken.Add(new Rect(box.position / scale, box.size / scale));
+                room.Take(new Rect(box.position / scale, box.size / scale));
             }
 
             foreach (Word w in questions) w.Stands = false;
@@ -360,21 +334,20 @@ namespace Why.Laws
             Vector2 middle = On(cam, layer.World(Vector3.zero), scale);
             // (the stone itself is taken: its name stands beside it and is not lost under it)
             float stone = RootsBuild.Stone * unit / Mathf.Max(0.1f, cam.WorldToScreenPoint(layer.World(Vector3.zero)).z);
-            taken.Add(new Rect(middle - new Vector2(stone * 0.8f, stone * 1.15f), new Vector2(stone * 1.6f, stone * 2.3f)));
-            Nearest(bang, middle, screen, 260);
+            room.Take(new Rect(middle - new Vector2(stone * 0.8f, stone * 1.15f), new Vector2(stone * 1.6f, stone * 2.3f)));
+            Seek(bang, middle, 12, 260, -1, screen);
 
             // what can follow: by the cone; the other universes: by the far ends of their lines
-            Nearest(follow, On(cam, layer.World(layer.Placed(new Vector3(0.95f, 1.05f, 0))), scale), screen, 200);
+            Seek(follow, On(cam, layer.World(layer.Placed(new Vector3(0.95f, 1.05f, 0))), scale), 12, 200, -1, screen);
             Vector3 end = Vector3.zero;
             foreach (RootsData.Other o in data.others)
             {
                 if (o.Points.Length >= 4 && o.Points[o.Points.Length - 1].x > end.x) end = o.Points[o.Points.Length - 1];
             }
 
-            if (end.x > 0) Nearest(could, On(cam, layer.World(layer.Placed(end)), scale), screen, 320);
+            if (end.x > 0) Seek(could, On(cam, layer.World(layer.Placed(end)), scale), 12, 320, -1, screen);
 
-            // each question beside its own main limb where that divides; farther from it only where there is no room, and never nearer
-            // another's root than its own
+            // whose root lies where: for the questions, which get their places next
             points.Clear();
             owners.Clear();
             for (int l = 0; l < layer.LimbCount; l++)
@@ -401,40 +374,64 @@ namespace Why.Laws
                 }
             }
 
-            for (int q = 0; q < questions.Length; q++)
+            return questions.Length == 0;
+        }
+
+        /// <summary>A question beside its own main limb where that divides; farther from it only where there is no room, and never nearer another's root
+        /// than its own.</summary>
+        void Question(RootsLayer layer, Camera cam, float scale, int q, Vector2 screen)
+        {
+            // a root that has left the picture has no name in it
+            bool seen = false;
+            for (int i = 0; i < points.Count && !seen; i++) seen = owners[i] == q && new Rect(Vector2.zero, screen).Contains(points[i]);
+            if (seen) Seek(questions[q], On(cam, layer.World(layer.Fork(q)), scale), 0, screen.magnitude, q, screen);
+        }
+
+        /// <summary>
+        /// Puts a word on the best free place by a point of the screen, no nearer and no farther from it than so much: the nearest one, or for a question
+        /// (<paramref name="q"/>) one that also stands by its own root and not by another's. What lies near is tried first, and the search ends where
+        /// nothing farther off could be better.
+        /// </summary>
+        void Seek(Word w, Vector2 point, float least, float most, int q, Vector2 screen)
+        {
+            const float Grid = 8;
+            Vector2 half = w.Size * 0.5f, low = half + Vector2.one * 10, spot = default;
+            Vector2 pad = q >= 0 ? new Vector2(8, 4) : new Vector2(3, 1), keep = q >= 0 ? pad : new Vector2(5, 3);
+            float best = float.MaxValue;
+            for (float from = least, to = 96; from < most && from < best; from = to, to *= 2)
             {
-                Word w = questions[q];
-                // a root that has left the picture has no name in it
-                bool seen = false;
-                for (int i = 0; i < points.Count && !seen; i++) seen = owners[i] == q && new Rect(Vector2.zero, screen).Contains(points[i]);
-                if (!seen) continue;
-                Vector2 fork = On(cam, layer.World(layer.Fork(q)), scale);
-                float best = float.MaxValue;
-                Vector2 spot = default;
-                Vector2 half = w.Size * 0.5f;
-                for (float y = half.y + 10; y < screen.y - half.y - 10; y += 8)
+                float far = Mathf.Min(to, most);
+                Vector2 a = (point - half - Vector2.one * far - low) / Grid, b = (point + half + Vector2.one * far - low) / Grid;
+                int right = Mathf.FloorToInt(Mathf.Min(b.x, (screen.x - 2 * low.x) / Grid)), up = Mathf.FloorToInt(Mathf.Min(b.y, (screen.y - 2 * low.y) / Grid));
+                for (int j = Mathf.Max(0, Mathf.CeilToInt(a.y)); j <= up; j++)
                 {
-                    for (float x = half.x + 10; x < screen.x - half.x - 10; x += 8)
+                    for (int i = Mathf.Max(0, Mathf.CeilToInt(a.x)); i <= right; i++)
                     {
-                        float dx = Mathf.Max(Mathf.Abs(fork.x - x) - half.x, 0), dy = Mathf.Max(Mathf.Abs(fork.y - y) - half.y, 0);
-                        float away = Mathf.Sqrt(dx * dx + dy * dy);
-                        if (away >= best) continue;
-                        float own = Mathf.Sqrt(Near(x, y, half, q, true, 250000));
-                        // a place as near to another's root says nothing: it costs
-                        float cost = away + 0.5f * own + 3 * Mathf.Max(0, own + 16 - Mathf.Sqrt(Near(x, y, half, q, false, (own + 16) * (own + 16))));
+                        float x = low.x + i * Grid, y = low.y + j * Grid;
+                        float dx = Mathf.Max(Mathf.Abs(point.x - x) - half.x, 0), dy = Mathf.Max(Mathf.Abs(point.y - y) - half.y, 0);
+                        float cost = Mathf.Sqrt(dx * dx + dy * dy);
+                        if (cost < from || cost >= far || cost >= best) continue;
                         Vector2 corner = new Vector2(x, y) - half;
-                        if (cost >= best || !Free(new Rect(corner - new Vector2(8, 4), w.Size + new Vector2(16, 8)), screen)) continue;
+                        if (!room.Free(new Rect(corner - pad, w.Size + 2 * pad))) continue;
+                        if (q >= 0)
+                        {
+                            float own = Mathf.Sqrt(Near(x, y, half, q, true, 250000));
+                            cost += 0.5f * own;
+                            if (cost >= best) continue;
+                            // a place as near to another's root says nothing: it costs
+                            cost += 3 * Mathf.Max(0, own + 16 - Mathf.Sqrt(Near(x, y, half, q, false, (own + 16) * (own + 16))));
+                            if (cost >= best) continue;
+                        }
+
                         best = cost;
                         spot = corner;
                     }
                 }
-
-                if (best < float.MaxValue)
-                {
-                    taken.Add(new Rect(spot - new Vector2(8, 4), w.Size + new Vector2(16, 8)));
-                    Put(w, spot);
-                }
             }
+
+            if (best == float.MaxValue) return;
+            room.Take(new Rect(spot - keep, w.Size + 2 * keep));
+            Put(w, spot);
         }
 
         /// <summary>The square of how far a word's box stands from the nearest of one question's places (or of all the others'),
@@ -452,31 +449,6 @@ namespace Why.Laws
             }
 
             return most;
-        }
-
-        /// <summary>The free place nearest a point, no further off than so much.</summary>
-        void Nearest(Word w, Vector2 point, Vector2 screen, float most)
-        {
-            float best = most * most;
-            Vector2 spot = default, half = w.Size * 0.5f;
-            bool found = false;
-            for (float y = point.y - most; y <= point.y + most; y += 8)
-            {
-                for (float x = point.x - most - half.x; x <= point.x + most + half.x; x += 8)
-                {
-                    float dx = Mathf.Max(Mathf.Abs(point.x - x) - half.x, 0), dy = Mathf.Max(Mathf.Abs(point.y - y) - half.y, 0);
-                    float d = dx * dx + dy * dy;
-                    Vector2 corner = new Vector2(x, y) - half;
-                    if (d >= best || d < 144 || !Free(new Rect(corner - new Vector2(3, 1), w.Size + new Vector2(6, 2)), screen)) continue;
-                    best = d;
-                    spot = corner;
-                    found = true;
-                }
-            }
-
-            if (!found) return;
-            taken.Add(new Rect(spot - new Vector2(5, 3), w.Size + new Vector2(10, 6)));
-            Put(w, spot);
         }
 
         /// <summary>On a tall screen the longer names take two lines and are a little smaller.</summary>

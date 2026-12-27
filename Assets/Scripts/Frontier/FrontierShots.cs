@@ -17,7 +17,8 @@ namespace Why.Frontier
     /// <c>mouse= press= twice= scroll= key= type=</c> (<see cref="FrontierHands"/>) act in the order they are written, once the
     /// view has settled; <c>then=2</c> waits after them (1.2 s), <c>say=1</c> logs what the app now thinks, <c>film=8,.25</c>
     /// takes that many frames that far apart instead of one, <c>cue=2.5:year=2035</c> does a thing at that second of the film (any
-    /// setting, any act of the hands, <c>view=earth,5</c>: a flight of five seconds to a view, <c>fly=4,yaw:30,dist:2</c>: one to a place), <c>cost=0</c> does not measure the frame's cost, <c>bare=1</c> takes
+    /// setting, any act of the hands, <c>view=earth,5</c>: a flight of five seconds to a view, <c>fly=4,yaw:30,dist:2</c>: one to a place), <c>cost=0</c> does not measure the frame's cost,
+    /// <c>slow=1</c> logs every frame of this line that took longer than 50 ms and which layer took it, <c>bare=1</c> takes
     /// the picture without a word on it (the pictures of <see cref="UI.HudViews"/>).
     /// </summary>
     public sealed class FrontierShots : GraphModule
@@ -153,6 +154,8 @@ namespace Why.Frontier
             {
                 string[] parts = line.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
                 if (parts.Length == 0 || parts[0].StartsWith("#", StringComparison.Ordinal)) continue;
+                bool slow = Array.IndexOf(parts, "slow=1") >= 0;
+                if (slow) LayerClock.Start();
                 string shoot = Array.Find(parts, p => p.StartsWith("film=", StringComparison.Ordinal));
                 if (shoot != null) Time.captureDeltaTime = 1 / (shoot.Split(',') is { Length: > 2 } of ? Number(of[2]) : FilmRate);
                 CameraPose pose = root.Rig.Pose;
@@ -186,6 +189,7 @@ namespace Why.Frontier
                         case "then": then = Number(v); break;
                         case "say": say = Number(v) > 0; break;
                         case "cost": cost = Number(v) > 0; break;
+                        case "slow": break;                                                            // heard above, before anything of the line happens
                         case "film": film = v; break;
                         case "cue":
                             int colon = v.IndexOf(':'), equals = v.IndexOf('=');
@@ -296,6 +300,7 @@ namespace Why.Frontier
 
                 if (!cost)
                 {
+                    if (slow) Slow(parts[0]);
                     yield return SmokeChecks.Shot("fr-" + parts[0]);
                     continue;
                 }
@@ -316,8 +321,15 @@ namespace Why.Frontier
                 Debug.Log($"[Why] frontier shots: '{parts[0]}' {(Time.realtimeSinceStartup - from) * 1000 / Mathf.Max(1, frames):0.0} ms a frame at distance {FrontierRoot.Distance:0.####}");
                 QualitySettings.vSyncCount = sync;
                 Application.targetFrameRate = rate;
+                if (slow) Slow(parts[0]);
                 yield return SmokeChecks.Shot("fr-" + parts[0]);
             }
+        }
+
+        static void Slow(string name)
+        {
+            Debug.Log($"[Why] frontier shots: '{name}' {LayerClock.Report(8)}");
+            LayerClock.Stop();
         }
     }
 }

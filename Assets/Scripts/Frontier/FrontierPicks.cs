@@ -215,31 +215,71 @@ namespace Why.Frontier
             return new Pick { Kind = "zone", Name = z.name, Zone = z.Index, Tile = tile, U = m.x / g, V = m.y / g, Data = z };
         }
 
-        /// <summary>The person whose light is nearest on the screen, among the patches around a place.</summary>
-        static Pick Person(Camera cam, Vector2 screen, int tile, Vector2 m)
+        /// <summary>How many patches to every side of the one under the pointer are tried: a head stands well above its feet, and the camera looks flat.</summary>
+        const int Around = 6;
+
+        Pick met;
+        (int tile, int x, int y, float year) who;
+
+        /// <summary>
+        /// The person whose drawn head is under the pointer, the nearest to the eye where heads cover each other; where it is on
+        /// none, the one whose head is nearest. Sized and placed as FrPeople.shader draws them.
+        /// </summary>
+        Pick Person(Camera cam, Vector2 screen, int tile, Vector2 m)
         {
             FrontierLand land = FrontierRoot.Land;
             FrontierPerson.Cell(land, tile, m, out int cx, out int cy);
-            float best = 40f * LabelSystem.UiScale;
-            int bx = 0, by = 0;
-            bool found = false;
-            for (int y = cy - 3; y <= cy + 3; y++)
+            float side = land.Side(tile), dots = Mathf.Max(1, Mathf.Min(cam.pixelWidth, cam.pixelHeight) / 1080f), t = FlowClock.Wrapped;
+            Vector2 centre = land.Centre(tile), focus = new Vector2(FrontierRoot.Focus.x, FrontierRoot.Focus.z);
+            float distance = FrontierRoot.Distance, deep = float.PositiveInfinity, best = 40f * LabelSystem.UiScale;
+            Vector3 eye = cam.transform.position;
+            int hx = 0, hy = 0, nx = 0, ny = 0;
+            bool hit = false, near = false;
+            for (int y = cy - Around; y <= cy + Around; y++)
             {
-                for (int x = cx - 3; x <= cx + 3; x++)
+                for (int x = cx - Around; x <= cx + Around; x++)
                 {
-                    Vector2 q = FrontierPerson.Place(land, tile, x, y);
-                    Vector3 s = cam.WorldToScreenPoint(FrontierRoot.ToWorld(land.PersonAt(tile, q, x, y)));
+                    // the light strolls a little round its place
+                    float turn = 2 * Mathf.PI * FrontierLand.Hash(x, y, 7u) + t * (0.12f + 0.25f * FrontierLand.Hash(x, y, 8u));
+                    Vector2 q = FrontierPerson.Place(land, tile, x, y) + 0.12f * side * new Vector2(Mathf.Cos(turn), Mathf.Sin(turn));
+                    if (land.Rank(tile, q, false).y < 0) continue;              // nobody stands in the sea
+                    Vector3 w = FrontierRoot.ToWorld(land.PersonAt(tile, q, x, y));
+                    w += (eye - w).normalized * (side * 1.2f);
+                    Vector3 s = cam.WorldToScreenPoint(w);
                     if (s.z <= 0) continue;
-                    float d = ((Vector2)s - screen).magnitude;
+                    float own = side * FrontierRoot.PixelsAtOne / (dots * Mathf.Sqrt((centre + q - focus).sqrMagnitude + distance * distance));
+                    float figure = Mathf.Clamp01((own - 8) / 6), tall = 0.84f + 0.26f * FrontierLand.Hash(x, y, 10u);
+                    float size = Mathf.Max(1.1f, own * Mathf.Lerp(0.40f, 0.66f * tall, figure)) * dots;
+                    // the head's middle over its feet, and half its width and height, in the light's own size (FrPeople, WhyHeadSide)
+                    Vector2 off = screen - (Vector2)s;
+                    off.y -= 0.72f * size * figure;
+                    if (Mathf.Abs(off.x) < size * Mathf.Lerp(1, 0.53f, figure) && Mathf.Abs(off.y) < size * Mathf.Lerp(1, 0.72f, figure) && s.z < deep)
+                    {
+                        deep = s.z;
+                        hx = x;
+                        hy = y;
+                        hit = true;
+                    }
+
+                    float d = off.magnitude;
                     if (d >= best) continue;
                     best = d;
-                    bx = x;
-                    by = y;
-                    found = true;
+                    nx = x;
+                    ny = y;
+                    near = true;
                 }
             }
 
-            return found ? Of(FrontierPerson.At(land, tile, bx, by)) : null;
+            if (!hit && !near) return null;
+            (int, int, int, float) one = (tile, hit ? hx : nx, hit ? hy : ny, land.Year);
+            // the same one as a frame ago is not met anew
+            if (met == null || who != one)
+            {
+                who = one;
+                met = Of(FrontierPerson.At(land, one.Item1, one.Item2, one.Item3));
+            }
+
+            return met;
         }
 
         /// <summary>The pick of a person on the ground.</summary>

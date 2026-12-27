@@ -24,7 +24,7 @@ namespace Why.Laws
 
         ClockCase framed;
         int framedRun = -1, framedShape = -1;
-        float lineLeft, lineWide, dragFrom = float.NaN;
+        float lineLeft, lineWide, dragFrom = float.NaN, foldUnder = -1, foldAcross = -1;
         int dragRun;
         bool dragged;
 
@@ -129,6 +129,7 @@ namespace Why.Laws
         void LayFrame()
         {
             framedShape = -1;
+            foldUnder = -1;
             if (unfolded) Unfold(true);
         }
 
@@ -254,8 +255,13 @@ namespace Why.Laws
             // "More" stands under the why, once that is there
             float said = Mathf.Clamp01((time - underFrom) / 0.45f);
             Vector2 size = UiFactory.CanvasSize;
-            float wide = fold.Fit();
-            fold.Place(0.5f * (size.x - wide), under + 13);
+            if (foldUnder != under || foldAcross != size.x)
+            {
+                foldUnder = under;
+                foldAcross = size.x;
+                fold.Place(0.5f * (size.x - fold.Fit()), under + 13);
+            }
+
             fold.Rest = new Color(Plainly.r, Plainly.g, Plainly.b, unfolded ? 0 : said);
             fold.Show(said > 0.01f && !unfolded);
 

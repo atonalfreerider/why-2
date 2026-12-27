@@ -206,6 +206,7 @@ namespace Why.Laws
 
             hot = -1;
             pointed = -1;
+            Tip();
             Say();
         }
 
@@ -216,7 +217,9 @@ namespace Why.Laws
             inside = false;
             held = float.NaN;
             hot = -1;
+            pointed = -1;
             Unfold(false);
+            Tip();
             Say();
         }
 

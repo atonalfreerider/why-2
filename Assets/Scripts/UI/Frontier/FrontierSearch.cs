@@ -384,6 +384,29 @@ namespace Why.UI
             "CHN:Hong Kong 114.1 22.5"
         };
 
+        /// <summary>Goes to a country inside one of the lands as the box would (for a list of pictures); false if it is none of them.</summary>
+        internal static bool Visit(string name)
+        {
+            foreach (string of in Countries)
+            {
+                int colon = of.IndexOf(':'), zone = FrontierRoot.Land.ZoneOf(of.Substring(0, colon));
+                foreach (string country in of.Substring(colon + 1).Split(','))
+                {
+                    string[] at = country.Split(' ');
+                    if (string.Join(" ", at, 0, at.Length - 2) != name || !FrontierPlaces.At(zone, float.Parse(at[at.Length - 2], CultureInfo.InvariantCulture), float.Parse(at[at.Length - 1], CultureInfo.InvariantCulture), out int tile, out Vector2 uv)) continue;
+                    Pick pick = FrontierPlaces.Land(zone);
+                    pick.Tile = tile;
+                    pick.U = uv.x;
+                    pick.V = uv.y;
+                    FrontierState.Picked = FrontierPlaces.Call(pick, name);
+                    FrontierPlaces.Go(pick.World, 1.1f, 1.8f, 38, 0);
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         /// <summary>Other words people use for a land.</summary>
         static string[] Also(string zone)
         {

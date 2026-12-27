@@ -69,6 +69,12 @@ namespace Why.UI
 
         bool open;
 
+        // the drawing the card holds, and how often a writer had asked to be asked again
+        ICardPart part;
+        int asks;
+
+        float CardWidth => portrait ? canvas.x - 2 * HudKit.PortraitMargin : card?.Part != null && card.Part.Wide > 0 ? card.Part.Wide : Width;
+
         /// <summary>The card stands, or is coming; or the reasons do, which take its place in the chain of causes.</summary>
         public bool Open => open || ChainReasons.Open;
 
@@ -193,6 +199,7 @@ namespace Why.UI
         void Ask()
         {
             asked = true;
+            asks = FrontierCards.Asks;
             yearAsked = FrontierRoot.Year;
             nextAsk = Time.unscaledTime + AskEvery;
             pick = FrontierState.Picked;
@@ -271,7 +278,7 @@ namespace Why.UI
         /// <summary>Lays the card out from top to bottom; more words than a glance takes are cut, sentences first.</summary>
         void Build()
         {
-            float width = portrait ? canvas.x - 2 * HudKit.PortraitMargin : Width, inner = width - 2 * Pad;
+            float width = CardWidth, inner = width - 2 * Pad;
             int most = portrait && !unfolded ? 5 : MaxRows, shownRows = Mathf.Min(card.Rows.Count, most);
             string says = card.Text ?? "", from = card.Source ?? "";
             bool folds = false;
@@ -307,6 +314,9 @@ namespace Why.UI
             y += Put(subtitle, card.Subtitle, y, inner);
             if (says.Length > 0) y += 10;
             y += Put(text, says, y, inner);
+            if (part != card.Part) part?.Hide();
+            part = card.Part;
+            if (part != null) y += 10 + part.Build(inside, Pad, y + 10, inner);
             y += shownRows > 0 ? 14 : 0;
             for (int i = 0; i < rows.Count; i++)
             {
@@ -478,7 +488,7 @@ namespace Why.UI
         {
             // the panel for placing oneself stands in the same place, and so do the reasons
             bool want = FrontierState.Picked != null && !FrontierState.Placing && !ChainReasons.Tells;
-            if (want && (!asked || told && card == null || Mathf.Abs(FrontierRoot.Year - yearAsked) > 0.02f && Time.unscaledTime >= nextAsk)) Ask();
+            if (want && (!asked || asks != FrontierCards.Asks || told && card == null || Mathf.Abs(FrontierRoot.Year - yearAsked) > 0.02f && Time.unscaledTime >= nextAsk)) Ask();
             open = want && told && asked && ReferenceEquals(pick, FrontierState.Picked);
             shown = Mathf.MoveTowards(shown, open ? 1 : 0, dt * (open ? 4.5f : 7));
             sincePick += dt;
@@ -498,7 +508,8 @@ namespace Why.UI
             group.alpha = e;
             group.blocksRaycasts = group.interactable = open;
             insideGroup.alpha = Mathf.Lerp(0.25f, 1, fresh);
-            float width = portrait ? canvas.x - 2 * HudKit.PortraitMargin : Width;
+            float width = CardWidth;
+            part?.Tick(dt);
             Rect at = portrait
                 ? new Rect(HudKit.PortraitMargin, foot - (1 - e) * 40, width, height)
                 : new Rect(canvas.x - HudKit.Margin - width + (1 - e) * 36, canvas.y - Top - height, width, height);
@@ -566,6 +577,10 @@ namespace Why.UI
                 if (portrait && FrontierMode.Now != Mode.Where) pose.Target += rig.Cam.transform.up * ((thing.y - 0.5f * (at.yMax + canvas.y - Head)) * unit * p.z);
                 else if (portrait) pose.Target = FrontierPlaces.Lift(rig, pose, pick.World, 0.5f * (at.yMax - Head) * unit);
                 else pose.Target += rig.Cam.transform.right * ((thing.x - canvas.x * 0.55f) * unit * p.z);
+                // from far off a tall card would push the look past the last land, and the present would be left altogether
+                Vector3 over = FrontierRoot.ToFrontier(pose.Target);
+                over.z = Mathf.Clamp(over.z, -5.5f, 5.5f);
+                pose.Target = FrontierRoot.ToWorld(over);
                 FrontierRoot.Fly(rig, pose, 0.9f);
             }
 

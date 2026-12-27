@@ -523,7 +523,7 @@ namespace Why.Frontier
             FrontierShots.Setting("company", v =>
             {
                 quiet = true;
-                if (bodies.TryGetValue(v.Replace('_', ' '), out Body b)) FrontierState.Picked = new Pick { Kind = "company", Name = b.name, Zone = land.Tiles[b.tile].Zone, Tile = b.tile, U = b.bu, V = b.bv, Steps = FrontierLaw.Money(b.value * 1e9) };
+                if (bodies.TryGetValue(v.Replace('_', ' '), out Body b)) FrontierState.Picked = new Pick { Kind = "company", Id = b.id, Name = b.name, Zone = land.Tiles[b.tile].Zone, Tile = b.tile, U = b.bu, V = b.bv, Steps = FrontierLaw.Money(b.value * 1e9) };
             });
             FrontierShots.Setting("rest", v =>
             {
@@ -1162,7 +1162,8 @@ namespace Why.Frontier
 
         void Company(bool on, float d, float dt)
         {
-            bodyShown = Mathf.MoveTowards(bodyShown, on && body != null ? 1 : 0, dt * 1.5f);
+            // the sizes round a body are ten years ahead: while the card says what was locked for one, three and five, they stay away
+            bodyShown = Mathf.MoveTowards(bodyShown, on && body != null && !Laws.ComingLayer.Claims(FrontierState.Picked) ? 1 : 0, dt * 1.5f);
             shellRenderer.enabled = bodyShown > 0.003f && body != null;
             if (!shellRenderer.enabled) return;
             float steps = FrontierLaw.Money(body.value * 1e9);

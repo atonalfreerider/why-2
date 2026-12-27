@@ -18,6 +18,22 @@ namespace Why.Frontier
         public Color Color = FrontierLaw.People;
     }
 
+    /// <summary>A drawn part of a card, under its words: whoever writes a card may bring one (the coming years of a firm and of a state).</summary>
+    public interface ICardPart
+    {
+        /// <summary>How wide the card wants to be on a wide screen (canvas units); 0: as any card.</summary>
+        float Wide { get; }
+
+        /// <summary>Lays itself out in the card, its left top at (left, y), so wide; returns its height. Called whenever the card is.</summary>
+        float Build(RectTransform card, float left, float y, float width);
+
+        /// <summary>The card no longer holds it.</summary>
+        void Hide();
+
+        /// <summary>A frame while the card stands.</summary>
+        void Tick(float dt);
+    }
+
     /// <summary>What the panel says about a picked thing: a title, one plain sentence, a few rows, and what can be done.</summary>
     public sealed class Card
     {
@@ -34,6 +50,9 @@ namespace Why.Frontier
         public readonly List<(string label, Action act)> Buttons = new List<(string, Action)>();
 
         public Color Accent = FrontierLaw.People;
+
+        /// <summary>A drawing under the words, or null.</summary>
+        public ICardPart Part;
 
         public Card Row(string label, string value, float share = float.NaN, Color? color = null, float solid = 1)
         {
@@ -67,6 +86,16 @@ namespace Why.Frontier
         /// <summary>Who writes the cards while the present is seen by its causes, whatever the kind.</summary>
         public static void RegisterWhy(Func<Pick, Card> write) => why = write;
 
+        static Func<Pick, Card, Card> coming;
+
+        /// <summary>Who has the last word on a card of the present: it may put another in its place or add to it (null: nobody wrote one).</summary>
+        public static void RegisterComing(Func<Pick, Card, Card> write) => coming = write;
+
+        /// <summary>Raised by a writer whose card has turned to its other side: the panel asks again.</summary>
+        public static int Asks { get; private set; }
+
+        public static void AskAgain() => Asks++;
+
         /// <summary>The card of a pick under the mode and the lens in use, or null when nobody writes one.</summary>
         public static Card For(Pick pick)
         {
@@ -74,13 +103,15 @@ namespace Why.Frontier
             if (FrontierMode.Now == Mode.Why && why?.Invoke(pick) is Card cause) return cause;
             string kind = pick.Kind ?? "";
             Card card = writers.TryGetValue(kind + "|" + FrontierState.Lens, out Func<Pick, Card> own) ? own(pick) : null;
-            return card ?? (writers.TryGetValue(kind, out Func<Pick, Card> write) ? write(pick) : null);
+            card ??= writers.TryGetValue(kind, out Func<Pick, Card> write) ? write(pick) : null;
+            return coming != null ? coming(pick, card) : card;
         }
 
         internal static void Reset()
         {
             writers.Clear();
             why = null;
+            coming = null;
         }
     }
 }

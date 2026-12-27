@@ -1135,7 +1135,8 @@ namespace Why.Frontier
                 bool kept = c.income.Value >= 0, owns = c.Beside > 0;
                 string about = owns ? "≈" : "";   // how much of its profit is work is judged
                 if (owns && c.Earned <= 0) card.Row("Sold in a year", sold);
-                else card.Row((kept ? "Left" : "Lost") + (sold == null ? " in a year" : (kept ? " of " : ", with ") + sold + " sold"), about + FrontierLaw.Money(Math.Abs(c.Earned) * 1e9, 3));
+                // where its coming years were forecast from its last four quarters, this says which year it is of
+                else card.Row((kept ? "Left" : "Lost") + (sold == null ? " in a year" : (kept ? " of " : ", with ") + sold + " sold" + (Laws.LawDesk.Today?.FirmOf(c.id)?.salesNow != null ? " in its last full year" : "")), about + FrontierLaw.Money(Math.Abs(c.Earned) * 1e9, 3));
                 if (c.Spike > 0) card.Row("Beyond an ordinary 10%", about + FrontierLaw.Money(c.Spike * 1e9, 3), Mathf.Clamp01((float)(c.Spike / c.revenue)), FrontierLaw.Capital);
                 else if (kept && !owns) card.Row("Beyond an ordinary 10%", "nothing");
                 if (owns) card.Row("Gains beside its work", "≈" + FrontierLaw.Money(c.Beside * 1e9, 3));

@@ -22,7 +22,9 @@ Shader "Why/LwRootLimb"
             #pragma multi_compile_instancing
             #include "LwRoot.hlsl"
 
-            float4 _LwLimb[32];     // of each limb: how lit it is, its light
+            float4 _LwLimb[32];     // of each limb: how lit it is, its light, how much of it is gone
+            float4 _LwLimbTo[32];   // of a side limb: where its figure's middle stands now
+            float4 _LwLimbAt[32];   // and where it is in the roots' own places, with how large the figure is
             float4 _LwGlint;        // where a light on its way is (in the roots' axes), how far it reaches
             float _LwWide;          // the limbs' breadth
 
@@ -32,7 +34,7 @@ Shader "Why/LwRootLimb"
                 float3 off : NORMAL;        // from there to the corner
                 float4 info : TEXCOORD0;    // limb, tier, how far down the root (0 to 1), chance
                 float4 bary : TEXCOORD1;
-                float4 turns : TEXCOORD2;
+                float4 turns : TEXCOORD2;   // which sides are where the form turns; how much this corner goes where the figure goes
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -54,13 +56,14 @@ Shader "Why/LwRootLimb"
                 UNITY_SETUP_INSTANCE_ID(v);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
                 int l = (int)(v.info.x + 0.5);
-                float3 p = LwPlace(v.pos) + v.off * _LwWide;
+                // a side limb ends in its figure wherever the shape of the screen or a near look has taken that
+                float3 p = lerp(LwPlace(v.pos), _LwLimbTo[l].xyz + (v.pos - _LwLimbAt[l].xyz) * _LwLimbAt[l].w, v.turns.w) + v.off * _LwWide;
                 o.at = TransformObjectToWorld(p);
                 o.positionCS = TransformWorldToHClip(o.at);
                 o.bary = v.bary;
                 o.turns = v.turns.xyz;
                 o.face = float4(v.info.y, v.info.w, _LwLimb[l].x, _LwLimb[l].y);
-                o.down = float2(v.info.z, LwShown(v.pos));
+                o.down = float2(v.info.z, LwShown(v.pos) * (1.0 - _LwLimb[l].z));
                 o.own = p;
                 if (o.down.y <= 0.004) o.positionCS = float4(0, 0, -10, 1);
                 return o;

@@ -94,6 +94,18 @@ namespace Why.UI
         HudTooltip tooltip;
         HudHelp help;
         HudViews views;
+
+        static string said;
+        static int sheetFrame = -9;
+
+        /// <summary>A sentence that stands under the view's name in place of its own, while a part of the view is looked at more closely
+        /// (null: the view's own).</summary>
+        public static void Say(string sentence) => said = sentence;
+
+        /// <summary>A sheet (the help, the ways to see) is open, or was closed just now: the keys and clicks are its own.</summary>
+        public static bool SheetUp => Time.frameCount - sheetFrame <= 1;
+
+        string saidShown;
         HudStats stats;
 
         Vector2 laidOutSize, brandSize;
@@ -250,12 +262,13 @@ namespace Why.UI
         void WriteTitle(float room)
         {
             presetTitle.text = titleName;
-            presetSubtitle.text = titleSentence;
+            string sentence = said ?? titleSentence;
+            presetSubtitle.text = sentence;
             if (titleWhen == null) return;
             string when = "<color=#" + UiFactory.Hex(Color.Lerp(GraphStyle.TextDim, GraphStyle.Text, 0.3f)) + ">" + titleWhen + "</color>";
             string both = titleName + "<space=14><size=" + presetSubtitle.fontSize.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + ">" + when + "</size>";
             if (!ScreenLayout.IsPortrait && HudKit.Measure(presetTitle, both).x <= room) presetTitle.text = both;
-            else presetSubtitle.text = "<line-height=" + WhenRow + ">" + when + "\n</line-height>" + titleSentence;
+            else presetSubtitle.text = "<line-height=" + WhenRow + ">" + when + "\n</line-height>" + sentence;
         }
 
         /// <summary>A view's name and the sentence under it: the universe's own, else the preset's.</summary>
@@ -494,6 +507,12 @@ namespace Why.UI
                 FollowTier();
             }
 
+            if (said != saidShown)
+            {
+                saidShown = said;
+                LayoutTitle();
+            }
+
             titleFade.Tick(dt);
             presetFade.Tick(dt);
             topButtonsFade.Tick(dt);
@@ -511,12 +530,20 @@ namespace Why.UI
         void FollowTier()
         {
             if (root.Rig.UserActive) wandered = true;
+            // "The rules" is no moment on the line: all three tiers hang there, however one turns the fan
+            if (root.CurrentPreset != null && root.CurrentPreset.Id == Why.Laws.RootsFrame.View)
+            {
+                legend.SetTier(-1);
+                return;
+            }
+
             int tier = wandered || !track.ViewTier(out int own) ? track.Covered > 0.9f ? -1 : HudTimeTrack.TierAt(track.Centre) : own;
             legend.SetTier(tier);
         }
 
         void HandleKeys(bool tour)
         {
+            if (help.Open || views != null && views.Open) sheetFrame = Time.frameCount;
             Keyboard kb = Keyboard.current;
             if (kb == null || HudKit.TypingInField()) return;
 

@@ -29,7 +29,7 @@ namespace Why.Laws
         readonly Canvas canvas;
         readonly Word bang, follow, could, card, begun;
         readonly Word[] questions, figures;
-        readonly TextMeshProUGUI cardName, begunText;
+        readonly TextMeshProUGUI cardName, cardGrade, begunText;
         readonly RawImage cardFormula;
         readonly TextMeshProUGUI[] figureName;
         readonly RawImage[] figureFormula;
@@ -46,6 +46,8 @@ namespace Why.Laws
         RootPart carded;
         int cardedOther = -1;
         Law begunOf;
+
+        int hotShown = -1;
 
         static readonly Color Name = GraphStyle.Text, Quiet = new Color(0.66f, 0.70f, 0.78f), Sign = new Color(0.74f, 0.80f, 0.92f);
 
@@ -77,6 +79,7 @@ namespace Why.Laws
             Image plate = UiFactory.Panel(card.At, "Plate", new Color(0.02f, 0.024f, 0.034f, 1f), false);
             plate.rectTransform.Fill();
             cardName = HudKit.Line(card.At, "Name", "", 19, Name);
+            cardGrade = HudKit.Line(card.At, "Grade", "", 16, Quiet);
             cardFormula = Picture(card.At);
 
             begun = Block(to, "Begun");
@@ -169,6 +172,37 @@ namespace Why.Laws
             w.At.anchoredPosition = at;
         }
 
+        /// <summary>Canvas units to a pixel.</summary>
+        public float Scale => Mathf.Max(canvas.scaleFactor, 1e-3f);
+
+        /// <summary>The view changes: the words of the picture that was are gone at once.</summary>
+        public void Hush()
+        {
+            whole = close = 0;
+            laid = false;
+            settled = 0;
+            Show(bang, 0);
+            Show(follow, 0);
+            Show(could, 0);
+            foreach (Word w in questions) Show(w, 0);
+            foreach (Word w in figures) Show(w, 0);
+        }
+
+        /// <summary>A figure's name with the formula of its kind under it, for a near look on a screen of this shape and no wider than so much;
+        /// returns its size.</summary>
+        public Vector2 Block(int f, bool portrait, float most)
+        {
+            figureName[f].fontSize = portrait ? 20 : 23;
+            Vector2 name = HudKit.Measure(figureName[f], data.forms[f].name);
+            Vector2 formula = Set(figureFormula[f], FormulaOf(f), portrait ? 21 : 24, Mathf.Min(most, 500));
+            Vector2 size = new Vector2(Mathf.Max(name.x, formula.x), name.y + 8 + formula.y);
+            figures[f].Size = size;
+            figures[f].At.sizeDelta = size;
+            figureName[f].rectTransform.Place(new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, name);
+            figureFormula[f].rectTransform.Place(new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, formula);
+            return size;
+        }
+
         /// <summary>Nothing of the words stands or is going.</summary>
         public bool Still => whole <= 0 && close <= 0 && !card.Stands && !begun.Stands;
 
@@ -180,7 +214,7 @@ namespace Why.Laws
             Vector2Int screen = new Vector2Int(cam.pixelWidth, cam.pixelHeight);
             // (a far corner of the fan tells whether the roots themselves are still on their way)
             Vector3 probe = layer.World(layer.Placed(new Vector3(-6, -5, 0)));
-            bool moved = (cam.transform.position - lastEye).sqrMagnitude > 1e-6f || Quaternion.Angle(cam.transform.rotation, lastLook) > 0.05f ||
+            bool moved = layer.Spreading || (cam.transform.position - lastEye).sqrMagnitude > 1e-6f || Quaternion.Angle(cam.transform.rotation, lastLook) > 0.05f ||
                          (probe - lastProbe).sqrMagnitude > 1e-4f || screen != lastScreen || look != lastNear || !Mathf.Approximately(scale, lastScale);
             if (moved)
             {
@@ -210,6 +244,18 @@ namespace Why.Laws
             Show(follow, whole);
             Show(could, whole);
             foreach (Word w in questions) Show(w, whole);
+            if (layer.Hot != hotShown)
+            {
+                // the question whose root is under the pointer stands out with it
+                hotShown = layer.Hot;
+                for (int q = 0; q < questions.Length; q++)
+                {
+                    TextMeshProUGUI t = questions[q].At.GetComponentInChildren<TextMeshProUGUI>(true);
+                    t.color = hotShown < 0 || hotShown == q || hotShown >= questions.Length ? (hotShown == q ? Color.white : Name) : Quiet;
+                    t.fontStyle = hotShown == q ? FontStyles.Underline : FontStyles.Normal;
+                }
+            }
+
             for (int f = 0; f < figures.Length; f++) Show(figures[f], data.forms[f].question == look ? close : 0);
 
             Card(layer, cam, scale, full);
@@ -260,54 +306,61 @@ namespace Why.Laws
             Shape(portrait);
             float unit = cam.pixelHeight / (2 * Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad)) * layer.Scale / scale;
             taken.Clear();
-            // the time bar and the view's title
-            taken.Add(new Rect(0, 0, screen.x, portrait ? 130 : 88));
+            if (look >= 0)
+            {
+                Near(layer, cam, scale, look, screen);
+                return;
+            }
+
+            // the time bar with the key over it at the left, and the view's title
+            taken.Add(new Rect(0, 0, screen.x, portrait ? 188 : 88));
+            if (!portrait) taken.Add(new Rect(0, 0, 400, 138));
             taken.Add(portrait ? new Rect(0, screen.y - 150, screen.x, 150) : new Rect(0, screen.y - 110, 600, 110));
             // the buttons at the upper right
             if (!portrait) taken.Add(new Rect(screen.x - 250, screen.y - 66, 250, 66));
 
             // the limbs: no name stands on them
-            for (int l = 0; look < 0 && l < layer.LimbCount; l++)
+            for (int l = 0; l < layer.LimbCount; l++)
             {
-                Vector3[] line = layer.Limb(l);
-                for (int i = 0; i < line.Length - 1; i++)
+                for (int i = 0; i < layer.Points(l) - 1; i++)
                 {
-                    Vector2 a = On(cam, layer.World(layer.Placed(line[i])), scale), b = On(cam, layer.World(layer.Placed(line[i + 1])), scale);
-                    float wide = layer.LimbThick(l, i / (float)(line.Length - 1)) * unit / Mathf.Max(0.1f, cam.WorldToScreenPoint(layer.World(layer.Placed(line[i]))).z);
+                    Vector3 from = layer.World(layer.LimbPoint(l, i));
+                    Vector2 a = On(cam, from, scale), b = On(cam, layer.World(layer.LimbPoint(l, i + 1)), scale);
+                    float wide = layer.LimbThick(l, i / (float)(layer.Points(l) - 1)) * unit / Mathf.Max(0.1f, cam.WorldToScreenPoint(from).z);
                     int steps = 1 + (int)((b - a).magnitude / Mathf.Max(wide, 6));
                     for (int k = 0; k <= steps; k++) taken.Add(new Rect(Vector2.Lerp(a, b, k / (float)steps) - Vector2.one * wide, Vector2.one * wide * 2));
                 }
             }
 
-            for (int k = 0; look < 0 && k < 6; k++)
+            // our own line: the lit path out of the Big Bang
+            for (int i = 0; i <= 40; i++) taken.Add(new Rect(On(cam, layer.OurLine(i / 40f), scale) - new Vector2(16, 12), new Vector2(32, 24)));
+
+            for (int k = 0; k < 6; k++)
             {
-                float h = 0.3f + 0.2f * k, r = 0.2f + h * 0.62f;
+                float h = 0.5f + 0.2f * k, r = 0.2f + h * 0.62f;
                 Vector2 a = On(cam, layer.World(layer.Placed(new Vector3(-r, h, 0))), scale), b = On(cam, layer.World(layer.Placed(new Vector3(r, h, 0))), scale);
                 taken.Add(new Rect(a.x, a.y - 12, b.x - a.x, 24));
             }
 
-            for (int o = 0; look < 0 && o < data.others.Length; o++)
+            for (int o = 0; o < data.others.Length; o++)
             {
                 Vector3[] line = data.others[o].Points;
                 for (int i = 0; i < line.Length; i += 2) taken.Add(new Rect(On(cam, layer.World(layer.Placed(line[i])), scale) - Vector2.one * 8, Vector2.one * 16));
             }
 
             // the figures themselves
-            for (int f = 0; look < 0 && f < figures.Length; f++)
+            for (int f = 0; f < figures.Length; f++)
             {
                 Rect box = layer.FigureBox(cam, f);
                 taken.Add(new Rect(box.position / scale, box.size / scale));
             }
 
-            if (look >= 0)
-            {
-                Near(layer, cam, scale, unit, look, screen);
-                return;
-            }
-
             foreach (Word w in questions) w.Stands = false;
             bang.Stands = follow.Stands = could.Stands = false;
             Vector2 middle = On(cam, layer.World(Vector3.zero), scale);
+            // (the stone itself is taken: its name stands beside it and is not lost under it)
+            float stone = RootsBuild.Stone * unit / Mathf.Max(0.1f, cam.WorldToScreenPoint(layer.World(Vector3.zero)).z);
+            taken.Add(new Rect(middle - new Vector2(stone * 0.8f, stone * 1.15f), new Vector2(stone * 1.6f, stone * 2.3f)));
             Nearest(bang, middle, screen, 260);
 
             // what can follow: by the cone; the other universes: by the far ends of their lines
@@ -318,20 +371,20 @@ namespace Why.Laws
                 if (o.Points.Length >= 4 && o.Points[o.Points.Length - 1].x > end.x) end = o.Points[o.Points.Length - 1];
             }
 
-            if (end.x > 0) Nearest(could, On(cam, layer.World(layer.Placed(end)), scale), screen, 240);
+            if (end.x > 0) Nearest(could, On(cam, layer.World(layer.Placed(end)), scale), screen, 320);
 
-            // each question in the free black nearest its own root (limbs and figures), and nearer to that than to any other's
+            // each question beside its own main limb where that divides; farther from it only where there is no room, and never nearer
+            // another's root than its own
             points.Clear();
             owners.Clear();
             for (int l = 0; l < layer.LimbCount; l++)
             {
                 int q = layer.QuestionOf(l);
                 if (q < 0) continue;
-                Vector3[] line = layer.Limb(l);
                 // (the upper ends of the main limbs run together: they say nothing about whose a place is)
-                for (int i = line.Length / 3; i < line.Length; i++)
+                for (int i = layer.Points(l) / 3; i < layer.Points(l); i++)
                 {
-                    points.Add(On(cam, layer.World(layer.Placed(line[i])), scale));
+                    points.Add(On(cam, layer.World(layer.LimbPoint(l, i)), scale));
                     owners.Add(q);
                 }
             }
@@ -351,20 +404,26 @@ namespace Why.Laws
             for (int q = 0; q < questions.Length; q++)
             {
                 Word w = questions[q];
+                // a root that has left the picture has no name in it
+                bool seen = false;
+                for (int i = 0; i < points.Count && !seen; i++) seen = owners[i] == q && new Rect(Vector2.zero, screen).Contains(points[i]);
+                if (!seen) continue;
+                Vector2 fork = On(cam, layer.World(layer.Fork(q)), scale);
                 float best = float.MaxValue;
                 Vector2 spot = default;
                 Vector2 half = w.Size * 0.5f;
-                for (float y = half.y + 10; y < screen.y - half.y - 10; y += 16)
+                for (float y = half.y + 10; y < screen.y - half.y - 10; y += 8)
                 {
-                    for (float x = half.x + 10; x < screen.x - half.x - 10; x += 16)
+                    for (float x = half.x + 10; x < screen.x - half.x - 10; x += 8)
                     {
-                        float own = Near(x, y, half, q, true, best * best);
-                        if (own >= best * best) continue;
-                        own = Mathf.Sqrt(own);
+                        float dx = Mathf.Max(Mathf.Abs(fork.x - x) - half.x, 0), dy = Mathf.Max(Mathf.Abs(fork.y - y) - half.y, 0);
+                        float away = Mathf.Sqrt(dx * dx + dy * dy);
+                        if (away >= best) continue;
+                        float own = Mathf.Sqrt(Near(x, y, half, q, true, 250000));
                         // a place as near to another's root says nothing: it costs
-                        float cost = own + 3 * Mathf.Max(0, own + 18 - Mathf.Sqrt(Near(x, y, half, q, false, (own + 18) * (own + 18))));
+                        float cost = away + 0.5f * own + 3 * Mathf.Max(0, own + 16 - Mathf.Sqrt(Near(x, y, half, q, false, (own + 16) * (own + 16))));
                         Vector2 corner = new Vector2(x, y) - half;
-                        if (cost >= best || !Free(new Rect(corner - new Vector2(10, 6), w.Size + new Vector2(20, 12)), screen)) continue;
+                        if (cost >= best || !Free(new Rect(corner - new Vector2(8, 4), w.Size + new Vector2(16, 8)), screen)) continue;
                         best = cost;
                         spot = corner;
                     }
@@ -372,7 +431,7 @@ namespace Why.Laws
 
                 if (best < float.MaxValue)
                 {
-                    taken.Add(new Rect(spot - new Vector2(10, 6), w.Size + new Vector2(20, 12)));
+                    taken.Add(new Rect(spot - new Vector2(8, 4), w.Size + new Vector2(16, 8)));
                     Put(w, spot);
                 }
             }
@@ -452,101 +511,20 @@ namespace Why.Laws
             w.At.sizeDelta = w.Size;
         }
 
-        /// <summary>Under each figure of the near look its name and the formula of its kind, else beside it or over it: on no figure, no root
-        /// of their own and no other word.</summary>
-        void Near(RootsLayer layer, Camera cam, float scale, float unit, int look, Vector2 screen)
+        /// <summary>Under each figure of the near look its name and the formula of its kind: the figures have been set so far apart that each
+        /// block has its own room (RootsLayer.NearPose).</summary>
+        void Near(RootsLayer layer, Camera cam, float scale, int look, Vector2 screen)
         {
             bool portrait = screen.y > screen.x;
-            float letter = portrait ? 17 : 24;
-            // every figure of this question is there before any word looks for its place
+            float cell = screen.x / (portrait ? 1 : 4);
             for (int f = 0; f < figures.Length; f++)
             {
-                if (data.forms[f].question != look) continue;
-                Rect box = layer.FigureBox(cam, f, true);
-                taken.Add(new Rect(box.position / scale, box.size / scale));
-            }
-
-            int solid = taken.Count;
-            // the other figures and these roots too, while there is room beside them: they are dim
-            for (int f = 0; f < figures.Length; f++)
-            {
-                if (data.forms[f].question == look) continue;
-                Rect box = layer.FigureBox(cam, f);
-                taken.Add(new Rect(box.position / scale, box.size / scale));
-            }
-
-            for (int l = 0; l < layer.LimbCount; l++)
-            {
-                if (layer.QuestionOf(l) != look) continue;
-                Vector3[] line = layer.Limb(l);
-                for (int i = 0; i < line.Length - 1; i++)
-                {
-                    Vector2 a = On(cam, layer.World(layer.Placed(line[i])), scale), b = On(cam, layer.World(layer.Placed(line[i + 1])), scale);
-                    float wide = layer.LimbThick(l, i / (float)(line.Length - 1)) * unit / Mathf.Max(0.1f, cam.WorldToScreenPoint(layer.World(layer.Placed(line[i]))).z);
-                    int steps = 1 + (int)((b - a).magnitude / Mathf.Max(wide, 8));
-                    for (int k = 0; k <= steps; k++) taken.Add(new Rect(Vector2.Lerp(a, b, k / (float)steps) - Vector2.one * wide, Vector2.one * wide * 2));
-                }
-            }
-
-            int limbs = taken.Count - solid;
-            for (int f = 0; f < figures.Length; f++)
-            {
-                if (data.forms[f].question != look) continue;
                 Word w = figures[f];
-                figureName[f].fontSize = portrait ? 18 : 23;
-                Vector2 name = HudKit.Measure(figureName[f], data.forms[f].name);
-                Vector2 formula = Set(figureFormula[f], FormulaOf(f), letter, portrait ? screen.x - 40 : 480);
-                Vector2 size = new Vector2(Mathf.Max(name.x, formula.x), name.y + 8 + formula.y);
-                w.Size = size;
-                w.At.sizeDelta = size;
-                figureName[f].rectTransform.Place(new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, name);
-                figureFormula[f].rectTransform.Place(new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, formula);
-
-                Rect box = layer.FigureBox(cam, f, true);
-                box = new Rect(box.position / scale, box.size / scale);
-                if (!Beside(w, box, screen))
-                {
-                    // no room clear of the roots: they are dim behind it
-                    taken.RemoveRange(solid, limbs);
-                    limbs = 0;
-                    if (!Beside(w, box, screen))
-                    {
-                        Vector2 at = new Vector2(Mathf.Clamp(box.center.x - size.x * 0.5f, 10, screen.x - size.x - 10), Mathf.Clamp(box.yMin - size.y - 6, 8, screen.y - size.y - 8));
-                        taken.Add(new Rect(at, size));
-                        Put(w, at);
-                    }
-                }
+                if (data.forms[f].question != look) continue;
+                if (w.Size.x > screen.x - 20) Block(f, portrait, cell - 20);
+                Vector2 under = On(cam, layer.World(layer.WordsAt(f)), scale);
+                Put(w, new Vector2(Mathf.Clamp(under.x - w.Size.x * 0.5f, 8, Mathf.Max(8, screen.x - w.Size.x - 8)), under.y - w.Size.y));
             }
-        }
-
-        /// <summary>The free place by a figure that costs least: under it first, then beside it, then over it.</summary>
-        bool Beside(Word w, Rect box, Vector2 screen)
-        {
-            Vector2 size = w.Size, spot = default;
-            float best = float.MaxValue;
-            for (int way = 0; way < 4; way++)
-            {
-                for (float off = 6; off < 130; off += 12)
-                {
-                    for (int k = -4; k <= 4; k++)
-                    {
-                        float along = k / 4f;
-                        Vector2 at = way == 0 ? new Vector2(box.center.x - size.x * 0.5f + along * box.width * 0.6f, box.yMin - off - size.y)
-                            : way == 1 ? new Vector2(box.xMin - off - size.x, box.center.y - size.y * 0.5f + along * box.height * 0.5f)
-                            : way == 2 ? new Vector2(box.xMax + off, box.center.y - size.y * 0.5f + along * box.height * 0.5f)
-                            : new Vector2(box.center.x - size.x * 0.5f + along * box.width * 0.6f, box.yMax + off);
-                        float cost = off + Mathf.Abs(along) * 40 + (way == 0 ? 0 : way == 3 ? 90 : 45);
-                        if (cost >= best || !Free(new Rect(at - new Vector2(10, 5), size + new Vector2(20, 10)), screen)) continue;
-                        best = cost;
-                        spot = at;
-                    }
-                }
-            }
-
-            if (best == float.MaxValue) return false;
-            taken.Add(new Rect(spot - new Vector2(10, 5), size + new Vector2(20, 10)));
-            Put(w, spot);
-            return true;
         }
 
         // ------------------------------------------------------------------ the pointer's card, and where a law began
@@ -558,12 +536,6 @@ namespace Why.Laws
             foreach (Word w in figures) sum += Over(r, w);
             foreach (Word w in questions) sum += Over(r, w);
             return sum + Over(r, bang) + Over(r, follow) + Over(r, could);
-        }
-
-        static float Common(Rect a, Rect b)
-        {
-            float x = Mathf.Min(a.xMax, b.xMax) - Mathf.Max(a.xMin, b.xMin), y = Mathf.Min(a.yMax, b.yMax) - Mathf.Max(a.yMin, b.yMin);
-            return x > 0 && y > 0 ? x * y : 0;
         }
 
         static float Over(Rect r, Word w)
@@ -582,56 +554,60 @@ namespace Why.Laws
             {
                 carded = over;
                 cardedOther = other;
-                Law law = over != null ? book.Of(over.Law) : book.Of("universe-models");
+                bool ours = over == null && other == layer.Ours;
+                Law law = over != null ? book.Of(over.Law) : book.Of(ours ? "friedmann" : "universe-models");
                 if (law == null) return;
-                string words = over != null ? law.name : data.others[Mathf.Clamp(other, 0, data.others.Length - 1)].name;
+                string words = over != null ? law.name : ours ? "Our own universe" : data.others[Mathf.Clamp(other, 0, data.others.Length - 1)].name;
                 LawFormula formula = over != null ? law.formula : book.Of("friedmann")?.formula;
                 if (over == null) words = char.ToUpperInvariant(words[0]) + words.Substring(1);
+                // how surely it holds, in a word, where that is not sure
+                string grade = over != null && law.Grade != LawGrade.Law && law.Grade != LawGrade.Rule ? law.GradeWords : "";
 
                 cardName.text = words;
+                cardGrade.text = grade;
                 Vector2 name = HudKit.Measure(cardName, words);
+                Vector2 kind = grade.Length > 0 ? HudKit.Measure(cardGrade, grade) : Vector2.zero;
                 Vector2 sign = Set(cardFormula, formula, 24, 440);
-                Vector2 size = new Vector2(Mathf.Max(name.x, sign.x) + 28, name.y + sign.y + (sign.y > 0 ? 32 : 22));
+                Vector2 size = new Vector2(Mathf.Max(name.x, Mathf.Max(kind.x, sign.x)) + 28, name.y + kind.y + sign.y + (sign.y > 0 ? 32 : 22));
                 card.Size = size;
                 card.At.sizeDelta = size;
                 cardName.rectTransform.Place(new Vector2(0, 1), new Vector2(0, 1), new Vector2(14, -10), name);
+                cardGrade.gameObject.SetActive(grade.Length > 0);
+                cardGrade.rectTransform.Place(new Vector2(0, 1), new Vector2(0, 1), new Vector2(14, -10 - name.y), kind);
                 cardFormula.rectTransform.Place(Vector2.zero, Vector2.zero, new Vector2(14, 12), sign);
             }
 
             if (on)
             {
                 Vector2 screen = new Vector2(cam.pixelWidth, cam.pixelHeight) / scale, p = layer.CardAt(cam) / scale;
-                // beside the figure it speaks of, not over it, and on no word
-                Rect figure = default;
-                if (over != null && over.Figure >= 0)
-                {
-                    Rect box = layer.FigureBox(cam, over.Figure);
-                    figure = new Rect(box.position / scale, box.size / scale);
-                }
-
                 Vector2 spot = default;
                 float best = float.MaxValue;
-                for (int way = 0; way < 20; way++)
+                // right beside the piece it speaks of; farther only where that would lie on a word
+                for (int way = 0; way < 24; way++)
                 {
-                    Vector2 at;
-                    if (way < 16)
-                    {
-                        float off = 24 + 70 * (way / 4);
-                        at = p + new Vector2(way % 2 == 0 ? off : -off - card.Size.x, way % 4 < 2 ? -card.Size.y - off * 0.6f : off * 0.6f);
-                    }
-                    else if (figure.width <= 0) break;
-                    else
-                    {
-                        at = way == 16 ? new Vector2(figure.xMax + 8, p.y - card.Size.y * 0.5f)
-                            : way == 17 ? new Vector2(figure.xMin - 8 - card.Size.x, p.y - card.Size.y * 0.5f)
-                            : way == 18 ? new Vector2(p.x - card.Size.x * 0.5f, figure.yMax + 8)
-                            : new Vector2(p.x - card.Size.x * 0.5f, figure.yMin - 8 - card.Size.y);
-                    }
-
+                    float off = 20 + 46 * (way / 8);
+                    int side = way % 8;
+                    Vector2 at = side < 4
+                        ? p + new Vector2(side % 2 == 0 ? off : -off - card.Size.x, side < 2 ? -card.Size.y - off * 0.3f : off * 0.3f)
+                        : side < 6 ? p + new Vector2(side == 4 ? off : -off - card.Size.x, -card.Size.y * 0.5f)
+                        : p + new Vector2(-card.Size.x * 0.5f, side == 6 ? off : -off - card.Size.y);
                     at.x = Mathf.Clamp(at.x, 8, Mathf.Max(8, screen.x - card.Size.x - 8));
                     at.y = Mathf.Clamp(at.y, 8, Mathf.Max(8, screen.y - card.Size.y - 8));
                     Rect r = new Rect(at, card.Size);
-                    float cost = Covers(r) * 10 + Common(r, figure) + (r.center - p).magnitude;
+                    float cost = Covers(r) * 10 + (r.center - p).magnitude + (r.Contains(p) ? 5000 : 0);
+                    if (over == null)
+                    {
+                        // a universe: the card lies neither on the Big Bang nor on any of the five lines
+                        if (r.Overlaps(new Rect(On(cam, layer.World(Vector3.zero), scale) - new Vector2(80, 90), new Vector2(160, 240)))) cost += 3000;
+                        foreach (RootsData.Other o in data.others)
+                        {
+                            for (int i = 0; i < o.Points.Length; i += 2)
+                            {
+                                if (r.Contains(On(cam, layer.World(layer.Placed(o.Points[i])), scale))) cost += 400;
+                            }
+                        }
+                    }
+
                     if (cost >= best) continue;
                     best = cost;
                     spot = at;
@@ -657,15 +633,20 @@ namespace Why.Laws
                     if (begunOf != law)
                     {
                         begunOf = law;
-                        begunText.text = law.name + "\n<size=85%><color=#B9C4DC>began to rule here</color></size>";
+                        // only what holds began to rule; a model and a guess speak of what began, and are not said to have ruled
+                        string what = law.Grade == LawGrade.Model ? "a model of what began here"
+                            : law.Grade == LawGrade.Conjecture ? "a guess about what began here" : "began to rule here";
+                        begunText.text = law.name + "\n<size=85%><color=#B9C4DC>" + what + "</color></size>";
                         Vector2 size = HudKit.Measure(begunText, begunText.text);
-                        begun.Size = size;
-                        begun.At.sizeDelta = size;
+                        // (with air round the words: the labels of the picture keep that far off)
+                        begun.Size = size + new Vector2(20, 24);
+                        begun.At.sizeDelta = begun.Size;
                         begunText.rectTransform.Fill();
+                        begunText.alignment = TextAlignmentOptions.Center;
                     }
 
                     Vector2 screen = new Vector2(cam.pixelWidth, cam.pixelHeight) / scale, p = (Vector2)s / scale;
-                    Vector2 at = p + new Vector2(-begun.Size.x * 0.5f, 26);
+                    Vector2 at = p + new Vector2(-begun.Size.x * 0.5f, 14);
                     at.x = Mathf.Clamp(at.x, 8, screen.x - begun.Size.x - 8);
                     if (at.y + begun.Size.y > screen.y - 8) at.y = p.y - 26 - begun.Size.y;
                     Put(begun, at);

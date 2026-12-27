@@ -23,20 +23,19 @@ namespace Why.Laws
 
         float netLong = 1;
 
-        /// <summary>How far each figure leans toward the eye, so that one looks into the bowl, onto the floors and down the funnel.</summary>
+        /// <summary>How far each figure leans toward the eye (RootsBuild.Tilt), in radians.</summary>
         float[] tilt;
+
+        /// <summary>How long each figure has stood still under the pointer: its clock waits while one of its laws is pointed at.</summary>
+        float[] held;
         int chanceRows = 1;
         float motionTime;
 
         void BuildMotion()
         {
             tilt = new float[data.forms.Length];
-            for (int i = 0; i < tilt.Length; i++)
-            {
-                string id = data.forms[i].id;
-                float degrees = id == "balance" ? 46 : id == "spread" ? 34 : id == "pull" ? 26 : id == "disorder" ? 14 : id == "game" ? 20 : id == "selection" ? 10 : 0;
-                tilt[i] = degrees * Mathf.Deg2Rad;
-            }
+            for (int i = 0; i < tilt.Length; i++) tilt[i] = RootsBuild.Tilt(data.forms[i].id) * Mathf.Deg2Rad;
+            held = new float[data.forms.Length];
 
             int net = Array.FindIndex(data.forms, f => f.id == "network");
             if (net >= 0 && build.Pieces[net].TryGetValue("links", out List<RootPart> bars))
@@ -122,9 +121,11 @@ namespace Why.Laws
             }
         }
 
-        void Move(float t)
+        void Move(float now, float dt)
         {
-            motionTime = t;
+            motionTime = now;
+            // the plate under the pointer does not glide away from under it: its figure waits
+            if (over != null && over.Figure >= 0) held[over.Figure] += dt;
             int parts_ = Math.Min(build.Parts.Count, RootsBuild.MostParts);
             for (int i = 0; i < parts_; i++)
             {
@@ -140,7 +141,7 @@ namespace Why.Laws
             {
                 RootsData.Form form = data.forms[f];
                 RootPart[] p = build.Plates[f];
-                float s = form.size;
+                float s = form.size, t = now - held[f];
                 switch (form.id)
                 {
                     case "symmetry": Turning(f, p, t); break;
@@ -165,17 +166,29 @@ namespace Why.Laws
                 {
                     int k = p[i].Index;
                     string grade = p[i].Plate.grade;
-                    if (grade == "model") turned_[k] = Quaternion.AngleAxis(6 * Mathf.Sin(t * 0.7f + i * 2.1f), new Vector3(0.7f, 0.7f, 0)) * turned_[k];
-                    else if (grade == "conjecture") offset[k] += new Vector3(0, 0.05f * s * Mathf.Sin(t * 0.9f + i), -0.02f);
+                    if (grade == "model") turned_[k] = Quaternion.AngleAxis(9 * Mathf.Sin(t * 0.7f + i * 2.1f), new Vector3(0.7f, 0.7f, 0)) * turned_[k];
+                    else if (grade == "conjecture") offset[k] += new Vector3(0, 0.07f * s * Mathf.Sin(t * 0.9f + i), -0.02f);
+                    else if (grade == "fell")
+                    {
+                        // what fell lies where it fell: no part of what its figure does
+                        offset[k] = Vector3.zero;
+                        turned_[k] = Quaternion.identity;
+                        size[k] = 1;
+                        lit[k] = 0;
+                        pulse[k] = -1;
+                    }
                 }
             }
 
+            {
+                float t = now;
             Law open = LawDesk.Shown, pointed = LawDesk.Pointed;
             for (int i = 0; i < parts_; i++)
             {
                 RootPart p = build.Parts[i];
-                if (p.Figure >= 0) shown[i] *= Mathf.Lerp(0.07f, 1, Mathf.InverseLerp(0.16f, 1, near[p.Figure])) * lay.Figures;
-                else shown[i] *= lay.Above;
+                if (p.Figure >= 0) shown[i] *= near[p.Figure] * lay.Figures;
+                // (the stone, the cone and the other universes are the whole view's: close to a root they are out of the picture)
+                else shown[i] *= lay.Above * (1 - nearer);
                 if (p.Law != null)
                 {
                     if (open != null && open.id == p.Law)
@@ -204,8 +217,11 @@ namespace Why.Laws
                 else if (p.Name.Length == 6 && p.Name.StartsWith("other", StringComparison.Ordinal))
                 {
                     int o = p.Name[5] - '0';
-                    lit[i] = overOther == o ? 1.0f : 0.5f * Bump(Frac(t / 9 - p.Pivot.x * 0.12f + o * 0.23f) * 5);
+                    // the one that is pointed at stands out, the other three step back
+                    lit[i] = overOther == o ? 1.1f : overOther >= 0 && overOther != Ours ? -0.3f : 0.5f * Bump(Frac(t / 9 - p.Pivot.x * 0.12f + o * 0.23f) * 5);
+                    if (overOther >= 0 && overOther != Ours && overOther != o) shown[i] *= 0.4f;
                 }
+            }
             }
         }
 
@@ -431,20 +447,20 @@ namespace Why.Laws
             }
         }
 
-        // two rings of heads, each running after the other a quarter turn behind, now fast, now slow
+        // two packs on one ring of ground: the large run after the small, now gaining, now falling behind
         void Chasing(int f, RootPart[] p, float t)
         {
             Vector3 middle = data.forms[f].At;
-            float w = 360f / 34, phase = t * 2 * Mathf.PI / 11;
+            float w = 360f / 26, phase = t * 2 * Mathf.PI / 9;
             for (int i = 0; i < p.Length; i++)
             {
-                bool inner = i % 2 == 1;
-                float angle = -((t * w) % 360 + 17 * Mathf.Sin(phase - (inner ? Mathf.PI / 2 : 0)));
+                bool hunted = i % 2 == 1;
+                float angle = -((t * w) % 360 + 15 * Mathf.Sin(phase - (hunted ? Mathf.PI / 2 : 0)));
                 Quaternion q = Quaternion.AngleAxis(angle, Vector3.forward);
                 Vector3 rel = p[i].Pivot - middle;
                 offset[p[i].Index] = q * rel - rel;
                 turned_[p[i].Index] = q;
-                lit[p[i].Index] = 0.45f * Mathf.Max(0, Mathf.Cos(phase - (inner ? Mathf.PI / 2 : 0)));
+                lit[p[i].Index] = 0.45f * Mathf.Max(0, Mathf.Cos(phase - (hunted ? Mathf.PI / 2 : 0)));
             }
         }
 
@@ -538,7 +554,8 @@ namespace Why.Laws
         /// <summary>A part's middle in the fan's units as it stands now (the shader's place of it).</summary>
         Vector3 Standing(RootPart p)
         {
-            Vector3 home = p.Figure >= 0 ? data.forms[p.Figure].At : Vector3.zero;
+            int f = p.Figure;
+            Vector3 home = f >= 0 ? data.forms[f].At : Vector3.zero;
             Vector3 r = p.Pivot + offset[p.Index] - home;
             if (p.Figure >= 0)
             {
@@ -546,7 +563,7 @@ namespace Why.Laws
                 r = new Vector3(r.x, c * r.y + s * r.z, c * r.z - s * r.y);
             }
 
-            return Placed(home) + r;
+            return f >= 0 ? FigureAt(f) + r * swell[f] : Placed(home) + r;
         }
 
         void WriteParts()
@@ -562,6 +579,8 @@ namespace Why.Laws
                 to[w + i] = new Vector4(q.x, q.y, q.z, q.w);
                 to[2 * w + i] = new Vector4(p.Pivot.x, p.Pivot.y, p.Pivot.z, p.Light);
                 to[3 * w + i] = new Vector4(Mathf.Max(lit[i], -0.3f), shown[i], pulse[i], p.Figure >= 0 ? tilt[p.Figure] : 0);
+                Vector3 by = p.Figure >= 0 ? shift[p.Figure] : Vector3.zero;
+                to[4 * w + i] = new Vector4(by.x, by.y, by.z, p.Figure >= 0 ? swell[p.Figure] : 1);
             }
 
             parts.Apply(false);

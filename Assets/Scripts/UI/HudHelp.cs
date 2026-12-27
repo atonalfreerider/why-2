@@ -132,6 +132,7 @@ namespace Why.UI
                 Section("The rules, under the Big Bang", new[]
                 {
                     Row("A question", "a click goes near it, to the shapes that answer it and their formulas"),
+                    Row("Left  Right", "go near a question, then on to the next; Esc or Down: back to the whole"),
                     Row("A piece", "one law: a click opens its card, with what it said and what was measured"),
                     Row("Go there", "on that card: to the place on the clock where the law began to rule"),
                 }),

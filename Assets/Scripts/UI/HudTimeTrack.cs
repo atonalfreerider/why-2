@@ -855,7 +855,6 @@ namespace Why.UI
             Join(vh, start, bends.Count - 1, 2 * last);
         }
 
-        /// <summary>A stretch of the line in its tier's colour: thin and dim, thicker and bright inside the window.</summary>
         const float StubLong = 36;
 
         /// <summary>Before the beginning a short steel stub that forks like a root: the first stop, "The rules".</summary>
@@ -874,6 +873,7 @@ namespace Why.UI
             }
         }
 
+        /// <summary>A stretch of the line in its tier's colour: thin and dim, thicker and bright inside the window.</summary>
         void Stretch(VertexHelper vh, float xa, float xb, float a, float b, float thick)
         {
             int start = vh.currentVertCount;

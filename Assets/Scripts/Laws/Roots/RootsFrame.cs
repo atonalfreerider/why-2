@@ -18,7 +18,14 @@ namespace Why.Laws
         const float Middle = 3.0f, PortraitStretch = 2.3f;
 
         /// <summary>The stretch of time the view unrolls: the beginning of the path, straight, with the first blades. All else is out of it.</summary>
-        public static WarpState Warp() => WarpState.Window(13.8e9, 12.4e9, 4e8, 7);
+        public static WarpState Warp()
+        {
+            WarpState w = WarpState.Window(13.8e9, 12.4e9, 4e8, 7);
+            // the fade reaches much farther than the window: on the way to and from another view the path and the first blades stay whole
+            // at the Big Bang and are not torn off it
+            w.FadeHalfLength *= 4;
+            return w;
+        }
 
         public static float Stretch(bool portrait) => portrait ? PortraitStretch : 1;
 

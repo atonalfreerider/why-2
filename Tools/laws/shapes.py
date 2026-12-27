@@ -82,14 +82,14 @@ class Figure:
             self.fallen += 1
             at = np.array([-.55 + .42 * k, -1.18, .55])
             u, v, n = frame((.12, 1, .1), (1, 0, .4))
-        elif grade == "conjecture":
-            at = at + n * .30 + u * .05
+        elif grade == "conjecture":                                                 # a gap one can see between it and its place
+            at = at + n * .44 + u * .10
             ax = self.rng.normal(size=3)
             u, v, n = (turn(x, ax, .6) for x in (u, v, n))
         elif grade == "model":
             ax = self.rng.normal(size=3)
-            at = at + n * .035
-            u, v, n = (turn(x, ax, .20) for x in (u, v, n))
+            at = at + n * .07
+            u, v, n = (turn(x, ax, .36) for x in (u, v, n))
         t = thick * min(a, b)
         if corners == 4:
             rim = [at + u * a, at + v * b, at - u * a, at - v * b] if half[0] != half[1] else [at + u * a + v * b, at - u * a + v * b, at - u * a - v * b, at + u * a - v * b]
@@ -162,6 +162,38 @@ def join(parts):
     for v, t in parts:
         T += [[i + len(V) for i in x] for x in t]
         V += list(v)
+    return V, T
+
+
+def slab(height, half, m, thick):
+    """A closed piece of ground: height(x, z) over a square, so thick."""
+    g = [-half + 2 * half * k / m for k in range(m + 1)]
+    V = [np.array([x, height(x, z) - d, z]) for d in (0, thick) for z in g for x in g]
+    at = lambda i, j, low: low * (m + 1) ** 2 + j * (m + 1) + i
+    T = []
+    for j in range(m):
+        for i in range(m):
+            for low in (0, 1):
+                a, b, c, d = at(i, j, low), at(i + 1, j, low), at(i + 1, j + 1, low), at(i, j + 1, low)
+                T += [[a, b, c], [a, c, d]] if low == 0 else [[a, c, b], [a, d, c]]
+    for k in range(m):
+        for a, b in ((at(k, 0, 0), at(k + 1, 0, 0)), (at(m, k, 0), at(m, k + 1, 0)), (at(k + 1, m, 0), at(k, m, 0)), (at(0, k + 1, 0), at(0, k, 0))):
+            T += [[a, b, b + (m + 1) ** 2], [a, b + (m + 1) ** 2, a + (m + 1) ** 2]]
+    return V, T
+
+
+def band(r, wide, thick, m, z=0.0, flat=True):
+    """A closed flat ring: lying in the ground plane (flat) or standing before the eye."""
+    V, T = [], []
+    for k in range(m):
+        a = 2 * math.pi * k / m
+        for rr, h in ((r - wide / 2, 0), (r + wide / 2, 0), (r, thick)):
+            c, s = rr * math.cos(a), rr * math.sin(a)
+            V.append(np.array([c, h + z, s]) if flat else np.array([c, s, h + z]))
+    for k in range(m):
+        i, j = 3 * k, 3 * ((k + 1) % m)
+        for p, q in ((0, 1), (1, 2), (2, 0)):
+            T += [[i + p, j + p, j + q], [i + p, j + q, i + q]]
     return V, T
 
 
@@ -255,7 +287,8 @@ def game(f, n):
     s = 1.52 / k
     for i, (a, b) in enumerate(cells):
         x, z = a * s, b * s
-        f.plate(i, (x, 1.15 * (x * x - z * z) + .05, z), (-2.3 * x, 1, 2.3 * z), (1, 2.3 * x, 0), (s * .46 * math.sqrt(1 + (1.6 * x) ** 2), s * .46 * math.sqrt(1 + (1.6 * z) ** 2)), .22)
+        f.plate(i, (x, .85 * (x * x - z * z) + .06, z), (-1.7 * x, 1, 1.7 * z), (1, 1.7 * x, 0), (s * .45 * math.sqrt(1 + (1.2 * x) ** 2), s * .45 * math.sqrt(1 + (1.2 * z) ** 2)), .22)
+    f.body("ground", "dark", *slab(lambda x, z: .85 * (x * x - z * z), .76, 6, .05), light=.75)
     f.body("both", "steel", *join([ball((-.085, .23, 0), .085, 0), ball((.085, .23, 0), .085, 0)]), light=1.4)
 
 
@@ -346,13 +379,15 @@ def selection(f, n):
 
 
 def chase(f, n):
-    """Two rings of heads, each running after the other a quarter turn behind: those who eat outside, those who are eaten inside."""
-    for i in range(n):
-        ring, k, m = i % 2, i // 2, (n + 1 - i % 2) // 2
-        a = 2 * math.pi * (k + .5 * ring) / m
-        out, along, r = np.array([math.cos(a), math.sin(a), 0]), np.array([-math.sin(a), math.cos(a), 0]), (.86, .50)[ring]
-        z = .20 * math.sin(2 * a) * (1 if ring else -1)
-        f.head(i, out * r + (0, 0, z), (0, 0, 1), along + out * .12, (.30, .15) if not ring else (.19, .105))
+    """Two packs on one ring of ground: large heads that run after small ones, clockwise."""
+    packs = [[i for i in range(n) if i % 2 == k] for k in (0, 1)]                      # hunters, hunted
+    for k, pack in enumerate(packs):
+        for j, i in enumerate(pack):                                                    # in two files, the second half a length behind
+            deg = (215, 62)[k] - j * (21, 17)[k]
+            a, r = math.radians(deg), .78 + (.13, .10)[k] * (1 if j % 2 else -1)
+            out, ahead = np.array([math.cos(a), math.sin(a), 0]), np.array([math.sin(a), -math.cos(a), 0])
+            f.head(i, out * r + (0, 0, .10), (0, 0, 1), ahead, ((.27, .17), (.16, .095))[k])
+    f.body("ground", "dark", *band(.78, .09, .04, 36, -.12, flat=False), light=1.2)
 
 
 def pull(f, n):
@@ -369,17 +404,19 @@ def pull(f, n):
 
 
 def spread(f, n):
-    """Thick in the middle, thin outside: planks that point outward on three low steps."""
-    rings, i = [max(1, round(n * .22)), round(n * .33)], 0
+    """Thick in the middle, thin outside: heads that point outward, ring upon ring from one drop, as ripples do."""
+    rings, i = [max(1, round(n * .24)), round(n * .33)], 0
     rings.append(n - sum(rings))
-    for k, (c, r) in enumerate(zip(rings, (.17, .47, .83))):
-        y = (.12, -.10, -.30)[k]
+    radii = (.34, .66, 1.0)
+    for k, (c, r) in enumerate(zip(rings, radii)):
+        y = (.04, -.02, -.08)[k]
         for j in range(c):
-            a = 2 * math.pi * (j + .3 * k) / c + .2
+            a = 2 * math.pi * (j + .35 * k) / c + .2
             d = np.array([math.cos(a), 0, math.sin(a)])
-            f.plate(i, d * r + (0, y + .075, 0), (d[0] * .25, 1, d[2] * .25), d - (0, .25, 0), ((.13, .145, .155)[k], (.075, .085, .085)[k]), .60, corners=6)
+            f.head(i, d * r + (0, y + .07, 0), (d[0] * .2, 1, d[2] * .2), d, ((.155, .125, .11)[k], (.115, .095, .085)[k]))
             i += 1
-        f.body("step", "dark", *disc((0, y - .05, 0), (.34, .66, 1.02)[k], 24), light=.8)
+        f.body("ripple", "dark", *band(r, .11, (.09, .065, .045)[k], 30, y - .05), light=1.25 - .2 * k)
+    f.body("drop", "steel", *ball((0, .08, 0), .15, 1), light=1.5)
 
 
 def network(f, n):
@@ -426,7 +463,7 @@ def place(form):
     a = math.radians(-84 + 12.0 * k)
     if k % 2 == 0:
         return 6.35 * math.sin(a), -4.95 * math.cos(a) - .55, .0, .82
-    return 3.72 * math.sin(a), -2.75 * math.cos(a) - .52, .75, .60
+    return 3.72 * math.sin(a), -2.75 * math.cos(a) - .52, .75, .60 * (1.3 if form == "chase" else 1)   # the chase is small for what it shows
 
 
 def roots(have):
@@ -486,6 +523,13 @@ def build():
     for f, (name, line, says) in plan.FORMS.items():
         fig = Figure(f, book[f])
         FIGURES[f](fig, len(book[f]))
+        if f == "game":                                                 # turned so that both its ways show, the one that rises and the one that falls
+            c, s = math.cos(math.radians(24)), math.sin(math.radians(24))
+            spin = lambda V: [np.array([p[0] * c - p[2] * s, p[1], p[0] * s + p[2] * c]) for p in V]
+            for p in fig.plates:
+                p["at"], p["v"] = spin([p["at"]])[0], spin(p["v"])
+            for b in fig.bodies:
+                b["v"] = spin(b["v"])
         assert len(fig.plates) == len(book[f]), f"{f}: {len(fig.plates)} plates for {len(book[f])} laws"
         r = lambda V: [[round(float(c), 4) for c in p] for p in V]
         q = next(i for i, x in enumerate(QUESTIONS) if f in x[2])
@@ -493,7 +537,8 @@ def build():
                           plates=[dict(law=p["law"], tier=p["tier"], grade=p["grade"], at=r([p["at"]])[0], v=r(p["v"]), t=p["t"]) for p in fig.plates],
                           bodies=[dict(name=b["name"], hue=b["hue"], light=b["light"], moves=b["moves"] or "", v=r(b["v"]), t=b["t"]) for b in fig.bodies]))
     limbs = [dict(id=x["id"], of=x.get("of", ""), text=x.get("text", ""), share=x["share"], thick=x["thick"], points=[[round(float(c), 3) for c in p] for p in x["points"]]) for x in roots(have)]
-    return dict(note="Made by Tools/laws/shapes.py from the book of laws; do not edit. One plate is one law.", questions=[dict(id=i, text=t, forms=f) for i, t, f in QUESTIONS], forms=forms, roots=limbs, others=others())
+    return dict(note="Made by Tools/laws/shapes.py from the book of laws; do not edit. One plate is one law.", questions=[dict(id=i, text=t, forms=f) for i, t, f in QUESTIONS], forms=forms, roots=limbs, others=others(),
+                cone=dict(heights=[.66, .92, 1.19, 1.46], counts=[9, 11, 12, 13]))
 
 
 if __name__ == "__main__":

@@ -14,7 +14,7 @@ namespace Why.Laws
     public sealed partial class RootsLayer
     {
         /// <summary>Lights: a comet of so many, the trace of so many pieces and the glow at its end.</summary>
-        const int Tail = 7, TraceMost = 240, Quads = Tail + TraceMost + 2, PathPoints = 72;
+        const int Tail = 11, TraceMost = 240, Quads = Tail + TraceMost + 2, PathPoints = 72;
 
         /// <summary>A matter law from this short after the Big Bang holds from the beginning: going to it is going to its root.</summary>
         const double Beginning = 1e6;
@@ -70,16 +70,15 @@ namespace Why.Laws
             onLimbs = 0;
             if (limbsToo)
             {
-                Vector3 p = from;
-                route[n++] = World(p);
+                route[n++] = World(from);
                 int side = build.SideLimb[f], main = build.MainLimb[data.forms[f].question];
                 for (int l = 0; l < 2; l++)
                 {
-                    Vector3[] line = build.Lines[l == 0 ? side : main];
-                    // from the tip back to where it began
-                    for (int i = line.Length - (l == 0 ? 2 : 1); i >= 0 && n < TraceMost - PathPoints - 2; i--)
+                    int limb = l == 0 ? side : main;
+                    // from the tip back to where it began (the main limb from its fork, not from the point past it)
+                    for (int i = build.Lines[limb].Length - 2; i >= 0 && n < TraceMost - PathPoints - 2; i--)
                     {
-                        Vector3 q = Placed(line[i]);
+                        Vector3 q = LimbPoint(limb, i);
                         // a little before the limb, so that it is seen on it
                         q.z -= 0.16f;
                         route[n++] = World(q);
@@ -150,14 +149,13 @@ namespace Why.Laws
             float glint = 0;
             Vector3 glintAt = Vector3.zero;
             for (int i = 0; i < LimbMost; i++) limbs[i] = new Vector4(0, 1, 0, 0);
-            if (near != null)
+            for (int f = 0; f < data.forms.Length; f++)
             {
-                for (int f = 0; f < data.forms.Length; f++)
-                {
-                    float k = Mathf.Lerp(0.16f, 1, Mathf.InverseLerp(0.16f, 1, near[f]));
-                    limbs[build.SideLimb[f]].y = k;
-                    limbs[build.MainLimb[data.forms[f].question]].y = k;
-                }
+                // in a near look the limbs of the other questions go; what the pointer is over lights up, its whole root
+                float lift = hot == Whole || hot == data.forms[f].question ? 0.34f : 0;
+                Vector4 state = new Vector4(lift, 1 + lift, 1 - near[f], 0);
+                limbs[build.SideLimb[f]] = state;
+                limbs[build.MainLimb[data.forms[f].question]] = state;
             }
 
             int q = 0;
@@ -169,13 +167,17 @@ namespace Why.Laws
                 sinceShown += GraphTime.Delta;
                 RootPart plate = lay.Alpha > 0.3f ? PlateOf(open) : null;
                 int f = plate != null ? plate.Figure : -1;
-                if (f >= 0)
+                // what fell never ruled: its piece stands out, and no light runs from it
+                bool ruled = open.Grade != LawGrade.Fell;
+                if (f >= 0 && ruled)
                 {
                     limbs[build.SideLimb[f]] = new Vector4(1.1f, 1.3f, 0, 0);
                     limbs[build.MainLimb[data.forms[f].question]] = new Vector4(0.55f, 1.15f, 0, 0);
                 }
 
-                Route(f < 0 ? 0 : f, plate != null ? Standing(plate) : Vector3.zero, plate != null && plate.Plate.grade != "fell", open.YearsAgo);
+                if (ruled) Route(f < 0 ? 0 : f, plate != null ? Standing(plate) : Vector3.zero, plate != null, open.YearsAgo);
+                else routeLength = 0;
+                if (!ruled) routeAll = 0;
                 Color c = Lights[Mathf.Clamp((int)open.Level - 1, 0, 2)];
                 float grown = Smooth(sinceShown / 1.8f) * routeAll;
                 // the trace, as far as the light has come
@@ -189,8 +191,8 @@ namespace Why.Laws
                 }
 
                 float run = Frac(t / 3.4f) * 1.25f;
-                if (sinceShown > 1.8f && run <= 1) Comet(ref q, rig.Cam, run, c, 1, ref glint, ref glintAt);
-                if (sinceShown >= 1.7f)
+                if (ruled && sinceShown > 1.8f && run <= 1) Comet(ref q, rig.Cam, run, c, 1, ref glint, ref glintAt);
+                if (ruled && sinceShown >= 1.7f)
                 {
                     Vector3 end = routeLength > 0 ? route[routeLength - 1] : stage.position;
                     float beat = 1 + 0.2f * Mathf.Sin(t * 3.2f);
@@ -241,12 +243,14 @@ namespace Why.Laws
         void Comet(ref int q, Camera cam, float run, Color c, float show, ref float glint, ref Vector3 glintAt)
         {
             float gone = run * routeAll;
+            // (so many pixels apart wherever it is: the stones of the light overlap and make a tail)
+            float step = Pixels(cam, AlongRoute(gone, out int _), 12);
             for (int k = 0; k < Tail; k++)
             {
-                float back = gone - k * routeAll * 0.012f;
+                float back = gone - k * step;
                 if (back < 0) break;
                 Vector3 p = AlongRoute(back, out int piece);
-                Quad(ref q, p, p, Pixels(cam, p, 23 - 2.6f * k), new Color(c.r, c.g, c.b, show * (1 - k / (float)Tail)), false);
+                Quad(ref q, p, p, Pixels(cam, p, 21 - 1.5f * k), new Color(c.r, c.g, c.b, show * (1 - k / (float)Tail)), false);
                 if (k != 0 || piece >= onLimbs) continue;
                 glintAt = stage.InverseTransformPoint(p);
                 glint = 0.42f;

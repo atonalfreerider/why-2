@@ -108,7 +108,9 @@ namespace Why.Matter
             }
 
             wanted.Clear();
-            LabelSystem.Silenced = Silent;
+            // written only while there is something to silence: a part that silences for itself is not overruled in every frame
+            if (Fast || Rank >= 0) LabelSystem.Silenced = Silent;
+            else if (LabelSystem.Silenced == Silent) LabelSystem.Silenced = null;
             if (changed) ctx.Labels.MarkDirty();
         }
 

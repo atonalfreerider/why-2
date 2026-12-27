@@ -72,6 +72,14 @@ namespace Why.Laws
             [JsonIgnore] public Vector3[] Points;
         }
 
+        /// <summary>The loose planks of what can follow: rings at these heights over the Big Bang, so many in each.</summary>
+        public sealed class Cone
+        {
+            public float[] heights = Array.Empty<float>();
+            public int[] counts = Array.Empty<int>();
+        }
+
+        public Cone cone = new Cone();
         public Question[] questions = Array.Empty<Question>();
         public Form[] forms = Array.Empty<Form>();
         public Limb[] roots = Array.Empty<Limb>();

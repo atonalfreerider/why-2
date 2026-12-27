@@ -121,6 +121,9 @@ namespace Why.UI
         readonly Image[] tierDots;
         readonly TextMeshProUGUI[] tierNames;
         int shownTier = int.MinValue;
+
+        const string RulesWords = "Each piece is one law.";
+        string ownWords;
         readonly UiFade legendFade;
         bool shown = true;
 
@@ -209,7 +212,7 @@ namespace Why.UI
         /// <summary>The tiers in one line, the laws beside the one that holds; on a screen too narrow for that, under them.</summary>
         bool LayoutTiers()
         {
-            bool all = shownTier < 0, below = false;
+            bool all = shownTier < 0 || ownWords != null, below = false;
             float width = 0;
             for (int pass = 0; pass < 2; pass++)
             {
@@ -239,7 +242,7 @@ namespace Why.UI
             }
 
             string laws = below ? Tiers[shownTier].laws : "";
-            string reading = all ? SpaceWords : laws.Length > 0 ? char.ToUpperInvariant(laws[0]) + laws.Substring(1) : "";
+            string reading = ownWords ?? (all ? SpaceWords : laws.Length > 0 ? char.ToUpperInvariant(laws[0]) + laws.Substring(1) : "");
             grammar.gameObject.SetActive(reading.Length > 0);
             float y = HudKit.Pad + TierRow;
             if (reading.Length > 0)
@@ -290,7 +293,12 @@ namespace Why.UI
             }
             else
             {
-                return false; // the universe's key goes by tier (SetTier)
+                // the universe's key goes by tier (SetTier); "The rules" says one thing of its own under the three, for what it says of
+                // places does not hold there
+                string own = id == Why.Laws.RootsFrame.View ? RulesWords : null;
+                if (own == ownWords || tierNames == null) return false;
+                ownWords = own;
+                return shown && LayoutTiers();
             }
 
             if (ReferenceEquals(items, shownItems) && reading == shownReading) return false;

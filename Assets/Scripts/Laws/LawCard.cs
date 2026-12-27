@@ -202,10 +202,14 @@ namespace Why.Laws
         }
 
         /// <summary>The list of the people alive stands at the same edge: it steps aside, as for the card of a turning point.</summary>
+        Law sought;
+
         void People(bool show)
         {
-            if (people == null)
+            // looked for once a card, so that nothing is asked for in the frames in between
+            if (people == null && sought != law)
             {
+                sought = law;
                 foreach (Canvas c in root.GetComponentsInChildren<Canvas>(true))
                 {
                     if (c.name == "FigureTracker") people = c;

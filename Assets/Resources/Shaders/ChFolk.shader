@@ -74,7 +74,8 @@ Shader "Why/ChFolk"
                 c += leaf * (float3(ChSway(luck.x, floor(2 + 3 * luck.y)), 0, ChSway(luck.z, floor(2 + 3 * luck.x))) * lerp(1.1, 0.35, person) + ChWind(c) * float3(0.3, 0, 0) * ChSway(luck.y, 6));
                 float4 clip = ChainClip(c, px);
                 float light = clamp(0.42 * leaf * px, lerp(1.15, 1.9, forward) * ui, 7 * ui), glow = 3.2;
-                float2 at = corner == 0 ? float2(0, 2) : corner == 1 ? float2(-1.7321, -1) : float2(1.7321, -1), size = lerp(light * glow, 0.62 * tall, person);
+                // asked for, they are many points over the plates: small enough that the plates are still seen between them
+                float2 at = corner == 0 ? float2(0, 2) : corner == 1 ? float2(-1.7321, -1) : float2(1.7321, -1), size = lerp(light * glow * lerp(1, 0.72, forward), 0.62 * tall, person);
                 float2 off = at * size;
                 off.y += 0.5 * tall * person;
                 clip.xy += off * 2 / _ScreenParams.xy * float2(1, _ProjectionParams.x < 0 ? -1 : 1) * clip.w;
@@ -90,7 +91,7 @@ Shader "Why/ChFolk"
                 // who has no work while the thing stands still is there, but hardly shines
                 float works = saturate((n.made - (v.of.y + 0.5) / max(many, 1)) * 8 + 1), wake = 0.78 + 0.22 * ChSway(own, floor(5 + 7 * luck.y));
                 // among the leaves they are only a part of the light, until one asks for them or comes near
-                float before = max(forward, person), far = lerp((crowd ? 0.80 : 0.50) / (1 + many / 900), 1.9 / (1 + many / 2600), forward);
+                float before = max(forward, person), far = lerp((crowd ? 0.80 : 0.50) / (1 + many / 900), 1.15 / (1 + many / 2600), forward);
                 float strength = there * lerp(0.10, 1, works) * wake * lerp(far, lerp(0.95, 1.2, forward), person);
                 strength *= 1 - 0.88 * _ChAhead.x; // while one looks ahead the people step back
                 // who stands on the far side of a crown stands in its shade
@@ -98,7 +99,7 @@ Shader "Why/ChFolk"
                 // when the year turns they come and go with the leaves
                 strength *= smoothstep(0.1, 0.9, LOAD_TEXTURE2D_LOD(_ChCount, int2(i, CH_FILL), 0).y);
                 float3 tint = ChLeafTier(ChWhich(n.works, min(own, 0.9999)));
-                o.colour = float4(lerp(tint * 0.75 + 0.25, tint * 0.52 + 0.48, crowd ? max(before, 0.5) : before) * strength * ChHaze(clip.w), luck.z - 0.5);
+                o.colour = float4(lerp(tint * 0.75 + 0.25, tint * 0.64 + 0.36, crowd ? max(before, 0.5) : before) * strength * ChHaze(clip.w), luck.z - 0.5);
                 o.firm = saturate(2 * there);
                 return o;
             }

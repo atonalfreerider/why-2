@@ -89,8 +89,9 @@ A person has a moat too, by the same rule: how long a newcomer needs to learn th
 a surgeon takes thirteen years.
 
 **How it looks.** A moat is what one has to cross: rings of flat panels lie round a crown, one for each year, a half year half a ring, no moat no
-ring. On the whole tree they are thin and quiet, at rest only round the large firms with a deep moat and the few that have a word; "Power" lights all
-of them up. A click comes close: one looks down on the rings, the words at the right point at the rings they speak of, and the rivals stand outside
+ring. On the whole tree they are thin and quiet, at rest only round the few that have a word; "Power" lights those that are named and draws the
+others it asks about faintly. A click comes close: one looks down on the rings, the crown stands lifted on its limbs, the words at the right point at
+the rings they speak of (on a phone they stand under them, beside the stem), and the rivals stand outside
 the last ring, each with a small crown of its own, and one sends a plate toward the middle as far as the moat lets it. One sentence names who tried last
 and what came of it. Where there is no moat the others stand at the same height, close by.
 

@@ -3,6 +3,7 @@
 VIEWS     for each view and each picture of the present, three to five laws that rule what one sees there, the strongest first
           ("The rules" shows all of them and "Old clocks" names its own: those two have none here)
 KIN       for each form one well-known law of matter, of life and of mind: "the same shape elsewhere" on the card of a law
+FELL      for each law that fell the one line its card says first: why, shortened from its why_grade (no number that is not there)
 """
 
 VIEWS = {
@@ -26,11 +27,24 @@ VIEWS = {
     # the present: Where, Why, What next
     "where": ["city-scaling", "gravity-trade", "firm-sizes", "wealth-tail", "comparative-advantage"],
     "why": ["choke-point", "supply-demand", "margin-fade", "learning-curve", "hidden-knowledge"],
-    "next": ["growth-fade", "people-by-age", "sales-fade", "power-shares", "crowd-forecast"],
+    "next": ["growth-fade", "people-by-age", "sales-fade", "power-shares"],   # not crowd-forecast: must-not-say.md
     "next-year": ["greenhouse", "learning-curve", "people-by-age", "money-prices", "growth-fade"],
     "stays": ["leader-survival", "incumbent-vote", "wealth-tail"],
     "person": ["earnings-by-school", "career-steps", "weak-ties", "success-by-luck", "compounding-luck"],
     "machines": ["scaling-laws", "compute-growth", "price-of-thought", "task-length", "agent-bargain"],
+}
+
+FELL = {
+    "baryon-surplus": "the known laws alone give billions of times too little.",
+    "holofractal": "right for the proton, far off for other particles.",
+    "lithium-seven": "old stars show only a third of what it foretells.",
+    "earth-cooling": "it took the inside of the Earth as still rock, but the deep rock creeps.",
+    "social-brain": "the single number it gives for people does not hold.",
+    "four-tempers": "born kinds were looked for and hardly found.",
+    "doomsday-growth": "growth turned in the 1960s as families grew smaller.",
+    "network-value": "what people pay does not grow as the number of possible pairs.",
+    "coup-risk": "the rate of coups was never steady.",
+    "koomey": "the pace it was fitted to slowed after 2000.",
 }
 
 KIN = {

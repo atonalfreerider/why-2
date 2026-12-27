@@ -33,6 +33,9 @@ namespace Why.UI
             public bool Late;
             public float Lon = float.NaN, Lat;
 
+            /// <summary>A law's title and whose it is, for the order among laws; null for all else.</summary>
+            public string Title, Author;
+
             /// <summary>
             /// How large it is, in steps of ten as everything here: people of a land or a city, thousands of dollars of an owner or a
             /// company, followers of a star. Among names that fit as well the largest comes first.
@@ -349,12 +352,38 @@ namespace Why.UI
                     // a law is found by its name, its title and who found it, and says whose it is
                     if (p.Data is Why.Laws.Law law)
                     {
-                        e.Folded = Fold(law.name + " | " + law.title + " | " + law.who);
-                        e.Note = law.who.Length > 0 && law.who.Length <= 26 ? "law, " + law.who : "law";
+                        e.Name = Why.Laws.LawUi.Plain(law.name);
+                        e.Folded = Fold(e.Name + " | " + Why.Laws.LawUi.Plain(law.title) + " | " + law.who);
+                        string whose = Whose(law.who);
+                        e.Note = whose.Length > 0 ? "law, " + whose : "law";
+                        e.Title = Fold(law.title);
+                        e.Author = Fold(whose);
                     }
                 }
             }
         }
+
+        /// <summary>Whose a law is, short enough to stand beside its name: all who are named, else the first and the year.</summary>
+        static string Whose(string who)
+        {
+            if (string.IsNullOrEmpty(who) || who.Length <= 26) return who ?? "";
+            int end = who.Length;
+            foreach (string cut in new[] { ";", ",", " and ", " & " })
+            {
+                int at = who.IndexOf(cut, StringComparison.Ordinal);
+                if (at > 0 && at < end) end = at;
+            }
+
+            string first = who.Substring(0, end);
+            System.Text.RegularExpressions.Match year = System.Text.RegularExpressions.Regex.Match(who, "1[0-9]{3}|20[0-9]{2}");
+            if (year.Success && first.IndexOf(year.Value, StringComparison.Ordinal) < 0) first += " " + year.Value;
+            return first.Length <= 26 ? first : "";
+        }
+
+        /// <summary>Of two laws that fit as well, the one whose title bears the word, or whose first author it is.</summary>
+        static int Bears(Entry e, string q) => e.Title == null ? -1 : (e.Title.Contains(q) ? 1 : 0) + (e.Author.StartsWith(q, StringComparison.Ordinal) ? 1 : 0);
+
+        static bool Before(Entry a, float fitA, Entry b, float fitB, string q) => fitA > fitB || fitA == fitB && b.Title != null && Bears(a, q) > Bears(b, q);
 
         /// <summary>A kind of thing in plain words.</summary>
         static string Said(string kind)
@@ -462,9 +491,9 @@ namespace Why.UI
                 foreach (Entry e in entries)
                 {
                     float fit = Fit(e, q);
-                    if (float.IsNaN(fit) || count == MaxHits && fit <= fits[MaxHits - 1]) continue;
+                    if (float.IsNaN(fit) || count == MaxHits && !Before(e, fit, found[MaxHits - 1], fits[MaxHits - 1], q)) continue;
                     int at = Mathf.Min(count, MaxHits - 1);
-                    for (; at > 0 && fits[at - 1] < fit; at--) (fits[at], found[at]) = (fits[at - 1], found[at - 1]);
+                    for (; at > 0 && Before(e, fit, found[at - 1], fits[at - 1], q); at--) (fits[at], found[at]) = (fits[at - 1], found[at - 1]);
                     (fits[at], found[at]) = (fit, e);
                     count = Mathf.Min(count + 1, MaxHits);
                 }

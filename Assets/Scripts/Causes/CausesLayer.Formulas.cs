@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -23,6 +24,15 @@ namespace Why.Causes
         /// <summary>The dark ground round the letters (px at 1080p).</summary>
         const float GroundReach = 7f;
 
+        /// <summary>
+        /// How far a name or a date stays from a formula, so that it is never read as its caption (px at 1080p: about a line), and how
+        /// far a formula may hang from the point of the arc it speaks of.
+        /// </summary>
+        const float NameRoom = 18f, FarthestFromArc = 26f;
+
+        /// <summary>Where along its arc a formula is tried: at the middle, where it is lowest, first.</summary>
+        static readonly float[] Along = { 0.5f, 0.4f, 0.6f, 0.3f, 0.7f };
+
         sealed class Formula
         {
             public Law Law;
@@ -39,6 +49,9 @@ namespace Why.Causes
             /// <summary>Half its size on screen, and where its middle stands from the arc's lowest point (px).</summary>
             public Vector2 Half, Off;
 
+            /// <summary>What its mesh was last made of: it is uploaded again only when that changes.</summary>
+            public (Vector3 low, Vector2 half, Vector2 off, Color ink) Drawn;
+
             public Rect Rect(Vector2 low) => new Rect(low + Off - Half, 2 * Half);
         }
 
@@ -48,9 +61,9 @@ namespace Why.Causes
         readonly Color[] quadColor = new Color[4];
         float nextSeek;
         Formula pointedFormula, pressedFormula;
-        RectTransform tag;
-        TextMeshProUGUI tagWords;
-        float tagWide;
+        RectTransform nameTag;
+        TextMeshProUGUI nameWords;
+        float nameWide;
 
         static readonly int CutId = Shader.PropertyToID("_Cut");
         static readonly int GroundId = Shader.PropertyToID("_Ground");
@@ -69,6 +82,24 @@ namespace Why.Causes
             }
 
             return arc.Law;
+        }
+
+        /// <summary>The link of a chosen turning point on which a law is at work; null if none, or no law.</summary>
+        static CauseLink Carrier(TurningPoint p, Law law)
+        {
+            LawBook book = LawDesk.Book;
+            if (law == null || book == null) return null;
+            foreach (CauseLink l in p.Causes)
+            {
+                if (book.Between(l.From.Id, l.To.Id) == law) return l;
+            }
+
+            foreach (CauseLink l in p.Effects)
+            {
+                if (book.Between(l.From.Id, l.To.Id) == law) return l;
+            }
+
+            return null;
         }
 
         /// <summary>Whether a law works anywhere along an arc: the pointer on its name elsewhere lights it.</summary>
@@ -101,11 +132,13 @@ namespace Why.Causes
             }
 
             LawDesk.PointedChanged += LawPointedChanged;
+            LawDesk.ShownChanged += LawPointedChanged;
         }
 
         void DropFormulas()
         {
             LawDesk.PointedChanged -= LawPointedChanged;
+            LawDesk.ShownChanged -= LawPointedChanged;
             foreach (Formula f in formulas)
             {
                 if (f == null) continue;
@@ -118,7 +151,21 @@ namespace Why.Causes
         void TickFormulas(CameraRig rig, float dt)
         {
             if (formulas[0] == null) return;
-            bool quiet = Shown <= 0 || Touched != null || LawUi.Quiet;
+            // only where the arcs are at rest: in a flight every name is away, and a formula would ride along alone
+            if (rig.Flying)
+            {
+                foreach (Formula f in formulas)
+                {
+                    f.Law = null;
+                    f.Arc = null;
+                    f.View.enabled = false;
+                }
+
+                // names and dates come back one after another after it: looked for once they stand
+                nextSeek = GraphTime.Now + 0.9f;
+            }
+
+            bool quiet = Shown <= 0 || Touched != null || LawUi.Quiet || rig.Flying;
             if (quiet)
             {
                 foreach (Formula f in formulas) f.Want = false;
@@ -164,8 +211,9 @@ namespace Why.Causes
                 Formula f = formulas[i];
                 f.Want = false;
                 if (f.Law == null || i >= most) continue;
-                // where its arc stands now; a little give, so that it does not come and go at the edge of the rules
-                f.Want = Fits(f.Arc, 0.9f) && Place(cam, f.Arc, f.Law, f, out f.Half, out f.Off);
+                // where it stands if that is still free, else another place on its arc; a little give, so that it does not come and
+                // go at the edge of the rules
+                f.Want = Fits(f.Arc, 0.9f) && (Free(cam, Padded(f.Rect(f.Arc.LowAt)), f) || Place(cam, f.Arc, f.Law, f, out f.Half, out f.Off));
             }
 
             int standing = 0;
@@ -201,6 +249,7 @@ namespace Why.Causes
                 free.Off = bestOff;
                 free.Want = true;
                 free.Fade = 0;
+                free.Drawn = default;
                 Texture2D picture = LawDesk.Picture(free.Law.formula);
                 if (picture == null)
                 {
@@ -226,7 +275,16 @@ namespace Why.Causes
             return false;
         }
 
-        /// <summary>The size of a law's formula and a free place for it at the arc's lowest point: under it, else on it.</summary>
+        static Rect Padded(Rect r)
+        {
+            float pad = GroundReach * ScreenLayout.LabelScale;
+            return Rect.MinMaxRect(r.xMin - pad, r.yMin - pad, r.xMax + pad, r.yMax + pad);
+        }
+
+        /// <summary>
+        /// The size of a law's formula and a free place for it by its arc: hung under it, at the lowest point if that is free, else
+        /// further along; else over it. Never on it. False where nowhere is free: then it is left out.
+        /// </summary>
         bool Place(Camera cam, Arc arc, Law law, Formula self, out Vector2 half, out Vector2 off)
         {
             float px = ScreenLayout.LabelScale;
@@ -235,35 +293,60 @@ namespace Why.Causes
             if (f.w * s > WidestFormula) s = Mathf.Max(LeastEm / LawFormula.Letter, WidestFormula / f.w);
             half = new Vector2(f.w * s, f.h * s) * (0.5f * px);
             off = default;
-            if (2 * half.x > WidestFormula * px * 1.02f) return false;
+            List<Vector2> way = arc.Way;
+            if (way.Count < 3 || 2 * half.x > WidestFormula * px * 1.02f) return false;
             float pad = GroundReach * px;
-            for (int at = 0; at < 3; at++)
+            Vector2 all = half + new Vector2(pad, pad);
+            for (int side = -1; side <= 1; side += 2)
             {
-                off = new Vector2(0, at == 0 ? -half.y - pad - 3 * px : at == 1 ? half.y + pad + 3 * px : 0);
-                Rect r = new Rect(arc.LowAt + off - half - new Vector2(pad, pad), 2 * (half + new Vector2(pad, pad)));
-                if (Free(cam, r, self)) return true;
+                foreach (float t in Along)
+                {
+                    Vector2 on = way[Mathf.RoundToInt(t * (way.Count - 1))];
+                    // clear of the arc over the whole width of the formula
+                    float edge = on.y;
+                    for (int i = 0; i < way.Count; i++)
+                    {
+                        if (Mathf.Abs(way[i].x - on.x) <= all.x) edge = side < 0 ? Mathf.Min(edge, way[i].y) : Mathf.Max(edge, way[i].y);
+                    }
+
+                    if (Mathf.Abs(edge - on.y) > FarthestFromArc * px) continue;
+                    Vector2 middle = new Vector2(on.x, edge + side * (all.y + 3 * px));
+                    off = middle - arc.LowAt;
+                    if (Free(cam, new Rect(middle - all, 2 * all), self)) return true;
+                }
             }
 
             return false;
         }
 
-        /// <summary>Nothing that says something stands there.</summary>
+        /// <summary>Nothing that says something stands there, and no arc runs through.</summary>
         bool Free(Camera cam, Rect r, Formula self)
         {
             float ui = ScreenLayout.UiScale, w = cam.pixelWidth, h = cam.pixelHeight, canvas = UiFactory.CanvasScale;
-            // over the bar of views, and over the key at its left
-            float foot = Mathf.Min(LensFoot, ScreenLayout.IsPortrait ? LensFoot : 98f);
-            if (r.xMin < 8 * ui || r.xMax > w - 8 * ui || r.yMin < foot * canvas || r.yMax > h - 8 * ui) return false;
-            if (!ScreenLayout.IsPortrait && r.yMin < FootLandscape * canvas && r.xMin < 900 * canvas) return false;
+            if (r.xMin < 8 * ui || r.xMax > w - 8 * ui || r.yMax > h - 8 * ui) return false;
+            // over the bar of views, and over the whole line of the key: what stands in it reads as part of it
+            float foot = Mathf.Max(Mathf.Min(LensFoot, 98f), Director.PanelPlacement.LegendTop + 6);
+            if (r.yMin < foot * canvas) return false;
             // the title at the top left, and the buttons at the top right
             if (r.yMax > h - 110 * canvas && (r.xMin < 640 * canvas || r.xMax > w - 390 * canvas)) return false;
-            if (root.Labels.Meets(r)) return false;
+            float room = NameRoom * ScreenLayout.LabelScale;
+            Rect wide = Rect.MinMaxRect(r.xMin - room, r.yMin - room, r.xMax + room, r.yMax + room);
+            if (root.Labels.Meets(wide)) return false;
             if (CausePanel.Current != null && CausePanel.Current.Covers(r)) return false;
             if (LawCard.Current != null && LawCard.Current.Open && LawCard.Current.OnScreen.Overlaps(r)) return false;
             if (LawColumn.Current != null && LawColumn.Current.Covers(r)) return false;
             for (int i = 0; i < dots.Length; i++)
             {
-                if (dots[i].InView && dots[i].Want > 0.3f && r.Contains(dots[i].Screen)) return false;
+                if (dots[i].InView && dots[i].Want > 0.3f && wide.Contains(dots[i].Screen)) return false;
+            }
+
+            foreach (Arc arc in arcs)
+            {
+                if (arc.Want <= 0 && arc.Alpha <= 0.05f) continue;
+                for (int i = 1; i < arc.Way.Count; i++)
+                {
+                    if (Crosses(r, arc.Way[i - 1], arc.Way[i])) return false;
+                }
             }
 
             foreach (Formula f in formulas)
@@ -274,17 +357,40 @@ namespace Why.Causes
             return true;
         }
 
+        /// <summary>Whether a piece of a line passes through a rect.</summary>
+        static bool Crosses(Rect r, Vector2 a, Vector2 b)
+        {
+            float from = 0, to = 1;
+            Vector2 d = b - a;
+            return Clip(-d.x, a.x - r.xMin, ref from, ref to) && Clip(d.x, r.xMax - a.x, ref from, ref to)
+                && Clip(-d.y, a.y - r.yMin, ref from, ref to) && Clip(d.y, r.yMax - a.y, ref from, ref to);
+
+            static bool Clip(float p, float q, ref float from, ref float to)
+            {
+                if (Mathf.Approximately(p, 0)) return q >= 0;
+                float t = q / p;
+                if (p < 0) from = Mathf.Max(from, t);
+                else to = Mathf.Min(to, t);
+                return from <= to;
+            }
+        }
+
         /// <summary>One quad about the arc's lowest point, a little wider than the letters for their ground.</summary>
         void Draw(Formula f)
         {
-            LawFormula at = f.Law.formula;
-            Rect cut = at.Place;
-            float pad = GroundReach * ScreenLayout.LabelScale, perPx = at.h / (2 * f.Half.y) / LawFormula.Size;
-            Vector2 grow = new Vector2(pad, pad), uvGrow = grow * perPx;
             float alpha = f.Fade * Shown * Mathf.Clamp01(f.Arc.Alpha / RestAlpha);
             // a little brighter than its arc; the one under the pointer brightest
             Color ink = Color.Lerp(LawUi.Ink(f.Law.Level), Color.white, f == pointedFormula ? 0.55f : 0.12f).linear;
             ink.a = alpha;
+            f.View.enabled = alpha > 0.004f;
+            (Vector3, Vector2, Vector2, Color) now = (f.Arc.Low, f.Half, f.Off, ink);
+            if (now.Equals(f.Drawn)) return;
+            f.Drawn = now;
+
+            LawFormula at = f.Law.formula;
+            Rect cut = at.Place;
+            float pad = GroundReach * ScreenLayout.LabelScale, perPx = at.h / (2 * f.Half.y) / LawFormula.Size;
+            Vector2 grow = new Vector2(pad, pad), uvGrow = grow * perPx;
             for (int i = 0; i < 4; i++)
             {
                 float x = i == 1 || i == 2 ? 1 : -1, y = i >= 2 ? 1 : -1;
@@ -302,7 +408,6 @@ namespace Why.Causes
             f.Mesh.bounds = new Bounds(Vector3.zero, Vector3.one * 1e4f);
             f.Material.SetVector(CutId, new Vector4(cut.xMin, cut.yMin, cut.xMax, cut.yMax));
             f.Material.SetVector(GroundId, new Vector4(uvGrow.x * 0.85f, uvGrow.y * 0.85f, 0.94f, 0));
-            f.View.enabled = alpha > 0.004f;
         }
 
         static readonly int[] Triangles = { 0, 2, 1, 0, 3, 2 };
@@ -349,34 +454,35 @@ namespace Why.Causes
         {
             if (f == null)
             {
-                if (tag != null && tag.gameObject.activeSelf) tag.gameObject.SetActive(false);
+                if (nameTag != null && nameTag.gameObject.activeSelf) nameTag.gameObject.SetActive(false);
                 return;
             }
 
-            if (tag == null)
+            if (nameTag == null)
             {
                 Canvas canvas = UiFactory.CreateCanvas("Law names", 39, transform);
-                tag = HudKit.FramedPanel(canvas.transform, "Name", 0.97f);
-                tagWords = HudKit.Line(tag, "Words", "", 16, Color.white);
-                tagWords.alignment = TextAlignmentOptions.Center;
-                tagWords.rectTransform.Fill();
-                tag.gameObject.SetActive(false);
+                nameTag = HudKit.FramedPanel(canvas.transform, "Name", 0.97f);
+                nameWords = HudKit.Line(nameTag, "Words", "", 16, Color.white);
+                nameWords.alignment = TextAlignmentOptions.Center;
+                nameWords.rectTransform.Fill();
+                nameTag.gameObject.SetActive(false);
             }
 
             float k = UiFactory.CanvasScale;
-            tag.gameObject.SetActive(true); // before its words are measured
+            nameTag.gameObject.SetActive(true); // before its words are measured
             Vector2 size = UiFactory.CanvasSize, low = f.Arc.LowAt;
-            if (tagWords.text != f.Law.name)
+            string words = LawUi.Rich(f.Law.name);
+            if (nameWords.text != words)
             {
-                tagWords.text = f.Law.name;
-                tagWide = HudKit.Measure(tagWords, f.Law.name).x + 22;
+                nameWords.text = words;
+                nameWide = HudKit.Measure(nameWords, words).x + 22;
             }
 
-            float wide = tagWide;
+            float wide = nameWide;
             Rect r = f.Rect(low);
             float x = Mathf.Clamp(r.center.x / k - wide * 0.5f, 8, size.x - wide - 8), y = size.y - r.yMin / k + 8;
             if (y + 30 > size.y - FootLandscape) y = size.y - r.yMax / k - 38;
-            HudKit.PlaceTopLeft(tag, x, y, new Vector2(wide, 30));
+            HudKit.PlaceTopLeft(nameTag, x, y, new Vector2(wide, 30));
         }
     }
 }

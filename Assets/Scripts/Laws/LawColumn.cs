@@ -22,8 +22,17 @@ namespace Why.Laws
 
         const float Wide = 330f, Pad = 14f, FormulaHigh = 40f, FormulaScale = 0.3125f, LineHigh = 30f;
 
-        /// <summary>Seconds the view must stand before room is looked for.</summary>
-        const float Settle = 0.6f;
+        /// <summary>
+        /// Seconds the view must stand before room is looked for; longer in the pictures of what next, whose end values come last
+        /// and would be pushed away by a panel that stood there before them.
+        /// </summary>
+        const float Settle = 0.6f, SettleNext = 2.4f;
+
+        /// <summary>No formula is drawn with letters smaller than this (canvas units): where it does not fit, the card has it.</summary>
+        const float LeastEm = 14f;
+
+        /// <summary>The widest the column grows on the clock for a long formula; how far it stays from the strands of the next year.</summary>
+        const float WidestClock = 430f, FromStrands = 18f;
 
         public static LawColumn Current { get; private set; }
 
@@ -39,7 +48,10 @@ namespace Why.Laws
         readonly List<Rect> taken = new List<Rect>(256);
         IReadOnlyList<Law> here;
         string key;
-        bool open, placed, forced, wasQuiet;
+        bool open, placed, forced, wasQuiet, lineLeft, hidPeople, sought;
+        CameraPose last;
+        string seen;
+        Canvas people;
         int signature;
         CameraPose laid;
         float due = -1;
@@ -105,6 +117,14 @@ namespace Why.Laws
             if (open == wanted) return;
             open = wanted;
             if (!open) Unpoint();
+            // unfolding: what stands there now is what counts, not what stood when the line was placed
+            else if (here != null && here.Count > 0 && root.IsLoaded)
+            {
+                due = -1;
+                laid = root.Rig.Pose;
+                Lay();
+            }
+
             HudKit.ReleaseSelection();
         }
 
@@ -147,6 +167,8 @@ namespace Why.Laws
         int Signature()
         {
             int s = ScreenLayout.Version * 397 + 1;
+            // on an upright screen the line stands over the key to the colours, which grows and shrinks
+            if (ScreenLayout.IsPortrait && !FrontierHud.Shown) s = s * 31 + Mathf.RoundToInt(Director.PanelPlacement.LegendTop);
             if (!FrontierHud.Shown) return s;
             s = s * 31 + (int)FrontierState.Lens;
             s = s * 31 + FrontierState.YearOf(FrontierState.Year);
@@ -157,14 +179,15 @@ namespace Why.Laws
             return s;
         }
 
-        /// <summary>Whether the camera is elsewhere than where room was looked for last; the gentle drift of a picture is not.</summary>
-        bool Moved()
+        static bool Apart(CameraPose a, CameraPose b, float share, float degrees)
         {
-            CameraPose p = root.Rig.Pose;
-            float near = 0.05f * laid.Distance;
-            return (p.Target - laid.Target).sqrMagnitude > near * near || Mathf.Abs(p.Distance - laid.Distance) > near
-                || Mathf.Abs(Mathf.DeltaAngle(p.Yaw, laid.Yaw)) > 3 || Mathf.Abs(Mathf.DeltaAngle(p.Pitch, laid.Pitch)) > 3;
+            float near = share * b.Distance;
+            return (a.Target - b.Target).sqrMagnitude > near * near || Mathf.Abs(a.Distance - b.Distance) > near
+                || Mathf.Abs(Mathf.DeltaAngle(a.Yaw, b.Yaw)) > degrees || Mathf.Abs(Mathf.DeltaAngle(a.Pitch, b.Pitch)) > degrees;
         }
+
+        /// <summary>Whether the camera is elsewhere than where room was looked for last; the gentle drift of a picture is not.</summary>
+        bool Moved() => Apart(root.Rig.Pose, laid, 0.05f, 3);
 
         /// <summary>A card stands: the line and the column wait behind it.</summary>
         bool Card() => LawCard.Current != null && LawCard.Current.Open || causes != null && causes.Selected != null;
@@ -176,6 +199,14 @@ namespace Why.Laws
             bool quiet = LawUi.Quiet;
             if (quiet && !wasQuiet) Show(false);
             wasQuiet = quiet;
+
+            // what a list of pictures asked to see in spite of a tour holds for the view it was asked in, no further
+            string at = root.CurrentPreset?.Id;
+            if (at != seen)
+            {
+                if (seen != null) forced = false;
+                seen = at;
+            }
 
             string now = quiet && !forced ? null : View();
             int sign = now == null ? 0 : Signature();
@@ -191,11 +222,14 @@ namespace Why.Laws
                 }
 
                 placed = false;
-                due = GraphTime.Now + Settle;
+                due = GraphTime.Now + (FrontierHud.Shown && FrontierMode.Now == Mode.Next && PersonState.Self == null ? SettleNext : Settle);
             }
 
-            // in the present the picture under it has moved enough: looked at again once it has had time to stand
-            if (due < 0 && FrontierHud.Shown && Moved()) due = GraphTime.Now + Settle;
+            // where it must mind what stands there, and the picture has moved enough: looked at again once it has had time to stand
+            if (due < 0 && (FrontierHud.Shown || ScreenLayout.IsPortrait) && Moved()) due = GraphTime.Now + Settle;
+            // while the camera is on its way nothing is measured
+            if (due >= 0 && Apart(root.Rig.Pose, last, 0.002f, 0.1f)) due = Mathf.Max(due, GraphTime.Now + 0.3f);
+            last = root.Rig.Pose;
 
             bool any = here != null && here.Count > 0;
             if (any && due >= 0 && GraphTime.Now >= due)
@@ -210,6 +244,7 @@ namespace Why.Laws
             columnFade.Show(any && placed && open && !card);
             lineFade.Tick(dt);
             columnFade.Tick(dt);
+            People(any && placed && open && !card, card);
 
             escape.Stand(open && any && placed && !card && !HudKit.TypingInField());
             if (escape.Pressed)
@@ -220,20 +255,45 @@ namespace Why.Laws
 
             Keyboard kb = Keyboard.current;
             // in the present's "Why" the same key tells the laws of survival
-            if (any && !card && !quiet && kb != null && !HudKit.TypingInField() && kb.lKey.wasPressedThisFrame && !(FrontierHud.Shown && FrontierMode.Now == Mode.Why)
+            if (any && placed && !card && !quiet && kb != null && !HudKit.TypingInField() && kb.lKey.wasPressedThisFrame && !(FrontierHud.Shown && FrontierMode.Now == Mode.Why)
                 && root.CurrentPreset?.Id != "lens")
             {
                 Show(!open);
             }
         }
 
+        /// <summary>The list of the people alive stands at the same edge: it steps aside while the column is open.</summary>
+        void People(bool aside, bool card)
+        {
+            if (aside == hidPeople) return;
+            if (people == null && !sought)
+            {
+                sought = true;
+                foreach (Canvas c in root.GetComponentsInChildren<Canvas>(true))
+                {
+                    if (c.name == "FigureTracker") people = c;
+                }
+            }
+
+            hidPeople = aside;
+            // a card that has taken the column's place keeps the list away itself
+            if (people != null && (aside || !card)) people.enabled = !aside;
+        }
+
         // ------------------------------------------------------------------ what it says and where it stands
 
-        /// <summary>How the column can be laid: rows one under another, two beside each other, or all side by side; tight where room is short.</summary>
-        static readonly (int across, bool tight)[] Shapes = { (1, false), (2, false), (0, false), (1, true), (2, true), (0, true) };
+        /// <summary>
+        /// How the column can be laid: rows one under another, two beside each other, or all side by side; tight where room is
+        /// short; at the last bare, the names and how sure they are without their formulas.
+        /// </summary>
+        static readonly (int across, bool tight, bool bare)[] Shapes =
+            { (1, false, false), (2, false, false), (0, false, false), (1, true, false), (2, true, false), (0, true, false), (1, true, true) };
 
         /// <summary>Where the tree of what next fills the rest and its head stands over the foot at the left: the small one first.</summary>
-        static readonly (int across, bool tight)[] SmallFirst = { (1, true), (1, false), (2, true), (2, false), (0, true), (0, false) };
+        static readonly (int across, bool tight, bool bare)[] SmallFirst = { (1, true, false), (1, false, false), (1, true, true) };
+
+        /// <summary>Where the heads of who stays fill the picture: the small one, and only under them at the foot.</summary>
+        static readonly (int across, bool tight, bool bare)[] Small = { (1, true, false), (1, true, true) };
 
         /// <summary>Writes the line and the column for this view, and looks for room for them.</summary>
         void Lay()
@@ -249,12 +309,13 @@ namespace Why.Laws
 
             Vector2 screen = UiFactory.CanvasSize;
             bool present = FrontierHud.Shown, portrait = ScreenLayout.IsPortrait;
-            if (present) Gather();
+            // on the clock names make way for a panel, but on an upright screen there is no room to make: there it asks, as in the present
+            if (present || portrait) Gather();
 
             // a phone shows less: the first few
             int most = SystemInfo.deviceType == DeviceType.Handheld ? Mathf.Min(n, 4) : n;
             // upright, the key to the colours stands over the bar of views: the column stays over both
-            float low = portrait ? 176f : 100f;
+            float low = !portrait ? 100f : present ? 176f : Mathf.Max(176f, Director.PanelPlacement.LegendTop + 10);
             bool next = present && (key == "next" || key == "next-year") && PersonState.Self == null;
             bool leftFirst = present && (next || key == "stays" || key == "person");
 
@@ -266,36 +327,50 @@ namespace Why.Laws
                 for (int up = 0; up < 9 && !lineFound; up++)
                 {
                     Place(line, left ? HudKit.Margin : screen.x - HudKit.Margin - lineSize.x, low + up * 18f, lineSize);
-                    lineFound = !present || Under(line) == 0;
+                    lineFound = !(present || portrait) || Under(line) == 0;
+                    if (lineFound) lineLeft = left;
                 }
             }
 
-            // the column: the first shape and place that lies on nothing
+            // on the clock it always stands somewhere
+            if (!lineFound && !present)
+            {
+                Place(line, screen.x - HudKit.Margin - lineSize.x, low, lineSize);
+                lineFound = true;
+                lineLeft = false;
+            }
+
+            // the column: the first shape and place that lies on nothing, on the side where the line stands
             bool found = false;
-            (int across, bool tight)[] shapes = next && !portrait ? SmallFirst : Shapes;
+            // the heads of who stays are no words to mind, yet they are the picture
+            bool heads = present && key == "stays" && !portrait;
+            (int across, bool tight, bool bare)[] shapes = heads ? Small : next && !portrait ? SmallFirst : Shapes;
             for (int i = 0; i < shapes.Length && !found; i++)
             {
-                (int across, bool tight) = shapes[i];
+                (int across, bool tight, bool bare) = shapes[i];
                 int columns = across == 0 ? most : across;
                 float wide = across == 0 ? 250f : Wide;
                 if (columns > 1 && (most < 3 && across != 0 || portrait || columns * wide > screen.x - 2 * HudKit.Margin)) continue;
                 if (columns == 1 && across == 0) continue;
-                // without the present's words to mind, the column is what it is
+                // without the present's words to mind, the column is what it is, and as wide as its longest formula asks
                 if (!present && i > 0) break;
-                if (portrait) wide = Mathf.Min(Wide, screen.x - 16);
+                if (portrait) wide = Mathf.Min(present ? Wide : WidestClock, screen.x - 16);
+                else if (!present) wide = Widest(most);
                 // beside the year's strands, which begin close by
-                else if (next && columns == 1) wide = Wide - 6;
-                Vector2 size = Fill(most, columns, wide, tight);
+                else if (next) wide = Wide - FromStrands;
+                Vector2 size = Fill(most, columns, wide, tight, bare);
                 for (int side = 0; side < 2 && !found; side++)
                 {
-                    bool left = side == 0 ? leftFirst : !leftFirst;
-                    float from = next && left && !portrait ? 24f : low;
-                    for (int up = 0; up < 10 && !found; up++)
+                    bool left = side == 0 ? lineFound && lineLeft : !(lineFound && lineLeft);
+                    // under the year's head there is room down to the foot
+                    bool head = present && key == "next-year" && left && !portrait;
+                    float from = heads ? 6f : next && left && !portrait ? 12f : low;
+                    for (int up = 0; up < (heads ? 1 : 10) && !found; up++)
                     {
-                        float y = from + up * 20f;
+                        float y = from + up * (head ? 4f : 20f);
                         if (y + size.y > screen.y - 80) break;
                         // under the head that looks along the tree
-                        if (next && left && !portrait && y + size.y > 0.31f * screen.y) break;
+                        if (head && y + size.y > 0.31f * screen.y) break;
                         Place(column, left ? HudKit.Margin : screen.x - HudKit.Margin - size.x, y, size);
                         found = !present || Under(column) == 0;
                     }
@@ -306,11 +381,21 @@ namespace Why.Laws
             placed = found && lineFound;
         }
 
+        /// <summary>A width in which every formula of this view keeps its letters large enough.</summary>
+        float Widest(int count)
+        {
+            float wide = Wide;
+            for (int i = 0; i < count; i++) wide = Mathf.Max(wide, here[i].formula.w * LeastEm / LawFormula.Letter + 2 * Pad - 8);
+            return Mathf.Min(Mathf.Ceil(wide), WidestClock);
+        }
+
         /// <summary>Puts a panel so far from the left and from the foot (canvas units).</summary>
         static void Place(RectTransform t, float x, float y, Vector2 size) => t.Place(Vector2.zero, Vector2.zero, new Vector2(x, y), size);
 
-        /// <summary>The column's rows in so many columns; returns its size.</summary>
-        Vector2 Fill(int count, int columns, float wide, bool tight)
+        static readonly Color Quietly = new Color(0.66f, 0.69f, 0.76f);
+
+        /// <summary>The column's rows in so many columns; returns its size. In each: how sure the law is, its formula, its name.</summary>
+        Vector2 Fill(int count, int columns, float wide, bool tight, bool bare)
         {
             rows.Clear();
             for (int i = column.childCount - 1; i >= 1; i--)
@@ -320,14 +405,14 @@ namespace Why.Laws
                 Destroy(old);
             }
 
-            float total = wide * columns, top = tight ? 34 : 42;
+            float total = wide * columns, top = tight ? 32 : 42;
             TextMeshProUGUI head = HudKit.Line(column, "Head", "What rules here", tight ? 15 : 17, Color.white);
-            HudKit.PlaceTopLeft(head.rectTransform, Pad, tight ? 7 : 10, new Vector2(total - 2 * Pad - 34, 24));
+            HudKit.PlaceTopLeft(head.rectTransform, Pad, tight ? 6 : 10, new Vector2(total - 2 * Pad - 34, 24));
             Button close = HudKit.Button(column, "Close", "\u00D7", 18, () => Show(false));
             ((RectTransform)close.transform).Place(Vector2.one, Vector2.one, new Vector2(-6, tight ? -4 : -8), new Vector2(28, 28));
 
             int per = (count + columns - 1) / columns;
-            float tall = top, y = top, over = tight ? 3 : 7;
+            float tall = top, y = top;
             for (int i = 0; i < count; i++)
             {
                 if (i % per == 0) y = top;
@@ -338,19 +423,32 @@ namespace Why.Laws
                 b.transition = Selectable.Transition.None;
                 Image ground = (Image)b.targetGraphic;
                 RectTransform r = (RectTransform)b.transform;
-                float inner = wide - 2 * Pad;
-                RawImage formula = LawUi.Formula(r, "Formula");
-                LawUi.Write(formula, law);
-                Vector2 size = LawUi.Sized(law.formula, inner + 8, tight ? 28f : FormulaHigh, tight ? 0.25f : FormulaScale);
-                HudKit.PlaceTopLeft(formula.rectTransform, Pad - 8, over, size);
+                float inner = wide - 2 * Pad, under = tight ? 2 : 5;
+
+                TextMeshProUGUI grade = HudKit.Line(r, "Grade", law.GradeWords, 14, Quietly);
+                HudKit.PlaceTopLeft(grade.rectTransform, Pad - 8, under, new Vector2(inner + 8, 18));
+                under += 17;
+
+                // as large as asked and as fits, never with letters too small to read: then it is left to the card
+                float room = inner + 8, least = LeastEm / LawFormula.Letter;
+                float s = Mathf.Max(least, Mathf.Min(tight ? 0.25f : FormulaScale, room / Mathf.Max(law.formula.w, 1), (tight ? 28f : FormulaHigh) / Mathf.Max(law.formula.h, 1)));
+                if (!bare && s * law.formula.w <= room + 0.5f)
+                {
+                    RawImage formula = LawUi.Formula(r, "Formula");
+                    LawUi.Write(formula, law);
+                    Vector2 size = new Vector2(law.formula.w * s, law.formula.h * s);
+                    HudKit.PlaceTopLeft(formula.rectTransform, Pad - 8, under, size);
+                    under += size.y + (tight ? 0 : 4);
+                }
+
                 Image dot = UiFactory.Panel(r, "Dot", LawUi.Hue(law.Level), false);
                 dot.pixelsPerUnitMultiplier = 3.6f;
-                TextMeshProUGUI name = HudKit.Line(r, "Name", law.name, tight ? 14 : 15, new Color(0.84f, 0.86f, 0.91f));
+                TextMeshProUGUI name = HudKit.Line(r, "Name", LawUi.Rich(law.name), tight ? 14 : 15, new Color(0.9f, 0.92f, 0.96f));
                 name.textWrappingMode = TextWrappingModes.Normal;
-                float h = HudKit.Measure(name, law.name, inner - 14).y, under = over + size.y + (tight ? 1 : 7);
+                float h = HudKit.Measure(name, name.text, inner - 8).y;
                 HudKit.PlaceTopLeft(dot.rectTransform, Pad - 8, under + 5, new Vector2(9, 9));
-                HudKit.PlaceTopLeft(name.rectTransform, Pad + 8, under, new Vector2(inner - 14, h));
-                float high = under + h + (tight ? 3 : 8);
+                HudKit.PlaceTopLeft(name.rectTransform, Pad + 8, under, new Vector2(inner - 8, h));
+                float high = under + h + (tight ? 2 : 6);
                 HudKit.PlaceTopLeft(r, x + 4, y, new Vector2(wide - 8, high));
                 LawUi.Hover(r.gameObject, on =>
                 {
@@ -366,7 +464,7 @@ namespace Why.Laws
                     }
                 });
                 rows.Add((r, ground));
-                y += high + (tight ? 0 : 2);
+                y += high + (tight ? 0 : 3);
                 tall = Mathf.Max(tall, y);
             }
 

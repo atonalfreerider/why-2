@@ -34,7 +34,7 @@ namespace Why.Causes
         /// <summary>The card's last line; while the pointer is on a row it names the row's source instead.</summary>
         const string Judgment = "How much hung on it, and the laws: judged by an AI";
 
-        /// <summary>The same where every law the card names is the book's own, chosen by hand.</summary>
+        /// <summary>The same where the card names no law.</summary>
         const string JudgedNeed = "How much hung on it: judged by an AI";
 
         /// <summary>The clock's middle carries the name of the turning point reached if it stands this high on screen (canvas units).</summary>
@@ -77,12 +77,15 @@ namespace Why.Causes
         readonly HashSet<string> told = new HashSet<string>(StringComparer.Ordinal);
         float width = LandscapeWidth, held;
         int layoutVersion = -1;
-        bool own, judgedLaw;
+        bool own, judgedLaw, linked;
 
         public override int Order => 60;
 
         /// <summary>True while the card is open.</summary>
         public bool Open => layer != null && layer.Selected != null;
+
+        /// <summary>A law's card stands in this one's place: the turning point stays chosen and this card waits behind it.</summary>
+        static bool Behind => LawCard.Current != null && LawCard.Current.Open;
 
         public override void Init(GraphRoot graphRoot)
         {
@@ -280,6 +283,15 @@ namespace Why.Causes
             judgedLaw = false;
             HudKit.PlaceTopLeft(why.rectTransform, Pad, y, new Vector2(inner, 24));
             y += 27;
+            // where the card leads to a law of the book, the lines that only name one in words keep silent: they look like links
+            LawBook book = LawDesk.Book;
+            linked = false;
+            if (book != null)
+            {
+                foreach (CauseLink l in p.Causes) linked |= book.Between(l.From.Id, l.To.Id) != null;
+                foreach (CauseLink l in p.Effects) linked |= book.Between(l.From.Id, l.To.Id) != null;
+            }
+
             told.Clear();
             foreach (CauseLink l in p.Causes) y = Place(next++, y, l, l.From, "without it: ", say, l == p.Causes[0]);
             nobody.gameObject.SetActive(p.Causes.Count == 0);
@@ -334,18 +346,19 @@ namespace Why.Causes
             if (said)
             {
                 // a law once a list: seven rows of the same one say nothing
-                // where the book has a law, the book's stands in its place
-                if (l != null && l.Law != null && row.Law == null && say == 0 && told.Add(l.Law) && (judgedLaw = true)) how += "\n<color=#" + UiFactory.Hex(Color.Lerp(GraphStyle.TextDim, GraphStyle.Level(l.LawLevel), 0.3f)) + ">" + l.Law + "</color>";
+                if (l != null && l.Law != null && !linked && say == 0 && told.Add(l.Law) && (judgedLaw = true)) how += "\n<color=#" + UiFactory.Hex(Color.Lerp(GraphStyle.TextDim, GraphStyle.Level(l.LawLevel), 0.3f)) + ">" + l.Law + "</color>";
                 row.How.text = how;
                 float lines = HudKit.Measure(row.How, how, text).y;
                 HudKit.PlaceTopLeft(row.How.rectTransform, RowPad, 28, new Vector2(text, lines));
                 tall = 28 + lines + 7;
             }
 
+            // that a law was at work here was judged by an AI too
+            judgedLaw |= row.Law != null;
             row.AtWork.gameObject.SetActive(row.Law != null);
             if (row.Law != null)
             {
-                row.AtWorkName.text = "At work here: <color=#" + UiFactory.Hex(LawUi.Ink(row.Law.Level)) + ">" + row.Law.name + "\u00A0\u203A</color>";
+                row.AtWorkName.text = "At work here: <color=#" + UiFactory.Hex(LawUi.Ink(row.Law.Level)) + ">" + LawUi.Rich(row.Law.name) + "\u00A0\u203A</color>";
                 row.AtWorkName.color = GraphStyle.TextDim;
                 float wide = HudKit.Measure(row.AtWorkName, row.AtWorkName.text, text).x, high = HudKit.Measure(row.AtWorkName, row.AtWorkName.text, text).y;
                 float at = tall - (said ? 4 : 2);
@@ -608,8 +621,8 @@ namespace Why.Causes
 
             float dt = GraphTime.Delta;
             bool here = layer.Shown > 0.5f;
-            cardFade.Show(Open && here);
-            walkFade.Show(Open && here);
+            cardFade.Show(Open && here && !Behind);
+            walkFade.Show(Open && here && !Behind);
             // (at a stop among the sizes its place, the present, is out of the picture: it would hang cut off at the edge)
             startFade.Show(!Open && here && !root.Rig.Flying && !Why.Matter.SpaceStop.Here && root.CurrentPreset != null && root.CurrentPreset.Id == "overview");
             cardFade.Tick(dt);
@@ -630,7 +643,7 @@ namespace Why.Causes
 
             Caption(dt, here);
 
-            if (Open && here) Keys(dt);
+            if (Open && here && !Behind) Keys(dt);
         }
 
         /// <summary>

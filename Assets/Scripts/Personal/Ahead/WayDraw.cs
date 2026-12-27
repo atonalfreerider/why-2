@@ -83,10 +83,11 @@ namespace Why.Personal
 
                 // on an upright screen the ways begin below the head: from the brow a chain of plates leads down to them
                 Vector3 to = RoadAt(chosen, 0);
-                Vector3 a = TrunkAt(brow, to, (i + 0.06f) / Trunk), b = TrunkAt(brow, to, (i + 0.9f) / Trunk);
+                Vector3 a = TrunkAt(brow, to, (i + 0.04f) / Trunk), b = TrunkAt(brow, to, (i + 0.94f) / Trunk);
                 Color colour = Mind;
-                colour.a = 1.1f;
-                float broad = Mathf.Lerp(0.25f, map.Half(0) * 1.3f, (i + 0.5f) / Trunk) * LifeBits.Smooth(reveal * 6 - 0.5f * i);
+                colour.a = 1.3f;
+                // one broad way, not a chain of sticks
+                float broad = Mathf.Lerp(0.5f, 1.25f, (i + 0.5f) / Trunk) * LifeBits.Smooth(reveal * 6 - 0.5f * i);
                 Vector3 way = (b - a).normalized, across = Vector3.Cross(way, Vector3.forward).normalized;
                 if (across.sqrMagnitude < 0.5f) across = Vector3.up;
                 roads.Lay(first + i, a, b, broad, broad, across, Vector3.back, 0.3f, 0.15f, colour, new Vector4(i * 0.4f - 3, LifeBits.Chance(i, 9), 0.05f, 0.8f));

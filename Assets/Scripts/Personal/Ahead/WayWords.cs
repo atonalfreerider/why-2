@@ -261,6 +261,13 @@ namespace Why.Personal
         bool Free(Camera cam, Rect part)
         {
             float end = book.dates.Length - 1;
+            for (int i = 0; map.Upright && i <= 40; i++)
+            {
+                Vector3 middle = TrunkAt(brow, RoadAt(chosen, 0), i / 40f), side = new Vector3(1.25f, 0, 0);
+                Vector2 a = LifeBits.OnCanvas(cam, canvas, middle - side), b = LifeBits.OnCanvas(cam, canvas, middle + side);
+                if (part.Contains(a) || part.Contains(b) || part.Contains((a + b) * 0.5f)) return false;
+            }
+
             for (int w = 0; w < book.ways.Length; w++)
             {
                 for (float day = 0; day <= end; day += 0.2f)
@@ -302,6 +309,13 @@ namespace Why.Personal
             // left of the names at the far ends, never off the screen
             p.x = Mathf.Clamp(Mathf.Min(p.x, LabelsLeft - half - 14), half + 8, size.x - half - 8);
             p.y = Mathf.Min(p.y, highestUp);
+            // on an upright screen they stand clear of the way that comes down from the head
+            for (int i = 0; map.Upright && i <= 40; i++)
+            {
+                Vector2 t = LifeBits.OnCanvas(cam, canvas, TrunkAt(brow, RoadAt(chosen, 0), i / 40f));
+                if (t.y > p.y - 24 && t.y < p.y + a.y + b.y + 24) p.x = Mathf.Max(p.x, t.x + half + 22);
+            }
+
             LifeBits.Put(countWord, new Vector2(0.5f, 0), p, b);
             LifeBits.Put(dateWord, new Vector2(0.5f, 0), p + new Vector2(0, b.y - 2), a);
             // a line's name makes way for them as they pass

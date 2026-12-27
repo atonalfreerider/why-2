@@ -116,9 +116,9 @@ namespace Why.Personal
                 (view as WayLayer)?.Jump();
             });
             // for a picture of what is seen while nothing is worked out for an own file
-            FrontierShots.Setting("ahead", word =>
+            FrontierShots.Setting("worked", word =>
             {
-                if (word != "none") return;
+                if (word != "0") return;
                 LifeDesk.Ahead = null;
                 shown = (LifePicture)(-1);
             });
@@ -228,7 +228,7 @@ namespace Why.Personal
             Line(view, size);
         }
 
-        float laidOutWide;
+        float laidOutWide, knobShown;
 
         void Lay(Vector2 size, ILifeView view, bool mine, bool ready)
         {
@@ -354,7 +354,10 @@ namespace Why.Personal
                 }
             }
 
-            float at = view.At;
+            // the knob follows the date; where the date leaps (the walk begins anew) it glides back instead
+            if (knobAt < 0 || dragging || Mathf.Abs(view.At - knobShown) < 0.3f) knobShown = view.At;
+            else knobShown = Mathf.MoveTowards(knobShown, view.At, GraphTime.Delta * 14);
+            float at = knobShown;
             bool laid = Mathf.Abs(a - from) < 0.5f && Mathf.Abs(b - to) < 0.5f;
             if (laid && Mathf.Abs(at - knobAt) < 0.001f) return;
             if (!laid)

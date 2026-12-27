@@ -1,8 +1,8 @@
 # why
 
 A causality graph that starts at the Big Bang and ends at the present moment. It is built to show,
-cleanly and at every scale, how each thing that happened made the next one possible, and to use that to say
-what may come next: every forecast can be turned back and tested on what really happened.
+cleanly and at every scale, how each thing that happened made the next one possible, by which rule, and to use that to
+say what may come next: every forecast can be turned back and tested on what really happened.
 
 ![Everything: the clock of deep time, the tree of life and the human branch](Docs/images/overview.jpg)
 
@@ -16,23 +16,25 @@ what may come next: every forecast can be turned back and tested on what really 
 | **Radius** | Relevance to us. The inner track is our own lineage (universe, Milky Way, Sun, Earth, first cells ... great apes, civilizations); everything that split off along the way drifts outward and fades. |
 | **Glow** | Attention: our lineage, famous figures, and whatever the guide is pointing at. |
 
-**Red - matter.** Space opens inside space. Our own line is always our own place, and as time goes on the picture closes
-in on it: from everything there is at the first light, through the supercluster, the galaxy and the Sun's cloud, to the
-Earth in the moment it forms, and on to a country, a village and one person. A shell of space of one fixed size leaves
-the line when the line has that size and swings outward from then on, exponentially, without a step and without an end,
-so each new shell opens inside a larger one. The swing is our own zooming in, tenfold every 7 degrees of the clock until
-the Earth forms, then every 17. Space itself grows as well, by the measured scale factor (Lambda-CDM): 1,100 times since
-the first light, for everything gravity does not hold together.
+**The rules.** There was no before. In its place hang, under the Big Bang, the roots of everything: five questions (*What stays
+the same? What is the best way? What is likely? What grows? What reaches what?*), fifteen figures, each a kind of equation, and
+each piece of a figure one of **249 laws**, from E8 and the light cone to the odds that a firm is still there in ten years. Every
+one has its formula and a function that runs, and all but four a number somebody measured, so that the card says how far off the law
+is ("It says 33,000. Measured 49,000. 33 in 100 too low."). Laws and rules sit in place, models a little loose, guesses hover, and
+the ten that failed lie dark on the ground. Where a cause leads to an effect, the formula of the law at work hangs on the arc between them, and in
+every view one quiet line says how many rules are at work there. The book itself: [Tools/laws](Tools/laws/README.md); what it
+adds up to: [THEORY-4.md](Docs/theory/THEORY-4.md).
 
-The shells are dark and solid, hide what is behind them and are lit along their rims. The eleven whose size we know by
-name are bright (everything we can see, our supercluster, the Milky Way, the stars around us, the Sun's cloud, the Solar
-System, the Sun, the Earth, a country, a village, you); the powers of ten between them show where there is room. Cells,
-nearly square, are woven into them: they ride outward, grow, and split into finer ones the closer one comes, and a light
-runs along time through all shells at once, so nothing is ever still. Each body we came out of stands on the rim of the
-shell of its own size. Point at a shell, a name or a body and it says how wide it is; click it and the camera flies
-there. With the pointer on a shell the key says how much of space a finger's width covers, and the probe (G) reads real
-numbers anywhere: metres from our own place, metres per unit of the graph, the cells there and how wide they are. The
-shells dissolve before the human branch.
+![The rules: five questions, fifteen figures, 249 laws](Docs/images/rules.jpg)
+
+**Red - matter.** Space is the wheel of a compressor. Ten blades peel off our own line and sweep outward, and **each is a
+thousand times wider than the next**: everything we can see, our supercluster, the Milky Way, the stars around us, the cloud the
+Sun came from, where the rocky planets are, the Sun, a large country, a village, you. Our own line is always our own place, and as
+time goes on the picture closes in on it; a blade leaves the line when the line has its size. The small bright spot on a blade is
+the whole of the next one, enlarged along the wedge between them, whose three ribs are ten times wider each. Space itself grows as
+well, by the measured scale factor (Lambda-CDM): 1,100 times since the first light, for everything gravity does not hold together.
+Each body we came out of stands where its own size puts it. Point at a blade, a name or a body and it says how wide it is; click it
+and the camera flies there; the probe (G) reads real numbers anywhere. The blades dissolve before the human branch.
 
 **Green - life.** The TimeTree of Life (1610 families) drawn as an expanding set of roots. Branches are
 ordered by food chain with the top predator on the inside track, so the innermost root is the one that
@@ -53,7 +55,8 @@ green, by the land it takes - and beneath that the matter they dig up - fuels, o
 tonnes of a year. Each of the three bodies is drawn against its own size today, so the picture compares how they
 grew, not how much there is of each. Food rises from the green one to people, metal and stone from the red one.
 
-**Blue - humans.** Civilization streams from the *Histomap* (Sparks 1931) whose widths are relative
+**Blue - humans.** People are heads here, and nothing but heads: a face, and a mind that one sees through a vault of glass. The
+forebears stand in a row at one scale, each with a mind of its true size. Civilization streams from the *Histomap* (Sparks 1931) whose widths are relative
 power, continued to today with GDP shares. Inside each stream a gender-separated population curve holds
 individual lifelines (women inside, men outside) that rise and fall with social market value; each line
 stands for N people (shown on screen). West is at the foot of the branch and east at its top, and the ten states alive now stand at
@@ -74,17 +77,18 @@ The human branch ends in the present. Tab goes there and back. The same people, 
 the screen (Space goes to the next); what is picked in one stays picked in the others.
 
 **Why: the Tree.** This is what opens. Everything we make stands on what it cannot do without: machines that think at the top, then clouds, servers,
-chips, the machines that make chips, power, coal. One leaf is one billion dollars a year that stays there, red where the work is on matter, green on
-life, blue on knowledge, and gold only where somebody keeps more than an ordinary business would.
+chips, the machines that make chips, power, coal. Roots, trunk and branches carry crowns that are thin shells of plates: one plate is one billion dollars a
+year that stays there, red where the work is on matter, green on life, blue on knowledge, and gold only where somebody keeps more than an ordinary
+business would.
 
 | | |
 | --- | --- |
-| **Moats** | A cup of scales under a crown is what keeps rivals out, one row for each year a rich newcomer would need: ASML ≈ 18, TSMC ≈ 11, OpenAI ≈ 2. From five years on it is called deep, below that shallow. |
+| **Moats** | What one has to cross: flat rings round a crown, one for each year a rich newcomer would need: ASML ≈ 18, TSMC ≈ 11, OpenAI ≈ 2. From five years on it is called deep, below that shallow. No moat, no ring. |
 | **Laws** | Nine laws of competition and survival, each a play of eight seconds with the number that proves it ("Gold draws rivals": of 100 firms in the best fifth, 43 are still there after five years). |
-| **The shifting field** | One second is one day: leaves open and fall where trades really grow and shrink. Technology pushes from above, the environment from below, states from the side. |
-| **What may come** | The future is a cloud of leaves. A leaf is as solid as its chance, counted from what became of 5,900 firms. |
+| **The shifting field** | One second is one day: plates join and come loose where trades really grow and shrink. Technology pushes from above, the environment from below, states from the side. |
+| **What may come** | The future is a field of loose plates. A plate is as solid as its chance, counted from what became of 5,900 firms. The card of a firm or a state shows **its coming years**: what was forecast for it on 27 December 2026 and locked. |
 | **The golden ring** | Those who own and steer it all. One person in a hundred owns 42 of every 100 dollars; the gold rises to them and rains back. |
-| **One person** | A nurse, a programmer, a cashier, you: hands in a river of money, how much of it they can hold, and why. |
+| **One person** | A nurse, a programmer, a cashier, you: a head that a river of money runs through. What stays makes the mind shine, what protects them lies round the neck as rings, what made them are five roots, and the years ahead are roads that leave the brow, as broad as they are likely. |
 | **The years** | 1900, 1929, 1955, 1980, 2000, 2015, today. In 1900 the longest chain of work had five steps and stood on farmers; today it has eleven. |
 
 ![The map: land is power, lights are people](Docs/images/frontier.jpg)
@@ -100,8 +104,21 @@ like yours walk to where they end up. Nothing you enter leaves the computer.
 the true course runs through it, hits and misses alike. Ten years ahead it beats "nothing changes" for nearly everything that grows; for the wealth of
 the richest hundredth it does not, and only for the number of people is it proven better than the best simple guess. How it was tested is in [PREDICTION.md](Docs/frontier-review/PREDICTION.md).
 
+Two more pictures stand in the same row:
+
+* **Old clocks.** The clock is set back 39 times, from one second after the Big Bang to 2025: how warm will the Earth be, seen from 1980? Which empires last?
+  How long a task can a machine do alone? Several laws say what will come, each a road of loose planks; then comes what came. Under each stands why that
+  one was nearest. What it taught: a law whose numbers were measured somewhere else beats the best simple guess in 67 of 100 clocks, one fitted to the
+  curve in 27; what others of its kind did teaches more than a thing's own past, in 13 of 13 kinds ([RESULT.md](Tools/laws/clock/RESULT.md)).
+* **Who stays.** The leaders of 29 states, the chiefs of 44 large firms and the ten richest, today and at the end of 2027, 2028 and 2030. A head is as solid as
+  its chance: of 100 like it so many stayed. 522 such forecasts were locked on 27 December 2026 and will be counted ([today](Tools/laws/today/README.md)).
+
+![Who will still be in office at the end of 2028?](Docs/images/stays.jpg)
+
+![Set the clock to 1980: how warm will the Earth be?](Docs/images/clocks.jpg)
+
 Five questions stand at the foot of each way (keys 1 to 5): people, money, power, attention, future. **Show me around** (T) explains all of it in
-thirteen short stops.
+fifteen short stops.
 
 What is measured, what was judged and what is assumed is written down in [FRONTIER.md](Docs/FRONTIER.md) (the map), [CHAIN.md](Docs/CHAIN.md) (the
 Tree) and [DATA.md](Docs/DATA.md); how the forms were chosen, with the ones that lost, in [REVIEW.md](Docs/frontier-review/REVIEW.md).
@@ -110,8 +127,10 @@ Tree) and [DATA.md](Docs/DATA.md); how the forms were chosen, with the ones that
 
 | | |
 | --- | --- |
-| ![Space inside space](Docs/images/cosmos.jpg) | ![The tree of life](Docs/images/life.jpg) |
-| **Space inside space.** Every shell opens inside a larger one, from everything we can see down to you; the bodies we came out of stand on the shells of their own size. | **Life.** The roots of the tree of life, our direct ancestors glowing on the inside track. |
+| ![Space as the wheel of a compressor](Docs/images/cosmos.jpg) | ![The tree of life](Docs/images/life.jpg) |
+| **Space.** Ten blades, each a thousand times wider than the next, from everything we can see down to you; the bodies we came out of stand where their size puts them. | **Life.** The roots of the tree of life, our direct ancestors glowing on the inside track. |
+| ![The forebears](Docs/images/hominins.jpg) | ![A law and its card](Docs/images/law-card.jpg) |
+| **The forebears.** One branch of apes stands up, picks up stones, and becomes us; the mind in each head has its true size. | **A law and its card.** The formula, what it says, what was measured, how far off it is, and which laws in the other tiers have the same shape. |
 | ![Civilizations](Docs/images/civilizations.jpg) | ![Human footprint](Docs/images/footprint.jpg) |
 | **Civilizations.** Each stream is a people, from west at the foot to east at the top; the wider it runs, the more power it holds. | **Human footprint.** People above the life they farm, above the matter they dig, each against its size today. |
 | ![United States](Docs/images/smv.jpg) | ![Following Isaac Newton](Docs/images/figure.jpg) |
@@ -125,6 +144,16 @@ Tree) and [DATA.md](Docs/DATA.md); how the forms were chosen, with the ones that
 | ![The same hills on China's state](Docs/images/economy-regimes-china.jpg) | ![The same hills on Saudi Arabia's state](Docs/images/economy-regimes-saudi.jpg) |
 | **What if: China's government.** The same US hills on China's state: a bedrock 33% of GDP deep, and steel summits where the state controls the industry's largest firm (banks, oil, the grid, telecom), gold where private firms lead (Huawei, Tencent, JD.com). | **What if: Saudi Arabia's government.** A state that lives on oil (the amber stratum, 60% of its revenue) and controls the oil, chemicals, telecom and power summits; its vote threads nearly vanish (electoral democracy 0.02 of 1, V-Dem). |
 
+## Your life
+
+The last word on the time bar opens a scene about one person: **your next five years** as roads from the brow, one for each way of going, as high as what is
+kept and as broad as the share that pays its own way, with a hundred lives walking along the chosen one; **the narrow places**, where few can pass and many
+want through, how long each stays narrow and what tests it; and **how you came here**, one plate for each chapter, as long as it lasted. The app comes with a
+person who does not exist (Alex Mercer). Whoever writes a file of their own (`~/.why-personal/`, made by [Tools/personal](Tools/personal/README.md)) sees
+their own life, on their own computer only: nothing is sent anywhere, and a run that takes pictures never opens such a file.
+
+![One life, five years ahead (made up)](Docs/images/ways.jpg)
+
 ## Controls
 
 | Input | Action |
@@ -137,7 +166,7 @@ Tree) and [DATA.md](Docs/DATA.md); how the forms were chosen, with the ones that
 | C | all the ways to see, a picture each; click one to go there |
 | U | unroll the timeline around what you are looking at (again to roll back up) |
 | [ / ] | widen / narrow the unrolled time window |
-| L | cycle log / mixed / linear time in the unrolled window (in the present: the laws) |
+| L | what rules here: the laws at work in the view, each a click from its card (in the unrolled window, after [ or ]: log, mixed, linear time; in the Tree: the laws of competition) |
 | T | guided tour (director mode): Space / Right next, Left back, P pause, M mute the narration, Esc exit; it ends by continuing into the present, where you are shown around |
 | Tab | down into the present and back up to the clock |
 | R | in the economy: replay the wave - the crest advances a year at a time from 1950 to the latest year with what changed in each (again to pause, Shift + R from the start; also the play button on the year chip) |
@@ -159,14 +188,14 @@ In the present (0 or Tab), which opens in the Tree:
 | Drag the year | in the Tree seven years from 1900 to today, on the map 1980 to 2050, in What next the year the forecast starts from |
 | Drag the ring at the left | on the map: raise the sea to an amount of money; whoever is still dry owns more |
 | 0 | back to the whole view |
-| T | show me around, in thirteen short stops |
+| T | show me around, in fifteen short stops |
 
 ## Narration
 
 The whole model has a spoken, guided walkthrough in John's own voice (an ElevenLabs clone, "JohnV4"), top to
 bottom: it opens with why the graph exists - understand cause and effect and you can build a working model of the
 universe from the Big Bang to this moment - walks the three levels across 66 stops, and at its end leads into the
-present, where a walk of thirteen stops goes on in writing. The older economy scene has a tour of its own (T there), 20 stops: the wave,
+present, where a walk of fifteen stops goes on in writing. The older economy scene has a tour of its own (T there), 20 stops: the wave,
 its foundation, the price of money, other foundations, layers, companies and what they spend, golden circles, attention,
 rivers of desire and fear, what moves people up or down, one person's mind, tit for tat, the ladder, where you stand.
 Its six newest stops (`hills_money`,

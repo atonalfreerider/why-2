@@ -2,6 +2,8 @@
 
 *For Sonnet 5.6 at effort medium. You write words and plan pictures. **You record nothing**: no call to the voice service, no video, until the owner approves it in the chat. State of 22 December 2026.*
 
+**This track rests.** The owner on 27 December 2026: "don't re-record any videos or audio". The films in `Captures/films/` show the look of 22 December. Since then the walk has two stops more, people are heads, a moat is a set of rings, and five new pictures stand in the app; read [forms.md](forms.md) before writing a word about what one sees.
+
 ## 1. What there is
 
 | Script | Stops | Words | Clips on this computer |
@@ -9,7 +11,7 @@
 | The clock's tour (`tour.json`, `tour_narration.json`) | 66 | all, 31,000 characters, about 30 minutes | 63; none for `genesis`, `origin`, `calorie_flow` |
 | The older economy tour (`economy_tour.json`, `economy_narration.json`) | 21 | 20; none for `hills_advantage` | none here |
 | Two stories (`story_ai_*`, `story_revolutions_*`) | 16, 17 | all | none here |
-| "Show me around" in the present (`Frontier/FrontierWalk.cs`) | 13 | one or two lines on the screen, nothing to hear | none |
+| "Show me around" in the present (`Frontier/FrontierWalk.cs`) | 15 | one or two lines on the screen, nothing to hear | none |
 
 The JSON files lie in `Assets/Resources/Data/Walkthrough/`, the clips in `Assets/Resources/Audio/` (Git leaves them out). The voice is called JohnV4. A film of the whole tour was recorded in November (33:15, upright and wide; how: `Tools/capture-walkthrough.sh`);
 it is not in this folder any more, and the app has changed much since.
@@ -26,7 +28,7 @@ it is not in this folder any more, and the app has changed much since.
 
 ## 3. The work, in this order
 
-**V1. The present, spoken.** The 13 stops of "Show me around" have lines on the screen, but no voice. Write one: 13 stops, three to four minutes in all, so that somebody who only listens understands the Tree. The lines as they stand:
+**V1. The present, spoken.** The 15 stops of "Show me around" have lines on the screen, but no voice. Write one: 15 stops, three to four minutes in all, so that somebody who only listens understands the Tree. The lines as they stand:
 
 1. Everything we make grows on one tree. Each crown stands on what it needs.
 2. Most machines that think run on NVIDIA's chips. Those come from one firm in Taiwan.
@@ -38,9 +40,11 @@ it is not in this folder any more, and the app has changed much since.
 8. In 1900 the top was shops: on horses, on grain, on farmers. The longest chain of work was about half as long.
 9. The same world as a map. Land is power. Every light is people.
 10. Between states a blow mostly brings a blow: 69 times in 100. After a kindness, 50.
-11. Money runs through every hand. The harder to replace, the more of it stays.
-12. What comes next is no line but a field of chances. Turn the light back and test it on the past.
-13. You stand in this too. Find your place, and the ways that lead up.
+11. Money runs through every mind. What runs past, and who else could do it, decide what stays.
+12. Nobody knows next year yet, so the gates stand open. Turn the year back and see what came.
+13. 39 times the clock was set back, and our laws had to say what comes. For matter they beat the simple guess 9 times in 11, for people 4 in 16.
+14. A head is as solid as its chance to stay in office. Of 29 leaders of states about 11 may be left at the end of 2030.
+15. You stand in this too. Find your place, and the ways that lead up.
 
 Result: `Docs/handoff/scripts/present-walk.json` in the format of `tour_narration.json`, and `present-walk.md` to read it: for each stop what one sees, the words, the seconds, the source of each number.
 

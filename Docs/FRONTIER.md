@@ -204,7 +204,7 @@ on your patch. From there:
 ## Coming and going
 
 The human branch ends in the lands. Each living civilization's stream leaves it where its lane ends and comes ashore where its
-people live now (`FrontierEstuaryLayer`). "Show me around" (T) is a walk of thirteen stops through all three ways to see the present, at the viewer's pace
+people live now (`FrontierEstuaryLayer`). "Show me around" (T) is a walk of fifteen stops through all three ways to see the present, at the viewer's pace
 (`FrontierWalk`); it is not one of the clock's narrated tours.
 
 Tab goes to the present and back to the view one was in (`GraphRoot.ToThePresentAndBack`). `FrontierRoot.Here` is the one

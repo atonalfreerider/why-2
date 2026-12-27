@@ -1,6 +1,6 @@
 # Start here
 
-State of 22 December 2026, night. Everything is on `main`. No work is half done, and nothing that is asked for hides in an old conversation.
+State of 27 December 2026. Everything is on `main`. No work is half done, and nothing that is asked for hides in an old conversation.
 
 The next phase has four tracks. The first gets the deep thinking; the other three go to a model that costs less.
 
@@ -8,7 +8,7 @@ The next phase has four tracks. The first gets the deep thinking; the other thre
 | --- | --- | --- | --- |
 | **1. Theory, prediction, the design as a whole** | [1-theory.md](1-theory.md) | Opus 5.6, xhigh | `Docs/theory/`, `Tools/frontier/predict/`, the orders for the others |
 | **2. Coding** | [2-coding.md](2-coding.md) | Sonnet 5.6, medium; high for packages C, E, F | `Assets/`, `Tools/` without `predict/` and `research/`; seven packages with files of their own |
-| **3. Scripts for voice and films** | [3-video.md](3-video.md) | Sonnet 5.6, medium | `Docs/handoff/scripts/` |
+| **3. Scripts for voice and films** (rests: "don't re-record any videos or audio", the owner, 27 December 2026) | [3-video.md](3-video.md) | Sonnet 5.6, medium | `Docs/handoff/scripts/` |
 | **4. Research** | [4-research.md](4-research.md) | Sonnet 5.6, medium | `Tools/frontier/research/` |
 
 What the owner asked for, word for word, and what is allowed: [direction.md](direction.md). What must never be said on the screen or by the voice: [must-not-say.md](must-not-say.md).
@@ -21,20 +21,20 @@ What the owner asked for, word for word, and what is allowed: [direction.md](dir
 ./Builds/Checkpoint/why.x86_64
 ```
 
-Twenty minutes, in this order. **New since the morning** is marked with a star.
+Half an hour, in this order. **New since 22 December** is marked with a star. The seven silent films in `Captures/films/` are from before and show the old look; none was made anew.
 
-1. ★ **Let the opening run**, or press any key to skip it. The red below is now a compressor wheel: every blade is a size of space, it peels off our own line and grows as it goes. Fly in with "Cosmos", "Stars" and "Early Earth" (**C** lists all ways to see). On one blade a small bright spot; from it a wedge opens to the next blade: that spot is this, enlarged. Each rib across the wedge is ten times wider.
-2. ★ Stay with **Life** and the people on the clock: all bodies, animals and heads are cut from flat facets now. Do you still see at once what each one is?
-3. Press **Tab**. This is the present: ★ the Tree, cut the same way. At the top the machines that think, under each thing what it needs, above all of them the golden ring of those who own it. ★ Behind it a dark wood: all the work that the Tree does not show.
-4. Press **1 to 5**: who does the work, who pays whom, who is hard to push out, who is seen, what may come. Click **NVIDIA**, then **TSMC**. On the card try "What if it stops?".
-5. ★ **Zoom into a person** (or "Place me"). The river of value runs through the head, and only through the head. What protects them they wear as armour on the forearm, one row for each year a rival would need. Look at **a founder** too: the firm is a round cake of a hundred parts, and the golden slice is theirs. Under "Future" a road leaves the hands; a small walker tries one way after the other.
-6. ★ In the same place press **"With agents"**: one helper at a time flies out, looks for things, bargains with somebody else's helper and comes home. Paying they leave to the person: at one large payment firm fewer than one payment in 200 comes from a machine.
-7. ★ Press **Space** until "What next". From the Tree the crowns come loose and lie down as the strands of work. First tab **"Next year"**: fifteen lines on three terraces, a gate for what is expected of 2027, and the same for every year since 1980. Pull the year back to 2009 or 2021 and see it miss; one line says what nobody had foreseen. The other tabs are roads now too.
-8. Press **L** for the laws of survival, **W** for the pushes. Pull the year back to **1900** and let it run to today.
-9. **Space** once more, *Where*: the lands, as large as their power.
-10. **T** shows the steps a stranger is shown, **H** the help.
+1. ★ **The rules.** Let the opening run, or press any key to skip it. Under the Big Bang hang roots. Press "The rules" at the beginning of the bar of time: five questions, fifteen figures, every piece a law. Click a question and come close; point at a piece for its formula; click it for its card: what it says, what was measured, how far off it is, and which laws in the other tiers have the same shape. What you named is there: E8, the holofractal sum, the light cones, universes that could have been. What failed lies on the ground.
+2. ★ **The same rules at work.** Fly on with "Cosmos", "Life", "Humans". On the arcs from cause to effect hangs the formula of the law between them. "5 rules at work here" (**L**) opens the list for wherever you are.
+3. ★ **Space**: every blade is exactly a thousand times wider than the next; three ribs between two, ten times each.
+4. ★ **People are heads**: the forebears in "Hominins", each with a mind of its true size, and later everybody else. Do you still miss a body anywhere?
+5. Press **Tab**: the present. ★ The Tree has crowns of plates now, held up by forks; a moat is a set of rings, one for each year a rival would need. Press **1 to 5**; click **NVIDIA**, then **TSMC**; try "What if it stops?".
+6. ★ Zoom into **a person**. What made them comes up as roots, the river runs through the mind, the years ahead leave the brow.
+7. ★ On the card of a firm or a state press **"Coming years"**: what was forecast for it on 27 December and locked.
+8. ★ Press **Space** until "What next". At the end of the row stand **"Who stays"**, a head as solid as its chance to be there still (drag to the end of 2030), and **"Old clocks"**: 39 times the clock was set back, several laws speak, then comes what came, and one sentence says why the nearest was the nearest. Try the warmth of the Earth and pull its clock from 1940 to 2010.
+9. ★ **"Your life"**, at the right end of the bar of time, reads your own file on this computer: your next five years as roads, the narrow places, how you came here. Without such a file it shows Alex Mercer, who does not exist.
+10. **C** shows all ways to see, **T** what a stranger is shown, **H** the help.
 
-**Without the build:** the seven silent films in `Captures/films/` (space, years, who-keeps, one-life, helpers, seen, next-year; each asks one question; made on this computer, not in Git; `python3 Tools/look/film.py` makes them anew) and the page of results, [One year ahead](../theory/year/index.html).
+**Beside the build:** the book of laws ([Tools/laws](../../Tools/laws/README.md)), the old clocks ([RESULT.md](../../Tools/laws/clock/RESULT.md), and as a page [clocks/index.html](../theory/clocks/index.html)), the forecasts from today ([today](../../Tools/laws/today/README.md)), what it all adds up to ([THEORY-4.md](../theory/THEORY-4.md)), and how a page for one person's own five years is made on that person's computer and nowhere else ([Tools/personal](../../Tools/personal/README.md)).
 
 ### Known, no need to report
 

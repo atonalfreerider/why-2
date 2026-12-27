@@ -4,4 +4,6 @@ One page each, in the form given in [../README.md](../README.md), "Orders". Name
 
 The first ten research orders (R1 to R10) and the coding packages (A to F) stand in the pages of their tracks.
 
-The orders S1 to S20 of 22 December 2026 (new forms, cut from facets) share the rules in [S-common.md](S-common.md) and the design in [../forms.md](../forms.md).
+The orders S1 to S20 of 22 December 2026 and S21 to S24 of 27 December (heads, plates and rings, blades a thousand times apart, the rules under everything) share the rules in [S-common.md](S-common.md) and the design in [../forms.md](../forms.md).
+
+R20 to R24 of 27 December 2026: the book of laws, the clock experiments, the reading test, who stands where today, the calendar of elections.

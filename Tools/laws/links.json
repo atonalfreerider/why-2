@@ -1,0 +1,2696 @@
+{
+ "note": "law: chosen by hand; whole: Jev's probability that the law describes how the cause led to the effect; part: that what it describes was at work in the step (27 December 2026); others: the same two for three laws drawn by chance, asked in the same breath",
+ "least": 0.5,
+ "steps": [
+  {
+   "step": "big_bang > nuclei",
+   "law": "helium-fraction",
+   "whole": 0.7,
+   "part": 0.92,
+   "others": {
+    "least-action": [
+     0.08,
+     0.2
+    ],
+    "jeans-mass": [
+     0.05,
+     0.08
+    ],
+    "inflation": [
+     0.08,
+     0.34
+    ]
+   }
+  },
+  {
+   "step": "big_bang > atoms",
+   "law": "recombination",
+   "whole": 0.89,
+   "part": 0.95,
+   "others": {
+    "warm-air-water": [
+     0.01,
+     0.03
+    ],
+    "schwarzschild": [
+     0.02,
+     0.02
+    ],
+    "gamow-tunnel": [
+     0.03,
+     0.13
+    ]
+   }
+  },
+  {
+   "step": "inflation > milky_way",
+   "law": "structure-growth",
+   "whole": 0.65,
+   "part": 0.83,
+   "others": {
+    "planck-radiation": [
+     0.05,
+     0.19
+    ],
+    "chaos-horizon": [
+     0.06,
+     0.16
+    ],
+    "friedmann": [
+     0.2,
+     0.53
+    ]
+   }
+  },
+  {
+   "step": "nuclei > first_stars",
+   "law": "hydrostatic-balance",
+   "whole": 0.48,
+   "part": 0.75,
+   "others": {
+    "fusion-energy": [
+     0.35,
+     0.8
+    ],
+    "light-horizon": [
+     0.04,
+     0.15
+    ],
+    "universe-models": [
+     0.05,
+     0.15
+    ]
+   }
+  },
+  {
+   "step": "atoms > first_stars",
+   "law": "jeans-mass",
+   "whole": 0.79,
+   "part": 0.88,
+   "others": {
+    "redshift-temperature": [
+     0.13,
+     0.55
+    ],
+    "hoyle-state": [
+     0.05,
+     0.14
+    ],
+    "einstein-field": [
+     0.59,
+     0.83
+    ]
+   }
+  },
+  {
+   "step": "first_stars > heavy_elements",
+   "law": "hoyle-state",
+   "whole": 0.62,
+   "part": 0.9,
+   "others": {
+    "cloud-collapse": [
+     0.08,
+     0.21
+    ],
+    "planet-temperature": [
+     0.02,
+     0.03
+    ],
+    "light-horizon": [
+     0.04,
+     0.14
+    ]
+   }
+  },
+  {
+   "step": "first_stars > milky_way",
+   "law": "halo-numbers",
+   "whole": 0.46,
+   "part": 0.84,
+   "others": {
+    "redshift-temperature": [
+     0.05,
+     0.41
+    ],
+    "event-horizon": [
+     0.03,
+     0.13
+    ],
+    "least-action": [
+     0.18,
+     0.45
+    ]
+   }
+  },
+  {
+   "step": "heavy_elements > solar_system",
+   "law": "core-collapse",
+   "whole": 0.25,
+   "part": 0.67,
+   "others": {
+    "residual-strong-force": [
+     0.05,
+     0.25
+    ],
+    "redshift-temperature": [
+     0.05,
+     0.21
+    ],
+    "impact-rate": [
+     0.03,
+     0.05
+    ]
+   }
+  },
+  {
+   "step": "milky_way > solar_system",
+   "law": "cloud-collapse",
+   "whole": 0.56,
+   "part": 0.83,
+   "others": {
+    "mass-from-energy": [
+     0.04,
+     0.15
+    ],
+    "einstein-field": [
+     0.28,
+     0.81
+    ],
+    "plate-motion": [
+     0.02,
+     0.03
+    ]
+   }
+  },
+  {
+   "step": "solar_system > earth",
+   "law": "hill-radius",
+   "whole": 0.1,
+   "part": 0.33,
+   "others": {
+    "greenhouse": [
+     0.02,
+     0.03
+    ],
+    "noether": [
+     0.18,
+     0.72
+    ],
+    "matter-radiation": [
+     0.22,
+     0.47
+    ]
+   },
+   "second": {
+    "law": "disk-spin",
+    "whole": 0.41,
+    "part": 0.73,
+    "others": {
+     "least-action": [
+      0.11,
+      0.24
+     ],
+     "sky-dipole": [
+      0.02,
+      0.04
+     ],
+     "helium-fraction": [
+      0.03,
+      0.11
+     ]
+    }
+   }
+  },
+  {
+   "step": "earth > moon",
+   "law": "chaos-horizon",
+   "whole": 0.04,
+   "part": 0.28,
+   "others": {
+    "einstein-field": [
+     0.25,
+     0.86
+    ],
+    "free-fall": [
+     0.05,
+     0.23
+    ],
+    "young-sun": [
+     0.03,
+     0.15
+    ]
+   },
+   "second": {
+    "law": "kepler-newton",
+    "whole": 0.04,
+    "part": 0.11,
+    "others": {
+     "confinement": [
+      0.02,
+      0.06
+     ],
+     "snow-line": [
+      0.04,
+      0.12
+     ],
+     "e8-symmetry": [
+      0.03,
+      0.04
+     ]
+    }
+   }
+  },
+  {
+   "step": "earth > oceans",
+   "law": "warm-air-water",
+   "whole": 0.08,
+   "part": 0.29,
+   "others": {
+    "impact-rate": [
+     0.02,
+     0.08
+    ],
+    "plate-motion": [
+     0.03,
+     0.07
+    ],
+    "redshift-temperature": [
+     0.04,
+     0.12
+    ]
+   },
+   "second": {
+    "law": "planet-temperature",
+    "whole": 0.11,
+    "part": 0.3,
+    "others": {
+     "eddington-limit": [
+      0.01,
+      0.02
+     ],
+     "greenhouse": [
+      0.02,
+      0.06
+     ],
+     "hydrostatic-balance": [
+      0.07,
+      0.31
+     ]
+    }
+   }
+  },
+  {
+   "step": "oceans > life",
+   "law": null,
+   "whole": null,
+   "part": null,
+   "others": {
+    "pursuit": [
+     0.02,
+     0.03
+    ],
+    "farming-wave": [
+     0.01,
+     0.02
+    ],
+    "learning-curve": [
+     0.02,
+     0.05
+    ]
+   }
+  },
+  {
+   "step": "moon > life",
+   "law": "moon-tides",
+   "whole": 0.15,
+   "part": 0.61,
+   "others": {
+    "residual-strong-force": [
+     0.02,
+     0.06
+    ],
+    "maxwell-light": [
+     0.03,
+     0.08
+    ],
+    "strong-coupling": [
+     0.02,
+     0.02
+    ]
+   }
+  },
+  {
+   "step": "life > photosynthesis",
+   "law": "monod",
+   "whole": 0.1,
+   "part": 0.21,
+   "others": {
+    "eye-sharpness": [
+     0.02,
+     0.02
+    ],
+    "rank-order": [
+     0.02,
+     0.03
+    ],
+    "pace-of-life": [
+     0.03,
+     0.07
+    ]
+   },
+   "second": {
+    "law": "selection-step",
+    "whole": 0.46,
+    "part": 0.73,
+    "others": {
+     "brain-energy": [
+      0.02,
+      0.03
+     ],
+     "stability-complexity": [
+      0.03,
+      0.08
+     ],
+     "shared-walls": [
+      0.04,
+      0.08
+     ]
+    }
+   }
+  },
+  {
+   "step": "photosynthesis > oxygen",
+   "law": null,
+   "whole": null,
+   "part": null,
+   "others": {
+    "endosymbiosis-energy": [
+     0.07,
+     0.31
+    ],
+    "time-temperature": [
+     0.02,
+     0.03
+    ],
+    "monod": [
+     0.06,
+     0.12
+    ]
+   }
+  },
+  {
+   "step": "oxygen > complex_cells",
+   "law": "endosymbiosis-energy",
+   "whole": 0.69,
+   "part": 0.66,
+   "others": {
+    "runaway-choice": [
+     0.02,
+     0.03
+    ],
+    "safety-in-numbers": [
+     0.01,
+     0.02
+    ],
+    "logistic-yeast": [
+     0.06,
+     0.09
+    ]
+   }
+  },
+  {
+   "step": "complex_cells > bodies",
+   "law": "division-of-labour",
+   "whole": 0.79,
+   "part": 0.83,
+   "others": {
+    "harem-skew": [
+     0.02,
+     0.03
+    ],
+    "logistic-yeast": [
+     0.05,
+     0.13
+    ],
+    "ph-buffer": [
+     0.02,
+     0.05
+    ]
+   }
+  },
+  {
+   "step": "snowball > animals",
+   "law": "oxygen-size",
+   "whole": 0.16,
+   "part": 0.28,
+   "others": {
+    "gompertz-ageing": [
+     0.02,
+     0.04
+    ],
+    "caste-pareto": [
+     0.07,
+     0.17
+    ],
+    "metabolic-temperature": [
+     0.05,
+     0.22
+    ]
+   }
+  },
+  {
+   "step": "bodies > animals",
+   "law": "lotka-volterra",
+   "whole": 0.31,
+   "part": 0.78,
+   "others": {
+    "metabolic-temperature": [
+     0.04,
+     0.11
+    ],
+    "gompertz-ageing": [
+     0.02,
+     0.07
+    ],
+    "hawk-dove": [
+     0.13,
+     0.43
+    ]
+   }
+  },
+  {
+   "step": "oxygen > land_plants",
+   "law": null,
+   "whole": null,
+   "part": null,
+   "others": {
+    "matching-market": [
+     0.02,
+     0.02
+    ],
+    "few-sellers": [
+     0.02,
+     0.02
+    ],
+    "weak-link": [
+     0.04,
+     0.1
+    ]
+   }
+  },
+  {
+   "step": "animals > four_legs",
+   "law": "square-cube",
+   "whole": 0.1,
+   "part": 0.3,
+   "others": {
+    "turing-pattern": [
+     0.03,
+     0.13
+    ],
+    "fossil-mirror": [
+     0.22,
+     0.72
+    ],
+    "caste-pareto": [
+     0.11,
+     0.29
+    ]
+   },
+   "second": {
+    "law": "fossil-mirror",
+    "whole": 0.2,
+    "part": 0.75,
+    "others": {
+     "predicted-forms": [
+      0.31,
+      0.57
+     ],
+     "logistic-yeast": [
+      0.07,
+      0.16
+     ],
+     "abundance-size": [
+      0.04,
+      0.14
+     ]
+    }
+   }
+  },
+  {
+   "step": "land_plants > four_legs",
+   "law": "trophic-tenth",
+   "whole": 0.12,
+   "part": 0.49,
+   "others": {
+    "multistage-cancer": [
+     0.04,
+     0.04
+    ],
+    "parent-offspring": [
+     0.02,
+     0.04
+    ],
+    "stability-complexity": [
+     0.03,
+     0.16
+    ]
+   }
+  },
+  {
+   "step": "four_legs > mammals",
+   "law": "molecular-clock",
+   "whole": 0.15,
+   "part": 0.75,
+   "others": {
+    "nerve-speed": [
+     0.02,
+     0.26
+    ],
+    "lotka-volterra": [
+     0.03,
+     0.1
+    ],
+    "haplodiploid": [
+     0.02,
+     0.03
+    ]
+   }
+  },
+  {
+   "step": "great_dying > mammals",
+   "law": "abundance-size",
+   "whole": 0.22,
+   "part": 0.46,
+   "others": {
+    "diversity-recovery": [
+     0.73,
+     0.85
+    ],
+    "neuron-count": [
+     0.03,
+     0.1
+    ],
+    "michaelis-menten": [
+     0.02,
+     0.06
+    ]
+   },
+   "second": {
+    "law": "diversity-recovery",
+    "whole": 0.75,
+    "part": 0.86,
+    "others": {
+     "fossil-mirror": [
+      0.34,
+      0.76
+     ],
+     "ph-growth": [
+      0.02,
+      0.04
+     ],
+     "endosymbiosis-energy": [
+      0.06,
+      0.14
+     ]
+    }
+   }
+  },
+  {
+   "step": "land_plants > flowers",
+   "law": "predicted-forms",
+   "whole": 0.21,
+   "part": 0.42,
+   "others": {
+    "haplodiploid": [
+     0.03,
+     0.02
+    ],
+    "turing-pattern": [
+     0.02,
+     0.04
+    ],
+    "stability-complexity": [
+     0.03,
+     0.12
+    ]
+   },
+   "second": {
+    "law": "reciprocity",
+    "whole": 0.53,
+    "part": 0.63,
+    "others": {
+     "clone-cooperation": [
+      0.08,
+      0.2
+     ],
+     "monod": [
+      0.03,
+      0.05
+     ],
+     "endosymbiosis-energy": [
+      0.04,
+      0.22
+     ]
+    }
+   }
+  },
+  {
+   "step": "asteroid > primates",
+   "law": "diversity-recovery",
+   "whole": 0.85,
+   "part": 0.89,
+   "others": {
+    "oxygen-size": [
+     0.03,
+     0.11
+    ],
+    "fitness-power-law": [
+     0.05,
+     0.13
+    ],
+    "brain-allometry": [
+     0.08,
+     0.28
+    ]
+   }
+  },
+  {
+   "step": "mammals > primates",
+   "law": "brain-allometry",
+   "whole": 0.2,
+   "part": 0.5,
+   "others": {
+    "size-number": [
+     0.08,
+     0.28
+    ],
+    "pursuit": [
+     0.02,
+     0.04
+    ],
+    "predator-prey-mass": [
+     0.03,
+     0.07
+    ]
+   }
+  },
+  {
+   "step": "flowers > primates",
+   "law": "breeders-equation",
+   "whole": 0.22,
+   "part": 0.72,
+   "others": {
+    "human-share": [
+     0.03,
+     0.07
+    ],
+    "multistage-cancer": [
+     0.03,
+     0.03
+    ],
+    "endosymbiosis-energy": [
+     0.03,
+     0.14
+    ]
+   }
+  },
+  {
+   "step": "grasslands > upright",
+   "law": "patch-leaving",
+   "whole": 0.22,
+   "part": 0.38,
+   "others": {
+    "cell-packing": [
+     0.02,
+     0.03
+    ],
+    "hamilton": [
+     0.02,
+     0.03
+    ],
+    "eye-steps": [
+     0.03,
+     0.05
+    ]
+   },
+   "second": {
+    "law": "fossil-mirror",
+    "whole": 0.56,
+    "part": 0.77,
+    "others": {
+     "nerve-speed": [
+      0.02,
+      0.19
+     ],
+     "square-cube": [
+      0.08,
+      0.18
+     ],
+     "price-equation": [
+      0.34,
+      0.6
+     ]
+    }
+   }
+  },
+  {
+   "step": "primates > upright",
+   "law": "fossil-mirror",
+   "whole": 0.26,
+   "part": 0.63,
+   "others": {
+    "size-number": [
+     0.04,
+     0.08
+    ],
+    "square-cube": [
+     0.13,
+     0.26
+    ],
+    "signal-detection": [
+     0.03,
+     0.05
+    ]
+   }
+  },
+  {
+   "step": "upright > tools",
+   "law": "caste-pareto",
+   "whole": 0.05,
+   "part": 0.11,
+   "others": {
+    "lotka-volterra": [
+     0.02,
+     0.05
+    ],
+    "ph-buffer": [
+     0.02,
+     0.02
+    ],
+    "size-number": [
+     0.02,
+     0.04
+    ]
+   },
+   "second": {
+    "law": "division-of-labour",
+    "whole": 0.15,
+    "part": 0.23,
+    "others": {
+     "neuron-count": [
+      0.02,
+      0.05
+     ],
+     "turing-pattern": [
+      0.02,
+      0.02
+     ],
+     "gompertz-ageing": [
+      0.01,
+      0.02
+     ]
+    }
+   }
+  },
+  {
+   "step": "tools > fire",
+   "law": "brain-energy",
+   "whole": 0.37,
+   "part": 0.79,
+   "others": {
+    "molecular-clock": [
+     0.02,
+     0.22
+    ],
+    "reciprocity": [
+     0.03,
+     0.1
+    ],
+    "eye-steps": [
+     0.02,
+     0.06
+    ]
+   }
+  },
+  {
+   "step": "fire > sapiens",
+   "law": "brain-energy",
+   "whole": 0.43,
+   "part": 0.79,
+   "others": {
+    "price-equation": [
+     0.19,
+     0.65
+    ],
+    "trophic-tenth": [
+     0.08,
+     0.22
+    ],
+    "speed-diameter": [
+     0.02,
+     0.06
+    ]
+   }
+  },
+  {
+   "step": "ice_ages > sapiens",
+   "law": "orbit-ice-ages",
+   "whole": 0.24,
+   "part": 0.88,
+   "others": {
+    "confinement": [
+     0.01,
+     0.02
+    ],
+    "halo-numbers": [
+     0.02,
+     0.02
+    ],
+    "inflation": [
+     0.02,
+     0.03
+    ]
+   }
+  },
+  {
+   "step": "sapiens > out_of_africa",
+   "law": "out-of-africa",
+   "whole": 0.2,
+   "part": 0.77,
+   "others": {
+    "ladder-of-income": [
+     0.02,
+     0.03
+    ],
+    "landauer": [
+     0.02,
+     0.19
+    ],
+    "wealth-tail": [
+     0.02,
+     0.04
+    ]
+   }
+  },
+  {
+   "step": "out_of_africa > farming",
+   "law": "people-make-ideas",
+   "whole": 0.49,
+   "part": 0.74,
+   "others": {
+    "leader-survival": [
+     0.01,
+     0.02
+    ],
+    "farming-wave": [
+     0.24,
+     0.5
+    ],
+    "war-sizes": [
+     0.02,
+     0.04
+    ]
+   }
+  },
+  {
+   "step": "warm_climate > farming",
+   "law": null,
+   "whole": null,
+   "part": null,
+   "others": {
+    "sky-dipole": [
+     0.02,
+     0.02
+    ],
+    "fossil-mirror": [
+     0.09,
+     0.18
+    ],
+    "kepler-newton": [
+     0.02,
+     0.04
+    ]
+   }
+  },
+  {
+   "step": "farming > cities",
+   "law": "inequality-frontier",
+   "whole": 0.12,
+   "part": 0.39,
+   "others": {
+    "value-by-age": [
+     0.02,
+     0.03
+    ],
+    "scaling-laws": [
+     0.02,
+     0.02
+    ],
+    "learning-curve": [
+     0.02,
+     0.06
+    ]
+   },
+   "second": {
+    "law": "malthus",
+    "whole": 0.1,
+    "part": 0.25,
+    "others": {
+     "learning-curve": [
+      0.02,
+      0.06
+     ],
+     "value-by-age": [
+      0.02,
+      0.03
+     ],
+     "supply-demand": [
+      0.07,
+      0.22
+     ]
+    }
+   }
+  },
+  {
+   "step": "cities > writing",
+   "law": "forgetting",
+   "whole": 0.02,
+   "part": 0.16,
+   "others": {
+    "reciprocity": [
+     0.07,
+     0.21
+    ],
+    "sex-cost-red-queen": [
+     0.01,
+     0.02
+    ],
+    "neuron-count": [
+     0.02,
+     0.04
+    ]
+   },
+   "second": {
+    "law": "chain-of-command",
+    "whole": 0.09,
+    "part": 0.3,
+    "others": {
+     "supply-demand": [
+      0.04,
+      0.09
+     ],
+     "rank-two-ways": [
+      0.04,
+      0.16
+     ],
+     "one-complexity": [
+      0.49,
+      0.88
+     ]
+    }
+   }
+  },
+  {
+   "step": "cities > bronze",
+   "law": "gravity-trade",
+   "whole": 0.51,
+   "part": 0.8,
+   "others": {
+    "agent-owner": [
+     0.12,
+     0.26
+    ],
+    "random-walk-prices": [
+     0.03,
+     0.06
+    ],
+    "arms-race": [
+     0.06,
+     0.14
+    ]
+   }
+  },
+  {
+   "step": "writing > written_law",
+   "law": "punishment",
+   "whole": 0.04,
+   "part": 0.06,
+   "others": {
+    "production-growth": [
+     0.03,
+     0.05
+    ],
+    "culture-size": [
+     0.06,
+     0.17
+    ],
+    "choke-point": [
+     0.04,
+     0.1
+    ]
+   }
+  },
+  {
+   "step": "bronze > iron",
+   "law": "choke-point",
+   "whole": 0.67,
+   "part": 0.81,
+   "others": {
+    "goodhart": [
+     0.02,
+     0.04
+    ],
+    "group-against-group": [
+     0.03,
+     0.09
+    ],
+    "firm-sizes": [
+     0.03,
+     0.06
+    ]
+   }
+  },
+  {
+   "step": "iron > coins",
+   "law": "money-prices",
+   "whole": 0.14,
+   "part": 0.27,
+   "others": {
+    "tribal-copying": [
+     0.06,
+     0.16
+    ],
+    "leader-survival": [
+     0.02,
+     0.04
+    ],
+    "value-by-age": [
+     0.01,
+     0.02
+    ]
+   },
+   "second": {
+    "law": "supply-demand",
+    "whole": 0.29,
+    "part": 0.57,
+    "others": {
+     "matching-market": [
+      0.03,
+      0.05
+     ],
+     "debt-spiral": [
+      0.04,
+      0.09
+     ],
+     "few-sellers": [
+      0.09,
+      0.17
+     ]
+    }
+   }
+  },
+  {
+   "step": "coins > ethics",
+   "law": "moral-equilibrium",
+   "whole": 0.22,
+   "part": 0.35,
+   "others": {
+    "food-sharing": [
+     0.08,
+     0.24
+    ],
+    "tribal-copying": [
+     0.22,
+     0.37
+    ],
+    "sales-fade": [
+     0.02,
+     0.03
+    ]
+   },
+   "second": {
+    "law": "reputation",
+    "whole": 0.43,
+    "part": 0.41,
+    "others": {
+     "people-by-age": [
+      0.02,
+      0.03
+     ],
+     "price-of-thought": [
+      0.05,
+      0.1
+     ],
+     "crowd-forecast": [
+      0.03,
+      0.07
+     ]
+    }
+   }
+  },
+  {
+   "step": "writing > ethics",
+   "law": "people-make-ideas",
+   "whole": 0.05,
+   "part": 0.09,
+   "others": {
+    "task-length": [
+     0.03,
+     0.04
+    ],
+    "word-lifetime": [
+     0.07,
+     0.18
+    ],
+    "agent-bargain": [
+     0.03,
+     0.11
+    ]
+   }
+  },
+  {
+   "step": "iron > rome",
+   "law": "lanchester",
+   "whole": 0.46,
+   "part": 0.67,
+   "others": {
+    "mate-reach": [
+     0.02,
+     0.02
+    ],
+    "culture-size": [
+     0.26,
+     0.59
+    ],
+    "supply-demand": [
+     0.03,
+     0.09
+    ]
+   }
+  },
+  {
+   "step": "written_law > rome",
+   "law": "chain-of-command",
+   "whole": 0.03,
+   "part": 0.1,
+   "others": {
+    "word-lifetime": [
+     0.02,
+     0.06
+    ],
+    "gravity-trade": [
+     0.03,
+     0.13
+    ],
+    "firm-survival": [
+     0.02,
+     0.02
+    ]
+   }
+  },
+  {
+   "step": "ethics > church",
+   "law": "tribal-copying",
+   "whole": 0.23,
+   "part": 0.6,
+   "others": {
+    "leader-survival": [
+     0.02,
+     0.12
+    ],
+    "stars-and-luck": [
+     0.08,
+     0.23
+    ],
+    "moral-equilibrium": [
+     0.11,
+     0.24
+    ]
+   }
+  },
+  {
+   "step": "rome > church",
+   "law": "adoption-curve",
+   "whole": 0.14,
+   "part": 0.73,
+   "others": {
+    "one-complexity": [
+     0.09,
+     0.31
+    ],
+    "agent-bargain": [
+     0.04,
+     0.08
+    ],
+    "production-growth": [
+     0.03,
+     0.1
+    ]
+   }
+  },
+  {
+   "step": "church > islam",
+   "law": "tribal-copying",
+   "whole": 0.44,
+   "part": 0.7,
+   "others": {
+    "moral-equilibrium": [
+     0.03,
+     0.09
+    ],
+    "margin-fade": [
+     0.02,
+     0.03
+    ],
+    "democracy-survival": [
+     0.02,
+     0.03
+    ]
+   }
+  },
+  {
+   "step": "islam > algebra",
+   "law": "people-make-ideas",
+   "whole": 0.18,
+   "part": 0.45,
+   "others": {
+    "weak-link": [
+     0.06,
+     0.12
+    ],
+    "war-sizes": [
+     0.02,
+     0.04
+    ],
+    "crowd-forecast": [
+     0.02,
+     0.07
+    ]
+   },
+   "second": {
+    "law": "culture-size",
+    "whole": 0.59,
+    "part": 0.74,
+    "others": {
+     "circles-of-friends": [
+      0.02,
+      0.12
+     ],
+     "power-shares": [
+      0.03,
+      0.09
+     ],
+     "stars-and-luck": [
+      0.03,
+      0.1
+     ]
+    }
+   }
+  },
+  {
+   "step": "mongols > plague",
+   "law": "epidemic",
+   "whole": 0.09,
+   "part": 0.5,
+   "others": {
+    "fossil-mirror": [
+     0.04,
+     0.06
+    ],
+    "eye-steps": [
+     0.01,
+     0.01
+    ],
+    "neuron-count": [
+     0.01,
+     0.01
+    ]
+   }
+  },
+  {
+   "step": "paper > printing",
+   "law": "rebound",
+   "whole": 0.15,
+   "part": 0.24,
+   "others": {
+    "tribal-copying": [
+     0.03,
+     0.04
+    ],
+    "power-queue": [
+     0.02,
+     0.03
+    ],
+    "debt-spiral": [
+     0.02,
+     0.02
+    ]
+   },
+   "second": {
+    "law": "supply-demand",
+    "whole": 0.12,
+    "part": 0.25,
+    "others": {
+     "people-make-ideas": [
+      0.03,
+      0.04
+     ],
+     "scaling-laws": [
+      0.02,
+      0.02
+     ],
+     "choke-point": [
+      0.29,
+      0.29
+     ]
+    }
+   }
+  },
+  {
+   "step": "plague > printing",
+   "law": "malthus",
+   "whole": 0.59,
+   "part": 0.82,
+   "others": {
+    "signalling": [
+     0.13,
+     0.24
+    ],
+    "task-length": [
+     0.06,
+     0.06
+    ],
+    "earnings-by-school": [
+     0.02,
+     0.04
+    ]
+   }
+  },
+  {
+   "step": "mongols > americas",
+   "law": "comparative-advantage",
+   "whole": 0.06,
+   "part": 0.12,
+   "others": {
+    "learning-curve": [
+     0.02,
+     0.04
+    ],
+    "follower-growth": [
+     0.02,
+     0.04
+    ],
+    "one-complexity": [
+     0.06,
+     0.18
+    ]
+   },
+   "second": {
+    "law": "gravity-trade",
+    "whole": 0.16,
+    "part": 0.54,
+    "others": {
+     "margin-fade": [
+      0.03,
+      0.05
+     ],
+     "empire-cycles": [
+      0.03,
+      0.07
+     ],
+     "comparative-advantage": [
+      0.05,
+      0.12
+     ]
+    }
+   }
+  },
+  {
+   "step": "printing > reformation",
+   "law": "adoption-curve",
+   "whole": 0.27,
+   "part": 0.67,
+   "others": {
+    "out-of-africa": [
+     0.01,
+     0.01
+    ],
+    "compute-growth": [
+     0.02,
+     0.01
+    ],
+    "sales-fade": [
+     0.02,
+     0.04
+    ]
+   }
+  },
+  {
+   "step": "printing > science",
+   "law": "crowd-forecast",
+   "whole": 0.18,
+   "part": 0.29,
+   "others": {
+    "matching-market": [
+     0.02,
+     0.03
+    ],
+    "brokers": [
+     0.4,
+     0.54
+    ],
+    "learning-curve": [
+     0.08,
+     0.27
+    ]
+   },
+   "second": {
+    "law": "people-make-ideas",
+    "whole": 0.14,
+    "part": 0.41,
+    "others": {
+     "earnings-by-school": [
+      0.01,
+      0.02
+     ],
+     "people-by-age": [
+      0.02,
+      0.02
+     ],
+     "brokers": [
+      0.4,
+      0.55
+     ]
+    }
+   }
+  },
+  {
+   "step": "algebra > science",
+   "law": null,
+   "whole": null,
+   "part": null,
+   "others": {
+    "core-collapse": [
+     0.03,
+     0.03
+    ],
+    "light-cone": [
+     0.03,
+     0.09
+    ],
+    "empire-cycles": [
+     0.02,
+     0.03
+    ]
+   }
+  },
+  {
+   "step": "americas > company",
+   "law": "food-sharing",
+   "whole": 0.75,
+   "part": 0.85,
+   "others": {
+    "career-steps": [
+     0.02,
+     0.03
+    ],
+    "cost-disease": [
+     0.03,
+     0.04
+    ],
+    "compute-growth": [
+     0.02,
+     0.02
+    ]
+   }
+  },
+  {
+   "step": "reformation > consent",
+   "law": "hawk-dove",
+   "whole": 0.37,
+   "part": 0.51,
+   "others": {
+    "gompertz-ageing": [
+     0.01,
+     0.05
+    ],
+    "signal-detection": [
+     0.04,
+     0.12
+    ],
+    "multistage-cancer": [
+     0.08,
+     0.08
+    ]
+   }
+  },
+  {
+   "step": "science > steam",
+   "law": null,
+   "whole": null,
+   "part": null,
+   "others": {
+    "breeders-equation": [
+     0.02,
+     0.03
+    ],
+    "democracy-survival": [
+     0.02,
+     0.02
+    ],
+    "nernst": [
+     0.02,
+     0.03
+    ]
+   }
+  },
+  {
+   "step": "company > steam",
+   "law": "compounding-luck",
+   "whole": 0.04,
+   "part": 0.17,
+   "others": {
+    "firm-survival": [
+     0.03,
+     0.1
+    ],
+    "earnings-by-school": [
+     0.02,
+     0.02
+    ],
+    "price-of-thought": [
+     0.04,
+     0.07
+    ]
+   },
+   "second": {
+    "law": "food-sharing",
+    "whole": 0.16,
+    "part": 0.49,
+    "others": {
+     "landauer": [
+      0.02,
+      0.03
+     ],
+     "weak-ties": [
+      0.02,
+      0.08
+     ],
+     "empire-lifetime": [
+      0.02,
+      0.04
+     ]
+    }
+   }
+  },
+  {
+   "step": "americas > steam",
+   "law": "task-automation",
+   "whole": 0.39,
+   "part": 0.54,
+   "others": {
+    "food-sharing": [
+     0.02,
+     0.03
+    ],
+    "moore": [
+     0.02,
+     0.01
+    ],
+    "incumbent-vote": [
+     0.02,
+     0.02
+    ]
+   }
+  },
+  {
+   "step": "consent > republic",
+   "law": null,
+   "whole": null,
+   "part": null,
+   "others": {
+    "cell-doubling": [
+     0.03,
+     0.04
+    ],
+    "war-onset": [
+     0.02,
+     0.2
+    ],
+    "young-sun": [
+     0.02,
+     0.07
+    ]
+   }
+  },
+  {
+   "step": "americas > republic",
+   "law": null,
+   "whole": null,
+   "part": null,
+   "others": {
+    "success-by-luck": [
+     0.02,
+     0.05
+    ],
+    "epidemic": [
+     0.01,
+     0.03
+    ],
+    "sex-cost-red-queen": [
+     0.01,
+     0.03
+    ]
+   }
+  },
+  {
+   "step": "steam > railways",
+   "law": "learning-curve",
+   "whole": 0.03,
+   "part": 0.08,
+   "others": {
+    "comparative-advantage": [
+     0.03,
+     0.04
+    ],
+    "matching-market": [
+     0.02,
+     0.02
+    ],
+    "signalling": [
+     0.04,
+     0.07
+    ]
+   },
+   "second": {
+    "law": "adoption-curve",
+    "whole": 0.07,
+    "part": 0.26,
+    "others": {
+     "goodhart": [
+      0.01,
+      0.02
+     ],
+     "people-by-age": [
+      0.02,
+      0.03
+     ],
+     "culture-size": [
+      0.05,
+      0.13
+     ]
+    }
+   }
+  },
+  {
+   "step": "science > electricity",
+   "law": "maxwell-light",
+   "whole": 0.43,
+   "part": 0.52,
+   "others": {
+    "structure-growth": [
+     0.02,
+     0.02
+    ],
+    "free-fall": [
+     0.02,
+     0.02
+    ],
+    "nuclear-binding": [
+     0.02,
+     0.02
+    ]
+   }
+  },
+  {
+   "step": "science > germs",
+   "law": "eye-sharpness",
+   "whole": 0.07,
+   "part": 0.18,
+   "others": {
+    "kleiber": [
+     0.02,
+     0.02
+    ],
+    "signal-detection": [
+     0.04,
+     0.13
+    ],
+    "cell-packing": [
+     0.02,
+     0.04
+    ]
+   }
+  },
+  {
+   "step": "electricity > mass_production",
+   "law": "weak-link",
+   "whole": 0.47,
+   "part": 0.71,
+   "others": {
+    "reputation": [
+     0.02,
+     0.03
+    ],
+    "people-by-age": [
+     0.02,
+     0.04
+    ],
+    "food-sharing": [
+     0.02,
+     0.03
+    ]
+   }
+  },
+  {
+   "step": "republic > mass_production",
+   "law": "learning-curve",
+   "whole": 0.39,
+   "part": 0.6,
+   "others": {
+    "firm-boundary": [
+     0.29,
+     0.5
+    ],
+    "task-length": [
+     0.03,
+     0.06
+    ],
+    "adoption-curve": [
+     0.07,
+     0.21
+    ]
+   }
+  },
+  {
+   "step": "electricity > fertilizer",
+   "law": null,
+   "whole": null,
+   "part": null,
+   "others": {
+    "lanchester": [
+     0.02,
+     0.03
+    ],
+    "coulomb": [
+     0.27,
+     0.72
+    ],
+    "confinement": [
+     0.01,
+     0.03
+    ]
+   }
+  },
+  {
+   "step": "railways > great_war",
+   "law": "arms-race",
+   "whole": 0.12,
+   "part": 0.36,
+   "others": {
+    "moore": [
+     0.01,
+     0.01
+    ],
+    "one-complexity": [
+     0.04,
+     0.23
+    ],
+    "city-scaling": [
+     0.02,
+     0.05
+    ]
+   },
+   "second": {
+    "law": "nash",
+    "whole": 0.03,
+    "part": 0.08,
+    "others": {
+     "incumbent-vote": [
+      0.02,
+      0.03
+     ],
+     "circles-of-friends": [
+      0.02,
+      0.07
+     ],
+     "empire-cycles": [
+      0.04,
+      0.1
+     ]
+    }
+   }
+  },
+  {
+   "step": "great_war > communism",
+   "law": "war-onset",
+   "whole": 0.06,
+   "part": 0.38,
+   "others": {
+    "group-against-group": [
+     0.16,
+     0.34
+    ],
+    "tribal-copying": [
+     0.07,
+     0.19
+    ],
+    "people-by-age": [
+     0.02,
+     0.1
+    ]
+   }
+  },
+  {
+   "step": "great_war > world_war",
+   "law": "war-sizes",
+   "whole": 0.06,
+   "part": 0.3,
+   "others": {
+    "compute-growth": [
+     0.01,
+     0.01
+    ],
+    "incumbent-vote": [
+     0.04,
+     0.15
+    ],
+    "empire-cycles": [
+     0.47,
+     0.67
+    ]
+   },
+   "second": {
+    "law": "empire-cycles",
+    "whole": 0.44,
+    "part": 0.65,
+    "others": {
+     "farming-wave": [
+      0.01,
+      0.02
+     ],
+     "price-of-thought": [
+      0.02,
+      0.03
+     ],
+     "crowd-forecast": [
+      0.02,
+      0.03
+     ]
+    }
+   }
+  },
+  {
+   "step": "mass_production > world_war",
+   "law": "lanchester",
+   "whole": 0.44,
+   "part": 0.47,
+   "others": {
+    "landauer": [
+     0.02,
+     0.04
+    ],
+    "career-steps": [
+     0.01,
+     0.03
+    ],
+    "people-by-age": [
+     0.02,
+     0.06
+    ]
+   },
+   "second": {
+    "law": "arms-race",
+    "whole": 0.23,
+    "part": 0.44,
+    "others": {
+     "debt-spiral": [
+      0.02,
+      0.06
+     ],
+     "moral-equilibrium": [
+      0.02,
+      0.08
+     ],
+     "task-automation": [
+      0.16,
+      0.7
+     ]
+    }
+   }
+  },
+  {
+   "step": "world_war > dollar",
+   "law": "power-shares",
+   "whole": 0.39,
+   "part": 0.64,
+   "others": {
+    "nash": [
+     0.02,
+     0.05
+    ],
+    "moral-equilibrium": [
+     0.05,
+     0.13
+    ],
+    "success-by-luck": [
+     0.01,
+     0.03
+    ]
+   }
+  },
+  {
+   "step": "world_war > bomb",
+   "law": "arms-race",
+   "whole": 0.52,
+   "part": 0.69,
+   "others": {
+    "career-steps": [
+     0.01,
+     0.02
+    ],
+    "comparative-advantage": [
+     0.03,
+     0.07
+    ],
+    "people-by-age": [
+     0.02,
+     0.03
+    ]
+   }
+  },
+  {
+   "step": "science > bomb",
+   "law": "mass-from-energy",
+   "whole": 0.91,
+   "part": 0.94,
+   "others": {
+    "time-stretch": [
+     0.02,
+     0.02
+    ],
+    "hoyle-state": [
+     0.04,
+     0.1
+    ],
+    "time-temperature": [
+     0.03,
+     0.05
+    ]
+   }
+  },
+  {
+   "step": "world_war > computer",
+   "law": null,
+   "whole": null,
+   "part": null,
+   "others": {
+    "price-equation": [
+     0.04,
+     0.05
+    ],
+    "logistic-yeast": [
+     0.05,
+     0.12
+    ],
+    "friedmann": [
+     0.01,
+     0.02
+    ]
+   }
+  },
+  {
+   "step": "algebra > computer",
+   "law": null,
+   "whole": null,
+   "part": null,
+   "others": {
+    "time-stretch": [
+     0.02,
+     0.02
+    ],
+    "chandrasekhar": [
+     0.02,
+     0.01
+    ],
+    "trophic-tenth": [
+     0.02,
+     0.02
+    ]
+   }
+  },
+  {
+   "step": "electricity > transistor",
+   "law": "quantum-wave",
+   "whole": 0.19,
+   "part": 0.61,
+   "others": {
+    "jeans-mass": [
+     0.02,
+     0.03
+    ],
+    "kepler-newton": [
+     0.02,
+     0.02
+    ],
+    "gas-cooling": [
+     0.01,
+     0.01
+    ]
+   }
+  },
+  {
+   "step": "bomb > transistor",
+   "law": "learning-curve",
+   "whole": 0.07,
+   "part": 0.16,
+   "others": {
+    "moore": [
+     0.07,
+     0.2
+    ],
+    "crowd-forecast": [
+     0.01,
+     0.03
+    ],
+    "follower-growth": [
+     0.04,
+     0.08
+    ]
+   },
+   "second": {
+    "law": "supply-demand",
+    "whole": 0.2,
+    "part": 0.5,
+    "others": {
+     "value-by-age": [
+      0.02,
+      0.02
+     ],
+     "food-sharing": [
+      0.02,
+      0.04
+     ],
+     "weak-ties": [
+      0.03,
+      0.08
+     ]
+    }
+   }
+  },
+  {
+   "step": "germs > billions",
+   "law": "people-by-age",
+   "whole": 0.06,
+   "part": 0.18,
+   "others": {
+    "war-sizes": [
+     0.02,
+     0.03
+    ],
+    "price-of-thought": [
+     0.1,
+     0.19
+    ],
+    "career-steps": [
+     0.01,
+     0.02
+    ]
+   },
+   "second": {
+    "law": "epidemic",
+    "whole": 0.33,
+    "part": 0.66,
+    "others": {
+     "cell-packing": [
+      0.02,
+      0.11
+     ],
+     "pursuit": [
+      0.02,
+      0.03
+     ],
+     "trophic-tenth": [
+      0.03,
+      0.06
+     ]
+    }
+   }
+  },
+  {
+   "step": "fertilizer > billions",
+   "law": "malthus",
+   "whole": 0.11,
+   "part": 0.22,
+   "others": {
+    "career-steps": [
+     0.02,
+     0.04
+    ],
+    "war-sizes": [
+     0.02,
+     0.05
+    ],
+    "one-complexity": [
+     0.09,
+     0.25
+    ]
+   },
+   "second": {
+    "law": "logistic-yeast",
+    "whole": 0.21,
+    "part": 0.35,
+    "others": {
+     "brain-allometry": [
+      0.02,
+      0.02
+     ],
+     "kleiber": [
+      0.03,
+      0.05
+     ],
+     "fixation": [
+      0.03,
+      0.06
+     ]
+    }
+   }
+  },
+  {
+   "step": "germs > pill",
+   "law": "size-number",
+   "whole": 0.18,
+   "part": 0.42,
+   "others": {
+    "homeostasis": [
+     0.05,
+     0.09
+    ],
+    "species-area": [
+     0.02,
+     0.02
+    ],
+    "predicted-forms": [
+     0.03,
+     0.03
+    ]
+   }
+  },
+  {
+   "step": "mass_production > pill",
+   "law": "comparative-advantage",
+   "whole": 0.16,
+   "part": 0.45,
+   "others": {
+    "one-complexity": [
+     0.15,
+     0.54
+    ],
+    "power-queue": [
+     0.03,
+     0.07
+    ],
+    "nash": [
+     0.03,
+     0.07
+    ]
+   },
+   "second": {
+    "law": "task-automation",
+    "whole": 0.43,
+    "part": 0.76,
+    "others": {
+     "cost-disease": [
+      0.16,
+      0.32
+     ],
+     "compute-growth": [
+      0.02,
+      0.04
+     ],
+     "gravity-trade": [
+      0.02,
+      0.05
+     ]
+    }
+   }
+  },
+  {
+   "step": "communism > china_opens",
+   "law": "agent-owner",
+   "whole": 0.09,
+   "part": 0.29,
+   "others": {
+    "arms-race": [
+     0.03,
+     0.06
+    ],
+    "production-growth": [
+     0.05,
+     0.3
+    ],
+    "firm-sizes": [
+     0.05,
+     0.21
+    ]
+   }
+  },
+  {
+   "step": "dollar > china_opens",
+   "law": "comparative-advantage",
+   "whole": 0.68,
+   "part": 0.81,
+   "others": {
+    "heritable-temper": [
+     0.02,
+     0.01
+    ],
+    "task-automation": [
+     0.05,
+     0.14
+    ],
+    "crowd-forecast": [
+     0.02,
+     0.03
+    ]
+   }
+  },
+  {
+   "step": "computer > web",
+   "law": null,
+   "whole": null,
+   "part": null,
+   "others": {
+    "friedmann": [
+     0.01,
+     0.02
+    ],
+    "hardy-weinberg": [
+     0.02,
+     0.02
+    ],
+    "acceleration": [
+     0.02,
+     0.03
+    ]
+   }
+  },
+  {
+   "step": "bomb > web",
+   "law": null,
+   "whole": null,
+   "part": null,
+   "others": {
+    "sea-floor": [
+     0.01,
+     0.01
+    ],
+    "division-of-labour": [
+     0.08,
+     0.2
+    ],
+    "metabolic-temperature": [
+     0.01,
+     0.02
+    ]
+   }
+  },
+  {
+   "step": "transistor > smartphone",
+   "law": "moore",
+   "whole": 0.86,
+   "part": 0.91,
+   "others": {
+    "debt-spiral": [
+     0.01,
+     0.02
+    ],
+    "inequality-frontier": [
+     0.02,
+     0.03
+    ],
+    "reputation": [
+     0.02,
+     0.03
+    ]
+   }
+  },
+  {
+   "step": "web > smartphone",
+   "law": "adoption-curve",
+   "whole": 0.11,
+   "part": 0.52,
+   "others": {
+    "signalling": [
+     0.07,
+     0.14
+    ],
+    "arms-race": [
+     0.04,
+     0.09
+    ],
+    "stars-and-luck": [
+     0.12,
+     0.37
+    ]
+   }
+  },
+  {
+   "step": "china_opens > smartphone",
+   "law": "learning-curve",
+   "whole": 0.37,
+   "part": 0.65,
+   "others": {
+    "price-of-thought": [
+     0.26,
+     0.36
+    ],
+    "heritable-temper": [
+     0.01,
+     0.01
+    ],
+    "firm-boundary": [
+     0.45,
+     0.59
+    ]
+   }
+  },
+  {
+   "step": "smartphone > feeds",
+   "law": "follower-growth",
+   "whole": 0.17,
+   "part": 0.35,
+   "others": {
+    "war-sizes": [
+     0.02,
+     0.02
+    ],
+    "incumbent-vote": [
+     0.02,
+     0.02
+    ],
+    "power-queue": [
+     0.02,
+     0.05
+    ]
+   },
+   "second": {
+    "law": "adoption-curve",
+    "whole": 0.14,
+    "part": 0.47,
+    "others": {
+     "leader-survival": [
+      0.01,
+      0.02
+     ],
+     "war-onset": [
+      0.02,
+      0.02
+     ],
+     "few-sellers": [
+      0.03,
+      0.06
+     ]
+    }
+   }
+  },
+  {
+   "step": "web > feeds",
+   "law": "goodhart",
+   "whole": 0.13,
+   "part": 0.33,
+   "others": {
+    "price-of-thought": [
+     0.15,
+     0.33
+    ],
+    "chain-of-command": [
+     0.4,
+     0.54
+    ],
+    "matching-market": [
+     0.09,
+     0.18
+    ]
+   },
+   "second": {
+    "law": "follower-growth",
+    "whole": 0.42,
+    "part": 0.76,
+    "others": {
+     "power-shares": [
+      0.03,
+      0.05
+     ],
+     "success-by-luck": [
+      0.03,
+      0.09
+     ],
+     "inequality-frontier": [
+      0.03,
+      0.06
+     ]
+    }
+   }
+  },
+  {
+   "step": "transistor > ai",
+   "law": "compute-growth",
+   "whole": 0.17,
+   "part": 0.41,
+   "others": {
+    "nash": [
+     0.04,
+     0.05
+    ],
+    "gravity-trade": [
+     0.02,
+     0.02
+    ],
+    "career-steps": [
+     0.02,
+     0.02
+    ]
+   },
+   "second": {
+    "law": "moore",
+    "whole": 0.3,
+    "part": 0.62,
+    "others": {
+     "task-length": [
+      0.13,
+      0.23
+     ],
+     "chain-of-command": [
+      0.02,
+      0.04
+     ],
+     "matching-market": [
+      0.03,
+      0.05
+     ]
+    }
+   }
+  },
+  {
+   "step": "web > ai",
+   "law": "scaling-laws",
+   "whole": 0.6,
+   "part": 0.72,
+   "others": {
+    "signalling": [
+     0.12,
+     0.28
+    ],
+    "rank-two-ways": [
+     0.03,
+     0.09
+    ],
+    "war-sizes": [
+     0.02,
+     0.02
+    ]
+   }
+  },
+  {
+   "step": "computer > ai",
+   "law": "task-length",
+   "whole": 0.13,
+   "part": 0.2,
+   "others": {
+    "rebound": [
+     0.04,
+     0.08
+    ],
+    "stars-and-luck": [
+     0.03,
+     0.05
+    ],
+    "empire-lifetime": [
+     0.02,
+     0.02
+    ]
+   }
+  },
+  {
+   "step": "ai > now",
+   "law": "price-of-thought",
+   "whole": 0.57,
+   "part": 0.66,
+   "others": {
+    "adoption-curve": [
+     0.15,
+     0.3
+    ],
+    "war-sizes": [
+     0.02,
+     0.03
+    ],
+    "heritable-temper": [
+     0.02,
+     0.03
+    ]
+   }
+  },
+  {
+   "step": "feeds > now",
+   "law": "stars-and-luck",
+   "whole": 0.44,
+   "part": 0.66,
+   "others": {
+    "landauer": [
+     0.02,
+     0.11
+    ],
+    "reputation": [
+     0.19,
+     0.43
+    ],
+    "city-scaling": [
+     0.03,
+     0.05
+    ]
+   }
+  },
+  {
+   "step": "china_opens > now",
+   "law": "power-shares",
+   "whole": 0.41,
+   "part": 0.65,
+   "others": {
+    "task-automation": [
+     0.09,
+     0.22
+    ],
+    "ladder-of-income": [
+     0.03,
+     0.1
+    ],
+    "choke-point": [
+     0.1,
+     0.15
+    ]
+   }
+  },
+  {
+   "step": "dollar > now",
+   "law": null,
+   "whole": null,
+   "part": null,
+   "others": {
+    "matter-radiation": [
+     0.02,
+     0.01
+    ],
+    "monod": [
+     0.02,
+     0.02
+    ],
+    "food-sharing": [
+     0.04,
+     0.09
+    ]
+   }
+  },
+  {
+   "step": "billions > now",
+   "law": "people-by-age",
+   "whole": 0.15,
+   "part": 0.35,
+   "others": {
+    "stars-and-luck": [
+     0.04,
+     0.17
+    ],
+    "chain-of-command": [
+     0.17,
+     0.37
+    ],
+    "production-growth": [
+     0.04,
+     0.11
+    ]
+   },
+   "second": {
+    "law": "human-share",
+    "whole": 0.13,
+    "part": 0.54,
+    "others": {
+     "metabolic-temperature": [
+      0.02,
+      0.04
+     ],
+     "turing-pattern": [
+      0.03,
+      0.07
+     ],
+     "square-cube": [
+      0.03,
+      0.04
+     ]
+    }
+   }
+  },
+  {
+   "step": "pill > now",
+   "law": "earnings-by-school",
+   "whole": 0.15,
+   "part": 0.38,
+   "others": {
+    "firm-sizes": [
+     0.03,
+     0.08
+    ],
+    "random-walk-prices": [
+     0.03,
+     0.05
+    ],
+    "cost-disease": [
+     0.13,
+     0.36
+    ]
+   }
+  },
+  {
+   "step": "bomb > now",
+   "law": "hawk-dove",
+   "whole": 0.81,
+   "part": 0.87,
+   "others": {
+    "nerve-speed": [
+     0.02,
+     0.05
+    ],
+    "eye-steps": [
+     0.02,
+     0.03
+    ],
+    "competitive-exclusion": [
+     0.08,
+     0.11
+    ]
+   }
+  }
+ ]
+}

@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using Why.Laws;
 using Why.UI;
 
 namespace Why.Causes
@@ -33,6 +34,9 @@ namespace Why.Causes
         /// <summary>The card's last line; while the pointer is on a row it names the row's source instead.</summary>
         const string Judgment = "How much hung on it, and the laws: judged by an AI";
 
+        /// <summary>The same where every law the card names is the book's own, chosen by hand.</summary>
+        const string JudgedNeed = "How much hung on it: judged by an AI";
+
         /// <summary>The clock's middle carries the name of the turning point reached if it stands this high on screen (canvas units).</summary>
         const float MiddleFoot = 190f;
 
@@ -47,6 +51,11 @@ namespace Why.Causes
             public TextMeshProUGUI Name, Without, How;
             public CauseLink Link;
             public TurningPoint To;
+
+            /// <summary>The law of the book at work between the two, and the words that lead to its card.</summary>
+            public Law Law;
+            public Button AtWork;
+            public TextMeshProUGUI AtWorkName;
         }
 
         GraphRoot root;
@@ -68,7 +77,7 @@ namespace Why.Causes
         readonly HashSet<string> told = new HashSet<string>(StringComparer.Ordinal);
         float width = LandscapeWidth, held;
         int layoutVersion = -1;
-        bool own;
+        bool own, judgedLaw;
 
         public override int Order => 60;
 
@@ -77,6 +86,7 @@ namespace Why.Causes
 
         public override void Init(GraphRoot graphRoot)
         {
+            Current = this;
             root = graphRoot;
             canvas = UiFactory.CreateCanvas("Causes", CanvasOrder, transform);
             card = HudKit.FramedPanel(canvas.transform, "Card", 1, true);
@@ -124,6 +134,14 @@ namespace Why.Causes
             LabelSystem.KeepClear(walk);
             LabelSystem.KeepClear(start);
             root.FocusChanged += OnFocusChanged;
+            // "cause=<turning point>": its card as a walk opens it; "cause=none" closes it
+            Frontier.FrontierShots.Setting("cause", v =>
+            {
+                if (layer == null) return;
+                if (v == "none") Close();
+                else if (layer.Web.Points.Find(p => p.Id == v) is TurningPoint p) Go(p, null);
+                else Debug.LogError($"[Why] no turning point is called '{v}'");
+            });
         }
 
         public override void OnLoaded(GraphRoot graphRoot)
@@ -134,6 +152,7 @@ namespace Why.Causes
 
         void OnDestroy()
         {
+            if (Current == this) Current = null;
             if (root != null) root.FocusChanged -= OnFocusChanged;
             if (layer != null) layer.SelectedChanged -= OnSelected;
         }
@@ -157,7 +176,21 @@ namespace Why.Causes
                 if (layer == null) return;
                 if (inside) layer.Pointed = row.Link;
                 else if (layer.Pointed == row.Link) layer.Pointed = null;
-                judged.text = layer.Pointed != null ? "Source: " + layer.Pointed.Reference : Judgment;
+                judged.text = layer.Pointed != null ? "Source: " + layer.Pointed.Reference : Footer;
+            };
+
+            // under how it came about: the law of the book at work there, a way to its card
+            row.AtWork = HudKit.Button(row.Rect, "At work", "", 14, () => LawDesk.Show(row.Law));
+            Image ground = (Image)row.AtWork.targetGraphic;
+            ground.color = new Color(1, 1, 1, 0.012f);
+            row.AtWorkName = row.AtWork.GetComponentInChildren<TextMeshProUGUI>();
+            row.AtWorkName.alignment = TextAlignmentOptions.TopLeft;
+            row.AtWorkName.textWrappingMode = TextWrappingModes.Normal;
+            row.AtWorkName.rectTransform.Fill(5, 0, 5, 2);
+            row.AtWork.gameObject.AddComponent<HoverRelay>().Changed = inside =>
+            {
+                if (inside) LawDesk.Point(row.Law);
+                else LawDesk.Unpoint(row.Law);
             };
             return row;
         }
@@ -183,7 +216,6 @@ namespace Why.Causes
         void OnSelected(TurningPoint p)
         {
             layer.Pointed = null;
-            judged.text = Judgment;
             ShowPeople(p == null);
             if (p == null)
             {
@@ -192,6 +224,7 @@ namespace Why.Causes
             }
 
             Fill(p);
+            judged.text = Footer;
             if (!own) Fly(p); // a click in the graph
         }
 
@@ -223,6 +256,8 @@ namespace Why.Causes
                 if (Lay(p, say) <= room) break;
             }
 
+            judged.text = Footer;
+
             CauseLink b = p.Back, a = p.Ahead;
             backLabel.text = b != null ? "\u25C4  Why?" : "\u25C4  The whole way";
             backTo.text = b != null ? b.From.Name : "Big Bang to now";
@@ -242,6 +277,7 @@ namespace Why.Causes
             y += tall + 14;
 
             int next = 0;
+            judgedLaw = false;
             HudKit.PlaceTopLeft(why.rectTransform, Pad, y, new Vector2(inner, 24));
             y += 27;
             told.Clear();
@@ -291,21 +327,50 @@ namespace Why.Causes
             HudKit.PlaceTopLeft(row.Without.rectTransform, inner - RowPad - side, 7, new Vector2(side, 20));
 
             float tall = 28;
+            row.Law = l == null ? null : LawDesk.Book?.Between(l.From.Id, l.To.Id);
             string how = l == null ? "What they own, and what may follow." : l.How;
             bool said = say < 2 || say == 2 && strongest;
             row.How.gameObject.SetActive(said);
             if (said)
             {
                 // a law once a list: seven rows of the same one say nothing
-                if (l != null && l.Law != null && say == 0 && told.Add(l.Law)) how += "\n<color=#" + UiFactory.Hex(Color.Lerp(GraphStyle.TextDim, GraphStyle.Level(l.LawLevel), 0.3f)) + ">" + l.Law + "</color>";
+                // where the book has a law, the book's stands in its place
+                if (l != null && l.Law != null && row.Law == null && say == 0 && told.Add(l.Law) && (judgedLaw = true)) how += "\n<color=#" + UiFactory.Hex(Color.Lerp(GraphStyle.TextDim, GraphStyle.Level(l.LawLevel), 0.3f)) + ">" + l.Law + "</color>";
                 row.How.text = how;
                 float lines = HudKit.Measure(row.How, how, text).y;
                 HudKit.PlaceTopLeft(row.How.rectTransform, RowPad, 28, new Vector2(text, lines));
                 tall = 28 + lines + 7;
             }
 
+            row.AtWork.gameObject.SetActive(row.Law != null);
+            if (row.Law != null)
+            {
+                row.AtWorkName.text = "At work here: <color=#" + UiFactory.Hex(LawUi.Ink(row.Law.Level)) + ">" + row.Law.name + "\u00A0\u203A</color>";
+                row.AtWorkName.color = GraphStyle.TextDim;
+                float wide = HudKit.Measure(row.AtWorkName, row.AtWorkName.text, text).x, high = HudKit.Measure(row.AtWorkName, row.AtWorkName.text, text).y;
+                float at = tall - (said ? 4 : 2);
+                HudKit.PlaceTopLeft((RectTransform)row.AtWork.transform, RowPad - 5, at, new Vector2(wide + 11, high + 4));
+                tall = at + high + 7;
+            }
+
             HudKit.PlaceTopLeft(row.Rect, RowInset, y, new Vector2(inner, tall));
             return y + tall + 4;
+        }
+
+        string Footer => judgedLaw ? Judgment : JudgedNeed;
+
+        /// <summary>Whether a rect on screen (pixels) meets what this has standing: the card, its buttons, the start, the note.</summary>
+        public bool Covers(Rect r) => Meets(card, r) || Meets(walk, r) || Meets(start, r) || Meets(caption, r);
+
+        static readonly Vector3[] corners = new Vector3[4];
+
+        public static CausePanel Current { get; private set; }
+
+        static bool Meets(RectTransform t, Rect r)
+        {
+            if (t == null || !t.gameObject.activeInHierarchy) return false;
+            t.GetWorldCorners(corners);
+            return r.Overlaps(Rect.MinMaxRect(corners[0].x, corners[0].y, corners[2].x, corners[2].y));
         }
 
         static float Foot

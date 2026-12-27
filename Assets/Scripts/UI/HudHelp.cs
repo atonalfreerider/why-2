@@ -112,13 +112,14 @@ namespace Why.UI
                 {
                     Row("U", "unroll the timeline around what you are looking at; again to roll it back"),
                     Row("[   ]", "unrolled: widen / narrow the time window"),
-                    Row("L", "unrolled: cycle log, mixed and linear time"),
+                    Row("L", "after [ or ]: cycle log, mixed and linear time"),
                 }),
                 Section("Guide and details", new[]
                 {
                     Row("T", "guided tour: Space or Right next, Left back, P pause, Esc exit; it ends in the present"),
                     Row("M", "in the tour: mute / unmute the spoken narration"),
                     Row("F", "show / hide the people alive at the moment you are looking at; a click on one, or on a famous name, follows that life"),
+                    Row("L", "what rules here: the laws at work in this view; a click on one opens its card"),
                     Row("Hover a label", "what it is, when, and why it matters"),
                     Row("Click a label", "focus and highlight it"),
                     Row("Esc", "clear the highlight, stop following, close this sheet"),
@@ -158,6 +159,7 @@ namespace Why.UI
                     Row("Esc", "let go of it; with nothing picked, the whole of it again"),
                     Row("/", "find a land, a trade, a company, a name"),
                     Row("Place me", "where you stand, and the ways up from there"),
+                    Row("Rules at work", "the laws of what you see; L unfolds them, except in Why"),
                     Row("0", "from the start"),
                 }),
                 Section("Where: the lands", new[]

@@ -231,9 +231,19 @@
 
 ## The thousands of lines (all before their score)
 
+**air**
+
+- The mean of central England is left out, and of lines that share more than a twentieth of their years only the longest stays. *Why:* The order leaves out lines that are worked out from others. The archive holds one thermometer under two names, and records whose gaps were filled from a neighbour. A twentieth is what the order allows for filling.
+- All lines that fit are kept, none are drawn. *Why:* The order draws 800 if there are thousands; about one thousand fit.
+
 **business**
 
 - The contest's lines on whole economies (Macro) and Other are in it too, beside firms, trades, finance and people. *Why:* They are yearly lines of the contest; the words in the plan's bracket are read as what it is about, not as a choice.
+
+**ice**
+
+- Years whose balance was not measured count as missing, also where only the keepers of the glacier say so and not the file. *Why:* The order leaves out lines that are filled in by a model or worked out from others; a few such years need not cost the whole line.
+- Urumqi No. 1 is left out. *Why:* It split in two; since then its balance is worked out from its two branches, and the western one is among the lines.
 
 **machines**
 
@@ -243,3 +253,12 @@
 
 - The share is taken among the listed children of the same sex, not among all births. *Why:* The office's own shares are reckoned so. Before 1937 the list holds up to twice as many girls as boys, because it rests on who later applied for a number; a share of all births would show that as a rise and fall of every name.
 - A year at or under the mark inside a line that needs it (at most two in a row, a twentieth in all) keeps its real number, not a straight line. *Why:* The number is known; only what nobody knows may be filled.
+
+**rivers**
+
+- The years are water years, from October to September. *Why:* The USGS reckons its yearly means of these gauges so; the plan does not say which year is meant.
+
+**sea**
+
+- Three records that fit are left out: Sydney Fort Denison 2, Newcastle III and Murmansk II. *Why:* The order leaves out lines that are worked out from others or filled in by a model. The first is the gauge of another record read a second way, the second holds predicted data where readings are missing, the third is another record less a constant.
+- Years that PSMSL flags for caution, and yearly means that hold interpolated months, are kept. *Why:* The plan takes the yearly means as PSMSL gives them; it says nothing of flags.

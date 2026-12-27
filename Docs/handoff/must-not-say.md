@@ -81,6 +81,23 @@ reads this page first; whoever refutes another one adds it here.
 - "Output per hour, working hours touched by a machine" without the word America.
 - The small world of who climbs ([LADDER.md](../../Tools/frontier/predict/ladder/LADDER.md)) without the word "simulated".
 
+## Laws and clocks (27 December 2026)
+
+Tested with the clock set back ([RESULT.md](../../Tools/laws/clock/RESULT.md)) or worked out in the [book of laws](../../Tools/laws/README.md).
+
+- "One can see from the curve which law it follows." Tried on 3,893 lines: it did worse than one plain law for all.
+- "The curve that fits the past best foretells best." The best fit to the seas' whole past foretold worst.
+- "The nearer to us, the harder to foretell", without "for the laws in our book": on the thousands of lines life was harder than people.
+- "Rivals take high profits back to the usual." The best fifth of American firms kept 26 cents of a dollar, and 21 five years later; "it stays as it is" was the best guess.
+- "A firm (a country) that grew fast will go on growing fast." 37, 18, 9 in 100; a tenth of a country's lead lasted twenty years.
+- "Old empires fall sooner", "young ones do". Age says nothing. "Democracies last longer the older they are" adds almost nothing once their income is known.
+- "Chiefs tire after ten years in office." Not to be seen; the data are weak.
+- "The wide-spread kinds of animals last longer." Our count hides whether that is true.
+- "After quiet years an earthquake is due." It lost clearly.
+- "The holofractal sum gives the size of the proton" without the pion (8.6 times too large) and the kaon (nearly three times). "E8 is the law of all particles": it has no room for the three families there are.
+- "Alpha, beta, gamma, delta" as kinds of people. Tempers are scales.
+- A law that was made or chosen after the fact as if somebody had foretold with it: the programs could not look ahead, whoever chose them in 2026 could.
+
 ## What a picture must not claim (22 December 2026, from three strangers who saw the films without captions)
 
 - Two Trees of different years side by side without the work that is not drawn: 54 of 100 dollars are drawn in 1900, 5 in 2015, 42 (of the world) today. All three concluded "the economy shrank until 2015 and then exploded".

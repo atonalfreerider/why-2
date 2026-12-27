@@ -49,4 +49,8 @@ The first shows the score, the second must say "clean". Then put a `NOTE = "..."
 
 ## Answer
 
-*(filled in when the work is done)*
+*27 December 2026.* 39 of the 41 cases are made and each was worked out anew by a second reader; 3,893 lines of thirteen kinds were fetched and checked. What came out: [RESULT.md](../../../Tools/laws/clock/RESULT.md); clock by clock with the reason: [SCORES.md](../../../Tools/laws/clock/SCORES.md); every change to the plan: [CHANGES.md](../../../Tools/laws/clock/CHANGES.md).
+
+- **Not run:** `wars` and `powers`. Their data (Correlates of War) come with terms: no gain, no passing on, and "by downloading you agree". A helper had fetched them because the order named them; nobody had asked the owner. They are set aside until the owner says yes or no.
+- **What was changed on the way:** 51 things before a score was seen, 25 after one, 11 in the lines. The gravest faults that second readers found: a weather station with the numbers of another island; seven upside-down ages in the table of sea animals; 74 animal lines that told the same animals twice or were sums of others; points a thousand times too large.
+- **Thin:** weather and sky lines hang together in space; half of the animal lines are furs and game; the ends of many chiefs were never noted; what stays in the cache cannot be checked from the repository alone (sunspots, leaders, democracies, elections, all lines).

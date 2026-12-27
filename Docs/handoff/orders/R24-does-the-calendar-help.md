@@ -42,4 +42,4 @@ NELDA is handed out only through a form that a person fills in, so nobody here f
 
 ## Answer
 
-*(filled in when the work is done)*
+*27 December 2026.* Tried on 11,279 past cases, with the calendar worked out from an open table of terms, not from NELDA (its form asks for a person's name and purpose; the programs for it lie in the cache and were not run). **The calendar helps:** its miss is 93 of 100 of the law that knows only the kind of rule (between 91 and 94 in nineteen of twenty redrawings), in democracies 87, elsewhere 101, which is nothing. Later the same day two more facts were added (does the office have a fixed term, may the holder stand again), and the miss fell to 91 and 83; since the first score had been seen, that is a refinement and no second proof. Programs: [terms.py](../../../Tools/laws/clock/terms.py), [heads.py](../../../Tools/laws/today/heads.py).

@@ -1,2 +1,2 @@
 @1024x576
-life-story view=overview bare=1 wait=9
+life-story view=ways bare=1 wait=9

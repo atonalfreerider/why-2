@@ -434,6 +434,8 @@ namespace Why.Frontier
         public static void Whom(ChainField.Push push, bool lifts, List<ChainNet.Node> into)
         {
             into.Clear();
+            // what moved another land moves nothing in a tree of the past, which is America's
+            if (!net.Today && ChainShiftWords.Abroad(push)) return;
             foreach (ChainNet.Node n in lifts ? push.Up : push.Down)
             {
                 if (!Stands(n) || into.Contains(n)) continue;

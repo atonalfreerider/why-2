@@ -127,8 +127,10 @@ namespace Why.UI
             float now = FrontierState.Year;
             if (stops != null)
             {
-                if (now >= Last - 0.5f) FrontierState.Year = First;
-                resting = Stay;
+                // from the end it begins with the first year, which first comes and stays; from any other the next one soon
+                bool anew = now >= Last - 0.5f;
+                if (anew) FrontierState.Year = First;
+                resting = anew ? Stay : 0.5f;
                 return;
             }
 

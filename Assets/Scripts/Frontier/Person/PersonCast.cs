@@ -7,8 +7,8 @@ namespace Why.Frontier
     /// <summary>What a single light of the stage is (PnLight.shader).</summary>
     public enum PersonGlow
     {
-        /// <summary>What stays: a round light whose area is the money, facing the eye; lying in a hand; then a soft shine, a small light, a ring; a wave on the water; a machine; a flat ring for what no body holds.</summary>
-        Pool, Palm, Shine, Point, Ring, Wave, Machine, Loop
+        /// <summary>What stays: a round light whose area is the money, facing the eye; then a soft shine, a small light, a ring, a machine, a flat ring for what is too much to hold. The numbers are PnLight.shader's.</summary>
+        Pool = 0, Shine = 2, Point = 3, Ring = 4, Machine = 6, Loop = 7
     }
 
     /// <summary>
@@ -312,7 +312,7 @@ namespace Why.Frontier
             for (int i = 0; i < Working; i++) working[i].Write();
         }
 
-        /// <summary>One who pays, or ten: the river rises from them. From three times the usual river on a machine passes on what the hands do.</summary>
+        /// <summary>One who pays, or ten: the river rises from them. From three times the usual river on a machine passes on what people do.</summary>
         void Pay(One o, float broad, float on)
         {
             PersonThreads ways = PersonThreads.Now;
@@ -362,7 +362,7 @@ namespace Why.Frontier
             float many = Mathf.Lerp(6, 4, Mathf.InverseLerp(0.3f, 0.7f, o.Rare));
             many = o.Rare > 0.7f ? Mathf.Lerp(4, 2, Mathf.InverseLerp(1.3f, 1.7f, o.Rare)) : many;
             many = o.Rare > 1.8f ? Mathf.Lerp(2, 0, Mathf.InverseLerp(2.3f, 2.7f, o.Rare)) : many;
-            // side by side, half a body between one and the next, each a little further on than the one before, so that each is one body;
+            // side by side, half a breadth between one and the next, each a little further on than the one before, so that each is one;
             // on a tall screen there is less room to the side: there they stand closer
             float apart = PersonRoot.Upright ? Mathf.Min(0.30f, 0.9f / Mathf.Max(1, many - 1)) : 0.34f, on_ = PersonRoot.Upright ? 0.90f : 0.70f;
             Line = o == Two[0] ? 0 : 1;
@@ -508,7 +508,7 @@ namespace Why.Frontier
             // a child's head, lower and a little behind
             // upright the picture is narrow: the child stands closer by, in front of them
             Vector3 to = new Vector3(PersonRoot.Upright ? 0.24f : 0.10f, 0.45f * PersonRiver.MindHigh, PersonRoot.Upright ? -0.40f : -0.66f);
-            // at night they sleep too; where one looks into the hands or at the sky nobody else stands; and never is half of one at the edge of the picture
+            // at night they sleep too; where one looks into the mind or at the sky nobody else stands; and never is half of one at the edge of the picture
             bool room = s != null && !s.Asleep && FrontierState.Lens != Lens.Money && FrontierState.Lens != Lens.Attention && FrontierState.Lens != Lens.Future && (!PersonRoot.Upright || !s.Owns && PersonRoot.Aside < 0.5f && PersonRoot.Seen(to).x < PersonRoot.Width - 6);
             stands = Mathf.MoveTowards(stands, room ? 1 : 0, dt / 0.8f);
             Child = Mathf.SmoothStep(0, 1, kid) * Mathf.SmoothStep(0, 1, stands);

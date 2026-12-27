@@ -198,7 +198,7 @@ namespace Why.Frontier
             Say();
         }
 
-        /// <summary>Closes or opens the fingers: how hard to replace, 0 to 4.</summary>
+        /// <summary>Harder or easier to replace (the rings), 0 to 4.</summary>
         public static void Close(PersonSelf of, float rare)
         {
             if (of == null) return;

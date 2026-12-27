@@ -37,7 +37,7 @@ namespace Why.Frontier
             public int Asked = -1, Version;
             public float Blend = 1, Night;
 
-            // how far the roads have unfolded from the hands, 0 a hint and no more, 1 as one asks what may come; where the mind looks on them;
+            // how far the roads have unfolded from the brow, 0 a hint and no more, 1 as one asks what may come; where the mind looks on them;
             // which road at the side the pointer is on, and how much it is woken by it
             public float Unfold, Point;
             public int Pointed = PersonRoads.Up;
@@ -45,7 +45,7 @@ namespace Why.Frontier
 
             // the walk: how many have been walked, seconds of the one now, the life, how far it leads, what it comes to, where the walker is
             public int Walks = 1, Life = -1, Comes = -1, Road = -1;
-            public float Clock, Far, Trail, Going, Head, Yaw;
+            public float Clock, Far, Trail, Yaw;
             public Vector3 Origin;
 
             // the shard that flies from the brow: to which plate, how far it has come, how bright the plate where it landed, seconds since it left
@@ -83,8 +83,6 @@ namespace Why.Frontier
         /// <summary>Seconds from one shard to the next, its flight, and the walker's height.</summary>
         const float Shards = 1.5f, Flight = 0.75f, Figure = 0.32f;
 
-        /// <summary>Metres the walker goes in one stride of both legs.</summary>
-        const float Stride = 0.25f;
 
         /// <summary>The words at the far ends of the roads: more, about as much, less, and what the steep one is.</summary>
         LabelSpec[] words;
@@ -98,7 +96,7 @@ namespace Why.Frontier
         static readonly int OriginId = Shader.PropertyToID("_Origin"), ShownId = Shader.PropertyToID("_Shown"), TouchId = Shader.PropertyToID("_Touch"),
             WalkerId = Shader.PropertyToID("_Walker"), StepId = Shader.PropertyToID("_Step"), TrailId = Shader.PropertyToID("_Trail"),
             BrowId = Shader.PropertyToID("_Brow"), FlyId = Shader.PropertyToID("_Fly"), HoldId = Shader.PropertyToID("_Hold"),
-            OnId = Shader.PropertyToID("_PnOn"), BarsId = Shader.PropertyToID("_PnBars"), GoId = Shader.PropertyToID("_Step2"), RoadId = Shader.PropertyToID("_PnRoad"),
+            OnId = Shader.PropertyToID("_PnOn"), BarsId = Shader.PropertyToID("_PnBars"), RoadId = Shader.PropertyToID("_PnRoad"),
             UnfoldId = Shader.PropertyToID("_Unfold"), PointId = Shader.PropertyToID("_Point"), FallId = Shader.PropertyToID("_Fall"),
             WasId = Shader.PropertyToID("_PnRoadWas"), OverId = Shader.PropertyToID("_PnRoadOver");
 
@@ -294,7 +292,7 @@ namespace Why.Frontier
             return a == b;
         }
 
-        /// <summary>Which way those places lie from the chest, as the Tree stands now; beside someone nothing is said of them, and they draw nobody.</summary>
+        /// <summary>Which way those places lie from the head, as the Tree stands now; beside someone nothing is said of them, and they draw nobody.</summary>
         void Lean(Vector3 front, float much)
         {
             float all = 0;
@@ -400,7 +398,7 @@ namespace Why.Frontier
             f.Blend = Mathf.MoveTowards(f.Blend, 1, dt / 1.0f);
             f.Night = Mathf.MoveTowards(f.Night, o.Self.Asleep ? 1 : 0, dt / 1.6f);
             f.Origin = new Vector3(o.Up.Place.x, 0, o.Up.Place.z) + PersonRoads.Start;
-            // anywhere but where one asks what may come they are a hint: three slabs in each hand, dark. They unfold from there, plate after
+            // anywhere but where one asks what may come they are a hint: their first plates, quiet. They unfold from there, plate after
             // plate, when one asks: that is the passage from the one view to the other
             f.Unfold = Mathf.MoveTowards(f.Unfold, PersonRoot.Door(Lens.Future) > 0.35f ? 1 : 0.62f, dt / 1.9f);
             // of two each has them only where one asks what may come: anywhere else it would be a crowd
@@ -426,7 +424,7 @@ namespace Why.Frontier
                 f.Trail = Mathf.MoveTowards(f.Trail, 0, dt / 0.4f);
                 if (f.Trail <= 0) Array.Clear(f.Roads.Walked, 0, f.Roads.Walked.Length);
                 f.Comes = f.Road = -1;
-                f.Clock = f.Going = f.Head = f.Landed = f.Fly = 0;
+                f.Clock = f.Landed = f.Fly = 0;
                 f.Target = -1;
             }
             else
@@ -439,7 +437,6 @@ namespace Why.Frontier
                     f.Road = f.Roads.Ends;
                     f.Comes = PersonRoads.Word(f.Road);
                     f.Clock = f.Since = 0;
-                    f.Head = 0;
                 }
 
                 f.Clock += dt;
@@ -451,17 +448,13 @@ namespace Why.Frontier
                 }
 
                 Vector3 next = f.Roads.On(Mathf.Min(PersonRoads.Far, gone + 0.06f), lean, out _), back = f.Roads.On(Mathf.Max(0, gone - 0.06f), lean, out _), way = next - back;
-                float turn = Mathf.Atan2(way.x, Mathf.Max(1e-4f, way.z)), look = 0;
+                float turn = Mathf.Atan2(way.x, Mathf.Max(1e-4f, way.z));
                 if (stop >= 0)
                 {
-                    // it looks where the other road goes, then where this one does, then the way it will go
+                    // where it chooses it turns: to where the other road goes, then to this one, then the way it will go
                     float side = f.Roads.Sides[stop], chosen = f.Roads.Goes[stop];
-                    look = 0.95f * (phase < 0.45f ? side : phase < 0.70f ? (chosen == 0 ? 0 : -0.4f * side) : chosen);
+                    turn += 0.8f * (phase < 0.45f ? side : phase < 0.70f ? (chosen == 0 ? 0 : -0.4f * side) : chosen);
                 }
-
-                bool moves = stop < 0 && f.Clock > 0.35f && gone < f.Far - 0.005f;
-                f.Going = Mathf.MoveTowards(f.Going, moves ? 1 : 0, dt / 0.18f);
-                f.Head = Mathf.MoveTowards(f.Head, look, dt * 6.5f);
                 f.Yaw = f.Clock <= dt * 1.5f ? turn : Mathf.LerpAngle(f.Yaw * Mathf.Rad2Deg, turn * Mathf.Rad2Deg, 1 - Mathf.Exp(-8 * dt)) * Mathf.Deg2Rad;
                 float fade = Mathf.Clamp01(f.Clock / 0.3f) * (1 - Mathf.Clamp01((f.Clock - whole - Stays) / 0.35f));
                 f.Trail = fade;
@@ -511,8 +504,7 @@ namespace Why.Frontier
                 m.SetVector(ShownId, new Vector4(much, open, f.Night, standback));
                 m.SetVector(TouchId, new Vector4(touched, 0, 0, 0));
                 m.SetVector(WalkerId, new Vector4(at.x, at.y, at.z, f.Yaw));
-                m.SetVector(StepId, new Vector4(gone / Stride * Mathf.PI * 2, size, gone, lean));
-                m.SetVector(GoId, new Vector4(f.Going, f.Head, 0, 0));
+                m.SetVector(StepId, new Vector4(0, size, gone, lean));
                 m.SetVector(TrailId, new Vector4(f.Trail, 0, 0, 0));
                 m.SetVector(HoldId, f.Roads.Hold);
                 m.SetVector(BrowId, brow);

@@ -5,7 +5,7 @@
 // look; the river has its own zero in the middle of the head it runs through. The laws are those of PersonLaw.cs; small tables say the rest:
 // a column for each of the hundred strands and the course of the river from the head to the crown it comes from.
 
-TEXTURE2D_FLOAT(_PnStrand);  // 100 columns. 0: rest (part of the breadth), tier, chance, how much it stays; 1: the fingertip it goes out at, its lane in the arm; 2: which hand, chance, where its spring is: up, across; 3: where a blade catches it, across and up from the middle of the ring
+TEXTURE2D_FLOAT(_PnStrand);  // 100 columns. 0: rest (part of the breadth), tier, chance, how much it stays; 1: -; 2: -, chance, where its spring is: up, across; 3: where a blade catches it, across and up from the middle of the ring
 TEXTURE2D_FLOAT(_PnCourse);  // 0: the middle, breadth as a part of its own; 1: to the right, light; 2: nearer to the eye by, -, -, -
 float4 _PnShow;              // how much of the stage is there, metres of the course that the table holds: from, to; 1 on a phone
 float4 _PnRock[32];          // others whose heads the river goes through: across, along, how much of them is there, how high their head is

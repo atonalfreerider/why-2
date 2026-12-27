@@ -10,7 +10,7 @@ namespace Why.Frontier
 {
     /// <summary>
     /// What a hand can take hold of while somebody stands in the river: the picture itself (it turns, and comes nearer), the bank, the
-    /// fingers and the night as pale rings that lie on them, on a phone as three lines under the thumb, and a row of words at the foot.
+    /// rings of the moat and the night as pale rings that lie on them, on a phone as three lines under the thumb, and a row of words at the foot.
     /// It only tells <see cref="PersonState"/> and <see cref="PersonRoot"/> what was done.
     /// </summary>
     public sealed class PersonHandles : GraphModule
@@ -308,7 +308,7 @@ namespace Why.Frontier
         {
             PersonSelf s = PersonState.Held ?? PersonState.Self;
             float w = s != null ? PersonLaw.Breadth(s.Flows) : 1.66f, x = PersonCast.Now != null && s == PersonState.Beside ? PersonCast.Now.Two[1].Shift.x : PersonCast.Now != null ? PersonCast.Now.Two[0].Shift.x : 0;
-            // where two stand it is nearer to the eye than their hands: what both rings say has room there
+            // where two stand it is nearer to the eye than they are: what both rings say has room there
             return new Vector3(x + w / 2 + 0.03f, PersonCast.Now?.Two[0].Self != null ? PersonCast.Now.Two[0].Head.y : 0.69f, PersonRoot.Upright ? -0.55f : PersonState.Beside != null ? -1.3f : s != null && s.Owns ? -0.75f : -0.80f);
         }
 

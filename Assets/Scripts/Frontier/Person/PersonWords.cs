@@ -495,7 +495,7 @@ namespace Why.Frontier
             crownText = crown == null ? flows + " a year" + Small + Wrapped("runs past " + whom, 22) : crown.Brief + Small + (s.Work.stock ? "a pile of savings,\nnot a year's flow" : $"{flows} a year\nruns past {whom}");
             crownWide = Broad(tall ? crownName ?? "" : crownText, 16 * size);
             crownHigh = High(tall ? crownName ?? "" : crownText, 16 * size);
-            // where one looks into the hands: how much runs past, what that is, and who counted it
+            // where one looks into the mind: how much runs past, what that is, and who counted it
             pastText = (s.Work.stock ? flows + " lies there" : flows + " a year runs past") + Small + Wrapped(s.Work.flowIs, 38) + (tall || s.Pulled || s.Own != null ? "" : "\n<alpha=#99>" + Wrapped(s.Work.source, 46));
             pastHigh = High(pastText, 18 * size);
             PersonLives lives = PersonFieldLayer.Now?.Of(s);
@@ -1002,7 +1002,7 @@ namespace Why.Frontier
         /// <summary>Where the words about the river stand on the picture, units from the left and the top.</summary>
         Rect source;
 
-        /// <summary>How much stays, and what keeps others from their place: on the near bank, beside the handles, or beside the hand.</summary>
+        /// <summary>How much stays, and what keeps others from their place: on the near bank, beside the handles, or beside the head.</summary>
         void Stay(PersonSelf s, bool on, bool first, bool power, bool far, bool tall, bool asleep, float bankAt, Vector3 column)
         {
             LabelSpec l = two[0].Stay;

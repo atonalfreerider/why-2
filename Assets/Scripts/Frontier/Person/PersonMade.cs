@@ -5,8 +5,8 @@ using UnityEngine.Rendering;
 namespace Why.Frontier
 {
     /// <summary>
-    /// What one did differently, seen. Something made once and sold often leaves the hand and stands there, a cut body as big as a hand, and
-    /// copies of it go out along the river, one after the other, without the hand moving. Whatever was switched on, the road that got broader
+    /// What one did differently, seen. Something made once and sold often leaves the brow and stands before it, a small cut stone, and
+    /// copies of it go out along the river, one after the other, while nobody moves. Whatever was switched on, the road that got broader
     /// shows its old edge as a dark line for a few seconds, and the sentence says how many of a hundred keep twice as much now, and how many
     /// did before: both from the same lives, worked out with it and without it.
     /// </summary>
@@ -14,13 +14,13 @@ namespace Why.Frontier
     {
         const int Copies = 6, Cuts = 24, Steps = 24, Facets = (Copies + 1) * Cuts, Lines = 2 * Steps;
 
-        /// <summary>Seconds it takes to leave the hand, between one copy and the next, and how long a copy is on its way.</summary>
+        /// <summary>Seconds it takes to leave the brow, between one copy and the next, and how long a copy is on its way.</summary>
         const float Leaves = 1.1f, Apart = 1.1f, Way = Copies * Apart, Half = 0.105f;
 
         /// <summary>How long the old edge stays, seconds.</summary>
         const float Edge = 3.0f;
 
-        /// <summary>For whoever names it (PersonAgents): the thing stands by the hand, how far it has left it, and a place on the way of its copies.</summary>
+        /// <summary>For whoever names it (PersonAgents): the thing stands before the brow, how far it has left it, and a place on the way of its copies.</summary>
         internal static bool Stands, Copied;
 
         internal static Vector3 At, CopyAt;
@@ -197,7 +197,7 @@ namespace Why.Frontier
             Vector3 stand = hand + new Vector3(0.10f, 0.34f + 0.30f * future, 0.34f);
             float out_ = Mathf.SmoothStep(0, 1, since / Leaves), turn = FlowClock.Wrapped * 0.5f;
             Vector3 at = Vector3.Lerp(hand + new Vector3(0, 0.05f, 0), stand, out_) + new Vector3(0, 0.08f * Mathf.Sin(Mathf.PI * out_), 0);
-            // lit from within, or a grey thing by a hand would be a stone
+            // lit from within, or a grey thing would be a stone
             Color white = Color.Lerp(GraphStyle.Humans, Color.white, 0.35f) * 1.35f;
             At = at;
             Grown = out_;

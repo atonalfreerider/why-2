@@ -14,8 +14,8 @@ namespace Why.Frontier
     /// loose one after the other and sit round the head like birds; one at a time flies, four times as large, while the rest of the picture goes
     /// down to a third, and when it is home the picture returns: one flies up the river to the crown of the Tree this work hangs on, which lights,
     /// and brings home a small piece of the same shape and colours; one meets the splinter of somebody else half way, they circle in steps and
-    /// flashes go to and fro; one stops before the open hand with what it has found, and only when light has run from the head down the arm into the
-    /// hand does it go on (a payment stays with the person); one brings a slice for the ball they make together, and a whole ball leaves the hand.
+    /// flashes go to and fro; one stops before the brow with what it has found, and only when light has run from the mind to the brow does it
+    /// go on (a payment stays with the person); one brings a slice for the ball they make together, and a whole ball leaves them.
     /// What is said of them stands in Data/frontier/agents.json (Tools/frontier/build_agents.py), one sentence at a time, beside the splinter that
     /// does it; a press on it says where it comes from. PnAgent.shader draws all of it from two meshes.
     /// </summary>
@@ -276,7 +276,7 @@ namespace Why.Frontier
             if (ordered >= 0) PersonState.SetAgents(true);
         }
 
-        /// <summary>The names of what is not a helper stand where no helper is out: the thing made once, where it leaves the hand, and its copies.</summary>
+        /// <summary>The names of what is not a helper stand where no helper is out: the thing made once, where it left the brow, and its copies.</summary>
         void NameMade(bool stage)
         {
             bool stands = stage && PersonMade.Stands && !PersonState.Choosing && PersonRoot.Since > 1;
@@ -286,7 +286,7 @@ namespace Why.Frontier
             Put(madeMany, copies, data.madeMany, copies ? Above(PersonMade.CopyAt, 46) : default, Vector2.zero);
         }
 
-        /// <summary>A name by what it names: beside it where the screen is wide, over it where it is upright, for under it lies the arm; so far from its middle, metres.</summary>
+        /// <summary>A name by what it names: beside it where the screen is wide, over it where it is upright; so far from its middle, metres.</summary>
         void Beneath(LabelSpec s, bool on, string text, Vector3 of, float reach, float lower = 0)
         {
             if (!on)
@@ -610,15 +610,15 @@ namespace Why.Frontier
             return Arc(at, Home(k), up * 0.14f, Ease(Part(f, 0.72f, 0.95f)));
         }
 
-        /// <summary>Where one that pays stops: before the open hand, short of it and not on it, clear of whoever stands beside.</summary>
+        /// <summary>Where one that pays stops: before the brow, short of it and not on it, clear of whoever stands beside.</summary>
         Vector3 Waiting => Inside(palm[pays] + up * Metres(palm[pays], 2.4f * least, 0.3f) + toEye * 0.14f + right * (outward[pays] * Metres(palm[pays], 1.6f * least, 0.15f)), upright ? 100 : 120);
 
-        /// <summary>Where one that pays is: down from the head, waiting before the hand, and on its way again only when the light has arrived.</summary>
+        /// <summary>Where one that pays is: down from its place, waiting before the brow, and on its way again only when the light has arrived.</summary>
         Vector3 Paying(int k, float f)
         {
             Vector3 wait = Waiting;
             if (f < 0.20f) return Arc(Home(k), wait, right * (0.30f * outward[pays]) + up * 0.1f, Ease(f / 0.20f));
-            // asleep the hand never answers, and it goes back as it came
+            // asleep nobody answers, and it goes back as it came
             float goes = asleep ? 0.88f : 0.80f;
             if (f < goes) return wait + up * (0.008f * Mathf.Sin(clock * 3));
             return Arc(wait, Home(k), right * (0.30f * outward[pays]) + up * 0.2f, Ease(Part(f, goes, 1)));
@@ -669,13 +669,13 @@ namespace Why.Frontier
         /// <summary>When in a maker's round its slice is in place.</summary>
         const float Set = 0.55f;
 
-        /// <summary>How high the finished thing is, metres: seen as a thing, and never larger than a hand holds well.</summary>
+        /// <summary>How high the finished thing is, metres: seen as a thing, and never large against the head.</summary>
         float Whole(Vector3 at) => Metres(at, 1.6f * least, 0.17f);
 
-        /// <summary>Where the thing is held: just over the hand.</summary>
+        /// <summary>Where the thing hangs while it is made: before the face.</summary>
         Vector3 Seat(int h) => palm[h] + Vector3.up * (0.04f + 0.55f * Whole(palm[h])) + toEye * 0.07f + right * (0.06f * outward[h]);
 
-        /// <summary>The ball is made in the other hand than the one that pays.</summary>
+        /// <summary>The ball is made at another place than the one where paying waits.</summary>
         const int Holds = 1;
 
         /// <summary>How many slices the ball has that are in place before the errand under way brings one.</summary>
@@ -724,8 +724,8 @@ namespace Why.Frontier
         }
 
         /// <summary>
-        /// The thing in the hand that they make together: some slices are in place and the rest are a gap; a maker brings the next. A ball that
-        /// is whole leaves the hand, up and on to those who pay, and the next is begun.
+        /// The thing they make together: some slices are in place and the rest are a gap; a maker brings the next. A ball that
+        /// is whole leaves them, up and on to those who pay, and the next is begun.
         /// </summary>
         void InHand()
         {
@@ -853,7 +853,7 @@ namespace Why.Frontier
             Glow(middle + within, 0.45f * tall * PersonRoot.PixelsPerMetre(seat) / dot, White, 0.22f * light * born);
         }
 
-        /// <summary>The goal of the errand under way, marked by light: the crown, the other one's splinter, the hand.</summary>
+        /// <summary>The goal of the errand under way, marked by light: the crown, the other one's splinter, the brow.</summary>
         void Goal()
         {
             if (out_ < 0 || way_ >= 1 || much <= 0.3f) return;
@@ -895,7 +895,7 @@ namespace Why.Frontier
             if (f > 0.95f) PersonCast.Now.Two[0].Body.Glow(Shard(out_), White, much * Part(f, 0.95f, 1));
         }
 
-        /// <summary>Where a finished thing rises to: up from the hand, a little out on the side of that hand and toward the light of what it
+        /// <summary>Where a finished thing rises to: up from where it was made, a little out on that side and toward the light of what it
         /// is, so that nothing is carried across the face.</summary>
         Vector3 Post(Vector3 from, int round, int h)
         {
@@ -1184,7 +1184,7 @@ namespace Why.Frontier
             return mine;
         }
 
-        /// <summary>Where the light of a payment is so far along the arm, 0 at the head, 1 in the palm; a little before the body.</summary>
+        /// <summary>Where the light of a payment is so far on its way, 0 in the mind, 1 before the brow; a little before the head.</summary>
         Vector3 Along(float t)
         {
             float whole = 0;
@@ -1201,8 +1201,8 @@ namespace Why.Frontier
         }
 
         /// <summary>
-        /// Paying. It waits before the hand with what it has found, and nothing happens, until light runs from the head down the arm into the
-        /// hand; only then the hand gives it on, and it goes home with what is bought.
+        /// Paying. It waits before the brow with what it has found, and nothing happens, until light runs from the mind to the brow; only
+        /// then it is given on, and it goes home with what is bought.
         /// </summary>
         void Payment(int k, float f, Vector3 at, PersonCast cast)
         {
@@ -1210,7 +1210,7 @@ namespace Why.Frontier
             // what it has found: the piece of the crown, held before it
             float bought = answers ? Ease(Part(f, 0.74f, 0.80f)) : 0;
             float home = Ease(Part(f, 0.93f, 1));
-            // held out toward the hand
+            // held out toward the brow
             Vector3 held = at + (palm[pays] + toEye * 0.14f - at).normalized * Metres(at, 0.72f * least * Out, 0);
             float size = Metres(at, 1.2f * least, 0) * Ease(Part(f, 0.03f, 0.12f)) * (answers ? 1 : 1 - Ease(Part(f, 0.90f, 0.98f)));
             if (size > 0.001f)

@@ -120,7 +120,7 @@ namespace Why.Frontier
         void Colour(int who, ChainField.Moat m)
         {
             of[who] = m;
-            // whoever pulls the fingers closed where nothing protects gets there by learning
+            // whoever pulls the rings on where nothing protects gets there by learning
             string[] kinds = m.kinds.Length > 0 ? m.kinds : new[] { "know-how" };
             code[who] = ChainMoatWords.Code(kinds);
             bite[who] = MoatRings.Bite(m);

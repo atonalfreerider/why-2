@@ -12,13 +12,13 @@ namespace Why.Frontier
     /// are joined to their neighbour. A road is as broad as the share of the lives that go there, up is money (one metre: ten times as much),
     /// ahead lie the years; to the side is only room. Where one road leaves another lies a larger plate, a place to choose. Every plate is laid
     /// out here (ends, breadths, how it is turned) and written into a small table; PnRoad.shader only puts the slabs where they are told. All places
-    /// are metres from the start plate between the hands.
+    /// are metres from the start plate, ahead of the head and a little under the chin.
     /// </summary>
     public sealed class PersonRoads
     {
         public const int Main = 0, Up = 1, Steep = 2, Sinks = 3, Ways = 4;
 
-        /// <summary>Plates of each road; after them one choice plate for every road (the broad one's is the first plate, between the hands).</summary>
+        /// <summary>Plates of each road; after them one choice plate for every road (the broad one's is the first plate).</summary>
         public const int Per = 32, Choices = Ways * Per, Columns = Choices + Ways, Rows = 5;
 
         /// <summary>All lives together, the narrowest road (a third of the figure that walks it), and how thick a plate of the broad one and of the others is.</summary>
@@ -143,7 +143,7 @@ namespace Why.Frontier
                 if (there[w] && !(w == Steep && there[Up])) Choice(w);
             }
 
-            // the first plate, between the hands: everybody begins on it
+            // the first plate: everybody begins on it
             At(Main, 0, out _, out float first);
             At(Main, 0.02f, out Vector3 near, out _);
             Put(Choices, new Vector3(0, near.y + 0.004f, -0.09f), new Vector3(0, near.y + 0.004f, 0.095f), first + 0.035f, first + 0.02f, Vector3.right, Vector3.right, Thick * 1.3f, 3, Main, 0);
@@ -533,23 +533,21 @@ namespace Why.Frontier
 
         public static float Leaves(int w) => fork[w];
 
-        /// <summary>Half the breadth, height and near end of the first plate: the small plates from the hands grow into it.</summary>
+        /// <summary>Half the breadth, height and near end of the first plate: the small plates from the brow grow into it.</summary>
         public Vector4 Hold => new Vector4(Table[Choices].w, Table[Choices].y, Table[Choices].z, 0);
 
         // ---------------------------------------------------------------- the slabs, made once
 
-        /// <summary>What a vertex belongs to (PnRoad.shader): a plate of a road; a bar across; the light under the walker and behind the flying shard; that shard; a small plate between a palm and the road; the walker.</summary>
-        const int Plate = 0, Bar = 1, Trail = 4, Halo = 5, Shard = 6, Palm = 7, Walker = 10;
+        /// <summary>What a vertex belongs to (PnRoad.shader): a plate of a road; a bar across; the light under the walker and behind the flying shard; that shard; a small plate between the brow and the road; the splinter that runs.</summary>
+        const int Plate = 0, Bar = 1, Trail = 4, Halo = 5, Shard = 6, Brow = 7, Walker = 10;
 
-        /// <summary>Small plates from each open hand to the first plate.</summary>
-        public const int Palms = 3;
+        /// <summary>Small plates from the brow to the first plate.</summary>
+        public const int Brows = 6;
 
         sealed class Cut
         {
             public readonly List<Vector3> at = new List<Vector3>(), corner = new List<Vector3>(), turns = new List<Vector3>();
 
-            /// <summary>Of the walker only: where a corner is at four moments of a stride.</summary>
-            public readonly List<Vector3>[] stride = { new List<Vector3>(), new List<Vector3>(), new List<Vector3>(), new List<Vector3>() };
             public readonly List<Vector4> what = new List<Vector4>(), shift = new List<Vector4>();
             public readonly List<int> index = new List<int>();
 
@@ -568,7 +566,6 @@ namespace Why.Frontier
                     what.Add(w);
                     turns.Add(turn);
                     index.Add(n + i);
-                    foreach (List<Vector3> key in stride) key.Add(default);
                 }
 
                 corner.Add(new Vector3(1, 0, 0));
@@ -590,7 +587,6 @@ namespace Why.Frontier
                 m.SetUVs(1, corner);
                 m.SetUVs(2, turns);
                 m.SetUVs(3, shift);
-                for (int i = 0; i < 4; i++) m.SetUVs(4 + i, stride[i]);
                 m.SetTriangles(index, 0, false);
                 m.bounds = new Bounds(new Vector3(0, 0.5f, 1.5f), new Vector3(12, 12, 12));
                 m.UploadMeshData(true);
@@ -646,7 +642,7 @@ namespace Why.Frontier
             for (int col = 0; col < Columns; col++) Slab(cut, new Vector4(col, 0, 0, Plate), !phone);
             Slab(cut, new Vector4(0, 0, 0, Shard), !phone);
             for (int i = 0; i < 3; i++) Slab(cut, new Vector4(i, 0, 0, Bar), false);
-            for (int i = 0; i < 2 * Palms; i++) Slab(cut, new Vector4(i, 0, 0, Palm), !phone);
+            for (int i = 0; i < Brows; i++) Slab(cut, new Vector4(i, 0, 0, Brow), !phone);
             Splinter(cut);
             return cut.Mesh("PersonRoads");
         }
@@ -669,14 +665,7 @@ namespace Why.Frontier
             void Face(Vector3 a, Vector3 b, Vector3 c)
             {
                 Vector4 w = new Vector4(2, 0, PersonLaw.Chance(i++, 48), Walker);
-                int n = cut.at.Count;
                 cut.Tri(w, a, b, c, Vector3.one);
-                for (int key = 0; key < 4; key++)
-                {
-                    cut.stride[key][n] = a;
-                    cut.stride[key][n + 1] = b;
-                    cut.stride[key][n + 2] = c;
-                }
             }
 
             for (int k = 0; k < sides; k++)

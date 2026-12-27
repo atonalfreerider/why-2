@@ -584,7 +584,7 @@ namespace Why.Frontier
 
         /// <summary>
         /// Has something drawn by itself. What shares a shader is drawn in one go otherwise, and then the tables of the second are those of the
-        /// first: the river of a nurse ran through the hands of whoever stood beside them.
+        /// first: the river of a nurse ran through whoever stood beside them.
         /// </summary>
         internal static void Alone(Renderer r)
         {
@@ -740,7 +740,7 @@ namespace Why.Frontier
 
         /// <summary>
         /// The Tree while somebody stands before it. One has come down into the crown of their work, and that crown is what falls back from
-        /// under their feet: everything grows small round it, as what one leaves behind does, and the river runs out of it, longer every
+        /// under them: everything grows small round it, as what one leaves behind does, and the river runs out of it, longer every
         /// moment. On the way down its light sinks, so that a body can be seen among the leaves. The way back is the same.
         /// </summary>
         void Draw(float dt)
@@ -829,7 +829,7 @@ namespace Why.Frontier
             for (int i = 0; i < 5; i++) doors[i] = Mathf.MoveTowards(doors[i], i == (int)shows ? 1 : 0, dt / 0.9f);
             float sum = doors[0] + doors[1] + doors[2] + doors[3] + doors[4];
             for (int i = 0; i < 5; i++) doors[i] /= sum;
-            // no nearer than this person allows: of an owner there is no closer view of the hands
+            // no nearer than this person allows: of an owner there is no closer view
             nearTo = Mathf.Min(nearTo, Nearest);
             Near = Mathf.Abs(nearTo - Near) < 0.001f ? nearTo : Mathf.Lerp(Near, nearTo, near);
             Two = Mathf.MoveTowards(Two, PersonState.Beside != null ? 1 : 0, dt / 1.2f);

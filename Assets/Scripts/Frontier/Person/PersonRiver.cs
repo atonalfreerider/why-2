@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Why.Frontier
 {
     /// <summary>
-    /// One river and what its hundred strands do: where each rests, which of them stay in the mind and run down into the hands, and for an
+    /// One river and what its hundred strands do: where each rests, which of them stay in the mind and which run on under the chin, and for an
     /// owner where the ring of blades catches them. Its own zero is the middle of the head it runs through. It is laid into three small
     /// tables; the ways themselves are worked out by the shader (PnRiver.shader), so everything here can move at once.
     /// </summary>
@@ -157,7 +157,7 @@ namespace Why.Frontier
             }
         }
 
-        /// <summary>One frame: the breadth glides to what it is now, the strands to the hands they go out at.</summary>
+        /// <summary>One frame: the breadth glides to what it is now.</summary>
         public void Tick(float dt, bool first)
         {
             if (Self == null) return;
@@ -233,7 +233,7 @@ namespace Why.Frontier
                     if (!stayed[i] || wait[i] < 0) wait[i] = stayed[i] ? 0 : 0.045f * k;
                 }
 
-                // side by side in the hand, in the order they come
+                // side by side, in the order they come
                 Array.Sort(order, 0, Mathf.Min(few, N), beside);
                 for (int k = 0; k < few && k < N; k++)
                 {

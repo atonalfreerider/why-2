@@ -12,8 +12,7 @@ Shader "Why/PnRoad"
         _Shown ("Light, how far into the years they are open, night, how far they stand back", Vector) = (1, 1.1, 0, 0)
         _Touch ("Share of the plates that light for what is touched", Vector) = (0, 0, 0, 0)
         _Walker ("Where the walker stands, the way it faces (radians)", Vector) = (0, 0, 0, 0)
-        _Step ("Its stride, its height (0: none), how far ahead it is, how much the upper roads lean", Vector) = (0, 0.3, 0, 0)
-        _Step2 ("How much it walks, how far its head is turned", Vector) = (0, 0, 0, 0)
+        _Step ("-, the size of the splinter (0: none), how far ahead it is, how much the upper roads lean", Vector) = (0, 0.3, 0, 0)
         _Trail ("How much of the walked road's light is left", Vector) = (0, 0, 0, 0)
         _Hold ("Half the breadth, height and near end of the first plate", Vector) = (0.3, 0, -0.09, 0)
         _Brow ("The brow, metres", Vector) = (0, 0.7, 0.1, 0)
@@ -47,7 +46,7 @@ Shader "Why/PnRoad"
             #include "WhyFacet.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
-                float4 _Origin, _Shown, _Touch, _Walker, _Step, _Step2, _Trail, _Hold, _Brow, _Fly, _Unfold, _Point, _Fall;
+                float4 _Origin, _Shown, _Touch, _Walker, _Step, _Trail, _Hold, _Brow, _Fly, _Unfold, _Point, _Fall;
             CBUFFER_END
 
             TEXTURE2D_FLOAT(_PnRoad);
@@ -61,14 +60,10 @@ Shader "Why/PnRoad"
             struct Attributes
             {
                 float3 pos : POSITION;   // of a slab: across (-1, 1), along (0, 1), level (0 top, 1 edge, 2 under); of the walker: metres of a figure one metre high
-                float4 what : TEXCOORD0; // of a slab: column, -, the facet's own tone, what it is; of the walker: tier, -, chance, 10 + part
+                float4 what : TEXCOORD0; // of a slab: column, -, the facet's own tone, what it is; of the splinter: tier, -, chance, 10 + part
                 float3 corner : TEXCOORD1;
                 float3 turns : TEXCOORD2;
                 float4 shift : TEXCOORD3; // corner cut off (across, along), set in (across, along)
-                float3 step0 : TEXCOORD4; // of the walker: where the corner is at four moments of a stride
-                float3 step1 : TEXCOORD5;
-                float3 step2 : TEXCOORD6;
-                float3 step3 : TEXCOORD7;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 

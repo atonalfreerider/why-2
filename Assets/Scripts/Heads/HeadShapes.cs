@@ -33,6 +33,38 @@ namespace Why
         internal int[] Kinds;
         internal HashSet<long> Hard;
 
+        /// <summary>
+        /// The head seen from the side, in heights of it (the neck's cut 0, the crown 1; ahead +, from the middle), for those who draw
+        /// one flat: how far back and how far ahead it reaches at a height.
+        /// </summary>
+        public void Reaches(float up, out float back, out float ahead)
+        {
+            float high = Crown.y - Neck.y, y = Neck.y + Mathf.Clamp(up, 0.004f, 0.985f) * high, low = float.MaxValue, most = float.MinValue;
+            foreach (int[] f in Facets)
+            {
+                for (int k = 0; k < 3; k++)
+                {
+                    Vector3 a = Points[f[k]], b = Points[f[(k + 1) % 3]];
+                    if ((a.y - y) * (b.y - y) > 0 || Mathf.Abs(b.y - a.y) < 1e-6f) continue;
+                    float z = Mathf.Lerp(a.z, b.z, (y - a.y) / (b.y - a.y));
+                    low = Mathf.Min(low, z);
+                    most = Mathf.Max(most, z);
+                }
+            }
+
+            float middle = 0.5f * (Front + Back);
+            back = (low - middle) / high;
+            ahead = (most - middle) / high;
+        }
+
+        /// <summary>The mind as seen from the side, in the same measure: its middle (ahead, up) and its half sizes.</summary>
+        public void MindSide(out Vector2 at, out Vector2 half)
+        {
+            float high = Crown.y - Neck.y;
+            at = new Vector2((MindAt.z - 0.5f * (Front + Back)) / high, (MindAt.y - Neck.y) / high);
+            half = new Vector2(MindHalf.z, MindHalf.y) / high;
+        }
+
         /// <summary>The side between two points, whichever way round.</summary>
         internal static long Between(int a, int b) => a < b ? ((long)a << 32) | (uint)b : ((long)b << 32) | (uint)a;
     }

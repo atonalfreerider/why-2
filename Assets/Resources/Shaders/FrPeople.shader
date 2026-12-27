@@ -32,6 +32,7 @@ Shader "Why/FrPeople"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "WhyFrontier.hlsl"
             #include "FrPower.hlsl"
+            #include "WhyHeadSide.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
                 float _Near;
@@ -171,20 +172,24 @@ Shader "Why/FrPeople"
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
                 float2 p = i.uv.xy;
                 float dotMark = saturate(1.35 - 1.35 * length(p) * length(p));
-                // close up a light is a person: a head over shoulders, lit from above. Who makes and moves is broad in the shoulders,
-                // who feeds and cares wide at the hem, who knows slim, with light in the head: told apart without their colours
+                // close up a light is a person: a head from the side that looks the way time runs, the mind in it. Who makes and moves has
+                // a full face, who feeds and cares a lit rim, who knows the brighter mind: told apart without their colours
                 float edge = 1.4 / max(i.uv.z, 1), makes = i.kind.x < 0.5 ? 1 : 0, feeds = i.kind.x < 1.5 ? 1 - makes : 0, knows = 1 - makes - feeds;
-                float head = length((p - float2(0, 0.66)) * float2(1, 0.88)) - 0.165 - 0.02 * knows;
-                float along = saturate((p.y + 0.96) / 1.32), up = smoothstep(0.0, 0.80, along);
-                float half_ = makes * lerp(0.10, 0.31, up) + feeds * lerp(0.29, 0.17, up) + knows * lerp(0.13, 0.195, up);
-                float2 b = float2(p.x, p.y - clamp(p.y, -0.96 + half_ * 0.4, 0.36 - half_ * 0.72));
-                float body = length(b) - half_;
-                float headIn = 1 - smoothstep(-edge, edge, head), bodyIn = 1 - smoothstep(-edge, edge, body);
-                float person = max(headIn * (1 + 0.5 * knows), bodyIn * lerp(0.42, 0.95, along));
+                const float high = 1.45, foot = -0.94;
+                float2 q = (p - float2(0, foot)) / high;
+                float outline = WhyHeadSide(q) * high;
+                float headIn = 1 - smoothstep(-edge, edge, outline), mindIn = 1 - smoothstep(-edge, edge, WhyHeadMind(q) * high);
+                float face = lerp(0.34, 0.78, saturate(q.y)) * (1 + 0.45 * makes);
+                float rim = headIn * feeds * exp(-pow(outline / max(0.07, 1.5 * edge), 2));
+                float person = headIn * face + 0.55 * rim;
                 float glow = 0.16 * (1 - i.kind.y) * saturate(1 - length(p * float2(1.25, 0.95)));
-                float a = lerp(dotMark, person + glow, i.uv.w), shape = lerp(dotMark, max(headIn, bodyIn), i.uv.w);
+                float a = lerp(dotMark, person + glow, i.uv.w), shape = lerp(dotMark, headIn, i.uv.w);
+                float3 mind = float3(0.30, 0.58, 1.0) * max(i.color.r, max(i.color.g, i.color.b));
+                float within = mindIn * headIn * i.uv.w;
+                float3 light = lerp(i.color.rgb * a, mind * (1.0 + 0.45 * knows), within);
+                a = max(a, within);
                 clip(a - 0.004);
-                return float4(i.color.rgb * (i.color.a * a), saturate(i.kind.y * shape));
+                return float4(light * i.color.a, saturate(i.kind.y * shape));
             }
             ENDHLSL
         }

@@ -25,6 +25,9 @@ namespace Why.Matter
 
         const float LightSpeed = 7;
 
+        /// <summary>The pointer is on a blade of space, its body or its name.</summary>
+        public static bool OnBlade { get; private set; }
+
         HudTooltip card;
         SpaceShell over, lit;
         SpaceSight.Hit hit;
@@ -55,7 +58,9 @@ namespace Why.Matter
                 LabelSpec label = GraphRoot.Instance.Labels.Hovered;
                 named = ui ? null : names.Of(label);
                 bool answers = !ui && label == null && !dragged && rig.Cam.pixelRect.Contains(at);
-                onBody = answers && MatterBodiesLayer.Under(rig.Cam.ScreenPointToRay(at), out double size, out body, out bodyRadius) && (over = Of(shells, size)) != null;
+                SpaceShell thing = null;
+                onBody = answers && MatterBodiesLayer.Under(rig.Cam.ScreenPointToRay(at), out thing, out body, out bodyRadius);
+                if (onBody) over = thing;
                 if (!answers) over = null;
                 else if (!onBody && (!looked || at != last || rig.Version != camera || SpaceLaw.Version != law))
                     over = sight.Look(rig.Cam, at, out hit) && !BehindLife(rig.Cam, sight, at) ? shells[hit.Shell] : null;
@@ -68,6 +73,7 @@ namespace Why.Matter
             }
 
             SpaceShell now = named ?? over;
+            OnBlade = now != null;
             if (now != null && now != lit)
             {
                 lit = now;
@@ -78,14 +84,6 @@ namespace Why.Matter
             if (light <= 0 && now == null) lit = null;
             Card(now, named != null || still > RestSeconds, dt);
             return lit != null ? new Vector4((float)lit.Size, light * light * (3 - 2 * light), 0, 0) : new Vector4(-99, 0, 0, 0);
-        }
-
-        /// <summary>The shell as large as a body, the Moon's own words, or null.</summary>
-        static SpaceShell Of(IReadOnlyList<SpaceShell> shells, double size)
-        {
-            foreach (SpaceShell shell in shells)
-                if (Math.Abs(shell.Size - size) < 1e-3) return shell;
-            return Math.Abs(SpaceShells.Moon.Size - size) < 1e-3 ? SpaceShells.Moon : null;
         }
 
         void Card(SpaceShell shell, bool rests, float dt)

@@ -19,6 +19,9 @@ namespace Why.Matter
 
             /// <summary>Our line may not run through it: better it is left out.</summary>
             public bool Clear;
+
+            /// <summary>It lies between two blades: no wedge comes to it or goes from it, and it is placed once the way is.</summary>
+            public bool Aside;
         }
 
         /// <summary>Where one was placed: the arc (NaN where its blade is not in the picture), and where the view's own camera sees it (pixels from
@@ -81,10 +84,13 @@ namespace Why.Matter
             List<Place> places = new List<Place>(Candidates);
             List<float> alone = new List<float>(Candidates);
             List<int> placed = new List<int>(bodies.Count);
-            for (int b = 0; b < bodies.Count; b++)
+
+            // the places a body may stand at on the rim of the shell of its size, and what each costs by itself (a local function cannot
+            // take the arguments that come by reference)
+            WarpState lies = warp;
+            CameraPose seen = pose;
+            void Gather(Body body)
             {
-                Body body = bodies[b];
-                into[b] = new Place { U = float.NaN };
                 places.Clear();
                 alone.Clear();
                 BladeForm.Stretch(law, body.Size, ends, out double from, out double full);
@@ -94,7 +100,7 @@ namespace Why.Matter
                     // past the narrow root, short of the tip
                     float along = i / (Candidates - 1f);
                     float u = (float)law.ArcAt(from + 0.45 + Mathf.Max((float)(full - from) - 0.55f, 0) * along);
-                    Vector3 s = Project(GraphWarp.ToWorld(u, GraphStyle.MatterY, law.Rho(u, body.Size), warp), pose, wide, high);
+                    Vector3 s = Project(GraphWarp.ToWorld(u, GraphStyle.MatterY, law.Rho(u, body.Size), lies), seen, wide, high);
                     // where its blade is not in the picture it has no place
                     if (s.z <= 0 || s.x < keep.xMin * wide || s.x > keep.xMax * wide || s.y < keep.yMin * high || s.y > keep.yMax * high) continue;
                     float cost = 0;
@@ -116,7 +122,15 @@ namespace Why.Matter
                     places.Add(new Place { U = u, Screen = s });
                     alone.Add(cost);
                 }
+            }
 
+            for (int b = 0; b < bodies.Count; b++)
+            {
+                Body body = bodies[b];
+                into[b] = new Place { U = float.NaN };
+                if (body.Aside) continue;
+                float r = body.Radius;
+                Gather(body);
                 if (places.Count == 0) continue;
                 placed.Add(b);
                 next.Clear();
@@ -171,7 +185,79 @@ namespace Why.Matter
             }
 
             Way best = ways[0];
-            for (int i = placed.Count - 1; i >= 0 && best != null; i--, best = best.Before) into[placed[i]] = best.Here;
+            List<Way> way1 = new List<Way>(placed.Count);
+            for (int i = placed.Count - 1; i >= 0 && best != null; i--, best = best.Before)
+            {
+                into[placed[i]] = best.Here;
+                way1.Add(best);
+            }
+
+            // what lies between two blades stands beside the wedge that goes from the one to the other, as far along it as its size says,
+            // on the outer side (away from the hub, else from our line): off the bodies of the way and off their wedges
+            List<(Vector2 at, float radius)> beside = new List<(Vector2, float)>();
+            for (int b = 0; b < bodies.Count; b++)
+            {
+                Body body = bodies[b];
+                if (!body.Aside) continue;
+                float r = body.Radius;
+                Gather(body);
+                Vector2? by = Between(body);
+                float least = float.MaxValue;
+                for (int i = 0; i < places.Count; i++)
+                {
+                    Vector2 at = places[i].Screen;
+                    float cost = alone[i] + (by.HasValue ? 14 * (at - by.Value).magnitude / (r + 100 * px) : 0);
+                    foreach (Way other in way1)
+                    {
+                        float room = other.Radius + r + 24 * px, apart = (at - (Vector2)other.Here.Screen).magnitude;
+                        if (apart < room) cost += 30 + 60 * (1 - apart / room);
+                        if (other.Before != null && FromSegment(at, other.Before.Here.Screen, other.Here.Screen) < r + 14 * px) cost += 16;
+                    }
+
+                    foreach ((Vector2 there, float radius) in beside)
+                    {
+                        float room = radius + r + 44 * px, apart = (at - there).magnitude;
+                        if (apart < room) cost += 20 + 40 * (1 - apart / room);
+                    }
+
+                    if (cost >= least) continue;
+                    least = cost;
+                    into[b] = places[i];
+                }
+
+                if (least < float.MaxValue) beside.Add((into[b].Screen, r));
+            }
+
+            // the place on the screen a thing between two blades would best have; none where its size lies past the way's ends
+            Vector2? Between(Body body)
+            {
+                int larger = -1, smaller = -1;
+                for (int i = 0; i < placed.Count; i++)
+                {
+                    double size = bodies[placed[i]].Size;
+                    if (size >= body.Size) larger = placed[i];
+                    else if (smaller < 0) smaller = placed[i];
+                }
+
+                if (larger < 0 || smaller < 0) return null;
+                float share = (float)((bodies[larger].Size - body.Size) / (bodies[larger].Size - bodies[smaller].Size));
+                Vector2 from = into[larger].Screen, to = into[smaller].Screen, on = Vector2.Lerp(from, to, share);
+                Vector2 aside = new Vector2(-(to - from).y, (to - from).x).normalized, away = default;
+                if (hub.HasValue) away = on - hub.Value;
+                else
+                {
+                    float near = float.MaxValue;
+                    foreach (Vector2 p in line)
+                        if ((on - p).sqrMagnitude < near)
+                        {
+                            near = (on - p).sqrMagnitude;
+                            away = on - p;
+                        }
+                }
+
+                if (Vector2.Dot(aside, away) < 0) aside = -aside;
+                return on + aside * (body.Radius + 0.5f * (bodies[larger].Radius + bodies[smaller].Radius) + 30 * px);
+            }
         }
 
         static bool Cross(Vector2 a, Vector2 b, Vector2 c, Vector2 d)

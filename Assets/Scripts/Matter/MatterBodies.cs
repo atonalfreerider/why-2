@@ -539,6 +539,110 @@ namespace Why.Matter
             return ours;
         }
 
+        /// <summary>
+        /// Where the rocky planets are: the Sun small in the middle, the ways of the four of rock with their worlds, and outside them the
+        /// belt of broken rock that ends it. The ways are evenly spaced so that each can be seen; radius 1 is the belt's outer edge.
+        /// </summary>
+        public static void Rocky(FacetMesh b, float id, int seed)
+        {
+            System.Random rnd = new System.Random(seed);
+            b.Id = id;
+            Ground(b, rnd, 1.14f, 0.95f);
+            float[] size = { 0.050f, 0.075f, 0.080f, 0.062f };
+            for (int k = 0; k < size.Length; k++)
+            {
+                float r = 0.27f + 0.145f * k;
+                Dashes(b, rnd, r, 0.008f, Mathf.RoundToInt(2 * Mathf.PI * r / 0.085f), 1.1f);
+                World(b, r, Next(rnd), 0.021f * Mathf.Pow(0.27f / r, 1.5f), size[k], Color.Lerp(Red, Hot, k == 2 ? 0.9f : 0.45f), 1.5f, seed + k);
+            }
+
+            // the belt: broken rock, the inner of it a little faster
+            for (int i = 0, n = Some(170); i < n; i++)
+            {
+                float r = 0.92f + 0.05f * Bell(rnd), turn = Next(rnd) * 2 * Mathf.PI, s = Next(rnd, 0.040f, 0.075f);
+                FacetMesh.Face face = Look(rnd, Color.Lerp(Red, Hot, Next(rnd, 0.3f, 1f)), Next(rnd, 1.1f, 2.0f));
+                face.Order = r;
+                Splinter(b, rnd, Flat(Mathf.Clamp(r, 0.85f, 1.02f), turn, Bell(rnd) * 0.014f), new Vector2(Bell(rnd), Bell(rnd)), s * 1.2f, s * 0.8f, 0.004f / r, face);
+            }
+
+            // the Sun, too small here to show its own face
+            FacetMesh.Ball(1, out List<Vector3> points, out List<int> triangles);
+            for (int i = 0; i < points.Count; i++) points[i] *= 0.135f;
+            b.Solid(points, triangles, t => FacetMesh.Face.Of(Color.Lerp(Hot, White, FacetMesh.Chance(t, 3)), FacetMesh.Chance(t, seed), 1.7f));
+        }
+
+        /// <summary>One of us, about as tall as the mark is wide: head, body, arms and legs cut from a few facets, before a round of dark
+        /// so that it reads among the blades. Its front looks toward -z.</summary>
+        public static void Person(FacetMesh b, float id, int seed)
+        {
+            System.Random rnd = new System.Random(seed);
+            b.Id = id;
+            const int sides = 28;
+            Vector3 Round(float r, int k, float behind) =>
+                new Vector3(r * Mathf.Cos(k * 2 * Mathf.PI / sides), r * Mathf.Sin(k * 2 * Mathf.PI / sides), behind);
+            for (int k = 0; k < sides; k++)
+            {
+                b.Shard(new Vector3(0, 0, 0.30f), Round(0.95f, k + 1, 0.30f), Round(0.95f, k, 0.30f), Look(rnd, Black, -1, 0.95f), 0);
+                b.Shard(Round(0.95f, k, 0.30f), Round(0.95f, k + 1, 0.30f), Round(1.06f, k, 0.30f), Look(rnd, Black, -1, 0.45f), 0);
+                if (k % 4 != 3) b.Shard(Round(0.99f, k, 0.28f), Round(1.04f, k, 0.28f), Round(1.02f, k + 1, 0.28f), Look(rnd, Red, 1.1f), 0.3f);
+            }
+
+            // a limb or a trunk: a cut prism from one middle to another, as broad and as deep at each end as said
+            void Part(Vector3 from, Vector2 wideFrom, Vector3 to, Vector2 wideTo, int round, Color tone, float light)
+            {
+                Vector3 along = (to - from).normalized, side = Vector3.Cross(along, Vector3.forward).normalized, deep = Vector3.Cross(side, along);
+                List<Vector3> points = new List<Vector3>();
+                List<int> triangles = new List<int>();
+                for (int end = 0; end < 2; end++)
+                {
+                    Vector3 middle = end == 0 ? from : to;
+                    Vector2 wide = end == 0 ? wideFrom : wideTo;
+                    for (int k = 0; k < round; k++)
+                    {
+                        float a = (k + 0.5f) * 2 * Mathf.PI / round;
+                        points.Add(middle + side * (wide.x * Mathf.Cos(a)) + deep * (wide.y * Mathf.Sin(a)));
+                    }
+                }
+
+                points.Add(from);
+                points.Add(to);
+                Vector3 heart = (from + to) / 2;
+                void Cut(int i, int j, int k)
+                {
+                    Vector3 p = points[i], q = points[j], r = points[k];
+                    bool inward = Vector3.Dot(Vector3.Cross(q - p, r - p), (p + q + r) / 3 - heart) < 0;
+                    triangles.Add(i);
+                    triangles.Add(inward ? k : j);
+                    triangles.Add(inward ? j : k);
+                }
+
+                for (int k = 0; k < round; k++)
+                {
+                    int l = (k + 1) % round;
+                    Cut(k, l, round + l);
+                    Cut(k, round + l, round + k);
+                    Cut(2 * round, l, k);
+                    Cut(2 * round + 1, round + k, round + l);
+                }
+
+                float own = Next(rnd);
+                b.Solid(points, triangles, t => FacetMesh.Face.Of(tone, FacetMesh.Chance(t, seed + (int)(own * 97)), light));
+            }
+
+            Color skin = Color.Lerp(Red, Hot, 0.75f), coat = Color.Lerp(Red, Hot, 0.35f);
+            FacetMesh.Ball(1, out List<Vector3> head, out List<int> faces);
+            for (int i = 0; i < head.Count; i++) head[i] = Vector3.Scale(head[i], new Vector3(0.150f, 0.172f, 0.150f)) + new Vector3(0, 0.62f, 0);
+            b.Solid(head, faces, t => FacetMesh.Face.Of(Color.Lerp(skin, White, 0.35f * FacetMesh.Chance(t, 3)), FacetMesh.Chance(t, seed), 1.6f));
+            Part(new Vector3(0, 0.42f, 0), new Vector2(0.245f, 0.125f), new Vector3(0, -0.04f, 0), new Vector2(0.150f, 0.105f), 8, coat, 1.45f);
+            Part(new Vector3(0, -0.03f, 0), new Vector2(0.155f, 0.110f), new Vector3(0, -0.17f, 0), new Vector2(0.175f, 0.105f), 8, coat, 1.15f);
+            foreach (int s in new[] { -1, 1 })
+            {
+                Part(new Vector3(s * 0.095f, -0.14f, 0), new Vector2(0.088f, 0.085f), new Vector3(s * 0.130f, -0.80f, 0), new Vector2(0.048f, 0.050f), 6, coat, 1.3f);
+                Part(new Vector3(s * 0.265f, 0.37f, 0), new Vector2(0.072f, 0.068f), new Vector3(s * 0.385f, -0.10f, 0), new Vector2(0.040f, 0.040f), 6, skin, 1.35f);
+                Part(new Vector3(s * 0.130f, -0.80f, 0), new Vector2(0.050f, 0.050f), new Vector3(s * 0.185f, -0.83f, -0.05f), new Vector2(0.040f, 0.030f), 4, skin, 1.1f);
+            }
+        }
+
         // ------------------------------------------------------------------ the sizes that had no body
 
         /// <summary>A round band of thin facets with gaps between them.</summary>

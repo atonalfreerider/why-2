@@ -34,8 +34,8 @@ namespace Why.Matter
         /// <summary>The wedge the light is on: it goes over from the last stop's blades to this one's.</summary>
         public static float At { get; private set; }
 
-        /// <summary>How many times wider, in words, at a stop; else null.</summary>
-        public static string Count { get; private set; }
+        /// <summary>The camera is at a stop.</summary>
+        public static bool Here => Rank >= 0;
 
         /// <summary>Seconds since the camera arrived at the stop; less than 0 on the way to it.</summary>
         public static float Since { get; private set; } = -1;
@@ -43,7 +43,7 @@ namespace Why.Matter
         /// <summary>The camera flies fast: no names.</summary>
         public static bool Fast { get; private set; }
 
-        /// <summary>The names that stand at a stop: those of the two bodies, the count and the tens of the ribs.</summary>
+        /// <summary>The names that stand at a stop: those of the two bodies and the tens of the ribs.</summary>
         static readonly HashSet<LabelSpec> kept = new HashSet<LabelSpec>(), wanted = new HashSet<LabelSpec>();
 
         static CameraPose goal;
@@ -56,7 +56,6 @@ namespace Why.Matter
         {
             Rank = -1;
             Shown = At = 0;
-            Count = null;
             Since = -1;
             Fast = flying = fast = false;
             view = null;
@@ -78,8 +77,8 @@ namespace Why.Matter
             if (spec != null) wanted.Add(spec);
         }
 
-        /// <summary>Once a frame: the wedge the camera is at (-1: none) and its words.</summary>
-        public static void Tick(GraphContext ctx, CameraRig rig, int rank, string words)
+        /// <summary>Once a frame: the wedge the camera is at (-1: none).</summary>
+        public static void Tick(GraphContext ctx, CameraRig rig, int rank)
         {
             float dt = GraphTime.Delta;
             bool changed = Fly(rig);
@@ -91,7 +90,6 @@ namespace Why.Matter
                 changed = true;
             }
 
-            Count = Rank >= 0 ? words : null;
             if (Rank >= 0)
             {
                 At = Mathf.MoveTowards(At, Rank, dt * Mathf.Max(Passes, Passes * Mathf.Abs(Rank - At)));

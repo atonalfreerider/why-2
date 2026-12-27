@@ -27,11 +27,13 @@ namespace Why.Matter
             Stars,
             Nebula,
             Planets,
+            Rocky,
             Sun,
             Earth,
             YoungEarth,
             Country,
             Village,
+            You,
 
             /// <summary>Just formed, still on our own line: where Theia strikes it.</summary>
             FirstEarth,
@@ -61,7 +63,8 @@ namespace Why.Matter
             }
         }
 
-        // one body for every size of space a view shows: together they are the way down the sizes
+        // one body for every blade a view shows: together they are the way down the sizes. The Solar System, the Earth and the Moon
+        // lie between two blades and stand there, beside that way
         static readonly Spot[] Spots =
         {
             new Spot("overview", Look.Sky, 34, 40),
@@ -69,11 +72,13 @@ namespace Why.Matter
             new Spot("overview", Look.Galaxy, 42, 32, 20),
             new Spot("overview", Look.Stars, 32, 28),
             new Spot("overview", Look.Nebula, 30, 32, -6),
-            new Spot("overview", Look.Planets, 34, 33),
+            new Spot("overview", Look.Planets, 26, 33),
+            new Spot("overview", Look.Rocky, 30, 33),
             new Spot("overview", Look.Sun, 28, 20),
-            new Spot("overview", Look.Earth, 24, 22, 16),
+            new Spot("overview", Look.Earth, 22, 22, 16),
             new Spot("overview", Look.Country, 28, 46),
             new Spot("overview", Look.Village, 26, 38),
+            new Spot("overview", Look.You, 27, 10),
             new Spot("overview", Look.Moon, 6, 14),
 
             new Spot("cosmos", Look.Sky, 80, 42),
@@ -81,23 +86,27 @@ namespace Why.Matter
             new Spot("cosmos", Look.Galaxy, 84, 32, 12),
             new Spot("cosmos", Look.Stars, 66, 28),
             new Spot("cosmos", Look.Nebula, 66, 32, -6),
-            new Spot("cosmos", Look.Planets, 64, 33),
+            new Spot("cosmos", Look.Planets, 40, 33),
+            new Spot("cosmos", Look.Rocky, 56, 33),
             new Spot("cosmos", Look.Sun, 40, 20),
             new Spot("cosmos", Look.YoungEarth, 32, 22, 16),
 
             new Spot("stars", Look.Galaxy, 120, 30, 20),
             new Spot("stars", Look.Stars, 112, 28),
             new Spot("stars", Look.Nebula, 100, 32, -6),
-            new Spot("stars", Look.Planets, 128, 33),
+            new Spot("stars", Look.Planets, 74, 33),
+            new Spot("stars", Look.Rocky, 100, 33),
             new Spot("stars", Look.Sun, 70, 20),
             new Spot("stars", Look.YoungEarth, 40, 22, 16),
             new Spot("stars", Look.Moon, 11, 14),
 
-            new Spot("earth", Look.Planets, 94, 33),
+            new Spot("earth", Look.Planets, 52, 33),
+            new Spot("earth", Look.Rocky, 84, 33),
             new Spot("earth", Look.Sun, 90, 20),
             new Spot("earth", Look.YoungEarth, 86, 22, 16),
             new Spot("earth", Look.Country, 80, 46),
             new Spot("earth", Look.Village, 66, 38),
+            new Spot("earth", Look.You, 44, 8),
             new Spot("earth", Look.FirstEarth, 20, 22, 16, 4.508e9),
             new Spot("earth", Look.Moon, 30, 12),
         };
@@ -129,11 +138,11 @@ namespace Why.Matter
             return stands;
         }
 
-        /// <summary>The body a look falls on first, if any: how large it is (log10 of its diameter in metres), and where to come to it: its place and its radius
+        /// <summary>The body a look falls on first, if any: what it is and how large, and where to come to it: its place and its radius
         /// (world units), the Earth's for the Moon, which does not wait.</summary>
-        public static bool Under(Ray look, out double size, out Vector3 at, out float radius)
+        public static bool Under(Ray look, out SpaceShell thing, out Vector3 at, out float radius)
         {
-            size = 0;
+            thing = null;
             at = default;
             radius = 0;
             if (current == null) return false;
@@ -149,7 +158,7 @@ namespace Why.Matter
                 float far = Vector3.Dot(middle - look.origin, across) / lean;
                 if (far <= 0 || far >= nearest || (look.GetPoint(far) - middle).sqrMagnitude > body.Drawn * body.Drawn) continue;
                 nearest = far;
-                size = body.Look == Look.Moon ? SpaceShells.Moon.Size : body.Shell.Size;
+                thing = body.Shell;
                 Body seat = body.Look == Look.Moon && current.earth != null ? current.earth : body;
                 at = seat.Place.position;
                 radius = seat.Drawn;
@@ -192,11 +201,11 @@ namespace Why.Matter
         public static bool HasBody(string view, string blade)
         {
             foreach (Spot spot in Spots)
-                if (spot.View == view && spot.Look != Look.Moon && spot.Look != Look.FirstEarth && BladeOf(spot.Look) == blade) return true;
+                if (spot.View == view && BladeOf(spot.Look) == blade) return true;
             return false;
         }
 
-        /// <summary>The blade each body is as large as (the Moon rides with the Earth).</summary>
+        /// <summary>The blade each body stands on, or null where it lies between two.</summary>
         static string BladeOf(Look look) => look switch
         {
             Look.Sky => "everything",
@@ -204,38 +213,58 @@ namespace Why.Matter
             Look.Galaxy => "milky_way",
             Look.Stars => "stars",
             Look.Nebula => "cloud",
-            Look.Planets => "solar_system",
+            Look.Rocky => "rocky",
             Look.Sun => "sun",
             Look.Country => "country",
             Look.Village => "village",
+            Look.You => "you",
+            _ => null
+        };
+
+        /// <summary>The thing of those between the blades that a body is, where it is not on a blade.</summary>
+        static string BetweenOf(Look look) => look switch
+        {
+            Look.Planets => "solar_system",
+            Look.Moon => "moon",
             _ => "earth"
+        };
+
+        /// <summary>How wide a body truly is (log10 of the metres): as the data has it, where it has none as said here. It stands on the
+        /// shell of this size, on its blade or close to it.</summary>
+        static double SizeOf(Look look, SpaceShell shell, MatterBand band) => look switch
+        {
+            Look.Moon => SpaceShells.Moon.Size,
+            Look.Stars => 17.976, // a hundred light-years
+            Look.You => SpaceLaw.PersonSize,
+            _ => band != null ? band.Size : shell.Size
         };
 
         /// <summary>The item of the red layer a body is, or null where the data has none.</summary>
         static string ItemOf(Look look) => look switch
         {
             Look.Sky => "universe",
-            Look.Web => "laniakea",
+            Look.Web => "virgo_supercluster",
             Look.Galaxy => "milky_way",
             Look.Nebula => "solar_nebula",
             Look.Planets => "other_planets",
             Look.Sun => "sun",
             Look.Moon => "moon",
-            Look.Stars or Look.Country or Look.Village => null,
+            Look.Stars or Look.Rocky or Look.Country or Look.Village or Look.You => null,
             _ => "earth"
         };
 
         /// <summary>A thing drawn in one plane, to be looked down on: the others are balls.</summary>
-        static bool Flat(Look look) => look is not (Look.Sun or Look.Earth or Look.YoungEarth or Look.FirstEarth or Look.Moon);
+        static bool Flat(Look look) => look is not (Look.Sun or Look.Earth or Look.YoungEarth or Look.FirstEarth or Look.Moon or Look.You);
 
         /// <summary>How far out its rim lies, in its own radius.</summary>
         static float Edge(Look look) => look switch
         {
             Look.Sky or Look.Web => 1.09f,
-            Look.Galaxy or Look.Stars or Look.Nebula or Look.Planets => 1.04f,
+            Look.Galaxy or Look.Stars or Look.Nebula or Look.Planets or Look.Rocky => 1.04f,
             Look.Country => 1.09f,
             Look.Village => 1.08f,
             Look.Sun => 1.12f,
+            Look.You => 1.07f,
             _ => 1.03f
         };
 
@@ -275,8 +304,10 @@ namespace Why.Matter
         {
             public Look Look;
 
-            /// <summary>The size of space it is as large as, and the band of matter it is (null where the data has none).</summary>
+            /// <summary>What it is called and, on a blade, which; how wide it truly is; and the band of matter it is (null where the data
+            /// has none). <see cref="Rank"/> is its blade's place from the smallest, -1 where it lies between two.</summary>
             public SpaceShell Shell;
+            public double Size;
             public MatterBand Band;
             public int Rank, Id;
             public FacetMesh Facets, Finer;
@@ -325,7 +356,6 @@ namespace Why.Matter
         readonly SpaceWedges wedges = new SpaceWedges();
         readonly SpaceWedges.End[] ends = new SpaceWedges.End[ExpansionGridLayer.Most];
         readonly float[] carried = new float[ExpansionGridLayer.Most];
-        Func<Vector2, float> glare;
 
         /// <summary>Where along their blades the bodies of a view stand, by look, for a screen (NaN: its blade is not in the picture).</summary>
         readonly Dictionary<(string, int, int), float[]> chains = new Dictionary<(string, int, int), float[]>();
@@ -353,16 +383,21 @@ namespace Why.Matter
             if (layout.IsEmpty) return;
 
             int facets = 0;
-            List<SpaceShell> blades = SpaceShells.All(layout);
+            List<SpaceShell> blades = SpaceShells.All(layout), between = SpaceShells.Between(layout);
+            between.Add(SpaceShells.Moon);
             wedges.Prepare(ctx, SpaceShells.Gaps(blades));
             foreach (Look look in (Look[])Enum.GetValues(typeof(Look)))
             {
                 string item = ItemOf(look), blade = BladeOf(look);
-                int rank = blades.FindIndex(x => x.Key == blade);
-                if (rank < 0) continue;
-                SpaceShell shell = blades[rank];
+                int rank = blade == null ? -1 : blades.FindIndex(x => x.Key == blade);
+                SpaceShell shell = rank >= 0 ? blades[rank] : between.Find(x => x.Key == BetweenOf(look));
+                if (shell == null) continue;
                 MatterBand band = item != null ? layout.Find(item) : null;
-                Body body = new Body { Look = look, Shell = shell, Rank = rank, Band = look == Look.Moon ? layout.Find("earth") : band, Facets = new FacetMesh() };
+                Body body = new Body
+                {
+                    Look = look, Shell = shell, Size = SizeOf(look, shell, band), Rank = rank, Band = look == Look.Moon ? layout.Find("earth") : band,
+                    Facets = new FacetMesh()
+                };
                 body.Id = band != null ? band.Id : shell.Id;
                 float id = body.Id;
                 switch (look)
@@ -373,6 +408,7 @@ namespace Why.Matter
                     case Look.Stars: MatterBodies.Stars(body.Facets, id, 15); break;
                     case Look.Nebula: MatterBodies.Nebula(body.Facets, id, 5); break;
                     case Look.Planets: MatterBodies.Planets(body.Facets, id, 12); break;
+                    case Look.Rocky: MatterBodies.Rocky(body.Facets, id, 21); break;
                     case Look.Sun:
                         MatterBodies.Sun(body.Facets, id, 3, 2);
                         MatterBodies.Sun(body.Finer = new FacetMesh(), id, 3, 3);
@@ -390,18 +426,18 @@ namespace Why.Matter
                         body.Home = MatterBodies.CountryHome;
                         break;
                     case Look.Village: MatterBodies.Village(body.Facets, id, 3); break;
+                    case Look.You: MatterBodies.Person(body.Facets, id, 9); break;
                     default: MatterBodies.World(body.Facets, id, WorldFace.Moon, 4, 2); break;
                 }
 
                 foreach (Spot spot in Spots)
                 {
                     if (spot.Look != look || look == Look.FirstEarth || spot.Px < NamelessPx) continue;
-                    string name = look == Look.Moon ? "The Moon" : look is Look.Earth or Look.YoungEarth ? "Earth" : shell.Name;
-                    double size = look == Look.Moon ? SpaceShells.Moon.Size : shell.Size;
                     LabelSpec label = new LabelSpec
                     {
-                        Text = look == Look.Moon ? name : SpaceNames.Lines(name, SpaceLod.Length(size)), Fixed = true, Priority = 60, SizePx = NamePx, Color = ViewNames.Bright,
-                        AnchorKey = band != null ? KeyOf(body) : null, Ids = IdRange.Single(body.Id), Hidden = true
+                        Text = look == Look.Moon ? shell.Name : SpaceNames.Lines(shell.Name, shell.Width), Fixed = true, Priority = 60, SizePx = NamePx, Color = ViewNames.Bright,
+                        AnchorKey = band != null ? KeyOf(body) : null, Ids = IdRange.Single(body.Id), Hidden = true, Tier = GlanceTier.Sizes,
+                        Glance = (byte)(look == Look.Sky ? 4 : look == Look.Galaxy ? 5 : look == Look.Sun ? 6 : look == Look.Village ? 7 : 0)
                     };
                     names.Watch(ctx, label);
                     body.Names[spot.View] = label;
@@ -457,8 +493,6 @@ namespace Why.Matter
             for (int i = 0; i < ends.Length; i++) ends[i] = new SpaceWedges.End();
             MoteMaterials.SetTips(tips, 0);
             Frontier.FrontierShots.Setting("wedge", Frame);
-            GraphRoot root = GraphRoot.Instance;
-            glare = at => ExpansionGridLayer.Current != null && root.Rig != null ? ExpansionGridLayer.Current.Glare(root.Rig.Cam, at) : 0;
             current = this;
             SpaceStop.Reset();
         }
@@ -469,7 +503,7 @@ namespace Why.Matter
         /// </summary>
         void Frame(string blade)
         {
-            Body small = bodies.Find(b => b.Shell.Key == blade && b.Now.HasValue);
+            Body small = bodies.Find(b => b.Rank >= 0 && b.Shell.Key == blade && b.Now.HasValue);
             Body large = small == null ? null : bodies.Find(b => b.Rank == small.Rank + 1 && b.Now.HasValue);
             CameraRig rig = GraphRoot.Instance.Rig;
             if (large == null || rig == null)
@@ -518,7 +552,7 @@ namespace Why.Matter
         {
             if (stop < 0) return;
             foreach (Body body in bodies)
-                if (body.Now.HasValue && body.Name != null && (body.Rank == stop || body.Rank == stop + 1) && body.Look is not (Look.Moon or Look.FirstEarth))
+                if (body.Now.HasValue && body.Name != null && (body.Rank == stop || body.Rank == stop + 1))
                     SpaceStop.Keep(body.Name);
             wedges.Keep(stop);
         }
@@ -532,7 +566,7 @@ namespace Why.Matter
             bool flat = Flat(body.Look);
             m.SetFloat(LiftId, Lift);
             // a ball of many small facets shows their edges hardly at all, or it becomes a net
-            if (!flat) m.SetVector("_Edge", new Vector4(1.15f, 0.022f, 0.55f, 0.07f));
+            if (!flat && body.Look != Look.You) m.SetVector("_Edge", new Vector4(1.15f, 0.022f, 0.55f, 0.07f));
             m.SetFloat(SpinId, body.Look switch
             {
                 Look.Earth or Look.YoungEarth or Look.FirstEarth => EarthSpin,
@@ -582,10 +616,11 @@ namespace Why.Matter
             body.Place.localScale = Vector3.one * body.Drawn;
         }
 
-        /// <summary>Far to near; the Moon passes behind the Earth and before it.</summary>
-        static int Queue(Look look, bool front) => GraphMaterials.QueueMatter + 3 + (look switch
+        /// <summary>Far to near; the Moon passes behind the Earth and before it. One of us stands where the river of people begins, and
+        /// is drawn over it: the smallest of all, and the one that is looked for.</summary>
+        static int Queue(Look look, bool front) => look == Look.You ? GraphMaterials.QueueHumans + 60 : GraphMaterials.QueueMatter + 3 + (look switch
         {
-            Look.Sky or Look.Web or Look.Galaxy or Look.Stars or Look.Nebula or Look.Planets or Look.Country or Look.Village => 0,
+            Look.Sky or Look.Web or Look.Galaxy or Look.Stars or Look.Nebula or Look.Planets or Look.Rocky or Look.Country or Look.Village => 0,
             Look.Sun => 1,
             Look.Moon => front ? 4 : 2,
             _ => 3
@@ -651,7 +686,7 @@ namespace Why.Matter
                     if (float.IsNaN(u)) break;
                     body.Now = spot;
                     body.ToU = u;
-                    Vector3 at = GraphWarp.ToWorld(u, GraphStyle.MatterY, SpaceLaw.Ahead.Rho(u, body.Shell.Size), warp);
+                    Vector3 at = GraphWarp.ToWorld(u, GraphStyle.MatterY, SpaceLaw.Ahead.Rho(u, body.Size), warp);
                     float depth = pose.Distance + Vector3.Dot(at - pose.Target, ahead);
                     body.ToRadius = spot.Px * Standing.Narrow * depth * 2 * Mathf.Tan(CameraRig.FieldOfView * 0.5f * Mathf.Deg2Rad) / 1080f;
                     body.Seen = SpaceChain.Project(at, pose, wide, high);
@@ -676,7 +711,6 @@ namespace Why.Matter
 
             if (moon?.Now != null && earth != null) moon.ToRadius = earth.ToRadius * moon.Now.Value.Px / earth.Now.Value.Px;
             Sides(wide, high, SpaceChain.Line(SpaceLaw.Ahead, warp, pose, wide, high));
-            wedges.Words(view, ScreenLayout.IsPortrait);
         }
 
         /// <summary>Where the bodies of a view stand along their blades: found once for each view and screen.</summary>
@@ -701,7 +735,12 @@ namespace Why.Matter
                     if (spot.View != view || spot.Look != body.Look || spot.Ya > 0 || body.Look == Look.Moon) continue;
                     // the Moon rides round its Earth and wants the room too
                     float room = body.Look is Look.Earth or Look.YoungEarth ? 1.45f : Edge(body.Look);
-                    line.Add(new SpaceChain.Body { Size = body.Shell.Size, Radius = spot.Px * scale * room, Clear = high > wide || body.Look == Look.Village });
+                    line.Add(new SpaceChain.Body
+                    {
+                        // a person is as near to our line as a size can be: it may lie over the line, where it is drawn on top
+                        Size = body.Size, Radius = spot.Px * scale * room, Clear = body.Look != Look.You && (high > wide || body.Look == Look.Village),
+                        Aside = body.Rank < 0
+                    });
                     looks.Add(body.Look);
                 }
 
@@ -735,7 +774,7 @@ namespace Why.Matter
                         if (other == body || !other.Now.HasValue || other.Look is Look.Moon or Look.FirstEarth) continue;
                         float room = other.SeenPx + 0.05f * high, apart = ((Vector2)other.Seen - at).magnitude;
                         if (apart < room) cost += 3 * (1 - apart / room);
-                        if (Mathf.Abs(other.Rank - body.Rank) <= 1) cost += 2 * Mathf.Max(0, Vector2.Dot(way, ((Vector2)other.Seen - (Vector2)body.Seen).normalized));
+                        if (other.Rank >= 0 && body.Rank >= 0 && Mathf.Abs(other.Rank - body.Rank) <= 1) cost += 2 * Mathf.Max(0, Vector2.Dot(way, ((Vector2)other.Seen - (Vector2)body.Seen).normalized));
                     }
 
                     foreach (Vector2 p in line)
@@ -758,12 +797,12 @@ namespace Why.Matter
 
         /// <summary>The arc at which the thing came to be: where the data has no date, where the size of its blade leaves our line.</summary>
         static float Born(Body body) => body.Band != null ? DeepTime.Arc(body.Band.Item.StartYa)
-            : (float)SpaceLaw.Now.ArcAt(Math.Max(SpaceLaw.Now.Born(body.Shell.Size), SpaceLaw.Now.TableFrom));
+            : (float)SpaceLaw.Now.ArcAt(Math.Max(SpaceLaw.Now.Born(body.Size), SpaceLaw.Now.TableFrom));
 
         /// <summary>While the graph grows (Genesis) a body comes to be as the edge passes its time, there where its shell is by then, and rides out on it to its place.</summary>
         static void Ride(Body body, float front, float width)
         {
-            double size = body.Shell.Size;
+            double size = body.Size;
             float from = Born(body), to = body.ToU, born = SpaceLaw.Now.Rho(from, size);
             float since = front + Kindles * width - Comes(from, size), edge = front - RidesBehind;
             body.Alpha = 0;
@@ -877,7 +916,7 @@ namespace Why.Matter
                 }
 
                 if (body.Look == Look.Moon) continue;
-                body.Rho = SpaceLaw.Now.Rho(body.U, body.Shell.Size);
+                body.Rho = SpaceLaw.Now.Rho(body.U, body.Size);
                 Vector3 at = GraphWarp.ToWorld(body.U, GraphStyle.MatterY, body.Rho);
                 body.Drawn = body.Radius;
                 if (here) body.Turn = Quaternion.Slerp(body.Turn, Standing.Facing(at - eye, head, body.Now.Value.Above, body.Now.Value.Roll), lights || travels ? 1 : k);
@@ -924,10 +963,10 @@ namespace Why.Matter
 
             MoteMaterials.SetTips(tips, count);
             Ends(rig, leaving);
-            wedges.Tick(ctx, rig, ends, glare);
+            wedges.Tick(ctx, rig, ends);
             int stop = Stop(rig);
             Keep(stop);
-            SpaceStop.Tick(ctx, rig, stop, wedges.WordsOf(stop));
+            SpaceStop.Tick(ctx, rig, stop);
             Names(ctx, rig, moved);
             names.Tick(ctx, rig);
         }
@@ -946,17 +985,18 @@ namespace Why.Matter
             foreach (Body body in bodies)
             {
                 if (body.Alpha <= 0 || body.Rank >= ends.Length) continue;
-                carried[body.Rank] = Mathf.Max(carried[body.Rank], body.Alpha);
-                if (body.Look is Look.Moon or Look.FirstEarth)
+                if (body.Rank < 0)
                 {
-                    // they end no wedge, but no word lies on them
+                    // what lies between two blades ends no wedge, but no word lies on it
                     wedges.Covers(body.Place.position, body.Drawn * Edge(body.Look));
                     continue;
                 }
 
+                carried[body.Rank] = Mathf.Max(carried[body.Rank], body.Alpha);
+
                 SpaceWedges.End end = ends[body.Rank];
-                // of the Earths only one is there at a time; one that goes does not push away one that stands. The bodies of the view one
-                // is leaving keep their wedges while they go out
+                // a body that goes does not push away one that stands. The bodies of the view one is leaving keep their wedges while they go
+                // out
                 bool stands = leaving || body.Now.HasValue;
                 if (end.Here && !stands) continue;
                 if (!end.Here && end.Alpha > body.Alpha && !stands) continue;
@@ -964,7 +1004,7 @@ namespace Why.Matter
                 end.Alpha = body.Alpha;
                 end.Rank = body.Rank;
                 end.U = body.U;
-                end.Size = body.Shell.Size;
+                end.Size = body.Size;
                 end.Centre = body.Place.position;
                 // the stars stand up out of their plane: a ball as high as they reach
                 if (body.Look == Look.Stars) wedges.Covers(end.Centre, 1.0f * body.Drawn);
@@ -1032,6 +1072,14 @@ namespace Why.Matter
                     3 => new Vector2(0, high + 28),
                     _ => new Vector2(0, -high - 22)
                 }, body == moon ? 0 : 1.5f);
+                // a name of the first picture must stand: where its place is cut by the edge or taken, it slides to a side, or goes over
+                if (body.Name.Glance > 0 && side is 0 or 3)
+                {
+                    Vector2[] others = body.Name.Fallbacks ??= new Vector2[3];
+                    others[0] = new Vector2(0.5f * body.Name.Width, -high - 22);
+                    others[1] = new Vector2(-0.5f * body.Name.Width, -high - 22);
+                    others[2] = new Vector2(0, high + 28);
+                }
             }
 
             if (moved) names.Moved(ctx);

@@ -16,7 +16,7 @@ namespace Why.Matter
         /// <summary>The blades a view names at their tips where no body of theirs stands in it.</summary>
         static readonly (string view, string[] blades)[] Told =
         {
-            ("overview", new[] { "you" }),
+            ("overview", Array.Empty<string>()),
             ("cosmos", Array.Empty<string>()),
             ("stars", Array.Empty<string>()),
             ("earth", Array.Empty<string>())
@@ -25,7 +25,7 @@ namespace Why.Matter
         /// <summary>A name with how wide the thing is under it.</summary>
         public static string Lines(string name, string width) => name + "\n<size=78%><color=#C4A49E>" + width + "</color></size>";
 
-        const string HowToRead = "Each blade is a size of space.\nThe small bright spot on one is the whole of the next.";
+        public const string HowToRead = "Each blade is a thousand times wider than the next.\nThe small bright spot on one is the whole of the next.";
 
         /// <summary>Where that line ends (wide) or begins (upright): beside the greatest blade at a time, in pixels at 1080p.</summary>
         static readonly (bool tall, double ya, bool left, Vector2 off)[] Readings = { (false, 8.9e9, true, new Vector2(-96, 80)), (true, 8.8e9, true, new Vector2(14, 206)) };
@@ -73,7 +73,8 @@ namespace Why.Matter
                             Label = new LabelSpec
                             {
                                 Text = Lines(shell.Name, shell.Width), Data = new Vector3(0, GraphStyle.MatterY, 0), Priority = 58,
-                                SizePx = NamePx, Color = ViewNames.Bright, Align = TextAlignmentOptions.Center, Ids = IdRange.Single(shell.Id), Hidden = true
+                                SizePx = NamePx, Color = ViewNames.Bright, Align = TextAlignmentOptions.Center, Ids = IdRange.Single(shell.Id), Hidden = true,
+                                Tier = GlanceTier.Sizes
                             }
                         };
                         names.Watch(ctx, entry.Label);

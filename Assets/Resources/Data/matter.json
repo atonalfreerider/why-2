@@ -86,8 +86,8 @@
       "parent": "milky_way",
       "inPath": true,
       "blurb": "A slowly spinning cloud of gas and dust that collapsed under its own gravity. Most of it fell inward to make the Sun; the rest flattened into a disk where the planets grew.",
-      "source": "Wikipedia: Formation and evolution of the Solar System. About one solar mass plus a disk of ~0.01-0.1 solar masses; consumed or dispersed within a few million years.",
-      "sizeM": 300000000000000.0,
+      "source": "Wikipedia: Formation and evolution of the Solar System. About one solar mass plus a disk of ~0.01-0.1 solar masses; consumed or dispersed within a few million years. Size: the dense cores such clouds fell together from are 0.01 to 0.1 parsec (2,000 to 20,000 AU) across; taken here: a tenth of a light-year.",
+      "sizeM": 950000000000000.0,
       "bound": true,
       "icon": "nebula"
     },
@@ -176,7 +176,7 @@
       "parent": "laniakea",
       "inPath": true,
       "blurb": "The Local Supercluster: the Virgo Cluster and the groups around it, about 110 million light-years across. Our Local Group sits near its edge, falling slowly toward Virgo.",
-      "source": "Wikipedia: Virgo Supercluster (~1.5e15 solar masses total; baryonic share ~15%)",
+      "source": "Wikipedia: Virgo Supercluster (diameter 33 megaparsecs, 110 million light-years; ~1.5e15 solar masses total; baryonic share ~15%)",
       "sizeM": 1.04e24,
       "bound": false,
       "icon": "supercluster"

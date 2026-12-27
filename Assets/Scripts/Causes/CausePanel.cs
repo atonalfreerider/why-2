@@ -104,6 +104,7 @@ namespace Why.Causes
             captionRoom = UiFactory.Rect(canvas.transform, "Light's room");
             captionRoom.gameObject.SetActive(false);
             LabelSystem.KeepClear(captionRoom);
+            SmokeChecks.Register("first glance", FirstGlance.Check);
 
             start = HudKit.FramedPanel(canvas.transform, "Start", 0.94f);
             startRim = start.GetComponent<Image>();
@@ -586,16 +587,17 @@ namespace Why.Causes
                 caption.sizeDelta = HudKit.Measure(captionText, captionText.text) + (OnClock(p) ? new Vector2(6, 4) : new Vector2(14, 6));
             }
 
-            captionFade.Show(show);
-            captionFade.Tick(dt);
-
             // under the pointer the labels around make room for it; for the light that passes they stay where they are, but on an
             // upright screen, where a name is as wide as the clock's face, no date ever stands in the row across its middle
             Vector2 middle = (Vector2)root.Rig.Cam.WorldToScreenPoint(Vector3.zero) / UiFactory.CanvasScale;
             bool face = middle.y > MiddleFoot, asked = show && captionDated;
-            bool row = !asked && face && ScreenLayout.IsPortrait && here && !Open && GraphWarp.Current.Unroll < 0.02f && !root.Rig.Flying;
+            // (in "Everything" at rest the note finds itself a free place instead: none is held for it)
+            bool row = !asked && face && !FirstGlance.Held && ScreenLayout.IsPortrait && here && !Open && GraphWarp.Current.Unroll < 0.02f && !root.Rig.Flying;
             if (captionRoom.gameObject.activeSelf != (asked || row)) captionRoom.gameObject.SetActive(asked || row);
             if (row) captionRoom.Place(Vector2.zero, new Vector2(0.5f, 0.5f), middle, MiddleRow());
+            captionFade.Show(show);
+            captionFade.Tick(dt);
+            FirstGlance.Note = default;
             if (captionFade.Alpha <= 0 || captionOf == null) return;
             caption.anchorMin = caption.anchorMax = Vector2.zero;
             if (OnClock(captionOf) && face)
@@ -619,6 +621,39 @@ namespace Why.Causes
             }
 
             if (asked) captionRoom.Place(Vector2.zero, caption.pivot, caption.anchoredPosition, caption.sizeDelta);
+            else if (FirstGlance.Held) Settle();
+        }
+
+        /// <summary>Where the passing note may stand beside its own place, in its own heights and widths.</summary>
+        static readonly Vector2[] NoteShifts =
+        {
+            Vector2.zero, new Vector2(0, -1.2f), new Vector2(0, 1.2f), new Vector2(-1.1f, 0), new Vector2(1.1f, 0), new Vector2(0, -2.4f),
+            new Vector2(0, 2.4f), new Vector2(-1.1f, -1.2f), new Vector2(1.1f, -1.2f)
+        };
+
+        int noteShift;
+
+        /// <summary>
+        /// In "Everything" the note never lies on a name: it keeps the place it has while that is free, else takes another, and waits
+        /// unseen while there is none.
+        /// </summary>
+        void Settle()
+        {
+            float scale = UiFactory.CanvasScale;
+            Vector2 size = caption.sizeDelta, own = caption.anchoredPosition;
+            for (int k = -1; k < NoteShifts.Length; k++)
+            {
+                int i = k < 0 ? noteShift : k;
+                Vector2 at = own + Vector2.Scale(NoteShifts[i], size);
+                Rect box = new Rect((at - Vector2.Scale(caption.pivot, size)) * scale, size * scale);
+                if (root.Labels.Meets(box) || box.Overlaps(FirstGlance.Kept)) continue;
+                noteShift = i;
+                caption.anchoredPosition = at;
+                if (captionFade.Alpha > 0.5f) FirstGlance.Note = box;
+                return;
+            }
+
+            captionFade.Snap(0);
         }
 
         /// <summary>One line as wide as the widest name the light can reach on the clock.</summary>

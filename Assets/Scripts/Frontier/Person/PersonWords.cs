@@ -100,7 +100,7 @@ namespace Why.Frontier
         static string MoatOf(PersonSelf s, int most)
         {
             string says = s.Work.Moat.says;
-            if (Mathf.Abs(s.Rarer) > 0.25f && PersonState.Net.RareIs.Length > 4) says = Could(s.Rare, "could stand here");
+            if (Mathf.Abs(s.Rarer) > 0.25f && PersonState.Net.RareIs.Length > 4) says = Could(s.Rare, "could do this work");
             // what the rings round their neck are, in the words of the crowns on the Tree; the reason stands before it, not as its end
             string rows = s.MoatIs == "none" ? "" : "\n<alpha=#B0>" + Wrapped("each ring is a year that a rival with enough money would need", most);
             return $"<alpha=#FF>{Moat(s.MoatIs, s.MoatYears)}{Soft}\n{Wrapped(says, most)}{rows}";
@@ -236,7 +236,7 @@ namespace Why.Frontier
         static readonly string[] Lines =
         {
             Say("Money runs through every mind.", "What runs past, and who\nelse could do it, decide\nwhat stays."), Say("What a mind holds, stays.", "The rest runs on and pays everyone else."),
-            Say("Pull the bank, the rings or the night.", "See what stays."), Say("Each step up, ten times the followers.", "Who stops, sinks."),
+            Say("Change what runs past,\nor who else could do it.", "See what stays."), Say("Each step up, ten times the followers.", "Who stops, sinks."),
             Say("Each road is a way their life could go.", "The broader it is, the likelier.")
         };
 
@@ -270,7 +270,7 @@ namespace Why.Frontier
 
         static readonly (string word, Color color, bool loose)[] Key =
         {
-            ("Things", GraphStyle.Matter, false), ("Care", GraphStyle.Life, false), ("Knowledge", GraphStyle.Humans, false), ("Keeps more than 9 in 10 do", FrontierLaw.Capital, false)
+            ("Things", GraphStyle.Matter, false), ("Care", GraphStyle.Life, false), ("Knowledge", GraphStyle.Humans, false), ("Keeps more than 9 in 10 people", FrontierLaw.Capital, false)
         };
 
         static readonly (string word, Color color, bool loose)[] SeenKey = { ("Seen", FrontierLaw.Attention, false), ("Paid for it", GraphStyle.Humans, false) };
@@ -363,7 +363,7 @@ namespace Why.Frontier
 
             child = Add(16, 5, TextAlignmentOptions.Left);
             causes = Add(15, 3, TextAlignmentOptions.Left, () => PersonThreads.Now?.Press());
-            for (int i = 0; i < rootNames.Length; i++) rootNames[i] = Add(14, 3, TextAlignmentOptions.Right);
+            for (int i = 0; i < rootNames.Length; i++) (rootNames[i] = Add(16, 3, TextAlignmentOptions.Right)).Color = Color.white;
             may = Add(16, 7, TextAlignmentOptions.Center, () => FrontierState.Lens = Lens.Future);
             wear = Add(15, 6, TextAlignmentOptions.Left);
             past = Add(18, 8, TextAlignmentOptions.Left);
@@ -553,7 +553,7 @@ namespace Why.Frontier
             }
 
             payerText = s.Work.Person ? Capital(s.River > 0.45f ? s.Work.Many : s.Work.Payer) : null;
-            queueText = net.RareIs.Length > 4 ? Capital(HowMany(net.RareIs[Mathf.Clamp(Mathf.RoundToInt(s.Rare), 0, 4)])) + " could stand here" : null;
+            queueText = net.RareIs.Length > 4 ? Capital(HowMany(net.RareIs[Mathf.Clamp(Mathf.RoundToInt(s.Rare), 0, 4)])) + " could do this work" : null;
             ChainField.Moat m = s.Work.Moat;
             like = PersonState.Beside == null && s.Pulled ? net.Like(s.Rare, s.Flows, s.Work) : null;
             compareText = like != null ? "Now much like " + Lower(like.Title) + Small + "go there" : null;
@@ -844,37 +844,36 @@ namespace Why.Frontier
             source = names ? new Rect(end.x - crownWide, end.y - crownHigh / 2, crownWide, crownHigh) : default;
             Put(past, words && inside, pastText, PersonRoot.Spot(24, tall ? Head + 22 + pastHigh / 2 : 340), Vector2.zero);
             bool kid = s.Does[PersonState.Net.Out("kin-care").Index] && alone && s.Work.Parts == 0;
-            // never on a face: beside the child, toward the Tree; upright, where there is no room beside it, under its chin
+            // never on a face: beside the child, toward the Tree; upright, where there is no room beside it, over its crown, clear of the roots
             Side(child, tall ? TextAlignmentOptions.Center : TextAlignmentOptions.Right);
-            Vector3 beside = cast == null ? default : tall ? PersonRoot.Within(cast.Small + new Vector3(0, -0.58f, 0), 160, 0.5f) : PersonRoot.Within(cast.Small + new Vector3(0.20f, -0.08f, -0.36f), 150, 1);
+            Vector3 beside = cast == null ? default : tall ? PersonRoot.Within(cast.Small + new Vector3(0, 0.56f, 0), 160, 0.5f) : PersonRoot.Within(cast.Small + new Vector3(0.20f, -0.08f, -0.36f), 150, 1);
             // upright their names and those of what made them share the same corner: while one asks for those, these step back
             bool there = words && first && kid && cast != null && cast.Child > 0.5f && !(tall && PersonThreads.Now != null && PersonThreads.Now.Asked > 0.3f);
             Put(child, there, s.You ? YourChild : TheirChild, beside, tall ? Vector2.zero : new Vector2(-4, 0));
             // upright they come in at the left edge: their name stands over them there
-            Put(causes, words && first && s.Work.Person && !owns && !asleep && !aside && !(tall && PersonThreads.Now != null && PersonThreads.Now.Asked > 0.6f), tall ? s.You ? "What made\nyou" : "What made\nthem" : s.You ? CausesMine : Causes, tall ? PersonRoot.Spot(24, PersonRoot.Seen(new Vector3(0, -0.20f, -1.0f)).y + 20) : new Vector3(0, -0.20f, -1.45f), Vector2.zero);
+            Put(causes, words && first && s.Work.Person && !owns && !asleep && !aside && !(tall && PersonThreads.Now != null && PersonThreads.Now.Asked > 0.6f), tall ? s.You ? "What made\nyou" : "What made\nthem" : s.You ? CausesMine : Causes, tall ? PersonRoot.Spot(24, Foot - 16) : new Vector3(0, -0.20f, -1.45f), Vector2.zero);
             PersonThreads roots = PersonThreads.Now;
+            bool rooted = words && roots != null && roots.Asked > 0.6f && roots.Shows > 0.2f && cast != null;
+            float low = rooted ? GraphRoot.Instance.Rig.Cam.pixelHeight / LabelSystem.UiScale + (tall ? Foot : -150) : 0, above = 0;
             for (int i = 0; i < rootNames.Length; i++)
             {
-                bool named = words && roots != null && roots.Asked > 0.6f && roots.Shows > 0.2f && cast != null;
                 Vector3 at = default;
-                if (named)
+                if (rooted)
                 {
-                    float low = GraphRoot.Instance.Rig.Cam.pixelHeight / LabelSystem.UiScale + (tall ? Foot : -110);
-                    // upright the roots run out of the picture: their names stand in a column at its edge, in the roots' order
-                    if (tall) at = PersonRoot.Spot(24, low - 14 - 28 * (rootNames.Length - 1 - i));
-                    else
-                    {
-                        // at the root's end; where that lies under the words of the foot, further up the root
-                        float part = 1;
-                        do at = cast.Two[0].Head + Vector3.Lerp(PersonThreads.Into, roots.End[i], part);
-                        while (PersonRoot.Seen(at).y > low && (part -= 0.05f) > 0.35f);
-                        at = PersonRoot.Within(at, 92, 1);
-                    }
+                    // each name on its own root, toward its end; where that lies off the picture or under the words of the foot, further up
+                    float part = 1;
+                    Vector2 p;
+                    do p = PersonRoot.Seen(at = cast.Two[0].Head + Vector3.Lerp(PersonThreads.Into, roots.End[i], part));
+                    while ((p.y > low - 26 * (rootNames.Length - 1 - i) || p.x < 112) && (part -= 0.05f) > 0.35f);
+                    // one under the other, in the roots' order
+                    float y = Mathf.Max(p.y - 12, above + 26);
+                    above = y;
+                    at = PersonRoot.Spot(Mathf.Max(112, p.x - 6), y);
                 }
 
-                Side(rootNames[i], tall ? TextAlignmentOptions.Left : TextAlignmentOptions.Right);
-                Put(rootNames[i], named, named ? PersonThreads.Cause(i) : null, at, tall ? Vector2.zero : new Vector2(-8, 0));
+                Put(rootNames[i], rooted, rooted ? PersonThreads.Cause(i) : null, at, Vector2.zero);
             }
+
             Side(may, aside ? TextAlignmentOptions.Right : tall ? TextAlignmentOptions.Left : TextAlignmentOptions.Center);
             // where helpers speak, what is counted of the ten years ahead steps back, and so do the small names in the sky
             bool helpers = PersonAgents.Speaks;
@@ -909,7 +908,7 @@ namespace Why.Frontier
             if (tall && waits) waits = line.center.x > 24;
             float says = Broad(queueText ?? "", 15 * larger);
             // over all their heads, with dark between
-            Vector3 overThem = waits && line.width > 0 ? PersonRoot.Spot(Mathf.Clamp(line.center.x, says / 2 + 24, Mathf.Max(says / 2 + 24, PersonRoot.Width - says / 2 - 24)), line.yMin - 30 * larger) : default;
+            Vector3 overThem = waits && line.width > 0 ? PersonRoot.Spot(Mathf.Clamp(line.center.x, says / 2 + 24, Mathf.Max(says / 2 + 24, PersonRoot.Width - says / 2 - 24)), line.yMin - (tall ? 68 : 30) * larger) : default;
             Put(queue, waits && line.width > 0, queueText, overThem, Vector2.zero);
             Side(wear, tall && owns ? TextAlignmentOptions.Left : TextAlignmentOptions.Right);
             Put(wear, wears, wearText, wears ? PersonRoot.Spot(under, top + stayHigh + 14 + wearHigh / 2) : default, Vector2.zero);

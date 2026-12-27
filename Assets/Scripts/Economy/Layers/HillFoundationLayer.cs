@@ -372,7 +372,7 @@ namespace Why.Economy.Layers
                 int rank = Rank(s); bool local = rank == 4, reform = rank == 5; int k = reform ? outside++ : local ? back++ : front++;
                 s.At = new Vector3(x0 + (k + .5f) * Mathf.Min(7f, span / Math.Max(1, list.Count)), HillLandscape.Bedrock + .3f, land.CrestZ + (reform ? 4 : local ? -6 : -1.8f));
                 Color c = reform ? new Color(.92f, .94f, .98f) : new Color(.70f, .74f, .80f);
-                b.AddSegment(s.At, s.At + Vector3.up * 1.4f, c, 2, 0, Id(Part.Seats)); Circle(b, Id(Part.Seats), s.At + Vector3.up * 1.7f, .3f, c, 1.6f, 1);
+                MindDiagram.Head(b, s.At + Vector3.up * .1f, 1.9f, c, 1.6f, Id(Part.Seats), 1);
                 Circle(b, Id(Part.Seats), s.At, .7f, WithAlpha(c, .6f), 1.2f, 1);
                 Label(s.Name + "\n" + s.Office, s.At + Vector3.up * 2.6f, .16f, new Color(.86f, .9f, .95f), rank <= 1 || reform ? 0 : 1);
                 seats.Add(s);

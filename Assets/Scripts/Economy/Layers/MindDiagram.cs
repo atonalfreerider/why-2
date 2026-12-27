@@ -188,18 +188,20 @@ namespace Why.Economy.Layers
 
         /// <summary>
         /// A person in lines: the head from the side (no bodies: Docs/handoff/orders/S21-heads.md), its neck's cut at
-        /// <paramref name="foot"/>, <paramref name="high"/> units to the crown, facing +x, with the mind in it, blue in everyone.
+        /// <paramref name="foot"/>, <paramref name="high"/> units to the crown, facing <paramref name="ahead"/> (+x if none), with the
+        /// mind in it, blue in everyone.
         /// </summary>
-        public static void Head(LineMeshBuilder b, Vector3 foot, float high, Color color, float width, float id, float intensity)
+        public static void Head(LineMeshBuilder b, Vector3 foot, float high, Color color, float width, float id, float intensity, Vector3 faces = default)
         {
+            if (faces == default) faces = Vector3.right;
             HeadShape head = HeadShapes.Get("man");
             const int rows = 24;
             var outline = new Vector3[2 * rows + 3];
             for (int i = 0; i <= rows; i++)
             {
                 head.Reaches(i / (float)rows, out float back, out float ahead);
-                outline[i] = foot + new Vector3(ahead, i / (float)rows) * high;
-                outline[2 * rows + 1 - i] = foot + new Vector3(back, i / (float)rows) * high;
+                outline[i] = foot + (faces * ahead + Vector3.up * (i / (float)rows)) * high;
+                outline[2 * rows + 1 - i] = foot + (faces * back + Vector3.up * (i / (float)rows)) * high;
             }
 
             outline[outline.Length - 1] = outline[0];
@@ -209,7 +211,7 @@ namespace Why.Economy.Layers
             for (int i = 0; i < mind.Length; i++)
             {
                 float a = i * Mathf.PI / 14;
-                mind[i] = foot + new Vector3(at.x + half.x * Mathf.Cos(a), at.y + half.y * Mathf.Sin(a)) * high;
+                mind[i] = foot + (faces * (at.x + half.x * Mathf.Cos(a)) + Vector3.up * (at.y + half.y * Mathf.Sin(a))) * high;
             }
 
             b.AddPolyline(mind, Within, width, 0, id, intensity);

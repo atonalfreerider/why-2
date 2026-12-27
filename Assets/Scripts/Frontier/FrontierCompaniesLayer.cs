@@ -1110,6 +1110,11 @@ namespace Why.Frontier
 
         // ---------------------------------------------------------------- the card
 
+        /// <summary>Its coming years were forecast from its last four quarters: then its card of today says which year its figures are of.</summary>
+        static bool Forecast(Company c) => Laws.LawDesk.Today?.FirmOf(c.id)?.salesNow != null;
+
+        static string SoldIn(Company c) => Forecast(c) ? "Sold in its last full year" : "Sold in a year";
+
         Card Write(Pick pick)
         {
             if (!(pick.Data is Company c)) return null;
@@ -1134,16 +1139,16 @@ namespace Why.Frontier
             {
                 bool kept = c.income.Value >= 0, owns = c.Beside > 0;
                 string about = owns ? "≈" : "";   // how much of its profit is work is judged
-                if (owns && c.Earned <= 0) card.Row("Sold in a year", sold);
-                // where its coming years were forecast from its last four quarters, this says which year it is of
-                else card.Row((kept ? "Left" : "Lost") + (sold == null ? " in a year" : (kept ? " of " : ", with ") + sold + " sold" + (Laws.LawDesk.Today?.FirmOf(c.id)?.salesNow != null ? " in its last full year" : "")), about + FrontierLaw.Money(Math.Abs(c.Earned) * 1e9, 3));
+                if (owns && c.Earned <= 0) card.Row(SoldIn(c), sold);
+                // beside what was forecast, which is before or after tax by the firm, this says that it is what was left after it
+                else card.Row((kept ? "Left" : "Lost") + (Forecast(c) ? " after tax" : "") + (sold == null ? " in a year" : (kept ? " of " : ", with ") + sold + " sold" + (Forecast(c) ? " in its last full year" : "")), about + FrontierLaw.Money(Math.Abs(c.Earned) * 1e9, 3));
                 if (c.Spike > 0) card.Row("Beyond an ordinary 10%", about + FrontierLaw.Money(c.Spike * 1e9, 3), Mathf.Clamp01((float)(c.Spike / c.revenue)), FrontierLaw.Capital);
                 else if (kept && !owns) card.Row("Beyond an ordinary 10%", "nothing");
                 if (owns) card.Row("Gains beside its work", "≈" + FrontierLaw.Money(c.Beside * 1e9, 3));
             }
             else
             {
-                if (sold != null) card.Row("Sold in a year", sold);
+                if (sold != null) card.Row(SoldIn(c), sold);
                 card.Row("Profit", "not published");
             }
 

@@ -50,6 +50,18 @@ namespace Why.Laws
         {
             public float now, low, middle, high;
             public string text = "";
+
+            /// <summary>The same in the few words the Tree has room for.</summary>
+            public string brief = "";
+
+            /// <summary>What stands under the mark of <c>now</c>, and what the range was counted from.</summary>
+            public string post = "", basis = "";
+
+            /// <summary>A state's: now, low, middle and high as they stand at their marks.</summary>
+            public string[] marks = Array.Empty<string>();
+
+            /// <summary>Hardly any firm like it in the past (<see cref="TodayBook.rare"/> says so).</summary>
+            public bool rare;
         }
 
         /// <summary>A range for one date.</summary>
@@ -62,7 +74,9 @@ namespace Why.Laws
         public sealed class Chance
         {
             public float at, chance, reader;
-            public string text = "";
+
+            /// <summary>The sentence of the count, the same with what it was counted from, and the reader's word as a line of its own.</summary>
+            public string text = "", brief = "", says = "";
         }
 
         public sealed class State
@@ -70,8 +84,12 @@ namespace Why.Laws
             public string id = "", name = "", makesText = "";
             public Span people, growth;
 
-            /// <summary>What it makes in a year now and in 2031, billions of dollars.</summary>
-            public float[] makes = Array.Empty<float>();
+            /// <summary>What it makes in a year now and in 2031, billions of dollars; the low and the high end of the latter; the two names.</summary>
+            public float[] makes = Array.Empty<float>(), makesRange = Array.Empty<float>();
+
+            public string[] makesPosts = Array.Empty<string>(), makesMarks = Array.Empty<string>();
+
+            public string makesHead = "";
 
             public Chance voters, war;
         }
@@ -83,8 +101,8 @@ namespace Why.Laws
             public Span keeps;
             public Chance[] ten = Array.Empty<Chance>();
 
-            /// <summary>Hardly any firm like it in the past (<see cref="TodayBook.rare"/> says so).</summary>
-            public bool rare;
+            /// <summary>What the two chances of <c>ten</c> were counted from.</summary>
+            public string tenBasis = "";
         }
 
         public string made = "", title = "", never = "", readerIs = "", rare = "";

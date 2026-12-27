@@ -33,6 +33,25 @@ namespace Why.Laws
 
         protected readonly ComingFacets[] Loose = new ComingFacets[3];
 
+        // ranges that grow out of something that stands: each starts so far beside its place, on what it came from
+        readonly ComingFacets[] columns = new ComingFacets[3];
+        readonly float[] from = new float[3];
+        float grown = 1;
+        string subject;
+
+        /// <summary>Seconds the ranges take to come out.</summary>
+        const float Growing = 0.55f;
+
+        /// <summary>Whose card it is: when that changes its ranges grow anew.</summary>
+        protected abstract string Subject { get; }
+
+        /// <summary>The sheet of the <paramref name="k"/>-th range, which comes from <paramref name="beside"/> (canvas units, across).</summary>
+        protected ComingFacets Column(int k, float beside)
+        {
+            from[k] = beside;
+            return columns[k];
+        }
+
         /// <summary>What it now shows, as one word: it is drawn anew only when this changes.</summary>
         protected abstract string Key { get; }
 
@@ -46,6 +65,7 @@ namespace Why.Laws
                 root = UiFactory.Rect(card, "Coming");
                 Solid = ComingFacets.New(root, "Solid");
                 for (int i = 0; i < Loose.Length; i++) Loose[i] = ComingFacets.New(root, "Loose " + i);
+                for (int i = 0; i < columns.Length; i++) columns[i] = ComingFacets.New(root, "Range " + i);
                 Front = ComingFacets.New(root, "Middles");
                 // what drifts is batched apart from the card
                 root.gameObject.AddComponent<Canvas>();
@@ -60,6 +80,7 @@ namespace Why.Laws
                 drawn = key;
                 Solid.Clear();
                 foreach (ComingFacets f in Loose) f.Clear();
+                foreach (ComingFacets f in columns) f.Clear();
                 Front.Clear();
                 used = 0;
                 height = Draw(width);
@@ -67,11 +88,19 @@ namespace Why.Laws
                 root.sizeDelta = new Vector2(width, height);
             }
 
+            if (subject != Subject)
+            {
+                subject = Subject;
+                grown = 0;
+                Drift();
+            }
+
             return height;
         }
 
         public void Hide()
         {
+            subject = null;
             if (root != null) root.gameObject.SetActive(false);
         }
 
@@ -81,10 +110,20 @@ namespace Why.Laws
             // turned the other way, it has other sides and other buttons
             if (Upright != ScreenLayout.IsPortrait) FrontierCards.AskAgain();
             clock += dt;
+            grown = Mathf.MoveTowards(grown, 1, dt / Growing);
+            Drift();
+        }
+
+        /// <summary>What is loose moves by a hair, and a range that is still coming out stands that much nearer to what it came from.</summary>
+        void Drift()
+        {
+            float left = 1 - Mathf.SmoothStep(0, 1, grown);
             for (int i = 0; i < Loose.Length; i++)
             {
                 float a = 0.9f * clock + 2.1f * i;
-                Loose[i].rectTransform.anchoredPosition = new Vector2(1.4f * Mathf.Sin(a), 0.8f * Mathf.Sin(0.7f * a + i));
+                Vector2 by = new Vector2(1.4f * Mathf.Sin(a), 0.8f * Mathf.Sin(0.7f * a + i));
+                Loose[i].rectTransform.anchoredPosition = by;
+                columns[i].rectTransform.anchoredPosition = new Vector2(from[i] * left + by.x, by.y);
             }
         }
 
@@ -114,13 +153,23 @@ namespace Why.Laws
         }
 
         /// <summary>One short word or number in one line; <paramref name="at"/>: 0 it starts at x, 0.5 it is centred there, 1 it ends there.</summary>
-        protected void Mark(string word, float x, float y, float at, float size, Color color)
+        protected TextMeshProUGUI Mark(string word, float x, float y, float at, float size, Color color)
         {
             TextMeshProUGUI t = Next(size, color, TextAlignmentOptions.TopLeft);
             t.textWrappingMode = TextWrappingModes.NoWrap;
             t.text = word;
             Vector2 box = HudKit.Measure(t, word);
             HudKit.PlaceTopLeft(t.rectTransform, Mathf.Round(Mathf.Clamp(x - at * box.x, 0, Mathf.Max(0, root.sizeDelta.x - box.x))), Mathf.Round(y), box);
+            return t;
+        }
+
+        /// <summary>Moves a word along its line so that it lies wholly left of <paramref name="right"/> or right of <paramref name="left"/>.</summary>
+        protected void Clear(TextMeshProUGUI word, float left, float right)
+        {
+            RectTransform r = word.rectTransform;
+            Vector2 at = r.anchoredPosition;
+            at.x = Mathf.Round(Mathf.Clamp(Mathf.Min(Mathf.Max(at.x, left), right - r.sizeDelta.x), 0, Mathf.Max(0, root.sizeDelta.x - r.sizeDelta.x)));
+            r.anchoredPosition = at;
         }
 
         protected void Room(float width) => root.sizeDelta = new Vector2(width, root.sizeDelta.y);

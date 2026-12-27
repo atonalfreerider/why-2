@@ -97,8 +97,11 @@ namespace Why.UI
         /// <summary>How far the world stands to the left of its place, for what was picked lay under the card (canvas units).</summary>
         float aside;
 
-        /// <summary>No further is the world moved for one land: the others are what it is held against.</summary>
+        /// <summary>No further is the world moved for one land: the others are what it is held against. A wider card may move it as much more.</summary>
         const float MostAside = 190;
+
+        // the width the card was last laid out with
+        float builtWidth;
 
         public FrontierCardPanel(RectTransform parent)
         {
@@ -321,8 +324,23 @@ namespace Why.UI
             y += Put(subtitle, card.Subtitle, y, inner);
             if (says.Length > 0) y += 10;
             y += Put(text, says, y, inner);
-            if (part != card.Part) part?.Hide();
+            if (part != card.Part)
+            {
+                part?.Hide();
+                // another card about the same thing: it may cover what the last left free
+                framed = false;
+            }
+
             part = card.Part;
+            // and one of another width comes in anew, not from one frame to the next
+            if (builtWidth > 0 && width != builtWidth && shown > 0.35f)
+            {
+                shown = 0.35f;
+                fresh = 0;
+                framed = false;
+            }
+
+            builtWidth = width;
             if (part != null) y += 10 + part.Build(inside, Pad, y + 10, inner);
             y += shownRows > 0 ? 14 : 0;
             for (int i = 0; i < rows.Count; i++)
@@ -506,6 +524,7 @@ namespace Why.UI
                 if (panel.gameObject.activeSelf) panel.gameObject.SetActive(false);
                 Untie();
                 tie = 0;
+                builtWidth = 0;
                 if (!open) card = null;
                 if (aside != 0 && FrontierState.Picked == null) Aside(rig, scale, 0);
                 return;
@@ -574,7 +593,16 @@ namespace Why.UI
                 // where it would lie if the world stood in its place
                 Vector2 place = thing + new Vector2(aside, 0);
                 framed = true;
-                Aside(rig, scale, new Rect(at.x - 24, at.y - 14, at.width + 99, at.height + 99).Contains(place) ? Mathf.Min(MostAside, place.x - at.xMin + 40) : 0);
+                float by = new Rect(at.x - 24, at.y - 14, at.width + 99, at.height + 99).Contains(place) ? Mathf.Min(MostAside, place.x - at.xMin + 40) : 0;
+                // a wider card lies on a land long before it lies on the one place of it that was picked: then the land's own right end counts
+                if (card.Part != null && !ReferenceEquals(pick, FrontierPlaces.Called))
+                {
+                    // and some way more, for its shore and its tallest ground reach past the places sampled
+                    float past = East(rig, scale, pick.Zone, at) + aside - (at.xMin - 64);
+                    by = past > 0 ? Mathf.Min(MostAside + Mathf.Max(0, at.width - Width), past) : 0;
+                }
+
+                Aside(rig, scale, by);
             }
             else if (open && !clear && !framed && sincePick > 0.9f && still && p.z < 2.5f * rig.Pose.Distance && !PointerInput.Pressed && seen)
             {
@@ -619,6 +647,31 @@ namespace Why.UI
             c.a = tie;
             ring.color = c;
             ring.rectTransform.Place(Vector2.zero, new Vector2(0.5f, 0.5f), thing, ring.rectTransform.sizeDelta);
+        }
+
+        /// <summary>How far to the right the dry ground of a land reaches on the screen, as high up as the card does (canvas units).</summary>
+        static float East(CameraRig rig, float scale, int zone, Rect card)
+        {
+            FrontierLand land = FrontierRoot.Land;
+            float most = 0, unit = 1 / Mathf.Max(scale, 1e-4f);
+            const int Step = 4;
+            foreach (int k in land.Zones[zone].Tiles)
+            {
+                float half = land.Tiles[k].half, cell = 2 * half / land.Size;
+                int o = k * land.Size * land.Size;
+                for (int j = Step / 2; j < land.Size; j += Step)
+                {
+                    for (int i = Step / 2; i < land.Size; i += Step)
+                    {
+                        if (land.Field[o + j * land.Size + i].y <= 0) continue;
+                        Vector3 p = rig.Cam.WorldToScreenPoint(FrontierRoot.WorldGround(k, (i + 0.5f) * cell - half, (j + 0.5f) * cell - half));
+                        // what is off the screen or under the card's foot is not covered
+                        if (p.z > 0 && p.x < rig.Cam.pixelWidth && p.y * unit > card.yMin) most = Mathf.Max(most, p.x * unit);
+                    }
+                }
+            }
+
+            return most;
         }
 
         /// <summary>Moves the world so far to the left of its place, or back to it, unless the viewer has gone elsewhere since.</summary>

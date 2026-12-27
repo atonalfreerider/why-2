@@ -1,0 +1,129 @@
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using Why.UI;
+
+namespace Why.Laws
+{
+    /// <summary>
+    /// The words of one picture of the old clocks. Each has a place in the picture, in canvas units from its top left, and comes at a moment
+    /// of the picture's clock. They are laid on the screen over the places they name, so they keep their size however near the view is.
+    /// Built when a picture is built; a frame in which nothing moves changes nothing here.
+    /// </summary>
+    sealed class ClockWords
+    {
+        public sealed class Word
+        {
+            public TextMeshProUGUI Text;
+            public Vector2 At, Pivot, Size;
+
+            /// <summary>Stands on the screen where it is said, not over a place of the picture.</summary>
+            public bool Fixed;
+
+            /// <summary>Comes at this second of the picture's clock and goes at that; the least it is seen is Floor.</summary>
+            public float From, Until = 1e9f, Alpha = 1, Floor;
+
+            public int Id = -1;
+            public float Shown = -1;
+        }
+
+        readonly RectTransform sheet;
+        readonly List<Word> words = new List<Word>();
+        int used;
+
+        public ClockWords(Transform parent, string name)
+        {
+            sheet = UiFactory.Rect(parent, name).Fill();
+        }
+
+        public int Count => used;
+
+        public Word this[int i] => words[i];
+
+        public void Clear()
+        {
+            used = 0;
+            for (int i = 0; i < words.Count; i++)
+            {
+                if (words[i].Text.gameObject.activeSelf) words[i].Text.gameObject.SetActive(false);
+            }
+        }
+
+        /// <summary>A word, or a few lines where wrap says how wide they may be. pivot: which point of its box lies at the place (0 0 its
+        /// lower left, 0.5 0.5 its middle).</summary>
+        public Word Say(string text, float size, Color color, Vector2 at, Vector2 pivot, float wrap = 0, TextAlignmentOptions align = TextAlignmentOptions.TopLeft, bool bold = false)
+        {
+            if (used == words.Count)
+            {
+                TextMeshProUGUI made = FrontierUi.Bare(HudKit.Line(sheet, "Word", "", size, color, FontStyles.Normal, align));
+                words.Add(new Word { Text = made });
+            }
+
+            Word w = words[used++];
+            TextMeshProUGUI t = w.Text;
+            if (!t.gameObject.activeSelf) t.gameObject.SetActive(true);
+            t.textWrappingMode = wrap > 0 ? TextWrappingModes.Normal : TextWrappingModes.NoWrap;
+            t.fontSize = size;
+            t.color = color;
+            t.alignment = align;
+            t.lineSpacing = -4;
+            // before it is measured: bold is wider
+            t.fontStyle = bold ? FontStyles.Bold : FontStyles.Normal;
+            t.text = text;
+            w.Size = wrap > 0 ? FrontierUi.Balanced(t, wrap) : HudKit.Measure(t, text);
+            w.At = at;
+            w.Pivot = pivot;
+            w.Fixed = false;
+            w.From = 0;
+            w.Until = 1e9f;
+            w.Alpha = 1;
+            w.Floor = 0;
+            w.Id = -1;
+            w.Shown = -1;
+            RectTransform r = t.rectTransform;
+            r.anchorMin = r.anchorMax = Vector2.zero;
+            r.pivot = pivot;
+            r.sizeDelta = w.Size;
+            return w;
+        }
+
+        /// <summary>The box a word takes in the picture, from the top left.</summary>
+        public static Rect Box(Word w) => new Rect(w.At.x - w.Pivot.x * w.Size.x, w.At.y - (1 - w.Pivot.y) * w.Size.y, w.Size.x, w.Size.y);
+
+        /// <summary>Lays the words over their places: a place of the picture through the picture's own transform and the camera.</summary>
+        public void Place(Camera cam, Transform picture, ClockMesh mesh, float scale, float canvasHigh)
+        {
+            for (int i = 0; i < used; i++)
+            {
+                Word w = words[i];
+                Vector2 p;
+                if (w.Fixed || cam == null) p = new Vector2(w.At.x, canvasHigh - w.At.y);
+                else
+                {
+                    Vector3 s = cam.WorldToScreenPoint(picture.TransformPoint(mesh.Place(w.At.x, w.At.y)));
+                    p = s.z > 0 ? new Vector2(s.x / scale, s.y / scale) : new Vector2(-4000, -4000);
+                }
+
+                // whole pixels, or the letters swim
+                w.Text.rectTransform.anchoredPosition = new Vector2(Mathf.Round(p.x * scale) / scale, Mathf.Round(p.y * scale) / scale);
+            }
+        }
+
+        /// <summary>Each word as strong as its moment says.</summary>
+        public void Fade(float time, float show, int hot, bool covered = false)
+        {
+            for (int i = 0; i < used; i++)
+            {
+                Word w = words[i];
+                float a = Mathf.Clamp01((time - w.From) / 0.45f);
+                if (time > w.Until) a = Mathf.Clamp01(1 - (time - w.Until) / 0.3f);
+                a = Mathf.Max(a, w.Floor) * w.Alpha;
+                if (hot >= 0 && w.Id >= 0 && w.Id != hot) a *= 0.45f;
+                a *= covered && w.Fixed ? 0 : show;
+                if (Mathf.Abs(a - w.Shown) < 0.004f && !(a <= 0 && w.Shown > 0)) continue;
+                w.Shown = a;
+                w.Text.canvasRenderer.SetAlpha(a);
+            }
+        }
+    }
+}

@@ -34,7 +34,7 @@ namespace Why.Frontier
         /// <summary>How far each door is open, by the number of its <see cref="Lens"/>; they add up to 1.</summary>
         static readonly float[] doors = { 1, 0, 0, 0, 0 };
 
-        /// <summary>How near one is: 0 the first glance, 1 over the shoulder, 2 the hollow of one's own hand.</summary>
+        /// <summary>How near one is: 0 the first glance, 1 nearer the mind, 2 the face with the mind in it.</summary>
         public static float Near { get; private set; }
 
         /// <summary>How far the panel of the viewer's own numbers has pushed them aside, 0 to 1.</summary>
@@ -401,9 +401,6 @@ namespace Why.Frontier
             return graph.InverseTransformPoint(ChainRoot.Still(Hung()));
         }
 
-        /// <summary>The nearer one comes the more this is 1: the body gives way to one's own hands. Of an owner the body stays: what they own does the catching.</summary>
-        public static float Hands => PersonState.Self != null && PersonState.Self.Owns ? 0 : Mathf.SmoothStep(0, 1, Mathf.InverseLerp(1.10f, 1.65f, Near)) * (1 - Two);
-
         /// <summary>The middle of the sky of those who are seen, metres to the right, and half of the breadth that is seen of it from the ground.</summary>
         public static float SkyAt { get; private set; }
 
@@ -444,33 +441,26 @@ namespace Why.Frontier
             };
         }
 
+        // The camera stands ahead of them at their left side and a little above: the face in three quarters, looking to the right, the Tree small
+        // behind them at the upper left, the years ahead to the right. In order: the first glance, nearer the mind, the face, the rings round the
+        // neck, those who see them, the roads ahead, two side by side.
         static readonly Look[] wide =
         {
-            new Look(0.54f, 0.43f, 0.83f, 4.15f, 15, -26), new Look(0.10f, 0.30f, 0.55f, 1.9f, 27, -8), new Look(0.32f, 0.03f, 0.505f, 0.41f, 52.7f, 13.2f),
-            new Look(0, 0, 1.72f, 4.8f, 35, 0), new Look(3.45f, 3.32f, -0.37f, 9.13f, -7, -1.1f), new Look(0.30f, 0.36f, 1.22f, 3.30f, 30, -57), new Look(0.45f, 0.67f, 0, 5.63f, 12, 0)
+            new Look(0, 0.53f, 0.56f, 2.95f, 10, -122), new Look(0, 0.62f, 0.14f, 2.05f, 11, -116), new Look(0, 0.66f, 0.10f, 1.50f, 8, -132),
+            new Look(0, 0.32f, -0.05f, 3.3f, 22, -122), new Look(3.45f, 3.32f, -0.37f, 9.13f, -7, -1.1f), new Look(0, 0.48f, 1.25f, 3.9f, 18, -106), new Look(0, 0.45f, 0.25f, 5.0f, 12, -122)
         };
 
         static readonly Look[] tall =
         {
-            new Look(0.18f, 0.30f, 0.86f, 5.56f, 24, -15), new Look(0.10f, 0.20f, 0.60f, 2.7f, 27, -8), new Look(0.32f, 0.03f, 0.54f, 0.55f, 52.7f, 13.2f),
-            new Look(0, -0.33f, 1.49f, 6.9f, 35, 0), new Look(1.0f, 2.55f, -0.37f, 13.2f, -5, -1.1f), new Look(0.20f, 0.22f, 1.14f, 6.2f, 30, -52), new Look(0.0f, 0.6f, 0, 7.5f, 14, 0)
+            new Look(0, 0.52f, 0.30f, 3.75f, 11, -130), new Look(0, 0.60f, 0.10f, 2.75f, 12, -124), new Look(0, 0.66f, 0.08f, 2.05f, 9, -136),
+            new Look(0, 0.25f, -0.05f, 4.6f, 24, -126), new Look(1.0f, 2.55f, -0.37f, 13.2f, -5, -1.1f), new Look(0, 0.40f, 1.20f, 6.4f, 26, -130), new Look(0, 0.55f, 0.15f, 7.0f, 14, -130)
         };
-
-        /// <summary>How far they have lain down where they stood, 0 to 1; their river lies down with them.</summary>
-        static float Sleeps => PersonCast.Now == null || PersonState.Self == null ? 0 : Mathf.SmoothStep(0, 1, PersonCast.Now.Two[0].Asleep);
 
         /// <summary>A screen longer than those these views were made for shows more above and below, not less at the sides.</summary>
         static float Longer => Upright ? Mathf.Max(1, 0.5625f / GraphRoot.Instance.Rig.Cam.aspect) : 1;
 
         /// <summary>How high a screen held upright is, in units of the interface.</summary>
         internal static float High => 720 / GraphRoot.Instance.Rig.Cam.aspect;
-
-        /// <summary>At Power two lines for the thumb lie over the foot of a tall screen: how high one looks from so far off when feet stand right over them.</summary>
-        static float Feet(float from, float z, float pitch)
-        {
-            float t = 0.4142f * (1 - 954 / High), s = Mathf.Sin(pitch * Mathf.Deg2Rad), c = Mathf.Cos(pitch * Mathf.Deg2Rad);
-            return (t * (from - z * c) - z * s) / (c - t * s) - PersonLaw.Belt;
-        }
 
         /// <summary>Of two: how far each stands from the middle of the ground they share, and where the dry strip between their rivers is, metres.</summary>
         static void Apart(out float first, out float second, out float between)
@@ -506,16 +496,16 @@ namespace Why.Frontier
                 if (door == Lens.Future)
                 {
                     // from the side, the more the further apart they stand: the years of each lie open at their right
-                    float large = Mathf.InverseLerp(2.3f, 5.9f, apart), mid = 0.5f * (b - a) + 0.42f;
-                    l = Upright ? new Look(mid, 0.45f, 0.25f, Mathf.Max(6.22f + 1.42f * apart, 1.42f + 2.76f * apart), 14, Mathf.Lerp(-28, -25, large)) : new Look(mid, 0.52f, 0.25f, Mathf.Max(6, Mathf.Lerp(1.32f, 1.42f, large) * apart), 12, Mathf.Lerp(-30, -38, large));
+                    // from the side, the more the further apart they stand: the years of each lie open at their right
+                    float large = Mathf.InverseLerp(2.3f, 5.9f, apart), mid = 0.5f * (b - a) + 0.20f;
+                    l = Upright ? new Look(mid, 0.45f, 0.45f, Mathf.Max(6.22f + 1.42f * apart, 1.42f + 2.76f * apart), 16, Mathf.Lerp(-126, -122, large)) : new Look(mid, 0.50f, 0.50f, Mathf.Max(5.2f, Mathf.Lerp(1.32f, 1.42f, large) * apart), 14, Mathf.Lerp(-120, -112, large));
                 }
                 else
                 {
                     l = of[6];
                     l.At.x = 0.5f * (b - a);
-                    l.Distance = Upright ? Mathf.Max(door == Lens.Power ? 8.7f : l.Distance, 2.32f * apart + 2.4f) : Mathf.Max(l.Distance, 1.14f * apart);
-                    if (Upright && door == Lens.Power) l.At.y = Mathf.Min(l.At.y, Feet(l.Distance * Longer, l.At.z + 0.7f, l.Pitch));
-                }
+                    l.Distance = Upright ? Mathf.Max(l.Distance, 2.32f * apart + 2.4f) : Mathf.Max(l.Distance, 1.14f * apart);
+                                    }
             }
             else
             {
@@ -525,10 +515,9 @@ namespace Why.Frontier
                 {
                     case Lens.Power:
                         l = of[3];
-                        l.Distance += 0.55f * Mathf.Max(0, broad - 2.4f);
-                        if (Upright && s != null && s.Owns) l.Distance += 1.5f * large;
-                        // the owner of a giant has a ring over them as broad as a room: all of it is in the picture
-                        else if (s != null && s.Owns) l.At.x -= 0.55f * large;
+                        l.Distance += 0.30f * Mathf.Max(0, broad - 2.4f);
+                        // those they could be replaced by stand behind them: of an owner of a giant more of that room is seen
+                        if (s != null && s.Owns) l.Distance += (Upright ? 1.5f : 0.5f) * large;
                         break;
                     case Lens.Attention:
                         l = of[4];
@@ -542,18 +531,15 @@ namespace Why.Frontier
                         break;
                     default:
                         Look first = of[0], over = of[1];
-                        first.Distance += Upright ? 1.2f * Mathf.Max(0, broad - 1.75f) : 0.30f * Mathf.Max(0, broad - 2);
-                        // whoever owns has the ring of blades before them: a little more of the room ahead
-                        if (s != null && s.Owns && !Upright) first.At.z += 0.3f * large;
-                        // whoever sleeps lies on the ground, and their river with them
-                        first.At.y -= 0.6f * Sleeps;
-                        first.At.z -= 0.45f * Sleeps;
+                        first.Distance += Upright ? 1.0f * Mathf.Max(0, broad - 1.75f) : 0.25f * Mathf.Max(0, broad - 2);
+                        // whoever owns has the ring of blades behind them: a little more of the room there
+                        if (s != null && s.Owns) first.At.z -= (Upright ? 0.2f : 0.45f) * large;
 
-                        // and what they own, the ring before their head, is whole in the closer look too
+                        // and what they own is whole in the closer look too
                         if (s != null && s.Owns)
                         {
-                            over.At.y += Upright ? 0.34f : 0.20f;
-                            over.At.z += 0.20f;
+                            over.At.y += Upright ? 0.20f : 0.10f;
+                            over.At.z -= 0.20f;
                             over.Distance *= 1.30f;
                         }
 
@@ -565,7 +551,7 @@ namespace Why.Frontier
             l.Distance *= Longer * Mathf.Exp(nudge);
             float drift = Mathf.SmoothStep(0, 1, (idle - 6) / 8) * 2 * Mathf.Sin((idle - 6) * Mathf.PI * 2 / 40);
             l.Yaw += turn + drift;
-            l.Pitch = Mathf.Clamp(l.Pitch + tilt, door == Lens.Attention ? -12 : 4, Near > 1.2f ? 60 : 44);
+            l.Pitch = Mathf.Clamp(l.Pitch + tilt, door == Lens.Attention ? -12 : 4, 44);
             if (aside > 0)
             {
                 // while the viewer places themselves the panel takes the right edge, on a screen held upright the lower half: they stand in the middle of the rest
@@ -612,6 +598,15 @@ namespace Why.Frontier
         }
 
         static MaterialPropertyBlock alone;
+
+        /// <summary>Nothing of the stage casts or takes a shadow.</summary>
+        internal static void Plain(MeshRenderer r)
+        {
+            r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            r.receiveShadows = false;
+            r.lightProbeUsage = UnityEngine.Rendering.LightProbeUsage.Off;
+            r.reflectionProbeUsage = UnityEngine.Rendering.ReflectionProbeUsage.Off;
+        }
 
         /// <summary>How much larger the words of the stage are on a screen held upright: it is small, and it lies in a hand.</summary>
         public static float Larger => Upright ? 1.28f : 1;
@@ -663,8 +658,8 @@ namespace Why.Frontier
             tilt = Mathf.Clamp(tilt + pitch, -30, 34);
         }
 
-        /// <summary>How near one can come: to their side (1), or into the hands (2).</summary>
-        static float Nearest => PersonState.Self != null && PersonState.Self.Owns || PersonState.Beside != null ? 1 : 2;
+        /// <summary>How near one can come: to the mind (1), or to the face with the mind in it (2).</summary>
+        static float Nearest => PersonState.Beside != null ? 1 : 2;
 
         /// <summary>One comes nearer (above 0) or goes back, in steps of the wheel. Out beyond the first view one leaves.</summary>
         public static void Step(float notches)
@@ -712,21 +707,21 @@ namespace Why.Frontier
         // ---------------------------------------------------------------- the Tree behind
 
         /// <summary>Metres one unit of the Tree measures behind them, where the foot of its trunk stands, and where it stands from above.</summary>
-        static float Behind => Upright ? 0.36f : 0.56f;
+        static float Behind => Upright ? 0.36f : 0.52f;
 
-        static Vector3 Foot => Upright ? new Vector3(-0.2f, At(-3.45f, -3.9f, -3.2f, -1.9f, -1.1f), 13.5f) : new Vector3(1.95f, -2.25f, 14.2f);
+        static Vector3 Foot => Upright ? new Vector3(-9.6f, At(-2.6f, -3.0f, -2.6f, -1.6f, -1.0f), -9.4f) : new Vector3(-7.6f, -2.0f, -12.4f);
 
         /// <summary>Which way the crown of their work looks from the trunk, degrees: toward them and a little to the side, so the river crosses nothing else.</summary>
-        const float Side = 205;
+        const float Side = 45;
 
         /// <summary>How far the Tree is turned, so that the crown of their work stands on this side of it; for two, so that each crown stands on the side of its own river.</summary>
         static float Facing()
         {
             if (!Way(crown, out float a)) return facing;
             if (PersonState.Beside == null) return Side - a;
-            if (!Way(other, out float b)) return 180 - a;
+            if (!Way(other, out float b)) return -a;
             float apart = Mathf.DeltaAngle(a, b);
-            return (apart < 0 ? 180 : 0) - a - 0.5f * apart;
+            return (apart < 0 ? 0 : 180) - a - 0.5f * apart;
         }
 
         /// <summary>Which way a crown looks from the trunk, degrees; false for one that stands over it.</summary>
@@ -765,7 +760,7 @@ namespace Why.Frontier
                 middle = 0.5f * (b - a);
             }
 
-            Vector3 foot = Vector3.Lerp(round * Foot, Quaternion.Euler(0, swung + 0.8f * (Upright ? tall : wide)[0].Yaw, 0) * new Vector3(middle, -1.05f, 14.2f), Mathf.SmoothStep(0, 1, Two));
+            Vector3 foot = Vector3.Lerp(round * Foot, Quaternion.Euler(0, swung + (Upright ? tall : wide)[6].Yaw, 0) * new Vector3(middle - 3.5f, -1.05f, 14.2f), Mathf.SmoothStep(0, 1, Two));
             foot.y -= lowered;
             float k = Stage.localScale.x, size = Behind * k;
             float quiet = At(0.95f, 0.45f, 0.30f, 0, Upright ? 0.55f : 0.72f) * (1 - PersonChooser.Shown);
@@ -853,7 +848,7 @@ namespace Why.Frontier
                 if (Since < 1.45f && crown != null)
                 {
                     // first down to the crown they work in; from there everything else falls back
-                    look = new Look(0.1f, 0.35f, 0.4f, 0.8f / Stage.localScale.x, 8, 0);
+                    look = new Look(0.1f, 0.35f, -0.4f, 0.8f / Stage.localScale.x, 8, (Upright ? tall : wide)[0].Yaw);
                 }
                 else if (moved < 1.45f && Since >= 1.45f) Fly(1.7f);
 

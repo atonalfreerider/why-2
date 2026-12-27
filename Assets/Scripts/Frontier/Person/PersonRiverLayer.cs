@@ -40,8 +40,7 @@ namespace Why.Frontier
             for (int i = 0; i < 13; i++) along.Add(Mathf.Lerp(0, 0.09f, i / 13f));
             for (int i = 0; i < 29; i++) along.Add(Mathf.Lerp(0.09f, 1, i / 29f));
             along.Add(1);
-            const int arms = 48;
-            int one = along.Count + arms, n2 = PersonLaw.Strands * one * 2;
+            int one = along.Count, n2 = PersonLaw.Strands * one * 2;
             strips = new Vector3[n2];
             stripsMore = new Vector4[n2];
             List<int> tri = new List<int>(PersonLaw.Strands * one * 6);
@@ -50,16 +49,15 @@ namespace Why.Frontier
             {
                 for (int k = 0; k < one; k++)
                 {
-                    bool river = k < along.Count;
-                    float p = !river ? -100 + (k - along.Count) / (arms - 1f) : k < near ? along[k] : 100 + along[k];
-                    float step = !river ? 0 : k < near ? 0.04f : 0.3f;
+                    float p = k < near ? along[k] : 100 + along[k];
+                    float step = k < near ? 0.04f : 0.3f;
                     for (int side = -1; side <= 1; side += 2, v++)
                     {
                         strips[v] = new Vector3(s, p, side);
                         stripsMore[v] = new Vector4(step, 0, 0, 0);
                     }
 
-                    if (k == along.Count - 1 || k == one - 1) continue;
+                    if (k == one - 1) continue;
                     int a = v - 2;
                     tri.Add(a);
                     tri.Add(a + 1);
@@ -100,14 +98,25 @@ namespace Why.Frontier
         // ---------------------------------------------------------------- the way of a river
 
         static Vector3 p0, p1, p2, p3;
+
+        /// <summary>
+        /// A place of the way (<see cref="Way"/>: across, up, upstream) on the stage. The river comes from behind whoever it runs through, so
+        /// upstream is -z; far off it no longer follows where they stand.
+        /// </summary>
+        public static Vector3 OnStage(Vector3 way, float u, float headZ)
+        {
+            way.z += headZ * (1 - Mathf.Clamp01((u - 2.6f) / 8));
+            way.z = 2 * headZ - way.z;
+            return way;
+        }
         static float endWide, level, rise;
         static bool dark;
 
-        /// <summary>Where a river that no crown gives comes from, metres: out of the dark beside the Tree.</summary>
-        public static Vector3 Dark => PersonRoot.Upright ? new Vector3(-1.7f, -0.4f, 13) : new Vector3(-0.4f, 0.3f, 13);
+        /// <summary>Where a river that no crown gives comes from, metres of the stage: out of the dark beside the Tree.</summary>
+        public static Vector3 Dark => PersonRoot.Upright ? new Vector3(-6.0f, 0.2f, -10) : new Vector3(-4.5f, 0.6f, -11);
 
         /// <summary>The far part of the way for this frame: from where the river leaves the straight, up into the limb of its crown as that stands now.</summary>
-        public static void Aim(float breadth, int which, float head, float over)
+        public static void Aim(float breadth, int which, float head, float over, float headZ)
         {
             ChainNet.Node crown = PersonRoot.Crown(which);
             dark = crown == null || ChainGpu.Now == null;
@@ -118,11 +127,13 @@ namespace Why.Frontier
             if (dark)
             {
                 p3 = Dark;
+                p3.z = 2 * headZ - p3.z;
                 endWide = 0.22f;
             }
             else
             {
                 Vector3 foot = PersonRoot.OnStage(ChainGpu.Now.Foot[crown.Index]);
+                foot.z = 2 * headZ - foot.z;
                 p3 = foot;
                 endWide = Mathf.Clamp(2.2f * ChainGpu.Now.Knot[crown.Index] * s / Mathf.Max(0.1f, breadth), 0.05f, 0.24f);
             }
@@ -146,7 +157,7 @@ namespace Why.Frontier
         /// <summary>Drawn together behind the round its strands lie on one another and would add up to white: there each gives so much light.</summary>
         const float Squeezed = 0.4f;
 
-        static readonly Vector3 Away = new Vector3(-0.78f, 0.16f, 0.45f).normalized;
+        static readonly Vector3 Away = new Vector3(-0.55f, 0.16f, 0.82f).normalized;
 
         /// <summary>The river does not run into this head: it comes from the Tree, runs behind the round at this place and goes off behind it.</summary>
         public static void By(bool on, Vector3 disc, float radius, float breadth)
@@ -155,6 +166,8 @@ namespace Why.Frontier
             if (!on) return;
             looks = PersonRoot.Door(Lens.Future);
             behind = disc + (disc - PersonRoot.Eye).normalized * 0.55f;
+            // as the way is laid: upstream of the head
+            behind.z = -behind.z;
             narrow = Mathf.Clamp(1.5f * radius / Mathf.Max(0.1f, breadth), 0.05f, 1);
         }
 
@@ -235,24 +248,21 @@ namespace Why.Frontier
                 bool first = r.Self == null;
                 r.Of(o.Self);
                 r.Shift = o.Head;
-                r.Mind = o.Body.Mind;
+                r.Mind = o.Body.Head;
                 r.Asleep = o.Self.Asleep && !o.Self.Owns;
-                r.Armoured = PersonCast.Now.Moat.Stands(i) && o.Asleep < 0.5f;
-                r.Rest = Mathf.Lerp(PersonRoot.At(0.72f, 0.50f, 0.56f, 0.40f, 0.50f), i == 0 ? 0.62f : 0.54f, PersonRoot.Two) * Mathf.Lerp(1, 0.72f, o.Self.Owns ? 0 : o.Asleep) * Mathf.Lerp(1, 0.75f, PersonRoot.Near - 1) * PersonRoot.Ground;
+                r.Rest = Mathf.Lerp(PersonRoot.At(0.72f, 0.50f, 0.56f, 0.40f, 0.50f), i == 0 ? 0.62f : 0.54f, PersonRoot.Two) * Mathf.Lerp(1, 0.72f, o.Self.Owns ? 0 : o.Asleep) * PersonRoot.Ground;
                 bool tall = PersonRoot.Upright;
                 r.Broad = PersonRoot.At(1.35f, 1.35f, 2.0f, 1.35f, 1.35f);
                 r.Arrived = PersonRoot.Came(1.45f, 2.3f);
-                r.Up = PersonRoot.Came(2.4f, 3.3f) * 1.05f * PersonRoot.Ground;
-                PersonHands mine = i == 0 ? PersonCast.Now.Mine : null;
                 r.Kept = PersonRoot.Came(2.3f, 2.9f) * PersonRoot.Ground;
                 r.Spring = i == 0 && PersonState.Beside == null && o.Self.Work.Person ? PersonRoot.Door(Lens.Power) : 0;
                 r.Rocks = o.Self.Work.id == "giant-founder" ? PersonCast.Now.Rocks : null;
-                r.Rise = o.Self.Owns ? o.Up.At(PersonJoint.Head).y - r.Shift.y : 0;
+                r.Rise = 0;
                 // beside the gold band it is half as bright, and never white
                 if (o.Sliced) r.Rest *= 0.5f;
                 By(o.Sliced, o.Disc, o.DiscRadius, r.Breadth);
-                r.Tick(o.Body, mine, dt, first);
-                Aim(r.Breadth, i, r.Shift.y, r.Rise);
+                r.Tick(dt, first);
+                Aim(r.Breadth, i, r.Shift.y, r.Rise, r.Shift.z);
                 r.Lay(tall ? 0.3f : 1);
                 by = false;
             }

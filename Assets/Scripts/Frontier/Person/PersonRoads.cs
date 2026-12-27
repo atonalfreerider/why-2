@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -26,7 +25,7 @@ namespace Why.Frontier
         public const float Breadth = 0.56f, Narrowest = 0.115f, Thick = 0.024f, Thin = 0.014f;
 
         /// <summary>Where the start plate lies, metres from where they stand.</summary>
-        public static readonly Vector3 Start = new Vector3(0, 0.02f, 0.55f);
+        public static readonly Vector3 Start = new Vector3(0, 0.34f, 0.66f);
 
         /// <summary>Lives a road needs to be drawn of its own; and the steep one, more: else it is joined to the one up.</summary>
         const int Least = 8, LeastSteep = 24;
@@ -638,64 +637,55 @@ namespace Why.Frontier
         }
 
         /// <summary>
-        /// Everything solid: the plates of every road there could be, the shard, the small plates at the palms, the bars across and the figure that
-        /// walks. bodies: the file of the cut bodies (Tools/frontier/person_bodies.py), whose small walking one it is.
+        /// Everything solid: the plates of every road there could be, the shard, the small plates at the brow, the bars across and the splinter of
+        /// the mind that runs along a road.
         /// </summary>
-        public static Mesh Solid(bool phone, byte[] bodies)
+        public static Mesh Solid(bool phone)
         {
             Cut cut = new Cut();
             for (int col = 0; col < Columns; col++) Slab(cut, new Vector4(col, 0, 0, Plate), !phone);
             Slab(cut, new Vector4(0, 0, 0, Shard), !phone);
             for (int i = 0; i < 3; i++) Slab(cut, new Vector4(i, 0, 0, Bar), false);
             for (int i = 0; i < 2 * Palms; i++) Slab(cut, new Vector4(i, 0, 0, Palm), !phone);
-            if (bodies != null) Figure(cut, bodies);
+            Splinter(cut);
             return cut.Mesh("PersonRoads");
         }
 
-        sealed class Head
-        {
-            public float[][] box;
-            public Dictionary<string, Part> arrays;
-        }
-
-        sealed class Part
-        {
-            public int[] shape;
-            public int at;
-        }
-
         /// <summary>
-        /// The same person small, cut as they are (net 4 of the file): standing, and at four moments of a stride, between which the shader
-        /// glides. A vertex: metres of a figure one metre high; in what: the facet's tier, 1 on the head, a chance of its own.
+        /// A splinter of the mind: a long cut stone, its sharp end ahead, that runs along a road. A vertex: parts of its length; in what: the
+        /// mind's colour, a chance of its own.
         /// </summary>
-        static void Figure(Cut cut, byte[] file)
+        static void Splinter(Cut cut)
         {
-            int length = BitConverter.ToInt32(file, 0), start = 4 + length;
-            Head head = JsonConvert.DeserializeObject<Head>(System.Text.Encoding.UTF8.GetString(file, 4, length));
-            if (!head.arrays.TryGetValue("cutPos4", out Part p)) return;
-            Part t = head.arrays["cutTri4"], f = head.arrays["cutFacet4"], r = head.arrays["cutRidge4"];
-            Vector3 low = new Vector3(head.box[0][0], head.box[0][1], head.box[0][2]), size = (new Vector3(head.box[1][0], head.box[1][1], head.box[1][2]) - low) / 65535f;
-            const float high = 1.75f;
-            Vector3 Point(int key, int corner)
+            const int sides = 5;
+            Vector3 back = new Vector3(0, 0.30f, -0.38f), ahead = new Vector3(0, 0.34f, 0.62f);
+            Vector3 Ring(int k, float z, float r, float turn)
             {
-                int a = start + p.at + 6 * (key * p.shape[1] + corner);
-                return new Vector3(low.x + size.x * BitConverter.ToUInt16(file, a), low.y + size.y * BitConverter.ToUInt16(file, a + 2), low.z + size.z * BitConverter.ToUInt16(file, a + 4)) / high;
+                float a = 2 * Mathf.PI * (k + turn) / sides;
+                return new Vector3(r * Mathf.Cos(a), 0.31f + 0.8f * r * Mathf.Sin(a), z);
             }
 
-            for (int i = 0; i < t.shape[0]; i++)
+            int i = 0;
+            void Face(Vector3 a, Vector3 b, Vector3 c)
             {
-                int what = file[start + f.at + 2 * i];
-                Vector3 turn = new Vector3(file[start + r.at + 3 * i], file[start + r.at + 3 * i + 1], file[start + r.at + 3 * i + 2]) / 255f;
-                Vector4 w = new Vector4(what & 3, (what & 4) != 0 ? 1 : 0, PersonLaw.Chance(i, 48), Walker);
+                Vector4 w = new Vector4(2, 0, PersonLaw.Chance(i++, 48), Walker);
                 int n = cut.at.Count;
-                int a = BitConverter.ToUInt16(file, start + t.at + 6 * i), b = BitConverter.ToUInt16(file, start + t.at + 6 * i + 2), c = BitConverter.ToUInt16(file, start + t.at + 6 * i + 4);
-                cut.Tri(w, Point(0, a), Point(0, b), Point(0, c), turn);
+                cut.Tri(w, a, b, c, Vector3.one);
                 for (int key = 0; key < 4; key++)
                 {
-                    cut.stride[key][n] = Point(key + 1, a);
-                    cut.stride[key][n + 1] = Point(key + 1, b);
-                    cut.stride[key][n + 2] = Point(key + 1, c);
+                    cut.stride[key][n] = a;
+                    cut.stride[key][n + 1] = b;
+                    cut.stride[key][n + 2] = c;
                 }
+            }
+
+            for (int k = 0; k < sides; k++)
+            {
+                Vector3 a = Ring(k, -0.12f, 0.16f, 0), b = Ring(k + 1, -0.12f, 0.16f, 0), c = Ring(k, 0.14f, 0.12f, 0.5f), d = Ring(k + 1, 0.14f, 0.12f, 0.5f);
+                Face(back, b, a);
+                Face(a, b, c);
+                Face(c, b, d);
+                Face(c, d, ahead);
             }
         }
 

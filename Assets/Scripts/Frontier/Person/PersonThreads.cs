@@ -123,13 +123,13 @@ namespace Why.Frontier
 
         void Made(float on)
         {
-            Vector3 nape = PersonCast.Now.Two[0].Up.At(PersonJoint.Nape);
+            Vector3 nape = PersonCast.Now.Two[0].Up.Nape;
             Vector3[] from = PersonRoot.Upright ? upright : glance;
             float turned = PersonRoot.Door(Lens.Future), come = Mathf.SmoothStep(0, 1, shown) * 1.05f;
             Vector3 w0 = Vector3.Lerp(from[0], behind[0], turned), w1 = Vector3.Lerp(from[1], behind[1], turned), w2 = Vector3.Lerp(from[2], behind[2], turned);
             Vector3 deep = Vector3.Lerp(Vector3.forward, Vector3.right, turned);
             // whoever owns stands beside the river: what made them comes to them there
-            Vector3 beside = PersonCast.Now.Two[0].Up.Place + Vector3.up * PersonLaw.Belt;
+            Vector3 beside = new Vector3(PersonCast.Now.Two[0].Up.Place.x, 0, PersonCast.Now.Two[0].Up.Place.z);
             (w0, w1, w2) = (w0 + beside, w1 + beside, w2 + beside);
             (Middle[0], Middle[1], Middle[2], Middle[3]) = (w0, w1, w2, nape);
             int i = 0;

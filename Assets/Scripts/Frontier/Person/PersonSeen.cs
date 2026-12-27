@@ -142,7 +142,7 @@ namespace Why.Frontier
         static Vector3 Bead(float y) => PersonRoot.Across(PersonRoot.Upright ? 0.80f : 0.895f, y);
 
         /// <summary>One's own light: beside the head, at the height of one's followers.</summary>
-        static Vector3 Own(PersonSelf s) => (PersonCast.Now?.Two[0].Up.Place ?? Vector3.zero) + new Vector3(-0.27f, PersonLaw.Belt + PersonLaw.Height(s.Followers) + 0.05f * lifted, 0);
+        static Vector3 Own(PersonSelf s) => new Vector3(PersonCast.Now?.Two[0].Up.Place.x ?? 0, PersonLaw.Height(s.Followers) + 0.05f * lifted, 0) + new Vector3(-0.45f, 0, 0);
 
         /// <summary>Each post lifts one's own light a little; without one it sinks by a hair.</summary>
         static float lifted;

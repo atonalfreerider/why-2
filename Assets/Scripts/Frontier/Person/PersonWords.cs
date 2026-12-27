@@ -763,7 +763,7 @@ namespace Why.Frontier
             float under = -24, top = Head + (owns ? 13 : 24);
             if (power && !tall)
             {
-                Vector2 p = PersonRoot.Seen(new Vector3(column, 0, 1.9f));
+                Vector2 p = PersonRoot.Seen(new Vector3(column, 0, -1.9f));
                 float widest = Mathf.Max(stayWide, Mathf.Max(wears ? wearWide : 0, alike ? compareWide : 0));
                 // those who wait for the place stand beside the river too: these words end well before the first of them
                 Rect line0 = Those(cast);
@@ -772,7 +772,7 @@ namespace Why.Frontier
                 float all = stayHigh + (wears ? wearHigh + 14 : 0) + (alike ? compareHigh + 14 : 0);
                 // beside the owner of a giant all is full: there they stand at the other edge; over any other owner they end before the ring round the head
                 if (far) (under, top) = (PersonRoot.Width - 130, 290);
-                else if (owns && cast != null) top = Mathf.Min(top, PersonRoot.Seen(cast.Two[0].Body.At(PersonJoint.Top)).y - 28 - all);
+                else if (owns && cast != null) top = Mathf.Min(top, PersonRoot.Seen(cast.Two[0].Body.Top).y - 28 - all);
             }
             else if (power && owns) under = 24; // upright whoever owns stands at the left, and whoever pays at the right
 
@@ -783,7 +783,7 @@ namespace Why.Frontier
             bool sliced = s.Work.Parts > 0;
             Put(thing, words && (first && !sliced || inside && sliced) && owns && !aside && cast?.Two[0].Self != null, sliced ? sliceText : s.You ? "What you own" : "What they own", cast?.Two[0].Self == null ? default : sliced ? PersonRoot.Upright ? Below(cast.Two[0].Ring, -cast.Two[0].RingRadius - 0.13f, 118) : Below(cast.Two[0].Ring, cast.Two[0].RingRadius + 0.04f, 118) : s.Asleep ? Below(cast.Two[0].Ring, -cast.Two[0].RingRadius - 0.14f, 118) : Below(cast.Two[0].Ring, cast.Two[0].RingRadius + 0.06f, 118), Vector2.zero);
             // what runs on stands where the river comes out behind the head
-            Put(two[0].Run, words && first && !tall && !owns, runText, PersonRoot.Within(new Vector3(-(0.3f * wide + 0.42f), (cast?.Two[0].Self != null ? cast.Two[0].Head.y : 0.69f) - 0.33f, -0.75f), runWide, 0.5f), Vector2.zero);
+            Put(two[0].Run, words && first && !tall && !owns, runText, PersonRoot.Within(new Vector3(0.10f, (cast?.Two[0].Self != null ? cast.Two[0].Head.y : 0.69f) - 1.05f, 0.95f), runWide, 0f), Vector2.zero);
             Vector3 crown = PersonRoot.Crown() != null && ChainGpu.Now != null ? PersonRoot.OnStage(ChainGpu.Now.At[PersonRoot.Crown().Index]) : PersonRiverLayer.Dark;
             // on a tall screen the path over the picture names it as well: what they put out goes first
             two[0].Crown.Priority = tall ? 5.5f : 6;
@@ -803,19 +803,19 @@ namespace Why.Frontier
             Put(past, words && inside, pastText, PersonRoot.Spot(24, tall ? Head + 22 + pastHigh / 2 : 340), Vector2.zero);
             bool kid = s.Does[PersonState.Net.Out("kin-care").Index] && alone && s.Work.Parts == 0;
             Side(child, TextAlignmentOptions.Right);
-            Vector3 beside = owns ? new Vector3(-(bankAt + 1.86f), 0, 0.45f) : new Vector3(-1.30f, -0.46f, -0.12f);
+            Vector3 beside = cast != null ? cast.Small + new Vector3(0, -0.34f, -0.10f) : default;
             bool there = words && first && kid && cast != null && cast.Child > 0.5f;
             if (tall)
             {
                 // under its feet, and never over the edge of the picture; beside a broad river it stands outside of it
-                Vector2 feet = PersonRoot.Seen(new Vector3(bankAt + 0.28f, -PersonLaw.Belt, 2.2f));
+                Vector2 feet = PersonRoot.Seen(cast.Small + new Vector3(0, -0.35f, 0));
                 there &= feet.x < PersonRoot.Width - 12;
                 beside = PersonRoot.Spot(Mathf.Min(feet.x + 62, PersonRoot.Width - 24), feet.y + 46);
             }
 
             Put(child, there, s.You ? YourChild : TheirChild, beside, tall ? Vector2.zero : new Vector2(owns ? -4 : 4, 0));
             // upright they come in at the left edge: their name stands over them there
-            Put(causes, words && first && s.Work.Person && !owns && !asleep && !aside, tall ? s.You ? "What made\nyou" : "What made\nthem" : s.You ? CausesMine : Causes, tall ? PersonRoot.Spot(24, PersonRoot.Seen(new Vector3(-1.19f, 0.53f, 1.05f)).y - 80) : new Vector3(-2.43f, 0.22f, 0.92f), Vector2.zero);
+            Put(causes, words && first && s.Work.Person && !owns && !asleep && !aside, tall ? s.You ? "What made\nyou" : "What made\nthem" : s.You ? CausesMine : Causes, tall ? PersonRoot.Spot(24, PersonRoot.Seen(new Vector3(0, -0.20f, -1.0f)).y + 20) : new Vector3(0, -0.20f, -1.45f), Vector2.zero);
             Side(may, aside ? TextAlignmentOptions.Right : tall ? TextAlignmentOptions.Left : TextAlignmentOptions.Center);
             // where helpers speak, what is counted of the ten years ahead steps back, and so do the small names in the sky
             bool helpers = PersonAgents.Speaks;
@@ -838,7 +838,7 @@ namespace Why.Frontier
             bool asked = words && power && alone && cast != null && !aside;
             // upright the path stands right over them: beside the head there is room
             Side(payer, tall ? TextAlignmentOptions.Left : TextAlignmentOptions.Center);
-            Put(payer, asked && (!tall || s.River <= 0.45f), payerText, new Vector3(tall ? 0.16f : 0, tall ? 0.74f : s.River > 0.45f ? 0.98f : 0.90f, PersonRiver.Source), new Vector2(0, tall ? 0 : 12));
+            Put(payer, asked && (!tall || s.River <= 0.45f), payerText, new Vector3(tall ? 0.16f : 0, tall ? 0.74f : s.River > 0.45f ? 0.98f : 0.90f, -PersonRiver.Source), new Vector2(0, tall ? 0 : 12));
             Side(queue, TextAlignmentOptions.Center);
             bool waits = asked && cast.Queue && !s.Pulled && !asleep && !owns;
             // where they stand on the picture: what is said of them, and what stands beside the river, keeps clear of every one of them
@@ -974,20 +974,19 @@ namespace Why.Frontier
             if (s.Owns && cast?.Two[0].Self != null)
             {
                 // whoever owns stands at the left of the picture, with what made them coming in there: the name is over all that
-                at = cast.Two[0].Body.At(PersonJoint.Top) + new Vector3(-0.06f, 0.25f, 0);
+                at = cast.Two[0].Body.Top + new Vector3(-0.06f, 0.20f, 0);
             }
 
             Side(l, TextAlignmentOptions.Right);
             Put(l, on, whoText, at, new Vector2(-10, 0));
         }
 
-        /// <summary>Right beside the right hand, clear of the cup round its wrist, or beside the thing they own.</summary>
+        /// <summary>Beside the rings round the neck, toward the viewer, or beside the thing they own.</summary>
         Vector3 Hand(PersonCast cast, bool owns)
         {
             bool cup = cast.Moat.Stands(0);
-            Vector3 at = owns ? cast.Two[0].Ring : cup ? cast.Moat.Rim(0, 1) : cast.Mine.On > 0.5f ? cast.Mine.Out(1, new Vector3(0, -0.006f, -0.082f)) : cast.Two[0].Up.At(PersonJoint.RightWrist);
-            // the hand goes on beyond the scales at its wrist
-            float broad = cup ? cast.Moat.Breadth(0, owns ? 0 : 1) + 0.09f : owns ? cast.Two[0].RingRadius : 0.045f;
+            Vector3 at = owns ? cast.Two[0].Ring : cup ? cast.Moat.Rim(0) : cast.Two[0].Body.Chin + new Vector3(0, -0.10f, 0);
+            float broad = owns ? cast.Two[0].RingRadius : 0.10f;
             Vector2 p = PersonRoot.Seen(at);
             return PersonRoot.Spot(Mathf.Min(p.x + broad * PersonRoot.PixelsPerMetre(at) / LabelSystem.UiScale + 20, PersonRoot.Width - stayWide - 24), p.y);
         }
@@ -1065,7 +1064,7 @@ namespace Why.Frontier
             bool there = on && o?.Self != null && other?.Self != null && o.There > 0.6f;
             int points = there ? PersonLaw.Points(o.Self.Keeps) : 0;
             float ring = points >= 60 ? 0.22f + 0.40f * Mathf.Log10(1 + points) / Mathf.Log10((float)PersonLaw.MostPoints) : 0;
-            Vector3 top = there ? o.Body.At(PersonJoint.Top) : default;
+            Vector3 top = there ? o.Body.Top : default;
             float broad = there ? Broad(text, 18 * larger) : 0;
             LabelSpec l = i == 0 ? two[1].Who : two[1].Stay, p = i == 0 ? two[1].Run : two[1].Crown;
             l.SizePx = 18 * larger;

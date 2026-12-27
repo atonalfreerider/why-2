@@ -129,7 +129,7 @@ namespace Why.Frontier
         /// <summary>The colours of that crown, as shares of matter, life and knowledge.</summary>
         float[] crownTiers = { 0, 0, 1 };
 
-        /// <summary>The joints the light of a payment runs along: head, nape, shoulder, elbow, wrist, palm.</summary>
+        /// <summary>The way the light of a payment runs: from the mind to the brow.</summary>
         readonly Vector3[] arm = new Vector3[6];
 
         /// <summary>Where each splinter was drawn in this frame, and how large, for a finger that points at one.</summary>
@@ -236,7 +236,7 @@ namespace Why.Frontier
             go.AddComponent<MeshFilter>().sharedMesh = mesh;
             MeshRenderer r = go.AddComponent<MeshRenderer>();
             r.sharedMaterials = new[] { cut, glow };
-            PersonBodies.Plain(r);
+            PersonRoot.Plain(r);
             go.SetActive(false);
 
             labels = ctx.Labels;
@@ -392,21 +392,16 @@ namespace Why.Frontier
             toEye = -stage.InverseTransformDirection(cam.transform.forward).normalized;
             upright = PersonRoot.Upright;
             high = cam.pixelHeight / LabelSystem.UiScale;
-            head = o.Body.At(PersonJoint.Head);
-            mind = o.Body.Mind.Middle;
+            head = o.Head;
+            mind = o.Head;
             asleep = s.Asleep;
             self = s;
-            for (int h = 0; h < 2; h++)
-            {
-                Vector3 p = o.Body.At(h == 0 ? PersonJoint.LeftPalm : PersonJoint.RightPalm);
-                if (cast.Mine.On > 0) p = Vector3.Lerp(p, cast.Mine.Palm(h), cast.Mine.On);
-                palm[h] = p;
-            }
-
+            // what stopped before the open hand stops before the brow, between the eyes; the other place is before the chin
+            pays = 0;
+            palm[0] = o.Body.Eyes + o.Body.Forward * 0.20f;
+            palm[1] = o.Body.Chin + o.Body.Forward * 0.36f;
             Vector2 seenHead = PersonRoot.Seen(head);
             for (int h = 0; h < 2; h++) outward[h] = PersonRoot.Seen(palm[h]).x < seenHead.x ? -1 : 1;
-            // payments wait at the hand on the left of the picture, where it is dark under it; it changes hands only when the other is well left
-            if (PersonRoot.Seen(palm[1 - pays]).x < PersonRoot.Seen(palm[pays]).x - 60) pays = 1 - pays;
             // a splinter is never so small that it is lost, and never large beside a person who stands far off
             float tallAs = PersonRoot.PixelsPerMetre(head) * 1.72f / dot;
             least = Mathf.Min(upright ? 74 : 46, 0.11f * tallAs);
@@ -415,7 +410,7 @@ namespace Why.Frontier
             Crown();
 
             // half way to whoever they deal with: up and to the left of the head, where the dark is; the other one comes from the far side of it
-            Vector3 m = head + (PersonRoot.Upright ? new Vector3(-0.50f, 0.56f, 0) : new Vector3(-0.86f, 0.46f, 0));
+            Vector3 m = head + (PersonRoot.Upright ? right * -0.55f + up * 0.75f : right * -1.05f + up * 0.55f);
             meet = Inside(m, upright ? 210 : 360);
             // and under the heading, however near one has come
             Vector2 seenM = PersonRoot.Seen(meet);
@@ -425,10 +420,10 @@ namespace Why.Frontier
             // the other one comes out of another head at the edge of the picture: nobody's name, two minds and two helpers
             Vector2 seenMeet = PersonRoot.Seen(meet);
             far = PersonRoot.Spot(upright ? 75 : 140, seenMeet.y - (upright ? 45 : 20));
-            int side = pays;
-            PersonJoint[] joints = side == 0 ? leftArm : rightArm;
-            for (int i = 0; i < arm.Length; i++) arm[i] = o.Body.At(joints[i]);
-            arm[arm.Length - 1] = palm[side];
+            // the light of the consent runs from the mind to the brow
+            Vector3 brow = o.Brow;
+            for (int i = 0; i < arm.Length - 1; i++) arm[i] = Vector3.Lerp(mind, brow, i / (arm.Length - 2f));
+            arm[arm.Length - 1] = palm[pays];
 
             posts = 0;
             posting = false;
@@ -441,9 +436,6 @@ namespace Why.Frontier
                 post[posts++] = PersonWords.Light(i);
             }
         }
-
-        static readonly PersonJoint[] leftArm = { PersonJoint.Head, PersonJoint.Nape, PersonJoint.LeftShoulder, PersonJoint.LeftElbow, PersonJoint.LeftWrist, PersonJoint.LeftPalm };
-        static readonly PersonJoint[] rightArm = { PersonJoint.Head, PersonJoint.Nape, PersonJoint.RightShoulder, PersonJoint.RightElbow, PersonJoint.RightWrist, PersonJoint.RightPalm };
 
         /// <summary>A place that is seen at least so many units of the interface inside the picture.</summary>
         static Vector3 Inside(Vector3 at, float keep)
@@ -552,7 +544,7 @@ namespace Why.Frontier
         Vector3 River(float u, float lift)
         {
             PersonRiverLayer.Way(u, head.x, bend, out Vector3 at, out _, out _, out _);
-            at.z += head.z * (1 - Mathf.Clamp01((u - 2.6f) / 8));
+            at = PersonRiverLayer.OnStage(at, u, head.z);
             at.y += lift;
             return at;
         }
@@ -900,7 +892,7 @@ namespace Why.Frontier
             float size = Mathf.Lerp(Mathf.Lerp(tall, small, taken), 0.3f * small, home);
             Hull(piece, size, 1.25f * much * (1 - 0.6f * home), 0.05f);
             Glow(piece, 0.6f * size * PersonRoot.PixelsPerMetre(piece) / dot, Color.Lerp(Mind, White, 0.5f), 0.3f * much * taken);
-            if (f > 0.95f) PersonCast.Now.Two[0].Body.Mind.Light(Shard(out_), White, much * Part(f, 0.95f, 1));
+            if (f > 0.95f) PersonCast.Now.Two[0].Body.Glow(Shard(out_), White, much * Part(f, 0.95f, 1));
         }
 
         /// <summary>Where a finished thing rises to: up from the hand, a little out on the side of that hand and toward the light of what it
@@ -941,7 +933,7 @@ namespace Why.Frontier
             if (born < 0)
             {
                 // it is about to come loose: its shard shines
-                if (born > -0.7f) cast.Two[0].Body.Mind.Light(Shard(k), Mind, much);
+                if (born > -0.7f) cast.Two[0].Body.Glow(Shard(k), Mind, much);
                 return;
             }
 
@@ -949,7 +941,7 @@ namespace Why.Frontier
             {
                 // waiting: it sits by the head like a bird, turns a little and looks about
                 Vector3 sits = Home(k);
-                if (born < 1) sits = Vector3.Lerp(cast.Two[0].Body.Mind.Shard(Shard(k)), sits, Ease(born));
+                if (born < 1) sits = Vector3.Lerp(cast.Two[0].Body.Shard(Shard(k)), sits, Ease(born));
                 Vector3 looks = (up + right * (homes[k].x < 0 ? -0.6f : 0.6f) + toEye * 0.2f + right * (0.15f * Mathf.Sin(0.7f * clock + 2 * k))).normalized;
                 Splinter(sits, looks, 0.9f * clock + 2.1f * k, 1, Mind, 0.8f * much * Mathf.Min(1, born), 0);
                 drawnAt[k] = sits;
@@ -964,9 +956,9 @@ namespace Why.Frontier
             // out of the stone the first time
             if (born < 1)
             {
-                at = Vector3.Lerp(cast.Two[0].Body.Mind.Shard(Shard(k)), at, Ease(born));
+                at = Vector3.Lerp(cast.Two[0].Body.Shard(Shard(k)), at, Ease(born));
                 light = 0.4f + 0.6f * born;
-                cast.Two[0].Body.Mind.Light(Shard(k), Mind, much * (1 - born));
+                cast.Two[0].Body.Glow(Shard(k), Mind, much * (1 - born));
             }
 
             // as it sets out the stone tells it what is wanted: a thread to it, the stronger while that is what is said
@@ -987,7 +979,7 @@ namespace Why.Frontier
                     Strip(was_, p, 1.1f, Color.Lerp(Mind, White, 0.25f), much * tells * (1 - 0.055f * (i - 1)), much * tells * (1 - 0.055f * i));
                     was_ = p;
                 }
-                if (knows > 0) cast.Two[0].Body.Mind.Light(Shard(k), White, much * knows);
+                if (knows > 0) cast.Two[0].Body.Glow(Shard(k), White, much * knows);
             }
 
             // the one that is out is far larger than those that wait, and grows and shrinks as it leaves and comes home
@@ -1020,7 +1012,7 @@ namespace Why.Frontier
                     float t = Part(f, 0.93f, 1);
                     Vector3 from = Home(k);
                     Strip(Vector3.Lerp(from, mind, t), mind, 1.6f, White, much * (1 - 0.5f * t), much * (1 - 0.5f * t));
-                    cast.Two[0].Body.Mind.Light(Shard(k), Mind, much * Mathf.Sin(Mathf.PI * t));
+                    cast.Two[0].Body.Glow(Shard(k), Mind, much * Mathf.Sin(Mathf.PI * t));
                 }
             }
             else if (kind == Bargain) light *= Dealing(k, f, round, at, cast);
@@ -1100,7 +1092,7 @@ namespace Why.Frontier
         }
 
         /// <summary>The shard of the stone a splinter belongs to.</summary>
-        static int Shard(int k) => (13 * k + 5) % PersonMind.Shards;
+        static int Shard(int k) => (13 * k + 5) % HeadShapes.Shards;
 
         /// <summary>How long the way a helper has flown is still seen behind it, seconds; the step between two shards of it, in parts of a round; and the longest tail it draws, metres.</summary>
         const float Lasts = 1.8f, Shed = 0.0036f, Tail = 0.07f;
@@ -1684,17 +1676,18 @@ namespace Why.Frontier
 
             PersonCast cast = PersonCast.Now;
             PersonCast.One o = cast.Two[0];
-            PersonFigure b = o.Body;
-            Limb(b.At(PersonJoint.Top), b.At(PersonJoint.Nape), 0.15f, 1);
-            Limb(b.At(PersonJoint.Nape), b.At(PersonJoint.Hip), 0.24f, 1);
-            Arm(b, PersonJoint.LeftShoulder, PersonJoint.LeftElbow, PersonJoint.LeftWrist, PersonJoint.LeftPalm);
-            Arm(b, PersonJoint.RightShoulder, PersonJoint.RightElbow, PersonJoint.RightWrist, PersonJoint.RightPalm);
-            Limb(b.At(PersonJoint.Hip), b.At(PersonJoint.LeftFoot), 0.17f, 1);
-            Limb(b.At(PersonJoint.Hip), b.At(PersonJoint.RightFoot), 0.17f, 1);
-            for (int h = 0; h < 2; h++) Limb(palm[h], palm[h], 0.14f, 1);
+            PersonHead b = o.Body;
+            Limb(b.Top, b.Neck, 0.34f, 1);
+            Limb(b.Of(new Vector3(0, 0.10f, 0.05f)), b.Chin, 0.14f, 1);
+            if (cast.Moat.Stands(0))
+            {
+                float outer = cast.Moat.Outer(0, out Vector3 at);
+                Limb(at - right * outer, at + right * outer, 0.06f, 1);
+            }
+
             if (self.Owns) Limb(o.Ring, o.Ring, o.RingRadius, 1);
             for (int i = 0; i < PersonCast.Bystanders; i++)
-                if (cast.By(i, out Vector3 stands, out float grown)) Limb(stands + Vector3.up * 0.2f, stands + Vector3.up * (1.6f * grown), 0.28f * grown, 1);
+                if (cast.By(i, out Vector3 stands, out float grown)) Limb(stands, stands, 0.5f * grown, 1);
             PersonSkyLayer sky = PersonSkyLayer.Now;
             for (int i = 0; sky != null && sky.GoldRadius > 0 && i < 12; i++)
             {
@@ -1702,10 +1695,10 @@ namespace Why.Frontier
                 Limb(sky.GoldAt + new Vector3(Mathf.Cos(round), 0, Mathf.Sin(round)) * sky.GoldRadius, sky.GoldAt + new Vector3(Mathf.Cos(next), 0, Mathf.Sin(next)) * sky.GoldRadius, 0.07f, 1);
             }
 
-            if (cast.Child > 0.3f) Limb(cast.Small + Vector3.up * 0.1f, new Vector3(cast.Small.x, -PersonLaw.Belt, cast.Small.z), 0.28f, 1);
+            if (cast.Child > 0.3f) Limb(cast.Small, cast.Small, 0.30f, 1);
             for (int i = 0; i < PersonCast.Waiting; i++)
             {
-                if (cast.Waits(i, out Vector3 top)) Limb(top, new Vector3(top.x, -PersonLaw.Belt, top.z), 0.3f, 1);
+                if (cast.Waits(i, out Vector3 top)) Limb(top, top - Vector3.up * 0.4f, 0.24f, 1);
             }
 
             // the roads, with room over them for whoever walks there
@@ -1727,7 +1720,7 @@ namespace Why.Frontier
             {
                 PersonRiverLayer.Way(u, head.x, bend, out Vector3 at, out Vector3 across_, out float wide, out float shines);
                 if (shines < 0.15f) continue;
-                at.z += head.z * (1 - Mathf.Clamp01((u - 2.6f) / 8));
+                at = PersonRiverLayer.OnStage(at, u, head.z);
                 Vector3 half = across_ * (0.5f * broad * wide);
                 Limb(at - half, at + half, 0.06f, 1);
             }
@@ -1818,13 +1811,6 @@ namespace Why.Frontier
             {
                 for (int x = a; x <= b; x++) there_[y * cols + x] = Mathf.Max(there_[y * cols + x], weight);
             }
-        }
-
-        void Arm(PersonFigure b, PersonJoint shoulder, PersonJoint elbow, PersonJoint wrist, PersonJoint hand)
-        {
-            Limb(b.At(shoulder), b.At(elbow), 0.10f, 1);
-            Limb(b.At(elbow), b.At(wrist), 0.09f, 1);
-            Limb(b.At(wrist), b.At(hand), 0.11f, 1);
         }
 
         /// <summary>A thick piece of something of the stage, so many metres round its middle line, as it lies on the picture.</summary>

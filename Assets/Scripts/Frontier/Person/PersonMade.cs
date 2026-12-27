@@ -131,7 +131,7 @@ namespace Why.Frontier
             go.AddComponent<MeshFilter>().sharedMesh = mesh;
             MeshRenderer r = go.AddComponent<MeshRenderer>();
             r.sharedMaterials = new[] { body, dark };
-            PersonBodies.Plain(r);
+            PersonRoot.Plain(r);
             go.SetActive(false);
         }
 
@@ -188,13 +188,13 @@ namespace Why.Frontier
             mesh.SetColors(colour);
         }
 
-        /// <summary>The one that stands by the hand, and its copies on their way up the river to those who pay.</summary>
+        /// <summary>The one that has left the brow, and its copies on their way up the river to those who pay.</summary>
         void Goods(PersonCast cast, PersonCast.One o, float door)
         {
             float future = PersonRoot.Door(Lens.Future);
-            Vector3 hand = o.Body.At(PersonJoint.RightPalm);
-            // beside the hand and a little over it; where the roads begin in the hands it stands higher, clear of them
-            Vector3 stand = hand + new Vector3(0.24f, 0.22f + 0.16f * future, 0.06f);
+            Vector3 hand = o.Brow;
+            // it leaves the brow and stands ahead of it and a little over it; where one asks what may come, higher, clear of the roads
+            Vector3 stand = hand + new Vector3(0.10f, 0.34f + 0.30f * future, 0.34f);
             float out_ = Mathf.SmoothStep(0, 1, since / Leaves), turn = FlowClock.Wrapped * 0.5f;
             Vector3 at = Vector3.Lerp(hand + new Vector3(0, 0.05f, 0), stand, out_) + new Vector3(0, 0.08f * Mathf.Sin(Mathf.PI * out_), 0);
             // lit from within, or a grey thing by a hand would be a stone
@@ -209,7 +209,7 @@ namespace Why.Frontier
             Vector3 River(float u)
             {
                 PersonRiverLayer.Way(u, head.x, 0, out Vector3 p, out _, out _, out _);
-                p.z += head.z * (1 - Mathf.Clamp01((u - 2.6f) / 8));
+                p = PersonRiverLayer.OnStage(p, u, head.z);
                 p.y += 0.20f;
                 return p;
             }

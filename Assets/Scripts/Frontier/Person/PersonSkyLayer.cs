@@ -139,39 +139,29 @@ namespace Why.Frontier
             Sky();
         }
 
-        /// <summary>What wears the moat down, seen at work on both hands: where one asks why so much stays, and a little of it from close by.</summary>
+        /// <summary>What wears the moat down, seen at work on the rings: where one asks why so much stays, and a little of it from close by.</summary>
         void Wears()
         {
             PersonCast cast = PersonCast.Now;
             PersonCast.One o = cast.Two[0];
             ChainField.Moat m = o.Self?.Work.Moat;
             int by = m == null || !o.Self.Work.Person || o.Self.Owns ? 0 : m.by == "technology" ? 1 : m.by == "environment" ? 2 : m.by == "rivals" ? 3 : m.by == "rules" ? 4 : 0;
-            float on = by == 0 || PersonState.Beside != null || PersonState.Choosing ? 0 : (0.95f * PersonRoot.Door(Lens.Power) + 0.40f * cast.Mine.On) * o.There * PersonRoot.Came(3.2f, 4.4f) * (1 - o.Asleep);
+            float on = by == 0 || PersonState.Beside != null || PersonState.Choosing ? 0 : (0.95f * PersonRoot.Door(Lens.Power)) * o.There * PersonRoot.Came(3.2f, 4.4f) * (1 - o.Asleep);
             if (on > 0.01f)
             {
-                float mine = cast.Mine.On;
-                Vector3 r = o.Up.At(PersonJoint.RightPalm), l = o.Up.At(PersonJoint.LeftPalm);
-                if (mine > 0)
-                {
-                    r = Vector3.Lerp(r, cast.Mine.Palm(1), mine);
-                    l = Vector3.Lerp(l, cast.Mine.Palm(0), mine);
-                }
-
-                for (int f = 0; f < 10; f++)
-                {
-                    Vector3 tip = o.Up.At(PersonJoint.LeftTip0 + f);
-                    if (mine > 0) tip = Vector3.Lerp(tip, cast.Mine.Finger(f / 5, (f + 1) % 5, 0), mine);
-                    tips[f] = tip;
-                }
-
-                Vector3 rimR = cast.Moat.Rim(0, 1), rimL = cast.Moat.Rim(0, 0);
+                // at work on the rings: two places on them, toward the viewer, and ten more round them
+                float outer = cast.Moat.Outer(0, out Vector3 round);
+                Vector3 On(float turn, float out_) => round + out_ * outer * new Vector3(Mathf.Cos(turn), 0, Mathf.Sin(turn));
+                Vector3 r = On(0.15f, 0.9f), l = On(1.55f, 0.9f);
+                for (int f = 0; f < 10; f++) tips[f] = On(f < 5 ? -0.25f + 0.13f * f : 1.15f + 0.13f * (f - 5), 1.02f);
+                Vector3 rimR = On(0.15f, 1), rimL = On(1.55f, 1);
                 wear.At = new Vector4(r.x, r.y, r.z, by);
                 wear.Src = new Vector4(l.x, l.y, l.z, cast.Moat.Stands(0) ? 1 : 0);
-                wear.Look = new Vector4(Mathf.Lerp(0.0022f, 0.0012f, mine), on, 1, 0);
-                wear.More = new Vector4(Mathf.Lerp(0.50f, 0.26f, mine), Mathf.Lerp(0.115f, 0.075f, mine), 1.2f, 0);
+                wear.Look = new Vector4(0.0022f, on, 1, 0);
+                wear.More = new Vector4(0.50f, 0.115f, 1.2f, 0);
                 wear.Material.SetVector(HueId, by == 4 ? FrontierLaw.State : cast.Moat.Strongest(0));
-                wear.Material.SetVector(RimRId, new Vector4(rimR.x, rimR.y, rimR.z, cast.Moat.Breadth(0, 1)));
-                wear.Material.SetVector(RimLId, new Vector4(rimL.x, rimL.y, rimL.z, cast.Moat.Breadth(0, 0)));
+                wear.Material.SetVector(RimRId, new Vector4(rimR.x, rimR.y, rimR.z, 0.10f));
+                wear.Material.SetVector(RimLId, new Vector4(rimL.x, rimL.y, rimL.z, 0.10f));
                 wear.Material.SetVectorArray(TipId, tips);
             }
 
@@ -186,7 +176,7 @@ namespace Why.Frontier
             // near the owner of a giant, on a wide screen, the ring reaches behind the sentence at the top: less of its light there
             // where somebody's slice is shown that is the one thing: the ring of their money waits until one asks about the money
             bool sliced = o.Self != null && o.Self.Work.Parts > 0;
-            float near = 1 - PersonRoot.Hands, door = PersonRoot.At(sliced ? 0 : 1, !PersonRoot.Upright && o.Self != null && o.Self.Owns && PersonLaw.Breadth(o.Self.Flows) > 3.3f ? 0.5f : 1, sliced ? 0 : 0.55f, sliced ? 0 : 0.12f, sliced ? 0 : n < 60 ? 0.8f * (1 - PersonRoot.Two) : 0.8f);
+            float near = 1, door = PersonRoot.At(sliced ? 0 : 1, !PersonRoot.Upright && o.Self != null && o.Self.Owns && PersonLaw.Breadth(o.Self.Flows) > 3.3f ? 0.5f : 1, sliced ? 0 : 0.55f, sliced ? 0 : 0.12f, sliced ? 0 : n < 60 ? 0.8f * (1 - PersonRoot.Two) : 0.8f);
             shown[which] = Mathf.MoveTowards(shown[which], n > 0 && o.There > 0.5f ? 1 : 0, dt / 1.6f);
             bool on = o.Self != null && n > 0 && shown[which] > 0 && near > 0.01f;
             float f = on ? Mathf.Log10(1 + n) / Mathf.Log10((float)PersonLaw.MostPoints) : 0, radius = 0.22f + 0.40f * f;
@@ -198,11 +188,9 @@ namespace Why.Frontier
                 bool here = on && first < n;
                 if (here)
                 {
-                    PersonFigure body = o.Body;
-                    Vector3 head = body.At(PersonJoint.Head), heart = body.At(PersonJoint.Heart);
-                    // an owner lies down with their river, but what nobody can hold stays where it was
-                    p.At = new Vector4(head.x, (o.Self.Owns ? o.Up.At(PersonJoint.Head).y : head.y) + 0.12f + 0.30f + 0.62f * f, head.z, radius);
-                    p.Src = new Vector4(heart.x, heart.y + 0.10f, heart.z, Mathf.Min(n, GoldParts * points));
+                    Vector3 head = o.Head;
+                    p.At = new Vector4(head.x, o.Up.Top.y + 0.14f + 0.62f * f, head.z, radius);
+                    p.Src = new Vector4(head.x, head.y, head.z, Mathf.Min(n, GoldParts * points));
                     if (which == 0) GoldAt = p.At;
                     float each = n < 60 ? 0.0075f : Mathf.Min(0.030f, Mathf.Sqrt(0.45f * 2 * Mathf.PI * radius * 0.075f / (n * Mathf.PI)));
                     // a ring of fire is thin and half as bright: it stands behind what is said of them
@@ -226,9 +214,9 @@ namespace Why.Frontier
             if (small > 0.01f)
             {
                 // a little of it all the time: out of the head, up over its own light, and back as rain
-                Vector3 from = one.Body.At(PersonJoint.Head), at = PersonWords.Light(o.Index);
+                Vector3 from = one.Head, at = PersonWords.Light(o.Index);
                 plume.At = new Vector4(at.x - from.x, 0, at.z - from.z, at.y + 0.24f);
-                plume.Src = new Vector4(from.x, from.y + 0.03f, from.z, 0.40f);
+                plume.Src = new Vector4(from.x, from.y + 0.20f, from.z, 0.40f);
                 plume.Look = new Vector4(0.0016f, 0.115f * small * (1 - 0.8f * one.Asleep), 1, 0);
                 plume.More = new Vector4(-1, 13, 0.50f, 0);
             }
@@ -240,7 +228,7 @@ namespace Why.Frontier
             bool sent = s != null && one.Self != null && since > 0.7f && since < lasts + 2.6f && PersonRoot.Door(Lens.Attention) > 0.3f;
             if (sent)
             {
-                Vector3 from = one.Up.At(PersonJoint.RightPalm);
+                Vector3 from = one.Brow;
                 p.At = new Vector4(1.25f, 0, 0.25f, PersonLaw.Height(PersonSeen.Views));
                 p.Src = new Vector4(from.x, from.y + 0.05f, from.z, 0.38f);
                 p.Look = new Vector4(0.0024f, 1.1f, 1, 0);

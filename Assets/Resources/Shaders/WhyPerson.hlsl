@@ -7,7 +7,6 @@
 
 TEXTURE2D_FLOAT(_PnStrand);  // 100 columns. 0: rest (part of the breadth), tier, chance, how much it stays; 1: the fingertip it goes out at, its lane in the arm; 2: which hand, chance, where its spring is: up, across; 3: where a blade catches it, across and up from the middle of the ring
 TEXTURE2D_FLOAT(_PnCourse);  // 0: the middle, breadth as a part of its own; 1: to the right, light; 2: nearer to the eye by, -, -, -
-TEXTURE2D_FLOAT(_PnArm);     // eleven places from the mind to the fingers (the first and the last are each strand's own), for each hand: 0 and 1 the right one's middle and side, 2 and 3 the left one's
 float4 _PnShow;              // how much of the stage is there, metres of the course that the table holds: from, to; 1 on a phone
 float4 _PnRock[32];          // others whose heads the river goes through: across, along, how much of them is there, how high their head is
 float _PnRocks;
@@ -103,27 +102,6 @@ PnBed PnCourseAt(float u)
     o.light = b.w;
     o.near = lerp(LOAD_TEXTURE2D_LOD(_PnCourse, int2(i, 2), 0), LOAD_TEXTURE2D_LOD(_PnCourse, int2(i + 1, 2), 0), t).x;
     return o;
-}
-
-// a soft way through the places of an arm, 0 in the mind, 1 at the fingers. v: the lane, -1 to 1; start: where the strand goes through the head
-float3 PnArmPlace(int k, int hand, float v, int strand, float3 start)
-{
-    if (k < 0) return start + float3(0, 0, 0.12); // it came from ahead
-    if (k == 0) return start;
-    int row = (1 - hand) * 2, m = min(k, PN_ARM - 2);
-    float3 at = LOAD_TEXTURE2D_LOD(_PnArm, int2(m, row), 0).xyz + LOAD_TEXTURE2D_LOD(_PnArm, int2(m, row + 1), 0).xyz * v;
-    if (k < PN_ARM - 1) return at;
-    float3 tip = LOAD_TEXTURE2D_LOD(_PnStrand, int2(strand, 1), 0).xyz;
-    return k == PN_ARM - 1 ? tip : tip + 0.5 * (tip - at);
-}
-
-float3 PnArmAt(float r, int hand, float v, int strand, float3 start)
-{
-    float f = saturate(r) * (PN_ARM - 1);
-    int i = min((int)f, PN_ARM - 2);
-    float t = f - i;
-    float3 a = PnArmPlace(i - 1, hand, v, strand, start), b = PnArmPlace(i, hand, v, strand, start), c = PnArmPlace(i + 1, hand, v, strand, start), d = PnArmPlace(i + 2, hand, v, strand, start);
-    return 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t);
 }
 
 #define PN_WORDS 20

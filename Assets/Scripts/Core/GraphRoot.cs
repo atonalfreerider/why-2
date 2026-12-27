@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
@@ -188,6 +189,7 @@ namespace Why
                 Resources.UnloadAsset(ta);
             }
 
+            double read = sw.Elapsed.TotalSeconds;
             LoadProgress = 0.1f;
             yield return null;
 
@@ -198,8 +200,14 @@ namespace Why
             foreach (IGrouping<int, GraphLayer> group in layers.GroupBy(l => l.Order < 30 ? 0 : l.Order / 10).OrderBy(g => g.Key))
             {
                 LoadStatus = "Building " + string.Join(", ", group.Select(l => l.GetType().Name));
-                List<(GraphLayer layer, Task task)> tasks = group
-                    .Select(l => (l, Task.Run(() => l.Prepare(Context)))).ToList();
+                double from = sw.Elapsed.TotalSeconds;
+                ConcurrentDictionary<GraphLayer, double> took = new ConcurrentDictionary<GraphLayer, double>();
+                List<(GraphLayer layer, Task task)> tasks = group.Select(l => (l, Task.Run(() =>
+                {
+                    double start = sw.Elapsed.TotalSeconds;
+                    l.Prepare(Context);
+                    took[l] = sw.Elapsed.TotalSeconds - start;
+                }))).ToList();
                 while (tasks.Any(t => !t.task.IsCompleted))
                 {
                     uploaded = UploadSome(uploaded, ready);
@@ -207,6 +215,7 @@ namespace Why
                 }
 
                 ready += tasks.Count;
+                tiers.Add($"tier {group.Key} {sw.Elapsed.TotalSeconds - from:0.00} s ({string.Join(", ", took.OrderByDescending(t => t.Value).Take(4).Select(t => $"{t.Key.GetType().Name} {1000 * t.Value:0}"))})");
 
                 foreach ((GraphLayer layer, Task task) in tasks)
                 {
@@ -220,6 +229,7 @@ namespace Why
             }
 
             // 3. upload what is left (main thread)
+            double prepared = sw.Elapsed.TotalSeconds;
             while (uploaded < layers.Count)
             {
                 LoadStatus = "Uploading " + layers[uploaded].GetType().Name;
@@ -232,6 +242,9 @@ namespace Why
             LoadStatus = "Ready";
             IsLoaded = true;
             Debug.Log($"[Why] graph loaded in {LoadSeconds:0.00} s ({layers.Count} layers, {Anchors.All().Count} anchors)");
+            Debug.Log($"[Why] loading: read after {read:0.00} s, prepared after {prepared:0.00} s, {uploadMs / 1000:0.00} s of uploads; the longest: " +
+                      string.Join(", ", uploads.OrderByDescending(u => u.ms).Take(24).Select(u => $"{u.name} {u.ms:0}")));
+            Debug.Log("[Why] preparing: " + string.Join("; ", tiers));
 
             Labels.MarkDirty();
             foreach (GraphModule m in modules)
@@ -255,6 +268,14 @@ namespace Why
         /// <summary>Main-thread time a frame of the loading gives to uploads (ms); a layer that takes longer has a frame of its own.</summary>
         const double UploadMs = 8;
 
+        /// <summary>How long each layer's Upload took, for the line in the log.</summary>
+        readonly List<(string name, double ms)> uploads = new List<(string name, double ms)>();
+
+        /// <summary>How long each tier of Prepare took and what in it took longest, for the log.</summary>
+        readonly List<string> tiers = new List<string>();
+
+        double uploadMs;
+
         /// <summary>
         /// Uploads prepared layers in their order, from <paramref name="next"/> up to <paramref name="end"/>, for one frame's share of
         /// time, and returns the first one still to come. A layer's Upload may read what its own and lower tiers prepared.
@@ -276,6 +297,8 @@ namespace Why
                 }
 
                 double ms = frame.Elapsed.TotalMilliseconds - from;
+                uploads.Add((layer.GetType().Name, ms));
+                uploadMs += ms;
                 if (ms > 50) Debug.Log($"[Why] {layer.GetType().Name}.Upload {ms:0} ms");
             }
 

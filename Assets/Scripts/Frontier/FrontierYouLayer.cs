@@ -2287,7 +2287,8 @@ namespace Why.Frontier
         {
             Texture2D t = new Texture2D(w, h, TextureFormat.RGBA32, true) { name = name, wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Trilinear };
             Color32[] px = new Color32[w * h];
-            for (int y = 0; y < h; y++)
+            // every row for itself, on all cores: what paints them only reckons
+            Parallel.For(0, h, y =>
             {
                 for (int x = 0; x < w; x++)
                 {
@@ -2296,7 +2297,7 @@ namespace Why.Frontier
                     px[y * w + x] = new Color32((byte)(255 * light * (1 - 0.82f * mind) + 0.5f), (byte)(255 * light * (1 - 0.52f * mind) + 0.5f), (byte)(255 * light + 0.5f),
                         (byte)(255 * Mathf.Clamp01(alpha(at, up)) + 0.5f));
                 }
-            }
+            });
 
             t.SetPixels32(px);
             t.Apply(true, true);

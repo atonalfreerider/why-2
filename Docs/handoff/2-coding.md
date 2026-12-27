@@ -1,12 +1,13 @@
 # Track 2: coding
 
 *For Sonnet 5.6 at effort medium, high where a package says so. You repair and build what is written down here or in an order ([orders/](orders/)). You do not redesign: when a task turns out to need a decision about meaning,
-form or theory, stop, write the question into the order or into your report, and take the next task. State of 22 December 2026.*
+form or theory, stop, write the question into the order or into your report, and take the next task. State of 27 December 2026.*
 
 ## 1. Before the first change
 
 Read [../../AGENTS.md](../../AGENTS.md), this page, the list of findings of your package, and in [ARCHITECTURE.md](../ARCHITECTURE.md) the parts "layers" and "modules". For the map also [FRONTIER.md](../FRONTIER.md), for the Tree
-[CHAIN.md](../CHAIN.md): they say what every mark means and where its numbers come from. What the owner asked for is in [direction.md](direction.md), what must not be said in [must-not-say.md](must-not-say.md).
+[CHAIN.md](../CHAIN.md): they say what every mark means and where its numbers come from. For the laws, the old clocks and the forecasts from today [../../Tools/laws/README.md](../../Tools/laws/README.md) and [DATA.md](../DATA.md); for how things look [forms.md](forms.md).
+What the owner asked for is in [direction.md](direction.md), what must not be said in [must-not-say.md](must-not-say.md).
 
 Look at the app before you touch it: `Builds/Checkpoint/why.x86_64`, or the pictures of a list (below).
 
@@ -19,9 +20,13 @@ python3 Tools/look/look.py check                             compiles everything
 python3 Tools/look/look.py race                              only if you touched Prepare, Upload or something static (a minute)
 python3 Tools/look/look.py build                             1 to 3 minutes; also the only thing that finds shaders that do not compile
 python3 Tools/look/look.py shots my-list.txt --out DIR       pictures of exactly what you changed; words in FRONTIER.md, "Testing"
-python3 Tools/look/look.py test                              before you push: every view, every stop of both tours (five minutes)
+python3 Tools/look/look.py test                              before you push: every view, every stop of both tours (five minutes); --personal also the scene "Your life"
 python3 Tools/look/look.py unit                              the Editor's own tests, in the mirror (a minute): scales, the warp, the lock on somebody's own life
 ```
+
+A list of pictures is made of groups with an **empty line** between them; each group is a fresh start of the app. A group for another screen begins with a line of its own, `@1080x2160`. Forget the empty line and that line is taken for a picture.
+
+After a change that many pages show: `python3 Tools/look/tiles.py --player P` takes the small pictures of the sheet "Ways to see", `python3 Tools/look/docs.py --player P --try DIR` those in README.md and `Docs/` (without `--try` it puts them in their place).
 
 1. Reproduce the fault first, in a picture or a log. If it is gone, strike it from the list and say so.
 2. Make the smallest change that solves it. No clean-ups on the way.
@@ -53,6 +58,10 @@ In a worktree everything works as in the main folder; `look.py build` uses one s
 - Statics survive a change of scene. Reset them in `GraphRoot.Awake`.
 - Keys: ask `HudKit.TypingInField()` first, or typing an age switches the view.
 - The Tree changes with the year: a node may be missing in 1900 (`node.Here`).
+- **Under "What next" the open picture says from where it is seen** (`NextPictures.Now.Pose()`). Open the picture first and send the camera after it. On the way from the Tree a passage of plates may already be under way to the river (`Passage`): `Passage.Watch` ends it when another picture was asked for.
+- A text that has never been awake cannot be measured (TextMeshPro throws). A sheet that is still closed builds nothing and measures nothing: keep what it shows as a plain list (`HudViews.Ways()`).
+- In a list of pictures the arrow keys are swallowed while the long tour begins or flies. For a picture of one stop take the ones `look.py test` makes.
+- What is worked out for a picture pixel by pixel belongs on all cores (`Parallel.For`) or into `Prepare`: one figure of 256 by 256 once cost the start of the app 0.4 seconds.
 - **The scene "Your life" (Personal) shows the owner's private life**, if a file of it lies on the computer. A run that takes pictures never reads such a file and shows the made-up Alex Mercer instead (`PersonalProfile.Pictured`, the one place that decides it; every new reader of an own file asks there first). So `look.py shots LIST --scene personal` and `look.py test --personal` may photograph it; both give the app an empty home folder besides, and the first throws its pictures away if the log does not say "the made-up person, the made-up years ahead". Never open `~/.why-personal/` or `LocalPersonal/`, never print a value of them. `look.py test --own` runs the scene with one's own files, without a single picture; it is for the owner.
 - `Builds/Linux` is the owner's own build. Never write there. Yours go to `Builds/Look`.
 - The repository is public: nothing from Unity's package samples, no pictures without a free licence, no keys, no private paths.

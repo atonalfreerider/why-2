@@ -115,9 +115,8 @@ namespace Why.Economy.Layers
         {
             var b = new LineMeshBuilder();
             float id = Id(Part.Figure);
-            b.AddSegment(at, at + Vector3.up * 2.2f, White, 3.5f, 0, id);
-            Ring(b, id, at + Vector3.up * 2.6f, .38f, White, 3, true);
-            b.AddSegment(at + Vector3.up * 1.5f + Vector3.forward * .7f, at + Vector3.up * 1.5f - Vector3.forward * .7f, White, 3, 0, id);
+            // a head, looking toward the ruler of what may come
+            MindDiagram.Head(b, at + Vector3.up * .15f, 2.9f, White, 3, id, 1, right);
             Ring(b, id, at, 1.2f, WithAlpha(White, .8f), 2.2f, false);
             // The cushion: the gold arc fills a tenth of the ring per year of spending (net worth with the home, so it is
             // not held to the model's three years of financial assets), a tick at each year.

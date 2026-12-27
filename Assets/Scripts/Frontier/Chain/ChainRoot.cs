@@ -47,7 +47,7 @@ namespace Why.Frontier
         public const float Pitch = 5f;
 
         /// <summary>What the interface leaves free of the screen, from its lower left corner: the mode's words and the lens bar stay clear.</summary>
-        public static Rect Free => Upright ? new Rect(0.03f, 0.235f, 0.94f, 0.565f) : new Rect(0.03f, 0.125f, 0.94f, 0.845f);
+        public static Rect Free => Upright ? new Rect(0.03f, 0.27f, 0.94f, 0.53f) : new Rect(0.03f, 0.125f, 0.94f, 0.845f);
 
         public static Vector3 ToWorld(Vector3 chain) => Transform.TransformPoint(chain);
         public static Vector3 ToChain(Vector3 world) => Transform.InverseTransformPoint(world);

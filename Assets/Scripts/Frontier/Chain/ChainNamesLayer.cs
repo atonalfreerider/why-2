@@ -65,7 +65,7 @@ namespace Why.Frontier
         public override int Order => 80;
 
         /// <summary>Names at the first glance, how many more each time the camera comes twice as near, and how many fewer twice as far; some stay.</summary>
-        const int Far = 14, FarUpright = 8, More = 11, Fewer = 6, Least = 3;
+        const int Far = 14, FarUpright = 12, More = 11, Fewer = 6, Least = 3;
 
         /// <summary>Letters, px of a screen 1080 high: a name, and the picked one; on an upright screen all are a little larger.</summary>
         const float Size = 16.5f, Main = 21, Upright = 1.06f;

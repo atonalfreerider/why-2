@@ -197,7 +197,22 @@ namespace Why.Frontier
         }
 
         /// <summary>What comes in, or null: "$156 billion comes in a year".</summary>
-        internal static string Income(ChainNet.Node n) => n.usd > 0 ? Income(n.usd) : null;
+        internal static string Income(ChainNet.Node n) => n.usd > 0 ? !Gone && Laws.ComingUnder.Firm(n.id) != null ? Dated(n) : Income(n.usd) : null;
+
+        /// <summary>
+        /// A firm whose forecast starts from its last four quarters: a figure here that is a yearly pace, or of another year, says which,
+        /// or the two would read as a fall.
+        /// </summary>
+        static string Dated(ChainNet.Node n)
+        {
+            string of = n.period ?? "";
+            if (of.StartsWith("yearly pace", StringComparison.Ordinal)) return Dollars(n.usd) + " a year, by its pace" + of.Substring("yearly pace".Length);
+            bool business = of.StartsWith("fiscal ", StringComparison.Ordinal);
+            string digits = business ? of.Substring("fiscal ".Length) : of.Length >= 4 ? of.Substring(0, 4) : "";
+            if (!int.TryParse(digits, NumberStyles.None, CultureInfo.InvariantCulture, out int year) || of.StartsWith("20", StringComparison.Ordinal) && of.Length > 4 && of[4] != ',') return Income(n.usd);
+            if (business) return $"In its business year {year} {Dollars(n.usd)} came in";
+            return year < (int)FrontierState.Today ? $"In {year} {Dollars(n.usd)} came in" : $"{Dollars(n.usd)} comes in a year, reckoned for {year}";
+        }
 
         static string Income(double usd) => Gone ? $"In {ChainState.Net.Moments[ChainState.Net.Now].year} {Dollars(usd)} came in" : Dollars(usd) + " comes in a year";
 

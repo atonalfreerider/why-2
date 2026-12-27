@@ -7,8 +7,8 @@ namespace Why.Laws
 {
     /// <summary>
     /// The coming years of a firm and of a state, from the forecasts locked on 27 December 2026 (<see cref="TodayBook"/>). With a year ahead on
-    /// the time bar, the card of a firm or a state that has such a forecast shows it; its other card (as firms like it went, the lands' incomes)
-    /// is one button away, and on today's card one button leads here. It draws nothing on the map and does nothing while no card is asked for.
+    /// the time bar, but none past what was locked, the card of a firm or a state that has such a forecast shows it; its other card (as firms
+    /// like it went, the lands' incomes) is one button away, and on today's card and on a card of a farther year one button leads here. It draws nothing on the map and does nothing while no card is asked for.
     /// </summary>
     [GraphScenes(GraphScene.Why)]
     public sealed class ComingLayer : GraphLayer
@@ -45,24 +45,38 @@ namespace Why.Laws
             });
         }
 
-        /// <summary>The year on the time bar has not come.</summary>
-        static bool Ahead => FrontierState.Year > FrontierState.Today + 0.5f;
+        /// <summary>
+        /// The year on the time bar has not come, and what was locked still speaks of it: up to a year after the last date a forecast was
+        /// made for. Farther on the older card says more.
+        /// </summary>
+        static bool Speaks(float last) => FrontierState.Year > FrontierState.Today + 0.5f && FrontierState.Year <= last + 1;
 
-        // the last pick asked about below, and whether anything was locked for it: asked every frame, so not looked up anew
+        static float Last(TodayBook.Firm f)
+        {
+            float last = 0;
+            foreach (TodayBook.Dated d in f.sales) last = Mathf.Max(last, d.at);
+            foreach (TodayBook.Chance c in f.ten) last = Mathf.Max(last, c.at);
+            return last;
+        }
+
+        static float Last(TodayBook.Group states) => states.dates[states.dates.Length - 1].at;
+
+        // the last pick asked about below, and the last date locked for it: asked every frame, so not looked up anew
         static Pick claimed;
-        static bool locked;
+        static float locked;
 
         /// <summary>Whether the card of this pick shows the coming years now: then other marks of its future stay away.</summary>
         public static bool Claims(Pick pick)
         {
-            if (!Here || !Ahead || ReferenceEquals(pick, turned)) return false;
+            if (!Here || ReferenceEquals(pick, turned)) return false;
             if (!ReferenceEquals(pick, claimed))
             {
                 claimed = pick;
-                locked = FirmOf(pick) != null || StateOf(pick) != null;
+                TodayBook.Firm f = FirmOf(pick);
+                locked = f != null ? Last(f) : StateOf(pick) != null ? Last(Group("states")) : -1;
             }
 
-            return locked;
+            return locked > 0 && Speaks(locked);
         }
 
         static bool Here => LawDesk.Today != null && FrontierMode.Now == Mode.Where && !FrontierWalk.Running && (GraphRoot.Instance == null || !GraphRoot.Instance.TourActive);
@@ -87,11 +101,13 @@ namespace Why.Laws
             TodayBook.State s = f == null ? StateOf(pick) : null;
             if (f == null && s == null) return usual;
             TodayBook.Group group = Group(f != null ? "firms" : "states");
-            if (!Ahead)
+            if (!Speaks(f != null ? Last(f) : Last(group)))
             {
+                // from a past year the way does not lead here
+                if (FrontierState.Year < FrontierState.Today - 0.5f) return usual;
                 // on to the first date of a firm's forecast, or to the last one of a state's
-                float to = f != null ? (f.sales.Length > 0 ? f.sales[0].at : group.dates[1].at - 1) : group.dates[group.dates.Length - 1].at - 1;
-                return usual?.Button("Coming years", () => FrontierState.Year = Mathf.Floor(to));
+                float to = f != null ? (f.sales.Length > 0 ? f.sales[0].at : group.dates[1].at - 1) : Last(group) - 1;
+                return usual?.Button(FrontierState.Year > FrontierState.Today + 0.5f ? "Its coming years" : "Coming years", () => FrontierState.Year = Mathf.Floor(to));
             }
 
             if (ReferenceEquals(pick, turned) && usual != null)
@@ -125,9 +141,9 @@ namespace Why.Laws
             bool other = ReferenceEquals(pick, second);
             (f != null ? (ComingPart)firm : state).Side = other ? 1 : 0;
             card.Button("Today", () => FrontierState.Year = FrontierState.Today);
-            if (ScreenLayout.IsPortrait && (f != null ? f.sales.Length > 0 && (f.keeps != null || f.ten.Length > 0) : state.HasYes))
+            if (ScreenLayout.IsPortrait && (f == null || f.sales.Length > 0 && (f.keeps != null || f.ten.Length > 0)))
             {
-                card.Button(f != null ? other ? "Its sales" : "Keeps and rank" : other ? "People and growth" : "Votes and war", () =>
+                card.Button(f != null ? other ? "Its sales" : "Keeps and rank" : other ? "People and output" : "Growth and votes", () =>
                 {
                     second = other ? null : pick;
                     FrontierCards.AskAgain();
@@ -148,19 +164,21 @@ namespace Why.Laws
 
         // ---------------------------------------------------------------- for a list of pictures
 
-        /// <summary>coming=nvidia, coming=CHN, coming=Germany (a country inside a land, spaces as underscores), coming=none.</summary>
+        /// <summary>
+        /// coming=nvidia, coming=CHN, coming=Germany (a country inside a land, spaces as underscores), coming=none. A state is asked for
+        /// first: the search of the firms takes parts of names, and would find Inditex for IND.
+        /// </summary>
         static void Choose(string v)
         {
             turned = second = null;
             string name = v.Replace('_', ' ');
+            TodayBook.State s = LawDesk.Today == null ? null : LawDesk.Today.StateOf(v) ?? Array.Find(LawDesk.Today.states, x => string.Equals(x.name, name, StringComparison.OrdinalIgnoreCase));
+            int zone = FrontierRoot.Land.ZoneOf(s != null ? s.id : v);
             if (v == "none") FrontierState.Picked = null;
-            else if (FrontierCompaniesLayer.Find(v, out Pick p)) FrontierState.Picked = p;
-            else if (FrontierRoot.Land.ZoneOf(v) >= 0) FrontierState.Picked = FrontierPlaces.Land(FrontierRoot.Land.ZoneOf(v));
-            else
-            {
-                TodayBook.State s = LawDesk.Today?.StateOf(v);
-                if (!FrontierSearch.Visit(s != null ? s.name : name)) Debug.LogError($"[Why] coming: nobody knows '{v}'");
-            }
+            else if (zone >= 0) FrontierState.Picked = FrontierPlaces.Land(zone);
+            else if (s == null && FrontierCompaniesLayer.Find(v, out Pick p)) FrontierState.Picked = p;
+            // the box knows one of them by a shorter name
+            else if (!FrontierSearch.Visit(s == null ? name : s.id == "COD" ? "Democratic Republic of Congo" : s.name)) Debug.LogError($"[Why] coming: nobody knows '{v}'");
         }
     }
 }

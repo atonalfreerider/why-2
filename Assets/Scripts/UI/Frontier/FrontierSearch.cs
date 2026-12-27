@@ -142,7 +142,8 @@ namespace Why.UI
             if (portrait) HudKit.PlaceTopLeft(box, HudKit.PortraitMargin, HudKit.PortraitMargin + safeTop - 3, new Vector2(width, BoxHeight));
             else box.Place(new Vector2(1, 1), new Vector2(1, 1), new Vector2(-Aside, -20), new Vector2(width, BoxHeight));
             FrontierUi.Solid(box, portrait);
-            FrontierUi.Solid(list, portrait);
+            // the list lies over whatever card stands, and a wide one would show through it
+            FrontierUi.Solid(list, true);
             hint.text = Hint;
             key.gameObject.SetActive(!portrait);
             float wide = portrait ? size.x - 2 * HudKit.PortraitMargin : Width;

@@ -20,6 +20,7 @@ import today                                                                    
 
 OUT = HERE.parents[2] / "Assets/Resources/Data/laws/today.json"
 FRONT = 14                                                                                   # as many names at first glance
+HELD_SALES, HELD_KEEPS = 77, 72                                                              # of 100 such ranges, so many held when tried on the past
 MONTHS = "January February March April May June July August September October November December".split()
 
 
@@ -36,6 +37,52 @@ def of100(p):
 
 def money(x):
     return f"{x / 1000:.2f} trillion dollars" if x >= 1000 else f"{x:,.0f} billion dollars" if x >= 10 else f"{x:.1f} billion dollars"
+
+
+def between(a, b):
+    """"290 and 560 billion dollars": the unit once where both ends have the same."""
+    x, y = money(a), money(b)
+    unit = y[y.index(" "):]
+    return f"{x[:-len(unit)] if x.endswith(unit) else x} and {y}"
+
+
+def bare(x):
+    """The number alone, where the sentence has already named billions of dollars."""
+    return money(x).replace(" billion dollars", "")
+
+
+def cents(x):
+    """Whole cents, without a minus before nothing."""
+    return f"{round(x) + 0}"
+
+
+def keeps_text(a):
+    """What it keeps of each dollar, and before or after what: that is in the unit of the locked forecast."""
+    when = a["unit"].split(", ", 1)[1]
+    now = f"Keeps {cents(a['now'])} cents of each dollar {when}. In three years: {cents(a['middle'])}"
+    if a["now"] < 0:
+        now = f"Loses {cents(-a['now'])} cents of each dollar it takes in, {when}. In three years it " + (f"loses {cents(-a['middle'])}" if round(a["middle"]) < 0 else f"keeps {cents(a['middle'])}")
+    return f"{now}, eight times of ten between {cents(a['low'])} and {cents(a['high'])}."
+
+
+def alone_in_2026(s, g):
+    """The year that is ending, where it went far from the mean of the five that stands beside it."""
+    x, mean = s["growth"]["2026"], g["now"]
+    if abs(x - mean) < 2 and (x < 0) == (mean < 0):
+        return ""
+    return f" In 2026 alone, by the IMF, it {'shrinks' if x < 0 else 'grows'} by {abs(x):.1f}."
+
+
+def growth_held(s):
+    """What became of such ranges in the past, for states as rich as this one: as they were, or only after they were widened."""
+    held, wider = json.loads((HERE / "learned.json").read_text(encoding="utf-8"))["growth"]["held_and_widened_by_wealth"][
+        ("under 8,000", "8,000 to 20,000", "over 20,000")[learn.Growth.wealth(1000 * s["output_ppp"] / s["people"] / 1.55)]]       # in the money of 2011, as today.py reckons it
+    return "Widened until 80 of 100 held in the past." if wider > 1 else f"Of 100 such ranges, {round(100 * held)} held in the past."
+
+
+def counted_lists(a, b):
+    n, m = a["learned"].split()[0], b["learned"].split()[0]
+    return f"Counted from {n} pairs of lists since 2006" + ("." if n == m else f" for 2027, {m} for 2031.")
 
 
 def why_state(s):
@@ -120,36 +167,56 @@ def build(book, locked):
     def span(x, how):
         return dict(now=x["now"], low=x["low"], middle=x["middle"], high=x["high"], text=how(x).replace(" -", " \u2212"))
 
+    def marks(x, form):                                                                       # the numbers at the marks, as the sentence writes them
+        return [form(x[k]).replace("-", "\u2212") for k in ("now", "low", "middle", "high")]
+
     lands = []
     for s in big:
-        i, land = s["id"].lower(), ("the " if s["id"] in today.THE else "") + s["name"]
+        i = s["id"].lower()
         p, g, v, w = (f[f"{i}.{k}"] for k in ("people-2031", "growth-2031", "voters-2030", "war-2031"))
-        lands.append(dict(id=s["id"], name=s["name"], people=span(p, lambda x: f"{x['now']:,.0f} million people today. 2031: {x['middle']:,.0f} million, eight times of ten between {x['low']:,.0f} and {x['high']:,.0f}."),
-                          growth=span(g, lambda x: f"Grew {x['now']} in 100 a year. To 2031: {x['middle']} a year, eight times of ten between {x['low']} and {x['high']}. The IMF expects {x['beside']['IMF_2031']} in 2031."),
-                          makes=[round(g["makes_2026"]), round(g["makes_2031"])], makesText=f"Makes {money(g['makes_2026'])} worth a year, by what money buys there. 2031: about {money(g['makes_2031'])} in today's prices.",
-                          voters=dict(chance=v["chance"], reader=word(v), text=f"Ruled by its voters in 2030: {of100(v['chance'])} of 100 states like it."),
-                          war=dict(chance=w["chance"], reader=word(w), text=f"A new war against another state by 2031: {of100(w['chance'])} of 100 states in any five years. No other law did better.")))
+        makes = [round(g["makes_2026"]), round(g["makes_2031"])]
+        span5 = [round(g["makes_2026"] * (1 + g[k] / 100) ** 5) for k in ("low", "high")]      # the same range as of the growth, over the five years
+        yes = lambda a, text: dict(chance=a["chance"], reader=word(a), says=f"reading model: {of100(word(a))} of 100", text=text)
+        d = 1 if p["high"] - p["low"] < 3 and p["high"] < 100 else 0                                # "between 22 and 23" says nothing
+        unit = g["makes_2026"] >= 1000
+        worth = lambda v: f"{v / 1000:.2f}" if unit else f"{v:,.0f}"
+        lands.append(dict(id=s["id"], name=s["name"],
+                          people=dict(span(p, lambda x: f"{x['now']:,.{d}f} million people today. 2031: {x['middle']:,.{d}f} million, eight times of ten between {x['low']:,.{d}f} and {x['high']:,.{d}f}."),
+                                      marks=marks(p, lambda v: f"{v:,.{d}f}"), post="today", basis="The UN\u2019s count and its own range."),
+                          growth=dict(span(g, lambda x: f"Grew {x['now']} in 100 a year over the last five years.{alone_in_2026(s, x)} To 2031: {x['middle']} a year, eight times of ten between {x['low']} and {x['high']}."
+                                                        f" The IMF expects {x['beside']['IMF_2027']} in 2027 and {x['beside']['IMF_2031']} in 2031."), marks=marks(g, lambda v: f"{v:.1f}"), post="last five years", basis=growth_held(s),
+                                      brief=f"{g['middle']} in 100 a year, eight times of ten between {g['low']} and {g['high']}. {growth_held(s)}".replace("-", "\u2212")),
+                          makes=makes, makesRange=span5, makesPosts=["today", "2031"], makesMarks=[worth(v) for v in (g["makes_2026"], span5[0], g["makes_2031"], span5[1])],
+                          makesHead=f"What it makes in a year, {'trillion' if unit else 'billion'} dollars",
+                          makesText=f"Makes {money(g['makes_2026'])} worth a year, by what money buys there. 2031: about {money(g['makes_2031'])} in today\u2019s prices, eight times of ten between {between(*span5)}.",
+                          voters=yes(v, f"Ruled by its voters in 2030: {of100(v['chance'])} of 100 states like it."),
+                          war=yes(w, f"A new war against another state, with a thousand dead in a year, by 2031: {of100(w['chance'])} of 100 states in any five years. No other law did better.")))
     made = []
     for s in firms:
         i, x = s["id"], {}
         name = s["name"].split(" (")[0]
         if f"{i}.sales-next" in f:
-            x["sales"] = [dict(at=float(a["settle"]["when"][:4]) + int(a["settle"]["when"][5:]) / 12, **span(a, lambda x, a=a: f"{MONTHS[int(a['settle']['when'][5:]) - 1]} {a['settle']['when'][:4]}: {money(x['middle'])} in a year, eight times of ten between {money(x['low'])} and {money(x['high'])}."))
+            sold = money(f[f"{i}.sales-next"]["now"])
+            date = lambda a: f"{MONTHS[int(a['settle']['when'][5:]) - 1]} {a['settle']['when'][:4]}"
+            x["sales"] = [dict(at=float(a["settle"]["when"][:4]) + int(a["settle"]["when"][5:]) / 12, rare=bool(a.get("notes")),
+                               **span(a, lambda x, a=a: f"{date(a)}: {money(x['middle'])} in a year, eight times of ten between {between(x['low'], x['high'])}."),
+                               # short, for the Tree, where only a few lines have room
+                               brief=f"{sold} in its last four quarters. {date(a)}: {bare(a['middle'])}, eight times of ten between {bare(a['low'])} and {bare(a['high'])}; of 100 such ranges, {HELD_SALES} held.")
                           for a in (f[f"{i}.sales-next"], f[f"{i}.sales-third"])]
             x["salesNow"] = f"Sold {money(f[f'{i}.sales-next']['now'])} worth in its last four quarters."
         if f"{i}.keeps-third" in f:
             a = f[f"{i}.keeps-third"]
-            x["keeps"] = span(a, lambda x: f"Keeps {x['now']:.0f} cents of each dollar. In three years: {x['middle']:.0f}, eight times of ten between {x['low']:.0f} and {x['high']:.0f}.")
+            x["keeps"] = dict(span(a, keeps_text), rare=bool(a.get("notes")))
         if f"{i}.ten-2027" in f:
-            x["ten"] = [dict(at=float(y) + 1, chance=f[f"{i}.ten-{y}"]["chance"], reader=word(f[f"{i}.ten-{y}"]), text=f"Among the ten most valuable at the end of {y}: {of100(f[f'{i}.ten-{y}']['chance'])} of 100.") for y in ("2027", "2031")]
+            x["ten"] = [dict(at=float(y) + 1, chance=f[f"{i}.ten-{y}"]["chance"], reader=word(f[f"{i}.ten-{y}"]), text=f"Among the ten most valuable at the end of {y}: {of100(f[f'{i}.ten-{y}']['chance'])} of 100.",
+                             brief=f"Among the ten most valuable at the end of {y}: {of100(f[f'{i}.ten-{y}']['chance'])} of 100. Counted from {f[f'{i}.ten-{y}']['learned'].split()[0]} pairs of lists since 2006.") for y in ("2027", "2031")]
+            x["tenBasis"] = counted_lists(f[f"{i}.ten-2027"], f[f"{i}.ten-2031"])
             x["place"] = f[f"{i}.ten-2027"]["now"]
-        marks = sorted({n for k in ("sales-next", "sales-third", "keeps-third") for n in f.get(f"{i}.{k}", {}).get("notes", [])})
-        x["rare"] = bool(marks)
         made.append(dict(id=i, name=name, **x))
     return dict(made=book["made"], locked=locked, title="A head is as solid as its chance.", never="Health, scandals and plans are not in the count. This is not about the person.",
                 readerIs="A reading model that knows the names gives its own word. It has no weight here; from the end of 2027 on we count who was nearer.",
                 rare="Hardly any firm like it in the past: read the range, not the middle.",
-                held=dict(sales="Of 100 such ranges, 77 held in the past.", keeps="Of 100 such ranges, 72 held in the past.", growth="Meant to hold 80 of 100."),
+                held=dict(sales=f"Of 100 such ranges, {HELD_SALES} held in the past.", keeps=f"Of 100 such ranges, {HELD_KEEPS} held in the past."),
                 groups=groups, heads=out, states=lands, firms=made)
 
 

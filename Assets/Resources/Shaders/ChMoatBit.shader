@@ -55,7 +55,7 @@ Shader "Why/ChMoatBit"
                 float4 b = LOAD_TEXTURE2D_LOD(_MoBits, int2(i, 1), 0), c = LOAD_TEXTURE2D_LOD(_MoBits, int2(i, 2), 0), d = LOAD_TEXTURE2D_LOD(_MoBits, int2(i, 3), 0);
                 float3 along = normalize(b.xyz), n = c.xyz, across = normalize(cross(n, along));
                 // a plate is a triangle with its corner the way it points; a panel is long and narrow; a drop is a streak
-                o.place = a.xyz + a.w * (along * v.at.y + across * v.at.z * (b.w > 2.5 ? 1.0 : b.w > 1.5 ? 0.10 : 0.34));
+                o.place = a.xyz + a.w * (along * v.at.y + across * v.at.z * (b.w > 2.5 ? 1.0 : b.w > 1.5 ? 0.10 : 0.20));
                 o.normal = normalize(n);
                 float px;
                 o.positionCS = ChainClip(o.place, px);

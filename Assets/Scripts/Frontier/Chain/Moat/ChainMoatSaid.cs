@@ -398,7 +398,7 @@ namespace Why.Frontier
         {
             ChainMoatStage.Rival r = stage.Rivals[k];
             Vector2 tip = stage.See(r.Rest);
-            float z = stage.Zoom, half = 0.5f * names[k].Width, tall = Half(names[k]), y = tip.y + (stage.Moat.Any ? 46 : 50) * z, x = tip.x;
+            float z = stage.Zoom, half = 0.5f * names[k].Width, tall = Half(names[k]), y = stage.Moat.Any ? Mathf.Max(tip.y + 30 * z, stage.See(stage.Crest(r)).y + 14) : tip.y + 50 * z, x = tip.x;
             if (!stage.Moat.Any)
             {
                 float middle = stage.See(ChainGpu.Now.At[stage.Node.Index]).x;

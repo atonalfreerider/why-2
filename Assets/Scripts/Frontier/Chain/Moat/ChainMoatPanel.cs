@@ -179,7 +179,8 @@ namespace Why.Frontier
             {
                 Vector3 p = cam.WorldToScreenPoint(ChainRoot.ToWorld(stage.Centre - Vector3.right * MoatRings.Outer(stage.Ring)));
                 x = p.x - 200 * k;
-                y = p.y;
+                // under the word that nobody tries, which stands level with the middle
+                y = p.y - (36 + 0.5f * line.y) * k;
             }
 
             float broad = Mathf.Clamp(x / k - (stage.Named > 0 ? 78 : 44) - HudKit.Margin, 190, 300);

@@ -29,7 +29,7 @@ namespace Why.Frontier
         const int Steps = 48, MostStems = 16, MostBits = 256;
 
         /// <summary>So many small ones stand beside one that anyone can copy; how many plates one of those who try has at least and at most; and the most drops of gold.</summary>
-        const int Crowd = 14, Few = 3, Many = 40, Drops = 30;
+        const int Crowd = 14, Few = 1, Many = 40, Drops = 30;
 
         /// <summary>The panels of a ring from near.</summary>
         const int Panels = 22;
@@ -50,6 +50,12 @@ namespace Why.Frontier
         /// On a screen 1080 high: half the breadth of its crown; how far out the last ring may lie; and from one ring to the next at most.
         /// </summary>
         static float CrownHalf => ChainRoot.Upright ? 100 : 140;
+
+        /// <summary>No plate is drawn larger than this: one who keeps little has a small crown, and it stays small beside its rivals.</summary>
+        const float Largest = 40;
+
+        /// <summary>Half the breadth of the crown in the middle, in pixels of a screen 1080 high.</summary>
+        static float Across(ChainNet.Node n) => Mathf.Min(CrownHalf, Largest * ChainPad.Reach * Mathf.Sqrt(Mathf.Max(1, Mathf.CeilToInt((float)ChainTreeLaw.Leaves(n) / ChainLeavesLayer.Few))));
 
         static float Farthest => ChainRoot.Upright ? 390 : 455;
 
@@ -335,7 +341,7 @@ namespace Why.Frontier
             bool tall = ChainRoot.Upright;
             float wide = rig.Cam.pixelWidth, high = rig.Cam.pixelHeight, scale = Mathf.Min(wide, high) / 1080f;
             float reach = Mathf.Max(1e-4f, ChainGpu.Now.Reach[n.Index]), row = 0.019f * b.Leaf / Mathf.Max(1e-6f, ChainTree.Whole.Leaf);
-            float px = m.Any ? CrownHalf / reach : Mathf.Min(1.1f * 26 / row, (tall ? 110 : 200) / reach);
+            float px = m.Any ? Across(n) / reach : Mathf.Min(1.1f * 26 / row, (tall ? 110 : 200) / reach);
             Vector3 middle = m.Any ? Lie(n, px).Middle : b.At;
             float outer = m.Any ? MoatRings.Outer(Lie(n, px)) * px : reach * px, over = (b.At.y + b.Tall - middle.y) * px;
             px *= scale;
@@ -363,7 +369,7 @@ namespace Why.Frontier
             ChainField.Moat m = ChainField.Now.Of(n);
             ChainGpu g = ChainGpu.Now;
             int i = n.Index;
-            float years = ChainMoatWords.Rows(m), inner = 1.3f * CrownHalf, step = Mathf.Min(Apart, (Farthest - inner) / Mathf.Max(1, MoatRings.Rings(years)));
+            float years = ChainMoatWords.Rows(m), inner = 1.3f * Mathf.Max(Across(n), 0.6f * CrownHalf), step = Mathf.Min(Apart, (Farthest - inner) / Mathf.Max(1, MoatRings.Rings(years)));
             return new MoatRings.Shape
             {
                 Middle = g.At[i] + Vector3.up * ((ChainPad.Middle - 0.16f) * g.Tall[i]), Inner = inner / px, Step = step / px, Broad = 0.66f * step / px,
@@ -620,7 +626,7 @@ namespace Why.Frontier
             int i = node.Index;
             ChainGpu g = ChainGpu.Now;
             float reach = Mathf.Max(1e-4f, g.Reach[i]), row = 0.019f * ChainForm.Now.Of(node).Leaf / Mathf.Max(1e-6f, ChainTree.Whole.Leaf);
-            float px = moat.Any ? CrownHalf / reach : Mathf.Min(1.1f * 26 / row, (ChainRoot.Upright ? 110 : 200) / reach);
+            float px = moat.Any ? Across(node) / reach : Mathf.Min(1.1f * 26 / row, (ChainRoot.Upright ? 110 : 200) / reach);
             unit = 1 / Mathf.Max(1e-3f, px);
             ring = moat.Any ? Lie(node, px) : new MoatRings.Shape { Middle = g.At[i] };
             int shape = (ChainRoot.Upright ? 1 : 0) + 2 * i;
@@ -666,14 +672,36 @@ namespace Why.Frontier
         }
 
         /// <summary>How large a plate of the one in the middle is, and of those who try: the side of its triangle.</summary>
-        float Side => Mathf.Clamp(ChainGpu.Now.Reach[node.Index] / (ChainPad.Reach * Mathf.Sqrt(Mathf.Max(1, crown.Count))), 10 * unit, 24 * unit);
+        float Side => Mathf.Clamp(ChainGpu.Now.Reach[node.Index] / (ChainPad.Reach * Mathf.Sqrt(Mathf.Max(1, crown.Count))), 10 * unit, Largest * unit);
 
         static float Radius(float side, int plates) => ChainPad.Reach * Mathf.Sqrt(plates) * side;
+
+        /// <summary>The side of a plate of those who try: as large as in the middle, smaller where one of them would not stay small with that.</summary>
+        float Theirs
+        {
+            get
+            {
+                int most = 1;
+                foreach (Rival r in rivals) most = Mathf.Max(most, r.Leaves);
+                return Mathf.Min(Side, Broadest * unit / (ChainPad.Reach * Mathf.Sqrt(most)));
+            }
+        }
+
+        /// <summary>No crown of one who tries is broader than this on each side of its stem, in pixels.</summary>
+        const float Broadest = 56;
+
+        /// <summary>The far edge of the crown of one who tries: its name stands over that.</summary>
+        internal Vector3 Crest(Rival r)
+        {
+            float radius = Radius(Theirs, r.Leaves);
+            // with the plates that reach furthest
+            return r.Rest + new Vector3(0, 0.2f * radius, radius + 0.8f * Theirs);
+        }
 
         /// <summary>Where the plate it has sent is: on its way from its crown toward the middle, as far as the moat lets it.</summary>
         Vector3 Gets(Rival r, float got)
         {
-            Vector3 home = r.Tip + Vector3.up * (1.3f * Side);
+            Vector3 home = r.Tip + Vector3.up * (0.45f * Theirs);
             if (!moat.Any) return home;
             ChainGpu g = ChainGpu.Now;
             int i = node.Index, all = MoatRings.Rings(ring.Years);
@@ -783,7 +811,7 @@ namespace Why.Frontier
                 }
 
                 // it bends as one branch from its root to under its crown
-                Vector3 top = r.Tip - Vector3.up * (0.35f * Radius(Side, r.Leaves)), a = r.Root, b = Vector3.Lerp(a, new Vector3(r.Rest.x, top.y, r.Rest.z), 0.72f), c = top - Vector3.up * (0.22f * (top.y - a.y)), last = a;
+                Vector3 top = r.Tip - Vector3.up * (0.35f * Radius(Theirs, r.Leaves)), a = r.Root, b = Vector3.Lerp(a, new Vector3(r.Rest.x, top.y, r.Rest.z), 0.72f), c = top - Vector3.up * (0.22f * (top.y - a.y)), last = a;
                 float thinner = (moat.Any ? 1 : 0.62f) * unit, length = 0;
                 for (int s = 0; s < Steps; s++)
                 {
@@ -910,7 +938,7 @@ namespace Why.Frontier
             bitCount = 0;
             float shown = Smooth(open);
             bool gold = ChainForm.Now.Leaves(node).y >= 1;
-            float side = Side;
+            float side = Theirs;
             for (int k = 0; k < rivals.Count; k++)
             {
                 Rival r = rivals[k];
@@ -927,7 +955,7 @@ namespace Why.Frontier
 
                 // the plate it has sent, and the one it brings home
                 if (r.Got > 0.02f) Bit(r.Sent, 0.85f * side * here, Back, Up, 3, 2.9f * shown, Tier(r.Works, 0.5f), 5.5f + k);
-                if (r.Carries) Bit(r.Got > 0.02f ? r.Sent + new Vector3(0, 0, 0.9f * side) : r.Tip + Vector3.up * (1.3f * side), 0.75f * side * here, Back, Up, 3, 3.2f * shown, gold ? -1 : Tier(node.works, 0.6f), 9.5f);
+                if (r.Carries) Bit(r.Got > 0.02f ? r.Sent + new Vector3(0, 0, 0.9f * side) : r.Tip + Vector3.up * (0.45f * side), 0.75f * side * here, Back, Up, 3, 3.2f * shown, gold ? -1 : Tier(node.works, 0.6f), 9.5f);
             }
 
             if (moat.Any)

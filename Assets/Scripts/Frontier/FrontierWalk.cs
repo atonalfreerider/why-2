@@ -5,12 +5,13 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using Why.Laws;
 using Why.UI;
 
 namespace Why.Frontier
 {
     /// <summary>
-    /// "Show me around": the present in a dozen stops, for whoever sees it first: the tree of causes, the map of power, one person
+    /// "Show me around": the present in fifteen stops, for whoever sees it first: the tree of causes, the map of power, one person
     /// in the river of money, what may come. Each stop is one thought. It turns to where that is plain to see, asks the lens for it, and
     /// says it where the frontier always speaks (its sentence, top left), so what is learnt there stays of use. Nothing plays by
     /// itself: the viewer goes on when they like, may look around and click at every stop, and ends at their own place. A stop
@@ -264,10 +265,46 @@ namespace Why.Frontier
             },
             new Stop
             {
+                Mode = Mode.Next, Lens = Lens.People, Go = () => See(NextPicture.Clocks), There = () => NextPictures.Ready(NextPicture.Clocks),
+                // counted in Tools/laws/clock/SCORES.md: how often a law was clearly nearer to what came than "as before"
+                Says = () => Say("39 times the clock was set back, and our laws had to say what comes.", "For matter they beat the simple guess 9 times in 11, for people 4 in 16.")
+            },
+            new Stop
+            {
+                Mode = Mode.Next, Lens = Lens.People, Go = () => See(NextPicture.Stays), There = () => Staying() != null,
+                Says = () => Say("A head is as solid as its chance to stay in office.", Staying())
+            },
+            new Stop
+            {
                 Mode = Mode.Where, Lens = Lens.People, Go = FrontierPlaces.GoWorld,
                 Says = () => Say("You stand in this too.", "Find your place, and the ways that lead up.")
             }
         };
+
+        /// <summary>One of the pictures beside the rivers.</summary>
+        static void See(NextPicture picture)
+        {
+            FrontierMode.Open();
+            NextState.OpenPicture(picture);
+        }
+
+        /// <summary>How many of the leaders of states may still be there at the last date asked: the sum of their chances; null: nothing was forecast.</summary>
+        static string Staying()
+        {
+            TodayBook book = LawDesk.Today;
+            TodayBook.Group states = book == null ? null : Array.Find(book.groups, g => g.id == "states");
+            if (states == null || states.dates.Length < 2 || !NextPictures.Ready(NextPicture.Stays)) return null;
+            float still = 0;
+            int all = 0;
+            foreach (TodayBook.Person p in book.In(states))
+            {
+                if (p.chance.Length == 0) continue;
+                still += p.chance[p.chance.Length - 1];
+                all++;
+            }
+
+            return $"Of {all} leaders of states about {Mathf.RoundToInt(still)} may be left at the {states.dates[states.dates.Length - 1].name}.";
+        }
 
         static bool Known(string id) => ChainState.Net?.Of(id) is ChainNet.Node n && n.Here;
 

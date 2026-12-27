@@ -395,12 +395,15 @@ python3 Tools/look/look.py race                                do two parts touc
 python3 Tools/look/look.py build                               the Linux app into Builds/Look; also finds shaders that do not compile
 python3 Tools/look/look.py shots Tools/look/lists/tree.txt     pictures from a list, all on one sheet
 python3 Tools/look/look.py test                                every view and every stop of both tours (five minutes)
+python3 Tools/look/look.py test --personal                     the scene "Your life", with the made-up person only
+python3 Tools/look/look.py unit                                the Editor's own tests, without its window (about a minute)
+python3 Tools/look/tiles.py --player PLAYER                    all small pictures of the sheet "Ways to see", anew (two minutes)
 python3 Tools/frontier/check_stop.py                           does the app's rule for "What if it stops?" agree with the numbers the tools wrote? (seconds)
 ```
 
 Ready lists lie in `Tools/look/lists`: `tree` (all ways to look at the Tree), `present` (everything the present can show, desktop and phone), `ways-out`
 (from every close view back out; this is where stages stayed empty or black), `hands` (the walk, search, keys, the headset's menu), `clock` (the
-views of the clock), `docs` (the pictures in these pages) and `tiles` (those on the sheet of all views). What the tool runs is the app itself:
+views of the clock), `docs` (the pictures in these pages), `tiles` and `tiles-life` (those on the sheet of all views). What the tool runs is the app itself:
 
 ```
 why.x86_64 -smoketest -screenshots DIR -smokeonly none -smokescene why -smokeextra frontier-shots -frshots shots.txt
@@ -426,6 +429,19 @@ Keys have the names of Unity's `Key` (`key=L`, `Digit5`, `Slash`, `Enter`, `Esca
 The Tree has words of its own: `mode=why` or `next`, `node=nvidia` (`none` lets go), `moat=tsmc`, `law=erode lawtime=.75`, `push=ai-work pushtime=4`,
 `stop=electricity month=3` (or a land, `TWN`), `fate=10` (years ahead, for the node that is picked), `person=hospital-nurse`, `door=future`,
 `year=1900`. Only one of them has the stage at a time.
+
+"What next" has a word for each picture beside the rivers, `tab=year`, `stays`, `clocks` or `none`, and `group=` for a river by its own name. On them:
+"Old clocks" takes `clock=lynx` (one clock; `none` goes back to the map of all), `run=2` (its third old year), `ran=.6` (how far the years have run; 1
+is the end), `point=lynx` (the pointer rests on it) and `unfold=1` (the reason and the sources). "Who stays" takes `stays=firms` (or `states`, `richest`),
+`date=3` (the third date after today), `head=fra` (its card) and `solo=fra,.6` (one head alone, as solid as 60 in 100). The coming years of a firm or a
+state open with `coming=nvidia` or `coming=CHN`; `side=2` turns to their second side, `about=1` says how they were found.
+
+The rules under the Big Bang take `root=stays` (`cheapest`, `likely`, `grows`, `reaches`: near one of the five questions), `rule=light-cone` (the pointer
+rests on this law's piece) and `shown=light-cone` (it is chosen). A law's card opens anywhere with `lawcard=light-cone` (`lawmore=1` unfolds it,
+`lawscroll=.5` moves it), the column of what rules here with `rulelist=1`, and `cause=` opens a turning point of the clock by its id.
+
+The scene "Your life" is photographed only with `look.py shots LIST --scene personal`, and then only with the made-up person: a run that takes pictures never
+opens anybody's own file. Its pictures are `view=ways`, `narrow`, `came` and `before`.
 
 ### Data
 

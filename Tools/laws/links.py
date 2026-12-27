@@ -72,9 +72,7 @@ def steps():
 
 
 def ask(second=False):
-    import concurrent.futures
-
-    from jev import available, call_jev
+    from jev import ask_whole, available, call_jev
     if not available():
         sys.exit("No credential for Jev on this machine.")
     L, S = laws(), steps()
@@ -85,7 +83,7 @@ def ask(second=False):
         fell = {x["step"] for x in json.loads(OUT.read_text(encoding="utf-8"))["steps"] if x["law"] and x["part"] < LEAST}
         S = [s for s in S if s["key"] in fell and s["key"] in SECOND]
 
-    def one(job):
+    def request(job):
         s, ids = job
         q = {}
         for i in ids:
@@ -94,7 +92,11 @@ def ask(second=False):
                                "criteria": {"true": "The step from cause to effect works in the way the law says.", "false": "The law speaks of something else than what happened in this step."}}
             q["part|" + i] = {"type": "noul", "instructions": f"Was what this law describes at work when `cause` led to `effect`? {law}",
                               "criteria": {"true": "What the law describes was one of the things going on in this step.", "false": "The law is about something that played no part in this step."}}
-        a = call_jev({"cause": s["cause"], "effect": s["effect"], "how it happened": s["how"]}, q)
+        return {"cause": s["cause"], "effect": s["effect"], "how it happened": s["how"]}, q
+
+    def one(job):
+        s, ids = job
+        a = call_jev(*request(job))
         return s["key"], {i: [round(float(a[k + i]["noul"]), 3) for k in ("whole|", "part|")] for i in ids}
 
     jobs = []
@@ -105,8 +107,8 @@ def ask(second=False):
         ids = rng.sample(pool, 3) + ([c] if c else [])
         rng.shuffle(ids)
         jobs.append((s, ids))
-    with concurrent.futures.ThreadPoolExecutor(8) as pool:
-        got = dict(pool.map(one, jobs))
+    # one request that fails costs only itself: the other answers wait for the next run (jev.ask_whole)
+    got = dict(ask_whole(one, jobs, 8, lambda job: job[0]["key"], request, str(OUT)))
     if second:
         d = json.loads(OUT.read_text(encoding="utf-8"))
         for x in d["steps"]:

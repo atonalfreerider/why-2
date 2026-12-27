@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Standardized offline Personal Life-Story Analyzer for why-2 (Assets/Scenes/Personal.unity).
+Standardized Personal Life-Story Analyzer for why-2 (Assets/Scenes/Personal.unity). Nothing leaves this computer unless you say --ask-jev.
 
 Any individual can point this script at a local folder containing:
   - Narrated life-story transcripts (*.txt, *.md) — punctuation errors from voice transcription are cleaned automatically
@@ -8,24 +8,25 @@ Any individual can point this script at a local folder containing:
   - Optional Instagram network analysis folder (ig-analysis/{summary.json, first_degree.csv, second_degree.csv, threads.csv})
   - Optional structured seed/blueprint JSON (--blueprint PATH)
 
-Uses TypeSafe Jev (System One, via Tools/jev.py) to run structured, calibrated classifications & scores on:
+Only with --ask-jev does anything leave this computer: the life chapters, the projects and the decisions as they are written, with age,
+place, skills, finances, reach and motives, go to TypeSafe Jev (System One, via Tools/jev.py), an AI service, which scores:
   1. Life chapters (economic impact, agency/autonomy, fulfillment, causal role)
   2. Candidate economic rivers / projects (2026-2027 cash viability, Pareto upside, autonomy fit, friction, verdict)
   3. 2026-2027 strategic decisions (priority score, value-capture vs. happiness balance)
   4. Overall motive archetype & fame-vs-happiness calibration
 
-PRIVACY GUARANTEE:
-  By default writes ONLY to ~/.why-personal/profile.json (outside Git) and optionally copies to
-  gitignored LocalPersonal/profile.json. Never writes personal data into Assets/Resources/.
+PRIVACY:
+  Sends nothing anywhere unless --ask-jev is given. By default writes ONLY to ~/.why-personal/profile.json (outside Git) and optionally
+  copies to gitignored LocalPersonal/profile.json. Never writes personal data into Assets/Resources/.
   Use --sample to regenerate the purely fictional tracked demo profile (Assets/Resources/Data/personal/sample-profile.json).
 
 Usage:
   python3 Tools/personal/analyze.py --input /path/to/my-folder --out ~/.why-personal/profile.json
+  python3 Tools/personal/analyze.py --input /path/to/my-folder --ask-jev      (sends what is named above)
   python3 Tools/personal/analyze.py --sample
 """
 import argparse
 import collections
-import concurrent.futures
 import csv
 import datetime
 import glob
@@ -424,7 +425,8 @@ MACRO_2026_2027 = {
 
 
 def enrich_with_jev(profile):
-    """Calls TypeSafe Jev in parallel to score chapters, candidate economic rivers, and 2026-2027 decisions."""
+    """Calls TypeSafe Jev in parallel to score chapters, candidate economic rivers, and 2026-2027 decisions. A request that fails
+    loses only its own scores: the others are kept, and what was not judged is named."""
     if not jev.available():
         profile["jevMeta"] = {"used": False, "note": "Jev key unavailable; heuristic defaults kept."}
         return profile
@@ -454,34 +456,34 @@ def enrich_with_jev(profile):
         resp = jev.call(state, qs)
         return kind, idx, resp
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
-        for kind, idx, resp in ex.map(run_one, jobs):
-            ans = resp["answers"]
-            model_name = resp.get("model") or model_name
-            u = resp.get("usage") or {}
-            tokens += int(u.get("total_tokens", 0) or (u.get("input_tokens", 0) + u.get("output_tokens", 0)))
+    failed = []
+    for kind, idx, resp in jev.ask_each(run_one, jobs, 4, lambda job: f"{job[0]} {job[1] + 1}", failed):
+        ans = resp["answers"]
+        model_name = resp.get("model") or model_name
+        u = resp.get("usage") or {}
+        tokens += int(u.get("total_tokens", 0) or (u.get("input_tokens", 0) + u.get("output_tokens", 0)))
 
-            if kind == "chapter":
-                ch = profile["timeline"][idx]
-                ch["jevCausalRole"] = ans["causal_role"]["choice"]
-                ch["jevRoleConfidence"] = round(float(ans["causal_role"].get("confidence", 0.0)), 3)
-                ch["jevEconomicLeverage"] = round(float(ans["economic_leverage"]["score"]), 2)
-                ch["jevFulfillment"] = round(float(ans["fulfillment_signal"]["score"]), 2)
-            elif kind == "river":
-                rv = profile["projectsAndRivers"][idx]
-                rv["jevVerdict"] = ans["verdict"]["choice"]
-                rv["jevConfidence"] = round(float(ans["verdict"].get("confidence", 0.0)), 3)
-                rv["jevCashViability"] = round(float(ans["cash_viability_2026_2027"]["score"]), 2)
-                rv["jevParetoUpside"] = round(float(ans["pareto_upside"]["score"]), 2)
-                rv["jevAutonomyFit"] = round(float(ans["autonomy_fit"]["score"]), 2)
-                rv["jevCompositeScore"] = round(
-                    0.45 * rv["jevCashViability"] + 0.30 * rv["jevParetoUpside"] + 0.25 * rv["jevAutonomyFit"], 2
-                )
-            elif kind == "decision":
-                dc = profile["strategicIntelligence2026_2027"]["decisions"][idx]
-                dc["jevPriorityScore"] = round(float(ans["priority_score"]["score"]), 2)
-                dc["jevPriorityConfidence"] = round(float(ans["priority_score"].get("confidence", 0.0)), 3)
-                dc["jevHappinessAlignment"] = round(float(ans["happiness_alignment"]["score"]), 2)
+        if kind == "chapter":
+            ch = profile["timeline"][idx]
+            ch["jevCausalRole"] = ans["causal_role"]["choice"]
+            ch["jevRoleConfidence"] = round(float(ans["causal_role"].get("confidence", 0.0)), 3)
+            ch["jevEconomicLeverage"] = round(float(ans["economic_leverage"]["score"]), 2)
+            ch["jevFulfillment"] = round(float(ans["fulfillment_signal"]["score"]), 2)
+        elif kind == "river":
+            rv = profile["projectsAndRivers"][idx]
+            rv["jevVerdict"] = ans["verdict"]["choice"]
+            rv["jevConfidence"] = round(float(ans["verdict"].get("confidence", 0.0)), 3)
+            rv["jevCashViability"] = round(float(ans["cash_viability_2026_2027"]["score"]), 2)
+            rv["jevParetoUpside"] = round(float(ans["pareto_upside"]["score"]), 2)
+            rv["jevAutonomyFit"] = round(float(ans["autonomy_fit"]["score"]), 2)
+            rv["jevCompositeScore"] = round(
+                0.45 * rv["jevCashViability"] + 0.30 * rv["jevParetoUpside"] + 0.25 * rv["jevAutonomyFit"], 2
+            )
+        elif kind == "decision":
+            dc = profile["strategicIntelligence2026_2027"]["decisions"][idx]
+            dc["jevPriorityScore"] = round(float(ans["priority_score"]["score"]), 2)
+            dc["jevPriorityConfidence"] = round(float(ans["priority_score"].get("confidence", 0.0)), 3)
+            dc["jevHappinessAlignment"] = round(float(ans["happiness_alignment"]["score"]), 2)
 
     # Sort rivers by Jev composite score descending and decisions by Jev priority score descending
     profile.get("projectsAndRivers", []).sort(key=lambda r: (-r.get("jevCompositeScore", 0), -r.get("jevCashViability", 0)))
@@ -496,6 +498,9 @@ def enrich_with_jev(profile):
         "tokens": tokens,
         "judgedAt": datetime.date.today().isoformat(),
     }
+    if failed:
+        profile["jevMeta"]["notJudged"] = failed
+        print("Jev did not answer for: " + "; ".join(failed))
     return profile
 
 
@@ -613,7 +618,8 @@ def main():
     ap.add_argument("--out", default=os.path.expanduser("~/.why-personal/profile.json"), help="Output JSON path (default: ~/.why-personal/profile.json, outside Git)")
     ap.add_argument("--also-copy", help="Optional second local gitignored path (e.g. LocalPersonal/profile.json)")
     ap.add_argument("--sample", action="store_true", help="Write the fictional tracked sample profile to Assets/Resources/Data/personal/sample-profile.json")
-    ap.add_argument("--no-jev", action="store_true", help="Skip live Jev scoring")
+    ap.add_argument("--ask-jev", action="store_true", help="Send the chapters, projects and decisions with age, place, skills, finances, reach and motives to Jev, an AI service, for scores")
+    ap.add_argument("--no-jev", action="store_true", help=argparse.SUPPRESS)        # what it asked for is now so by itself
     args = ap.parse_args()
 
     if args.sample:
@@ -650,8 +656,10 @@ def main():
             existing.update(ig)
             profile["fameProfile"] = existing
 
-    if not args.no_jev:
+    if args.ask_jev and not args.no_jev:
         profile = enrich_with_jev(profile)
+    else:
+        profile.setdefault("jevMeta", {"used": False, "note": "Nothing was sent anywhere; --ask-jev asks for scores."})   # a blueprint may bring its own
 
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:

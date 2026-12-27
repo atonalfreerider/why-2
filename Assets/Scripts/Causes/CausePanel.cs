@@ -632,13 +632,23 @@ namespace Why.Causes
         };
 
         int noteShift;
+        readonly List<(LabelSpec spec, Rect letters, float em)> standing = new List<(LabelSpec, Rect, float)>(64);
 
         /// <summary>
         /// In "Everything" the note never lies on a name: it keeps the place it has while that is free, else takes another, and waits
-        /// unseen while there is none.
+        /// unseen while there is none, or while it would only say again what a name there says ("Big Bang").
         /// </summary>
         void Settle()
         {
+            standing.Clear();
+            root.Labels.Shown(standing);
+            foreach ((LabelSpec spec, Rect _, float _) in standing)
+                if (spec.Glance > 0 && captionText.text.StartsWith(spec.Text, StringComparison.Ordinal))
+                {
+                    captionFade.Snap(0);
+                    return;
+                }
+
             float scale = UiFactory.CanvasScale;
             Vector2 size = caption.sizeDelta, own = caption.anchoredPosition;
             for (int k = -1; k < NoteShifts.Length; k++)

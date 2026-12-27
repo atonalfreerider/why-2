@@ -3,10 +3,14 @@
 made by build_hegemony.py: run that first), with the high ground where the lights are brightest. Writes Assets/Resources/Data/frontier/ground.bytes
 (two 16-bit fields per tile) and land.json (tiles, and where they lie for every measure and year).
 
+Where the lands lie is taken from the land.json that is there: a layout is not found twice alike, and every file with places in it hangs on this one.
+Only --layout looks for new places; after it, make those files again (build.py, build_rivers.py, build_companies.py, build_sky.py, build_future.py,
+build_power.py).
+
 What the ground stores is not a height but a rank: t = -log10(share of the land's people who own more). t = 1: one in ten owns more; t = 2: one in a
 hundred. The app turns the rank into money with the land's own wealth curve for the year shown, so the same ground rises and sinks with time.
 
-    python3 Tools/frontier/land.py [--shapes | --fields | --layout] [preview.png]
+    python3 Tools/frontier/land.py [--fields | --layout] [preview.png]
 """
 import json
 import os
@@ -592,6 +596,16 @@ def write(tiles, pos, power):
     json.dump(meta, open(os.path.join(OUT, "land.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 
+def placed(tiles, power):
+    """Where the lands lie, as land.json has it, for every measure and step."""
+    d = json.load(open(os.path.join(OUT, "land.json"), encoding="utf-8"))
+    ids, order = [t["id"] for t in d["tiles"]], [q["id"] for q in tiles]
+    if sorted(ids) != sorted(order) or d["years"] != power.years + LATER or sorted(m["id"] for m in d["maps"]) != sorted(power.measures):
+        sys.exit("land.json has other tiles, years or measures than the data now: run land.py --layout for new places")
+    of = [ids.index(t) for t in order]
+    return {m["id"]: np.array(m["at"])[of].transpose(1, 0, 2) + (WEST if m["id"] == "people" else 0, 0) for m in d["maps"]}
+
+
 def keep(tiles, pos, path):
     np.savez_compressed(path, pos=json.dumps({m: P.tolist() for m, P in pos.items()}), meta=json.dumps([{k: v for k, v in q.items() if k not in ("U", "V", "sdf", "light", "t")} for q in tiles], default=float),
                         **{f"{q['id']}|{k}": q[k] for q in tiles for k in ("sdf", "light")})
@@ -605,7 +619,7 @@ if __name__ == "__main__":
     power = Power()
     # where the lands lay when the map was as large as its people: that map stays, as "people"
     was = json.load(open(os.path.join(HERE, "layout-people.json"), encoding="utf-8"))["at"]
-    if "--layout" in sys.argv:         # same shapes and ranks, new places
+    if "--layout" in sys.argv and os.path.exists(CACHE):         # same shapes and ranks, new places
         tiles, _ = cached(CACHE)
         r = np.load(os.path.join(HERE, "land-ranks.npz"))
         for q in tiles: q["t"], q["top"] = r[q["id"]], float(r[q["id"]].max())
@@ -615,11 +629,12 @@ if __name__ == "__main__":
         print(round(time.time() - t0, 1), "s")
         sys.exit()
     if "--fields" in sys.argv:         # same shapes and places, new ranks
-        tiles, pos = cached(CACHE)
+        tiles = cached(CACHE)[0]
         fields(tiles)
-    else:
+        pos = placed(tiles, power)
+    else:                              # new shapes and ranks; new places only where there are no shapes of an earlier run to lay out (--layout)
         tiles = build(power)
-        pos = cached(CACHE)[1] if "--shapes" in sys.argv else layout(tiles, power, was)      # new shapes, same places
+        pos = layout(tiles, power, was) if "--layout" in sys.argv else placed(tiles, power)
         keep(tiles, pos, CACHE)
     np.savez_compressed(os.path.join(HERE, "land-ranks.npz"), **{q["id"]: q["t"] for q in tiles})
     os.makedirs(OUT, exist_ok=True)

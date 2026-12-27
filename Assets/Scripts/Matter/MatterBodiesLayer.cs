@@ -260,7 +260,8 @@ namespace Why.Matter
         static float Edge(Look look) => look switch
         {
             Look.Sky or Look.Web => 1.09f,
-            Look.Galaxy or Look.Stars or Look.Nebula or Look.Planets or Look.Rocky => 1.04f,
+            Look.Galaxy or Look.Stars or Look.Nebula or Look.Planets => 1.04f,
+            Look.Rocky => 1.12f, // the splinters of the belt stand out
             Look.Country => 1.09f,
             Look.Village => 1.08f,
             Look.Sun => 1.12f,
@@ -514,13 +515,16 @@ namespace Why.Matter
 
             CameraPose pose = rig.Pose;
             Vector3 a = large.Place.position, b = small.Place.position;
-            // both bodies whole, and the way between them across two thirds of the picture
-            Vector2 sa = rig.Cam.WorldToScreenPoint(a), sb = rig.Cam.WorldToScreenPoint(b);
-            float ra = large.Drawn * rig.PixelsPerUnit(a), rb = small.Drawn * rig.PixelsPerUnit(b);
-            float wide = Mathf.Abs(sa.x - sb.x) + ra + rb, high = Mathf.Abs(sa.y - sb.y) + ra + rb;
-            float closer = Mathf.Clamp(Mathf.Max(wide / (0.62f * Screen.width), high / (0.55f * Screen.height)), 0.22f, 1);
+            // both bodies whole, and the way between them across two thirds of the picture: measured in the world, for what is out of the
+            // picture now has no true place on the screen (from one stop the next wedge may need the camera farther off again)
+            Transform eye = rig.Cam.transform;
+            float depth = Vector3.Dot(pose.Target - eye.position, eye.forward), per = rig.PixelsPerUnit(pose.Target) * depth;
+            float both = large.Drawn + small.Drawn;
+            float wide = Mathf.Abs(Vector3.Dot(b - a, eye.right)) + both, high = Mathf.Abs(Vector3.Dot(b - a, eye.up)) + both;
+            float far = per * Mathf.Max(wide / (0.62f * Screen.width), high / (0.55f * Screen.height));
+            float most = viewDistance > 0 ? viewDistance : pose.Distance;
             pose.Target = Vector3.Lerp(a, b, 0.5f);
-            pose.Distance *= closer;
+            pose.Distance = Mathf.Clamp(far, 0.22f * most, most);
             rig.FlyTo(pose, FrameSeconds);
             framed = small.Rank;
             framedPose = pose;

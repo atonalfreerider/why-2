@@ -1,34 +1,14 @@
 # "What if it stops?": what is still open
 
-Checked on 22 December 2026 against the build of the checkpoint. "Seen": in a picture of the running app. "Read": in the code or data.
+State: 27 December 2026, seen in pictures of a build of this day. "Seen": in a picture of the running app. "Read": in the code or data.
 Picture lines start with `mode=why`.
 
 ## Open, worst first
 
-### 1. Plain steel cuffs stand beside the state hands (small; seen)
-Under Power the line says "At each ring of steel a state can stop the flow", but some rings are closed cuffs from an older drawing, with no hand and no holder.
-What they say is true (a state can close that neck too), but one thing should have one sign. They also stay in every stop picture. **Where:** ChainWoodLayer.cs:320. **Do:** make `there` false, so no cuff is drawn. **Check:** `lens=power`.
-
-### 2. "It climbs no further" and "runs short" ignore things that fall further later (small; seen)
-At month 18 of a stop of America the line is still "TSMC runs short too" while TSMC reads ≈ 0 of 100 (seen). `Further` only asks whether anything is *first* hit later, so something already hit may still fall a long way after that sentence.
-**Where:** ChainWordsStop.cs:675 (`Further`). **Do:** also return true if anything with 20 leaves or more loses over a tenth more after that month.
-**Check:** `stop=USA month=9`, then `month=18`.
-
-### 3. A named crown loses income at month 0 without saying why (small; seen)
-Taiwan stops: NVIDIA and Broadcom read ≈ 89 and ≈ 88 of 100 while the headline speaks of stock that lasts. ASML beside them says "paid".
-**Where:** ChainWordsStop.cs:443. **Do:** drop `!Named.Contains(n) &&`, so named ones say "paid" too. **Check:** `stop=TWN month=0`.
-
-### 4. The button is small and far from the picked thing (small; seen)
-With TSMC picked, "What if it stops?" sits in the card at the top left, far from the crown. Upright there are no offers under Future.
-**Where:** ChainReasons.cs:771; ChainStopBar.cs:61 (`!ScreenLayout.IsPortrait`). **Do:** put the button under the picked name, 44 px high; show two offers upright.
-**Check:** `node=tsmc`; at `@1080x2160`, `lens=future`.
-
-### 5. In a 1280 x 720 window the letters are tiny (small; seen)
-Month marks and names at the crowns are hard to read. **Where:** the label scale of the whole app. **Do:** set a floor of about 14 px, once for all parts.
-**Check:** `@1280x720`, `stop=electricity month=3`.
-
-### 6. Old words remain in code comments (small; read)
-"Rock" still means the ground in comments in `ChainTree.cs` and `ChainTreeLaw.cs`. Nobody sees it in the app. **Do:** rename to "ground". **Check:** `grep -rn rock`.
+### 1. On a 540 x 960 phone the two offers lie over the lowest root tips (small; seen)
+Under "What may come?" the row "What if it stops?" with its two names crosses the ends of the roots. It can be read; at 1080 x 2160 the row stands clear.
+**Where:** ChainStopBar.cs, `OverBeside` and `LayOffersUpright`. A screen as short as this has no free row; more room would need the tree framed higher.
+**Check:** list starting `@540x960`: `a mode=why lens=future wait=7`.
 
 ## Repaired since
 
@@ -59,6 +39,12 @@ Month marks and names at the crowns are hard to read. **Where:** the label scale
 - The natural gas and bank ring words are corrected (read).
 - A pause between months gets the sentence of that moment (read).
 - People and services are no longer called a stock (read).
+- The plain steel cuffs are gone; a state has one sign, its hand (seen under Power and in stops).
+- Where a thing already hit falls much further later, the line no longer says that it climbs no further; where all of them fall under the mark it says they almost stand still (seen, USA month 18).
+- A named crown that loses income at month 0 says "paid" too (seen, Taiwan).
+- "What if it stops?" stands under the picked name, 44 high; while that name is not seen it waits in the column. Upright under Future two offers are shown, for today's tree only (seen).
+- In small windows the month marks and the names at the crowns are not under 13 px (seen at 1280 x 720); the rest of the app was not looked at.
+- "Rock" for the ground is gone from the comments.
 
 ## Could not be decided
 

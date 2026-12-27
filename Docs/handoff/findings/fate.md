@@ -1,20 +1,13 @@
 # The futures as fields of chances: what is still open
 
-Checked on 22 December 2026 against the build of the checkpoint. "Seen": in a picture of the running app. "Read": in the code or data.
+State: 27 December 2026, seen in pictures of a build of this day. "Seen": in a picture of the running app. "Read": in the code or data.
 
 ## Open, worst first
 
-### 1. On a phone, names and numbers over a pair run into each other (serious; seen)
-With Shops beside NVIDIA at 540x960 the name is cut off at the left edge ("hops and online stores"), and "≈ 1 in 10: 2 times today" lies across "shallow moat, ≈ 4 years". With Shops alone, the large name also lies on the "All › Shops and online stores" line under the headline.
-**Where:** `Assets/Scripts/Frontier/Chain/Fate/ChainFatePanel.cs`: `Lay` for one thing, line 656 (the "1 in 10" line is placed without regard to the name), lines 659 to 678 (a long name is broken only when it stands alone; `at` may reach the headline).
-**Do:** On an upright screen, break long names in pairs too and keep each within its half. Keep the "1 in 10" line below that side's moat line, and keep the name below the breadcrumb.
-**Check:** list starting `@540x960`: `a mode=why node=shops lens=future fate=10 wait=8`, then `b beside=nvidia wait=6`.
-
-### 2. On a phone, the source and the rule of solid leaves are missing (serious; seen)
-In the near scenes, "Counted from …" does not appear at all, nor does "Counted for all trades together. For shops alone nobody has." With one thing, "The surer a leaf, the more solid it is." is gone too. In a pair, the "What wears its moat" lines are left half faded and unreadable.
-**Where:** same file, lines 614 and 618: the text is faded out (`Clear`, line 518) when it would reach below `floor` = 276, and on a phone it always does.
-**Do:** Make room on upright screens: put the rule and a short source first, directly under the odds, and leave out "What wears its moat" where both do not fit. Never show a line half faded.
-**Check:** `a mode=why node=nvidia lens=future fate=10 wait=8` at `@540x960`: rule and source are readable. Then `b beside=shops wait=6`.
+### 1. In the tour on a small upright screen a crown's odds lie over the golden ring (small; seen)
+At 540 x 960, fourth stop of "Show me around" under "What may come?": "≈ 1 in 35 gone or bought" under Meta is washed out by the ring. It was so before this day's changes.
+**Where:** the placing of the names on the Tree (`ChainNamesLayer.cs`); the ring is no thing the names keep clear of.
+**Check:** list starting `@540x960`: `a mode=why lens=future wait=6 guide=1 then=2`, `b guide=3 wait=4`.
 
 ## Repaired since
 
@@ -41,6 +34,8 @@ In the near scenes, "Counted from …" does not appear at all, nor does "Counted
 - The map's event words are limited to Where (read).
 - `ChainReasons` no longer lays out without a title (read).
 - A past year says why nothing happens (seen); "Show me how" walks through the years ahead (read).
+- Upright, two long names in a pair are broken, each within its half; the "1 in 10" line stands under its moat line and the name under the breadcrumb (seen at 540 x 960 and 1080 x 2160).
+- Upright, the rule of solid plates and the source stand under the odds; "What wears its moat" is left out where both do not fit, and no line shows half faded (seen at both sizes).
 
 ## Could not be decided
 

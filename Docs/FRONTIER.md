@@ -142,7 +142,7 @@ Nothing switches off on the way down; the light you fly to splits into the light
 | 1 to 5 | A land: its ranges, cities, companies, its state | 4,000 to 65,000 |
 | 0.05 to 1 | A city, a company and the people under it | 16 to 1,000 |
 | 0.004 to 0.05 | A neighbourhood; tribes | 1 to 4 |
-| below 0.004 | One person: two rivers, a personality, the last exchanges | 1, a standing figure |
+| below 0.004 | One person: two rivers, a personality, the last exchanges | 1, a head with its mind |
 
 ### One person
 

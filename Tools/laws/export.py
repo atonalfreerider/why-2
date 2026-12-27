@@ -6,8 +6,10 @@
 
 Every check is worked out anew (check.py). The numbers for the screen are written here, once, as text. The formula pictures are
 drawn by plates.py, which has to run first when a formula has changed. What the font of the app cannot draw as one sign (most
-raised and lowered ones) is written as TextMeshPro's <sup> and <sub>.
+raised and lowered ones) is written as TextMeshPro's <sup> and <sub>. How a law did when the clock was set back is read from clocks.json:
+run clock/export.py first when that has changed.
 """
+import importlib.util
 import json
 import math
 import os
@@ -28,6 +30,7 @@ import shown  # noqa: E402
 import tex  # noqa: E402
 
 OUT = os.path.join(plates.DATA, "laws.json")
+CLOCKS = os.path.join(plates.DATA, "clocks.json")
 FONT = os.path.join(HERE, "..", "..", "Assets", "TextMesh Pro", "Fonts", "LiberationSans.ttf")
 TIERS = ("matter", "life", "mind")
 
@@ -495,6 +498,51 @@ def curve_of(i):
     return out
 
 
+# ------------------------------------------------------------------------------------------------ the old clocks
+
+def old_clocks():
+    """How each law did when the clock was set back (Tools/laws/clock; "book" in clocks.json says which law of the book a voice was): the mean
+    size of its misses, where that of the best simple guess is 100. "Nearer" and "farther" are as in clock/scores.py: by a tenth, or by three in
+    a hundred where the question was a chance."""
+    with open(CLOCKS, encoding="utf-8") as f:
+        cases = json.load(f)["cases"]
+    kinds = {c["id"]: c["kind"] for c in clock_plan().CASES}
+    rows, itself = {}, set()
+    for c in cases:
+        near, far = (0.97, 1.03) if kinds[c["id"]] == "chance" else (0.90, 1.10)
+        for v in c["laws"]:
+            if "book" not in v or v["ratio"] is None:
+                continue
+            r = v["ratio"]
+            if v["id"] == c["best_simple"]["id"]:
+                itself.add(v["book"])
+            rows.setdefault(v["book"], []).append(dict(clock=c["id"], name=c["name"], miss=max(1, round(100 * r)), how=-1 if r <= near else 0 if r <= far else 1))
+    out = {}
+    for i, found in rows.items():
+        found.sort(key=lambda r: (r["miss"], r["clock"]))
+        n, near, level = len(found), sum(r["how"] < 0 for r in found), sum(r["how"] == 0 for r in found)
+        if i in itself:
+            if n > 1:
+                sys.exit(f"{i} is the simple guess in one clock and a law in another: say it in words")
+            says = "Here this law is the simple guess itself. No other came nearer."
+        elif n == 1:
+            says = "It came nearer than the simple guess." if near else "It came no nearer than the simple guess." if level else "The simple guess came nearer."
+        elif not near:
+            says = f"In none of {n} old clocks did it come nearer than the simple guess."
+        else:
+            says = f"It came nearer than the simple guess in {f'{near} of' if near < n else 'both' if n == 2 else 'all'}{'' if n == 2 and near == n else f' {n}'} old clocks."
+        out[i] = dict(says=says, rows=found)
+    return out
+
+
+def clock_plan():
+    """clock/plan.py; there is a plan.py here too."""
+    spec = importlib.util.spec_from_file_location("clock_plan", os.path.join(HERE, "clock", "plan.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 # ------------------------------------------------------------------------------------------------ the whole
 
 def build():
@@ -515,7 +563,7 @@ def build():
 
     tier_of = {x["id"]: t for e, _, t in eras for x in entries[e]}
     asked = {f: q for q, _, forms in shapes.QUESTIONS for f in forms}
-    laws = []
+    laws, clocks = [], old_clocks()
     for era, _, tier in eras:
         for x in entries[era]:
             i = x["id"]
@@ -539,8 +587,12 @@ def build():
             else:
                 law["ago"] = starts["years_ago"]
             law.update(still=bool(x["still"]), check=check_of(i, x), curve=curve_of(i), kin=kin, formula=rect(i))
+            if i in clocks:
+                law["clocks"] = clocks.pop(i)
             laws.append(law)
 
+    if clocks:
+        sys.exit(f"clocks.json names laws that are not in the book: {sorted(clocks)}")
     steps = {s: i for s, i in links.standing().items() if i in tier_of}
     for view, ids in shown.VIEWS.items():
         unknown = [i for i in ids if i not in tier_of]
@@ -572,6 +624,9 @@ def main():
     checked = [x for x in data["laws"] if x["check"]]
     print(f"{len(data['laws'])} laws, {len(checked)} checks, {sum(1 for x in data['laws'] if x['curve'])} curves, {len(data['steps'])} steps, "
           f"{len(data['views'])} views; {os.path.getsize(OUT):,} bytes")
+    if not os.path.exists(FONT):                              # Unity's own folder, not in the repository: a second working copy has none
+        print("the app's font is not in this folder: its signs were not looked at")
+        return
     has = font_signs()
     missing = {}
     for where in re.finditer(r'[^\x00-\x7f]', re.sub(r'"url":"[^"]*"', "", text)):

@@ -29,6 +29,8 @@ Choices the order left open:
   - "unit" says what is counted. A number in words is rounded once, to at most three figures; "right on it" is a miss that rounds to
     nought between two numbers that read the same.
   - a note speaks of the laws by the names on the screen (NAMES in screen.py), not by their ids.
+  - "book" is the law of the book (Tools/laws/eras) that a voice is, where the book has it (BOOK in screen.py): the app leads from one to the
+    other. Tools/laws/export.py reads it back from clocks.json and writes on each law's card how it did.
 """
 import collections
 import datetime
@@ -964,6 +966,8 @@ def case_data(case, sc, result):
         row = dict(named(k), ratio=None if v["ratio"] is None else against(k), miss=mean_miss(case, m))
         if k in given:
             row["given"] = True
+        if k in screen.BOOK.get(case, {}):
+            row["book"] = screen.BOOK[case][k]
         laws.append(row)
     w = WHY[case]
     out = dict(id=case, tier=plan["tier"], name=sc["name"], title=title, title_for=template, moment=w["moment"], why=w["why"], more=w["more"], turned=sc["turned"],

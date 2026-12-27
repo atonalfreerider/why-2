@@ -94,6 +94,41 @@ NAMES = {
 }
 
 
+# Which law of the book (Tools/laws/eras) each voice is, so that the app leads from one to the other. Where the book has none, nothing stands here. An S-curve
+# whose ceiling is looked for in the curve is the book's wall, whatever grows; what knew the future (blanket-given-gas) is left out.
+BOOK = {
+    "helium": {"race": "helium-fraction"},
+    "sky-warmth": {"stretch": "redshift-temperature"},
+    "galaxy-ring": {"sound": "sound-horizon"},
+    "comet": {"gravity": "kepler-newton"},
+    "ice-ages": {"orbit": "orbit-ice-ages"},
+    "warming": {"blanket": "greenhouse"},
+    "yeast": {"limit": "logistic-yeast", "doubling": "cell-doubling"},
+    "reindeer": {"limit": "logistic-yeast", "doubling": "cell-doubling"},
+    "flu-school": {"epidemic": "epidemic", "limit": "logistic-yeast", "doubling": "cell-doubling"},
+    "measles": {"births-and-school": "epidemic"},
+    "wolves": {"chase": "lotka-volterra"},
+    "bacteria": {"no-ceiling": "fitness-power-law"},
+    "finches": {"breeder": "breeders-equation"},
+    "moths": {"selection": "selection-step"},
+    "sea-life": {"limit": "logistic-yeast", "doubling": "cell-doubling", "feeds-itself": "doomsday-growth"},
+    "farming": {"wave": "farming-wave"},
+    "people-long": {"feeds-itself": "doomsday-growth", "limit": "logistic-yeast"},
+    "people-now": {"by-age": "people-by-age", "feeds-itself": "doomsday-growth", "limit": "logistic-yeast"},
+    "incomes": {"own-and-all": "growth-fade"},
+    "democracies": {"by-income": "democracy-survival"},
+    "leaders": {"by-years": "leader-survival"},
+    "firms": {"fade": "sales-fade"},
+    "margins": {"fade": "margin-fade"},
+    "homes": {"limit-all-homes": "adoption-curve", "limit": "logistic-yeast"},
+    "learning": {"by-doublings": "learning-curve"},
+    "chips": {"two-years": "moore", "limit": "logistic-yeast"},
+    "thinking": {"doubling-lately": "task-length", "feeds-itself": "doomsday-growth", "limit": "logistic-yeast"},
+    "prices": {"stays": "random-walk-prices"},
+    "elections": {"cost-of-ruling": "incumbent-vote"},
+}
+
+
 def name(case, law):
     return NAMES.get(case, {}).get(law) or GUESS[law]
 

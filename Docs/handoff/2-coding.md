@@ -20,6 +20,7 @@ python3 Tools/look/look.py race                              only if you touched
 python3 Tools/look/look.py build                             1 to 3 minutes; also the only thing that finds shaders that do not compile
 python3 Tools/look/look.py shots my-list.txt --out DIR       pictures of exactly what you changed; words in FRONTIER.md, "Testing"
 python3 Tools/look/look.py test                              before you push: every view, every stop of both tours (five minutes)
+python3 Tools/look/look.py unit                              the Editor's own tests, in the mirror (a minute): scales, the warp, the lock on somebody's own life
 ```
 
 1. Reproduce the fault first, in a picture or a log. If it is gone, strike it from the list and say so.

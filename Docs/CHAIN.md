@@ -15,34 +15,34 @@ record of the choice is in [frontier-review/REVIEW.md](frontier-review/REVIEW.md
 
 1. A great tree in the night. Its crown is blue and gold: machines that think.
 2. It stands on limbs, the limbs on a trunk, the trunk on red roots: oil, ore, coal, sand.
-3. Most leaves are red, green or blue. Only a few crowns are gold.
+3. Its crowns are thin shells of plates, most of them red, green or blue. Only a few are gold.
 4. Above everything hangs a golden ring, and gold rises to it and rains back.
 
 ## The law
 
 | What you see | What it means | From |
 | --- | --- | --- |
-| A leaf | One billion dollars a year that **stays** there: pay, profit, rent, tax and the wear of machines. All leaves together are about 42 of every 100 dollars the world makes in a year | researched, `stays.json` |
+| A plate of a crown | One billion dollars a year that **stays** there: pay, profit, rent, tax and the wear of machines. All plates together are about 42 of every 100 dollars the world makes in a year | researched, `stays.json` |
 | Height | How many steps of work stand beneath a thing, one on the other, each of which the next cannot do without. What comes out of the earth is 1, and the roots lie under the ground | counted from the links |
 | Where a crown grows | Out of the one thing it could least do without. Its other needs are there and show when it is picked | the strongest need, judged |
-| Wood | From every leaf one fibre runs down to the rock, through what the thing needs. So a limb is as thick as all the leaves it carries | counted |
-| Colour | What the thing works on: matter red, life green, knowledge blue. A crown that works on two has leaves of both; no leaf ever mixes them | judged |
-| Gold leaves | The part of what stays that an ordinary business would not keep: beyond ten of each hundred dollars of sales | computed |
-| How bright a leaf is | Money for each person at work there | computed |
+| Wood | From every plate one fibre runs down to the rock, through what the thing needs. So a limb is as thick as all the plates it carries, and under a crown it forks as often as it takes to hold the shell up | counted |
+| Colour | What the thing works on: matter red, life green, knowledge blue. A crown that works on two has plates of both; no plate ever mixes them | judged |
+| Gold plates | The part of what stays that an ordinary business would not keep: beyond ten of each hundred dollars of sales | computed |
+| How bright a plate is | Money for each person at work there | computed |
 | A neck in the wood | Nobody else could do this soon. The narrower, the longer it would take | need × months, judged |
 | Drops falling under the bark | What a buyer pays a supplier | measured or estimated |
 | Grains climbing at the edge | What was made, on its way to who needs it | the same link |
 | Rings of panels round a crown | The moat: what keeps rivals out. One ring is one year, its colour is the kind, the strongest nearest | see below |
 | Small crowns outside the rings | Those who try to get in, at the size of their share | researched, judged |
 | Panels gone from the outermost ring | What wears the moat down, where it gets shallower today. A dim ring coming round: it gets deeper | researched |
-| A leaf that opens, a leaf that comes loose | One billion dollars a year won or lost. One second on the screen is one day in the world | measured growth, see below |
+| A plate that joins the rim, a plate that comes loose | One billion dollars a year won or lost. One second on the screen is one day in the world | measured growth, see below |
 | Blue light from above, a wave in the ground, a pale band from the side | What pushes the field: technology, the environment, a rule made by a state | researched |
-| A leaf that is there only part of the time | It may be there in so many years, with that chance | counted, see below |
+| A plate that is there only part of the time | It may be there in so many years, with that chance | counted, see below |
 | A steel bar | A state can close this place: an export licence, a strait | sourced |
 | The ring | Everyone alive has the same length of it, and it is as thick as what they own. The lower half of mankind is a thread, the richest hundredth a flame | measured |
 | Lights inside the ring | Who steers: founders with votes, funds that vote for others, states with a hand on a gate | sourced |
 | Gold rising and raining | Profit on its way to the owners; loans and new shares on their way back | measured |
-| A leaf on the ground | One billion dollars a year that is no longer earned, after a stop | computed |
+| A plate that sinks away | One billion dollars a year that is no longer earned, after a stop | computed |
 | White | Being seen, and nothing else | measured |
 
 **How height is counted.** For every kind of work: one more than the highest kind of work it cannot do without (a need of a half or more). Makers
@@ -129,8 +129,8 @@ seven failed or could not be told ([PREDICTION.md](frontier-review/PREDICTION.md
 
 ![Gold draws rivals](images/law.jpg)
 
-**The field never rests.** At rest one second is one day: a leaf opens where a trade grew last year and one comes loose where it shrank, as many as were
-really won and lost. That is about four leaves of fifty thousand each second. Growth of the whole Tree is taken out, so that what one sees is one thing
+**The field never rests.** At rest one second is one day: a plate joins where a trade grew last year and one comes loose where it shrank, as many as were
+really won and lost. That is about four plates of fifty thousand each second. Growth of the whole Tree is taken out, so that what one sees is one thing
 gaining on another.
 
 Then something pushes. Technology comes as light from above, the environment as a wave through the ground from below, a rule made by a state as a band
@@ -140,8 +140,8 @@ the assembly line to the smartphone, from the Dust Bowl to Covid.
 
 ## What may come
 
-The future of a firm, a state or a person is never a line or a web. It is a field: loose leaves, thick where many futures land and thin where few do.
-Its width comes from what really happened to firms of that size, states of that growth and people of that age, not from a feeling.
+On the Tree the future of a firm or a state is never one line. It is a field: loose plates, thick where many futures land and thin where few do. The
+years ahead of a person are roads that leave the brow, as broad as they are likely ([forms.md](handoff/forms.md)). The width comes from what really happened to firms of that size, states of that growth and people of that age, not from a feeling.
 
 **Firms.** What became of 5,900 American firms, counted again after 1, 3, 5 and 10 years between 2010 and 2025. How far a firm's sales may go is read from firms of
 its size and its last year's pace; how much of each dollar it may keep, from the class it starts in; the two are taken to share half their chance
@@ -150,7 +150,7 @@ ten years. A firm that loses money has no profit to count, so its field speaks o
 ![What may become of OpenAI](images/future.jpg)
 
 **Trades and goods.** What 25 American trades did in every stretch of one to ten years since 1947, after rising prices.
-**A leaf's solidness is exactly its chance**: leaf number 800 of a firm with 600 today is as solid as the share of firms like it that grew by a third.
+**A plate's solidness is exactly its chance**: plate number 800 of a firm with 600 today is as solid as the share of firms like it that grew by a third.
 Nothing here is a forecast of one firm (`Tools/frontier/build_field.py`, `field.json`).
 
 ## What one can do
@@ -158,14 +158,15 @@ Nothing here is a forecast of one firm (`Tools/frontier/build_field.py`, `field.
 - **Pick anything.** It becomes the trunk: what it needs are its roots, what needs it is its crown, and a short reason stands at each. The rest of
   the tree steps back.
 - **What if it stops?** A shock runs up (what cannot be made) and down (who is no longer paid). The scarcest input decides, as in a field of wheat. A
-  clock counts the months; stocks last a while; what finds another source comes back. Leaves fall, and the heap on the ground is the sum. See below.
+  clock counts the months; stocks last a while; what finds another source comes back. Plates come loose and sink away, and the number is the sum. See below.
 - **Follow the money to the ring.** The camera rises, the classes and those who steer are named, and what rains back is shown with where it lands.
 - **Go back.** 1900, 1929, 1955, 1980, 2000 and 2015 (the United States) and today (the world) grow by the same rule. A trade keeps its identity
-  through the years and glides to where it stood. A leaf is always the same part of all that was made, so it was worth less then: $160,000 in 1900,
+  through the years and glides to where it stood. A plate is always the same part of all that was made, so it was worth less then: $160,000 in 1900,
   $870,000 in 1929, $3.6 million in 1955, $24 million in 1980, $86 million in 2000, $150 million in 2015. The past trees hold only the trades that were
   looked up (54 of 100 dollars of all that was made in 1900, 38 in 1929, 24 in 1955, 22 in 1980, 7 in 2000, 5 in 2015), so a smaller tree does not mean
   a smaller country. Where only the world's total of a trade was found, America's part of it is taken.
-- **Come down to one person,** who stands in their stream with their hands as the gate.
+- **Come down to one person:** a head that the river runs through, with what stays in the mind, what protects them as rings round the neck, and the years
+  ahead as roads from the brow.
 
 ![NVIDIA: what stands on it, what it stands on](images/why-nvidia.jpg)
 
@@ -173,9 +174,9 @@ Nothing here is a forecast of one firm (`Tools/frontier/build_field.py`, `field.
 
 ## What falls when a thing stops
 
-Ask any of the 148 things and the Tree answers with one number: how many of all its leaves are down in the worst month of the next three years.
+Ask any of the 148 things and the Tree answers with one number: how many of all its plates are down in the worst month of the next three years.
 
-| It stops | Leaves down | |
+| It stops | Plates down | |
 | --- | --- | --- |
 | Electricity | ≈ 67 of 100 | banks, shops and carmakers within days |
 | Banks | ≈ 44 | nobody can pay anybody |
@@ -194,7 +195,7 @@ Ask any of the 148 things and the Tree answers with one number: how many of all 
 keeps nine cents of a dollar cannot stop for a week.
 
 Every number here is judged. The rule is the same in the app (`ChainShock.cs`) and in the tool that builds the data (`Tools/frontier/build_chain.py`,
-class `Shock`); compared for all 148 things, the two never differ by more than 0.3 of 100 leaves. What it leans on:
+class `Shock`); compared for all 148 things, the two never differ by more than 0.3 of 100 plates. What it leans on:
 
 - **Everyday needs.** Researchers wrote down what is special about a trade and left out what is plain: a shop needs power, a bank needs a phone line.
   Jev was asked of all 9,498 pairs of trades without a link whether the one uses the other itself, and how much of its work would stop; what it found

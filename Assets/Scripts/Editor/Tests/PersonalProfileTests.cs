@@ -1,3 +1,6 @@
+using System;
+using System.IO;
+using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 using Why.Personal;
@@ -67,12 +70,69 @@ namespace Why.Tests
         public void PersonalPresetsHaveValidOverviewAndUniqueIds()
         {
             var presets = PersonalPresets.Build();
-            Assert.AreEqual(4, presets.Count);
             Assert.AreEqual("overview", presets[0].Id);
+            CollectionAssert.AllItemsAreUnique(presets.Select(v => v.Id));
+            foreach (LifePicture which in Enum.GetValues(typeof(LifePicture)))
+            {
+                var view = presets.Find(v => v.Id == PersonalPresets.IdOf(which));
+                Assert.IsNotNull(view, which + " has no view");
+                Assert.AreEqual(which, PersonalPresets.PictureOf(view));
+            }
+
             foreach (var pr in presets)
             {
                 Assert.IsNotEmpty(pr.Title);
                 Assert.IsNotEmpty(PersonalPresets.ShortTitle(pr));
+            }
+        }
+
+        static string MadeUpYears() => Resources.Load<TextAsset>(AheadBook.SamplePath).text;
+
+        [Test]
+        public void MadeUpYearsAheadAreWhole()
+        {
+            AheadBook b = AheadBook.Parse(MadeUpYears());
+            Assert.IsNotNull(b);
+            Assert.IsTrue(b.sample, "the tracked file must say that nobody is meant");
+            Assert.Greater(b.ways.Length, 1);
+            Assert.Greater(b.narrow.Length, 0);
+            Assert.AreEqual(b.chosen, b.ways[b.Chosen].id);
+            foreach (AheadBook.Way w in b.ways)
+            {
+                Assert.AreEqual(100, w.lives.Length, w.id);
+                foreach (AheadBook.Life life in w.lives)
+                {
+                    Assert.AreEqual(b.dates.Length, life.m.Length, w.id);
+                    Assert.AreEqual(b.dates.Length, life.f.Length, w.id);
+                }
+
+                foreach (float[] range in w.money)
+                {
+                    Assert.AreEqual(5, range.Length, w.id);
+                    for (int i = 1; i < 5; i++) Assert.LessOrEqual(range[i - 1], range[i], w.id + ": the quarters stand in order");
+                }
+
+                // the hundred that are drawn say about the same as the thousands that were lived
+                float last = w.lives.Count(l => l.Feet(b.dates.Length - 1)) / 100f;
+                Assert.AreEqual(w.feet[b.dates.Length - 1], last, 0.16f, w.id);
+            }
+        }
+
+        [Test]
+        public void MadeUpYearsNeverStandBesideARealLife()
+        {
+            string made = MadeUpYears(), file = Path.GetTempFileName();
+            try
+            {
+                File.WriteAllText(file, made.Replace("\"sample\":true", "\"sample\":false").Replace("Alex Mercer", "Somebody Synthetic"));
+                Assert.AreEqual("Somebody Synthetic", AheadBook.Load(new[] { file }, false, made).who, "one's own years beside one's own life");
+                Assert.AreEqual("Alex Mercer", AheadBook.Load(new[] { file }, true, made).who, "one's own years never beside the made-up life");
+                Assert.IsNull(AheadBook.Load(Array.Empty<string>(), false, made), "no made-up years beside one's own life");
+                Assert.IsNull(AheadBook.Load(new[] { file + ".nowhere" }, false, made));
+            }
+            finally
+            {
+                File.Delete(file);
             }
         }
     }

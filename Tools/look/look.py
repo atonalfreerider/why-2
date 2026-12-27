@@ -5,6 +5,7 @@
     python3 Tools/look/look.py build [--out Builds/Look]      builds the Linux app in a mirror; the Editor may stay open on this project
     python3 Tools/look/look.py shots LIST [--out DIR]         runs the built app through a list of pictures, on a display nobody sees
     python3 Tools/look/look.py test [--out DIR]               the app tests itself: every view and every stop of both tours, about five minutes
+    python3 Tools/look/look.py unit                           runs the Editor's own tests (Assets/Scripts/Editor/Tests) in the mirror, about two minutes
     python3 Tools/look/look.py race                          finds layers that read what is not ready yet while the app loads (Tools/look/race)
     python3 Tools/look/look.py display stop                   ends that display (it starts by itself)
 
@@ -34,6 +35,7 @@ import shutil
 import subprocess
 import sys
 import time
+import xml.etree.ElementTree
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HOME = os.path.expanduser("~")
@@ -74,9 +76,8 @@ def slot(many=3):
         time.sleep(1)
 
 
-def build(args):
-    project = os.path.abspath(args.project)
-    unity = editor(project)
+def bring(project):
+    """Copies the project into the mirror and keeps both to itself while the caller holds what this gives back."""
     os.makedirs(MIRROR, exist_ok=True)
     os.makedirs(os.path.join(CACHE, "logs"), exist_ok=True)
     name = os.path.basename(MIRROR.rstrip("/"))
@@ -92,6 +93,43 @@ def build(args):
     for part in ("Assets", "Packages", "ProjectSettings"):
         # the social graph (Assets/StreamingAssets) is large, private to this machine and only the Economy scene reads it
         subprocess.check_call(["rsync", "-a", "--delete", "--exclude", "StreamingAssets/", *keep, f"{project}/{part}/", f"{MIRROR}/{part}/"])
+    return name, (own, turn)
+
+
+def unit(args):
+    """The Editor's own tests. Never in the open project: Unity runs them in the mirror."""
+    project = os.path.abspath(args.project)
+    unity = editor(project)
+    name, held = bring(project)
+    # one test holds the numbers in the code against the research they come from
+    os.makedirs(os.path.join(MIRROR, "Docs"), exist_ok=True)
+    subprocess.check_call(["rsync", "-a", "--delete", f"{project}/Docs/research/", f"{MIRROR}/Docs/research/"])
+    log, out = (os.path.join(CACHE, "logs", f"unit-{name}.{end}") for end in ("log", "xml"))
+    if os.path.exists(out):
+        os.remove(out)
+    print(f"testing {project} in {MIRROR} (log: {log}) ...", flush=True)
+    began = time.time()
+    subprocess.call([unity, "-batchmode", "-nographics", "-projectPath", MIRROR, "-runTests", "-testPlatform", "EditMode", "-testResults", out, "-logFile", log])
+    if not os.path.exists(out):
+        text = open(log, encoding="utf-8", errors="replace").read()
+        for line in sorted(set(re.findall(r"^.*error CS\d+.*$", text, re.M)))[:20]:
+            print("  " + line[:220])
+        sys.exit("the tests did not run; read the log")
+    bad = 0
+    for case in xml.etree.ElementTree.parse(out).getroot().iter("test-case"):
+        if case.get("result") not in ("Passed", "Skipped"):
+            bad += 1
+            said = (case.findtext("failure/message") or "").strip().replace("\n", " ")
+            print(f"  FELL {case.get('fullname')}: {said[:300]}")
+    many = sum(1 for _ in xml.etree.ElementTree.parse(out).getroot().iter("test-case"))
+    print(f"{many} tests in {time.time() - began:.0f} s, {bad} fell")
+    return 1 if bad or not many else 0
+
+
+def build(args):
+    project = os.path.abspath(args.project)
+    unity = editor(project)
+    name, held = bring(project)
     log = os.path.join(CACHE, "logs", "build.log" if name == "mirror" else f"build-{name}.log")
     print(f"building {project} in {MIRROR} (log: {log}) ...", flush=True)
     began = time.time()
@@ -301,7 +339,7 @@ def sheet(pictures, path, wide, columns):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     what = parser.add_subparsers(dest="what", required=True)
-    for name in ("check", "race", "build"):
+    for name in ("check", "race", "build", "unit"):
         one = what.add_parser(name)
         one.add_argument("--project", default=ROOT)
         if name == "build":
@@ -328,7 +366,7 @@ def main():
     if args.what == "display":
         display(args.do == "stop")
         return 0
-    return {"check": check, "race": race, "build": build, "shots": shots, "test": test}[args.what](args)
+    return {"check": check, "race": race, "build": build, "unit": unit, "shots": shots, "test": test}[args.what](args)
 
 
 if __name__ == "__main__":

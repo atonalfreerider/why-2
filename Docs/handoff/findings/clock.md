@@ -57,6 +57,7 @@ Without `causes.json`, `CausesLayer.Tick` throws every frame, and all layers aft
 Stops 43 `population_curve`, 44 `lifespans_gender`, 55 `world_wars`, 32 `mammals_radiate`, 33 `calorie_flow`. **Do:** let 43 and 44 fly close to `civ:egyptians` and `civ:greeks` until the side words and names show; reword 32 and 33 to the layered cake ("each layer a tenth of the one below"). Spoken words change only on paper: see [3-video.md](../3-video.md).
 ### 22. Six portraits are cut off at the head (serious; seen)
 **Where:** `Docs/research/pictures/plan.json`: `popcurve-hatshepsut`, `axial-confucius`, `axial-buddha`, `rome-augustus`, `isaac-newton-kneller`, `einstein-vienna-1921`. **Do:** `"focus": "top"` or a `"box"` round head and shoulders, then `Tools/images/pictures.py` for these six.
+**Still so on 27 December** (all six cards looked at). The six have no `focus` in the plan, so each is cut about the middle. **Why open:** the originals are not on this computer; the six thumbnails of 960 pixels would have to be downloaded again, which needs the owner's yes.
 
 ## Not looked at
 How the narration sounds with the pictures; the headset; dragging the strip of time; the whole tour upright.

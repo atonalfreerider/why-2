@@ -19,7 +19,7 @@ namespace Why.Laws
 
             string such = p.such.Length >= last ? p.such[last - 1] : "";
             string office = Capital(p.office);
-            card.Text = Join((office.Length > 0 ? office + "." : ""), p.since) + "\n\n" + p.why + (such.Length > 0 ? "\n\n" + such : "");
+            card.Text = Paragraphs(Join((office.Length > 0 ? office + "." : ""), p.since), p.why, such);
 
             for (int d = 1; d <= last && d - 1 < p.chance.Length; d++)
                 card.Row(Capital(dates[d].name), seat.Says[d], p.chance[d - 1], kin.Tier);
@@ -35,6 +35,9 @@ namespace Why.Laws
             card.Source = book.never + "\n\n" + Join(reads, is_);
             return card;
         }
+
+        /// <summary>One under the other, what there is of them.</summary>
+        static string Paragraphs(params string[] all) => string.Join("\n\n", System.Array.FindAll(all, s => !string.IsNullOrEmpty(s)));
 
         static string Join(string a, string b) => a.Length == 0 ? b : b.Length == 0 ? a : a + " " + b;
 

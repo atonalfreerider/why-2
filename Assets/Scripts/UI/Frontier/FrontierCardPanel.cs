@@ -59,7 +59,11 @@ namespace Why.UI
         Pick pick;
         Card card;
         bool portrait, asked = true, told, framed, unfolded;
-        float shown, fresh, height, nextAsk, yearAsked, sincePick, tie, foot;
+        float shown, fresh, height, nextAsk, yearAsked, sincePick, tie, footed;
+
+        /// <summary>Where a card starts on a narrow screen: over the row at the foot, which stands higher where it has two lines.</summary>
+        float foot => footed + (FrontierMode.Now == Mode.Next ? NextBar.RowExtra : 0);
+
         int flights;
         Vector2 canvas;
 
@@ -80,6 +84,9 @@ namespace Why.UI
 
         /// <summary>On a phone it stands over the lower half of the page: what stands beside the lands there goes.</summary>
         public static bool Covers { get; private set; }
+
+        /// <summary>How high it reaches on a narrow screen, from the foot; 0 while it is away. What it speaks of can stand above it.</summary>
+        public static float Reaches { get; private set; }
 
         /// <summary>How far the world stands to the left of its place, for what was picked lay under the card (canvas units).</summary>
         float aside;
@@ -183,7 +190,7 @@ namespace Why.UI
         {
             canvas = size;
             portrait = isPortrait;
-            foot = safeBottom + 140;
+            footed = safeBottom + 140;
             FrontierUi.Solid(panel, portrait);
             if (card != null) Build();
         }
@@ -483,6 +490,7 @@ namespace Why.UI
             shown = Mathf.MoveTowards(shown, open ? 1 : 0, dt * (open ? 4.5f : 7));
             sincePick += dt;
             Covers = portrait && shown > 0;
+            Reaches = Covers ? foot + height : 0;
             if (shown <= 0)
             {
                 if (panel.gameObject.activeSelf) panel.gameObject.SetActive(false);

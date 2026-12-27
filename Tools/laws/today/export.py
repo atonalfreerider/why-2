@@ -56,9 +56,23 @@ def why_state(s):
     return "Has a fixed term and may stand again. " + vote
 
 
-def why_firm(f, c):
+def in_office(c, words):
+    """The sentence about since when: from words.json where the row's day is not the day the title was taken up, and with every break."""
+    if "since" in words:
+        return words["since"]
+    out = "In office since " + day(c["since"])
+    for b in c.get("breaks", []):
+        a, z = day(b["from"]), day(b["to"])
+        if b["from"][:7] == b["to"][:7]:
+            a = a.split()[0]
+        out += f", with a break from {a} to {z}"
+    return out + "."
+
+
+def why_firm(f, c, words):
     years = today.heads.when(today.ON) - today.heads.when((str(c["since"]) + "-07-01")[:10] if len(str(c["since"])) == 4 else (str(c["since"]) + "-15")[:10] if len(str(c["since"])) == 7 else c["since"])
-    said = [("Founded the firm. " if c.get("founder") else "") + (f"At the head for {years:.0f} years" if years >= 1.5 else "At the head for a year" if years >= 0.9 else "At the head for less than a year")]
+    # whole years that are full: whoever does the sum from the day above must find no error
+    said = [("Founded the firm. " if words.get("founder", c.get("founder")) else "") + (f"At the head for {int(years)} years" if years >= 2 else "At the head for a year" if years >= 0.9 else "At the head for less than a year")]
     if c.get("born"):
         said.append(f", born in {c['born']}")
     return "".join(said) + "."
@@ -78,6 +92,9 @@ def build(book, locked):
     f = {x["id"]: x for x in book["forecasts"]}
     states, firms = today.rows("states.json"), today.rows("firms.json")
     lists = json.loads((HERE / "lists.json").read_text(encoding="utf-8"))
+    words = json.loads((HERE / "words.json").read_text(encoding="utf-8"))
+    unknown = set(words) - {"about"} - {s["id"].lower() for s in states} - {s["id"] for s in firms}
+    assert not unknown, f"words.json speaks of seats that are not there: {sorted(unknown)}"
     word = lambda x: x.get("reader")
     out = []
 
@@ -86,15 +103,17 @@ def build(book, locked):
     for n, s in enumerate(big):
         i, land = s["id"].lower(), ("the " if s["id"] in today.THE else "") + s["name"]
         x = [f[f"{i}.head-{y}"] for y in ("2027", "2028", "2030")]
-        out.append(dict(id=i, group="states", front=n < FRONT, seat=f"Leader of {land}", name=s["leader"], office=s["office"].split(" (")[0], since="In office since " + day(s["since"]) + ".",
+        w, judged = words.get(i, {}), s["id"] in heads.LOST
+        out.append(dict(id=i, group="states", front=n < FRONT, seat=f"Leader of {land}", name=s["leader"], office=w.get("office", s["office"].split(" (")[0]), since=in_office(s, w),
                         size=round(s["output_ppp"]), chance=[a["chance"] for a in x], reader=[word(a) for a in x], why=why_state(s),
-                        such=[f"Of 100 in such a seat, {of100(a['chance'])} would still be there at the end of {y}." for a, y in zip(x, ("2027", "2028", "2030"))],
-                        judged=s["id"] in heads.LOST))
+                        such=["This number is judged, not counted." if judged else f"Of 100 in such a seat, {of100(a['chance'])} would still be there at the end of {y}." for a, y in zip(x, ("2027", "2028", "2030"))],
+                        judged=judged))
     # chiefs of firms, the most valuable first
     for n, s in enumerate(sorted(firms, key=lambda s: -float(s["value"]))):
         c, x = s["chief"][0], [f[f"{s['id']}.chief-{y}"] for y in ("2027", "2029")]
-        out.append(dict(id=s["id"], group="firms", front=n < FRONT, seat=f"Chief of {s['name']}", name=c["name"], office=c.get("title") or "chief executive officer", since="In office since " + day(c["since"]) + ".",
-                        size=round(float(s["value"])), chance=[a["chance"] for a in x], reader=[word(a) for a in x], why=why_firm(s, c),
+        w = words.get(s["id"], {})
+        out.append(dict(id=s["id"], group="firms", front=n < FRONT, seat=f"Chief of {s['name']}", name=c["name"], office=w.get("office", c.get("title") or "chief executive officer"), since=in_office(c, w),
+                        size=round(float(s["value"])), chance=[a["chance"] for a in x], reader=[word(a) for a in x], why=why_firm(s, c, w),
                         such=[such_chief(a, c, y) for a, y in zip(x, ("2027", "2029"))], judged=False))
     # the ten richest
     first = [t for t in lists["richest"] if t["year"] == 2026][0]["top"][:10]
@@ -102,8 +121,9 @@ def build(book, locked):
     for n, name in enumerate(first):
         i, plain = learn.person(name).replace(" ", "-"), name.replace(" & family", "")
         x = [f[f"{i}.ten-{y}"] for y in ("2027", "2031")]
-        out.append(dict(id="rich-" + i, group="richest", front=True, seat=f"Place {n + 1} of the richest", name=plain, office=f"Place {n + 1} on the Forbes list of 2026", since="",
-                        size=10 - n, chance=[a["chance"] for a in x], reader=[word(a) for a in x], why=f"Stood {place[learn.group(n)]} in spring 2026.",
+        # the place stands over the card and in the sentence about such places; a third time would be noise
+        out.append(dict(id="rich-" + i, group="richest", front=True, seat=f"Place {n + 1} of the richest", name=plain, office="On the Forbes list of 2026", since="",
+                        size=10 - n, chance=[a["chance"] for a in x], reader=[word(a) for a in x], why="",
                         such=[f"Of 100 {place[learn.group(n)]}, {of100(a['chance'])} were still among the ten {w} later." for a, w in zip(x, ("a year", "five years"))], judged=False))
 
     seen = {g["group"]: g for g in settle.count(book["forecasts"], {})}                      # nothing is settled yet; the shape stays the same afterwards

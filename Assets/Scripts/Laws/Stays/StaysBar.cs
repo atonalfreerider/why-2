@@ -21,6 +21,9 @@ namespace Why.Laws
 
         const float WordSize = 18, NameSize = 17, NumberSize = 15, DateSize = 15, Gap = 40;
 
+        /// <summary>Upright, beside a head: how wide a name may run before it takes two lines, and the type then.</summary>
+        const float Beside = 70, BesideName = 15, BesideNumber = 14;
+
         /// <summary>After the bar of What next.</summary>
         public override int Order => 77;
 
@@ -29,6 +32,11 @@ namespace Why.Laws
             public FrontierWord Name;
             public TextMeshProUGUI Number;
             public StaysLayer.Seat Seat;
+
+            /// <summary>The name on two lines; how much of the number is there.</summary>
+            public bool Two;
+
+            public float Told = 1;
         }
 
         GraphRoot root;
@@ -44,6 +52,7 @@ namespace Why.Laws
         int layout = -1, chosen = -1, date = -1, version = -1;
         Matrix4x4 seen;
         bool dragging;
+        float extra;
 
         public override void Init(GraphRoot graphRoot)
         {
@@ -141,10 +150,11 @@ namespace Why.Laws
             StaysLayer stays = StaysLayer.Now;
             if (stays == null) return;
 
-            bool anew = layout != ScreenLayout.Version || chosen != stays.Chosen;
+            bool anew = layout != ScreenLayout.Version || chosen != stays.Chosen || extra != NextBar.RowExtra;
             if (anew)
             {
                 layout = ScreenLayout.Version;
+                extra = NextBar.RowExtra;
                 chosen = stays.Chosen;
                 Layout(stays);
                 date = version = -1;
@@ -173,7 +183,7 @@ namespace Why.Laws
 
             float gap = tall ? Mathf.Clamp((size.x - 32 - letters) / Mathf.Max(1, words.Count - 1), 8, Gap) : Gap;
             float all = letters + gap * Mathf.Max(0, words.Count - 1), x = 0;
-            groups.Place(new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, foot + (tall ? 108 : 100)), new Vector2(all, 30));
+            groups.Place(new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, foot + (tall ? 108 + extra : 100)), new Vector2(all, 30));
             foreach (FrontierWord w in words) x = w.Place(x, 15) + gap;
             lineW = 0;
 
@@ -243,21 +253,27 @@ namespace Why.Laws
             for (int i = 0; i < dates.Count; i++) dates[i].color = i == stays.Date ? FrontierUi.Bright : FrontierUi.Quiet;
         }
 
-        /// <summary>Under each large head its seat and what stands there at the date the line is at.</summary>
+        /// <summary>
+        /// Under each large head (upright beside it) its seat and what stands there at the date the line is at. The numbers go
+        /// while the line is between two dates: no number of the data belongs to a head on its way.
+        /// </summary>
         void Names(StaysLayer stays, float dt, bool anew)
         {
             StaysLayer.Kin kin = stays.Kins[stays.Chosen];
-            if (anew || version != stays.Version)
+            bool replaced = anew || version != stays.Version, tall = ScreenLayout.IsPortrait;
+            bool told = date != stays.Date || replaced;
+            if (replaced)
             {
                 int n = 0;
                 foreach (StaysLayer.Seat s in kin.Seats)
                 {
-                    if (!s.Who.front || !s.Stands) continue;
+                    if (!s.Stands) continue;
+                    // of the back row only the one that is shown alone above its card
+                    if (!s.Who.front && !(tall && FrontierState.Picked?.Data == s)) continue;
                     if (n == under.Count) under.Add(Make(n));
                     Under u = under[n++];
+                    if (u.Seat != s || anew) Write(u, s, tall);
                     u.Seat = s;
-                    u.Name.Text.text = s.Short;
-                    u.Name.Fit();
                     u.Name.Rect.gameObject.SetActive(true);
                     u.Number.gameObject.SetActive(true);
                 }
@@ -273,14 +289,12 @@ namespace Why.Laws
             Camera cam = root.Rig.Cam;
             if (cam == null) return;
             Matrix4x4 sees = cam.projectionMatrix * cam.worldToCameraMatrix;
-            bool moved = anew || version != stays.Version || sees != seen;
-            bool told = date != stays.Date || version != stays.Version;
+            bool moved = replaced || sees != seen;
             version = stays.Version;
             date = stays.Date;
             seen = sees;
             float scale = Mathf.Max(1e-4f, canvas.scaleFactor);
-            // upright the rows stand close: the two lines sit right under the neck
-            float first = ScreenLayout.IsPortrait ? 13 : 25, second = ScreenLayout.IsPortrait ? 31 : 45;
+            float settled = stays.Settled ? 1 : 0;
             StaysLayer.Seat pointed = null;
             foreach (Under u in under)
             {
@@ -288,15 +302,54 @@ namespace Why.Laws
                 if (u.Name.Hovered) pointed = u.Seat;
                 u.Name.Rest = FrontierState.Picked?.Data == u.Seat || FrontierPicks.Hovered?.Data == u.Seat ? FrontierUi.Bright : FrontierUi.Plain;
                 u.Name.Tick(dt);
-                if (told) u.Number.text = u.Seat.Says[stays.Date];
-                if (!moved) continue;
+                if (told) u.Number.text = Number(u.Seat, stays.Date, tall);
+                // the words come with their head; the number goes while the line is between dates
+                u.Told = Passage.Still ? settled : Mathf.MoveTowards(u.Told, settled, dt * 7);
+                float shows = stays.NameShows(u.Seat);
+                u.Name.Text.canvasRenderer.SetAlpha(shows);
+                u.Number.canvasRenderer.SetAlpha(shows * u.Told);
+                if (!moved && !told) continue;
                 Vector3 p = cam.WorldToScreenPoint(StaysLayer.FootOf(u.Seat));
-                Vector2 at = new Vector2(p.x, p.y) / scale;
-                u.Name.Rect.Place(Vector2.zero, new Vector2(0.5f, 0.5f), new Vector2(Mathf.Round(at.x), Mathf.Round(at.y - first)), u.Name.Rect.sizeDelta);
-                u.Number.rectTransform.Place(Vector2.zero, new Vector2(0.5f, 0.5f), new Vector2(Mathf.Round(at.x), Mathf.Round(at.y - second)), new Vector2(160, 20));
+                Vector2 at = new Vector2(p.x, p.y) / scale + new Vector2(u.Seat.NameX, u.Seat.NameY);
+                bool beside = u.Seat.Left > 0.5f;
+                // the name over the middle of the face and the number under it, farther apart by a name's second line
+                float wide = u.Name.Rect.sizeDelta.x, high = u.Two ? 4 : 0, numberWide = HudKit.Measure(u.Number, u.Number.text).x;
+                TextAlignmentOptions aligned = beside ? TextAlignmentOptions.Left : TextAlignmentOptions.Center;
+                if (u.Name.Text.alignment != aligned) u.Name.Text.alignment = u.Number.alignment = aligned;
+                Vector2 name = at + new Vector2(u.Seat.Left * 0.5f * wide, beside ? 9 + high : 0);
+                Vector2 number = at + new Vector2(u.Seat.Left * 0.5f * numberWide, beside ? -9 - high : tall ? -18 : -20);
+                u.Name.Rect.Place(Vector2.zero, new Vector2(0.5f, 0.5f), new Vector2(Mathf.Round(name.x), Mathf.Round(name.y)), u.Name.Rect.sizeDelta);
+                u.Number.rectTransform.Place(Vector2.zero, new Vector2(0.5f, 0.5f), new Vector2(Mathf.Round(number.x), Mathf.Round(number.y)), new Vector2(numberWide, u.Number.text.IndexOf('\n') < 0 ? 20 : 36));
             }
 
             stays.Named = pointed;
+        }
+
+        /// <summary>The seat of one head, on two lines where upright it is too long to stand beside it.</summary>
+        static void Write(Under u, StaysLayer.Seat s, bool tall)
+        {
+            u.Name.Text.fontSize = tall ? BesideName : NameSize;
+            u.Number.fontSize = tall ? BesideNumber : NumberSize;
+            u.Name.Text.text = s.Short;
+            u.Two = tall && HudKit.Measure(u.Name.Text, s.Short).x > Beside && s.Short.IndexOf(' ') > 0;
+            if (u.Two) u.Name.Text.text = Broken(s.Short);
+            u.Name.Fit();
+        }
+
+        /// <summary>What stands under the name; "among the ten" takes two lines beside a head.</summary>
+        static string Number(StaysLayer.Seat s, int date, bool tall)
+        {
+            string says = s.Says[date];
+            return tall && says.Length > 11 ? Broken(says) : says;
+        }
+
+        /// <summary>Broken at the space nearest its middle.</summary>
+        static string Broken(string s)
+        {
+            int best = -1;
+            for (int i = s.IndexOf(' '); i >= 0; i = s.IndexOf(' ', i + 1))
+                if (best < 0 || Mathf.Abs(2 * i - s.Length) < Mathf.Abs(2 * best - s.Length)) best = i;
+            return best < 0 ? s : s.Substring(0, best) + "\n" + s.Substring(best + 1);
         }
 
         Under Make(int i)

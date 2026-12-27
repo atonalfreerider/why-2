@@ -1,0 +1,7 @@
+{
+ "about": "What a card says about somebody where the locked rows alone would mislead. export.py reads it; the locked files stay as they are. One line for each person, with the source. A term that was broken off needs no line here: the row carries it in 'breaks'.",
+ "rus": {"since": "At the head since 31 December 1999, president again since 7 May 2012.", "source": "note of RUS in states.json: by formal office since 2012-05-07 with 1 earlier spell; prime minister 2008-2012 while still ruling"},
+ "tur": {"since": "At the head since 14 March 2003, president since 28 August 2014.", "source": "note of TUR in states.json: since counts from the day as prime minister; president from 28 August 2014"},
+ "sau": {"office": "", "since": "Crown prince since 21 June 2017, prime minister since 27 September 2022.", "source": "note of SAU in states.json: since = day he became crown prince; prime minister from 27 September 2022"},
+ "tesla": {"founder": false, "source": "note of the chief of tesla in firms.json: founder is disputed, not among those who set the firm up in 2003"}
+}

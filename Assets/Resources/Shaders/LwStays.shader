@@ -43,6 +43,7 @@ Shader "Why/LwStays"
             float4 _StPlace[ST_MOST];  // the foot of the neck (object space), units of the object for one height of a head
             float4 _StTurn[ST_MOST];   // turned about its neck (radians), the share that is gone, dim (behind), lit (pointed at)
             float4 _StTint[ST_MOST];   // the tier's colour, how much of it is there
+            float4 _StMore[ST_MOST];   // the share in which a facet leaves, how much lighter the mind is, how much the near glass covers
             float4 _StLight;           // the slow light: the middle of its way, how wide it is, how strong, half its way
 
             struct Attributes
@@ -70,7 +71,7 @@ Shader "Why/LwStays"
                 nointerpolation float4 outline : TEXCOORD4; // per side whether it turns away; whether one sees its front
                 nointerpolation float4 face : TEXCOORD5;    // kind, how loose, how far (0 to 1), alpha
                 nointerpolation float4 tint : TEXCOORD6;    // the tier's colour, the light of this head
-                nointerpolation float2 more : TEXCOORD7;    // the slow light here, pointed at
+                nointerpolation float4 more : TEXCOORD7;    // the slow light here, pointed at, the mind's lightness, the near glass
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -95,8 +96,9 @@ Shader "Why/LwStays"
                 float r1 = v.own.y, r2 = v.own.z, r3 = v.own.w, kind = v.corner.w;
 
                 // how long this facet has been off, as a share of the head; its place in the cloud
-                float gone = turn.y - v.middle.w;
-                float k = smoothstep(0.0, 0.04, gone), age = saturate(gone);
+                float wide = max(_StMore[h].x, 0.01);
+                // nothing is off of a whole head and everything of one that is all gone, however wide the share is
+                float k = smoothstep(0.0, wide, turn.y * (1.0 + wide) - v.middle.w), age = saturate(turn.y - v.middle.w);
                 float far = k * (0.070 + 0.26 * (1.0 - exp(-3.0 * age)) * (0.15 + 0.85 * r1) + 0.07 * r1 * r1);
                 if (kind > 4.5) far *= 0.6;
                 float slow = WHY_TWO_PI * (WhyFlowCycles(0.045) + r3), slower = WHY_TWO_PI * (WhyFlowCycles(0.029) + r2);
@@ -132,7 +134,7 @@ Shader "Why/LwStays"
                 float light = lerp(1.0, 0.34, turn.z);
                 o.tint = float4(tint.rgb, light);
                 float x = (obj.x - _StLight.x - (WhyFlowCycles(0.06) * 2.0 - 1.0) * _StLight.w) / max(_StLight.y, 1e-3);
-                o.more = float2(exp(-x * x) * _StLight.z * (1.0 - 0.6 * turn.z), turn.w);
+                o.more = float4(exp(-x * x) * _StLight.z * (1.0 - 0.6 * turn.z), turn.w, _StMore[h].yz);
                 if (alpha <= 0.002) o.positionCS = float4(0, 0, -10, 1);
                 return o;
             }
@@ -159,8 +161,11 @@ Shader "Why/LwStays"
                 float give = lerp(1.0, 1.7, saturate(tier.b - tier.g - 0.1));
                 float breath = 1.0 + 0.06 * sin(WHY_TWO_PI * (WhyFlowCycles(0.09) + tier.r));
                 // farther off, fainter
-                // what is off is faint, behind still fainter
-                float bright = i.tint.w * lerp(1.0, lerp(0.44, 0.13, far) * lerp(0.6, 1.0, i.tint.w), k) * (1.0 + 0.35 * i.more.y);
+                // the light of the mind, lighter where the head round it is blue itself
+                float3 glow = lerp(ST_MIND, float3(0.16, 0.36, 1.9), i.more.z);
+                // what is off is faint
+                // the one pointed at shows also what is off of it, else a head at 2 in 100 could not be found
+                float bright = i.tint.w * lerp(1.0, lerp(lerp(0.44, 0.13, far), 0.75, i.more.y), k) * (1.0 + 0.35 * i.more.y);
                 float lit = i.more.x * (1.0 - 0.7 * k);
                 // a facet in place is firm and lit even where it looks away
                 float3 solid = WhyFacetLight(tier * give, (0.20 + 1.25 * side) * bright, edge * 1.15 * bright, lit) * breath;
@@ -169,28 +174,28 @@ Shader "Why/LwStays"
                 {
                     // the mind: in the vault, dimmer than the shell; one shard after another lights
                     float quiet = pow(saturate(sin(WHY_TWO_PI * (WhyFlowCycles(0.07) + chance * 7.3 + tier.g))), 10);
-                    float3 m = ST_MIND * (0.08 + 0.28 * side + 0.30 * quiet) * bright + float3(0.0, 0.008, 0.035) * bright;
+                    float3 m = glow * (0.08 + 0.22 * i.more.z + 0.28 * side + 0.30 * quiet) * bright + float3(0.0, 0.008, 0.035) * bright;
                     return half4(m * a, a);
                 }
 
                 if (_Part > 0.5)
                 {
                     // the glass of the vault: its near panes half clear, so that the mind shows; loose, a pane is as any facet
-                    float there = front > 0.5 ? lerp(0.64, 1.0, k) : lerp(0.22, 1.0, k);
+                    float there = front > 0.5 ? lerp(i.more.w, 1.0, k) : lerp(0.22, 1.0, k);
                     float3 pane = front > 0.5 ? solid : lerp(tier * 0.03 * bright, solid, k);
                     there *= a;
                     return half4(pane * there, there);
                 }
 
-                if (kind > 1.5 && kind < 2.5 && k < 0.5)
+                if (kind > 1.5 && kind < 2.5)
                 {
-                    // the eyes: the light of the mind, never white
-                    float3 e = ST_MIND * (0.14 + 0.8 * side * side + 0.3 * chance) * bright + tier * 0.04;
-                    return half4(e * a, a);
+                    // the eyes: the light of the mind, never white; one that leaves turns to the tier by degrees
+                    float3 e = glow * (0.14 + 0.8 * side * side + 0.3 * chance) * bright + tier * 0.04;
+                    return half4(lerp(e, solid, smoothstep(0.2, 0.8, k)) * a, a);
                 }
 
                 // seen from inside, through where facets have left: dark
-                if (front < 0.5 && k < 0.5) return half4(tier * (0.010 + 0.045 * side) * bright * a, a);
+                if (front < 0.5) return half4(lerp(tier * (0.010 + 0.045 * side) * bright, solid, smoothstep(0.2, 0.8, k)) * a, a);
                 return half4(solid * a, a);
             }
             ENDHLSL

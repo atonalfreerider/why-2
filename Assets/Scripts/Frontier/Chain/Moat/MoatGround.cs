@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Why.Frontier
 {
     /// <summary>
-    /// A coarse picture of what shines on the screen just now, leaves, twigs, cups and wood, so that a name finds dark ground without
+    /// A coarse picture of what shines on the screen just now, plates, twigs, rings and wood, so that a name finds dark ground without
     /// asking the screen. All in its pixels, from the lower left corner.
     /// </summary>
     sealed class MoatGround
@@ -14,6 +14,9 @@ namespace Why.Frontier
 
         /// <summary>Of the places stored along a limb every so many-th is enough.</summary>
         const int Skip = 2;
+
+        /// <summary>So many places of a ring stand for all of it.</summary>
+        const int Round = 32;
 
         float[] light = Array.Empty<float>();
         double[] sums = Array.Empty<double>();
@@ -67,7 +70,7 @@ namespace Why.Frontier
                 if (!net.Nodes[i].Here || g.Reach[i] <= 1e-4f) continue;
                 Vector3 s = On(g.At[i]), foot = On(g.Foot[i]);
                 if (s.z <= 0) continue;
-                // from above one sees more of its leaves, and a few stand out of it
+                // from above one sees more of its plates, and a few stand out of it
                 float much = Shine(ChainState.Glow[i]), wide = g.Reach[i] * s.z + 0.5f * cell, tall = (g.Tall[i] * level + 0.9f * g.Reach[i] * steep) * s.z + 0.5f * cell;
                 for (float y = -tall; y < tall; y += cell)
                 {
@@ -84,12 +87,15 @@ namespace Why.Frontier
                     Fill(x - open, foot.y + t * high, x + open, foot.y + t * high, 0.5f * much);
                 }
 
-                if (ChainMoatLayer.Seen(i) is not MoatForm f) continue;
-                Vector3 low = On(f.Foot), rim = On(f.Rim);
-                for (float t = 0; low.z > 0 && t <= 1; t += cell / Mathf.Max(cell, rim.y - low.y))
+                if (ChainMoatLayer.Seen(i) is not MoatRings.Shape f) continue;
+                // round its crown lie the rings of its moat
+                for (int ring = 0; ring < MoatRings.Rings(f.Years); ring += 2)
                 {
-                    float x = Mathf.Lerp(low.x, rim.x, t), open = f.Wall(t) * low.z;
-                    Fill(x - open, Mathf.Lerp(low.y, rim.y, t), x + open, Mathf.Lerp(low.y, rim.y, t), 1);
+                    for (int k = 0; k < Round; k++)
+                    {
+                        Vector3 p = On(MoatRings.Place(f, ring, k * 2 * Mathf.PI / Round));
+                        if (p.z > 0) Fill(p.x - 0.5f * cell, p.y - 0.5f * cell, p.x + 0.5f * cell, p.y + 0.5f * cell, much);
+                    }
                 }
             }
 
@@ -129,7 +135,7 @@ namespace Why.Frontier
 
         /// <summary>
         /// How much light lies under a part of the screen, 0 to 1 on average; and by how much its eighths have more than one still reads
-        /// well on: a word half of which lies on leaves cannot be read, however dark the rest is.
+        /// well on: a word half of which lies on plates cannot be read, however dark the rest is.
         /// </summary>
         public float Under(in Rect r, float fair, out float more)
         {

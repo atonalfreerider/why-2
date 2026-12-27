@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -13,20 +12,20 @@ namespace Why.Frontier
     /// are joined to their neighbour. A road is as broad as the share of the lives that go there, up is money (one metre: ten times as much),
     /// ahead lie the years; to the side is only room. Where one road leaves another lies a larger plate, a place to choose. Every plate is laid
     /// out here (ends, breadths, how it is turned) and written into a small table; PnRoad.shader only puts the slabs where they are told. All places
-    /// are metres from the start plate between the hands.
+    /// are metres from the start plate, ahead of the head and a little under the chin.
     /// </summary>
     public sealed class PersonRoads
     {
         public const int Main = 0, Up = 1, Steep = 2, Sinks = 3, Ways = 4;
 
-        /// <summary>Plates of each road; after them one choice plate for every road (the broad one's is the first plate, between the hands).</summary>
+        /// <summary>Plates of each road; after them one choice plate for every road (the broad one's is the first plate).</summary>
         public const int Per = 32, Choices = Ways * Per, Columns = Choices + Ways, Rows = 5;
 
         /// <summary>All lives together, the narrowest road (a third of the figure that walks it), and how thick a plate of the broad one and of the others is.</summary>
         public const float Breadth = 0.56f, Narrowest = 0.115f, Thick = 0.024f, Thin = 0.014f;
 
         /// <summary>Where the start plate lies, metres from where they stand.</summary>
-        public static readonly Vector3 Start = new Vector3(0, 0.02f, 0.55f);
+        public static readonly Vector3 Start = new Vector3(0, 0.34f, 0.66f);
 
         /// <summary>Lives a road needs to be drawn of its own; and the steep one, more: else it is joined to the one up.</summary>
         const int Least = 8, LeastSteep = 24;
@@ -144,7 +143,7 @@ namespace Why.Frontier
                 if (there[w] && !(w == Steep && there[Up])) Choice(w);
             }
 
-            // the first plate, between the hands: everybody begins on it
+            // the first plate: everybody begins on it
             At(Main, 0, out _, out float first);
             At(Main, 0.02f, out Vector3 near, out _);
             Put(Choices, new Vector3(0, near.y + 0.004f, -0.09f), new Vector3(0, near.y + 0.004f, 0.095f), first + 0.035f, first + 0.02f, Vector3.right, Vector3.right, Thick * 1.3f, 3, Main, 0);
@@ -534,23 +533,21 @@ namespace Why.Frontier
 
         public static float Leaves(int w) => fork[w];
 
-        /// <summary>Half the breadth, height and near end of the first plate: the small plates from the hands grow into it.</summary>
+        /// <summary>Half the breadth, height and near end of the first plate: the small plates from the brow grow into it.</summary>
         public Vector4 Hold => new Vector4(Table[Choices].w, Table[Choices].y, Table[Choices].z, 0);
 
         // ---------------------------------------------------------------- the slabs, made once
 
-        /// <summary>What a vertex belongs to (PnRoad.shader): a plate of a road; a bar across; the light under the walker and behind the flying shard; that shard; a small plate between a palm and the road; the walker.</summary>
-        const int Plate = 0, Bar = 1, Trail = 4, Halo = 5, Shard = 6, Palm = 7, Walker = 10;
+        /// <summary>What a vertex belongs to (PnRoad.shader): a plate of a road; a bar across; the light under the walker and behind the flying shard; that shard; a small plate between the brow and the road; the splinter that runs.</summary>
+        const int Plate = 0, Bar = 1, Trail = 4, Halo = 5, Shard = 6, Brow = 7, Walker = 10;
 
-        /// <summary>Small plates from each open hand to the first plate.</summary>
-        public const int Palms = 3;
+        /// <summary>Small plates from the brow to the first plate.</summary>
+        public const int Brows = 6;
 
         sealed class Cut
         {
             public readonly List<Vector3> at = new List<Vector3>(), corner = new List<Vector3>(), turns = new List<Vector3>();
 
-            /// <summary>Of the walker only: where a corner is at four moments of a stride.</summary>
-            public readonly List<Vector3>[] stride = { new List<Vector3>(), new List<Vector3>(), new List<Vector3>(), new List<Vector3>() };
             public readonly List<Vector4> what = new List<Vector4>(), shift = new List<Vector4>();
             public readonly List<int> index = new List<int>();
 
@@ -569,7 +566,6 @@ namespace Why.Frontier
                     what.Add(w);
                     turns.Add(turn);
                     index.Add(n + i);
-                    foreach (List<Vector3> key in stride) key.Add(default);
                 }
 
                 corner.Add(new Vector3(1, 0, 0));
@@ -591,7 +587,6 @@ namespace Why.Frontier
                 m.SetUVs(1, corner);
                 m.SetUVs(2, turns);
                 m.SetUVs(3, shift);
-                for (int i = 0; i < 4; i++) m.SetUVs(4 + i, stride[i]);
                 m.SetTriangles(index, 0, false);
                 m.bounds = new Bounds(new Vector3(0, 0.5f, 1.5f), new Vector3(12, 12, 12));
                 m.UploadMeshData(true);
@@ -638,64 +633,48 @@ namespace Why.Frontier
         }
 
         /// <summary>
-        /// Everything solid: the plates of every road there could be, the shard, the small plates at the palms, the bars across and the figure that
-        /// walks. bodies: the file of the cut bodies (Tools/frontier/person_bodies.py), whose small walking one it is.
+        /// Everything solid: the plates of every road there could be, the shard, the small plates at the brow, the bars across and the splinter of
+        /// the mind that runs along a road.
         /// </summary>
-        public static Mesh Solid(bool phone, byte[] bodies)
+        public static Mesh Solid(bool phone)
         {
             Cut cut = new Cut();
             for (int col = 0; col < Columns; col++) Slab(cut, new Vector4(col, 0, 0, Plate), !phone);
             Slab(cut, new Vector4(0, 0, 0, Shard), !phone);
             for (int i = 0; i < 3; i++) Slab(cut, new Vector4(i, 0, 0, Bar), false);
-            for (int i = 0; i < 2 * Palms; i++) Slab(cut, new Vector4(i, 0, 0, Palm), !phone);
-            if (bodies != null) Figure(cut, bodies);
+            for (int i = 0; i < Brows; i++) Slab(cut, new Vector4(i, 0, 0, Brow), !phone);
+            Splinter(cut);
             return cut.Mesh("PersonRoads");
         }
 
-        sealed class Head
-        {
-            public float[][] box;
-            public Dictionary<string, Part> arrays;
-        }
-
-        sealed class Part
-        {
-            public int[] shape;
-            public int at;
-        }
-
         /// <summary>
-        /// The same person small, cut as they are (net 4 of the file): standing, and at four moments of a stride, between which the shader
-        /// glides. A vertex: metres of a figure one metre high; in what: the facet's tier, 1 on the head, a chance of its own.
+        /// A splinter of the mind: a long cut stone, its sharp end ahead, that runs along a road. A vertex: parts of its length; in what: the
+        /// mind's colour, a chance of its own.
         /// </summary>
-        static void Figure(Cut cut, byte[] file)
+        static void Splinter(Cut cut)
         {
-            int length = BitConverter.ToInt32(file, 0), start = 4 + length;
-            Head head = JsonConvert.DeserializeObject<Head>(System.Text.Encoding.UTF8.GetString(file, 4, length));
-            if (!head.arrays.TryGetValue("cutPos4", out Part p)) return;
-            Part t = head.arrays["cutTri4"], f = head.arrays["cutFacet4"], r = head.arrays["cutRidge4"];
-            Vector3 low = new Vector3(head.box[0][0], head.box[0][1], head.box[0][2]), size = (new Vector3(head.box[1][0], head.box[1][1], head.box[1][2]) - low) / 65535f;
-            const float high = 1.75f;
-            Vector3 Point(int key, int corner)
+            const int sides = 5;
+            Vector3 back = new Vector3(0, 0.30f, -0.38f), ahead = new Vector3(0, 0.34f, 0.62f);
+            Vector3 Ring(int k, float z, float r, float turn)
             {
-                int a = start + p.at + 6 * (key * p.shape[1] + corner);
-                return new Vector3(low.x + size.x * BitConverter.ToUInt16(file, a), low.y + size.y * BitConverter.ToUInt16(file, a + 2), low.z + size.z * BitConverter.ToUInt16(file, a + 4)) / high;
+                float a = 2 * Mathf.PI * (k + turn) / sides;
+                return new Vector3(r * Mathf.Cos(a), 0.31f + 0.8f * r * Mathf.Sin(a), z);
             }
 
-            for (int i = 0; i < t.shape[0]; i++)
+            int i = 0;
+            void Face(Vector3 a, Vector3 b, Vector3 c)
             {
-                int what = file[start + f.at + 2 * i];
-                Vector3 turn = new Vector3(file[start + r.at + 3 * i], file[start + r.at + 3 * i + 1], file[start + r.at + 3 * i + 2]) / 255f;
-                Vector4 w = new Vector4(what & 3, (what & 4) != 0 ? 1 : 0, PersonLaw.Chance(i, 48), Walker);
-                int n = cut.at.Count;
-                int a = BitConverter.ToUInt16(file, start + t.at + 6 * i), b = BitConverter.ToUInt16(file, start + t.at + 6 * i + 2), c = BitConverter.ToUInt16(file, start + t.at + 6 * i + 4);
-                cut.Tri(w, Point(0, a), Point(0, b), Point(0, c), turn);
-                for (int key = 0; key < 4; key++)
-                {
-                    cut.stride[key][n] = Point(key + 1, a);
-                    cut.stride[key][n + 1] = Point(key + 1, b);
-                    cut.stride[key][n + 2] = Point(key + 1, c);
-                }
+                Vector4 w = new Vector4(2, 0, PersonLaw.Chance(i++, 48), Walker);
+                cut.Tri(w, a, b, c, Vector3.one);
+            }
+
+            for (int k = 0; k < sides; k++)
+            {
+                Vector3 a = Ring(k, -0.12f, 0.16f, 0), b = Ring(k + 1, -0.12f, 0.16f, 0), c = Ring(k, 0.14f, 0.12f, 0.5f), d = Ring(k + 1, 0.14f, 0.12f, 0.5f);
+                Face(back, b, a);
+                Face(a, b, c);
+                Face(c, b, d);
+                Face(c, d, ahead);
             }
         }
 

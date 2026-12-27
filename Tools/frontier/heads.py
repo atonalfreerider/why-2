@@ -266,8 +266,8 @@ def turned(V, facets, kinds):
         else:
             votes = [hits(m + n * 1e-5, (n + .05 * rng.normal(size=3)), A, B, C) % 2 for _ in range(7)]
             inward = sum(votes) > 3
-        # by the right hand n looks outward when the corners run anticlockwise; Unity's front face is the clockwise one
-        out.append([int(i) for i in (f if inward else f[::-1])])
+        # Unity's front face is the clockwise one as one sees it, and in its own left-handed axes cross(b - a, c - a) then points outward
+        out.append([int(i) for i in (f[::-1] if inward else f)])
     return out
 
 

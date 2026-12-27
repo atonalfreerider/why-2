@@ -4,15 +4,15 @@ using UnityEngine;
 namespace Why.Frontier
 {
     /// <summary>
-    /// The laws one person's place in the river is drawn by: how broad the river is, how each of its hundred strands runs round a body, which
-    /// of them the hands meet, how large the light of what stays is, and what stays when more runs past or fewer could do the work. Metres of
+    /// The laws one person's place in the river is drawn by: how broad the river is, how its hundred strands lie, how many
+    /// of them stay, how large the light of what stays is, and what stays when more runs past or fewer could do the work. Metres of
     /// the person: x to their right, y up from the water, z upstream, where they look. Plain functions, any thread.
     /// </summary>
     public static class PersonLaw
     {
-        // ---------------------------------------------------------------- the body in the water
+        // ---------------------------------------------------------------- the measures of the stage
 
-        /// <summary>The water stands at the belt; someone grown is this tall; half the breadth of a body in the stream.</summary>
+        /// <summary>The stage's zero stands a belt's height over the ground; someone grown is this tall; half the breadth of a place in the river.</summary>
         public const float Belt = 0.93f, Tall = 1.72f, Half = 0.19f;
 
         public const int Strands = 100;
@@ -157,7 +157,7 @@ namespace Why.Frontier
 
         /// <summary>
         /// Over the 42 kinds of work a newcomer needs 3.65 times as many years with every step of rarity (the two go together closely, r = .90):
-        /// so the years that were judged for one of them move when its fingers are closed or opened.
+        /// so the years that were judged for one of them move when what protects them is made more or less.
         /// </summary>
         public const float OneStepYears = 3.65f;
 

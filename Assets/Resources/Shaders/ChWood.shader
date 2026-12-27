@@ -28,6 +28,7 @@ Shader "Why/ChWood"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "ChSap.hlsl"
 
+            float _ChLift;      // on the stage of one moat the crown stands so much higher, in its heights (ChLeaf)
             float4 _ChRing[8];  // the necks with a ring: link, place along it, how much of it is there
 
             // pixels half the thinnest limb is broad: what is finer is darker
@@ -42,6 +43,7 @@ Shader "Why/ChWood"
                 #if defined(CH_PARTS)
                 float4 more : TEXCOORD1;    // which of them, how many there are, its part of the wood, chance
                 float4 cut : TEXCOORD2;     // face, faces, code of the corner, piece
+                float4 on : TEXCOORD3;      // of a limb under a crown: w -1: others grow out of it; 1: it grows out of one that ends toward xyz, in the room of the crown
                 #endif
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
@@ -188,15 +190,25 @@ Shader "Why/ChWood"
                 }
                 else if (what == 1)
                 {
-                    float3 e = node.at + v.pos * float3(node.reach, node.tall, node.reach), m = foot.xyz + (e - foot.xyz) * float3(0.55, 0.35, 0.55);
+                    // a limb under the plates: from where the wood of the thing meets, or from the end of another, to the shell
+                    float3 lifted = node.at + float3(0, _ChLift * node.tall, 0);
+                    float3 e = lifted + v.pos * float3(node.reach, node.tall, node.reach), from = foot.xyz;
+                    // on the stage, seen from near: they end well under the plates, and each is slimmer, so that one sees how they part
+                    float near = step(1e-3, _ChLift);
+                    e.y -= 0.16 * near * node.tall;
+                    bool second = v.on.w > 0.5;
+                    // one that others grow out of ends on its way to the shell, where they begin
+                    if (second) from = lerp(foot.xyz, lifted + v.on.xyz * float3(node.reach, node.tall, node.reach), 0.68);
+                    else if (v.on.w < -0.5) e = lerp(foot.xyz, e, 0.68);
+                    float3 m = from + (e - from) * float3(0.56, 0.40, 0.56);
                     // where the crown stands aside from its limb they run on together until they are under it
-                    m = lerp(m, node.at - float3(0, 1.1 * node.tall, 0) + 0.2 * (e - node.at), smoothstep(1.4, 2.2, length(node.at - foot.xyz) / max(node.tall, 1e-3)));
-                    q = (1 - t) * (1 - t) * foot.xyz + 2 * t * (1 - t) * m + t * t * e;
-                    w = 2 * (1 - t) * (m - foot.xyz) + 2 * t * (e - m);
+                    if (!second) m = lerp(m, node.at - float3(0, 1.1 * node.tall, 0) + 0.2 * (e - node.at), smoothstep(1.4, 2.2, length(node.at - foot.xyz) / max(node.tall, 1e-3)));
+                    q = (1 - t) * (1 - t) * from + 2 * t * (1 - t) * m + t * t * e;
+                    w = 2 * (1 - t) * (m - from) + 2 * t * (e - m);
                     float own = grain.y * sqrt(max(0, leaves.x)) * v.more.z, much = here * saturate(20 * leaves.x * v.more.z);
                     if (own * much <= 1e-5) return o;
-                    // among its leaves it ends in a point
-                    r = t > 0.999 ? 0 : (own * (1.15 - 0.80 * t) + 0.001) * much;
+                    // it ends in a point at the plates; where others grow out of it, as thick as they are together
+                    r = t > 0.999 && v.on.w > -0.5 ? 0 : (own * (1.15 - (v.on.w < -0.5 ? 0.35 : 0.62) * t) + 0.0015) * much * (1 - 0.45 * near);
                     light *= runs.w;
                     works = node.works;
                 }

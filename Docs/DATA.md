@@ -247,7 +247,6 @@ what was assumed says so in the file, and carries "≈" on screen. Money is in U
 | `predict.json` | `predict/run.py` | Every forecast of "What next" made as if in 1950 to 2025, with what came; ten worked examples; the scores | Long series of the World Bank, the Maddison project, the UN, the World Inequality Database, Our World in Data and the SEC; inputs of the shock examples: 34 of 110 are guesses and marked so. See [frontier-review/PREDICTION.md](frontier-review/PREDICTION.md) |
 | `laws-play.json` | by hand | The counted series that the nine plays draw and the one or two short sentences of each | From `research/moat/laws.json`; a sentence is shown only while its numbers stand in `field.json` too (`LawFacts`) |
 | `chain-places.txt` | the Editor menu *Why > Find the best trees* | Which of 800 tries at laying out each year's Tree looks best, for a wide screen and a tall one | Computed. **Run it again after any change to `chain.json`**, or crowns may stand in each other's way |
-| `person-bodies.bytes` | `person_bodies.py`, `person_hand.py` | A grown body in eleven poses, a child, and one's own hand seen from near, as nets of points | Made for this app out of numbers (distance fields): no scan of anybody and no model of anybody else |
 
 ## The economy scene (`Data/economy/*.json`)
 

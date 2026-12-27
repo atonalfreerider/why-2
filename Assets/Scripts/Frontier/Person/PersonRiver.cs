@@ -4,13 +4,13 @@ using UnityEngine;
 namespace Why.Frontier
 {
     /// <summary>
-    /// One river and what its hundred strands do: where each rests, which of them stay in the mind and run down into the hands, and for an
+    /// One river and what its hundred strands do: where each rests, which of them stay in the mind and which run on under the chin, and for an
     /// owner where the ring of blades catches them. Its own zero is the middle of the head it runs through. It is laid into three small
     /// tables; the ways themselves are worked out by the shader (PnRiver.shader), so everything here can move at once.
     /// </summary>
     public sealed class PersonRiver
     {
-        const int N = PersonLaw.Strands, Steps = 256, Arm = 11, Rows = 4;
+        const int N = PersonLaw.Strands, Steps = 256, Rows = 4;
 
         public PersonSelf Self { get; private set; }
 
@@ -23,7 +23,7 @@ namespace Why.Frontier
         public float Thick { get; private set; } = 0.0021f;
 
         /// <summary>How bright it is, where it fades behind the head, how much what stays shines, and how thick.</summary>
-        public float Rest = 0.6f, Gone = -1.5f, Whole = -0.2f, Kept = 1, Broad = 1.35f;
+        public float Rest = 0.6f, Gone = -1.66f, Whole = -0.55f, Kept = 1, Broad = 1.35f;
 
         /// <summary>It springs from the heads of those who pay: how much, and how far ahead.</summary>
         public float Spring;
@@ -33,13 +33,10 @@ namespace Why.Frontier
 
         public const float Source = 3.6f;
 
-        /// <summary>How far light has come down the arms, 0 to 1.</summary>
-        public float Up = 1;
+        /// <summary>How high the middle of the mind of the one lies over the water, metres.</summary>
+        public const float MindHigh = 0.69f;
 
         public bool Asleep;
-
-        /// <summary>Scales lie round their forearms (<see cref="PersonMoat"/>): what runs down the arms runs under them.</summary>
-        public bool Armoured;
 
         /// <summary>Those who work for this owner and stand in the river: across and along, how much of them is there, how high their head is, all in metres of the river. Null: nobody.</summary>
         public Vector4[] Rocks;
@@ -47,19 +44,21 @@ namespace Why.Frontier
         readonly GameObject go;
         readonly Material material;
         Vector4 mix;
-        readonly Texture2D strand, course, arm;
-        readonly Vector4[] strandT = new Vector4[N * Rows], courseT = new Vector4[Steps * 3], armT = new Vector4[Arm * 4], rocksT = new Vector4[32];
-        /// <summary>The stone in the head this river runs through; whoever stands in it says whose.</summary>
-        public PersonMind Mind;
+        readonly Texture2D strand, course;
+        readonly Vector4[] strandT = new Vector4[N * Rows], courseT = new Vector4[Steps * 3], rocksT = new Vector4[32];
+        /// <summary>The head this river runs through; whoever stands in it says whose.</summary>
+        public Head Mind;
+
+        /// <summary>The world of the stage: its ways are turned into it where a shard is lit.</summary>
+        Transform stage;
 
         PersonLaw.Strand[] all = Array.Empty<PersonLaw.Strand>();
-        readonly float[] rest = new float[N], kept = new float[N], wait = new float[N], lane = new float[N], at = new float[N];
+        readonly float[] rest = new float[N], kept = new float[N], wait = new float[N], at = new float[N];
         readonly bool[] stays = new bool[N], stayed = new bool[N];
-        readonly int[] hand = new int[N], order = new int[N], rank = new int[N], many = new int[2];
+        readonly int[] order = new int[N], rank = new int[N], many = new int[2];
         readonly float[] off = new float[N];
         System.Collections.Generic.IComparer<int> beside;
-        readonly Vector3[] tip = new Vector3[N];
-        readonly Vector2[] blade = new Vector2[N];
+                readonly Vector2[] blade = new Vector2[N];
         int decided = -1;
         bool single;
 
@@ -71,28 +70,22 @@ namespace Why.Frontier
         /// <summary>How many of the hundred stay now.</summary>
         public int Staying { get; private set; }
 
-        /// <summary>How far a strand is on its way to stay, 0 to 1, and where in a hand it goes out, on the stage.</summary>
-        public float Stays(int i, out Vector3 at)
-        {
-            at = tip[i] + Shift;
-            return kept[i];
-        }
-
         static readonly int RiverId = Shader.PropertyToID("_River"), RingId = Shader.PropertyToID("_Ring"), FadeId = Shader.PropertyToID("_Fade"), SpringId = Shader.PropertyToID("_Spring"),
             MixId = Shader.PropertyToID("_Mix"), KeptId = Shader.PropertyToID("_Kept"), CalmId = Shader.PropertyToID("_Calm"), StrandId = Shader.PropertyToID("_PnStrand"),
-            CourseId = Shader.PropertyToID("_PnCourse"), ArmId = Shader.PropertyToID("_PnArm"), RockId = Shader.PropertyToID("_PnRock"), RocksId = Shader.PropertyToID("_PnRocks"), ArmourId = Shader.PropertyToID("_Armour");
+            CourseId = Shader.PropertyToID("_PnCourse"), RockId = Shader.PropertyToID("_PnRock"), RocksId = Shader.PropertyToID("_PnRocks");
 
         public PersonRiver(string name, Transform under, Mesh strands)
         {
             go = new GameObject(name);
             go.transform.SetParent(under, false);
+            // everything in it is laid as upstream of the head; the river comes from behind them, from where the Tree stands
+            go.transform.localScale = new Vector3(1, 1, -1);
+            stage = under;
             strand = Table("PersonStrands", N, Rows);
             course = Table("PersonCourse", Steps, 3);
-            arm = Table("PersonArms", Arm, 4);
             material = new Material(Shader.Find("Why/PnRiver")) { name = name };
             material.SetTexture(StrandId, strand);
             material.SetTexture(CourseId, course);
-            material.SetTexture(ArmId, arm);
             GameObject o = new GameObject("Strands");
             o.transform.SetParent(go.transform, false);
             o.AddComponent<MeshFilter>().sharedMesh = strands;
@@ -164,8 +157,8 @@ namespace Why.Frontier
             }
         }
 
-        /// <summary>One frame: the breadth glides to what it is now, the strands to the hands they go out at.</summary>
-        public void Tick(PersonFigure of, PersonHands own, float dt, bool first)
+        /// <summary>One frame: the breadth glides to what it is now.</summary>
+        public void Tick(float dt, bool first)
         {
             if (Self == null) return;
             go.transform.localPosition = Shift;
@@ -182,7 +175,6 @@ namespace Why.Frontier
                 else kept[i] = Mathf.MoveTowards(kept[i], on ? 1 : 0, dt / (on ? 0.7f : 0.45f));
             }
 
-            Reach(of, own);
             Think(dt);
             Write();
         }
@@ -199,9 +191,9 @@ namespace Why.Frontier
                 float x = Mathf.Clamp(all[turn].Rest * 2, -0.98f, 0.98f), y = (all[turn].Chance * 2 - 1) * Mathf.Sqrt(1 - x * x);
                 bool stay = kept[turn] > 0.5f;
                 Color c = stay || Self.Work.Parts > 0 ? Self.Owns ? new Color(1.0f, 0.68f, 0.22f) : GraphStyle.Humans + new Color(0.10f, 0.10f, 0.10f) : all[turn].Tier == 0 ? GraphStyle.Matter : all[turn].Tier == 1 ? GraphStyle.Life : GraphStyle.Humans;
-                Mind?.Light(new Vector3(x, y, 1), c, here);
+                Mind?.Light(stage.TransformDirection(new Vector3(x, y, -1)), c, here);
                 // what goes on lights the shard it leaves by as well
-                if (!stay) Mind?.Light(new Vector3(x, y, -1), c, 0.8f * here);
+                if (!stay) Mind?.Light(stage.TransformDirection(new Vector3(x, y - 1, 1)), c, 0.8f * here);
             }
 
             next = Mathf.Max(next, 0);
@@ -238,15 +230,13 @@ namespace Why.Frontier
                 {
                     int i = order[k];
                     stays[i] = true;
-                    hand[i] = h;
                     if (!stayed[i] || wait[i] < 0) wait[i] = stayed[i] ? 0 : 0.045f * k;
                 }
 
-                // side by side in the hand, in the order they come
+                // side by side, in the order they come
                 Array.Sort(order, 0, Mathf.Min(few, N), beside);
                 for (int k = 0; k < few && k < N; k++)
                 {
-                    lane[order[k]] = few < 2 ? 0 : 2f * k / (few - 1) - 1;
                     rank[order[k]] = k;
                     // the blade that catches it: round the right half of the ring, or the left one
                     float a = (h == 1 ? 1 : -1) * Mathf.Deg2Rad * (35 + 110 * (k + 0.5f) / few);
@@ -257,86 +247,20 @@ namespace Why.Frontier
 
         // ---------------------------------------------------------------- what is owned
 
-        /// <summary>How far ahead of the head the ring of blades stands, metres.</summary>
+        /// <summary>How far behind the head, toward the Tree, the ring of blades stands, metres.</summary>
         public const float RingAhead = 1.4f;
 
         /// <summary>The radius of the ring of blades round a river so broad.</summary>
         public static float RingRadius(float broad) => Mathf.Clamp(0.22f + 0.09f * broad, 0.33f, 0.56f);
 
         /// <summary>The middle of the ring, on the stage, for an owner whose head is here: it never dips into the ground.</summary>
-        public static Vector3 Ring(Vector3 head, float broad) => new Vector3(head.x, Mathf.Max(head.y, -PersonLaw.Belt + 1.08f * RingRadius(broad)), head.z + RingAhead);
+        public static Vector3 Ring(Vector3 head, float broad) => new Vector3(head.x, Mathf.Max(head.y, -PersonLaw.Belt + 1.08f * RingRadius(broad)), head.z - RingAhead);
 
         /// <summary>The blade that catches strand i, from the middle of the ring; false for a strand that runs through.</summary>
         public float Caught(int i, out Vector2 from)
         {
             from = blade[i];
             return kept[i];
-        }
-
-        /// <summary>The way from the mind down to the hands: nape, shoulder, elbow, wrist, palm; the body's, or, seen from close by, one's own arms.</summary>
-        void Reach(PersonFigure of, PersonHands own)
-        {
-            if (of == null) return;
-            Vector3 head = of.At(PersonJoint.Head) - Shift, nape = of.At(PersonJoint.Nape) - Shift;
-            float mine = own != null ? own.On : 0;
-            for (int h = 0; h < 2; h++)
-            {
-                Vector3 palm = of.At(h == 1 ? PersonJoint.RightPalm : PersonJoint.LeftPalm) - Shift, wrist = of.At(h == 1 ? PersonJoint.RightWrist : PersonJoint.LeftWrist) - Shift,
-                    elbow = of.At(h == 1 ? PersonJoint.RightElbow : PersonJoint.LeftElbow) - Shift, shoulder = of.At(h == 1 ? PersonJoint.RightShoulder : PersonJoint.LeftShoulder) - Shift,
-                    up = of.Way(h == 1 ? PersonJoint.RightNormal : PersonJoint.LeftNormal);
-                Vector3 x = Vector3.Cross(wrist - palm, up).normalized;
-                if (x.x < 0) x = -x;
-                Vector3 u = Vector3.Cross((elbow - wrist).normalized, up).normalized, u2 = Vector3.Cross((shoulder - elbow).normalized, up).normalized;
-                if (Vector3.Dot(u, x) < 0) u = -u;
-                if (Vector3.Dot(u2, u) < 0) u2 = -u2;
-                Vector3 y = Vector3.up, hollow = palm + up * 0.006f, half = 0.5f * (wrist + elbow), side = x * 0.030f, neck = nape, upper = 0.5f * (elbow + shoulder);
-                if (mine > 0)
-                {
-                    hollow = Vector3.Lerp(hollow, own.Out(h, new Vector3(0, 0.006f, 0)) - Shift, mine);
-                    wrist = Vector3.Lerp(wrist, own.Out(h, new Vector3(0, 0.012f, -0.078f)) - Shift, mine);
-                    half = Vector3.Lerp(half, own.Out(h, new Vector3(0, 0.022f, -0.17f)) - Shift, mine);
-                    elbow = Vector3.Lerp(elbow, own.Out(h, new Vector3(0, 0.030f, -0.30f)) - Shift, mine);
-                    upper = Vector3.Lerp(upper, own.Out(h, new Vector3(0, 0.12f, -0.36f)) - Shift, mine);
-                    shoulder = Vector3.Lerp(shoulder, own.Out(h, new Vector3(0, 0.24f, -0.36f)) - Shift, mine);
-                    neck = Vector3.Lerp(neck, own.Out(h, new Vector3(-0.08f, 0.34f, -0.28f)) - Shift, mine);
-                    side = Vector3.Lerp(side, x * 0.017f, mine);
-                }
-
-                float way = h == 1 ? 1 : -1;
-                int r = h == 1 ? 0 : 2 * Arm;
-                Arm_(r + 1, Vector3.Lerp(head, neck, 0.55f) + new Vector3(way * 0.012f, 0, -0.035f), x * 0.010f);
-                Arm_(r + 2, neck + new Vector3(way * 0.018f, 0, -0.01f), x * 0.014f);
-                Arm_(r + 3, 0.5f * (neck + shoulder) + 0.035f * y, u2 * 0.022f);
-                Arm_(r + 4, shoulder, u2 * 0.030f);
-                Arm_(r + 5, upper, u2 * 0.026f);
-                Arm_(r + 6, elbow, u * 0.022f);
-                Arm_(r + 7, half, u * 0.026f);
-                Arm_(r + 8, wrist, u * 0.015f);
-                Arm_(r + 9, hollow, side);
-                for (int i = 0; i < N; i++)
-                {
-                    if (!stays[i] && kept[i] <= 0 || hand[i] != h) continue;
-                    // from left to right each goes out at the next finger; several at one finger run side by side
-                    int few = Mathf.Max(1, many[h]), n = Mathf.Clamp(Finger(rank[i], few), 0, PersonHands.Fingers - 1), finger = h == 1 ? PersonHands.Fingers - 1 - n : n;
-                    Vector3 end = Vector3.Lerp(palm, of.At((h == 1 ? PersonJoint.RightTip0 : PersonJoint.LeftTip0) + finger) - Shift, 0.8f);
-                    if (mine > 0)
-                    {
-                        int before = 0, here = 0;
-                        for (int k = 0; k < few; k++)
-                        {
-                            if (Finger(k, few) != n) continue;
-                            here++;
-                            if (k < rank[i]) before++;
-                        }
-
-                        Vector3 beside_ = own.Out(h, Vector3.right) - own.Out(h, Vector3.zero);
-                        if (h == 0) beside_ = -beside_;
-                        end = Vector3.Lerp(end, own.Finger(h, finger, 0) - Shift + beside_ * ((before - 0.5f * (here - 1)) * Mathf.Min(0.0052f, 0.013f / here)), mine);
-                    }
-
-                    tip[i] = end;
-                }
-            }
         }
 
         /// <summary>How high the head of a grown person is over the ground they stand on, metres.</summary>
@@ -354,15 +278,6 @@ namespace Why.Frontier
         /// <summary>How large the i-th of ten who pay is, as a part of a grown person; many: 0 there is one of them, 1 ten.</summary>
         public static float PayerSize(int i, float many) => Mathf.Lerp(0.80f, 0.64f + 0.16f * PersonLaw.Chance(i, 81), many);
 
-        /// <summary>The finger the k-th of so many strands takes, from the left.</summary>
-        static int Finger(int k, int of) => (int)((k + 0.5f) / of * PersonHands.Fingers);
-
-        void Arm_(int k, Vector3 p, Vector3 side)
-        {
-            armT[k] = p;
-            armT[Arm + k] = side;
-        }
-
         void Write()
         {
             // one who pays: they all come from their head; ten: a tenth of the strands from each
@@ -371,17 +286,15 @@ namespace Why.Frontier
             {
                 float k = Mathf.SmoothStep(0, 1, kept[i]);
                 strandT[i] = new Vector4(rest[i], all[i].Tier, all[i].Chance, k);
-                strandT[N + i] = new Vector4(tip[i].x, tip[i].y, tip[i].z, lane[i]);
+                strandT[N + i] = Vector4.zero;
                 int tenth = Mathf.Clamp(Mathf.FloorToInt((rest[i] + 0.5f) * 10), 0, 9);
                 float x = Pays((tenth + 0.5f) / 10 - 0.5f, Breadth), size = PayerSize(apart > 0.5f ? tenth : 5, apart);
-                strandT[2 * N + i] = new Vector4(hand[i], PersonLaw.Chance(i, 8), -PersonLaw.Belt + HeadHigh * size - Shift.y, x * apart);
+                strandT[2 * N + i] = new Vector4(0, PersonLaw.Chance(i, 8), -PersonLaw.Belt + HeadHigh * size - Shift.y, x * apart);
                 strandT[3 * N + i] = new Vector4(blade[i].x, blade[i].y, 0, 0);
             }
 
             strand.SetPixelData(strandT, 0);
             strand.Apply(false, false);
-            arm.SetPixelData(armT, 0);
-            arm.Apply(false, false);
             float ring = RingRadius(Breadth), ahead = Self.Owns ? Mathf.Clamp(0.35f * Breadth, 1.0f, 1.5f) : Mathf.Clamp(2.0f + 0.3f * (Breadth - 2), 2.0f, 2.4f);
             Material m = material;
             // past the round of somebody's slice it only runs by (-1): no ring, no cord, nothing into their head
@@ -391,13 +304,12 @@ namespace Why.Frontier
             // somebody who lies is under their river and hides nothing of it
             m.SetVector(SpringId, new Vector4(Source - 1.35f, Source, Spring, Asleep ? 0 : 1));
             m.SetVector(MixId, mix);
-            m.SetFloat(ArmourId, Armoured ? 1 : 0);
-            m.SetVector(KeptId, new Vector4(Kept, Broad * (single ? 0.7f : 1), Up, Mathf.Min(1, Mathf.Pow(11f / Mathf.Max(1, Staying), 0.8f))));
+            m.SetVector(KeptId, new Vector4(Kept, Broad * (single ? 0.7f : 1), 0, Mathf.Min(1, Mathf.Pow(11f / Mathf.Max(1, Staying), 0.8f))));
             int count = 0;
             if (Rocks != null)
             {
                 count = Mathf.Min((int)Rocks[31].w, 31);
-                for (int i = 0; i < count; i++) rocksT[i] = new Vector4(Rocks[i].x - Shift.x, Rocks[i].y - Shift.z, Rocks[i].z, Rocks[i].w - Shift.y);
+                for (int i = 0; i < count; i++) rocksT[i] = new Vector4(Rocks[i].x - Shift.x, Shift.z - Rocks[i].y, Rocks[i].z, Rocks[i].w - Shift.y);
                 m.SetVectorArray(RockId, rocksT);
             }
 
@@ -415,9 +327,9 @@ namespace Why.Frontier
             {
                 float u = Mathf.Lerp(first, last, i / (Steps - 1f));
                 PersonRiverLayer.Way(u, Shift.x, bend, out Vector3 way, out Vector3 right, out float wide, out float light);
-                way.z += Shift.z * (1 - Mathf.Clamp01((u - 2.6f) / 8));
-                way -= Shift;
-                courseT[i] = new Vector4(way.x, way.y, way.z, wide);
+                // in the river's own frame: across, up, upstream of the head
+                Vector3 here = PersonRiverLayer.OnStage(way, u, Shift.z) - Shift;
+                courseT[i] = new Vector4(here.x, here.y, -here.z, wide);
                 courseT[Steps + i] = new Vector4(right.x, right.y, right.z, light);
             }
 

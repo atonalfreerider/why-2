@@ -279,7 +279,10 @@ namespace Why.Axis
                     Plate = Behind,
                     // hover tooltip and click-to-focus through the core's dynamic "time:" anchors
                     AnchorKey = "time:" + t.YearsAgo.ToString("R", CultureInfo.InvariantCulture),
-                    Fallbacks = new Vector2[1] // set with the offset in PlaceLabel
+                    Fallbacks = new Vector2[1], // set with the offset in PlaceLabel
+                    Tier = GlanceTier.Line,
+                    // the first glance's three years: how old all is, and two dates everybody can place
+                    Glance = (byte)(t.YearsAgo >= DeepTime.AgeU ? 8 : t.Text == "1000 BCE" ? 9 : t.Text == "2000" ? 10 : 0)
                 };
                 nudge[i] = t.YearsAgo >= DeepTime.AgeU;
                 ctx.Labels.Add(labels[i]);
@@ -391,10 +394,13 @@ namespace Why.Axis
 
                 LabelSpec label = labels[i];
                 if (label == null) continue;
-                if (label.Hidden ? fade > LabelShowAbove : fade < LabelHideBelow) label.Hidden = !label.Hidden;
+                // the first glance's years stand however close their neighbours are: those are not named there
+                bool first = label.Glance > 0 && FirstGlance.Here;
+                if (first) label.Hidden = false;
+                else if (label.Hidden ? fade > LabelShowAbove : fade < LabelHideBelow) label.Hidden = !label.Hidden;
                 if (label.Hidden) continue;
                 PlaceLabel(i, label, cam);
-                if (AtFoot(i, label, ui))
+                if (!first && AtFoot(i, label, ui))
                 {
                     // the blades' feet run into the line without a mark
                     label.Hidden = true;
@@ -511,6 +517,8 @@ namespace Why.Axis
             if (end.z <= 0) return;
 
             Vector2 dir = Direction(screen[i], end, new Vector2(0, -1));
+            // in the first picture 1000 BCE (its weight there is 9) stands right of the line: left of it is kept empty
+            if (label.Glance == 9 && FirstGlance.Here) dir.x = -dir.x;
             float halfW = LabelWidth(label) * 0.5f;
             float halfH = label.SizePx * 0.575f * (label.Text.IndexOf('\n') < 0 ? 1 : 2);
             Vector2 offset = dir * (halfW * Mathf.Abs(dir.x) + halfH * Mathf.Abs(dir.y) + LabelGapPx);

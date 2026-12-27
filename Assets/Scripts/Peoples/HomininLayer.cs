@@ -9,15 +9,22 @@ namespace Why
     /// <summary>
     /// The human family, the last nine million years: our line leaves the apes' and climbs as its brain grows, from the height of
     /// life to the height of humans, turning from green to blue where our species begins. The other upright apes split off it,
-    /// each living as long as its fossils say and ending in an ember; at a few of them the body itself walks, in its true height.
+    /// each living as long as its fossils say and ending in an ember; at a few of them its head stands, all at one scale, looking the
+    /// way time runs, the mind in it at its true volume.
     /// </summary>
     public sealed class HomininLayer : GraphLayer
     {
-        /// <summary>World units a metre of body takes.</summary>
-        const float MetresToWorld = 0.80f;
+        /// <summary>World units a metre of head takes, one scale for all; heads are drawn larger than the bodies they stand for were.</summary>
+        const float MetresToWorld = 2.1f;
 
-        /// <summary>A tall screen's bodies stand closer together, and are drawn this much smaller.</summary>
+        /// <summary>A tall screen's heads stand closer together, and are drawn this much smaller.</summary>
         const float TallScale = 0.66f;
+
+        /// <summary>World units a unit of the hearth and the hand axe takes.</summary>
+        const float ThingSize = 0.80f;
+
+        /// <summary>How far a head turns from the side toward the viewer, degrees.</summary>
+        const float Toward = 24f;
 
         /// <summary>The view's log offset: points spread evenly in ln(years + this) are even on screen.</summary>
         const double Lens = 2e5;
@@ -40,7 +47,7 @@ namespace Why
         readonly LineMeshBuilder lines = new LineMeshBuilder(4096), soft = new LineMeshBuilder(1024);
         readonly LightMesh embers = new LightMesh();
         readonly List<LabelSpec> labels = new List<LabelSpec>(), lineNames = new List<LabelSpec>(), closeLabels = new List<LabelSpec>();
-        readonly List<Walker> walkers = new List<Walker>();
+        readonly List<Kin> walkers = new List<Kin>();
 
         /// <summary>Names that stand elsewhere on a tall screen: there, and here.</summary>
         readonly List<(LabelSpec name, Vector2 tall, TextAlignmentOptions tallAlign, Vector2 wide, TextAlignmentOptions wideAlign)> tallPlaces =
@@ -49,10 +56,11 @@ namespace Why
         readonly EventPlaces events = new EventPlaces();
         PeoplesData data;
         Material lineMat, softMat;
-        FigureMaterials skin;
-        FigureMaterials ourSkin;
         MeshRenderer lineRenderer, softRenderer;
         Rect[] stands;
+
+        /// <summary>The hand axe and the hearth: where each stands, its name (at its top) and its width for its height.</summary>
+        readonly List<(Vector3 at, LabelSpec name, float wide)> stones = new List<(Vector3 at, LabelSpec name, float wide)>();
 
         /// <summary>Points along the splinters' lines and whether a line joins each to the one before it: in the data, in the world and on screen.</summary>
         readonly List<(Vector3 at, bool joined)> way = new List<(Vector3, bool)>(512);
@@ -61,15 +69,18 @@ namespace Why
         int seen, warped = -1;
         bool shown, wordsShown, closeShown, linesNamed, phone, tall;
 
-        /// <summary>A body on its line.</summary>
-        sealed class Walker
+        /// <summary>A head on its line.</summary>
+        sealed class Kin
         {
-            public string Species;
+            public string Species, Id;
             public bool Ours, Small;
-            public HomininFigure Figure;
-            public Vector3 Data;
-            public float Phase;
+            public Head Head;
+            public int Highlight;
+            public Vector3 Data, Wide, Tall;
             public LabelSpec Name, Volume;
+
+            /// <summary>Where the brain's size is written: beside the vault, on the side the face turns from; over the name; before the face.</summary>
+            public Vector3 Behind, Top, Before;
         }
 
         public override int Order => 42;
@@ -89,10 +100,13 @@ namespace Why
             {
                 PeoplesData.Mark m = data.marks[i];
                 if (m.on != "trunk") continue;
-                LabelSpec name = things.Add(m, At(m.at, data.TrunkHeight(m.at), 0), (m.id == "hearth" ? 0.44f : 0.36f) * MetresToWorld, PeoplesData.Green, PeoplesData.MarkIdBase + i);
+                Vector3 at = At(m.at, data.TrunkHeight(m.at), 0);
+                LabelSpec name = things.Add(m, at, (m.id == "hearth" ? 0.44f : 0.36f) * ThingSize, PeoplesData.Green, PeoplesData.MarkIdBase + i);
                 labels.Add(name);
-                // where bodies stand close, it goes beside the thing: under our line, or clear of the body before it
-                tallPlaces.Add((name, m.id == "hearth" ? new Vector2(27, -74) : new Vector2(-3, 17), TextAlignmentOptions.Left, name.PixelOffset, name.Align));
+                stones.Add((at, name, m.id == "hearth" ? 1.2f : 0.6f));
+                // where heads stand close, it goes under our line, clear of them
+                tallPlaces.Add((name, m.id == "hearth" ? new Vector2(27, -74) : new Vector2(14, -60), m.id == "hearth" ? TextAlignmentOptions.Left : TextAlignmentOptions.Center,
+                    name.PixelOffset, name.Align));
             }
 
             foreach (LabelSpec l in labels) ctx.Labels.Add(l);
@@ -138,19 +152,19 @@ namespace Why
             if (s.HasBody)
             {
                 Vector3 at = s.on > 0 ? At(s.stands, data.TrunkHeight(s.stands), 0) : At(s.stands, end.y, end.z);
-                var figure = new HomininFigure(HomininBody.Sculpt(s, ours ? PeoplesData.Blue : PeoplesData.Green, id, phone ? 0.034f : 0.0190f), MetresToWorld);
-                // the name over the head, the brain's size beside the brain
-                bool beside = s.label == "left";
-                LabelSpec name = Text(s.name, at, beside ? new Vector2(-30, -8) : new Vector2(0, 17), beside ? TextAlignmentOptions.Right : TextAlignmentOptions.Center, ours ? 18.5f : 16.5f, 9,
-                        ours ? OurText : GreenText),
-                    volume = Text(Litres(s, ours), at, beside ? new Vector2(-30, -35) : new Vector2(-24, -12), TextAlignmentOptions.Right, 14.5f, 8, GraphStyle.TextDim);
+                // the name over the head, the brain's size beside the vault, where the head turns its back
+                LabelSpec name = Text(s.name, at, new Vector2(0, 15), TextAlignmentOptions.Center, ours ? 18.5f : 16.5f, 9, ours ? OurText : GreenText),
+                    volume = Text(Litres(s, ours), at, new Vector2(-6, -2), TextAlignmentOptions.Right, 14.5f, 8, GraphStyle.TextDim);
                 name.Fixed = volume.Fixed = true;
                 Sign(name, s, id, labels);
                 Sign(volume, s, id, labels);
                 // on a tall screen the last two stand side by side at the frame's edge, and lines end over the first of Homo
                 float right = ours ? 34 : s.id == "neanderthal" ? 22 : s.id == "habilis" ? 10 : 0;
-                if (right > 0) tallPlaces.Add((name, new Vector2(right, 17), TextAlignmentOptions.Right, name.PixelOffset, name.Align));
-                walkers.Add(new Walker { Species = s.name, Ours = ours, Small = s.small > 0, Data = at, Figure = figure, Name = name, Volume = volume, Phase = Mathf.Repeat(walkers.Count * 0.37f, 1) });
+                if (right > 0) tallPlaces.Add((name, new Vector2(right, 15), TextAlignmentOptions.Right, name.PixelOffset, name.Align));
+                // on a tall screen two heads stand earlier on their lines: there they would hide the hand axe and the hearth, or be hidden
+                double earlier = s.id == "habilis" ? 2.38e6 : s.id == "erectus" ? 1.28e6 : 0;
+                Vector3 tallAt = earlier > 0 ? At(earlier, data.TrunkHeight(earlier), 0) : at;
+                walkers.Add(new Kin { Species = s.name, Id = s.id, Highlight = id, Ours = ours, Small = s.small > 0, Data = at, Wide = at, Tall = tallAt, Name = name, Volume = volume });
             }
             else
             {
@@ -253,20 +267,14 @@ namespace Why
             embers.Upload("Family embers", transform, GraphMaterials.QueueHumans + 5);
             things.Upload(transform, GraphMaterials.QueueHumans + 24);
 
-            skin = new FigureMaterials(GraphMaterials.QueueHumans + 20);
-            ourSkin = new FigureMaterials(GraphMaterials.QueueHumans + 20, 2.3f, 1.8f, 2.9f);   // blue gives the eye less light than green
-            int vertices = 0;
-            foreach (Walker w in walkers)
-            {
-                w.Figure.Raise(w.Species, transform, w.Ours ? ourSkin : skin);
-                vertices += w.Figure.VertexCount;
-            }
+            foreach (Kin w in walkers)
+                w.Head = new Head(transform, w.Id, w.Ours ? PeoplesData.Blue : PeoplesData.Green, GraphMaterials.QueueHumans + 20, w.Species) { Id = w.Highlight };
 
             stands = new Rect[walkers.Count];
             wayWorld = new Vector3[way.Count];
             wayScreen = new Vector2[way.Count];
             foreach (string e in OnOurLine) events.Add(e, ya => new Vector2(data.TrunkHeight(ya), 0));
-            Debug.Log($"[Why] HomininLayer: {data.species.Length} species, {walkers.Count} bodies ({vertices} vertices), {lines.VertexCount + soft.VertexCount} line vertices");
+            Debug.Log($"[Why] HomininLayer: {data.species.Length} species, {walkers.Count} heads, {lines.VertexCount + soft.VertexCount} line vertices");
         }
 
         public override void OnFocus(ViewPreset preset) => events.Move(preset.Id == "hominins");
@@ -286,7 +294,11 @@ namespace Why
             {
                 shown = opening.Shown;
                 lineRenderer.enabled = softRenderer.enabled = shown;
-                foreach (Walker w in walkers) w.Figure.Shown = shown && !(tall && w.Small);
+                foreach (Kin w in walkers)
+                {
+                    w.Head.Shown = shown && !(tall && w.Small);
+                    w.Data = tall ? w.Tall : w.Wide;
+                }
             }
 
             if (!shown) return;
@@ -294,21 +306,34 @@ namespace Why
             GraphMaterials.SetAlpha(softMat, a);
             Undimming.Set(lineMat, undim);
             Undimming.Set(softMat, undim);
-            skin.SetAlpha(a, undim);
-            ourSkin.SetAlpha(a, undim);
             Vector3 eye = rig.transform.position, up = Upright.For(rig);
-            foreach (Walker w in walkers)
-                if (w.Figure.Shown) moved |= Walk(w, eye, up, tall ? TallScale : 1);
+            foreach (Kin w in walkers)
+                if (w.Head.Shown) moved |= Stand(w, eye, up, tall ? TallScale : 1, a * undim);
             moved |= NameLines(rig);
             if (moved) ctx.Labels.MarkDirty();
         }
 
-        /// <summary>One moment of a body's walk; true when its name has to move with it.</summary>
-        static bool Walk(Walker w, Vector3 eye, Vector3 up, float grow)
+        /// <summary>
+        /// Stands a head with its neck's cut on its line, looking the way time runs, turned a little toward the viewer, upright on the
+        /// screen; true when its name has to move with it.
+        /// </summary>
+        static bool Stand(Kin w, Vector3 eye, Vector3 up, float grow, float alpha)
         {
-            Vector3 top = w.Figure.Stand(GraphWarp.ToWorld(w.Data), (float)((FlowClock.Seconds * w.Figure.Pace + w.Phase) % 1), eye, up, grow);
+            Vector3 at = GraphWarp.ToWorld(w.Data);
+            Quaternion facing = PeoplesView.Profile(at, eye, up, Toward);
+            float size = MetresToWorld * grow;
+            Vector3 origin = at - facing * new Vector3(0, w.Head.Shape.Foot * size, 0);
+            w.Head.Place(origin, facing, size);
+            w.Head.Alpha = alpha;
+            w.Head.Tick();
+            // the name over the crown; the brain's size beside the vault, on the side the face turns from
+            Vector3 top = origin + facing * new Vector3(0, w.Head.Shape.Top * size, 0),
+                beside = origin + facing * new Vector3(0, w.Head.Shape.MindAt.y * size, w.Head.Shape.Back * size);
+            w.Behind = beside;
+            w.Top = top;
+            w.Before = origin + facing * new Vector3(0, w.Head.Shape.MindAt.y * size, w.Head.Shape.Front * size);
             if ((w.Name.Data - top).sqrMagnitude < 1e-7f) return false;
-            w.Name.Data = w.Volume.Data = top;
+            w.Name.Data = top;
             return true;
         }
 
@@ -324,18 +349,75 @@ namespace Why
             Camera cam = rig.Cam;
             for (int i = 0; i < stands.Length; i++)
             {
-                Walker w = walkers[i];
+                Kin w = walkers[i];
                 Vector3 foot = cam.WorldToScreenPoint(GraphWarp.ToWorld(w.Data)), head = cam.WorldToScreenPoint(w.Name.Data);
-                float tallness = w.Figure.Shown ? head.y - foot.y : 0;
-                stands[i] = new Rect(foot.x - 0.24f * tallness, foot.y, 0.48f * tallness, tallness);
+                float tallness = w.Head.Shown ? head.y - foot.y : 0;
+                stands[i] = new Rect(foot.x - 0.36f * tallness, foot.y, 0.72f * tallness, tallness);
             }
 
             LayWay(cam);
             bool changed = false;
             foreach (LabelSpec l in lineNames) changed |= Name(l, linesNamed);
             foreach (LabelSpec l in closeLabels) changed |= Name(l, closeShown);
-            foreach (Walker w in walkers) changed |= Show(w.Volume, wordsShown && !(tall && w.Small) && !Struck(Letters(w.Volume, w.Volume.PixelOffset)));
+            foreach (Kin w in walkers) changed |= Litre(w, wordsShown && !(tall && w.Small));
             return changed;
+
+            // the first of the places round the head that no line runs through, no other head stands in and no name takes; hidden where
+            // there is none. (The names of the heads and lines have already been chosen: the size gives way.)
+            bool Litre(Kin w, bool wanted)
+            {
+                LabelSpec l = w.Volume;
+                Vector3 was = l.Data;
+                Vector2 before = l.PixelOffset;
+                bool hidden = l.Hidden;
+                // beside the vault, above the name, left of the name, before the face, higher up and to the left, under the neck
+                for (int place = 0; wanted && place < 6; place++)
+                {
+                    l.Data = place == 0 ? w.Behind : place == 3 ? w.Before : place == 5 ? GraphWarp.ToWorld(w.Data) : w.Top;
+                    l.Align = place == 1 ? TextAlignmentOptions.Center : place == 3 || place == 5 ? TextAlignmentOptions.Left : TextAlignmentOptions.Right;
+                    l.PixelOffset = place == 0 ? new Vector2(-6, -2) : place == 1 ? new Vector2(0, 2 * w.Name.SizePx + 16) : place == 3 ? new Vector2(7, -2) :
+                        place == 2 ? new Vector2(-0.5f * w.Name.Width - 10, 15) : place == 4 ? new Vector2(-14, 3.6f * w.Name.SizePx) : new Vector2(2, -21);
+                    Rect letters = Letters(l, l.PixelOffset);
+                    bool outside = letters.xMin < 0 || letters.xMax > cam.pixelWidth;
+                    if (outside || Struck(letters) || Covered(letters) && place > 0 || OverStone(letters) || Named(letters, w)) continue;
+                    l.Hidden = false;
+                    return hidden || (was - l.Data).sqrMagnitude > 1e-7f || before != l.PixelOffset;
+                }
+
+                l.Hidden = true;
+                return !hidden;
+            }
+
+            bool OverStone(Rect letters)
+            {
+                foreach ((Vector3 at, LabelSpec name, float wide) in stones)
+                {
+                    Vector3 foot = cam.WorldToScreenPoint(GraphWarp.ToWorld(at)), top = cam.WorldToScreenPoint(name.Data);
+                    float tallness = top.y - foot.y;
+                    if (new Rect(foot.x - 0.5f * wide * tallness, foot.y, wide * tallness, tallness).Overlaps(letters)) return true;
+                }
+
+                return false;
+            }
+
+            // whether a name, or a size written before this one, takes this place
+            bool Named(Rect letters, Kin own)
+            {
+                const float room = 9;
+                Rect r = new Rect(letters.x - room, letters.y - room, letters.width + 2 * room, letters.height + 2 * room);
+                foreach (Kin w in walkers)
+                    if (!w.Name.Hidden && r.Overlaps(Letters(w.Name, w.Name.PixelOffset))) return true;
+
+                foreach (Kin w in walkers)
+                {
+                    if (w == own) break;
+                    if (!w.Volume.Hidden && r.Overlaps(Letters(w.Volume, w.Volume.PixelOffset))) return true;
+                }
+
+                foreach (LabelSpec l in lineNames)
+                    if (!l.Hidden && r.Overlaps(Letters(l, l.PixelOffset))) return true;
+                return false;
+            }
 
             bool Name(LabelSpec l, bool wanted)
             {
@@ -356,7 +438,7 @@ namespace Why
             // about where a name's letters stand at an offset from its point
             Rect Letters(LabelSpec l, Vector2 offset)
             {
-                float unit = LabelSystem.UiScale, width = 0.42f * l.SizePx * l.Text.Length * unit, height = 0.7f * l.SizePx * unit;
+                float unit = LabelSystem.UiScale, width = (l.Width > 0 ? l.Width : 0.5f * l.SizePx * l.Text.Length) * unit, height = 0.7f * l.SizePx * unit;
                 Vector2 at = (Vector2)cam.WorldToScreenPoint(l.Fixed ? l.Data : GraphWarp.ToWorld(l.Data)) + offset * unit;
                 float left = l.Align == TextAlignmentOptions.Left ? at.x : l.Align == TextAlignmentOptions.Right ? at.x - width : at.x - 0.5f * width;
                 return new Rect(left, at.y - 0.5f * height, width, height);
@@ -399,7 +481,7 @@ namespace Why
             float Side(float x, float y) => (b.x - a.x) * (y - a.y) - (b.y - a.y) * (x - a.x);
         }
 
-        /// <summary>Whether a body stands where letters would be written.</summary>
+        /// <summary>Whether a head stands where letters would be written.</summary>
         bool Covered(Rect letters)
         {
             foreach (Rect body in stands)
@@ -407,7 +489,7 @@ namespace Why
             return false;
         }
 
-        /// <summary>A tall screen names the bodies only, and leaves two of them out.</summary>
+        /// <summary>A tall screen names the heads only, and leaves two of them out.</summary>
         void Words(GraphContext ctx, bool on, bool close, bool turned)
         {
             close &= on;
@@ -420,7 +502,7 @@ namespace Why
             linesNamed = on && (!tall || close);
             seen = 0;
             if (tall)
-                foreach (Walker w in walkers)
+                foreach (Kin w in walkers)
                     if (w.Small) w.Name.Hidden = w.Volume.Hidden = true;
             foreach (var p in tallPlaces)
             {

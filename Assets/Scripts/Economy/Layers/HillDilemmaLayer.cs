@@ -287,8 +287,7 @@ namespace Why.Economy.Layers
 
         static void Figure(LineMeshBuilder b, Vector3 at, Color c, float scale)
         {
-            b.AddSegment(at, at + Vector3.up * 1.2f * scale, c, 2.6f, .04f, EconomyEmphasis.Id(Part.Arena));
-            MindDiagram.Sphere(b, at + Vector3.up * 1.5f * scale, .24f * scale, c, 2, 1);
+            MindDiagram.Head(b, at + Vector3.up * .1f * scale, 1.65f * scale, c, 2.2f, EconomyEmphasis.Id(Part.Arena), 1);
             MindDiagram.Ring(b, at, .5f * scale, c, 1.8f, 1, false);
         }
 

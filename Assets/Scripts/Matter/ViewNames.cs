@@ -212,7 +212,9 @@ namespace Why
             {
                 Entry e = entries[i];
                 Vector2 at = e.At;
-                bool shaded = !e.Bare && !e.Label.Hidden && IsPlaced(e.Label, out at);
+                // (a name the first picture holds back keeps its place in the last layout, but casts nothing; a name fixed in the
+                // world casts none either: the shade is laid in data space and would lie somewhere else, a bar with no name on it)
+                bool shaded = !e.Bare && !e.Label.Fixed && !e.Label.Hidden && (e.Label.Soft < 0 || e.Label.Soft > 0.5f) && IsPlaced(e.Label, out at);
                 redraw |= shaded != e.Shaded || shaded && at != e.At;
                 e.Shaded = shaded;
                 e.At = at;

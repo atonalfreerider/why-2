@@ -141,7 +141,7 @@ namespace Why.Frontier
         readonly List<(ChainNet.Link limb, float at)> closable = new List<(ChainNet.Link, float)>();
         readonly Vector3[] tangents = new Vector3[Steps];
         readonly float[] along = new float[Steps], rooms = new float[Steps];
-        readonly float[] above, feet, tops, knot, below, most, there, comes, sunk, falls, bends = new float[Steps];
+        readonly float[] above, feet, tops, knot, below, most, there, comes, falls, bends = new float[Steps];
         readonly Vector3[] grain, over, under, wood;
         readonly bool[] rooted, stood, stands, borne, fresh;
 
@@ -176,7 +176,6 @@ namespace Why.Frontier
             most = new float[above.Length];
             there = new float[above.Length];
             comes = new float[above.Length];
-            sunk = new float[l];
             falls = new float[l];
             fresh = new bool[l];
             wood = new Vector3[above.Length];
@@ -570,14 +569,10 @@ namespace Why.Frontier
             for (int s = Steps - 2; s >= 0; s--) rooms[s] = Mathf.Min(rooms[s], rooms[s + 1] + 0.5f * (along[s + 1] - along[s]) / broad);
         }
 
-        /// <summary>
-        /// Where along the limb just measured its rings stand (0 at who pays): closer where it bends, where it is drawn together and under who
-        /// pays, as far down as the cup of who pays reaches.
-        /// </summary>
+        /// <summary>Where along the limb just measured its rings stand (0 at who pays): closer where it bends, where it is drawn together and under who pays.</summary>
         void Spread(ChainNet.Link l)
         {
             Limb a = to[l.Index];
-            float sink = sunk[l.Index] = ChainGpu.Now.More[l.to].x;
             int all = dense.Length - 1;
             float turns = 1e-4f, necks = 1e-6f, tops = 1e-6f, whole = Mathf.Max(1e-4f, along[Steps - 1]);
             for (int s = 0; s < Steps - 1; s++) turns += bends[s] = Vector3.Angle(tangents[s], tangents[s + 1]) * Mathf.Deg2Rad;
@@ -588,7 +583,7 @@ namespace Why.Frontier
                 int s = j / Finer;
                 float step = (along[s + 1] - along[s]) / Finer, from = along[s] + step * (j % Finer + 0.5f);
                 // over the narrowest place it opens more slowly than under it (ChWrist)
-                float x = (whole - from - a.Neck) / (1.7f * a.Low), y = Mathf.Max(0, from - sink) / a.High;
+                float x = (whole - from - a.Neck) / (1.7f * a.Low), y = from / a.High;
                 x *= x * (x > 0 ? 0.28f : 1);
                 necks += wrists[j] = x < 8 ? step * Mathf.Exp(-x) : 0;
                 tops += ends[j] = y < 3 ? step * Mathf.Exp(-y * y) : 0;
@@ -799,11 +794,11 @@ namespace Why.Frontier
         /// <summary>How bright the bark of a thing is, and of the limbs that carry it: all alike when something is picked or has stopped.</summary>
         float Tone(ChainNet.Node n) => ChainState.Main != null || ChainState.Land >= 0 || ChainState.Shock != null ? 1 : n.chain == crown ? Crown : Below;
 
-        /// <summary>What each limb shall become with what is picked and with the cup over it; true while any of that changes.</summary>
+        /// <summary>What each limb shall become with what is picked; true while any of that changes.</summary>
         bool Aim(ChainForm form)
         {
             ChainGpu gpu = ChainGpu.Now;
-            bool any = ChainState.Main != null || ChainState.Land >= 0 || ChainState.Shock != null, changed = false, moved = false;
+            bool any = ChainState.Main != null || ChainState.Land >= 0 || ChainState.Shock != null, changed = false;
             foreach (int i in live)
             {
                 ChainNet.Link a = net.Links[i];
@@ -814,20 +809,9 @@ namespace Why.Frontier
                 ref Limb t = ref to[i];
                 changed |= shine != t.Shine || goods != t.Goods || tone != t.Tone || band != t.Band || gpu.Glided[a.to] < 1 || gpu.Glided[a.from] < 1;
                 (t.Shine, t.Goods, t.Tone, t.Band) = (shine, goods, tone, band);
-                // the cup round its upper end has grown or gone: the rings go with it
-                if (!had[i] || Mathf.Abs(gpu.More[a.to].x - sunk[i]) <= 0.3f * t.High || !(Way(form, a) is Vector3[] way)) continue;
-                Measure(way);
-                Spread(a);
-                moved = true;
             }
 
-            if (moved)
-            {
-                ways.SetPixelData(before, 0);
-                ways.Apply(false, false);
-            }
-
-            return changed || moved;
+            return changed;
         }
 
         /// <summary>A limb whose strands run on, up from its top or down from its foot; -1: none.</summary>

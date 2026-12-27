@@ -1,8 +1,8 @@
-// A crown from near while one looks ahead (Chain/Fate/ChainFateStage.cs). A leaf that is sure is whole; the less sure it is, the more of it
-// crumbles into grains, and these drift outward and go out. A leaf and its grains together never shine more than the leaf is sure, so that a
-// crown has as much light as is sure to stay. Beyond the last leaf of today the same goes on, so that the crown ends nowhere. In one mesh:
-// the leaves, the loose grains, today's edge as a rim of fine light, and the leaves that lie on the ground. Drawn a second time over the
-// field, thin, it is one single future: so many leaves as that one had, a dotted edge of its own, and at its end they all come down.
+// A crown from near while one looks ahead (Chain/Fate/ChainFateStage.cs). A plate that is sure is whole; the less sure it is, the more of it
+// crumbles into grains, and these drift outward and go out. A plate and its grains together never shine more than the plate is sure, so that
+// a crown has as much light as is sure to stay. Beyond the last plate of today the same goes on, so that the crown ends nowhere. In one mesh:
+// the plates, the loose grains, today's edge as a rim of fine light, and the plates that are lost, which sink and go out. Drawn a second
+// time over the field, thin, it is one single future: so many plates as that one had, a dotted edge of its own, and at its end all go out.
 Shader "Why/ChFateCrown"
 {
     SubShader
@@ -44,7 +44,7 @@ Shader "Why/ChFateCrown"
             {
                 float4 at : POSITION;       // where it is, within 1 of the middle for a leaf of today; which leaf, counted in the leaves of today
                 float4 way : NORMAL;        // where it looks; how much of the sky it sees
-                float4 of : TEXCOORD0;      // which corner, and what (0 leaf, 1 grain, 2 rim, 3 on the ground, 4 stalk); where on its leaf (of the rim: which grain, and how far the next one is); chance
+                float4 of : TEXCOORD0;      // which corner, and what (0 plate, 1 grain, 2 rim, 3 lost); place in the mosaic, or of a grain on its plate (of the rim: which grain, and how far the next one is); chance
                 float4 rank : TEXCOORD1;    // how high it hangs among all; its place among the gold ones; the chance of its leaf; the lamp, or how sure it must be to be there
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
@@ -107,7 +107,7 @@ Shader "Why/ChFateCrown"
                 float3 works = float3(_FaIs.xy, max(0, 1 - _FaIs.x - _FaIs.y));
                 bool gold = v.rank.y < _FaIs.z;
                 float x = v.at.w, sure = one ? There(x, gold) : Sure(x, gold) * _FaDust.z, own = frac(chance * 13.7);
-                float3 eye = normalize(TransformWorldToObject(_WorldSpaceCameraPos) - c), col = ChLeafTier(ChWhich(works, min(v.rank.x, 0.9999)));
+                float3 eye = normalize(TransformWorldToObject(_WorldSpaceCameraPos) - c), col = ChLeafTier(ChWhich(works, min(saturate(v.rank.x / max(1 - _FaIs.z, 1e-3)), 0.9999)));
                 ChainClip(c, px);
 
                 if (what == 1 || what == 2)
@@ -152,57 +152,36 @@ Shader "Why/ChFateCrown"
                     return o;
                 }
 
-                if (what == 4)
-                {
-                    // from the middle of its lobe to a leaf that is sure
-                    float there = smoothstep(0.62, 0.96, sure);
-                    if (there <= 0) return o;
-                    float3 from = v.way.xyz * room, side = normalize(cross(c - from, eye)) * (0.045 * leaf + 0.4 / px);
-                    o.positionCS = TransformObjectToHClip(corner == 0 ? from + side : corner == 1 ? from - side : lerp(from, c, there));
-                    o.colour = half4(ChInk((gold ? CH_LEAF_AMBER * 0.7 : col * 0.5) * (corner == 2 ? 0.42 : 0.10) * _FaShow.y) + 0.0012, 0);
-                    o.at = float4(0, 0, 1, -1);
-                    return o;
-                }
-
-                // how far it has fallen: one after the other they let go, and then each falls by the clock and lies round the foot
+                // how far one that is lost has sunk: one after the other they let go, and then each sinks by the clock and goes out
                 float down = what == 3 ? Fallen(v.of.w) : one && _FaOne.z > 0 ? saturate((_FaOne.z - FA_LETS_GO * frac(chance * 29.3)) / FA_FALLS) : 0;
-                float air = down > 0 ? 1 - smoothstep(0.92, 1, down) : 0, whole = what == 3 ? (down > 0 ? 1 : 0) : one ? sure : Whole(sure), solid = one ? lerp(0.62, 0.95, down) * _FaOne.w : 1;
+                float whole = what == 3 ? (down > 0 ? 1 - smoothstep(0.5, 1, down) : 0) : one ? sure : Whole(sure), solid = one ? lerp(0.62, 0.95, down) * _FaOne.w : 1;
                 if (whole <= 0.02) return o;
                 if (one) c += eye * 1.3 * room.x * (1 - down);
+
+                // its three corners on the shell, drawn in a little toward its middle
+                float many = max(_FaCrown.w, 1), spread = CH_DISH_REACH * sqrt(many), angle = 1.5707963 + 2.0943951 * corner, si, co;
+                float up = frac(v.of.z / 0.8660254 + 0.1) < 0.25 ? 1 : -1;
+                sincos(angle, si, co);
+                float2 cell = v.of.yz, at = float2(co, si), disc = cell / spread, p = (cell + 0.57735 * 0.86 * up * at) / spread;
+                float3 d = (ChDish(p) - ChDish(disc)) * room * (what == 3 ? 1 : lerp(0.7, 1, whole));
                 if (down > 0)
                 {
-                    float r = sqrt(ChHash(float2(chance * 37.7, 7.1))), turn = 6.2831853 * ChHash(float2(chance * 19.3, 8.3));
-                    float3 lie = float3(_FaFall.y * r * cos(turn), _FaFall.x + leaf * (0.35 + (one ? 1.4 : 0.5) * luck.z * (1 - r)), 0.45 * _FaFall.y * r * sin(turn) - 0.4 * leaf);
-                    c = ChDown(c, lie, down, luck);
+                    float3 axis = normalize(float3(luck.y - 0.5, 0.4 * (luck.x - 0.5), luck.z - 0.5) + float3(1e-3, 0, 0));
+                    float turn = (1.0 + 2.2 * luck.x) * sqrt(down), ts, tc;
+                    sincos(turn, ts, tc);
+                    d = d * tc + cross(axis, d) * ts + axis * dot(axis, d) * (1 - tc);
+                    float deep = room.y * (0.8 + 0.9 * luck.y) + 2 * leaf;
+                    c += float3(0.2 * (luck.x - 0.5) * room.x, -deep * down * down, 0.15 * (luck.z - 0.5) * room.x);
                 }
+                else if (what == 0) c += pow(saturate(1 - whole), 1.5) * leaf * 0.5 * (normalize(way + v.at.xyz) + luck.zxy * 2 - 1);
+
+                o.positionCS = TransformObjectToHClip(c + d);
+                o.at = float4(at, whole, max(length(d) * px / scale, 1));
 
                 float wind = ChWind(c), sway = ChSway(luck.x, floor(4 + 5 * luck.y)) * wind;
-                float3 look, a, b;
-                ChBlade(way, eye, luck, sway, a, b, look);
-                if (down > 0)
-                {
-                    float spin = 6.2831853 * ((1.2 + 1.6 * luck.y) * down + luck.x) * air, si, k;
-                    sincos(spin, si, k);
-                    float3 side = b;
-                    b = side * k + look * si;
-                    look = look * k - side * si;
-                    // on the ground it lies on its back, a little raised at one end
-                    float3 upon = normalize(float3(0.35 * (luck.x - 0.5), 1, -0.55 - 0.4 * luck.y)), along = normalize(cross(upon, float3(luck.z - 0.5, 0.1, luck.y - 0.5)));
-                    look = normalize(lerp(upon, look, air));
-                    a = normalize(lerp(along, a, air));
-                    b = normalize(cross(look, a));
-                    a = cross(b, look);
-                }
-
-                float size = leaf * 1.02 * (down > 0 ? 0.9 : lerp(0.86, 1, whole)), blade = size * 1.62;
-                if (down <= 0) c += (a * sway + b * ChSway(luck.z, floor(3 + 4 * luck.x)) * wind) * size * 0.45 + pow(saturate(1 - whole), 1.5) * leaf * 0.5 * (normalize(way + v.at.xyz) + luck.zxy * 2 - 1);
-                float2 at = corner == 0 ? float2(2.1, 0) : float2(-1.05, corner == 1 ? 0.76 : -0.76);
-                o.positionCS = TransformObjectToHClip(c + a * blade * at.x + b * blade * at.y);
-                o.at = float4(at, whole, blade * px / scale);
-
-                float day = ChLight(Turned(way), float2(v.way.w, v.rank.w), v.at.y) * (0.70 + 0.60 * own);
-                day *= 1 + 0.55 * sway * day;
-                float strength = day * (0.95 + 0.45 * _FaShow.y);
+                float3 face = normalize(way + 0.55 * (luck - 0.5));
+                float day = ChLight(Turned(face), float2(v.way.w, v.rank.w), 0.2) * (0.70 + 0.60 * own);
+                float strength = day * (0.95 + 0.45 * _FaShow.y) * 1.25;
                 if (gold)
                 {
                     float lit = saturate(1.15 * day), dull = 0.22 + 0.78 * own, beat = frac(luck.x + _ChShow.w * floor(3 + 5 * luck.y) / 64);
@@ -212,15 +191,9 @@ Shader "Why/ChFateCrown"
                     o.shine.xy = half2(1 - smoothstep(0, 0.4, down), 1.3 * (luck.y - 0.5) + 0.9 * sway);
                 }
 
-                if (down > 0)
-                {
-                    float lies = 1 - air;
-                    strength = lerp(max(strength, 0.45), 0.42 + 0.34 * own, lies);
-                    col = lerp(col, dot(col, float3(0.30, 0.45, 0.25)) * float3(1.0, 0.86, 0.72) * 1.2, 0.30 * lies);
-                }
-
+                strength *= 1 - 0.35 * down;
                 o.colour.rgb = ChInk(col * ChShown(strength * _FaShow.y)) + 0.0016;
-                o.colour.a = dot(Turned(b), CH_LAMP) * (dot(look, eye) < 0 ? -1 : 1);
+                o.colour.a = 0;
                 o.shine.zw = half2(chance, solid);
                 return o;
             }
@@ -236,11 +209,12 @@ Shader "Why/ChFateCrown"
                     return half4(i.colour.rgb * lerp(1.2, 0.55, r * r), a);
                 }
 
-                float u = i.at.x, v = i.at.y, w = 0.53 * saturate(u < -0.12 ? (u + 1) / 0.88 : (1 - u) / 1.12), d = min(w - abs(v), 1 - abs(u)), a = saturate(d / max(fwidth(d), 1e-4) + 0.5);
+                // a triangle: how far within its sides a place is, its corners 1 from the middle
+                float u = i.at.x, v = i.at.y, d = 0.5 - max(-v, max(dot(i.at.xy, float2(0.8660254, 0.5)), dot(i.at.xy, float2(-0.8660254, 0.5)))), a = 1;
                 if (i.at.z < 0.985)
                 {
                     // it crumbles: a mosaic of grains, of which so many are there; each for that part of its time
-                    float cells = max(i.at.w / 2.3, 3), edge = saturate(abs(v) / max(w, 1e-3));
+                    float cells = max(i.at.w / 2.3, 3), edge = saturate(1 - 2 * d);
                     float2 g = float2(u, v) * cells, cell = floor(g), to = g - cell - 0.5;
                     float its = ChHash(cell + i.shine.z * 97), left = i.at.z * (1.06 - 0.16 * edge * edge), t = frac(its + _ChShow.w * floor(180 + 90 * ChHash(cell.yx + 3.1)) / 4096);
                     float r = length(to + 0.24 * (float2(its, ChHash(cell + 7.7)) - 0.5) * (1 - left)), grain = saturate((lerp(0.46, 0.86, left * left) - r) * max(i.at.w / cells, 1) + 0.5);
@@ -249,9 +223,8 @@ Shader "Why/ChFateCrown"
 
                 a *= i.shine.w;
                 clip(a - 0.04);
-                // a shard: two flat faces folded along its middle, each in one tone; only its sides are lit
-                float turns = (i.colour.a < 0 ? -1 : 1) * max(abs(i.colour.a), 0.55), fold = 1 + 0.42 * turns * (v > 0 ? 1 : -1);
-                float rim = exp(-max(0, d) / max(fwidth(d), 1e-4) * 0.8), tone = (0.86 + 0.45 * rim) * fold;
+                // one flat face in one tone; only its sides are lit
+                float rim = exp(-max(0, d) / max(fwidth(d), 1e-4) * 0.8), tone = 0.82 + 0.6 * rim;
                 float across = (0.75 * u + 1.7 * v - i.shine.y) * 3.6;
                 tone = lerp(tone, tone * 0.72 + 0.85 * exp(-across * across), i.shine.x);
                 return half4(i.colour.rgb * tone, a);

@@ -79,7 +79,7 @@ void ChAhead(inout ChFate f, int i, float near, float4 leaves, float3 way, float
 // before the crowns became umbrellas (the lower ones) and after.
 float ChDay(float3 way, float3 at, float sky, float sun, float own)
 {
-#ifdef CH_LOBE_BROAD
+#ifdef CH_DISH_REACH
     return ChTone(ChLight(ChFaces(way, at), float2(sky, 0.8), at.y), sun) * (0.72 + 0.56 * own);
 #else
     return ChLight(way, float2(sky, 0.8), at.y) * (0.70 + 0.60 * own) * (1.02 + 1.2 * sun);
@@ -88,7 +88,7 @@ float ChDay(float3 way, float3 at, float sky, float sun, float own)
 
 float3 ChSeen(float3 colour, float strength, float light, float w)
 {
-#ifdef CH_LOBE_BROAD
+#ifdef CH_DISH_REACH
     return ChInk(ChFaded(colour, light) * ChKept(strength * light * ChAir(w))) + 0.0016;
 #else
     return ChInk(ChFaded(colour, light) * ChShown(strength * light * ChHaze(w))) + 0.0016;

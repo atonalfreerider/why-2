@@ -480,9 +480,9 @@ namespace Why.Frontier
             }
 
             float wide = enter.Rect.sizeDelta.x + 6;
-            // beside the row of the five words; on a phone in the row of their question
+            // beside the row of the five words, past "Place me": left of them it lay against the name of the land. On a phone in the row of their question
             if (tall) door.Place(new Vector2(1, 0), new Vector2(1, 0.5f), new Vector2(-HudKit.PortraitMargin - 118, bottom + 115), new Vector2(wide, 26));
-            else door.Place(new Vector2(0.5f, 0), new Vector2(1, 0.5f), new Vector2(-299, 68), new Vector2(wide, 26));
+            else door.Place(new Vector2(0.5f, 0), new Vector2(0, 0.5f), new Vector2(432, 68), new Vector2(wide, 26));
             HudKit.PlaceTopLeft(enterMark.rectTransform, 0, 13 - 5.5f, new Vector2(11, 11));
             enter.Tick(dt);
             enterMark.color = new Color(Young.r, Young.g, Young.b, enter.Hovered ? 1 : 0.62f + 0.25f * Mathf.Sin(Time.unscaledTime * 1.6f));

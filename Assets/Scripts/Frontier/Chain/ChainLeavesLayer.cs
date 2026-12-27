@@ -9,52 +9,37 @@ using UnityEngine.Rendering;
 namespace Why.Frontier
 {
     /// <summary>
-    /// The leaves of the tree: one for each billion dollars a year that stays with a thing as pay, profit and wear. A thing keeps the
-    /// places of its leaves from year to year, so one mesh holds them all and going to another year only adds some and drops some.
-    /// Why/ChLeaf puts them where their thing is this moment; Why/ChHull is the cut body they stand on, Why/ChGleam the soft light
-    /// behind them, Why/ChStalk what holds them, for whoever comes near; Why/ChHollow is the faint body of a crowd without leaves.
+    /// The plates of the tree: one for each billion dollars a year that stays with a thing as pay, profit and wear (in the names here a
+    /// "leaf"). A thing keeps the places of its plates from year to year, so one mesh holds them all and going to another year only adds
+    /// some at the rim and drops some. Why/ChLeaf lays them into the shell of their thing as it stands this moment (ChainPad.cs).
     /// </summary>
     public sealed class ChainLeavesLayer : GraphLayer
     {
         public override int Order => 71;
 
-        /// <summary>So many leaves one stands for where few can be drawn; it is as much larger, so that the crown looks the same.</summary>
+        /// <summary>So many billions one plate stands for where few can be drawn; it is as much larger, so that the crown looks the same.</summary>
         internal static int Few => SystemInfo.deviceType == DeviceType.Handheld ? 3 : 1;
 
-        /// <summary>A corner of a leaf, as Why/ChLeaf reads it.</summary>
+        /// <summary>A corner of a plate, as Why/ChLeaf reads it: its place in the mosaic and a chance of its own.</summary>
         [StructLayout(LayoutKind.Sequential)]
-        struct Corner
+        internal struct Corner
         {
-            public ushort X, Y, Z, W;
-            public sbyte OutX, OutY, OutZ, Sky;
-            public float Of, Before;
-            public ushort High, Near, Chance, Lamp;
+            public Vector2 Cell;
+            public float Chance, Of, Before;
         }
 
-        static readonly VertexAttributeDescriptor[] CornerIs =
+        internal static readonly VertexAttributeDescriptor[] CornerIs =
         {
-            new VertexAttributeDescriptor(VertexAttribute.Position, VertexAttributeFormat.Float16, 4),
-            new VertexAttributeDescriptor(VertexAttribute.Normal, VertexAttributeFormat.SNorm8, 4),
-            new VertexAttributeDescriptor(VertexAttribute.TexCoord0, VertexAttributeFormat.Float32, 2),
-            new VertexAttributeDescriptor(VertexAttribute.TexCoord1, VertexAttributeFormat.UNorm16, 4)
+            new VertexAttributeDescriptor(VertexAttribute.Position, VertexAttributeFormat.Float32, 3),
+            new VertexAttributeDescriptor(VertexAttribute.TexCoord0, VertexAttributeFormat.Float32, 2)
         };
-
-        /// <summary>What a mesh of whole lobes is made from.</summary>
-        sealed class Lobes
-        {
-            public readonly List<Vector3> At = new List<Vector3>(), Way = new List<Vector3>();
-            public readonly List<Vector4> Of = new List<Vector4>(), Rank = new List<Vector4>();
-            public readonly List<int> Index = new List<int>();
-        }
 
         static readonly int CrownId = Shader.PropertyToID("_ChCrown");
 
         ChainNet net;
         int few;
         Corner[] today, before;
-        Lobes hollow, gleam;
-        ChainHull hull;
-        MeshRenderer others, stalks, otherStalks;
+        MeshRenderer others;
         ChainLeafFate fate;
         int[] room;
         float leaf = 1, gold = 1;
@@ -83,7 +68,7 @@ namespace Why.Frontier
                 if (m.Facts[node] != null) most = Math.Max(most, ChainTreeLaw.Leaves(m.Facts[node]));
             }
 
-            return most <= 0 ? null : all[node] = new ChainPad(node, Mathf.CeilToInt((float)most), InGround(net, node));
+            return most <= 0 ? null : all[node] = new ChainPad(node, Mathf.CeilToInt((float)most / Few), InGround(net, node));
         }
 
         /// <summary>The people of a thing that has no leaves of its own stand together like one: a light for a leaf. Null: it has leaves, or nobody works there.</summary>
@@ -118,7 +103,7 @@ namespace Why.Frontier
             });
             room = new int[nodes];
             for (int i = 0; i < nodes; i++) room[i] = Room(PadOf(net, i));
-            Parallel.Invoke(Leaves, () => hollow = Hollows(), () => gleam = Gleams(), () => hull = Hulls());
+            Leaves();
         }
 
         /// <summary>The leaves there are today, and apart from them those that only other years have.</summary>
@@ -142,14 +127,7 @@ namespace Why.Frontier
                 System.Random chance = new System.Random(800 + i);
                 for (int j = 0; j < all; j++)
                 {
-                    Vector2 light = pad.Light(pad.At[j], pad.Out[j], pad.On[j]);
-                    Corner c = new Corner
-                    {
-                        X = Mathf.FloatToHalf(pad.At[j].x), Y = Mathf.FloatToHalf(pad.At[j].y), Z = Mathf.FloatToHalf(pad.At[j].z),
-                        OutX = Signed(pad.Out[j].x), OutY = Signed(pad.Out[j].y), OutZ = Signed(pad.Out[j].z), Sky = Signed(light.x),
-                        W = Mathf.FloatToHalf((pad.At[j] - pad.Lobe[pad.On[j]]).magnitude),
-                        Before = j, High = Part(pad.High[j]), Near = Part(pad.Near[j]), Chance = Part((float)chance.NextDouble()), Lamp = Part(light.y)
-                    };
+                    Corner c = new Corner { Cell = pad.Cell[j], Before = j, Chance = (float)chance.NextDouble() };
                     Corner[] to = j < now ? today : before;
                     int at = 3 * (j < now ? first[i] + j : then[i] + j - now);
                     for (int k = 0; k < 3; k++)
@@ -161,149 +139,16 @@ namespace Why.Frontier
             });
         }
 
-        int Room(ChainPad pad) => pad == null ? 0 : (pad.At.Length + few - 1) / few;
-
-        static sbyte Signed(float v) => (sbyte)Mathf.RoundToInt(127 * Mathf.Clamp(v, -1, 1));
-
-        static ushort Part(float v) => (ushort)Mathf.RoundToInt(65535 * Mathf.Clamp01(v));
-
-        /// <summary>A cut dome under the leaves of every thing.</summary>
-        ChainHull Hulls()
-        {
-            ChainHull all = new ChainHull();
-            for (int i = 0; i < net.Nodes.Count; i++)
-            {
-                ChainPad pad = PadOf(net, i);
-                if (pad != null) all.Add(i, pad, InGround(net, i));
-            }
-
-            return all;
-        }
-
-        /// <summary>A faint body in every crowd of people that has no leaves, a ball for each of its lobes.</summary>
-        Lobes Hollows()
-        {
-            (Vector3[] ball, int[] faces) = Ball(few > 1 ? 0 : 1);
-            Lobes g = new Lobes();
-            for (int i = 0; i < net.Nodes.Count; i++)
-            {
-                if (PadOf(net, i) != null) continue;
-                ChainPad pad = CrowdOf(net, i);
-                bool ground = InGround(net, i);
-                for (int k = 0; pad != null && k < pad.Lobe.Length; k++)
-                {
-                    int start = g.At.Count;
-                    float key = ChainMath01(i * 31 + k);
-                    foreach (Vector3 d in ball)
-                    {
-                        // round on top and nearly flat below, as the leaves are: a lobe is an umbrella
-                        Vector3 way = new Vector3(ChainPad.Broad * d.x, (!ground && d.y < 0 ? 0.30f : ChainPad.Flat) * d.y, ChainPad.Broad * d.z), at = pad.Lobe[k] + 0.84f * pad.Wide[k] * way;
-                        Vector2 light = pad.Light(at, d, k), rank = pad.Ranks(at);
-                        g.At.Add(pad.Lobe[k]);
-                        g.Way.Add(way);
-                        g.Of.Add(new Vector4(i, pad.Wide[k], pad.Lobe.Length, key));
-                        g.Rank.Add(new Vector4(light.x, light.y, rank.x, rank.y));
-                    }
-
-                    foreach (int f in faces) g.Index.Add(start + f);
-                }
-            }
-
-            return g;
-        }
-
-        /// <summary>A light behind every lobe.</summary>
-        Lobes Gleams()
-        {
-            Lobes g = new Lobes();
-            for (int i = 0; i < net.Nodes.Count; i++)
-            {
-                ChainPad pad = PadOf(net, i);
-                if (pad == null) continue;
-                int m = pad.Lobe.Length;
-                Vector3[] mean = new Vector3[m];
-                for (int j = 0; j < pad.At.Length; j++) mean[pad.On[j]] += new Vector3(pad.High[j], pad.Near[j], 1);
-                for (int k = 0; k < m; k++)
-                {
-                    if (mean[k].z <= 0) continue;
-                    for (int c = 0; c < 3; c++)
-                    {
-                        g.Index.Add(g.At.Count);
-                        g.At.Add(pad.Lobe[k]);
-                        g.Of.Add(new Vector4(i, pad.Wide[k], c, m));
-                        g.Rank.Add(new Vector4(mean[k].x / mean[k].z, mean[k].y / mean[k].z, mean[k].z / pad.At.Length, ChainMath01(i * 31 + k)));
-                    }
-                }
-            }
-
-            return g;
-        }
-
-        static float ChainMath01(int key) => Mathf.Repeat(key * 0.6180340f, 1);
-
-        /// <summary>A ball of small faces: an icosahedron, each face cut in four as often as asked.</summary>
-        static (Vector3[], int[]) Ball(int cuts)
-        {
-            float p = 0.5f * (1 + Mathf.Sqrt(5));
-            List<Vector3> at = new List<Vector3>
-            {
-                new Vector3(-1, p, 0), new Vector3(1, p, 0), new Vector3(-1, -p, 0), new Vector3(1, -p, 0), new Vector3(0, -1, p), new Vector3(0, 1, p),
-                new Vector3(0, -1, -p), new Vector3(0, 1, -p), new Vector3(p, 0, -1), new Vector3(p, 0, 1), new Vector3(-p, 0, -1), new Vector3(-p, 0, 1)
-            };
-            for (int i = 0; i < 12; i++) at[i] = at[i].normalized;
-            List<int> face = new List<int>
-            {
-                0, 11, 5, 0, 5, 1, 0, 1, 7, 0, 7, 10, 0, 10, 11, 1, 5, 9, 5, 11, 4, 11, 10, 2, 10, 7, 6, 7, 1, 8,
-                3, 9, 4, 3, 4, 2, 3, 2, 6, 3, 6, 8, 3, 8, 9, 4, 9, 5, 2, 4, 11, 6, 2, 10, 8, 6, 7, 9, 8, 1
-            };
-            for (int c = 0; c < cuts; c++)
-            {
-                Dictionary<(int, int), int> middle = new Dictionary<(int, int), int>();
-                int Between(int a, int b)
-                {
-                    (int, int) key = a < b ? (a, b) : (b, a);
-                    if (middle.TryGetValue(key, out int m)) return m;
-                    at.Add((at[a] + at[b]).normalized);
-                    return middle[key] = at.Count - 1;
-                }
-
-                List<int> finer = new List<int>();
-                for (int f = 0; f < face.Count; f += 3)
-                {
-                    int a = face[f], b = face[f + 1], d = face[f + 2], ab = Between(a, b), bd = Between(b, d), da = Between(d, a);
-                    finer.AddRange(new[] { a, ab, da, b, bd, ab, d, da, bd, ab, bd, da });
-                }
-
-                face = finer;
-            }
-
-            // every face looks out
-            for (int f = 0; f < face.Count; f += 3)
-            {
-                Vector3 a = at[face[f]], b = at[face[f + 1]], d = at[face[f + 2]];
-                if (Vector3.Dot(Vector3.Cross(b - a, d - a), a + b + d) < 0) (face[f + 1], face[f + 2]) = (face[f + 2], face[f + 1]);
-            }
-
-            return (at.ToArray(), face.ToArray());
-        }
+        static int Room(ChainPad pad) => pad == null ? 0 : pad.At.Length;
 
         public override void Upload(GraphContext ctx)
         {
             if (net == null || !(ChainForm.Now is ChainTree)) return;
             transform.SetParent(ChainRoot.Transform, false);
-            AddMesh("Hulls", hull.Mesh(), new Material(Shader.Find("Why/ChHull")) { name = "Chain hulls" });
-            AddMesh("Hollows", MeshOf("Chain hollows", hollow), new Material(Shader.Find("Why/ChHollow")) { name = "Chain hollows" });
-            Material leaf = new Material(Shader.Find("Why/ChLeaf")) { name = "Chain leaves" };
-            Mesh now = MeshOf("Chain leaves", today), then = MeshOf("Chain leaves of other years", before);
-            AddMesh("Leaves", now, leaf);
-            others = AddMesh("Leaves of other years", then, leaf);
-            Material stalk = new Material(Shader.Find("Why/ChStalk")) { name = "Chain stalks" };
-            stalks = AddMesh("Stalks", now, stalk);
-            otherStalks = AddMesh("Stalks of other years", then, stalk);
-            AddMesh("Gleams", MeshOf("Chain gleams", gleam), new Material(Shader.Find("Why/ChGleam")) { name = "Chain gleams" });
+            Material plate = new Material(Shader.Find("Why/ChLeaf")) { name = "Chain plates" };
+            AddMesh("Leaves", MeshOf("Chain plates", today), plate);
+            others = AddMesh("Leaves of other years", MeshOf("Chain plates of other years", before), plate);
             today = before = null;
-            hollow = gleam = null;
-            hull = null;
             fate = new ChainLeafFate(net, few);
             FrontierShots.Setting("crown", Look);
         }
@@ -331,19 +176,6 @@ namespace Why.Frontier
             return mesh;
         }
 
-        static Mesh MeshOf(string name, Lobes g)
-        {
-            Mesh mesh = new Mesh { name = name, indexFormat = IndexFormat.UInt32 };
-            mesh.SetVertices(g.At);
-            if (g.Way.Count > 0) mesh.SetNormals(g.Way);
-            mesh.SetUVs(0, g.Of);
-            mesh.SetUVs(1, g.Rank);
-            mesh.SetIndices(g.Index, MeshTopology.Triangles, 0, false);
-            mesh.bounds = ChainGpu.Stage;
-            mesh.UploadMeshData(true);
-            return mesh;
-        }
-
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
             if (others == null) return;
@@ -357,8 +189,6 @@ namespace Why.Frontier
             Count();
             // leaves of other years are there while such a year is, and until the last of them has gone
             others.enabled = net.Now < net.Moments.Count - 1 || fate.Turning;
-            stalks.enabled = Near(rig);
-            otherStalks.enabled = stalks.enabled && others.enabled;
             (float leaf, float gold) want = Bright();
             leaf = Mathf.MoveTowards(leaf, want.leaf, 1.2f * GraphTime.Delta);
             gold = Mathf.MoveTowards(gold, want.gold, 1.2f * GraphTime.Delta);
@@ -371,22 +201,7 @@ namespace Why.Frontier
             if (told == net.Now || fate.Turning) return;
             told = net.Now;
             (double hang, double asked) = fate.Sum(room);
-            if (Math.Abs(hang - asked) > 1 + 0.002 * asked) Debug.LogError($"[Why] {hang:0} leaves hang on the tree of {net.Moments[told].year}, and its numbers ask for {asked:0}");
-        }
-
-        /// <summary>The camera is so near to a crown that its leaves have stalks.</summary>
-        bool Near(CameraRig rig)
-        {
-            if (rig.Cam == null) return false;
-            ChainGpu gpu = ChainGpu.Now;
-            Vector3 eye = ChainRoot.ToChain(rig.Cam.transform.position);
-            for (int i = 0; i < net.Nodes.Count; i++)
-            {
-                float reach = gpu.Reach[i], far = 0.18f * gpu.Leaf[i] * ChainRoot.PixelsAtOne + reach;
-                if (reach > 1e-4f && (gpu.At[i] - eye).sqrMagnitude < far * far) return true;
-            }
-
-            return false;
+            if (Math.Abs(hang - asked) > 1 + 0.002 * asked) Debug.LogError($"[Why] {hang:0} plates hang on the tree of {net.Moments[told].year}, and its numbers ask for {asked:0}");
         }
 
         /// <summary>How bright the leaves are, and the gold among them, beside what the question at the foot of the screen asks for.</summary>

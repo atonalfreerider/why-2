@@ -121,6 +121,7 @@ namespace Why.Frontier
             Gpu = null;
             Pointed = false;
             NextState.Reset(book);
+            NextPictures.Clear();
             if (NextState.Group == null) return;
             labels = ctx.Labels;
             NextStage.Create(ctx.Root);
@@ -199,7 +200,7 @@ namespace Why.Frontier
                     };
                     picks[s] = Of(s.Word);
                     if (g.Ways[0] == g) (g.aside ? last : sought).Add(Of(often.TryGetValue(s.name, out int many) && many > 1 || g.aside ? s.name + ": " + (g.of ?? g.Word.ToLowerInvariant()) : s.name));
-                    FrontierPicks.Add(this, spots[s] = Of(s.Word, true), Touch, 0, float.PositiveInfinity, () => !NextState.Yearly && NextState.Of(strand) != null && NextState.Stop == null && NextState.Come > 0.8f && !NextState.Held, Mode.Next);
+                    FrontierPicks.Add(this, spots[s] = Of(s.Word, true), Touch, 0, float.PositiveInfinity, () => !NextState.Away && NextState.Of(strand) != null && NextState.Stop == null && NextState.Come > 0.8f && !NextState.Held, Mode.Next);
                 }
             }
 
@@ -224,8 +225,9 @@ namespace Why.Frontier
             FrontierMode.Words[(int)Mode.Next] = new ModeWords
             {
                 Sentence = NextWords.Sentence, Questions = null, Key = NextWords.Key, Light = NextWords.Light, Find = Find,
-                Years = () => NextState.Yearly ? NextYear.Span : (NextState.Group.Casts[0], Latest(NextState.Group)),
-                Pace = () => NextState.Yearly ? 1 : 0
+                Years = () => NextState.Away ? NextPictures.Now.Years : (NextState.Group.Casts[0], Latest(NextState.Group)),
+                Pace = () => NextState.Away ? NextPictures.Now.Pace : 0,
+                Aside = () => NextState.Away && NextPictures.Now.OwnLine
             };
 
             FrontierShots.Setting("cast", v => Go(float.Parse(v, NumberStyles.Float, CultureInfo.InvariantCulture)));
@@ -508,14 +510,14 @@ namespace Why.Frontier
         MeshRenderer[] river;
         bool waits;
 
-        /// <summary>While the next year is shown the river, its words and its names are not there.</summary>
+        /// <summary>While another picture is shown the river, its words and its names are not there.</summary>
         bool Waits()
         {
             // plates of a passage stand in for the river and its streams; the curtain stays with them
-            bool stands = Passage.HidesRiver, yearly = NextState.Yearly && !Passage.Retracting && !Passage.Carries;
-            river[0].forceRenderingOff = river[2].forceRenderingOff = stands || yearly || NextState.Yearly && !Passage.Retracting;
-            river[1].forceRenderingOff = NextState.Yearly && !Passage.Retracting && !Passage.Carries;
-            bool wait = NextState.Yearly && !Passage.Retracting;
+            bool stands = Passage.HidesRiver, away = NextState.Away && !Passage.Retracting && !Passage.Carries;
+            river[0].forceRenderingOff = river[2].forceRenderingOff = stands || away || NextState.Away && !Passage.Retracting;
+            river[1].forceRenderingOff = NextState.Away && !Passage.Retracting && !Passage.Carries;
+            bool wait = NextState.Away && !Passage.Retracting;
             if (waits == wait) return waits;
             waits = wait;
             if (!waits) namedVersion = -1;

@@ -954,7 +954,7 @@ namespace Why.Causes
                     Put(new LabelSpec
                     {
                         Text = "OO", Data = new Vector3(p.Arc, 0, 0), SizePx = 17, Align = TextAlignmentOptions.Center, Color = Color.clear,
-                        Priority = 500, OnClick = () => Select(p)
+                        Priority = 500, OnClick = () => Select(p), Tier = GlanceTier.Pointed
                     }, p);
                 }
             }
@@ -1047,7 +1047,8 @@ namespace Why.Causes
             {
                 Text = touched && p.YearsAgo > 0 ? p.Name + "  <color=#" + UiFactory.Hex(GraphStyle.TextDim) + ">" + p.When + "</color>" : p.Name,
                 Data = new Vector3(p.Arc, 0, 0), SizePx = touched ? 18 : 15, Align = TextAlignmentOptions.Center,
-                Color = Color.Lerp(Color.white, GraphStyle.Level(p.Level), 0.3f), Plate = PlateColor, Priority = priority, OnClick = () => Select(p)
+                Color = Color.Lerp(Color.white, GraphStyle.Level(p.Level), 0.3f), Plate = PlateColor, Priority = priority, OnClick = () => Select(p),
+                Tier = GlanceTier.Pointed
             };
             Vector2 inside = InsideOnScreen(p);
             bool clock = GraphWarp.Current.Unroll < 0.5f && p.YearsAgo > GraphWarp.BasePath.HandoffYearsAgo;
@@ -1112,7 +1113,7 @@ namespace Why.Causes
                 LabelSpec label = new LabelSpec
                 {
                     Text = Wrap(l.How, 32), Role = LabelRole.Name, SizePx = 15, Align = TextAlignmentOptions.Center,
-                    Priority = 200 + 10 * l.Need, Color = GraphStyle.Text, Plate = PlateColor, Hidden = true
+                    Priority = 200 + 10 * l.Need, Color = GraphStyle.Text, Plate = PlateColor, Hidden = true, Tier = GlanceTier.Pointed
                 };
                 int lines = 1, longest = 0, letters = 0;
                 foreach (char c in label.Text)

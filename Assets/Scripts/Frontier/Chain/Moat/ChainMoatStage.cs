@@ -8,39 +8,66 @@ using Random = System.Random;
 namespace Why.Frontier
 {
     /// <summary>
-    /// One moat from near (<see cref="Scene.Moat"/>). The camera goes down to the cup, all else falls dark, and beside it, out of the
-    /// dark, its rivals climb, each on a stem of its own: they stand as many rows below the rim as they need years, with as many leaves as
-    /// they hold of the same stream. Over a low rim one gets in now and then and takes a leaf along; at a higher one it gets as far as the
-    /// rim; at a deep cup it climbs, slips and starts again. Where the rim is worn scales are missing and fall; where it grows a row is
-    /// laid. Who spends more than comes in is fed from above, with gold. Who has no moat stands on a bare stem among many like it.
+    /// One moat from near (<see cref="Scene.Moat"/>). The camera goes down to the crown, all else falls dark, and one looks down on it: the
+    /// crown in the middle, round it a ring for each year a rival would need (<see cref="MoatRings"/>). Outside the last ring stand those
+    /// who try, small, each on a branch of its own, with as many plates as they hold of the same stream. One after the other sends a plate
+    /// across: over few rings it gets in and takes one home; at more it gets as far as the innermost; where there are many it slips and
+    /// falls back. Where the moat is worn, panels of the outermost ring are gone and fall; where it grows a ring is laid. Who spends more
+    /// than comes in is fed from above, with gold. Who has no moat stands on a bare stem among many like it.
     /// </summary>
     public sealed class ChainMoatStage : GraphLayer
     {
         public override int Order => 84;
 
+        /// <summary>The most years a moat can have here.</summary>
+        const int MostYears = 30;
+
         /// <summary>Everything of it is drawn after everything of the tree.</summary>
         const int Queue = 3400;
 
-        /// <summary>Places along a stem, sides round it, the most stems and the most loose leaves and scales. The first stem is its own, the last the end of that inside the cup.</summary>
-        const int Steps = 48, MostStems = 16, Within = MostStems - 1, MostBits = 176;
+        /// <summary>Places along a stem, sides round it, the most stems (the first is its own) and the most loose plates, panels and drops.</summary>
+        const int Steps = 48, MostStems = 16, MostBits = 256;
 
-        /// <summary>How many pixels a year is high on a screen 1080 high, at least.</summary>
-        const float RowHigh = 26;
+        /// <summary>So many small ones stand beside one that anyone can copy; how many plates one of those who try has at least and at most; and the most drops of gold.</summary>
+        const int Crowd = 14, Few = 1, Many = 40, Drops = 30;
 
-        /// <summary>So many small ones stand beside one that anyone can copy; how many leaves one of those who try has at least and at most; and the most drops of gold.</summary>
-        const int Crowd = 14, Few = 3, Many = 14, Drops = 30;
+        /// <summary>The panels of a ring from near.</summary>
+        const int Panels = 22;
 
-        /// <summary>How far those who try get: in, up to the rim, or a good part of the way, where they slip.</summary>
+        /// <summary>How far those who try get: in, up to the innermost ring, or a good part of the way, where they slip.</summary>
         enum Gate { Enter, Look, Slip }
 
-        /// <summary>Up to so many years one gets in; from so many on nobody gets to the rim.</summary>
+        /// <summary>Up to so many years one gets in; from so many on nobody gets to the innermost ring.</summary>
         const float Low = 3, High = 6;
 
         /// <summary>So many of those who try are shown.</summary>
         static int Most => ChainRoot.Upright ? 3 : 4;
 
-        /// <summary>How the camera looks down at it: far enough to see into it.</summary>
-        const float Pitch = 11;
+        /// <summary>How the camera looks down on the rings; and on a crown that has none, less, so that one sees into the bowl and under it.</summary>
+        const float Pitch = 30, Lower = 14;
+
+        /// <summary>The crown stands so much higher over the end of its stem than in the tree, in its own heights: its limbs are seen.</summary>
+        internal const float Lift = 0.6f;
+
+        /// <summary>The middle of the crown in the middle.</summary>
+        internal Vector3 Crown => Raised(ChainGpu.Now.At[node.Index], ChainGpu.Now.Tall[node.Index]);
+
+        static Vector3 Raised(Vector3 at, float tall) => at + Vector3.up * (Lift * tall);
+
+        /// <summary>
+        /// On a screen 1080 high: half the breadth of its crown; how far out the last ring may lie; and from one ring to the next at most.
+        /// </summary>
+        static float CrownHalf => ChainRoot.Upright ? 100 : 140;
+
+        /// <summary>No plate is drawn larger than this: one who keeps little has a small crown, and it stays small beside its rivals.</summary>
+        const float Largest = 40;
+
+        /// <summary>Half the breadth of the crown in the middle, in pixels of a screen 1080 high.</summary>
+        static float Across(ChainNet.Node n) => Mathf.Min(CrownHalf, Largest * ChainPad.Reach * Mathf.Sqrt(Mathf.Max(1, Mathf.CeilToInt((float)ChainTreeLaw.Leaves(n) / ChainLeavesLayer.Few))));
+
+        static float Farthest => ChainRoot.Upright ? 390 : 455;
+
+        const float Apart = 30;
 
         /// <summary>Where on the screen, from its foot up, the stems come out of the dark: over the words that stand there.</summary>
         static Vector2 Dawn => ChainRoot.Upright ? new Vector2(ChainMoatPanel.Reaches, ChainMoatPanel.Reaches + 0.11f) : new Vector2(0.155f, 0.34f);
@@ -51,7 +78,7 @@ namespace Why.Frontier
 
         internal static ChainMoatStage Now { get; private set; }
 
-        /// <summary>One that tries to get in: where it stands, how far it has got, and what of it is told.</summary>
+        /// <summary>One that tries to get in: where it stands, how far its plate has got, and what of it is told.</summary>
         internal sealed class Rival
         {
             public string Name;
@@ -60,15 +87,15 @@ namespace Why.Frontier
             /// <summary>How broad its name is, px of a screen 1080 high.</summary>
             public float Broad;
 
-            /// <summary>What it works on, and how many leaves it has beside the one it wants to push out: as many as its part of the same stream.</summary>
+            /// <summary>What it works on, and how many plates it has beside the one it wants to push out: as many as its part of the same stream.</summary>
             public float[] Works;
             public int Leaves;
 
-            /// <summary>Where it comes up out of the dark, where its tip rests, and at which turn of the cup it climbs.</summary>
+            /// <summary>Where it comes up out of the dark, where its crown rests, and at which turn round the rings it stands.</summary>
             public Vector3 Root, Rest;
-            public float Turn;
+            public float Angle;
 
-            /// <summary>How far it has got (0 where it rests, 1 as far as it ever gets), how far it has come off the wall, how far below its rest it hangs (pixels).</summary>
+            /// <summary>How far its plate has got (0 at home, 1 as far as any ever gets), how far that has dropped, how far below its rest it hangs (pixels).</summary>
             public float Got, Peel, Dip;
 
             /// <summary>How far it gets this time, as a part of how far any ever gets.</summary>
@@ -77,16 +104,19 @@ namespace Why.Frontier
             /// <summary>How much of it is there: of the many without a name one goes now and then, and another comes.</summary>
             public float Here = 1;
 
-            /// <summary>Its tip, which way that points, and the highest place of its stem.</summary>
-            public Vector3 Tip, Points, Top;
+            /// <summary>Its crown, and the plate it has sent.</summary>
+            public Vector3 Tip, Sent;
             public bool Carries;
+
+            /// <summary>Where the plates of its crown lie.</summary>
+            public ChainPad Pad;
         }
 
         ChainNet net;
         ChainNet.Node node, next;
         ChainField.Moat moat;
-        MoatForm form;
-        MoatCup cup;
+        MoatRings.Shape ring;
+        MoatRings rings;
         ChainMoatCrown crown;
         MeshRenderer veil, shade, stems, bits;
         Texture2D stemTable, bitTable;
@@ -97,16 +127,16 @@ namespace Why.Frontier
         int bitCount, named, calm, drops;
         Gate gate;
         bool arrived, tall, crowned;
-        float open, time, unit, fallen, steer, zoom = 1, small = 1;
+        float open, time, unit, fallen, steer, zoom = 1, crossing = -100;
         CameraPose? sent;
         ChainMoatSaid said;
 
-        /// <summary>Whose moat is seen, how much of the stage is open, and the size of a pixel of a screen 1080 high beside its cup.</summary>
+        /// <summary>Whose moat is seen, how much of the stage is open, and the size of a pixel of a screen 1080 high beside its crown.</summary>
         internal ChainNet.Node Node => node;
         internal ChainField.Moat Moat => moat;
         internal float Open => open;
         internal float Unit => unit;
-        internal MoatForm Form => form;
+        internal MoatRings.Shape Ring => ring;
         internal IReadOnlyList<Rival> Rivals => rivals;
 
         /// <summary>So many of them have a name of their own.</summary>
@@ -115,30 +145,14 @@ namespace Why.Frontier
         /// <summary>How much larger or smaller than meant it is seen, for whoever has zoomed.</summary>
         internal float Zoom => zoom;
 
-        /// <summary>Where a place of its crown is seen: a crown far broader than its cup is drawn smaller round the middle of the rim, so that all of it stands over the cup.</summary>
-        internal Vector3 Crowned(Vector3 at) => moat.Any ? form.Rim + small * (at - form.Rim) : at;
-
-        internal float Small => small;
-
-        /// <summary>The leaves that stand in it.</summary>
-        internal ChainMoatCrown Crown => crown;
-
-        Vector2[] Spread => crown.Sides;
-
-        /// <summary>Half the breadth of what stands in the middle where there is no cup: of its crown, or of its bare stem.</summary>
+        /// <summary>Half the breadth of what stands in the middle where there is no moat: of its crown, or of its bare stem.</summary>
         internal float Middle => Mathf.Max(crowned ? ChainGpu.Now.Reach[node.Index] : 0, Bare);
 
-        /// <summary>Half the breadth of its own stem where no cup hides the end of it: what carries no crown is as thin as one of many.</summary>
-        float Bare => Mathf.Clamp(0.9f * ChainGpu.Now.Knot[node.Index], 3.2f * unit, Carries(0.25f));
+        /// <summary>The middle of the rings; where nothing keeps others out, that of its crown.</summary>
+        internal Vector3 Centre => moat.Any ? ring.Middle : Crown;
 
-        /// <summary>
-        /// How thick a stem may be from near, as a part of the crown it carries (half the breadth of both). In the tree it is as thick as all
-        /// that runs through it: by itself the one of steel, on which little stays, would look like a rock with a few leaves on it.
-        /// </summary>
-        float Carries(float part) => crowned ? Mathf.Max(8 * unit, part * small * ChainGpu.Now.Reach[node.Index]) : 8 * unit;
-
-        /// <summary>And the foot of a cup, as a part of its rim.</summary>
-        const float Slim = 0.36f;
+        /// <summary>Half the breadth of its own stem where no crown hides the end of it: what carries no crown is as thin as one of many.</summary>
+        float Bare => Mathf.Clamp(0.9f * ChainGpu.Now.Knot[node.Index], 3.2f * unit, Mathf.Max(8 * unit, 0.25f * ChainGpu.Now.Reach[node.Index]));
 
         Matrix4x4 sees;
         Vector2 frame;
@@ -151,33 +165,8 @@ namespace Why.Frontier
             return new Vector2((0.5f + near * p.x) * frame.x, (0.5f + near * p.y) * frame.y);
         }
 
-        /// <summary>One of them gets in.</summary>
-        internal bool Enters => gate == Gate.Enter;
-
-        /// <summary>How far over the middle of the rim (without a moat: of the crown) its highest leaf is seen, in pixels of a screen 1080 high.</summary>
-        internal float Head
-        {
-            get
-            {
-                ChainGpu g = ChainGpu.Now;
-                int i = node.Index;
-                float over = moat.Any ? Crowned(g.At[i]).y - form.Rim.y : 0;
-                return Mathf.Max(over + small * (g.Tall[i] + 0.1f * g.Reach[i]), 0.19f * form.Wide + 0.45f * form.Row) / unit;
-            }
-        }
-
-        /// <summary>So much stays free between that leaf and the words over it: for one that climbs over the rim, for gold that falls in.</summary>
-        internal float Free => Gap(moat, drops);
-
-        static float Gap(ChainField.Moat m, int drops) => drops > 0 ? 122 : m.Any && ChainMoatWords.Rows(m) <= Low ? 78 : 20;
-
-        /// <summary>The same, and what else stands under its name: without a moat, on a screen held upright, all that is said of it.</summary>
-        static float Room(ChainField.Moat m, int drops) => Gap(m, drops) + (!m.Any && ChainRoot.Upright ? 125 : 0);
-
         /// <summary>What it spends beyond what comes in, a drop for each two billion or less, if that is enough to be seen: so much its owners pour in.</summary>
         static int Pours(ChainNet.Node n) => n.kind == "company" && n.kept < -8 ? Mathf.Min(Drops, Mathf.RoundToInt((float)(-0.6 * n.kept))) : 0;
-
-        static bool Handheld => SystemInfo.deviceType == DeviceType.Handheld;
 
         public override void Prepare(GraphContext ctx) => net = ctx.Shared<ChainNet>(ChainNet.SharedKey);
 
@@ -192,7 +181,7 @@ namespace Why.Frontier
             screen.bounds = ChainGpu.Stage;
             veil = AddMesh("MoatVeil", screen, new Material(Shader.Find("Why/ChMoatVeil")) { name = "Veil over the tree", renderQueue = Queue });
             crown = new ChainMoatCrown(AddMesh, Queue + 1);
-            Material edge = new Material(Shader.Find("Why/ChMoatVeil")) { name = "Shade round the cup", renderQueue = Queue + 4 };
+            Material edge = new Material(Shader.Find("Why/ChMoatVeil")) { name = "Shade round the rings", renderQueue = Queue + 4 };
             edge.SetFloat("_Depth", 0);
             shade = AddMesh("MoatShade", screen, edge);
 
@@ -202,14 +191,18 @@ namespace Why.Frontier
             wood.SetTexture(StemsId, stemTable);
             stems = AddMesh("MoatStems", stemMesh, wood);
 
-            cup = new MoatCup(transform, "MoatCup", Queue + 6);
+            rings = new MoatRings(transform, "MoatRings", Panels, MoatRings.Rings(MostYears) + 1, Queue + 6);
             bitTable = Table("Leaves of rivals", MostBits, 4);
             bitMesh = Sheets();
-            Material leaf = new Material(Shader.Find("Why/ChMoatBit")) { name = "Leaves of rivals", renderQueue = Queue + 7 };
+            Material leaf = new Material(Shader.Find("Why/ChMoatBit")) { name = "Plates of rivals", renderQueue = Queue + 7 };
             leaf.SetTexture(BitsId, bitTable);
             bits = AddMesh("MoatBits", bitMesh, leaf);
             Show(false);
-            said = new ChainMoatSaid(this, ctx);
+            said = new ChainMoatSaid(this, ctx, AddMesh);
+            foreach (ChainNet.Node n in net.Nodes)
+            {
+                if (ChainField.Now.Of(n) is ChainField.Moat m && ChainMoatWords.Rows(m) > MostYears) Debug.LogError($"[Why] {n.id} has a moat of {m.years} years: more rings than there is room for");
+            }
 
             ChainScene.Changed += (was, now) =>
             {
@@ -285,7 +278,7 @@ namespace Why.Frontier
                 }
             }
 
-            return Mesh("Loose leaves and scales", at, index);
+            return Mesh("Loose plates and panels", at, index);
         }
 
         static Mesh Mesh(string name, List<Vector3> at, List<int> index)
@@ -301,7 +294,7 @@ namespace Why.Frontier
         {
             veil.enabled = shade.enabled = stems.enabled = on;
             bits.enabled = on && node != null;
-            cup.Shown = on && moat != null && moat.Any;
+            rings.Shown = on && moat != null && moat.Any;
             crown.Show(on);
         }
 
@@ -343,106 +336,98 @@ namespace Why.Frontier
             else GraphRoot.Instance.Rig.FlyTo(ChainRoot.Opening(), 1.2f);
         }
 
-        /// <summary>From where a cup is seen as large as all others: so many pixels for each row, its foot and its crown on the screen.</summary>
+        /// <summary>
+        /// From where it is seen: its crown always as large, the rings round it in the middle of what is free on a wide screen, on one held
+        /// upright well up in it, for the words stand under them there.
+        /// </summary>
         CameraPose Pose(ChainNet.Node n, CameraRig rig)
         {
             ChainForm.Body b = ChainForm.Now.Of(n);
             ChainField.Moat m = ChainField.Now.Of(n);
             bool tall = ChainRoot.Upright;
-            float wide = rig.Cam.pixelWidth, high = rig.Cam.pixelHeight, scale = Mathf.Min(wide, high) / 1080f, lift = b.At.y - b.Foot.y;
-            float grown = b.Leaf / Mathf.Max(1e-6f, ChainTree.Whole.Leaf), row = ChainMoatLayer.Near * grown, deep = ChainMoatWords.Rows(m) * row;
-            float rim = m.Any ? b.Foot.y + Mathf.Min(deep, lift - ChainMoatLayer.Under(lift, b.Tall, b.Broad, grown)) : b.At.y, over = b.At.y + b.Tall + 0.1f * b.Broad - rim;
-            (float px, float shrunk) = Seen(n, m, Pours(n), b.Broad, over, row, b.At.y - Hung * b.Tall < rim);
+            float wide = rig.Cam.pixelWidth, high = rig.Cam.pixelHeight, scale = Mathf.Min(wide, high) / 1080f;
+            float reach = Mathf.Max(1e-4f, ChainGpu.Now.Reach[n.Index]), row = 0.019f * b.Leaf / Mathf.Max(1e-6f, ChainTree.Whole.Leaf);
+            float px = m.Any ? Across(n) / reach : Mathf.Min(1.1f * 26 / row, (tall ? 110 : 200) / reach);
+            Vector3 middle = m.Any ? Lie(n, px).Middle : Raised(b.At, b.Tall);
+            float outer = m.Any ? MoatRings.Outer(Lie(n, px)) * px : reach * px, over = (Raised(b.At, b.Tall).y + b.Tall - middle.y) * px;
             px *= scale;
-            float foot = m.Any ? rim - deep : b.Foot.y - 120 * scale / px, broad = m.Any ? MoatForm.Broad(0.92f * b.Broad, ChainMoatWords.Rows(m), row) : 0, neck = m.Any ? Neck(n, broad) : 0;
-            // all of it in the middle of what is free, from the lowest scale to the end of the words
-            float low = (Span.x - 0.5f) * high / scale, most = (Span.y - 0.5f) * high / scale, up = low;
-            for (int k = 0; k < 5; k++)
+            // all of it in the middle of what is free, from the front of the outermost ring to the end of the words over the crown
+            float low = (Span.x - 0.5f) * high / scale, most = (Span.y - 0.5f) * high / scale, up = tall && m.Any ? 0.12f * high / scale : low;
+            for (int k = 0; k < 5 && !(tall && m.Any); k++)
             {
-                (float from, float to) = Ends(up, (rim - foot) * px / scale, broad * px / scale, neck, shrunk * over * px / scale, Room(m, Pours(n)), scale);
+                (float from, float to) = Ends(up, m.Any ? outer : 120, over + Room(m, Pours(n)), scale);
                 up += to - from < most - low ? 0.5f * (low + most - from - to) : low - from;
             }
 
-            float x = Mathf.Lerp(b.Foot.x, b.At.x, (rim - b.Foot.y) / Mathf.Max(1e-4f, lift)), axis = !tall ? 0.505f : m.Any ? 0.44f : 0.5f;
-            Quaternion look = Quaternion.Euler(Pitch, 0, 0);
-            Vector3 middle = new Vector3(x, foot - up * scale / px, b.Foot.z);
+            float axis = tall ? 0.5f : m.Any ? 0.47f : 0.505f;
+            float pitch = m.Any ? Pitch : Lower;
+            Quaternion look = Quaternion.Euler(pitch, 0, 0);
+            middle -= look * Vector3.up * (up * scale / px);
             middle -= look * Vector3.right * ((axis - 0.5f) * wide / px);
-            return new CameraPose { Target = ChainRoot.Still(middle), Yaw = 0, Pitch = Pitch, Distance = ChainRoot.PixelsAtOne / px };
+            return new CameraPose { Target = ChainRoot.Still(middle), Yaw = 0, Pitch = pitch, Distance = ChainRoot.PixelsAtOne / px };
+        }
+
+        /// <summary>
+        /// The rings of a thing from near, level round its crown, where a unit of the stage has so many pixels of a screen 1080 high.
+        /// They lie a little under the shell, the first well clear of it.
+        /// </summary>
+        MoatRings.Shape Lie(ChainNet.Node n, float px)
+        {
+            ChainField.Moat m = ChainField.Now.Of(n);
+            ChainGpu g = ChainGpu.Now;
+            int i = n.Index;
+            float years = ChainMoatWords.Rows(m), inner = 1.3f * Mathf.Max(Across(n), 0.6f * CrownHalf), step = Mathf.Min(Apart, (Farthest - inner) / Mathf.Max(1, MoatRings.Rings(years)));
+            return new MoatRings.Shape
+            {
+                Middle = Raised(g.At[i], g.Tall[i]) + Vector3.up * ((ChainPad.Middle - 0.16f) * g.Tall[i]), Inner = inner / px, Step = step / px, Broad = 0.66f * step / px,
+                Thick = Mathf.Max(3.5f, 0.3f * step) / px, Years = years, Kinds = ChainMoatWords.Code(m.kinds), Seed = i % 17 * 0.61f, Count = -100,
+                Worn = MoatRings.Bite(m), Side = -0.27f * Mathf.PI, Loose = m.trend < 0 ? 1 : 0
+            };
         }
 
         /// <summary>How high over the middle of the screen a place is seen, which is so far up and so far away: what is nearer to the eye is larger, and lower. All in pixels.</summary>
         static float Risen(float up, float away, float eye)
         {
-            const float down = 0.19081f, along = 0.98163f;
+            const float down = 0.5f, along = 0.86603f;
             return (up * along + away * down) * eye / Mathf.Max(1, eye - up * down + away * along);
         }
 
-        /// <summary>How broad the foot of a cup is, as a part of its rim (<see cref="ChainMoatLayer.Lay"/>).</summary>
-        /// <param name="wide">Half the breadth of its rim, units of the stage.</param>
-        static float Neck(ChainNet.Node n, float wide)
+        /// <summary>From where to where on the screen all of it is seen if the middle of the rings is so far over the middle (px of a screen 1080 high).</summary>
+        static (float from, float to) Ends(float up, float outer, float words, float scale)
         {
-            bool root = ChainLeavesLayer.InGround(ChainState.Net, n.Index);
-            return Mathf.Clamp((root ? 0.4f : 1.12f * (1 - 0.62f * n.gate)) * ChainGpu.Now.Knot[n.Index] / Mathf.Max(1e-5f, wide), 0.02f, root ? 0.35f : Slim);
-        }
-
-        /// <summary>
-        /// From where to where on the screen all of it is seen if the middle of its foot is so far over the middle: the front of a broad cup
-        /// hangs down under its foot, and the words stand over its highest leaf (px of a screen 1080 high).
-        /// </summary>
-        static (float from, float to) Ends(float up, float deep, float broad, float neck, float crown, float room, float scale)
-        {
-            float eye = ChainRoot.PixelsAtOne / scale, from = Risen(up, 0, eye);
-            MoatForm f = new MoatForm { Wide = broad, Neck = neck * broad };
-            for (int k = 0; k < 10 && broad > 0; k++) from = Mathf.Min(from, Risen(up + 0.05f * k * deep, -f.Wall(0.05f * k), eye));
-            float near = eye / Mathf.Max(1, eye - 0.19081f * (up + deep));
-            return (from, Risen(up + deep, 0, eye) + near * (crown + room * LabelSystem.UiScale / scale) + Words * LabelSystem.UiScale / scale);
+            float eye = ChainRoot.PixelsAtOne / scale;
+            float from = Risen(up, -outer, eye), to = Mathf.Max(Risen(up, outer, eye), Risen(up, 0, eye) + 0.45f * CrownHalf);
+            return (from, to + words + Words * LabelSystem.UiScale / scale);
         }
 
         /// <summary>The part of the screen that is free for it, as parts of its height from the foot up; and how high the words over a crown are (px of a screen 1080 high).</summary>
-        static Vector2 Span => ChainRoot.Upright ? new Vector2(0.40f, 0.785f) : new Vector2(0.20f, 0.93f);
+        static Vector2 Span => ChainRoot.Upright ? new Vector2(0.40f, 0.785f) : new Vector2(0.17f, 0.93f);
 
         static float Words => ChainRoot.Upright ? 84 : 76;
 
-        /// <summary>Leaves hang so far under the middle of a crown, as a part of its height.</summary>
-        const float Hung = 0.75f;
-
-        /// <summary>
-        /// How it is seen: so many pixels of a screen 1080 high to a unit of the stage, and so much smaller its crown than it is. The camera
-        /// goes nearer to a shallow cup, or its few rows would be lost, but never so near that it looks as deep as one with more rows. No
-        /// crown reaches further to the sides than there is room; and where cup, crown and words are too high for the screen the crown gives
-        /// way, and only then all of it.
-        /// </summary>
-        /// <param name="over">How far its highest leaf is over the rim, units of the stage.</param>
-        /// <param name="hangs">Whether its leaves reach down beside the cup: on a screen held upright they would hang over the names of those who try.</param>
-        static (float px, float shrunk) Seen(ChainNet.Node n, ChainField.Moat m, int drops, float broad, float over, float row, bool hangs)
+        /// <summary>How far over the middle of the rings the highest thing is seen, in pixels of a screen 1080 high: the back of the last ring, or of the crown.</summary>
+        internal float Head
         {
-            bool tall = ChainRoot.Upright;
-            broad = Mathf.Max(1e-4f, broad);
-            if (!m.Any) return (Mathf.Min(1.1f * RowHigh / row, (tall ? 110 : 200) / broad), 1);
-            float rows = ChainMoatWords.Rows(m), wide = MoatForm.Broad(0.92f * broad, rows, row), neck = Neck(n, wide), px = RowHigh + 50 / Mathf.Max(0.5f, rows) * (1 - Mathf.Exp(-rows / 1.6f)), shrunk = 1;
-            px = Mathf.Min(px / row, (tall ? 190 : 330) / wide, (tall ? 500 : 560) / (rows * row));
-            float scale = Mathf.Max(1e-3f, Mathf.Min(Screen.width, Screen.height) / 1080f), room = (Span.y - Span.x) * Screen.height / scale, foot = (Span.x - 0.5f) * Screen.height / scale;
-            for (int t = 0; t < 8; t++)
+            get
             {
-                shrunk = Mathf.Clamp((!tall ? 500 : hangs ? 255 : 330) / (px * broad), 0.1f, 1);
-                (float from, float to) = Ends(foot, rows * row * px, wide * px, neck, 0, Room(m, drops), scale);
-                float most = (room - to + from) / Mathf.Max(1, over * px);
-                if (most >= shrunk) break;
-                if (most >= 0.5f * shrunk)
-                {
-                    shrunk = most;
-                    break;
-                }
-
-                px *= 0.93f;
+                ChainGpu g = ChainGpu.Now;
+                int i = node.Index;
+                float crownTop = 0.866f * (Crown.y + 0.64f * g.Tall[i] - Centre.y) + 0.45f * g.Reach[i];
+                return Mathf.Max(crownTop, moat.Any ? 0.45f * MoatRings.Outer(ring) : 0.866f * g.Tall[i] * 0.4f) / unit;
             }
-
-            return (px, shrunk);
         }
+
+        /// <summary>So much stays free between that and the words over it: for gold that falls in.</summary>
+        internal float Free => Gap(drops);
+
+        static float Gap(int drops) => drops > 0 ? 112 : 20;
+
+        /// <summary>The same, and what else stands under its name: without a moat, on a screen held upright, all that is said of it.</summary>
+        static float Room(ChainField.Moat m, int drops) => Gap(drops) + (!m.Any && ChainRoot.Upright ? 125 : 0);
 
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
-            if (cup == null || ChainGpu.Now == null) return;
+            if (rings == null || ChainGpu.Now == null) return;
             float dt = GraphTime.Delta;
             if (ChainScene.Now == Scene.Moat)
             {
@@ -469,14 +454,14 @@ namespace Why.Frontier
             if (tall != ChainRoot.Upright) Set(node);
             Vector3 eye = ChainRoot.ToChain(rig.Cam.transform.position);
             Lay();
-            float seen = rig.Cam.WorldToScreenPoint(ChainRoot.ToWorld(form.Rim)).z, scale = LabelSystem.UiScale;
+            float seen = rig.Cam.WorldToScreenPoint(ChainRoot.ToWorld(Centre)).z, scale = LabelSystem.UiScale;
             sees = rig.Cam.projectionMatrix * rig.Cam.worldToCameraMatrix * ChainRoot.Transform.localToWorldMatrix;
             frame = new Vector2(rig.Cam.pixelWidth, rig.Cam.pixelHeight) / Mathf.Max(1e-3f, scale);
             zoom = seen <= 0 ? 0 : ChainRoot.PixelsAtOne / seen * unit / Mathf.Max(1e-4f, scale);
             Night(rig, scale);
-            Cup();
             Stems(dt);
             Bits(dt, eye);
+            Rings();
             said.Tick(ctx, rig, scale);
             Behind(dt);
         }
@@ -506,7 +491,7 @@ namespace Why.Frontier
             }
         }
 
-        /// <summary>Sends the camera down as soon as the tree has its place, and once more if the cup is somewhere else then; whoever takes the camera in hand has it.</summary>
+        /// <summary>Sends the camera down as soon as the tree has its place, and once more if it is somewhere else then; whoever takes the camera in hand has it.</summary>
         void Steer(CameraRig rig, float dt)
         {
             if (rig.Cam == null || !next.Here) return;
@@ -562,14 +547,20 @@ namespace Why.Frontier
 
             named = rivals.Count;
             foreach (Rival r in rivals) r.Broad = ChainMoatSaid.Broad(r, named);
-            float rows = ChainMoatWords.Rows(moat), part = moat.share is float known && known > 0 ? Mathf.Clamp(known, 0.02f, 1) : 0.5f;
-            gate = rows <= Low ? Gate.Enter : rows < High ? Gate.Look : Gate.Slip;
+            float years = ChainMoatWords.Rows(moat), part = moat.share is float known && known > 0 ? Mathf.Clamp(known, 0.02f, 1) : 0.5f;
+            gate = years <= Low ? Gate.Enter : years < High ? Gate.Look : Gate.Slip;
             drops = Pours(n);
             crowned = ChainTreeLaw.Leaves(n) > 0.2;
             foreach (Rival r in rivals) r.Leaves = Mathf.Clamp(Mathf.RoundToInt((float)ChainTreeLaw.Leaves(n) * (1 - part) / part / named), Few, Many);
             // the named ones stand nearest to it
             while (!moat.Any && rivals.Count < Crowd) rivals.Add(new Rival());
-            foreach (Rival r in rivals) r.Works = r.Node?.works ?? n.works;
+            for (int k = 0; k < rivals.Count; k++)
+            {
+                Rival r = rivals[k];
+                r.Works = r.Node?.works ?? n.works;
+                if (!moat.Any) r.Leaves = 5 + k % 3;
+                r.Pad = new ChainPad(900 + 31 * n.Index + k, r.Leaves, false);
+            }
 
             foreach (Rival r in rivals)
             {
@@ -636,132 +627,99 @@ namespace Why.Frontier
         Vector3 laidAt;
         float laidSize;
 
-        /// <summary>
-        /// Where the cup stands and how it is seen from here; and the ways of those who climb, again whenever it has moved. From near it
-        /// stands upright, whatever the limb under it does, so that one can be held against the other.
-        /// </summary>
+        /// <summary>Where the rings lie and how they are seen from here; and where those who try stand, again whenever that has changed.</summary>
         void Lay()
         {
             int i = node.Index;
             ChainGpu g = ChainGpu.Now;
-            bool ground = ChainLeavesLayer.InGround(net, i);
-            MoatForm like = default;
-            like.Kinds = ChainMoatWords.Code(moat.kinds);
-            like.Seed = i % 17 * 0.61f;
-            like.Side = -0.5f * Mathf.PI + 0.92f;
-            like.Worn = MoatForm.Bite(moat);
-            form = ChainMoatLayer.Lay(i, like, ChainMoatWords.Rows(moat), ground, -1, Mathf.Lerp(1, ChainMoatLayer.Near / ChainMoatLayer.Row, Smooth(open)), out _);
-            if (!moat.Any)
-            {
-                form.Rows = 0;
-                form.Wide = 0;
-                form.Foot = Vector3.Lerp(g.Foot[i], g.At[i], 0.5f);
-            }
-
-            form.Neck = Mathf.Lerp(form.Neck, Mathf.Min(form.Neck, Slim * form.Wide), Smooth(open));
-            float row = form.Row;
-            (float px, float shrunk) = Seen(node, moat, drops, g.Reach[i], g.At[i].y + g.Tall[i] + 0.1f * g.Reach[i] - form.Rim.y, row, g.At[i].y - Hung * g.Tall[i] < form.Rim.y);
+            float reach = Mathf.Max(1e-4f, g.Reach[i]), row = 0.019f * ChainForm.Now.Of(node).Leaf / Mathf.Max(1e-6f, ChainTree.Whole.Leaf);
+            float px = moat.Any ? Across(node) / reach : Mathf.Min(1.1f * 26 / row, (ChainRoot.Upright ? 110 : 200) / reach);
             unit = 1 / Mathf.Max(1e-3f, px);
-            small = shrunk;
-            crown.Place(form.Rim, small);
+            ring = moat.Any ? Lie(node, px) : new MoatRings.Shape { Middle = Crown };
             int shape = (ChainRoot.Upright ? 1 : 0) + 2 * i;
-            if (laid == shape && (laidAt - form.Foot).sqrMagnitude < 1e-8f * row && Mathf.Abs(laidSize / row - 1) < 1e-3f) return;
+            if (laid == shape && (laidAt - Centre).sqrMagnitude < 1e-8f * row && Mathf.Abs(laidSize / px - 1) < 1e-3f) return;
             laid = shape;
-            laidAt = form.Foot;
-            laidSize = row;
+            laidAt = Centre;
+            laidSize = px;
             for (int k = 0; k < rivals.Count; k++) Stand(rivals[k], k, g);
         }
 
-        /// <summary>Where one of them comes up and where its tip rests: as many rows below the rim as it needs years.</summary>
+        /// <summary>Where one of them comes up and where its crown rests: outside the last ring.</summary>
         void Stand(Rival r, int k, ChainGpu g)
         {
             bool tall = ChainRoot.Upright;
             int i = node.Index;
-            r.Turn = -Mathf.PI + 0.42f + 0.13f * k;
             if (!moat.Any)
             {
                 // many beside it, as high as itself: every other one to the other side
                 int side = k % 2 == 0 ? -1 : 1, n = k / 2;
                 float reach = Middle / unit, step = tall ? 44 : reach > 140 ? 46 : 54;
-                r.Rest = g.At[i] + new Vector3(side * (reach + (tall ? 46 : 62) + step * n + 9 * (Hash(k, 3) - 0.5f)), (Hash(k, 5) - 0.5f) * 34 - 4, (Hash(k, 7) - 0.3f) * 60) * unit;
-                r.Root = new Vector3(r.Rest.x + side * 14 * unit, form.Foot.y - 520 * unit, r.Rest.z);
+                r.Rest = Crown + new Vector3(side * (reach + (tall ? 46 : 62) + step * n + 9 * (Hash(k, 3) - 0.5f)), (Hash(k, 5) - 0.5f) * 34 - 4, (Hash(k, 7) - 0.3f) * 60) * unit;
+                r.Root = new Vector3(r.Rest.x + side * 14 * unit, r.Rest.y - 640 * unit, r.Rest.z);
+            }
+            else if (tall)
+            {
+                // there is no room beside the rings: they stand in a row under them and under the words
+                float x = (k - 0.5f * (named - 1)) * (named > 3 ? 235 : 300), drop = 0.62f * MoatRings.Outer(ring) / unit + 488 + 26 * (k % 2);
+                r.Angle = -0.5f * Mathf.PI + x / 900;
+                r.Rest = ring.Middle + new Vector3(x * unit, -drop * unit / 0.866f, 0);
+                r.Root = r.Rest + new Vector3(0.1f * x * unit, -520 * unit, 0);
             }
             else
             {
-                // each has room for its name over its leaves, as far as the screen has any
-                float far = tall ? Mathf.Clamp(0.5f * rivals[0].Broad + 10, 46, 84) : Mathf.Max(84, 0.5f * rivals[0].Broad + 26);
-                float all = far;
-                for (int j = 1; j < named; j++)
-                {
-                    float next = Mathf.Clamp(0.5f * (rivals[j - 1].Broad + rivals[j].Broad) + 16, tall ? 74 : 100, tall ? named < 3 ? 124 : 74 : named > 3 ? 114 : 136);
-                    all += next;
-                    if (j <= k) far += next;
-                }
-
-                // and stands clear of the leaves that hang down beside the cup
-                float hangs = Hangs(g.At[i], g.Reach[i], g.Tall[i], form.Foot.y, form.Foot.y + (tall ? 165 : 135) * unit) - form.Wide / unit;
-                far += Mathf.Clamp(hangs, 0, Mathf.Max(0, (tall ? 405 : 880) - form.Wide / unit - all));
-                r.Rest = form.Foot + new Vector3(-form.Wide - far * unit, 0, -(k % 2) * 12 * unit);
-                r.Root = r.Rest + new Vector3(-(16 + 14 * k) * unit, -560 * unit, 0);
+                // round the left side of the rings, from behind to the front
+                float[][] turns = { new float[] { 188 }, new float[] { 156, 216 }, new float[] { 150, 188, 226 }, new float[] { 146, 174, 204, 234 } };
+                r.Angle = turns[Mathf.Clamp(named, 1, 4) - 1][k] * Mathf.Deg2Rad;
+                float far = Mathf.Max(MoatRings.Outer(ring) / unit + 80, 360) * unit;
+                r.Rest = ring.Middle + new Vector3(far * Mathf.Cos(r.Angle), 14 * unit, far * Mathf.Sin(r.Angle));
+                r.Root = r.Rest + new Vector3(-(40 + 18 * k) * unit, -640 * unit, 0);
             }
 
-            r.Tip = r.Rest;
+            r.Tip = r.Sent = r.Rest;
         }
 
-        /// <summary>How far to the left the leaves of its crown reach in some layers of it, as a part of its breadth.</summary>
-        float Leftmost(int from, int to)
-        {
-            float x = 0;
-            for (int l = from; l < to; l++) x = Mathf.Min(x, Spread[l].x);
-            return x;
-        }
+        /// <summary>How large a plate of the one in the middle is, and of those who try: the side of its triangle.</summary>
+        float Side => Mathf.Clamp(ChainGpu.Now.Reach[node.Index] / (ChainPad.Reach * Mathf.Sqrt(Mathf.Max(1, crown.Count))), 10 * unit, Largest * unit);
 
-        /// <summary>How far to the left of the middle of the cup leaves of its crown hang between two heights (px).</summary>
-        float Hangs(Vector3 at, float reach, float high, float from, float to)
+        static float Radius(float side, int plates) => ChainPad.Reach * Mathf.Sqrt(plates) * side;
+
+        /// <summary>The side of a plate of those who try: as large as in the middle, smaller where one of them would not stay small with that.</summary>
+        float Theirs
         {
-            float far = 0;
-            for (int l = 0; l < Spread.Length; l++)
+            get
             {
-                if (Spread[l].x > Spread[l].y) continue;
-                Vector3 low = Crowned(at + new Vector3(Spread[l].x * reach, (2f * l / Spread.Length - 1) * crown.Over * high, 0));
-                if (low.y < to && low.y + 2 * small * crown.Over * high / Spread.Length > from) far = Mathf.Max(far, form.Foot.x - low.x);
+                int most = 1;
+                foreach (Rival r in rivals) most = Mathf.Max(most, r.Leaves);
+                // where the plates of the one in the middle are very small, theirs are not: they would be lost
+                return Mathf.Min(Mathf.Max(Side, 17 * unit), Broadest * unit / (ChainPad.Reach * Mathf.Sqrt(most)));
             }
-
-            return far / unit;
         }
 
-        /// <summary>
-        /// Where its tip is once it has got so far, and which way it points there: over to the wall and up it as far as it can hold on;
-        /// or over the rim and down to a leaf.
-        /// </summary>
-        Vector3 Gets(Rival r, float got, out Vector3 points)
-        {
-            points = Vector3.up;
-            if (!moat.Any) return r.Rest + new Vector3(0, got * 6 * unit, 0);
-            if (gate != Gate.Enter)
-            {
-                float v = (gate == Gate.Look ? 1 : 0.68f) * form.Rows * Mathf.Clamp01(got), on = Over(r, got);
-                points = new Vector3(r == rivals[0] ? 0.8f * Mathf.Sin(Mathf.PI * on) : 1.9f * on, 1, 0).normalized;
-                return Vector3.Lerp(r.Rest + form.Up * (v * form.Row), form.Place(v, r.Turn, 0.62f * form.Row), on);
-            }
+        /// <summary>No crown of one who tries is broader than this on each side of its stem, in pixels.</summary>
+        const float Broadest = 56;
 
+        /// <summary>The far edge of the crown of one who tries: its name stands over that.</summary>
+        internal Vector3 Crest(Rival r)
+        {
+            float radius = Radius(Theirs, r.Leaves);
+            // with the plates that reach furthest
+            return r.Rest + new Vector3(0, 0.2f * radius, radius + 0.8f * Theirs);
+        }
+
+        /// <summary>Where the plate it has sent is: on its way from its crown toward the middle, as far as the moat lets it.</summary>
+        Vector3 Gets(Rival r, float got)
+        {
+            Vector3 home = r.Tip + Vector3.up * (0.45f * Theirs);
+            if (!moat.Any) return home;
             ChainGpu g = ChainGpu.Now;
-            int i = node.Index;
-            float t = Mathf.Clamp01(got), u = 1 - t, over = form.Deep + (74 + 30 * Mathf.Max(0, rivals.IndexOf(r))) * unit;
-            Vector3 a = r.Rest, b = a + Vector3.up * (0.9f * over), leaf = Crowned(g.At[i] + new Vector3(Mathf.Min(-0.60f * g.Reach[i], Leftmost(8, 12) * g.Reach[i] + 34 * unit / small), -0.05f * g.Tall[i], -0.35f * g.Reach[i]));
-            Vector3 c = new Vector3(Mathf.Lerp(form.Foot.x - form.Wide, leaf.x, 0.45f), form.Foot.y + over, leaf.z);
-            Vector3 way = 3 * u * u * (b - a) + 6 * u * t * (c - b) + 3 * t * t * (leaf - c);
-            points = way.sqrMagnitude > 1e-12f ? way.normalized : Vector3.up;
-            return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * leaf;
-        }
-
-        /// <summary>How far it has come over from its own place to the wall. Who has others between itself and the wall climbs higher than their names first.</summary>
-        float Over(Rival r, float got)
-        {
-            float q = Mathf.Clamp01(got / r.Best);
-            if (r == rivals[0]) return Smooth(q / 0.55f);
-            float first = Mathf.Min(0.8f, 122 * unit / Mathf.Max(1e-5f, (gate == Gate.Look ? 1 : 0.68f) * r.Best * form.Deep));
-            return Smooth((q - first) / (1 - first));
+            int i = node.Index, all = MoatRings.Rings(ring.Years);
+            Vector3 goal;
+            // over the rings, onto the crown
+            if (gate == Gate.Enter) goal = Crown + new Vector3(0.55f * g.Reach[i] * Mathf.Cos(r.Angle), 0.3f * g.Tall[i], 0.55f * g.Reach[i] * Mathf.Sin(r.Angle));
+            // to the innermost ring, or well short of it
+            else goal = MoatRings.Place(ring, gate == Gate.Look ? 0 : 0.2f * all, r.Angle, 14 * unit);
+            float q = Mathf.Clamp01(got);
+            return Vector3.Lerp(home, goal, q) + Vector3.up * (64 * unit * Mathf.Sin(Mathf.PI * q));
         }
 
         // ---------------------------------------------------------------- each frame
@@ -778,9 +736,9 @@ namespace Why.Frontier
             Vector2 dawn = Dawn;
             veil.sharedMaterial.SetVector(VeilId, new Vector4(Mathf.Lerp(1, 0.035f, dark), 0, 0, Mathf.Lerp(1, 0.05f, dark)));
             veil.sharedMaterial.SetVector(ClearId, new Vector4(0.9f * dawn.x, dawn.y, 0, 0));
-            Vector3 at = rig.Cam.WorldToViewportPoint(ChainRoot.ToWorld(moat.Any ? form.Rim : ChainGpu.Now.At[node.Index]));
-            float px = scale / rig.Cam.pixelHeight, clear = Mathf.Max(Mathf.Max(form.Wide, small * ChainGpu.Now.Reach[node.Index]) / unit, 150) * zoom;
-            float upto = at.y + ((Head + Room(moat, drops)) * zoom + Words) * px, low = at.y - ((moat.Any ? form.Deep / unit : 160) * zoom + 60) * px;
+            Vector3 at = rig.Cam.WorldToViewportPoint(ChainRoot.ToWorld(Centre));
+            float outer = moat.Any ? MoatRings.Outer(ring) / unit : 0, px = scale / rig.Cam.pixelHeight, clear = Mathf.Max(Mathf.Max(outer, ChainGpu.Now.Reach[node.Index] / unit), 150) * zoom;
+            float upto = at.y + ((Head + Room(moat, drops)) * zoom + Words) * px, low = at.y - ((moat.Any ? 0.7f * outer : 160) * zoom + 60) * px;
             veil.sharedMaterial.SetVector(BehindId, new Vector4(at.x, 0.5f * (upto + low), (clear + 560) * px, 0.5f * (upto - low) + 300 * px));
             veil.sharedMaterial.SetVector(WordsId, Part(said.Beside));
             veil.sharedMaterial.SetVector(OverId, Part(said.Above));
@@ -792,51 +750,56 @@ namespace Why.Frontier
         /// <summary>The middle of a part of the screen and half its size, 0 to 1.</summary>
         Vector4 Part(Rect r) => new Vector4(r.center.x / frame.x, r.center.y / frame.y, 0.5f * r.width / frame.x, 0.5f * r.height / frame.y);
 
-        void Cup()
+        /// <summary>The rings, from the middle outwards as the picture opens; a light counts them, or follows the plate that tries to cross.</summary>
+        void Rings()
         {
-            if (!moat.Any) return;
-            float shown = Smooth(open);
-            cup.Form = form;
-            cup.Node = node.Index;
-            cup.Light = 2.35f * shown;
-            cup.Rim = 0.95f * shown;
-            // a light runs up over the rows and counts them, soon after one has come and now and then again
-            float each = Mathf.Clamp(1.9f / form.Rows, 0.11f, 0.45f), round = form.Rows * each + 15, run = Mathf.Repeat(time - 1.3f, round);
-            cup.Count = time < 1.3f ? -100 : run / each - 1;
-            float lay = Mathf.Repeat(time / 17 + 0.08f, 1);
-            cup.Laid = moat.trend > 0 && form.Rows < MoatCup.MostRows - 1.5f ? lay < 0.72f ? lay / 0.72f : Mathf.Clamp01((0.88f - lay) / 0.16f) : 0;
-            cup.Loose = moat.trend < 0 ? 1 : 0;
-            cup.Draw();
+            rings.Clear();
+            if (moat.Any)
+            {
+                float shown = Smooth(open);
+                int all = MoatRings.Rings(ring.Years);
+                MoatRings.Shape s = ring;
+                s.Light = 2.3f * shown;
+                s.Open = Smooth((time - 0.2f) / 1.4f) * shown;
+                // one ring after the other, soon after one has come and now and then again
+                float each = Mathf.Clamp(1.9f / all, 0.11f, 0.45f), run = Mathf.Repeat(time - 1.3f, all * each + 15);
+                s.Count = crossing > -100 ? crossing : time < 1.3f ? -100 : run / each - 1;
+                float lay = Mathf.Repeat(time / 17 + 0.08f, 1);
+                s.Laid = moat.trend > 0 ? lay < 0.72f ? lay / 0.72f : Mathf.Clamp01((0.88f - lay) / 0.16f) : 0;
+                rings.Add(s);
+            }
+
+            rings.Draw();
         }
 
         void Stems(float dt)
         {
             float shown = Smooth(open);
             fallen += dt * 0.11f;
-            // the wood it stands on: from the foot of the cup down into the limb that carries it
+            // the wood it stands on: from the dark up to where its limbs part under the crown
             ChainGpu g = ChainGpu.Now;
             int i = node.Index;
             float[] works = node.works;
             Vector4 tiers = new Vector4(works[0], works[1], works[2], i * 0.37f);
-            float thin = moat.Any ? form.Neck : Bare, thick = Mathf.Clamp(g.Knot[i], thin, moat.Any || crowned ? Mathf.Max(thin, 46 * unit) : 1.6f * thin);
-            // without a cup its end is seen: round, and over the place where the twigs meet
-            Vector3 from = moat.Any ? form.Foot + form.Up * (0.4f * form.Row) : g.Foot[i] + form.Up * (0.6f * thin);
+            float thin = crowned ? Mathf.Clamp(0.9f * g.Knot[i], 3.2f * unit, Mathf.Max(8 * unit, 0.3f * g.Reach[i])) : Bare;
+            float thick = Mathf.Clamp(g.Knot[i], thin, crowned ? Mathf.Max(thin, 46 * unit) : 1.6f * thin);
+            Vector3 from = g.Foot[i] + Vector3.up * (crowned ? 0 : 0.6f * thin);
             for (int k = 0; k < Steps; k++)
             {
-                // up from the root to the cup, as a stem of its own bends: the limb below it goes where the tree wants it, this one goes down
                 float d = (1 - k / (Steps - 1f)) * 640 * unit;
-                Vector3 p = from - form.Up * d + new Vector3(Mathf.Sin(d / (190 * unit) + i) - Mathf.Sin(i), 0, 0) * (13 * unit * Mathf.Clamp01(d / (200 * unit)));
+                Vector3 p = from - Vector3.up * d + new Vector3(Mathf.Sin(d / (190 * unit) + i) - Mathf.Sin(i), 0, 0) * (13 * unit * Mathf.Clamp01(d / (200 * unit)));
                 Vector4 q = p;
-                float end = moat.Any ? 0 : Mathf.Clamp01(1 - d / thin);
-                q.w = Mathf.Lerp(thin, thick, Smooth(d / (420 * unit))) * Mathf.Sqrt(Mathf.Max(0.001f, 1 - end * end));
+                float end = Mathf.Clamp01(1 - d / thin);
+                // under a crown it narrows to where its limbs part; a bare one ends in a round
+                q.w = Mathf.Lerp(thin, thick, Smooth(d / (420 * unit))) * (crowned ? Mathf.Lerp(0.45f, 1, Smooth(d / (110 * unit))) : Mathf.Sqrt(Mathf.Max(0.001f, 1 - end * end)));
                 stemTexel[k] = q;
             }
 
             made[0] = tiers;
             runs[0] = new Vector4(2.3f * shown, 0.55f, fallen, 640 * unit);
 
-            Inside(tiers, shown);
-            for (int k = 0; k < Within - 1; k++)
+            crossing = -100;
+            for (int k = 0; k < MostStems - 1; k++)
             {
                 if (k >= rivals.Count)
                 {
@@ -846,37 +809,31 @@ namespace Why.Frontier
 
                 Rival r = rivals[k];
                 Climb(r, k);
-                float sway = Mathf.Lerp(3.4f, 0.8f, 6 * r.Got) * unit;
-                Vector3 tip = Gets(r, r.Got, out Vector3 points) + new Vector3(Mathf.Sin(time * 0.83f + k * 2.1f), 0.4f * Mathf.Sin(time * 1.13f + k), 0.6f * Mathf.Sin(time * 0.61f + k * 3)) * sway;
-                tip += new Vector3(-34 * r.Peel, -r.Dip, 0) * unit;
-                // it bends as one stem from its root to its tip, wherever that is
-                r.Top = tip;
-                float rests = Mathf.Min(r.Rest.y, tip.y), high = rests - r.Root.y, far = (tip - r.Rest).magnitude, thinner = (moat.Any ? 1 : 0.62f) * unit, length = 0;
-                Vector3 a = r.Root, b = Vector3.Lerp(r.Root, new Vector3(r.Rest.x, rests, r.Rest.z), 0.72f), c = tip - points * ((moat.Any && gate == Gate.Enter ? 0.30f : 0.22f) * high + 0.42f * far), last = a;
-                float over = moat.Any && gate != Gate.Enter && r != rivals[0] ? Over(r, r.Got) * (1 - r.Peel) : 0;
-                if (over > 0)
+                Vector3 sway = new Vector3(Mathf.Sin(time * 0.83f + k * 2.1f), 0.4f * Mathf.Sin(time * 1.13f + k), 0.6f * Mathf.Sin(time * 0.61f + k * 3)) * (1.6f * unit);
+                r.Tip = r.Rest + sway - Vector3.up * (r.Dip * unit);
+                r.Sent = Gets(r, r.Got) - Vector3.up * (50 * r.Peel * unit);
+                if (moat.Any && r.Got > 0.02f)
                 {
-                    // in a bow over the heads of those who stand between
-                    float rise = tip.y - r.Rest.y;
-                    b = Vector3.Lerp(b, r.Rest + Vector3.up * (2.1f * rise), over);
-                    c = Vector3.Lerp(c, new Vector3(Mathf.Lerp(r.Rest.x, tip.x, 0.45f), tip.y + 0.1f * rise, 0.5f * (r.Rest.z + tip.z)), over);
+                    Vector3 d = r.Sent - ring.Middle;
+                    float at = (new Vector2(d.x, d.z).magnitude - ring.Inner - 0.5f * ring.Broad) / Mathf.Max(1e-5f, ring.Step);
+                    if (at > -0.5f && at < MoatRings.Rings(ring.Years) - 0.5f) crossing = at;
                 }
 
+                // it bends as one branch from its root to under its crown
+                Vector3 top = r.Tip - Vector3.up * (0.35f * Radius(Theirs, r.Leaves)), a = r.Root, b = Vector3.Lerp(a, new Vector3(r.Rest.x, top.y, r.Rest.z), 0.72f), c = top - Vector3.up * (0.22f * (top.y - a.y)), last = a;
+                float thinner = (moat.Any ? 1 : 0.62f) * unit, length = 0;
                 for (int s = 0; s < Steps; s++)
                 {
                     float t = s / (Steps - 1f), u = 1 - t;
-                    Vector3 p = u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * tip;
+                    Vector3 p = u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * top;
                     p.x += 9 * unit * Mathf.Sin(t * 5.2f + k * 1.7f) * u;
                     length += (p - last).magnitude;
                     last = p;
-                    if (p.y > r.Top.y) r.Top = p;
                     Vector4 q = p;
-                    q.w = Mathf.Lerp(4.6f, 2.0f, t) * thinner;
+                    q.w = Mathf.Lerp(5.5f, 3.2f, t) * thinner;
                     stemTexel[(k + 1) * Steps + s] = q;
                 }
 
-                r.Tip = tip;
-                r.Points = points;
                 made[k + 1] = new Vector4(r.Works[0], r.Works[1], r.Works[2], 3.1f + k * 1.7f);
                 runs[k + 1] = new Vector4((moat.Any ? 1.9f : 1.3f) * shown * Smooth((time - 0.12f * k) * 1.4f), 0.30f, fallen * 1.3f + 0.21f * k, length);
             }
@@ -889,31 +846,6 @@ namespace Why.Frontier
             stems.sharedMaterial.SetVectorArray(RunId, runs);
         }
 
-        /// <summary>
-        /// Its own wood goes on inside the cup, from the foot of that up to where the twigs part: over the low rim of a broad one it is
-        /// seen, and without it the crown would hang in the air.
-        /// </summary>
-        void Inside(Vector4 tiers, float shown)
-        {
-            runs[Within] = Vector4.zero;
-            if (!moat.Any || !crowned) return;
-            ChainGpu g = ChainGpu.Now;
-            float thick = Mathf.Clamp(0.9f * small * g.Knot[node.Index], 3.2f * unit, Mathf.Min(form.Neck, Carries(0.30f)));
-            Vector3 foot = form.Foot + form.Up * (0.4f * form.Row), top = Crowned(g.Foot[node.Index]) + form.Up * (0.5f * thick);
-            float high = Vector3.Dot(top - foot, form.Up);
-            if (high <= 0) return;
-            for (int k = 0; k < Steps; k++)
-            {
-                float t = k / (Steps - 1f), end = Mathf.Clamp01(1 - (1 - t) * high / thick);
-                Vector4 q = Vector3.Lerp(foot, top, t);
-                q.w = Mathf.Lerp(form.Neck, thick, Smooth(1.5f * t)) * Mathf.Sqrt(Mathf.Max(0.001f, 1 - end * end));
-                stemTexel[Within * Steps + k] = q;
-            }
-
-            made[Within] = tiers;
-            runs[Within] = new Vector4(1.5f * shown, 0.35f, fallen, high);
-        }
-
         /// <summary>Seconds one of them is at it: where it slips, and where it gets to the rim.</summary>
         const float Long = 12.5f, Short = 9.5f;
 
@@ -921,8 +853,8 @@ namespace Why.Frontier
         const float Early = 1.5f;
 
         /// <summary>
-        /// They go one after the other. At a deep cup it climbs slower and slower, holds on, slips and falls back to where it began; at a
-        /// lower one it gets as far as the rim, looks over it and sinks back; into a shallow dish it climbs, takes a leaf and goes home.
+        /// They send one after the other. Across many rings a plate gets slower and slower, holds, slips and falls back to where it began;
+        /// across fewer it gets as far as the innermost ring and goes back; over one or two it gets in, takes a plate and goes home.
         /// </summary>
         void Climb(Rival r, int k)
         {
@@ -946,7 +878,7 @@ namespace Why.Frontier
             r.Dip = 170 * (1 - Smooth((time - 0.15f - 0.2f * k) / 1.4f));
             if (turn != k)
             {
-                // the one before still has its leaf for a while
+                // the one before still has its plate for a while
                 r.Carries = gate == Gate.Enter && round > 0 && (round - 1) % rivals.Count == k && p < 0.6f;
                 return;
             }
@@ -984,9 +916,9 @@ namespace Why.Frontier
         /// <summary>How far it gets this time.</summary>
         static float Best(int round, int k) => Mathf.Lerp(0.72f, 1, Hash(round, k));
 
-        // ---------------------------------------------------------------- leaves and scales
+        // ---------------------------------------------------------------- plates, drops and panels
 
-        /// <summary>A leaf (0), a scale (1) or a drop (2). One that has shrunk to a speck is not drawn.</summary>
+        /// <summary>A panel of a ring (1), a drop (2) or a plate (3). One that has shrunk to a speck is not drawn.</summary>
         void Bit(Vector3 at, float size, Vector3 along, Vector3 looks, int what, float light, int colour, float own)
         {
             if (bitCount >= MostBits || size < 2 * unit) return;
@@ -1001,49 +933,44 @@ namespace Why.Frontier
             bitCount++;
         }
 
-        /// <summary>Which of the three the leaf at a part of all leaves is, from the lowest up, as MoInk has them.</summary>
+        /// <summary>Which of the three the plate at a part of all plates is, from the middle out, as MoInk has them.</summary>
         static int Tier(float[] w, float part)
         {
-            return part < w[0] ? 2 : part < w[0] + w[1] ? 3 : 1;
+            return part < w[2] ? 1 : part < w[2] + w[1] ? 3 : 2;
         }
+
+        /// <summary>How the plates of a small crown lie: tipped a little toward who looks, as all crowns are.</summary>
+        static readonly Vector3 Up = new Vector3(0, 0.90f, -0.44f), Back = new Vector3(0, 0.44f, 0.90f);
 
         void Bits(float dt, Vector3 eye)
         {
             bitCount = 0;
             float shown = Smooth(open);
-            ChainGpu g = ChainGpu.Now;
-            int i = node.Index;
             bool gold = ChainForm.Now.Leaves(node).y >= 1;
-            float size = (moat.Any ? 17 : 12.5f) * unit;
+            float side = Theirs;
             for (int k = 0; k < rivals.Count; k++)
             {
                 Rival r = rivals[k];
-                Vector3 d = Vector3.Slerp(Vector3.up, r.Points, 0.55f), e = Vector3.Cross(d, Vector3.forward).normalized, f = Vector3.Cross(e, d);
-                float here = shown * Smooth((time - 0.35f - 0.12f * k) * 1.3f) * Mathf.Sqrt(r.Here);
-                int count = moat.Any ? r.Leaves : 5 + k % 3;
-                for (int l = 0; l < count; l++)
+                float here = shown * Smooth((time - 0.35f - 0.12f * k) * 1.3f) * Mathf.Sqrt(r.Here), radius = Radius(side, r.Leaves);
+                for (int l = 0; l < r.Leaves; l++)
                 {
-                    float turn = l * 2.39996f + k * 1.3f + 0.10f * Mathf.Sin(time * (0.7f + 0.13f * l) + k), last = l / (count - 1f), lean = l == 0 ? 0.25f : Mathf.Lerp(0.75f, 1.45f, last);
-                    Vector3 way = d * Mathf.Cos(lean) + (e * Mathf.Cos(turn) + f * Mathf.Sin(turn)) * Mathf.Sin(lean);
-                    way = (way + Vector3.down * 0.10f * Mathf.Sin(time * 0.9f + l * 1.7f)).normalized;
-                    float s = size * Mathf.Lerp(0.82f, 1.12f, Hash(k * 11 + l, 4)) * here;
-                    Vector3 looks = Vector3.Cross(Vector3.Cross(way, Vector3.up + 0.35f * (eye - r.Tip).normalized), way).normalized;
-                    // where there are many the lower ones sit further down its stem
-                    Bit(r.Tip - r.Points * (Mathf.Max(0, count - 4) * 4.4f * last * unit) + way * (s * 1.05f), s, way, looks, 0, 1.75f * shown, Tier(r.Works, Hash(k * 5 + l, 9)), Hash(k, l) * 40);
+                    // the same mosaic and the same shell as the crown in the middle, small
+                    Vector2 cell = r.Pad.Cell[l];
+                    Vector3 on = ChainPad.Dish(cell / (ChainPad.Reach * Mathf.Sqrt(r.Leaves)));
+                    Vector3 at = r.Tip + new Vector3(on.x * radius, (on.y - ChainPad.Middle) * 0.7f * radius, on.z * radius);
+                    bool down = Mathf.Repeat(cell.y / 0.8660254f, 1) > 0.17f && Mathf.Repeat(cell.y / 0.8660254f, 1) < 0.6f;
+                    Bit(at, 0.53f * side * here, down ? -Back : Back, Up, 3, 1.9f * shown, Tier(r.Works, (l + 0.5f) / r.Leaves), Hash(k, l) * 40);
                 }
 
-                if (r.Carries)
-                {
-                    // the leaf it has taken
-                    Vector3 way = (r.Points + 0.35f * Vector3.up + 0.2f * new Vector3(Mathf.Sin(time * 1.7f), 0, 0)).normalized, looks = Vector3.Cross(Vector3.Cross(way, eye - r.Tip), way).normalized;
-                    Bit(r.Tip + way * (1.7f * size), 1.35f * size * here, way, looks, 0, 3.2f * shown, gold ? -1 : Tier(node.works, 0.6f), 5.5f);
-                }
+                // the plate it has sent, and the one it brings home
+                if (r.Got > 0.02f) Bit(r.Sent, 0.85f * side * here, Back, Up, 3, 2.9f * shown, Tier(r.Works, 0.5f), 5.5f + k);
+                if (r.Carries) Bit(r.Got > 0.02f ? r.Sent + new Vector3(0, 0, 0.9f * side) : r.Tip + Vector3.up * (0.45f * side), 0.75f * side * here, Back, Up, 3, 3.2f * shown, gold ? -1 : Tier(node.works, 0.6f), 9.5f);
             }
 
             if (moat.Any)
             {
-                if (gate == Gate.Slip) Lost(size, shown);
-                if (form.Worn > 0) Crumbs(shown);
+                if (gate == Gate.Slip) Lost(side, shown);
+                if (ring.Worn > 0) Crumbs(shown);
             }
 
             if (drops > 0) Pour(eye, shown);
@@ -1053,8 +980,8 @@ namespace Why.Frontier
             bitTable.Apply(false, false);
         }
 
-        /// <summary>One that slips from a deep moat loses a leaf.</summary>
-        void Lost(float size, float shown)
+        /// <summary>One whose plate slips on a deep moat loses it.</summary>
+        void Lost(float side, float shown)
         {
             if (rivals.Count == 0) return;
             float now = (time + Early) / Long;
@@ -1062,42 +989,49 @@ namespace Why.Frontier
             float t = (now - round - 0.70f) * Long;
             if (t <= 0) return;
             Rival r = rivals[k];
-            Vector3 from = Gets(r, r.Best, out _);
+            Vector3 from = Gets(r, r.Best);
             Vector3 at = from + new Vector3((-26 * t + 13 * Mathf.Sin(2.3f * t)) * unit, -(20 * t + 21 * t * t) * unit, -14 * unit);
             float spin = 2.1f * t;
             Vector3 way = new Vector3(Mathf.Cos(spin), 0.45f * Mathf.Sin(1.4f * spin), Mathf.Sin(spin)).normalized, looks = Vector3.Cross(way, new Vector3(Mathf.Sin(0.7f * spin), 0.3f, Mathf.Cos(0.7f * spin))).normalized;
-            Bit(at, size * Mathf.Clamp01(3.4f - t), way, looks, 0, 1.8f * shown, Tier(r.Works, 0.5f), 3.3f);
+            Bit(at, 0.8f * side * Mathf.Clamp01(3.4f - t), way, looks, 3, 1.8f * shown, Tier(r.Works, 0.5f), 3.3f);
         }
 
-        /// <summary>Scales that come loose where it is worn, and, where it wears on, from all round its rim.</summary>
+        /// <summary>Panels that come loose from the outermost ring where it is worn, and fall.</summary>
         void Crumbs(float shown)
         {
-            int from = moat.trend < 0 ? 11 : 5;
-            float length = Mathf.Lerp(13, 6.5f, moat.wear / 3), foot = Dawn.x * frame.y + 14;
-            int all = Mathf.Max(1, Mathf.CeilToInt(form.Rows - 1e-3f));
+            int from = moat.trend < 0 ? 7 : 3, all = MoatRings.Rings(ring.Years);
+            float length = Mathf.Lerp(13, 6.5f, moat.wear / 3), foot = Dawn.x * frame.y + 14, half = 0.5f * (6.2831853f / Panels) * (ring.Inner + (all - 1) * ring.Step);
+            int kinds = ring.Kinds, kind = kinds >> (4 * Mathf.Min(2, (kinds >> 4 & 15) == 0 ? 0 : kinds >> 8 == 0 ? 1 : 2)) & 15;
             for (int k = 0; k < from; k++)
             {
                 float now = time / length + 0.37f + k / (float)from + Hash(k, 21) * 0.06f;
                 int round = Mathf.FloorToInt(now);
-                float t = (now - round) * length, luck = Hash(k + 31 * round, 2), turn = k < 5 ? form.Side + 0.52f * luck - 0.36f : -Mathf.PI * (0.20f + 0.72f * luck);
-                float gone = k < 5 ? form.Worn * Mathf.Pow(Mathf.Max(0, 1 - Mathf.Pow((turn - form.Side) / 0.62f, 2)), 0.6f) : 0, row = Mathf.Max(0.2f, form.Rows - gone - 0.35f);
-                Vector3 out_ = (form.Right * Mathf.Cos(turn) + form.Away * Mathf.Sin(turn)).normalized, at = form.Place(row, turn, 0.35f * form.Row);
+                float t = (now - round) * length, luck = Hash(k + 31 * round, 2), turn = ring.Side + (luck - 0.5f) * 1.6f * Mathf.PI * ring.Worn;
+                Vector3 at = MoatRings.Place(ring, all - 1, turn), out_ = new Vector3(Mathf.Cos(turn), 0, Mathf.Sin(turn));
                 float hangs = 1.1f, f = Mathf.Max(0, t - hangs), fell = 30 * f * f / (1 + 0.32f * f);
-                // along the wall and to the viewer: words stand beside it
-                at += new Vector3(5 * Mathf.Sin(1.9f * f + k) * Mathf.Min(1, f) - 0.05f * fell * out_.x, -fell, -6 * Mathf.Min(1, t / hangs) - 3 * f) * unit;
+                at += out_ * (12 * Mathf.Min(1, t / hangs) * unit) + new Vector3(5 * Mathf.Sin(1.9f * f + k) * Mathf.Min(1, f), -fell - 4 * Mathf.Min(1, t / hangs), 0) * unit;
                 float spin = f * (1.6f + 1.4f * luck) + 0.25f * Mathf.Sin(t * 9) * Mathf.Clamp01(1 - f), c = Mathf.Cos(spin), s = Mathf.Sin(spin);
-                Vector3 way = (form.Up * c - out_ * s).normalized, looks = (out_ * c + form.Up * s).normalized;
+                Vector3 tangent = new Vector3(-out_.z, 0, out_.x), way = (tangent * c + Vector3.up * s).normalized, looks = (Vector3.up * c - tangent * s).normalized;
                 float left = Mathf.Clamp01((330 - fell) / 130) * Mathf.Clamp01(t / 0.3f) * Mathf.InverseLerp(foot, foot + 60, See(at).y);
-                Bit(at, 0.72f * form.Row * left, way, looks, 1, 2.1f * shown, Kind(row, all), 2 + k + 0.3f * round);
+                if (!Worded(at, half)) Bit(at, half * left, way, looks, 1, 2.1f * shown, kind, 2 + k + 0.3f * round);
             }
+        }
+
+        /// <summary>Whether something so large at this place would lie on the words beside.</summary>
+        bool Worded(Vector3 at, float size)
+        {
+            Rect r = said.Beside;
+            float by = size / unit * zoom + 8;
+            Vector2 p = See(at);
+            return p.x > r.xMin - by && p.x < r.xMax + by && p.y > r.yMin - by && p.y < r.yMax + by;
         }
 
         /// <summary>Gold that falls into its crown from above, from right under the words.</summary>
         void Pour(Vector3 eye, float shown)
         {
-            float from = Head + Room(moat, drops) - 18, deep = from - 0.45f * Head, broad = Mathf.Clamp(0.8f * small * ChainGpu.Now.Reach[node.Index] / unit, 34, 90);
-            Vector3 middle = moat.Any ? form.Rim : ChainGpu.Now.At[node.Index];
-            middle.x = Crowned(ChainGpu.Now.At[node.Index]).x;
+            float from = Head + Room(moat, drops) - 18, deep = from - 0.45f * Head, broad = Mathf.Clamp(0.8f * ChainGpu.Now.Reach[node.Index] / unit, 34, 90);
+            Vector3 middle = Centre;
+            middle.x = ChainGpu.Now.At[node.Index].x;
             for (int k = 0; k < drops; k++)
             {
                 float t = Mathf.Repeat(time * 118 / deep + Hash(k, 41), 1), a = 6.2831853f * Hash(k, 43), far = broad * Mathf.Sqrt(Hash(k, 47));
@@ -1107,18 +1041,10 @@ namespace Why.Frontier
             }
         }
 
-        /// <summary>The colour of a row of this cup, as MoInk has them.</summary>
-        int Kind(float row, int all)
-        {
-            int code = form.Kinds, a = code & 15, b = (code >> 4) & 15, c = code >> 8;
-            float x = (all - Mathf.Floor(row) - 0.5f) / all;
-            return b == 0 ? a : c == 0 ? x < 0.6f ? a : b : x < 0.5f ? a : x < 0.8f ? b : c;
-        }
-
         void OnDestroy()
         {
             if (Now == this) Now = null;
-            cup?.Dispose();
+            rings?.Dispose();
             crown?.Clear();
             foreach (Mesh m in new[] { screen, stemMesh, bitMesh })
             {

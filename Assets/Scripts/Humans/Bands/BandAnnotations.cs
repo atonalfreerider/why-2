@@ -252,6 +252,7 @@ namespace Why.Humans.Bands
                         Align = TextAlignmentOptions.Left,
                         PixelOffset = DoorMark,
                         Fallbacks = DoorFallbacks,
+                        Glance = 3,
                         OnClick = () => GraphRoot.Instance.Focus("frontier")
                     }, false);
                 }

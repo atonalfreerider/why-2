@@ -97,10 +97,11 @@ namespace Why.UI
         HudStats stats;
 
         Vector2 laidOutSize, brandSize;
-        string titleName = "", titleSentence = "", titleWhen, stopCount;
+        string titleName = "", titleSentence = "", titleWhen;
+        bool atStop;
 
         /// <summary>At a stop on the way down the sizes of space the title says that, and no time.</summary>
-        const string SizesName = "Sizes of space", SizesSentence = "Each blade is a size of space.\nThe small bright spot on one is the whole of the next.";
+        const string SizesName = "Sizes of space", SizesSentence = Why.Matter.SpaceNames.HowToRead;
         int laidOutVersion = -1;
         float titleWidth = TitleWidth, sentenceWidth = TitleWidth, titleRow = TitleRowY, titleHeight = 24, subtitleRow = SubtitleRowY, subtitleTwoLines, subtitleThreeLines;
         float legendBottomWithBar = HudKit.Margin, legendBottomAlone = HudKit.Margin;
@@ -231,7 +232,7 @@ namespace Why.UI
             bool subtitled = presetSubtitle.text.Length > 0;
             float row = subtitleRow - (Universe && titleWhen != null && presetTitle.text == titleName ? WhenRise : 0);
             Vector2 sub = subtitled ? HudKit.Measure(presetSubtitle, presetSubtitle.text, wide) : Vector2.zero;
-            if (stopCount == null) sub.y = Mathf.Min(sub.y, ScreenLayout.IsPortrait ? subtitleThreeLines : subtitleTwoLines); // at a stop nothing is cut
+            if (!atStop) sub.y = Mathf.Min(sub.y, ScreenLayout.IsPortrait ? subtitleThreeLines : subtitleTwoLines); // at a stop nothing is cut
             HudKit.PlaceTopLeft(presetSubtitle.rectTransform, TitlePad, TitlePad + row, new Vector2(Mathf.Max(sub.x, 1), Mathf.Max(sub.y, 1)));
 
             float width = Mathf.Max(brandSize.x, Mathf.Max(title, sub.x)) + 2 * TitlePad;
@@ -373,13 +374,12 @@ namespace Why.UI
         void FollowStop(bool tour)
         {
             if (track != null) track.Hush = Why.Matter.SpaceStop.Shown;
-            string count = Universe && !FrontierShown && !tour ? Why.Matter.SpaceStop.Count : null;
-            if (count == stopCount) return;
-            bool was = stopCount != null;
-            stopCount = count;
+            bool stop = Universe && !FrontierShown && !tour && Why.Matter.SpaceStop.Here;
+            if (stop == atStop) return;
+            atStop = stop;
             if (root.CurrentPreset == null) return;
             SetTitle(root.CurrentPreset);
-            if (was != (count != null)) titleFade.Replay();
+            titleFade.Replay();
         }
 
         /// <summary>
@@ -629,7 +629,7 @@ namespace Why.UI
         {
             (titleName, titleSentence) = Words(preset);
             titleWhen = Universe ? HudTimeTrack.When(preset) : null;
-            if (stopCount != null) (titleName, titleSentence, titleWhen) = (SizesName, SizesSentence, stopCount);
+            if (atStop) (titleName, titleSentence, titleWhen) = (SizesName, SizesSentence, null);
             presetTitle.text = titleName;
             presetSubtitle.text = titleSentence;
             LayoutTitle();

@@ -53,7 +53,8 @@ namespace Why.Frontier
         Transform holder;
         LabelSystem labels;
         Mode last;
-        bool yearly, turned, shaped;
+        NextPicture picture;
+        bool turned, shaped;
         NextBook.Group regroupFrom;
 
         // ------------------------------------------------------------------ what others ask
@@ -190,7 +191,7 @@ namespace Why.Frontier
             mesh.enabled = false;
             now = this;
             last = FrontierMode.Now;
-            yearly = NextState.Yearly;
+            picture = NextState.Picture;
 
             for (int i = 0; i < flying.Length; i++)
                 specs.Add(flying[i] = new LabelSpec
@@ -244,7 +245,7 @@ namespace Why.Frontier
                 if (work == null) return;
                 FrontierState.Year = FrontierState.Today;
                 NextState.There(work);
-                yearly = false;
+                picture = NextPicture.River;
                 FrontierMode.Forget(Mode.Next);
                 NextStage.NoSwing();
                 person = null;
@@ -254,14 +255,14 @@ namespace Why.Frontier
                 rested = 0;
             }
             else if (mode == Mode.Next && was == Mode.Why && May && stoodSelf != null) FromPerson();
-            else if (mode == Mode.Why && was == Mode.Next && May && went && person != null && walked.Count > 0 && FrontierState.Picked == null && !NextState.Yearly && NextState.Group?.id == Work)
+            else if (mode == Mode.Why && was == Mode.Next && May && went && person != null && walked.Count > 0 && FrontierState.Picked == null && !NextState.Away && NextState.Group?.id == Work)
             {
                 Begin(Kind.ToPerson, 2.6f, 2.2f);
                 // their stage opens in the next frame, where it stood
                 FrontierState.Picked = person;
                 person = null;
             }
-            else if (mode == Mode.Why && was == Mode.Next && May && net != null && ChainForm.Now != null && !NextState.Yearly && NextState.Group?.id == Work)
+            else if (mode == Mode.Why && was == Mode.Next && May && net != null && ChainForm.Now != null && !NextState.Away && NextState.Group?.id == Work)
             {
                 Begin(Kind.ToTree, 2.9f, 2.4f);
             }
@@ -290,9 +291,18 @@ namespace Why.Frontier
         internal static void Watch()
         {
             if (now == null) return;
+            NextPicture was = now.picture;
             bool year = NextState.Yearly;
-            if (year == now.yearly) return;
-            now.yearly = year;
+            if (NextState.Picture == was) return;
+            now.picture = NextState.Picture;
+            // plates fly only between the river and the next year: the other pictures come and go by themselves
+            if (was != NextPicture.River && was != NextPicture.Year || NextState.Away && !year)
+            {
+                now.End();
+                now.came = false;
+                return;
+            }
+
             if (FrontierMode.Now != Mode.Next || NextStage.Shown < 0.9f) return;
             now.End();
             now.came = false;
@@ -413,7 +423,7 @@ namespace Why.Frontier
                 if (rig.Flying) rig.SetPose(rig.Goal);
             }
             // the river one came to by the passage keeps the crowns' names until another one is chosen
-            if (came && kind == Kind.None && (NextState.Yearly || NextState.Chosen?.id != Work))
+            if (came && kind == Kind.None && (NextState.Away || NextState.Chosen?.id != Work))
             {
                 came = false;
                 NextLayer.Relay();
@@ -943,7 +953,7 @@ namespace Why.Frontier
             theirs = of;
             FrontierState.Year = FrontierState.Today;
             NextState.There(work);
-            yearly = false;
+            picture = NextPicture.River;
             FrontierMode.Forget(Mode.Next);
             NextStage.NoSwing();
             words.Clear();
@@ -1370,18 +1380,17 @@ namespace Why.Frontier
         {
             if (now == null || !now.built || now.head == null) return;
             bool gone = away >= 1;
-            now.headR.forceRenderingOff = now.gemR.forceRenderingOff = gone;
-            if (!now.headR.enabled && !gone && away > 0) now.headR.enabled = now.gemR.enabled = true;
+            now.head.Off = gone;
+            if (!now.head.Shown && !gone && away > 0) now.head.Shown = true;
             if (!gone)
             {
-                now.head.localPosition = now.At(now.room.Head - away * (now.room.Head + 0.9f * now.room.HeadHigh), now.room.HeadAt);
+                now.Stand(now.room.Head - away * (now.room.Head + 0.9f * now.room.HeadHigh), 0);
                 // as bright as at rest while it goes, though the words of the picture are held back
-                float show = NextStage.Shown * NextStage.Shown;
-                now.glass.SetFloat(ShowId, show);
-                now.behind.SetFloat(ShowId, show);
+                now.head.Alpha = NextStage.Shown * NextStage.Shown;
+                now.head.Tick();
                 now.shown = -1;
             }
-            else if (!NextState.Yearly) now.headR.enabled = now.gemR.enabled = false;
+            else if (!NextState.Away) now.head.Shown = false;
         }
     }
 }

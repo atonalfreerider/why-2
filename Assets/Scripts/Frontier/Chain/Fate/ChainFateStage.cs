@@ -33,8 +33,9 @@ namespace Why.Frontier
         internal sealed class Stand
         {
             public Transform Place;
-            public MeshRenderer Crown, Wood, Body, One;
-            public MoatCup Cup;
+            public MeshRenderer Crown, Wood, One;
+            public Head Holds;   // who holds the crown up, where a person stands and not a thing
+            public MoatRings Rings;
 
             /// <summary>Where it stands on the stage; where it comes from, and how large it is there.</summary>
             public Vector3 At, From;
@@ -65,7 +66,7 @@ namespace Why.Frontier
             public Vector3 Works;
 
             /// <summary>How deep its moat is, of what, and where it is worn; the same in every year: how moats change nobody has counted.</summary>
-            public MoatForm Cup;
+            public MoatRings.Shape Moats;
 
             public readonly Stand Today = new Stand(), Then = new Stand();
             public ChainFateCrown Made;
@@ -115,12 +116,14 @@ namespace Why.Frontier
         static ChainFateStage now;
 
         ChainField field;
-        Material crown, wood, body;
-        Mesh somebody;
+        Material crown, wood;
         MeshRenderer ground, veil;
         Texture2D table;
         readonly float[] rows = new float[4 * ChainFate.Row];
-        MaterialPropertyBlock props, ownShape;
+        /// <summary>The most rings round one crown here.</summary>
+        const int MostRings = 40;
+
+        MaterialPropertyBlock props;
         Thing goneFirst, goneSecond;
         ChainNet.Node asked;
         bool follows;
@@ -147,15 +150,12 @@ namespace Why.Frontier
             field = ChainField.Now;
             if (field?.Chances == null || ChainRoot.Transform == null) return;
             props = new MaterialPropertyBlock();
-            ownShape = new MaterialPropertyBlock();
-            ownShape.SetFloat(ShowId, 1);
             ranks = new float[ChainState.Net.Nodes.Count];
             Root = new GameObject("Fate stage").transform;
             Root.SetParent(ChainRoot.Transform, false);
             Root.gameObject.SetActive(false);
             crown = new Material(Shader.Find("Why/ChFateCrown")) { name = "Fate crown" };
             wood = new Material(Shader.Find("Why/ChFateWood")) { name = "Fate stem" };
-            body = new Material(Shader.Find("Why/ChFateBody")) { name = "Fate body" };
             // the veil is drawn after all that shines on the tree
             Material soil = new Material(Shader.Find("Why/ChFateGround")) { name = "Fate ground" }, dark = new Material(soil) { name = "Fate veil", renderQueue = (int)RenderQueue.Transparent + 300 };
             dark.EnableKeyword("CH_VEIL");
@@ -354,9 +354,11 @@ namespace Why.Frontier
                 Node = n, Fate = f, Other = other, Moat = other != null ? other.Moat : field.Of(n), Usd = usd, Each = Each(usd), Gold = sells || leaves.x <= 0 ? 0 : Mathf.Clamp01(leaves.y / leaves.x),
                 Works = new Vector3(n.works[0], n.works[1], n.works[2])
             };
-            t.Cup = MoatForm.Of(t.Moat, Vector3.zero, 1, 1);
-            // before a land there are so many years that they would make a wall: half of thirty are drawn
-            if (other != null && !other.Person) t.Cup.Rows = Mathf.Min(15, t.Cup.Rows);
+            t.Moats = new MoatRings.Shape
+            {
+                Years = ChainMoatWords.Rows(t.Moat), Kinds = ChainMoatWords.Code(t.Moat?.kinds), Worn = MoatRings.Bite(t.Moat), Side = -0.3f * Mathf.PI,
+                Loose = t.Moat != null && t.Moat.trend < 0 ? 1 : 0, Seed = 1.3f, Count = -100
+            };
             return t;
         }
 
@@ -372,6 +374,9 @@ namespace Why.Frontier
 
         /// <summary>How much further out than today's edge the field goes, as far as one looks.</summary>
         static float Reach(Thing t) => Mathf.Sqrt(Mathf.Max(1.6f, ChainFate.Times(t.Fate, 92, ChainFate.Last)));
+
+        /// <summary>Half of what lies between two places where crowns stand: so far out the rings of one may go.</summary>
+        float Half(bool two) => (two ? upright ? 0.235f : 0.092f : upright ? 0.195f : 0.165f) * wide;
 
         /// <summary>The places on the stage, in units from its middle.</summary>
         void Lay(bool again)
@@ -400,7 +405,8 @@ namespace Why.Frontier
                 Thing t = k == 0 ? First : Second;
                 if (t == null) continue;
                 t.Leaves = t.Usd > 0 ? Mathf.Clamp(Mathf.RoundToInt((float)(t.Usd / t.Each)), 3, 700) : Uncounted;
-                t.Radius = Mathf.Min(most * (t.Person ? 0.74f : 1), room / Reach(t));
+                // what it stands in has room for its rings as well
+                t.Radius = Mathf.Min(most * (t.Person ? 0.74f : 1), room / Reach(t), Half(two) / (1.25f + 0.07f * MoatRings.Rings(t.Moats.Years)));
                 t.Middle = t.Person ? held : middle;
             }
 
@@ -417,11 +423,11 @@ namespace Why.Frontier
                 if ((k == 0 ? First : Second) is Thing t) (t.Today.At, t.Then.At) = (new Vector3(at[2 * k] * wide, t.Middle, 0), new Vector3(at[2 * k + 1] * wide, t.Middle, 0));
             }
 
-            // a year is as high on every cup that stands here
-            float row = (upright ? 0.0080f : 0.0118f) * high;
+            // from ring to ring is as far on every one that stands here; the last stays within the room of its crown
+            float step = (upright ? 0.0080f : 0.0105f) * high;
             for (int k = 0; k < 2; k++)
             {
-                if ((k == 0 ? First : Second) is Thing t && t.Cup.Rows > 0) row = Mathf.Min(row, (t.Person ? 0.30f : 0.56f) * (t.Middle - floor - 0.43f * t.Radius) / t.Cup.Rows);
+                if ((k == 0 ? First : Second) is Thing t && t.Moats.Years > 0) step = Mathf.Min(step, Mathf.Max(0.0022f * high, (Half(two) - 1.25f * t.Radius) / MoatRings.Rings(t.Moats.Years)));
             }
 
             ground.transform.localPosition = new Vector3(0, floor, 0);
@@ -432,7 +438,12 @@ namespace Why.Frontier
                 if (t == null) continue;
                 t.Row = 2 * k;
                 Rise(t, k, again);
-                Make(t, t.Middle - floor, row);
+                // round the crown, in the plane of its rim, which is tipped toward who looks (ChainPad)
+                float broad = 1.16f * t.Radius, tall = 0.86f * t.Radius;
+                t.Moats.Middle = new Vector3(0, (ChainPad.Middle + ChainPad.Hollow) * tall, 0);
+                (t.Moats.Inner, t.Moats.Step, t.Moats.Broad, t.Moats.Thick) = (1.05f * broad + 0.5f * step, step, 0.66f * step, 0.3f * step);
+                t.Moats.Rise = ChainPad.Tip / ChainPad.Deep * tall / broad;
+                Make(t, t.Middle - floor);
             }
 
             view.Fly(GraphRoot.Instance.Rig, to, again ? 0.6f : 1.5f);
@@ -472,9 +483,9 @@ namespace Why.Frontier
             t.Then.Wait = first.Wait + Steps;
         }
 
-        static void Make(Thing t, float under, float row)
+        static void Make(Thing t, float under)
         {
-            ChainFateCrown made = t.Made = new ChainFateCrown(t.Node.Index, t.Leaves, t.Radius, under, t.Cup, row, t.Person);
+            ChainFateCrown made = t.Made = new ChainFateCrown(t.Node.Index, t.Leaves, t.Radius, under, t.Person);
             ChainField.Fate fate = t.Fate;
             ChainNet.Node node = t.Node;
             float gold = t.Gold;
@@ -493,7 +504,6 @@ namespace Why.Frontier
                     return most;
                 }, gold, fate.gone[fate.gone.Length - 1], fewer);
                 made.Stand(fewer);
-                if (made.Held) ChainFateBody.Skin(fewer > 1 ? 0.0145f : 0.0095f);
             });
         }
 
@@ -722,36 +732,33 @@ namespace Why.Frontier
                 }
 
                 s.Wood = Renderer("FateStem", s.Place, t.Wood, wood);
-                if (t.Made.Cup.Rows > 0)
-                {
-                    s.Cup = new MoatCup(s.Place, "FateCup", (int)RenderQueue.AlphaTest + 19) { Form = t.Made.Cup, Node = t.Other == null ? t.Node.Index : -1 };
-                    // cups of different shapes stand here: with a block of its own none is drawn in one batch with another, which would give all the shape of the first
-                    s.Place.Find("FateCup").GetComponent<Renderer>().SetPropertyBlock(ownShape);
-                }
+                if (t.Moats.Years > 0) s.Rings = new MoatRings(s.Place, "FateRings", 22, MostRings, (int)RenderQueue.AlphaTest + 19);
 
-                if (t.Made.Held) s.Body = BodyOfPerson(s.Place, t.Made);
+                if (t.Made.Held) s.Holds = HeadOfPerson(s.Place, t);
             }
 
             t.Made.Crown = t.Made.Wood = null;
         }
 
         /// <summary>
-        /// Who holds the crown up: the body of the *Person* view, drawn simply until that lends its own. Its raised hand is under the cup, its feet
-        /// are on the ground.
+        /// Who holds the crown up: a head with the mind in it (Heads/Head.cs; no bodies), from the ground to the cup, which rests
+        /// over its vault.
         /// </summary>
-        MeshRenderer BodyOfPerson(Transform place, ChainFateCrown made)
+        static Head HeadOfPerson(Transform place, Thing t)
         {
-            if (somebody == null)
-            {
-                (ChainFateCrown.Corner[] corners, int[] index) = ChainFateBody.Skin(0);
-                somebody = ChainFateCrown.MeshOf("Fate body", corners, index);
-            }
+            Head head = new Head(place, t.Node.Index % 2 == 0 ? "woman" : "man", PeoplesData.Blue, 2470, "FateHead");
+            float size = 1.07f * (t.Made.Foot - t.Made.Ground) / (head.Shape.Crown.y - head.Shape.Neck.y);
+            head.Place(new Vector3(0, t.Made.Ground - head.Shape.Neck.y * size, 0), Quaternion.identity, size);
+            return head;
+        }
 
-            MeshRenderer r = Renderer("FateBody", place, somebody, body);
-            float tall = (made.Foot - made.Ground) / ChainFateBody.Hand;
-            r.transform.localPosition = new Vector3(0, made.Ground, 0);
-            r.transform.localScale = new Vector3(tall, tall, tall);
-            return r;
+        /// <summary>The head is turned to where the years run, to the right, and a little to the viewer, and lives.</summary>
+        static void Hold(Head head, float light)
+        {
+            Transform eye = GraphRoot.Instance.Rig.Cam.transform;
+            head.Root.rotation = PeoplesView.Profile(head.Root.position, eye.position, Vector3.up, 24);
+            head.Alpha = light;
+            head.Tick();
         }
 
         void Draw(Thing t, Stand s, bool then, float dt)
@@ -766,9 +773,10 @@ namespace Why.Frontier
             float full = s.Grows ? Ease(Mathf.Clamp01((s.Came - 0.45f) / 0.55f)) : 1;
             bool there = light > 0;
             if (s.Crown.enabled != there) s.Crown.enabled = s.Wood.enabled = there;
-            if (s.Cup != null) s.Cup.Shown = there && (grown > 0 || s.Bare);
-            if (s.Body != null && s.Body.enabled != there) s.Body.enabled = there;
+            if (s.Rings != null) s.Rings.Shown = there && (grown > 0 || s.Bare);
+            if (s.Holds != null) s.Holds.Shown = there && grown > 0;
             if (!there) return;
+            if (s.Holds != null) Hold(s.Holds, light * grown);
             ChainFateCrown made = t.Made;
             float turned = view.Turned * Mathf.Deg2Rad;
             s.Place.localRotation = Quaternion.Euler(0, view.Turned, 0);
@@ -801,15 +809,17 @@ namespace Why.Frontier
             props.SetVector(ShowId, new Vector4(grown, light, s.Bare ? 1 : 0, 0));
             props.SetVector(IsId, stands);
             s.Wood.SetPropertyBlock(props);
-            if (s.Body != null) s.Body.SetPropertyBlock(props);
-            if (s.Cup == null) return;
-            // what grows here opens from its foot; and once it stands a light runs up over its rows and counts them, now and then again
-            s.Cup.Form.Rows = made.Cup.Rows * (s.Bare ? 1 : grown);
-            s.Cup.Light = 2.3f * light;
-            s.Cup.Rim = 0.9f * light;
-            float each = Mathf.Clamp(1.9f / made.Cup.Rows, 0.11f, 0.45f), run = Mathf.Repeat(clock - s.Wait - Comes - 0.3f, made.Cup.Rows * each + 15);
-            s.Cup.Count = s.Came < 1 ? -100 : run / each - 1;
-            s.Cup.Draw();
+            if (s.Rings == null) return;
+            // what grows here spreads from the middle; and once it stands a light runs out over its rings and counts them, now and then again
+            MoatRings.Shape ring = t.Moats;
+            ring.Light = 2.1f * light;
+            ring.Open = s.Bare ? 1 : grown;
+            int rings = MoatRings.Rings(ring.Years);
+            float each = Mathf.Clamp(1.9f / rings, 0.11f, 0.45f), run = Mathf.Repeat(clock - s.Wait - Comes - 0.3f, rings * each + 15);
+            ring.Count = s.Came < 1 ? -100 : run / each - 1;
+            s.Rings.Clear();
+            s.Rings.Add(ring);
+            s.Rings.Draw();
         }
 
         /// <summary>Of the leaves that are lost in ten years, the part that is lost in the year one looks at.</summary>
@@ -945,9 +955,9 @@ namespace Why.Frontier
         static void Clear(Thing t)
         {
             if (t == null) return;
-            t.Today.Cup?.Dispose();
-            t.Then.Cup?.Dispose();
-            t.Today.Cup = t.Then.Cup = null;
+            t.Today.Rings?.Dispose();
+            t.Then.Rings?.Dispose();
+            t.Today.Rings = t.Then.Rings = null;
             if (t.Today.Place != null) Destroy(t.Today.Place.gameObject);
             if (t.Then.Place != null) Destroy(t.Then.Place.gameObject);
             t.Today.Place = t.Then.Place = null;
@@ -965,7 +975,6 @@ namespace Why.Frontier
             Play.Stop();
             if (now == this) now = null;
             if (table != null) Destroy(table);
-            if (somebody != null) Destroy(somebody);
         }
     }
 }

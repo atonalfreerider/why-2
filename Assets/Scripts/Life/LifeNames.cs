@@ -242,7 +242,8 @@ namespace Why.Life
             LabelSpec label = new LabelSpec
             {
                 Text = name.Text, Priority = 62, SizePx = name.Px, Color = ViewNames.Bright, Align = TextAlignmentOptions.Center,
-                AnchorKey = key, Ids = anchor.Ids, HandoffFade = true
+                AnchorKey = key, Ids = anchor.Ids, HandoffFade = true,
+                Glance = (byte)(name.Text == "Life begins" ? 2 : 0)
             };
             switch (name.On)
             {

@@ -118,6 +118,8 @@ namespace Why.Frontier
             Pick pick = new Pick { Kind = "zone", Zone = w.Zone, Tile = z.Tiles[0], Data = z };
             Land l = new Land { Zone = w.Zone, Word = w, Pick = pick };
             l.Name = w.Label = new LabelSpec { Text = z.name, Role = LabelRole.Name, SizePx = 16, Align = TextAlignmentOptions.Center, Fallbacks = new Vector2[4], OnClick = () => FrontierState.Picked = pick };
+            l.Name.Tier = GlanceTier.Lands;
+            l.Name.Glance = (byte)(z.id == "USA" ? 11 : z.id == "EU27" ? 12 : z.id == "CHN" ? 13 : 0);
             Call(l);
             FrontierLabels.Add(this, l.Name, pick.Tile, 0, 0, 0, when: () => l.Clear && naming.Reads(w, FrontierRoot.Distance));
             lands.Add(l);
@@ -147,7 +149,7 @@ namespace Why.Frontier
             town.Label = new LabelSpec
             {
                 Text = "<b>" + c.name + "</b>", Role = LabelRole.Name, SizePx = 14, Priority = 14 + 4 * c.weight, Align = TextAlignmentOptions.Center,
-                PixelOffset = new Vector2(0, 17), Color = City, OnClick = () => FrontierState.Picked = town.Pick
+                PixelOffset = new Vector2(0, 17), Color = City, OnClick = () => FrontierState.Picked = town.Pick, Tier = GlanceTier.Lands
             };
             FrontierLabels.Add(this, town.Label, c.tile, top.x, top.y, float.NaN, 0, TownsFrom, TownsTo, () => town.On);
             FrontierPicks.Add(this, town.Pick, 16, TownsFrom, TownsTo, () => town.On);

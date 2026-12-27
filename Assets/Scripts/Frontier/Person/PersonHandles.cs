@@ -10,7 +10,7 @@ namespace Why.Frontier
 {
     /// <summary>
     /// What a hand can take hold of while somebody stands in the river: the picture itself (it turns, and comes nearer), the bank, the
-    /// fingers and the night as pale rings that lie on them, on a phone as three lines under the thumb, and a row of words at the foot.
+    /// rings of the moat and the night as pale rings that lie on them, on a phone as three lines under the thumb, and a row of words at the foot.
     /// It only tells <see cref="PersonState"/> and <see cref="PersonRoot"/> what was done.
     /// </summary>
     public sealed class PersonHandles : GraphModule
@@ -212,19 +212,25 @@ namespace Why.Frontier
             {
                 // of two, whoever is touched has the handles
                 PersonCast.One o = cast.Two[i];
-                if (o.Self == null || door == Lens.Power && PersonState.Held == o.Self || Off(screen, o.Body.At(PersonJoint.Heart), 64) >= 1) continue;
+                if (o.Self == null || door == Lens.Power && PersonState.Held == o.Self || Off(screen, o.Head, Reach(o.Head, 0.30f)) >= 1) continue;
                 if (act) Take(o.Self);
                 return true;
             }
 
-            PersonFigure body = cast.Two[0].Up;
-            if (door != Lens.Power && !s.Asleep && !s.Owns && (Off(screen, body.At(PersonJoint.RightPalm), 34) < 1 || Off(screen, body.At(PersonJoint.LeftPalm), 34) < 1))
+            // the rings round the neck lead to what keeps others out, the head to what stays
+            PersonCast.One one = cast.Two[0];
+            if (door != Lens.Power && !s.Asleep && !s.Owns && cast.Moat.Stands(0))
             {
-                if (act) FrontierState.Lens = Lens.Power;
-                return true;
+                float outer = cast.Moat.Outer(0, out Vector3 round);
+                Vector3 low = round + new Vector3(0.7f * outer, 0, 0.7f * outer);
+                if (Off(screen, round, Reach(round, outer)) < 1 && Off(screen, low, Reach(low, 0.20f)) < 1)
+                {
+                    if (act) FrontierState.Lens = Lens.Power;
+                    return true;
+                }
             }
 
-            if (door == Lens.People && Off(screen, cast.Two[0].Body.At(PersonJoint.Head), 46) < 1)
+            if (door == Lens.People && Off(screen, one.Head, Reach(one.Head, 0.40f)) < 1)
             {
                 if (act) FrontierState.Lens = Lens.Money;
                 return true;
@@ -265,6 +271,9 @@ namespace Why.Frontier
             return best;
         }
 
+        /// <summary>So many metres at a place of the stage, in units of the interface.</summary>
+        static float Reach(Vector3 at, float metres) => metres * PersonRoot.PixelsPerMetre(at) / LabelSystem.UiScale;
+
         /// <summary>How far a place of the stage is from a point of the screen, in parts of a radius in pixels.</summary>
         float Off(Vector2 screen, Vector3 stage, float radius)
         {
@@ -299,8 +308,8 @@ namespace Why.Frontier
         {
             PersonSelf s = PersonState.Held ?? PersonState.Self;
             float w = s != null ? PersonLaw.Breadth(s.Flows) : 1.66f, x = PersonCast.Now != null && s == PersonState.Beside ? PersonCast.Now.Two[1].Shift.x : PersonCast.Now != null ? PersonCast.Now.Two[0].Shift.x : 0;
-            // where two stand it is nearer to the eye than their hands: what both rings say has room there
-            return new Vector3(x + w / 2 + 0.03f, PersonCast.Now?.Two[0].Self != null ? PersonCast.Now.Two[0].Head.y : 0.69f, PersonRoot.Upright ? -0.02f : PersonState.Beside != null ? -0.95f : s != null && s.Owns ? 0.75f : 0.30f);
+            // where two stand it is nearer to the eye than they are: what both rings say has room there
+            return new Vector3(x + w / 2 + 0.03f, PersonCast.Now?.Two[0].Self != null ? PersonCast.Now.Two[0].Head.y : 0.69f, PersonRoot.Upright ? -0.55f : PersonState.Beside != null ? -1.3f : s != null && s.Owns ? -0.75f : -0.80f);
         }
 
         Vector2 OnCanvas(Vector3 stage, out bool before)
@@ -463,10 +472,10 @@ namespace Why.Frontier
                 if (shown) ticks[i].rectTransform.Place(Vector2.zero, new Vector2(0.5f, 0.5f), OnCanvas(was + new Vector3(0.21f * step, 0, 0), out _), new Vector2(5, 5));
             }
 
-            Vector3 hand = held.Owns ? one.Ring + new Vector3(one.RingRadius, 0.04f, 0) : one.Up.At(PersonJoint.RightPalm) + new Vector3(0.06f, 0.05f, 0.05f);
+            Vector3 hand = held.Owns ? one.Ring + new Vector3(one.RingRadius, 0.04f, 0) : cast.Moat.Rim(held == PersonState.Beside ? 1 : 0) + new Vector3(0, -0.05f, 0);
             fingers.Show((!tall || fingers.Held) && !held.Asleep, OnCanvas(hand, out before), PersonWords.RareSays(held), before, dt);
-            Vector3 top = one.Body.At(PersonJoint.Head);
-            night.Show(true, OnCanvas(top + new Vector3(0, held.Asleep ? 0.05f : 0.17f, 0), out before), PersonWords.NightSays(held), before, dt, 0, tall && held.Owns && PersonState.Beside == null && PersonRoot.High < 1400);
+            Vector3 top = one.Body.Top;
+            night.Show(true, OnCanvas(top + new Vector3(0, held.Asleep ? 0.04f : 0.08f, 0.30f), out before), PersonWords.NightSays(held), before, dt, 0, tall && held.Owns && PersonState.Beside == null && PersonRoot.High < 1400);
         }
 
         void OnDestroy()

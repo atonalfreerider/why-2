@@ -38,7 +38,7 @@ namespace Why.Frontier
             middle = top + H * 0.17f;
             Depth = 0.62f;
             PlantCount = First + Small;
-            Crown(0, leaves, 0, leaf, works, null, flat, 0.10f);
+            Crown(0, leaves, 0, leaf, works, null, flat);
             foot = Meadow(Small, new Rect(-0.98f * W, -0.20f, 1.96f * W, 0.80f), p => new Vector2(p.x, 1.4f * (p.z - 0.05f)).magnitude > 0.24f);
             tall = new float[Small];
             goes = new float[Small];
@@ -118,7 +118,7 @@ namespace Why.Frontier
             More = new Vector4(0.010f, 0, 1.04f * crown.x, 0.9f * Step(0.02f, 0.14f, t));
             Lamp = new Vector4(0, middle + 1.0f, -0.35f, 1.15f);
             Glows[0] = new LawGlow { At = new Vector3(0, middle + 0.35f, 0.3f), Radius = 1.25f, Light = 0.050f, Is = LawInk.Gold };
-            Words[0] = new LawWord { Text = "Walmart", At = new Vector3(0, middle + 1.25f * crown.y + 0.03f, 0), Shown = 1, Large = true };
+            Words[0] = new LawWord { Text = "Walmart", At = new Vector3(0, middle + 0.36f * crown.x + 0.05f, 0), Shown = 1, Large = true };
             int year = Mathf.Clamp(Mathf.FloorToInt((t - From) / (To - From) * Years + 0.05f), 0, Years);
             Words[1] = new LawWord { Text = says[year].left, At = Below, Shown = 1, Large = true };
             Words[2] = new LawWord { Text = says[year].after, At = Below, Shown = 1, Quiet = true };

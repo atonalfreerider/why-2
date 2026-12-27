@@ -10,5 +10,5 @@ d film=11 cue=0.4:output=made-once
 #| 6.8 10.2 One of them: a nurse in a hospital
 #| 10.8 16.6 All the money that needs this work runs through the mind. Almost all of it runs on
 #| 17.8 24.2 What may come: eight hundred lives, worked out. The broader the road, the likelier
-#| 24.8 30.6 The mind sends someone ahead, on one road after the other
+#| 24.8 30.6 A splinter of the mind runs ahead, on one road after the other
 #| 32.0 41.4 Or one thing more that others can use without you: some roads now lead higher, most still do not

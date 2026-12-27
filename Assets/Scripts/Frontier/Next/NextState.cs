@@ -21,27 +21,36 @@ namespace Why.Frontier
 
         public static NextBook Book { get; private set; }
 
-        /// <summary>The tab "Next year" (<see cref="NextYear"/>) is open: it is the first, and the river waits behind it.</summary>
-        public static bool Yearly { get; private set; }
+        /// <summary>The picture that is open: the river, or one that stands beside the rivers in the row (<see cref="NextPictures"/>).</summary>
+        public static NextPicture Picture { get; private set; }
 
-        public static void OpenYear()
+        /// <summary>Another picture than the river is open: the river waits behind it.</summary>
+        public static bool Away => Picture != NextPicture.River;
+
+        /// <summary>The tab "Next year" (<see cref="NextYear"/>) is open: it is the first.</summary>
+        public static bool Yearly => Picture == NextPicture.Year;
+
+        public static void OpenYear() => OpenPicture(NextPicture.Year);
+
+        /// <summary>One of the pictures that are no river.</summary>
+        public static void OpenPicture(NextPicture picture)
         {
-            if (Yearly || Group == null) return;
+            if (Picture == picture || Group == null || !NextPictures.Ready(picture)) return;
             End();
             FrontierState.Picked = null;
             Picked = Lost = null;
             Example = null;
             Happened = Unknown = false;
             Ran = Solid = 0;
-            Yearly = true;
+            Picture = picture;
             Changed();
         }
 
-        /// <summary>A river is asked for: the tab of the next year gives way, and the river comes in anew.</summary>
-        static bool LeaveYear()
+        /// <summary>A river is asked for: the picture before it gives way, and the river comes in anew.</summary>
+        static bool Leave()
         {
-            if (!Yearly) return false;
-            Yearly = false;
+            if (!Away) return false;
+            Picture = NextPicture.River;
             coming = null;
             Gone = Come = 0;
             lastWant = float.NaN;
@@ -133,7 +142,7 @@ namespace Why.Frontier
             Ran = Solid = Gone = Aside = 0;
             Come = 1;
             Missing = 0;
-            Yearly = false;
+            Picture = NextPicture.River;
             if (book != null && book.Groups.Count > 0) Take(book.Groups[0], float.PositiveInfinity);
         }
 
@@ -169,7 +178,7 @@ namespace Why.Frontier
             if (group == null) return;
             End();
             Lost = null;
-            bool fromYear = LeaveYear();
+            bool returns = Leave();
             if (group == Chosen)
             {
                 if (!float.IsNaN(year)) FrontierState.Year = year;
@@ -182,7 +191,7 @@ namespace Why.Frontier
             if (Picked != null && Picked.Group != group) FrontierState.Picked = null;
             Unknown = false;
             float to = float.IsNaN(year) ? FrontierState.Year : year;
-            if (NextStage.Shown < 0.3f || fromYear) Take(group, to);
+            if (NextStage.Shown < 0.3f || returns) Take(group, to);
             else
             {
                 coming = group;
@@ -197,10 +206,10 @@ namespace Why.Frontier
         internal static void There(NextBook.Group group)
         {
             End();
-            bool year = Yearly && group != null;
-            if (year) Yearly = false;
+            bool returns = Away && group != null;
+            if (returns) Picture = NextPicture.River;
             group ??= Chosen;
-            if (group != null && (group != Group || year)) Take(group, FrontierState.Year);
+            if (group != null && (group != Group || returns)) Take(group, FrontierState.Year);
             coming = null;
             Gone = 0;
             Come = 1;
@@ -290,7 +299,7 @@ namespace Why.Frontier
             else
             {
                 FrontierState.Picked = null;
-                LeaveYear();
+                Leave();
                 Example = null;
                 Lost = null;
                 if (Stop == null) before = FrontierState.Year;

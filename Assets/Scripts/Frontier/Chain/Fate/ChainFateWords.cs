@@ -42,13 +42,13 @@ namespace Why.Frontier
         static ChainFateStage.Thing a, b;
         static int years = -1, played = -1;
 
-        internal const string Rule = "The surer a leaf, the more solid it is.", Ahead = Rule + " Dotted: today's edge.";
+        internal const string Rule = "The surer a plate, the more solid it is.", Ahead = Rule + " Dotted: today's edge.";
 
         /// <summary>In a year of the past.</summary>
         internal static readonly string Past = Say("The odds were counted from today on.", "Come back to today to look ahead.");
 
         /// <summary>The same for all while one has not yet looked ahead.</summary>
-        internal static readonly string Today = Say("Today every leaf is there.", "How sure is it in ten years?");
+        internal static readonly string Today = Say("Today every plate is there.", "How sure is it in ten years?");
 
         internal static string Say(string plain, string bright) => $"{plain}\n<b><color=#FFFFFF>{bright}</color></b>";
 
@@ -78,12 +78,12 @@ namespace Why.Frontier
             if (a == null) return;
             Tell(First, a);
             if (b != null) Tell(Second, b);
-            Leaf = b == null ? a.Usd <= 0 ? "Nobody has counted its money: the crown stands for today." : $"One leaf is {Worth(a.Each)}{(a.Other == null ? ChainFate.Sells(a.Fate) ? " of sales a year" : " that stays there in a year" : a.Person ? " of pay a year" : " a year, by what it buys there")}" :
+            Leaf = b == null ? a.Usd <= 0 ? "Nobody has counted its money: the crown stands for today." : $"One plate is {Worth(a.Each)}{(a.Other == null ? ChainFate.Sells(a.Fate) ? " of sales a year" : " that stays there in a year" : a.Person ? " of pay a year" : " a year, by what it buys there")}" :
                 a.Usd <= 0 || b.Usd <= 0 ? "Not all of their money was counted: the crowns stand for today." :
-                a.Each == b.Each ? $"One leaf is {Worth(a.Each)} a year" : $"One leaf is {Worth(a.Each)} a year at the left, {Worth(b.Each)} at the right";
+                a.Each == b.Each ? $"One plate is {Worth(a.Each)} a year" : $"One plate is {Worth(a.Each)} a year at the left, {Worth(b.Each)} at the right";
             Brief = (b == null ? Like(a).Replace(" a year, ", " a year,\n") : "") + "Counted from " + Counted(a, false) + (b == null || Kin(a) == Kin(b) ? "" : " and " + Counted(b, false)) + ".";
             Source = b == null ? Like(a) + "Counted from " + Counted(a, true) + "." : (Moats ? "Of firms of every size \u2248 15 of 100 behind a deep moat are gone or bought in ten years, \u2248 29 without one.\n" : "") + Brief;
-            Sentence = years == 0 ? Today : b == null ? One(a) : Say(Rule, "Whose leaves are surer?");
+            Sentence = years == 0 ? Today : b == null ? One(a) : Say(Rule, "Whose plates are surer?");
             played = -1;
             Story();
         }

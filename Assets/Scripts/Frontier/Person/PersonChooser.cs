@@ -122,7 +122,7 @@ namespace Why.Frontier
             go.AddComponent<MeshFilter>().sharedMesh = m;
             MeshRenderer r = go.AddComponent<MeshRenderer>();
             r.sharedMaterial = dark;
-            PersonBodies.Plain(r);
+            PersonRoot.Plain(r);
             go.SetActive(false);
             veil = go.transform;
         }

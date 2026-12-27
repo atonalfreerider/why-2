@@ -44,9 +44,9 @@ namespace Why.Matter
         /// </summary>
         static readonly (double ya, double size)[] ToTheSun =
             {
-                (6.95e9, 20.98), (6.27e9, 19.85), (5.66e9, 18.43), (5.10e9, 16.6), (4.71e9, 14.95), (4.60e9, 14.48), (4.582e9, 14.4), (4.574e9, 13.2), (4.567e9, 9.14)
+                (6.95e9, 20.98), (6.27e9, 19.85), (5.66e9, 18.43), (5.10e9, 16.6), (4.71e9, 15.4), (4.60e9, 14.98), (4.582e9, 14.9), (4.574e9, 13.2), (4.567e9, 9.14)
             },
-            ToTheEarth = { (4.582e9, 14.4), (4.574e9, 13.3), (4.562e9, 11.6), (4.54e9, 7.11) };
+            ToTheEarth = { (4.582e9, 14.9), (4.574e9, 13.3), (4.562e9, 11.6), (4.54e9, 7.11) };
 
         /// <summary>On the clock the last of that fall takes no room, so there the way is one even bend from the galaxy down to our own
         /// line: how steeply it comes in, and its points.</summary>
@@ -217,7 +217,7 @@ namespace Why.Matter
         /// </summary>
         void BuildStrands(MatterLayout layout)
         {
-            Rim(layout, "laniakea", layout.BigBangArc);
+            Rim(layout, "virgo_supercluster", layout.BigBangArc);
             Rim(layout, "milky_way", layout.BigBangArc);
             Fall(layout, "solar_nebula", ToTheSun);
             Fall(layout, "solar_nebula", ToTheEarth);
@@ -328,7 +328,7 @@ namespace Why.Matter
         static readonly Color StreamColor = new Color(1f, 0.13f, 0.06f);
 
         /// <summary>The size of the Sun's cloud (log10 of the metres across).</summary>
-        const double CloudSize = 14.48;
+        const double CloudSize = 14.98;
 
         /// <summary>The same way as the clock shows it: it leaves the galaxy's shell along the circle and comes down evenly to where the Sun lights up.</summary>
         void Bend(MatterLayout layout, string galaxy, string item)
@@ -575,7 +575,8 @@ namespace Why.Matter
                     names.Own(ctx, new LabelSpec
                     {
                         Text = name, Data = new Vector3(mark.U, GraphStyle.MatterY, 0), Priority = 58, SizePx = EpochPx + 1, Color = GraphStyle.Text,
-                        Align = TextAlignmentOptions.Center, PixelOffset = new Vector2(4, -26), AnchorKey = a.Key, Ids = a.Ids
+                        // to the left of its point: the quarter of the clock to its right is kept empty (FirstGlance.Kept)
+                        Align = TextAlignmentOptions.Right, PixelOffset = new Vector2(-4, -24), AnchorKey = a.Key, Ids = a.Ids, Glance = 1
                     }, "overview");
                 }
 

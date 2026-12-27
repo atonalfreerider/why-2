@@ -604,7 +604,7 @@ Shader "Why/FrCompany"
                     float3 seat = FrPlace(tile, m, FrGroundSteps((int)round(_FrZone[tile].x), r.x));
                     seat.y = max(seat.y, 0) + 0.002;
                     float3 from = Place(body, float3(0, Bell(body, 0, 1, 0).y + 0.05, 0));
-                    alpha = max(Of(b, CO_SEAT).x, _FrSea.z) * _CoLook.z * smoothstep(7, 14, body.px);
+                    alpha = max(Of(b, CO_SEAT).x, _FrSea.z) * _CoLook.z * max(smoothstep(7, 14, body.px), _CoLook.w * smoothstep(2, 5, body.px)); // from afar small ones are tied too
                     float4 top = TransformWorldToHClip(TransformObjectToWorld(from));
                     alpha *= top.w > 0 ? 1 - smoothstep(0.94, 1.06, max(abs(top.x), abs(top.y)) / top.w) : 0;
                     isLine = kind == SEAT_THREAD;

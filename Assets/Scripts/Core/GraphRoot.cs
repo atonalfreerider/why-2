@@ -333,6 +333,7 @@ namespace Why
             while (next < end && frame.Elapsed.TotalMilliseconds < UploadMs)
             {
                 GraphLayer layer = layers[next++];
+                lock (broken) if (broken.Contains(layer)) continue;        // its Prepare failed: there is nothing to draw
                 double from = frame.Elapsed.TotalMilliseconds;
                 try
                 {

@@ -219,11 +219,11 @@ def test(args):
     player, out = built(args), os.path.abspath(args.out or os.path.join(ROOT, "Captures", "look", "test"))
     env, runs = display(), {
         "why-views": ["-smokescene", "why", "-smokenotour"], "why-tour": ["-smokescene", "why", "-smokeonly", "none", "-smoketour"],
-        "economy-views": ["-smokescene", "economy", "-smokenotour"], "economy-tour": ["-smokescene", "economy", "-smokeonly", "none", "-smoketour"]}
+        "economy-views": ["-smokescene", "economy", "-smokenotour"], "economy-tour": ["-smokescene", "economy", "-smokeonly", "none", "-smoketour", "-smokestraight"]}
     if args.personal:
         runs["personal"] = ["-smokescene", "personal", "-smokenotour"]
     if args.own:
-        runs["own"] = ["-smokescene", "personal", "-smokenotour"]
+        runs["own"] = ["-smokescene", "personal", "-smokenotour", "-smokestraight"]
     started, end, bad = [], time.time() + args.limit, 0
     for name, more in runs.items():
         own = os.path.join(out, name)

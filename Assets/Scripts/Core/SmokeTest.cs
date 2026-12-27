@@ -19,7 +19,8 @@ namespace Why
     /// previous one's state) and of every tour stop with its card complete, named by stop number and id
     /// (<c>economy-tour-01-hills_bridge</c>), then the title and end cards (<c>-smokeonly a,b</c> limits it to those views
     /// and skips the tour, unless <c>-smoketour</c> asks for it too; <c>-smokenotour</c> skips the tour and keeps all views, so that
-    /// two runs at once do the work of one; <c>-smokelayers</c> re-captures each view with every
+    /// two runs at once do the work of one; <c>-smokescene NAME</c> ends with that scene and opens no other after the first, and
+    /// <c>-smokestraight</c> goes there at once; <c>-smokelayers</c> re-captures each view with every
     /// layer hidden in turn, to find which layer draws what; a view with states of its own, <see cref="ViewVariants"/>, is
     /// captured in each); <c>-smokereplay</c> also plays the economy's replay of the
     /// wave from 1950 to the latest year through the overview, landscape, money and mobility views, with a frame at a few
@@ -253,10 +254,24 @@ namespace Why
             Application.Quit(0);
         }
 
+        /// <summary>The scene of <c>-smokescene</c>, or null.</summary>
+        static string OnlyScene()
+        {
+            string[] args = System.Environment.GetCommandLineArgs();
+            int i = System.Array.IndexOf(args, "-smokescene");
+            return i >= 0 && i + 1 < args.Length && args[i + 1].Trim().Length > 0 ? args[i + 1].Trim().ToLowerInvariant() : null;
+        }
+
         IEnumerator Run(GraphRoot root)
         {
             string scene = GraphScene.Current;
             visited.Add(scene);
+            if (System.Environment.GetCommandLineArgs().Contains("-smokestraight") && OnlyScene() is { } straight && !visited.Contains(straight))
+            {
+                GraphRoot.OpenScene(straight);
+                yield break;
+            }
+
             yield return new WaitForSecondsRealtime(1f);
             Debug.Log("[Why] smoke checks: " + SmokeChecks.Summary());
 
@@ -385,10 +400,7 @@ namespace Why
 
             Debug.Log($"[Why] smoke: scene '{scene}' done, {errors} errors so far");
             string[] allScenes = { GraphScene.Why, GraphScene.Economy, GraphScene.Personal };
-            int siArg = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-smokescene");
-            string singleScene = siArg >= 0 && siArg + 1 < System.Environment.GetCommandLineArgs().Length
-                ? System.Environment.GetCommandLineArgs()[siArg + 1].Trim().ToLowerInvariant()
-                : null;
+            string singleScene = OnlyScene();
             if (!string.IsNullOrEmpty(singleScene))
             {
                 if (!visited.Contains(singleScene))

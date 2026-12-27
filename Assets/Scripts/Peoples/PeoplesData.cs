@@ -45,7 +45,7 @@ namespace Why
             public bool HasBody => body != null && body.head != null && body.head.Length > 0;
         }
 
-        /// <summary>The proportions a walking body is sculpted from (<see cref="HomininBody"/>).</summary>
+        /// <summary>The proportions of a body as the data give them; a species that has one has its head stand on the graph (heads.json).</summary>
         [Serializable]
         public sealed class Body
         {

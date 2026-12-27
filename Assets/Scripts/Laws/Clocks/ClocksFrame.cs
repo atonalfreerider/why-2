@@ -21,6 +21,7 @@ namespace Why.Laws
         readonly List<Image> dots = new List<Image>();
         TextMeshProUGUI firstClock, nowClock, lastClock, panelMore, panelMine, panelNote, panelSources;
         bool unfolded;
+        Rect panelAt;
 
         ClockCase framed;
         int framedRun = -1, framedShape = -1;
@@ -121,7 +122,9 @@ namespace Why.Laws
 
             shut.Place(wide - pad - 40, y + 10);
             y += 30 + pad * 0.5f;
-            panel.Place(new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, Mathf.Min(tall ? 96 : 92, Mathf.Max(4, size.y - y - 8))), new Vector2(wide, y));
+            float foot = Mathf.Min(tall ? 96 : 92, Mathf.Max(4, size.y - y - 8));
+            panel.Place(new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, foot), new Vector2(wide, y));
+            panelAt = new Rect(0.5f * (size.x - wide), foot, wide, y);
             panel.SetAsLastSibling();
         }
 
@@ -161,7 +164,7 @@ namespace Why.Laws
             line.gameObject.SetActive(many);
             grab.gameObject.SetActive(one.kind == "line" && runs > 0);
             if (!many) return;
-            lineWide = tall ? size.x - 180 : Mathf.Min(640, size.x - 900);
+            lineWide = tall ? size.x - 108 : Mathf.Min(640, size.x - 900);
             lineLeft = 0.5f * (size.x - lineWide);
             line.Place(new Vector2(0, 1), new Vector2(0, 0.5f), new Vector2(lineLeft - 12, -y), new Vector2(lineWide + 24, 30));
             HudKit.PlaceTopLeft(bar.rectTransform, 12, 14, new Vector2(lineWide, 2));
@@ -181,12 +184,23 @@ namespace Why.Laws
             lastClock.text = Short(one.runs[runs - 1]);
             nowClock.text = Short(one.runs[run]);
             float a = HudKit.Measure(firstClock, firstClock.text).x, b = HudKit.Measure(lastClock, lastClock.text).x, c = HudKit.Measure(nowClock, nowClock.text).x;
-            // the ends of the line beside it, the open one under its knob
-            firstClock.rectTransform.Place(new Vector2(0, 0.5f), new Vector2(1, 0.5f), new Vector2(2, 0), new Vector2(a + 4, 18));
-            lastClock.rectTransform.Place(new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(lineWide + 22, 0), new Vector2(b + 4, 18));
-            nowClock.rectTransform.Place(new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(x, -18), new Vector2(c + 4, 20));
-            firstClock.gameObject.SetActive(run > 0);
-            lastClock.gameObject.SetActive(run < runs - 1);
+            // the open one under its knob, whole on the screen; the ends of the line beside it, on a phone under it, where the open one is not
+            float now = Mathf.Clamp(lineLeft + x - 12, 0.5f * c + 6, size.x - 0.5f * c - 6) - lineLeft + 12;
+            nowClock.rectTransform.Place(new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(now, -18), new Vector2(c + 4, 20));
+            if (tall)
+            {
+                firstClock.rectTransform.Place(new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(46 - lineLeft + 12, -18), new Vector2(a + 4, 18));
+                lastClock.rectTransform.Place(new Vector2(0, 0.5f), new Vector2(1, 0.5f), new Vector2(size.x - 46 - lineLeft + 12, -18), new Vector2(b + 4, 18));
+            }
+            else
+            {
+                firstClock.rectTransform.Place(new Vector2(0, 0.5f), new Vector2(1, 0.5f), new Vector2(2, 0), new Vector2(a + 4, 18));
+                lastClock.rectTransform.Place(new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(lineWide + 22, 0), new Vector2(b + 4, 18));
+            }
+
+            float left = lineLeft + now - 12 - 0.5f * c, right = left + c;
+            firstClock.gameObject.SetActive(run > 0 && (!tall || left > 46 + a + 10));
+            lastClock.gameObject.SetActive(run < runs - 1 && (!tall || right < size.x - 46 - b - 10));
         }
 
         /// <summary>A moment as short as the line of clocks needs it: a town where each run is a town.</summary>

@@ -69,7 +69,7 @@ namespace Why.Laws
             }
 
             if (!string.IsNullOrEmpty(one.unit))
-                oneWords.Say(Capital(one.unit), tall ? 13 : 15, Quietly, new Vector2(tall ? 8 : 24, top - (tall ? 22 : 34)), new Vector2(0, 0.5f), tall ? Mathf.Max(150, x0 - 50) : Mathf.Max(230, x0 - 130));
+                oneWords.Say(Capital(one.unit), tall ? 13 : 15, Quietly, new Vector2(tall ? 8 : 24, top - (tall ? 22 : 34)), new Vector2(0, 0.5f), tall ? Mathf.Max(130, x0 - 0.5f * curtainWide - 18) : Mathf.Max(230, x0 - 130));
             Years(r, clock, tall);
             // until the curtain has arrived only what was known is shown
             if (slide < 1) return;
@@ -124,6 +124,8 @@ namespace Why.Laws
         }
 
         /// <summary>The curtain: the clock stands here.</summary>
+        float curtainWide;
+
         void Curtain(float x, bool tall)
         {
             ClockMesh.Style steel = ClockMesh.Style.Of(ClockMesh.Steel, 1.1f);
@@ -136,7 +138,7 @@ namespace Why.Laws
             curtainAt = x;
             curtainFrom = from;
             curtainTo = to;
-            if (Run != null) oneWords.Say(Run.clock, tall ? 16 : 20, Bright, new Vector2(x, from - (tall ? 4 : 6)), new Vector2(0.5f, 0));
+            curtainWide = Run != null ? oneWords.Say(Run.clock, tall ? 16 : 20, Bright, new Vector2(x, from - (tall ? 4 : 6)), new Vector2(0.5f, 0)).Size.x : 0;
         }
 
         float curtainAt, curtainFrom, curtainTo;
@@ -145,7 +147,8 @@ namespace Why.Laws
         /// within the window.</summary>
         void Years(ClockRun r, float clock, bool tall)
         {
-            List<Rect> taken = new List<Rect> { new Rect(X(clock) - 30, foot + 10, 60, 30) };
+            // the curtain reaches down among the years: none of them stands on it
+            List<Rect> taken = new List<Rect> { new Rect(X(clock) - 8, foot + 10, 16, 30) };
             float size = tall ? 13 : 15, y = foot + (tall ? 22 : 26);
 
             void Mark(float t, string text)

@@ -43,6 +43,9 @@ namespace Why.Laws
             /// <summary>In canvas units: where it comes from, against where it ends.</summary>
             public Vector2 From;
 
+            /// <summary>Stands on this line (from the top, canvas units): what is at it does not move, so that a bar rises out of it.</summary>
+            public float Foot;
+
             public static Style Of(int tier, float bright = 1) => new Style { Tier = tier, Bright = bright, Dark = 1e6f, Id = -1, Lasts = 0.5f };
         }
 
@@ -84,7 +87,8 @@ namespace Why.Laws
             corner.Add(new Vector4(bary.x, bary.y, bary.z, (float)s.Move));
             turns.Add(new Vector4(lit.x, lit.y, lit.z, s.Tier));
             more.Add(new Vector4(chance, s.At, s.Dark, s.Bright));
-            from.Add(new Vector4(s.From.x * unit, -s.From.y * unit, 0, s.Id));
+            Vector2 comes = s.Foot > 0 && p.y > s.Foot - 8 ? Vector2.zero : s.From;
+            from.Add(new Vector4(comes.x * unit, -comes.y * unit, 0, s.Id));
             other.Add(new Vector4(s.Lasts, s.Edge, s.Hidden ? 1 : 0, piece));
         }
 

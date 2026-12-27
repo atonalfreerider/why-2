@@ -63,6 +63,7 @@ namespace Why.Laws
                 : one.won != null ? "Nearest" + (one.forecasts > 1 ? " over all " + one.forecasts.ToString("N0", plain) + " forecasts" : "") + ": " + one.won.name + "." : "";
             float x = 0.5f * size.x, y = tall ? size.y - 215 : size.y - 236, wrap = tall ? size.x - 28 : 1120;
             float from = slide < 1 ? 0 : runsAt + 0.3f * runsFor;
+            int first = oneWords.Count;
             ClockWords.Word head = oneWords.Say(near, tall ? 16 : 22, Bright, new Vector2(x, y), new Vector2(0.5f, 1), wrap, TextAlignmentOptions.Top, true);
             head.Fixed = true;
             head.From = from;
@@ -79,7 +80,10 @@ namespace Why.Laws
                 y += among.Size.y + 4;
             }
 
-            under = y;
+            // on a phone many lines move up, so that "More" stays clear of the row of views at the foot
+            float lift = tall ? Mathf.Max(0, y + 111 - size.y) : 0;
+            for (int i = first; i < oneWords.Count; i++) oneWords[i].At.y -= lift;
+            under = y - lift;
             underFrom = from + 0.6f;
         }
 

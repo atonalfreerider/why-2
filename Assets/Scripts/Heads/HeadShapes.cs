@@ -111,7 +111,10 @@ namespace Why
         static Mesh stone;
         static Vector3[] middles;
 
-        /// <summary>The head with this id: man, woman, child, old, or a species of Data/peoples.json. A man's where there is none.</summary>
+        /// <summary>Nobody's head in particular: the middle between the man and the woman, point by point. For whoever the viewer is.</summary>
+        public const string Anyone = "anyone";
+
+        /// <summary>The head with this id: man, woman, child, old, anyone, or a species of Data/peoples.json. A man's where there is none.</summary>
         public static HeadShape Get(string id)
         {
             if (shapes.TryGetValue(id, out HeadShape s) && s.Mesh != null) return s;
@@ -127,13 +130,29 @@ namespace Why
                 file = JsonConvert.DeserializeObject<File>(text.text);
             }
 
-            Entry entry = Array.Find(file.heads, h => h.id == id) ?? file.heads[0];
-            s = Make(entry);
+            Entry entry = id == Anyone ? Between(Array.Find(file.heads, h => h.id == "man"), Array.Find(file.heads, h => h.id == "woman"))
+                : Array.Find(file.heads, h => h.id == id);
+            s = Make(entry ?? file.heads[0]);
             shapes[id] = s;
             return s;
         }
 
         static Vector3 V(float[] a) => new Vector3(a[0], a[1], a[2]);
+
+        /// <summary>The middle of two heads: all of them have the same points in the same order.</summary>
+        static Entry Between(Entry a, Entry b)
+        {
+            if (a == null || b == null || a.points.Length != b.points.Length) return a ?? b;
+            float[] Mid(float[] x, float[] y) => new[] { (x[0] + y[0]) / 2, (x[1] + y[1]) / 2, (x[2] + y[2]) / 2 };
+            Entry e = new Entry
+            {
+                id = Anyone, litres = (a.litres + b.litres) / 2, points = new float[a.points.Length][], marks = new Dictionary<string, float[]>(),
+                mind = new MindEntry { at = Mid(a.mind.at, b.mind.at), half = Mid(a.mind.half, b.mind.half) }
+            };
+            for (int i = 0; i < e.points.Length; i++) e.points[i] = Mid(a.points[i], b.points[i]);
+            foreach (KeyValuePair<string, float[]> m in a.marks) e.marks[m.Key] = Mid(m.Value, b.marks[m.Key]);
+            return e;
+        }
 
         static HeadShape Make(Entry e)
         {

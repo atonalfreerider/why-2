@@ -58,13 +58,14 @@ namespace Why.Personal
         SocialPeople socialPeople;
         ActorPredictor.Priors actorPriors;
         GameObject content;
+        bool shown;
 
         public override void Prepare(GraphContext ctx)
         {
             socialPeople = SocialPeople.Parse(ctx.Text(SocialPeople.Path));
             string priorsText = ctx.Text(ActorPredictor.PriorsPath);
             if (!string.IsNullOrEmpty(priorsText)) actorPriors = ActorPredictor.ParsePriors(priorsText);
-            ActiveProfile = PersonalProfile.LoadActive();
+            ActiveProfile = LifeDesk.Past; // read by LifeStage, a tier earlier
         }
 
         public override void Upload(GraphContext ctx)
@@ -73,9 +74,16 @@ namespace Why.Personal
             Rebuild();
         }
 
+        /// <summary>This drawing is there only in its own views; the pictures round the one head (<see cref="LifeDesk"/>) have the scene for themselves.</summary>
+        public override void OnFocus(ViewPreset preset)
+        {
+            shown = PersonalPresets.PictureOf(preset) == LifePicture.Before;
+            if (content != null) content.SetActive(shown);
+        }
+
         public override void Tick(GraphContext ctx, CameraRig rig)
         {
-            if (rig == null || rig.Cam == null) return;
+            if (!shown || rig == null || rig.Cam == null) return;
             Quaternion rot = rig.Cam.transform.rotation;
             for (int i = 0; i < worldLabels.Count; i++)
             {
@@ -118,7 +126,8 @@ namespace Why.Personal
             AddSurfaces("PersonalSurfaces", surfaces, 3100);
             AddPackets("PersonalPackets", packets, 3220);
 
-            Debug.Log($"[Why] PersonalCausalityLayer built: '{p.Identity.DisplayName}' (sample={p.IsSample}, chapters={p.Timeline.Count}, rivers={p.Rivers.Count}, bridges={p.Fame.CloudBridges.Count})");
+            content.SetActive(shown);
+            Debug.Log($"[Why] PersonalCausalityLayer built: {(p.IsSample ? p.Identity.DisplayName : "an own file")} (sample={p.IsSample}, chapters={p.Timeline.Count}, rivers={p.Rivers.Count}, bridges={p.Fame.CloudBridges.Count})");
         }
 
         // ------------------------------------------------------------------ 1. Deep-Time 3-Tier Causal Spine

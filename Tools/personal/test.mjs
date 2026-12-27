@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { decides, dice, kept, learnt, life, plain, robust, times, walk } from "./paths.mjs";
+import { ahead } from "./ahead.mjs";
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -36,6 +37,9 @@ const tests = {
   "the register scores what came and names what is due": () => {
     const f = mkdtempSync(tmpdir() + "/register-") + "/r.json"; writeFileSync(f, JSON.stringify({ written: "2026-01-01", questions: [{ id: "a", q: "A", by: "2026-02-01", chance: 0.8, came: true }, { id: "b", q: "B", by: "2026-02-01", chance: 0.4, came: false }, { id: "c", q: "C", by: "2026-03-01", chance: 0.5, came: null }, { id: "d", q: "D", by: "2027-01-01", chance: null, came: null }] }));
     const out = execFileSync("node", [new URL("./register.mjs", import.meta.url).pathname, f, "2026-06-01"], { encoding: "utf8" }); assert(out.includes("2 scored, 1 due, 1 open"), out); assert(out.includes("Mean squared miss 0.100"), out); },
+  "what the app draws is what the engine says, and narrow places only ever open": () => { const a = ahead(file, { lives: 400, shown: 5 }), w = walk(plain(file), plain(file.plans.job), { lives: 400 }), j = a.ways.find(x => x.id === "job");
+    assert(a.sample && a.dates.length === 11 && j.feet[10] === Math.round(1000 * w.free[59]) / 1000 && j.lives.length === 5 && j.lives.every(l => l.m.length === 11 && l.f.length === 11)); assert(a.narrow.every(n => n.open.every((v, i) => v <= 1 && v >= (n.open[i - 1] ?? 0)))); },
+  "the app's made-up file is up to date": () => { const kept = JSON.parse(readFileSync(new URL("../../Assets/Resources/Data/personal/sample-ahead.json", import.meta.url))); assert.deepEqual(kept, JSON.parse(JSON.stringify(ahead(file)))); },
   "one's own count moves the usual share, slowly at first": () => { const a = learnt(0.06, 20, 0, 0).mean, b = learnt(0.06, 20, 20, 0).mean, c = learnt(0.06, 20, 20, 5).mean; assert(Math.abs(a - 0.06) < 1e-9); assert(b < a && b > 0.02); assert(c > 0.12); },
 };
 let bad = 0;

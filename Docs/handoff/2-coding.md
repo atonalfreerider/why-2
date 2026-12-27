@@ -52,7 +52,7 @@ In a worktree everything works as in the main folder; `look.py build` uses one s
 - Statics survive a change of scene. Reset them in `GraphRoot.Awake`.
 - Keys: ask `HudKit.TypingInField()` first, or typing an age switches the view.
 - The Tree changes with the year: a node may be missing in 1900 (`node.Here`).
-- **The scene "Personal" shows the owner's private life.** Never photograph it, never print its values, never put it on a list. `look.py test --personal` runs it without pictures.
+- **The scene "Your life" (Personal) shows the owner's private life**, if a file of it lies on the computer. A run that takes pictures never reads such a file and shows the made-up Alex Mercer instead (`PersonalProfile.Pictured`, the one place that decides it; every new reader of an own file asks there first). So `look.py shots LIST --scene personal` and `look.py test --personal` may photograph it; both give the app an empty home folder besides, and the first throws its pictures away if the log does not say "the made-up person, the made-up years ahead". Never open `~/.why-personal/` or `LocalPersonal/`, never print a value of them. `look.py test --own` runs the scene with one's own files, without a single picture; it is for the owner.
 - `Builds/Linux` is the owner's own build. Never write there. Yours go to `Builds/Look`.
 - The repository is public: nothing from Unity's package samples, no pictures without a free licence, no keys, no private paths.
 - The Editor may be open on the project while you work. Never start a second Unity on the same folder; `look.py` uses its mirror for that reason.

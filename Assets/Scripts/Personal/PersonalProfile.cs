@@ -158,6 +158,15 @@ namespace Why.Personal
 
         // ------------------------------------------------------------------ Offline resolution & IO
 
+        /// <summary>The words of a command line that save what is on the screen.</summary>
+        static readonly string[] picturing = { "-screenshots", "-frshots", "-lifeshots", "-iconshot", "-smokeclip", "-smokegenesis" };
+
+        /// <summary>
+        /// This run takes pictures: then nobody's own file is read, wherever it lies and whatever the command line names, and the made-up
+        /// person is shown. The one place that decides it; every reader of an own file asks here first.
+        /// </summary>
+        public static bool Pictured { get; } = Array.Exists(Environment.GetCommandLineArgs(), a => Array.IndexOf(picturing, a) >= 0);
+
         /// <summary>Default offline profile path outside Git (<c>~/.why-personal/profile.json</c>).</summary>
         public static string DefaultOfflinePath()
         {
@@ -166,17 +175,36 @@ namespace Why.Personal
             return Path.Combine(home, ".why-personal", "profile.json");
         }
 
-        /// <summary>Candidate local offline paths checked in priority order (all outside Git or gitignored).</summary>
-        public static IEnumerable<string> LocalCandidatePaths()
+        /// <summary>
+        /// Where an own file of this name may lie, in the order they are tried (all outside Git or gitignored); none while pictures are
+        /// taken. Main thread: Unity names its folders only there.
+        /// </summary>
+        public static string[] LocalCandidatePaths(string file = "profile.json", string word = "-personalprofile")
         {
+            if (Pictured) return Array.Empty<string>();
+            var paths = new List<string>();
             string[] args = Environment.GetCommandLineArgs();
-            int idx = Array.IndexOf(args, "-personalprofile");
-            if (idx >= 0 && idx + 1 < args.Length && !string.IsNullOrWhiteSpace(args[idx + 1]))
-                yield return args[idx + 1];
+            int idx = Array.IndexOf(args, word);
+            if (idx >= 0 && idx + 1 < args.Length && !string.IsNullOrWhiteSpace(args[idx + 1])) paths.Add(args[idx + 1]);
+            paths.Add(Path.Combine(Path.GetDirectoryName(DefaultOfflinePath()) ?? "", file));
+            paths.Add(Path.GetFullPath(Path.Combine(Application.dataPath, "..", "LocalPersonal", file)));
+            paths.Add(Path.Combine(Application.persistentDataPath, "why-personal", file));
+            return paths.ToArray();
+        }
 
-            yield return DefaultOfflinePath();
-            yield return Path.GetFullPath(Path.Combine(Application.dataPath, "..", "LocalPersonal", "profile.json"));
-            yield return Path.Combine(Application.persistentDataPath, "why-personal", "profile.json");
+        /// <summary>The first own profile that can be read, or the made-up one (<paramref name="sample"/>, the text of its file). Any thread.</summary>
+        public static PersonalProfile LoadActive(string[] paths, string sample)
+        {
+            foreach (string path in paths)
+            {
+                PersonalProfile own = File.Exists(path) ? TryLoadFile(path) : null;
+                if (own != null) return own;
+            }
+
+            PersonalProfile p = Parse(sample) ?? new PersonalProfile();
+            p.IsSample = true;
+            p.SourcePath = "Resources/" + SampleResourcePath + " (fictional sample)";
+            return p;
         }
 
         /// <summary>Loads the active offline profile if present (unless <paramref name="forceSample"/> is true), else falls back to the fictional sample.</summary>
@@ -215,6 +243,7 @@ namespace Why.Personal
 
         public static PersonalProfile TryLoadFile(string path)
         {
+            if (Pictured) return null;
             try
             {
                 string json = File.ReadAllText(path);
@@ -224,7 +253,8 @@ namespace Why.Personal
             }
             catch (Exception e)
             {
-                Debug.LogWarning("[Why] PersonalProfile: failed to read '" + path + "': " + e.Message);
+                // neither the path nor what stands in the file goes into a log
+                Debug.LogWarning("[Why] an own profile could not be read: " + e.GetType().Name);
                 return null;
             }
         }

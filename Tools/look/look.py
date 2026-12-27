@@ -19,7 +19,9 @@ its own, all at the same time. A group may begin with "@1080x2160" (the size of 
 --out; what went wrong is printed. Eight groups at once are as much as 32 cores and 60 GB carry well.
 
 "test" starts four copies of the app at once (the views and the tour, of the clock's scene and of the economy's) and fails if any of
-them logs an error. "--personal" adds the scene of one's own life; it reads the owner's private story, so no picture is taken there.
+them logs an error. "--personal" adds the scene "Your life" with the made-up person; "shots LIST --scene personal" photographs it from a
+list. A run that takes pictures never reads anybody's own files (PersonalProfile.Pictured), and here it finds an empty home besides.
+"--own" runs the scene with one's own files, without a single picture.
 
 What this cannot see: how it moves (add "film=8,.25" to a line for eight frames), how a hand feels, and the headset itself.
 """
@@ -181,17 +183,20 @@ def test(args):
         "why-views": ["-smokescene", "why", "-smokenotour"], "why-tour": ["-smokescene", "why", "-smokeonly", "none", "-smoketour"],
         "economy-views": ["-smokescene", "economy", "-smokenotour"], "economy-tour": ["-smokescene", "economy", "-smokeonly", "none", "-smoketour"]}
     if args.personal:
-        runs["personal"] = ["-smokescene", "personal"]
+        runs["personal"] = ["-smokescene", "personal", "-smokenotour"]
+    if args.own:
+        runs["own"] = ["-smokescene", "personal", "-smokenotour"]
     started, end, bad = [], time.time() + args.limit, 0
     for name, more in runs.items():
         own = os.path.join(out, name)
         shutil.rmtree(own, ignore_errors=True)
         os.makedirs(own)
-        # the owner's private life is on the screen in the personal scene: it is tested, never photographed
-        pictures = [] if name == "personal" else ["-screenshots", own]
+        # an own life is tested, never photographed: a run that takes pictures shows the made-up person (PersonalProfile.Pictured) and
+        # finds an empty home besides
+        pictures = [] if name == "own" else ["-screenshots", own]
         started.append((name, own, time.time(), subprocess.Popen(
             [player, "-logFile", os.path.join(own, "player.log"), "-screen-width", "1600", "-screen-height", "900", "-screen-fullscreen", "0", "-smoketest", *pictures, *more],
-            env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)))
+            env=nobody(env) if name == "personal" else env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)))
     for name, own, began, run in started:
         try:
             code = run.wait(max(1, end - time.time()))
@@ -209,13 +214,22 @@ def test(args):
     return 1 if bad else 0
 
 
+def nobody(env):
+    """The surroundings of a run that photographs the scene of one's own life: a home in which nothing of anybody lies."""
+    home = os.path.join(CACHE, "nobody")
+    shutil.rmtree(home, ignore_errors=True)
+    os.makedirs(os.path.join(home, "config"))
+    return dict(env, HOME=home, XDG_CONFIG_HOME=os.path.join(home, "config"), XDG_DATA_HOME=os.path.join(home, "data"))
+
+
 def shots(args):
     player = built(args)
     out = os.path.abspath(args.out or os.path.join(ROOT, "Captures", "look", os.path.splitext(os.path.basename(args.list))[0]))
     os.makedirs(out, exist_ok=True)
     for old in glob.glob(os.path.join(out, "fr-*.png")) + glob.glob(os.path.join(out, "player-*.log")):
         os.remove(old)
-    env, runs = display(), []
+    personal = args.scene == "personal"
+    env, runs = nobody(display()) if personal else display(), []
     groups = [g for g in re.split(r"\n\s*\n", open(args.list, encoding="utf-8").read()) if g.strip()]
     for k, group in enumerate(groups, 1):
         lines = [l for l in group.strip().split("\n") if not l.startswith("#")]
@@ -232,10 +246,10 @@ def shots(args):
         listed = os.path.join(own, "shots.txt")
         open(listed, "w").write("\n".join(lines) + "\n")
         wide, high = size.split("x")
-        # a player that a test starts never reads the owner's private life story: the Personal scene is not part of these lists
+        listing = ["-smokenotour", "-smokeextra", "life-shots", "-lifeshots", listed] if personal else ["-smokeextra", "frontier-shots", "-frshots", listed]
         runs.append((k, own, subprocess.Popen(
             [player, "-logFile", os.path.join(out, f"player-{k}.log"), "-screen-width", wide, "-screen-height", high, "-screen-fullscreen", "0",
-             "-smoketest", "-screenshots", own, "-smokeonly", "none", "-smokescene", "why", "-smokeextra", "frontier-shots", "-frshots", listed, *more],
+             "-smoketest", "-screenshots", own, "-smokeonly", "none", "-smokescene", args.scene, *listing, *more],
             env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)))
     end, bad = time.time() + args.limit, 0
     for k, own, run in runs:
@@ -245,10 +259,13 @@ def shots(args):
             run.kill()
             run.wait()
             code = "out of time"
+        log = open(os.path.join(out, f"player-{k}.log"), encoding="utf-8", errors="replace").read()
+        if personal and "[Why] your life: the made-up person, the made-up years ahead" not in log:
+            shutil.rmtree(own, ignore_errors=True)
+            sys.exit(f"group {k}: the player does not say that it showed the made-up person, so its pictures were thrown away. Build it anew.")
         for picture in glob.glob(os.path.join(own, "*.png")):
             shutil.move(picture, os.path.join(out, os.path.basename(picture)))
         shutil.rmtree(own, ignore_errors=True)
-        log = open(os.path.join(out, f"player-{k}.log"), encoding="utf-8", errors="replace").read()
         wrong = sorted(set(re.findall(r"^(?:.*Exception.*|\[Why\] smoke problem.*)$", log, re.M)))
         slow = [float(m) for m in re.findall(r"frontier shots: '[^']+' ([\d.]+) ms a frame", log)]
         loaded = re.search(r"graph loaded in ([\d.]+) s", log)
@@ -297,12 +314,14 @@ def main():
     one.add_argument("--limit", type=float, default=240, help="seconds until runs that hang are ended")
     one.add_argument("--wide", type=int, default=640, help="how wide each picture is on the sheet (0: no sheet)")
     one.add_argument("--columns", type=int, default=3)
+    one.add_argument("--scene", choices=("why", "personal"), default="why", help="personal: the scene \"Your life\" with the made-up person")
     one = what.add_parser("test")
     one.add_argument("--out")
     one.add_argument("--build", default="Builds/Look", help="the folder of the built app")
     one.add_argument("--player", help="another built app, by its path")
     one.add_argument("--limit", type=float, default=600, help="seconds until runs that hang are ended")
-    one.add_argument("--personal", action="store_true", help="the scene of one's own life too, without pictures")
+    one.add_argument("--personal", action="store_true", help="the scene \"Your life\" too, with the made-up person")
+    one.add_argument("--own", action="store_true", help="the same scene with one's own files, without pictures")
     one = what.add_parser("display")
     one.add_argument("do", choices=("start", "stop"))
     args = parser.parse_args()

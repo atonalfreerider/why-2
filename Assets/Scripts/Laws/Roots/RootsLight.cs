@@ -246,7 +246,7 @@ namespace Why.Laws
                 float back = gone - k * routeAll * 0.012f;
                 if (back < 0) break;
                 Vector3 p = AlongRoute(back, out int piece);
-                Quad(ref q, p, p, Pixels(cam, p, 15 - 1.6f * k), new Color(c.r, c.g, c.b, show * (1 - k / (float)Tail)), false);
+                Quad(ref q, p, p, Pixels(cam, p, 23 - 2.6f * k), new Color(c.r, c.g, c.b, show * (1 - k / (float)Tail)), false);
                 if (k != 0 || piece >= onLimbs) continue;
                 glintAt = stage.InverseTransformPoint(p);
                 glint = 0.42f;

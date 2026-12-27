@@ -77,6 +77,12 @@ namespace Why.UI
 
         static HudViews current;
 
+        /// <summary>The frame in which Escape shut the sheet.</summary>
+        int shut = -1;
+
+        /// <summary>Escape is the sheet's: it is open, or this very press has shut it. What lies under it stays.</summary>
+        public static bool HasEscape => current != null && (current.Open || current.shut == Time.frameCount);
+
         /// <summary>Goes to one of the ways from another part of the app, and does one thing more as soon as one is there.</summary>
         public static void Lead(string id, Action more)
         {
@@ -430,6 +436,7 @@ namespace Why.UI
 
             if (!Open || !kb.escapeKey.wasPressedThisFrame) return false;
             Show(false);
+            shut = Time.frameCount;
             return true;
         }
 

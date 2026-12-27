@@ -205,7 +205,7 @@ namespace Why.Frontier
             loaded = true;
             IReadOnlyList<ChainField.Law> all = ChainLaws.All;
             sentences = new string[all.Count];
-            for (int i = 0; i < all.Count; i++) sentences[i] = $"<b><color=#FFFFFF>{all[i].says}</color></b>";
+            for (int i = 0; i < all.Count; i++) sentences[i] = $"<b><cspace=-0.04em><color=#FFFFFF>{all[i].says}</color></cspace></b>";
             many = Mathf.Min(Most, all.Count);
             for (int i = 0; i < Most; i++)
             {
@@ -679,7 +679,7 @@ namespace Why.Frontier
             if (!ReferenceEquals(says, shownWhy))
             {
                 shownWhy = says;
-                why.text = says.Length == 0 ? "" : $"<b><color=#FFFFFF>{seen[speaks].Word.Text.text}</color></b>\n{says}";
+                why.text = says.Length == 0 ? "" : $"<b><cspace=-0.04em><color=#FFFFFF>{seen[speaks].Word.Text.text}</color></cspace></b>\n{says}";
                 whyBox = FrontierUi.Balanced(why, tall ? size.x - 2 * HudKit.PortraitMargin : 360);
             }
 

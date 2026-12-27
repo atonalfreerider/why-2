@@ -144,7 +144,7 @@ namespace Why.Frontier
             }
 
             Keyboard kb = Keyboard.current;
-            if (kb != null && kb.escapeKey.wasPressedThisFrame && !HudKit.TypingInField() && !ChainScene.Leave()) FrontierState.Picked = null;
+            if (kb != null && kb.escapeKey.wasPressedThisFrame && !HudKit.TypingInField() && !HudViews.HasEscape && !ChainScene.Leave()) FrontierState.Picked = null;
             Mouse mouse = Mouse.current;
             if (mouse == null || CameraRig.InputLocked)
             {

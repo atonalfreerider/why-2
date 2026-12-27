@@ -1,0 +1,365 @@
+{
+ "question": "Q11",
+ "states": 177,
+ "rows": 16488,
+ "note": "of_by_rules: ratio of misses, its 80 range over states drawn anew, share of draws better",
+ "over": {
+  "1 and 2 years": {
+   "rows": 11279,
+   "miss": {
+    "everybody": 0.1717,
+    "by-rules": 0.1645,
+    "calendar": 0.1526,
+    "both": 0.1551,
+    "by-term": 0.1556
+   },
+   "of_everybody": {
+    "everybody": 1.0,
+    "by-rules": 0.958,
+    "calendar": 0.889,
+    "both": 0.904,
+    "by-term": 0.907
+   },
+   "of_by_rules": {
+    "calendar": [
+     0.927,
+     0.911,
+     0.943,
+     1.0
+    ],
+    "both": [
+     0.943,
+     0.934,
+     0.951,
+     1.0
+    ],
+    "by-term": [
+     0.946,
+     0.931,
+     0.961,
+     1.0
+    ]
+   }
+  },
+  "1 year": {
+   "rows": 5726,
+   "miss": {
+    "everybody": 0.139,
+    "by-rules": 0.1354,
+    "calendar": 0.1247,
+    "both": 0.1272,
+    "by-term": 0.1283
+   },
+   "of_everybody": {
+    "everybody": 1.0,
+    "by-rules": 0.974,
+    "calendar": 0.897,
+    "both": 0.915,
+    "by-term": 0.923
+   },
+   "of_by_rules": {
+    "calendar": [
+     0.921,
+     0.902,
+     0.939,
+     1.0
+    ],
+    "both": [
+     0.939,
+     0.929,
+     0.949,
+     1.0
+    ],
+    "by-term": [
+     0.948,
+     0.93,
+     0.966,
+     1.0
+    ]
+   }
+  },
+  "2 years": {
+   "rows": 5553,
+   "miss": {
+    "everybody": 0.2053,
+    "by-rules": 0.1945,
+    "calendar": 0.1812,
+    "both": 0.184,
+    "by-term": 0.1837
+   },
+   "of_everybody": {
+    "everybody": 1.0,
+    "by-rules": 0.947,
+    "calendar": 0.883,
+    "both": 0.896,
+    "by-term": 0.895
+   },
+   "of_by_rules": {
+    "calendar": [
+     0.932,
+     0.917,
+     0.947,
+     1.0
+    ],
+    "both": [
+     0.946,
+     0.938,
+     0.954,
+     1.0
+    ],
+    "by-term": [
+     0.945,
+     0.931,
+     0.958,
+     1.0
+    ]
+   }
+  },
+  "4 years": {
+   "rows": 5209,
+   "miss": {
+    "everybody": 0.2502,
+    "by-rules": 0.2245,
+    "calendar": 0.2205,
+    "both": 0.2201,
+    "by-term": 0.2219
+   },
+   "of_everybody": {
+    "everybody": 1.0,
+    "by-rules": 0.897,
+    "calendar": 0.881,
+    "both": 0.88,
+    "by-term": 0.887
+   },
+   "of_by_rules": {
+    "calendar": [
+     0.982,
+     0.97,
+     0.995,
+     0.955
+    ],
+    "both": [
+     0.98,
+     0.974,
+     0.986,
+     1.0
+    ],
+    "by-term": [
+     0.988,
+     0.978,
+     0.999,
+     0.916
+    ]
+   }
+  },
+  "democracies, 1 and 2 years": {
+   "rows": 5381,
+   "miss": {
+    "everybody": 0.2134,
+    "by-rules": 0.2063,
+    "calendar": 0.1802,
+    "both": 0.1871,
+    "by-term": 0.1864
+   },
+   "of_everybody": {
+    "everybody": 1.0,
+    "by-rules": 0.967,
+    "calendar": 0.844,
+    "both": 0.877,
+    "by-term": 0.873
+   },
+   "of_by_rules": {
+    "calendar": [
+     0.873,
+     0.848,
+     0.898,
+     1.0
+    ],
+    "both": [
+     0.907,
+     0.894,
+     0.92,
+     1.0
+    ],
+    "by-term": [
+     0.903,
+     0.879,
+     0.926,
+     1.0
+    ]
+   }
+  },
+  "others, 1 and 2 years": {
+   "rows": 5898,
+   "miss": {
+    "everybody": 0.1335,
+    "by-rules": 0.1264,
+    "calendar": 0.1273,
+    "both": 0.1259,
+    "by-term": 0.1276
+   },
+   "of_everybody": {
+    "everybody": 1.0,
+    "by-rules": 0.946,
+    "calendar": 0.954,
+    "both": 0.943,
+    "by-term": 0.955
+   },
+   "of_by_rules": {
+    "calendar": [
+     1.008,
+     0.995,
+     1.021,
+     0.225
+    ],
+    "both": [
+     0.997,
+     0.991,
+     1.003,
+     0.74
+    ],
+    "by-term": [
+     1.009,
+     0.999,
+     1.021,
+     0.13
+    ]
+   }
+  },
+  "clocks to 1997, 1 and 2 years": {
+   "rows": 5664,
+   "miss": {
+    "everybody": 0.1679,
+    "by-rules": 0.1598,
+    "calendar": 0.1521,
+    "both": 0.1533,
+    "by-term": 0.1548
+   },
+   "of_everybody": {
+    "everybody": 1.0,
+    "by-rules": 0.952,
+    "calendar": 0.906,
+    "both": 0.913,
+    "by-term": 0.922
+   },
+   "of_by_rules": {
+    "calendar": [
+     0.952,
+     0.935,
+     0.969,
+     1.0
+    ],
+    "both": [
+     0.959,
+     0.95,
+     0.968,
+     1.0
+    ],
+    "by-term": [
+     0.969,
+     0.952,
+     0.986,
+     0.992
+    ]
+   }
+  },
+  "clocks from 1998, 1 and 2 years": {
+   "rows": 5615,
+   "miss": {
+    "everybody": 0.1754,
+    "by-rules": 0.1692,
+    "calendar": 0.153,
+    "both": 0.157,
+    "by-term": 0.1564
+   },
+   "of_everybody": {
+    "everybody": 1.0,
+    "by-rules": 0.965,
+    "calendar": 0.872,
+    "both": 0.895,
+    "by-term": 0.892
+   },
+   "of_by_rules": {
+    "calendar": [
+     0.904,
+     0.881,
+     0.925,
+     1.0
+    ],
+    "both": [
+     0.928,
+     0.916,
+     0.939,
+     1.0
+    ],
+    "by-term": [
+     0.924,
+     0.904,
+     0.943,
+     1.0
+    ]
+   }
+  }
+ },
+ "stands": true,
+ "use": "calendar",
+ "numbers": {
+  "what": "learned from all years to 2015",
+  "stays_after_an_election": {
+   "democracies": 0.465,
+   "others": 0.792
+  },
+  "elections_seen": {
+   "democracies": 480,
+   "others": 301
+  },
+  "yearly_rate_at_other_times": {
+   "democracies": 0.151,
+   "others": 0.085,
+   "democracies without a calendar": 0.482,
+   "others without a calendar": 0.136
+  },
+  "delay_in_years": [
+   0.027,
+   0.136,
+   0.291
+  ],
+  "no_further_term_and_still_there_two_years_on": {
+   "others": [
+    6,
+    19
+   ],
+   "democracies": [
+    4,
+    79
+   ]
+  }
+ },
+ "changes": [
+  {
+   "what": "A fall of the years left by more than one from one 1 January to the next is not believed: last year's figure less one counts.",
+   "why": "In 148 cases the table says 0 in the year of an early election. On 1 January nobody knew of it.",
+   "seen_score": false
+  },
+  {
+   "what": "A year without a noted month of election has it in the month of the last one that chose the chief; without any, in the middle of the year.",
+   "why": "The expected day has to be known at the clock.",
+   "seen_score": false
+  },
+  {
+   "what": "A vote held in the last six months before the clock counts too: who lost it may still be there. The formula of the order forgot it.",
+   "why": "Found on made-up lands, where the calendar lost although the votes decided.",
+   "seen_score": false
+  },
+  {
+   "what": "Every share is (stayed + 1) / (seen + 2).",
+   "why": "As in the other cases; no class is then 0 or 1.",
+   "seen_score": false
+  },
+  {
+   "what": "In 'both' the two chances are first held between 0.01 and 0.99.",
+   "why": "The logarithm of the odds.",
+   "seen_score": false
+  }
+ ]
+}

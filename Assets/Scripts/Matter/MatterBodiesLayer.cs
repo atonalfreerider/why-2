@@ -1138,6 +1138,8 @@ namespace Why.Matter
                 // screen down), and each name keeps to the far side of it
                 bool stopped = SpaceStop.Rank >= 0 && (body.Rank == SpaceStop.Rank || body.Rank == SpaceStop.Rank + 1);
                 int side = body == moon ? 0 : !stopped ? body.Side : ScreenLayout.IsPortrait && body.Rank == SpaceStop.Rank + 1 ? 3 : 0;
+                // (a body close before the eye stands out further toward it than its measure across says: the name keeps clear of its rim)
+                if (stopped) high += (body.Look == Look.Stars ? 0.34f : 0.14f) * half + 6;
                 moved |= Standing.Beside(body.Name, side, way + side switch
                 {
                     1 => new Vector2(half + 12, 0),

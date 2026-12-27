@@ -257,7 +257,7 @@ namespace Why.Matter
                 return face;
             });
             // a few low flames close against it: far out and loose they made a sea mine of it
-            Lift(b, rnd, Some(34), 1.01f, 0.08f, 0.085f, Hot, 1.2f);
+            Lift(b, rnd, Some(34), 1.01f, 0.05f, 0.055f, Hot, 1.2f);
         }
 
         /// <summary>The planets' ways round the Sun and the worlds on them, evenly spaced so that each can be seen; radius 1 is
@@ -676,7 +676,8 @@ namespace Why.Matter
             FacetMesh.Face face = Look(rnd, tone, light);
             face.Order = at.magnitude;
             // a cut stone, a little taller than wide: rays would make a sticker of it
-            b.Stone(at, new Vector3(size, 0, 0), new Vector3(0, size * 1.35f, 0), new Vector3(0, 0, size), face);
+            Quaternion turn = Quaternion.Euler(Next(rnd, -18, 18), Next(rnd, 0, 90), Next(rnd, -18, 18));
+            b.Stone(at, turn * new Vector3(size, 0, 0), turn * new Vector3(0, size * 1.35f, 0), turn * new Vector3(0, 0, size * 0.7f), face);
         }
 
         /// <summary>The coast of a large country that is no country, drawn by hand (x, z, once round): a broad body of land with a long

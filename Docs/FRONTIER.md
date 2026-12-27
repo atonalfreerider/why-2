@@ -443,7 +443,10 @@ rests on this law's piece) and `shown=light-cone` (it is chosen). A law's card o
 `lawscroll=.5` moves it), the column of what rules here with `rulelist=1`, `cause=` opens a turning point of the clock by its id, and `figure=isaac_newton` follows one life (`none` lets go).
 
 The scene "Your life" is photographed only with `look.py shots LIST --scene personal`, and then only with the made-up person: a run that takes pictures never
-opens anybody's own file. Its pictures are `view=ways`, `narrow`, `came` and `before`.
+opens anybody's own file. Its pictures are `view=ways`, `narrow`, `came` and `before`. The ways ahead take `way=product` (one of the ways, by its id),
+`date=4` (the fourth half-year from today, held) and `card=1`; with `worked=0` the scene shows what stands there while nothing has been worked out for a file.
+The narrow places take `year=2` (the third year), `place=0` (its card; `none` closes it), `unfold=1` (all of the card), `throat=0` (close to its gap) and
+`rerun=1` (the first seconds again); how one came here takes `chapter=2`.
 
 ### Data
 

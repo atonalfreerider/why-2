@@ -355,6 +355,8 @@ Judge it by the five questions in `design/why.md`, against the three modes as th
 - When narration may be recorded again (not approved at present), and when films are made again (not now: the word of 27 December 2026).
 - **Chemistry in the book of laws.** A safeguard stopped the helper that wrote the era of chemistry on 27 December 2026. Fifteen laws had been written before the notice came; they lie on the owner's computer, are in no commit and in no picture. Whether they go in, are written anew in another session, or stay out is the owner's to say. Until then nobody works on them.
 - **The terms of the Correlates of War data.** Two clocks (new wars, the strength of the great powers) and nothing else wait for them. The page says that by downloading one agrees: no commercial use, name every data set, hand it to no third party without written leave. Copies lie on the owner's computer only, unread by any result; nothing of them is in the repository. With a yes the two clocks are run and shown; with a no the copies are deleted.
+- **Six portraits that are cut at the head** (Hatshepsut, Confucius, the Buddha, Augustus, Newton, Einstein). A better cut needs their pictures again, 960 pixels wide, free, from Wikimedia Commons; the copies are not on the computer any more. Nothing is downloaded without a yes.
+- **Two series whose pages name no licence**, the yearly counts of wolves on Isle Royale and the weekly cases of measles. They are shown as bare counts with their source named. With a no they leave the old clocks.
 
 ## 8. Where to start
 

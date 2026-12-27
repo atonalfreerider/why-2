@@ -334,7 +334,7 @@
   "held": "yes",
   "moment": "San Francisco. One year of water levels is known.",
   "why": "The beats of its waves come from the sky, not from the harbour.",
-  "more": "A hundred years on it misses by 19 cm, nearly all of it because the sea itself rose. A wave read off the water alone is half a turn wrong after fifty years.",
+  "more": "A hundred years on it misses by 19 cm, by 8 without the rise of the sea itself. A wave read off the water alone is half a turn wrong after fifty years.",
   "laws": {
    "last-pace": {
     "ratio": 21.917,
@@ -430,7 +430,7 @@
   "verdict": "better",
   "turned": "form",
   "held": "half",
-  "moment": "Twelve towns, any day since 1950.",
+  "moment": "Twelve towns, any day from 1990 to 2024.",
   "why": "It joins two true things: the seasons come back, and today's odd warmth lives on for a while.",
   "more": "It helps for about three days, not a week as I had said. From the fifth day on nothing beats the usual for the date.",
   "laws": {
@@ -1222,7 +1222,7 @@
   "held": "half",
   "moment": "January 1978. Three boys of 763 lie in bed.",
   "why": "It is the only law that can turn round: whoever has had it does not get it again.",
-  "more": "The number of boys tells it that the fever must end, not when. On the fourth and fifth day it was wrong; after the top it was right.",
+  "more": "The number of boys tells it that the fever must end, not when. On the fourth and fifth day it was wrong; after the top it was the nearest, though still 1.4 to 2.2 times off.",
   "laws": {
    "doubling": {
     "ratio": 2.351,
@@ -2348,7 +2348,7 @@
   "turned": "chance",
   "held": "yes",
   "moment": "600 BCE to 1500. 168 empires.",
-  "why": "A draw. Age says nothing; about 30 of 100 end in any hundred years.",
+  "why": "A draw. Age says nothing; about 34 of 100 end in any hundred years.",
   "more": "Ends come in bunches. Of the 26 empires of 1200 both laws expected 20 to last a hundred years; 12 did. The Mongols came.",
   "laws": {
    "base-rate": {
@@ -2395,7 +2395,7 @@
   "verdict": "draw",
   "turned": "chance",
   "held": "half",
-  "moment": "1900 to 2012. What will people earn in twenty years?",
+  "moment": "1900 to 2010. What will people earn in twenty years?",
   "why": "Close to a draw. A country's own lead mostly fades, so the pace of all is as good as its own.",
   "more": "Of a lead held for twenty years about a tenth lasted. Catching up was the best law at twenty years, and one wrong clock, 2010, sank it.",
   "laws": {
@@ -2626,7 +2626,7 @@
   "turned": "chance",
   "held": "no",
   "moment": "2000 to 2016. Who will still lead the firm?",
-  "why": "Nobody won. The chance is the same in the first year and in the tenth.",
+  "why": "Nobody won. Up to the tenth year the chance is nearly the same, however long somebody has been there.",
   "more": "Three of four are said to be there after five years, but many ends were never noted. These data are too weak for more.",
   "laws": {
    "base-rate": {
@@ -2684,7 +2684,7 @@
   "verdict": "draw",
   "turned": "chance",
   "held": "half",
-  "moment": "2010 to 2022. 5,900 American firms.",
+  "moment": "2012 to 2020. 724 American firms.",
   "why": "A firm's own last growth says little; all firms together say a bit more.",
   "more": "The fastest fifth grew by 37 in 100 in one year, by 18 the next, by 9 the year after. The middle firm grows by 5.",
   "laws": {
@@ -2770,7 +2770,7 @@
   "verdict": "draw",
   "turned": "drift",
   "held": "no",
-  "moment": "2010 to 2022. What does a firm keep of a dollar?",
+  "moment": "2012 to 2020. What does a firm keep of a dollar?",
   "why": "Every firm keeps to a level of its own.",
   "more": "The best fifth kept 26 cents, and 21 five years later. I had thought that rivals would take it back to the usual. They hardly did.",
   "laws": {
@@ -2856,8 +2856,8 @@
   "verdict": "draw",
   "turned": "form",
   "held": "half",
-  "moment": "Radio, fridge, telephone, internet: 45 things come into American homes.",
-  "why": "Close to a draw. 'In the end every home has it' is right far ahead, wrong near by.",
+  "moment": "Radio, fridge, telephone, internet: 45 new things spread through America.",
+  "why": "Close to a draw. 'In the end all have it' is right far ahead, wrong near by.",
   "more": "A ceiling read off the beginning of a curve comes out too low. A ceiling of 100 comes out too high for one in three things.",
   "laws": {
    "last-pace": {
@@ -2958,7 +2958,7 @@
   "verdict": "better",
   "turned": "form",
   "held": "no",
-  "moment": "Solar panels, chips, beer: what is made more often gets cheaper.",
+  "moment": "Solar panels, wind power, hard disks: what is made more often gets cheaper.",
   "why": "Prices keep better time with how much was made than with the calendar.",
   "more": "Solar grew faster after 2000, and only the law that counts what is made could know it. Without solar it is a draw.",
   "laws": {
@@ -3141,7 +3141,7 @@
   "held": "half",
   "moment": "2023 to 2026. How long a task can a machine do alone?",
   "why": "The pace itself quickened, so the newest number with the newest pace came closest.",
-  "more": "Every steady doubling was too slow at first, then once too fast. Only eleven truths: this decides nothing yet.",
+  "more": "The steady doublings were too slow at first and mostly too slow again in 2024. Only eleven truths: this decides nothing yet.",
   "laws": {
    "doubling": {
     "ratio": 1.846,
@@ -3243,7 +3243,7 @@
   "verdict": "worse",
   "turned": "chance",
   "held": "half",
-  "moment": "1970 to 2015. What will copper, wheat and oil cost?",
+  "moment": "1980 to 2020. What will copper, wheat and oil cost?",
   "why": "What everybody can know is in the price already.",
   "more": "The usual level itself moves: the middle price fell by 34 in 100 in the ten years after 1980 and rose by 82 after 2000. Who bet on 'back to normal' lost.",
   "laws": {
@@ -3335,9 +3335,9 @@
   "verdict": "draw",
   "turned": "known",
   "held": "yes",
-  "moment": "1950 to 2020. The governing parties stand again.",
+  "moment": "1950 to 2023. The governing parties stand again.",
   "why": "Whoever governs loses a little, nearly everywhere.",
-  "more": "71 of 100 lost votes, 4.5 points on average. The rule says 2.25, which is too little by now.",
+  "more": "71 of 100 lost votes, 4.4 points on average. The rule says 2.25, which is too little by now.",
   "laws": {
    "cost-of-ruling": {
     "ratio": 0.914,

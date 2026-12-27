@@ -21,13 +21,14 @@ namespace Why.Frontier
         static bool Few => SystemInfo.deviceType == DeviceType.Handheld;
 
         const int MostBlades = 2048, MostTwigs = 1024, Fine = 24, PlantRows = 7, BladeRows = 6, TwigRows = 3, FallRows = 5, Glows = LawPlay.MostFalls;
-        static int Soil => Few ? 2100 : 6400;
-        static int Feet => Few ? 450 : 1300;
+        /// <summary>How many columns of facets the ground is cut into.</summary>
+        const int Columns = 60;
+
         static int Drops => Few ? 1100 : 3300;
 
         static readonly int PlantId = Shader.PropertyToID("_ClPlant"), BladeId = Shader.PropertyToID("_ClBlade"), TwigId = Shader.PropertyToID("_ClTwig"), FallId = Shader.PropertyToID("_ClFall"),
             TimeId = Shader.PropertyToID("_ClTime"), LampId = Shader.PropertyToID("_ClLamp"), EarthId = Shader.PropertyToID("_ClEarth"), HeaveId = Shader.PropertyToID("_ClHeave"),
-            MoreId = Shader.PropertyToID("_ClMore"), RiftId = Shader.PropertyToID("_ClRift"), GrainId = Shader.PropertyToID("_ClGrain"), FeetId = Shader.PropertyToID("_ClFeet"),
+            MoreId = Shader.PropertyToID("_ClMore"), RiftId = Shader.PropertyToID("_ClRift"), GrainId = Shader.PropertyToID("_ClGrain"),
             MovesId = Shader.PropertyToID("_ClMoves"), ShowId = Shader.PropertyToID("_ChShow");
 
         /// <summary>The play that is on the stage, or null; and how much of it is there, 0 to 1.</summary>
@@ -86,10 +87,11 @@ namespace Why.Frontier
             twig.EnableKeyword("CL_TWIG");
             shown = new[]
             {
+                On("Ground", Ground(), new Material(Shader.Find("Why/ChLawGround")) { name = "Law ground" }),
                 On("Stems", Stems(), stem), On("Twigs", Tubes(MostTwigs, i => 8, i => 4), twig),
                 On("Blades", Leaves(), new Material(Shader.Find("Why/ChLawBlade")) { name = "Law blades" }), On("Grains", Grains(), new Material(Shader.Find("Why/ChLawGrain")) { name = "Law grains" })
             };
-            Shader.SetGlobalVector(GrainId, new Vector4(Soil, Drops, LawPlay.MostGlows, Glows));
+            Shader.SetGlobalVector(GrainId, new Vector4(0, Drops, LawPlay.MostGlows, Glows));
             stage.gameObject.SetActive(false);
             // before the first play nothing has said how the light goes out
             Shader.SetGlobalVector(MovesId, new Vector4(0, 0.75f, 0, 0));
@@ -137,7 +139,41 @@ namespace Why.Frontier
 
         // ---- meshes: a vertex says only which stem, twig, blade or grain it belongs to and where on it it lies
 
-        static Mesh Stems() => Tubes(LawPlay.MostPlants, i => i < Fine ? 26 : 7, i => i < Fine ? 26 : 6);
+        static Mesh Stems() => Tubes(LawPlay.MostPlants, i => i < Fine ? 14 : 5, i => i < Fine ? 8 : 6);
+
+        /// <summary>
+        /// The ground, cut into flat facets as that under the tree is: a row of green on top toward the back and, cut open toward the
+        /// viewer, a lip of life over two layers of matter. Each corner says where it lies along the ground (-1 to 1), which row it is of
+        /// and which facet: Why/ChLawGround does the rest.
+        /// </summary>
+        static Mesh Ground()
+        {
+            List<Vector3> at = new List<Vector3>();
+            List<int> index = new List<int>();
+            const int rows = 5;
+            int facet = 0;
+            for (int row = 0; row < rows; row++)
+            {
+                for (int k = 0; k < Columns; k++)
+                {
+                    // corners of neighbours lie a little to one side or the other, so that the facets are not a row of like teeth
+                    float Along(int c, int r) => c <= 0 ? -1 : c >= Columns ? 1 : -1 + 2 * (c + 0.7f * (Mathf.Repeat(c * 0.618f + r * 0.414f, 1) - 0.5f)) / Columns;
+                    Vector2[] corner = { new Vector2(Along(k, row), row), new Vector2(Along(k + 1, row), row), new Vector2(Along(k, row + 1), row + 1), new Vector2(Along(k + 1, row + 1), row + 1) };
+                    foreach (int[] three in (k + row) % 2 == 0 ? new[] { new[] { 0, 1, 2 }, new[] { 2, 1, 3 } } : new[] { new[] { 0, 1, 3 }, new[] { 0, 3, 2 } })
+                    {
+                        foreach (int c in three)
+                        {
+                            index.Add(at.Count);
+                            at.Add(new Vector3(corner[c].x, corner[c].y, facet + 0.001f * row));
+                        }
+
+                        facet++;
+                    }
+                }
+            }
+
+            return Made("Law ground", at, index);
+        }
 
         static Mesh Tubes(int many, Func<int, int> along, Func<int, int> round)
         {
@@ -202,7 +238,7 @@ namespace Why.Frontier
 
         static Mesh Grains()
         {
-            int many = Feet + Soil + Drops + LawPlay.MostGlows;
+            int many = Drops + LawPlay.MostGlows;
             List<Vector3> at = new List<Vector3>(many * 4);
             List<int> index = new List<int>(many * 6);
             for (int i = 0; i < many; i++)
@@ -657,7 +693,6 @@ namespace Why.Frontier
             Shader.SetGlobalVector(HeaveId, play.Heave);
             Shader.SetGlobalVector(MoreId, play.More);
             Shader.SetGlobalVector(RiftId, play.Rift);
-            Shader.SetGlobalVector(FeetId, new Vector4(play.PlantCount <= Fine ? play.PlantCount : 1, Feet, 0, 0));
             Shader.SetGlobalVector(MovesId, new Vector4(-play.Sunk, play.Dusk, 0, 0));
         }
     }

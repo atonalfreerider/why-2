@@ -61,10 +61,13 @@ Shader "Why/ChLawBlade"
                 float s = d.y > 1.5 ? 0 : saturate((t - d.y) / max(d.z - d.y, 1e-3));
                 // a leaf of a heap lies on the others until it goes
                 // a panel of a moat's ring stands where it is put, as a scale does
-                bool panel = shape == 5, scale = shape == 1 || panel, thorn = shape == 2, coin = shape == 3, rests = shape == 4, flies = e.w > -0.5;
+                bool panel = shape == 5, scale = shape == 1 || panel, thorn = shape == 2, coin = shape == 3, rests = shape == 4, plate = shape == 6, flies = e.w > -0.5;
                 if (rests) shape = 0;
                 float3 at = coin ? a.xyz : Home(p, a.xyz, scale), to = at, ahead = 0;
-                float light = p.light, dry = p.dry, size = f.x * (scale ? 1 : p.leaf);
+                // a plate of a crown is as large as its share of the bowl, so that the plates lie edge to edge however broad the crown is
+                float light = p.light, dry = p.dry, size = f.x * (scale ? 1 : plate ? p.wide : p.leaf);
+                // where on its bowl it lies: there it is turned as the bowl is
+                float2 bowl = a.xz * float2(1, 0.944444);
                 there *= s > 0 ? 1 : p.there * step(1e-4, scale ? 1 : p.wide);
                 if (s > 0)
                 {
@@ -75,7 +78,8 @@ Shader "Why/ChLawBlade"
                         to = Home(q, e.xyz, thorn);
                         light = lerp(light, q.light, s);
                         dry = lerp(dry, q.dry, s);
-                        size = lerp(size, f.x * q.leaf, s);
+                        size = lerp(size, f.x * (plate ? q.wide : q.leaf), s);
+                        bowl = lerp(bowl, e.xz * float2(1, 0.944444), s);
                     }
                     else
                     {
@@ -121,6 +125,15 @@ Shader "Why/ChLawBlade"
                     across = normalize(cross(look, along));
                     look = cross(along, across);
                 }
+                else if (plate)
+                {
+                    // flat in its bowl, its point to the back or to the front, as the plates of the tree lie (Why/ChLeaf)
+                    // a crown much broader than high lies in a shallower bowl (Flattest in LawPlay.cs)
+                    float2 rise = float2(2 * CL_HOLLOW * bowl.x, (CL_TIP + 2 * CL_HOLLOW * bowl.y) / CL_DEEP) * saturate(2.4 * p.high / max(p.wide, 1e-4));
+                    look = normalize(float3(-rise.x, 1, -rise.y));
+                    along = high * normalize(float3(0, rise.y, 1));
+                    across = normalize(cross(look, along));
+                }
                 else ChBlade(way, eye, luck, turn, along, across, look);
                 if (thorn)
                 {
@@ -157,7 +170,7 @@ Shader "Why/ChLawBlade"
 
                 light *= coin ? 1 : ClDusk(at.y);
                 float half_ = 0.5 * size, u = v.pos.y, w = v.pos.z, px;
-                if (!thorn && !coin && !rests && s <= 0) at += (along * turn + across * ChSway(luck.z, floor(3 + 4 * luck.x)) * wind) * size * (scale ? 0 : 0.09);
+                if (!thorn && !coin && !rests && s <= 0) at += (along * turn + across * ChSway(luck.z, floor(3 + 4 * luck.x)) * wind) * size * (scale || plate ? 0 : 0.09);
                 float broad = scale ? f.z : thorn ? 0.155 : coin ? 1 : 0.866;
                 float3 q = at + along * (u * half_) + across * (w * broad * (scale ? size * 0.5 : half_));
                 // a plate is flat; a scale is bent round
@@ -169,6 +182,8 @@ Shader "Why/ChLawBlade"
                 // the light
                 float own = frac(c.w * 13.7), day;
                 if (panel) day = 0.40 + 0.30 * abs(dot(look, CH_LAMP));
+                // one tone for each plate, by how it faces the lamp and a chance of its own
+                else if (plate && s <= 0) day = 0.16 + 0.55 * pow(saturate(dot(normalize(look + 0.45 * (luck - 0.5)), CH_LAMP)), 2);
                 else if (scale) day = 0.10 + 1.15 * pow(max(0, dot(look, CH_LAMP)), 1.4) + 0.42 * pow(max(0, 1 - abs(dot(look, eye))), 3);
                 else day = ChLight(way, lerp(b.w, 0.9, p.open), lerp(high, 0.3, p.open));
                 float falls = abs(dot(look, CH_LAMP));
@@ -202,7 +217,16 @@ Shader "Why/ChLawBlade"
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
                 float u = i.at.x, v = i.at.y, px = i.at.w, d, tone, shape = i.shine.z;
                 float2 mirror = float2(v > 0 ? 1 : -1, abs(v));
-                if (shape < 0.5)
+                if (shape > 5.5)
+                {
+                    // a plate: flat, one tone, a fine light on its sides
+                    float x = 0.866 * v;
+                    d = 0.5 - max(-u, 0.5 * u + 0.866 * abs(x));
+                    tone = 0.86 + 0.42 * exp(-max(0, d) / max(fwidth(d), 1e-4) * 0.9) * smoothstep(3.0, 8.0, px);
+                    float across = (0.75 * u + 1.7 * x - i.shine.y) * 3.0;
+                    tone = lerp(tone, tone * (0.72 + 0.62 * exp(-across * across)), i.shine.x);
+                }
+                else if (shape < 0.5)
                 {
                     // a triangle in one tone, its point the way it points, with a fine light on its sides
                     float x = 0.866 * v;

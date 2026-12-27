@@ -11,7 +11,8 @@ namespace Why.Frontier
     /// </summary>
     sealed class LearnPlay : LawPlay
     {
-        const int Each = 5;
+        /// <summary>So many plates make one bunch: six of them a small flat six-sided piece.</summary>
+        const int Each = 6;
         const float From = 0.07f, To = 0.83f, Out = 0.045f;
         const int Tree = 0, Shoot = 1, Gold = 2;
 
@@ -118,36 +119,29 @@ namespace Why.Frontier
                 Twigs.Add(new LawTwig { Plant = Tree, Start = place[from[k]], End = place[k], Thick = thick, Thin = 0.62f * thick, On = LawTwig.Own, Grows = born[k] });
             }
 
-            Vector3[] leaves = new Vector3[Each * bunches], way = new Vector3[Each * bunches];
+            // each bunch a small flat piece of six plates, tipped as the bowls of the other crowns are
+            float side = 0.62f * leaf;
+            Vector3[] leaves = new Vector3[Each * bunches];
             for (int k = 0; k < bunches; k++)
             {
-                float turn = Rand(0, 6.28f);
-                // away from the first bunch, and up into the light
-                Vector3 up = (Vector3.Scale(place[k] - first, scale) + new Vector3(0, 0.45f * crown.y, 0)).normalized;
                 for (int j = 0; j < Each; j++)
                 {
-                    float a = turn + 6.2832f * (j + Rand(-0.2f, 0.2f)) / Each, wide = j == 0 ? 0.15f : 0.80f;
-                    Vector3 side = Vector3.Cross(up, Mathf.Abs(up.y) < 0.9f ? Vector3.up : Vector3.right).normalized, back = Vector3.Cross(up, side);
-                    Vector3 d = (up * Rand(0.55f, 0.85f) + (side * Mathf.Cos(a) + back * Mathf.Sin(a)) * wide).normalized;
-                    way[Each * k + j] = d;
-                    leaves[Each * k + j] = place[k] + new Vector3(d.x / scale.x, d.y / scale.y, d.z / scale.z) * (leaf * Rand(0.62f, 0.92f));
+                    float a = 1.0471976f * j + 0.5235988f;
+                    Vector3 off = Dish(side / 1.7320508f * new Vector2(Mathf.Cos(a), Mathf.Sin(a)), 1);
+                    leaves[Each * k + j] = place[k] + new Vector3(off.x / scale.x, off.y / scale.y, off.z / scale.z);
                 }
             }
 
-            float[] sun = Sun(leaves, scale, leaf);
             int[] low = Order(leaves.Length, i => leaves[i].y + 0.12f * Rand());
             LawInk[] ink = new LawInk[leaves.Length];
             for (int r = 0; r < low.Length; r++) ink[low[r]] = TierOf(works, (r + 0.5f) / low.Length);
             for (int i = 0; i < leaves.Length; i++)
             {
                 int k = i / Each;
-                Twigs.Add(new LawTwig { Plant = Tree, Start = place[k], End = leaves[i], Thick = 0.075f, Thin = 0.025f, On = LawTwig.Own, Grows = k == 0 ? -1 : born[k] + 0.020f });
-                Blades.Add(new LawBlade
-                {
-                    // the inner ones were once the outermost: they are not left in the dark
-                    Plant = Tree, At = leaves[i], Way = way[i], Sun = Mathf.Max(sun[i], 0.42f), High = leaves[i].y, Chance = Rand(), Is = ink[i], Turns = ink[i], When = 9, Opens = k == 0 ? -1 : born[k] + 0.030f + 0.012f * Rand(),
-                    Loose = 2, Lands = 3, Into = -1, Long = leaf * Rand(0.88f, 1.12f)
-                });
+                LawBlade b = Plate(Tree, Vector2.zero, i % Each % 2 == 1, side / crown.x, 1, ink[i], Rand());
+                b.At = leaves[i];
+                b.Opens = k == 0 ? -1 : born[k] + 0.030f + 0.012f * Rand();
+                Blades.Add(b);
             }
         }
 

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Why.Frontier
@@ -54,24 +55,10 @@ namespace Why.Frontier
             PlantCount = 5;
             Say();
             int lost = Mathf.RoundToInt((1 - lead[Years][1]) * gold), of = 0;
-            Crown(0, Leaves, gold, leaf, works, (k, b) =>
-            {
-                if (b.Is != LawInk.Gold || of >= lost) return b;
-                int to = 1 + (b.At.x < 0 ? of % 2 == 0 ? 0 : 1 : of % 2 == 0 ? 3 : 2);
-                b.Loose = When(Mathf.Min(Years, Reaches(lead, 1 - (of++ + 0.5f) / gold)));
-                b.Lands = b.Loose + Rand(0.10f, 0.14f);
-                b.Into = to;
-                b.Turns = TierOf(Works(Facts.Of(Ids[to - 1])), Rand());
-                b.When = Mathf.Lerp(b.Loose, b.Lands, 0.88f);
-                Vector3 d = Ball().normalized;
-                d.y = Mathf.Abs(d.y);
-                b.To = d * Mathf.Pow(Rand(), 0.4f) * 1.05f;
-                b.Arc = Rand(0.05f, 0.16f);
-                return b;
-            });
-            MoatRound(0, kinds, rows, MoatNeck + 0.10f * crown.y, 1.08f * crown.x, 0.034f);
-            low[0] = high[0] = new Vector3(0, rim - MoatNeck, 0);
-            small = Size(30, leaf * 0.86f);
+            // the rivals first: what goes over to one of them takes a place at the rim of its crown, which is laid out for that
+            int arrive = (lost + 3) / 4, each = 20 + arrive;
+            small = Size(each, leaf * 0.86f);
+            List<(Vector3 at, float up)>[] places = new List<(Vector3, float)>[5];
             for (int j = 1; j <= 4; j++)
             {
                 theirs[j - 1] = Works(Facts.Of(Ids[j - 1]));
@@ -79,12 +66,46 @@ namespace Why.Frontier
                 foot[j] = new Vector3(aside[j - 1], 0, j == 2 || j == 3 ? -0.14f : 0.16f);
                 low[j] = foot[j] + new Vector3(-s * 0.02f, 0.26f + 0.05f * (j % 3), 0);
                 high[j] = new Vector3(aside[j - 1] - s * (Tall ? 0.10f : 0.20f), rim * up[j - 1], foot[j].z * 0.7f);
-                Crown(j, 20, 0, leaf * 0.86f, theirs[j - 1], (k, b) =>
+                List<(Vector3, float)> free = places[j] = new List<(Vector3, float)>();
+                Crown(j, each, 0, leaf * 0.86f, theirs[j - 1], (k, b) =>
                 {
-                    b.Opens = k < 6 ? -1 : Mathf.Lerp(0.12f, 0.80f, (k - 6) / 14f);
+                    // the places at the rim stay open for what comes over
+                    if (k < arrive)
+                    {
+                        free.Add((b.At, b.High));
+                        b.Opens = 9;
+                        return b;
+                    }
+
+                    b.Opens = k < each - 6 ? Mathf.Lerp(0.12f, 0.80f, (each - 6 - k) / 14f) : -1;
                     return b;
                 });
             }
+
+            Crown(0, Leaves, gold, leaf, works, (k, b) =>
+            {
+                if (b.Is != LawInk.Gold || of >= lost) return b;
+                int to = 1 + (b.At.x < 0 ? of % 2 == 0 ? 0 : 1 : of % 2 == 0 ? 3 : 2);
+                b.Loose = When(Mathf.Min(Years, Reaches(lead, 1 - (of++ + 0.5f) / gold)));
+                b.Lands = b.Loose + Rand(0.10f, 0.14f);
+                List<(Vector3 at, float up)> free = places[to];
+                if (free.Count > 0)
+                {
+                    // the innermost open place that is turned as this plate is
+                    int at = free.FindLastIndex(p => p.up == b.High);
+                    if (at < 0) at = free.Count - 1;
+                    b.Into = to;
+                    b.To = free[at].at;
+                    free.RemoveAt(at);
+                }
+
+                b.Turns = TierOf(Works(Facts.Of(Ids[to - 1])), Rand());
+                b.When = Mathf.Lerp(b.Loose, b.Lands, 0.88f);
+                b.Arc = Rand(0.05f, 0.16f);
+                return b;
+            });
+            MoatRound(0, kinds, rows, MoatNeck + 0.10f * crown.y, 1.08f * crown.x, 0.034f);
+            low[0] = high[0] = new Vector3(0, rim - MoatNeck, 0);
         }
 
         public override void At(float t)
@@ -113,9 +134,8 @@ namespace Why.Frontier
                 q.Wide = small.x * size;
                 q.High = small.y * size;
                 q.Lift = q.High * 0.62f;
-                // on a phone the cup leaves no room over the crowns: there each name stands at the foot; else those next to it stand a little off
-                Vector3 off = Tall ? new Vector3(0, -0.10f, 0) : new Vector3(j == 2 ? -0.09f : j == 3 ? 0.09f : 0, q.Lift + q.High + (j == 2 || j == 3 ? 0.13f : 0.09f), 0);
-                Words[3 + j] = new LawWord { Text = names[j - 1], At = (Tall ? new Vector3(foot[j].x, 0, -0.20f) : q.Top) + off, Shown = Step(0.02f, 0.10f, t) };
+                // round the crowns lie the rings, and there a name would lie on them: each stands at its foot
+                Words[3 + j] = new LawWord { Text = names[j - 1], At = new Vector3(foot[j].x, -0.10f, -0.20f), Shown = Step(0.02f, 0.10f, t) };
             }
 
             Lamp = new Vector4(0, middle, -0.15f, 1.35f * stays);

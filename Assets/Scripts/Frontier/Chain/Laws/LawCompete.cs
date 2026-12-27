@@ -63,7 +63,7 @@ namespace Why.Frontier
                 top[k] = foot[k] + new Vector3(Rand(-0.05f, 0.05f), (rim - lower) * Rand(0.86f, 1.06f), 0);
                 LawInk ink = k == 2 ? LawInk.Mind : k == 5 ? LawInk.Matter : LawInk.Life;
                 // hardly more than the bare wood: what is left to live on
-                Vector3[] ends = Bare(k, 5);
+                Vector3[] ends = Bare(k, 3);
                 for (int j = 0; j < 2; j++)
                 {
                     Vector3 at = ends[1 + 6 * j], way = new Vector3(at.x, 0.45f, at.z - 0.3f).normalized;

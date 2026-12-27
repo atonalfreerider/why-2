@@ -146,7 +146,7 @@ namespace Why.Matter
         readonly Vector2[] rim = new Vector2[OutlinePoints];
         Vector2[] left, right;
         Camera cam;
-        float depthFrom, depthTo, px, there;
+        float depthFrom, depthTo, px, mark, there;
 
         // what no "ten times" may lie on: bodies (as the ellipses they look like) and words
         readonly List<(Vector2 middle, Vector2 half)> discs = new List<(Vector2, Vector2)>(Most + 8);
@@ -333,7 +333,10 @@ namespace Why.Matter
         {
             if (under == null) return;
             cam = rig.Cam;
-            px = Mathf.Max(1f, Mathf.Min(cam.pixelWidth, cam.pixelHeight) / 1080f);
+            float small1 = Mathf.Min(cam.pixelWidth, cam.pixelHeight) / 1080f;
+            px = Mathf.Max(1f, small1);
+            // the marks on a wedge (its spot, its ribs) shrink with a small screen as the bodies do, and grow at a stop
+            mark = Mathf.Max(0.6f, small1) * (1 + 0.7f * SpaceStop.Shown);
             under.Count = over.Count = 0;
             int drawn = 0;
             Seen = 0;
@@ -346,8 +349,8 @@ namespace Why.Matter
                 wedge.Alpha = Mathf.MoveTowards(wedge.Alpha, both ? 1 : 0, GraphTime.Delta * FadeSpeed);
                 wedge.There = small != null && large != null ? wedge.Alpha * Mathf.Min(small.Alpha, large.Alpha) : 0;
                 // at a stop the other wedges go dim with their blades
-                there = wedge.There * Mathf.Lerp(1, Mathf.Lerp(0.22f, 1, SpaceStop.WedgeLight(rank)), SpaceStop.Shown);
-                wedge.Laid = there > 0.01f && drawn < Most && Lay(wedge, large, small);
+                there = wedge.There * Mathf.Lerp(1, Mathf.Lerp(0.002f, 1, SpaceStop.WedgeLight(rank)), SpaceStop.Shown);
+                wedge.Laid = wedge.There > 0.01f && drawn < Most && Lay(wedge, large, small);
                 if (!wedge.Laid) continue;
                 drawn++;
                 Seen = Mathf.Max(Seen, there);
@@ -549,28 +552,27 @@ namespace Why.Matter
                 across /= width;
                 Vector2 along = 0.5f * (At(left, s + 0.02f) + At(right, s + 0.02f) - At(left, s - 0.02f) - At(right, s - 0.02f));
                 along = along.sqrMagnitude > 0 ? along.normalized : new Vector2(-across.y, across.x);
-                // a plank with pointed ends that stand out past the edges, bent a little to the picture it leads to
-                float thick = Mathf.Min((3f + 1.8f * k) * px, 0.2f * width), over2 = (7 + 2 * k) * px;
-                Vector2 p = l - across * over2, q = r + across * over2, m = 0.5f * (l + r) + along * thick, n = 0.5f * (l + r) - along * thick;
+                // a bar of a ruler, straight across, with a short tick at either end just past the edges: thin, so that nobody takes it
+                // for a blade
+                float thick = Mathf.Min((1.5f + 0.5f * k) * mark, 0.1f * width), past = (3 + k) * mark, tick = (4 + 1.5f * k) * mark;
+                Vector2 p = l - across * past, q = r + across * past, up = new Vector2(-across.y, across.x);
                 int corner = 4 * wedge.Planks++;
                 wedge.Plank[corner] = p;
-                wedge.Plank[corner + 1] = m;
+                wedge.Plank[corner + 1] = 0.5f * (l + r) + up * thick;
                 wedge.Plank[corner + 2] = q;
-                wedge.Plank[corner + 3] = n;
-                Color tone = Color.Lerp(Red, Hot, 0.5f);
-                Face(this.over, p, m, n, s, s, s, tone, 0.95f, 1, Rib, k, ribs);
-                Face(this.over, m, q, n, s, s, s, tone, 0.6f, 1, Rib, k, ribs);
-                Stroke(p, m, s, s, 0.9f * px, Hot, 1.1f, k + 1, ribs);
-                Stroke(m, q, s, s, 0.9f * px, Hot, 1.1f, k + 1, ribs);
-                Stroke(p, n, s, s, 0.7f * px, Red, 0.8f, k + 1, ribs);
-                Stroke(n, q, s, s, 0.7f * px, Red, 0.8f, k + 1, ribs);
+                wedge.Plank[corner + 3] = 0.5f * (l + r) - up * thick;
+                Color tone = Color.Lerp(Hot, White, 0.35f);
+                Face(this.over, p + up * thick, q + up * thick, q - up * thick, s, s, s, tone, 0.85f, 1, Rib, k, ribs);
+                Face(this.over, p + up * thick, q - up * thick, p - up * thick, s, s, s, tone, 0.65f, 1, Rib, k, ribs);
+                foreach (Vector2 end in new[] { p, q })
+                    Stroke(end - up * tick, end + up * tick, s, s, 0.9f * px, Hot, 1.1f, k + 1, ribs);
             }
         }
 
         /// <summary>The small spot: a cut diamond in a narrow dark frame, on the larger body.</summary>
         void Diamond(Vector2 at)
         {
-            float w = 6.5f * px, h = 8.5f * px;
+            float w = 4.2f * mark, h = 5.4f * mark;
             Vector2 up = new Vector2(0, h), side = new Vector2(w, 0);
             void Cut(float grow, Color tone, float kind, float lit)
             {
@@ -581,9 +583,9 @@ namespace Why.Matter
                 Face(over, at, s, e, 0, 0, 0, tone, lit * 0.45f, 1, kind);
             }
 
-            Cut(1.75f, Red, Dark, 0);
-            Cut(1, White, Gem, 1);
-            Vector2 top = at + up * 1.75f, bottom = at - up * 1.75f, east = at + side * 1.75f, west = at - side * 1.75f;
+            Cut(1.6f, Red, Dark, 0);
+            Cut(1, Color.Lerp(Hot, White, 0.7f), Gem, 0.9f);
+            Vector2 top = at + up * 1.6f, bottom = at - up * 1.6f, east = at + side * 1.6f, west = at - side * 1.6f;
             Stroke(top, east, 0, 0, 0.8f * px, Hot, 1.4f);
             Stroke(east, bottom, 0, 0, 0.8f * px, Hot, 1.4f);
             Stroke(bottom, west, 0, 0, 0.8f * px, Hot, 1.4f);

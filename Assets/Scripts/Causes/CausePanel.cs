@@ -575,7 +575,8 @@ namespace Why.Causes
         void Caption(float dt, bool here)
         {
             TurningPoint touched = layer.Hovered, p = touched ?? layer.LightOn;
-            bool show = here && !Open && p != null && GraphWarp.Current.Unroll < 0.02f && !root.Rig.Flying && (touched != null || layer.LightAway < 0.86f);
+            // (in "Everything" "The present" says it already, and a stop among the sizes is about size alone)
+            bool show = here && !Open && p != null && (touched != null || !Why.Matter.SpaceStop.Here) && !(FirstGlance.Held && p == layer.Web.Now && touched == null) && GraphWarp.Current.Unroll < 0.02f && !root.Rig.Flying && (touched != null || layer.LightAway < 0.86f);
             if (show && (p != captionOf || captionDated != (touched != null)))
             {
                 captionOf = p;
@@ -600,7 +601,16 @@ namespace Why.Causes
             FirstGlance.Note = default;
             if (captionFade.Alpha <= 0 || captionOf == null) return;
             caption.anchorMin = caption.anchorMax = Vector2.zero;
-            if (OnClock(captionOf) && face)
+            if (FirstGlance.Held && !asked)
+            {
+                // on the first picture the note stands right at the point of the line it speaks of, on the inside: in the middle of
+                // the clock it read as if it had happened at the Big Bang
+                Vector2 toward = OnClock(captionOf) ? layer.InsideOnScreen(captionOf) : Vector2.left;
+                float most = Mathf.Max(Mathf.Abs(toward.x), Mathf.Abs(toward.y), 1e-3f);
+                caption.pivot = new Vector2(0.5f - 0.5f * toward.x / most, 0.5f - 0.5f * toward.y / most);
+                caption.anchoredPosition = layer.ScreenOf(captionOf) / UiFactory.CanvasScale + toward * 14f;
+            }
+            else if (OnClock(captionOf) && face)
             {
                 caption.pivot = new Vector2(0.5f, 0.5f);
                 caption.anchoredPosition = middle;
@@ -625,11 +635,7 @@ namespace Why.Causes
         }
 
         /// <summary>Where the passing note may stand beside its own place, in its own heights and widths.</summary>
-        static readonly Vector2[] NoteShifts =
-        {
-            Vector2.zero, new Vector2(0, -1.2f), new Vector2(0, 1.2f), new Vector2(-1.1f, 0), new Vector2(1.1f, 0), new Vector2(0, -2.4f),
-            new Vector2(0, 2.4f), new Vector2(-1.1f, -1.2f), new Vector2(1.1f, -1.2f)
-        };
+        static readonly Vector2[] NoteShifts = { Vector2.zero, new Vector2(0, -0.9f), new Vector2(0, 0.9f) };
 
         int noteShift;
         readonly List<(LabelSpec spec, Rect letters, float em)> standing = new List<(LabelSpec, Rect, float)>(64);

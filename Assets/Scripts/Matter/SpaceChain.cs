@@ -211,7 +211,7 @@ namespace Why.Matter
                     {
                         float room = other.Radius + r + 24 * px, apart = (at - (Vector2)other.Here.Screen).magnitude;
                         if (apart < room) cost += 30 + 60 * (1 - apart / room);
-                        if (other.Before != null && FromSegment(at, other.Before.Here.Screen, other.Here.Screen) < r + 14 * px) cost += 16;
+                        if (other.Before != null && FromSegment(at, other.Before.Here.Screen, other.Here.Screen) < r + 30 * px) cost += 40;
                     }
 
                     foreach ((Vector2 there, float radius) in beside)

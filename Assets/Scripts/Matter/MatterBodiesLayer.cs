@@ -67,45 +67,43 @@ namespace Why.Matter
         // lie between two blades and stand there, beside that way
         static readonly Spot[] Spots =
         {
-            new Spot("overview", Look.Sky, 34, 40),
-            new Spot("overview", Look.Web, 42, 40, 14),
-            new Spot("overview", Look.Galaxy, 42, 32, 20),
-            new Spot("overview", Look.Stars, 32, 28),
-            new Spot("overview", Look.Nebula, 30, 32, -6),
-            new Spot("overview", Look.Planets, 26, 33),
-            new Spot("overview", Look.Rocky, 30, 33),
-            new Spot("overview", Look.Sun, 28, 20),
-            new Spot("overview", Look.Earth, 22, 22, 16),
-            new Spot("overview", Look.Country, 28, 46),
-            new Spot("overview", Look.Village, 26, 38),
+            new Spot("overview", Look.Sky, 31, 40),
+            new Spot("overview", Look.Web, 34, 40, 14),
+            new Spot("overview", Look.Galaxy, 35, 32, 20),
+            new Spot("overview", Look.Stars, 27, 28),
+            new Spot("overview", Look.Nebula, 27, 32, -6),
+            new Spot("overview", Look.Planets, 20, 33),
+            new Spot("overview", Look.Rocky, 27, 33),
+            new Spot("overview", Look.Sun, 25, 20),
+            new Spot("overview", Look.Earth, 20, 22, 16),
+            new Spot("overview", Look.Country, 25, 46),
+            new Spot("overview", Look.Village, 25, 38),
             new Spot("overview", Look.You, 27, 10),
-            new Spot("overview", Look.Moon, 6, 14),
+            new Spot("overview", Look.Moon, 5, 14),
 
-            new Spot("cosmos", Look.Sky, 80, 42),
-            new Spot("cosmos", Look.Web, 82, 40, -6),
-            new Spot("cosmos", Look.Galaxy, 84, 32, 12),
-            new Spot("cosmos", Look.Stars, 66, 28),
-            new Spot("cosmos", Look.Nebula, 66, 32, -6),
-            new Spot("cosmos", Look.Planets, 40, 33),
-            new Spot("cosmos", Look.Rocky, 56, 33),
-            new Spot("cosmos", Look.Sun, 40, 20),
-            new Spot("cosmos", Look.YoungEarth, 32, 22, 16),
+            new Spot("cosmos", Look.Sky, 68, 42),
+            new Spot("cosmos", Look.Web, 68, 40, -6),
+            new Spot("cosmos", Look.Galaxy, 70, 32, 12),
+            new Spot("cosmos", Look.Stars, 54, 28),
+            new Spot("cosmos", Look.Nebula, 54, 32, -6),
+            new Spot("cosmos", Look.Planets, 28, 33),
+            new Spot("cosmos", Look.Rocky, 48, 33),
+            new Spot("cosmos", Look.Sun, 36, 20),
+            new Spot("cosmos", Look.YoungEarth, 24, 22, 16),
 
-            new Spot("stars", Look.Galaxy, 120, 30, 20),
-            new Spot("stars", Look.Stars, 112, 28),
-            new Spot("stars", Look.Nebula, 100, 32, -6),
-            new Spot("stars", Look.Planets, 74, 33),
-            new Spot("stars", Look.Rocky, 100, 33),
-            new Spot("stars", Look.Sun, 70, 20),
-            new Spot("stars", Look.YoungEarth, 40, 22, 16),
-            new Spot("stars", Look.Moon, 11, 14),
+            new Spot("stars", Look.Galaxy, 100, 30, 20),
+            new Spot("stars", Look.Stars, 90, 28),
+            new Spot("stars", Look.Nebula, 88, 32, -6),
+            new Spot("stars", Look.Planets, 50, 33),
+            new Spot("stars", Look.Rocky, 80, 33),
+            new Spot("stars", Look.Sun, 60, 20),
+            new Spot("stars", Look.YoungEarth, 34, 22, 16),
+            new Spot("stars", Look.Moon, 9, 14),
 
-            new Spot("earth", Look.Planets, 52, 33),
+            // at the birth of the Earth there is nobody yet: the way down ends at the Sun, and the Earth stands beside it
             new Spot("earth", Look.Rocky, 84, 33),
-            new Spot("earth", Look.Sun, 90, 20),
+            new Spot("earth", Look.Sun, 80, 20),
             new Spot("earth", Look.YoungEarth, 86, 22, 16),
-            new Spot("earth", Look.Country, 80, 46),
-            new Spot("earth", Look.Village, 66, 38),
             new Spot("earth", Look.FirstEarth, 20, 22, 16, 4.508e9),
             new Spot("earth", Look.Moon, 30, 12),
         };
@@ -119,12 +117,14 @@ namespace Why.Matter
                     ? (Box(0.03f, 0.30f, 0.97f, 0.88f), new[] { Box(0.35f, 0.3f, 0.65f, 0.6f) })
                     : (Box(0.06f, 0.36f, 0.94f, 0.92f), new[] { Box(0.36f, 0.36f, 0.58f, 0.72f) });
             if (view == "cosmos")
+                // (on a tall screen the line of time and its dates run down the lower left: the last steps of the way keep to the right of them)
                 return tall
-                    ? (Box(0.01f, 0.20f, 0.99f, 0.88f), new[] { Box(0.55f, 0.79f, 1, 0.86f) })
+                    ? (Box(0.01f, 0.185f, 0.99f, 0.88f), new[] { Box(0.42f, 0.79f, 1, 0.86f), Box(0, 0.15f, 0.27f, 0.46f) })
                     : (Box(0.02f, 0.14f, 0.98f, 0.91f), new[] { Box(0, 0.59f, 0.20f, 0.80f), Box(0.20f, 0.72f, 0.45f, 0.80f), Box(0, 0.84f, 0.30f, 1) });
             if (tall) return (Box(0.01f, 0.20f, 0.99f, 0.88f), Array.Empty<Rect>());
-            // the village's blade runs low under our line on a wide screen: it may stand nearly down to the bar of time
-            return (Box(0.02f, view == "earth" ? 0.12f : 0.14f, 0.98f, 0.91f), new[] { Box(0, 0.84f, 0.30f, 1), Box(0.76f, 0.91f, 1, 1) });
+            // (in Early Earth the collision is named beside the line's beginning, where no body may stand)
+            Rect title = Box(0, 0.84f, 0.30f, 1), buttons = Box(0.76f, 0.91f, 1, 1);
+            return (Box(0.02f, 0.14f, 0.98f, 0.91f), view == "earth" ? new[] { title, buttons, Box(0.18f, 0.55f, 0.37f, 0.69f) } : new[] { title, buttons });
         }
 
         /// <summary>Where the Earth of this view stands, and its radius (world units): what falls on it ends there. False where none stands.</summary>
@@ -312,6 +312,9 @@ namespace Why.Matter
             public int Rank, Id;
             public FacetMesh Facets, Finer;
 
+            /// <summary>One of us is a head with the mind in it, as everywhere (Heads/Head.cs); its facets are only the dusk behind.</summary>
+            public Head Head;
+
             /// <summary>The place on it that the next smaller size is, in its own space; a ball shows it on the side toward the eye.</summary>
             public Vector3 Home;
 
@@ -426,7 +429,7 @@ namespace Why.Matter
                         body.Home = MatterBodies.CountryHome;
                         break;
                     case Look.Village: MatterBodies.Village(body.Facets, id, 3); break;
-                    case Look.You: MatterBodies.Person(body.Facets, id, 9); break;
+                    case Look.You: MatterBodies.Dusk(body.Facets, id, 9); break;
                     default: MatterBodies.World(body.Facets, id, WorldFace.Moon, 4, 2); break;
                 }
 
@@ -486,6 +489,8 @@ namespace Why.Matter
                 body.Place.SetParent(body.Frame, false);
                 body.Renderer.enabled = false;
                 body.Facets = body.Finer = null;
+                if (body.Look != Look.You) continue;
+                body.Head = new Head(body.Frame.parent, "man", PeoplesData.Blue, Queue(Look.You, true) + 1, "You at the end of the way") { Id = body.Id, Lives = true };
             }
 
             names.ShadeWith(AddMesh, "NamesOfBodies", GraphMaterials.QueueMatter + 2, MatterBodies.NameShade);
@@ -513,17 +518,21 @@ namespace Why.Matter
             }
 
             CameraPose pose = rig.Pose;
-            Vector3 a = large.Place.position, b = small.Place.position;
-            // both bodies whole, and the way between them across two thirds of the picture: measured in the world, for what is out of the
-            // picture now has no true place on the screen (from one stop the next wedge may need the camera farther off again)
+            Vector3 a = large.Place.position, b = small.Place.position, way = new Vector3(b.x - a.x, 0, b.z - a.z);
+            // the camera goes round until the two stand side by side, the larger on the left (on a tall screen above), so that the wedge
+            // is as long as they are far apart and its ribs face the eye
+            bool tall = Screen.height > Screen.width;
+            if (way.sqrMagnitude > 1e-8f) pose.Yaw = (tall ? Mathf.Atan2(-way.x, -way.z) : Mathf.Atan2(-way.z, way.x)) * Mathf.Rad2Deg;
+            pose.Pitch = tall ? 62 : 46;
+            // both bodies whole (each a quarter of the way between them) across two thirds of the picture, measured in the world, for what
+            // is out of the picture now has no true place on the screen
             Transform eye = rig.Cam.transform;
-            float depth = Vector3.Dot(pose.Target - eye.position, eye.forward), per = rig.PixelsPerUnit(pose.Target) * depth;
-            float both = large.Drawn + small.Drawn;
-            float wide = Mathf.Abs(Vector3.Dot(b - a, eye.right)) + both, high = Mathf.Abs(Vector3.Dot(b - a, eye.up)) + both;
-            float far = per * Mathf.Max(wide / (0.62f * Screen.width), high / (0.55f * Screen.height));
+            float depth = Vector3.Dot(rig.Pose.Target - eye.position, eye.forward), per = rig.PixelsPerUnit(rig.Pose.Target) * depth;
+            float across = way.magnitude * (tall ? Mathf.Sin(pose.Pitch * Mathf.Deg2Rad) : 1) * (1 + 2 * StopShare);
+            float far = per * across / (tall ? 0.50f * Screen.height : 0.66f * Screen.width);
             float most = viewDistance > 0 ? viewDistance : pose.Distance;
             pose.Target = Vector3.Lerp(a, b, 0.5f);
-            pose.Distance = Mathf.Clamp(far, 0.22f * most, most);
+            pose.Distance = Mathf.Clamp(far, 0.06f * most, most);
             rig.FlyTo(pose, FrameSeconds);
             framed = small.Rank;
             framedPose = pose;
@@ -568,6 +577,7 @@ namespace Why.Matter
             Material m = body.Material;
             bool flat = Flat(body.Look);
             m.SetFloat(LiftId, Lift);
+            if (body.Look == Look.You) m.SetFloat("_ZWrite", 0);
             // a ball of many small facets shows their edges hardly at all, or it becomes a net
             if (!flat && body.Look != Look.You) m.SetVector("_Edge", new Vector4(1.15f, 0.022f, 0.55f, 0.07f));
             m.SetFloat(SpinId, body.Look switch
@@ -845,6 +855,7 @@ namespace Why.Matter
             bool leaving = travels && share < GoneBy;
             Camera cam = rig.Cam;
             float tan = 2 * Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad) / Mathf.Max(cam.pixelHeight, 1);
+            StopRound(cam);
             foreach (Body body in bodies)
             {
                 bool here = body.Now.HasValue && (body.Look != Look.Moon || earth != null), lights = here && body.Alpha <= 0;
@@ -888,8 +899,10 @@ namespace Why.Matter
 
                 moved |= alpha != body.Alpha;
                 body.Alpha = alpha;
-                bool shown = alpha > 0.002f;
+                float there = alpha * StopLight(body.Rank);
+                bool shown = there > 0.002f;
                 if (body.Renderer.enabled != shown) body.Renderer.enabled = shown;
+                if (body.Head != null) body.Head.Shown = shown;
                 if (body.Name != null && body.Name.Hidden == (here && !leaving && alpha > 0.5f && names.There && !(moonHid && body == moon) && !Said(body)))
                 {
                     body.Name.Hidden = !body.Name.Hidden;
@@ -905,7 +918,8 @@ namespace Why.Matter
                     body.Drawn = body.WasPx * depth * tan;
                     Set(body, held, cam);
                     body.Material.SetVector(AtId, new Vector4(body.U, GraphStyle.MatterY, body.Rho, -1));
-                    GraphMaterials.SetAlpha(body.Material, alpha);
+                    GraphMaterials.SetAlpha(body.Material, there);
+                    ShowHead(body, cam, there);
                     continue;
                 }
 
@@ -921,7 +935,7 @@ namespace Why.Matter
                 if (body.Look == Look.Moon) continue;
                 body.Rho = SpaceLaw.Now.Rho(body.U, body.Size);
                 Vector3 at = GraphWarp.ToWorld(body.U, GraphStyle.MatterY, body.Rho);
-                body.Drawn = body.Radius;
+                body.Drawn = AtStop(body, at, rig);
                 if (here) body.Turn = Quaternion.Slerp(body.Turn, Standing.Facing(at - eye, head, body.Now.Value.Above, body.Now.Value.Roll), lights || travels ? 1 : k);
                 Set(body, at, rig.Cam);
                 if (body.Fine != null)
@@ -933,7 +947,8 @@ namespace Why.Matter
                 // while the graph grows it glows from its own birth on, and cools as it rides out
                 // a body a view shows belongs to no moment of the graph: it does not go out where the view's time does
                 body.Material.SetVector(AtId, new Vector4(grows ? Born(body) : body.U, GraphStyle.MatterY, grows ? 0 : body.Rho, here && !grows ? -1 : 0));
-                GraphMaterials.SetAlpha(body.Material, alpha);
+                GraphMaterials.SetAlpha(body.Material, there);
+                ShowHead(body, cam, there);
                 // the strand of the cloud leads on, to the Sun and the Earth, and that of the first Earth to the grown one
                 if (body.Band != null && body.Look is not (Look.Planets or Look.Nebula or Look.FirstEarth) && count < tips.Length)
                     tips[count++] = new Vector4(body.Band.Id, body.U, LetGoArc, Mathf.Lerp(1, RunsOn, alpha));
@@ -974,6 +989,58 @@ namespace Why.Matter
             names.Tick(ctx, rig);
         }
 
+        /// <summary>At a stop only the two bodies of the wedge are there, and both of them as large as the way between them asks:
+        /// that share of the distance between their middles. The rest give way.</summary>
+        const float StopShare = 0.25f;
+
+        /// <summary>The radius (pixels) of the two bodies of the stop one is at, or was at last.</summary>
+        float round;
+
+        void StopRound(Camera cam)
+        {
+            int rank = SpaceStop.Rank;
+            if (rank < 0 || rank + 1 >= ends.Length || ends[rank] == null || !ends[rank].Here || !ends[rank + 1].Here) return;
+            Vector3 a = cam.WorldToScreenPoint(ends[rank].Centre), b = cam.WorldToScreenPoint(ends[rank + 1].Centre);
+            if (a.z > 0 && b.z > 0) round = StopShare * Mathf.Min(((Vector2)a - (Vector2)b).magnitude, 0.9f * Mathf.Min(cam.pixelWidth, cam.pixelHeight));
+        }
+
+        static float OfStop(int rank) => rank < 0 ? 0 : Mathf.Clamp01(1.5f - Mathf.Abs(rank - (SpaceStop.At + 0.5f)));
+
+        /// <summary>The share of itself a body of a rank keeps at a stop.</summary>
+        static float StopLight(int rank) => SpaceStop.Shown <= 0 ? 1 : Mathf.Lerp(1, OfStop(rank), SpaceStop.Shown);
+
+        /// <summary>The radius of a body as it is drawn: its view's own, or at its stop the stop's.</summary>
+        float AtStop(Body body, Vector3 at, CameraRig rig)
+        {
+            float mine = SpaceStop.Shown * OfStop(body.Rank), per = rig.PixelsPerUnit(at);
+            if (mine <= 0 || round <= 0 || per <= 0) return body.Radius;
+            return Mathf.Lerp(body.Radius, Mathf.Clamp(round / per, 0.35f * body.Radius, 3.5f * body.Radius), mine);
+        }
+
+        /// <summary>A head is so many radii of its body high; it looks out of the picture and a little back to where it came from, so
+        /// that one sees a face and not a skull.</summary>
+        const float HeadHigh = 2.15f, HeadTurn = 38;
+
+        void ShowHead(Body body, Camera cam, float alpha)
+        {
+            Head head = body.Head;
+            if (head?.Shape == null) return;
+            HeadShape shape = head.Shape;
+            Transform eye = cam.transform;
+            Vector3 at = body.Frame.position, toward = (eye.position - at).normalized;
+            // the next larger body is what it looks back to
+            Vector3 whole = body.Rank + 1 < ends.Length && ends[body.Rank + 1] != null && ends[body.Rank + 1].Here ? ends[body.Rank + 1].Centre : at - eye.right;
+            float side = Vector3.Dot(whole - at, eye.right) >= 0 ? 1 : -1;
+            Quaternion facing = Quaternion.LookRotation(Vector3.RotateTowards(toward, side * eye.right, HeadTurn * Mathf.Deg2Rad, 0), eye.up);
+            float size = HeadHigh * body.Drawn / Mathf.Max(shape.Top - shape.Foot, 1e-3f);
+            Vector3 middle = new Vector3(0, 0.5f * (shape.Top + shape.Foot), 0.5f * (shape.Front + shape.Back));
+            head.Root.SetPositionAndRotation(at - facing * middle * size, facing);
+            head.Root.localScale = Vector3.one * size;
+            head.Alpha = alpha;
+            head.Bright = 1.15f;
+            head.Tick();
+        }
+
         /// <summary>What the wedges are drawn between: each body as it stands now, by the rank of its blade.</summary>
         void Ends(CameraRig rig, bool leaving)
         {
@@ -991,7 +1058,7 @@ namespace Why.Matter
                 if (body.Rank < 0)
                 {
                     // what lies between two blades ends no wedge, but no word lies on it
-                    wedges.Covers(body.Place.position, body.Drawn * Edge(body.Look));
+                    if (StopLight(body.Rank) > 0.3f) wedges.Covers(body.Place.position, body.Drawn * Edge(body.Look));
                     continue;
                 }
 
@@ -1066,8 +1133,11 @@ namespace Why.Matter
                 float s = Vector3.Dot(body.Turn * Vector3.right, head), t = Vector3.Dot(body.Turn * Vector3.forward, head);
                 float high = Flat(body.Look) ? r * Edge(body.Look) * Mathf.Sqrt(s * s + t * t) : r * Edge(body.Look);
                 float half = r * Edge(body.Look);
-                // two lines of a name: the lower hangs under the point the label stands at
-                int side = body == moon ? 0 : body.Side;
+                if (body.Head != null) high = (half = 0.5f * HeadHigh * r) + 14;
+                // two lines of a name: the lower hangs under the point the label stands at. At a stop the wedge runs across (on a tall
+                // screen down), and each name keeps to the far side of it
+                bool stopped = SpaceStop.Rank >= 0 && (body.Rank == SpaceStop.Rank || body.Rank == SpaceStop.Rank + 1);
+                int side = body == moon ? 0 : !stopped ? body.Side : ScreenLayout.IsPortrait && body.Rank == SpaceStop.Rank + 1 ? 3 : 0;
                 moved |= Standing.Beside(body.Name, side, way + side switch
                 {
                     1 => new Vector2(half + 12, 0),

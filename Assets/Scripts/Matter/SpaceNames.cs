@@ -27,6 +27,9 @@ namespace Why.Matter
 
         public const string HowToRead = "Each blade is a thousand times wider than the next.\nThe small bright spot on one is the whole of the next.";
 
+        /// <summary>The same on a tall screen, where it stands among the blades: shorter lines, clear of the first body and of the edge.</summary>
+        const string HowToReadNarrow = "Each blade is a thousand times\nwider than the next. The small\nbright spot on one is the\nwhole of the next.";
+
         /// <summary>Where that line ends (wide) or begins (upright): beside the greatest blade at a time, in pixels at 1080p.</summary>
         static readonly (bool tall, double ya, bool left, Vector2 off)[] Readings = { (false, 8.9e9, true, new Vector2(-96, 80)), (true, 8.8e9, true, new Vector2(14, 206)) };
 
@@ -87,7 +90,7 @@ namespace Why.Matter
             {
                 LabelSpec label = names.Own(ctx, new LabelSpec
                 {
-                    Text = HowToRead, Data = new Vector3(DeepTime.Arc(ya), GraphStyle.MatterY, 0), Priority = 62, SizePx = ReadingPx, Color = Soft,
+                    Text = tall ? HowToReadNarrow : HowToRead, Data = new Vector3(DeepTime.Arc(ya), GraphStyle.MatterY, 0), Priority = 62, SizePx = ReadingPx, Color = Soft,
                     Align = left ? TextAlignmentOptions.Right : TextAlignmentOptions.Left, PixelOffset = off, Ids = SpaceShells.Ids
                 }, "cosmos");
                 if (tall) names.Tall(label);

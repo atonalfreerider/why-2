@@ -805,15 +805,33 @@ namespace Why.Frontier
             // never on a face: beside the child, toward the Tree; upright, where there is no room beside it, under its chin
             Side(child, tall ? TextAlignmentOptions.Center : TextAlignmentOptions.Right);
             Vector3 beside = cast == null ? default : tall ? PersonRoot.Within(cast.Small + new Vector3(0, -0.58f, 0), 160, 0.5f) : PersonRoot.Within(cast.Small + new Vector3(0.20f, -0.08f, -0.36f), 150, 1);
-            bool there = words && first && kid && cast != null && cast.Child > 0.5f;
+            // upright their names and those of what made them share the same corner: while one asks for those, these step back
+            bool there = words && first && kid && cast != null && cast.Child > 0.5f && !(tall && PersonThreads.Now != null && PersonThreads.Now.Asked > 0.3f);
             Put(child, there, s.You ? YourChild : TheirChild, beside, tall ? Vector2.zero : new Vector2(-4, 0));
             // upright they come in at the left edge: their name stands over them there
-            Put(causes, words && first && s.Work.Person && !owns && !asleep && !aside, tall ? s.You ? "What made\nyou" : "What made\nthem" : s.You ? CausesMine : Causes, tall ? PersonRoot.Spot(24, PersonRoot.Seen(new Vector3(0, -0.20f, -1.0f)).y + 20) : new Vector3(0, -0.20f, -1.45f), Vector2.zero);
+            Put(causes, words && first && s.Work.Person && !owns && !asleep && !aside && !(tall && PersonThreads.Now != null && PersonThreads.Now.Asked > 0.6f), tall ? s.You ? "What made\nyou" : "What made\nthem" : s.You ? CausesMine : Causes, tall ? PersonRoot.Spot(24, PersonRoot.Seen(new Vector3(0, -0.20f, -1.0f)).y + 20) : new Vector3(0, -0.20f, -1.45f), Vector2.zero);
             PersonThreads roots = PersonThreads.Now;
             for (int i = 0; i < rootNames.Length; i++)
             {
                 bool named = words && roots != null && roots.Asked > 0.6f && roots.Shows > 0.2f && cast != null;
-                Put(rootNames[i], named, named ? PersonThreads.Cause(i) : null, named ? PersonRoot.Within(cast.Two[0].Head + (tall ? Vector3.Lerp(PersonThreads.Into, roots.End[i], 0.7f) : roots.End[i]), 92, 1) : default, new Vector2(-8, 0));
+                Vector3 at = default;
+                if (named)
+                {
+                    float low = GraphRoot.Instance.Rig.Cam.pixelHeight / LabelSystem.UiScale + (tall ? Foot : -110);
+                    // upright the roots run out of the picture: their names stand in a column at its edge, in the roots' order
+                    if (tall) at = PersonRoot.Spot(24, low - 14 - 28 * (rootNames.Length - 1 - i));
+                    else
+                    {
+                        // at the root's end; where that lies under the words of the foot, further up the root
+                        float part = 1;
+                        do at = cast.Two[0].Head + Vector3.Lerp(PersonThreads.Into, roots.End[i], part);
+                        while (PersonRoot.Seen(at).y > low && (part -= 0.05f) > 0.35f);
+                        at = PersonRoot.Within(at, 92, 1);
+                    }
+                }
+
+                Side(rootNames[i], tall ? TextAlignmentOptions.Left : TextAlignmentOptions.Right);
+                Put(rootNames[i], named, named ? PersonThreads.Cause(i) : null, at, tall ? Vector2.zero : new Vector2(-8, 0));
             }
             Side(may, aside ? TextAlignmentOptions.Right : tall ? TextAlignmentOptions.Left : TextAlignmentOptions.Center);
             // where helpers speak, what is counted of the ten years ahead steps back, and so do the small names in the sky

@@ -292,6 +292,8 @@ Shader "Why/PnRoad"
                 {
                     // the years begin at the brow: six small plates, larger and larger, the last one against the first plate
                     float open = saturate(_Shown.y * 6 - 0.4 * col) * present;
+                    // seen from in front they would hang over the face: there they draw back into the brow
+                    open *= 1 - smoothstep(0.80, 0.93, normalize(TransformWorldToObject(_WorldSpaceCameraPos) - _Brow.xyz).z);
                     if (open < 0.01) return o;
                     float3 from = _Brow.xyz + float3(0, -0.01, 0.05);
                     float3 to = _Origin.xyz + float3(0, _Hold.y - 0.006, _Hold.z + 0.04);

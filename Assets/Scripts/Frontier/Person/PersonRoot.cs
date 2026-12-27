@@ -447,12 +447,12 @@ namespace Why.Frontier
         static readonly Look[] wide =
         {
             new Look(0, 0.47f, 0.46f, 2.40f, 10, -122), new Look(0, 0.62f, 0.14f, 2.05f, 11, -116), new Look(0, 0.66f, 0.10f, 1.50f, 8, -132),
-            new Look(0, 0.32f, -0.05f, 3.3f, 22, -122), new Look(3.45f, 3.32f, -0.37f, 9.13f, -7, -1.1f), new Look(0, 0.48f, 1.25f, 3.9f, 18, -106), new Look(0, 0.45f, 0.25f, 5.0f, 12, -122)
+            new Look(0, 0.32f, -0.05f, 3.3f, 22, -122), new Look(3.45f, 3.32f, -0.37f, 9.13f, -7, -1.1f), new Look(0, 0.48f, 1.25f, 3.9f, 18, -106), new Look(0, 0.47f, 0.22f, 4.1f, 11, -122)
         };
 
         static readonly Look[] tall =
         {
-            new Look(0, 0.47f, 0.22f, 3.40f, 11, -130), new Look(0, 0.60f, 0.10f, 2.75f, 12, -124), new Look(0, 0.66f, 0.08f, 2.05f, 9, -136),
+            new Look(0, 0.47f, 0.10f, 2.95f, 11, -130), new Look(0, 0.60f, 0.10f, 2.75f, 12, -124), new Look(0, 0.66f, 0.08f, 2.05f, 9, -136),
             new Look(0, 0.25f, -0.05f, 4.6f, 24, -126), new Look(1.0f, 2.55f, -0.37f, 13.2f, -5, -1.1f), new Look(0, 0.40f, 1.20f, 6.4f, 26, -130), new Look(0, 0.55f, 0.15f, 7.0f, 14, -130)
         };
 

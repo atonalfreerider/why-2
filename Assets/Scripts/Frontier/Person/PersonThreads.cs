@@ -59,7 +59,7 @@ namespace Why.Frontier
         static readonly Vector3 Back = new Vector3(0.53f, 0, -0.85f);
 
         /// <summary>Where all of them go into the neck, from the middle of the mind of a grown one.</summary>
-        static readonly Vector3 Into = new Vector3(0.02f, -0.64f, -0.10f);
+        public static readonly Vector3 Into = new Vector3(0.02f, -0.64f, -0.10f);
 
         public override void Prepare(GraphContext ctx)
         {

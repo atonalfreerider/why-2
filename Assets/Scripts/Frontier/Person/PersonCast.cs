@@ -506,7 +506,8 @@ namespace Why.Frontier
             kid = Mathf.MoveTowards(kid, has ? 1 : 0, dt / 0.9f);
             float bright = PersonRoot.At(1.15f, 0.7f, 0.35f, 0.6f, 0.8f) * (PersonState.Choosing ? 0.4f : 1);
             // a child's head, lower and a little behind
-            Vector3 to = new Vector3(PersonRoot.Upright ? 0.05f : 0.10f, 0.45f * PersonRiver.MindHigh, PersonRoot.Upright ? -0.52f : -0.66f);
+            // upright the picture is narrow: the child stands closer by, in front of them
+            Vector3 to = new Vector3(PersonRoot.Upright ? 0.24f : 0.10f, 0.45f * PersonRiver.MindHigh, PersonRoot.Upright ? -0.40f : -0.66f);
             // at night they sleep too; where one looks into the hands or at the sky nobody else stands; and never is half of one at the edge of the picture
             bool room = s != null && !s.Asleep && FrontierState.Lens != Lens.Money && FrontierState.Lens != Lens.Attention && FrontierState.Lens != Lens.Future && (!PersonRoot.Upright || !s.Owns && PersonRoot.Aside < 0.5f && PersonRoot.Seen(to).x < PersonRoot.Width - 6);
             stands = Mathf.MoveTowards(stands, room ? 1 : 0, dt / 0.8f);

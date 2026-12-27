@@ -109,7 +109,7 @@ namespace Why
         static File file;
         static readonly Dictionary<string, HeadShape> shapes = new Dictionary<string, HeadShape>();
         static Mesh stone;
-        static Vector3[] middles;
+        static Vector3[] middles, faces;
 
         /// <summary>Nobody's head in particular: the middle between the man and the woman, point by point. For whoever the viewer is.</summary>
         public const string Anyone = "anyone";
@@ -295,6 +295,16 @@ namespace Why
             }
         }
 
+        /// <summary>The outer face of every shard, three corners each, in the same measure (for who merges many minds into one mesh).</summary>
+        internal static Vector3[] Faces
+        {
+            get
+            {
+                if (faces == null || stone == null) Stone();
+                return faces;
+            }
+        }
+
         /// <summary>
         /// The stone of the mind: twenty-eight shards that stop short of one another, seven round each end, fourteen round the middle, as in
         /// Frontier/Person/PersonMind, but its corners lie on an ellipsoid of radius one, so that a head scales it to its own vault and it
@@ -322,6 +332,7 @@ namespace Why
             Builder mesh = new Builder();
             List<int> tri = new List<int>(Shards * 21);
             middles = new Vector3[Shards];
+            faces = new Vector3[Shards * 3];
             int shard = 0;
             void Wedge(Vector3 x, Vector3 y, Vector3 z)
             {
@@ -334,6 +345,7 @@ namespace Why
                 }
 
                 middles[shard] = (face[0] + face[1] + face[2]) / 3;
+                Array.Copy(face, 0, faces, shard * 3, 3);
                 void Facet(Vector3 i, Vector3 j, Vector3 k, int wall)
                 {
                     Vector3 n = Vector3.Cross(j - i, k - i).normalized;

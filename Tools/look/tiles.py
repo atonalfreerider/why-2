@@ -22,7 +22,8 @@ SIZE = (512, 288)
 
 
 def shoot(name, player, out, *more):
-    subprocess.run([sys.executable, str(HERE / "look.py"), "shots", str(HERE / "lists" / name), "--out", str(out), "--player", str(player), *more], check=True)
+    # one picture that fails must not cost the others: what is missing is said at the end
+    subprocess.run([sys.executable, str(HERE / "look.py"), "shots", str(HERE / "lists" / name), "--out", str(out), "--player", str(player), *more], check=False)
     return {p.stem[3:]: p for p in out.glob("fr-*.png")}
 
 

@@ -284,7 +284,9 @@ def shots(args):
         listed = os.path.join(own, "shots.txt")
         open(listed, "w").write("\n".join(lines) + "\n")
         wide, high = size.split("x")
-        listing = ["-smokenotour", "-smokeextra", "life-shots", "-lifeshots", listed] if personal else ["-smokeextra", "frontier-shots", "-frshots", listed]
+        listing = {"personal": ["-smokenotour", "-smokeextra", "life-shots", "-lifeshots", listed],
+                   "economy": ["-smokenotour", "-smokeextra", "economy-shots", "-ecshots", listed],
+                   "why": ["-smokeextra", "frontier-shots", "-frshots", listed]}[args.scene]
         runs.append((k, own, subprocess.Popen(
             [player, "-logFile", os.path.join(out, f"player-{k}.log"), "-screen-width", wide, "-screen-height", high, "-screen-fullscreen", "0",
              "-smoketest", "-screenshots", own, "-smokeonly", "none", "-smokescene", args.scene, *listing, *more],
@@ -305,7 +307,7 @@ def shots(args):
             shutil.move(picture, os.path.join(out, os.path.basename(picture)))
         shutil.rmtree(own, ignore_errors=True)
         wrong = sorted(set(re.findall(r"^(?:.*Exception.*|\[Why\] smoke problem.*)$", log, re.M)))
-        slow = [float(m) for m in re.findall(r"frontier shots: '[^']+' ([\d.]+) ms a frame", log)]
+        slow = [float(m) for m in re.findall(r"(?:frontier|economy) shots: '[^']+' ([\d.]+) ms a frame", log)]
         loaded = re.search(r"graph loaded in ([\d.]+) s", log)
         print(f"group {k}: exit {code}, loaded in {loaded.group(1) if loaded else '?'} s, slowest frame {max(slow) if slow else 0:.1f} ms, {len(wrong)} problems")
         for line in wrong[:8]:
@@ -352,7 +354,8 @@ def main():
     one.add_argument("--limit", type=float, default=240, help="seconds until runs that hang are ended")
     one.add_argument("--wide", type=int, default=640, help="how wide each picture is on the sheet (0: no sheet)")
     one.add_argument("--columns", type=int, default=3)
-    one.add_argument("--scene", choices=("why", "personal"), default="why", help="personal: the scene \"Your life\" with the made-up person")
+    one.add_argument("--scene", choices=("why", "personal", "economy"), default="why",
+                     help="personal: the scene \"Your life\" with the made-up person; economy: the older economy scene (words: EconomyShots.cs)")
     one = what.add_parser("test")
     one.add_argument("--out")
     one.add_argument("--build", default="Builds/Look", help="the folder of the built app")

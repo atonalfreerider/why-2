@@ -102,6 +102,17 @@
       ]
     },
     {
+      "id": "rules",
+      "title": "The rules that came with it",
+      "text": "There was no before. In its place, under the Big Bang, stand the rules that have held ever since: five questions, fifteen figures, and each piece of a figure is one law, with its formula and its test. From here on, wherever one thing leads to another, the formula of the law at work hangs on the arc between them.",
+      "focus": "rules",
+      "side": "left",
+      "anchor": "",
+      "highlight": [],
+      "hold": 18,
+      "pictures": []
+    },
+    {
       "id": "big_bang",
       "title": "The Big Bang",
       "text": "13.8 billion years ago all space, matter and energy began expanding from an extremely hot, dense state. In a split second, inflation likely stretched tiny quantum ripples into the seeds of every future galaxy. Every atom in your body traces back to here, so the red layer runs under everything else.",

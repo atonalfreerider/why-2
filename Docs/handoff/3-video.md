@@ -8,7 +8,7 @@
 
 | Script | Stops | Words | Clips on this computer |
 | --- | --- | --- | --- |
-| The clock's tour (`tour.json`, `tour_narration.json`) | 66 | all, 31,000 characters, about 30 minutes | 63; none for `genesis`, `origin`, `calorie_flow` |
+| The clock's tour (`tour.json`, `tour_narration.json`) | 67 | all but `rules`, 31,000 characters, about 30 minutes | 63; none for `genesis`, `origin`, `rules`, `calorie_flow` |
 | The older economy tour (`economy_tour.json`, `economy_narration.json`) | 21 | 20; none for `hills_advantage` | none here |
 | Two stories (`story_ai_*`, `story_revolutions_*`) | 16, 17 | all | none here |
 | "Show me around" in the present (`Frontier/FrontierWalk.cs`) | 15 | one or two lines on the screen, nothing to hear | none |
@@ -50,7 +50,7 @@ Result: `Docs/handoff/scripts/present-walk.json` in the format of `tour_narratio
 
 **V2. The clock's tour, repaired on paper.** Its pictures have changed. Stops that describe what cannot be seen: 32 `mammals_radiate` and 33 `calorie_flow` (the green tier is now a layered cake, each layer a tenth of the one below), 43 `population_curve`, 44 `lifespans_gender` and 55 `world_wars` (one must be
 close to see women's and men's halves; the coding track changes the flights). Stop 12 `galaxies_split` was reworded on the screen, its spoken words are old. The end no longer leads into the economy but into the present ("It will return, in money, when we reach the economy", `calorie_flow`; the last three stops).
-Walk through all 66 against the pictures of `look.py test` and list every stop where word and picture part. Result: `Docs/handoff/scripts/tour-changes.md`, old words beside new ones. Change `tour_narration.json` only after the owner has read them.
+Walk through all 67 against the pictures of `look.py test` and list every stop where word and picture part. Result: `Docs/handoff/scripts/tour-changes.md`, old words beside new ones. Change `tour_narration.json` only after the owner has read them.
 
 **V3. Five short films**, 60 to 90 seconds each, as scripts with pictures. Each has one question and one answer:
 - *Who can be pushed out?* Deep and shallow moats, NVIDIA beside TSMC beside OpenAI.

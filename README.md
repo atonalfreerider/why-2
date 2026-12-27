@@ -136,7 +136,7 @@ Tree) and [DATA.md](Docs/DATA.md); how the forms were chosen, with the ones that
 | ![United States](Docs/images/smv.jpg) | ![Following Isaac Newton](Docs/images/figure.jpg) |
 | **United States 1950 - now.** Gender-separated lifelines rising and falling with social market value, with the people of the moment. | **Following a figure.** Isaac Newton's life among his contemporaries, with who shaped him and whom he shaped. |
 | ![Guided tour](Docs/images/tour.jpg) | ![Vertical mode](Docs/images/vertical.jpg) |
-| **Guided tour.** 63 narrated stops with attention arrows, from the Big Bang to this moment. | **Vertical mode.** Every view, the tour and the HUD re-laid out for 9:16 phone videos. |
+| **Guided tour.** 67 stops with attention arrows, 63 of them spoken, from the Big Bang to this moment. | **Vertical mode.** Every view, the tour and the HUD re-laid out for 9:16 phone videos. |
 | ![What moves people up or down the hill](Docs/images/economy-mobility.jpg) | ![Where you stand](Docs/images/economy-you.jpg) |
 | **What moves people up or down.** The decade's ladder: five rungs of household income in 2015 and 2025, streams of people that climbed or fell, what came with the moves, the forces at each rung, and the model against the tax records. | **Where you stand.** Your household placed among the year's simulated Americans: your rung on your hill, where your money flows and which way, your runway, and the odds of people like you. |
 | ![Companies spend too](Docs/images/economy-strategy.jpg) | ![The price of money and the edge of trade](Docs/images/economy-money.jpg) |
@@ -194,7 +194,7 @@ In the present (0 or Tab), which opens in the Tree:
 
 The whole model has a spoken, guided walkthrough in John's own voice (an ElevenLabs clone, "JohnV4"), top to
 bottom: it opens with why the graph exists - understand cause and effect and you can build a working model of the
-universe from the Big Bang to this moment - walks the three levels across 66 stops, and at its end leads into the
+universe from the Big Bang to this moment - walks the three levels across 67 stops (the one about the rules is written, not spoken), and at its end leads into the
 present, where a walk of fifteen stops goes on in writing. The older economy scene has a tour of its own (T there), 20 stops: the wave,
 its foundation, the price of money, other foundations, layers, companies and what they spend, golden circles, attention,
 rivers of desire and fear, what moves people up or down, one person's mind, tit for tat, the ladder, where you stand.

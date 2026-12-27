@@ -10,7 +10,7 @@ The full-length recording of the universe walkthrough was stopped; the October v
 
 ## Plan
 
-- Each of the universe tour's 66 stops (`Assets/Resources/Data/Walkthrough/tour.json`) shows one to three picture cards beside its
+- Each of the universe tour's 67 stops but the one about the rules (`Assets/Resources/Data/Walkthrough/tour.json`) shows one to three picture cards beside its
   narration: what the narration names (a galaxy, a fossil, an artefact, a person, a place, a map).
 - Sourced first: free-licensed files on Wikimedia Commons (public domain, CC0, CC BY, CC BY-SA; NASA, ESA, ESO and museum
   images among them), licence-checked by `Tools/images/fetch.py`'s policy and credited on the card.

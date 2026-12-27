@@ -127,7 +127,15 @@ namespace Why.Laws
                 {
                     case Mode.Where: return "where";
                     case Mode.Why: return "why";
-                    default: return "next";
+                    default:
+                        // each picture there has rules of its own; the old clocks name theirs themselves
+                        switch (NextState.Picture)
+                        {
+                            case NextPicture.Year: return "next-year";
+                            case NextPicture.Stays: return "stays";
+                            case NextPicture.Clocks: return null;
+                            default: return "next";
+                        }
                 }
             }
 
@@ -247,8 +255,8 @@ namespace Why.Laws
             int most = SystemInfo.deviceType == DeviceType.Handheld ? Mathf.Min(n, 4) : n;
             // upright, the key to the colours stands over the bar of views: the column stays over both
             float low = portrait ? 176f : 100f;
-            bool next = present && key == "next" && PersonState.Self == null;
-            bool leftFirst = present && (key == "next" || key == "person");
+            bool next = present && (key == "next" || key == "next-year") && PersonState.Self == null;
+            bool leftFirst = present && (next || key == "stays" || key == "person");
 
             // the line: at the right over the bar, a little higher where words stand there, else at the left
             bool lineFound = false;

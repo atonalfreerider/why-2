@@ -184,7 +184,7 @@ milliseconds a frame, so the picture never stands still for long. Two rules foll
 
 ## View presets
 
-`ViewPresets` defines named focus states (`overview`, `cosmos`, `stars`, `earth`, `life`,
+`ViewPresets` defines named focus states (`overview`, `rules`, `cosmos`, `stars`, `earth`, `life`,
 `complex_life`, `permian_triassic`, `mammals`, `kpg`, `hominins`, `prehistory`, `civilizations`, `modern`,
 `footprint`, `smv`, `present`): a time window, unroll amount, log offset, radial/height scale and a camera pose.
 The number keys, the HUD and the director all go through `GraphRoot.Focus(preset)`. Two narrow lenses frame the
@@ -313,7 +313,7 @@ the Tree, after a glance at the lands, unless the viewer has chosen a way or tou
 1. `ChainNet` reads `chain.json` and `chain-past.json`: things, needs, gates, owners, for today and six past years. A thing that
    exists in several years is one `Node`, so that it can glide from one year's place to the next.
 2. `ChainTreeLaw` works the law out, on worker threads: how high each thing stands (steps of work beneath it), which limb it grows
-   from, how many leaves it carries, and where every crown finds room. `ChainTree` holds the result for a year or for a pick, and what
+   from, how many leaves it carries (drawn as cut plates), and where every crown finds room. `ChainTree` holds the result for a year or for a pick, and what
    is seen eases from one to the next.
 3. `ChainGpu` hands places, sizes and states to all shaders in one buffer (`WhyChain.hlsl`, `WhyTree.hlsl`). A leaf, a fibre or a
    drop finds its own place there, so fifty thousand leaves move without the processor touching one of them.
@@ -324,8 +324,43 @@ the Tree, after a glance at the lands, unless the viewer has chosen a way or tou
 `ChainField` holds what is not part of the network but acts on it: moats, laws, pushes, growth, and what became of firms like these
 (`moats.json`, `field.json`). `ChainShift` lets it act: leaves open and fall one by one as every trade grows faster or slower than the whole.
 
+## Heads (`Assets/Scripts/Heads`, `Why.Head`)
+
+People are heads, wherever they stand: a face, and a mind one sees through a vault of glass ([handoff/forms.md](handoff/forms.md)). `Head` is one of them
+with its material (`WhyHead.shader`), its eyes, its blinking and the light in its mind; `HeadShapes` reads the one net of points that every head shares
+(`Data/frontier/heads.json`, from `Tools/frontier/heads.py`): `HeadShapes.Anyone` for a person who is nobody in particular, others for the forebears, a
+child, a woman, a man. A mind has the size of the brain it stands for. No head is a portrait. Where dozens stand at once (`Laws/Stays/StaysMesh`) they are one mesh.
+
+## The rules (`Assets/Scripts/Laws`, `Why.Laws`)
+
+The book of laws ([Tools/laws](../Tools/laws/README.md)) and the forecasts from it come into the app as finished data; no law is worked out in C#, and no sentence
+about a law is written there. `LawsLayer` reads them and lays them on the **desk** (`LawDesk`): the book (`LawBook`), the forecasts locked on 27 December 2026
+(`TodayBook`), which law's card is open, which law the pointer is on. Whoever shows something of a law asks the desk and tells the desk, and knows nothing of the others:
+
+| Part | What it is |
+| --- | --- |
+| `Laws/Roots/` | the roots under the Big Bang: fifteen figures, one plate for each law (`shapes.json`), their motion, their light, the view `rules` with five nearer looks (`root=` in a list of pictures) |
+| `LawCard`, `LawPlot` | the card of a law: formula, sentence, what was said and what was measured, its curve, laws of the same shape, "Go there" |
+| `LawColumn` | "5 rules at work here": what the book lists for this view (`views` in `laws.json`, chosen in `Tools/laws/shown.py`) |
+| `LawUi` | what they share: colours, a formula as a picture (`formulas-0.png`, drawn by `Tools/laws/plates.py`), and `Quiet`, when nothing may show by itself |
+| `Causes/` | on the arcs from cause to effect hangs the formula of the law at work (`steps` in `laws.json`) |
+| `Laws/Clocks/` | "Old clocks", a picture of "What next": 39 cases, one class for each kind of picture (`ClocksLine`, `ClocksShare`, `ClocksPairs`, `ClocksMiss`) |
+| `Laws/Stays/` | "Who stays": leaders, chiefs and the richest as heads as solid as their chance to be there still |
+| `Laws/Coming/` | the coming years on the card of a firm or a state |
+
+A picture of "What next" that is no river stands on the river's stage: it implements `INextView` and takes its place with `NextPictures.Stand` (`Frontier/Next/NextPictures.cs`).
+
+## One's own life (`Assets/Scripts/Personal/Ahead`)
+
+The scene `personal` shows four pictures (`LifePicture`: ways ahead, narrow places, how one came here, and the drawing of November 2026). `LifeStage` reads whose
+life it is and lays it on `LifeDesk`; one layer for each picture draws from there. The sixty months ahead are computed outside the app
+([Tools/personal](../Tools/personal/README.md)) into `~/.why-personal/ahead.json`, or shown for a person who does not exist (`Data/personal/sample-ahead.json`).
+**`PersonalProfile.Pictured` decides whether a file of one's own may be opened at all**: never in a run that takes pictures. Every new reader of such a file asks there first.
+
 ## Data files (`Assets/Resources/Data`)
 
 `matter.json`, `life_traits.json`, `life_clades.json`, `civilizations.json` (+ `../powerByYearsAgo.json`),
 `demography.json`, `figures.json`, `tour.json`, and `smv/*.csv` (UN US population pyramids, marriage,
-divorce, partners, single-parent homes). Schemas are documented in `Docs/DATA.md`.
+divorce, partners, single-parent homes), `frontier/` (the present), `laws/` (the book of laws, the old clocks, the
+forecasts locked on 27 December 2026) and `personal/` (the made-up person). Schemas are documented in `Docs/DATA.md`, those of
+`laws/` at the head of the script that writes each file.

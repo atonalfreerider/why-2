@@ -246,7 +246,27 @@ what was assumed says so in the file, and carries "≈" on screen. Money is in U
 | `field.json` | `build_field.py` | Nine laws with their numbers; 42 pushes of the past and 12 of today; how fast each thing grows; what became of firms and trades like it after 1, 3, 5 and 10 years | Laws and pushes: `research/moat/{laws,shifts}.json`, each with source, exceptions and what speaks against it. Growth: filings and statistics. Odds: 5,900 American firms in the SEC's records 2010 to 2025 and 25 trades of the Bureau of Economic Analysis since 1947, **computed**. The way they are put together for one firm is **assumed** |
 | `predict.json` | `predict/run.py` | Every forecast of "What next" made as if in 1950 to 2025, with what came; ten worked examples; the scores | Long series of the World Bank, the Maddison project, the UN, the World Inequality Database, Our World in Data and the SEC; inputs of the shock examples: 34 of 110 are guesses and marked so. See [frontier-review/PREDICTION.md](frontier-review/PREDICTION.md) |
 | `laws-play.json` | by hand | The counted series that the nine plays draw and the one or two short sentences of each | From `research/moat/laws.json`; a sentence is shown only while its numbers stand in `field.json` too (`LawFacts`) |
+| `year.json` | `predict/year/` | "Next year": fifteen lines, what was expected of each year since 1980 and what came, and 2027 | [theory/YEAR.md](theory/YEAR.md) |
+| `heads.json` | `heads.py` | One net of points and facets for every head, moved into a woman, a child, somebody old and the forebears; where its mind lies and how large it is | Drawn by hand, nobody's portrait; the sizes of brains from `peoples.json` |
 | `chain-places.txt` | the Editor menu *Why > Find the best trees* | Which of 800 tries at laying out each year's Tree looks best, for a wide screen and a tall one | Computed. **Run it again after any change to `chain.json`**, or crowns may stand in each other's way |
+
+## The rules, the old clocks, the forecasts from today (`Data/laws/*`)
+
+Written by scripts in `Tools/laws` as finished text and finished places: the app does no sums with a law and writes no sentence about one. Each script has
+`--check`, which says whether the file still is what it would write. At the head of each script stands what its fields mean.
+
+| File | Written by | What it holds | Where it comes from |
+|---|---|---|---|
+| `laws.json` | `export.py` | 249 laws: name, formula, one sentence, how surely it holds (law, rule, model, conjecture, fell), what it was asked, what it said and what was measured, its curve, its kin of the same shape; which rule in which view (`views`), which works on which arc (`steps`) | `eras/*.py`: every law is a function that runs; 245 have a number somebody measured, with its source ([laws/README.md](../Tools/laws/README.md)). How surely a law holds and what shape it has: **judged** |
+| `formulas-0.png`, `formulas-1.png`, `formulas.json` | `plates.py` | Every formula as a picture, and where on it each one lies | Drawn from the TeX in `eras/*.py`; run it again when a formula changes, before `export.py` |
+| `shapes.json` | `shapes.py` | The fifteen figures, one plate for each law, the roots they hang from, four universes that could have been | Computed from the laws; the shapes themselves are drawn by hand |
+| `clocks.json` | `clock/export.py` | 39 cases in which the clock was set back: what was known, what each law and the simple guesses said, what came, why the nearest was the nearest | Scores **measured** ([clock/RESULT.md](../Tools/laws/clock/RESULT.md)); the reasons are ours |
+| `today.json` | `today/export.py` | 522 forecasts locked on 27 December 2026: 29 leaders, 44 firms and their chiefs, the ten richest, 29 states | Counted from past cases ([today/README.md](../Tools/laws/today/README.md)); the word of a reading model stands beside it and has no weight |
+
+## One person's own years (`Data/personal/`)
+
+`sample-ahead.json` (`Tools/personal/ahead.mjs` from `sample.json`) holds the five years ahead of a person who does not exist: each way with a hundred lives and
+the narrow places. The file of a real person lies in `~/.why-personal/` on that person's computer, never here ([Tools/personal](../Tools/personal/README.md)).
 
 ## The economy scene (`Data/economy/*.json`)
 

@@ -6,7 +6,8 @@ PICTURES: id -> (kind, first clock, title as a question, how a value is said)
     share    a hundred plates for each group: so many were said to stay, so many stayed
     miss     only the misses by distance (the source's numbers may not be passed on)
 A title has room for the year: "{clock}". The line shown where a clock has many lines is the typical one, never the best: the line whose miss
-(best law against the best simple guess) lies nearest to the case's own ratio, chosen by export.py and named on the screen.
+(best law against the best simple guess) lies nearest to the case's own ratio, among the middle half by the size of the miss, chosen by export.py
+and named on the screen.
 """
 PICTURES = {
     "helium":      ("pairs", None, "One second after the start. How much will be helium?", "{:.0%} by weight"),
@@ -26,7 +27,7 @@ PICTURES = {
     "flu-school":  ("line", 5, "January 1978. How many boys will lie in bed?", "{:.0f}"),
     "measles":     ("line", None, "England, the fifties. How many will have measles?", "{:,.0f}"),
     "lynx":        ("line", 1900, "{clock}. How many lynx will there be?", "{:,.0f}"),
-    "wolves":      ("line", 1995, "{clock}. How many moose, how many wolves?", "{:,.0f}"),
+    "wolves":      ("line", 1995, "{clock}. How many wolves will the island have?", "{:,.0f}"),
     "bacteria":    ("line", 10000, "Generation 10,000. How much better can they become?", "{:.2f} times"),
     "finches":     ("pairs", None, "After the drought. How will the young differ?", "{:+.2f}"),
     "moths":       ("line", 1980, "{clock}. How many moths will be dark?", "{:.0f} of 100"),
@@ -42,8 +43,8 @@ PICTURES = {
     "chiefs":      ("share", None, "Who will still lead the firm in five years?", "{:.0f} of 100"),
     "firms":       ("line", 2016, "{clock}. What will a firm sell?", "{:,.1f} billion"),
     "margins":     ("line", 2016, "{clock}. What will a firm keep of a dollar?", "{:.0f} cents"),
-    "homes":       ("line", None, "{clock}. How many homes will have it?", "{:.0f} of 100"),
-    "learning":    ("line", 2005, "{clock}. What will solar power cost?", "{:,.2f} dollars"),
+    "homes":       ("line", 1930, "{clock}. How many will have it?", "{:.0f} of 100"),
+    "learning":    ("line", 2005, "{clock}. What will a watt of solar panel cost?", "{:,.2f} dollars"),
     "chips":       ("line", 1990, "{clock}. How many switches will fit on a chip?", "{:,.0f}"),
     "thinking":    ("line", 2025, "{clock}. How long a task will a machine do alone?", "{:,.0f} minutes"),
     "prices":      ("line", 2000, "{clock}. What will it cost?", "{:,.0f}"),
@@ -82,7 +83,7 @@ NAMES = {
     "incomes": {"pace-of-all": "The pace of all", "own-and-all": "A tenth of its own", "catching-up": "The poor catch up"},
     "democracies": {"by-income": "By income", "by-both": "By income and age"},
     "leaders": {"by-years": "By years in office", "by-rules": "By the kind of rule"},
-    "chiefs": {"by-years": "By years in office", "by-class": "By size"},
+    "chiefs": {"by-years": "By years in office", "by-class": "As others so long in the job"},
     "firms": {"fade": "Great leaps fade", "pace-of-all": "The pace of all"},
     "margins": {"fade": "Rivals take it back", "three-year-mean": "As the last three years"},
     "homes": {"limit-all-homes": "In the end all have it", "like-those-before": "As with older things"},

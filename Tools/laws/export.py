@@ -520,7 +520,7 @@ def build():
         for x in entries[era]:
             i = x["id"]
             kin = []
-            for f in x["forms"]:
+            for f in x["forms"][:1]:  # only the shape the card names
                 for t, other in zip(TIERS, shown.KIN[f]):
                     if t != tier and other in tier_of and other != i and other not in kin:
                         kin.append(other)

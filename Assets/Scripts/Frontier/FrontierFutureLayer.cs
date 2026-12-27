@@ -1722,7 +1722,7 @@ namespace Why.Frontier
                 Text = counted ? $"Of 100 firms like this, ≈{s.Larger} are larger in ten years and ≈{s.Gone} are gone or bought." : $"Of 100 companies like this, ≈{s.Larger} are larger in ten years and ≈{s.Gone} are gone.",
                 Source = counted ? "What became of 5,900 American firms, 2010 to 2025; larger by what stays there in a year." : "199 US companies, too few failures in it. That bold ones spread wider is assumed."
             };
-            Row(card, "Today", FrontierLaw.Money(b.value * 1e9, 2));
+            Row(card, "Worth today", FrontierLaw.Money(b.value * 1e9, 2));
             Row(card, "At least double", $"≈{s.Twice} of 100", s.Twice / 100f, own);
             Row(card, "Larger", $"≈{s.Larger} of 100", s.Larger / 100f, own);
             Row(card, "Less than half", $"≈{s.Half} of 100", s.Half / 100f, FrontierLaw.Quiet);

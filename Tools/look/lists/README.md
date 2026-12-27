@@ -10,5 +10,5 @@ What the words in a line mean: `Docs/FRONTIER.md`, section "Testing". Groups div
 | `hands.txt` | What a hand does: the arrival, the walk of thirteen stops, the sheets, search and Tab, and the menu of the headset. |
 | `clock.txt` | The views of the clock, on the desktop and on a phone held upright. |
 | `ways-out.txt` | From a person, a moat, a stop or a future straight to another and back out: here a stage stayed empty or black before. |
-| `docs.txt` | The pictures in README.md and Docs (1600 by 900). |
+| `docs.txt`, `docs-life.txt` | The pictures in README.md and Docs (1600 by 900), each line named after its file. `python3 Tools/look/docs.py --player P` takes them all, the economy's too, and lays them into `Docs/images`; with `--try DIR` into another folder, to look first. |
 | `tiles.txt`, `tiles-life.txt` | The pictures on the sheet of all views (key C). `python3 Tools/look/tiles.py --player P` takes them and lays them where they belong. "bare=1" leaves the interface out. |

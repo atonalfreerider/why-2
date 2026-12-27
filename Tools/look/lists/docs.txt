@@ -1,16 +1,45 @@
+# The pictures in README.md and Docs, each under the name of its file: python3 Tools/look/docs.py --player P. Names with z are steps on the way.
 @1600x900
 z0 view=frontier wait=1
-dtree mode=why wait=7
-dnvidia node=nvidia wait=7
-dmoat node=none moat=tsmc wait=9
-dlaw moat=none law=erode lawtime=.75 wait=6
-dstop law=none stop=TWN month=6 wait=5
+tree mode=why wait=7
+why-nvidia node=nvidia wait=7
+moat node=none moat=tsmc wait=9
+law moat=none law=erode lawtime=.75 wait=6
+stop law=none stop=TWN month=6 wait=5
 
 @1600x900
-dmap view=frontier lens=power wait=5
-dnext mode=next lens=people wait=5 year=1990 then=6
-dnurse year=2026 mode=why person=hospital-nurse wait=8
-dfate person=none node=openai fate=10 wait=8
+frontier view=frontier lens=power wait=5
+z1 mode=next tab=none lens=people wait=5
+next year=1990 then=6
+z2 year=2026 tab=stays date=2 wait=2
+stays date=2 wait=4
+clocks tab=clocks clock=warming run=4 ran=1 wait=6
+z3 clock=none tab=none mode=why wait=2
+person person=hospital-nurse wait=8
+future person=none node=openai fate=10 wait=8
 
 @1600x900
-doverview view=overview wait=4
+overview view=overview wait=6
+rules view=rules wait=6
+law-card view=overview lawcard=kleiber wait=5
+cosmos lawcard=none view=cosmos wait=6
+life view=life wait=6
+hominins view=hominins wait=6
+civilizations view=civilizations wait=6
+figure press=.713,.721 then=5
+z4 key=Escape then=2
+smv view=smv wait=6
+footprint view=footprint wait=6
+
+@1600x900
+z5 view=overview wait=3
+z6 key=T then=5
+z7 key=RightArrow,RightArrow,RightArrow,RightArrow then=3
+z8 key=RightArrow,RightArrow,RightArrow,RightArrow then=3
+z9 key=RightArrow,RightArrow,RightArrow,RightArrow then=3
+tour key=RightArrow,RightArrow,RightArrow,RightArrow then=9
+
+@1080x1920
+vertical-1 view=rules wait=6
+vertical-2 view=civilizations wait=6
+vertical-3 view=frontier mode=next tab=stays date=2 wait=7

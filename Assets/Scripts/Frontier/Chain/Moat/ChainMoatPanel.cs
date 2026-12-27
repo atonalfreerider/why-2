@@ -183,7 +183,7 @@ namespace Why.Frontier
                 y = p.y - (36 + 0.5f * line.y) * k;
             }
 
-            float broad = Mathf.Clamp(x / k - (stage.Named > 0 ? 78 : 44) - HudKit.Margin, 190, 300);
+            float free = x / k - (stage.Named > 0 ? 78 : 44) - HudKit.Margin, broad = free < 190 ? 250 : Mathf.Min(free, 300);
             if (Mathf.Abs(broad - room) > 6)
             {
                 room = broad;
@@ -191,6 +191,8 @@ namespace Why.Frontier
             }
 
             Vector2 at = new Vector2(Mathf.Clamp(x / k - (stage.Named > 0 ? 78 : 44) - line.x, HudKit.Margin, 0.5f * size.x), Mathf.Clamp(size.y - y / k - 0.5f * line.y, 200, size.y - 330));
+            // where the window is so narrow that the rings and those outside them leave no room, it stands at the top, under the way back
+            if (free < 190) at = new Vector2(HudKit.Margin, 172);
             if ((at - beside).sqrMagnitude < 0.25f) return;
             beside = at;
             HudKit.PlaceTopLeft(tried.rectTransform, at.x, at.y, line);

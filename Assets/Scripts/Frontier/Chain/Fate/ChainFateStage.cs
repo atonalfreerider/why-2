@@ -377,7 +377,7 @@ namespace Why.Frontier
         static float Reach(Thing t) => Mathf.Sqrt(Mathf.Max(1.6f, ChainFate.Times(t.Fate, 92, ChainFate.Last)));
 
         /// <summary>Half of what lies between two places where crowns stand: so far out the rings of one may go.</summary>
-        float Half(bool two) => (two ? upright ? 0.24f : 0.092f : upright ? 0.23f : 0.165f) * wide;
+        float Half(bool two) => (two ? upright ? 0.235f : 0.092f : upright ? 0.195f : 0.165f) * wide;
 
         /// <summary>The places on the stage, in units from its middle.</summary>
         void Lay(bool again)

@@ -346,7 +346,7 @@ namespace Why.Frontier
             float outer = m.Any ? MoatRings.Outer(Lie(n, px)) * px : reach * px, over = (b.At.y + b.Tall - middle.y) * px;
             px *= scale;
             // all of it in the middle of what is free, from the front of the outermost ring to the end of the words over the crown
-            float low = (Span.x - 0.5f) * high / scale, most = (Span.y - 0.5f) * high / scale, up = tall && m.Any ? 0.16f * high / scale : low;
+            float low = (Span.x - 0.5f) * high / scale, most = (Span.y - 0.5f) * high / scale, up = tall && m.Any ? 0.12f * high / scale : low;
             for (int k = 0; k < 5 && !(tall && m.Any); k++)
             {
                 (float from, float to) = Ends(up, m.Any ? outer : 120, over + Room(m, Pours(n)), scale);
@@ -661,9 +661,9 @@ namespace Why.Frontier
             else
             {
                 // round the left side of the rings, from behind to the front
-                float[][] turns = { new float[] { 185 }, new float[] { 168, 212 }, new float[] { 156, 190, 224 }, new float[] { 148, 175, 204, 232 } };
+                float[][] turns = { new float[] { 188 }, new float[] { 156, 216 }, new float[] { 150, 188, 226 }, new float[] { 146, 174, 204, 234 } };
                 r.Angle = turns[Mathf.Clamp(named, 1, 4) - 1][k] * Mathf.Deg2Rad;
-                float far = Mathf.Max(MoatRings.Outer(ring) / unit + 105, 380) * unit;
+                float far = Mathf.Max(MoatRings.Outer(ring) / unit + 80, 360) * unit;
                 r.Rest = ring.Middle + new Vector3(far * Mathf.Cos(r.Angle), 14 * unit, far * Mathf.Sin(r.Angle));
                 r.Root = r.Rest + new Vector3(-(40 + 18 * k) * unit, -640 * unit, 0);
             }

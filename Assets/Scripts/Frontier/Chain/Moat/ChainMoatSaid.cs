@@ -278,7 +278,7 @@ namespace Why.Frontier
             }
 
             // ---- whose it is and how deep, over its crown and its rings; over the names of the many where there are many
-            float under = Mathf.Max((stage.Head + stage.Free) * z, m.Any ? 0 : heads + 12) + words + 0.62f * depth.SizePx, name = under + 0.62f * (depth.SizePx + whose.SizePx) + 9;
+            float under = Mathf.Max((stage.Head + stage.Free) * z, m.Any ? 0 : heads + 12) + words + 0.62f * depth.SizePx, name = under + 0.62f * (depth.SizePx + whose.SizePx) + 18;
             Put(ctx, depth, on, above, new Vector2(0, under));
             Put(ctx, whose, on, above, new Vector2(0, name));
             verdict = new Rect(top.x - 0.5f * depth.Width, top.y + under - 0.62f * depth.SizePx, depth.Width, 1.24f * depth.SizePx);

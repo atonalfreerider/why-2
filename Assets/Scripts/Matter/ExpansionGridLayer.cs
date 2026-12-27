@@ -83,7 +83,8 @@ namespace Why.Matter
         const string Blurb =
             "Each blade is a size of space we know by name, from all we can see down to one person, and each one opens inside a larger one. The swing " +
             "outward is our own zooming in. Space itself grows as well, about 1,100 times since the first light, but what gravity holds together does not. " +
-            "The small bright spot on one is the whole of the next, and each rib on the way between them is ten times wider.";
+            "Each blade is a thousand times wider than the next. The small bright spot on one is the whole of the next, and each of the three ribs " +
+            "on the way between them is ten times wider.";
 
         public override int Order => 6;
         public override IEnumerable<string> RequiredTexts => new[] { MatterLayer.DataPath };
@@ -400,10 +401,6 @@ namespace Why.Matter
             lit = true;
             if (moved) Shader.SetGlobalFloatArray(LitId, light);
         }
-
-        /// <summary>How bright the blades are behind a point of the screen: 0 in the dark between them, most beside a rim.</summary>
-        public float Glare(Camera cam, Vector2 screen) =>
-            sight != null && shown > 0 && sight.Look(cam, screen, out SpaceSight.Hit hit) ? shown * hit.There * light[hit.Shell] * (hit.Angle < 0.35f ? 1 : 0.5f) : 0;
 
         // ------------------------------------------------------------------ every frame
 

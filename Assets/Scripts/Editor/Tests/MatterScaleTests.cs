@@ -127,25 +127,15 @@ namespace Why.Tests
             Assert.That(dark, Is.Empty, string.Join("\n", dark));
         }
 
-        /// <summary>The words between two blades say how many times wider the outer one is, rounded as one would say it, and their wedge has one rib
-        /// for each zero of that number: three ribs, three zeros.</summary>
+        /// <summary>Every blade is a thousand times wider than the next, and their wedge has one rib for each ten times: three.</summary>
         [Test]
-        public void TheRibsCountTheZerosOfTheWords()
+        public void EveryBladeIsAThousandTimesWiderThanTheNext()
         {
             List<SpaceShell> blades = SpaceShells.All(Load());
+            Assert.That(blades.Select(b => b.Size), Is.EqualTo(Enumerable.Range(0, 10).Select(i => 3.0 * i)));
             List<SpaceGap> gaps = SpaceShells.Gaps(blades);
-            Assert.That(blades.Select(b => b.Size), Is.Ordered.Ascending);
             Assert.That(gaps.Count, Is.EqualTo(blades.Count - 1));
-            foreach (SpaceGap gap in gaps)
-            {
-                double true_ = Math.Pow(10, gap.Larger.Size - gap.Smaller.Size);
-                Assert.That(gap.Times, Is.EqualTo(true_).Within(11).Percent, gap.Words);
-                Assert.That(gap.Ribs, Is.EqualTo(gap.Words.Contains("million") ? 6 : gap.Words.Split(' ')[0].Replace(",", "").Length - 1), gap.Words);
-            }
-
-            SpaceGap galaxy = gaps.First(g => g.Larger.Key == "milky_way");
-            Assert.That(galaxy.Words, Is.EqualTo("1,000 times wider"));
-            Assert.That(galaxy.Ribs, Is.EqualTo(3));
+            foreach (SpaceGap gap in gaps) Assert.That(gap.Ribs, Is.EqualTo(3), gap.Larger.Key);
         }
 
         [Test]
@@ -269,16 +259,17 @@ namespace Why.Tests
             Assert.That(SpaceLod.Describe(reading, true), Is.EqualTo("One facet here is about 44,000 light-years long."));
         }
 
-        /// <summary>The widths under the names at the tips are the data's, rounded as people say them.</summary>
+        /// <summary>The widths under the names of the blades are round words for the marks of the ruler; what lies between two has the data's own.</summary>
         [Test]
         public void TheWidthsUnderTheNamesAreWhatPeopleSay()
         {
-            Dictionary<string, string> widths = SpaceShells.All(Load()).ToDictionary(b => b.Key, b => b.Width);
+            MatterLayout layout = Load();
+            Dictionary<string, string> widths = SpaceShells.All(layout).Concat(SpaceShells.Between(layout)).ToDictionary(b => b.Key, b => b.Width);
             Assert.That(widths["everything"], Is.EqualTo("93 billion light-years"));
             Assert.That(widths["milky_way"], Is.EqualTo("100,000 light-years"));
-            Assert.That(widths["stars"], Is.EqualTo("100 light-years"));
-            Assert.That(widths["sun"], Is.EqualTo("1.4 million km"));
+            Assert.That(widths["sun"], Is.EqualTo("1 million km"));
             Assert.That(widths["earth"], Is.EqualTo("12,700 km"));
+            Assert.That(widths["solar_system"], Is.EqualTo("9 billion km"));
             Assert.That(widths["village"], Is.EqualTo("1 km"));
         }
 

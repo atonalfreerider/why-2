@@ -256,9 +256,8 @@ namespace Why.Matter
                 face.Order = 0.5f * (p.y + 1);
                 return face;
             });
-            // prominences close about it, and long splinters far out
-            Lift(b, rnd, Some(60), 1.02f, 0.35f, 0.125f, Hot, 1.4f);
-            Lift(b, rnd, Some(26), 1.10f, 1.10f, 0.100f, Red, 1.5f);
+            // a few low flames close against it: far out and loose they made a sea mine of it
+            Lift(b, rnd, Some(34), 1.01f, 0.05f, 0.055f, Hot, 1.2f);
         }
 
         /// <summary>The planets' ways round the Sun and the worlds on them, evenly spaced so that each can be seen; radius 1 is
@@ -539,6 +538,57 @@ namespace Why.Matter
             return ours;
         }
 
+        /// <summary>
+        /// Where the rocky planets are: the Sun small in the middle, the ways of the four of rock with their worlds, and outside them the
+        /// belt of broken rock that ends it. The ways are evenly spaced so that each can be seen; radius 1 is the belt's outer edge.
+        /// </summary>
+        public static void Rocky(FacetMesh b, float id, int seed)
+        {
+            System.Random rnd = new System.Random(seed);
+            b.Id = id;
+            Ground(b, rnd, 1.14f, 0.95f);
+            float[] size = { 0.050f, 0.075f, 0.080f, 0.062f };
+            for (int k = 0; k < size.Length; k++)
+            {
+                float r = 0.27f + 0.145f * k;
+                Dashes(b, rnd, r, 0.008f, Mathf.RoundToInt(2 * Mathf.PI * r / 0.085f), 1.1f);
+                World(b, r, Next(rnd), 0.021f * Mathf.Pow(0.27f / r, 1.5f), size[k], Color.Lerp(Red, Hot, k == 2 ? 0.9f : 0.45f), 1.5f, seed + k);
+            }
+
+            // the belt: broken rock, the inner of it a little faster
+            for (int i = 0, n = Some(170); i < n; i++)
+            {
+                float r = 0.92f + 0.05f * Bell(rnd), turn = Next(rnd) * 2 * Mathf.PI, s = Next(rnd, 0.040f, 0.075f);
+                FacetMesh.Face face = Look(rnd, Color.Lerp(Red, Hot, Next(rnd, 0.3f, 1f)), Next(rnd, 1.1f, 2.0f));
+                face.Order = r;
+                Splinter(b, rnd, Flat(Mathf.Clamp(r, 0.85f, 1.02f), turn, Bell(rnd) * 0.014f), new Vector2(Bell(rnd), Bell(rnd)), s * 1.2f, s * 0.8f, 0.004f / r, face);
+            }
+
+            // the Sun, too small here to show its own face
+            FacetMesh.Ball(1, out List<Vector3> points, out List<int> triangles);
+            for (int i = 0; i < points.Count; i++) points[i] *= 0.135f;
+            b.Solid(points, triangles, t => FacetMesh.Face.Of(Color.Lerp(Hot, White, FacetMesh.Chance(t, 3)), FacetMesh.Chance(t, seed), 1.7f));
+        }
+
+        /// <summary>A soft round of dusk behind one of us, so that the head reads where the river of people runs: rings of dark that
+        /// thin out, and no rim. It lies in the plane of the face, behind it.</summary>
+        public static void Dusk(FacetMesh b, float id, int seed)
+        {
+            System.Random rnd = new System.Random(seed);
+            b.Id = id;
+            const int sides = 24;
+            float[] reach = { 0, 0.62f, 0.92f, 1.14f, 1.34f, 1.54f }, solid = { 0.93f, 0.82f, 0.60f, 0.34f, 0.12f };
+            Vector3 Round(float r, int k) => new Vector3(r * Mathf.Cos(k * 2 * Mathf.PI / sides), r * Mathf.Sin(k * 2 * Mathf.PI / sides), 0.9f);
+            for (int ring = 0; ring < solid.Length; ring++)
+                for (int k = 0; k < sides; k++)
+                {
+                    float a = reach[ring], c = reach[ring + 1];
+                    // wound so that its front looks toward -z, to the eye
+                    if (a > 0) b.Shard(Round(a, k), Round(a, k + 1), Round(c, k), Look(rnd, Black, -1, solid[ring]), 0);
+                    b.Shard(Round(a, k + 1), Round(c, k + 1), Round(c, k), Look(rnd, Black, -1, solid[ring]), 0);
+                }
+        }
+
         // ------------------------------------------------------------------ the sizes that had no body
 
         /// <summary>A round band of thin facets with gaps between them.</summary>
@@ -625,12 +675,9 @@ namespace Why.Matter
         {
             FacetMesh.Face face = Look(rnd, tone, light);
             face.Order = at.magnitude;
-            b.Stone(at, size * 0.72f, face);
-            foreach (Vector3 way in new[] { Vector3.right, Vector3.left, Vector3.forward, Vector3.back, Vector3.up, Vector3.down })
-            {
-                Vector3 side = Vector3.Cross(way, way.y == 0 ? Vector3.up : Vector3.right).normalized * size * 0.24f;
-                b.Shard(at + way * size * 1.9f, at + side, at - side, face, 0.25f);
-            }
+            // a cut stone, a little taller than wide: rays would make a sticker of it
+            Quaternion turn = Quaternion.Euler(Next(rnd, -18, 18), Next(rnd, 0, 90), Next(rnd, -18, 18));
+            b.Stone(at, turn * new Vector3(size, 0, 0), turn * new Vector3(0, size * 1.35f, 0), turn * new Vector3(0, 0, size * 0.7f), face);
         }
 
         /// <summary>The coast of a large country that is no country, drawn by hand (x, z, once round): a broad body of land with a long
@@ -654,17 +701,17 @@ namespace Why.Matter
             const float high = 0.085f;
             int n = Coast.Length / 2;
             Vector3 Shore(int k, float y) => new Vector3(Coast[2 * ((k + n) % n)], y, Coast[2 * ((k + n) % n) + 1]);
-            Vector3 middle = new Vector3(0.06f, high + 0.035f, 0.06f);
+            Vector3 middle = new Vector3(0.06f, high + 0.13f, 0.06f);
             Vector3 Inner(int k)
             {
                 Vector3 p = Vector3.Lerp(middle, (Shore(k, 0) + Shore(k + 1, 0)) / 2, 0.55f);
-                p.y = high + 0.03f * FacetMesh.Chance((k + n) % n, seed);
+                p.y = high + 0.14f * FacetMesh.Chance((k + n) % n, seed);
                 return p;
             }
 
             void Land(Vector3 p, Vector3 q, Vector3 r)
             {
-                FacetMesh.Face face = Look(rnd, Color.Lerp(Deep, Hot, Next(rnd, 0.45f, 0.85f)), Next(rnd, 0.8f, 1.25f));
+                FacetMesh.Face face = Look(rnd, Color.Lerp(Deep, Hot, Next(rnd, 0.15f, 1f)), Next(rnd, 0.6f, 1.35f));
                 face.Order = 0.5f * ((p + q + r) / 3).magnitude;
                 b.Shard(p, q, r, face, 0.10f);
             }
@@ -735,13 +782,17 @@ namespace Why.Matter
             Ground(b, rnd, 1.14f, 0.95f);
 
             // fields: flat facets of two tones, a ring round the houses
-            const int sides = 18;
+            // (of unequal size and reach, or they read as a ring of bricks)
+            const int sides = 13;
+            float a0 = 0;
             for (int k = 0; k < sides; k++)
             {
-                float a = k * 2 * Mathf.PI / sides, c = (k + 0.92f) * 2 * Mathf.PI / sides;
-                FacetMesh.Face field = Look(rnd, Color.Lerp(Deep, Red, (k % 3) * 0.3f), 0.55f);
-                b.Shard(Flat(0.74f, a, -0.01f), Flat(1.04f, a, -0.01f), Flat(1.04f, c, -0.01f), field, 0.2f);
-                b.Shard(Flat(0.74f, a, -0.01f), Flat(1.04f, c, -0.01f), Flat(0.74f, c, -0.01f), field, 0.2f);
+                float a1 = k == sides - 1 ? 2 * Mathf.PI : (k + 1 + Next(rnd, -0.3f, 0.3f)) * 2 * Mathf.PI / sides;
+                float a = a0, c = a1 - 0.05f, inner = Next(rnd, 0.56f, 0.76f), outA = Next(rnd, 0.86f, 1.08f), outC = Next(rnd, 0.86f, 1.08f);
+                FacetMesh.Face field = Look(rnd, Color.Lerp(Deep, Red, Next(rnd, 0, 0.75f)), Next(rnd, 0.4f, 0.65f));
+                b.Shard(Flat(inner, a, -0.01f), Flat(outA, a, -0.01f), Flat(outC, c, -0.01f), field, 0.2f);
+                b.Shard(Flat(inner, a, -0.01f), Flat(outC, c, -0.01f), Flat(inner, c, -0.01f), field, 0.2f);
+                a0 = a1;
             }
 
             // the road, winding across

@@ -12,10 +12,11 @@ namespace Why.Matter
     public static class SpaceStop
     {
         /// <summary>The share of its light the line of time keeps at a stop.</summary>
-        const float LineLight = 1f / 6;
+        const float LineLight = 1f / 40;
 
-        /// <summary>A blade that is not one of the two keeps this share of its light.</summary>
-        const float Others = 0.25f;
+        /// <summary>A blade that is not one of the two keeps this share of its light, and the two only this, so that what stands
+        /// before them reads.</summary>
+        const float Others = 0.07f, Theirs = 0.55f;
 
         /// <summary>A flight that moves so much a second (shares of its distance, e-folds of it, eighths of a turn) is fast, and its names
         /// come back when this share of its time is up: it has all but arrived.</summary>
@@ -34,8 +35,8 @@ namespace Why.Matter
         /// <summary>The wedge the light is on: it goes over from the last stop's blades to this one's.</summary>
         public static float At { get; private set; }
 
-        /// <summary>How many times wider, in words, at a stop; else null.</summary>
-        public static string Count { get; private set; }
+        /// <summary>The camera is at a stop.</summary>
+        public static bool Here => Rank >= 0;
 
         /// <summary>Seconds since the camera arrived at the stop; less than 0 on the way to it.</summary>
         public static float Since { get; private set; } = -1;
@@ -43,7 +44,7 @@ namespace Why.Matter
         /// <summary>The camera flies fast: no names.</summary>
         public static bool Fast { get; private set; }
 
-        /// <summary>The names that stand at a stop: those of the two bodies, the count and the tens of the ribs.</summary>
+        /// <summary>The names that stand at a stop: those of the two bodies and the tens of the ribs.</summary>
         static readonly HashSet<LabelSpec> kept = new HashSet<LabelSpec>(), wanted = new HashSet<LabelSpec>();
 
         static CameraPose goal;
@@ -56,7 +57,6 @@ namespace Why.Matter
         {
             Rank = -1;
             Shown = At = 0;
-            Count = null;
             Since = -1;
             Fast = flying = fast = false;
             view = null;
@@ -67,7 +67,7 @@ namespace Why.Matter
 
         /// <summary>The share of its light the blade of a rank has at the stop: all for the two of the wedge, and on the way from one stop
         /// to the next it passes from blade to blade.</summary>
-        public static float BladeLight(int rank) => Mathf.Lerp(Others, 1, Mathf.Clamp01(1.5f - Mathf.Abs(rank - (At + 0.5f))));
+        public static float BladeLight(int rank) => Mathf.Lerp(Others, Theirs, Mathf.Clamp01(1.5f - Mathf.Abs(rank - (At + 0.5f))));
 
         /// <summary>How near the light a wedge is, 1 on it.</summary>
         public static float WedgeLight(int rank) => Mathf.Clamp01(1 - Mathf.Abs(rank - At));
@@ -78,8 +78,8 @@ namespace Why.Matter
             if (spec != null) wanted.Add(spec);
         }
 
-        /// <summary>Once a frame: the wedge the camera is at (-1: none) and its words.</summary>
-        public static void Tick(GraphContext ctx, CameraRig rig, int rank, string words)
+        /// <summary>Once a frame: the wedge the camera is at (-1: none).</summary>
+        public static void Tick(GraphContext ctx, CameraRig rig, int rank)
         {
             float dt = GraphTime.Delta;
             bool changed = Fly(rig);
@@ -91,7 +91,6 @@ namespace Why.Matter
                 changed = true;
             }
 
-            Count = Rank >= 0 ? words : null;
             if (Rank >= 0)
             {
                 At = Mathf.MoveTowards(At, Rank, dt * Mathf.Max(Passes, Passes * Mathf.Abs(Rank - At)));

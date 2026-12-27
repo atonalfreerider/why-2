@@ -132,7 +132,7 @@ namespace Why.UI
                 {
                     Row("A blade", "space up to a size we know, from all we can see down to you"),
                     Row("A wedge", "the small bright spot on one thing is the whole of the next, enlarged"),
-                    Row("A rib", "across a wedge, one for each zero of how many times wider"),
+                    Row("A rib", "three across each wedge, each ten times wider: a thousand from blade to blade"),
                     Row("Swings out", "our own zooming in: tenfold every 7 degrees of the clock until the Earth forms, then every 17"),
                     Row("Grows", "space itself: 1,100 times since the first light, now a tenth more every 1.4 billion years"),
                 }),

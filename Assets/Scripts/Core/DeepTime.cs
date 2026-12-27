@@ -144,7 +144,7 @@ namespace Why
         {
             CultureInfo c = CultureInfo.InvariantCulture;
             if (ya >= 1e9) return (ya / 1e9).ToString("0.##", c) + " bn";
-            if (ya >= 1e6) return (ya / 1e6).ToString(ya >= 1e7 ? "0" : "0.#", c) + " m";
+            if (ya >= 1e6) return (ya / 1e6).ToString(ya >= 1e7 ? "0" : "0.#", c) + " million";
             if (ya >= 1e4) return (ya / 1e3).ToString("0", c) + " k";
             if (ya >= 30)
             {

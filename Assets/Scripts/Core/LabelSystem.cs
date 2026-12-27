@@ -58,6 +58,11 @@ namespace Why
         public Action OnClick;            // a click or pinch on the label runs this (main thread)
         public bool Candidates;           // tries the four candidate places, with a leader, before it is dropped (role labels always do)
         public bool OnTop;                // drawn over the scene's depth (ZTest Always), for a view whose marks write depth; off: as before
+        public byte Glance;               // a name of the first glance in "Everything", by its weight (1 the first); 0: none (FirstGlance)
+        public GlanceTier Tier;           // what brings it back there when pointed at
+
+        /// <summary>How much of it "Everything" lets be seen, 0 to 1 (-1: not yet asked); it comes and goes softly.</summary>
+        internal float Soft = -1, SoftWait;
 
         internal float Width;             // estimated width in px at SizePx, icon included
         internal int TextVersion;         // bumped by LabelSystem.SetText so a shown label re-reads its text
@@ -396,6 +401,17 @@ namespace Why
         Vector2 pressedAt;
 
         static readonly Comparison<LabelSpec> PlacementOrder = ComparePlacementOrder;
+        static readonly Comparison<LabelSpec> GlanceOrder = (a, b) => a.Glance.CompareTo(b.Glance);
+
+        /// <summary>The first glance's names, placed before all others where the picture is "Everything".</summary>
+        readonly List<LabelSpec> firsts = new List<LabelSpec>(16);
+
+        /// <summary>Seconds a name takes to come or go in "Everything", and how far apart the latest of them sets out.</summary>
+        const float SoftSeconds = 0.35f, SoftStagger = 0.04f;
+
+        const int SoftSteps = 5;
+
+        bool softening;
 
         /// <summary>
         /// While true only fixed (world-space) labels are placed: a scene sets it while the camera looks at a diagram
@@ -1029,7 +1045,11 @@ namespace Why
             bool partsChanged = UpdateParts();
             int hiHash = Highlighter.HasHighlight ? frame / 20 : 0;
             bool blocksMoved = MeasureBlocks();
-            bool changed = dirty || blocksMoved || partsChanged || rig.Version != lastCam || GraphWarp.Version != lastWarp ||
+            bool was = FirstGlance.Held;
+            GlanceTier pointed = FirstGlance.Pointed;
+            FirstGlance.Tick(this, rig);
+            bool turned = Soften() || was != FirstGlance.Held || pointed != FirstGlance.Pointed;
+            bool changed = turned || dirty || blocksMoved || partsChanged || rig.Version != lastCam || GraphWarp.Version != lastWarp ||
                            hiHash != lastHighlightHash;
             if (changed)
             {
@@ -1041,8 +1061,46 @@ namespace Why
             }
 
             UpdateSlots();
+            if (softening)
+                foreach (Slot slot in slots)
+                    if (slot.Used) SetColor(slot, slot.Fade);
             UpdateHover();
             UpdateClick();
+        }
+
+        /// <summary>
+        /// Moves every name toward what "Everything" lets be seen of it, over about half a second, a few at a time. True while a
+        /// name appears or goes, so that the places are looked for again.
+        /// </summary>
+        bool Soften()
+        {
+            float dt = GraphTime.Delta;
+            bool turned = false, moving = false;
+            for (int i = 0; i < specs.Count; i++)
+            {
+                LabelSpec s = specs[i];
+                float to = FirstGlance.Allows(s) ? 1 : 0;
+                if (s.Soft < 0) s.Soft = to; // a name made just now does not fade out before it was ever seen
+                if (s.Soft == to)
+                {
+                    s.SoftWait = (i % SoftSteps) * SoftStagger;
+                    continue;
+                }
+
+                moving = true;
+                if (s.SoftWait > 0)
+                {
+                    s.SoftWait -= dt;
+                    continue;
+                }
+
+                float next = Mathf.MoveTowards(s.Soft, to, dt / SoftSeconds);
+                turned |= s.Soft <= 0 || next <= 0;
+                s.Soft = next;
+            }
+
+            softening = moving;
+            return turned;
         }
 
         void Layout()
@@ -1060,9 +1118,20 @@ namespace Why
             int budget = xr ? RoleBudgetXr : RoleBudget, legacy = 0, roles = 0;
             Vector3 eye = cam.transform.position;
 
-            for (int i = 0; i < specs.Count; i++)
+            // "Everything": the first glance's names by their weight before any other, so that of two that meet the lighter one goes
+            firsts.Clear();
+            if (FirstGlance.Here)
             {
-                LabelSpec s = specs[i];
+                foreach (LabelSpec s in specs)
+                    if (s.Glance > 0) firsts.Add(s);
+                firsts.Sort(GlanceOrder);
+            }
+
+            int ahead = firsts.Count;
+            for (int i = 0; i < ahead + specs.Count; i++)
+            {
+                LabelSpec s = i < ahead ? firsts[i] : specs[i - ahead];
+                if (i >= ahead && ahead > 0 && s.Glance > 0) continue;
                 bool role = s.Role != LabelRole.None;
                 if (!role && legacy >= MaxVisible)
                 {
@@ -1071,7 +1140,7 @@ namespace Why
                     continue;
                 }
 
-                if (s.Hidden || (dataLabelsHidden && !s.Fixed) || (Silenced != null && Silenced(s))) continue;
+                if (s.Hidden || s.Soft == 0 || (dataLabelsHidden && !s.Fixed) || (Silenced != null && Silenced(s))) continue;
                 if (s.Fixed && s.FixedRange > 0 && (rig.Pose.Target - s.Data).sqrMagnitude > s.FixedRange * s.FixedRange) continue;
                 Vector3 world = s.Data;
                 float fade = 1f;
@@ -1658,7 +1727,8 @@ namespace Why
             float part = s.PartIndex >= 0 && s.PartIndex < partAlpha.Count ? partAlpha[s.PartIndex] : 1f;
             bool role = s.Role != LabelRole.None;
             Color c = role ? Ldr(s.Color) : s.Color;
-            c.a *= slot.Alpha * fade * boost * part;
+            float soft = s.Soft < 0 ? 1 : s.Soft;
+            c.a *= slot.Alpha * fade * boost * part * soft;
             if (slot.Tmp.color != c) slot.Tmp.color = c;
             if (slot.IconShown && slot.Icon.color != c) slot.Icon.color = c;
             if (slot.PlateShown)
@@ -1666,14 +1736,14 @@ namespace Why
                 // the plate fades in and out with its label but does not dim with it: a dimmed label over bright marks
                 // still needs the dark behind it (dimmed with the text, it let the lines through the letters)
                 Color p = role ? Ldr(s.Plate) : s.Plate;
-                p.a *= slot.Alpha * fade * part;
+                p.a *= slot.Alpha * fade * part * soft;
                 if (slot.Plate.color != p) slot.Plate.color = p;
             }
 
             if (slot.LeaderShown)
             {
                 Color l = Ldr(LeaderColor);
-                l.a *= slot.Alpha * fade * boost * part;
+                l.a *= slot.Alpha * fade * boost * part * soft;
                 if (slot.Leader.color != l) slot.Leader.color = l;
             }
         }
@@ -2026,6 +2096,18 @@ namespace Why
         public void Shown(List<(LabelSpec spec, Rect letters, float em)> into)
         {
             for (int i = 0; i < placed.Count; i++) into.Add((placed[i].Spec, placed[i].Letters, placed[i].EmPx));
+        }
+
+        /// <summary>Main thread: whether a screen rect (pixels, as the camera projects) meets a name that can be seen.</summary>
+        public bool Meets(Rect r)
+        {
+            for (int j = 0; j < placed.Count; j++)
+            {
+                LabelSpec s = placed[j].Spec;
+                if (s.Color.a > 0 && s.Soft != 0 && placed[j].Line.Overlaps(r)) return true;
+            }
+
+            return false;
         }
 
         /// <summary>

@@ -35,6 +35,9 @@ namespace Why.Frontier
 
         public Color Accent = FrontierLaw.People;
 
+        /// <summary>Every word of it is meant: on a wide screen nothing is cut and the source is not folded.</summary>
+        public bool Whole;
+
         public Card Row(string label, string value, float share = float.NaN, Color? color = null, float solid = 1)
         {
             Rows.Add(new CardRow { Label = label, Value = value, Share = share, Color = color ?? FrontierLaw.People, Solid = solid });

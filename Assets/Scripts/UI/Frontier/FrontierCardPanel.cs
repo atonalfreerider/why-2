@@ -274,8 +274,8 @@ namespace Why.UI
             float width = portrait ? canvas.x - 2 * HudKit.PortraitMargin : Width, inner = width - 2 * Pad;
             int most = portrait && !unfolded ? 5 : MaxRows, shownRows = Mathf.Min(card.Rows.Count, most);
             string says = card.Text ?? "", from = card.Source ?? "";
-            bool folds = false;
-            if (!unfolded && from.Length > 0)
+            bool folds = false, whole = card.Whole && !portrait;
+            if (!unfolded && !whole && from.Length > 0)
             {
                 string line = Folded(from, inner);
                 folds = line != from;
@@ -284,9 +284,9 @@ namespace Why.UI
 
             int words = Count(card.Title) + Count(card.Subtitle) + Count(says) + Count(from);
             for (int i = 0; i < shownRows; i++) words += Count(card.Rows[i].Label) + Count(card.Rows[i].Value);
-            if (words > MaxWords && !unfolded)
+            if (words > MaxWords && !unfolded && !whole)
             {
-                int whole = words;
+                int all = words;
                 string first = Sentence(says);
                 words += Count(first) - Count(says);
                 says = first;
@@ -296,7 +296,7 @@ namespace Why.UI
                     words -= Count(card.Rows[shownRows].Label) + Count(card.Rows[shownRows].Value);
                 }
 
-                if (cut.Add(pick.Kind + FrontierState.Lens)) Debug.Log($"[Why] frontier card '{pick.Kind}' under {FrontierState.Lens}: {whole} words, cut to {words}");
+                if (cut.Add(pick.Kind + FrontierState.Lens)) Debug.Log($"[Why] frontier card '{pick.Kind}' under {FrontierState.Lens}: {all} words, cut to {words}");
             }
 
             // a head with nothing left under it goes too

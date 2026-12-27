@@ -7,7 +7,7 @@ namespace Why.Frontier
 {
     /// <summary>
     /// The nine laws of competition and survival: which of them plays now, and which moment of it. One opens them by the word at the
-    /// foot of the screen, by the seed that hangs where a law can be seen at work, or from a picked thing; then one goes from law to
+    /// foot of the screen, by the stone that hangs where a law can be seen at work, or from a picked thing; then one goes from law to
     /// law, and each plays until one goes on. Main thread.
     /// </summary>
     public static class ChainLaws

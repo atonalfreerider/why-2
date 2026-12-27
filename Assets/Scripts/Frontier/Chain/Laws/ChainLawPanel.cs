@@ -176,7 +176,7 @@ namespace Why.Frontier
             pageText.lineSpacing = 6;
             close = new FrontierWord(page, "Close", "Close", FrontierUi.Small, FrontierUi.Quiet, () => open = false) { Reach = 8 };
 
-            told = UiFactory.Rect(FrontierUi.Sheet(canvas, "The seed"), "Told");
+            told = UiFactory.Rect(FrontierUi.Sheet(canvas, "The law's stone"), "Told");
             FrontierUi.Patch(told).rectTransform.Fill(-22, -12, -22, -12);
             toldText = FrontierUi.Bare(HudKit.Line(told, "Law", "", 16, FrontierUi.Bright, FontStyles.Normal, TextAlignmentOptions.Center));
             toldText.rectTransform.Fill();
@@ -456,7 +456,7 @@ namespace Why.Frontier
             enter.Text.text = at.HasValue ? Says(at.Value.law) : All;
         }
 
-        /// <summary>What the seed says when a finger has touched it, over it.</summary>
+        /// <summary>What the stone says when a finger has touched it, over it.</summary>
         void Told(string says, Vector2 at)
         {
             Vector2 size = UiFactory.CanvasSize;

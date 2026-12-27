@@ -7,10 +7,10 @@ using Why.UI;
 namespace Why.Frontier
 {
     /// <summary>
-    /// At rest the tree obeys the laws already, and now and then a seed says so: down as a thistle sends it out sails in, hangs for a
-    /// while at a thing in which a law can be seen at work, its body in the colours of what that thing works on, and sails on; some
-    /// time later the next one, for the next law and somewhere else. Pointing at it says the law, a click plays it; on a phone a touch
-    /// says it and a second one plays it.
+    /// At rest the tree obeys the laws already, and now and then a cut stone says so, for a law is one, as in the roots under the Big
+    /// Bang: it sails in, hangs point down for a while at a thing in which a law can be seen at work, its facets in the colours of what
+    /// that thing works on, and sails on; some time later the next one, for the next law and somewhere else. Pointing at it says the
+    /// law, a click plays it; on a phone a touch says it and a second one plays it.
     /// </summary>
     public sealed class ChainLawLight : GraphLayer
     {
@@ -24,10 +24,8 @@ namespace Why.Frontier
         /// <summary>How far a thing counts as far from another, in units of the chain; how much worse each further thing of a law shows it; how much dark one needs round it.</summary>
         const float Far = 1.6f, Later = 0.10f, Dark = 0.10f;
 
-        /// <summary>What it is made of, as Why/ChLawLight counts it: a breath of light, its body, its stalk, and its hairs, each of so many grains.</summary>
-        const int Breath = 1, Core = 14, Stalk = 16, Hairs = 22;
-
-        static int Along => SystemInfo.deviceType == DeviceType.Handheld ? 6 : 11;
+        /// <summary>How many facets it has, above its girdle and below, as Why/ChLawLight counts them.</summary>
+        const int Facets = 12;
 
         static readonly int WaitId = Shader.PropertyToID("_ClWait"), WayId = Shader.PropertyToID("_ClWaitWay"), OfId = Shader.PropertyToID("_ClWaitOf");
 
@@ -79,7 +77,7 @@ namespace Why.Frontier
 
             if (places.Count == 0) return;
             things = seen.ToArray();
-            body = AddMesh("Seed", Shape(), new Material(Shader.Find("Why/ChLawLight")) { name = "Law seed" });
+            body = AddMesh("Stone", Shape(), new Material(Shader.Find("Why/ChLawLight")) { name = "Law stone" });
             body.transform.SetParent(ChainRoot.Transform, false);
             body.enabled = false;
             Body = body;
@@ -93,25 +91,26 @@ namespace Why.Frontier
             FrontierShots.Setting("lawlight", v =>
             {
                 int k = places.FindIndex(p => ChainField.Now.Laws[p].id == v);
-                if (k < 0) Debug.LogError($"[Why] frontier shots: no seed hangs for the law '{v}'");
+                if (k < 0) Debug.LogError($"[Why] frontier shots: no stone hangs for the law '{v}'");
                 // so that a picture can be taken of it, it stays for a while
                 else (now, since, chosen, tell, hung, held) = (k, Sails, false, true, 0, 60);
             });
         }
 
+        /// <summary>The breath of light, a square with its corners; then the facets, each a triangle with the numbers of its corners.</summary>
         static Mesh Shape()
         {
-            int many = Breath + Core + Stalk + Hairs * Along;
-            Vector3[] at = new Vector3[many * 4];
-            int[] index = new int[many * 6];
-            for (int i = 0; i < many; i++)
+            Vector3[] at = new Vector3[4 + 3 * Facets];
+            int[] index = new int[6 + 3 * Facets];
+            for (int c = 0; c < 4; c++) at[c] = new Vector3(0, c < 2 ? -1 : 1, c % 2 == 0 ? -1 : 1);
+            (index[0], index[1], index[2], index[3], index[4], index[5]) = (0, 1, 2, 2, 1, 3);
+            for (int k = 0; k < 3 * Facets; k++)
             {
-                for (int c = 0; c < 4; c++) at[4 * i + c] = new Vector3(i, c < 2 ? -1 : 1, c % 2 == 0 ? -1 : 1);
-                int p = 4 * i, q = 6 * i;
-                (index[q], index[q + 1], index[q + 2], index[q + 3], index[q + 4], index[q + 5]) = (p, p + 1, p + 2, p + 2, p + 1, p + 3);
+                at[4 + k] = new Vector3(1 + k / 3, k % 3, 0);
+                index[6 + k] = 4 + k;
             }
 
-            Mesh mesh = new Mesh { name = "Law seed" };
+            Mesh mesh = new Mesh { name = "Law stone" };
             mesh.SetVertices(at);
             mesh.SetIndices(index, MeshTopology.Triangles, 0, false);
             mesh.bounds = ChainGpu.Stage;
@@ -119,7 +118,7 @@ namespace Why.Frontier
             return mesh;
         }
 
-        /// <summary>Looks for the places anew as soon as the tree has been laid anew; the seed is gone until they are found, and never jumps.</summary>
+        /// <summary>Looks for the places anew as soon as the tree has been laid anew; the stone is gone until they are found, and never jumps.</summary>
         void Lay()
         {
             if (looks == null && laid != ChainRoot.Version)
@@ -202,7 +201,7 @@ namespace Why.Frontier
                 return;
             }
 
-            // down that sails: it slows down as it comes, and is lifted away as it goes
+            // it slows down as it comes, and is lifted away as it goes
             float comes = Mathf.Pow(1 - Mathf.Clamp01(since / Sails), 2.2f), goes = Mathf.Pow(Mathf.Clamp01((since - stays) / Sails), 2.2f), t = GraphTime.Now, still = over ? 0 : 1;
             lean = Mathf.Lerp(lean, still * 0.105f * Mathf.Sin(1.2566f * t) + 0.35f * side * (goes - comes), 1 - Mathf.Exp(-5 * dt));
             Vector3 sway = still * 0.02f * new Vector3(Mathf.Sin(1.2566f * t), 0.6f * Mathf.Sin(1.9f * t + 1), 0);
@@ -216,7 +215,7 @@ namespace Why.Frontier
             }
 
             Shader.SetGlobalVector(WaitId, new Vector4(at.x, at.y, at.z, light * ChainRoot.Shown));
-            Shader.SetGlobalVector(WayId, new Vector4(lean, over ? 1 : 0, Along, now + 0.3f * hung));
+            Shader.SetGlobalVector(WayId, new Vector4(lean, over ? 1 : 0, 0, now + 0.3f * hung));
             Shader.SetGlobalVector(OfId, works);
             // while the pointer stays on it, its name stands there already
             if (told > 0 && FrontierPicks.Hovered?.Kind != "law")

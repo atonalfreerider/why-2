@@ -6,7 +6,7 @@ using Why.UI;
 namespace Why.Frontier
 {
     /// <summary>
-    /// The tree as it is seen at rest, wherever the camera is just now, to find where the seed of each law is seen best. It takes down
+    /// The tree as it is seen at rest, wherever the camera is just now, to find where the stone of each law is seen best. It takes down
     /// what it needs of the tree at once; the search (<see cref="Stands"/>) takes a tenth of a second and belongs on a worker thread.
     /// Should the tree be laid anew meanwhile, what it finds is worth nothing.
     /// </summary>

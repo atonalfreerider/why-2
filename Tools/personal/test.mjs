@@ -1,0 +1,30 @@
+// node Tools/personal/test.mjs     does the engine do what it says?
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { compare, decides, dice, kept, learnt, life, plain, robust, walk } from "./paths.mjs";
+
+const file = JSON.parse(readFileSync(new URL("./sample.json", import.meta.url)));
+const set = (path, v, f = file) => { const c = structuredClone(f); let o = c; const p = path.split("."); for (const k of p.slice(0, -1)) o = o[k]; o[p.at(-1)] = { ...o[p.at(-1)], v }; return c; };
+const go = (f, id, lives = 1500) => walk(plain(f), plain(f.plans[id]), { lives });
+const tests = {
+  "the same seed gives the same life": () => { const s = plain(file); assert.deepEqual(life(s, s.plans.help, 5, 60, 3).money, life(s, s.plans.help, 5, 60, 3).money); },
+  "chances come out as asked": () => { const d = dice(1); let b = 0, p = 0, n = 0, m = 0; const N = 40000; for (let i = 0; i < N; i++) { b += d.beta(0.06, 20) / N; p += d.poisson(2.5) / N; n += d.normal() / N; m += d.u() / N; }
+    assert(Math.abs(b - 0.06) < 0.002, b); assert(Math.abs(p - 2.5) < 0.04, p); assert(Math.abs(n) < 0.02, n); assert(Math.abs(m - 0.5) < 0.01, m); },
+  "who asks nobody sells nothing": () => { const x = go(set("ways.help.asksPerHour", 0), "help"); assert.equal(x.from.help, 0); assert.equal(x.free[59], 0); },
+  "more yes, more money": () => { assert(go(set("ways.help.yesWarm", 0.12), "help").from.help > go(set("ways.help.yesWarm", 0.03), "help").from.help * 1.1); },
+  "no offers, no job": () => assert.equal(go(set("ways.job.offers", 0), "job").from.job, 0),
+  "products come out as counted: 17 in 100 above 1,000 dollars a month, 5 in 100 above 10,000": () => {
+    const d = dice(2), y = plain(file).ways.product, N = 60000; let a = 0, b = 0; for (let i = 0; i < N; i++) { const l = Math.exp(y.mu + y.sigma * d.normal()); a += l > 1000 ? 1 : 0; b += l > 10000 ? 1 : 0; }
+    assert(Math.abs(a / N - 0.173) < 0.01, a / N); assert(Math.abs(b / N - 0.046) < 0.006, b / N); },
+  "taxes take more of each further dollar": () => { const t = plain(file).world.tax; assert.equal(kept(0, t), 0); assert(kept(1000, t) / 1000 > kept(20000, t) / 20000); assert(Math.abs(kept(1500, t) - 1350) < 1e-6); },
+  "a slump is there one month in seven or eight": () => { const w = plain(file).world; const share = w.slumpLasts / (w.slumpLasts + 1 / w.slumpStarts); assert(share > 0.11 && share < 0.16, share); },
+  "nobody moves out without the reserve": () => { const s = plain(file); for (let n = 0; n < 200; n++) { const x = life(s, s.plans.job, n, 60, 3); if (x.left >= 0) assert(x.money[x.left] + 18000 >= 3 * s.person.costOwn - 1e-6 - 18000); } },
+  "scattering costs": () => { const f = set("person.perWay", 0); assert(go(f, "scattered").end[2] >= go(file, "scattered").end[2]); },
+  "what decides is sorted and moves something": () => { const [d] = decides(file, "help", [x => x.free[23]], { lives: 300 }); assert(d.length > 20); assert(d[0].moves >= d.at(-1).moves); assert(d[0].moves > 0.05); },
+  "drawing the unsure numbers anew gives shares that add up to one": () => { const [r] = robust(file, [x => x.free[23]], { worlds: 20, lives: 40 }); assert(Math.abs(Object.values(r).reduce((a, x) => a + x.wins, 0) - 1) < 1e-9); },
+  "one's own count moves the usual share, slowly at first": () => { const a = learnt(0.06, 20, 0, 0).mean, b = learnt(0.06, 20, 20, 0).mean, c = learnt(0.06, 20, 20, 5).mean; assert(Math.abs(a - 0.06) < 1e-9); assert(b < a && b > 0.02); assert(c > 0.12); },
+};
+let bad = 0;
+for (const [name, f] of Object.entries(tests)) { try { f(); console.log("ok   ", name); } catch (e) { bad++; console.log("FAIL ", name, "\n      ", e.message.split("\n")[0]); } }
+console.log(bad ? `${bad} of ${Object.keys(tests).length} failed` : `all ${Object.keys(tests).length} hold`);
+process.exit(bad ? 1 : 0);

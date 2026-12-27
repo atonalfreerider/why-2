@@ -36,7 +36,7 @@ Likes: clouds of points with outlines and real occlusion; strong metaphors from 
 
 ## Standing permissions and limits
 
-- **No narration and no video is recorded until the owner approves it.** Single frames and short previews are fine. No calls to the voice service without an approval.
+- **No video and no audio is recorded or recorded again** (27 December 2026, the newest word: "just complete the graphics, coding, predictions"). Single frames to look at the work are fine. No calls to the voice service. The seven silent films stay as they are, although they show the old look.
 - **Real people**: as told lives only Elon Musk, Donald Trump and Oprah Winfrey. "Any other real person is a proposal until the user approves it." Others appear only with public figures' public data (the public list of
   the richest, the most followed, heads and owners of companies), at a company's seat, never at a home.
 - **Portraits**: public domain or free licence only, each with its source in the manifest.
@@ -48,6 +48,10 @@ Likes: clouds of points with outlines and real occlusion; strong metaphors from 
 - **Jev** is there for classification; since 27 December 2026 also "to be able to make predictive assessments" about public people, organisations and states. **Git**: "You have full Git control of main."
 
 ## The messages
+
+### 8. On 27 December 2026, a little after noon
+
+"don't re-record any videos or audio. just complete the graphics, coding, predictions"
 
 ### 7. On 27 December 2026
 

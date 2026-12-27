@@ -1,0 +1,110 @@
+{
+  "about": "A made-up person. Nothing here is about anybody. Numbers marked counted come from Tools/laws/ways; told is what the person says; judged is a guess with its range.",
+  "start": "2027-01",
+  "person": {
+    "name": "Alex Mercer (made up)",
+    "cash": {"v": 12000, "kind": "told", "name": "money at hand"},
+    "debt": {"v": 18000, "kind": "told", "name": "debt"},
+    "debtPay": {"v": 300, "kind": "told", "name": "paid back each month"},
+    "income": {"v": 1200, "kind": "told", "name": "small income that comes anyway"},
+    "costNow": {"v": 1900, "lo": 1600, "hi": 2400, "kind": "told", "name": "what a month costs now, at a friend's"},
+    "costOwn": {"v": 5200, "lo": 4200, "hi": 6200, "kind": "told", "name": "what a month of one's own costs"},
+    "reserve": {"v": 3, "kind": "judged", "name": "months of cost kept before moving out"},
+    "hours": {"v": 45, "lo": 30, "hi": 55, "kind": "told", "name": "good hours in a week"},
+    "perWay": {"v": 10, "lo": 5, "hi": 20, "kind": "judged", "name": "hours a month that each open way costs before anything is done on it"},
+    "illStarts": {"v": 0.006, "lo": 0.003, "hi": 0.012, "kind": "judged", "name": "chance in a month to fall out for a while"},
+    "illLasts": {"v": 3, "kind": "judged", "name": "months it lasts"},
+    "illKeeps": {"v": 0.25, "kind": "judged", "name": "share of the hours that stay"},
+    "doors": {"v": 40, "kind": "told", "name": "people who know the work at first hand"},
+    "counts": {"v": 500, "kind": "judged", "name": "from this much in a month it counts as money"},
+    "out": {"v": 0, "kind": "told", "name": "lives on their own at the start"}
+  },
+  "world": {
+    "slumpStarts": {"v": 0.0156, "kind": "counted", "name": "chance in a month that a slump begins"},
+    "slumpLasts": {"v": 10, "kind": "counted", "name": "months a slump lasts"},
+    "slumpShare": {"v": 0.02, "kind": "judged", "name": "chance that it is there at the start"},
+    "slumpAsks": {"v": 0.65, "lo": 0.45, "hi": 0.85, "kind": "judged", "name": "share of offers and orders left in a slump"},
+    "slumpLoses": {"v": 1.7, "lo": 1.3, "hi": 2.2, "kind": "judged", "name": "times as many jobs lost in a slump"},
+    "tax": [[1500, 0.1], [8000, 0.27], [20000, 0.38], [1000000000, 0.45]]
+  },
+  "ways": {
+    "job": {
+      "offers": {"v": 0.13, "lo": 0.06, "hi": 0.22, "kind": "judged", "name": "offers in a month at 20 hours of search a week"},
+      "pay": {"v": 118000, "lo": 90000, "hi": 145000, "kind": "judged", "name": "middle pay of an offer, a year"},
+      "spread": {"v": 0.33, "kind": "counted", "name": "how far offers lie apart"},
+      "lost": {"v": 0.012, "lo": 0.008, "hi": 0.02, "kind": "counted", "name": "chance in a month to lose it"},
+      "hours": {"v": 42, "kind": "judged", "name": "hours a week it takes"},
+      "doors": {"v": 8, "kind": "judged", "name": "people a year who get to know the work"}
+    },
+    "help": {
+      "warm": {"v": 40, "lo": 20, "hi": 80, "kind": "told", "name": "people one can ask who know one"},
+      "yesWarm": {"v": 0.06, "lo": 0.02, "hi": 0.14, "kind": "judged", "name": "paid orders for each warm ask"},
+      "yesCold": {"v": 0.006, "lo": 0.002, "hi": 0.015, "kind": "judged", "name": "paid orders for each cold ask"},
+      "weight": {"v": 20, "kind": "judged", "name": "how many asks the usual share is worth"},
+      "asksPerHour": {"v": 0.8, "lo": 0.4, "hi": 1.5, "kind": "judged", "name": "asks for each hour of selling"},
+      "size": {"v": 4500, "lo": 2000, "hi": 9000, "kind": "judged", "name": "middle size of an order"},
+      "sizeSpread": {"v": 0.8, "kind": "judged", "name": "how far orders lie apart"},
+      "rate": {"v": 110, "lo": 70, "hi": 170, "kind": "judged", "name": "paid for an hour of work"},
+      "refers": {"v": 1.0, "lo": 0.3, "hi": 2, "kind": "judged", "name": "new warm people from each finished order"},
+      "stays": {"v": 0.2, "lo": 0.08, "hi": 0.35, "kind": "judged", "name": "share of customers that stay on a monthly fee"},
+      "monthly": {"v": 2000, "lo": 1000, "hi": 3500, "kind": "judged", "name": "the monthly fee"},
+      "ends": {"v": 0.12, "lo": 0.06, "hi": 0.2, "kind": "judged", "name": "chance in a month that such a customer leaves"},
+      "unpaid": {"v": 0.06, "lo": 0.02, "hi": 0.12, "kind": "judged", "name": "share of orders never paid"},
+      "drift": {"v": 0.1, "lo": 0, "hi": 0.25, "kind": "judged", "name": "fall of the price in a year"}
+    },
+    "circle": {
+      "pool": {"v": 900, "lo": 300, "hi": 2500, "kind": "told", "name": "people of the circle one can reach"},
+      "grows": {"v": 200, "lo": 50, "hi": 500, "kind": "judged", "name": "new ones in a year"},
+      "buys": {"v": 0.015, "lo": 0.005, "hi": 0.04, "kind": "judged", "name": "share that buys at one launch"},
+      "weight": {"v": 150, "kind": "judged", "name": "how many people the usual share is worth"},
+      "price": {"v": 180, "lo": 90, "hi": 350, "kind": "told", "name": "price"},
+      "partner": {"v": 0.3, "lo": 0, "hi": 0.5, "kind": "told", "name": "share of a partner"},
+      "fees": {"v": 0.07, "kind": "counted", "name": "share of the shop"},
+      "refund": {"v": 0.06, "lo": 0.02, "hi": 0.12, "kind": "judged", "name": "money back"},
+      "make": {"v": 160, "lo": 80, "hi": 320, "kind": "judged", "name": "hours of making before the first launch"},
+      "every": {"v": 4, "kind": "judged", "name": "months between launches"}
+    },
+    "product": {
+      "make": {"v": 500, "lo": 250, "hi": 900, "kind": "judged", "name": "hours of making before it is out"},
+      "seen": {"v": 0.4, "lo": 0.15, "hi": 0.7, "kind": "judged", "name": "share of products that anybody sees at all (the count leaves the unseen out)"},
+      "mu": {"v": 3.99, "kind": "counted", "name": "middle monthly income of a product after two years, as a logarithm"},
+      "sigma": {"v": 3.1, "kind": "counted", "name": "how far products lie apart"},
+      "edge": {"v": 1, "lo": 0.4, "hi": 3, "kind": "judged", "name": "how much better than the usual maker"},
+      "alike": {"v": 0.4, "lo": 0, "hi": 0.7, "kind": "judged", "name": "how much one product foretells the next"},
+      "grows": {"v": 8, "kind": "judged", "name": "months until two thirds of the level"},
+      "costs": {"v": 0.25, "lo": 0.1, "hi": 0.45, "kind": "judged", "name": "share for the shop and for running it"},
+      "ends": {"v": 0.015, "lo": 0.005, "hi": 0.03, "kind": "judged", "name": "chance in a month that it dies"},
+      "enough": {"v": 2000, "kind": "judged", "name": "with this much a month no new one is begun"},
+      "cap": {"v": 150000, "kind": "judged", "name": "most a month one person can hold"},
+      "multiple": {"v": 2.5, "lo": 1, "hi": 4, "kind": "judged", "name": "what it is worth, in years of its income"}
+    },
+    "stipend": {
+      "starts": {"v": 0, "kind": "told", "name": "chance in a month that other paid work begins"},
+      "pays": {"v": 0, "kind": "told", "name": "what it pays a month"},
+      "ends": {"v": 1, "kind": "judged", "name": "chance in a month that it ends"}
+    },
+    "windfall": {
+      "chance": {"v": 0, "kind": "told", "name": "chance of a sum that comes once"},
+      "within": {"v": 24, "kind": "told", "name": "within so many months"},
+      "pays": {"v": 0, "kind": "told", "name": "the sum"}
+    }
+  },
+  "plans": {
+    "as-before": {"name": "As before", "what": "Go on making things, ask hardly anybody.", "rows": [{"hours": {"product": 1}, "ships": 0.35}]},
+    "job": {"name": "A job first", "what": "Look for a well paid job until one is there; build one thing beside it.", "rows": [
+      {"when": {"job": false}, "hours": {"search": 0.8, "help": 0.2}},
+      {"when": {"job": true}, "hours": {"product": 1}}]},
+    "help": {"name": "Sell one's help first", "what": "Ask, deliver, ask again; build when six months are saved.", "rows": [
+      {"when": {"cash": 6}, "hours": {"help": 0.6, "product": 0.4}},
+      {"hours": {"help": 1}}]},
+    "circle": {"name": "One narrow circle first", "short": "One narrow circle", "what": "Make one thing for people who already gather, sell it launch by launch.", "rows": [
+      {"when": {"before": 12}, "hours": {"circle": 1}},
+      {"hours": {"circle": 0.4, "help": 0.6}}]},
+    "product": {"name": "A product first", "what": "One product, brought to buyers; the next one if it stays small.", "rows": [{"hours": {"product": 1}}]},
+    "two-legs": {"name": "Job or help, whichever comes first", "short": "Job or help", "what": "Search and ask at the same time; after that one bet at a time.", "rows": [
+      {"when": {"job": true}, "hours": {"product": 1}},
+      {"when": {"cash": 6}, "hours": {"help": 0.5, "product": 0.5}},
+      {"hours": {"search": 0.45, "help": 0.55}}]},
+    "scattered": {"name": "A little of everything", "what": "All ways at once.", "rows": [{"hours": {"search": 0.2, "help": 0.2, "circle": 0.2, "product": 0.4}}]}
+  }
+}

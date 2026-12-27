@@ -14,7 +14,7 @@ namespace Why.Frontier
 
         public override float Seconds => 9.5f;
         public override float Best => 0.158f;
-        public override string Light => "A hundred leaves are all that factories made";
+        public override string Light => "A hundred plates are all that factories made";
 
         struct Tree
         {

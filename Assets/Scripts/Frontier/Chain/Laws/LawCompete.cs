@@ -16,7 +16,7 @@ namespace Why.Frontier
 
         public override float Seconds => 9.5f;
         public override float Best => 0.86f;
-        public override string Light => "One leaf of gold is one dollar of a price of $100";
+        public override string Light => "One plate of gold is one dollar of a price of $100";
 
         static readonly Vector3 made = new Vector3(0.12f, 0.70f, 0.18f);
         float rim, radius;
@@ -118,7 +118,7 @@ namespace Why.Frontier
             Vector3 over = new Vector3(0, middle + crown.y + 0.16f, 0);
             Words[0] = new LawWord { Text = Price(makers), At = over, Shown = 1, Large = true };
             Words[1] = new LawWord { Text = makers == 0 && t >= Opens ? "the patent ends" : Who[makers], At = over, Shown = 1, Quiet = true };
-            if (Tall) Words[2] = new LawWord { Text = "one leaf of gold is one dollar", At = Below, Shown = 1, Quiet = true };
+            if (Tall) Words[2] = new LawWord { Text = "one plate of gold is one dollar", At = Below, Shown = 1, Quiet = true };
         }
 
         static readonly string[] Who = { "one maker of a medicine", "one copies it", "two copy it", null, "four copy it", null, "six copy it" };

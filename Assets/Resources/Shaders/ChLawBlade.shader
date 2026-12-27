@@ -1,5 +1,5 @@
-// What a law's plants wear: leaves with a rib and veins, the scales of a cup, the thorns that states throw at each other, a coin. Where a
-// blade is follows from the moment of the play alone: on its twig, on its way to the ground or to another's crown, or lying there.
+// What a law's plants wear: flat triangle plates, the scales of a cup, the thorns that states throw at each other, a coin. Where a piece is
+// follows from the moment of the play alone: on its twig, on its way to the ground or to another's crown, or lying there.
 Shader "Why/ChLawBlade"
 {
     SubShader
@@ -150,9 +150,10 @@ Shader "Why/ChLawBlade"
                 light *= coin ? 1 : ClDusk(at.y);
                 float half_ = 0.5 * size, u = v.pos.y, w = v.pos.z, px;
                 if (!thorn && !coin && !rests && s <= 0) at += (along * turn + across * ChSway(luck.z, floor(3 + 4 * luck.x)) * wind) * size * (scale ? 0 : 0.09);
-                float broad = scale ? f.z : thorn ? 0.155 : coin ? 1 : 0.50;
+                float broad = scale ? f.z : thorn ? 0.155 : coin ? 1 : 0.866;
                 float3 q = at + along * (u * half_) + across * (w * broad * (scale ? size * 0.5 : half_));
-                q += look * (scale ? -0.07 * w * w * broad * size : thorn || coin ? 0 : (-0.26 * u * u + 0.20 * abs(w) * broad) * half_);
+                // a plate is flat; a scale is bent round
+                if (scale) q += look * (-0.07 * w * w * broad * size);
                 if (thorn) q += across * (0.07 * (1 - u * u) * half_ * (luck.x < 0.5 ? -1 : 1));
                 o.positionCS = ChainClip(q, px);
                 o.at = float4(u, w, luck.x, half_ * px);
@@ -194,13 +195,11 @@ Shader "Why/ChLawBlade"
                 float2 mirror = float2(v > 0 ? 1 : -1, abs(v));
                 if (shape < 0.5)
                 {
-                    float x = 0.5 * v, w = 0.48 * (1 - pow(min(abs(u), 1), 2.1)) * (1 - 0.30 * u), a = abs(x), q = a / max(w, 1e-3);
-                    d = min(w - a, 1 - abs(u));
-                    float rib = x / max(0.040, 0.9 / px), fine = smoothstep(9, 24, px);
-                    tone = 0.50 + 0.42 * exp(-rib * rib) + 0.26 * lerp(0.5, 0.5 + 0.5 * cos((a * 1.5 + u) * 26), fine) + 0.24 * pow(saturate(q), 5) + 0.05 * (u + 1);
-                    tone *= 1 + 0.40 * i.colour.a * mirror.x;
-                    // grain: a leaf is made of points, as everything here
-                    tone *= lerp(1, 0.78 + 0.44 * ChHash(floor(float2(u * 0.5, x) * 46) + i.at.z * 97), smoothstep(14, 34, px));
+                    // a triangle in one tone, its point the way it points, with a fine light on its sides
+                    float x = 0.866 * v;
+                    d = 0.5 - max(-u, 0.5 * u + 0.866 * abs(x));
+                    tone = 0.80 + 0.55 * exp(-max(0, d) / max(fwidth(d), 1e-4) * 0.8) + 0.06 * u;
+                    tone *= 1 + 0.30 * i.colour.a;
                     float across = (0.75 * u + 1.7 * x - i.shine.y) * 3.0;
                     tone = lerp(tone, tone * (0.78 + 0.62 * exp(-across * across)), i.shine.x);
                 }
@@ -215,13 +214,13 @@ Shader "Why/ChLawBlade"
                 }
                 else if (shape > 2.5)
                 {
-                    // a coin: a raised rim, and a small leaf struck into its face
+                    // a coin: a raised rim, and a small triangle struck into its face
                     float r = length(float2(u, v)), lit = dot(float2(v, u), float2(-0.46, 0.89)) / max(r, 1e-3), fine = smoothstep(6, 12, px);
                     float2 q = float2(0.82 * v + 0.57 * u, 0.82 * u - 0.57 * v);
-                    float l = clamp(q.y / 0.55, -1, 1), leaf = smoothstep(-0.03, 0.05, 0.27 * (1 - l * l) * (1 - 0.35 * l) - abs(q.x)) * step(abs(l), 0.99);
+                    float struck = smoothstep(-0.03, 0.05, 0.22 - max(-q.y, 0.5 * q.y + 0.866 * abs(q.x)));
                     d = 1 - r;
                     tone = lerp(0.66 + 0.26 * u - 0.14 * v, 0.95 + 0.75 * lit, smoothstep(0.74, 0.82, r)) - 0.34 * fine * exp(-pow((r - 0.75) / 0.05, 2));
-                    tone += fine * leaf * ((q.x < 0 ? 0.62 : 0.16) + 0.45 * exp(-q.x * q.x * 1200));
+                    tone += fine * struck * (q.x < 0 ? 0.62 : 0.16);
                 }
                 else
                 {

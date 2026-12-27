@@ -31,10 +31,10 @@ namespace Why.Frontier
             Say("Money runs down from buyer to seller.", "What stays beyond\nthe usual is gold."),
             Say("The deeper the cup, the longer rivals need to get in.", "At the top the cups are shallow."),
             Say("White rises from whatever people watch.", "Most of what carries it nobody sees."),
-            Say("The surer a leaf, the more solid it is.", "Click one: what may become of it?")
+            Say("The surer a plate, the more solid it is.", "Click one: what may become of it?")
         };
 
-        static readonly string First = Say("Everything stands on what it needs.", "At the top: machines that think."), Touch = Say("The surer a leaf, the more solid it is.", "Touch one: what may become of it?");
+        static readonly string First = Say("Everything stands on what it needs.", "At the top: machines that think."), Touch = Say("The surer a plate, the more solid it is.", "Touch one: what may become of it?");
 
         static string Say(string plain, string bright) => $"{plain}\n<b><cspace=-0.04em><color=#FFFFFF>{bright}</color></cspace></b>";
 

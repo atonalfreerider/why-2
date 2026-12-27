@@ -311,7 +311,7 @@ namespace Why.Frontier
         {
             if (net == null || told == net.Now) return;
             told = net.Now;
-            light = $"One leaf is ${ChainWords.Count(LeafWorth)} that {(net.Today ? "stays there in a year" : "stayed there in the year")}";
+            light = $"One plate is ${ChainWords.Count(LeafWorth)} that {(net.Today ? "stays there in a year" : "stayed there in the year")}";
         }
 
         // ---- the names of the first glance

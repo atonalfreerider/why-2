@@ -17,7 +17,7 @@ namespace Why.Frontier
 
         public override float Seconds => 10;
         public override float Best => 0.915f;
-        public override string Light => "One leaf of gold is one cent";
+        public override string Light => "One plate of gold is one cent";
 
         /// <summary>One doubling: the year by whose end it was complete, what a watt cost in that year, in cents, and how often as many had been made as at first.</summary>
         struct Beat
@@ -281,7 +281,7 @@ namespace Why.Frontier
             Words[2] = new LawWord { Text = is_.Made, At = new Vector3(treeX, high, 0), Shown = now > 0 ? 1 : 0, Large = true };
             Words[3] = new LawWord { Text = now > 0 ? before : "all the solar panels of " + is_.Says, At = Words[2].At, Shown = 1, Quiet = true };
             Words[4] = new LawWord { Text = is_.Says, At = Below, Shown = 1, Large = true };
-            if (Tall) Words[5] = new LawWord { Text = "one leaf of gold is one cent", At = Below, Shown = 1, Quiet = true };
+            if (Tall) Words[5] = new LawWord { Text = "one plate of gold is one cent", At = Below, Shown = 1, Quiet = true };
         }
     }
 }

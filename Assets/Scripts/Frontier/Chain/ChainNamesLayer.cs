@@ -62,6 +62,9 @@ namespace Why.Frontier
     /// </summary>
     public sealed class ChainNamesLayer : GraphLayer
     {
+        /// <summary>The name of the picked one (null: nothing is picked): what stands under it asks where it is.</summary>
+        internal static LabelSpec PickedName { get; private set; }
+
         public override int Order => 80;
 
         /// <summary>Names at the first glance, how many more each time the camera comes twice as near, and how many fewer twice as far; some stay.</summary>
@@ -277,6 +280,7 @@ namespace Why.Frontier
                 return;
             }
 
+            PickedName = ChainState.Picked != null ? names[ChainState.Picked.Index].Spec : null;
             float dt = GraphTime.Delta;
             bool lit = ChainState.Main != null || ChainState.Land >= 0, stops = ChainState.Shock != null;
             // while what belongs to a pick still grows they stay as they are; and what has been laid anew stands nowhere yet: until it does they are gone

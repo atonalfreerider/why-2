@@ -1,8 +1,8 @@
 // The wood of the tree, cut like crystal (Docs/handoff/forms.md). A limb runs from what is needed up to what needs it, as thick as all the
 // leaves it carries. It is a row of straight pieces with flat faces, each piece turned a little against the last: every long face is of one
 // tier, as many faces to a tier as its true share of the work; where nobody can go round who delivers it is drawn together to a wrist.
-// What is paid runs down in it, one face lighting as the one above goes out. Knots, twigs and roots are of the same crystal; a ring of
-// steel stands where a state can close the way. Seen from far the faces fall together to three.
+// What is paid runs down in it, one face lighting as the one above goes out. Knots, twigs and roots are of the same crystal. Seen from far the
+// faces fall together to three.
 Shader "Why/ChWood"
 {
     SubShader
@@ -29,7 +29,6 @@ Shader "Why/ChWood"
             #include "ChSap.hlsl"
 
             float _ChLift;      // on the stage of one moat the crown stands so much higher, in its heights (ChLeaf)
-            float4 _ChRing[8];  // the necks with a ring: link, place along it, how much of it is there
 
             // pixels half the thinnest limb is broad: what is finer is darker
             #define CH_LEAST 0.75
@@ -39,7 +38,7 @@ Shader "Why/ChWood"
             struct Attributes
             {
                 float3 pos : POSITION;      // a limb: slot, piece along it (-1 and M: the pointed ends), face round it. A part: the middle of its lobe
-                float4 part : TEXCOORD0;    // a limb: code of the corner, pieces, faces. A part: node, what (0 knot, 1 twig, 2 root, 3 ring), place along it, turn round it
+                float4 part : TEXCOORD0;    // a limb: code of the corner, pieces, faces. A part: node, what (0 knot, 1 twig, 2 root), place along it, turn round it
                 #if defined(CH_PARTS)
                 float4 more : TEXCOORD1;    // which of them, how many there are, its part of the wood, chance
                 float4 cut : TEXCOORD2;     // face, faces, code of the corner, piece
@@ -68,7 +67,7 @@ Shader "Why/ChWood"
             };
 
             // A place on a finger: it begins inside the root and leaves it the way that goes, then it spreads over the stone and down into the
-            // rock. fork: how far to the side a branch has gone at its end, from: where that leaves the finger
+            // ground. fork: how far to the side a branch has gone at its end, from: where that leaves the finger
             float3 Along(Finger f, float u, float fork, float from)
             {
                 float v = 1 - u, away = saturate((u - from) / max(1 - from, 1e-3));
@@ -130,35 +129,6 @@ Shader "Why/ChWood"
                 ChCorner(code, a_, b_, bary);
                 o.bary = bary;
                 if (_ChShow.x <= 0) return o;
-                if (what == 3)
-                {
-                    // a cuff of plain steel: straight pieces round it, a diamond in its cut
-                    float4 ring = _ChRing[i];
-                    int link = (int)(ring.x + 0.5);
-                    ChSapOf p = ChainSap(link);
-                    // it stands where its limb has grown already
-                    ring.z *= smoothstep(0.85, 1, _ChShow.x) * saturate((ring.y - 1 + p.grown) / 0.1);
-                    if (ring.z <= 0.01) return o;
-                    float4 ends = ChainEnds(link);
-                    float3 d;
-                    float room;
-                    float4 q = ChHold(p, link, ring.y, ends.xy, d, room);
-                    float swell = ChSwell(ends.z), thick = ChainWood(link).thick, r = ChBreadth(p, link, thick, q.w, ChWrist(p, q.w), room);
-                    ChainClip(q.xyz, px);
-                    // the ring goes round the limb (the pieces along it), its cut is a diamond (the faces)
-                    float scale = Pixel(), a = 6.2831853 * t, b = 6.2831853 * v.part.w;
-                    float tall = max(0.020 * swell + 0.22 * r, 2.4 * scale / px), wall = max(0.007 * swell + 0.05 * r, 1.0 * scale / px), out_ = max(r * 1.09, 1.8 * scale / px) + wall * 0.6;
-                    float3 side = normalize(cross(d, p.hold)), back = cross(side, d), nn = side * cos(a) + back * sin(a);
-                    float3 at = q.xyz + (nn * (out_ + wall * cos(b)) + d * tall * sin(b)) * ring.z;
-                    o.turns = ChTurns(code, 1, 1, 0.5, 0.5);
-                    o.face = float4(3, ChHash(float2(k + 0.5, (int)(v.cut.w + 0.5) + 3)), 0, 0);
-                    o.light = float4(ChainWood(link).light, 0, 1, 1);
-                    o.at = TransformObjectToWorld(at);
-                    o.positionCS = ChainClip(at, px);
-                    o.light.x *= ChHaze(o.positionCS.w);
-                    return o;
-                }
-
                 ChNode node = ChainNode(i);
                 float4 foot = ChainFoot(i), leaves = ChainLeaves(i);
                 float2 grain = ChainGrain(i);
@@ -214,7 +184,7 @@ Shader "Why/ChWood"
                 }
                 else
                 {
-                    // a root ends as a claw: its wood parts into fingers, thinner and thinner into the rock; some fork on the way
+                    // a root ends as a claw: its wood parts into fingers, thinner and thinner into the ground; some fork on the way
                     here *= there.y;
                     if (here <= 0.02) return o;
                     Finger e;

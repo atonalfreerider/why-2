@@ -106,7 +106,7 @@ namespace Why.UI
         readonly List<ChainNet.Link> why = new List<ChainNet.Link>();
         readonly List<ChainNet.Node> own = new List<ChainNet.Node>();
         readonly List<(int node, float rank)> called = new List<(int, float)>();
-        readonly List<(LabelSpec spec, Rect letters, float em)> names = new List<(LabelSpec, Rect, float)>();
+        readonly List<(LabelSpec spec, Rect letters, float em)> names = new List<(LabelSpec, Rect, float)>(), shownNow = new List<(LabelSpec, Rect, float)>();
         readonly List<(string head, string text)> known = new List<(string, string)>();
         readonly List<Action> later = new List<Action>();
 
@@ -116,6 +116,9 @@ namespace Why.UI
         /// <summary>Where the words about the picked thing end, from the top: what others have to say of it goes there.</summary>
         internal static float Foot { get; private set; }
 
+        /// <summary>Where the button waits in the column, and whether it has left it for the name of the picked one.</summary>
+        float stopRow;
+        bool stopUnder;
         float whoFoot, sheetTop, nameWide, moreAt, looks, end, endGoal, push, pushTo = -1, pushMost, glide, grabbed, share, filled, levelOn, columnX, stopLit;
         Reason held, last;
 
@@ -215,7 +218,7 @@ namespace Why.UI
                 hit.raycastPadding = tall ? new Vector4(-6, -9, -6, -9) : new Vector4(-10, -8, 0, -8);
             }
 
-            /// <summary>Its place on a wide screen, from the top left corner: there the rock may pass behind the letters, so a shade without an edge lies between.</summary>
+            /// <summary>Its place on a wide screen, from the top left corner: there the ground may pass behind the letters, so a shade without an edge lies between.</summary>
             public void Stand(float x, float width)
             {
                 HudKit.PlaceTopLeft(Rect, x, Y, new Vector2(width, High));
@@ -378,7 +381,7 @@ namespace Why.UI
             FrontierUi.Patch(pointer).rectTransform.Fill(-30, -16, -30, -44);
             pointed = Text(pointer, "Words", 15, FrontierUi.Plain);
             pointed.rectTransform.Fill();
-            blocks = new[] { who, sheet, column, over.rectTransform, under.rectTransform };
+            blocks = new[] { who, sheet, column, over.rectTransform, under.rectTransform, stopRect };
             foreach (RectTransform block in blocks) LabelSystem.KeepClear(block);
             pointerFade = new UiFade(pointer.gameObject, 0, 7, false);
             fade = new UiFade(content.gameObject, 0, 4, true);
@@ -768,12 +771,14 @@ namespace Why.UI
             y += share > 0 ? 12 : 0;
             float u = Put(unknown, 0, y, Words);
             y += u + LayMoat(y + u + 24) + 14;
-            HudKit.PlaceTopLeft(stopRect, 0, y, new Vector2(HudKit.Measure(stopText, stopText.text).x + 34, 36));
+            // of a picked thing the button stands under its name, once that is seen (LayStop); of a land here
+            (stopRow, stopUnder) = (y, false);
+            HudKit.PlaceTopLeft(stopRect, 0, y, new Vector2(HudKit.Measure(stopText, stopText.text).x + 34, 44));
             more.Show(known.Count > 0);
             more.Text.text = unfolded ? "less" : "more";
             more.Reach = 5;
-            more.Place(stopRect.sizeDelta.x + 18, y + 18);
-            y += 36;
+            more.Place(stopRect.sizeDelta.x + 18, y + 22);
+            y += 44;
             ahead.Show(ChainFate.Known(ChainState.Picked));
             if (ChainFate.Known(ChainState.Picked)) ahead.Place(0, (y += 32) - 12);
             moreFade.Show(unfolded);
@@ -781,6 +786,38 @@ namespace Why.UI
             HudKit.PlaceTopLeft(who, HudKit.Margin, NameWide, new Vector2(Broad(), y));
             Foot = whoFoot = NameWide + y;
             Stack(size, pose);
+        }
+
+        /// <summary>
+        /// The button stands under the name of the picked one; while that name is not to be seen it waits in the column at the left, where
+        /// it takes the place of "more". It must not stand first where the name wants to be, or the name would go elsewhere.
+        /// </summary>
+        void LayStop(Vector2 size)
+        {
+            ChainNet.Node n = ChainState.Picked;
+            if (upright || n == null) return;
+            LabelSpec name = ChainNamesLayer.PickedName;
+            shownNow.Clear();
+            root.Labels.Shown(shownNow);
+            float scale = Mathf.Max(1e-4f, canvas.scaleFactor), wide = stopRect.sizeDelta.x;
+            Vector2 top = default;
+            bool seen = false;
+            foreach ((LabelSpec spec, Rect letters, float _) in shownNow)
+            {
+                if (spec == name) (top, seen) = (new Vector2(letters.center.x, letters.yMin) / scale - new Vector2(0, 9), true);
+            }
+
+            if (seen != stopUnder)
+            {
+                stopUnder = seen;
+                more.Place(seen ? 0 : wide + 18, stopRow + 22);
+                if (!seen) HudKit.PlaceTopLeft(stopRect, 0, stopRow, stopRect.sizeDelta);
+            }
+
+            if (!seen) return;
+            float x = Mathf.Round(Mathf.Clamp(top.x - 0.5f * wide, HudKit.Margin, size.x - HudKit.Margin - wide));
+            float y = Mathf.Round(Mathf.Clamp(size.y - top.y, ColumnTop, size.y - ColumnFootHigh - 44));
+            HudKit.PlaceTopLeft(stopRect, x - who.anchoredPosition.x, y + who.anchoredPosition.y, stopRect.sizeDelta);
         }
 
         /// <summary>How far to the right the words at the left run: beyond that there is room for the names of the picture.</summary>
@@ -1111,6 +1148,7 @@ namespace Why.UI
             Tint(stopFill, Color.Lerp(Glass, GlassLit, stopLit));
             Tint(stopRim, Alpha(FrontierUi.Bright, Mathf.Lerp(0.16f, 0.55f, stopLit)));
             Fill(dt);
+            LayStop(size);
             if (upright && Mathf.Abs(glide) > 1 && !PointerInput.Pressed)
             {
                 push = Mathf.Clamp(push + glide * dt, 0, pushMost);

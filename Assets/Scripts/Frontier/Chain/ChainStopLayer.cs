@@ -23,9 +23,12 @@ namespace Why.Frontier
         const float Fresh = 1.15f, Old = 0.09f, Cools = 1.4f;
 
         /// <summary>Letters, label pixels: a finger's screen is held further off its letters' size.</summary>
-        static float NameSize => ChainRoot.Upright ? 18.5f : 17f;
+        static float NameSize => Mathf.Max(ChainRoot.Upright ? 18.5f : 17f, Floor);
 
-        static float MainSize => ChainRoot.Upright ? 21f : 20f;
+        static float MainSize => Mathf.Max(ChainRoot.Upright ? 21f : 20f, Floor);
+
+        /// <summary>In a small window no line under a crown is under 13 px (the second is a little smaller than the name).</summary>
+        static float Floor => 13 / (0.94f * Mathf.Max(0.1f, ScreenLayout.LabelScale));
 
         /// <summary>All labels are drawn a little faint, so that a picked one stands out; what a stop does must be read at once.</summary>
         const float Strong = 1 / 0.85f;

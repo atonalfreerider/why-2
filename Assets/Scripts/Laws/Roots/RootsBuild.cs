@@ -47,9 +47,12 @@ namespace Why.Laws
             }
         }
 
-        public void Limb(Vector3 a, Vector3 oa, Vector3 b, Vector3 ob, Vector3 c, Vector3 oc, Vector4 info, Vector3 turns, float quiet)
+        /// <summary>goes: for each corner how much of it goes where the limb's figure goes, 0 to 1.</summary>
+        public void Limb(Vector3 a, Vector3 oa, Vector3 b, Vector3 ob, Vector3 c, Vector3 oc, Vector4 info, Vector3 turns, float quiet, Vector3 goes)
         {
             Face(a, b, c, info, turns, quiet, Vector3.zero);
+            int n = Turns.Count - 3;
+            for (int i = 0; i < 3; i++) Turns[n + i] = new Vector4(turns.x, turns.y, turns.z, goes[i]);
             Off.Add(oa);
             Off.Add(ob);
             Off.Add(oc);
@@ -98,8 +101,14 @@ namespace Why.Laws
 
         public float[][] Thick;
 
-        /// <summary>The dashes of each other universe.</summary>
-        public Vector3[][] OtherLines;
+        /// <summary>For each point of a limb how much of it goes where its figure goes (0 at the fork, 1 at the figure), and whose limb it is
+        /// (-1: a main limb).</summary>
+        public float[][] Goes;
+
+        public int[] LimbFigure;
+
+        /// <summary>Half the height of the stone of the Big Bang; how far toward the eye it stands before the limbs.</summary>
+        public const float Stone = 0.50f, StoneNear = 0.24f;
 
         public const float Widen = 1.55f;
 
@@ -113,9 +122,22 @@ namespace Why.Laws
             Pieces = new Dictionary<string, List<RootPart>>[d.forms.Length];
             for (int f = 0; f < d.forms.Length; f++) Figure(d, f);
             BigBang();
-            Cone(small);
+            Cone(d, small);
             Others(d, small);
             BuildLimbs(d, small);
+            if (Parts.Count > MostParts) Debug.LogError($"[Why] the roots have {Parts.Count} pieces, the shader holds {MostParts}");
+        }
+
+        /// <summary>How far a figure leans toward the eye, in degrees, so that one looks into the bowl, onto the floors and down the funnel.</summary>
+        public static float Tilt(string id) =>
+            id == "balance" ? 46 : id == "spread" ? 48 : id == "pull" ? 26 : id == "disorder" ? 14 : id == "game" ? 38 : id == "selection" ? 10 : 0;
+
+        /// <summary>A place of a figure as it stands, leaning about the figure's middle.</summary>
+        public static Vector3 Leaning(RootsData.Form form, Vector3 at)
+        {
+            float a = Tilt(form.id) * Mathf.Deg2Rad, c = Mathf.Cos(a), s = Mathf.Sin(a);
+            Vector3 r = at - form.At;
+            return form.At + new Vector3(r.x, c * r.y + s * r.z, c * r.z - s * r.y);
         }
 
         RootPart Part(int figure, Vector3 pivot, string name, float light = 1)
@@ -128,10 +150,6 @@ namespace Why.Laws
         void Figure(RootsData d, int f)
         {
             RootsData.Form form = d.forms[f];
-            // the rings that chase each other are small in the file for what they show; the saddle is turned so that both its ways show,
-            // the one that rises and the one that falls
-            if (form.id == "chase") form.size *= 1.3f;
-            if (form.id == "game") Turn(form, Quaternion.Euler(0, 36, 0));
             Vector3 at = form.At;
             float s = form.size;
             Plates[f] = new RootPart[form.plates.Length];
@@ -184,20 +202,6 @@ namespace Why.Laws
             }
 
             if (form.id == "scaling") Ball(f, "glider", at, 0.07f * s, Steel, 1.8f);
-        }
-
-        static void Turn(RootsData.Form form, Quaternion by)
-        {
-            foreach (RootsData.Plate q in form.plates)
-            {
-                q.At = by * q.At;
-                for (int i = 0; i < q.V.Length; i++) q.V[i] = by * q.V[i];
-            }
-
-            foreach (RootsData.Body b in form.bodies)
-            {
-                for (int i = 0; i < b.V.Length; i++) b.V[i] = by * b.V[i];
-            }
         }
 
         void Split(int f, RootsData.Body b, Vector3 at, float s, int hue, int faces)
@@ -308,25 +312,27 @@ namespace Why.Laws
             }
         }
 
+        /// <summary>The stone everything grows from: large, pale and free, a little before the limbs that come out of its lower side.</summary>
         void BigBang()
         {
-            RootPart p = Part(-1, Vector3.zero, "bang", 1.5f);
-            p.Half = 0.3f;
-            // a stone of twelve long facets
+            Vector3 middle = new Vector3(0, 0, -StoneNear);
+            RootPart p = Part(-1, middle, "bang", 2.0f);
+            p.Half = Stone * 0.8f;
+            // a cut stone of eight long facets, one edge toward the eye and a little to the side, so that the facets catch light differently
             Vector3[] ring = new Vector3[4];
-            for (int i = 0; i < 4; i++) ring[i] = new Vector3(Mathf.Cos(i * Mathf.PI / 2 + 0.4f), 0, Mathf.Sin(i * Mathf.PI / 2 + 0.4f)) * 0.24f;
+            for (int i = 0; i < 4; i++) ring[i] = middle + new Vector3(Mathf.Cos(i * Mathf.PI / 2 - 1.25f), 0, Mathf.Sin(i * Mathf.PI / 2 - 1.25f)) * (Stone * 0.78f);
             for (int i = 0; i < 4; i++)
             {
-                Figures.Face(ring[i], ring[(i + 1) % 4], new Vector3(0, 0.30f, 0), new Vector4(p.Index, Pale, 0, Rnd(0, 1)), new Vector3(0, 0, 0), 0.6f, Vector3.zero);
-                Figures.Face(ring[(i + 1) % 4], ring[i], new Vector3(0, -0.30f, 0), new Vector4(p.Index, Pale, 0, Rnd(0, 1)), new Vector3(0, 0, 0), 0.6f, Vector3.zero);
+                Figures.Face(ring[i], ring[(i + 1) % 4], middle + Vector3.up * Stone, new Vector4(p.Index, Pale, 0, Rnd(0, 1)), new Vector3(0, 0, 1), 0.5f, Vector3.zero);
+                Figures.Face(ring[(i + 1) % 4], ring[i], middle + Vector3.down * Stone, new Vector4(p.Index, Pale, 0, Rnd(0, 1)), new Vector3(0, 0, 1), 0.5f, Vector3.zero);
             }
         }
 
         /// <summary>The cone upward from the Big Bang: rings of loose planks, the higher the further apart, smaller and more tilted.</summary>
-        void Cone(bool small)
+        void Cone(RootsData d, bool small)
         {
-            float[] heights = { 0.42f, 0.68f, 0.95f, 1.22f };
-            int[] counts = { 9, 11, 12, 13 };
+            float[] heights = d.cone.heights;
+            int[] counts = d.cone.counts;
             for (int k = 0; k < heights.Length; k++)
             {
                 float h = heights[k], r = 0.14f + h * 0.6f;
@@ -350,11 +356,9 @@ namespace Why.Laws
         /// <summary>The four other universes: dark dashes along the lines of the file.</summary>
         void Others(RootsData d, bool small)
         {
-            OtherLines = new Vector3[d.others.Length][];
             for (int o = 0; o < d.others.Length; o++)
             {
                 Vector3[] line = d.others[o].Points;
-                OtherLines[o] = line;
                 float length = 0;
                 for (int i = 1; i < line.Length; i++) length += (line[i] - line[i - 1]).magnitude;
                 int n = Mathf.Clamp(Mathf.RoundToInt(length / (small ? 0.3f : 0.2f)), 3, 40);
@@ -388,27 +392,49 @@ namespace Why.Laws
             MainLimb = new int[d.questions.Length];
             Lines = new Vector3[d.roots.Length][];
             Thick = new float[d.roots.Length][];
+            Goes = new float[d.roots.Length][];
+            LimbFigure = new int[d.roots.Length];
             for (int l = 0; l < d.roots.Length; l++)
             {
                 RootsData.Limb limb = d.roots[l];
                 bool main = string.IsNullOrEmpty(limb.of);
+                int f = main ? -1 : Array.FindIndex(d.forms, x => x.id == limb.id);
+                LimbFigure[l] = f;
                 if (main) MainLimb[Array.FindIndex(d.questions, q => q.id == limb.id)] = l;
-                Vector3[] line = Smooth(limb.Points, main ? 4 : 4);
-                if (!main)
+                Vector3[] line = Smooth(limb.Points, 4);
+                float from = limb.thick[0] * Widen, to_ = limb.thick[1] * Widen;
+                if (main)
                 {
-                    int f = Array.FindIndex(d.forms, x => x.id == limb.id);
-                    SideLimb[f] = l;
-                    // it ends inside its figure, so that no end stands open before it
-                    Vector3 end = line[line.Length - 1], to = d.forms[f].At - end;
+                    // it comes out of the lower side of the stone, and runs on a little past its fork to a point: no end stands open
+                    Vector3 way = line[line.Length / 2].normalized;
+                    Vector3 root = new Vector3(way.x * Stone * 0.22f, -Stone * 0.55f, 0);
+                    for (int i = 0; i < line.Length; i++) line[i] += root * Mathf.Pow(1 - i / (float)(line.Length - 1), 2);
                     Array.Resize(ref line, line.Length + 1);
-                    line[line.Length - 1] = end + to * 0.28f;
+                    line[line.Length - 1] = line[line.Length - 2] + (line[line.Length - 2] - line[line.Length - 3]).normalized * (to_ * 1.6f);
+                }
+                else
+                {
+                    SideLimb[f] = l;
+                    from = Mathf.Max(from, 0.11f);
+                    // it ends in a point just inside the rim of its figure
+                    RootsData.Form form = d.forms[f];
+                    Vector3 tip = line[line.Length - 1];
+                    Vector3 rim = form.At + (tip - form.At).normalized * (form.size * 0.72f);
+                    Array.Resize(ref line, line.Length + 1);
+                    line[line.Length - 1] = rim;
                 }
 
                 Lines[l] = line;
-                float from = limb.thick[0] * Widen, to_ = limb.thick[1] * Widen;
-                if (!main) from = Mathf.Max(from, 0.11f);
                 Thick[l] = new[] { from, to_ };
-                Tube(l, line, from, to_, limb.share, main ? (small ? 7 : 10) : (small ? 6 : 8), main);
+                float[] goes = new float[line.Length];
+                float[] at = Along(line);
+                if (!main)
+                {
+                    for (int i = 0; i < line.Length; i++) goes[i] = Mathf.SmoothStep(0, 1, at[i]);
+                }
+
+                Goes[l] = goes;
+                Tube(l, line, from, to_, limb.share, main ? (small ? 7 : 10) : (small ? 6 : 8), main, goes);
                 if (main) continue;
                 // rootlets: short pointed twigs that leave the side roots, so that they read as roots and not as pipes
                 for (int k = 0; k < 3; k++)
@@ -420,9 +446,56 @@ namespace Why.Laws
                     Vector3 end = line[i] + (way * 0.55f + aside * 0.55f + Vector3.down * 0.25f) * Rnd(0.45f, 0.75f);
                     Vector3 bend = line[i] + (way * 0.35f + aside * 0.2f) * 0.5f;
                     Vector3[] twig = Smooth(new[] { line[i], bend, end }, 3);
-                    Tube(l, twig, Mathf.Lerp(from, to_, u) * 0.62f, 0.004f, limb.share, 4, false, u);
+                    Tube(l, twig, Mathf.Lerp(from, to_, u) * 0.62f, 0.004f, limb.share, 4, false, Same(twig.Length, goes[i]), u);
                 }
+
+                Grip(d.forms[f], l, line, limb, small);
             }
+        }
+
+        /// <summary>Fine roots that run on from near a side root's end into the pieces of its figure nearest to it: the root holds what grew
+        /// from it.</summary>
+        void Grip(RootsData.Form form, int l, Vector3[] line, RootsData.Limb limb, bool small)
+        {
+            int begin = Mathf.Max(1, line.Length - 4);
+            Vector3 tip = line[line.Length - 1], start = line[begin];
+            List<Vector3> pieces = new List<Vector3>();
+            foreach (RootsData.Plate q in form.plates)
+            {
+                if (q.grade != "fell") pieces.Add(Leaning(form, form.At + q.At * form.size));
+            }
+
+            pieces.Sort((a, b) => (a - tip).sqrMagnitude.CompareTo((b - tip).sqrMagnitude));
+            List<Vector3> held = new List<Vector3>();
+            float apart = form.size * 0.42f;
+            foreach (Vector3 q in pieces)
+            {
+                if (held.Count == (small ? 2 : 3)) break;
+                if (held.Exists(h => (h - q).magnitude < apart)) continue;
+                held.Add(q);
+                // it ends behind the piece
+                Vector3 end = q + new Vector3(0, 0, 0.04f);
+                Vector3 bend = Vector3.Lerp(start, end, 0.5f) + (tip - start) * 0.35f;
+                Vector3[] root = Smooth(new[] { start, bend, end }, 4);
+                Tube(l, root, Thick[l][1] * 0.62f, 0.012f, limb.share, 4, false, Same(root.Length, 1), 0.9f);
+            }
+        }
+
+        static float[] Same(int n, float v)
+        {
+            float[] a = new float[n];
+            for (int i = 0; i < n; i++) a[i] = v;
+            return a;
+        }
+
+        /// <summary>How far along a line each of its points lies, 0 to 1.</summary>
+        static float[] Along(Vector3[] line)
+        {
+            float[] u = new float[line.Length];
+            for (int i = 1; i < line.Length; i++) u[i] = u[i - 1] + (line[i] - line[i - 1]).magnitude;
+            float all = Mathf.Max(u[u.Length - 1], 1e-4f);
+            for (int i = 1; i < line.Length; i++) u[i] /= all;
+            return u;
         }
 
         static Vector3[] Smooth(Vector3[] p, int cut)
@@ -467,30 +540,26 @@ namespace Why.Laws
         }
 
         /// <summary>A limb cut like crystal: straight pieces with flat faces, each face of one tier, the tiers side by side as strands.</summary>
-        void Tube(int limb, Vector3[] line, float from, float to, int[] share, int n, bool main, float begins = -1)
+        void Tube(int limb, Vector3[] line, float from, float to, int[] share, int n, bool main, float[] goes, float begins = -1)
         {
             int m = line.Length;
             int[] counts = Faces(share, n);
             Vector3[,] ring = new Vector3[m, n + 1];
             Vector3 side = Vector3.zero;
-            float length = 0;
-            for (int i = 1; i < m; i++) length += (line[i] - line[i - 1]).magnitude;
-            float gone = 0;
-            float[] u = new float[m];
+            float[] u = Along(line);
             for (int i = 0; i < m; i++)
             {
-                if (i > 0) gone += (line[i] - line[i - 1]).magnitude;
-                u[i] = gone / Mathf.Max(length, 1e-4f);
                 Vector3 way = (line[Math.Min(i + 1, m - 1)] - line[Math.Max(i - 1, 0)]).normalized;
                 Vector3 first = Vector3.Cross(way, Vector3.back);
                 side = i == 0 ? first.normalized : (side - way * Vector3.Dot(side, way)).normalized;
                 if (side.sqrMagnitude < 0.5f) side = first.normalized;
                 Vector3 back = Vector3.Cross(side, way);
                 float r = Mathf.Lerp(from, to, Mathf.Pow(u[i], 0.85f));
-                // flared where it leaves the Big Bang, and every joint a little broader or narrower
-                if (main) r *= 1 + 0.45f * Mathf.Pow(1 - u[i], 6);
+                // slim where it leaves the stone, so that the stone stands free, and broad below it; every joint a little broader or narrower
+                if (main) r *= Mathf.Lerp(0.45f, 1.08f, Mathf.SmoothStep(0, 1, u[i] / 0.3f));
                 if (i > 0 && i < m - 1) r *= Rnd(0.86f, 1.14f);
-                if (i == m - 1 && begins >= 0) r = 0.002f;
+                // every end is a point
+                if (i == m - 1 || i == 0 && main) r = 0.002f;
                 float twist = (main ? 0.55f : 0.8f) * u[i];
                 for (int k = 0; k <= n; k++)
                 {
@@ -515,8 +584,9 @@ namespace Why.Laws
                     // the sides where two tiers meet are lit
                     float ea = tl != tier ? 1 : 0, eb = tr != tier ? 1 : 0;
                     // two facets of a face: (i,k) (i,k+1) (i+1,k+1) and (i,k) (i+1,k+1) (i+1,k)
-                    Limbs.Limb(a, ring[i, k], a, ring[i, k + 1], b, ring[i + 1, k + 1], new Vector4(limb, tier, s0, own), new Vector3(eb, 0, 0), 0.1f);
-                    Limbs.Limb(a, ring[i, k], b, ring[i + 1, k + 1], b, ring[i + 1, k], new Vector4(limb, tier, s1, own), new Vector3(0, ea, 0), 0.1f);
+                    float ga = goes[i], gb = goes[i + 1];
+                    Limbs.Limb(a, ring[i, k], a, ring[i, k + 1], b, ring[i + 1, k + 1], new Vector4(limb, tier, s0, own), new Vector3(eb, 0, 0), 0.1f, new Vector3(ga, ga, gb));
+                    Limbs.Limb(a, ring[i, k], b, ring[i + 1, k + 1], b, ring[i + 1, k], new Vector4(limb, tier, s1, own), new Vector3(0, ea, 0), 0.1f, new Vector3(ga, gb, gb));
                 }
             }
         }

@@ -601,11 +601,17 @@ namespace Why.Frontier
 
         // ---- every frame
 
+        bool turnsOurs;
+
         public override void Tick(GraphContext ctx, CameraRig camera)
         {
             if (owners == null || !ChainRoot.Ready) return;
             rig = camera;
-            rig.Turns = ChainRing.Near && FrontierMode.Now == Mode.Why ? Tilts : (Vector2?)null;
+            // only while its own ring is near, and let go once on leaving: others turn their own bodies the same way
+            bool turning = ChainRing.Near && FrontierMode.Now == Mode.Why;
+            if (turning) rig.Turns = Tilts;
+            else if (turnsOurs) rig.Turns = null;
+            turnsOurs = turning;
             ours = rig.Flying ? ours - GraphTime.Delta : 0;
             Year();
             Home();

@@ -23,7 +23,8 @@ Shader "Why/LwRoot"
             #pragma multi_compile_instancing
             #include "LwRoot.hlsl"
 
-            Texture2D<float4> _LwParts;     // a column for each piece: offset and size; turn; middle and light; lit, shown, place of a running light
+            Texture2D<float4> _LwParts;     // a column for each piece: offset and size; turn; middle and light; lit, shown, place of a running light;
+                                            // how far its figure has gone to a near look's place, and how large it is there
 
             struct Attributes
             {
@@ -54,12 +55,12 @@ Shader "Why/LwRoot"
                 UNITY_SETUP_INSTANCE_ID(v);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
                 int i = (int)(v.info.x + 0.5);
-                float4 move = _LwParts.Load(int3(i, 0, 0)), turn = _LwParts.Load(int3(i, 1, 0)), middle = _LwParts.Load(int3(i, 2, 0)), more = _LwParts.Load(int3(i, 3, 0));
+                float4 move = _LwParts.Load(int3(i, 0, 0)), turn = _LwParts.Load(int3(i, 1, 0)), middle = _LwParts.Load(int3(i, 2, 0)), more = _LwParts.Load(int3(i, 3, 0)), go = _LwParts.Load(int3(i, 4, 0));
                 float3 q = Turn(turn, v.pos - middle.xyz) * move.w + middle.xyz + move.xyz;
                 // the figure leans toward the eye
                 float3 r = q - v.home;
                 float c = cos(more.w), s = sin(more.w);
-                float3 p = LwPlace(v.home) + float3(r.x, c * r.y + s * r.z, c * r.z - s * r.y);
+                float3 p = LwPlace(v.home) + go.xyz + float3(r.x, c * r.y + s * r.z, c * r.z - s * r.y) * go.w;
                 o.at = TransformObjectToWorld(p);
                 o.positionCS = TransformWorldToHClip(o.at);
                 o.bary = v.bary;

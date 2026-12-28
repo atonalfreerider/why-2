@@ -30,7 +30,7 @@ namespace Why.Laws
             Show(ref begin, ref many, all, room, lane);
             int longest = 1;
             foreach (Thing t in things) longest = Mathf.Max(longest, t.Idea?.tests.Length ?? 0);
-            float left = tall ? room.x : room.x + 320, words = tall ? room.xMax - 78 : room.xMax - 196, step = Mathf.Min((words - 24 - left) / longest, tall ? 30 : 104);
+            float left = tall ? room.x : room.x + 336, words = tall ? room.xMax - 78 : room.xMax - 196, step = Mathf.Min((words - 24 - left) / longest, tall ? 30 : 104);
             float thick = tall ? 9 : 14, gap = tall ? 3 : 5;
             for (int i = 0; i < many; i++)
             {
@@ -146,7 +146,7 @@ namespace Why.Laws
                     // the first head stands over the rows, another in the room of one
                     float y = i == 0 ? begins - 13 : high + 0.62f * lane;
                     if (i > 0) high = begins + (i + ++heads) * lane;
-                    if (i > 0 || !tall || carded <= 0) Word(Book.records[record], 16, FrontierUi.Quiet, new Vector2(room.x, y), FromLeft);
+                    if (i > 0 || !tall || carded <= 0) Word(Book.records[record], tall ? 14 : 16, FrontierUi.Quiet, new Vector2(room.x, y), FromLeft);
                 }
 
                 t.Stands = true;

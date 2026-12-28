@@ -14,14 +14,12 @@ namespace Why.Laws
     {
         void GlanceUpright(Rect room, float e)
         {
-            // the well tested have their names beside them and need the most room, four of them on the lowest floor
-            float[,] high = { { 44, 44, 72 }, { 34, 34, 34 }, { 32, 32, 32 }, { 40, 40, 40 } };
-            const float Word0 = 21, Sill = 7;
-            float all = 4 * (Word0 + Sill);
-            foreach (float h in high) all += h;
+            // the names of the well tested and of the fallen need their height; the plates of the rooms between them share what is left
+            const float Word0 = 18, Sill = 6, Named = 37, Four = 70, Fell = 36;
             // beside the card only the plates are left, each room without its word
             bool words = e < 0.5f;
-            float scale = words ? room.height / all : room.height / (all - 4 * Word0), y = room.y, left = room.x + 67;
+            float need = 2 * Named + Four + 3 * Fell + 3 * Sill + (words ? 4 * Word0 : 0), plain = Mathf.Clamp((room.height - need) / 6, 17, 34);
+            float scale = room.height / (need + 6 * plain), y = room.y, left = room.x + 67;
             for (int grade = 0; grade < 4; grade++)
             {
                 if (words)
@@ -33,7 +31,7 @@ namespace Why.Laws
                 float first = y;
                 for (int k = 0; k < 3; k++)
                 {
-                    float lane = high[grade, k] * scale;
+                    float lane = (grade == 0 ? k == 2 ? Four : Named : grade == 3 ? Fell : plain) * scale;
                     float ground = y + lane - 5;
                     List<Thing> some = In(k, grade);
                     if (words) Word(Book.kinds[Book.Kinds[k]], 14, FrontierUi.Quiet, new Vector2(room.x, ground - 7), FromLeft);
@@ -43,7 +41,7 @@ namespace Why.Laws
                     y += lane;
                 }
 
-                if (grade == 0) PlaceHead(new Vector2(room.xMax - 30, first + 11 * scale), 76 * scale);
+                if (grade == 0) PlaceHead(new Vector2(room.xMax - 30, first + 10 * scale), 74 * scale);
                 if (grade == 3) break;
                 // the sill under the room, and its door
                 float door = 0.5f * (left + room.xMax), half = 26 + 20 * grade, at = y + 0.55f * Sill * scale;
@@ -63,7 +61,7 @@ namespace Why.Laws
                 all.AddRange(named);
             }
 
-            float most = grade == 0 ? 33 * scale : grade == 3 ? 24 * scale : 0.80f * lane.height, pitch = grade == 0 ? 9 : grade == 1 ? 10.6f : 11.5f, lean = grade == 2 ? 6 : 0;
+            float most = grade == 0 ? 31 * scale : grade == 3 ? 24 * scale : 0.80f * lane.height, pitch = grade == 0 ? 9 : grade == 1 ? 10.6f : 11.5f, lean = grade == 2 ? 6 : 0;
             pitch = Mathf.Min(pitch, (lane.width - lean - 8) / Mathf.Max(1, all.Count));
             for (int i = 0; i < all.Count; i++)
             {

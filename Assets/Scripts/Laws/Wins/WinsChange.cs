@@ -9,22 +9,23 @@ namespace Why.Laws
     /// <summary>
     /// "In times of change": what one would do. Three columns, for firms, for states and for persons, each with five of the ideas that hold also,
     /// or most, while things change: what one would do by it in one sentence, large, and over it the idea it comes from, with its plate, as white
-    /// as it is tested. Upright the three stand one over the other, two pieces of advice each.
+    /// as it is tested. Upright the three stand one over the other, with two pieces of advice each, or one.
     /// </summary>
     public sealed partial class WinsLayer
     {
-        const int DeedsWide = 5, DeedsUpright = 2;
+        const int DeedsWide = 5;
 
         /// <summary>In this order: firms, states, persons.</summary>
         static readonly int[] Columns = { 1, 0, 2 };
 
         void Change(Rect room, bool tall)
         {
-            int most = tall ? DeedsUpright : DeedsWide;
             const float Between = 46;
             float wide = tall ? room.width : (room.width - 2 * Between) / 3, feet = tall ? 0 : 34, head = tall ? 33 : 40;
             // upright the quiet sentence stands within the picture, for the groups follow close under it
             float block = (room.height - (carded > 0 ? 0 : 27)) / 3;
+            // two on a phone, one on a shorter window; how many stays as it is while a card is up
+            int most = !tall ? DeedsWide : UiFactory.CanvasSize.y > 950 ? 2 : 1;
             for (int c = 0; c < 3; c++)
             {
                 int kind = Columns[c];

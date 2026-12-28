@@ -318,7 +318,8 @@ namespace Why.Laws
 
         public Vector3 World(Vector2 at) => picture != null ? picture.TransformPoint(mesh.Place(at.x, at.y)) : NextStage.ToWorld(Middle);
 
-        Vector2 pointer;
+        Vector2 pointer, rests;
+        Pick askedAt;
         int pointerAt = -1, over = -1;
 
         /// <summary>Where the pointer is on the picture, in canvas units from the top left; and, once a frame, what lies under it.</summary>
@@ -331,7 +332,16 @@ namespace Why.Laws
             Camera cam = GraphRoot.Instance != null ? GraphRoot.Instance.Rig.Cam : null;
             UnityEngine.InputSystem.Pointer hand = UnityEngine.InputSystem.Pointer.current;
             if (cam == null || hand == null || picture == null) return pointer;
-            Ray ray = cam.ScreenPointToRay(hand.position.ReadValue());
+            Vector2 on = hand.position.ReadValue();
+            if (FrontierState.Picked != askedAt)
+            {
+                askedAt = FrontierState.Picked;
+                rests = on;
+            }
+
+            // the picture steps aside for a card: what then comes to lie under a pointer that rests is not pointed at
+            if (askedAt != null && (on - rests).sqrMagnitude < 16) return pointer;
+            Ray ray = cam.ScreenPointToRay(on);
             if (!new Plane(picture.forward, picture.position).Raycast(ray, out float far)) return pointer;
             Vector3 at = picture.InverseTransformPoint(ray.GetPoint(far));
             Vector2 canvas = UiFactory.CanvasSize;

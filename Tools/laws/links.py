@@ -1,6 +1,7 @@
 """Which law does the work in each step of the app's chain of causes (Assets/Resources/Data/causes.json: 76 turning points, 106 steps)?
 
     python3 Tools/laws/links.py ask second   the same for the second choices (steps whose first choice fell)
+    python3 Tools/laws/links.py ask third    the same for the six laws of order R27, which were written for steps that still had none
     python3 Tools/laws/links.py ask        Jev reads every pair (and three others drawn by chance beside it), writes links.json
     python3 Tools/laws/links.py            says what stands and what fell
 
@@ -55,6 +56,12 @@ SECOND = {
     "upright > tools": "division-of-labour", "bomb > transistor": "supply-demand", "printing > science": "people-make-ideas", "great_war > world_war": "empire-cycles", "billions > now": "human-share",
 }
 
+# The six laws of Docs/handoff/orders/R27 were looked for because long arcs had none. One or two of them for a step; the likelier one stands, from LEAST up.
+THIRD = {
+    "oxygen > land_plants": ["light-through"], "photosynthesis > oxygen": ["stock-and-flow"], "farming > cities": ["stock-and-flow"], "writing > written_law": ["what-is-copied"],
+    "written_law > rome": ["one-for-all"], "algebra > science": ["every-knob", "one-for-all"], "printing > science": ["what-is-copied", "watch-enough"], "science > germs": ["watch-enough"],
+}
+
 
 def laws():
     out = {}
@@ -71,17 +78,19 @@ def steps():
     return [dict(key=f"{x['from']} > {x['to']}", cause=name[x["from"]], effect=name[x["to"]], how=x["how"]) for x in d["links"]]
 
 
-def ask(second=False):
+def ask(second=False, third=False):
     from jev import ask_whole, available, call_jev, written
     if not available():
         sys.exit("No credential for Jev on this machine.")
     L, S = laws(), steps()
     tier = {e[0]: e[2] for e in plan.ERAS}
-    rng = random.Random(2713 if second else 2712)
-    choice = SECOND if second else CHOSEN
+    rng = random.Random(2714 if third else 2713 if second else 2712)
+    choice = {k: v[0] for k, v in THIRD.items()} if third else SECOND if second else CHOSEN
     if second:
         fell = {x["step"] for x in json.loads(OUT.read_text(encoding="utf-8"))["steps"] if x["law"] and x["part"] < LEAST}
         S = [s for s in S if s["key"] in fell and s["key"] in SECOND]
+    if third:
+        S = [s for s in S if s["key"] in THIRD and s["key"] not in standing(rounds=("second",))]
 
     def request(job):
         s, ids = job
@@ -103,16 +112,22 @@ def ask(second=False):
     for s in S:
         c = choice.get(s["key"])
         t = tier[L[c]["era"]] if c else None
-        pool = sorted(i for i in L if i != c and (t is None or tier[L[i]["era"]] == t) and L[i]["grade"] != "fell")
-        ids = rng.sample(pool, 3) + ([c] if c else [])
+        mine = THIRD[s["key"]] if third else [c] if c else []
+        pool = sorted(i for i in L if i not in mine and (t is None or tier[L[i]["era"]] == t) and L[i]["grade"] != "fell")
+        ids = rng.sample(pool, 3) + mine
         rng.shuffle(ids)
         jobs.append((s, ids))
     # one request that fails costs only itself: the other answers wait for the next run (jev.ask_whole)
     got = dict(ask_whole(one, jobs, 8, lambda job: job[0]["key"], request, str(OUT)))
-    if second:
+    if second or third:
         d = json.loads(OUT.read_text(encoding="utf-8"))
         for x in d["steps"]:
-            if x["step"] in got:
+            if x["step"] in got and third:
+                mine = THIRD[x["step"]]
+                c = max(mine, key=lambda i: got[x["step"]][i][1])
+                x["third"] = dict(law=c, whole=got[x["step"]][c][0], part=got[x["step"]][c][1], beside={i: got[x["step"]][i] for i in mine if i != c},
+                                  others={i: p for i, p in got[x["step"]].items() if i not in mine})
+            elif x["step"] in got:
                 c = SECOND[x["step"]]
                 x["second"] = dict(law=c, whole=got[x["step"]][c][0], part=got[x["step"]][c][1], others={i: p for i, p in got[x["step"]].items() if i != c})
         OUT.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -124,11 +139,11 @@ def ask(second=False):
     written(str(OUT))
 
 
-def standing():
-    """step -> law, for the steps whose law stands (first choice, else second)."""
+def standing(rounds=("second", "third")):
+    """step -> law, for the steps whose law stands (first choice, else second, else third)."""
     out = {}
     for x in json.loads(OUT.read_text(encoding="utf-8"))["steps"]:
-        for y in (x, x.get("second")):
+        for y in (x, *(x.get(k) for k in rounds)):
             if y and y["law"] and y["part"] >= LEAST:
                 out[x["step"]] = y["law"]
                 break
@@ -136,11 +151,11 @@ def standing():
 
 
 if __name__ == "__main__":
-    unknown = [i for i in [*CHOSEN.values(), *SECOND.values()] if i not in laws()] + [k for k in [*CHOSEN, *SECOND] if k not in {s["key"] for s in steps()}]
+    unknown = [i for i in [*CHOSEN.values(), *SECOND.values(), *sum(THIRD.values(), [])] if i not in laws()] + [k for k in [*CHOSEN, *SECOND, *THIRD] if k not in {s["key"] for s in steps()}]
     if unknown:
         sys.exit(f"unknown: {unknown}")
     if sys.argv[1:2] == ["ask"]:
-        ask(second=sys.argv[2:3] == ["second"])
+        ask(second=sys.argv[2:3] == ["second"], third=sys.argv[2:3] == ["third"])
     d = json.loads(OUT.read_text(encoding="utf-8"))["steps"]
     have = [x for x in d if x["law"]]
     print(f"{len(d)} steps, {len(have)} with a law chosen, {len(d) - len(have)} without")
@@ -149,9 +164,10 @@ if __name__ == "__main__":
         print(f"  {k:5}: {sum(x[k] >= LEAST for x in have)} of {len(have)} stand; of the laws drawn by chance {sum(p >= LEAST for p in chance)} of {len(chance)}")
     for x in sorted(have, key=lambda x: x["part"]):
         print(f"  {x['part']:.2f} {x['whole']:.2f}  {x['step']:32} {x['law']}")
-    again = [x for x in d if x.get("second")]
-    print(f"  second choices: {sum(x['second']['part'] >= LEAST for x in again)} of {len(again)} stand; of the laws drawn by chance beside them "
-          f"{sum(p[1] >= LEAST for x in again for p in x['second']['others'].values())} of {sum(len(x['second']['others']) for x in again)}")
-    for x in again:
-        print(f"  {x['second']['part']:.2f} {x['second']['whole']:.2f}  {x['step']:32} {x['second']['law']}")
+    for turn in ("second", "third"):
+        again = [x for x in d if x.get(turn)]
+        print(f"  {turn} choices: {sum(x[turn]['part'] >= LEAST for x in again)} of {len(again)} stand; of the laws drawn by chance beside them "
+              f"{sum(p[1] >= LEAST for x in again for p in x[turn]['others'].values())} of {sum(len(x[turn]['others']) for x in again)}")
+        for x in again:
+            print(f"  {x[turn]['part']:.2f} {x[turn]['whole']:.2f}  {x['step']:32} {x[turn]['law']}")
     print(f"in the app: {len(standing())} of {len(d)} steps carry a law")

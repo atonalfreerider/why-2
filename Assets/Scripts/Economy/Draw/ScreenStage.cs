@@ -52,7 +52,7 @@ namespace Why.Economy.Draw
             // panels are as wide as the screen, and the picture stands between those above and below
             bool upright = high > wide;
             var free = new Rect(0, 0, wide, high);
-            float under = 0;    // the foot of the readouts in the top corners, from the top
+            float under = 0, keyTop = high;    // the foot of the readouts in the top corners and the top of the key at the foot, from the top
             float above = 0, below = high;    // upright: the band between the panels
             var root = GraphRoot.Instance;
             if (root != null)
@@ -75,6 +75,7 @@ namespace Why.Economy.Draw
                     if (panel.height < .3f * high)
                     {
                         if (!upright && panel.center.y > .75f * high) under = Mathf.Max(under, high - panel.yMin);
+                        if (!upright && panel.center.y < .25f * high) keyTop = Mathf.Min(keyTop, high - panel.yMax);
                         continue;
                     }
 
@@ -106,11 +107,12 @@ namespace Why.Economy.Draw
                 else free.yMin = held.yMax + 8 * scale;
             }
 
-            // moved aside, the picture's head would run under the readouts in the corners: it stands below them then
-            if (!upright && free.width < wide - .5f && under > 0)
+            // moved aside, the picture's head would run under the readouts in the corners and its foot under the key: it stands
+            // between them then
+            if (!upright && free.width < wide - .5f)
             {
                 free.yMin = Mathf.Max(free.yMin, under + 8 * scale);
-                free.yMax = Mathf.Min(free.yMax, shift.y + scale * bounds.yMax);
+                free.yMax = Mathf.Min(free.yMax, Mathf.Min(shift.y + scale * bounds.yMax, keyTop - 6 * scale));
             }
 
             if (free.width < wide - .5f || free.height < high - .5f)

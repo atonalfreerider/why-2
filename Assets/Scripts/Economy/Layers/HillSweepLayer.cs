@@ -7,6 +7,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Why.Economy.Draw;
 using Why.Economy.Emphasis;
 using Why.Economy.Land;
 using Why.Economy.Model;
@@ -18,33 +19,29 @@ using Roles = Why.Economy.EconomyStyle.Roles;
 namespace Why.Economy.Layers
 {
     /// <summary>
-    /// The economy's sweep through time, redrawn in the point-cloud language (the user's eighth direction, 8 Nov 2026, verbatim
-    /// in Docs/research/advantage/brief-v6.md: "redesign the sweep using this design aesthetic", "add every major player in
-    /// every industry"; design Docs/hills-design/SWEEP.md). It is the Wave view (preset "overview", key 1) unless the app
-    /// runs with <c>-classicwave</c>, which brings back the ridges, ribs and gold lines for comparison (<see cref="On"/>).
+    /// The economy's sweep through time (design Docs/hills-design/SWEEP.md; drawn anew from solid stone, order S30 part D). It is
+    /// the Wave view (preset "overview", key 1) unless the app runs with <c>-classicwave</c>, which brings back the ridges, ribs
+    /// and gold lines for comparison (<see cref="On"/>).
     /// <list type="bullet">
-    /// <item><b>The cross-section at the year shown</b>, square to the camera: every industry a point-cloud body as large as its
-    /// share of that year's GDP (<see cref="SweepLayout"/>, drawn at 2025's scale), its major companies gold bodies packed
-    /// around it by year-end market value (a quarter of an industry's volume per dollar: a stock against a year's flow), the
-    /// smallest as dots; those that existed without a value are not drawn but counted ("+24 not measured") in their
-    /// industry's name and the title. The strata stand top to bottom by how much of their sales households buy (the 2024 Use
-    /// table): services, manufacturing and infrastructure, tech, raw materials, and the government at the base. Every row is
-    /// stood with the room its labels take at the camera's fitted scale (<see cref="FitStack"/>), so no name hangs into
-    /// another row.</item>
-    /// <item><b>Outlines and occlusion</b>, as the history, politics and advantage views draw them: each body's silhouette
-    /// baked into its mesh from the view's direction (solid where its value is measured, dotted where approximate or
-    /// estimated), and a depth-only solid inside it that hides what stands behind (the companies stand nearer than their
-    /// industry, so a cluster is grouped by occlusion, not by a line).</item>
-    /// <item><b>Time as a slant</b>, as politics draws it: one stream of dot rings per stratum receding to the screen's left
-    /// and deeper (pitch lifts the deep past), fading, as wide as the stratum's share of each year's GDP; the industries'
-    /// former peaks as faint dotted rings; a hovered or selected body's own rings back through its years.</item>
-    /// <item><b>Motion at a frozen year</b>: the measured national accounts of that year (InstantModel) as eight packet lanes
-    /// between the stack, the households and the owners' column and the government: spending, pay, owners' income, the
-    /// state's taxes, purchases, benefits and pay. Each lane is as wide as its dollars.</item>
+    /// <item><b>The cross-section at the year shown</b>, square to the camera: every industry a cut stone as large as its share
+    /// of that year's GDP (<see cref="SweepLayout"/>, drawn at 2025's scale), its major companies gold stones close around it
+    /// by year-end market value (a quarter of an industry's volume per dollar: a stock against a year's flow); those that
+    /// existed without a value are not drawn but counted ("+24 not measured") in their industry's name and the title. The
+    /// strata stand top to bottom by how much of their sales households buy (the 2024 Use table): services, manufacturing and
+    /// infrastructure, tech, raw materials, and the government at the base. Every row is stood with the room its labels take at
+    /// the camera's fitted scale (<see cref="FitStack"/>), so no name hangs into another row.</item>
+    /// <item><b>At first glance</b> the <see cref="NamedIndustries"/> largest industries and <see cref="Named"/> companies are
+    /// named; the others when the pointer is on them or near.</item>
+    /// <item><b>Time as a slant</b>: one row of thin plates per stratum receding to the screen's left and deeper (pitch lifts
+    /// the deep past), a plate a year as large as the stratum was that year; a hovered or selected body's own plates back
+    /// through its years.</item>
+    /// <item><b>Motion at a frozen year</b>: the measured national accounts of that year (InstantModel) as eight roads of
+    /// plates between the stack, the households, the owners' column and the government: spending, pay, owners' income, the
+    /// state's taxes, purchases, benefits and pay. Each road is as broad as its dollars.</item>
     /// </list>
-    /// Nothing unmeasured is drawn as measured: an approximate (recalled) value draws faint, greyed and dotted with "≈"; an
-    /// interpolated one likewise; a company with no value is counted, not drawn; an estimated industry split is dotted and "≈";
-    /// Jev's judgments (which industry, who counts as major) show only on the hover card, in italics with their confidence.
+    /// Nothing unmeasured is drawn as measured: an approximate (recalled) or interpolated value is a darker stone without lit
+    /// edges, its name with "≈"; so is an estimated industry split. A company with no value is counted, not drawn; Jev's
+    /// judgments (which industry, who counts as major) show only on the hover card, in italics with their confidence.
     /// The view follows the year chip and the replay (the land's year), or a pinned state:
     /// "sweep:&lt;year&gt;[:in=&lt;stratum&gt;][:sel=&lt;id&gt;]".
     /// </summary>
@@ -66,21 +63,20 @@ namespace Why.Economy.Layers
         /// <summary>The view's title and subtitle in the catalog (HillPresets).</summary>
         public const string Title = "The US economy through time";
 
-        public const string Subtitle = "Every industry a body as large as its share of the year's output, its major companies in gold beside it by market " +
-                                       "value; the layers households buy from most on top, the government at the base; the past streams back to the left.";
+        public const string Subtitle = "Industries as stones, sized by what they add; their companies in gold; the past to the left.";
+
+        /// <summary>The colours of the stones: slate for what is made and sold, dark red for raw matter, steel for the state.</summary>
+        static readonly Color Slate = new Color(.47f, .50f, .57f), RawRed = new Color(.60f, .17f, .11f), Steel = new Color(.27f, .40f, .62f);
 
         /// <summary>The view's key for the HUD's legend (its swatches are UI colours: the roles sRGB-encoded).</summary>
         public static readonly HillPresets.ViewKey Key = new HillPresets.ViewKey(new (string, Color)[]
             {
-                ("Industries, by stratum", Roles.Encoded(Color.Lerp(Roles.TierRamp[2], Roles.InkText, .35f))),
-                ("Companies (gold)", Roles.Encoded(Roles.Owners)), ("Approximate: dotted, ≈", Roles.Encoded(Color.Lerp(Roles.Owners, Roles.Missing, .5f))),
-                ("Spending", Roles.Encoded(Roles.Commerce)),
-                ("Pay", Roles.Encoded(Roles.People)), ("Owners' income", Roles.Encoded(Roles.Owners)),
-                ("The state's flows", Roles.Encoded(Color.Lerp(Roles.State, Roles.InkText, .35f))),
+                ("Industries", Roles.Encoded(Slate)), ("Raw materials", Roles.Encoded(RawRed)),
+                ("The state", Roles.Encoded(Steel)), ("Companies and owners (gold)", Roles.Encoded(Roles.Owners)),
+                ("Households and pay", Roles.Encoded(Roles.People)), ("Spending", Roles.Encoded(Roles.Commerce)),
             },
-            "Sizes: shares of each year's GDP at 2025's scale; gold at a quarter of stone's volume per dollar (market value is a stock, value " +
-            "added a year's flow). Strata by the share of their sales households buy. Market values year-end, measured from 1996 (dotted, ≈: " +
-            "recalled). Major players and their industries: Jev's (TypeSafe) judgments. Moving: that year's national accounts.");
+            "Darker, with ≈: estimated or recalled. Sizes are shares of each year's GDP at 2025's scale; a company takes a quarter " +
+            "of an industry's volume per dollar (value held, not a year's flow). Industries of the majors: Jev's judgment.");
 
         // ------------------------------------------------------------------ the frame
 
@@ -94,31 +90,24 @@ namespace Why.Economy.Layers
 
         // ------------------------------------------------------------------ the bodies
 
-        /// <summary>The radius an industry's or the households' body is built at; a transform scales it to its year's.</summary>
-        const float IndustryRef = 30, HouseholdsRef = SweepLayout.HouseholdsR;
+        /// <summary>The companies' shared stones: how many different ones, and the radius from which a company takes the finer
+        /// one (twenty facets, else eight).</summary>
+        const int Variants = 12;
 
-        /// <summary>The companies' shared shapes: (reference radius, detail, skin points under each surface point) for the
-        /// full bodies of 10 units or more, the smaller full bodies, and the small bodies (no outline).</summary>
-        static readonly (float r, int detail, int skin)[] Buckets = { (24, 2, 2), (10, 2, 1), (4, 1, 0) };
+        const float BigR = 9;
 
-        const int BigBucket = 0, MidBucket = 1, SmallBucket = 2, Variants = 12;
-
-        /// <summary>A full body this large or larger takes the big bucket's shape.</summary>
-        const float BigR = 10;
-
-        /// <summary>An approximate company draws at this share of its alpha, its points this far toward the no-data grey.</summary>
-        const float ApproxAlpha = .55f, ApproxGrey = .3f;
+        /// <summary>The least radius a company too small for a stone of its own is drawn at.</summary>
+        const float SpeckR = 2.6f;
 
         /// <summary>The selection dims everything else to this; a stratum's close-up dims the other strata to this.</summary>
-        const float DimSelection = .35f, DimCloseUp = .15f;
+        const float DimSelection = .35f, DimCloseUp = .2f;
 
         /// <summary>Seconds a body takes to its new place and size; a bankrupt company's fall and its fall's depth; a merged or
         /// acquired company's slide into its successor; the view's opening and the scale its bodies open from.</summary>
         const float TweenSeconds = .35f, FallSeconds = .9f, FallUnits = 30, MergeSeconds = .6f, EnterSeconds = .8f, EnterScale = .3f, BirthScale = .06f;
 
-        /// <summary>A company's ghost (its last place, a grey hairline) stands this many years after the year its life ended;
-        /// the largest this many are named (landscape).</summary>
-        const int GhostYears = 2, NamedFates = 2;
+        /// <summary>A company's broken stone (its last place, grey) stands this many years after the year its life ended.</summary>
+        const int GhostYears = 2;
 
         // ------------------------------------------------------------------ time
 
@@ -142,52 +131,43 @@ namespace Why.Economy.Layers
         /// <summary>The past fades: to <see cref="PastAlpha"/> over <see cref="FadeYears"/>, then to 0.6 of that over 50 more.</summary>
         const float FadeYears = 25, PastAlpha = .25f, DeepFadeYears = 50, DeepFade = .6f;
 
-        /// <summary>A stream ring's dots: one every this many units around, 8 to 40 of them.</summary>
-        const float RingDotStep = 1.8f;
-
-        const int RingDotsMin = 8, RingDotsMax = 40;
-
-        /// <summary>An industry's former peak share draws a faint dotted ring when it is at least this many times its share now;
-        /// at most this many rings and this many named.</summary>
+        /// <summary>An industry's former peak share draws a ring round it, when it is pointed at or chosen, if it was at least
+        /// this many times its share now.</summary>
         const float PeakRatio = 1.4f;
 
-        const int MaxPeaks = 6, NamedPeaks = 1;
-
-        /// <summary>The years named along the top stream (a quarter-century apart: three names for 78 years), none within this
+        /// <summary>The years named under the lowest row of plates (those of them that stand on the screen), none within this
         /// many years of the year shown.</summary>
-        static readonly int[] Decades = { 1950, 1975, 2000 };
+        static readonly int[] Decades = { 1950, 1975, 2000, 2015 };
 
         const int DecadeClear = 8;
 
         // ------------------------------------------------------------------ the circuit
 
-        /// <summary>A lane bows this far out to the screen's right and toward the camera, so no body hides it; the second lane
+        /// <summary>A road bows this far out to the screen's right and toward the viewer, so no stone hides it; the second road
         /// of a pair bows further.</summary>
-        const float BowOut = 25, BowNear = 20, BowStep = 14;
+        const float BowOut = 16, BowStep = 11;
 
-        /// <summary>A lane's width per cube root of its dollars at 2025's scale ($bn a year).</summary>
-        const float LaneK = .22f;
-
-        /// <summary>Path units a second every packet travels.</summary>
-        const float PacketSpeed = 12;
+        /// <summary>The breadth of the road that carries the most, and the least a road is drawn at (five pixels and more), and
+        /// the room between two of its plates.</summary>
+        const float RoadWidest = 22, RoadNarrowest = 7, RoadGap = 2.2f;
 
         /// <summary>The 8 lanes: the flows' ids (spending is its two halves' total: the split is judged and not drawn).</summary>
         enum Lane { Spending, Pay, Owners, TaxesIndustries, StateBuys, Benefits, TaxesHouseholds, PublicPay, Count }
 
         // ------------------------------------------------------------------ labels and the fit
 
-        /// <summary>The companies named: the largest this many (landscape, portrait), and the selected one.</summary>
-        const int Named = 8, PortraitNamed = 4;
+        /// <summary>Named at first glance: the largest industries, and the largest companies, no two of one industry.</summary>
+        const int NamedIndustries = 10, Named = 4;
 
-        /// <summary>A stratum's close-up names every company of at least this value at 2025's scale ($bn), at most this many.</summary>
-        const double CloseUpNamedX = 10;
+        /// <summary>A stratum's close-up names all its industries and its largest companies, this many names in all at most
+        /// (at least <see cref="Named"/> companies).</summary>
+        const int CloseUpNames = 14;
 
-        const int CloseUpNamed = 60;
+        /// <summary>The labels a screen takes at most: landscape, and a portrait screen or a headset.</summary>
+        const int WideLabels = 34, NarrowLabels = 28;
 
-        /// <summary>The labels a screen takes at most (the first frames showed about 70): landscape, and a portrait screen or a
-        /// headset; past it the least important go first (the peak, the fates, the years, the column's names, then the smallest
-        /// companies and industries). A portrait screen names its <see cref="PortraitIndustries"/> largest industries.</summary>
-        const int WideLabels = 46, NarrowLabels = 30, PortraitIndustries = 10;
+        /// <summary>How near the pointer comes to an industry's cluster, px at 1080p beyond its stones, before it is named.</summary>
+        const float NearPx = 34;
 
         /// <summary>The fit (as politics'): the screen's margin and the gap from the HUD's blocks (px at 1080p), the band of the
         /// screen's height whose blocks bound the whole width, the least side of a free rect, the passes and the distances.</summary>
@@ -213,8 +193,8 @@ namespace Why.Economy.Layers
         /// line over its first row), the title (one line, two with the coverage note; portrait two), the clearance under a name
         /// or the title, between two industries' names in a row and two companies' in a tier, and the width a row leaves spare.
         /// </summary>
-        const float IndustryNamePx = 40, PortraitIndustryNamePx = 24, CompanyNamePx = 22, CompanyTierPx = 28, CompanyMeetPx = 26, StratumNamePx = 36,
-            HeadingPx = 24, TitlePx = 26, TitleNotePx = 40, PortraitTitlePx = 42, LabelGapPx = 6, IndustryClearPx = 10, CompanyClearPx = 8, SlotSparePx = 24;
+        const float IndustryNamePx = 40, PortraitIndustryNamePx = 40, CompanyNamePx = 22, CompanyTierPx = 28, CompanyMeetPx = 26, StratumNamePx = 36,
+            HeadingPx = 24, TitlePx = 42, TitleNotePx = 56, PortraitTitlePx = 42, LabelGapPx = 6, IndustryClearPx = 10, CompanyClearPx = 8, SlotSparePx = 24;
 
         /// <summary>Where the labels stand from their points (px at 1080p): an industry's name hangs this far under its cluster
         /// (half its height and 1), a company's this far over its body (its second tier <see cref="CompanyTierPx"/> higher),
@@ -222,16 +202,10 @@ namespace Why.Economy.Layers
         /// Portrait: the name hangs at half its one line's height less 1 and the heading stands at half its height less 1 over
         /// its point: the label system pads every label 4 px, and at 12 and 12 a name under the right of a row met the next
         /// stratum's heading by 1 to 5 px and was moved up onto its own cluster (the port: 2 to 5 a frame).</summary>
-        const float IndustryDropPx = 19, PortraitIndustryDropPx = 10, CompanyLiftPx = 9, StratumLiftPx = 18, HeadingLiftPx = 10, ColumnNamePx = 6;
+        const float IndustryDropPx = 19, PortraitIndustryDropPx = 19, CompanyLiftPx = 9, StratumLiftPx = 18, HeadingLiftPx = 10, ColumnNamePx = 6;
 
         /// <summary>The label system's padding round each label (px): two names closer than twice it meet.</summary>
         const float LabelPaddingPx = 4;
-
-        /// <summary>The outlines are baked again when the camera settles this far from where they were baked (in units of the
-        /// unit sphere's direction: about a degree), this many meshes a frame.</summary>
-        const float RebakeAngle = 1f;
-
-        const int RebakePerFrame = 10;
 
         /// <summary>A rebuild over this many milliseconds warns; the smoke run fails over <see cref="FailMs"/>.</summary>
         const double WarnMs = 20, FailMs = 50;
@@ -259,10 +233,6 @@ namespace Why.Economy.Layers
             (new[] { "software", "media_telecom" }, 2025, 2025),
         };
 
-        enum Part { Industries, Companies, Streams, Circuit, Owners, Households, Ghosts, Marks }
-
-        static readonly string[] PartNames = { "industries", "companies", "streams", "circuit", "owners", "households", "ghosts", "marks" };
-
         static HillSweepLayer current;
 
         /// <summary>The year a state pinned (NaN: the view follows the year chip and the replay).</summary>
@@ -279,49 +249,27 @@ namespace Why.Economy.Layers
 
         // ------------------------------------------------------------------ prepared on the worker
 
-        int[] keys;
         EconomyModel economy;
         InstantModel instant;
         Companies model;
         SweepLayout layout;
         double prepareMs, layoutMs;
 
-        /// <summary>A shared shape: its organism (kept for its silhouettes) and its cloud's points, built on the worker.</summary>
-        sealed class Shape
-        {
-            public Organism Body;
-            public LineMeshBuilder Cloud;
-            public Mesh CloudMesh, Occluder, Outline, Dotted;
-            public string Name;
-            public bool Outlined;
-        }
-
-        Shape[] industryShapes;
-        Shape householdsShape;
-
-        /// <summary>The companies' shapes by bucket, variant and whether approximate (greyed).</summary>
-        Shape[,,] library;
-
         // ------------------------------------------------------------------ drawn on the main thread
 
         GameObject content;
-        Material occluderMaterial;
         readonly List<UnityEngine.Object> owned = new List<UnityEngine.Object>();
 
-        /// <summary>A body on screen: its renderers (the cloud, its outline and its occluder) and its tween.</summary>
+        /// <summary>A stone on screen and its tween.</summary>
         sealed class Slot
         {
             public string Id;
-            public int Company = -1, Industry = -1;
-            public GameObject Go;
-            public MeshRenderer Cloud, Outline, Occluder;
-            public MeshFilter CloudFilter, OutlineFilter, OccluderFilter;
-            public Material CloudMaterial, OutlineMaterial;
-            public int Bucket = -1, Variant;
-            public bool Approx, Dotted;
-            public float RefR = 1;
+            public CutPiece Piece;
+            public MeshFilter Filter;
+            public int Variant = -1;
+            public bool Fine, Dim;
             public Vector3 From, To, Now;
-            public float FromR, ToR, NowR, FromA, ToA, NowA, Start, Seconds = TweenSeconds;
+            public float FromR, ToR, NowR, FromA, ToA, NowA, Bright = 1, Start, Seconds = TweenSeconds;
             public bool Shown, Moving;
         }
 
@@ -330,22 +278,31 @@ namespace Why.Economy.Layers
         readonly Dictionary<int, Slot> companySlots = new Dictionary<int, Slot>();
         readonly List<Slot> moving = new List<Slot>();
 
-        /// <summary>The meshes rebuilt each year: dots and ghosts; the streams; the peaks and the owners' circles; the
-        /// hovered or selected body's tail; the circuit's bands; its packets.</summary>
-        MeshRenderer looseRenderer, streamsRenderer, marksRenderer, tailRenderer, bandsRenderer, packetsRenderer;
+        /// <summary>The shared stones, one unit in radius: each industry's (measured, estimated), the households', the
+        /// companies' (eight or twenty facets, variant, measured or approximate).</summary>
+        Mesh[,] industryMesh;
 
-        Material looseMaterial, streamsMaterial, marksMaterial, tailMaterial, bandsMaterial, packetsMaterial;
+        Mesh householdsMesh;
+        readonly Mesh[,,] companyMesh = new Mesh[2, Variants, 2];
 
-        /// <summary>Their builders, kept between years (cleared, their capacity kept: a year's streams are some 60,000 vertices).</summary>
-        readonly LineMeshBuilder looseBuilder = new LineMeshBuilder(4096), streamsBuilder = new LineMeshBuilder(32768), marksBuilder = new LineMeshBuilder(2048),
-            tailBuilder = new LineMeshBuilder(4096), bandsBuilder = new LineMeshBuilder(512);
+        /// <summary>What is cut again with the year or what is looked at: the specks and broken stones; the layers' past;
+        /// the owners' discs and a peak's ring; the past of what is looked at; the roads; the white ring round it.</summary>
+        CutPiece loose, past, marks, tail, roads, look;
 
-        readonly PacketMeshBuilder packetsBuilder = new PacketMeshBuilder(512);
+        readonly Cut looseCut = new Cut(), pastCut = new Cut(), marksCut = new Cut(), tailCut = new Cut(), roadsCut = new Cut(), lookCut = new Cut();
+        readonly Bands bands = new Bands();
+
+        /// <summary>The broken stones of companies just ended, to be pointed at.</summary>
+        readonly List<(int company, Vector3 at, float r)> ghosts = new List<(int, Vector3, float)>();
 
         SweepLayout.Frame frame;
         int builtYear = int.MinValue, builtCircuit = int.MinValue;
         bool builtPortrait, dirty = true, labelsShown, cardShown;
-        string builtSelected, builtCloseUp, tailFor = "\0", cardFor;
+        string builtSelected, builtCloseUp, cardFor;
+
+        /// <summary>The industry the pointer is near without being on one of the stones, or -1.</summary>
+        int near = -1;
+
         float clock;
         int pinnedChipYear = int.MinValue;
         double lastRebuildMs, maxRebuildMs;
@@ -404,13 +361,6 @@ namespace Why.Economy.Layers
         readonly Dictionary<int, float> companyNamePx = new Dictionary<int, float>();
         float titlePx, ownersNamePx, householdsNamePx;
 
-        // the outlines' bake: the direction they face, and the screen's shape they were baked for
-        Vector3 bakeDirection;
-        bool bakedPortrait;
-        readonly Queue<Action> rebakes = new Queue<Action>();
-        Vector3 lastEye;
-        int stillFrames;
-
         // hover and click
         Vector2 pressed, lastPointer;
         int pickedFor = -1;
@@ -421,7 +371,6 @@ namespace Why.Economy.Layers
         {
             if (!On) return;
             var sw = Stopwatch.StartNew();
-            keys = EconomyEmphasis.Keys("sweep", PartNames);
             // drawn alone in the Wave view: every land, wave, hill, activity, social and capture part is absent there
             EconomyEmphasis.RegisterView(View, new[] { "sweep.industries", "sweep.companies" }, new[] { "sweep.streams", "sweep.circuit" },
                 new[] { "sweep.owners", "sweep.households", "sweep.ghosts", "sweep.marks" }, synthesis: true);
@@ -435,7 +384,6 @@ namespace Why.Economy.Layers
             layout = new SweepLayout(economy.Data, model, RoomFor(GuessScale, false, false, false), RoomFor(PortraitGuessScale, true, false, false));
             layout.SolveAll();
             layoutMs = lw.Elapsed.TotalMilliseconds;
-            Shapes();
             // the opening year's accounts now, so the first frame moves
             int open = EconomyState.DefaultYear(EconomyState.MaxYear);
             foreach (int y in new[] { open, Mathf.Min(open + 1, SweepLayout.LastYear) }) BuildFlows(y);
@@ -460,14 +408,10 @@ namespace Why.Economy.Layers
                       $"layouts 1947-2026 in {layoutMs:0} ms, prepared in {prepareMs:0} ms");
             if (model.ParseMs > 20) Debug.LogWarning($"[Why] sweep: the roster took {model.ParseMs:0.0} ms to parse (20 ms expected)");
             EnsureContent();
+            CutStones();
+            MakePieces();
             industrySlots = new Slot[economy.Data.Industries.Count];
-            occluderMaterial = PointBodies.OccluderMaterial();
-            owned.Add(occluderMaterial);
-            bakedPortrait = ScreenLayout.IsPortrait;
-            bakeDirection = BakeDirection(bakedPortrait);
-            UploadShapes();
-            MakeRenderers();
-            // every body's renderers now, behind the loading screen: a year's change then only moves, scales and re-dresses them
+            // every stone's renderer now, behind the loading screen: a year's change then only moves, scales and re-dresses them
             for (int i = 0; i < industrySlots.Length; i++) industrySlots[i] = MakeSlot(economy.Data.Industries[i].Id);
             householdsSlot = MakeSlot("households");
             for (int c = 0; c < model.All.Count; c++)
@@ -594,7 +538,6 @@ namespace Why.Economy.Layers
 
             Ease();
             HudRefit();
-            Rebake(rig);
             if (rig != null && rig.Cam != null) Pick(rig.Cam, rig);
             Keys();
             ShowLabels(true);
@@ -688,17 +631,7 @@ namespace Why.Economy.Layers
             else if (Selected != null) Select(null);
         }
 
-        // ------------------------------------------------------------------ shapes (the worker) and their meshes (main)
-
-        static double Vol(float r) => Math.Pow(r / ContestNetwork.KR, 3);
-
-        /// <summary>A single-lobe body of one colour at a reference radius (its volume radius exactly that: trueVolume).</summary>
-        static Organism Body(string id, float r, Color tint, int detail)
-        {
-            var parts = new List<ContestNetwork.Part> { new ContestNetwork.Part(ContestNetwork.PartKind.Core, Vector3.zero, r, Vol(r), tint, .7f) };
-            var body = new ContestNetwork.Body { Id = id, Name = id, Kind = ContestNetwork.Kind.Company, CustomParts = parts, Alive = true, Value = double.NaN };
-            return new Organism(body, null, detail, trueVolume: true);
-        }
+        // ------------------------------------------------------------------ the stones and the pieces (main thread, at load)
 
         static int Hash(string s)
         {
@@ -710,194 +643,76 @@ namespace Why.Economy.Layers
             }
         }
 
-        /// <summary>A tier's colour for its bodies and stream: its stone lightened toward the ink; the government's slate.</summary>
-        static Color TierColor(string tier) => tier == "gov"
-            ? Color.Lerp(Roles.State, Roles.InkText, .35f)
-            : Color.Lerp(Roles.Tier(tier == "raw" ? Why.Economy.Land.Tier.Raw : tier == "make" ? Why.Economy.Land.Tier.Make : tier == "services" ? Why.Economy.Land.Tier.Services : Why.Economy.Land.Tier.Tech), Roles.InkText, .35f);
+        /// <summary>The owners' gold as a stone wears it, a little lighter than the letters' so that its shadowed faces stay gold.</summary>
+        static Color Gold => new Color(Roles.Owners.r * 1.3f, Roles.Owners.g * 1.3f, Roles.Owners.b * 1.3f, 1);
 
-        /// <summary>The 25 industries' bodies, the households' node and the companies' shared shapes, with their clouds'
-        /// points (any thread; the meshes, outlines and occluders are made on the main thread).</summary>
-        void Shapes()
+        static Color TierColor(string tier) => tier == "gov" ? Steel : tier == "raw" ? RawRed : Slate;
+
+        /// <summary>A colour as what is only estimated or recalled wears it.</summary>
+        static Color Faint(Color c) => new Color(c.r * .42f, c.g * .42f, c.b * .42f, 1);
+
+        Mesh Cut1(string name, int seed, Color colour, bool fine, bool lit)
+        {
+            var cut = new Cut();
+            SweepStones.Stone(cut, Vector3.zero, 1, seed, colour, fine, lit);
+            var mesh = cut.Into(new Mesh { name = name }, 2);
+            owned.Add(mesh);
+            return mesh;
+        }
+
+        void CutStones()
         {
             var data = economy.Data;
-            industryShapes = new Shape[data.Industries.Count];
+            industryMesh = new Mesh[data.Industries.Count, 2];
             for (int i = 0; i < data.Industries.Count; i++)
             {
                 var ind = data.Industries[i];
-                industryShapes[i] = MakeShape("sweep." + ind.Id, IndustryRef, TierColor(ind.TierId), 3, 3, Part.Industries);
+                Color c = TierColor(ind.TierId);
+                industryMesh[i, 0] = Cut1("Sweep " + ind.Id, Hash(ind.Id), c, true, true);
+                industryMesh[i, 1] = Cut1("Sweep " + ind.Id + " estimated", Hash(ind.Id), Faint(c), true, false);
             }
 
-            householdsShape = MakeShape("sweep.households", HouseholdsRef, Roles.People, 3, 2, Part.Households);
-            library = new Shape[Buckets.Length, Variants, 2];
-            Color grey = Color.Lerp(Roles.Owners, Roles.Missing, ApproxGrey);
-            for (int b = 0; b < Buckets.Length; b++)
+            householdsMesh = Cut1("Sweep households", Hash("households"), Roles.People, true, true);
+            for (int size = 0; size < 2; size++)
                 for (int v = 0; v < Variants; v++)
-                    for (int a = 0; a < 2; a++)
-                    {
-                        var (r, detail, skin) = Buckets[b];
-                        // the same id: the approximate shape is the measured one's, greyed
-                        library[b, v, a] = MakeShape("sweep.company." + b + "." + v, r, a == 0 ? Roles.Owners : grey, detail, skin, Part.Companies);
-                        library[b, v, a].Outlined = b != SmallBucket;
-                    }
+                {
+                    companyMesh[size, v, 0] = Cut1("Sweep company " + size + "." + v, 101 + v, Gold, size == 1, true);
+                    companyMesh[size, v, 1] = Cut1("Sweep company " + size + "." + v + " approximate", 101 + v, Faint(Roles.Owners), size == 1, false);
+                }
         }
 
-        Shape MakeShape(string id, float r, Color tint, int detail, int skin, Part part)
+        void MakePieces()
         {
-            var body = Body(id, r, tint, detail);
-            var cloud = new LineMeshBuilder(body.Points.Length * (1 + skin) + 8);
-            PointBodies.Cloud(cloud, body, Id(part), skin, new System.Random(Hash(id)), Roles.InkText);
-            return new Shape { Body = body, Cloud = cloud, Name = id, Outlined = true };
-        }
-
-        float Id(Part part) => keys != null ? EconomyEmphasis.Id(keys[(int)part]) : GraphIds.None;
-
-        /// <summary>The shapes' meshes (main thread, at load): clouds, occluders and outlines baked from the view's direction.</summary>
-        void UploadShapes()
-        {
-            foreach (var s in industryShapes) UploadShape(s, 2);
-            UploadShape(householdsShape, 2);
-            for (int b = 0; b < Buckets.Length; b++)
-                for (int v = 0; v < Variants; v++)
-                    for (int a = 0; a < 2; a++)
-                        // the greyed variant shares the measured one's occluder (one shape)
-                        UploadShape(library[b, v, a], Mathf.Min(2, Buckets[b].detail), a == 0 ? null : library[b, v, 0]);
-        }
-
-        void UploadShape(Shape s, int occluderDetail, Shape occluderOf = null)
-        {
-            s.CloudMesh = s.Cloud.ToMesh("Sweep cloud " + s.Name);
-            owned.Add(s.CloudMesh);
-            s.Cloud = null;
-            if (occluderOf != null) s.Occluder = occluderOf.Occluder;
-            else
+            CutPiece Make(string name)
             {
-                s.Occluder = PointBodies.Occluder(s.Body, occluderDetail, "Sweep occluder " + s.Name);
-                owned.Add(s.Occluder);
+                var piece = new CutPiece(content.transform, name);
+                piece.Shown = false;
+                owned.Add(piece.Mesh);
+                return piece;
             }
 
-            if (s.Outlined) BakeOutline(s);
+            past = Make("Sweep past");
+            roads = Make("Sweep roads");
+            marks = Make("Sweep owners and peak");
+            loose = Make("Sweep specks and broken");
+            tail = Make("Sweep tail");
+            look = Make("Sweep ring");
         }
 
-        /// <summary>A shape's two silhouettes (solid and dotted) from the bake direction, in the shape's own frame.</summary>
-        void BakeOutline(Shape s)
+        /// <summary>Puts what was cut into a piece.</summary>
+        static void Show(CutPiece piece, Cut cut, float bright = 1)
         {
-            var oldSolid = s.Outline;
-            var oldDotted = s.Dotted;
-            Vector3 eye = bakeDirection * 1e4f;
-            float id = Id(s == householdsShape ? Part.Households : Array.IndexOf(industryShapes, s) >= 0 ? Part.Industries : Part.Companies);
-            var b = new LineMeshBuilder(256);
-            PointBodies.Silhouette(b, s.Body, Vector3.zero, eye, id, 1, Roles.InkText, 1.4f);
-            s.Outline = b.ToMesh("Sweep outline " + s.Name);
-            b.Clear();
-            PointBodies.Silhouette(b, s.Body, Vector3.zero, eye, id, 1, Roles.InkText, 1.4f, 2);
-            s.Dotted = b.ToMesh("Sweep dotted outline " + s.Name);
-            owned.Add(s.Outline);
-            owned.Add(s.Dotted);
-            foreach (var slot in AllSlots())
-                if (slot.OutlineFilter != null && (slot.OutlineFilter.sharedMesh == oldSolid || slot.OutlineFilter.sharedMesh == oldDotted) && oldSolid != null)
-                    slot.OutlineFilter.sharedMesh = slot.Dotted ? s.Dotted : s.Outline;
-            if (oldSolid) Forget(oldSolid);
-            if (oldDotted) Forget(oldDotted);
+            cut.Into(piece.Mesh, 6000);
+            piece.Shown = !cut.Empty;
+            piece.Look(1, bright, Cut.Undimmed);
         }
 
-        void Forget(UnityEngine.Object o)
-        {
-            owned.Remove(o);
-            Destroy(o);
-        }
-
-        IEnumerable<Slot> AllSlots()
-        {
-            foreach (var s in industrySlots)
-                if (s != null)
-                    yield return s;
-            if (householdsSlot != null) yield return householdsSlot;
-            foreach (var s in companySlots.Values) yield return s;
-        }
-
-        /// <summary>The direction the outlines face (from a body to the camera, in the content's frame) at the view's pose.</summary>
-        static Vector3 BakeDirection(bool portrait)
-        {
-            float p = (portrait ? PortraitPitch : Pitch) * Mathf.Deg2Rad;
-            return -new Vector3(0, -Mathf.Sin(p), Mathf.Cos(p));
-        }
-
-        /// <summary>The year's dynamic meshes' renderers and materials (made once; their meshes replaced each year).</summary>
-        void MakeRenderers()
-        {
-            looseRenderer = Renderer("Sweep dots and ghosts", 3192, out looseMaterial);
-            streamsRenderer = Renderer("Sweep streams", 3191, out streamsMaterial);
-            marksRenderer = Renderer("Sweep peaks and owners", 3189, out marksMaterial);
-            tailRenderer = Renderer("Sweep tail", 3191, out tailMaterial);
-            bandsRenderer = Renderer("Sweep circuit", 3190, out bandsMaterial);
-            packetsMaterial = GraphMaterials.Raw(GraphMaterials.Packets(Color.white, 1, 3196));
-            owned.Add(packetsMaterial);
-            packetsRenderer = AddMesh("Sweep packets", null, packetsMaterial);
-            packetsRenderer.transform.SetParent(content.transform, false);
-        }
-
-        MeshRenderer Renderer(string name, int queue, out Material m)
-        {
-            m = GraphMaterials.Raw(GraphMaterials.Line(Color.white, 1, queue, false));
-            owned.Add(m);
-            var r = AddMesh(name, null, m);
-            r.transform.SetParent(content.transform, false);
-            return r;
-        }
-
-        /// <summary>Replaces a renderer's mesh with a builder's (destroying the old one); an empty builder leaves none.</summary>
-        void SetMesh(MeshRenderer r, LineMeshBuilder b, string name)
-        {
-            var f = r.GetComponent<MeshFilter>();
-            if (f.sharedMesh) Forget(f.sharedMesh);
-            f.sharedMesh = null;
-            if (b == null || b.VertexCount == 0)
-            {
-                r.enabled = false;
-                return;
-            }
-
-            var mesh = b.ToMesh(name);
-            owned.Add(mesh);
-            f.sharedMesh = mesh;
-            r.enabled = true;
-        }
-
-        /// <summary>A body's renderers: its cloud with its own material (its alpha), its outline (its own material), its occluder.</summary>
         Slot MakeSlot(string id)
         {
-            var go = new GameObject("Sweep body " + id);
-            go.transform.SetParent(content.transform, false);
-            var slot = new Slot { Id = id, Go = go };
-            slot.CloudMaterial = GraphMaterials.Raw(GraphMaterials.Line(Color.white, 1, 3193, false));
-            slot.OutlineMaterial = GraphMaterials.Raw(GraphMaterials.Line(Color.white, 1, 3194, false));
-            owned.Add(slot.CloudMaterial);
-            owned.Add(slot.OutlineMaterial);
-            slot.Cloud = Child(go, "cloud", slot.CloudMaterial, out slot.CloudFilter);
-            slot.Outline = Child(go, "outline", slot.OutlineMaterial, out slot.OutlineFilter);
-            slot.Occluder = Child(go, "occluder", occluderMaterial, out slot.OccluderFilter);
-            owned.Add(go);
-            go.SetActive(false);
+            var piece = new CutPiece(content.transform, "Sweep stone " + id, householdsMesh);
+            var slot = new Slot { Id = id, Piece = piece, Filter = piece.At.GetComponent<MeshFilter>() };
+            piece.At.gameObject.SetActive(false);
             return slot;
-        }
-
-        MeshRenderer Child(GameObject parent, string name, Material m, out MeshFilter filter)
-        {
-            var r = AddMesh(name, null, m);
-            r.transform.SetParent(parent.transform, false);
-            filter = r.GetComponent<MeshFilter>();
-            return r;
-        }
-
-        /// <summary>Gives a slot a shape (by reference: no mesh is built) and whether its outline is dotted.</summary>
-        static void Dress(Slot slot, Shape shape, float refR, bool dotted)
-        {
-            slot.CloudFilter.sharedMesh = shape.CloudMesh;
-            slot.OccluderFilter.sharedMesh = shape.Occluder;
-            slot.OutlineFilter.sharedMesh = shape.Outlined ? dotted ? shape.Dotted : shape.Outline : null;
-            slot.Outline.enabled = shape.Outlined;
-            slot.Dotted = dotted;
-            slot.RefR = refR;
         }
 
         // ------------------------------------------------------------------ the tween
@@ -906,12 +721,12 @@ namespace Why.Economy.Layers
         /// is not shown starts there, a birth: <see cref="BirthScale"/> of its size and transparent).</summary>
         void Send(Slot s, Vector3 to, float r, float alpha, float seconds, bool birth)
         {
-            if (birth || !s.Go.activeSelf)
+            if (birth || !s.Piece.At.gameObject.activeSelf)
             {
                 s.Now = to;
                 s.NowR = r * BirthScale;
                 s.NowA = 0;
-                s.Go.SetActive(true);
+                s.Piece.At.gameObject.SetActive(true);
             }
 
             s.From = s.Now;
@@ -922,13 +737,12 @@ namespace Why.Economy.Layers
             s.ToA = alpha;
             s.Start = clock;
             s.Seconds = Mathf.Max(seconds, 1e-3f);
+            Step(s, seconds <= 0 ? 1 : 0);
             if (!s.Moving)
             {
                 s.Moving = true;
                 moving.Add(s);
             }
-
-            if (seconds <= 0) Step(s, 1);
         }
 
         /// <summary>Moves every slot in flight along its tween (one SmoothStep each); a slot faded out is switched off.</summary>
@@ -942,7 +756,7 @@ namespace Why.Economy.Layers
                 if (t < 1) continue;
                 s.Moving = false;
                 moving.RemoveAt(k);
-                if (!s.Shown && s.NowA <= .001f) s.Go.SetActive(false);
+                if (!s.Shown && s.NowA <= .001f) s.Piece.At.gameObject.SetActive(false);
             }
         }
 
@@ -952,14 +766,11 @@ namespace Why.Economy.Layers
             s.Now = Vector3.Lerp(s.From, s.To, e);
             s.NowR = Mathf.Lerp(s.FromR, s.ToR, e);
             s.NowA = Mathf.Lerp(s.FromA, s.ToA, e);
-            var tr = s.Go.transform;
+            var tr = s.Piece.At;
             tr.localPosition = s.Now;
-            tr.localScale = Vector3.one * Mathf.Max(1e-4f, s.NowR / s.RefR);
-            GraphMaterials.SetAlpha(s.CloudMaterial, s.NowA);
-            GraphMaterials.SetAlpha(s.OutlineMaterial, s.NowA);
-            s.Cloud.enabled = s.NowA > .002f;
-            // a fading body stops hiding what stands behind it once it is mostly gone
-            s.Occluder.enabled = s.Shown && s.NowA >= .5f * s.ToA;
+            tr.localScale = Vector3.one * Mathf.Max(1e-4f, s.NowR);
+            s.Piece.Look(s.NowA, s.Bright, Cut.Undimmed);
+            s.Piece.Shown = s.NowA > .002f;
         }
 
         // ------------------------------------------------------------------ the rebuild
@@ -992,19 +803,13 @@ namespace Why.Economy.Layers
                 bool portrait = ScreenLayout.IsPortrait;
                 int previous = builtYear;
                 bool reopened = dirty && enterFrom;
+                if (year != builtYear) near = -1;
                 frame = layout.Get(year, portrait);
                 dirty = false;
                 builtYear = year;
                 builtPortrait = portrait;
                 builtSelected = Selected;
                 builtCloseUp = CloseUp;
-                if (portrait != bakedPortrait)
-                {
-                    // the screen turned: the pose's pitch changes with it
-                    bakedPortrait = portrait;
-                    bakeDirection = BakeDirection(portrait);
-                    QueueRebake();
-                }
 
                 WantFlowsAround(year);
                 // the rows stood with their labels' room at the camera's fitted scale, before any body is sent to its place
@@ -1016,6 +821,7 @@ namespace Why.Economy.Layers
                 Streams(year);
                 Marks(year);
                 Tail();
+                LookRing();
                 Circuit();
                 MakeLabels();
                 if (labelsShown) HillLabels.Set(this, labels);
@@ -1032,25 +838,19 @@ namespace Why.Economy.Layers
             if (lastRebuildMs > WarnMs) Debug.LogWarning($"[Why] sweep: rebuilding {lastRebuild} took {lastRebuildMs:0.0} ms (aim: about 10)");
         }
 
-        /// <summary>The 25 industries' bodies at the year: at their places, as large as their share of GDP (none where the
-        /// value added is 0), dotted where the year's split is estimated; and the households' node.</summary>
+        /// <summary>The 25 industries' stones at the year: at their places, as large as their share of GDP (none where the
+        /// value added is 0), darker where the year's split is estimated; and the households' stone.</summary>
         void Industries(int year, bool reopened)
         {
             var data = economy.Data;
             for (int i = 0; i < data.Industries.Count; i++)
             {
                 var slot = industrySlots[i] ??= MakeSlot(data.Industries[i].Id);
-                slot.Industry = i;
-                bool dotted = Estimated(i, year);
-                if (slot.Bucket < 0 || slot.Dotted != dotted)
-                {
-                    Dress(slot, industryShapes[i], IndustryRef, dotted);
-                    slot.Bucket = 0;
-                }
-
+                bool estimated = Estimated(i, year);
+                slot.Filter.sharedMesh = industryMesh[i, estimated ? 1 : 0];
                 float r = frame.R[i];
                 bool shown = r > 0;
-                if (!shown && !slot.Go.activeSelf)
+                if (!shown && !slot.Piece.At.gameObject.activeSelf)
                 {
                     slot.Shown = false;
                     continue;
@@ -1058,30 +858,25 @@ namespace Why.Economy.Layers
 
                 bool birth = shown && !slot.Shown;
                 slot.Shown = shown;
-                float alpha = shown ? Lit(data.Industries[i].Id, layout.StratumOf[i]) : 0;
+                if (shown) slot.Bright = Lit(data.Industries[i].Id, layout.StratumOf[i]);
                 Vector3 to = frame.At[i];
-                if (reopened && shown) StartFrom(slot, to, r * EnterScale, alpha);
-                Send(slot, to, shown ? r : slot.NowR, alpha, reopened ? EnterSeconds : TweenSeconds, birth && !reopened);
+                if (reopened && shown) StartFrom(slot, to, r * EnterScale, 1);
+                Send(slot, to, shown ? r : slot.NowR, shown ? 1 : 0, reopened ? EnterSeconds : TweenSeconds, birth && !reopened);
             }
 
             householdsSlot ??= MakeSlot("households");
-            if (householdsSlot.Bucket < 0)
-            {
-                Dress(householdsSlot, householdsShape, HouseholdsRef, false);
-                householdsSlot.Bucket = 0;
-            }
-
+            householdsSlot.Filter.sharedMesh = householdsMesh;
             bool hb = !householdsSlot.Shown;
             householdsSlot.Shown = true;
-            float ha = Lit("households", -1);
-            if (reopened) StartFrom(householdsSlot, frame.Households, SweepLayout.HouseholdsR * EnterScale, ha);
-            Send(householdsSlot, frame.Households, SweepLayout.HouseholdsR, ha, reopened ? EnterSeconds : TweenSeconds, hb && !reopened);
+            householdsSlot.Bright = Lit("households", -1);
+            if (reopened) StartFrom(householdsSlot, frame.Households, SweepLayout.HouseholdsR * EnterScale, 1);
+            Send(householdsSlot, frame.Households, SweepLayout.HouseholdsR, 1, reopened ? EnterSeconds : TweenSeconds, hb && !reopened);
         }
 
         /// <summary>The view's opening: a body starts at its place a third of its size.</summary>
         static void StartFrom(Slot s, Vector3 at, float r, float alpha)
         {
-            s.Go.SetActive(true);
+            s.Piece.At.gameObject.SetActive(true);
             s.Now = at;
             s.NowR = r;
             s.NowA = alpha;
@@ -1104,25 +899,19 @@ namespace Why.Economy.Layers
                 if (level == SweepLayout.Level.Dot) continue;
                 seen.Add(p.Company);
                 if (!companySlots.TryGetValue(p.Company, out var slot)) companySlots[p.Company] = slot = MakeSlot(co.Id);
-                slot.Company = p.Company;
-                int bucket = level == SweepLayout.Level.Small ? SmallBucket : p.R >= BigR ? BigBucket : MidBucket;
+                bool fine = p.R >= BigR;
                 int variant = Hash(co.Id) % Variants;
                 bool approx = !p.Solid;
-                if (slot.Bucket != bucket || slot.Variant != variant || slot.Approx != approx)
-                {
-                    float oldRef = slot.RefR;
-                    Dress(slot, library[bucket, variant, approx ? 1 : 0], Buckets[bucket].r, approx);
-                    slot.Bucket = bucket;
-                    slot.Variant = variant;
-                    slot.Approx = approx;
-                    if (slot.Go.activeSelf && Math.Abs(oldRef - slot.RefR) > 1e-3f) slot.Go.transform.localScale = Vector3.one * Mathf.Max(1e-4f, slot.NowR / slot.RefR);
-                }
+                slot.Fine = fine;
+                slot.Variant = variant;
+                slot.Dim = approx;
+                slot.Filter.sharedMesh = companyMesh[fine ? 1 : 0, variant, approx ? 1 : 0];
 
                 bool birth = !slot.Shown;
                 slot.Shown = true;
-                float alpha = (approx ? ApproxAlpha : 1) * Lit(co.Id, layout.StratumOf[layout.IndustryOf[p.Company]]);
-                if (reopened) StartFrom(slot, p.At, p.R * EnterScale, alpha);
-                Send(slot, p.At, p.R, alpha, reopened ? EnterSeconds : TweenSeconds, birth && !reopened);
+                slot.Bright = Lit(co.Id, layout.StratumOf[layout.IndustryOf[p.Company]]);
+                if (reopened) StartFrom(slot, p.At, p.R * EnterScale, 1);
+                Send(slot, p.At, p.R, 1, reopened ? EnterSeconds : TweenSeconds, birth && !reopened);
             }
 
             foreach (var kv in companySlots)
@@ -1181,43 +970,36 @@ namespace Why.Economy.Layers
             return list;
         }
 
-        /// <summary>The year's dots (the companies too small for a body: twelve points each) and its ghosts (grey hairlines
-        /// where companies whose lives just ended last stood). A company that existed with no value draws nothing: its
-        /// industry's name and the title count it ("+24 not measured"). The first frames drew it a grey dotted ring, about 100
-        /// of them in 1950 and 130 in 1985 beside 3 and 26 bodies: their places and sizes said nothing (no value, a hashed
-        /// place), so they were noise that read as objects; the count says exactly what is known.</summary>
+        /// <summary>The year's specks (the companies too small for a stone of their own: a small eight-faced one) and the
+        /// broken stones, grey and in two halves, where companies whose lives just ended last stood. A company that existed
+        /// with no value draws nothing: its industry's name and the title count it ("+24 not measured").</summary>
         void Loose(int year)
         {
-            var b = looseBuilder;
-            b.Clear();
-            var dirs = Organism.Geodesic(0).dirs;
-            float idDots = Id(Part.Companies), idGhosts = Id(Part.Ghosts);
-            Color grey = Color.Lerp(Roles.Owners, Roles.Missing, ApproxGrey);
+            var cut = looseCut;
+            cut.Clear();
             foreach (var p in frame.Companies)
             {
                 var co = model.All[p.Company];
                 if (p.Level != SweepLayout.Level.Dot || Selected == co.Id) continue;
-                float r = Mathf.Max(p.R, SweepLayout.DotMinR), lit = Lit(co.Id, layout.StratumOf[layout.IndustryOf[p.Company]]);
-                Color c = WithAlpha(p.Solid ? Roles.Owners : grey, .9f * (p.Solid ? 1 : ApproxAlpha) * lit);
-                foreach (var d in dirs)
-                {
-                    Vector3 q = p.At + d * r;
-                    b.AddSegment(q, q + Vector3.up * PointBodies.DotLength, c, 2.6f, 0, idDots, .93f);
-                }
+                float lit = Lit(co.Id, layout.StratumOf[layout.IndustryOf[p.Company]]);
+                Color c = (p.Solid ? Gold : Faint(Gold)) * lit;
+                c.a = 1;
+                SweepStones.Stone(cut, p.At, Mathf.Max(p.R, SpeckR), 101 + Hash(co.Id) % Variants, c, false, p.Solid);
             }
 
-            foreach (var (company, at, r) in Ghosts(year))
+            ghosts.Clear();
+            ghosts.AddRange(Ghosts(year));
+            foreach (var (company, at, r) in ghosts)
             {
-                int n = Mathf.Clamp(Mathf.RoundToInt(r * 2.4f), 24, 96);
-                Color c = WithAlpha(Roles.InkDim, .55f * Lit(model.All[company].Id, layout.StratumOf[layout.IndustryOf[company]]));
-                for (int k = 0; k < n; k++)
-                {
-                    float a0 = k * 2 * Mathf.PI / n, a1 = (k + 1) * 2 * Mathf.PI / n;
-                    b.AddSegment(at + new Vector3(Mathf.Cos(a0), Mathf.Sin(a0), 0) * r, at + new Vector3(Mathf.Cos(a1), Mathf.Sin(a1), 0) * r, c, 1, 0, idGhosts, .95f);
-                }
+                float lit = Lit(model.All[company].Id, layout.StratumOf[layout.IndustryOf[company]]);
+                Color c = Faint(Roles.InkDim) * lit;
+                c.a = 1;
+                float half = Mathf.Max(r, 2 * SpeckR) * .6f;
+                SweepStones.Stone(cut, at + new Vector3(-.75f * half, .2f * half, 0), half, Hash(model.All[company].Id), c, false, false);
+                SweepStones.Stone(cut, at + new Vector3(.8f * half, -.45f * half, 0), half * .75f, Hash(model.All[company].Id) + 1, c, false, false);
             }
 
-            SetMesh(looseRenderer, b, "Sweep dots and ghosts");
+            Show(loose, cut);
         }
 
         // ------------------------------------------------------------------ time: the slant, the streams, the peaks, the tail
@@ -1235,50 +1017,45 @@ namespace Why.Economy.Layers
         static float Age(int delta) =>
             Mathf.Lerp(1, PastAlpha, Mathf.SmoothStep(0, 1, delta / FadeYears)) * Mathf.Lerp(1, DeepFade, Mathf.Clamp01((delta - FadeYears) / DeepFadeYears));
 
-        /// <summary>One ring of dots in the plane facing the camera (half its dots where estimated).</summary>
-        static void Ring(LineMeshBuilder b, Vector3 centre, float r, Color c, float id, float phase, bool every)
+        /// <summary>One year's plate, narrow enough to stand apart from the next year's.</summary>
+        static void PastPlate(Cut cut, Vector3 at, float r, int delta, Color colour, bool measured)
         {
-            int n = Mathf.Clamp(Mathf.RoundToInt(2 * Mathf.PI * r / RingDotStep), RingDotsMin, RingDotsMax);
-            for (int i = 0; i < n; i++)
-            {
-                if (!every && i % 2 == 1) continue;
-                float a = (i + phase) * 2 * Mathf.PI / n;
-                Vector3 q = centre + new Vector3(Mathf.Cos(a), Mathf.Sin(a), 0) * r;
-                b.AddSegment(q, q + Vector3.up * PointBodies.DotLength, c, 2.5f, .3f, id, .93f);
-            }
+            float spacing = delta <= SlantYears ? SlantNear : SlantFar, age = Mathf.Lerp(.3f, 1, Age(delta));
+            Color c = (measured ? colour : Faint(colour)) * age;
+            c.a = 1;
+            float high = Mathf.Max(r, 4.5f);
+            SweepStones.Plate(cut, at, Mathf.Min(spacing * .34f, .6f * high), high, 6, c, measured ? .55f * age : 0);
         }
 
         /// <summary>
-        /// Each stratum's stream: a ring a year from 1947 to the year before the one shown, on the slant from the stratum's
-        /// departure at the year shown (left of the stack's widest row, at the stratum's height), as wide as its share of that
-        /// year's GDP, fading into the past; an estimated year's ring faint and half-dotted. The rings stand on one straight
+        /// Each stratum's past: a thin plate a year from 1947 to the year before the one shown, on the slant from the stratum's
+        /// departure at the year shown (left of the stack's widest row, at the stratum's height), as large as the stratum was
+        /// in that year, darker the longer ago, and without lit edges in an estimated year. The plates stand on one straight
         /// slant rather than at each year's own departure: a year's rows narrow where its companies' values are missing (before
-        /// 1996 most are), and the streams would kink at that seam, a layout's artefact drawn as if it were the economy's.
+        /// 1996 most are), and the rows of plates would kink at that seam, a layout's artefact drawn as if it were the economy's.
         /// </summary>
         void Streams(int year)
         {
             int n = layout.Strata.Length;
-            var b = streamsBuilder;
-            b.Clear();
-            float id = Id(Part.Streams);
+            var cut = pastCut;
+            cut.Clear();
             for (int s = 0; s < n; s++)
             {
                 Color c = TierColor(layout.Strata[s].Tier);
                 float lit = CloseUp != null && layout.Strata[s].Tier != CloseUp ? DimCloseUp : Selected != null ? DimSelection : 1;
+                Color dimmed = c * lit;
+                dimmed.a = 1;
                 for (int t = SweepLayout.FirstYear; t < year; t++)
                 {
-                    var past = layout.Get(t, builtPortrait);
-                    float r = past.StreamR[s];
+                    float r = layout.Get(t, builtPortrait).StreamR[s];
                     if (r <= 0) continue;
-                    bool estimated = economy.Data.IsEstimate(t);
-                    float alpha = .8f * Age(year - t) * lit * (estimated ? ApproxAlpha : 1);
                     Vector3 at = frame.Anchor[s] + Slant(year - t);
                     if (UnderHud(at, r)) continue;
-                    Ring(b, at, r, WithAlpha(c, alpha), id, t * 7.3f % 1f, !estimated);
+                    PastPlate(cut, at, r, year - t, dimmed, !economy.Data.IsEstimate(t));
                 }
             }
 
-            SetMesh(streamsRenderer, b, "Sweep streams");
+            Show(past, cut);
         }
 
         /// <summary>Whether a ring (its centre in the content's frame, its radius) would stand under one of the HUD's blocks
@@ -1315,105 +1092,151 @@ namespace Why.Economy.Layers
             return (best, at);
         }
 
-        /// <summary>The industries whose largest share since 1947 is at least <see cref="PeakRatio"/> times their share now,
-        /// the largest ratios first, at most <see cref="MaxPeaks"/>: (industry, peak share, its year, the peak's radius).</summary>
-        List<(int industry, double share, int year, float r)> Peaks(int year)
+        /// <summary>An industry's peak since 1947 if it is at least <see cref="PeakRatio"/> times its share now: (peak share,
+        /// its year, the peak's radius); a radius of 0 when there is none to show.</summary>
+        (double share, int year, float r) Peak(int i, int year)
         {
-            var list = new List<(int, double, int, float, double)>();
-            for (int i = 0; i < frame.R.Length; i++)
-            {
-                double now = frame.Share[i];
-                if (now <= 0 || frame.R[i] <= 0) continue;
-                var (peak, at) = PeakShare(i, year);
-                if (peak < PeakRatio * now) continue;
-                list.Add((i, peak, at, SweepLayout.IndustryRadius(peak * layout.ScaleGdp), peak / now));
-            }
-
-            list.Sort((a, b) => b.Item5.CompareTo(a.Item5));
-            return list.Take(MaxPeaks).Select(x => (x.Item1, x.Item2, x.Item3, x.Item4)).ToList();
+            double now = frame.Share[i];
+            if (now <= 0 || frame.R[i] <= 0) return default;
+            var (peak, at) = PeakShare(i, year);
+            return peak < PeakRatio * now ? default : (peak, at, SweepLayout.IndustryRadius(peak * layout.ScaleGdp));
         }
 
-        /// <summary>The faint marks: each peak's dotted ring around its industry, and the owners' four dotted circles (faint
-        /// and "≈" where the shares are recalled, before the Fed's distributional accounts begin in 1989).</summary>
+        /// <summary>The industry that is looked at (pointed at, near or chosen), or -1.</summary>
+        int LookedIndustry()
+        {
+            string id = Hovered ?? (near >= 0 ? economy.Data.Industries[near].Id : Selected);
+            return id == null || model.ById(id) != null ? -1 : IndexOfIndustry(id);
+        }
+
+        /// <summary>The owners' four discs of gold, their area their share of the wealth (darker where the shares are recalled,
+        /// before the Fed's distributional accounts begin in 1989), and round the industry looked at a ring as large as it once
+        /// was.</summary>
         void Marks(int year)
         {
-            var b = marksBuilder;
-            b.Clear();
-            Vector3 eye = bakeDirection * 1e4f;
-            float id = Id(Part.Marks);
-            foreach (var (i, _, _, r) in Peaks(year))
-                PointBodies.DottedCircle(b, frame.At[i], r, frame.At[i] + eye, WithAlpha(Roles.InkDim, .35f * Lit(economy.Data.Industries[i].Id, layout.StratumOf[i])), 1.2f, id, 1);
+            var cut = marksCut;
+            cut.Clear();
             bool recalled = year < DfaFirstYear;
-            float owners = Id(Part.Owners), lit = Lit("owners", -1);
+            float lit = Lit("owners", -1);
+            Color gold = (recalled ? Faint(Gold) : Gold) * lit;
+            gold.a = 1;
             for (int g = 0; g < frame.Owners.Length; g++)
-                PointBodies.DottedCircle(b, frame.Owners[g], frame.OwnerR[g], frame.Owners[g] + eye, WithAlpha(Roles.Owners, (recalled ? .55f : .9f) * lit), recalled ? 1.4f : 1.8f, owners, 1);
-            SetMesh(marksRenderer, b, "Sweep peaks and owners");
+                SweepStones.Plate(cut, frame.Owners[g], frame.OwnerR[g] / 1.1f, frame.OwnerR[g], 10, gold, recalled ? 0 : .8f);
+            int i = LookedIndustry();
+            if (i >= 0)
+            {
+                var (_, _, r) = Peak(i, year);
+                if (r > 0) SweepStones.Ring(cut, frame.At[i] + new Vector3(0, 0, 8), r, PixelsToUnits(3.2f), 24, Faint(Roles.InkText), .5f);
+            }
+
+            Show(marks, cut);
         }
+
+        /// <summary>A length of so many pixels at 1080p in the stack's units.</summary>
+        float PixelsToUnits(float px) => px / Mathf.Max(solvedValid ? Scale(solvedDistance) * 1080 / Mathf.Max(screenH, 1) : stackScale[builtPortrait ? 1 : 0], .2f);
 
         /// <summary>The first year the owners' shares come from the Fed's distributional accounts (before: recalled
         /// Saez-Zucman shares, circuit.json groupHistoryNote).</summary>
         const int DfaFirstYear = 1989;
 
-        /// <summary>The body whose tail shows: the hovered one, else the selected one.</summary>
+        /// <summary>The body whose past shows: the hovered one, else the selected one.</summary>
         string TailId => Hovered ?? Selected;
 
+        /// <summary>How large a plate of a body's own past is against the body in that year.</summary>
+        const float TailShare = .45f;
+
         /// <summary>
-        /// The hovered or selected body's own rings back through its years, on the same slant from where it stands now: a
-        /// ring a year at 0.3 of that year's radius, dotted and faint where the year's value is approximate, nothing where it
-        /// has none (one tail at a time).
+        /// The hovered or selected body's own plates back through its years, on the same slant from where it stands now: a
+        /// plate a year at <see cref="TailShare"/> of that year's radius, darker where the year's value is approximate, nothing where it has none
+        /// (one at a time).
         /// </summary>
         void Tail()
         {
+            var cut = tailCut;
+            cut.Clear();
             string id = TailId;
-            tailFor = id;
-            if (id == null || frame == null)
-            {
-                SetMesh(tailRenderer, null, "Sweep tail");
-                return;
-            }
-
-            var co = model.ById(id);
-            int industry = co == null ? IndexOfIndustry(id) : -1;
+            var co = id == null ? null : model.ById(id);
+            int industry = id == null || co != null ? -1 : IndexOfIndustry(id);
             int placed = co != null ? frame.PlacedOf[co.Index] : -1;
-            if (co != null ? placed < 0 : industry < 0 || frame.R[industry] <= 0)
+            // nothing for what is not drawn this year, and for the households, which have no past of their own here
+            if (co != null ? placed >= 0 : industry >= 0 && frame.R[industry] > 0)
             {
-                // not drawn this year (or the households, which have no past of their own here)
-                SetMesh(tailRenderer, null, "Sweep tail");
-                return;
+                int year = builtYear;
+                Vector3 from = co != null ? frame.Companies[placed].At : frame.At[industry];
+                Color colour = co != null ? Roles.Owners : TierColor(economy.Data.Industries[industry].TierId);
+                for (int t = SweepLayout.FirstYear; t < year; t++)
+                {
+                    var then = layout.Get(t, builtPortrait);
+                    float r;
+                    bool solid;
+                    if (co != null)
+                    {
+                        int k = then.PlacedOf[co.Index];
+                        if (k < 0) continue;
+                        r = then.Companies[k].R;
+                        solid = then.Companies[k].Solid;
+                    }
+                    else
+                    {
+                        r = then.R[industry];
+                        if (r <= 0) continue;
+                        solid = !Estimated(industry, t);
+                    }
+
+                    Vector3 at = from + Slant(year - t) + new Vector3(0, 0, -30);
+                    if (UnderHud(at, TailShare * r)) continue;
+                    PastPlate(cut, at, TailShare * r, year - t, colour, solid);
+                }
             }
 
-            var b = tailBuilder;
-            b.Clear();
-            float part = Id(Part.Streams);
-            int year = builtYear;
-            Vector3 from = co != null ? frame.Companies[placed].At : frame.At[industry];
+            Show(tail, cut);
+        }
 
-            Color colour = co != null ? Roles.Owners : TierColor(economy.Data.Industries[industry].TierId);
-            for (int t = SweepLayout.FirstYear; t < year; t++)
+        /// <summary>The white ring round what is pointed at or chosen.</summary>
+        void LookRing()
+        {
+            var cut = lookCut;
+            cut.Clear();
+            string id = Hovered ?? Selected;
+            Vector3 at = default;
+            float r = 0;
+            if (id != null)
             {
-                var past = layout.Get(t, builtPortrait);
-                float r;
-                bool solid = true;
+                var co = model.ById(id);
                 if (co != null)
                 {
-                    int k = past.PlacedOf[co.Index];
-                    if (k < 0) continue;
-                    r = past.Companies[k].R;
-                    solid = past.Companies[k].Solid;
+                    int k = frame.PlacedOf[co.Index];
+                    if (k >= 0)
+                    {
+                        at = frame.Companies[k].At;
+                        r = Mathf.Max(frame.Companies[k].R, SpeckR);
+                    }
+                    else
+                        foreach (var g in ghosts)
+                            if (g.company == co.Index)
+                            {
+                                at = g.at;
+                                r = Mathf.Max(g.r, 2 * SpeckR);
+                            }
+                }
+                else if (id == "households")
+                {
+                    at = frame.Households;
+                    r = SweepLayout.HouseholdsR;
                 }
                 else
                 {
-                    r = past.R[industry];
-                    if (r <= 0) continue;
-                    solid = !Estimated(industry, t);
+                    int i = IndexOfIndustry(id);
+                    if (i >= 0)
+                    {
+                        at = frame.At[i];
+                        r = frame.R[i];
+                    }
                 }
-
-                Vector3 at = from + Slant(year - t);
-                if (UnderHud(at, .3f * r)) continue;
-                Ring(b, at, .3f * r, WithAlpha(colour, .85f * Age(year - t) * (solid ? 1 : ApproxAlpha)), part, t * 7.3f % 1f, solid);
             }
 
-            SetMesh(tailRenderer, b, "Sweep tail");
+            if (r > 0) SweepStones.Ring(cut, at + new Vector3(0, 0, -.7f * r - 8), r * 1.15f + PixelsToUnits(3), PixelsToUnits(3.2f), 20, new Color(.85f, .88f, .95f), .7f);
+            Show(look, cut);
         }
 
         int IndexOfIndustry(string id) => economy.Data.IndustryById(id)?.Index ?? -1;
@@ -1506,23 +1329,9 @@ namespace Why.Economy.Layers
             lock (flowsGate) return flows.TryGetValue(CircuitYear(year), out var f) ? f : null;
         }
 
-        /// <summary>A lane's points: a quadratic arc from a to b bowed out to the screen's right and toward the camera.</summary>
-        static Vector3[] Arc(Vector3 a, Vector3 b, float bow)
-        {
-            Vector3 c = (a + b) * .5f + new Vector3(bow, 0, -BowNear * bow / BowOut);
-            var pts = new Vector3[20];
-            for (int k = 0; k < pts.Length; k++)
-            {
-                float t = k / (pts.Length - 1f), u = 1 - t;
-                pts[k] = u * u * a + 2 * u * t * c + t * t * b;
-            }
-
-            return pts;
-        }
-
-        /// <summary>A lane's path in the frame: from where it leaves to where it arrives, bowed out to the screen's right (the
-        /// second and third lanes of a pair further), the same whether or not the year's accounts are built.</summary>
-        Vector3[] LanePath(Lane lane)
+        /// <summary>A lane's way in the frame: from where it leaves to where it arrives, which way it bows out and how far (the
+        /// second and third road of a pair further), the same whether or not the year's accounts are built.</summary>
+        (Vector3 from, Vector3 to, Vector3 bow, float out_) LanePath(Lane lane)
         {
             float StratumY(string tier)
             {
@@ -1543,36 +1352,37 @@ namespace Why.Economy.Layers
                 ownersR = Mathf.Max(ownersR, frame.OwnerR[g]);
             }
 
-            ownersMid = ownersMid / Mathf.Max(1, frame.Owners.Length) - new Vector3(ownersR, 0, 0);
+            ownersMid = ownersMid / Mathf.Max(1, frame.Owners.Length) - new Vector3(ownersR + 2, 0, 0);
+            Vector3 right = new Vector3(1, 0, -.6f).normalized, under = new Vector3(0, -1, -.6f).normalized, up = new Vector3(0, 1, -.6f).normalized;
+            Vector3 left = new Vector3(-1, 0, -.6f).normalized;
             return lane switch
             {
-                Lane.Spending => Arc(households, services, BowOut),
-                Lane.Pay => Arc(make, households, BowOut),
-                Lane.Owners => Arc(top, ownersMid, BowOut),
-                Lane.TaxesIndustries => Arc(tech, gov, BowOut),
-                Lane.StateBuys => Arc(gov, tech, BowOut + BowStep),
-                Lane.Benefits => Arc(gov, households, BowOut),
-                Lane.TaxesHouseholds => Arc(households, gov, BowOut + BowStep),
-                _ => Arc(gov, households, BowOut + 2 * BowStep),
+                Lane.Spending => (households + Vector3.up * SweepLayout.HouseholdsR * .6f, services, right, 1.6f * BowOut),
+                Lane.Pay => (make, households, under, .5f * BowOut),
+                Lane.Owners => (top, ownersMid, up, .6f * BowOut),
+                // at the base the roads end apart from one another, so that each can be followed
+                Lane.TaxesIndustries => (tech, gov + new Vector3(-30, 26, 0), right, BowOut),
+                Lane.StateBuys => (gov + new Vector3(-10, 22, 0), tech + Vector3.down * 8, right, BowOut + 2 * BowStep),
+                Lane.Benefits => (gov + new Vector3(4, 0, 0), households + new Vector3(2, -SweepLayout.HouseholdsR * .8f, 0), right, .6f * BowOut),
+                Lane.TaxesHouseholds => (households + new Vector3(-7, -SweepLayout.HouseholdsR * .7f, 0), gov + new Vector3(-20, -2, 0), left, .7f * BowOut),
+                _ => (gov + new Vector3(30, -2, 0), households + new Vector3(13, -SweepLayout.HouseholdsR * .5f, 0), right, BowOut + 1.5f * BowStep),
             };
         }
 
-        /// <summary>Every lane's middle in the frame (the fit keeps them on screen, the labels stand at some).</summary>
+        static Vector3 Middle((Vector3 from, Vector3 to, Vector3 bow, float out_) path) => (path.from + path.to) * .5f + path.bow * path.out_;
+
+        /// <summary>Every lane's middle in the frame (the fit keeps them on screen).</summary>
         void LaneMiddles()
         {
-            for (int l = 0; l < (int)Lane.Count; l++)
-            {
-                var path = LanePath((Lane)l);
-                laneMiddle[l] = path[path.Length / 2];
-            }
+            for (int l = 0; l < (int)Lane.Count; l++) laneMiddle[l] = Middle(LanePath((Lane)l));
         }
 
         /// <summary>
-        /// The year's money moving (InstantModel: the national accounts of that year, the last year's for 2026, drawn fainter
-        /// and labelled with its year): spending from the households into the stack, pay back to them, owners' income up to the
-        /// owners' column, the state's taxes from industries and households, its purchases, benefits and pay. Each a band as wide
-        /// as 0.22 ∛ of its dollars at 2025's scale, under packets at most 2.5 a second; dotted and "≈" where not measured.
-        /// Nothing moves between companies or industries: no such flow is measured by year.
+        /// The year's money moving (InstantModel: the national accounts of that year, the last year's for 2026, drawn darker and
+        /// labelled with its year): spending from the households into the stack, pay back to them, owners' income up to the
+        /// owners' column, the state's taxes from industries and households, its purchases, benefits and pay. Each a road of
+        /// plates as broad as its dollars (at least three pixels), light running the way the money goes; darker where the total
+        /// is not measured. Nothing moves between companies or industries: no such flow is measured by year.
         /// </summary>
         void Circuit()
         {
@@ -1580,55 +1390,49 @@ namespace Why.Economy.Layers
             var fl = FlowsOf(year) ?? drawnFlows;
             builtCircuit = fl != null && fl.Year == CircuitYear(year) ? fl.Year : int.MinValue;
             drawnFlows = fl;
+            var cut = roadsCut;
+            cut.Clear();
             if (fl == null)
             {
-                SetMesh(bandsRenderer, null, "Sweep circuit");
-                packetsRenderer.enabled = false;
+                Show(roads, cut);
                 return;
             }
 
-            var bands = bandsBuilder;
-            var packets = packetsBuilder;
-            bands.Clear();
-            packets.Clear();
-            float id = Id(Part.Circuit);
             float faded = fl.FlowYear != fl.Year || fl.Year != CircuitYear(year) ? .6f : 1;
-            Color state = Color.Lerp(Roles.State, Roles.InkText, .35f);
-            Lay(Lane.Spending, PacketKind.Money, Roles.Commerce, .17f);
-            Lay(Lane.Pay, PacketKind.Money, Roles.People, .53f);
-            Lay(Lane.Owners, PacketKind.Capital, Roles.Owners, .71f);
-            Lay(Lane.TaxesIndustries, PacketKind.Money, state, .29f);
-            Lay(Lane.StateBuys, PacketKind.Money, state, .83f);
-            Lay(Lane.Benefits, PacketKind.Money, state, .41f);
-            Lay(Lane.TaxesHouseholds, PacketKind.Money, state, .07f);
-            Lay(Lane.PublicPay, PacketKind.Money, Roles.People, .61f);
-            SetMesh(bandsRenderer, bands, "Sweep circuit");
-            var mf = packetsRenderer.GetComponent<MeshFilter>();
-            if (mf.sharedMesh) Forget(mf.sharedMesh);
-            mf.sharedMesh = null;
-            packetsRenderer.enabled = packets.VertexCount > 0;
-            if (packets.VertexCount > 0)
-            {
-                var mesh = packets.ToMesh("Sweep packets");
-                owned.Add(mesh);
-                mf.sharedMesh = mesh;
-            }
+            Color state = Steel;
+            double most = 0;
+            for (int l = 0; l < (int)Lane.Count; l++)
+                if (!double.IsNaN(fl.Amount[l])) most = Math.Max(most, fl.Amount[l]);
+            Lay(Lane.Spending, Roles.Commerce);
+            Lay(Lane.Pay, Roles.People);
+            Lay(Lane.Owners, Roles.Owners);
+            Lay(Lane.TaxesIndustries, state);
+            Lay(Lane.StateBuys, state);
+            Lay(Lane.Benefits, state);
+            Lay(Lane.TaxesHouseholds, state);
+            Lay(Lane.PublicPay, Roles.People);
+            Show(roads, cut, Selected != null || CloseUp != null ? DimSelection : 1);
 
-            void Lay(Lane lane, PacketKind kind, Color colour, float seed)
+            void Lay(Lane lane, Color colour)
             {
                 double amount = fl.Amount[(int)lane];
                 var path = LanePath(lane);
-                laneMiddle[(int)lane] = path[path.Length / 2];
-                if (double.IsNaN(amount) || amount <= 0 || fl.Gdp <= 0) return;
-                double scaled = amount / fl.Gdp * layout.ScaleGdp;
-                float w = LaneK * (float)Math.Pow(scaled, 1.0 / 3), lit = (Selected != null || CloseUp != null ? DimSelection : 1) * faded;
-                bool measured = fl.Measured[(int)lane];
-                // the band: whole where measured, every other piece where not
-                for (int k = 0; k < path.Length - 1; k++)
-                    if (measured || k % 2 == 0)
-                        bands.AddSegment(path[k], path[k + 1], WithAlpha(colour, .22f * lit), 0, w, id, 1);
-                float rate = Mathf.Clamp(.8f + .35f * Mathf.Log10((float)Math.Max(scaled, 1) / 100), .5f, 2.5f);
-                packets.AddLane(path, kind, WithAlpha(colour, .9f * lit), rate, PacketSpeed, Mathf.Clamp(2.5f + .4f * w, 3, 5), id, 1, 3, seed);
+                laneMiddle[(int)lane] = Middle(path);
+                if (double.IsNaN(amount) || amount <= 0 || most <= 0) return;
+                Color c = (fl.Measured[(int)lane] ? colour : Faint(colour)) * faded;
+                c.a = 1;
+                var way = Bands.Look.Usual;
+                way.Most = 1;
+                way.Widest = Mathf.Max(RoadNarrowest, RoadWidest * (float)(amount / most));
+                way.Narrowest = RoadNarrowest;
+                way.Rise = path.out_;
+                way.Arch = 0;
+                way.Bow = path.bow;
+                way.Gap = RoadGap;
+                way.Face = new Vector3(0, .15f, -1).normalized;
+                bands.Clear();
+                bands.Add(0, 0, path.from, path.to, amount, c);
+                bands.Fill(cut, null, way);
             }
         }
 
@@ -1741,14 +1545,14 @@ namespace Why.Economy.Layers
             string missing = unmeasured > 0 ? " · +" + unmeasured.ToString(Ci) + " not measured" : "";
             string head = "The US economy in " + year.ToString(Ci) + " · GDP " + Money(frame.Gdp);
             string coverage = CoverageNote(year);
+            string counts = industries.ToString(Ci) + " industries · " + who + missing;
             if (portrait)
             {
-                string line = coverage != null && !model.Fallback ? drawn.ToString(Ci) + " companies, values recalled (≈)" + missing
-                    : industries.ToString(Ci) + " industries · " + who + missing;
+                string line = coverage != null && !model.Fallback ? drawn.ToString(Ci) + " companies, values recalled (≈)" + missing : counts;
                 return "<b>" + head + "</b>\n<size=72%>" + line + "</size>";
             }
 
-            string title = "<b>" + head + " · " + industries.ToString(Ci) + " industries · " + who + missing + "</b>";
+            string title = "<b>" + head + "</b>\n<size=72%>" + counts + "</size>";
             return coverage == null ? title : title + "\n<size=67%><color=#" + ColorUtility.ToHtmlStringRGB(Roles.Encoded(Roles.InkDim)) + ">" + coverage + "</color></size>";
         }
 
@@ -1773,17 +1577,17 @@ namespace Why.Economy.Layers
 
         /// <summary>
         /// An industry's name: landscape two short lines, its name and its value added and share of GDP ("Real estate" / "$4.24T
-        /// · 13.8%"; "≈" where the split is estimated; "none yet" without value added), and the companies of the roster that
-        /// existed that year with no market value ("· +24 not measured"); portrait one line, its name and share. Its company
-        /// count is the title's and the hover card's.
+        /// · 13.8%"; "≈" where the split is estimated; "none yet" without value added), and, when it is looked at, the companies
+        /// of the roster that existed that year with no market value ("· +24 not measured"; the title counts them all);
+        /// portrait its name and share. Its company count is the title's and the hover card's.
         /// </summary>
-        string IndustryText(int i, bool portrait)
+        string IndustryText(int i, bool portrait, bool counting = false)
         {
             var ind = economy.Data.Industries[i];
             bool estimated = Estimated(i, frame.Year);
-            if (portrait) return "<b>" + ShortName(ind) + "</b> · " + (frame.R[i] <= 0 ? "none yet" : (estimated ? "≈ " : "") + Pct(frame.Share[i]));
+            if (portrait) return "<b>" + ShortName(ind) + "</b>\n<size=80%>" + (frame.R[i] <= 0 ? "none yet" : (estimated ? "≈ " : "") + Pct(frame.Share[i])) + "</size>";
             string value = frame.R[i] <= 0 ? "none yet" : (estimated ? "≈ " : "") + Money(frame.Nominal[i]) + " · " + Pct(frame.Share[i]);
-            if (frame.NotMeasuredOf[i] > 0) value += " · +" + frame.NotMeasuredOf[i].ToString(Ci) + " not measured";
+            if (counting && frame.NotMeasuredOf[i] > 0) value += " · +" + frame.NotMeasuredOf[i].ToString(Ci) + " not measured";
             return "<b>" + ShortName(ind) + "</b>\n<size=80%>" + value + "</size>";
         }
 
@@ -1818,17 +1622,17 @@ namespace Why.Economy.Layers
             return "<b>Households</b>" + (spending != null ? " · spending " + spending : "") + (pay != null ? "\npay " + pay : "");
         }
 
-        /// <summary>Whether an industry's name stands under its cluster: every one on a landscape screen; on a portrait one the
-        /// <see cref="PortraitIndustries"/> largest by their share of the year's GDP.</summary>
+        /// <summary>Whether an industry's name stands under its cluster at first glance: the <see cref="NamedIndustries"/>
+        /// largest by their share of the year's GDP, and in a close-up all of its stratum's.</summary>
         readonly bool[] labelled = new bool[64];
 
-        void ChooseLabelled(bool portrait)
+        void ChooseLabelled()
         {
             int n = frame.R.Length;
-            for (int i = 0; i < n; i++) labelled[i] = !portrait;
-            if (!portrait) return;
-            var order = Enumerable.Range(0, n).Where(i => frame.R[i] > 0).OrderByDescending(i => frame.Share[i]).ThenBy(i => i).Take(PortraitIndustries);
-            foreach (int i in order) labelled[i] = true;
+            for (int i = 0; i < n; i++) labelled[i] = false;
+            foreach (int i in Enumerable.Range(0, n).Where(i => frame.R[i] > 0 && (CloseUp == null || layout.Strata[layout.StratumOf[i]].Tier == CloseUp))
+                         .OrderByDescending(i => frame.Share[i]).ThenBy(i => i).Take(CloseUp == null ? NamedIndustries : n))
+                labelled[i] = true;
         }
 
         /// <summary>
@@ -1839,11 +1643,11 @@ namespace Why.Economy.Layers
         /// </summary>
         readonly bool[] unmet = new bool[64];
 
-        void Unmet(bool portrait)
+        void Unmet()
         {
             int n = frame.R.Length;
             for (int i = 0; i < n; i++) unmet[i] = true;
-            float perUnit = solvedValid ? Scale(solvedDistance) : stackScale[portrait ? 1 : 0];
+            float perUnit = solvedValid ? Scale(solvedDistance) : stackScale[builtPortrait ? 1 : 0];
             if (perUnit <= 0 || industryNamePx.Length < n) return;
             float scale = ScreenLayout.LabelScale;
             var kept = new List<(float x, float half)>(8);
@@ -1872,41 +1676,40 @@ namespace Why.Economy.Layers
             }
         }
 
-        /// <summary>The companies named: the largest few drawn as bodies, and the selected one; in a close-up, every company of
-        /// the stratum from $10bn at 2025's scale (at most 60).</summary>
-        List<SweepLayout.Placed> NamedCompanies(bool portrait)
+        /// <summary>The companies named: the largest few, no two of one industry, and the one pointed at or chosen; in a
+        /// close-up the largest of its stratum, as many as its industries leave of <see cref="CloseUpNames"/>.</summary>
+        List<SweepLayout.Placed> NamedCompanies()
         {
             var chosen = new List<SweepLayout.Placed>();
-            int named = 0, most = portrait ? PortraitNamed : Named;
+            var taken = new HashSet<int>();
+            int most = Named;
+            if (CloseUp != null) most = Mathf.Max(Named, CloseUpNames - Enumerable.Range(0, frame.R.Length).Count(i => labelled[i]));
             foreach (var p in frame.Companies)
             {
-                if (CloseUp != null)
-                {
-                    int s = layout.StratumOf[layout.IndustryOf[p.Company]];
-                    if (layout.Strata[s].Tier == CloseUp && p.X >= CloseUpNamedX && chosen.Count < CloseUpNamed) chosen.Add(p);
-                    continue;
-                }
-
-                if (named >= most) break;
-                if (p.Level == SweepLayout.Level.Dot) continue;
-                named++;
+                if (chosen.Count >= most) break;
+                int i = layout.IndustryOf[p.Company];
+                if (p.Level == SweepLayout.Level.Dot || CloseUp != null && layout.Strata[layout.StratumOf[i]].Tier != CloseUp) continue;
+                if (CloseUp == null && !taken.Add(i)) continue;
                 chosen.Add(p);
             }
 
-            var selected = model.ById(Selected);
-            if (selected != null && frame.PlacedOf[selected.Index] >= 0 && chosen.All(p => p.Company != selected.Index)) chosen.Add(frame.Companies[frame.PlacedOf[selected.Index]]);
+            foreach (string id in new[] { Selected, Hovered })
+            {
+                var co = model.ById(id);
+                if (co != null && frame.PlacedOf[co.Index] >= 0 && chosen.All(p => p.Company != co.Index)) chosen.Add(frame.Companies[frame.PlacedOf[co.Index]]);
+            }
+
             return chosen;
         }
 
         /// <summary>
         /// The view's labels, at most <see cref="WideLabels"/> (portrait or a headset <see cref="NarrowLabels"/>), each at its
         /// thing or culled, never sent into another row: the title (with the counts and the coverage note), the strata's names,
-        /// the industries' (under their clusters, in the room each row keeps), the largest companies' (over their bodies, a
-        /// second tier where two meet), the fates of the last two years, the owners' and the households' (right of them), the
-        /// peak that fell furthest and the years along the top stream. Ranked for placement by role and rank (title 500,
-        /// strata 450, industries 400 + share, companies 300 + radius, fates 250, owners and households 220, years 190, peak
-        /// 180); the budget drops the least important first (the peak, the fates, the years, the column's names, then the
-        /// smallest companies and industries).
+        /// the largest industries' (under their clusters, in the room each row keeps), the largest companies' (over their
+        /// stones), the owners' and the households' (right of them) and the years along the top row of plates. What is pointed
+        /// at, near or chosen is named besides, with its peak or its end. Ranked for placement by role and rank (looked at
+        /// 1000, title 500, strata 450, industries 400 + share, companies 300 + radius, owners and households 220, years 190);
+        /// the budget drops the least important first.
         /// </summary>
         void MakeLabels()
         {
@@ -1925,61 +1728,61 @@ namespace Why.Economy.Layers
                 Fallbacks = Steps(1, 0), OnClick = () => { Open(null); Select(null); },
             }, 1000));
 
-            // the strata's names: landscape beside their streams, portrait over their first rows; no fallbacks (a name stays by
-            // its rows)
+            // the strata's names: landscape beside their rows of plates, portrait over their first rows; no fallbacks (a name
+            // stays by its rows)
             for (int s = 0; s < layout.Strata.Length; s++)
             {
                 string tier = layout.Strata[s].Tier;
                 ranked.Add((new HillLabel
                 {
                     Text = StratumText(s, portrait), At = ToLand(frame.NameAt[s]), Role = LabelRole.Name, Part = "sweep.industries", Rank = 450, Plate = plate,
-                    Color = Roles.Encoded(Color.Lerp(TierColor(tier), Roles.InkText, .4f)), OnTop = true, Align = TMPro.TextAlignmentOptions.Right,
+                    Color = Roles.Encoded(Color.Lerp(TierColor(tier), Roles.InkText, .5f)), OnTop = true, Align = TMPro.TextAlignmentOptions.Right,
                     PixelOffset = new Vector2(0, portrait ? HeadingLiftPx : StratumLiftPx), OnClick = () => Open(CloseUp == tier ? null : tier),
                 }, 900));
             }
 
             // the industries' names, under their clusters' middles in the room their rows keep; no fallbacks, and none that
             // meets a larger industry's name in its row (Unmet)
-            ChooseLabelled(portrait);
-            Unmet(portrait);
+            ChooseLabelled();
+            Unmet();
+            int looked = LookedIndustry();
             for (int i = 0; i < data.Industries.Count; i++)
             {
-                if (!labelled[i] || !unmet[i]) continue;
+                if (i != looked && (!labelled[i] || !unmet[i]) || frame.R[i] <= 0 && !labelled[i]) continue;
                 var ind = data.Industries[i];
+                float first = i == looked ? 1000 : 400 + 100 * (float)frame.Share[i];
                 ranked.Add((new HillLabel
                 {
-                    Text = IndustryText(i, portrait), At = ToLand(new Vector3(frame.NameX[i], frame.At[i].y - frame.DownOf[i], 0)), Role = LabelRole.Name,
-                    Part = "sweep.industries", Rank = 400 + 100 * (float)frame.Share[i], Plate = plate, Color = Roles.Encoded(Color.Lerp(TierColor(ind.TierId), Roles.InkText, .5f)),
+                    Text = IndustryText(i, portrait, i == looked), At = ToLand(new Vector3(frame.NameX[i], frame.At[i].y - frame.DownOf[i], 0)), Role = LabelRole.Name,
+                    Part = "sweep.industries", Rank = first, Plate = plate, Color = Roles.Encoded(Color.Lerp(TierColor(ind.TierId), Roles.InkText, .65f)),
                     OnTop = true, PixelOffset = new Vector2(0, -(portrait ? PortraitIndustryDropPx : IndustryDropPx)),
-                }, 800 + 100 * (float)frame.Share[i]));
+                }, i == looked ? 3000 : 800 + 100 * (float)frame.Share[i]));
             }
 
-            // the companies' names over their bodies (the second tier where the layout found two meet); no farther
-            foreach (var p in NamedCompanies(portrait))
+            // the companies' names over their stones (the second tier where the layout found two meet); no farther
+            foreach (var p in NamedCompanies())
             {
                 var co = model.All[p.Company];
-                float r = Mathf.Max(p.R, SweepLayout.DotMinR);
-                bool selected = co.Id == Selected;
+                float r = Mathf.Max(p.R, SpeckR);
+                bool chosen = co.Id == Selected || co.Id == Hovered;
                 ranked.Add((new HillLabel
                 {
-                    Text = CompanyText(p), At = ToLand(p.At + Vector3.up * r), Role = LabelRole.Value, Part = "sweep.companies", Rank = 300 + r + (selected ? 400 : 0),
+                    Text = CompanyText(p), At = ToLand(p.At + Vector3.up * r), Role = LabelRole.Value, Part = "sweep.companies", Rank = chosen ? 1000 : 300 + r,
                     Plate = plate, Color = Roles.Encoded(p.Solid ? Roles.Owners : Color.Lerp(Roles.Owners, Roles.InkDim, .5f)), OnTop = true,
-                    PixelOffset = new Vector2(0, CompanyLiftPx), Fallbacks = portrait ? null : new[] { new Vector2(0, CompanyLiftPx + CompanyTierPx) },
-                }, selected ? 2000 : 600 + r));
+                    PixelOffset = new Vector2(0, CompanyLiftPx), Fallbacks = new[] { new Vector2(0, CompanyLiftPx + CompanyTierPx) },
+                }, chosen ? 2000 : 600 + r));
             }
 
-            // the fates of the last two years, under their ghosts (not on a portrait screen: there they would stand over the
-            // rows' bodies, and its budget is short)
-            int fates = portrait ? NamedFates : 0;
-            foreach (var (company, at, r) in Ghosts(year))
+            // a broken stone looked at: who it was and how it ended
+            foreach (var (company, at, r) in ghosts)
             {
-                if (fates++ >= NamedFates) break;
                 var co = model.All[company];
+                if (co.Id != Hovered && co.Id != Selected) continue;
                 ranked.Add((new HillLabel
                 {
-                    Text = co.Name + " · " + FateWords(co, model) + " " + co.Ended.Value.ToString(Ci), At = ToLand(at + Vector3.down * r), Role = LabelRole.Note,
-                    Part = "sweep.ghosts", Rank = 250, Plate = plate, Color = dim, OnTop = true, PixelOffset = new Vector2(0, -10),
-                }, 300));
+                    Text = co.Name + " · " + FateWords(co, model) + " " + co.Ended.Value.ToString(Ci), At = ToLand(at + Vector3.up * r), Role = LabelRole.Note,
+                    Part = "sweep.ghosts", Rank = 1000, Plate = plate, Color = dim, OnTop = true, PixelOffset = new Vector2(0, 10),
+                }, 2000));
             }
 
             // the owners and the households, right of their bodies
@@ -1997,23 +1800,30 @@ namespace Why.Economy.Layers
                 PixelOffset = new Vector2(ColumnNamePx, 0),
             }, 500));
 
-            // the peak that fell furthest in points of GDP (2025: manufacturing's 23.4% in 1953; not on a portrait screen)
-            foreach (var (i, share, at, r) in Peaks(year).OrderByDescending(x => x.share - frame.Share[x.industry]).Take(portrait ? 0 : NamedPeaks))
-                ranked.Add((new HillLabel
-                {
-                    Text = ShortName(data.Industries[i]) + ": " + Pct(share) + " of GDP in " + at.ToString(Ci), At = ToLand(frame.At[i] + Vector3.up * r), Role = LabelRole.Note,
-                    Part = "sweep.marks", Rank = 180, Plate = plate, Color = dim, OnTop = true, PixelOffset = new Vector2(0, 8),
-                }, 200));
+            // what the industry looked at once was (manufacturing's 23.4% of GDP in 1953): the ring round it
+            if (looked >= 0)
+            {
+                var (share, at, r) = Peak(looked, year);
+                if (r > 0)
+                    ranked.Add((new HillLabel
+                    {
+                        Text = ShortName(data.Industries[looked]) + ": " + Pct(share) + " of GDP in " + at.ToString(Ci), At = ToLand(frame.At[looked] + Vector3.up * r),
+                        Role = LabelRole.Note, Part = "sweep.marks", Rank = 990, Plate = plate, Color = dim, OnTop = true, PixelOffset = new Vector2(0, 12),
+                    }, 2500));
+            }
 
-            // the years along the top stream
+            // the years under the lowest row of plates, where the screen is free of blocks: how far back a plate lies
+            int lowest = layout.Strata.Length - 1;
             foreach (int decade in Decades)
             {
-                if (decade >= year - DecadeClear || decade < SweepLayout.FirstYear) continue;
-                float r = layout.Get(decade, builtPortrait).StreamR[0];
+                if (decade > year - DecadeClear || decade < SweepLayout.FirstYear) continue;
+                float r = layout.Get(decade, builtPortrait).StreamR[lowest];
+                Vector3 at = frame.Anchor[lowest] + Slant(year - decade) + Vector3.down * r;
+                if (UnderHud(at + Vector3.down * PixelsToUnits(16), PixelsToUnits(14))) continue;
                 ranked.Add((new HillLabel
                 {
-                    Text = decade.ToString(Ci), At = ToLand(frame.Anchor[0] + Slant(year - decade) + Vector3.up * r), Role = LabelRole.Note, Part = "sweep.streams", Rank = 190,
-                    Plate = plate, Color = dim, OnTop = true, PixelOffset = new Vector2(0, 10), Fallbacks = Steps(1, 10),
+                    Text = decade.ToString(Ci), At = ToLand(at), Role = LabelRole.Note, Part = "sweep.streams", Rank = 190, Plate = plate, Color = dim, OnTop = true,
+                    PixelOffset = new Vector2(0, -12),
                 }, 400));
             }
 
@@ -2021,6 +1831,18 @@ namespace Why.Economy.Layers
             int budget = portrait || Why.Xr.XrSession.Active ? NarrowLabels : WideLabels;
             if (ranked.Count > budget) ranked = ranked.OrderByDescending(x => x.keep).Take(budget).ToList();
             foreach (var (label, _) in ranked) labels.Add(label);
+        }
+
+        /// <summary>What is looked at changed: the ring, the past, the peak and the names are cut and written again.</summary>
+        void Looked()
+        {
+            if (frame == null) return;
+            Marks(builtYear);
+            Tail();
+            LookRing();
+            MakeLabels();
+            if (labelsShown) HillLabels.Set(this, labels);
+            ShowCard(Hovered ?? Selected);
         }
 
         /// <summary>The height the owners' name stands at, right of their circles: landscape the middle of the four, top to
@@ -2045,21 +1867,23 @@ namespace Why.Economy.Layers
 
         // ------------------------------------------------------------------ hover, click and the card
 
-        /// <summary>The body under the pointer (companies before their industries, then the households); a click selects it,
-        /// or clears the selection on empty ground.</summary>
+        /// <summary>The body under the pointer (companies before their industries, then the households), or else the industry
+        /// it is near; a click selects what is under it, or clears the selection on empty ground.</summary>
         void Pick(Camera cam, CameraRig rig)
         {
             var root = GraphRoot.Instance;
-            bool free = PointerInput.Available && !HudKit.PointerOverUi() && (root == null || root.Labels == null || root.Labels.Hovered == null) &&
+            // a name that does nothing when clicked does not take the pointer: the name of a near industry may come up under it
+            bool free = PointerInput.Available && !HudKit.PointerOverUi() && (root == null || root.Labels == null || root.Labels.Hovered?.OnClick == null) &&
                         (root == null || !root.TourActive);
             Vector2 pointer = free ? PointerInput.Position : new Vector2(-1, -1);
             int signature = rig.Version * 31 + rebuilds;
-            if (!free) Hover(null);
+            if (!free) Hover(null, -1);
             else if ((pointer - lastPointer).sqrMagnitude > .25f || signature != pickedFor)
             {
                 lastPointer = pointer;
                 pickedFor = signature;
-                Hover(Under(cam, pointer));
+                string under = Under(cam, pointer);
+                Hover(under, under == null ? Near(cam, pointer) : -1);
             }
 
             if (!free) return;
@@ -2086,7 +1910,8 @@ namespace Why.Economy.Layers
                 }
             }
 
-            foreach (var p in frame.Companies) Try(model.All[p.Company].Id, p.At, Mathf.Max(p.R, SweepLayout.DotMinR));
+            foreach (var p in frame.Companies) Try(model.All[p.Company].Id, p.At, Mathf.Max(p.R, SpeckR));
+            foreach (var g in ghosts) Try(model.All[g.company].Id, g.at, Mathf.Max(g.r, 2 * SpeckR));
             if (found != null) return found;
             for (int i = 0; i < frame.R.Length; i++)
                 if (frame.R[i] > 0)
@@ -2096,12 +1921,34 @@ namespace Why.Economy.Layers
             return found;
         }
 
-        void Hover(string id)
+        /// <summary>The industry whose cluster the pointer is in or close to, or -1.</summary>
+        int Near(Camera cam, Vector2 pointer)
         {
-            if (id == Hovered) return;
+            if (frame == null || pointer.x < 0) return -1;
+            float best = NearPx * cam.pixelHeight / 1080f;
+            int found = -1;
+            var tr = content.transform;
+            for (int i = 0; i < frame.R.Length; i++)
+            {
+                if (frame.R[i] <= 0) continue;
+                Vector3 c = cam.WorldToScreenPoint(tr.TransformPoint(frame.At[i]));
+                if (c.z <= 0) continue;
+                float body = Vector2.Distance(cam.WorldToScreenPoint(tr.TransformPoint(frame.At[i] + Vector3.right * frame.R[i])), c);
+                float past = Vector2.Distance(pointer, c) - body;
+                if (past >= best) continue;
+                best = past;
+                found = i;
+            }
+
+            return found;
+        }
+
+        void Hover(string id, int beside)
+        {
+            if (id == Hovered && beside == near) return;
             Hovered = id;
-            if (TailId != tailFor) Tail();
-            ShowCard(Hovered ?? Selected);
+            near = beside;
+            Looked();
         }
 
         /// <summary>The card of a body (HistoryPopups: its logo from the actors' atlas, else a monogram), or none.</summary>
@@ -2216,7 +2063,7 @@ namespace Why.Economy.Layers
             bool portrait = builtPortrait;
             int o = portrait ? 1 : 0;
             bool note = !portrait && CoverageNote(builtYear) != null;
-            ChooseLabelled(portrait);
+            ChooseLabelled();
             MeasureNames(portrait);
             float k = stackScale[o] > 0 ? stackScale[o] : portrait ? PortraitGuessScale : GuessScale;
             var root = GraphRoot.Instance;
@@ -2298,14 +2145,11 @@ namespace Why.Economy.Layers
             {
                 Below = (portrait ? PortraitIndustryNamePx : IndustryNamePx) * u, Above = portrait ? 0 : CompanyNamePx * u, Tier = portrait ? 0 : CompanyTierPx * u,
                 Meet = CompanyMeetPx * u, Reserve = portrait ? 0 : CompanyNamePx * u, Name = (portrait ? HeadingPx : StratumNamePx) * u,
-                Title = (portrait ? PortraitTitlePx : note ? TitleNotePx : TitlePx) * u, Gap = LabelGapPx * u, Named = portrait ? PortraitNamed : Named, Headings = portrait,
+                Title = (portrait ? PortraitTitlePx : note ? TitleNotePx : TitlePx) * u, Gap = LabelGapPx * u, Named = Named, Headings = portrait,
             };
             if (layout == null || frame == null) return room;
-            if (portrait)
-            {
-                room.Labelled = new bool[frame.R.Length];
-                Array.Copy(labelled, room.Labelled, room.Labelled.Length);
-            }
+            room.Labelled = new bool[frame.R.Length];
+            Array.Copy(labelled, room.Labelled, room.Labelled.Length);
 
             if (slots)
             {
@@ -2349,12 +2193,11 @@ namespace Why.Economy.Layers
             ownersNamePx = TextPx(OwnersText(portrait, true), LabelSystem.RolePx(LabelRole.Note));
             householdsNamePx = TextPx(HouseholdsText(portrait, true), LabelSystem.RolePx(LabelRole.Note));
             companyNamePx.Clear();
-            int named = 0, most = portrait ? PortraitNamed : Named;
+            var taken = new HashSet<int>();
             foreach (var p in frame.Companies)
             {
-                if (named >= most) break;
-                if (p.Level == SweepLayout.Level.Dot) continue;
-                named++;
+                if (companyNamePx.Count >= Named) break;
+                if (p.Level == SweepLayout.Level.Dot || !taken.Add(layout.IndustryOf[p.Company])) continue;
                 companyNamePx[p.Company] = TextPx(CompanyText(p), LabelSystem.RolePx(LabelRole.Value));
             }
         }
@@ -2696,41 +2539,6 @@ namespace Why.Economy.Layers
             return signature;
         }
 
-        // ------------------------------------------------------------------ the outlines' bake
-
-        /// <summary>Once the camera has settled more than a degree from where the outlines were baked (an orbit, a portrait
-        /// screen), bakes them again from there, <see cref="RebakePerFrame"/> meshes a frame (on this thread: the silhouette
-        /// keeps static buffers).</summary>
-        void Rebake(CameraRig rig)
-        {
-            for (int k = 0; k < RebakePerFrame && rebakes.Count > 0; k++) rebakes.Dequeue()();
-            if (rig == null || rig.Cam == null || frame == null || rebakes.Count > 0) return;
-            Vector3 eye = content.transform.InverseTransformPoint(rig.Cam.transform.position);
-            stillFrames = (eye - lastEye).sqrMagnitude < .01f && !rig.Flying ? stillFrames + 1 : 0;
-            lastEye = eye;
-            if (stillFrames != 3) return;
-            Vector3 centre = new Vector3((frame.Left + frame.Right) * .5f, (frame.Top + frame.Bottom) * .5f, 0);
-            Vector3 dir = (eye - centre).normalized;
-            if (Vector3.Angle(dir, bakeDirection) < RebakeAngle) return;
-            bakeDirection = dir;
-            QueueRebake();
-        }
-
-        void QueueRebake()
-        {
-            rebakes.Clear();
-            if (industryShapes == null) return;
-            foreach (var s in industryShapes) rebakes.Enqueue(() => BakeOutline(s));
-            rebakes.Enqueue(() => BakeOutline(householdsShape));
-            for (int b = 0; b < Buckets.Length; b++)
-                for (int v = 0; v < Variants; v++)
-                    for (int a = 0; a < 2; a++)
-                    {
-                        var s = library[b, v, a];
-                        if (s.Outlined) rebakes.Enqueue(() => BakeOutline(s));
-                    }
-        }
-
         // ------------------------------------------------------------------ smoke
 
         /// <summary>
@@ -2781,12 +2589,12 @@ namespace Why.Economy.Layers
             {
                 if (frame.R[i] <= 0) continue;
                 var slot = industrySlots[i];
-                if (slot != null && slot.Shown && slot.Go.activeSelf) industries++;
+                if (slot != null && slot.Shown && slot.Piece.At.gameObject.activeSelf) industries++;
                 else missing++;
             }
 
             foreach (var s in companySlots.Values)
-                if (s.Shown && s.Go.activeSelf)
+                if (s.Shown && s.Piece.At.gameObject.activeSelf)
                     companies++;
             foreach (var p in frame.Companies)
                 if (p.Level == SweepLayout.Level.Dot)

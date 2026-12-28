@@ -31,6 +31,13 @@ namespace Why.Economy.Draw
             /// <summary>Whether it leads somewhere: dark where it begins, a point where it ends.</summary>
             public bool Points;
 
+            /// <summary>For a picture seen from the front instead of over a land: which way a road bows out, and which way its
+            /// flat side looks (both zero: it arches up and looks up).</summary>
+            public Vector3 Bow, Face;
+
+            /// <summary>Units left between two plates (0: hardly any).</summary>
+            public float Gap;
+
             /// <summary>What most pictures take: at most 30 roads, the largest 4 units broad.</summary>
             public static Look Usual => new Look { Most = 30, Widest = 4, Narrowest = .35f, Rise = 1.2f, Arch = .1f, Speed = .25f, Light = .8f, Points = true };
         }
@@ -145,14 +152,15 @@ namespace Why.Economy.Draw
                 if (arch > .3f && land != null) high = Mathf.Max(high, (land.Ground(p.x, Mathf.Min(p.z, land.CrestZ)) + Over - p.y) / arch);
             }
 
+            Vector3 bow = look.Bow == Vector3.zero ? Vector3.up : look.Bow;
             for (int i = 0; i <= plates; i++)
             {
                 float t = i / (float)plates;
-                at[i] = Vector3.Lerp(from, to, t) + Vector3.up * (4 * t * (1 - t) * high);
+                at[i] = Vector3.Lerp(from, to, t) + bow * (4 * t * (1 - t) * high);
             }
 
             // its flat side looks up and toward those who stand before the crest
-            Vector3 face = new Vector3(0, 1, .75f).normalized;
+            Vector3 face = look.Face == Vector3.zero ? new Vector3(0, 1, .75f).normalized : look.Face;
             for (int i = 0; i <= plates; i++)
             {
                 Vector3 along = at[Mathf.Min(i + 1, plates)] - at[Mathf.Max(i - 1, 0)];
@@ -161,7 +169,7 @@ namespace Why.Economy.Draw
             }
 
             Color tier = new Color(r.Colour.x * a, r.Colour.y * a, r.Colour.z * a, 1);
-            float gap = Mathf.Min(.12f, .5f * Gap * plates / length), pulses = length / 26f;
+            float gap = look.Gap > 0 ? Mathf.Min(.3f, .5f * look.Gap * plates / length) : Mathf.Min(.12f, .5f * Gap * plates / length), pulses = length / 26f;
             for (int i = 0; i < plates; i++)
             {
                 bool last = look.Points && i == plates - 1;

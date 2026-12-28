@@ -53,7 +53,7 @@ Today the lands fill a strip of 920 by 420 pixels on a screen of 1080 by 1920. T
 - Look at every way in and out: from the clock, from the Tree, back, a land picked and let go, the search, the card that covers the foot, the years 1980 to 2050, "True height", the levers of power, money and fame, the future's worlds, "Place me", the walk's stops on the map, turning the window. What was tuned for a view from the south (which end steps out from under a card, which way a name goes) has to be asked anew.
 - On a wide screen nothing changes.
 
-Built on 28 December: an upright screen looks at the map from the south-west (yaw 55, distance 22) under every lens and year, the lands spread over 920 by 870 pixels instead of 920 by 420, Money and Attention name fewer from afar, and on a screen longer than 9 to 16 the ruler's ring goes down with the key; wide screens are as they were. Left: at 1080 x 1920 the words beside the ring, and at True height its sentence, lie over the south-west of the United States; Place me still looks from the south.
+Built on 28 December: an upright screen looks at the map from the south-west (yaw 55, distance 22) under every lens and year, the lands spread over 920 by 870 pixels instead of 920 by 420, Money and Attention name fewer from afar, and on a screen longer than 9 to 16 the ruler's ring goes down with the key; wide screens are as they were. Left: at 1080 x 1920 the ruler's line and two company bodies lie on the west coast of the United States, and at True height the ruler's sentence lies over its south-west; Place me still looks from the south.
 
 ## F · The rules on a phone, and what is left of "Your life"
 

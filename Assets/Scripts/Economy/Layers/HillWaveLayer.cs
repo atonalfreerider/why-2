@@ -26,8 +26,9 @@ namespace Why.Economy.Layers
     /// approximate.</para>
     /// <para>Thin blue threads carry the population's lifelines from the road out to the cohorts they form at the crest:
     /// the cross-section of the people, expanded into the economy.</para>
-    /// <para>An arrow lies along time at the crest's far end, pointing into the future whichever way the camera looks; a
-    /// crest that stands back in time (view "y1972") is outlined by today's for scale.</para>
+    /// <para>An arrow lies along time at the crest's far end in the views of the whole wave, pointing into the future
+    /// whichever way the camera looks; a crest that stands back in time (view "y1972") is outlined by today's for
+    /// scale.</para>
     /// <para>Data lines blend at intensity 1 at most, so their hues stay true where they cross and nothing blooms; the
     /// line under the pointer is the one highlight (<see cref="GraphStyle.HighlightGlow"/>).</para>
     /// </summary>
@@ -275,8 +276,9 @@ namespace Why.Economy.Layers
             Rect screen = rig.Cam.pixelRect;
             foreach (var d in decades)
             {
-                // the companies' view counts in twenties, 1972's has no years: its year stands above the picture
-                bool wanted = years && view != "y1972" && (view != "companies" || d.Lift % 20 == 0);
+                // the companies' view counts in twenties; 1972's has no years (its year stands above the picture), nor have the
+                // attention view's, whose subject stands over the land, and the views of one life, whose own words name the years
+                bool wanted = years && view != "y1972" && view != "social" && view != "ladder" && view != "you" && (view != "companies" || d.Lift % 20 == 0);
                 if (decide) d.Text.gameObject.SetActive(wanted && (rig.XrOrigin != null || Whole(rig, d, screen, ctx.Labels)));
                 if (d.Text.gameObject.activeSelf) d.Text.transform.rotation = rig.Cam.transform.rotation;
             }
@@ -668,13 +670,9 @@ namespace Why.Economy.Layers
             Lines(b, Part.Ghost, false, false);
             var data = LandService.Model.Data;
             double growth = RealOutput(data, latest) / Math.Max(1e-9, RealOutput(data, land.Year));
-            // the outline's peak runs through the caption, and the road's bright beam behind its label: both stand on plates, the
-            // beam's as dark as the time axis's beacon's over the same beam
+            // the outline's peak runs through the caption: it stands on a plate
             labels.Add((Label("outline: the crest of <b>" + latest + "</b>, for scale\nthe economy makes " + growth.ToString("0.0", LandFacts.Ci) + " times as much as in " + land.Year + ", after inflation",
                 new Vector3(mid, top + 9, z + 1), .34f, White, plate: true), Earlier, false));
-            // a few years past the crest: the road nearer now runs under the camera that looks back at the crest
-            Vector3 road = frame.Local(EconomyStage.OnRoad(Math.Min(land.Year + 6, latest), GraphStyle.HumansY, EconomyStyle.FramingRho));
-            labels.Add((Label("the road of lives continues to now", road + Vector3.up * 4, .3f, People, plate: true, plateAlpha: BrightPlateAlpha), Earlier, false));
         }
 
         // ------------------------------------------------------------------ company lifelines
@@ -1115,9 +1113,9 @@ namespace Why.Economy.Layers
         }
 
         /// <summary>A label facing the camera. One read <paramref name="over"/> the crest's lines is drawn after the hills, and
-        /// one on a <paramref name="plate"/> (hiding <paramref name="plateAlpha"/> of what is behind it) also hides the lines
+        /// one on a <paramref name="plate"/> also hides the lines
         /// behind it.</summary>
-        TextMeshPro Label(string text, Vector3 at, float size, Color color, bool over = false, bool plate = false, float plateAlpha = PlateAlpha)
+        TextMeshPro Label(string text, Vector3 at, float size, Color color, bool over = false, bool plate = false)
         {
             // a raised label is made under the layer (active), so the text wakes with the font's material to raise and can be
             // measured for its plate, then joins the hidden content
@@ -1129,7 +1127,7 @@ namespace Why.Economy.Layers
             {
                 if (raisedText == null && t.fontSharedMaterial != null) { raisedText = new Material(t.fontSharedMaterial) { renderQueue = NameQueue }; raisedText.SetInt("unity_GUIZTestMode", (int)CompareFunction.Always); owned.Add(raisedText); }
                 if (raisedText != null) t.fontSharedMaterial = raisedText;
-                if (plate) Plate(t, plateAlpha);
+                if (plate) Plate(t, PlateAlpha);
                 go.transform.SetParent(content.transform, false);
             }
             go.transform.localScale = Vector3.one * size * LabelScale; return t;

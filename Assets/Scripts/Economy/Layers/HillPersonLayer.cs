@@ -16,12 +16,17 @@ namespace Why.Economy.Layers
         public static PersonLife Life { get; internal set; }
         /// <summary>How high the head of the close-up stands over its place (world units).</summary>
         public const float HeadHigh = 4.8f;
-        /// <summary>The person's place on the hillside, the mind in the head that stands on it, the arena beside it, the ladder's center and span.</summary>
+        /// <summary>The person's place on the hillside, the mind in the head that stands on it, the arena beside it, the ladder's center.</summary>
         public static Vector3 Place { get; internal set; } = new Vector3(80, 20, 0);
         public static Vector3 Mind { get; internal set; } = new Vector3(80, 28, 0);
         public static Vector3 Arena { get; internal set; } = new Vector3(70, 26, 0);
         public static Vector3 LadderCenter { get; internal set; } = new Vector3(60, 12, 0);
-        public static float LadderSpan { get; internal set; } = 90;
+        /// <summary>The ladder view's eye, so that the whole life stands in its frame: how far it stands from
+        /// <see cref="LadderCenter"/>, and how wide a slice of it an upright screen must hold.</summary>
+        public static float LadderDistance { get; internal set; } = 90;
+        public static float LadderWidth { get; internal set; } = 90;
+        /// <summary>The ladder view's eye: its turn from the land's own and how steeply it looks down (degrees).</summary>
+        public const float LadderYaw = 118, LadderPitch = 16;
         /// <summary>False until a person was placed (the presets then use a default near the crest).</summary>
         public static bool Ready { get; internal set; }
         /// <summary>Incremented whenever the person or the land changes.</summary>
@@ -36,11 +41,11 @@ namespace Why.Economy.Layers
     /// (<see cref="PersonFocus"/>), names the tour's points and draws the ladder; <see cref="HillCloseUpLayer"/> draws the
     /// close-up.
     /// <para><b>Ladder.</b> The person's adult life across the wave: each year at that year's z (the road's time), on
-    /// the household's hill at the rung of the year's income rank, as a line turning from labor blue to capital gold as
-    /// agency rises (gold when in control); jumps between hills arc over the ground; markers name the life's events;
-    /// a faint ghost runs at the parent's earnings rank; a walker repeats the life in a loop.</para>
-    /// Synthetic people (one line = 100,000 people); motives and placements are model assumptions. Every mark is drawn at
-    /// intensity 1 and blended (<see cref="Glow"/>), so the hues that code labor and control stay true.
+    /// the household's hill at the rung of the year's income rank, as one road of cut plates turning from labor blue to
+    /// capital gold as agency rises (gold when in control), broader with net worth; jumps between hills arc over the ground;
+    /// the life's events are stones on the road, the eight that weigh most named; a thin white rail of plates runs at the
+    /// parent's earnings rank; a walker repeats the life in a loop.</para>
+    /// Synthetic people (one line = 100,000 people); motives and placements are model assumptions.
     /// </summary>
     [GraphScenes(EconomyLayouts.HillsScene)]
     public sealed class HillPersonLayer : GraphLayer
@@ -51,22 +56,25 @@ namespace Why.Economy.Layers
         /// (EmphasisTable), and the meshes this layer builds carry the key's highlight ids.</summary>
         static readonly int[] Keys = EconomyEmphasis.Keys("person", "atom", "pulls", "ladder");
         static float Id(Part part) => EconomyEmphasis.Id(Keys[(int)part]);
-        /// <summary>The marks' intensity: the bloom starts above 1 and is kept for the pointer's highlight; brighter, the
-        /// ladder's path blooms to the ghost's white and loses its blue-to-gold.</summary>
-        const float Glow = 1;
-        /// <summary>How far a flow's pulse brightens a line (1 = the shader's fourfold): a sheen, under the bloom.</summary>
-        const float Pulse = .2f;
-        static readonly Color Gold = new Color(1, .70f, .20f), Blue = new Color(.36f, .70f, 1), Steel = new Color(.55f, .66f, .80f),
-            White = new Color(1, .96f, .9f), Rose = new Color(1, .25f, .50f), Ice = new Color(.45f, .82f, 1);
+        /// <summary>How many of a life's events are named.</summary>
+        const int NamedEvents = 8;
+        /// <summary>The smallest em (px at 1080 lines) of the ladder's names.</summary>
+        const float TextPx = 15;
+        /// <summary>How much of the way from the ladder's eye to its place a name is drawn: the same place on that view's
+        /// screen, in front of the land and the road that stand before it.</summary>
+        const float Near = .55f;
+        static readonly Color Gold = EconomyStyle.Capital, Blue = EconomyStyle.Wages,
+            White = new Color(1, .96f, .9f), Rose = EconomyStyle.Desire, Ice = EconomyStyle.Fear;
         readonly List<(Renderer renderer, Part part)> renderers = new List<(Renderer, Part)>();
-        readonly List<(TextMeshPro text, Part part)> labels = new List<(TextMeshPro, Part)>();
+        readonly List<(TextMeshPro text, float size)> labels = new List<(TextMeshPro, float)>();
+        readonly Strand strand = new Strand { Plate = 2.8f, Gap = .5f, Speed = .25f, Light = .45f, Rim = .45f };
         readonly List<UnityEngine.Object> owned = new List<UnityEngine.Object>();
         LandSnapshot snapshot; HillLandscape land; GameObject content; LandFrame frame;
         GameObject walker;
         Head walking;
         CutPiece underfoot, marks;
         float walkingSize, walkingYaw = float.NaN; TextMeshPro walkerLabel;
-        readonly WorldLabelPlates plates = new WorldLabelPlates("Person plate", .9f);
+        readonly WorldLabelPlates plates = new WorldLabelPlates("Person plate", .9f, 3295, 3296);
         /// <summary>The walker caption's plate, resized whenever the walker reaches another year.</summary>
         Transform walkerPlate;
         Vector3[] path; float[] pathLength; int[] pathRecord;
@@ -102,7 +110,12 @@ namespace Why.Economy.Layers
             foreach (var e in labels)
             {
                 bool on = ladder >= .99f;
-                e.text.gameObject.SetActive(on); if (on) e.text.transform.rotation = rig.Cam.transform.rotation;
+                e.text.gameObject.SetActive(on); if (!on) continue;
+                e.text.transform.rotation = rig.Cam.transform.rotation;
+                // a name keeps at least TextPx letters however far the pose stands
+                e.text.transform.localScale = Vector3.one * e.size;
+                float em = HillWaveLayer.EmPx(rig, e.text.transform);
+                if (em > 1e-3f && em < TextPx) e.text.transform.localScale = Vector3.one * (e.size * TextPx / em);
             }
             Walk(rig);
         }
@@ -178,58 +191,79 @@ namespace Why.Economy.Layers
         void Ladder(PersonLife life, Data.EconomyData data)
         {
             int n = life.Records.Length; if (n == 0) return;
-            var points = new List<LinePoint>(); var walk = new List<Vector3>(); var records = new List<int>();
-            var ghost = new List<LinePoint>(); var b = new LineMeshBuilder(); var stones = new Cut();
+            var walk = new List<Vector3>(); var records = new List<int>(); var road = new Cut { Fill = .45f };
             Vector3 Point(int k, float rank)
             {
                 var r = life.Records[k]; int ind = life.IndustryAt(k);
                 float z = Mathf.Min(HillLandscape.Z(life.Years[k] + .5), land.CrestZ - .6f);
                 if (k == n - 1) z = land.CrestZ - 3;
-                return land.Rung(life.Years[k] + .5, ind, rank, Owner(r) && rank == r.IncomeRank, z, .35f);
+                return land.Rung(life.Years[k] + .5, ind, rank, Owner(r) && rank == r.IncomeRank, z, .8f);
             }
+            Quaternion look = Quaternion.Euler(PersonFocus.LadderPitch, PersonFocus.LadderYaw, 0);
+            strand.Face = Vector3.up - look * Vector3.forward;
             float parent = life.Traits?.ParentRank ?? .5f;
             Vector3[] at = new Vector3[n];
             for (int k = 0; k < n; k++) at[k] = Point(k, life.Records[k].IncomeRank);
             float cut = Mathf.Max(.05f, LandService.Model.Lives.ControlThreshold);
+            strand.Clear();
             for (int k = 0; k < n; k++)
             {
                 var r = life.Records[k];
                 float gold = r.InControl ? 1 : Mathf.Clamp01((r.Agency - .3f) / Mathf.Max(.05f, cut - .3f)) * .45f;
-                Color c = Color.Lerp(Blue, Gold, gold); float width = 2.6f + Mathf.Log10(1 + Math.Max(0, r.Wealth)) * .35f;
+                Color c = Color.Lerp(Blue.linear, Gold.linear, gold); float width = 1.3f + Mathf.Log10(1 + Math.Max(0, r.Wealth)) * .22f;
                 if (k > 0)
                 {
-                    // Between years the line follows the ground; a move to another hill arcs over it.
+                    // Between years the road follows the ground; a move to another hill arcs over it.
                     bool jump = life.IndustryAt(k) != life.IndustryAt(k - 1);
                     for (int s = 1; s < 6; s++)
                     {
                         float t = s / 6f; Vector3 p = Vector3.Lerp(at[k - 1], at[k], t);
-                        p.y = Mathf.Max(p.y, land.Ground(p.x, p.z) + .35f) + (jump ? Mathf.Sin(t * Mathf.PI) * (2 + Vector3.Distance(at[k - 1], at[k]) * .12f) : 0);
-                        points.Add(new LinePoint(p, c, width, .05f, Glow)); walk.Add(p); records.Add(k - 1);
+                        p.y = Mathf.Max(p.y, land.Ground(p.x, p.z) + .8f) + (jump ? Mathf.Sin(t * Mathf.PI) * (2 + Vector3.Distance(at[k - 1], at[k]) * .12f) : 0);
+                        strand.Add(p, width, c); walk.Add(p); records.Add(k - 1);
                     }
                 }
-                points.Add(new LinePoint(at[k], c, width, .05f, Glow)); walk.Add(at[k]); records.Add(k);
-                Vector3 g = Point(k, parent); ghost.Add(new LinePoint(g, WithAlpha(White, .28f), 1.3f, .02f, Glow));
+                strand.Add(at[k], width, c); walk.Add(at[k]); records.Add(k);
             }
-            b.AddFlowPath(points, Id(Part.Ladder), .5f);
-            if (ghost.Count > 1) b.AddPolyline(ghost, Id(Part.Ladder));
-            // Events: a mark and a short label (alternating heights so neighbors do not collide).
-            int e = 0;
-            foreach (var ev in life.Events)
+            strand.Lay(road);
+            strand.Clear();
+            Vector3 before = default;
+            for (int k = 0; k < n; k++)
             {
-                Vector3 p = at[ev.Index]; float h = 2.2f + (e++ % 3) * 1.3f; Color c = EventColor(ev.Kind);
-                b.AddSegment(p, p + Vector3.up * h, WithAlpha(c, .7f), 1.4f, .02f, Id(Part.Ladder), Glow);
-                stones.Stone(p + Vector3.up * .1f, .42f, new Color(c.r, c.g, c.b).linear * .55f);
-                Label(ev.Year + " · " + ev.Text, p + Vector3.up * (h + .45f), .13f, Color.Lerp(c, Color.white, .3f), Part.Ladder);
+                Vector3 to = Point(k, parent);
+                // the rail lies over the ground between two hills too, never through it
+                for (int s = 1; k > 0 && s < 6; s++)
+                {
+                    Vector3 p = Vector3.Lerp(before, to, s / 6f);
+                    p.y = Mathf.Max(p.y, land.Ground(p.x, p.z) + .8f);
+                    strand.Add(p, .7f, White.linear);
+                }
+                strand.Add(to, .7f, White.linear); before = to;
             }
+            strand.Lay(road);
+            // Events: a stone on the road for each; those that weigh most are named, on plates, each with a thin leader.
+            var named = new List<int>(life.Events.Count);
+            for (int i = 0; i < life.Events.Count; i++) named.Add(i);
+            named.Sort((a, b) => { int w = Weight(life.Events[a].Kind).CompareTo(Weight(life.Events[b].Kind)); return w != 0 ? w : a.CompareTo(b); });
+            if (named.Count > NamedEvents) named.RemoveRange(NamedEvents, named.Count - NamedEvents);
+            var frameOf = Fit(walk, at, parent, Point);
+            var placed = new List<(float x, float y, float halfX, float halfY)>();
+            var leaders = new LineMeshBuilder();
             var now = life.Now;
-            Label("<b>" + life.Year + "</b> · income rank " + PersonLife.Pct(now.IncomeRank) + " · net worth " + PersonLife.Money(now.Wealth) +
-                  "\nparents' earnings rank " + PersonLife.Pct(parent) + " (white ghost)", at[n - 1] + new Vector3(0, 6.5f, 2), .15f, White, Part.Ladder);
-            Label("THE LADDER · synthetic person #" + life.Person + " (" + life.Why + ")\nheight = rung of household income on the household's hill · blue labor, gold in control",
-                at[0] + new Vector3(0, 8, -2), .16f, White, Part.Ladder);
-            Lines(b, Part.Ladder, true, "Ladder path");
-            marks = new CutPiece(content.transform, "Ladder marks");
+            var end = Name("<b>" + life.Year + "</b> · income rank " + PersonLife.Pct(now.IncomeRank) + " · net worth " + PersonLife.Money(now.Wealth) +
+                  "\nparents' earnings rank " + PersonLife.Pct(parent) + " (white rail)", at[n - 1], 6.5f, White, frameOf, placed);
+            leaders.AddSegment(at[n - 1], end, WithAlpha(White, .5f), 2, 0, Id(Part.Ladder), 1);
+            for (int i = 0; i < life.Events.Count; i++)
+            {
+                var ev = life.Events[i]; Vector3 p = at[ev.Index]; Color c = EventColor(ev.Kind);
+                road.Stone(p + Vector3.up * .5f, named.Contains(i) ? 1 : .65f, c.linear);
+                if (!named.Contains(i)) continue;
+                Vector3 to = Name(ev.Year + " · " + ev.Text, p, 4, Color.Lerp(c, Color.white, .35f), frameOf, placed);
+                leaders.AddSegment(p, to, WithAlpha(c, .7f), 2, 0, Id(Part.Ladder), 1);
+            }
+            Lines(leaders, Part.Ladder, "Ladder leaders");
+            marks = new CutPiece(content.transform, "Ladder road");
             owned.Add(marks.Mesh);
-            stones.Into(marks.Mesh, 600);
+            road.Into(marks.Mesh, 600);
             path = walk.ToArray(); pathRecord = records.ToArray(); pathLength = new float[path.Length];
             for (int k = 1; k < path.Length; k++) pathLength[k] = pathLength[k - 1] + Vector3.Distance(path[k - 1], path[k]);
             walker = new GameObject("Ladder walker");
@@ -247,12 +281,81 @@ namespace Why.Economy.Layers
             var ring = new Cut();
             ring.Ring(Vector3.zero, .7f, .95f, 10, 0, Mathf.PI * 2, .08f, .08f, new Color(.12f, .24f, .50f));
             ring.Into(underfoot.Mesh, 4);
-            // drawn after every line of the view (queue 3252): the path, the hills' outlines, the wave's ribs and the gold lines
-            // it walks across pass under the caption instead of hatching it; on a dark plate (sized to each year's text in Walk),
-            // so the near-white path it stands over at the crest does not eat its near-white letters
-            walkerLabel = Raised(Label("", path[0], .14f, White, Part.Ladder)); walkerPlate = Plate(walkerLabel); shownRecord = -1;
-            Vector3 lo = path[0], hi = path[0]; foreach (var p in path) { lo = Vector3.Min(lo, p); hi = Vector3.Max(hi, p); }
-            PersonFocus.LadderCenter = (lo + hi) * .5f; PersonFocus.LadderSpan = Mathf.Max(30, (hi - lo).magnitude);
+            // drawn after the road (queue 3296), on a dark plate (sized to each year's text in Walk), so the road it stands
+            // over at the crest does not eat its letters
+            walkerLabel = Raised(Label("", path[0], .14f, White)); walkerPlate = Plate(walkerLabel); shownRecord = -1;
+            // the caption's size is the walk's own (Walk)
+            labels.RemoveAt(labels.Count - 1);
+        }
+
+        /// <summary>The ladder view's eye: from <see cref="PersonFocus.LadderYaw"/> and <see cref="PersonFocus.LadderPitch"/>,
+        /// aimed at the middle of what the life covers as seen from there, far enough that all of it stands between the
+        /// title and the bar (<see cref="PersonFocus"/>'s ladder fields).</summary>
+        (Vector3 eye, Quaternion look) Fit(List<Vector3> walk, Vector3[] at, float parent, Func<int, float, Vector3> point)
+        {
+            var all = new List<Vector3>(walk);
+            for (int k = 0; k < at.Length; k++) { all.Add(point(k, parent)); all.Add(at[k] + Vector3.up * 7); }
+            Quaternion look = Quaternion.Euler(PersonFocus.LadderPitch, PersonFocus.LadderYaw, 0);
+            Vector3 across = look * Vector3.right, up = look * Vector3.up, ahead = look * Vector3.forward, from = all[0];
+            Vector2 lo = Vector2.positiveInfinity, hi = Vector2.negativeInfinity;
+            foreach (var p in all)
+            {
+                var q = new Vector2(Vector3.Dot(p - from, across), Vector3.Dot(p - from, up));
+                lo = Vector2.Min(lo, q); hi = Vector2.Max(hi, q);
+            }
+            Vector3 middle = from + across * ((lo.x + hi.x) * .5f) + up * ((lo.y + hi.y) * .5f);
+            float tall = Mathf.Tan(CameraRig.FieldOfView * .5f * Mathf.Deg2Rad), wide = tall * 16 / 9;
+            float distance = 36;
+            foreach (var p in all)
+            {
+                Vector3 v = p - middle;
+                float near = Vector3.Dot(v, ahead);
+                distance = Mathf.Max(distance, Mathf.Abs(Vector3.Dot(v, across)) / (wide * .72f) - near, Mathf.Abs(Vector3.Dot(v, up)) / (tall * .6f) - near);
+            }
+            PersonFocus.LadderCenter = middle;
+            PersonFocus.LadderDistance = distance;
+            PersonFocus.LadderWidth = (hi.x - lo.x) * 1.15f;
+            return (middle - ahead * distance, look);
+        }
+
+        /// <summary>A name on a plate <paramref name="high"/> over a place of the road, raised further until it clears, as the
+        /// ladder's eye sees it, every name placed before it. Returns where it stands.</summary>
+        Vector3 Name(string text, Vector3 over, float high, Color color, (Vector3 eye, Quaternion look) from,
+            List<(float x, float y, float halfX, float halfY)> placed)
+        {
+            var t = Raised(Label(text, over + Vector3.up * high, .5f, color));
+            Plate(t);
+            Vector3 across = from.look * Vector3.right, up = from.look * Vector3.up, ahead = from.look * Vector3.forward;
+            Vector3 v = t.transform.localPosition - from.eye; float depth = Mathf.Max(1, Vector3.Dot(v, ahead));
+            // the letters as large as they will be drawn from there (TextPx of 1080 lines)
+            float em = TextPx / 1080f * 2 * Mathf.Tan(CameraRig.FieldOfView * .5f * Mathf.Deg2Rad) * depth;
+            Vector3 half = PlateSize(t) * (Mathf.Max(.5f, em / 2.4f) * .5f / depth);
+            float x = Vector3.Dot(v, across) / depth, start = Vector3.Dot(v, up) / depth, y = start;
+            for (bool moved = true; moved;)
+            {
+                moved = false;
+                foreach (var q in placed)
+                    if (Mathf.Abs(x - q.x) < half.x + q.halfX && Mathf.Abs(y - q.y) < (half.y + q.halfY) * .999f) { y = q.y + half.y + q.halfY; moved = true; }
+            }
+            placed.Add((x, y, half.x, half.y));
+            Vector3 stands = t.transform.localPosition + up * ((y - start) * depth);
+            t.transform.localPosition = Vector3.Lerp(from.eye, stands, Near);
+            t.transform.localScale *= Near;
+            labels[labels.Count - 1] = (t, labels[labels.Count - 1].size * Near);
+            return stands;
+        }
+
+        static int Weight(PersonLife.Kind k)
+        {
+            switch (k)
+            {
+                case PersonLife.Kind.Control: return 0;
+                case PersonLife.Kind.Inherited: case PersonLife.Kind.Business: case PersonLife.Kind.Discharged: return 1;
+                case PersonLife.Kind.Home: case PersonLife.Kind.JobLost: case PersonLife.Kind.DebtPeak: return 2;
+                case PersonLife.Kind.Married: case PersonLife.Kind.MarriageEnded: return 3;
+                case PersonLife.Kind.Child: return 4;
+                default: return 5;
+            }
         }
 
         /// <summary>The walker's head looks where it goes, three quarters to whoever looks from the ladder's pose.</summary>
@@ -300,21 +403,21 @@ namespace Why.Economy.Layers
 
         /// <summary>A mesh of lines, blended: where threads meet at the person, the top one's hue shows instead of a sum
         /// turning white.</summary>
-        MeshRenderer Lines(LineMeshBuilder b, Part part, bool flow, string name)
+        void Lines(LineMeshBuilder b, Part part, string name)
         {
             Mesh mesh = b.ToMesh(name); owned.Add(mesh);
-            Material material = GraphMaterials.Raw(GraphMaterials.Line(Color.white, 1, 3220, false, 0, flow ? Pulse : 0)); owned.Add(material);
-            if (flow) { material.SetFloat("_FlowFreq", 1.6f); material.SetFloat("_FlowSpeed", .5f); }
+            // after the road (queue 3290), so a leader is not cut where it crosses the plates
+            Material material = GraphMaterials.Raw(GraphMaterials.Line(Color.white, 1, 3292)); owned.Add(material);
             var r = AddMesh(name, mesh, material); r.transform.SetParent(content.transform, false);
-            renderers.Add((r, part)); return r;
+            renderers.Add((r, part));
         }
 
-        TextMeshPro Label(string text, Vector3 at, float size, Color color, Part part)
+        TextMeshPro Label(string text, Vector3 at, float size, Color color)
         {
             var go = new GameObject("Person label"); go.transform.SetParent(content.transform, false); go.transform.localPosition = at;
             var t = go.AddComponent<TextMeshPro>(); t.text = text; t.fontSize = 24; t.alignment = TextAlignmentOptions.Center;
             t.color = color; t.textWrappingMode = TextWrappingModes.NoWrap; t.rectTransform.sizeDelta = new Vector2(40, 8);
-            go.transform.localScale = Vector3.one * size; labels.Add((t, part)); return t;
+            go.transform.localScale = Vector3.one * size; labels.Add((t, size)); return t;
         }
 
         TextMeshPro Raised(TextMeshPro t) => plates.Raise(t);

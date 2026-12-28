@@ -43,9 +43,6 @@ namespace Why.Economy.Layers
         /// <summary>The gold pool's name, shown beside the white cloud of attention (Tick), not by its group's rule, its font
         /// material drawn after the hills and its plate's material.</summary>
         TextMeshPro capital; Material capitalText, capitalPlate;
-        /// <summary>How far toward the past (world units) the pool's name stands in the companies view: that view looks across
-        /// the wave with the pool under the title block's corner, and 10 units move the name about 55 px right, clear of it.</summary>
-        const float CapitalShift = 10;
         float lastClick=-10;int lastPlayer=-1;
         Vector2 pressed;
         SocialSeasonResult userSeason;
@@ -356,11 +353,11 @@ namespace Why.Economy.Layers
             // pool is the money's destination (capture, people), at about 11 px capitals from any distance.
             if (capital)
             {
-                bool show=!mind && !social && view!="section" && view!="rivers" && view!="roots" && view!="foundation" && view!="companies" && view!="y1972" && !PersonFocus.IsView(view) && !EconomyViews.Focused(view);
+                bool show=!mind && !social && view!="section" && view!="rivers" && view!="roots" && view!="foundation" && view!="companies" && view!="y1972"&&view!="social" && !PersonFocus.IsView(view) && !EconomyViews.Focused(view);
                 capital.gameObject.SetActive(show);
                 if (show)
                 {
-                    capital.transform.localPosition=Current.CloudCenter+Vector3.up*8+(view=="companies"?Vector3.back*CapitalShift:Vector3.zero);
+                    capital.transform.localPosition=Current.CloudCenter+Vector3.up*8;
                     capital.transform.rotation=rig.Cam.transform.rotation;
                     capital.transform.localScale=Vector3.one*Mathf.Max(.45f,Vector3.Distance(rig.Cam.transform.position,capital.transform.position)*.005f);
                 }

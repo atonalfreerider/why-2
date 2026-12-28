@@ -84,7 +84,7 @@ namespace Why.Economy.Emphasis
             Row("wave.fan",                 .14f,  .35f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .04f),
             Row("wave.future",              .12f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .04f),
             Row("wave.saving",              .12f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .04f),
-            Row("wave.arrow",               .85f,     0,  .85f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .85f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
+            Row("wave.arrow",               .85f,     0,  .85f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
             Row("wave.ghost",                  0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .6f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
             Row("wave.plate",                  1,     0,     1,     0,     1,     0,     0,     1,     1,     1,     0,     0,     1,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
 
@@ -117,7 +117,7 @@ namespace Why.Economy.Emphasis
             // (steel where the state owns them), so none of the firms' halos, beams, organizations and owner rings: under the
             // Soviet state their gold read as private ones. State: EvidenceOnly
             Row("activity.markers",            1,     0,     0,     0,     1,     0,     0,     1,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
-            Row("activity.halos",              1,     0,   .8f,     0,     0,     0,     0,     0,     0,     0,   .5f,     0,     0,   .8f,   .5f,     0,     0,     0,     0,     0,     0,     0,  .25f,     1),
+            Row("activity.halos",              1,     0,   .8f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .5f,     0,     0,     0,     0,     0,     0,     0,  .25f,     1),
             Row("activity.halos.lit",          1,     0,     1,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     1,     1,     0,     0,     0,     0,     0,     0,     0,  .25f,     1),
             Row("activity.beams",           .22f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .22f),
             Row("activity.beams.near",      .95f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .95f),
@@ -172,14 +172,9 @@ namespace Why.Economy.Emphasis
             // HillSocialLayer.Emphasis (its content hidden in the views at 0 below, and before Instagram outside its own view):
             // outside its own view the cloud is context, named but no longer the brightest thing on screen. State: SocialDetail,
             // SocialEarly
-            Row("social.glow",               .4f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .4f),
             Row("social.stars",                1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
-            Row("social.bright",             .7f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .7f),
-            Row("social.ties",               .6f,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .5f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .6f),
-            Row("social.rings",              .6f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .6f),
             Row("social.anchors",              1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1),
-            Row("social.threads",           .25f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,  .25f),
-            Row("social.elite",              .3f,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,   .3f),
+            Row("social.elite",                0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
             Row("social.loop",                 0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     1,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0),
 
             // HillMobilityLayer.Emphasis (its content drawn in the mobility, people and you views only): the people view (class is
@@ -341,24 +336,12 @@ namespace Why.Economy.Emphasis
         }
 
         /// <summary>
-        /// "level of detail" on social.stars, .ties, .rings, .threads and .elite (HillSocialLayer's lod: the camera within
-        /// 45 units of the cloud's centre 2, within 140 1, 0 beyond): outside the attention view, far off the stars fall to
-        /// .25, the category clouds' rings to .15, the threads to the cloud to .08 and the rings of those the most followed
-        /// follow (elite) to .05, and the mutual follows (ties) show only close up.
+        /// "level of detail" on social.stars and .elite (HillSocialLayer's lod: the camera within 45 units of the cloud's
+        /// centre 2, within 140 1, 0 beyond): outside the attention view, far off the stones fall to .25 and the rings of
+        /// those the most followed follow to nothing.
         /// </summary>
-        public static float SocialDetail(string key, string view, int lod)
-        {
-            if (view == "social") return 1;
-            switch (key)
-            {
-                case "social.stars": return lod >= 1 ? 1 : .25f;
-                case "social.ties": return lod >= 2 ? 1 : 0;
-                case "social.rings": return lod >= 1 ? 1 : .15f / .6f;
-                case "social.threads": return lod >= 1 ? 1 : .08f / .25f;
-                case "social.elite": return lod >= 1 ? 1 : .05f / .3f;
-                default: return 1;
-            }
-        }
+        public static float SocialDetail(string key, string view, int lod) =>
+            view == "social" || lod >= 1 ? 1 : key == "social.stars" ? .25f : 0;
 
         /// <summary>"before Instagram" on every social key: before the platform whose follows place the stars (2010), the
         /// cloud is a faint ghost (.3) in its own view (and not drawn elsewhere).</summary>

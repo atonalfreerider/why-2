@@ -194,9 +194,11 @@ namespace Why.Economy
                     return Make(id, "Cooperate or cheat?", name + ": each round both sides choose, blue to cooperate, red to cheat.",
                         KeyCode.None, (ready ? PersonFocus.Arena : place + new Vector3(-12, 5.5f, -5)) + Vector3.up * 2.4f, 155, 24, 27);
                 default:
-                    float span = ready ? PersonFocus.LadderSpan : 90;
-                    return Make("ladder", "The economic ladder", who + ", year by year: the higher their household's income, the higher they stand on the hill that pays them.",
-                        KeyCode.None, ready ? PersonFocus.LadderCenter + Vector3.up * 3 : new Vector3(60, 12, crest - 30), 118, 16, Mathf.Clamp(span * 0.8f, 36, 150));
+                    ViewPreset ladder = Make("ladder", "The economic ladder", who + ", year by year: the higher their household's income, the higher they stand on the hill that pays them.",
+                        KeyCode.None, ready ? PersonFocus.LadderCenter : new Vector3(60, 12, crest - 30), PersonFocus.LadderYaw, PersonFocus.LadderPitch,
+                        ready ? PersonFocus.LadderDistance : 90);
+                    if (ready) ladder.PortraitWidth = PersonFocus.LadderWidth;
+                    return ladder;
             }
         }
 
@@ -207,7 +209,7 @@ namespace Why.Economy
         {
             Vector3 place = YouFocus.Ready ? YouFocus.Place : new Vector3(60, 14, HillLandscape.Z(EconomyState.Year) - 6);
             return Make("you", "Where do you stand?", "Enter your household's age, income, savings and work in the panel to see your place among simulated Americans and where your spending goes.",
-                KeyCode.None, place + new Vector3(3, 5, 4), 166, 15, 44);
+                KeyCode.None, place + new Vector3(-5, 4, 2), 166, 19, 46);
         }
 
         /// <summary>The 1972 view's caption: real growth since then and the services tier's share then and now, read off the
@@ -337,6 +339,8 @@ namespace Why.Economy
 
         static readonly Dictionary<string, ViewKey> Keys = new Dictionary<string, ViewKey>
         {
+            ["y1972"] = new ViewKey(Array.Empty<(string, Color)>(),
+                "The land as it stood then, each ridge an industry as wide as its share of what the economy produced. The white outline: the crest of the latest year, for scale."),
             ["section"] = new ViewKey(new (string, Color)[] { ("One simulated American life", EconomyStyle.People) },
                 "Each line is a life through time. Where two lines meet, partners join; where a new line starts at a junction, their child is born."),
             ["capture"] = new ViewKey(new (string, Color)[] { ("To owners", EconomyStyle.Capital), ("To wages", EconomyStyle.Wages), ("To taxes", EconomyStyle.Government) },
@@ -351,8 +355,8 @@ namespace Why.Economy
             ["betrayal"] = Encounters,
             ["foundation"] = new ViewKey(new (string, Color)[] { ("Taxes", EconomyStyle.Government), ("Pensions and health", EconomyStyle.Fear), ("Schools, police, roads", EconomyStyle.Wages), ("Interest on the debt", EconomyStyle.Capital) },
                 "The deeper the block, the more the federal government spends. Grey lines up: rules; gold lines down: industries shaping those rules (judged by an AI model)."),
-            ["social"] = new ViewKey(new (string, Color)[] { ("The most-followed Americans", White), ("Their companies", EconomyStyle.Capital), ("In office", EconomyStyle.Government) },
-                "Size: followers across Instagram, TikTok, YouTube and X (2025). Placed by who follows whom on Instagram. Rings: how many of the 1,139 most-followed accounts follow them. The loop: companies pay platforms, platforms pay creators, people give their attention."),
+            ["social"] = new ViewKey(new (string, Color)[] { ("The most-followed Americans", White), ("Money paid · owns a company", EconomyStyle.Capital), ("In office", EconomyStyle.Government), ("Attention, then spending", EconomyStyle.Desire) },
+                "A larger stone has more followers (Instagram, TikTok, YouTube and X, 2025), placed by who follows whom on Instagram. White rings and numbers: how many of the 1,139 most-followed accounts follow them. The loop: companies pay platforms (IAB/PwC), platforms pay creators (IAB 2025), people give attention (eMarketer 2025), then spend."),
             ["roots"] = new ViewKey(Array.Empty<(string, Color)>(),
                 "Lines under the hills: what each industry buys from the others (US accounts, 2024); the wider the line, the more money a year."),
             ["strategy"] = new ViewKey(new (string, Color)[] { ("Suppliers", Amber), ("Workers", EconomyStyle.Wages), ("Investing so as not to fall behind", EconomyStyle.Fear),
@@ -369,7 +373,7 @@ namespace Why.Economy
             ["dilemma"] = new ViewKey(new (string, Color)[] { ("Cooperates", EconomyStyle.Wages), ("Cheats", EconomyStyle.Defect) },
                 "In each round both sides choose. The two rings: the groups play the same game. A gold arc shows how often a party cooperates among its own."),
             ["ladder"] = new ViewKey(new (string, Color)[] { ("Living on wages", EconomyStyle.Wages), ("Living on savings and investments", EconomyStyle.Capital), ("Their parents' level", White) },
-                "The line follows one life, year by year; the higher it is, the more the household earns compared with others on its hill."),
+                "One life, year by year, on a road of plates: higher, more income than others on its hill; broader, more net worth. The thin white rail: the level of their parents. A stone for each event, the eight that weigh most named."),
             ["you"] = new ViewKey(new (string, Color)[] { ("Your spending on wants", EconomyStyle.Desire), ("Your spending on fears", EconomyStyle.Fear), ("Income that goes to people ranked above you", EconomyStyle.Capital) },
                 "You stand at your income rank on the hill you work in. Gold, up: the share of all wages and owners' income that goes to people ranked above you (the population's, not traced from your purchases). The gold ring under your head is your cushion; one turn is ten years. Beside you: where people like you were ten years later, one step per fifth."),
         };
